@@ -304,3 +304,9 @@ une vérité physique indépendante ou une validation de tous les formats.
 Les références JSON canoniques vivent dans `docs/validation/raw/` ; les
 pixels diagnostiques restent dans le build propre au banc. Ne pas supprimer
 les RAW, références ou données des autres agents.
+
+`iprCfaPathBench` passe un tampon de l'appelant (mosaïque ou RGB caméra, flottants
+32 bits, blanc 1, balance appliquée) dans le RCD et le débruitage d'intensité de
+production, sans profil ni tons ni affichage. Le débruitage de couleur en est exclu,
+car la production l'applique après les tons. Le débruitage mesure le bruit sur le
+tampon reçu : un recadrage ne donne pas forcément le résultat de l'image entière.

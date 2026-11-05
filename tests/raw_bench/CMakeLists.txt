@@ -55,3 +55,16 @@ target_include_directories(iprRawDevelopmentCapture PRIVATE "${IPR_RAW_SOURCE_RO
 target_link_libraries(iprRawDevelopmentCapture PRIVATE Qt6::Core "${LIBRAW_LIBRARY}" ${OpenCV_LIBS})
 target_compile_definitions(iprRawDevelopmentCapture PRIVATE IPR_WITH_LIBRAW=1
     IPR_BENCH_REVISION="${IPR_BENCH_REVISION}" IPR_RAW_ENGINE_REVISION="${IPR_RAW_ENGINE_REVISION}")
+
+# The classical comparator of the neural study: production's RCD and intensity denoising only.
+set(IPR_CFA_PATH_SOURCES "${IPR_ROOT}/src/raw/Demosaic.cpp" "${IPR_ROOT}/src/raw/CameraDenoise.cpp")
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS ${IPR_CFA_PATH_SOURCES})
+file(SHA256 "${IPR_ROOT}/src/raw/Demosaic.cpp" IPR_DEMOSAIC_SHA256)
+file(SHA256 "${IPR_ROOT}/src/raw/CameraDenoise.cpp" IPR_CAMERA_DENOISE_SHA256)
+add_executable(iprCfaPathBench cfa_path_bench.cpp ${IPR_CFA_PATH_SOURCES})
+target_include_directories(iprCfaPathBench PRIVATE "${IPR_ROOT}/src/raw" ${OpenCV_INCLUDE_DIRS})
+target_link_libraries(iprCfaPathBench PRIVATE Qt6::Core ${OpenCV_LIBS} Threads::Threads)
+target_compile_definitions(iprCfaPathBench PRIVATE IPR_BENCH_REVISION="${IPR_BENCH_REVISION}"
+    IPR_DEMOSAIC_SHA256="${IPR_DEMOSAIC_SHA256}" IPR_CAMERA_DENOISE_SHA256="${IPR_CAMERA_DENOISE_SHA256}")
+add_test(NAME rawBenchCfaPath COMMAND "${Python3_EXECUTABLE}"
+    "${CMAKE_CURRENT_SOURCE_DIR}/test_cfa_path_bench.py" $<TARGET_FILE:iprCfaPathBench>)
