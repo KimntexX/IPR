@@ -156,7 +156,7 @@ Il ne s’agit pas d’une campagne sur de nouvelles photos RAW ni d’une mesur
 de latence IHM. Le guide français et l’ADR sont actualisés à la source, sans
 reconstruction du PDF.
 
-### Conclusion actuelle
+### Conclusion au 13 novembre
 
 Le 13 novembre 2026, après le correctif `3ecf58f`, l’utilisateur confirme :
 « c'est tout bon pour la suppression, tu peux valider et pousser ».
@@ -170,4 +170,75 @@ Les anciens fichiers déjà décalés ne constituent pas un test de récupérati
 automatique de leur cible. L’[issue #28](https://github.com/KimntexX/IPR/issues/28)
 reste ouverte pour les autres limites, notamment la reconstruction et le détail
 aperçu/export sur photo réelle. Cette livraison publie la branche seulement :
-pas de fusion dans `dev` ni de tag ; résultat de CI à confirmer après publication.
+pas de fusion dans `dev` ni de tag. La CI de branche est ensuite confirmée verte
+sur `1b58797` : [run 43465071052](https://github.com/KimntexX/IPR/actions/runs/43465071052).
+
+## 14 novembre 2026 — Écart aperçu/export avec deux résolutions
+
+L'audit autonome complète le test éditeur à résolution unique du 13 novembre.
+Il utilise deux scènes synthétiques déterministes (dégradé et texture), chacune
+en 4096 × 2048 pixels, réduite par moyenne surfacique en 2048 × 1024 pour
+l'aperçu. Aucun RAW ni TIFF n'est créé. Le moteur de production n'est pas modifié.
+
+Le banc `iprRetouchGeometryAudit`, compilé avec les tests, croise Effacer,
+Correcteur et Tampon, cinq géométries (identité, rotation 13°, miroir horizontal,
+quart de tour et perspective verticale 20/horizontale −12), et deux cadres de
+création (0° et 17°). Les **60 cas** s'appliquent sans refus ; la variation
+maximale hors de la couverture projetée de l'aperçu est **zéro** dans chacun.
+Les tests existants `retouchTests` et `editorRetouchTests` passent à nouveau.
+Le refus d'écraser une preuve existante et l'erreur d'usage du banc sont vérifiés.
+
+### Comparaison et conditions
+
+L'export est réduit à la taille de l'aperçu. Dans une même région (couverture
+supérieure à 0,1), trois erreurs absolues moyennes par canal sont conservées :
+écart final, écart des entrées sans retouche et écart des deltas de correction.
+Ce dernier isole la différence de réponse des deux calculs, sans soustraire
+abusivement deux erreurs absolues. Il reste sensible au rééchantillonnage.
+
+| Opération | Écart du delta, médiane des cas | Écart du delta, pire cas | Calcul aperçu, médiane / maximum | Calcul pleine taille, médiane / maximum |
+|---|---:|---:|---:|---:|
+| Effacer | 0,002023 | 0,004054 | 124,9 / 169,6 ms | 263,4 / 515,7 ms |
+| Correcteur | 0,000853 | 0,003422 | 87,6 / 104,5 ms | 467,5 / 586,1 ms |
+| Tampon | 0,000868 | 0,003422 | 45,6 / 68,6 ms | 171,9 / 303,5 ms |
+
+Les erreurs sont en **RGB linéaire F32**, moyennées sur les trois canaux pour
+ce tableau, puis agrégées entre les vingt cas de chaque opération ; ce ne sont
+pas des niveaux d'affichage sur 255. Les JSON gardent les canaux et chaque cas.
+L'écart des entrées sans retouche atteint 0,001184 dans le pire cas. Le plus
+grand écart du delta concerne Effacer sur la scène texturée après rotation 13°,
+avec cadre de création à 0°. Aucun seuil de similarité n'est choisi après coup :
+l'égalité aperçu/export n'est pas revendiquée dans la zone corrigée.
+
+Les temps mesurent seulement `Retouch::applyOnCanvas`, une fois par cas,
+séquentiellement. Ils excluent géométrie initiale, décodage, tons, affichage,
+histogramme et entrées/sorties ; ils ne constituent donc pas une latence IHM,
+ni une comparaison directe avec les anciennes mesures de geste utilisateur.
+La campagne dure 30,0 s. Le pic de mémoire du processus est de **759 Mio**,
+allocations conservées par l'allocateur comprises ; ce n'est pas un budget
+garanti pour une photo de plus haute résolution. Environ 5,69 Gio sont
+disponibles au démarrage du banc.
+
+Preuve canonique :
+[retouch-preview-export-v001-20261114T122340Z.json](../raw/retouch-preview-export-v001-20261114T122340Z.json).
+Le JSON déclare le commit photographique `1b58797`, le travail local du banc,
+les empreintes du source et de l'exécutable, la fixture et les limites.
+Reproduction depuis la racine du worktree, avec les DLL du build disponibles :
+
+```powershell
+cmake --build build-patch_object_removal --config Release --target iprRetouchGeometryAudit --parallel 2
+./build-patch_object_removal/Release/iprRetouchGeometryAudit.exe docs/validation/raw/retouch-preview-export-vNNN-HORODATAGE.json
+```
+
+### Conclusion actuelle
+
+Le suivi géométrique conserve la zone corrigée dans ces cas synthétiques et
+n'ajoute pas de modification hors de sa couverture dans l'aperçu. La différence
+de détail entre résolutions reste mesurable, particulièrement pour Effacer ;
+ce banc ne permet pas de conclure à son acceptabilité visuelle sur une photo.
+Le prochain contrôle utile reste Tampon et Correcteur sur photo réelle : cible,
+source, poignées, rotation, historique, réouverture et export à zoom comparable.
+La suppression reste acceptée par l'utilisateur ; les autres réserves de
+l'[issue #28](https://github.com/KimntexX/IPR/issues/28) restent ouvertes.
+Aucun changement de rendu supplémentaire, fusion, tag ni publication n'est
+effectué pour cette mesure autonome.
