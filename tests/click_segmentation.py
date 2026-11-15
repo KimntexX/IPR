@@ -181,7 +181,16 @@ class Sam21:
             "chosen_index": index, "policy": "highest predicted IoU, no ground truth access"}
 
 
-def run(manifest_path, output, checkpoint=None, preview_dir=None):
+def validate_reference(data, points, labels):
+    if data.ndim != 2 or not np.isin(data, [0, 128, 255]).all():
+        raise ValueError("Truth labels must be 0,128(unknown),255")
+    points, labels = validate_clicks(points, labels)
+    for (x, y), label in zip((points * [data.shape[1], data.shape[0]]).astype(int), labels):
+        if data[y, x] != (255 if label else 0):
+            raise ValueError("Prompt disagrees with reference or touches uncertain annotation")
+
+
+def run(manifest_path, output, checkpoint=None, preview_dir=None, allow_reserve=False):
     manifest_path, output = Path(manifest_path), Path(output)
     if output.exists():
         raise FileExistsError(output)
@@ -189,6 +198,8 @@ def run(manifest_path, output, checkpoint=None, preview_dir=None):
     cases = manifest["cases"]
     if not cases or len(cases) > 200:
         raise ValueError("Need 1..200 cases")
+    if not allow_reserve and any(case.get("split") == "reserve" for case in cases):
+        raise ValueError("Reserved sessions require explicit --allow-reserve for final evaluation")
     threads, side = manifest.get("threads", 8), manifest.get("max_side", 1024)
     if not 1 <= threads <= 8 or not 32 <= side <= 1024:
         raise ValueError("Bench budget exceeded")
@@ -209,9 +220,9 @@ def run(manifest_path, output, checkpoint=None, preview_dir=None):
             with Image.open(manifest_path.parent / case["truth"]) as source:
                 if source.size != tuple(provenance["oriented_source_size"]):
                     raise ValueError("Truth must match the oriented source dimensions")
-                data = np.array(source.convert("L").resize((rgb.shape[1], rgb.shape[0]), Image.Resampling.NEAREST))
-                if not np.isin(data, [0, 128, 255]).all():
-                    raise ValueError("Truth labels must be 0,128(unknown),255")
+                original_mask = source.convert("L")
+                validate_reference(np.array(original_mask), points, labels)
+                data = np.array(original_mask.resize((rgb.shape[1], rgb.shape[0]), Image.Resampling.NEAREST))
                 truth, valid = data == 255, data != 128
         prepare_ms = None
         if model:
@@ -263,6 +274,7 @@ def run(manifest_path, output, checkpoint=None, preview_dir=None):
         "created_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
         "manifest_sha256": sha256(manifest_path), "probe_sha256": sha256(__file__),
         "model_sha256": sha256(checkpoint) if checkpoint else None,
+        "reserve_opened": any(case.get("split") == "reserve" for case in cases),
         "model": model.metadata if model else None, "model_load_ms": load_ms,
         "environment": {"python": platform.python_version(), "platform": platform.platform(),
             "numpy": np.__version__, "threads": threads, "model_device": "cpu", "model_precision": "float32",
@@ -282,8 +294,9 @@ def main():
     parser.add_argument("output", type=Path)
     parser.add_argument("--checkpoint", type=Path)
     parser.add_argument("--preview-dir", type=Path)
+    parser.add_argument("--allow-reserve", action="store_true", help="Open held-out sessions only for an agreed final evaluation")
     args = parser.parse_args()
-    run(args.manifest, args.output, args.checkpoint, args.preview_dir)
+    run(args.manifest, args.output, args.checkpoint, args.preview_dir, args.allow_reserve)
 
 
 if __name__ == "__main__":

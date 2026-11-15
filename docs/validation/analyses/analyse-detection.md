@@ -288,3 +288,73 @@ reste une cible distincte : le nombre d'objets prévu pour comparer les étalons
 ne démontre pas la suffisance des données pour entraîner depuis zéro.
 D3 devra réutiliser ONNX Runtime de B4, sans nouveau moteur livré ; aucune
 intégration C++, aucun entraînement, push, fusion vers `dev` ou tag n'est lancé.
+
+## 15 novembre 2026 — Annotateur manuel prêt pour la prise en main
+
+L'étape suivante prépare les vérités de référence sans afficher de prédictions.
+`tests/segmentation_annotation.py` sert une petite interface locale sur
+`127.0.0.1`, avec jeton d'accès, sans modèle ni requête sortante. Le
+[guide de prise en main](../tools/annotateur-segmentation.md) décrit le lanceur,
+les gestes, les raccourcis et le dossier persistant.
+
+Le catalogue propose **95 photos** : 75 de développement issues de 38 groupes
+boîtier/jour, et 20 de réserve issues de 10 groupes. La sélection utilise la
+première et la dernière prise de chaque groupe après déduplication des dates
+EXIF identiques ; deux entrées de panoramas de 95,7 Mpx sont écartées du choix
+pour borner la mémoire. Le partage par hachage est déterministe ; les groupes
+déjà examinés dans le pilote restent obligatoirement en développement.
+Ce partage reste à relire humainement : jour et séance ne sont pas synonymes.
+Les pixels des nouvelles séances réservées ne sont pas examinés par Codex.
+
+L'opérateur nomme l'objet, remplit un contour ou peint son masque, marque
+éventuellement les pixels incertains, puis place les clics positifs/négatifs.
+La photo est orientée et convertie comme dans le banc, puis transportée
+localement en PNG sans perte. Le masque est rasterisé à la définition orientée
+originale, avec les seules valeurs 0/128/255, dans une limite de 40 Mpx.
+Les gestes sont conservés pour reprendre le travail ; l'aperçu du bord du
+pinceau peut différer d'un pixel du raster Pillow enregistré.
+
+Chaque sauvegarde ajoute une révision numérotée et un masque, sans toucher
+l'original ni les révisions précédentes. La dernière révision peut être un
+brouillon : elle n'est alors pas exportée comme objet terminé. Le dossier
+`tests/image/annotations/b5` du dépôt principal conserve aussi une copie du
+catalogue, hors du cache de build ; il doit être sauvegardé comme des données
+manuelles. L'export vérifie les empreintes et produit un nouveau manifeste
+consommable par le banc. Une source modifiée ou des clics incompatibles avec
+une référence complète sont refusés. La case « vérifié » est une déclaration
+de l'opérateur, pas une relecture indépendante.
+
+### Contrôles exécutés
+
+Preuve canonique :
+[b5-annotation-tool-v002-20261115T220731Z.json](../raw/b5-annotation-tool-v002-20261115T220731Z.json) (version finale ; le prévol v001 reste historique)..
+
+- **12 tests d'annotation**, **13 tests du banc** et **19 tests de sélection**
+  réussis. Les tests d'annotation sont rejoués avec les avertissements de
+  ressources traités comme erreurs.
+- Dans Edge hors écran : contour, clic positif, fin, sauvegarde, reprise,
+  export et lecture par les témoins du banc, annulation et retour en brouillon.
+  Le navigateur est fermé et le thread serveur rejoint à la fin du test.
+- Accès sans jeton ou origine externe refusés ; chemins arbitraires non servis,
+  sources hors racine autorisée refusées par le constructeur du catalogue.
+- Une photo du pilote de **4 640 × 6 960 pixels** s'ouvre dans l'interface,
+  avec canevas à cette taille et sans erreur JavaScript : environ 2,87 s dans
+  cet essai unique. La conversion/émission PNG côté Python prend environ 2,09 s,
+  pour un pic processus de **597 Mio** ; la mémoire totale du navigateur n'est
+  pas mesurée. Aucun masque naturel n'est créé par ce contrôle.
+- Le lanceur réutilise son serveur existant au lieu d'en démarrer un autre
+  quand catalogue et sortie correspondent.
+
+Le banc refuse désormais les séances `reserve` par défaut ; leur ouverture
+nécessite `--allow-reserve` pour une évaluation finale convenue. La cohérence
+des clics et des étiquettes est contrôlée sur la référence originale avant
+réduction, pour ne pas masquer une erreur d'annotation par le rééchantillonnage.
+
+### État courant
+
+L'outil est prêt pour annoter d'abord **cinq objets de développement**, afin de
+vérifier la prise en main et la définition des cibles, puis constituer le lot
+d'environ cent objets. Aucune annotation humaine complète n'est encore reçue.
+D2 reste non qualifié ; ni entraînement ni D3 ne sont lancés. Le travail est
+consigné localement, sans publication, fusion vers `dev` ou tag. L'utilisateur
+demande ensuite la mise en veille du PC à la fin du travail.

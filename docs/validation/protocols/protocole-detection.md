@@ -37,6 +37,12 @@ faire relire les bords difficiles. Le banc ignore les pixels incertains dans
 l'IoU et écarte leur voisinage pour la mesure de frontière. Vérifier les clics
 positifs/négatifs sur la référence avant de figer le manifeste.
 
+L'[annotateur manuel local](../tools/annotateur-segmentation.md) prépare ces
+références, conserve les brouillons et exporte le manifeste. Il n'affiche aucun
+résultat du modèle. Commencer par cinq objets de développement pour qualifier
+la prise en main. Une réserve proposée par les métadonnées n'est pas encore une
+réserve relue par scène ; aucune analyse de ses images ne doit servir au réglage.
+
 ## 3. Entrées et témoins gelés
 
 Le banc redresse l'orientation EXIF, convertit un profil ICC déclaré vers sRGB
@@ -111,6 +117,9 @@ Le manifeste UTF-8 porte `threads`, `max_side`, `data_version`, `campaign` et
 Les chemins relatifs sont résolus par rapport au manifeste. Sans `--checkpoint`,
 seuls les témoins sont évalués. Le banc ne remplace aucun fichier existant ;
 les planches restent locales et leur suppression appartient à l'utilisateur.
+Les cas `split: reserve` sont refusés sans `--allow-reserve`, à réserver à la
+campagne finale autorisée. Les clics sont confrontés au masque original avant
+sa réduction : un clic sur le mauvais label ou une incertitude arrête la mesure.
 
 ## 6. Passage au jalon suivant
 

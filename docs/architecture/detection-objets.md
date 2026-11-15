@@ -106,7 +106,7 @@ du futur modèle ni entraînement lancé à ce stade.
 Gardée séparée de la qualité de reconstruction de B3, comme le demande la feuille de route.
 
 - **Corpus :** les photos de l'utilisateur, séparées par séance et par boîtier, jamais des recadrages d'une
-  même rafale. Une centaine d'objets annotés au pinceau dans IPR suffirait pour D2, répartis en classes de
+  même rafale. Prévoir environ cent objets avec l'[annotateur manuel de banc](../validation/tools/annotateur-segmentation.md) pour le comparatif D2, répartis en classes de
   difficulté : objet net sur fond simple, feuillage et cheveux, objet fin, occlusion, faible lumière, bruit.
 - **Mesures :** IoU et qualité de bord par classe, nombre de clics pour atteindre un seuil, erreur d'angle pour
   les lignes, temps de l'analyse et du clic, mémoire.
@@ -116,6 +116,8 @@ Gardée séparée de la qualité de reconstruction de B3, comme le demande la fe
 ## 7. Ce qu'il me faut de l'utilisateur
 
 1. **Accord sur le périmètre** : clic et lignes d'abord, détection avec classes reportée. **Donné le 5 novembre 2026.**
-2. **Annotation :** une séance pour peindre une centaine d'objets, quand un outil sera prêt. Pas tout de suite.
+2. **Annotation :** outil local prêt le 15 novembre ; commencer par cinq objets
+   de développement pour sa prise en main, puis constituer environ cent objets.
+   Cette quantité vise le comparatif D2, pas la suffisance d'un entraînement depuis zéro.
 3. **Pour finir D1 :** des photos de bâtiments, façades et intérieurs, prises en contre-plongée, et un avis sur les
    propositions une fois raccordées à l'interface.

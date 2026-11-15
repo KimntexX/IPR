@@ -2,6 +2,7 @@
 from pathlib import Path
 import tempfile
 import unittest
+import json
 
 import numpy as np
 from PIL import Image
@@ -102,6 +103,21 @@ class ClickBenchTests(unittest.TestCase):
             with self.assertRaises(FileExistsError):
                 fixtures.create(root)
             self.assertEqual(before, (root/'manifest.json').read_bytes())
+
+    def test_truth_clicks_and_uncertain_labels_are_checked_before_reduction(self):
+        truth=np.zeros((10,10),np.uint8);truth[5,5]=255;truth[2,2]=128
+        bench.validate_reference(truth,[[.5,.5]],[1])
+        for points,labels in [([[.2,.2]],[1]),([[.1,.1]],[1]),([[.5,.5]],[0])]:
+            with self.assertRaises(ValueError):bench.validate_reference(truth,points,labels)
+        truth[9,9]=2
+        with self.assertRaises(ValueError):bench.validate_reference(truth,[[.5,.5]],[1])
+
+    def test_reserved_session_requires_explicit_final_evaluation(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);manifest=root/'manifest.json'
+            manifest.write_text(json.dumps({'cases':[{'split':'reserve'}]}))
+            with self.assertRaisesRegex(ValueError,'allow-reserve'):
+                bench.run(manifest,root/'result.json',checkpoint='not-loaded.pt')
 
 
 if __name__ == '__main__':
