@@ -112,3 +112,58 @@ Lues le 5 novembre 2026 dans les dépôts, sans aucun téléchargement de poids 
 
 Le corpus, l'annotation et les droits d'entraînement de ces modèles restent à lire avant D2. Ces lignes ne sont pas un avis
 juridique.
+
+## 15 novembre 2026 — Reprise B5 D2 et réception de SAM 2.1 tiny
+
+Branche `patch_detection`, worktree dédié créé depuis `dev` `919186f`.
+Le redressement D1 reste distinct de la segmentation au clic D2. Le travail
+de Claude sur les profils/LCP et les noirs reste hors de ce chantier.
+
+Après clarification du rôle des modèles existants, l'utilisateur autorise
+explicitement le téléchargement du modèle proposé. SAM 2.1 tiny sert d'étalon
+préentraîné pour mesurer qualité et coût avant de choisir notre apprentissage ;
+sa réception ne constitue ni l'entraînement d'un modèle IPR, ni une décision
+de l'intégrer au produit. La sélection classique par couleur et luminance
+reste le témoin obligatoire. MobileSAM et EfficientSAM ne sont pas téléchargés.
+
+### Provenance et contrôle de réception
+
+Le [script officiel](https://github.com/facebookresearch/sam2/blob/main/checkpoints/download_ckpts.sh)
+donne le fichier `sam2.1_hiera_tiny.pt`, version de poids du 29 septembre 2024.
+Le [README officiel](https://github.com/facebookresearch/sam2#license) déclare
+le code et les checkpoints sous Apache-2.0. Déclaration relue le 15 novembre ;
+elle ne remplace pas l'étude des données d'entraînement et des conditions de
+redistribution avant une livraison d'IPR.
+
+Le fichier reçu fait **156 008 466 octets (148,78 Mio)**. Cette taille mesurée
+remplace, pour cet artefact précis, l'estimation de seconde main de 78 Mo citée
+dans la préparation initiale. Il est conservé seulement sous
+`build-patch_detection/models/`, ignoré par Git. Aucune photo n'est envoyée.
+
+SHA-256 local :
+`7402e0d864fa82708a20fbd15bc84245c2f26dff0eb43a4b5b93452deb34be69`.
+Il s'agit d'une empreinte de réception ; aucune empreinte publiée séparément
+par Meta n'a été vérifiée. La lecture CPU par
+`torch.load(..., weights_only=True)` réussit : 471 tenseurs, 38 962 754 éléments
+stockés (pas un décompte vérifié des seuls paramètres entraînables).
+
+Preuve canonique :
+[b5-sam21-tiny-receipt-v001-20261115T205229Z.json](../raw/b5-sam21-tiny-receipt-v001-20261115T205229Z.json).
+L'environnement neuronal existant est inspecté sans modification : PyTorch
+2.9.1 CPU, paquet `sam2` absent dans cet environnement. Aucun essai d'inférence
+n'est revendiqué et aucune conclusion de qualité ou de latence n'est tirée.
+
+### Prochaine étape
+
+Préparer un environnement de banc isolé et versionné, les adaptateurs d'entrée
+et le témoin couleur/luminance, puis les premiers cas de segmentation au clic.
+Séparer analyse de l'image et réponse aux clics, documenter résolution, domaine
+couleur, mémoire et latence à huit threads. Les photos de l'utilisateur restent
+locales et regroupées par séance/boîtier ; annotations et réserve indépendante
+doivent précéder toute conclusion comparative. Une démonstration non annotée
+ne qualifie pas D2. D3 réutilisera ONNX Runtime déjà livré avec B4, sans nouveau
+moteur d'inférence ni généralisation des hypothèses Bayer du débruitage aux
+entrées RGB de segmentation.
+
+Aucune intégration dans IPR, publication, fusion vers `dev` ni création de tag
+n'est effectuée à ce jalon.
