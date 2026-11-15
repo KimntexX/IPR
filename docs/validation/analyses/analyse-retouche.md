@@ -242,3 +242,48 @@ La suppression reste acceptée par l'utilisateur ; les autres réserves de
 l'[issue #28](https://github.com/KimntexX/IPR/issues/28) restent ouvertes.
 Aucun changement de rendu supplémentaire, fusion, tag ni publication n'est
 effectué pour cette mesure autonome.
+
+## 15 novembre 2026 — Parcours guidé du tampon et du correcteur
+
+L'utilisateur signale ne pas parvenir à utiliser le Tampon après la sélection
+de la zone. Le mode « Déplacer la source » ne capturait que sa petite poignée,
+désactivait le pinceau et ne rendait pas explicite le retour à la peinture.
+La validation visuelle du Tampon et du Correcteur reste donc ouverte.
+
+Après intégration de `dev` `99748a5` dans `patch_object_removal`, le parcours QML
+devient : peindre la cible, puis cliquer sur l'endroit à copier. Le premier trait
+du Tampon ou du Correcteur ouvre automatiquement ce choix. Un clic dans la
+photo ou un glissement de la poignée applique la source au relâchement et rend
+le pinceau disponible. Un clic dans les marges ne choisit aucune source.
+Le calcul photographique et le format de recette ne sont pas modifiés par
+ce changement d'interaction.
+
+Les deux repères « Cible » et « Source », reliés par un trait, restent visibles
+pendant l'édition. « Choisir la source » rouvre son choix ; « Peindre la cible »
+reprend le pinceau en conservant la source proposée. « Terminer » retire les
+repères et libère la navigation, sans supprimer la retouche : sa ligne permet
+de la sélectionner à nouveau. Le guide utilisateur français décrit ce parcours.
+
+### Qualification et état courant
+
+Build Release MSVC/Qt 6.11.2 réussi et lancement `--smoke-test` terminé avec
+le code 0. Les **quatre suites ciblées** passent : `retouchTests`,
+`editorRetouchTests`, `retouchQmlTests` et `masksQmlTests`.
+Le test QML envoie de vrais événements de souris au composant de superposition :
+clic dans les marges refusé, choix loin de la poignée accepté, aucun trait
+supplémentaire créé, retour au pinceau et annulation/rétablissement de la source.
+Sont aussi contrôlés le cadre après rotation, la sortie explicite de l'outil,
+la conservation de la correction et le parcours du Correcteur.
+
+Preuve canonique :
+[retouch-guided-source-v001-20261115T171542Z.json](../raw/retouch-guided-source-v001-20261115T171542Z.json).
+Ces contrôles hors écran sur une image PNG synthétique ne constituent pas une
+acceptation ergonomique de l'utilisateur. La campagne numérique à deux
+résolutions du 14 novembre reste datée de son moteur, sans être présentée comme
+rejouée après l'intégration de `dev`.
+
+Prochain contrôle : utiliser le nouveau build de `patch_object_removal` sur une
+photo réelle, avec Tampon puis Correcteur, avant de reprendre la validation
+cible/source après géométrie, réouverture et export. L'[issue #28](https://github.com/KimntexX/IPR/issues/28)
+reste ouverte ; aucune publication, fusion vers `dev` ni création de tag n'est
+effectuée pour cette correction locale.

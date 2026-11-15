@@ -22,7 +22,8 @@ Item {
     property real brushSize: 0.03
     property real brushFeather: 0.3
     property alias showZone: zoneCheck.checked
-    property alias placingSource: sourceCheck.checked
+    property bool placingSource: false
+    readonly property bool hasPaintedZone: current !== null && current.strokes > 0
     property bool syncing: false
 
     readonly property var kinds: [
@@ -31,7 +32,7 @@ Item {
         { key: "heal", label: qsTr("Corriger"),
           note: qsTr("Peignez la zone : elle prend la texture d'un autre endroit, à la lumière de ses alentours. Idéal pour une poussière ou un petit défaut.") },
         { key: "clone", label: qsTr("Tampon"),
-          note: qsTr("Peignez la zone : elle reçoit telle quelle une copie d'un autre endroit, que vous pouvez déplacer.") }
+          note: qsTr("Peignez la zone à remplacer, puis cliquez sur l'endroit à copier. Le résultat s'applique automatiquement.") }
     ]
     function labelOf(kind) {
         for (const entry of kinds) {
@@ -55,8 +56,13 @@ Item {
             return null
         const frame = { frameToCanvas: current.frameToCanvas, canvasToFrame: current.canvasToFrame,
                         frameAspect: current.frameAspect }
+        if (hasSource && hasPaintedZone) {
+            frame.target = [current.centerX, current.centerY]
+            frame.source = [current.centerX + current.sourceX, current.centerY + current.sourceY]
+        }
         if (placingSource && hasSource)
-            return Object.assign(frame, { kind: "point", center: [current.centerX + current.sourceX, current.centerY + current.sourceY] })
+            return Object.assign(frame, { kind: "point", pickAnywhere: true,
+                center: [current.centerX + current.sourceX, current.centerY + current.sourceY] })
         return Object.assign(frame, { kind: "brush" })
     }
 
@@ -76,13 +82,19 @@ Item {
 
     // What the viewport draws, already on the normalized canvas.
     function applyStroke(points) {
-        if (current !== null)
-            editor.addRetouchStroke(selected, points, brushSize, brushFeather)
+        if (current === null || placingSource || points.length === 0)
+            return
+        const chooseSource = hasSource && !hasPaintedZone
+        editor.addRetouchStroke(selected, points, brushSize, brushFeather)
+        if (chooseSource && hasPaintedZone)
+            placingSource = true
     }
 
     function applyShape(values) {
-        if (current !== null && values.center !== undefined)
+        if (hasSource && hasPaintedZone && values.center !== undefined) {
             editor.setRetouchSource(selected, values.center[0] - current.centerX, values.center[1] - current.centerY)
+            placingSource = false
+        }
     }
 
     // An undo can take away the retouch in hand.
@@ -93,11 +105,15 @@ Item {
         opacityControl.value = root.current ? root.current.opacity * 100 : 100
         root.syncing = false
     })
-    onSelectedChanged: Qt.callLater(function () {
-        root.syncing = true
-        opacityControl.value = root.current ? root.current.opacity * 100 : 100
-        root.syncing = false
-    })
+    onSelectedChanged: {
+        placingSource = false
+        Qt.callLater(function () {
+            root.syncing = true
+            opacityControl.value = root.current ? root.current.opacity * 100 : 100
+            root.syncing = false
+        })
+    }
+    onCurrentChanged: if (!hasSource || !hasPaintedZone) placingSource = false
 
     // The zone shows only while this tab is open, and on demand.
     Binding {
@@ -220,6 +236,15 @@ Item {
                     objectName: "retouchHint"
                     text: root.current ? root.noteOf(root.current.kind) : ""
                 }
+                SectionNote {
+                    objectName: "retouchStep"
+                    visible: root.hasSource
+                    text: !root.hasPaintedZone
+                        ? qsTr("1. Peignez sur la photo la zone à remplacer.")
+                        : root.placingSource
+                            ? qsTr("2. Cliquez sur la photo à l'endroit à copier, ou faites glisser le repère Source. La correction est appliquée au relâchement.")
+                            : qsTr("Résultat appliqué. Peignez pour compléter la cible, choisissez une autre source ou cliquez sur Terminer.")
+                }
                 PreferenceCheckBox {
                     id: zoneCheck
                     objectName: "retouchShowZone"
@@ -227,13 +252,24 @@ Item {
                     text: qsTr("Afficher la zone")
                     textColor: root.textColor
                 }
-                PreferenceCheckBox {
-                    id: sourceCheck
-                    objectName: "retouchPlaceSource"
+                RowLayout {
                     Layout.fillWidth: true
                     visible: root.hasSource
-                    text: qsTr("Déplacer la source")
-                    textColor: root.textColor
+                    PreferenceButton {
+                        objectName: "retouchPaintTarget"
+                        Layout.fillWidth: true
+                        text: qsTr("Peindre la cible")
+                        font.bold: !root.placingSource
+                        onClicked: root.placingSource = false
+                    }
+                    PreferenceButton {
+                        objectName: "retouchPlaceSource"
+                        Layout.fillWidth: true
+                        text: qsTr("Choisir la source")
+                        enabled: root.hasPaintedZone
+                        font.bold: root.placingSource
+                        onClicked: root.placingSource = true
+                    }
                 }
                 AdjustmentControl {
                     objectName: "retouchBrushSize"
@@ -272,6 +308,12 @@ Item {
                     resetValue: 100
                     adjustmentEnabled: root.current !== null
                     onValueEdited: if (!root.syncing) root.editor.setRetouchOpacity(root.selected, value / 100)
+                }
+                PreferenceButton {
+                    objectName: "retouchFinish"
+                    Layout.fillWidth: true
+                    text: qsTr("Terminer")
+                    onClicked: { root.placingSource = false; root.selected = -1 }
                 }
             }
         }
