@@ -317,3 +317,25 @@ Les contrôles automatisés de persistance et d'export restent acquis ; ce retou
 n'ajoute pas de description d'une vérification manuelle distincte de ces parcours.
 L'[issue #28](https://github.com/KimntexX/IPR/issues/28) reste ouverte pour les
 limites du groupe. Cette consignation ne publie ni ne fusionne la branche.
+
+### Retour utilisateur du 15 novembre — Parcours transversaux acceptés
+
+Après proposition des quatre contrôles transversaux, l'utilisateur confirme :
+« ok, j'ai tout check et tout est bon ». Cet accord couvre la sauvegarde et
+réouverture des retouches, l'annulation/rétablissement des retouches et de la
+géométrie, la comparaison visuelle de l'export avec le rendu IPR, et la
+combinaison retouches/masques après rotation et recadrage.
+
+Ces parcours sont donc acceptés à l'usage sur les photos vérifiées par
+l'utilisateur. Les fichiers, boîtiers et valeurs exactes ne sont pas précisés ;
+aucune identité numérique aperçu/export ni généralisation à tous les contenus
+n'est déduite de cet accord. Les différences mesurées le 14 novembre restent
+des observations numériques historiques, sans bloquer cette acceptation visuelle.
+
+Le lot de suivi géométrique et de parcours des trois outils de retouche est
+validé visuellement. L'amélioration ergonomique reste demandée ; les limites
+de reconstruction et la qualification plus large des performances demeurent
+suivies par l'[issue #28](https://github.com/KimntexX/IPR/issues/28).
+La prochaine validation proposée porte sur le zoom pleine résolution et la
+comparaison avant/après. Aucune publication, fusion vers `dev` ni création de
+tag n'est effectuée par cette consignation.
