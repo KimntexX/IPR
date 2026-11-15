@@ -84,10 +84,12 @@
     "selection": "test_build_windows.py",
     "color_mixer_analysis": "test_analyse_color_mixer.py",
     "noise_analysis": "test_analyse_noise.py",
+    "click_segmentation": "test_click_segmentation.py",
     "foundation_parity": "test_audit_foundation_parity.py",
     "base_colorimetry_analysis": "test_analyse_base_colorimetrique.py"
   },
   "rules": [
+    {"patterns": ["tests/click_segmentation.py", "tests/segmentation_corpus.py", "tests/test_click_segmentation.py"], "tests": [], "python": ["click_segmentation"]},
     {"patterns": ["scripts/github_build.py", "tests/test_github_build.py"], "tests": [], "python": ["github_build", "ci_deployment", "delivery_policy"]},
     {"patterns": ["scripts/release_github.py", "tests/test_release_github.py"], "tests": [], "python": ["release_github", "delivery_policy", "promote_main"]},
     {"patterns": ["scripts/promote_main.py", "packaging/main-allowlist.txt", "tests/test_promote_main.py"], "tests": [], "python": ["promote_main"]},
