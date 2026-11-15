@@ -282,8 +282,24 @@ acceptation ergonomique de l'utilisateur. La campagne numérique à deux
 résolutions du 14 novembre reste datée de son moteur, sans être présentée comme
 rejouée après l'intégration de `dev`.
 
-Prochain contrôle : utiliser le nouveau build de `patch_object_removal` sur une
+Contrôle proposé à ce stade : utiliser le nouveau build de `patch_object_removal` sur une
 photo réelle, avec Tampon puis Correcteur, avant de reprendre la validation
 cible/source après géométrie, réouverture et export. L'[issue #28](https://github.com/KimntexX/IPR/issues/28)
 reste ouverte ; aucune publication, fusion vers `dev` ni création de tag n'est
 effectuée pour cette correction locale.
+
+### Retour utilisateur du 15 novembre — Tampon fonctionnel et ancré
+
+Après le parcours guidé du commit `2ece40a`, l'utilisateur confirme :
+« ok, il faudra qu'on améliore cela mais le tampon marche et est bien ancré
+dans la géométrie ».
+
+Le fonctionnement du Tampon et son ancrage géométrique sont donc acceptés
+visuellement. L'ergonomie reste à améliorer ; ce retour ne clôt pas cette
+réserve. Il ne précise ni la scène ni les transformations testées et ne vaut
+pas confirmation distincte de l'export, de la réouverture ou du Correcteur.
+La suppression conserve son accord précédent. Le prochain contrôle distinct
+porte sur le Correcteur et sa source après transformation, puis sur les
+parcours de persistance/export qui ne sont pas explicitement confirmés.
+L'[issue #28](https://github.com/KimntexX/IPR/issues/28) reste ouverte pour ces
+limites. Cet accord n'ajoute aucune autorisation de publication ou de fusion.
