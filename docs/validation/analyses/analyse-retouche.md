@@ -303,3 +303,17 @@ porte sur le Correcteur et sa source après transformation, puis sur les
 parcours de persistance/export qui ne sont pas explicitement confirmés.
 L'[issue #28](https://github.com/KimntexX/IPR/issues/28) reste ouverte pour ces
 limites. Cet accord n'ajoute aucune autorisation de publication ou de fusion.
+
+### Retour utilisateur du 15 novembre — Correcteur approuvé
+
+L'utilisateur confirme ensuite : « j'approuve aussi le correcteur ».
+Le Correcteur rejoint donc la suppression et le Tampon parmi les outils
+acceptés visuellement dans l'état présenté. Aucun détail de scène ou de
+transformation supplémentaire n'est déduit de cet accord.
+
+L'amélioration ergonomique demandée pour le parcours de retouche reste ouverte,
+ainsi que les réserves de reconstruction, de détail aperçu/export et de latence.
+Les contrôles automatisés de persistance et d'export restent acquis ; ce retour
+n'ajoute pas de description d'une vérification manuelle distincte de ces parcours.
+L'[issue #28](https://github.com/KimntexX/IPR/issues/28) reste ouverte pour les
+limites du groupe. Cette consignation ne publie ni ne fusionne la branche.
