@@ -8,6 +8,7 @@ import io
 import json
 from pathlib import Path
 import platform
+import statistics
 import time
 
 import numpy as np
@@ -147,11 +148,21 @@ class Sam21:
         import torch
         from sam2.build_sam import build_sam2
         from sam2.sam2_image_predictor import SAM2ImagePredictor
+        import importlib.metadata
+        import inspect
+        import sam2
         torch.set_num_threads(threads)
         torch.set_num_interop_threads(1)
         self.torch = torch
         self.predictor = SAM2ImagePredictor(build_sam2("configs/sam2.1/sam2.1_hiera_t.yaml",
             str(Path(checkpoint).resolve()), device="cpu", apply_postprocessing=False))
+        self.metadata = {"torch": torch.__version__,
+            "torchvision": importlib.metadata.version("torchvision"),
+            "sam2": importlib.metadata.version("SAM-2"),
+            "config": "configs/sam2.1/sam2.1_hiera_t.yaml",
+            "config_sha256": sha256(Path(sam2.__file__).parent/"configs/sam2.1/sam2.1_hiera_t.yaml"),
+            "predictor_source_sha256": sha256(inspect.getfile(SAM2ImagePredictor)),
+            "postprocessing": False, "hole_and_sprinkle_area": 0}
 
     def prepare(self, rgb):
         with self.torch.inference_mode():
@@ -183,9 +194,11 @@ def run(manifest_path, output, checkpoint=None, preview_dir=None):
         raise ValueError("Bench budget exceeded")
     import psutil
     available = psutil.virtual_memory().available
-    if available < 3 * 1024**3:
+    if checkpoint and available < 3 * 1024**3:
         raise MemoryError("Need 3 GiB available RAM before starting SAM bench")
+    started = time.perf_counter()
     model = Sam21(checkpoint, threads) if checkpoint else None
+    load_ms = (time.perf_counter()-started)*1000 if model else None
     rows = []
     for case in cases:
         path = (manifest_path.parent / case["image"]).resolve()
@@ -207,17 +220,29 @@ def run(manifest_path, output, checkpoint=None, preview_dir=None):
         for mode in ["luminance", "color", "combined"] + (["sam21_tiny"] if model else []):
             start = time.perf_counter()
             if mode == "sam21_tiny":
-                mask, info = model.predict(rgb, points, labels)
+                timings = []
+                reference = None
+                for repeat in range(3):
+                    tick = time.perf_counter()
+                    mask, info = model.predict(rgb, points, labels)
+                    timings.append((time.perf_counter()-tick)*1000)
+                    if reference is not None and not np.array_equal(reference, mask):
+                        raise ValueError("Repeated CPU predictions changed the binary mask")
+                    reference = mask.copy()
             else:
                 mask, info = range_mask(rgb, points, labels, mode), {}
             elapsed = (time.perf_counter()-start)*1000
+            samples = timings if mode == "sam21_tiny" else [elapsed]
+            elapsed = statistics.median(samples)
             memory = psutil.Process().memory_info()
             row = {"case_id": case["id"], "mode": mode, "image_name": path.name,
                 "image_sha256": sha256(path), **provenance, "session": case.get("session"),
                 "camera": case.get("camera"), "split": case.get("split", "unassigned"),
                 "difficulty": case.get("difficulty", "unannotated"),
+                "diagnostic_target": case.get("diagnostic_target"),
                 "points": points.tolist(), "labels": labels.tolist(), "prepare_ms": prepare_ms if mode=="sam21_tiny" else None,
-                "predict_ms": elapsed, "foreground_fraction": float(mask.mean()), **info,
+                "predict_ms": elapsed, "predict_samples_ms": samples,
+                "foreground_fraction": float(mask.mean()), **info,
                 "process_rss_bytes": memory.rss,
                 "process_peak_wset_bytes": getattr(memory, "peak_wset", None),
                 "metrics": metrics(mask, truth, valid) if truth is not None else None,
@@ -233,16 +258,18 @@ def run(manifest_path, output, checkpoint=None, preview_dir=None):
                     Image.fromarray(tinted).save(stream, format="PNG")
             print(case["id"], mode, round(elapsed, 1), "ms", flush=True)
     import datetime
-    data = {"schema_version": 1, "data_version": "v001",
+    data = {"schema_version": 1, "data_version": manifest.get("data_version", "v001"),
+        "campaign": manifest.get("campaign", "click-segmentation"),
         "created_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
         "manifest_sha256": sha256(manifest_path), "probe_sha256": sha256(__file__),
         "model_sha256": sha256(checkpoint) if checkpoint else None,
+        "model": model.metadata if model else None, "model_load_ms": load_ms,
         "environment": {"python": platform.python_version(), "platform": platform.platform(),
             "numpy": np.__version__, "threads": threads, "model_device": "cpu", "model_precision": "float32",
             "available_memory_at_start_bytes": available},
         "witness": {"luma_half_width": .08, "chroma_radius": .12, "domain": "linear sRGB",
             "topology": "4-connected components touching positive seeds"},
-        "limits": ["No quality score without human/synthetic truth", "One timing per case, not a latency qualification",
+        "limits": ["No quality score without human/synthetic truth", "Three cached model calls per case, one witness call; not an IPR latency qualification",
             "Range witness is a bench reference, not production IPR parity", "SAM default hole/sprinkle correction disabled",
             "Manifest partitions are declarations, not yet a qualified independent corpus"], "records": rows}
     write_json(output, data)

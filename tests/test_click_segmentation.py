@@ -8,6 +8,7 @@ from PIL import Image
 
 import click_segmentation as bench
 import segmentation_corpus as corpus
+import make_segmentation_fixtures as fixtures
 
 
 class ClickBenchTests(unittest.TestCase):
@@ -91,6 +92,16 @@ class ClickBenchTests(unittest.TestCase):
             self.assertEqual(len(inventory['records']), 4)
             self.assertEqual(len(manifest['cases']), 1)
             self.assertEqual(sum(row['session'] is None for row in inventory['records']), 2)
+
+    def test_synthetic_fixture_generation_preserves_existing_files(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)/'fixtures'
+            fixtures.create(root)
+            self.assertEqual(len(list(root.glob('*-truth.png'))), 3)
+            before = (root/'manifest.json').read_bytes()
+            with self.assertRaises(FileExistsError):
+                fixtures.create(root)
+            self.assertEqual(before, (root/'manifest.json').read_bytes())
 
 
 if __name__ == '__main__':

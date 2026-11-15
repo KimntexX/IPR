@@ -1,0 +1,124 @@
+# Protocole B5 — lignes et segmentation au clic
+
+État au 15 novembre 2026 : D1 intégré ; banc D2 disponible, qualification naturelle
+non acquise. [Plan](../../architecture/detection-objets.md),
+[rapport unique](../analyses/analyse-detection.md), [socle commun](protocole-commun.md).
+Les JSON sous `../raw/` font autorité. Ce protocole ne lance aucun téléchargement.
+
+## 1. Séparer les tâches
+
+Pour D1, conserver les contrôles des lignes et les limites du rapport : une
+rotation connue mesure la répétabilité, pas la bonne orientation d'une scène.
+Pour D2, comparer les masques d'un même objet à partir des mêmes clics. La
+reconnaissance d'une classe et la reconstruction de la zone supprimée sont
+des tâches distinctes. Un objet ou une partie d'objet doivent être nommés avant
+les mesures : « personne entière » et « vêtement » ne désignent pas la même cible.
+
+## 2. Corpus et annotation
+
+Utiliser les photos autorisées, localement. L'inventaire JPEG du banc lit les
+en-têtes ; il ne qualifie ni les RAW ni un rendu neutre IPR. Il regroupe par
+boîtier et jour EXIF, sans utiliser la date de modification comme remplacement.
+Les variantes d'un même jour restent ensemble, même dans plusieurs dossiers.
+Avant une évaluation indépendante, vérifier manuellement les regroupements :
+des scènes liées sur plusieurs jours doivent aussi rester dans le même lot.
+
+Prévoir environ cent objets pour le comparatif initial, en couvrant fonds
+simples, faible contraste, textures, cheveux/feuillage, éléments fins, occlusions
+et faible lumière. Ce volume ne constitue pas une justification suffisante pour
+entraîner un réseau de segmentation depuis zéro. Réserver des séances entières
+avant les choix de paramètres ; les six scènes exploratoires déjà regardées
+ne sont pas une réserve. Garder la répartition par boîtier visible dans les résultats.
+
+Une référence est un PNG mono-canal à la taille de la source **orientée** :
+0 = arrière-plan, 255 = objet, 128 = annotation incertaine. Peindre sans suivre
+la prédiction du candidat évalué. Identifier l'objet voulu et ses ambiguïtés ;
+faire relire les bords difficiles. Le banc ignore les pixels incertains dans
+l'IoU et écarte leur voisinage pour la mesure de frontière. Vérifier les clics
+positifs/négatifs sur la référence avant de figer le manifeste.
+
+## 3. Entrées et témoins gelés
+
+Le banc redresse l'orientation EXIF, convertit un profil ICC déclaré vers sRGB
+par LittleCMS, puis réduit au maximum à 1 024 pixels sur le grand côté, par
+Lanczos. Sans ICC, l'hypothèse sRGB est déclarée. Tous les candidats reçoivent
+la même image RGB ; cette entrée n'est pas le master linéaire Rec.2020 d'IPR.
+
+Les clics sont normalisés dans `[0,1[`, après orientation ; étiquettes 1 =
+positif et 0 = négatif, avec au moins un positif. Déclarer la liste avant
+l'évaluation ; toute correction de clic crée une nouvelle campagne et demeure
+exploratoire si elle suit la lecture des résultats.
+
+Trois témoins sont fournis : plage de luminance linéaire sRGB (demi-largeur
+0,08), plage de couleur (rayon 0,12 dans `RGB linéaire − luminance`), et leur
+intersection. Chaque clic fournit un centre de plage ; les plages positives
+s'unissent, les négatives sont soustraites. Garder ensuite les composantes
+4-connexes touchant les clics positifs. Ces paramètres ne sont pas optimisés
+par photo. Ce témoin n'est pas une copie certifiée des plages de production.
+Son parcours Python n'est pas une référence de vitesse du moteur C++.
+
+SAM 2.1 tiny est un étalon préentraîné, pas un modèle IPR appris sur ces photos.
+Choisir parmi ses trois propositions celle dont le score prédit est le plus
+haut, sans consulter la référence. Ce score n'est pas une probabilité calibrée.
+Désactiver le post-traitement adaptatif et les corrections de trous/îlots pour
+la première série, en le déclarant. Aucun seuil d'abstention qualité n'est encore
+qualifié ; il devra être fixé sur le lot de développement avant la réserve.
+
+## 4. Mesures et contrôles
+
+Conserver par objet et par candidat : sources et empreintes, clics, résolution,
+domaine couleur, logiciel/modèle/configuration, session/boîtier, IoU, F de
+frontière et temps. La frontière utilise quatre voisins, avec une tolérance
+de deux pixels à la résolution d'analyse, donc une fenêtre de correspondance
+de cinq pixels. Une référence vide ne devient pas une réussite parfaite.
+Sans annotation, enregistrer `metrics: null` : une belle planche ne mesure pas l'IoU.
+
+Séparer chargement du modèle, encodage initial et réponse au clic. Sur CPU,
+fixer PyTorch à huit threads et un thread d'interopération ; fixer aussi les
+variables OMP/MKL/OpenBLAS à huit avant le processus. Mesurer trois réponses
+au même clic avec l'encodage conservé et vérifier la stabilité du masque.
+Conserver chaque durée, la médiane, la mémoire résidente et le pic processus.
+Le pic inclut lecture JPEG et rétention de l'allocateur ; il n'est pas la seule
+taille du réseau. Refuser le démarrage neuronal avec moins de 3 Gio disponibles.
+
+La cible existante de réponse au clic est 250 ms, distincte du coût d'analyse.
+Les premiers essais hors IPR ne qualifient ni l'IHM ni ONNX/DirectML.
+Publier les distributions par difficulté et séance, sans remplacer les échecs
+par une moyenne. Contrôler aussi le maintien des détails fins et le nombre de
+clics nécessaires sur des séquences prédéfinies.
+
+## 5. Reproduction du banc local
+
+Environnement dédié, Python 3.14 dans la première campagne Windows, poids
+autorisés déjà présents dans `build-patch_detection/models/`. Le code officiel
+SAM2 est épinglé à `2b90b9f5ceec907a1c18123530e92e794ad901a4` dans le dossier
+local ignoré `build-patch_detection/vendor/sam2`. Installer les versions de
+`tests/segmentation-requirements.txt`, puis le code local avec
+`SAM2_BUILD_CUDA=0`, sans les extras notebooks/démo et sans paquet OpenCV.
+Les autres environnements et le moteur d'IPR restent inchangés.
+
+```powershell
+./build-patch_detection/venv/Scripts/python.exe -m unittest discover -s tests -p test_click_segmentation.py
+./build-patch_detection/venv/Scripts/python.exe tests/make_segmentation_fixtures.py build-patch_detection/synthetic-NOUVEAU
+$env:OMP_NUM_THREADS='8'; $env:MKL_NUM_THREADS='8'; $env:OPENBLAS_NUM_THREADS='8'
+$env:HF_HUB_OFFLINE='1'
+./build-patch_detection/venv/Scripts/python.exe tests/click_segmentation.py chemin/manifeste.json docs/validation/raw/b5-click-vNNN-HORODATAGE.json --checkpoint build-patch_detection/models/sam2.1_hiera_tiny.pt --preview-dir build-patch_detection/revue-NOUVELLE
+```
+
+Le manifeste UTF-8 porte `threads`, `max_side`, `data_version`, `campaign` et
+`cases`. Chaque cas contient `id`, `image`, `points`, `labels`, `session`,
+`camera`, `split` et `difficulty` ; `truth` désigne facultativement la référence.
+Les chemins relatifs sont résolus par rapport au manifeste. Sans `--checkpoint`,
+seuls les témoins sont évalués. Le banc ne remplace aucun fichier existant ;
+les planches restent locales et leur suppression appartient à l'utilisateur.
+
+## 6. Passage au jalon suivant
+
+Les contrôles synthétiques vérifient les métriques et illustrent des compromis,
+sans qualifier une segmentation naturelle. D2 reste ouvert jusqu'aux annotations,
+à la réserve indépendante et à la décision de qualité. D3 doit réutiliser ONNX
+Runtime livré par B4, avec des adaptateurs RGB/coordonnées propres, un cache
+d'encodage borné et une annulation ; il ne doit pas réutiliser les hypothèses
+Bayer du débruitage. L'apprentissage du modèle IPR reste une étape à décider
+avec les données et annotations appropriées ; aucun entraînement n'est lancé
+par ce banc de comparaison.

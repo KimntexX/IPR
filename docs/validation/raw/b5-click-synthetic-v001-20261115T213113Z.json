@@ -1,0 +1,611 @@
+{
+  "schema_version": 1,
+  "data_version": "v001",
+  "campaign": "b5-click-synthetic-contracts",
+  "created_utc": "2026-11-15T21:31:22.241726+00:00",
+  "manifest_sha256": "9a35e681918ff4072e5c0f802e32514f23648af557ad6fc32a1747597c89c110",
+  "probe_sha256": "bb9c5c455bd97d2e3c3221a532c3a0f17a18a9422d206516839c320a4cd4b3e8",
+  "model_sha256": "7402e0d864fa82708a20fbd15bc84245c2f26dff0eb43a4b5b93452deb34be69",
+  "model": {
+    "torch": "2.9.1+cpu",
+    "torchvision": "0.24.1+cpu",
+    "sam2": "1.0",
+    "config": "configs/sam2.1/sam2.1_hiera_t.yaml",
+    "config_sha256": "9eb1c5e9db577925464492ccbbf6810731bcbbde31325fb8d297d78c3eb5d9dc",
+    "predictor_source_sha256": "edd7281ec91bea1c5c9ee498b09c823b534fe31e36fc3dfbe7696e6d7a216bef",
+    "postprocessing": false,
+    "hole_and_sprinkle_area": 0
+  },
+  "model_load_ms": 3487.5821000314318,
+  "environment": {
+    "python": "3.14.3",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "numpy": "2.5.4",
+    "threads": 8,
+    "model_device": "cpu",
+    "model_precision": "float32",
+    "available_memory_at_start_bytes": 4737462272
+  },
+  "witness": {
+    "luma_half_width": 0.08,
+    "chroma_radius": 0.12,
+    "domain": "linear sRGB",
+    "topology": "4-connected components touching positive seeds"
+  },
+  "limits": [
+    "No quality score without human/synthetic truth",
+    "Three cached model calls per case, one witness call; not an IPR latency qualification",
+    "Range witness is a bench reference, not production IPR parity",
+    "SAM default hole/sprinkle correction disabled",
+    "Manifest partitions are declarations, not yet a qualified independent corpus"
+  ],
+  "records": [
+    {
+      "case_id": "separate-disks",
+      "mode": "luminance",
+      "image_name": "separate-disks.png",
+      "image_sha256": "b886bd4332e0fe96ac207984703512390855bd974882f951602d4a296db9f2ef",
+      "oriented_source_size": [
+        512,
+        384
+      ],
+      "analysis_size": [
+        512,
+        384
+      ],
+      "color": "Untagged rendered image assumed sRGB; not a RAW pipeline qualification",
+      "input_icc_sha256": null,
+      "session": "synthetic-controls-v001",
+      "camera": "synthetic",
+      "split": "contract-control",
+      "difficulty": "separate-disks",
+      "diagnostic_target": null,
+      "points": [
+        [
+          0.29296875,
+          0.5
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "prepare_ms": null,
+      "predict_ms": 31.170599977485836,
+      "predict_samples_ms": [
+        31.170599977485836
+      ],
+      "foreground_fraction": 0.06750996907552083,
+      "process_rss_bytes": 826580992,
+      "process_peak_wset_bytes": 1099206656,
+      "metrics": {
+        "iou": 1.0,
+        "boundary_f": 1.0,
+        "valid_pixels": 196608,
+        "boundary_radius_px": 2
+      },
+      "truth_sha256": "7e13b69c1a276606246320832804a5bb20aa02092c9fbd59c2aaa52becff87d6"
+    },
+    {
+      "case_id": "separate-disks",
+      "mode": "color",
+      "image_name": "separate-disks.png",
+      "image_sha256": "b886bd4332e0fe96ac207984703512390855bd974882f951602d4a296db9f2ef",
+      "oriented_source_size": [
+        512,
+        384
+      ],
+      "analysis_size": [
+        512,
+        384
+      ],
+      "color": "Untagged rendered image assumed sRGB; not a RAW pipeline qualification",
+      "input_icc_sha256": null,
+      "session": "synthetic-controls-v001",
+      "camera": "synthetic",
+      "split": "contract-control",
+      "difficulty": "separate-disks",
+      "diagnostic_target": null,
+      "points": [
+        [
+          0.29296875,
+          0.5
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "prepare_ms": null,
+      "predict_ms": 38.69019995909184,
+      "predict_samples_ms": [
+        38.69019995909184
+      ],
+      "foreground_fraction": 0.06750996907552083,
+      "process_rss_bytes": 828264448,
+      "process_peak_wset_bytes": 1099206656,
+      "metrics": {
+        "iou": 1.0,
+        "boundary_f": 1.0,
+        "valid_pixels": 196608,
+        "boundary_radius_px": 2
+      },
+      "truth_sha256": "7e13b69c1a276606246320832804a5bb20aa02092c9fbd59c2aaa52becff87d6"
+    },
+    {
+      "case_id": "separate-disks",
+      "mode": "combined",
+      "image_name": "separate-disks.png",
+      "image_sha256": "b886bd4332e0fe96ac207984703512390855bd974882f951602d4a296db9f2ef",
+      "oriented_source_size": [
+        512,
+        384
+      ],
+      "analysis_size": [
+        512,
+        384
+      ],
+      "color": "Untagged rendered image assumed sRGB; not a RAW pipeline qualification",
+      "input_icc_sha256": null,
+      "session": "synthetic-controls-v001",
+      "camera": "synthetic",
+      "split": "contract-control",
+      "difficulty": "separate-disks",
+      "diagnostic_target": null,
+      "points": [
+        [
+          0.29296875,
+          0.5
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "prepare_ms": null,
+      "predict_ms": 35.584400000516325,
+      "predict_samples_ms": [
+        35.584400000516325
+      ],
+      "foreground_fraction": 0.06750996907552083,
+      "process_rss_bytes": 828395520,
+      "process_peak_wset_bytes": 1099206656,
+      "metrics": {
+        "iou": 1.0,
+        "boundary_f": 1.0,
+        "valid_pixels": 196608,
+        "boundary_radius_px": 2
+      },
+      "truth_sha256": "7e13b69c1a276606246320832804a5bb20aa02092c9fbd59c2aaa52becff87d6"
+    },
+    {
+      "case_id": "separate-disks",
+      "mode": "sam21_tiny",
+      "image_name": "separate-disks.png",
+      "image_sha256": "b886bd4332e0fe96ac207984703512390855bd974882f951602d4a296db9f2ef",
+      "oriented_source_size": [
+        512,
+        384
+      ],
+      "analysis_size": [
+        512,
+        384
+      ],
+      "color": "Untagged rendered image assumed sRGB; not a RAW pipeline qualification",
+      "input_icc_sha256": null,
+      "session": "synthetic-controls-v001",
+      "camera": "synthetic",
+      "split": "contract-control",
+      "difficulty": "separate-disks",
+      "diagnostic_target": null,
+      "points": [
+        [
+          0.29296875,
+          0.5
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "prepare_ms": 991.9318999745883,
+      "predict_ms": 50.30339997028932,
+      "predict_samples_ms": [
+        34.67290004482493,
+        50.66910001914948,
+        50.30339997028932
+      ],
+      "foreground_fraction": 0.06743367513020833,
+      "candidate_scores": [
+        0.3096129596233368,
+        0.9872130751609802,
+        0.7945306301116943
+      ],
+      "chosen_index": 1,
+      "policy": "highest predicted IoU, no ground truth access",
+      "process_rss_bytes": 847593472,
+      "process_peak_wset_bytes": 1099206656,
+      "metrics": {
+        "iou": 0.9988698862352143,
+        "boundary_f": 1.0,
+        "valid_pixels": 196608,
+        "boundary_radius_px": 2
+      },
+      "truth_sha256": "7e13b69c1a276606246320832804a5bb20aa02092c9fbd59c2aaa52becff87d6"
+    },
+    {
+      "case_id": "low-contrast-rectangle",
+      "mode": "luminance",
+      "image_name": "low-contrast-rectangle.png",
+      "image_sha256": "df0da4d448ae3348bff5b31cb655d24fa5c63b1c4acaf4edfbc4852db471ada8",
+      "oriented_source_size": [
+        512,
+        384
+      ],
+      "analysis_size": [
+        512,
+        384
+      ],
+      "color": "Untagged rendered image assumed sRGB; not a RAW pipeline qualification",
+      "input_icc_sha256": null,
+      "session": "synthetic-controls-v001",
+      "camera": "synthetic",
+      "split": "contract-control",
+      "difficulty": "low-contrast-rectangle",
+      "diagnostic_target": null,
+      "points": [
+        [
+          0.44921875,
+          0.4947916666666667
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "prepare_ms": null,
+      "predict_ms": 423.68539999006316,
+      "predict_samples_ms": [
+        423.68539999006316
+      ],
+      "foreground_fraction": 1.0,
+      "process_rss_bytes": 1209806848,
+      "process_peak_wset_bytes": 1218445312,
+      "metrics": {
+        "iou": 0.20345052083333334,
+        "boundary_f": 0,
+        "valid_pixels": 196608,
+        "boundary_radius_px": 2
+      },
+      "truth_sha256": "8576d81b2df98c1adf12309849b57ef9f8c707992d7aaba5c7a0cf4a8db62226"
+    },
+    {
+      "case_id": "low-contrast-rectangle",
+      "mode": "color",
+      "image_name": "low-contrast-rectangle.png",
+      "image_sha256": "df0da4d448ae3348bff5b31cb655d24fa5c63b1c4acaf4edfbc4852db471ada8",
+      "oriented_source_size": [
+        512,
+        384
+      ],
+      "analysis_size": [
+        512,
+        384
+      ],
+      "color": "Untagged rendered image assumed sRGB; not a RAW pipeline qualification",
+      "input_icc_sha256": null,
+      "session": "synthetic-controls-v001",
+      "camera": "synthetic",
+      "split": "contract-control",
+      "difficulty": "low-contrast-rectangle",
+      "diagnostic_target": null,
+      "points": [
+        [
+          0.44921875,
+          0.4947916666666667
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "prepare_ms": null,
+      "predict_ms": 408.7426000041887,
+      "predict_samples_ms": [
+        408.7426000041887
+      ],
+      "foreground_fraction": 1.0,
+      "process_rss_bytes": 1209806848,
+      "process_peak_wset_bytes": 1221623808,
+      "metrics": {
+        "iou": 0.20345052083333334,
+        "boundary_f": 0,
+        "valid_pixels": 196608,
+        "boundary_radius_px": 2
+      },
+      "truth_sha256": "8576d81b2df98c1adf12309849b57ef9f8c707992d7aaba5c7a0cf4a8db62226"
+    },
+    {
+      "case_id": "low-contrast-rectangle",
+      "mode": "combined",
+      "image_name": "low-contrast-rectangle.png",
+      "image_sha256": "df0da4d448ae3348bff5b31cb655d24fa5c63b1c4acaf4edfbc4852db471ada8",
+      "oriented_source_size": [
+        512,
+        384
+      ],
+      "analysis_size": [
+        512,
+        384
+      ],
+      "color": "Untagged rendered image assumed sRGB; not a RAW pipeline qualification",
+      "input_icc_sha256": null,
+      "session": "synthetic-controls-v001",
+      "camera": "synthetic",
+      "split": "contract-control",
+      "difficulty": "low-contrast-rectangle",
+      "diagnostic_target": null,
+      "points": [
+        [
+          0.44921875,
+          0.4947916666666667
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "prepare_ms": null,
+      "predict_ms": 369.94960001902655,
+      "predict_samples_ms": [
+        369.94960001902655
+      ],
+      "foreground_fraction": 1.0,
+      "process_rss_bytes": 1209819136,
+      "process_peak_wset_bytes": 1221636096,
+      "metrics": {
+        "iou": 0.20345052083333334,
+        "boundary_f": 0,
+        "valid_pixels": 196608,
+        "boundary_radius_px": 2
+      },
+      "truth_sha256": "8576d81b2df98c1adf12309849b57ef9f8c707992d7aaba5c7a0cf4a8db62226"
+    },
+    {
+      "case_id": "low-contrast-rectangle",
+      "mode": "sam21_tiny",
+      "image_name": "low-contrast-rectangle.png",
+      "image_sha256": "df0da4d448ae3348bff5b31cb655d24fa5c63b1c4acaf4edfbc4852db471ada8",
+      "oriented_source_size": [
+        512,
+        384
+      ],
+      "analysis_size": [
+        512,
+        384
+      ],
+      "color": "Untagged rendered image assumed sRGB; not a RAW pipeline qualification",
+      "input_icc_sha256": null,
+      "session": "synthetic-controls-v001",
+      "camera": "synthetic",
+      "split": "contract-control",
+      "difficulty": "low-contrast-rectangle",
+      "diagnostic_target": null,
+      "points": [
+        [
+          0.44921875,
+          0.4947916666666667
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "prepare_ms": 925.7494999910705,
+      "predict_ms": 30.619299970567226,
+      "predict_samples_ms": [
+        36.042399995494634,
+        30.289300018921494,
+        30.619299970567226
+      ],
+      "foreground_fraction": 0.20233154296875,
+      "candidate_scores": [
+        0.7044188976287842,
+        0.4334932565689087,
+        0.9849093556404114
+      ],
+      "chosen_index": 2,
+      "policy": "highest predicted IoU, no ground truth access",
+      "process_rss_bytes": 1213517824,
+      "process_peak_wset_bytes": 1221636096,
+      "metrics": {
+        "iou": 0.9945,
+        "boundary_f": 1.0,
+        "valid_pixels": 196608,
+        "boundary_radius_px": 2
+      },
+      "truth_sha256": "8576d81b2df98c1adf12309849b57ef9f8c707992d7aaba5c7a0cf4a8db62226"
+    },
+    {
+      "case_id": "thin-cross",
+      "mode": "luminance",
+      "image_name": "thin-cross.png",
+      "image_sha256": "cb7b067082017c02ca78ced0d674ac5f65f263a2f2f2a949ae71f1cf47941a31",
+      "oriented_source_size": [
+        512,
+        384
+      ],
+      "analysis_size": [
+        512,
+        384
+      ],
+      "color": "Untagged rendered image assumed sRGB; not a RAW pipeline qualification",
+      "input_icc_sha256": null,
+      "session": "synthetic-controls-v001",
+      "camera": "synthetic",
+      "split": "contract-control",
+      "difficulty": "thin-cross",
+      "diagnostic_target": null,
+      "points": [
+        [
+          0.5,
+          0.5
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "prepare_ms": null,
+      "predict_ms": 15.015199955087155,
+      "predict_samples_ms": [
+        15.015199955087155
+      ],
+      "foreground_fraction": 0.018549601236979168,
+      "process_rss_bytes": 1193111552,
+      "process_peak_wset_bytes": 1221636096,
+      "metrics": {
+        "iou": 1.0,
+        "boundary_f": 1.0,
+        "valid_pixels": 196608,
+        "boundary_radius_px": 2
+      },
+      "truth_sha256": "2b7e72b09cc5b5be70df0e07dbfc6df4de8e145b706ee51e43181a016ee6f427"
+    },
+    {
+      "case_id": "thin-cross",
+      "mode": "color",
+      "image_name": "thin-cross.png",
+      "image_sha256": "cb7b067082017c02ca78ced0d674ac5f65f263a2f2f2a949ae71f1cf47941a31",
+      "oriented_source_size": [
+        512,
+        384
+      ],
+      "analysis_size": [
+        512,
+        384
+      ],
+      "color": "Untagged rendered image assumed sRGB; not a RAW pipeline qualification",
+      "input_icc_sha256": null,
+      "session": "synthetic-controls-v001",
+      "camera": "synthetic",
+      "split": "contract-control",
+      "difficulty": "thin-cross",
+      "diagnostic_target": null,
+      "points": [
+        [
+          0.5,
+          0.5
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "prepare_ms": null,
+      "predict_ms": 21.09809999819845,
+      "predict_samples_ms": [
+        21.09809999819845
+      ],
+      "foreground_fraction": 0.018549601236979168,
+      "process_rss_bytes": 1193111552,
+      "process_peak_wset_bytes": 1221636096,
+      "metrics": {
+        "iou": 1.0,
+        "boundary_f": 1.0,
+        "valid_pixels": 196608,
+        "boundary_radius_px": 2
+      },
+      "truth_sha256": "2b7e72b09cc5b5be70df0e07dbfc6df4de8e145b706ee51e43181a016ee6f427"
+    },
+    {
+      "case_id": "thin-cross",
+      "mode": "combined",
+      "image_name": "thin-cross.png",
+      "image_sha256": "cb7b067082017c02ca78ced0d674ac5f65f263a2f2f2a949ae71f1cf47941a31",
+      "oriented_source_size": [
+        512,
+        384
+      ],
+      "analysis_size": [
+        512,
+        384
+      ],
+      "color": "Untagged rendered image assumed sRGB; not a RAW pipeline qualification",
+      "input_icc_sha256": null,
+      "session": "synthetic-controls-v001",
+      "camera": "synthetic",
+      "split": "contract-control",
+      "difficulty": "thin-cross",
+      "diagnostic_target": null,
+      "points": [
+        [
+          0.5,
+          0.5
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "prepare_ms": null,
+      "predict_ms": 18.151899974327534,
+      "predict_samples_ms": [
+        18.151899974327534
+      ],
+      "foreground_fraction": 0.018549601236979168,
+      "process_rss_bytes": 1193111552,
+      "process_peak_wset_bytes": 1221636096,
+      "metrics": {
+        "iou": 1.0,
+        "boundary_f": 1.0,
+        "valid_pixels": 196608,
+        "boundary_radius_px": 2
+      },
+      "truth_sha256": "2b7e72b09cc5b5be70df0e07dbfc6df4de8e145b706ee51e43181a016ee6f427"
+    },
+    {
+      "case_id": "thin-cross",
+      "mode": "sam21_tiny",
+      "image_name": "thin-cross.png",
+      "image_sha256": "cb7b067082017c02ca78ced0d674ac5f65f263a2f2f2a949ae71f1cf47941a31",
+      "oriented_source_size": [
+        512,
+        384
+      ],
+      "analysis_size": [
+        512,
+        384
+      ],
+      "color": "Untagged rendered image assumed sRGB; not a RAW pipeline qualification",
+      "input_icc_sha256": null,
+      "session": "synthetic-controls-v001",
+      "camera": "synthetic",
+      "split": "contract-control",
+      "difficulty": "thin-cross",
+      "diagnostic_target": null,
+      "points": [
+        [
+          0.5,
+          0.5
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "prepare_ms": 923.1118999887258,
+      "predict_ms": 29.55520001705736,
+      "predict_samples_ms": [
+        27.859100024215877,
+        30.57290002470836,
+        29.55520001705736
+      ],
+      "foreground_fraction": 0.019170125325520832,
+      "candidate_scores": [
+        0.9037428498268127,
+        0.625873327255249,
+        0.8832022547721863
+      ],
+      "chosen_index": 0,
+      "policy": "highest predicted IoU, no ground truth access",
+      "process_rss_bytes": 1196806144,
+      "process_peak_wset_bytes": 1221636096,
+      "metrics": {
+        "iou": 0.9676306712655877,
+        "boundary_f": 1.0,
+        "valid_pixels": 196608,
+        "boundary_radius_px": 2
+      },
+      "truth_sha256": "2b7e72b09cc5b5be70df0e07dbfc6df4de8e145b706ee51e43181a016ee6f427"
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 # B5 — préparation de la détection de formes et d'objets
 
-État : **préparation, aucun code ni modèle**, 5 novembre 2026. Précise le
+État au 15 novembre 2026 : **D1 intégré ; premier banc D2 exécuté**, sans
+qualification naturelle ni intégration neuronale B5 dans IPR. Précise le
 [lot B5 de la feuille de route](roadmap-beta.md#8-b5--réseaux-de-détection-des-formes-et-des-objets).
 Branche proposée : `patch_detection`, moteur d'abord, panneau sur une branche enfant.
 
@@ -26,8 +27,8 @@ corrige, et le résultat est un masque ordinaire, éditable et enregistré dans 
 | Palier | Contenu | Critère de passage |
 | --- | --- | --- |
 | D0 | Corpus, annotations, plans gelés, licences lues à la source | Manifeste figé, droits écrits. **Licences de code lues, poids en partie** |
-| D1 | Lignes par méthode classique, sans réseau | Erreur d'angle mesurée sur horizons et verticales connus ; proposition utile sur le corpus. **Moteur fait, [résultats](../validation/analyses/analyse-detection.md) ; pas encore raccordé** |
-| D2 | Banc Python : segmentation au clic, modèles existants, hors IPR | IoU et qualité de bord par classe de difficulté ; temps sur 8 threads |
+| D1 | Lignes par méthode classique, sans réseau | Moteur et panneau intégrés ; [résultats et limites](../validation/analyses/analyse-detection.md) |
+| D2 | Banc Python : segmentation au clic, modèles existants, hors IPR | Premier essai SAM 2.1 tiny et témoins exécuté à 8 threads ; synthèse contrôlée et six photos exploratoires ; annotations naturelles/réserve encore nécessaires |
 | D3 | Moteur C++ : exécution, cache de l'analyse, coordonnées | Parité auteur/ONNX, coordonnées exactes après géométrie, annulation, mémoire bornée |
 | D4 | Masque issu d'un modèle dans la recette et l'interface | Enregistrement et réouverture sans modèle, correction manuelle au pinceau |
 | D5 | Ciel et sujet, si D2 montre qu'un clic ne suffit pas | Mesure dédiée |
@@ -42,7 +43,7 @@ points de fuite s'écrivent avec les noyaux déjà nécessaires.
 | Candidat | Rôle | Taille annoncée | Licence annoncée |
 | --- | --- | --- | --- |
 | MobileSAM | Segmentation au clic, léger | environ 40 Mo | Code Apache-2.0, poids non établis |
-| SAM 2.1 tiny | Même usage, plus lourd | environ 78 Mo | Code et poids Apache-2.0 |
+| SAM 2.1 tiny | Même usage, plus lourd | Fichier officiel reçu : 148,78 Mio | Code et poids déclarés Apache-2.0 ; téléchargement autorisé le 15 novembre |
 | EfficientSAM | Autre compromis | à relever | Code Apache-2.0, poids non établis |
 
 Tailles relevées dans un [tableau comparatif d'Ultralytics](https://docs.ultralytics.com/models/mobile-sam), de
@@ -61,8 +62,9 @@ doit rester sous la cible de 250 ms.
 
 ## 4. Socle à mettre en commun
 
-- **Exécution :** même moteur que B4. Le choix est à prendre **avec Codex**, dont le §5 propose ONNX Runtime
-  avec CPU et CUDA. Pas de second moteur pour la détection.
+- **Exécution :** réutiliser ONNX Runtime déjà livré pour B4 (DirectML et CPU).
+  Le banc D2 utilise PyTorch CPU, séparément de la production ; ce n'est pas un
+  second moteur livré dans IPR. D3 doit qualifier ses propres adaptateurs et exports.
 - **Tâches, mémoire, annulation :** `TaskRunner`, contrôleur mémoire. Une analyse se réserve comme un rendu.
 - **GPU :** facultatif ici aussi. Le fonctionnement sur CPU doit rester utilisable, comme pour l'idée de
   comportement adaptatif de l'[issue #22](https://github.com/KimntexX/IPR/issues/22).
@@ -81,15 +83,25 @@ masque de modèle est un champ de pixels. Deux possibilités :
 parce que B5 et B6 en auront besoin de toute façon. Il faudra alors un comportement défini si l'actif manque :
 signaler et ignorer la forme, sans casser la recette.
 
-**Les coordonnées.** L'analyse porte sur la source neutre, réduite. Le masque est porté par le canevas, après
-géométrie. `LocalAdjustments::toSource` montre le sens inverse existant. Mieux vaut que le masque suive la
-**photo**, pas le canevas, ce qui règlerait aussi la limite actuelle des masques et de la Retouche quand la
-géométrie change après coup. À trancher en D3.
+**Les coordonnées.** La cible D3 analyse la source neutre réduite. Le masque doit
+suivre la **photo**, avec les transformations inverses utilisées pour les clics.
+Les formes manuelles et les retouches disposent désormais de leur repère de
+création ; les corrections de suivi de novembre ne sont plus un travail absent.
+Le champ de pixels neuronal doit respecter ce contrat, y compris après recadrage.
+Le banc D2 commence sur des JPEG orientés/convertis sRGB, ce qui ne qualifie pas
+encore une entrée neutre du pipeline IPR.
 
 **Le cache.** Le résultat de l'encodeur dépend de la source, pas des réglages. Une clé par empreinte de
 source, un plafond, et une perte sans conséquence : il se recalcule.
 
 ## 6. Validation
+
+Le [protocole courant](../validation/protocols/protocole-detection.md) fixe le
+banc local, les témoins, les annotations incertaines et les limites des premiers
+essais. Le [rapport](../validation/analyses/analyse-detection.md) conserve les
+campagnes chronologiques ; les JSON restent canoniques. Le modèle préentraîné
+est un étalon pour préparer l'apprentissage IPR, sans décision de remplacement
+du futur modèle ni entraînement lancé à ce stade.
 
 Gardée séparée de la qualité de reconstruction de B3, comme le demande la feuille de route.
 

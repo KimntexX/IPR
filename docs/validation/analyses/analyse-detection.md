@@ -167,3 +167,124 @@ entrées RGB de segmentation.
 
 Aucune intégration dans IPR, publication, fusion vers `dev` ni création de tag
 n'est effectuée à ce jalon.
+
+## 15 novembre 2026 — Banc D2 isolé et premières segmentations
+
+Travail autonome autorisé, sur `patch_detection`. Environnement Python dédié
+sous `build-patch_detection/venv`, sans modification des environnements de
+Claude ou du débruitage. SAM2 officiel est épinglé à
+`2b90b9f5ceec907a1c18123530e92e794ad901a4`, installé sans extension CUDA ni
+extras OpenCV. Les versions utilisées sont conservées dans
+`tests/segmentation-requirements.txt` et la preuve de prévol.
+Le contrôle des dépendances ne signale aucune incompatibilité.
+
+### Inventaire et distinction des données
+
+Les dossiers autorisés Escalade, Paysage et Italie contiennent **1 815 JPEG**
+lisibles pour les métadonnées, sans erreur de lecture : 371 R6 Mark III,
+1 340 EOS 60D, 71 EOS R7 et 33 sans modèle identifié. Ils donnent **48 groupes
+boîtier/jour EXIF** connus, conservés ensemble même entre dossiers.
+Les variantes d'export ne sont pas comptées comme des scènes indépendantes.
+Les premiers essais prennent les deux premiers groupes distincts de chaque
+dossier, dans l'ordre des chemins. Ce choix est exploratoire, pas aléatoire ni
+représentatif : trois groupes R6 III et trois 60D, aucun R7 dans ces six cas.
+L'absence d'EXIF n'est pas remplacée par une date de modification inventée.
+
+La lecture des JPEG ne qualifie pas les RAW correspondants. Une journée est
+un regroupement conservateur, pas une annotation exacte des scènes ; il faudra
+fusionner les séances liées et figer une réserve avant une comparaison finale.
+Les images déjà inspectées ici ne sont plus réservées. Il manque toujours
+les contours de référence des objets naturels : **aucun IoU naturel n'est calculé**.
+
+### Banc et contrôles
+
+Le [protocole B5](../protocols/protocole-detection.md) décrit les entrées et les
+commandes. L'image est orientée, convertie en sRGB si elle porte un ICC, puis
+réduite à 1 024 pixels de grand côté au maximum. Sans ICC, l'hypothèse sRGB est
+déclarée. Trois témoins utilisent les plages de luminance, de couleur et leur
+intersection, avec composantes 4-connexes reliées aux clics positifs.
+Ils sont une référence de banc, pas une réécriture certifiée du moteur IPR.
+
+SAM utilise ses poids figés en F32, PyTorch CPU, huit threads et un thread
+d'interopération. Aucun apprentissage n'a lieu. L'encodage est séparé des clics ;
+parmi trois masques proposés, le score prédit le plus élevé est retenu, sans
+accès à une vérité terrain. Le post-traitement adaptatif et les corrections
+de trous/îlots sont désactivés. Un score prédit ne constitue pas une
+probabilité calibrée ; aucune abstention qualité n'est encore qualifiée.
+
+**11 tests du banc passent**, ainsi que les **19 tests de sélection des suites**.
+Les contrats contrôlés comprennent : clic invalide, clic négatif, composantes
+disjointes, IoU connu, frontière, annotation incertaine, orientation EXIF,
+non-écrasement, absence de modèle local, regroupement entre dossiers et génération
+reproductible des cas de contrôle. Aucun code de production n'est modifié.
+
+### Photos exploratoires et erreurs de clic conservées
+
+Preuves : [premier passage](../raw/b5-click-natural-v001-20261115T212714Z.json),
+[clics corrigés et mesures répétées](../raw/b5-click-natural-v002-20261115T213014Z.json).
+Le premier passage comprend deux clics placés à côté de leur cible : eau sous
+un phare, initialement nommé bateau, et roche à côté de la cascade. Une vue
+avec croix sur les entrées révèle l'erreur. Le second passage corrige ces deux
+coordonnées et l'identité du phare, sans modifier les paramètres du modèle
+ou des témoins. **Ces corrections ne constituent pas une amélioration du réseau**
+et ne doivent pas être comptées comme des succès sur une réserve indépendante.
+
+Lecture de la planche locale par Codex, à l'échelle d'ensemble, non validée par
+l'utilisateur : le chien, l'arbre et le ciel semblent mieux isolés que par le
+témoin combiné. Sur le grimpeur, le masque de meilleur score prend le vêtement,
+pas toute la personne. La granularité de l'objet reste ambiguë ; une future
+interaction devra permettre des clics supplémentaires ou le choix d'un autre
+masque. Le phare et la cascade montrent l'importance d'un clic précis, sans
+apporter de vérité sur leur frontière. Aucun taux de réussite n'est inféré.
+
+| Coût CPU du second passage | Mesure |
+| --- | ---: |
+| Chargement initial, imports et création du modèle inclus | 3,69 s |
+| Encodage d'image, médiane / plage sur six images | 0,950 s / 0,887–1,039 s |
+| Réponse au clic, médiane des médianes par image | 37,5 ms |
+| Plage des médianes par image | 29,8–43,0 ms |
+| Pic mémoire du processus | 1 649 Mio |
+
+Chaque image utilise trois appels identiques du décodeur, avec l'encodage
+conservé ; les masques binaires restent identiques. Les durées individuelles
+figurent dans le JSON. La cible de 250 ms paraît accessible dans ce banc,
+sans qualifier la latence IHM, ONNX ou DirectML. Le pic inclut décodage des JPEG
+pleine taille, tenseurs et rétention de l'allocateur ; ce n'est pas la seule
+mémoire du modèle. Au lancement, environ 4,67 Gio étaient disponibles ; le banc
+refuse un démarrage neuronal sous 3 Gio disponibles. Le témoin en Python
+n'est pas une référence de vitesse de l'implémentation C++ d'une plage.
+
+### Contrôles synthétiques à vérité connue
+
+[Campagne synthétique](../raw/b5-click-synthetic-v001-20261115T213113Z.json).
+Les trois fixtures et leurs masques exacts proviennent de
+`tests/make_segmentation_fixtures.py`, sans photo privée ni bruit aléatoire.
+
+| Cas | IoU du témoin combiné | IoU SAM | F de frontière SAM, tolérance 2 px |
+| --- | ---: | ---: | ---: |
+| Deux disques disjoints de même couleur, un seul ciblé | 1,000 | 0,999 | 1,000 |
+| Rectangle peu contrasté | 0,203 | 0,995 | 1,000 |
+| Croix fine | 1,000 | 0,968 | 1,000 |
+
+La sélection classique est meilleure sur deux de ces contrôles simples ;
+le modèle distingue mieux le rectangle dont la couleur passe dans la plage
+du fond. La frontière tolérante peut rester parfaite malgré une différence
+de surface : lire l'IoU en même temps. Trois formes artificielles ne qualifient
+pas une segmentation naturelle et ne justifient pas de choisir un modèle.
+
+### État courant et prochaine porte
+
+[Prévol, versions et inventaire groupé](../raw/b5-d2-preflight-v001-20261115T213314Z.json).
+Le banc fonctionne et les premiers coûts CPU sont compatibles avec une
+interaction au clic après mise en cache de l'encodage. **D2 reste non qualifié** :
+annotations d'objets naturels, réserve indépendante, séquences de clics et
+seuil d'abstention doivent encore être fixés. Aucun réglage du modèle n'a été
+ajusté sur ces photos, mais elles appartiennent désormais à l'exploration.
+
+Les planches privées restent dans `build-patch_detection/`. La prochaine étape
+utile est de préparer l'annotation et les corrections interactives, puis de
+mesurer les frontières sur les objets réellement voulus. L'apprentissage IPR
+reste une cible distincte : le nombre d'objets prévu pour comparer les étalons
+ne démontre pas la suffisance des données pour entraîner depuis zéro.
+D3 devra réutiliser ONNX Runtime de B4, sans nouveau moteur livré ; aucune
+intégration C++, aucun entraînement, push, fusion vers `dev` ou tag n'est lancé.

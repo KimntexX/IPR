@@ -89,7 +89,7 @@
     "base_colorimetry_analysis": "test_analyse_base_colorimetrique.py"
   },
   "rules": [
-    {"patterns": ["tests/click_segmentation.py", "tests/segmentation_corpus.py", "tests/test_click_segmentation.py"], "tests": [], "python": ["click_segmentation"]},
+    {"patterns": ["tests/click_segmentation.py", "tests/segmentation_corpus.py", "tests/make_segmentation_fixtures.py", "tests/test_click_segmentation.py"], "tests": [], "python": ["click_segmentation"]},
     {"patterns": ["scripts/github_build.py", "tests/test_github_build.py"], "tests": [], "python": ["github_build", "ci_deployment", "delivery_policy"]},
     {"patterns": ["scripts/release_github.py", "tests/test_release_github.py"], "tests": [], "python": ["release_github", "delivery_policy", "promote_main"]},
     {"patterns": ["scripts/promote_main.py", "packaging/main-allowlist.txt", "tests/test_promote_main.py"], "tests": [], "python": ["promote_main"]},
