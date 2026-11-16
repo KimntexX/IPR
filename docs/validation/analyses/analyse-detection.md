@@ -438,3 +438,107 @@ seul boîtier, frontières à relire et réserve intacte. La prochaine épreuve
 utile porte sur les clics supplémentaires ou le choix entre propositions,
 avant toute décision d'entraînement ou d'intégration. Aucun changement de
 production, publication, fusion vers `dev` ni tag n'est effectué.
+
+## 16 novembre 2026 — Clics supplémentaires et choix entre propositions
+
+L'utilisateur autorise la prochaine étude. Question : l'échec « personne entière
+contre vêtement » vient-il d'un manque de capacité du réseau, d'une ambiguïté du
+clic ou de la sélection automatique parmi ses propositions ?
+
+### Plan et séparation des diagnostics
+
+[Plan figé avant inférence](../raw/b5-click-refinement-plan-v001-20261116T110743Z.json).
+Les sept objets de développement restent les mêmes. Sur la personne seulement,
+trois clics sont ajoutés dans cet ordre : positif sur le visage (0,79 ; 0,40),
+positif sur le pantalon (0,81 ; 0,91), négatif sur la personne voisine (0,63 ; 0,65).
+Ils sont placés visuellement sur la photo avant les nouvelles prédictions,
+puis leur cohérence avec les labels manuels est vérifiée. Cela reste une étude
+exploratoire non aveugle, sans réserve ni nouveau seuil choisi sur les résultats.
+Les six autres objets gardent leurs clics d'origine comme contrôles.
+
+Deux modes sont comparés : meilleur score prédit parmi trois propositions,
+et sortie à masque unique. Pour chaque ensemble de propositions, l'IoU du
+meilleur candidat **d'après la référence** est conservé séparément comme
+borne diagnostique. Ce choix « oracle » n'est jamais présenté comme une
+politique automatique utilisable. Aucun clic n'est généré depuis une carte
+d'erreur et aucun masque précédent n'est réinjecté.
+
+L'image est encodée une seule fois, puis ce cache est réutilisé pour tous ses
+préfixes et les deux modes. Chaque prédiction est répétée trois fois ; les
+masques restent identiques. Les poids, résolutions, domaines et huit threads
+CPU sont inchangés. La première tentative s'arrête au rendu de la planche,
+avant écriture du JSON : l'API officielle fournit des masques binaires sous
+forme de flottants 0/1, à convertir en booléens pour indexer les pixels. Ce
+problème du nouveau banc est corrigé et testé, sans changer les prédictions.
+
+### Personne entière
+
+[Résultats complets](../raw/b5-click-refinement-v001-20261116T110831Z.json).
+L'état à un clic, en mode trois propositions, reproduit exactement l'IoU des
+sept objets du passage précédent (écart maximal zéro).
+
+| Clics de la personne | IoU, meilleur score parmi trois | F de frontière | IoU, sortie unique |
+| --- | ---: | ---: | ---: |
+| 1 : vêtement d'origine | 0,3335 | 0,1218 | 0,3436 |
+| 2 : visage ajouté | 0,9601 | 0,5787 | 0,9557 |
+| 3 : pantalon ajouté | 0,9586 | 0,5645 | 0,9601 |
+| 4 : voisin exclu | 0,9614 | 0,5788 | 0,9623 |
+
+Le visage suffit à lever l'essentiel de l'ambiguïté dans ce cas. Les clics
+suivants n'améliorent pas monotoniquement la surface, et ne justifient pas de
+forcer quatre clics. Les scores de frontière restent sensibles aux détails
+fins et au tracé manuel ; l'IoU seul ne qualifie pas les cheveux.
+
+Dès le premier clic, une autre proposition obtient **0,9606 d'IoU** contre la
+référence de personne entière. Son score prédit est pourtant 0,331, contre
+0,944 pour le vêtement choisi automatiquement. Le réseau produit donc déjà
+la bonne échelle d'objet dans cet exemple ; le classement ne reflète pas
+l'intention « corps entier ». Cela ne suffit pas à déclarer les scores mal
+calibrés sur tous les objets, mais interdit de les assimiler à une certitude
+sur l'intention de l'utilisateur.
+
+La planche privée `build-patch_detection/refinement-person-v001.jpg` montre
+référence, proposition choisie au premier clic, autre proposition et résultat
+à deux clics. L'autre proposition illustrée est identifiée à l'aide de la
+référence : c'est le diagnostic oracle, pas un succès de sélection automatique.
+
+### Contrôles et comparaison équitable aux plages
+
+Le masque unique n'est pas une solution générale : sur l'arbre, l'IoU tombe
+de **0,8105 à 0,4984**. Il est aussi légèrement inférieur sur les cinq autres
+contrôles. On ne remplace donc pas la politique courante par ce mode sur la
+base de la personne.
+
+Les témoins fixes sont rejoués sur les mêmes préfixes visuels de la personne,
+sans ajuster leurs paramètres :
+[plan du complément](../raw/b5-click-refinement-witness-plan-v001-20261116T111056Z.json),
+[résultats](../raw/b5-click-refinement-witness-v001-20261116T111056Z.json).
+
+| Clics | IoU luminance | IoU couleur | IoU combiné |
+| --- | ---: | ---: | ---: |
+| 1 | 0,0464 | 0,1292 | 0,0461 |
+| 2 | 0,0564 | 0,1633 | 0,0550 |
+| 3 | 0,1449 | 0,1329 | 0,1303 |
+| 4 | 0,0564 | 0,5180 | 0,0550 |
+
+Les plages peuvent progresser avec les clics, mais restent nettement sous le
+recouvrement neuronal pour cette personne. Des tons communs entre personne,
+voisin et fond expliquent qualitativement cette difficulté ; aucune conclusion
+sur tous les portraits n'est tirée.
+
+### Coût, tests et direction
+
+Les vingt états modèle (dix ensembles de clics, deux modes) demandent entre
+27,2 et 40,4 ms par prédiction médiane ; pour les états à plusieurs clics,
+médiane de 29,3 ms. Pic processus : 1 469 Mio. L'encodage n'est pas refait à
+chaque clic. Ces mesures ne comprennent pas une IHM de production.
+Quatre tests protègent le classement par score, la séparation de l'oracle,
+les sorties binaires flottantes officielles et le refus d'entrées invalides.
+
+La direction utile est de **montrer plusieurs propositions et permettre les
+clics positifs/négatifs**, tout en laissant le choix final à l'utilisateur.
+Le prototype interactif de revue devra rester séparé de l'annotateur manuel,
+pour ne pas contaminer les références avec les sorties du candidat évalué.
+La qualité D2 reste ouverte : sept objets, un boîtier, aucune nouvelle réserve,
+annotations non relues indépendamment. Aucun entraînement ni moteur C++ n'est
+intégré et aucune politique universelle de confiance n'est validée ici.
