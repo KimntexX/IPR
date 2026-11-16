@@ -89,10 +89,12 @@
     "click_refinement": "test_click_refinement.py",
     "segmentation_annotation": "test_segmentation_annotation.py",
     "segmentation_review": "test_segmentation_review.py",
+    "segmentation_review_analysis": "test_analyse_segmentation_reviews.py",
     "foundation_parity": "test_audit_foundation_parity.py",
     "base_colorimetry_analysis": "test_analyse_base_colorimetrique.py"
   },
   "rules": [
+    {"patterns": ["tests/analyse_segmentation_reviews.py", "tests/test_analyse_segmentation_reviews.py"], "tests": [], "python": ["segmentation_review_analysis", "segmentation_review", "click_segmentation"]},
     {"patterns": ["tests/segmentation_review.py", "tests/test_segmentation_review.py", "tests/review_ui/**", "tests/review_browser_probe.py"], "tests": [], "python": ["segmentation_review", "click_segmentation"]},
     {"patterns": ["tests/local_bench_http.py", "tests/start_segmentation_bench.ps1"], "tests": [], "python": ["segmentation_annotation", "segmentation_review"]},
     {"patterns": ["tests/study_click_refinement.py", "tests/test_click_refinement.py"], "tests": [], "python": ["click_refinement", "click_segmentation"]},

@@ -605,3 +605,86 @@ RGB 1 024 pixels et à Windows/Edge pour ces contrôles ; géométrie IPR, exéc
 ONNX/DirectML, persistance de masque dans une recette et autres OS restent les
 jalons suivants. Aucun entraînement, changement de calcul photographique IPR,
 push, fusion vers `dev` ni tag n'est effectué.
+
+## 16 novembre 2026 — Analyse des 17 sélections de l'utilisateur
+
+Preuve canonique :
+[b5-user-render-review-v001-20261116T132749Z.json](../raw/b5-user-render-review-v001-20261116T132749Z.json).
+Les 17 essais sauvegardés sur six photos sont relus sans nouvelle inférence,
+sans modification des sources, des masques manuels ou des prédictions.
+L'analyseur `tests/analyse_segmentation_reviews.py` vérifie les empreintes des
+photos, du manifeste et de chaque prédiction, les dimensions et les labels
+binaires. Les mesures sont faites à la définition d'analyse, au maximum
+1 024 pixels de côté ; les références sont ramenées par voisin le plus proche.
+Les planches privées sont dans `build-patch_detection/user-review-boards/`.
+
+### Séparer changement d'objet et échec de sélection
+
+Le prototype conserve le nom de l'objet du catalogue même si l'utilisateur
+clique sur un autre sujet. Sur **13 essais**, les clics ne correspondent plus
+à la référence initiale : autres personnes, autres prises, toits, cascade,
+tour et bâtiment. La relecture des planches confirme ces changements apparents
+d'intention. Leur IoU contre l'ancien objet est nul, mais **ce n'est pas une
+mesure d'échec de la sélection demandée**. Aucun masque de référence n'existe
+pour noter ces nouveaux sujets et l'intention n'est pas enregistrée séparément.
+
+Les quatre autres essais ont chacun un clic positif dans l'objet initial.
+Les superpositions confirment qu'ils sélectionnent cet objet :
+
+| Photo | Objet initial | IoU | F de contour, tolérance 2 px |
+| --- | --- | ---: | ---: |
+| IMG_4330 | Prise d'escalade | 0,9491 | 0,9406 |
+| IMG_5870 | Ciel | 0,9784 | 0,4221 |
+| IMG_5932 | Eau | 0,9879 | 0,8776 |
+| IMG_6258-Enhanced-NR | Grande prise gauche | 0,9631 | 0,9851 |
+
+Le ciel illustre la différence entre surface et contour : la surface est très
+proche, tandis que la ligne d'horizon et les sommets diffèrent de l'annotation.
+La référence manuelle doit elle aussi être relue sur ces limites ; le F de
+contour bas ne prouve pas à lui seul que le modèle suit moins bien la photo.
+Aucune moyenne générale sur les 17 essais n'est produite et ces quatre objets
+déjà étudiés ne constituent pas une validation indépendante.
+
+### Lecture visuelle des autres sujets
+
+- **Personnes (IMG_3875, deux essais)** : les personnes centrale et gauche
+  sont sélectionnées en grande partie, au lieu de la personne droite du
+  masque initial. Le modèle sait donc changer de sujet ; cheveux, contacts
+  entre personnes et extrémités restent à annoter avant de chiffrer la précision.
+- **Prises (IMG_6258, six essais)** : les clics isolent plusieurs prises de
+  couleurs et formes différentes. La lecture des planches est favorable pour
+  ces objets contrastés ; seule la grande prise gauche a une vérité manuelle.
+- **Toits et cascade (IMG_5882, quatre essais)** : les deux premiers masques
+  isolent de petits toits ; le troisième suit une bande étroite de cascade.
+  Au dernier état, avec quatre positifs et deux négatifs, la sélection s'étend
+  à une grande partie de la falaise. Ce cas expose une ambiguïté de frontière :
+  davantage de clics ne garantit pas un meilleur contour. L'intention exacte
+  du dernier état et un masque de cascade manquent pour un verdict numérique.
+- **Tour et bâtiment (IMG_5932)** : après 14 puis 7 clics positifs, les masques
+  couvrent respectivement la tour et le bâtiment bas. Ce nombre de clics
+  indique une sélection difficile à guider, sans prouver que tous les clics
+  étaient nécessaires. Les contours fins et les éventuels débordements ne
+  peuvent pas être notés contre la référence de l'eau.
+
+### Interaction, coût et suite
+
+Dans trois essais sur 17, l'utilisateur a retenu une proposition différente
+de celle suggérée par le score interne : ciel, eau et bâtiment bas. Cela
+confirme l'intérêt pratique du choix entre propositions ; **cela ne mesure
+pas le gain du choix**, car seul le masque retenu est enregistré. Les cinq
+essais ayant consulté la référence sont identifiés dans le JSON. Les essais
+successifs sont corrélés et ne valent pas 17 objets indépendants.
+
+L'appel de prédiction enregistré prend une médiane de **35,4 ms**, entre
+**29,3 et 48,1 ms**, sur CPU à huit threads. L'encodage de la photo, le premier
+chargement, le transport et le dessin navigateur sont exclus de ces temps.
+Quatre tests de l'analyseur vérifient l'accord exact, le changement de sujet,
+le refus de fichiers modifiés et la conservation des données d'entrée.
+
+Le prototype est utilisable pour explorer les objets simples. Les cas ambigus
+restent ouverts : il faut enregistrer une intention par essai ou l'associer à
+un nouvel objet annoté, puis comparer des aides de sélection sur les mêmes
+cibles (par exemple un cadre englobant pour la cascade et les bâtiments).
+L'ajout de clics seul ne doit pas être présenté comme une garantie de progrès.
+Aucun entraînement n'est justifié par ces 17 sauvegardes seules. La qualification
+D2, les autres boîtiers, la réserve et le raccordement ONNX/IPR restent à faire.
