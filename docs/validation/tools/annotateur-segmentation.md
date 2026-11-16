@@ -16,7 +16,7 @@ Le lien du navigateur n'est pas une URL publique et ne fonctionne que sur ce PC.
 La commande équivalente, depuis le worktree, est :
 
 ```powershell
-powershell.exe -NoProfile -File tests/start_segmentation_annotation.ps1 -Catalog build-patch_detection/annotation-catalog-v002.json -OutputDirectory C:/Users/victo/Documents/Projet/Programmation/IPR/tests/image/annotations/b5 -OpenBrowser
+powershell.exe -NoProfile -File tests/start_segmentation_bench.ps1 -Catalog build-patch_detection/annotation-catalog-v002.json -OutputDirectory C:/Users/victo/Documents/Projet/Programmation/IPR/tests/image/annotations/b5 -OpenBrowser
 ```
 
 Le serveur existant est réutilisé quand catalogue et dossier de sortie correspondent.

@@ -3,22 +3,19 @@ from __future__ import annotations
 
 import argparse
 import datetime
-from http.server import BaseHTTPRequestHandler, HTTPServer
 import io
 import json
 from pathlib import Path
 import re
-import secrets
 import uuid
-from urllib.parse import parse_qs, urlparse
 
 import numpy as np
 from PIL import Image, ImageDraw
 
 from click_segmentation import read_rgb, sha256, write_json
+from local_bench_http import create_server, console_log
 
 UI = Path(__file__).parent / "annotation_ui"
-MAX_BODY = 2_000_000
 
 
 def rasterize(size, entries):
@@ -206,74 +203,25 @@ class Store:
 
 
 def server_for(store, port=0):
-    token = secrets.token_urlsafe(32)
+    def get_api(path, query):
+        if path == "/api/catalog":
+            return {"cases": store.describe(), "output": str(store.output)}
+        case_id = query.get("id", [""])[0]
+        if path == "/api/revisions":
+            return store.revisions(case_id)
+        if path == "/api/image":
+            encoded, _, digest = store.image(case_id)
+            return encoded, "image/png", {"X-IPR-Source-Sha256": digest}
+        return None
 
-    class Handler(BaseHTTPRequestHandler):
-        def log_message(self, *args):
-            pass
+    def post_api(path, payload):
+        if path == "/api/save":
+            return store.save(payload)
+        if path == "/api/export":
+            return {"path": str(store.export(payload.get("split", "development")))}
+        return None
 
-        def send(self, body, kind="application/json", code=200, headers=None):
-            self.send_response(code)
-            self.send_header("Content-Type", kind)
-            self.send_header("Content-Length", str(len(body)))
-            self.send_header("Cache-Control", "no-store")
-            self.send_header("X-Content-Type-Options", "nosniff")
-            self.send_header("Content-Security-Policy", "default-src 'self'; img-src 'self' blob:; style-src 'self'; connect-src 'self'; frame-ancestors 'none'")
-            for name, value in (headers or {}).items():
-                self.send_header(name, value)
-            self.end_headers(); self.wfile.write(body)
-
-        def json(self, value, code=200):
-            self.send(json.dumps(value, ensure_ascii=False).encode(), code=code)
-
-        def authorized(self):
-            origin = self.headers.get("Origin")
-            allowed = f"http://127.0.0.1:{self.server.server_port}"
-            return (secrets.compare_digest(self.headers.get("X-IPR-Token", ""), token)
-                    and origin in {None, allowed})
-
-        def do_GET(self):
-            parsed = urlparse(self.path)
-            static = {"/": ("index.html", "text/html; charset=utf-8"),
-                      "/app.js": ("app.js", "text/javascript; charset=utf-8"),
-                      "/style.css": ("style.css", "text/css; charset=utf-8")}
-            if parsed.path in static:
-                name, kind = static[parsed.path]
-                return self.send((UI/name).read_bytes(), kind)
-            if not self.authorized():
-                return self.json({"error": "Accès local non autorisé"}, 403)
-            try:
-                if parsed.path == "/api/catalog":
-                    return self.json({"cases": store.describe(), "output": str(store.output)})
-                case_id = parse_qs(parsed.query).get("id", [""])[0]
-                if parsed.path == "/api/revisions":
-                    return self.json(store.revisions(case_id))
-                if parsed.path == "/api/image":
-                    encoded, _, digest = store.image(case_id)
-                    return self.send(encoded, "image/png", headers={"X-IPR-Source-Sha256": digest})
-                self.json({"error": "Chemin inconnu"}, 404)
-            except (KeyError, ValueError, OSError) as error:
-                self.json({"error": str(error)}, 400)
-
-        def do_POST(self):
-            if not self.authorized() or self.headers.get("Content-Type") != "application/json":
-                return self.json({"error": "Accès local non autorisé"}, 403)
-            try:
-                length = int(self.headers.get("Content-Length", "0"))
-                if not 0 < length <= MAX_BODY:
-                    raise ValueError("Requête trop grande ou vide")
-                self.connection.settimeout(10)
-                payload = json.loads(self.rfile.read(length))
-                if self.path == "/api/save":
-                    return self.json(store.save(payload))
-                if self.path == "/api/export":
-                    return self.json({"path": str(store.export(payload.get("split", "development")))})
-                self.json({"error": "Chemin inconnu"}, 404)
-            except (ValueError, KeyError, TypeError, OSError) as error:
-                self.json({"error": str(error)}, 400)
-
-    server = HTTPServer(("127.0.0.1", port), Handler)
-    return server, token
+    return create_server(UI, get_api, post_api, port)
 
 
 def main():
@@ -282,20 +230,23 @@ def main():
     parser.add_argument("output", type=Path)
     parser.add_argument("--port", type=int, default=0)
     parser.add_argument("--ready-file", type=Path)
+    parser.add_argument("--log-file", type=Path)
     args = parser.parse_args()
-    store = Store(args.catalog, args.output)
-    server, token = server_for(store, args.port)
-    import os
-    url = f"http://127.0.0.1:{server.server_port}/#token={token}"
-    try:
-        if args.ready_file:
-            write_json(args.ready_file, {"url": url, "pid": os.getpid(), "output": str(store.output)})
-        print(url, flush=True)
-        server.serve_forever()
-    except KeyboardInterrupt:
-        pass
-    finally:
-        server.server_close()
+    with console_log(args.log_file):
+        store = Store(args.catalog, args.output)
+        server, token = server_for(store, args.port)
+        import os
+        url = f"http://127.0.0.1:{server.server_port}/#token={token}"
+        try:
+            if args.ready_file:
+                write_json(args.ready_file, {"url": url, "pid": os.getpid(), "output": str(store.output)})
+            print(url, flush=True)
+            server.serve_forever()
+        except KeyboardInterrupt:
+            pass
+        finally:
+            server.server_close()
+
 
 
 if __name__ == "__main__":

@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import tempfile
 import threading
+import sys
 import unittest
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
@@ -13,6 +14,7 @@ from PIL import Image
 
 import segmentation_annotation as annotation
 import segmentation_annotation_catalog as catalog_builder
+from local_bench_http import console_log
 from click_segmentation import sha256
 
 
@@ -36,6 +38,16 @@ def payload(source):
 
 
 class AnnotationTests(unittest.TestCase):
+    def test_console_log_restores_streams_after_error(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path=Path(directory)/'startup.log';before=(sys.stdout,sys.stderr)
+            with self.assertRaises(RuntimeError):
+                with console_log(path):
+                    print('startup marker');raise RuntimeError('controlled failure')
+            self.assertEqual((sys.stdout,sys.stderr),before)
+            text=path.read_text(encoding='utf-8')
+            self.assertIn('startup marker',text);self.assertIn('controlled failure',text)
+
     def test_raster_labels_and_erase_are_exact(self):
         entries=[{'kind':'polygon','label':255,'points':[[.1,.1],[.9,.1],[.9,.9],[.1,.9]]},
             {'kind':'brush','label':128,'radius':.05,'points':[[.5,.5]]},

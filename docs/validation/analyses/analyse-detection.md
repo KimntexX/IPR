@@ -542,3 +542,66 @@ pour ne pas contaminer les références avec les sorties du candidat évalué.
 La qualité D2 reste ouverte : sept objets, un boîtier, aucune nouvelle réserve,
 annotations non relues indépendamment. Aucun entraînement ni moteur C++ n'est
 intégré et aucune politique universelle de confiance n'est validée ici.
+
+## 16 novembre 2026 — Prototype interactif prêt
+
+À la demande de l'utilisateur, un prototype local de revue est préparé, distinct
+de l'annotateur manuel. Le [guide](../tools/prototype-selection-segmentation.md)
+décrit son lanceur `build-patch_detection/Start-B5-Selection.cmd`. Il utilise
+les sept objets de développement déjà reçus ; les références et photos ne
+sont jamais modifiées et la réserve est refusée à l'ouverture du service.
+
+Un clic positif produit trois propositions. L'utilisateur choisit celle qui
+correspond à son intention, puis ajoute des positifs ou des exclusions
+(bouton ou Maj+clic). Annuler et recommencer restent disponibles. Les scores
+sont explicitement nommés « internes », sans être présentés comme une fiabilité.
+La référence est cachée au départ et consultable seulement après une première
+prédiction ; elle sert alors à la comparaison, jamais au classement des candidats.
+
+Le modèle est chargé au premier choix de photo. L'encodage de cette image est
+gardé pour les clics ; le cache est borné à une entrée. Les sessions, résultats
+et révisions de requêtes empêchent une réponse ancienne de redevenir courante.
+Une préparation échouée invalide le cache ; une remise à zéro invalide le
+résultat précédent. L'inférence CPU déjà engagée n'est pas interrompue au milieu
+d'un noyau : le prototype ignore les réponses obsolètes, sans revendiquer une
+annulation fine de production. Aucun masque précédent n'est réinjecté.
+
+Les essais enregistrés vont dans `tests/image/segmentation-reviews/b5`, hors
+des références manuelles. Chaque dossier conserve un masque à la taille
+d'analyse et un JSON (clics, proposition choisie, scores, temps, empreintes,
+versions et consultation éventuelle de la référence). Le marquage « prédiction
+de revue, pas vérité manuelle » évite de mélanger ces sorties à l'apprentissage.
+Consulter la référence reste consigné même après de nouveaux clics.
+
+### Contrôles et limites
+
+Preuve canonique :
+[b5-interactive-selection-v001-20261116T130141Z.json](../raw/b5-interactive-selection-v001-20261116T130141Z.json).
+
+- **10 tests du service de revue**, **13 tests de l'annotateur/transport partagé**,
+  **13 tests du banc** et **4 tests de raffinement** passent, ainsi que les
+  **19 tests de sélection des suites**.
+- Edge hors écran exécute le parcours avec un double de test, puis avec
+  **le vrai SAM 2.1 tiny CPU** : chargement, trois propositions, choix manuel,
+  ajout positif et négatif, comparaison, enregistrement, annulation et remise
+  à zéro. Les empreintes des références restent identiques ; aucune erreur
+  JavaScript n'est remontée. Le parcours de l'annotateur est rejoué pour protéger
+  l'extraction du transport HTTP commun. Navigateurs et threads de test sont fermés.
+- Sur la personne du pilote, l'appel du modèle du dernier essai enregistré
+  prend **32,9 ms** ; le pic Python est d'environ **1 074 Mio**. Ce n'est ni
+  une campagne de latence IHM ni la mémoire cumulée du navigateur et du serveur.
+  Les tests de navigateur utilisent des sorties temporaires, sans enregistrer
+  de prédiction dans les références de l'utilisateur.
+
+Le transport loopback et le lanceur sont partagés pour ne pas maintenir deux
+implémentations de jeton, d'origine et de journalisation. Le lanceur courant
+est `tests/start_segmentation_bench.ps1`, en mode annotation ou review ; le
+précédent fichier spécifique est remplacé. Le lanceur d'annotation déjà fourni
+reste disponible et pointe vers ce script courant. Les processus de serveur
+sont séparés, et le prototype n'a pas besoin de lancer IPR.
+
+La prise en main utilisateur reste à faire. Le prototype est limité à l'analyse
+RGB 1 024 pixels et à Windows/Edge pour ces contrôles ; géométrie IPR, exécution
+ONNX/DirectML, persistance de masque dans une recette et autres OS restent les
+jalons suivants. Aucun entraînement, changement de calcul photographique IPR,
+push, fusion vers `dev` ni tag n'est effectué.
