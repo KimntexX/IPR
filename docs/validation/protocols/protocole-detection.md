@@ -131,3 +131,64 @@ d'encodage borné et une annulation ; il ne doit pas réutiliser les hypothèses
 Bayer du débruitage. L'apprentissage du modèle IPR reste une étape à décider
 avec les données et annotations appropriées ; aucun entraînement n'est lancé
 par ce banc de comparaison.
+
+## 7. Préparation du banc d'apprentissage — 16 novembre 2026
+
+La cible utilisateur sépare délimitation d'une zone désignée et association
+aux catégories. Les parcours IHM à préparer sont sélection interactive et
+préfiltres ciel / arrière-plan / humains / animaux. La sélection textuelle
+reste reportée après la version stable. Le
+[guide utilisateur détaillé](../tools/constituer-corpus-segmentation.md) décrit
+le parcours d'annotation, les prises et les estimations de taille.
+
+### Contrat d'annotation
+
+Conserver par objet : nom d'instance, étendue visible attendue, catégorie connue
+ou non classée, difficulté, source et empreinte, repère original orienté,
+masque 0/128/255, clics, boîte dérivée, provenance du brouillon, auteur et état
+de relecture. Les pixels incertains sont exclus de la perte, jamais imputés
+au fond par défaut. Les parties cachées ne sont pas reconstruites comme vérité.
+
+Une prédiction brute n'entre pas dans un export d'apprentissage. Les états
+brouillon et corrigé restent exclus ; le masque relu exige une confirmation
+humaine explicite. Les copies de provenance des propositions sont conservées
+avec le corpus. La relecture par l'opérateur n'est pas présentée comme un
+contrôle indépendant.
+
+Une catégorie n'est admissible à la détection que lorsque son inventaire est
+confirmé exhaustif dans la photo : toutes les instances relues ou absence
+vérifiée. Toute révision invalide cet inventaire. Conserver aussi les photos
+négatives vérifiées sans fabriquer de masque d'objet vide. Un sujet principal
+désigné définit un arrière-plan relatif ; les identifiants sont enregistrés,
+sans générer encore de masque de fond ni de proposition automatique de sujet.
+
+### Répartition et contrôle avant entraînement
+
+Viser un pilote de 120 photos distinctes et au moins 240 masques relus ; c'est
+une estimation de préparation, pas la preuve qu'un entraînement depuis zéro
+sera suffisant. Commencer par 12 à 20 photos pour valider les consignes.
+Apprentissage / validation / test sont verrouillés par groupe, jamais par
+masque ou recadrage aléatoire. Les scènes déjà utilisées pour les essais vont
+dans l'apprentissage ; le test final n'importe pas de proposition du candidat.
+
+Avant toute optimisation des poids : auditer les quasi-doublons, les scènes
+communes à plusieurs dates, les empreintes, les repères et les catégories par
+ensemble ; relire un échantillon de contours difficiles. L'outil refuse les
+copies identiques entre ensembles exportés et les changements d'affectation
+après annotation, mais ne détecte pas toute parenté visuelle. Le catalogue
+initial reste une proposition de répartition à auditer.
+
+L'export est un manifeste de préparation avec objets, inventaires et ensembles.
+Il ne vaut ni qualification automatique du banc ni chargeur d'entraînement.
+Le futur chargeur devra vérifier les exclusions incertaines, l'absence de fuite,
+les transformations des clics/cadres et la séparation des catégories partielles.
+
+### Aides de proposition et comparaison
+
+Le prototype de sélection accepte un cadre normalisé et la réinjection des
+sorties intermédiaires de la proposition choisie. Enregistrer leur utilisation
+effective, le résultat parent et l'indice sélectionné. Annuler un point ou
+modifier le cadre repart des indications courantes, sans ancienne correction.
+Le test de fonctionnement ne prouve pas un gain de qualité : comparer ces aides
+sur des intentions et références fixes, avec le même budget de gestes. Ne pas
+comparer le masque d'une autre personne à la référence de la personne initiale.

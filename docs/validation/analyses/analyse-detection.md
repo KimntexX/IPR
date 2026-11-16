@@ -688,3 +688,107 @@ cibles (par exemple un cadre englobant pour la cascade et les bâtiments).
 L'ajout de clics seul ne doit pas être présenté comme une garantie de progrès.
 Aucun entraînement n'est justifié par ces 17 sauvegardes seules. La qualification
 D2, les autres boîtiers, la réserve et le raccordement ONNX/IPR restent à faire.
+
+## 16 novembre 2026 — Préparer le corpus du futur modèle
+
+À la demande de l'utilisateur, le prototype évolue vers la constitution d'un
+corpus : délimiter d'abord une zone ciblée, puis associer les zones à des
+catégories d'objets inertes ou vivants. Les futurs parcours IHM sont sélection
+interactive et préfiltres ciel / arrière-plan / humains / animaux. Le texte
+est reporté après la version stable. Le
+[guide pas à pas](../tools/constituer-corpus-segmentation.md) décrit les gestes,
+les données attendues et les estimations de prises ; la décision est tracée
+dans l'[architecture](../../architecture/detection-objets.md#8-corpus-du-futur-modèle--décision-du-16-novembre-2026).
+
+### Fonctionnement livré dans le prototype
+
+Le module `tests/segmentation_training_corpus.py` est distinct de l'inventaire
+existant `tests/segmentation_corpus.py`, qui est conservé sans modification.
+L'annotateur partage son dessin pleine définition et son transport loopback
+avec le nouveau mode corpus ; il conserve son parcours de comparatif manuel.
+Le nouveau lanceur est `build-patch_detection/Start-B5-Corpus.cmd`.
+
+Chaque objet reçoit une intention précise, une catégorie éventuelle, une
+étendue, une difficulté et un état brouillon / corrigé / relu. Les brouillons
+et corrigés non relus restent exclus de l'export. Les références sont relues
+par une personne nommée, sans prétendre à une relecture indépendante. Pinceaux
+d'ajout, retrait, incertitude, contours, zoom, annulation et raccourcis permettent
+de terminer le masque à la définition de la source orientée.
+
+Les essais SAM peuvent être importés comme points de départ. La copie de
+provenance conserve masque initial, JSON et empreintes dans le corpus ; les
+originaux ne sont pas changés. Les propositions réduites sont agrandies sans
+être déclarées précises à pleine définition. Un bouton relit les essais
+nouvellement enregistrés sans redémarrer le service. Le choix de l'intention
+reste humain, y compris si le catalogue de proposition porte un ancien intitulé.
+
+L'inventaire par photo permet de confirmer qu'une catégorie est exhaustive,
+ou absente après inspection. Il est invalidé par toute révision d'objet. Une
+case non cochée ne signifie pas absence. Les photos négatives vérifiées sont
+exportables sans faux masque vide. Les sujets principaux sont enregistrés
+pour définir un arrière-plan relatif ; aucun masque de fond n'est encore
+matérialisé et le sujet principal n'est pas automatiquement reconnu.
+
+Le cadre de guidage et le raffinement de la proposition choisie sont aussi
+ajoutés à l'assistant de sélection. Le raffinement réinjecte ses sorties
+intermédiaires, avec traçabilité du résultat parent et de son indice. Annuler
+un clic ou changer de cadre repart des indications courantes. Leur bon
+fonctionnement est testé, sans nouvelle affirmation de qualité sur nos bâtiments,
+personnes ou cascade. Le réencodage local reste une piste à comparer.
+
+### Corpus initial et import sans perte du travail manuel
+
+Preuve canonique :
+[b5-corpus-preparation-v001-20261116T143149Z.json](../raw/b5-corpus-preparation-v001-20261116T143149Z.json).
+
+Le catalogue initial propose **95 photos / 48 groupes** : 55 photos
+d'apprentissage (28 groupes), 20 de validation (10), 20 de test final (10).
+Il contient 69 photos du 60D, 24 du R6 Mark III et 2 du R7. Les groupes déjà
+exposés restent en apprentissage et l'ancienne réserve devient le test. Le
+contrôle des 95 empreintes ne trouve **aucune copie identique entre ensembles**.
+Cela ne détecte pas les recadrages, les rendus différents ou les séances liées :
+l'audit humain des groupes et quasi-doublons reste requis avant entraînement.
+
+L'assistant du corpus propose seulement les 75 photos d'apprentissage et de
+validation, via `Start-B5-Corpus-Assistant.cmd`. Le test final est absent de
+ce catalogue et refuse les imports de proposition dans l'outil de corpus.
+Le modèle reste paresseux, CPU huit threads, sans nouveau téléchargement.
+
+Les **sept anciennes références manuelles** sont copiées comme brouillons,
+avec identité de l'objet et provenance. Le rejeu de leurs gestes reproduit
+exactement leurs pixels ; les empreintes des références originales sont
+vérifiées après l'import. Catégorie et étendue restent à compléter, puis à
+relire : aucune ancienne référence n'est certifiée automatiquement pour
+l'apprentissage. Un second import laisse les objets déjà présents intacts.
+
+L'estimation de préparation est **120 photos distinctes et au moins 240 masques
+relus**, idéalement 300 à 360, avec un premier lot de prise en main limité à
+12–20 photos / 25–40 masques. Ce ne sont pas des seuils scientifiques de
+suffisance pour un apprentissage depuis zéro. L'effort sera réévalué après
+contrôle de diversité et courbes d'apprentissage ; les 95 propositions ne sont
+pas encore 95 images qualifiées.
+
+### Contrôles et limites
+
+- **83 tests Python ciblés passent** : corpus (17), annotation (13), revue (13),
+  banc de segmentation (13), raffinement (4), analyse des essais (4), sélection
+  des suites (19). Ils protègent les exclusions, l'affectation, la provenance,
+  les références corrompues, les inventaires périmés et l'import sans écrasement.
+- Edge vérifie le parcours corpus : proposition, intention, clic, état corrigé
+  exclu, relecture, sauvegarde, rechargement, inventaire, export et couverture.
+  Une photo négative s'exporte sans créer d'objet vide. Source et proposition
+  sont inchangées et aucune erreur JavaScript n'est remontée.
+- Le parcours Edge de l'annotateur manuel est rejoué avec succès.
+- Le vrai SAM 2.1 tiny passe le parcours de sélection, y compris cadre,
+  suppression de cadre et raffinement : dernier appel enregistré 34,1 ms,
+  pic processus Python 1 126 621 184 octets, références manuelles inchangées.
+  Ce n'est pas une distribution de latence ni une mesure de gain de qualité.
+
+Le corpus est **préparé, non qualifié pour l'apprentissage**. Il manque les
+masques et inventaires relus en quantité, l'audit de groupes et la qualification
+du futur chargeur (incertitudes, transformations et classes partielles).
+L'export ne fabrique pas de carte sémantique complète. Aucun entraînement,
+préfiltre en production, intégration ONNX/IPR, publication ou tag n'est effectué.
+Les données utilisateur restent hors Git et nécessitent une sauvegarde avec
+leurs sources. La prochaine action utilisateur est le petit lot décrit dans
+le guide, en commençant par les brouillons manuels déjà repris.

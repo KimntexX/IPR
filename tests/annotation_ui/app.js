@@ -2,7 +2,8 @@
 const $ = id => document.getElementById(id);
 const token = new URLSearchParams(location.hash.slice(1)).get("token") || "";
 const state = {cases:[], revisions:[], current:null, objectId:null, sourceHash:null,
-    entries:[], polygon:[], live:null, tool:"polygon", dirty:false, zoom:1, ready:false, blob:null};
+    entries:[], polygon:[], live:null, tool:"polygon", dirty:false, zoom:1, ready:false, blob:null,
+    corpus:false, seedId:null, seedImage:null, loading:false};
 const canvas = $("overlay"), ctx = canvas.getContext("2d");
 let repaintPending = false;
 async function api(path, body) {
@@ -13,7 +14,8 @@ async function api(path, body) {
     return data;
 }
 function status(text) {$("status").textContent=text;}
-function dirty() {state.dirty=true;$("completed").checked=false;}
+function dirty() {state.dirty=true;$("completed").checked=false;
+    if(state.corpus){$("corpusStatus").value="draft";$("humanVerified").checked=false;$("photoConfirmed").checked=false;}}
 function tool(value) {
     state.tool=value;
     document.querySelectorAll("[data-tool]").forEach(b=>b.classList.toggle("active",b.dataset.tool===value));
@@ -55,6 +57,8 @@ function repaint() {
         repaintPending=false;ctx.clearRect(0,0,canvas.width,canvas.height);
         if (!state.ready) return;
         if ($("showMask").checked) {ctx.globalAlpha=1;
+            ctx.globalCompositeOperation="source-over";
+            if(state.seedImage)ctx.drawImage(state.seedImage,0,0,canvas.width,canvas.height);
             for (const e of state.entries) paintEntry(ctx,e);
             if (state.live) paintEntry(ctx,state.live);
         }
@@ -79,9 +83,21 @@ async function refreshRevisions() {
     const select=$("revisionSelect");select.replaceChildren(new Option("Nouvel objet",""));
     for(const r of state.revisions)select.add(new Option((r.name||"Sans nom")+(r.completed?" · terminé":" · brouillon"),r.object_id));
     select.value=state.objectId||"";
+    if(state.corpus){
+        $("subjectChoices").replaceChildren();
+        for(const r of state.revisions.filter(r=>r.status==="reviewed")){
+            const label=document.createElement("label"),input=document.createElement("input");
+            label.className="check";input.type="checkbox";input.value=r.object_id;
+            label.append(input,document.createTextNode(r.name));$("subjectChoices").append(label);
+        }
+        $("photoConfirmed").checked=false;
+    }
 }
 function resetObject() {state.objectId=null;state.entries=[];state.polygon=[];state.live=null;state.dirty=false;
-    $("name").value="";$("completed").checked=false;$("revisionSelect").value="";tool("polygon");repaint();}
+    state.seedId=null;state.seedImage=null;
+    $("name").value="";$("completed").checked=false;$("revisionSelect").value="";
+    if(state.corpus){$("extent").value="";$("category").value="unclassified";$("corpusStatus").value="draft";$("humanVerified").checked=false;$("seedSelect").value="";}
+    tool("polygon");repaint();}
 async function save(complete=$('completed').checked) {
     if(!state.current||!state.ready)return;
     if(state.saving)throw new Error("Sauvegarde déjà en cours.");
@@ -90,14 +106,19 @@ async function save(complete=$('completed').checked) {
     const controls=[...document.querySelectorAll("aside button,aside input,aside select")].map(e=>[e,e.disabled]);
     controls.forEach(([e])=>{e.disabled=true;});
     try {
+        const extra=state.corpus?{category:$("category").value,extent:$("extent").value,
+            status:complete?$("corpusStatus").value:"draft",reviewer:$("reviewer").value,
+            human_verified:$("humanVerified").checked,seed_id:state.seedId}:{};
         const result=await api("/api/save",{case_id:state.current.id,object_id:state.objectId,source_sha256:state.sourceHash,
-            name:$("name").value,difficulty:$("difficulty").value,entries:state.entries,completed:complete});
+            name:$("name").value,difficulty:$("difficulty").value,entries:state.entries,completed:complete,...extra});
         state.objectId=result.object_id;state.dirty=false;await refreshRevisions();
-        status((result.completed?"Objet terminé":"Brouillon sauvegardé")+". Les originaux restent intacts.");
+        status((state.corpus?"État : "+result.status:result.completed?"Objet terminé":"Brouillon sauvegardé")+". Les originaux restent intacts.");
     } finally {state.saving=false;controls.forEach(([e,disabled])=>{e.disabled=disabled;});}
 }
 async function choosePhoto(id) {
     const previous=state.current?.id;
+    if(state.loading||state.saving){$("caseSelect").value=previous||"";return;}
+    state.loading=true;
     try {
         if(state.polygon.length)throw new Error("Fermez ou annulez le contour avant de changer de photo.");
         if(state.dirty)await save(false);
@@ -111,11 +132,19 @@ async function choosePhoto(id) {
         $("photo").src=state.blob;await $("photo").decode();
         canvas.width=$("photo").naturalWidth;canvas.height=$("photo").naturalHeight;
         $("metadata").textContent=state.current.file+" · "+(state.current.camera||"Boîtier inconnu")+" · "+(state.current.session||"Séance inconnue")+" · "+state.current.split;
-        state.ready=true;resetObject();await refreshRevisions();fit();status("Photo prête. Nommez précisément l'objet puis tracez son contour.");
+        state.ready=true;resetObject();await refreshRevisions();
+        if(state.corpus){
+            await refreshProposals();
+            $("exhaustiveClasses").querySelectorAll('input').forEach(input=>{input.checked=false;});
+            $("importSeed").disabled=state.current.split==="test";
+            $("importSeed").textContent=state.current.split==="test"?"Test réservé : annotation manuelle uniquement":"Importer dans un nouvel objet";
+        }
+        fit();status("Photo prête. Nommez précisément l'objet puis tracez son contour.");
     } catch(error) {$("caseSelect").value=previous||"";status(error.message);}
+    finally{state.loading=false;}
 }
 canvas.addEventListener("pointerdown",event=>{
-    if(!state.ready||state.saving||event.button!==0)return;
+    if(!state.ready||state.saving||state.loading||event.button!==0)return;
     canvas.setPointerCapture(event.pointerId);
     if(state.tool==="pan"){state.pan={x:event.clientX,y:event.clientY,left:$("viewport").scrollLeft,top:$("viewport").scrollTop};return;}
     const p=point(event);
@@ -144,15 +173,24 @@ $("completed").onchange=()=>{state.dirty=true;};
 $("save").onclick=()=>save().catch(e=>status(e.message));
 $("caseSelect").onchange=()=>choosePhoto($("caseSelect").value);
 $("revisionSelect").onchange=async()=>{
+    if(state.loading||state.saving)return;
+    state.loading=true;
     const id=$("revisionSelect").value;
     try{if(state.polygon.length)throw new Error("Fermez ou annulez le contour avant de changer d'objet.");
         if(state.dirty)await save(false);
         const r=state.revisions.find(r=>r.object_id===id);
         if(!r){resetObject();return;}
         state.objectId=r.object_id;state.entries=r.entries;state.polygon=[];state.live=null;state.dirty=false;
+        state.seedId=r.seed?.review_id||null;state.seedImage=null;
+        if(state.corpus){
+            $("category").value=r.category||"unclassified";$("extent").value=r.extent||"";
+            $("corpusStatus").value=r.status||"draft";$("humanVerified").checked=!!r.human_verified;
+            if(r.reviewer)$("reviewer").value=r.reviewer;
+            if(state.seedId)await loadSeed(state.seedId);
+        }
         $("name").value=r.name;$("difficulty").value=r.difficulty;$("completed").checked=r.completed;
-        $("revisionSelect").value=id;repaint();status("Révision rechargée. Aucun modèle n'est affiché.");
-    }catch(e){$("revisionSelect").value=state.objectId||"";status(e.message);}
+        $("revisionSelect").value=id;repaint();status("Révision rechargée. Origine et état de relecture conservés.");
+    }catch(e){$("revisionSelect").value=state.objectId||"";status(e.message);}finally{state.loading=false;}
 };
 async function exportSubset(split){try{if(state.dirty)await save();const r=await api("/api/export",{split});status("Manifeste exporté : "+r.path);}catch(e){status(e.message);}}
 $("export").onclick=()=>exportSubset("development");
@@ -160,14 +198,75 @@ $("exportReserve").onclick=()=>exportSubset("reserve");
 window.addEventListener("keydown",event=>{
     if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==="s"){event.preventDefault();$("save").click();return;}
     if(state.saving){event.preventDefault();return;}
-    if(["INPUT","SELECT","TEXTAREA"].includes(document.activeElement.tagName))return;
+    if(state.loading||["INPUT","SELECT","TEXTAREA"].includes(document.activeElement.tagName))return;
     if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==="z"){event.preventDefault();$("undo").click();}
     else if(event.key==="Enter"&&state.polygon.length){event.preventDefault();finishPolygon();}
     else if(event.key==="Escape"){state.polygon=[];state.live=null;repaint();}
     else {const selected={f:"foreground",b:"background",u:"unknown",g:"polygon",p:"positive",n:"negative",v:"pan"}[event.key.toLowerCase()];if(selected)tool(selected);}
 });
 window.addEventListener("beforeunload",event=>{if(state.dirty||state.polygon.length){event.preventDefault();event.returnValue="";}});
-api("/api/catalog").then(data=>{state.cases=data.cases;
+async function loadSeed(id){
+    const response=await fetch("/api/seed?id="+encodeURIComponent(state.current.id)+"&seed="+encodeURIComponent(id),{headers:{"X-IPR-Token":token}});
+    if(!response.ok){const error=await response.json();throw new Error(error.error);}
+    const url=URL.createObjectURL(await response.blob()),image=new Image();
+    try{image.src=url;await image.decode();state.seedImage=image;state.seedId=id;}finally{URL.revokeObjectURL(url);}
+}
+async function refreshProposals(){
+    if(!state.current)return;
+    const id=state.current.id;
+    const proposals=await api("/api/proposals?id="+encodeURIComponent(id));
+    if(state.current?.id!==id)return;
+    $("seedSelect").replaceChildren(new Option("Masque manuel vide",""));
+    for(const p of proposals)$("seedSelect").add(new Option(p.id.slice(0,8)+" · "+p.created_utc,p.id));
+}
+$("refreshProposals").onclick=()=>refreshProposals().catch(e=>status(e.message));
+$("importSeed").onclick=async()=>{
+    if(!state.current||!state.ready||state.loading||state.saving)return;
+    const id=$("seedSelect").value;
+    try{
+        if(state.polygon.length)throw new Error("Fermez ou annulez le contour en cours.");
+        if(state.dirty)await save(false);
+        state.loading=true;resetObject();
+        if(id)await loadSeed(id);
+        dirty();repaint();status("Nouvel objet en brouillon. Définissez son intention, corrigez le contour au zoom puis relisez-le.");
+    }catch(e){status(e.message);}finally{state.loading=false;}
+};
+for(const id of ["category","extent"])$(id).addEventListener("input",dirty);
+for(const id of ["corpusStatus","reviewer","humanVerified"])$(id).addEventListener("change",()=>{
+    if(state.objectId||state.entries.length||state.seedId||$("name").value||$("extent").value)state.dirty=true;
+});
+$("savePhotoReview").onclick=async()=>{try{
+    if(!state.current)throw new Error("Choisissez une photo.");
+    if(state.dirty)throw new Error("Sauvegardez l'objet avant de vérifier l'inventaire de la photo.");
+    const selected=id=>[...$(id).querySelectorAll("input:checked")].map(e=>e.value);
+    await api("/api/photo-review",{case_id:state.current.id,reviewer:$("reviewer").value,
+        confirmed:$("photoConfirmed").checked,exhaustive_categories:selected("exhaustiveClasses"),main_subject_ids:selected("subjectChoices")});
+    status("Inventaire de la photo enregistré. Toute révision ultérieure l'invalidera : refaites alors cette vérification.");
+}catch(e){status(e.message);}};
+$("corpusExport").onclick=async()=>{try{if(state.dirty)await save();const r=await api("/api/corpus-export",{});status("Corpus relu exporté : "+r.path);}catch(e){status(e.message);}};
+$("refreshCoverage").onclick=async()=>{try{
+    const counts=(await api("/api/coverage")).counts,lines=[];
+    for(const [split,label] of [["train","Apprentissage"],["validation","Validation"],["test","Test final réservé"]]){
+        const c=counts[split];
+        lines.push(label+" : "+c.photos_available+" photos proposées, "+c.photos_annotated+" annotées, "+c.groups+" groupes annotés, "+c.reviewed_masks+" masques relus.");
+        for(const [category,photos] of Object.entries(c.category_photos))lines.push("  "+category+" : "+photos+" photo(s), "+c.categories[category]+" masque(s)");
+    }
+    $("coverage").textContent=lines.join("\n");
+}catch(e){status(e.message);}};
+api("/api/catalog").then(data=>{state.cases=data.cases;state.corpus=data.mode==="corpus";
+    if(state.corpus){
+        document.querySelector("header strong").textContent="IPR · Constitution du corpus B5";
+        document.querySelector("header span").textContent="Local · références humaines séparées des essais modèle";
+        for(const id of ["corpusIntent","corpusReview","corpusPhoto"])$(id).hidden=false;
+        for(const id of ["export","exportReserve"])$(id).hidden=true;
+        for(const [id,name] of Object.entries(data.categories)){
+            $("category").add(new Option(name,id));
+            if(["unclassified","other"].includes(id))continue;
+            const label=document.createElement("label"),input=document.createElement("input");
+            input.type="checkbox";input.value=id;label.className="check";
+            label.append(input,document.createTextNode(name));$("exhaustiveClasses").append(label);
+        }
+    }
     $("caseSelect").add(new Option("Choisir une photo…",""));
     for(const c of data.cases)$("caseSelect").add(new Option(c.file+" · "+c.split,c.id));
     status("Prêt. Les annotations sont conservées dans "+data.output);tool("polygon");

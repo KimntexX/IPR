@@ -39,11 +39,29 @@ se trouvent dans `build-patch_detection/review-latest.json` et `review-ready-*`.
    visage ou une autre partie de la personne. Pour retirer une zone indésirable,
    choisir **− Exclure (N)**, ou faire **Maj+clic** sur cette zone.
 5. Les trois propositions sont recalculées après chaque modification. Rechoisir
-   au besoin la bonne vignette. Le choix précédent n'est pas réinjecté comme un
-   masque d'entrée dans ce premier prototype : seuls les clics sont utilisés.
+   au besoin la bonne vignette. Le choix précédent est utilisé comme un
+   masque d'entrée lorsque **Affiner la proposition choisie au prochain clic**
+   est coché : ses sorties intermédiaires sont réinjectées, avec les clics.
 6. **Annuler le clic (Ctrl+Z)** retire le dernier point ; **Recommencer** efface
    tous les clics. Un négatif seul ne déclenche pas de sélection : il faut au
    moins un positif. Le maximum est de 32 clics.
+
+Pour un sujet ambigu, **Encadrer la zone (C)** permet de tracer un rectangle
+autour de l'objet avant de cliquer dedans. Le cadre guide le réseau ; il ne
+coupe pas strictement les pixels hors du rectangle. **Retirer le cadre** le
+supprime. Recommencer efface aussi le cadre. Un cadre seul ne lance pas de
+prédiction dans ce prototype : ajouter au moins un clic positif.
+
+Le raffinement est activé par défaut et conserve les sorties intermédiaires
+de la proposition choisie, pas seulement son masque binaire. Décocher la case
+permet de repartir des clics et du cadre seuls. Annuler un clic ou changer de
+cadre repart aussi de ces indications, pour ne pas conserver une correction
+qu'on vient d'annuler. Après une série de clics très rapide, si aucun résultat
+récent n'était disponible, le prochain calcul peut repartir des indications
+seules. Les fichiers d'essai consignent le cadre et la réutilisation effective.
+
+Ces aides sont disponibles pour préparer les annotations, sans gain universel
+de qualité encore démontré. Le recadrage/réencodage local reste à étudier.
 
 Les points positifs sont blancs, les négatifs roses. **Déplacer (V)** fait
 glisser l'image ; les boutons de zoom et **Ajuster** règlent l'affichage.
@@ -69,6 +87,11 @@ dans la session, même après de nouveaux clics.
 Ce dossier est séparé de `tests/image/annotations/b5`. Ne pas mélanger ces
 prédictions avec les masques manuels pour un apprentissage. Un essai enregistré
 n'est pas appliqué à l'image dans IPR et ne constitue pas un export de production.
+
+Pour préparer les données du futur modèle, utiliser ensuite le
+[prototype de corpus](constituer-corpus-segmentation.md). Il permet d'importer
+une proposition comme brouillon, de la corriger à la définition originale et
+de la relire avant toute admission dans un export d'apprentissage.
 Les écritures ajoutent des dossiers uniques ; aucun fichier existant n'est écrasé.
 
 ## Limites et contrôles

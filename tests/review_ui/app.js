@@ -18,7 +18,9 @@ const state = {
     blobs: [],
     predictionUrls: [],
     referenceUrl: null,
-    pending: false
+    pending: false,
+    box: null,
+    dragBox: null
 };
 const canvas = $("clicks"),
     ctx = canvas.getContext("2d");
@@ -80,6 +82,7 @@ function mode(value) {
     $("positive").classList.toggle("active", value === "positive");
     $("negative").classList.toggle("active", value === "negative");
     $("pan").classList.toggle("active", value === "pan");
+    $("boxTool").classList.toggle("active", value === "box");
     canvas.style.cursor = value === "pan" ? "grab" : "crosshair";
 }
 
@@ -97,9 +100,9 @@ function fit() {
 }
 
 function controls() {
-    const valid = !!state.result && !state.pending;
+    const valid = !!state.result && !state.pending && !state.dragBox;
     $("save").disabled = !valid;
-    $("reference").disabled = !valid;
+    $("reference").disabled = !valid || !state.current?.reference_available;
     $("undo").disabled = !state.points.length;
     $("reset").disabled = !state.ready;
 }
@@ -124,6 +127,11 @@ function drawClicks() {
         ctx.stroke();
     }
     $("clickCount").textContent = state.points.length + " clic(s) · " + state.labels.filter(v => v === 1).length + " positif(s)";
+    if(state.box){
+        ctx.strokeStyle="#ffce61";
+        ctx.strokeRect(state.box[0]*canvas.width,state.box[1]*canvas.height,
+            (state.box[2]-state.box[0])*canvas.width,(state.box[3]-state.box[1])*canvas.height);
+    }
 }
 
 function invalidate() {
@@ -142,6 +150,7 @@ async function load(id) {
     state.ready = false;
     state.points = [];
     state.labels = [];
+    state.box = null;state.dragBox = null;
     state.pending = true;
     $("reference").checked = false;
     invalidate();
@@ -178,9 +187,11 @@ async function load(id) {
         }
     }
 }
-async function predict() {
+async function predict(refine = true) {
     const epoch = state.epoch,
         request = ++state.request;
+    const prior=refine && $("refineMask").checked && !state.pending ? state.result : null;
+    const previousIndex=state.selected;
     invalidate();
     if (!state.labels.includes(1)) {
         state.pending = false;
@@ -204,7 +215,10 @@ async function predict() {
             session: state.session,
             revision: request,
             points: state.points.map(p => p.slice()),
-            labels: state.labels.slice()
+            labels: state.labels.slice(),
+            box: state.box ? state.box.slice() : null,
+            previous_result_id: prior ? prior.result_id : null,
+            previous_index: prior ? previousIndex : null
         });
         if (epoch !== state.epoch || request !== state.request) return;
         state.pending = false;
@@ -288,6 +302,12 @@ canvas.onpointerdown = event => {
         };
         return;
     }
+    if(state.mode==="box"){
+        state.dragBox=normalizedPoint(event);
+        state.box=null;
+        invalidate();
+        return;
+    }
     if (state.points.length >= 32) {
         status("Limite de 32 clics atteinte. Annulez un clic ou recommencez.");
         return;
@@ -303,26 +323,44 @@ canvas.onpointermove = e => {
         $("viewport").scrollLeft = state.pan.left + state.pan.x - e.clientX;
         $("viewport").scrollTop = state.pan.top + state.pan.y - e.clientY;
     }
+    if(state.dragBox){
+        const end=normalizedPoint(e),start=state.dragBox;
+        state.box=[Math.min(start[0],end[0]),Math.min(start[1],end[1]),Math.max(start[0],end[0]),Math.max(start[1],end[1])];
+        drawClicks();
+    }
 };
-canvas.onpointerup = canvas.onpointercancel = () => {
+function normalizedPoint(event){
+    const r=canvas.getBoundingClientRect();
+    return [Math.max(0,Math.min(.999999,(event.clientX-r.left)/r.width)),Math.max(0,Math.min(.999999,(event.clientY-r.top)/r.height))];
+}
+canvas.onpointerup = () => {
     state.pan = null;
+    if(state.dragBox){
+        const box=state.box;state.dragBox=null;
+        if(!box||box[2]-box[0]<.005||box[3]-box[1]<.005){state.box=null;status("Tracez un cadre plus grand.");drawClicks();return;}
+        mode("positive");predict(false);
+    }
 };
+canvas.onpointercancel=()=>{state.pan=null;if(state.dragBox){state.dragBox=null;state.box=null;drawClicks();predict(false);}};
 $("positive").onclick = () => mode("positive");
 $("negative").onclick = () => mode("negative");
 $("pan").onclick = () => mode("pan");
+$("boxTool").onclick=()=>mode("box");
+$("clearBox").onclick=()=>{if(!state.ready)return;state.box=null;state.dragBox=null;drawClicks();predict(false);};
 $("undo").onclick = () => {
     if (!state.ready) return;
     state.points.pop();
     state.labels.pop();
     drawClicks();
-    predict();
+    predict(false);
 };
 $("reset").onclick = () => {
     if (!state.ready) return;
     state.points = [];
     state.labels = [];
+    state.box = null;state.dragBox = null;
     drawClicks();
-    predict();
+    predict(false);
 };
 $("caseSelect").onchange = () => {
     if ($("caseSelect").value) load($("caseSelect").value);
@@ -356,6 +394,7 @@ window.addEventListener("keydown", e => {
         const value = {
             p: "positive",
             n: "negative",
+            c: "box",
             v: "pan"
         } [e.key.toLowerCase()];
         if (value) mode(value);

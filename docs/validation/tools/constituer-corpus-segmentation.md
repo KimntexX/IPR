@@ -1,0 +1,445 @@
+# Constituer le corpus de sélection et de reconnaissance B5
+
+État du 16 novembre 2026. Guide pratique pour l'utilisateur, sans prérequis
+d'annotation ou d'apprentissage automatique.
+
+## 1. Ce que nous préparons
+
+Le travail se fait en deux étapes :
+
+1. **Délimiter une zone demandée** : vous désignez une personne, une prise,
+   un bâtiment ou une région ; le modèle doit produire son contour, même si
+   nous ne lui avons pas encore appris le nom de sa catégorie.
+2. **Associer des catégories aux zones** : personnes, animaux, ciel, bâtiments,
+   etc. Le logiciel pourra alors proposer des sélections sans clic sur chaque
+   objet. Nous réutiliserons les masques correctement annotés de la première étape.
+
+```mermaid
+flowchart LR
+    P[Photo originale] --> M[Masque manuel]
+    P --> S[Proposition SAM facultative]
+    S --> C[Correction manuelle]
+    M --> R[Relecture et intention]
+    C --> R
+    R --> E[Export des annotations relues]
+    E --> A[Étude de segmentation]
+    E --> O[Étude des catégories et préfiltres]
+```
+
+Deux parcours sont prévus dans IPR : **préfiltres** (ciel, arrière-plan,
+humains, animaux) et **sélection désignée par l'utilisateur**. La désignation
+par texte est reportée après la version stable. Le présent outil prépare les
+données : il n'entraîne pas de réseau et ne raccorde pas ces parcours dans IPR.
+
+SAM 2.1 tiny reste notre assistant d'exploration et un témoin de comparaison.
+Ses propositions ne sont pas les bonnes réponses par définition. Le choix de
+l'architecture du futur modèle, de son initialisation et de sa stratégie
+d'apprentissage reste une étude séparée.
+
+### Les mots employés
+
+| Terme | Signification dans ce travail |
+| --- | --- |
+| Photo | Une image source distincte. Dix exports du même cliché ne font pas dix photos indépendantes. |
+| Objet / instance | Une zone particulière : la personne de gauche, pas toutes les personnes mélangées. |
+| Catégorie | Le nom générique : Personne, Animal, Bâtiment, Ciel… |
+| Masque | Une image de même taille que la photo orientée : pixels appartenant à l'objet, extérieurs ou incertains. |
+| Annotation | Le masque, l'intention, la catégorie éventuelle, les clics et leur provenance. |
+| Groupe | Des prises qui pourraient se ressembler fortement : séance, rafale, mêmes objets et même décor. |
+| Proposition | Un résultat du modèle, encore à vérifier par une personne. |
+| Référence | Une annotation acceptée après relecture humaine, avec ses limites déclarées. |
+
+## 2. Combien de photos préparer ?
+
+Ces nombres sont **des estimations de planification pour notre projet**, pas
+un minimum scientifique garantissant les performances d'un réseau.
+
+| Lot | Photos distinctes | Masques relus | Usage |
+| --- | ---: | ---: | --- |
+| Prise en main | 12 à 20 | 25 à 40 | Vérifier nos consignes et l'ergonomie avant une annotation importante. |
+| Premier banc pilote | **120** | **au moins 240**, idéalement 300 à 360 | Comparer les méthodes, préparer une première adaptation et découvrir les catégories manquantes. |
+| Étape suivante indicative | 300 à 500 | 1 000 ou davantage | Étendre les situations selon les erreurs mesurées ; décision après le pilote. |
+
+Le premier banc ne suffit pas à garantir un modèle généraliste entraîné depuis
+zéro. La quantité finale dépendra du modèle, de la diversité et des résultats
+sur des scènes non utilisées pour l'apprentissage. Nous la réviserons avec des
+courbes d'apprentissage plutôt qu'en promettant un résultat à un nombre fixe.
+
+Pour les 120 photos, viser approximativement **80 apprentissage / 20 validation /
+20 test final**, réparties en au moins 24 groupes indépendants. Ces effectifs
+ne doivent pas casser les groupes pour obtenir un compte exact. Répartir aussi
+les boîtiers entre les ensembles quand le corpus le permet.
+
+Le catalogue préparé contient déjà **95 photos proposées**, dans 48 groupes :
+69 du 60D, 24 du R6 Mark III et 2 du R7. Il propose 55 photos d'apprentissage,
+20 de validation et 20 de test. Ce ne sont pas 95 photos déjà qualifiées ni
+annotées : leur contenu et leur répartition restent à vérifier. Si toutes sont
+utilisables, environ 25 photos supplémentaires permettraient d'atteindre 120 ;
+il en faudra davantage si certaines sont redondantes ou ne couvrent pas les besoins.
+Il n'est donc pas nécessaire de refaire immédiatement 120 prises.
+
+### Couverture à rechercher pour le pilote
+
+- **Personnes** : au moins 20 photos différentes ; personnes seules et groupes,
+  entières et partiellement visibles, cheveux, vêtements proches du fond,
+  postures variées. Éviter de se limiter à une seule personne ou une seule salle.
+- **Animaux** : au moins 20 photos différentes ; plusieurs individus et, si
+  possible, plusieurs types (par exemple chien, chat, oiseau). Ce premier lot
+  ne permettra pas de promettre la reconnaissance de toute espèce.
+- **Ciel** : au moins 20 photos, avec horizons simples puis branches, toits,
+  montagnes, ciel clair et nuageux. Ne pas assimiler une fenêtre blanche au ciel
+  sans pouvoir le déterminer.
+- **Objets et bâtiments** : au moins 20 photos, formes simples puis objets qui
+  touchent ou ressemblent au fond ; façades, tours, prises d'escalade, mobilier.
+- **Régions naturelles** : au moins 20 photos couvrant eau, végétation, roche,
+  cascade, sol et transitions difficiles. Ce sont des exemples de segmentation,
+  pas l'obligation d'apprendre toutes ces catégories immédiatement.
+
+Une même photo peut couvrir plusieurs lignes. Ce sont des objectifs de
+diversité, pas cinq lots strictement séparés ni des quotas à remplir avec
+vingt vues presque identiques. Pour les catégories prioritaires, rechercher
+leur présence dans les trois ensembles et des photos où elles sont absentes.
+
+## 3. Comment choisir ou prendre les photos
+
+### Matériel et réglages
+
+Vos boîtiers et objectifs habituels suffisent. Pas de mire, fond gris ou
+trépied imposé : nous apprenons des limites et des catégories, pas une
+calibration colorimétrique. Garder les originaux RAW si disponibles et fournir
+un rendu JPEG ou PNG pour l'annotateur. Les JPEG existants peuvent convenir.
+
+Utiliser un rendu lisible, une balance des blancs raisonnable et une exposition
+qui permette de voir le sujet. Éviter d'appliquer une suppression d'objet ou un
+effet créant de faux contours. Conserver la recette du rendu lorsqu'elle existe.
+L'outil oriente la photo selon l'EXIF et utilise son profil ICC ; sans profil,
+il suppose sRGB et cette hypothèse devra rester déclarée.
+
+Pour commencer : environ deux tiers de scènes faciles ou intermédiaires,
+un tiers de scènes difficiles. C'est une proposition de lot, pas une règle
+statistique du modèle. Inclure ensuite les défauts de nos essais : personne
+contre une autre personne, falaise contre cascade, bâtiment de couleur proche
+du voisin, petits objets, trous et parties fines.
+
+### Ce qui apporte de nouvelles informations
+
+Changer de décor, de sujet, d'échelle, de point de vue et d'éclairage est plus
+utile que prendre une longue rafale immobile. Deux à quatre vues suffisamment
+différentes d'une scène peuvent être utiles, mais restent dans le même groupe.
+Un recadrage, une rotation, un développement différent ou une version
+débruitée du même cliché restent liés à l'original.
+
+Ne pas rechercher uniquement des photos « parfaites » : les scènes difficiles
+sont nécessaires. En revanche, si personne ne peut déterminer une limite,
+la zone doit être marquée incertaine ; il ne faut pas inventer le contour.
+
+### Déposer de nouvelles images
+
+Conserver les originaux dans leurs dossiers habituels. Préparer une liste de
+chemins des rendus à ajouter et noter pour chaque ensemble : boîtier, date,
+lieu/décor et éventuelles rafales. Me transmettre cette liste ou le dossier :
+je préparerai une nouvelle version du catalogue avec les groupes. **Ne pas
+modifier à la main la répartition du catalogue actuel**, ni déplacer ses
+sources pendant l'annotation. Une empreinte contrôle le contenu ; elle ne
+remplace pas une sauvegarde.
+
+## 4. Ouvrir le bon outil
+
+Double-cliquer sur **`build-patch_detection/Start-B5-Corpus.cmd`** dans le
+worktree `patch_detection`. Le navigateur doit afficher « Constitution du
+corpus B5 ». Ce service local ne charge pas SAM et n'envoie pas de photo.
+
+Les lanceurs ont des rôles différents :
+
+| Outil | Rôle |
+| --- | --- |
+| `Start-B5-Selection.cmd` | Explorer les propositions de SAM et enregistrer des essais. |
+| `Start-B5-Corpus-Assistant.cmd` | Même assistant, étendu aux 75 photos d'apprentissage/validation du corpus, sans test final. |
+| `Start-B5-Annotation.cmd` | Ancien parcours d'annotation manuelle du comparatif D2 ; ses données sont conservées. |
+| **`Start-B5-Corpus.cmd`** | Décrire, corriger, relire et exporter le nouveau corpus d'apprentissage. |
+
+Le nouveau corpus est séparé, sous `tests/image/training-corpus/b5/`. Vos sept
+références manuelles et les 17 essais déjà reçus restent dans leurs dossiers
+d'origine. Les essais SAM sont proposés comme points de départ pour les
+photos correspondantes, pas automatiquement importés comme références. Les
+sept masques manuels déjà terminés sont repris comme **brouillons**, avec leurs
+gestes reproduits à l'identique et leur provenance. Ils ne sont ni reclassés
+ni certifiés automatiquement : choisissez-les dans « Objet existant »,
+complétez catégorie et étendue, puis relisez-les avant de les exporter.
+
+La colonne gauche défile : les commandes de validation et d'inventaire sont
+plus bas que les outils de dessin. Le message en bas de l'image indique le
+résultat ou la raison du refus d'une sauvegarde.
+
+## 5. Annoter un premier objet, étape par étape
+
+### A. Décrire la demande
+
+1. Choisir une **Photo**.
+2. Dans **Objet existant**, garder « Nouvel objet » pour un nouveau sujet.
+3. Remplir **Objet voulu** avec un nom distinct : « personne de gauche »,
+   « tour centrale », « cascade », « prise rouge en haut ».
+4. Choisir la **Catégorie** si elle est connue. « Zone sans catégorie » est
+   autorisé pour préparer la segmentation seule ; elle ne devient pas une
+   catégorie de reconnaissance.
+5. Décrire l'**Étendue exacte**. Exemple : « Toute la personne visible à gauche,
+   cheveux et chaussures compris ; sans la personne voisine ». Pour une façade :
+   « Bâtiment bas blanc, toit inclus, sans la tour derrière ».
+
+Le nom et l'étendue comptent : « humain » ne dit pas si vous voulez la personne
+entière ou seulement sa tête. Un objet visible est annoté dans ses parties
+visibles ; **ne pas dessiner la partie cachée derrière un autre objet**.
+
+### B. Choisir le point de départ
+
+- **Manuel** : laisser le masque vide et tracer son contour.
+- **Assisté** : dans **Point de départ**, sélectionner l'identifiant d'un essai
+  SAM correspondant à la photo, puis **Importer dans un nouvel objet**. Cette
+  opération ouvre un nouvel objet en brouillon ; remplir ensuite son intention.
+
+Si aucune proposition n'existe pour cette photo : ouvrir
+**`Start-B5-Corpus-Assistant.cmd`** dans un autre onglet, retrouver le fichier,
+tracer si nécessaire un cadre (**C**, cliquer-glisser), puis cliquer dans le
+sujet (**P**). Choisir la bonne vignette, corriger avec **P** / **N** et
+enregistrer l'essai. Le raffinement de la proposition choisie est coché par
+défaut ; il peut être désactivé si la sélection se bloque. Revenir au corpus,
+cliquer **Actualiser les propositions SAM sauvegardées**, puis importer
+l'identifiant affiché après la sauvegarde. Ce parcours ne concerne pas le test.
+
+L'importation ne reprend pas le nom de l'ancien objet comme vérité : vous avez
+parfois choisi plusieurs objets sur la même photo. La proposition d'origine
+reste intacte. Son masque réduit est agrandi à la taille de la photo, mais
+**cet agrandissement ne crée pas de détails**. Vérifier et corriger les bords
+au zoom avant de l'accepter. Le modèle, l'essai et les empreintes restent tracés.
+
+Sur le **test final**, l'importation de proposition est refusée : les références
+doivent être préparées manuellement, sans suivre le candidat que nous noterons.
+Il faut également veiller à ne pas utiliser une assistance non tracée ailleurs.
+
+### C. Construire ou corriger le masque
+
+1. Cliquer **Contour à remplir**, placer des points autour du sujet et fermer
+   avec **Entrée**. Commencer par les grandes limites ; utiliser ensuite le pinceau.
+2. Utiliser **Pinceau objet** pour ajouter des parties oubliées.
+3. Utiliser **Effacer / fond** pour retirer les débordements et créer les trous
+   réels : entre les bras, entre des pieds, fenêtre ouverte laissant voir le fond.
+4. Utiliser **Bord incertain** pour les pixels impossibles à attribuer clairement.
+   Ils seront exclus des erreurs d'apprentissage, pas forcés dans l'objet ou le fond.
+5. Ajouter au moins un **clic dans l'objet**, loin du bord, pour le banc interactif.
+   Un clic négatif est facultatif, mais doit être réellement dans le fond.
+
+Il n'est pas nécessaire de placer des dizaines de clics pour préparer
+l'apprentissage. Nous pourrons ensuite générer différents exemples de clics
+et de cadres à partir des masques relus ; cette génération ne remplace pas
+votre travail de délimitation et sera qualifiée séparément.
+
+Le vert indique l'objet, l'orange l'incertitude. Le pinceau de fond retire le
+vert ; il ne peint pas toute la photo comme un nouveau « fond sémantique ».
+Pour les grands objets, tracer au zoom ajusté puis contrôler à **100 %**.
+À 100 %, un pixel source correspond à un pixel de l'écran du canevas avant
+mise à l'échelle du navigateur. Ne pas laisser un zoom navigateur inhabituel
+faire croire à une inspection plus fine de la source.
+
+### D. Vérifier, puis enregistrer
+
+Pour chaque objet, contrôler :
+
+- tout le sujet demandé est inclus, mais aucun voisin n'a été ajouté ;
+- les parties cachées ne sont pas inventées et les trous sont présents ;
+- les bords suivent la photo aux endroits visibles ;
+- les cheveux ou surfaces transparentes réellement ambigus sont signalés,
+  sans une large bande d'incertitude qui masquerait tous les défauts ;
+- nom, catégorie et étendue correspondent au masque ;
+- le clic positif est dans le vert, les négatifs dans le fond.
+
+Ensuite :
+
+1. Cocher **Contour complet vérifié**.
+2. Choisir **Corrigé · à relire** et sauvegarder si vous interrompez la séance.
+3. Pour accepter l'objet, le relire, renseigner **Auteur de la relecture**,
+   cocher **J'ai vérifié…**, choisir **Relu · admissible à l'export**, puis
+   **Sauvegarder**.
+
+Le résultat attendu est le message **« État : reviewed. Les originaux restent
+intacts. »** Le fichier n'est pas téléchargé dans le navigateur : il est écrit
+directement dans le dossier du corpus. Chaque sauvegarde crée une révision
+immuable. Seule la dernière révision de chaque objet compte pour l'export.
+
+« Relu » signifie qu'une personne a effectué cette vérification ; ce n'est pas
+une certification automatique ni une relecture indépendante. Si possible,
+faire relire un échantillon difficile par une seconde personne et nous noter
+les désaccords. L'outil ne prétend pas que ce second contrôle a eu lieu.
+
+### E. Passer à un autre objet
+
+Dans **Objet existant**, sélectionner « Nouvel objet » pour le deuxième sujet
+de la photo. Une personne = une instance ; trois personnes = trois objets,
+même si le futur préfiltre pourra réunir leurs masques. Sauvegarder chaque objet.
+
+Changer une limite ou une intention remet l'objet en brouillon et retire sa
+confirmation : il faut le vérifier de nouveau. Au changement de photo, les
+gestes non sauvegardés sont enregistrés comme **brouillon**, pas comme masque
+relu. Fermer le navigateur avec des modifications déclenche un avertissement.
+
+## 6. Vérifier toute une catégorie dans une photo
+
+Cette étape prépare la détection automatique. Pour une sélection au clic, nous
+pouvons annoter une seule personne. Pour apprendre à trouver **les personnes**,
+une personne oubliée ne doit pas devenir un faux exemple « il n'y a personne ».
+
+1. Sauvegarder tous les objets de la photo.
+2. Descendre dans **Corpus · inventaire de la photo**.
+3. Cocher **Personne** seulement si toutes les personnes visibles sont annotées
+   et relues, ou si vous avez inspecté la photo et confirmé leur absence.
+4. Faire de même pour Animal, Ciel ou les autres catégories que vous avez
+   effectivement vérifiées. Une catégorie décochée signifie **non vérifiée**.
+5. Indiquer l'auteur, cocher la confirmation de revue de toute la photo, puis
+   **Enregistrer l'inventaire de cette photo**.
+
+Exemple : une photo contient deux personnes et un chien. Si les deux personnes
+sont annotées et relues, mais pas le chien, vous pouvez cocher Personne ;
+laisser Animal décoché. Ne pas sélectionner Animal simplement parce que vous
+avez remarqué le chien : cette case signifie que son annotation est exhaustive.
+
+Les photos sans personne ou sans animal sont également utiles : après contrôle,
+cocher la catégorie absente. Aucun faux masque vide n'est nécessaire. L'export
+conserve cette absence vérifiée avec l'image.
+
+Toute révision ou ajout d'objet après cet inventaire l'invalide automatiquement.
+Cela évite qu'un inventaire ancien continue d'autoriser des données devenues
+incomplètes. Refaire la vérification quand l'annotation de la photo est terminée.
+
+## 7. Préparer le préfiltre « arrière-plan »
+
+L'arrière-plan n'est pas une catégorie d'objet universelle : le fond d'une
+personne peut contenir d'autres personnes, un bâtiment et du ciel.
+
+Dans l'inventaire, cocher le ou les **sujets principaux** parmi les objets
+relus. Le contrat est : fond = complément de l'union de ces sujets, en excluant
+les pixels incertains. Exemple : pour un couple, cocher les deux personnes si
+elles forment ensemble le sujet principal. Pour une seule personne au milieu
+d'un groupe, ne cocher que celle-ci si c'est votre intention.
+
+L'export enregistre les identifiants de ces sujets ; il **ne génère pas encore
+un fichier de masque de fond ni un réseau qui devine le sujet principal**.
+Les exemples serviront à définir et qualifier ce comportement. Sans sujet
+principal désigné, aucun fond n'est présumé correct par défaut.
+
+## 8. Raccourcis et gestes
+
+| Action | Geste / raccourci |
+| --- | --- |
+| Contour à remplir | **G**, puis clics autour du sujet |
+| Fermer le contour | **Entrée**, au moins trois points |
+| Annuler le contour en cours | **Échap** |
+| Pinceau objet | **F**, puis cliquer-glisser |
+| Effacer / fond | **B**, puis cliquer-glisser |
+| Bord incertain | **U**, puis cliquer-glisser |
+| Clic positif / négatif | **P** / **N**, puis clic |
+| Déplacer la photo zoomée | **V**, puis cliquer-glisser |
+| Annuler un geste / dernier sommet | **Ctrl+Z** |
+| Sauvegarder | **Ctrl+S** |
+| Ajuster / inspecter les pixels | Boutons **Ajuster**, **100 %**, **+**, **−** |
+
+Les lettres ne changent pas l'outil lorsque vous écrivez dans un champ texte.
+Le champ de rayon règle la taille du pinceau relativement au grand côté de la
+photo. Un grand rayon accélère l'intérieur ; réduire le rayon pour les limites.
+
+## 9. Exporter et voir où nous en sommes
+
+Cliquer **Afficher la couverture du corpus** pour connaître, par ensemble,
+les photos proposées et annotées, les groupes et le nombre de masques relus.
+Les compteurs de catégories distinguent les photos et les masques : dix objets
+sur une seule photo ne font pas dix scènes différentes.
+
+Cliquer **Exporter les masques relus**. Le message donne le chemin d'un fichier
+`corpus-reviewed-v001-….json`, sous le dossier d'annotations. Il contient les
+ensembles séparés, les chemins et empreintes des masques, catégories, boîtes
+englobantes calculées sur les pixels visibles, provenance et inventaires de photos.
+
+L'export exclut les brouillons et les corrigés non relus. Un masque sans
+catégorie peut servir à la segmentation, mais pas à la reconnaissance. Un
+objet catégorisé n'est admissible à la détection que si cette catégorie a un
+inventaire exhaustif actuel pour sa photo. Les régions non annotées ne sont
+pas automatiquement des exemples négatifs de toutes les catégories.
+
+Les boîtes englobantes sont des **dérivés du masque**, pas des annotations
+indépendantes prouvant que tous les objets sont présents. Les chevauchements
+entre masques doivent être interprétés par la future tâche d'apprentissage ;
+l'export ne fabrique pas une carte sémantique complète en comblant les trous.
+
+Après un lot, me prévenir : je lancerai le contrôle des fichiers et des groupes,
+la relecture des cas difficiles et le bilan de couverture. **Ne supprimez ni
+les annotations ni les images sources** : contrairement aux exports de réglages,
+ces photos restent les données d'apprentissage et de validation. Sauvegarder
+le catalogue, tout le dossier du corpus et les sources ; les annotations
+issues de propositions conservent aussi leur lien vers les essais originaux.
+Le corpus conserve une copie de provenance du masque initial et de son JSON
+dans `seed-assets` : une révision reste rechargeable même si le dossier des
+essais n'est plus monté. Conserver ce sous-dossier avec les annotations.
+
+## 10. Pourquoi les trois ensembles restent séparés
+
+- **Apprentissage** : les images utilisées pour modifier les poids du réseau.
+- **Validation** : celles utilisées pour choisir une configuration et un arrêt.
+- **Test final** : celles examinées seulement une fois les choix figés pour
+  mesurer la généralisation. Ne pas les réutiliser pour corriger les poids.
+
+L'outil verrouille la répartition au catalogue ; il n'y a pas de menu permettant
+de déplacer un objet isolé dans un autre ensemble. Les séances déjà vues par
+nos essais sont affectées à l'apprentissage. L'ancienne réserve devient le
+test, et ses propositions modèle ne sont pas importables.
+
+**Contrôle encore humain** : même sujet photographié plusieurs jours,
+exports ou recadrages similaires, et séances artificiellement séparées.
+Les empreintes détectent une copie identique, pas toutes ces ressemblances.
+La proposition de répartition actuelle doit donc être auditée avant tout
+entraînement. L'export affiche cette limite et ne déclare pas le banc qualifié.
+
+## 11. Ce que je vous demande en premier
+
+1. **Commencer par 12 à 20 photos d'apprentissage**, pas par les 120.
+2. Préparer 25 à 40 masques : quelques objets simples, deux ou trois personnes,
+   du ciel et de l'eau, un bâtiment et une zone difficile comme la cascade.
+3. Utiliser des intentions précises et corriger au zoom. Marquer l'incertitude
+   au lieu de deviner les bords impossibles.
+4. Relire puis sauvegarder les objets. Sur quelques photos, vérifier aussi
+   l'inventaire Personne / Animal et désigner le sujet principal si pertinent.
+5. Exporter ce petit lot et me signaler les boutons ou consignes peu clairs.
+
+Je vérifierai alors que le format répond aux besoins et que deux personnes
+comprennent la même chose derrière les consignes. Ensuite seulement, nous
+étendrons vers 120 photos, rechercherons les animaux ou scènes manquants et
+préparerons la qualification du banc avant un premier apprentissage.
+
+## 12. Reproduire le démarrage technique
+
+Ce passage est destiné à la maintenance ; le lanceur suffit pour l'utilisation.
+Depuis le worktree, avec l'environnement Python de B5 :
+
+```powershell
+build-patch_detection/venv/Scripts/python.exe tests/prepare_segmentation_corpus.py `
+  build-patch_detection/annotation-catalog-v002.json `
+  build-patch_detection/received-human-manifest-v001.json `
+  <nouveau-chemin-catalogue.json> `
+  --assistant-catalog <nouveau-catalogue-assistant-sans-test.json>
+
+powershell.exe -NoProfile -ExecutionPolicy Bypass `
+  -File tests/start_segmentation_bench.ps1 -Mode corpus `
+  -Catalog <catalogue.json> -OutputDirectory <dossier-annotations-corpus> `
+  -ReviewDirectory <dossier-essais-SAM> -OpenBrowser
+```
+
+La préparation refuse d'écraser un catalogue existant. Le bouton d'actualisation
+relit les essais SAM sans redémarrer le serveur. Le lanceur réutilise un
+serveur existant pour le même catalogue et les mêmes dossiers ; aucun autre
+serveur d'annotation n'est arrêté automatiquement.
+Après une mise à jour du prototype, rouvrir le lanceur : une ancienne page
+déjà ouverte peut rester liée à un ancien service. Le lanceur vérifie aussi
+l'empreinte du code serveur avant de proposer sa réutilisation.
+
+`tests/import_segmentation_references.py` reprend les références manuelles
+terminées dans un nouveau corpus : vérification des empreintes et du rejeu
+exact des gestes, copie en brouillon et conservation de la provenance. Un
+objet déjà présent est laissé intact ; relancer l'import ne remet pas une
+annotation corrigée en brouillon et ne l'écrase pas.

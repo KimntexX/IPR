@@ -6,6 +6,9 @@
 <label>Photo et objet à sélectionner<select id="caseSelect"><option value="">Choisir une photo…</option></select></label>
 <p id="target">Choisissez l'objet à sélectionner.</p>
 <div class="tools"><button id="positive" class="active">+ Ajouter à l'objet (P)</button><button id="negative">− Exclure (N)</button></div>
+<div class="tools"><button id="boxTool">Encadrer la zone (C)</button><button id="clearBox">Retirer le cadre</button></div>
+<label class="check"><input type="checkbox" id="refineMask" checked>Affiner la proposition choisie au prochain clic</label>
+<p>Pour un sujet ambigu, tracez d'abord un cadre, puis cliquez dans l'objet. Le cadre guide le modèle sans découper strictement le résultat.</p>
 <p>Cliquez dans l'objet. Si le résultat est trop petit, ajoutez un clic sur une autre partie de l'objet. Maj+clic exclut une zone.</p>
 <div class="tools"><button id="undo">Annuler le clic · Ctrl+Z</button><button id="reset">Recommencer</button></div>
 <p id="clickCount">Aucun clic</p>

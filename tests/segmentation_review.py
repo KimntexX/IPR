@@ -36,7 +36,8 @@ class Review:
         data=json.loads(self.manifest.read_text(encoding='utf-8'))
         self.cases={}
         for case in data['cases']:
-            if case.get('split')!='development':raise ValueError('Le prototype accepte seulement le développement, pas la réserve')
+            if case.get('split') not in {'development','train','validation'}:
+                raise ValueError('Le prototype refuse la réserve et le test final')
             case=dict(case)
             if case['id'] in self.cases:raise ValueError('Objet dupliqué')
             for key in ('image','truth'):
@@ -47,8 +48,8 @@ class Review:
         if self.model_sha!=expected_sha.lower():raise ValueError('Empreinte du modèle incorrecte')
         self.output=Path(output).resolve()
         for case in self.cases.values():
-            meta=Path(case['truth']).parent/'annotation.json'
-            if meta.exists() and self.output.is_relative_to(meta.parent.parent):
+            meta=Path(case['truth']).parent/'annotation.json' if case.get('truth') else None
+            if meta is not None and meta.exists() and self.output.is_relative_to(meta.parent.parent):
                 raise ValueError('Les essais doivent être enregistrés hors du dossier des références manuelles')
         self.output.mkdir(parents=True,exist_ok=True)
         self.factory=factory;self.model=None;self.rgb=None;self.image_hash=None
@@ -61,8 +62,8 @@ class Review:
     def prepare(self, case_id):
         case=self.cases[case_id]
         digest=sha256(case['image'])
-        meta=Path(case['truth']).parent/'annotation.json'
-        if meta.exists() and json.loads(meta.read_text(encoding='utf-8'))['source_sha256']!=digest:
+        meta=Path(case['truth']).parent/'annotation.json' if case.get('truth') else None
+        if meta is not None and meta.exists() and json.loads(meta.read_text(encoding='utf-8'))['source_sha256']!=digest:
             raise ValueError("La photo a changé depuis l'annotation")
         reused=self.rgb is not None and self.image_hash==digest
         if not reused:
@@ -99,26 +100,41 @@ class Review:
         self.advance(session,revision)
         return {'cleared':True,'revision':revision}
 
-    def predict(self, session, points, labels, revision):
+    def predict(self, session, points, labels, revision, box=None, previous_result_id=None, previous_index=None):
         self.check_session(session)
         points,labels=validate_clicks(points,labels)
         if len(points)>32:raise ValueError('Maximum 32 clics dans ce prototype')
+        options={}
+        if box is not None:
+            box=np.asarray(box,dtype=np.float32)
+            if (box.shape!=(4,) or not np.isfinite(box).all() or np.any(box<0) or np.any(box>1)
+                    or box[0]>=box[2] or box[1]>=box[3]):raise ValueError('Cadre normalisé invalide')
+            options['box']=box*[self.rgb.shape[1],self.rgb.shape[0],self.rgb.shape[1],self.rgb.shape[0]]
+        if previous_result_id is not None:
+            self.checked_result(session,previous_result_id,previous_index)
+            options['mask_input']=self.last['logits'][previous_index:previous_index+1].copy()
         self.advance(session,revision)
         tick=time.perf_counter()
         with self.model.torch.inference_mode():
-            masks,scores,_=self.model.predictor.predict(point_coords=points*[self.rgb.shape[1],self.rgb.shape[0]],
-                point_labels=labels,multimask_output=True)
+            masks,scores,logits=self.model.predictor.predict(point_coords=points*[self.rgb.shape[1],self.rgb.shape[0]],
+                point_labels=labels,multimask_output=True,**options)
         elapsed=(time.perf_counter()-tick)*1000
         masks,scores=np.asarray(masks),np.asarray(scores)
         if (masks.ndim!=3 or masks.shape[1:]!=self.rgb.shape[:2] or scores.shape!=(len(masks),)
                 or not len(masks) or not np.isfinite(scores).all() or not np.isin(masks,[0,1]).all()):
             raise ValueError('Propositions du modèle invalides')
         masks=masks.astype(bool)
+        logits=np.asarray(logits,dtype=np.float32)
+        if (logits.ndim!=3 or logits.shape[0]!=len(masks) or not 0<logits.shape[1]<=1024
+                or not 0<logits.shape[2]<=1024 or not np.isfinite(logits).all()):
+            raise ValueError('Sortie intermédiaire du modèle invalide')
         result_id=uuid.uuid4().hex
-        self.last={'id':result_id,'masks':masks,'scores':scores,'points':points.tolist(),'labels':labels.tolist(),
+        guidance={'box':box.tolist() if box is not None else None,'previous_mask_input':previous_result_id is not None,
+            'previous_result_id':previous_result_id,'previous_index':previous_index if previous_result_id else None}
+        self.last={'id':result_id,'masks':masks,'scores':scores,'logits':logits,'points':points.tolist(),'labels':labels.tolist(),**guidance,
             'predict_ms':elapsed,'reference_revealed':self.reference_seen}
         self.history.append({'result_id':result_id,'points':points.tolist(),'labels':labels.tolist(),
-            'predict_ms':elapsed,'scores':scores.tolist()})
+            'predict_ms':elapsed,'scores':scores.tolist(),**guidance})
         self.history=self.history[-100:]
         return {'session':session,'result_id':result_id,'predict_ms':elapsed,
             'suggested_index':int(np.argmax(scores)),'candidates':[{'index':i,'score':float(score),
@@ -132,6 +148,7 @@ class Review:
 
     def compare(self, session, result_id, index):
         mask=self.checked_result(session,result_id,index)
+        if not self.current.get('truth'):raise ValueError('Aucune référence manuelle pour cette photo')
         if self.ref is None:
             with Image.open(self.current['truth']) as image:
                 if list(image.size)!=self.provenance['oriented_source_size']:raise ValueError('Dimensions de référence incompatibles')
@@ -158,7 +175,7 @@ class Review:
             'input_provenance':self.provenance,'preparation':self.preparation,
             'source_size':self.provenance['oriented_source_size'],
             'analysis_size':[self.rgb.shape[1],self.rgb.shape[0]],'points':self.last['points'],'labels':self.last['labels'],
-            'previous_mask_input':False,
+            **{key:self.last[key] for key in ('box','previous_mask_input','previous_result_id','previous_index')},
             'selected_index':index,'scores':self.last['scores'].tolist(),'predict_ms':self.last['predict_ms'],
             'reference_revealed':self.last['reference_revealed'],'history':self.history,
             'independent_evaluation':False,
@@ -173,7 +190,8 @@ def server_for(review, port=0):
         return None
     def post_api(path, body):
         if path=='/api/prepare':return review.prepare(body['id'])
-        if path=='/api/predict':return review.predict(body['session'],body['points'],body['labels'],body['revision'])
+        if path=='/api/predict':return review.predict(body['session'],body['points'],body['labels'],body['revision'],
+            body.get('box'),body.get('previous_result_id'),body.get('previous_index'))
         if path=='/api/clear':return review.clear(body['session'],body['revision'])
         if path=='/api/compare':return review.compare(body['session'],body['result_id'],body['index'])
         if path=='/api/save':return review.save(body['session'],body['result_id'],body['index'])

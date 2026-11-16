@@ -121,3 +121,69 @@ Gardée séparée de la qualité de reconstruction de B3, comme le demande la fe
    Cette quantité vise le comparatif D2, pas la suffisance d'un entraînement depuis zéro.
 3. **Pour finir D1 :** des photos de bâtiments, façades et intérieurs, prises en contre-plongée, et un avis sur les
    propositions une fois raccordées à l'interface.
+
+## 8. Corpus du futur modèle — décision du 16 novembre 2026
+
+L'utilisateur précise la cible : apprendre d'abord à **délimiter la zone
+désignée**, puis associer les zones à des objets inertes ou vivants. Deux
+parcours IHM sont retenus : préfiltres **ciel, arrière-plan, humains, animaux**
+et sélection interactive. La sélection par texte est reportée après la
+version stable. Cela prépare une évolution au-delà du seul clic exploratoire
+D2 ; ce n'est pas une livraison de reconnaissance automatique en production.
+
+SAM 2 reste un assistant de préparation et un témoin, sans décision d'en faire
+le moteur final. Les propositions corrigées et relues par une personne sont
+distinguées des références manuelles et des prédictions brutes. L'architecture
+et les poids initiaux du futur modèle restent à choisir ; préparer ce corpus
+ne signifie pas qu'un apprentissage depuis zéro sera suffisant à cette échelle.
+
+Le [guide détaillé du corpus](../validation/tools/constituer-corpus-segmentation.md)
+définit les prises, intentions, catégories, masques, zones incertaines,
+relectures et inventaires par photo. Le prototype utilise les coordonnées de
+la source orientée et conserve des révisions immuables. Les brouillons et
+les corrigés non relus sont exclus de l'export d'apprentissage.
+
+### Données et frontières des tâches
+
+- **Segmentation désignée** : un masque relu par instance, intention et clics.
+  La catégorie peut être encore inconnue. Le 0 signifie extérieur à cet objet,
+  pas absence de toutes les autres catégories.
+- **Reconnaissance / détection** : catégorie et boîte calculée sur le masque
+  visible. Une catégorie n'est dite exhaustive que si l'utilisateur confirme
+  avoir annoté toutes ses instances ou vérifié son absence dans toute la photo.
+  L'inventaire est invalidé par toute nouvelle révision d'un objet de cette photo.
+- **Régions sémantiques** : ciel, eau, sol et végétation identifiés ; les régions
+  non annotées ne sont pas automatiquement du fond. Pas de carte complète
+  fabriquée en comblant les zones manquantes.
+- **Arrière-plan** : relatif à l'union des sujets principaux désignés, avec
+  exclusion de l'incertain ; ce n'est pas une catégorie universelle. Le prototype
+  conserve les identifiants nécessaires, sans calculer encore un masque de
+  fond ni sélectionner automatiquement le sujet principal.
+
+### Taille et indépendance
+
+Estimation de travail, sans garantie statistique : prise en main sur 12 à 20
+photos et 25 à 40 masques, puis premier banc de **120 photos / au moins 240
+masques relus**, idéalement 300 à 360. Viser approximativement 80 / 20 / 20
+photos en apprentissage / validation / test et au moins 24 groupes, sans
+casser une séance pour obtenir des effectifs exacts. Des milliers d'objets et
+une diversité plus large pourront être nécessaires pour un modèle généraliste.
+L'ancienne cible d'une centaine d'objets concernait le comparatif D2, pas cette
+qualification d'apprentissage.
+
+Le catalogue initial proposé contient 95 photos et 48 groupes : 55 / 20 / 20,
+avec 69 images du 60D, 24 du R6 Mark III et 2 du R7. Les groupes déjà exposés
+aux essais sont en apprentissage ; l'ancienne réserve devient le test final.
+L'importation de propositions SAM sur ce test est refusée. Répartition,
+quasi-doublons et groupes de scènes photographiées à plusieurs dates restent
+à auditer avant entraînement. Le prototype ne proclame pas le banc qualifié.
+
+### Ce qui n'est pas encore livré
+
+La préparation ne choisit pas le futur modèle, n'entraîne aucun réseau et ne
+qualifie pas ONNX, les préfiltres ni la persistance des masques dans les
+recettes IPR. Le cadre de guidage et le raffinement par réinjection des sorties
+intermédiaires du masque choisi sont disponibles dans l'assistant ; leurs gains
+restent à mesurer. Le réencodage local reste une piste. La correction manuelle
+pleine définition permet de préparer les références indépendamment de ces
+améliorations. Les gains de l'assistant seront mesurés séparément des annotations.

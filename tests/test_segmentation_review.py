@@ -23,6 +23,7 @@ class FakeModel:
         self.shape=rgb.shape[:2]
 
     def predict(self,**kwargs):
+        self.last_prompt=kwargs
         a=np.zeros(self.shape,np.float32);a[:,:a.shape[1]//2]=1
         masks=np.stack([a,1-a,np.ones_like(a)])
         return masks,np.array([.2,.8,.6]),np.zeros((3,4,4))
@@ -46,6 +47,39 @@ def fixture():
 
 
 class ReviewTests(unittest.TestCase):
+    def test_training_photo_without_truth_is_selectable_but_not_comparable(self):
+        with fixture() as (root,s):
+            data=json.loads(s.manifest.read_text())
+            for case in data['cases']:
+                case.pop('truth');case['split']='train'
+            s.manifest.write_text(json.dumps(data))
+            review=Review(s.manifest,s.checkpoint,s.model_sha,root/'corpus-trials',FakeModel)
+            a=review.prepare('first');b=review.predict(a['session'],[[.2,.2]],[1],1)
+            self.assertFalse(review.describe()[0]['reference_available'])
+            with self.assertRaisesRegex(ValueError,'Aucune référence'):review.compare(a['session'],b['result_id'],0)
+            self.assertTrue(Path(review.save(a['session'],b['result_id'],0)['path']).is_file())
+    def test_box_and_selected_logits_are_forwarded_and_recorded(self):
+        with fixture() as (_,s):
+            a=s.prepare('first');b=s.predict(a['session'],[[.2,.2]],[1],1,box=[.1,.1,.9,.9])
+            np.testing.assert_allclose(s.model.last_prompt['box'],[8,6,72,54],atol=1e-5)
+            s.last['logits'][2]=3.5
+            c=s.predict(a['session'],[[.2,.2],[.3,.3]],[1,1],2,
+                box=[.1,.1,.9,.9],previous_result_id=b['result_id'],previous_index=2)
+            np.testing.assert_array_equal(s.model.last_prompt['mask_input'],np.full((1,4,4),3.5))
+            data=json.loads(Path(s.save(a['session'],c['result_id'],0)['path']).read_text(encoding='utf-8'))
+            self.assertTrue(data['previous_mask_input']);self.assertEqual(data['previous_index'],2)
+            self.assertEqual(data['previous_result_id'],b['result_id'])
+            self.assertEqual(len(data['history']),2)
+
+    def test_stale_refinement_and_invalid_boxes_are_refused(self):
+        with fixture() as (_,s):
+            a=s.prepare('first');b=s.predict(a['session'],[[.2,.2]],[1],1)
+            for box in [[0,0,0,1],[-.1,0,1,1],[0,0,float('nan'),1],[0,1]]:
+                with self.assertRaises(ValueError):s.predict(a['session'],[[.2,.2]],[1],2,box=box)
+            s.clear(a['session'],2)
+            with self.assertRaises(ValueError):s.predict(a['session'],[[.2,.2]],[1],3,
+                previous_result_id=b['result_id'],previous_index=0)
+
     def test_model_is_lazy_and_image_encoding_is_reused(self):
         with fixture() as (_,s):
             self.assertIsNone(s.model)

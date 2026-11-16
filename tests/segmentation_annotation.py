@@ -18,13 +18,15 @@ from local_bench_http import create_server, console_log
 UI = Path(__file__).parent / "annotation_ui"
 
 
-def rasterize(size, entries):
+def rasterize(size, entries, initial=None):
     width, height = size
     if width < 1 or height < 1 or width*height > 40_000_000:
         raise ValueError("Image hors du budget de 40 millions de pixels")
     if not isinstance(entries, list) or len(entries) > 2000:
         raise ValueError("Trop de gestes")
-    mask = Image.new("L", size, 0)
+    if initial is not None and (initial.mode != 'L' or initial.size != size):
+        raise ValueError("Masque initial incompatible")
+    mask = initial.copy() if initial is not None else Image.new("L", size, 0)
     draw = ImageDraw.Draw(mask)
     clicks, labels = [], []
     total_points = 0
@@ -127,6 +129,12 @@ class Store:
                 found[key] = row
         return list(found.values())
 
+    def render_mask(self, payload, size):
+        return rasterize(size, payload["entries"])
+
+    def annotation_metadata(self, payload, case, mask):
+        return {}
+
     def save(self, payload):
         case = self.cases[payload["case_id"]]
         size = self.source_size(case)
@@ -146,7 +154,7 @@ class Store:
         for row in self.revisions(case["id"]):
             if row["object_id"] == object_id and row["source_sha256"] != source_hash:
                 raise ValueError("L'objet appartient à une autre version de la photo")
-        mask, points, labels = rasterize(size, payload["entries"])
+        mask, points, labels = self.render_mask(payload, size)
         completed = payload.get("completed") is True
         name = str(payload.get("name", "")).strip()[:200]
         difficulty = str(payload.get("difficulty", "non-classee"))[:100]
@@ -169,6 +177,7 @@ class Store:
             "origin": "manual; this tool supplies no model prediction",
             "independent_review": False, "tool_sha256": sha256(__file__),
             "ui_sha256": {name: sha256(UI/name) for name in ("index.html", "app.js", "style.css")}}
+        record.update(self.annotation_metadata(payload, case, mask))
         # Write new immutable revisions. The JSON is the commit marker, written last.
         directory = self.output / uuid.uuid4().hex
         directory.mkdir(exist_ok=False)

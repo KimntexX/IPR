@@ -101,3 +101,9 @@ l'annotation, y compris pour la réserve.
 Une fois la prise en main confirmée, répartir environ cent objets entre les
 difficultés et les séances. Ce premier lot sert à comparer les approches ; sa
 taille ne suffit pas à déclarer un futur entraînement depuis zéro qualifié.
+
+Pour le corpus d'apprentissage décidé le 16 novembre, utiliser désormais le
+[guide de constitution du corpus](constituer-corpus-segmentation.md) et son
+lanceur dédié. Il ajoute intention, catégories, correction d'une proposition,
+relecture humaine, inventaire des objets par photo et séparation apprentissage /
+validation / test. Les références historiques de ce comparatif restent intactes.

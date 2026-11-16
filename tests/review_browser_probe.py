@@ -54,6 +54,7 @@ def run(args):
                     click([.79,.40] if args.manifest else [.3,.3])
                     expect(page.locator('#status')).to_contain_text('Propositions prêtes')
                     assert len(review.last['points'])==2
+                    assert review.last['previous_mask_input']
                     assert review.model is self_model
                     page.click('#save')
                     expect(page.locator('#status')).to_contain_text('Essai enregistré')
@@ -67,6 +68,15 @@ def run(args):
                     page.click('#negative');click([.63,.65] if args.manifest else [.9,.9])
                     expect(page.locator('#status')).to_contain_text('Propositions prêtes')
                     assert review.last['labels']==[1,0]
+                    page.click('#boxTool')
+                    page.mouse.move(box['x']+.1*box['width'],box['y']+.1*box['height'])
+                    page.mouse.down()
+                    page.mouse.move(box['x']+.95*box['width'],box['y']+.95*box['height'],steps=4)
+                    page.mouse.up()
+                    expect(page.locator('#status')).to_contain_text('Propositions prêtes')
+                    assert review.last['box'] is not None and not review.last['previous_mask_input']
+                    page.click('#clearBox');expect(page.locator('#status')).to_contain_text('Propositions prêtes')
+                    assert review.last['box'] is None
                     page.click('#reset')
                     expect(page.locator('.candidate')).to_have_count(0)
                     expect(page.locator('#save')).to_be_disabled()
