@@ -358,3 +358,83 @@ d'environ cent objets. Aucune annotation humaine complète n'est encore reçue.
 D2 reste non qualifié ; ni entraînement ni D3 ne sont lancés. Le travail est
 consigné localement, sans publication, fusion vers `dev` ou tag. L'utilisateur
 demande ensuite la mise en veille du PC à la fin du travail.
+
+## 16 novembre 2026 — Sept premières références manuelles reçues
+
+L'utilisateur indique que ses manifestes sont prêts. Sept exports successifs
+sont présents ; **seul le plus récent est mesuré**, sans compter plusieurs fois
+les objets des exports précédents :
+`manifest-development-v001-20261116T105457429500Z.json`.
+Il contient sept objets terminés de six groupes de prise, tous du Canon EOS 60D.
+Deux objets appartiennent au même groupe du 31 mai ; ils ne sont pas des
+observations indépendantes pour une généralisation par séance. Aucune réserve
+n'est ouverte.
+
+L'audit retrouve les dernières révisions complètes, les bonnes dimensions
+orientées et les empreintes inchangées des sept sources et des sept masques.
+Les clics positifs sont dans les régions annotées et les labels sont valides.
+Aucun pixel incertain n'est déclaré. Les références sont exploitables pour
+ce premier comparatif ; cela ne constitue pas une relecture indépendante des
+contours. Les originaux, annotations et anciens manifestes restent intacts.
+
+Preuves : [audit de réception](../raw/b5-human-annotation-audit-v001-20261116T105827Z.json)
+et [comparaison complète](../raw/b5-human-annotations-v001-20261116T105608Z.json).
+Une copie locale figée du manifeste alimente le banc ; les paramètres et poids
+du candidat restent ceux du premier jalon. La politique demeure le masque au
+meilleur score prédit, sans choix guidé par la référence.
+
+### Recouvrement avec les masques manuels
+
+IoU à la résolution d'analyse (grand côté au plus 1 024 pixels). L'IoU est le
+rapport intersection/union des surfaces, pas un taux de bonnes classifications
+général du modèle.
+
+| Cible et source | Luminance | Couleur | Combiné | SAM 2.1 tiny |
+| --- | ---: | ---: | ---: | ---: |
+| Personne entière, IMG_3875 | 0,046 | 0,129 | 0,046 | 0,333 |
+| Prise, IMG_4330 | 0,480 | 0,016 | 0,480 | 0,950 |
+| « arrière plan », IMG_5804 | 0,980 | 0,411 | 0,975 | 0,969 |
+| Ciel, IMG_5870 | 0,925 | 0,620 | 0,613 | 0,974 |
+| Eau, IMG_5932 | 0,056 | 0,523 | 0,052 | 0,984 |
+| Arbre, IMG_5882 | 0,068 | 0,040 | 0,073 | 0,811 |
+| Prise, IMG_6258-Enhanced-NR | 0,417 | 0,040 | 0,417 | 0,962 |
+
+La médiane descriptive est 0,962 pour SAM contre 0,417 pour le témoin combiné
+fixé à l'avance. Les sept objets ne permettent pas d'estimer une performance
+sur de nouvelles scènes ou un autre boîtier. Le témoin de luminance fait mieux
+que SAM sur le fond clair d'IMG_5804 : le réseau n'est pas supérieur partout.
+
+La frontière ne raconte pas exactement la même chose : F médian de 0,549 pour
+SAM à deux pixels de tolérance. Sur le ciel IMG_5870, SAM gagne en surface
+(0,974 contre 0,925 pour la luminance), mais son F de bord est légèrement plus
+faible (0,405 contre 0,441). Les masques polygonaux, sans pixels incertains,
+peuvent être plus grossiers que la frontière photographique. Conserver ces
+scores et relire les contours avant d'en faire une qualification fine.
+
+### Lecture de la planche et coût
+
+La planche privée `build-patch_detection/human-comparison-v001.jpg` juxtapose
+photo, référence et sélection SAM, avec les clics. Lecture par Codex :
+
+- Les prises, l'eau et le ciel se recouvrent bien à l'échelle d'ensemble.
+- Le masque de personne comprend le corps entier ; SAM retient principalement
+  le vêtement sous le clic. L'échec de granularité est donc réel par rapport
+  à la cible manuelle, sans erreur de rangement ni de coordonnées détectée.
+- L'arbre est isolé, mais les bords fins et les espaces entre branches demandent
+  une comparaison plus précise et une référence relue.
+
+SAM analyse l'image en 0,960 s en médiane ; réponse au clic médiane 28,4 ms
+(médianes par objet de 25,5 à 29,4 ms, trois appels à encodage conservé).
+Pic processus : 1 470 Mio. Ces coûts CPU à huit threads restent ceux du banc,
+pas d'une intégration IHM/ONNX. Aucun nouveau poids ni paramètre n'est appris.
+
+### Conclusion actuelle
+
+Les sauvegardes et manifestes de l'utilisateur fonctionnent pour ces sept
+objets. Le résultat confirme l'intérêt d'une proposition neuronale combinée
+à la correction manuelle, et le besoin de préciser objet entier ou sous-partie
+par l'interaction. Il ne clôt pas D2 : corpus limité au développement d'un
+seul boîtier, frontières à relire et réserve intacte. La prochaine épreuve
+utile porte sur les clics supplémentaires ou le choix entre propositions,
+avant toute décision d'entraînement ou d'intégration. Aucun changement de
+production, publication, fusion vers `dev` ni tag n'est effectué.
