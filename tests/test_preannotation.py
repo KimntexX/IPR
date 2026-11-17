@@ -5,15 +5,51 @@ import unittest
 
 import numpy as np
 
-from preannotate_requested_scenes import choose_candidate, polygon_mask, run
+from preannotate_requested_scenes import choose_candidate, polygon_mask, crop_coordinates, run
 from requested_segmentation_inventory import canon_header
 from register_segmentation_sources import identify_captures
+from audit_segmentation_drafts import component_areas
 from click_segmentation import sha256
 from segmentation_training_corpus import CorpusStore
 from test_segmentation_corpus import fixture, reviewed
 
 
 class PreannotationTests(unittest.TestCase):
+    def test_component_diagnostic_keeps_disconnected_regions_without_calling_them_objects(self):
+        mask=np.zeros((8,8),bool);mask[1:3,1:3]=True;mask[5:7,5:7]=True
+        self.assertEqual(component_areas(mask),[4,4])
+        self.assertEqual(component_areas(np.zeros((4,4),bool)),[])
+        self.assertEqual(component_areas(np.ones((4,4),bool)),[16])
+        self.assertEqual(int(mask.sum()),8)
+
+    def test_failed_revision_cannot_supply_old_mask_to_a_dependent_complement(self):
+        with fixture() as (root,source,store):
+            old=store.save({**reviewed(source),'status':'preannotated_ai'})
+            checkpoint=root/'fake.pt';checkpoint.write_bytes(b'no model used')
+            plan=root/'plan.json';plan.write_text(json.dumps({'cases':[{'scene':'source','objects':[
+                {'name':old['name'],'category':'person','method':'polygon','polygon':[[.1,.1],[.6,.1],[.6,.7]],
+                 'extent':'visible','revise_object_id':old['object_id'],'subtract':[old['name']]},
+                {'name':'background','category':'unclassified','method':'complement','extent':'relative',
+                 'subtract':[old['name']]}]}]}))
+            run(plan,store.catalog_path,store.output,store.reviews_path,checkpoint,sha256(checkpoint))
+            self.assertEqual(len(store.revisions('photo-1')),1)
+            self.assertEqual(store.revisions('photo-1')[0]['revision'],1)
+            ledger=json.loads(next(store.output.glob('ai-batch-*.json')).read_text(encoding='utf-8'))
+            self.assertEqual(len(ledger['results'][0]['failures']),2)
+            self.assertEqual(ledger['results'][0]['objects'],[])
+
+    def test_crop_coordinates_use_full_source_without_orientation_or_origin_shift(self):
+        frame,points,box=crop_coordinates((1000,2000),[.1,.2,.4,.5],[[.25,.35]],[.15,.25,.35,.45])
+        self.assertEqual(frame,(100,400,400,1000))
+        np.testing.assert_allclose(points,[[.5,.5]])
+        np.testing.assert_allclose(box,[50,100,250,500])
+        for crop in [[.4,.2,.1,.5],[-.1,0,.4,.4],[0,0,float('nan'),1]]:
+            with self.assertRaises(ValueError):crop_coordinates((1000,2000),crop,[[.25,.35]],[.15,.25,.35,.45])
+        with self.assertRaisesRegex(ValueError,'Prompt outside crop'):
+            crop_coordinates((1000,2000),[.1,.2,.4,.5],[[.5,.35]],[.15,.25,.35,.45])
+        with self.assertRaisesRegex(ValueError,'Target box outside crop'):
+            crop_coordinates((1000,2000),[.1,.2,.4,.5],[[.25,.35]],[0,0,1,1])
+
     def test_capture_registration_links_renders_but_not_same_second_burst_frames(self):
         base={'camera':'Canon EOS R6 Mark III','date_hint':'2026:08:23 15:03:29','split':'validation'}
         cases=[{**base,'id':'jpeg','image':'6V1A0278.jpg'},
