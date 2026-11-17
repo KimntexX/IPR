@@ -914,3 +914,26 @@ prises séparées. Les petites prises demandent des cadres plus serrés, des
 contre-points et un contrôle explicite d'instance. Ne pas propager ce lot comme
 référence validée ; reprendre la relecture avec la galerie actualisée. Le bilan
 reste celui de préannotations IA en attente, sans nouvelle validation humaine.
+
+### 17 novembre 2026 — Audit d'attribution du mur de 9549
+
+Preuve : [b5-wall-provenance-audit-v001-20261117T160558Z.json](../raw/b5-wall-provenance-audit-v001-20261117T160558Z.json).
+
+L'utilisateur signale un mur incomplet. La provenance est sans ambiguïté :
+`method=polygon`, auteur Codex. Ce n'est pas un cadre guidant une prédiction
+SAM du mur, mais le contour directement rasterisé, moins le masque SAM de
+Personne 1. Les cinq sommets normalisés sont (0,38 ; 0), (0,9999 ; 0),
+(0,9999 ; 0,9999), (0,31 ; 0,9999), (0,31 ; 0,17).
+
+Ce tracé omet le mur noir gauche et une partie des pans beiges gauches ; son
+arête supérieure inclut aussi une portion de plafond. L'erreur de définition
+et de contour vient de Codex, pas d'une prédiction du mur par SAM. Une note
+mentionne à tort un rocher dans cette scène de salle : défaut de contexte dans
+la consigne enregistrée, à ne pas considérer comme preuve de contrôle visuel.
+
+Les dix instances de mur du lot utilisent un polygone Codex. Cette vérification
+de méthode ne valide pas leurs contours : ils demandent un audit systématique
+avant toute référence. Le premier contrôle de grandes régions était insuffisant.
+Aucun masque n'est modifié par cet audit, aucune référence humaine ni donnée
+d'entraînement n'est créée. Suspendre toute propagation des tracés de murs
+jusqu'à correction de leur couverture et relecture des frontières.
