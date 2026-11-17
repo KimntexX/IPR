@@ -583,3 +583,31 @@ Onze objets disposent d'une proposition révisée ; les 264 autres gardent leur
 masque initial et leur constat. Les planches de l'audit initial montrent
 volontairement les défauts d'origine. Aucun masque n'est effacé et aucun ancien
 tracé n'est automatiquement certifié après cette relecture de Codex.
+
+## 15. Contrôler la reprise locale des prises et du tapis de 9440
+
+Ouvrir `build-patch_detection/Start-B5-Reprise-9440.cmd`. La page présente le
+prolongement du tapis au fond, puis les liens vers les 31 objets actuels et
+quatre planches détaillées. Dans les planches, la source est à gauche et le
+masque actuel à droite. Les petites prises sont montrées sur des découpes de
+la source native ; cliquer sur une planche permet de la voir plus grande.
+
+Commencer par le tapis : il doit couvrir le premier plan et la partie visible
+en retrait à droite du mur, sans recouvrir le mur ni les équipements. Dans la
+galerie liée, **Voir avant correction** montre la bande initiale incomplète.
+Le raccord précis aux pieds des équipements reste à contrôler.
+
+Pour les prises, vérifier d'abord les deux bleues allongées, les petites prises
+blanches et noires, puis les prises sous la main. Les nouveaux noms explicitent
+quatre instances auparavant omises. Les cadres et points locaux améliorent la
+séparation, mais certains logos, trous et contours sont encore faux. Le panneau
+affiche **Constat actuel** pour distinguer ces défauts du constat historique.
+Une proposition révisée n'est pas nécessairement une proposition correcte.
+
+La grille native évite une perte supplémentaire liée à l'aperçu ; elle ne crée
+pas de détails absents du modèle ou de la photo. Utiliser le prototype de corpus
+pour les corrections au pixel et la relecture humaine. Le mur, la personne et
+le volume gris haut droit ne sont pas révisés par ce pilote. La galerie propose
+maintenant 279 objets ; le tableau de l'audit initial conserve ses 275 constats
+historiques. Les autres photos ne sont pas automatiquement reprises avant ce
+contrôle de la méthode sur 9440.

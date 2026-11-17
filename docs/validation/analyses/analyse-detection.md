@@ -1048,3 +1048,68 @@ de difficulté distinct : recadrages natifs, cadres serrés, contre-points et
 relecture spécifique, sans propager les masques défectueux à l'apprentissage.
 Les préannotations des sujets plus grands restent utiles comme point de départ,
 avec confirmation humaine des contours et des catégories avant export.
+
+### 17 novembre 2026 — Reprise pilote des prises et du tapis de 9440
+
+Preuve :
+[b5-holds-mat-rework-v001-20261117T182552Z.json](../raw/b5-holds-mat-rework-v001-20261117T182552Z.json).
+
+L'utilisateur demande la reprise des prises et signale que le tapis s'arrête
+au second plan. La vérification native confirme l'omission : la surface de
+réception se prolonge à droite, derrière le mur, sous les équipements. Le
+polygone initial ne couvrait que la bande de premier plan. C'est une erreur du
+tracé de Codex ; le réaudit précédent avait signalé des bords à reprendre sans
+identifier explicitement ce manque de profondeur.
+
+Le pilote porte sur **une photo complète de contrôle, 6V1A9440**, avant extension
+aux autres séries. Vingt-trois masques de prises existants sont repris avec
+fenêtres locales natives, cadres serrés et contre-points ; quatre prises omises
+sont proposées séparément (bleue gauche de la paire haute, noire supérieure
+près du plafond, noires gauche et droite près de la main). Le tapis est étendu
+à la portion réellement visible en retrait ; le mur et les équipements restent
+exclus. Aucun tapis caché sous le mur n'est reconstruit. Le volume gris haut
+droit, le mur et la personne conservent leurs trois états antérieurs signalés.
+La photo compte désormais **31 objets**, dont 28 prises/volumes. Le lot complet
+compte 279 propositions IA sur les mêmes 24 RAW, sans nouvelle source.
+
+Une limite de l'outil est corrigée : la première version des recadrages locaux
+revenait à la grille de l'aperçu global avant enregistrement. Les prédictions
+locales sont désormais composées sur la grille orientée de la source et gardent
+leurs pixels natifs ; les polygones sont aussi rasterisés sur cette grille.
+Le chemin SAM de pleine image reste explicitement fondé sur un aperçu de
+1 024 pixels au plus, agrandi une seule fois. Les masques de doublonnage sont
+mis en cache en petite définition et les exclusions natives chargées à la
+demande, sans garder tous les masques natifs en mémoire. Un test avec neuf
+pixels synthétiques vérifie leur conservation exacte sur une source plus
+grande que l'aperçu. Cela ne certifie pas le contour inféré par SAM.
+
+Les 31 objets sont relus sur quatre planches source/masque, complétées par une
+découpe native de la petite prise noire basse et une vue avant/après du tapis
+en retrait. Plusieurs erreurs venaient des points initiaux : certaines marques
+peintes ou portions du mur étaient désignées à la place du relief. La petite
+prise noire basse est reprise une seconde fois après constat que son nouveau
+point était encore au-dessus de l'objet. Toutes les tentatives sont conservées.
+
+La séparation des objets progresse visuellement, mais la reprise reste
+**partielle en qualité** : 11 propositions sont globalement plausibles, six
+demandent une relecture de bord, 13 présentent encore un défaut et une garde un
+périmètre ambigu. Ces nombres décrivent la relecture de Codex, pas une mesure
+indépendante d'IoU. Parmi les défauts restants : logos inclus, contours blancs
+bruités, trou central d'une prise blanche rempli, base d'une prise noire
+tronquée, intérieur de la grande prise rouge troué. Ne pas transformer ces
+propositions en références d'apprentissage sans correction et relecture humaine.
+
+**78 tests Python ciblés passent.** Edge vérifie les 24 pages sur trois tailles
+de fenêtre et 105 bascules avant/après, sans erreur JavaScript et à 0,1 pixel CSS
+près. Le lien vers le tapis et son constat actuel sont vérifiés. Les sondes de
+masque confirment l'ajout de la zone de tapis en retrait, l'exclusion du mur et
+des équipements, et la conservation du premier plan ; ce ne sont pas des
+mesures de précision contre un masque humain.
+
+Ouvrir `build-patch_detection/Start-B5-Reprise-9440.cmd` pour les vues détaillées,
+les 31 constats et les liens vers la galerie mise à jour. Les masques révisés
+gardent leur comparaison avec la version initiale ; le constat actuel précise
+les défauts encore présents. L'audit initial des 275 reste historique. Les
+autres photos de prises ne sont pas reprises par ce pilote, l'extension reste
+suspendue au contrôle utilisateur. Aucun état relu humainement, entraînement,
+changement du moteur IPR, téléchargement de poids, push, fusion ou tag.
