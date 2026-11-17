@@ -6,12 +6,23 @@ const state = {cases:[], revisions:[], current:null, objectId:null, sourceHash:n
     corpus:false, seedId:null, seedImage:null, loading:false};
 const canvas = $("overlay"), ctx = canvas.getContext("2d");
 let repaintPending = false;
+async function localRequest(path, options={}, format="json") {
+    const controller=new AbortController();
+    const timer=setTimeout(()=>controller.abort(),30000);
+    try {
+        const response=await fetch(path,{...options,signal:controller.signal});
+        const data=await (format==="blob"&&response.ok?response.blob():response.json());
+        if(!response.ok)throw new Error(data.error||"Erreur locale");
+        return {response,data};
+    } catch(error) {
+        if(controller.signal.aborted)throw new Error("Délai du serveur dépassé. Le tracé reste dans cette page. Vérifiez la dernière révision avant de réessayer la sauvegarde.");
+        throw error;
+    } finally {clearTimeout(timer);}
+}
 async function api(path, body) {
-    const options = {headers:{"X-IPR-Token":token}};
-    if (body !== undefined) {options.method="POST";options.headers["Content-Type"]="application/json";options.body=JSON.stringify(body);}
-    const response = await fetch(path, options), data = await response.json();
-    if (!response.ok) throw new Error(data.error || "Erreur locale");
-    return data;
+    const options={headers:{"X-IPR-Token":token}};
+    if(body!==undefined){options.method="POST";options.headers["Content-Type"]="application/json";options.body=JSON.stringify(body);}
+    return (await localRequest(path,options)).data;
 }
 function status(text) {$("status").textContent=text;}
 function dirty() {state.dirty=true;$("completed").checked=false;
@@ -98,21 +109,24 @@ function resetObject() {state.objectId=null;state.entries=[];state.polygon=[];st
     $("name").value="";$("completed").checked=false;$("revisionSelect").value="";
     if(state.corpus){$("extent").value="";$("category").value="unclassified";$("corpusStatus").value="draft";$("humanVerified").checked=false;$("seedSelect").value="";}
     tool("polygon");repaint();}
-async function save(complete=$('completed').checked) {
+async function save(complete=$('completed').checked, forceDraft=false) {
     if(!state.current||!state.ready)return;
     if(state.saving)throw new Error("Sauvegarde déjà en cours.");
     if(state.polygon.length)throw new Error("Fermez ou annulez le contour avant la sauvegarde.");
     state.saving=true;
     const controls=[...document.querySelectorAll("aside button,aside input,aside select")].map(e=>[e,e.disabled]);
     controls.forEach(([e])=>{e.disabled=true;});
+    status("Sauvegarde du tracé en cours…");
     try {
         const extra=state.corpus?{category:$("category").value,extent:$("extent").value,
-            status:complete||$("corpusStatus").value==="preannotated_ai"?$("corpusStatus").value:"draft",reviewer:$("reviewer").value,
+            status:forceDraft?"draft":complete||$("corpusStatus").value==="preannotated_ai"?$("corpusStatus").value:"draft",reviewer:$("reviewer").value,
             human_verified:$("humanVerified").checked,seed_id:state.seedId}:{};
         const result=await api("/api/save",{case_id:state.current.id,object_id:state.objectId,source_sha256:state.sourceHash,
             name:$("name").value,difficulty:$("difficulty").value,entries:state.entries,completed:complete,...extra});
-        state.objectId=result.object_id;state.dirty=false;await refreshRevisions();
-        status((state.corpus?"État : "+result.status:result.completed?"Objet terminé":"Brouillon sauvegardé")+". Les originaux restent intacts.");
+        state.objectId=result.object_id;state.dirty=false;
+        const saved=(state.corpus?"État : "+result.status:result.completed?"Objet terminé":"Brouillon sauvegardé")+". Révision "+result.revision+" enregistrée : "+result.truth+"\nCet enregistrement suffit pour transmettre le tracé à l’analyse. Les originaux restent intacts.";
+        status(saved);
+        try {await refreshRevisions();} catch(error){status(saved+"\nListe des objets non actualisée : "+error.message);}
     } finally {state.saving=false;controls.forEach(([e,disabled])=>{e.disabled=disabled;});}
 }
 async function choosePhoto(id) {
@@ -123,9 +137,7 @@ async function choosePhoto(id) {
         if(state.polygon.length)throw new Error("Fermez ou annulez le contour avant de changer de photo.");
         if(state.dirty)await save(false);
         state.ready=false;status("Ouverture de la photo…");
-        const response=await fetch("/api/image?id="+encodeURIComponent(id),{headers:{"X-IPR-Token":token}});
-        if(!response.ok){const error=await response.json();throw new Error(error.error);}
-        const image=await response.blob();
+        const {response,data:image}=await localRequest("/api/image?id="+encodeURIComponent(id),{headers:{"X-IPR-Token":token}},"blob");
         state.current=state.cases.find(c=>c.id===id);state.sourceHash=response.headers.get("X-IPR-Source-Sha256");
         if(state.blob)URL.revokeObjectURL(state.blob);
         state.blob=URL.createObjectURL(image);
@@ -171,6 +183,18 @@ $("radius").oninput=()=>{$("radiusValue").textContent=$("radius").value+" %";};
 $("name").oninput=dirty;$("difficulty").onchange=dirty;
 $("completed").onchange=()=>{state.dirty=true;};
 $("save").onclick=()=>save().catch(e=>status(e.message));
+$("saveDraft").onclick=async()=>{
+    try {
+        if(state.loading||state.saving)return;
+        if(state.polygon.length){
+            if(state.polygon.length<3)throw new Error("Ajoutez au moins trois points au contour avant de le fermer et de le sauvegarder.");
+            finishPolygon();
+        }
+        await save(false,true);
+        $("completed").checked=false;
+        if(state.corpus){$("corpusStatus").value="draft";$("humanVerified").checked=false;}
+    } catch(e){status(e.message);}
+};
 $("caseSelect").onchange=()=>choosePhoto($("caseSelect").value);
 $("revisionSelect").onchange=async()=>{
     if(state.loading||state.saving)return;
@@ -206,9 +230,8 @@ window.addEventListener("keydown",event=>{
 });
 window.addEventListener("beforeunload",event=>{if(state.dirty||state.polygon.length){event.preventDefault();event.returnValue="";}});
 async function loadSeed(id){
-    const response=await fetch("/api/seed?id="+encodeURIComponent(state.current.id)+"&seed="+encodeURIComponent(id),{headers:{"X-IPR-Token":token}});
-    if(!response.ok){const error=await response.json();throw new Error(error.error);}
-    const url=URL.createObjectURL(await response.blob()),image=new Image();
+    const {data}=await localRequest("/api/seed?id="+encodeURIComponent(state.current.id)+"&seed="+encodeURIComponent(id),{headers:{"X-IPR-Token":token}},"blob");
+    const url=URL.createObjectURL(data),image=new Image();
     try{image.src=url;await image.decode();state.seedImage=image;state.seedId=id;}finally{URL.revokeObjectURL(url);}
 }
 async function refreshProposals(){
@@ -243,7 +266,7 @@ $("savePhotoReview").onclick=async()=>{try{
         confirmed:$("photoConfirmed").checked,exhaustive_categories:selected("exhaustiveClasses"),main_subject_ids:selected("subjectChoices")});
     status("Inventaire de la photo enregistré. Toute révision ultérieure l'invalidera : refaites alors cette vérification.");
 }catch(e){status(e.message);}};
-$("corpusExport").onclick=async()=>{try{if(state.dirty)await save();const r=await api("/api/corpus-export",{});status("Corpus relu exporté : "+r.path);}catch(e){status(e.message);}};
+$("corpusExport").onclick=async()=>{try{if(state.polygon.length)throw new Error("Contour encore ouvert : utilisez Fermer et sauvegarder en brouillon pour conserver votre tracé. L’export exige ensuite un objet relu.");if(state.dirty)await save();const r=await api("/api/corpus-export",{});status("Corpus relu exporté : "+r.path);}catch(e){status(e.message);}};
 $("refreshCoverage").onclick=async()=>{try{
     const counts=(await api("/api/coverage")).counts,lines=[];
     for(const [split,label] of [["train","Apprentissage"],["validation","Validation"],["test","Test final réservé"]]){
