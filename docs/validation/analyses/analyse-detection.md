@@ -1195,3 +1195,29 @@ tailles de fenêtre, sans erreur JavaScript. Le nombre d'instances reste 33 sur
 9440 et 281 sur le lot. Aucun autre objet ni code moteur modifié. Les trois masques
 restent `preannotated_ai` et exclus de la vérité d'apprentissage en attente de
 relecture humaine.
+
+
+### 17 novembre 2026 — Précision matérielle et référence de forme des poignées
+
+Preuve : [b5-handle-form-reference-v001-20261117T193740Z.json](../raw/b5-handle-form-reference-v001-20261117T193740Z.json).
+
+L'utilisateur précise que les prises 05, 06 et 08 sont des **poignées en bois**.
+Le libellé « prises blanches » des reprises précédentes décrivait leur apparence
+claire et ne doit pas être interprété comme une identification du matériau. La
+page [Big'Poignée XL d'Osm'Ose](https://www.prises-escalade-osmose.com/prises-xl/484-14363-5-prises-escalade-big-poignee-xl.html) et trois de ses photographies sont consultées
+comme analogie de forme, pas comme identification du modèle exact. La fiche du
+produit de comparaison déclare du PE GreenMix ; elle ne contredit pas le matériau
+bois indiqué par l'utilisateur pour ses propres prises.
+
+Cette information renforce la séparation entre matière visible de la poignée,
+y compris ses faces sombres, vide laissant voir le mur et ombre portée sur le
+mur. Une fixation sombre reste une surface de l'objet ; elle n'est pas assimilée
+à un trou laissant voir le fond. La topologie précise du vide dans la projection
+photographique ne doit pas être imposée à partir du produit comparable : une
+encoche ouverte et une ouverture paraissant fermée selon l'angle ne s'annotent
+pas par simple analogie. Les photos natives restent la référence du tracé.
+
+La précision est ajoutée à la page de contrôle des trois objets. Aucun pixel de
+masque n'est modifié à partir de cette seule analogie ; les propositions restent
+à relire. Les photos commerciales ne sont ni ajoutées au corpus d'apprentissage,
+ni versionnées dans le dépôt. Le tapis conserve son masque inchangé.
