@@ -9,7 +9,8 @@ import uuid
 import numpy as np
 from PIL import Image, ImageDraw
 
-from click_segmentation import Sam21, read_rgb, sha256, write_json
+from click_segmentation import Sam21, read_rgb, sha256, write_json, connected
+from segmentation_annotation import rasterize
 from segmentation_training_corpus import CorpusStore
 
 
@@ -53,6 +54,22 @@ def crop_coordinates(size, crop, points, box):
     return tuple(int(x) for x in frame), coordinates/span, rectangle
 
 
+def apply_mask_edits(parent, entries, retain=None):
+    edited,_,_=rasterize(parent.size,entries,parent)
+    if retain:
+        frame=retain['frame'];x0,y0,x1,y1=frame
+        if not (0<=x0<x1<=parent.width and 0<=y0<y1<=parent.height
+                and (x1-x0)*(y1-y0)<=8_000_000):raise ValueError('Invalid component frame')
+        x,y=retain['seed'];x-=x0;y-=y0
+        crop=np.array(edited.crop(frame))==255
+        if not (0<=x<crop.shape[1] and 0<=y<crop.shape[0]) or not crop[y,x]:
+            raise ValueError('Component seed is not foreground')
+        component=connected(crop,[(x,y)])
+        edited=Image.new('L',parent.size,0)
+        edited.paste(Image.fromarray(component.astype(np.uint8)*255),(x0,y0))
+    return np.array(edited)==255
+
+
 def run(plan, catalog, output, reviews, checkpoint, expected_sha):
     if sha256(checkpoint) != expected_sha: raise ValueError('Wrong model fingerprint')
     proposals = reviews/('ai-request-v001-'+datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%SZ'))
@@ -93,6 +110,15 @@ def run(plan, catalog, output, reviews, checkpoint, expected_sha):
                 mask=polygon_mask((width,height),obj['polygon'])
             elif method == 'complement':
                 mask=np.ones((height,width),bool)
+            elif method == 'mask_edit':
+                parent=existing.get(obj.get('parent_object_id') or revise)
+                if not parent or parent['status']!='preannotated_ai':
+                    raise ValueError('Only an AI draft may supply an edit parent')
+                if parent['truth_sha256']!=obj['parent_mask_sha256'] or sha256(parent['truth'])!=parent['truth_sha256']:
+                    raise ValueError('Edit parent changed')
+                with Image.open(parent['truth']) as image:
+                    if image.size!=(width,height):raise ValueError('Edit parent grid differs')
+                    mask=apply_mask_edits(image,obj['edits'],obj.get('retain_component'))
             elif method == 'sam_crop':
                 if native_rgb is None: native_rgb,_ = read_rgb(case['image'],100_000)
                 native_size = (native_rgb.shape[1],native_rgb.shape[0])
@@ -145,8 +171,14 @@ def run(plan, catalog, output, reviews, checkpoint, expected_sha):
                 'notes':scene.get('notes',[]),'source_plan_sha256':sha256(plan),
                 'mask_composition_grid':[width,height],
                 'boundary_resolution_warning':('Local inference composed in original pixel grid; human boundary review still required'
-                    if method=='sam_crop' else 'Full-image SAM input is a <=1024 proxy; polygons and complements are AI drafts, not human truth')}
+                    if method=='sam_crop' else 'AI-authored pixel edits on an identified parent; no new model inference or human approval'
+                    if method=='mask_edit' else 'Full-image SAM input is a <=1024 proxy; polygons and complements are AI drafts, not human truth')}
             if method=='sam_crop':preparation['native_crop_xyxy']=list(frame)
+            if method=='mask_edit':
+                preparation['parent_mask_sha256']=parent['truth_sha256']
+                parent_preparation=(parent.get('seed') or {}).get('ai_preparation') or {}
+                if parent_preparation.get('native_crop_xyxy'):
+                    preparation['native_crop_xyxy']=parent_preparation['native_crop_xyxy']
             record={'schema_version':1,'created_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),
                 'origin':'AI preannotation proposal, not manual ground truth','source_sha256':source_sha,
                 'model_sha256':expected_sha if method in {'sam','sam_crop'} else None,'target':obj['name'],

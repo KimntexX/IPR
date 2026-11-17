@@ -9,7 +9,7 @@ from types import SimpleNamespace
 import numpy as np
 from PIL import Image
 
-from preannotate_requested_scenes import choose_candidate, polygon_mask, crop_coordinates, run
+from preannotate_requested_scenes import choose_candidate, polygon_mask, crop_coordinates, apply_mask_edits, run
 from requested_segmentation_inventory import canon_header
 from register_segmentation_sources import identify_captures
 from audit_segmentation_drafts import component_areas
@@ -19,6 +19,45 @@ from test_segmentation_corpus import fixture, reviewed
 
 
 class PreannotationTests(unittest.TestCase):
+    def test_local_mask_edits_preserve_parent_and_open_only_requested_region(self):
+        parent=Image.new('L',(100,100),255);before=parent.tobytes()
+        result=apply_mask_edits(parent,[{'kind':'polygon','label':0,'points':[[.4,.4],[.6,.4],[.6,.6],[.4,.6]]}])
+        self.assertFalse(result[50,50]);self.assertTrue(result[20,20])
+        self.assertEqual(parent.tobytes(),before)
+
+    def test_component_selection_removes_disconnected_label_and_refuses_missing_seed(self):
+        data=np.zeros((30,30),np.uint8);data[4:10,4:10]=255;data[18:24,4:10]=255
+        parent=Image.fromarray(data)
+        result=apply_mask_edits(parent,[],{'frame':[0,0,30,30],'seed':[6,6]})
+        self.assertEqual(int(result.sum()),36);self.assertFalse(result[20,6])
+        with self.assertRaisesRegex(ValueError,'not foreground'):
+            apply_mask_edits(parent,[],{'frame':[0,0,30,30],'seed':[15,15]})
+
+    def test_edit_revision_checks_parent_fingerprint_and_never_promotes_human_truth(self):
+        for valid_parent in (True,False):
+            with self.subTest(valid_parent=valid_parent), fixture() as (root,source,store):
+                old=store.save({**reviewed(source),'status':'preannotated_ai'})
+                before=sha256(old['truth']);checkpoint=root/'fake.pt';checkpoint.write_bytes(b'no inference')
+                plan=root/'edits.json';plan.write_text(json.dumps({'cases':[{'scene':'source','objects':[{
+                    'name':old['name'],'category':'person','extent':'visible','method':'mask_edit',
+                    'revise_object_id':old['object_id'],'parent_mask_sha256':before if valid_parent else '0'*64,
+                    'edits':[{'kind':'polygon','label':0,'points':[[.4,.4],[.6,.4],[.6,.6],[.4,.6]]}]}]}]}))
+                if not valid_parent:
+                    with self.assertRaisesRegex(ValueError,'Edit parent changed'):
+                        run(plan,store.catalog_path,store.output,store.reviews_path,checkpoint,sha256(checkpoint))
+                    self.assertEqual(store.revisions('photo-1')[0]['revision'],1)
+                else:
+                    run(plan,store.catalog_path,store.output,store.reviews_path,checkpoint,sha256(checkpoint))
+                    rows=store.revisions('photo-1');self.assertEqual(len(rows),1)
+                    row=rows[0];self.assertEqual(row['revision'],2)
+                    self.assertFalse(row['human_verified']);self.assertFalse(row['segmentation_eligible'])
+                    self.assertEqual(row['seed']['ai_preparation']['parent_mask_sha256'],before)
+                    self.assertIsNone(row['seed']['model_sha256'])
+                    with Image.open(row['truth']) as mask:
+                        self.assertEqual(mask.getpixel((40,30)),0)
+                        self.assertEqual(mask.getpixel((20,20)),255)
+                self.assertEqual(sha256(old['truth']),before)
+
     def test_crop_prediction_retains_native_pixels_instead_of_round_trip_through_proxy(self):
         class FakeSam:
             def __init__(self,*args):
