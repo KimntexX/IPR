@@ -1221,3 +1221,40 @@ La précision est ajoutée à la page de contrôle des trois objets. Aucun pixel
 masque n'est modifié à partir de cette seule analogie ; les propositions restent
 à relire. Les photos commerciales ne sont ni ajoutées au corpus d'apprentissage,
 ni versionnées dans le dépôt. Le tapis conserve son masque inchangé.
+
+
+### 17 novembre 2026 — Reprise de la forme de poignée, avec limite de confiance
+
+Preuve : [b5-handle-notch-rework-v002-20261117T194724Z.json](../raw/b5-handle-notch-rework-v002-20261117T194724Z.json).
+
+L'utilisateur demande une nouvelle tentative et propose de tracer lui-même si
+la reprise reste incorrecte. L'examen porte sur les trois découpes natives,
+des vues éclaircies pour inspection, les JPEG embarqués de six prises voisines
+et celui du même RAW 9440. Ces rendus boîtier facilitent la lecture du relief,
+mais ne constituent ni une nouvelle source d'apprentissage ni une géométrie à
+transférer sur l'image IPR : les dimensions et les corrections peuvent différer.
+
+La relecture met en doute le masque précédent : une grande partie du triangle
+sombre inférieur semble être l'ombre projetée sur le mur, et non une fermeture
+en bois entourant un petit trou. Les contours sont repris comme des poignées
+à **échancrure ouverte**, avec leur matière sombre visible, en retirant le pont
+inférieur jusque-là rempli. C'est une interprétation de Codex proposée au contrôle
+utilisateur, pas une topologie certifiée par le produit de comparaison.
+
+Trois révisions sont enregistrées, sans inférence SAM et sans changement moteur.
+Les 30 autres objets de 9440, dont le tapis, restent strictement identiques ;
+les anciens masques sont conservés. Les contrôles vérifient la liaison du vide
+au fond extérieur pour les trois masques, les empreintes antérieures et les
+comptes inchangés (33 objets sur 9440, 281 dans le lot). Cela vérifie ce qui a été
+tracé, pas sa justesse physique. Edge contrôle les trois comparaisons, leurs liens,
+les bascules avant/après et l'alignement sur trois tailles de fenêtre, sans erreur.
+
+Ouvrir `build-patch_detection/handle-shape-v002/index.html`, ou le lanceur
+`Start-B5-Reprise-9440.cmd`. Le JPEG du même RAW peut être affiché sous chaque
+comparaison pour mieux lire le relief ; le contour reste calé sur la source IPR.
+Le bas du pied gauche et le raccord sombre sont les frontières encore incertaines.
+Si la proposition reste incorrecte, demander le tracé manuel de ces trois objets
+existants et l'utiliser comme référence, plutôt que poursuivre des interprétations
+sans nouvelle information. Tous les états restent IA non validés et exclus de
+l'apprentissage. Les futures corrections humaines ne mettront pas automatiquement
+à jour les poids du modèle : elles alimenteront le banc et un entraînement séparé.

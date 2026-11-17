@@ -653,3 +653,22 @@ matière sombre et ombre portée. La source est floue à certains bords : ne pas
 confondre le contour désormais régulier avec une précision certifiée au pixel.
 Le tapis, jugé quasi parfait par l'utilisateur, reste inchangé. La page de la
 reprise précédente est conservée comme comparaison historique.
+
+
+## 18. Relecture de la forme de poignée et reprise manuelle éventuelle
+
+Le dernier contrôle des prises 05/06/08 de 9440 est accessible par
+`Start-B5-Reprise-9440.cmd` : source, ancien contour fermé et nouvelle proposition
+à échancrure ouverte. Déplier la comparaison avec le JPEG du même RAW pour mieux
+lire les volumes, sans considérer ses pixels comme la géométrie du masque.
+Vérifier d'abord si cette ouverture et l'exclusion de l'ombre sont correctes, puis
+le bas du pied gauche et les faces sombres. Ces points restent proposés par Codex.
+
+Si le tracé reste faux, ouvrir `Start-B5-Corpus.cmd`, choisir **6V1A9440**, puis
+**Objet existant → Prise 05**, 06 ou 08. Ne pas créer un doublon. Zoomer avec **+**
+ou **100 %** ; **V** permet de déplacer la vue, **F** d'ajouter la matière, **B**
+d'effacer le fond et **U** de laisser un bord incertain. Corriger puis
+**Sauvegarder**. Utiliser **Corrigé · à relire** pour conserver un travail en
+cours ; **Relu** demande la confirmation humaine explicite. Un seul bon tracé de
+poignée peut déjà clarifier la consigne ; les trois devront être relues pour
+servir de références. Aucune correction ne lance un entraînement automatiquement.
