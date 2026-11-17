@@ -937,3 +937,95 @@ avant toute référence. Le premier contrôle de grandes régions était insuffi
 Aucun masque n'est modifié par cet audit, aucune référence humaine ni donnée
 d'entraînement n'est créée. Suspendre toute propagation des tracés de murs
 jusqu'à correction de leur couverture et relecture des frontières.
+
+### 17 novembre 2026 — Réaudit complet des 275 masques et propositions ciblées
+
+Preuves canoniques :
+[audit initial objet par objet](../raw/b5-full-mask-audit-v001-20261117T163237Z.json),
+[propositions révisées et contrôles](../raw/b5-mask-audit-corrections-v001-20261117T164338Z.json).
+
+À la demande de l'utilisateur, les **275 masques sont examinés**, sur 31 planches
+de paires source/masque. Les petits objets utilisent des découpes de la source
+pleine définition ; les grandes régions conservent le cadrage entier. Le contrôle
+porte sur l'identité, le contour global, les objets fusionnés, les débordements,
+les exclusions et le périmètre demandé. Les empreintes des 24 PNG et des 275
+masques initiaux sont contrôlées. C'est une relecture de Codex, **pas une
+validation humaine indépendante**, ni une vérification exhaustive de tous les
+pixels ou de tous les objets présents dans les photos.
+
+| Constat sur les versions initiales | Nombre |
+| --- | ---: |
+| Défaut important à reprendre | 173 |
+| Contour global plausible, bords à reprendre | 32 |
+| Globalement plausible, encore à relire | 44 |
+| Exclusions ou complément à reprendre | 15 |
+| Périmètre ou attribution à confirmer | 11 |
+
+Les prises concentrent les défauts : **151 des 186** présentent une erreur
+importante dans cette relecture. Plusieurs sorties englobent le mur, plusieurs
+prises ou les logos peints. Ces nombres décrivent la qualité de notre préparation
+guidée, pas la précision intrinsèque de SAM mesurée contre des références.
+Les personnes sombres présentent des trous, des chaussures manquantes, des
+objets tenus inclus et des échanges de membres entre personnes. Les compléments
+héritent de ces erreurs. Les dix murs et cinq tapis dessinés par polygone
+demandent une correction ou un contrôle de frontière ; leur responsabilité
+revient au tracé de Codex.
+
+La relecture peut elle-même se tromper : les prises blanches 143 et 144 semblaient
+identiques sur leurs découpes, mais leurs positions dans la photo et leurs
+masques disjoints confirment deux prises différentes. L'alerte de doublon est
+levée, sans suppression. À l'inverse, les guidages 253 et 254 aboutissent à une
+paire fusionnée blanche/orange ; il faut séparer les instances plutôt qu'effacer
+arbitrairement une entrée. Les recouvrements de masques servent ici de diagnostic,
+jamais d'IoU de précision contre une vérité indépendante.
+
+#### Onze propositions révisées, conservées pour le contrôle utilisateur
+
+- **9425 / Prise 02 et Prise 03** : recadrages locaux natifs et cadres resserrés,
+  deux prises rouges séparées. Chacune contient son point intérieur et exclut
+  le point intérieur de l'autre ; ce contrôle ne certifie pas ses bords.
+- **9433 / Prise 10**, **9616 / Prise 06 et Prise 11** : le recadrage local
+  isole mieux les petites prises du mur noir et des lettres peintes. Même modèle
+  et mêmes poids ; les cinq essais de prises sont ciblés sur des défauts connus,
+  sans prétention à une estimation générale de gain.
+- **9549 / Mur visible avec prises** : polygone redessiné pour inclure le mur
+  noir gauche et les pans beiges, et exclure le plafond. La frontière sombre
+  haute reste à confirmer et l'exclusion du grimpeur conserve ses défauts fins.
+- **0283 / personne accroupie et fond relatif** : vêtement tenu retiré, puis
+  complément recalculé. Le vêtement sombre porté garde des lacunes ; ce n'est
+  pas une référence achevée.
+- **0295 / deux personnes et fond relatif** : jambe rendue à la personne
+  arrière, puis complément recalculé. La séparation des instances progresse,
+  mais les trous des vêtements et certains membres restent à corriger.
+
+Les versions initiales sont toutes conservées. **Onze objets ont un nouveau
+masque ; 264 masques initiaux restent inchangés**, avec leur constat d'audit.
+Aucune de ces révisions n'est marquée relue humainement ou éligible à l'export.
+Une erreur de dépendance est aussi corrigée dans l'outil : après une révision
+refusée, il réutilisait encore l'ancien masque comme exclusion pour le fond.
+Le nom révisé est désormais invalidé dans le lot avant le calcul ; une dépendance
+échouée ou non encore calculée provoque un refus. L'essai fautif est conservé,
+les personnes et leur fond sont rejoués après correction, et un test de
+non-régression empêche ce repli silencieux.
+
+#### Livraison locale et état courant
+
+Ouvrir `build-patch_detection/Start-B5-Audit.cmd` : bilan, filtre et constat pour
+chacun des 275 objets, avec lien direct vers son masque. La galerie indique les
+défauts initiaux et distingue les propositions révisées ; le bouton **Voir avant
+correction** compare les versions. Les 31 planches initiales restent accessibles.
+Le prototype de corpus conserve le rôle de correction et de relecture humaine.
+
+**77 tests Python ciblés réussissent.** Edge contrôle les 24 photos sur trois
+tailles de fenêtre, soit 72 ouvertures et 33 bascules avant/après, sans erreur
+JavaScript ni décalage de rectangles supérieur à 0,1 pixel CSS. Le filtre de
+l'audit, le lien vers le mur révisé et la comparaison de versions sont vérifiés.
+Ces tests vérifient le fonctionnement des outils ; ils ne prouvent pas la
+justesse des annotations.
+
+Le lot initial est trop dégradé pour être propagé ou utilisé pour apprendre.
+La prochaine validation porte sur les propositions ciblées ci-dessus ; les
+erreurs restantes et périmètres ambigus sont explicitement à reprendre. Les
+471 autres RAW restent non annotés. Aucun entraînement, nouvelle référence
+humaine, changement du moteur IPR, téléchargement de poids, push, fusion ou tag.
+La mise en veille reste désactivée à la demande de l'utilisateur.

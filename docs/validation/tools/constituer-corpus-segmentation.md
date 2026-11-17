@@ -549,3 +549,37 @@ Correction de galerie du 17 novembre : après mise à jour, recharger la page
 avec Ctrl+F5. Un étirement du calque sur les grandes fenêtres est corrigé ;
 il ne faut pas déplacer les contours pour compenser cet ancien affichage.
 Cela ne corrige pas les regroupements de plusieurs prises dans un même masque.
+
+## 14. Contrôler le réaudit complet du 17 novembre
+
+1. Ouvrir `build-patch_detection/Start-B5-Audit.cmd`. Le tableau contient un
+   constat pour chacun des 275 masques du lot initial. Le champ de recherche
+   filtre par photo, nom ou défaut. Ce sont les constats de Codex, sans nouvelle
+   validation humaine ; « Globalement plausible » n'est pas une certification.
+2. Cliquer sur un objet pour ouvrir directement sa sélection dans la galerie.
+   Le panneau distingue le constat initial de la dernière proposition. Si
+   l'objet a été révisé, **Voir avant correction** affiche l'ancien masque ;
+   **Voir la proposition actuelle** revient au nouveau. Les couleurs restent
+   identiques pour comparer les contours. **Voir uniquement la photo** masque
+   la superposition. Recharger avec Ctrl+F5 si une ancienne page est ouverte.
+3. Commencer par **9549 / Mur visible avec prises** : tous les plans du mur,
+   y compris le noir à gauche, doivent être compris, mais pas le plafond ni le
+   grimpeur. Vérifier spécialement la frontière sombre haute et les chaussures.
+4. Comparer **9425 / Prise 02 et Prise 03** : ce sont deux prises rouges
+   distinctes, chacune doit avoir son propre masque. Puis **9433 / Prise 10**
+   et **9616 / Prise 06 et Prise 11** : le mur, les lettres et logos peints ne
+   doivent pas être ajoutés à la prise. Contrôler les ombres et les petits bords.
+5. Vérifier **0283 / personne accroupie** : le vêtement tenu ne doit pas devenir
+   une partie de son corps. Dans **0295**, la jambe de la personne au chapeau
+   doit rester dans sa propre instance. Ces propositions gardent des trous et
+   des extrémités imparfaites : elles nécessitent encore une correction.
+6. Pour corriger et enregistrer une relecture, ouvrir `Start-B5-Corpus.cmd`,
+   choisir la photo et **recharger l'objet existant**. Ne pas créer un second
+   objet pour remplacer celui-ci. Compléter les bords, l'étendue et la catégorie
+   avant de cocher la vérification humaine. Revoir ensuite les exclusions et le
+   fond relatif ; certifier l'inventaire d'une photo est une opération séparée.
+
+Onze objets disposent d'une proposition révisée ; les 264 autres gardent leur
+masque initial et leur constat. Les planches de l'audit initial montrent
+volontairement les défauts d'origine. Aucun masque n'est effacé et aucun ancien
+tracé n'est automatiquement certifié après cette relecture de Codex.
