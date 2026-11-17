@@ -1029,3 +1029,22 @@ erreurs restantes et périmètres ambigus sont explicitement à reprendre. Les
 471 autres RAW restent non annotés. Aucun entraînement, nouvelle référence
 humaine, changement du moteur IPR, téléchargement de poids, push, fusion ou tag.
 La mise en veille reste désactivée à la demande de l'utilisateur.
+
+### 17 novembre 2026 — Retour utilisateur sur le réaudit
+
+Preuve : [b5-user-audit-feedback-v001-20261117T174843Z.json](../raw/b5-user-audit-feedback-v001-20261117T174843Z.json).
+
+L'utilisateur juge les petites prises d'escalade vraiment défectueuses, mais
+les scènes extérieures, humains et animaux plutôt bons sur les cas examinés.
+Ce retour qualitatif ne certifie pas tous les objets, leurs bords ou les
+inventaires de photos ; aucun état individuel de vérification humaine n'est
+modifié automatiquement.
+
+La capture montre 9425 / Prise 11 (objet 74 de l'audit), dont le masque initial
+reste signalé « Défaut à reprendre ». Elle n'appartient pas aux onze propositions
+révisées. Son maintien dans la galerie sert à garder visible le travail restant,
+pas à en faire une référence acceptable. Les petites prises restent un groupe
+de difficulté distinct : recadrages natifs, cadres serrés, contre-points et
+relecture spécifique, sans propager les masques défectueux à l'apprentissage.
+Les préannotations des sujets plus grands restent utiles comme point de départ,
+avec confirmation humaine des contours et des catégories avant export.
