@@ -20,7 +20,11 @@ CATEGORIES = {
     'person': 'Personne', 'animal': 'Animal', 'building': 'Bâtiment',
     'sky': 'Ciel', 'water': 'Eau', 'vegetation': 'Végétation',
     'ground': 'Sol', 'other': 'Autre objet',
+    'dog': 'Chien', 'sea': 'Mer', 'tree': 'Arbre', 'flower': 'Fleur', 'rock': 'Rocher / roche',
+    'climbing_hold': 'Prise ou volume d’escalade', 'climbing_wall': 'Mur d’escalade avec prises',
+    'mat': 'Tapis / crash-pad',
 }
+CATEGORY_PARENT = {'dog': 'animal', 'sea': 'water', 'tree': 'vegetation', 'flower': 'vegetation'}
 SPLITS = {'train', 'validation', 'test'}
 
 
@@ -59,12 +63,12 @@ def make_catalog(source, exposed_manifest):
 def metadata(payload, case, mask, seed):
     category = payload.get('category', 'unclassified')
     status = payload.get('status', 'draft')
-    if category not in CATEGORIES or status not in {'draft', 'corrected', 'reviewed'}:
+    if category not in CATEGORIES or status not in {'draft', 'preannotated_ai', 'corrected', 'reviewed'}:
         raise ValueError('Catégorie ou état invalide')
     extent = str(payload.get('extent', '')).strip()
     reviewer = str(payload.get('reviewer', '')).strip()
     if len(extent) > 500 or len(reviewer) > 100: raise ValueError('Texte trop long')
-    if status != 'draft' and (not payload.get('completed') or not extent):
+    if status not in {'draft', 'preannotated_ai'} and (not payload.get('completed') or not extent):
         raise ValueError('Décrire la zone et vérifier le contour avant de le déclarer corrigé')
     if status == 'reviewed' and (payload.get('human_verified') is not True or not reviewer):
         raise ValueError('La relecture humaine et son auteur sont obligatoires')
@@ -73,6 +77,7 @@ def metadata(payload, case, mask, seed):
     bbox = [int(xx.min()), int(yy.min()), int(xx.max())+1, int(yy.max())+1] if len(xx) else None
     return {'corpus_schema_version': 1, 'category': category, 'extent': extent,
         'status': status, 'human_verified': status == 'reviewed',
+        'category_parent': CATEGORY_PARENT.get(category),
         'reviewer': reviewer if status == 'reviewed' else None,
         'independent_review': False, 'bbox_xyxy_exclusive': bbox,
         'leakage_group': case['leakage_group'], 'seed': seed,
@@ -102,7 +107,7 @@ class CorpusStore(Store):
     def refresh_proposals(self):
         # Include immutable local copies, so existing revisions survive disconnection.
         self.proposals = {}
-        for path in [*self.reviews_path.glob('*/review.json'), *self.output.glob('seed-assets/*/review.json')]:
+        for path in [*self.reviews_path.rglob('review.json'), *self.output.glob('seed-assets/*/review.json')]:
             row = json.loads(path.read_text(encoding='utf-8'))
             self.proposals[path.parent.name] = (path, row)
 
@@ -138,9 +143,11 @@ class CorpusStore(Store):
             elif sha256(folder/'prediction-analysis.png') != record['prediction_sha256']:
                 raise ValueError('La copie de provenance a changé')
             self.proposals[seed_id] = (saved_record, record)
-        return mask, {'review_id': seed_id, 'review_sha256': sha256(path),
+        provenance = {'review_id': seed_id, 'review_sha256': sha256(path),
             'prediction_sha256': record['prediction_sha256'], 'model_sha256': record['model_sha256'],
             'seed_analysis_size': record['analysis_size'], 'upsampled_not_full_resolution_truth': True}
+        if record.get('ai_preparation'): provenance['ai_preparation'] = record['ai_preparation']
+        return mask, provenance
 
     def render_mask(self, payload, size):
         initial = self.seed(payload['case_id'], payload['seed_id'])[0] if payload.get('seed_id') else None
@@ -157,7 +164,7 @@ class CorpusStore(Store):
     def save(self, payload):
         # All revised masks go through a fresh explicit human confirmation.
         check_assignment(self.cases[payload['case_id']], self.revisions(payload['case_id']))
-        return super().save({**payload, 'completed': payload.get('status', 'draft') != 'draft'})
+        return super().save({**payload, 'completed': payload.get('status') in {'corrected', 'reviewed'}})
 
     def photo_review(self, case_id, payload):
         rows = self.revisions(case_id)
@@ -170,7 +177,8 @@ class CorpusStore(Store):
         if not isinstance(subjects, list) or not set(subjects) <= set(accepted): raise ValueError('Sujet non relu')
         if payload.get('confirmed') is not True or not str(payload.get('reviewer', '')).strip():
             raise ValueError('Confirmez la revue de toute la photo et indiquez votre nom')
-        if any(r.get('category') in exhaustive and r.get('status') != 'reviewed' for r in rows):
+        if any((r.get('category') in exhaustive or CATEGORY_PARENT.get(r.get('category')) in exhaustive)
+               and r.get('status') != 'reviewed' for r in rows):
             raise ValueError('Une catégorie dite exhaustive contient encore un objet non relu')
         # No class is implied absent: only explicitly checked classes are exhaustive.
         record = {'schema_version': 1, 'created_utc': datetime.datetime.now(datetime.timezone.utc).isoformat(),
@@ -217,7 +225,8 @@ class CorpusStore(Store):
                 if row.get('manual_reference'): entry['manual_reference'] = row['manual_reference']
                 entry.update(image=case['image'], case_id=case_id, split=case['split'],
                     leakage_group=case['leakage_group'], camera=case.get('camera'),
-                    detection_eligible=row['category'] in complete)
+                    category_parent=CATEGORY_PARENT.get(row['category']),
+                    detection_eligible=row['category'] in complete or CATEGORY_PARENT.get(row['category']) in complete)
                 objects.append(entry); accepted.append(row['object_id'])
             photos.append({'case_id': case_id, 'image': case['image'], 'source_sha256': digest,
                 'source_size': list(self.source_size(case)), 'camera': case.get('camera'),

@@ -443,3 +443,62 @@ terminées dans un nouveau corpus : vérification des empreintes et du rejeu
 exact des gestes, copie en brouillon et conservation de la provenance. Un
 objet déjà présent est laissé intact ; relancer l'import ne remet pas une
 annotation corrigée en brouillon et ne l'écrase pas.
+
+## 13. Préannotations déléguées à l'IA — 17 novembre 2026
+
+Un quatrième état, **Préannoté IA · à relire**, distingue les propositions
+préparées en autonomie. Il ne coche pas la vérification humaine, n'attribue
+pas de nom de relecteur et reste exclu de l'export des références. Une sélection
+préparée par IA doit suivre le même contrôle au zoom avant de passer à « Relu ».
+
+La demande porte sur les séries RAW de
+`colorimétrie/protocole/100EOSR6` : 159 fichiers canoniques de 6V1A9425 à
+6V1A9616 et 336 de 6V1A0278 à 6V1A0643. La variante 6V1A0390-2 est conservée
+comme apparentée, pas comptée comme scène indépendante. Un premier lot de
+calage de douze photos est préparé avant propagation des consignes.
+
+### Conventions de ce lot
+
+- **Personnes** : une instance par personne visible, y compris les personnes
+  coupées par le cadre. Cheveux, vêtements et chaussures/chaussons inclus ;
+  parties cachées non reconstruites. Les équipements portés sont inclus
+  provisoirement et signalés dans l'étendue. Si plusieurs bras hors cadre
+  peuvent appartenir à une ou plusieurs personnes, l'attribution est à confirmer.
+- **Prises** : propositions individuelles, excluant les personnes, les vis,
+  les trous et les marquages. Les grands volumes sont inclus provisoirement
+  parmi les prises/volumes, avec leur intention explicite.
+- **Murs avec prises** : régions comprenant leurs prises visibles, moins les
+  personnes. Le chevauchement entre une prise et cette région est intentionnel :
+  ce ne sont pas des classes de pixels mutuellement exclusives.
+- **Sol et tapis** : distinguer le support dur réellement visible du tapis de
+  réception. Le revêtement gris de la salle est proposé comme tapis, à confirmer
+  si sa nature est ambiguë. Ne pas fabriquer un masque de sol caché sous un tapis.
+- **Chiens** : une instance par chien, corps visible, oreilles, pattes et queue
+  comprise ; harnais porté inclus provisoirement, laisse hors du corps exclue.
+- **Ciel et mer** : uniquement là où visibles, sans inventer de zone derrière
+  le rocher. Mer est une sous-catégorie d'Eau ; Chien d'Animal ; Arbre et Fleur
+  de Végétation. Vérifier Animal doit aussi couvrir les chiens annotés.
+- **Arbres, fleurs, rochers** : annoter ce qui se distingue effectivement. Une
+  face de roche continue peut être une région ; une fissure ne suffit pas à
+  inventer un nouvel objet physique. L'absence de proposition ne certifie pas
+  l'absence de cette catégorie.
+- **Arrière-plan** : proposition relative au complément des personnes/chiens
+  désignés, conservée sans catégorie sémantique fixe. Après correction d'un
+  sujet, revoir le complément ; il ne doit pas devenir une référence incohérente
+  avec ce sujet. Sans sujet principal évident, signaler l'ambiguïté.
+
+Les PNG neutres pleine définition sont conservés avec empreinte du RAW,
+empreinte de l'exécutable IPR et réglages appliqués. Les fichiers RAW et leurs
+sidecars ne sont ni retouchés ni écrasés. Les propositions SAM et les régions
+dessinées par IA conservent leur méthode, leurs points/cadres, les soustractions
+de personnes et les limites de résolution. Pas de détecteur sémantique entraîné
+ajouté : la classe est proposée par lecture visuelle de l'IA, le contour par
+SAM ou par un tracé explicite suivant le cas.
+
+Ce premier lot ne certifie ni l'exhaustivité des petites prises, ni la précision
+des bords. Un résultat vide, un point incompatible ou une exclusion manquante
+est enregistré comme difficulté à reprendre, pas remplacé par une fausse vérité.
+Les masques ont une taille de fichier égale à la source, mais l'aide initiale
+est calculée au plus à 1 024 pixels : l'agrandissement n'invente aucun détail.
+Leur nombre ne remplace pas la diversité des séances : des centaines de photos
+de deux séances ne sont pas autant de scènes indépendantes.

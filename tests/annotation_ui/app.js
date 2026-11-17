@@ -107,7 +107,7 @@ async function save(complete=$('completed').checked) {
     controls.forEach(([e])=>{e.disabled=true;});
     try {
         const extra=state.corpus?{category:$("category").value,extent:$("extent").value,
-            status:complete?$("corpusStatus").value:"draft",reviewer:$("reviewer").value,
+            status:complete||$("corpusStatus").value==="preannotated_ai"?$("corpusStatus").value:"draft",reviewer:$("reviewer").value,
             human_verified:$("humanVerified").checked,seed_id:state.seedId}:{};
         const result=await api("/api/save",{case_id:state.current.id,object_id:state.objectId,source_sha256:state.sourceHash,
             name:$("name").value,difficulty:$("difficulty").value,entries:state.entries,completed:complete,...extra});
