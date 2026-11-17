@@ -1302,3 +1302,45 @@ les contours non terminés, le refus d'export d'un brouillon, les délais résea
 la libération des commandes et le rechargement exact après sauvegarde. Aucun
 test n'écrit dans les annotations utilisateur. Aucun code moteur, entraînement,
 publication ou fusion modifié.
+
+
+### 17 novembre 2026 — Prise 08 guidée par le tracé manuel accepté
+
+Preuve : [b5-hold08-user-guided-v001-20261117T203939Z.json](../raw/b5-hold08-user-guided-v001-20261117T203939Z.json).
+
+L'utilisateur confirme que ses tracés lui conviennent et autorise la reprise de
+la 08, sous la 05 à gauche. Les trois contours de son brouillon correspondent
+aux 05/06/09 ; ils ne sont pas modifiés. Le contour manuel de la **05** est utilisé
+comme guide de forme pour la 08 : son polygone et ses retouches au pinceau sont
+adaptés à l'enveloppe visible de la cible, puis relus sur sa découpe native. Le
+pied gauche devient plus large et arrondi que dans la proposition précédente,
+tout en conservant l'échancrure ouverte et l'exclusion de l'ombre portée.
+
+Cette adaptation est une **proposition géométrique de Codex**, pas un tracé humain
+de la 08 ni un modèle réentraîné. Les poignées ne sont pas supposées identiques.
+Les échelles horizontale et verticale diffèrent légèrement ; le rayon des
+pinceaux est adapté par leur moyenne géométrique, ce qui constitue une
+approximation. Les coordonnées, les indices des gestes sources et les empreintes
+sont conservés dans la preuve. L'acceptation des exemples manuels ne valide pas
+automatiquement leur adaptation à la cible.
+
+Une seule révision IA est ajoutée. Les 33 autres objets de la photo, dont le
+brouillon manuel groupé et le tapis, restent identiques ; tous les anciens
+masques sont conservés. La photo compte 33 propositions IA et un brouillon manuel
+groupé, et le lot reste à 281 propositions IA. Le masque sauvegardé correspond
+exactement à l'aperçu préparé. Des sondes confirment l'ouverture au fond extérieur,
+la conservation du bois supérieur et l'exclusion du mur inférieur ; ce sont des
+contrôles d'édition, pas une mesure de justesse contre une référence humaine.
+
+Ouvrir `build-patch_detection/08-user-guided-v001/index.html`, également accessible
+par `Start-B5-Reprise-9440.cmd`. La page montre source/ancienne proposition/nouvelle
+proposition, le tracé 05 utilisé comme guide et l'emplacement de la 08 sur la photo.
+La galerie complète et son constat courant sont mis à jour. Edge vérifie le
+chargement des vues, le lien ciblé, la bascule avant/après et l'alignement sur trois
+tailles de fenêtre, sans erreur JavaScript ni écriture dans les annotations.
+
+Le contrôle utilisateur doit porter sur **l'arrondi et la largeur du pied gauche,
+sa frontière inférieure avec l'ombre et le raccord sombre sous la barre**. La
+08 reste `preannotated_ai`, exclue de la vérité d'apprentissage. Aucun changement
+du moteur, inférence, entraînement, propagation aux autres photos, push, fusion
+ou tag.

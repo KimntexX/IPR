@@ -693,3 +693,20 @@ commandes sont libérées. Le tracé reste dans la page. Si le serveur a pu enre
 avant l'interruption, vérifier la dernière révision avant de recommencer. Si le
 message annonce une révision enregistrée mais une liste non actualisée, le fichier
 est conservé. Éviter de recharger un onglet avec des gestes encore non enregistrés.
+
+
+## 20. Contrôler la 08 reprise à partir de votre contour 05
+
+`Start-B5-Reprise-9440.cmd` ouvre la dernière comparaison, centrée sur la **08,
+sous la 05 à gauche du mur**. La source est à gauche, l'ancienne proposition au
+centre et la proposition guidée à droite. Cliquer sur la planche pour l'agrandir.
+Les sections dépliables permettent de revoir votre tracé 05 et de localiser la
+08 sur la photo entière. La galerie liée permet aussi la bascule avant/après.
+
+Vérifier l'arrondi et la largeur du pied gauche, son bord inférieur avec l'ombre
+portée et l'échancrure sous la barre. La forme du guide a été adaptée à cette
+prise : l'acceptation de votre 05 ne vaut pas acceptation automatique de la 08.
+Vos tracés d'origine et le tapis n'ont pas changé. Le nouveau masque reste une
+proposition IA à relire ; aucun apprentissage n'est lancé. Si le résultat ne
+convient pas, corriger l'objet existant **Prise 08**, plutôt que le brouillon
+manuel qui groupe vos trois autres contours.
