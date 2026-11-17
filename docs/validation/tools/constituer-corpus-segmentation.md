@@ -637,3 +637,19 @@ restent ceux du premier pilote. Le contrôle actuel ne couvre pas automatiquemen
 les autres photos. Recharger la galerie avec **Ctrl+F5**. Après contrôle, corriger
 ou accepter chaque objet dans le prototype de corpus existant ; aucune de ces
 révisions IA n'est automatiquement validée pour apprendre.
+
+
+## 17. Reprise suivante : contours des prises 05/06/08 de 9440
+
+Le lanceur `Start-B5-Reprise-9440.cmd` ouvre la dernière reprise, centrée sur ces
+trois prises. Comparer le masque précédent du milieu au nouveau tracé de droite.
+Les débordements doivent disparaître sans retirer les branches sombres de la
+prise ; l'ouverture doit laisser voir le mur sans cyan. Cliquer sur une planche
+pour l'agrandir. Les liens conduisent au même objet dans la galerie complète.
+
+Ces contours sont des corrections géométriques de Codex, pas une amélioration
+automatique des poids de SAM. Vérifier particulièrement la transition entre
+matière sombre et ombre portée. La source est floue à certains bords : ne pas
+confondre le contour désormais régulier avec une précision certifiée au pixel.
+Le tapis, jugé quasi parfait par l'utilisateur, reste inchangé. La page de la
+reprise précédente est conservée comme comparaison historique.

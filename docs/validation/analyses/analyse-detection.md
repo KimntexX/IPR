@@ -1160,3 +1160,38 @@ encore un contour extérieur bruité et des débordements, les limites sous les 
 et sur les ombres demandent le contrôle humain. Tous les états restent
 `preannotated_ai`, exclus des références d'entraînement. Aucun entraînement,
 changement du moteur IPR, téléchargement de poids, push, fusion ou tag.
+
+
+### 17 novembre 2026 — Nouveau contour des petites prises blanches 05/06/08
+
+Preuve : [b5-white-hold-contours-v001-20261117T192916Z.json](../raw/b5-white-hold-contours-v001-20261117T192916Z.json).
+
+L'utilisateur juge la frontière tapis/mur « quasi parfaite » mais signale encore
+des débordements ou des portions absentes sur les prises 05, 06 et 08 de 9440.
+Le tapis reste strictement identique, empreinte vérifiée contre la campagne
+précédente. Ce retour favorable ne transforme pas automatiquement son état IA
+en annotation certifiée dans le corpus.
+
+La relecture des sources natives confirme les défauts : le masque de 05 descend
+largement sur le mur, tandis que les trois contours bruités ne suivent pas toute
+la matière claire et les branches sombres. La proximité de teinte avec le mur et
+l'ombre portée rendent les propositions initiales difficiles à corriger par une
+simple exclusion de l'ouverture centrale.
+
+Les trois périmètres sont donc retracés explicitement par Codex, avec maintien
+des évidements. Ce sont des polygones de correction sur la grille native, pas une
+nouvelle inférence SAM ni un apprentissage. Chaque tracé crée une révision et
+conserve son parent identifié par SHA-256. Les triptyques source/avant/après sont
+relus ; les différences de pixels documentent l'édition, pas une précision contre
+une vérité indépendante. Les limites floues matière/ombre restent à confirmer par
+l'utilisateur. Une courbe plus lisse n'est pas une preuve de justesse.
+
+La page `build-patch_detection/white-holds-v001/index.html`, également ouverte par
+`Start-B5-Reprise-9440.cmd`, cible ces trois prises. La page de la reprise précédente
+est signalée comme historique et renvoie à cette nouvelle vue ; la galerie de
+9440 affiche les derniers masques et leur constat courant. Edge vérifie trois
+vues, trois liens d'objet, les bascules avant/après et l'alignement sur trois
+tailles de fenêtre, sans erreur JavaScript. Le nombre d'instances reste 33 sur
+9440 et 281 sur le lot. Aucun autre objet ni code moteur modifié. Les trois masques
+restent `preannotated_ai` et exclus de la vérité d'apprentissage en attente de
+relecture humaine.
