@@ -1113,3 +1113,50 @@ les défauts encore présents. L'audit initial des 275 reste historique. Les
 autres photos de prises ne sont pas reprises par ce pilote, l'extension reste
 suspendue au contrôle utilisateur. Aucun état relu humainement, entraînement,
 changement du moteur IPR, téléchargement de poids, push, fusion ou tag.
+
+
+### 17 novembre 2026 — Corrections guidées par le contrôle utilisateur de 9440
+
+Preuve : [b5-user-hold-corrections-v001-20261117T192029Z.json](../raw/b5-user-hold-corrections-v001-20261117T192029Z.json).
+
+Le contrôle utilisateur précise les frontières attendues : les prises 03 et 14
+sont chacune deux objets distincts ; les gouttes bleues sous 07/19 et les deux
+étiquettes sous 14 sont des marquages, pas des prises. Les ouvertures traversantes
+de 05/06/08/11 doivent être exclues. La base noire de 20, la matière rouge visible
+sous la main et le bas gauche de 21 doivent être conservés. Le tapis ne doit pas
+recouvrir le mur du premier plan.
+
+Six prédictions SAM sur recadrages natifs reprennent les prises 03/14/20/21.
+Des retouches géométriques explicites corrigent ensuite les étiquettes, les trous
+et la séparation des deux rouges ; elles ne sont pas présentées comme des sorties
+spontanées du modèle. Chaque édition désigne son masque parent par SHA-256 et
+produit une nouvelle révision immuable. Une petite portion de rouge était aussi
+incluse à tort dans le masque de la personne, puis soustraite de 21 : cette
+frontière est corrigée localement dans les deux masques. Aucun corps caché n'est
+reconstitué. La limite du tapis suit par segments le pied courbe du mur ; sa
+portion visible en retrait à droite est maintenue.
+
+La photo passe de **31 à 33 instances**, avec deux nouvelles « bis ». Douze objets
+existants sont révisés, dont le tapis et la frontière de la personne ; les
+19 autres restent inchangés. Le lot compte **281 propositions sur 24 photos**.
+Les autres photos ne sont pas reprises et les 471 RAW restants ne sont pas annotés.
+
+**81 tests ciblés passent.** Vingt-six sondes de pixels/topologie contrôlent les
+exclusions, les ajouts, la séparation sans chevauchement de 03/14 et la conservation
+des masques antérieurs. Une attente de sonde est corrigée après constat natif que
+son point était sur l'avant-bras ; ce constat est conservé dans la preuve et n'a
+pas servi à peindre le bras comme prise. Les sondes ne mesurent pas la précision
+d'un contour humain indépendant. La galerie complète est contrôlée sur trois
+tailles de fenêtre, puis la dernière version de 9440 est vérifiée sur ses
+33 sélections ; 14 vues rapprochées avant/après se chargent sans erreur JavaScript.
+
+Ouvrir `build-patch_detection/Start-B5-Reprise-9440.cmd` : il mène désormais aux
+corrections de cette liste, avec source, ancien masque et proposition actuelle.
+Les deux « bis » comparent leur nouvelle instance au masque groupé précédent.
+La galerie de photo complète conserve aussi son historique antérieur.
+
+Les défauts demandés sont repris, **sans certification globale** : 05 et 08 ont
+encore un contour extérieur bruité et des débordements, les limites sous les doigts
+et sur les ombres demandent le contrôle humain. Tous les états restent
+`preannotated_ai`, exclus des références d'entraînement. Aucun entraînement,
+changement du moteur IPR, téléchargement de poids, push, fusion ou tag.

@@ -611,3 +611,29 @@ le volume gris haut droit ne sont pas révisés par ce pilote. La galerie propos
 maintenant 279 objets ; le tableau de l'audit initial conserve ses 275 constats
 historiques. Les autres photos ne sont pas automatiquement reprises avant ce
 contrôle de la méthode sur 9440.
+
+
+## 16. Contrôler les corrections détaillées de 9440
+
+`Start-B5-Reprise-9440.cmd` ouvre maintenant les corrections demandées après le
+premier pilote. Chaque vue présente **source / avant / proposition actuelle** ;
+cliquer sur l'image l'agrandit. Vérifier les nouvelles instances **03 bis** et
+**14 bis** séparément : chacune doit désigner une seule prise, sans partager ses
+pixels avec sa voisine. Les deux étiquettes sous la paire bleue ne sont pas des
+prises ; la goutte sous 07 ou 19 doit également rester hors sélection.
+
+Vérifier ensuite les quatre ouvertures de 05/06/08/11, la base de la noire 20,
+le rouge visible sous la main et en bas à gauche de 21. Une vue supplémentaire
+montre la petite correction de frontière du masque de la personne sous la main.
+Ne pas demander au masque de dessiner la partie cachée par les doigts.
+
+Pour le tapis, suivre toute la jonction avec le pied du mur au premier plan,
+puis la zone visible en retrait à droite. Le mur doit rester exclu même lorsque
+sa base est courbe. Les prises 05 et 08 restent signalées comme imparfaites sur
+leur contour extérieur : l'ouverture corrigée ne vaut pas validation de l'objet.
+
+La photo compte 33 objets et le lot 281. Les nombres du chapitre précédent
+restent ceux du premier pilote. Le contrôle actuel ne couvre pas automatiquement
+les autres photos. Recharger la galerie avec **Ctrl+F5**. Après contrôle, corriger
+ou accepter chaque objet dans le prototype de corpus existant ; aucune de ces
+révisions IA n'est automatiquement validée pour apprendre.
