@@ -26,7 +26,7 @@ def component_areas(mask):
     return sorted(areas, reverse=True)
 
 
-def run(catalog, annotations, output):
+def run(catalog, annotations, output, scene=None):
     output.mkdir(parents=True, exist_ok=True)
     cases = {c['id']: c for c in json.loads(catalog.read_text(encoding='utf-8'))['cases']}
     latest = {}
@@ -34,7 +34,8 @@ def run(catalog, annotations, output):
         row = json.loads(path.read_text(encoding='utf-8'));key = row['object_id']
         if key not in latest or row['revision'] > latest[key]['revision']:
             latest[key] = row | {'annotation_path': str(path)}
-    rows = sorted((r for r in latest.values() if r['case_id'].startswith('requested-')),
+    rows = sorted((r for r in latest.values() if r['case_id'].startswith('requested-')
+                   and (scene is None or Path(cases[r['case_id']]['image']).stem==scene)),
                   key=lambda r: (r['case_id'], r['category'], r['name']))
     source = None;previous = None;items = [];tiles = []
     for number, row in enumerate(rows, 1):
@@ -86,4 +87,5 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('catalog', type=Path);parser.add_argument('annotations', type=Path)
     parser.add_argument('output', type=Path)
-    args = parser.parse_args();run(args.catalog, args.annotations, args.output)
+    parser.add_argument('--scene')
+    args = parser.parse_args();run(args.catalog, args.annotations, args.output,args.scene)

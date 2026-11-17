@@ -41,7 +41,7 @@ def run(catalog, annotations, output, audit=None):
         if not rows:continue
         rgb,_=read_rgb(case['image'],1024);layers=[]
         for row in sorted(rows,key=lambda r:(r['category'],r['name'])):
-            baseline=audited.get(row['object_id']);previous=None;audit_label='Non audité';audit_notes=''
+            baseline=audited.get(row['object_id']);previous=None;audit_label='Non audité';audit_notes='';post_notes=''
             if baseline:
                 review=baseline['visual_review'];audit_notes=review['notes']
                 labels={'needs_refinement':'Défaut à reprendre','needs_boundary_review':'Bords à reprendre',
@@ -51,11 +51,15 @@ def run(catalog, annotations, output, audit=None):
                 if baseline['mask_sha256']!=row['truth_sha256']:
                     previous=mask_overlay(masks[baseline['mask_sha256']],(rgb.shape[1],rgb.shape[0]))
                     audit_label='Proposition révisée, à contrôler'
+                post=baseline.get('post_review')
+                if post and post['mask_sha256']==row['truth_sha256']:
+                    post_notes=post['notes']
+                    audit_label=('Proposition révisée — ' if previous else '')+labels[post['status']]
             layers.append({'name':row['name'],'category':CATEGORIES[row['category']],
                 'status':row['status'],'object_id':row['object_id'],
                 'extent':row['extent'],'method':row['seed']['ai_preparation']['method'],
                 'notes':row['seed']['ai_preparation'].get('notes',[]),
-                'audit_label':audit_label,'audit_notes':audit_notes,'previous_overlay':previous,
+                'audit_label':audit_label,'audit_notes':audit_notes,'post_notes':post_notes,'previous_overlay':previous,
                 'overlay':mask_overlay(row['truth'],(rgb.shape[1],rgb.shape[0]))})
         scene=Path(case['image']).stem;filename=scene+'.html'
         encoded=json.dumps(layers,ensure_ascii=False).replace('<',chr(92)+'u003c')
@@ -67,7 +71,7 @@ let selected=null,showingPrevious=false;
 function displaySelection(){
     overlay.src=showingPrevious?selected.previous_overlay:selected.overlay;overlay.hidden=false;
     previous.hidden=!selected.previous_overlay;previous.textContent=showingPrevious?'Voir la proposition actuelle':'Voir avant correction';
-    details.textContent=selected.extent+'\\nMéthode actuelle : '+selected.method+'\\nObjet : '+selected.object_id+'\\nAudit Codex : '+selected.audit_label+'\\nConstat sur la version auditée : '+selected.audit_notes+'\\nVersion affichée : '+(showingPrevious?'avant correction':'actuelle')+'\\nPoints à vérifier : '+selected.notes.join(' ; ');
+    details.textContent=selected.extent+'\\nMéthode actuelle : '+selected.method+'\\nObjet : '+selected.object_id+'\\nAudit Codex : '+selected.audit_label+'\\nConstat sur la version auditée : '+selected.audit_notes+'\\nConstat actuel : '+selected.post_notes+'\\nVersion affichée : '+(showingPrevious?'avant correction':'actuelle')+'\\nPoints à vérifier : '+selected.notes.join(' ; ');
 }
 for(const item of layers){
     const b=document.createElement('button');b.textContent=item.name;const s=document.createElement('small');

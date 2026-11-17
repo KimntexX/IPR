@@ -64,15 +64,19 @@ def run(plan, catalog, output, reviews, checkpoint, expected_sha):
         case = cases[scene['scene']]
         if case['split'] not in {'train','validation'}: raise ValueError('AI batch refuses the final test')
         rgb, provenance = read_rgb(case['image'], 1024)
-        source_sha = sha256(case['image']);height,width=rgb.shape[:2]
+        source_sha = sha256(case['image'])
+        width,height=provenance['oriented_source_size']
+        if width*height>40_000_000:raise ValueError('Source outside the annotation pixel budget')
+        preview_size=(rgb.shape[1],rgb.shape[0])
         native_rgb = None;prepared_global = False
         if any(obj.get('method','sam') in {'sam','sam_crop'} for obj in scene['objects']):
             if model is None: model = Sam21(checkpoint, 8)
-        masks_by_name={};objects=[];failures=[]
+        masks_by_name={};mask_paths_by_name={};objects=[];failures=[]
         existing={r['object_id']:r for r in store.revisions(case['id'])}
         for row in existing.values():
             with Image.open(row['truth']) as image:
-                masks_by_name[row['name']]=np.array(image.resize((width,height),Image.Resampling.NEAREST))==255
+                masks_by_name[row['name']]=np.array(image.resize(preview_size,Image.Resampling.NEAREST))==255
+            mask_paths_by_name[row['name']]=row['truth']
         pending_names={obj['name'] for obj in scene['objects']}
         for obj in scene['objects']:
             pending_names.discard(obj['name'])
@@ -81,7 +85,9 @@ def run(plan, catalog, output, reviews, checkpoint, expected_sha):
                 raise ValueError('Only an explicitly identified AI draft may be revised')
             # A failed revision must not silently leave its old mask available
             # to complements or exclusions later in the same batch.
-            if revise:masks_by_name.pop(existing[revise]['name'],None)
+            if revise:
+                masks_by_name.pop(existing[revise]['name'],None)
+                mask_paths_by_name.pop(existing[revise]['name'],None)
             tick=time.perf_counter();method=obj.get('method','sam');scores=None;selected=None
             if method == 'polygon':
                 mask=polygon_mask((width,height),obj['polygon'])
@@ -102,37 +108,44 @@ def run(plan, catalog, output, reviews, checkpoint, expected_sha):
                     failures.append({'name':obj['name'],'reason':'No bounded crop candidate satisfies prompts'});continue
                 full=Image.new('L',native_size,0)
                 full.paste(Image.fromarray(predictions[selected].astype(np.uint8)*255),(x0,y0))
-                mask=np.array(full.resize((width,height),Image.Resampling.NEAREST))==255
+                mask=np.array(full)==255
             else:
                 if not prepared_global:model.prepare(rgb);prepared_global=True
                 options={}
-                if obj.get('box'): options['box']=np.array(obj['box'])*[width,height,width,height]
+                if obj.get('box'): options['box']=np.array(obj['box'])*[*preview_size,*preview_size]
                 with model.torch.inference_mode():
-                    predictions,scores,_=model.predictor.predict(point_coords=np.array(obj['points'])*[width,height],
+                    predictions,scores,_=model.predictor.predict(point_coords=np.array(obj['points'])*preview_size,
                         point_labels=np.array(obj['labels']),multimask_output=True,**options)
                 selected=choose_candidate(predictions,scores,obj['points'],obj['labels'],obj.get('max_fraction',.95))
                 if selected is None:
                     failures.append({'name':obj['name'],'reason':'No nonempty bounded candidate satisfies prompts'});continue
-                mask=predictions[selected].astype(bool)
-            missing=[name for name in obj.get('subtract',[]) if name not in masks_by_name or name in pending_names]
+                mask=np.array(Image.fromarray(predictions[selected].astype(np.uint8)*255).resize(
+                    (width,height),Image.Resampling.NEAREST))==255
+            missing=[name for name in obj.get('subtract',[]) if name not in mask_paths_by_name or name in pending_names]
             if missing:
                 failures.append({'name':obj['name'],'reason':'Missing exclusion masks','missing':missing});continue
-            for name in obj.get('subtract',[]): mask &= ~masks_by_name[name]
+            for name in obj.get('subtract',[]):
+                with Image.open(mask_paths_by_name[name]) as excluded:
+                    if excluded.size!=(width,height):raise ValueError('Exclusion source grid differs')
+                    mask &= np.array(excluded)!=255
             if not mask.any():
                 failures.append({'name':obj['name'],'reason':'Empty after exclusions'});continue
+            diagnostic=np.array(Image.fromarray(mask).resize(preview_size,Image.Resampling.NEAREST))
             if obj['category']=='climbing_hold' and any(
-                    (mask & old).sum()/max(1,(mask | old).sum()) > .9
+                    (diagnostic & old).sum()/max(1,(diagnostic | old).sum()) > .9
                     for name,old in masks_by_name.items() if name.startswith('Prise ')
                     and not (revise and name==existing[revise]['name'])):
                 failures.append({'name':obj['name'],'reason':'Near-duplicate proposal, not counted twice'});continue
-            masks_by_name[obj['name']]=mask
+            masks_by_name[obj['name']]=diagnostic
             folder=proposals/uuid.uuid4().hex;folder.mkdir()
             Image.fromarray(mask.astype(np.uint8)*255).save(folder/'prediction-analysis.png')
             preparation={'actor':'Codex','human_verified':False,'semantic_detector_used':False,
                 'method':method,'name':obj['name'],'proposed_category':obj['category'],
                 'extent':obj['extent'],'guidance':obj,'subtracted_object_names':obj.get('subtract',[]),
                 'notes':scene.get('notes',[]),'source_plan_sha256':sha256(plan),
-                'boundary_resolution_warning':'Mask inferred/drawn at <=1024 pixels; original-definition contours need human review'}
+                'mask_composition_grid':[width,height],
+                'boundary_resolution_warning':('Local inference composed in original pixel grid; human boundary review still required'
+                    if method=='sam_crop' else 'Full-image SAM input is a <=1024 proxy; polygons and complements are AI drafts, not human truth')}
             if method=='sam_crop':preparation['native_crop_xyxy']=list(frame)
             record={'schema_version':1,'created_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),
                 'origin':'AI preannotation proposal, not manual ground truth','source_sha256':source_sha,
@@ -149,6 +162,7 @@ def run(plan, catalog, output, reviews, checkpoint, expected_sha):
             row=store.save({'case_id':case['id'],'object_id':revise,'source_sha256':source_sha,'name':obj['name'],
                 'category':obj['category'],'extent':obj['extent'],'difficulty':obj.get('difficulty','occlusion'),
                 'status':'preannotated_ai','entries':entries,'seed_id':folder.name})
+            mask_paths_by_name[obj['name']]=row['truth']
             objects.append({'object_id':row['object_id'],'name':obj['name'],'category':obj['category'],
                 'truth_sha256':row['truth_sha256'],'mask_path':row['truth'],'seed_id':folder.name,
                 'status':row['status'],'human_verified':row['human_verified'],'bbox':row['bbox_xyxy_exclusive']})

@@ -2,8 +2,12 @@
 import json
 import struct
 import unittest
+from unittest.mock import patch
+from contextlib import nullcontext
+from types import SimpleNamespace
 
 import numpy as np
+from PIL import Image
 
 from preannotate_requested_scenes import choose_candidate, polygon_mask, crop_coordinates, run
 from requested_segmentation_inventory import canon_header
@@ -15,6 +19,33 @@ from test_segmentation_corpus import fixture, reviewed
 
 
 class PreannotationTests(unittest.TestCase):
+    def test_crop_prediction_retains_native_pixels_instead_of_round_trip_through_proxy(self):
+        class FakeSam:
+            def __init__(self,*args):
+                self.torch=SimpleNamespace(inference_mode=nullcontext)
+                self.predictor=self;self.metadata={'test_double':True}
+            def prepare(self,rgb):self.shape=rgb.shape[:2]
+            def predict(self,point_coords,**kwargs):
+                masks=np.zeros((3,*self.shape),bool);x,y=point_coords[0].astype(int)
+                masks[0,y-1:y+2,x-1:x+2]=True
+                return masks,np.array([.9,.5,.1]),None
+        with fixture() as (root,source,store):
+            Image.new('RGB',(1600,1200),'orange').save(source)
+            checkpoint=root/'fake.pt';checkpoint.write_bytes(b'test double only')
+            plan=root/'plan.json';plan.write_text(json.dumps({'cases':[{'scene':'source','objects':[
+                {'name':'small hold','category':'climbing_hold','extent':'visible','method':'sam_crop',
+                 'crop':[.1,.1,.2,.2],'box':[.12,.12,.18,.18],
+                 'points':[[.15,.15]],'labels':[1]}]}]}))
+            with patch('preannotate_requested_scenes.Sam21',FakeSam):
+                run(plan,store.catalog_path,store.output,store.reviews_path,checkpoint,sha256(checkpoint))
+            row=store.revisions('photo-1')[0]
+            with Image.open(row['truth']) as image:
+                self.assertEqual(image.size,(1600,1200))
+                self.assertEqual(int((np.array(image)==255).sum()),9)
+                self.assertEqual(image.getpixel((240,180)),255)
+            self.assertEqual(row['bbox_xyxy_exclusive'],[239,179,242,182])
+            self.assertFalse(row['human_verified'])
+
     def test_component_diagnostic_keeps_disconnected_regions_without_calling_them_objects(self):
         mask=np.zeros((8,8),bool);mask[1:3,1:3]=True;mask[5:7,5:7]=True
         self.assertEqual(component_areas(mask),[4,4])
