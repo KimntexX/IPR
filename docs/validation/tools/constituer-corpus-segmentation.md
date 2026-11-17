@@ -672,3 +672,24 @@ d'effacer le fond et **U** de laisser un bord incertain. Corriger puis
 cours ; **Relu** demande la confirmation humaine explicite. Un seul bon tracé de
 poignée peut déjà clarifier la consigne ; les trois devront être relues pour
 servir de références. Aucune correction ne lance un entraînement automatiquement.
+
+
+## 19. Transmettre un tracé sans l'exporter comme référence validée
+
+Pour transmettre un travail en cours, cliquer sur **Fermer et sauvegarder en
+brouillon**. Avec au moins trois points, le contour est fermé puis enregistré.
+Un contour de seulement un ou deux points reste affiché et demande d'être
+complété. Le message indique la révision et le chemin enregistré ; cette
+sauvegarde suffit à l'analyse locale. Elle ne coche pas la validation humaine.
+
+**Exporter les masques relus** est une autre opération : elle refuse un corpus
+sans objet relu ni absence de catégorie vérifiée. Ce message ne signifie pas
+que la sauvegarde d'un brouillon a échoué. Ne pas cocher la relecture simplement
+pour contourner ce refus. Pour retrouver le travail, recharger la photo puis
+l'**Objet existant** concerné.
+
+En cas d'attente réseau, la requête est interrompue après 30 secondes et les
+commandes sont libérées. Le tracé reste dans la page. Si le serveur a pu enregistrer
+avant l'interruption, vérifier la dernière révision avant de recommencer. Si le
+message annonce une révision enregistrée mais une liste non actualisée, le fichier
+est conservé. Éviter de recharger un onglet avec des gestes encore non enregistrés.

@@ -1258,3 +1258,47 @@ existants et l'utiliser comme référence, plutôt que poursuivre des interprét
 sans nouvelle information. Tous les états restent IA non validés et exclus de
 l'apprentissage. Les futures corrections humaines ne mettront pas automatiquement
 à jour les poids du modèle : elles alimenteront le banc et un entraînement séparé.
+
+
+### 17 novembre 2026 — Tracés manuels reçus et sauvegarde de brouillon clarifiée
+
+Preuve : [b5-draft-save-ui-v001-20261117T202840Z.json](../raw/b5-draft-save-ui-v001-20261117T202840Z.json).
+
+L'utilisateur pense avoir exporté ses tracés, puis précise le message affiché :
+« Aucun masque relu ni absence de catégorie à exporter ». Ce refus est celui de
+l'export strict du corpus, qui exclut les brouillons ; il n'indique pas la perte
+du tracé. La sauvegarde locale suffit pour que l'analyse lise les fichiers.
+Trois révisions du même brouillon sont finalement présentes ; la copie inspectée
+et sauvegardée séparément est la révision 3, d'empreinte
+`ab656b2785e67d82a2e2a20bac2816816f07ad226b13dce3600bb66c5bb2c133`. Aucun masque utilisateur n'est modifié par cette intervention.
+
+Ce brouillon nommé « prise d'escalade 05 06 08 » groupe trois contours. Leurs
+positions correspondent à 06, 05 et à la poignée située à droite, numérotée 09
+dans la galerie actuelle. La prise 08 sous la 05 à gauche n'est pas couverte par
+ce masque. Ne pas déduire une identité d'instance du seul nom du brouillon, ni
+l'importer comme trois objets humains validés : son état reste **draft**.
+Les tracés montrent une échancrure ouverte et sont utiles pour reprendre la
+frontière bois/ombre. Leur séparation et leur exploitation restent à préparer
+après clarification de cette correspondance.
+
+L'annotateur reçoit un bouton **Fermer et sauvegarder en brouillon**. Il ferme
+un contour d'au moins trois points, sauvegarde sans exiger de clic positif et
+ne confère aucune validation humaine. Le résultat indique la révision et le
+chemin enregistré. Un export avec polygone encore ouvert dirige maintenant vers
+cette sauvegarde, au lieu de laisser croire que ce contour a été exporté.
+L'export des références conserve ses critères de relecture stricts.
+
+L'utilisateur signale aussi des menus bloqués. La cause exacte dans son onglet
+n'est pas observée ; l'outil avait un chemin d'attente réseau sans limite pendant
+le verrouillage des commandes. Les requêtes et la lecture de leur réponse sont
+bornées à 30 secondes. Sur erreur, le tracé reste en mémoire et les commandes
+sont libérées. Une sauvegarde déjà réussie reste annoncée comme telle même si
+le rafraîchissement de la liste échoue ensuite. Le rechargement de l'onglet n'est
+conseillé qu'après vérification de l'enregistrement des derniers gestes.
+
+**30 tests unitaires** passent, ainsi que les trois parcours Edge isolés
+(annotateur, corpus et nouveau contrôle des brouillons). Ce dernier reproduit
+les contours non terminés, le refus d'export d'un brouillon, les délais réseau,
+la libération des commandes et le rechargement exact après sauvegarde. Aucun
+test n'écrit dans les annotations utilisateur. Aucun code moteur, entraînement,
+publication ou fusion modifié.
