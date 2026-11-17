@@ -792,3 +792,101 @@ préfiltre en production, intégration ONNX/IPR, publication ou tag n'est effect
 Les données utilisateur restent hors Git et nécessitent une sauvegarde avec
 leurs sources. La prochaine action utilisateur est le petit lot décrit dans
 le guide, en commençant par les brouillons manuels déjà repris.
+
+## 17 novembre 2026 — Préannotations autonomes des séries demandées
+
+Preuve canonique :
+[b5-requested-preannotations-v001-20261117T143233Z.json](../raw/b5-requested-preannotations-v001-20261117T143233Z.json).
+
+### Périmètre et sources
+
+Les deux plages contiennent **495 RAW canoniques** : 159 de 6V1A9425 à
+6V1A9616 et 336 de 6V1A0278 à 6V1A0643. La variante 0390-2 est conservée
+comme apparentée. Le repérage lit les métadonnées Canon et produit 42 planches
+privées à partir des JPEG embarqués, sans erreur d'extraction. Ces aperçus ne
+sont ni les entrées du modèle, ni des sources d'apprentissage.
+
+Un lot de calage diversifié de **24 RAW** est rendu en PNG sRGB neutre pleine
+définition par IPR, avec empreintes des RAW, des PNG et de l'exécutable, et
+déclaration des réglages. Camera Neutral, calibration active, optiques et
+retouches désactivées. Les RAW et sidecars restent inchangés. Les 24 empreintes
+RAW/PNG et les sept références manuelles antérieures sont revérifiées.
+
+Le catalogue v003 contient **119 rendus / 118 prises identifiées** :
+64 fichiers d'apprentissage, 35 de validation, 20 de test final. Le JPEG et le
+PNG de 0278 sont liés à la même prise de validation. Les affectations initiales
+restent intactes ; les deux séances demandées ne deviennent pas des centaines
+de scènes indépendantes. L'assistant propose 98 rendus, sans test final ni
+rendu alternatif. L'audit humain des groupes reste nécessaire.
+
+### Résultats préparés et corrections
+
+**275 instances IA** sont conservées sur les 24 photos : 186 prises ou volumes,
+30 personnes, 4 chiens, 10 murs avec prises, 5 tapis, 6 ciels, 4 mers, 12 régions
+de roche, 1 touffe fleurie, 14 arrière-plans relatifs et 3 exclusions auxiliaires
+d'équipement. Chaque personne correspond à sa partie visible, vêtements,
+cheveux et chaussures portées inclus, sans reconstitution des parties cachées.
+Les murs comprennent volontairement leurs prises mais excluent les personnes.
+Aucun sol dur caché sous le tapis ni arbre non identifiable n'est inventé.
+
+Les classes et guidages sont proposés par lecture visuelle de Codex ; SAM 2.1
+tiny fournit les contours guidés, en CPU huit threads, sans détecteur sémantique
+ajouté ni nouveaux poids. Certaines grandes régions utilisent un tracé explicite
+ou un complément. Les masques ont la taille de la source, mais la proposition
+initiale est calculée à 1 024 pixels au plus : les contours agrandis ne constituent
+pas une annotation native précise.
+
+Les refus de points incompatibles ou d'exclusions manquantes sont conservés.
+Trois scènes du premier lot et quatre du second sont reprises avec des points
+intérieurs relus sur l'image individuelle ; les masques dépendants sont ensuite
+recalculés. Le contrôle visuel repère aussi deux propositions qui satisfaisaient
+les points sans être correctes : 0360 sélectionnait du fond autour de la femme ;
+0469 débordait sur le rocher tenu par la grimpeuse. Des révisions explicites
+corrigent ces cas sans effacer leurs anciennes versions ni créer deux instances
+du même objet. La sélection par score et contraintes de points n'est donc pas
+une preuve d'identité ou de précision du contour.
+
+Les personnes et chiens sont examinés sur des planches de superposition ; des
+régions de tapis, murs, volumes, mer et roche sont aussi inspectées. Cela ne vaut
+pas relecture exhaustive des 186 prises. Cheveux, doigts, petits objets, trous
+dans les silhouettes et frontières occultées restent à contrôler. L'attribution
+des bras hors cadre de 0469/0643, du fragment de 0298, des équipements portés et
+de la touffe fleurie de 0290 est explicitement provisoire. La grimpeuse de 0469
+garde notamment des bords et trous fins à corriger au zoom.
+
+### Outils et contrôles
+
+L'état `preannotated_ai` ne coche ni achèvement ni vérification humaine et
+n'inscrit aucun relecteur ; il est exclu de l'export de références. Le compteur
+sépare fichiers, prises, masques relus et propositions IA. Une famille de rendus
+ne peut traverser les ensembles ; une rafale de noms différents à la même seconde
+ne se réduit pas artificiellement à une prise unique.
+
+- **74 tests Python de segmentation** réussissent, ainsi que 17 tests de portée
+  CI. Les tests couvrent notamment révision IA sans perte, refus d'écraser une
+  annotation humaine, exclusion de l'export, sous-catégories, familles de rendus
+  et métadonnées Canon tronquées.
+- Edge vérifie les parcours corpus et annotation manuelle sur des données
+  temporaires ; état IA sauvegardé mais non exportable, puis relecture et export
+  humain explicites, sans toucher aux sources.
+- La galerie locale charge 24 photos et leurs 275 objets courants, affiche les
+  notes de difficulté et permet de masquer la superposition, sans erreur JS.
+- Le corpus réel recharge les trois objets révisés de 0360 avec les cases de
+  vérification humaine décochées ; aucune sauvegarde humaine n'est simulée.
+- Les empreintes et dimensions des 275 masques courants sont vérifiées.
+
+Ouvrir `build-patch_detection/Start-B5-Preannotations.cmd` pour consulter,
+`Start-B5-Corpus.cmd` pour corriger. Le
+[guide](../tools/constituer-corpus-segmentation.md#13-préannotations-déléguées-à-lia--17-novembre-2026)
+précise la marche à suivre et les conventions.
+
+### État courant et prochaine étape
+
+**Lot de calage préparé, corpus non qualifié.** Aucun masque n'est déclaré relu
+humainement par cette campagne ; aucune exhaustivité n'est certifiée. Les
+**471 autres RAW ne sont pas annotés**. Relire les intentions et contours du
+lot avant d'étendre aux séries proches évite de multiplier un défaut de consigne.
+Après correction d'une personne, relire toutes les régions qui l'utilisaient
+comme exclusion. La diversité hors de ces deux séances et le chargeur restent
+à qualifier avant apprentissage. Aucun entraînement, changement du moteur IPR,
+push, fusion vers dev ou tag n'est effectué.

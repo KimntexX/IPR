@@ -81,7 +81,7 @@ function finishPolygon() {
 async function refreshRevisions() {
     state.revisions=await api("/api/revisions?id="+encodeURIComponent(state.current.id));
     const select=$("revisionSelect");select.replaceChildren(new Option("Nouvel objet",""));
-    for(const r of state.revisions)select.add(new Option((r.name||"Sans nom")+(r.completed?" · terminé":" · brouillon"),r.object_id));
+    for(const r of state.revisions)select.add(new Option((r.name||"Sans nom")+(r.status==="preannotated_ai"?" · IA à relire":r.completed?" · terminé":" · brouillon"),r.object_id));
     select.value=state.objectId||"";
     if(state.corpus){
         $("subjectChoices").replaceChildren();
@@ -248,7 +248,7 @@ $("refreshCoverage").onclick=async()=>{try{
     const counts=(await api("/api/coverage")).counts,lines=[];
     for(const [split,label] of [["train","Apprentissage"],["validation","Validation"],["test","Test final réservé"]]){
         const c=counts[split];
-        lines.push(label+" : "+c.photos_available+" photos proposées, "+c.photos_annotated+" annotées, "+c.groups+" groupes annotés, "+c.reviewed_masks+" masques relus.");
+        lines.push(label+" : "+c.photos_available+" fichiers proposés ("+(c.captures_available??c.photos_available)+" prises identifiées), "+c.photos_annotated+" annotés, "+c.groups+" groupes annotés, "+c.reviewed_masks+" masques relus, "+(c.ai_pending_masks||0)+" préannotations IA à relire.");
         for(const [category,photos] of Object.entries(c.category_photos))lines.push("  "+category+" : "+photos+" photo(s), "+c.categories[category]+" masque(s)");
     }
     $("coverage").textContent=lines.join("\n");
@@ -268,6 +268,6 @@ api("/api/catalog").then(data=>{state.cases=data.cases;state.corpus=data.mode===
         }
     }
     $("caseSelect").add(new Option("Choisir une photo…",""));
-    for(const c of data.cases)$("caseSelect").add(new Option(c.file+" · "+c.split,c.id));
+    for(const c of data.cases)$("caseSelect").add(new Option(c.file+" · "+c.split+(c.alternative_render_of?" · version alternative":""),c.id));
     status("Prêt. Les annotations sont conservées dans "+data.output);tool("polygon");
 }).catch(e=>status(e.message));

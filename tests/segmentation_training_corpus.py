@@ -97,11 +97,16 @@ class CorpusStore(Store):
         super().__init__(catalog, output)
         self.proposals = {}
         groups = {}
+        capture_splits = {}
         for case in self.cases.values():
             group = case.get('leakage_group')
             if not group or case.get('split') not in SPLITS: raise ValueError('Catalogue de corpus requis')
             if group in groups and groups[group] != case['split']: raise ValueError('Fuite entre ensembles')
             groups[group] = case['split']
+            capture = case.get('capture_id', case['id'])
+            if capture in capture_splits and capture_splits[capture] != case['split']:
+                raise ValueError('Deux rendus de la même prise sont dans des ensembles différents')
+            capture_splits[capture] = case['split']
         self.refresh_proposals()
 
     def refresh_proposals(self):
@@ -224,6 +229,7 @@ class CorpusStore(Store):
                     'mask_pixels', 'seed', 'reviewer', 'points', 'labels')}
                 if row.get('manual_reference'): entry['manual_reference'] = row['manual_reference']
                 entry.update(image=case['image'], case_id=case_id, split=case['split'],
+                    capture_id=case.get('capture_id',case_id), alternative_render_of=case.get('alternative_render_of'),
                     leakage_group=case['leakage_group'], camera=case.get('camera'),
                     category_parent=CATEGORY_PARENT.get(row['category']),
                     detection_eligible=row['category'] in complete or CATEGORY_PARENT.get(row['category']) in complete)
@@ -247,16 +253,19 @@ class CorpusStore(Store):
         return path
 
     def coverage(self):
-        counts = {split: {'photos_available': 0, 'photos_annotated': 0, 'groups': set(), 'reviewed_masks': 0,
+        counts = {split: {'photos_available': 0, 'captures_available': set(), 'photos_annotated': 0,
+                         'groups': set(), 'reviewed_masks': 0, 'ai_pending_masks': 0,
                          'categories': {}, 'category_photos': {}, 'difficulties': {}}
                   for split in SPLITS}
         for key, case in self.cases.items():
             counts[case['split']]['photos_available'] += 1
+            counts[case['split']]['captures_available'].add(case.get('capture_id',key))
             rows = self.revisions(key)
             if not rows: continue
             count = counts[case['split']];count['photos_annotated'] += 1;count['groups'].add(case['leakage_group'])
             photo_categories = set()
             for row in rows:
+                if row.get('status') == 'preannotated_ai': count['ai_pending_masks'] += 1
                 if row.get('status') == 'reviewed':
                     count['reviewed_masks'] += 1
                     cat = row['category'];count['categories'][cat] = count['categories'].get(cat, 0)+1
@@ -264,7 +273,8 @@ class CorpusStore(Store):
                     difficulty = row.get('difficulty', 'non-classee')
                     count['difficulties'][difficulty] = count['difficulties'].get(difficulty, 0)+1
             for cat in photo_categories: count['category_photos'][cat] = count['category_photos'].get(cat, 0)+1
-        for count in counts.values(): count['groups'] = len(count['groups'])
+        for count in counts.values():
+            count['groups'] = len(count['groups']);count['captures_available'] = len(count['captures_available'])
         return {'counts': counts, 'targets_are_planning_estimates': True,
             'pilot_target': {'distinct_photos': 120, 'reviewed_masks': 240, 'groups': 24},
             'not_a_qualification': True}

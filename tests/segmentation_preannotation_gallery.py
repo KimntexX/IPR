@@ -38,6 +38,7 @@ def run(catalog, annotations, output):
             layers.append({'name':row['name'],'category':CATEGORIES[row['category']],
                 'status':row['status'],'object_id':row['object_id'],
                 'extent':row['extent'],'method':row['seed']['ai_preparation']['method'],
+                'notes':row['seed']['ai_preparation'].get('notes',[]),
                 'overlay':data_url(Image.fromarray(overlay))})
         scene=Path(case['image']).stem;filename=scene+'.html'
         encoded=json.dumps(layers,ensure_ascii=False).replace('<',chr(92)+'u003c')
@@ -45,7 +46,7 @@ def run(catalog, annotations, output):
 <style>body{background:#222831;color:#eee;font:16px/1.5 system-ui;margin:16px}a{color:#80caff}main{display:grid;grid-template-columns:340px 1fr;gap:20px}aside{max-height:85vh;overflow:auto}button{display:block;width:100%;text-align:left;background:#303946;color:white;padding:9px;margin:5px 0;border:1px solid #758193;border-radius:5px;cursor:pointer}.active{background:#245778}figure{position:relative;margin:0;max-height:85vh;width:max-content;max-width:100%}figure img{display:block;max-height:85vh;max-width:100%;width:auto}#overlay{position:absolute;inset:0;width:100%;height:100%}p{white-space:pre-wrap}#details{font-size:14px}aside button small{display:block;color:#cbd4de}</style>
 <style>[hidden]{display:none!important}</style><a href="index.html">Retour aux photos</a><h1>SCENE</h1><p>Préannotations IA, jamais une validation humaine. Cyan : zone proposée. Orange : incertitude. Inspecter puis corriger dans le prototype de corpus.</p><main><aside><button id="none">Voir uniquement la photo</button><div id="objects"></div><p id="details"></p></aside><figure><img id="photo" src="SOURCE" alt="Photo source"><img id="overlay" alt="" hidden></figure></main>
 <script>const layers=LAYERS,container=document.getElementById('objects'),overlay=document.getElementById('overlay'),details=document.getElementById('details');
-for(const item of layers){const b=document.createElement('button');b.textContent=item.name;const s=document.createElement('small');s.textContent=item.category+' · '+item.status;b.append(s);b.onclick=()=>{container.querySelectorAll('button').forEach(x=>x.classList.remove('active'));b.classList.add('active');overlay.src=item.overlay;overlay.hidden=false;details.textContent=item.extent+'\\nMéthode : '+item.method+'\\nObjet : '+item.object_id;};container.append(b);}
+for(const item of layers){const b=document.createElement('button');b.textContent=item.name;const s=document.createElement('small');s.textContent=item.category+' · '+item.status;b.append(s);b.onclick=()=>{container.querySelectorAll('button').forEach(x=>x.classList.remove('active'));b.classList.add('active');overlay.src=item.overlay;overlay.hidden=false;details.textContent=item.extent+'\\nMéthode : '+item.method+'\\nObjet : '+item.object_id+'\\nPoints à vérifier : '+item.notes.join(' ; ');};container.append(b);}
 document.getElementById('none').onclick=()=>{overlay.hidden=true;details.textContent='';};</script></html>'''
         page=page.replace('SCENE',html.escape(scene)).replace('SOURCE',data_url(Image.fromarray(rgb),'JPEG')).replace('LAYERS',encoded)
         (output/filename).write_text(page,encoding='utf-8')

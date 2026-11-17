@@ -502,3 +502,45 @@ Les masques ont une taille de fichier égale à la source, mais l'aide initiale
 est calculée au plus à 1 024 pixels : l'agrandissement n'invente aucun détail.
 Leur nombre ne remplace pas la diversité des séances : des centaines de photos
 de deux séances ne sont pas autant de scènes indépendantes.
+
+### Ouvrir et relire le lot préparé
+
+Dans `build-patch_detection`, ouvrir `Start-B5-Preannotations.cmd` pour la
+galerie locale de consultation. Choisir une photo puis un nom dans la liste
+affiche le masque correspondant, superposé en cyan. « Voir uniquement la photo »
+permet de comparer avec la photo. Cette galerie ne sauvegarde aucune correction.
+
+Pour corriger, ouvrir `Start-B5-Corpus.cmd`, sélectionner la même photo et
+recharger l'objet par son nom. Vérifier d'abord son identité et son étendue,
+puis ses contours au zoom : cheveux, doigts, chaussures portées, trous entre
+les membres et parties occultées. Corriger avec les outils décrits plus haut,
+compléter catégorie et difficulté, puis seulement déclarer la relecture humaine.
+L'état « Préannoté IA » reste exclu de l'export tant que cette étape manque.
+Les sept anciens brouillons manuels restent distincts des propositions IA.
+
+Le catalogue courant de ce lot est `catalog-v003.json`, dans
+`tests/image/training-corpus/b5`. Il référence 119 fichiers rendus pour
+118 prises identifiées. Le JPEG et le PNG de 6V1A0278 proviennent d'une même
+prise : l'interface signale le rendu alternatif, les deux restent en validation
+et ne comptent pas comme deux observations indépendantes. Les images d'une
+même séance et d'un même boîtier gardent leur ensemble initial. Le catalogue
+de l'assistant SAM exclut le test final et les rendus alternatifs.
+
+Ne pas certifier l'inventaire d'une photo parce que plusieurs masques sont
+proposés : rechercher aussi les personnes petites ou coupées et les prises
+oubliées. L'inventaire exhaustif est une action séparée, réservée aux classes
+effectivement vérifiées. Les arbres absents des propositions ne sont pas des
+exemples négatifs certifiés. Les fragments humains et les équipements portés
+signalés comme ambigus demandent une décision avant validation.
+
+Si un masque de personne est corrigé, vérifier ensuite les prises, le mur,
+la mer ou l'arrière-plan qui utilisaient cette personne comme exclusion.
+Leurs anciennes soustractions ne sont pas recalculées par une simple retouche
+de l'objet parent. Le journal conserve les points et exclusions de chaque
+version ; il ne garantit pas la cohérence des dépendances après une correction.
+
+Le lot de calage couvre 24 RAW sur les 495 demandés. Les autres fichiers sont
+inventoriés avec leurs métadonnées et des planches de repérage, sans prétendre
+que ces aperçus constituent des sources d'apprentissage ou des annotations.
+La généralisation aux autres photos reste à faire après contrôle de ce lot.
+Une rafale proche ne remplace pas une nouvelle scène ou une nouvelle séance.

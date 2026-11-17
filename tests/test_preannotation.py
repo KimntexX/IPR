@@ -1,14 +1,88 @@
 """AI drafts stay outside human truth; prompt selection never uses references."""
 import json
+import struct
 import unittest
 
 import numpy as np
 
-from preannotate_requested_scenes import choose_candidate, polygon_mask
+from preannotate_requested_scenes import choose_candidate, polygon_mask, run
+from requested_segmentation_inventory import canon_header
+from register_segmentation_sources import identify_captures
+from click_segmentation import sha256
+from segmentation_training_corpus import CorpusStore
 from test_segmentation_corpus import fixture, reviewed
 
 
 class PreannotationTests(unittest.TestCase):
+    def test_capture_registration_links_renders_but_not_same_second_burst_frames(self):
+        base={'camera':'Canon EOS R6 Mark III','date_hint':'2026:08:23 15:03:29','split':'validation'}
+        cases=[{**base,'id':'jpeg','image':'6V1A0278.jpg'},
+               {**base,'id':'png','image':'6V1A0278.png','raw_source':'6V1A0278.CR3'},
+               {**base,'id':'next','image':'6V1A0279.jpg'}]
+        families=identify_captures(cases)
+        self.assertEqual(len(families),2)
+        self.assertEqual(cases[0]['alternative_render_of'],'png')
+        self.assertEqual(cases[0]['capture_id'],cases[1]['capture_id'])
+        self.assertNotEqual(cases[1]['capture_id'],cases[2]['capture_id'])
+        cases[0]['split']='train'
+        with self.assertRaisesRegex(ValueError,'crosses datasets'):identify_captures(cases)
+
+    def test_explicit_ai_revision_preserves_old_mask_without_duplicate_instance(self):
+        with fixture() as (root,source,store):
+            old=store.save({**reviewed(source),'status':'preannotated_ai'})
+            before=sha256(old['truth']);checkpoint=root/'fake.pt';checkpoint.write_bytes(b'no model used')
+            plan=root/'plan.json';plan.write_text(json.dumps({'cases':[{'scene':'source','objects':[{
+                'name':'rectangle','category':'person','method':'polygon','polygon':[[.1,.1],[.6,.1],[.6,.7],[.1,.7]],
+                'extent':'visible rectangle','revise_object_id':old['object_id']}]}]}))
+            run(plan,store.catalog_path,store.output,store.reviews_path,checkpoint,sha256(checkpoint))
+            rows=store.revisions('photo-1')
+            self.assertEqual(len(rows),1);self.assertEqual(rows[0]['revision'],2)
+            self.assertEqual(before,sha256(old['truth']));self.assertFalse(rows[0]['human_verified'])
+
+    def test_human_reviewed_annotation_cannot_be_revised_by_ai(self):
+        with fixture() as (root,source,store):
+            old=store.save(reviewed(source));before=sha256(old['truth'])
+            checkpoint=root/'fake.pt';checkpoint.write_bytes(b'no model used')
+            plan=root/'plan.json';plan.write_text(json.dumps({'cases':[{'scene':'source','objects':[{
+                'name':'rectangle','category':'person','method':'polygon','polygon':[[.1,.1],[.6,.1],[.6,.7]],
+                'extent':'visible rectangle','revise_object_id':old['object_id']}]}]}))
+            with self.assertRaisesRegex(ValueError,'Only an explicitly'):
+                run(plan,store.catalog_path,store.output,store.reviews_path,checkpoint,sha256(checkpoint))
+            self.assertEqual(store.revisions('photo-1')[0]['revision'],1)
+            self.assertEqual(before,sha256(old['truth']))
+
+    def test_capture_variants_share_one_count_and_cannot_cross_splits(self):
+        with fixture() as (root,_,store):
+            data=json.loads(store.catalog_path.read_text())
+            data['cases'][0]['capture_id']='capture-a'
+            data['cases'].append({**data['cases'][0],'id':'variant','alternative_render_of':'photo-1'})
+            store.catalog_path.write_text(json.dumps(data))
+            same=CorpusStore(store.catalog_path,root/'variants',store.reviews_path)
+            self.assertEqual(same.coverage()['counts']['train']['captures_available'],1)
+            data['cases'][1].update(split='validation',leakage_group='another-day')
+            store.catalog_path.write_text(json.dumps(data))
+            with self.assertRaisesRegex(ValueError,'même prise'):
+                CorpusStore(store.catalog_path,root/'bad-variants',store.reviews_path)
+
+    def test_canon_tiff_metadata_has_bounded_ascii_and_correct_orientation(self):
+        model=b'Canon EOS R6 Mark III\0';date=b'2026:08:23 15:03:29\0'
+        offset=8+2+3*12+4
+        tiff=b'II'+struct.pack('<HIH',42,8,3)
+        tiff+=struct.pack('<HHII',272,2,len(model),offset)
+        tiff+=struct.pack('<HHII',274,3,1,6)
+        tiff+=struct.pack('<HHII',306,2,len(date),offset+len(model))
+        tiff+=b'\0'*4+model+date
+        result=canon_header(b'\0\0\0\0CMT1'+tiff)
+        self.assertEqual(result['camera'],'Canon EOS R6 Mark III');self.assertEqual(result['orientation'],6)
+        self.assertEqual(result['taken'],'2026:08:23 15:03:29')
+        with self.assertRaises(ValueError):canon_header(b'not Canon metadata')
+        with self.assertRaisesRegex(ValueError,'Truncated TIFF'):
+            canon_header(b'CMT1II')
+        with self.assertRaisesRegex(ValueError,'Invalid TIFF directory'):
+            canon_header(b'CMT1II'+struct.pack('<HI',42,1_000_000))
+        with self.assertRaisesRegex(ValueError,'Truncated TIFF directory'):
+            canon_header(b'CMT1'+tiff[:20])
+
     def test_ai_status_cannot_claim_human_approval_or_export(self):
         with fixture() as (_,source,store):
             row=store.save({**reviewed(source),'status':'preannotated_ai','human_verified':True})

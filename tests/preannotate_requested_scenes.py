@@ -48,7 +48,14 @@ def run(plan, catalog, output, reviews, checkpoint, expected_sha):
             if model is None: model = Sam21(checkpoint, 8)
             model.prepare(rgb)
         masks_by_name={};objects=[];failures=[]
+        existing={r['object_id']:r for r in store.revisions(case['id'])}
+        for row in existing.values():
+            with Image.open(row['truth']) as image:
+                masks_by_name[row['name']]=np.array(image.resize((width,height),Image.Resampling.NEAREST))==255
         for obj in scene['objects']:
+            revise=obj.get('revise_object_id')
+            if revise and (revise not in existing or existing[revise].get('status')!='preannotated_ai'):
+                raise ValueError('Only an explicitly identified AI draft may be revised')
             tick=time.perf_counter();method=obj.get('method','sam');scores=None;selected=None
             if method == 'polygon':
                 mask=polygon_mask((width,height),obj['polygon'])
@@ -94,7 +101,7 @@ def run(plan, catalog, output, reviews, checkpoint, expected_sha):
             store.proposals[folder.name]=(folder/'review.json',record)
             points=obj.get('points',[]);labels=obj.get('labels',[])
             entries=[{'kind':'click','points':[point],'label':label} for point,label in zip(points,labels)]
-            row=store.save({'case_id':case['id'],'source_sha256':source_sha,'name':obj['name'],
+            row=store.save({'case_id':case['id'],'object_id':revise,'source_sha256':source_sha,'name':obj['name'],
                 'category':obj['category'],'extent':obj['extent'],'difficulty':obj.get('difficulty','occlusion'),
                 'status':'preannotated_ai','entries':entries,'seed_id':folder.name})
             objects.append({'object_id':row['object_id'],'name':obj['name'],'category':obj['category'],

@@ -48,6 +48,13 @@ def run(edge, screenshot):
                     expect(page.locator('#status')).to_contain_text('État : corrected')
                     page.click('#corpusExport')
                     expect(page.locator('#status')).to_contain_text('Aucun masque relu')
+                    page.uncheck('#completed');page.select_option('#corpusStatus', 'preannotated_ai')
+                    page.click('#save');expect(page.locator('#status')).to_contain_text('État : preannotated_ai')
+                    ai=store.revisions('photo-1')[0]
+                    assert not ai['completed'] and not ai['human_verified'] and ai['reviewer'] is None
+                    page.click('#refreshCoverage');expect(page.locator('#coverage')).to_contain_text('IA à relire')
+                    page.click('#corpusExport');expect(page.locator('#status')).to_contain_text('Aucun masque relu')
+                    page.check('#completed')
                     page.fill('#reviewer', 'test reviewer');page.check('#humanVerified')
                     page.select_option('#corpusStatus', 'reviewed');page.click('#save')
                     expect(page.locator('#status')).to_contain_text('État : reviewed')
@@ -70,7 +77,7 @@ def run(edge, screenshot):
                     assert before == source.read_bytes() and seed_before == seed.read_bytes()
                     assert not errors, errors
                     print(json.dumps({'passed': True, 'javascript_errors': errors, 'source_and_seed_unchanged': True,
-                        'review_gate': True, 'proposal_reloaded': True, 'photo_inventory_and_export': True}))
+                        'review_gate': True, 'ai_draft_excluded': True, 'proposal_reloaded': True, 'photo_inventory_and_export': True}))
                 finally: browser.close()
         finally:
             server.shutdown();server.server_close();thread.join(3)

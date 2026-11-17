@@ -192,3 +192,25 @@ modifier le cadre repart des indications courantes, sans ancienne correction.
 Le test de fonctionnement ne prouve pas un gain de qualité : comparer ces aides
 sur des intentions et références fixes, avec le même budget de gestes. Ne pas
 comparer le masque d'une autre personne à la référence de la personne initiale.
+
+### Préannotations déléguées — complément du 17 novembre 2026
+
+Un masque préparé par IA porte l'état `preannotated_ai`, sans relecteur humain,
+sans certification d'exhaustivité et sans éligibilité à l'export de références.
+Conserver la version du modèle, la source et ses empreintes, les indications,
+la méthode du contour et les exclusions utilisées. Un refus ou une exclusion
+manquante reste une omission à examiner, jamais une référence vide.
+
+Pour les séries d'escalade, les personnes sont des instances visibles ; les
+prises excluent leur silhouette. Le mur comprend ses prises : ce recouvrement
+parent/enfant est intentionnel. Ne pas en faire une carte de classes exclusives.
+Le tapis n'est pas un sol dur caché ; les fragments hors cadre ne permettent
+pas de reconstruire un corps. L'arrière-plan complémentaire reste relatif aux
+sujets désignés. Réviser leurs contours impose de relire ses dépendances.
+
+Compter séparément fichiers rendus et prises : un JPEG et un PNG du même RAW
+ne deviennent pas deux observations indépendantes. L'identité proposée utilise
+boîtier, horodatage et nom de prise ; deux fichiers d'une rafale à la même seconde
+restent distincts. Refuser une famille de rendus répartie entre ensembles,
+préserver les groupes existants et réserver leur audit humain avant entraînement.
+Les aperçus JPEG embarqués servent au repérage, pas de sources neutres de calcul.
