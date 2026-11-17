@@ -96,7 +96,7 @@
     "base_colorimetry_analysis": "test_analyse_base_colorimetrique.py"
   },
   "rules": [
-      {"patterns": ["tests/preannotate_requested_scenes.py", "tests/prepare_requested_segmentation.py", "tests/segmentation_preannotation_gallery.py", "tests/requested_segmentation_inventory.py", "tests/register_segmentation_sources.py", "tests/test_preannotation.py"], "tests": [], "python": ["preannotation", "segmentation_corpus"]},
+      {"patterns": ["tests/preannotate_requested_scenes.py", "tests/prepare_requested_segmentation.py", "tests/segmentation_preannotation_gallery.py", "tests/preannotation_gallery_browser_probe.py", "tests/requested_segmentation_inventory.py", "tests/register_segmentation_sources.py", "tests/test_preannotation.py"], "tests": [], "python": ["preannotation", "segmentation_corpus"]},
     {"patterns": ["tests/segmentation_training_corpus.py", "tests/prepare_segmentation_corpus.py", "tests/import_segmentation_references.py", "tests/test_segmentation_corpus.py", "tests/corpus_browser_probe.py"], "tests": [], "python": ["segmentation_corpus", "segmentation_annotation", "preannotation"]},
     {"patterns": ["tests/analyse_segmentation_reviews.py", "tests/test_analyse_segmentation_reviews.py"], "tests": [], "python": ["segmentation_review_analysis", "segmentation_review", "click_segmentation"]},
     {"patterns": ["tests/segmentation_review.py", "tests/test_segmentation_review.py", "tests/review_ui/**", "tests/review_browser_probe.py"], "tests": [], "python": ["segmentation_review", "click_segmentation"]},

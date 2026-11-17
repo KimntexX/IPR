@@ -890,3 +890,27 @@ Après correction d'une personne, relire toutes les régions qui l'utilisaient
 comme exclusion. La diversité hors de ces deux séances et le chargeur restent
 à qualifier avant apprentissage. Aucun entraînement, changement du moteur IPR,
 push, fusion vers dev ou tag n'est effectué.
+
+### 17 novembre 2026 — Retour utilisateur : décalage dans la galerie
+
+Preuve complémentaire : [b5-gallery-alignment-v001-20261117T155908Z.json](../raw/b5-gallery-alignment-v001-20261117T155908Z.json).
+
+La capture utilisateur de 9425 révèle un défaut de présentation : sur une
+fenêtre de 1 920 × 1 440, la photo mesure 683 × 1 024 pixels CSS, mais le calque
+superposé 683 × 1 224. La grille étirait le conteneur à la hauteur de la liste ;
+le masque absolu suivait ce conteneur, alors que la photo conservait son ratio.
+Ce décalage ne prouve donc pas une erreur de localisation du modèle. Le premier
+contrôle navigateur testait chargement, boutons et visibilité, pas cette égalité
+des rectangles : sa couverture était insuffisante pour détecter ce défaut.
+
+Le conteneur est désormais aligné sur son contenu. La galerie des 24 photos
+est régénérée ; le test Edge vérifie source et superposition à 0,1 pixel CSS
+près sur trois tailles de fenêtre (72 ouvertures), avec dimensions intrinsèques
+identiques, bascule de visibilité et aucune erreur JavaScript. Aucun masque
+ni fichier source n'est transformé pour compenser le défaut d'affichage.
+
+Un problème de segmentation distinct demeure : Prise 03 de 9425 regroupe deux
+prises séparées. Les petites prises demandent des cadres plus serrés, des
+contre-points et un contrôle explicite d'instance. Ne pas propager ce lot comme
+référence validée ; reprendre la relecture avec la galerie actualisée. Le bilan
+reste celui de préannotations IA en attente, sans nouvelle validation humaine.

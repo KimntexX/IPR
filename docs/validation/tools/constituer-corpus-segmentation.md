@@ -544,3 +544,8 @@ inventoriés avec leurs métadonnées et des planches de repérage, sans préten
 que ces aperçus constituent des sources d'apprentissage ou des annotations.
 La généralisation aux autres photos reste à faire après contrôle de ce lot.
 Une rafale proche ne remplace pas une nouvelle scène ou une nouvelle séance.
+
+Correction de galerie du 17 novembre : après mise à jour, recharger la page
+avec Ctrl+F5. Un étirement du calque sur les grandes fenêtres est corrigé ;
+il ne faut pas déplacer les contours pour compenser cet ancien affichage.
+Cela ne corrige pas les regroupements de plusieurs prises dans un même masque.
