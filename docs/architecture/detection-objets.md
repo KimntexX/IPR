@@ -1,6 +1,6 @@
 # B5 — préparation de la détection de formes et d'objets
 
-État au 15 novembre 2026 : **D1 intégré ; premier banc D2 exécuté**, sans
+État au 18 novembre 2026 : **D1 intégré ; D2 exploratoire et corpus manuel en cours**, sans
 qualification naturelle ni intégration neuronale B5 dans IPR. Précise le
 [lot B5 de la feuille de route](roadmap-beta.md#8-b5--réseaux-de-détection-des-formes-et-des-objets).
 Branche proposée : `patch_detection`, moteur d'abord, panneau sur une branche enfant.
@@ -187,3 +187,65 @@ intermédiaires du masque choisi sont disponibles dans l'assistant ; leurs gains
 restent à mesurer. Le réencodage local reste une piste. La correction manuelle
 pleine définition permet de préparer les références indépendamment de ces
 améliorations. Les gains de l'assistant seront mesurés séparément des annotations.
+
+
+## Préparation du premier modèle propre — 18 novembre 2026
+
+La cible confirmée par l’utilisateur est d’abord un découpage fidèle de la zone
+désignée, puis l’association de ces formes à des catégories. Les futurs gestes
+IHM seront la sélection au clic et les préfiltres ciel, arrière-plan, humain et
+animaux. La sélection par texte attendra la version stable. Le report des classes
+proposé au début de ce document concerne le premier incrément, pas l’abandon de
+cette cible. SAM reste un outil d’exploration et de proposition ; son emploi ici
+ne décide ni du futur modèle propre ni d’une dépendance de production B5.
+
+### Contrat à préparer avant l’apprentissage
+
+1. Conserver le RGB orienté et son profil déclaré, les masques natifs relus et
+   leurs empreintes. Un masque désigne un objet visible : 255 inclus, 0 extérieur
+   à cet objet, 128 incertain ignoré. Ne pas inventer les parties occultées.
+2. Utiliser un encodeur d’image indépendant des clics, réutilisable tant que la
+   photo de référence ne change pas ; un encodeur de guides puis un décodeur
+   léger produisent le masque à chaque clic. Un U-Net concaténant les guides à
+   l’entrée de tout l’encodeur obligerait à le recalculer à chaque interaction.
+   Le choix concret de l’architecture et sa taille restent à comparer après
+   disponibilité de données indépendantes ; aucun nombre de paramètres n’est
+   présenté comme qualifié aujourd’hui.
+3. Entraîner d’abord la segmentation d’instance désignée, sans lui demander la
+   catégorie. Prévoir des sorties multiples ou une correction guidée pour les
+   intentions ambiguës : personne entière, vêtement, prise ou volume voisin.
+   La confiance du modèle n’est pas une probabilité calibrée de correction.
+4. Préparer une perte par pixel de type entropie croisée et recouvrement souple
+   de type Dice, en excluant les pixels 128. Choix des pondérations, politique
+   d’échantillonnage des petits objets et traitement des contours à fixer avant
+   le premier essai comparatif ; ne pas multiplier leurs essais sur 9440.
+   Les guides d’apprentissage pourront être simulés dans les masques relus,
+   tandis que la validation gardera des clics définis indépendamment des erreurs
+   observées. Un recadrage issu de la vérité ne doit pas entrer dans l’inférence
+   réelle : si un raffinement local est testé, son cadre vient de l’utilisateur
+   ou d’une proposition, avec coût et erreurs conservés.
+5. Les photographies, augmentations et découpes d’une même prise ou séance
+   restent dans leur partition. Le chargeur lit les seuls masques relus des
+   partitions autorisées ; validation hors optimisation, test final fermé.
+   Refuser l’apprentissage exploratoire tant qu’il n’existe pas au moins deux
+   groupes train et un groupe validation. Ce garde-fou ne remplace ni la diversité
+   requise ni la qualification du banc.
+6. Geler avant calculs le manifeste, l’initialisation, les graines, les guides,
+   les augmentations, le nombre de pas et le budget mémoire. Sauvegarder modèle,
+   optimiseur et progression pour reprise. Comparer aux témoins classiques et au
+   SAM figé, sur des mesures par photo et par taille d’objet, contours natifs,
+   trous et erreurs d’inclusion. Un apprentissage sur une photo pourrait vérifier
+   une boucle technique, mais ne démontrerait aucun gain utile.
+7. Vérifier ensuite l’export ONNX et sa concordance numérique, puis utiliser
+   l’ONNX Runtime existant d’IPR pour D3 ; aucun second moteur de production.
+   Le futur préfiltre par catégorie exige des annotations de catégorie et des
+   inventaires distincts. Un fond non annoté n’est pas un exemple négatif de
+   personne, d’animal ou de ciel ; l’arrière-plan dépend du sujet désigné.
+
+Le [prévol actuel](../validation/raw/b5-learning-readiness-v001-20261118T132000Z.json)
+refuse l’apprentissage : 32 objets sur une seule prise train, validation vide.
+Le [diagnostic](../validation/raw/b5-reviewed-diagnostic-v001-20261118T132448Z.json)
+met notamment en évidence le choix incorrect d’un fragment de personne malgré
+une meilleure proposition disponible. La priorité est la diversité des références,
+pas un entraînement prolongé sur ces 32 masques. Aucun poids supplémentaire
+ne sera téléchargé sans l’autorisation explicite prévue par la feuille de route.

@@ -1436,3 +1436,85 @@ mémoire dans l'onglet, puis confirmer sa relecture si le contour convient. Aucu
 modèle, poids ni calcul photographique n'est modifié. L'utilisateur autorise
 ensuite une poursuite autonome et demande la mise en veille en fin de travail ;
 cette nouvelle consigne remplace l'annulation de veille du 17 novembre.
+
+### 18 novembre 2026 — Diagnostic figé sur les références relues et préparation de l’apprentissage
+
+Le [prévol](../raw/b5-learning-readiness-v001-20261118T132000Z.json) compte
+**32 masques relus, une prise, une séance, un boîtier**, tous dans l’apprentissage.
+Il n’existe encore aucune référence relue dans la validation. Les objets, les
+variantes de rendu et les augmentations ne sont pas des prises indépendantes.
+Le garde-fou refuse donc de lancer un apprentissage exploratoire : il exige au
+minimum deux groupes d’apprentissage et un groupe de validation indépendants.
+Ce seuil est une protection technique minimale, pas une qualification statistique.
+L’audit vérifie les recouvrements de source, de prise et de groupe entre partitions ;
+il ne certifie pas automatiquement l’indépendance de scènes ressemblantes.
+
+Le [plan figé](../raw/b5-reviewed-diagnostic-plan-v001-20261118T132448Z.json)
+porte sur les 32 objets, sans sélectionner les plus favorables. Le
+[résultat complet](../raw/b5-reviewed-diagnostic-v001-20261118T132448Z.json)
+contient 256 mesures : quatre méthodes et deux guidages par objet.
+Un bras utilise le premier positif enregistré ; l’autre tous les guides conservés.
+Les témoins couleur, luminance et combiné gardent les seuils précédemment fixés,
+sans recalage après lecture des résultats. SAM 2.1 tiny conserve les poids déjà
+autorisés et leur empreinte ; aucun téléchargement ni entraînement n’a lieu.
+
+| Méthode | IoU native médiane, un positif | IoU native médiane, guides conservés |
+| --- | ---: | ---: |
+| Plage de luminance | 0,0738 | 0,0041 |
+| Plage de couleur | 0,0291 | 0,0008 |
+| Plages combinées | 0,0917 | 0,0040 |
+| SAM 2.1 tiny | 0,8280 | 0,8397 |
+
+La [synthèse dérivée](../raw/b5-reviewed-diagnostic-summary-v001-20261118T133457Z.json) conserve aussi les
+résultats appariés : les guides améliorent 11 objets, laissent 15 objets inchangés
+et en dégradent 6. Les plages classiques restent de simples témoins à seuils fixes :
+un guide négatif peut supprimer une grande composante connectée. Ce résultat ne
+prouve pas que toute sélection classique est inférieure sur toutes les photos.
+
+Sur les poignées 06 et 08, l’IoU native reste respectivement à 0,589 et 0,684 :
+la réduction à 1 024 pixels et la proposition du modèle ne restituent pas tous les
+contours. Sur la personne entière, la sélection par score interne donne seulement
+0,183 d’IoU native. Une autre proposition atteint 0,946 **sur la grille d’analyse**,
+mais n’est pas retenue par ce score. Le classement est sous-optimal sur 7 objets
+sur cette grille. La vérité sert ici à diagnostiquer une possibilité, jamais à
+choisir le masque livré. Aucun correctif arbitraire de classement n’est ajusté
+sur cette seule photo ; le choix explicite de proposition reste nécessaire.
+
+Les mesures principales comparent le masque proposé, remonté au plus proche
+voisin, au masque humain **natif non réduit**. Les IoU des candidats et le score
+de contour à tolérance de deux pixels appartiennent à la grille d’analyse et sont
+nommés séparément. Le modèle encode une seule fois la photo, puis réutilise cet
+encodage pour les clics. Campagne CPU 8 threads, flottants 32 bits : 209,0 s au
+total et pic de mémoire du processus de 1 237,6 Mio. Ce temps inclut les témoins,
+les empreintes et les métriques natives ; ce n’est pas une latence de clic IPR.
+
+Ces références ont pu commencer comme propositions assistées avant correction et
+relecture humaine. Elles constituent un diagnostic de développement d’une photo
+déjà exposée, pas un banc indépendant, ni une mesure de généralisation.
+Les annotations sources et leurs pixels n’ont pas été modifiés par l’étude.
+La réserve finale reste fermée. Treize tests ciblés passent : cinq de séparation
+des partitions, quatre de mesure native et de guidage, quatre de classement.
+Les trois tests de galerie et les dix-sept tests du corpus passent également.
+
+#### Suite préparée et limite de l’autonomie
+
+Le [lot de relecture proposé](../raw/b5-next-review-queue-v001-20261118T133011Z.json) utilise six photos
+existantes : quatre séances d’apprentissage du 60D et deux photos de validation
+d’une même autre séance du R6 III. Il ne nécessite pas de nouvelles prises.
+Il faut confirmer les contours et l’intention de chaque objet ; le vieux masque
+« Humain » de IMG_3875 peut ne décrire que le vêtement. Les deux photos de
+validation ne comptent pas pour deux séances indépendantes. Ce lot débloquerait
+le garde-fou minimal, sans suffire à entraîner un modèle généraliste fiable.
+
+La préparation du futur modèle est détaillée dans l’architecture (§ préparation
+du premier modèle propre). Elle sépare encodeur d’image réutilisable, guidage et
+décodage du masque ; la reconnaissance de catégories vient après le découpage.
+Aucun réseau étudiant n’est entraîné sur ces seules références, aucun pseudo-masque
+non relu n’est promu en vérité, aucun poids supplémentaire n’est téléchargé.
+Le contrôle humain de la grande bleue reste à terminer ; son contour est préservé.
+
+Le bilan visuel privé se trouve dans
+`build-patch_detection/autonomy-20261118/report/index.html` : photo, référence
+humaine, sortie SAM à un clic et sortie SAM avec les guides, pour les 32 objets.
+Les petites vignettes y sont agrandies pour la lecture, sans nouvelle information
+spatiale. Les valeurs numériques restent celles du JSON.

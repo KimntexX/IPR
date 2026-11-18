@@ -748,3 +748,36 @@ remet la validation en brouillon pour permettre le contrôle des nouveaux clics,
 même lorsque les pixels du masque restent identiques. Si une réparation a été
 faite depuis le disque, recharger l'objet sauvegardé avant de valider : un onglet
 ancien peut encore contenir les guides précédents en mémoire.
+
+
+## 23. Prochain lot de relecture — 18 novembre 2026
+
+Les 32 masques relus actuels viennent d’une seule photo. Il faut d’autres séances
+avant un premier apprentissage comparatif. Aucune nouvelle prise n’est nécessaire
+pour le petit lot suivant, déjà présent dans le catalogue :
+
+| Photo à sélectionner dans l’annotateur | Action précise | Partition conservée |
+| --- | --- | --- |
+| IMG_4330.JPG | Relire la prise tracée et sa catégorie ; une instance physique. | Apprentissage |
+| IMG_5870.JPG | Relire le ciel, horizon et limites visibles. | Apprentissage |
+| IMG_5882.JPG | Relire l’arbre tracé ; préciser l’arbre ou le groupe visé, pas tout le massif. | Apprentissage |
+| IMG_3875.JPG | Compléter la personne centrale entière visible : cheveux, vêtements, bras et chaussures ; exclure les voisins. Le vieux tracé peut ne couvrir que le vêtement. | Apprentissage |
+| 6V1A0278.png | Relire le chien entier visible, sans laisse ni rocher. | Validation |
+| 6V1A0435.png | Relire la personne sous le rocher, sans englober la roche. | Validation |
+
+Pour chaque objet : charger la photo et son objet existant, corriger le masque,
+fermer le contour, vérifier les guides positifs dans l’objet et négatifs dehors,
+puis choisir **Relu**, indiquer l’auteur, cocher la confirmation et sauvegarder.
+Les anciens exemples manuels n’ont pas été validés automatiquement. Ne pas
+confirmer une catégorie exhaustive sans vérifier toutes ses instances dans la photo.
+Ne pas déplacer une photo d’une partition à l’autre pour augmenter les effectifs.
+Les deux validations appartiennent à la même séance : elles comptent pour un groupe.
+
+Terminer également la grande bleue de 9440 si son contour convient : l’ancien
+clic invalide a été retiré, aucun trait n’est à refaire. Le groupe historique des
+trois poignées reste un guide, pas un objet individuel à réapprouver.
+Le [lot figé](../raw/b5-next-review-queue-v001-20261118T133011Z.json) donne les identifiants exacts.
+Six photos sont un complément pratique, pas une garantie de suffisance pour un
+modèle généraliste. L’objectif de diversité indiqué plus haut reste à atteindre.
+Le bilan des sorties SAM, distinctes de vos tracés, se trouve dans
+`build-patch_detection/autonomy-20261118/report/index.html`.
