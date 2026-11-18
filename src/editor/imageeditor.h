@@ -495,6 +495,7 @@ private:
     bool historyEditable() const;
     void recordHistory();
     void restoreRecipe(const std::optional<QCborMap> &recipe);
+    void attachMaskAssets();
     QCborMap currentRecipe() const;
     void setRawDevelopment(const RawDevelopment &raw);
     void startRender();

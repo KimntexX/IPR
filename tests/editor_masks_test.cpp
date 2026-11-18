@@ -5,6 +5,7 @@
 #include "RecipeCodec.h"
 #include "RenderStageCache.h"
 #include "Sidecar.h"
+#include "MaskAssets.h"
 #include "controlled_memory.h"
 #include "imageprovider.h"
 #include "synthetic_dcp.h"
@@ -561,6 +562,54 @@ void reordering(const QDir &folder)
           "one undo restores geometry and mask projection together");
 }
 
+// An object mask reopens with its pixels from .ipr-data; a lost asset is reported, not fatal.
+void objectAssets(const QDir &folder)
+{
+    const QString photo = writePng(folder.path(), QStringLiteral("object.png"), 120, 80);
+    ipr::Image pixels = ipr::Image::zeros({60, 40}, ipr::Depth::U8, 1);
+    for (int y = 10; y < 30; ++y)
+        for (int x = 10; x < 40; ++x)
+            pixels.mutableRow<std::uint8_t>(y)[x] = 255;
+    LocalAdjustments::Shape object;
+    object.kind = LocalAdjustments::Kind::Object;
+    object.objectAsset = MaskAssets::store(photo, pixels);
+    object.objectClicks = {{{0.4f, 0.5f}, true}};
+    LocalAdjustments::Mask mask;
+    mask.values[0] = 1.0f;
+    mask.shapes.push_back(object);
+    Sidecar::Document document;
+    document.settings.localMasks.push_back(mask);
+    check(LocalAdjustments::validAssetName(object.objectAsset) && Sidecar::write(photo, document), "object sidecar written");
+    const auto shapeOf = [](ImageEditor &editor) {
+        const QVariantList masks = editor.localMasks();
+        return masks.isEmpty() ? QVariantMap{} : masks[0].toMap().value(QStringLiteral("shapes")).toList().value(0).toMap();
+    };
+    {
+        ImageProvider provider;
+        ImageEditor editor(&provider, nullptr, nullptr, controlledMemory);
+        editor.loadImage(QUrl::fromLocalFile(photo));
+        check(waitFor([&] { return editor.hasImage() && !editor.busy(); }), "object photo loads");
+        const QVariantMap shape = shapeOf(editor);
+        check(shape.value(QStringLiteral("kind")).toString() == QStringLiteral("object") &&
+              !shape.value(QStringLiteral("missing")).toBool() && shape.value(QStringLiteral("clicks")).toInt() == 1,
+              "the object reopens with its pixels");
+        editor.setLocalMaskValue(0, QStringLiteral("exposure"), 0.5);
+        check(waitFor([&] { return !editor.busy(); }), "an edit after reopening");
+        editor.undo();
+        check(waitFor([&] { return !editor.busy(); }) && !shapeOf(editor).value(QStringLiteral("missing")).toBool(),
+              "an undo keeps the object's pixels");
+    }
+    check(QDir(MaskAssets::folder(photo)).removeRecursively(), "asset folder removed");
+    {
+        ImageProvider provider;
+        ImageEditor editor(&provider, nullptr, nullptr, controlledMemory);
+        editor.loadImage(QUrl::fromLocalFile(photo));
+        check(waitFor([&] { return editor.hasImage() && !editor.busy(); }), "photo loads without its asset");
+        check(shapeOf(editor).value(QStringLiteral("missing")).toBool() &&
+              editor.statusMessage().contains(QStringLiteral("introuvable")), "a lost asset is reported, the recipe kept");
+    }
+}
+
 void commands(const QDir &folder)
 {
     const QString photo = writePng(folder.path(), QStringLiteral("photo.png"), 120, 80);
@@ -735,6 +784,7 @@ int main(int argc, char **argv)
     codec();
     commands(folder);
     reordering(folder);
+    objectAssets(folder);
     if (passed)
         std::cout << "editor masks: ok\n";
     return passed ? 0 : 1;

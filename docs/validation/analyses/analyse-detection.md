@@ -205,3 +205,74 @@ Limites : cette campagne mesure une parité, pas la qualité de la segmentation,
 qui relève du banc D2. Elle porte sur une seule photo, en sRGB d'affichage.
 Le raccordement au rendu neutre d'IPR et aux coordonnées de la photo après
 géométrie appartient à D4.
+
+## 18 novembre 2026 — D4, première partie : le masque d'objet dans la recette
+
+La branche `patch_detection_engine` intègre d'abord `patch_object_removal`.
+C'est la retouche de Codex qui suit la géométrie, acceptée par l'utilisateur
+le 15 novembre. B6 s'appuiera dessus, et elle touche le même format de
+recette.
+
+**Forme « objet ».** Un masque peut désormais contenir une forme `object` :
+les pixels proposés par un modèle sur le canevas de création du masque. Elle
+se combine comme les autres formes (ajout, soustraction, intersection,
+inversion). La correction manuelle reste donc celle de B2 : un pinceau en
+ajout ou en soustraction dans le même masque.
+
+La recette ne garde pas les pixels. Elle garde :
+
+- le nom de l'actif, c'est-à-dire l'empreinte SHA-256 de son fichier ;
+- les clics qui l'ont produit, normalisés sur le canevas et marqués positifs
+  ou négatifs. Ils permettront de recalculer le masque si l'actif est perdu et
+  que le modèle est présent (ADR-0021).
+
+Le format du sidecar passe à 15. Une version antérieure d'IPR refuse une
+recette qui contient un objet plutôt que de l'ouvrir sans lui.
+
+**Actifs `.ipr-data`** (`src/core/MaskAssets`, issue
+[#21](https://github.com/KimntexX/IPR/issues/21)) :
+
+- **Stockage.** Chaque masque est un PNG gris, rangé dans
+  `<photo>.ipr-data/<sha256>.png` et écrit de façon atomique. Un même masque
+  n'est stocké qu'une fois, et un fichier écrit ne change plus.
+- **Lecture.** L'empreinte est vérifiée à chaque lecture : un actif modifié
+  ou abîmé est traité comme perdu, jamais lu de travers.
+- **Pas de suppression.** IPR ne supprime jamais un actif : l'historique et
+  l'annulation peuvent encore y renvoyer.
+- **Actif perdu.** La forme ne couvre rien, la recette reste intacte et le
+  panneau reçoit `missing`. À l'ouverture, le message « Image prête » le
+  signale avec le dossier concerné.
+- **Rattachement.** Les pixels sont rattachés à l'ouverture et à chaque pas
+  d'historique, car la recette décodée ne les porte pas. Coller des réglages
+  sur une autre photo ne transfère pas ses masques, ce qui était déjà la règle.
+
+**Rendu.** Les pixels sont rééchantillonnés en bilinéaire à la résolution du
+canevas. Un bord net est donc lissé sur un pixel de l'aperçu, quelle que soit
+la taille de l'actif. La clé de cache du rendu contient le nom de l'actif et
+sa présence : un actif perdu puis retrouvé relance le rendu.
+
+**Tests :**
+
+- `localAdjustmentsTests` : couverture, bord, inversion, actif absent ou d'un
+  autre type, bornes, clé de rendu ;
+- `maskAssetsTests` : empreinte stable, relecture exacte, fichier modifié ou
+  absent, nom invalide, chemin accentué ;
+- `sidecarTests` : aller-retour de la recette, nom et clic malformés refusés ;
+- `editorMasksTests` : réouverture avec les pixels, annulation, actif perdu
+  signalé.
+
+Suite complète : 82 tests sur 82 au dernier passage. `folderRefreshTests` a
+échoué une fois sous charge parallèle, puis passé trois fois seul ; ce test de
+surveillance de dossier n'a pas de lien avec ces changements.
+
+**Reste pour D4 :**
+
+- la commande de l'éditeur : analyser le rendu neutre du canevas, cliquer,
+  proposer, confirmer ;
+- le service de modèle dans l'application : où trouver les fichiers ONNX, le
+  coût sans GPU, la préférence prévue pour le U-Net ;
+- l'outil dans le panneau Masques ;
+- la revue visuelle de l'utilisateur.
+
+La distribution du modèle (SAM 2.1 tiny ou le futur modèle de Codex) reste une
+décision de l'utilisateur.

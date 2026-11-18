@@ -62,6 +62,8 @@ set(IPR_ENGINE_SOURCES
     src/core/Exposure.cpp
     src/core/LocalAdjustments.h
     src/core/LocalAdjustments.cpp
+    src/core/MaskAssets.h
+    src/core/MaskAssets.cpp
     src/core/LocalValues.h
     src/core/LocalValues.cpp
     src/core/RecipeCodec.h
@@ -563,6 +565,7 @@ if(BUILD_TESTING)
     target_include_directories(sidecarJsonTests PRIVATE src/tools)
     ipr_add_test(editHistoryTests tests/edit_history_test.cpp)
     ipr_add_test(localAdjustmentsTests tests/local_adjustments_test.cpp)
+    ipr_add_test(maskAssetsTests tests/mask_assets_test.cpp)
     add_executable(iprMasksAudit tests/masks_audit.cpp)
     target_link_libraries(iprMasksAudit PRIVATE iprEngine)
     ipr_add_test(localValuesTests tests/local_values_test.cpp)

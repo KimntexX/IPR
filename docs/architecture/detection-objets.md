@@ -29,7 +29,7 @@ corrige, et le résultat est un masque ordinaire, éditable et enregistré dans 
 | D1 | Lignes par méthode classique, sans réseau | Erreur d'angle mesurée sur horizons et verticales connus ; proposition utile sur le corpus. **Moteur fait, [résultats](../validation/analyses/analyse-detection.md) ; pas encore raccordé** |
 | D2 | Banc Python : segmentation au clic, modèles existants, hors IPR | IoU et qualité de bord par classe de difficulté ; temps sur 8 threads |
 | D3 | Moteur C++ : exécution, cache de l'analyse, coordonnées | Parité auteur/ONNX, coordonnées exactes après géométrie, annulation, mémoire bornée. **Moteur fait le 18 novembre** (`ObjectSegmenter`, parité exacte, clic en 13 à 25 ms) ; coordonnées après géométrie traitées avec D4 |
-| D4 | Masque issu d'un modèle dans la recette et l'interface | Enregistrement et réouverture sans modèle, correction manuelle au pinceau |
+| D4 | Masque issu d'un modèle dans la recette et l'interface | Enregistrement et réouverture sans modèle, correction manuelle au pinceau. **Recette et actifs `.ipr-data` faits le 18 novembre** (forme `object`, format 15) ; commande de l'éditeur, service de modèle et panneau à faire |
 | D5 | Ciel et sujet, si D2 montre qu'un clic ne suffit pas | Mesure dédiée |
 
 D1 est utile même si le reste échoue, et précède tout réseau, comme le demande la feuille de route :

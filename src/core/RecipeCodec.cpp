@@ -266,6 +266,15 @@ QCborArray encodeMasks(const LocalAdjustments::Masks &masks)
                 {QStringLiteral("angle"), double(shape.angle)}, {QStringLiteral("feather"), double(shape.feather)},
                 {QStringLiteral("strokes"), strokes}, {QStringLiteral("rangeLow"), double(shape.rangeLow)},
                 {QStringLiteral("rangeHigh"), double(shape.rangeHigh)}, {QStringLiteral("rangeFeather"), double(shape.rangeFeather)}});
+            if (shape.kind == LocalAdjustments::Kind::Object) {
+                QCborArray clicks;
+                for (const LocalAdjustments::ObjectClick &click : shape.objectClicks)
+                    clicks.append(QCborArray{double(click.point.x), double(click.point.y), click.positive});
+                QCborMap object = shapes.last().toMap();
+                object.insert(QStringLiteral("asset"), shape.objectAsset);
+                object.insert(QStringLiteral("clicks"), clicks);
+                shapes[shapes.size() - 1] = object;
+            }
         }
         list.append(QCborMap{{QStringLiteral("name"), mask.name}, {QStringLiteral("visible"), mask.visible},
                              {QStringLiteral("opacity"), double(mask.opacity)}, {QStringLiteral("values"), values},
@@ -334,6 +343,17 @@ bool decodeMasks(const QCborArray &list, LocalAdjustments::Masks &masks, const G
                 for (qsizetype i = 0; i + 1 < points.size(); i += 2)
                     stroke.points.emplace_back(float(points.at(i).toDouble()), float(points.at(i + 1).toDouble()));
                 shape.strokes.push_back(std::move(stroke));
+            }
+            if (shape.kind == LocalAdjustments::Kind::Object) {
+                // The pixels stay in the asset; bound() refuses a malformed name.
+                shape.objectAsset = fields.value(QStringLiteral("asset")).toString();
+                for (const QCborValue &clickEntry : fields.value(QStringLiteral("clicks")).toArray()) {
+                    const QCborArray click = clickEntry.toArray();
+                    if (click.size() != 3 || !click.at(0).isDouble() || !click.at(1).isDouble() || !click.at(2).isBool())
+                        return false;
+                    shape.objectClicks.push_back({{float(click.at(0).toDouble()), float(click.at(1).toDouble())},
+                                                  click.at(2).toBool()});
+                }
             }
             mask.shapes.push_back(std::move(shape));
         }

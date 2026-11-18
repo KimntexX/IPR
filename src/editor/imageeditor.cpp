@@ -6,6 +6,7 @@
 #include "ImageExporter.h"
 #include "RecipeCodec.h"
 #include "Sidecar.h"
+#include "MaskAssets.h"
 #include "ToneCurve.h"
 #include "ToneRecovery.h"
 #include "RawDecoder.h"
@@ -1812,6 +1813,17 @@ bool ImageEditor::originalFramingStale() const
     return m_originalGeometry != m_settings.geometry || m_originalWholeCanvas != m_cropEditing;
 }
 
+// A recipe carries the names of its object masks, not their pixels: they are read from
+// the photo's .ipr-data. A lost one is ignored by the render and reported.
+void ImageEditor::attachMaskAssets()
+{
+    if (LocalAdjustments::objectAssets(m_settings.localMasks).empty())
+        return;
+    if (!MaskAssets::attach(m_currentFile.toLocalFile(), m_settings.localMasks))
+        setStatusMessage(tr("Un masque d'objet est introuvable dans %1 : il est ignoré.")
+                             .arg(QDir::toNativeSeparators(MaskAssets::folder(m_currentFile.toLocalFile()))));
+}
+
 void ImageEditor::restoreRecipe(const std::optional<QCborMap> &recipe)
 {
     Settings restored;
@@ -1829,6 +1841,7 @@ void ImageEditor::restoreRecipe(const std::optional<QCborMap> &recipe)
     m_restoringHistory = true;
     const auto restoring = qScopeGuard([this] { m_restoringHistory = false; });
     m_settings = std::move(restored);
+    attachMaskAssets();
     emit toneCurvesReset();
     emit adjustmentsReset(static_cast<int>(std::lround(
         m_original.referenceWhiteBalanceKelvin.value_or(5200.0))), m_settings.tint);
@@ -3275,6 +3288,7 @@ void ImageEditor::applyLoadedImage(LoadResult loaded)
         if (m_geometryGesture) { m_geometryGesture = false; emit geometryPreviewChanged(); }
         if (std::optional<Sidecar::Document> saved = Sidecar::read(m_currentFile.toLocalFile())) {
             m_settings = std::move(saved->settings);
+            attachMaskAssets();
             m_userImageMetadata.insert(currentFileKey(), std::move(saved->metadata));
             m_history = std::move(saved->history);
             m_sidecarReadOnly = saved->format == Sidecar::Format::Newer;
@@ -3314,6 +3328,9 @@ void ImageEditor::applyLoadedImage(LoadResult loaded)
         : m_sidecarReadOnly
         ? tr("Image prête : %1 — réglages enregistrés par une version plus récente d'IPR, "
              "ouverts en lecture seule.").arg(readyName)
+        : LocalAdjustments::objectMissing(m_settings.localMasks)
+        ? tr("Image prête : %1 — un masque d'objet est introuvable dans %2 : il est ignoré.")
+              .arg(readyName, QDir::toNativeSeparators(MaskAssets::folder(m_currentFile.toLocalFile())))
         : tr("Image prête : %1").arg(readyName));
     scheduleRender();
 }

@@ -95,6 +95,35 @@ int main(int argc, char **argv)
         EditRecipe::Settings restored;
         if (!check(RecipeCodec::decodeSettings(RecipeCodec::encodeSettings(cones), restored) &&
                    restored.localMasks == cones.localMasks, "cone widths and kind round trip")) return 1;
+        {
+            EditRecipe::Settings objects;
+            LocalAdjustments::Mask objectMask;
+            LocalAdjustments::Shape object;
+            object.kind = LocalAdjustments::Kind::Object;
+            object.objectAsset = QString(64, QLatin1Char('a'));
+            object.objectClicks = {{{.25f, .5f}, true}, {{.75f, .1f}, false}};
+            object.objectPixels = std::make_shared<const ipr::Image>(ipr::Image::zeros({8, 4}, ipr::Depth::U8, 1));
+            objectMask.shapes.push_back(object);
+            objects.localMasks.push_back(objectMask);
+            EditRecipe::Settings back;
+            const auto encoded = RecipeCodec::encodeSettings(objects);
+            if (!check(RecipeCodec::decodeSettings(encoded, back) && back.localMasks == objects.localMasks &&
+                       !back.localMasks[0].shapes[0].objectPixels, "an object keeps its asset and clicks, not its pixels")) return 1;
+            auto bad = encoded;
+            auto badMasks = bad.value(QStringLiteral("localMasks")).toArray();
+            auto badMask = badMasks[0].toMap();
+            auto badShapes = badMask.value(QStringLiteral("shapes")).toArray();
+            auto badShape = badShapes[0].toMap();
+            badShape.insert(QStringLiteral("asset"), QStringLiteral("../outside"));
+            badShapes[0] = badShape; badMask.insert(QStringLiteral("shapes"), badShapes);
+            badMasks[0] = badMask; bad.insert(QStringLiteral("localMasks"), badMasks);
+            if (!check(!RecipeCodec::decodeSettings(bad, back), "an object asset that is not a digest is refused")) return 1;
+            badShape.insert(QStringLiteral("asset"), object.objectAsset);
+            badShape.insert(QStringLiteral("clicks"), QCborArray{QCborArray{.5, .5}});
+            badShapes[0] = badShape; badMask.insert(QStringLiteral("shapes"), badShapes);
+            badMasks[0] = badMask; bad.insert(QStringLiteral("localMasks"), badMasks);
+            if (!check(!RecipeCodec::decodeSettings(bad, back), "a malformed click is refused")) return 1;
+        }
         auto old = RecipeCodec::encodeSettings(cones);
         auto masks = old.value(QStringLiteral("localMasks")).toArray();
         auto oldMask = masks[0].toMap();
