@@ -112,3 +112,96 @@ Lues le 5 novembre 2026 dans les dépôts, sans aucun téléchargement de poids 
 
 Le corpus, l'annotation et les droits d'entraînement de ces modèles restent à lire avant D2. Ces lignes ne sont pas un avis
 juridique.
+
+## 18 novembre 2026 — D3 : moteur de segmentation au clic en C++
+
+Répartition décidée par l'utilisateur le 18 novembre : Codex poursuit le
+corpus et le futur modèle (D2, branche `patch_detection`) ; Claude prend le
+moteur D3, puis D4 et B6, sur `patch_detection_engine`, créée depuis `dev`.
+Le masque issu d'un modèle sera enregistré dans un actif `.ipr-data` associé
+(issue [#21](https://github.com/KimntexX/IPR/issues/21)).
+
+Preuve : [b5-d3-engine-v001-20261118T083043Z.json](../raw/b5-d3-engine-v001-20261118T083043Z.json).
+
+**Le moteur ne dépend pas du modèle.** `ipr::neural::ObjectSegmenter`
+(`src/neural/ObjectSegmenter.h`) charge deux fichiers ONNX sur l'ONNX Runtime
+1.23 déjà livré pour B4 :
+
+- un encodeur, qui analyse l'image une fois ;
+- un décodeur, qui répond à chaque clic à partir de cette analyse.
+
+Le contrat est fixé par `tests/detection/export_sam21_onnx.py` :
+
+- l'encodeur reçoit une image 1024 × 1024 ;
+- le décodeur reçoit les clics (positifs ou négatifs) et, s'il y en a un, le
+  masque précédent à affiner ;
+- il rend quatre candidats de 256 × 256 avec leur IoU prédite.
+
+SAM 2.1 tiny, reçu le 15 novembre, sert de modèle provisoire. Ce n'est pas
+une décision sur le modèle final : un autre réseau qui suit le même contrat le
+remplace sans toucher au moteur. Les poids et les fichiers ONNX restent dans
+le dossier de build, sans être commités ni livrés.
+
+Le moteur reproduit SAM2ImagePredictor :
+
+- **Préparation** : redimensionnement en 1024 × 1024 avec un filtre
+  triangle élargi en réduction, comme torchvision avec antialiasing, puis
+  normalisation ImageNet.
+- **Choix du candidat** : pour un clic, la meilleure des trois alternatives.
+  Pour plusieurs clics, le masque unique, sauf si sa stabilité tombe sous 0,98.
+- **Masque final** : agrandissement bilinéaire des logits, seuil à zéro.
+- **Coordonnées** : les clics sont normalisés sur l'image analysée.
+
+Le cache `EmbeddingCache` garde les analyses par empreinte de source, sous
+un plafond en octets. La moins récemment utilisée part en premier ; perdre
+une entrée ne coûte qu'une nouvelle analyse. Une analyse occupe 16 Mio.
+
+L'annulation pendant l'encodeur passe par une terminaison du runtime. Le fil
+qui la surveille est toujours rejoint, y compris sur erreur.
+
+**Parité de l'export ONNX avec PyTorch** : 3 images, 18 jeux de 1 à 3 clics
+tirés au hasard.
+
+| Mesure | Résultat |
+| --- | ---: |
+| IoU minimale des masques basse résolution | 1,0 |
+| Écart maximal des logits | 1,5e-4 |
+| Écart maximal de l'IoU prédite | 3e-6 |
+| Écart maximal des cartes de l'encodeur | 1,6e-5 |
+
+Un premier passage donnait de faux écarts sur plusieurs clics : l'export
+remettait le modèle PyTorch de référence en mode entraînement, ce qui coupait
+son choix par stabilité. Le script fixe désormais le mode d'évaluation et le
+vérifie.
+
+**Moteur C++ contre PyTorch** : test `objectSegmenterModelCase`, sur
+`6V1A9910.jpg` réduite à 800 × 401, avec 4 jeux de clics (1, 1, 2 et 3 clics,
+dont des clics négatifs).
+
+| Mesure | CPU, 8 fils | DirectML (RTX 3060) |
+| --- | ---: | ---: |
+| Entrée 1024 × 1024, écart maximal | 0 | 0 |
+| Candidat choisi | 4/4 identiques | 4/4 identiques |
+| IoU des masques basse résolution et pleine taille | 1,0 | 1,0 |
+| Première analyse, chargement compris | 3,2 s | 3,1 s |
+| Analyse suivante | 0,72 s | 0,11 s |
+| Réponse à un clic | 15 à 25 ms | 13 à 21 ms |
+| Agrandissement du masque | < 1 ms | < 1 ms |
+| Annulation pendant l'analyse | 67 ms | 99 ms |
+
+Le décodeur tourne sur le CPU : le nombre de points varie à chaque clic, et
+il répond bien en dessous de la cible de 250 ms. Le test `objectSegmenterContract`
+couvre, sans modèle :
+
+- la préparation de l'image ;
+- la stabilité et le choix du candidat ;
+- l'agrandissement du masque ;
+- le cache (budget, ordre d'éviction, remplacement) ;
+- les refus d'entrées invalides ;
+- l'annulation avant le chargement ;
+- le modèle absent.
+
+Limites : cette campagne mesure une parité, pas la qualité de la segmentation,
+qui relève du banc D2. Elle porte sur une seule photo, en sRGB d'affichage.
+Le raccordement au rendu neutre d'IPR et aux coordonnées de la photo après
+géométrie appartient à D4.
