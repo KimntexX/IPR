@@ -274,5 +274,6 @@ surveillance de dossier n'a pas de lien avec ces changements.
 - l'outil dans le panneau Masques ;
 - la revue visuelle de l'utilisateur.
 
-La distribution du modèle (SAM 2.1 tiny ou le futur modèle de Codex) reste une
-décision de l'utilisateur.
+Décision de l'utilisateur du 18 novembre : SAM 2.1 tiny n'est pas livré.
+L'application attend le modèle de Codex, qui suivra le même contrat
+encodeur/décodeur. SAM ne sert qu'au développement et aux tests.
