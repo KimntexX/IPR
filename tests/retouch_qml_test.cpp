@@ -8,6 +8,7 @@
 #include <QEventLoop>
 #include <QGuiApplication>
 #include <QImage>
+#include <QMouseEvent>
 #include <QQmlComponent>
 #include <QQmlEngine>
 #include <QQuickItem>
@@ -67,6 +68,20 @@ void click(QQuickItem *button)
     QCoreApplication::processEvents();
 }
 
+void mouseClick(QQuickWindow &window, const QPointF &point)
+{
+    unsigned long timestamp = 1000;
+    for (auto type : {QEvent::MouseButtonPress, QEvent::MouseButtonRelease}) {
+        QMouseEvent event(type, point, QPointF(window.mapToGlobal(point.toPoint())),
+            Qt::LeftButton, type == QEvent::MouseButtonPress ? Qt::LeftButton : Qt::NoButton,
+            Qt::NoModifier);
+        event.setTimestamp(timestamp);
+        timestamp += 50;
+        QCoreApplication::sendEvent(&window, &event);
+        QCoreApplication::processEvents();
+    }
+}
+
 } // namespace
 
 int main(int argc, char **argv)
@@ -111,9 +126,11 @@ int main(int argc, char **argv)
     auto *details = named(panel, QStringLiteral("retouchDetails"));
     auto *zone = named(panel, QStringLiteral("retouchShowZone"));
     auto *source = named(panel, QStringLiteral("retouchPlaceSource"));
+    auto *paintTarget = named(panel, QStringLiteral("retouchPaintTarget"));
+    auto *finish = named(panel, QStringLiteral("retouchFinish"));
     auto *opacity = named(panel, QStringLiteral("retouchOpacity"));
     auto *hint = named(panel, QStringLiteral("retouchHint"));
-    if (!check(remove && heal && clone && details && zone && source && opacity && hint, "the panel has its controls")) return 1;
+    if (!check(remove && heal && clone && details && zone && source && opacity && hint && paintTarget && finish, "the panel has its controls")) return 1;
 
     // Before a photo, nothing can start.
     if (!check(!remove->isEnabled(), "without a photo no retouch can start")) return 1;
@@ -172,25 +189,75 @@ int main(int argc, char **argv)
     settle();
     if (!check(panel->property("selected").toInt() == 1, "a second retouch comes in hand")) return 1;
     if (!check(source->isVisible(), "a clone has a source to move")) return 1;
+    if (!check(!source->isEnabled(), "a source cannot be chosen before painting a target")) return 1;
     const QVariant corner(QVariantList{0.2, 0.2});
     QMetaObject::invokeMethod(panel, "applyStroke", Q_ARG(QVariant, corner));
     if (!check(waitFor([&] { return !editor.busy(); }), "its stroke renders")) return 1;
     settle();
     const QVariantMap cloned = editor.retouches().at(1).toMap();
     if (!check(cloned.value(QStringLiteral("sourceX")).toDouble() != 0.0 || cloned.value(QStringLiteral("sourceY")).toDouble() != 0.0, "it comes with a source")) return 1;
-    click(source);
-    settle();
+    if (!check(panel->property("placingSource").toBool() && source->isEnabled(),
+               "the first stroke opens source picking automatically")) return 1;
     const QVariantMap handle = panel->property("currentShape").toMap();
     if (!check(handle.value(QStringLiteral("kind")).toString() == QStringLiteral("point"), "the viewport shows the source's handle")) return 1;
     if (!check(std::abs(handle.value(QStringLiteral("center")).toList().at(0).toDouble() - (0.2 + cloned.value(QStringLiteral("sourceX")).toDouble())) < 1e-6, "at the source")) return 1;
-    QVariantMap movedTo;
-    movedTo.insert(QStringLiteral("center"), QVariantList{0.7, 0.6});
-    QMetaObject::invokeMethod(panel, "applyShape", Q_ARG(QVariant, QVariant(movedTo)));
+    QQmlComponent overlayComponent(&engine, QUrl::fromLocalFile(QStringLiteral(IPR_QML_DIRECTORY "/MaskOverlay.qml")));
+    QScopedPointer<QObject> overlayObject(overlayComponent.create());
+    auto *overlay = qobject_cast<QQuickItem *>(overlayObject.data());
+    if (!check(overlay != nullptr, "the real source overlay loads")) {
+        std::cerr << overlayComponent.errorString().toStdString(); return 1;
+    }
+    QQuickWindow sourceWindow;
+    sourceWindow.resize(600,400);
+    overlay->setParentItem(sourceWindow.contentItem());
+    overlay->setWidth(600); overlay->setHeight(400);
+    overlay->setProperty("imageX",40); overlay->setProperty("imageY",30);
+    overlay->setProperty("imageWidth",520); overlay->setProperty("imageHeight",340);
+    overlay->setProperty("shape",panel->property("currentShape"));
+    if (!check(QObject::connect(overlay,SIGNAL(shapeEdited(QVariant)),panel,SLOT(applyShape(QVariant))),
+               "source clicks reach the panel")) return 1;
+    sourceWindow.show(); settle();
+    mouseClick(sourceWindow,{10,10});
+    if (!check(panel->property("placingSource").toBool(), "clicking outside the photo does not choose a source")) return 1;
+    mouseClick(sourceWindow,{40+.7*520,30+.6*340});
     if (!check(waitFor([&] { return !editor.busy(); }), "the moved source renders")) return 1;
     settle();
     if (!check(std::abs(editor.retouches().at(1).toMap().value(QStringLiteral("sourceX")).toDouble() - 0.5) < 1e-5, "the handle moves the source")) return 1;
-    click(source);
+    if (!check(!panel->property("placingSource").toBool() &&
+               panel->property("currentShape").toMap().value("kind").toString()=="brush" &&
+               editor.retouches().at(1).toMap().value("strokes").toInt()==1,
+               "a click anywhere on the photo applies the source and resumes painting without another stroke")) return 1;
+    editor.undo();
+    if (!check(waitFor([&] { return !editor.busy(); }) &&
+               std::abs(editor.retouches().at(1).toMap().value("sourceX").toDouble()-cloned.value("sourceX").toDouble())<1e-6,
+               "undo restores the suggested source")) return 1;
+    editor.redo();
+    if (!check(waitFor([&] { return !editor.busy(); }) &&
+               std::abs(editor.retouches().at(1).toMap().value("sourceX").toDouble()-.5)<1e-5,
+               "redo restores the chosen source")) return 1;
+    click(source); settle();
+    editor.setGeometryValue(QStringLiteral("rotation"),20);
+    if (!check(waitFor([&] { return !editor.busy(); }), "rotated source renders")) return 1;
     settle();
+    const auto projected = panel->property("currentShape").toMap();
+    const auto forward = projected.value(QStringLiteral("frameToCanvas")).toList();
+    const auto inverse = projected.value(QStringLiteral("canvasToFrame")).toList();
+    if (!check(forward.size()==9 && inverse.size()==9 && std::abs(forward[1].toDouble())>.01,
+               "source handle receives the same rotated frame and inverse as the correction")) return 1;
+    QVariantMap movedTo;
+    movedTo.insert(QStringLiteral("center"), QVariantList{0.7, 0.6});
+    QMetaObject::invokeMethod(panel, "applyShape", Q_ARG(QVariant, QVariant(movedTo)));
+    if (!check(waitFor([&] { return !editor.busy(); }) &&
+               std::abs(editor.retouches().at(1).toMap().value("sourceX").toDouble()-.5)<1e-5,
+               "source edit remains expressed in the fixed reference frame")) return 1;
+    editor.setGeometryValue(QStringLiteral("rotation"),0);
+    if (!check(waitFor([&] { return !editor.busy(); }), "reset geometry after source test")) return 1;
+    click(source); click(paintTarget);
+    settle();
+    if (!check(!panel->property("placingSource").toBool(), "painting can be resumed explicitly")) return 1;
+    click(finish); settle();
+    if (!check(panel->property("selected").toInt()==-1 && !details->isVisible() && editor.retouches().size()==2,
+               "finishing releases the viewport without deleting the correction")) return 1;
 
     // A retouch can be hidden, chosen and removed from its row.
     click(named(panel, QStringLiteral("retouchSelect_0")));
@@ -209,6 +276,14 @@ int main(int argc, char **argv)
     settle();
     if (!check(editor.retouches().isEmpty() && !details->isVisible(), "nothing left, nothing in hand")) return 1;
     if (!check(waitFor([&] { return !editor.busy(); }), "the preview settles at the end")) return 1;
+
+    click(heal); settle();
+    QMetaObject::invokeMethod(panel, "applyStroke", Q_ARG(QVariant, centre));
+    if (!check(waitFor([&] { return !editor.busy(); }) && panel->property("placingSource").toBool(),
+               "the corrector offers the same guided source workflow")) return 1;
+    click(finish); settle();
+    if (!check(!panel->property("placingSource").toBool() && editor.retouches().size()==1,
+               "finishing source picking keeps the suggested correction")) return 1;
 
     std::cout << "retouch panel: ok\n";
     return 0;
