@@ -1344,3 +1344,58 @@ sa frontière inférieure avec l'ombre et le raccord sombre sous la barre**. La
 08 reste `preannotated_ai`, exclue de la vérité d'apprentissage. Aucun changement
 du moteur, inférence, entraînement, propagation aux autres photos, push, fusion
 ou tag.
+
+
+### 18 novembre 2026 — Réception des annotations retouchées et relues de 9440
+
+Preuve : [b5-user-reviewed-9440-v001-20261118T122907Z.json](../raw/b5-user-reviewed-9440-v001-20261118T122907Z.json).
+
+L'utilisateur indique avoir corrigé et validé presque tous les objets de 9440.
+La dernière révision de chaque instance fait foi : **29 objets sont « Relu »**,
+avec auteur `victor`, confirmation humaine et admissibilité enregistrées. Ils
+comprennent **28 prises/volumes et le tapis**. Les empreintes source et masques,
+la grille native 4 639 × 6 959, les valeurs 0/128/255, les comptes de premier plan
+et les boîtes englobantes sont vérifiés pour les 34 objets du dossier. Aucun
+pixel ni métadonnée d'annotation utilisateur n'est modifié par cette réception.
+
+Parmi les 33 objets individuels, il reste quatre états non relus : **Prise 08**
+est corrigée et complète mais non confirmée ; **Prise bleue gauche de la paire
+haute** est en brouillon ; **Mur avec prises** et **Personne 1 au bas du mur**
+sont encore des préannotations IA. Le 34e enregistrement est l'ancien exemple
+groupé « prise d'escalade 05 06 08 », en réalité 05/06/09. Ce guide est conservé
+à part, sans l'exporter ni demander sa validation comme objet individuel. Les
+05/06/09 disposent désormais de leurs propres versions relues : aucune séparation
+supplémentaire du groupe n'est nécessaire pour disposer de ces références.
+
+Un export local immuable du corpus relu est généré par l'outil courant ; il
+contient exactement les 29 objets acceptés, aucun des cinq états exclus. Son
+chemin et son empreinte sont consignés dans la preuve. **Aucun inventaire
+exhaustif de la photo n'est confirmé**, donc aucun de ces objets n'est encore
+admis comme preuve de détection exhaustive. L'export est un ensemble de références
+de segmentation d'une seule photo, pas un banc d'entraînement qualifié sur des
+séances indépendantes. Aucun entraînement ni nouvelle inférence n'est lancé.
+
+La galerie est adaptée à cet état mixte : elle conserve les objets redessinés
+manuellement même si leur dernière révision n'a plus de point de départ IA,
+affiche « Relu par victor » pour les confirmations valides et distingue les
+brouillons/corrections en attente. Les constats anciens de Codex restent
+historiques, sans remplacer une relecture humaine. Une incohérence des champs
+de validation produit un avertissement, jamais un label de référence acceptée.
+
+**20 tests unitaires** passent (trois tests de galerie, dont les variantes de
+confirmation incohérente, et 17 tests du corpus). Edge vérifie les 24 pages sur
+trois tailles de fenêtre et 126 bascules avant/après, sans erreur JavaScript.
+Le premier contrôle supposait à tort qu'une modification native serait toujours
+visible sur l'aperçu réduit : une petite prise noire garde le même aperçu. La
+sonde vérifie maintenant l'image attendue et l'état avant/après, même si les
+aperçus sont identiques ; trois bascules de ce type sont explicites dans le bilan.
+Un contrôle ciblé confirme les 29 labels humains, les quatre objets en attente
+et le brouillon groupé séparé. Ces tests ne retouchent aucune annotation.
+
+Ouvrir `build-patch_detection/user-validation-9440-v001/index.html`, également
+accessible par `Start-B5-Reprise-9440.cmd`. Le récapitulatif renvoie aux masques
+actuels. La priorité pour terminer les prises est d'enregistrer la confirmation
+de la 08 si son nouveau contour convient, puis de terminer la grande bleue de
+gauche. Le mur et la personne peuvent ensuite être relus pour finir la photo ;
+l'exhaustivité des catégories se vérifie séparément. Les anciens tracés et preuves
+restent conservés. Aucune publication, fusion ou création de tag.

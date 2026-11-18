@@ -710,3 +710,26 @@ Vos tracés d'origine et le tapis n'ont pas changé. Le nouveau masque reste une
 proposition IA à relire ; aucun apprentissage n'est lancé. Si le résultat ne
 convient pas, corriger l'objet existant **Prise 08**, plutôt que le brouillon
 manuel qui groupe vos trois autres contours.
+
+
+## 21. État après votre relecture de 9440
+
+Le lanceur `Start-B5-Reprise-9440.cmd` ouvre désormais le bilan du 18 novembre :
+**29 objets relus**, soit 28 prises/volumes et le tapis. Les liens affichent les
+derniers masques et leur véritable état ; les anciens commentaires de Codex sont
+présentés comme historiques. Vos pixels ne sont pas modifiés.
+
+Il reste quatre objets individuels :
+
+- **Prise 08** : corrigée, en attente de confirmation humaine. Si elle convient,
+  recharger l'objet, vérifier l'étendue et l'auteur, choisir **Relu**, cocher la
+  confirmation puis sauvegarder. Il n'est pas demandé de refaire le tracé.
+- **Prise bleue gauche de la paire haute** : la dernière révision est un brouillon.
+- **Mur avec prises** et **Personne 1 au bas du mur** : préannotations non relues.
+
+L'ancien brouillon groupant les trois poignées reste un exemple historique,
+hors export. Inutile de le valider comme une seule prise ; les instances 05/06/09
+ont leurs propres références relues. L'export contient seulement les 29 objets
+acceptés. Ne cocher l'inventaire exhaustif d'une catégorie qu'après vérification
+de tous ses objets sur la photo. Ces références viennent d'une seule scène :
+il faudra d'autres images et séances avant de qualifier le banc d'apprentissage.
