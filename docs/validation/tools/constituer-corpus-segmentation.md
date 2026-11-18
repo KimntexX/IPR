@@ -733,3 +733,18 @@ ont leurs propres références relues. L'export contient seulement les 29 objets
 acceptés. Ne cocher l'inventaire exhaustif d'une catégorie qu'après vérification
 de tous ses objets sur la photo. Ces références viennent d'une seule scène :
 il faudra d'autres images et séances avant de qualifier le banc d'apprentissage.
+
+
+## 22. Retirer un ancien guide sans refaire le contour
+
+Sous **Définir les clics à comparer**, chaque clic apparaît avec son signe et sa
+position. Le bouton **Retirer** enlève uniquement ce clic ; il ne modifie pas les
+pixels du contour. **Annuler / Ctrl+Z** peut restaurer le dernier clic retiré.
+Si le seul positif est retiré, ajouter un nouveau **P** dans l'objet avant de
+valider. Un négatif doit rester dans le fond, hors zone incertaine.
+
+Sauvegarder puis confirmer la relecture comme d'habitude. Une édition de guides
+remet la validation en brouillon pour permettre le contrôle des nouveaux clics,
+même lorsque les pixels du masque restent identiques. Si une réparation a été
+faite depuis le disque, recharger l'objet sauvegardé avant de valider : un onglet
+ancien peut encore contenir les guides précédents en mémoire.

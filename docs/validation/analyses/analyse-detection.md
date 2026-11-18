@@ -1399,3 +1399,40 @@ de la 08 si son nouveau contour convient, puis de terminer la grande bleue de
 gauche. Le mur et la personne peuvent ensuite être relus pour finir la photo ;
 l'exhaustivité des catégories se vérifie séparément. Les anciens tracés et preuves
 restent conservés. Aucune publication, fusion ou création de tag.
+
+
+### 18 novembre 2026 — Guidage de la grande bleue corrigé sans retoucher le masque
+
+Preuve : [b5-guidance-repair-v001-20261118T131605Z.json](../raw/b5-guidance-repair-v001-20261118T131605Z.json).
+
+L'utilisateur signale un dernier brouillon bloqué par un guide et confirme que
+tout le reste est validé. Sur **Prise bleue gauche de la paire haute**, un ancien
+positif en (630, 1983) se trouve désormais dans le fond. Le négatif en (848, 1948)
+et le nouveau positif en (701, 1971) sont corrects. Seul le clic obsolète est retiré.
+Le masque rerendu est identique octet pour octet et son empreinte reste
+`87e95a54084162f889f70f3dfe9ab2da2ea402176bc5f5a8c3e80961d7705b81`.
+La révision 6 est enregistrée en **Corrigé**, sans inventer une validation humaine
+de cet objet. Elle peut maintenant être confirmée sans refaire le contour.
+
+La 08 était encore « Corrigé » malgré le retour de l'utilisateur. Sa confirmation
+que tout le reste est validé est consignée par une révision de métadonnées « Relu »
+(auteur `victor`, comme les autres relectures), avec pixels et empreinte inchangés.
+Les 34 empreintes de masques restent identiques. L'export contient désormais
+**32 références relues** ; la grande bleue en attente et l'ancien groupe de
+poignées restent exclus. L'inventaire exhaustif n'est pas certifié.
+
+L'annotateur propose maintenant un bouton **Retirer** pour chaque clic, avec son
+signe et sa position. La suppression n'enlève aucun geste de contour ou de pinceau.
+**Annuler / Ctrl+Z** peut rétablir le clic retiré ; les boutons restent utilisables
+après rechargement de l'objet. Les quatre parcours Edge (guides, brouillon, corpus,
+annotateur initial) passent, sans modifier les données utilisateur pendant les
+tests. Le nouveau contrôle vérifie l'égalité des empreintes de masque et la
+conservation des gestes de dessin, avant et après retrait/restauration du guide.
+
+Le récapitulatif courant est
+`build-patch_detection/guidance-repair-9440-v001/index.html`, via le lanceur habituel.
+Pour terminer, recharger l'objet afin d'abandonner les anciens clics encore en
+mémoire dans l'onglet, puis confirmer sa relecture si le contour convient. Aucun
+modèle, poids ni calcul photographique n'est modifié. L'utilisateur autorise
+ensuite une poursuite autonome et demande la mise en veille en fin de travail ;
+cette nouvelle consigne remplace l'annulation de veille du 17 novembre.

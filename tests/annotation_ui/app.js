@@ -3,9 +3,10 @@ const $ = id => document.getElementById(id);
 const token = new URLSearchParams(location.hash.slice(1)).get("token") || "";
 const state = {cases:[], revisions:[], current:null, objectId:null, sourceHash:null,
     entries:[], polygon:[], live:null, tool:"polygon", dirty:false, zoom:1, ready:false, blob:null,
-    corpus:false, seedId:null, seedImage:null, loading:false};
+    corpus:false, seedId:null, seedImage:null, loading:false, guideUndo:[]};
 const canvas = $("overlay"), ctx = canvas.getContext("2d");
 let repaintPending = false;
+let guidanceEntries=null,guidanceSignature=null;
 async function localRequest(path, options={}, format="json") {
     const controller=new AbortController();
     const timer=setTimeout(()=>controller.abort(),30000);
@@ -61,7 +62,29 @@ function paintEntry(c, entry) {
     else {c.lineWidth=2*entry.radius*Math.max(canvas.width,canvas.height);c.lineCap="round";c.lineJoin="round";
         if (points.length===1)c.lineTo(points[0][0]+.01,points[0][1]);c.stroke();}
 }
+function refreshGuidanceList() {
+    const guides=state.entries.map((entry,index)=>({entry,index})).filter(g=>g.entry.kind==="click");
+    const signature=JSON.stringify(guides.map(g=>[g.index,g.entry.label,g.entry.points]));
+    if(guidanceEntries===state.entries&&guidanceSignature===signature)return;
+    guidanceEntries=state.entries;guidanceSignature=signature;
+    const list=$("guidanceList");list.replaceChildren();
+    if(!guides.length){list.textContent="Aucun clic de guidage.";return;}
+    guides.forEach(({entry,index},number)=>{
+        const row=document.createElement("div"),label=document.createElement("span"),remove=document.createElement("button");
+        row.className="guidance-row";
+        const kind=entry.label?"positif":"négatif";
+        label.textContent="Clic "+kind+" "+(number+1)+" · x "+(entry.points[0][0]*100).toFixed(1)+" %, y "+(entry.points[0][1]*100).toFixed(1)+" %";
+        remove.textContent="Retirer";remove.setAttribute("aria-label","Retirer le clic "+kind+" "+(number+1));
+        remove.onclick=()=>{
+            if(state.loading||state.saving||state.entries[index]!==entry)return;
+            state.entries.splice(index,1);state.guideUndo.push({entry,index,entries:state.entries,length:state.entries.length});dirty();repaint();
+            status("Clic de guidage retiré. Le contour est inchangé ; sauvegardez puis confirmez sa relecture si terminé.");
+        };
+        row.append(label,remove);list.append(row);
+    });
+}
 function repaint() {
+    refreshGuidanceList();
     if (repaintPending) return;
     repaintPending=true;
     requestAnimationFrame(()=>{
@@ -104,7 +127,7 @@ async function refreshRevisions() {
         $("photoConfirmed").checked=false;
     }
 }
-function resetObject() {state.objectId=null;state.entries=[];state.polygon=[];state.live=null;state.dirty=false;
+function resetObject() {state.objectId=null;state.entries=[];state.guideUndo=[];state.polygon=[];state.live=null;state.dirty=false;
     state.seedId=null;state.seedImage=null;
     $("name").value="";$("completed").checked=false;$("revisionSelect").value="";
     if(state.corpus){$("extent").value="";$("category").value="unclassified";$("corpusStatus").value="draft";$("humanVerified").checked=false;$("seedSelect").value="";}
@@ -176,7 +199,17 @@ canvas.addEventListener("pointerup",release);
 canvas.addEventListener("pointercancel",()=>{state.live=null;state.pan=null;repaint();});
 document.querySelectorAll("[data-tool]").forEach(b=>b.onclick=()=>tool(b.dataset.tool));
 $("closePolygon").onclick=finishPolygon;
-$("undo").onclick=()=>{if(state.polygon.length)state.polygon.pop();else{state.entries.pop();dirty();}repaint();};
+$("undo").onclick=()=>{
+    if(state.polygon.length)state.polygon.pop();
+    else {
+        const removed=state.guideUndo.at(-1);
+        if(removed&&removed.entries===state.entries&&removed.length===state.entries.length){
+            state.entries.splice(removed.index,0,removed.entry);state.guideUndo.pop();
+        } else state.entries.pop();
+        dirty();
+    }
+    repaint();
+};
 $("fit").onclick=fit;$("actual").onclick=()=>zoom(1);$("zoomIn").onclick=()=>zoom(state.zoom*1.4);$("zoomOut").onclick=()=>zoom(state.zoom/1.4);
 $("showMask").onchange=repaint;
 $("radius").oninput=()=>{$("radiusValue").textContent=$("radius").value+" %";};
@@ -204,7 +237,7 @@ $("revisionSelect").onchange=async()=>{
         if(state.dirty)await save(false);
         const r=state.revisions.find(r=>r.object_id===id);
         if(!r){resetObject();return;}
-        state.objectId=r.object_id;state.entries=r.entries;state.polygon=[];state.live=null;state.dirty=false;
+        state.objectId=r.object_id;state.entries=r.entries;state.guideUndo=[];state.polygon=[];state.live=null;state.dirty=false;
         state.seedId=r.seed?.review_id||null;state.seedImage=null;
         if(state.corpus){
             $("category").value=r.category||"unclassified";$("extent").value=r.extent||"";
