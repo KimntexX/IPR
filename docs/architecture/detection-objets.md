@@ -249,3 +249,38 @@ met notamment en évidence le choix incorrect d’un fragment de personne malgr�
 une meilleure proposition disponible. La priorité est la diversité des références,
 pas un entraînement prolongé sur ces 32 masques. Aucun poids supplémentaire
 ne sera téléchargé sans l’autorisation explicite prévue par la feuille de route.
+
+
+## Candidat convolutif préparé — 18 novembre 2026
+
+Sur demande de l’utilisateur, un premier modèle propre est maintenant codé dans
+`tests/prompted_conv_segmenter.py`, paramétré par
+`tests/segmentation_model_v001.json`. Il est **initialisé de zéro, non entraîné** :
+1 765 969 paramètres, encodeur RGB à quatre niveaux (24/48/96/192 canaux),
+décodeur avec connexions aux résolutions de l’encodeur et deux cartes de guidage.
+L’encodage ne dépend pas des clics. Les cartes positives/négatives sont gaussiennes
+et regroupées par maximum lors de leur réduction pour garder les clics isolés.
+La sortie contient les logits d’un masque binaire ; ni classe sémantique,
+ni confiance calibrée, ni sorties multiples à ce stade.
+
+Les pixels d’entrée du banc sont du RGB sRGB encodé [0,1], orienté ; ce domaine
+ne change pas le moteur photographique de travail d’IPR. La perte provisoire
+combine à parts égales entropie croisée binaire et Dice souple ; les pixels 128
+ne produisent aucune perte ni gradient. Un lot entièrement incertain est refusé.
+Six tests synthétiques couvrent cache réutilisable, effet des guides, gradients,
+entrées invalides, pixels incertains et reprise exacte modèle/optimiseur après
+un pas technique. Aucun de ces tests n’apprend depuis les photos de l’utilisateur.
+
+La [preuve technique](../validation/raw/b5-conv-model-preparation-v002-20261118T221616Z.json)
+porte sur une entrée synthétique 512×512 en F32/CPU, avec quatre threads.
+Elle vérifie l’égalité du chemin direct et du chemin à encodage conservé.
+Les durées sont celles d’un seul passage, pas un budget d’inférence qualifié.
+Le raffinement local en haute définition n’est pas encore implémenté ; cette
+architecture seule ne prouve donc pas un gain sur les petites prises. La forme
+du modèle, ses pertes et sa capacité seront jugées sur le pilote indépendant.
+
+Le [lot d’annotation](../validation/raw/b5-conv-annotation-plan-v002-20261118T221501Z.json)
+prépare 27 références supplémentaires sur 12 photos, sans téléchargement de poids.
+Le calendrier d’apprentissage, le chargeur final et l’export ONNX ne sont pas
+annoncés terminés : ils suivent la réception et l’audit de ces références.
+SAM reste le témoin figé. Aucun raccordement de production n’est effectué.

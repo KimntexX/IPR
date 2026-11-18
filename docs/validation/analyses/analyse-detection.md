@@ -1518,3 +1518,40 @@ Le bilan visuel privé se trouve dans
 humaine, sortie SAM à un clic et sortie SAM avec les guides, pour les 32 objets.
 Les petites vignettes y sont agrandies pour la lecture, sans nouvelle information
 spatiale. Les valeurs numériques restent celles du JSON.
+
+
+### 18 novembre 2026 — Préparation du candidat convolutif et lot humain de 27 cibles
+
+L’utilisateur demande la préparation du futur modèle convolutif et un lot concret.
+Le candidat de 1 765 969 paramètres est maintenant codé, avec encodeur indépendant
+des clics, cartes de guidage séparées, décodeur et perte BCE/Dice ignorant les
+pixels incertains. Six tests synthétiques passent, y compris l’égalité après
+sauvegarde/reprise du modèle et de l’optimiseur. Aucune image réelle n’est utilisée
+pour ajuster ses poids. La [preuve v002](../raw/b5-conv-model-preparation-v002-20261118T221616Z.json)
+remplace la preuve technique v001 après durcissement des contrôles d’entrée et
+ajout du test de reprise ; les données antérieures sont conservées.
+
+La préparation ne constitue pas un modèle appris : ni qualité de découpage,
+ni supériorité sur SAM, ni latence de production ne sont établies. La limitation
+mono-masque et l’absence de raffinement local haute définition sont explicites.
+Le code et sa configuration vivent uniquement dans le banc Python, sans toucher
+au moteur IPR ni à ses dépendances de production.
+
+Après inspection des photos existantes, le [plan v002](../raw/b5-conv-annotation-plan-v002-20261118T221501Z.json)
+fixe 12 photos et 27 cibles : sept photos train/15 masques et cinq photos
+validation/12 masques, respectivement sept et quatre groupes. Le premier plan
+est conservé mais remplacé pour employer les catégories existantes « Autre objet »
+pour lunettes et paille, sans introduire une catégorie invalide dans l’annotateur.
+Les cibles combinent personnes, prises/volumes, ciel, eau, chien, rocher, fleurs
+et accessoires. Le test final reste fermé ; les partitions ne sont pas changées.
+
+Codex prend en charge préparation et audits, mais laisse les contours de référence
+à l’utilisateur : les prises fines et leurs ombres ne peuvent pas être certifiées
+automatiquement après les défauts constatés. Les brouillons existants peuvent
+être repris, sans duplication des objets ni transformation d’une proposition en
+validation humaine. Aucun masque source n’est modifié. Avec les 32 références
+courantes de 9440, le lot apporterait 59 références sur 13 prises, si les 27 sont
+confirmées et distinctes. Cette quantité amorce un pilote, pas une qualification
+généraliste. Le guide §24 et la page privée
+`build-patch_detection/conv-model-v001/index.html` détaillent les objets et les
+exclusions. Les scènes proches entre séances restent à auditer avant apprentissage.

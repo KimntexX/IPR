@@ -781,3 +781,73 @@ Six photos sont un complément pratique, pas une garantie de suffisance pour un
 modèle généraliste. L’objectif de diversité indiqué plus haut reste à atteindre.
 Le bilan des sorties SAM, distinctes de vos tracés, se trouve dans
 `build-patch_detection/autonomy-20261118/report/index.html`.
+
+
+## 24. Premier lot pour le candidat convolutif — 18 novembre 2026
+
+**Répartition du travail :** Codex prépare le réseau, les essais techniques,
+l’identification des cibles et les audits ; l’utilisateur trace ou corrige puis
+confirme les contours de référence. Les défauts observés sur les prises ne
+permettent pas de certifier leurs pixels automatiquement. Les brouillons
+existants restent utilisables comme point de départ, sans être approuvés par IA.
+Aucun masque utilisateur n’a été remplacé pour constituer ce lot.
+
+Une « sélection » signifie ici **un masque d’objet complet**, pas un clic.
+Ajouter au moins un clic positif dans chaque objet pour le comparer ; les clics
+négatifs éventuels restent dans le fond.
+
+Le premier lot comporte **12 photos / 27 masques à relire** : 15 sur sept photos
+d’apprentissage, 12 sur cinq photos de validation. Ce sont respectivement sept
+et quatre groupes séance/boîtier ; les deux photos 0278 et 0435 partagent un groupe.
+Avec les 32 références de 9440, cela donnerait 59 masques sur 13 photos, sous
+réserve de ne pas compter deux fois un objet déjà annoté. La grande bleue de 9440
+reste une confirmation supplémentaire, non comprise dans ces 27.
+Ce lot permet de préparer un pilote, pas de qualifier un modèle généraliste.
+La cible ultérieure d’environ 120 photos et au moins 240 masques reste un ordre
+de grandeur de collecte, sans garantie d’apprentissage.
+
+| Photo existante | Nombre de masques | Cibles distinctes | Partition |
+| --- | ---: | --- | --- |
+| IMG_4330.JPG | 4 | Personne centrale en noir ; Grand volume gris central ; Grande prise verte basse ; Prise noire sous le pied droit | Apprentissage |
+| IMG_5870.JPG | 1 | Ciel | Apprentissage |
+| IMG_5882.JPG | 2 | Ciel ; Cascade principale | Apprentissage |
+| IMG_3875.JPG | 3 | Personne debout ÃƒÂ  gauche ; Personne debout au centre ; Personne debout ÃƒÂ  droite | Apprentissage |
+| 6V1A0278.png | 2 | Chien ; Grand bloc clair ÃƒÂ  gauche | Validation |
+| 6V1A0435.png | 2 | Grimpeur ; Tapis bleu | Validation |
+| IMG_4446.JPG | 2 | Personne au premier plan ; Lunettes | Apprentissage |
+| 6V1A0025.jpg | 1 | Grappe de fleurs violettes | Apprentissage |
+| 6V1A0770.jpg | 2 | Personne bouclÃƒÂ©e devant ; Personne derriÃƒÂ¨re ÃƒÂ  gauche | Apprentissage |
+| 6V1A8983.jpg | 2 | Ciel ; Grande balle de paille au premier plan | Validation |
+| 6V1A9240.jpg | 4 | Personne au premier plan ; Grand volume vert ; Prise rouge ÃƒÂ  gauche ; Volume gris sous la prise rouge | Validation |
+| IMG_6556.jpg | 2 | Ciel au coucher du soleil ; Mer | Validation |
+
+Les [instructions figées par objet](../raw/b5-conv-annotation-plan-v002-20261118T221501Z.json)
+décrivent les inclusions, exclusions, catégories et identifiants. Le plan v002
+remplace le v001 : « lunettes » et « balle de paille » utilisent la catégorie
+**Autre objet**, déjà disponible dans l’annotateur. La cascade utilise Eau.
+La page illustrée locale est
+`build-patch_detection/conv-model-v001/index.html` ; elle montre chaque photo et
+ses objets, sans prétendre afficher un nouveau masque entraîné.
+
+Procédure pour chaque ligne :
+
+1. Choisir cette photo dans l’annotateur de corpus habituel, avec le nom exact
+   ci-dessus. Ne pas importer un autre rendu depuis un dossier différent.
+2. Charger l’objet existant s’il correspond à la cible et le corriger ; sinon
+   créer un objet. Un objet par cible, pas un masque regroupant trois personnes.
+3. Inclure les faces sombres qui appartiennent matériellement à l’objet ; exclure
+   son ombre portée sur un autre support. L’ouverture d’une poignée reste vide.
+   Pour les personnes, inclure cheveux, vêtements et chaussures, sans inventer
+   les parties cachées. Les zones réellement indécidables restent incertaines.
+4. Fermer le contour, contrôler à fort zoom, choisir **Relu**, indiquer l’auteur,
+   cocher la confirmation humaine et **Sauvegarder**. Retirer seulement un guide
+   devenu faux si celui-ci bloque la sauvegarde ; ne pas effacer tout le tracé.
+5. Conserver la partition affichée. Ne pas confirmer « catégorie exhaustive » :
+   ce lot ne demande pas toutes les prises ni toutes les personnes des photos.
+
+Quand les 27 cibles sont relues, Codex vérifie correspondance des objets,
+empreintes, groupes et proximité des scènes avant de figer un apprentissage.
+Des jours différents ne prouvent pas à eux seuls l’indépendance des cadrages ;
+une scène dupliquée entre train et validation impose une révision du plan avant
+calcul. Aucune photo du test final n’a été ajoutée. Aucune nouvelle prise de vue
+n’est nécessaire pour ce lot ; la collecte suivante dépendra du bilan du pilote.
