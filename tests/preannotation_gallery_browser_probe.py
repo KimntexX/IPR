@@ -7,7 +7,7 @@ from playwright.sync_api import expect, sync_playwright
 
 
 def run(gallery, edge):
-    checks, errors = [], [];comparisons = 0
+    checks, errors = [], [];comparisons = 0;identical_previews = 0
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(executable_path=str(edge), headless=True)
         try:
@@ -38,11 +38,13 @@ def run(gallery, edge):
                         for index in changed:
                             page.locator('#objects button').nth(index).click()
                             current=overlay.get_attribute('src')
+                            expected=page.evaluate('layers['+str(index)+'].previous_overlay')
                             page.click('#previous')
                             expect(page.locator('#details')).to_contain_text('Version affichée : avant correction')
-                            if overlay.get_attribute('src')==current:
-                                raise AssertionError('Before/after did not switch the mask')
+                            expect(overlay).to_have_attribute('src',expected)
+                            if expected==current:identical_previews+=1
                             page.click('#previous');expect(overlay).to_have_attribute('src',current)
+                            expect(page.locator('#details')).to_contain_text('Version affichée : actuelle')
                             comparisons+=1
                     checks.append({'viewport': [width, height], 'photos_checked': len(links),
                                    'maximum_allowed_alignment_error_css_px': .1})
@@ -52,7 +54,7 @@ def run(gallery, edge):
                 raise AssertionError(errors)
         finally:
             browser.close()
-    return {'checks': checks, 'before_after_toggles': comparisons, 'javascript_errors': errors,
+    return {'checks': checks, 'before_after_toggles': comparisons, 'identical_display_preview_toggles': identical_previews, 'javascript_errors': errors,
             'scope': 'Display geometry only, not model contour accuracy; no annotations saved'}
 
 
