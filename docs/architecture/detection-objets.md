@@ -299,9 +299,55 @@ préfiltres sémantiques demandent encore des catégories et inventaires adapté
 conservées, avec padding incertain et sans rectification de clic depuis la vérité.
 Il équilibre le tirage par prise. Les entrées passent à 512 pixels ; un raffinement
 local à meilleure résolution reste nécessaire à étudier pour les petits détails.
-`tests/study_conv_segmentation_smoke.py` vérifie maintenant la boucle réelle,
+`tests/study_conv_segmentation.py` vérifie maintenant la boucle réelle,
 avec budgets mémoire/temps et sauvegarde de l’état. Un
 [contrôle de 32 pas](../validation/raw/b5-conv-smoke-result-v001-20261119T125220Z.json) s’achève sans erreur
 technique, mais ses sorties restent mauvaises. Il ne valide pas la qualité du
 réseau ni une comparaison avec SAM. Le pilote comparatif plus long et l’export
 ONNX restent à préparer ; aucune intégration de ce modèle dans IPR.
+
+
+## Premier pilote CPU lancé et support CUDA préparé — 19 novembre 2026
+
+Le programme d’étude unique est maintenant `tests/study_conv_segmentation.py`.
+L’ancien fichier de contrôle court est renommé ; aucun deuxième entraîneur ni
+chemin de compatibilité n’est conservé. Les références historiques des contrôles
+courts restent dans Git et leurs preuves immuables.
+
+L’utilisateur demande le premier essai CPU et la préparation GPU en parallèle.
+Les deux plans figés prévoient 1 024 pas, graines 1729 et 2718, Adam 0,001,
+F32, batch 1, quatre threads, entrée 512, sans augmentation pour ce premier témoin.
+Le dernier checkpoint est retenu par convention, sans choix sur validation.
+Courbes de validation aux pas 128/256/512/768/1024 et mesure finale train pour
+observer l’écart d’apprentissage ; aucune modification des paramètres depuis
+ces courbes. Sources figées par empreinte pendant le calcul. Chaque graine a
+son budget de 30 minutes et 3 Gio de RAM du processus ; interruption au prochain
+contrôle si la RAM globale atteint 92 %. Un drapeau permet l’annulation propre.
+La progression mutable reste dans le build, les résultats finaux sont des JSON
+canoniques nouveaux. Les deux graines s’exécutent successivement.
+
+L’environnement CPU reste `build-patch_detection/venv`. L’environnement séparé
+`build-patch_detection/venv-cuda` reçoit PyTorch 2.9.1+cu128 et ses dépendances,
+sans changer les paquets du CPU. Les versions minimales d’étude sont épinglées dans
+`tests/segmentation-cuda-requirements.txt`, depuis les
+[roues officielles PyTorch](https://pytorch.org/get-started/previous-versions/#v291).
+Aucun nouveau poids de réseau n’est téléchargé. Aucun outil CUDA système ni
+pilote NVIDIA n’est remplacé. Le programme commun accepte explicitement CPU ou CUDA.
+
+Le [contrôle GPU](../validation/raw/b5-conv-cuda-qualification-v001-20261119T131134Z.json) teste la RTX 3060 12 Gio,
+FP32 avec TF32 désactivé. Sortie maximale CPU/GPU : écart 7,45×10⁻⁸, critère
+accepté. Les gradients sont finis mais le critère élémentaire initial échoue :
+un biais du dernier décodeur présente environ 4,4×10⁻⁵ d’écart, norme relative
+L2 0,00103. Le seuil n’est pas relâché a posteriori. Le
+[diagnostic indépendant](../validation/raw/b5-conv-cuda-gradient-diagnostic-v001-20261119T131339Z.json) en F64 sur
+64×96 donne 1,11×10⁻¹⁶ en sortie et 5,55×10⁻¹⁷ sur les gradients. Cela est compatible
+avec des différences numériques FP32 ; l’identité des trajectoires CPU et CUDA
+n’est pas qualifiée. Le programme doit conserver cette limite dans les futurs
+comparatifs, sans annoncer une égalité bit à bit entre matériels.
+
+Un [essai CUDA complet d’un pas](../validation/raw/b5-conv-cuda-runner-result-v001-20261119T131431Z.json) passe avec
+les données réelles, le même code, gradients déterministes acceptés par PyTorch,
+et sauvegarde finale. Le support est fonctionnel pour de futurs essais contrôlés ;
+il ne valide ni la qualité du modèle ni une concordance stricte des mises à jour
+CPU/GPU. Le coût d’un apprentissage GPU complet n’est pas extrapolé du seul temps
+de passage avant de disposer d’une mesure adaptée.

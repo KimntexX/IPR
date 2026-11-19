@@ -1627,3 +1627,70 @@ ou l’architecture seulement pour faire remonter ces douze scores de validation
 Le test final reste fermé. Aucun poids tiers téléchargé ni rendu IPR modifié.
 Le bilan privé `build-patch_detection/conv-receipt-20261119/index.html` présente
 les masques humains reçus, jamais des sorties du modèle entraîné.
+
+
+### 19 novembre 2026 — Premier apprentissage CPU et préparation CUDA en parallèle
+
+À la demande de l’utilisateur, les plans
+[b5-conv-cpu-pilot-plan-v001-1729-20261119T130701Z.json](../raw/b5-conv-cpu-pilot-plan-v001-1729-20261119T130701Z.json) et
+[b5-conv-cpu-pilot-plan-v001-2718-20261119T130701Z.json](../raw/b5-conv-cpu-pilot-plan-v001-2718-20261119T130701Z.json)
+lancent deux graines de zéro, 1 024 pas chacune, CPU quatre threads, F32, batch1,
+Adam 0,001, sans augmentation. Données, architecture et perte inchangées.
+Le tirage reste équilibré par prise. La validation aux jalons et au dernier pas
+ne choisit pas le checkpoint ; le dernier état est fixé avant calcul. La mesure
+train finale doit aider à distinguer manque d’apprentissage et généralisation.
+Le programme vérifie en fin que ses sources n’ont pas changé pendant l’étude.
+Les résultats complets ne sont pas encore disponibles à cette entrée du journal ;
+ne pas confondre le lancement avec un verdict de qualité.
+
+Les [témoins](../raw/b5-conv-baselines-result-v001-20261119T131040Z.json) calculent 48 états : luminance,
+couleur, combiné et SAM 2.1 tiny pour les 12 objets de validation, mêmes RGB,
+proportions/padding 512 et clics que le modèle. Le padding est inconnu dans les
+métriques, seuils classiques 0,08/0,12 inchangés, SAM choisi par son score interne.
+Ces mesures remplacent, pour ce comparatif, les anciennes valeurs de 9440 à 1024 ;
+les grilles différentes ne sont pas mélangées. Les poids SAM déjà autorisés et
+leur empreinte sont conservés, sans téléchargement supplémentaire.
+
+Un environnement GPU indépendant est installé avec PyTorch 2.9.1+cu128,
+torchvision 0.24.1+cu128 et les dépendances du banc, depuis les distributions
+[officielles](https://pytorch.org/get-started/previous-versions/#v291).
+L’environnement CPU qui calcule n’est pas modifié. Le
+[contrôle synthétique](../raw/b5-conv-cuda-qualification-v001-20261119T131134Z.json) mesure des sorties concordantes
+(écart maximal 7,45×10⁻⁸), mais **échoue au seuil initial de concordance des gradients**.
+Le biais `decoder.2.2.bias` porte l’écart : maximum environ 4,4×10⁻⁵,
+norme relative L2 0,00103. Ce constat négatif reste conservé ; aucun seuil n’est
+modifié pour fabriquer un succès. Un [contrôle F64](../raw/b5-conv-cuda-gradient-diagnostic-v001-20261119T131339Z.json)
+séparé, sur un petit tenseur, concorde à moins de 10⁻¹⁰ en sortie et gradients.
+Il appuie une explication numérique, sans prouver une identité des mises à jour
+FP32 sur toute taille d’image.
+
+Le [programme partagé sur CUDA](../raw/b5-conv-cuda-runner-result-v001-20261119T131431Z.json) termine néanmoins
+son essai fonctionnel d’un pas réel avec entrée, gradients, optimiseur et sauvegarde.
+L’exécution est donc disponible ; la parité stricte des trajectoires CPU/GPU reste
+non validée. Le probe mesure cinq passages avant GPU chauffé de 0,0231 à 0,0241 s
+sur 512×512, pic mémoire GPU allouée 579 371 520 octets ; ce sont des contrôles
+synthétiques, pas une estimation garantie d’un apprentissage complet.
+
+Le calcul CPU continue sur CPU avec les réglages figés. Aucun modèle n’est proposé
+pour IPR à ce stade. Les masques sources, la réserve finale et les travaux des
+autres agents restent intacts. Rapport, plans et preuves sont conservés localement ;
+aucun push, fusion ni tag n’est demandé ou effectué.
+
+
+L’analyse finale est préparée dans `tests/summarize_conv_segmentation.py` :
+refus d’une graine incomplète, contrôle du même manifeste et des mêmes objets,
+agrégation par objet, par prise puis par groupe de prises. Deux tests vérifient
+qu’une photo portant dix objets ne compte pas pour dix photos et que les états
+dupliqués ou les scores indéfinis sont refusés. Les deux graines ne sont pas
+traitées comme deux corpus indépendants. Cette synthèse sera produite seulement
+après les deux calculs terminés ; aucun verdict n’est inféré d’une courbe partielle.
+
+
+Point de suivi du lancement : la graine 1729 termine ses 1 024 pas en 756,81 s ;
+la graine 2718 démarre ensuite. Le bilan de qualité attend les deux états finaux.
+Un contrôleur léger local surveille les fichiers de résultats puis lance la
+synthèse fixe automatiquement, sans intervention de l’utilisateur ni attente
+active de l’agent. Il s’arrête après 40 minutes au maximum ou si un résultat est
+incomplet. Journal :
+`build-patch_detection/conv-cpu-pilot-20261119/finish-pilot.log`.
+Il ne ferme aucune application et ne programme aucune mise en veille.

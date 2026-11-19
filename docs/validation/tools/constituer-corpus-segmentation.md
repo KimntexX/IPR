@@ -872,3 +872,32 @@ Le [bilan de réception](../raw/b5-conv-mask-receipt-v001-20261119T124640Z.json)
 `build-patch_detection/conv-receipt-20261119/index.html` montre les masques humains
 reçus. Le réseau a seulement passé un contrôle technique de 32 pas ; il n’est
 pas encore capable d’un découpage qualifié.
+
+
+## 26. Suivi du premier apprentissage — 19 novembre 2026
+
+Le premier essai CPU est lancé sur deux graines, 1 024 pas chacune. La progression
+en direct se trouve dans
+`build-patch_detection/conv-cpu-pilot-20261119/seed-<graine>-<horodatage>/progress.json`.
+Ce fichier de suivi peut changer ; seules les preuves JSON finales versionnées
+font autorité sur le résultat. Ne pas relancer les mêmes plans tant que ces
+calculs tournent. Le test final n’est pas utilisé.
+
+Pour interrompre proprement la campagne, créer le fichier
+`build-patch_detection/conv-cpu-pilot-20261119/cancel.flag` : le programme l’observe
+avant le prochain pas, sauvegarde son état et marque le résultat incomplet ;
+la chaîne ne démarre pas la graine suivante. Il ne faut pas supprimer ce fichier
+avant d’avoir confirmé la fin des processus concernés.
+
+L’environnement CUDA distinct est prêt pour des essais ultérieurs avec le même
+programme et une nouvelle configuration `device: cuda` :
+
+```powershell
+build-patch_detection/venv-cuda/Scripts/python.exe tests/study_conv_segmentation.py <nouveau-plan.json> <nouveau-resultat.json>
+```
+
+Ne pas changer seulement le nom du matériel dans un plan déjà figé ou écraser
+un résultat existant. La concordance stricte des gradients FP32 CPU/GPU n’est pas
+validée ; les calculs sont fonctionnels, mais leurs trajectoires ne sont pas
+présentées comme identiques. Le pilote CPU en cours demeure sur CPU. Aucun nouveau
+travail d’annotation n’est nécessaire pour cet essai.
