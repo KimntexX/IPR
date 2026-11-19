@@ -351,3 +351,28 @@ et sauvegarde finale. Le support est fonctionnel pour de futurs essais contrôl�
 il ne valide ni la qualité du modèle ni une concordance stricte des mises à jour
 CPU/GPU. Le coût d’un apprentissage GPU complet n’est pas extrapolé du seul temps
 de passage avant de disposer d’une mesure adaptée.
+
+
+## Verdict du premier pilote convolutif — 19 novembre 2026
+
+Le [pilote 2×1 024 pas](../validation/raw/b5-conv-cpu-pilot-summary-v001-20261119T130701Z.json) est terminé :
+aucun checkpoint n’est retenu pour IPR. IoU moyenne par photo sur la validation :
+0,364 et 0,092 pour les deux graines, 0,344 pour le témoin combiné, 0,915 pour SAM.
+Ce sont cinq photos/quatre groupes, métriques sur grille 512, pas des résultats
+généralistes ni une qualification des contours natifs.
+
+Le [diagnostic](../validation/raw/b5-conv-cpu-pilot-diagnostic-v001-20261119T134647Z.json) identifie une
+limite structurelle du prototype : les cartes de clics sont conditionnées localement,
+sans information de cible transmise globalement. Le déplacement d’un clic ne
+modifie qu’une région locale dans la vérification sur une photo train. La qualité
+sur train reste faible et le respect des guides n’est pas garanti. Allonger
+l’apprentissage seul ne constitue donc pas la prochaine action retenue.
+
+La prochaine conception conserve l’encodeur réutilisable, mais doit transmettre
+une description globale de la cible cliquée et sa position au décodeur, avec
+contexte d’image adapté. Les premiers contrôles utiliseront des formes synthétiques
+larges et plusieurs objets, pour vérifier la portée et la cohérence du clic avant
+une nouvelle évaluation photographique. Ce contrôle artificiel ne remplacera pas
+les références naturelles. Prévoir aussi des cycles sans remise pour couvrir
+chaque masque train ; le tirage du pilote en a laissé un non vu par graine.
+Aucun nouveau modèle n’est encore codé par cette décision d’analyse.

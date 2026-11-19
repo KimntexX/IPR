@@ -901,3 +901,24 @@ un résultat existant. La concordance stricte des gradients FP32 CPU/GPU n’est
 validée ; les calculs sont fonctionnels, mais leurs trajectoires ne sont pas
 présentées comme identiques. Le pilote CPU en cours demeure sur CPU. Aucun nouveau
 travail d’annotation n’est nécessaire pour cet essai.
+
+
+## 27. Lire les résultats du premier pilote — 19 novembre 2026
+
+Les deux apprentissages sont terminés. Tu peux ouvrir
+`build-patch_detection/conv-cpu-pilot-20261119/Start-B5-Resultats-CPU.cmd`
+ou sa page `review-20261119T134305Z/index.html`.
+
+Dans chaque planche, de gauche à droite : **photo, ton masque relu, sortie CNN
+1729, sortie CNN 2718, puis témoin SAM pour la validation**. Le cyan indique
+l’intérieur sélectionné. Les sorties CNN sont affichées sans retouche ; elles
+ne correspondent pas à une nouvelle version de tes annotations. Les images sont
+des aperçus à 512 pixels avec marges ; elles ne permettent pas de valider un
+contour en pleine définition. Commencer par les douze objets de validation.
+
+Le prototype n’est pas retenu. La principale direction de travail est de permettre
+au clic de guider toute la silhouette, plutôt qu’une portion proche. Il n’est pas
+nécessaire de refaire le lot pour cette étude de conception. Les annotations sont
+conservées et restent utilisables. Le [rapport](../analyses/analyse-detection.md)
+et sa synthèse JSON donnent les résultats et limites, sans prétendre que ces
+quelques photos constituent un banc généraliste qualifié.

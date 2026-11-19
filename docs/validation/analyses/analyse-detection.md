@@ -1694,3 +1694,122 @@ active de l’agent. Il s’arrête après 40 minutes au maximum ou si un résul
 incomplet. Journal :
 `build-patch_detection/conv-cpu-pilot-20261119/finish-pilot.log`.
 Il ne ferme aucune application et ne programme aucune mise en veille.
+
+
+### 19 novembre 2026 — Résultats complets : v001 non retenu, portée des clics à revoir
+
+Les deux graines ont terminé sans erreur : 1 024 pas en 756,81 s pour 1729 et
+691,31 s pour 2718, soit **24 min 08 s de calcul cumulé**. Pics des processus :
+environ 1,34 et 1,35 Gio, sous le budget de 3 Gio. Le contrôleur a produit la
+[synthèse canonique](../raw/b5-conv-cpu-pilot-summary-v001-20261119T130701Z.json) après les deux résultats.
+Il ne reste pas d’apprentissage actif de cette campagne ; les serveurs Python
+de l’annotateur peuvent rester ouverts indépendamment.
+
+Toutes les valeurs suivantes utilisent le **dernier état à 1 024 pas**, fixé avant
+calcul, et les mêmes 12 objets de cinq photos/quatre groupes de validation.
+Les pixels incertains et le padding sont exclus. La grille est 512, pas native.
+
+| Méthode | IoU moyenne par objet | Moyenne des moyennes par photo | Moyenne des moyennes par groupe |
+| --- | ---: | ---: | ---: |
+| CNN v001, graine 1729 | 0,346 | 0,364 | 0,336 |
+| CNN v001, graine 2718 | 0,093 | 0,092 | 0,083 |
+| Plage de luminance | 0,264 | 0,299 | 0,310 |
+| Plage de couleur | 0,294 | 0,330 | 0,318 |
+| Couleur + luminance | 0,300 | 0,344 | 0,334 |
+| SAM 2.1 tiny, score interne | 0,891 | 0,915 | 0,906 |
+
+**Verdict : aucun des deux checkpoints CNN n’est accepté pour un usage IPR.**
+La graine 1729 ne se détache pas clairement du témoin classique combiné et la
+2718 reste nettement en dessous. La sensibilité à l’initialisation est forte.
+Le dernier état 2718 baisse aussi par rapport au jalon 768 ; ne pas récupérer
+ce jalon a posteriori pour présenter la campagne comme un succès. Les quatre
+groupes ne justifient ni affirmation de supériorité générale ni test de
+significativité convaincant. SAM est en outre préentraîné sur un corpus vaste,
+ce qui diffère de notre réseau appris ici depuis zéro.
+
+#### Apprentissage, exposition et biais des références
+
+La moyenne par photo sur les huit prises **train** vaut 0,299 pour 1729 et
+0,124 pour 2718. Il n’y a pas de profil global « train très bien ajusté, validation
+mauvaise ». Les contenus et difficultés train/validation diffèrent : ces moyennes
+n’excluent donc pas une mémorisation locale et ne prouvent pas une cause unique.
+Elles déconseillent de conclure immédiatement que seules de nouvelles photos
+ou davantage de paramètres seraient nécessaires.
+
+Le [diagnostic d’exposition](../raw/b5-conv-cpu-pilot-diagnostic-v001-20261119T134647Z.json) montre
+46 objets vus sur les 47 train dans chaque graine. À 9440, 31 masques sur 32 sont
+tirés entre une et neuf fois ; la Prise 17 n’est jamais tirée par 1729, la Prise 02
+par 2718. Le tirage équilibré par photo évite le poids excessif de 9440, mais ne
+garantit pas la couverture complète des objets. Pour la suite, prévoir des cycles
+sans remise par objet à l’intérieur du tour de chaque photo, sans donner à 9440
+le poids de 32 photos. Ce changement doit faire partie du prochain plan figé.
+
+Trois références de validation ont une provenance de proposition SAM conservée,
+puis une relecture humaine ; le champ de provenance ne mesure pas la quantité de
+correction humaine. Ce lien peut favoriser ce témoin. Un
+[contrôle descriptif de provenance](../raw/b5-conv-reference-origin-control-v001-20261119T134810Z.json) ne change
+pas la cohorte principale : sur les neuf masques sans ce champ de proposition,
+répartis sur quatre photos, les moyennes par photo restent 0,343 / 0,074 pour les
+CNN, contre 0,453 pour le combiné et 0,907 pour SAM. Le constat défavorable au
+prototype subsiste. Ce sous-ensemble n’est pas promu en nouveau test indépendant.
+
+#### Rejeu des images et guidage trop local
+
+Le [rejeu des deux checkpoints](../raw/b5-conv-pilot-review-v001-20261119T134305Z.json) produit les
+59 comparatifs, sans nouvel apprentissage. Les IoU recomputées sont identiques
+aux résultats finaux sur tous les objets, écart maximal zéro : pas de divergence
+observée entre le chemin de mesure et le chemin de visualisation du pilote.
+La lecture des planches montre fréquemment une portion de sujet autour des
+clics au lieu de la silhouette entière ; la graine 2718 peut même produire
+un contour en anneau autour du point. Aucune image modèle n’est corrigée pour
+ces planches. Les annotations utilisateur restent intactes.
+
+Une vérification de dépendance est menée sur **une photo train**, sans utiliser
+son masque pour placer les points : déplacement d’un positif de (0,2 ; 0,5) à
+(0,8 ; 0,5). Les logits ne changent que dans 25 577 pixels sur 262 144 pour 1729,
+et 22 188 pour 2718 ; les zones modifiées sont confinées approximativement aux
+lignes 191–317. Les 128 premières lignes restent exactement inchangées dans ce
+cas. Il s’agit d’un diagnostic de dépendance, pas d’une évaluation de deux objets
+correctement cliqués ni d’une borne expérimentale de tous les cas possibles.
+
+Le code v001 injecte des cartes gaussiennes locales dans une suite de convolutions
+et de changements d’échelle finis, sans branche de conditionnement global.
+Cette conception limite la portée du clic : les parties éloignées d’un grand
+sujet ne peuvent pas toutes être pilotées par ce seul signal local. Le premier
+prototype préparé par Codex doit corriger cette limite ; ne pas l’attribuer aux
+seules annotations. Ce constat ne démontre pas que tous les défauts disparaîtront
+avec un conditionnement global ni que le modèle a une capacité suffisante.
+
+Le [contrôle de respect des clics](../raw/b5-conv-click-compliance-v001-20261119T135004Z.json) garde les
+positions exactes du chargeur et le seuil 0,5. En validation, 1729 respecte 20
+positifs sur 21, 2718 en respecte 16 sur 21, SAM 21 sur 21 ; aucun négatif n’est
+présent dans ce lot de validation. Sur train, les positifs respectés sont 50/51
+et 35/51, les négatifs 21/23 et 19/23. La cohérence des clics n’est donc pas encore
+un contrat garanti. Forcer les points dans la sortie pour améliorer artificiellement
+ce compteur ne constituerait pas une amélioration du découpage.
+
+#### Direction recommandée avant un autre apprentissage long
+
+1. Conserver une architecture convolutive et l’encodage d’image réutilisable,
+   mais préparer un conditionnement global issu du clic, des caractéristiques
+   d’image au point et de sa position, transmis au décodeur sur toute l’image.
+   Étudier aussi un contexte d’image plus large ; ne pas simplement augmenter
+   le nombre de paramètres du modèle courant.
+2. Tester d’abord sur des formes synthétiques à vérité exacte : grand objet
+   cliqué loin d’une extrémité et choix entre deux objets. Ces tests qualifient
+   l’interface et la portée du guidage, pas la qualité photographique. Les graines
+   de test synthétiques restent distinctes de celles d’apprentissage.
+3. Exiger une cohérence positive/négative des guides et une couverture sans remise
+   des objets train dans le prochain plan, puis figer le pilote avant de consulter
+   de nouveau cette petite validation. Ne pas sélectionner des variantes à répétition
+   sur les mêmes cinq photos.
+
+**Aucun nouvel apprentissage long n’est lancé par cette analyse.** Les photos et
+masques actuels restent utiles pour l’étape suivante ; aucune nouvelle prise n’est
+demandée pour diagnostiquer ce défaut de conception. Le GPU est disponible pour
+les futurs essais contrôlés, avec la limite numérique CPU/GPU déjà tracée.
+La page privée actuelle est
+`build-patch_detection/conv-cpu-pilot-20261119/review-20261119T134305Z/index.html`,
+également ouverte par `Start-B5-Resultats-CPU.cmd` dans le dossier du pilote.
+Elle distingue photo, masque humain, deux sorties CNN et témoin SAM ; les douze
+objets de validation sont présentés avant les 47 objets train.
