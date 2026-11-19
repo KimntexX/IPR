@@ -1,0 +1,436 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-11-19T13:31:19.735707+00:00",
+  "tool_sha256": "a330f965f4a74f9bd2b3a03ec434eda76bf81ea593d59d581d60a2dcf172c068",
+  "manifest_sha256": "6ee993b24615df5c22c9874bfa6d02247354232b638e39a8d8346653bc81c328",
+  "inputs": [
+    {
+      "path": "docs\\validation\\raw\\b5-conv-cpu-pilot-result-v001-1729-20261119T130701Z.json",
+      "sha256": "5807dca6698572970afe640c47039a91cf7501c4f0965ff044cfa8b658f373f3"
+    },
+    {
+      "path": "docs\\validation\\raw\\b5-conv-cpu-pilot-result-v001-2718-20261119T130701Z.json",
+      "sha256": "e1a1be4ec66321e3a62aba5ade5e342cce640c0758df801c75ecf2a5e01fc068"
+    }
+  ],
+  "baseline_sha256": "5c38bc9d25c3ac2e17fab55d6aded73b05bbaa0125d9a8dffe749898a27e7397",
+  "seeds": [
+    {
+      "seed": 1729,
+      "result_sha256": "5807dca6698572970afe640c47039a91cf7501c4f0965ff044cfa8b658f373f3",
+      "validation": {
+        "initial": {
+          "objects": 12,
+          "captures": 5,
+          "groups": 4,
+          "mean_object_iou": 0.1847020482038123,
+          "mean_capture_iou": 0.21429933788489736,
+          "mean_group_iou": 0.22717750526942815,
+          "per_capture": {
+            "b8da9c4c0a215a5550e4cca0": 0.3705811262829912,
+            "8d05c5e6c0e8062034249d52": 0.3386266266495601,
+            "6f63f25f1558390a6a449e25": 0.0367155997983871,
+            "4e63674a1877aefb76fc113f": 0.23969311308651026,
+            "77ad9056d3c6f68b159601cf": 0.08588022360703812
+          },
+          "per_group": {
+            "Canon EOS 60D|2025-07-12": 0.3705811262829912,
+            "Canon EOS R6 Mark III|2026-07-14": 0.3386266266495601,
+            "Canon EOS R6 Mark III|2026-07-21": 0.0367155997983871,
+            "Canon EOS R6 Mark III|2026-08-23": 0.1627866683467742
+          }
+        },
+        "128": {
+          "objects": 12,
+          "captures": 5,
+          "groups": 4,
+          "mean_object_iou": 0.25312063755424763,
+          "mean_capture_iou": 0.2418847736288193,
+          "mean_group_iou": 0.21596728997019576,
+          "per_capture": {
+            "b8da9c4c0a215a5550e4cca0": 0.06061595410004258,
+            "8d05c5e6c0e8062034249d52": 0.14839854033603803,
+            "6f63f25f1558390a6a449e25": 0.30929995718138914,
+            "4e63674a1877aefb76fc113f": 0.2697276625040375,
+            "77ad9056d3c6f68b159601cf": 0.42138175402258926
+          },
+          "per_group": {
+            "Canon EOS 60D|2025-07-12": 0.06061595410004258,
+            "Canon EOS R6 Mark III|2026-07-14": 0.14839854033603803,
+            "Canon EOS R6 Mark III|2026-07-21": 0.30929995718138914,
+            "Canon EOS R6 Mark III|2026-08-23": 0.34555470826331336
+          }
+        },
+        "256": {
+          "objects": 12,
+          "captures": 5,
+          "groups": 4,
+          "mean_object_iou": 0.24897126371406422,
+          "mean_capture_iou": 0.2369102736120947,
+          "mean_group_iou": 0.21440967050449092,
+          "per_capture": {
+            "b8da9c4c0a215a5550e4cca0": 0.05509207201478655,
+            "8d05c5e6c0e8062034249d52": 0.16635770973675537,
+            "6f63f25f1558390a6a449e25": 0.3092762142239118,
+            "4e63674a1877aefb76fc113f": 0.24876564258077022,
+            "77ad9056d3c6f68b159601cf": 0.40505972950424957
+          },
+          "per_group": {
+            "Canon EOS 60D|2025-07-12": 0.05509207201478655,
+            "Canon EOS R6 Mark III|2026-07-14": 0.16635770973675537,
+            "Canon EOS R6 Mark III|2026-07-21": 0.3092762142239118,
+            "Canon EOS R6 Mark III|2026-08-23": 0.3269126860425099
+          }
+        },
+        "512": {
+          "objects": 12,
+          "captures": 5,
+          "groups": 4,
+          "mean_object_iou": 0.25035965271005495,
+          "mean_capture_iou": 0.2752052125989798,
+          "mean_group_iou": 0.291140629074449,
+          "per_capture": {
+            "b8da9c4c0a215a5550e4cca0": 0.36023194151566945,
+            "8d05c5e6c0e8062034249d52": 0.4667351748195931,
+            "6f63f25f1558390a6a449e25": 0.12613185326543053,
+            "4e63674a1877aefb76fc113f": 0.23921277745164188,
+            "77ad9056d3c6f68b159601cf": 0.18371431594256404
+          },
+          "per_group": {
+            "Canon EOS 60D|2025-07-12": 0.36023194151566945,
+            "Canon EOS R6 Mark III|2026-07-14": 0.4667351748195931,
+            "Canon EOS R6 Mark III|2026-07-21": 0.12613185326543053,
+            "Canon EOS R6 Mark III|2026-08-23": 0.21146354669710296
+          }
+        },
+        "768": {
+          "objects": 12,
+          "captures": 5,
+          "groups": 4,
+          "mean_object_iou": 0.3312804349295915,
+          "mean_capture_iou": 0.3358134100766351,
+          "mean_group_iou": 0.3029983897987911,
+          "per_capture": {
+            "b8da9c4c0a215a5550e4cca0": 0.11671357243443964,
+            "8d05c5e6c0e8062034249d52": 0.3195909363783399,
+            "6f63f25f1558390a6a449e25": 0.3086155591943736,
+            "4e63674a1877aefb76fc113f": 0.3915602328414164,
+            "77ad9056d3c6f68b159601cf": 0.5425867495346062
+          },
+          "per_group": {
+            "Canon EOS 60D|2025-07-12": 0.11671357243443964,
+            "Canon EOS R6 Mark III|2026-07-14": 0.3195909363783399,
+            "Canon EOS R6 Mark III|2026-07-21": 0.3086155591943736,
+            "Canon EOS R6 Mark III|2026-08-23": 0.4670734911880113
+          }
+        },
+        "last": {
+          "objects": 12,
+          "captures": 5,
+          "groups": 4,
+          "mean_object_iou": 0.34595112115168125,
+          "mean_capture_iou": 0.3643432347339486,
+          "mean_group_iou": 0.3361011612735625,
+          "per_capture": {
+            "b8da9c4c0a215a5550e4cca0": 0.13749264581093307,
+            "8d05c5e6c0e8062034249d52": 0.4756099174674795,
+            "6f63f25f1558390a6a449e25": 0.25399055324034453,
+            "4e63674a1877aefb76fc113f": 0.41361388449029124,
+            "77ad9056d3c6f68b159601cf": 0.5410091726606947
+          },
+          "per_group": {
+            "Canon EOS 60D|2025-07-12": 0.13749264581093307,
+            "Canon EOS R6 Mark III|2026-07-14": 0.4756099174674795,
+            "Canon EOS R6 Mark III|2026-07-21": 0.25399055324034453,
+            "Canon EOS R6 Mark III|2026-08-23": 0.47731152857549297
+          }
+        }
+      },
+      "train_last": {
+        "objects": 47,
+        "captures": 8,
+        "groups": 8,
+        "mean_object_iou": 0.15809711766173765,
+        "mean_capture_iou": 0.29922149026481365,
+        "mean_group_iou": 0.29922149026481365,
+        "per_capture": {
+          "91c73b287612e2a7bc5a9cd5": 0.3089869537253531,
+          "fb58f00b034aff63a1965570": 0.23240093957881572,
+          "08c0b7f7029896810c795473": 0.23372638835557447,
+          "6331f3c15a23edf2992f9aa1": 0.5098830012378709,
+          "131d57cf984a7b1a53cc2ae4": 0.1330500483447555,
+          "ea0b7e70f0b9cb4d6fa701a9": 0.6440250060110604,
+          "867a077a1cc1e63730568d1f": 0.23092825619072585,
+          "4cacf00a6096b9cc6ccb6898": 0.10077132867435326
+        },
+        "per_group": {
+          "Canon EOS 60D|2025-01-11": 0.3089869537253531,
+          "Canon EOS 60D|2025-02-03": 0.23240093957881572,
+          "Canon EOS 60D|2025-03-02": 0.23372638835557447,
+          "Canon EOS 60D|2025-05-29": 0.5098830012378709,
+          "Canon EOS 60D|2025-05-31": 0.1330500483447555,
+          "Canon EOS R6 Mark III|2026-08-05": 0.6440250060110604,
+          "Canon EOS R6 Mark III|2026-08-25": 0.23092825619072585,
+          "Canon EOS R6 Mark III|2026-10-13": 0.10077132867435326
+        }
+      },
+      "wall_seconds": 756.8066332000308,
+      "peak_process_wset_bytes": 1437908992
+    },
+    {
+      "seed": 2718,
+      "result_sha256": "e1a1be4ec66321e3a62aba5ade5e342cce640c0758df801c75ecf2a5e01fc068",
+      "validation": {
+        "initial": {
+          "objects": 12,
+          "captures": 5,
+          "groups": 4,
+          "mean_object_iou": 0.0,
+          "mean_capture_iou": 0.0,
+          "mean_group_iou": 0.0,
+          "per_capture": {
+            "b8da9c4c0a215a5550e4cca0": 0.0,
+            "8d05c5e6c0e8062034249d52": 0.0,
+            "6f63f25f1558390a6a449e25": 0.0,
+            "4e63674a1877aefb76fc113f": 0.0,
+            "77ad9056d3c6f68b159601cf": 0.0
+          },
+          "per_group": {
+            "Canon EOS 60D|2025-07-12": 0.0,
+            "Canon EOS R6 Mark III|2026-07-14": 0.0,
+            "Canon EOS R6 Mark III|2026-07-21": 0.0,
+            "Canon EOS R6 Mark III|2026-08-23": 0.0
+          }
+        },
+        "128": {
+          "objects": 12,
+          "captures": 5,
+          "groups": 4,
+          "mean_object_iou": 0.027038308612892463,
+          "mean_capture_iou": 0.0260775492113523,
+          "mean_group_iou": 0.02513648498077826,
+          "per_capture": {
+            "b8da9c4c0a215a5550e4cca0": 0.0034886615165100263,
+            "8d05c5e6c0e8062034249d52": 0.035373366652361266,
+            "6f63f25f1558390a6a449e25": 0.031842105620593295,
+            "4e63674a1877aefb76fc113f": 0.015894670870044078,
+            "77ad9056d3c6f68b159601cf": 0.04378894139725283
+          },
+          "per_group": {
+            "Canon EOS 60D|2025-07-12": 0.0034886615165100263,
+            "Canon EOS R6 Mark III|2026-07-14": 0.035373366652361266,
+            "Canon EOS R6 Mark III|2026-07-21": 0.031842105620593295,
+            "Canon EOS R6 Mark III|2026-08-23": 0.029841806133648455
+          }
+        },
+        "256": {
+          "objects": 12,
+          "captures": 5,
+          "groups": 4,
+          "mean_object_iou": 0.27507650852485427,
+          "mean_capture_iou": 0.26728546653157115,
+          "mean_group_iou": 0.23115002165004217,
+          "per_capture": {
+            "b8da9c4c0a215a5550e4cca0": 0.08065865508989571,
+            "8d05c5e6c0e8062034249d52": 0.11808246696131605,
+            "6f63f25f1558390a6a449e25": 0.3140317184912699,
+            "4e63674a1877aefb76fc113f": 0.32627119766521273,
+            "77ad9056d3c6f68b159601cf": 0.4973832944501613
+          },
+          "per_group": {
+            "Canon EOS 60D|2025-07-12": 0.08065865508989571,
+            "Canon EOS R6 Mark III|2026-07-14": 0.11808246696131605,
+            "Canon EOS R6 Mark III|2026-07-21": 0.3140317184912699,
+            "Canon EOS R6 Mark III|2026-08-23": 0.411827246057687
+          }
+        },
+        "512": {
+          "objects": 12,
+          "captures": 5,
+          "groups": 4,
+          "mean_object_iou": 0.2878928450117973,
+          "mean_capture_iou": 0.28446547264985855,
+          "mean_group_iou": 0.24145293436009624,
+          "per_capture": {
+            "b8da9c4c0a215a5550e4cca0": 0.10453310059150346,
+            "8d05c5e6c0e8062034249d52": 0.09973330421848257,
+            "6f63f25f1558390a6a449e25": 0.3050297068214909,
+            "4e63674a1877aefb76fc113f": 0.3850995484176186,
+            "77ad9056d3c6f68b159601cf": 0.5279317032001973
+          },
+          "per_group": {
+            "Canon EOS 60D|2025-07-12": 0.10453310059150346,
+            "Canon EOS R6 Mark III|2026-07-14": 0.09973330421848257,
+            "Canon EOS R6 Mark III|2026-07-21": 0.3050297068214909,
+            "Canon EOS R6 Mark III|2026-08-23": 0.456515625808908
+          }
+        },
+        "768": {
+          "objects": 12,
+          "captures": 5,
+          "groups": 4,
+          "mean_object_iou": 0.2942693563668938,
+          "mean_capture_iou": 0.292040566572852,
+          "mean_group_iou": 0.2471042773547804,
+          "per_capture": {
+            "b8da9c4c0a215a5550e4cca0": 0.11851733326288547,
+            "8d05c5e6c0e8062034249d52": 0.092700747373995,
+            "6f63f25f1558390a6a449e25": 0.30541330533710276,
+            "4e63674a1877aefb76fc113f": 0.41036443930774047,
+            "77ad9056d3c6f68b159601cf": 0.5332070075825363
+          },
+          "per_group": {
+            "Canon EOS 60D|2025-07-12": 0.11851733326288547,
+            "Canon EOS R6 Mark III|2026-07-14": 0.092700747373995,
+            "Canon EOS R6 Mark III|2026-07-21": 0.30541330533710276,
+            "Canon EOS R6 Mark III|2026-08-23": 0.47178572344513836
+          }
+        },
+        "last": {
+          "objects": 12,
+          "captures": 5,
+          "groups": 4,
+          "mean_object_iou": 0.09337109393885652,
+          "mean_capture_iou": 0.09174425362194231,
+          "mean_group_iou": 0.08271386674386118,
+          "per_capture": {
+            "b8da9c4c0a215a5550e4cca0": 0.08873945477610119,
+            "8d05c5e6c0e8062034249d52": 0.012744915541649108,
+            "6f63f25f1558390a6a449e25": 0.10150529552342752,
+            "4e63674a1877aefb76fc113f": 0.13501952719466642,
+            "77ad9056d3c6f68b159601cf": 0.12071207507386733
+          },
+          "per_group": {
+            "Canon EOS 60D|2025-07-12": 0.08873945477610119,
+            "Canon EOS R6 Mark III|2026-07-14": 0.012744915541649108,
+            "Canon EOS R6 Mark III|2026-07-21": 0.10150529552342752,
+            "Canon EOS R6 Mark III|2026-08-23": 0.12786580113426688
+          }
+        }
+      },
+      "train_last": {
+        "objects": 47,
+        "captures": 8,
+        "groups": 8,
+        "mean_object_iou": 0.09362019933550826,
+        "mean_capture_iou": 0.1240945082795065,
+        "mean_group_iou": 0.1240945082795065,
+        "per_capture": {
+          "91c73b287612e2a7bc5a9cd5": 0.09840599663451083,
+          "fb58f00b034aff63a1965570": 0.03963364798988596,
+          "08c0b7f7029896810c795473": 0.10422245378687803,
+          "6331f3c15a23edf2992f9aa1": 0.018811656527893333,
+          "131d57cf984a7b1a53cc2ae4": 0.021694757388302753,
+          "ea0b7e70f0b9cb4d6fa701a9": 0.5046244913059563,
+          "867a077a1cc1e63730568d1f": 0.11334972621874631,
+          "4cacf00a6096b9cc6ccb6898": 0.09201333638387837
+        },
+        "per_group": {
+          "Canon EOS 60D|2025-01-11": 0.09840599663451083,
+          "Canon EOS 60D|2025-02-03": 0.03963364798988596,
+          "Canon EOS 60D|2025-03-02": 0.10422245378687803,
+          "Canon EOS 60D|2025-05-29": 0.018811656527893333,
+          "Canon EOS 60D|2025-05-31": 0.021694757388302753,
+          "Canon EOS R6 Mark III|2026-08-05": 0.5046244913059563,
+          "Canon EOS R6 Mark III|2026-08-25": 0.11334972621874631,
+          "Canon EOS R6 Mark III|2026-10-13": 0.09201333638387837
+        }
+      },
+      "wall_seconds": 691.3053252999671,
+      "peak_process_wset_bytes": 1451892736
+    }
+  ],
+  "witnesses": {
+    "color": {
+      "objects": 12,
+      "captures": 5,
+      "groups": 4,
+      "mean_object_iou": 0.2940369070718081,
+      "mean_capture_iou": 0.33002171350962234,
+      "mean_group_iou": 0.31833117322303284,
+      "per_capture": {
+        "b8da9c4c0a215a5550e4cca0": 0.30237523364884955,
+        "8d05c5e6c0e8062034249d52": 0.4800527097045645,
+        "4e63674a1877aefb76fc113f": 0.24446041062621537,
+        "77ad9056d3c6f68b159601cf": 0.5091073386857455,
+        "6f63f25f1558390a6a449e25": 0.11411287488273678
+      },
+      "per_group": {
+        "Canon EOS 60D|2025-07-12": 0.30237523364884955,
+        "Canon EOS R6 Mark III|2026-07-14": 0.4800527097045645,
+        "Canon EOS R6 Mark III|2026-08-23": 0.37678387465598046,
+        "Canon EOS R6 Mark III|2026-07-21": 0.11411287488273678
+      }
+    },
+    "combined": {
+      "objects": 12,
+      "captures": 5,
+      "groups": 4,
+      "mean_object_iou": 0.2996885213397754,
+      "mean_capture_iou": 0.3437147840742571,
+      "mean_group_iou": 0.33357516870133624,
+      "per_capture": {
+        "b8da9c4c0a215a5550e4cca0": 0.4672109267600734,
+        "8d05c5e6c0e8062034249d52": 0.40325929481196393,
+        "4e63674a1877aefb76fc113f": 0.24314057378657772,
+        "77ad9056d3c6f68b159601cf": 0.5254059173453034,
+        "6f63f25f1558390a6a449e25": 0.07955720766736699
+      },
+      "per_group": {
+        "Canon EOS 60D|2025-07-12": 0.4672109267600734,
+        "Canon EOS R6 Mark III|2026-07-14": 0.40325929481196393,
+        "Canon EOS R6 Mark III|2026-08-23": 0.38427324556594056,
+        "Canon EOS R6 Mark III|2026-07-21": 0.07955720766736699
+      }
+    },
+    "luminance": {
+      "objects": 12,
+      "captures": 5,
+      "groups": 4,
+      "mean_object_iou": 0.26372570480513197,
+      "mean_capture_iou": 0.299487486680218,
+      "mean_group_iou": 0.30964664504486045,
+      "per_capture": {
+        "b8da9c4c0a215a5550e4cca0": 0.49158278603516836,
+        "8d05c5e6c0e8062034249d52": 0.4032361454929234,
+        "4e63674a1877aefb76fc113f": 0.2525776095009088,
+        "77ad9056d3c6f68b159601cf": 0.26512409694238775,
+        "6f63f25f1558390a6a449e25": 0.08491679542970176
+      },
+      "per_group": {
+        "Canon EOS 60D|2025-07-12": 0.49158278603516836,
+        "Canon EOS R6 Mark III|2026-07-14": 0.4032361454929234,
+        "Canon EOS R6 Mark III|2026-08-23": 0.25885085322164825,
+        "Canon EOS R6 Mark III|2026-07-21": 0.08491679542970176
+      }
+    },
+    "sam21_tiny": {
+      "objects": 12,
+      "captures": 5,
+      "groups": 4,
+      "mean_object_iou": 0.8913417985074057,
+      "mean_capture_iou": 0.9153616962581715,
+      "mean_group_iou": 0.9064962239794245,
+      "per_capture": {
+        "b8da9c4c0a215a5550e4cca0": 0.9661376647310123,
+        "8d05c5e6c0e8062034249d52": 0.9377813360599496,
+        "4e63674a1877aefb76fc113f": 0.9576910972270827,
+        "77ad9056d3c6f68b159601cf": 0.9439560735192364,
+        "6f63f25f1558390a6a449e25": 0.7712423097535769
+      },
+      "per_group": {
+        "Canon EOS 60D|2025-07-12": 0.9661376647310123,
+        "Canon EOS R6 Mark III|2026-07-14": 0.9377813360599496,
+        "Canon EOS R6 Mark III|2026-08-23": 0.9508235853731595,
+        "Canon EOS R6 Mark III|2026-07-21": 0.7712423097535769
+      }
+    }
+  },
+  "metric_domain": "512 letterbox, unknown excluded; not native IoU",
+  "checkpoint_selection": "Last only fixed in advance; milestones are descriptive",
+  "limits": [
+    "Two seeds are two runs, not two independent photo corpora",
+    "Only five validation captures/four session groups; no broad generalization or significance claim",
+    "No hyperparameter selection or final-test use"
+  ]
+}
