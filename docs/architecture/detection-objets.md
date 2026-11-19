@@ -1,6 +1,6 @@
 # B5 — préparation de la détection de formes et d'objets
 
-État au 18 novembre 2026 : **D1 intégré ; D2 exploratoire et corpus manuel en cours**, sans
+État au 19 novembre 2026 : **D1 intégré ; D2 exploratoire, 59 références de pilote et chaîne d’apprentissage testée**, sans
 qualification naturelle ni intégration neuronale B5 dans IPR. Précise le
 [lot B5 de la feuille de route](roadmap-beta.md#8-b5--réseaux-de-détection-des-formes-et-des-objets).
 Branche proposée : `patch_detection`, moteur d'abord, panneau sur une branche enfant.
@@ -284,3 +284,24 @@ prépare 27 références supplémentaires sur 12 photos, sans téléchargement d
 Le calendrier d’apprentissage, le chargeur final et l’export ONNX ne sont pas
 annoncés terminés : ils suivent la réception et l’audit de ces références.
 SAM reste le témoin figé. Aucun raccordement de production n’est effectué.
+
+
+## Réception du lot et état opérationnel — 19 novembre 2026
+
+Le [lot figé](../validation/raw/b5-conv-pilot-input-v001-20261119T125017Z.json) contient 47 masques train
+sur huit prises et 12 validation sur cinq prises/quatre groupes. Le garde-fou
+minimal passe ; la qualification reste exploratoire. Les contours humains sont
+conservés, y compris les intentions de regroupement explicitement enregistrées.
+La segmentation d’instance désignée tolère des catégories inconnues ; les futurs
+préfiltres sémantiques demandent encore des catégories et inventaires adaptés.
+
+`tests/conv_segmentation_data.py` prépare images et masques à proportions
+conservées, avec padding incertain et sans rectification de clic depuis la vérité.
+Il équilibre le tirage par prise. Les entrées passent à 512 pixels ; un raffinement
+local à meilleure résolution reste nécessaire à étudier pour les petits détails.
+`tests/study_conv_segmentation_smoke.py` vérifie maintenant la boucle réelle,
+avec budgets mémoire/temps et sauvegarde de l’état. Un
+[contrôle de 32 pas](../validation/raw/b5-conv-smoke-result-v001-20261119T125220Z.json) s’achève sans erreur
+technique, mais ses sorties restent mauvaises. Il ne valide pas la qualité du
+réseau ni une comparaison avec SAM. Le pilote comparatif plus long et l’export
+ONNX restent à préparer ; aucune intégration de ce modèle dans IPR.

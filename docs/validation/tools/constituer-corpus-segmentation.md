@@ -851,3 +851,24 @@ Des jours différents ne prouvent pas à eux seuls l’indépendance des cadrage
 une scène dupliquée entre train et validation impose une révision du plan avant
 calcul. Aucune photo du test final n’a été ajoutée. Aucune nouvelle prise de vue
 n’est nécessaire pour ce lot ; la collecte suivante dépendra du bilan du pilote.
+
+
+## 25. Lot reçu — 19 novembre 2026
+
+Les masques des douze photos ont été retrouvés et contrôlés techniquement :
+**ne pas les refaire**. Avec 9440, 59 références sont retenues pour le premier
+pilote, 47 train et 12 validation. L’arrière-plan supplémentaire du chien reste
+conservé dans le corpus et hors de ce pilote. Les catégories non renseignées ne
+bloquent pas la première segmentation ; elles seront nécessaires plus tard pour
+reconnaître les classes et proposer les préfiltres.
+
+Les descriptions de regroupement enregistrées (volume avec prises, grappe avec
+parties fanées, deux balles de paille) sont conservées telles quelles et signalées
+dans le manifeste ; elles ne sont pas présentées comme les anciennes cibles
+strictes. Il n’y a pas de nouvelle série de photos à fournir pour le contrôle
+technique suivant. La grande bleue de 9440 reste une confirmation indépendante,
+hors des 59 références, sans bloquer ce premier pilote.
+Le [bilan de réception](../raw/b5-conv-mask-receipt-v001-20261119T124640Z.json) contient les preuves ;
+`build-patch_detection/conv-receipt-20261119/index.html` montre les masques humains
+reçus. Le réseau a seulement passé un contrôle technique de 32 pas ; il n’est
+pas encore capable d’un découpage qualifié.

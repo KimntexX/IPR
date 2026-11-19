@@ -1555,3 +1555,75 @@ confirmées et distinctes. Cette quantité amorce un pilote, pas une qualificati
 généraliste. Le guide §24 et la page privée
 `build-patch_detection/conv-model-v001/index.html` détaillent les objets et les
 exclusions. Les scènes proches entre séances restent à auditer avant apprentissage.
+
+
+### 19 novembre 2026 — Réception des masques, qualification du chargeur et premier contrôle d’apprentissage
+
+L’utilisateur annonce la fin des annotations. L’export standard reçoit **60 masques
+relus** ; les douze photos demandées contiennent 28 masques, soit les 27 objets
+attendus et un arrière-plan supplémentaire sur 0278. Les 32 références de 9440
+restent identiques par empreinte. La grande bleue corrigée et le groupe historique
+en brouillon restent hors de l’export relu. Les originaux ne sont pas modifiés.
+
+La [réception native](../raw/b5-conv-mask-receipt-v001-20261119T124640Z.json) vérifie sur les 28
+nouveaux masques les empreintes, dimensions, étiquettes 0/128/255, nombres de pixels,
+boîtes de premier plan et cohérence des guides. Aucun de ces contrôles ne détecte
+de défaut technique. Le premier script de vérification a pris à tort les comptes
+de pixels pour un scalaire ; la lecture est corrigée vers le dictionnaire courant
+fond/incertain/objet et protégée par deux tests, sans modifier les annotations.
+La lecture visuelle d’ensemble et de quelques détails ne constitue pas une
+certification indépendante de chaque pixel du contour.
+
+Le [manifeste du pilote](../raw/b5-conv-pilot-input-v001-20261119T125017Z.json) retient **59 références** :
+47 masques de huit prises/huit groupes train et 12 masques de cinq prises/quatre
+groupes validation. L’arrière-plan relatif au chien est conservé dans le corpus,
+mais exclu de ce premier pilote d’objet désigné. Aucune catégorie n’est réécrite :
+24 masques sont sans catégorie, ce qui convient à une segmentation sans classe.
+Ils ne permettent pas à eux seuls d’entraîner une reconnaissance sémantique.
+
+L’intention décrite et relue par l’utilisateur fait autorité. Quatre écarts au plan
+initial sont consignés : le volume 4330 inclut ses prises, la petite prise de pied
+est une autre cible que la grande prise initialement demandée, la grappe de fleurs
+inclut les parties fanées et deux balles de paille sont regroupées. Ce sont des
+cibles redéfinies, pas une exécution exacte du protocole initial ; ne pas mesurer
+ces masques contre l’ancien objet ou changer silencieusement leurs contours.
+Ces groupements rendent aussi explicite l’ambiguïté possible d’un seul clic pour
+le modèle mono-masque. Le seuil minimal de groupes est franchi ; il ne prouve
+ni indépendance parfaite des lieux entre séances ni généralisation.
+
+Le [chargeur](../raw/b5-conv-loader-qualification-v001-20261119T125017Z.json) accepte les 59 objets à 512 pixels :
+profil RGB converti par le lecteur existant, orientation préservée, proportions
+conservées, masque natif réduit au plus proche voisin, padding étiqueté incertain.
+Les clics sont transformés par la même géométrie et **jamais déplacés à partir de
+la vérité**. Une disparition d’objet ou un guide devenu incompatible serait refusé.
+Le cache du chargeur contient les RGB préparés, pas des activations d’encodeur
+réutilisées entre mises à jour des poids. Trois tests couvrent géométrie, padding,
+petits objets et tirage équilibré par prise. Le tirage donne un tour à chaque
+prise, puis à l’un de ses objets : les 32 masques de 9440 ne pèsent pas 32 photos.
+
+Le [plan figé](../raw/b5-conv-smoke-plan-v001-20261119T125220Z.json) et son
+[résultat](../raw/b5-conv-smoke-result-v001-20261119T125220Z.json) décrivent un **contrôle technique de 32 pas**,
+à partir de zéro, graine 1729, Adam 0,001, batch 1, F32/CPU quatre threads.
+Les pertes et gradients restent finis, la sauvegarde modèle/optimiseur est écrite.
+Le calcul complet dure 42,96 s, pic processus 1 363,16 Mio ; limites de 600 s et
+3 Gio par processus, interruption au prochain contrôle si la RAM globale atteint
+92 %. Quinze objets distincts sont tirés pendant ces 32 pas, pas les 47.
+L’annulation avant chargement, le refus du test final et l’exclusion de l’incertain
+dans les métriques sont protégés par trois autres tests.
+
+Les IoU de validation restent des mesures sur la grille **512 avec padding**,
+pas des IoU natives, et ne sont pas comparées aux précédentes valeurs SAM à 1024.
+La moyenne par objet passe de 0,1847 au hasard initial à 0,0111 au dernier pas ;
+la moyenne des moyennes par photo de 0,2143 à 0,0120. Ces sorties sont mauvaises :
+**aucun gain de découpage n’est établi et aucun modèle n’est livré**. Trente-deux
+pas ont pour rôle de vérifier la chaîne, pas d’établir convergence, capacité ou
+insuffisance de cette architecture. Aucun hyperparamètre ni checkpoint n’est
+sélectionné grâce à la validation. Le checkpoint technique reste hors Git.
+
+La prochaine expérience doit geler un apprentissage plus long et ses témoins à
+résolution comparable, avant lecture des résultats, avec mesures par prise et
+par groupe, petits objets, contours et regroupements. Ne pas modifier la perte
+ou l’architecture seulement pour faire remonter ces douze scores de validation.
+Le test final reste fermé. Aucun poids tiers téléchargé ni rendu IPR modifié.
+Le bilan privé `build-patch_detection/conv-receipt-20261119/index.html` présente
+les masques humains reçus, jamais des sorties du modèle entraîné.
