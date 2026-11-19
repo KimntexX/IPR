@@ -28,6 +28,16 @@ class ConvolutionalDataTests(unittest.TestCase):
             self.assertEqual({rows[next(sampler)]['capture_id'] for _ in range(3)}, {'a','b','c'})
         with self.assertRaises(ValueError):next(photo_balanced_indices([{'split':'validation'}],1))
 
+    def test_object_cycles_without_replacement_preserve_photo_balance(self):
+        rows = [{'split':'train','capture_id':'a'} for _ in range(30)]
+        rows += [{'split':'train','capture_id':'b'},{'split':'train','capture_id':'c'}]
+        stream = photo_balanced_indices(rows,1729)
+        cycle = [next(stream) for _ in range(90)]
+        self.assertEqual(sorted(i for i in cycle if i < 30), list(range(30)))
+        self.assertEqual(cycle.count(30),30);self.assertEqual(cycle.count(31),30)
+        repeated = photo_balanced_indices(rows,1729)
+        self.assertEqual(cycle,[next(repeated) for _ in range(90)])
+
 
 if __name__ == '__main__':
     unittest.main()

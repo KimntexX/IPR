@@ -57,15 +57,19 @@ def load_example(row, side, rgb_cache):
 
 
 def photo_balanced_indices(rows, seed):
-    """Each capture gets one turn per cycle, then one of its objects is sampled."""
+    """Each capture gets one turn per cycle; its objects cycle without replacement."""
     if not rows or any(r['split'] != 'train' for r in rows):
         raise ValueError('Only a nonempty train partition may be sampled')
     groups = {}
     for i, row in enumerate(rows):
         groups.setdefault(row['capture_id'], []).append(i)
     rng = random.Random(seed)
+    remaining = {capture: [] for capture in groups}
     while True:
         captures = sorted(groups)
         rng.shuffle(captures)
         for capture in captures:
-            yield rng.choice(groups[capture])
+            if not remaining[capture]:
+                remaining[capture] = list(groups[capture])
+                rng.shuffle(remaining[capture])
+            yield remaining[capture].pop()

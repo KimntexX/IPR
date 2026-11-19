@@ -45,9 +45,9 @@ def run(output):
             actual = gpu(data_gpu[0],data_gpu[1]).cpu()
         result['forward_max_abs_error'] = float((expected-actual).abs().max())
         result['forward_matches'] = bool(torch.allclose(expected,actual,atol=2e-5,rtol=1e-3))
-        segmentation_loss(cpu(image,guides),target).backward()
+        segmentation_loss(cpu(image,guides),target,guides).backward()
         try:
-            segmentation_loss(gpu(data_gpu[0],data_gpu[1]),data_gpu[2]).backward()
+            segmentation_loss(gpu(data_gpu[0],data_gpu[1]),data_gpu[2],data_gpu[1]).backward()
             result['strict_deterministic_backward'] = True
         except RuntimeError as exc:
             result['strict_deterministic_backward'] = False
@@ -56,7 +56,7 @@ def run(output):
             # Diagnose the same mathematical model without a deterministic guarantee.
             # This does not authorize changing the running CPU study or future plans.
             torch.use_deterministic_algorithms(False)
-            segmentation_loss(gpu(data_gpu[0],data_gpu[1]),data_gpu[2]).backward()
+            segmentation_loss(gpu(data_gpu[0],data_gpu[1]),data_gpu[2],data_gpu[1]).backward()
         grad_errors=[];matches=[]
         for a,b in zip(cpu.parameters(),gpu.parameters()):
             if a.grad is None or b.grad is None or not torch.isfinite(b.grad).all():

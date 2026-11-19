@@ -10,7 +10,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 from click_segmentation import sha256, write_json
 from conv_segmentation_data import load_example
-from prompted_conv_segmenter import PromptedConvSegmenter, prompt_maps
+from prompted_conv_segmenter import MODEL_ID, PromptedConvSegmenter, prompt_maps
 
 
 def overlay(rgb, mask):
@@ -32,6 +32,8 @@ def run(runs_path, baseline_path, output, assets):
         if result['completion']!='complete':raise ValueError('Completed seed required')
         if sha256(result['checkpoint'])!=result['checkpoint_sha256']:raise ValueError('Checkpoint changed')
         checkpoint=torch.load(result['checkpoint'],map_location='cpu',weights_only=True)
+        if checkpoint.get('model_id') != MODEL_ID:
+            raise ValueError('Checkpoint architecture differs; use its recorded Git source revision')
         model=PromptedConvSegmenter().eval();model.load_state_dict(checkpoint['model']);models.append(model)
         results.append(result)
         exposure.append(collections.Counter(r['object_id'] for r in result['steps']))
@@ -58,7 +60,7 @@ def run(runs_path, baseline_path, output, assets):
                     'predicted_pixels':int((pred&valid).sum()),'intersection':intersection,'union':union,
                     'iou_512_letterbox':intersection/union if union else None})
             panels=[Image.fromarray(rgb),overlay(rgb,target)]+[overlay(rgb,p) for p in predictions]
-            labels=['Photo','Reference humaine','CNN 1729','CNN 2718']
+            labels=['Photo','Reference humaine']+['CNN '+str(e['seed']) for e in entries]
             if row['object_id'] in sam:
                 item=sam[row['object_id']]
                 if sha256(item['prediction'])!=item['prediction_sha256']:raise ValueError('Witness prediction changed')

@@ -10,7 +10,7 @@ import torch
 
 from click_segmentation import sha256, write_json
 from conv_segmentation_data import load_example, photo_balanced_indices
-from prompted_conv_segmenter import PromptedConvSegmenter, segmentation_loss
+from prompted_conv_segmenter import MODEL_ID, PromptedConvSegmenter, segmentation_loss
 from segmentation_learning_preflight import audit_partition
 
 
@@ -99,7 +99,7 @@ def run(plan_path, output):
             rgb, truth, guides = (t.to(device) for t in (rgb, truth, guides))
             model.train()
             optimizer.zero_grad(set_to_none=True)
-            loss = segmentation_loss(model(rgb, guides), truth)
+            loss = segmentation_loss(model(rgb, guides), truth, guides)
             if not torch.isfinite(loss):
                 raise ValueError('Nonfinite training loss')
             loss.backward()
@@ -126,11 +126,13 @@ def run(plan_path, output):
         checkpoint = assets/'pilot-last.pt'
         with checkpoint.open('xb') as stream:
             torch.save({'model': model.state_dict(), 'optimizer': optimizer.state_dict(),
+                        'model_id': MODEL_ID,
                         'completed_steps': len(losses), 'torch_rng': torch.get_rng_state(),
                         'seed': plan['seed'], 'manifest_sha256': plan['manifest_sha256']}, stream)
     result = {'schema_version': 1, 'created_utc': datetime.datetime.now(datetime.timezone.utc).isoformat(),
               'completion': status, 'error': error, 'plan_sha256': sha256(plan_path),
               'manifest_sha256': sha256(manifest), 'torch': torch.__version__, 'device': device,
+              'model_id': MODEL_ID,
               'code_sha256': code_hashes,
               'training_started': bool(losses), 'completed_steps': len(losses), 'steps': losses,
               'trained_unique_objects': len(set(trained_objects)), 'validation': evaluations,
