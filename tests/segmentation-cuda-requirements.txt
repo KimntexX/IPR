@@ -1,0 +1,8 @@
+# Isolated B5 CUDA preparation; never install into the running CPU environment.
+# Official PyTorch 2.9.1 wheel, CUDA 12.8, CPython 3.14 Windows x64.
+--extra-index-url https://download.pytorch.org/whl/cu128
+torch==2.9.1+cu128
+torchvision==0.24.1+cu128
+numpy==2.5.4
+pillow==13.0.0
+psutil==7.2.2

@@ -5,7 +5,7 @@ import tempfile
 import unittest
 import torch
 from click_segmentation import sha256
-from study_conv_segmentation_smoke import run, evaluate
+from study_conv_segmentation import run, evaluate
 
 
 class SmokeRunnerTests(unittest.TestCase):
@@ -20,6 +20,7 @@ class SmokeRunnerTests(unittest.TestCase):
         plan = folder/'plan.json'
         plan.write_text(json.dumps({'manifest': str(manifest), 'manifest_sha256': sha256(manifest),
             'steps': 1, 'threads': 1, 'side': 512, 'seed': 1729, 'learning_rate': .001,
+            'device': 'cpu', 'evaluation_steps': [],
             'asset_directory': str(folder/'assets'), 'cancel_flag': str(flag),
             'max_wall_seconds': 60, 'max_rss_bytes': 3*1024**3}), encoding='utf-8')
         return plan, folder/'result.json'

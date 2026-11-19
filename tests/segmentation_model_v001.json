@@ -3,7 +3,12 @@
   "model_id": "ipr-prompted-conv-v001",
   "implementation": "prompted_conv_segmenter.PromptedConvSegmenter",
   "width": 24,
-  "channels": [24, 48, 96, 192],
+  "channels": [
+    24,
+    48,
+    96,
+    192
+  ],
   "parameters": 1765969,
   "initialization": "from scratch, PyTorch Conv2d default, seed 1729",
   "image_input": "N,3,H,W, EXIF-oriented sRGB encoded float32 in [0,1]",
@@ -11,16 +16,24 @@
   "guide_radius_pixels": 4,
   "image_cache": "four encoder feature maps, independent of clicks",
   "output": "N,1,H,W binary mask logits",
-  "loss": {"binary_cross_entropy": 0.5, "soft_dice": 0.5, "ignore_label": 128},
-  "technical_checks_only": {"synthetic_forward_side": 512, "precision": "float32", "cpu_threads": 4},
-  "real_training_authorized_by_data": false,
+  "loss": {
+    "binary_cross_entropy": 0.5,
+    "soft_dice": 0.5,
+    "ignore_label": 128
+  },
+  "technical_checks_only": {
+    "synthetic_forward_side": 512,
+    "precision": "float32",
+    "cpu_threads": 4
+  },
   "learning_gate": "segmentation_learning_preflight.py plus reviewed source/group and target audits",
-  "training_schedule": "Not frozen: requires completion of independent reviewed pilot references before learning",
+  "training_schedule": "Defined by immutable per-campaign plans; CPU first pilot is 1024 steps per seed, 1729 and 2718",
   "limits": [
     "Untrained prototype, no quality claim",
     "One output: no multimask or calibrated confidence",
     "No local high-resolution refinement yet",
     "No semantic recognition or automatic category prefilter",
     "No production integration or ONNX qualification"
-  ]
+  ],
+  "reviewed_manifest_required": true
 }

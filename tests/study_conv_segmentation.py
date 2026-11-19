@@ -1,7 +1,8 @@
-"""Frozen, bounded real-data learning smoke test. Not a model quality experiment."""
+"""Frozen, bounded convolutional B5 learning pilot; no final-test access."""
 import argparse
 import datetime
 import json
+import os
 from pathlib import Path
 import time
 import psutil
@@ -13,11 +14,12 @@ from prompted_conv_segmenter import PromptedConvSegmenter, segmentation_loss
 from segmentation_learning_preflight import audit_partition
 
 
-def evaluate(model, examples, rows):
+def evaluate(model, examples, rows, device='cpu'):
     records = []
     model.eval()
     with torch.inference_mode():
         for row, (rgb, truth, guides) in zip(rows, examples):
+            rgb, truth, guides = (t.to(device) for t in (rgb, truth, guides))
             logits = model(rgb, guides)
             if not torch.isfinite(logits).all():
                 raise ValueError('Nonfinite validation output')
@@ -44,13 +46,24 @@ def run(plan_path, output):
         raise ValueError('No final-test input allowed')
     if not audit_partition(rows)['can_run_exploratory_training']:
         raise ValueError('Independent reviewed groups required')
-    if not 1 <= plan['steps'] <= 64 or not 1 <= plan['threads'] <= 4 or plan['side'] != 512:
-        raise ValueError('Technical pilot budget exceeded')
+    if not 1 <= plan['steps'] <= 2048 or not 1 <= plan['threads'] <= 4 or plan['side'] != 512:
+        raise ValueError('Pilot budget exceeded')
+    device = plan['device']
+    if device not in ('cpu', 'cuda'):
+        raise ValueError('Expected explicit CPU or CUDA device')
+    if device == 'cuda' and not torch.cuda.is_available():
+        raise ValueError('CUDA is unavailable in this environment')
+    os.environ.setdefault('CUBLAS_WORKSPACE_CONFIG', ':4096:8')
+    code_hashes = {n: sha256(Path(__file__).with_name(n)) for n in
+                   ['study_conv_segmentation.py', 'conv_segmentation_data.py', 'prompted_conv_segmenter.py']}
     assets = Path(plan['asset_directory'])
     assets.mkdir(exist_ok=False)
     torch.set_num_threads(plan['threads'])
     torch.manual_seed(plan['seed'])
     torch.use_deterministic_algorithms(True)
+    if device == 'cuda':
+        torch.backends.cuda.matmul.allow_tf32 = False
+        torch.backends.cudnn.allow_tf32 = False
     process = psutil.Process()
     losses, evaluations = [], {}
     model = optimizer = None
@@ -75,14 +88,15 @@ def run(plan_path, output):
             for row in source:
                 check_budget()
                 destination.append(load_example(row, plan['side'], cache))
-        model = PromptedConvSegmenter(width=24)
+        model = PromptedConvSegmenter(width=24).to(device)
         optimizer = torch.optim.Adam(model.parameters(), lr=plan['learning_rate'])
-        evaluations['initial'] = evaluate(model, validation_examples, validation)
+        evaluations['initial'] = evaluate(model, validation_examples, validation, device)
         sampler = photo_balanced_indices(train, plan['seed'])
         for step in range(plan['steps']):
             check_budget()
             i = next(sampler)
             rgb, truth, guides = train_examples[i]
+            rgb, truth, guides = (t.to(device) for t in (rgb, truth, guides))
             model.train()
             optimizer.zero_grad(set_to_none=True)
             loss = segmentation_loss(model(rgb, guides), truth)
@@ -96,21 +110,28 @@ def run(plan_path, output):
             losses.append({'step': step+1, 'object_id': train[i]['object_id'],
                            'capture_id': train[i]['capture_id'], 'loss': float(loss.detach()),
                            'wall_seconds': time.perf_counter()-started})
-            print('step', step+1, 'loss', round(losses[-1]['loss'], 5), flush=True)
-        evaluations['last'] = evaluate(model, validation_examples, validation)
+            if (step+1) % 32 == 0 or step == 0:
+                print('step', step+1, 'loss', round(losses[-1]['loss'], 5), flush=True)
+                (assets/'progress.json').write_text(json.dumps({'completed_steps':len(losses),
+                    'wall_seconds':time.perf_counter()-started,'loss':losses[-1]['loss']}),encoding='utf-8')
+            if (step+1) in plan['evaluation_steps']:
+                evaluations[str(step+1)] = evaluate(model, validation_examples, validation, device)
+        evaluations['last'] = evaluate(model, validation_examples, validation, device)
+        evaluations['train_last'] = evaluate(model, train_examples, train, device)
+        if any(sha256(Path(__file__).with_name(n)) != digest for n,digest in code_hashes.items()):
+            raise RuntimeError('Source code changed while the experiment ran')
     except Exception as exc:
         status, error = 'incomplete', type(exc).__name__+': '+str(exc)
     if model is not None and optimizer is not None:
-        checkpoint = assets/'technical-last.pt'
+        checkpoint = assets/'pilot-last.pt'
         with checkpoint.open('xb') as stream:
             torch.save({'model': model.state_dict(), 'optimizer': optimizer.state_dict(),
                         'completed_steps': len(losses), 'torch_rng': torch.get_rng_state(),
                         'seed': plan['seed'], 'manifest_sha256': plan['manifest_sha256']}, stream)
     result = {'schema_version': 1, 'created_utc': datetime.datetime.now(datetime.timezone.utc).isoformat(),
               'completion': status, 'error': error, 'plan_sha256': sha256(plan_path),
-              'manifest_sha256': sha256(manifest), 'torch': torch.__version__, 'device': 'cpu',
-              'code_sha256': {n: sha256(Path(__file__).with_name(n)) for n in
-                             ['study_conv_segmentation_smoke.py', 'conv_segmentation_data.py', 'prompted_conv_segmenter.py']},
+              'manifest_sha256': sha256(manifest), 'torch': torch.__version__, 'device': device,
+              'code_sha256': code_hashes,
               'training_started': bool(losses), 'completed_steps': len(losses), 'steps': losses,
               'trained_unique_objects': len(set(trained_objects)), 'validation': evaluations,
               'wall_seconds': time.perf_counter()-started,
@@ -118,10 +139,10 @@ def run(plan_path, output):
               'checkpoint': str(checkpoint) if checkpoint else None,
               'checkpoint_sha256': sha256(checkpoint) if checkpoint else None,
               'validation_used_for_selection': False, 'final_test_opened': False,
-              'limits': ['Technical learning-pipeline check only, too few steps for quality/convergence conclusions',
+              'limits': ['Exploratory pilot on a small reviewed corpus, no broad generalization conclusion',
                          'Validation IoU is on the 512 letterbox grid, not native and not comparable to earlier SAM scores',
                          'No hyperparameter or checkpoint selection from validation',
-                         'Checkpoint is for diagnosis, no production integration']}
+                         'Last checkpoint fixed in advance, no production integration']}
     write_json(output, result)
     return result
 
