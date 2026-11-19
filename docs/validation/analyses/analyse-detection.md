@@ -1813,3 +1813,110 @@ La page privée actuelle est
 également ouverte par `Start-B5-Resultats-CPU.cmd` dans le dossier du pilote.
 Elle distingue photo, masque humain, deux sorties CNN et témoin SAM ; les douze
 objets de validation sont présentés avant les 47 objets train.
+
+
+### 19 novembre 2026 — Recommandation implémentée : v002 global, qualification fonctionnelle et pilote photo
+
+L’utilisateur autorise la mise en place de la recommandation. Le modèle courant
+est remplacé par `ipr-prompted-conv-v002`, **2 178 273 paramètres**, avec une
+pyramide d’image réutilisable, des coordonnées, un contexte convolutif élargi et
+un descripteur global des clics transmis au décodeur entier. Le premier modèle
+local n’est pas conservé comme chemin d’exécution ; ses preuves et sources restent
+historiques dans Git. La perte ajoute un terme de cohérence des clics (poids 0,2),
+les deux termes de région étant chacun à 0,4. Aucun point n’est forcé après inférence.
+Le sampler conserve l’équilibrage photo et couvre les objets sans remise.
+
+#### Contrôle synthétique prospectif
+
+Les critères sont gelés **avant les résultats** : IoU moyenne ≥0,90, pire cas
+≥0,75, rappel des parties de l’objet à au moins 128 pixels du clic ≥0,90,
+100 % des positifs et négatifs respectés. Les deux dernières initialisations
+1729/2718 doivent passer, sans sélection d’un meilleur jalon. Images 256×256,
+rectangles verticaux/horizontaux, une ou deux instances, distracteurs de couleur
+identique dans une partie des cas. Le contrôle réservé contient 80 exemples sur
+48 scènes (32 paires sur un même RGB et 16 scènes simples), graine 900001 distincte
+des flux train `100000+seed`. Ces formes contrôlent la portée et la géométrie,
+pas le bruit, les ombres réelles ou la qualité des photographies.
+
+Le [premier essai](../raw/b5-global-prompt-gate-result-v001-20261119T172731Z.json)
+s’arrête sur le garde-fou RAM avant les pas d’optimisation. Il est conservé comme
+incomplet, jamais présenté comme un échec ou succès de segmentation. Le jeu de
+contrôle est ensuite généré en flux plutôt qu’accumulé et la mémoire disponible
+sur l’hôte est vérifiée ; les limites et critères ne sont pas relâchés. La
+[relance v002](../raw/b5-global-prompt-gate-plan-v002-20261119T173119Z.json) produit le
+[résultat complet](../raw/b5-global-prompt-gate-result-v002-20261119T173119Z.json) suivant :
+
+| Graine | IoU moyenne | Pire IoU | Rappel éloigné | Positifs / négatifs respectés |
+| --- | ---: | ---: | ---: | --- |
+| 1729 | 0,9918 | 0,9456 | 0,9959 | 100 % / 100 % |
+| 2718 | 0,9811 | 0,7667 | 0,9910 | 100 % / 100 % |
+
+Les deux dernières sorties passent les critères, sans supprimer le pire cas de
+2718 proche du seuil. Durée totale 374,80 s, pic processus 1,505 Gio, mémoire GPU
+allouée maximale environ 0,688 / 0,712 Gio. Ceci établit une réussite du contrôle
+technique sur des formes simples. Il ne faut pas transformer ces nombres en
+performance attendue sur les photos ni en preuve de généralisation.
+
+#### Préparation mémoire et concordance des entrées naturelles
+
+Les images et masques sont conservés compacts, les flottants et cartes gaussiennes
+matérialisés à la demande. Le [contrôle d’entrée](../raw/b5-global-prompt-input-concordance-v001-20261119T174033Z.json)
+compare les 59 RGB, cibles et guides à la préparation historique : égalité bit à bit
+sur chaque tenseur, perte nouvelle finie, couverture de 47/47 objets train pour
+chaque graine. L’ancienne préparation est lue ponctuellement depuis Git pour
+cette mesure ; aucune option legacy ou deuxième chemin de réseau n’est ajoutée.
+Le stockage compact des RGB/masques vaut 61 865 984 octets (~59 Mio), hors cache
+source. Les masques utilisateur ne sont pas retouchés.
+
+Les plans d’apprentissage refusent désormais une architecture, une configuration
+ou des sources différentes des empreintes gelées ; les analyses refusent de
+mélanger deux architectures sous l’étiquette « deux graines ». Trente tests
+ciblés passent (modèle, coordonnées/clics, masque incertain, sampler, stockage,
+contrats des programmes et séparation des groupes). Un import manquant dans un
+nouveau test de stockage a été corrigé avant le lancement des photos. La capture
+du code et les résultats antérieurs restent conservés.
+
+#### Pilote photographique GPU, depuis zéro
+
+Les plans [b5-global-prompt-photo-plan-v001-1729-20261119T174237Z.json](../raw/b5-global-prompt-photo-plan-v001-1729-20261119T174237Z.json) et
+[b5-global-prompt-photo-plan-v001-2718-20261119T174237Z.json](../raw/b5-global-prompt-photo-plan-v001-2718-20261119T174237Z.json)
+fixent deux fois 1 024 pas, batch1, FP32/CUDA, Adam 0,0003, entrée512, aucune
+augmentation. Chaque modèle part de zéro : **les poids synthétiques ne sont pas
+transférés**. Les 47 objets train/12 validation et le dernier checkpoint sont
+conservés, sans sélection de graine, de seuil ou de jalon. Les témoins 512 sont
+réutilisés seulement après le contrôle d’égalité des entrées.
+
+Les deux runs sont terminés sans erreur en 210,82 et 207,23 s, soit **6 min 58 s**
+cumulés, pics processus ~1,536 et 1,560 Gio. La
+[synthèse v002](../raw/b5-global-prompt-photo-summary-v001-20261119T175041Z.json) donne :
+
+| Configuration | IoU moyenne par objet, validation | Moyenne par photo, validation | Moyenne par photo, train |
+| --- | ---: | ---: | ---: |
+| v001, 1729, historique CPU | 0,346 | 0,364 | 0,299 |
+| v001, 2718, historique CPU | 0,093 | 0,092 | 0,124 |
+| v002 global, 1729, GPU | 0,108 | 0,116 | 0,257 |
+| v002 global, 2718, GPU | 0,160 | 0,158 | 0,318 |
+
+Le témoin combiné reste à 0,344 par photo et SAM à 0,915 sur la validation.
+**Verdict photographique : pas de gain validé, aucun modèle retenu pour IPR.**
+La première graine régresse, la seconde monte depuis un niveau très faible ;
+ces deux résultats ne constituent pas une amélioration robuste. Les scores train
+restent faibles eux aussi. Le diagnostic de portée locale est corrigé comme
+capacité technique, mais n’expliquait pas seul les défauts photographiques.
+
+Les modifications sont groupées (contexte, modulation, coordonnées, perte,
+sampler, taux d’apprentissage et backend) ; ne pas attribuer causalement les
+variations à la seule branche globale. Les cinq photos/quatre groupes de validation
+sont déjà exposés ; aucune revendication de qualification indépendante n’est faite.
+Le test final reste fermé, aucune nouvelle annotation n’est demandée à ce stade.
+La prochaine vérification utile est un ajustement sur un petit lot **train** connu
+pour distinguer capacité d’apprentissage, optimisation et transfert au naturel,
+avant une nouvelle série de variantes sur la même validation. Aucun troisième
+apprentissage photographique n’est lancé automatiquement après ce verdict.
+
+Une page privée regroupe les 80 cas synthétiques, du moins bon au meilleur, et
+les résultats photo clairement séparés :
+`build-patch_detection/global-prompt-v002-20261119/review/index.html`
+(lanceur `Start-B5-Global-Prompt.cmd`). Elle ne présente pas les rectangles comme
+une réussite du découpage photographique. Les sources et preuves sont consignées
+localement, sans push, fusion ni tag. Aucun code de production n’est modifié.

@@ -49,13 +49,17 @@ def run(plan_path, output):
     plan=json.loads(plan_path.read_text(encoding='utf-8'))
     if plan['model_id']!=MODEL_ID or plan['steps']!=1024 or plan['seeds']!=[1729,2718]:
         raise ValueError('Unexpected fixed gate configuration')
+    codes={name:sha256(Path(__file__).with_name(name)) for name in
+           ['study_global_prompt_gate.py','prompted_conv_segmenter.py','synthetic_prompt_shapes.py']}
+    if codes!=plan['source_sha256']:
+        raise ValueError('Source differs from the frozen synthetic plan')
+    if plan['model_config_sha256']!=sha256(Path(__file__).with_name('segmentation_model.json')):
+        raise ValueError('Model configuration differs from the frozen synthetic plan')
     if not torch.cuda.is_available():raise ValueError('CUDA required for this frozen gate')
     assets=Path(plan['assets']);assets.mkdir(exist_ok=False)
     torch.set_num_threads(2);torch.use_deterministic_algorithms(True)
     torch.backends.cuda.matmul.allow_tf32=False;torch.backends.cudnn.allow_tf32=False
     torch.backends.cudnn.benchmark=False
-    codes={name:sha256(Path(__file__).with_name(name)) for name in
-           ['study_global_prompt_gate.py','prompted_conv_segmenter.py','synthetic_prompt_shapes.py']}
     started=time.perf_counter();results=[];status='complete';error=None
     def budget():
         if Path(plan['cancel_flag']).exists():raise InterruptedError('Cancelled by flag')

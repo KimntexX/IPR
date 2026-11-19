@@ -1,6 +1,6 @@
 # B5 — préparation de la détection de formes et d'objets
 
-État au 19 novembre 2026 : **D1 intégré ; D2 exploratoire, 59 références de pilote et chaîne d’apprentissage testée**, sans
+État au 19 novembre 2026 : **D1 intégré ; prototype convolutif v002 global implémenté, contrôle synthétique réussi, qualité photographique non validée**, sans
 qualification naturelle ni intégration neuronale B5 dans IPR. Précise le
 [lot B5 de la feuille de route](roadmap-beta.md#8-b5--réseaux-de-détection-des-formes-et-des-objets).
 Branche proposée : `patch_detection`, moteur d'abord, panneau sur une branche enfant.
@@ -376,3 +376,69 @@ une nouvelle évaluation photographique. Ce contrôle artificiel ne remplacera p
 les références naturelles. Prévoir aussi des cycles sans remise pour couvrir
 chaque masque train ; le tirage du pilote en a laissé un non vu par graine.
 Aucun nouveau modèle n’est encore codé par cette décision d’analyse.
+
+
+## Conditionnement global implémenté (v002) — 19 novembre 2026
+
+La recommandation est implémentée dans l’unique `PromptedConvSegmenter` courant,
+avec **2 178 273 paramètres** (contre 1 765 969 dans le premier pilote historique).
+`tests/segmentation_model.json` est la seule configuration active ; les anciennes
+implémentations et configurations restent dans l’historique Git, pas dans une
+option de compatibilité. Les checkpoints identifient maintenant leur architecture ;
+le chargement d’un checkpoint différent est refusé, sans conversion silencieuse.
+
+```mermaid
+flowchart TD
+    A["RGB et coordonnées"] --> B["Encodeur convolutif et contexte élargi"]
+    B --> C["Pyramide réutilisable"]
+    D["Guides positifs et négatifs"] --> E["Apparence aux clics, positions et présence"]
+    C --> E
+    E --> F["Conditionnement global"]
+    C --> G["Décodeur de masque"]
+    F --> G
+    D --> G
+    G --> H["Logits du masque"]
+```
+
+L’encodeur reste indépendant des clics. Cinq blocs résiduels de convolutions
+séparables, dilatations 1/2/4/8/16 au dernier niveau, élargissent son contexte.
+Le décodeur reçoit un descripteur global : apparence pondérée autour des guides
+aux quatre niveaux, moyenne de contexte image, positions et présence des positifs
+et négatifs. Un petit perceptron calcule des gains et biais de canaux, bornés par
+0,25×tanh, appliqués sur toute l’image à chaque niveau. Les coordonnées x/y sont
+également disponibles. Les guides locaux conservent les détails de position ;
+le descripteur global permet d’influencer des régions éloignées.
+
+La perte courante est `0.4 BCE + 0.4 Dice + 0.2 BCE des clics explicites`.
+Les pixels 128 restent exclus. Un clic incompatible avec le masque ou dans
+l’incertain est refusé. Il s’agit d’un objectif d’apprentissage, pas d’un
+remplissage forcé des points dans les prédictions. Un négatif absent produit un
+descripteur nul et un indicateur d’absence, sans division par zéro.
+
+Le tirage donne toujours un tour à chaque photo, mais parcourt maintenant ses
+objets **sans remise** avant de les mélanger de nouveau. Sur les 1 024 pas du
+lot actuel, tous les 47 masques train sont vus et les 32 de 9440 sont tirés
+exactement quatre fois par graine, sans transformer cette photo en 32 prises.
+
+Le chargeur prépare des RGB/masques uint8 et développe un seul exemple en
+flottants au moment du calcul. Les cartes de guides ne sont plus toutes retenues
+en RAM. Le contrôle ponctuel de [concordance](../validation/raw/b5-global-prompt-input-concordance-v001-20261119T174033Z.json)
+vérifie bit à bit RGB, masque et guides sur les 59 références par rapport à la
+préparation Git historique ; aucun ancien moteur n’est maintenu ou sélectionnable.
+Stockage RGB/masques préparés : environ 59 Mio, hors petit cache RGB source.
+
+Le [contrôle synthétique figé](../validation/raw/b5-global-prompt-gate-plan-v002-20261119T173119Z.json) et son
+[résultat](../validation/raw/b5-global-prompt-gate-result-v002-20261119T173119Z.json) passent sur les deux graines,
+1 024 pas chacune, GPU FP32, sans images naturelles : IoU moyennes 0,992 / 0,981,
+rappel des parties éloignées 0,996 / 0,991, tous les clics respectés. Les 80 exemples
+représentent 48 scènes, dont 32 paires de cibles sur une même image. Ce contrôle
+qualifie une capacité de guidage et ne qualifie ni les objets photographiques,
+ni une reconnaissance de classe, ni les contours natifs.
+
+Le [pilote photographique v002](../validation/raw/b5-global-prompt-photo-summary-v001-20261119T175041Z.json) reste
+insuffisant : moyennes par photo de validation **0,116 / 0,158**, contre 0,344
+pour le combiné et 0,915 pour SAM. Aucun checkpoint n’est retenu pour IPR.
+Les changements sont un ensemble (contexte, conditionnement, coordonnées, perte,
+sampler, taux d’apprentissage et matériel) : les scores ne mesurent pas l’effet
+isolé d’un seul ajout. Le prochain diagnostic doit vérifier l’ajustement sur
+un petit lot train avant une nouvelle recherche de variantes sur la validation.

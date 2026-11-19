@@ -922,3 +922,25 @@ nécessaire de refaire le lot pour cette étude de conception. Les annotations s
 conservées et restent utilisables. Le [rapport](../analyses/analyse-detection.md)
 et sa synthèse JSON donnent les résultats et limites, sans prétendre que ces
 quelques photos constituent un banc généraliste qualifié.
+
+
+## 28. Nouveau guidage global : état des essais — 19 novembre 2026
+
+La recommandation est codée dans le prototype v002. Le réseau reçoit une description
+globale de la zone cliquée en plus des guides locaux et peut apprendre à sélectionner
+une grande forme jusqu’à son extrémité éloignée. Le contrôle synthétique passe
+sur deux graines avec tous les clics respectés. Les dessins sont des exemples
+artificiels à vérité connue ; ils ne représentent pas tes photos.
+
+Les deux apprentissages photographiques GPU de 1 024 pas sont également terminés.
+Leurs scores restent insuffisants : aucun modèle n’est proposé pour une validation
+visuelle dans IPR. Tes tracés restent conservés et utilisables ; il n’est pas
+nécessaire de les refaire pour le prochain diagnostic d’apprentissage sur train.
+Le lot de validation reste un lot de développement déjà observé, pas un test final.
+
+Le bilan est dans
+`build-patch_detection/global-prompt-v002-20261119/review/index.html`,
+avec le lanceur `Start-B5-Global-Prompt.cmd`. Les critères du contrôle synthétique
+et les résultats photographiques y sont séparés. Les éventuels prochains runs de
+cette campagne utilisent `cancel-photo.flag` dans ce dossier parent pour annulation
+propre ; les runs de cette étape sont clos, il n’y a rien à interrompre.
