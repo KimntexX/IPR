@@ -4,7 +4,10 @@ import collections
 import datetime
 import html
 import json
+import os
 from pathlib import Path
+
+os.environ.setdefault('CUBLAS_WORKSPACE_CONFIG', ':4096:8')
 import torch
 import numpy as np
 from PIL import Image, ImageDraw
@@ -26,7 +29,7 @@ def run(runs_path, baseline_path, output, assets):
     torch.set_num_threads(4)
     torch.use_deterministic_algorithms(True)
     entries=json.loads(Path(runs_path).read_text(encoding='utf-8'))
-    models=[];results=[];exposure=[]
+    models=[];results=[];exposure=[];devices=[]
     for entry in entries:
         result=json.loads(Path(entry['result']).read_text(encoding='utf-8'))
         if result['completion']!='complete':raise ValueError('Completed seed required')
@@ -34,7 +37,9 @@ def run(runs_path, baseline_path, output, assets):
         checkpoint=torch.load(result['checkpoint'],map_location='cpu',weights_only=True)
         if checkpoint.get('model_id') != MODEL_ID:
             raise ValueError('Checkpoint architecture differs; use its recorded Git source revision')
-        model=PromptedConvSegmenter().eval();model.load_state_dict(checkpoint['model']);models.append(model)
+        device=result['device']
+        model=PromptedConvSegmenter().eval();model.load_state_dict(checkpoint['model']);model=model.to(device)
+        models.append(model);devices.append(device)
         results.append(result)
         exposure.append(collections.Counter(r['object_id'] for r in result['steps']))
     plan=json.loads(Path(entries[0]['plan']).read_text(encoding='utf-8'))
@@ -44,7 +49,9 @@ def run(runs_path, baseline_path, output, assets):
     if any(r['split']=='test' for r in rows):raise ValueError('No final test allowed')
     baseline=json.loads(Path(baseline_path).read_text(encoding='utf-8'))
     sam={r['object_id']:r for r in baseline['records'] if r['mode']=='sam21_tiny'}
-    report=['<!doctype html><html lang="fr"><meta charset="utf-8"><title>B5 — premier pilote convolutif</title><style>body{font:17px/1.5 system-ui;background:#222831;color:#eee;margin:25px}img{max-width:100%}a{color:#9cf}section{margin:40px 0}</style><h1>Premier pilote convolutif — résultats non validés</h1><p>Les masques CNN sont les sorties après 1 024 pas, sans correction. Cyan = pixels sélectionnés. Colonnes : photo, référence humaine, CNN 1729, CNN 2718, témoin SAM si validation. Les mesures sont sur la grille 512 avec padding, pas en pleine définition.</p>']
+    report=['<!doctype html><html lang="fr"><meta charset="utf-8"><title>B5 — pilote '+MODEL_ID+'</title><style>body{font:17px/1.5 system-ui;background:#222831;color:#eee;margin:25px}img{max-width:100%}a{color:#9cf}section{margin:40px 0}</style><h1>Pilote '+MODEL_ID+' — revue expérimentale</h1><p>Les masques CNN sont les sorties après 1 024 pas, sans correction. Cyan = pixels sélectionnés. Colonnes : photo, référence humaine, deux graines CNN, témoin SAM si validation. Les mesures sont sur la grille 512 avec padding, pas en pleine définition.</p>']
+    torch.backends.cuda.matmul.allow_tf32=False;torch.backends.cudnn.allow_tf32=False
+    torch.backends.cudnn.benchmark=False
     records=[];cache={}
     with torch.inference_mode():
         for row in rows:
@@ -54,7 +61,7 @@ def run(runs_path, baseline_path, output, assets):
             predictions=[];record={'object_id':row['object_id'],'name':row['name'],
                 'case_id':row['case_id'],'split':row['split'],'foreground_pixels_512':int(target.sum()),'seeds':[]}
             for i,model in enumerate(models):
-                logits=model(image,guides);pred=logits[0,0].numpy()>=0;predictions.append(pred)
+                logits=model(image.to(devices[i]),guides.to(devices[i]));pred=logits[0,0].cpu().numpy()>=0;predictions.append(pred)
                 intersection=int((pred&target&valid).sum());union=int(((pred|target)&valid).sum())
                 record['seeds'].append({'seed':entries[i]['seed'],'training_draws':exposure[i][row['object_id']],
                     'predicted_pixels':int((pred&valid).sum()),'intersection':intersection,'union':union,
@@ -80,7 +87,8 @@ def run(runs_path, baseline_path, output, assets):
     diagnostics=[]
     with torch.inference_mode():
         for i,model in enumerate(models):
-            delta=(model(image,g1)-model(image,g2)).abs()[0,0]
+            device=devices[i]
+            delta=(model(image.to(device),g1.to(device))-model(image.to(device),g2.to(device))).abs()[0,0]
             changed=delta>0;yy,xx=torch.where(changed)
             diagnostics.append({'seed':entries[i]['seed'],'train_capture_id':row['capture_id'],
                 'prompts':[[.2,.5],[.8,.5]],'max_logit_change':float(delta.max()),
@@ -90,7 +98,7 @@ def run(runs_path, baseline_path, output, assets):
                 'meaning':'Moving the click changes outputs locally in this case; not a complete proof of all possible dependencies'})
     (assets/'index.html').write_text(''.join(report),encoding='utf-8')
     result={'schema_version':1,'created_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),
-        'tool_sha256':sha256(__file__),'input_results':[{'path':e['result'],'sha256':sha256(e['result'])} for e in entries],
+        'model_id':MODEL_ID,'replay_devices':devices,'tool_sha256':sha256(__file__),'input_results':[{'path':e['result'],'sha256':sha256(e['result'])} for e in entries],
         'manifest_sha256':sha256(manifest),'records':records,'guide_diagnostic':diagnostics,
         'training_started':False,'final_test_opened':False,'user_masks_modified':False,
         'limits':['Post-hoc descriptive diagnostic, no new checkpoint selection or model tuning',

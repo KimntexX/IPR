@@ -2,6 +2,7 @@
 import argparse
 import datetime
 import json
+from itertools import islice
 import os
 from pathlib import Path
 import time
@@ -15,11 +16,11 @@ from prompted_conv_segmenter import MODEL_ID, PromptedConvSegmenter, segmentatio
 from synthetic_prompt_shapes import held_out, training_batch
 
 
-def evaluate(model, examples, device, assets, prefix):
+def evaluate(model, held_out_seed, device, assets, prefix):
     model.eval();records=[]
+    examples=iter(held_out(held_out_seed))
     with torch.inference_mode():
-        for offset in range(0,len(examples),4):
-            chunk=examples[offset:offset+4]
+        while chunk:=list(islice(examples,4)):
             rgb,target,guides,far=(torch.cat([e[1][i] for e in chunk]).to(device) for i in range(4))
             logits=model(rgb,guides)
             if not torch.isfinite(logits).all():raise ValueError('Nonfinite output')
@@ -55,19 +56,20 @@ def run(plan_path, output):
     torch.backends.cudnn.benchmark=False
     codes={name:sha256(Path(__file__).with_name(name)) for name in
            ['study_global_prompt_gate.py','prompted_conv_segmenter.py','synthetic_prompt_shapes.py']}
-    started=time.perf_counter();test=held_out(plan['held_out_seed']);results=[];status='complete';error=None
+    started=time.perf_counter();results=[];status='complete';error=None
     def budget():
         if Path(plan['cancel_flag']).exists():raise InterruptedError('Cancelled by flag')
         if time.perf_counter()-started>plan['max_seconds']:raise TimeoutError('Gate wall budget reached')
-        if psutil.virtual_memory().percent>=92 or psutil.Process().memory_info().rss>3*1024**3:
-            raise MemoryError('Host memory budget reached')
+        host=psutil.virtual_memory();rss=psutil.Process().memory_info().rss
+        if host.percent>=92 or rss>3*1024**3:
+            raise MemoryError(f'Host budget: system {host.percent}% / process {rss/1024**3:.3f} GiB')
         if torch.cuda.memory_allocated()>4*1024**3:raise MemoryError('GPU allocation budget reached')
     try:
         for seed in plan['seeds']:
             budget();torch.manual_seed(seed);torch.cuda.reset_peak_memory_stats()
             model=PromptedConvSegmenter().cuda();optimizer=torch.optim.Adam(model.parameters(),lr=plan['learning_rate'])
             seed_assets=assets/str(seed);seed_assets.mkdir()
-            initial=evaluate(model,test,'cuda',seed_assets,'initial')
+            initial=evaluate(model,plan['held_out_seed'],'cuda',seed_assets,'initial')
             rng=np.random.default_rng(100000+seed);losses=[];seen=0
             for step in range(plan['steps']):
                 budget();model.train()
@@ -84,7 +86,7 @@ def run(plan_path, output):
                     print('seed',seed,'step',step+1,'loss',round(losses[-1],5),flush=True)
                     (assets/'progress.json').write_text(json.dumps({'seed':seed,'completed_steps':step+1,
                         'wall_seconds':time.perf_counter()-started,'loss':losses[-1]}),encoding='utf-8')
-            last=evaluate(model,test,'cuda',seed_assets,'last')
+            last=evaluate(model,plan['held_out_seed'],'cuda',seed_assets,'last')
             threshold=plan['criteria'];passed=all(last[key]>=value for key,value in threshold.items())
             checkpoint=seed_assets/'last.pt'
             with checkpoint.open('xb') as stream:torch.save({'model_id':MODEL_ID,'model':model.state_dict(),
@@ -95,7 +97,7 @@ def run(plan_path, output):
                 'training_examples':seen,'checkpoint':str(checkpoint),'checkpoint_sha256':sha256(checkpoint),
                 'peak_cuda_allocated_bytes':torch.cuda.max_memory_allocated(),
                 'peak_cuda_reserved_bytes':torch.cuda.max_memory_reserved()})
-            del model,optimizer
+            del model,optimizer,loss,rgb,target,guides
         if any(sha256(Path(__file__).with_name(n))!=h for n,h in codes.items()):
             raise ValueError('Code changed during gate')
     except Exception as exc:status='incomplete';error=type(exc).__name__+': '+str(exc)

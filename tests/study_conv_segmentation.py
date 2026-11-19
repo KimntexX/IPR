@@ -9,7 +9,7 @@ import psutil
 import torch
 
 from click_segmentation import sha256, write_json
-from conv_segmentation_data import load_example, photo_balanced_indices
+from conv_segmentation_data import load_compact_example, materialize_example, photo_balanced_indices
 from prompted_conv_segmenter import MODEL_ID, PromptedConvSegmenter, segmentation_loss
 from segmentation_learning_preflight import audit_partition
 
@@ -18,7 +18,8 @@ def evaluate(model, examples, rows, device='cpu'):
     records = []
     model.eval()
     with torch.inference_mode():
-        for row, (rgb, truth, guides) in zip(rows, examples):
+        for row, example in zip(rows, examples):
+            rgb, truth, guides = materialize_example(example)
             rgb, truth, guides = (t.to(device) for t in (rgb, truth, guides))
             logits = model(rgb, guides)
             if not torch.isfinite(logits).all():
@@ -46,6 +47,9 @@ def run(plan_path, output):
         raise ValueError('No final-test input allowed')
     if not audit_partition(rows)['can_run_exploratory_training']:
         raise ValueError('Independent reviewed groups required')
+    config_path = Path(__file__).with_name('segmentation_model.json')
+    if plan['model_id'] != MODEL_ID or plan['model_config_sha256'] != sha256(config_path):
+        raise ValueError('Model architecture/configuration differs from the frozen plan')
     if not 1 <= plan['steps'] <= 2048 or not 1 <= plan['threads'] <= 4 or plan['side'] != 512:
         raise ValueError('Pilot budget exceeded')
     device = plan['device']
@@ -56,6 +60,8 @@ def run(plan_path, output):
     os.environ.setdefault('CUBLAS_WORKSPACE_CONFIG', ':4096:8')
     code_hashes = {n: sha256(Path(__file__).with_name(n)) for n in
                    ['study_conv_segmentation.py', 'conv_segmentation_data.py', 'prompted_conv_segmenter.py']}
+    if code_hashes != plan['code_sha256']:
+        raise ValueError('Code differs from the frozen plan')
     assets = Path(plan['asset_directory'])
     assets.mkdir(exist_ok=False)
     torch.set_num_threads(plan['threads'])
@@ -87,7 +93,7 @@ def run(plan_path, output):
         for source, destination in [(train, train_examples), (validation, validation_examples)]:
             for row in source:
                 check_budget()
-                destination.append(load_example(row, plan['side'], cache))
+                destination.append(load_compact_example(row, plan['side'], cache))
         model = PromptedConvSegmenter(width=24).to(device)
         optimizer = torch.optim.Adam(model.parameters(), lr=plan['learning_rate'])
         evaluations['initial'] = evaluate(model, validation_examples, validation, device)
@@ -95,7 +101,7 @@ def run(plan_path, output):
         for step in range(plan['steps']):
             check_budget()
             i = next(sampler)
-            rgb, truth, guides = train_examples[i]
+            rgb, truth, guides = materialize_example(train_examples[i])
             rgb, truth, guides = (t.to(device) for t in (rgb, truth, guides))
             model.train()
             optimizer.zero_grad(set_to_none=True)

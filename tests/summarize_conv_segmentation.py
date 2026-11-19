@@ -32,12 +32,15 @@ def summarize(runs_path, baseline_path, output):
     output=Path(output)
     if output.exists():raise FileExistsError(output)
     runs=json.loads(Path(runs_path).read_text(encoding='utf-8'))
-    records=[];identities=[];manifest_hash=None;object_ids=None
+    records=[];identities=[];manifest_hash=None;object_ids=None;model_id=None
     for entry in runs:
         path=Path(entry['result']);data=json.loads(path.read_text(encoding='utf-8'))
         if data['completion']!='complete' or data['completed_steps']!=1024:
             raise ValueError('Both completed 1024-step seeds required')
         if data.get('final_test_opened'):raise ValueError('Unexpected final-test exposure')
+        if not data.get('model_id'):raise ValueError('Result must identify its model architecture')
+        if model_id and data['model_id']!=model_id:raise ValueError('Mixed model architectures')
+        model_id=data['model_id']
         if manifest_hash and manifest_hash!=data['manifest_sha256']:raise ValueError('Mismatched data manifests')
         manifest_hash=data['manifest_sha256']
         ids={r['object_id'] for r in data['validation']['last']}
@@ -56,7 +59,7 @@ def summarize(runs_path, baseline_path, output):
         if {r['object_id'] for r in rows}!=object_ids:raise ValueError('Witness objects differ')
         witnesses[mode]=grouped_iou([{**r,'iou_512_letterbox':r['metrics_512_letterbox']['iou']} for r in rows])
     result={'schema_version':1,'created_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),
-        'tool_sha256':sha256(__file__),'manifest_sha256':manifest_hash,'inputs':identities,
+        'tool_sha256':sha256(__file__),'manifest_sha256':manifest_hash,'model_id':model_id,'inputs':identities,
         'baseline_sha256':sha256(baseline_path),'seeds':records,'witnesses':witnesses,
         'metric_domain':'512 letterbox, unknown excluded; not native IoU',
         'checkpoint_selection':'Last only fixed in advance; milestones are descriptive',

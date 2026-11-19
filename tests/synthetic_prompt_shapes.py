@@ -59,11 +59,10 @@ def training_batch(rng, batch_size):
 
 
 def held_out(seed):
-    rng=np.random.default_rng(seed);result=[]
+    rng=np.random.default_rng(seed)
     for index in range(32):
         data=scene(rng,2,horizontal=bool(index%2))
         for selected in range(2):
-            result.append((f'pair-{index}-{selected}',example(data,selected,negative=bool(index%3==0))))
+            yield f'pair-{index}-{selected}',example(data,selected,negative=bool(index%3==0))
     for index in range(16):
-        result.append((f'single-{index}',example(scene(rng,1,horizontal=bool(index%2)),0)))
-    return result
+        yield f'single-{index}',example(scene(rng,1,horizontal=bool(index%2)),0)

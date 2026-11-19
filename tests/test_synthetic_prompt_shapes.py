@@ -19,10 +19,10 @@ class SyntheticShapeTests(unittest.TestCase):
                 self.assertTrue((e[1][e[2][:,1:]==1]==0).all())
 
     def test_heldout_is_deterministic_and_batch_contains_valid_peak_labels(self):
-        items=held_out(900001)
+        items=list(held_out(900001))
         self.assertEqual(len(items),80)
         self.assertEqual(len({name for name,_ in items}),80)
-        self.assertTrue(torch.equal(items[0][1][0],held_out(900001)[0][1][0]))
+        self.assertTrue(torch.equal(items[0][1][0],next(held_out(900001))[1][0]))
         image,target,guides,far=training_batch(np.random.default_rng(17),4)
         self.assertEqual(tuple(image.shape),(4,3,256,256))
         self.assertTrue((target[guides[:,:1]==1]==255).all())

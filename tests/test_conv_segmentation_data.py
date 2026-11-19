@@ -1,6 +1,7 @@
 import unittest
 import numpy as np
-from conv_segmentation_data import letterbox, photo_balanced_indices
+import torch
+from conv_segmentation_data import letterbox, photo_balanced_indices, _compact_letterbox, materialize_example
 
 
 class ConvolutionalDataTests(unittest.TestCase):
@@ -19,6 +20,16 @@ class ConvolutionalDataTests(unittest.TestCase):
         mask = np.zeros((100,100),np.uint8);mask[0,0]=255
         with self.assertRaises(ValueError):
             letterbox(np.zeros((32,32,3),np.uint8), mask, [[.001,.001]], [1], 32)
+
+    def test_compact_storage_materializes_identical_values_without_float_caches(self):
+        rgb=np.full((16,32,3),137,np.uint8)
+        mask=np.zeros((32,64),np.uint8);mask[8:24,24:40]=255
+        prepared=_compact_letterbox(rgb,mask,[[.5,.5]],[1],32)
+        self.assertEqual(prepared['rgb'].dtype,np.uint8)
+        self.assertEqual(prepared['mask'].dtype,np.uint8)
+        one,two=materialize_example(prepared),materialize_example(prepared)
+        self.assertTrue(all(torch.equal(a,b) for a,b in zip(one,two)))
+        self.assertEqual(one[0][0,0,16,16].item(),torch.tensor(137/255,dtype=torch.float32).item())
 
     def test_each_photo_gets_one_turn_per_cycle_despite_many_objects(self):
         rows = [{'split':'train','capture_id':'a'} for _ in range(30)]
