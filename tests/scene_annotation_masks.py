@@ -77,6 +77,41 @@ def boundary_band(mask,radius):
     return (count>0)&(count<width*width)
 
 
+def refine_branch_edits(rgb, tree, sky, previous_tree, previous_sky, radius=12):
+    """Refine only the neighbourhood of human edits, preserving their intent.
+
+    Sky edits have priority on disagreement (the last saved edit in this campaign).
+    Dark candidates must connect to an existing foreground guide. Mixed pixels
+    remain unknown; this is not an alpha matte or a human-reviewed reference.
+    """
+    planes=(tree,sky,previous_tree,previous_sky)
+    if (rgb.dtype!=np.uint8 or rgb.shape!=(*tree.shape,3) or
+            any(a.dtype!=np.uint8 or a.shape!=tree.shape or
+                not np.isin(a,[0,128,255]).all() for a in planes)):
+        raise ValueError('Matching RGB8 and native ternary masks required')
+    if not isinstance(radius,int) or not 1<=radius<=24:
+        raise ValueError('Invalid edit refinement radius')
+    from refine_visual_annotations import local_extrema
+    changed_tree=tree!=previous_tree;changed_sky=sky!=previous_sky
+    base=tree.copy()
+    base[changed_sky]=np.where(sky[changed_sky]==128,128,255-sky[changed_sky])
+    changed=changed_tree|changed_sky
+    if not changed.any():return base, np.where(base==128,128,255-base).astype(np.uint8), changed
+    _,expanded=local_extrema(changed.astype(np.uint8),radius)
+    region=expanded!=0
+    red=rgb[:,:,0]
+    _,upper=local_extrema(red,24)
+    background=np.asarray(Image.fromarray(upper).filter(ImageFilter.GaussianBlur(6))).astype(np.float32)
+    value=red.astype(np.float32)
+    strong=(value<=3)|((value<.60*background)&(background-value>=8))
+    weak=(value<=5)|((value<.82*background)&(background-value>=4))
+    # Restrict the search to user-authorized edits and their small local halo.
+    connected=connected_to_seeds(weak & region,(base==255)&strong&region)
+    result=base.copy();result[region]=0
+    result[connected]=128;result[connected&strong]=255
+    return result,np.where(result==128,128,255-result).astype(np.uint8),region
+
+
 def extend_dark_fringe(mask,rgb,roi,parameters):
     if rgb.dtype!=np.uint8 or rgb.shape!=(*mask.shape,3):raise ValueError('Native RGB8 required')
     if parameters.get('edge_band_radius_px'):

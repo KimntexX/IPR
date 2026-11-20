@@ -2645,3 +2645,48 @@ importés, y compris l'affichage de l'incertain. Les dix objets sont chargés da
 Edge : bonne révision, proposition associée, statut IA non relu, aucun changement
 non sauvegardé ni erreur JavaScript. Cette vérification ne sauvegarde aucun
 masque. [Résultats techniques et chargement](../raw/b5-vision-remaining-checks-v001-20261120T153233Z.json).
+
+## Affinage à partir des retouches utilisateur sur 8109 et 8116 — 20 novembre 2026
+
+L'utilisateur demande explicitement de reprendre ses ajouts et suppressions aux
+limites entre ciel et branches. Les parents sont les arbres et le ciel r3 de
+8109 (relus), le ciel r3 retouché de 8116 et les arbres r2 correspondants. Leurs
+révisions sont conservées intégralement. Les nouvelles propositions ne reprennent
+pas leur validation humaine : arbres/ciel r4 sur 8109, arbres r3 et ciel r4 sur
+8116, tous en `preannotated_ai`.
+
+Le calcul part de la différence entre les masques retouchés et leurs précédentes
+propositions, puis étend cette région de **12 pixels natifs**. Il recherche les
+branches sombres reliées aux guides existants, par contraste avec une référence
+locale du canal rouge (maximum sur un rayon de 24 pixels, flou de 6 pixels).
+Les critères forts sont un niveau ≤ 3, ou un rapport < 0,60 avec au moins
+8 niveaux d'écart ; les critères faibles sont ≤ 5, ou < 0,82 avec au moins
+4 niveaux d'écart. Les candidats faibles reliés restent incertains. Ces seuils
+sont des aides locales déclarées, pas une estimation physique d'opacité.
+
+Les retouches du ciel, sauvegardées en dernier pour les deux photos, ont priorité
+en cas de désaccord entre les guides. Le ciel final est le complément ternaire
+des arbres. Les quatre masques sont **inchangés hors de la région d'affinage** ;
+les **1 986 fichiers antérieurs** sont vérifiés inchangés après import. Les bouts
+arrondis du pinceau sont rapprochés des branches visibles, sans chercher à rendre
+net ce qui est défocalisé dans la source. Les pixels mêlant fond et branche
+restent à contrôler humainement.
+
+Le premier import est refusé avant toute sauvegarde par la garde de provenance :
+la déclaration de méthode ne correspondait pas au contrat des propositions
+visuelles. Elle est corrigée ; la garde reste inchangée. Un test d'import complet
+couvre désormais ce chemin, avec conservation des parents relus et absence
+d'héritage de leur validation. Un autre test refuse une révision utilisateur
+survenue après la préparation. Aucun modèle appris ni apprentissage n'intervient.
+
+La comparaison privée est
+`build-patch_detection/branch-user-refinement-20261120/comparaison.html`.
+Le lanceur habituel charge les nouvelles propositions. Cette reprise locale ne
+constitue pas une qualification globale des branches ni une référence humaine.
+
+[Reprise et contrôles par objet](../raw/b5-branch-user-refinement-v001-20261120T160044Z.json).
+
+Les **92 tests unitaires passent**. Les quatre PNG servis sont comparés aux
+masques natifs, et les quatre objets sont chargés dans Edge avec leur bonne
+catégorie, leur révision et leur statut non relu, sans erreur JavaScript ni
+sauvegarde par le test. [Contrôles techniques](../raw/b5-branch-user-checks-v001-20261120T160220Z.json).

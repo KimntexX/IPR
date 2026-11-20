@@ -1237,6 +1237,15 @@ Les cheveux, branches et limites des rochers ont été repris ; les pixels flous
 ou mêlés au fond restent incertains. Les nouveaux masques ne sont pas validés
 automatiquement : appliquer la procédure de relecture et de sauvegarde ci-dessus.
 
+**Affinage de vos retouches sur 8109 et 8116.** À votre demande, les bordures
+retouchées entre arbres et ciel reçoivent une reprise locale : choisir arbres et
+ciel **r4 sur IMG_8109**, arbres **r3** et ciel **r4 sur IMG_8116**. Vos versions
+précédentes restent conservées ; les nouvelles propositions sont à relire.
+La comparaison avec vos retouches se trouve dans
+`build-patch_detection/branch-user-refinement-20261120/comparaison.html`.
+Les franges floues restent orange ; elles ne sont pas forcées dans l'objet ou
+le ciel. Cette reprise ne concerne pas les autres photos.
+
 [Liste et correction canoniques](../raw/b5-transfer-event-safe-worklist-v002-20261120T095244Z.json). Les fichiers complets,
 identifiants, empreintes et groupe de chaque photo sont conservés dans ce JSON.
 Pas de nouvelle prise nécessaire pour ce palier. Si les nouvelles dates
