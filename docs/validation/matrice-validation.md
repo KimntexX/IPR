@@ -226,3 +226,13 @@ candidats train et huit candidats validation, car deux autres cas sont réservé
 au test. La [liste manuelle révisée](raw/b5-transfer-event-safe-worklist-v002-20261120T095244Z.json)
 remplace le premier lot ; ses nouveaux masques et groupes conditionnent T2.
 Aucun pixel test ouvert, aucun modèle de production livré.
+
+Complément B5 du 20 novembre, après revue utilisateur : les **25 masques de
+12 photos** du lot de transfert sont tous enregistrés comme relus avec
+confirmation humaine ; sources et masques vérifiés par empreinte.
+[Export figé](raw/b5-transfer-human-reviewed-v001-20261120T161614Z.json),
+[audit](raw/b5-transfer-review-audit-v001-20261120T161614Z.json).
+Ce lot reste réservé à la validation, sans apprentissage ni ouverture du test.
+Références assistées puis corrigées humainement, pas de revue indépendante en
+aveugle ni de déclaration d'exhaustivité des catégories. Évaluation du modèle
+sur ce lot encore à faire ; B5 reste partiellement validé (issue #30).

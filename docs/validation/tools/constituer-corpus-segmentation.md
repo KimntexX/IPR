@@ -1246,6 +1246,13 @@ La comparaison avec vos retouches se trouve dans
 Les franges floues restent orange ; elles ne sont pas forcées dans l'objet ou
 le ciel. Cette reprise ne concerne pas les autres photos.
 
+**Lot relu et figé le 20 novembre.** Les 25 objets des 12 photos ont maintenant
+une révision enregistrée comme relue par `victor`. L'[export figé](../raw/b5-transfer-human-reviewed-v001-20261120T161614Z.json)
+sert de référence pour évaluer les modèles. Ne pas utiliser ce lot de validation
+comme données d'apprentissage. Aucun autre tracé n'est nécessaire pour mesurer
+ces objets ; la déclaration d'exhaustivité de chaque catégorie sur une photo
+reste une opération distincte, non faite par la simple validation des masques.
+
 [Liste et correction canoniques](../raw/b5-transfer-event-safe-worklist-v002-20261120T095244Z.json). Les fichiers complets,
 identifiants, empreintes et groupe de chaque photo sont conservés dans ce JSON.
 Pas de nouvelle prise nécessaire pour ce palier. Si les nouvelles dates

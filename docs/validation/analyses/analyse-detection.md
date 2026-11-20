@@ -2690,3 +2690,30 @@ Les **92 tests unitaires passent**. Les quatre PNG servis sont comparés aux
 masques natifs, et les quatre objets sont chargés dans Edge avec leur bonne
 catégorie, leur révision et leur statut non relu, sans erreur JavaScript ni
 sauvegarde par le test. [Contrôles techniques](../raw/b5-branch-user-checks-v001-20261120T160220Z.json).
+
+## Validation humaine du lot de transfert — 20 novembre 2026
+
+L'utilisateur confirme avoir tout validé. La lecture des dernières révisions
+enregistrées confirme **25 masques relus sur 12 photos**, tous avec confirmation
+humaine et relecteur `victor`. Les empreintes des masques et de leurs photos
+sources sont vérifiées avant l'export. Aucune annotation n'est modifiée pour
+fabriquer une validation ; les révisions réellement enregistrées font foi.
+
+L'[export figé des références](../raw/b5-transfer-human-reviewed-v001-20261120T161614Z.json)
+conserve les pixels locaux par chemin et empreinte, les révisions, intentions,
+guides, catégories et groupes de fuite. L'[audit](../raw/b5-transfer-review-audit-v001-20261120T161614Z.json)
+conserve le détail des contrôles. Une empreinte ne remplace pas la conservation
+des PNG locaux. Ces annotations restent d'origine assistée par IA, corrigées et
+validées par l'utilisateur, sans devenir des annotations indépendantes en aveugle.
+
+Les 12 photos restent exclusivement en **validation**. Elles permettent désormais
+la comparaison sur des objets relus ; elles ne doivent pas servir à l'apprentissage.
+Les photos de test réservées restent fermées. Les catégories ne sont pas déclarées
+exhaustives : aucune revue globale de photo à jour n'est enregistrée. Cela ne bloque
+pas la mesure des 25 objets explicitement annotés, mais ne permet pas de traiter
+tout autre pixel comme un négatif sémantique ni de qualifier la détection exhaustive.
+
+La prochaine étape est l'évaluation du modèle sur ce lot figé (contours, petits
+objets, trous, débordements et corrections nécessaires), puis la décision sur
+le prochain apprentissage. Cette validation des références ne valide pas encore
+le modèle, son intégration en production ou sa généralisation.
