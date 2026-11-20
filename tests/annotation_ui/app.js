@@ -265,7 +265,7 @@ window.addEventListener("beforeunload",event=>{if(state.dirty||state.polygon.len
 async function loadSeed(id){
     const {data}=await localRequest("/api/seed?id="+encodeURIComponent(state.current.id)+"&seed="+encodeURIComponent(id),{headers:{"X-IPR-Token":token}},"blob");
     const url=URL.createObjectURL(data),image=new Image();
-    try{image.src=url;await image.decode();state.seedImage=image;state.seedId=id;}finally{URL.revokeObjectURL(url);}
+    try{image.src=url;await image.decode();state.seedImage=image;state.seedId=id;$("seedSelect").value=id;}finally{URL.revokeObjectURL(url);}
 }
 async function refreshProposals(){
     if(!state.current)return;
@@ -273,7 +273,8 @@ async function refreshProposals(){
     const proposals=await api("/api/proposals?id="+encodeURIComponent(id));
     if(state.current?.id!==id)return;
     $("seedSelect").replaceChildren(new Option("Masque manuel vide",""));
-    for(const p of proposals)$("seedSelect").add(new Option(p.id.slice(0,8)+" · "+p.created_utc,p.id));
+    for(const p of proposals)$("seedSelect").add(new Option((p.description||"Proposition modèle")+" · "+(p.old_label||p.id.slice(0,8)),p.id));
+    $("seedSelect").value=state.seedId||"";
 }
 $("refreshProposals").onclick=()=>refreshProposals().catch(e=>status(e.message));
 $("importSeed").onclick=async()=>{

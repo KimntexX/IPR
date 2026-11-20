@@ -118,25 +118,39 @@ class CorpusStore(Store):
 
     def proposals_for(self, case_id):
         case = self.cases[case_id]
-        if case['split'] == 'test' or case.get('manual_only'): return []
+        if case['split'] == 'test' or (case.get('manual_only') and not case.get('vision_assistance_allowed')): return []
         self.refresh_proposals()
         digest = sha256(case['image'])
         return [{'id': key, 'created_utc': row['created_utc'], 'old_label': row.get('target'),
-                 'description': 'Proposition SAM — intention à redéfinir'}
-                for key, (_, row) in self.proposals.items() if row['source_sha256'] == digest]
+                 'description': 'Préannotation visuelle Codex — à relire' if self.is_visual_proposal(row) else 'Proposition SAM — intention à redéfinir'}
+                for key, (_, row) in self.proposals.items() if row['source_sha256'] == digest
+                and (not case.get('manual_only') or self.is_visual_proposal(row))]
+
+    @staticmethod
+    def is_visual_proposal(record):
+        return record.get('ai_preparation', {}).get('method') == 'codex_visual_native_v001'
 
     def seed(self, case_id, seed_id, retain=False):
         case = self.cases[case_id]
         if case['split'] == 'test': raise ValueError('Aucune proposition modèle sur le test réservé')
-        if case.get('manual_only'): raise ValueError('Aucune proposition modèle sur ce lot de validation manuel')
+        if case.get('manual_only') and not case.get('vision_assistance_allowed'):
+            raise ValueError('Aucune proposition modèle sur ce lot de validation manuel')
         path, record = self.proposals[seed_id]
+        visual = self.is_visual_proposal(record)
+        if case.get('manual_only') and not visual:
+            raise ValueError('Ce lot assisté refuse les propositions du modèle SAM évalué')
         if record['source_sha256'] != sha256(case['image']): raise ValueError('Proposition d’une autre photo')
         prediction = path.parent / 'prediction-analysis.png'
         if sha256(prediction) != record['prediction_sha256']: raise ValueError('Proposition modifiée')
         with Image.open(prediction) as image:
+            if image.mode != 'L': raise ValueError('Proposition attendue en niveaux de gris')
             if list(image.size) != record['analysis_size']: raise ValueError('Dimensions de proposition invalides')
-            if not np.isin(np.array(image), [0, 255]).all(): raise ValueError('Proposition non binaire')
-            mask = image.convert('L').resize(self.source_size(case), Image.Resampling.NEAREST)
+            if not np.isin(np.array(image), [0, 128, 255] if visual else [0, 255]).all(): raise ValueError('Étiquettes de proposition invalides')
+            if visual:
+                if image.size != self.source_size(case): raise ValueError('Préannotation visuelle non native')
+                mask = image.convert('L').copy()
+            else:
+                mask = image.convert('L').resize(self.source_size(case), Image.Resampling.NEAREST)
         if retain:
             folder = self.output/'seed-assets'/seed_id
             saved_record = folder/'review.json'
@@ -151,7 +165,7 @@ class CorpusStore(Store):
             self.proposals[seed_id] = (saved_record, record)
         provenance = {'review_id': seed_id, 'review_sha256': sha256(path),
             'prediction_sha256': record['prediction_sha256'], 'model_sha256': record['model_sha256'],
-            'seed_analysis_size': record['analysis_size'], 'upsampled_not_full_resolution_truth': True}
+            'seed_analysis_size': record['analysis_size'], 'upsampled_not_full_resolution_truth': not visual}
         if record.get('ai_preparation'): provenance['ai_preparation'] = record['ai_preparation']
         return mask, provenance
 
@@ -165,6 +179,11 @@ class CorpusStore(Store):
         previous = next((r for r in self.revisions(case['id']) if r['object_id'] == payload.get('object_id')), None)
         reference = previous.get('manual_reference') if previous else payload.get('_manual_import')
         if reference: result['manual_reference'] = reference
+        preparation = (seed or {}).get('ai_preparation') or (previous or {}).get('ai_preparation')
+        if preparation:
+            result['origin'] = 'AI preannotation; human correction and review recorded separately'
+            result['ai_preparation'] = preparation
+            result['ai_assisted_reference'] = True
         return result
 
     def save(self, payload):
@@ -229,6 +248,8 @@ class CorpusStore(Store):
                     'truth', 'truth_sha256', 'source_sha256', 'oriented_size', 'bbox_xyxy_exclusive',
                     'mask_pixels', 'seed', 'reviewer', 'points', 'labels')}
                 if row.get('manual_reference'): entry['manual_reference'] = row['manual_reference']
+                for key in ('ai_preparation', 'ai_assisted_reference', 'independent_review'):
+                    if key in row: entry[key] = row[key]
                 entry.update(image=case['image'], case_id=case_id, split=case['split'],
                     capture_id=case.get('capture_id',case_id), alternative_render_of=case.get('alternative_render_of'),
                     leakage_group=case['leakage_group'], camera=case.get('camera'),
@@ -296,6 +317,7 @@ def server_for(store, port=0):
             # Match manual overlay colors; transparent outside the seeded object.
             array = np.array(mask)
             rgba = np.zeros((*array.shape, 4), np.uint8);rgba[array == 255] = [57, 217, 144, 255]
+            rgba[array == 128] = [245, 164, 54, 210]
             with io.BytesIO() as stream:
                 Image.fromarray(rgba).save(stream, format='PNG'); encoded = stream.getvalue()
             return encoded, 'image/png', {}

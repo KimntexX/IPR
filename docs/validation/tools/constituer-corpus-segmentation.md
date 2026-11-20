@@ -1152,8 +1152,12 @@ Ouvrir **`build-patch_detection/Start-B5-Validation-Transfert.cmd`** dans le
 worktree `patch_detection`. Cette vue ne contient que les douze candidates
 ci-dessous. Elle réutilise le stockage d'annotations existant, sans effacer les
 anciens objets. Les catalogues précédents restent disponibles, mais ne servent
-pas à cette nouvelle liste. Les propositions de modèle et leur importation sont
-désactivées pour ce lot : tracer manuellement, puis valider avec votre relecture.
+pas à cette nouvelle liste. Les propositions SAM et leur importation restent
+désactivées pour ce lot. À la demande de l'utilisateur du 20 novembre, une
+assistance visuelle Codex est autorisée : 25 brouillons sont maintenant
+disponibles, sans prédiction du modèle SAM évalué. Sélectionner un objet existant
+dans la liste des annotations pour charger son masque ; choisir « Nouvel objet »
+affiche volontairement une page sans masque.
 
 Les gestes restent ceux décrits aux sections précédentes : contour fermé par
 **Entrée**, pinceau objet, effacer/fond pour les trous, incertain pour les pixels
@@ -1163,7 +1167,8 @@ de chaque instance ; ajouter un négatif seulement pour une vraie exclusion.
 ### Cibles proposées — à confirmer avant les prédictions
 
 Ces propositions viennent de la lecture des sources, pas de masques SAM.
-Elles représentent environ **24 masques**, sans obligation d'inventer une cible
+Le plan initial visait environ 24 masques ; l'inspection visuelle conduit à
+**25 brouillons**, sans obligation d'inventer une cible
 pour atteindre un nombre. Si une zone ou une personne n'est pas assez visible,
 la signaler et ajuster l'intention avant l'évaluation. Les personnes ne comprennent
 que leurs parties visibles ; les régions de mer/ciel excluent les surfaces qui
@@ -1182,11 +1187,22 @@ exclusives. Le nom de catégorie n'est pas encore une cible de reconnaissance.
 | IMG_8022.jpg | Personne visible entière dans le cadre. Même événement que 8002. |
 | IMG_8109.jpg | Ciel ; silhouette végétale visible. Marquer les franges réellement indécidables en incertain. |
 | IMG_8116.jpg | Ciel ; silhouette végétale visible. Les trous entre branches restent du ciel. |
-| IMG_8379_DxO.jpg | Les deux personnes visibles séparément ; grande paroi rocheuse ; sol de galets visible. Confirmer ces intentions dans la photo native. |
+| IMG_8379_DxO.jpg | Quatre personnes visibles séparément ; grande paroi rocheuse. Le sol de galets est laissé à l'annotation humaine : son étendue parmi les rochers et sacs n'est pas assez claire pour un brouillon fiable. |
 | IMG_8429_DxO.jpg | Personne visible ; surface rocheuse au premier plan sans la personne. |
 
 Relire chaque masque au zoom, renseigner son étendue et son relecteur, puis le
 valider humainement et le sauvegarder. Un simple brouillon ne suffit pas.
+Les contours viennent de ma lecture d'aperçus de 1 100 pixels, rasterisés dans
+les dimensions natives. Cela ne leur donne pas une précision native : cheveux,
+doigts, chaussures, petits ouvrages et limites entre branches demandent une
+correction au zoom. Les silhouettes d'arbres utilisent aussi un seuil local de
+couleur dans des régions dessinées ; des branches ou du ciel peuvent rester
+mal classés. Le vert est l'objet, l'orange l'incertain ; les trous restent exclus.
+Les boutons pinceau objet (F), effacer/fond (B), incertain (U) permettent la
+correction sans retracer tout le masque. Vérifier aussi le clic positif (P).
+Pour valider : état « Relu », auteur de relecture, confirmation explicite,
+puis **Sauvegarder**. L'origine IA reste tracée après correction et export ;
+elle ne devient pas une référence humaine indépendante.
 Exporter ensuite les annotations relues avec l'action habituelle. Les masques
 de ce lot restent validation ; ne pas les réutiliser comme cibles de distillation.
 

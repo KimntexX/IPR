@@ -2366,3 +2366,57 @@ ou déclaré humainement relu par l'agent. Le guide propose les intentions d'env
 des groupes.** Aucun apprentissage complet, aucune distillation, aucun export
 ONNX ni raccordement du moteur n'est lancé automatiquement. Le code reste sur
 la branche d'étude et aucune publication ou fusion n'est effectuée.
+
+
+## Préannotation par lecture visuelle — 20 novembre 2026
+
+À la demande explicite de l'utilisateur, Codex a examiné les douze candidates
+et préparé **25 brouillons** : douze personnes, quatre régions de ciel, trois de
+mer, deux jetées, deux silhouettes d'arbres et deux régions rocheuses.
+La scène côtière 8379 contient quatre personnes visibles : l'intention initiale
+de deux personnes est corrigée avant toute évaluation. Le sol de galets n'est
+pas fabriqué pour atteindre un quota : l'étendue parmi rochers et sacs reste
+à définir humainement.
+
+La géométrie provient de la lecture visuelle d'aperçus de 1 100 pixels, puis
+de polygones rasterisés aux dimensions natives, avec trous, exclusions entre
+personnes et bandes incertaines. Pour les arbres nocturnes, un seuil local de
+couleur est appliqué dans des régions dessinées ; le ciel est leur complément
+ternaire. Ce ne sont ni des sorties SAM, ni des masques générés par un outil
+de création d'images. La lecture se fait dans cette session d'assistance ; aucun
+appel d'inférence distinct ni envoi supplémentaire à un service tiers. La version
+exacte des poids du modèle conversationnel n'est pas accessible et n'est pas
+inventée dans la provenance.
+
+**Limite : une taille native n'est pas une précision native.** Cheveux, doigts,
+chaussures, branches, petits ouvrages, seuils sombres et étendues des régions
+demandent une correction humaine au zoom. L'inspection des aperçus par l'agent
+ne constitue ni une mesure de justesse ni une relecture indépendante.
+
+La nouvelle vue v003 autorise seulement ces propositions visuelles identifiées,
+et continue de refuser les propositions SAM sur ce lot manuel assisté. Les
+20 cas test restent fermés, le voyage d'octobre reste exclu. Les anciennes
+affectations et les 1 713 fichiers déjà présents dans les annotations sont
+inchangés, empreintes vérifiées avant/après. Les 25 objets sont tous
+`preannotated_ai`, sans auteur humain, non admissibles à l'export des références.
+Leur origine IA persiste après correction et même si une révision retire la
+graine initiale ; l'export ne les décrit pas comme des références indépendantes.
+
+Validation technique : **66 tests unitaires passent**, dont masque natif ternaire,
+correction, maintien de provenance, exclusions de réserve et refus d'écrasement.
+Les 25 routes de masques restituent exactement fond transparent, objet vert et
+incertain orange ; quatre objets sont rechargés dans Edge sans erreur JavaScript
+ni sauvegarde par le test. Deux erreurs initiales du script de contrôle navigateur
+(CSP et attente avant sélection de photo) sont corrigées dans le banc, sans
+modification de la politique CSP de l'application ni des annotations.
+
+Ouvrir `build-patch_detection/Start-B5-Validation-Transfert.cmd`, choisir une photo
+puis un objet existant « IA à relire ». Corriger au pinceau objet/fond/incertain,
+vérifier le clic positif, décrire l'étendue, puis choisir « Relu », renseigner
+l'auteur, confirmer et sauvegarder. Les brouillons ne sont pas encore une
+qualification du banc ; T2 attend cette relecture et la confirmation des groupes.
+Aucun apprentissage, export ONNX, changement moteur, push, fusion ou tag.
+
+[Provenance, géométrie et imports](../raw/b5-vision-preannotation-v001-20261120T105903Z.json). [Contrôles techniques](../raw/b5-vision-preannotation-checks-v001-20261120T110410Z.json).
+
+[Contrôle final de l'origine dans l'interface](../raw/b5-vision-preannotation-checks-v002-20261120T110553Z.json) : 25 masques natifs, quatre objets dans le navigateur, 66 tests unitaires réussis ; aucune annotation écrite par le contrôle navigateur.

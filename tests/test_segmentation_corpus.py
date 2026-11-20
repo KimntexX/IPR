@@ -41,6 +41,54 @@ def reviewed(source):
 
 
 class CorpusTests(unittest.TestCase):
+    def test_visual_native_seed_preserves_unknowns_and_ai_history(self):
+        with fixture() as (root, source, store):
+            case = store.cases['photo-1']
+            case.update(manual_only=True, vision_assistance_allowed=True, split='validation')
+            folder = root/'trials'/('b'*32); folder.mkdir()
+            array = np.zeros((60, 80), np.uint8)
+            array[10:50, 10:70] = 255; array[10:14, 10:70] = 128
+            Image.fromarray(array).save(folder/'prediction-analysis.png')
+            (folder/'review.json').write_text(json.dumps({'source_sha256': sha256(source),
+                'prediction_sha256': sha256(folder/'prediction-analysis.png'), 'analysis_size': [80, 60],
+                'model_sha256': None, 'created_utc': '2026-11-20T00:00:00Z',
+                'ai_preparation': {'method': 'codex_visual_native_v001', 'candidate_model_used': False}}))
+            store.refresh_proposals()
+            self.assertEqual(len(store.proposals_for('photo-1')), 1)
+            with self.assertRaisesRegex(ValueError, 'SAM'): store.seed('photo-1', 'a'*32)
+            seed, _ = store.seed('photo-1', 'b'*32)
+            np.testing.assert_array_equal(np.asarray(seed), array)
+            row = store.save({**reviewed(source), 'status': 'preannotated_ai', 'seed_id': 'b'*32,
+                'entries': [{'kind': 'brush', 'label': 0, 'radius': .02, 'points': [[.5, .5]]}]})
+            self.assertFalse(row['human_verified']); self.assertIsNone(row['reviewer'])
+            self.assertFalse(row['segmentation_eligible'])
+            self.assertTrue(row['ai_assisted_reference'])
+            with Image.open(row['truth']) as mask:
+                self.assertEqual(mask.getpixel((40, 30)), 0)
+                self.assertEqual(mask.getpixel((30, 11)), 128)
+            with self.assertRaisesRegex(ValueError, 'Aucun masque'): store.corpus_export()
+            # Even removal of the original seed cannot erase the assistance history.
+            store.save({**reviewed(source), 'object_id': row['object_id']})
+            entry = json.loads(store.corpus_export().read_text(encoding='utf-8'))['objects'][0]
+            self.assertTrue(entry['ai_assisted_reference']); self.assertFalse(entry['independent_review'])
+            self.assertEqual(entry['ai_preparation']['method'], 'codex_visual_native_v001')
+            case['split'] = 'test'
+            with self.assertRaisesRegex(ValueError, 'test'): store.seed('photo-1', 'b'*32)
+            self.assertEqual(store.proposals_for('photo-1'), [])
+
+    def test_visual_seed_rejects_non_native_or_colored_masks(self):
+        with fixture() as (root, _, store):
+            folder = root/'trials'/('a'*32)
+            record_path = folder/'review.json'
+            record = json.loads(record_path.read_text())
+            record['ai_preparation'] = {'method': 'codex_visual_native_v001'}
+            record_path.write_text(json.dumps(record)); store.refresh_proposals()
+            with self.assertRaisesRegex(ValueError, 'native'): store.seed('photo-1', 'a'*32)
+            Image.new('RGB', (80, 60), (255, 0, 0)).save(folder/'prediction-analysis.png')
+            record.update(analysis_size=[80, 60], prediction_sha256=sha256(folder/'prediction-analysis.png'))
+            record_path.write_text(json.dumps(record)); store.refresh_proposals()
+            with self.assertRaisesRegex(ValueError, 'gris'): store.seed('photo-1', 'a'*32)
+
     def test_existing_manual_reference_import_is_exact_draft_and_idempotent(self):
         with fixture() as (root, source, store):
             original = Store(store.catalog_path, root/'manual')
