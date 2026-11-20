@@ -4,7 +4,7 @@ import unittest
 import numpy as np
 from PIL import Image,ImageFilter
 from click_segmentation import sha256
-from refine_visual_annotations import local_extrema,fine_mask,check_parent,run,with_occlusions
+from refine_visual_annotations import local_extrema,fine_mask,check_parent,run,with_occlusions,extend_hair
 from test_segmentation_corpus import fixture,reviewed
 
 
@@ -42,6 +42,31 @@ class FineVisualTests(unittest.TestCase):
         self.assertEqual(a[50,50],0);self.assertEqual(a[50,40],128);self.assertEqual(a[20,20],255)
         with self.assertRaisesRegex(ValueError,'dependency'):
             with_occlusions(back,{'front':{**front,'case_id':'other'}})
+
+    def test_nested_occlusion_uses_visible_foreground_and_rejects_cycles(self):
+        full=[[[0,0],[1,0],[1,1],[0,1]]]
+        a={'object_id':'a','case_id':'p','native_size':[30,30],'polygons':full,'subtract_objects':['b']}
+        b={'object_id':'b','case_id':'p','native_size':[30,30],
+           'polygons':[[[.2,.2],[.8,.2],[.8,.8],[.2,.8]]],'subtract_objects':['c']}
+        c={'object_id':'c','case_id':'p','native_size':[30,30],
+           'polygons':[[[.4,.4],[.6,.4],[.6,.6],[.4,.6]]]}
+        mask=with_occlusions(a,{'a':a,'b':b,'c':c})
+        self.assertEqual(mask[15,15],255);self.assertEqual(mask[15,8],0)
+        with self.assertRaisesRegex(ValueError,'Cyclic'):
+            with_occlusions(a,{'a':a,'b':{**b,'subtract_objects':['a']},'c':c})
+
+    def test_hair_color_aid_does_not_add_disconnected_gold_background(self):
+        rgb=np.full((20,20,3),100,np.uint8)
+        rgb[8:12,2:10]=[120,80,40]
+        rgb[8:12,10:12]=[112,106,100]
+        rgb[2:4,15:18]=[120,80,40]
+        mask=np.zeros((20,20),np.uint8);mask[8:12,2:4]=255
+        region={'polygons':[[[0,0],[1,0],[1,1],[0,1]]],
+                'weak_rgb_differences':[4,2,10],'strong_rgb_differences':[10,8,22]}
+        result=extend_hair(mask.copy(),[region],rgb)
+        self.assertEqual(result[9,8],255);self.assertEqual(result[9,10],128)
+        self.assertEqual(result[2,16],0);self.assertEqual(result[15,15],0)
+        with self.assertRaisesRegex(ValueError,'Native RGB'):extend_hair(mask,[region],None)
 
     def test_import_keeps_object_id_previous_pixels_and_unreviewed_origin(self):
         with fixture() as (root,source,store):

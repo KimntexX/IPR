@@ -3,6 +3,7 @@ import argparse
 import datetime
 import hashlib
 import json
+from collections import deque
 from pathlib import Path
 
 import numpy as np
@@ -39,11 +40,45 @@ def local_extrema(mask,radius):
     return lower,upper
 
 
-def fine_mask(spec):
+def extend_hair(mask,regions,rgb):
+    """Local, declared RGB guidance for gold/brown strands; no learned model.
+
+    Only candidate pixels connected to the existing person are retained. Weak
+    color evidence stays unknown, rather than being promoted to foreground.
+    """
+    if rgb is None or rgb.shape!=(*mask.shape,3):raise ValueError('Native RGB required for hair guidance')
+    for region in regions:
+        roi=np.asarray(fill_shapes((mask.shape[1],mask.shape[0]),region['polygons']))!=0
+        yy,xx=np.where(roi)
+        if not len(xx):continue
+        x0,x1=int(xx.min()),int(xx.max())+1;y0,y1=int(yy.min()),int(yy.max())+1
+        color=rgb[y0:y1,x0:x1].astype(np.int16);r,g,b=np.moveaxis(color,-1,0)
+        support=roi[y0:y1,x0:x1]
+        def matches(thresholds):
+            rg,gb,rb=thresholds
+            return support & (r-g>=rg)&(g-b>=gb)&(r-b>=rb)
+        weak=matches(region['weak_rgb_differences']);strong=matches(region['strong_rgb_differences'])
+        local=mask[y0:y1,x0:x1];seen=np.zeros(weak.shape,bool)
+        sy,sx=np.where(weak & (local==255));queue=deque(zip(sy.tolist(),sx.tolist()))
+        seen[sy,sx]=True
+        while queue:
+            y,x=queue.popleft()
+            for dy in (-1,0,1):
+                for dx in (-1,0,1):
+                    ny,nx=y+dy,x+dx
+                    if 0<=ny<weak.shape[0] and 0<=nx<weak.shape[1] and weak[ny,nx] and not seen[ny,nx]:
+                        seen[ny,nx]=True;queue.append((ny,nx))
+        local[seen & strong]=255
+        local[seen & ~strong & (local!=255)]=128
+    return mask
+
+
+def fine_mask(spec,rgb=None):
     size=tuple(spec['native_size'])
     mask=np.array(fill_shapes(size,spec['polygons']))
     holes=np.asarray(fill_shapes(size,spec.get('holes',[])))
     mask[holes!=0]=0
+    if spec.get('hair_guidance'):mask=extend_hair(mask,spec['hair_guidance'],rgb)
     binary=mask.copy()
     # Compute the actual union boundary. Overlapping polygons must not leave
     # spurious uncertain seams through the inside of the person.
@@ -72,14 +107,14 @@ def check_parent(store,spec):
     return row
 
 
-def with_occlusions(spec,by_id):
-    mask=fine_mask(spec)
+def with_occlusions(spec,by_id,rgb=None,active=()):
+    if spec['object_id'] in active:raise ValueError('Cyclic foreground occlusion dependency')
+    mask=fine_mask(spec,rgb)
     for object_id in spec.get('subtract_objects',[]):
         foreground=by_id[object_id]
-        if (foreground['case_id']!=spec['case_id'] or foreground.get('subtract_objects')
-                or foreground['object_id']==spec['object_id']):
+        if foreground['case_id']!=spec['case_id'] or foreground['native_size']!=spec['native_size']:
             raise ValueError('Invalid foreground occlusion dependency')
-        occlusion=fine_mask(foreground)
+        occlusion=with_occlusions(foreground,by_id,rgb,(*active,spec['object_id']))
         mask[occlusion==255]=0
         mask[(occlusion==128)&(mask!=0)]=128
     return mask
@@ -101,7 +136,8 @@ def run(guide_path,catalog_path,drafts,output,reviews,import_drafts=False):
             raise ValueError('Visual assistance not allowed for this case')
         if sha256(case['image'])!=spec['source_sha256']:raise ValueError('Source changed')
         parent=check_parent(store,spec)
-        mask=with_occlusions(spec,by_id)
+        rgb,_=read_rgb(case['image'],100000)
+        mask=with_occlusions(spec,by_id,rgb)
         if tuple(spec['native_size'])!=store.source_size(case):raise ValueError('Native size changed')
         token=hashlib.sha256((sha256(guide_path)+'|'+spec['object_id']).encode()).hexdigest()[:32]
         folder=drafts/token;folder.mkdir()
@@ -112,13 +148,14 @@ def run(guide_path,catalog_path,drafts,output,reviews,import_drafts=False):
               'guide_sha256':sha256(guide_path),'tool_sha256':sha256(__file__),
               'parent_revision':parent['revision'],'parent_truth_sha256':parent['truth_sha256'],
               'crop_provenance':spec['crop_provenance'],'semantic_extent':spec['extent'],
+              'feedback_sha256':guide.get('feedback_sha256'),
+              'appearance_guidance':spec.get('hair_guidance',[]),
               'limitation':'Dense manual visual trace; human correction and review required.'}
         record={'created_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),
                 'source_sha256':spec['source_sha256'],'prediction_sha256':sha256(path),
                 'analysis_size':spec['native_size'],'model_sha256':None,'target':spec['name'],
                 'ai_preparation':prep}
         write_json(folder/'review.json',record)
-        rgb,_=read_rgb(case['image'],100000)
         crop=spec['crop_provenance']['native_crop']
         x0,y0,x1,y1=crop
         for key,values in [('new',mask),('previous',None)]:

@@ -2520,3 +2520,72 @@ pas devenir des parties du corps arrière. Les corrections de cette photo doiven
 la revue ; ces ajouts sont des demandes de correction, pas des validations.
 
 [Lot consolidé de neuf masques](../raw/b5-vision-human-feedback-v002-20261120T142022Z.json), remplace la liste précédente sans l’effacer.
+
+
+La personne vue du dessus de 8429 porte le relevé à **dix masques**. Compléter
+l'épaule droite, la cuisse droite, le bras/coude gauches et la main droite.
+Les repères de la capture sont conservés pour éviter une inversion : épaule et
+cuisse à gauche de l'image, bras/coude à droite, main au bas sur le rocher.
+Le fond entre les membres et entre les doigts ne doit pas être rempli par
+extension uniforme. Les deux portraits de 8002 et 8022 n'ont pas reçu de remarque
+dans ce lot ; cela ne les déclare pas humainement validés. Toujours aucune
+modification des annotations par la collecte des retours.
+
+[Lot consolidé de dix masques](../raw/b5-vision-human-feedback-v003-20261120T142133Z.json).
+
+
+## Application du lot de retours humains — 20 novembre 2026
+
+L'utilisateur confirme sa revue terminée. Les dix personnes signalées sont
+reprises en **r3**, sur les mêmes identifiants, dans quatre photos. Les deux
+portraits non signalés restent en r2, sans validation implicite. Les anciennes
+révisions et les **1 868 fichiers préexistants** sont vérifiés inchangés.
+
+Les reprises complètent les tissus du dos et du bassin, les oreilles, mains,
+doigts et paumes, les côtés du buste, le poignet et le jean ; elles retirent le
+fond inclus au bassin et précisent les contours au contact des sacs. Sur la
+personne avec harnais, le trou qui retirait de la peau à l'ombre du bras est
+réduit au vrai fond ; épaule, avant-bras, menton et cuisse sont repris. Sur 8379,
+la fausse ouverture de la paume et l'exclusion excessive entre les cuisses sont
+corrigées. Le vêtement fleuri et la capuche sont complétés, la corde libre est
+exclue au passage sur les vêtements. Les vêtements roses restent à la personne
+en noir ; les exclusions de cette dernière sont recalculées après modification
+des personnes au premier plan. La vue du dessus reprend épaule, cuisse, contour
+du bras et doigts, en conservant le vrai fond entre les membres.
+
+Pour les dreadlocks, le tracé géométrique est assisté **localement** par des
+différences de canaux sRGB sur une région dessinée : candidats faibles
+R−G ≥ 4, G−B ≥ 2, R−B ≥ 10 ; forts 10, 8 et 22, en niveaux 8 bits. Seuls les
+candidats reliés en voisinage 8 à la personne existante sont retenus ; les
+candidats faibles restent incertains. Ce n'est pas un modèle appris. La région
+initiale trop étroite n'ajoutait que peu de mèches ; l'inspection de la source
+conduit à la corriger avant import. Des franges peuvent encore être imparfaites :
+ce procédé n'est pas une vérité de segmentation et demande votre relecture.
+
+Les occlusions peuvent désormais être imbriquées, avec refus des cycles et des
+références à une autre photo. Cela permet de retirer le bras de la personne
+debout du masque de la jeune fille, puis ces deux personnes du masque arrière,
+sans utiliser un ancien contour devenu incohérent. Les unions de surfaces
+conservent une frontière commune, pas une couture entre deux morceaux du corps.
+
+**74 tests unitaires passent**, notamment continuité des unions, fond réel,
+occlusions imbriquées, refus des cycles et absence d'ajout d'une région brune
+isolée par l'aide de couleur. Sur les **35 sondes de contrôle** sélectionnées par
+l'assistant, 33 correspondent à l'étiquette attendue ; **deux sur le même bord
+du tee-shirt blanc restent à 128**, donc incertaines, et ne sont pas comptées
+comme des pixels d'objet corrigés. Ces sondes ne sont pas une vérité humaine ni
+une mesure de précision sur toute la surface. Les valeurs attendues n'ont pas
+été réécrites pour masquer ces deux limites.
+
+Le dépôt des dix r3 prend 27,49 s ; le pic de mémoire du processus est de
+723,34 Mio. Les dix PNG natifs et six objets chargés dans Edge sont vérifiés,
+sans sauvegarde d'annotation par le test. Tous les r3 restent `preannotated_ai`,
+sans relecteur humain ni export de référence ; la réserve reste fermée et aucun
+apprentissage n'est lancé.
+
+Ouvrir le lanceur habituel puis choisir l'objet **r3**. La comparaison privée
+`build-patch_detection/vision-person-refinement-20261120/feedback-r3/comparaison-r2-r3.html`
+montre source, r2 et r3 au même recadrage. Les retours corrigent les brouillons ;
+la qualification des références reste conditionnée à leur validation humaine.
+
+[Corrections et contrôles par objet](../raw/b5-vision-person-feedback-corrections-v001-20261120T143424Z.json). [Interface et tests](../raw/b5-vision-person-feedback-checks-v001-20261120T143638Z.json).
