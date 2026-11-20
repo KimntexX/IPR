@@ -2717,3 +2717,80 @@ La prochaine étape est l'évaluation du modèle sur ce lot figé (contours, pet
 objets, trous, débordements et corrections nécessaires), puis la décision sur
 le prochain apprentissage. Cette validation des références ne valide pas encore
 le modèle, son intégration en production ou sa généralisation.
+
+## Évaluation figée du transfert photographique — 20 novembre 2026
+
+Les **25 objets relus, 12 photos et six groupes** sont évalués sans apprentissage.
+Les deux CNN v002 de 2 178 273 paramètres, graines 1729/2718, sont leurs états
+finaux à 40 960 pas ; aucun meilleur état n'est choisi après lecture des nouvelles
+références. Le SAM 2.1 tiny officiel déjà autorisé sert de témoin, sans adaptation.
+Trois sélections classiques (luminance, couleur, combinaison) gardent leurs seuils
+fixes 0,08/0,12. Tous utilisent le même RGB sRGB sur une grille **512 avec
+conservation du ratio et remplissage exclu des mesures**, ainsi que les mêmes
+clics enregistrés. SAM choisit son masque par son score interne, jamais selon
+le masque de référence. Calcul sur CUDA, FP32, TF32 désactivé.
+
+Le recouvrement IoU est l'intersection divisée par l'union, pas un pourcentage
+de pixels correctement classés sur toute la photo. Les inconnus sont exclus ;
+le score de contour ignore aussi leurs voisinages, avec une tolérance de deux
+pixels sur la grille réduite. Ces mesures ne qualifient pas les contours natifs.
+
+| Méthode | IoU médiane des 25 objets | IoU moyenne par photo | F de contour médian |
+| --- | ---: | ---: | ---: |
+| CNN 1729 | 0,0751 | 0,1307 | 0,0243 |
+| CNN 2718 | 0,0918 | 0,1446 | 0,0238 |
+| Plage luminance | 0,2551 | 0,3182 | 0,0748 |
+| Plage couleur | 0,2193 | 0,3332 | 0,0573 |
+| Plages combinées | 0,2551 | 0,3101 | 0,0926 |
+| SAM 2.1 tiny officiel | 0,6110 | 0,5942 | 0,2476 |
+
+La moyenne par photo donne le même poids à chaque photo, malgré les nombres
+différents d'objets. La moyenne par groupe est également calculée dans l'audit ;
+elle coïncide ici avec cette moyenne car chaque groupe contient deux photos.
+Les résultats par objet, catégories, faux positifs/négatifs, respect des clics et
+temps restent dans le JSON. Il s'agit d'une petite validation de développement,
+pas d'un test final en aveugle.
+
+**Vérification du chargement.** Les empreintes des deux états et de leur code
+correspondent à la campagne de nuit. Deux objets d'apprentissage par graine sont
+rejoués : leurs intersections et unions sont exactement reproduites (quatre
+contrôles). Le mauvais transfert ne s'explique donc pas par un mauvais chargement
+sur ces contrôles. Le jeu d'apprentissage comptait 47 objets : 29 prises, une
+personne, un mur, un tapis et 15 objets non classés. Ce déséquilibre et la faible
+diversité sont des pistes explicatives ; cette campagne ne prouve pas qu'ils
+sont les seules causes ni que toute architecture convolutive serait inadaptée.
+
+**Lecture visuelle.** Sur le portrait IMG_8002, le CNN ne sélectionne que de
+petites régions ; SAM sélectionne principalement le visage, alors que l'intention
+validée inclut cheveux et vêtements. Les personnes partiellement occultées et
+les ouvrages montrent aussi des limites. SAM est nettement meilleur ici, mais
+ne satisfait pas encore partout l'intention d'objet entier avec ces clics.
+Il ne faut pas confondre sélection d'une sous-partie plausible et contour précis
+de l'objet demandé.
+
+**Limite de projection des clics.** Le guide positif des arbres de 8116 est
+valide sur la référence native, mais tombe sur un pixel incertain après réduction
+à 512. Il est conservé sans déplacement ni exclusion opportuniste de l'objet,
+et la collision est tracée. Cette politique est protégée par un test dédié.
+Les groupes, captures et sources sont disjoints du train déclaré ; aucune photo
+du test réservé n'est ouverte. Les masques et poids restent inchangés.
+
+Le premier lancement s'arrête sur le journal de progression, qui utilisait une
+création de fichier immuable répétée. Il est conservé comme échec technique.
+La correction crée un fichier de progression par objet ; la reprise complète
+ne change aucun modèle, clic ni seuil. La campagne réussie produit **150 sorties**
+en 37,13 s, avec un pic de mémoire du processus de 2 192,82 Mio.
+Les trois nouveaux tests du banc et les treize contrats existants passent.
+
+**Décision.** Les deux CNN ne sont pas qualifiés pour le transfert ; allonger
+immédiatement le même apprentissage n'est pas justifié par ces résultats. La
+suite recommandée est de préparer un train événementiellement disjoint et plus
+représentatif des intentions (personnes entières, surfaces et objets), puis une
+adaptation comparée, en conservant ce lot de validation et le test fermé.
+SAM reste un témoin ; aucun remplacement moteur ni intégration n'est décidé.
+
+Planche privée :
+`build-patch_detection/transfer-evaluation-20261120T162312Z/renders/index.html`.
+[Protocole figé](../raw/b5-transfer-evaluation-plan-v002-20261120T162312Z.json),
+[résultats complets](../raw/b5-transfer-evaluation-result-v002-20261120T162312Z.json),
+[audit et rejeux](../raw/b5-transfer-evaluation-audit-v001-20261120T162506Z.json).

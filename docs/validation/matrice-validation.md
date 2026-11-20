@@ -236,3 +236,12 @@ Ce lot reste réservé à la validation, sans apprentissage ni ouverture du test
 Références assistées puis corrigées humainement, pas de revue indépendante en
 aveugle ni de déclaration d'exhaustivité des catégories. Évaluation du modèle
 sur ce lot encore à faire ; B5 reste partiellement validé (issue #30).
+
+Évaluation du 20 novembre réalisée sur ces 25 objets : CNN v002 graines
+1729/2718 à 40 960 pas non qualifiés en transfert (IoU médianes 0,0751/0,0918),
+SAM officiel 0,6110 sur la même grille 512. Ni apprentissage ni test réservé.
+Chargement vérifié par quatre rejeux train exacts. Les nouveaux résultats et
+limites remplacent l'action « évaluation à faire » ci-dessus : voir le
+[rapport](analyses/analyse-detection.md) et les
+[mesures](raw/b5-transfer-evaluation-result-v002-20261120T162312Z.json).
+La validation partielle reste ouverte (issue #30).
