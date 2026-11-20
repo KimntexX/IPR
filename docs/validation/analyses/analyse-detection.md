@@ -2480,3 +2480,30 @@ L'apprentissage reste suspendu à la relecture et à la qualification des groupe
 [Imports, provenance et points de contrôle](../raw/b5-vision-person-refinement-v001-20261120T135543Z.json).
 
 [Interface et tests](../raw/b5-vision-person-refinement-checks-v001-20261120T135855Z.json) : 12 PNG natifs, quatre objets r2 dans Edge, 72 tests réussis ; aucune écriture d'annotation par le contrôle navigateur.
+
+
+## Retour humain sur les personnes r2 — 20 novembre 2026
+
+La relecture en cours de l'utilisateur porte, à ce point, sur sept masques :
+les quatre personnes ciblées de 7618, la personne avec harnais de 7089, puis
+la personne debout et la jeune fille en rouge de 8379. Les remarques concernent
+des surfaces manquantes (dos, fesse, côté du buste, doigts, paume, oreille,
+dreadlocks, peau des bras et cuisses), des contours encore trop grossiers
+(jean, cheveux, menton), ainsi que de vrais fonds inclus à tort (entre bassin
+et avant-bras, au-dessus du dos de la jeune fille).
+
+Ces remarques montrent que le nombre de sommets et les sondes intérieures du
+contrôle précédent ne suffisent pas à qualifier toute la surface. En particulier,
+la peau à l'ombre ne doit pas être assimilée au fond ; réciproquement, compléter
+les côtes ne justifie pas de remplir le véritable espace extérieur sous le bras.
+Les corrections d'appartenance des vêtements roses restent applicables.
+
+Pour ne pas changer les images sous les yeux de l'utilisateur pendant sa revue,
+les propositions **r2 restent stables**. Ce lot est consigné comme **corrections
+à préparer**, pas comme des modifications déjà déposées ou des masques validés.
+Aucune annotation n'est écrite par cette collecte et aucun apprentissage n'est
+lancé. Les éventuelles nouvelles révisions humaines auront priorité avant tout
+import. Le futur contrôle devra porter sur les limites et les trous signalés,
+avec comparaisons à la source, et pas seulement sur des pixels au milieu du corps.
+
+[Retours détaillés, identités des masques et vérifications à effectuer](../raw/b5-vision-human-feedback-v001-20261120T141853Z.json).
