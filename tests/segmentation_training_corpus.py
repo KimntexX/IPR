@@ -122,7 +122,8 @@ class CorpusStore(Store):
         self.refresh_proposals()
         digest = sha256(case['image'])
         return [{'id': key, 'created_utc': row['created_utc'], 'old_label': row.get('target'),
-                 'description': 'Préannotation visuelle Codex — à relire' if self.is_visual_proposal(row) else 'Proposition SAM — intention à redéfinir'}
+                 'description': ('Reprise visuelle Codex — à relire' if row.get('ai_preparation', {}).get('refinement')
+                    else 'Préannotation visuelle Codex — à relire') if self.is_visual_proposal(row) else 'Proposition SAM — intention à redéfinir'}
                 for key, (_, row) in self.proposals.items() if row['source_sha256'] == digest
                 and (not case.get('manual_only') or self.is_visual_proposal(row))]
 

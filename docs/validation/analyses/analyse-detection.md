@@ -2420,3 +2420,63 @@ Aucun apprentissage, export ONNX, changement moteur, push, fusion ou tag.
 [Provenance, géométrie et imports](../raw/b5-vision-preannotation-v001-20261120T105903Z.json). [Contrôles techniques](../raw/b5-vision-preannotation-checks-v001-20261120T110410Z.json).
 
 [Contrôle final de l'origine dans l'interface](../raw/b5-vision-preannotation-checks-v002-20261120T110553Z.json) : 25 masques natifs, quatre objets dans le navigateur, 66 tests unitaires réussis ; aucune annotation écrite par le contrôle navigateur.
+
+## Reprise détaillée des personnes — 20 novembre 2026
+
+L'utilisateur signale les contours trop anguleux et demande une reprise plus
+fine. Les **12 personnes de six photos** sont réexaminées dans des recadrages
+agrandis, puis retracées avec **2 821 sommets** pour les surfaces et exclusions.
+Ce nombre décrit le travail de tracé, **pas sa justesse**. Aucun SAM, CNN ni
+service d'inférence séparé n'est utilisé ; il s'agit de la lecture visuelle de
+l'assistant et d'une rasterisation déterministe. Les petites figures de 8379
+ne disposent que de la définition du JPEG de 1 365 × 2 048 pixels : agrandir
+l'aperçu n'invente pas de détails supplémentaires.
+
+La revue corrige aussi des erreurs de contenu, au-delà de l'aspect rectiligne :
+
+- sur 7618, le dos, le débardeur, le ventre et la jonction interne bras droit /
+  dos de la femme au premier plan sont remplis ; la jambe du voisin derrière
+  elle est retirée ; le trou extérieur du bras replié et la prise tenue restent
+  exclus ;
+- les contours des mains, vêtements, chaussures, bras repliés et parties visibles
+  derrière d'autres personnes sont repris ; les objets portés ne deviennent pas
+  automatiquement des parties du corps ;
+- l'utilisateur confirme que le vêtement rose foncé sous le visage de la jeune
+  fille et la jambe rose vif de 8379 appartiennent à la femme en noir derrière.
+  Les deux masques sont corrigés ensemble ; les personnes du premier plan sont
+  soustraites du masque arrière avec conservation des limites incertaines.
+
+Les unions de morceaux sont rasterisées avant le calcul de la frontière réelle :
+les lignes de raccord entre deux morceaux d'une même personne ne doivent pas
+devenir des fentes ou des coutures orange. La bande incertaine ordinaire est de
+deux pixels natifs sur les grandes sources, un sur les petits sujets ; les zones
+de cheveux ambiguës utilisent un voisinage de six ou deux pixels. Cette règle
+géométrique ne certifie pas la frontière : des cheveux fins, doigts, occlusions
+et régions peu contrastées demandent encore une revue humaine. Aucun lissage
+artificiel ni modèle de segmentation ne remplace cette revue.
+
+**Douze nouvelles révisions r2**, sur les mêmes identifiants, sont déposées dans
+l'annotateur. Les 13 autres brouillons sont inchangés. Les **1 820 fichiers
+préexistants** sont vérifiés inchangés avant/après ; aucune référence humaine
+n'est remplacée. L'import refuse une reprise si le parent a été modifié ou relu
+entretemps. Toutes les reprises restent `preannotated_ai`, sans relecteur humain,
+non admissibles à l'export des références, avec origine IA et parent conservés.
+La réserve test reste fermée. Les essais intermédiaires de tracé restent privés,
+ne sont ni de nouvelles références ni des données d'entraînement.
+
+Contrôle : **72 tests unitaires réussis** ; **23 points de contrôle visuel**
+vérifient notamment dos, jonction, main, vêtement rose, exclusion du voisin et de
+la prise. Ce sont des sondes choisies par l'assistant, pas une vérité indépendante
+ni une évaluation de tout le contour. L'IoU avec le brouillon précédent mesure
+seulement l'ampleur du changement et ne constitue pas un score de précision.
+
+Une page privée `build-patch_detection/vision-person-refinement-20261120/comparaison.html`
+présente la photo, l'ancien tracé et la reprise au même recadrage. Le lanceur
+habituel ouvre l'annotateur courant ; les objets portent désormais leur numéro
+de révision. Recharger la photo et l'objet pour voir r2 dans une page à jour.
+L'apprentissage reste suspendu à la relecture et à la qualification des groupes.
+
+[Géométrie détaillée et demandes de l'utilisateur](../raw/b5-vision-guidance-v002-20261120T135543Z.json).
+[Imports, provenance et points de contrôle](../raw/b5-vision-person-refinement-v001-20261120T135543Z.json).
+
+[Interface et tests](../raw/b5-vision-person-refinement-checks-v001-20261120T135855Z.json) : 12 PNG natifs, quatre objets r2 dans Edge, 72 tests réussis ; aucune écriture d'annotation par le contrôle navigateur.

@@ -1203,6 +1203,17 @@ correction sans retracer tout le masque. Vérifier aussi le clic positif (P).
 Pour valider : état « Relu », auteur de relecture, confirmation explicite,
 puis **Sauvegarder**. L'origine IA reste tracée après correction et export ;
 elle ne devient pas une référence humaine indépendante.
+
+**Reprise des personnes du 20 novembre.** Les douze objets de catégorie Personne
+ont maintenant une révision **r2**, plus détaillée, visible dans « Objet existant ».
+Les autres zones restent à leur révision précédente. Une page de comparaison
+privée se trouve dans
+`build-patch_detection/vision-person-refinement-20261120/comparaison.html` : photo,
+ancien masque et reprise au même recadrage. Ce sont toujours des brouillons IA.
+Sur 8379, le vêtement rose foncé et la jambe rose vif sont attribués à la femme
+en noir, conformément à votre confirmation. Sur 7618, le dos et le débardeur de
+la femme au premier plan sont inclus, la jonction bras/dos est fermée, la jambe
+du voisin est exclue. Vérifier ces zones avant de valider le contour entier.
 Exporter ensuite les annotations relues avec l'action habituelle. Les masques
 de ce lot restent validation ; ne pas les réutiliser comme cibles de distillation.
 

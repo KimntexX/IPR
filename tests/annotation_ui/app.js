@@ -115,7 +115,7 @@ function finishPolygon() {
 async function refreshRevisions() {
     state.revisions=await api("/api/revisions?id="+encodeURIComponent(state.current.id));
     const select=$("revisionSelect");select.replaceChildren(new Option("Nouvel objet",""));
-    for(const r of state.revisions)select.add(new Option((r.name||"Sans nom")+(r.status==="preannotated_ai"?" · IA à relire":r.completed?" · terminé":" · brouillon"),r.object_id));
+    for(const r of state.revisions)select.add(new Option((r.name||"Sans nom")+" · r"+r.revision+(r.status==="preannotated_ai"?" · IA à relire":r.completed?" · terminé":" · brouillon"),r.object_id));
     select.value=state.objectId||"";
     if(state.corpus){
         $("subjectChoices").replaceChildren();
