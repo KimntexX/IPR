@@ -55,6 +55,9 @@ def run(manifest):
     save()
     try:
         for trial in data['runs']:
+            script = trial.get('script', 'tests/study_conv_duration.py')
+            if script not in ('tests/study_conv_duration.py', 'tests/study_sam_photo_fit.py'):
+                raise ValueError('Unexpected supervised experiment script')
             available = remaining_seconds(deadline, time.time(), data['per_run_watchdog_seconds'])
             if available <= 30:
                 raise TimeoutError('Campaign deadline leaves no time for another trial')
@@ -62,7 +65,7 @@ def run(manifest):
             status['runs'].append(record)
             save()
             with (path.parent/(trial['name']+'.log')).open('x', encoding='utf-8') as log:
-                process = subprocess.Popen([sys.executable, 'tests/study_conv_duration.py',
+                process = subprocess.Popen([sys.executable, script,
                                             trial['plan'], trial['result']], stdout=log, stderr=subprocess.STDOUT)
                 try:
                     record.update(state='running', pid=process.pid)

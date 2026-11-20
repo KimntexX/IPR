@@ -2261,3 +2261,108 @@ manuels ; le guide donne les fichiers et gestes exacts. La réserve finale reste
 fermée. Aucun nouveau corpus n'est déclaré qualifié, aucun modèle n'est livré,
 aucune campagne d'apprentissage photographique ni génération de pseudo-masques
 n'est lancée. Les exports et raccordements moteur restent à coordonner ensuite.
+
+
+## T1 : contrôle photographique des têtes SAM — 20 novembre 2026
+
+L'utilisateur autorise le processus prévu. Deux masques humains train de personnes
+sur IMG_3875 sont utilisés, avec deux ordres opposés de présentation (1729/2718),
+pas deux initialisations aléatoires des poids SAM. Chaque essai effectue 128 pas,
+batch de 1, encodeur gelé, requêtes et image dans le repère officiel 1024,
+AdamW à 1e-5 avec décroissance 0,01. Aucune augmentation dans ce contrôle.
+La perte supervise le masque unique et la meilleure des trois branches multiples,
+plus les scores d'IoU des quatre branches. La vérité sert uniquement à la perte
+d'apprentissage ; la sortie notée est choisie par le score prédit, jamais par
+son accord avec le masque humain.
+
+Avant toute mise à jour, les coordonnées, logits bas niveau, scores et logits
+natifs de l'adaptateur reproduisent **exactement** le prédicteur SAM officiel,
+pour le mode unique et les trois propositions. Les projections haute résolution
+restent dans le graphe de gradient, après les caractéristiques brutes gelées.
+Les gradients attendus sont finis/non nuls à chaque pas, y compris la tête de
+score ; les paramètres gelés sont vérifiés bit à bit inchangés à la fin. Les
+têtes changent et les fichiers finaux sont relus avec `weights_only=True`,
+leurs tenseurs étant vérifiés exactement contre l'état mémoire.
+
+La première tentative v001 a atteint 128 mises à jour, mais la relecture sécurisée
+a refusé un scalaire NumPy contenu dans les métriques du checkpoint. Il s'agit
+d'un défaut de sérialisation du banc, pas d'une anomalie des images. La preuve
+incomplète est conservée. Un test reproduit le défaut ; les métriques sont
+converties en scalaires Python avant stockage. Le lecteur n'est ni affaibli ni
+enrichi d'un chargement non sécurisé. Les deux essais v002 répètent le contrôle
+borné, avec le même contrat de calcul et les nouvelles empreintes figées.
+
+La [synthèse canonique](../raw/b5-sam-photo-fit-summary-v001-20261120T094127Z.json) conserve plans et résultats.
+Les deux essais v002 terminent sans erreur en **27,68 s actives cumulées**
+(34,73 s pour la chaîne complète). Pics processus environ 1,96 Gio, CUDA alloué
+2,02 Gio, sous les limites prévues. Les checkpoints ne contiennent que les têtes
+et l'état optimiseur ; ils exigent toujours le checkpoint SAM de base et son
+empreinte, et ne constituent pas des exports de production autonomes.
+
+| Ordre | Cible | IoU native initiale | IoU native finale | F-score contour natif final, rayon carré 2 px |
+| --- | --- | ---: | ---: | ---: |
+| 1729 | f66dad97 | 0.0684 | 0.9764 | 0.2997 |
+| 1729 | 028bffd6 | 0.3333 | 0.9755 | 0.1975 |
+| 2718 | f66dad97 | 0.0684 | 0.9765 | 0.2994 |
+| 2718 | 028bffd6 | 0.3333 | 0.9757 | 0.1982 |
+
+Les clics sont respectés aux derniers états. Le bon ajustement des deux régions
+connues ne certifie pas les bords natifs : les F-scores à deux pixels restent
+nettement inférieurs aux IoU de surface. Les sorties natives sont des logits
+interpolés depuis 256 × 256, pas une nouvelle étape de raffinement. Le masque
+primaire est choisi parmi quatre candidats ; ne pas comparer ces scores à une
+ancienne mesure à trois candidats ou sur une autre résolution.
+
+**T1 technique réussi, aucune généralisation validée.** Aucune photo de validation
+ou de test n'a été ouverte par l'apprentissage. T2 reste conditionné à la revue
+des groupes et aux nouveaux masques humains ; aucun ajustement des 47 masques
+complets ni aucune distillation n'est lancé automatiquement après T1.
+
+
+## Audit des sources et correction par événement — 20 novembre 2026
+
+L'audit automatique lit 99 sources non test, sans erreur, en 72,47 s. Empreintes,
+orientation/ICC normalisés et dHash64 (seuil de signalement fixé à six bits) ne
+signalent aucun conflit d'identité ni paire à examiner dans ce périmètre.
+Les dates EXIF originales des douze candidates initiales sont présentes et
+conformes aux groupes déclarés. Aucune source test n'est ouverte et aucun modèle
+n'est appliqué aux candidates par cet audit. **Ce résultat ne prouve pas
+l'indépendance des événements**, ni l'absence de tout recadrage apparenté.
+Les deux images lunaires du même soir sont visuellement voisines sans dépasser
+ce seuil : elles étaient déjà groupées ensemble, et illustrent la limite du
+détecteur automatique, pas deux observations indépendantes.
+
+La question de contexte à l'utilisateur change la répartition logique : les
+photos du 60D du 5 au 15 octobre 2025 forment un seul voyage ; les séries R6 III
+des 5 et 12 août 2026 sont distinctes. Le voyage comporte **19 cas** : neuf train,
+huit validation et deux test. Une politique d'événement donne la priorité à la
+réserve : les 17 cas non test sont **quarantainés pour la phase transfert**,
+les deux test restent verrouillés. Aucun fichier ni ancienne affectation n'est
+déplacé ou réécrit. Le pilote CNN/T1 n'a appris sur aucun cas de ce voyage selon
+ses manifestes ; l'historique complet des autres bancs reste à vérifier, sans
+certification rétroactive de la réserve.
+
+La [nouvelle liste canonique](../raw/b5-transfer-event-safe-worklist-v002-20261120T095244Z.json) conserve la confirmation,
+l'overlay, les empreintes et le catalogue d'annotation filtré. Les candidats train
+supplémentaires passent de 41 à **32** après retrait des neuf cas du voyage.
+Les huit candidates validation du voyage sont remplacées par huit JPEG déjà
+présents : 26 janvier 2025, 25 décembre 2025, 20 janvier 2026 et 26 avril 2026,
+deux images par date, sélectionnées par quartiles temporels puis inspection
+des seules sources. Un groupe d'éclipse du 29 mars, examiné sans modèle, n'est
+pas retenu pour ce premier lot de contours lisibles. Ce n'est pas une sélection
+selon des performances du candidat. L'inventaire de métadonnées plus large trouve
+501 JPEG hors groupes du catalogue, sans en faire 501 scènes indépendantes.
+
+La nouvelle comparaison de signatures avec les sources précédentes non
+quarantainées ne signale pas de conflit ; l'indépendance événementielle des
+remplaçantes reste néanmoins à confirmer. La vue d'annotation est limitée aux
+douze candidates, sans test ni ancienne photo du voyage. Le backend refuse toute
+proposition ou import SAM pour les cases `manual_only`, avec tests de garde.
+Les annotations existantes sont conservées ; aucun masque nouveau n'est créé
+ou déclaré humainement relu par l'agent. Le guide propose les intentions d'environ
+24 masques, sans forcer un objet invisible à satisfaire ce nombre.
+
+**T1 est terminé ; T2 attend les nouvelles références humaines et la confirmation
+des groupes.** Aucun apprentissage complet, aucune distillation, aucun export
+ONNX ni raccordement du moteur n'est lancé automatiquement. Le code reste sur
+la branche d'étude et aucune publication ou fusion n'est effectuée.

@@ -218,3 +218,11 @@ et la [faisabilité synthétique GPU SAM](raw/b5-sam-transfer-feasibility-v001-2
 ils ne valent pas validation de l'affinage, de l'export ou de l'IHM. Nouvelles
 partitions et références à qualifier ; aucune photo test ouverte. Le détail
 reste dans l'unique [rapport de détection](analyses/analyse-detection.md).
+
+Complément B5 du 20 novembre : T1 photographique des têtes SAM réussi sur deux
+cibles train, sans qualification de généralisation ([preuve](raw/b5-sam-photo-fit-summary-v001-20261120T094127Z.json)).
+La confirmation du voyage du 60D impose la quarantaine événementielle de neuf
+candidats train et huit candidats validation, car deux autres cas sont réservés
+au test. La [liste manuelle révisée](raw/b5-transfer-event-safe-worklist-v002-20261120T095244Z.json)
+remplace le premier lot ; ses nouveaux masques et groupes conditionnent T2.
+Aucun pixel test ouvert, aucun modèle de production livré.

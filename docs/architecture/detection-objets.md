@@ -494,3 +494,26 @@ La documentation officielle fournit un [code d'affinage SAM 2](https://github.co
 Son exemple MOSE vise de grosses configurations ; il n'est pas le protocole de
 notre petit pilote à encodeur gelé. Celui-ci reste à qualifier avant d'annoncer
 un temps d'apprentissage ou une qualité atteignable.
+
+
+### Contrat photographique T1 vérifié — 20 novembre 2026
+
+Le [contrôle sur deux cibles train](../validation/raw/b5-sam-photo-fit-summary-v001-20261120T094127Z.json) passe :
+parité exacte avant mise à jour avec le prédicteur officiel (logits/scores en
+mode unique et multiple, repères natifs), 128 mises à jour des têtes par ordre,
+paramètres gelés inchangés et checkpoints de têtes relus exactement. La réparation
+de sérialisation des scalaires NumPy n'affaiblit pas le lecteur sécurisé.
+Ce contrat reste un banc Python sans export ONNX ni qualification de qualité ;
+le protocole de T2 et la nouvelle validation humaine sont encore nécessaires.
+
+
+### Priorité de l'événement réservé — 20 novembre 2026
+
+Une confirmation utilisateur regroupe le voyage du 60D (5–15 octobre 2025),
+qui contenait aussi deux cas test. La [politique événementielle](../validation/raw/b5-transfer-event-safe-worklist-v002-20261120T095244Z.json)
+quarantaine donc les 17 autres cas pour le transfert, sans réécrire l'historique.
+Les filtres de préparation excluent les événements réservés avant lecture des
+pixels ; un simple groupe boîtier/date n'est pas suffisant. Le catalogue manuel
+de nouvelle validation contient seulement douze candidates et refuse l'import
+de pseudo-masques. La confirmation des événements et l'annotation humaine
+conditionnent T2 ; la réussite technique de T1 ne lève pas ce garde-fou.

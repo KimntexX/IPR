@@ -117,9 +117,9 @@ class CorpusStore(Store):
             self.proposals[path.parent.name] = (path, row)
 
     def proposals_for(self, case_id):
-        self.refresh_proposals()
         case = self.cases[case_id]
-        if case['split'] == 'test': return []
+        if case['split'] == 'test' or case.get('manual_only'): return []
+        self.refresh_proposals()
         digest = sha256(case['image'])
         return [{'id': key, 'created_utc': row['created_utc'], 'old_label': row.get('target'),
                  'description': 'Proposition SAM — intention à redéfinir'}
@@ -128,6 +128,7 @@ class CorpusStore(Store):
     def seed(self, case_id, seed_id, retain=False):
         case = self.cases[case_id]
         if case['split'] == 'test': raise ValueError('Aucune proposition modèle sur le test réservé')
+        if case.get('manual_only'): raise ValueError('Aucune proposition modèle sur ce lot de validation manuel')
         path, record = self.proposals[seed_id]
         if record['source_sha256'] != sha256(case['image']): raise ValueError('Proposition d’une autre photo')
         prediction = path.parent / 'prediction-analysis.png'

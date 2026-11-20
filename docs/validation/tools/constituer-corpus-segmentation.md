@@ -1024,6 +1024,10 @@ indépendante ; le détail et les limites sont dans le rapport de détection.
 
 ## 34. Suite après la campagne nocturne — préparation du 20 novembre 2026
 
+**Lot historique remplacé après confirmation des événements : utiliser désormais
+la section 35 et `Start-B5-Validation-Transfert.cmd`. Les huit photos du voyage
+du 60D ne doivent plus être annotées comme nouvelle validation de ce protocole.**
+
 Le CNN sait ajuster les huit photos connues, mais les nouvelles scènes restent
 mal segmentées. On prépare d'abord l'adaptation de SAM déjà préentraîné, puis
 la distillation vers notre CNN si elle apporte une solution utile. Aucun nouvel
@@ -1117,3 +1121,77 @@ méthode de sélection. Les scènes validation/test sont exclues de la générat
 train, y compris leurs autres exports et leurs images de rafale apparentées.
 
 Plan canonique : [préparation transfert](../raw/b5-transfer-preparation-plan-v001-20261120T092313Z.json).
+
+
+## 35. Lot manuel révisé après contrôle des événements — 20 novembre 2026
+
+**Utiliser ce lot à la place des douze photos de la section 34.** Le contrôle
+photographique SAM (T1) est terminé : les mises à jour, les repères, le gel des
+paramètres et les sauvegardes sont vérifiés. Il ne qualifie pas de nouvelles
+scènes. La prochaine étape a besoin de références humaines indépendantes.
+
+### Pourquoi le lot change
+
+L'utilisateur confirme que le voyage du 60D du 5 au 15 octobre 2025 constitue
+un seul événement ; les séries du R6 III des 5 et 12 août 2026 sont distinctes.
+Le voyage comprend 19 cas du catalogue : neuf déclarés train, huit validation,
+deux test. Les deux photos réservées imposent d'écarter **tout cet événement**
+du nouveau train et de la nouvelle validation. Les affectations historiques et
+les fichiers restent inchangés ; une couche de quarantaine porte la correction.
+Aucune des deux sources test n'a été ouverte. Le périmètre réserve ne devient
+pas rétroactivement certifié par cette correction.
+
+Huit photos existantes d'autres dates remplacent les huit photos de voyage.
+Les quatre autres candidates sont conservées. Les six groupes de cette nouvelle
+liste restent à confirmer comme événements distincts ; un contrôle automatique
+des identités et ressemblances ne remplace pas le contexte de prise de vue.
+
+### Ouvrir le bon annotateur
+
+Ouvrir **`build-patch_detection/Start-B5-Validation-Transfert.cmd`** dans le
+worktree `patch_detection`. Cette vue ne contient que les douze candidates
+ci-dessous. Elle réutilise le stockage d'annotations existant, sans effacer les
+anciens objets. Les catalogues précédents restent disponibles, mais ne servent
+pas à cette nouvelle liste. Les propositions de modèle et leur importation sont
+désactivées pour ce lot : tracer manuellement, puis valider avec votre relecture.
+
+Les gestes restent ceux décrits aux sections précédentes : contour fermé par
+**Entrée**, pinceau objet, effacer/fond pour les trous, incertain pour les pixels
+indécidables, puis clic positif à l'intérieur. Conserver l'intention et le nom
+de chaque instance ; ajouter un négatif seulement pour une vraie exclusion.
+
+### Cibles proposées — à confirmer avant les prédictions
+
+Ces propositions viennent de la lecture des sources, pas de masques SAM.
+Elles représentent environ **24 masques**, sans obligation d'inventer une cible
+pour atteindre un nombre. Si une zone ou une personne n'est pas assez visible,
+la signaler et ajuster l'intention avant l'évaluation. Les personnes ne comprennent
+que leurs parties visibles ; les régions de mer/ciel excluent les surfaces qui
+n'en font pas partie. Les objets parent/enfant ne deviennent pas des classes
+exclusives. Le nom de catégorie n'est pas encore une cible de reconnaissance.
+
+| Photo | Proposition d'intention |
+| --- | --- |
+| 6V1A0136-2.jpg | Ciel ; mer visible, en excluant les silhouettes terrestres. |
+| 6V1A0211-2.jpg | Ciel étoilé au-dessus de l’horizon. Une seule cible suffit si le reste est indécidable. |
+| 7Y6A7618.jpg | Quatre personnes visibles, séparément, avec leurs seules parties visibles. Choisir les instances avant tout résultat du modèle. |
+| 7Y6A7089.jpg | Personne visible au premier plan, vêtements et équipement porté inclus ; ne pas reconstituer les parties cachées. |
+| IMG_3951.JPG | Ouvrage/jetée centrale ; mer visible, sans la côte ni les constructions. |
+| IMG_3986.JPG | Ouvrage/jetée centrale ; mer visible. Même séance que 3951, pas une observation indépendante supplémentaire. |
+| IMG_8002.jpg | Personne visible entière dans le cadre, cheveux et vêtements compris. Ne pas inventer un second objet. |
+| IMG_8022.jpg | Personne visible entière dans le cadre. Même événement que 8002. |
+| IMG_8109.jpg | Ciel ; silhouette végétale visible. Marquer les franges réellement indécidables en incertain. |
+| IMG_8116.jpg | Ciel ; silhouette végétale visible. Les trous entre branches restent du ciel. |
+| IMG_8379_DxO.jpg | Les deux personnes visibles séparément ; grande paroi rocheuse ; sol de galets visible. Confirmer ces intentions dans la photo native. |
+| IMG_8429_DxO.jpg | Personne visible ; surface rocheuse au premier plan sans la personne. |
+
+Relire chaque masque au zoom, renseigner son étendue et son relecteur, puis le
+valider humainement et le sauvegarder. Un simple brouillon ne suffit pas.
+Exporter ensuite les annotations relues avec l'action habituelle. Les masques
+de ce lot restent validation ; ne pas les réutiliser comme cibles de distillation.
+
+[Liste et correction canoniques](../raw/b5-transfer-event-safe-worklist-v002-20261120T095244Z.json). Les fichiers complets,
+identifiants, empreintes et groupe de chaque photo sont conservés dans ce JSON.
+Pas de nouvelle prise nécessaire pour ce palier. Si les nouvelles dates
+appartiennent aussi à un événement partagé avec du train/test, le signaler avant
+l'apprentissage ; les autres gardes de provenance restent applicables.

@@ -248,3 +248,20 @@ pipeline, pas un volume suffisant garanti pour qualifier un réseau. Une extensi
 vers 500–1 000 photos doit suivre son bilan. Le test final reste fermé jusqu'au
 gel d'une comparaison convenue ; les vingt photos déjà réservées ne sont pas
 ouvertes par la préparation des données.
+
+
+### Confirmation d'un événement multi-dates — 20 novembre 2026
+
+Quand l'utilisateur confirme qu'un voyage/événement couvre plusieurs dates,
+évaluer la fuite au niveau de cet événement, pas du seul boîtier/jour. S'il
+contient une source réservée au test, écarter les autres membres des nouveaux
+train/validation jusqu'à une décision de répartition explicitement tracée.
+Conserver les anciennes affectations comme histoire et ajouter un overlay
+d'exclusion, sans réécrire les preuves ni prétendre réparer rétroactivement
+une exposition. Aucune image test n'est ouverte pour résoudre cette correction.
+
+Un lot de validation manuelle peut porter `manual_only` : ne proposer ni importer
+des sorties du candidat pour définir sa vérité. Les sources seules peuvent être
+inspectées pour la curation, à distinguer explicitement d'une mesure du modèle.
+Les petits scores de contour restent rapportés même quand l'IoU de surface est
+haute ; la grille native ne doit pas être confondue avec un raffinement natif.
