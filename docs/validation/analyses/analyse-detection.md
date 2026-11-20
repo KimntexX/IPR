@@ -2507,3 +2507,16 @@ import. Le futur contrôle devra porter sur les limites et les trous signalés,
 avec comparaisons à la source, et pas seulement sur des pixels au milieu du corps.
 
 [Retours détaillés, identités des masques et vérifications à effectuer](../raw/b5-vision-human-feedback-v001-20261120T141853Z.json).
+
+
+Complément de la même revue : la personne 4 en vêtement fleuri et la personne 2
+en noir de 8379 portent le lot à **neuf masques**. Pour la première, retirer la
+corde libre et compléter avant-bras, doigts et retour de capuche. Pour la seconde,
+toutes les zones entourées par l'utilisateur sont des oublis : épaule, vêtement
+noir sous la main de la personne debout, côtés visibles derrière la jeune fille,
+manche, avant-bras et doigts. Les surfaces au premier plan et la corde ne doivent
+pas devenir des parties du corps arrière. Les corrections de cette photo doivent
+être coordonnées pour conserver les bonnes occlusions. R2 reste inchangé pendant
+la revue ; ces ajouts sont des demandes de correction, pas des validations.
+
+[Lot consolidé de neuf masques](../raw/b5-vision-human-feedback-v002-20261120T142022Z.json), remplace la liste précédente sans l’effacer.
