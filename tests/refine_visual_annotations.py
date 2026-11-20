@@ -78,6 +78,29 @@ def fine_mask(spec,rgb=None):
     mask=np.array(fill_shapes(size,spec['polygons']))
     holes=np.asarray(fill_shapes(size,spec.get('holes',[])))
     mask[holes!=0]=0
+    if spec.get('scene_model'):
+        from scene_annotation_masks import branch_silhouette
+        if rgb is None:raise ValueError('Native RGB required for scene model')
+        roi=np.asarray(fill_shapes(size,spec['scene_model']['roi_polygons']))!=0
+        mask=branch_silhouette(rgb,roi,spec['scene_model']['parameters'])
+    for region in spec.get('dark_fringe',[]):
+        from scene_annotation_masks import extend_dark_fringe
+        roi=np.asarray(fill_shapes(size,region['polygons']))!=0
+        mask=extend_dark_fringe(mask,rgb,roi,region['parameters'])
+    if spec.get('strokes'):
+        painted=Image.fromarray(mask);draw=ImageDraw.Draw(painted)
+        for stroke in spec['strokes']:
+            draw.line([(round(x*(size[0]-1)),round(y*(size[1]-1))) for x,y in stroke['points']],
+                      fill=255,width=stroke['width_px'],joint='curve')
+        mask=np.array(painted)
+    if spec.get('background_strokes'):
+        painted=Image.fromarray(mask);draw=ImageDraw.Draw(painted)
+        for stroke in spec['background_strokes']:
+            draw.line([(round(x*(size[0]-1)),round(y*(size[1]-1))) for x,y in stroke['points']],
+                      fill=0,width=stroke['width_px'],joint='curve')
+        mask=np.array(painted)
+    # Explicit exclusions remain excluded after any appearance-based extension.
+    mask[holes!=0]=0
     if spec.get('hair_guidance'):mask=extend_hair(mask,spec['hair_guidance'],rgb)
     binary=mask.copy()
     # Compute the actual union boundary. Overlapping polygons must not leave
@@ -92,6 +115,9 @@ def fine_mask(spec,rgb=None):
         possible=np.asarray(fill_shapes(size,spec['unknown_polygons']))!=0
         inner,outer=local_extrema(binary,radius)
         mask[possible & (outer!=inner)]=128
+    if spec.get('uncertain_regions'):
+        unknown=np.asarray(fill_shapes(size,spec['uncertain_regions']))!=0
+        mask[unknown]=128
     if not np.any(mask==255):raise ValueError('Empty refined object')
     return mask
 
@@ -109,7 +135,19 @@ def check_parent(store,spec):
 
 def with_occlusions(spec,by_id,rgb=None,active=()):
     if spec['object_id'] in active:raise ValueError('Cyclic foreground occlusion dependency')
-    mask=fine_mask(spec,rgb)
+    if spec.get('existing_mask'):
+        source=spec['existing_mask']
+        if sha256(source['path'])!=source['sha256']:raise ValueError('Fixed mask dependency changed')
+        with Image.open(source['path']) as image:
+            if image.mode!='L' or list(image.size)!=spec['native_size']:raise ValueError('Invalid fixed mask dependency')
+            mask=np.array(image)
+        if not np.isin(mask,[0,128,255]).all():raise ValueError('Invalid fixed mask labels')
+    elif spec.get('complement_of'):
+        other=by_id[spec['complement_of']]
+        if other['case_id']!=spec['case_id']:raise ValueError('Invalid complement dependency')
+        source=with_occlusions(other,by_id,rgb,(*active,spec['object_id']))
+        mask=np.where(source==128,128,255-source).astype(np.uint8)
+    else:mask=fine_mask(spec,rgb)
     for object_id in spec.get('subtract_objects',[]):
         foreground=by_id[object_id]
         if foreground['case_id']!=spec['case_id'] or foreground['native_size']!=spec['native_size']:
@@ -125,11 +163,16 @@ def run(guide_path,catalog_path,drafts,output,reviews,import_drafts=False):
     drafts.mkdir(parents=True,exist_ok=False)
     store=CorpusStore(catalog_path,output,reviews)
     records=[]
-    by_id={spec['object_id']:spec for spec in guide['objects']}
-    if len(by_id)!=len(guide['objects']):raise ValueError('Repeated object in refinement guide')
+    all_specs=[*guide['objects'],*guide.get('dependencies',[])]
+    by_id={spec['object_id']:spec for spec in all_specs}
+    if len(by_id)!=len(all_specs):raise ValueError('Repeated object in refinement guide')
     # Fail before writing any revisions if a user has edited a parent.
     if import_drafts:
         for spec in guide['objects']:check_parent(store,spec)
+        for dep in guide.get('dependencies',[]):
+            latest=next((r for r in store.revisions(dep['case_id']) if r['object_id']==dep['object_id']),None)
+            if not latest or latest['revision']!=dep['expected_revision'] or latest['truth_sha256']!=dep['existing_mask']['sha256']:
+                raise ValueError('User changed an occlusion dependency')
     for spec in guide['objects']:
         case=store.cases[spec['case_id']]
         if case['split']=='test' or not case.get('vision_assistance_allowed'):
@@ -150,7 +193,9 @@ def run(guide_path,catalog_path,drafts,output,reviews,import_drafts=False):
               'crop_provenance':spec['crop_provenance'],'semantic_extent':spec['extent'],
               'feedback_sha256':guide.get('feedback_sha256'),
               'appearance_guidance':spec.get('hair_guidance',[]),
-              'limitation':'Dense manual visual trace; human correction and review required.'}
+              'scene_model':spec.get('scene_model'),'dark_fringe':spec.get('dark_fringe',[]),
+              'occlusion_dependencies':spec.get('subtract_objects',[]),
+              'limitation':'Visual geometry and declared local image-analysis aids; human correction and review required.'}
         record={'created_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),
                 'source_sha256':spec['source_sha256'],'prediction_sha256':sha256(path),
                 'analysis_size':spec['native_size'],'model_sha256':None,'target':spec['name'],
@@ -178,7 +223,7 @@ def run(guide_path,catalog_path,drafts,output,reviews,import_drafts=False):
             click=foreground_click(mask,anchor)
             saved=store.save({'case_id':spec['case_id'],'object_id':spec['object_id'],
                 'source_sha256':spec['source_sha256'],'seed_id':token,'name':spec['name'],
-                'category':'person','extent':spec['extent'],'status':'preannotated_ai',
+                'category':parent['category'],'extent':spec['extent'],'status':'preannotated_ai',
                 'human_verified':False,'reviewer':'','difficulty':'bord-fin',
                 'entries':[{'kind':'click','label':1,'points':[click]}]})
         with Image.open(parent['truth']) as im:old=np.asarray(im)

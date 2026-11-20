@@ -1206,8 +1206,8 @@ elle ne devient pas une référence humaine indépendante.
 
 **Reprise des personnes du 20 novembre.** Après votre revue, les dix personnes
 signalées sont maintenant en **r3**, visible dans « Objet existant ». Les deux
-portraits non signalés restent en r2 ; les autres zones restent à leur révision
-précédente. Une page de comparaison
+portraits sont désormais en r3 après la reprise complémentaire décrite ci-dessous.
+Une page de comparaison du premier lot
 privée se trouve dans
 `build-patch_detection/vision-person-refinement-20261120/feedback-r3/comparaison-r2-r3.html` : photo,
 masque r2 et reprise r3 au même recadrage. Ce sont toujours des brouillons IA.
@@ -1223,6 +1223,19 @@ mèches et des rochers entre elles. Vos retours et leur application sont conserv
 dans les JSON canoniques, sans marquer automatiquement ces masques comme relus.
 Exporter ensuite les annotations relues avec l'action habituelle. Les masques
 de ce lot restent validation ; ne pas les réutiliser comme cibles de distillation.
+
+**Reprise complémentaire depuis IMG_3986, le 20 novembre.** Les dix masques déjà
+relus sont conservés. Dix nouvelles propositions sont disponibles : mer et jetée
+de 3986 en r2, portraits de 8002 et 8022 en r3, ciel et arbres de 8109 et 8116 en
+r2, paroi de 8379 et rocher de 8429 en r2. Les cinq personnes de 8379/8429 restent
+à leur récente r3, toujours à relire. La jetée de 3986 désigne uniquement l'ouvrage
+fixe ; le bateau rouge et ses antennes sont exclus, conformément à votre choix.
+Ouvrir le lanceur habituel et sélectionner l'objet existant à sa dernière
+révision. La comparaison source/ancien/nouveau est disponible dans
+`build-patch_detection/remaining-annotations-20261120/comparaison.html`.
+Les cheveux, branches et limites des rochers ont été repris ; les pixels flous
+ou mêlés au fond restent incertains. Les nouveaux masques ne sont pas validés
+automatiquement : appliquer la procédure de relecture et de sauvegarde ci-dessus.
 
 [Liste et correction canoniques](../raw/b5-transfer-event-safe-worklist-v002-20261120T095244Z.json). Les fichiers complets,
 identifiants, empreintes et groupe de chaque photo sont conservés dans ce JSON.

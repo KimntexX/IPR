@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-11-20T15:32:33.710325+00:00",
+  "campaign": "b5-vision-remaining-refinement-v001-20261120T152551Z.json",
+  "unit_tests": [
+    {
+      "pattern": "test_segmentation*.py",
+      "returncode": 0,
+      "output": "..........................................................\n----------------------------------------------------------------------\nRan 58 tests in 1.166s\n\nOK\n"
+    },
+    {
+      "pattern": "test_reviewed_segmentation.py",
+      "returncode": 0,
+      "output": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.005s\n\nOK\n"
+    },
+    {
+      "pattern": "test_vision_geometry.py",
+      "returncode": 0,
+      "output": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.125s\n\nOK\n"
+    },
+    {
+      "pattern": "test_refine_visual_annotations.py",
+      "returncode": 0,
+      "output": ".........\n----------------------------------------------------------------------\nRan 9 tests in 0.250s\n\nOK\n"
+    },
+    {
+      "pattern": "test_scene_annotation_masks.py",
+      "returncode": 0,
+      "output": "...........\n----------------------------------------------------------------------\nRan 11 tests in 0.088s\n\nOK\n"
+    }
+  ],
+  "browser": {
+    "created_utc": "2026-11-20T15:31:35.613402+00:00",
+    "native_seeds_checked": 10,
+    "ui_objects_checked": [
+      "1639940598f5107bba49a467602aaa92",
+      "bbbdc2503eea303217e2123d17edceff",
+      "4d1ade7b5cf2e5845df633593d405e98",
+      "92e6940b2bf0391bae67cc2c1aa75e01",
+      "9c88e9b6b85901a548b60c818daaf46a",
+      "a871939740eabf5d63167890f9e8aca9",
+      "21ff38d1dfe83504558aaea87b0881e4",
+      "2f4802a1aadafed346e0ba7dda6a7826",
+      "e99ff1bb4c4214c0b5b72a3055f4cd11",
+      "b03947c24c65ca37c40c0a4bba12438f"
+    ],
+    "browser_errors": [],
+    "annotation_writes": 0,
+    "unit_tests": 86,
+    "csp_bypass": "Test browser only; production policy unchanged."
+  },
+  "source_sha256": {
+    "tests/scene_annotation_masks.py": "d4ce33ca9a084b5bc1b4402eed10fc6f791b1077510f56502e26ea1a541c20b1",
+    "tests/refine_visual_annotations.py": "1d1a7f6bff64c20a2735b37582537f0a5132ce1c1bafe39baf710dc5f1dbb4d4",
+    "tests/test_scene_annotation_masks.py": "0a6a7b5f20c034797592f37eeb888d9a2be2dff929467715bc2446a11a9cec05",
+    "tests/test_refine_visual_annotations.py": "a4cc17810e3eb33bbdaf4da6554a9d13b74ade2b67ff0a3daeb118cbe7603580"
+  },
+  "validation_scope": "Technical correctness and loading only, not full-mask human accuracy.",
+  "training_started": false,
+  "external_inference_used": false,
+  "reserved_test_opened": false
+}

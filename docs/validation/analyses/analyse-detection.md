@@ -2589,3 +2589,59 @@ montre source, r2 et r3 au même recadrage. Les retours corrigent les brouillons
 la qualification des références reste conditionnée à leur validation humaine.
 
 [Corrections et contrôles par objet](../raw/b5-vision-person-feedback-corrections-v001-20261120T143424Z.json). [Interface et tests](../raw/b5-vision-person-feedback-checks-v001-20261120T143638Z.json).
+
+## Reprise des zones non validées depuis IMG_3986 — 20 novembre 2026
+
+La demande porte sur les objets non relus depuis IMG_3986 dans l'ordre du
+catalogue : **15 masques sur sept photos**. Dix reçoivent une nouvelle révision ;
+les cinq personnes récemment reprises en r3 sur 8379 et 8429 sont inspectées
+et conservées sans nouvelle modification de pixels. Cela ne les valide pas
+humainement. Les **dix masques déjà relus** avant IMG_3986 sont préservés, ainsi
+que les **1 930 fichiers préexistants**, contrôlés par empreinte après import.
+
+| Photos | Reprise et révision disponible |
+| --- | --- |
+| IMG_3986 | Mer et jetée r2. L'utilisateur confirme : ouvrage fixe uniquement, bateau rouge et antennes exclus. Le tracé distingue plateforme, muret, blocs, balise et eau ; seules les parties visibles du garde-corps sont proposées. |
+| IMG_8002 et IMG_8022 | Portraits r3 : contour des cheveux, retrait de débordements et maintien des mèches reliées à la silhouette. |
+| IMG_8109 et IMG_8116 | Ciel et arbres r2 : branches examinées à la définition native ; trous entre branches conservés comme ciel, franges ambiguës incertaines. |
+| IMG_8379_DxO | Paroi rocheuse r2 : limites irrégulières, personnes et corde libre exclues ; quatre personnes r3 conservées. |
+| IMG_8429_DxO | Rocher du premier plan r2 : bord supérieur détaillé, personne r3 exclue et conservée sans modification. |
+
+Les aides sont des calculs classiques dans des régions dessinées d'après la
+source : contraste local et composantes connexes pour les branches ; seuils
+locaux de luminosité et de couleur pour les cheveux. Ces calculs opèrent sur
+les pixels natifs, sans agrandissement d'un masque binaire réduit. Le ciel est
+le complément ternaire des arbres : l'incertain reste incertain. Les personnes
+soustraites des rochers sont des dépendances immuables, identifiées par révision
+et empreinte ; leur modification entre préparation et import fait refuser
+l'import. La catégorie d'origine est conservée pour chaque objet.
+
+Les premiers aperçus ajoutaient trop de fond autour des cheveux et classaient
+trop largement du ciel sombre comme incertain. Ils ne sont pas importés.
+L'aide sur les cheveux remplace désormais le contour dans une bande locale,
+pour pouvoir retirer autant qu'ajouter ; une pièce de mobilier visible derrière
+les cheveux est explicitement exclue. Les exclusions de fond restent prioritaires
+après les aides d'apparence. Aucun résultat SAM ni apprentissage n'intervient.
+
+**86 tests unitaires passent** : connexité, frontières locales, remplacement des
+débordements, exclusions, compléments ternaires, catégories et protection des
+révisions. Sept contrôles d'invariants passent (deux compléments ciel/arbres et
+cinq personnes exclues des rochers), ainsi que six sondes ponctuelles sur la
+jetée et l'eau. Ces sondes choisies par l'assistant ne mesurent pas la justesse
+du contour complet. L'import prend 36,40 s, avec un pic de mémoire du processus
+de 759,25 Mio.
+
+La comparaison privée est
+`build-patch_detection/remaining-annotations-20261120/comparaison.html`.
+Les nouveaux masques restent `preannotated_ai`, sans validation humaine et sans
+éligibilité à l'apprentissage. Embruns, cheveux mêlés au fond et branches floues
+restent à contrôler au zoom. Aucun masque réservé de test n'est ouvert.
+
+[Guidage et intentions](../raw/b5-vision-guidance-v004-20261120T152551Z.json).
+[Import, préservation et contrôles par objet](../raw/b5-vision-remaining-refinement-v001-20261120T152551Z.json).
+
+Les dix PNG natifs servis par l'API sont comparés pixel à pixel aux masques
+importés, y compris l'affichage de l'incertain. Les dix objets sont chargés dans
+Edge : bonne révision, proposition associée, statut IA non relu, aucun changement
+non sauvegardé ni erreur JavaScript. Cette vérification ne sauvegarde aucun
+masque. [Résultats techniques et chargement](../raw/b5-vision-remaining-checks-v001-20261120T153233Z.json).

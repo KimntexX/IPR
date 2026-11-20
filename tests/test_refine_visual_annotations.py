@@ -73,7 +73,7 @@ class FineVisualTests(unittest.TestCase):
             data=json.loads(store.catalog_path.read_text())
             data['cases'][0].update(split='validation',manual_only=True,vision_assistance_allowed=True)
             store.catalog_path.write_text(json.dumps(data));store.cases['photo-1'].update(data['cases'][0])
-            parent=store.save({**reviewed(source),'status':'preannotated_ai'})
+            parent=store.save({**reviewed(source),'status':'preannotated_ai','category':'sea'})
             spec={'case_id':'photo-1','object_id':parent['object_id'],'parent_revision':1,
                   'parent_truth_sha256':parent['truth_sha256'],'source_sha256':sha256(source),
                   'native_size':[80,60],'name':'person','extent':'visible person only',
@@ -86,6 +86,7 @@ class FineVisualTests(unittest.TestCase):
             row=result['records'][0]['saved']
             self.assertEqual(row['object_id'],parent['object_id']);self.assertEqual(row['revision'],2)
             self.assertEqual(row['status'],'preannotated_ai');self.assertFalse(row['human_verified'])
+            self.assertEqual(row['category'],'sea')
             self.assertTrue(row['ai_assisted_reference']);self.assertFalse(row['segmentation_eligible'])
             self.assertEqual(sha256(parent['truth']),parent['truth_sha256'])
             with self.assertRaisesRegex(ValueError,'User revision protected'):check_parent(store,spec)
@@ -101,6 +102,27 @@ class FineVisualTests(unittest.TestCase):
             from pathlib import Path
             Path(latest['truth']).write_bytes(b'changed')
             with self.assertRaisesRegex(ValueError,'mask changed'):check_parent(store,spec)
+
+    def test_import_refuses_a_newer_user_occlusion_dependency_before_any_revision(self):
+        with fixture() as (root,source,store):
+            data=json.loads(store.catalog_path.read_text())
+            data['cases'][0].update(split='validation',manual_only=True,vision_assistance_allowed=True)
+            store.catalog_path.write_text(json.dumps(data));store.cases['photo-1'].update(data['cases'][0])
+            parent=store.save({**reviewed(source),'status':'preannotated_ai'})
+            dep=store.save(reviewed(source))
+            spec={'case_id':'photo-1','object_id':parent['object_id'],'parent_revision':1,
+                  'parent_truth_sha256':parent['truth_sha256'],'source_sha256':sha256(source),
+                  'native_size':[80,60],'name':'region','extent':'visible region',
+                  'polygons':[[[.1,.1],[.9,.1],[.9,.9],[.1,.9]]],
+                  'crop_provenance':{'native_crop':[0,0,80,60],'view_size':[80,60]}}
+            dependency={'case_id':'photo-1','object_id':dep['object_id'],'native_size':[80,60],
+                        'expected_revision':1,'existing_mask':{'path':dep['truth'],'sha256':dep['truth_sha256']}}
+            guide=root/'dependent.json';guide.write_text(json.dumps({'refinement':'scene','objects':[spec],'dependencies':[dependency]}))
+            store.save({**reviewed(source),'object_id':dep['object_id']})
+            before={str(p) for p in store.output.glob('*/annotation.json')}
+            with self.assertRaisesRegex(ValueError,'occlusion dependency'):
+                run(guide,store.catalog_path,root/'attempt',store.output,store.reviews_path,True)
+            self.assertEqual(before,{str(p) for p in store.output.glob('*/annotation.json')})
 
 
 if __name__=='__main__':unittest.main()
