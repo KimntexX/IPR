@@ -2794,3 +2794,91 @@ Planche privée :
 [Protocole figé](../raw/b5-transfer-evaluation-plan-v002-20261120T162312Z.json),
 [résultats complets](../raw/b5-transfer-evaluation-result-v002-20261120T162312Z.json),
 [audit et rejeux](../raw/b5-transfer-evaluation-audit-v001-20261120T162506Z.json).
+
+## Préparation de la nuit SAM, autorisée le 20 novembre 2026
+
+L'utilisateur autorise un apprentissage SAM pendant son absence et la veille en
+fin de campagne. Il demande aussi si une deuxième nuit CNN serait utile. Les
+courbes existantes du CNN montrent une bonne adéquation au train, sans progrès
+robuste sur l'ancienne validation : pour 1729, IoU moyenne par photo train
+0,8647 → 0,9791, validation 0,1800 → 0,1732 ; pour 2718, train 0,9167 → 0,9708,
+validation 0,3213 → 0,3264. La perte moyenne des 1 024 premiers/derniers pas passe
+de 0,0855 à 0,0090 et de 0,0618 à 0,0105. Les mesures de validation ne sont que
+les deux extrémités : ne pas inventer une courbe intermédiaire de validation.
+Une prolongation CNN identique n'est pas lancée. L'autorisation est consacrée
+au transfert des têtes de SAM, selon le plan précédemment retenu.
+
+**Données réellement disponibles.** L'inventaire des dernières révisions train
+retrouve 47 masques relus, sur huit photos, avec la même répartition très
+déséquilibrée (29 prises, 15 non classés, une personne, un mur et un tapis).
+L'[export train courant](../raw/b5-sam-transfer-train-v002-20261120T164418Z.json)
+est figé après contrôle des sources et masques. Aucun nouveau contour ni
+pseudo-masque n'est promu en référence. Les 25 objets de validation restent
+séparés ; groupes, captures et sources sont disjoints. Le voyage 60D du
+5–15 octobre 2025 est exclu avant lecture des pixels. Il s'agit d'un premier
+transfert exploratoire avec les données présentes, pas d'un corpus devenu
+représentatif par le seul changement d'architecture.
+
+**Contrôle préalable.** Les [128 mises à jour techniques](../raw/b5-sam-transfer-preflight-result-v001-20261120T163850Z.json)
+sur ce train passent en 35,47 s. Parité initiale exacte des logits et scores
+avec le prédicteur officiel, encodeur figé inchangé, têtes modifiées, checkpoint
+relu exactement ; aucune lecture des pixels de validation ou test. Pic processus
+2 631,93 Mio, allocations CUDA 1 212,41 Mio. Après ce contrôle, une garde explicite
+est ajoutée au bornage du gradient pour refuser une norme non finie ; ce changement
+ne constitue pas un résultat supplémentaire d'apprentissage.
+
+**Campagne fixée avant calcul long.** Deux graines 1729/2718, chacune repartant
+des mêmes poids officiels (pas du précontrôle ni du CNN), 32 768 mises à jour
+de `sam_prompt_encoder` et `sam_mask_decoder` : 4 221 329 paramètres entraînés,
+encodeur d'image et mémoire vidéo figés. AdamW à 10⁻⁵, décroissance de poids
+0,01, norme globale des gradients bornée à 1, FP32 avec TF32 désactivé. Une photo
+par tour, objets parcourus sans remplacement dans la photo. Un pas sur deux
+conserve seulement les clics enregistrés ; l'autre ajoute des clics dans les
+intérieurs connus du train, positifs et éventuellement négatifs. Les inconnus
+et le remplissage ne fournissent pas de nouveaux clics.
+
+Les images d'apprentissage sont des proxies sRGB de côté maximal 512, conservant
+leur ratio dans une grille carrée, transformés ensuite par le prétraitement
+officiel SAM 1024. La perte supervise une grille 256. Ce n'est pas un apprentissage
+des contours à pleine définition. Le cache garde les caractéristiques brutes de
+l'encodeur ; les projections `conv_s0/conv_s1` restent recalculées avec gradients.
+Cache GPU borné à 512 Mio, sauvegardes de reprise alternées tous les 128 pas,
+états conservés à 1 024/4 096/8 192/16 384/32 768 pas. Ni seuil ni modèle ne sont
+sélectionnés d'après la validation pendant les mises à jour.
+
+Après les deux entraînements, un travail distinct évalue l'officiel et les états
+8 192/16 384/32 768 des deux graines sur les 25 objets relus, avec la même règle
+de sélection des trois masques par score interne et la même grille 512. Tous les
+résultats restent visibles, sans promotion automatique du meilleur état. Les
+propositions, scores, erreurs de contour et pertes doivent être relus au réveil.
+
+**Ressources et veille.** Deux threads CPU ; limite processus 4 Gio, allocations
+CUDA 4 Gio, arrêt si la RAM globale atteint 92 %. Limite de 3 h 30 par entraînement
+et de huit heures pour toute la chaîne, évaluation comprise : borne commune
+**21 novembre à 01 h 44 min 56 s, heure de Paris**, fixée à la préparation. Un
+superviseur gère seulement ses processus enfants, conserve les points de reprise
+et les diagnostics, et n'enchaîne pas après un échec. La veille intervient après
+la fermeture des calculs et l'enregistrement des fichiers, y compris en cas
+d'arrêt de la campagne. Elle est annulable par `cancel-sleep.flag` dans son
+dossier, ou `NO-SLEEP.flag` à la racine du dépôt ; un calcul Python ou une
+compilation étrangère encore active fait différer la demande. Aucun travail
+d'un autre agent n'est arrêté.
+
+Dossier de suivi privé : `build-patch_detection/sam-night-20261120T164418Z/`,
+avec `runner-status.json`, journaux et `progress.json` par graine. Dix tests
+des contrats SAM, prompts et superviseur passent, dont l'inhibition de veille
+et le respect d'un calcul étranger actif. Aucun appel de veille réel dans ces
+tests. Les mesures de durée sont un prévol ; elles ne garantissent pas le temps
+total ni une amélioration de qualité. Pas de téléchargement, publication,
+fusion, tag ou changement en production.
+
+[Plan 1729](../raw/b5-sam-night-plan-v001-1729-20261120T164418Z.json),
+[plan 2718](../raw/b5-sam-night-plan-v001-2718-20261120T164418Z.json),
+[évaluation différée](../raw/b5-sam-night-evaluation-plan-v001-20261120T164418Z.json).
+
+**Lancement vérifié.** Le superviseur est démarré à 17 h 47, heure de Paris.
+À la vérification, la graine 1729 a effectué 256/32 768 pas et ses sauvegardes
+de reprise/progression existent ; la seconde graine et l'évaluation sont encore
+en attente. [Trace de lancement](../raw/b5-sam-night-launch-v001-20261120T164837Z.json).
+Ces premiers pas confirment le fonctionnement, pas la qualité finale. La veille
+est armée pour la fin de la chaîne ; elle n'est pas demandée pendant le calcul.

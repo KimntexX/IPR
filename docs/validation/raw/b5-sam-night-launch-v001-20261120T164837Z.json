@@ -1,0 +1,36 @@
+{
+  "created_utc": "20261120T164837Z",
+  "campaign": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\sam-night-20261120T164418Z\\campaign.json",
+  "campaign_sha256": "a6a11de243f4f15b42dcab3be485c90acd9eb8594d48139930ffb02265b5fd1c",
+  "supervisor_pid": 15648,
+  "status_at_check": {
+    "state": "running",
+    "started_utc": "2026-11-20T16:47:37.449414+00:00",
+    "jobs": [
+      {
+        "name": "1729",
+        "state": "running",
+        "pid": 12448
+      }
+    ]
+  },
+  "deadline_local": "2026-11-21T01:44:56.773212+01:00",
+  "training_in_progress": true,
+  "sleep_armed": true,
+  "sleep_requested_now": false,
+  "tests": {
+    "sam_contracts_and_supervisor": 10,
+    "passed": true,
+    "sleep_calls_mocked": true
+  },
+  "source_sha256": {
+    "tests\\study_sam_transfer.py": "75f979998df7f4b184cd4f2073128f22b41dd5f6a9e346a4672500ac5eb0ae8b",
+    "tests\\sam_transfer_data.py": "1a72729fb73c8dddf456444d0ceb11c0ccd7483db359f5c12a900a9d7ef31b55",
+    "tests\\evaluate_sam_transfer.py": "39ec1e6b9ccd742ac53f2b489392788ec552f7052dd6e68661460abf33d0aa2e",
+    "tests\\run_sam_campaign.py": "079f31d06d283d7e3f3d693ee5ccaef75cb5c23d655cc4e60d1ebc5d9e5b159e",
+    "tests\\test_sam_transfer.py": "a314409e8a6b5a77d449edb0eeb9f9f1b91ae31c6261d0c86fa4c14c647b7b83",
+    "tests\\test_sam_campaign.py": "74b0d75f00a13cb72e90f0a38697c5ca8733e003c7b98f33a9e61409f18ba4c1"
+  },
+  "no_sleep_flag_present": false,
+  "results_not_yet_available": true
+}

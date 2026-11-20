@@ -517,3 +517,21 @@ pixels ; un simple groupe boîtier/date n'est pas suffisant. Le catalogue manuel
 de nouvelle validation contient seulement douze candidates et refuse l'import
 de pseudo-masques. La confirmation des événements et l'annotation humaine
 conditionnent T2 ; la réussite technique de T1 ne lève pas ce garde-fou.
+
+### T2 exploratoire autorisé — nuit du 20 novembre 2026
+
+Les 25 masques des 12 photos événementiellement disjointes ont été corrigés et
+relus par l'utilisateur, puis figés pour la validation. Le train courant reste
+limité à 47 objets sur huit photos ; la campagne ne le présente pas comme un
+corpus représentatif. Le test réservé et le voyage 60D mis en quarantaine
+restent fermés. L'utilisateur autorise deux entraînements des têtes SAM puis
+leur évaluation différée et la veille du PC ; les poids officiels locaux sont
+réutilisés sans nouveau téléchargement.
+
+La chaîne est `study_sam_transfer.py` (train seul),
+`evaluate_sam_transfer.py` (validation après les deux graines),
+`run_sam_campaign.py` (processus possédés, budgets, enregistrement puis veille).
+`sam_transfer_data.py` porte les guides train et le cache borné des seules
+caractéristiques brutes de l'encodeur figé. États et protocoles sont épinglés
+avant lancement ; aucune sélection automatique en production. Le détail et les
+limites restent dans le [rapport unique](../validation/analyses/analyse-detection.md).
