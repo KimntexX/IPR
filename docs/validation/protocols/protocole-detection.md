@@ -214,3 +214,37 @@ boîtier, horodatage et nom de prise ; deux fichiers d'une rafale à la même se
 restent distincts. Refuser une famille de rendus répartie entre ensembles,
 préserver les groupes existants et réserver leur audit humain avant entraînement.
 Les aperçus JPEG embarqués servent au repérage, pas de sources neutres de calcul.
+
+
+### Transfert et distillation — préparation du 20 novembre 2026
+
+Le CNN appris sur huit photos ajuste les références sans généraliser assez.
+Avant toute nouvelle adaptation, figer modèle intact témoin, paramètres dégélés,
+budget, perte, requêtes, sélection des propositions et partitions. L'historique
+d'exposition de toute une séance, de ses rendus et de ses rafales fait partie
+du contrôle de fuite. La nouvelle liste est candidate, pas indépendante par
+simple absence du dernier manifeste de pilote. Aucun train historique ne devient
+rétroactivement une référence de test.
+
+Comparer les mêmes requêtes et mêmes règles d'inférence sur les deux états de
+SAM ; ne pas noter le meilleur candidat choisi après lecture de la vérité.
+Mesurer au minimum IoU sur grille commune et native orientée, respect des clics,
+F-score de contour avec tolérance explicitement déclarée, scores par photo et
+groupe, latence et mémoire. Le score interne est un indicateur, pas une vérité
+de contour. Présenter tous les états finaux et toutes les graines prévues.
+
+Une cible de distillation porte `origin=teacher`, empreinte du modèle enseignant,
+source/groupe/capture, requêtes, proposition choisie, score et filtres appliqués.
+Elle n'est pas `human_verified` et ne rejoint pas l'export de références relues.
+Les cas vides, quasi pleins ou incompatibles avec les guides sont refusés ou
+quarantainés ; les scores/stabilités ne garantissent pas la justesse des autres.
+Les erreurs de petites prises et de trous doivent être auditées avant extension.
+Conserver les ancrages humains train, les refus et les motifs. Générer les
+pseudo-masques uniquement dans les groupes train autorisés ; ne jamais utiliser
+les groupes validation/test ni leurs alias dans l'apprentissage de l'élève.
+
+Un premier lot de cinquante photos train et 200–400 requêtes est un contrôle de
+pipeline, pas un volume suffisant garanti pour qualifier un réseau. Une extension
+vers 500–1 000 photos doit suivre son bilan. Le test final reste fermé jusqu'au
+gel d'une comparaison convenue ; les vingt photos déjà réservées ne sont pas
+ouvertes par la préparation des données.

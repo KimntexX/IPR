@@ -1920,3 +1920,344 @@ les résultats photo clairement séparés :
 (lanceur `Start-B5-Global-Prompt.cmd`). Elle ne présente pas les rectangles comme
 une réussite du découpage photographique. Les sources et preuves sont consignées
 localement, sans push, fusion ni tag. Aucun code de production n’est modifié.
+
+
+## Vérification sur une seule photo train et reprise après coupure — 19 novembre 2026
+
+Une coupure électrique a redémarré le poste pendant la préparation du diagnostic,
+avant son lancement. Les empreintes des deux checkpoints photographiques v002
+précédents ont été recalculées et correspondent aux preuves existantes.
+
+Le contrôle apprend deux personnes distinctes, à gauche et à droite sur IMG_3875,
+depuis le même RGB et des guides différents. Les deux masques sont des références
+humaines train ; aucun pixel de validation ou de test final n'est chargé. Le
+modèle v002 reste inchangé : 2 178 273 paramètres, FP32/CUDA, TF32 désactivé,
+Adam à 0,0003, batch de 2, entrée 512 × 512, deux graines initialisées de zéro,
+1 024 pas chacune, sans augmentation. Le critère fixé avant calcul est une IoU
+d'au moins 0,95 pour chacun des deux masques avec tous les clics respectés.
+
+Les sauvegardes alternées toutes les 128 étapes utilisent un fichier temporaire,
+flush/fsync puis remplacement atomique. Le verrou de processus exclut deux
+écrivains concurrents. Une reprise vérifie plan, sources et modèle ; un slot
+corrompu peut être remplacé par le slot valide précédent. Un échec pendant une
+mise à jour n'écrase pas ces sauvegardes par un état partiel de l'optimiseur.
+Ces précautions réduisent le travail perdu sans garantir l'intégrité du disque.
+Sept tests passent pour cette étape.
+
+### Résultats du diagnostic train
+
+| Graine | IoU moyenne | IoU minimale | Durée active |
+| --- | ---: | ---: | ---: |
+| 1729 | 0,9839 | 0,9825 | 351.43 s |
+| 2718 | 0,9893 | 0,9877 | 348.38 s |
+
+Les deux essais passent, tous les clics positifs fournis sont respectés. Aucun
+clic négatif n'était fourni dans ce petit contrôle. Les prédictions sauvegardées
+ont été comparées aux masques train : leurs IoU sont exactement reproduites.
+Les pics processus sont d'environ 1,54 Gio, le pic CUDA alloué de 1,28 Gio.
+La [synthèse canonique](../raw/b5-conv-train-fit-summary-v001-20261119T184240Z.json) conserve les mesures et empreintes.
+
+Le modèle sait ajuster deux cibles guidées sur une même photo ; il ne s'agit pas
+d'une qualification sur de nouvelles scènes. Les gradients sont finis et non nuls
+dans les six groupes instrumentés. Une saturation des coefficients avant tanh
+est observée (72,8 % et 45,6 % à |coefficient| ≥ 3), sans démonstration qu'elle
+cause les échecs du pilote. Les annotations restent inchangées.
+
+## Apprentissage prolongé sur le corpus figé — 19 novembre 2026
+
+L'utilisateur autorise deux graines de 8 192 pas, en 512 × 512, batch de 2,
+avec les 47 masques train de huit photos. Modèle, perte et Adam à 0,0003 restent
+inchangés ; les poids du petit contrôle ne sont pas transférés. Les deux graines
+repartent de zéro, sans augmentation. Le train est mesuré aux pas
+0/1 024/2 048/4 096/8 192 ; les douze masques de validation sont évalués une seule
+fois après fixation du dernier état. Le test final reste fermé.
+
+Chaque graine représente 16 384 présentations. Le tirage donne un tour à chaque
+photo puis parcourt ses objets sans remise : l'exposition attendue va de 64 à
+2 048 par masque, pas uniformément 349. Les comptes effectifs sont vérifiés.
+Le batch de 2 diffère du batch de 1 du pilote historique : la durée n'est pas
+le seul facteur modifié par rapport à ce dernier.
+
+Vingt-cinq tests passent avant lancement. Les sauvegardes restent toutes les
+128 étapes, avec reconstruction exacte du sampler à la reprise. Budget de
+sécurité par graine : 90 minutes actives, superviseur à 100 minutes murales,
+processus ≤ 3 Gio, CUDA alloué ≤ 4 Gio et RAM globale < 92 %.
+
+### Résultats des deux graines longues
+
+Les deux essais terminent sans erreur en 94 min 16 s actives cumulées.
+Les pics processus sont d'environ 2,01 Gio, le pic CUDA de 1,28 Gio. Les plans,
+sources et checkpoints sont contrôlés par empreinte ; les agrégations sont
+recalculées depuis les intersections/unions canoniques.
+
+| Graine | Train, moyenne par photo | Train, moyenne par objet | Validation, moyenne par photo |
+| --- | ---: | ---: | ---: |
+| 1729 | 0,7723 | 0,5630 | 0,1855 |
+| 2718 | 0,8369 | 0,5712 | 0,2627 |
+
+La [synthèse](../raw/b5-conv-duration-summary-v001-20261119T204144Z.json) conserve les courbes train complètes.
+Les scores ne sont pas monotones : la graine 2718 passe de 0,8756 par photo train
+à 4 096 pas à 0,8369 à 8 192 pas. Aucune validation intermédiaire n'a servi à
+retenir un autre état. Une seule cible de validation sur douze atteint 0,5 d'IoU
+dans chaque graine ; les clics d'une cible de 6V1A9240 ne sont pas tous respectés.
+
+La photo 6V1A9440 porte 32 des 47 masques mais reçoit le même nombre total de
+présentations qu'une photo à un objet : ses masques ne sont vus que 64 fois chacun,
+contre 512 à 2 048 fois ailleurs. Leur moyenne IoU reste 0,4629/0,4295. Cette
+association ne prouve pas une causalité : les petits objets et leurs formes sont
+aussi plus difficiles. Le manque d'exposition justifie un contrôle apparié.
+
+## Rééquilibrage court — 19 novembre 2026
+
+Deux continuations par graine repartent des mêmes parents à 8 192 pas, avec les
+mêmes poids, moments/compteur Adam et RNG. Chaque continuation ajoute 1 024 pas,
+en 512 × 512, batch de 2, Adam à 0,0003, sans augmentation. Le témoin poursuit
+exactement le tirage par photo. Le mélange associe à chaque batch un tirage par
+photo et un tirage par cycle mélangé de tous les objets sans remise. Les flux
+peuvent tirer le même objet ; les doublons sont comptés.
+
+Les masques d'escalade reçoivent 25–26 présentations chacun dans le mélange contre
+8 dans le témoin. Le maximum sur les autres objets passe de 256 à 150. Les scores
+train initiaux doivent reproduire exactement les 47 scores du parent, sinon le
+run refuse de continuer. Le train est mesuré à 0/512/1 024, la validation au
+dernier état seulement. Vingt-neuf tests passent avant calcul.
+
+Le critère exploratoire fixé avant lancement exige, pour les deux graines,
+un gain moyen d'au moins 0,02 sur 9440 et une perte moyenne ne dépassant pas 0,03
+sur les sept autres photos train. Il ne qualifie pas la généralisation.
+
+### Résultats du rééquilibrage
+
+Les quatre runs terminent sans erreur en 25 min 10 s. Init, exposition, séquences
+et empreintes sont vérifiées. Le [JSON canonique](../raw/b5-conv-sampling-summary-v001-20261119T211709Z.json)
+conserve les scores complets et les contrastes.
+
+| Graine | Gain IoU sur 9440, mixte − témoin | Variation sur les autres photos train | Critère train |
+| --- | ---: | ---: | --- |
+| 1729 | 0,0620 | -0,0094 | atteint |
+| 2718 | 0,1846 | 0,0029 | atteint |
+
+Les clics train sont respectés aux quatre derniers états. Le mixte 2718 avait un
+clic non respecté au jalon 512, qui n'a pas été choisi à la place du dernier état.
+Les deux graines concernent la même photo 9440, pas deux scènes indépendantes.
+
+Le mixte donne 0,1558/0,2287 en validation contre 0,1377/0,2097 pour les témoins,
+mais reste sous les parents (0,1855/0,2627). Le tirage mixte est conservé comme
+candidat d'apprentissage ; le modèle n'est pas qualifié pour IPR.
+
+## Taux réduit et géométrie — 19 novembre 2026
+
+Après autorisation utilisateur, le mélange photo/objet est conservé. Le bras A
+réutilise les résultats mixtes précédents à Adam 0,0003, sans augmentation.
+B utilise 0,0001, sans augmentation ; C utilise 0,0001 avec miroir horizontal
+et translations entières de −32 à +32 pixels. B−A mesure le taux, C−B la géométrie
+au taux réduit ; l'interaction complète taux × géométrie n'est pas étudiée.
+
+Les quatre nouveaux runs ajoutent chacun 1 024 pas depuis les mêmes parents
+8 192 pas, pas depuis une continuation choisie pour ses scores. Les moments et
+le compteur Adam sont conservés ; seul le taux est remplacé. Le train est mesuré
+à 0/512/1 024 ; la validation n'est pas transformée et reste évaluée à la fin.
+
+RGB, masque et guides subissent la même carte, sans interpolation. Le remplissage
+est inconnu (128), jamais une vérité négative. Un candidat est refusé s'il perd
+un pic de clic ou plus de 20 % de l'objet ; après huit refus, retour à l'identité.
+Les tirages sont déterministes depuis graine/pas/position dans le batch, avec
+traces par exemple. Il n'y a ni rotation verticale, ni zoom, ni variation de couleur.
+Les transformations ne créent pas de nouvelles scènes indépendantes.
+
+Trente-trois tests passent et 188 transformations sont contrôlées sur les 47
+masques train, sans pixels de validation. L'erratum canonique
+`b5-conv-geometry-metadata-correction-v001-20261119T212432Z.json` signale le texte
+`augmentation: none` hérité à tort. Le champ exécuté est `augmentation_mode`,
+correctement fixé à `flip_translate` pour C et à `none` pour B. Les plans
+originaux sont conservés sans écrasement.
+
+### Résultats taux et géométrie
+
+Les quatre runs terminent sans erreur en 25 min 19 s. Les scores initiaux,
+séquences d'objets, comptes d'exposition et empreintes sont vérifiés. Le taux
+effectif est bien 0,0001 à chaque pas. Chacun des deux bras C consigne 2 048
+géométries : 980/998 miroirs, 34/38 candidats refusés et aucun repli identité.
+
+| Graine | Variante | Train, moyenne par photo | Validation, moyenne par photo |
+| --- | --- | ---: | ---: |
+| 1729 | low_lr | 0,9419 | 0,1381 |
+| 1729 | low_lr_geometry | 0,8647 | 0,1800 |
+| 2718 | low_lr | 0,9397 | 0,2269 |
+| 2718 | low_lr_geometry | 0,9167 | 0,3213 |
+
+La [synthèse](../raw/b5-conv-geometry-summary-v001-20261119T215248Z.json) conserve les détails. Le taux réduit
+améliore l'ajustement train mais pas la validation face au témoin (−0,0177/−0,0018).
+La géométrie au taux réduit gagne 0,0419/0,0944 sur B, sur quatre photos sur cinq
+pour chaque graine. IMG_6556 régresse pour 1729 et 6V1A0435 pour 2718 ; le progrès
+ne vaut pas pour toutes les scènes. Tous les clics de validation sont respectés
+dans C1729 mais une cible échoue encore dans C2718.
+
+C donne 0,1800/0,3213 contre 0,1855/0,2627 pour les parents 8 192 pas : un signal
+exploratoire favorable à la géométrie, pas une qualification robuste. Aucun état
+intermédiaire ni seule graine favorable n'est retenu. La validation est déjà
+exposée à plusieurs études ; le test final reste fermé.
+
+## Relecture de Claude et direction — 19 novembre 2026
+
+La revue locale de Claude confirme les agrégations et souligne la faible diversité
+du train, l'exposition répétée de la validation et le besoin de métriques de
+contour et de résolution native. Elle propose l'affinage de SAM 2.1 tiny puis,
+si nécessaire, la distillation vers un CNN léger. Ces propositions ne constituent
+pas une autorisation de téléchargement, de remplacement du moteur ou de promotion
+des pseudo-masques en vérité humaine. Le corpus trop restreint est une limite
+majeure, sans exclure tout défaut d'architecture ou garantir qu'un affinage suffise.
+
+Les ajouts documentaires depuis la coupure ont subi une perte d'accents dans le
+passage PowerShell vers Python. Ils sont régénérés ici depuis les JSON canoniques
+et le protocole, en UTF-8 explicite ; l'ancien texte est conservé comme preuve
+privée. Aucune mesure ni mémoire JSON n'est réécrite.
+
+## Continuation nocturne du CNN — 19 novembre 2026, lancement autorisé
+
+L'utilisateur demande explicitement un apprentissage long, avec dix heures au
+maximum. Les deux graines continuent leurs parents C à 1 024 pas, sans choisir
+la graine au meilleur score. Chaque continuation prévoit **40 960 nouveaux pas**,
+512 × 512, batch de 2, mélange photo/objet, géométrie inchangée et Adam constant
+à 0,0001. Les poids, moments/compteur Adam et RNG sont conservés. Sampler et
+géométrie poursuivent leurs séquences à l'offset 1 024, sans recommencer les mêmes
+tirages. Chaque run présente 81 920 objets (1 031 à 5 991/5 992 par masque selon
+la graine). Le train contient toujours huit photos : davantage d'étapes ne crée
+pas de diversité réelle.
+
+Les plans ci-dessous figent la provenance, les empreintes, les expositions et
+l'arrêt. Les sources sont gelées et une copie de preuve est conservée sous le
+dossier privé de campagne, sans moteur historique sélectionnable.
+
+- [Plan graine 1729](../raw/b5-conv-overnight-plan-v001-1729-20261119T220655Z.json)
+- [Plan graine 2718](../raw/b5-conv-overnight-plan-v001-2718-20261119T220655Z.json)
+
+Le train est évalué au départ puis à 1 024/4 096/8 192/16 384/24 576/32 768/40 960
+nouveaux pas. La validation est évaluée seulement au dernier état fixé, sans choix
+de checkpoint, de seuil, de graine ou d'arrêt fondé sur elle. Le test final reste
+fermé. Une coupure de sécurité sera rapportée comme un essai incomplet, jamais
+comme une convergence ou une qualification.
+
+Trente-sept tests passent avant lancement, dont arrêt et récupération d'un
+processus supervisé, budget global et poursuite exacte du sampler. Checkpoints
+alternés toutes les 128 étapes. Les limites restent 3 Gio de processus, 4 Gio CUDA
+alloué et RAM globale < 92 %. Budget actif de 4 h 50 par graine, watchdog au plus
+5 h par run, avec **une échéance globale commune de dix heures**, évaluations et
+terminaison comprises. Le superviseur indépendant réserve du temps pour tuer
+seulement ses processus et ne lance pas de run après l'échéance.
+
+Le lancement a lieu le 19 novembre à 23 h 06, heure de Paris ; arrêt global au
+plus tard le **20 novembre à 09 h 06**. Durée attendue : environ 8 h 30 pour les
+deux graines, sans garantie de convergence ni de progrès sur de nouvelles photos.
+La première graine reproduit exactement les 47 scores du parent avant de démarrer.
+Le suivi privé est indiqué par `build-patch_detection/overnight-current.txt` :
+`runner-status.json`, journaux par graine et `progress.json`. Un `cancel.flag`
+dans le parent arrête proprement le run actif puis la chaîne. Les modèles
+précédents, sources et annotations sont préservés. Aucun SAM n'est entraîné dans
+cette campagne, aucun nouveau poids tiers n'est téléchargé, aucun push/fusion/tag
+ni mise en veille automatique n'est prévu.
+
+
+### Résultats de la continuation nocturne — 20 novembre 2026
+
+Les deux graines terminent les **40 960 pas supplémentaires** sans erreur, aux
+derniers états fixés avant calcul. La chaîne est close à **07 h 21, heure de
+Paris**, après **8 h 14 min 32 s** murales, avant l'échéance de 09 h 06. Les temps
+actifs cumulés valent 8 h 14 min 20 s. Les pics processus sont de 2,12/2,12 Gio,
+le pic CUDA alloué de 1,28 Gio. Les ressources de l'expérience sont libérées.
+
+La [synthèse canonique](../raw/b5-conv-overnight-summary-v001-20261120T090836Z.json) conserve les scores par objet/photo,
+les courbes, les contrastes avec les parents et les preuves de provenance.
+Empreintes des parents, plans, manifestes, sources et checkpoints vérifiées ;
+les 47 scores initiaux reproduisent exactement les parents. Chaque graine reçoit
+81 920 présentations et 81 920 géométries, avec les expositions prévues et Adam
+effectivement à 0,0001 à tous les pas. Aucun repli à l'identité ; 1 492/1 505
+candidats géométriques sont rejetés. Les agrégations et IoU sont recalculées
+depuis les intersections/unions enregistrées, sans nouvelle inférence native.
+
+| Moyenne IoU | Graine 1729 | Graine 2718 |
+| --- | ---: | ---: |
+| Train par photo, parent court | 0,8647 | 0,9167 |
+| Train par photo, après la nuit | 0,9791 | 0,9708 |
+| Train par objet, après la nuit | 0,9577 | 0,9494 |
+| Masques d'escalade 9440, après la nuit | 0,9464 | 0,9393 |
+| Validation par photo, parent court | 0,1800 | 0,3213 |
+| Validation par photo, après la nuit | 0,1732 | 0,3264 |
+
+**Verdict : ajustement train élevé, pas de progrès utile de généralisation.**
+Les variations finales de validation face aux parents sont −0,0068 et +0,0051,
+malgré l'importante progression sur les photos apprises. Tous les 47 masques train
+dépassent 0,5 d'IoU pour les deux graines et leurs clics sont respectés au dernier
+état. En validation, aucune cible sur douze ne dépasse 0,5 pour 1729, deux sur
+douze pour 2718 ; le même objet ne respecte pas tous ses clics dans les deux cas
+(`39ea193ae8b64449b15daf533c9bdb2b`, sur 6V1A9240).
+
+Les écarts par photo sont mixtes : la première graine régresse fortement sur
+6V1A8983 ; la seconde progresse sur IMG_6556 et 6V1A0278 mais régresse ailleurs.
+Le meilleur score train intermédiaire de 2718 à 24 576 pas n'est pas retenu à
+la place du dernier état ; aucune validation intermédiaire n'a été calculée.
+Un clic train manquait au jalon 4 096 de 2718, puis est respecté au dernier état.
+
+La campagne apporte une réponse à l'hypothèse du sous-entraînement : sur ce
+prototype et ce corpus, davantage de pas avec rééquilibrage et géométrie suffit
+pour ajuster les contours connus, sans résoudre les scènes tenues à l'écart.
+Cela ne démontre pas que toute architecture CNN échouerait, ni que la seule
+taille du réseau ou la seule quantité de données explique tout. La validation
+de cinq photos reste exposée et les scores sont sur la grille 512 avec padding,
+pas en résolution native ni en qualité des contours à 2 pixels.
+
+**Recommandation : ne plus prolonger cette même trajectoire sur huit photos.**
+Préparer la comparaison d'un modèle préentraîné adapté au domaine (piste SAM de
+la revue de Claude) et, si un modèle propre léger reste souhaité, une distillation
+avec des données plus variées et des cibles pseudo-annotées explicitement séparées
+de la vérité humaine d'évaluation. Il faudra de nouveaux découpages indépendants :
+les références déjà vues en train ne deviennent pas rétroactivement des tests.
+Cette recommandation ne vaut pas lancement, nouveau téléchargement, changement
+du moteur ou promotion de pseudo-masques en références humaines.
+
+Tous les checkpoints et les JSON sont conservés ; aucun modèle n'est retenu pour
+IPR, aucun nouvel apprentissage n'est lancé, aucun test final n'est ouvert et
+aucune publication, fusion, création de tag ou mise en veille n'est effectuée.
+
+
+## Préparation du transfert après le bilan nocturne — 20 novembre 2026
+
+À la demande de l'utilisateur, la suite est préparée sans relancer le CNN ni
+entraîner SAM sur des photos. [Inventaire](../raw/b5-segmentation-transfer-inventory-v001-20261120T091434Z.json) : 119
+cas de catalogue, dont 23 dans des groupes train déjà exposés, 41 candidats
+d'extension train/21 groupes, 23 dans l'ancienne validation exposée, 12 candidats
+validation/6 groupes et 20 photos test/10 groupes verrouillées. Aucun catalogue,
+pixel ni état d'annotation n'est modifié. Les noms des sources test sont masqués
+dans la liste de travail. Le contrôle couvre l'exposition du pilote connu, pas
+un historique visuel universel ni tous les quasi-doublons.
+
+L'[inventaire des sources disponibles](../raw/b5-transfer-source-availability-v001-20261120T091854Z.json) compte,
+sans décodage, 1 693 CR2/851 CR3 dans Pictures et 174 CR2/64 CR3 sous E:/DCIM.
+D:/DCIM n'est pas accessible lors de ce relevé. Ces nombres sont des fichiers,
+pas des scènes indépendantes, et ne certifient ni origine ni éligibilité train.
+Les chemins détaillés restent dans une liste privée hors Git ; aucune photo
+n'a été transmise. Les conversions, doublons et rafales devront être regroupés.
+
+Le support SAM du GPU isolé est installé depuis les sources locales et les
+dépendances Python épinglées. Le réseau du sandbox a d'abord refusé l'accès à
+l'index de paquets ; la même installation a réussi via l'autorisation technique
+accordée, sans nouveau téléchargement de poids et sans modifier l'environnement
+CPU ou les dépendances des autres worktrees. `pip check` ne trouve pas de conflit ;
+Torch reste 2.9.1+cu128. Les poids locaux sont vérifiés par SHA-256.
+
+La [sonde synthétique](../raw/b5-sam-transfer-feasibility-v001-20261120T091646Z.json) effectue un seul passage
+avant/arrière et **zéro mise à jour de poids**, sans photo source ni test :
+4 221 329 paramètres dégélés sur 38 962 498, gradients attendus finis/non nuls,
+encodeur image sans gradient. Pic alloué CUDA 0,58 Gio et processus 1,60 Gio.
+Ce résultat ne mesure pas la qualité ni le coût complet d'un futur entraînement.
+Sept tests unitaires ciblent le gel et les garde-fous de partitions.
+
+Le [plan canonique](../raw/b5-transfer-preparation-plan-v001-20261120T092313Z.json) définit : T0 faisabilité synthétique
+terminée ; T1 contrat photographique sur train, à réaliser ; T2 comparaison fixe
+SAM intact/adapté, conditionnée aux nouvelles partitions et annotations ; T3
+distillation pilote séparée. Les 47 masques humains existants restent train.
+Le lot proposé de validation comporte douze photos et 24–36 nouveaux masques
+manuels ; le guide donne les fichiers et gestes exacts. La réserve finale reste
+fermée. Aucun nouveau corpus n'est déclaré qualifié, aucun modèle n'est livré,
+aucune campagne d'apprentissage photographique ni génération de pseudo-masques
+n'est lancée. Les exports et raccordements moteur restent à coordonner ensuite.

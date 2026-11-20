@@ -442,3 +442,55 @@ Les changements sont un ensemble (contexte, conditionnement, coordonnées, perte
 sampler, taux d’apprentissage et matériel) : les scores ne mesurent pas l’effet
 isolé d’un seul ajout. Le prochain diagnostic doit vérifier l’ajustement sur
 un petit lot train avant une nouvelle recherche de variantes sur la validation.
+
+
+## Préparation du transfert et de la distillation — 20 novembre 2026
+
+La campagne nocturne confirme un fort écart train/validation. La suite préparée
+compare d'abord SAM 2.1 tiny intact à une adaptation des têtes, puis envisage la
+distillation vers le CNN courant. Le [plan figé](../validation/raw/b5-transfer-preparation-plan-v001-20261120T092313Z.json)
+ne remplace ni le modèle de production ni les annotations. Aucune traduction ni
+modification du worktree moteur de Claude n'est réalisée ici.
+
+La [faisabilité GPU](../validation/raw/b5-sam-transfer-feasibility-v001-20261120T091646Z.json) charge les poids
+locaux : 38 962 498 paramètres au total, dont 4 221 329 dégélés dans
+`sam_prompt_encoder` et `sam_mask_decoder`. Encodeur image et mémoire vidéo gelés.
+Une seule passe synthétique avant/arrière, **zéro mise à jour d'optimiseur** :
+gradients finis/non nuls sur les modules ciblés, aucun gradient encodeur image.
+Pic mesuré 0,58 Gio CUDA, 1,60 Gio processus ; ce n'est pas un budget complet
+d'apprentissage ni une mesure photographique. Les dépendances sont épinglées
+dans `tests/segmentation-sam-cuda-requirements.txt` ; SAM provient du dépôt local
+déjà disponible, extension optionnelle désactivée, sans nouveau poids téléchargé.
+
+Le cache conserve les caractéristiques **brutes** de l'encodeur gelé. Les
+projections haute résolution `conv_s0/conv_s1` appartiennent au décodeur et doivent
+être calculées avec gradients après lecture du cache. Encadrer tout
+`model.forward_image()` dans `no_grad` les gèlerait involontairement. Le cache
+futur reste borné et distinct selon géométrie, source et empreinte de l'encodeur.
+
+Les requêtes sont des coordonnées dans le repère officiel SAM 1024 ; les masques
+incertains et toutes les transformations doivent rester cohérents. Les tokens
+du masque unique et des trois propositions multiples, ainsi que leurs scores,
+doivent être couverts. La meilleure proposition selon la vérité peut superviser
+l'apprentissage ou servir au diagnostic, jamais à choisir le résultat primaire
+d'inférence évalué. Celui-ci reste sélectionné par le score annoncé au préalable.
+
+Avant une adaptation photographique : vérifier le contrat et l'alignement du
+prétraitement sur deux cibles train, puis qualifier les nouvelles partitions.
+Le catalogue fournit 41 candidats train et 12 candidats validation, mais les
+quasi-doublons et événements multi-boîtiers restent à examiner. Les vingt photos
+test restent verrouillées. Les références train déjà vues ne sont pas recyclées
+en test. Les pseudo-cibles de distillation sont stockées séparément des références
+humaines, avec provenance et sans promotion automatique vers `reviewed`.
+
+Les mesures futures gardent la grille 512 historique et ajoutent la grille native
+orientée et le F-score de contour existant, tolérance carrée de rayon deux pixels
+(distance de Chebyshev, pas une tolérance euclidienne implicite). Réagrandir un
+logit ne constitue pas un raffinement natif. Après choix et validation du modèle,
+les exports ONNX et leurs contrats seront requalifiés avec le chantier moteur ;
+la faisabilité Python ne prouve pas leur parité ni leurs performances.
+
+La documentation officielle fournit un [code d'affinage SAM 2](https://github.com/facebookresearch/sam2/blob/main/training/README.md).
+Son exemple MOSE vise de grosses configurations ; il n'est pas le protocole de
+notre petit pilote à encodeur gelé. Celui-ci reste à qualifier avant d'annoncer
+un temps d'apprentissage ou une qualité atteignable.

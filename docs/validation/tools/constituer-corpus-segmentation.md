@@ -944,3 +944,176 @@ avec le lanceur `Start-B5-Global-Prompt.cmd`. Les critères du contrôle synthé
 et les résultats photographiques y sont séparés. Les éventuels prochains runs de
 cette campagne utilisent `cancel-photo.flag` dans ce dossier parent pour annulation
 propre ; les runs de cette étape sont clos, il n’y a rien à interrompre.
+
+
+## 29. Diagnostic train et reprise après coupure — 19 novembre 2026
+
+Le petit contrôle sur les deux personnes latérales de IMG_3875 est terminé : IoU
+moyenne 0,984/0,989, chaque cible au-dessus de 0,95. Il vérifie une capacité
+d'ajustement de deux cibles guidées, pas la qualité sur une nouvelle photo.
+Les annotations d'origine restent inchangées.
+
+Les sauvegardes `resume-a.pt` et `resume-b.pt` alternent toutes les 128 étapes.
+Un verrou exclut les écrivains concurrents ; le programme reprend un slot valide
+avec le même plan, les mêmes sources, le modèle, Adam et les RNG. Une reprise
+utilise `--resume` et un **nouveau chemin de résultat JSON canonique**, sans
+écraser le résultat ou un checkpoint final. Un fichier résultat tronqué doit
+être conservé et signalé, pas assimilé à une preuve complète.
+
+## 30. Essai prolongé — 19 novembre 2026
+
+Les deux essais 8 192 pas, 512 × 512, batch de 2 sont terminés en 1 h 34 cumulée.
+Le train s'améliore mais la validation reste faible : 0,186/0,263. Avec le tirage
+par photo, chacun des 32 masques d'escalade ne reçoit que 64 présentations.
+Le détail est dans le rapport et ses mémoires JSON.
+
+## 31. Rééquilibrage court — 19 novembre 2026
+
+Quatre continuations de 1 024 pas comparent un témoin photo et un mélange photo/objet,
+pour les deux graines. Les mêmes parents, poids et états Adam sont utilisés.
+Le mélange donne 25–26 présentations par prise contre 8 pour le témoin ; il passe
+le critère train fixé avant lancement. Les IoU d'escalade passent de 50,1 à 56,3 %
+et de 54,7 à 73,1 %, dans la marge fixée pour les autres photos. Cela ne qualifie
+pas le modèle ; aucune nouvelle annotation n'est demandée pour ce contrôle.
+
+## 32. Taux réduit et géométrie — 19 novembre 2026
+
+Les quatre continuations suivantes sont terminées. Réduire le taux seul améliore
+le train sans améliorer la validation. Miroir horizontal et petites translations,
+appliqués ensemble au RGB, masque et clics, donnent 18,0 %/32,1 % en validation
+contre 13,8 %/22,7 % au même taux sans transformation. Les cinq photos de validation
+restent un lot de développement déjà observé, pas un test indépendant.
+
+Les transformations portent sur des copies train ; elles ne changent ni tes
+tracés ni tes sources. Le remplissage est inconnu et ne participe pas à la perte.
+Le champ effectif `augmentation_mode` et les traces par exemple font foi ; un
+erratum conserve l'explication d'un texte `augmentation: none` copié à tort.
+
+## 33. Continuation nocturne — 19 novembre 2026
+
+L'utilisateur autorise dix heures au maximum pour les deux graines. Chaque run
+prévoit 40 960 pas supplémentaires depuis son parent avec géométrie, en 512 × 512,
+batch de 2, Adam à 0,0001 et tirage mixte. Aucun choix de seule graine favorable.
+Les sauvegardes alternées restent toutes les 128 étapes ; les anciens checkpoints
+et annotations sont conservés. Aucun nouveau masque utilisateur n'est requis
+pour lancer cette expérience, qui ne constitue pas une qualification.
+
+Le chemin du suivi est `build-patch_detection/overnight-current.txt`.
+`runner-status.json` distingue graine active et graine suivante, chaque journal
+porte sa graine et `progress.json` donne les étapes terminées. Créer `cancel.flag`
+dans le dossier parent demande l'arrêt propre et empêche le lancement suivant.
+La commande de reprise est `tests/study_conv_duration.py <plan> <nouveau-resultat.json>
+--resume`, avec les sources gelées et l'échéance d'origine toujours applicable.
+
+Arrêt global au plus tard le **20 novembre à 09 h 06, heure de Paris**, évaluations
+comprises. Limites : RAM globale < 92 %, processus ≤ 3 Gio, CUDA alloué ≤ 4 Gio.
+Aucune veille automatique n'est programmée. SAM et le moteur IPR ne sont pas
+modifiés par cette campagne. Les résultats seront analysés après clôture ; une
+éventuelle interruption sera déclarée comme telle.
+
+
+La campagne nocturne est terminée le 20 novembre à 07 h 21 (Paris), après 8 h 14.
+Les deux graines ont achevé 40 960 pas supplémentaires sans erreur. Les masques
+connus sont bien appris (97,9 %/97,1 % de moyenne par photo), mais la validation
+reste proche du départ (17,3 %/32,6 %). Aucun modèle n'est prêt pour IPR et aucun
+nouvel apprentissage n'est lancé. Les sources, tracés, checkpoints et preuves
+sont conservés. Avant une autre campagne, la direction recommandée est celle
+d'un préentraînement et d'un corpus plus diversifié, avec une qualification
+indépendante ; le détail et les limites sont dans le rapport de détection.
+
+
+## 34. Suite après la campagne nocturne — préparation du 20 novembre 2026
+
+Le CNN sait ajuster les huit photos connues, mais les nouvelles scènes restent
+mal segmentées. On prépare d'abord l'adaptation de SAM déjà préentraîné, puis
+la distillation vers notre CNN si elle apporte une solution utile. Aucun nouvel
+apprentissage photographique n'est lancé par cette préparation.
+
+### Ce qui est déjà fait
+
+SAM est raccordé à l'environnement GPU isolé, avec les mêmes poids locaux que
+les essais précédents. Un précontrôle sur une image artificielle vérifie les
+gradients du décodeur, du guidage et des projections haute résolution, sans
+optimiseur ni mise à jour de poids. Les vingt photos du test final restent
+fermées et aucune annotation existante n'est déplacée ou modifiée.
+
+### Lot proposé pour renouveler la validation
+
+Ces photos sont dans le catalogue mais hors des groupes du pilote CNN. Il faut
+encore contrôler leur historique, leurs quasi-doublons et les événements communs
+à plusieurs boîtiers : « hors pilote » ne signifie pas « indépendance certifiée ».
+Les deux photos d'une même séance ne sont pas deux séances indépendantes.
+
+| Photo à retrouver dans le corpus | Boîtier | Séance déclarée |
+| --- | --- | --- |
+| IMG_6873.jpg | Canon EOS 60D | 2025-10-05 |
+| IMG_6874.jpg | Canon EOS 60D | 2025-10-05 |
+| IMG_6906.jpg | Canon EOS 60D | 2025-10-06 |
+| IMG_6878-2.jpg | Canon EOS 60D | 2025-10-06 |
+| IMG_7329-2.jpg | Canon EOS 60D | 2025-10-12 |
+| IMG_7255.jpg | Canon EOS 60D | 2025-10-12 |
+| IMG_7678-2.jpg | Canon EOS 60D | 2025-10-15 |
+| _MG_7561.jpg | Canon EOS 60D | 2025-10-15 |
+| 6V1A0136-2.jpg | Canon EOS R6 Mark III | 2026-08-12 |
+| 6V1A0211-2.jpg | Canon EOS R6 Mark III | 2026-08-12 |
+| 7Y6A7618.jpg | Canon EOS R7 | 2025-09-13 |
+| 7Y6A7089.jpg | Canon EOS R7 | 2025-09-13 |
+
+Le fichier JSON du plan contient les chemins complets et identifiants. Il ne
+modifie pas l'affectation du catalogue. Après contrôle des groupes, le premier
+objectif est **deux objets par photo : 24 masques**, idéalement trois : **36**.
+Ces nombres permettent un premier contrôle, pas une qualification générale.
+Si une photo n'offre pas deux cibles claires, ne pas inventer de zone : signaler
+le fichier et décrire ce qui est réellement visible. Vérifier la couverture de
+nos cas difficiles ; si elle manque, on sélectionnera d'autres séances dans les
+photos existantes avant de demander de nouvelles prises.
+
+### Gestes dans l'annotateur existant
+
+1. Ouvrir `build-patch_detection/Start-B5-Corpus.cmd` et retrouver le fichier.
+   Ne pas utiliser l'ancienne page de douze cibles déjà apprises comme nouvelle
+   validation. Ne pas ouvrir les photos marquées test final.
+2. Créer un objet en **mode manuel**, sans importer une proposition du modèle
+   que nous allons noter. Choisir une cible visible et décrire son étendue exacte.
+   Une personne comprend cheveux, vêtements et chaussures visibles ; ne pas
+   reconstituer ce qui est caché. Une poignée conserve ses trous et exclut le mur.
+3. Tracer avec **Contour à remplir**, fermer avec **Entrée**, puis corriger avec
+   **Pinceau objet** et **Effacer / fond**. Utiliser **Bord incertain** si le pixel
+   ne peut pas être attribué ; ne pas suivre une ombre par simple différence de teinte.
+4. Ajouter un clic positif dans la cible, loin du bord. Un négatif est facultatif,
+   mais doit être dans le fond. Les clics servent au guidage, pas à dessiner le contour.
+5. Relire au zoom les trous, les bords et les parties fines. Remplir le nom,
+   l'étendue, le relecteur, puis valider avec l'attestation de relecture humaine.
+   Sauvegarder chaque objet ; le tracer sans le valider ne crée pas une référence.
+6. Exporter les références relues avec l'action déjà utilisée. Si un contour est
+   encore ouvert, le fermer avec Entrée ou l'annuler avant sauvegarde. Un message
+   de clic incompatible demande de retirer/replacer le guide dans sa vraie zone,
+   sans changer un bon masque pour satisfaire un mauvais clic.
+
+Les mêmes outils et règles détaillées des sections précédentes restent valables.
+Les catégories peuvent rester « Zone sans catégorie » : ce lot teste le contour,
+pas encore la reconnaissance automatique de personnes, ciel ou animaux.
+
+### Enrichissement de l'apprentissage et pseudo-masques
+
+L'inventaire propose aussi 41 photos train supplémentaires, réparties en 21
+groupes. Premier objectif manuel de préparation : vingt photos d'au moins dix
+groupes, avec deux à quatre objets par photo. Les catégories et difficultés
+doivent être réellement présentes, pas déduites des noms de fichiers. Nous
+commencerons par les photos déjà disponibles ; aucune nouvelle prise n'est
+nécessaire pour préparer ce palier.
+
+La distillation utilisera d'abord un petit lot train d'environ cinquante photos,
+quatre à huit requêtes par photo, soit 200–400 propositions. Au moins trente
+propositions de dix photos, ainsi que les échecs difficiles retenus, seront
+inspectées avant d'étendre vers 500–1 000 photos. Ce sont des objectifs de
+planification, pas la promesse qu'ils suffisent pour apprendre un bon modèle.
+
+Un masque produit par SAM reste une **cible d'apprentissage pseudo-annotée**,
+jamais une vérité humaine de validation. Les anciens masques humains train restent
+des ancrages train ; ils ne deviennent pas rétroactivement un test indépendant.
+Les prédictions doivent conserver modèle, empreintes, clics, candidats, score et
+méthode de sélection. Les scènes validation/test sont exclues de la génération
+train, y compris leurs autres exports et leurs images de rafale apparentées.
+
+Plan canonique : [préparation transfert](../raw/b5-transfer-preparation-plan-v001-20261120T092313Z.json).

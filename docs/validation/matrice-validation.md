@@ -210,3 +210,11 @@ testées. Pas de CI GitHub couvrant les modifications locales non publiées.
    défilement horizontal. Restaurer ensuite les valeurs souhaitées.
 7. Les clés `[future]` ne doivent déclencher aucune fonctionnalité ni changer
    le rendu des images.
+
+
+État B5 complémentaire au 20 novembre 2026 : la campagne longue est terminée,
+sans modèle CNN qualifié. Le [plan transfert/distillation](raw/b5-transfer-preparation-plan-v001-20261120T092313Z.json)
+et la [faisabilité synthétique GPU SAM](raw/b5-sam-transfer-feasibility-v001-20261120T091646Z.json) sont prêts ;
+ils ne valent pas validation de l'affinage, de l'export ou de l'IHM. Nouvelles
+partitions et références à qualifier ; aucune photo test ouverte. Le détail
+reste dans l'unique [rapport de détection](analyses/analyse-detection.md).

@@ -6,3 +6,4 @@ torchvision==0.24.1+cu128
 numpy==2.5.4
 pillow==13.0.0
 psutil==7.2.2
+filelock==4.2.4
