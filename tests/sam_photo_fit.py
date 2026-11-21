@@ -8,6 +8,17 @@ def portable_metrics(values):
     return {key: (value.item() if hasattr(value, 'item') else value) for key,value in values.items()}
 
 
+def resized_prediction(logits,index,size):
+    """Official no-cleanup mask geometry: resize RAW logits, then threshold.
+
+    SAM clamps only its separately returned low-resolution logits. Clamping
+    before interpolation can shift a boundary between unequal-sign magnitudes.
+    """
+    if logits.ndim!=4 or logits.shape[0]!=1 or not 0<=index<logits.shape[1] or not torch.isfinite(logits).all():
+        raise ValueError('Finite single-image mask candidates required')
+    return F.interpolate(logits[:,index:index+1],size=size,mode='bilinear',align_corners=False)[0,0]>0
+
+
 def mask_loss(logits, target):
     if logits.ndim != 4 or target.shape != (1,1,*logits.shape[-2:]) or not torch.isfinite(logits).all():
         raise ValueError('Invalid mask logits/target')

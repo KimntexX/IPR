@@ -2,10 +2,18 @@ import unittest
 import torch
 import numpy as np
 import io
-from sam_photo_fit import adaptation_loss,mask_loss,portable_metrics
+from sam_photo_fit import adaptation_loss,mask_loss,portable_metrics,resized_prediction
 
 
 class SamPhotoLossTests(unittest.TestCase):
+    def test_postprocessing_does_not_clip_logits_before_interpolation(self):
+        logits=torch.tensor([[[[100.,-1.],[100.,-1.]]]])
+        prediction=resized_prediction(logits,0,(128,128))
+        self.assertTrue(prediction[64,94])
+        self.assertFalse(prediction[64,95])
+        self.assertTrue((logits==torch.tensor([[[[100.,-1.],[100.,-1.]]]])).all())
+        with self.assertRaises(ValueError):resized_prediction(logits,1,(128,128))
+
     def test_native_metric_scalars_roundtrip_with_secure_checkpoint_reader(self):
         values=portable_metrics({'iou':np.float64(.5),'count':np.int64(3),'valid':np.bool_(True)})
         stream=io.BytesIO()

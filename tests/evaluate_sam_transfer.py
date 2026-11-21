@@ -14,7 +14,7 @@ import torch
 import torch.nn.functional as F
 from click_segmentation import sha256,write_json
 from evaluate_transfer_segmentation import evaluation_example,scores,summarize
-from sam_photo_fit import decode_candidates
+from sam_photo_fit import decode_candidates,resized_prediction
 from sam_transfer_data import FeatureCache
 
 
@@ -63,7 +63,7 @@ def run(plan_path,output):
                     logits,quality=decode_candidates(model,features,(coords,labels))
                     if not torch.isfinite(logits).all() or not torch.isfinite(quality).all():raise ValueError('Nonfinite predictions')
                     chosen=1+int(quality[0,1:].argmax())
-                    pred=F.interpolate(logits[:,chosen:chosen+1].clamp(-32,32),size=(512,512),mode='bilinear',align_corners=False)[0,0].cpu().numpy()>0
+                    pred=resized_prediction(logits,chosen,(512,512)).cpu().numpy()
                 path=assets/(row['object_id']+'-'+state['mode']+'.png');Image.fromarray(pred.astype(np.uint8)*255).save(path)
                 records.append({'object_id':row['object_id'],'case_id':row['case_id'],'category':row['category'],
                     'leakage_group':row['leakage_group'],'mode':state['mode'],'truth_sha256':row['truth_sha256'],
