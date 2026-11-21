@@ -2882,3 +2882,110 @@ de reprise/progression existent ; la seconde graine et l'évaluation sont encore
 en attente. [Trace de lancement](../raw/b5-sam-night-launch-v001-20261120T164837Z.json).
 Ces premiers pas confirment le fonctionnement, pas la qualité finale. La veille
 est armée pour la fin de la chaîne ; elle n'est pas demandée pendant le calcul.
+
+## Bilan de la nuit SAM et audit de l'évaluation — 21 novembre 2026
+
+**Les deux graines atteignent 32 768 mises à jour, sans erreur d'apprentissage.**
+Les poids gelés restent inchangés et les têtes évoluent. Les dix états
+intermédiaires et les deux checkpoints finaux sont vérifiés par empreinte. Les
+mises à jour ne lisent aucun pixel de validation ou de test. L'évaluation suit
+les deux entraînements, sur les 25 objets relus : sept états fixes, donc 175
+sorties. La chaîne finit le 20 novembre à **20 h 07 min 53 s, heure de Paris**,
+bien avant sa borne. Les durées actives sont 68,61 et 68,78 minutes, puis
+2,58 minutes pour la première évaluation. Pics processus 2,61/2,68 Gio,
+allocations CUDA 1,27/1,18 Gio. Aucun nouveau poids n'est téléchargé ou publié.
+
+### Correction du post-traitement, sans réentraînement
+
+L'audit du matin trouve un écart dans `evaluate_sam_transfer.py` : la borne
+±32 des logits était appliquée **avant** leur interpolation. Dans l'API SAM,
+l'interpolation utilise les logits bruts ; seule la copie basse résolution
+retournée séparément est bornée. Cela peut déplacer des frontières où les
+valeurs positives et négatives ont des amplitudes différentes. L'apprentissage
+n'utilisait pas ce post-traitement et n'est pas refait.
+
+Le correctif local `2f2dfcb` ajoute un test sensible à cet ordre d'opérations.
+Les sept états sont réévalués avec les mêmes poids, références, clics et règles
+de choix ; la **v2** devient la mesure courante. La v1 est conservée comme mesure
+historique remplacée. Un rejeu indépendant par le prédicteur public, FP32 et
+TF32 désactivé, reproduit ensuite **exactement les 25 masques officiels**.
+Un premier diagnostic exploratoire sans le verrouillage TF32, puis une erreur
+de type booléen dans ce diagnostic, ont été abandonnés avant publication de
+mesures ; ils ne modifient ni les prédictions ni les annotations.
+
+### Résultats courants, grille 512
+
+| État | IoU médiane des objets | IoU moyenne par photo | F de contour médian |
+| --- | ---: | ---: | ---: |
+| SAM officiel | 0,6110 | 0,5942 | 0,2476 |
+| 1729, 8 192 pas | 0,9204 | 0,8323 | 0,5602 |
+| 2718, 8 192 pas | 0,9246 | 0,8382 | 0,5957 |
+| 1729, 16 384 pas | 0,9150 | 0,8307 | 0,5055 |
+| 2718, 16 384 pas | 0,9118 | 0,8307 | 0,5068 |
+| 1729, 32 768 pas | 0,9116 | 0,8302 | 0,5164 |
+| 2718, 32 768 pas | 0,9065 | 0,8298 | 0,5354 |
+
+L'adaptation apporte un gain de transfert important et cohérent entre les deux
+graines. La prolongation au-delà de 8 192 pas ne l'améliore pas sur ces références :
+la médiane et le contour diminuent légèrement. C'est une observation de
+validation de développement, pas une sélection indépendante du meilleur modèle.
+Les deux états à 8 192 pas sont des candidats à relire, sans promotion automatique.
+
+Le progrès vient surtout des personnes : IoU moyenne par objet de 0,4570 à
+0,8698/0,8722 à 8 192 pas. Les ciels progressent aussi (0,7778 à 0,8544/0,8729).
+Mers et rochers, déjà bons, changent peu en moyenne. Les arbres régressent de
+0,4796 à 0,4298/0,4339 ; les ouvrages de 0,4463 à 0,4222/0,4334. À 8 192 pas,
+17/25 objets progressent pour 1729, 16/25 pour 2718 : respectivement huit et
+neuf régressions restent visibles. Ces résultats ne permettent pas d'annoncer
+un progrès sur tous les objets. Arbres, ouvrages et rochers n'ont que deux objets
+chacun, les mers trois : cela ne donne pas une couverture statistique large.
+
+### Sélection du masque et finesse des contours
+
+Sur le portrait IMG_8002, le SAM initial sélectionnait le visage ; les deux
+adaptations couvrent la personne avec ses cheveux et vêtements. Sur la scène
+de groupe 7Y6A7618, une régression visible vient d'une extension vers une personne
+voisine. Le masque plausible n'est donc pas toujours la bonne instance.
+
+Un diagnostic séparé examine les trois propositions initiales de SAM. En
+choisissant fictivement la meilleure **selon la référence**, l'IoU moyenne des
+personnes initiales serait 0,8826, contre 0,4570 pour son vrai choix automatique.
+Ce résultat oracle n'est **jamais** utilisé pour l'inférence principale ou la
+sélection d'un modèle. Il montre que des silhouettes utiles existaient déjà
+dans les propositions : l'adaptation améliore probablement beaucoup leur
+classement selon l'intention d'objet complet. Les têtes de masque et de score
+ayant été entraînées ensemble, on ne peut pas attribuer exactement toute
+l'amélioration à l'un ou l'autre module avec ce seul diagnostic. Le même oracle
+reste à 0,4946 pour les arbres : leur difficulté n'est pas résolue par un simple
+changement de choix entre les trois propositions officielles.
+
+Le gain de recouvrement ne prouve pas une découpe précise à pleine définition.
+Les inconnus restent exclus, la mesure est en grille 512 et le train ne contient
+toujours qu'une personne annotée. Les références sont assistées puis corrigées
+humainement, pas créées en aveugle. Aucun pixel du test réservé n'est ouvert.
+
+### Veille et conclusion courante
+
+Le superviseur a noté `TimeoutExpired` autour de l'appel de veille. Les événements
+détaillés **Power-Troubleshooter** confirment pourtant l'entrée en veille le
+20 novembre à **20 h 08 min 41 s**, puis la reprise le 21 novembre à **10 h 59
+min 44 s**, heure de Paris, par le contrôleur USB. Le PC a donc bien dormi environ
+14 h 51. La première lecture du seul horodatage Kernel-Power suggérait à tort un
+réveil cinq secondes plus tard ; le payload détaillé SleepTime/WakeTime corrige
+cette interprétation. Il reste un défaut de statut du moniteur de veille,
+distinct des apprentissages et de leur réussite. Aucune nouvelle demande de
+veille n'est lancée pendant l'analyse du matin.
+
+**Suite recommandée :** contrôle visuel des deux états à 8 192 pas, notamment
+personnes adjacentes, arbres et ouvrages ; puis enrichissement disjoint du train
+sur ces situations avant de prolonger l'apprentissage ou de distiller le CNN.
+Pas de seconde nuit identique, pas d'intégration de ces candidats en production.
+Les onze tests des contrats SAM et de supervision passent. Les sources de
+l'évaluation corrigée sont figées dans `2f2dfcb` ; les poids de la nuit restent
+strictement inchangés. Les données et interprétations détaillées sont conservées
+dans la [synthèse auditée](../raw/b5-sam-night-summary-v001-20261121T101209Z.json).
+
+Planche avec photo, référence et tous les états :
+`build-patch_detection/sam-night-20261120T164418Z/review-summary-v002.html`.
+[Résultats courants v2](../raw/b5-sam-night-evaluation-result-v002-20261121T100716Z.json),
+[diagnostic des propositions officielles](../raw/b5-sam-night-candidate-diagnostic-v001-20261121T101049Z.json).

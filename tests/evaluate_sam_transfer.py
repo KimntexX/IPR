@@ -11,7 +11,6 @@ import numpy as np
 from PIL import Image
 import psutil
 import torch
-import torch.nn.functional as F
 from click_segmentation import sha256,write_json
 from evaluate_transfer_segmentation import evaluation_example,scores,summarize
 from sam_photo_fit import decode_candidates,resized_prediction

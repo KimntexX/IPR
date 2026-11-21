@@ -245,3 +245,14 @@ limites remplacent l'action « évaluation à faire » ci-dessus : voir le
 [rapport](analyses/analyse-detection.md) et les
 [mesures](raw/b5-transfer-evaluation-result-v002-20261120T162312Z.json).
 La validation partielle reste ouverte (issue #30).
+
+B5, bilan du 21 novembre : adaptation des seules têtes SAM réussie techniquement
+sur 47 masques train/8 photos, deux graines à 32 768 pas. Sur les 25 objets relus
+de validation, à 8 192 pas : IoU médiane 0,9204/0,9246, contre 0,6110 officiel,
+mais huit/neuf objets régressent et arbres/ouvrages restent faibles. La suite
+longue ne progresse pas davantage. Évaluation v2 corrigée pour respecter l'ordre
+officiel d'interpolation des logits, référence officielle rejouée exactement.
+[Synthèse](raw/b5-sam-night-summary-v001-20261121T101209Z.json),
+[mesures courantes](raw/b5-sam-night-evaluation-result-v002-20261121T100716Z.json).
+Candidats à relire par l'utilisateur, pas de qualification production, de
+distillation CNN ou d'ouverture du test réservé. Issue #30 toujours ouverte.
