@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "status": "awaiting_model",
+  "model_id": null,
+  "encoder_sha256": null,
+  "decoder_sha256": null,
+  "contract": {
+    "export": "tests/detection/export_sam21_onnx.py",
+    "input_side": 1024,
+    "mask_side": 256,
+    "candidates": 4,
+    "encoder_inputs": ["image"],
+    "encoder_outputs": ["image_embed", "high_res_0", "high_res_1"],
+    "decoder_inputs": ["image_embed", "high_res_0", "high_res_1", "point_coords", "point_labels", "mask_input", "has_mask_input"],
+    "decoder_outputs": ["masks", "iou", "object_score"]
+  }
+}

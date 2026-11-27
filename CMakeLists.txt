@@ -147,6 +147,8 @@ set(IPR_ENGINE_SOURCES
     src/editor/imageeditor.cpp
     src/editor/NeuralDevelopment.h
     src/editor/NeuralDevelopment.cpp
+    src/editor/SegmentationModel.h
+    src/editor/SegmentationModel.cpp
     src/editor/AdjustmentTable.h
     src/editor/AdjustmentTable.cpp
     src/editor/RenderChain.h
@@ -270,6 +272,7 @@ add_library(iprEngine STATIC ${IPR_ENGINE_SOURCES})
 qt_add_resources(iprEngine ipr_ui_defaults
     PREFIX "/"
     FILES config/ipr-ui.ini config/raw-normalization.json config/noise-laws.json packaging/neural-model.json
+          packaging/segmentation-model.json
 )
 target_include_directories(iprEngine PUBLIC ${IPR_INCLUDE_DIRECTORIES})
 target_link_libraries(iprEngine
@@ -520,6 +523,10 @@ if(BUILD_TESTING)
     ipr_add_test(cfaNoiseStageTests tests/cfa_noise_stage_test.cpp)
     ipr_add_test(neuralCfaTests tests/neural_cfa_test.cpp)
     set_tests_properties(neuralCfaTests PROPERTIES LABELS "unit;raw;noise" TIMEOUT 60)
+    ipr_add_test(segmentationModelTests tests/segmentation_model_test.cpp)
+    target_compile_definitions(segmentationModelTests PRIVATE
+        SEGMENTATION_MANIFEST="${CMAKE_SOURCE_DIR}/packaging/segmentation-model.json")
+    set_tests_properties(segmentationModelTests PROPERTIES LABELS "unit;detection" TIMEOUT 60)
     # Manual check: RAW files decoded with the network, their noise law qualified or estimated.
     add_executable(neuralEstimatedDecodeProbe EXCLUDE_FROM_ALL tests/neural_estimated_decode_probe.cpp)
     target_link_libraries(neuralEstimatedDecodeProbe PRIVATE iprEngine)

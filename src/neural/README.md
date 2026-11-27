@@ -144,3 +144,18 @@ Codex (`patch_detection`) : `tests/detection/make_gesture_prompt_reference.py`
 importe ce banc en lecture seule, écrit les cas et les empreintes de ses
 sources, et `gesturePromptReference` vérifie l'identité de la vue, du masque
 d'entrée, des points et du masque final.
+
+Dans l'application, `SegmentationService` (`src/editor/SegmentationModel`)
+porte le segmenteur et le cache des analyses (64 Mio, quatre photos). La
+préférence « Autoriser la détection d'objets (IA) » (`segmentation/enabled`)
+est désactivée par défaut et n'analyse rien d'elle-même ; le volet indique le
+moteur (DirectML ou CPU) après la première analyse. Le modèle livré est décrit
+par `packaging/segmentation-model.json` (identifiant et SHA-256 de l'encodeur
+et du décodeur, contrat d'entrées et de sorties) et installé sous
+`<appdir>/models/<id>-encoder.onnx` et `-decoder.onnx` ; ses empreintes sont
+vérifiées au premier usage, hors du fil de l'interface. Tant que le manifeste
+ne nomme aucun modèle (`awaiting_model`, en attente du candidat de Codex), seul
+un dossier de développement contenant `encoder.onnx` et `decoder.onnx` peut être
+utilisé : clé INI `segmentation/modelDir` ou variable
+`IPR_SEGMENTATION_MODEL_DIR`, annoncé comme non vérifié. Inférence sur au plus
+8 fils, un fil laissé à l'interface.
