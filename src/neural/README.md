@@ -126,3 +126,21 @@ pour les autres constructions.
 
 Sources : [paquets C++ officiels](https://onnxruntime.ai/docs/get-started/with-cpp),
 [contraintes DirectML](https://onnxruntime.ai/docs/execution-providers/DirectML-ExecutionProvider.html).
+
+## Segmentation d'objets (B5)
+
+`ObjectSegmenter` analyse une photo une fois (encodeur), puis répond à chaque
+invite (décodeur) : clics, masque d'entrée, ou les deux. Les quatre propositions
+gardent les logits **bruts** : SAM les agrandit avant de les borner, et seule la
+copie renvoyée comme masque précédent est bornée à ±32 (comme
+`SAM2ImagePredictor`).
+
+`GesturePrompt` transforme un geste (zone peinte ou tracée) en invite :
+recadrage autour du geste (`gestureArea`), vue 1024 × 1024 avec bords étendus,
+masque grossier en logits, points d'ancrage par éloignement maximal à
+l'intérieur et autour, variante « masque affaibli ». `gestureMask` ramène la
+réponse à la photo. La construction est celle du banc de détourage guidé de
+Codex (`patch_detection`) : `tests/detection/make_gesture_prompt_reference.py`
+importe ce banc en lecture seule, écrit les cas et les empreintes de ses
+sources, et `gesturePromptReference` vérifie l'identité de la vue, du masque
+d'entrée, des points et du masque final.

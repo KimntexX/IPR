@@ -53,7 +53,7 @@ struct SegmentationRequest {
 };
 
 struct MaskCandidate {
-    std::vector<float> logits;  // 256 x 256, clamped to [-32, 32]
+    std::vector<float> logits;  // 256 x 256, raw; clamped to [-32, 32] only when fed back as previousLogits
     float predictedIoU = 0.0f;
     float stability = 0.0f;
 };

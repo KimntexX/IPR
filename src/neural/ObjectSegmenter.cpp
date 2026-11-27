@@ -399,8 +399,9 @@ SegmentationResult ObjectSegmenter::segment(const ImageEmbedding& embedding, con
             coordinates[2 * i + 1] = request.clicks[i].y * side;
             labels[i] = request.clicks[i].positive ? 1.0f : 0.0f;
         }
+        // A previous answer comes back clamped, as SAM2ImagePredictor returns its low-resolution copy.
         std::vector<float> previous = request.previousLogits.empty()
-            ? std::vector<float>(kMaskValues, 0.0f) : request.previousLogits;
+            ? std::vector<float>(kMaskValues, 0.0f) : clampedLogits(request.previousLogits.data());
         float hasPrevious = request.previousLogits.empty() ? 0.0f : 1.0f;
         auto memory = Ort::MemoryInfo::CreateCpu(OrtArenaAllocator, OrtMemTypeDefault);
         auto tensor = [&](const float* data, std::size_t size, std::vector<std::int64_t> shape) {
@@ -428,10 +429,9 @@ SegmentationResult ObjectSegmenter::segment(const ImageEmbedding& embedding, con
         SegmentationResult result{SegmentationStatus::Success, {}, 0, {}};
         for (std::size_t i = 0; i < kSegmentationCandidates; ++i) {
             MaskCandidate candidate;
-            // Stability is measured on the raw logits, as the reference does.
+            // Raw logits: SAM upsamples them before any clamping (stability is measured on them too).
             candidate.logits.assign(masks + i * kMaskValues, masks + (i + 1) * kMaskValues);
             candidate.stability = maskStability(candidate.logits);
-            candidate.logits = clampedLogits(masks + i * kMaskValues);
             candidate.predictedIoU = iou[i];
             result.candidates.push_back(std::move(candidate));
         }
