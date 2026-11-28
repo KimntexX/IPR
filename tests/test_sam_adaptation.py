@@ -1,3 +1,5 @@
+from optional_dependencies import require
+require('torch')
 import unittest
 import torch
 from sam_adaptation import prepare_heads

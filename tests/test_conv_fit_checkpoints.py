@@ -1,3 +1,5 @@
+from optional_dependencies import require
+require('torch')
 from pathlib import Path
 import tempfile
 import unittest
