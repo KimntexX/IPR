@@ -103,6 +103,8 @@ set(IPR_ENGINE_SOURCES
     src/core/MaskRaster.cpp
     src/editor/MaskRefinement.h
     src/editor/MaskRefinement.cpp
+    src/editor/ObjectSelection.h
+    src/editor/ObjectSelection.cpp
     src/detect/Straightening.h
     src/detect/Straightening.cpp
     src/stack/FrameSpool.h

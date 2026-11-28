@@ -1,7 +1,10 @@
 // Optional object segmentation model (B5): manifest, model location, SHA-256
-// check, thread budget and the service behind the preference.
+// check, thread budget, the service behind the preference, and the choice of an
+// object by clicks (B6).
 #include "SegmentationModel.h"
+#include "MaskAssets.h"
 #include "MaskRefinement.h"
+#include "ObjectSelection.h"
 #include "Pixels.h"
 
 #include <QColor>
@@ -13,6 +16,8 @@
 #include <QFile>
 #include <QTemporaryDir>
 
+#include <algorithm>
+#include <cmath>
 #include <iostream>
 
 namespace {
@@ -178,6 +183,73 @@ int main(int argc, char **argv)
         // The wiring, not the quality: measured on the development gestures (study_gesture_prompt_choice.py).
         check(proposal.model && MaskRaster::valid(proposal.correction) && iou > 0.5,
               "the detection model answers the gesture through the editor's refinement");
+    }
+
+    // Choosing an object by clicks (B6): the view the model analyses is the selection's canvas.
+    {
+        const auto view = ObjectSelection::canvasView(source, {}, ObjectSelection::ViewLongSide);
+        check(view.width == 320 && view.height == 240 && view.values.size() == 320u * 240u * 3u,
+              "the view of an unchanged canvas has the photo's size");
+        const std::size_t light = (std::size_t(120) * 320 + 160) * 3, dark = (std::size_t(10) * 320 + 10) * 3;
+        check(std::abs(view.values[light] - 210 / 255.0f) < 0.02f && std::abs(view.values[dark] - 25 / 255.0f) < 0.02f,
+              "with the photo's colours, display-referred");
+        Geometry::Settings turned;
+        turned.quarterTurns = 1;
+        const auto quarter = ObjectSelection::canvasView(source, turned, ObjectSelection::ViewLongSide);
+        check(quarter.width == 240 && quarter.height == 320, "a turned canvas is analysed turned");
+        const auto reduced = ObjectSelection::canvasView(source, {}, 100);
+        check(std::max(reduced.width, reduced.height) <= 100 && reduced.width > reduced.height,
+              "a large canvas is reduced to the view's long side");
+        check(ObjectSelection::canvasView({}, {}, 100).values.empty() &&
+              ObjectSelection::canvasView(source, {}, 100, [] { return true; }).values.empty(),
+              "no view without a photo, nor once cancelled");
+        const auto none = ObjectSelection::analyse(source, {}, nullptr);
+        check(!none.embedding && !none.error.isEmpty(), "without the model, the reason is given");
+    }
+
+    // The object of a retouch is kept beside the photo, as the object masks are.
+    {
+        QTemporaryDir folder;
+        const QString photo = folder.filePath(QStringLiteral("photo.cr3"));
+        ipr::Image object = ipr::Image::zeros({8, 6}, ipr::Depth::U8, 1);
+        object.mutableRow<std::uint8_t>(3)[4] = 255;
+        QString error;
+        const QString name = MaskAssets::store(photo, object, &error);
+        Retouch::Operations retouches(2);
+        retouches[0].objectAsset = name;
+        retouches[1].objectAsset = QString(64, QLatin1Char('e'));
+        check(!name.isEmpty() && !MaskAssets::attach(photo, retouches) && retouches[0].objectPixels &&
+              retouches[0].objectPixels->row<std::uint8_t>(3)[4] == 255 && !retouches[1].objectPixels,
+              "a retouch's object is attached from .ipr-data, a lost one reported");
+    }
+
+    // With the shipped model, a click on the rectangle chooses it.
+    if (argc > 1) {
+        const QDir folder(QString::fromLocal8Bit(argv[1]));
+        auto model = std::make_shared<ipr::neural::ObjectSegmenter>(ipr::neural::SegmenterOptions{
+            QDir::toNativeSeparators(folder.filePath("encoder.onnx")).toStdString(),
+            QDir::toNativeSeparators(folder.filePath("decoder.onnx")).toStdString()});
+        const auto analysis = ObjectSelection::analyse(source, {}, model);
+        check(analysis.embedding && analysis.error.isEmpty(), "the model analyses the canvas");
+        if (analysis.embedding) {
+            QString error;
+            const auto chosen = ObjectSelection::select(*model, *analysis.embedding, {{{0.5f, 0.5f}, true}}, &error);
+            std::size_t both = 0, either = 0;
+            if (chosen && chosen->width() == 320 && chosen->height() == 240) {
+                for (int y = 0; y < 240; ++y)
+                    for (int x = 0; x < 320; ++x) {
+                        const bool in = chosen->row<std::uint8_t>(y)[x] != 0;
+                        const bool truth = x >= 100 && x < 220 && y >= 70 && y < 170;
+                        both += in && truth;
+                        either += in || truth;
+                    }
+            }
+            const double iou = either ? double(both) / double(either) : 0.0;
+            std::cout << "click selection: IoU " << iou << ' ' << error.toStdString() << '\n';
+            check(chosen && iou > 0.8, "a click on the object chooses it");
+            const auto empty = ObjectSelection::select(*model, *analysis.embedding, {}, &error);
+            check(!empty && !error.isEmpty(), "without a click nothing is chosen, and the user is told why");
+        }
     }
 
     std::cout << (failures ? "FAILED" : "passed") << " (" << failures << " failure(s))\n";

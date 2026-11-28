@@ -6,8 +6,11 @@
 
 #include <QDataStream>
 #include <QVariantList>
+#include <QString>
 #include "Image.h"
 
+#include <functional>
+#include <memory>
 #include <vector>
 
 // Removing what should not be in a photo (lot B3). A retouch is a zone painted on the normalized
@@ -30,6 +33,14 @@ struct Operation
     float opacity = 1.0f;       // in [0, 1]
     std::vector<LocalAdjustments::BrushStroke> strokes;
     ipr::Point2f source{0.0f, 0.0f}; // Heal and Clone: from a zone's pixel to its source, shares of the canvas's sides
+    // An object chosen by the detection model (B6): the zone is the strokes and this object,
+    // widened by objectMargin (a share of the canvas's long side) to take its edge. The recipe
+    // keeps the name of its mask asset, beside the sidecar as for the object masks; the pixels
+    // (U8, one channel, covering the whole canvas) are attached when the recipe is opened.
+    // Without them the object covers nothing and is reported missing.
+    QString objectAsset;
+    float objectMargin = 0.003f;
+    std::shared_ptr<const ipr::Image> objectPixels;
 };
 
 using Operations = std::vector<Operation>;
@@ -42,6 +53,22 @@ bool bound(Operations &operations);
 
 // Whether these retouches change anything at all.
 bool active(const Operations &operations);
+
+// Whether a retouch has a zone to work on: strokes, or an object whose pixels are attached.
+bool hasZone(const Operation &operation);
+
+// Assets the retouches refer to, each once.
+std::vector<QString> objectAssets(const Operations &operations);
+// Attaches the pixels of every object from lookup (asset -> pixels, null when lost). Pixels
+// that are not one channel of U8 are treated as lost.
+void attachObjectPixels(Operations &operations,
+                        const std::function<std::shared_ptr<const ipr::Image>(const QString &)> &lookup);
+// Whether a retouch names an object it has no pixels for.
+bool objectMissing(const Operations &operations);
+
+// The object widened by radius pixels, from its coverage (F32 of one channel, >= 0.5 inside):
+// 1 within radius of the object, fading to 0 over the next pixel. A radius of 0 keeps the object.
+ipr::Image widened(const ipr::Image &object, float radius);
 
 // The zone, F32 of one channel in [0, 1], of this size; opacity and visibility apart.
 ipr::Image coverage(const Operation &operation, const ipr::Size &canvas);

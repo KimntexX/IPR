@@ -281,7 +281,8 @@ int main(int argc, char **argv)
     }
 
     // Format 14 was written by two branches (retouch targets; polygon and raster correction
-    // masks) and 15 added model masks: 16 reads all three, fields by name, and writes their union.
+    // masks) and 15 added model masks: 16 read all three, fields by name, and wrote their union;
+    // the current format still reads them.
     {
         auto withMasks = Sidecar::read(source);
         if (!check(withMasks.has_value(), "sidecar for the mask formats")) return 1;
@@ -311,9 +312,46 @@ int main(int argc, char **argv)
             if (!check(in && in->format == Sidecar::Format::Older && in->settings.localMasks == withMasks->settings.localMasks,
                        "formats 14 and 15 keep every mask shape")) return 1;
             if (!check(Sidecar::write(source, *in) && Sidecar::read(source)->format == Sidecar::Format::Current &&
-                       documentOf(source).value(QStringLiteral("ipr")).toMap().value(QStringLiteral("format")).toInteger() == 16,
-                       "the first save writes format 16")) return 1;
+                       documentOf(source).value(QStringLiteral("ipr")).toMap().value(QStringLiteral("format")).toInteger() ==
+                           Sidecar::FormatVersion,
+                       "the first save writes the current format")) return 1;
         }
+    }
+
+    // Format 17: a retouch takes its zone from an object mask (B6). The recipe keeps the asset's
+    // name and the margin; the pixels are attached from .ipr-data, not stored in the sidecar.
+    {
+        auto withRetouch = Sidecar::read(source);
+        if (!check(withRetouch.has_value(), "sidecar for the retouch objects")) return 1;
+        Retouch::Operation byObject;
+        byObject.kind = Retouch::Kind::Remove;
+        byObject.objectAsset = QString(64, QLatin1Char('d'));
+        byObject.objectMargin = 0.006f;
+        withRetouch->settings.retouches = {byObject};
+        if (!check(Sidecar::write(source, *withRetouch), "a retouch from an object written")) return 1;
+        const auto in = Sidecar::read(source);
+        if (!check(in && in->format == Sidecar::Format::Current && in->settings.retouches.size() == 1 &&
+                       in->settings.retouches[0] == byObject && !in->settings.retouches[0].objectPixels,
+                   "its object and margin are read back, its pixels are not in the sidecar")) return 1;
+        if (!check(documentOf(source).value(QStringLiteral("ipr")).toMap().value(QStringLiteral("format")).toInteger() == 17,
+                   "it is written at format 17")) return 1;
+        // A format 16 file has retouches without objects: they read as before.
+        withRetouch->settings.retouches = {};
+        Retouch::Operation stroked;
+        LocalAdjustments::BrushStroke stroke;
+        stroke.points = {{.3f, .3f}};
+        stroked.strokes = {stroke};
+        withRetouch->settings.retouches = {stroked};
+        if (!check(Sidecar::write(source, *withRetouch), "a stroked retouch written")) return 1;
+        QCborMap map = documentOf(source);
+        QCborMap header = map.value(QStringLiteral("ipr")).toMap();
+        header.insert(QStringLiteral("format"), 16);
+        map.insert(QStringLiteral("ipr"), header);
+        if (!check(writeDocument(source, map), "format 16 written")) return 1;
+        const auto older = Sidecar::read(source);
+        if (!check(older && older->format == Sidecar::Format::Older && older->settings.retouches.size() == 1 &&
+                       older->settings.retouches[0].objectAsset.isEmpty() && older->settings.retouches[0].strokes.size() == 1,
+                   "format 16 retouches read as before")) return 1;
     }
 
     // A file written by a newer IPR opens read-only: it is read, never overwritten.

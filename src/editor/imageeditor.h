@@ -11,6 +11,7 @@
 #include "DecodedImageCache.h"
 #include "ImageCacheController.h"
 #include "MaskRefinement.h"
+#include "ObjectSelection.h"
 #include "DetailTiles.h"
 #include "RenderChain.h"
 #include "RenderStageCache.h"
@@ -160,6 +161,15 @@ class ImageEditor final : public QObject
     Q_PROPERTY(QString maskRefinementMessage READ maskRefinementMessage NOTIFY maskRefinementChanged)
     // The refinement shown comes from the detection model (B5) rather than the edge refinement.
     Q_PROPERTY(bool maskRefinementByModel READ maskRefinementByModel NOTIFY maskRefinementChanged)
+    // Choosing an object by clicks (B6): "mask" or "retouch" while a selection is open, else "".
+    Q_PROPERTY(QString objectSelectionTarget READ objectSelectionTarget NOTIFY objectSelectionChanged)
+    // The model is analysing the canvas, or answering the last clicks.
+    Q_PROPERTY(bool objectSelectionBusy READ objectSelectionBusy NOTIFY objectSelectionChanged)
+    // The analysis is done: clicks are answered.
+    Q_PROPERTY(bool objectSelectionReady READ objectSelectionReady NOTIFY objectSelectionChanged)
+    Q_PROPERTY(bool objectSelectionHasProposal READ objectSelectionHasProposal NOTIFY objectSelectionChanged)
+    Q_PROPERTY(int objectSelectionClicks READ objectSelectionClicks NOTIFY objectSelectionChanged)
+    Q_PROPERTY(QString objectSelectionMessage READ objectSelectionMessage NOTIFY objectSelectionChanged)
     Q_PROPERTY(QVariantList retouches READ retouches NOTIFY retouchesChanged)
     Q_PROPERTY(int retouchOverlay READ retouchOverlay WRITE setRetouchOverlay NOTIFY retouchOverlayChanged)
     Q_PROPERTY(bool cropEditing READ cropEditing WRITE setCropEditing NOTIFY cropEditingChanged)
@@ -411,6 +421,27 @@ public:
     Q_INVOKABLE void setRetouchSource(int retouch, double shiftX, double shiftY);
     // points: u, v, u, v..., on the normalized canvas.
     Q_INVOKABLE void addRetouchStroke(int retouch, const QVariantList &points, double size, double feather);
+    // Widening of a retouch's object, a share of the canvas's long side.
+    Q_INVOKABLE void setRetouchObjectMargin(int retouch, double margin);
+    // Choosing an object by clicks (B6), with the detection model. A selection adds an object
+    // shape to a mask, or makes a new retouch of that kind ("remove", "heal" or "clone") whose
+    // zone is the object. Nothing changes before applyObjectSelection.
+    Q_INVOKABLE bool beginObjectSelection(int mask);
+    Q_INVOKABLE bool beginObjectRetouch(const QString &kind);
+    // x, y: normalized coordinates of the selection's canvas (the mask's, or the current one
+    // for a retouch); positive keeps the region, negative excludes it.
+    Q_INVOKABLE void addObjectSelectionClick(double x, double y, bool positive);
+    Q_INVOKABLE void undoObjectSelectionClick();
+    // combine: "add" or "subtract" for a mask; ignored for a retouch. The index of the new
+    // retouch, or of the mask, -1 when refused.
+    Q_INVOKABLE int applyObjectSelection(const QString &combine = QStringLiteral("add"));
+    Q_INVOKABLE void cancelObjectSelection();
+    QString objectSelectionTarget() const;
+    bool objectSelectionBusy() const { return m_objectAnalysisWatcher.isRunning() || m_objectClickWatcher.isRunning(); }
+    bool objectSelectionReady() const { return bool(m_objectEmbedding); }
+    bool objectSelectionHasProposal() const { return bool(m_objectProposal); }
+    int objectSelectionClicks() const { return int(m_objectClicks.size()); }
+    QString objectSelectionMessage() const { return m_objectMessage; }
     void setLocalMaskOverlay(int mask);
     // The index of the new mask, -1 when it could not be added.
     Q_INVOKABLE int addLocalMask(const QString &kind);
@@ -468,6 +499,7 @@ signals:
     void localMasksChanged();
     void localMaskOverlayChanged();
     void maskRefinementChanged();
+    void objectSelectionChanged();
     void retouchesChanged();
     void retouchOverlayChanged();
     void cropEditingChanged();
@@ -491,6 +523,12 @@ private:
     bool commitLocalMasks(LocalAdjustments::Masks next);
     void finishLocalMaskRefinement();
     void refreshMaskRefinementPreview();
+    enum class ObjectTarget { None, Mask, Retouch };
+    bool startObjectSelection(ObjectTarget target, const Geometry::Settings &frame);
+    void finishObjectAnalysis();
+    void answerObjectClicks();
+    void finishObjectClicks();
+    void clearObjectSelection();
     bool commitRetouches(Retouch::Operations next);
     bool originalFramingStale() const;
     RawDecoder::Options developmentOptions() const;
@@ -632,6 +670,22 @@ private:
     bool m_maskRefinementByModel = false;
     SegmentationService *m_segmentationService = nullptr;
     QFutureWatcher<MaskRefinement::Proposal> m_maskRefinementWatcher;
+    ObjectTarget m_objectTarget = ObjectTarget::None;
+    int m_objectMask = -1;
+    Retouch::Kind m_objectRetouchKind = Retouch::Kind::Remove;
+    Geometry::Settings m_objectFrame;
+    quint64 m_objectGeneration = 0;
+    LocalAdjustments::Mask m_objectMaskBase;   // the target mask when the selection began
+    std::shared_ptr<ipr::neural::ObjectSegmenter> m_objectSegmenter;
+    std::shared_ptr<const ipr::neural::ImageEmbedding> m_objectEmbedding;
+    std::vector<LocalAdjustments::ObjectClick> m_objectClicks;
+    std::vector<LocalAdjustments::ObjectClick> m_objectAnsweredClicks;   // what the proposal answers
+    std::shared_ptr<const ipr::Image> m_objectProposal;
+    quint64 m_objectProposalSerial = 0;   // tells the render's caches one proposal from the next
+    QString m_objectMessage;
+    QFutureWatcher<ObjectSelection::Analysis> m_objectAnalysisWatcher;
+    struct ObjectAnswer { std::shared_ptr<const ipr::Image> mask; QString error; };
+    QFutureWatcher<ObjectAnswer> m_objectClickWatcher;
     int m_retouchOverlay = -1;
     ImageCacheController &m_decodedImageCache;
     // Preview only; cleared with the image it belongs to.
