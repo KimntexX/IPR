@@ -6,8 +6,11 @@ Le détourage guidé accepté pour la bêta, avec le modèle SAM 2.1 Tiny adapt�
 est intégré au moteur unifié depuis `v0.8.147-beta` (`705a578`).
 La CI ciblée de `v0.8.148-beta` a réussi, avec les tests natifs sur les
 quatre plateformes.
-La qualification sur gestes réels et les améliorations de contour relèvent
-de la stable.
+La qualification sur gestes réels, l'amélioration des contours et les
+sélections automatiques ciel et sujet (D5) relèvent de la stable. La
+qualification bêta se poursuit sur B6 (Retouche assistée) et B9 (fusion HDR).
+B9 fait passer la mineure à `0.9`. Le ZIP Windows de la préversion finale
+sur `dev` intégrera les modèles de débruitage et de détection.
 [Validation B5](https://github.com/KimntexX/IPR/issues/41) ·
 [CI de v0.8.148-beta](https://github.com/KimntexX/IPR/actions/runs/46141407671)
 
@@ -256,7 +259,8 @@ et `X` les correctifs.
   de décodage empêche la validation d'un boîtier retenu.
   [Roadmap décodeurs RAW](roadmap-decodeurs-raw.md)
 - Étendre progressivement la segmentation à la détection automatique
-  d'objets, puis au guidage textuel, suivant le chantier B5. Planifier les
+  du ciel et du sujet (D5), puis aux autres familles et au guidage textuel
+  suivant le chantier B5. Planifier les
   raffinements lourds et l'extension de corpus par familles après les
   mesures sur le lot indépendant.
 - Étendre la couverture au-delà de la première matrice d'OS et de boîtiers.
@@ -265,6 +269,11 @@ et `X` les correctifs.
   selon leurs propres preuves.
   [Affichage ICC](gestion-couleurs-affichage.md) ·
   [Fusion HDR](fusion-hdr.md)
+
+Pour le HDR, la stable reprend les essais à forte dynamique, le rejet des
+fantômes et l'interopérabilité DNG externe. Le design du panneau Masques
+rejoint aussi la stable. [Suivi HDR](https://github.com/KimntexX/IPR/issues/40) ·
+[Panneau Masques](https://github.com/KimntexX/IPR/issues/24)
 
 La planification de ces évolutions reste subordonnée au périmètre confirmé
 au jalon S0 et à la validation des fonctions livrées.

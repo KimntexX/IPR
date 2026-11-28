@@ -365,24 +365,22 @@ all neural networks: these packages depend on B0, not neural training. Proposed
 branches, to check when starting: `patch_stacking`, `patch_panorama`, `patch_hdr`.
 This plan implements none of these features.
 
-## 13. Status and next steps — 15 November 2026
+## 13. Status and next steps — 28 November 2026
 
-Latest tag: `v0.8.143-beta` on `dev` (`919186f`). The public release on `main`
-is still `release-v0.1.92-alpha`. This table summarises progress; the
-[matrix](../validation/matrice-validation.md) and the issues hold the validations.
+The baseline is `v0.8.148-beta` on `dev` (`38decc4`). Its scoped CI passed on all four platforms. See the [validation matrix](../validation/matrice-validation.md) for coverage. [GitHub CI](https://github.com/KimntexX/IPR/actions/runs/46141407671)
 
 | Package | Status | Delivered in | Remaining and tracking |
 | --- | --- | --- | --- |
 | B0 | Foundation delivered, partly validated | `v0.2.97-beta` | Associated `.ipr-data` assets, panel contracts ([#21](https://github.com/KimntexX/IPR/issues/21)) |
 | B1 | Geometry panel delivered; straightening from image lines (B5 step D1) connected | `v0.3.100-beta`, `v0.3.103-beta`, `v0.7.122-beta` | [#22](https://github.com/KimntexX/IPR/issues/22), [#30](https://github.com/KimntexX/IPR/issues/30): user opinion on the perspective proposals |
 | B2 | Masks delivered, validated in use | `v0.5.110-beta` | Panel design ([#24](https://github.com/KimntexX/IPR/issues/24)) |
-| B3 | Retouch delivered; targets and sources following the geometry accepted by the user, awaiting delivery on `patch_object_removal` | `v0.7.118-beta` | Ergonomics ([#28](https://github.com/KimntexX/IPR/issues/28)) |
+| B3 | Manual retouch delivered. Targets and sources follow photo geometry. | `v0.7.118-beta`, `v0.8.147-beta` | Usability and additional cases. [#28](https://github.com/KimntexX/IPR/issues/28) |
 | B4 | Neural CFA denoising delivered (beta-1), available for unqualified cameras through an estimated noise law. Classical sharpening remains the beta implementation. | `v0.8.128-beta`, `v0.8.134-beta`, `v0.8.139-beta`, `v0.8.143-beta` | Quality beyond the R6 III, CPU cost, CUDA and Core ML ([#32](https://github.com/KimntexX/IPR/issues/32)). U-Net sharpening training is planned for the [stable release](roadmap-stable.md#entraînement-du-u-net-de-netteté). |
-| B5 | D0 (licences) and D1 (lines) done; D2, click segmentation, is the next step | `v0.7.122-beta` (D1) | [#30](https://github.com/KimntexX/IPR/issues/30); [detection plan](detection-objets.md) |
-| B6 | Not started | — | Depends on the model-generated mask (B5 D4) |
+| B5 | D0–D1 delivered. D2–D4 delivered with guided cutout, adapted SAM 2.1 Tiny and recipe format 16. | `v0.7.122-beta`, `v0.8.147-beta` | Real-gesture contour qualification and D5 automatic sky and subject selection move to stable. [#30](https://github.com/KimntexX/IPR/issues/30) · [#41](https://github.com/KimntexX/IPR/issues/41) |
+| B6 | In progress on `patch_detection_engine`. Click masks become retouch areas with a margin and confirmation. | — | Extends Retouch in the current minor version. Qualify click selection, removal and healing. [#28](https://github.com/KimntexX/IPR/issues/28) |
 | B7 | Stacking delivered, validated by the user on 3 November | `v0.4.107-beta` | DNG in Lightroom ([#23](https://github.com/KimntexX/IPR/issues/23)) |
 | B8 | Panorama delivered: stitching validated, filling as a first draft | `v0.6.115-beta` | [#25](https://github.com/KimntexX/IPR/issues/25), [#26](https://github.com/KimntexX/IPR/issues/26), [#27](https://github.com/KimntexX/IPR/issues/27) |
-| B9 | Preparation only, no code | — | [HDR plan](fusion-hdr.md) |
+| B9 | HDR merge implemented on `patch_hdr`. Synchronization and beta qualification in progress. | Target `v0.9.X-beta` | Verify the IPR workflow. High dynamic range, ghosting and external DNG interoperability move to stable. [HDR plan](fusion-hdr.md) · [#40](https://github.com/KimntexX/IPR/issues/40) |
 
 Cross-cutting work delivered:
 
@@ -398,16 +396,16 @@ Cross-cutting work delivered:
 
 ### Next steps and division of work
 
-| Who | Work | What the user must provide |
+| Who | Work | User check |
 | --- | --- | --- |
-| Codex | Deliver the last Retouch fixes (`patch_object_removal`) | Merge approval after green CI |
-| Codex | B5 D2: Python bench for click segmentation with existing models, outside IPR, on a `patch_detection` branch created from `dev`; then D3, the C++ engine on the ONNX runtime already used by B4 | Approval before any weight download; annotating about a hundred objects later |
-| Claude | Read the focus distance from Canon makernotes (CR2, CR3) to choose the LCP entry ([#26](https://github.com/KimntexX/IPR/issues/26)) | Nothing |
-| Claude | Night-scene blacks: study a scene-adapted black on the 13 existing exports, presented before any integration ([#38](https://github.com/KimntexX/IPR/issues/38)) | Visual opinion at the end |
-| User | Photos of buildings shot from below and an opinion on the perspective proposals (B5 D1) | Photos and opinion |
+| Claude | B6 engine and UI, B9 qualification, final Windows beta package. | Check the build and approve delivery after CI passes. |
+| Codex | Click qualification, C++ parity fixtures, B3/B6 cases, JSON evidence and updates to the matrix, release notes and manual. | Give feedback on the final build. |
 
-B6 waits for the model-generated mask (D4). B9 is not started: it waits for
-Codex or Claude to become available after this work.
+B9 raises the minor version to `0.9`. B6 extends Retouch in the current
+minor version. After user approval, the final beta will be a GitHub prerelease
+from `dev`, with a Windows ZIP including both the denoising and detection models.
+
+The [stable v1.Y.X roadmap](roadmap-stable.md) tracks the deferred work.
 
 Already tracked for the stable `v1`: installer ([#33](https://github.com/KimntexX/IPR/issues/33)),
 camera noise qualification and sending it to the project
