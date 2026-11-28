@@ -7,6 +7,7 @@
 #include <algorithm>
 #include <climits>
 #include <cmath>
+#include <limits>
 
 namespace RecipeCodec {
 namespace {
@@ -244,8 +245,11 @@ QCborArray encodeMasks(const LocalAdjustments::Masks &masks)
                 strokes.append(QCborMap{{QStringLiteral("size"), double(stroke.size)}, {QStringLiteral("feather"), double(stroke.feather)},
                                         {QStringLiteral("flow"), double(stroke.flow)}, {QStringLiteral("points"), points}});
             }
-            shapes.append(QCborMap{
-                {QStringLiteral("kind"), LocalAdjustments::kindName(shape.kind)}, {QStringLiteral("combine"), LocalAdjustments::combineName(shape.combine)},
+            const bool expanded = shape.kind == LocalAdjustments::Kind::Polygon || shape.kind == LocalAdjustments::Kind::RasterCorrection;
+            // Readers of format 13 can still recognize the recipe and protect it as read-only.
+            QCborMap fields{
+                {QStringLiteral("kind"), LocalAdjustments::kindName(expanded ? LocalAdjustments::Kind::Brush : shape.kind)},
+                {QStringLiteral("combine"), LocalAdjustments::combineName(shape.combine)},
                 {QStringLiteral("inverted"), shape.inverted}, {QStringLiteral("start"), pointArray(shape.start)},
                 {QStringLiteral("end"), pointArray(shape.end)}, {QStringLiteral("center"), pointArray(shape.center)},
                 {QStringLiteral("radiusX"), double(shape.radiusX)}, {QStringLiteral("radiusY"), double(shape.radiusY)},
@@ -253,13 +257,44 @@ QCborArray encodeMasks(const LocalAdjustments::Masks &masks)
                 {QStringLiteral("diffusion"), double(shape.diffusion)},
                 {QStringLiteral("angle"), double(shape.angle)}, {QStringLiteral("feather"), double(shape.feather)},
                 {QStringLiteral("strokes"), strokes}, {QStringLiteral("rangeLow"), double(shape.rangeLow)},
-                {QStringLiteral("rangeHigh"), double(shape.rangeHigh)}, {QStringLiteral("rangeFeather"), double(shape.rangeFeather)}});
+                {QStringLiteral("rangeHigh"), double(shape.rangeHigh)}, {QStringLiteral("rangeFeather"), double(shape.rangeFeather)}};
+            if (shape.kind == LocalAdjustments::Kind::Polygon) {
+                QCborArray polygon;
+                for (const auto &point : shape.polygon)
+                    polygon.append(pointArray(point));
+                fields.insert(QStringLiteral("polygon"), polygon);
+            }
+            if (shape.kind == LocalAdjustments::Kind::RasterCorrection) {
+                const auto &r = shape.raster;
+                fields.insert(QStringLiteral("rasterCorrection"), QCborArray{r.source.width(), r.source.height(),
+                    r.bounds.x(), r.bounds.y(), r.bounds.width(), r.bounds.height(), r.runs});
+            }
+            shapes.append(fields);
         }
         list.append(QCborMap{{QStringLiteral("name"), mask.name}, {QStringLiteral("visible"), mask.visible},
                              {QStringLiteral("opacity"), double(mask.opacity)}, {QStringLiteral("values"), values},
                              {QStringLiteral("shapes"), shapes}, {QStringLiteral("frame"), frame}});
     }
     return list;
+}
+
+bool decodeRaster(const QCborValue &value, MaskRaster::Correction &raster)
+{
+    const auto array = value.toArray();
+    if (array.size() != 7 || !array.at(6).isByteArray())
+        return false;
+    int geometry[6];
+    for (int i = 0; i < 6; ++i) {
+        const qint64 n = array.at(i).toInteger(-1);
+        if (n < 0 || n > std::numeric_limits<int>::max())
+            return false;
+        geometry[i] = int(n);
+    }
+    const auto [width, height, x, y, cropWidth, cropHeight] = geometry;
+    if (qint64(x) + cropWidth > width || qint64(y) + cropHeight > height)
+        return false;
+    raster = {QSize(width, height), QRect(x, y, cropWidth, cropHeight), array.at(6).toByteArray()};
+    return MaskRaster::valid(raster);
 }
 
 // False on what cannot be a mask; a value of an unknown setting, from a later version, is skipped.
@@ -310,6 +345,24 @@ bool decodeMasks(const QCborArray &list, LocalAdjustments::Masks &masks, const G
             shape.rangeLow = float(fields.value(QStringLiteral("rangeLow")).toDouble(0.0));
             shape.rangeHigh = float(fields.value(QStringLiteral("rangeHigh")).toDouble(1.0));
             shape.rangeFeather = float(fields.value(QStringLiteral("rangeFeather")).toDouble(0.1));
+            if (fields.contains(QStringLiteral("polygon"))) {
+                const auto polygon = fields.value(QStringLiteral("polygon"));
+                if (!polygon.isArray() || polygon.toArray().size() > 65536 ||
+                    fields.contains(QStringLiteral("rasterCorrection")))
+                    return false;
+                shape.kind = LocalAdjustments::Kind::Polygon;
+                for (const auto &vertex : polygon.toArray()) {
+                    ipr::Point2f point;
+                    if (!readPoint(vertex, point))
+                        return false;
+                    shape.polygon.push_back(point);
+                }
+            }
+            if (fields.contains(QStringLiteral("rasterCorrection"))) {
+                if (!decodeRaster(fields.value(QStringLiteral("rasterCorrection")), shape.raster))
+                    return false;
+                shape.kind = LocalAdjustments::Kind::RasterCorrection;
+            }
             for (const QCborValue &strokeEntry : fields.value(QStringLiteral("strokes")).toArray()) {
                 const QCborMap strokeFields = strokeEntry.toMap();
                 LocalAdjustments::BrushStroke stroke;
