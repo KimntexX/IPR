@@ -49,7 +49,7 @@ arrêtés au moment des validations ; ce plan ne crée aucun tag.
 | B1 | Panneau Géométrie manuel | B0 | Placement exact, cadrage et export cohérents |
 | B2 | Calques, masques et filtres non destructifs | B0, coordonnées de B1 | Composition et persistance reproductibles |
 | B3 | Suppression d'objets manuelle | B2 | Retouche locale, bords propres et annulation |
-| B4 | Restauration neuronale : bruit puis netteté | B0, contrat RAW et gestion des ressources | Bénéfice visuel/détail qualifié sur machine de référence |
+| B4 | Débruitage neuronal et netteté classique | B0, contrat RAW et gestion des ressources | Bénéfice visuel et détail qualifiés sur la machine de référence |
 | B5 | Détection de formes et segmentation d'objets | B0 ; raccordements B1/B2 | Sélections et propositions corrigibles, erreurs mesurées |
 | B6 | Suppression assistée par détection | B3 + B5 | Sélection assistée sans modification automatique non confirmée |
 | B7 | Empilement multi-images avec référence utilisateur | B0, contrat multi-source et tampon disque | Recalage, recadrage valide et bénéfice sans destruction de détail |
@@ -393,7 +393,7 @@ Dernier tag : `v0.8.143-beta` sur `dev` (`919186f`). La release publique de
 | B1 | Panneau Géométrie livré ; redressement d'après les lignes (palier D1 de B5) raccordé | `v0.3.100-beta`, `v0.3.103-beta`, `v0.7.122-beta` | [#22](https://github.com/KimntexX/IPR/issues/22), [#30](https://github.com/KimntexX/IPR/issues/30) : avis sur les propositions de perspective |
 | B2 | Masques livrés, validés à l'usage | `v0.5.110-beta` | Design du panneau ([#24](https://github.com/KimntexX/IPR/issues/24)) |
 | B3 | Retouche livrée ; suivi de la géométrie par les cibles et les sources accepté par l'utilisateur, en attente de livraison sur `patch_object_removal` | `v0.7.118-beta` | Ergonomie ([#28](https://github.com/KimntexX/IPR/issues/28)) |
-| B4 | Débruitage neuronal CFA livré (bêta-1), ouvert aux boîtiers non qualifiés par une loi de bruit estimée ; netteté neuronale non commencée, netteté classique recalibrée sur Lightroom | `v0.8.128-beta`, `v0.8.134-beta`, `v0.8.139-beta`, `v0.8.143-beta` | Qualité hors R6 III, coût CPU, CUDA et Core ML ([#32](https://github.com/KimntexX/IPR/issues/32)) ; netteté ([#13](https://github.com/KimntexX/IPR/issues/13)) |
+| B4 | Débruitage neuronal CFA livré (bêta-1), ouvert aux boîtiers non qualifiés par une loi de bruit estimée. Netteté classique retenue pour la bêta. | `v0.8.128-beta`, `v0.8.134-beta`, `v0.8.139-beta`, `v0.8.143-beta` | Qualité hors R6 III, coût CPU, CUDA et Core ML ([#32](https://github.com/KimntexX/IPR/issues/32)). Entraînement du U-Net de netteté prévu dans la [roadmap stable](roadmap-stable.md#entraînement-du-u-net-de-netteté). |
 | B5 | D0 (licences) et D1 (lignes) faits ; D2, la segmentation au clic, est la prochaine étape | `v0.7.122-beta` (D1) | [#30](https://github.com/KimntexX/IPR/issues/30) ; [plan de la détection](detection-objets.md) |
 | B6 | Non commencé | — | Dépend du masque issu d'un modèle (B5 D4) |
 | B7 | Empilement livré, validé par l'utilisateur le 3 novembre | `v0.4.107-beta` | DNG dans Lightroom ([#23](https://github.com/KimntexX/IPR/issues/23)) |

@@ -193,6 +193,34 @@ avec version, OS et journal que l'utilisateur peut relire avant partage.
 
 ## 5. Jalons et dépendances
 
+### Entraînement du U-Net de netteté
+
+La netteté classique a fait ses preuves et reste la solution retenue pour
+la bêta. L'entraînement d'un U-Net dédié à la netteté rejoint le jalon S4
+de la stable. Le premier objectif est de corriger un flou léger, avec un gain
+visible à 100 % sur les contours et les textures fines.
+
+1. Préparer des paires flou/net et réserver des scènes et séances entières
+   pour l'évaluation. Utiliser un flou contrôlé pour les premières mesures,
+   puis vérifier le résultat sur de vraies prises.
+2. Sur le chemin RAW Bayer, comparer à budget égal un U-Net initialisé avec
+   les poids du débruitage et la même architecture initialisée de zéro.
+   Garder les poids du débruitage livrés comme référence distincte. Si
+   l'objectif retenu couvre aussi JPEG et TIFF, évaluer un U-Net RGB dédié
+   après dématriçage pour le RAW et sur le RGB décodé pour les autres formats.
+3. Comparer chaque candidat à la netteté classique sur les scènes réservées.
+   Contrôler les halos, les contours doubles, le grain, les couleurs et les
+   textures inventées. Mesurer l'interaction avec le débruitage, la latence et
+   la mémoire sur la machine de référence. Prolonger l'entraînement selon
+   les résultats du pilote.
+4. Soumettre une planche comparative à l'utilisateur. Raccorder et qualifier
+   le modèle comme option seulement si le gain visuel est confirmé et que
+   les ressources le permettent. La netteté classique reste disponible.
+
+[Suivi de la netteté classique](https://github.com/KimntexX/IPR/issues/13)
+
+### Calendrier
+
 Les durées sont des **estimations de travail par lot**, à compter de son
 démarrage. Plusieurs lots se chevauchent. Les délais de prise de vue, de
 signature et d'accès aux machines de recette restent à fixer.
@@ -203,7 +231,7 @@ signature et d'accès aux machines de recette restent à fixer.
 | **S1 · Qualifier la distribution** | 2 à 4 semaines | En parallèle de S2/S3. Mettre le site FR/EN en recette HTTPS sur le Pi, relier son manifeste à une release de recette et valider l'installateur signé en téléchargement réel. Instruire le canal Store si requis et démarrer la localisation en parallèle. |
 | **S2 · Qualifier le bruit** | 3 à 6 semaines | Après cadrage des captures et du contrat CFA. Livrer le calcul local sur dossier RAW, la preuve indépendante R6 Mark III/60D et le branchement des profils dans IPR. Qualifier le format de contribution et tester sur le Pi le dépôt et la revue de bout en bout. |
 | **S3 · Qualifier la couleur** | 4 à 8 semaines | Après acquisition des mires et scènes réservées. Calculer, publier et qualifier les profils IPR du périmètre confirmé, créer l'assistant de calibration couleur et décider du parcours optique. [Autonomie des profils](references/etude-autonomie-profils-camera.md) |
-| **S4 · Stabiliser les usages** | 2 à 4 semaines | Dès qu'un candidat bêta intégrable est disponible, puis rejouer après S2/S3. Qualifier migration, historique et exports, essais sur machine propre et recette photographique par panneau. Évaluer le détourage sur gestes réels relus et figés. Examiner la cible de 85 % séparément par type de geste et contrôler les débordements et détails fins. |
+| **S4 · Stabiliser les usages** | 2 à 4 semaines pour la recette | Dès qu'un candidat bêta intégrable est disponible, puis rejouer après S2/S3. Qualifier migration, historique et exports, essais sur machine propre et recette photographique par panneau. Évaluer le détourage sur gestes réels relus et figés. Examiner la cible de 85 % séparément par type de geste et contrôler les débordements et détails fins. Lancer en parallèle le pilote U-Net de netteté une fois les paires prêtes. La durée de l'entraînement long sera estimée à partir du pilote. |
 | **S5 · Livrer la première stable** | 1 à 2 semaines | Après S1 à S4 et clôture des défauts bloquants dans la matrice. Vérifier signature, téléchargement, installation, profils, modèles, export, pages FR/EN et dépôt volontaire sur les artefacts exacts. Obtenir l'accord utilisateur, promouvoir puis publier. |
 
 Le chemin critique passe par les captures et mires, les profils bruit et

@@ -49,7 +49,7 @@ this plan creates no tag.
 | B1 | Manual Geometry panel | B0 | Accurate placement, crop and export consistency |
 | B2 | Non-destructive layers, masks and filters | B0, B1 coordinate system | Reproducible composition and persistence |
 | B3 | Manual object removal | B2 | Local editing, clean boundaries and undo |
-| B4 | Neural restoration: noise first, then sharpening | B0, RAW contract, resource management | Qualified visual/detail benefit on reference machine |
+| B4 | Neural denoising and classical sharpening | B0, RAW contract, resource management | Visual improvement and detail validated on the reference machine |
 | B5 | Shape detection and object segmentation | B0; B1/B2 connections | Correctable selections/proposals; measured errors |
 | B6 | Detection-assisted removal | B3 + B5 | Assisted selection without unconfirmed automatic edits |
 | B7 | Multi-image stacking with user-selected reference | B0, multi-source contract and disk staging | Registration, valid crop and benefit without detail destruction |
@@ -377,7 +377,7 @@ is still `release-v0.1.92-alpha`. This table summarises progress; the
 | B1 | Geometry panel delivered; straightening from image lines (B5 step D1) connected | `v0.3.100-beta`, `v0.3.103-beta`, `v0.7.122-beta` | [#22](https://github.com/KimntexX/IPR/issues/22), [#30](https://github.com/KimntexX/IPR/issues/30): user opinion on the perspective proposals |
 | B2 | Masks delivered, validated in use | `v0.5.110-beta` | Panel design ([#24](https://github.com/KimntexX/IPR/issues/24)) |
 | B3 | Retouch delivered; targets and sources following the geometry accepted by the user, awaiting delivery on `patch_object_removal` | `v0.7.118-beta` | Ergonomics ([#28](https://github.com/KimntexX/IPR/issues/28)) |
-| B4 | Neural CFA denoising delivered (beta-1), opened to unqualified cameras through an estimated noise law; neural sharpening not started, classical sharpening recalibrated on Lightroom | `v0.8.128-beta`, `v0.8.134-beta`, `v0.8.139-beta`, `v0.8.143-beta` | Quality beyond the R6 III, CPU cost, CUDA and Core ML ([#32](https://github.com/KimntexX/IPR/issues/32)); sharpening ([#13](https://github.com/KimntexX/IPR/issues/13)) |
+| B4 | Neural CFA denoising delivered (beta-1), available for unqualified cameras through an estimated noise law. Classical sharpening remains the beta implementation. | `v0.8.128-beta`, `v0.8.134-beta`, `v0.8.139-beta`, `v0.8.143-beta` | Quality beyond the R6 III, CPU cost, CUDA and Core ML ([#32](https://github.com/KimntexX/IPR/issues/32)). U-Net sharpening training is planned for the [stable release](roadmap-stable.md#entraînement-du-u-net-de-netteté). |
 | B5 | D0 (licences) and D1 (lines) done; D2, click segmentation, is the next step | `v0.7.122-beta` (D1) | [#30](https://github.com/KimntexX/IPR/issues/30); [detection plan](detection-objets.md) |
 | B6 | Not started | — | Depends on the model-generated mask (B5 D4) |
 | B7 | Stacking delivered, validated by the user on 3 November | `v0.4.107-beta` | DNG in Lightroom ([#23](https://github.com/KimntexX/IPR/issues/23)) |
