@@ -1,3 +1,5 @@
+from optional_dependencies import require
+require('psutil')
 import json
 from pathlib import Path
 from types import SimpleNamespace
@@ -9,6 +11,11 @@ from run_sam_campaign import run
 
 
 class SupervisorTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        # The supervisor only accepts campaigns inside this build folder.
+        Path('build-patch_detection').mkdir(exist_ok=True)
+
     def fixture(self,root):
         data={'deadline_unix':time.time()+600,'jobs':[],'sleep_on_completion':True,
               'cancel_sleep_flag':str(root/'cancel-sleep.flag'),'inhibit_sleep_flag':str(root/'inhibit.flag'),

@@ -1,4 +1,6 @@
 """Paired sampler checks: exact replay, coverage, and rejection of validation."""
+from optional_dependencies import require
+require('torch')
 from collections import Counter
 from itertools import islice
 import unittest
