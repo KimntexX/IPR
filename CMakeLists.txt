@@ -94,6 +94,12 @@ set(IPR_ENGINE_SOURCES
     src/core/ColorGrading.cpp
     src/detect/LineDetection.h
     src/detect/LineDetection.cpp
+    src/detect/GuideRefinement.h
+    src/detect/GuideRefinement.cpp
+    src/core/MaskRaster.h
+    src/core/MaskRaster.cpp
+    src/editor/MaskRefinement.h
+    src/editor/MaskRefinement.cpp
     src/detect/Straightening.h
     src/detect/Straightening.cpp
     src/stack/FrameSpool.h
@@ -409,6 +415,12 @@ if(BUILD_TESTING AND NOT IPR_BUILD_TOOLS)
 endif()
 if(BUILD_TESTING AND NOT EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/tests")
     message(FATAL_ERROR "BUILD_TESTING=ON needs tests/, absent from this tree (main carries production code only): configure with -DBUILD_TESTING=OFF")
+endif()
+if(BUILD_TESTING)
+    add_executable(guideRefinementProbe tests/guide_refinement_probe.cpp)
+    target_link_libraries(guideRefinementProbe PRIVATE iprEngine)
+    add_test(NAME guideRefinementTests COMMAND guideRefinementProbe --self-test)
+    set_tests_properties(guideRefinementTests PROPERTIES TIMEOUT 10 LABELS "unit;detection")
 endif()
 if(BUILD_TESTING AND IPR_ENABLE_LIBRAW AND LIBRAW_INCLUDE_DIR AND LIBRAW_LIBRARY)
     add_executable(editorLifecycleTests tests/editor_lifecycle_test.cpp)

@@ -25,6 +25,8 @@ Item {
                                             canvasToFrame: currentMask.canvasToFrame,
                                             frameAspect: currentMask.frameAspect }) : null
     readonly property string tool: currentShape ? currentShape.kind : ""
+    readonly property bool refinementBusy: editor.maskRefinementBusy === true
+    readonly property bool refinementPreview: currentMask && editor.maskRefinementPreview === selectedMask
     // The next stroke's brush: a tool, not part of the recipe.
     property real brushSize: 0.05
     property real brushFeather: 0.5
@@ -83,7 +85,8 @@ Item {
     readonly property var kinds: [
         { key: "brush", label: qsTr("Pinceau") }, { key: "linear", label: qsTr("Dégradé linéaire") },
         { key: "radial", label: qsTr("Dégradé radial") }, { key: "luminanceRange", label: qsTr("Plage") },
-        { key: "triangle", label: qsTr("Cône triangulaire") }, { key: "trapezoid", label: qsTr("Cône trapézoïdal") }
+        { key: "triangle", label: qsTr("Cône triangulaire") }, { key: "trapezoid", label: qsTr("Cône trapézoïdal") },
+        { key: "polygon", label: qsTr("Contour fermé") }
     ]
     readonly property var combinations: [
         { key: "add", label: qsTr("Ajouter") }, { key: "subtract", label: qsTr("Soustraire") },
@@ -140,6 +143,8 @@ Item {
     function applyStroke(points) {
         if (tool === "brush")
             editor.addLocalMaskStroke(selectedMask, selectedShape, points, brushSize, brushFeather, brushFlow)
+        else if (tool === "polygon")
+            editor.setLocalMaskContour(selectedMask, selectedShape, points)
     }
 
     function applyShape(values) {
@@ -192,7 +197,15 @@ Item {
         reload()
     }
     onMasksChanged: Qt.callLater(followEngine)
-    onSelectedMaskChanged: Qt.callLater(reload)
+    onSelectedMaskChanged: {
+        if ((refinementBusy || editor.maskRefinementPreview >= 0) && editor.cancelLocalMaskRefinement)
+            editor.cancelLocalMaskRefinement()
+        Qt.callLater(reload)
+    }
+    onVisibleChanged: {
+        if (!visible && (refinementBusy || editor.maskRefinementPreview >= 0) && editor.cancelLocalMaskRefinement)
+            editor.cancelLocalMaskRefinement()
+    }
     onSelectedShapeChanged: Qt.callLater(reload)
     Component.onCompleted: reload()
 
@@ -397,6 +410,40 @@ Item {
                     text: qsTr("Afficher la zone")
                     textColor: root.textColor
                 }
+                RowLayout {
+                    Layout.fillWidth: true
+                    PreferenceButton {
+                        objectName: "maskRefine"
+                        Layout.fillWidth: true
+                        visible: !root.refinementPreview && !root.refinementBusy &&
+                                 root.currentMask && typeof root.editor.canRefineLocalMask === "function"
+                        enabled: visible && !root.editor.busy && root.editor.canRefineLocalMask(root.selectedMask)
+                        text: qsTr("Affiner")
+                        onClicked: root.editor.refineLocalMask(root.selectedMask)
+                    }
+                    PreferenceButton {
+                        objectName: "maskRefineApply"
+                        Layout.fillWidth: true
+                        visible: root.refinementPreview
+                        text: qsTr("Appliquer")
+                        enabled: !root.editor.busy
+                        onClicked: root.editor.applyLocalMaskRefinement()
+                    }
+                    PreferenceButton {
+                        objectName: "maskRefineCancel"
+                        visible: root.refinementBusy || root.refinementPreview
+                        text: qsTr("Annuler")
+                        onClicked: root.editor.cancelLocalMaskRefinement()
+                    }
+                }
+                SectionNote {
+                    Layout.fillWidth: true
+                    visible: text.length > 0
+                    text: root.refinementBusy ? qsTr("Affinage du masque en cours…")
+                          : root.refinementPreview ? qsTr("Aperçu de l’affinage")
+                          : (root.editor.maskRefinementMessage || "")
+                    color: root.secondaryTextColor
+                }
                 AdjustmentControl {
                     id: opacityControl
                     objectName: "maskOpacity"
@@ -434,6 +481,8 @@ Item {
                             text: {
                                 const kind = root.kinds.find(k => k.key === shapeRow.modelData.kind)
                                 const combine = root.combinations.find(c => c.key === shapeRow.modelData.combine)
+                                if (shapeRow.modelData.kind === "rasterCorrection")
+                                    return qsTr("Affinage du contour")
                                 return (shapeRow.index > 0 && combine ? combine.label + " : " : "") + (kind ? kind.label : "")
                             }
                             onClicked: root.selectedShape = shapeRow.index
@@ -480,6 +529,7 @@ Item {
                 SectionNote {
                     objectName: "maskToolHint"
                     text: root.tool === "brush" ? qsTr("Peignez sur l'image.")
+                        : root.tool === "polygon" ? qsTr("Tracez un contour. Il se ferme quand vous relâchez.")
                         : root.tool === "linear" ? qsTr("Déplacez les deux poignées sur l'image : effet entier avant la première, aucun après la seconde.")
                         : root.tool === "radial" ? qsTr("Déplacez le centre et les bords sur l'image.")
                         : root.tool === "triangle" || root.tool === "trapezoid" ? qsTr("Déplacez les extrémités pour orienter le cône et les poignées latérales pour l’élargir. Les largeurs sont relatives au grand côté de l’image.")
@@ -631,6 +681,7 @@ Item {
                     id: invertedCheck
                     objectName: "maskInverted"
                     Layout.fillWidth: true
+                    visible: root.tool !== "rasterCorrection"
                     text: qsTr("Inverser")
                     textColor: root.textColor
                     onToggled: root.sendShapeField("inverted", checked)

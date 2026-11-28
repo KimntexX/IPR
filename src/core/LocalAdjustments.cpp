@@ -250,6 +250,36 @@ void paintRange(const Shape &shape, const ipr::Image &luminance, ipr::Image &out
     });
 }
 
+void paintPolygon(const std::vector<ipr::Point2f> &polygon, ipr::Image &out)
+{
+    if (polygon.size() < 3)
+        return;
+    std::vector<ipr::Point2f> points;
+    points.reserve(polygon.size());
+    for (const auto &point : polygon)
+        points.push_back(pixelOf(point, out.size()));
+    ipr::parallelRows(out.height(), [&](int first, int last) {
+        std::vector<float> crossings;
+        crossings.reserve(points.size());
+        for (int y = first; y < last; ++y) {
+            crossings.clear();
+            auto previous = points.back();
+            for (const auto &point : points) {
+                if ((previous.y <= y && point.y > y) || (point.y <= y && previous.y > y))
+                    crossings.push_back(previous.x + (y - previous.y) * (point.x - previous.x) / (point.y - previous.y));
+                previous = point;
+            }
+            std::sort(crossings.begin(), crossings.end());
+            auto *row = out.mutableRow<float>(y);
+            for (size_t i = 1; i < crossings.size(); i += 2) {
+                const int left = int(std::ceil(std::clamp(crossings[i - 1], 0.0f, float(out.width()))));
+                const int right = int(std::ceil(std::clamp(crossings[i], 0.0f, float(out.width()))));
+                std::fill(row + left, row + right, 1.0f);
+            }
+        }
+    });
+}
+
 ipr::Image shapeCoverage(const Shape &shape, const ipr::Size &canvas, const ipr::Image &luminance)
 {
     ipr::Image out = ipr::filled(canvas, ipr::Depth::F32, 1, 0.0);
@@ -270,6 +300,11 @@ ipr::Image shapeCoverage(const Shape &shape, const ipr::Size &canvas, const ipr:
         break;
     case Kind::LuminanceRange:
         paintRange(shape, luminance, out);
+        break;
+    case Kind::Polygon:
+        paintPolygon(shape.polygon, out);
+        break;
+    case Kind::RasterCorrection: // Applied in order by combinedCoverage with its source map.
         break;
     }
     if (shape.inverted)
@@ -329,7 +364,8 @@ bool operator==(const Shape &a, const Shape &b)
            a.center == b.center && a.radiusX == b.radiusX && a.radiusY == b.radiusY && a.angle == b.angle &&
            a.feather == b.feather && a.strokes == b.strokes && a.rangeLow == b.rangeLow &&
             a.rangeHigh == b.rangeHigh && a.rangeFeather == b.rangeFeather &&
-            a.startWidth == b.startWidth && a.endWidth == b.endWidth && a.diffusion == b.diffusion;
+            a.startWidth == b.startWidth && a.endWidth == b.endWidth && a.diffusion == b.diffusion &&
+            a.polygon == b.polygon && a.raster == b.raster;
 }
 
 bool operator==(const Mask &a, const Mask &b)
@@ -348,6 +384,7 @@ bool bound(Masks &masks)
         point = {std::clamp(point.x, -4.0f, 5.0f), std::clamp(point.y, -4.0f, 5.0f)};
         return true;
     };
+    qsizetype rasterBytes = 0;
     for (Mask &mask : masks) {
         if (!Geometry::bound(mask.frame) || !std::isfinite(mask.opacity) || int(mask.shapes.size()) > largestShapeCount)
             return false;
@@ -358,6 +395,13 @@ bool bound(Masks &masks)
             mask.values[i] = std::clamp(mask.values[i], -valueLimit[i], valueLimit[i]);
         }
         for (Shape &shape : mask.shapes) {
+            rasterBytes += shape.raster.runs.size();
+            if (rasterBytes > 2 * 1024 * 1024 || shape.polygon.size() > largestPointCount ||
+                (shape.kind == Kind::RasterCorrection && !MaskRaster::valid(shape.raster)))
+                return false;
+            for (auto &point : shape.polygon)
+                if (!place(point))
+                    return false;
             if (!place(shape.start) || !place(shape.end) || !place(shape.center) || !std::isfinite(shape.radiusX) ||
                 !std::isfinite(shape.radiusY) || !std::isfinite(shape.angle) || !std::isfinite(shape.feather) ||
                 !std::isfinite(shape.rangeLow) || !std::isfinite(shape.rangeHigh) || !std::isfinite(shape.rangeFeather) ||
@@ -421,10 +465,16 @@ ipr::Image rangeLuminance(const ipr::Image &linearRgb)
     return luminance;
 }
 
-ipr::Image coverage(const Mask &mask, const ipr::Size &canvas, const ipr::Image &luminance)
+static ipr::Image combinedCoverage(const Mask &mask, const ipr::Size &canvas, const ipr::Image &luminance,
+                                   const ipr::Matrix33d *frameToSource)
 {
     ipr::Image combined = ipr::filled(canvas, ipr::Depth::F32, 1, 0.0);
     for (const Shape &shape : mask.shapes) {
+        if (shape.kind == Kind::RasterCorrection) {
+            if (frameToSource)
+                MaskRaster::apply(shape.raster, *frameToSource, combined);
+            continue;
+        }
         const ipr::Image own = shapeCoverage(shape, canvas, luminance);
         switch (shape.combine) {
         case Combine::Add:
@@ -439,6 +489,12 @@ ipr::Image coverage(const Mask &mask, const ipr::Size &canvas, const ipr::Image 
         }
     }
     return combined;
+}
+
+ipr::Image coverage(const Mask &mask, const ipr::Size &canvas, const ipr::Image &luminance)
+{
+    const auto identity = ipr::Matrix33d::identity();
+    return combinedCoverage(mask, canvas, luminance, &identity);
 }
 
 namespace {
@@ -467,7 +523,10 @@ ipr::Image canvasCoverage(const Mask &mask, const Geometry::Settings &geometry,
 {
     if (source.empty()) return {};
     const auto inFrame = reframe(luminance, geometry, mask.frame, source);
-    return reframe(coverage(mask, Geometry::canvasSize(mask.frame, source), inFrame),
+    bool invertible = false;
+    const auto frameToSource = Geometry::homography(mask.frame, source).inv(&invertible);
+    return reframe(combinedCoverage(mask, Geometry::canvasSize(mask.frame, source), inFrame,
+                                    invertible ? &frameToSource : nullptr),
                    mask.frame, geometry, source);
 }
 
@@ -530,6 +589,13 @@ void appendKey(QDataStream &stream, const Masks &masks)
                    << qint32(shape.strokes.size());
             if (shape.kind == Kind::Triangle || shape.kind == Kind::Trapezoid)
                 stream << shape.startWidth << shape.endWidth << shape.diffusion;
+            if (shape.kind == Kind::Polygon) {
+                stream << qint32(shape.polygon.size());
+                for (const auto &point : shape.polygon)
+                    stream << point.x << point.y;
+            }
+            if (shape.kind == Kind::RasterCorrection)
+                stream << shape.raster.source << shape.raster.bounds << shape.raster.runs;
             for (const BrushStroke &stroke : shape.strokes) {
                 stream << stroke.size << stroke.feather << stroke.flow << qint32(stroke.points.size());
                 for (const ipr::Point2f &point : stroke.points)
@@ -561,6 +627,8 @@ QString kindName(Kind kind)
     case Kind::LuminanceRange: return QStringLiteral("luminanceRange");
     case Kind::Triangle: return QStringLiteral("triangle");
     case Kind::Trapezoid: return QStringLiteral("trapezoid");
+    case Kind::Polygon: return QStringLiteral("polygon");
+    case Kind::RasterCorrection: return QStringLiteral("rasterCorrection");
     }
     return {};
 }
@@ -577,7 +645,8 @@ QString combineName(Combine combine)
 
 bool kindNamed(const QString &name, Kind &kind)
 {
-    for (const Kind candidate : {Kind::Linear, Kind::Radial, Kind::Brush, Kind::LuminanceRange, Kind::Triangle, Kind::Trapezoid})
+    for (const Kind candidate : {Kind::Linear, Kind::Radial, Kind::Brush, Kind::LuminanceRange,
+                                 Kind::Triangle, Kind::Trapezoid, Kind::Polygon, Kind::RasterCorrection})
         if (name == kindName(candidate)) {
             kind = candidate;
             return true;

@@ -126,7 +126,7 @@ Item {
         id: painter
         objectName: "maskPainter"
         anchors.fill: parent
-        enabled: root.kind === "brush"
+        enabled: root.kind === "brush" || root.kind === "polygon"
         visible: enabled
         acceptedButtons: Qt.LeftButton
         hoverEnabled: true
@@ -148,7 +148,7 @@ Item {
             }
             points = []
             stroke.requestPaint()
-            if (flat.length > 0)
+            if (flat.length >= (root.kind === "polygon" ? 6 : 2))
                 root.strokeDrawn(flat)
         }
         onCanceled: { points = []; stroke.requestPaint() }
@@ -157,7 +157,7 @@ Item {
         id: stroke
         objectName: "maskStroke"
         anchors.fill: parent
-        visible: root.kind === "brush"
+        visible: root.kind === "brush" || root.kind === "polygon"
         onPaint: {
             const c = getContext("2d")
             c.reset()
@@ -165,13 +165,15 @@ Item {
             const radius = root.brushSize * Math.max(root.canvasWidth, root.canvasHeight)
             if (points.length > 0) {
                 c.strokeStyle = "rgba(255, 255, 255, 0.45)"
-                c.lineWidth = 2 * radius
+                c.lineWidth = root.kind === "polygon" ? 2 : 2 * radius
                 c.lineCap = "round"
                 c.lineJoin = "round"
                 c.beginPath()
                 c.moveTo(points[0].x, points[0].y)
                 for (let i = 1; i < points.length; ++i)
                     c.lineTo(points[i].x, points[i].y)
+                if (root.kind === "polygon" && points.length > 2)
+                    c.closePath()
                 if (points.length === 1)
                     c.lineTo(points[0].x + 0.01, points[0].y)
                 c.stroke()

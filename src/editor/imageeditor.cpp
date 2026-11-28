@@ -445,6 +445,8 @@ ImageEditor::ImageEditor(ImageProvider *provider,
         scheduleTile();
     });
 
+    connect(&m_maskRefinementWatcher, &QFutureWatcher<MaskRefinement::Proposal>::finished,
+            this, &ImageEditor::finishLocalMaskRefinement);
     connect(&m_renderWatcher, &QFutureWatcher<RenderChain::Preview>::finished,
             this, [this] {
         RenderChain::Preview rendered;
@@ -1819,6 +1821,7 @@ void ImageEditor::restoreRecipe(const std::optional<QCborMap> &recipe)
     const QCborMap before = RecipeCodec::encodeRaw(development);
     if (!recipe || !RecipeCodec::decodeRecipe(*recipe, restored, development))
         return;
+    cancelLocalMaskRefinement();
     // The automatic white balance and the development choices are applied by the decoder.
     const bool redevelop = restored.automaticWhiteBalance != m_settings.automaticWhiteBalance ||
                            RecipeCodec::encodeRaw(development) != before;
@@ -1995,6 +1998,7 @@ bool ImageEditor::commitLocalMasks(LocalAdjustments::Masks next)
         return false;
     if (next == m_settings.localMasks)
         return true;
+    cancelLocalMaskRefinement();
     m_settings.localMasks = std::move(next);
     emit localMasksChanged();
     scheduleRender();
@@ -2004,7 +2008,7 @@ bool ImageEditor::commitLocalMasks(LocalAdjustments::Masks next)
 int ImageEditor::addLocalMask(const QString &kind)
 {
     LocalAdjustments::Shape shape;
-    if (!LocalAdjustments::kindNamed(kind, shape.kind))
+    if (!LocalAdjustments::kindNamed(kind, shape.kind) || shape.kind == LocalAdjustments::Kind::RasterCorrection)
         return -1;
     if (shape.kind == LocalAdjustments::Kind::Triangle || shape.kind == LocalAdjustments::Kind::Trapezoid)
         shape.diffusion = 0.7f;
@@ -2092,6 +2096,7 @@ int ImageEditor::addLocalMaskShape(int mask, const QString &kind, const QString 
 {
     LocalAdjustments::Shape shape;
     if (mask < 0 || mask >= int(m_settings.localMasks.size()) || !LocalAdjustments::kindNamed(kind, shape.kind) ||
+        shape.kind == LocalAdjustments::Kind::RasterCorrection ||
         !LocalAdjustments::combineNamed(combine, shape.combine))
         return -1;
     if (shape.kind == LocalAdjustments::Kind::Triangle || shape.kind == LocalAdjustments::Kind::Trapezoid)
@@ -2115,7 +2120,8 @@ void ImageEditor::removeLocalMaskShape(int mask, int shape)
 void ImageEditor::setLocalMaskShape(int mask, int shape, const QVariantMap &values)
 {
     if (mask < 0 || mask >= int(m_settings.localMasks.size()) || shape < 0 ||
-        shape >= int(m_settings.localMasks[size_t(mask)].shapes.size()))
+        shape >= int(m_settings.localMasks[size_t(mask)].shapes.size()) ||
+        m_settings.localMasks[size_t(mask)].shapes[size_t(shape)].kind == LocalAdjustments::Kind::RasterCorrection)
         return;
     LocalAdjustments::Masks next = m_settings.localMasks;
     if (LocalAdjustments::setShapeFields(next[size_t(mask)].shapes[size_t(shape)], values))
@@ -2139,6 +2145,127 @@ void ImageEditor::addLocalMaskStroke(int mask, int shape, const QVariantList &po
         return;
     target.strokes.push_back(std::move(stroke));
     commitLocalMasks(std::move(next));
+}
+
+void ImageEditor::setLocalMaskContour(int mask, int shape, const QVariantList &points)
+{
+    if (mask < 0 || mask >= int(m_settings.localMasks.size()) || shape < 0 ||
+        shape >= int(m_settings.localMasks[size_t(mask)].shapes.size()) ||
+        points.size() < 6 || points.size() % 2 || points.size() > 2 * 65536)
+        return;
+    auto next = m_settings.localMasks;
+    auto &target = next[size_t(mask)].shapes[size_t(shape)];
+    if (target.kind != LocalAdjustments::Kind::Polygon)
+        return;
+    target.polygon.clear();
+    for (qsizetype i = 0; i < points.size(); i += 2) {
+        bool xOk = false, yOk = false;
+        const auto x = points.at(i).toFloat(&xOk), y = points.at(i + 1).toFloat(&yOk);
+        if (!xOk || !yOk)
+            return;
+        target.polygon.emplace_back(x, y);
+    }
+    commitLocalMasks(std::move(next));
+}
+
+bool ImageEditor::canRefineLocalMask(int mask) const
+{
+    return mask >= 0 && mask < int(m_settings.localMasks.size()) && !m_original.isNull() &&
+           !m_masterIsProxy && !m_loadWatcher.isRunning() && m_currentFile == m_displayedFile &&
+           MaskRefinement::eligible(m_settings.localMasks[size_t(mask)]);
+}
+
+void ImageEditor::refineLocalMask(int mask)
+{
+    if (m_maskRefinementActive || maskRefinementPreview() >= 0 || !canRefineLocalMask(mask))
+        return;
+    cancelPrefetch();
+    m_maskRefinementTarget = mask;
+    m_maskRefinementGeneration = m_sourceGeneration;
+    m_maskRefinementBase = m_settings.localMasks[size_t(mask)];
+    m_maskRefinementMessage.clear();
+    m_maskRefinementActive = true;
+    emit maskRefinementChanged();
+    const auto source = std::make_shared<const ColorPipeline::WorkingImage>(ColorPipeline::sharedCopy(m_original));
+    m_maskRefinementWatcher.setFuture(m_tasks.submit<MaskRefinement::Proposal>(
+        QStringLiteral("mask-refinement"), Tasks::Priority::Interactive,
+        [source, base = m_maskRefinementBase, resources = m_taskResources](Tasks::Context &context) {
+            auto &cache = resources->cache;
+            const auto size = source->linearRgba.size();
+            const auto pixels = quint64(size.width) * size.height;
+            const auto bytes = SystemMemory::estimateProcessingPeak(pixels);
+            const auto admission = cache.acquire({}, bytes, false).takeResult();
+            if (!admission.reservation)
+                return MaskRefinement::Proposal{{}, admission.error};
+            const auto release = qScopeGuard([&] { cache.release(admission.reservation); });
+            return MaskRefinement::propose(*source, base, [&] { return context.cancelled(); });
+        }).future);
+}
+
+void ImageEditor::finishLocalMaskRefinement()
+{
+    m_maskRefinementActive = false;
+    const int mask = m_maskRefinementTarget;
+    if (m_maskRefinementGeneration == m_sourceGeneration && canRefineLocalMask(mask) &&
+        m_settings.localMasks[size_t(mask)] == m_maskRefinementBase) {
+        try {
+            auto result = Tasks::takeResult(m_maskRefinementWatcher.future());
+            m_maskRefinementMessage = std::move(result.error);
+            m_maskRefinementCorrection = std::move(result.correction);
+        } catch (...) {
+            m_maskRefinementMessage = tr("Impossible de calculer l’affinage.");
+        }
+        if (maskRefinementPreview() >= 0)
+            refreshMaskRefinementPreview();
+        else {
+            m_maskRefinementTarget = -1;
+            m_maskRefinementBase = {};
+        }
+    }
+    emit maskRefinementChanged();
+}
+
+void ImageEditor::refreshMaskRefinementPreview()
+{
+    if (m_original.isNull())
+        return;
+    ++m_requestedRevision;
+    m_renderDebounce.start();
+    setBusy(true);
+    refreshDetail();
+}
+
+bool ImageEditor::applyLocalMaskRefinement()
+{
+    const int mask = maskRefinementPreview();
+    if (mask < 0 || !canRefineLocalMask(mask) || !(m_settings.localMasks[size_t(mask)] == m_maskRefinementBase))
+        return false;
+    auto next = m_settings.localMasks;
+    LocalAdjustments::Shape shape;
+    shape.kind = LocalAdjustments::Kind::RasterCorrection;
+    shape.raster = m_maskRefinementCorrection;
+    next[size_t(mask)].shapes.push_back(std::move(shape));
+    if (commitLocalMasks(std::move(next)))
+        return true;
+    m_maskRefinementMessage = tr("Cette correction dépasse la capacité de la recette.");
+    emit maskRefinementChanged();
+    return false;
+}
+
+void ImageEditor::cancelLocalMaskRefinement()
+{
+    if (m_maskRefinementTarget < 0 && m_maskRefinementMessage.isEmpty())
+        return;
+    const bool wasVisible = maskRefinementPreview() >= 0;
+    if (m_maskRefinementActive)
+        m_tasks.cancel(QStringLiteral("mask-refinement"));
+    m_maskRefinementTarget = -1;
+    m_maskRefinementBase = {};
+    m_maskRefinementCorrection = {};
+    m_maskRefinementMessage.clear();
+    if (wasVisible)
+        refreshMaskRefinementPreview();
+    emit maskRefinementChanged();
 }
 
 QVariantList ImageEditor::retouches() const
@@ -2347,6 +2474,7 @@ void ImageEditor::resetAdjustments()
 {
     if (m_original.isNull())
         return;
+    cancelLocalMaskRefinement();
     const bool automaticWhiteBalance = m_settings.automaticWhiteBalance;
     m_settings = {};
     m_settings.automaticWhiteBalance = automaticWhiteBalance;
@@ -2453,7 +2581,8 @@ QByteArray ImageEditor::detailKey() const
 bool ImageEditor::detailShowable() const
 {
     return m_detailWanted && !m_geometryGesture && detailRatio() > 1.0 && !m_cropEditing && m_pointColorOverlay < 0 &&
-        m_localMaskOverlay < 0 && m_retouchOverlay < 0 && !m_embeddedPreview && !m_loadWatcher.isRunning();
+        m_localMaskOverlay < 0 && maskRefinementPreview() < 0 && m_retouchOverlay < 0 &&
+        !m_embeddedPreview && !m_loadWatcher.isRunning();
 }
 
 void ImageEditor::setDetailWanted(bool wanted)
@@ -2994,6 +3123,7 @@ QString ImageEditor::currentFileKey() const
 void ImageEditor::beginLoad(const QString &fileName, const QString &extension,
                             bool automaticWhiteBalance, bool freshOpen)
 {
+    cancelLocalMaskRefinement();
     const bool promotePrefetch = freshOpen && m_prefetchTaskActive && m_prefetchFile == fileName &&
         m_prefetchCancel && !m_prefetchCancel->load();
     if (promotePrefetch) {
@@ -3317,6 +3447,7 @@ void ImageEditor::applyLoadedImage(LoadResult loaded)
 
 void ImageEditor::releaseCurrentImage()
 {
+    cancelLocalMaskRefinement();
     const bool hadImage = !m_original.isNull();
     const quint64 cacheSizeBefore = m_decodedImageCache.sizeBytes();
     const qsizetype cacheCountBefore = m_decodedImageCache.count();
@@ -3419,7 +3550,14 @@ void ImageEditor::startRender()
     const auto canvas = Geometry::canvasSize(m_settings.geometry, normal.linearRgba.size());
     const auto rectangle = Geometry::cropRect(m_settings.geometry, canvas);
     const ipr::Size displaySize = m_cropEditing ? canvas : ipr::Size(rectangle.width, rectangle.height);
-    const Settings settings = m_settings;
+    Settings settings = m_settings;
+    const int refinement = maskRefinementPreview();
+    if (refinement >= 0 && refinement < int(settings.localMasks.size())) {
+        LocalAdjustments::Shape shape;
+        shape.kind = LocalAdjustments::Kind::RasterCorrection;
+        shape.raster = m_maskRefinementCorrection;
+        settings.localMasks[size_t(refinement)].shapes.push_back(std::move(shape));
+    }
     // A point removed or replaced since the overlay was asked shows nothing.
     const int overlay = m_pointColorOverlay < int(std::min(settings.pointColor.count, PointColor::MaxPoints))
         ? m_pointColorOverlay : -1;
@@ -3437,7 +3575,8 @@ void ImageEditor::startRender()
     m_renderWatcher.setFuture(m_tasks.submit<RenderChain::Preview>(
         QStringLiteral("render"), Tasks::Priority::Interactive,
         [sourceCopy, originalCopy, settings, includeOriginal, pixelScale, resources = m_taskResources, overlay,
-         maskOverlay = m_localMaskOverlay, retouchOverlay = m_retouchOverlay, wholeCanvas, fastGeometry, displaySize](Tasks::Context &) {
+         maskOverlay = refinement >= 0 ? refinement : m_localMaskOverlay,
+         retouchOverlay = m_retouchOverlay, wholeCanvas, fastGeometry, displaySize](Tasks::Context &) {
             ImageCacheController *controller = &resources->cache;
             const auto admission = controller->acquire({}, SystemMemory::estimateProcessingPeak(
                 quint64(sourceCopy->linearRgba.width()) * quint64(sourceCopy->linearRgba.height())), false).takeResult();
