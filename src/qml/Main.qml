@@ -516,6 +516,7 @@ ApplicationWindow {
         objectName: "preferencesDialog"
         editor: imageEditor
         preferences: uiPreferences
+        segmentation: typeof segmentationService !== "undefined" ? segmentationService : null
     }
 
     FolderDialog {

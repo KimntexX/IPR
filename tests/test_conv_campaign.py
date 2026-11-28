@@ -1,3 +1,5 @@
+from optional_dependencies import require
+require('torch')
 import tempfile
 import unittest
 import subprocess

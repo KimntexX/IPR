@@ -1,4 +1,6 @@
 """Isolation of the training-only conditioning diagnostic."""
+from optional_dependencies import require
+require('torch')
 import unittest
 from study_conv_train_fit import select_train_pair
 

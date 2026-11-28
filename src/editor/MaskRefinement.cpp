@@ -1,10 +1,42 @@
 #include "MaskRefinement.h"
+#include "GesturePrompt.h"
 #include "GuideRefinement.h"
 
 #include <QCoreApplication>
+#include <QDebug>
 #include <algorithm>
+#include <stdexcept>
 
 namespace MaskRefinement {
+namespace {
+
+// SAM guided by the gesture over the area around it; 0 or 1 per pixel, like the guide.
+// Empty when cancelled; throws with the reason when the model cannot answer.
+std::vector<std::uint8_t> modelMask(ipr::neural::ObjectSegmenter &segmenter, const ipr::neural::Rgb8Image &image,
+                                    const ipr::neural::BinaryMask &guide, const std::function<bool()> &stopped)
+{
+    using namespace ipr::neural;
+    const auto area = gestureArea(guide);
+    if (!area)
+        throw std::invalid_argument("empty gesture");
+    // Mask and anchors, best alternative: the least regressions of the beta model on the 32
+    // development gestures (docs/validation/raw/b5-gesture-prompt-choice-v001-*.json).
+    auto prompt = gesturePrompt(image, guide, *area, GesturePromptKind::Mask);
+    prompt.answer = GestureAnswer::BestAlternative;
+    const auto analysis = segmenter.analyse(prompt.view, stopped);
+    if (analysis.status == SegmentationStatus::Cancelled || stopped())
+        return {};
+    if (!analysis)
+        throw std::runtime_error(analysis.error);
+    const auto answer = segmenter.segment(*analysis.embedding, prompt.request);
+    if (!answer)
+        throw std::runtime_error(answer.error);
+    auto mask = gestureMask(answer, prompt, guide).values;
+    for (auto &value : mask) value = value ? 1 : 0;
+    return mask;
+}
+
+} // namespace
 
 bool eligible(const LocalAdjustments::Mask &mask)
 {
@@ -23,7 +55,7 @@ bool eligible(const LocalAdjustments::Mask &mask)
 }
 
 Proposal propose(const ColorPipeline::WorkingImage &source, const LocalAdjustments::Mask &mask,
-                 const std::function<bool()> &cancelled)
+                 const std::function<bool()> &cancelled, const SegmenterProvider &segmenter)
 {
     const auto stopped = [&] { return cancelled && cancelled(); };
     const auto error = [](const char *text) { return Proposal{{}, QCoreApplication::translate("MaskRefinement", text)}; };
@@ -61,6 +93,29 @@ Proposal propose(const ColorPipeline::WorkingImage &source, const LocalAdjustmen
             if (stopped())
                 return {};
             std::copy_n(image.constScanLine(y), rowBytes, rgb.data() + size_t(y) * rowBytes);
+        }
+    }
+    // Detection model first, when authorised and loaded; the edge refinement otherwise.
+    if (const auto model = segmenter ? segmenter() : nullptr) {
+        const std::size_t width = std::size_t(size.width), height = std::size_t(size.height);
+        ipr::neural::Rgb8Image image{width, height, std::move(rgb)};
+        const ipr::neural::BinaryMask gesture{width, height, guide};
+        std::vector<std::uint8_t> refined;
+        try {
+            refined = modelMask(*model, image, gesture, stopped);
+        } catch (const std::exception &failure) {
+            qWarning() << "Detection model unavailable for this gesture, edge refinement used:" << failure.what();
+        }
+        rgb = std::move(image.values);   // back to the edge refinement if needed
+        if (stopped())
+            return {};
+        if (!refined.empty()) {
+            if (refined == guide)
+                return error("Aucune correction proposée par le modèle de détection.");
+            auto correction = MaskRaster::difference(size, guide, refined);
+            if (!MaskRaster::valid(correction))
+                return error("La correction calculée dépasse la taille prise en charge.");
+            return {std::move(correction), {}, true};
         }
     }
     auto result = GuideRefinement::refine(

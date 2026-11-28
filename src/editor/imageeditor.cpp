@@ -6,6 +6,8 @@
 #include "ImageExporter.h"
 #include "RecipeCodec.h"
 #include "Sidecar.h"
+#include "MaskAssets.h"
+#include "SegmentationModel.h"
 #include "ToneCurve.h"
 #include "ToneRecovery.h"
 #include "RawDecoder.h"
@@ -1814,6 +1816,17 @@ bool ImageEditor::originalFramingStale() const
     return m_originalGeometry != m_settings.geometry || m_originalWholeCanvas != m_cropEditing;
 }
 
+// A recipe carries the names of its object masks, not their pixels: they are read from
+// the photo's .ipr-data. A lost one is ignored by the render and reported.
+void ImageEditor::attachMaskAssets()
+{
+    if (LocalAdjustments::objectAssets(m_settings.localMasks).empty())
+        return;
+    if (!MaskAssets::attach(m_currentFile.toLocalFile(), m_settings.localMasks))
+        setStatusMessage(tr("Un masque d'objet est introuvable dans %1 : il est ignoré.")
+                             .arg(QDir::toNativeSeparators(MaskAssets::folder(m_currentFile.toLocalFile()))));
+}
+
 void ImageEditor::restoreRecipe(const std::optional<QCborMap> &recipe)
 {
     Settings restored;
@@ -1832,6 +1845,7 @@ void ImageEditor::restoreRecipe(const std::optional<QCborMap> &recipe)
     m_restoringHistory = true;
     const auto restoring = qScopeGuard([this] { m_restoringHistory = false; });
     m_settings = std::move(restored);
+    attachMaskAssets();
     emit toneCurvesReset();
     emit adjustmentsReset(static_cast<int>(std::lround(
         m_original.referenceWhiteBalanceKelvin.value_or(5200.0))), m_settings.tint);
@@ -1973,6 +1987,7 @@ void ImageEditor::commitGeometry(Geometry::Settings next)
     m_settings.geometry = next;
     emit geometryChanged();
     emit localMasksChanged(); // frame-to-canvas handles move with the photo
+    emit retouchesChanged();
     scheduleRender();
 }
 
@@ -2184,12 +2199,17 @@ void ImageEditor::refineLocalMask(int mask)
     m_maskRefinementGeneration = m_sourceGeneration;
     m_maskRefinementBase = m_settings.localMasks[size_t(mask)];
     m_maskRefinementMessage.clear();
+    m_maskRefinementByModel = false;
     m_maskRefinementActive = true;
     emit maskRefinementChanged();
     const auto source = std::make_shared<const ColorPipeline::WorkingImage>(ColorPipeline::sharedCopy(m_original));
+    // The model is loaded (and its files checked) in the task, not on the interface thread.
+    MaskRefinement::SegmenterProvider segmenter;
+    if (m_segmentationService)
+        segmenter = [service = m_segmentationService] { return service->segmenter(); };
     m_maskRefinementWatcher.setFuture(m_tasks.submit<MaskRefinement::Proposal>(
         QStringLiteral("mask-refinement"), Tasks::Priority::Interactive,
-        [source, base = m_maskRefinementBase, resources = m_taskResources](Tasks::Context &context) {
+        [source, base = m_maskRefinementBase, resources = m_taskResources, segmenter](Tasks::Context &context) {
             auto &cache = resources->cache;
             const auto size = source->linearRgba.size();
             const auto pixels = quint64(size.width) * size.height;
@@ -2198,7 +2218,7 @@ void ImageEditor::refineLocalMask(int mask)
             if (!admission.reservation)
                 return MaskRefinement::Proposal{{}, admission.error};
             const auto release = qScopeGuard([&] { cache.release(admission.reservation); });
-            return MaskRefinement::propose(*source, base, [&] { return context.cancelled(); });
+            return MaskRefinement::propose(*source, base, [&] { return context.cancelled(); }, segmenter);
         }).future);
 }
 
@@ -2212,6 +2232,9 @@ void ImageEditor::finishLocalMaskRefinement()
             auto result = Tasks::takeResult(m_maskRefinementWatcher.future());
             m_maskRefinementMessage = std::move(result.error);
             m_maskRefinementCorrection = std::move(result.correction);
+            m_maskRefinementByModel = result.model;
+            if (result.model && m_segmentationService)
+                m_segmentationService->refreshEngine();   // the preferences show the engine used
         } catch (...) {
             m_maskRefinementMessage = tr("Impossible de calculer l’affinage.");
         }
@@ -2270,7 +2293,8 @@ void ImageEditor::cancelLocalMaskRefinement()
 
 QVariantList ImageEditor::retouches() const
 {
-    return Retouch::describe(m_settings.retouches);
+    return Retouch::describeOnCanvas(m_settings.retouches, m_settings.geometry,
+        m_original.isNull() ? ipr::Size() : m_original.linearRgba.size());
 }
 
 void ImageEditor::setRetouchOverlay(int retouch)
@@ -2300,6 +2324,7 @@ int ImageEditor::addRetouch(const QString &kind)
     Retouch::Operation operation;
     if (!Retouch::kindNamed(kind, operation.kind) || m_original.isNull())
         return -1;
+    operation.frame = m_settings.geometry;
     Retouch::Operations next = m_settings.retouches;
     next.push_back(operation);
     return commitRetouches(std::move(next)) ? int(m_settings.retouches.size()) - 1 : -1;
@@ -2362,7 +2387,7 @@ void ImageEditor::addRetouchStroke(int retouch, const QVariantList &points, doub
         if (!source.isNull()) {
             const ipr::Image rgb = Geometry::warpRgb(ipr::withoutAlpha(source.linearRgba), m_settings.geometry,
                                                      RenderChain::geometryQuality(previewPixelScale()));
-            target.source = Retouch::suggestSource(rgb, target);
+            target.source = Retouch::suggestSourceOnCanvas(rgb, target, m_settings.geometry, source.linearRgba.size());
         }
     }
     commitRetouches(std::move(next));
@@ -3402,6 +3427,7 @@ void ImageEditor::applyLoadedImage(LoadResult loaded)
         if (m_geometryGesture) { m_geometryGesture = false; emit geometryPreviewChanged(); }
         if (std::optional<Sidecar::Document> saved = Sidecar::read(m_currentFile.toLocalFile())) {
             m_settings = std::move(saved->settings);
+            attachMaskAssets();
             m_userImageMetadata.insert(currentFileKey(), std::move(saved->metadata));
             m_history = std::move(saved->history);
             m_sidecarReadOnly = saved->format == Sidecar::Format::Newer;
@@ -3441,6 +3467,9 @@ void ImageEditor::applyLoadedImage(LoadResult loaded)
         : m_sidecarReadOnly
         ? tr("Image prête : %1 — réglages enregistrés par une version plus récente d'IPR, "
              "ouverts en lecture seule.").arg(readyName)
+        : LocalAdjustments::objectMissing(m_settings.localMasks)
+        ? tr("Image prête : %1 — un masque d'objet est introuvable dans %2 : il est ignoré.")
+              .arg(readyName, QDir::toNativeSeparators(MaskAssets::folder(m_currentFile.toLocalFile())))
         : tr("Image prête : %1").arg(readyName));
     scheduleRender();
 }

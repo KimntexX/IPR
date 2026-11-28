@@ -1,4 +1,6 @@
 """Duration experiment: deterministic resume and photo-balanced exposure."""
+from optional_dependencies import require
+require('torch')
 from collections import Counter
 from itertools import islice
 import tempfile

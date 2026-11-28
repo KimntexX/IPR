@@ -496,8 +496,77 @@ void anchoredMasks()
     check(!bound(bad), "invalid frame geometry refused");
 }
 
+// Object shapes: pixels of a segmentation model, attached by asset name (B5 D4).
+void objects()
+{
+    // Left half inside, at a resolution other than the canvas.
+    auto pixels = std::make_shared<ipr::Image>(ipr::Image::zeros({100, 50}, ipr::Depth::U8, 1));
+    for (int y = 0; y < 50; ++y)
+        for (int x = 0; x < 50; ++x)
+            pixels->mutableRow<std::uint8_t>(y)[x] = 255;
+    Shape object;
+    object.kind = Kind::Object;
+    object.objectAsset = QString(64, QLatin1Char('b'));
+    object.objectClicks = {{{0.25f, 0.5f}, true}};
+    Mask mask;
+    mask.values[0] = 1.0f;
+    mask.shapes.push_back(object);
+    Masks masks{mask};
+    check(objectMissing(masks) && ipr::countNonZero(coverage(masks[0], canvas)) == 0,
+          "an object without its pixels covers nothing and is reported missing");
+    check(describe(masks)[0].toMap().value("shapes").toList()[0].toMap().value("missing").toBool(),
+          "the panel is told the object is missing");
+    const auto assets = objectAssets({mask, mask});
+    check(assets.size() == 1 && assets[0] == object.objectAsset, "each asset is listed once");
+    attachObjectPixels(masks, [&](const QString &name) {
+        return name == object.objectAsset ? std::shared_ptr<const ipr::Image>(pixels) : nullptr;
+    });
+    check(!objectMissing(masks), "attached pixels are found");
+    const auto covered = coverage(masks[0], canvas);
+    check(at(covered, 0.2f, 0.5f) == 1.0f && at(covered, 0.8f, 0.5f) == 0.0f, "the object covers its own half");
+    const float edge = imagetest::at<float>(covered, 150, 199) + imagetest::at<float>(covered, 150, 200);
+    check(std::abs(edge - 1.0f) < 0.01f, "the edge is resampled smoothly at the canvas resolution");
+    masks[0].shapes[0].inverted = true;
+    check(at(coverage(masks[0], canvas), 0.8f, 0.5f) == 1.0f, "an inverted object covers the rest");
+    masks[0].shapes[0].inverted = false;
+
+    QByteArray withPixels, withoutPixels;
+    {
+        QDataStream stream(&withPixels, QIODevice::WriteOnly);
+        appendKey(stream, masks);
+    }
+    Masks lost = masks;
+    attachObjectPixels(lost, [](const QString &) { return nullptr; });
+    {
+        QDataStream stream(&withoutPixels, QIODevice::WriteOnly);
+        appendKey(stream, lost);
+    }
+    check(withPixels != withoutPixels && lost == masks, "a lost asset changes the render key, not the recipe");
+    Masks wrongType = masks;
+    attachObjectPixels(wrongType, [](const QString &) {
+        return std::make_shared<const ipr::Image>(ipr::Image::zeros({4, 4}, ipr::Depth::F32, 1));
+    });
+    check(objectMissing(wrongType), "pixels of another type are treated as lost");
+
+    Masks bad = masks;
+    bad[0].shapes[0].objectAsset = QStringLiteral("not-a-digest");
+    check(!bound(bad), "an object asset must be a digest");
+    bad = masks;
+    bad[0].shapes[0].kind = Kind::Radial;
+    check(!bound(bad), "only an object refers to an asset");
+    bad = masks;
+    bad[0].shapes[0].objectClicks.assign(65, {{0.5f, 0.5f}, true});
+    check(!bound(bad), "clicks are limited");
+    bad = masks;
+    bad[0].shapes[0].objectClicks[0].point.x = std::numeric_limits<float>::quiet_NaN();
+    check(!bound(bad), "a click must be finite");
+    Kind named = Kind::Linear;
+    check(kindName(Kind::Object) == "object" && kindNamed("object", named) && named == Kind::Object, "named object");
+}
+
 int main()
 {
+    objects();
     anchoredMasks();
     cones();
     shapes();

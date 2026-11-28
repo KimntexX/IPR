@@ -1,3 +1,5 @@
+from optional_dependencies import require
+require('torch')
 import copy
 import unittest
 import numpy as np

@@ -1922,6 +1922,171 @@ une réussite du découpage photographique. Les sources et preuves sont consign�
 localement, sans push, fusion ni tag. Aucun code de production n’est modifié.
 
 
+## 18 novembre 2026 — D3 : moteur de segmentation au clic en C++
+
+Répartition décidée par l'utilisateur le 18 novembre : Codex poursuit le
+corpus et le futur modèle (D2, branche `patch_detection`) ; Claude prend le
+moteur D3, puis D4 et B6, sur `patch_detection_engine`, créée depuis `dev`.
+Le masque issu d'un modèle sera enregistré dans un actif `.ipr-data` associé
+(issue [#21](https://github.com/KimntexX/IPR/issues/21)).
+
+Preuve : [b5-d3-engine-v001-20261118T083043Z.json](../raw/b5-d3-engine-v001-20261118T083043Z.json).
+
+**Le moteur ne dépend pas du modèle.** `ipr::neural::ObjectSegmenter`
+(`src/neural/ObjectSegmenter.h`) charge deux fichiers ONNX sur l'ONNX Runtime
+1.23 déjà livré pour B4 :
+
+- un encodeur, qui analyse l'image une fois ;
+- un décodeur, qui répond à chaque clic à partir de cette analyse.
+
+Le contrat est fixé par `tests/detection/export_sam21_onnx.py` :
+
+- l'encodeur reçoit une image 1024 × 1024 ;
+- le décodeur reçoit les clics (positifs ou négatifs) et, s'il y en a un, le
+  masque précédent à affiner ;
+- il rend quatre candidats de 256 × 256 avec leur IoU prédite.
+
+SAM 2.1 tiny, reçu le 15 novembre, sert de modèle provisoire. Ce n'est pas
+une décision sur le modèle final : un autre réseau qui suit le même contrat le
+remplace sans toucher au moteur. Les poids et les fichiers ONNX restent dans
+le dossier de build, sans être commités ni livrés.
+
+Le moteur reproduit SAM2ImagePredictor :
+
+- **Préparation** : redimensionnement en 1024 × 1024 avec un filtre
+  triangle élargi en réduction, comme torchvision avec antialiasing, puis
+  normalisation ImageNet.
+- **Choix du candidat** : pour un clic, la meilleure des trois alternatives.
+  Pour plusieurs clics, le masque unique, sauf si sa stabilité tombe sous 0,98.
+- **Masque final** : agrandissement bilinéaire des logits, seuil à zéro.
+- **Coordonnées** : les clics sont normalisés sur l'image analysée.
+
+Le cache `EmbeddingCache` garde les analyses par empreinte de source, sous
+un plafond en octets. La moins récemment utilisée part en premier ; perdre
+une entrée ne coûte qu'une nouvelle analyse. Une analyse occupe 16 Mio.
+
+L'annulation pendant l'encodeur passe par une terminaison du runtime. Le fil
+qui la surveille est toujours rejoint, y compris sur erreur.
+
+**Parité de l'export ONNX avec PyTorch** : 3 images, 18 jeux de 1 à 3 clics
+tirés au hasard.
+
+| Mesure | Résultat |
+| --- | ---: |
+| IoU minimale des masques basse résolution | 1,0 |
+| Écart maximal des logits | 1,5e-4 |
+| Écart maximal de l'IoU prédite | 3e-6 |
+| Écart maximal des cartes de l'encodeur | 1,6e-5 |
+
+Un premier passage donnait de faux écarts sur plusieurs clics : l'export
+remettait le modèle PyTorch de référence en mode entraînement, ce qui coupait
+son choix par stabilité. Le script fixe désormais le mode d'évaluation et le
+vérifie.
+
+**Moteur C++ contre PyTorch** : test `objectSegmenterModelCase`, sur
+`6V1A9910.jpg` réduite à 800 × 401, avec 4 jeux de clics (1, 1, 2 et 3 clics,
+dont des clics négatifs).
+
+| Mesure | CPU, 8 fils | DirectML (RTX 3060) |
+| --- | ---: | ---: |
+| Entrée 1024 × 1024, écart maximal | 0 | 0 |
+| Candidat choisi | 4/4 identiques | 4/4 identiques |
+| IoU des masques basse résolution et pleine taille | 1,0 | 1,0 |
+| Première analyse, chargement compris | 3,2 s | 3,1 s |
+| Analyse suivante | 0,72 s | 0,11 s |
+| Réponse à un clic | 15 à 25 ms | 13 à 21 ms |
+| Agrandissement du masque | < 1 ms | < 1 ms |
+| Annulation pendant l'analyse | 67 ms | 99 ms |
+
+Le décodeur tourne sur le CPU : le nombre de points varie à chaque clic, et
+il répond bien en dessous de la cible de 250 ms. Le test `objectSegmenterContract`
+couvre, sans modèle :
+
+- la préparation de l'image ;
+- la stabilité et le choix du candidat ;
+- l'agrandissement du masque ;
+- le cache (budget, ordre d'éviction, remplacement) ;
+- les refus d'entrées invalides ;
+- l'annulation avant le chargement ;
+- le modèle absent.
+
+Limites : cette campagne mesure une parité, pas la qualité de la segmentation,
+qui relève du banc D2. Elle porte sur une seule photo, en sRGB d'affichage.
+Le raccordement au rendu neutre d'IPR et aux coordonnées de la photo après
+géométrie appartient à D4.
+
+## 18 novembre 2026 — D4, première partie : le masque d'objet dans la recette
+
+La branche `patch_detection_engine` intègre d'abord `patch_object_removal`.
+C'est la retouche de Codex qui suit la géométrie, acceptée par l'utilisateur
+le 15 novembre. B6 s'appuiera dessus, et elle touche le même format de
+recette.
+
+**Forme « objet ».** Un masque peut désormais contenir une forme `object` :
+les pixels proposés par un modèle sur le canevas de création du masque. Elle
+se combine comme les autres formes (ajout, soustraction, intersection,
+inversion). La correction manuelle reste donc celle de B2 : un pinceau en
+ajout ou en soustraction dans le même masque.
+
+La recette ne garde pas les pixels. Elle garde :
+
+- le nom de l'actif, c'est-à-dire l'empreinte SHA-256 de son fichier ;
+- les clics qui l'ont produit, normalisés sur le canevas et marqués positifs
+  ou négatifs. Ils permettront de recalculer le masque si l'actif est perdu et
+  que le modèle est présent (ADR-0021).
+
+Le format du sidecar passe à 15. Une version antérieure d'IPR refuse une
+recette qui contient un objet plutôt que de l'ouvrir sans lui.
+
+**Actifs `.ipr-data`** (`src/core/MaskAssets`, issue
+[#21](https://github.com/KimntexX/IPR/issues/21)) :
+
+- **Stockage.** Chaque masque est un PNG gris, rangé dans
+  `<photo>.ipr-data/<sha256>.png` et écrit de façon atomique. Un même masque
+  n'est stocké qu'une fois, et un fichier écrit ne change plus.
+- **Lecture.** L'empreinte est vérifiée à chaque lecture : un actif modifié
+  ou abîmé est traité comme perdu, jamais lu de travers.
+- **Pas de suppression.** IPR ne supprime jamais un actif : l'historique et
+  l'annulation peuvent encore y renvoyer.
+- **Actif perdu.** La forme ne couvre rien, la recette reste intacte et le
+  panneau reçoit `missing`. À l'ouverture, le message « Image prête » le
+  signale avec le dossier concerné.
+- **Rattachement.** Les pixels sont rattachés à l'ouverture et à chaque pas
+  d'historique, car la recette décodée ne les porte pas. Coller des réglages
+  sur une autre photo ne transfère pas ses masques, ce qui était déjà la règle.
+
+**Rendu.** Les pixels sont rééchantillonnés en bilinéaire à la résolution du
+canevas. Un bord net est donc lissé sur un pixel de l'aperçu, quelle que soit
+la taille de l'actif. La clé de cache du rendu contient le nom de l'actif et
+sa présence : un actif perdu puis retrouvé relance le rendu.
+
+**Tests :**
+
+- `localAdjustmentsTests` : couverture, bord, inversion, actif absent ou d'un
+  autre type, bornes, clé de rendu ;
+- `maskAssetsTests` : empreinte stable, relecture exacte, fichier modifié ou
+  absent, nom invalide, chemin accentué ;
+- `sidecarTests` : aller-retour de la recette, nom et clic malformés refusés ;
+- `editorMasksTests` : réouverture avec les pixels, annulation, actif perdu
+  signalé.
+
+Suite complète : 82 tests sur 82 au dernier passage. `folderRefreshTests` a
+échoué une fois sous charge parallèle, puis passé trois fois seul ; ce test de
+surveillance de dossier n'a pas de lien avec ces changements.
+
+**Reste pour D4 :**
+
+- la commande de l'éditeur : analyser le rendu neutre du canevas, cliquer,
+  proposer, confirmer ;
+- le service de modèle dans l'application : où trouver les fichiers ONNX, le
+  coût sans GPU, la préférence prévue pour le U-Net ;
+- l'outil dans le panneau Masques ;
+- la revue visuelle de l'utilisateur.
+
+Décision de l'utilisateur du 18 novembre : SAM 2.1 tiny n'est pas livré.
+L'application attend le modèle de Codex, qui suivra le même contrat
+encodeur/décodeur. SAM ne sert qu'au développement et aux tests.
+
 ## Vérification sur une seule photo train et reprise après coupure — 19 novembre 2026
 
 Une coupure électrique a redémarré le poste pendant la préparation du diagnostic,
@@ -7393,3 +7558,82 @@ référence humaine. La cible de 85 % de correction des erreurs du geste reste
 références humaines figées et mesurera les omissions récupérées, les
 débordements et les détails fins sur les mêmes gestes. Le recadrage de
 6V1A9539 reste un diagnostic de développement.
+
+## 28 novembre 2026 — Vue d'ombres relevée : pas de gain général
+
+Le 27 novembre, sur le bras de 6V1A9539, SAM lisait mieux une vue relevée
+depuis le RAW (`log1p(kY) / (Y log1p(k))` sur le RVB linéaire, k = 8 ou 64
+choisis à la main, fenêtre locale) : 56 % puis 85 à 90 % de correction sur la
+référence provisoire. Avant de rendre ce relèvement automatique dans l'éditeur,
+Claude l'a mesuré sur les 32 gestes de développement du banc (16 récents,
+16 historiques), sans ouvrir la réserve.
+
+Les RAW de ces scènes ne sont pas sur le poste (seuls 6V1A9539 et 6V1A9946 y
+sont) : le relèvement porte sur le JPEG décodé en linéaire, sur toute la zone
+montrée à SAM. L'essai mesure donc l'effet tonal, pas la précision supplémentaire
+des ombres du RAW. Cinq vues sont comparées : neutre, k = 8, k = 64, et deux
+règles automatiques qui choisissent le plus petit k amenant le 25ᵉ centile de la
+luminance de la zone à 0,10 (ou le 10ᵉ à 0,05), sans relèvement si c'est déjà le
+cas. Chaque vue reçoit l'invite du geste (masque et points, ou masque affaibli)
+de SAM 2.1 tiny et Large officiels, avec le post-traitement du banc.
+
+| Modèle et invite | Neutre (cumul / médiane) | Meilleure règle | Mieux / moins bien que le neutre |
+| --- | ---: | --- | ---: |
+| Tiny, masque et points | −2,1 % / 13,7 % | 10ᵉ centile : 1,2 % / 12,5 % | 13 / 17 |
+| Tiny, masque affaibli | 1,4 % / 5,1 % | 10ᵉ centile : 5,1 % / 1,1 % | 14 / 16 |
+| Large, masque et points | −3,6 % / 17,4 % | 10ᵉ centile : 1,7 % / 19,2 % | 15 / 15 |
+| Large, masque affaibli | −45,1 % / −11,0 % | 10ᵉ centile : −58,9 % / −5,7 % | 13 / 17 |
+
+Aucune vue ne l'emporte de façon régulière : selon la vue, entre 10 et 16
+gestes progressent et entre 13 et 21 reculent, et les écarts cumulés restent de
+quelques points. Sur les 20 gestes dont la zone est sombre (k automatique ≥ 20),
+le gain médian du 10ᵉ centile reste entre −1,4 et +0,4 point. Le gain du bras
+venait d'une fenêtre locale sur une jonction très sombre, et de la précision du
+RAW, non d'un relèvement global de la zone.
+
+**Décision pour la bêta** : pas de relèvement automatique dans l'éditeur. La
+piste reste ouverte pour la stable sous une forme locale (zone sombre près du
+bord proposé) et avec les RAW des scènes, à mesurer avec le modèle adapté sur
+des références humaines.
+[Mesures par geste, vue et modèle](../raw/b5-gesture-shadow-view-v001-20261128T095052Z.json) ·
+script `tests/detection/study_gesture_shadow_view.py` (banc de Codex importé en lecture seule).
+
+## 28 novembre 2026 — Invite et réponse retenues pour « Affiner » avec le modèle
+
+Le bouton **Affiner** du panneau Masques passe désormais par le modèle de
+détection lorsque la préférence l'autorise et que le modèle se charge :
+`MaskRefinement::propose` construit l'invite du geste (`GesturePrompt`), analyse
+la zone et enregistre la réponse comme correction raster de Codex ; sans modèle,
+ou s'il échoue, l'affinage de bord `GuideRefinement` reste utilisé. L'aperçu
+indique « Aperçu de l'affinage par le modèle de détection ».
+
+Pour choisir l'invite et la réponse, les modèles ONNX exportés (le modèle bêta
+`sam21-tiny-ipr-2718-step8192` et SAM 2.1 tiny officiel) ont été exécutés avec
+ONNX Runtime CPU sur les 32 gestes de développement (réserve fermée), avec les
+deux invites du banc et quatre règles de réponse : masque unique, masque unique
+sauf instabilité, première alternative (règle du banc pour le masque affaibli),
+alternative de meilleur IoU prédit. Le score est la part des erreurs du geste
+corrigée, pixels incertains exclus.
+
+| Modèle, invite, réponse | Cumul | Médiane | Régressions | Gestes ≥ 50 % |
+| --- | ---: | ---: | ---: | ---: |
+| Bêta, masque et points, unique | 1,3 % | 12,6 % | 9 | 5 |
+| Bêta, masque et points, meilleure alternative | 2,1 % | 13,0 % | 8 | 4 |
+| Bêta, masque affaibli, unique | 2,2 % | 6,2 % | 11 | 4 |
+| Bêta, masque affaibli, première alternative | −53,2 % | −15,8 % | 20 | 2 |
+| Officiel, masque et points, meilleure alternative | 3,4 % | 16,0 % | 5 | 8 |
+| Officiel, masque affaibli, meilleure alternative | 4,2 % | 18,2 % | 5 | 9 |
+
+Le gain de SAM guidé par le geste reste modeste sur ces gestes : quelques
+points en cumul, 13 à 18 % en médiane pour les meilleures règles, contre 0,68 %
+pour le témoin de recalage de bord à 12 pixels (25 novembre). La règle du banc
+pour le masque affaibli est la plus mauvaise. Le modèle bêta, adapté au clic,
+ne dépasse pas SAM 2.1 tiny officiel pour le geste.
+
+**Retenu pour la bêta**, avec le modèle validé : invite « masque et points »
+et alternative de meilleur IoU prédit (le moins de régressions pour ce modèle).
+Décision de l'utilisateur du 28 novembre : le modèle bêta de Codex reste le seul livré,
+y compris pour le geste ; sa précision suffit pour la bêta.
+[Mesures par geste, invite et réponse](../raw/b5-gesture-prompt-choice-v001-20261128T100223Z.json) ·
+script `tests/detection/study_gesture_prompt_choice.py`.
+

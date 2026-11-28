@@ -1,3 +1,5 @@
+from optional_dependencies import require
+require('psutil')
 from contextlib import contextmanager, nullcontext
 import json
 from pathlib import Path
@@ -32,7 +34,7 @@ class FakeModel:
 @contextmanager
 def fixture():
     with tempfile.TemporaryDirectory() as directory:
-        root=Path(directory);image=root/'source.png'
+        root=Path(directory).resolve();image=root/'source.png'
         Image.new('RGB',(80,60),'orange').save(image)
         refs=root/'manual'/'object';refs.mkdir(parents=True)
         truth=np.zeros((60,80),np.uint8);truth[:,:40]=255

@@ -13,6 +13,8 @@
 #include "Image.h"
 
 #include <array>
+#include <functional>
+#include <memory>
 #include <vector>
 
 // The masks of an image (ADR-0021, B2). A mask is not an image laid over another: it is a
@@ -25,7 +27,7 @@
 // resolution. Mask::frame maps this canvas to the source and the current geometry.
 namespace LocalAdjustments {
 
-enum class Kind { Linear, Radial, Brush, LuminanceRange, Triangle, Trapezoid, Polygon, RasterCorrection };
+enum class Kind { Linear, Radial, Brush, LuminanceRange, Triangle, Trapezoid, Polygon, RasterCorrection, Object };
 enum class Combine { Add, Subtract, Intersect };
 
 struct BrushStroke
@@ -34,6 +36,13 @@ struct BrushStroke
     float size = 0.05f;      // radius, as a share of the canvas's long side
     float feather = 0.5f;    // share of the radius that fades, in [0, 1]
     float flow = 1.0f;       // coverage at the stroke's centre, in [0, 1]
+};
+
+// A click that designated an object: a point of the creation canvas, kept or excluded.
+struct ObjectClick
+{
+    ipr::Point2f point;
+    bool positive = true;
 };
 
 struct Shape
@@ -64,6 +73,14 @@ struct Shape
     float rangeLow = 0.0f;
     float rangeHigh = 1.0f;
     float rangeFeather = 0.1f;
+    // Object: a pixel mask proposed by a segmentation model on the creation canvas (B5 D4).
+    // The recipe keeps the SHA-256 of its asset, stored beside the sidecar, and the clicks
+    // that produced it. The pixels (U8, one channel, 255 inside, covering the whole canvas)
+    // are attached when the recipe is opened; until then, or when the asset is lost, the
+    // shape covers nothing and is reported missing.
+    QString objectAsset;
+    std::vector<ObjectClick> objectClicks;
+    std::shared_ptr<const ipr::Image> objectPixels;
 };
 
 // In the units of the global sliders; see LocalValues.
@@ -81,6 +98,7 @@ struct Mask
 
 using Masks = std::vector<Mask>;
 
+bool operator==(const ObjectClick &a, const ObjectClick &b);
 bool operator==(const BrushStroke &a, const BrushStroke &b);
 bool operator==(const Shape &a, const Shape &b);
 bool operator==(const Mask &a, const Mask &b);
@@ -91,6 +109,16 @@ bool bound(Masks &masks);
 
 // Whether these masks change anything at all.
 bool active(const Masks &masks);
+
+// Assets the object shapes refer to, each once.
+std::vector<QString> objectAssets(const Masks &masks);
+// Attaches the pixels of every object shape from lookup (asset -> pixels, null when lost).
+// Pixels that are not one channel of U8 are treated as lost.
+void attachObjectPixels(Masks &masks, const std::function<std::shared_ptr<const ipr::Image>(const QString &)> &lookup);
+// Whether an object shape has no pixels to show.
+bool objectMissing(const Masks &masks);
+// The name of an object asset: lowercase SHA-256 of its stored bytes.
+bool validAssetName(const QString &name);
 
 // Whether a shape reads the image: the caller then prepares its luminance.
 bool usesLuminance(const Masks &masks);

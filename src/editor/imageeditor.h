@@ -39,6 +39,7 @@
 #include <optional>
 
 class ImageProvider;
+class SegmentationService;
 class ThumbnailProvider;
 
 class ImageListModel final : public QAbstractListModel
@@ -157,6 +158,8 @@ class ImageEditor final : public QObject
     Q_PROPERTY(bool maskRefinementBusy READ maskRefinementBusy NOTIFY maskRefinementChanged)
     Q_PROPERTY(int maskRefinementPreview READ maskRefinementPreview NOTIFY maskRefinementChanged)
     Q_PROPERTY(QString maskRefinementMessage READ maskRefinementMessage NOTIFY maskRefinementChanged)
+    // The refinement shown comes from the detection model (B5) rather than the edge refinement.
+    Q_PROPERTY(bool maskRefinementByModel READ maskRefinementByModel NOTIFY maskRefinementChanged)
     Q_PROPERTY(QVariantList retouches READ retouches NOTIFY retouchesChanged)
     Q_PROPERTY(int retouchOverlay READ retouchOverlay WRITE setRetouchOverlay NOTIFY retouchOverlayChanged)
     Q_PROPERTY(bool cropEditing READ cropEditing WRITE setCropEditing NOTIFY cropEditingChanged)
@@ -431,6 +434,9 @@ public:
     bool maskRefinementBusy() const { return m_maskRefinementActive; }
     int maskRefinementPreview() const { return m_maskRefinementCorrection.runs.isEmpty() ? -1 : m_maskRefinementTarget; }
     QString maskRefinementMessage() const { return m_maskRefinementMessage; }
+    bool maskRefinementByModel() const { return m_maskRefinementByModel; }
+    // Optional detection model for the refinement; it must outlive the editor.
+    void setSegmentationService(SegmentationService *service) { m_segmentationService = service; }
     Q_INVOKABLE void exportImage(const QUrl &target, const QString &format,
                                  int quality);
 
@@ -510,6 +516,7 @@ private:
     bool historyEditable() const;
     void recordHistory();
     void restoreRecipe(const std::optional<QCborMap> &recipe);
+    void attachMaskAssets();
     QCborMap currentRecipe() const;
     void setRawDevelopment(const RawDevelopment &raw);
     void startRender();
@@ -622,6 +629,8 @@ private:
     LocalAdjustments::Mask m_maskRefinementBase;
     MaskRaster::Correction m_maskRefinementCorrection;
     QString m_maskRefinementMessage;
+    bool m_maskRefinementByModel = false;
+    SegmentationService *m_segmentationService = nullptr;
     QFutureWatcher<MaskRefinement::Proposal> m_maskRefinementWatcher;
     int m_retouchOverlay = -1;
     ImageCacheController &m_decodedImageCache;

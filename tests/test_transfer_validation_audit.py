@@ -1,3 +1,5 @@
+from optional_dependencies import require
+require('psutil')
 import unittest
 import numpy as np
 from audit_transfer_validation import accessible_cases,signatures,potential_pairs

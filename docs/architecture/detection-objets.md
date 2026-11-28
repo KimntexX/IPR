@@ -31,8 +31,8 @@ corrige, et le résultat est un masque ordinaire, éditable et enregistré dans 
 | D0 | Corpus, annotations, plans gelés, licences lues à la source | Manifeste figé, droits écrits. **Licences de code lues, poids en partie** |
 | D1 | Lignes par méthode classique, sans réseau | Moteur et panneau intégrés ; [résultats et limites](../validation/analyses/analyse-detection.md) |
 | D2 | Banc Python de détourage guidé, après les essais historiques au clic | Guides et références figés, amélioration mesurée en pixels natifs, revue par famille |
-| D3 | Moteur C++ pour le détourage guidé | Parité auteur/ONNX si réseau retenu, coordonnées exactes après géométrie, annulation, mémoire bornée |
-| D4 | Tracé, pinceau et masque affiné dans l'interface et la recette | Enregistrement, réouverture du masque sans recalcul et retouche manuelle |
+| D3 | Moteur C++ pour le détourage guidé | Parité auteur/ONNX si réseau retenu, coordonnées exactes après géométrie, annulation, mémoire bornée. **Moteur ONNX fait** (`ObjectSegmenter`, 18 novembre) ; invite tirée du geste en parité exacte avec le banc (`GesturePrompt`, 27 novembre) |
+| D4 | Tracé, pinceau et masque affiné dans l'interface et la recette | Enregistrement, réouverture du masque sans recalcul et retouche manuelle. **Recette** : formes `polygon`, `rasterCorrection` et `object` (actif `.ipr-data`), format 16 ; **service de modèle** et préférence (27 novembre) ; raccordement du modèle dans l'éditeur en cours |
 | D5 | Détection automatique et préfiltres | D4 stabilisé et protocole propre à la détection |
 
 D1 est utile même si le reste échoue, et précède tout réseau, comme le demande la feuille de route :

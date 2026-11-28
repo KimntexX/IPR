@@ -1,4 +1,6 @@
 """Contract tests on synthetic tensors, never fit or inspect the photo reserve."""
+from optional_dependencies import require
+require('torch')
 import unittest
 import io
 import torch

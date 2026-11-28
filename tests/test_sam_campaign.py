@@ -1,4 +1,7 @@
+from optional_dependencies import require
+require('psutil')
 import json
+import sys
 from pathlib import Path
 from types import SimpleNamespace
 import unittest
@@ -9,6 +12,11 @@ from run_sam_campaign import run
 
 
 class SupervisorTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        # The supervisor only accepts campaigns inside this build folder.
+        Path('build-patch_detection').mkdir(exist_ok=True)
+
     def fixture(self,root):
         data={'deadline_unix':time.time()+600,'jobs':[],'sleep_on_completion':True,
               'cancel_sleep_flag':str(root/'cancel-sleep.flag'),'inhibit_sleep_flag':str(root/'inhibit.flag'),
@@ -32,6 +40,7 @@ class SupervisorTests(unittest.TestCase):
                 result=run(path)
             self.assertEqual(result['sleep'],'deferred_other_compute');suspend.assert_not_called();foreign.kill.assert_not_called()
 
+    @unittest.skipUnless(sys.platform == 'win32', 'the sleep request runs PowerShell on Windows')
     def test_idle_machine_requests_authorized_sleep(self):
         with tempfile.TemporaryDirectory(dir='build-patch_detection') as tmp:
             path,_=self.fixture(Path(tmp))
