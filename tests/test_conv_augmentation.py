@@ -1,3 +1,5 @@
+from optional_dependencies import require
+require('torch')
 import unittest
 import torch
 from conv_augmentation import augment, transform

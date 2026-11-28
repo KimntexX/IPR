@@ -1,3 +1,5 @@
+from optional_dependencies import require
+require('torch')
 import json
 from pathlib import Path
 import tempfile
