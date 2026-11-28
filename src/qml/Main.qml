@@ -206,10 +206,12 @@ ApplicationWindow {
                 visible: imageEditor.hasImage
                 picking: settingsView.pointColorPicking
                 cropEditing: panelTabs.currentKey === "panelTabGeometry"
-                maskShape: masksView.visible ? masksView.currentShape : retouchView.visible ? retouchView.currentShape : null
+                maskShape: masksView.visible ? masksView.overlayShape : retouchView.visible ? retouchView.overlayShape : null
                 maskBrushSize: retouchView.visible ? retouchView.brushSize : masksView.brushSize
                 onMaskShapeEdited: (values) => (retouchView.visible ? retouchView : masksView).applyShape(values)
                 onMaskStrokeDrawn: (points) => (retouchView.visible ? retouchView : masksView).applyStroke(points)
+                onMaskObjectClicked: (x, y, positive) =>
+                    (retouchView.visible ? retouchView : masksView).applyObjectClick(x, y, positive)
                 geometry: imageEditor.geometry
                 showGeometryGrid: geometryView.showGrid
                 onCropEdited: (x, y, width, height) => imageEditor.setGeometryCrop(x, y, width, height)

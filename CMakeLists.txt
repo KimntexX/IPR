@@ -587,6 +587,16 @@ if(BUILD_TESTING)
         add_test(NAME segmentationModelRefinement COMMAND segmentationModelTests "${IPR_SEGMENTATION_MODEL_DIR}")
         set_tests_properties(segmentationModelRefinement PROPERTIES LABELS "integration;detection" TIMEOUT 300)
     endif()
+    # Choosing an object by clicks in the editor (B6): the refusal without the model, and with
+    # the shipped model a retouch and a mask from a click.
+    ipr_add_test(editorObjectSelectionTests tests/editor_object_selection_test.cpp)
+    target_compile_definitions(editorObjectSelectionTests PRIVATE
+        SEGMENTATION_MANIFEST="${CMAKE_SOURCE_DIR}/packaging/segmentation-model.json")
+    set_tests_properties(editorObjectSelectionTests PROPERTIES LABELS "unit;detection;retouch" TIMEOUT 120)
+    if(IPR_ENABLE_ONNX_RUNTIME AND IPR_SEGMENTATION_MODEL_DIR)
+        add_test(NAME editorObjectSelection COMMAND editorObjectSelectionTests "${IPR_SEGMENTATION_MODEL_DIR}")
+        set_tests_properties(editorObjectSelection PROPERTIES LABELS "integration;detection;retouch" TIMEOUT 600)
+    endif()
     # Manual check: RAW files decoded with the network, their noise law qualified or estimated.
     add_executable(neuralEstimatedDecodeProbe EXCLUDE_FROM_ALL tests/neural_estimated_decode_probe.cpp)
     target_link_libraries(neuralEstimatedDecodeProbe PRIVATE iprEngine)

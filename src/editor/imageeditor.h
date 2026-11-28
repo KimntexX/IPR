@@ -424,16 +424,16 @@ public:
     // Widening of a retouch's object, a share of the canvas's long side.
     Q_INVOKABLE void setRetouchObjectMargin(int retouch, double margin);
     // Choosing an object by clicks (B6), with the detection model. A selection adds an object
-    // shape to a mask, or makes a new retouch of that kind ("remove", "heal" or "clone") whose
-    // zone is the object. Nothing changes before applyObjectSelection.
+    // shape to a mask (-1: a new mask), or makes a new retouch of that kind ("remove", "heal" or
+    // "clone") whose zone is the object. Nothing changes before applyObjectSelection.
     Q_INVOKABLE bool beginObjectSelection(int mask);
     Q_INVOKABLE bool beginObjectRetouch(const QString &kind);
     // x, y: normalized coordinates of the selection's canvas (the mask's, or the current one
     // for a retouch); positive keeps the region, negative excludes it.
     Q_INVOKABLE void addObjectSelectionClick(double x, double y, bool positive);
     Q_INVOKABLE void undoObjectSelectionClick();
-    // combine: "add" or "subtract" for a mask; ignored for a retouch. The index of the new
-    // retouch, or of the mask, -1 when refused.
+    // combine: "add", "subtract" or "intersect" for a shape added to a mask; ignored for a new
+    // mask or a retouch. The index of the mask or of the new retouch, -1 when refused.
     Q_INVOKABLE int applyObjectSelection(const QString &combine = QStringLiteral("add"));
     Q_INVOKABLE void cancelObjectSelection();
     QString objectSelectionTarget() const;

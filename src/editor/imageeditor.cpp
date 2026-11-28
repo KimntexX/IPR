@@ -2031,7 +2031,8 @@ bool ImageEditor::commitLocalMasks(LocalAdjustments::Masks next)
 int ImageEditor::addLocalMask(const QString &kind)
 {
     LocalAdjustments::Shape shape;
-    if (!LocalAdjustments::kindNamed(kind, shape.kind) || shape.kind == LocalAdjustments::Kind::RasterCorrection)
+    if (!LocalAdjustments::kindNamed(kind, shape.kind) || shape.kind == LocalAdjustments::Kind::RasterCorrection ||
+        shape.kind == LocalAdjustments::Kind::Object)
         return -1;
     if (shape.kind == LocalAdjustments::Kind::Triangle || shape.kind == LocalAdjustments::Kind::Trapezoid)
         shape.diffusion = 0.7f;
@@ -2119,7 +2120,7 @@ int ImageEditor::addLocalMaskShape(int mask, const QString &kind, const QString 
 {
     LocalAdjustments::Shape shape;
     if (mask < 0 || mask >= int(m_settings.localMasks.size()) || !LocalAdjustments::kindNamed(kind, shape.kind) ||
-        shape.kind == LocalAdjustments::Kind::RasterCorrection ||
+        shape.kind == LocalAdjustments::Kind::RasterCorrection || shape.kind == LocalAdjustments::Kind::Object ||
         !LocalAdjustments::combineNamed(combine, shape.combine))
         return -1;
     if (shape.kind == LocalAdjustments::Kind::Triangle || shape.kind == LocalAdjustments::Kind::Trapezoid)
@@ -2312,9 +2313,11 @@ QString ImageEditor::objectSelectionTarget() const
 bool ImageEditor::beginObjectSelection(int mask)
 {
     cancelObjectSelection();
-    if (mask < 0 || mask >= int(m_settings.localMasks.size()))
+    if (mask < -1 || mask >= int(m_settings.localMasks.size()))
         return false;
     m_objectMask = mask;
+    if (mask < 0)   // a new mask, on the current canvas
+        return startObjectSelection(ObjectTarget::Mask, m_settings.geometry);
     m_objectMaskBase = m_settings.localMasks[size_t(mask)];
     return startObjectSelection(ObjectTarget::Mask, m_objectMaskBase.frame);
 }
@@ -2490,7 +2493,7 @@ int ImageEditor::applyObjectSelection(const QString &combine)
     clearObjectSelection();
     int result = -1;
     if (target == ObjectTarget::Mask) {
-        if (mask < 0 || mask >= int(m_settings.localMasks.size()) || !(m_settings.localMasks[size_t(mask)] == base)) {
+        if (mask >= int(m_settings.localMasks.size()) || (mask >= 0 && !(m_settings.localMasks[size_t(mask)] == base))) {
             m_objectMessage = tr("Le masque a changé pendant la sélection : choisissez l'objet de nouveau.");
             refreshMaskRefinementPreview();
             emit objectSelectionChanged();
@@ -2498,15 +2501,25 @@ int ImageEditor::applyObjectSelection(const QString &combine)
         }
         LocalAdjustments::Shape shape;
         shape.kind = LocalAdjustments::Kind::Object;
-        shape.combine = combine == QStringLiteral("subtract") ? LocalAdjustments::Combine::Subtract
-                                                              : LocalAdjustments::Combine::Add;
+        if (!LocalAdjustments::combineNamed(combine, shape.combine))
+            shape.combine = LocalAdjustments::Combine::Add;
         shape.objectAsset = name;
         shape.objectClicks = clicks;
         shape.objectPixels = pixels;
         auto next = m_settings.localMasks;
-        next[size_t(mask)].shapes.push_back(std::move(shape));
+        const int index = mask >= 0 ? mask : int(next.size());
+        if (mask < 0) {
+            LocalAdjustments::Mask created;
+            created.frame = frame;
+            created.name = tr("Masque %1").arg(next.size() + 1);
+            shape.combine = LocalAdjustments::Combine::Add;
+            created.shapes.push_back(std::move(shape));
+            next.push_back(std::move(created));
+        } else {
+            next[size_t(mask)].shapes.push_back(std::move(shape));
+        }
         if (commitLocalMasks(std::move(next)))
-            result = mask;
+            result = index;
     } else {
         Retouch::Operation operation;
         operation.frame = frame;
@@ -3873,13 +3886,19 @@ void ImageEditor::startRender()
     if (m_objectProposal) {
         // A name per proposal: the render's caches tell one proposal from the next.
         const QString proposal = QStringLiteral("proposal-%1").arg(m_objectProposalSerial);
+        LocalAdjustments::Shape shape;
+        shape.kind = LocalAdjustments::Kind::Object;
+        shape.objectAsset = proposal;
+        shape.objectPixels = m_objectProposal;
         if (m_objectTarget == ObjectTarget::Mask && m_objectMask >= 0 && m_objectMask < int(settings.localMasks.size())) {
-            LocalAdjustments::Shape shape;
-            shape.kind = LocalAdjustments::Kind::Object;
-            shape.objectAsset = proposal;
-            shape.objectPixels = m_objectProposal;
             settings.localMasks[size_t(m_objectMask)].shapes.push_back(std::move(shape));
             objectMaskOverlay = m_objectMask;
+        } else if (m_objectTarget == ObjectTarget::Mask && m_objectMask < 0) {
+            LocalAdjustments::Mask created;   // no values yet: only its zone shows
+            created.frame = m_objectFrame;
+            created.shapes.push_back(std::move(shape));
+            settings.localMasks.push_back(std::move(created));
+            objectMaskOverlay = int(settings.localMasks.size()) - 1;
         } else if (m_objectTarget == ObjectTarget::Retouch) {
             Retouch::Operation operation;
             operation.frame = m_objectFrame;
