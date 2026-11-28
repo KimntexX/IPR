@@ -419,6 +419,9 @@ Travaux transverses livrés :
 B6 attend le masque issu d'un modèle (D4). B9 n'est pas lancé : il attend la
 disponibilité de Codex ou de Claude après ces chantiers.
 
+La [feuille de route stable v1.Y.X](roadmap-stable.md) planifie les travaux
+de distribution et de qualification des boîtiers au-delà de la bêta.
+
 Pour la stable `v1`, déjà suivis : installeur ([#33](https://github.com/KimntexX/IPR/issues/33)),
 qualification du bruit des boîtiers et son envoi au projet
 ([#34](https://github.com/KimntexX/IPR/issues/34), [#35](https://github.com/KimntexX/IPR/issues/35)),

@@ -1,0 +1,188 @@
+# Feuille de route stable — IPR v1.Y.X
+
+**État au 28 novembre 2026.** Le plan s'appuie sur `origin/dev` à `ade9862`,
+le tag bêta `v0.8.145-beta`, la matrice de validation et les issues ouvertes.
+Le candidat de détourage accepté pour la bêta est sur `patch_detection`
+(`a2df067`), avec la parité ONNX sur guides synthétiques. Son intégration dans
+le moteur unifié relève encore de la bêta. Les améliorations de qualité sur
+gestes réels entrent dans ce plan.
+
+[Feuille de route bêta](roadmap-beta.md) ·
+[Matrice de validation](../validation/matrice-validation.md) ·
+[Dépôt et versions publiées](https://github.com/KimntexX/IPR/releases)
+
+## 1. État des lieux hors lots bêta
+
+| Sujet | Disponible aujourd'hui | Travail restant pour la stable |
+| --- | --- | --- |
+| Téléchargement public et mises à jour | Releases GitHub, archives et empreintes produites par la chaîne de publication | Page de téléchargement FR/EN, récapitulatif des versions, compatibilité, liens et empreintes vérifiés, contrôle de mise à jour désactivable. [#36](https://github.com/KimntexX/IPR/issues/36) |
+| Installation Windows | Installateur Inno Setup par utilisateur dans la CI, avec procédure de vérification du cycle de vie. ZIP autonome disponible. | Recette sur Windows vierge et après mise à niveau, chemins Unicode, signature de distribution, installation et vérification des modèles livrés, récupération documentée après échec. [#33](https://github.com/KimntexX/IPR/issues/33) |
+| Compatibilité Linux et macOS | Standalone Linux ciblant Ubuntu 24.04 selon la documentation du paquet. Travail de déploiement macOS ouvert. | Périmètre exact par distribution et architecture, essai sur machine propre, validation du paquet macOS et signature/notarisation pour sa publication. [Paquets](../../packaging/README.md) · [#20](https://github.com/KimntexX/IPR/issues/20) |
+| Bruit des boîtiers | Catalogue livré pour le R6 Mark III, estimateur à partir d'une photo compatible et indication « estimée » pour le parcours neuronal. Le script `build_noise_laws.py` convertit un banc de mesures déjà calculé. | Assistant local de prise de vues et qualification, loi réutilisable par boîtier et mode RAW, seuils de refus, deuxième boîtier CR2 qualifié, consommateur déclaré pour chaque débruiteur. [#32](https://github.com/KimntexX/IPR/issues/32) · [#34](https://github.com/KimntexX/IPR/issues/34) · [#35](https://github.com/KimntexX/IPR/issues/35) |
+| Profils couleur et optiques | Calibration RAW et moteur DCP/LCP. Profils couleur Adobe lus localement dans la bêta. | Profils IPR mesurés sur mire pour les boîtiers retenus, parcours utilisateur de création, validation sur scènes réservées et décision de distribution des corrections optiques. [#26](https://github.com/KimntexX/IPR/issues/26) · [#38](https://github.com/KimntexX/IPR/issues/38) · [#39](https://github.com/KimntexX/IPR/issues/39) |
+| Documentation, interface et support | Manuels, documentation technique et matrice de validation. | Interface FR/EN, sélecteur de langue, messages d'erreur et mémos d'aide traduits, manuels synchronisés avec le build livré et procédure de diagnostic partageable à la demande. [#17](https://github.com/KimntexX/IPR/issues/17) · [#37](https://github.com/KimntexX/IPR/issues/37) |
+| Interopérabilité et robustesse du rendu | Export DNG ouvert dans Lightroom. Preuves de non-régression et matrices existantes. | Mesurer ouverture et rendu dans Photoshop et DxO si annoncés, éprouver migration des recettes et actifs, traitement annulé et disque plein. Publier la portée constatée. [#9](https://github.com/KimntexX/IPR/issues/9) · [#21](https://github.com/KimntexX/IPR/issues/21) · [#40](https://github.com/KimntexX/IPR/issues/40) |
+
+## 2. Périmètre proposé pour la première stable
+
+- **Windows x64 en priorité**, avec installateur et ZIP portable. Maintenir
+  Linux dans la première stable si son paquet passe la recette sur la cible
+  annoncée. Décider séparément pour macOS Apple Silicon et Intel, selon les
+  preuves disponibles et la capacité à tenir le support.
+- **Valider tous les panneaux livrés sur les boîtiers effectivement détenus
+  et retenus**, avec accord de l'utilisateur avant le premier tag stable.
+  Démarrer la campagne par R6 Mark III (CR3) et 60D (CR2). Vérifier le statut
+  du R7, déjà présent dans des campagnes. L'issue des profils cite le 2000D
+  et le 6D Mark II à réception de leurs corpus. Garder le R5 comme extension
+  de corpus annoncée, à reclasser dans le périmètre si confirmé.
+- Figer par boîtier les modes réels à couvrir (RAW complet, C-RAW ou autres
+  variantes disponibles), les plages ISO, les objectifs témoins et les
+  panneaux utilisables. La validation d'un RAW par le décodeur, l'existence
+  d'un profil couleur et la qualification du bruit donnent trois preuves
+  distinctes.
+- Livrer les profils couleur IPR et l'assistant de qualification locale du
+  bruit. Conserver le classique comme parcours de référence lorsque
+  l'accélération ou le modèle neuronal compatible manque. Mesurer le rendu
+  sur la machine de référence, puis vérifier le parcours de base sur une
+  configuration moins équipée.
+
+Au jalon de cadrage, inscrire dans la matrice le périmètre confirmé et les
+preuves requises par cellule. Chaque restriction visible (format, mode RAW,
+plateforme, accélération, export tiers) doit être cohérente dans l'IHM, le
+manuel et la page de téléchargement.
+
+## 3. Assistant de qualification du bruit
+
+### Parcours de l'utilisateur
+
+1. Lancer **Qualifier le bruit d'un boîtier** dans l'application. L'assistant
+   présente le protocole et demande un dossier de RAW. Il détecte marque,
+   modèle, mode RAW et ISO, puis affiche les séries trouvées et manquantes.
+2. À chaque ISO à qualifier, fournir **8 noirs bouchon fermé** et des paires
+   d'aplats uniformes à **7 à 8 niveaux d'exposition** utilisables. Décrire
+   la lumière continue stable, le cadrage fixe et les réglages de boîtier
+   à désactiver. Reporter les seuils et exceptions dans le protocole,
+   avec liste des prises à refaire en cas de dérive.
+3. Lancer le calcul local en tâche annulable. Afficher les mesures retenues,
+   la couverture ISO, les clichés refusés et les raisons. Prévoir une
+   validation sur des noirs et aplats réservés et, pour le rendu neuronal,
+   des scènes réelles avec détails fins et ombres.
+4. Enregistrer un **profil de bruit local** après réussite des contrôles.
+   Afficher sa provenance et ses limites. Permettre son import, son export
+   et sa désactivation. Le moteur reconstitue la carte de bruit $\sigma$ de chaque
+   photo en fonction de son signal.
+
+### Moteur et preuves
+
+- Exploiter la mosaïque après soustraction du noir, avant dématriçage. Pour
+  chaque position CFA Bayer et ISO, ajuster la loi de variance
+  $\sigma^2(s)=a\max(s,0)+b$. Utiliser l'écart des paires éclairées pour
+  estimer la variance temporelle en contrôlant le décalage d'exposition.
+  Les noirs fournissent une mesure indépendante de la variance de lecture.
+  Vérifier aussi la structure des résidus et les écarts entre modes RAW.
+- Contrôler homogénéité, dérive, saturation, répétitions, nombre de niveaux
+  admissibles, validité de l'ajustement et incertitude. Vérifier les unités
+  à la frontière entre DN capteur et signal normalisé. Interpoler seulement
+  dans une plage qualifiée et compatible. Documenter la limite du modèle
+  pour le bruit fixe ou corrélé.
+- Identifier la source de loi utilisée par photo avec les statuts **catalogue
+  IPR**, **profil local**, **estimation sur la photo** ou **indisponible**.
+  Définir et tester la priorité entre loi officielle et locale, avec
+  résolution par boîtier, mode et ISO. En cas d'échec d'une qualification,
+  préserver le profil précédent. Si le RAW est incompatible, afficher la
+  raison et conserver le traitement de base disponible pour ce format.
+- Tester d'abord la reproductibilité du R6 Mark III, puis le transfert au
+  60D. Comparer l'estimateur sur photo, la loi locale et la loi de référence
+  sur des captures réservées. Mesurer le rendu, les résidus et la latence
+  dans IPR. Raccorder chaque consommateur du classique et du neuronal après
+  avoir vérifié qu'il interprète correctement la loi.
+- Prévoir un rapport JSON versionné pour les mesures de qualification.
+  Pour la première stable, le partage volontaire d'un export
+  distinct, prévisualisé par l'utilisateur, via un formulaire GitHub et
+  l'intégration après revue sont proposés. Le paquet de partage contient les paramètres,
+  mesures agrégées et informations techniques requises. Les RAW, les
+  chemins personnels, les numéros de série et la localisation restent
+  sur le poste. Le générateur local fonctionne hors ligne.
+
+[Protocole bruit](../validation/protocols/protocole-bruit.md) ·
+[Qualification](https://github.com/KimntexX/IPR/issues/34) ·
+[Contribution au catalogue](https://github.com/KimntexX/IPR/issues/35)
+
+## 4. Distribution, installation et mise à jour
+
+**Site.** Préparer un site statique FR/EN sur GitHub Pages. Il présente IPR,
+les captures, les versions stables et bêta, les prérequis par OS et les boîtiers
+qualifiés. Il pointe vers les artefacts de la release GitHub correspondante
+avec taille, version et SHA-256. À la publication autorisée, générer le manifeste
+de mise à jour depuis la release qualifiée. Le bouton **Vérifier les mises à
+jour** et la vérification périodique activable utilisent ce manifeste sur
+HTTPS. L'utilisateur choisit quand télécharger et installer. Vérifier
+en CI les liens, les empreintes et la séparation des canaux.
+
+**Windows.** Garder Inno Setup. Préparer la signature horodatée de
+l'installateur et de l'exécutable avant production des empreintes. Vérifier
+installation, lancement, mise à niveau et désinstallation sur une machine
+vierge avec un compte standard, un chemin avec accents et une version
+précédente. Préserver préférences, profils, sources, recettes et actifs
+`.ipr-data`. Les associations de fichiers restent facultatives.
+Éprouver l'ouverture et un export hors ligne avec les bibliothèques,
+configurations et modèles effectivement fournis. Préserver le ZIP portable.
+
+**Publication.** Conserver les deux barrières de la promotion actuelle
+(CI complète sur le SHA `dev` et CI production verte sur le SHA `main`
+exact). Tracer le code, les assets, les notices et les résultats de la
+recette du candidat. Auditer la licence IPR déjà déclarée
+(`AGPL-3.0-or-later`), les notices des dépendances et la provenance des
+poids et profils effectivement distribués. Ouvrir une procédure de support
+avec version, OS et journal que l'utilisateur peut relire avant partage.
+
+[Build Windows](build-windows-standalone.md) ·
+[CI et paquets](ci-et-build-multiplateforme.md) ·
+[Installeur](https://github.com/KimntexX/IPR/issues/33) ·
+[Site et mises à jour](https://github.com/KimntexX/IPR/issues/36)
+
+## 5. Jalons et dépendances
+
+Les durées sont des **estimations de travail par lot**, à compter de son
+démarrage. Plusieurs lots se chevauchent. Les délais de prise de vue, de
+signature et d'accès aux machines de recette restent à fixer.
+
+| Jalon | Durée indicative | Dépendances et résultat vérifiable |
+| --- | --- | --- |
+| **S0 · Cadrer la v1** | 1 semaine | Confirmer les boîtiers, variantes RAW, plateformes, corpus et machine de référence. Relever le statut des issues à partir du candidat bêta. Figer la matrice des essais et les critères par panneau. |
+| **S1 · Qualifier la distribution** | 2 à 4 semaines | En parallèle de S2/S3. Stabiliser l'installateur Windows, obtenir le moyen de signature, construire le site FR/EN et relier son manifeste à une release de recette. Démarrer la localisation du logiciel en parallèle. |
+| **S2 · Qualifier le bruit** | 3 à 6 semaines | Après cadrage des captures et du contrat CFA. Livrer le calcul local sur dossier RAW, la preuve indépendante R6 Mark III/60D et le branchement des profils dans IPR. Qualifier le format de contribution après le profil local. |
+| **S3 · Qualifier la couleur** | 4 à 8 semaines | Après acquisition des mires et scènes réservées. Calculer, publier et qualifier les profils IPR du périmètre confirmé, créer l'assistant de calibration couleur et décider du parcours optique. [Autonomie des profils](references/etude-autonomie-profils-camera.md) |
+| **S4 · Stabiliser les usages** | 2 à 4 semaines | Dès qu'un candidat bêta intégrable est disponible, puis rejouer après S2/S3. Qualifier migration, historique et exports, essais sur machine propre et recette photographique par panneau. Évaluer le détourage sur gestes réels relus et figés. Examiner la cible de 85 % séparément par type de geste et contrôler les débordements et détails fins. |
+| **S5 · Livrer la première stable** | 1 à 2 semaines | Après S1 à S4 et clôture des défauts bloquants dans la matrice. Produire un candidat de release, vérifier installeur, profils, modèles, export et pages FR/EN sur les artefacts exacts. Obtenir l'accord utilisateur, promouvoir puis publier. |
+
+Le chemin critique passe par les captures et mires, les profils bruit et
+couleur, puis la validation photographique sur les boîtiers retenus avant
+le candidat final. Avec les corpus disponibles et les lots en parallèle,
+l'enveloppe indicative est de **8 à 15 semaines**. L'installateur et le site
+peuvent avancer pendant l'acquisition des corpus. Le rattachement d'un
+numéro `v1.Y.X` intervient à la livraison
+validée. Après la première stable, `Y` suit les livraisons fonctionnelles
+et `X` les correctifs.
+
+## 6. Évolutions proposées après la première stable
+
+- Poursuivre les décodeurs Canon propres par priorité CR3/R6 Mark III puis
+  CR2/60D, puis R5 et 6D Mark II. Qualifier les modes complets et compressés
+  pris en charge et la parité à `unpack()`. Garder LibRaw disponible pour
+  les autres marques. Réexaminer cette priorité au jalon S0 si un défaut
+  de décodage empêche la validation d'un boîtier retenu.
+  [Roadmap décodeurs RAW](roadmap-decodeurs-raw.md)
+- Étendre progressivement la segmentation à la détection automatique
+  d'objets, puis au guidage textuel, suivant le chantier B5. Planifier les
+  raffinements lourds et l'extension de corpus par familles après les
+  mesures sur le lot indépendant.
+- Étendre la couverture au-delà de la première matrice d'OS et de boîtiers.
+  Qualifier les accélérateurs additionnels, les corrections optiques IPR,
+  la gestion avancée des profils écran et les variantes d'exports HDR
+  selon leurs propres preuves.
+  [Affichage ICC](gestion-couleurs-affichage.md) ·
+  [Fusion HDR](fusion-hdr.md)
+
+La planification de ces évolutions reste subordonnée au périmètre confirmé
+au jalon S0 et à la validation des fonctions livrées.
