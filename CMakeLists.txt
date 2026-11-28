@@ -387,6 +387,34 @@ if(IPR_ENABLE_ONNX_RUNTIME AND IPR_NEURAL_MODEL)
         COMMAND ${CMAKE_COMMAND} -E copy_if_different "${IPR_NEURAL_MODEL}"
             "$<TARGET_FILE_DIR:appIPR>/models/${ipr_model_id}.onnx")
 endif()
+# Object detection model (B5): a folder holding encoder.onnx and decoder.onnx, checked against
+# packaging/segmentation-model.json and installed under its identifier (SegmentationService).
+set(IPR_SEGMENTATION_MODEL_DIR "" CACHE PATH "Folder of the shipped segmentation model (encoder.onnx, decoder.onnx)")
+if(IPR_ENABLE_ONNX_RUNTIME AND IPR_SEGMENTATION_MODEL_DIR)
+    file(READ "${CMAKE_CURRENT_SOURCE_DIR}/packaging/segmentation-model.json" ipr_segmentation_manifest)
+    string(JSON ipr_segmentation_id GET "${ipr_segmentation_manifest}" model_id)
+    if(NOT ipr_segmentation_id MATCHES "^[A-Za-z0-9][A-Za-z0-9._-]*$")
+        message(FATAL_ERROR "packaging/segmentation-model.json names no valid model")
+    endif()
+    foreach(part IN ITEMS encoder decoder)
+        string(JSON ipr_segmentation_sha GET "${ipr_segmentation_manifest}" "${part}_sha256")
+        file(SHA256 "${IPR_SEGMENTATION_MODEL_DIR}/${part}.onnx" ipr_actual_segmentation_sha)
+        if(NOT ipr_actual_segmentation_sha STREQUAL ipr_segmentation_sha)
+            message(FATAL_ERROR "Segmentation ${part} SHA-256 does not match packaging/segmentation-model.json")
+        endif()
+        if(APPLE)
+            set(ipr_segmentation_destination "appIPR.app/Contents/MacOS/models")
+        else()
+            set(ipr_segmentation_destination "${CMAKE_INSTALL_BINDIR}/models")
+        endif()
+        install(FILES "${IPR_SEGMENTATION_MODEL_DIR}/${part}.onnx" DESTINATION "${ipr_segmentation_destination}"
+            RENAME "${ipr_segmentation_id}-${part}.onnx" COMPONENT SegmentationModel)
+        add_custom_command(TARGET appIPR POST_BUILD
+            COMMAND ${CMAKE_COMMAND} -E make_directory "$<TARGET_FILE_DIR:appIPR>/models"
+            COMMAND ${CMAKE_COMMAND} -E copy_if_different "${IPR_SEGMENTATION_MODEL_DIR}/${part}.onnx"
+                "$<TARGET_FILE_DIR:appIPR>/models/${ipr_segmentation_id}-${part}.onnx")
+    endforeach()
+endif()
 if(APPLE)
     set(IPR_TOOL_DESTINATION "appIPR.app/Contents/MacOS")
     set(IPR_DATA_DESTINATION "appIPR.app/Contents/Resources")

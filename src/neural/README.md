@@ -153,9 +153,14 @@ moteur (DirectML ou CPU) après la première analyse. Le modèle livré est déc
 par `packaging/segmentation-model.json` (identifiant et SHA-256 de l'encodeur
 et du décodeur, contrat d'entrées et de sorties) et installé sous
 `<appdir>/models/<id>-encoder.onnx` et `-decoder.onnx` ; ses empreintes sont
-vérifiées au premier usage, hors du fil de l'interface. Tant que le manifeste
-ne nomme aucun modèle (`awaiting_model`, en attente du candidat de Codex), seul
-un dossier de développement contenant `encoder.onnx` et `decoder.onnx` peut être
-utilisé : clé INI `segmentation/modelDir` ou variable
-`IPR_SEGMENTATION_MODEL_DIR`, annoncé comme non vérifié. Inférence sur au plus
+vérifiées au premier usage, hors du fil de l'interface. Le modèle de la bêta
+est `sam21-tiny-ipr-2718-step8192` (SAM 2.1 tiny, têtes adaptées par Codex,
+graine 2718, 8 192 pas ;
+[preuve](../../docs/validation/raw/b5-beta-adapted-sam-onnx-v001-20261128T094133Z.json)).
+À la construction, `-DIPR_SEGMENTATION_MODEL_DIR=<dossier>` (fichiers
+`encoder.onnx` et `decoder.onnx`) vérifie les empreintes du manifeste et copie le
+modèle sous son identifiant, à côté de l'exécutable et dans l'installation. Un
+dossier de développement (clé INI `segmentation/modelDir` ou variable
+`IPR_SEGMENTATION_MODEL_DIR` à l'exécution) remplace le modèle livré, annoncé
+comme non vérifié. Inférence sur au plus
 8 fils, un fil laissé à l'interface.
