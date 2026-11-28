@@ -58,6 +58,23 @@ may be out of place. The final message tells the share of invented pixels.
 Hand-held, a close foreground moves from one photo to the next: the seams run where it shows
 least as far as they can, but turn around the camera rather than around yourself.
 
+\section{Merging exposures into an HDR image}
+Select several photos of the same scene at different exposures in the filmstrip.
+In \emph{Assembler} (Assemble), choose \emph{Fusion HDR} (HDR merge) and check
+the reference photo. For a first sequence, keep framing, aperture and ISO
+fixed and vary shutter speed.
+
+Under \emph{Mouvement} (Motion), choose \emph{Supprimer les fantômes}
+(Remove ghosts) when elements move or \emph{Garder toutes les vues}
+(Keep all frames) for a static scene. Click \emph{Assembler} and inspect the
+result, especially around moving edges. \emph{Annuler} (Cancel) stops the
+calculation without changing the original photos.
+
+Export a DNG to continue editing in IPR. The first render may clip highlights
+that the file still contains. If that happens, lower \emph{Exposition}
+(Exposure) to recover them. The \emph{Hautes lumières} (Highlights) slider
+acts later in the rendering pipeline.
+
 \section{Photographing the Moon}
 A small subject on an empty background, like the Moon, gets one more treatment. The
 deformations of the atmosphere are corrected on the subject, and only the sharpest half
