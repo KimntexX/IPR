@@ -1,0 +1,40 @@
+{
+    "schema_version":  1,
+    "created_utc":  "20261124T200223Z",
+    "guides":  "build-patch_detection/guided-cnn-expanded-20261122T111132Z/expanded-guides.json",
+    "manual":  "docs/validation/raw/b5-guided-cutout-manual-v001-20261121T112612Z.json",
+    "classical":  "build-patch_detection/guided-cnn-expanded-20261122T111132Z/expanded-broad-paint.json",
+    "hashes":  {
+                   "build-patch_detection/guided-cnn-expanded-20261122T111132Z/expanded-guides.json":  "6fcbbe3a6dcf6bd6b6a11d975a4678048fd02c2652d7df7750e6aa0b630a4181",
+                   "docs/validation/raw/b5-guided-cutout-manual-v001-20261121T112612Z.json":  "40ef83ac3d2b1fb36f7238f685711e690557896d4e5e74a7bd3e4f3541c92446",
+                   "build-patch_detection/guided-cnn-expanded-20261122T111132Z/expanded-broad-paint.json":  "74c938db9be7f817209ec190274e82580e604dc71a5c24cf8f533fde653c5903",
+                   "tests/guided_cutout_cnn.py":  "c09575667e41533b99ee4ff9295f164161db3c8294a1a7c44f0a7a6a4b871a92",
+                   "tests/study_guided_cutout_cnn.py":  "0d2aa5ea785c0329a359d708655c9c929f1642a5d6e847a29b3a0763906ab99a",
+                   "tests/study_guided_cutout_classical.py":  "99913d9b4fa6fcf180647c3e47725a8e66d948d7f471c3ede8373514852671c2",
+                   "tests/prepare_guided_cutout.py":  "b28e28c7be23f1d07f057121b2be0a597506a0acbf1994c0334a08eadff33976",
+                   "tests/click_segmentation.py":  "cc729144d4b1991c10e8b2d712b902a874cfed91c934557f653badf9ffe5ad23",
+                   "tests/segmentation_annotation.py":  "118ac6c39de0f869581a4b8d03ddf53e44e13fa36b4667f22cdcdb73ae855b61"
+               },
+    "seed":  1729,
+    "steps":  2048,
+    "batch":  4,
+    "learning_rate":  0.0008,
+    "max_seconds":  1200,
+    "band_radius":  64,
+    "boundary_weight":  0,
+    "preservation_weights":  [
+                                 2,
+                                 4
+                             ],
+    "overview_context":  true,
+    "final_checkpoint_only":  true,
+    "excluded_source_stems":  [
+                                  "6V1A9539"
+                              ],
+    "excluded_leakage_groups":  [
+                                    "Canon EOS R6 Mark III|2026-10-13"
+                                ],
+    "assets":  "build-patch_detection/guided-boundary-supervision-20261124T200223Z/mask",
+    "result":  "docs/validation/raw/b5-guided-cutout-boundary-supervision-mask-result-v001-20261124T200223Z.json",
+    "purpose":  "Paired first screen. Same training split, initialization, data draws, native tiles and context. Only the auxiliary boundary loss changes."
+}

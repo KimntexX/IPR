@@ -1,0 +1,2451 @@
+{
+  "schema_version": 2,
+  "created_utc": "2026-11-20T14:34:52.124230+00:00",
+  "guide_sha256": "1d8fd150a48b3156844ee4fdc0a25725034c3ff8cf76a8c24f63a520b5fa9534",
+  "catalog_sha256": "049b150b9500d0e218f921137e7dac0438a1794bbdbff2c54b812e6d6af756bf",
+  "imported": true,
+  "records": [
+    {
+      "case_id": "88c44cf540ddb5f0bc95",
+      "object_id": "ae8063a8a9ad9b810f4e93fe2132ea5b",
+      "seed_id": "56fabc5ab07fc826f26b8a5cd2a4558f",
+      "mask": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\vision-person-refinement-20261120\\feedback-r3\\imported\\56fabc5ab07fc826f26b8a5cd2a4558f\\prediction-analysis.png",
+      "mask_sha256": "75bfff76fe06352341635075d59f1afad174dadb9b89fe8b17d0dd13143293d8",
+      "change_pixels": 17299,
+      "overlap_with_previous_iou": 0.9938107854259735,
+      "foreground_pixels": 1782294,
+      "uncertain_pixels": 45429,
+      "visual_vertices": 249,
+      "saved": {
+        "schema_version": 1,
+        "created_utc": "2026-11-20T14:34:30.135469+00:00",
+        "case_id": "88c44cf540ddb5f0bc95",
+        "object_id": "ae8063a8a9ad9b810f4e93fe2132ea5b",
+        "revision": 3,
+        "name": "Personne 1 gauche debout",
+        "difficulty": "bord-fin",
+        "session": "Canon EOS R7|2025-09-13",
+        "camera": "Canon EOS R7",
+        "split": "validation",
+        "source_sha256": "9cdd697a850b3c4831c4ec21a3d93021d8908152dcfd9a3aeaa9642ba3b1ae69",
+        "oriented_size": [
+          6960,
+          4640
+        ],
+        "entries": [
+          {
+            "kind": "click",
+            "label": 1,
+            "points": [
+              [
+                0.4,
+                0.5
+              ]
+            ]
+          }
+        ],
+        "points": [
+          [
+            0.4,
+            0.5
+          ]
+        ],
+        "labels": [
+          1
+        ],
+        "completed": false,
+        "mask_pixels": {
+          "background": 30466677,
+          "uncertain": 45429,
+          "foreground": 1782294
+        },
+        "origin": "AI preannotation; human correction and review recorded separately",
+        "independent_review": false,
+        "tool_sha256": "118ac6c39de0f869581a4b8d03ddf53e44e13fa36b4667f22cdcdb73ae855b61",
+        "ui_sha256": {
+          "index.html": "f29657e06d5df43ab7c8a1bf35feb529b3d55252f04955bd5d4baf2e6e136c98",
+          "app.js": "1d8edbe25949562bb5e424039dceda40d551ec2408c532abecc15118f2feeffd",
+          "style.css": "0d545f6a5e6adfea05800e70b64265cf866317d4ffa2342e3afc93cdc4538b34"
+        },
+        "corpus_schema_version": 1,
+        "category": "person",
+        "extent": "Personne visible seulement, cheveux, vêtements et équipement porté compris ; sans les voisins, sacs portés ni prise tenue. Brouillon IA à relire.",
+        "status": "preannotated_ai",
+        "human_verified": false,
+        "category_parent": null,
+        "reviewer": null,
+        "bbox_xyxy_exclusive": [
+          2560,
+          1221,
+          3372,
+          4636
+        ],
+        "leakage_group": "Canon EOS R7|2025-09-13",
+        "seed": {
+          "review_id": "56fabc5ab07fc826f26b8a5cd2a4558f",
+          "review_sha256": "3675331f14d6c36b8a0ff29e235200700c1791b858b25f7004ba5558d520fbec",
+          "prediction_sha256": "75bfff76fe06352341635075d59f1afad174dadb9b89fe8b17d0dd13143293d8",
+          "model_sha256": null,
+          "seed_analysis_size": [
+            6960,
+            4640
+          ],
+          "upsampled_not_full_resolution_truth": false,
+          "ai_preparation": {
+            "method": "codex_visual_native_v001",
+            "refinement": "user_feedback_visual_retrace_v003",
+            "model_identity": "Codex vision; exact runtime model version unavailable",
+            "candidate_model_used": false,
+            "image_generation_used": false,
+            "is_human_reference": false,
+            "guide_sha256": "1d8fd150a48b3156844ee4fdc0a25725034c3ff8cf76a8c24f63a520b5fa9534",
+            "tool_sha256": "76083df0a2806a4d6a325898bf6fe65c08db6c6ef4a263cc3524b96a7fb293ce",
+            "parent_revision": 2,
+            "parent_truth_sha256": "42400410ffa7384ea256d5bb91ee3204b91c2afc4cd2584aaadaf1d9a234463d",
+            "crop_provenance": {
+              "native_crop": [
+                2408,
+                1071,
+                3494,
+                4640
+              ],
+              "view_size": [
+                426,
+                1400
+              ],
+              "view_sha256": "a2979d65984d2d3ef7f130dca0d58d118abf5bfea52a66f0f12cd7270ba38c11"
+            },
+            "semantic_extent": "Personne visible seulement, cheveux, vêtements et équipement porté compris ; sans les voisins, sacs portés ni prise tenue. Brouillon IA à relire.",
+            "feedback_sha256": "10f826fd2a048b359c16513f860c79a909aabafd472c0e30868b772808b423ce",
+            "appearance_guidance": [],
+            "limitation": "Dense manual visual trace; human correction and review required."
+          }
+        },
+        "segmentation_eligible": false,
+        "semantic_label_known": true,
+        "corpus_tool_sha256": "17c20b7010190f5a829d5650d6926c05788f1aad55c3814aa23ecc63334d8c73",
+        "ai_preparation": {
+          "method": "codex_visual_native_v001",
+          "refinement": "user_feedback_visual_retrace_v003",
+          "model_identity": "Codex vision; exact runtime model version unavailable",
+          "candidate_model_used": false,
+          "image_generation_used": false,
+          "is_human_reference": false,
+          "guide_sha256": "1d8fd150a48b3156844ee4fdc0a25725034c3ff8cf76a8c24f63a520b5fa9534",
+          "tool_sha256": "76083df0a2806a4d6a325898bf6fe65c08db6c6ef4a263cc3524b96a7fb293ce",
+          "parent_revision": 2,
+          "parent_truth_sha256": "42400410ffa7384ea256d5bb91ee3204b91c2afc4cd2584aaadaf1d9a234463d",
+          "crop_provenance": {
+            "native_crop": [
+              2408,
+              1071,
+              3494,
+              4640
+            ],
+            "view_size": [
+              426,
+              1400
+            ],
+            "view_sha256": "a2979d65984d2d3ef7f130dca0d58d118abf5bfea52a66f0f12cd7270ba38c11"
+          },
+          "semantic_extent": "Personne visible seulement, cheveux, vêtements et équipement porté compris ; sans les voisins, sacs portés ni prise tenue. Brouillon IA à relire.",
+          "feedback_sha256": "10f826fd2a048b359c16513f860c79a909aabafd472c0e30868b772808b423ce",
+          "appearance_guidance": [],
+          "limitation": "Dense manual visual trace; human correction and review required."
+        },
+        "ai_assisted_reference": true,
+        "truth": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\c4a87374fb9c4004bf113e8bcbef80ff\\mask.png",
+        "truth_sha256": "75bfff76fe06352341635075d59f1afad174dadb9b89fe8b17d0dd13143293d8"
+      }
+    },
+    {
+      "case_id": "88c44cf540ddb5f0bc95",
+      "object_id": "564fd81923abfea37b3fe340453e65bd",
+      "seed_id": "f63f83b53e9ab27a085f1b0457c858f4",
+      "mask": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\vision-person-refinement-20261120\\feedback-r3\\imported\\f63f83b53e9ab27a085f1b0457c858f4\\prediction-analysis.png",
+      "mask_sha256": "cb40b9697d2fdb1f61575c1a0b22a0edd7ea516e5ccb9091c4dc749d8e873c0f",
+      "change_pixels": 85887,
+      "overlap_with_previous_iou": 0.9634281903726353,
+      "foreground_pixels": 1648661,
+      "uncertain_pixels": 55305,
+      "visual_vertices": 349,
+      "saved": {
+        "schema_version": 1,
+        "created_utc": "2026-11-20T14:34:33.688792+00:00",
+        "case_id": "88c44cf540ddb5f0bc95",
+        "object_id": "564fd81923abfea37b3fe340453e65bd",
+        "revision": 3,
+        "name": "Personne 4 bleu",
+        "difficulty": "bord-fin",
+        "session": "Canon EOS R7|2025-09-13",
+        "camera": "Canon EOS R7",
+        "split": "validation",
+        "source_sha256": "9cdd697a850b3c4831c4ec21a3d93021d8908152dcfd9a3aeaa9642ba3b1ae69",
+        "oriented_size": [
+          6960,
+          4640
+        ],
+        "entries": [
+          {
+            "kind": "click",
+            "label": 1,
+            "points": [
+              [
+                0.730028735632184,
+                0.5299568965517242
+              ]
+            ]
+          }
+        ],
+        "points": [
+          [
+            0.730028735632184,
+            0.5299568965517242
+          ]
+        ],
+        "labels": [
+          1
+        ],
+        "completed": false,
+        "mask_pixels": {
+          "background": 30590434,
+          "uncertain": 55305,
+          "foreground": 1648661
+        },
+        "origin": "AI preannotation; human correction and review recorded separately",
+        "independent_review": false,
+        "tool_sha256": "118ac6c39de0f869581a4b8d03ddf53e44e13fa36b4667f22cdcdb73ae855b61",
+        "ui_sha256": {
+          "index.html": "f29657e06d5df43ab7c8a1bf35feb529b3d55252f04955bd5d4baf2e6e136c98",
+          "app.js": "1d8edbe25949562bb5e424039dceda40d551ec2408c532abecc15118f2feeffd",
+          "style.css": "0d545f6a5e6adfea05800e70b64265cf866317d4ffa2342e3afc93cdc4538b34"
+        },
+        "corpus_schema_version": 1,
+        "category": "person",
+        "extent": "Personne visible seulement, cheveux, vêtements et équipement porté compris ; sans les voisins, sacs portés ni prise tenue. Brouillon IA à relire.",
+        "status": "preannotated_ai",
+        "human_verified": false,
+        "category_parent": null,
+        "reviewer": null,
+        "bbox_xyxy_exclusive": [
+          4532,
+          1568,
+          5591,
+          4640
+        ],
+        "leakage_group": "Canon EOS R7|2025-09-13",
+        "seed": {
+          "review_id": "f63f83b53e9ab27a085f1b0457c858f4",
+          "review_sha256": "60f2ee630ad8b1d0f7f57264c499fc22c5a9d01139e9283e2bc306ea7d327264",
+          "prediction_sha256": "cb40b9697d2fdb1f61575c1a0b22a0edd7ea516e5ccb9091c4dc749d8e873c0f",
+          "model_sha256": null,
+          "seed_analysis_size": [
+            6960,
+            4640
+          ],
+          "upsampled_not_full_resolution_truth": false,
+          "ai_preparation": {
+            "method": "codex_visual_native_v001",
+            "refinement": "user_feedback_visual_retrace_v003",
+            "model_identity": "Codex vision; exact runtime model version unavailable",
+            "candidate_model_used": false,
+            "image_generation_used": false,
+            "is_human_reference": false,
+            "guide_sha256": "1d8fd150a48b3156844ee4fdc0a25725034c3ff8cf76a8c24f63a520b5fa9534",
+            "tool_sha256": "76083df0a2806a4d6a325898bf6fe65c08db6c6ef4a263cc3524b96a7fb293ce",
+            "parent_revision": 2,
+            "parent_truth_sha256": "ba1e9618f5007857c8cf60cb0bc4e26546cd29325369d0ccbf700ac12f929389",
+            "crop_provenance": {
+              "native_crop": [
+                4412,
+                1437,
+                5728,
+                4640
+              ],
+              "view_size": [
+                575,
+                1400
+              ],
+              "view_sha256": "5af6a9e9d600684b8e528545886235364047511d4918d4b8fc3227545c120790"
+            },
+            "semantic_extent": "Personne visible seulement, cheveux, vêtements et équipement porté compris ; sans les voisins, sacs portés ni prise tenue. Brouillon IA à relire.",
+            "feedback_sha256": "10f826fd2a048b359c16513f860c79a909aabafd472c0e30868b772808b423ce",
+            "appearance_guidance": [],
+            "limitation": "Dense manual visual trace; human correction and review required."
+          }
+        },
+        "segmentation_eligible": false,
+        "semantic_label_known": true,
+        "corpus_tool_sha256": "17c20b7010190f5a829d5650d6926c05788f1aad55c3814aa23ecc63334d8c73",
+        "ai_preparation": {
+          "method": "codex_visual_native_v001",
+          "refinement": "user_feedback_visual_retrace_v003",
+          "model_identity": "Codex vision; exact runtime model version unavailable",
+          "candidate_model_used": false,
+          "image_generation_used": false,
+          "is_human_reference": false,
+          "guide_sha256": "1d8fd150a48b3156844ee4fdc0a25725034c3ff8cf76a8c24f63a520b5fa9534",
+          "tool_sha256": "76083df0a2806a4d6a325898bf6fe65c08db6c6ef4a263cc3524b96a7fb293ce",
+          "parent_revision": 2,
+          "parent_truth_sha256": "ba1e9618f5007857c8cf60cb0bc4e26546cd29325369d0ccbf700ac12f929389",
+          "crop_provenance": {
+            "native_crop": [
+              4412,
+              1437,
+              5728,
+              4640
+            ],
+            "view_size": [
+              575,
+              1400
+            ],
+            "view_sha256": "5af6a9e9d600684b8e528545886235364047511d4918d4b8fc3227545c120790"
+          },
+          "semantic_extent": "Personne visible seulement, cheveux, vêtements et équipement porté compris ; sans les voisins, sacs portés ni prise tenue. Brouillon IA à relire.",
+          "feedback_sha256": "10f826fd2a048b359c16513f860c79a909aabafd472c0e30868b772808b423ce",
+          "appearance_guidance": [],
+          "limitation": "Dense manual visual trace; human correction and review required."
+        },
+        "ai_assisted_reference": true,
+        "truth": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\4c175824e69a4962b828a54fc1e8c6ad\\mask.png",
+        "truth_sha256": "cb40b9697d2fdb1f61575c1a0b22a0edd7ea516e5ccb9091c4dc749d8e873c0f"
+      }
+    },
+    {
+      "case_id": "88c44cf540ddb5f0bc95",
+      "object_id": "1d8297bc712738943461021a95a31244",
+      "seed_id": "ac25720394c0800543ce0e52d5128420",
+      "mask": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\vision-person-refinement-20261120\\feedback-r3\\imported\\ac25720394c0800543ce0e52d5128420\\prediction-analysis.png",
+      "mask_sha256": "90ad330843f1d79ffebc2f28bd0c421ce02613cf5554e3681cef1b7beb734db3",
+      "change_pixels": 13194,
+      "overlap_with_previous_iou": 0.989520370515739,
+      "foreground_pixels": 936667,
+      "uncertain_pixels": 60566,
+      "visual_vertices": 422,
+      "saved": {
+        "schema_version": 1,
+        "created_utc": "2026-11-20T14:34:37.242884+00:00",
+        "case_id": "88c44cf540ddb5f0bc95",
+        "object_id": "1d8297bc712738943461021a95a31244",
+        "revision": 3,
+        "name": "Personne 2 homme blanc arriere",
+        "difficulty": "bord-fin",
+        "session": "Canon EOS R7|2025-09-13",
+        "camera": "Canon EOS R7",
+        "split": "validation",
+        "source_sha256": "9cdd697a850b3c4831c4ec21a3d93021d8908152dcfd9a3aeaa9642ba3b1ae69",
+        "oriented_size": [
+          6960,
+          4640
+        ],
+        "entries": [
+          {
+            "kind": "click",
+            "label": 1,
+            "points": [
+              [
+                0.6899425287356322,
+                0.2799568965517241
+              ]
+            ]
+          }
+        ],
+        "points": [
+          [
+            0.6899425287356322,
+            0.2799568965517241
+          ]
+        ],
+        "labels": [
+          1
+        ],
+        "completed": false,
+        "mask_pixels": {
+          "background": 31297167,
+          "uncertain": 60566,
+          "foreground": 936667
+        },
+        "origin": "AI preannotation; human correction and review recorded separately",
+        "independent_review": false,
+        "tool_sha256": "118ac6c39de0f869581a4b8d03ddf53e44e13fa36b4667f22cdcdb73ae855b61",
+        "ui_sha256": {
+          "index.html": "f29657e06d5df43ab7c8a1bf35feb529b3d55252f04955bd5d4baf2e6e136c98",
+          "app.js": "1d8edbe25949562bb5e424039dceda40d551ec2408c532abecc15118f2feeffd",
+          "style.css": "0d545f6a5e6adfea05800e70b64265cf866317d4ffa2342e3afc93cdc4538b34"
+        },
+        "corpus_schema_version": 1,
+        "category": "person",
+        "extent": "Personne visible seulement, cheveux, vêtements et équipement porté compris ; sans les voisins, sacs portés ni prise tenue. Brouillon IA à relire.",
+        "status": "preannotated_ai",
+        "human_verified": false,
+        "category_parent": null,
+        "reviewer": null,
+        "bbox_xyxy_exclusive": [
+          4408,
+          442,
+          5414,
+          3455
+        ],
+        "leakage_group": "Canon EOS R7|2025-09-13",
+        "seed": {
+          "review_id": "ac25720394c0800543ce0e52d5128420",
+          "review_sha256": "1553b9c7e1d4fecf6f8c87d09754ecb73e7fc05da436955df271e91dfdca1e7f",
+          "prediction_sha256": "90ad330843f1d79ffebc2f28bd0c421ce02613cf5554e3681cef1b7beb734db3",
+          "model_sha256": null,
+          "seed_analysis_size": [
+            6960,
+            4640
+          ],
+          "upsampled_not_full_resolution_truth": false,
+          "ai_preparation": {
+            "method": "codex_visual_native_v001",
+            "refinement": "user_feedback_visual_retrace_v003",
+            "model_identity": "Codex vision; exact runtime model version unavailable",
+            "candidate_model_used": false,
+            "image_generation_used": false,
+            "is_human_reference": false,
+            "guide_sha256": "1d8fd150a48b3156844ee4fdc0a25725034c3ff8cf76a8c24f63a520b5fa9534",
+            "tool_sha256": "76083df0a2806a4d6a325898bf6fe65c08db6c6ef4a263cc3524b96a7fb293ce",
+            "parent_revision": 2,
+            "parent_truth_sha256": "a538afb2ec438493d1a1a7e5f3640c8839ea944a72fceb29eaa403a75996fa2a",
+            "crop_provenance": {
+              "native_crop": [
+                4267,
+                314,
+                5567,
+                2153
+              ],
+              "view_size": [
+                990,
+                1400
+              ],
+              "view_sha256": "04ed9fb73b4e45f16e13cb36d9e50b6892168dd81909c0f97729ddb0c5172d53"
+            },
+            "semantic_extent": "Personne visible seulement, cheveux, vêtements et équipement porté compris ; sans les voisins, sacs portés ni prise tenue. Brouillon IA à relire.",
+            "feedback_sha256": "10f826fd2a048b359c16513f860c79a909aabafd472c0e30868b772808b423ce",
+            "appearance_guidance": [],
+            "limitation": "Dense manual visual trace; human correction and review required."
+          }
+        },
+        "segmentation_eligible": false,
+        "semantic_label_known": true,
+        "corpus_tool_sha256": "17c20b7010190f5a829d5650d6926c05788f1aad55c3814aa23ecc63334d8c73",
+        "ai_preparation": {
+          "method": "codex_visual_native_v001",
+          "refinement": "user_feedback_visual_retrace_v003",
+          "model_identity": "Codex vision; exact runtime model version unavailable",
+          "candidate_model_used": false,
+          "image_generation_used": false,
+          "is_human_reference": false,
+          "guide_sha256": "1d8fd150a48b3156844ee4fdc0a25725034c3ff8cf76a8c24f63a520b5fa9534",
+          "tool_sha256": "76083df0a2806a4d6a325898bf6fe65c08db6c6ef4a263cc3524b96a7fb293ce",
+          "parent_revision": 2,
+          "parent_truth_sha256": "a538afb2ec438493d1a1a7e5f3640c8839ea944a72fceb29eaa403a75996fa2a",
+          "crop_provenance": {
+            "native_crop": [
+              4267,
+              314,
+              5567,
+              2153
+            ],
+            "view_size": [
+              990,
+              1400
+            ],
+            "view_sha256": "04ed9fb73b4e45f16e13cb36d9e50b6892168dd81909c0f97729ddb0c5172d53"
+          },
+          "semantic_extent": "Personne visible seulement, cheveux, vêtements et équipement porté compris ; sans les voisins, sacs portés ni prise tenue. Brouillon IA à relire.",
+          "feedback_sha256": "10f826fd2a048b359c16513f860c79a909aabafd472c0e30868b772808b423ce",
+          "appearance_guidance": [],
+          "limitation": "Dense manual visual trace; human correction and review required."
+        },
+        "ai_assisted_reference": true,
+        "truth": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\2717eea51b6b487983b1452b4af5de27\\mask.png",
+        "truth_sha256": "90ad330843f1d79ffebc2f28bd0c421ce02613cf5554e3681cef1b7beb734db3"
+      }
+    },
+    {
+      "case_id": "88c44cf540ddb5f0bc95",
+      "object_id": "438773d39efc26f14715019deb1bce6f",
+      "seed_id": "28f080b78655e87d197b03e6f70fe43e",
+      "mask": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\vision-person-refinement-20261120\\feedback-r3\\imported\\28f080b78655e87d197b03e6f70fe43e\\prediction-analysis.png",
+      "mask_sha256": "f5b8a1bba4e7e9ad537ad7b28b08e91466d9f6b22e5a68c96f9f17e337ddd354",
+      "change_pixels": 20750,
+      "overlap_with_previous_iou": 0.9920456695047919,
+      "foreground_pixels": 2014123,
+      "uncertain_pixels": 52118,
+      "visual_vertices": 549,
+      "saved": {
+        "schema_version": 1,
+        "created_utc": "2026-11-20T14:34:40.778171+00:00",
+        "case_id": "88c44cf540ddb5f0bc95",
+        "object_id": "438773d39efc26f14715019deb1bce6f",
+        "revision": 3,
+        "name": "Personne 3 dos premier plan",
+        "difficulty": "bord-fin",
+        "session": "Canon EOS R7|2025-09-13",
+        "camera": "Canon EOS R7",
+        "split": "validation",
+        "source_sha256": "9cdd697a850b3c4831c4ec21a3d93021d8908152dcfd9a3aeaa9642ba3b1ae69",
+        "oriented_size": [
+          6960,
+          4640
+        ],
+        "entries": [
+          {
+            "kind": "click",
+            "label": 1,
+            "points": [
+              [
+                0.55,
+                0.7
+              ]
+            ]
+          }
+        ],
+        "points": [
+          [
+            0.55,
+            0.7
+          ]
+        ],
+        "labels": [
+          1
+        ],
+        "completed": false,
+        "mask_pixels": {
+          "background": 30228159,
+          "uncertain": 52118,
+          "foreground": 2014123
+        },
+        "origin": "AI preannotation; human correction and review recorded separately",
+        "independent_review": false,
+        "tool_sha256": "118ac6c39de0f869581a4b8d03ddf53e44e13fa36b4667f22cdcdb73ae855b61",
+        "ui_sha256": {
+          "index.html": "f29657e06d5df43ab7c8a1bf35feb529b3d55252f04955bd5d4baf2e6e136c98",
+          "app.js": "1d8edbe25949562bb5e424039dceda40d551ec2408c532abecc15118f2feeffd",
+          "style.css": "0d545f6a5e6adfea05800e70b64265cf866317d4ffa2342e3afc93cdc4538b34"
+        },
+        "corpus_schema_version": 1,
+        "category": "person",
+        "extent": "Personne visible seulement, cheveux, vêtements et équipement porté compris ; sans les voisins, sacs portés ni prise tenue. Brouillon IA à relire.",
+        "status": "preannotated_ai",
+        "human_verified": false,
+        "category_parent": null,
+        "reviewer": null,
+        "bbox_xyxy_exclusive": [
+          3313,
+          1675,
+          4711,
+          4640
+        ],
+        "leakage_group": "Canon EOS R7|2025-09-13",
+        "seed": {
+          "review_id": "28f080b78655e87d197b03e6f70fe43e",
+          "review_sha256": "3f8bcf8aa992c3001f1bc9587db4c2f1f42379376d055f34183765382d3801b3",
+          "prediction_sha256": "f5b8a1bba4e7e9ad537ad7b28b08e91466d9f6b22e5a68c96f9f17e337ddd354",
+          "model_sha256": null,
+          "seed_analysis_size": [
+            6960,
+            4640
+          ],
+          "upsampled_not_full_resolution_truth": false,
+          "ai_preparation": {
+            "method": "codex_visual_native_v001",
+            "refinement": "user_feedback_visual_retrace_v003",
+            "model_identity": "Codex vision; exact runtime model version unavailable",
+            "candidate_model_used": false,
+            "image_generation_used": false,
+            "is_human_reference": false,
+            "guide_sha256": "1d8fd150a48b3156844ee4fdc0a25725034c3ff8cf76a8c24f63a520b5fa9534",
+            "tool_sha256": "76083df0a2806a4d6a325898bf6fe65c08db6c6ef4a263cc3524b96a7fb293ce",
+            "parent_revision": 2,
+            "parent_truth_sha256": "eda0ffe79bea221c47ae5bda76f93930bac67d72febf98e1e93deeadf9851a3a",
+            "crop_provenance": {
+              "native_crop": [
+                3181,
+                1553,
+                4830,
+                4640
+              ],
+              "view_size": [
+                748,
+                1400
+              ],
+              "view_sha256": "e588b0d0146c7b9a54904cbed24cb2367127291897a5bcc3fee66e0088fc0e7d"
+            },
+            "semantic_extent": "Personne visible seulement, cheveux, vêtements et équipement porté compris ; sans les voisins, sacs portés ni prise tenue. Brouillon IA à relire.",
+            "feedback_sha256": "10f826fd2a048b359c16513f860c79a909aabafd472c0e30868b772808b423ce",
+            "appearance_guidance": [],
+            "limitation": "Dense manual visual trace; human correction and review required."
+          }
+        },
+        "segmentation_eligible": false,
+        "semantic_label_known": true,
+        "corpus_tool_sha256": "17c20b7010190f5a829d5650d6926c05788f1aad55c3814aa23ecc63334d8c73",
+        "ai_preparation": {
+          "method": "codex_visual_native_v001",
+          "refinement": "user_feedback_visual_retrace_v003",
+          "model_identity": "Codex vision; exact runtime model version unavailable",
+          "candidate_model_used": false,
+          "image_generation_used": false,
+          "is_human_reference": false,
+          "guide_sha256": "1d8fd150a48b3156844ee4fdc0a25725034c3ff8cf76a8c24f63a520b5fa9534",
+          "tool_sha256": "76083df0a2806a4d6a325898bf6fe65c08db6c6ef4a263cc3524b96a7fb293ce",
+          "parent_revision": 2,
+          "parent_truth_sha256": "eda0ffe79bea221c47ae5bda76f93930bac67d72febf98e1e93deeadf9851a3a",
+          "crop_provenance": {
+            "native_crop": [
+              3181,
+              1553,
+              4830,
+              4640
+            ],
+            "view_size": [
+              748,
+              1400
+            ],
+            "view_sha256": "e588b0d0146c7b9a54904cbed24cb2367127291897a5bcc3fee66e0088fc0e7d"
+          },
+          "semantic_extent": "Personne visible seulement, cheveux, vêtements et équipement porté compris ; sans les voisins, sacs portés ni prise tenue. Brouillon IA à relire.",
+          "feedback_sha256": "10f826fd2a048b359c16513f860c79a909aabafd472c0e30868b772808b423ce",
+          "appearance_guidance": [],
+          "limitation": "Dense manual visual trace; human correction and review required."
+        },
+        "ai_assisted_reference": true,
+        "truth": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\78bd4bca0d02433e8791b74bdf805a2b\\mask.png",
+        "truth_sha256": "f5b8a1bba4e7e9ad537ad7b28b08e91466d9f6b22e5a68c96f9f17e337ddd354"
+      }
+    },
+    {
+      "case_id": "d038fcc50842ad0e672c",
+      "object_id": "20674ebf43e0a46dd0c72e9656adc4dd",
+      "seed_id": "6e09791a2d0e44fb3e469a65dceeaa82",
+      "mask": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\vision-person-refinement-20261120\\feedback-r3\\imported\\6e09791a2d0e44fb3e469a65dceeaa82\\prediction-analysis.png",
+      "mask_sha256": "8ad8a764cb9b330a90dab24626f3ebe548632a09c770015e151f078c5fbecd35",
+      "change_pixels": 344996,
+      "overlap_with_previous_iou": 0.9663315620444604,
+      "foreground_pixels": 9476735,
+      "uncertain_pixels": 103845,
+      "visual_vertices": 411,
+      "saved": {
+        "schema_version": 1,
+        "created_utc": "2026-11-20T14:34:44.440866+00:00",
+        "case_id": "d038fcc50842ad0e672c",
+        "object_id": "20674ebf43e0a46dd0c72e9656adc4dd",
+        "revision": 3,
+        "name": "Personne avec harnais",
+        "difficulty": "bord-fin",
+        "session": "Canon EOS R7|2025-09-13",
+        "camera": "Canon EOS R7",
+        "split": "validation",
+        "source_sha256": "6c637636ed5d11a86e2e33b70f870ab53a342db2bc8cfce11f92dd3088c45150",
+        "oriented_size": [
+          4640,
+          6960
+        ],
+        "entries": [
+          {
+            "kind": "click",
+            "label": 1,
+            "points": [
+              [
+                0.3,
+                0.6
+              ]
+            ]
+          }
+        ],
+        "points": [
+          [
+            0.3,
+            0.6
+          ]
+        ],
+        "labels": [
+          1
+        ],
+        "completed": false,
+        "mask_pixels": {
+          "background": 22713820,
+          "uncertain": 103845,
+          "foreground": 9476735
+        },
+        "origin": "AI preannotation; human correction and review recorded separately",
+        "independent_review": false,
+        "tool_sha256": "118ac6c39de0f869581a4b8d03ddf53e44e13fa36b4667f22cdcdb73ae855b61",
+        "ui_sha256": {
+          "index.html": "f29657e06d5df43ab7c8a1bf35feb529b3d55252f04955bd5d4baf2e6e136c98",
+          "app.js": "1d8edbe25949562bb5e424039dceda40d551ec2408c532abecc15118f2feeffd",
+          "style.css": "0d545f6a5e6adfea05800e70b64265cf866317d4ffa2342e3afc93cdc4538b34"
+        },
+        "corpus_schema_version": 1,
+        "category": "person",
+        "extent": "Personne visible et harnais porté, mousquetons inclus ; sans la corde libre ni le fond entre bras et torse. Brouillon IA à relire.",
+        "status": "preannotated_ai",
+        "human_verified": false,
+        "category_parent": null,
+        "reviewer": null,
+        "bbox_xyxy_exclusive": [
+          477,
+          1556,
+          3799,
+          6960
+        ],
+        "leakage_group": "Canon EOS R7|2025-09-13",
+        "seed": {
+          "review_id": "6e09791a2d0e44fb3e469a65dceeaa82",
+          "review_sha256": "6ecd0e6c0f4985e3a7416a6de4ef07a46371bb0c362ca0c3b1ab7f15a8a141ac",
+          "prediction_sha256": "8ad8a764cb9b330a90dab24626f3ebe548632a09c770015e151f078c5fbecd35",
+          "model_sha256": null,
+          "seed_analysis_size": [
+            4640,
+            6960
+          ],
+          "upsampled_not_full_resolution_truth": false,
+          "ai_preparation": {
+            "method": "codex_visual_native_v001",
+            "refinement": "user_feedback_visual_retrace_v003",
+            "model_identity": "Codex vision; exact runtime model version unavailable",
+            "candidate_model_used": false,
+            "image_generation_used": false,
+            "is_human_reference": false,
+            "guide_sha256": "1d8fd150a48b3156844ee4fdc0a25725034c3ff8cf76a8c24f63a520b5fa9534",
+            "tool_sha256": "76083df0a2806a4d6a325898bf6fe65c08db6c6ef4a263cc3524b96a7fb293ce",
+            "parent_revision": 2,
+            "parent_truth_sha256": "f67af330f6550d7012b498acb92bbf5f5e356e870e30eda233fe03a201433d5e",
+            "crop_provenance": {
+              "native_crop": [
+                309,
+                1435,
+                3918,
+                6960
+              ],
+              "view_size": [
+                914,
+                1400
+              ],
+              "view_sha256": "4e7ff4e4cf198acd46313517fe2bc49221606c249a96e18331f2101e524c7b87"
+            },
+            "semantic_extent": "Personne visible et harnais porté, mousquetons inclus ; sans la corde libre ni le fond entre bras et torse. Brouillon IA à relire.",
+            "feedback_sha256": "10f826fd2a048b359c16513f860c79a909aabafd472c0e30868b772808b423ce",
+            "appearance_guidance": [],
+            "limitation": "Dense manual visual trace; human correction and review required."
+          }
+        },
+        "segmentation_eligible": false,
+        "semantic_label_known": true,
+        "corpus_tool_sha256": "17c20b7010190f5a829d5650d6926c05788f1aad55c3814aa23ecc63334d8c73",
+        "ai_preparation": {
+          "method": "codex_visual_native_v001",
+          "refinement": "user_feedback_visual_retrace_v003",
+          "model_identity": "Codex vision; exact runtime model version unavailable",
+          "candidate_model_used": false,
+          "image_generation_used": false,
+          "is_human_reference": false,
+          "guide_sha256": "1d8fd150a48b3156844ee4fdc0a25725034c3ff8cf76a8c24f63a520b5fa9534",
+          "tool_sha256": "76083df0a2806a4d6a325898bf6fe65c08db6c6ef4a263cc3524b96a7fb293ce",
+          "parent_revision": 2,
+          "parent_truth_sha256": "f67af330f6550d7012b498acb92bbf5f5e356e870e30eda233fe03a201433d5e",
+          "crop_provenance": {
+            "native_crop": [
+              309,
+              1435,
+              3918,
+              6960
+            ],
+            "view_size": [
+              914,
+              1400
+            ],
+            "view_sha256": "4e7ff4e4cf198acd46313517fe2bc49221606c249a96e18331f2101e524c7b87"
+          },
+          "semantic_extent": "Personne visible et harnais porté, mousquetons inclus ; sans la corde libre ni le fond entre bras et torse. Brouillon IA à relire.",
+          "feedback_sha256": "10f826fd2a048b359c16513f860c79a909aabafd472c0e30868b772808b423ce",
+          "appearance_guidance": [],
+          "limitation": "Dense manual visual trace; human correction and review required."
+        },
+        "ai_assisted_reference": true,
+        "truth": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\ce907cb7a69b452fbde86f4803a7ee17\\mask.png",
+        "truth_sha256": "8ad8a764cb9b330a90dab24626f3ebe548632a09c770015e151f078c5fbecd35"
+      }
+    },
+    {
+      "case_id": "6fd30536118e45a6723a",
+      "object_id": "74dfdafda2afd30575ee156684d0bab4",
+      "seed_id": "12bee6dd1a620ba21d76e16fd1c68c79",
+      "mask": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\vision-person-refinement-20261120\\feedback-r3\\imported\\12bee6dd1a620ba21d76e16fd1c68c79\\prediction-analysis.png",
+      "mask_sha256": "3f3d45615f30ea4983fe62e998a75fa28e28bd8677155a14d9e6952843ddd73d",
+      "change_pixels": 8805,
+      "overlap_with_previous_iou": 0.9265940371859154,
+      "foreground_pixels": 70379,
+      "uncertain_pixels": 7884,
+      "visual_vertices": 317,
+      "saved": {
+        "schema_version": 1,
+        "created_utc": "2026-11-20T14:34:46.390277+00:00",
+        "case_id": "6fd30536118e45a6723a",
+        "object_id": "74dfdafda2afd30575ee156684d0bab4",
+        "revision": 3,
+        "name": "Personne 1 debout",
+        "difficulty": "bord-fin",
+        "session": "Canon EOS 60D|2026-04-26",
+        "camera": "Canon EOS 60D",
+        "split": "validation",
+        "source_sha256": "0463933c546cfd12815127021f48f25aaadefa700926231d246f335730cb7de8",
+        "oriented_size": [
+          1365,
+          2048
+        ],
+        "entries": [
+          {
+            "kind": "click",
+            "label": 1,
+            "points": [
+              [
+                0.36996336996337,
+                0.5
+              ]
+            ]
+          }
+        ],
+        "points": [
+          [
+            0.36996336996337,
+            0.5
+          ]
+        ],
+        "labels": [
+          1
+        ],
+        "completed": false,
+        "mask_pixels": {
+          "background": 2717257,
+          "uncertain": 7884,
+          "foreground": 70379
+        },
+        "origin": "AI preannotation; human correction and review recorded separately",
+        "independent_review": false,
+        "tool_sha256": "118ac6c39de0f869581a4b8d03ddf53e44e13fa36b4667f22cdcdb73ae855b61",
+        "ui_sha256": {
+          "index.html": "f29657e06d5df43ab7c8a1bf35feb529b3d55252f04955bd5d4baf2e6e136c98",
+          "app.js": "1d8edbe25949562bb5e424039dceda40d551ec2408c532abecc15118f2feeffd",
+          "style.css": "0d545f6a5e6adfea05800e70b64265cf866317d4ffa2342e3afc93cdc4538b34"
+        },
+        "corpus_schema_version": 1,
+        "category": "person",
+        "extent": "Personne visible seulement, cheveux, vêtements et équipement porté compris ; sans les voisins, sacs portés ni prise tenue. Brouillon IA à relire.",
+        "status": "preannotated_ai",
+        "human_verified": false,
+        "category_parent": null,
+        "reviewer": null,
+        "bbox_xyxy_exclusive": [
+          422,
+          706,
+          632,
+          1334
+        ],
+        "leakage_group": "Canon EOS 60D|2026-04-26",
+        "seed": {
+          "review_id": "12bee6dd1a620ba21d76e16fd1c68c79",
+          "review_sha256": "6eeaf2bb3368ed58842e2c8dc826e054438867bb093c2b3a08dd9cddd780bed7",
+          "prediction_sha256": "3f3d45615f30ea4983fe62e998a75fa28e28bd8677155a14d9e6952843ddd73d",
+          "model_sha256": null,
+          "seed_analysis_size": [
+            1365,
+            2048
+          ],
+          "upsampled_not_full_resolution_truth": false,
+          "ai_preparation": {
+            "method": "codex_visual_native_v001",
+            "refinement": "user_feedback_visual_retrace_v003",
+            "model_identity": "Codex vision; exact runtime model version unavailable",
+            "candidate_model_used": false,
+            "image_generation_used": false,
+            "is_human_reference": false,
+            "guide_sha256": "1d8fd150a48b3156844ee4fdc0a25725034c3ff8cf76a8c24f63a520b5fa9534",
+            "tool_sha256": "76083df0a2806a4d6a325898bf6fe65c08db6c6ef4a263cc3524b96a7fb293ce",
+            "parent_revision": 2,
+            "parent_truth_sha256": "2fa0df9df2f464dcaf4a828fd4383b862f3e50a556d8c70fd9a1863d5e7ce392",
+            "crop_provenance": {
+              "native_crop": [
+                401,
+                665,
+                671,
+                1367
+              ],
+              "view_size": [
+                270,
+                702
+              ],
+              "view_sha256": "c332cb5ac4042888c33afcc86c9487e6045c6949e5ec1fff460a0dc5850067c8"
+            },
+            "semantic_extent": "Personne visible seulement, cheveux, vêtements et équipement porté compris ; sans les voisins, sacs portés ni prise tenue. Brouillon IA à relire.",
+            "feedback_sha256": "10f826fd2a048b359c16513f860c79a909aabafd472c0e30868b772808b423ce",
+            "appearance_guidance": [
+              {
+                "polygons": [
+                  [
+                    [
+                      0.39882697947214074,
+                      0.3517342452369321
+                    ],
+                    [
+                      0.3870967741935484,
+                      0.3619931607230093
+                    ],
+                    [
+                      0.375366568914956,
+                      0.3717635564240352
+                    ],
+                    [
+                      0.3658357771260997,
+                      0.38299951148021494
+                    ],
+                    [
+                      0.3585043988269795,
+                      0.39521250610649733
+                    ],
+                    [
+                      0.3519061583577713,
+                      0.40742550073277967
+                    ],
+                    [
+                      0.3453079178885631,
+                      0.41963849535906206
+                    ],
+                    [
+                      0.3379765395894428,
+                      0.4323400097703957
+                    ],
+                    [
+                      0.33064516129032256,
+                      0.4450415241817294
+                    ],
+                    [
+                      0.32331378299120234,
+                      0.4587200781631656
+                    ],
+                    [
+                      0.3159824046920821,
+                      0.47191011235955055
+                    ],
+                    [
+                      0.31085043988269795,
+                      0.48412310698583294
+                    ],
+                    [
+                      0.3057184750733138,
+                      0.4963361016121153
+                    ],
+                    [
+                      0.30131964809384165,
+                      0.5085490962383976
+                    ],
+                    [
+                      0.3035190615835777,
+                      0.5158768930141671
+                    ],
+                    [
+                      0.312316715542522,
+                      0.5129457743038593
+                    ],
+                    [
+                      0.32331378299120234,
+                      0.5046409379579873
+                    ],
+                    [
+                      0.3343108504398827,
+                      0.49291646311675624
+                    ],
+                    [
+                      0.3453079178885631,
+                      0.47923790913532
+                    ],
+                    [
+                      0.3563049853372434,
+                      0.4650708353688324
+                    ],
+                    [
+                      0.36730205278592376,
+                      0.4513922813873962
+                    ],
+                    [
+                      0.375366568914956,
+                      0.43771372740595993
+                    ],
+                    [
+                      0.3841642228739003,
+                      0.4230581338544211
+                    ],
+                    [
+                      0.39222873900293254,
+                      0.40840254030288226
+                    ],
+                    [
+                      0.39956011730205276,
+                      0.394723986321446
+                    ],
+                    [
+                      0.4046920821114369,
+                      0.38104543234000976
+                    ],
+                    [
+                      0.4090909090909091,
+                      0.3673668783585735
+                    ],
+                    [
+                      0.40762463343108507,
+                      0.35661944308744503
+                    ]
+                  ]
+                ],
+                "weak_rgb_differences": [
+                  4,
+                  2,
+                  10
+                ],
+                "strong_rgb_differences": [
+                  10,
+                  8,
+                  22
+                ],
+                "purpose": "Local gold/brown dreadlock extension connected to the existing person. Not a learned detector or ground truth."
+              }
+            ],
+            "limitation": "Dense manual visual trace; human correction and review required."
+          }
+        },
+        "segmentation_eligible": false,
+        "semantic_label_known": true,
+        "corpus_tool_sha256": "17c20b7010190f5a829d5650d6926c05788f1aad55c3814aa23ecc63334d8c73",
+        "ai_preparation": {
+          "method": "codex_visual_native_v001",
+          "refinement": "user_feedback_visual_retrace_v003",
+          "model_identity": "Codex vision; exact runtime model version unavailable",
+          "candidate_model_used": false,
+          "image_generation_used": false,
+          "is_human_reference": false,
+          "guide_sha256": "1d8fd150a48b3156844ee4fdc0a25725034c3ff8cf76a8c24f63a520b5fa9534",
+          "tool_sha256": "76083df0a2806a4d6a325898bf6fe65c08db6c6ef4a263cc3524b96a7fb293ce",
+          "parent_revision": 2,
+          "parent_truth_sha256": "2fa0df9df2f464dcaf4a828fd4383b862f3e50a556d8c70fd9a1863d5e7ce392",
+          "crop_provenance": {
+            "native_crop": [
+              401,
+              665,
+              671,
+              1367
+            ],
+            "view_size": [
+              270,
+              702
+            ],
+            "view_sha256": "c332cb5ac4042888c33afcc86c9487e6045c6949e5ec1fff460a0dc5850067c8"
+          },
+          "semantic_extent": "Personne visible seulement, cheveux, vêtements et équipement porté compris ; sans les voisins, sacs portés ni prise tenue. Brouillon IA à relire.",
+          "feedback_sha256": "10f826fd2a048b359c16513f860c79a909aabafd472c0e30868b772808b423ce",
+          "appearance_guidance": [
+            {
+              "polygons": [
+                [
+                  [
+                    0.39882697947214074,
+                    0.3517342452369321
+                  ],
+                  [
+                    0.3870967741935484,
+                    0.3619931607230093
+                  ],
+                  [
+                    0.375366568914956,
+                    0.3717635564240352
+                  ],
+                  [
+                    0.3658357771260997,
+                    0.38299951148021494
+                  ],
+                  [
+                    0.3585043988269795,
+                    0.39521250610649733
+                  ],
+                  [
+                    0.3519061583577713,
+                    0.40742550073277967
+                  ],
+                  [
+                    0.3453079178885631,
+                    0.41963849535906206
+                  ],
+                  [
+                    0.3379765395894428,
+                    0.4323400097703957
+                  ],
+                  [
+                    0.33064516129032256,
+                    0.4450415241817294
+                  ],
+                  [
+                    0.32331378299120234,
+                    0.4587200781631656
+                  ],
+                  [
+                    0.3159824046920821,
+                    0.47191011235955055
+                  ],
+                  [
+                    0.31085043988269795,
+                    0.48412310698583294
+                  ],
+                  [
+                    0.3057184750733138,
+                    0.4963361016121153
+                  ],
+                  [
+                    0.30131964809384165,
+                    0.5085490962383976
+                  ],
+                  [
+                    0.3035190615835777,
+                    0.5158768930141671
+                  ],
+                  [
+                    0.312316715542522,
+                    0.5129457743038593
+                  ],
+                  [
+                    0.32331378299120234,
+                    0.5046409379579873
+                  ],
+                  [
+                    0.3343108504398827,
+                    0.49291646311675624
+                  ],
+                  [
+                    0.3453079178885631,
+                    0.47923790913532
+                  ],
+                  [
+                    0.3563049853372434,
+                    0.4650708353688324
+                  ],
+                  [
+                    0.36730205278592376,
+                    0.4513922813873962
+                  ],
+                  [
+                    0.375366568914956,
+                    0.43771372740595993
+                  ],
+                  [
+                    0.3841642228739003,
+                    0.4230581338544211
+                  ],
+                  [
+                    0.39222873900293254,
+                    0.40840254030288226
+                  ],
+                  [
+                    0.39956011730205276,
+                    0.394723986321446
+                  ],
+                  [
+                    0.4046920821114369,
+                    0.38104543234000976
+                  ],
+                  [
+                    0.4090909090909091,
+                    0.3673668783585735
+                  ],
+                  [
+                    0.40762463343108507,
+                    0.35661944308744503
+                  ]
+                ]
+              ],
+              "weak_rgb_differences": [
+                4,
+                2,
+                10
+              ],
+              "strong_rgb_differences": [
+                10,
+                8,
+                22
+              ],
+              "purpose": "Local gold/brown dreadlock extension connected to the existing person. Not a learned detector or ground truth."
+            }
+          ],
+          "limitation": "Dense manual visual trace; human correction and review required."
+        },
+        "ai_assisted_reference": true,
+        "truth": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\38d0b866b54b4adfae836889734ca426\\mask.png",
+        "truth_sha256": "3f3d45615f30ea4983fe62e998a75fa28e28bd8677155a14d9e6952843ddd73d"
+      }
+    },
+    {
+      "case_id": "6fd30536118e45a6723a",
+      "object_id": "081e10466b8dd17217c868b9c3b4dfc2",
+      "seed_id": "64c93f2df1aeaf5aca10e98109ad3ffa",
+      "mask": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\vision-person-refinement-20261120\\feedback-r3\\imported\\64c93f2df1aeaf5aca10e98109ad3ffa\\prediction-analysis.png",
+      "mask_sha256": "bbe18916468aa1397b6ca6614ef199d0659e35be37aad1a877121ebf1fdd817f",
+      "change_pixels": 1693,
+      "overlap_with_previous_iou": 0.9502456764808295,
+      "foreground_pixels": 25250,
+      "uncertain_pixels": 2819,
+      "visual_vertices": 272,
+      "saved": {
+        "schema_version": 1,
+        "created_utc": "2026-11-20T14:34:47.740643+00:00",
+        "case_id": "6fd30536118e45a6723a",
+        "object_id": "081e10466b8dd17217c868b9c3b4dfc2",
+        "revision": 3,
+        "name": "Personne 3 rouge",
+        "difficulty": "bord-fin",
+        "session": "Canon EOS 60D|2026-04-26",
+        "camera": "Canon EOS 60D",
+        "split": "validation",
+        "source_sha256": "0463933c546cfd12815127021f48f25aaadefa700926231d246f335730cb7de8",
+        "oriented_size": [
+          1365,
+          2048
+        ],
+        "entries": [
+          {
+            "kind": "click",
+            "label": 1,
+            "points": [
+              [
+                0.46007326007326005,
+                0.56982421875
+              ]
+            ]
+          }
+        ],
+        "points": [
+          [
+            0.46007326007326005,
+            0.56982421875
+          ]
+        ],
+        "labels": [
+          1
+        ],
+        "completed": false,
+        "mask_pixels": {
+          "background": 2767451,
+          "uncertain": 2819,
+          "foreground": 25250
+        },
+        "origin": "AI preannotation; human correction and review recorded separately",
+        "independent_review": false,
+        "tool_sha256": "118ac6c39de0f869581a4b8d03ddf53e44e13fa36b4667f22cdcdb73ae855b61",
+        "ui_sha256": {
+          "index.html": "f29657e06d5df43ab7c8a1bf35feb529b3d55252f04955bd5d4baf2e6e136c98",
+          "app.js": "1d8edbe25949562bb5e424039dceda40d551ec2408c532abecc15118f2feeffd",
+          "style.css": "0d545f6a5e6adfea05800e70b64265cf866317d4ffa2342e3afc93cdc4538b34"
+        },
+        "corpus_schema_version": 1,
+        "category": "person",
+        "extent": "Personne visible seulement, cheveux, vêtements et équipement porté compris ; sans les voisins, sacs portés ni prise tenue. Brouillon IA à relire.",
+        "status": "preannotated_ai",
+        "human_verified": false,
+        "category_parent": null,
+        "reviewer": null,
+        "bbox_xyxy_exclusive": [
+          549,
+          1054,
+          758,
+          1268
+        ],
+        "leakage_group": "Canon EOS 60D|2026-04-26",
+        "seed": {
+          "review_id": "64c93f2df1aeaf5aca10e98109ad3ffa",
+          "review_sha256": "21e08fdf34e227713a0aa1eed6b4be96b334af1f65fc2342317f719d7f4c2bbd",
+          "prediction_sha256": "bbe18916468aa1397b6ca6614ef199d0659e35be37aad1a877121ebf1fdd817f",
+          "model_sha256": null,
+          "seed_analysis_size": [
+            1365,
+            2048
+          ],
+          "upsampled_not_full_resolution_truth": false,
+          "ai_preparation": {
+            "method": "codex_visual_native_v001",
+            "refinement": "user_feedback_visual_retrace_v003",
+            "model_identity": "Codex vision; exact runtime model version unavailable",
+            "candidate_model_used": false,
+            "image_generation_used": false,
+            "is_human_reference": false,
+            "guide_sha256": "1d8fd150a48b3156844ee4fdc0a25725034c3ff8cf76a8c24f63a520b5fa9534",
+            "tool_sha256": "76083df0a2806a4d6a325898bf6fe65c08db6c6ef4a263cc3524b96a7fb293ce",
+            "parent_revision": 2,
+            "parent_truth_sha256": "af79e969cce02635f0a5596a6c9537d73b6d98c74be3547893f691aa6334c935",
+            "crop_provenance": {
+              "native_crop": [
+                508,
+                1023,
+                792,
+                1293
+              ],
+              "view_size": [
+                284,
+                270
+              ],
+              "view_sha256": "b9b9b7acee042a1bdaab6323e30ea4911daf948a88cb198025195f6990b9e27d"
+            },
+            "semantic_extent": "Personne visible seulement, cheveux, vêtements et équipement porté compris ; sans les voisins, sacs portés ni prise tenue. Brouillon IA à relire.",
+            "feedback_sha256": "10f826fd2a048b359c16513f860c79a909aabafd472c0e30868b772808b423ce",
+            "appearance_guidance": [],
+            "limitation": "Dense manual visual trace; human correction and review required."
+          }
+        },
+        "segmentation_eligible": false,
+        "semantic_label_known": true,
+        "corpus_tool_sha256": "17c20b7010190f5a829d5650d6926c05788f1aad55c3814aa23ecc63334d8c73",
+        "ai_preparation": {
+          "method": "codex_visual_native_v001",
+          "refinement": "user_feedback_visual_retrace_v003",
+          "model_identity": "Codex vision; exact runtime model version unavailable",
+          "candidate_model_used": false,
+          "image_generation_used": false,
+          "is_human_reference": false,
+          "guide_sha256": "1d8fd150a48b3156844ee4fdc0a25725034c3ff8cf76a8c24f63a520b5fa9534",
+          "tool_sha256": "76083df0a2806a4d6a325898bf6fe65c08db6c6ef4a263cc3524b96a7fb293ce",
+          "parent_revision": 2,
+          "parent_truth_sha256": "af79e969cce02635f0a5596a6c9537d73b6d98c74be3547893f691aa6334c935",
+          "crop_provenance": {
+            "native_crop": [
+              508,
+              1023,
+              792,
+              1293
+            ],
+            "view_size": [
+              284,
+              270
+            ],
+            "view_sha256": "b9b9b7acee042a1bdaab6323e30ea4911daf948a88cb198025195f6990b9e27d"
+          },
+          "semantic_extent": "Personne visible seulement, cheveux, vêtements et équipement porté compris ; sans les voisins, sacs portés ni prise tenue. Brouillon IA à relire.",
+          "feedback_sha256": "10f826fd2a048b359c16513f860c79a909aabafd472c0e30868b772808b423ce",
+          "appearance_guidance": [],
+          "limitation": "Dense manual visual trace; human correction and review required."
+        },
+        "ai_assisted_reference": true,
+        "truth": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\f70641c968c34be7903dee9b6746a92d\\mask.png",
+        "truth_sha256": "bbe18916468aa1397b6ca6614ef199d0659e35be37aad1a877121ebf1fdd817f"
+      }
+    },
+    {
+      "case_id": "6fd30536118e45a6723a",
+      "object_id": "be044d6a81a51fe0746226c5d9ce6680",
+      "seed_id": "e651c39ce1b0c092efa18164bbffd4f7",
+      "mask": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\vision-person-refinement-20261120\\feedback-r3\\imported\\e651c39ce1b0c092efa18164bbffd4f7\\prediction-analysis.png",
+      "mask_sha256": "9de3450bb838f80690bb259fe9ef05fdb7e5c7d33dfade8dd2a962570ab58ddc",
+      "change_pixels": 3979,
+      "overlap_with_previous_iou": 0.9188138549713432,
+      "foreground_pixels": 39535,
+      "uncertain_pixels": 3547,
+      "visual_vertices": 251,
+      "saved": {
+        "schema_version": 1,
+        "created_utc": "2026-11-20T14:34:49.040589+00:00",
+        "case_id": "6fd30536118e45a6723a",
+        "object_id": "be044d6a81a51fe0746226c5d9ce6680",
+        "revision": 3,
+        "name": "Personne 4 fleurs",
+        "difficulty": "bord-fin",
+        "session": "Canon EOS 60D|2026-04-26",
+        "camera": "Canon EOS 60D",
+        "split": "validation",
+        "source_sha256": "0463933c546cfd12815127021f48f25aaadefa700926231d246f335730cb7de8",
+        "oriented_size": [
+          1365,
+          2048
+        ],
+        "entries": [
+          {
+            "kind": "click",
+            "label": 1,
+            "points": [
+              [
+                0.6197802197802198,
+                0.580078125
+              ]
+            ]
+          }
+        ],
+        "points": [
+          [
+            0.6197802197802198,
+            0.580078125
+          ]
+        ],
+        "labels": [
+          1
+        ],
+        "completed": false,
+        "mask_pixels": {
+          "background": 2752438,
+          "uncertain": 3547,
+          "foreground": 39535
+        },
+        "origin": "AI preannotation; human correction and review recorded separately",
+        "independent_review": false,
+        "tool_sha256": "118ac6c39de0f869581a4b8d03ddf53e44e13fa36b4667f22cdcdb73ae855b61",
+        "ui_sha256": {
+          "index.html": "f29657e06d5df43ab7c8a1bf35feb529b3d55252f04955bd5d4baf2e6e136c98",
+          "app.js": "1d8edbe25949562bb5e424039dceda40d551ec2408c532abecc15118f2feeffd",
+          "style.css": "0d545f6a5e6adfea05800e70b64265cf866317d4ffa2342e3afc93cdc4538b34"
+        },
+        "corpus_schema_version": 1,
+        "category": "person",
+        "extent": "Personne visible seulement, cheveux, vêtements et équipement porté compris ; sans les voisins, sacs portés ni prise tenue. Brouillon IA à relire.",
+        "status": "preannotated_ai",
+        "human_verified": false,
+        "category_parent": null,
+        "reviewer": null,
+        "bbox_xyxy_exclusive": [
+          668,
+          1008,
+          955,
+          1286
+        ],
+        "leakage_group": "Canon EOS 60D|2026-04-26",
+        "seed": {
+          "review_id": "e651c39ce1b0c092efa18164bbffd4f7",
+          "review_sha256": "16fcc4a0907fbb3e3104b4b07e921435c6d902f793c88f19f6cb18bbf0706540",
+          "prediction_sha256": "9de3450bb838f80690bb259fe9ef05fdb7e5c7d33dfade8dd2a962570ab58ddc",
+          "model_sha256": null,
+          "seed_analysis_size": [
+            1365,
+            2048
+          ],
+          "upsampled_not_full_resolution_truth": false,
+          "ai_preparation": {
+            "method": "codex_visual_native_v001",
+            "refinement": "user_feedback_visual_retrace_v003",
+            "model_identity": "Codex vision; exact runtime model version unavailable",
+            "candidate_model_used": false,
+            "image_generation_used": false,
+            "is_human_reference": false,
+            "guide_sha256": "1d8fd150a48b3156844ee4fdc0a25725034c3ff8cf76a8c24f63a520b5fa9534",
+            "tool_sha256": "76083df0a2806a4d6a325898bf6fe65c08db6c6ef4a263cc3524b96a7fb293ce",
+            "parent_revision": 2,
+            "parent_truth_sha256": "1e03690d7d5ad2b421a1c8f2f0ed15a0e04780870de20e3570133e9b8c6289e4",
+            "crop_provenance": {
+              "native_crop": [
+                655,
+                958,
+                992,
+                1322
+              ],
+              "view_size": [
+                337,
+                364
+              ],
+              "view_sha256": "b8f9d479b6c34f379bd2912064b804241bf28932d5884794dbe8645258d9205c"
+            },
+            "semantic_extent": "Personne visible seulement, cheveux, vêtements et équipement porté compris ; sans les voisins, sacs portés ni prise tenue. Brouillon IA à relire.",
+            "feedback_sha256": "10f826fd2a048b359c16513f860c79a909aabafd472c0e30868b772808b423ce",
+            "appearance_guidance": [],
+            "limitation": "Dense manual visual trace; human correction and review required."
+          }
+        },
+        "segmentation_eligible": false,
+        "semantic_label_known": true,
+        "corpus_tool_sha256": "17c20b7010190f5a829d5650d6926c05788f1aad55c3814aa23ecc63334d8c73",
+        "ai_preparation": {
+          "method": "codex_visual_native_v001",
+          "refinement": "user_feedback_visual_retrace_v003",
+          "model_identity": "Codex vision; exact runtime model version unavailable",
+          "candidate_model_used": false,
+          "image_generation_used": false,
+          "is_human_reference": false,
+          "guide_sha256": "1d8fd150a48b3156844ee4fdc0a25725034c3ff8cf76a8c24f63a520b5fa9534",
+          "tool_sha256": "76083df0a2806a4d6a325898bf6fe65c08db6c6ef4a263cc3524b96a7fb293ce",
+          "parent_revision": 2,
+          "parent_truth_sha256": "1e03690d7d5ad2b421a1c8f2f0ed15a0e04780870de20e3570133e9b8c6289e4",
+          "crop_provenance": {
+            "native_crop": [
+              655,
+              958,
+              992,
+              1322
+            ],
+            "view_size": [
+              337,
+              364
+            ],
+            "view_sha256": "b8f9d479b6c34f379bd2912064b804241bf28932d5884794dbe8645258d9205c"
+          },
+          "semantic_extent": "Personne visible seulement, cheveux, vêtements et équipement porté compris ; sans les voisins, sacs portés ni prise tenue. Brouillon IA à relire.",
+          "feedback_sha256": "10f826fd2a048b359c16513f860c79a909aabafd472c0e30868b772808b423ce",
+          "appearance_guidance": [],
+          "limitation": "Dense manual visual trace; human correction and review required."
+        },
+        "ai_assisted_reference": true,
+        "truth": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\5b5172760e6e47598e2bd41fd0788205\\mask.png",
+        "truth_sha256": "9de3450bb838f80690bb259fe9ef05fdb7e5c7d33dfade8dd2a962570ab58ddc"
+      }
+    },
+    {
+      "case_id": "6fd30536118e45a6723a",
+      "object_id": "a57a6dc3723f0ccbdd17c89f83390fa7",
+      "seed_id": "8ad809c1c3600c468126bdae7fb43fae",
+      "mask": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\vision-person-refinement-20261120\\feedback-r3\\imported\\8ad809c1c3600c468126bdae7fb43fae\\prediction-analysis.png",
+      "mask_sha256": "22641eedb6a802d0e4a1c235bcbf4cb478d1c8f7880333a2d832ae297029d6ab",
+      "change_pixels": 4223,
+      "overlap_with_previous_iou": 0.859963160629103,
+      "foreground_pixels": 21154,
+      "uncertain_pixels": 3420,
+      "visual_vertices": 226,
+      "saved": {
+        "schema_version": 1,
+        "created_utc": "2026-11-20T14:34:50.471949+00:00",
+        "case_id": "6fd30536118e45a6723a",
+        "object_id": "a57a6dc3723f0ccbdd17c89f83390fa7",
+        "revision": 3,
+        "name": "Personne 2 arriere",
+        "difficulty": "bord-fin",
+        "session": "Canon EOS 60D|2026-04-26",
+        "camera": "Canon EOS 60D",
+        "split": "validation",
+        "source_sha256": "0463933c546cfd12815127021f48f25aaadefa700926231d246f335730cb7de8",
+        "oriented_size": [
+          1365,
+          2048
+        ],
+        "entries": [
+          {
+            "kind": "click",
+            "label": 1,
+            "points": [
+              [
+                0.4901098901098901,
+                0.490234375
+              ]
+            ]
+          }
+        ],
+        "points": [
+          [
+            0.4901098901098901,
+            0.490234375
+          ]
+        ],
+        "labels": [
+          1
+        ],
+        "completed": false,
+        "mask_pixels": {
+          "background": 2770946,
+          "uncertain": 3420,
+          "foreground": 21154
+        },
+        "origin": "AI preannotation; human correction and review recorded separately",
+        "independent_review": false,
+        "tool_sha256": "118ac6c39de0f869581a4b8d03ddf53e44e13fa36b4667f22cdcdb73ae855b61",
+        "ui_sha256": {
+          "index.html": "f29657e06d5df43ab7c8a1bf35feb529b3d55252f04955bd5d4baf2e6e136c98",
+          "app.js": "1d8edbe25949562bb5e424039dceda40d551ec2408c532abecc15118f2feeffd",
+          "style.css": "0d545f6a5e6adfea05800e70b64265cf866317d4ffa2342e3afc93cdc4538b34"
+        },
+        "corpus_schema_version": 1,
+        "category": "person",
+        "extent": "Personne visible seulement, cheveux, vêtements et équipement porté compris ; sans les voisins, sacs portés ni prise tenue. Brouillon IA à relire.",
+        "status": "preannotated_ai",
+        "human_verified": false,
+        "category_parent": null,
+        "reviewer": null,
+        "bbox_xyxy_exclusive": [
+          584,
+          940,
+          795,
+          1223
+        ],
+        "leakage_group": "Canon EOS 60D|2026-04-26",
+        "seed": {
+          "review_id": "8ad809c1c3600c468126bdae7fb43fae",
+          "review_sha256": "042efc3f1f4a289577c79503712f0f78c28f56d49d599ffc762a323355c244a3",
+          "prediction_sha256": "22641eedb6a802d0e4a1c235bcbf4cb478d1c8f7880333a2d832ae297029d6ab",
+          "model_sha256": null,
+          "seed_analysis_size": [
+            1365,
+            2048
+          ],
+          "upsampled_not_full_resolution_truth": false,
+          "ai_preparation": {
+            "method": "codex_visual_native_v001",
+            "refinement": "user_feedback_visual_retrace_v003",
+            "model_identity": "Codex vision; exact runtime model version unavailable",
+            "candidate_model_used": false,
+            "image_generation_used": false,
+            "is_human_reference": false,
+            "guide_sha256": "1d8fd150a48b3156844ee4fdc0a25725034c3ff8cf76a8c24f63a520b5fa9534",
+            "tool_sha256": "76083df0a2806a4d6a325898bf6fe65c08db6c6ef4a263cc3524b96a7fb293ce",
+            "parent_revision": 2,
+            "parent_truth_sha256": "9892dd5dcaf5b388c7c2b772d43f3137a6846a41200869578eec70b444d94e5a",
+            "crop_provenance": {
+              "native_crop": [
+                566,
+                898,
+                813,
+                1246
+              ],
+              "view_size": [
+                247,
+                348
+              ],
+              "view_sha256": "12b8b99262843f6b58a1ce87ddb64c2303be82f8c4aca3b12229dce0e28cedc5"
+            },
+            "semantic_extent": "Personne visible seulement, cheveux, vêtements et équipement porté compris ; sans les voisins, sacs portés ni prise tenue. Brouillon IA à relire.",
+            "feedback_sha256": "10f826fd2a048b359c16513f860c79a909aabafd472c0e30868b772808b423ce",
+            "appearance_guidance": [],
+            "limitation": "Dense manual visual trace; human correction and review required."
+          }
+        },
+        "segmentation_eligible": false,
+        "semantic_label_known": true,
+        "corpus_tool_sha256": "17c20b7010190f5a829d5650d6926c05788f1aad55c3814aa23ecc63334d8c73",
+        "ai_preparation": {
+          "method": "codex_visual_native_v001",
+          "refinement": "user_feedback_visual_retrace_v003",
+          "model_identity": "Codex vision; exact runtime model version unavailable",
+          "candidate_model_used": false,
+          "image_generation_used": false,
+          "is_human_reference": false,
+          "guide_sha256": "1d8fd150a48b3156844ee4fdc0a25725034c3ff8cf76a8c24f63a520b5fa9534",
+          "tool_sha256": "76083df0a2806a4d6a325898bf6fe65c08db6c6ef4a263cc3524b96a7fb293ce",
+          "parent_revision": 2,
+          "parent_truth_sha256": "9892dd5dcaf5b388c7c2b772d43f3137a6846a41200869578eec70b444d94e5a",
+          "crop_provenance": {
+            "native_crop": [
+              566,
+              898,
+              813,
+              1246
+            ],
+            "view_size": [
+              247,
+              348
+            ],
+            "view_sha256": "12b8b99262843f6b58a1ce87ddb64c2303be82f8c4aca3b12229dce0e28cedc5"
+          },
+          "semantic_extent": "Personne visible seulement, cheveux, vêtements et équipement porté compris ; sans les voisins, sacs portés ni prise tenue. Brouillon IA à relire.",
+          "feedback_sha256": "10f826fd2a048b359c16513f860c79a909aabafd472c0e30868b772808b423ce",
+          "appearance_guidance": [],
+          "limitation": "Dense manual visual trace; human correction and review required."
+        },
+        "ai_assisted_reference": true,
+        "truth": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\1a413a69fd5343689d365630c2ef51c5\\mask.png",
+        "truth_sha256": "22641eedb6a802d0e4a1c235bcbf4cb478d1c8f7880333a2d832ae297029d6ab"
+      }
+    },
+    {
+      "case_id": "f1782da4c9d62204954a",
+      "object_id": "820a8f3860b5887f2da09f8974617e9b",
+      "seed_id": "763f3f91ea5f3a80701eda7cff8a2eaf",
+      "mask": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\vision-person-refinement-20261120\\feedback-r3\\imported\\763f3f91ea5f3a80701eda7cff8a2eaf\\prediction-analysis.png",
+      "mask_sha256": "d3b325363276bf8b1c0e4246d264bb38cd7d00b9ed47b49337625188645b76d4",
+      "change_pixels": 72739,
+      "overlap_with_previous_iou": 0.9079167907197283,
+      "foreground_pixels": 725496,
+      "uncertain_pixels": 14326,
+      "visual_vertices": 601,
+      "saved": {
+        "schema_version": 1,
+        "created_utc": "2026-11-20T14:34:51.869714+00:00",
+        "case_id": "f1782da4c9d62204954a",
+        "object_id": "820a8f3860b5887f2da09f8974617e9b",
+        "revision": 3,
+        "name": "Personne vue du dessus",
+        "difficulty": "bord-fin",
+        "session": "Canon EOS 60D|2026-04-26",
+        "camera": "Canon EOS 60D",
+        "split": "validation",
+        "source_sha256": "326c9e538431f0b901d6acddc05ddad0b7252be2199bbfe3f91d15eac14ac0b5",
+        "oriented_size": [
+          2048,
+          1365
+        ],
+        "entries": [
+          {
+            "kind": "click",
+            "label": 1,
+            "points": [
+              [
+                0.60009765625,
+                0.35018315018315016
+              ]
+            ]
+          }
+        ],
+        "points": [
+          [
+            0.60009765625,
+            0.35018315018315016
+          ]
+        ],
+        "labels": [
+          1
+        ],
+        "completed": false,
+        "mask_pixels": {
+          "background": 2055698,
+          "uncertain": 14326,
+          "foreground": 725496
+        },
+        "origin": "AI preannotation; human correction and review recorded separately",
+        "independent_review": false,
+        "tool_sha256": "118ac6c39de0f869581a4b8d03ddf53e44e13fa36b4667f22cdcdb73ae855b61",
+        "ui_sha256": {
+          "index.html": "f29657e06d5df43ab7c8a1bf35feb529b3d55252f04955bd5d4baf2e6e136c98",
+          "app.js": "1d8edbe25949562bb5e424039dceda40d551ec2408c532abecc15118f2feeffd",
+          "style.css": "0d545f6a5e6adfea05800e70b64265cf866317d4ffa2342e3afc93cdc4538b34"
+        },
+        "corpus_schema_version": 1,
+        "category": "person",
+        "extent": "Personne visible seulement, cheveux, vêtements et équipement porté compris ; sans les voisins, sacs portés ni prise tenue. Brouillon IA à relire.",
+        "status": "preannotated_ai",
+        "human_verified": false,
+        "category_parent": null,
+        "reviewer": null,
+        "bbox_xyxy_exclusive": [
+          368,
+          0,
+          1992,
+          909
+        ],
+        "leakage_group": "Canon EOS 60D|2026-04-26",
+        "seed": {
+          "review_id": "763f3f91ea5f3a80701eda7cff8a2eaf",
+          "review_sha256": "3ba15e580525be150f6cfd9ac1144e3a850ae724c21851c1b5b7dbc213823bf1",
+          "prediction_sha256": "d3b325363276bf8b1c0e4246d264bb38cd7d00b9ed47b49337625188645b76d4",
+          "model_sha256": null,
+          "seed_analysis_size": [
+            2048,
+            1365
+          ],
+          "upsampled_not_full_resolution_truth": false,
+          "ai_preparation": {
+            "method": "codex_visual_native_v001",
+            "refinement": "user_feedback_visual_retrace_v003",
+            "model_identity": "Codex vision; exact runtime model version unavailable",
+            "candidate_model_used": false,
+            "image_generation_used": false,
+            "is_human_reference": false,
+            "guide_sha256": "1d8fd150a48b3156844ee4fdc0a25725034c3ff8cf76a8c24f63a520b5fa9534",
+            "tool_sha256": "76083df0a2806a4d6a325898bf6fe65c08db6c6ef4a263cc3524b96a7fb293ce",
+            "parent_revision": 2,
+            "parent_truth_sha256": "63fdf6868e87ef79e5b47e60908bc913d2000278dae7edea0a8a789de5cfab3e",
+            "crop_provenance": {
+              "native_crop": [
+                332,
+                0,
+                2026,
+                935
+              ],
+              "view_size": [
+                1400,
+                773
+              ],
+              "view_sha256": "23ef78d1dc890f41d242174fcf3c217fd908c68b262f091184c23eca7234e6ff"
+            },
+            "semantic_extent": "Personne visible seulement, cheveux, vêtements et équipement porté compris ; sans les voisins, sacs portés ni prise tenue. Brouillon IA à relire.",
+            "feedback_sha256": "10f826fd2a048b359c16513f860c79a909aabafd472c0e30868b772808b423ce",
+            "appearance_guidance": [],
+            "limitation": "Dense manual visual trace; human correction and review required."
+          }
+        },
+        "segmentation_eligible": false,
+        "semantic_label_known": true,
+        "corpus_tool_sha256": "17c20b7010190f5a829d5650d6926c05788f1aad55c3814aa23ecc63334d8c73",
+        "ai_preparation": {
+          "method": "codex_visual_native_v001",
+          "refinement": "user_feedback_visual_retrace_v003",
+          "model_identity": "Codex vision; exact runtime model version unavailable",
+          "candidate_model_used": false,
+          "image_generation_used": false,
+          "is_human_reference": false,
+          "guide_sha256": "1d8fd150a48b3156844ee4fdc0a25725034c3ff8cf76a8c24f63a520b5fa9534",
+          "tool_sha256": "76083df0a2806a4d6a325898bf6fe65c08db6c6ef4a263cc3524b96a7fb293ce",
+          "parent_revision": 2,
+          "parent_truth_sha256": "63fdf6868e87ef79e5b47e60908bc913d2000278dae7edea0a8a789de5cfab3e",
+          "crop_provenance": {
+            "native_crop": [
+              332,
+              0,
+              2026,
+              935
+            ],
+            "view_size": [
+              1400,
+              773
+            ],
+            "view_sha256": "23ef78d1dc890f41d242174fcf3c217fd908c68b262f091184c23eca7234e6ff"
+          },
+          "semantic_extent": "Personne visible seulement, cheveux, vêtements et équipement porté compris ; sans les voisins, sacs portés ni prise tenue. Brouillon IA à relire.",
+          "feedback_sha256": "10f826fd2a048b359c16513f860c79a909aabafd472c0e30868b772808b423ce",
+          "appearance_guidance": [],
+          "limitation": "Dense manual visual trace; human correction and review required."
+        },
+        "ai_assisted_reference": true,
+        "truth": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\299a007355cd48a1a8cd3c73b88bdd5b\\mask.png",
+        "truth_sha256": "d3b325363276bf8b1c0e4246d264bb38cd7d00b9ed47b49337625188645b76d4"
+      }
+    }
+  ],
+  "warning": "Overlap with previous draft measures change, never accuracy against human truth.",
+  "guide": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\docs\\validation\\raw\\b5-vision-guidance-v003-20261120T143424Z.json",
+  "feedback_evidence": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\docs\\validation\\raw\\b5-vision-human-feedback-v003-20261120T142133Z.json",
+  "feedback_sha256": "10f826fd2a048b359c16513f860c79a909aabafd472c0e30868b772808b423ce",
+  "prior_files_verified_unchanged": 1868,
+  "control_probes": [
+    {
+      "object_index": 1,
+      "crop_xy": [
+        65,
+        445
+      ],
+      "native_xy": [
+        2574,
+        2205
+      ],
+      "expected": [
+        255
+      ],
+      "actual": 255,
+      "matched": true,
+      "interpretation": "assistant diagnostic, not human truth",
+      "remaining_boundary_uncertainty": false
+    },
+    {
+      "object_index": 1,
+      "crop_xy": [
+        77,
+        732
+      ],
+      "native_xy": [
+        2604,
+        2937
+      ],
+      "expected": [
+        255
+      ],
+      "actual": 255,
+      "matched": true,
+      "interpretation": "assistant diagnostic, not human truth",
+      "remaining_boundary_uncertainty": false
+    },
+    {
+      "object_index": 2,
+      "crop_xy": [
+        342,
+        174
+      ],
+      "native_xy": [
+        5195,
+        1835
+      ],
+      "expected": [
+        255
+      ],
+      "actual": 255,
+      "matched": true,
+      "interpretation": "assistant diagnostic, not human truth",
+      "remaining_boundary_uncertainty": false
+    },
+    {
+      "object_index": 2,
+      "crop_xy": [
+        178,
+        695
+      ],
+      "native_xy": [
+        4819,
+        3027
+      ],
+      "expected": [
+        255
+      ],
+      "actual": 255,
+      "matched": true,
+      "interpretation": "assistant diagnostic, not human truth",
+      "remaining_boundary_uncertainty": false
+    },
+    {
+      "object_index": 2,
+      "crop_xy": [
+        353,
+        753
+      ],
+      "native_xy": [
+        5220,
+        3160
+      ],
+      "expected": [
+        128,
+        255
+      ],
+      "actual": 255,
+      "matched": true,
+      "interpretation": "assistant diagnostic, not human truth",
+      "remaining_boundary_uncertainty": false
+    },
+    {
+      "object_index": 2,
+      "crop_xy": [
+        414,
+        713
+      ],
+      "native_xy": [
+        5360,
+        3068
+      ],
+      "expected": [
+        255
+      ],
+      "actual": 255,
+      "matched": true,
+      "interpretation": "assistant diagnostic, not human truth",
+      "remaining_boundary_uncertainty": false
+    },
+    {
+      "object_index": 2,
+      "crop_xy": [
+        105,
+        850
+      ],
+      "native_xy": [
+        4652,
+        3382
+      ],
+      "expected": [
+        255
+      ],
+      "actual": 255,
+      "matched": true,
+      "interpretation": "assistant diagnostic, not human truth",
+      "remaining_boundary_uncertainty": false
+    },
+    {
+      "object_index": 2,
+      "crop_xy": [
+        325,
+        1030
+      ],
+      "native_xy": [
+        5156,
+        3793
+      ],
+      "expected": [
+        0
+      ],
+      "actual": 0,
+      "matched": true,
+      "interpretation": "assistant diagnostic, not human truth",
+      "remaining_boundary_uncertainty": false
+    },
+    {
+      "object_index": 3,
+      "crop_xy": [
+        240,
+        1155
+      ],
+      "native_xy": [
+        4582,
+        1831
+      ],
+      "expected": [
+        0
+      ],
+      "actual": 0,
+      "matched": true,
+      "interpretation": "assistant diagnostic, not human truth",
+      "remaining_boundary_uncertainty": false
+    },
+    {
+      "object_index": 3,
+      "crop_xy": [
+        677,
+        870
+      ],
+      "native_xy": [
+        5156,
+        1457
+      ],
+      "expected": [
+        255
+      ],
+      "actual": 128,
+      "matched": false,
+      "interpretation": "assistant diagnostic, not human truth",
+      "remaining_boundary_uncertainty": true
+    },
+    {
+      "object_index": 3,
+      "crop_xy": [
+        675,
+        870
+      ],
+      "native_xy": [
+        5153,
+        1457
+      ],
+      "expected": [
+        255
+      ],
+      "actual": 128,
+      "matched": false,
+      "interpretation": "assistant diagnostic, not human truth",
+      "remaining_boundary_uncertainty": true
+    },
+    {
+      "object_index": 4,
+      "crop_xy": [
+        500,
+        210
+      ],
+      "native_xy": [
+        4283,
+        2016
+      ],
+      "expected": [
+        255
+      ],
+      "actual": 255,
+      "matched": true,
+      "interpretation": "assistant diagnostic, not human truth",
+      "remaining_boundary_uncertainty": false
+    },
+    {
+      "object_index": 4,
+      "crop_xy": [
+        410,
+        294
+      ],
+      "native_xy": [
+        4085,
+        2201
+      ],
+      "expected": [
+        255
+      ],
+      "actual": 255,
+      "matched": true,
+      "interpretation": "assistant diagnostic, not human truth",
+      "remaining_boundary_uncertainty": false
+    },
+    {
+      "object_index": 4,
+      "crop_xy": [
+        507,
+        470
+      ],
+      "native_xy": [
+        4299,
+        2589
+      ],
+      "expected": [
+        255
+      ],
+      "actual": 255,
+      "matched": true,
+      "interpretation": "assistant diagnostic, not human truth",
+      "remaining_boundary_uncertainty": false
+    },
+    {
+      "object_index": 5,
+      "crop_xy": [
+        520,
+        650
+      ],
+      "native_xy": [
+        2362,
+        4000
+      ],
+      "expected": [
+        255
+      ],
+      "actual": 255,
+      "matched": true,
+      "interpretation": "assistant diagnostic, not human truth",
+      "remaining_boundary_uncertainty": false
+    },
+    {
+      "object_index": 5,
+      "crop_xy": [
+        518,
+        790
+      ],
+      "native_xy": [
+        2354,
+        4553
+      ],
+      "expected": [
+        0
+      ],
+      "actual": 0,
+      "matched": true,
+      "interpretation": "assistant diagnostic, not human truth",
+      "remaining_boundary_uncertainty": false
+    },
+    {
+      "object_index": 5,
+      "crop_xy": [
+        600,
+        525
+      ],
+      "native_xy": [
+        2678,
+        3507
+      ],
+      "expected": [
+        255
+      ],
+      "actual": 255,
+      "matched": true,
+      "interpretation": "assistant diagnostic, not human truth",
+      "remaining_boundary_uncertainty": false
+    },
+    {
+      "object_index": 5,
+      "crop_xy": [
+        345,
+        356
+      ],
+      "native_xy": [
+        1671,
+        2840
+      ],
+      "expected": [
+        128,
+        255
+      ],
+      "actual": 255,
+      "matched": true,
+      "interpretation": "assistant diagnostic, not human truth",
+      "remaining_boundary_uncertainty": false
+    },
+    {
+      "object_index": 8,
+      "crop_xy": [
+        95,
+        150
+      ],
+      "native_xy": [
+        496,
+        815
+      ],
+      "expected": [
+        128,
+        255
+      ],
+      "actual": 255,
+      "matched": true,
+      "interpretation": "assistant diagnostic, not human truth",
+      "remaining_boundary_uncertainty": false
+    },
+    {
+      "object_index": 8,
+      "crop_xy": [
+        185,
+        400
+      ],
+      "native_xy": [
+        586,
+        1065
+      ],
+      "expected": [
+        255
+      ],
+      "actual": 255,
+      "matched": true,
+      "interpretation": "assistant diagnostic, not human truth",
+      "remaining_boundary_uncertainty": false
+    },
+    {
+      "object_index": 8,
+      "crop_xy": [
+        99,
+        490
+      ],
+      "native_xy": [
+        500,
+        1155
+      ],
+      "expected": [
+        128,
+        255
+      ],
+      "actual": 255,
+      "matched": true,
+      "interpretation": "assistant diagnostic, not human truth",
+      "remaining_boundary_uncertainty": false
+    },
+    {
+      "object_index": 9,
+      "crop_xy": [
+        110,
+        165
+      ],
+      "native_xy": [
+        618,
+        1188
+      ],
+      "expected": [
+        255
+      ],
+      "actual": 255,
+      "matched": true,
+      "interpretation": "assistant diagnostic, not human truth",
+      "remaining_boundary_uncertainty": false
+    },
+    {
+      "object_index": 9,
+      "crop_xy": [
+        235,
+        211
+      ],
+      "native_xy": [
+        743,
+        1234
+      ],
+      "expected": [
+        255
+      ],
+      "actual": 255,
+      "matched": true,
+      "interpretation": "assistant diagnostic, not human truth",
+      "remaining_boundary_uncertainty": false
+    },
+    {
+      "object_index": 9,
+      "crop_xy": [
+        90,
+        50
+      ],
+      "native_xy": [
+        598,
+        1073
+      ],
+      "expected": [
+        0
+      ],
+      "actual": 0,
+      "matched": true,
+      "interpretation": "assistant diagnostic, not human truth",
+      "remaining_boundary_uncertainty": false
+    },
+    {
+      "object_index": 9,
+      "crop_xy": [
+        190,
+        180
+      ],
+      "native_xy": [
+        698,
+        1203
+      ],
+      "expected": [
+        0
+      ],
+      "actual": 0,
+      "matched": true,
+      "interpretation": "assistant diagnostic, not human truth",
+      "remaining_boundary_uncertainty": false
+    },
+    {
+      "object_index": 10,
+      "crop_xy": [
+        118,
+        255
+      ],
+      "native_xy": [
+        773,
+        1213
+      ],
+      "expected": [
+        255
+      ],
+      "actual": 255,
+      "matched": true,
+      "interpretation": "assistant diagnostic, not human truth",
+      "remaining_boundary_uncertainty": false
+    },
+    {
+      "object_index": 10,
+      "crop_xy": [
+        26,
+        300
+      ],
+      "native_xy": [
+        681,
+        1258
+      ],
+      "expected": [
+        128,
+        255
+      ],
+      "actual": 255,
+      "matched": true,
+      "interpretation": "assistant diagnostic, not human truth",
+      "remaining_boundary_uncertainty": false
+    },
+    {
+      "object_index": 10,
+      "crop_xy": [
+        260,
+        155
+      ],
+      "native_xy": [
+        915,
+        1113
+      ],
+      "expected": [
+        255
+      ],
+      "actual": 255,
+      "matched": true,
+      "interpretation": "assistant diagnostic, not human truth",
+      "remaining_boundary_uncertainty": false
+    },
+    {
+      "object_index": 10,
+      "crop_xy": [
+        160,
+        280
+      ],
+      "native_xy": [
+        815,
+        1238
+      ],
+      "expected": [
+        0
+      ],
+      "actual": 0,
+      "matched": true,
+      "interpretation": "assistant diagnostic, not human truth",
+      "remaining_boundary_uncertainty": false
+    },
+    {
+      "object_index": 11,
+      "crop_xy": [
+        201,
+        194
+      ],
+      "native_xy": [
+        767,
+        1092
+      ],
+      "expected": [
+        128,
+        255
+      ],
+      "actual": 255,
+      "matched": true,
+      "interpretation": "assistant diagnostic, not human truth",
+      "remaining_boundary_uncertainty": false
+    },
+    {
+      "object_index": 11,
+      "crop_xy": [
+        122,
+        275
+      ],
+      "native_xy": [
+        688,
+        1173
+      ],
+      "expected": [
+        255
+      ],
+      "actual": 255,
+      "matched": true,
+      "interpretation": "assistant diagnostic, not human truth",
+      "remaining_boundary_uncertainty": false
+    },
+    {
+      "object_index": 12,
+      "crop_xy": [
+        474,
+        738
+      ],
+      "native_xy": [
+        906,
+        893
+      ],
+      "expected": [
+        128,
+        255
+      ],
+      "actual": 255,
+      "matched": true,
+      "interpretation": "assistant diagnostic, not human truth",
+      "remaining_boundary_uncertainty": false
+    },
+    {
+      "object_index": 12,
+      "crop_xy": [
+        462,
+        165
+      ],
+      "native_xy": [
+        891,
+        200
+      ],
+      "expected": [
+        255
+      ],
+      "actual": 255,
+      "matched": true,
+      "interpretation": "assistant diagnostic, not human truth",
+      "remaining_boundary_uncertainty": false
+    },
+    {
+      "object_index": 12,
+      "crop_xy": [
+        154,
+        588
+      ],
+      "native_xy": [
+        518,
+        711
+      ],
+      "expected": [
+        255
+      ],
+      "actual": 255,
+      "matched": true,
+      "interpretation": "assistant diagnostic, not human truth",
+      "remaining_boundary_uncertainty": false
+    },
+    {
+      "object_index": 12,
+      "crop_xy": [
+        1246,
+        385
+      ],
+      "native_xy": [
+        1840,
+        466
+      ],
+      "expected": [
+        255
+      ],
+      "actual": 255,
+      "matched": true,
+      "interpretation": "assistant diagnostic, not human truth",
+      "remaining_boundary_uncertainty": false
+    }
+  ],
+  "user_review_finished": true,
+  "human_full_mask_validation": false,
+  "reserved_test_opened": false,
+  "new_training_started": false,
+  "candidate_model_used": false,
+  "elapsed_seconds": 27.494476599997142,
+  "peak_working_set_bytes": 758476800,
+  "note": "Ten revision-3 drafts. Two portraits and all non-person masks unchanged. Hair aid is local declared RGB connectivity inside a manual ROI."
+}

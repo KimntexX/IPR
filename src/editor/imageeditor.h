@@ -10,6 +10,7 @@
 #include "ToneCurve.h"
 #include "DecodedImageCache.h"
 #include "ImageCacheController.h"
+#include "MaskRefinement.h"
 #include "DetailTiles.h"
 #include "RenderChain.h"
 #include "RenderStageCache.h"
@@ -153,6 +154,9 @@ class ImageEditor final : public QObject
     Q_PROPERTY(QVariantList localMasks READ localMasks NOTIFY localMasksChanged)
     // The zone of one mask in the preview (-1: none); never saved nor exported.
     Q_PROPERTY(int localMaskOverlay READ localMaskOverlay WRITE setLocalMaskOverlay NOTIFY localMaskOverlayChanged)
+    Q_PROPERTY(bool maskRefinementBusy READ maskRefinementBusy NOTIFY maskRefinementChanged)
+    Q_PROPERTY(int maskRefinementPreview READ maskRefinementPreview NOTIFY maskRefinementChanged)
+    Q_PROPERTY(QString maskRefinementMessage READ maskRefinementMessage NOTIFY maskRefinementChanged)
     Q_PROPERTY(QVariantList retouches READ retouches NOTIFY retouchesChanged)
     Q_PROPERTY(int retouchOverlay READ retouchOverlay WRITE setRetouchOverlay NOTIFY retouchOverlayChanged)
     Q_PROPERTY(bool cropEditing READ cropEditing WRITE setCropEditing NOTIFY cropEditingChanged)
@@ -419,6 +423,14 @@ public:
     Q_INVOKABLE void setLocalMaskShape(int mask, int shape, const QVariantMap &values);
     // points: [x0, y0, x1, y1, ...] on the normalized canvas, a stroke as one history step.
     Q_INVOKABLE void addLocalMaskStroke(int mask, int shape, const QVariantList &points, double size, double feather, double flow);
+    Q_INVOKABLE void setLocalMaskContour(int mask, int shape, const QVariantList &points);
+    Q_INVOKABLE bool canRefineLocalMask(int mask) const;
+    Q_INVOKABLE void refineLocalMask(int mask);
+    Q_INVOKABLE bool applyLocalMaskRefinement();
+    Q_INVOKABLE void cancelLocalMaskRefinement();
+    bool maskRefinementBusy() const { return m_maskRefinementActive; }
+    int maskRefinementPreview() const { return m_maskRefinementCorrection.runs.isEmpty() ? -1 : m_maskRefinementTarget; }
+    QString maskRefinementMessage() const { return m_maskRefinementMessage; }
     Q_INVOKABLE void exportImage(const QUrl &target, const QString &format,
                                  int quality);
 
@@ -449,6 +461,7 @@ signals:
     void geometryChanged();
     void localMasksChanged();
     void localMaskOverlayChanged();
+    void maskRefinementChanged();
     void retouchesChanged();
     void retouchOverlayChanged();
     void cropEditingChanged();
@@ -470,6 +483,8 @@ private:
     DecodedImageCache::Entry retainedCurrentEntry() const;
     void commitGeometry(Geometry::Settings next);
     bool commitLocalMasks(LocalAdjustments::Masks next);
+    void finishLocalMaskRefinement();
+    void refreshMaskRefinementPreview();
     bool commitRetouches(Retouch::Operations next);
     bool originalFramingStale() const;
     RawDecoder::Options developmentOptions() const;
@@ -602,6 +617,13 @@ private:
     std::shared_ptr<TaskResources> m_taskResources;
     std::unique_ptr<StackSession> m_stacking;
     int m_localMaskOverlay = -1;
+    int m_maskRefinementTarget = -1;
+    bool m_maskRefinementActive = false;
+    quint64 m_maskRefinementGeneration = 0;
+    LocalAdjustments::Mask m_maskRefinementBase;
+    MaskRaster::Correction m_maskRefinementCorrection;
+    QString m_maskRefinementMessage;
+    QFutureWatcher<MaskRefinement::Proposal> m_maskRefinementWatcher;
     int m_retouchOverlay = -1;
     ImageCacheController &m_decodedImageCache;
     // Preview only; cleared with the image it belongs to.

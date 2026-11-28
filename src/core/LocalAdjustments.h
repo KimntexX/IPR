@@ -3,6 +3,7 @@
 
 #include "Geometry.h"
 #include "LocalValues.h"
+#include "MaskRaster.h"
 #include "Types.h"
 
 #include <QDataStream>
@@ -26,7 +27,7 @@
 // resolution. Mask::frame maps this canvas to the source and the current geometry.
 namespace LocalAdjustments {
 
-enum class Kind { Linear, Radial, Brush, LuminanceRange, Triangle, Trapezoid, Object };
+enum class Kind { Linear, Radial, Brush, LuminanceRange, Triangle, Trapezoid, Polygon, RasterCorrection, Object };
 enum class Combine { Add, Subtract, Intersect };
 
 struct BrushStroke
@@ -64,6 +65,8 @@ struct Shape
     float endWidth = 0.4f;
     float diffusion = 0.0f;  // cone: axial attenuation towards end, in [0, 1]
     std::vector<BrushStroke> strokes;
+    std::vector<ipr::Point2f> polygon;
+    MaskRaster::Correction raster;
     // Luminance range: what the image shows before any edit, encoded as the eye reads it,
     // whole between low and high, fading over feather on each side. Alone it selects tones;
     // intersected with another shape, the tones of a zone.

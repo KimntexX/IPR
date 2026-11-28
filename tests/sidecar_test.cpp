@@ -83,6 +83,23 @@ bool writeVersion9(const QString &source)
 int main(int argc, char **argv)
 {
     QCoreApplication app(argc, argv);
+    // sidecarTests PHOTO: summary of an existing sidecar (format, masks and their shapes), read only.
+    if (argc > 1) {
+        const auto in = Sidecar::read(QString::fromLocal8Bit(argv[1]));
+        if (!in) {
+            std::cerr << "no readable sidecar\n";
+            return 1;
+        }
+        const char *formats[] = {"current", "older", "newer"};
+        std::cout << "format " << formats[int(in->format)] << ", " << in->settings.localMasks.size() << " mask(s)\n";
+        for (const auto &mask : in->settings.localMasks) {
+            std::cout << "  " << mask.name.toStdString() << ':';
+            for (const auto &shape : mask.shapes)
+                std::cout << ' ' << LocalAdjustments::kindName(shape.kind).toStdString();
+            std::cout << '\n';
+        }
+        return 0;
+    }
     {
         EditRecipe::Settings cones;
         LocalAdjustments::Mask mask;
@@ -261,6 +278,42 @@ int main(int argc, char **argv)
         const auto rewritten = Sidecar::read(source);
         if (!check(rewritten && rewritten->format == Sidecar::Format::Current,
                    "version 10 migrates to the current format")) return 1;
+    }
+
+    // Format 14 was written by two branches (retouch targets; polygon and raster correction
+    // masks) and 15 added model masks: 16 reads all three, fields by name, and writes their union.
+    {
+        auto withMasks = Sidecar::read(source);
+        if (!check(withMasks.has_value(), "sidecar for the mask formats")) return 1;
+        LocalAdjustments::Mask mask;
+        LocalAdjustments::Shape polygon;
+        polygon.kind = LocalAdjustments::Kind::Polygon;
+        polygon.polygon = {{.2f, .2f}, {.8f, .25f}, {.5f, .9f}};
+        LocalAdjustments::Shape correction;
+        correction.kind = LocalAdjustments::Kind::RasterCorrection;
+        correction.raster = MaskRaster::difference({4, 3}, std::vector<std::uint8_t>(12, 0),
+                                                   {0, 255, 0, 0, 0, 255, 255, 0, 0, 0, 0, 0});
+        LocalAdjustments::Shape object;
+        object.kind = LocalAdjustments::Kind::Object;
+        object.objectAsset = QString(64, QLatin1Char('b'));
+        object.objectClicks = {{{.4f, .6f}, true}};
+        mask.shapes = {polygon, correction, object};
+        withMasks->settings.localMasks = {mask};
+        if (!check(MaskRaster::valid(correction.raster) && Sidecar::write(source, *withMasks),
+                   "polygon, raster correction and object masks written")) return 1;
+        for (const int older : {14, 15}) {
+            QCborMap map = documentOf(source);
+            QCborMap header = map.value(QStringLiteral("ipr")).toMap();
+            header.insert(QStringLiteral("format"), older);
+            map.insert(QStringLiteral("ipr"), header);
+            if (!check(writeDocument(source, map), "older mask format written")) return 1;
+            const auto in = Sidecar::read(source);
+            if (!check(in && in->format == Sidecar::Format::Older && in->settings.localMasks == withMasks->settings.localMasks,
+                       "formats 14 and 15 keep every mask shape")) return 1;
+            if (!check(Sidecar::write(source, *in) && Sidecar::read(source)->format == Sidecar::Format::Current &&
+                       documentOf(source).value(QStringLiteral("ipr")).toMap().value(QStringLiteral("format")).toInteger() == 16,
+                       "the first save writes format 16")) return 1;
+        }
     }
 
     // A file written by a newer IPR opens read-only: it is read, never overwritten.

@@ -480,6 +480,37 @@ int main(int argc, char **argv)
                "drag edits return through the inverse frame map")) return 1;
     if (!check(waitFor([&] { return !editor.busy(); }), "geometry preview settles")) return 1;
 
+    QImage edgeImage(128, 84, QImage::Format_RGB888);
+    for (int y = 0; y < edgeImage.height(); ++y)
+        for (int x = 0; x < edgeImage.width(); ++x)
+            edgeImage.setPixelColor(x, y, x < 64 ? QColor(20, 30, 40) : QColor(130, 155, 190));
+    const QString edgePath = QDir(directory.path()).filePath(QStringLiteral("edge.png"));
+    if (!check(edgeImage.save(edgePath), "refinement fixture is saved")) return 1;
+    editor.loadImage(QUrl::fromLocalFile(edgePath));
+    const auto done = [&] { return !editor.busy() && !editor.maskRefinementBusy(); };
+    if (!check(waitFor(done), "refinement photo renders")) return 1;
+    auto *polygon = named(panel, QStringLiteral("maskNew_polygon"));
+    if (!check(polygon, "closed-contour creation is available")) return 1;
+    click(polygon);
+    const int refineMask = panel->property("selectedMask").toInt();
+    editor.setLocalMaskContour(refineMask, 0, {62.0 / 128, 0.0, 1.0, 0.0, 1.0, 1.0, 62.0 / 128, 1.0});
+    if (!check(waitFor(done), "a closed contour renders")) return 1;
+    auto *refine = named(panel, QStringLiteral("maskRefine"));
+    if (!check(refine && refine->isEnabled(), "a closed contour enables Affiner")) return 1;
+    click(refine);
+    if (!check(waitFor(done) && editor.maskRefinementPreview() == refineMask, "Affiner opens a proposal")) return 1;
+    auto *discard = named(panel, QStringLiteral("maskRefineCancel"));
+    auto *apply = named(panel, QStringLiteral("maskRefineApply"));
+    if (!check(discard && discard->isVisible() && apply && apply->isVisible(), "proposal offers Apply and Cancel")) return 1;
+    click(discard);
+    if (!check(waitFor(done) && editor.maskRefinementPreview() < 0, "Cancel discards the proposal")) return 1;
+    click(refine);
+    if (!check(waitFor(done) && apply->isEnabled(), "proposal is ready for Apply")) return 1;
+    click(apply);
+    if (!check(waitFor(done) && editor.maskRefinementPreview() < 0 &&
+               maskAt(editor, refineMask).value(QStringLiteral("shapes")).toList().size() == 2,
+               "Apply commits the refined shape")) return 1;
+
     std::cout << "masks panel: ok\n";
     return 0;
 }

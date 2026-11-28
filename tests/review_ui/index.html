@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IPR — Prototype de sélection B5</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><strong>IPR · Sélection interactive B5</strong><span>Prototype local · les références manuelles restent intactes</span></header>
+<main><aside><div class="setup">
+<label>Photo et objet à sélectionner<select id="caseSelect"><option value="">Choisir une photo…</option></select></label>
+<p id="target">Choisissez l'objet à sélectionner.</p>
+<div class="tools"><button id="positive" class="active">+ Ajouter à l'objet (P)</button><button id="negative">− Exclure (N)</button></div>
+<div class="tools"><button id="boxTool">Encadrer la zone (C)</button><button id="clearBox">Retirer le cadre</button></div>
+<label class="check"><input type="checkbox" id="refineMask" checked>Affiner la proposition choisie au prochain clic</label>
+<p>Pour un sujet ambigu, tracez d'abord un cadre, puis cliquez dans l'objet. Le cadre guide le modèle sans découper strictement le résultat.</p>
+<p>Cliquez dans l'objet. Si le résultat est trop petit, ajoutez un clic sur une autre partie de l'objet. Maj+clic exclut une zone.</p>
+<div class="tools"><button id="undo">Annuler le clic · Ctrl+Z</button><button id="reset">Recommencer</button></div>
+<p id="clickCount">Aucun clic</p>
+</div>
+<h2>Propositions</h2>
+<p>Choisissez celle qui correspond à votre intention. Le score interne du modèle n'est pas une garantie de qualité.</p>
+<div id="candidates"></div>
+<div class="actions">
+<label class="check"><input type="checkbox" id="reference">Comparer à la référence manuelle</label>
+<p id="comparison">La référence reste cachée pendant le choix initial.</p>
+<button id="save" disabled>Enregistrer cet essai</button>
+<p>Le fichier enregistré est une prédiction de banc, pas une nouvelle référence et pas une retouche appliquée dans IPR.</p>
+</div>
+</aside>
+<section><nav><button id="fit">Ajuster</button><button id="minus">−</button><span id="zoomText">100 %</span><button id="plus">+</button><button id="actual">100 % de l'analyse</button><button id="pan">Déplacer (V)</button></nav>
+<div id="viewport"><div id="surface"><img id="photo" alt="Photo de développement"><img id="mask" alt="Proposition choisie"><img id="truth" alt="Référence manuelle"><canvas id="clicks"></canvas></div></div>
+<output id="status" role="status">Chargement…</output><p id="timing">L'analyse utilise au plus 1 024 pixels sur le grand côté. Ce prototype ne traite pas la réserve.</p>
+</section></main><script src="app.js"></script></body></html>

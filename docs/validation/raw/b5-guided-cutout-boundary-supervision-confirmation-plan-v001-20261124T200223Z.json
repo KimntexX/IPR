@@ -1,0 +1,30 @@
+{
+    "schema_version":  1,
+    "created_utc":  "2026-11-24T20:04:29.5665502Z",
+    "arms":  {
+                 "mask":  "docs/validation/raw/b5-guided-cutout-boundary-supervision-mask-plan-v001-20261124T200223Z.json",
+                 "mask-and-boundary":  "docs/validation/raw/b5-guided-cutout-boundary-supervision-mask-and-boundary-plan-v001-20261124T200223Z.json"
+             },
+    "confirmation":  "docs/validation/raw/b5-guided-cutout-confirmation-plan-v001-20261124T124510Z.json",
+    "ipr_result":  "docs/validation/raw/b5-guided-cutout-confirmation-result-v001-20261124T180107Z.json",
+    "inputs":  {
+                   "docs/validation/raw/b5-guided-cutout-confirmation-plan-v001-20261124T124510Z.json":  "205648eb9d798760c40f5e883f0bcae76814283d566c3e53d30407948819aacf",
+                   "docs/validation/raw/b5-guided-cutout-confirmation-result-v001-20261124T180107Z.json":  "64569ee7819cac6013d089c005470fa4e238ca83c4259dd7aef555cc4aa766a7",
+                   "docs/validation/raw/b5-guided-cutout-boundary-supervision-mask-plan-v001-20261124T200223Z.json":  "c5039dc0d9b0476d10907cc6439dd43b3df6010ff87ddb8ad45a0abc98e92df8",
+                   "docs/validation/raw/b5-guided-cutout-boundary-supervision-mask-and-boundary-plan-v001-20261124T200223Z.json":  "c97f4f47b1c1617c0f7ee1d579dc940958c510d45afb9587f7c9a0aa7a989740",
+                   "tests/evaluate_guided_boundary_supervision.py":  "469c2145f18e5abb5fcfeefd2059239a12ab1be40a318a43275067bda69f8b93",
+                   "tests/evaluate_guided_cutout_confirmation.py":  "bc30adea1d625fafbd8f42ccc218c16fa188a07e6ea262298d4379668321cef2"
+               },
+    "metrics":  [
+                    "iou",
+                    "boundary_f_2px",
+                    "boundary_f_5px",
+                    "false_added",
+                    "missing"
+                ],
+    "material_iou_delta":  0.0025,
+    "max_seconds":  1200,
+    "review_rule":  "Positive paired median boundary F at 2 and 5 pixels versus both the mask-only CNN and IPR, in trace and paint separately; at most two material IoU losses against IPR across all 16 gestures; no critical topology error in visual review. No release decision until 6V1A9539 has an independent reference.",
+    "photo_9539":  "Diagnostic scene, excluded with its capture session; ground truth not yet reviewed.",
+    "ipr_candidate":  "wide-and-smoothed"
+}

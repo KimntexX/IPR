@@ -1,0 +1,65 @@
+{
+    "schema_version":  1,
+    "created_utc":  "20261126T135142Z",
+    "hashes":  {
+                   "build-patch_detection/models/HR-SegRefiner/segrefiner_hr_latest.pth":  "b20a7d64d881c994be288f75ad9da7e355ad53d444804aa226897c0750ba10be",
+                   "docs/validation/raw/b5-guided-complete-masks-audit-result-v001-20261126T134544Z.json":  "1cac65c319ae888313d1b1f76cb7f0c32ff0db6c5dc2f0ae3399fd14a822a7a0",
+                   "docs/validation/raw/b5-guided-cutout-confirmation-plan-v001-20261124T124510Z.json":  "205648eb9d798760c40f5e883f0bcae76814283d566c3e53d30407948819aacf",
+                   "docs/validation/raw/b5-guided-cutout-user-gestures-result-v001-20261122T153915Z.json":  "ca278701e982b8a0dfc613490fb35c0dba68d977ad017ca6d82eb3cc7e2ca5fb",
+                   "build-patch_detection/native-refine-cmake/9539-diagnostic-rgb8.bin":  "c7e1548fde537595566e83c3ddb3e5e6f3c8e329fee57ba88ff795c9ae7edbb7",
+                   "build-patch_detection/native-refine-cmake/9539-diagnostic-guide.bin":  "edd77b7bf95f42d682cdb09bead8b9f07fe04535408776524a30ee3aee989d9d",
+                   "build-patch_detection/native-refine-cmake/9539-arm-reference-draft.png":  "575bbed66705fb099ae66c1117fe52e8d66da7c64c70210858bf9ab8adbd6e74",
+                   "build-patch_detection/models/HR-SegRefiner/smoke-v001.json":  "00b90cbf1532865246b1c7e75c689aa484b9e3d31d6369872f29f9b4c38b1190",
+                   "build-patch_detection/models/HR-SegRefiner/SegRefiner-53419a2d.zip":  "fb8171134419c0a264bb8eb168fdaf404b4674b4e067065f90202167d55315e1",
+                   "build-patch_detection/models/HR-SegRefiner/SegRefiner-53419a2d38ea3da0b6e2be77e5b45e139195a0b3/LICENSE":  "874b8b2e6f12306a1ff7812c068a0dbf880418b8ac1f7190382bd6c6da9f23a1",
+                   "build-patch_detection/models/HR-SegRefiner/SegRefiner-53419a2d38ea3da0b6e2be77e5b45e139195a0b3/mmdet/models/dense_heads/diffusion_unet_head.py":  "d782f93cbd402943928cbb504b62c709d2820514ec80674999b43e72d4c2e15e",
+                   "build-patch_detection/models/HR-SegRefiner/SegRefiner-53419a2d38ea3da0b6e2be77e5b45e139195a0b3/mmdet/models/detectors/segrefiner_base.py":  "c94561e5d5ee9f5873c13f03e9bf6ff93b09d0e0e1ff9a24dd60de150cb0ea1a",
+                   "build-patch_detection/models/HR-SegRefiner/SegRefiner-53419a2d38ea3da0b6e2be77e5b45e139195a0b3/mmdet/models/detectors/segrefiner_semantic.py":  "0ef18252f58a9b77c94c92131de12ff0e75037284842f5461a0b0f5c65c86f14",
+                   "build-patch_detection/models/HR-SegRefiner/SegRefiner-53419a2d38ea3da0b6e2be77e5b45e139195a0b3/configs/segrefiner/segrefiner_big.py":  "7fe248846a4b8932904bf6127d9e53b400534ad2950c70946f14aad09fa52d41",
+                   "build-patch_detection/models/HR-SegRefiner/SegRefiner-53419a2d38ea3da0b6e2be77e5b45e139195a0b3/configs/segrefiner/segrefiner_lr.py":  "ee0797eb75d075cd01b8cb78600fedcc4ce6d4428942d52954144c5fdea2ff40",
+                   "tests/guided_hr_segrefiner.py":  "bdaee255520e332bc8e2007b90bd657ae57e3f6ee801b13edcaf24652c477692",
+                   "tests/study_guided_hr_segrefiner.py":  "4485ac8b98bc16727e7aa39e7074ec14931da0743360caff4444671b0bf9e136"
+               },
+    "upstream_source":  "build-patch_detection/models/HR-SegRefiner/SegRefiner-53419a2d38ea3da0b6e2be77e5b45e139195a0b3",
+    "source_commit":  "53419a2d38ea3da0b6e2be77e5b45e139195a0b3",
+    "weights":  "build-patch_detection/models/HR-SegRefiner/segrefiner_hr_latest.pth",
+    "assets":  "build-patch_detection/guided-hr-segrefiner-20261126T135142Z",
+    "audit_result":  "docs/validation/raw/b5-guided-complete-masks-audit-result-v001-20261126T134544Z.json",
+    "confirmation":  "docs/validation/raw/b5-guided-cutout-confirmation-plan-v001-20261124T124510Z.json",
+    "historical":  "docs/validation/raw/b5-guided-cutout-user-gestures-result-v001-20261122T153915Z.json",
+    "diagnostic":  {
+                       "crop":  [
+                                    1980,
+                                    1540,
+                                    4200,
+                                    3070
+                                ],
+                       "view":  [
+                                    2380,
+                                    1820,
+                                    3986,
+                                    2800
+                                ],
+                       "rgb":  "build-patch_detection/native-refine-cmake/9539-diagnostic-rgb8.bin",
+                       "guide":  "build-patch_detection/native-refine-cmake/9539-diagnostic-guide.bin",
+                       "ipr":  "build-patch_detection/native-refine-cmake/9539-diagnostic-ipr.bin"
+                   },
+    "draft":  "build-patch_detection/native-refine-cmake/9539-arm-reference-draft.png",
+    "arm_focus_xyxy":  [
+                           115,
+                           105,
+                           605,
+                           533
+                       ],
+    "samples":  [
+                    "IMG_8116",
+                    "IMG_8109",
+                    "IMG_5364",
+                    "6V1A9946"
+                ],
+    "seed":  179,
+    "max_seconds":  1200,
+    "selection":  "Eight previously audited development gestures and the 9539 arm. Official HR model with local inference batch cap of two. No, reserve does not participate.",
+    "weight_url":  "https://drive.google.com/file/d/143kerk4WOerGZMqR-cAETb7rOcoQ0CQ_/view?usp=sharing",
+    "weight_scope":  "Author linked public research checkpoint and user authorized local test; no separate weight redistribution grant verified."
+}

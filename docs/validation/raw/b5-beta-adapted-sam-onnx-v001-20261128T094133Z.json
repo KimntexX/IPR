@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "model_id": "sam21-tiny-ipr-2718-step8192",
+  "opset": 17,
+  "runtime": {
+    "torch": "2.9.1+cpu",
+    "onnx": "1.23.2",
+    "ort": "1.32.0",
+    "provider": "CPUExecutionProvider"
+  },
+  "files": {
+    "exporter": {
+      "name": "export_sam21_onnx.py",
+      "bytes": 9103,
+      "sha256": "9d52324f9a9125006b68d349bfd353142275e0db5707027182dca64c338ffd89"
+    },
+    "base": {
+      "name": "sam2.1_hiera_tiny.pt",
+      "bytes": 156008466,
+      "sha256": "7402e0d864fa82708a20fbd15bc84245c2f26dff0eb43a4b5b93452deb34be69"
+    },
+    "heads": {
+      "name": "heads-step8192.pt",
+      "bytes": 16941911,
+      "sha256": "d91ad4eac592e0724d64bdcac02f0f4670ee35dac68630b8f1ac6f33352feaa3"
+    },
+    "encoder": {
+      "name": "sam21-tiny-encoder.onnx",
+      "bytes": 109471864,
+      "sha256": "26fb3eb4065549cc0021e5294bb32c87145ee8ab80ee8975db695159d1278973"
+    },
+    "decoder": {
+      "name": "sam21-tiny-decoder.onnx",
+      "bytes": 17037391,
+      "sha256": "d5bb02911ec748871774e02f9e2f364766a757c37cb47ee1312e304817a500b9"
+    }
+  },
+  "parity": {
+    "fixture": "synthetic ellipse with texture",
+    "encoder_max_abs": 1.773238182067871e-05,
+    "rows": [
+      {
+        "prompt": "click",
+        "has_mask_input": false,
+        "max_abs": {
+          "masks": 0.0002918243408203125,
+          "iou": 2.384185791015625e-07,
+          "object_score": 5.7220458984375e-06
+        }
+      },
+      {
+        "prompt": "paint",
+        "has_mask_input": true,
+        "max_abs": {
+          "masks": 0.0001201629638671875,
+          "iou": 5.960464477539063e-08,
+          "object_score": 1.1444091796875e-05,
+          "guide_effect": 43.956748962402344
+        }
+      },
+      {
+        "prompt": "outline",
+        "has_mask_input": true,
+        "max_abs": {
+          "masks": 0.0002117156982421875,
+          "iou": 5.960464477539063e-08,
+          "object_score": 1.9073486328125e-06,
+          "guide_effect": 43.15439987182617
+        }
+      }
+    ]
+  },
+  "campaign_id": "b5-beta-adapted-sam-onnx-v001-20261128T094133Z",
+  "data_version": 1,
+  "measured_at_utc": "2026-11-28T09:41:33Z",
+  "analyzer": "tests/export_adapted_sam21_onnx.py",
+  "analyzer_version": 1,
+  "protocol": "B5 D3 ObjectSegmenter encoder/decoder fixture",
+  "protocol_version": 1,
+  "engine_contract_commit": "028e97aa45f1109727119cfe3b461f59c6e82de4",
+  "official_checkpoint_license": "Apache-2.0",
+  "quality_evaluation": {
+    "status": "deferred_to_stable",
+    "admissible_human_pairs": 0,
+    "pending_photos": 20,
+    "target_85_percent_observed": null
+  }
+}
