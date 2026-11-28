@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-11-25T13:34:10.713284+00:00",
+  "source_catalog_sha256": "cb6e4c6788d67907f98f3fd895dea8d68a3e3d164b4adf858d98b07acd15f1b2",
+  "locked_overlay_sha256": "dd42cba0ba1986458d9c659453d2ec32795a97f25b48d157f95e1bc657a9df9d",
+  "prepared_catalog_sha256": "cd3e12f74d7d7bb309636c263fdf5a07cad6cbe252c8ac23515a4e265d023316",
+  "case_count": 20,
+  "session_count": 10,
+  "cameras": {
+    "Canon EOS 60D": 16,
+    "Canon EOS R6 Mark III": 4
+  },
+  "case_ids": [
+    "e4116b259f3d0b80ca2a",
+    "ee1ff7b4404dfc9a7f59",
+    "544ce46236bdeb97be20",
+    "f2e249247d39747a6b46",
+    "1acbff0eae15e10c8071",
+    "c564367df9bc25f7fd4c",
+    "03ddbbf18cfb07d0044f",
+    "9cc8f8d62c72be9b35a5",
+    "5a4ad3081a061cadfaab",
+    "64ce88eabfe189a65e3a",
+    "23b8809ac90acc81d718",
+    "9a3158e5eb120aca6abb",
+    "11581d1ec7e6221a4759",
+    "f10161ab28a550e15a25",
+    "29a98aca946ea9c4b8d4",
+    "5938494b41c73ada912f",
+    "0cbcef271f2f2bb012dc",
+    "97b9990cabe55f3b5841",
+    "ae32d9495bb8ab46c301",
+    "ae9c1139bc1b60f8c69d"
+  ],
+  "image_pixels_opened": false,
+  "manual_reference_proposals": 0,
+  "model_evaluations": 0
+}

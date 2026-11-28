@@ -7,6 +7,7 @@
 #include <algorithm>
 #include <climits>
 #include <cmath>
+#include <limits>
 
 namespace RecipeCodec {
 namespace {
@@ -184,6 +185,10 @@ QCborArray encodeRetouches(const Retouch::Operations &operations)
         entry.insert(QStringLiteral("sourceX"), double(operation.source.x));
         entry.insert(QStringLiteral("sourceY"), double(operation.source.y));
         entry.insert(QStringLiteral("strokes"), strokes);
+        QCborMap frame;
+        store(frame, operation.frame, GeometryInts); store(frame, operation.frame, GeometryFloats);
+        store(frame, operation.frame, GeometryDoubles); store(frame, operation.frame, GeometryBools);
+        entry.insert(QStringLiteral("frame"), frame);
         list.append(entry);
     }
     return list;
@@ -191,7 +196,7 @@ QCborArray encodeRetouches(const Retouch::Operations &operations)
 
 // An unknown kind is refused with the recipe, as an unknown shape is: dropping it would bring
 // back what the user had removed.
-bool decodeRetouches(const QCborArray &list, Retouch::Operations &operations)
+bool decodeRetouches(const QCborArray &list, Retouch::Operations &operations, const Geometry::Settings &current)
 {
     operations.clear();
     for (const QCborValue &value : list) {
@@ -199,6 +204,14 @@ bool decodeRetouches(const QCborArray &list, Retouch::Operations &operations)
             return false;
         const QCborMap entry = value.toMap();
         Retouch::Operation operation;
+        operation.frame = current;
+        if (entry.contains(QStringLiteral("frame"))) {
+            if (!entry.value(QStringLiteral("frame")).isMap()) return false;
+            const auto frame = entry.value(QStringLiteral("frame")).toMap();
+            operation.frame = {};
+            load(frame, operation.frame, GeometryInts); load(frame, operation.frame, GeometryFloats);
+            load(frame, operation.frame, GeometryDoubles); load(frame, operation.frame, GeometryBools);
+        }
         if (!Retouch::kindNamed(entry.value(QStringLiteral("kind")).toString(), operation.kind))
             return false;
         operation.visible = entry.value(QStringLiteral("visible")).toBool(true);
@@ -244,8 +257,11 @@ QCborArray encodeMasks(const LocalAdjustments::Masks &masks)
                 strokes.append(QCborMap{{QStringLiteral("size"), double(stroke.size)}, {QStringLiteral("feather"), double(stroke.feather)},
                                         {QStringLiteral("flow"), double(stroke.flow)}, {QStringLiteral("points"), points}});
             }
-            shapes.append(QCborMap{
-                {QStringLiteral("kind"), LocalAdjustments::kindName(shape.kind)}, {QStringLiteral("combine"), LocalAdjustments::combineName(shape.combine)},
+            const bool expanded = shape.kind == LocalAdjustments::Kind::Polygon || shape.kind == LocalAdjustments::Kind::RasterCorrection;
+            // Readers of format 13 can still recognize the recipe and protect it as read-only.
+            QCborMap fields{
+                {QStringLiteral("kind"), LocalAdjustments::kindName(expanded ? LocalAdjustments::Kind::Brush : shape.kind)},
+                {QStringLiteral("combine"), LocalAdjustments::combineName(shape.combine)},
                 {QStringLiteral("inverted"), shape.inverted}, {QStringLiteral("start"), pointArray(shape.start)},
                 {QStringLiteral("end"), pointArray(shape.end)}, {QStringLiteral("center"), pointArray(shape.center)},
                 {QStringLiteral("radiusX"), double(shape.radiusX)}, {QStringLiteral("radiusY"), double(shape.radiusY)},
@@ -253,13 +269,51 @@ QCborArray encodeMasks(const LocalAdjustments::Masks &masks)
                 {QStringLiteral("diffusion"), double(shape.diffusion)},
                 {QStringLiteral("angle"), double(shape.angle)}, {QStringLiteral("feather"), double(shape.feather)},
                 {QStringLiteral("strokes"), strokes}, {QStringLiteral("rangeLow"), double(shape.rangeLow)},
-                {QStringLiteral("rangeHigh"), double(shape.rangeHigh)}, {QStringLiteral("rangeFeather"), double(shape.rangeFeather)}});
+                {QStringLiteral("rangeHigh"), double(shape.rangeHigh)}, {QStringLiteral("rangeFeather"), double(shape.rangeFeather)}};
+            if (shape.kind == LocalAdjustments::Kind::Polygon) {
+                QCborArray polygon;
+                for (const auto &point : shape.polygon)
+                    polygon.append(pointArray(point));
+                fields.insert(QStringLiteral("polygon"), polygon);
+            }
+            if (shape.kind == LocalAdjustments::Kind::RasterCorrection) {
+                const auto &r = shape.raster;
+                fields.insert(QStringLiteral("rasterCorrection"), QCborArray{r.source.width(), r.source.height(),
+                    r.bounds.x(), r.bounds.y(), r.bounds.width(), r.bounds.height(), r.runs});
+            }
+            if (shape.kind == LocalAdjustments::Kind::Object) {
+                QCborArray clicks;
+                for (const LocalAdjustments::ObjectClick &click : shape.objectClicks)
+                    clicks.append(QCborArray{double(click.point.x), double(click.point.y), click.positive});
+                fields.insert(QStringLiteral("asset"), shape.objectAsset);
+                fields.insert(QStringLiteral("clicks"), clicks);
+            }
+            shapes.append(fields);
         }
         list.append(QCborMap{{QStringLiteral("name"), mask.name}, {QStringLiteral("visible"), mask.visible},
                              {QStringLiteral("opacity"), double(mask.opacity)}, {QStringLiteral("values"), values},
                              {QStringLiteral("shapes"), shapes}, {QStringLiteral("frame"), frame}});
     }
     return list;
+}
+
+bool decodeRaster(const QCborValue &value, MaskRaster::Correction &raster)
+{
+    const auto array = value.toArray();
+    if (array.size() != 7 || !array.at(6).isByteArray())
+        return false;
+    int geometry[6];
+    for (int i = 0; i < 6; ++i) {
+        const qint64 n = array.at(i).toInteger(-1);
+        if (n < 0 || n > std::numeric_limits<int>::max())
+            return false;
+        geometry[i] = int(n);
+    }
+    const auto [width, height, x, y, cropWidth, cropHeight] = geometry;
+    if (qint64(x) + cropWidth > width || qint64(y) + cropHeight > height)
+        return false;
+    raster = {QSize(width, height), QRect(x, y, cropWidth, cropHeight), array.at(6).toByteArray()};
+    return MaskRaster::valid(raster);
 }
 
 // False on what cannot be a mask; a value of an unknown setting, from a later version, is skipped.
@@ -310,6 +364,24 @@ bool decodeMasks(const QCborArray &list, LocalAdjustments::Masks &masks, const G
             shape.rangeLow = float(fields.value(QStringLiteral("rangeLow")).toDouble(0.0));
             shape.rangeHigh = float(fields.value(QStringLiteral("rangeHigh")).toDouble(1.0));
             shape.rangeFeather = float(fields.value(QStringLiteral("rangeFeather")).toDouble(0.1));
+            if (fields.contains(QStringLiteral("polygon"))) {
+                const auto polygon = fields.value(QStringLiteral("polygon"));
+                if (!polygon.isArray() || polygon.toArray().size() > 65536 ||
+                    fields.contains(QStringLiteral("rasterCorrection")))
+                    return false;
+                shape.kind = LocalAdjustments::Kind::Polygon;
+                for (const auto &vertex : polygon.toArray()) {
+                    ipr::Point2f point;
+                    if (!readPoint(vertex, point))
+                        return false;
+                    shape.polygon.push_back(point);
+                }
+            }
+            if (fields.contains(QStringLiteral("rasterCorrection"))) {
+                if (!decodeRaster(fields.value(QStringLiteral("rasterCorrection")), shape.raster))
+                    return false;
+                shape.kind = LocalAdjustments::Kind::RasterCorrection;
+            }
             for (const QCborValue &strokeEntry : fields.value(QStringLiteral("strokes")).toArray()) {
                 const QCborMap strokeFields = strokeEntry.toMap();
                 LocalAdjustments::BrushStroke stroke;
@@ -322,6 +394,17 @@ bool decodeMasks(const QCborArray &list, LocalAdjustments::Masks &masks, const G
                 for (qsizetype i = 0; i + 1 < points.size(); i += 2)
                     stroke.points.emplace_back(float(points.at(i).toDouble()), float(points.at(i + 1).toDouble()));
                 shape.strokes.push_back(std::move(stroke));
+            }
+            if (shape.kind == LocalAdjustments::Kind::Object) {
+                // The pixels stay in the asset; bound() refuses a malformed name.
+                shape.objectAsset = fields.value(QStringLiteral("asset")).toString();
+                for (const QCborValue &clickEntry : fields.value(QStringLiteral("clicks")).toArray()) {
+                    const QCborArray click = clickEntry.toArray();
+                    if (click.size() != 3 || !click.at(0).isDouble() || !click.at(1).isDouble() || !click.at(2).isBool())
+                        return false;
+                    shape.objectClicks.push_back({{float(click.at(0).toDouble()), float(click.at(1).toDouble())},
+                                                  click.at(2).toBool()});
+                }
             }
             mask.shapes.push_back(std::move(shape));
         }
@@ -417,8 +500,6 @@ bool decodeSettings(const QCborMap &map, Settings &settings)
     const QCborValue localMasks = map.value(QStringLiteral("localMasks"));
     settings.retouches.clear();
     const QCborValue retouches = map.value(QStringLiteral("retouches"));
-    if (retouches.isArray() && !decodeRetouches(retouches.toArray(), settings.retouches))
-        return false;
     load(map, settings, SettingFloats);
     load(map, settings, SettingInts);
     load(map, settings, SettingBools);
@@ -430,6 +511,8 @@ bool decodeSettings(const QCborMap &map, Settings &settings)
     load(geometry, settings.geometry, GeometryDoubles);
     load(geometry, settings.geometry, GeometryBools);
     if (localMasks.isArray() && !decodeMasks(localMasks.toArray(), settings.localMasks, settings.geometry))
+        return false;
+    if (retouches.isArray() && !decodeRetouches(retouches.toArray(), settings.retouches, settings.geometry))
         return false;
     const QCborValue pointColor = map.value(QStringLiteral("pointColor"));
     if (pointColor.isArray()) {

@@ -1,0 +1,17 @@
+{
+    "schema_version":  1,
+    "arm_guide":  "build-patch_detection/native-refine-cmake/9539-diagnostic-guide.bin",
+    "confirmation":  "docs/validation/raw/b5-guided-cutout-confirmation-plan-v001-20261124T124510Z.json",
+    "max_seconds":  450,
+    "selection":  "Development-only pilot on both existing real gesture cohorts. No semantic classes enter the decision. Use frame geometry and a smooth color model fitted to the gesture. Compare addition-only and two-way local classification.",
+    "created_utc":  "20261126T122051Z",
+    "historical":  "docs/validation/raw/b5-guided-cutout-user-gestures-result-v001-20261122T153915Z.json",
+    "hashes":  {
+                   "docs/validation/raw/b5-guided-cutout-user-gestures-result-v001-20261122T153915Z.json":  "ca278701e982b8a0dfc613490fb35c0dba68d977ad017ca6d82eb3cc7e2ca5fb",
+                   "docs/validation/raw/b5-guided-cutout-confirmation-plan-v001-20261124T124510Z.json":  "205648eb9d798760c40f5e883f0bcae76814283d566c3e53d30407948819aacf",
+                   "tests/study_guided_photometric_occlusion.py":  "7fefbd353d512604c75fcd4d9e5d03eb72a86d035d64afb6b2f0fad5be567dae",
+                   "tests/study_guided_inverse_prompt.py":  "a0754f2b6d5234d6d709914ece9e30a9f04001ce8f60309735a34c55312b31d1",
+                   "build-patch_detection/native-refine-cmake/9539-diagnostic-guide.bin":  "edd77b7bf95f42d682cdb09bead8b9f07fe04535408776524a30ee3aee989d9d",
+                   "tests/study_guided_cutout_cnn.py":  "0d2aa5ea785c0329a359d708655c9c929f1642a5d6e847a29b3a0763906ab99a"
+               }
+}

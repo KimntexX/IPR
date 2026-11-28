@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-11-24T18:57:57.232312+00:00",
+  "plan_sha256": "205648eb9d798760c40f5e883f0bcae76814283d566c3e53d30407948819aacf",
+  "probe_sha256": "fc9354ff01ab05c5f98c263c1564c56314c67fd738555b1f7d373c8d503c01ac",
+  "scope": "sampled Windows peak working set of the independent C++ probe including RGB and guide input buffers every 10 ms; three selected cases",
+  "records": [
+    {
+      "image": "IMG_6794.jpg",
+      "gesture": "trace",
+      "width": 3456,
+      "height": 5184,
+      "sampled_peak_process_bytes": 98193408
+    },
+    {
+      "image": "6V1A9238-2.jpg",
+      "gesture": "trace",
+      "width": 6960,
+      "height": 4640,
+      "sampled_peak_process_bytes": 385044480
+    },
+    {
+      "image": "IMG_5364.JPG",
+      "gesture": "trace",
+      "width": 3456,
+      "height": 5184,
+      "sampled_peak_process_bytes": 133582848
+    }
+  ]
+}

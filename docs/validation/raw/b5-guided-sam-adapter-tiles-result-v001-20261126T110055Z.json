@@ -1,0 +1,2004 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-11-26T11:07:55.810596+00:00",
+  "plan_sha256": "a310322f6794d7c636f5b5ac332f4634b3b0e4e64a43c8acaee04e64590d1060",
+  "checkpoint_sha256": "2249a9582be5e6d3f61cf672a288c9325f76edaeaa8b3a19b6213b8c0578b951",
+  "records": [
+    {
+      "image": "IMG_8658.jpg",
+      "object_id": "8dfed64e452462e93d03daeb30dc4288",
+      "guide": "paint",
+      "baseline": {
+        "false_added": 89286,
+        "missing": 60504
+      },
+      "variants": {
+        "official_tiled": {
+          "false_added": 20606,
+          "missing": 31309,
+          "reduction": 0.6534147806929702,
+          "detail": {
+            "thin_retained": 0,
+            "thin_total": 0,
+            "far_recovered": 249,
+            "far_total": 1654,
+            "reference_border": 3984,
+            "predicted_border": 5730,
+            "within_2px": {
+              "precision_matches": 1028,
+              "recall_matches": 1017
+            },
+            "within_5px": {
+              "precision_matches": 1893,
+              "recall_matches": 1834
+            }
+          }
+        },
+        "official_dual": {
+          "false_added": 22347,
+          "missing": 29470,
+          "reduction": 0.6540690299752987,
+          "detail": {
+            "thin_retained": 0,
+            "thin_total": 0,
+            "far_recovered": 249,
+            "far_total": 1654,
+            "reference_border": 3984,
+            "predicted_border": 5238,
+            "within_2px": {
+              "precision_matches": 1022,
+              "recall_matches": 1014
+            },
+            "within_5px": {
+              "precision_matches": 1923,
+              "recall_matches": 1864
+            }
+          }
+        },
+        "adapted_tiled": {
+          "false_added": 21000,
+          "missing": 31422,
+          "reduction": 0.6500300420588825,
+          "detail": {
+            "thin_retained": 0,
+            "thin_total": 0,
+            "far_recovered": 320,
+            "far_total": 1654,
+            "reference_border": 3984,
+            "predicted_border": 5688,
+            "within_2px": {
+              "precision_matches": 1010,
+              "recall_matches": 988
+            },
+            "within_5px": {
+              "precision_matches": 1879,
+              "recall_matches": 1830
+            }
+          }
+        },
+        "adapted_dual": {
+          "false_added": 22732,
+          "missing": 28480,
+          "reduction": 0.658108017891715,
+          "detail": {
+            "thin_retained": 0,
+            "thin_total": 0,
+            "far_recovered": 320,
+            "far_total": 1654,
+            "reference_border": 3984,
+            "predicted_border": 5217,
+            "within_2px": {
+              "precision_matches": 1003,
+              "recall_matches": 977
+            },
+            "within_5px": {
+              "precision_matches": 1913,
+              "recall_matches": 1868
+            }
+          }
+        },
+        "adapted_guarded": {
+          "false_added": 22732,
+          "missing": 28480,
+          "reduction": 0.658108017891715,
+          "detail": {
+            "thin_retained": 0,
+            "thin_total": 0,
+            "far_recovered": 320,
+            "far_total": 1654,
+            "reference_border": 3984,
+            "predicted_border": 5217,
+            "within_2px": {
+              "precision_matches": 1003,
+              "recall_matches": 977
+            },
+            "within_5px": {
+              "precision_matches": 1913,
+              "recall_matches": 1868
+            }
+          }
+        }
+      },
+      "protected": false,
+      "truth_sha256": "907c21296f097207489f1da4e36b85526a374b0c5ec9cad754ee49afc3677ebc",
+      "gesture_sha256": "c3878a56cc93dded8cc3c81a891835e223b1099e5209a2bc47f90b86ccccc4d1",
+      "mask_cache": "build-patch_detection\\guided-sam-adapter-tiles-20261126T110055Z\\8dfed64e452462e93d03daeb30dc4288-paint.npz",
+      "mask_cache_sha256": "7a4db9fd20354db2a89e67aef6a54d975620f692c34d2aa4e916979a1201d152"
+    },
+    {
+      "image": "IMG_8658.jpg",
+      "object_id": "8dfed64e452462e93d03daeb30dc4288",
+      "guide": "trace",
+      "baseline": {
+        "false_added": 108136,
+        "missing": 38848
+      },
+      "variants": {
+        "official_tiled": {
+          "false_added": 23615,
+          "missing": 20121,
+          "reduction": 0.7024438034071736,
+          "detail": {
+            "thin_retained": 0,
+            "thin_total": 0,
+            "far_recovered": 0,
+            "far_total": 1020,
+            "reference_border": 3984,
+            "predicted_border": 4994,
+            "within_2px": {
+              "precision_matches": 1099,
+              "recall_matches": 1097
+            },
+            "within_5px": {
+              "precision_matches": 1945,
+              "recall_matches": 1912
+            }
+          }
+        },
+        "official_dual": {
+          "false_added": 27065,
+          "missing": 18374,
+          "reduction": 0.6908575083002232,
+          "detail": {
+            "thin_retained": 0,
+            "thin_total": 0,
+            "far_recovered": 0,
+            "far_total": 1020,
+            "reference_border": 3984,
+            "predicted_border": 4962,
+            "within_2px": {
+              "precision_matches": 1121,
+              "recall_matches": 1124
+            },
+            "within_5px": {
+              "precision_matches": 1951,
+              "recall_matches": 1917
+            }
+          }
+        },
+        "adapted_tiled": {
+          "false_added": 22328,
+          "missing": 22047,
+          "reduction": 0.6980963914439667,
+          "detail": {
+            "thin_retained": 0,
+            "thin_total": 0,
+            "far_recovered": 0,
+            "far_total": 1020,
+            "reference_border": 3984,
+            "predicted_border": 5056,
+            "within_2px": {
+              "precision_matches": 1100,
+              "recall_matches": 1095
+            },
+            "within_5px": {
+              "precision_matches": 1910,
+              "recall_matches": 1884
+            }
+          }
+        },
+        "adapted_dual": {
+          "false_added": 26444,
+          "missing": 19045,
+          "reduction": 0.69051733522016,
+          "detail": {
+            "thin_retained": 0,
+            "thin_total": 0,
+            "far_recovered": 0,
+            "far_total": 1020,
+            "reference_border": 3984,
+            "predicted_border": 4961,
+            "within_2px": {
+              "precision_matches": 1114,
+              "recall_matches": 1109
+            },
+            "within_5px": {
+              "precision_matches": 1941,
+              "recall_matches": 1904
+            }
+          }
+        },
+        "adapted_guarded": {
+          "false_added": 26444,
+          "missing": 19045,
+          "reduction": 0.69051733522016,
+          "detail": {
+            "thin_retained": 0,
+            "thin_total": 0,
+            "far_recovered": 0,
+            "far_total": 1020,
+            "reference_border": 3984,
+            "predicted_border": 4961,
+            "within_2px": {
+              "precision_matches": 1114,
+              "recall_matches": 1109
+            },
+            "within_5px": {
+              "precision_matches": 1941,
+              "recall_matches": 1904
+            }
+          }
+        }
+      },
+      "protected": false,
+      "truth_sha256": "907c21296f097207489f1da4e36b85526a374b0c5ec9cad754ee49afc3677ebc",
+      "gesture_sha256": "e2e1017e9f2ca87324d3038fe962fa173de3b862ede6a81ddcc8dea343aa425c",
+      "mask_cache": "build-patch_detection\\guided-sam-adapter-tiles-20261126T110055Z\\8dfed64e452462e93d03daeb30dc4288-trace.npz",
+      "mask_cache_sha256": "05c473e18c6878f15e957d05822ac6ad3b168038ae29bfcbf36e3cbc54f9ca4d"
+    },
+    {
+      "image": "6V1A9946.jpg",
+      "object_id": "449e3df23e8d25b2084680a11b5ee87b",
+      "guide": "paint",
+      "baseline": {
+        "false_added": 75761,
+        "missing": 110303
+      },
+      "variants": {
+        "official_tiled": {
+          "false_added": 1512,
+          "missing": 112373,
+          "reduction": 0.38792565998796114,
+          "detail": {
+            "thin_retained": 0,
+            "thin_total": 1275,
+            "far_recovered": 562,
+            "far_total": 25614,
+            "reference_border": 11713,
+            "predicted_border": 12427,
+            "within_2px": {
+              "precision_matches": 2168,
+              "recall_matches": 2176
+            },
+            "within_5px": {
+              "precision_matches": 5446,
+              "recall_matches": 5465
+            }
+          }
+        },
+        "official_dual": {
+          "false_added": 3222,
+          "missing": 103914,
+          "reduction": 0.42419812537621465,
+          "detail": {
+            "thin_retained": 0,
+            "thin_total": 1275,
+            "far_recovered": 562,
+            "far_total": 25614,
+            "reference_border": 11713,
+            "predicted_border": 12692,
+            "within_2px": {
+              "precision_matches": 2684,
+              "recall_matches": 2701
+            },
+            "within_5px": {
+              "precision_matches": 6176,
+              "recall_matches": 6098
+            }
+          }
+        },
+        "adapted_tiled": {
+          "false_added": 1512,
+          "missing": 113839,
+          "reduction": 0.3800466506148422,
+          "detail": {
+            "thin_retained": 0,
+            "thin_total": 1275,
+            "far_recovered": 583,
+            "far_total": 25614,
+            "reference_border": 11713,
+            "predicted_border": 13340,
+            "within_2px": {
+              "precision_matches": 2076,
+              "recall_matches": 2102
+            },
+            "within_5px": {
+              "precision_matches": 5388,
+              "recall_matches": 5375
+            }
+          }
+        },
+        "adapted_dual": {
+          "false_added": 3257,
+          "missing": 104949,
+          "reduction": 0.41844741594290136,
+          "detail": {
+            "thin_retained": 0,
+            "thin_total": 1275,
+            "far_recovered": 583,
+            "far_total": 25614,
+            "reference_border": 11713,
+            "predicted_border": 13296,
+            "within_2px": {
+              "precision_matches": 2616,
+              "recall_matches": 2650
+            },
+            "within_5px": {
+              "precision_matches": 6129,
+              "recall_matches": 6037
+            }
+          }
+        },
+        "adapted_guarded": {
+          "false_added": 3257,
+          "missing": 104949,
+          "reduction": 0.41844741594290136,
+          "detail": {
+            "thin_retained": 0,
+            "thin_total": 1275,
+            "far_recovered": 583,
+            "far_total": 25614,
+            "reference_border": 11713,
+            "predicted_border": 13296,
+            "within_2px": {
+              "precision_matches": 2616,
+              "recall_matches": 2650
+            },
+            "within_5px": {
+              "precision_matches": 6129,
+              "recall_matches": 6037
+            }
+          }
+        }
+      },
+      "protected": false,
+      "truth_sha256": "33624abadc3cbfbcc4276a6c20ce0075c4643d1706bf3baab7afedaac1c893eb",
+      "gesture_sha256": "dd9304c25baf6ee2030a2e6b398bb907028bcba18b54d9bb5f60c429c7514264",
+      "mask_cache": "build-patch_detection\\guided-sam-adapter-tiles-20261126T110055Z\\449e3df23e8d25b2084680a11b5ee87b-paint.npz",
+      "mask_cache_sha256": "0512f5bd79aeb256ca6d1cddca4969dd472c9ec8a6434d42bd821f03cd2fff0c"
+    },
+    {
+      "image": "6V1A9946.jpg",
+      "object_id": "449e3df23e8d25b2084680a11b5ee87b",
+      "guide": "trace",
+      "baseline": {
+        "false_added": 67835,
+        "missing": 64775
+      },
+      "variants": {
+        "official_tiled": {
+          "false_added": 1481,
+          "missing": 99945,
+          "reduction": 0.23515571977980546,
+          "detail": {
+            "thin_retained": 0,
+            "thin_total": 1275,
+            "far_recovered": 0,
+            "far_total": 11147,
+            "reference_border": 11713,
+            "predicted_border": 12604,
+            "within_2px": {
+              "precision_matches": 2633,
+              "recall_matches": 2648
+            },
+            "within_5px": {
+              "precision_matches": 6134,
+              "recall_matches": 6146
+            }
+          }
+        },
+        "official_dual": {
+          "false_added": 2277,
+          "missing": 91079,
+          "reduction": 0.2960108589095845,
+          "detail": {
+            "thin_retained": 8,
+            "thin_total": 1275,
+            "far_recovered": 0,
+            "far_total": 11147,
+            "reference_border": 11713,
+            "predicted_border": 12535,
+            "within_2px": {
+              "precision_matches": 3166,
+              "recall_matches": 3158
+            },
+            "within_5px": {
+              "precision_matches": 6777,
+              "recall_matches": 6731
+            }
+          }
+        },
+        "adapted_tiled": {
+          "false_added": 1581,
+          "missing": 102887,
+          "reduction": 0.21221627328255788,
+          "detail": {
+            "thin_retained": 0,
+            "thin_total": 1275,
+            "far_recovered": 0,
+            "far_total": 11147,
+            "reference_border": 11713,
+            "predicted_border": 13015,
+            "within_2px": {
+              "precision_matches": 2466,
+              "recall_matches": 2483
+            },
+            "within_5px": {
+              "precision_matches": 6009,
+              "recall_matches": 6031
+            }
+          }
+        },
+        "adapted_dual": {
+          "false_added": 2316,
+          "missing": 92499,
+          "reduction": 0.28500867204584873,
+          "detail": {
+            "thin_retained": 8,
+            "thin_total": 1275,
+            "far_recovered": 0,
+            "far_total": 11147,
+            "reference_border": 11713,
+            "predicted_border": 12709,
+            "within_2px": {
+              "precision_matches": 3029,
+              "recall_matches": 3034
+            },
+            "within_5px": {
+              "precision_matches": 6650,
+              "recall_matches": 6627
+            }
+          }
+        },
+        "adapted_guarded": {
+          "false_added": 2316,
+          "missing": 92499,
+          "reduction": 0.28500867204584873,
+          "detail": {
+            "thin_retained": 8,
+            "thin_total": 1275,
+            "far_recovered": 0,
+            "far_total": 11147,
+            "reference_border": 11713,
+            "predicted_border": 12709,
+            "within_2px": {
+              "precision_matches": 3029,
+              "recall_matches": 3034
+            },
+            "within_5px": {
+              "precision_matches": 6650,
+              "recall_matches": 6627
+            }
+          }
+        }
+      },
+      "protected": false,
+      "truth_sha256": "33624abadc3cbfbcc4276a6c20ce0075c4643d1706bf3baab7afedaac1c893eb",
+      "gesture_sha256": "652777c71f4c79bbdaac12f9080e6d77254e2841bc995c6620fda3377a3698ae",
+      "mask_cache": "build-patch_detection\\guided-sam-adapter-tiles-20261126T110055Z\\449e3df23e8d25b2084680a11b5ee87b-trace.npz",
+      "mask_cache_sha256": "b55d40e30cfbfdeab277a8812945717e3c753df1f98a586d6cbad091c2894c56"
+    },
+    {
+      "image": "IMG_8773.jpg",
+      "object_id": "9b9027c7c73b0b5dc1972408d36ef0a3",
+      "guide": "paint",
+      "baseline": {
+        "false_added": 145745,
+        "missing": 35470
+      },
+      "variants": {
+        "official_tiled": {
+          "false_added": 16514,
+          "missing": 17616,
+          "reduction": 0.8116601826559612,
+          "detail": {
+            "thin_retained": 0,
+            "thin_total": 35,
+            "far_recovered": 1505,
+            "far_total": 7833,
+            "reference_border": 2341,
+            "predicted_border": 3060,
+            "within_2px": {
+              "precision_matches": 611,
+              "recall_matches": 614
+            },
+            "within_5px": {
+              "precision_matches": 1210,
+              "recall_matches": 1202
+            }
+          }
+        },
+        "official_dual": {
+          "false_added": 19566,
+          "missing": 16812,
+          "reduction": 0.7992550285572386,
+          "detail": {
+            "thin_retained": 0,
+            "thin_total": 35,
+            "far_recovered": 1505,
+            "far_total": 7833,
+            "reference_border": 2341,
+            "predicted_border": 3023,
+            "within_2px": {
+              "precision_matches": 626,
+              "recall_matches": 615
+            },
+            "within_5px": {
+              "precision_matches": 1260,
+              "recall_matches": 1215
+            }
+          }
+        },
+        "adapted_tiled": {
+          "false_added": 18526,
+          "missing": 13540,
+          "reduction": 0.8230499682697349,
+          "detail": {
+            "thin_retained": 0,
+            "thin_total": 35,
+            "far_recovered": 4860,
+            "far_total": 7833,
+            "reference_border": 2341,
+            "predicted_border": 3108,
+            "within_2px": {
+              "precision_matches": 616,
+              "recall_matches": 612
+            },
+            "within_5px": {
+              "precision_matches": 1291,
+              "recall_matches": 1279
+            }
+          }
+        },
+        "adapted_dual": {
+          "false_added": 21526,
+          "missing": 12821,
+          "reduction": 0.8104627100405596,
+          "detail": {
+            "thin_retained": 0,
+            "thin_total": 35,
+            "far_recovered": 4860,
+            "far_total": 7833,
+            "reference_border": 2341,
+            "predicted_border": 3072,
+            "within_2px": {
+              "precision_matches": 632,
+              "recall_matches": 618
+            },
+            "within_5px": {
+              "precision_matches": 1335,
+              "recall_matches": 1289
+            }
+          }
+        },
+        "adapted_guarded": {
+          "false_added": 21526,
+          "missing": 12821,
+          "reduction": 0.8104627100405596,
+          "detail": {
+            "thin_retained": 0,
+            "thin_total": 35,
+            "far_recovered": 4860,
+            "far_total": 7833,
+            "reference_border": 2341,
+            "predicted_border": 3072,
+            "within_2px": {
+              "precision_matches": 632,
+              "recall_matches": 618
+            },
+            "within_5px": {
+              "precision_matches": 1335,
+              "recall_matches": 1289
+            }
+          }
+        }
+      },
+      "protected": false,
+      "truth_sha256": "71363292161bacd3f79c424949f658e73fd10395f821a02b3e77d32d4f87584b",
+      "gesture_sha256": "99a1b545ea800ac1c8005089093bb905c478552f17b7f2dbb7da81efb5a6508a",
+      "mask_cache": "build-patch_detection\\guided-sam-adapter-tiles-20261126T110055Z\\9b9027c7c73b0b5dc1972408d36ef0a3-paint.npz",
+      "mask_cache_sha256": "cf0a5658ba16648a76d8b63ad01ddf10197c4875f3fde31b103b908318996215"
+    },
+    {
+      "image": "IMG_8773.jpg",
+      "object_id": "9b9027c7c73b0b5dc1972408d36ef0a3",
+      "guide": "trace",
+      "baseline": {
+        "false_added": 82380,
+        "missing": 30281
+      },
+      "variants": {
+        "official_tiled": {
+          "false_added": 18595,
+          "missing": 12302,
+          "reduction": 0.725752478674963,
+          "detail": {
+            "thin_retained": 0,
+            "thin_total": 35,
+            "far_recovered": 0,
+            "far_total": 0,
+            "reference_border": 2341,
+            "predicted_border": 3160,
+            "within_2px": {
+              "precision_matches": 631,
+              "recall_matches": 632
+            },
+            "within_5px": {
+              "precision_matches": 1338,
+              "recall_matches": 1317
+            }
+          }
+        },
+        "official_dual": {
+          "false_added": 19699,
+          "missing": 11521,
+          "reduction": 0.722885470571005,
+          "detail": {
+            "thin_retained": 0,
+            "thin_total": 35,
+            "far_recovered": 0,
+            "far_total": 0,
+            "reference_border": 2341,
+            "predicted_border": 3078,
+            "within_2px": {
+              "precision_matches": 643,
+              "recall_matches": 638
+            },
+            "within_5px": {
+              "precision_matches": 1364,
+              "recall_matches": 1329
+            }
+          }
+        },
+        "adapted_tiled": {
+          "false_added": 18831,
+          "missing": 11913,
+          "reduction": 0.7271105351452588,
+          "detail": {
+            "thin_retained": 0,
+            "thin_total": 35,
+            "far_recovered": 0,
+            "far_total": 0,
+            "reference_border": 2341,
+            "predicted_border": 3139,
+            "within_2px": {
+              "precision_matches": 683,
+              "recall_matches": 680
+            },
+            "within_5px": {
+              "precision_matches": 1368,
+              "recall_matches": 1367
+            }
+          }
+        },
+        "adapted_dual": {
+          "false_added": 19903,
+          "missing": 11164,
+          "reduction": 0.7242435270413009,
+          "detail": {
+            "thin_retained": 0,
+            "thin_total": 35,
+            "far_recovered": 0,
+            "far_total": 0,
+            "reference_border": 2341,
+            "predicted_border": 3068,
+            "within_2px": {
+              "precision_matches": 697,
+              "recall_matches": 687
+            },
+            "within_5px": {
+              "precision_matches": 1396,
+              "recall_matches": 1378
+            }
+          }
+        },
+        "adapted_guarded": {
+          "false_added": 19903,
+          "missing": 11164,
+          "reduction": 0.7242435270413009,
+          "detail": {
+            "thin_retained": 0,
+            "thin_total": 35,
+            "far_recovered": 0,
+            "far_total": 0,
+            "reference_border": 2341,
+            "predicted_border": 3068,
+            "within_2px": {
+              "precision_matches": 697,
+              "recall_matches": 687
+            },
+            "within_5px": {
+              "precision_matches": 1396,
+              "recall_matches": 1378
+            }
+          }
+        }
+      },
+      "protected": false,
+      "truth_sha256": "71363292161bacd3f79c424949f658e73fd10395f821a02b3e77d32d4f87584b",
+      "gesture_sha256": "db29889fb037f8100252f2f17cee72307d79fbb6f3e818e76d7384dd35a5173d",
+      "mask_cache": "build-patch_detection\\guided-sam-adapter-tiles-20261126T110055Z\\9b9027c7c73b0b5dc1972408d36ef0a3-trace.npz",
+      "mask_cache_sha256": "227e55fe03d07f7360bcdbc6944b9386952e49c3070c2ffbbc22aa4728901774"
+    },
+    {
+      "image": "IMG_6794.jpg",
+      "object_id": "ff576210bac1ea2d9380c38e9fdc3dfa",
+      "guide": "paint",
+      "baseline": {
+        "false_added": 14556,
+        "missing": 424
+      },
+      "variants": {
+        "official_tiled": {
+          "false_added": 2481,
+          "missing": 15,
+          "reduction": 0.8333778371161549,
+          "detail": {
+            "thin_retained": 0,
+            "thin_total": 0,
+            "far_recovered": 0,
+            "far_total": 0,
+            "reference_border": 2,
+            "predicted_border": 5,
+            "within_2px": {
+              "precision_matches": 3,
+              "recall_matches": 2
+            },
+            "within_5px": {
+              "precision_matches": 3,
+              "recall_matches": 2
+            }
+          }
+        },
+        "official_dual": {
+          "false_added": 3063,
+          "missing": 6,
+          "reduction": 0.7951268357810414,
+          "detail": {
+            "thin_retained": 0,
+            "thin_total": 0,
+            "far_recovered": 0,
+            "far_total": 0,
+            "reference_border": 2,
+            "predicted_border": 4,
+            "within_2px": {
+              "precision_matches": 2,
+              "recall_matches": 2
+            },
+            "within_5px": {
+              "precision_matches": 2,
+              "recall_matches": 2
+            }
+          }
+        },
+        "adapted_tiled": {
+          "false_added": 2468,
+          "missing": 14,
+          "reduction": 0.8343124165554072,
+          "detail": {
+            "thin_retained": 0,
+            "thin_total": 0,
+            "far_recovered": 0,
+            "far_total": 0,
+            "reference_border": 2,
+            "predicted_border": 2,
+            "within_2px": {
+              "precision_matches": 2,
+              "recall_matches": 2
+            },
+            "within_5px": {
+              "precision_matches": 2,
+              "recall_matches": 2
+            }
+          }
+        },
+        "adapted_dual": {
+          "false_added": 3065,
+          "missing": 5,
+          "reduction": 0.7950600801068091,
+          "detail": {
+            "thin_retained": 0,
+            "thin_total": 0,
+            "far_recovered": 0,
+            "far_total": 0,
+            "reference_border": 2,
+            "predicted_border": 2,
+            "within_2px": {
+              "precision_matches": 2,
+              "recall_matches": 2
+            },
+            "within_5px": {
+              "precision_matches": 2,
+              "recall_matches": 2
+            }
+          }
+        },
+        "adapted_guarded": {
+          "false_added": 3065,
+          "missing": 5,
+          "reduction": 0.7950600801068091,
+          "detail": {
+            "thin_retained": 0,
+            "thin_total": 0,
+            "far_recovered": 0,
+            "far_total": 0,
+            "reference_border": 2,
+            "predicted_border": 2,
+            "within_2px": {
+              "precision_matches": 2,
+              "recall_matches": 2
+            },
+            "within_5px": {
+              "precision_matches": 2,
+              "recall_matches": 2
+            }
+          }
+        }
+      },
+      "protected": false,
+      "truth_sha256": "ac99d4deeac3f729894d4890f99f271886cf3354696a3af9a55d7300378f8e3f",
+      "gesture_sha256": "3d254c0bc664909eeb80182213160ceba8b1cf2e0e502414a892f837e6eac896",
+      "mask_cache": "build-patch_detection\\guided-sam-adapter-tiles-20261126T110055Z\\ff576210bac1ea2d9380c38e9fdc3dfa-paint.npz",
+      "mask_cache_sha256": "f6cdf334a99fcdced993d4e2000b7327eda161760c0a7977fa009c5cfa0bc427"
+    },
+    {
+      "image": "IMG_6794.jpg",
+      "object_id": "ff576210bac1ea2d9380c38e9fdc3dfa",
+      "guide": "trace",
+      "baseline": {
+        "false_added": 14664,
+        "missing": 2379
+      },
+      "variants": {
+        "official_tiled": {
+          "false_added": 2720,
+          "missing": 46,
+          "reduction": 0.8377046294666431,
+          "detail": {
+            "thin_retained": 0,
+            "thin_total": 0,
+            "far_recovered": 0,
+            "far_total": 0,
+            "reference_border": 2,
+            "predicted_border": 12,
+            "within_2px": {
+              "precision_matches": 3,
+              "recall_matches": 2
+            },
+            "within_5px": {
+              "precision_matches": 3,
+              "recall_matches": 2
+            }
+          }
+        },
+        "official_dual": {
+          "false_added": 3801,
+          "missing": 32,
+          "reduction": 0.7750982808191046,
+          "detail": {
+            "thin_retained": 0,
+            "thin_total": 0,
+            "far_recovered": 0,
+            "far_total": 0,
+            "reference_border": 2,
+            "predicted_border": 12,
+            "within_2px": {
+              "precision_matches": 2,
+              "recall_matches": 2
+            },
+            "within_5px": {
+              "precision_matches": 2,
+              "recall_matches": 2
+            }
+          }
+        },
+        "adapted_tiled": {
+          "false_added": 2713,
+          "missing": 34,
+          "reduction": 0.8388194566684269,
+          "detail": {
+            "thin_retained": 0,
+            "thin_total": 0,
+            "far_recovered": 0,
+            "far_total": 0,
+            "reference_border": 2,
+            "predicted_border": 11,
+            "within_2px": {
+              "precision_matches": 2,
+              "recall_matches": 2
+            },
+            "within_5px": {
+              "precision_matches": 2,
+              "recall_matches": 2
+            }
+          }
+        },
+        "adapted_dual": {
+          "false_added": 3808,
+          "missing": 20,
+          "reduction": 0.7753916563985214,
+          "detail": {
+            "thin_retained": 0,
+            "thin_total": 0,
+            "far_recovered": 0,
+            "far_total": 0,
+            "reference_border": 2,
+            "predicted_border": 12,
+            "within_2px": {
+              "precision_matches": 2,
+              "recall_matches": 2
+            },
+            "within_5px": {
+              "precision_matches": 2,
+              "recall_matches": 2
+            }
+          }
+        },
+        "adapted_guarded": {
+          "false_added": 3808,
+          "missing": 20,
+          "reduction": 0.7753916563985214,
+          "detail": {
+            "thin_retained": 0,
+            "thin_total": 0,
+            "far_recovered": 0,
+            "far_total": 0,
+            "reference_border": 2,
+            "predicted_border": 12,
+            "within_2px": {
+              "precision_matches": 2,
+              "recall_matches": 2
+            },
+            "within_5px": {
+              "precision_matches": 2,
+              "recall_matches": 2
+            }
+          }
+        }
+      },
+      "protected": false,
+      "truth_sha256": "ac99d4deeac3f729894d4890f99f271886cf3354696a3af9a55d7300378f8e3f",
+      "gesture_sha256": "466504aee5fb2a1a1aea5a0e7fc7e713fb4b7a94679b17ab5479a06df41de5b6",
+      "mask_cache": "build-patch_detection\\guided-sam-adapter-tiles-20261126T110055Z\\ff576210bac1ea2d9380c38e9fdc3dfa-trace.npz",
+      "mask_cache_sha256": "52998e32bbd92899301e081264f58b283a19984d0c10436534849a809ff88cd4"
+    },
+    {
+      "image": "6V1A9238-2.jpg",
+      "object_id": "30455dd71f2a4e2876e8af5a91d7d6ec",
+      "guide": "paint",
+      "baseline": {
+        "false_added": 53660,
+        "missing": 57365
+      },
+      "variants": {
+        "official_tiled": {
+          "false_added": 57186,
+          "missing": 156929,
+          "reduction": -0.9285296104480972,
+          "detail": {
+            "thin_retained": 95,
+            "thin_total": 239,
+            "far_recovered": 12,
+            "far_total": 19630,
+            "reference_border": 7369,
+            "predicted_border": 16658,
+            "within_2px": {
+              "precision_matches": 311,
+              "recall_matches": 305
+            },
+            "within_5px": {
+              "precision_matches": 987,
+              "recall_matches": 950
+            }
+          }
+        },
+        "official_dual": {
+          "false_added": 57482,
+          "missing": 134036,
+          "reduction": -0.7249988741274488,
+          "detail": {
+            "thin_retained": 95,
+            "thin_total": 239,
+            "far_recovered": 12,
+            "far_total": 19630,
+            "reference_border": 7369,
+            "predicted_border": 15606,
+            "within_2px": {
+              "precision_matches": 315,
+              "recall_matches": 314
+            },
+            "within_5px": {
+              "precision_matches": 1001,
+              "recall_matches": 957
+            }
+          }
+        },
+        "adapted_tiled": {
+          "false_added": 57815,
+          "missing": 169743,
+          "reduction": -1.0496104480972754,
+          "detail": {
+            "thin_retained": 95,
+            "thin_total": 239,
+            "far_recovered": 22,
+            "far_total": 19630,
+            "reference_border": 7369,
+            "predicted_border": 17101,
+            "within_2px": {
+              "precision_matches": 187,
+              "recall_matches": 179
+            },
+            "within_5px": {
+              "precision_matches": 845,
+              "recall_matches": 833
+            }
+          }
+        },
+        "adapted_dual": {
+          "false_added": 58184,
+          "missing": 139200,
+          "reduction": -0.7778338212114388,
+          "detail": {
+            "thin_retained": 95,
+            "thin_total": 239,
+            "far_recovered": 22,
+            "far_total": 19630,
+            "reference_border": 7369,
+            "predicted_border": 15969,
+            "within_2px": {
+              "precision_matches": 201,
+              "recall_matches": 195
+            },
+            "within_5px": {
+              "precision_matches": 853,
+              "recall_matches": 840
+            }
+          }
+        },
+        "adapted_guarded": {
+          "false_added": 58184,
+          "missing": 62259,
+          "reduction": -0.08482774149966224,
+          "detail": {
+            "thin_retained": 95,
+            "thin_total": 239,
+            "far_recovered": 22,
+            "far_total": 19630,
+            "reference_border": 7369,
+            "predicted_border": 8441,
+            "within_2px": {
+              "precision_matches": 201,
+              "recall_matches": 195
+            },
+            "within_5px": {
+              "precision_matches": 853,
+              "recall_matches": 840
+            }
+          }
+        }
+      },
+      "protected": true,
+      "truth_sha256": "01b1cceeaffc89c1d463e769fa37081bda2aa868523298a3c63cbff2d0db4c9c",
+      "gesture_sha256": "395a36838a63cace57b0eba35ccce0a9c7c91171fb8357d0fc6e68b20dae0bc7",
+      "mask_cache": "build-patch_detection\\guided-sam-adapter-tiles-20261126T110055Z\\30455dd71f2a4e2876e8af5a91d7d6ec-paint.npz",
+      "mask_cache_sha256": "dcd747c4277b761833054a0a5a0196ce77b7c74082ccdee529db39ed35fe2680"
+    },
+    {
+      "image": "6V1A9238-2.jpg",
+      "object_id": "30455dd71f2a4e2876e8af5a91d7d6ec",
+      "guide": "trace",
+      "baseline": {
+        "false_added": 107708,
+        "missing": 142363
+      },
+      "variants": {
+        "official_tiled": {
+          "false_added": 62563,
+          "missing": 240958,
+          "reduction": -0.21373929803935682,
+          "detail": {
+            "thin_retained": 97,
+            "thin_total": 239,
+            "far_recovered": 0,
+            "far_total": 3,
+            "reference_border": 7369,
+            "predicted_border": 18285,
+            "within_2px": {
+              "precision_matches": 377,
+              "recall_matches": 372
+            },
+            "within_5px": {
+              "precision_matches": 1295,
+              "recall_matches": 1273
+            }
+          }
+        },
+        "official_dual": {
+          "false_added": 62645,
+          "missing": 179890,
+          "reduction": 0.030135441534604172,
+          "detail": {
+            "thin_retained": 97,
+            "thin_total": 239,
+            "far_recovered": 0,
+            "far_total": 3,
+            "reference_border": 7369,
+            "predicted_border": 16368,
+            "within_2px": {
+              "precision_matches": 383,
+              "recall_matches": 378
+            },
+            "within_5px": {
+              "precision_matches": 1291,
+              "recall_matches": 1259
+            }
+          }
+        },
+        "adapted_tiled": {
+          "false_added": 64107,
+          "missing": 254662,
+          "reduction": -0.2747139812293309,
+          "detail": {
+            "thin_retained": 95,
+            "thin_total": 239,
+            "far_recovered": 0,
+            "far_total": 3,
+            "reference_border": 7369,
+            "predicted_border": 18572,
+            "within_2px": {
+              "precision_matches": 288,
+              "recall_matches": 277
+            },
+            "within_5px": {
+              "precision_matches": 1113,
+              "recall_matches": 1085
+            }
+          }
+        },
+        "adapted_dual": {
+          "false_added": 64159,
+          "missing": 183932,
+          "reduction": 0.007917751358614153,
+          "detail": {
+            "thin_retained": 95,
+            "thin_total": 239,
+            "far_recovered": 0,
+            "far_total": 3,
+            "reference_border": 7369,
+            "predicted_border": 16482,
+            "within_2px": {
+              "precision_matches": 294,
+              "recall_matches": 283
+            },
+            "within_5px": {
+              "precision_matches": 1116,
+              "recall_matches": 1080
+            }
+          }
+        },
+        "adapted_guarded": {
+          "false_added": 64159,
+          "missing": 183903,
+          "reduction": 0.008033718423967592,
+          "detail": {
+            "thin_retained": 95,
+            "thin_total": 239,
+            "far_recovered": 0,
+            "far_total": 3,
+            "reference_border": 7369,
+            "predicted_border": 16462,
+            "within_2px": {
+              "precision_matches": 294,
+              "recall_matches": 283
+            },
+            "within_5px": {
+              "precision_matches": 1116,
+              "recall_matches": 1080
+            }
+          }
+        }
+      },
+      "protected": true,
+      "truth_sha256": "01b1cceeaffc89c1d463e769fa37081bda2aa868523298a3c63cbff2d0db4c9c",
+      "gesture_sha256": "2d47f451007245125f2272610bbcb9ada75993126bebb8042f7f35fff1664f52",
+      "mask_cache": "build-patch_detection\\guided-sam-adapter-tiles-20261126T110055Z\\30455dd71f2a4e2876e8af5a91d7d6ec-trace.npz",
+      "mask_cache_sha256": "75c53e976d05899698b4a32e87a58b4f50e7ce71d36da4f56545528c4239874a"
+    },
+    {
+      "image": "IMG_6203.JPG",
+      "object_id": "b1c1c6c9f67f74e56a915314e464729c",
+      "guide": "paint",
+      "baseline": {
+        "false_added": 78826,
+        "missing": 9027
+      },
+      "variants": {
+        "official_tiled": {
+          "false_added": 21854,
+          "missing": 13762,
+          "reduction": 0.5945955175122078,
+          "detail": {
+            "thin_retained": 2,
+            "thin_total": 46,
+            "far_recovered": 0,
+            "far_total": 1,
+            "reference_border": 2964,
+            "predicted_border": 4120,
+            "within_2px": {
+              "precision_matches": 866,
+              "recall_matches": 861
+            },
+            "within_5px": {
+              "precision_matches": 1593,
+              "recall_matches": 1574
+            }
+          }
+        },
+        "official_dual": {
+          "false_added": 27305,
+          "missing": 11589,
+          "reduction": 0.557283188963382,
+          "detail": {
+            "thin_retained": 12,
+            "thin_total": 46,
+            "far_recovered": 0,
+            "far_total": 1,
+            "reference_border": 2964,
+            "predicted_border": 3926,
+            "within_2px": {
+              "precision_matches": 941,
+              "recall_matches": 922
+            },
+            "within_5px": {
+              "precision_matches": 1696,
+              "recall_matches": 1667
+            }
+          }
+        },
+        "adapted_tiled": {
+          "false_added": 22274,
+          "missing": 14978,
+          "reduction": 0.575973501189487,
+          "detail": {
+            "thin_retained": 2,
+            "thin_total": 46,
+            "far_recovered": 0,
+            "far_total": 1,
+            "reference_border": 2964,
+            "predicted_border": 4653,
+            "within_2px": {
+              "precision_matches": 871,
+              "recall_matches": 868
+            },
+            "within_5px": {
+              "precision_matches": 1586,
+              "recall_matches": 1570
+            }
+          }
+        },
+        "adapted_dual": {
+          "false_added": 27689,
+          "missing": 12393,
+          "reduction": 0.5437606000933377,
+          "detail": {
+            "thin_retained": 12,
+            "thin_total": 46,
+            "far_recovered": 0,
+            "far_total": 1,
+            "reference_border": 2964,
+            "predicted_border": 4290,
+            "within_2px": {
+              "precision_matches": 946,
+              "recall_matches": 930
+            },
+            "within_5px": {
+              "precision_matches": 1698,
+              "recall_matches": 1667
+            }
+          }
+        },
+        "adapted_guarded": {
+          "false_added": 27689,
+          "missing": 12393,
+          "reduction": 0.5437606000933377,
+          "detail": {
+            "thin_retained": 12,
+            "thin_total": 46,
+            "far_recovered": 0,
+            "far_total": 1,
+            "reference_border": 2964,
+            "predicted_border": 4290,
+            "within_2px": {
+              "precision_matches": 946,
+              "recall_matches": 930
+            },
+            "within_5px": {
+              "precision_matches": 1698,
+              "recall_matches": 1667
+            }
+          }
+        }
+      },
+      "protected": false,
+      "truth_sha256": "f775d9cdf01f1ac2ce77e9436a48c51b5baa39ba6e34ea4785599ac516a254a3",
+      "gesture_sha256": "11b1a9789944bc33eb401185e3ffd99b21bfcde232cd0e7006e8605ca3b1c3a2",
+      "mask_cache": "build-patch_detection\\guided-sam-adapter-tiles-20261126T110055Z\\b1c1c6c9f67f74e56a915314e464729c-paint.npz",
+      "mask_cache_sha256": "ad873692c46fd94fcd0f0645435db6b819ef57e242fc4f1437b7d5cc1717a075"
+    },
+    {
+      "image": "IMG_6203.JPG",
+      "object_id": "b1c1c6c9f67f74e56a915314e464729c",
+      "guide": "trace",
+      "baseline": {
+        "false_added": 45065,
+        "missing": 7984
+      },
+      "variants": {
+        "official_tiled": {
+          "false_added": 18559,
+          "missing": 13170,
+          "reduction": 0.4018925898697431,
+          "detail": {
+            "thin_retained": 1,
+            "thin_total": 46,
+            "far_recovered": 0,
+            "far_total": 1,
+            "reference_border": 2964,
+            "predicted_border": 3933,
+            "within_2px": {
+              "precision_matches": 933,
+              "recall_matches": 918
+            },
+            "within_5px": {
+              "precision_matches": 1676,
+              "recall_matches": 1687
+            }
+          }
+        },
+        "official_dual": {
+          "false_added": 21994,
+          "missing": 11784,
+          "reduction": 0.36326792210974757,
+          "detail": {
+            "thin_retained": 4,
+            "thin_total": 46,
+            "far_recovered": 0,
+            "far_total": 1,
+            "reference_border": 2964,
+            "predicted_border": 3617,
+            "within_2px": {
+              "precision_matches": 906,
+              "recall_matches": 896
+            },
+            "within_5px": {
+              "precision_matches": 1622,
+              "recall_matches": 1629
+            }
+          }
+        },
+        "adapted_tiled": {
+          "false_added": 17986,
+          "missing": 13148,
+          "reduction": 0.4131086354125431,
+          "detail": {
+            "thin_retained": 1,
+            "thin_total": 46,
+            "far_recovered": 0,
+            "far_total": 1,
+            "reference_border": 2964,
+            "predicted_border": 4143,
+            "within_2px": {
+              "precision_matches": 938,
+              "recall_matches": 927
+            },
+            "within_5px": {
+              "precision_matches": 1660,
+              "recall_matches": 1679
+            }
+          }
+        },
+        "adapted_dual": {
+          "false_added": 22477,
+          "missing": 11691,
+          "reduction": 0.35591622839261816,
+          "detail": {
+            "thin_retained": 4,
+            "thin_total": 46,
+            "far_recovered": 0,
+            "far_total": 1,
+            "reference_border": 2964,
+            "predicted_border": 3768,
+            "within_2px": {
+              "precision_matches": 920,
+              "recall_matches": 910
+            },
+            "within_5px": {
+              "precision_matches": 1617,
+              "recall_matches": 1620
+            }
+          }
+        },
+        "adapted_guarded": {
+          "false_added": 22477,
+          "missing": 11691,
+          "reduction": 0.35591622839261816,
+          "detail": {
+            "thin_retained": 4,
+            "thin_total": 46,
+            "far_recovered": 0,
+            "far_total": 1,
+            "reference_border": 2964,
+            "predicted_border": 3768,
+            "within_2px": {
+              "precision_matches": 920,
+              "recall_matches": 910
+            },
+            "within_5px": {
+              "precision_matches": 1617,
+              "recall_matches": 1620
+            }
+          }
+        }
+      },
+      "protected": false,
+      "truth_sha256": "f775d9cdf01f1ac2ce77e9436a48c51b5baa39ba6e34ea4785599ac516a254a3",
+      "gesture_sha256": "8a06a073918fd5605edb40f02c85c0a7940c7ee6266a2960bdb61f9a3d52e014",
+      "mask_cache": "build-patch_detection\\guided-sam-adapter-tiles-20261126T110055Z\\b1c1c6c9f67f74e56a915314e464729c-trace.npz",
+      "mask_cache_sha256": "4f6bb8715414e30887a043c941b6db622231cb75ffbbafc1f1231c7b18660c10"
+    },
+    {
+      "image": "6V1A9015-2.jpg",
+      "object_id": "4b71b3ee600039bb1f29d20a07592710",
+      "guide": "paint",
+      "baseline": {
+        "false_added": 12713,
+        "missing": 164085
+      },
+      "variants": {
+        "official_tiled": {
+          "false_added": 3244,
+          "missing": 93528,
+          "reduction": 0.4526408669781332,
+          "detail": {
+            "thin_retained": 0,
+            "thin_total": 0,
+            "far_recovered": 16376,
+            "far_total": 63388,
+            "reference_border": 1146,
+            "predicted_border": 6900,
+            "within_2px": {
+              "precision_matches": 58,
+              "recall_matches": 58
+            },
+            "within_5px": {
+              "precision_matches": 116,
+              "recall_matches": 110
+            }
+          }
+        },
+        "official_dual": {
+          "false_added": 5675,
+          "missing": 80243,
+          "reduction": 0.5140329641738028,
+          "detail": {
+            "thin_retained": 0,
+            "thin_total": 0,
+            "far_recovered": 16376,
+            "far_total": 63388,
+            "reference_border": 1146,
+            "predicted_border": 5255,
+            "within_2px": {
+              "precision_matches": 63,
+              "recall_matches": 60
+            },
+            "within_5px": {
+              "precision_matches": 119,
+              "recall_matches": 113
+            }
+          }
+        },
+        "adapted_tiled": {
+          "false_added": 4089,
+          "missing": 68554,
+          "reduction": 0.5891186551884071,
+          "detail": {
+            "thin_retained": 0,
+            "thin_total": 0,
+            "far_recovered": 25885,
+            "far_total": 63388,
+            "reference_border": 1146,
+            "predicted_border": 5357,
+            "within_2px": {
+              "precision_matches": 72,
+              "recall_matches": 68
+            },
+            "within_5px": {
+              "precision_matches": 144,
+              "recall_matches": 128
+            }
+          }
+        },
+        "adapted_dual": {
+          "false_added": 6748,
+          "missing": 60834,
+          "reduction": 0.6177445446215455,
+          "detail": {
+            "thin_retained": 0,
+            "thin_total": 0,
+            "far_recovered": 25885,
+            "far_total": 63388,
+            "reference_border": 1146,
+            "predicted_border": 4437,
+            "within_2px": {
+              "precision_matches": 73,
+              "recall_matches": 67
+            },
+            "within_5px": {
+              "precision_matches": 143,
+              "recall_matches": 130
+            }
+          }
+        },
+        "adapted_guarded": {
+          "false_added": 6844,
+          "missing": 60007,
+          "reduction": 0.6218792067783572,
+          "detail": {
+            "thin_retained": 0,
+            "thin_total": 0,
+            "far_recovered": 25829,
+            "far_total": 63388,
+            "reference_border": 1146,
+            "predicted_border": 4124,
+            "within_2px": {
+              "precision_matches": 73,
+              "recall_matches": 67
+            },
+            "within_5px": {
+              "precision_matches": 142,
+              "recall_matches": 128
+            }
+          }
+        }
+      },
+      "protected": true,
+      "truth_sha256": "0808d2bd10b78624f0df75112e1d57948c33dd81d6161615e58bc2d3e6a7df49",
+      "gesture_sha256": "a63221951607df9931704225349e44a32a4bebc1b2d3767386c2b83b20d6debd",
+      "mask_cache": "build-patch_detection\\guided-sam-adapter-tiles-20261126T110055Z\\4b71b3ee600039bb1f29d20a07592710-paint.npz",
+      "mask_cache_sha256": "11f2743977cfba31481073f57d829635ac217926524779423047778c9356b003"
+    },
+    {
+      "image": "6V1A9015-2.jpg",
+      "object_id": "4b71b3ee600039bb1f29d20a07592710",
+      "guide": "trace",
+      "baseline": {
+        "false_added": 70360,
+        "missing": 32026
+      },
+      "variants": {
+        "official_tiled": {
+          "false_added": 10394,
+          "missing": 31645,
+          "reduction": 0.5894067548297619,
+          "detail": {
+            "thin_retained": 0,
+            "thin_total": 0,
+            "far_recovered": 0,
+            "far_total": 130,
+            "reference_border": 1146,
+            "predicted_border": 4674,
+            "within_2px": {
+              "precision_matches": 165,
+              "recall_matches": 164
+            },
+            "within_5px": {
+              "precision_matches": 421,
+              "recall_matches": 391
+            }
+          }
+        },
+        "official_dual": {
+          "false_added": 13674,
+          "missing": 23318,
+          "reduction": 0.6387006035981482,
+          "detail": {
+            "thin_retained": 0,
+            "thin_total": 0,
+            "far_recovered": 0,
+            "far_total": 130,
+            "reference_border": 1146,
+            "predicted_border": 4170,
+            "within_2px": {
+              "precision_matches": 217,
+              "recall_matches": 215
+            },
+            "within_5px": {
+              "precision_matches": 486,
+              "recall_matches": 457
+            }
+          }
+        },
+        "adapted_tiled": {
+          "false_added": 10895,
+          "missing": 27660,
+          "reduction": 0.6234348446076612,
+          "detail": {
+            "thin_retained": 0,
+            "thin_total": 0,
+            "far_recovered": 0,
+            "far_total": 130,
+            "reference_border": 1146,
+            "predicted_border": 3802,
+            "within_2px": {
+              "precision_matches": 158,
+              "recall_matches": 158
+            },
+            "within_5px": {
+              "precision_matches": 408,
+              "recall_matches": 380
+            }
+          }
+        },
+        "adapted_dual": {
+          "false_added": 13797,
+          "missing": 20387,
+          "reduction": 0.666126228195261,
+          "detail": {
+            "thin_retained": 0,
+            "thin_total": 0,
+            "far_recovered": 0,
+            "far_total": 130,
+            "reference_border": 1146,
+            "predicted_border": 3382,
+            "within_2px": {
+              "precision_matches": 212,
+              "recall_matches": 211
+            },
+            "within_5px": {
+              "precision_matches": 479,
+              "recall_matches": 450
+            }
+          }
+        },
+        "adapted_guarded": {
+          "false_added": 13797,
+          "missing": 20387,
+          "reduction": 0.666126228195261,
+          "detail": {
+            "thin_retained": 0,
+            "thin_total": 0,
+            "far_recovered": 0,
+            "far_total": 130,
+            "reference_border": 1146,
+            "predicted_border": 3382,
+            "within_2px": {
+              "precision_matches": 212,
+              "recall_matches": 211
+            },
+            "within_5px": {
+              "precision_matches": 479,
+              "recall_matches": 450
+            }
+          }
+        }
+      },
+      "protected": true,
+      "truth_sha256": "0808d2bd10b78624f0df75112e1d57948c33dd81d6161615e58bc2d3e6a7df49",
+      "gesture_sha256": "5fbdc066abe0b7246be5949041a0128bdb4cc789b3c068edd6aa0a8dcac9cee1",
+      "mask_cache": "build-patch_detection\\guided-sam-adapter-tiles-20261126T110055Z\\4b71b3ee600039bb1f29d20a07592710-trace.npz",
+      "mask_cache_sha256": "218aad50b06d46e121cc51cb3a30941770eeb098508a4361903afe799dc66a49"
+    },
+    {
+      "image": "IMG_5364.JPG",
+      "object_id": "3b2bf19f54896d898a662eab19dfa4b3",
+      "guide": "paint",
+      "baseline": {
+        "false_added": 112967,
+        "missing": 5624
+      },
+      "variants": {
+        "official_tiled": {
+          "false_added": 52061,
+          "missing": 16443,
+          "reduction": 0.42235076860807313,
+          "detail": {
+            "thin_retained": 87,
+            "thin_total": 130,
+            "far_recovered": 0,
+            "far_total": 26,
+            "reference_border": 4319,
+            "predicted_border": 1181,
+            "within_2px": {
+              "precision_matches": 99,
+              "recall_matches": 97
+            },
+            "within_5px": {
+              "precision_matches": 225,
+              "recall_matches": 232
+            }
+          }
+        },
+        "official_dual": {
+          "false_added": 55432,
+          "missing": 11231,
+          "reduction": 0.4378747122462919,
+          "detail": {
+            "thin_retained": 87,
+            "thin_total": 130,
+            "far_recovered": 0,
+            "far_total": 26,
+            "reference_border": 4319,
+            "predicted_border": 1122,
+            "within_2px": {
+              "precision_matches": 89,
+              "recall_matches": 78
+            },
+            "within_5px": {
+              "precision_matches": 266,
+              "recall_matches": 242
+            }
+          }
+        },
+        "adapted_tiled": {
+          "false_added": 52305,
+          "missing": 16573,
+          "reduction": 0.41919707229047737,
+          "detail": {
+            "thin_retained": 87,
+            "thin_total": 130,
+            "far_recovered": 0,
+            "far_total": 26,
+            "reference_border": 4319,
+            "predicted_border": 1247,
+            "within_2px": {
+              "precision_matches": 120,
+              "recall_matches": 122
+            },
+            "within_5px": {
+              "precision_matches": 248,
+              "recall_matches": 249
+            }
+          }
+        },
+        "adapted_dual": {
+          "false_added": 55591,
+          "missing": 11163,
+          "reduction": 0.4371073690246309,
+          "detail": {
+            "thin_retained": 87,
+            "thin_total": 130,
+            "far_recovered": 0,
+            "far_total": 26,
+            "reference_border": 4319,
+            "predicted_border": 1131,
+            "within_2px": {
+              "precision_matches": 95,
+              "recall_matches": 90
+            },
+            "within_5px": {
+              "precision_matches": 267,
+              "recall_matches": 235
+            }
+          }
+        },
+        "adapted_guarded": {
+          "false_added": 55591,
+          "missing": 11163,
+          "reduction": 0.4371073690246309,
+          "detail": {
+            "thin_retained": 87,
+            "thin_total": 130,
+            "far_recovered": 0,
+            "far_total": 26,
+            "reference_border": 4319,
+            "predicted_border": 1131,
+            "within_2px": {
+              "precision_matches": 95,
+              "recall_matches": 90
+            },
+            "within_5px": {
+              "precision_matches": 267,
+              "recall_matches": 235
+            }
+          }
+        }
+      },
+      "protected": false,
+      "truth_sha256": "a963acd9e7e9a2c3b73515e96a9d7214ba3ab65b8b75614d2db301fcf18132d7",
+      "gesture_sha256": "56298b1109b1cf8a89f8c72be3b83d5de1b09f2e9b8c8f17a016c63231f42582",
+      "mask_cache": "build-patch_detection\\guided-sam-adapter-tiles-20261126T110055Z\\3b2bf19f54896d898a662eab19dfa4b3-paint.npz",
+      "mask_cache_sha256": "5808e0074987f43ffa3163b9cd833d2d5cff73126dba941b6ed84f9bb9bb3b03"
+    },
+    {
+      "image": "IMG_5364.JPG",
+      "object_id": "3b2bf19f54896d898a662eab19dfa4b3",
+      "guide": "trace",
+      "baseline": {
+        "false_added": 71435,
+        "missing": 2672
+      },
+      "variants": {
+        "official_tiled": {
+          "false_added": 52026,
+          "missing": 17625,
+          "reduction": 0.0601292725383567,
+          "detail": {
+            "thin_retained": 87,
+            "thin_total": 130,
+            "far_recovered": 0,
+            "far_total": 26,
+            "reference_border": 4319,
+            "predicted_border": 1179,
+            "within_2px": {
+              "precision_matches": 104,
+              "recall_matches": 105
+            },
+            "within_5px": {
+              "precision_matches": 242,
+              "recall_matches": 272
+            }
+          }
+        },
+        "official_dual": {
+          "false_added": 53080,
+          "missing": 12155,
+          "reduction": 0.11971878500006747,
+          "detail": {
+            "thin_retained": 87,
+            "thin_total": 130,
+            "far_recovered": 0,
+            "far_total": 26,
+            "reference_border": 4319,
+            "predicted_border": 1220,
+            "within_2px": {
+              "precision_matches": 128,
+              "recall_matches": 108
+            },
+            "within_5px": {
+              "precision_matches": 335,
+              "recall_matches": 299
+            }
+          }
+        },
+        "adapted_tiled": {
+          "false_added": 52253,
+          "missing": 17621,
+          "reduction": 0.05712011011105564,
+          "detail": {
+            "thin_retained": 87,
+            "thin_total": 130,
+            "far_recovered": 0,
+            "far_total": 26,
+            "reference_border": 4319,
+            "predicted_border": 1252,
+            "within_2px": {
+              "precision_matches": 97,
+              "recall_matches": 98
+            },
+            "within_5px": {
+              "precision_matches": 242,
+              "recall_matches": 270
+            }
+          }
+        },
+        "adapted_dual": {
+          "false_added": 53242,
+          "missing": 12040,
+          "reduction": 0.1190845669100085,
+          "detail": {
+            "thin_retained": 87,
+            "thin_total": 130,
+            "far_recovered": 0,
+            "far_total": 26,
+            "reference_border": 4319,
+            "predicted_border": 1283,
+            "within_2px": {
+              "precision_matches": 122,
+              "recall_matches": 103
+            },
+            "within_5px": {
+              "precision_matches": 335,
+              "recall_matches": 298
+            }
+          }
+        },
+        "adapted_guarded": {
+          "false_added": 53242,
+          "missing": 12040,
+          "reduction": 0.1190845669100085,
+          "detail": {
+            "thin_retained": 87,
+            "thin_total": 130,
+            "far_recovered": 0,
+            "far_total": 26,
+            "reference_border": 4319,
+            "predicted_border": 1283,
+            "within_2px": {
+              "precision_matches": 122,
+              "recall_matches": 103
+            },
+            "within_5px": {
+              "precision_matches": 335,
+              "recall_matches": 298
+            }
+          }
+        }
+      },
+      "protected": false,
+      "truth_sha256": "a963acd9e7e9a2c3b73515e96a9d7214ba3ab65b8b75614d2db301fcf18132d7",
+      "gesture_sha256": "157fdfaa405b0b42f0676322d658146e0d8e9602194678d1877089ee7f310704",
+      "mask_cache": "build-patch_detection\\guided-sam-adapter-tiles-20261126T110055Z\\3b2bf19f54896d898a662eab19dfa4b3-trace.npz",
+      "mask_cache_sha256": "7ffae81fce9fa715ea8e5f943c4ad25356b3549b76d280baf8be4511aff6ae8f"
+    }
+  ],
+  "summary": {
+    "official_tiled": {
+      "median_reduction": 0.5210238109039476,
+      "gestures_at_85": 0,
+      "regressions": 2,
+      "thin_median": 0.03260869565217391
+    },
+    "official_dual": {
+      "median_reduction": 0.5356580765685924,
+      "gestures_at_85": 0,
+      "regressions": 1,
+      "thin_median": 0.17391304347826086
+    },
+    "adapted_tiled": {
+      "median_reduction": 0.5825460781889471,
+      "gestures_at_85": 0,
+      "regressions": 2,
+      "thin_median": 0.03260869565217391
+    },
+    "adapted_dual": {
+      "median_reduction": 0.5807525723574416,
+      "gestures_at_85": 0,
+      "regressions": 1,
+      "thin_median": 0.17391304347826086
+    },
+    "adapted_guarded": {
+      "median_reduction": 0.5828199034358474,
+      "gestures_at_85": 0,
+      "regressions": 1,
+      "thin_median": 0.17391304347826086
+    }
+  },
+  "arm": {
+    "reference_reviewed": false,
+    "missing": 9229,
+    "variants": {
+      "official_tiled": {
+        "missing_recovered": 9149,
+        "background_added": 1216
+      },
+      "official_dual": {
+        "missing_recovered": 9149,
+        "background_added": 1253
+      },
+      "adapted_tiled": {
+        "missing_recovered": 9150,
+        "background_added": 1260
+      },
+      "adapted_dual": {
+        "missing_recovered": 9150,
+        "background_added": 1292
+      },
+      "adapted_guarded": {
+        "missing_recovered": 9150,
+        "background_added": 1292
+      }
+    }
+  },
+  "blind_set_opened": false,
+  "seconds": 416.3687548999442
+}

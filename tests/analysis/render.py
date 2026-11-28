@@ -150,6 +150,20 @@ class RenderServer:
     def states(self, base, group):
         return self._request({"op": "list", "base": str(base), "group": group})["states"]
 
+    def working_rgb(self, source, rect, *, lens_correction=False, chromatic_aberration=False, profile=None):
+        """A native rectangle of the developed, pre-adjustment Rec.2020 float image."""
+        payload = {"op": "working-rgb", "source": str(source), "rect": list(rect),
+                   "lensCorrection": lens_correction, "chromaticAberration": chromatic_aberration}
+        if profile is not None:
+            payload["profile"] = str(profile)
+        header = self._request(payload)
+        width,height = header["width"],header["height"]
+        if ((width,height) != tuple(rect[2:]) or header["channels"] != 3 or header["dtype"] != "<f4"
+                or header["bytes"] != width*height*12 or header["color_space"] != "Rec.2020 linear D65"):
+            raise ValueError("Unexpected working RGB layout")
+        data = self._read(header["bytes"])
+        return np.frombuffer(data,dtype="<f4").reshape(height,width,3),header
+
     def render(self, source, feature, value, mixer=None, grading=None, point_color=None, tone_curves=None,
                camera_denoise=None, denoise=None, sharpening=None, profile=None):
         """Pixels (height, width, 3) uint16 and metadata shaped like native.inspect().

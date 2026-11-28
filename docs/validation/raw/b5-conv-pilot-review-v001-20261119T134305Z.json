@@ -1,0 +1,1553 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-11-19T13:43:48.716548+00:00",
+  "tool_sha256": "0d04d3026015771358c9294619d05998f72e5b4b634256f4216fb1ae9393427f",
+  "input_results": [
+    {
+      "path": "docs\\validation\\raw\\b5-conv-cpu-pilot-result-v001-1729-20261119T130701Z.json",
+      "sha256": "5807dca6698572970afe640c47039a91cf7501c4f0965ff044cfa8b658f373f3"
+    },
+    {
+      "path": "docs\\validation\\raw\\b5-conv-cpu-pilot-result-v001-2718-20261119T130701Z.json",
+      "sha256": "e1a1be4ec66321e3a62aba5ade5e342cce640c0758df801c75ecf2a5e01fc068"
+    }
+  ],
+  "manifest_sha256": "6ee993b24615df5c22c9874bfa6d02247354232b638e39a8d8346653bc81c328",
+  "records": [
+    {
+      "object_id": "33536226166543998debc049940b32a2",
+      "name": "humaine 3",
+      "case_id": "4ef4e43679db9aeeee73",
+      "split": "train",
+      "foreground_pixels_512": 16182,
+      "seeds": [
+        {
+          "seed": 1729,
+          "training_draws": 34,
+          "predicted_pixels": 7052,
+          "intersection": 6229,
+          "union": 17005,
+          "iou_512_letterbox": 0.36630402822699204
+        },
+        {
+          "seed": 2718,
+          "training_draws": 47,
+          "predicted_pixels": 2567,
+          "intersection": 2232,
+          "union": 16517,
+          "iou_512_letterbox": 0.1351334988193982
+        }
+      ]
+    },
+    {
+      "object_id": "028bffd6c10b48af98a61693dd07decf",
+      "name": "Humaine 1",
+      "case_id": "4ef4e43679db9aeeee73",
+      "split": "train",
+      "foreground_pixels_512": 23319,
+      "seeds": [
+        {
+          "seed": 1729,
+          "training_draws": 48,
+          "predicted_pixels": 6535,
+          "intersection": 6366,
+          "union": 23488,
+          "iou_512_letterbox": 0.27103201634877383
+        },
+        {
+          "seed": 2718,
+          "training_draws": 35,
+          "predicted_pixels": 1285,
+          "intersection": 1250,
+          "union": 23354,
+          "iou_512_letterbox": 0.053524021580885504
+        }
+      ]
+    },
+    {
+      "object_id": "f66dad9727324e788bca2737b689d8cc",
+      "name": "humaine 2",
+      "case_id": "4ef4e43679db9aeeee73",
+      "split": "train",
+      "foreground_pixels_512": 23855,
+      "seeds": [
+        {
+          "seed": 1729,
+          "training_draws": 46,
+          "predicted_pixels": 6909,
+          "intersection": 6909,
+          "union": 23855,
+          "iou_512_letterbox": 0.28962481660029343
+        },
+        {
+          "seed": 2718,
+          "training_draws": 46,
+          "predicted_pixels": 2542,
+          "intersection": 2542,
+          "union": 23855,
+          "iou_512_letterbox": 0.1065604695032488
+        }
+      ]
+    },
+    {
+      "object_id": "7285e52b2e88463b9bbb294e74251773",
+      "name": "grand volume gris",
+      "case_id": "fac2d2e78e529b1fd70f",
+      "split": "train",
+      "foreground_pixels_512": 12640,
+      "seeds": [
+        {
+          "seed": 1729,
+          "training_draws": 34,
+          "predicted_pixels": 6830,
+          "intersection": 4612,
+          "union": 14858,
+          "iou_512_letterbox": 0.3104051689325616
+        },
+        {
+          "seed": 2718,
+          "training_draws": 21,
+          "predicted_pixels": 1084,
+          "intersection": 750,
+          "union": 12974,
+          "iou_512_letterbox": 0.05780792353938646
+        }
+      ]
+    },
+    {
+      "object_id": "f2a19e9a9d734593bf8c16689a1ef7f6",
+      "name": "humain",
+      "case_id": "fac2d2e78e529b1fd70f",
+      "split": "train",
+      "foreground_pixels_512": 13010,
+      "seeds": [
+        {
+          "seed": 1729,
+          "training_draws": 26,
+          "predicted_pixels": 7262,
+          "intersection": 4879,
+          "union": 15393,
+          "iou_512_letterbox": 0.31696225557071395
+        },
+        {
+          "seed": 2718,
+          "training_draws": 44,
+          "predicted_pixels": 1643,
+          "intersection": 961,
+          "union": 13692,
+          "iou_512_letterbox": 0.07018697049371896
+        }
+      ]
+    },
+    {
+      "object_id": "d0bf9702c3f647b682604f9d2f78774f",
+      "name": "prise pied",
+      "case_id": "fac2d2e78e529b1fd70f",
+      "split": "train",
+      "foreground_pixels_512": 64,
+      "seeds": [
+        {
+          "seed": 1729,
+          "training_draws": 38,
+          "predicted_pixels": 6342,
+          "intersection": 64,
+          "union": 6342,
+          "iou_512_letterbox": 0.010091453800063072
+        },
+        {
+          "seed": 2718,
+          "training_draws": 36,
+          "predicted_pixels": 1393,
+          "intersection": 28,
+          "union": 1429,
+          "iou_512_letterbox": 0.01959412176347096
+        }
+      ]
+    },
+    {
+      "object_id": "f87236aa92ff4c7aa64ad2ec41d82ade",
+      "name": "grande prise d'escalade",
+      "case_id": "fac2d2e78e529b1fd70f",
+      "split": "train",
+      "foreground_pixels_512": 2313,
+      "seeds": [
+        {
+          "seed": 1729,
+          "training_draws": 30,
+          "predicted_pixels": 6356,
+          "intersection": 1960,
+          "union": 6709,
+          "iou_512_letterbox": 0.2921448800119243
+        },
+        {
+          "seed": 2718,
+          "training_draws": 27,
+          "predicted_pixels": 1012,
+          "intersection": 36,
+          "union": 3289,
+          "iou_512_letterbox": 0.010945576162967468
+        }
+      ]
+    },
+    {
+      "object_id": "57cec77b30f4438daecc6868a2cf1dc8",
+      "name": "Humain",
+      "case_id": "b15d105995b9ca054085",
+      "split": "train",
+      "foreground_pixels_512": 114263,
+      "seeds": [
+        {
+          "seed": 1729,
+          "training_draws": 64,
+          "predicted_pixels": 8857,
+          "intersection": 8857,
+          "union": 114263,
+          "iou_512_letterbox": 0.07751415593849277
+        },
+        {
+          "seed": 2718,
+          "training_draws": 67,
+          "predicted_pixels": 1928,
+          "intersection": 1928,
+          "union": 114263,
+          "iou_512_letterbox": 0.01687335357902383
+        }
+      ]
+    },
+    {
+      "object_id": "551ed5c15235417d98387abe28616dac",
+      "name": "Lunette",
+      "case_id": "b15d105995b9ca054085",
+      "split": "train",
+      "foreground_pixels_512": 3965,
+      "seeds": [
+        {
+          "seed": 1729,
+          "training_draws": 64,
+          "predicted_pixels": 7584,
+          "intersection": 3240,
+          "union": 8309,
+          "iou_512_letterbox": 0.3899386207726562
+        },
+        {
+          "seed": 2718,
+          "training_draws": 61,
+          "predicted_pixels": 2821,
+          "intersection": 1091,
+          "union": 5695,
+          "iou_512_letterbox": 0.19157155399473222
+        }
+      ]
+    },
+    {
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "name": "Ciel",
+      "case_id": "7a1fa099a35305420080",
+      "split": "train",
+      "foreground_pixels_512": 92549,
+      "seeds": [
+        {
+          "seed": 1729,
+          "training_draws": 128,
+          "predicted_pixels": 58699,
+          "intersection": 51076,
+          "union": 100172,
+          "iou_512_letterbox": 0.5098830012378709
+        },
+        {
+          "seed": 2718,
+          "training_draws": 128,
+          "predicted_pixels": 1741,
+          "intersection": 1741,
+          "union": 92549,
+          "iou_512_letterbox": 0.018811656527893333
+        }
+      ]
+    },
+    {
+      "object_id": "f9ab0bb7588d488ebe07d7d119ca4461",
+      "name": "Ciel",
+      "case_id": "f9a91953dd5591f5f717",
+      "split": "train",
+      "foreground_pixels_512": 34801,
+      "seeds": [
+        {
+          "seed": 1729,
+          "training_draws": 57,
+          "predicted_pixels": 7580,
+          "intersection": 7580,
+          "union": 34801,
+          "iou_512_letterbox": 0.2178098330507744
+        },
+        {
+          "seed": 2718,
+          "training_draws": 52,
+          "predicted_pixels": 781,
+          "intersection": 781,
+          "union": 34801,
+          "iou_512_letterbox": 0.022441883853912242
+        }
+      ]
+    },
+    {
+      "object_id": "c8aa947bad5147fbbee68ba332e1a5a3",
+      "name": "Cascade",
+      "case_id": "f9a91953dd5591f5f717",
+      "split": "train",
+      "foreground_pixels_512": 419,
+      "seeds": [
+        {
+          "seed": 1729,
+          "training_draws": 71,
+          "predicted_pixels": 7613,
+          "intersection": 370,
+          "union": 7662,
+          "iou_512_letterbox": 0.04829026363873662
+        },
+        {
+          "seed": 2718,
+          "training_draws": 76,
+          "predicted_pixels": 1628,
+          "intersection": 42,
+          "union": 2005,
+          "iou_512_letterbox": 0.020947630922693267
+        }
+      ]
+    },
+    {
+      "object_id": "fcc2013564f94e37a39e92b1bbabc6c8",
+      "name": "Mer",
+      "case_id": "047326bb8fa088cd3dce",
+      "split": "validation",
+      "foreground_pixels_512": 36503,
+      "seeds": [
+        {
+          "seed": 1729,
+          "training_draws": 0,
+          "predicted_pixels": 7399,
+          "intersection": 7123,
+          "union": 36779,
+          "iou_512_letterbox": 0.19367030098697627
+        },
+        {
+          "seed": 2718,
+          "training_draws": 0,
+          "predicted_pixels": 5664,
+          "intersection": 5457,
+          "union": 36710,
+          "iou_512_letterbox": 0.148651593571234
+        }
+      ]
+    },
+    {
+      "object_id": "217ac1f15e754dada36d635423078413",
+      "name": "ciel",
+      "case_id": "047326bb8fa088cd3dce",
+      "split": "validation",
+      "foreground_pixels_512": 92898,
+      "seeds": [
+        {
+          "seed": 1729,
+          "training_draws": 0,
+          "predicted_pixels": 7554,
+          "intersection": 7554,
+          "union": 92898,
+          "iou_512_letterbox": 0.08131499063488988
+        },
+        {
+          "seed": 2718,
+          "training_draws": 0,
+          "predicted_pixels": 2678,
+          "intersection": 2678,
+          "union": 92898,
+          "iou_512_letterbox": 0.028827315980968375
+        }
+      ]
+    },
+    {
+      "object_id": "84faafc4fd7c4c46a2f9b97288f7ac9f",
+      "name": "Ciel",
+      "case_id": "1e96a67990abafb952f8",
+      "split": "validation",
+      "foreground_pixels_512": 117437,
+      "seeds": [
+        {
+          "seed": 1729,
+          "training_draws": 0,
+          "predicted_pixels": 122402,
+          "intersection": 116526,
+          "union": 123313,
+          "iou_512_letterbox": 0.9449611963053368
+        },
+        {
+          "seed": 2718,
+          "training_draws": 0,
+          "predicted_pixels": 2946,
+          "intersection": 2946,
+          "union": 117437,
+          "iou_512_letterbox": 0.025085790679257813
+        }
+      ]
+    },
+    {
+      "object_id": "0d39dd0bcfe54de4a24fa8e7c9a62959",
+      "name": "balle de paille",
+      "case_id": "1e96a67990abafb952f8",
+      "split": "validation",
+      "foreground_pixels_512": 806,
+      "seeds": [
+        {
+          "seed": 1729,
+          "training_draws": 0,
+          "predicted_pixels": 128782,
+          "intersection": 806,
+          "union": 128782,
+          "iou_512_letterbox": 0.0062586386296221526
+        },
+        {
+          "seed": 2718,
+          "training_draws": 0,
+          "predicted_pixels": 1670,
+          "intersection": 1,
+          "union": 2475,
+          "iou_512_letterbox": 0.00040404040404040404
+        }
+      ]
+    },
+    {
+      "object_id": "c25a3f4d1f4a48c7b71cd046419c67ec",
+      "name": "prise d'escalade",
+      "case_id": "053551f338747b2d9377",
+      "split": "validation",
+      "foreground_pixels_512": 4313,
+      "seeds": [
+        {
+          "seed": 1729,
+          "training_draws": 0,
+          "predicted_pixels": 4685,
+          "intersection": 3034,
+          "union": 5964,
+          "iou_512_letterbox": 0.5087189805499664
+        },
+        {
+          "seed": 2718,
+          "training_draws": 0,
+          "predicted_pixels": 1405,
+          "intersection": 518,
+          "union": 5200,
+          "iou_512_letterbox": 0.09961538461538462
+        }
+      ]
+    },
+    {
+      "object_id": "ba150247606548c2a710ff853abd5554",
+      "name": "Humaine",
+      "case_id": "053551f338747b2d9377",
+      "split": "validation",
+      "foreground_pixels_512": 16679,
+      "seeds": [
+        {
+          "seed": 1729,
+          "training_draws": 0,
+          "predicted_pixels": 6043,
+          "intersection": 4229,
+          "union": 18493,
+          "iou_512_letterbox": 0.22868112258692477
+        },
+        {
+          "seed": 2718,
+          "training_draws": 0,
+          "predicted_pixels": 1246,
+          "intersection": 604,
+          "union": 17321,
+          "iou_512_letterbox": 0.03487096587956815
+        }
+      ]
+    },
+    {
+      "object_id": "ed6daeb1af2043fcae0054604635aee7",
+      "name": "prise d'escalade",
+      "case_id": "053551f338747b2d9377",
+      "split": "validation",
+      "foreground_pixels_512": 1319,
+      "seeds": [
+        {
+          "seed": 1729,
+          "training_draws": 0,
+          "predicted_pixels": 5286,
+          "intersection": 1318,
+          "union": 5287,
+          "iou_512_letterbox": 0.24929071306979383
+        },
+        {
+          "seed": 2718,
+          "training_draws": 0,
+          "predicted_pixels": 1510,
+          "intersection": 551,
+          "union": 2278,
+          "iou_512_letterbox": 0.24187884108867427
+        }
+      ]
+    },
+    {
+      "object_id": "39ea193ae8b64449b15daf533c9bdb2b",
+      "name": "prise d'escalade",
+      "case_id": "053551f338747b2d9377",
+      "split": "validation",
+      "foreground_pixels_512": 3330,
+      "seeds": [
+        {
+          "seed": 1729,
+          "training_draws": 0,
+          "predicted_pixels": 3140,
+          "intersection": 184,
+          "union": 6286,
+          "iou_512_letterbox": 0.02927139675469297
+        },
+        {
+          "seed": 2718,
+          "training_draws": 0,
+          "predicted_pixels": 1010,
+          "intersection": 125,
+          "union": 4215,
+          "iou_512_letterbox": 0.02965599051008304
+        }
+      ]
+    },
+    {
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "name": "grappe de fleur",
+      "case_id": "7e70de4a7dc32d269dba",
+      "split": "train",
+      "foreground_pixels_512": 7811,
+      "seeds": [
+        {
+          "seed": 1729,
+          "training_draws": 128,
+          "predicted_pixels": 5864,
+          "intersection": 5357,
+          "union": 8318,
+          "iou_512_letterbox": 0.6440250060110604
+        },
+        {
+          "seed": 2718,
+          "training_draws": 128,
+          "predicted_pixels": 4390,
+          "intersection": 4092,
+          "union": 8109,
+          "iou_512_letterbox": 0.5046244913059563
+        }
+      ]
+    },
+    {
+      "object_id": "a5e86309355f460abd72a2cdab2c9f8e",
+      "name": "Humaine",
+      "case_id": "6e3848bc75040f78b0b6",
+      "split": "train",
+      "foreground_pixels_512": 38755,
+      "seeds": [
+        {
+          "seed": 1729,
+          "training_draws": 62,
+          "predicted_pixels": 9146,
+          "intersection": 6313,
+          "union": 41588,
+          "iou_512_letterbox": 0.1517985957487737
+        },
+        {
+          "seed": 2718,
+          "training_draws": 75,
+          "predicted_pixels": 3108,
+          "intersection": 2533,
+          "union": 39330,
+          "iou_512_letterbox": 0.06440376303076532
+        }
+      ]
+    },
+    {
+      "object_id": "02c0b87a2c784f3e81f5eb121a6ac5c6",
+      "name": "Humain",
+      "case_id": "6e3848bc75040f78b0b6",
+      "split": "train",
+      "foreground_pixels_512": 23898,
+      "seeds": [
+        {
+          "seed": 1729,
+          "training_draws": 66,
+          "predicted_pixels": 8222,
+          "intersection": 7602,
+          "union": 24518,
+          "iou_512_letterbox": 0.310057916632678
+        },
+        {
+          "seed": 2718,
+          "training_draws": 53,
+          "predicted_pixels": 4333,
+          "intersection": 3942,
+          "union": 24289,
+          "iou_512_letterbox": 0.1622956894067273
+        }
+      ]
+    },
+    {
+      "object_id": "5d2b5321773749fea7b1dc11d0812f6f",
+      "name": "Chien 1",
+      "case_id": "requested-6V1A0278-daaf915f84",
+      "split": "validation",
+      "foreground_pixels_512": 22805,
+      "seeds": [
+        {
+          "seed": 1729,
+          "training_draws": 0,
+          "predicted_pixels": 24495,
+          "intersection": 15551,
+          "union": 31749,
+          "iou_512_letterbox": 0.4898107026992976
+        },
+        {
+          "seed": 2718,
+          "training_draws": 0,
+          "predicted_pixels": 7221,
+          "intersection": 5175,
+          "union": 24851,
+          "iou_512_letterbox": 0.20824111705766368
+        }
+      ]
+    },
+    {
+      "object_id": "2f1e3fba01a44e84a9c0bdd11021b3d7",
+      "name": "Rocher derriÃ¨re le chien",
+      "case_id": "requested-6V1A0278-daaf915f84",
+      "split": "validation",
+      "foreground_pixels_512": 60892,
+      "seeds": [
+        {
+          "seed": 1729,
+          "training_draws": 0,
+          "predicted_pixels": 20546,
+          "intersection": 20546,
+          "union": 60892,
+          "iou_512_letterbox": 0.33741706628128487
+        },
+        {
+          "seed": 2718,
+          "training_draws": 0,
+          "predicted_pixels": 3763,
+          "intersection": 3763,
+          "union": 60892,
+          "iou_512_letterbox": 0.06179793733166918
+        }
+      ]
+    },
+    {
+      "object_id": "4f94db7a12a54b8898ff13effd14c791",
+      "name": "Personne 1",
+      "case_id": "requested-6V1A0435-f9acf20e9e",
+      "split": "validation",
+      "foreground_pixels_512": 23158,
+      "seeds": [
+        {
+          "seed": 1729,
+          "training_draws": 0,
+          "predicted_pixels": 30568,
+          "intersection": 19639,
+          "union": 34087,
+          "iou_512_letterbox": 0.5761433977762783
+        },
+        {
+          "seed": 2718,
+          "training_draws": 0,
+          "predicted_pixels": 9216,
+          "intersection": 4190,
+          "union": 28184,
+          "iou_512_letterbox": 0.14866590973602042
+        }
+      ]
+    },
+    {
+      "object_id": "5fea99a528144d0fb14f1c0bf89a4ce7",
+      "name": "crash-pad",
+      "case_id": "requested-6V1A0435-f9acf20e9e",
+      "split": "validation",
+      "foreground_pixels_512": 6830,
+      "seeds": [
+        {
+          "seed": 1729,
+          "training_draws": 0,
+          "predicted_pixels": 7524,
+          "intersection": 4822,
+          "union": 9532,
+          "iou_512_letterbox": 0.5058749475451112
+        },
+        {
+          "seed": 2718,
+          "training_draws": 0,
+          "predicted_pixels": 2088,
+          "intersection": 757,
+          "union": 8161,
+          "iou_512_letterbox": 0.09275824041171425
+        }
+      ]
+    },
+    {
+      "object_id": "f7d6fc2ed31449cfaf39a0875492c06c",
+      "name": "Prise 05",
+      "case_id": "requested-6V1A9440-6ed543fca1",
+      "split": "train",
+      "foreground_pixels_512": 97,
+      "seeds": [
+        {
+          "seed": 1729,
+          "training_draws": 4,
+          "predicted_pixels": 6109,
+          "intersection": 97,
+          "union": 6109,
+          "iou_512_letterbox": 0.015878212473399902
+        },
+        {
+          "seed": 2718,
+          "training_draws": 5,
+          "predicted_pixels": 1681,
+          "intersection": 0,
+          "union": 1778,
+          "iou_512_letterbox": 0.0
+        }
+      ]
+    },
+    {
+      "object_id": "ebba3deb3e48436eac973d85fc477e44",
+      "name": "Prise 17",
+      "case_id": "requested-6V1A9440-6ed543fca1",
+      "split": "train",
+      "foreground_pixels_512": 647,
+      "seeds": [
+        {
+          "seed": 1729,
+          "training_draws": 0,
+          "predicted_pixels": 4489,
+          "intersection": 640,
+          "union": 4496,
+          "iou_512_letterbox": 0.1423487544483986
+        },
+        {
+          "seed": 2718,
+          "training_draws": 3,
+          "predicted_pixels": 1254,
+          "intersection": 188,
+          "union": 1713,
+          "iou_512_letterbox": 0.10974897840046702
+        }
+      ]
+    },
+    {
+      "object_id": "e9d2a252ef6540688ad74a0addef57f3",
+      "name": "Prise 02",
+      "case_id": "requested-6V1A9440-6ed543fca1",
+      "split": "train",
+      "foreground_pixels_512": 346,
+      "seeds": [
+        {
+          "seed": 1729,
+          "training_draws": 5,
+          "predicted_pixels": 4349,
+          "intersection": 346,
+          "union": 4349,
+          "iou_512_letterbox": 0.07955851919981605
+        },
+        {
+          "seed": 2718,
+          "training_draws": 0,
+          "predicted_pixels": 1395,
+          "intersection": 122,
+          "union": 1619,
+          "iou_512_letterbox": 0.0753551575046325
+        }
+      ]
+    },
+    {
+      "object_id": "bc8d496d8df44a7781275643caf84584",
+      "name": "Prise 08",
+      "case_id": "requested-6V1A9440-6ed543fca1",
+      "split": "train",
+      "foreground_pixels_512": 101,
+      "seeds": [
+        {
+          "seed": 1729,
+          "training_draws": 3,
+          "predicted_pixels": 5374,
+          "intersection": 101,
+          "union": 5374,
+          "iou_512_letterbox": 0.018794194268701155
+        },
+        {
+          "seed": 2718,
+          "training_draws": 4,
+          "predicted_pixels": 1509,
+          "intersection": 0,
+          "union": 1610,
+          "iou_512_letterbox": 0.0
+        }
+      ]
+    },
+    {
+      "object_id": "be6994e53c9c43f1af389be05559ef9d",
+      "name": "Prise 16",
+      "case_id": "requested-6V1A9440-6ed543fca1",
+      "split": "train",
+      "foreground_pixels_512": 27,
+      "seeds": [
+        {
+          "seed": 1729,
+          "training_draws": 1,
+          "predicted_pixels": 88,
+          "intersection": 5,
+          "union": 110,
+          "iou_512_letterbox": 0.045454545454545456
+        },
+        {
+          "seed": 2718,
+          "training_draws": 4,
+          "predicted_pixels": 65,
+          "intersection": 27,
+          "union": 65,
+          "iou_512_letterbox": 0.4153846153846154
+        }
+      ]
+    },
+    {
+      "object_id": "fdf5ff8030a8476aac353b0a64620a61",
+      "name": "Prise noire gauche prÃ¨s de la main",
+      "case_id": "requested-6V1A9440-6ed543fca1",
+      "split": "train",
+      "foreground_pixels_512": 125,
+      "seeds": [
+        {
+          "seed": 1729,
+          "training_draws": 2,
+          "predicted_pixels": 2881,
+          "intersection": 82,
+          "union": 2924,
+          "iou_512_letterbox": 0.0280437756497948
+        },
+        {
+          "seed": 2718,
+          "training_draws": 1,
+          "predicted_pixels": 1167,
+          "intersection": 36,
+          "union": 1256,
+          "iou_512_letterbox": 0.028662420382165606
+        }
+      ]
+    },
+    {
+      "object_id": "12b08a81a2c54930beb4a7e3c3378ba6",
+      "name": "Prise 15",
+      "case_id": "requested-6V1A9440-6ed543fca1",
+      "split": "train",
+      "foreground_pixels_512": 306,
+      "seeds": [
+        {
+          "seed": 1729,
+          "training_draws": 7,
+          "predicted_pixels": 1789,
+          "intersection": 263,
+          "union": 1832,
+          "iou_512_letterbox": 0.1435589519650655
+        },
+        {
+          "seed": 2718,
+          "training_draws": 3,
+          "predicted_pixels": 777,
+          "intersection": 117,
+          "union": 966,
+          "iou_512_letterbox": 0.12111801242236025
+        }
+      ]
+    },
+    {
+      "object_id": "03d5648cea644a69aa5aaebbd33e0ed6",
+      "name": "Prise 07",
+      "case_id": "requested-6V1A9440-6ed543fca1",
+      "split": "train",
+      "foreground_pixels_512": 15,
+      "seeds": [
+        {
+          "seed": 1729,
+          "training_draws": 4,
+          "predicted_pixels": 6140,
+          "intersection": 15,
+          "union": 6140,
+          "iou_512_letterbox": 0.0024429967426710096
+        },
+        {
+          "seed": 2718,
+          "training_draws": 3,
+          "predicted_pixels": 1917,
+          "intersection": 11,
+          "union": 1921,
+          "iou_512_letterbox": 0.005726184279021343
+        }
+      ]
+    },
+    {
+      "object_id": "dcc77c5b3e174110842b75b6cdea9faf",
+      "name": "Prise 13",
+      "case_id": "requested-6V1A9440-6ed543fca1",
+      "split": "train",
+      "foreground_pixels_512": 115,
+      "seeds": [
+        {
+          "seed": 1729,
+          "training_draws": 4,
+          "predicted_pixels": 2543,
+          "intersection": 115,
+          "union": 2543,
+          "iou_512_letterbox": 0.04522217852929611
+        },
+        {
+          "seed": 2718,
+          "training_draws": 4,
+          "predicted_pixels": 1153,
+          "intersection": 95,
+          "union": 1173,
+          "iou_512_letterbox": 0.08098891730605286
+        }
+      ]
+    },
+    {
+      "object_id": "acd3b81b59d84521889cb7338423884a",
+      "name": "Prise 18",
+      "case_id": "requested-6V1A9440-6ed543fca1",
+      "split": "train",
+      "foreground_pixels_512": 23,
+      "seeds": [
+        {
+          "seed": 1729,
+          "training_draws": 4,
+          "predicted_pixels": 862,
+          "intersection": 19,
+          "union": 866,
+          "iou_512_letterbox": 0.021939953810623556
+        },
+        {
+          "seed": 2718,
+          "training_draws": 2,
+          "predicted_pixels": 588,
+          "intersection": 23,
+          "union": 588,
+          "iou_512_letterbox": 0.0391156462585034
+        }
+      ]
+    },
+    {
+      "object_id": "30c0c0bc640a4472b5503534402a603e",
+      "name": "Mur avec prises",
+      "case_id": "requested-6V1A9440-6ed543fca1",
+      "split": "train",
+      "foreground_pixels_512": 116081,
+      "seeds": [
+        {
+          "seed": 1729,
+          "training_draws": 3,
+          "predicted_pixels": 5429,
+          "intersection": 5429,
+          "union": 116081,
+          "iou_512_letterbox": 0.04676906642775303
+        },
+        {
+          "seed": 2718,
+          "training_draws": 5,
+          "predicted_pixels": 1582,
+          "intersection": 1582,
+          "union": 116081,
+          "iou_512_letterbox": 0.013628414641500332
+        }
+      ]
+    },
+    {
+      "object_id": "618cb049dd984c7cbcef60905f6297d2",
+      "name": "Tapis de rÃ©ception",
+      "case_id": "requested-6V1A9440-6ed543fca1",
+      "split": "train",
+      "foreground_pixels_512": 21873,
+      "seeds": [
+        {
+          "seed": 1729,
+          "training_draws": 5,
+          "predicted_pixels": 5478,
+          "intersection": 4640,
+          "union": 22711,
+          "iou_512_letterbox": 0.20430628329884198
+        },
+        {
+          "seed": 2718,
+          "training_draws": 4,
+          "predicted_pixels": 996,
+          "intersection": 529,
+          "union": 22340,
+          "iou_512_letterbox": 0.023679498657117277
+        }
+      ]
+    },
+    {
+      "object_id": "a683900f0e8b4dd0b10a7ba9b51e8980",
+      "name": "Prise volume gris haut droit",
+      "case_id": "requested-6V1A9440-6ed543fca1",
+      "split": "train",
+      "foreground_pixels_512": 1110,
+      "seeds": [
+        {
+          "seed": 1729,
+          "training_draws": 3,
+          "predicted_pixels": 5239,
+          "intersection": 873,
+          "union": 5476,
+          "iou_512_letterbox": 0.15942293644996347
+        },
+        {
+          "seed": 2718,
+          "training_draws": 3,
+          "predicted_pixels": 1391,
+          "intersection": 230,
+          "union": 2271,
+          "iou_512_letterbox": 0.10127697049757815
+        }
+      ]
+    },
+    {
+      "object_id": "769f4c45e5a648c7b893655bbbbc4bea",
+      "name": "Personne 1 au bas du mur",
+      "case_id": "requested-6V1A9440-6ed543fca1",
+      "split": "train",
+      "foreground_pixels_512": 6926,
+      "seeds": [
+        {
+          "seed": 1729,
+          "training_draws": 4,
+          "predicted_pixels": 5340,
+          "intersection": 1007,
+          "union": 11259,
+          "iou_512_letterbox": 0.08943955946354028
+        },
+        {
+          "seed": 2718,
+          "training_draws": 4,
+          "predicted_pixels": 1354,
+          "intersection": 208,
+          "union": 8072,
+          "iou_512_letterbox": 0.02576808721506442
+        }
+      ]
+    },
+    {
+      "object_id": "54b879f185c84a39891823c2e77310ec",
+      "name": "Prise 19",
+      "case_id": "requested-6V1A9440-6ed543fca1",
+      "split": "train",
+      "foreground_pixels_512": 17,
+      "seeds": [
+        {
+          "seed": 1729,
+          "training_draws": 2,
+          "predicted_pixels": 4328,
+          "intersection": 17,
+          "union": 4328,
+          "iou_512_letterbox": 0.003927911275415897
+        },
+        {
+          "seed": 2718,
+          "training_draws": 4,
+          "predicted_pixels": 860,
+          "intersection": 6,
+          "union": 871,
+          "iou_512_letterbox": 0.006888633754305396
+        }
+      ]
+    },
+    {
+      "object_id": "716def2bb2bb4fa39b47742dad89a391",
+      "name": "Prise 14",
+      "case_id": "requested-6V1A9440-6ed543fca1",
+      "split": "train",
+      "foreground_pixels_512": 82,
+      "seeds": [
+        {
+          "seed": 1729,
+          "training_draws": 6,
+          "predicted_pixels": 1092,
+          "intersection": 47,
+          "union": 1127,
+          "iou_512_letterbox": 0.0417036379769299
+        },
+        {
+          "seed": 2718,
+          "training_draws": 4,
+          "predicted_pixels": 682,
+          "intersection": 71,
+          "union": 693,
+          "iou_512_letterbox": 0.10245310245310245
+        }
+      ]
+    },
+    {
+      "object_id": "36dff14ae70444eca39d8b4a1eea3c9e",
+      "name": "Prise 06",
+      "case_id": "requested-6V1A9440-6ed543fca1",
+      "split": "train",
+      "foreground_pixels_512": 91,
+      "seeds": [
+        {
+          "seed": 1729,
+          "training_draws": 4,
+          "predicted_pixels": 5570,
+          "intersection": 91,
+          "union": 5570,
+          "iou_512_letterbox": 0.016337522441651705
+        },
+        {
+          "seed": 2718,
+          "training_draws": 3,
+          "predicted_pixels": 1763,
+          "intersection": 0,
+          "union": 1854,
+          "iou_512_letterbox": 0.0
+        }
+      ]
+    },
+    {
+      "object_id": "f3c3fcfa5abc4821afba4891d99d0d37",
+      "name": "Prise 03",
+      "case_id": "requested-6V1A9440-6ed543fca1",
+      "split": "train",
+      "foreground_pixels_512": 1768,
+      "seeds": [
+        {
+          "seed": 1729,
+          "training_draws": 3,
+          "predicted_pixels": 4712,
+          "intersection": 1767,
+          "union": 4713,
+          "iou_512_letterbox": 0.37492043284532145
+        },
+        {
+          "seed": 2718,
+          "training_draws": 2,
+          "predicted_pixels": 1630,
+          "intersection": 245,
+          "union": 3153,
+          "iou_512_letterbox": 0.07770377418331748
+        }
+      ]
+    },
+    {
+      "object_id": "9dfe0e90b56645309e49f4aff2944851",
+      "name": "Prise noire supÃ©rieure prÃ¨s du plafond",
+      "case_id": "requested-6V1A9440-6ed543fca1",
+      "split": "train",
+      "foreground_pixels_512": 24,
+      "seeds": [
+        {
+          "seed": 1729,
+          "training_draws": 1,
+          "predicted_pixels": 5187,
+          "intersection": 24,
+          "union": 5187,
+          "iou_512_letterbox": 0.004626951995373048
+        },
+        {
+          "seed": 2718,
+          "training_draws": 9,
+          "predicted_pixels": 1853,
+          "intersection": 16,
+          "union": 1861,
+          "iou_512_letterbox": 0.008597528210639442
+        }
+      ]
+    },
+    {
+      "object_id": "bcb2207d245449ce9a9bec79a9ed43ba",
+      "name": "Prise 20",
+      "case_id": "requested-6V1A9440-6ed543fca1",
+      "split": "train",
+      "foreground_pixels_512": 121,
+      "seeds": [
+        {
+          "seed": 1729,
+          "training_draws": 2,
+          "predicted_pixels": 1053,
+          "intersection": 49,
+          "union": 1125,
+          "iou_512_letterbox": 0.043555555555555556
+        },
+        {
+          "seed": 2718,
+          "training_draws": 5,
+          "predicted_pixels": 268,
+          "intersection": 119,
+          "union": 270,
+          "iou_512_letterbox": 0.44074074074074077
+        }
+      ]
+    },
+    {
+      "object_id": "9e1dffe7f9e242199c4ad59afe8166b7",
+      "name": "Prise volume rouge bas",
+      "case_id": "requested-6V1A9440-6ed543fca1",
+      "split": "train",
+      "foreground_pixels_512": 1369,
+      "seeds": [
+        {
+          "seed": 1729,
+          "training_draws": 4,
+          "predicted_pixels": 4924,
+          "intersection": 1369,
+          "union": 4924,
+          "iou_512_letterbox": 0.2780259951259139
+        },
+        {
+          "seed": 2718,
+          "training_draws": 7,
+          "predicted_pixels": 944,
+          "intersection": 279,
+          "union": 2034,
+          "iou_512_letterbox": 0.13716814159292035
+        }
+      ]
+    },
+    {
+      "object_id": "0ea7a5cb5ada4311a2cffc0f0d38bace",
+      "name": "Prise 01",
+      "case_id": "requested-6V1A9440-6ed543fca1",
+      "split": "train",
+      "foreground_pixels_512": 422,
+      "seeds": [
+        {
+          "seed": 1729,
+          "training_draws": 1,
+          "predicted_pixels": 1920,
+          "intersection": 407,
+          "union": 1935,
+          "iou_512_letterbox": 0.2103359173126615
+        },
+        {
+          "seed": 2718,
+          "training_draws": 7,
+          "predicted_pixels": 614,
+          "intersection": 227,
+          "union": 809,
+          "iou_512_letterbox": 0.28059332509270707
+        }
+      ]
+    },
+    {
+      "object_id": "25ca582ca9634520903b08b9d9b9df5b",
+      "name": "Prise noire droite prÃ¨s de la main",
+      "case_id": "requested-6V1A9440-6ed543fca1",
+      "split": "train",
+      "foreground_pixels_512": 72,
+      "seeds": [
+        {
+          "seed": 1729,
+          "training_draws": 9,
+          "predicted_pixels": 4733,
+          "intersection": 72,
+          "union": 4733,
+          "iou_512_letterbox": 0.01521233889710543
+        },
+        {
+          "seed": 2718,
+          "training_draws": 5,
+          "predicted_pixels": 1347,
+          "intersection": 0,
+          "union": 1419,
+          "iou_512_letterbox": 0.0
+        }
+      ]
+    },
+    {
+      "object_id": "04c7b10ece8b4a909735a961c6d8784d",
+      "name": "Prise 10",
+      "case_id": "requested-6V1A9440-6ed543fca1",
+      "split": "train",
+      "foreground_pixels_512": 106,
+      "seeds": [
+        {
+          "seed": 1729,
+          "training_draws": 4,
+          "predicted_pixels": 4258,
+          "intersection": 106,
+          "union": 4258,
+          "iou_512_letterbox": 0.02489431658055425
+        },
+        {
+          "seed": 2718,
+          "training_draws": 7,
+          "predicted_pixels": 927,
+          "intersection": 0,
+          "union": 1033,
+          "iou_512_letterbox": 0.0
+        }
+      ]
+    },
+    {
+      "object_id": "5ed07821a903454e828214d395f55ca8",
+      "name": "Prise 11",
+      "case_id": "requested-6V1A9440-6ed543fca1",
+      "split": "train",
+      "foreground_pixels_512": 96,
+      "seeds": [
+        {
+          "seed": 1729,
+          "training_draws": 5,
+          "predicted_pixels": 5291,
+          "intersection": 96,
+          "union": 5291,
+          "iou_512_letterbox": 0.018144018144018143
+        },
+        {
+          "seed": 2718,
+          "training_draws": 2,
+          "predicted_pixels": 1377,
+          "intersection": 0,
+          "union": 1473,
+          "iou_512_letterbox": 0.0
+        }
+      ]
+    },
+    {
+      "object_id": "f7a0e6289a4e4fef84ded5a5e5bb9419",
+      "name": "Prise 12",
+      "case_id": "requested-6V1A9440-6ed543fca1",
+      "split": "train",
+      "foreground_pixels_512": 23,
+      "seeds": [
+        {
+          "seed": 1729,
+          "training_draws": 5,
+          "predicted_pixels": 5,
+          "intersection": 3,
+          "union": 25,
+          "iou_512_letterbox": 0.12
+        },
+        {
+          "seed": 2718,
+          "training_draws": 5,
+          "predicted_pixels": 128,
+          "intersection": 23,
+          "union": 128,
+          "iou_512_letterbox": 0.1796875
+        }
+      ]
+    },
+    {
+      "object_id": "4fcc988b430444c88599a3db737a92a5",
+      "name": "Prise 21",
+      "case_id": "requested-6V1A9440-6ed543fca1",
+      "split": "train",
+      "foreground_pixels_512": 585,
+      "seeds": [
+        {
+          "seed": 1729,
+          "training_draws": 8,
+          "predicted_pixels": 6873,
+          "intersection": 585,
+          "union": 6873,
+          "iou_512_letterbox": 0.08511567001309472
+        },
+        {
+          "seed": 2718,
+          "training_draws": 4,
+          "predicted_pixels": 2299,
+          "intersection": 258,
+          "union": 2626,
+          "iou_512_letterbox": 0.09824828636709824
+        }
+      ]
+    },
+    {
+      "object_id": "d8cb9b5f95d94a198ca73d0998ed00fd",
+      "name": "Prise 04",
+      "case_id": "requested-6V1A9440-6ed543fca1",
+      "split": "train",
+      "foreground_pixels_512": 645,
+      "seeds": [
+        {
+          "seed": 1729,
+          "training_draws": 3,
+          "predicted_pixels": 3614,
+          "intersection": 643,
+          "union": 3616,
+          "iou_512_letterbox": 0.17782079646017698
+        },
+        {
+          "seed": 2718,
+          "training_draws": 7,
+          "predicted_pixels": 710,
+          "intersection": 174,
+          "union": 1181,
+          "iou_512_letterbox": 0.14733276883996613
+        }
+      ]
+    },
+    {
+      "object_id": "ffc1ff0137ea4a90b676e6758a8490b8",
+      "name": "Prise volume gris bas",
+      "case_id": "requested-6V1A9440-6ed543fca1",
+      "split": "train",
+      "foreground_pixels_512": 2675,
+      "seeds": [
+        {
+          "seed": 1729,
+          "training_draws": 6,
+          "predicted_pixels": 9854,
+          "intersection": 2660,
+          "union": 9869,
+          "iou_512_letterbox": 0.26953085418988754
+        },
+        {
+          "seed": 2718,
+          "training_draws": 3,
+          "predicted_pixels": 2158,
+          "intersection": 79,
+          "union": 4754,
+          "iou_512_letterbox": 0.016617585191417754
+        }
+      ]
+    },
+    {
+      "object_id": "7c298b9922e345049bcc48a3cc874c49",
+      "name": "Prise 03 bis â€” rouge juxtaposÃ©e",
+      "case_id": "requested-6V1A9440-6ed543fca1",
+      "split": "train",
+      "foreground_pixels_512": 445,
+      "seeds": [
+        {
+          "seed": 1729,
+          "training_draws": 4,
+          "predicted_pixels": 5698,
+          "intersection": 445,
+          "union": 5698,
+          "iou_512_letterbox": 0.0780975780975781
+        },
+        {
+          "seed": 2718,
+          "training_draws": 6,
+          "predicted_pixels": 1318,
+          "intersection": 121,
+          "union": 1642,
+          "iou_512_letterbox": 0.07369062119366626
+        }
+      ]
+    },
+    {
+      "object_id": "e7d74d802b13469fa161db2d21ca7527",
+      "name": "Prise 09",
+      "case_id": "requested-6V1A9440-6ed543fca1",
+      "split": "train",
+      "foreground_pixels_512": 103,
+      "seeds": [
+        {
+          "seed": 1729,
+          "training_draws": 8,
+          "predicted_pixels": 2206,
+          "intersection": 100,
+          "union": 2209,
+          "iou_512_letterbox": 0.04526935264825713
+        },
+        {
+          "seed": 2718,
+          "training_draws": 2,
+          "predicted_pixels": 732,
+          "intersection": 6,
+          "union": 829,
+          "iou_512_letterbox": 0.007237635705669481
+        }
+      ]
+    },
+    {
+      "object_id": "c1e13e4f0bc8404da7c55e8f0055f17a",
+      "name": "Prise 14 bis â€” bleue infÃ©rieure",
+      "case_id": "requested-6V1A9440-6ed543fca1",
+      "split": "train",
+      "foreground_pixels_512": 74,
+      "seeds": [
+        {
+          "seed": 1729,
+          "training_draws": 4,
+          "predicted_pixels": 95,
+          "intersection": 46,
+          "union": 123,
+          "iou_512_letterbox": 0.37398373983739835
+        },
+        {
+          "seed": 2718,
+          "training_draws": 1,
+          "predicted_pixels": 206,
+          "intersection": 69,
+          "union": 211,
+          "iou_512_letterbox": 0.32701421800947866
+        }
+      ]
+    }
+  ],
+  "guide_diagnostic": [
+    {
+      "seed": 1729,
+      "train_capture_id": "91c73b287612e2a7bc5a9cd5",
+      "prompts": [
+        [
+          0.2,
+          0.5
+        ],
+        [
+          0.8,
+          0.5
+        ]
+      ],
+      "max_logit_change": 8.258203506469727,
+      "changed_pixels": 25577,
+      "unchanged_pixels": 236567,
+      "changed_bbox_xyxy": [
+        36,
+        191,
+        472,
+        317
+      ],
+      "top_128_rows_max_change": 0.0,
+      "meaning": "Moving the click changes outputs locally in this case; not a complete proof of all possible dependencies"
+    },
+    {
+      "seed": 2718,
+      "train_capture_id": "91c73b287612e2a7bc5a9cd5",
+      "prompts": [
+        [
+          0.2,
+          0.5
+        ],
+        [
+          0.8,
+          0.5
+        ]
+      ],
+      "max_logit_change": 10.90967845916748,
+      "changed_pixels": 22188,
+      "unchanged_pixels": 239956,
+      "changed_bbox_xyxy": [
+        42,
+        195,
+        472,
+        316
+      ],
+      "top_128_rows_max_change": 0.0,
+      "meaning": "Moving the click changes outputs locally in this case; not a complete proof of all possible dependencies"
+    }
+  ],
+  "training_started": false,
+  "final_test_opened": false,
+  "user_masks_modified": false,
+  "limits": [
+    "Post-hoc descriptive diagnostic, no new checkpoint selection or model tuning",
+    "No proof that adding parameters or data alone fixes these failures",
+    "Visuals at 512 only, no native contour qualification"
+  ]
+}

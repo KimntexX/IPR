@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-11-18T13:34:57.750638+00:00",
+  "source_result": "docs/validation/raw/b5-reviewed-diagnostic-v001-20261118T132448Z.json",
+  "source_sha256": "5598eb539b8db54e64f344a5fb58f13d78f300bc5cabe4041889a7b27d4fcb97",
+  "records": 256,
+  "summary": [
+    {
+      "mode": "luminance",
+      "prompt_mode": "first_positive",
+      "objects": 32,
+      "median_native_iou": 0.07381506863936074,
+      "mean_native_iou": 0.24148130457240066,
+      "min_native_iou": 0.0003233241245785353,
+      "objects_iou_at_least_0_8": 3
+    },
+    {
+      "mode": "luminance",
+      "prompt_mode": "stored_guides",
+      "objects": 32,
+      "median_native_iou": 0.004088553719412881,
+      "mean_native_iou": 0.1936812166864167,
+      "min_native_iou": 0.0,
+      "objects_iou_at_least_0_8": 3
+    },
+    {
+      "mode": "color",
+      "prompt_mode": "first_positive",
+      "objects": 32,
+      "median_native_iou": 0.029063462472818134,
+      "mean_native_iou": 0.1774273963468127,
+      "min_native_iou": 0.00020162515772129954,
+      "objects_iou_at_least_0_8": 2
+    },
+    {
+      "mode": "color",
+      "prompt_mode": "stored_guides",
+      "objects": 32,
+      "median_native_iou": 0.0008435110752772804,
+      "mean_native_iou": 0.1509461583331484,
+      "min_native_iou": 0.0,
+      "objects_iou_at_least_0_8": 2
+    },
+    {
+      "mode": "combined",
+      "prompt_mode": "first_positive",
+      "objects": 32,
+      "median_native_iou": 0.09169772632735709,
+      "mean_native_iou": 0.25472574628440214,
+      "min_native_iou": 0.0003233458102316528,
+      "objects_iou_at_least_0_8": 3
+    },
+    {
+      "mode": "combined",
+      "prompt_mode": "stored_guides",
+      "objects": 32,
+      "median_native_iou": 0.003989277914664642,
+      "mean_native_iou": 0.19568581694515733,
+      "min_native_iou": 0.0,
+      "objects_iou_at_least_0_8": 3
+    },
+    {
+      "mode": "sam21_tiny",
+      "prompt_mode": "first_positive",
+      "objects": 32,
+      "median_native_iou": 0.8279715073208687,
+      "mean_native_iou": 0.7544708472466277,
+      "min_native_iou": 0.18348446845456298,
+      "objects_iou_at_least_0_8": 17
+    },
+    {
+      "mode": "sam21_tiny",
+      "prompt_mode": "stored_guides",
+      "objects": 32,
+      "median_native_iou": 0.8396957829494026,
+      "mean_native_iou": 0.7875948484350901,
+      "min_native_iou": 0.18348446845456298,
+      "objects_iou_at_least_0_8": 18
+    }
+  ],
+  "paired_guides_delta_native_iou": {
+    "improved": 11,
+    "unchanged": 15,
+    "worse": 6,
+    "mean_delta": 0.033124001188462406,
+    "median_delta": 0.0
+  },
+  "nonoptimal_ranking_analysis_grid": [
+    {
+      "object_id": "12b08a81a2c54930beb4a7e3c3378ba6",
+      "name": "Prise 15",
+      "selected_analysis_iou": 0.9360243716679361,
+      "oracle_analysis_iou": 0.9374009508716323
+    },
+    {
+      "object_id": "769f4c45e5a648c7b893655bbbbc4bea",
+      "name": "Personne 1 au bas du mur",
+      "selected_analysis_iou": 0.18352180936995152,
+      "oracle_analysis_iou": 0.9459554062095278
+    },
+    {
+      "object_id": "9dfe0e90b56645309e49f4aff2944851",
+      "name": "Prise noire supÃ©rieure prÃ¨s du plafond",
+      "selected_analysis_iou": 0.3905579399141631,
+      "oracle_analysis_iou": 0.8348623853211009
+    },
+    {
+      "object_id": "acd3b81b59d84521889cb7338423884a",
+      "name": "Prise 18",
+      "selected_analysis_iou": 0.7192982456140351,
+      "oracle_analysis_iou": 0.8913043478260869
+    },
+    {
+      "object_id": "bc8d496d8df44a7781275643caf84584",
+      "name": "Prise 08",
+      "selected_analysis_iou": 0.694017094017094,
+      "oracle_analysis_iou": 0.7192028985507246
+    },
+    {
+      "object_id": "c1e13e4f0bc8404da7c55e8f0055f17a",
+      "name": "Prise 14 bis â€” bleue infÃ©rieure",
+      "selected_analysis_iou": 0.35764705882352943,
+      "oracle_analysis_iou": 0.520618556701031
+    },
+    {
+      "object_id": "e7d74d802b13469fa161db2d21ca7527",
+      "name": "Prise 09",
+      "selected_analysis_iou": 0.6155143338954469,
+      "oracle_analysis_iou": 0.7054945054945055
+    }
+  ],
+  "limits": [
+    "Descriptive development diagnostic, 32 objects on one capture and one session",
+    "Oracle ranking uses reviewed truth and is not an inference policy",
+    "References may originate from assisted proposals, then edited/reviewed by user; no independent benchmark",
+    "Additional guides can encode desired target specificity; fixed range thresholds not retuned",
+    "No reserve pixels, training or new checkpoint download"
+  ]
+}

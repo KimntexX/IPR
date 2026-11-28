@@ -1,0 +1,829 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-11-26T18:23:13.437152+00:00",
+  "plan_sha256": "562eeb67f50d798ad640e0a3a0e29cb790d2863194165cbbb15e6781a0e4e331",
+  "records": {
+    "simulated": [
+      {
+        "object_id": "56f7650d9a5519fcf0fa45f628591939",
+        "guide": "trace",
+        "origin": "synthetic_from_reference",
+        "category": "sky",
+        "capture_id": "5832bd07058deb381032206e",
+        "source_sha256": "98035cb29e8e041f6e1283efed369f0e8f29df34f18227700eaac4177409041d",
+        "truth_sha256": "264f060955219906f96d1ddbed4969bd5e76ab4dec06961cd41553eab8094bee",
+        "image": "6V1A0211-2.jpg",
+        "gate": {
+          "applied": false,
+          "geometry": {
+            "fraction": 0.604375557372176,
+            "substantial_frame_edges": 2
+          },
+          "reason": "geometry"
+        },
+        "before": {
+          "false_added": 0,
+          "missing": 4054934
+        },
+        "variants": {
+          "guide": {
+            "false_added": 0,
+            "missing": 4054934,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          },
+          "remove_lit_holes": {
+            "false_added": 0,
+            "missing": 4054934,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          },
+          "silhouette_near": {
+            "false_added": 0,
+            "missing": 4054934,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          }
+        }
+      },
+      {
+        "object_id": "56f7650d9a5519fcf0fa45f628591939",
+        "guide": "paint",
+        "origin": "synthetic_from_reference",
+        "category": "sky",
+        "capture_id": "5832bd07058deb381032206e",
+        "source_sha256": "98035cb29e8e041f6e1283efed369f0e8f29df34f18227700eaac4177409041d",
+        "truth_sha256": "264f060955219906f96d1ddbed4969bd5e76ab4dec06961cd41553eab8094bee",
+        "image": "6V1A0211-2.jpg",
+        "gate": {
+          "applied": false,
+          "geometry": {
+            "fraction": 0.18913768331351566,
+            "substantial_frame_edges": 0
+          },
+          "reason": "geometry"
+        },
+        "before": {
+          "false_added": 199311,
+          "missing": 17664104
+        },
+        "variants": {
+          "guide": {
+            "false_added": 199311,
+            "missing": 17664104,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          },
+          "remove_lit_holes": {
+            "false_added": 199311,
+            "missing": 17664104,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          },
+          "silhouette_near": {
+            "false_added": 199311,
+            "missing": 17664104,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          }
+        }
+      },
+      {
+        "object_id": "84267769afccb25f9cc6862098bd4e47",
+        "guide": "trace",
+        "origin": "synthetic_from_reference",
+        "category": "sky",
+        "capture_id": "f147d4f98fa856fc6febcf0f",
+        "source_sha256": "e86a5fe569b56e444ee61699d129a939d4517deb82f265ffba1ae58b01c8fcef",
+        "truth_sha256": "bd9305f7af3f383997e714d8937f4be8ac77fae51058ff1770b0e0d622ee79d8",
+        "image": "6V1A0136-2.jpg",
+        "gate": {
+          "applied": false,
+          "geometry": {
+            "fraction": 0.5705493212445502,
+            "substantial_frame_edges": 3
+          },
+          "reason": "geometry"
+        },
+        "before": {
+          "false_added": 73658,
+          "missing": 1217343
+        },
+        "variants": {
+          "guide": {
+            "false_added": 73658,
+            "missing": 1217343,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          },
+          "remove_lit_holes": {
+            "false_added": 73658,
+            "missing": 1217343,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          },
+          "silhouette_near": {
+            "false_added": 73658,
+            "missing": 1217343,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          }
+        }
+      },
+      {
+        "object_id": "84267769afccb25f9cc6862098bd4e47",
+        "guide": "paint",
+        "origin": "synthetic_from_reference",
+        "category": "sky",
+        "capture_id": "f147d4f98fa856fc6febcf0f",
+        "source_sha256": "e86a5fe569b56e444ee61699d129a939d4517deb82f265ffba1ae58b01c8fcef",
+        "truth_sha256": "bd9305f7af3f383997e714d8937f4be8ac77fae51058ff1770b0e0d622ee79d8",
+        "image": "6V1A0136-2.jpg",
+        "gate": {
+          "applied": false,
+          "geometry": {
+            "fraction": 0.15059459225128816,
+            "substantial_frame_edges": 0
+          },
+          "reason": "geometry"
+        },
+        "before": {
+          "false_added": 127205,
+          "missing": 14833073
+        },
+        "variants": {
+          "guide": {
+            "false_added": 127205,
+            "missing": 14833073,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          },
+          "remove_lit_holes": {
+            "false_added": 127205,
+            "missing": 14833073,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          },
+          "silhouette_near": {
+            "false_added": 127205,
+            "missing": 14833073,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          }
+        }
+      },
+      {
+        "object_id": "8da59b10f300ca94bd4d131a3c9d1c01",
+        "guide": "trace",
+        "origin": "synthetic_from_reference",
+        "category": "tree",
+        "capture_id": "74aa4790fa016a2e8db26178",
+        "source_sha256": "131839fc2b28e7f805a65c48494d708134984d17d427d7400012a7f1d1886817",
+        "truth_sha256": "deb364b72c5dccaa85d3ec707b4964fc3d341d4e9f3f746df0984d096d520541",
+        "image": "6V1A8931-2.jpg",
+        "gate": {
+          "applied": false,
+          "geometry": {
+            "fraction": 0.08583509834522395,
+            "substantial_frame_edges": 0
+          },
+          "reason": "geometry"
+        },
+        "before": {
+          "false_added": 493283,
+          "missing": 142126
+        },
+        "variants": {
+          "guide": {
+            "false_added": 493283,
+            "missing": 142126,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          },
+          "remove_lit_holes": {
+            "false_added": 493283,
+            "missing": 142126,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          },
+          "silhouette_near": {
+            "false_added": 493283,
+            "missing": 142126,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          }
+        }
+      },
+      {
+        "object_id": "8da59b10f300ca94bd4d131a3c9d1c01",
+        "guide": "paint",
+        "origin": "synthetic_from_reference",
+        "category": "tree",
+        "capture_id": "74aa4790fa016a2e8db26178",
+        "source_sha256": "131839fc2b28e7f805a65c48494d708134984d17d427d7400012a7f1d1886817",
+        "truth_sha256": "deb364b72c5dccaa85d3ec707b4964fc3d341d4e9f3f746df0984d096d520541",
+        "image": "6V1A8931-2.jpg",
+        "gate": {
+          "applied": false,
+          "geometry": {
+            "fraction": 0.04564964823622671,
+            "substantial_frame_edges": 0
+          },
+          "reason": "geometry"
+        },
+        "before": {
+          "false_added": 407184,
+          "missing": 1314560
+        },
+        "variants": {
+          "guide": {
+            "false_added": 407184,
+            "missing": 1314560,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          },
+          "remove_lit_holes": {
+            "false_added": 407184,
+            "missing": 1314560,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          },
+          "silhouette_near": {
+            "false_added": 407184,
+            "missing": 1314560,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          }
+        }
+      },
+      {
+        "object_id": "79bac88b758f6b1edc1c881fcfcfbebf",
+        "guide": "trace",
+        "origin": "synthetic_from_reference",
+        "category": "tree",
+        "capture_id": "938cfb7c7a331fe6784fdd32",
+        "source_sha256": "4d4dd485068d5bb69a7f05bd294cea7533623815fd5932da9856e79f0484ca3c",
+        "truth_sha256": "fff013d76882599ae45c5f3cddb8d152d28ccbfdcd331562a7537217ac7b8c33",
+        "image": "6V1A0277.jpg",
+        "gate": {
+          "applied": false,
+          "geometry": {
+            "fraction": 0.8826220645065398,
+            "substantial_frame_edges": 2
+          },
+          "reason": "geometry"
+        },
+        "before": {
+          "false_added": 4355170,
+          "missing": 2722617
+        },
+        "variants": {
+          "guide": {
+            "false_added": 4355170,
+            "missing": 2722617,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          },
+          "remove_lit_holes": {
+            "false_added": 4355170,
+            "missing": 2722617,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          },
+          "silhouette_near": {
+            "false_added": 4355170,
+            "missing": 2722617,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          }
+        }
+      },
+      {
+        "object_id": "79bac88b758f6b1edc1c881fcfcfbebf",
+        "guide": "paint",
+        "origin": "synthetic_from_reference",
+        "category": "tree",
+        "capture_id": "938cfb7c7a331fe6784fdd32",
+        "source_sha256": "4d4dd485068d5bb69a7f05bd294cea7533623815fd5932da9856e79f0484ca3c",
+        "truth_sha256": "fff013d76882599ae45c5f3cddb8d152d28ccbfdcd331562a7537217ac7b8c33",
+        "image": "6V1A0277.jpg",
+        "gate": {
+          "applied": false,
+          "geometry": {
+            "fraction": 0.12558731544787952,
+            "substantial_frame_edges": 2
+          },
+          "foreground_samples": 23655,
+          "background_samples": 50000,
+          "selected_channels": [
+            0,
+            1
+          ],
+          "background_floor": -0.7627599216370198,
+          "foreground_median": -0.02299080417283296,
+          "background_spread_central_70": 1.7226484046893054,
+          "reason": "background_not_smooth_or_target_not_darker"
+        },
+        "before": {
+          "false_added": 510811,
+          "missing": 20371615
+        },
+        "variants": {
+          "guide": {
+            "false_added": 510811,
+            "missing": 20371615,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          },
+          "remove_lit_holes": {
+            "false_added": 510811,
+            "missing": 20371615,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          },
+          "silhouette_near": {
+            "false_added": 510811,
+            "missing": 20371615,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          }
+        }
+      },
+      {
+        "object_id": "d76c9ee606d0b5dae2eb8ce801f6456c",
+        "guide": "trace",
+        "origin": "synthetic_from_reference",
+        "category": "vegetation",
+        "capture_id": "7851fe85d5bf5cd6b2d8601b",
+        "source_sha256": "7c59638e7cf59da4178c78660d3f006bbe38d19d6bdd9e3190531e749c778d0e",
+        "truth_sha256": "0a74f6cc63c376866de100a3b29e5050c7b124deeca6d3c4186a520f5c0343b5",
+        "image": "IMG_8509.jpg",
+        "gate": {
+          "applied": false,
+          "geometry": {
+            "fraction": 0.25692033179012347,
+            "substantial_frame_edges": 1
+          },
+          "foreground_samples": 29707,
+          "background_samples": 50000,
+          "selected_channels": [
+            0,
+            1
+          ],
+          "background_floor": -0.5875823462243697,
+          "foreground_median": 0.36977485572234947,
+          "background_spread_central_70": 1.1038809676043349,
+          "reason": "background_not_smooth_or_target_not_darker"
+        },
+        "before": {
+          "false_added": 774558,
+          "missing": 756133
+        },
+        "variants": {
+          "guide": {
+            "false_added": 774558,
+            "missing": 756133,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          },
+          "remove_lit_holes": {
+            "false_added": 774558,
+            "missing": 756133,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          },
+          "silhouette_near": {
+            "false_added": 774558,
+            "missing": 756133,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          }
+        }
+      },
+      {
+        "object_id": "d76c9ee606d0b5dae2eb8ce801f6456c",
+        "guide": "paint",
+        "origin": "synthetic_from_reference",
+        "category": "vegetation",
+        "capture_id": "7851fe85d5bf5cd6b2d8601b",
+        "source_sha256": "7c59638e7cf59da4178c78660d3f006bbe38d19d6bdd9e3190531e749c778d0e",
+        "truth_sha256": "0a74f6cc63c376866de100a3b29e5050c7b124deeca6d3c4186a520f5c0343b5",
+        "image": "IMG_8509.jpg",
+        "gate": {
+          "applied": false,
+          "geometry": {
+            "fraction": 0.05811719017918381,
+            "substantial_frame_edges": 1
+          },
+          "foreground_samples": 5552,
+          "background_samples": 50000,
+          "selected_channels": [
+            0,
+            1
+          ],
+          "background_floor": -0.5798723957750175,
+          "foreground_median": 0.1942561087864223,
+          "background_spread_central_70": 1.0890741751801853,
+          "reason": "background_not_smooth_or_target_not_darker"
+        },
+        "before": {
+          "false_added": 25314,
+          "missing": 3221497
+        },
+        "variants": {
+          "guide": {
+            "false_added": 25314,
+            "missing": 3221497,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          },
+          "remove_lit_holes": {
+            "false_added": 25314,
+            "missing": 3221497,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          },
+          "silhouette_near": {
+            "false_added": 25314,
+            "missing": 3221497,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          }
+        }
+      },
+      {
+        "object_id": "0f9f3e8afe58bb1033eb82f7e3bc233a",
+        "guide": "trace",
+        "origin": "synthetic_from_reference",
+        "category": "sky",
+        "capture_id": "71be7f01d1556355dfb921df",
+        "source_sha256": "d4eb99132bee827dabafef4072ec92a72efbe05e9dbdac81b1fae99feb33f5e6",
+        "truth_sha256": "3077ee7f687caf19e498872aabcf87acc12084074a977ca505e7c01b58bb0c65",
+        "image": "IMG_5949.JPG",
+        "gate": {
+          "applied": false,
+          "geometry": {
+            "fraction": 0.7831575788751715,
+            "substantial_frame_edges": 1
+          },
+          "reason": "geometry"
+        },
+        "before": {
+          "false_added": 9878539,
+          "missing": 1282249
+        },
+        "variants": {
+          "guide": {
+            "false_added": 9878539,
+            "missing": 1282249,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          },
+          "remove_lit_holes": {
+            "false_added": 9878539,
+            "missing": 1282249,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          },
+          "silhouette_near": {
+            "false_added": 9878539,
+            "missing": 1282249,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          }
+        }
+      },
+      {
+        "object_id": "0f9f3e8afe58bb1033eb82f7e3bc233a",
+        "guide": "paint",
+        "origin": "synthetic_from_reference",
+        "category": "sky",
+        "capture_id": "71be7f01d1556355dfb921df",
+        "source_sha256": "d4eb99132bee827dabafef4072ec92a72efbe05e9dbdac81b1fae99feb33f5e6",
+        "truth_sha256": "3077ee7f687caf19e498872aabcf87acc12084074a977ca505e7c01b58bb0c65",
+        "image": "IMG_5949.JPG",
+        "gate": {
+          "applied": false,
+          "geometry": {
+            "fraction": 0.1088848209947988,
+            "substantial_frame_edges": 1
+          },
+          "foreground_samples": 11905,
+          "background_samples": 50000,
+          "selected_channels": [
+            1,
+            2
+          ],
+          "background_floor": -0.24118947320406733,
+          "foreground_median": 0.3890256497643194,
+          "background_spread_central_70": 0.49223585305961925,
+          "reason": "background_not_smooth_or_target_not_darker"
+        },
+        "before": {
+          "false_added": 22390,
+          "missing": 3483909
+        },
+        "variants": {
+          "guide": {
+            "false_added": 22390,
+            "missing": 3483909,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          },
+          "remove_lit_holes": {
+            "false_added": 22390,
+            "missing": 3483909,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          },
+          "silhouette_near": {
+            "false_added": 22390,
+            "missing": 3483909,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          }
+        }
+      }
+    ],
+    "drawn_by_assistant": [
+      {
+        "object_id": "79bac88b758f6b1edc1c881fcfcfbebf",
+        "guide": "trace",
+        "origin": "assistant_freehand_on_source",
+        "category": "tree",
+        "capture_id": "938cfb7c7a331fe6784fdd32",
+        "source_sha256": "4d4dd485068d5bb69a7f05bd294cea7533623815fd5932da9856e79f0484ca3c",
+        "truth_sha256": "fff013d76882599ae45c5f3cddb8d152d28ccbfdcd331562a7537217ac7b8c33",
+        "image": "6V1A0277.jpg",
+        "gate": {
+          "applied": false,
+          "geometry": {
+            "fraction": 0.8007977853745541,
+            "substantial_frame_edges": 4
+          },
+          "reason": "geometry"
+        },
+        "before": {
+          "false_added": 2634586,
+          "missing": 2822148
+        },
+        "variants": {
+          "guide": {
+            "false_added": 2634586,
+            "missing": 2822148,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          },
+          "remove_lit_holes": {
+            "false_added": 2634586,
+            "missing": 2822148,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          },
+          "silhouette_near": {
+            "false_added": 2634586,
+            "missing": 2822148,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          }
+        }
+      },
+      {
+        "object_id": "79bac88b758f6b1edc1c881fcfcfbebf",
+        "guide": "paint",
+        "origin": "assistant_freehand_on_source",
+        "category": "tree",
+        "capture_id": "938cfb7c7a331fe6784fdd32",
+        "source_sha256": "4d4dd485068d5bb69a7f05bd294cea7533623815fd5932da9856e79f0484ca3c",
+        "truth_sha256": "fff013d76882599ae45c5f3cddb8d152d28ccbfdcd331562a7537217ac7b8c33",
+        "image": "6V1A0277.jpg",
+        "gate": {
+          "applied": false,
+          "geometry": {
+            "fraction": 0.6390370466706302,
+            "substantial_frame_edges": 4
+          },
+          "reason": "geometry"
+        },
+        "before": {
+          "false_added": 1823816,
+          "missing": 6505946
+        },
+        "variants": {
+          "guide": {
+            "false_added": 1823816,
+            "missing": 6505946,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          },
+          "remove_lit_holes": {
+            "false_added": 1823816,
+            "missing": 6505946,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          },
+          "silhouette_near": {
+            "false_added": 1823816,
+            "missing": 6505946,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          }
+        }
+      },
+      {
+        "object_id": "d76c9ee606d0b5dae2eb8ce801f6456c",
+        "guide": "trace",
+        "origin": "assistant_freehand_on_source",
+        "category": "vegetation",
+        "capture_id": "7851fe85d5bf5cd6b2d8601b",
+        "source_sha256": "7c59638e7cf59da4178c78660d3f006bbe38d19d6bdd9e3190531e749c778d0e",
+        "truth_sha256": "0a74f6cc63c376866de100a3b29e5050c7b124deeca6d3c4186a520f5c0343b5",
+        "image": "IMG_8509.jpg",
+        "gate": {
+          "applied": false,
+          "geometry": {
+            "fraction": 0.24815169806670095,
+            "substantial_frame_edges": 3
+          },
+          "foreground_samples": 29153,
+          "background_samples": 50000,
+          "selected_channels": [
+            0,
+            1
+          ],
+          "background_floor": -0.59490817132597,
+          "foreground_median": 0.5301863243673095,
+          "background_spread_central_70": 1.117668302195552,
+          "reason": "background_not_smooth_or_target_not_darker"
+        },
+        "before": {
+          "false_added": 377045,
+          "missing": 394769
+        },
+        "variants": {
+          "guide": {
+            "false_added": 377045,
+            "missing": 394769,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          },
+          "remove_lit_holes": {
+            "false_added": 377045,
+            "missing": 394769,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          },
+          "silhouette_near": {
+            "false_added": 377045,
+            "missing": 394769,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          }
+        }
+      },
+      {
+        "object_id": "d76c9ee606d0b5dae2eb8ce801f6456c",
+        "guide": "paint",
+        "origin": "assistant_freehand_on_source",
+        "category": "vegetation",
+        "capture_id": "7851fe85d5bf5cd6b2d8601b",
+        "source_sha256": "7c59638e7cf59da4178c78660d3f006bbe38d19d6bdd9e3190531e749c778d0e",
+        "truth_sha256": "0a74f6cc63c376866de100a3b29e5050c7b124deeca6d3c4186a520f5c0343b5",
+        "image": "IMG_8509.jpg",
+        "gate": {
+          "applied": false,
+          "geometry": {
+            "fraction": 0.26017420053155005,
+            "substantial_frame_edges": 3
+          },
+          "foreground_samples": 30540,
+          "background_samples": 50000,
+          "selected_channels": [
+            0,
+            1
+          ],
+          "background_floor": -0.595638367738762,
+          "foreground_median": 0.6623602669144616,
+          "background_spread_central_70": 1.109794670977049,
+          "reason": "background_not_smooth_or_target_not_darker"
+        },
+        "before": {
+          "false_added": 422035,
+          "missing": 275281
+        },
+        "variants": {
+          "guide": {
+            "false_added": 422035,
+            "missing": 275281,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          },
+          "remove_lit_holes": {
+            "false_added": 422035,
+            "missing": 275281,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          },
+          "silhouette_near": {
+            "false_added": 422035,
+            "missing": 275281,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          }
+        }
+      }
+    ]
+  },
+  "summary": {
+    "simulated": {
+      "guide": {
+        "median": 0.0,
+        "pooled": 0.0,
+        "regressions": 0,
+        "at_85": 0
+      },
+      "remove_lit_holes": {
+        "median": 0.0,
+        "pooled": 0.0,
+        "regressions": 0,
+        "at_85": 0
+      },
+      "silhouette_near": {
+        "median": 0.0,
+        "pooled": 0.0,
+        "regressions": 0,
+        "at_85": 0
+      }
+    },
+    "drawn_by_assistant": {
+      "guide": {
+        "median": 0.0,
+        "pooled": 0.0,
+        "regressions": 0,
+        "at_85": 0
+      },
+      "remove_lit_holes": {
+        "median": 0.0,
+        "pooled": 0.0,
+        "regressions": 0,
+        "at_85": 0
+      },
+      "silhouette_near": {
+        "median": 0.0,
+        "pooled": 0.0,
+        "regressions": 0,
+        "at_85": 0
+      }
+    }
+  },
+  "extra_development_only": true,
+  "reserved_test_opened": false
+}

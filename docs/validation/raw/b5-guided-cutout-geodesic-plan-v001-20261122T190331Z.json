@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "created_utc": "20261122T190331Z",
+  "training_plan": "docs\\validation\\raw\\b5-guided-cutout-boundary-plan-v001-20261122T162651Z.json",
+  "boundary_result": "docs\\validation\\raw\\b5-guided-cutout-boundary-result-v001-20261122T162651Z.json",
+  "inputs": {
+    "docs\\validation\\raw\\b5-guided-cutout-boundary-plan-v001-20261122T162651Z.json": "9fcd9cd724103f187328c56dc9bd0c6a48254d66548bea176b9836baa7f838dd",
+    "docs\\validation\\raw\\b5-guided-cutout-boundary-result-v001-20261122T162651Z.json": "0f23a1de8ac61576bd5dba3ab8dbf6503ac3bfa7595266efaa5ff955b956bf79",
+    "docs\\validation\\raw\\b5-guided-cutout-user-gestures-result-v001-20261122T153915Z.json": "ca278701e982b8a0dfc613490fb35c0dba68d977ad017ca6d82eb3cc7e2ca5fb",
+    "tests\\study_guided_cutout_geodesic.py": "ffa30a590376d416ed6e6e31238025e8fcecd4da12a55c6792cf8a9de5173d87"
+  },
+  "configs": [
+    {
+      "id": "4px-margin-0.15",
+      "width": 4,
+      "margin": 0.15
+    },
+    {
+      "id": "4px-margin-0.35",
+      "width": 4,
+      "margin": 0.35
+    },
+    {
+      "id": "4px-margin-0.55",
+      "width": 4,
+      "margin": 0.55
+    },
+    {
+      "id": "8px-margin-0.15",
+      "width": 8,
+      "margin": 0.15
+    },
+    {
+      "id": "8px-margin-0.35",
+      "width": 8,
+      "margin": 0.35
+    },
+    {
+      "id": "8px-margin-0.55",
+      "width": 8,
+      "margin": 0.55
+    }
+  ],
+  "material_iou_delta": 0.0025,
+  "calibration_gate": "at least three gains and at most two losses of 0.25 IoU percentage points, both gesture medians nonnegative",
+  "mechanism": "competing local paths; four neighbours, fixed guide classes outside band; edges cost more across RGB contrast",
+  "source": "https://www.microsoft.com/en-us/research/publication/grabcut-interactive-foreground-extraction-using-iterated-graph-cuts/"
+}
