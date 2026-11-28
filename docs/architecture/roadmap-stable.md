@@ -15,8 +15,8 @@ gestes réels entrent dans ce plan.
 
 | Sujet | Disponible aujourd'hui | Travail restant pour la stable |
 | --- | --- | --- |
-| Téléchargement public et mises à jour | Releases GitHub, archives et empreintes produites par la chaîne de publication | Page de téléchargement FR/EN, récapitulatif des versions, compatibilité, liens et empreintes vérifiés, contrôle de mise à jour désactivable. [#36](https://github.com/KimntexX/IPR/issues/36) |
-| Installation Windows | Installateur Inno Setup par utilisateur dans la CI, avec procédure de vérification du cycle de vie. ZIP autonome disponible. | Recette sur Windows vierge et après mise à niveau, chemins Unicode, signature de distribution, installation et vérification des modèles livrés, récupération documentée après échec. [#33](https://github.com/KimntexX/IPR/issues/33) |
+| Téléchargement public et mises à jour | Releases GitHub, archives et empreintes produites par la chaîne de publication | Site FR/EN sur le Raspberry Pi à `ipr.drive-photo.fr`, liens et empreintes vérifiés, contrôle de mise à jour désactivable et formulaire de contribution volontaire. [#35](https://github.com/KimntexX/IPR/issues/35) · [#36](https://github.com/KimntexX/IPR/issues/36) |
+| Installation Windows | Installateur Inno Setup par utilisateur dans la CI, avec procédure de vérification du cycle de vie. ZIP autonome disponible. | Signature Authenticode d'un éditeur vérifié, contrôle après téléchargement sur Windows vierge, essais de mise à niveau et vérification des modèles livrés. Étudier en parallèle un paquet Microsoft Store si l'installation sans avertissement SmartScreen dès le premier téléchargement est requise. [#33](https://github.com/KimntexX/IPR/issues/33) |
 | Compatibilité Linux et macOS | Standalone Linux ciblant Ubuntu 24.04 selon la documentation du paquet. Travail de déploiement macOS ouvert. | Périmètre exact par distribution et architecture, essai sur machine propre, validation du paquet macOS et signature/notarisation pour sa publication. [Paquets](../../packaging/README.md) · [#20](https://github.com/KimntexX/IPR/issues/20) |
 | Bruit des boîtiers | Catalogue livré pour le R6 Mark III, estimateur à partir d'une photo compatible et indication « estimée » pour le parcours neuronal. Le script `build_noise_laws.py` convertit un banc de mesures déjà calculé. | Assistant local de prise de vues et qualification, loi réutilisable par boîtier et mode RAW, seuils de refus, deuxième boîtier CR2 qualifié, consommateur déclaré pour chaque débruiteur. [#32](https://github.com/KimntexX/IPR/issues/32) · [#34](https://github.com/KimntexX/IPR/issues/34) · [#35](https://github.com/KimntexX/IPR/issues/35) |
 | Profils couleur et optiques | Calibration RAW et moteur DCP/LCP. Profils couleur Adobe lus localement dans la bêta. | Profils IPR mesurés sur mire pour les boîtiers retenus, parcours utilisateur de création, validation sur scènes réservées et décision de distribution des corrections optiques. [#26](https://github.com/KimntexX/IPR/issues/26) · [#38](https://github.com/KimntexX/IPR/issues/38) · [#39](https://github.com/KimntexX/IPR/issues/39) |
@@ -97,12 +97,12 @@ manuel et la page de téléchargement.
   dans IPR. Raccorder chaque consommateur du classique et du neuronal après
   avoir vérifié qu'il interprète correctement la loi.
 - Prévoir un rapport JSON versionné pour les mesures de qualification.
-  Pour la première stable, le partage volontaire d'un export
-  distinct, prévisualisé par l'utilisateur, via un formulaire GitHub et
-  l'intégration après revue sont proposés. Le paquet de partage contient les paramètres,
-  mesures agrégées et informations techniques requises. Les RAW, les
-  chemins personnels, les numéros de série et la localisation restent
-  sur le poste. Le générateur local fonctionne hors ligne.
+  L'utilisateur peut prévisualiser puis exporter un JSON de contribution
+  distinct et le déposer sur `ipr.drive-photo.fr`. Le paquet contient
+  marque, modèle, firmware, mode RAW, ISO, paramètres mesurés et résultats
+  des contrôles. Les RAW, chemins personnels, numéros de série et coordonnées
+  GPS restent sur le poste. Le générateur local fonctionne hors ligne.
+  Le catalogue IPR évolue après revue par un mainteneur.
 
 [Protocole bruit](../validation/protocols/protocole-bruit.md) ·
 [Qualification](https://github.com/KimntexX/IPR/issues/34) ·
@@ -110,25 +110,75 @@ manuel et la page de téléchargement.
 
 ## 4. Distribution, installation et mise à jour
 
-**Site.** Préparer un site statique FR/EN sur GitHub Pages. Il présente IPR,
-les captures, les versions stables et bêta, les prérequis par OS et les boîtiers
-qualifiés. Il pointe vers les artefacts de la release GitHub correspondante
-avec taille, version et SHA-256. À la publication autorisée, générer le manifeste
-de mise à jour depuis la release qualifiée. Le bouton **Vérifier les mises à
-jour** et la vérification périodique activable utilisent ce manifeste sur
-HTTPS. L'utilisateur choisit quand télécharger et installer. Vérifier
-en CI les liens, les empreintes et la séparation des canaux.
+### Site sur Raspberry Pi et contributions
 
-**Windows.** Garder Inno Setup. Préparer la signature horodatée de
-l'installateur et de l'exécutable avant production des empreintes. Vérifier
-installation, lancement, mise à niveau et désinstallation sur une machine
-vierge avec un compte standard, un chemin avec accents et une version
-précédente. Préserver préférences, profils, sources, recettes et actifs
-`.ipr-data`. Les associations de fichiers restent facultatives.
-Éprouver l'ouverture et un export hors ligne avec les bibliothèques,
-configurations et modèles effectivement fournis. Préserver le ZIP portable.
+Le Raspberry Pi héberge le site FR/EN à l'adresse publique
+`https://ipr.drive-photo.fr`. Le site présente les prérequis par OS, les
+boîtiers qualifiés et les canaux stable et bêta. Les téléchargements
+volumineux restent servis par GitHub Releases. Le site affiche la taille, la
+version et le SHA-256 de l'artefact exact. Le manifeste de mise à jour vient
+de la release qualifiée. Le bouton **Vérifier les mises à jour** et le
+contrôle périodique activable consultent ce manifeste en HTTPS. L'utilisateur
+choisit quand télécharger et installer. Si le Pi est indisponible,
+l'application continue de fonctionner.
 
-**Publication.** Conserver les deux barrières de la promotion actuelle
+Avant la mise en ligne, vérifier la gestion DNS de `drive-photo.fr`,
+l'accessibilité depuis Internet et le renouvellement automatique de TLS.
+Choisir l'accès public direct ou un relais HTTPS selon l'adressage fourni
+par l'opérateur. Isoler le service web du stockage photo existant avec un
+compte dédié et un répertoire de données séparé. Le compte public doit
+pouvoir accéder uniquement à ses propres fichiers. Vérifier l'accès depuis
+un réseau extérieur, le redémarrage et la restauration du service.
+[Validation TLS avec Let's Encrypt](https://letsencrypt.org/docs/challenge-types/)
+
+Le formulaire accepte uniquement le format JSON de contribution IPR,
+versionné et de taille bornée. Le service valide le schéma et les valeurs
+avant de placer le dépôt dans une file privée, puis renvoie un accusé de
+réception. Prévoir une limite de fréquence, la détection des doublons et
+une durée de conservation annoncée. Le mainteneur examine les résultats,
+les conditions de mesure et la cohérence des paramètres avant toute
+intégration au catalogue. Tester l'acceptation d'un dépôt valide, les refus
+et la reprise après indisponibilité, avec le formulaire désactivable
+indépendamment de la page de téléchargement.
+
+### Confiance et installation Windows
+
+Garder Inno Setup et le ZIP portable. Exiger une signature **Authenticode
+horodatée**, émise par une autorité reconnue par Windows pour l'identité
+d'éditeur retenue. Signer les exécutables IPR livrés dans le ZIP et dans
+l'installateur, ainsi que l'installateur et le désinstalleur. Protéger la clé
+de signature, conserver la même identité entre les releases et générer les
+empreintes après signature. La CI de livraison vérifie la chaîne de
+confiance, le nom d'éditeur et l'horodatage. Un candidat qui échoue à ces
+contrôles ne peut être publié.
+
+Comparer Azure Artifact Signing et un certificat de signature de code
+selon le titulaire retenu. Microsoft propose Public Trust aux organisations
+éligibles de l'Union européenne et réserve actuellement l'inscription
+individuelle aux États-Unis et au Canada. Démarrer la vérification
+d'identité au cadrage pour tenir compte du délai d'émission.
+[Éligibilité Azure Artifact Signing](https://learn.microsoft.com/en-us/azure/artifact-signing/quickstart)
+
+Windows peut afficher un avertissement SmartScreen sur un fichier signé
+tant que le binaire ou l'éditeur a peu de réputation. Un certificat EV ne
+supprime pas cette étape. Si l'absence d'avertissement dès le premier
+téléchargement est un critère de lancement, instruire dès S1 un canal
+Microsoft Store, en complément de l'installateur du site, avec contrôle
+de la certification et des contraintes de packaging.
+[SmartScreen et distribution Microsoft Store](https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/smartscreen-reputation)
+
+Sur un Windows vierge, télécharger l'artefact via le site et contrôler
+l'éditeur affiché, le comportement SmartScreen avec les protections
+actives, puis l'installation, le lancement, la mise à niveau et la
+désinstallation. Utiliser un compte standard, un chemin avec accents et
+une version précédente. Préserver préférences, profils, sources, recettes
+et actifs `.ipr-data`. Les associations de fichiers restent facultatives.
+Éprouver l'ouverture et l'export hors ligne avec les bibliothèques,
+configurations et modèles effectivement fournis.
+
+### Publication
+
+Conserver les deux barrières de la promotion actuelle
 (CI complète sur le SHA `dev` et CI production verte sur le SHA `main`
 exact). Tracer le code, les assets, les notices et les résultats de la
 recette du candidat. Auditer la licence IPR déjà déclarée
@@ -149,12 +199,12 @@ signature et d'accès aux machines de recette restent à fixer.
 
 | Jalon | Durée indicative | Dépendances et résultat vérifiable |
 | --- | --- | --- |
-| **S0 · Cadrer la v1** | 1 semaine | Confirmer les boîtiers, variantes RAW, plateformes, corpus et machine de référence. Relever le statut des issues à partir du candidat bêta. Figer la matrice des essais et les critères par panneau. |
-| **S1 · Qualifier la distribution** | 2 à 4 semaines | En parallèle de S2/S3. Stabiliser l'installateur Windows, obtenir le moyen de signature, construire le site FR/EN et relier son manifeste à une release de recette. Démarrer la localisation du logiciel en parallèle. |
-| **S2 · Qualifier le bruit** | 3 à 6 semaines | Après cadrage des captures et du contrat CFA. Livrer le calcul local sur dossier RAW, la preuve indépendante R6 Mark III/60D et le branchement des profils dans IPR. Qualifier le format de contribution après le profil local. |
+| **S0 · Cadrer la v1** | 1 semaine | Confirmer les boîtiers, variantes RAW, plateformes, corpus et machine de référence. Vérifier les conditions réseau du Pi et l'identité de signature Windows. Figer la matrice des essais et les critères par panneau. |
+| **S1 · Qualifier la distribution** | 2 à 4 semaines | En parallèle de S2/S3. Mettre le site FR/EN en recette HTTPS sur le Pi, relier son manifeste à une release de recette et valider l'installateur signé en téléchargement réel. Instruire le canal Store si requis et démarrer la localisation en parallèle. |
+| **S2 · Qualifier le bruit** | 3 à 6 semaines | Après cadrage des captures et du contrat CFA. Livrer le calcul local sur dossier RAW, la preuve indépendante R6 Mark III/60D et le branchement des profils dans IPR. Qualifier le format de contribution et tester sur le Pi le dépôt et la revue de bout en bout. |
 | **S3 · Qualifier la couleur** | 4 à 8 semaines | Après acquisition des mires et scènes réservées. Calculer, publier et qualifier les profils IPR du périmètre confirmé, créer l'assistant de calibration couleur et décider du parcours optique. [Autonomie des profils](references/etude-autonomie-profils-camera.md) |
 | **S4 · Stabiliser les usages** | 2 à 4 semaines | Dès qu'un candidat bêta intégrable est disponible, puis rejouer après S2/S3. Qualifier migration, historique et exports, essais sur machine propre et recette photographique par panneau. Évaluer le détourage sur gestes réels relus et figés. Examiner la cible de 85 % séparément par type de geste et contrôler les débordements et détails fins. |
-| **S5 · Livrer la première stable** | 1 à 2 semaines | Après S1 à S4 et clôture des défauts bloquants dans la matrice. Produire un candidat de release, vérifier installeur, profils, modèles, export et pages FR/EN sur les artefacts exacts. Obtenir l'accord utilisateur, promouvoir puis publier. |
+| **S5 · Livrer la première stable** | 1 à 2 semaines | Après S1 à S4 et clôture des défauts bloquants dans la matrice. Vérifier signature, téléchargement, installation, profils, modèles, export, pages FR/EN et dépôt volontaire sur les artefacts exacts. Obtenir l'accord utilisateur, promouvoir puis publier. |
 
 Le chemin critique passe par les captures et mires, les profils bruit et
 couleur, puis la validation photographique sur les boîtiers retenus avant
