@@ -1,6 +1,7 @@
 from optional_dependencies import require
 require('psutil')
 import json
+import sys
 from pathlib import Path
 from types import SimpleNamespace
 import unittest
@@ -39,6 +40,7 @@ class SupervisorTests(unittest.TestCase):
                 result=run(path)
             self.assertEqual(result['sleep'],'deferred_other_compute');suspend.assert_not_called();foreign.kill.assert_not_called()
 
+    @unittest.skipUnless(sys.platform == 'win32', 'the sleep request runs PowerShell on Windows')
     def test_idle_machine_requests_authorized_sleep(self):
         with tempfile.TemporaryDirectory(dir='build-patch_detection') as tmp:
             path,_=self.fixture(Path(tmp))
