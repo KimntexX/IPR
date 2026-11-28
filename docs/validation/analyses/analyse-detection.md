@@ -7632,7 +7632,8 @@ ne dépasse pas SAM 2.1 tiny officiel pour le geste.
 
 **Retenu pour la bêta**, avec le modèle validé : invite « masque et points »
 et alternative de meilleur IoU prédit (le moins de régressions pour ce modèle).
-Le choix du modèle pour le geste (bêta ou officiel) revient à l'utilisateur.
+Décision de l'utilisateur du 28 novembre : le modèle bêta de Codex reste le seul livré,
+y compris pour le geste ; sa précision suffit pour la bêta.
 [Mesures par geste, invite et réponse](../raw/b5-gesture-prompt-choice-v001-20261128T100223Z.json) ·
 script `tests/detection/study_gesture_prompt_choice.py`.
 
