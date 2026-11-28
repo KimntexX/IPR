@@ -1,11 +1,15 @@
 # Feuille de route stable — IPR v1.Y.X
 
-**État au 28 novembre 2026.** Le plan s'appuie sur `origin/dev` à `ade9862`,
-le tag bêta `v0.8.145-beta`, la matrice de validation et les issues ouvertes.
-Le candidat de détourage accepté pour la bêta est sur `patch_detection`
-(`a2df067`), avec la parité ONNX sur guides synthétiques. Son intégration dans
-le moteur unifié relève encore de la bêta. Les améliorations de qualité sur
-gestes réels entrent dans ce plan.
+**État au 28 novembre 2026.** Le plan s'appuie sur `origin/dev` à `38decc4`
+(`v0.8.148-beta`), la matrice de validation et les issues ouvertes.
+Le détourage guidé accepté pour la bêta, avec le modèle SAM 2.1 Tiny adapté,
+est intégré au moteur unifié depuis `v0.8.147-beta` (`705a578`).
+La CI ciblée de `v0.8.148-beta` a réussi, avec les tests natifs sur les
+quatre plateformes.
+La qualification sur gestes réels et les améliorations de contour relèvent
+de la stable.
+[Validation B5](https://github.com/KimntexX/IPR/issues/41) ·
+[CI de v0.8.148-beta](https://github.com/KimntexX/IPR/actions/runs/46141407671)
 
 [Feuille de route bêta](roadmap-beta.md) ·
 [Matrice de validation](../validation/matrice-validation.md) ·
