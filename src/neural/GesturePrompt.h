@@ -47,6 +47,13 @@ std::optional<PixelBox> maskBounds(const BinaryMask& mask);
 // max(128, 18 % of their longer side), kept within the image.
 std::optional<PixelBox> gestureArea(const BinaryMask& guide);
 
+// Which of the four answers is kept.
+enum class GestureAnswer {
+    Dynamic,           // the single mask unless unstable, then the best alternative (SAM2 single output)
+    FirstAlternative,  // the first alternative (bench rule for the weak mask)
+    BestAlternative,   // the alternative with the highest predicted IoU
+};
+
 enum class GesturePromptKind {
     // The gesture as mask input and up to six anchors inside and six around
     // it; the single answer, or an alternative when it is unstable.
@@ -61,7 +68,9 @@ struct GesturePrompt {
     PixelBox area;        // part of the photo shown to the model
     PixelBox placement;   // where that part sits in the view
     SegmentationRequest request;  // anchors in view coordinates, gesture as mask input
-    bool firstAlternative = false;
+    // Bench rule of the kind: Dynamic for Mask, FirstAlternative for WeakMask. The editor keeps
+    // BestAlternative with the beta model (development gestures, 28 November 2026).
+    GestureAnswer answer = GestureAnswer::Dynamic;
 };
 
 // Prompt for the gesture over the given area of the photo (the whole photo or

@@ -7598,3 +7598,41 @@ des références humaines.
 [Mesures par geste, vue et modèle](../raw/b5-gesture-shadow-view-v001-20261128T095052Z.json) ·
 script `tests/detection/study_gesture_shadow_view.py` (banc de Codex importé en lecture seule).
 
+## 28 novembre 2026 — Invite et réponse retenues pour « Affiner » avec le modèle
+
+Le bouton **Affiner** du panneau Masques passe désormais par le modèle de
+détection lorsque la préférence l'autorise et que le modèle se charge :
+`MaskRefinement::propose` construit l'invite du geste (`GesturePrompt`), analyse
+la zone et enregistre la réponse comme correction raster de Codex ; sans modèle,
+ou s'il échoue, l'affinage de bord `GuideRefinement` reste utilisé. L'aperçu
+indique « Aperçu de l'affinage par le modèle de détection ».
+
+Pour choisir l'invite et la réponse, les modèles ONNX exportés (le modèle bêta
+`sam21-tiny-ipr-2718-step8192` et SAM 2.1 tiny officiel) ont été exécutés avec
+ONNX Runtime CPU sur les 32 gestes de développement (réserve fermée), avec les
+deux invites du banc et quatre règles de réponse : masque unique, masque unique
+sauf instabilité, première alternative (règle du banc pour le masque affaibli),
+alternative de meilleur IoU prédit. Le score est la part des erreurs du geste
+corrigée, pixels incertains exclus.
+
+| Modèle, invite, réponse | Cumul | Médiane | Régressions | Gestes ≥ 50 % |
+| --- | ---: | ---: | ---: | ---: |
+| Bêta, masque et points, unique | 1,3 % | 12,6 % | 9 | 5 |
+| Bêta, masque et points, meilleure alternative | 2,1 % | 13,0 % | 8 | 4 |
+| Bêta, masque affaibli, unique | 2,2 % | 6,2 % | 11 | 4 |
+| Bêta, masque affaibli, première alternative | −53,2 % | −15,8 % | 20 | 2 |
+| Officiel, masque et points, meilleure alternative | 3,4 % | 16,0 % | 5 | 8 |
+| Officiel, masque affaibli, meilleure alternative | 4,2 % | 18,2 % | 5 | 9 |
+
+Le gain de SAM guidé par le geste reste modeste sur ces gestes : quelques
+points en cumul, 13 à 18 % en médiane pour les meilleures règles, contre 0,68 %
+pour le témoin de recalage de bord à 12 pixels (25 novembre). La règle du banc
+pour le masque affaibli est la plus mauvaise. Le modèle bêta, adapté au clic,
+ne dépasse pas SAM 2.1 tiny officiel pour le geste.
+
+**Retenu pour la bêta**, avec le modèle validé : invite « masque et points »
+et alternative de meilleur IoU prédit (le moins de régressions pour ce modèle).
+Le choix du modèle pour le geste (bêta ou officiel) revient à l'utilisateur.
+[Mesures par geste, invite et réponse](../raw/b5-gesture-prompt-choice-v001-20261128T100223Z.json) ·
+script `tests/detection/study_gesture_prompt_choice.py`.
+

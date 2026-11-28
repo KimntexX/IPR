@@ -7,6 +7,7 @@
 #include "RecipeCodec.h"
 #include "Sidecar.h"
 #include "MaskAssets.h"
+#include "SegmentationModel.h"
 #include "ToneCurve.h"
 #include "ToneRecovery.h"
 #include "RawDecoder.h"
@@ -2198,12 +2199,17 @@ void ImageEditor::refineLocalMask(int mask)
     m_maskRefinementGeneration = m_sourceGeneration;
     m_maskRefinementBase = m_settings.localMasks[size_t(mask)];
     m_maskRefinementMessage.clear();
+    m_maskRefinementByModel = false;
     m_maskRefinementActive = true;
     emit maskRefinementChanged();
     const auto source = std::make_shared<const ColorPipeline::WorkingImage>(ColorPipeline::sharedCopy(m_original));
+    // The model is loaded (and its files checked) in the task, not on the interface thread.
+    MaskRefinement::SegmenterProvider segmenter;
+    if (m_segmentationService)
+        segmenter = [service = m_segmentationService] { return service->segmenter(); };
     m_maskRefinementWatcher.setFuture(m_tasks.submit<MaskRefinement::Proposal>(
         QStringLiteral("mask-refinement"), Tasks::Priority::Interactive,
-        [source, base = m_maskRefinementBase, resources = m_taskResources](Tasks::Context &context) {
+        [source, base = m_maskRefinementBase, resources = m_taskResources, segmenter](Tasks::Context &context) {
             auto &cache = resources->cache;
             const auto size = source->linearRgba.size();
             const auto pixels = quint64(size.width) * size.height;
@@ -2212,7 +2218,7 @@ void ImageEditor::refineLocalMask(int mask)
             if (!admission.reservation)
                 return MaskRefinement::Proposal{{}, admission.error};
             const auto release = qScopeGuard([&] { cache.release(admission.reservation); });
-            return MaskRefinement::propose(*source, base, [&] { return context.cancelled(); });
+            return MaskRefinement::propose(*source, base, [&] { return context.cancelled(); }, segmenter);
         }).future);
 }
 
@@ -2226,6 +2232,9 @@ void ImageEditor::finishLocalMaskRefinement()
             auto result = Tasks::takeResult(m_maskRefinementWatcher.future());
             m_maskRefinementMessage = std::move(result.error);
             m_maskRefinementCorrection = std::move(result.correction);
+            m_maskRefinementByModel = result.model;
+            if (result.model && m_segmentationService)
+                m_segmentationService->refreshEngine();   // the preferences show the engine used
         } catch (...) {
             m_maskRefinementMessage = tr("Impossible de calculer l’affinage.");
         }

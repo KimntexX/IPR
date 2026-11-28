@@ -31,6 +31,8 @@ int main(int argc, char *argv[])
     engine.addImageProvider(QLatin1String("thumbnail"), thumbnailProvider);
     engine.addImageProvider(QLatin1String("gradingwheel"), new GradingWheelProvider);
 
+    // Declared before the editor: it outlives the editor's refinement tasks.
+    SegmentationService segmentationService;
     ImageEditor imageEditor(imageProvider, thumbnailProvider);
     const auto applyNeuralPreferences = [&] {
         imageEditor.setNeuralDenoisePreferences(
@@ -41,7 +43,7 @@ int main(int argc, char *argv[])
                      &imageEditor, applyNeuralPreferences);
     applyNeuralPreferences();
     // Object detection (B5): authorisation and optional development model folder.
-    SegmentationService segmentationService;
+    imageEditor.setSegmentationService(&segmentationService);
     const auto applySegmentationPreferences = [&] {
         segmentationService.configure(
             uiPreferences.value(QStringLiteral("segmentation/enabled")).toBool(),

@@ -405,7 +405,7 @@ GesturePrompt gesturePrompt(const Rgb8Image& image, const BinaryMask& guide, con
             if (!a.positive && inside(a, prompt.placement)) chosen.push_back(a);
         for (auto& v : coarse) v *= 0.25f;
         prompt.request.previousLogits = std::move(coarse);
-        prompt.firstAlternative = true;
+        prompt.answer = GestureAnswer::FirstAlternative;
     }
     if (chosen.empty()) throw std::invalid_argument("No anchor for this gesture");
     for (const auto& a : chosen)
@@ -420,8 +420,13 @@ BinaryMask gestureMask(const SegmentationResult& result, const GesturePrompt& pr
     if (!positiveSize(guide.width, guide.height) || guide.values.size() != guide.width * guide.height
         || prompt.area.right > guide.width || prompt.area.bottom > guide.height)
         throw std::invalid_argument("The gesture does not match the prompt");
-    // Without the alternatives, the decoder's single mask unless it is unstable.
-    const std::size_t kept = prompt.firstAlternative ? 1 : chooseCandidate(result.candidates, 2);
+    std::size_t kept = 1;
+    if (prompt.answer == GestureAnswer::Dynamic) {
+        kept = chooseCandidate(result.candidates, 2);   // single mask unless it is unstable
+    } else if (prompt.answer == GestureAnswer::BestAlternative) {
+        for (std::size_t i = 2; i < result.candidates.size(); ++i)
+            if (result.candidates[i].predictedIoU > result.candidates[kept].predictedIoU) kept = i;
+    }
     const auto up = upsampleLogits(result.candidates[kept].logits);
     const auto& p = prompt.placement;
     std::vector<float> placed(p.width() * p.height());

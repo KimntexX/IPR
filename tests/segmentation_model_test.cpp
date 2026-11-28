@@ -1,6 +1,11 @@
 // Optional object segmentation model (B5): manifest, model location, SHA-256
 // check, thread budget and the service behind the preference.
 #include "SegmentationModel.h"
+#include "MaskRefinement.h"
+#include "Pixels.h"
+
+#include <QColor>
+#include <QImage>
 
 #include <QCoreApplication>
 #include <QCryptographicHash>
@@ -122,6 +127,58 @@ int main(int argc, char **argv)
     damaged.configure(true, {});
     check(damaged.available() && !damaged.segmenter(&why) && !damaged.available() && why.contains(QStringLiteral("manifeste")),
           "damaged model refused at first use");
+
+    // Refinement of a gesture: a light rectangle on a dark ground, the gesture a bigger box around it.
+    QImage photo(320, 240, QImage::Format_RGB888);
+    photo.fill(QColor(25, 30, 35));
+    for (int y = 70; y < 170; ++y)
+        for (int x = 100; x < 220; ++x) photo.setPixelColor(x, y, QColor(210, 190, 160));
+    const auto source = ColorPipeline::fromSourceImage(photo);
+    LocalAdjustments::Mask gesture;
+    LocalAdjustments::Shape box;
+    box.kind = LocalAdjustments::Kind::Polygon;
+    box.polygon = {{80 / 320.f, 50 / 240.f}, {240 / 320.f, 50 / 240.f}, {240 / 320.f, 190 / 240.f}, {80 / 320.f, 190 / 240.f}};
+    gesture.shapes = {box};
+    const auto overlap = [](const MaskRaster::Correction &correction) {
+        // Intersection over union of the corrected gesture with the rectangle.
+        std::vector<std::uint8_t> guide(320 * 240, 0), truth(320 * 240, 0);
+        for (int y = 0; y < 240; ++y)
+            for (int x = 0; x < 320; ++x) {
+                guide[size_t(y) * 320 + x] = x >= 80 && x < 240 && y >= 50 && y < 190;
+                truth[size_t(y) * 320 + x] = x >= 100 && x < 220 && y >= 70 && y < 170;
+            }
+        ipr::Image coverage = ipr::filled({320, 240}, ipr::Depth::F32, 1, 0.0);
+        for (int y = 0; y < 240; ++y)
+            for (int x = 0; x < 320; ++x) coverage.mutableRow<float>(y)[x] = guide[size_t(y) * 320 + x];
+        MaskRaster::apply(correction, ipr::Matrix33d::identity(), coverage);
+        std::size_t both = 0, either = 0;
+        for (int y = 0; y < 240; ++y)
+            for (int x = 0; x < 320; ++x) {
+                const bool in = coverage.row<float>(y)[x] >= .5f, t = truth[size_t(y) * 320 + x];
+                both += in && t;
+                either += in || t;
+            }
+        return either ? double(both) / double(either) : 0.0;
+    };
+    // A model that does not load leaves the edge refinement.
+    auto broken = std::make_shared<ipr::neural::ObjectSegmenter>(ipr::neural::SegmenterOptions{"missing.onnx", "missing.onnx"});
+    const auto fallback = MaskRefinement::propose(source, gesture, {}, [&] { return broken; });
+    check(!fallback.model, "an unloadable model falls back to the edge refinement");
+
+    // With the shipped model (sidecar argument: its folder), SAM recovers the rectangle.
+    if (argc > 1) {
+        const QDir folder(QString::fromLocal8Bit(argv[1]));
+        auto model = std::make_shared<ipr::neural::ObjectSegmenter>(ipr::neural::SegmenterOptions{
+            QDir::toNativeSeparators(folder.filePath("encoder.onnx")).toStdString(),
+            QDir::toNativeSeparators(folder.filePath("decoder.onnx")).toStdString()});
+        const auto proposal = MaskRefinement::propose(source, gesture, {}, [&] { return model; });
+        const double iou = overlap(proposal.correction);
+        std::cout << "model refinement: model " << proposal.model << ", IoU " << iou << " (gesture 0.536), "
+                  << proposal.error.toStdString() << '\n';
+        // The wiring, not the quality: measured on the development gestures (study_gesture_prompt_choice.py).
+        check(proposal.model && MaskRaster::valid(proposal.correction) && iou > 0.5,
+              "the detection model answers the gesture through the editor's refinement");
+    }
 
     std::cout << (failures ? "FAILED" : "passed") << " (" << failures << " failure(s))\n";
     return failures ? 1 : 0;

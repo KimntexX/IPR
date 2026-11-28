@@ -440,7 +440,9 @@ Item {
                     Layout.fillWidth: true
                     visible: text.length > 0
                     text: root.refinementBusy ? qsTr("Affinage du masque en cours…")
-                          : root.refinementPreview ? qsTr("Aperçu de l’affinage")
+                          : root.refinementPreview ? (root.editor.maskRefinementByModel
+                                                      ? qsTr("Aperçu de l’affinage par le modèle de détection")
+                                                      : qsTr("Aperçu de l’affinage"))
                           : (root.editor.maskRefinementMessage || "")
                     color: root.secondaryTextColor
                 }

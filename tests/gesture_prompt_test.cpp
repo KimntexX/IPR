@@ -120,9 +120,9 @@ void contract()
     check(prompt.view.width == 1024 && prompt.view.values.size() == 1024 * 1024 * 3, "1024 view");
     check(prompt.placement.left == 0 && prompt.placement.right == 1024 && prompt.placement.top == 128
               && prompt.placement.bottom == 896, "landscape area centred vertically");
-    check(prompt.request.previousLogits.size() == 256 * 256 && !prompt.firstAlternative, "mask prompt");
+    check(prompt.request.previousLogits.size() == 256 * 256 && prompt.answer == GestureAnswer::Dynamic, "mask prompt");
     const auto weak = gesturePrompt(image, guide, whole, GesturePromptKind::WeakMask);
-    check(weak.firstAlternative && weak.request.previousLogits[128 * 256 + 128] == 0.25f * prompt.request.previousLogits[128 * 256 + 128],
+    check(weak.answer == GestureAnswer::FirstAlternative && weak.request.previousLogits[128 * 256 + 128] == 0.25f * prompt.request.previousLogits[128 * 256 + 128],
           "weak prompt at a quarter of the strength");
     check(throwsInvalid([&] { gesturePrompt(gradient(10, 10), guide, whole, GesturePromptKind::Mask); }),
           "sizes must agree");
@@ -144,6 +144,15 @@ void contract()
     const auto kept = gestureMask(sameCandidates(std::vector<float>(256 * 256, -5.0f)), local, outside);
     check(kept.values[5] == 255, "gesture kept outside the area");
     check(throwsInvalid([&] { gestureMask(SegmentationResult{}, local, guide); }), "failed answer refused");
+
+    // Kept answer: the alternative with the highest predicted IoU, or the first one.
+    auto answers = sameCandidates(std::vector<float>(256 * 256, -5.0f));
+    answers.candidates[2] = {std::vector<float>(256 * 256, 5.0f), 0.9f, 1.0f};
+    auto best = local;
+    best.answer = GestureAnswer::BestAlternative;
+    check(gestureMask(answers, best, guide).values[150 * 400 + 200] == 255, "best alternative kept");
+    best.answer = GestureAnswer::FirstAlternative;
+    check(gestureMask(answers, best, guide).values[150 * 400 + 200] == 0, "first alternative kept");
 }
 
 template <typename T>
@@ -222,7 +231,7 @@ void parity(const std::string& folder)
                 same = c.x * 1024.0f == anchors[i].x && c.y * 1024.0f == anchors[i].y && c.positive == anchors[i].positive;
             }
             check(same, where + ": anchors identical");
-            check(prompt.firstAlternative == (multi == 1), where + ": kept candidate");
+            check((prompt.answer == GestureAnswer::FirstAlternative) == (multi == 1), where + ": kept candidate");
             // Post-processing of the same raw logits back to the photo.
             const auto mask = gestureMask(sameCandidates(logits), prompt, guide);
             std::size_t differ = 0;

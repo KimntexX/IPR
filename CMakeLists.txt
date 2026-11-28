@@ -567,6 +567,11 @@ if(BUILD_TESTING)
     target_compile_definitions(segmentationModelTests PRIVATE
         SEGMENTATION_MANIFEST="${CMAKE_SOURCE_DIR}/packaging/segmentation-model.json")
     set_tests_properties(segmentationModelTests PROPERTIES LABELS "unit;detection" TIMEOUT 60)
+    if(IPR_ENABLE_ONNX_RUNTIME AND IPR_SEGMENTATION_MODEL_DIR)
+        # The shipped model refines a gesture through the editor's refinement (B5).
+        add_test(NAME segmentationModelRefinement COMMAND segmentationModelTests "${IPR_SEGMENTATION_MODEL_DIR}")
+        set_tests_properties(segmentationModelRefinement PROPERTIES LABELS "integration;detection" TIMEOUT 300)
+    endif()
     # Manual check: RAW files decoded with the network, their noise law qualified or estimated.
     add_executable(neuralEstimatedDecodeProbe EXCLUDE_FROM_ALL tests/neural_estimated_decode_probe.cpp)
     target_link_libraries(neuralEstimatedDecodeProbe PRIVATE iprEngine)
