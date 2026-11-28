@@ -271,6 +271,8 @@ blanc de la référence, les tons moyens les niveaux de 2⁻⁷ à 2⁻². Il n'
 
 ### Reste à faire
 
+La validation partielle est suivie par l'[issue #42](https://github.com/KimntexX/IPR/issues/42).
+
 | Palier | Ce qui manque | Qui |
 | --- | --- | --- |
 | H0 | Séries à fort contraste du §7, en lumière qui ne scintille pas (jour, ou poses ≥ 1/50 s), R6 III et 60D | Utilisateur |
