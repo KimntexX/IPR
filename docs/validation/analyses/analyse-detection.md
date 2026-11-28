@@ -7558,3 +7558,43 @@ référence humaine. La cible de 85 % de correction des erreurs du geste reste
 références humaines figées et mesurera les omissions récupérées, les
 débordements et les détails fins sur les mêmes gestes. Le recadrage de
 6V1A9539 reste un diagnostic de développement.
+
+## 28 novembre 2026 — Vue d'ombres relevée : pas de gain général
+
+Le 27 novembre, sur le bras de 6V1A9539, SAM lisait mieux une vue relevée
+depuis le RAW (`log1p(kY) / (Y log1p(k))` sur le RVB linéaire, k = 8 ou 64
+choisis à la main, fenêtre locale) : 56 % puis 85 à 90 % de correction sur la
+référence provisoire. Avant de rendre ce relèvement automatique dans l'éditeur,
+Claude l'a mesuré sur les 32 gestes de développement du banc (16 récents,
+16 historiques), sans ouvrir la réserve.
+
+Les RAW de ces scènes ne sont pas sur le poste (seuls 6V1A9539 et 6V1A9946 y
+sont) : le relèvement porte sur le JPEG décodé en linéaire, sur toute la zone
+montrée à SAM. L'essai mesure donc l'effet tonal, pas la précision supplémentaire
+des ombres du RAW. Cinq vues sont comparées : neutre, k = 8, k = 64, et deux
+règles automatiques qui choisissent le plus petit k amenant le 25ᵉ centile de la
+luminance de la zone à 0,10 (ou le 10ᵉ à 0,05), sans relèvement si c'est déjà le
+cas. Chaque vue reçoit l'invite du geste (masque et points, ou masque affaibli)
+de SAM 2.1 tiny et Large officiels, avec le post-traitement du banc.
+
+| Modèle et invite | Neutre (cumul / médiane) | Meilleure règle | Mieux / moins bien que le neutre |
+| --- | ---: | --- | ---: |
+| Tiny, masque et points | −2,1 % / 13,7 % | 10ᵉ centile : 1,2 % / 12,5 % | 13 / 17 |
+| Tiny, masque affaibli | 1,4 % / 5,1 % | 10ᵉ centile : 5,1 % / 1,1 % | 14 / 16 |
+| Large, masque et points | −3,6 % / 17,4 % | 10ᵉ centile : 1,7 % / 19,2 % | 15 / 15 |
+| Large, masque affaibli | −45,1 % / −11,0 % | 10ᵉ centile : −58,9 % / −5,7 % | 13 / 17 |
+
+Aucune vue ne l'emporte de façon régulière : selon la vue, entre 10 et 16
+gestes progressent et entre 13 et 21 reculent, et les écarts cumulés restent de
+quelques points. Sur les 20 gestes dont la zone est sombre (k automatique ≥ 20),
+le gain médian du 10ᵉ centile reste entre −1,4 et +0,4 point. Le gain du bras
+venait d'une fenêtre locale sur une jonction très sombre, et de la précision du
+RAW, non d'un relèvement global de la zone.
+
+**Décision pour la bêta** : pas de relèvement automatique dans l'éditeur. La
+piste reste ouverte pour la stable sous une forme locale (zone sombre près du
+bord proposé) et avec les RAW des scènes, à mesurer avec le modèle adapté sur
+des références humaines.
+[Mesures par geste, vue et modèle](../raw/b5-gesture-shadow-view-v001-20261128T095052Z.json) ·
+script `tests/detection/study_gesture_shadow_view.py` (banc de Codex importé en lecture seule).
+
