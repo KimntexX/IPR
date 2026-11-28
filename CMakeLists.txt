@@ -33,6 +33,7 @@ set(IPR_INCLUDE_DIRECTORIES
     "${IPR_SOURCE_ROOT}/providers"
     "${IPR_SOURCE_ROOT}/raw"
     "${IPR_SOURCE_ROOT}/stack"
+    "${IPR_SOURCE_ROOT}/hdr"
     "${IPR_SOURCE_ROOT}/detect"
     "${IPR_SOURCE_ROOT}/panorama"
     "${IPR_SOURCE_ROOT}/tasks"
@@ -126,6 +127,10 @@ set(IPR_ENGINE_SOURCES
     src/stack/StackTurbulence.cpp
     src/stack/StackJob.h
     src/stack/StackJob.cpp
+    src/hdr/HdrMerge.h
+    src/hdr/HdrMerge.cpp
+    src/hdr/HdrJob.h
+    src/hdr/HdrJob.cpp
     src/stack/StackSession.h
     src/stack/StackSession.cpp
     src/raw/CameraDng.h
@@ -265,7 +270,7 @@ add_library(iprImage STATIC src/image/Types.h src/image/Image.h src/image/Image.
     src/image/Parallel.h src/image/Parallel.cpp src/image/Filters.h src/image/Filters.cpp
     src/image/Resize.h src/image/Resize.cpp src/image/Warp.h src/image/Warp.cpp src/image/Arrange.h src/image/Arrange.cpp
     src/image/Neighbourhood.h src/image/Neighbourhood.cpp src/image/Pixels.h src/image/Pixels.cpp
-    src/image/Analysis.h src/image/Analysis.cpp src/image/Random.h)
+    src/image/Analysis.h src/image/Analysis.cpp src/image/Random.h src/image/HalfFloat.h src/image/HalfFloat.cpp)
 target_include_directories(iprImage PUBLIC src/image)
 target_link_libraries(iprImage PUBLIC Threads::Threads)
 set_target_properties(iprImage PROPERTIES AUTOMOC OFF AUTOUIC OFF AUTORCC OFF)
@@ -558,7 +563,15 @@ if(BUILD_TESTING)
     if(WIN32)
         target_link_libraries(iprStackAudit PRIVATE psapi)
     endif()
+    # Manual measurement of the HDR merge on a real bracketed series (plan B9, H2).
+    add_executable(iprHdrAudit tests/hdr_audit.cpp)
+    target_link_libraries(iprHdrAudit PRIVATE iprEngine)
+    if(WIN32)
+        target_link_libraries(iprHdrAudit PRIVATE psapi)
+    endif()
     ipr_add_test(cameraDngTests tests/camera_dng_test.cpp)
+    ipr_add_test(halfFloatTests tests/half_float_test.cpp)
+    set_tests_properties(halfFloatTests PROPERTIES LABELS "unit;export" TIMEOUT 30)
     ipr_add_test(noiseLawTests tests/noise_law_test.cpp)
     ipr_add_test(cfaNoiseStageTests tests/cfa_noise_stage_test.cpp)
     ipr_add_test(neuralCfaTests tests/neural_cfa_test.cpp)
@@ -602,6 +615,10 @@ if(BUILD_TESTING)
     set_tests_properties(stackSessionTests PROPERTIES LABELS "unit;stack" TIMEOUT 180)
     ipr_add_test(stackTests tests/stack_test.cpp)
     set_tests_properties(stackTests PROPERTIES LABELS "unit;stack" TIMEOUT 180)
+    ipr_add_test(hdrMergeTests tests/hdr_merge_test.cpp)
+    set_tests_properties(hdrMergeTests PROPERTIES LABELS "unit;hdr" TIMEOUT 60)
+    ipr_add_test(hdrJobTests tests/hdr_job_test.cpp)
+    set_tests_properties(hdrJobTests PROPERTIES LABELS "unit;hdr" TIMEOUT 180)
     ipr_add_test(geometryTests tests/geometry_test.cpp)
     set_tests_properties(geometryTests PROPERTIES LABELS "unit;geometry" TIMEOUT 60)
     ipr_add_test(localContrastTests tests/local_contrast_test.cpp)
