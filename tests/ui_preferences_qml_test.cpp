@@ -337,6 +337,11 @@ int main(int argc, char **argv)
             if (!check(neural && !strength && !neural->property("checked").toBool() &&
                        neural->property("text").toString().contains(QStringLiteral("U-Net")),
                        "neural preference is permission only, with no strength")) return 1;
+            auto *segmentation = dialog->findChild<QObject *>("segmentationCheckBox");
+            auto *segmentationStatus = dialog->findChild<QObject *>("segmentationStatusLabel");
+            if (!check(segmentation && !segmentation->property("checked").toBool() && segmentationStatus &&
+                       !segmentationStatus->property("visible").toBool(),
+                       "object detection is an authorisation, off by default")) return 1;
         }
         QObject *background = dialog->findChild<QObject *>("preference_canvasBackground");
         QObject *infoSize = dialog->findChild<QObject *>("preference_imageInfoFontSize");

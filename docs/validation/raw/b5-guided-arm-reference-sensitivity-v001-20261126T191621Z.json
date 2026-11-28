@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "created_utc": "20261126T191621Z",
+  "components_sha256": "209a1c499500e2def596b72d30d0b1fcc5b27bde41bb876932dd84743b5cd3a1",
+  "diagnostic_description": "Exploratory windows chosen after viewing residuals. Same prediction, no change to scored reference.",
+  "source_reference_status": "draft_pending_review",
+  "independent_predictions": 0,
+  "windows": {
+    "full": {
+      "bbox_local_xyxy": [
+        0,
+        0,
+        490,
+        428
+      ],
+      "initial": {
+        "false_added": 9937,
+        "missing": 9229
+      },
+      "result": {
+        "false_added": 8295,
+        "missing": 203
+      },
+      "error_reduction": 0.5566106647187729,
+      "eligible_for_threshold": false
+    },
+    "upper_arm_edge": {
+      "bbox_local_xyxy": [
+        285,
+        0,
+        490,
+        182
+      ],
+      "initial": {
+        "false_added": 1649,
+        "missing": 0
+      },
+      "result": {
+        "false_added": 2852,
+        "missing": 0
+      },
+      "error_reduction": -0.7295330503335354,
+      "eligible_for_threshold": false
+    },
+    "dark_junction_lower_left": {
+      "bbox_local_xyxy": [
+        0,
+        270,
+        150,
+        428
+      ],
+      "initial": {
+        "false_added": 8193,
+        "missing": 0
+      },
+      "result": {
+        "false_added": 5443,
+        "missing": 0
+      },
+      "error_reduction": 0.3356523861833272,
+      "eligible_for_threshold": false
+    }
+  },
+  "sensitivity_excluding_dark_junction": {
+    "initial": {
+      "false_added": 1744,
+      "missing": 9229
+    },
+    "result": {
+      "false_added": 2852,
+      "missing": 203
+    },
+    "error_reduction": 0.7215893556912422
+  }
+}

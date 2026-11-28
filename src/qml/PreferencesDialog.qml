@@ -7,6 +7,8 @@ Basic.Dialog {
     id: root
     required property var editor
     required property var preferences
+    // Object detection service (B5); null when the host provides none.
+    property var segmentation: null
     title: qsTr("Préférences")
     anchors.centerIn: Overlay.overlay
     width: Math.min(parent ? parent.width - 40 : 560, 560)
@@ -114,6 +116,7 @@ Basic.Dialog {
                     width: rawScroll.availableWidth
                     preferences: root.preferences
                     editor: root.editor
+                    segmentation: root.segmentation
                 }
             }
         }

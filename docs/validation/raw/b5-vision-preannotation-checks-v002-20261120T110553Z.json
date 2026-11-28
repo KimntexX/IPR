@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "created_utc": "20261120T110553Z",
+  "parent_evidence": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\docs\\validation\\raw\\b5-vision-preannotation-v001-20261120T105903Z.json",
+  "parent_evidence_sha256": "33fa233a86bf8d6f4be134c9c1338a281d4a9249e1b7726688a9c5412253659d",
+  "checks": {
+    "native_seed_endpoints_checked": [
+      "84267769afccb25f9cc6862098bd4e47",
+      "8bbf0db67d58bc7e09444473961e12e8",
+      "56f7650d9a5519fcf0fa45f628591939",
+      "ae8063a8a9ad9b810f4e93fe2132ea5b",
+      "564fd81923abfea37b3fe340453e65bd",
+      "1d8297bc712738943461021a95a31244",
+      "438773d39efc26f14715019deb1bce6f",
+      "20674ebf43e0a46dd0c72e9656adc4dd",
+      "9c78eae2142d3195be0b4ba5b02b059a",
+      "259fd7e51aaa8fed0e487820d7c98a59",
+      "bbbdc2503eea303217e2123d17edceff",
+      "1639940598f5107bba49a467602aaa92",
+      "4d1ade7b5cf2e5845df633593d405e98",
+      "92e6940b2bf0391bae67cc2c1aa75e01",
+      "a871939740eabf5d63167890f9e8aca9",
+      "9c88e9b6b85901a548b60c818daaf46a",
+      "2f4802a1aadafed346e0ba7dda6a7826",
+      "21ff38d1dfe83504558aaea87b0881e4",
+      "74dfdafda2afd30575ee156684d0bab4",
+      "081e10466b8dd17217c868b9c3b4dfc2",
+      "be044d6a81a51fe0746226c5d9ce6680",
+      "a57a6dc3723f0ccbdd17c89f83390fa7",
+      "e99ff1bb4c4214c0b5b72a3055f4cd11",
+      "820a8f3860b5887f2da09f8974617e9b",
+      "b03947c24c65ca37c40c0a4bba12438f"
+    ],
+    "ui_objects_checked": [
+      "84267769afccb25f9cc6862098bd4e47",
+      "ae8063a8a9ad9b810f4e93fe2132ea5b",
+      "a871939740eabf5d63167890f9e8aca9",
+      "b03947c24c65ca37c40c0a4bba12438f"
+    ],
+    "browser_errors": [],
+    "writes_to_annotations": false
+  },
+  "unit_tests": {
+    "test_segmentation_prefix": 58,
+    "test_reviewed_segmentation": 4,
+    "test_vision_geometry": 4,
+    "failures": 0
+  },
+  "browser_automation": "Headless Edge/Playwright; CSP bypass only in test browser for state assertions; production CSP unchanged.",
+  "initial_smoke_harness_errors": [
+    "CSP blocked string evaluation; test browser isolated with bypass_csp.",
+    "Harness waited for a photo before selecting one; corrected to wait for the catalog. Neither attempt wrote annotations."
+  ],
+  "tools": {
+    "tests/preannotate_vision_geometry.py": "cd32d86ea357f7d3945b50b4e056ac63e5885e75d11e73ae289058f57d2172c2",
+    "tests/segmentation_training_corpus.py": "13807b327b4b0e728480eef533534d4cd9f220d7982a88c1e30efdb1c4f23125",
+    "tests/test_vision_geometry.py": "503543c0bef27d9a88e682a8f11532eea4d740b05b7ca227ec758ca3244e142f",
+    "tests/test_segmentation_corpus.py": "7db6ceba73994255672fe1d562a6fc8c066110ffbe3677692efc32ec297679a9",
+    "tests/annotation_ui/app.js": "3722fa68995c79126b89166337474d2c1e5ae5942a1d059ac3340f369b4d73c4",
+    "tests/annotation_ui/index.html": "f29657e06d5df43ab7c8a1bf35feb529b3d55252f04955bd5d4baf2e6e136c98"
+  },
+  "limits": [
+    "Visual self-check is not independent review.",
+    "No measurement against human truth and no training run.",
+    "Native dimensions do not imply accurate fine contours."
+  ],
+  "supersedes": "docs\\validation\\raw\\b5-vision-preannotation-checks-v001-20261120T110410Z.json",
+  "ui_checks_include_origin_and_selected_seed": true,
+  "vision_execution": "Assistant visual reading through view_image in this session; no separate inference API call or third-party upload."
+}

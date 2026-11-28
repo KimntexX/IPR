@@ -1,0 +1,1646 @@
+{
+  "schema_version": 1,
+  "created_utc": "20261121T133846Z",
+  "source_hashes": {
+    "b5-guided-cutout-preparation-v001-20261121T112734Z.json": "5a1226908496f42302834f9a601bf421975b3a353914f67558c89375f20ac84f",
+    "b5-transfer-event-safe-worklist-v002-20261120T095244Z.json": "dd42cba0ba1986458d9c659453d2ec32795a97f25b48d157f95e1bc657a9df9d",
+    "b5-sam-transfer-train-v002-20261120T164418Z.json": "cb3630f8a71ebc2b74e80f5f624555be5509f1bd6b53c51fb9c55595bf8a47c4",
+    "b5-transfer-human-reviewed-v001-20261120T161614Z.json": "73a6eb1a9db7365c7827a2819b12f78ce4ebd299f206f37e7c343cef95699ce7"
+  },
+  "training_candidates": [
+    {
+      "id": "a1762fe2d5fb27a5ceee",
+      "capture_id": "907ae09c50eab15b57f81fc4",
+      "leakage_group": "Canon EOS 60D|2025-03-15",
+      "split": "train",
+      "role": "training_expansion_candidate",
+      "camera": "Canon EOS 60D",
+      "image": "C:\\Users\\victo\\Pictures\\Escalade\\Lisa\\IMG_4767.JPG",
+      "contact_sheet_number": 2,
+      "proposed_extent": "Annotate the seated climber, one standing person and the red hold in separate masks.",
+      "status": "candidate_needs_review",
+      "source_sha256": "c22d74b151e0d74afcf05b43f1098fb963192e2c60283ad18f9fa07ef46f6b9b",
+      "priority": 1,
+      "targets": [
+        "Personne assise au premier plan",
+        "Une personne debout distincte",
+        "Grosse prise rouge"
+      ]
+    },
+    {
+      "id": "52a1740b9c5a10df95b4",
+      "capture_id": "966c9a9d6c3e27193aeb2c50",
+      "leakage_group": "Canon EOS 60D|2025-04-06",
+      "split": "train",
+      "role": "training_expansion_candidate",
+      "camera": "Canon EOS 60D",
+      "image": "C:\\Users\\victo\\Pictures\\Escalade\\Brezellec\\IMG_5804.JPG",
+      "contact_sheet_number": 6,
+      "proposed_extent": "Annotate the three people separately, including clothing and poles where worn or held according to extent.",
+      "status": "candidate_needs_review",
+      "source_sha256": "9ab917d02e49762abd3084395b047e39ead528ac3103394c13f37aabde6969cd",
+      "priority": 1,
+      "targets": [
+        "Personne de gauche",
+        "Personne du milieu",
+        "Personne de droite"
+      ]
+    },
+    {
+      "id": "299db73a5c930cb3203a",
+      "capture_id": "cfba20f9ce89f131270fbb4d",
+      "leakage_group": "Canon EOS 60D|2025-06-09",
+      "split": "train",
+      "role": "training_expansion_candidate",
+      "camera": "Canon EOS 60D",
+      "image": "C:\\Users\\victo\\Pictures\\Escalade\\Svanna\\photo_traité\\Innsbruck_09_06_25\\IMG_6258-Enhanced-NR.jpg",
+      "contact_sheet_number": 11,
+      "proposed_extent": "Annotate two people separately and one clearly visible hold with its open hole if present.",
+      "status": "candidate_needs_review",
+      "source_sha256": "e022eb3b0cfb5dbc0418d07efc52cbc7f56b55b4300c8cea4ca6fe338a0d497e",
+      "priority": 1,
+      "targets": [
+        "Personne de gauche",
+        "Personne de droite",
+        "Une prise dont le contour est bien visible"
+      ]
+    },
+    {
+      "id": "9b3ced4d5262ef66be10",
+      "capture_id": "74aa4790fa016a2e8db26178",
+      "leakage_group": "Canon EOS R6 Mark III|2026-07-11",
+      "split": "train",
+      "role": "training_expansion_candidate",
+      "camera": "Canon EOS R6 Mark III",
+      "image": "C:\\Users\\victo\\Pictures\\Paysage\\6V1A8931-2.jpg",
+      "contact_sheet_number": 26,
+      "proposed_extent": "Separate one tree silhouette and the visible building roof or wall from the sky.",
+      "status": "candidate_needs_review",
+      "source_sha256": "131839fc2b28e7f805a65c48494d708134984d17d427d7400012a7f1d1886817",
+      "priority": 1,
+      "targets": [
+        "Partie visible du toit ou de l’ouvrage au premier plan",
+        "Un arbre entier visible, sans les trous de ciel"
+      ]
+    },
+    {
+      "id": "f39578514778d27eeb79",
+      "capture_id": "938cfb7c7a331fe6784fdd32",
+      "leakage_group": "Canon EOS R6 Mark III|2026-08-16",
+      "split": "train",
+      "role": "training_expansion_candidate",
+      "camera": "Canon EOS R6 Mark III",
+      "image": "C:\\Users\\victo\\Pictures\\Paysage\\Flou\\6V1A0277.jpg",
+      "contact_sheet_number": 32,
+      "proposed_extent": "Annotate a fine visible branch cluster and sky gaps; label ambiguous blurred pixels 128.",
+      "status": "candidate_needs_review",
+      "source_sha256": "4d4dd485068d5bb69a7f05bd294cea7533623815fd5932da9856e79f0484ca3c",
+      "priority": 1,
+      "targets": [
+        "Une silhouette de branches fines, avec les ouvertures sur le ciel"
+      ]
+    },
+    {
+      "id": "905fcc4df7cc11140171",
+      "capture_id": "905fcc4df7cc11140171",
+      "leakage_group": "Canon EOS 60D|2025-11-30",
+      "split": "train",
+      "role": "training_expansion_candidate",
+      "camera": "Canon EOS 60D",
+      "image": "C:\\Users\\victo\\Pictures\\Escalade\\30_11_25\\_MG_7862_DxO.jpg",
+      "contact_sheet_number": 14,
+      "proposed_extent": "Annotate the climber and the visible rock overhang, excluding occluding people and mat from the rock.",
+      "status": "candidate_needs_review",
+      "source_sha256": "df851391d66a2cf8a2543e2ff1a62cffdd7175207b8b66f748631b4f7f63626e",
+      "priority": 1,
+      "targets": [
+        "Grimpeur visible",
+        "Surplomb rocheux visible, avec le grimpeur exclu"
+      ]
+    },
+    {
+      "id": "35ca7287d460c71baf65",
+      "capture_id": "66c2b0826dc102e0b1b0822a",
+      "leakage_group": "Canon EOS 60D|2025-04-06",
+      "split": "train",
+      "role": "training_expansion_candidate",
+      "camera": "Canon EOS 60D",
+      "image": "C:\\Users\\victo\\Pictures\\Escalade\\Brezellec\\IMG_5466.JPG",
+      "contact_sheet_number": 5,
+      "proposed_extent": "Annotate the sea and the right rock edge separately, including white foam in the sea.",
+      "status": "candidate_needs_review",
+      "source_sha256": "9486e83c78acdd2919baad409f9a19db9e2b03d60597b604fdd10df97e211844",
+      "priority": 2,
+      "targets": [
+        "Mer et écume",
+        "Roche à droite, sans l’eau"
+      ]
+    },
+    {
+      "id": "aa306e6e01ac7eb25d84",
+      "capture_id": "71be7f01d1556355dfb921df",
+      "leakage_group": "Canon EOS 60D|2025-06-02",
+      "split": "train",
+      "role": "training_expansion_candidate",
+      "camera": "Canon EOS 60D",
+      "image": "C:\\Users\\victo\\Pictures\\Italie\\IMG_5949.JPG",
+      "contact_sheet_number": 8,
+      "proposed_extent": "Annotate the sky and the mountain ridge separately; preserve irregular skyline.",
+      "status": "candidate_needs_review",
+      "source_sha256": "d4eb99132bee827dabafef4072ec92a72efbe05e9dbdac81b1fae99feb33f5e6",
+      "priority": 2,
+      "targets": [
+        "Crête et versant visibles",
+        "Ciel au-dessus des crêtes"
+      ]
+    },
+    {
+      "id": "0700fed1195fffb2e46b",
+      "capture_id": "7851fe85d5bf5cd6b2d8601b",
+      "leakage_group": "Canon EOS 60D|2026-05-03",
+      "split": "train",
+      "role": "training_expansion_candidate",
+      "camera": "Canon EOS 60D",
+      "image": "C:\\Users\\victo\\Pictures\\Paysage\\IMG_8509.jpg",
+      "contact_sheet_number": 15,
+      "proposed_extent": "Annotate distinct foreground leafy branches, with visible sky gaps left open.",
+      "status": "candidate_needs_review",
+      "source_sha256": "7c59638e7cf59da4178c78660d3f006bbe38d19d6bdd9e3190531e749c778d0e",
+      "priority": 2,
+      "targets": [
+        "Un ensemble de branches au premier plan"
+      ]
+    },
+    {
+      "id": "b5d70d2513db5a7aa734",
+      "capture_id": "4465894b1200321bb9faf3c3",
+      "leakage_group": "Canon EOS 60D|2026-05-03",
+      "split": "train",
+      "role": "training_expansion_candidate",
+      "camera": "Canon EOS 60D",
+      "image": "C:\\Users\\victo\\Pictures\\Escalade\\Erell\\Fido\\IMG_8569.jpg",
+      "contact_sheet_number": 16,
+      "proposed_extent": "Annotate the visible person and dog separately, if their boundary can be reviewed.",
+      "status": "candidate_needs_review",
+      "source_sha256": "cd7018d5691d1266f4984fb70731ec9cf70151bd84bf07573204deb19ac64b94",
+      "priority": 2,
+      "targets": [
+        "Personne visible",
+        "Chien si les limites sont discernables"
+      ]
+    },
+    {
+      "id": "b3349f0a6b219c5f5956",
+      "capture_id": "d30c95c6e658e2a0e082eeca",
+      "leakage_group": "Canon EOS 60D|2026-05-24",
+      "split": "train",
+      "role": "training_expansion_candidate",
+      "camera": "Canon EOS 60D",
+      "image": "C:\\Users\\victo\\Pictures\\Paysage\\Animaux\\IMG_8677.jpg",
+      "contact_sheet_number": 19,
+      "proposed_extent": "Annotate the isolated central detail only if identifiable; otherwise omit from this round.",
+      "status": "candidate_needs_review",
+      "source_sha256": "3d4bafaa2bdb66d7b14ab938d0b53ba9855dddd64211197930c41b5cb8857958",
+      "priority": 2,
+      "targets": [
+        "Petit élément central si son contour est identifiable"
+      ]
+    },
+    {
+      "id": "b52f5a70346dd8ccf465",
+      "capture_id": "5af33380d3c39068d0e5c0b0",
+      "leakage_group": "Canon EOS 60D|2026-05-30",
+      "split": "train",
+      "role": "training_expansion_candidate",
+      "camera": "Canon EOS 60D",
+      "image": "C:\\Users\\victo\\Pictures\\Paysage\\Animaux\\IMG_8709.jpg",
+      "contact_sheet_number": 22,
+      "proposed_extent": "Annotate visible water, with the bank and foreground plants excluded; separate a bird only if resolvable.",
+      "status": "candidate_needs_review",
+      "source_sha256": "5fdb23d68d61c0bba5c324a6094028d406880eae3db4b211448de7dd85ed67b9",
+      "priority": 2,
+      "targets": [
+        "Eau visible entre la berge et les végétaux"
+      ]
+    }
+  ],
+  "validation_targets": [
+    {
+      "object_id": "564fd81923abfea37b3fe340453e65bd",
+      "revision": 6,
+      "category": "person",
+      "name": "Personne 4 bleu",
+      "extent": "Personne visible seulement, cheveux, vêtements et équipement porté compris ; sans les voisins, sacs portés ni prise tenue. Brouillon IA à relire.",
+      "truth": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\88841e1abaa14ac7bbb507e11e969c38\\mask.png",
+      "truth_sha256": "48232c3a47f61c6b8283d6b0043d78a38ddd8e19b2f70a60386d50a602a4af09",
+      "source_sha256": "9cdd697a850b3c4831c4ec21a3d93021d8908152dcfd9a3aeaa9642ba3b1ae69",
+      "oriented_size": [
+        6960,
+        4640
+      ],
+      "bbox_xyxy_exclusive": [
+        4532,
+        1575,
+        5610,
+        4640
+      ],
+      "mask_pixels": {
+        "background": 30509865,
+        "uncertain": 17490,
+        "foreground": 1767045
+      },
+      "seed": {
+        "review_id": "f63f83b53e9ab27a085f1b0457c858f4",
+        "review_sha256": "60f2ee630ad8b1d0f7f57264c499fc22c5a9d01139e9283e2bc306ea7d327264",
+        "prediction_sha256": "cb40b9697d2fdb1f61575c1a0b22a0edd7ea516e5ccb9091c4dc749d8e873c0f",
+        "model_sha256": null,
+        "seed_analysis_size": [
+          6960,
+          4640
+        ],
+        "upsampled_not_full_resolution_truth": false,
+        "ai_preparation": {
+          "method": "codex_visual_native_v001",
+          "refinement": "user_feedback_visual_retrace_v003",
+          "model_identity": "Codex vision; exact runtime model version unavailable",
+          "candidate_model_used": false,
+          "image_generation_used": false,
+          "is_human_reference": false,
+          "guide_sha256": "1d8fd150a48b3156844ee4fdc0a25725034c3ff8cf76a8c24f63a520b5fa9534",
+          "tool_sha256": "76083df0a2806a4d6a325898bf6fe65c08db6c6ef4a263cc3524b96a7fb293ce",
+          "parent_revision": 2,
+          "parent_truth_sha256": "ba1e9618f5007857c8cf60cb0bc4e26546cd29325369d0ccbf700ac12f929389",
+          "crop_provenance": {
+            "native_crop": [
+              4412,
+              1437,
+              5728,
+              4640
+            ],
+            "view_size": [
+              575,
+              1400
+            ],
+            "view_sha256": "5af6a9e9d600684b8e528545886235364047511d4918d4b8fc3227545c120790"
+          },
+          "semantic_extent": "Personne visible seulement, cheveux, vêtements et équipement porté compris ; sans les voisins, sacs portés ni prise tenue. Brouillon IA à relire.",
+          "feedback_sha256": "10f826fd2a048b359c16513f860c79a909aabafd472c0e30868b772808b423ce",
+          "appearance_guidance": [],
+          "limitation": "Dense manual visual trace; human correction and review required."
+        }
+      },
+      "reviewer": "victor",
+      "points": [
+        [
+          0.730028735632184,
+          0.5299568965517242
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "ai_preparation": {
+        "method": "codex_visual_native_v001",
+        "refinement": "user_feedback_visual_retrace_v003",
+        "model_identity": "Codex vision; exact runtime model version unavailable",
+        "candidate_model_used": false,
+        "image_generation_used": false,
+        "is_human_reference": false,
+        "guide_sha256": "1d8fd150a48b3156844ee4fdc0a25725034c3ff8cf76a8c24f63a520b5fa9534",
+        "tool_sha256": "76083df0a2806a4d6a325898bf6fe65c08db6c6ef4a263cc3524b96a7fb293ce",
+        "parent_revision": 2,
+        "parent_truth_sha256": "ba1e9618f5007857c8cf60cb0bc4e26546cd29325369d0ccbf700ac12f929389",
+        "crop_provenance": {
+          "native_crop": [
+            4412,
+            1437,
+            5728,
+            4640
+          ],
+          "view_size": [
+            575,
+            1400
+          ],
+          "view_sha256": "5af6a9e9d600684b8e528545886235364047511d4918d4b8fc3227545c120790"
+        },
+        "semantic_extent": "Personne visible seulement, cheveux, vêtements et équipement porté compris ; sans les voisins, sacs portés ni prise tenue. Brouillon IA à relire.",
+        "feedback_sha256": "10f826fd2a048b359c16513f860c79a909aabafd472c0e30868b772808b423ce",
+        "appearance_guidance": [],
+        "limitation": "Dense manual visual trace; human correction and review required."
+      },
+      "ai_assisted_reference": true,
+      "independent_review": false,
+      "image": "C:\\Users\\victo\\Pictures\\Escalade\\Saula\\PT\\7Y6A7618.jpg",
+      "case_id": "88c44cf540ddb5f0bc95",
+      "split": "validation",
+      "capture_id": "5bd1064c17cbf47fd12cffd9",
+      "alternative_render_of": null,
+      "leakage_group": "Canon EOS R7|2025-09-13",
+      "camera": "Canon EOS R7",
+      "category_parent": null,
+      "detection_eligible": false,
+      "target_description": "Personne 4 bleu"
+    },
+    {
+      "object_id": "9c78eae2142d3195be0b4ba5b02b059a",
+      "revision": 2,
+      "category": "building",
+      "name": "Jetee centrale",
+      "extent": "Visible region only; occluded parts excluded. AI draft, contour and semantic extent require human review.",
+      "truth": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\c5d567ecd9114b839ea05f00477535f9\\mask.png",
+      "truth_sha256": "6f1015fdafc21a1aec25d61c6ec777d2c3f47e0ea202e4d831219923a2bd60dc",
+      "source_sha256": "5ec946d8d29f4b315ae933d4f6c87ee66c9e484ae6abae315bd7137e70e41d72",
+      "oriented_size": [
+        5184,
+        3456
+      ],
+      "bbox_xyxy_exclusive": [
+        2147,
+        2249,
+        3321,
+        2541
+      ],
+      "mask_pixels": {
+        "background": 17743550,
+        "uncertain": 16073,
+        "foreground": 156281
+      },
+      "seed": {
+        "review_id": "9c78eae2142d3195be0b4ba5b02b059a",
+        "review_sha256": "0b88fc9bb8209cf3f414ef81c4d5e95393bd0648ab0a3b9800e65d87ef801ddb",
+        "prediction_sha256": "2e4b6d7ff1555ee457405f64a040d8ad7f899b35ab0a634ab555459100c27011",
+        "model_sha256": null,
+        "seed_analysis_size": [
+          5184,
+          3456
+        ],
+        "upsampled_not_full_resolution_truth": false,
+        "ai_preparation": {
+          "method": "codex_visual_native_v001",
+          "model_identity": "Codex vision; exact runtime model version unavailable",
+          "candidate_model_used": false,
+          "image_generation_used": false,
+          "is_human_reference": false,
+          "guide_sha256": "3638bd42c85820357bf439c986cfa2ed4ee301842634560b62891d7686d02081",
+          "tool_sha256": "cd32d86ea357f7d3945b50b4e056ac63e5885e75d11e73ae289058f57d2172c2",
+          "geometry": {
+            "key": "Jetee_centrale",
+            "name": "Jetee centrale",
+            "category": "building",
+            "extent": "Visible region only; occluded parts excluded. AI draft, contour and semantic extent require human review.",
+            "polygons": [
+              [
+                [
+                  0.413,
+                  0.687
+                ],
+                [
+                  0.424,
+                  0.676
+                ],
+                [
+                  0.438,
+                  0.672
+                ],
+                [
+                  0.439,
+                  0.65
+                ],
+                [
+                  0.449,
+                  0.649
+                ],
+                [
+                  0.452,
+                  0.67
+                ],
+                [
+                  0.468,
+                  0.677
+                ],
+                [
+                  0.475,
+                  0.687
+                ],
+                [
+                  0.633,
+                  0.684
+                ],
+                [
+                  0.635,
+                  0.694
+                ],
+                [
+                  0.476,
+                  0.702
+                ],
+                [
+                  0.461,
+                  0.717
+                ],
+                [
+                  0.426,
+                  0.722
+                ],
+                [
+                  0.415,
+                  0.707
+                ]
+              ]
+            ],
+            "anchor": [
+              0.445,
+              0.69
+            ],
+            "holes": [],
+            "uncertainty_px": 12
+          },
+          "source_read": {
+            "oriented_source_size": [
+              5184,
+              3456
+            ],
+            "analysis_size": [
+              5184,
+              3456
+            ],
+            "color": "Untagged rendered image assumed sRGB; not a RAW pipeline qualification",
+            "input_icc_sha256": null
+          },
+          "proxy_sha256": "4f4c79e8f01035fb138953db7da6b99f8eb98111a5533bd8f1e36a23e67ecc10",
+          "limitation": "Contours drawn from a 1100-pixel visual proxy; native raster is not native contour precision."
+        }
+      },
+      "reviewer": "victor",
+      "points": [
+        [
+          0.44502314814814814,
+          0.6901041666666666
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "ai_preparation": {
+        "method": "codex_visual_native_v001",
+        "model_identity": "Codex vision; exact runtime model version unavailable",
+        "candidate_model_used": false,
+        "image_generation_used": false,
+        "is_human_reference": false,
+        "guide_sha256": "3638bd42c85820357bf439c986cfa2ed4ee301842634560b62891d7686d02081",
+        "tool_sha256": "cd32d86ea357f7d3945b50b4e056ac63e5885e75d11e73ae289058f57d2172c2",
+        "geometry": {
+          "key": "Jetee_centrale",
+          "name": "Jetee centrale",
+          "category": "building",
+          "extent": "Visible region only; occluded parts excluded. AI draft, contour and semantic extent require human review.",
+          "polygons": [
+            [
+              [
+                0.413,
+                0.687
+              ],
+              [
+                0.424,
+                0.676
+              ],
+              [
+                0.438,
+                0.672
+              ],
+              [
+                0.439,
+                0.65
+              ],
+              [
+                0.449,
+                0.649
+              ],
+              [
+                0.452,
+                0.67
+              ],
+              [
+                0.468,
+                0.677
+              ],
+              [
+                0.475,
+                0.687
+              ],
+              [
+                0.633,
+                0.684
+              ],
+              [
+                0.635,
+                0.694
+              ],
+              [
+                0.476,
+                0.702
+              ],
+              [
+                0.461,
+                0.717
+              ],
+              [
+                0.426,
+                0.722
+              ],
+              [
+                0.415,
+                0.707
+              ]
+            ]
+          ],
+          "anchor": [
+            0.445,
+            0.69
+          ],
+          "holes": [],
+          "uncertainty_px": 12
+        },
+        "source_read": {
+          "oriented_source_size": [
+            5184,
+            3456
+          ],
+          "analysis_size": [
+            5184,
+            3456
+          ],
+          "color": "Untagged rendered image assumed sRGB; not a RAW pipeline qualification",
+          "input_icc_sha256": null
+        },
+        "proxy_sha256": "4f4c79e8f01035fb138953db7da6b99f8eb98111a5533bd8f1e36a23e67ecc10",
+        "limitation": "Contours drawn from a 1100-pixel visual proxy; native raster is not native contour precision."
+      },
+      "ai_assisted_reference": true,
+      "independent_review": false,
+      "image": "C:\\Users\\victo\\Pictures\\photo_alea\\IMG_3951.JPG",
+      "case_id": "93cbbd6d51feee6e21e2",
+      "split": "validation",
+      "capture_id": "94b7b7cdf6127bbfcee29252",
+      "alternative_render_of": null,
+      "leakage_group": "Canon EOS 60D|2025-01-26",
+      "camera": "Canon EOS 60D",
+      "category_parent": null,
+      "detection_eligible": false,
+      "target_description": "Jetée centrale (ouvrage fixe)"
+    },
+    {
+      "object_id": "bbbdc2503eea303217e2123d17edceff",
+      "revision": 3,
+      "category": "building",
+      "name": "Jetee centrale",
+      "extent": "Ouvrage fixe visible uniquement : muret, plateforme, blocs, balise verte et garde-corps visibles. Bateau rouge et antennes exclus, conform?ment ? la confirmation utilisateur. Eau occultant le pied exclue, embruns ambigus ? relire.",
+      "truth": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\8c9a67c4d135449fb671bac2f90f061e\\mask.png",
+      "truth_sha256": "63f310c5877fe77f7d39c864d9645b71692fb26d1910e9c7432709dce6d38d48",
+      "source_sha256": "86f66146aaae7dd7922f59a8773f85e8e03ebb5564efc7cf9ba7e7b44730ec46",
+      "oriented_size": [
+        3456,
+        5184
+      ],
+      "bbox_xyxy_exclusive": [
+        493,
+        2272,
+        2943,
+        2671
+      ],
+      "mask_pixels": {
+        "background": 17328995,
+        "uncertain": 14971,
+        "foreground": 571938
+      },
+      "seed": {
+        "review_id": "930bf619aac1d995e81b047072069ce7",
+        "review_sha256": "a01779c8704b74a0c0b0c6720c9bef3938de0e5490cca4a4f3be826ad9a54d34",
+        "prediction_sha256": "63f310c5877fe77f7d39c864d9645b71692fb26d1910e9c7432709dce6d38d48",
+        "model_sha256": null,
+        "seed_analysis_size": [
+          3456,
+          5184
+        ],
+        "upsampled_not_full_resolution_truth": false,
+        "ai_preparation": {
+          "method": "codex_visual_native_v001",
+          "refinement": "remaining_scene_native_refinement_v004",
+          "model_identity": "Codex vision; exact runtime model version unavailable",
+          "candidate_model_used": false,
+          "image_generation_used": false,
+          "is_human_reference": false,
+          "guide_sha256": "70ac2a7ad740f3c1243b5c06a78a3e04e6c218ee93b2b9da611b1627cfd14a60",
+          "tool_sha256": "1d1a7f6bff64c20a2735b37582537f0a5132ce1c1bafe39baf710dc5f1dbb4d4",
+          "parent_revision": 1,
+          "parent_truth_sha256": "411ae46f5d25c2f2fd83cb7ce4751132a004a8ea50840e6e3adbdc657f04ade1",
+          "crop_provenance": {
+            "native_crop": [
+              0,
+              0,
+              3456,
+              5184
+            ],
+            "view_size": [
+              1400,
+              1400
+            ],
+            "source_sha256": "86f66146aaae7dd7922f59a8773f85e8e03ebb5564efc7cf9ba7e7b44730ec46"
+          },
+          "semantic_extent": "Ouvrage fixe visible uniquement : muret, plateforme, blocs, balise verte et garde-corps visibles. Bateau rouge et antennes exclus, conform?ment ? la confirmation utilisateur. Eau occultant le pied exclue, embruns ambigus ? relire.",
+          "feedback_sha256": null,
+          "appearance_guidance": [],
+          "scene_model": null,
+          "dark_fringe": [],
+          "occlusion_dependencies": [],
+          "limitation": "Visual geometry and declared local image-analysis aids; human correction and review required."
+        }
+      },
+      "reviewer": "victor",
+      "points": [
+        [
+          0.3298611111111111,
+          0.4799382716049383
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "ai_preparation": {
+        "method": "codex_visual_native_v001",
+        "refinement": "remaining_scene_native_refinement_v004",
+        "model_identity": "Codex vision; exact runtime model version unavailable",
+        "candidate_model_used": false,
+        "image_generation_used": false,
+        "is_human_reference": false,
+        "guide_sha256": "70ac2a7ad740f3c1243b5c06a78a3e04e6c218ee93b2b9da611b1627cfd14a60",
+        "tool_sha256": "1d1a7f6bff64c20a2735b37582537f0a5132ce1c1bafe39baf710dc5f1dbb4d4",
+        "parent_revision": 1,
+        "parent_truth_sha256": "411ae46f5d25c2f2fd83cb7ce4751132a004a8ea50840e6e3adbdc657f04ade1",
+        "crop_provenance": {
+          "native_crop": [
+            0,
+            0,
+            3456,
+            5184
+          ],
+          "view_size": [
+            1400,
+            1400
+          ],
+          "source_sha256": "86f66146aaae7dd7922f59a8773f85e8e03ebb5564efc7cf9ba7e7b44730ec46"
+        },
+        "semantic_extent": "Ouvrage fixe visible uniquement : muret, plateforme, blocs, balise verte et garde-corps visibles. Bateau rouge et antennes exclus, conform?ment ? la confirmation utilisateur. Eau occultant le pied exclue, embruns ambigus ? relire.",
+        "feedback_sha256": null,
+        "appearance_guidance": [],
+        "scene_model": null,
+        "dark_fringe": [],
+        "occlusion_dependencies": [],
+        "limitation": "Visual geometry and declared local image-analysis aids; human correction and review required."
+      },
+      "ai_assisted_reference": true,
+      "independent_review": false,
+      "image": "C:\\Users\\victo\\Pictures\\photo_alea\\IMG_3986.JPG",
+      "case_id": "743d8f0631e82cd42ef7",
+      "split": "validation",
+      "capture_id": "53bac213c3b6cc7995745530",
+      "alternative_render_of": null,
+      "leakage_group": "Canon EOS 60D|2025-01-26",
+      "camera": "Canon EOS 60D",
+      "category_parent": null,
+      "detection_eligible": false,
+      "target_description": "Jetée centrale (ouvrage fixe, bateau exclu)"
+    },
+    {
+      "object_id": "92e6940b2bf0391bae67cc2c1aa75e01",
+      "revision": 5,
+      "category": "person",
+      "name": "Personne portrait",
+      "extent": "Personne visible, cheveux, lunettes éventuelles et vêtements portés inclus ; franges de cheveux reprises au pixel natif dans une zone visuellement délimitée, transitions ambiguës incertaines. Brouillon IA à relire.",
+      "truth": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\5981c92cb3964ba8b6532d6b9d72be45\\mask.png",
+      "truth_sha256": "c6284843d2f11f0aafa9e2707487d1d7df0fea31ae2c3cb66932c826c7c8eedc",
+      "source_sha256": "d90a268960a17768685b129af539eb75cff3d8eb99b48781359f214c3b6342a3",
+      "oriented_size": [
+        3456,
+        5184
+      ],
+      "bbox_xyxy_exclusive": [
+        0,
+        1031,
+        3456,
+        5184
+      ],
+      "mask_pixels": {
+        "background": 8616625,
+        "uncertain": 49959,
+        "foreground": 9249320
+      },
+      "seed": {
+        "review_id": "b5cea2d1efa7bd53cc525b67bd72a083",
+        "review_sha256": "2f8784df964df15de2eaa5df72801b4d8c8098df011dcc2554b941679413d567",
+        "prediction_sha256": "8da0abe98468631fac2cec34901346e7e8d702b862bb3c0de6d2ac291a9c41ac",
+        "model_sha256": null,
+        "seed_analysis_size": [
+          3456,
+          5184
+        ],
+        "upsampled_not_full_resolution_truth": false,
+        "ai_preparation": {
+          "method": "codex_visual_native_v001",
+          "refinement": "remaining_scene_native_refinement_v004",
+          "model_identity": "Codex vision; exact runtime model version unavailable",
+          "candidate_model_used": false,
+          "image_generation_used": false,
+          "is_human_reference": false,
+          "guide_sha256": "70ac2a7ad740f3c1243b5c06a78a3e04e6c218ee93b2b9da611b1627cfd14a60",
+          "tool_sha256": "1d1a7f6bff64c20a2735b37582537f0a5132ce1c1bafe39baf710dc5f1dbb4d4",
+          "parent_revision": 2,
+          "parent_truth_sha256": "f491f3fa7b496aeada292ecdfd2280f3824abc16377f372ecca7ea17705bdfbf",
+          "crop_provenance": {
+            "native_crop": [
+              0,
+              0,
+              3456,
+              5184
+            ],
+            "view_size": [
+              1400,
+              1400
+            ],
+            "source_sha256": "d90a268960a17768685b129af539eb75cff3d8eb99b48781359f214c3b6342a3"
+          },
+          "semantic_extent": "Personne visible, cheveux, lunettes éventuelles et vêtements portés inclus ; franges de cheveux reprises au pixel natif dans une zone visuellement délimitée, transitions ambiguës incertaines. Brouillon IA à relire.",
+          "feedback_sha256": null,
+          "appearance_guidance": [],
+          "scene_model": null,
+          "dark_fringe": [
+            {
+              "polygons": [
+                [
+                  [
+                    0.2286496321087405,
+                    0.4272208594029933
+                  ],
+                  [
+                    0.23293661617052955,
+                    0.3786306882390232
+                  ],
+                  [
+                    0.2479410603867912,
+                    0.335757007800226
+                  ],
+                  [
+                    0.26937598069573643,
+                    0.2985998180866018
+                  ],
+                  [
+                    0.29724137709736526,
+                    0.27001736446073704
+                  ],
+                  [
+                    0.33582423365346664,
+                    0.2471514015600452
+                  ],
+                  [
+                    0.38083756630225163,
+                    0.22714368402193985
+                  ],
+                  [
+                    0.43013788301282563,
+                    0.209994211846421
+                  ],
+                  [
+                    0.48158169175429416,
+                    0.19856123039607507
+                  ],
+                  [
+                    0.5308820084648682,
+                    0.19999035307736832
+                  ],
+                  [
+                    0.5758953411136533,
+                    0.21142333452771425
+                  ],
+                  [
+                    0.6187651817315437,
+                    0.22857280670323307
+                  ],
+                  [
+                    0.6573480382876451,
+                    0.25286789228521817
+                  ],
+                  [
+                    0.6873569267201685,
+                    0.2814503459110829
+                  ],
+                  [
+                    0.7045048629673246,
+                    0.3157492902621207
+                  ],
+                  [
+                    0.7152223231217971,
+                    0.35576472533833137
+                  ],
+                  [
+                    0.7195093071835863,
+                    0.3986384057771285
+                  ],
+                  [
+                    0.6916439107819575,
+                    0.40149665113971494
+                  ],
+                  [
+                    0.6830699426583794,
+                    0.3614812160635043
+                  ],
+                  [
+                    0.6702089904730122,
+                    0.32718227171246655
+                  ],
+                  [
+                    0.648774070164067,
+                    0.2985998180866018
+                  ],
+                  [
+                    0.6144781976697546,
+                    0.27430473250461673
+                  ],
+                  [
+                    0.5716083570518642,
+                    0.2571552603290979
+                  ],
+                  [
+                    0.5244515323721847,
+                    0.24572227887875198
+                  ],
+                  [
+                    0.47729470769250515,
+                    0.24286403351616548
+                  ],
+                  [
+                    0.43013788301282563,
+                    0.25000964692263167
+                  ],
+                  [
+                    0.3915550264567243,
+                    0.26287175105427085
+                  ],
+                  [
+                    0.3551156619315174,
+                    0.2800212232297897
+                  ],
+                  [
+                    0.3272502655298885,
+                    0.30288718613048154
+                  ],
+                  [
+                    0.3058153452209433,
+                    0.33432788511893274
+                  ],
+                  [
+                    0.29081090100468165,
+                    0.37291419751385024
+                  ],
+                  [
+                    0.2843804249119981,
+                    0.41292963259006094
+                  ],
+                  [
+                    0.27580645678842003,
+                    0.4558033130288581
+                  ],
+                  [
+                    0.2565150285103693,
+                    0.5015352388302416
+                  ],
+                  [
+                    0.2457975683558967,
+                    0.5301176924561065
+                  ],
+                  [
+                    0.22436264804695147,
+                    0.5244012017309335
+                  ]
+                ]
+              ],
+              "parameters": {
+                "strong_max_rgb": 120,
+                "weak_max_rgb": 155,
+                "replace_inside_roi": true,
+                "edge_band_radius_px": 128,
+                "strong_rg_max": 28,
+                "strong_gb_max": 28,
+                "weak_rg_max": 40,
+                "weak_gb_max": 35
+              }
+            }
+          ],
+          "occlusion_dependencies": [],
+          "limitation": "Visual geometry and declared local image-analysis aids; human correction and review required."
+        }
+      },
+      "reviewer": "victor",
+      "points": [
+        [
+          0.6001157407407407,
+          0.7999614197530864
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "ai_preparation": {
+        "method": "codex_visual_native_v001",
+        "refinement": "remaining_scene_native_refinement_v004",
+        "model_identity": "Codex vision; exact runtime model version unavailable",
+        "candidate_model_used": false,
+        "image_generation_used": false,
+        "is_human_reference": false,
+        "guide_sha256": "70ac2a7ad740f3c1243b5c06a78a3e04e6c218ee93b2b9da611b1627cfd14a60",
+        "tool_sha256": "1d1a7f6bff64c20a2735b37582537f0a5132ce1c1bafe39baf710dc5f1dbb4d4",
+        "parent_revision": 2,
+        "parent_truth_sha256": "f491f3fa7b496aeada292ecdfd2280f3824abc16377f372ecca7ea17705bdfbf",
+        "crop_provenance": {
+          "native_crop": [
+            0,
+            0,
+            3456,
+            5184
+          ],
+          "view_size": [
+            1400,
+            1400
+          ],
+          "source_sha256": "d90a268960a17768685b129af539eb75cff3d8eb99b48781359f214c3b6342a3"
+        },
+        "semantic_extent": "Personne visible, cheveux, lunettes éventuelles et vêtements portés inclus ; franges de cheveux reprises au pixel natif dans une zone visuellement délimitée, transitions ambiguës incertaines. Brouillon IA à relire.",
+        "feedback_sha256": null,
+        "appearance_guidance": [],
+        "scene_model": null,
+        "dark_fringe": [
+          {
+            "polygons": [
+              [
+                [
+                  0.2286496321087405,
+                  0.4272208594029933
+                ],
+                [
+                  0.23293661617052955,
+                  0.3786306882390232
+                ],
+                [
+                  0.2479410603867912,
+                  0.335757007800226
+                ],
+                [
+                  0.26937598069573643,
+                  0.2985998180866018
+                ],
+                [
+                  0.29724137709736526,
+                  0.27001736446073704
+                ],
+                [
+                  0.33582423365346664,
+                  0.2471514015600452
+                ],
+                [
+                  0.38083756630225163,
+                  0.22714368402193985
+                ],
+                [
+                  0.43013788301282563,
+                  0.209994211846421
+                ],
+                [
+                  0.48158169175429416,
+                  0.19856123039607507
+                ],
+                [
+                  0.5308820084648682,
+                  0.19999035307736832
+                ],
+                [
+                  0.5758953411136533,
+                  0.21142333452771425
+                ],
+                [
+                  0.6187651817315437,
+                  0.22857280670323307
+                ],
+                [
+                  0.6573480382876451,
+                  0.25286789228521817
+                ],
+                [
+                  0.6873569267201685,
+                  0.2814503459110829
+                ],
+                [
+                  0.7045048629673246,
+                  0.3157492902621207
+                ],
+                [
+                  0.7152223231217971,
+                  0.35576472533833137
+                ],
+                [
+                  0.7195093071835863,
+                  0.3986384057771285
+                ],
+                [
+                  0.6916439107819575,
+                  0.40149665113971494
+                ],
+                [
+                  0.6830699426583794,
+                  0.3614812160635043
+                ],
+                [
+                  0.6702089904730122,
+                  0.32718227171246655
+                ],
+                [
+                  0.648774070164067,
+                  0.2985998180866018
+                ],
+                [
+                  0.6144781976697546,
+                  0.27430473250461673
+                ],
+                [
+                  0.5716083570518642,
+                  0.2571552603290979
+                ],
+                [
+                  0.5244515323721847,
+                  0.24572227887875198
+                ],
+                [
+                  0.47729470769250515,
+                  0.24286403351616548
+                ],
+                [
+                  0.43013788301282563,
+                  0.25000964692263167
+                ],
+                [
+                  0.3915550264567243,
+                  0.26287175105427085
+                ],
+                [
+                  0.3551156619315174,
+                  0.2800212232297897
+                ],
+                [
+                  0.3272502655298885,
+                  0.30288718613048154
+                ],
+                [
+                  0.3058153452209433,
+                  0.33432788511893274
+                ],
+                [
+                  0.29081090100468165,
+                  0.37291419751385024
+                ],
+                [
+                  0.2843804249119981,
+                  0.41292963259006094
+                ],
+                [
+                  0.27580645678842003,
+                  0.4558033130288581
+                ],
+                [
+                  0.2565150285103693,
+                  0.5015352388302416
+                ],
+                [
+                  0.2457975683558967,
+                  0.5301176924561065
+                ],
+                [
+                  0.22436264804695147,
+                  0.5244012017309335
+                ]
+              ]
+            ],
+            "parameters": {
+              "strong_max_rgb": 120,
+              "weak_max_rgb": 155,
+              "replace_inside_roi": true,
+              "edge_band_radius_px": 128,
+              "strong_rg_max": 28,
+              "strong_gb_max": 28,
+              "weak_rg_max": 40,
+              "weak_gb_max": 35
+            }
+          }
+        ],
+        "occlusion_dependencies": [],
+        "limitation": "Visual geometry and declared local image-analysis aids; human correction and review required."
+      },
+      "ai_assisted_reference": true,
+      "independent_review": false,
+      "image": "C:\\Users\\victo\\Pictures\\Famille\\Noel_25\\IMG_8022.jpg",
+      "case_id": "b8e2b8da07729e9d2112",
+      "split": "validation",
+      "capture_id": "47cf57bd56613988578fedf1",
+      "alternative_render_of": null,
+      "leakage_group": "Canon EOS 60D|2025-12-25",
+      "camera": "Canon EOS 60D",
+      "category_parent": null,
+      "detection_eligible": false,
+      "target_description": "Personne visible entière, cheveux et vêtements compris"
+    },
+    {
+      "object_id": "a871939740eabf5d63167890f9e8aca9",
+      "revision": 6,
+      "category": "tree",
+      "name": "Arbre silhouette",
+      "extent": "Silhouettes végétales visibles seulement, avec les ramifications fines et sans les trous de ciel. Contraste local du canal rouge dans une zone dessinée ; franges défocalisées laissées incertaines. Aucun modèle appris.",
+      "truth": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\455b09ae87e84672a866945eb14f74dd\\mask.png",
+      "truth_sha256": "5ba5234bb211fb3213d49ec58968726ed1cae59df86b6cec98e61a9f54f81f27",
+      "source_sha256": "c0a0ec9be84ada5a56966303b359dc8b5a54aadbf1206d2eb65556039b8c0056",
+      "oriented_size": [
+        5184,
+        3456
+      ],
+      "bbox_xyxy_exclusive": [
+        0,
+        1404,
+        1338,
+        3456
+      ],
+      "mask_pixels": {
+        "background": 16523206,
+        "uncertain": 795560,
+        "foreground": 597138
+      },
+      "seed": {
+        "review_id": "0a092ac01aa7fe0f731f8b27f688351c",
+        "review_sha256": "2e774e2f2fcbb3d9207c3dd8e1a47ffd7fdc3e9296a7ee0062fbfb82059ebd7e",
+        "prediction_sha256": "437e21d3d04885b565d5fe027128645223594e0f47727f43f6c50aee77d13d2a",
+        "model_sha256": null,
+        "seed_analysis_size": [
+          5184,
+          3456
+        ],
+        "upsampled_not_full_resolution_truth": false,
+        "ai_preparation": {
+          "method": "codex_visual_native_v001",
+          "refinement": "local_branch_user_edit_refinement_v001",
+          "candidate_model_used": false,
+          "image_generation_used": false,
+          "is_human_reference": false,
+          "parent_revision": 3,
+          "parent_truth_sha256": "6eef53d7505cfffaf4373220c7cc120036b05f01e7f2b390842a692fab616e58",
+          "user_snapshot_sha256": "91e77e244f86b03179cb57dff8d89731e751343d53b2f78e928b56ce4353f655",
+          "baseline_sha256": "5fb84ce576869771e050964a50b960710638692a8ed1fe5f117558367f0823d1",
+          "tool_sha256": "968c5859b8fd9b57d709c4b17aecf9f642ac5bff260e4d760233f3cd321c03b0",
+          "algorithm_sha256": "b99edd3af52f89e8a2a58c04267db7068794d20a45477539e7531c2f199b55f5",
+          "parameters": {
+            "edit_halo_px": 12,
+            "reference_radius_px": 24,
+            "reference_blur_px": 6,
+            "strong_ratio": 0.6,
+            "weak_ratio": 0.82,
+            "strong_delta": 8,
+            "weak_delta": 4
+          },
+          "policy": "Only user-edit neighbourhoods refined; latest sky edits win disagreements. Outside those regions only pair synchronization occurs.",
+          "human_validation_inherited": false
+        }
+      },
+      "reviewer": "victor",
+      "points": [
+        [
+          0.03993055555555555,
+          0.8000578703703703
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "ai_preparation": {
+        "method": "codex_visual_native_v001",
+        "refinement": "local_branch_user_edit_refinement_v001",
+        "candidate_model_used": false,
+        "image_generation_used": false,
+        "is_human_reference": false,
+        "parent_revision": 3,
+        "parent_truth_sha256": "6eef53d7505cfffaf4373220c7cc120036b05f01e7f2b390842a692fab616e58",
+        "user_snapshot_sha256": "91e77e244f86b03179cb57dff8d89731e751343d53b2f78e928b56ce4353f655",
+        "baseline_sha256": "5fb84ce576869771e050964a50b960710638692a8ed1fe5f117558367f0823d1",
+        "tool_sha256": "968c5859b8fd9b57d709c4b17aecf9f642ac5bff260e4d760233f3cd321c03b0",
+        "algorithm_sha256": "b99edd3af52f89e8a2a58c04267db7068794d20a45477539e7531c2f199b55f5",
+        "parameters": {
+          "edit_halo_px": 12,
+          "reference_radius_px": 24,
+          "reference_blur_px": 6,
+          "strong_ratio": 0.6,
+          "weak_ratio": 0.82,
+          "strong_delta": 8,
+          "weak_delta": 4
+        },
+        "policy": "Only user-edit neighbourhoods refined; latest sky edits win disagreements. Outside those regions only pair synchronization occurs.",
+        "human_validation_inherited": false
+      },
+      "ai_assisted_reference": true,
+      "independent_review": false,
+      "image": "C:\\Users\\victo\\Pictures\\Aurore_boreale\\20_01_26\\IMG_8109.jpg",
+      "case_id": "e4950e2b96c2c3eb8e27",
+      "split": "validation",
+      "capture_id": "607c3659d10170c23f69c5ec",
+      "alternative_render_of": null,
+      "leakage_group": "Canon EOS 60D|2026-01-20",
+      "camera": "Canon EOS 60D",
+      "category_parent": "vegetation",
+      "detection_eligible": false,
+      "target_description": "Arbre à gauche, avec les branches visibles"
+    },
+    {
+      "object_id": "21ff38d1dfe83504558aaea87b0881e4",
+      "revision": 5,
+      "category": "sky",
+      "name": "Ciel aurore",
+      "extent": "Ciel visible, étoiles et nuages inclus ; complément ternaire des silhouettes végétales, trous entre branches conservés, franges ambiguës incertaines.",
+      "truth": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\0d034f3e3b3b40a28a2758fefd2fc5f3\\mask.png",
+      "truth_sha256": "703b61fd830d60d82c1f13c4268ec83b412f7f76d854151b1bdddcecaf4c300e",
+      "source_sha256": "b831946014e21fdec4ce127d73efbe29f0337f928b70f5490e7251ea894572d3",
+      "oriented_size": [
+        5184,
+        3456
+      ],
+      "bbox_xyxy_exclusive": [
+        0,
+        0,
+        5184,
+        3456
+      ],
+      "mask_pixels": {
+        "background": 3433418,
+        "uncertain": 4456091,
+        "foreground": 10026395
+      },
+      "seed": {
+        "review_id": "2c7b42aaa01db670916ef32afc4b534a",
+        "review_sha256": "415536f26934eabeb8e77cb7e66993dafe5b06ee9eee2b4bf9c01769a900073b",
+        "prediction_sha256": "703b61fd830d60d82c1f13c4268ec83b412f7f76d854151b1bdddcecaf4c300e",
+        "model_sha256": null,
+        "seed_analysis_size": [
+          5184,
+          3456
+        ],
+        "upsampled_not_full_resolution_truth": false,
+        "ai_preparation": {
+          "method": "codex_visual_native_v001",
+          "refinement": "local_branch_user_edit_refinement_v001",
+          "candidate_model_used": false,
+          "image_generation_used": false,
+          "is_human_reference": false,
+          "parent_revision": 3,
+          "parent_truth_sha256": "b397fbfbba2a2bac85c3eab8062ac8b9832479e33cdc60f8f631a07f39a7d50e",
+          "user_snapshot_sha256": "91e77e244f86b03179cb57dff8d89731e751343d53b2f78e928b56ce4353f655",
+          "baseline_sha256": "5fb84ce576869771e050964a50b960710638692a8ed1fe5f117558367f0823d1",
+          "tool_sha256": "968c5859b8fd9b57d709c4b17aecf9f642ac5bff260e4d760233f3cd321c03b0",
+          "algorithm_sha256": "b99edd3af52f89e8a2a58c04267db7068794d20a45477539e7531c2f199b55f5",
+          "parameters": {
+            "edit_halo_px": 12,
+            "reference_radius_px": 24,
+            "reference_blur_px": 6,
+            "strong_ratio": 0.6,
+            "weak_ratio": 0.82,
+            "strong_delta": 8,
+            "weak_delta": 4
+          },
+          "policy": "Only user-edit neighbourhoods refined; latest sky edits win disagreements. Outside those regions only pair synchronization occurs.",
+          "human_validation_inherited": false
+        }
+      },
+      "reviewer": "victor",
+      "points": [
+        [
+          0.5,
+          0.30005787037037035
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "ai_preparation": {
+        "method": "codex_visual_native_v001",
+        "refinement": "local_branch_user_edit_refinement_v001",
+        "candidate_model_used": false,
+        "image_generation_used": false,
+        "is_human_reference": false,
+        "parent_revision": 3,
+        "parent_truth_sha256": "b397fbfbba2a2bac85c3eab8062ac8b9832479e33cdc60f8f631a07f39a7d50e",
+        "user_snapshot_sha256": "91e77e244f86b03179cb57dff8d89731e751343d53b2f78e928b56ce4353f655",
+        "baseline_sha256": "5fb84ce576869771e050964a50b960710638692a8ed1fe5f117558367f0823d1",
+        "tool_sha256": "968c5859b8fd9b57d709c4b17aecf9f642ac5bff260e4d760233f3cd321c03b0",
+        "algorithm_sha256": "b99edd3af52f89e8a2a58c04267db7068794d20a45477539e7531c2f199b55f5",
+        "parameters": {
+          "edit_halo_px": 12,
+          "reference_radius_px": 24,
+          "reference_blur_px": 6,
+          "strong_ratio": 0.6,
+          "weak_ratio": 0.82,
+          "strong_delta": 8,
+          "weak_delta": 4
+        },
+        "policy": "Only user-edit neighbourhoods refined; latest sky edits win disagreements. Outside those regions only pair synchronization occurs.",
+        "human_validation_inherited": false
+      },
+      "ai_assisted_reference": true,
+      "independent_review": false,
+      "image": "C:\\Users\\victo\\Pictures\\Aurore_boreale\\20_01_26\\IMG_8116.jpg",
+      "case_id": "8427201ca8d14c26874b",
+      "split": "validation",
+      "capture_id": "5521262ea45be2eb4615fac0",
+      "alternative_render_of": null,
+      "leakage_group": "Canon EOS 60D|2026-01-20",
+      "camera": "Canon EOS 60D",
+      "category_parent": null,
+      "detection_eligible": false,
+      "target_description": "Ciel aurore"
+    },
+    {
+      "object_id": "be044d6a81a51fe0746226c5d9ce6680",
+      "revision": 4,
+      "category": "person",
+      "name": "Personne 4 fleurs",
+      "extent": "Personne visible seulement, cheveux, vêtements et équipement porté compris ; sans les voisins, sacs portés ni prise tenue. Brouillon IA à relire.",
+      "truth": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\df5162bcec224255821e5a945c90f230\\mask.png",
+      "truth_sha256": "e34a7f709f970031054078b9ecd62f46748497cf119deec577efddc63820606e",
+      "source_sha256": "0463933c546cfd12815127021f48f25aaadefa700926231d246f335730cb7de8",
+      "oriented_size": [
+        1365,
+        2048
+      ],
+      "bbox_xyxy_exclusive": [
+        684,
+        1003,
+        955,
+        1288
+      ],
+      "mask_pixels": {
+        "background": 2757419,
+        "uncertain": 1246,
+        "foreground": 36855
+      },
+      "seed": {
+        "review_id": "e651c39ce1b0c092efa18164bbffd4f7",
+        "review_sha256": "16fcc4a0907fbb3e3104b4b07e921435c6d902f793c88f19f6cb18bbf0706540",
+        "prediction_sha256": "9de3450bb838f80690bb259fe9ef05fdb7e5c7d33dfade8dd2a962570ab58ddc",
+        "model_sha256": null,
+        "seed_analysis_size": [
+          1365,
+          2048
+        ],
+        "upsampled_not_full_resolution_truth": false,
+        "ai_preparation": {
+          "method": "codex_visual_native_v001",
+          "refinement": "user_feedback_visual_retrace_v003",
+          "model_identity": "Codex vision; exact runtime model version unavailable",
+          "candidate_model_used": false,
+          "image_generation_used": false,
+          "is_human_reference": false,
+          "guide_sha256": "1d8fd150a48b3156844ee4fdc0a25725034c3ff8cf76a8c24f63a520b5fa9534",
+          "tool_sha256": "76083df0a2806a4d6a325898bf6fe65c08db6c6ef4a263cc3524b96a7fb293ce",
+          "parent_revision": 2,
+          "parent_truth_sha256": "1e03690d7d5ad2b421a1c8f2f0ed15a0e04780870de20e3570133e9b8c6289e4",
+          "crop_provenance": {
+            "native_crop": [
+              655,
+              958,
+              992,
+              1322
+            ],
+            "view_size": [
+              337,
+              364
+            ],
+            "view_sha256": "b8f9d479b6c34f379bd2912064b804241bf28932d5884794dbe8645258d9205c"
+          },
+          "semantic_extent": "Personne visible seulement, cheveux, vêtements et équipement porté compris ; sans les voisins, sacs portés ni prise tenue. Brouillon IA à relire.",
+          "feedback_sha256": "10f826fd2a048b359c16513f860c79a909aabafd472c0e30868b772808b423ce",
+          "appearance_guidance": [],
+          "limitation": "Dense manual visual trace; human correction and review required."
+        }
+      },
+      "reviewer": "victor",
+      "points": [
+        [
+          0.6197802197802198,
+          0.580078125
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "ai_preparation": {
+        "method": "codex_visual_native_v001",
+        "refinement": "user_feedback_visual_retrace_v003",
+        "model_identity": "Codex vision; exact runtime model version unavailable",
+        "candidate_model_used": false,
+        "image_generation_used": false,
+        "is_human_reference": false,
+        "guide_sha256": "1d8fd150a48b3156844ee4fdc0a25725034c3ff8cf76a8c24f63a520b5fa9534",
+        "tool_sha256": "76083df0a2806a4d6a325898bf6fe65c08db6c6ef4a263cc3524b96a7fb293ce",
+        "parent_revision": 2,
+        "parent_truth_sha256": "1e03690d7d5ad2b421a1c8f2f0ed15a0e04780870de20e3570133e9b8c6289e4",
+        "crop_provenance": {
+          "native_crop": [
+            655,
+            958,
+            992,
+            1322
+          ],
+          "view_size": [
+            337,
+            364
+          ],
+          "view_sha256": "b8f9d479b6c34f379bd2912064b804241bf28932d5884794dbe8645258d9205c"
+        },
+        "semantic_extent": "Personne visible seulement, cheveux, vêtements et équipement porté compris ; sans les voisins, sacs portés ni prise tenue. Brouillon IA à relire.",
+        "feedback_sha256": "10f826fd2a048b359c16513f860c79a909aabafd472c0e30868b772808b423ce",
+        "appearance_guidance": [],
+        "limitation": "Dense manual visual trace; human correction and review required."
+      },
+      "ai_assisted_reference": true,
+      "independent_review": false,
+      "image": "C:\\Users\\victo\\Pictures\\photo_traite\\IMG_8379_DxO.jpg",
+      "case_id": "6fd30536118e45a6723a",
+      "split": "validation",
+      "capture_id": "5024c8bb4c7806f2654946d6",
+      "alternative_render_of": null,
+      "leakage_group": "Canon EOS 60D|2026-04-26",
+      "camera": "Canon EOS 60D",
+      "category_parent": null,
+      "detection_eligible": false,
+      "target_description": "Personne au vêtement fleuri"
+    },
+    {
+      "object_id": "820a8f3860b5887f2da09f8974617e9b",
+      "revision": 4,
+      "category": "person",
+      "name": "Personne vue du dessus",
+      "extent": "Personne visible seulement, cheveux, vêtements et équipement porté compris ; sans les voisins, sacs portés ni prise tenue. Brouillon IA à relire.",
+      "truth": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\c4238957d9c44701ba51c8aeb5a37aeb\\mask.png",
+      "truth_sha256": "2dc64b1e8c662730b943020007741451bb16da23ef3141804bd6211335e2f62b",
+      "source_sha256": "326c9e538431f0b901d6acddc05ddad0b7252be2199bbfe3f91d15eac14ac0b5",
+      "oriented_size": [
+        2048,
+        1365
+      ],
+      "bbox_xyxy_exclusive": [
+        362,
+        0,
+        1992,
+        909
+      ],
+      "mask_pixels": {
+        "background": 2045083,
+        "uncertain": 7620,
+        "foreground": 742817
+      },
+      "seed": {
+        "review_id": "763f3f91ea5f3a80701eda7cff8a2eaf",
+        "review_sha256": "3ba15e580525be150f6cfd9ac1144e3a850ae724c21851c1b5b7dbc213823bf1",
+        "prediction_sha256": "d3b325363276bf8b1c0e4246d264bb38cd7d00b9ed47b49337625188645b76d4",
+        "model_sha256": null,
+        "seed_analysis_size": [
+          2048,
+          1365
+        ],
+        "upsampled_not_full_resolution_truth": false,
+        "ai_preparation": {
+          "method": "codex_visual_native_v001",
+          "refinement": "user_feedback_visual_retrace_v003",
+          "model_identity": "Codex vision; exact runtime model version unavailable",
+          "candidate_model_used": false,
+          "image_generation_used": false,
+          "is_human_reference": false,
+          "guide_sha256": "1d8fd150a48b3156844ee4fdc0a25725034c3ff8cf76a8c24f63a520b5fa9534",
+          "tool_sha256": "76083df0a2806a4d6a325898bf6fe65c08db6c6ef4a263cc3524b96a7fb293ce",
+          "parent_revision": 2,
+          "parent_truth_sha256": "63fdf6868e87ef79e5b47e60908bc913d2000278dae7edea0a8a789de5cfab3e",
+          "crop_provenance": {
+            "native_crop": [
+              332,
+              0,
+              2026,
+              935
+            ],
+            "view_size": [
+              1400,
+              773
+            ],
+            "view_sha256": "23ef78d1dc890f41d242174fcf3c217fd908c68b262f091184c23eca7234e6ff"
+          },
+          "semantic_extent": "Personne visible seulement, cheveux, vêtements et équipement porté compris ; sans les voisins, sacs portés ni prise tenue. Brouillon IA à relire.",
+          "feedback_sha256": "10f826fd2a048b359c16513f860c79a909aabafd472c0e30868b772808b423ce",
+          "appearance_guidance": [],
+          "limitation": "Dense manual visual trace; human correction and review required."
+        }
+      },
+      "reviewer": "victor",
+      "points": [
+        [
+          0.60009765625,
+          0.35018315018315016
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "ai_preparation": {
+        "method": "codex_visual_native_v001",
+        "refinement": "user_feedback_visual_retrace_v003",
+        "model_identity": "Codex vision; exact runtime model version unavailable",
+        "candidate_model_used": false,
+        "image_generation_used": false,
+        "is_human_reference": false,
+        "guide_sha256": "1d8fd150a48b3156844ee4fdc0a25725034c3ff8cf76a8c24f63a520b5fa9534",
+        "tool_sha256": "76083df0a2806a4d6a325898bf6fe65c08db6c6ef4a263cc3524b96a7fb293ce",
+        "parent_revision": 2,
+        "parent_truth_sha256": "63fdf6868e87ef79e5b47e60908bc913d2000278dae7edea0a8a789de5cfab3e",
+        "crop_provenance": {
+          "native_crop": [
+            332,
+            0,
+            2026,
+            935
+          ],
+          "view_size": [
+            1400,
+            773
+          ],
+          "view_sha256": "23ef78d1dc890f41d242174fcf3c217fd908c68b262f091184c23eca7234e6ff"
+        },
+        "semantic_extent": "Personne visible seulement, cheveux, vêtements et équipement porté compris ; sans les voisins, sacs portés ni prise tenue. Brouillon IA à relire.",
+        "feedback_sha256": "10f826fd2a048b359c16513f860c79a909aabafd472c0e30868b772808b423ce",
+        "appearance_guidance": [],
+        "limitation": "Dense manual visual trace; human correction and review required."
+      },
+      "ai_assisted_reference": true,
+      "independent_review": false,
+      "image": "C:\\Users\\victo\\Pictures\\photo_traite\\IMG_8429_DxO.jpg",
+      "case_id": "f1782da4c9d62204954a",
+      "split": "validation",
+      "capture_id": "472d315605133a9eb46d73b6",
+      "alternative_render_of": null,
+      "leakage_group": "Canon EOS 60D|2026-04-26",
+      "camera": "Canon EOS 60D",
+      "category_parent": null,
+      "detection_eligible": false,
+      "target_description": "Personne vue du dessus"
+    }
+  ],
+  "catalogs": {
+    "train": {
+      "path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\guided-extension-20261121T133846Z\\catalog-train.json",
+      "sha256": "8616a18e165059bd6222d8c1643ad895b30dcb1ad9fa8c3cf487a15d43c41c26",
+      "annotations": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations-guided-extension-20261121T133846Z"
+    },
+    "gestures": {
+      "path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\guided-extension-20261121T133846Z\\catalog-gestures.json",
+      "sha256": "007ad7c060e3c96df7852214814bcb82ea39dd8f70ab6f2920b4e5e30178adee",
+      "annotations": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\gestures-guided-validation-20261121T133846Z"
+    }
+  },
+  "gallery": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\guided-extension-20261121T133846Z\\index.html",
+  "train_review_status": "awaiting new reviewed masks",
+  "training_started": false,
+  "reserved_test_opened": false,
+  "limits": [
+    "Candidate separation checked on known group, capture and source fingerprints. Cross-event near duplicates still require review.",
+    "Gesture masks are saved in separate storage and imported as validation inputs only.",
+    "No suitable dedicated jetty for training in the existing shortlist."
+  ],
+  "reference_rebindings": [
+    {
+      "image": "7Y6A7618.jpg",
+      "original": "438773d39efc26f14715019deb1bce6f",
+      "observed_gesture_target": "564fd81923abfea37b3fe340453e65bd",
+      "name": "Personne 4 bleu"
+    },
+    {
+      "image": "IMG_8116.jpg",
+      "original": "2f4802a1aadafed346e0ba7dda6a7826",
+      "observed_gesture_target": "21ff38d1dfe83504558aaea87b0881e4",
+      "name": "Ciel aurore"
+    },
+    {
+      "image": "IMG_8429_DxO.jpg",
+      "original": "b03947c24c65ca37c40c0a4bba12438f",
+      "observed_gesture_target": "820a8f3860b5887f2da09f8974617e9b",
+      "name": "Personne vue du dessus"
+    }
+  ],
+  "original_worklist_sha256": "efc5fdbb45397c67a062769b4ae309d6f78a7e6a2eca66d9b29d52ade8addd0d",
+  "reference_manifest_sha256": "73a6eb1a9db7365c7827a2819b12f78ce4ebd299f206f37e7c343cef95699ce7"
+}

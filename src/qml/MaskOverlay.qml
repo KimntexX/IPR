@@ -121,12 +121,59 @@ Item {
         live = ({})
     }
 
+    // Source picking uses the whole displayed photo, not just a small handle.
+    MouseArea {
+        objectName: "retouchSourcePicker"
+        anchors.fill: parent
+        enabled: root.kind === "point" && !!root.shape.pickAnywhere
+        visible: enabled
+        acceptedButtons: Qt.LeftButton
+        preventStealing: true
+        cursorShape: Qt.CrossCursor
+        onClicked: (mouse) => {
+            if (mouse.x < root.imageX || mouse.x > root.imageX + root.imageWidth
+                    || mouse.y < root.imageY || mouse.y > root.imageY + root.imageHeight)
+                return
+            const p = root.toCanvas(mouse.x, mouse.y)
+            if (Number.isFinite(p.x) && Number.isFinite(p.y))
+                root.shapeEdited({ center: [p.x, p.y] })
+        }
+    }
+
+    Canvas {
+        id: retouchGuides
+        objectName: "retouchSourceGuides"
+        anchors.fill: parent
+        visible: !!root.shape && !!root.shape.source && !!root.shape.target
+        readonly property var watched: [root.shape, root.live, root.dragging, root.imageX, root.imageY,
+            root.imageWidth, root.imageHeight, root.cropX, root.cropY, root.cropWidth, root.cropHeight]
+        onWatchedChanged: requestPaint()
+        onPaint: {
+            const c = getContext("2d"); c.reset()
+            if (!visible) return
+            const source = root.kind === "point" ? root.centerPoint : root.shape.source
+            const a = root.screenPoint(Qt.point(root.shape.target[0], root.shape.target[1]))
+            const b = root.screenPoint(Qt.point(source[0], source[1]))
+            if (![a.x, a.y, b.x, b.y].every(Number.isFinite)) return
+            c.strokeStyle = "#ffffff"; c.lineWidth = 1
+            c.beginPath(); c.moveTo(a.x, a.y); c.lineTo(b.x, b.y); c.stroke()
+            c.font = "bold 12px sans-serif"
+            for (const marker of [{ p: a, label: qsTr("Cible") }, { p: b, label: qsTr("Source") }]) {
+                c.beginPath(); c.arc(marker.p.x, marker.p.y, 9, 0, 2*Math.PI); c.stroke()
+                const x = Math.max(0, Math.min(width - 65, marker.p.x + 12))
+                const y = Math.max(0, Math.min(height - 22, marker.p.y - 22))
+                c.fillStyle = "#202020"; c.fillRect(x, y, 65, 20)
+                c.fillStyle = "#ffffff"; c.fillText(marker.label, x + 4, y + 14)
+            }
+        }
+    }
+
     // A brush: the stroke follows the hand, and goes to the engine at the release.
     MouseArea {
         id: painter
         objectName: "maskPainter"
         anchors.fill: parent
-        enabled: root.kind === "brush"
+        enabled: root.kind === "brush" || root.kind === "polygon"
         visible: enabled
         acceptedButtons: Qt.LeftButton
         hoverEnabled: true
@@ -148,7 +195,7 @@ Item {
             }
             points = []
             stroke.requestPaint()
-            if (flat.length > 0)
+            if (flat.length >= (root.kind === "polygon" ? 6 : 2))
                 root.strokeDrawn(flat)
         }
         onCanceled: { points = []; stroke.requestPaint() }
@@ -157,7 +204,7 @@ Item {
         id: stroke
         objectName: "maskStroke"
         anchors.fill: parent
-        visible: root.kind === "brush"
+        visible: root.kind === "brush" || root.kind === "polygon"
         onPaint: {
             const c = getContext("2d")
             c.reset()
@@ -165,13 +212,15 @@ Item {
             const radius = root.brushSize * Math.max(root.canvasWidth, root.canvasHeight)
             if (points.length > 0) {
                 c.strokeStyle = "rgba(255, 255, 255, 0.45)"
-                c.lineWidth = 2 * radius
+                c.lineWidth = root.kind === "polygon" ? 2 : 2 * radius
                 c.lineCap = "round"
                 c.lineJoin = "round"
                 c.beginPath()
                 c.moveTo(points[0].x, points[0].y)
                 for (let i = 1; i < points.length; ++i)
                     c.lineTo(points[i].x, points[i].y)
+                if (root.kind === "polygon" && points.length > 2)
+                    c.closePath()
                 if (points.length === 1)
                     c.lineTo(points[0].x + 0.01, points[0].y)
                 c.stroke()

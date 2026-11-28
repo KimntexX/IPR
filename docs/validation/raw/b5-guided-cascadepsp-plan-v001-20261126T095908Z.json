@@ -1,0 +1,70 @@
+{
+    "schema_version":  1,
+    "created_utc":  "20261126T095908Z",
+    "assets":  "build-patch_detection/guided-cascadepsp-20261126T095908Z",
+    "weights":  "build-patch_detection/models/CascadePSP-v1.0/model",
+    "hashes":  {
+                   "docs/validation/raw/b5-guided-cutout-completion-tonal-edges-plan-v001-20261125T130517Z.json":  "1dcf85ed6b66527c5984217e9ec347a27ceb864c80b739304f2e941633c8f9ef",
+                   "docs/validation/raw/b5-guided-cutout-confirmation-plan-v001-20261124T124510Z.json":  "205648eb9d798760c40f5e883f0bcae76814283d566c3e53d30407948819aacf",
+                   "build-patch_detection/native-refine-cmake/Release/guideRefinementProbe.exe":  "ca38a828540f05146930b472191c4911550d582308005df3caf40810f57542cd",
+                   "build-patch_detection/native-refine-cmake/9539-diagnostic-guide.bin":  "edd77b7bf95f42d682cdb09bead8b9f07fe04535408776524a30ee3aee989d9d",
+                   "build-patch_detection/native-refine-cmake/9539-diagnostic-rgb8.bin":  "c7e1548fde537595566e83c3ddb3e5e6f3c8e329fee57ba88ff795c9ae7edbb7",
+                   "build-patch_detection/models/sam2.1_hiera_tiny.pt":  "7402e0d864fa82708a20fbd15bc84245c2f26dff0eb43a4b5b93452deb34be69",
+                   "tests/study_guided_sam_mask.py":  "db2b15f0f57acbf3768149e0a8005cb8ee5607ba5ecc2966792152a98bc0a106",
+                   "tests/guided_cutout_completion.py":  "f0af251dfd872a733303f656d9cdaca0ee34d3f571618e5051b39cef8bcbec08",
+                   "tests/evaluate_guided_cutout_confirmation.py":  "bc30adea1d625fafbd8f42ccc218c16fa188a07e6ea262298d4379668321cef2",
+                   "tests/study_guided_cutout_cnn.py":  "0d2aa5ea785c0329a359d708655c9c929f1642a5d6e847a29b3a0763906ab99a",
+                   "build-patch_detection/native-refine-cmake/9539-arm-reference-draft.png":  "575bbed66705fb099ae66c1117fe52e8d66da7c64c70210858bf9ab8adbd6e74",
+                   "build-patch_detection/native-refine-cmake/9539-diagnostic-ipr.bin":  "015ffcfd029cd4024bbfa76748320f7685a79ee256b1b7b36e07be75dda27273",
+                   "build-patch_detection/guided-sam-adaptation-20261125T132910Z/decoder-1024.pt":  "f757587baa128a8903d1e1c0021160b4e1858539c93eb30d9090877fc5bceaa3",
+                   "tests/study_guided_sam_arm.py":  "64da83ac9d6ac23a782fd24626010bc80f18e68488e5eb6fbcbd4e629a1a2564",
+                   "tests/study_guided_sam_tiles.py":  "ef30185a5748fc8aad93384fb5ce37b7336e3da02ad1bc7623335f5897077846",
+                   "docs/validation/raw/b5-guided-sam-tiles-result-v001-20261125T131904Z.json":  "41fb3be75f9223c7f0f40c46334c4478383c43bc44223f2cb96c34a5d5a20754",
+                   "tests/study_guided_sam_protection.py":  "bf0f60ca9dac26bba67638177c85c3eb3fa8ea1b1f991acbbaaa927a28108aac",
+                   "tests/study_guided_sam_details.py":  "078c6ab4ce9a07c050a7b2545a24504bb34da8c1cbff2db1047c8cb4353c2f52",
+                   "tests/study_guided_sam_edge_points.py":  "f77b07ac34447983b81e70038098d14e30d70faf5d89b87d532f20ed8c00d992",
+                   "build-patch_detection/models/CascadePSP-v1.0/model":  "60826ace3385961cdf8608abbdf1234cd22379303b97edf96f18d67bba769cfa",
+                   "build-patch_detection/models/CascadePSP-v1.0/source.zip":  "898cc27ab2551754750381c23cf5adb374d19dcb5ec7fbafad1581da9d4bc031",
+                   "build-patch_detection/models/CascadePSP-v1.0/CascadePSP-1.0/LICENSE":  "2a522e552374cf3e5df6db95502257e538daa276a237409c9a4ff4008a88c840",
+                   "docs/validation/raw/b5-guided-sam-edge-points-result-v001-20261125T225825Z.json":  "3dfa469e8883030f22f22120957e58e949decd3fdf1354bf1c2d0e2fde7f1769",
+                   "tests/study_guided_cascadepsp.py":  "7bfa9f587e0f6230227a44b2920c64959c8bf4e5fac1b5ec100b8ecea0161041",
+                   "build-patch_detection/models/CascadePSP-v1.0/CascadePSP-1.0/segmentation-refinement/segmentation_refinement/eval_helper.py":  "fb3dbe9dbf96da1d05359bfc1bc1930d4498b0403305bbb51698d80b995248dd",
+                   "build-patch_detection/models/CascadePSP-v1.0/CascadePSP-1.0/segmentation-refinement/segmentation_refinement/models/psp/pspnet.py":  "0e79e79dc449a1fbe7c007a14c42826b0f5c9e120c9ed824f1817cd48f941ce5",
+                   "build-patch_detection/models/CascadePSP-v1.0/CascadePSP-1.0/segmentation-refinement/segmentation_refinement/models/psp/extractors.py":  "c8187e9035554e912240288f894321af65a9cc711a1b4b1c7a85432d5492f322"
+               },
+    "confirmation":  "docs/validation/raw/b5-guided-cutout-confirmation-plan-v001-20261124T124510Z.json",
+    "probe":  "build-patch_detection/native-refine-cmake/Release/guideRefinementProbe.exe",
+    "diagnostic":  {
+                       "crop":  [
+                                    1980,
+                                    1540,
+                                    4200,
+                                    3070
+                                ],
+                       "view":  [
+                                    2380,
+                                    1820,
+                                    3986,
+                                    2800
+                                ],
+                       "rgb":  "build-patch_detection/native-refine-cmake/9539-diagnostic-rgb8.bin",
+                       "guide":  "build-patch_detection/native-refine-cmake/9539-diagnostic-guide.bin",
+                       "ipr":  "build-patch_detection/native-refine-cmake/9539-diagnostic-ipr.bin"
+                   },
+    "max_seconds":  1800,
+    "selection":  "Development only. Official CascadePSP v1.0 weights evaluated directly on each frozen gesture, same geometry as SAM, global and global-local, with no external inference or downloads during the run.",
+    "draft":  "build-patch_detection/native-refine-cmake/9539-arm-reference-draft.png",
+    "arm_focus_xyxy":  [
+                           115,
+                           105,
+                           605,
+                           533
+                       ],
+    "tiles_baseline":  "docs/validation/raw/b5-guided-sam-tiles-result-v001-20261125T131904Z.json",
+    "thin_radius":  5,
+    "package":  "build-patch_detection/models/CascadePSP-v1.0/CascadePSP-1.0/segmentation-refinement/segmentation_refinement",
+    "sam_baseline":  "docs/validation/raw/b5-guided-sam-edge-points-result-v001-20261125T225825Z.json",
+    "side":  704,
+    "upstream_release":  "https://github.com/hkchengrex/CascadePSP/releases/tag/v1.0",
+    "declared_license":  "MIT"
+}

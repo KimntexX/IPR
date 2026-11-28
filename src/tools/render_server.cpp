@@ -41,6 +41,9 @@
 //     optional "geometry":{"rotation","vertical","horizontal","aspect","scale","offsetX",
 //     "offsetY","quarterTurns","flipHorizontal","flipVertical","crop":[x,y,w,h]} on top of
 //     the state; its absent fields stay neutral
+//   {"op":"working-rgb","source":FILE,"rect":[x,y,w,h],"lensCorrection":true,
+//    "chromaticAberration":false,"profile":PATH} -> little-endian float RGB,
+//    linear Rec.2020, before user adjustments. The rectangle is in source coordinates.
 //   {"op":"quit"}
 // An error answers {"ok":false,"error":...} and the server keeps serving.
 // Diagnostics go to stderr; stdout carries only the protocol.
@@ -102,6 +105,45 @@ private:
     QString primarySource_;
     std::optional<LoadResult> primary_, extra_;
 };
+
+void workingRgb(Masters &masters, const QJsonObject &request)
+{
+    const QString source = request.value("source").toString();
+    require(QFileInfo(source).isFile(), "Missing source: " + source);
+    const auto rect = request.value("rect").toArray();
+    require(rect.size() == 4, "Expected a source rectangle");
+    const int x = rect[0].toInt(-1), y = rect[1].toInt(-1);
+    const int width = rect[2].toInt(-1), height = rect[3].toInt(-1);
+    require(x >= 0 && y >= 0 && width > 0 && height > 0, "Invalid source rectangle");
+    Decode decode;
+    decode.lensCorrection = request.value("lensCorrection").toBool();
+    decode.chromaticAberration = request.value("chromaticAberration").toBool();
+    if (request.contains("profile")) {
+        decode.dcpProfile = request.value("profile").toString();
+        require(QFileInfo(decode.dcpProfile).isFile(), "Missing profile: " + decode.dcpProfile);
+    }
+    const auto &master = masters.get(source, decode);
+    const auto &image = master.image.linearRgba;
+    require(!image.empty() && image.depth() == ipr::Depth::F32 && image.channels() == 4,
+            "Source has no float working image");
+    require(qint64(x) + width <= image.width() && qint64(y) + height <= image.height(),
+            "Source rectangle is out of bounds");
+    std::vector<float> pixels(size_t(width) * size_t(height) * 3);
+    for (int row = 0; row < height; ++row) {
+        const ipr::Vec4f *values = image.row<ipr::Vec4f>(y+row) + x;
+        float *dest = pixels.data() + size_t(width)*size_t(row)*3;
+        for (int col = 0; col < width; ++col)
+            std::copy_n(&values[col][0], 3, dest + size_t(col)*3);
+    }
+    static_assert(Q_BYTE_ORDER == Q_LITTLE_ENDIAN && sizeof(float) == 4,
+                  "The protocol uses little-endian 32-bit float");
+    const auto declared = declaration(master, neutral(master), source, "analysis", "working-rgb", 0, {});
+    send({{"ok", true}, {"width", width}, {"height", height}, {"channels", 3},
+          {"dtype", "<f4"}, {"color_space", "Rec.2020 linear D65"},
+          {"source_width", image.width()}, {"source_height", image.height()},
+          {"bytes", qint64(pixels.size() * sizeof(float))}, {"declaration", declared}},
+         reinterpret_cast<const char *>(pixels.data()), pixels.size() * sizeof(float));
+}
 
 void render(Masters &masters, const QJsonObject &request)
 {
@@ -302,6 +344,7 @@ int main(int argc, char **argv)
             if (op == "quit") return 0;
             if (op == "list") send(list(request.value("base").toString(), request.value("group").toString()));
             else if (op == "render") render(masters, request);
+            else if (op == "working-rgb") workingRgb(masters, request);
             else require(false, "Unknown op: " + op);
         } catch (const std::exception &error) {
             line.clear();

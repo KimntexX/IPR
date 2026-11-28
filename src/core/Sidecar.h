@@ -17,7 +17,10 @@
 // save rewrites them at the current format. A file of a newer format is read but
 // never overwritten.
 namespace Sidecar {
-inline constexpr int FormatVersion = 13;
+// 14 was given twice on separate branches (retouch targets in photo geometry; polygon and
+// raster correction masks) and 15 added model masks: every field is read by name, so 16
+// reads all of them and writes their union.
+inline constexpr int FormatVersion = 16;
 
 // Where a sidecar stands against this IPR.
 enum class Format { Current, Older, Newer };

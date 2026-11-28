@@ -226,10 +226,12 @@ bool write(const QString &fileName, const Document &document)
     if (!document.history.isEmpty())
         map.insert(QStringLiteral("history"),
                    qCompress(QCborValue(document.history.toCbor()).toCbor()));
+    const QByteArray bytes = QCborValue(QCborKnownTags::Signature, map).toCbor();
+    if (bytes.size() > MaxBytes)
+        return false;
     QSaveFile file(path(fileName));
     if (!file.open(QIODevice::WriteOnly))
         return false;
-    const QByteArray bytes = QCborValue(QCborKnownTags::Signature, map).toCbor();
     return file.write(bytes) == bytes.size() && file.commit();
 }
 }

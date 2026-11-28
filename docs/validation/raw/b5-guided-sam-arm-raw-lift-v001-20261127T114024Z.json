@@ -1,0 +1,446 @@
+{
+  "schema_version": 1,
+  "created_utc": "20261127T114024Z",
+  "script_sha256": "80aee87a7dda3b9ea76e2a025dd1bd8f9873b90380e971d907a5b848c5ac098b",
+  "export_plan_sha256": "19e44607008a79af82a00eaea82cb4ee6a9aabc4b043bdd92abef3c9d907a271",
+  "arm_plan_sha256": "d77ba5dba37ea6f91a93c7978cbfe4dc224007bec842a7b797db97fa0569706a",
+  "neutral_witness_sha256": "5bb4eb704a392d0c5b2d7251184ab5516a18d049167909a82873f614108e4bc6",
+  "declaration": {
+    "chromatic_aberration_applied": false,
+    "created_at_utc": "2026-11-27T11:40:15.112Z",
+    "dcp_profile": "Canon EOS R6 Mark III Camera Neutral",
+    "executable_sha256": "bdec1ad733bbe014c071f9028dcaa17f6a177d6f86df16a003656af50ef5c653",
+    "feature": "working-rgb",
+    "group": "analysis",
+    "ipr_test_schema": 1,
+    "lcp_profile": "Canon (Canon RF 24-105mm F2.8 L IS USM Z) - RAW",
+    "lcp_sha256": "31113b856ac473b71b549dd85d93ce14217d5207c1136df3601e46036355243d",
+    "lens_geometry_applied": true,
+    "lens_vignetting_applied": true,
+    "qt_version": "6.11.2",
+    "raw_normalization": true,
+    "reference": "",
+    "scene": "6V1A9539",
+    "settings": {
+      "automaticWhiteBalance": false,
+      "blacks": 0,
+      "blur": 0,
+      "clarity": 0,
+      "contrast": 0,
+      "dehaze": 0,
+      "denoiseChrominance": 0,
+      "denoiseLuminance": 0,
+      "exposure": 0,
+      "grading": [
+        {
+          "hue": 0,
+          "luminance": 0,
+          "saturation": 0
+        },
+        {
+          "hue": 0,
+          "luminance": 0,
+          "saturation": 0
+        },
+        {
+          "hue": 0,
+          "luminance": 0,
+          "saturation": 0
+        },
+        {
+          "hue": 0,
+          "luminance": 0,
+          "saturation": 0
+        }
+      ],
+      "gradingBalance": 0,
+      "gradingBlending": 50,
+      "grain": 0,
+      "grayscale": false,
+      "highlights": 0,
+      "mixerHue": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mixerLuminance": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mixerSaturation": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "saturation": 0,
+      "shadows": 0,
+      "sharpeningAmount": 0,
+      "sharpeningMasking": 0,
+      "sharpeningRadius": 1,
+      "temperature": 4924,
+      "texture": 0,
+      "tint": 0,
+      "toneCurves": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "vibrance": 0,
+      "whites": 0
+    },
+    "source_sha256": "8f97ae28841779db992572f31e4de7482c9bd123eaa4bee79967a6be74d631bf",
+    "value": 0
+  },
+  "luma_gain": "log1p(k * Y) / (Y * log1p(k)); preserves linear RGB ratios before clipping",
+  "tonal_rect_xywh": [
+    2380,
+    1820,
+    1606,
+    980
+  ],
+  "feather_px": 96,
+  "k_values": [
+    8,
+    64
+  ],
+  "provisional_reference": true,
+  "before": {
+    "false_added": 9937,
+    "missing": 9229
+  },
+  "variants": {
+    "original": {
+      "family": {
+        "official_0": {
+          "false_added": 8195,
+          "missing": 270,
+          "reduction": 0.5583324637378692,
+          "recovered_foreground": 8959,
+          "additional_background": -1742
+        },
+        "multimask_0": {
+          "false_added": 7923,
+          "missing": 767,
+          "reduction": 0.5465929249713033,
+          "recovered_foreground": 8462,
+          "additional_background": -2014
+        },
+        "multimask_1": {
+          "false_added": 9312,
+          "missing": 248,
+          "reduction": 0.5012000417405823,
+          "recovered_foreground": 8981,
+          "additional_background": -625
+        },
+        "multimask_2": {
+          "false_added": 9357,
+          "missing": 96,
+          "reduction": 0.5067828446206825,
+          "recovered_foreground": 9133,
+          "additional_background": -580
+        },
+        "weak_mask_0": {
+          "false_added": 3375,
+          "missing": 954,
+          "reduction": 0.7741312741312741,
+          "recovered_foreground": 8275,
+          "additional_background": -6562
+        },
+        "weak_mask_1": {
+          "false_added": 7250,
+          "missing": 135,
+          "reduction": 0.614682249817385,
+          "recovered_foreground": 9094,
+          "additional_background": -2687
+        },
+        "weak_mask_2": {
+          "false_added": 9170,
+          "missing": 114,
+          "reduction": 0.5156005426275696,
+          "recovered_foreground": 9115,
+          "additional_background": -767
+        },
+        "foreground_only_0": {
+          "false_added": 4709,
+          "missing": 561,
+          "reduction": 0.7250339142231034,
+          "recovered_foreground": 8668,
+          "additional_background": -5228
+        },
+        "foreground_only_1": {
+          "false_added": 16359,
+          "missing": 5,
+          "reduction": 0.14619638943963267,
+          "recovered_foreground": 9224,
+          "additional_background": 6422
+        },
+        "foreground_only_2": {
+          "false_added": 11092,
+          "missing": 57,
+          "reduction": 0.4182928101847021,
+          "recovered_foreground": 9172,
+          "additional_background": 1155
+        }
+      }
+    },
+    "raw_shadow_8": {
+      "family": {
+        "official_0": {
+          "false_added": 5023,
+          "missing": 320,
+          "reduction": 0.721225086089951,
+          "recovered_foreground": 8909,
+          "additional_background": -4914
+        },
+        "multimask_0": {
+          "false_added": 5198,
+          "missing": 784,
+          "reduction": 0.6878847959929041,
+          "recovered_foreground": 8445,
+          "additional_background": -4739
+        },
+        "multimask_1": {
+          "false_added": 6643,
+          "missing": 328,
+          "reduction": 0.6362830011478661,
+          "recovered_foreground": 8901,
+          "additional_background": -3294
+        },
+        "multimask_2": {
+          "false_added": 6242,
+          "missing": 108,
+          "reduction": 0.6686841281435876,
+          "recovered_foreground": 9121,
+          "additional_background": -3695
+        },
+        "weak_mask_0": {
+          "false_added": 940,
+          "missing": 1077,
+          "reduction": 0.8947615569237191,
+          "recovered_foreground": 8152,
+          "additional_background": -8997
+        },
+        "weak_mask_1": {
+          "false_added": 4332,
+          "missing": 150,
+          "reduction": 0.7661483877700094,
+          "recovered_foreground": 9079,
+          "additional_background": -5605
+        },
+        "weak_mask_2": {
+          "false_added": 5085,
+          "missing": 136,
+          "reduction": 0.7275905248878222,
+          "recovered_foreground": 9093,
+          "additional_background": -4852
+        },
+        "foreground_only_0": {
+          "false_added": 1414,
+          "missing": 681,
+          "reduction": 0.8906918501513096,
+          "recovered_foreground": 8548,
+          "additional_background": -8523
+        },
+        "foreground_only_1": {
+          "false_added": 15797,
+          "missing": 6,
+          "reduction": 0.17546697276427006,
+          "recovered_foreground": 9223,
+          "additional_background": 5860
+        },
+        "foreground_only_2": {
+          "false_added": 6834,
+          "missing": 69,
+          "reduction": 0.6398309506417614,
+          "recovered_foreground": 9160,
+          "additional_background": -3103
+        }
+      },
+      "official_0_supported_removal": {
+        "false_added": 5019,
+        "missing": 321,
+        "reduction": 0.7213816132735051,
+        "recovered_foreground": 8908,
+        "additional_background": -4918,
+        "brackets": {
+          "horizontal": {
+            "brackets": 367,
+            "wrong_endpoint": 223,
+            "extra_crossings": 0,
+            "single_crossing": 144,
+            "median_unknown_width_px": 16
+          },
+          "vertical": {
+            "brackets": 380,
+            "wrong_endpoint": 238,
+            "extra_crossings": 0,
+            "single_crossing": 142,
+            "median_unknown_width_px": 16.0
+          }
+        }
+      },
+      "weak_mask_0_supported_removal": {
+        "false_added": 940,
+        "missing": 1086,
+        "reduction": 0.8942919753730565,
+        "recovered_foreground": 8143,
+        "additional_background": -8997,
+        "brackets": {
+          "horizontal": {
+            "brackets": 367,
+            "wrong_endpoint": 196,
+            "extra_crossings": 0,
+            "single_crossing": 171,
+            "median_unknown_width_px": 16
+          },
+          "vertical": {
+            "brackets": 380,
+            "wrong_endpoint": 230,
+            "extra_crossings": 0,
+            "single_crossing": 150,
+            "median_unknown_width_px": 16.0
+          }
+        }
+      }
+    },
+    "raw_shadow_64": {
+      "family": {
+        "official_0": {
+          "false_added": 2293,
+          "missing": 521,
+          "reduction": 0.8531775018261505,
+          "recovered_foreground": 8708,
+          "additional_background": -7644
+        },
+        "multimask_0": {
+          "false_added": 2097,
+          "missing": 987,
+          "reduction": 0.8390900553062716,
+          "recovered_foreground": 8242,
+          "additional_background": -7840
+        },
+        "multimask_1": {
+          "false_added": 2525,
+          "missing": 514,
+          "reduction": 0.8414379630595846,
+          "recovered_foreground": 8715,
+          "additional_background": -7412
+        },
+        "multimask_2": {
+          "false_added": 3070,
+          "missing": 161,
+          "reduction": 0.8314202233121152,
+          "recovered_foreground": 9068,
+          "additional_background": -6867
+        },
+        "weak_mask_0": {
+          "false_added": 720,
+          "missing": 1404,
+          "reduction": 0.8891787540436189,
+          "recovered_foreground": 7825,
+          "additional_background": -9217
+        },
+        "weak_mask_1": {
+          "false_added": 2934,
+          "missing": 245,
+          "reduction": 0.8341333611603882,
+          "recovered_foreground": 8984,
+          "additional_background": -7003
+        },
+        "weak_mask_2": {
+          "false_added": 2436,
+          "missing": 221,
+          "reduction": 0.8613690910988209,
+          "recovered_foreground": 9008,
+          "additional_background": -7501
+        },
+        "foreground_only_0": {
+          "false_added": 932,
+          "missing": 983,
+          "reduction": 0.9000834811645623,
+          "recovered_foreground": 8246,
+          "additional_background": -9005
+        },
+        "foreground_only_1": {
+          "false_added": 7029,
+          "missing": 48,
+          "reduction": 0.6307523739956172,
+          "recovered_foreground": 9181,
+          "additional_background": -2908
+        },
+        "foreground_only_2": {
+          "false_added": 2798,
+          "missing": 135,
+          "reduction": 0.8469685902118335,
+          "recovered_foreground": 9094,
+          "additional_background": -7139
+        }
+      },
+      "official_0_supported_removal": {
+        "false_added": 2293,
+        "missing": 521,
+        "reduction": 0.8531775018261505,
+        "recovered_foreground": 8708,
+        "additional_background": -7644,
+        "brackets": {
+          "horizontal": {
+            "brackets": 367,
+            "wrong_endpoint": 234,
+            "extra_crossings": 0,
+            "single_crossing": 133,
+            "median_unknown_width_px": 16
+          },
+          "vertical": {
+            "brackets": 380,
+            "wrong_endpoint": 250,
+            "extra_crossings": 0,
+            "single_crossing": 130,
+            "median_unknown_width_px": 16.0
+          }
+        }
+      },
+      "weak_mask_0_supported_removal": {
+        "false_added": 719,
+        "missing": 1421,
+        "reduction": 0.8883439423979964,
+        "recovered_foreground": 7808,
+        "additional_background": -9218,
+        "brackets": {
+          "horizontal": {
+            "brackets": 367,
+            "wrong_endpoint": 195,
+            "extra_crossings": 0,
+            "single_crossing": 172,
+            "median_unknown_width_px": 16
+          },
+          "vertical": {
+            "brackets": 380,
+            "wrong_endpoint": 231,
+            "extra_crossings": 0,
+            "single_crossing": 149,
+            "median_unknown_width_px": 16.0
+          }
+        }
+      }
+    }
+  },
+  "reserved_test_opened": false,
+  "seconds": 53.139359800028615
+}

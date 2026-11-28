@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-11-19T13:07:01.241476+00:00",
+  "purpose": "First frozen from-scratch convolutional pilot, last checkpoint only; two seeds, no hyperparameter search",
+  "manifest": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\docs\\validation\\raw\\b5-conv-pilot-input-v001-20261119T125017Z.json",
+  "manifest_sha256": "6ee993b24615df5c22c9874bfa6d02247354232b638e39a8d8346653bc81c328",
+  "seed": 2718,
+  "steps": 1024,
+  "side": 512,
+  "threads": 4,
+  "device": "cpu",
+  "precision": "float32",
+  "learning_rate": 0.001,
+  "optimizer": "Adam defaults except LR",
+  "batch_size": 1,
+  "augmentation": "none in first control",
+  "evaluation_steps": [
+    128,
+    256,
+    512,
+    768
+  ],
+  "sampler": "one capture per shuffled cycle then one of its objects",
+  "input_guides": "all frozen user guides, no oracle correction",
+  "loss": "0.5 BCE+0.5 soft Dice, ignore128",
+  "validation": "12 references, initial/milestones/last; report object/photo/session aggregates, no selected checkpoint",
+  "baseline_policy": "Fixed range witnesses and approved SAM2.1 tiny on identical 512 letterboxed inputs/points; no extra weights",
+  "qualification": "Exploratory only: 13 photos, no final-test access; no native-IoU or broad generalization claim",
+  "max_wall_seconds": 1800,
+  "max_rss_bytes": 3221225472,
+  "asset_directory": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\seed-2718-20261119T130701Z",
+  "cancel_flag": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\cancel.flag",
+  "code_sha256": {
+    "study_conv_segmentation.py": "13f280a1a636916728e65a1ae3c131627effea4634e6e6e8f9c0db5fb7e85f98",
+    "conv_segmentation_data.py": "42d32dd5d7f2d458bba15a8f17ae86406b3f6d900cb25ffffe3ee95ab6002532",
+    "prompted_conv_segmenter.py": "292c397adb3c85ef7994541bfa0a42cdeae764e2a846c138ab764f4ada478df1"
+  }
+}
