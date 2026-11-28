@@ -29,6 +29,8 @@ src/README.md
 src/app/
 src/cache/
 src/core/
+src/detect/GuideRefinement.h
+src/detect/GuideRefinement.cpp
 src/editor/
 src/profiles/
 src/providers/

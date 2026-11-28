@@ -1,0 +1,1368 @@
+{
+  "schema_version": 1,
+  "data_version": "v001",
+  "campaign": "b5-manual-annotations",
+  "created_utc": "2026-11-16T10:56:34.095702+00:00",
+  "manifest_sha256": "30173fdfb83d314b8ab02acff0d259169f0656556372df02c81682bf3593a615",
+  "probe_sha256": "cc729144d4b1991c10e8b2d712b902a874cfed91c934557f653badf9ffe5ad23",
+  "model_sha256": "7402e0d864fa82708a20fbd15bc84245c2f26dff0eb43a4b5b93452deb34be69",
+  "reserve_opened": false,
+  "model": {
+    "torch": "2.9.1+cpu",
+    "torchvision": "0.24.1+cpu",
+    "sam2": "1.0",
+    "config": "configs/sam2.1/sam2.1_hiera_t.yaml",
+    "config_sha256": "9eb1c5e9db577925464492ccbbf6810731bcbbde31325fb8d297d78c3eb5d9dc",
+    "predictor_source_sha256": "edd7281ec91bea1c5c9ee498b09c823b534fe31e36fc3dfbe7696e6d7a216bef",
+    "postprocessing": false,
+    "hole_and_sprinkle_area": 0
+  },
+  "model_load_ms": 5153.1295999884605,
+  "environment": {
+    "python": "3.14.3",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "numpy": "2.5.4",
+    "threads": 8,
+    "model_device": "cpu",
+    "model_precision": "float32",
+    "available_memory_at_start_bytes": 5013684224
+  },
+  "witness": {
+    "luma_half_width": 0.08,
+    "chroma_radius": 0.12,
+    "domain": "linear sRGB",
+    "topology": "4-connected components touching positive seeds"
+  },
+  "limits": [
+    "No quality score without human/synthetic truth",
+    "Three cached model calls per case, one witness call; not an IPR latency qualification",
+    "Range witness is a bench reference, not production IPR parity",
+    "SAM default hole/sprinkle correction disabled",
+    "Manifest partitions are declarations, not yet a qualified independent corpus"
+  ],
+  "records": [
+    {
+      "case_id": "028bffd6c10b48af98a61693dd07decf",
+      "mode": "luminance",
+      "image_name": "IMG_3875.JPG",
+      "image_sha256": "a7bb8642b804399ad7a4252a25bf114f3a21a8b20635a996a358b4417d75c0d7",
+      "oriented_source_size": [
+        5184,
+        3456
+      ],
+      "analysis_size": [
+        1024,
+        683
+      ],
+      "color": "Untagged rendered image assumed sRGB; not a RAW pipeline qualification",
+      "input_icc_sha256": null,
+      "session": "Canon EOS 60D|2025-01-11",
+      "camera": "Canon EOS 60D",
+      "split": "development",
+      "difficulty": "fond-simple",
+      "diagnostic_target": "Humain",
+      "points": [
+        [
+          0.7729296527159395,
+          0.6059661620658949
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "prepare_ms": null,
+      "predict_ms": 59.54869999550283,
+      "predict_samples_ms": [
+        59.54869999550283
+      ],
+      "foreground_fraction": 0.0061839426244509514,
+      "process_rss_bytes": 849002496,
+      "process_peak_wset_bytes": 1151533056,
+      "metrics": {
+        "iou": 0.046378210283630907,
+        "boundary_f": 0,
+        "valid_pixels": 699392,
+        "boundary_radius_px": 2
+      },
+      "truth_sha256": "bd4d1f3edcc12a083266c05538dc38e4cf582662f4fea928ff07f051b5f48b37"
+    },
+    {
+      "case_id": "028bffd6c10b48af98a61693dd07decf",
+      "mode": "color",
+      "image_name": "IMG_3875.JPG",
+      "image_sha256": "a7bb8642b804399ad7a4252a25bf114f3a21a8b20635a996a358b4417d75c0d7",
+      "oriented_source_size": [
+        5184,
+        3456
+      ],
+      "analysis_size": [
+        1024,
+        683
+      ],
+      "color": "Untagged rendered image assumed sRGB; not a RAW pipeline qualification",
+      "input_icc_sha256": null,
+      "session": "Canon EOS 60D|2025-01-11",
+      "camera": "Canon EOS 60D",
+      "split": "development",
+      "difficulty": "fond-simple",
+      "diagnostic_target": "Humain",
+      "points": [
+        [
+          0.7729296527159395,
+          0.6059661620658949
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "prepare_ms": null,
+      "predict_ms": 490.290499990806,
+      "predict_samples_ms": [
+        490.290499990806
+      ],
+      "foreground_fraction": 0.4058710994692533,
+      "process_rss_bytes": 853909504,
+      "process_peak_wset_bytes": 1151533056,
+      "metrics": {
+        "iou": 0.12921752045130613,
+        "boundary_f": 0.029752887309763127,
+        "valid_pixels": 699392,
+        "boundary_radius_px": 2
+      },
+      "truth_sha256": "bd4d1f3edcc12a083266c05538dc38e4cf582662f4fea928ff07f051b5f48b37"
+    },
+    {
+      "case_id": "028bffd6c10b48af98a61693dd07decf",
+      "mode": "combined",
+      "image_name": "IMG_3875.JPG",
+      "image_sha256": "a7bb8642b804399ad7a4252a25bf114f3a21a8b20635a996a358b4417d75c0d7",
+      "oriented_source_size": [
+        5184,
+        3456
+      ],
+      "analysis_size": [
+        1024,
+        683
+      ],
+      "color": "Untagged rendered image assumed sRGB; not a RAW pipeline qualification",
+      "input_icc_sha256": null,
+      "session": "Canon EOS 60D|2025-01-11",
+      "camera": "Canon EOS 60D",
+      "split": "development",
+      "difficulty": "fond-simple",
+      "diagnostic_target": "Humain",
+      "points": [
+        [
+          0.7729296527159395,
+          0.6059661620658949
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "prepare_ms": null,
+      "predict_ms": 51.43549997592345,
+      "predict_samples_ms": [
+        51.43549997592345
+      ],
+      "foreground_fraction": 0.0061467674780380675,
+      "process_rss_bytes": 854622208,
+      "process_peak_wset_bytes": 1151533056,
+      "metrics": {
+        "iou": 0.046099404857648386,
+        "boundary_f": 0,
+        "valid_pixels": 699392,
+        "boundary_radius_px": 2
+      },
+      "truth_sha256": "bd4d1f3edcc12a083266c05538dc38e4cf582662f4fea928ff07f051b5f48b37"
+    },
+    {
+      "case_id": "028bffd6c10b48af98a61693dd07decf",
+      "mode": "sam21_tiny",
+      "image_name": "IMG_3875.JPG",
+      "image_sha256": "a7bb8642b804399ad7a4252a25bf114f3a21a8b20635a996a358b4417d75c0d7",
+      "oriented_source_size": [
+        5184,
+        3456
+      ],
+      "analysis_size": [
+        1024,
+        683
+      ],
+      "color": "Untagged rendered image assumed sRGB; not a RAW pipeline qualification",
+      "input_icc_sha256": null,
+      "session": "Canon EOS 60D|2025-01-11",
+      "camera": "Canon EOS 60D",
+      "split": "development",
+      "difficulty": "fond-simple",
+      "diagnostic_target": "Humain",
+      "points": [
+        [
+          0.7729296527159395,
+          0.6059661620658949
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "prepare_ms": 1201.5551999793388,
+      "predict_ms": 25.462099991273135,
+      "predict_samples_ms": [
+        55.76949997339398,
+        25.462099991273135,
+        24.793599965050817
+      ],
+      "foreground_fraction": 0.04475458684114202,
+      "candidate_scores": [
+        0.33091533184051514,
+        0.46677908301353455,
+        0.9437604546546936
+      ],
+      "chosen_index": 2,
+      "policy": "highest predicted IoU, no ground truth access",
+      "process_rss_bytes": 868352000,
+      "process_peak_wset_bytes": 1151533056,
+      "metrics": {
+        "iou": 0.3334903539387191,
+        "boundary_f": 0.1218463454010193,
+        "valid_pixels": 699392,
+        "boundary_radius_px": 2
+      },
+      "truth_sha256": "bd4d1f3edcc12a083266c05538dc38e4cf582662f4fea928ff07f051b5f48b37"
+    },
+    {
+      "case_id": "0140e82ae0bd487793795e9e34573f05",
+      "mode": "luminance",
+      "image_name": "IMG_4330.JPG",
+      "image_sha256": "42e9167db31461508a803b300372797faf8776be507c9fa128a3804cac5d6b81",
+      "oriented_source_size": [
+        3456,
+        5184
+      ],
+      "analysis_size": [
+        683,
+        1024
+      ],
+      "color": "Untagged rendered image assumed sRGB; not a RAW pipeline qualification",
+      "input_icc_sha256": null,
+      "session": "Canon EOS 60D|2025-02-03",
+      "camera": "Canon EOS 60D",
+      "split": "development",
+      "difficulty": "fond-simple",
+      "diagnostic_target": "prise d'escalade",
+      "points": [
+        [
+          0.877757901013715,
+          0.3205247428461904
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "prepare_ms": null,
+      "predict_ms": 67.1347999596037,
+      "predict_samples_ms": [
+        67.1347999596037
+      ],
+      "foreground_fraction": 0.008963499725475842,
+      "process_rss_bytes": 1235173376,
+      "process_peak_wset_bytes": 1268613120,
+      "metrics": {
+        "iou": 0.4799268404206676,
+        "boundary_f": 0.29665235433375636,
+        "valid_pixels": 699392,
+        "boundary_radius_px": 2
+      },
+      "truth_sha256": "8f5cdd6484199acc1c060a4489aa74c5192715e007e9d36ef064974717fa4453"
+    },
+    {
+      "case_id": "0140e82ae0bd487793795e9e34573f05",
+      "mode": "color",
+      "image_name": "IMG_4330.JPG",
+      "image_sha256": "42e9167db31461508a803b300372797faf8776be507c9fa128a3804cac5d6b81",
+      "oriented_source_size": [
+        3456,
+        5184
+      ],
+      "analysis_size": [
+        683,
+        1024
+      ],
+      "color": "Untagged rendered image assumed sRGB; not a RAW pipeline qualification",
+      "input_icc_sha256": null,
+      "session": "Canon EOS 60D|2025-02-03",
+      "camera": "Canon EOS 60D",
+      "split": "development",
+      "difficulty": "fond-simple",
+      "diagnostic_target": "prise d'escalade",
+      "points": [
+        [
+          0.877757901013715,
+          0.3205247428461904
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "prepare_ms": null,
+      "predict_ms": 906.0644000419416,
+      "predict_samples_ms": [
+        906.0644000419416
+      ],
+      "foreground_fraction": 0.7791124290812591,
+      "process_rss_bytes": 1237073920,
+      "process_peak_wset_bytes": 1287417856,
+      "metrics": {
+        "iou": 0.015616304952698943,
+        "boundary_f": 0.012877870818290213,
+        "valid_pixels": 699392,
+        "boundary_radius_px": 2
+      },
+      "truth_sha256": "8f5cdd6484199acc1c060a4489aa74c5192715e007e9d36ef064974717fa4453"
+    },
+    {
+      "case_id": "0140e82ae0bd487793795e9e34573f05",
+      "mode": "combined",
+      "image_name": "IMG_4330.JPG",
+      "image_sha256": "42e9167db31461508a803b300372797faf8776be507c9fa128a3804cac5d6b81",
+      "oriented_source_size": [
+        3456,
+        5184
+      ],
+      "analysis_size": [
+        683,
+        1024
+      ],
+      "color": "Untagged rendered image assumed sRGB; not a RAW pipeline qualification",
+      "input_icc_sha256": null,
+      "session": "Canon EOS 60D|2025-02-03",
+      "camera": "Canon EOS 60D",
+      "split": "development",
+      "difficulty": "fond-simple",
+      "diagnostic_target": "prise d'escalade",
+      "points": [
+        [
+          0.877757901013715,
+          0.3205247428461904
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "prepare_ms": null,
+      "predict_ms": 55.917799996677786,
+      "predict_samples_ms": [
+        55.917799996677786
+      ],
+      "foreground_fraction": 0.008963499725475842,
+      "process_rss_bytes": 1237073920,
+      "process_peak_wset_bytes": 1287462912,
+      "metrics": {
+        "iou": 0.4799268404206676,
+        "boundary_f": 0.29665235433375636,
+        "valid_pixels": 699392,
+        "boundary_radius_px": 2
+      },
+      "truth_sha256": "8f5cdd6484199acc1c060a4489aa74c5192715e007e9d36ef064974717fa4453"
+    },
+    {
+      "case_id": "0140e82ae0bd487793795e9e34573f05",
+      "mode": "sam21_tiny",
+      "image_name": "IMG_4330.JPG",
+      "image_sha256": "42e9167db31461508a803b300372797faf8776be507c9fa128a3804cac5d6b81",
+      "oriented_source_size": [
+        3456,
+        5184
+      ],
+      "analysis_size": [
+        683,
+        1024
+      ],
+      "color": "Untagged rendered image assumed sRGB; not a RAW pipeline qualification",
+      "input_icc_sha256": null,
+      "session": "Canon EOS 60D|2025-02-03",
+      "camera": "Canon EOS 60D",
+      "split": "development",
+      "difficulty": "fond-simple",
+      "diagnostic_target": "prise d'escalade",
+      "points": [
+        [
+          0.877757901013715,
+          0.3205247428461904
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "prepare_ms": 1014.2664999584667,
+      "predict_ms": 25.555300002451986,
+      "predict_samples_ms": [
+        26.314200018532574,
+        23.2448999886401,
+        25.555300002451986
+      ],
+      "foreground_fraction": 0.013647568173499268,
+      "candidate_scores": [
+        0.4238598346710205,
+        0.9812960028648376,
+        0.5885756611824036
+      ],
+      "chosen_index": 1,
+      "policy": "highest predicted IoU, no ground truth access",
+      "process_rss_bytes": 1242660864,
+      "process_peak_wset_bytes": 1287462912,
+      "metrics": {
+        "iou": 0.9496042480713356,
+        "boundary_f": 0.9433671689540454,
+        "valid_pixels": 699392,
+        "boundary_radius_px": 2
+      },
+      "truth_sha256": "8f5cdd6484199acc1c060a4489aa74c5192715e007e9d36ef064974717fa4453"
+    },
+    {
+      "case_id": "263f1209191345e6bf53fe3e3c2bb839",
+      "mode": "luminance",
+      "image_name": "IMG_5804.JPG",
+      "image_sha256": "9ab917d02e49762abd3084395b047e39ead528ac3103394c13f37aabde6969cd",
+      "oriented_source_size": [
+        5184,
+        3456
+      ],
+      "analysis_size": [
+        1024,
+        683
+      ],
+      "color": "Untagged rendered image assumed sRGB; not a RAW pipeline qualification",
+      "input_icc_sha256": null,
+      "session": "Canon EOS 60D|2025-04-06",
+      "camera": "Canon EOS 60D",
+      "split": "development",
+      "difficulty": "fond-simple",
+      "diagnostic_target": "arrière plan",
+      "points": [
+        [
+          0.3680617393885426,
+          0.13223508459483527
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "prepare_ms": null,
+      "predict_ms": 417.28340002009645,
+      "predict_samples_ms": [
+        417.28340002009645
+      ],
+      "foreground_fraction": 0.3380922286786237,
+      "process_rss_bytes": 1235726336,
+      "process_peak_wset_bytes": 1487200256,
+      "metrics": {
+        "iou": 0.9803502367140094,
+        "boundary_f": 0.7330001553032681,
+        "valid_pixels": 699392,
+        "boundary_radius_px": 2
+      },
+      "truth_sha256": "c276132c0c00446f82f2cb7b2ce121f49eeafb8dcdefc4e7d7345a4166a2f653"
+    },
+    {
+      "case_id": "263f1209191345e6bf53fe3e3c2bb839",
+      "mode": "color",
+      "image_name": "IMG_5804.JPG",
+      "image_sha256": "9ab917d02e49762abd3084395b047e39ead528ac3103394c13f37aabde6969cd",
+      "oriented_source_size": [
+        5184,
+        3456
+      ],
+      "analysis_size": [
+        1024,
+        683
+      ],
+      "color": "Untagged rendered image assumed sRGB; not a RAW pipeline qualification",
+      "input_icc_sha256": null,
+      "session": "Canon EOS 60D|2025-04-06",
+      "camera": "Canon EOS 60D",
+      "split": "development",
+      "difficulty": "fond-simple",
+      "diagnostic_target": "arrière plan",
+      "points": [
+        [
+          0.3680617393885426,
+          0.13223508459483527
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "prepare_ms": null,
+      "predict_ms": 900.9251000243239,
+      "predict_samples_ms": [
+        900.9251000243239
+      ],
+      "foreground_fraction": 0.8135623512994143,
+      "process_rss_bytes": 1237250048,
+      "process_peak_wset_bytes": 1487200256,
+      "metrics": {
+        "iou": 0.410577290817868,
+        "boundary_f": 0.07637615223434453,
+        "valid_pixels": 699392,
+        "boundary_radius_px": 2
+      },
+      "truth_sha256": "c276132c0c00446f82f2cb7b2ce121f49eeafb8dcdefc4e7d7345a4166a2f653"
+    },
+    {
+      "case_id": "263f1209191345e6bf53fe3e3c2bb839",
+      "mode": "combined",
+      "image_name": "IMG_5804.JPG",
+      "image_sha256": "9ab917d02e49762abd3084395b047e39ead528ac3103394c13f37aabde6969cd",
+      "oriented_source_size": [
+        5184,
+        3456
+      ],
+      "analysis_size": [
+        1024,
+        683
+      ],
+      "color": "Untagged rendered image assumed sRGB; not a RAW pipeline qualification",
+      "input_icc_sha256": null,
+      "session": "Canon EOS 60D|2025-04-06",
+      "camera": "Canon EOS 60D",
+      "split": "development",
+      "difficulty": "fond-simple",
+      "diagnostic_target": "arrière plan",
+      "points": [
+        [
+          0.3680617393885426,
+          0.13223508459483527
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "prepare_ms": null,
+      "predict_ms": 388.7351999874227,
+      "predict_samples_ms": [
+        388.7351999874227
+      ],
+      "foreground_fraction": 0.3361333844253294,
+      "process_rss_bytes": 1237262336,
+      "process_peak_wset_bytes": 1487200256,
+      "metrics": {
+        "iou": 0.9746983683760861,
+        "boundary_f": 0.5867661834361992,
+        "valid_pixels": 699392,
+        "boundary_radius_px": 2
+      },
+      "truth_sha256": "c276132c0c00446f82f2cb7b2ce121f49eeafb8dcdefc4e7d7345a4166a2f653"
+    },
+    {
+      "case_id": "263f1209191345e6bf53fe3e3c2bb839",
+      "mode": "sam21_tiny",
+      "image_name": "IMG_5804.JPG",
+      "image_sha256": "9ab917d02e49762abd3084395b047e39ead528ac3103394c13f37aabde6969cd",
+      "oriented_source_size": [
+        5184,
+        3456
+      ],
+      "analysis_size": [
+        1024,
+        683
+      ],
+      "color": "Untagged rendered image assumed sRGB; not a RAW pipeline qualification",
+      "input_icc_sha256": null,
+      "session": "Canon EOS 60D|2025-04-06",
+      "camera": "Canon EOS 60D",
+      "split": "development",
+      "difficulty": "fond-simple",
+      "diagnostic_target": "arrière plan",
+      "points": [
+        [
+          0.3680617393885426,
+          0.13223508459483527
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "prepare_ms": 945.7194000133313,
+      "predict_ms": 29.37870001187548,
+      "predict_samples_ms": [
+        29.352499986998737,
+        29.37870001187548,
+        30.465199961327016
+      ],
+      "foreground_fraction": 0.33104610862005857,
+      "candidate_scores": [
+        0.974187970161438,
+        0.7505131959915161,
+        0.9742934107780457
+      ],
+      "chosen_index": 2,
+      "policy": "highest predicted IoU, no ground truth access",
+      "process_rss_bytes": 1243246592,
+      "process_peak_wset_bytes": 1487200256,
+      "metrics": {
+        "iou": 0.9686735992498074,
+        "boundary_f": 0.5487393942738388,
+        "valid_pixels": 699392,
+        "boundary_radius_px": 2
+      },
+      "truth_sha256": "c276132c0c00446f82f2cb7b2ce121f49eeafb8dcdefc4e7d7345a4166a2f653"
+    },
+    {
+      "case_id": "48bd45b4140343e4870641b4d50fff6d",
+      "mode": "luminance",
+      "image_name": "IMG_5870.JPG",
+      "image_sha256": "18e92b6b4a1def7cbb6f0d833dad0dda10cb944ea45c64d9c7fa2726b8c9ecfb",
+      "oriented_source_size": [
+        5184,
+        3456
+      ],
+      "analysis_size": [
+        1024,
+        683
+      ],
+      "color": "Untagged rendered image assumed sRGB; not a RAW pipeline qualification",
+      "input_icc_sha256": null,
+      "session": "Canon EOS 60D|2025-05-29",
+      "camera": "Canon EOS 60D",
+      "split": "development",
+      "difficulty": "fond-simple",
+      "diagnostic_target": "Ciel",
+      "points": [
+        [
+          0.6007717423567824,
+          0.22128227960819233
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "prepare_ms": null,
+      "predict_ms": 649.5934000122361,
+      "predict_samples_ms": [
+        649.5934000122361
+      ],
+      "foreground_fraction": 0.5124765510614934,
+      "process_rss_bytes": 1246601216,
+      "process_peak_wset_bytes": 1487200256,
+      "metrics": {
+        "iou": 0.9247360932562885,
+        "boundary_f": 0.44143437101641225,
+        "valid_pixels": 699392,
+        "boundary_radius_px": 2
+      },
+      "truth_sha256": "b85d630777d47bf8ebb9dd7de2cafb5f0cb454df646fae256a209bd515f40359"
+    },
+    {
+      "case_id": "48bd45b4140343e4870641b4d50fff6d",
+      "mode": "color",
+      "image_name": "IMG_5870.JPG",
+      "image_sha256": "18e92b6b4a1def7cbb6f0d833dad0dda10cb944ea45c64d9c7fa2726b8c9ecfb",
+      "oriented_source_size": [
+        5184,
+        3456
+      ],
+      "analysis_size": [
+        1024,
+        683
+      ],
+      "color": "Untagged rendered image assumed sRGB; not a RAW pipeline qualification",
+      "input_icc_sha256": null,
+      "session": "Canon EOS 60D|2025-05-29",
+      "camera": "Canon EOS 60D",
+      "split": "development",
+      "difficulty": "fond-simple",
+      "diagnostic_target": "Ciel",
+      "points": [
+        [
+          0.6007717423567824,
+          0.22128227960819233
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "prepare_ms": null,
+      "predict_ms": 377.7604000060819,
+      "predict_samples_ms": [
+        377.7604000060819
+      ],
+      "foreground_fraction": 0.32890710788799415,
+      "process_rss_bytes": 1248407552,
+      "process_peak_wset_bytes": 1487200256,
+      "metrics": {
+        "iou": 0.6198402148444346,
+        "boundary_f": 0.08054692233508362,
+        "valid_pixels": 699392,
+        "boundary_radius_px": 2
+      },
+      "truth_sha256": "b85d630777d47bf8ebb9dd7de2cafb5f0cb454df646fae256a209bd515f40359"
+    },
+    {
+      "case_id": "48bd45b4140343e4870641b4d50fff6d",
+      "mode": "combined",
+      "image_name": "IMG_5870.JPG",
+      "image_sha256": "18e92b6b4a1def7cbb6f0d833dad0dda10cb944ea45c64d9c7fa2726b8c9ecfb",
+      "oriented_source_size": [
+        5184,
+        3456
+      ],
+      "analysis_size": [
+        1024,
+        683
+      ],
+      "color": "Untagged rendered image assumed sRGB; not a RAW pipeline qualification",
+      "input_icc_sha256": null,
+      "session": "Canon EOS 60D|2025-05-29",
+      "camera": "Canon EOS 60D",
+      "split": "development",
+      "difficulty": "fond-simple",
+      "diagnostic_target": "Ciel",
+      "points": [
+        [
+          0.6007717423567824,
+          0.22128227960819233
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "prepare_ms": null,
+      "predict_ms": 377.0352000137791,
+      "predict_samples_ms": [
+        377.0352000137791
+      ],
+      "foreground_fraction": 0.3253811882320644,
+      "process_rss_bytes": 1248411648,
+      "process_peak_wset_bytes": 1487200256,
+      "metrics": {
+        "iou": 0.6131910384417307,
+        "boundary_f": 0.07894733274940431,
+        "valid_pixels": 699392,
+        "boundary_radius_px": 2
+      },
+      "truth_sha256": "b85d630777d47bf8ebb9dd7de2cafb5f0cb454df646fae256a209bd515f40359"
+    },
+    {
+      "case_id": "48bd45b4140343e4870641b4d50fff6d",
+      "mode": "sam21_tiny",
+      "image_name": "IMG_5870.JPG",
+      "image_sha256": "18e92b6b4a1def7cbb6f0d833dad0dda10cb944ea45c64d9c7fa2726b8c9ecfb",
+      "oriented_source_size": [
+        5184,
+        3456
+      ],
+      "analysis_size": [
+        1024,
+        683
+      ],
+      "color": "Untagged rendered image assumed sRGB; not a RAW pipeline qualification",
+      "input_icc_sha256": null,
+      "session": "Canon EOS 60D|2025-05-29",
+      "camera": "Canon EOS 60D",
+      "split": "development",
+      "difficulty": "fond-simple",
+      "diagnostic_target": "Ciel",
+      "points": [
+        [
+          0.6007717423567824,
+          0.22128227960819233
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "prepare_ms": 960.2343000005931,
+      "predict_ms": 29.233100009150803,
+      "predict_samples_ms": [
+        24.902099976316094,
+        31.978100014384836,
+        29.233100009150803
+      ],
+      "foreground_fraction": 0.5332345808931186,
+      "candidate_scores": [
+        0.9862546920776367,
+        0.6079089045524597,
+        0.9885265827178955
+      ],
+      "chosen_index": 2,
+      "policy": "highest predicted IoU, no ground truth access",
+      "process_rss_bytes": 1253683200,
+      "process_peak_wset_bytes": 1487200256,
+      "metrics": {
+        "iou": 0.973619957537155,
+        "boundary_f": 0.4047544730324145,
+        "valid_pixels": 699392,
+        "boundary_radius_px": 2
+      },
+      "truth_sha256": "b85d630777d47bf8ebb9dd7de2cafb5f0cb454df646fae256a209bd515f40359"
+    },
+    {
+      "case_id": "aa7e8fc9e51d42c785f43a766ecdbf49",
+      "mode": "luminance",
+      "image_name": "IMG_5932.JPG",
+      "image_sha256": "ab71a0ffa2d537997b811e74102660c1cbb7898e01d83e2df3859f065ef693d1",
+      "oriented_source_size": [
+        3456,
+        5184
+      ],
+      "analysis_size": [
+        683,
+        1024
+      ],
+      "color": "Untagged rendered image assumed sRGB; not a RAW pipeline qualification",
+      "input_icc_sha256": null,
+      "session": "Canon EOS 60D|2025-05-31",
+      "camera": "Canon EOS 60D",
+      "split": "development",
+      "difficulty": "fond-simple",
+      "diagnostic_target": "eau",
+      "points": [
+        [
+          0.7212923153984222,
+          0.7849510240427426
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "prepare_ms": null,
+      "predict_ms": 74.4692999869585,
+      "predict_samples_ms": [
+        74.4692999869585
+      ],
+      "foreground_fraction": 0.019516951866764276,
+      "process_rss_bytes": 1236140032,
+      "process_peak_wset_bytes": 1496739840,
+      "metrics": {
+        "iou": 0.05641638182937868,
+        "boundary_f": 0.015259270773242201,
+        "valid_pixels": 699392,
+        "boundary_radius_px": 2
+      },
+      "truth_sha256": "853265499c8d2216bdfd7f806d50a246f4d127eabb595c11ed67120894dcad0e"
+    },
+    {
+      "case_id": "aa7e8fc9e51d42c785f43a766ecdbf49",
+      "mode": "color",
+      "image_name": "IMG_5932.JPG",
+      "image_sha256": "ab71a0ffa2d537997b811e74102660c1cbb7898e01d83e2df3859f065ef693d1",
+      "oriented_source_size": [
+        3456,
+        5184
+      ],
+      "analysis_size": [
+        683,
+        1024
+      ],
+      "color": "Untagged rendered image assumed sRGB; not a RAW pipeline qualification",
+      "input_icc_sha256": null,
+      "session": "Canon EOS 60D|2025-05-31",
+      "camera": "Canon EOS 60D",
+      "split": "development",
+      "difficulty": "fond-simple",
+      "diagnostic_target": "eau",
+      "points": [
+        [
+          0.7212923153984222,
+          0.7849510240427426
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "prepare_ms": null,
+      "predict_ms": 752.9243000317365,
+      "predict_samples_ms": [
+        752.9243000317365
+      ],
+      "foreground_fraction": 0.6405263428806734,
+      "process_rss_bytes": 1237880832,
+      "process_peak_wset_bytes": 1496739840,
+      "metrics": {
+        "iou": 0.522913341853684,
+        "boundary_f": 0.0976076148691295,
+        "valid_pixels": 699392,
+        "boundary_radius_px": 2
+      },
+      "truth_sha256": "853265499c8d2216bdfd7f806d50a246f4d127eabb595c11ed67120894dcad0e"
+    },
+    {
+      "case_id": "aa7e8fc9e51d42c785f43a766ecdbf49",
+      "mode": "combined",
+      "image_name": "IMG_5932.JPG",
+      "image_sha256": "ab71a0ffa2d537997b811e74102660c1cbb7898e01d83e2df3859f065ef693d1",
+      "oriented_source_size": [
+        3456,
+        5184
+      ],
+      "analysis_size": [
+        683,
+        1024
+      ],
+      "color": "Untagged rendered image assumed sRGB; not a RAW pipeline qualification",
+      "input_icc_sha256": null,
+      "session": "Canon EOS 60D|2025-05-31",
+      "camera": "Canon EOS 60D",
+      "split": "development",
+      "difficulty": "fond-simple",
+      "diagnostic_target": "eau",
+      "points": [
+        [
+          0.7212923153984222,
+          0.7849510240427426
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "prepare_ms": null,
+      "predict_ms": 62.800000014249235,
+      "predict_samples_ms": [
+        62.800000014249235
+      ],
+      "foreground_fraction": 0.017818333638360176,
+      "process_rss_bytes": 1238396928,
+      "process_peak_wset_bytes": 1496739840,
+      "metrics": {
+        "iou": 0.05150629672950308,
+        "boundary_f": 0.014044588913647744,
+        "valid_pixels": 699392,
+        "boundary_radius_px": 2
+      },
+      "truth_sha256": "853265499c8d2216bdfd7f806d50a246f4d127eabb595c11ed67120894dcad0e"
+    },
+    {
+      "case_id": "aa7e8fc9e51d42c785f43a766ecdbf49",
+      "mode": "sam21_tiny",
+      "image_name": "IMG_5932.JPG",
+      "image_sha256": "ab71a0ffa2d537997b811e74102660c1cbb7898e01d83e2df3859f065ef693d1",
+      "oriented_source_size": [
+        3456,
+        5184
+      ],
+      "analysis_size": [
+        683,
+        1024
+      ],
+      "color": "Untagged rendered image assumed sRGB; not a RAW pipeline qualification",
+      "input_icc_sha256": null,
+      "session": "Canon EOS 60D|2025-05-31",
+      "camera": "Canon EOS 60D",
+      "split": "development",
+      "difficulty": "fond-simple",
+      "diagnostic_target": "eau",
+      "points": [
+        [
+          0.7212923153984222,
+          0.7849510240427426
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "prepare_ms": 989.1576999798417,
+      "predict_ms": 29.004600015468895,
+      "predict_samples_ms": [
+        31.988699978683144,
+        28.663499979302287,
+        29.004600015468895
+      ],
+      "foreground_fraction": 0.3402741238103953,
+      "candidate_scores": [
+        0.9899731874465942,
+        0.1943642497062683,
+        0.9961125254631042
+      ],
+      "chosen_index": 2,
+      "policy": "highest predicted IoU, no ground truth access",
+      "process_rss_bytes": 1243676672,
+      "process_peak_wset_bytes": 1496739840,
+      "metrics": {
+        "iou": 0.983608251257486,
+        "boundary_f": 0.7765411821052306,
+        "valid_pixels": 699392,
+        "boundary_radius_px": 2
+      },
+      "truth_sha256": "853265499c8d2216bdfd7f806d50a246f4d127eabb595c11ed67120894dcad0e"
+    },
+    {
+      "case_id": "3eec0b2b82a848838e563365e466e1d3",
+      "mode": "luminance",
+      "image_name": "IMG_5882.JPG",
+      "image_sha256": "c882acc2eefb8b99fa2c8bde85c47b0d1200e2fc4bb69033ad5430fb8a92e78e",
+      "oriented_source_size": [
+        3456,
+        5184
+      ],
+      "analysis_size": [
+        683,
+        1024
+      ],
+      "color": "Untagged rendered image assumed sRGB; not a RAW pipeline qualification",
+      "input_icc_sha256": null,
+      "session": "Canon EOS 60D|2025-05-31",
+      "camera": "Canon EOS 60D",
+      "split": "development",
+      "difficulty": "fond-simple",
+      "diagnostic_target": "arbrz",
+      "points": [
+        [
+          0.7640355637183287,
+          0.7956366874443455
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "prepare_ms": null,
+      "predict_ms": 306.8807999952696,
+      "predict_samples_ms": [
+        306.8807999952696
+      ],
+      "foreground_fraction": 0.23710022419472915,
+      "process_rss_bytes": 1246765056,
+      "process_peak_wset_bytes": 1496739840,
+      "metrics": {
+        "iou": 0.06809861150467554,
+        "boundary_f": 0.053661457140072436,
+        "valid_pixels": 699392,
+        "boundary_radius_px": 2
+      },
+      "truth_sha256": "d731e5956fa3e7c06bbbb8ea0f48f309d7fb5c7adfad154f6418fc6ff72b8d38"
+    },
+    {
+      "case_id": "3eec0b2b82a848838e563365e466e1d3",
+      "mode": "color",
+      "image_name": "IMG_5882.JPG",
+      "image_sha256": "c882acc2eefb8b99fa2c8bde85c47b0d1200e2fc4bb69033ad5430fb8a92e78e",
+      "oriented_source_size": [
+        3456,
+        5184
+      ],
+      "analysis_size": [
+        683,
+        1024
+      ],
+      "color": "Untagged rendered image assumed sRGB; not a RAW pipeline qualification",
+      "input_icc_sha256": null,
+      "session": "Canon EOS 60D|2025-05-31",
+      "camera": "Canon EOS 60D",
+      "split": "development",
+      "difficulty": "fond-simple",
+      "diagnostic_target": "arbrz",
+      "points": [
+        [
+          0.7640355637183287,
+          0.7956366874443455
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "prepare_ms": null,
+      "predict_ms": 818.9514999976382,
+      "predict_samples_ms": [
+        818.9514999976382
+      ],
+      "foreground_fraction": 0.7475264229502196,
+      "process_rss_bytes": 1248206848,
+      "process_peak_wset_bytes": 1496739840,
+      "metrics": {
+        "iou": 0.04042650593217106,
+        "boundary_f": 0.01599366059237644,
+        "valid_pixels": 699392,
+        "boundary_radius_px": 2
+      },
+      "truth_sha256": "d731e5956fa3e7c06bbbb8ea0f48f309d7fb5c7adfad154f6418fc6ff72b8d38"
+    },
+    {
+      "case_id": "3eec0b2b82a848838e563365e466e1d3",
+      "mode": "combined",
+      "image_name": "IMG_5882.JPG",
+      "image_sha256": "c882acc2eefb8b99fa2c8bde85c47b0d1200e2fc4bb69033ad5430fb8a92e78e",
+      "oriented_source_size": [
+        3456,
+        5184
+      ],
+      "analysis_size": [
+        683,
+        1024
+      ],
+      "color": "Untagged rendered image assumed sRGB; not a RAW pipeline qualification",
+      "input_icc_sha256": null,
+      "session": "Canon EOS 60D|2025-05-31",
+      "camera": "Canon EOS 60D",
+      "split": "development",
+      "difficulty": "fond-simple",
+      "diagnostic_target": "arbrz",
+      "points": [
+        [
+          0.7640355637183287,
+          0.7956366874443455
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "prepare_ms": null,
+      "predict_ms": 276.1449000099674,
+      "predict_samples_ms": [
+        276.1449000099674
+      ],
+      "foreground_fraction": 0.22163393347364568,
+      "process_rss_bytes": 1248243712,
+      "process_peak_wset_bytes": 1496739840,
+      "metrics": {
+        "iou": 0.07254592985697295,
+        "boundary_f": 0.057419002691219474,
+        "valid_pixels": 699392,
+        "boundary_radius_px": 2
+      },
+      "truth_sha256": "d731e5956fa3e7c06bbbb8ea0f48f309d7fb5c7adfad154f6418fc6ff72b8d38"
+    },
+    {
+      "case_id": "3eec0b2b82a848838e563365e466e1d3",
+      "mode": "sam21_tiny",
+      "image_name": "IMG_5882.JPG",
+      "image_sha256": "c882acc2eefb8b99fa2c8bde85c47b0d1200e2fc4bb69033ad5430fb8a92e78e",
+      "oriented_source_size": [
+        3456,
+        5184
+      ],
+      "analysis_size": [
+        683,
+        1024
+      ],
+      "color": "Untagged rendered image assumed sRGB; not a RAW pipeline qualification",
+      "input_icc_sha256": null,
+      "session": "Canon EOS 60D|2025-05-31",
+      "camera": "Canon EOS 60D",
+      "split": "development",
+      "difficulty": "fond-simple",
+      "diagnostic_target": "arbrz",
+      "points": [
+        [
+          0.7640355637183287,
+          0.7956366874443455
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "prepare_ms": 828.7517999997362,
+      "predict_ms": 28.37000001454726,
+      "predict_samples_ms": [
+        28.37000001454726,
+        27.752300025895238,
+        30.003199994098395
+      ],
+      "foreground_fraction": 0.03176616260980966,
+      "candidate_scores": [
+        0.6460403203964233,
+        0.7446178793907166,
+        0.6467360854148865
+      ],
+      "chosen_index": 1,
+      "policy": "highest predicted IoU, no ground truth access",
+      "process_rss_bytes": 1253511168,
+      "process_peak_wset_bytes": 1496739840,
+      "metrics": {
+        "iou": 0.8105020988052954,
+        "boundary_f": 0.30044847589062457,
+        "valid_pixels": 699392,
+        "boundary_radius_px": 2
+      },
+      "truth_sha256": "d731e5956fa3e7c06bbbb8ea0f48f309d7fb5c7adfad154f6418fc6ff72b8d38"
+    },
+    {
+      "case_id": "3b091467087a416db8577feb6ac7d3fd",
+      "mode": "luminance",
+      "image_name": "IMG_6258-Enhanced-NR.jpg",
+      "image_sha256": "e022eb3b0cfb5dbc0418d07efc52cbc7f56b55b4300c8cea4ca6fe338a0d497e",
+      "oriented_source_size": [
+        3456,
+        5184
+      ],
+      "analysis_size": [
+        683,
+        1024
+      ],
+      "color": "ICC converted to sRGB by Pillow/LittleCMS",
+      "input_icc_sha256": "2b3aa1645779a9e634744faf9b01e9102b0c9b88fd6deced7934df86b949af7e",
+      "session": "Canon EOS 60D|2025-06-09",
+      "camera": "Canon EOS 60D",
+      "split": "development",
+      "difficulty": "fond-simple",
+      "diagnostic_target": "prise d'escalade",
+      "points": [
+        [
+          0.13766078882357952,
+          0.335971718405043
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "prepare_ms": null,
+      "predict_ms": 55.98969996208325,
+      "predict_samples_ms": [
+        55.98969996208325
+      ],
+      "foreground_fraction": 0.009541144308199122,
+      "process_rss_bytes": 1247268864,
+      "process_peak_wset_bytes": 1541722112,
+      "metrics": {
+        "iou": 0.4165095872603185,
+        "boundary_f": 0.2603709510299072,
+        "valid_pixels": 699392,
+        "boundary_radius_px": 2
+      },
+      "truth_sha256": "f687f9208ff8acf9db36700457bbb5384a943e463cf1c24cb49478fff0f65e12"
+    },
+    {
+      "case_id": "3b091467087a416db8577feb6ac7d3fd",
+      "mode": "color",
+      "image_name": "IMG_6258-Enhanced-NR.jpg",
+      "image_sha256": "e022eb3b0cfb5dbc0418d07efc52cbc7f56b55b4300c8cea4ca6fe338a0d497e",
+      "oriented_source_size": [
+        3456,
+        5184
+      ],
+      "analysis_size": [
+        683,
+        1024
+      ],
+      "color": "ICC converted to sRGB by Pillow/LittleCMS",
+      "input_icc_sha256": "2b3aa1645779a9e634744faf9b01e9102b0c9b88fd6deced7934df86b949af7e",
+      "session": "Canon EOS 60D|2025-06-09",
+      "camera": "Canon EOS 60D",
+      "split": "development",
+      "difficulty": "fond-simple",
+      "diagnostic_target": "prise d'escalade",
+      "points": [
+        [
+          0.13766078882357952,
+          0.335971718405043
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "prepare_ms": null,
+      "predict_ms": 595.8672999986447,
+      "predict_samples_ms": [
+        595.8672999986447
+      ],
+      "foreground_fraction": 0.5141808885431918,
+      "process_rss_bytes": 1248370688,
+      "process_peak_wset_bytes": 1541722112,
+      "metrics": {
+        "iou": 0.03959651668280341,
+        "boundary_f": 0.0067090227861932045,
+        "valid_pixels": 699392,
+        "boundary_radius_px": 2
+      },
+      "truth_sha256": "f687f9208ff8acf9db36700457bbb5384a943e463cf1c24cb49478fff0f65e12"
+    },
+    {
+      "case_id": "3b091467087a416db8577feb6ac7d3fd",
+      "mode": "combined",
+      "image_name": "IMG_6258-Enhanced-NR.jpg",
+      "image_sha256": "e022eb3b0cfb5dbc0418d07efc52cbc7f56b55b4300c8cea4ca6fe338a0d497e",
+      "oriented_source_size": [
+        3456,
+        5184
+      ],
+      "analysis_size": [
+        683,
+        1024
+      ],
+      "color": "ICC converted to sRGB by Pillow/LittleCMS",
+      "input_icc_sha256": "2b3aa1645779a9e634744faf9b01e9102b0c9b88fd6deced7934df86b949af7e",
+      "session": "Canon EOS 60D|2025-06-09",
+      "camera": "Canon EOS 60D",
+      "split": "development",
+      "difficulty": "fond-simple",
+      "diagnostic_target": "prise d'escalade",
+      "points": [
+        [
+          0.13766078882357952,
+          0.335971718405043
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "prepare_ms": null,
+      "predict_ms": 54.13770000450313,
+      "predict_samples_ms": [
+        54.13770000450313
+      ],
+      "foreground_fraction": 0.009513977855051245,
+      "process_rss_bytes": 1249079296,
+      "process_peak_wset_bytes": 1541722112,
+      "metrics": {
+        "iou": 0.41702459976571654,
+        "boundary_f": 0.26382590436613296,
+        "valid_pixels": 699392,
+        "boundary_radius_px": 2
+      },
+      "truth_sha256": "f687f9208ff8acf9db36700457bbb5384a943e463cf1c24cb49478fff0f65e12"
+    },
+    {
+      "case_id": "3b091467087a416db8577feb6ac7d3fd",
+      "mode": "sam21_tiny",
+      "image_name": "IMG_6258-Enhanced-NR.jpg",
+      "image_sha256": "e022eb3b0cfb5dbc0418d07efc52cbc7f56b55b4300c8cea4ca6fe338a0d497e",
+      "oriented_source_size": [
+        3456,
+        5184
+      ],
+      "analysis_size": [
+        683,
+        1024
+      ],
+      "color": "ICC converted to sRGB by Pillow/LittleCMS",
+      "input_icc_sha256": "2b3aa1645779a9e634744faf9b01e9102b0c9b88fd6deced7934df86b949af7e",
+      "session": "Canon EOS 60D|2025-06-09",
+      "camera": "Canon EOS 60D",
+      "split": "development",
+      "difficulty": "fond-simple",
+      "diagnostic_target": "prise d'escalade",
+      "points": [
+        [
+          0.13766078882357952,
+          0.335971718405043
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "prepare_ms": 955.0703000277281,
+      "predict_ms": 27.112199983093888,
+      "predict_samples_ms": [
+        27.112199983093888,
+        23.417100019287318,
+        27.4898000061512
+      ],
+      "foreground_fraction": 0.020995378843338214,
+      "candidate_scores": [
+        0.05041201785206795,
+        0.9669402837753296,
+        0.9813297390937805
+      ],
+      "chosen_index": 2,
+      "policy": "highest predicted IoU, no ground truth access",
+      "process_rss_bytes": 1255411712,
+      "process_peak_wset_bytes": 1541722112,
+      "metrics": {
+        "iou": 0.9618220115850448,
+        "boundary_f": 0.9825554400937452,
+        "valid_pixels": 699392,
+        "boundary_radius_px": 2
+      },
+      "truth_sha256": "f687f9208ff8acf9db36700457bbb5384a943e463cf1c24cb49478fff0f65e12"
+    }
+  ]
+}

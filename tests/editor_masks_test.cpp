@@ -5,6 +5,7 @@
 #include "RecipeCodec.h"
 #include "RenderStageCache.h"
 #include "Sidecar.h"
+#include "MaskAssets.h"
 #include "controlled_memory.h"
 #include "imageprovider.h"
 #include "synthetic_dcp.h"
@@ -561,6 +562,54 @@ void reordering(const QDir &folder)
           "one undo restores geometry and mask projection together");
 }
 
+// An object mask reopens with its pixels from .ipr-data; a lost asset is reported, not fatal.
+void objectAssets(const QDir &folder)
+{
+    const QString photo = writePng(folder.path(), QStringLiteral("object.png"), 120, 80);
+    ipr::Image pixels = ipr::Image::zeros({60, 40}, ipr::Depth::U8, 1);
+    for (int y = 10; y < 30; ++y)
+        for (int x = 10; x < 40; ++x)
+            pixels.mutableRow<std::uint8_t>(y)[x] = 255;
+    LocalAdjustments::Shape object;
+    object.kind = LocalAdjustments::Kind::Object;
+    object.objectAsset = MaskAssets::store(photo, pixels);
+    object.objectClicks = {{{0.4f, 0.5f}, true}};
+    LocalAdjustments::Mask mask;
+    mask.values[0] = 1.0f;
+    mask.shapes.push_back(object);
+    Sidecar::Document document;
+    document.settings.localMasks.push_back(mask);
+    check(LocalAdjustments::validAssetName(object.objectAsset) && Sidecar::write(photo, document), "object sidecar written");
+    const auto shapeOf = [](ImageEditor &editor) {
+        const QVariantList masks = editor.localMasks();
+        return masks.isEmpty() ? QVariantMap{} : masks[0].toMap().value(QStringLiteral("shapes")).toList().value(0).toMap();
+    };
+    {
+        ImageProvider provider;
+        ImageEditor editor(&provider, nullptr, nullptr, controlledMemory);
+        editor.loadImage(QUrl::fromLocalFile(photo));
+        check(waitFor([&] { return editor.hasImage() && !editor.busy(); }), "object photo loads");
+        const QVariantMap shape = shapeOf(editor);
+        check(shape.value(QStringLiteral("kind")).toString() == QStringLiteral("object") &&
+              !shape.value(QStringLiteral("missing")).toBool() && shape.value(QStringLiteral("clicks")).toInt() == 1,
+              "the object reopens with its pixels");
+        editor.setLocalMaskValue(0, QStringLiteral("exposure"), 0.5);
+        check(waitFor([&] { return !editor.busy(); }), "an edit after reopening");
+        editor.undo();
+        check(waitFor([&] { return !editor.busy(); }) && !shapeOf(editor).value(QStringLiteral("missing")).toBool(),
+              "an undo keeps the object's pixels");
+    }
+    check(QDir(MaskAssets::folder(photo)).removeRecursively(), "asset folder removed");
+    {
+        ImageProvider provider;
+        ImageEditor editor(&provider, nullptr, nullptr, controlledMemory);
+        editor.loadImage(QUrl::fromLocalFile(photo));
+        check(waitFor([&] { return editor.hasImage() && !editor.busy(); }), "photo loads without its asset");
+        check(shapeOf(editor).value(QStringLiteral("missing")).toBool() &&
+              editor.statusMessage().contains(QStringLiteral("introuvable")), "a lost asset is reported, the recipe kept");
+    }
+}
+
 void commands(const QDir &folder)
 {
     const QString photo = writePng(folder.path(), QStringLiteral("photo.png"), 120, 80);
@@ -705,6 +754,84 @@ void commands(const QDir &folder)
     check(settled() && editor.localMasks().size() == 2, "an undo restores them");
 }
 
+void refinement(const QDir &folder)
+{
+    const auto path = folder.filePath(QStringLiteral("refinement.png"));
+    const auto other = folder.filePath(QStringLiteral("refinement-other.png"));
+    QImage photo(128, 84, QImage::Format_RGB888);
+    for (int y = 0; y < photo.height(); ++y) {
+        for (int x = 0; x < photo.width(); ++x)
+            photo.setPixelColor(x, y, x < 64 ? QColor(20, 30, 40) : QColor(130, 155, 190));
+    }
+    check(photo.save(path) && photo.save(other), "edge fixtures are saved");
+    ImageProvider provider;
+    ImageEditor editor(&provider, nullptr, nullptr, controlledMemory);
+    const auto load = [&](const QString &file) {
+        editor.loadImage(QUrl::fromLocalFile(file));
+        return waitFor([&] { return editor.hasImage() && !editor.busy() && !editor.imageSource().isEmpty(); }, 10000);
+    };
+    const auto settled = [&] { return waitFor([&] { return !editor.busy() && !editor.maskRefinementBusy(); }, 10000); };
+    if (!load(path)) {
+        check(false, "refinement photo opens");
+        return;
+    }
+    const int mask = editor.addLocalMask(QStringLiteral("polygon"));
+    check(mask == 0 && !editor.canRefineLocalMask(mask), "empty contour is ineligible");
+    editor.setLocalMaskContour(mask, 0, {62.0 / 128, 0.0, 1.0, 0.0, 1.0, 1.0, 62.0 / 128, 1.0});
+    editor.setLocalMaskValue(mask, QStringLiteral("exposure"), 0.5);
+    check(settled() && editor.canRefineLocalMask(mask), "closed contour is eligible");
+    const auto originalMasks = editor.localMasks();
+    const auto originalPreview = provider.image();
+    const auto originalHistory = editor.historySteps().size();
+    editor.refineLocalMask(mask);
+    check(settled() && editor.maskRefinementPreview() == mask, "native correction appears as a preview");
+    check(provider.image() != originalPreview && editor.localMasks() == originalMasks &&
+          editor.historySteps().size() == originalHistory, "preview is visible and stays outside the recipe");
+    editor.saveCurrentAdjustments();
+    auto saved = Sidecar::read(path);
+    check(saved && saved->settings.localMasks.size() == 1 && saved->settings.localMasks[0].shapes.size() == 1,
+          "pending preview is not saved");
+    editor.cancelLocalMaskRefinement();
+    check(settled() && editor.maskRefinementPreview() < 0 && provider.image() == originalPreview,
+          "cancelling restores the original preview");
+
+    editor.refineLocalMask(mask);
+    editor.cancelLocalMaskRefinement();
+    check(settled() && editor.maskRefinementPreview() < 0 && editor.localMasks() == originalMasks,
+          "cancelling a running task cannot publish a result");
+    editor.refineLocalMask(mask);
+    check(settled() && editor.applyLocalMaskRefinement() && settled(), "the proposal is applied");
+    check(editor.historySteps().size() == originalHistory + 1, "apply creates one history step");
+    const auto refinedPreview = provider.image();
+    check(refinedPreview != originalPreview, "the committed correction affects the local edit");
+    editor.saveCurrentAdjustments();
+    saved = Sidecar::read(path);
+    if (!saved || saved->settings.localMasks.empty() || saved->settings.localMasks[0].shapes.size() != 2) {
+        check(false, "committed correction persisted");
+        return;
+    }
+    const auto &stored = saved->settings.localMasks[0];
+    check(stored.shapes[0].kind == Kind::Polygon && stored.shapes[1].kind == Kind::RasterCorrection &&
+          MaskRaster::valid(stored.shapes[1].raster), "polygon and raster survive serialization");
+    const ipr::Size size(photo.width(), photo.height());
+    const auto native = canvasCoverage(stored, {}, size);
+    check(!native.empty() && native.row<float>(40)[62] == 0.0f && native.row<float>(40)[64] == 1.0f,
+          "the guide edge moves from x=62 to within one pixel of the image edge at x=64");
+    Geometry::Settings rotated;
+    rotated.quarterTurns = 1;
+    const auto rotatedMask = canvasCoverage(stored, rotated, size);
+    const auto expected = Geometry::warpCoverage(native.share(), rotated, Geometry::Quality::Preview);
+    check(!rotatedMask.empty() && ipr::largestDifference(rotatedMask, expected) == 0,
+          "the correction follows rotation");
+    editor.undo();
+    check(settled() && provider.image() == originalPreview, "undo restores the original selection");
+    editor.redo();
+    check(settled() && provider.image() == refinedPreview, "redo restores the correction");
+    editor.saveCurrentAdjustments();
+    check(load(other) && editor.localMasks().isEmpty(), "the correction belongs to the first photo");
+    check(load(path) && provider.image() == refinedPreview, "reopen restores the refined mask without calculation");
+}
+
 } // namespace
 
 int main(int argc, char **argv)
@@ -735,6 +862,8 @@ int main(int argc, char **argv)
     codec();
     commands(folder);
     reordering(folder);
+    objectAssets(folder);
+    refinement(folder);
     if (passed)
         std::cout << "editor masks: ok\n";
     return passed ? 0 : 1;

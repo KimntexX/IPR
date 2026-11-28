@@ -1,0 +1,3081 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-11-19T13:50:04.220776+00:00",
+  "manifest_sha256": "6ee993b24615df5c22c9874bfa6d02247354232b638e39a8d8346653bc81c328",
+  "records": [
+    {
+      "object_id": "33536226166543998debc049940b32a2",
+      "split": "train",
+      "seed": 1729,
+      "points": [
+        {
+          "pixel": [
+            303,
+            326
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 3.0102033615112305
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\33536226166543998debc049940b32a2-1729.npy",
+      "prediction_sha256": "d129af49ceda87bb5b400bb0dbf8836fa77a1e572cb61658e150199e229cd991"
+    },
+    {
+      "object_id": "33536226166543998debc049940b32a2",
+      "split": "train",
+      "seed": 2718,
+      "points": [
+        {
+          "pixel": [
+            303,
+            326
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 0.864993691444397
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\33536226166543998debc049940b32a2-2718.npy",
+      "prediction_sha256": "4a18e33d10e5abbb8c67098d29cbbeebcc5bc8423f76e6185b74a7cf512e1480"
+    },
+    {
+      "object_id": "028bffd6c10b48af98a61693dd07decf",
+      "split": "train",
+      "seed": 1729,
+      "points": [
+        {
+          "pixel": [
+            395,
+            291
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 2.697157382965088
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\028bffd6c10b48af98a61693dd07decf-1729.npy",
+      "prediction_sha256": "2b3205001c8d9b7e2e26534f23b3397ef40f67d84728aeca698f382e6b067623"
+    },
+    {
+      "object_id": "028bffd6c10b48af98a61693dd07decf",
+      "split": "train",
+      "seed": 2718,
+      "points": [
+        {
+          "pixel": [
+            395,
+            291
+          ],
+          "label": 1,
+          "predicted": false,
+          "logit": -3.1640636920928955
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\028bffd6c10b48af98a61693dd07decf-2718.npy",
+      "prediction_sha256": "4a40ebd48848b792f15e7b47819f5ca72829a935074d16699c4dcf46d4fbca5f"
+    },
+    {
+      "object_id": "f66dad9727324e788bca2737b689d8cc",
+      "split": "train",
+      "seed": 1729,
+      "points": [
+        {
+          "pixel": [
+            215,
+            334
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 2.9735019207000732
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\f66dad9727324e788bca2737b689d8cc-1729.npy",
+      "prediction_sha256": "adddcc15746e2f5f2fde4a31c7220b18ea4af7ec336e737235c69d5fdd3e037f"
+    },
+    {
+      "object_id": "f66dad9727324e788bca2737b689d8cc",
+      "split": "train",
+      "seed": 2718,
+      "points": [
+        {
+          "pixel": [
+            215,
+            334
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 0.7170859575271606
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\f66dad9727324e788bca2737b689d8cc-2718.npy",
+      "prediction_sha256": "fc5359c5898e7024a27dc03281a6de10590c70d22970825e2a34cccf1d459f7a"
+    },
+    {
+      "object_id": "7285e52b2e88463b9bbb294e74251773",
+      "split": "train",
+      "seed": 1729,
+      "points": [
+        {
+          "pixel": [
+            315,
+            121
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 2.8539042472839355
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\7285e52b2e88463b9bbb294e74251773-1729.npy",
+      "prediction_sha256": "884194810dbd7ef9d18a20b23ebe03634355610e632d9b26856348733fbbae2e"
+    },
+    {
+      "object_id": "7285e52b2e88463b9bbb294e74251773",
+      "split": "train",
+      "seed": 2718,
+      "points": [
+        {
+          "pixel": [
+            315,
+            121
+          ],
+          "label": 1,
+          "predicted": false,
+          "logit": -0.5327091217041016
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\7285e52b2e88463b9bbb294e74251773-2718.npy",
+      "prediction_sha256": "2775c09d9f4bab0532f6bc493940bab9f637f6284391fda3188552096e235d09"
+    },
+    {
+      "object_id": "f2a19e9a9d734593bf8c16689a1ef7f6",
+      "split": "train",
+      "seed": 1729,
+      "points": [
+        {
+          "pixel": [
+            219,
+            223
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 2.926116704940796
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\f2a19e9a9d734593bf8c16689a1ef7f6-1729.npy",
+      "prediction_sha256": "6489422d61606bad6502b504c46998f01f87763019b8c5ba742e4f6b23db3c53"
+    },
+    {
+      "object_id": "f2a19e9a9d734593bf8c16689a1ef7f6",
+      "split": "train",
+      "seed": 2718,
+      "points": [
+        {
+          "pixel": [
+            219,
+            223
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 0.8172996044158936
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\f2a19e9a9d734593bf8c16689a1ef7f6-2718.npy",
+      "prediction_sha256": "0bf2646dcc65d610e0f0b4c682bb099a807b5ecbd009adc325183ae2eecac7b1"
+    },
+    {
+      "object_id": "d0bf9702c3f647b682604f9d2f78774f",
+      "split": "train",
+      "seed": 1729,
+      "points": [
+        {
+          "pixel": [
+            352,
+            379
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 2.918780565261841
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\d0bf9702c3f647b682604f9d2f78774f-1729.npy",
+      "prediction_sha256": "16f505708a1b1389384bc5e207f0a0c6d0249205e6741b6b80a4c045c39cca95"
+    },
+    {
+      "object_id": "d0bf9702c3f647b682604f9d2f78774f",
+      "split": "train",
+      "seed": 2718,
+      "points": [
+        {
+          "pixel": [
+            352,
+            379
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 0.7019376754760742
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\d0bf9702c3f647b682604f9d2f78774f-2718.npy",
+      "prediction_sha256": "e99b40cc9fd45fc55182ab39f46f13e16d3f3c30693588e3c8cfe913e34c6472"
+    },
+    {
+      "object_id": "f87236aa92ff4c7aa64ad2ec41d82ade",
+      "split": "train",
+      "seed": 1729,
+      "points": [
+        {
+          "pixel": [
+            300,
+            429
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 2.642194986343384
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\f87236aa92ff4c7aa64ad2ec41d82ade-1729.npy",
+      "prediction_sha256": "15f37ca3061f32f5a0718f5b384b7e89edde0155bf090596858bb989e3652b38"
+    },
+    {
+      "object_id": "f87236aa92ff4c7aa64ad2ec41d82ade",
+      "split": "train",
+      "seed": 2718,
+      "points": [
+        {
+          "pixel": [
+            300,
+            429
+          ],
+          "label": 1,
+          "predicted": false,
+          "logit": -1.0083593130111694
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\f87236aa92ff4c7aa64ad2ec41d82ade-2718.npy",
+      "prediction_sha256": "4ee33c83da9383cce2a5b19d7cbdf21b844f624a0a2d634639256af55e69f9af"
+    },
+    {
+      "object_id": "57cec77b30f4438daecc6868a2cf1dc8",
+      "split": "train",
+      "seed": 1729,
+      "points": [
+        {
+          "pixel": [
+            226,
+            387
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 2.7869083881378174
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\57cec77b30f4438daecc6868a2cf1dc8-1729.npy",
+      "prediction_sha256": "91539c24d04106c09574d7dbf07b7ac779b31018f710e3701fb56091d8f30a59"
+    },
+    {
+      "object_id": "57cec77b30f4438daecc6868a2cf1dc8",
+      "split": "train",
+      "seed": 2718,
+      "points": [
+        {
+          "pixel": [
+            226,
+            387
+          ],
+          "label": 1,
+          "predicted": false,
+          "logit": -0.5614520907402039
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\57cec77b30f4438daecc6868a2cf1dc8-2718.npy",
+      "prediction_sha256": "5e6f9e6bff0357e37fe8064af4f258c38cb05ce8342ec7268367188a792bbb7b"
+    },
+    {
+      "object_id": "551ed5c15235417d98387abe28616dac",
+      "split": "train",
+      "seed": 1729,
+      "points": [
+        {
+          "pixel": [
+            249,
+            190
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 3.0960943698883057
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\551ed5c15235417d98387abe28616dac-1729.npy",
+      "prediction_sha256": "ac28d208570ba00ec93e1f2caafea92907eb73a763a8fa02c1cfd6a6968c57cd"
+    },
+    {
+      "object_id": "551ed5c15235417d98387abe28616dac",
+      "split": "train",
+      "seed": 2718,
+      "points": [
+        {
+          "pixel": [
+            249,
+            190
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 1.0541635751724243
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\551ed5c15235417d98387abe28616dac-2718.npy",
+      "prediction_sha256": "9ecd94b67934e9e1bebf92bd217fa2f5e4ca962d3b13d2c22384836739e9f2a2"
+    },
+    {
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "split": "train",
+      "seed": 1729,
+      "points": [
+        {
+          "pixel": [
+            307,
+            160
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 3.0663344860076904
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\48bd45b4140343e4870641b4d50fff6d-1729.npy",
+      "prediction_sha256": "e1df63499a6b633f63c8655e958c910909d64d125a2f2055ce5da9deb4395622"
+    },
+    {
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "split": "train",
+      "seed": 2718,
+      "points": [
+        {
+          "pixel": [
+            307,
+            160
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 0.11385851353406906
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\48bd45b4140343e4870641b4d50fff6d-2718.npy",
+      "prediction_sha256": "2642be691135c06cc946e560689c4b393e044bf4ccabfceb90a4be9ad2ebb058"
+    },
+    {
+      "object_id": "f9ab0bb7588d488ebe07d7d119ca4461",
+      "split": "train",
+      "seed": 1729,
+      "points": [
+        {
+          "pixel": [
+            373,
+            83
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 2.8658063411712646
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\f9ab0bb7588d488ebe07d7d119ca4461-1729.npy",
+      "prediction_sha256": "1f9c183a483bfbe5bd5b0a6913842fea3842b63e3305ec04c7e1d02aede88f10"
+    },
+    {
+      "object_id": "f9ab0bb7588d488ebe07d7d119ca4461",
+      "split": "train",
+      "seed": 2718,
+      "points": [
+        {
+          "pixel": [
+            373,
+            83
+          ],
+          "label": 1,
+          "predicted": false,
+          "logit": -2.907419204711914
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\f9ab0bb7588d488ebe07d7d119ca4461-2718.npy",
+      "prediction_sha256": "76767ed7d6b5daefc3b859d8c52502ec557bc41778b232717805df659badd018"
+    },
+    {
+      "object_id": "c8aa947bad5147fbbee68ba332e1a5a3",
+      "split": "train",
+      "seed": 1729,
+      "points": [
+        {
+          "pixel": [
+            236,
+            269
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 2.9110841751098633
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\c8aa947bad5147fbbee68ba332e1a5a3-1729.npy",
+      "prediction_sha256": "19edc2ce665a70b14628f793607f0e7b3bb1319fdf6123c7d0a35940d91e2745"
+    },
+    {
+      "object_id": "c8aa947bad5147fbbee68ba332e1a5a3",
+      "split": "train",
+      "seed": 2718,
+      "points": [
+        {
+          "pixel": [
+            236,
+            269
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 0.15672583878040314
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\c8aa947bad5147fbbee68ba332e1a5a3-2718.npy",
+      "prediction_sha256": "be3f11d6bd9b2165f89d086c7eba44ddf3f7ffea0cc0961ae14b81aa097f9412"
+    },
+    {
+      "object_id": "fcc2013564f94e37a39e92b1bbabc6c8",
+      "split": "validation",
+      "seed": 1729,
+      "points": [
+        {
+          "pixel": [
+            166,
+            335
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 3.0636343955993652
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\fcc2013564f94e37a39e92b1bbabc6c8-1729.npy",
+      "prediction_sha256": "dbdea88000191f455a1de1d8ae8f3bb7938be95e4be65a78a64a48a3234957ef"
+    },
+    {
+      "object_id": "fcc2013564f94e37a39e92b1bbabc6c8",
+      "split": "validation",
+      "seed": 2718,
+      "points": [
+        {
+          "pixel": [
+            166,
+            335
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 1.1753981113433838
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\fcc2013564f94e37a39e92b1bbabc6c8-2718.npy",
+      "prediction_sha256": "d9f85099dbd38d5b2226d410029439405576cea84ded6874d09ab4c2a3e80563"
+    },
+    {
+      "object_id": "fcc2013564f94e37a39e92b1bbabc6c8",
+      "split": "validation",
+      "seed": "sam21_tiny",
+      "points": [
+        {
+          "pixel": [
+            166,
+            335
+          ],
+          "label": 1,
+          "predicted": true
+        }
+      ]
+    },
+    {
+      "object_id": "217ac1f15e754dada36d635423078413",
+      "split": "validation",
+      "seed": 1729,
+      "points": [
+        {
+          "pixel": [
+            307,
+            102
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 2.935800790786743
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\217ac1f15e754dada36d635423078413-1729.npy",
+      "prediction_sha256": "cbcc3f248f84e2cf7f110a30f8830f9934136eeceeb928abf8504e1a63a1326e"
+    },
+    {
+      "object_id": "217ac1f15e754dada36d635423078413",
+      "split": "validation",
+      "seed": 2718,
+      "points": [
+        {
+          "pixel": [
+            307,
+            102
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 0.8961111903190613
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\217ac1f15e754dada36d635423078413-2718.npy",
+      "prediction_sha256": "7bff4b6b144fc9190eaa70ead8fa5cffe6fc59bcab360b090ae4c11829098dfc"
+    },
+    {
+      "object_id": "217ac1f15e754dada36d635423078413",
+      "split": "validation",
+      "seed": "sam21_tiny",
+      "points": [
+        {
+          "pixel": [
+            307,
+            102
+          ],
+          "label": 1,
+          "predicted": true
+        }
+      ]
+    },
+    {
+      "object_id": "84faafc4fd7c4c46a2f9b97288f7ac9f",
+      "split": "validation",
+      "seed": 1729,
+      "points": [
+        {
+          "pixel": [
+            222,
+            203
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 3.0375661849975586
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\84faafc4fd7c4c46a2f9b97288f7ac9f-1729.npy",
+      "prediction_sha256": "6d9ac010b7cfdfb715831f8663ba9f9ea4844be785ba4041c42d0292019ba41b"
+    },
+    {
+      "object_id": "84faafc4fd7c4c46a2f9b97288f7ac9f",
+      "split": "validation",
+      "seed": 2718,
+      "points": [
+        {
+          "pixel": [
+            222,
+            203
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 0.9733270406723022
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\84faafc4fd7c4c46a2f9b97288f7ac9f-2718.npy",
+      "prediction_sha256": "cd4380524fa8d6e224a9045617c54a519005efb0c8ade876687e8016255e0a06"
+    },
+    {
+      "object_id": "84faafc4fd7c4c46a2f9b97288f7ac9f",
+      "split": "validation",
+      "seed": "sam21_tiny",
+      "points": [
+        {
+          "pixel": [
+            222,
+            203
+          ],
+          "label": 1,
+          "predicted": true
+        }
+      ]
+    },
+    {
+      "object_id": "0d39dd0bcfe54de4a24fa8e7c9a62959",
+      "split": "validation",
+      "seed": 1729,
+      "points": [
+        {
+          "pixel": [
+            324,
+            373
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 2.761380910873413
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\0d39dd0bcfe54de4a24fa8e7c9a62959-1729.npy",
+      "prediction_sha256": "70b76e9dc6a433992b7e452b67a9ab2e0dd30b1003b0725bb4a494b6dbb038f6"
+    },
+    {
+      "object_id": "0d39dd0bcfe54de4a24fa8e7c9a62959",
+      "split": "validation",
+      "seed": 2718,
+      "points": [
+        {
+          "pixel": [
+            324,
+            373
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 0.07778531312942505
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\0d39dd0bcfe54de4a24fa8e7c9a62959-2718.npy",
+      "prediction_sha256": "3ed0264c35a76cd2919e8705b548499f1fcf423f43899c3387b180262368b884"
+    },
+    {
+      "object_id": "0d39dd0bcfe54de4a24fa8e7c9a62959",
+      "split": "validation",
+      "seed": "sam21_tiny",
+      "points": [
+        {
+          "pixel": [
+            324,
+            373
+          ],
+          "label": 1,
+          "predicted": true
+        }
+      ]
+    },
+    {
+      "object_id": "c25a3f4d1f4a48c7b71cd046419c67ec",
+      "split": "validation",
+      "seed": 1729,
+      "points": [
+        {
+          "pixel": [
+            102,
+            195
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 2.872464656829834
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\c25a3f4d1f4a48c7b71cd046419c67ec-1729.npy",
+      "prediction_sha256": "5872bfc3ede36040a6506d5c5589128531c2cb3cfc4b79433958f4f70ce60cfa"
+    },
+    {
+      "object_id": "c25a3f4d1f4a48c7b71cd046419c67ec",
+      "split": "validation",
+      "seed": 2718,
+      "points": [
+        {
+          "pixel": [
+            102,
+            195
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 0.6865424513816833
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\c25a3f4d1f4a48c7b71cd046419c67ec-2718.npy",
+      "prediction_sha256": "8d5ae143e52ca9683ef4d20fd4c8fa373fa5b1d1aba4d82a9726808d3ed4c46a"
+    },
+    {
+      "object_id": "c25a3f4d1f4a48c7b71cd046419c67ec",
+      "split": "validation",
+      "seed": "sam21_tiny",
+      "points": [
+        {
+          "pixel": [
+            102,
+            195
+          ],
+          "label": 1,
+          "predicted": true
+        }
+      ]
+    },
+    {
+      "object_id": "ba150247606548c2a710ff853abd5554",
+      "split": "validation",
+      "seed": 1729,
+      "points": [
+        {
+          "pixel": [
+            245,
+            320
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 2.9211857318878174
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\ba150247606548c2a710ff853abd5554-1729.npy",
+      "prediction_sha256": "8a393cdce32a633901960ced36d93e754f060437f6fa42f9369629c80a16d499"
+    },
+    {
+      "object_id": "ba150247606548c2a710ff853abd5554",
+      "split": "validation",
+      "seed": 2718,
+      "points": [
+        {
+          "pixel": [
+            245,
+            320
+          ],
+          "label": 1,
+          "predicted": false,
+          "logit": -0.9394148588180542
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\ba150247606548c2a710ff853abd5554-2718.npy",
+      "prediction_sha256": "960fdb7a71b699d40d89609847e30a9ea096c895dd5cb3338b8f3ebfa7b5e2a1"
+    },
+    {
+      "object_id": "ba150247606548c2a710ff853abd5554",
+      "split": "validation",
+      "seed": "sam21_tiny",
+      "points": [
+        {
+          "pixel": [
+            245,
+            320
+          ],
+          "label": 1,
+          "predicted": true
+        }
+      ]
+    },
+    {
+      "object_id": "ed6daeb1af2043fcae0054604635aee7",
+      "split": "validation",
+      "seed": 1729,
+      "points": [
+        {
+          "pixel": [
+            131,
+            186
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 2.9223854541778564
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\ed6daeb1af2043fcae0054604635aee7-1729.npy",
+      "prediction_sha256": "e366e3b49811ce82876f4c8d3ce687af002a26604e57e02f7afda537f76bddf8"
+    },
+    {
+      "object_id": "ed6daeb1af2043fcae0054604635aee7",
+      "split": "validation",
+      "seed": 2718,
+      "points": [
+        {
+          "pixel": [
+            131,
+            186
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 1.1803982257843018
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\ed6daeb1af2043fcae0054604635aee7-2718.npy",
+      "prediction_sha256": "2e894ea9c2fd063b228dfbf97bbca7af9d607d50772567a17925fa6749da7b41"
+    },
+    {
+      "object_id": "ed6daeb1af2043fcae0054604635aee7",
+      "split": "validation",
+      "seed": "sam21_tiny",
+      "points": [
+        {
+          "pixel": [
+            131,
+            186
+          ],
+          "label": 1,
+          "predicted": true
+        }
+      ]
+    },
+    {
+      "object_id": "39ea193ae8b64449b15daf533c9bdb2b",
+      "split": "validation",
+      "seed": 1729,
+      "points": [
+        {
+          "pixel": [
+            228,
+            177
+          ],
+          "label": 1,
+          "predicted": false,
+          "logit": -12.23019790649414
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\39ea193ae8b64449b15daf533c9bdb2b-1729.npy",
+      "prediction_sha256": "ddd1162d9751f3b88d31200ccce4b7d2d0ec8b3ec5f3bed80b536b9eb6213bc0"
+    },
+    {
+      "object_id": "39ea193ae8b64449b15daf533c9bdb2b",
+      "split": "validation",
+      "seed": 2718,
+      "points": [
+        {
+          "pixel": [
+            228,
+            177
+          ],
+          "label": 1,
+          "predicted": false,
+          "logit": -9.436811447143555
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\39ea193ae8b64449b15daf533c9bdb2b-2718.npy",
+      "prediction_sha256": "134b40a2a2526329bc1e4054198ff6dadff8381ec431473b206c49c0c72785fe"
+    },
+    {
+      "object_id": "39ea193ae8b64449b15daf533c9bdb2b",
+      "split": "validation",
+      "seed": "sam21_tiny",
+      "points": [
+        {
+          "pixel": [
+            228,
+            177
+          ],
+          "label": 1,
+          "predicted": true
+        }
+      ]
+    },
+    {
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "split": "train",
+      "seed": 1729,
+      "points": [
+        {
+          "pixel": [
+            241,
+            244
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 3.0227088928222656
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\6f403a48f02b4b2caf16b31f2d7bf655-1729.npy",
+      "prediction_sha256": "64fc1922749f643b8799b657009718f304fca7fca8be19d71e43a981a715ef1b"
+    },
+    {
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "split": "train",
+      "seed": 2718,
+      "points": [
+        {
+          "pixel": [
+            241,
+            244
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 1.13542640209198
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\6f403a48f02b4b2caf16b31f2d7bf655-2718.npy",
+      "prediction_sha256": "ec8887bae63bc49c0a47f6131a564745e50f752374958d2a84c270baf0c7ca12"
+    },
+    {
+      "object_id": "a5e86309355f460abd72a2cdab2c9f8e",
+      "split": "train",
+      "seed": 1729,
+      "points": [
+        {
+          "pixel": [
+            232,
+            331
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 2.7844126224517822
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\a5e86309355f460abd72a2cdab2c9f8e-1729.npy",
+      "prediction_sha256": "1b88106e9d57fc19811384e4dc16ec187fef188b6fc5ad3f004ee336bc632408"
+    },
+    {
+      "object_id": "a5e86309355f460abd72a2cdab2c9f8e",
+      "split": "train",
+      "seed": 2718,
+      "points": [
+        {
+          "pixel": [
+            232,
+            331
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 0.8899143934249878
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\a5e86309355f460abd72a2cdab2c9f8e-2718.npy",
+      "prediction_sha256": "73f23c113775adb6cd4f05e4a73106d681068a7a3cdaec8cea1c5df86f328cf6"
+    },
+    {
+      "object_id": "02c0b87a2c784f3e81f5eb121a6ac5c6",
+      "split": "train",
+      "seed": 1729,
+      "points": [
+        {
+          "pixel": [
+            128,
+            230
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 3.0509698390960693
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\02c0b87a2c784f3e81f5eb121a6ac5c6-1729.npy",
+      "prediction_sha256": "897b28884b9ad176c989be661cce5d65b9757b5b8a20c3184fdc0ccdd532c7da"
+    },
+    {
+      "object_id": "02c0b87a2c784f3e81f5eb121a6ac5c6",
+      "split": "train",
+      "seed": 2718,
+      "points": [
+        {
+          "pixel": [
+            128,
+            230
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 1.047847867012024
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\02c0b87a2c784f3e81f5eb121a6ac5c6-2718.npy",
+      "prediction_sha256": "33a07bc020641451a66f9ccc3c05614968539abc81d74809074b567620ca78d9"
+    },
+    {
+      "object_id": "5d2b5321773749fea7b1dc11d0812f6f",
+      "split": "validation",
+      "seed": 1729,
+      "points": [
+        {
+          "pixel": [
+            272,
+            215
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 3.000986099243164
+        },
+        {
+          "pixel": [
+            289,
+            266
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 2.730644702911377
+        },
+        {
+          "pixel": [
+            391,
+            271
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 2.752537250518799
+        },
+        {
+          "pixel": [
+            180,
+            314
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 2.7466495037078857
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\5d2b5321773749fea7b1dc11d0812f6f-1729.npy",
+      "prediction_sha256": "7a1d1104ecadb9d960a32b70c21aabdc4ff9e59988718ad5e24a4ba08350010d"
+    },
+    {
+      "object_id": "5d2b5321773749fea7b1dc11d0812f6f",
+      "split": "validation",
+      "seed": 2718,
+      "points": [
+        {
+          "pixel": [
+            272,
+            215
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 0.2584224343299866
+        },
+        {
+          "pixel": [
+            289,
+            266
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 0.7953600883483887
+        },
+        {
+          "pixel": [
+            391,
+            271
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 0.772565484046936
+        },
+        {
+          "pixel": [
+            180,
+            314
+          ],
+          "label": 1,
+          "predicted": false,
+          "logit": -0.016102172434329987
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\5d2b5321773749fea7b1dc11d0812f6f-2718.npy",
+      "prediction_sha256": "e6ba52fa8ea809cf4374b6057ff0ced21ca7fcf8d661f2984b710b7999a43957"
+    },
+    {
+      "object_id": "5d2b5321773749fea7b1dc11d0812f6f",
+      "split": "validation",
+      "seed": "sam21_tiny",
+      "points": [
+        {
+          "pixel": [
+            272,
+            215
+          ],
+          "label": 1,
+          "predicted": true
+        },
+        {
+          "pixel": [
+            289,
+            266
+          ],
+          "label": 1,
+          "predicted": true
+        },
+        {
+          "pixel": [
+            391,
+            271
+          ],
+          "label": 1,
+          "predicted": true
+        },
+        {
+          "pixel": [
+            180,
+            314
+          ],
+          "label": 1,
+          "predicted": true
+        }
+      ]
+    },
+    {
+      "object_id": "2f1e3fba01a44e84a9c0bdd11021b3d7",
+      "split": "validation",
+      "seed": 1729,
+      "points": [
+        {
+          "pixel": [
+            187,
+            102
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 2.8692729473114014
+        },
+        {
+          "pixel": [
+            330,
+            92
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 2.8393797874450684
+        },
+        {
+          "pixel": [
+            169,
+            175
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 2.9287314414978027
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\2f1e3fba01a44e84a9c0bdd11021b3d7-1729.npy",
+      "prediction_sha256": "73a1bb584f36179276b3f7baf914d9952edff76346e5fb7684063311d3e48257"
+    },
+    {
+      "object_id": "2f1e3fba01a44e84a9c0bdd11021b3d7",
+      "split": "validation",
+      "seed": 2718,
+      "points": [
+        {
+          "pixel": [
+            187,
+            102
+          ],
+          "label": 1,
+          "predicted": false,
+          "logit": -1.3264390230178833
+        },
+        {
+          "pixel": [
+            330,
+            92
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 0.3680206537246704
+        },
+        {
+          "pixel": [
+            169,
+            175
+          ],
+          "label": 1,
+          "predicted": false,
+          "logit": -2.2271180152893066
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\2f1e3fba01a44e84a9c0bdd11021b3d7-2718.npy",
+      "prediction_sha256": "35ceaa43933d6fb599b981f41a1d2887b07f64d2ddf4f0310548e6f2dab52c0d"
+    },
+    {
+      "object_id": "2f1e3fba01a44e84a9c0bdd11021b3d7",
+      "split": "validation",
+      "seed": "sam21_tiny",
+      "points": [
+        {
+          "pixel": [
+            187,
+            102
+          ],
+          "label": 1,
+          "predicted": true
+        },
+        {
+          "pixel": [
+            330,
+            92
+          ],
+          "label": 1,
+          "predicted": true
+        },
+        {
+          "pixel": [
+            169,
+            175
+          ],
+          "label": 1,
+          "predicted": true
+        }
+      ]
+    },
+    {
+      "object_id": "4f94db7a12a54b8898ff13effd14c791",
+      "split": "validation",
+      "seed": 1729,
+      "points": [
+        {
+          "pixel": [
+            316,
+            394
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 2.864225387573242
+        },
+        {
+          "pixel": [
+            262,
+            409
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 2.927766799926758
+        },
+        {
+          "pixel": [
+            207,
+            307
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 2.903892755508423
+        },
+        {
+          "pixel": [
+            272,
+            322
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 2.944422721862793
+        },
+        {
+          "pixel": [
+            166,
+            358
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 2.9268062114715576
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\4f94db7a12a54b8898ff13effd14c791-1729.npy",
+      "prediction_sha256": "0dcf228ec817f7d047b8c820a1a4ad4686ee86e1ac29d59d6f43b477a8c9dcbf"
+    },
+    {
+      "object_id": "4f94db7a12a54b8898ff13effd14c791",
+      "split": "validation",
+      "seed": 2718,
+      "points": [
+        {
+          "pixel": [
+            316,
+            394
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 0.9254236817359924
+        },
+        {
+          "pixel": [
+            262,
+            409
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 0.26321443915367126
+        },
+        {
+          "pixel": [
+            207,
+            307
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 0.4721560478210449
+        },
+        {
+          "pixel": [
+            272,
+            322
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 0.6106900572776794
+        },
+        {
+          "pixel": [
+            166,
+            358
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 0.23508955538272858
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\4f94db7a12a54b8898ff13effd14c791-2718.npy",
+      "prediction_sha256": "f408893184a0953a1033e40efcf1b41e1cb4550133b40c9fa26ae712dfa58bd8"
+    },
+    {
+      "object_id": "4f94db7a12a54b8898ff13effd14c791",
+      "split": "validation",
+      "seed": "sam21_tiny",
+      "points": [
+        {
+          "pixel": [
+            316,
+            394
+          ],
+          "label": 1,
+          "predicted": true
+        },
+        {
+          "pixel": [
+            262,
+            409
+          ],
+          "label": 1,
+          "predicted": true
+        },
+        {
+          "pixel": [
+            207,
+            307
+          ],
+          "label": 1,
+          "predicted": true
+        },
+        {
+          "pixel": [
+            272,
+            322
+          ],
+          "label": 1,
+          "predicted": true
+        },
+        {
+          "pixel": [
+            166,
+            358
+          ],
+          "label": 1,
+          "predicted": true
+        }
+      ]
+    },
+    {
+      "object_id": "5fea99a528144d0fb14f1c0bf89a4ce7",
+      "split": "validation",
+      "seed": 1729,
+      "points": [
+        {
+          "pixel": [
+            369,
+            456
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 3.073091506958008
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\5fea99a528144d0fb14f1c0bf89a4ce7-1729.npy",
+      "prediction_sha256": "390745d5e2da2ec9d6c6118a88eefbd6e014428f0aa37c0d906d513e29b397b9"
+    },
+    {
+      "object_id": "5fea99a528144d0fb14f1c0bf89a4ce7",
+      "split": "validation",
+      "seed": 2718,
+      "points": [
+        {
+          "pixel": [
+            369,
+            456
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 0.4830622673034668
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\5fea99a528144d0fb14f1c0bf89a4ce7-2718.npy",
+      "prediction_sha256": "85c3ef1ea810fe10a78277b0e610d0cd792c3bef262d81118a371ff3dbab28a6"
+    },
+    {
+      "object_id": "5fea99a528144d0fb14f1c0bf89a4ce7",
+      "split": "validation",
+      "seed": "sam21_tiny",
+      "points": [
+        {
+          "pixel": [
+            369,
+            456
+          ],
+          "label": 1,
+          "predicted": true
+        }
+      ]
+    },
+    {
+      "object_id": "f7d6fc2ed31449cfaf39a0875492c06c",
+      "split": "train",
+      "seed": 1729,
+      "points": [
+        {
+          "pixel": [
+            171,
+            111
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 2.698091983795166
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\f7d6fc2ed31449cfaf39a0875492c06c-1729.npy",
+      "prediction_sha256": "43d7281eb428ac59736852d1187df9420f94f1bd40d004479ab89b2b190ab71b"
+    },
+    {
+      "object_id": "f7d6fc2ed31449cfaf39a0875492c06c",
+      "split": "train",
+      "seed": 2718,
+      "points": [
+        {
+          "pixel": [
+            171,
+            111
+          ],
+          "label": 1,
+          "predicted": false,
+          "logit": -1.6151996850967407
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\f7d6fc2ed31449cfaf39a0875492c06c-2718.npy",
+      "prediction_sha256": "d5b4dccf6a5991ae4bffac100c34e414544332519777639be368214f8f22e558"
+    },
+    {
+      "object_id": "ebba3deb3e48436eac973d85fc477e44",
+      "split": "train",
+      "seed": 1729,
+      "points": [
+        {
+          "pixel": [
+            278,
+            438
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 2.993295669555664
+        },
+        {
+          "pixel": [
+            300,
+            452
+          ],
+          "label": 0,
+          "predicted": false,
+          "logit": -2.389813184738159
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\ebba3deb3e48436eac973d85fc477e44-1729.npy",
+      "prediction_sha256": "ccce9eb5d7e7b18f23c67076f70e60c89374d727538c70e6fd1e4a2fb9bce6dc"
+    },
+    {
+      "object_id": "ebba3deb3e48436eac973d85fc477e44",
+      "split": "train",
+      "seed": 2718,
+      "points": [
+        {
+          "pixel": [
+            278,
+            438
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 1.178865909576416
+        },
+        {
+          "pixel": [
+            300,
+            452
+          ],
+          "label": 0,
+          "predicted": false,
+          "logit": -3.9478023052215576
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\ebba3deb3e48436eac973d85fc477e44-2718.npy",
+      "prediction_sha256": "7906877d83d03e632b8e5f22e6664a760506598927ec42aa5f90aa4d32695f29"
+    },
+    {
+      "object_id": "e9d2a252ef6540688ad74a0addef57f3",
+      "split": "train",
+      "seed": 1729,
+      "points": [
+        {
+          "pixel": [
+            194,
+            88
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 2.362187385559082
+        },
+        {
+          "pixel": [
+            211,
+            108
+          ],
+          "label": 0,
+          "predicted": false,
+          "logit": -0.9829509854316711
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\e9d2a252ef6540688ad74a0addef57f3-1729.npy",
+      "prediction_sha256": "be5a9933f704e0a1736e15e985fddcc115541b95b7576906cd4bca984aaec70f"
+    },
+    {
+      "object_id": "e9d2a252ef6540688ad74a0addef57f3",
+      "split": "train",
+      "seed": 2718,
+      "points": [
+        {
+          "pixel": [
+            194,
+            88
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 1.0901720523834229
+        },
+        {
+          "pixel": [
+            211,
+            108
+          ],
+          "label": 0,
+          "predicted": false,
+          "logit": -1.031607747077942
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\e9d2a252ef6540688ad74a0addef57f3-2718.npy",
+      "prediction_sha256": "39daaa6ec593965c685fa910f42c8925d3fa46067110dc75f49cc5543ee5fbe1"
+    },
+    {
+      "object_id": "bc8d496d8df44a7781275643caf84584",
+      "split": "train",
+      "seed": 1729,
+      "points": [
+        {
+          "pixel": [
+            166,
+            174
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 2.7061595916748047
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\bc8d496d8df44a7781275643caf84584-1729.npy",
+      "prediction_sha256": "bc364ea3bf3c6f0ee7bb68cc98039acb0522869b5c8f6515e4f8ae00666e7c77"
+    },
+    {
+      "object_id": "bc8d496d8df44a7781275643caf84584",
+      "split": "train",
+      "seed": 2718,
+      "points": [
+        {
+          "pixel": [
+            166,
+            174
+          ],
+          "label": 1,
+          "predicted": false,
+          "logit": -1.950414776802063
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\bc8d496d8df44a7781275643caf84584-2718.npy",
+      "prediction_sha256": "bf1b4baefcb8a82d99587771e820d6dd2880c81917036f6001998c2200f63f1e"
+    },
+    {
+      "object_id": "be6994e53c9c43f1af389be05559ef9d",
+      "split": "train",
+      "seed": 1729,
+      "points": [
+        {
+          "pixel": [
+            317,
+            442
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 0.21931447088718414
+        },
+        {
+          "pixel": [
+            317,
+            449
+          ],
+          "label": 0,
+          "predicted": false,
+          "logit": -2.5327744483947754
+        },
+        {
+          "pixel": [
+            310,
+            437
+          ],
+          "label": 0,
+          "predicted": false,
+          "logit": -4.735998153686523
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\be6994e53c9c43f1af389be05559ef9d-1729.npy",
+      "prediction_sha256": "03808e3f42b989f4c793d0ad891bcfb9bb615464f90dbb44a2cba2ea55e3bbf9"
+    },
+    {
+      "object_id": "be6994e53c9c43f1af389be05559ef9d",
+      "split": "train",
+      "seed": 2718,
+      "points": [
+        {
+          "pixel": [
+            317,
+            442
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 1.6203352212905884
+        },
+        {
+          "pixel": [
+            317,
+            449
+          ],
+          "label": 0,
+          "predicted": false,
+          "logit": -1.4476243257522583
+        },
+        {
+          "pixel": [
+            310,
+            437
+          ],
+          "label": 0,
+          "predicted": false,
+          "logit": -3.502321720123291
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\be6994e53c9c43f1af389be05559ef9d-2718.npy",
+      "prediction_sha256": "44e9d4bdfd36c53a4be0dfd69b8ad4d60b764e4bb7d1a48e1240c8ab458ef14c"
+    },
+    {
+      "object_id": "fdf5ff8030a8476aac353b0a64620a61",
+      "split": "train",
+      "seed": 1729,
+      "points": [
+        {
+          "pixel": [
+            304,
+            257
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 5.553253173828125
+        },
+        {
+          "pixel": [
+            314,
+            271
+          ],
+          "label": 0,
+          "predicted": false,
+          "logit": -1.998602032661438
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\fdf5ff8030a8476aac353b0a64620a61-1729.npy",
+      "prediction_sha256": "ed7be9680b703c113c2c175b946eccb1455cde148b7ff70bbb67309e5a04f39c"
+    },
+    {
+      "object_id": "fdf5ff8030a8476aac353b0a64620a61",
+      "split": "train",
+      "seed": 2718,
+      "points": [
+        {
+          "pixel": [
+            304,
+            257
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 0.8042768239974976
+        },
+        {
+          "pixel": [
+            314,
+            271
+          ],
+          "label": 0,
+          "predicted": false,
+          "logit": -3.305053234100342
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\fdf5ff8030a8476aac353b0a64620a61-2718.npy",
+      "prediction_sha256": "e1a2471752f1f633ffef2b6f537081a34502b5b6603b66addef16124982ac9fc"
+    },
+    {
+      "object_id": "12b08a81a2c54930beb4a7e3c3378ba6",
+      "split": "train",
+      "seed": 1729,
+      "points": [
+        {
+          "pixel": [
+            340,
+            367
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 3.9679839611053467
+        },
+        {
+          "pixel": [
+            337,
+            382
+          ],
+          "label": 0,
+          "predicted": false,
+          "logit": -5.405552387237549
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\12b08a81a2c54930beb4a7e3c3378ba6-1729.npy",
+      "prediction_sha256": "92c2571414431b558207752550c5496a466423f284f8745594d89e21386d1f5d"
+    },
+    {
+      "object_id": "12b08a81a2c54930beb4a7e3c3378ba6",
+      "split": "train",
+      "seed": 2718,
+      "points": [
+        {
+          "pixel": [
+            340,
+            367
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 1.5376129150390625
+        },
+        {
+          "pixel": [
+            337,
+            382
+          ],
+          "label": 0,
+          "predicted": false,
+          "logit": -6.01569128036499
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\12b08a81a2c54930beb4a7e3c3378ba6-2718.npy",
+      "prediction_sha256": "6625ef6879497aa42bd7015d666d0475316f388307dc646e48def5038ff78a43"
+    },
+    {
+      "object_id": "03d5648cea644a69aa5aaebbd33e0ed6",
+      "split": "train",
+      "seed": 1729,
+      "points": [
+        {
+          "pixel": [
+            160,
+            80
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 2.982611894607544
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\03d5648cea644a69aa5aaebbd33e0ed6-1729.npy",
+      "prediction_sha256": "460ed4342ffb3eaa5163ab707dc7a752a45a0423c708dbcad6610162f1498173"
+    },
+    {
+      "object_id": "03d5648cea644a69aa5aaebbd33e0ed6",
+      "split": "train",
+      "seed": 2718,
+      "points": [
+        {
+          "pixel": [
+            160,
+            80
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 0.5510916709899902
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\03d5648cea644a69aa5aaebbd33e0ed6-2718.npy",
+      "prediction_sha256": "236e5f0da492d7cd13bef0864b1452e53bfdb23e8652dad433b3e650e9d175a1"
+    },
+    {
+      "object_id": "dcc77c5b3e174110842b75b6cdea9faf",
+      "split": "train",
+      "seed": 1729,
+      "points": [
+        {
+          "pixel": [
+            129,
+            238
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 2.387570858001709
+        },
+        {
+          "pixel": [
+            129,
+            250
+          ],
+          "label": 0,
+          "predicted": false,
+          "logit": -2.399334669113159
+        },
+        {
+          "pixel": [
+            126,
+            235
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 5.870952129364014
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\dcc77c5b3e174110842b75b6cdea9faf-1729.npy",
+      "prediction_sha256": "53e15e72513104a7c2c4a41f42d3dbe94607dc161fb8eddc7e06d9319a001342"
+    },
+    {
+      "object_id": "dcc77c5b3e174110842b75b6cdea9faf",
+      "split": "train",
+      "seed": 2718,
+      "points": [
+        {
+          "pixel": [
+            129,
+            238
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 1.6073898077011108
+        },
+        {
+          "pixel": [
+            129,
+            250
+          ],
+          "label": 0,
+          "predicted": false,
+          "logit": -3.8011257648468018
+        },
+        {
+          "pixel": [
+            126,
+            235
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 1.734602928161621
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\dcc77c5b3e174110842b75b6cdea9faf-2718.npy",
+      "prediction_sha256": "52ae3faced7d9a6636186958bc55864903585bab6eb49c6e2faa90ec191d1837"
+    },
+    {
+      "object_id": "acd3b81b59d84521889cb7338423884a",
+      "split": "train",
+      "seed": 1729,
+      "points": [
+        {
+          "pixel": [
+            119,
+            402
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 0.6204901933670044
+        },
+        {
+          "pixel": [
+            121,
+            412
+          ],
+          "label": 0,
+          "predicted": false,
+          "logit": -4.733599662780762
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\acd3b81b59d84521889cb7338423884a-1729.npy",
+      "prediction_sha256": "660108f6f94a30c9830815b33458c36276d4def2b5908141695db55c27d36dd2"
+    },
+    {
+      "object_id": "acd3b81b59d84521889cb7338423884a",
+      "split": "train",
+      "seed": 2718,
+      "points": [
+        {
+          "pixel": [
+            119,
+            402
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 1.3799909353256226
+        },
+        {
+          "pixel": [
+            121,
+            412
+          ],
+          "label": 0,
+          "predicted": false,
+          "logit": -5.303570747375488
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\acd3b81b59d84521889cb7338423884a-2718.npy",
+      "prediction_sha256": "5c1cd7b692c2553e6f0f60c69f5fd4421b8bfdeb5f6a720049ce1e89ead6f496"
+    },
+    {
+      "object_id": "30c0c0bc640a4472b5503534402a603e",
+      "split": "train",
+      "seed": 1729,
+      "points": [
+        {
+          "pixel": [
+            212,
+            89
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 2.4318299293518066
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\30c0c0bc640a4472b5503534402a603e-1729.npy",
+      "prediction_sha256": "6dadd21829471c7437cd2c95adb1555b9164195094bade48b95fdb289f2be8c7"
+    },
+    {
+      "object_id": "30c0c0bc640a4472b5503534402a603e",
+      "split": "train",
+      "seed": 2718,
+      "points": [
+        {
+          "pixel": [
+            212,
+            89
+          ],
+          "label": 1,
+          "predicted": false,
+          "logit": -2.6027252674102783
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\30c0c0bc640a4472b5503534402a603e-2718.npy",
+      "prediction_sha256": "cb3e83d78b2ab8a64a5b7582a1c32a1df489ec14fa37d388ce1a6c7ab37f188c"
+    },
+    {
+      "object_id": "618cb049dd984c7cbcef60905f6297d2",
+      "split": "train",
+      "seed": 1729,
+      "points": [
+        {
+          "pixel": [
+            338,
+            476
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 2.663299083709717
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\618cb049dd984c7cbcef60905f6297d2-1729.npy",
+      "prediction_sha256": "491ea186877c896596e6fbf9961d084776f0728fe32ce22794cc5239b1af4228"
+    },
+    {
+      "object_id": "618cb049dd984c7cbcef60905f6297d2",
+      "split": "train",
+      "seed": 2718,
+      "points": [
+        {
+          "pixel": [
+            338,
+            476
+          ],
+          "label": 1,
+          "predicted": false,
+          "logit": -1.0302563905715942
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\618cb049dd984c7cbcef60905f6297d2-2718.npy",
+      "prediction_sha256": "444e050701c2a4e9f89b288153ac9e4c2c85cb370b179acc059a580cd74061da"
+    },
+    {
+      "object_id": "a683900f0e8b4dd0b10a7ba9b51e8980",
+      "split": "train",
+      "seed": 1729,
+      "points": [
+        {
+          "pixel": [
+            361,
+            177
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 2.8755955696105957
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\a683900f0e8b4dd0b10a7ba9b51e8980-1729.npy",
+      "prediction_sha256": "dc06e7a3d5d2a2be9e300afc76c06c61065240d80794b095df4c6e5bf4cc2b39"
+    },
+    {
+      "object_id": "a683900f0e8b4dd0b10a7ba9b51e8980",
+      "split": "train",
+      "seed": 2718,
+      "points": [
+        {
+          "pixel": [
+            361,
+            177
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 0.47224533557891846
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\a683900f0e8b4dd0b10a7ba9b51e8980-2718.npy",
+      "prediction_sha256": "d03a9fc868579bbbbe52499c501310201760eb49f3bc9fac327fedcaad0f5c30"
+    },
+    {
+      "object_id": "769f4c45e5a648c7b893655bbbbc4bea",
+      "split": "train",
+      "seed": 1729,
+      "points": [
+        {
+          "pixel": [
+            272,
+            387
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 2.7965612411499023
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\769f4c45e5a648c7b893655bbbbc4bea-1729.npy",
+      "prediction_sha256": "a3158063d562ceb9853a7ebbecf6602dc241c569e48b6f252807ca0e148ba359"
+    },
+    {
+      "object_id": "769f4c45e5a648c7b893655bbbbc4bea",
+      "split": "train",
+      "seed": 2718,
+      "points": [
+        {
+          "pixel": [
+            272,
+            387
+          ],
+          "label": 1,
+          "predicted": false,
+          "logit": -0.2059830129146576
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\769f4c45e5a648c7b893655bbbbc4bea-2718.npy",
+      "prediction_sha256": "a7fdbdc6ae1cf46e72931e9edb3ceb71f1bab3951dc6121238b336faa31b02f5"
+    },
+    {
+      "object_id": "54b879f185c84a39891823c2e77310ec",
+      "split": "train",
+      "seed": 1729,
+      "points": [
+        {
+          "pixel": [
+            117,
+            416
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 2.865298271179199
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\54b879f185c84a39891823c2e77310ec-1729.npy",
+      "prediction_sha256": "0caf96a4fff7ce49e377b417a9a824983cbf5b38161abd980c9bee0baec42e71"
+    },
+    {
+      "object_id": "54b879f185c84a39891823c2e77310ec",
+      "split": "train",
+      "seed": 2718,
+      "points": [
+        {
+          "pixel": [
+            117,
+            416
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 0.5535211563110352
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\54b879f185c84a39891823c2e77310ec-2718.npy",
+      "prediction_sha256": "c02ceefcbe05123ff5e2102f0ef0109a3b2debe8e1306cc9ea2f5fed056ecf57"
+    },
+    {
+      "object_id": "716def2bb2bb4fa39b47742dad89a391",
+      "split": "train",
+      "seed": 1729,
+      "points": [
+        {
+          "pixel": [
+            129,
+            259
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 0.44402629137039185
+        },
+        {
+          "pixel": [
+            129,
+            266
+          ],
+          "label": 0,
+          "predicted": false,
+          "logit": -0.3581525683403015
+        },
+        {
+          "pixel": [
+            128,
+            270
+          ],
+          "label": 0,
+          "predicted": false,
+          "logit": -1.7356688976287842
+        },
+        {
+          "pixel": [
+            131,
+            270
+          ],
+          "label": 0,
+          "predicted": false,
+          "logit": -1.9696053266525269
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\716def2bb2bb4fa39b47742dad89a391-1729.npy",
+      "prediction_sha256": "8487e5864574dd63f8d77e084b627ea86449d250dfecd7921c9b9cbcf09129ad"
+    },
+    {
+      "object_id": "716def2bb2bb4fa39b47742dad89a391",
+      "split": "train",
+      "seed": 2718,
+      "points": [
+        {
+          "pixel": [
+            129,
+            259
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 1.8097652196884155
+        },
+        {
+          "pixel": [
+            129,
+            266
+          ],
+          "label": 0,
+          "predicted": true,
+          "logit": 0.2524806559085846
+        },
+        {
+          "pixel": [
+            128,
+            270
+          ],
+          "label": 0,
+          "predicted": false,
+          "logit": -2.41915225982666
+        },
+        {
+          "pixel": [
+            131,
+            270
+          ],
+          "label": 0,
+          "predicted": false,
+          "logit": -2.6534714698791504
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\716def2bb2bb4fa39b47742dad89a391-2718.npy",
+      "prediction_sha256": "f0d69805b954d4ea3468211b3eae8c083bc95506bc57cfa0653fd41b9018d9e6"
+    },
+    {
+      "object_id": "36dff14ae70444eca39d8b4a1eea3c9e",
+      "split": "train",
+      "seed": 1729,
+      "points": [
+        {
+          "pixel": [
+            176,
+            52
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 2.8216192722320557
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\36dff14ae70444eca39d8b4a1eea3c9e-1729.npy",
+      "prediction_sha256": "a2d2609c782cd6aba189b017f569958d9cf89cac912b5cfca6694f0204d202d3"
+    },
+    {
+      "object_id": "36dff14ae70444eca39d8b4a1eea3c9e",
+      "split": "train",
+      "seed": 2718,
+      "points": [
+        {
+          "pixel": [
+            176,
+            52
+          ],
+          "label": 1,
+          "predicted": false,
+          "logit": -0.10881064832210541
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\36dff14ae70444eca39d8b4a1eea3c9e-2718.npy",
+      "prediction_sha256": "2cbd626f8ceab9d04783eb124efb03f9efd1a03879127963d75880f1f216bfd1"
+    },
+    {
+      "object_id": "f3c3fcfa5abc4821afba4891d99d0d37",
+      "split": "train",
+      "seed": 1729,
+      "points": [
+        {
+          "pixel": [
+            232,
+            114
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 2.9399187564849854
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\f3c3fcfa5abc4821afba4891d99d0d37-1729.npy",
+      "prediction_sha256": "16be99d4809666372f1b683d6dc7b989fa4e4ca6e38630aff1e3390e9ff1a7b6"
+    },
+    {
+      "object_id": "f3c3fcfa5abc4821afba4891d99d0d37",
+      "split": "train",
+      "seed": 2718,
+      "points": [
+        {
+          "pixel": [
+            232,
+            114
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 1.1050714254379272
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\f3c3fcfa5abc4821afba4891d99d0d37-2718.npy",
+      "prediction_sha256": "33cb7a59463e8ffdfe72c3c6eaec1f19392ed4c81e4bdf013ece35bd1ae9ff1c"
+    },
+    {
+      "object_id": "9dfe0e90b56645309e49f4aff2944851",
+      "split": "train",
+      "seed": 1729,
+      "points": [
+        {
+          "pixel": [
+            370,
+            64
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 2.753493547439575
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\9dfe0e90b56645309e49f4aff2944851-1729.npy",
+      "prediction_sha256": "20d33695267ca596512477a45f46280bd5edb439384f18d08411505419298a4c"
+    },
+    {
+      "object_id": "9dfe0e90b56645309e49f4aff2944851",
+      "split": "train",
+      "seed": 2718,
+      "points": [
+        {
+          "pixel": [
+            370,
+            64
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 0.5604260563850403
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\9dfe0e90b56645309e49f4aff2944851-2718.npy",
+      "prediction_sha256": "87affb04393f710e4fd7063235d08b370a4d98df95fc908de0a4a4ebf23795b9"
+    },
+    {
+      "object_id": "bcb2207d245449ce9a9bec79a9ed43ba",
+      "split": "train",
+      "seed": 1729,
+      "points": [
+        {
+          "pixel": [
+            313,
+            269
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 0.3238144814968109
+        },
+        {
+          "pixel": [
+            313,
+            281
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 2.065586805343628
+        },
+        {
+          "pixel": [
+            304,
+            261
+          ],
+          "label": 0,
+          "predicted": false,
+          "logit": -3.319451093673706
+        },
+        {
+          "pixel": [
+            322,
+            266
+          ],
+          "label": 0,
+          "predicted": false,
+          "logit": -3.7488009929656982
+        },
+        {
+          "pixel": [
+            306,
+            282
+          ],
+          "label": 0,
+          "predicted": false,
+          "logit": -3.2983615398406982
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\bcb2207d245449ce9a9bec79a9ed43ba-1729.npy",
+      "prediction_sha256": "3984d6cf08eb59efb122acb0a69a71732b7f83df6bf32995076fd9857985adfc"
+    },
+    {
+      "object_id": "bcb2207d245449ce9a9bec79a9ed43ba",
+      "split": "train",
+      "seed": 2718,
+      "points": [
+        {
+          "pixel": [
+            313,
+            269
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 2.0505452156066895
+        },
+        {
+          "pixel": [
+            313,
+            281
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 1.3986375331878662
+        },
+        {
+          "pixel": [
+            304,
+            261
+          ],
+          "label": 0,
+          "predicted": false,
+          "logit": -2.7412590980529785
+        },
+        {
+          "pixel": [
+            322,
+            266
+          ],
+          "label": 0,
+          "predicted": false,
+          "logit": -3.664497137069702
+        },
+        {
+          "pixel": [
+            306,
+            282
+          ],
+          "label": 0,
+          "predicted": false,
+          "logit": -3.3477840423583984
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\bcb2207d245449ce9a9bec79a9ed43ba-2718.npy",
+      "prediction_sha256": "79c99cdc6e296614727a86c9d5436aab75687c49594fa9ededd44028c4c155fd"
+    },
+    {
+      "object_id": "9e1dffe7f9e242199c4ad59afe8166b7",
+      "split": "train",
+      "seed": 1729,
+      "points": [
+        {
+          "pixel": [
+            269,
+            317
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 2.317722797393799
+        },
+        {
+          "pixel": [
+            289,
+            291
+          ],
+          "label": 0,
+          "predicted": false,
+          "logit": -0.7261664271354675
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\9e1dffe7f9e242199c4ad59afe8166b7-1729.npy",
+      "prediction_sha256": "3b6332a9d3736502344e9aa6af78b19d9795cac9b954dc96e33125cbc22404b4"
+    },
+    {
+      "object_id": "9e1dffe7f9e242199c4ad59afe8166b7",
+      "split": "train",
+      "seed": 2718,
+      "points": [
+        {
+          "pixel": [
+            269,
+            317
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 1.0662407875061035
+        },
+        {
+          "pixel": [
+            289,
+            291
+          ],
+          "label": 0,
+          "predicted": false,
+          "logit": -1.493645191192627
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\9e1dffe7f9e242199c4ad59afe8166b7-2718.npy",
+      "prediction_sha256": "98b82b4b0d52b4197f1e24f14723a827c21d43c357527feac53009c28f9e5980"
+    },
+    {
+      "object_id": "0ea7a5cb5ada4311a2cffc0f0d38bace",
+      "split": "train",
+      "seed": 1729,
+      "points": [
+        {
+          "pixel": [
+            198,
+            23
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 5.615140914916992
+        },
+        {
+          "pixel": [
+            199,
+            40
+          ],
+          "label": 0,
+          "predicted": false,
+          "logit": -3.7502806186676025
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\0ea7a5cb5ada4311a2cffc0f0d38bace-1729.npy",
+      "prediction_sha256": "41705e5de06f99f9fb2a30a0dd1ad1afe53b946af684d98e6473b0f4b88bfe3c"
+    },
+    {
+      "object_id": "0ea7a5cb5ada4311a2cffc0f0d38bace",
+      "split": "train",
+      "seed": 2718,
+      "points": [
+        {
+          "pixel": [
+            198,
+            23
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 1.7685779333114624
+        },
+        {
+          "pixel": [
+            199,
+            40
+          ],
+          "label": 0,
+          "predicted": false,
+          "logit": -4.782775402069092
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\0ea7a5cb5ada4311a2cffc0f0d38bace-2718.npy",
+      "prediction_sha256": "1f3f8987bce241c9a33905a512de7200a3bfd3bd51a4ee9ecd05e3961a3848c1"
+    },
+    {
+      "object_id": "25ca582ca9634520903b08b9d9b9df5b",
+      "split": "train",
+      "seed": 1729,
+      "points": [
+        {
+          "pixel": [
+            320,
+            270
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 2.8680083751678467
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\25ca582ca9634520903b08b9d9b9df5b-1729.npy",
+      "prediction_sha256": "05b54d5744f03a916a18f2155cf5ec5a3a1c29c62dfe506f4fa2b22a0ffaa98a"
+    },
+    {
+      "object_id": "25ca582ca9634520903b08b9d9b9df5b",
+      "split": "train",
+      "seed": 2718,
+      "points": [
+        {
+          "pixel": [
+            320,
+            270
+          ],
+          "label": 1,
+          "predicted": false,
+          "logit": -0.2866131365299225
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\25ca582ca9634520903b08b9d9b9df5b-2718.npy",
+      "prediction_sha256": "4bfa32c586047a26b47c310d42c0043013d3bc904dd1e4cff77a07964fc672d0"
+    },
+    {
+      "object_id": "04c7b10ece8b4a909735a961c6d8784d",
+      "split": "train",
+      "seed": 1729,
+      "points": [
+        {
+          "pixel": [
+            306,
+            161
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 2.6476550102233887
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\04c7b10ece8b4a909735a961c6d8784d-1729.npy",
+      "prediction_sha256": "7ef689007721d07512d640c114f7d59ba33c185ed3f931a57168864fc66bf2a4"
+    },
+    {
+      "object_id": "04c7b10ece8b4a909735a961c6d8784d",
+      "split": "train",
+      "seed": 2718,
+      "points": [
+        {
+          "pixel": [
+            306,
+            161
+          ],
+          "label": 1,
+          "predicted": false,
+          "logit": -1.657305121421814
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\04c7b10ece8b4a909735a961c6d8784d-2718.npy",
+      "prediction_sha256": "d164595bb31906653266eff31225a27be0e7534c4b77c9318d52c6c6b4bdadeb"
+    },
+    {
+      "object_id": "5ed07821a903454e828214d395f55ca8",
+      "split": "train",
+      "seed": 1729,
+      "points": [
+        {
+          "pixel": [
+            328,
+            68
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 2.6671106815338135
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\5ed07821a903454e828214d395f55ca8-1729.npy",
+      "prediction_sha256": "2e7ff869d61f6d8bd67f7736c35f64dca121841ffffce37d5a5f8d4b810375de"
+    },
+    {
+      "object_id": "5ed07821a903454e828214d395f55ca8",
+      "split": "train",
+      "seed": 2718,
+      "points": [
+        {
+          "pixel": [
+            328,
+            68
+          ],
+          "label": 1,
+          "predicted": false,
+          "logit": -1.6544609069824219
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\5ed07821a903454e828214d395f55ca8-2718.npy",
+      "prediction_sha256": "bd29886076af9c9157a69138b2dc247c80e618dcd6ed34c2da626de7126d4f98"
+    },
+    {
+      "object_id": "f7a0e6289a4e4fef84ded5a5e5bb9419",
+      "split": "train",
+      "seed": 1729,
+      "points": [
+        {
+          "pixel": [
+            367,
+            66
+          ],
+          "label": 1,
+          "predicted": false,
+          "logit": -0.33620259165763855
+        },
+        {
+          "pixel": [
+            367,
+            58
+          ],
+          "label": 0,
+          "predicted": false,
+          "logit": -3.397944450378418
+        },
+        {
+          "pixel": [
+            369,
+            75
+          ],
+          "label": 0,
+          "predicted": false,
+          "logit": -1.880178451538086
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\f7a0e6289a4e4fef84ded5a5e5bb9419-1729.npy",
+      "prediction_sha256": "d569c36257db58f1e61135520fdaa63be4fc5776641eb9e317f41b376d926c88"
+    },
+    {
+      "object_id": "f7a0e6289a4e4fef84ded5a5e5bb9419",
+      "split": "train",
+      "seed": 2718,
+      "points": [
+        {
+          "pixel": [
+            367,
+            66
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 1.6551058292388916
+        },
+        {
+          "pixel": [
+            367,
+            58
+          ],
+          "label": 0,
+          "predicted": false,
+          "logit": -0.7595325708389282
+        },
+        {
+          "pixel": [
+            369,
+            75
+          ],
+          "label": 0,
+          "predicted": false,
+          "logit": -2.4018166065216064
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\f7a0e6289a4e4fef84ded5a5e5bb9419-2718.npy",
+      "prediction_sha256": "e67cb4da753cf30b75cd7f32b233cd446405a3f3854474f8ced1a4e24b84b64b"
+    },
+    {
+      "object_id": "4fcc988b430444c88599a3db737a92a5",
+      "split": "train",
+      "seed": 1729,
+      "points": [
+        {
+          "pixel": [
+            283,
+            286
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 5.399847030639648
+        },
+        {
+          "pixel": [
+            286,
+            268
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 4.392193794250488
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\4fcc988b430444c88599a3db737a92a5-1729.npy",
+      "prediction_sha256": "344ba54a358e4e8622dadab915dd17358519739ffe4b0b1f6c68f29db1be67b6"
+    },
+    {
+      "object_id": "4fcc988b430444c88599a3db737a92a5",
+      "split": "train",
+      "seed": 2718,
+      "points": [
+        {
+          "pixel": [
+            283,
+            286
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 1.198929786682129
+        },
+        {
+          "pixel": [
+            286,
+            268
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 1.2989673614501953
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\4fcc988b430444c88599a3db737a92a5-2718.npy",
+      "prediction_sha256": "4c9e5cee72353c4fb0a292c681c3e3267e5c5a4b91b5116c8ea58759e0863d21"
+    },
+    {
+      "object_id": "d8cb9b5f95d94a198ca73d0998ed00fd",
+      "split": "train",
+      "seed": 1729,
+      "points": [
+        {
+          "pixel": [
+            148,
+            143
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 5.415006160736084
+        },
+        {
+          "pixel": [
+            131,
+            143
+          ],
+          "label": 0,
+          "predicted": false,
+          "logit": -2.5491631031036377
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\d8cb9b5f95d94a198ca73d0998ed00fd-1729.npy",
+      "prediction_sha256": "f6a3dfb5c01b351baa0f129fd7b7258f9a91950021d7b4d0fe4a2bf2d246cc28"
+    },
+    {
+      "object_id": "d8cb9b5f95d94a198ca73d0998ed00fd",
+      "split": "train",
+      "seed": 2718,
+      "points": [
+        {
+          "pixel": [
+            148,
+            143
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 1.877420425415039
+        },
+        {
+          "pixel": [
+            131,
+            143
+          ],
+          "label": 0,
+          "predicted": false,
+          "logit": -4.673645973205566
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\d8cb9b5f95d94a198ca73d0998ed00fd-2718.npy",
+      "prediction_sha256": "232d04317c631997b1512a4d434a28215f3df1e609628e7c670b4fe66c3752b4"
+    },
+    {
+      "object_id": "ffc1ff0137ea4a90b676e6758a8490b8",
+      "split": "train",
+      "seed": 1729,
+      "points": [
+        {
+          "pixel": [
+            211,
+            368
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 2.8787589073181152
+        },
+        {
+          "pixel": [
+            252,
+            404
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 2.7145185470581055
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\ffc1ff0137ea4a90b676e6758a8490b8-1729.npy",
+      "prediction_sha256": "65c951499282f1f118a55a6cf279a5858ce6e58226b6fe203d14edce7d3258e9"
+    },
+    {
+      "object_id": "ffc1ff0137ea4a90b676e6758a8490b8",
+      "split": "train",
+      "seed": 2718,
+      "points": [
+        {
+          "pixel": [
+            211,
+            368
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 0.37264737486839294
+        },
+        {
+          "pixel": [
+            252,
+            404
+          ],
+          "label": 1,
+          "predicted": false,
+          "logit": -0.34207698702812195
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\ffc1ff0137ea4a90b676e6758a8490b8-2718.npy",
+      "prediction_sha256": "c5d4701d2ff384a4b7b489887f19aad7df61a78f7f324de7193de32610b69140"
+    },
+    {
+      "object_id": "7c298b9922e345049bcc48a3cc874c49",
+      "split": "train",
+      "seed": 1729,
+      "points": [
+        {
+          "pixel": [
+            203,
+            101
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 2.811159133911133
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\7c298b9922e345049bcc48a3cc874c49-1729.npy",
+      "prediction_sha256": "7411eeae3d9719483c1f779cc4a7820b94d427136ec7fcdda23cb04eb657180a"
+    },
+    {
+      "object_id": "7c298b9922e345049bcc48a3cc874c49",
+      "split": "train",
+      "seed": 2718,
+      "points": [
+        {
+          "pixel": [
+            203,
+            101
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 0.8411510586738586
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\7c298b9922e345049bcc48a3cc874c49-2718.npy",
+      "prediction_sha256": "00b4b873ea15ce9a5e37004f1075b1e57f2a43bf7776a0d8e7debbaa9b137730"
+    },
+    {
+      "object_id": "e7d74d802b13469fa161db2d21ca7527",
+      "split": "train",
+      "seed": 1729,
+      "points": [
+        {
+          "pixel": [
+            307,
+            114
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 3.771946430206299
+        },
+        {
+          "pixel": [
+            310,
+            133
+          ],
+          "label": 0,
+          "predicted": false,
+          "logit": -5.00297212600708
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\e7d74d802b13469fa161db2d21ca7527-1729.npy",
+      "prediction_sha256": "b68e4d1a7beb13da44f6c82ff2f9e5308123d1deec5d985f5236c538e6cb17a7"
+    },
+    {
+      "object_id": "e7d74d802b13469fa161db2d21ca7527",
+      "split": "train",
+      "seed": 2718,
+      "points": [
+        {
+          "pixel": [
+            307,
+            114
+          ],
+          "label": 1,
+          "predicted": false,
+          "logit": -0.24984827637672424
+        },
+        {
+          "pixel": [
+            310,
+            133
+          ],
+          "label": 0,
+          "predicted": false,
+          "logit": -6.59330940246582
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\e7d74d802b13469fa161db2d21ca7527-2718.npy",
+      "prediction_sha256": "48aa24802daac6c817e7027febf705dce203713eb258588d9ee9b0be3ff925b6"
+    },
+    {
+      "object_id": "c1e13e4f0bc8404da7c55e8f0055f17a",
+      "split": "train",
+      "seed": 1729,
+      "points": [
+        {
+          "pixel": [
+            129,
+            266
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 0.45566505193710327
+        },
+        {
+          "pixel": [
+            129,
+            259
+          ],
+          "label": 0,
+          "predicted": true,
+          "logit": 0.06819282472133636
+        },
+        {
+          "pixel": [
+            128,
+            270
+          ],
+          "label": 0,
+          "predicted": true,
+          "logit": 0.21759240329265594
+        },
+        {
+          "pixel": [
+            131,
+            270
+          ],
+          "label": 0,
+          "predicted": false,
+          "logit": -0.07793174684047699
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\c1e13e4f0bc8404da7c55e8f0055f17a-1729.npy",
+      "prediction_sha256": "a3d4bd980204a8457a11f64fe9baaa101e9465eecc9923e905d5872008d17e92"
+    },
+    {
+      "object_id": "c1e13e4f0bc8404da7c55e8f0055f17a",
+      "split": "train",
+      "seed": 2718,
+      "points": [
+        {
+          "pixel": [
+            129,
+            266
+          ],
+          "label": 1,
+          "predicted": true,
+          "logit": 1.8082307577133179
+        },
+        {
+          "pixel": [
+            129,
+            259
+          ],
+          "label": 0,
+          "predicted": true,
+          "logit": 1.1115227937698364
+        },
+        {
+          "pixel": [
+            128,
+            270
+          ],
+          "label": 0,
+          "predicted": true,
+          "logit": 0.6048925518989563
+        },
+        {
+          "pixel": [
+            131,
+            270
+          ],
+          "label": 0,
+          "predicted": true,
+          "logit": 0.28919488191604614
+        }
+      ],
+      "prediction_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\review-20261119T134305Z\\binary-masks\\c1e13e4f0bc8404da7c55e8f0055f17a-2718.npy",
+      "prediction_sha256": "2ccb2b7f824014ecbcd663e6617c676165ed94100c68014fb43a10dc18add238"
+    }
+  ],
+  "summary": [
+    {
+      "split": "train",
+      "seed": 1729,
+      "positive_total": 51,
+      "positive_respected": 50,
+      "negative_total": 23,
+      "negative_respected": 21
+    },
+    {
+      "split": "train",
+      "seed": 2718,
+      "positive_total": 51,
+      "positive_respected": 35,
+      "negative_total": 23,
+      "negative_respected": 19
+    },
+    {
+      "split": "validation",
+      "seed": 1729,
+      "positive_total": 21,
+      "positive_respected": 20,
+      "negative_total": 0,
+      "negative_respected": 0
+    },
+    {
+      "split": "validation",
+      "seed": 2718,
+      "positive_total": 21,
+      "positive_respected": 16,
+      "negative_total": 0,
+      "negative_respected": 0
+    },
+    {
+      "split": "validation",
+      "seed": "sam21_tiny",
+      "positive_total": 21,
+      "positive_respected": 21,
+      "negative_total": 0,
+      "negative_respected": 0
+    }
+  ],
+  "training_started": false,
+  "final_test_opened": false,
+  "interpretation": "Descriptive click-consistency check on frozen outputs, no forced correction or threshold search",
+  "limits": [
+    "On the 512 letterbox grid, positions identical to loader",
+    "Does not prove object correctness from click compliance alone",
+    "Post-hoc diagnostic, not a checkpoint selection criterion"
+  ]
+}

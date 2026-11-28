@@ -1,0 +1,213 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-11-19T21:17:09.734586+00:00",
+  "model_id": "ipr-prompted-conv-v002",
+  "runs": [
+    {
+      "seed": 1729,
+      "variant": "photo",
+      "plan": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\docs\\validation\\raw\\b5-conv-sampling-plan-v001-1729-photo-20261119T204423Z.json",
+      "plan_sha256": "c0c450be7c27d34170a207ae44a54162dd5aea776f44be5752967a556008c467",
+      "result": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\docs\\validation\\raw\\b5-conv-sampling-result-v001-1729-photo-20261119T204423Z.json",
+      "result_sha256": "f43ea3f438478d7818e373293dcf5f873f6722eb99dc94d1d9564398b638e194",
+      "parent_checkpoint_sha256": "d6684ebc360730b024d46570453fb58cf46ce7256b3310c942c89d65f527e098",
+      "checkpoint_sha256_verified": true,
+      "initial_parent_scores_identical": true,
+      "exposure_counts_verified": true,
+      "train_curve": {
+        "0": {
+          "mean_object_iou": 0.5630098391401012,
+          "mean_photo_iou": 0.7722522772704947,
+          "climbing_iou": 0.462922432314185,
+          "other_photos_mean_iou": 0.8164422551213962,
+          "all_given_clicks_respected": true
+        },
+        "512": {
+          "mean_object_iou": 0.6612198273032894,
+          "mean_photo_iou": 0.9068373382351956,
+          "climbing_iou": 0.5257876546285732,
+          "other_photos_mean_iou": 0.961273007321856,
+          "all_given_clicks_respected": true
+        },
+        "1024": {
+          "mean_object_iou": 0.639641667777779,
+          "mean_photo_iou": 0.8918023622350295,
+          "climbing_iou": 0.5014012085792141,
+          "other_photos_mean_iou": 0.9475739556144317,
+          "all_given_clicks_respected": true
+        }
+      },
+      "validation_final": {
+        "mean_photo_iou": 0.13773147022247442,
+        "mean_object_iou": 0.12419376689955706,
+        "all_given_clicks_respected": false
+      },
+      "validation_parent_mean_photo_iou": 0.1855480335135528,
+      "wall_seconds_active": 378.13239729999987,
+      "peak_host_wset_bytes": 2130776064,
+      "peak_cuda_allocated_bytes": 1376179712
+    },
+    {
+      "seed": 1729,
+      "variant": "mixed_photo_object",
+      "plan": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\docs\\validation\\raw\\b5-conv-sampling-plan-v001-1729-mixed_photo_object-20261119T204423Z.json",
+      "plan_sha256": "b20622778cb628c9acd01cb3da402ef3a58ff046889011c921db83556ac970a7",
+      "result": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\docs\\validation\\raw\\b5-conv-sampling-result-v001-1729-mixed_photo_object-20261119T204423Z.json",
+      "result_sha256": "5f107baa67bfa60edaf753d5e10cfd7eb4350a8bb3e4088b0a428c333bbe8fab",
+      "parent_checkpoint_sha256": "d6684ebc360730b024d46570453fb58cf46ce7256b3310c942c89d65f527e098",
+      "checkpoint_sha256_verified": true,
+      "initial_parent_scores_identical": true,
+      "exposure_counts_verified": true,
+      "train_curve": {
+        "0": {
+          "mean_object_iou": 0.5630098391401012,
+          "mean_photo_iou": 0.7722522772704947,
+          "climbing_iou": 0.462922432314185,
+          "other_photos_mean_iou": 0.8164422551213962,
+          "all_given_clicks_respected": true
+        },
+        "512": {
+          "mean_object_iou": 0.6952650682895672,
+          "mean_photo_iou": 0.8979360976425093,
+          "climbing_iou": 0.5853903915322435,
+          "other_photos_mean_iou": 0.9425854842296901,
+          "all_given_clicks_respected": true
+        },
+        "1024": {
+          "mean_object_iou": 0.6789203618016298,
+          "mean_photo_iou": 0.891327317726542,
+          "climbing_iou": 0.5634165153051872,
+          "other_photos_mean_iou": 0.9381717180724498,
+          "all_given_clicks_respected": true
+        }
+      },
+      "validation_final": {
+        "mean_photo_iou": 0.15580012748585567,
+        "mean_object_iou": 0.14160896651045582,
+        "all_given_clicks_respected": false
+      },
+      "validation_parent_mean_photo_iou": 0.1855480335135528,
+      "wall_seconds_active": 377.575256600001,
+      "peak_host_wset_bytes": 2301448192,
+      "peak_cuda_allocated_bytes": 1376179712
+    },
+    {
+      "seed": 2718,
+      "variant": "photo",
+      "plan": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\docs\\validation\\raw\\b5-conv-sampling-plan-v001-2718-photo-20261119T204423Z.json",
+      "plan_sha256": "db771e7d694ccee49072677d5e8213a277b3b750893aa83ed1b3ead30d107d0a",
+      "result": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\docs\\validation\\raw\\b5-conv-sampling-result-v001-2718-photo-20261119T204423Z.json",
+      "result_sha256": "ad70f2f3c9bb64702a648e837adc3fdd0603211379e3135bf2d28c263b7eb12b",
+      "parent_checkpoint_sha256": "869e0bf27c0c22b9c5ccd71102844030170f65f4eda79eee94d092dc49332ebf",
+      "checkpoint_sha256_verified": true,
+      "initial_parent_scores_identical": true,
+      "exposure_counts_verified": true,
+      "train_curve": {
+        "0": {
+          "mean_object_iou": 0.5711535686905513,
+          "mean_photo_iou": 0.8369463544231591,
+          "climbing_iou": 0.42948995514758426,
+          "other_photos_mean_iou": 0.8951544114625269,
+          "all_given_clicks_respected": true
+        },
+        "512": {
+          "mean_object_iou": 0.7126064717001857,
+          "mean_photo_iou": 0.9226609007789275,
+          "climbing_iou": 0.5944221950283364,
+          "other_photos_mean_iou": 0.9695521444575833,
+          "all_given_clicks_respected": true
+        },
+        "1024": {
+          "mean_object_iou": 0.6711569437499668,
+          "mean_photo_iou": 0.8994403919570964,
+          "climbing_iou": 0.5465794479428933,
+          "other_photos_mean_iou": 0.9498490982448397,
+          "all_given_clicks_respected": true
+        }
+      },
+      "validation_final": {
+        "mean_photo_iou": 0.2097065924601284,
+        "mean_object_iou": 0.1867096007641429,
+        "all_given_clicks_respected": false
+      },
+      "validation_parent_mean_photo_iou": 0.26273283513472445,
+      "wall_seconds_active": 376.61077379999915,
+      "peak_host_wset_bytes": 2309799936,
+      "peak_cuda_allocated_bytes": 1376179712
+    },
+    {
+      "seed": 2718,
+      "variant": "mixed_photo_object",
+      "plan": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\docs\\validation\\raw\\b5-conv-sampling-plan-v001-2718-mixed_photo_object-20261119T204423Z.json",
+      "plan_sha256": "174f6b64b1229e8724b5ae2076cbdde399c43d87f1aa1bf936af5977c2acaf79",
+      "result": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\docs\\validation\\raw\\b5-conv-sampling-result-v001-2718-mixed_photo_object-20261119T204423Z.json",
+      "result_sha256": "67e7f2aad2a238312eeac6e23f42127e1bbb9ddba70243b5f0d6a9c4f95e5e87",
+      "parent_checkpoint_sha256": "869e0bf27c0c22b9c5ccd71102844030170f65f4eda79eee94d092dc49332ebf",
+      "checkpoint_sha256_verified": true,
+      "initial_parent_scores_identical": true,
+      "exposure_counts_verified": true,
+      "train_curve": {
+        "0": {
+          "mean_object_iou": 0.5711535686905513,
+          "mean_photo_iou": 0.8369463544231591,
+          "climbing_iou": 0.42948995514758426,
+          "other_photos_mean_iou": 0.8951544114625269,
+          "all_given_clicks_respected": true
+        },
+        "512": {
+          "mean_object_iou": 0.7383216425041038,
+          "mean_photo_iou": 0.9235295686546137,
+          "climbing_iou": 0.6349677682112534,
+          "other_photos_mean_iou": 0.964752683003665,
+          "all_given_clicks_respected": false
+        },
+        "1024": {
+          "mean_object_iou": 0.7996294036443375,
+          "mean_photo_iou": 0.925098221394461,
+          "climbing_iou": 0.7312221995648864,
+          "other_photos_mean_iou": 0.952794795941543,
+          "all_given_clicks_respected": true
+        }
+      },
+      "validation_final": {
+        "mean_photo_iou": 0.22871835221174167,
+        "mean_object_iou": 0.19986206169528717,
+        "all_given_clicks_respected": false
+      },
+      "validation_parent_mean_photo_iou": 0.26273283513472445,
+      "wall_seconds_active": 377.65560059999916,
+      "peak_host_wset_bytes": 2301046784,
+      "peak_cuda_allocated_bytes": 1376179712
+    }
+  ],
+  "paired_comparisons": [
+    {
+      "seed": 1729,
+      "climbing_iou_gain": 0.06201530672597311,
+      "other_photos_mean_iou_delta": -0.009402237541981884,
+      "prospective_train_criterion_passed": true,
+      "validation_mean_photo_delta_mixed_minus_control": 0.01806865726338125,
+      "validation_mean_photo_delta_mixed_minus_parent": -0.02974790602769714
+    },
+    {
+      "seed": 2718,
+      "climbing_iou_gain": 0.18464275162199317,
+      "other_photos_mean_iou_delta": 0.0029456976967033865,
+      "prospective_train_criterion_passed": true,
+      "validation_mean_photo_delta_mixed_minus_control": 0.01901175975161326,
+      "validation_mean_photo_delta_mixed_minus_parent": -0.034014482922982786
+    }
+  ],
+  "all_prospective_train_criteria_passed": true,
+  "total_active_seconds": 1509.9740282999992,
+  "conclusions": [
+    "Mixed photo/object sampling improves fit of the heavily annotated training photo in both paired seeds within the other-photo margin fixed prospectively",
+    "Same single climbing training photo in both seeds, not independent scene replications or statistical proof",
+    "Validation improves modestly against matched continuation controls but is worse than the shared8192-step parents in both seeds",
+    "No production qualification; all four final states reported, no checkpoint selected from validation"
+  ],
+  "next_proposal": "Retain mixed sampling as the candidate training schedule; investigate training stability and train-only geometric augmentation before another long campaign",
+  "new_training_launched": false,
+  "final_test_opened": false,
+  "production_changed": false
+}

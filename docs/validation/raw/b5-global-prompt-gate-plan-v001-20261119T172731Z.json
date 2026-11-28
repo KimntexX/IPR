@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-11-19T17:27:31.499360+00:00",
+  "model_id": "ipr-prompted-conv-v002",
+  "parameters": 2178273,
+  "seeds": [
+    1729,
+    2718
+  ],
+  "steps": 1024,
+  "batch_size": 4,
+  "side": 256,
+  "device": "cuda",
+  "precision": "FP32 TF32 disabled",
+  "optimizer": "Adam",
+  "learning_rate": 0.0003,
+  "loss": {
+    "BCE": 0.4,
+    "Dice": 0.4,
+    "explicit_click_BCE": 0.2
+  },
+  "training_rng": "NumPy PCG64 default_rng(100000+model_seed), new procedural scenes per batch",
+  "held_out_seed": 900001,
+  "held_out_examples": 80,
+  "held_out_scenes": 48,
+  "family": "32 paired two-bar scenes and16single-bar scenes, half vertical/horizontal, half equal-color distractors",
+  "criteria": {
+    "mean_iou": 0.9,
+    "min_iou": 0.75,
+    "mean_far_recall": 0.9,
+    "positive_fraction": 1.0,
+    "negative_fraction": 1.0
+  },
+  "criterion_policy": "Last state of both seeds must pass all criteria, no best-checkpoint or threshold search",
+  "max_seconds": 900,
+  "host_process_limit_bytes": 3221225472,
+  "global_host_abort_percent": 92,
+  "gpu_allocated_limit_bytes": 4294967296,
+  "cancel_flag": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\global-prompt-v002-20261119\\cancel.flag",
+  "assets": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\global-prompt-v002-20261119\\gate-20261119T172731Z",
+  "source_sha256": {
+    "prompted_conv_segmenter.py": "b26542a69a1e149e1389cbd410e724acce8c45d6bed45e1b73d4f685f61eedcf",
+    "synthetic_prompt_shapes.py": "8308096531255d16ca69cf450942b73cedfd8c891635063d351f150ac9a35802",
+    "study_global_prompt_gate.py": "443d72e22c759adaa9d35b6987c4ae511bf454971afdc4ca302865c293c542ca"
+  },
+  "model_config_sha256": "c7d2031441e0098fd6404b06e6e631afa685431b4f789a75926fe01547e15ca0",
+  "scope": "Engineering gate only; no natural photos or final photographic test. No attribution to one changed component alone."
+}

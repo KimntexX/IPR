@@ -1,0 +1,494 @@
+{
+  "schema_version": 1,
+  "manifest_sha256": "73a6eb1a9db7365c7827a2819b12f78ce4ebd299f206f37e7c343cef95699ce7",
+  "input_board_sha256": "b38db9b4adec5ec3bea2637482777c98b5c42f74d6e4e7299a4647978e5009f7",
+  "gesture_origin": "Drawn by assistant from source-only contact sheet, prior familiarity with photos. Not user gestures or a blind test.",
+  "records": [
+    {
+      "object_id": "bbbdc2503eea303217e2123d17edceff",
+      "revision": 3,
+      "split": "validation",
+      "category": "building",
+      "capture_id": "53bac213c3b6cc7995745530",
+      "leakage_group": "Canon EOS 60D|2025-01-26",
+      "image": "C:\\Users\\victo\\Pictures\\photo_alea\\IMG_3986.JPG",
+      "truth": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\8c9a67c4d135449fb671bac2f90f061e\\mask.png",
+      "source_sha256": "86f66146aaae7dd7922f59a8773f85e8e03ebb5564efc7cf9ba7e7b44730ec46",
+      "truth_sha256": "63f310c5877fe77f7d39c864d9645b71692fb26d1910e9c7432709dce6d38d48",
+      "native_size": [
+        3456,
+        5184
+      ],
+      "guide": "trace",
+      "origin": "assistant_freehand_from_source_only_panel",
+      "entries": [
+        {
+          "kind": "polygon",
+          "label": 255,
+          "points": [
+            [
+              0.12,
+              0.5133333333333333
+            ],
+            [
+              0.16,
+              0.45
+            ],
+            [
+              0.25,
+              0.44
+            ],
+            [
+              0.45,
+              0.45666666666666667
+            ],
+            [
+              0.785,
+              0.45
+            ],
+            [
+              0.87,
+              0.4866666666666667
+            ],
+            [
+              0.875,
+              0.5233333333333333
+            ],
+            [
+              0.175,
+              0.53
+            ]
+          ]
+        }
+      ],
+      "added": 388356,
+      "missing": 3329,
+      "guide_iou": 0.5921197050070083
+    },
+    {
+      "object_id": "bbbdc2503eea303217e2123d17edceff",
+      "revision": 3,
+      "split": "validation",
+      "category": "building",
+      "capture_id": "53bac213c3b6cc7995745530",
+      "leakage_group": "Canon EOS 60D|2025-01-26",
+      "image": "C:\\Users\\victo\\Pictures\\photo_alea\\IMG_3986.JPG",
+      "truth": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\8c9a67c4d135449fb671bac2f90f061e\\mask.png",
+      "source_sha256": "86f66146aaae7dd7922f59a8773f85e8e03ebb5564efc7cf9ba7e7b44730ec46",
+      "truth_sha256": "63f310c5877fe77f7d39c864d9645b71692fb26d1910e9c7432709dce6d38d48",
+      "native_size": [
+        3456,
+        5184
+      ],
+      "guide": "paint",
+      "origin": "assistant_freehand_from_source_only_panel",
+      "entries": [
+        {
+          "kind": "brush",
+          "label": 255,
+          "points": [
+            [
+              0.195,
+              0.48
+            ],
+            [
+              0.47,
+              0.48
+            ],
+            [
+              0.73,
+              0.49333333333333335
+            ]
+          ],
+          "radius": 0.019
+        }
+      ],
+      "added": 37230,
+      "missing": 216922,
+      "guide_iou": 0.5827883276862869
+    },
+    {
+      "object_id": "4d1ade7b5cf2e5845df633593d405e98",
+      "revision": 4,
+      "split": "validation",
+      "category": "person",
+      "capture_id": "d366275a743027daa6fe5d2d",
+      "leakage_group": "Canon EOS 60D|2025-12-25",
+      "image": "C:\\Users\\victo\\Pictures\\Famille\\Noel_25\\IMG_8002.jpg",
+      "truth": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\2e1dde6c5fc64bc89f01f996905e7e4a\\mask.png",
+      "source_sha256": "cda9e9cb2dd9ef75c1df3c4acd759b41dafcf944af5867bd2697fa1ae1571e03",
+      "truth_sha256": "baccdf994f99a17afebb051aa63a08b77a170dc67d70991cb676d10cc2d7715f",
+      "native_size": [
+        3456,
+        5184
+      ],
+      "guide": "trace",
+      "origin": "assistant_freehand_from_source_only_panel",
+      "entries": [
+        {
+          "kind": "polygon",
+          "label": 255,
+          "points": [
+            [
+              0.0,
+              0.34
+            ],
+            [
+              0.085,
+              0.17
+            ],
+            [
+              0.295,
+              0.08
+            ],
+            [
+              0.555,
+              0.07666666666666666
+            ],
+            [
+              0.74,
+              0.17666666666666667
+            ],
+            [
+              0.81,
+              0.37
+            ],
+            [
+              0.96,
+              0.43
+            ],
+            [
+              0.995,
+              0.5033333333333333
+            ],
+            [
+              0.995,
+              0.9966666666666667
+            ],
+            [
+              0.0,
+              0.9966666666666667
+            ]
+          ]
+        }
+      ],
+      "added": 477442,
+      "missing": 171031,
+      "guide_iou": 0.9554197016274858
+    },
+    {
+      "object_id": "4d1ade7b5cf2e5845df633593d405e98",
+      "revision": 4,
+      "split": "validation",
+      "category": "person",
+      "capture_id": "d366275a743027daa6fe5d2d",
+      "leakage_group": "Canon EOS 60D|2025-12-25",
+      "image": "C:\\Users\\victo\\Pictures\\Famille\\Noel_25\\IMG_8002.jpg",
+      "truth": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\2e1dde6c5fc64bc89f01f996905e7e4a\\mask.png",
+      "source_sha256": "cda9e9cb2dd9ef75c1df3c4acd759b41dafcf944af5867bd2697fa1ae1571e03",
+      "truth_sha256": "baccdf994f99a17afebb051aa63a08b77a170dc67d70991cb676d10cc2d7715f",
+      "native_size": [
+        3456,
+        5184
+      ],
+      "guide": "paint",
+      "origin": "assistant_freehand_from_source_only_panel",
+      "entries": [
+        {
+          "kind": "brush",
+          "label": 255,
+          "points": [
+            [
+              0.305,
+              0.29333333333333333
+            ],
+            [
+              0.37,
+              0.49666666666666665
+            ],
+            [
+              0.39,
+              0.7033333333333334
+            ],
+            [
+              0.555,
+              0.94
+            ]
+          ],
+          "radius": 0.035
+        },
+        {
+          "kind": "brush",
+          "label": 255,
+          "points": [
+            [
+              0.605,
+              0.32
+            ],
+            [
+              0.7,
+              0.51
+            ],
+            [
+              0.755,
+              0.6666666666666666
+            ],
+            [
+              0.865,
+              0.86
+            ]
+          ],
+          "radius": 0.035
+        }
+      ],
+      "added": 0,
+      "missing": 11520870,
+      "guide_iou": 0.18110133127088807
+    },
+    {
+      "object_id": "a871939740eabf5d63167890f9e8aca9",
+      "revision": 6,
+      "split": "validation",
+      "category": "tree",
+      "capture_id": "607c3659d10170c23f69c5ec",
+      "leakage_group": "Canon EOS 60D|2026-01-20",
+      "image": "C:\\Users\\victo\\Pictures\\Aurore_boreale\\20_01_26\\IMG_8109.jpg",
+      "truth": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\455b09ae87e84672a866945eb14f74dd\\mask.png",
+      "source_sha256": "c0a0ec9be84ada5a56966303b359dc8b5a54aadbf1206d2eb65556039b8c0056",
+      "truth_sha256": "5ba5234bb211fb3213d49ec58968726ed1cae59df86b6cec98e61a9f54f81f27",
+      "native_size": [
+        5184,
+        3456
+      ],
+      "guide": "trace",
+      "origin": "assistant_freehand_from_source_only_panel",
+      "entries": [
+        {
+          "kind": "polygon",
+          "label": 255,
+          "points": [
+            [
+              0.0,
+              0.37453183520599254
+            ],
+            [
+              0.045,
+              0.45692883895131087
+            ],
+            [
+              0.1125,
+              0.5730337078651685
+            ],
+            [
+              0.19,
+              0.6591760299625468
+            ],
+            [
+              0.26,
+              0.8314606741573034
+            ],
+            [
+              0.255,
+              0.9962546816479401
+            ],
+            [
+              0.0,
+              0.9962546816479401
+            ]
+          ]
+        }
+      ],
+      "added": 592228,
+      "missing": 21950,
+      "guide_iou": 0.48360891432914677
+    },
+    {
+      "object_id": "a871939740eabf5d63167890f9e8aca9",
+      "revision": 6,
+      "split": "validation",
+      "category": "tree",
+      "capture_id": "607c3659d10170c23f69c5ec",
+      "leakage_group": "Canon EOS 60D|2026-01-20",
+      "image": "C:\\Users\\victo\\Pictures\\Aurore_boreale\\20_01_26\\IMG_8109.jpg",
+      "truth": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\455b09ae87e84672a866945eb14f74dd\\mask.png",
+      "source_sha256": "c0a0ec9be84ada5a56966303b359dc8b5a54aadbf1206d2eb65556039b8c0056",
+      "truth_sha256": "5ba5234bb211fb3213d49ec58968726ed1cae59df86b6cec98e61a9f54f81f27",
+      "native_size": [
+        5184,
+        3456
+      ],
+      "guide": "paint",
+      "origin": "assistant_freehand_from_source_only_panel",
+      "entries": [
+        {
+          "kind": "brush",
+          "label": 255,
+          "points": [
+            [
+              0.0125,
+              0.47191011235955055
+            ],
+            [
+              0.0475,
+              0.599250936329588
+            ],
+            [
+              0.0675,
+              0.6928838951310862
+            ],
+            [
+              0.085,
+              0.8164794007490637
+            ],
+            [
+              0.135,
+              0.9737827715355806
+            ]
+          ],
+          "radius": 0.035
+        },
+        {
+          "kind": "brush",
+          "label": 255,
+          "points": [
+            [
+              0.01,
+              0.7865168539325843
+            ],
+            [
+              0.105,
+              0.7303370786516854
+            ],
+            [
+              0.1775,
+              0.7453183520599251
+            ]
+          ],
+          "radius": 0.035
+        }
+      ],
+      "added": 244719,
+      "missing": 253630,
+      "guide_iou": 0.408036044126259
+    },
+    {
+      "object_id": "b03947c24c65ca37c40c0a4bba12438f",
+      "revision": 3,
+      "split": "validation",
+      "category": "rock",
+      "capture_id": "472d315605133a9eb46d73b6",
+      "leakage_group": "Canon EOS 60D|2026-04-26",
+      "image": "C:\\Users\\victo\\Pictures\\photo_traite\\IMG_8429_DxO.jpg",
+      "truth": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\07b14f3ff8244bbeb3ab35f405e9abeb\\mask.png",
+      "source_sha256": "326c9e538431f0b901d6acddc05ddad0b7252be2199bbfe3f91d15eac14ac0b5",
+      "truth_sha256": "de9601ec089cccebef3c1ac957920d1065c61f2b230ae1b5d3c7d655668d5ebb",
+      "native_size": [
+        2048,
+        1365
+      ],
+      "guide": "trace",
+      "origin": "assistant_freehand_from_source_only_panel",
+      "entries": [
+        {
+          "kind": "polygon",
+          "label": 255,
+          "points": [
+            [
+              0.0,
+              0.5318352059925093
+            ],
+            [
+              0.165,
+              0.5580524344569289
+            ],
+            [
+              0.315,
+              0.5393258426966292
+            ],
+            [
+              0.44,
+              0.6591760299625468
+            ],
+            [
+              0.56,
+              0.5767790262172284
+            ],
+            [
+              0.6975,
+              0.5468164794007491
+            ],
+            [
+              0.815,
+              0.5168539325842697
+            ],
+            [
+              0.9975,
+              0.5655430711610487
+            ],
+            [
+              0.9975,
+              0.9962546816479401
+            ],
+            [
+              0.0,
+              0.9962546816479401
+            ]
+          ]
+        }
+      ],
+      "added": 58101,
+      "missing": 23635,
+      "guide_iou": 0.9337798456947907
+    },
+    {
+      "object_id": "b03947c24c65ca37c40c0a4bba12438f",
+      "revision": 3,
+      "split": "validation",
+      "category": "rock",
+      "capture_id": "472d315605133a9eb46d73b6",
+      "leakage_group": "Canon EOS 60D|2026-04-26",
+      "image": "C:\\Users\\victo\\Pictures\\photo_traite\\IMG_8429_DxO.jpg",
+      "truth": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\07b14f3ff8244bbeb3ab35f405e9abeb\\mask.png",
+      "source_sha256": "326c9e538431f0b901d6acddc05ddad0b7252be2199bbfe3f91d15eac14ac0b5",
+      "truth_sha256": "de9601ec089cccebef3c1ac957920d1065c61f2b230ae1b5d3c7d655668d5ebb",
+      "native_size": [
+        2048,
+        1365
+      ],
+      "guide": "paint",
+      "origin": "assistant_freehand_from_source_only_panel",
+      "entries": [
+        {
+          "kind": "brush",
+          "label": 255,
+          "points": [
+            [
+              0.015,
+              0.7116104868913857
+            ],
+            [
+              0.2325,
+              0.7228464419475655
+            ],
+            [
+              0.4925,
+              0.7752808988764045
+            ],
+            [
+              0.72,
+              0.651685393258427
+            ],
+            [
+              0.91,
+              0.6891385767790262
+            ]
+          ],
+          "radius": 0.035
+        }
+      ],
+      "added": 0,
+      "missing": 897955,
+      "guide_iou": 0.23656655381795366
+    }
+  ]
+}

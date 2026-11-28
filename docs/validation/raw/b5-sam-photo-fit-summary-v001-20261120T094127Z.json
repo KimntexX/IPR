@@ -1,0 +1,218 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-11-20T09:41:27.054732+00:00",
+  "runs": [
+    {
+      "seed": 1729,
+      "presentation_order": [
+        0,
+        1
+      ],
+      "result": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\docs\\validation\\raw\\b5-sam-photo-fit-result-v002-1729-20261120T093744Z.json",
+      "result_sha256": "9318b0a20c5d4999b438c9d7b04fdf1d6368480d8b65e995af05936bc9656586",
+      "plan": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\docs\\validation\\raw\\b5-sam-photo-fit-plan-v002-1729-20261120T093744Z.json",
+      "plan_sha256": "e6438f82e2ea806d7212e4fca5ec228115b74f513ab2590fd978162952bf5891",
+      "technical_contract_passed": true,
+      "checkpoint_sha256_verified": true,
+      "initial": [
+        {
+          "object_id": "f66dad9727324e788bca2737b689d8cc",
+          "scores": [
+            0.9218235611915588,
+            0.0717170387506485,
+            0.9296529293060303,
+            0.8518056869506836
+          ],
+          "chosen_index": 2,
+          "clicks_respected": true,
+          "native_metrics": {
+            "iou": 0.06841814301666939,
+            "boundary_f": 0,
+            "valid_pixels": 17915904,
+            "boundary_radius_px": 2
+          },
+          "mask": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\sam-photo-fit-v002-20261120T093744Z\\1729\\initial-f66dad9727324e788bca2737b689d8cc.png",
+          "mask_sha256": "6b5b4094f35128a6bf6c820a39d8ae2f72e2c13903f39fe8f0b6069df1a123a9",
+          "selection": "highest score among single plus three masks, no truth selection"
+        },
+        {
+          "object_id": "028bffd6c10b48af98a61693dd07decf",
+          "scores": [
+            0.9303800463676453,
+            0.32758840918540955,
+            0.45206210017204285,
+            0.9550753235816956
+          ],
+          "chosen_index": 3,
+          "clicks_respected": true,
+          "native_metrics": {
+            "iou": 0.3332735227659188,
+            "boundary_f": 0.05468953421534864,
+            "valid_pixels": 17915904,
+            "boundary_radius_px": 2
+          },
+          "mask": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\sam-photo-fit-v002-20261120T093744Z\\1729\\initial-028bffd6c10b48af98a61693dd07decf.png",
+          "mask_sha256": "81268c29db006f6ed5a849373ebd5cacbcf05d6375c9d6e63cbe923ad9b11e84",
+          "selection": "highest score among single plus three masks, no truth selection"
+        }
+      ],
+      "final": [
+        {
+          "object_id": "f66dad9727324e788bca2737b689d8cc",
+          "scores": [
+            0.966677188873291,
+            0.9536017775535583,
+            0.44658634066581726,
+            0.748542308807373
+          ],
+          "chosen_index": 0,
+          "clicks_respected": true,
+          "native_metrics": {
+            "iou": 0.9764240599633105,
+            "boundary_f": 0.29973090818547143,
+            "valid_pixels": 17915904,
+            "boundary_radius_px": 2
+          },
+          "mask": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\sam-photo-fit-v002-20261120T093744Z\\1729\\final-f66dad9727324e788bca2737b689d8cc.png",
+          "mask_sha256": "f7569c8254c06d0cc7ffc80c280e4307c06c38a47cf7ebc7556a83608331e911",
+          "selection": "highest score among single plus three masks, no truth selection"
+        },
+        {
+          "object_id": "028bffd6c10b48af98a61693dd07decf",
+          "scores": [
+            0.9562087655067444,
+            0.9631800055503845,
+            0.30422428250312805,
+            0.3789511024951935
+          ],
+          "chosen_index": 1,
+          "clicks_respected": true,
+          "native_metrics": {
+            "iou": 0.9755256959465678,
+            "boundary_f": 0.1974955009369305,
+            "valid_pixels": 17915904,
+            "boundary_radius_px": 2
+          },
+          "mask": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\sam-photo-fit-v002-20261120T093744Z\\1729\\final-028bffd6c10b48af98a61693dd07decf.png",
+          "mask_sha256": "af03016e8ec019cd88dcc62fe96f1c42091fce52cfe040c00c6f13b641096d2a",
+          "selection": "highest score among single plus three masks, no truth selection"
+        }
+      ],
+      "wall_seconds_active": 14.002633700001752,
+      "peak_host_wset_bytes": 2103754752,
+      "peak_cuda_allocated_bytes": 2172414464
+    },
+    {
+      "seed": 2718,
+      "presentation_order": [
+        1,
+        0
+      ],
+      "result": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\docs\\validation\\raw\\b5-sam-photo-fit-result-v002-2718-20261120T093744Z.json",
+      "result_sha256": "fe0e863eca589118e18acae6c6e3999b86a3ac84efe15015f9e4ac961d1b8029",
+      "plan": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\docs\\validation\\raw\\b5-sam-photo-fit-plan-v002-2718-20261120T093744Z.json",
+      "plan_sha256": "8fe43fcc7817cf8f198e5538d56908f1343671dfec6e01c80eca77fbd3797445",
+      "technical_contract_passed": true,
+      "checkpoint_sha256_verified": true,
+      "initial": [
+        {
+          "object_id": "f66dad9727324e788bca2737b689d8cc",
+          "scores": [
+            0.9218235611915588,
+            0.0717170387506485,
+            0.9296529293060303,
+            0.8518056869506836
+          ],
+          "chosen_index": 2,
+          "clicks_respected": true,
+          "native_metrics": {
+            "iou": 0.06841814301666939,
+            "boundary_f": 0,
+            "valid_pixels": 17915904,
+            "boundary_radius_px": 2
+          },
+          "mask": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\sam-photo-fit-v002-20261120T093744Z\\2718\\initial-f66dad9727324e788bca2737b689d8cc.png",
+          "mask_sha256": "6b5b4094f35128a6bf6c820a39d8ae2f72e2c13903f39fe8f0b6069df1a123a9",
+          "selection": "highest score among single plus three masks, no truth selection"
+        },
+        {
+          "object_id": "028bffd6c10b48af98a61693dd07decf",
+          "scores": [
+            0.9303800463676453,
+            0.32758840918540955,
+            0.45206210017204285,
+            0.9550753235816956
+          ],
+          "chosen_index": 3,
+          "clicks_respected": true,
+          "native_metrics": {
+            "iou": 0.3332735227659188,
+            "boundary_f": 0.05468953421534864,
+            "valid_pixels": 17915904,
+            "boundary_radius_px": 2
+          },
+          "mask": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\sam-photo-fit-v002-20261120T093744Z\\2718\\initial-028bffd6c10b48af98a61693dd07decf.png",
+          "mask_sha256": "81268c29db006f6ed5a849373ebd5cacbcf05d6375c9d6e63cbe923ad9b11e84",
+          "selection": "highest score among single plus three masks, no truth selection"
+        }
+      ],
+      "final": [
+        {
+          "object_id": "f66dad9727324e788bca2737b689d8cc",
+          "scores": [
+            0.9662309885025024,
+            0.953038215637207,
+            0.44723328948020935,
+            0.7462289929389954
+          ],
+          "chosen_index": 0,
+          "clicks_respected": true,
+          "native_metrics": {
+            "iou": 0.9764899189712856,
+            "boundary_f": 0.29943250989034587,
+            "valid_pixels": 17915904,
+            "boundary_radius_px": 2
+          },
+          "mask": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\sam-photo-fit-v002-20261120T093744Z\\2718\\final-f66dad9727324e788bca2737b689d8cc.png",
+          "mask_sha256": "6dc101ddd75964b01ec887ed755cfa7316b088677aa468adca8b5cde1c5ee608",
+          "selection": "highest score among single plus three masks, no truth selection"
+        },
+        {
+          "object_id": "028bffd6c10b48af98a61693dd07decf",
+          "scores": [
+            0.957666277885437,
+            0.9638959169387817,
+            0.30001968145370483,
+            0.3767275810241699
+          ],
+          "chosen_index": 1,
+          "clicks_respected": true,
+          "native_metrics": {
+            "iou": 0.9757097892488344,
+            "boundary_f": 0.19820026921477596,
+            "valid_pixels": 17915904,
+            "boundary_radius_px": 2
+          },
+          "mask": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\sam-photo-fit-v002-20261120T093744Z\\2718\\final-028bffd6c10b48af98a61693dd07decf.png",
+          "mask_sha256": "f690486123f541714c05e5d78be9e3835bc6a29cf788a6d879b0a5de16ae4553",
+          "selection": "highest score among single plus three masks, no truth selection"
+        }
+      ],
+      "wall_seconds_active": 13.682248299999628,
+      "peak_host_wset_bytes": 2105180160,
+      "peak_cuda_allocated_bytes": 2172414464
+    }
+  ],
+  "all_technical_contracts_passed": true,
+  "total_active_seconds": 27.68488200000138,
+  "earlier_failure": "Original v001 reached128 updates but secure checkpoint reload failed on NumPy scalar metrics; preserved unchanged. v002 converts scalar metrics to plain Python and repeats bounded control.",
+  "validation_pixels_opened_by_training": false,
+  "test_pixels_opened": false,
+  "quality_qualified": false,
+  "limits": [
+    "Same pretrained starting weights, two reversed target orders, not independent random model initializations",
+    "Two-mask training fit only; full-reference native metrics use interpolated low-resolution logits",
+    "Primary output selected by predicted score among one single and three multiple masks, not by ground truth"
+  ],
+  "next_gate": "Independent data/group audit and human-reviewed native validation masks before photographic adaptation comparison"
+}

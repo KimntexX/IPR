@@ -1,0 +1,23 @@
+{
+  "created_utc": "2026-11-20T14:36:04.598772+00:00",
+  "native_seeds_checked": 10,
+  "ui_objects_checked": [
+    "564fd81923abfea37b3fe340453e65bd",
+    "20674ebf43e0a46dd0c72e9656adc4dd",
+    "74dfdafda2afd30575ee156684d0bab4",
+    "be044d6a81a51fe0746226c5d9ce6680",
+    "a57a6dc3723f0ccbdd17c89f83390fa7",
+    "820a8f3860b5887f2da09f8974617e9b"
+  ],
+  "browser_errors": [],
+  "annotation_writes": 0,
+  "unit_tests": 74,
+  "csp_bypass": "Test browser only; production policy unchanged.",
+  "schema_version": 1,
+  "parent_evidence": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\docs\\validation\\raw\\b5-vision-person-feedback-corrections-v001-20261120T143424Z.json",
+  "parent_evidence_sha256": "86bd9814d9b0ae84e8ceaefdab44fd5c3fd905bb1343f9611283588d2b69eb27",
+  "tools": {
+    "tests/refine_visual_annotations.py": "76083df0a2806a4d6a325898bf6fe65c08db6c6ef4a263cc3524b96a7fb293ce",
+    "tests/test_refine_visual_annotations.py": "a230704c93472f0607da0daccf273bff570a992ad44a9d4fa2a283f256c0f046"
+  }
+}

@@ -62,6 +62,8 @@ set(IPR_ENGINE_SOURCES
     src/core/Exposure.cpp
     src/core/LocalAdjustments.h
     src/core/LocalAdjustments.cpp
+    src/core/MaskAssets.h
+    src/core/MaskAssets.cpp
     src/core/LocalValues.h
     src/core/LocalValues.cpp
     src/core/RecipeCodec.h
@@ -94,6 +96,12 @@ set(IPR_ENGINE_SOURCES
     src/core/ColorGrading.cpp
     src/detect/LineDetection.h
     src/detect/LineDetection.cpp
+    src/detect/GuideRefinement.h
+    src/detect/GuideRefinement.cpp
+    src/core/MaskRaster.h
+    src/core/MaskRaster.cpp
+    src/editor/MaskRefinement.h
+    src/editor/MaskRefinement.cpp
     src/detect/Straightening.h
     src/detect/Straightening.cpp
     src/stack/FrameSpool.h
@@ -145,6 +153,8 @@ set(IPR_ENGINE_SOURCES
     src/editor/imageeditor.cpp
     src/editor/NeuralDevelopment.h
     src/editor/NeuralDevelopment.cpp
+    src/editor/SegmentationModel.h
+    src/editor/SegmentationModel.cpp
     src/editor/AdjustmentTable.h
     src/editor/AdjustmentTable.cpp
     src/editor/RenderChain.h
@@ -268,6 +278,7 @@ add_library(iprEngine STATIC ${IPR_ENGINE_SOURCES})
 qt_add_resources(iprEngine ipr_ui_defaults
     PREFIX "/"
     FILES config/ipr-ui.ini config/raw-normalization.json config/noise-laws.json packaging/neural-model.json
+          packaging/segmentation-model.json
 )
 target_include_directories(iprEngine PUBLIC ${IPR_INCLUDE_DIRECTORIES})
 target_link_libraries(iprEngine
@@ -376,6 +387,34 @@ if(IPR_ENABLE_ONNX_RUNTIME AND IPR_NEURAL_MODEL)
         COMMAND ${CMAKE_COMMAND} -E copy_if_different "${IPR_NEURAL_MODEL}"
             "$<TARGET_FILE_DIR:appIPR>/models/${ipr_model_id}.onnx")
 endif()
+# Object detection model (B5): a folder holding encoder.onnx and decoder.onnx, checked against
+# packaging/segmentation-model.json and installed under its identifier (SegmentationService).
+set(IPR_SEGMENTATION_MODEL_DIR "" CACHE PATH "Folder of the shipped segmentation model (encoder.onnx, decoder.onnx)")
+if(IPR_ENABLE_ONNX_RUNTIME AND IPR_SEGMENTATION_MODEL_DIR)
+    file(READ "${CMAKE_CURRENT_SOURCE_DIR}/packaging/segmentation-model.json" ipr_segmentation_manifest)
+    string(JSON ipr_segmentation_id GET "${ipr_segmentation_manifest}" model_id)
+    if(NOT ipr_segmentation_id MATCHES "^[A-Za-z0-9][A-Za-z0-9._-]*$")
+        message(FATAL_ERROR "packaging/segmentation-model.json names no valid model")
+    endif()
+    foreach(part IN ITEMS encoder decoder)
+        string(JSON ipr_segmentation_sha GET "${ipr_segmentation_manifest}" "${part}_sha256")
+        file(SHA256 "${IPR_SEGMENTATION_MODEL_DIR}/${part}.onnx" ipr_actual_segmentation_sha)
+        if(NOT ipr_actual_segmentation_sha STREQUAL ipr_segmentation_sha)
+            message(FATAL_ERROR "Segmentation ${part} SHA-256 does not match packaging/segmentation-model.json")
+        endif()
+        if(APPLE)
+            set(ipr_segmentation_destination "appIPR.app/Contents/MacOS/models")
+        else()
+            set(ipr_segmentation_destination "${CMAKE_INSTALL_BINDIR}/models")
+        endif()
+        install(FILES "${IPR_SEGMENTATION_MODEL_DIR}/${part}.onnx" DESTINATION "${ipr_segmentation_destination}"
+            RENAME "${ipr_segmentation_id}-${part}.onnx" COMPONENT SegmentationModel)
+        add_custom_command(TARGET appIPR POST_BUILD
+            COMMAND ${CMAKE_COMMAND} -E make_directory "$<TARGET_FILE_DIR:appIPR>/models"
+            COMMAND ${CMAKE_COMMAND} -E copy_if_different "${IPR_SEGMENTATION_MODEL_DIR}/${part}.onnx"
+                "$<TARGET_FILE_DIR:appIPR>/models/${ipr_segmentation_id}-${part}.onnx")
+    endforeach()
+endif()
 if(APPLE)
     set(IPR_TOOL_DESTINATION "appIPR.app/Contents/MacOS")
     set(IPR_DATA_DESTINATION "appIPR.app/Contents/Resources")
@@ -409,6 +448,12 @@ if(BUILD_TESTING AND NOT IPR_BUILD_TOOLS)
 endif()
 if(BUILD_TESTING AND NOT EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/tests")
     message(FATAL_ERROR "BUILD_TESTING=ON needs tests/, absent from this tree (main carries production code only): configure with -DBUILD_TESTING=OFF")
+endif()
+if(BUILD_TESTING)
+    add_executable(guideRefinementProbe tests/guide_refinement_probe.cpp)
+    target_link_libraries(guideRefinementProbe PRIVATE iprEngine)
+    add_test(NAME guideRefinementTests COMMAND guideRefinementProbe --self-test)
+    set_tests_properties(guideRefinementTests PROPERTIES TIMEOUT 10 LABELS "unit;detection")
 endif()
 if(BUILD_TESTING AND IPR_ENABLE_LIBRAW AND LIBRAW_INCLUDE_DIR AND LIBRAW_LIBRARY)
     add_executable(editorLifecycleTests tests/editor_lifecycle_test.cpp)
@@ -518,6 +563,15 @@ if(BUILD_TESTING)
     ipr_add_test(cfaNoiseStageTests tests/cfa_noise_stage_test.cpp)
     ipr_add_test(neuralCfaTests tests/neural_cfa_test.cpp)
     set_tests_properties(neuralCfaTests PROPERTIES LABELS "unit;raw;noise" TIMEOUT 60)
+    ipr_add_test(segmentationModelTests tests/segmentation_model_test.cpp)
+    target_compile_definitions(segmentationModelTests PRIVATE
+        SEGMENTATION_MANIFEST="${CMAKE_SOURCE_DIR}/packaging/segmentation-model.json")
+    set_tests_properties(segmentationModelTests PROPERTIES LABELS "unit;detection" TIMEOUT 60)
+    if(IPR_ENABLE_ONNX_RUNTIME AND IPR_SEGMENTATION_MODEL_DIR)
+        # The shipped model refines a gesture through the editor's refinement (B5).
+        add_test(NAME segmentationModelRefinement COMMAND segmentationModelTests "${IPR_SEGMENTATION_MODEL_DIR}")
+        set_tests_properties(segmentationModelRefinement PROPERTIES LABELS "integration;detection" TIMEOUT 300)
+    endif()
     # Manual check: RAW files decoded with the network, their noise law qualified or estimated.
     add_executable(neuralEstimatedDecodeProbe EXCLUDE_FROM_ALL tests/neural_estimated_decode_probe.cpp)
     target_link_libraries(neuralEstimatedDecodeProbe PRIVATE iprEngine)
@@ -534,6 +588,11 @@ if(BUILD_TESTING)
         target_link_libraries(iprPanoramaAudit PRIVATE psapi)
     endif()
     ipr_add_test(retouchTests tests/retouch_test.cpp)
+    add_executable(iprRetouchGeometryAudit tests/retouch_geometry_audit.cpp)
+    target_link_libraries(iprRetouchGeometryAudit PRIVATE iprEngine)
+    if(WIN32)
+        target_link_libraries(iprRetouchGeometryAudit PRIVATE psapi)
+    endif()
     set_tests_properties(retouchTests PROPERTIES LABELS "unit;retouch" TIMEOUT 120)
     ipr_add_test(editorRetouchTests tests/editor_retouch_test.cpp)
     set_tests_properties(editorRetouchTests PROPERTIES LABELS "unit;retouch" TIMEOUT 180)
@@ -558,6 +617,7 @@ if(BUILD_TESTING)
     target_include_directories(sidecarJsonTests PRIVATE src/tools)
     ipr_add_test(editHistoryTests tests/edit_history_test.cpp)
     ipr_add_test(localAdjustmentsTests tests/local_adjustments_test.cpp)
+    ipr_add_test(maskAssetsTests tests/mask_assets_test.cpp)
     add_executable(iprMasksAudit tests/masks_audit.cpp)
     target_link_libraries(iprMasksAudit PRIVATE iprEngine)
     ipr_add_test(localValuesTests tests/local_values_test.cpp)

@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "created_utc": "20261122T190514Z",
+  "training_plan": "docs\\validation\\raw\\b5-guided-cutout-boundary-plan-v001-20261122T162651Z.json",
+  "boundary_result": "docs\\validation\\raw\\b5-guided-cutout-boundary-result-v001-20261122T162651Z.json",
+  "inputs": {
+    "docs\\validation\\raw\\b5-guided-cutout-boundary-plan-v001-20261122T162651Z.json": "9fcd9cd724103f187328c56dc9bd0c6a48254d66548bea176b9836baa7f838dd",
+    "docs\\validation\\raw\\b5-guided-cutout-boundary-result-v001-20261122T162651Z.json": "0f23a1de8ac61576bd5dba3ab8dbf6503ac3bfa7595266efaa5ff955b956bf79",
+    "docs\\validation\\raw\\b5-guided-cutout-user-gestures-result-v001-20261122T153915Z.json": "ca278701e982b8a0dfc613490fb35c0dba68d977ad017ca6d82eb3cc7e2ca5fb",
+    "tests\\study_guided_cutout_geodesic.py": "ffa30a590376d416ed6e6e31238025e8fcecd4da12a55c6792cf8a9de5173d87",
+    "docs\\validation\\raw\\b5-guided-cutout-geodesic-plan-v001-20261122T190331Z.json": "c7d5fe7f6512a61a54255266d736b060bff696e17437d3e281755c44b7ae0471",
+    "docs\\validation\\raw\\b5-guided-cutout-geodesic-result-v001-20261122T190331Z.json": "28ab33e29f277d00f2370ebfe7db9955e6f5245ab5d9dfc07df3b2db6fee007b"
+  },
+  "configs": [
+    {
+      "id": "12px-margin-0.1",
+      "width": 12,
+      "margin": 0.1
+    },
+    {
+      "id": "12px-margin-0.25",
+      "width": 12,
+      "margin": 0.25
+    },
+    {
+      "id": "16px-margin-0.1",
+      "width": 16,
+      "margin": 0.1
+    },
+    {
+      "id": "16px-margin-0.25",
+      "width": 16,
+      "margin": 0.25
+    }
+  ],
+  "material_iou_delta": 0.0025,
+  "calibration_gate": "at least three gains and at most two losses of 0.25 IoU percentage points, both gesture medians nonnegative",
+  "mechanism": "competing local paths; four neighbours, fixed guide classes outside band; edges cost more across RGB contrast",
+  "source": "https://www.microsoft.com/en-us/research/publication/grabcut-interactive-foreground-extraction-using-iterated-graph-cuts/",
+  "purpose": "Diagnostic of larger contrast-supported displacements; same training gate and development validation cohort."
+}
