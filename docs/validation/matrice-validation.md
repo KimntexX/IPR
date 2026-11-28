@@ -77,6 +77,13 @@ JSON de l'étude décrivent l'état antérieur (master sRGB), pas les nouveaux e
 
 ## Lecture des statuts et mesures
 
+Le banc B6 du 28 novembre mesure le modèle bêta au clic sur 25 objets
+de 12 photos et cinq cibles synthétiques, avec quatre références C++
+rejouées sur CPU et DirectML. La validation dans IPR de la retouche assistée
+reste à faire après raccordement. Les contrôles B3/B6 et leurs prérequis
+figurent dans le [rapport Retouche](analyses/analyse-retouche.md).
+[Preuve du banc B6](raw/b6-beta-click-v002-20261128T122944Z.json)
+
 Pour B5, l'état du détourage guidé est accepté pour la bêta le 28 novembre
 2026, avec le modèle de Codex pour le geste. La parité entre PyTorch et ONNX
 est vérifiée sur trois invites synthétiques. Le moteur unifié est intégré

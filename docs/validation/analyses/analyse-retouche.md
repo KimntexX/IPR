@@ -339,3 +339,27 @@ suivies par l'[issue #28](https://github.com/KimntexX/IPR/issues/28).
 La prochaine validation proposée porte sur le zoom pleine résolution et la
 comparaison avant/après. Aucune publication, fusion vers `dev` ni création de
 tag n'est effectuée par cette consignation.
+
+## 28 novembre 2026 — Grille B3/B6 pour la retouche assistée
+
+Le banc produit cinq images synthétiques avec une cible connue et des masques
+issus du modèle bêta. Le tableau indique l'IoU du masque retenu après un
+clic, puis le contrôle à conduire dans IPR dès que B6 est raccordé.
+
+| Cas | IoU au premier clic | Contrôle dans IPR |
+| --- | ---: | --- |
+| Poussière | 0,835 | Corriger avec une marge faible. Vérifier à 100 % que le grain voisin subsiste. |
+| Objet sur une ligne | 0,981 | Effacer et suivre la continuité de la ligne de chaque côté de la zone. |
+| Contour fin | 0,859 | Ajouter un clic négatif près de la limite. Vérifier l'absence de halo et de reste visible. |
+| Objet au bord de la photo | 0,994 | Effacer près du bord. Rejouer après rotation et recadrage. |
+| Grande zone | 0,996 | Contrôler la prévisualisation, l'annulation et le message si la reconstruction échoue. |
+
+Pour chaque cas, comparer la même action manuelle B3 et la sélection au clic
+B6. Vérifier que la marge correspond à l'aperçu, qu'une annulation avant
+confirmation laisse l'image et la recette intactes, puis sauvegarder et
+rouvrir le résultat confirmé. Contrôler le rendu hors masque, la parité
+aperçu/export et la réponse si l'actif `.ipr-data` est indisponible.
+La sélection synthétique a été mesurée. La reconstruction, la persistance
+et la recette croisée en IHM restent à exécuter sur le build B6.
+[Preuve des masques et des cinq cibles](../raw/b6-beta-click-v002-20261128T122944Z.json) ·
+[Suivi retouche](https://github.com/KimntexX/IPR/issues/28)

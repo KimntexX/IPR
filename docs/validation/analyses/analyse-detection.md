@@ -7637,3 +7637,44 @@ y compris pour le geste ; sa précision suffit pour la bêta.
 [Mesures par geste, invite et réponse](../raw/b5-gesture-prompt-choice-v001-20261128T100223Z.json) ·
 script `tests/detection/study_gesture_prompt_choice.py`.
 
+## 28 novembre 2026 — Sélection au clic du modèle bêta pour B6
+
+Le modèle `sam21-tiny-ipr-2718-step8192` est vérifié contre les empreintes du
+manifeste livré. Le banc réutilise 25 objets sur 12 photos de la validation
+de développement, avec références préparées par IA puis relues. L'IoU
+exclut les zones incertaines et se mesure sur des images dont le grand
+côté est limité à 1 024 pixels. Aucun geste de la réserve indépendante
+n'est utilisé.
+
+| Clics | Population | IoU médiane du moteur | IoU médiane avec le meilleur des quatre masques d'après la référence | Choix du moteur incompatible avec au moins un clic |
+| --- | --- | ---: | ---: | ---: |
+| 1 enregistré | 25 objets, 12 photos | 0,902 | 0,924 | 0 / 25 |
+| 2 enregistrés | 2 objets, 1 photo | 0,971 | 0,974 | 0 / 2 |
+| 3 enregistrés | 1 objet, 1 photo | 0,948 | 0,960 | 0 / 1 |
+| 2, dont une correction simulée | 25 objets, 12 photos | 0,881 | 0,906 | 10 / 25 |
+| 3, dont deux corrections simulées | 25 objets, 12 photos | 0,904 | 0,919 | 17 / 25 |
+
+Les corrections simulées cliquent à l'intérieur d'une omission ou d'un
+débordement connu d'après la vérité terrain. Elles révèlent que le choix
+actuel de la sortie unique stable peut ignorer une correction. Après un
+clic, quatre masques ont une IoU inférieure à 0,50. Un plancher de score
+de 0,90 écarte deux cas, mais conserve deux de ces erreurs. À 0,95, ces deux
+erreurs restent présentes. Ces scores ne justifient pas un seuil dur.
+
+Pour B6, conserver le choix du moteur s'il est non vide et respecte les
+clics positifs et négatifs. Sinon, proposer le masque admissible de score
+maximal parmi les quatre. Avec deux clics simulés, au moins un masque
+respecte tous les clics dans 21 cas sur 25. Avec trois, c'est 16 sur 25.
+Lorsque tous les masques sont vides ou incompatibles, s'abstenir et inviter
+à corriger le clic ou à peindre la zone. Toujours montrer le masque avant
+de confirmer la Retouche. Ces règles restent à vérifier dans l'IHM B6.
+
+Quatre cas synthétiques générés par PyTorch donnent le même masque final
+et le même index dans `objectSegmenterModelCaseTests`, sur CPU et DirectML.
+L'IoU est égale à 1 pour les huit comparaisons. La fixture fournit les
+coordonnées normalisées et dans la vue 1 024, les scores, les logits et
+les masques attendus. La grille de retouche comporte cinq cibles
+synthétiques, à compléter dans l'IHM avec le manuel et l'export.
+[Preuve B6](../raw/b6-beta-click-v002-20261128T122944Z.json) ·
+[Grille B3/B6](analyse-retouche.md)
+
