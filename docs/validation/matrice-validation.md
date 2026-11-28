@@ -78,10 +78,14 @@ JSON de l'étude décrivent l'état antérieur (master sRGB), pas les nouveaux e
 ## Lecture des statuts et mesures
 
 Pour B5, l'état du détourage guidé est accepté pour la bêta le 28 novembre
-2026. La parité entre PyTorch et ONNX est vérifiée sur trois invites
-synthétiques. L'intégration du moteur unifié reste à vérifier dans IPR.
+2026, avec le modèle de Codex pour le geste. La parité entre PyTorch et ONNX
+est vérifiée sur trois invites synthétiques. Le moteur unifié est intégré
+dans IPR (`patch_detection_engine`) : « Affiner » passe par le modèle quand la
+préférence l'autorise, format de recette 16. Sur les 32 gestes de
+développement, le modèle corrige 13 % des erreurs du geste en médiane.
 L'évaluation du seuil de 85 % de correction sur gestes réels est reportée à
-la stable. [Résultats et périmètre](analyses/analyse-detection.md).
+la stable. [Résultats et périmètre](analyses/analyse-detection.md),
+[issue 41](https://github.com/KimntexX/IPR/issues/41).
 
 ### Protocoles courants
 
