@@ -1,23 +1,25 @@
 # B5 — préparation de la détection de formes et d'objets
 
-État au 19 novembre 2026 : **D1 intégré ; prototype convolutif v002 global implémenté, contrôle synthétique réussi, qualité photographique non validée**, sans
-qualification naturelle ni intégration neuronale B5 dans IPR. Précise le
-[lot B5 de la feuille de route](roadmap-beta.md#8-b5--réseaux-de-détection-des-formes-et-des-objets).
-Branche proposée : `patch_detection`, moteur d'abord, panneau sur une branche enfant.
+État au 21 novembre 2026. D1 est intégré. Les essais de segmentation au clic
+constituent les références historiques du banc. Le
+[plan d'action du détourage guidé](#plan-daction-du-détourage-guidé--21-novembre-2026)
+définit la priorité actuelle de B5 sur `patch_detection`.
+Ce document précise le [lot B5 de la feuille de route](roadmap-beta.md#8-b5--réseaux-de-détection-des-formes-et-des-objets).
 
 ## 1. Ce que B5 doit apporter à l'utilisateur
 
-Trois gestes, par ordre de valeur :
+Le parcours de masquage commence par un tracé ou un coup de pinceau sur la
+photo. IPR en propose une découpe précise au sein du panneau Masques. Les
+autres usages s'inscrivent dans l'ordre suivant.
 
 | Geste | Sert à | Dépend d'un réseau ? |
 | --- | --- | --- |
-| **Cliquer sur un objet pour obtenir son masque** | Masques (B2), Retouche (B3), suppression assistée (B6) | Oui |
-| **Redresser d'après les lignes de l'image** | Géométrie (B1) : proposition de rotation et de perspective | Non, à essayer d'abord sans |
-| **Sélectionner le ciel ou le sujet** | Masques, comme les sélections automatiques de Lightroom | Oui, ou déduit du premier |
+| **Tracer ou peindre approximativement une zone, puis affiner sa découpe** | Masques (B2), Retouche (B3), suppression assistée (B6) | Méthode classique et CNN à comparer |
+| **Redresser d'après les lignes de l'image** | Géométrie (B1), proposition de rotation et de perspective | D1 livré par méthode classique |
+| **Choisir un préfiltre ou un objet détecté** | Ciel, arrière-plan, humains, animaux | Après stabilisation du détourage guidé |
 
-La détection d'objets avec classes (« voiture », « personne ») n'a pas de geste qui l'exige à ce
-stade : **je propose de la reporter**. Le clic répond déjà au besoin sans nommer ce qui est cliqué, et
-cela évite de promettre la reconnaissance de « tous les objets ».
+La sélection par texte viendra après ces étapes, selon le calendrier déjà
+retenu pour l'après-version stable.
 
 Règle commune : une détection ne modifie jamais le rendu. Elle propose, l'utilisateur confirme et
 corrige, et le résultat est un masque ordinaire, éditable et enregistré dans la recette.
@@ -28,17 +30,17 @@ corrige, et le résultat est un masque ordinaire, éditable et enregistré dans 
 | --- | --- | --- |
 | D0 | Corpus, annotations, plans gelés, licences lues à la source | Manifeste figé, droits écrits. **Licences de code lues, poids en partie** |
 | D1 | Lignes par méthode classique, sans réseau | Moteur et panneau intégrés ; [résultats et limites](../validation/analyses/analyse-detection.md) |
-| D2 | Banc Python : segmentation au clic, modèles existants, hors IPR | Premier essai SAM 2.1 tiny et témoins exécuté à 8 threads ; synthèse contrôlée et six photos exploratoires ; annotations naturelles/réserve encore nécessaires |
-| D3 | Moteur C++ : exécution, cache de l'analyse, coordonnées | Parité auteur/ONNX, coordonnées exactes après géométrie, annulation, mémoire bornée |
-| D4 | Masque issu d'un modèle dans la recette et l'interface | Enregistrement et réouverture sans modèle, correction manuelle au pinceau |
-| D5 | Ciel et sujet, si D2 montre qu'un clic ne suffit pas | Mesure dédiée |
+| D2 | Banc Python de détourage guidé, après les essais historiques au clic | Guides et références figés, amélioration mesurée en pixels natifs, revue par famille |
+| D3 | Moteur C++ pour le détourage guidé | Parité auteur/ONNX si réseau retenu, coordonnées exactes après géométrie, annulation, mémoire bornée |
+| D4 | Tracé, pinceau et masque affiné dans l'interface et la recette | Enregistrement, réouverture du masque sans recalcul et retouche manuelle |
+| D5 | Détection automatique et préfiltres | D4 stabilisé et protocole propre à la détection |
 
 D1 est utile même si le reste échoue, et précède tout réseau, comme le demande la feuille de route :
 ne pas imposer un réseau si la méthode simple suffit. Il ne doit pas s'appuyer sur OpenCV, dont la
 [sortie est planifiée](roadmap-couche-image-sans-opencv.md) : gradients, regroupement de segments et
 points de fuite s'écrivent avec les noyaux déjà nécessaires.
 
-## 3. Modèles à essayer, sans entraînement au départ
+## 3. Modèles étudiés pour les premiers essais au clic
 
 | Candidat | Rôle | Taille annoncée | Licence annoncée |
 | --- | --- | --- | --- |
@@ -83,8 +85,9 @@ masque de modèle est un champ de pixels. Deux possibilités :
 parce que B5 et B6 en auront besoin de toute façon. Il faudra alors un comportement défini si l'actif manque :
 signaler et ignorer la forme, sans casser la recette.
 
-**Les coordonnées.** La cible D3 analyse la source neutre réduite. Le masque doit
-suivre la **photo**, avec les transformations inverses utilisées pour les clics.
+**Les coordonnées.** La cible D3 peut analyser un aperçu pour le contexte et
+utilise les pixels natifs pour l'affinage. Le guide et le masque doivent suivre
+la **photo**, avec une transformation explicite entre affichage et source.
 Les formes manuelles et les retouches disposent désormais de leur repère de
 création ; les corrections de suivi de novembre ne sont plus un travail absent.
 Le champ de pixels neuronal doit respecter ce contrat, y compris après recadrage.
@@ -96,26 +99,26 @@ source, un plafond, et une perte sans conséquence : il se recalcule.
 
 ## 6. Validation
 
-Le [protocole courant](../validation/protocols/protocole-detection.md) fixe le
-banc local, les témoins, les annotations incertaines et les limites des premiers
-essais. Le [rapport](../validation/analyses/analyse-detection.md) conserve les
-campagnes chronologiques ; les JSON restent canoniques. Le modèle préentraîné
-est un étalon pour préparer l'apprentissage IPR, sans décision de remplacement
-du futur modèle ni entraînement lancé à ce stade.
+Le [protocole B5](../validation/protocols/protocole-detection.md) conserve les
+conditions des premiers essais. Le [rapport](../validation/analyses/analyse-detection.md)
+trace les campagnes dans l'ordre chronologique et les JSON font foi pour les
+mesures. Les essais au clic restent disponibles comme références historiques.
+Le nouveau banc compare les méthodes d'affinage à partir d'un guide dessiné.
 
 Gardée séparée de la qualité de reconstruction de B3, comme le demande la feuille de route.
 
 - **Corpus :** les photos de l'utilisateur, séparées par séance et par boîtier, jamais des recadrages d'une
   même rafale. Prévoir environ cent objets avec l'[annotateur manuel de banc](../validation/tools/annotateur-segmentation.md) pour le comparatif D2, répartis en classes de
   difficulté : objet net sur fond simple, feuillage et cheveux, objet fin, occlusion, faible lumière, bruit.
-- **Mesures :** IoU et qualité de bord par classe, nombre de clics pour atteindre un seuil, erreur d'angle pour
-  les lignes, temps de l'analyse et du clic, mémoire.
-- **Témoin :** une sélection par plage de couleur et de luminance. Si le modèle ne le bat pas, il ne se justifie pas.
+- Mesurer le recouvrement et la qualité de bord en pixels natifs, par famille
+  et type de guide. Pour les lignes, conserver l'erreur d'angle. Mesurer la
+  durée de la proposition et la mémoire utilisée.
+- Comparer au guide brut et à un affinage classique avec les mêmes entrées.
 - **Abstention :** définir avant les données finales quand le système refuse de proposer.
 
 ## 7. Ce qu'il me faut de l'utilisateur
 
-1. **Accord sur le périmètre** : clic et lignes d'abord, détection avec classes reportée. **Donné le 5 novembre 2026.**
+1. Le périmètre initial au clic du 5 novembre a été remplacé le 21 novembre par le détourage guidé au tracé ou au pinceau.
 2. **Annotation :** outil local prêt le 15 novembre ; commencer par cinq objets
    de développement pour sa prise en main, puis constituer environ cent objets.
    Cette quantité vise le comparatif D2, pas la suffisance d'un entraînement depuis zéro.
@@ -123,6 +126,9 @@ Gardée séparée de la qualité de reconstruction de B3, comme le demande la fe
    propositions une fois raccordées à l'interface.
 
 ## 8. Corpus du futur modèle — décision du 16 novembre 2026
+
+Le [plan du 21 novembre](#plan-daction-du-détourage-guidé--21-novembre-2026)
+précise le geste interactif et prend la suite de cette décision.
 
 L'utilisateur précise la cible : apprendre d'abord à **délimiter la zone
 désignée**, puis associer les zones à des objets inertes ou vivants. Deux
@@ -535,3 +541,173 @@ La chaîne est `study_sam_transfer.py` (train seul),
 caractéristiques brutes de l'encodeur figé. États et protocoles sont épinglés
 avant lancement ; aucune sélection automatique en production. Le détail et les
 limites restent dans le [rapport unique](../validation/analyses/analyse-detection.md).
+
+## Plan d'action du détourage guidé — 21 novembre 2026
+
+L'utilisateur entoure grossièrement un objet ou peint sa zone. IPR utilise la
+forme du guide et les pixels proches pour proposer un masque précis. Le guide
+peut déborder, laisser des trous ou s'arrêter avant une partie visible de
+l'objet. Le masque doit pouvoir se resserrer **et** s'étendre là où la photo le
+justifie, tout en conservant l'identité de l'objet désigné. L'utilisateur
+compare le résultat à son tracé, l'applique ou l'annule, puis peut le retoucher.
+
+### 1. Préparer les entrées et le banc
+
+- Réutiliser l'annotateur local et ses outils de polygone et pinceau. Enregistrer
+  séparément le geste approximatif et le masque de référence, dans le repère
+  de la source orientée. Rasteriser le polygone fermé en surface et les traits
+  de pinceau selon leur largeur. Traiter le bord et l'extérieur du guide comme
+  des indications souples. Un fond explicitement marqué pourra servir de
+  contrainte si ce geste est ajouté ensuite.
+- Figer deux familles de guides reproductibles pour chaque référence
+  admissible. Pour le tracé, simplifier et décaler localement le contour. Pour
+  le pinceau, simuler des traits qui couvrent l'essentiel de l'objet, avec
+  quelques débordements et oublis. Garder une peinture très partielle comme
+  épreuve de récupération. Varier leur difficulté et conserver les paramètres
+  et graines. Ajouter un petit échantillon de gestes à main levée, dessinés sur les
+  photos seules avant de voir les propositions. Un guide synthétique dérivé
+  du masque peut simplifier la tâche, donc présenter ses résultats à part.
+- Préparer le premier comparatif sur les **25 références relues de 12 photos**
+  et utiliser les **47 masques relus de huit photos** comme point de départ
+  pour le train du pilote. Garder les groupes événementiels et captures
+  disjoints, le test réservé fermé et les pixels incertains exclus de la perte
+  et des mesures. Inventorier en plus, dans le stock existant, les scènes où
+  manquent des exemples d'apprentissage. Priorités aux branches fines, bords
+  d'ouvrages, trous de prises, ombres portées, parties occultées et objets
+  adjacents. Pour la première extension, viser 20 à 30 masques sur 10 à 15
+  captures de plusieurs séances, puis ajuster ce volume aux erreurs observées.
+
+**Livrable D2.1.** Manifeste versionné avec sources, révisions, partition,
+guides et difficultés, export visuel guide/référence et bilan des manques du
+train. Le premier banc peut démarrer avec les photos disponibles.
+
+### 2. Établir le témoin puis essayer le CNN
+
+1. Mesurer d'abord le **guide brut**, puis un **affinage classique** qui recale
+   la frontière sur les couleurs et gradients locaux. Le témoin doit être
+   capable d'ajouter et de retirer des pixels. Un filtre qui lisse simplement
+   le trait ne permet pas de vérifier cette capacité.
+2. Construire un **petit CNN résiduel** recevant le RGB à l'échelle native, le
+   guide rasterisé et, à évaluer, la distance signée à son bord. Le réseau
+   prédit des corrections de masque dans une région de travail qui comprend
+   une marge extérieure. Des tuiles natives se recouvrent pour apporter le
+   voisinage et éviter les coutures. Garder le contexte de la zone entière si
+   le pilote confond des objets voisins, par exemple avec un aperçu de la
+   région en entrée complémentaire. Comparer des entrées identiques avec et
+   sans indices d'image lors d'un contrôle pour vérifier que le CNN exploite
+   réellement les pixels. Tester aussi les guides incomplets loin du bord
+   initial, pour repérer les cas où la région de travail serait trop serrée.
+3. Entraîner brièvement sur les paires guide/masque du train, avec une perte
+   qui équilibre les pixels à ajouter, à retirer et à conserver près du
+   contour. Inspecter les cas de fond inclus, trous refermés, détails effacés
+   et changement d'objet. Comparer le CNN et le témoin sur les mêmes guides.
+   SAM peut être essayé en variante si son entrée représente fidèlement le
+   tracé ou la peinture. Un clic extrait du guide définit une autre tâche,
+   utile comme repère historique.
+
+**Livrable D2.2.** Un prototype local avec une planche par cas montrant la
+photo, le guide, le témoin, le masque du CNN et la référence. Les prédictions
+sont évaluées à la définition de la source, à partir de détails natifs. Un
+masque produit à 512 px puis agrandi est un témoin de résolution, si utilisé.
+
+### 3. Qualifier la qualité et le coût
+
+Figer les méthodes, paramètres et critères avant le premier comparatif.
+Comparer par photo, famille et type de guide. Mesurer l'IoU, le score de
+contour à 2 et 5 pixels natifs, les pixels ajoutés à tort ou manquants, et le
+nombre de cas dégradés par rapport au guide et au témoin. Vérifier à l'œil les
+petites ouvertures, les branches, les cheveux, les ombres et les objets
+adjacents. Mesurer aussi la durée à la première demande et après réutilisation
+des calculs, la mémoire et le coût par taille de zone sur la machine hôte.
+
+Pour retenir un candidat, chercher un gain de contour face au témoin
+classique sur les deux types de guides, avec une amélioration visible sur
+les cas fins et des régressions examinées par famille. Un changement d'objet,
+un trou net bouché ou une branche bien visible effacée sont des échecs de
+découpe, même lorsque l'IoU reste élevée. Examiner les résultats sur des
+tracés réels avant d'étendre le corpus ou le budget d'apprentissage. Figer
+les seuils quantifiés de livraison à partir du témoin et du premier pilote,
+puis les vérifier sur un lot distinct du développement.
+
+**Livrable D2.3.** Comparatif technique et visuel, JSON de mesures versionné et
+décision argumentée sur la méthode à intégrer. Si le témoin suffit au
+périmètre validé, il peut remplir le contrat d'affinage.
+
+### 4. Raccorder les masques dans IPR
+
+- Réutiliser le pinceau, l'aperçu de masque et le repère de création des
+  [réglages locaux](../../src/core/LocalAdjustments.h). Ajouter le tracé fermé
+  et une action « Affiner ». Vérifier le rendu proposé avant application,
+  l'annulation, l'historique et la reprise de retouches manuelles.
+- Produire un masque raster lié à la source, avec dimensions, coordonnées et
+  version du format. Qualifier le stockage associé à la recette, premier
+  candidat pour conserver les bords fins. Vérifier la sauvegarde/réouverture
+  sans recalcul et le suivi du zoom, du recadrage et de la rotation. Traiter
+  une source ou un actif manquant avec un message lisible.
+- Si un CNN est retenu, qualifier sa parité PyTorch/ONNX Runtime, le calcul
+  par tuiles, l'annulation asynchrone et les budgets mémoire sur CPU et GPU.
+  Tester les commandes du panneau sur les familles de photos retenues et
+  faire valider le geste complet dans IPR avant de passer à la détection.
+
+### 5. Ajouter la détection après stabilisation
+
+Conserver dès maintenant la catégorie, la description et les relations utiles
+entre objets dans les annotations. Une fois le détourage guidé validé dans
+IPR, préparer un banc dédié aux préfiltres ciel, arrière-plan, humain et animal,
+puis évaluer comment une région détectée peut servir de guide au détourage.
+Cette étape demande des annotations de présence, absence et exhaustivité
+ainsi que ses propres mesures de précision et de rappel. Plus tard, entraîner
+ou raccorder un modèle qui relie les mots et descriptions aux régions pour la
+sélection par texte, prévue après la version stable.
+
+## Planning du détourage guidé — 24 novembre 2026
+
+Le banc D2 a un candidat classique à 12 pixels et un témoin conservateur
+à 8 pixels. Sur le lot de développement, le premier améliore 14 gestes
+sur 16 avec un gain apparié médian de 0,081 point d'IoU. La revue montre
+un gain visible sur certains contours nets et des erreurs près des
+occlusions au pinceau. Le geste seul reste la référence utilisateur.
+Les mesures et exemples sont consignés dans le
+[rapport de détection](../validation/analyses/analyse-detection.md).
+
+Les créneaux sont indicatifs, en heure de Paris. Chaque étape dépend
+du résultat de la précédente. Une attente de gestes ou une régression
+repousse les étapes aval.
+
+| Créneau | Étape | Qui | Livrable et décision |
+| --- | --- | --- | --- |
+| 24–25 novembre | D2.2, éprouver les jonctions et occlusions | Codex | Rejouer 8 et 12 px comme témoins. Tester une variante qui conserve le geste quand plusieurs bords locaux se concurrencent. Contrôler mains, cordes, trous, branches et contact ouvrage/eau. |
+| 26 novembre | D2.3, préparer la confirmation indépendante | Codex | Figer une seule configuration par type de geste admis au test. Préparer huit photos hors développement, les références relues et la planche source seule. Garder la réserve fermée et figer les critères avant les nouveaux gestes. |
+| 27–30 novembre, selon disponibilité | Collecter les gestes de confirmation | Utilisateur | Un contour et une peinture sur chacune des huit photos, soit 16 gestes naturels. Les masques précis existent ou sont préparés séparément. Prévoir environ 20 à 30 minutes hors éventuelle relecture d'une référence. |
+| 30 novembre–1er décembre, après réception | D2.3, évaluer une seule fois les nouveaux gestes | Codex | Comparer les candidats figés au geste seul, chiffrer le coût sur la machine hôte et préparer une revue visuelle ciblée. Statuer séparément sur le contour et la peinture. |
+| 1er–3 décembre, si D2.3 est concluant | D3, intégrer le calcul au moteur expérimental | Codex | Qualifier les résultats et coordonnées à résolution native, l'annulation, la latence et la mémoire. Le candidat classique peut être raccordé sans ONNX. Un CNN, s'il est retenu, utilise l'ONNX Runtime déjà présent. |
+| Après D3 | D4, vérifier le geste dans IPR | Codex puis utilisateur | Action « Affiner » à la demande, aperçu, annulation, conservation du masque à la réouverture et suivi de la géométrie. Validation visuelle avant livraison. |
+
+### Critères proposés pour la confirmation
+
+**Décision du 28 novembre 2026.** L'état actuel est accepté pour la bêta.
+Codex prépare le candidat SAM 2.1 Tiny adapté à 8 192 pas et ses mesures de
+parité ONNX. Claude unifie le parcours du masque calculé avec le clic, la
+peinture et le contour et assure la migration des sidecars format 14. La
+qualification de la qualité sur gestes réels et les améliorations de contour
+reprennent pour la stable. Le [rapport B5](../validation/analyses/analyse-detection.md)
+consigne le choix du poids, la parité mesurée et l'état du lot indépendant.
+
+- Reprendre le seuil de 0,25 point d'IoU du banc. Sur 16 gestes,
+  viser au moins trois améliorations de cette ampleur et au plus deux
+  régressions de cette ampleur. Exiger une médiane appariée positive ou
+  nulle pour chaque type de geste retenu et un gain de bordure observable
+  à 2 ou 5 pixels. Lire les résultats par type et par scène.
+- Préserver exactement le masque en dehors de la bande. Une correction
+  qui bascule sur une autre personne, ferme une ouverture nette ou
+  efface un détail important bloque le cas, indépendamment de l'IoU.
+- Si seul le contour franchit les critères, préparer l'action
+  expérimentale pour ce geste. La peinture garde son comportement
+  manuel. Si aucun geste ne franchit les critères, conserver le
+  banc pour poursuivre en D2.
+- Figer le budget de latence et de mémoire avant la campagne moteur,
+  à partir des mesures de la machine hôte et des attentes dans l'IHM.
+
+La participation utilisateur commence lorsque le lot de confirmation
+est prêt. La détection automatique D5 vient après validation du geste
+dans IPR. Le texte reste prévu après la version stable.

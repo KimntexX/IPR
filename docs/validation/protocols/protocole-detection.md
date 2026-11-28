@@ -1,9 +1,19 @@
-# Protocole B5 — lignes et segmentation au clic
+# Protocole B5 — lignes et segmentation
 
 État au 15 novembre 2026 : D1 intégré ; banc D2 disponible, qualification naturelle
 non acquise. [Plan](../../architecture/detection-objets.md),
 [rapport unique](../analyses/analyse-detection.md), [socle commun](protocole-commun.md).
 Les JSON sous `../raw/` font autorité. Ce protocole ne lance aucun téléchargement.
+
+**Priorité au 21 novembre 2026.** Le prochain banc mesure l'affinage d'un
+tracé ou d'une zone peinte. Le protocole au clic ci-dessous permet de relire
+les campagnes précédentes. [Plan du détourage guidé](../../architecture/detection-objets.md#plan-daction-du-détourage-guidé--21-novembre-2026).
+
+Le geste nominal indique déjà l'essentiel de l'objet, avec une frontière
+approximative et quelques oublis ou débordements. Comparer en priorité les
+tracés et les peintures couvrantes. Traiter une peinture très partielle
+comme une épreuve de récupération. Présenter les gestes tracés à main levée
+séparément des guides simulés à partir des références.
 
 ## 1. Séparer les tâches
 

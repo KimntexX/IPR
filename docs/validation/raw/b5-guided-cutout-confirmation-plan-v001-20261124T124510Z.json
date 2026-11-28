@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-11-24T12:45:10.174092+00:00",
+  "candidate": "wide-and-smoothed",
+  "interfaces": [
+    "trace",
+    "paint"
+  ],
+  "preparation": "docs\\validation\\raw\\b5-guided-cutout-confirmation-preparation-v002-20261124T124510Z.json",
+  "development_gestures": "docs\\validation\\raw\\b5-guided-cutout-user-gestures-result-v001-20261122T153915Z.json",
+  "expected_gestures": 16,
+  "comparators": [
+    "docs\\validation\\raw\\b5-guided-cutout-geodesic-result-v001-20261122T190331Z.json",
+    "docs\\validation\\raw\\b5-guided-cutout-geodesic-wide-result-v001-20261122T190514Z.json"
+  ],
+  "material_iou_delta": 0.0025,
+  "inputs": {
+    "docs\\validation\\raw\\b5-guided-cutout-confirmation-preparation-v002-20261124T124510Z.json": "0f0dab156544f463dc703f0f5c0e1e960db43af907c96f9309bd382d61abf999",
+    "docs\\validation\\raw\\b5-guided-cutout-user-gestures-result-v001-20261122T153915Z.json": "ca278701e982b8a0dfc613490fb35c0dba68d977ad017ca6d82eb3cc7e2ca5fb",
+    "docs\\validation\\raw\\b5-guided-cutout-geodesic-result-v001-20261122T190331Z.json": "28ab33e29f277d00f2370ebfe7db9955e6f5245ab5d9dfc07df3b2db6fee007b",
+    "docs\\validation\\raw\\b5-guided-cutout-geodesic-wide-result-v001-20261122T190514Z.json": "dd2559ba764110c065a0ce8813c0171958b94b59691a4cc447d60f89e5d95045",
+    "docs\\validation\\raw\\b5-guided-cutout-junctions-result-v001-20261124T124007Z.json": "c8904d21c5e7bf5ad9116ef13e3658667452c0202deb48fd809c5e08a8dd1ed9",
+    "build-patch_detection\\guided-confirmation-20261124T124319Z\\catalog-references.json": "f7d68c719c518d6f920ffb04ee3f5be9b2bcfd6fb31ea0f5e13a6fc36afa9047",
+    "build-patch_detection\\guided-confirmation-20261124T124319Z\\catalog-gestes.json": "565ca5ae1a83969e76e7b652ae3ba7f38a48638c29b1512a857783da37ba37b3",
+    "tests\\evaluate_guided_cutout_confirmation.py": "bc30adea1d625fafbd8f42ccc218c16fa188a07e6ea262298d4379668321cef2",
+    "tests\\study_guided_cutout_junctions.py": "2c29bc18f41220cb2c729af960249982e3fe9bbcd7995d8182b77e5b658a093b",
+    "tests\\study_guided_cutout_geodesic.py": "ffa30a590376d416ed6e6e31238025e8fcecd4da12a55c6792cf8a9de5173d87",
+    "tests\\export_guided_cutout_user_guides.py": "7f0c175eb6761229b5cf13eccc0de0437718fb76a1ac1e274296d98990cc64cf",
+    "tests\\study_guided_cutout_classical.py": "99913d9b4fa6fcf180647c3e47725a8e66d948d7f471c3ede8373514852671c2"
+  },
+  "evaluation_policy": "One frozen candidate per gesture type. Both use the same wide-and-smoothed configuration. Report paired results and inspect junctions before a decision.",
+  "criteria": {
+    "min_material_improvements": 3,
+    "max_material_regressions": 2,
+    "nonnegative_paired_median_per_retained_type": true,
+    "required_boundary_gain_px": [
+      2,
+      5
+    ],
+    "reject_critical_structural_error": true
+  },
+  "reserved_test_opened": false
+}

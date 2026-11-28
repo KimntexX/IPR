@@ -1253,6 +1253,22 @@ comme données d'apprentissage. Aucun autre tracé n'est nécessaire pour mesure
 ces objets ; la déclaration d'exhaustivité de chaque catégorie sur une photo
 reste une opération distincte, non faite par la simple validation des masques.
 
+**Lot suivant pour le détourage guidé.** La planche locale
+`build-patch_detection/guided-extension-20261121T133846Z/index.html` indique
+les cibles et donne les deux lanceurs. Commencer par les six photos
+prioritaires d'apprentissage. Chaque objet reçoit un masque précis, un
+clic positif, sa catégorie et son étendue, puis l'état **Relu** après
+vérification.
+
+Dans le lanceur des gestes de validation, choisir la cible donnée pour
+chaque photo. Enregistrer un objet nommé `trace` avec un contour fermé
+approximatif, puis un autre nommé `peinture` avec des coups de pinceau qui
+couvrent l'essentiel de la cible. **Sauvegarder en brouillon** transmet le
+geste. Quelques oublis ou débordements représentent le geste prévu dans IPR.
+Le [lot de travail](../raw/b5-guided-cutout-extension-worklist-v001-20261121T133846Z.json)
+associe ces gestes aux références précises déjà validées, conservées
+séparément.
+
 [Liste et correction canoniques](../raw/b5-transfer-event-safe-worklist-v002-20261120T095244Z.json). Les fichiers complets,
 identifiants, empreintes et groupe de chaque photo sont conservés dans ce JSON.
 Pas de nouvelle prise nécessaire pour ce palier. Si les nouvelles dates

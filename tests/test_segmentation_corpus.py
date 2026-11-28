@@ -41,6 +41,35 @@ def reviewed(source):
 
 
 class CorpusTests(unittest.TestCase):
+    def test_native_training_seed_requires_explicit_training_opt_in(self):
+        with fixture() as (root, _, store):
+            case = store.cases['photo-1']
+            seed_id = 'a' * 32
+            folder = root / 'trials' / seed_id
+            array = np.zeros((60, 80), np.uint8)
+            array[10:50, 10:70] = 255
+            array[10:14, 10:70] = 128
+            mask_path = folder / 'prediction-analysis.png'
+            Image.fromarray(array).save(mask_path)
+            record_path = folder / 'review.json'
+            record = json.loads(record_path.read_text())
+            record.update(prediction_sha256=sha256(mask_path), analysis_size=[80, 60],
+                          ai_preparation={'method': 'ipr_guided_training_native_v001'})
+            record_path.write_text(json.dumps(record))
+
+            self.assertEqual(store.proposals_for('photo-1'), [])
+            with self.assertRaisesRegex(ValueError, 'lot'):
+                store.seed('photo-1', seed_id)
+            case['native_training_assistance_allowed'] = True
+            self.assertEqual(len(store.proposals_for('photo-1')), 1)
+            seed, provenance = store.seed('photo-1', seed_id)
+            np.testing.assert_array_equal(np.asarray(seed), array)
+            self.assertFalse(provenance['upsampled_not_full_resolution_truth'])
+            case['split'] = 'validation'
+            self.assertEqual(store.proposals_for('photo-1'), [])
+            with self.assertRaisesRegex(ValueError, 'lot'):
+                store.seed('photo-1', seed_id)
+
     def test_visual_native_seed_preserves_unknowns_and_ai_history(self):
         with fixture() as (root, source, store):
             case = store.cases['photo-1']

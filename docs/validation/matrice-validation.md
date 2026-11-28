@@ -77,6 +77,12 @@ JSON de l'étude décrivent l'état antérieur (master sRGB), pas les nouveaux e
 
 ## Lecture des statuts et mesures
 
+Pour B5, l'état du détourage guidé est accepté pour la bêta le 28 novembre
+2026. La parité entre PyTorch et ONNX est vérifiée sur trois invites
+synthétiques. L'intégration du moteur unifié reste à vérifier dans IPR.
+L'évaluation du seuil de 85 % de correction sur gestes réels est reportée à
+la stable. [Résultats et périmètre](analyses/analyse-detection.md).
+
 ### Protocoles courants
 
 Le [catalogue consolidé](protocols/README.md) propose une recette par groupe,

@@ -150,8 +150,8 @@ visualisation du masque, choix de source pour le tampon, aperçu, appliquer/annu
 et réédition de la retouche dans un calque dédié. Ne jamais modifier l'original.
 Définir la portée de l'échantillonnage : source seule, calque ou composition.
 
-B6 ajoutera le clic sur objet avec B5, puis dilatation et correction manuelle
-du masque avant traitement. La reconstruction générative est optionnelle et
+B6 réutilisera le masque issu du détourage guidé de B5, avec dilatation et
+correction manuelle avant traitement. La reconstruction générative est optionnelle et
 hors du premier engagement ; elle exige un choix de modèle, des droits et des
 critères propres, pas seulement un détecteur d'objet.
 
@@ -208,7 +208,10 @@ message explicite, source et édition préservées, aucun téléchargement silen
 
 ## 8. B5 — réseaux de détection des formes et des objets
 
-Préparation détaillée : [détection de formes et d'objets](detection-objets.md).
+La priorité fixée le 21 novembre est le **détourage guidé par un tracé ou un
+pinceau**, avec affinage sur les pixels natifs. La détection automatique et les
+préfiltres suivent la stabilisation de ce geste dans IPR. La sélection par texte
+reste prévue après la version stable. [Plan d'action détaillé](detection-objets.md#plan-daction-du-détourage-guidé--21-novembre-2026).
 
 Prévoir une même couche d'assistance, mais des tâches et sorties distinctes :
 
@@ -375,7 +378,10 @@ qu'il faut attendre la fin de tous les réseaux : ces lots dépendent du socle B
 pas de l'entraînement neuronal. Branches proposées, à vérifier au lancement :
 `patch_stacking`, `patch_panorama`, `patch_hdr`. Rien n'est implémenté par ce plan.
 
-## 13. État et prochaines étapes — 15 novembre 2026
+## 13. État et prochaines étapes — point du 15 novembre 2026
+
+Pour B5, le [plan d'action du 21 novembre](detection-objets.md#plan-daction-du-détourage-guidé--21-novembre-2026)
+remplace la prochaine étape au clic indiquée dans ce point historique.
 
 Dernier tag : `v0.8.143-beta` sur `dev` (`919186f`). La release publique de
 `main` reste `release-v0.1.92-alpha`. Ce tableau résume l'avancement ; la
@@ -411,7 +417,7 @@ Travaux transverses livrés :
 | Qui | Travail | Ce qu'il faut de l'utilisateur |
 | --- | --- | --- |
 | Codex | Livrer les derniers correctifs de la Retouche (`patch_object_removal`) | Accord de fusion après CI verte |
-| Codex | B5 D2 : banc Python de segmentation au clic avec des modèles existants, hors IPR, sur une branche `patch_detection` créée depuis `dev` ; puis D3, le moteur C++ sur l'exécution ONNX déjà utilisée par B4 | Accord avant tout téléchargement de poids ; annotation d'une centaine d'objets plus tard |
+| Codex et Claude | B5 : candidat SAM 2.1 Tiny adapté à 8 192 pas exporté sur `patch_detection`. Intégration du parcours de masque calculé sur `patch_detection_engine` avec l'exécution ONNX utilisée par B4. | État accepté pour la bêta le 28 novembre. Relecture du lot indépendant et amélioration des contours à la stable. |
 | Claude | Lire la distance de mise au point dans les makernotes Canon (CR2, CR3) pour choisir l'entrée LCP ([#26](https://github.com/KimntexX/IPR/issues/26)) | Rien |
 | Claude | Noirs des scènes de nuit : étudier un noir adapté à la scène sur les 13 exports existants, présenté avant toute intégration ([#38](https://github.com/KimntexX/IPR/issues/38)) | Avis visuel à la fin |
 | Utilisateur | Photos de bâtiments en contre-plongée et avis sur les propositions de perspective (B5 D1) | Photos et avis |

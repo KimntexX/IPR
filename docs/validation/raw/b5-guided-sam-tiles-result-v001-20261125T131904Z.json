@@ -1,0 +1,594 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-11-25T13:20:45.174971+00:00",
+  "plan_sha256": "437b91717bfc46df2ec58ab9d11ac88b7ed8d8dd1f41511d9a43e1e260bb28c4",
+  "records": [
+    {
+      "image": "IMG_8658.jpg",
+      "object_id": "8dfed64e452462e93d03daeb30dc4288",
+      "guide": "paint",
+      "category": "person",
+      "truth_sha256": "907c21296f097207489f1da4e36b85526a374b0c5ec9cad754ee49afc3677ebc",
+      "gesture_sha256": "c3878a56cc93dded8cc3c81a891835e223b1099e5209a2bc47f90b86ccccc4d1",
+      "baseline": {
+        "false_added": 89286,
+        "missing": 60504
+      },
+      "variants": {
+        "global": {
+          "false_added": 10581,
+          "missing": 70110,
+          "reduction": 0.46130582815942317
+        },
+        "tiles_majority": {
+          "false_added": 11449,
+          "missing": 61893,
+          "reduction": 0.5103678483209827
+        },
+        "tiles_agreement": {
+          "false_added": 11202,
+          "missing": 65188,
+          "reduction": 0.49001936043794647
+        }
+      },
+      "tiles": {
+        "attempted": 46,
+        "rejected": 0
+      }
+    },
+    {
+      "image": "IMG_8658.jpg",
+      "object_id": "8dfed64e452462e93d03daeb30dc4288",
+      "guide": "trace",
+      "category": "person",
+      "truth_sha256": "907c21296f097207489f1da4e36b85526a374b0c5ec9cad754ee49afc3677ebc",
+      "gesture_sha256": "e2e1017e9f2ca87324d3038fe962fa173de3b862ede6a81ddcc8dea343aa425c",
+      "baseline": {
+        "false_added": 108136,
+        "missing": 38848
+      },
+      "variants": {
+        "global": {
+          "false_added": 17802,
+          "missing": 37967,
+          "reduction": 0.6205777499591792
+        },
+        "tiles_majority": {
+          "false_added": 19468,
+          "missing": 30312,
+          "reduction": 0.6613236814891417
+        },
+        "tiles_agreement": {
+          "false_added": 18597,
+          "missing": 33002,
+          "reduction": 0.6489481848364448
+        }
+      },
+      "tiles": {
+        "attempted": 46,
+        "rejected": 0
+      }
+    },
+    {
+      "image": "6V1A9946.jpg",
+      "object_id": "449e3df23e8d25b2084680a11b5ee87b",
+      "guide": "paint",
+      "category": "building",
+      "truth_sha256": "33624abadc3cbfbcc4276a6c20ce0075c4643d1706bf3baab7afedaac1c893eb",
+      "gesture_sha256": "dd9304c25baf6ee2030a2e6b398bb907028bcba18b54d9bb5f60c429c7514264",
+      "baseline": {
+        "false_added": 75761,
+        "missing": 110303
+      },
+      "variants": {
+        "global": {
+          "false_added": 4124,
+          "missing": 136606,
+          "reduction": 0.24364734714936795
+        },
+        "tiles_majority": {
+          "false_added": 1497,
+          "missing": 125505,
+          "reduction": 0.3174284117292974
+        },
+        "tiles_agreement": {
+          "false_added": 3616,
+          "missing": 132500,
+          "reduction": 0.2684452661449824
+        }
+      },
+      "tiles": {
+        "attempted": 36,
+        "rejected": 0
+      }
+    },
+    {
+      "image": "6V1A9946.jpg",
+      "object_id": "449e3df23e8d25b2084680a11b5ee87b",
+      "guide": "trace",
+      "category": "building",
+      "truth_sha256": "33624abadc3cbfbcc4276a6c20ce0075c4643d1706bf3baab7afedaac1c893eb",
+      "gesture_sha256": "652777c71f4c79bbdaac12f9080e6d77254e2841bc995c6620fda3377a3698ae",
+      "baseline": {
+        "false_added": 67835,
+        "missing": 64775
+      },
+      "variants": {
+        "global": {
+          "false_added": 3920,
+          "missing": 117297,
+          "reduction": 0.08591358117789005
+        },
+        "tiles_majority": {
+          "false_added": 1330,
+          "missing": 106734,
+          "reduction": 0.18509916295905285
+        },
+        "tiles_agreement": {
+          "false_added": 3274,
+          "missing": 112160,
+          "reduction": 0.1295226604328482
+        }
+      },
+      "tiles": {
+        "attempted": 37,
+        "rejected": 0
+      }
+    },
+    {
+      "image": "IMG_8773.jpg",
+      "object_id": "9b9027c7c73b0b5dc1972408d36ef0a3",
+      "guide": "paint",
+      "category": "person",
+      "truth_sha256": "71363292161bacd3f79c424949f658e73fd10395f821a02b3e77d32d4f87584b",
+      "gesture_sha256": "99a1b545ea800ac1c8005089093bb905c478552f17b7f2dbb7da81efb5a6508a",
+      "baseline": {
+        "false_added": 145745,
+        "missing": 35470
+      },
+      "variants": {
+        "global": {
+          "false_added": 17377,
+          "missing": 35756,
+          "reduction": 0.7067957950500786
+        },
+        "tiles_majority": {
+          "false_added": 8906,
+          "missing": 35341,
+          "reduction": 0.7558314709047265
+        },
+        "tiles_agreement": {
+          "false_added": 13014,
+          "missing": 34751,
+          "reduction": 0.7364180669370637
+        }
+      },
+      "tiles": {
+        "attempted": 27,
+        "rejected": 0
+      }
+    },
+    {
+      "image": "IMG_8773.jpg",
+      "object_id": "9b9027c7c73b0b5dc1972408d36ef0a3",
+      "guide": "trace",
+      "category": "person",
+      "truth_sha256": "71363292161bacd3f79c424949f658e73fd10395f821a02b3e77d32d4f87584b",
+      "gesture_sha256": "db29889fb037f8100252f2f17cee72307d79fbb6f3e818e76d7384dd35a5173d",
+      "baseline": {
+        "false_added": 82380,
+        "missing": 30281
+      },
+      "variants": {
+        "global": {
+          "false_added": 16535,
+          "missing": 26024,
+          "reduction": 0.6222383966057464
+        },
+        "tiles_majority": {
+          "false_added": 11848,
+          "missing": 22051,
+          "reduction": 0.6991061680617072
+        },
+        "tiles_agreement": {
+          "false_added": 14010,
+          "missing": 22335,
+          "reduction": 0.6773950169091345
+        }
+      },
+      "tiles": {
+        "attempted": 27,
+        "rejected": 0
+      }
+    },
+    {
+      "image": "IMG_6794.jpg",
+      "object_id": "ff576210bac1ea2d9380c38e9fdc3dfa",
+      "guide": "paint",
+      "category": "other",
+      "truth_sha256": "ac99d4deeac3f729894d4890f99f271886cf3354696a3af9a55d7300378f8e3f",
+      "gesture_sha256": "3d254c0bc664909eeb80182213160ceba8b1cf2e0e502414a892f837e6eac896",
+      "baseline": {
+        "false_added": 14556,
+        "missing": 424
+      },
+      "variants": {
+        "global": {
+          "false_added": 2906,
+          "missing": 176,
+          "reduction": 0.7942590120160213
+        },
+        "tiles_majority": {
+          "false_added": 2043,
+          "missing": 75,
+          "reduction": 0.8586114819759679
+        },
+        "tiles_agreement": {
+          "false_added": 2586,
+          "missing": 90,
+          "reduction": 0.8213618157543391
+        }
+      },
+      "tiles": {
+        "attempted": 4,
+        "rejected": 0
+      }
+    },
+    {
+      "image": "IMG_6794.jpg",
+      "object_id": "ff576210bac1ea2d9380c38e9fdc3dfa",
+      "guide": "trace",
+      "category": "other",
+      "truth_sha256": "ac99d4deeac3f729894d4890f99f271886cf3354696a3af9a55d7300378f8e3f",
+      "gesture_sha256": "466504aee5fb2a1a1aea5a0e7fc7e713fb4b7a94679b17ab5479a06df41de5b6",
+      "baseline": {
+        "false_added": 14664,
+        "missing": 2379
+      },
+      "variants": {
+        "global": {
+          "false_added": 4116,
+          "missing": 770,
+          "reduction": 0.7133133837939329
+        },
+        "tiles_majority": {
+          "false_added": 2476,
+          "missing": 390,
+          "reduction": 0.8318371178783078
+        },
+        "tiles_agreement": {
+          "false_added": 3602,
+          "missing": 595,
+          "reduction": 0.7537405386375639
+        }
+      },
+      "tiles": {
+        "attempted": 4,
+        "rejected": 0
+      }
+    },
+    {
+      "image": "6V1A9238-2.jpg",
+      "object_id": "30455dd71f2a4e2876e8af5a91d7d6ec",
+      "guide": "paint",
+      "category": "sky",
+      "truth_sha256": "01b1cceeaffc89c1d463e769fa37081bda2aa868523298a3c63cbff2d0db4c9c",
+      "gesture_sha256": "395a36838a63cace57b0eba35ccce0a9c7c91171fb8357d0fc6e68b20dae0bc7",
+      "baseline": {
+        "false_added": 53660,
+        "missing": 57365
+      },
+      "variants": {
+        "global": {
+          "false_added": 26428,
+          "missing": 254422,
+          "reduction": -1.5296104480972754
+        },
+        "tiles_majority": {
+          "false_added": 40370,
+          "missing": 234338,
+          "reduction": -1.4742895744201756
+        },
+        "tiles_agreement": {
+          "false_added": 32873,
+          "missing": 246092,
+          "reduction": -1.5126322900247693
+        }
+      },
+      "tiles": {
+        "attempted": 62,
+        "rejected": 7
+      }
+    },
+    {
+      "image": "6V1A9238-2.jpg",
+      "object_id": "30455dd71f2a4e2876e8af5a91d7d6ec",
+      "guide": "trace",
+      "category": "sky",
+      "truth_sha256": "01b1cceeaffc89c1d463e769fa37081bda2aa868523298a3c63cbff2d0db4c9c",
+      "gesture_sha256": "2d47f451007245125f2272610bbcb9ada75993126bebb8042f7f35fff1664f52",
+      "baseline": {
+        "false_added": 107708,
+        "missing": 142363
+      },
+      "variants": {
+        "global": {
+          "false_added": 28584,
+          "missing": 306114,
+          "reduction": -0.3384118910229495
+        },
+        "tiles_majority": {
+          "false_added": 42581,
+          "missing": 272550,
+          "reduction": -0.260166112823958
+        },
+        "tiles_agreement": {
+          "false_added": 35043,
+          "missing": 292785,
+          "reduction": -0.31093969312715186
+        }
+      },
+      "tiles": {
+        "attempted": 61,
+        "rejected": 6
+      }
+    },
+    {
+      "image": "IMG_6203.JPG",
+      "object_id": "b1c1c6c9f67f74e56a915314e464729c",
+      "guide": "paint",
+      "category": "person",
+      "truth_sha256": "f775d9cdf01f1ac2ce77e9436a48c51b5baa39ba6e34ea4785599ac516a254a3",
+      "gesture_sha256": "11b1a9789944bc33eb401185e3ffd99b21bfcde232cd0e7006e8605ca3b1c3a2",
+      "baseline": {
+        "false_added": 78826,
+        "missing": 9027
+      },
+      "variants": {
+        "global": {
+          "false_added": 26864,
+          "missing": 17777,
+          "reduction": 0.49186709617201463
+        },
+        "tiles_majority": {
+          "false_added": 20648,
+          "missing": 18121,
+          "reduction": 0.5587060202838833
+        },
+        "tiles_agreement": {
+          "false_added": 25138,
+          "missing": 18122,
+          "reduction": 0.5075865366009129
+        }
+      },
+      "tiles": {
+        "attempted": 25,
+        "rejected": 0
+      }
+    },
+    {
+      "image": "IMG_6203.JPG",
+      "object_id": "b1c1c6c9f67f74e56a915314e464729c",
+      "guide": "trace",
+      "category": "person",
+      "truth_sha256": "f775d9cdf01f1ac2ce77e9436a48c51b5baa39ba6e34ea4785599ac516a254a3",
+      "gesture_sha256": "8a06a073918fd5605edb40f02c85c0a7940c7ee6266a2960bdb61f9a3d52e014",
+      "baseline": {
+        "false_added": 45065,
+        "missing": 7984
+      },
+      "variants": {
+        "global": {
+          "false_added": 21654,
+          "missing": 16857,
+          "reduction": 0.27404852117853307
+        },
+        "tiles_majority": {
+          "false_added": 17573,
+          "missing": 17808,
+          "reduction": 0.3330505758826745
+        },
+        "tiles_agreement": {
+          "false_added": 20246,
+          "missing": 17154,
+          "reduction": 0.29499142302399667
+        }
+      },
+      "tiles": {
+        "attempted": 24,
+        "rejected": 0
+      }
+    },
+    {
+      "image": "6V1A9015-2.jpg",
+      "object_id": "4b71b3ee600039bb1f29d20a07592710",
+      "guide": "paint",
+      "category": "sky",
+      "truth_sha256": "0808d2bd10b78624f0df75112e1d57948c33dd81d6161615e58bc2d3e6a7df49",
+      "gesture_sha256": "a63221951607df9931704225349e44a32a4bebc1b2d3767386c2b83b20d6debd",
+      "baseline": {
+        "false_added": 12713,
+        "missing": 164085
+      },
+      "variants": {
+        "global": {
+          "false_added": 4656,
+          "missing": 148113,
+          "reduction": 0.1359121709521601
+        },
+        "tiles_majority": {
+          "false_added": 4931,
+          "missing": 136006,
+          "reduction": 0.20283600493218248
+        },
+        "tiles_agreement": {
+          "false_added": 4926,
+          "missing": 141595,
+          "reduction": 0.17125193723910903
+        }
+      },
+      "tiles": {
+        "attempted": 38,
+        "rejected": 2
+      }
+    },
+    {
+      "image": "6V1A9015-2.jpg",
+      "object_id": "4b71b3ee600039bb1f29d20a07592710",
+      "guide": "trace",
+      "category": "sky",
+      "truth_sha256": "0808d2bd10b78624f0df75112e1d57948c33dd81d6161615e58bc2d3e6a7df49",
+      "gesture_sha256": "5fbdc066abe0b7246be5949041a0128bdb4cc789b3c068edd6aa0a8dcac9cee1",
+      "baseline": {
+        "false_added": 70360,
+        "missing": 32026
+      },
+      "variants": {
+        "global": {
+          "false_added": 10114,
+          "missing": 47465,
+          "reduction": 0.4376281913542867
+        },
+        "tiles_majority": {
+          "false_added": 12546,
+          "missing": 38371,
+          "reduction": 0.5026956810501436
+        },
+        "tiles_agreement": {
+          "false_added": 11995,
+          "missing": 40339,
+          "reduction": 0.4888558982673412
+        }
+      },
+      "tiles": {
+        "attempted": 37,
+        "rejected": 1
+      }
+    },
+    {
+      "image": "IMG_5364.JPG",
+      "object_id": "3b2bf19f54896d898a662eab19dfa4b3",
+      "guide": "paint",
+      "category": "person",
+      "truth_sha256": "a963acd9e7e9a2c3b73515e96a9d7214ba3ab65b8b75614d2db301fcf18132d7",
+      "gesture_sha256": "56298b1109b1cf8a89f8c72be3b83d5de1b09f2e9b8c8f17a016c63231f42582",
+      "baseline": {
+        "false_added": 112967,
+        "missing": 5624
+      },
+      "variants": {
+        "global": {
+          "false_added": 56655,
+          "missing": 12343,
+          "reduction": 0.4181851911190563
+        },
+        "tiles_majority": {
+          "false_added": 54241,
+          "missing": 13013,
+          "reduction": 0.43289119747704297
+        },
+        "tiles_agreement": {
+          "false_added": 54913,
+          "missing": 12700,
+          "reduction": 0.4298639863058748
+        }
+      },
+      "tiles": {
+        "attempted": 31,
+        "rejected": 0
+      }
+    },
+    {
+      "image": "IMG_5364.JPG",
+      "object_id": "3b2bf19f54896d898a662eab19dfa4b3",
+      "guide": "trace",
+      "category": "person",
+      "truth_sha256": "a963acd9e7e9a2c3b73515e96a9d7214ba3ab65b8b75614d2db301fcf18132d7",
+      "gesture_sha256": "157fdfaa405b0b42f0676322d658146e0d8e9602194678d1877089ee7f310704",
+      "baseline": {
+        "false_added": 71435,
+        "missing": 2672
+      },
+      "variants": {
+        "global": {
+          "false_added": 53300,
+          "missing": 13709,
+          "reduction": 0.09578042560082044
+        },
+        "tiles_majority": {
+          "false_added": 52200,
+          "missing": 15533,
+          "reduction": 0.08601076821352908
+        },
+        "tiles_agreement": {
+          "false_added": 52523,
+          "missing": 15159,
+          "reduction": 0.08669896231125265
+        }
+      },
+      "tiles": {
+        "attempted": 31,
+        "rejected": 0
+      }
+    }
+  ],
+  "summary": {
+    "all": {
+      "global": {
+        "median_error_reduction": 0.42790669123667147,
+        "gestures_85": 0,
+        "regressions": 2
+      },
+      "tiles_majority": {
+        "median_error_reduction": 0.4677934392635933,
+        "gestures_85": 1,
+        "regressions": 2
+      },
+      "tiles_agreement": {
+        "median_error_reduction": 0.45935994228660804,
+        "gestures_85": 0,
+        "regressions": 2
+      }
+    },
+    "paint": {
+      "global": {
+        "median_error_reduction": 0.43974550963923975,
+        "gestures_85": 0,
+        "regressions": 1
+      },
+      "tiles_majority": {
+        "median_error_reduction": 0.47162952289901283,
+        "gestures_85": 1,
+        "regressions": 1
+      },
+      "tiles_agreement": {
+        "median_error_reduction": 0.4599416733719106,
+        "gestures_85": 0,
+        "regressions": 1
+      }
+    },
+    "trace": {
+      "global": {
+        "median_error_reduction": 0.3558383562664099,
+        "gestures_85": 0,
+        "regressions": 1
+      },
+      "tiles_majority": {
+        "median_error_reduction": 0.41787312846640906,
+        "gestures_85": 0,
+        "regressions": 1
+      },
+      "tiles_agreement": {
+        "median_error_reduction": 0.39192366064566897,
+        "gestures_85": 0,
+        "regressions": 1
+      }
+    }
+  },
+  "diagnostic_9539_tiles": {
+    "attempted": 67,
+    "rejected": 0
+  },
+  "blind_set_opened": false,
+  "seconds": 95.56856360001257
+}

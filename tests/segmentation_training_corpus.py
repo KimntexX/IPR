@@ -122,14 +122,31 @@ class CorpusStore(Store):
         self.refresh_proposals()
         digest = sha256(case['image'])
         return [{'id': key, 'created_utc': row['created_utc'], 'old_label': row.get('target'),
-                 'description': ('Reprise visuelle Codex — à relire' if row.get('ai_preparation', {}).get('refinement')
-                    else 'Préannotation visuelle Codex — à relire') if self.is_visual_proposal(row) else 'Proposition SAM — intention à redéfinir'}
+                 'description': self.proposal_description(case, row)}
                 for key, (_, row) in self.proposals.items() if row['source_sha256'] == digest
+                and (not self.is_training_proposal(row) or self.is_native_training_proposal(case, row))
                 and (not case.get('manual_only') or self.is_visual_proposal(row))]
+
+    def proposal_description(self, case, record):
+        if self.is_native_training_proposal(case, record):
+            return 'Brouillon de détourage — à relire'
+        if self.is_visual_proposal(record):
+            if record['ai_preparation'].get('refinement'):
+                return 'Reprise visuelle Codex — à relire'
+            return 'Préannotation visuelle Codex — à relire'
+        return 'Proposition SAM — intention à redéfinir'
 
     @staticmethod
     def is_visual_proposal(record):
         return record.get('ai_preparation', {}).get('method') == 'codex_visual_native_v001'
+
+    @staticmethod
+    def is_training_proposal(record):
+        return record.get('ai_preparation', {}).get('method') == 'ipr_guided_training_native_v001'
+
+    def is_native_training_proposal(self, case, record):
+        return (case['split'] == 'train' and case.get('native_training_assistance_allowed') is True
+                and self.is_training_proposal(record))
 
     def seed(self, case_id, seed_id, retain=False):
         case = self.cases[case_id]
@@ -138,6 +155,9 @@ class CorpusStore(Store):
             raise ValueError('Aucune proposition modèle sur ce lot de validation manuel')
         path, record = self.proposals[seed_id]
         visual = self.is_visual_proposal(record)
+        if self.is_training_proposal(record) and not self.is_native_training_proposal(case, record):
+            raise ValueError('Ce brouillon est réservé au lot d’apprentissage autorisé')
+        native = visual or self.is_native_training_proposal(case, record)
         if case.get('manual_only') and not visual:
             raise ValueError('Ce lot assisté refuse les propositions du modèle SAM évalué')
         if record['source_sha256'] != sha256(case['image']): raise ValueError('Proposition d’une autre photo')
@@ -146,8 +166,8 @@ class CorpusStore(Store):
         with Image.open(prediction) as image:
             if image.mode != 'L': raise ValueError('Proposition attendue en niveaux de gris')
             if list(image.size) != record['analysis_size']: raise ValueError('Dimensions de proposition invalides')
-            if not np.isin(np.array(image), [0, 128, 255] if visual else [0, 255]).all(): raise ValueError('Étiquettes de proposition invalides')
-            if visual:
+            if not np.isin(np.array(image), [0, 128, 255] if native else [0, 255]).all(): raise ValueError('Étiquettes de proposition invalides')
+            if native:
                 if image.size != self.source_size(case): raise ValueError('Préannotation visuelle non native')
                 mask = image.convert('L').copy()
             else:
@@ -166,7 +186,7 @@ class CorpusStore(Store):
             self.proposals[seed_id] = (saved_record, record)
         provenance = {'review_id': seed_id, 'review_sha256': sha256(path),
             'prediction_sha256': record['prediction_sha256'], 'model_sha256': record['model_sha256'],
-            'seed_analysis_size': record['analysis_size'], 'upsampled_not_full_resolution_truth': not visual}
+            'seed_analysis_size': record['analysis_size'], 'upsampled_not_full_resolution_truth': not native}
         if record.get('ai_preparation'): provenance['ai_preparation'] = record['ai_preparation']
         return mask, provenance
 
