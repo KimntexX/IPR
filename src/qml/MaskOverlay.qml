@@ -21,6 +21,8 @@ Item {
     property real brushSize: 0.05     // radius, as a share of the canvas's long side
     signal shapeEdited(var values)
     signal strokeDrawn(var points)
+    // Choosing an object (B6): a click keeps the region, a right or Alt click excludes it.
+    signal objectClicked(real x, real y, bool positive)
 
     readonly property string kind: shape ? shape.kind : ""
     // The whole canvas on the screen, of which the image shows the crop.
@@ -119,6 +121,52 @@ Item {
         dragging = false
         activeField = ""
         live = ({})
+    }
+
+    // Choosing an object: each click goes to the engine, its marker stays until the choice ends.
+    MouseArea {
+        objectName: "objectPicker"
+        anchors.fill: parent
+        enabled: root.kind === "objectClick"
+        visible: enabled
+        acceptedButtons: Qt.LeftButton | Qt.RightButton
+        preventStealing: true
+        cursorShape: Qt.CrossCursor
+        onClicked: (mouse) => {
+            if (mouse.x < root.imageX || mouse.x > root.imageX + root.imageWidth
+                    || mouse.y < root.imageY || mouse.y > root.imageY + root.imageHeight)
+                return
+            const p = root.toCanvas(mouse.x, mouse.y)
+            if (!Number.isFinite(p.x) || !Number.isFinite(p.y))
+                return
+            const positive = mouse.button === Qt.LeftButton && !(mouse.modifiers & Qt.AltModifier)
+            root.objectClicked(p.x, p.y, positive)
+        }
+    }
+    Canvas {
+        id: objectMarkers
+        objectName: "objectMarkers"
+        anchors.fill: parent
+        visible: root.kind === "objectClick"
+        readonly property var watched: [root.shape, root.imageX, root.imageY, root.imageWidth, root.imageHeight,
+            root.cropX, root.cropY, root.cropWidth, root.cropHeight]
+        onWatchedChanged: requestPaint()
+        onPaint: {
+            const c = getContext("2d"); c.reset()
+            if (!visible || !root.shape || !root.shape.clicks) return
+            c.lineWidth = 2
+            for (const click of root.shape.clicks) {
+                const p = root.screenPoint(Qt.point(click[0], click[1]))
+                if (!Number.isFinite(p.x) || !Number.isFinite(p.y)) continue
+                c.fillStyle = click[2] ? "#2e9b4f" : "#c8423b"
+                c.strokeStyle = "#ffffff"
+                c.beginPath(); c.arc(p.x, p.y, 7, 0, 2 * Math.PI); c.fill(); c.stroke()
+                c.beginPath()
+                c.moveTo(p.x - 4, p.y); c.lineTo(p.x + 4, p.y)
+                if (click[2]) { c.moveTo(p.x, p.y - 4); c.lineTo(p.x, p.y + 4) }
+                c.stroke()
+            }
+        }
     }
 
     // Source picking uses the whole displayed photo, not just a small handle.

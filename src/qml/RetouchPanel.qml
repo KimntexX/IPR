@@ -23,7 +23,12 @@ Item {
     property real brushFeather: 0.3
     property alias showZone: zoneCheck.checked
     property bool placingSource: false
-    readonly property bool hasPaintedZone: current !== null && current.strokes > 0
+    readonly property bool hasPaintedZone: current !== null && (current.strokes > 0 || current.object === true)
+    // Choosing an object by clicks (B6): the engine shows the object as the zone of the retouch
+    // to come; nothing is filled before Valider.
+    readonly property bool objectPicking: editor.objectSelectionTarget === "retouch"
+    property var objectClicks: []      // the markers: [x, y, positive] on the current canvas
+    readonly property var overlayShape: objectPicking ? ({ kind: "objectClick", clicks: objectClicks }) : currentShape
     property bool syncing: false
 
     readonly property var kinds: [
@@ -73,6 +78,38 @@ Item {
             placingSource = false
         }
     }
+
+    function chooseObject(kind) {
+        objectClicks = []
+        placingSource = false
+        editor.beginObjectRetouch(kind)
+    }
+
+    function applyObjectClick(x, y, positive) {
+        if (!objectPicking)
+            return
+        objectClicks = objectClicks.concat([[x, y, positive]])
+        editor.addObjectSelectionClick(x, y, positive)
+    }
+
+    function undoObjectClick() {
+        objectClicks = objectClicks.slice(0, -1)
+        editor.undoObjectSelectionClick()
+    }
+
+    function validateObject() {
+        const index = editor.applyObjectSelection()
+        objectClicks = []
+        if (index >= 0)
+            selected = index
+    }
+
+    function cancelObject() {
+        objectClicks = []
+        editor.cancelObjectSelection()
+    }
+    onObjectPickingChanged: if (!objectPicking) objectClicks = []
+    onVisibleChanged: if (!visible && objectPicking) cancelObject()
 
     function removeRetouch(index) {
         editor.removeRetouch(index)
@@ -186,6 +223,73 @@ Item {
                 }
             }
 
+            Label {
+                Layout.fillWidth: true
+                text: qsTr("À partir d'un objet (IA)")
+                font.bold: true
+                color: root.secondaryTextColor
+                padding: 0
+                background: Item { }
+            }
+            RowLayout {
+                Layout.fillWidth: true
+                spacing: 6
+                Repeater {
+                    model: root.kinds
+                    PreferenceButton {
+                        required property var modelData
+                        objectName: "retouchObject_" + modelData.key
+                        Layout.fillWidth: true
+                        Layout.preferredWidth: 1
+                        text: modelData.label
+                        enabled: root.editor.hasImage && !root.objectPicking
+                        onClicked: root.chooseObject(modelData.key)
+                    }
+                }
+            }
+            // Choosing an object: what the model is doing, and the end of the choice.
+            ColumnLayout {
+                objectName: "retouchObjectSelection"
+                Layout.fillWidth: true
+                spacing: 6
+                visible: root.objectPicking || (root.editor.objectSelectionMessage || "").length > 0
+                SectionNote {
+                    objectName: "retouchObjectHint"
+                    text: !root.objectPicking ? (root.editor.objectSelectionMessage || "")
+                        : !root.editor.objectSelectionReady ? qsTr("Analyse de l'image par le modèle de détection…")
+                        : root.editor.objectSelectionMessage ? root.editor.objectSelectionMessage
+                        : root.objectClicks.length === 0
+                          ? qsTr("Cliquez sur l'objet à retirer. Clic droit ou Alt+clic : exclure une zone.")
+                          : qsTr("Complétez par d'autres clics, puis validez quand la zone affichée convient.")
+                }
+                RowLayout {
+                    Layout.fillWidth: true
+                    spacing: 4
+                    PreferenceButton {
+                        objectName: "retouchObjectApply"
+                        Layout.fillWidth: true
+                        visible: root.objectPicking
+                        text: qsTr("Valider")
+                        enabled: root.editor.objectSelectionHasProposal === true && root.editor.objectSelectionBusy !== true
+                        onClicked: root.validateObject()
+                    }
+                    PreferenceButton {
+                        objectName: "retouchObjectUndo"
+                        Layout.fillWidth: true
+                        visible: root.objectPicking
+                        text: qsTr("Annuler le clic")
+                        enabled: root.objectClicks.length > 0
+                        onClicked: root.undoObjectClick()
+                    }
+                    PreferenceButton {
+                        objectName: "retouchObjectCancel"
+                        Layout.fillWidth: true
+                        text: root.objectPicking ? qsTr("Annuler") : qsTr("Fermer")
+                        onClicked: root.cancelObject()
+                    }
+                }
+            }
+
             // A row follows the count, not the values: a slider must not rebuild the list, nor a
             // click remove the button it runs in.
             Repeater {
@@ -234,7 +338,28 @@ Item {
 
                 SectionNote {
                     objectName: "retouchHint"
-                    text: root.current ? root.noteOf(root.current.kind) : ""
+                    text: !root.current ? ""
+                        : root.current.object ? qsTr("La zone est l'objet choisi, élargi de la marge. Peignez pour la compléter.")
+                        : root.noteOf(root.current.kind)
+                }
+                SectionNote {
+                    objectName: "retouchObjectMissing"
+                    visible: root.current !== null && root.current.missing === true
+                    text: qsTr("L'objet de cette retouche est introuvable dans le dossier .ipr-data de la photo : la retouche est ignorée.")
+                }
+                AdjustmentControl {
+                    objectName: "retouchObjectMargin"
+                    visible: root.current !== null && root.current.object === true
+                    textColor: root.textColor
+                    secondaryTextColor: root.secondaryTextColor
+                    label: qsTr("Marge autour de l'objet (%)")
+                    valueText: value.toFixed(1)
+                    maximumValue: 5
+                    resetValue: 0.3
+                    increment: 0.1
+                    value: root.current && root.current.objectMargin !== undefined ? root.current.objectMargin * 100 : 0.3
+                    adjustmentEnabled: root.current !== null
+                    onValueEdited: if (!root.syncing) root.editor.setRetouchObjectMargin(root.selected, value / 100)
                 }
                 SectionNote {
                     objectName: "retouchStep"

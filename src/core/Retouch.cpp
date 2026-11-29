@@ -147,11 +147,143 @@ bool copyZone(ipr::Image &rgb, const ipr::Image &zone, const ipr::Recti &box, co
     return true;
 }
 
+constexpr float largestObjectMargin = 0.05f;   // of the canvas's long side
+constexpr double farAway = 1e20;              // squared distance of a pixel no object reaches
+
+// Squared distance to the nearest zero of f along a line (Felzenszwalb and Huttenlocher, 2012).
+// v, z: work buffers of n and n + 1 values.
+void squaredDistances(const double *f, int n, double *d, int *v, double *z)
+{
+    int k = 0;
+    v[0] = 0;
+    z[0] = -farAway;
+    z[1] = farAway;
+    for (int q = 1; q < n; ++q) {
+        double s = ((f[q] + double(q) * q) - (f[v[k]] + double(v[k]) * v[k])) / (2.0 * (q - v[k]));
+        while (s <= z[k]) {
+            --k;
+            s = ((f[q] + double(q) * q) - (f[v[k]] + double(v[k]) * v[k])) / (2.0 * (q - v[k]));
+        }
+        ++k;
+        v[k] = q;
+        z[k] = s;
+        z[k + 1] = farAway;
+    }
+    k = 0;
+    for (int q = 0; q < n; ++q) {
+        while (z[k + 1] < q)
+            ++k;
+        d[q] = double(q - v[k]) * (q - v[k]) + f[v[k]];
+    }
+}
+
+// The object, F32 of one channel in [0, 1], on this canvas; empty without its pixels.
+ipr::Image objectCoverage(const Operation &operation, const ipr::Size &canvas)
+{
+    if (!operation.objectPixels || canvas.empty())
+        return {};
+    LocalAdjustments::Shape shape;
+    shape.kind = LocalAdjustments::Kind::Object;
+    shape.objectAsset = operation.objectAsset;
+    shape.objectPixels = operation.objectPixels;
+    LocalAdjustments::Mask mask;
+    mask.shapes.push_back(std::move(shape));
+    const ipr::Image object = LocalAdjustments::coverage(mask, canvas);
+    return widened(object, operation.objectMargin * float(std::max(canvas.width, canvas.height)));
+}
+
 } // namespace
+
+ipr::Image widened(const ipr::Image &object, float radius)
+{
+    if (object.empty() || object.depth() != ipr::Depth::F32 || object.channels() != 1 || !std::isfinite(radius))
+        return {};
+    const int width = object.width(), height = object.height();
+    ipr::Image out = ipr::Image::zeros(object.size(), ipr::Depth::F32, 1);
+    if (radius <= 0.0f) {
+        ipr::parallelRows(height, [&](int first, int last) {
+            for (int y = first; y < last; ++y) {
+                const float *in = object.row<float>(y);
+                float *row = out.mutableRow<float>(y);
+                for (int x = 0; x < width; ++x)
+                    row[x] = in[x] >= 0.5f ? 1.0f : 0.0f;
+            }
+        });
+        return out;
+    }
+    // Exact Euclidean distance, columns then rows.
+    std::vector<double> distance(size_t(width) * size_t(height));
+    ipr::parallelRows(width, [&](int first, int last) {
+        const std::size_t rows = std::size_t(height);
+        std::vector<double> f(rows), d(rows), z(rows + 1);
+        std::vector<int> v(rows);
+        for (int x = first; x < last; ++x) {
+            for (int y = 0; y < height; ++y)
+                f[size_t(y)] = object.row<float>(y)[x] >= 0.5f ? 0.0 : farAway;
+            squaredDistances(f.data(), height, d.data(), v.data(), z.data());
+            for (int y = 0; y < height; ++y)
+                distance[size_t(y) * size_t(width) + size_t(x)] = d[size_t(y)];
+        }
+    });
+    const double outer = double(radius) + 1.0;
+    ipr::parallelRows(height, [&](int first, int last) {
+        const std::size_t columns = std::size_t(width);
+        std::vector<double> d(columns), z(columns + 1);
+        std::vector<int> v(columns);
+        for (int y = first; y < last; ++y) {
+            double *line = distance.data() + size_t(y) * size_t(width);
+            squaredDistances(line, width, d.data(), v.data(), z.data());
+            float *row = out.mutableRow<float>(y);
+            for (int x = 0; x < width; ++x) {
+                const double reach = std::sqrt(d[size_t(x)]);
+                row[x] = reach <= radius ? 1.0f : reach < outer ? float(outer - reach) : 0.0f;
+            }
+        }
+    });
+    return out;
+}
+
+bool hasZone(const Operation &operation)
+{
+    return !operation.strokes.empty() || operation.objectPixels;
+}
+
+std::vector<QString> objectAssets(const Operations &operations)
+{
+    std::vector<QString> names;
+    for (const Operation &operation : operations)
+        if (!operation.objectAsset.isEmpty() &&
+            std::find(names.begin(), names.end(), operation.objectAsset) == names.end())
+            names.push_back(operation.objectAsset);
+    return names;
+}
+
+void attachObjectPixels(Operations &operations,
+                        const std::function<std::shared_ptr<const ipr::Image>(const QString &)> &lookup)
+{
+    for (Operation &operation : operations) {
+        if (operation.objectAsset.isEmpty()) {
+            operation.objectPixels.reset();
+            continue;
+        }
+        auto pixels = lookup ? lookup(operation.objectAsset) : nullptr;
+        const bool usable = pixels && !pixels->empty() && pixels->depth() == ipr::Depth::U8 && pixels->channels() == 1;
+        operation.objectPixels = usable ? std::move(pixels) : nullptr;
+    }
+}
+
+bool objectMissing(const Operations &operations)
+{
+    return std::any_of(operations.cbegin(), operations.cend(), [](const Operation &operation) {
+        return !operation.objectAsset.isEmpty() && !operation.objectPixels;
+    });
+}
 
 bool operator==(const Operation &a, const Operation &b)
 {
-    return a.frame == b.frame && a.kind == b.kind && a.visible == b.visible && a.opacity == b.opacity && a.source == b.source && a.strokes == b.strokes;
+    return a.frame == b.frame && a.kind == b.kind && a.visible == b.visible && a.opacity == b.opacity &&
+           a.source == b.source && a.strokes == b.strokes && a.objectAsset == b.objectAsset &&
+           a.objectMargin == b.objectMargin;
 }
 
 bool bound(Operations &operations)
@@ -160,9 +292,11 @@ bool bound(Operations &operations)
         return false;
     for (Operation &operation : operations) {
         if (!Geometry::bound(operation.frame) || !std::isfinite(operation.opacity) || !std::isfinite(operation.source.x) || !std::isfinite(operation.source.y) ||
-            int(operation.strokes.size()) > mostStrokesPerOperation)
+            int(operation.strokes.size()) > mostStrokesPerOperation || !std::isfinite(operation.objectMargin) ||
+            (!operation.objectAsset.isEmpty() && !LocalAdjustments::validAssetName(operation.objectAsset)))
             return false;
         operation.opacity = std::clamp(operation.opacity, 0.0f, 1.0f);
+        operation.objectMargin = std::clamp(operation.objectMargin, 0.0f, largestObjectMargin);
         operation.source.x = std::clamp(operation.source.x, -1.0f, 1.0f);
         operation.source.y = std::clamp(operation.source.y, -1.0f, 1.0f);
         for (LocalAdjustments::BrushStroke &stroke : operation.strokes) {
@@ -186,7 +320,7 @@ bool bound(Operations &operations)
 bool active(const Operations &operations)
 {
     return std::any_of(operations.cbegin(), operations.cend(), [](const Operation &operation) {
-        return operation.visible && operation.opacity > 0.0f && !operation.strokes.empty();
+        return operation.visible && operation.opacity > 0.0f && hasZone(operation);
     });
 }
 
@@ -197,7 +331,13 @@ ipr::Image coverage(const Operation &operation, const ipr::Size &canvas)
     shape.strokes = operation.strokes;
     LocalAdjustments::Mask mask;
     mask.shapes.push_back(std::move(shape));
-    return LocalAdjustments::coverage(mask, canvas);
+    ipr::Image zone = LocalAdjustments::coverage(mask, canvas);
+    ipr::Image object = objectCoverage(operation, canvas);
+    if (object.empty())
+        return zone;
+    if (zone.empty() || zone.size() != object.size())
+        return object;
+    return ipr::mapped(zone, object, [](float a, float b) { return std::max(a, b); });
 }
 
 namespace {
@@ -215,7 +355,16 @@ LocalAdjustments::Mask asMask(const Operation &operation)
 
 ipr::Image canvasCoverage(const Operation &operation, const Geometry::Settings &geometry, const ipr::Size &source)
 {
-    return LocalAdjustments::canvasCoverage(asMask(operation), geometry, source);
+    ipr::Image zone = LocalAdjustments::canvasCoverage(asMask(operation), geometry, source);
+    if (!operation.objectPixels)
+        return zone;
+    ipr::Image object = Geometry::reframe(objectCoverage(operation, Geometry::canvasSize(operation.frame, source)),
+                                                operation.frame, geometry, source);
+    if (object.empty())
+        return zone;
+    if (zone.empty() || zone.size() != object.size())
+        return object;
+    return ipr::mapped(zone, object, [](float a, float b) { return std::max(a, b); });
 }
 
 int applyOnCanvas(ipr::Image &rgb, const Operations &operations, const Geometry::Settings &geometry, const ipr::Size &source)
@@ -224,7 +373,7 @@ int applyOnCanvas(ipr::Image &rgb, const Operations &operations, const Geometry:
     int notDone = 0;
     const auto current = Geometry::homography(geometry, source);
     for (const auto &operation : operations) {
-        if (!operation.visible || operation.opacity <= 0 || operation.strokes.empty()) continue;
+        if (!operation.visible || operation.opacity <= 0 || !hasZone(operation)) continue;
         if (current == Geometry::homography(operation.frame, source)) {
             notDone += apply(rgb, {operation});
             continue;
@@ -261,7 +410,7 @@ int apply(ipr::Image &rgb, const Operations &operations)
         return 0;
     int notDone = 0;
     for (const Operation &operation : operations) {
-        if (!operation.visible || operation.opacity <= 0.0f || operation.strokes.empty())
+        if (!operation.visible || operation.opacity <= 0.0f || !hasZone(operation))
             continue;
         const ipr::Image zone = coverage(operation, rgb.size());
         const ipr::Recti box = zoneOf(zone);
@@ -277,7 +426,7 @@ int apply(ipr::Image &rgb, const Operations &operations)
 
 ipr::Point2f suggestSource(const ipr::Image &rgb, const Operation &operation)
 {
-    if (rgb.empty() || !(rgb.depth() == ipr::Depth::F32 && rgb.channels() == 3) || operation.strokes.empty())
+    if (rgb.empty() || !(rgb.depth() == ipr::Depth::F32 && rgb.channels() == 3) || !hasZone(operation))
         return {0.0f, 0.0f};
     const ipr::Image zone = coverage(operation, rgb.size());
     const ipr::Recti box = zoneOf(zone);
@@ -352,6 +501,7 @@ void appendKey(QDataStream &stream, const Operations &operations)
                << qint32(g.vertical) << qint32(g.horizontal) << qint32(g.aspect) << qint32(g.scale)
                << qint32(g.offsetX) << qint32(g.offsetY);
         stream << qint32(operation.kind) << operation.opacity << operation.source.x << operation.source.y << qint32(operation.strokes.size());
+        stream << operation.objectAsset << operation.objectMargin << bool(operation.objectPixels);
         for (const LocalAdjustments::BrushStroke &stroke : operation.strokes) {
             stream << stroke.size << stroke.feather << qint32(stroke.points.size());
             for (const ipr::Point2f &point : stroke.points)
@@ -390,6 +540,9 @@ QVariantList describe(const Operations &operations)
         entry.insert(QStringLiteral("visible"), operation.visible);
         entry.insert(QStringLiteral("opacity"), double(operation.opacity));
         entry.insert(QStringLiteral("strokes"), int(operation.strokes.size()));
+        entry.insert(QStringLiteral("object"), !operation.objectAsset.isEmpty());
+        entry.insert(QStringLiteral("objectMargin"), double(operation.objectMargin));
+        entry.insert(QStringLiteral("missing"), !operation.objectAsset.isEmpty() && !operation.objectPixels);
         entry.insert(QStringLiteral("sourceX"), double(operation.source.x));
         entry.insert(QStringLiteral("sourceY"), double(operation.source.y));
         ipr::Point2f centre(0.5f, 0.5f);
@@ -403,6 +556,21 @@ QVariantList describe(const Operations &operations)
         }
         if (points > 0)
             centre = ipr::Point2f(float(sum.x / double(points)), float(sum.y / double(points)));
+        else if (const ipr::Image *object = operation.objectPixels.get()) {
+            // The object's centre, from a sample of its pixels.
+            const int stride = std::max(1, std::max(object->width(), object->height()) / 256);
+            for (int y = 0; y < object->height(); y += stride) {
+                const std::uint8_t *row = object->row<std::uint8_t>(y);
+                for (int x = 0; x < object->width(); x += stride) {
+                    if (row[x] >= 128) {
+                        sum += ipr::Point2d((x + 0.5) / object->width(), (y + 0.5) / object->height());
+                        ++points;
+                    }
+                }
+            }
+            if (points > 0)
+                centre = ipr::Point2f(float(sum.x / double(points)), float(sum.y / double(points)));
+        }
         entry.insert(QStringLiteral("centerX"), double(centre.x));
         entry.insert(QStringLiteral("centerY"), double(centre.y));
         list.append(entry);

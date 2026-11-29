@@ -47,6 +47,7 @@ Item {
     property real maskBrushSize: 0.05
     signal maskShapeEdited(var values)
     signal maskStrokeDrawn(var points)
+    signal maskObjectClicked(real x, real y, bool positive)
     property real previewWidth: 0
     property real previewHeight: 0
     property bool fitMode: true
@@ -537,6 +538,7 @@ Item {
         brushSize: root.maskBrushSize
         onShapeEdited: (values) => root.maskShapeEdited(values)
         onStrokeDrawn: (points) => root.maskStrokeDrawn(points)
+        onObjectClicked: (x, y, positive) => root.maskObjectClicked(x, y, positive)
     }
 
     Canvas {

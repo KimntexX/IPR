@@ -68,13 +68,14 @@ void click(QQuickItem *button)
     QCoreApplication::processEvents();
 }
 
-void mouseClick(QQuickWindow &window, const QPointF &point)
+void mouseClick(QQuickWindow &window, const QPointF &point, Qt::MouseButton button = Qt::LeftButton,
+                Qt::KeyboardModifiers modifiers = Qt::NoModifier)
 {
     unsigned long timestamp = 1000;
     for (auto type : {QEvent::MouseButtonPress, QEvent::MouseButtonRelease}) {
         QMouseEvent event(type, point, QPointF(window.mapToGlobal(point.toPoint())),
-            Qt::LeftButton, type == QEvent::MouseButtonPress ? Qt::LeftButton : Qt::NoButton,
-            Qt::NoModifier);
+            button, type == QEvent::MouseButtonPress ? button : Qt::NoButton,
+            modifiers);
         event.setTimestamp(timestamp);
         timestamp += 50;
         QCoreApplication::sendEvent(&window, &event);
@@ -284,6 +285,54 @@ int main(int argc, char **argv)
     click(finish); settle();
     if (!check(!panel->property("placingSource").toBool() && editor.retouches().size()==1,
                "finishing source picking keeps the suggested correction")) return 1;
+
+    // Choosing an object (B6) without the detection model: refused, and the panel says why.
+    auto *fromObject = named(panel, QStringLiteral("retouchObject_remove"));
+    auto *objectBox = named(panel, QStringLiteral("retouchObjectSelection"));
+    auto *objectHint = named(panel, QStringLiteral("retouchObjectHint"));
+    if (!check(fromObject && objectBox && objectHint && fromObject->isEnabled(), "the panel offers a retouch from an object")) return 1;
+    click(fromObject); settle();
+    if (!check(!panel->property("objectPicking").toBool() && objectBox->isVisible() &&
+               objectHint->property("text").toString().contains(QStringLiteral("préférences")) &&
+               editor.retouches().size() == 1, "without the model, a retouch from an object is refused with the reason")) return 1;
+    click(named(panel, QStringLiteral("retouchObjectCancel"))); settle();
+    if (!check(!objectBox->isVisible(), "the reason can be dismissed")) return 1;
+
+    // The viewport's clicks on an object: kept with the left button, excluded with the right
+    // one or with Alt, nothing outside the photo.
+    QQmlComponent pickerComponent(&engine);
+    pickerComponent.setData(QByteArrayLiteral("import QtQuick\n"
+        "import \"file:///") + QByteArray(IPR_QML_DIRECTORY) + QByteArrayLiteral("\"\n"
+        "MaskOverlay {\n"
+        "    property var received: []\n"
+        "    onObjectClicked: (x, y, positive) => received = received.concat([[x, y, positive]])\n"
+        "}\n"), QUrl());
+    QScopedPointer<QObject> pickerObject(pickerComponent.create());
+    auto *picker = qobject_cast<QQuickItem *>(pickerObject.data());
+    if (!check(picker != nullptr, "the overlay loads for object clicks")) {
+        std::cerr << pickerComponent.errorString().toStdString(); return 1;
+    }
+    QQuickWindow pickerWindow;
+    pickerWindow.resize(600, 400);
+    picker->setParentItem(pickerWindow.contentItem());
+    picker->setWidth(600); picker->setHeight(400);
+    picker->setProperty("imageX", 40); picker->setProperty("imageY", 30);
+    picker->setProperty("imageWidth", 520); picker->setProperty("imageHeight", 340);
+    QVariantMap clickShape;
+    clickShape.insert(QStringLiteral("kind"), QStringLiteral("objectClick"));
+    clickShape.insert(QStringLiteral("clicks"), QVariantList{QVariantList{0.5, 0.5, true}});
+    picker->setProperty("shape", clickShape);
+    pickerWindow.show(); settle();
+    mouseClick(pickerWindow, {40 + 0.25 * 520, 30 + 0.5 * 340});
+    mouseClick(pickerWindow, {40 + 0.75 * 520, 30 + 0.5 * 340}, Qt::RightButton);
+    mouseClick(pickerWindow, {40 + 0.5 * 520, 30 + 0.25 * 340}, Qt::LeftButton, Qt::AltModifier);
+    mouseClick(pickerWindow, {10, 10});
+    const QVariantList received = picker->property("received").toList();
+    const auto clickAt = [&](int i) { return received.value(i).toList(); };
+    if (!check(received.size() == 3, "three clicks on the photo, none outside it")) return 1;
+    if (!check(std::abs(clickAt(0).value(0).toDouble() - 0.25) < 1e-3 && std::abs(clickAt(0).value(1).toDouble() - 0.5) < 1e-3 &&
+               clickAt(0).value(2).toBool(), "a left click keeps, on the normalized canvas")) return 1;
+    if (!check(!clickAt(1).value(2).toBool() && !clickAt(2).value(2).toBool(), "a right or Alt click excludes")) return 1;
 
     std::cout << "retouch panel: ok\n";
     return 0;

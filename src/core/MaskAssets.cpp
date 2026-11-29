@@ -106,4 +106,16 @@ bool attach(const QString &photo, LocalAdjustments::Masks &masks)
     return !LocalAdjustments::objectMissing(masks);
 }
 
+bool attach(const QString &photo, Retouch::Operations &retouches)
+{
+    std::map<QString, std::shared_ptr<const ipr::Image>> loaded;
+    for (const QString &name : Retouch::objectAssets(retouches))
+        loaded[name] = load(photo, name);
+    Retouch::attachObjectPixels(retouches, [&](const QString &name) {
+        const auto found = loaded.find(name);
+        return found == loaded.end() ? nullptr : found->second;
+    });
+    return !Retouch::objectMissing(retouches);
+}
+
 } // namespace MaskAssets
