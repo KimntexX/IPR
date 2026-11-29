@@ -4,6 +4,8 @@
   "model_id": "sam21-tiny-ipr-2718-step8192",
   "encoder_sha256": "26fb3eb4065549cc0021e5294bb32c87145ee8ab80ee8975db695159d1278973",
   "decoder_sha256": "d5bb02911ec748871774e02f9e2f364766a757c37cb47ee1312e304817a500b9",
+  "encoder_url": "https://github.com/KimntexX/IPR/releases/download/v0.9.154-beta/sam21-tiny-ipr-2718-step8192-encoder.onnx",
+  "decoder_url": "https://github.com/KimntexX/IPR/releases/download/v0.9.154-beta/sam21-tiny-ipr-2718-step8192-decoder.onnx",
   "evidence": "docs/validation/raw/b5-beta-adapted-sam-onnx-v001-20261128T094133Z.json",
   "contract": {
     "export": "tests/detection/export_sam21_onnx.py",
