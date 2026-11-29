@@ -7637,3 +7637,34 @@ y compris pour le geste ; sa précision suffit pour la bêta.
 [Mesures par geste, invite et réponse](../raw/b5-gesture-prompt-choice-v001-20261128T100223Z.json) ·
 script `tests/detection/study_gesture_prompt_choice.py`.
 
+## 28 novembre 2026 — B6 : choisir un objet d'un clic et le retoucher
+
+Le choix d'un objet au clic est raccordé dans les onglets Masques et Retouche
+(branche `patch_detection_engine`, commits `d586890` et `6310a16`). Le modèle
+bêta analyse une fois le canevas de la sélection, tel que la photo apparaît
+avant toute retouche, réduit à 2 048 pixels au plus sur son grand côté. Chaque
+série de clics donne ensuite les pixels de l'objet sur ce canevas : un clic
+gauche garde une région, un clic droit ou Alt+clic l'exclut. La proposition
+s'affiche comme zone, et rien ne change avant « Valider ».
+
+- **Masques :** « Objet (IA) » crée un masque dont la zone est l'objet, ou
+  ajoute, soustrait ou intersecte un objet dans la zone du masque en main.
+- **Retouche :** « À partir d'un objet (IA) » crée un effacement, une
+  correction ou un tampon dont la zone est l'objet, élargi d'une marge
+  réglable (0,3 % du grand côté par défaut, distance euclidienne exacte et
+  fondu d'un pixel). Des coups de pinceau peuvent compléter la zone.
+- **Recette :** l'objet est rangé dans `.ipr-data`, comme les masques
+  d'objet, et la recette n'en garde que l'empreinte et la marge (format 17).
+  Les formats 1 à 16 restent lus ; un objet perdu est signalé, et sa
+  retouche ignorée.
+
+| Contrôle | Résultat |
+| --- | --- |
+| Clic au centre d'un rectangle clair de synthèse (320 × 240) | IoU 0,996 |
+| Effacement d'un objet choisi au clic, dans l'éditeur | objet retiré, rien ailleurs ; retrouvé à la réouverture |
+| Tests C++ et Python de la branche | 90 et 511 réussis (29 ignorés) |
+
+Ces contrôles valident le raccordement, pas la qualité du choix sur de vraies
+photos. La qualification du clic sur le corpus (IoU selon le nombre de clics,
+choix de la sortie, seuil d'abstention) et la grille des cas de retouche
+reviennent à Codex, selon le partage du 28 novembre.
