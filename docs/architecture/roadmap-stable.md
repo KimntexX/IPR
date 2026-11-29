@@ -125,8 +125,8 @@ boîtier. Une case marquée **à décider** attend le choix de l'utilisateur.
 | [#38](https://github.com/KimntexX/IPR/issues/38) Noir des DCP | — | Scènes très sombres (IMG_7217) | Autres boîtiers sans la balise |
 | [#39](https://github.com/KimntexX/IPR/issues/39) Profils IPR | **À décider** : profils IPR du 60D et du R6 Mark III, prévus pour la v1 le 15 novembre ; au minimum, vérifier que les deux boîtiers se développent correctement sans Lightroom installé | Module de création de profils | Autres boîtiers |
 | [#40](https://github.com/KimntexX/IPR/issues/40) Exposition HDR | — | Exposition à l'ouverture d'un DNG fusionné | — |
-| [#41](https://github.com/KimntexX/IPR/issues/41) Détourage | — | Qualité des contours (omissions, débordements, détails fins), modèle de gestes | Cible de 85 % sur références humaines, vue des ombres relevées, sélections ciel et sujet (D5) |
-| [#42](https://github.com/KimntexX/IPR/issues/42) Fusion HDR | **À décider** : une série à fort contraste sur le R6 Mark III et le 60D, puis un audit `iprHdrAudit` | Main levée, sujet mobile, rejet des fantômes | DNG dans Photoshop et DxO, lecture des DNG HDR de Lightroom (JPEG XL), panorama HDR |
+| [#41](https://github.com/KimntexX/IPR/issues/41) Détourage | — | Qualité des contours (omissions, débordements, détails fins), modèle de gestes | Cible de 85 % sur références humaines, vue des ombres relevées ; sélections ciel et sujet (D5) confiées à Codex, en parallèle des priorités |
+| [#42](https://github.com/KimntexX/IPR/issues/42) Fusion HDR | Séries à fort contraste sur le R6 Mark III et le 60D, prises par l'utilisateur, puis un audit `iprHdrAudit` ; série à main levée et sujet mobile pour fiabiliser le rejet des fantômes | Tolérance des fantômes fine | DNG dans Photoshop et DxO, lecture des DNG HDR de Lightroom (JPEG XL), panorama HDR |
 | [#43](https://github.com/KimntexX/IPR/issues/43) Objet au clic | — | Grandes reconstructions, correcteur sur contours fins, détails fins des grandes photos (seconde analyse locale) | — |
 
 Plusieurs issues portent encore des cases déjà livrées, à cocher lors de
@@ -364,7 +364,7 @@ et `X` les correctifs.
   de décodage empêche la validation d'un boîtier retenu.
   [Roadmap décodeurs RAW](roadmap-decodeurs-raw.md)
 - Étendre progressivement la segmentation à la détection automatique
-  du ciel et du sujet (D5), puis aux autres familles et au guidage textuel
+  du ciel et du sujet (D5, reprise par Codex dès maintenant), puis aux autres familles et au guidage textuel
   suivant le chantier B5. Planifier les
   raffinements lourds et l'extension de corpus par familles après les
   mesures sur le lot indépendant.
@@ -382,9 +382,11 @@ et `X` les correctifs.
 - Lecture des DNG HDR de Lightroom, en DNG 1.7 compressé JPEG XL : décider
   l'ajout de libjxl.
 
-Pour le HDR, le rejet des fantômes et l'interopérabilité DNG externe
-suivent la v1 ; la série à fort contraste reste à décider (section 4). Le
-design du panneau Masques suit aussi la v1, faute de cible définie. [Suivi HDR](https://github.com/KimntexX/IPR/issues/40) ·
+Pour le HDR, les séries à fort contraste, à main levée et avec sujet mobile
+entrent dans la v1 (section 4) ; l'interopérabilité DNG externe la suit.
+Les sujets classés « après la v1 » seront repris quand il ne restera plus
+qu'eux, décision de l'utilisateur du 29 novembre 2026. Le design du panneau
+Masques en fait partie, faute de cible définie. [Suivi HDR](https://github.com/KimntexX/IPR/issues/40) ·
 [Panneau Masques](https://github.com/KimntexX/IPR/issues/24)
 
 La planification de ces évolutions reste subordonnée au périmètre confirmé
