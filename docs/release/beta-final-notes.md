@@ -1,9 +1,8 @@
-# IPR v0.9.153-beta — notes de préversion
+# IPR v0.9.154-beta — notes de préversion
 
-État du 29 novembre 2026. Candidat `5befd7b` de `dev`, avec CI ciblée
-réussie. Le ZIP autonome et ses liens seront confirmés lors de la
-recette de publication.
-[CI du candidat](https://github.com/KimntexX/IPR/actions/runs/46259785777)
+État du 29 novembre 2026. Bêta finale : `v0.9.154-beta` sur `dev`. Le ZIP
+autonome, son empreinte et ses liens sont donnés avec la préversion
+GitHub.
 
 ## Masques et retouche
 
@@ -35,9 +34,10 @@ recette de publication.
   débruitage et de détection. L'autorisation de détection seule ne
   déclenche aucun calcul.
 - La sélection travaille sur un aperçu de 2 048 pixels au plus. Le
-  masque peut déborder, omettre de petits détails ou ignorer un clic
-  de correction. Contrôler le résultat à 100 % avant de confirmer
-  une retouche. La qualification
+  masque peut déborder ou omettre de petits détails. Une proposition
+  respecte toujours les clics ; si aucune ne le peut, IPR n'en montre
+  pas et invite à déplacer un clic ou à peindre la zone. Contrôler le
+  résultat à 100 % avant de confirmer une retouche. La qualification
   des contours sur gestes réels et les sélections automatiques de ciel
   et de sujet sont prévues pour la stable.
 - Le correcteur assisté peut rester sans effet sur une zone longue et fine.
