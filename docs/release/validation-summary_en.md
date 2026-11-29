@@ -1,4 +1,4 @@
-<!-- translation-source: docs/release/validation-summary.md; sha256: a604240c27735b7a3307f1ca2f5a0006bab271374936afcbb63e651abb5c76ce -->
+<!-- translation-source: docs/release/validation-summary.md; sha256: 5c043f9c2a75bfe03245d6e4745054664777682816f065982ea7de19833341fd -->
 *[Français](validation-summary.md) | [English](validation-summary_en.md)*
 
 # Release validation summary
@@ -44,8 +44,10 @@ complete manual test on user machines without development tools.
 
 ## Covered cameras
 
-Canon EOS R6 Mark III and EOS R7 (CR3), Canon EOS 60D (CR2), developed by IPR
-itself (LibRaw remains as a fallback). Other cameras open through LibRaw,
+Canon EOS R6 Mark III (CR3) and Canon EOS 60D (CR2), developed by IPR
+itself (LibRaw remains as a fallback). The EOS R7 is also developed by IPR,
+but is no longer followed: its corpus is frozen at high sensitivities and it
+leaves the scope of the stable release. Other cameras open through LibRaw,
 without dedicated validation. The noise law of the AI denoising is measured
 for the R6 Mark III; for other cameras it is estimated on the photo.
 

@@ -1,18 +1,21 @@
 # Feuille de route stable — IPR v1.Y.X
 
-**État au 28 novembre 2026.** Le plan s'appuie sur `origin/dev` à `38decc4`
-(`v0.8.148-beta`), la matrice de validation et les issues ouvertes.
-Le détourage guidé accepté pour la bêta, avec le modèle SAM 2.1 Tiny adapté,
-est intégré au moteur unifié depuis `v0.8.147-beta` (`705a578`).
-La CI ciblée de `v0.8.148-beta` a réussi, avec les tests natifs sur les
-quatre plateformes.
-La qualification sur gestes réels, l'amélioration des contours et les
-sélections automatiques ciel et sujet (D5) relèvent de la stable. La
-qualification bêta se poursuit sur B6 (Retouche assistée) et B9 (fusion HDR).
-B9 fait passer la mineure à `0.9`. Le ZIP Windows de la préversion finale
-sur `dev` intégrera les modèles de débruitage et de détection.
-[Validation B5](https://github.com/KimntexX/IPR/issues/41) ·
-[CI de v0.8.148-beta](https://github.com/KimntexX/IPR/actions/runs/46141407671)
+**État au 29 novembre 2026.** La bêta est close. Le plan part de la bêta
+finale `v0.9.154-beta` : préversion sur `dev` (`1a78c8e`), puis release
+`release-v0.9.154-beta` sur `main` (`b6ec60c`), promue du commit de `dev`
+`2ad7986` dont la CI complète est verte. Les paquets Windows standalone (ZIP
+et installateur) embarquent ONNX Runtime et les modèles de débruitage et de
+détection. Les lots B6 (choix d'un objet au clic) et B9 (fusion HDR) sont
+livrés et validés en partie ([#43](https://github.com/KimntexX/IPR/issues/43),
+[#42](https://github.com/KimntexX/IPR/issues/42)).
+
+La première stable avance **par petits lots**, dans l'ordre des priorités de
+la section 3. Elle ne porte que sur les boîtiers Canon que l'utilisateur
+possède et avec lesquels le logiciel fonctionne aujourd'hui : **EOS 60D
+(CR2) et EOS R6 Mark III (CR3)**. Les manques sont figés sur ces deux
+boîtiers, puis triés entre bloquant et confort (section 4).
+[Release main](https://github.com/KimntexX/IPR/releases/tag/release-v0.9.154-beta) ·
+[Préversion v0.9.154-beta](https://github.com/KimntexX/IPR/releases/tag/v0.9.154-beta)
 
 [Feuille de route bêta](roadmap-beta.md) ·
 [Matrice de validation](../validation/matrice-validation.md) ·
@@ -36,19 +39,22 @@ sur `dev` intégrera les modèles de débruitage et de détection.
   Linux dans la première stable si son paquet passe la recette sur la cible
   annoncée. Décider séparément pour macOS Apple Silicon et Intel, selon les
   preuves disponibles et la capacité à tenir le support.
-- **Valider tous les panneaux livrés sur les boîtiers effectivement détenus
-  et retenus**, avec accord de l'utilisateur avant le premier tag stable.
-  Démarrer la campagne par R6 Mark III (CR3) et 60D (CR2). Vérifier le statut
-  du R7, déjà présent dans des campagnes. L'issue des profils cite le 2000D
-  et le 6D Mark II à réception de leurs corpus. Garder le R5 comme extension
-  de corpus annoncée, à reclasser dans le périmètre si confirmé.
+- **Valider tous les panneaux livrés sur le 60D et le R6 Mark III**, avec
+  accord de l'utilisateur avant le premier tag stable. Ce sont les seuls
+  boîtiers du périmètre de la v1.
+- Le **R7** sort du critère de la stable : l'utilisateur ne le possède plus
+  depuis le 24 octobre 2026. Ses fichiers existants (ISO ≥ 12800) forment un
+  corpus figé, qui reste utilisable pour les études. Le **2000D**, le
+  **6D Mark II** et le **R5** rejoindront le périmètre dans une stable
+  suivante, à réception de leurs corpus et sur décision de l'utilisateur.
 - Figer par boîtier les modes réels à couvrir (RAW complet, C-RAW ou autres
   variantes disponibles), les plages ISO, les objectifs témoins et les
   panneaux utilisables. La validation d'un RAW par le décodeur, l'existence
   d'un profil couleur et la qualification du bruit donnent trois preuves
   distinctes.
-- Livrer les profils couleur IPR et l'assistant de qualification locale du
-  bruit. Conserver le classique comme parcours de référence lorsque
+- Livrer l'assistant de qualification locale du bruit. Les profils couleur
+  IPR des deux boîtiers restent à décider (section 4, #39). Conserver le
+  classique comme parcours de référence lorsque
   l'accélération ou le modèle neuronal compatible manque. Mesurer le rendu
   sur la machine de référence, puis vérifier le parcours de base sur une
   configuration moins équipée.
@@ -58,7 +64,100 @@ preuves requises par cellule. Chaque restriction visible (format, mode RAW,
 plateforme, accélération, export tiers) doit être cohérente dans l'IHM, le
 manuel et la page de téléchargement.
 
-## 3. Assistant de qualification du bruit
+## 3. Priorités de la première stable
+
+Ordre fixé par l'utilisateur le 29 novembre 2026. Chaque lot suit le cycle
+habituel : conception et tests, code, mesures, revue, puis contrôle de
+l'utilisateur avant fusion dans `dev`. Un lot terminé ferme ses issues, ou
+les met à jour pour ne garder que le confort (section 4).
+
+| Ordre | Lot | Contenu | Terminé quand |
+| --- | --- | --- | --- |
+| P1 | **Valider la sortie d'OpenCV** | Revalidation photographique de l'étape O6 ([#29](https://github.com/KimntexX/IPR/issues/29)) : tons, détail, optique, géométrie, empilement et panorama, sur des scènes du 60D et du R6 Mark III, avec de nouvelles preuves JSON (les flous et rééchantillonnages ne sont plus identiques au bit près). Référence des déformations linéaire et cubique, aperçu de géométrie contre export, masques après une géométrie, alignement grossier de l'empilement ([#31](https://github.com/KimntexX/IPR/issues/31)). Première passe ASan et UBSan. Fin de la documentation de l'étape O5. | Preuves versionnées, contrôle visuel de l'utilisateur, #29 et #31 closes ou réduites au confort (vitesse de Lanczos, SIMD). |
+| P2 | **Qualification des boîtiers** | Parcours de la section 6 dans l'application, outil utilisable hors de l'arbre de développement, estimateur porté en C++ dans la carte de bruit commune consommée par le débruitage classique et l'IA, affichage « qualifié / estimé » dans le panneau Bruit, guide de prise de vues ([#34](https://github.com/KimntexX/IPR/issues/34)). Loi du 60D, qualifiée le 13 novembre sur 136 RAW de 100 à 6400 ISO, à inscrire au catalogue `config/noise-laws.json` sur décision de l'utilisateur. Intégrer à cette occasion le travail de `patch_noise` et `patch_noise_algorithm` (section 5). | Qualification reproductible du R6 Mark III et du 60D dans IPR, profil local enregistré, importé et désactivable, consommateurs vérifiés. |
+| P3 | **`ImageEditor` en cadenceur** | `imageeditor.cpp` compte 4 168 lignes, contre environ 2 800 en octobre. Déplacer les traitements par pixel et les utilitaires dupliqués dans des modules `.h`/`.cpp` derrière des interfaces courtes ; `ImageEditor` ne fait plus que séquencer. Reprendre les redondances C-15 à C-23 de l'audit du 1er novembre. Placé après P1, qui fixe les rendus de référence, et avant P4 à P8, qui touchent les propriétés de l'éditeur. | Tests posés avant le déplacement, rendus et exports identiques au pixel sur les scènes 60D et R6 Mark III, pas de régression de temps à 8 threads. |
+| P4 | **Panneau des préférences** | Réorganiser `PreferencesDialog` (volets Apparence, Interface, RAW avancé) pour accueillir la langue (P5), les infobulles (P8), les fonctions d'IA et, plus tard, la vérification des mises à jour ([#36](https://github.com/KimntexX/IPR/issues/36)). Les défauts actuels sont relevés avec l'utilisateur au démarrage du lot. | Parcours validé par l'utilisateur, tests QML à jour. |
+| P5 | **Interface en anglais** | Chaîne Qt Linguist, textes QML et C++ traduisibles, langue du système par défaut avec choix dans les préférences, formats de nombres, test qui refuse un texte non traduisible ([#37](https://github.com/KimntexX/IPR/issues/37)). Les manuels et le site suivent. | Application complète en français et en anglais, contrôlée par l'utilisateur. |
+| P6 | **Retirer la case « Signal RAW signé »** | La case expérimentale de [Setting.qml](../../src/qml/Setting.qml) disparaît au profit d'un choix automatique, décidé le 31 octobre : boîtier dont le développement IPR est validé (60D, R6 Mark III) → développement signé ; autre boîtier → non signé. Le champ `developmentMode` des recettes reste lu ; décider si une recette existante en mode non signé sur un boîtier connu est convertie à l'ouverture, sans rompre l'historique des retouches. | Choix automatique testé par boîtier, migration des recettes testée, rendu contrôlé par l'utilisateur. |
+| P7 | **Revue des messages** | Textes de l'histogramme et libellé « Exposition ± EV » ([#17](https://github.com/KimntexX/IPR/issues/17)), erreurs techniques jamais affichées brutes (détail dans le journal, avec #37), messages de l'IA qui disent la cause réelle (modèle absent, boîtier non qualifié, ressources), messages de refus. La liste des messages à revoir est établie avec l'utilisateur. | Messages relus par l'utilisateur, tests QML qui les lisent à jour. |
+| P8 | **Infobulles d'aide** | Chaque bouton et curseur reçoit un texte court qui explique son effet. L'infobulle apparaît après 2 s de souris immobile sur la commande et disparaît au mouvement ou à la sortie. Activée par défaut, désactivable par une case des préférences (volet Interface). Un composant QML commun remplace les infobulles éparses ; les textes sont traduisibles (P5). | Couverture de toutes les commandes, tests du délai et de la désactivation, contrôle de l'utilisateur. |
+
+Ces lots ne remplacent pas les autres jalons (section 8) : la distribution,
+la couleur et la recette photographique avancent en parallèle quand ils ne
+dépendent pas d'un lot prioritaire.
+
+## 4. Tri des issues ouvertes pour le 60D et le R6 Mark III
+
+**Bloquant** : un résultat faux, une perte de données, un plantage, une
+fonction livrée sans validation sur l'un des deux boîtiers, ou une exigence
+de la règle de la stable. **Confort** : qualité, ergonomie, latence, parité
+fine avec Lightroom, logiciel tiers non annoncé ; le confort peut suivre la
+v1 dans une `v1.Y` ultérieure. **Après la v1** : nouvelle fonction ou autre
+boîtier. Une case marquée **à décider** attend le choix de l'utilisateur.
+
+| Issue | Bloquant pour la v1 | Confort | Après la v1 |
+| --- | --- | --- | --- |
+| [#9](https://github.com/KimntexX/IPR/issues/9) DNG tiers | — | Photoshop, DxO, `dng_validate` ; annoncer « lu par Lightroom » seulement | — |
+| [#10](https://github.com/KimntexX/IPR/issues/10) Température | — | Bleus vers 2000 K | — |
+| [#11](https://github.com/KimntexX/IPR/issues/11) Exposition | — | Au-delà de ±2 EV | — |
+| [#12](https://github.com/KimntexX/IPR/issues/12) Contraste | — | Pivot adapté à chaque image | — |
+| [#13](https://github.com/KimntexX/IPR/issues/13) Netteté | — | Réglage Détail, effet du masquage sur la texture | U-Net de netteté (section 8) |
+| [#14](https://github.com/KimntexX/IPR/issues/14) Bruit | Contrôle visuel des deux parcours contre Lightroom et décision de la cible, consignée comme choix technique | Bruit de couleur aux faibles valeurs | — |
+| [#17](https://github.com/KimntexX/IPR/issues/17) Histogramme | Textes des zones et de l'écrêtement (P7) | — | — |
+| [#20](https://github.com/KimntexX/IPR/issues/20) macOS | — | — | Paquets macOS |
+| [#21](https://github.com/KimntexX/IPR/issues/21) Socle B0 | Migration des recettes sur de vrais fichiers (versions 1 à 3, 7 et 8, sidecars de l'audit) ; actifs `.ipr-data` (cache de détection, perte du dossier, actif manquant) ; parité du chemin d'aperçu de l'application | Budget VRAM | Recette multi-sources |
+| [#22](https://github.com/KimntexX/IPR/issues/22) Géométrie | Confirmation de la grille d'alignement par l'utilisateur | Latence de la rotation (523 à 842 ms avec réglages, jugée insuffisante le 5 novembre) ; vignettage après recadrage | — |
+| [#23](https://github.com/KimntexX/IPR/issues/23) Empilement | Série du 60D ; disque plein pendant l'écriture | Passe de turbulence, bords de profondeur, sujet mobile, dossier temporaire, référence choisie | Recette multi-sources, netteté par zone, empilement de mise au point |
+| [#24](https://github.com/KimntexX/IPR/issues/24) Masques | — | Latence de 16 masques, poignée d'angle du radial, débruitage local avant profil | Design du panneau (sans cible définie), plage de couleurs, masques par modèle |
+| [#25](https://github.com/KimntexX/IPR/issues/25) Panorama | Vrai panorama vertical ; série plein format du R6 Mark III ; plantage inexpliqué de `uiPreferencesQmlTests` | Remplissage du sol et de la végétation, parallaxe locale | Remplissage génératif (#27), déformation des bords, recette, panorama HDR |
+| [#26](https://github.com/KimntexX/IPR/issues/26) Objectifs | Comparaison avec un export Lightroom par l'utilisateur ; série plein format du R6 Mark III | — | Profils d'objectif propres à IPR (avec #39) |
+| [#27](https://github.com/KimntexX/IPR/issues/27) U-Net génératif | — | — | Tout le sujet |
+| [#28](https://github.com/KimntexX/IPR/issues/28) Retouche | Écart aperçu/export dans la zone (11,9 niveaux sur 255) ; cas de la grille (poussières, lignes, bord) sur les deux boîtiers | Latence propre de la retouche, grandes zones peu documentées | Reconstruction générative |
+| [#29](https://github.com/KimntexX/IPR/issues/29) Sortie d'OpenCV | Revalidation photographique, contrôle de l'utilisateur, ASan/UBSan, documentation (P1) | SIMD | — |
+| [#30](https://github.com/KimntexX/IPR/issues/30) Redressement | Avis de l'utilisateur sur les propositions | Stabilité sur les façades, intérieurs, taux de refus ; licences MobileSAM et EfficientSAM sans objet tant que leurs poids ne sont pas livrés | — |
+| [#31](https://github.com/KimntexX/IPR/issues/31) Déformations | Référence linéaire et cubique, aperçu contre export, masques après géométrie, alignement grossier (P1) | Vitesse de Lanczos | — |
+| [#32](https://github.com/KimntexX/IPR/issues/32) Débruitage IA | Qualification visuelle sur des scènes inédites du 60D et du R6 Mark III | Coût sans GPU (avertissement affiché) | CUDA, Core ML, ONNX Runtime pour Linux et macOS |
+| [#33](https://github.com/KimntexX/IPR/issues/33) Installateur | Essai sur Windows vierge : installation, mise à niveau, désinstallation, modèles livrés | Signature Authenticode, canal Microsoft Store | Autres plateformes |
+| [#34](https://github.com/KimntexX/IPR/issues/34) Qualification du bruit | Tout le sujet (P2) | — | — |
+| [#35](https://github.com/KimntexX/IPR/issues/35) Envoi d'une qualification | — | Formulaire, contrôle et conversion en PR | — |
+| [#36](https://github.com/KimntexX/IPR/issues/36) Site et mises à jour | — | Site, page de téléchargement, vérification des mises à jour | — |
+| [#37](https://github.com/KimntexX/IPR/issues/37) Langues | Tout le sujet (P5) | — | — |
+| [#38](https://github.com/KimntexX/IPR/issues/38) Noir des DCP | — | Scènes très sombres (IMG_7217) | Autres boîtiers sans la balise |
+| [#39](https://github.com/KimntexX/IPR/issues/39) Profils IPR | **À décider** : profils IPR du 60D et du R6 Mark III, prévus pour la v1 le 15 novembre ; au minimum, vérifier que les deux boîtiers se développent correctement sans Lightroom installé | Module de création de profils | Autres boîtiers |
+| [#40](https://github.com/KimntexX/IPR/issues/40) Exposition HDR | — | Exposition à l'ouverture d'un DNG fusionné | — |
+| [#41](https://github.com/KimntexX/IPR/issues/41) Détourage | — | Qualité des contours (omissions, débordements, détails fins), modèle de gestes | Cible de 85 % sur références humaines, vue des ombres relevées ; sélections ciel et sujet (D5) confiées à Codex, en parallèle des priorités |
+| [#42](https://github.com/KimntexX/IPR/issues/42) Fusion HDR | Séries à fort contraste sur le R6 Mark III et le 60D, prises par l'utilisateur, puis un audit `iprHdrAudit` ; série à main levée et sujet mobile pour fiabiliser le rejet des fantômes | Tolérance des fantômes fine | DNG dans Photoshop et DxO, lecture des DNG HDR de Lightroom (JPEG XL), panorama HDR |
+| [#43](https://github.com/KimntexX/IPR/issues/43) Objet au clic | — | Grandes reconstructions, correcteur sur contours fins, détails fins des grandes photos (seconde analyse locale) | — |
+
+Plusieurs issues portent encore des cases déjà livrées, à cocher lors de
+leur prochaine mise à jour : #28 (zone qui suit la géométrie, clic sur un
+objet), #32 (boîtiers non qualifiés ouverts par l'estimateur), #38
+(Adobe Standard retiré le 15 novembre) et #41 (choix au clic livré par B6).
+
+## 5. Autres points à suivre
+
+- **Branches non fusionnées dans `dev`.** Décider pour chacune de
+  l'intégration, de l'archivage ou de l'abandon, sans supprimer de branche :
+
+  | Branche | Contenu | Proposition |
+  | --- | --- | --- |
+  | `patch_noise`, `patch_noise_algorithm` | Carte de bruit commune, estimateur sur un RAW, bruit de lecture du 60D (36 commits) | À intégrer avec P2 |
+  | `patch_noise_neural` | Études du U-Net, essai d'affinage 60D non retenu (321 commits) | Garder les preuves utiles à P2, sans livrer l'affinage |
+  | `patch_neural_restoration` | Entraînement et choix du modèle livré en bêta-1 (269 commits) | Base du pilote U-Net de netteté (section 8) |
+  | `patch_raw_bench`, `patch_cfa_path_bench` | Banc RAW et comparateur classique de l'étude neuronale ; `patch_cfa_path_bench` n'est pas publiée | À décider : outils de `dev` ou archives |
+
+- **Empreintes `.sha256` des paquets Windows.** Elles sont écrites avec des
+  fins de ligne CRLF ([ci.py](../../scripts/ci.py) et
+  [windows_installer.py](../../scripts/windows_installer.py) n'imposent pas
+  `\n`), si bien que `sha256sum -c` échoue alors que l'empreinte est juste.
+  À corriger avant la v1 (section 7, Publication).
+- **Version anglaise de ce document.** Elle manque ; elle est générée sur
+  `patch_documentation`, comme les autres traductions.
+- **Résumé de validation de la release.** Il citait le R7 parmi les boîtiers
+  couverts ; corrigé sur `dev`, il sera publié sur `main` à la prochaine
+  promotion.
+
+## 6. Assistant de qualification du bruit
 
 ### Parcours de l'utilisateur
 
@@ -115,7 +214,7 @@ manuel et la page de téléchargement.
 [Qualification](https://github.com/KimntexX/IPR/issues/34) ·
 [Contribution au catalogue](https://github.com/KimntexX/IPR/issues/35)
 
-## 4. Distribution, installation et mise à jour
+## 7. Distribution, installation et mise à jour
 
 ### Site sur Raspberry Pi et contributions
 
@@ -192,13 +291,16 @@ recette du candidat. Auditer la licence IPR déjà déclarée
 (`AGPL-3.0-or-later`), les notices des dépendances et la provenance des
 poids et profils effectivement distribués. Ouvrir une procédure de support
 avec version, OS et journal que l'utilisateur peut relire avant partage.
+Écrire les fichiers `.sha256` avec des fins de ligne `
+` sur toutes les
+plateformes, pour que `sha256sum -c` les vérifie tels quels.
 
 [Build Windows](build-windows-standalone.md) ·
 [CI et paquets](ci-et-build-multiplateforme.md) ·
 [Installeur](https://github.com/KimntexX/IPR/issues/33) ·
 [Site et mises à jour](https://github.com/KimntexX/IPR/issues/36)
 
-## 5. Jalons et dépendances
+## 8. Jalons et dépendances
 
 ### Entraînement du U-Net de netteté
 
@@ -230,16 +332,19 @@ visible à 100 % sur les contours et les textures fines.
 
 Les durées sont des **estimations de travail par lot**, à compter de son
 démarrage. Plusieurs lots se chevauchent. Les délais de prise de vue, de
-signature et d'accès aux machines de recette restent à fixer.
+signature et d'accès aux machines de recette restent à fixer. L'ordre de
+travail suit les priorités P1 à P8 de la section 3 : P1 et P3 relèvent de
+S4, P2 de S2, et P4 à P8 forment le jalon SI.
 
 | Jalon | Durée indicative | Dépendances et résultat vérifiable |
 | --- | --- | --- |
-| **S0 · Cadrer la v1** | 1 semaine | Confirmer les boîtiers, variantes RAW, plateformes, corpus et machine de référence. Vérifier les conditions réseau du Pi et l'identité de signature Windows. Figer la matrice des essais et les critères par panneau. |
-| **S1 · Qualifier la distribution** | 2 à 4 semaines | En parallèle de S2/S3. Mettre le site FR/EN en recette HTTPS sur le Pi, relier son manifeste à une release de recette et valider l'installateur signé en téléchargement réel. Instruire le canal Store si requis et démarrer la localisation en parallèle. |
+| **S0 · Cadrer la v1** | 1 semaine | Boîtiers confirmés le 29 novembre : 60D et R6 Mark III. Confirmer leurs variantes RAW, les plateformes, les corpus et la machine de référence. Trancher les cases « à décider » de la section 4. Vérifier les conditions réseau du Pi et l'identité de signature Windows. Figer la matrice des essais et les critères par panneau. |
+| **S1 · Qualifier la distribution** | 2 à 4 semaines | En parallèle de S2/S3. Mettre le site FR/EN en recette HTTPS sur le Pi, relier son manifeste à une release de recette et valider l'installateur signé en téléchargement réel. Instruire le canal Store si requis. |
 | **S2 · Qualifier le bruit** | 3 à 6 semaines | Après cadrage des captures et du contrat CFA. Livrer le calcul local sur dossier RAW, la preuve indépendante R6 Mark III/60D et le branchement des profils dans IPR. Qualifier le format de contribution et tester sur le Pi le dépôt et la revue de bout en bout. |
 | **S3 · Qualifier la couleur** | 4 à 8 semaines | Après acquisition des mires et scènes réservées. Calculer, publier et qualifier les profils IPR du périmètre confirmé, créer l'assistant de calibration couleur et décider du parcours optique. [Autonomie des profils](references/etude-autonomie-profils-camera.md) |
-| **S4 · Stabiliser les usages** | 2 à 4 semaines pour la recette | Dès qu'un candidat bêta intégrable est disponible, puis rejouer après S2/S3. Qualifier migration, historique et exports, essais sur machine propre et recette photographique par panneau. Évaluer le détourage sur gestes réels relus et figés. Examiner la cible de 85 % séparément par type de geste et contrôler les débordements et détails fins. Lancer en parallèle le pilote U-Net de netteté une fois les paires prêtes. La durée de l'entraînement long sera estimée à partir du pilote. |
-| **S5 · Livrer la première stable** | 1 à 2 semaines | Après S1 à S4 et clôture des défauts bloquants dans la matrice. Vérifier signature, téléchargement, installation, profils, modèles, export, pages FR/EN et dépôt volontaire sur les artefacts exacts. Obtenir l'accord utilisateur, promouvoir puis publier. |
+| **S4 · Stabiliser les usages** | 2 à 4 semaines pour la recette | Commencer par P1 (sortie d'OpenCV), puis P3 (cadenceur). Rejouer la recette après S2/S3. Qualifier migration, historique et exports, essais sur machine propre et recette photographique par panneau. Évaluer le détourage sur gestes réels relus et figés. Examiner la cible de 85 % séparément par type de geste et contrôler les débordements et détails fins. Lancer en parallèle le pilote U-Net de netteté une fois les paires prêtes. La durée de l'entraînement long sera estimée à partir du pilote. |
+| **SI · Interface de la v1** | 3 à 5 semaines | Après P3. Préférences (P4), anglais (P5), retrait de la case du développement signé (P6), revue des messages (P7) et infobulles (P8), chacun contrôlé par l'utilisateur. |
+| **S5 · Livrer la première stable** | 1 à 2 semaines | Après S1 à S4, SI et clôture des défauts bloquants de la section 4 dans la matrice. Vérifier signature, téléchargement, installation, profils, modèles, export, pages FR/EN et dépôt volontaire sur les artefacts exacts. Obtenir l'accord utilisateur, promouvoir puis publier. |
 
 Le chemin critique passe par les captures et mires, les profils bruit et
 couleur, puis la validation photographique sur les boîtiers retenus avant
@@ -250,7 +355,7 @@ numéro `v1.Y.X` intervient à la livraison
 validée. Après la première stable, `Y` suit les livraisons fonctionnelles
 et `X` les correctifs.
 
-## 6. Évolutions proposées après la première stable
+## 9. Évolutions proposées après la première stable
 
 - Poursuivre les décodeurs Canon propres par priorité CR3/R6 Mark III puis
   CR2/60D, puis R5 et 6D Mark II. Qualifier les modes complets et compressés
@@ -259,7 +364,7 @@ et `X` les correctifs.
   de décodage empêche la validation d'un boîtier retenu.
   [Roadmap décodeurs RAW](roadmap-decodeurs-raw.md)
 - Étendre progressivement la segmentation à la détection automatique
-  du ciel et du sujet (D5), puis aux autres familles et au guidage textuel
+  du ciel et du sujet (D5, reprise par Codex dès maintenant), puis aux autres familles et au guidage textuel
   suivant le chantier B5. Planifier les
   raffinements lourds et l'extension de corpus par familles après les
   mesures sur le lot indépendant.
@@ -270,9 +375,18 @@ et `X` les correctifs.
   [Affichage ICC](gestion-couleurs-affichage.md) ·
   [Fusion HDR](fusion-hdr.md)
 
-Pour le HDR, la stable reprend les essais à forte dynamique, le rejet des
-fantômes et l'interopérabilité DNG externe. Le design du panneau Masques
-rejoint aussi la stable. [Suivi HDR](https://github.com/KimntexX/IPR/issues/40) ·
+- Débruitage IA des fichiers déjà rendus (JPEG, TIFF, DNG linéaire) : un
+  modèle RVB dédié, de même architecture à carte de bruit, avec des poids
+  séparés initialisés depuis le modèle RAW, et un estimateur de bruit RVB
+  pour le bruit corrélé.
+- Lecture des DNG HDR de Lightroom, en DNG 1.7 compressé JPEG XL : décider
+  l'ajout de libjxl.
+
+Pour le HDR, les séries à fort contraste, à main levée et avec sujet mobile
+entrent dans la v1 (section 4) ; l'interopérabilité DNG externe la suit.
+Les sujets classés « après la v1 » seront repris quand il ne restera plus
+qu'eux, décision de l'utilisateur du 29 novembre 2026. Le design du panneau
+Masques en fait partie, faute de cible définie. [Suivi HDR](https://github.com/KimntexX/IPR/issues/40) ·
 [Panneau Masques](https://github.com/KimntexX/IPR/issues/24)
 
 La planification de ces évolutions reste subordonnée au périmètre confirmé
