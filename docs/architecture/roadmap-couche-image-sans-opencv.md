@@ -2,12 +2,11 @@
 
 **Décision :** [ADR-0018](../decisions/ADR-0018-independance-decodage-raw-et-couche-image.md),
 20 octobre 2026, et volonté réaffirmée par l'utilisateur le 5 novembre 2026 : être le plus indépendant
-possible. **État :** O0 commencé, O1 et O2 faits, O3 commencé par le flou gaussien, le 5 novembre 2026, intégré à `dev`.
-**Plus aucun module n'appelle le flou, le redimensionnement, les déformations, les rotations, les symétries, les bordures, la
-pyramide ni les petits filtres d'OpenCV** : la couche image les fournit. Restent l'arithmétique et la couleur, l'analyse
-(corrélations, valeurs propres, systèmes), le parallélisme et le type `cv::Mat` lui-même.
-**7 novembre 2026, sur `patch_image_core`, pas encore intégré à `dev` :** OpenCV a quitté le produit, ses tests, ses sondes et
-sa construction ; les scripts d'analyse Python gardent `cv2` (§7). Voir [la sortie complète](#cvmat--le-partage-explicite).
+possible. À partir de **`v0.7.128-beta` (`7ba4fc2`)**, les builds IPR
+utilisent la couche image interne. Certains scripts de recherche Python
+continuent à utiliser `cv2` (§7). Le dernier tag de production lié à
+OpenCV est `v0.7.122-beta` (`67b0ac4`).
+Voir [la sortie complète](#cvmat--le-partage-explicite).
 Suivi : [issue 29](https://github.com/KimntexX/IPR/issues/29).
 Chantier distinct des [décodeurs RAW](roadmap-decodeurs-raw.md), sur sa propre branche durable,
 `patch_image_core`, après le palier E1 de la [refonte d'`ImageEditor`](plan-imageeditor-orchestrateur.md).
@@ -415,3 +414,128 @@ refaite après O2, sur la vitesse réellement mesurée, plutôt qu'annoncée mai
    le coût lui convient, et la migration continue module par module, chacun mesuré. « Au moins égale » reste l'objectif.
 2. **Algèbre linéaire.** Écrire les petits solveurs nécessaires, sans bibliothèque : **accepté le 5 novembre 2026.**
 3. **Scripts d'analyse Python.** Ils gardent `cv2`, hors du produit : **accepté le 5 novembre 2026.**
+
+## 8. Revalidation photographique P1 — 29 novembre 2026
+
+### Protocole O6
+
+La [campagne de rendu](../validation/raw/p1-opencv-exit-v001-20261129T171336Z.json)
+compare le dernier tag avec OpenCV (`v0.7.122-beta`, `67b0ac4`) à `dev`
+(`1213ade`). Le [contrôle de transition](../validation/raw/p1-opencv-boundary-v001-20261129T171916Z.json)
+compare le même tag au premier tag sans OpenCV (`v0.7.128-beta`, `7ba4fc2`).
+Les trois binaires tournent sous Ubuntu WSL, avec GCC 13.3, Qt 6.8.3 et
+LibRaw 0.21.2. Le binaire historique lie OpenCV 4.6.0, une version différente
+de l'OpenCV 5.0.0 utilisé pour certaines mesures historiques des noyaux.
+
+La sonde `tests/audit_opencv_exit.py` demande les mêmes recettes aux binaires
+reconstruits depuis leurs arbres source. Les quatre RAW utilisent leur
+profil Camera Neutral, la balance boîtier et le même catalogue de profils
+locaux. Le contrôle lit la déclaration de chaque rendu. Les mesures portent
+sur le RGB sRGB 16 bits encodé à la taille de sortie. Le P95 est le 95ᵉ
+percentile de la différence absolue maximale entre canaux par pixel.
+Le seuil de signalement de 257 DN16 correspond à un niveau sur 255. Il sert
+au tri des écarts. La revue visuelle reste nécessaire, particulièrement
+pour les franges rares et les bords d'image.
+
+### Rendus par scène
+
+| RAW | Comparaison | Neutre | Ombres +50 | HL −50 | Texture +50 | Netteté 60 | Objectif | Géométrie |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `IMG_7217` (60D) | Transition | 0 | — | — | 0 | — | 55 | 0 |
+| `_MG_7597` (60D) | Transition | 0 | — | — | 0 | — | 61 | 0 |
+| `6V1A0032` (R6 III) | Transition | 0 | — | — | 0 | — | 82 | 0 |
+| `6V1A9539` (R6 III) | Transition | 0 | — | — | 0 | — | 44 | 0 |
+| `IMG_7217` (60D) | Dev | 1 801 | 1 999 | 1 626 | 1 607 | 1 846 | 1 963 | 1 735 |
+| `_MG_7597` (60D) | Dev | 1 278 | 1 133 | 1 255 | 1 285 | 1 502 | 3 366 | 1 263 |
+| `6V1A0032` (R6 III) | Dev | 0 | 0 | 0 | 0 | 3 335 | 17 051 | 0 |
+| `6V1A9539` (R6 III) | Dev | 0 | 0 | 0 | 0 | 845 | 5 256 | 0 |
+
+Valeurs en DN16. À la transition, **99,76 à 100 % des pixels** sont
+strictement identiques au neutre, en texture et en géométrie (maximum
+26 DN16). Avec la correction d'objectif, le P95 est de 44 à 82 DN16.
+Une inspection des pixels rares reste indiquée : sur `6V1A0032`, 0,0495 %
+dépassent deux niveaux sur 255 et le maximum atteint 4 694 DN16.
+Sur les quatre scènes, les déclarations confirment la géométrie et le
+vignettage avec l'option objectif. L'état TCA demandé n'a appliqué aucune
+correction latérale dans ce banc. Sa qualification exige une scène et un
+profil pour lesquels l'application effective est déclarée.
+
+### Assemblages et déformations
+
+La [preuve d'assemblage](../validation/raw/p1-assembly-v001-20261129T173247Z.json)
+couvre l'alignement grossier sans raffinement local ni turbulence.
+Le 60D conserve les quatre vues et le même recadrage 5 190 × 3 449.
+Le R6 III conserve les six vues. Le recadrage passe de 4 603 × 6 914 à
+4 601 × 6 914 et le pire résidu des vues utilisées de 0,560 à 0,548 px.
+Le panorama horizontal du 60D conserve les six vues. Le canevas passe
+de 18 456 × 4 225 à 18 458 × 4 226 et le résidu global de 1,850 à 1,833 px.
+Le pire résidu parmi les paires monte de 3,771 à 3,878 px. Ces mesures
+décrivent le chemin complet depuis le RAW, avec les évolutions postérieures
+à la sortie d'OpenCV. La série verticale plein format reste à qualifier.
+
+Pour [#31](https://github.com/KimntexX/IPR/issues/31), la référence proposée
+est analytique. L'interpolation bilinéaire utilise les deux poids `1 − t`
+et `t` par axe. Le bicubique de Keys utilise `a = −0,75`. À mi-pixel, les
+quatre poids valent `[-3, 19, 19, -3] / 32`. Le test compare un signal
+impulsionnel à ces valeurs, vérifie le lobe négatif et distingue une
+coordonnée fractionnaire exacte d'une coordonnée arrondie sur la grille
+d'OpenCV 4. Le calcul de perspective utilise ses coordonnées en double et
+les cartes de remappage utilisent des coordonnées en simple précision.
+Le [test de noyau historique](../validation/raw/image-kernel-warp-arrange-v001-20261105.json)
+documente aussi les comparaisons à OpenCV 5.0.
+
+La [campagne de géométrie v002](../validation/raw/p1-geometry-v002-20261129T173429Z.json)
+passe par `ImageEditor` sous Windows. Elle compare l'aperçu et l'export
+PNG à la taille d'aperçu après rotation 11°, correction verticale 12
+et recadrage. Le P95 atteint **4 DN8** sur les deux boîtiers, avec
+et sans masque radial. Les différences de canal alpha représentent
+1 173 pixels sur le 60D et 689 pixels sur le R6 III. Elles sont
+concentrées dans l'étendue des zones transparentes et de leurs bords.
+
+Le masque de +0,7 EV est sauvegardé sur les deux images. En comparant
+les pixels dont la variation entre masque actif et inactif atteint
+4 DN8, le recouvrement aperçu/export est de **84,5 %** sur le 60D et
+**93,6 %** sur le R6 III. Les centres de ces zones d'effet s'écartent de
+5,7 et 6,0 pixels à la taille d'aperçu. Cette mesure dépend du rendu,
+de la quantification et du seuil. Elle justifie une comparaison directe
+des poids du masque avant de conclure à un déplacement géométrique.
+
+### Écarts à qualifier ou à corriger
+
+1. **60D au neutre.** Les deux scènes s'assombrissent sur `dev` par rapport
+   au dernier tag OpenCV. L'écart n'apparaît pas au changement de couche.
+   Rejouer l'activation du noir DCP isolément avant d'attribuer l'écart à
+   une modification précise. Les évolutions du noir automatique et la
+   validation précédente du 60D sont documentées dans le
+   [rapport colorimétrique](../validation/analyses/analyse-base-colorimetrique.md).
+2. **Objectif en plein format.** Sur `6V1A0032`, le P95 atteint 17 051 DN16
+   sur `dev`, soit environ 66 niveaux sur 255. Le différentiel est beaucoup
+   plus faible au changement de couche. Ce cas est prioritaire pour vérifier
+   l'entrée LCP choisie, la focale, l'ouverture et la correction de
+   perspective à partir d'un export Lightroom apparié ([#26](https://github.com/KimntexX/IPR/issues/26)).
+   LibRaw 0.21.2 ne couvre pas la lecture de la distance Canon introduite
+   pour 0.22 ou plus. La confirmer sur le build Windows de référence.
+3. **Netteté.** Les grandes différences avec le tag historique coïncident avec
+   un changement volontaire de modèle après la migration. Le rendu de
+   `6V1A0032` est le cas le plus sensible. La sonde conserve aussi le calcul
+   après retrait de l'écart au neutre pour vérifier l'effet du réglage.
+4. **Aperçu et export.** Examiner l'écart résiduel après le même recadrage
+   en contrôlant le rééchantillonnage et la transformation du masque.
+   Comparer les cartes de poids dans un référentiel commun avant de modifier
+   l'interpolation ou l'ancrage.
+5. **Fermeture pendant le développement RAW sous WSL.** Lors des premiers
+   essais, la sonde a abandonné à 60 s alors que l'aperçu boîtier était
+   affiché. Une fermeture a ensuite signalé une tâche encore active
+   après 60 s et la destruction d'un mutex verrouillé. La reprise
+   Windows avec une limite plus longue termine. À investiguer côté
+   cadenceur et annulation, indépendamment des écarts de pixels.
+
+Les tests ciblés Windows `imageWarpTests`, `editorGeometryTests`,
+`editorMasksTests`, `stackTests` et `panoramaTests` passent. La validation
+O6 reste partielle en attendant la revue des planches, les vues TCA et
+la série verticale R6 Mark III.
+
+Les mentions historiques d'OpenCV sont distinguées de l'implémentation
+courante dans le manuel technique français et anglais, la documentation
+CI anglaise et la notice des dépendances. Les références mathématiques
+et les preuves d'oracle sont conservées.

@@ -10,6 +10,14 @@ ont leur contrôle propre ; la qualification courante doit être lue par groupe 
 Lumières des 18–21 octobre sont postérieures au port et ont leur verdict propre,
 avec la réserve HL explicitement maintenue.
 
+**Sortie d'OpenCV, O6 et #31, 29 novembre 2026.** Banc sur deux RAW du
+60D et deux du R6 Mark III, de `v0.7.122-beta` à `v0.7.128-beta`
+puis à `dev` (`1213ade`). La qualification reste partielle. L'alignement
+grossier des deux boîtiers et le panorama horizontal du 60D ont été mesurés.
+Les écarts d'optique et de rendu, les mesures aperçu/export avec masque et
+les cas restant à contrôler figurent dans le
+[rapport de revalidation P1](../architecture/roadmap-couche-image-sans-opencv.md#8-revalidation-photographique-p1--29-novembre-2026).
+
 Rendu initial : travaux intégrés dans `dev`, avec des investigations historiques sur `patch_raw_opening` ;
 [19 RAW, 46 TIFF présents audités, 19 références LR As Shot](analyses/analyse-base-colorimetrique.md#31-référence-9421-as-shot-conforme-et-reprise--14-octobre-2026).
 Les premiers essais Couleur du 13 octobre sur `patch_color` sont historiques ; leurs états alors non fusionnés ne décrivent pas le modèle livré et validé ensuite dans `dev`.

@@ -142,9 +142,10 @@ objet), #32 (boîtiers non qualifiés ouverts par l'estimateur), #38
   | Branche | Contenu | Proposition |
   | --- | --- | --- |
   | `patch_noise`, `patch_noise_algorithm` | Carte de bruit commune, estimateur sur un RAW, bruit de lecture du 60D (36 commits) | À intégrer avec P2 |
-  | `patch_noise_neural` | Études du U-Net, essai d'affinage 60D non retenu (321 commits) | Garder les preuves utiles à P2, sans livrer l'affinage |
-  | `patch_neural_restoration` | Entraînement et choix du modèle livré en bêta-1 (269 commits) | Base du pilote U-Net de netteté (section 8) |
-  | `patch_raw_bench`, `patch_cfa_path_bench` | Banc RAW et comparateur classique de l'étude neuronale ; `patch_cfa_path_bench` n'est pas publiée | À décider : outils de `dev` ou archives |
+  | `patch_noise_neural` (`8009a31`) | Qualification 60D, comparaison loi mesurée/estimée, affinage 60D | Intégration sélective en P2 des preuves 60D et des recettes reproductibles utiles. L'estimateur et le chemin neuronal existent dans `dev`. L'essai d'affinage et ses mesures restent sur la branche de recherche. |
+  | `patch_neural_restoration` (`551b319`) | Entraînement, export et qualification du U-Net bêta | Conserver comme branche de recherche. Reprendre les jeux de références, le chargeur de poids et les méthodes d'évaluation pour le pilote netteté selon les besoins. |
+  | `patch_raw_bench` (`8ec381f`) | Comparaisons RAW, bruit et chrominance autour du DCP, essais après séparation de LibRaw | Conserver comme archive d'études. Porter vers `dev` les bancs individuels quand une nouvelle qualification exige de les rejouer et conserver le lien avec leurs preuves historiques. |
+  | `patch_cfa_path_bench` (`473a1a1`, locale) | Comparateur classique de l'étude neuronale, un commit qui dépend encore de `cv::Mat` | Conserver locale. Porter ce comparateur sur `ipr::Image` seulement si une qualification compare de nouveau les deux chemins à partir du même signal CFA. |
 
 - **Empreintes `.sha256` des paquets Windows.** Elles sont écrites avec des
   fins de ligne CRLF ([ci.py](../../scripts/ci.py) et
