@@ -23,7 +23,7 @@ Règle demandée par l'utilisateur, applicable aux prochaines analyses et repris
   les données**. Rapports, tableaux, graphiques et CSV sont des interprétations
   ou dérivés ; ils ne remplacent pas les JSON.
 - Stocker les JSON canoniques sous `docs/validation/raw/`, suivant
-  le [contrat de conservation](https://github.com/KimntexX/IPR/blob/2facc24332a265f0d24b7939953aa3aed795b583/docs/validation/data/README.md). Une correction
+  le [contrat de conservation](https://github.com/KimntexX/IPR/blob/2ad7986d97f36341e0c610c692e4674c3bf23eab/docs/validation/data/README.md). Une correction
   crée une nouvelle version horodatée, sans écraser une campagne publiée.
 - Avant clôture, préserver mesures par scène/état, unités, audits, exclusions,
   provenance, réglages, versions des outils et protocole. Ne pas se limiter
@@ -42,6 +42,16 @@ est désormais **manuelle, par l'utilisateur** ; ne plus appliquer automatiqueme
 la suppression conditionnelle historique du 10 octobre. Les JSON versionnés et horodatés des
 mesures restent la source de vérité. Décrire le générateur courant seulement,
 sans maintenir les anciens modes ou leurs tests de compatibilité.
+
+## Ordre temporel des rapports — règle du 22 octobre 2026
+
+- Présenter les campagnes d'un rapport évolutif dans l'ordre chronologique,
+  de la plus ancienne à la plus récente.
+- Un bref état courant daté peut ouvrir le rapport ; placer la conclusion
+  actuelle et les prochaines actions à la fin, sans laisser une ancienne
+  recommandation se présenter comme l'action courante.
+- Conserver les mesures et verdicts historiques avec leurs conditions.
+  Une relecture documentaire ne constitue pas une nouvelle validation.
 
 ## Protocoles fonctionnels — consolidation du 10 octobre 2026
 

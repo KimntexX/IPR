@@ -18,22 +18,36 @@ def native_arguments():
         qt = os.environ['QT_ROOT_DIR']
         if not prefix or not qt:
             raise ValueError('The Homebrew and selected Qt prefixes must be explicit')
-        raw, tiff, opencv = (prefix + '/opt/' + name for name in ('libraw', 'libtiff', 'opencv'))
+        raw, tiff = (prefix + '/opt/' + name for name in ('libraw', 'libtiff'))
         # A broad /opt/homebrew/include (or /usr/local/include) exposes another
         # Qt version before framework headers. Scope the two header search
         # roots to their formulae; retain the selected Qt in both build modes.
-        return ['--cmake-arg=-DOpenCV_DIR=' + opencv + '/lib/cmake/opencv4',
-                '--cmake-arg=-DQt6_DIR=' + qt + '/lib/cmake/Qt6',
+        return ['--cmake-arg=-DQt6_DIR=' + qt + '/lib/cmake/Qt6',
                 '--cmake-arg=-DLIBRAW_INCLUDE_DIR=' + raw + '/include',
                 '--cmake-arg=-DLIBRAW_LIBRARY=' + raw + '/lib/libraw.dylib',
                 '--cmake-arg=-DTIFF_INCLUDE_DIR=' + tiff + '/include',
-                '--cmake-arg=-DCMAKE_PREFIX_PATH=' + ';'.join((qt, raw, tiff, opencv))]
+                '--cmake-arg=-DCMAKE_PREFIX_PATH=' + ';'.join((qt, raw, tiff))]
     return []
 
 
+def neural_arguments(folder=Path('build-ci/neural')):
+    """The AI runtime and models of a Windows package, fetched and checked against their
+    manifests (scripts/neural_assets.py)."""
+    if platform.system() != 'Windows':
+        raise ValueError('--with-neural packages the DirectML runtime: Windows only')
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import neural_assets
+    paths = neural_assets.prepare(folder)
+    return ['--neural-sdk-dir', str(paths['sdk'].resolve()), '--neural-model', str(paths['model'].resolve()),
+            '--cmake-arg=-DIPR_SEGMENTATION_MODEL_DIR=' + str(paths['segmentation'].resolve())]
+
+
 def main(arguments=None):
-    args = [sys.executable, 'scripts/ci.py'] + (sys.argv[1:] if arguments is None else arguments)
-    return subprocess.call(args + native_arguments())
+    forwarded = list(sys.argv[1:] if arguments is None else arguments)
+    neural = '--with-neural' in forwarded
+    forwarded = [argument for argument in forwarded if argument != '--with-neural']
+    args = [sys.executable, 'scripts/ci.py'] + forwarded
+    return subprocess.call(args + native_arguments() + (neural_arguments() if neural else []))
 
 
 if __name__ == '__main__':

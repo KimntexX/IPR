@@ -3,6 +3,8 @@
 
 #include "ColorPipeline.h"
 #include "ImageMetadata.h"
+#include "RawDevelopment.h"
+#include "RawInput.h"
 
 #include <QImage>
 #include <QSize>
@@ -21,7 +23,7 @@ namespace RawDecoder {
 // manual temperature/tint edits reuse the camera-space working context.
 struct DcpSource
 {
-    cv::Mat cameraRgb;
+    ipr::Image cameraRgb;   // the working context's signal, shared read only
     std::shared_ptr<const CameraProfileEngine::DcpWorkingContext> workingContext;
     ImageMetadata metadata;
     std::optional<double> whiteBalanceKelvin;
@@ -55,6 +57,10 @@ struct Options
     bool retainPreLensSignal = false;
     std::shared_ptr<DcpSource> retainedDcpSource;
     std::function<bool()> cancellationRequested;
+    // The neural CFA denoiser (empty in the default opening): builds the stage for the
+    // file's sensor data (camera, ISO, levels), or an empty stage when it does not apply.
+    // Used only when IPR develops the RAW itself.
+    std::function<RawDevelopment::CfaStage(const RawInput::Input &input)> cfaStageFactory;
 };
 
 ColorPipeline::WorkingImage applyProfile(const DcpSource &source, const QString &profile,
@@ -77,6 +83,8 @@ struct FormatOptions
     std::function<QSize(const QString &)> dimensions;
     // The camera's as-shot white balance in kelvins, read without decoding the pixels.
     std::function<std::optional<double>(const QString &)> asShotWhiteBalanceKelvin;
+    // For a file without an embedded preview: a quick development of its sensor data.
+    ThumbnailFunction developedThumbnail;
 };
 
 bool registerFormatHandler(const QStringList &extensions,
@@ -94,6 +102,11 @@ ColorPipeline::WorkingImage decode(const QString &fileName,
 QImage decodeEmbeddedThumbnail(const QString &fileName,
                                const QSize &maximumSize,
                                QString *error = nullptr);
+// A thumbnail developed from the sensor data, for the files without an embedded
+// preview (many DNG): slower than the embedded one, and not the profile's rendering.
+QImage developThumbnail(const QString &fileName,
+                        const QSize &maximumSize,
+                        QString *error = nullptr);
 
 }
 

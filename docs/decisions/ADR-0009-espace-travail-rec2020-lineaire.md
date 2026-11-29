@@ -1,3 +1,5 @@
+*[Français](ADR-0009-espace-travail-rec2020-lineaire.md) | [English](ADR-0009-espace-travail-rec2020-lineaire_en.md)*
+
 # ADR-0009 — Master de travail Rec.2020 linéaire
 
 - Date : 15 octobre 2026.
@@ -14,7 +16,7 @@ Les neutres et opérations invariantes restent équivalents numériquement.
 Rec.2020 est choisi pour le master photographique, non parce qu'il supprimerait
 à lui seul l'écrêtage ou reproduirait Lightroom.
 
-Preuve : [campagne immuable v001](https://github.com/KimntexX/IPR/blob/2facc24332a265f0d24b7939953aa3aed795b583/docs/validation/raw/comparatif-espaces-travail-v001-20261015T100527950069Z.json).
+Preuve : [campagne immuable v001](https://github.com/KimntexX/IPR/blob/2ad7986d97f36341e0c610c692e4674c3bf23eab/docs/validation/raw/comparatif-espaces-travail-v001-20261015T100527950069Z.json).
 
 ## Décision
 

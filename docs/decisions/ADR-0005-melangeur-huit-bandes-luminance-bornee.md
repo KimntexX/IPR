@@ -1,3 +1,5 @@
+*[Français](ADR-0005-melangeur-huit-bandes-luminance-bornee.md) | [English](ADR-0005-melangeur-huit-bandes-luminance-bornee_en.md)*
+
 # ADR-0005 — Mélangeur huit bandes et luminance sélective bornée
 
 - **Date :** 4 octobre 2026
@@ -6,10 +8,17 @@
 
 ## Contexte
 
+**Lecture au 31 octobre 2026 :** cette décision conserve le modèle initial
+du4octobre et ses migrations. Le mélangeur courant a évolué vers les tables
+de réponse décrites dans le [rapport unique](https://github.com/KimntexX/IPR/blob/2ad7986d97f36341e0c610c692e4674c3bf23eab/docs/validation/analyses/analyse-color-mixer.md).
+Le master et ses coefficients de luminance relèvent maintenant de l'ADR-0009.
+Les anciens commutateurs de comparaison cités à la fin ne sont pas une recette
+CLI actuelle : utiliser le [guide des analyseurs](https://github.com/KimntexX/IPR/blob/2ad7986d97f36341e0c610c692e4674c3bf23eab/docs/validation/tools/analyseurs-groupes.md).
+
 La campagne HSL a montré une attribution des gris à H=0, des gains de luminance
 positive de plus de ×20 dans certaines zones sombres et un couplage saturation/Y.
 Le dernier cercle utilisé pour « violet » pilotait en réalité le magenta à 300°.
-Voir [le corpus étendu](https://github.com/KimntexX/IPR/blob/2facc24332a265f0d24b7939953aa3aed795b583/docs/validation/analyses/analyse-color-mixer-corpus-etendu-2026-10-04.md).
+Voir [le corpus étendu](https://github.com/KimntexX/IPR/blob/2ad7986d97f36341e0c610c692e4674c3bf23eab/docs/validation/analyses/analyse-color-mixer-corpus-etendu-2026-10-04.md).
 
 ## Décision
 
