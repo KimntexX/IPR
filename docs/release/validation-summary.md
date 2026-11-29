@@ -43,8 +43,10 @@ test manuel complet sur des machines utilisateur sans outils de développement.
 
 ## Boîtiers couverts
 
-Canon EOS R6 Mark III et EOS R7 (CR3), Canon EOS 60D (CR2), développés par IPR
-lui-même (LibRaw reste en secours). Les autres boîtiers s'ouvrent par LibRaw,
+Canon EOS R6 Mark III (CR3) et Canon EOS 60D (CR2), développés par IPR
+lui-même (LibRaw reste en secours). L'EOS R7 se développe aussi par IPR,
+mais n'est plus suivi : son corpus est figé aux hautes sensibilités et il
+sort du périmètre de la stable. Les autres boîtiers s'ouvrent par LibRaw,
 sans validation dédiée. La loi de bruit du débruitage IA est mesurée pour le
 R6 Mark III ; pour les autres boîtiers, elle est estimée sur la photo.
 
