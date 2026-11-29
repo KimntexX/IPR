@@ -7734,3 +7734,19 @@ après remise à l'échelle et l'annulation.
 [Résultats du candidat livré](../raw/b6-retouch-grid-v001-20261129T124325Z.json) ·
 [Suivi B6](https://github.com/KimntexX/IPR/issues/43)
 
+### 29 novembre — Règle d'admissibilité intégrée au moteur
+
+La règle proposée ci-dessus est intégrée à `ObjectSelection` : le choix du
+moteur est gardé si son masque final est non vide et respecte tous les
+clics (un clic positif dans le masque, un négatif dehors, au pixel du clic
+dans la vue analysée). Sinon, le moteur propose la réponse qui les respecte
+avec le meilleur IoU prédit parmi les quatre. Si aucune ne les respecte, il
+s'abstient et invite à déplacer ou retirer un clic, ou à peindre la zone.
+Aucun plancher de score n'est ajouté. La confirmation par « Valider » reste
+requise.
+
+Contrôles : règle et admissibilité sur des masques synthétiques ; avec le
+modèle livré, deux clics contradictoires au même point donnent une
+abstention, et un clic négatif sur le fond est respecté. Le test de parité
+`objectSegmenterModelCase` passe avec les cas de référence de Codex
+(`b6-beta-click-v002`). 95 tests C++ et 511 tests Python réussissent.

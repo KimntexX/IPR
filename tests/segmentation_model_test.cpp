@@ -19,6 +19,8 @@
 #include <algorithm>
 #include <cmath>
 #include <iostream>
+#include <optional>
+#include <limits>
 
 namespace {
 int failures = 0;
@@ -207,6 +209,40 @@ int main(int argc, char **argv)
         check(!none.embedding && !none.error.isEmpty(), "without the model, the reason is given");
     }
 
+    // Which answer is kept for the clicks: the engine's when it agrees with them, otherwise the
+    // agreeing answer of best predicted IoU, none when no answer agrees.
+    {
+        using ObjectSelection::agrees;
+        using LocalAdjustments::ObjectClick;
+        std::vector<std::uint8_t> left(4 * 2, 0);
+        left[0] = left[1] = left[4] = left[5] = 255;   // the left half of a 4 x 2 mask
+        check(agrees(left, 4, 2, {{{0.1f, 0.5f}, true}}) && agrees(left, 4, 2, {{{0.1f, 0.5f}, true}, {{0.9f, 0.5f}, false}}),
+              "a mask agrees with a click inside it and a negative one outside");
+        check(!agrees(left, 4, 2, {{{0.9f, 0.5f}, true}}) && !agrees(left, 4, 2, {{{0.1f, 0.2f}, false}}),
+              "nor with a click outside, nor a negative one inside");
+        check(agrees(left, 4, 2, {{{0.0f, 0.0f}, true}, {{1.0f, 1.0f}, false}}), "the edges of the canvas are its pixels");
+        check(!agrees(std::vector<std::uint8_t>(8, 0), 4, 2, {}) && !agrees(left, 3, 2, {}) &&
+              !agrees(left, 4, 2, {{{std::numeric_limits<float>::quiet_NaN(), 0.5f}, true}}),
+              "an empty mask, a wrong size or a click that is not a number never agree");
+
+        const std::vector<float> scores{0.9f, 0.4f, 0.8f, 0.7f};
+        int looked = 0;
+        const auto only = [&](std::vector<std::size_t> agreeing) {
+            return [&looked, agreeing](std::size_t i) {
+                ++looked;
+                return std::find(agreeing.begin(), agreeing.end(), i) != agreeing.end();
+            };
+        };
+        check(ObjectSelection::admissibleChoice(1, scores, only({1, 2})) == std::optional<std::size_t>(1) && looked == 1,
+              "the engine's choice is kept when it agrees, without looking further");
+        check(ObjectSelection::admissibleChoice(0, scores, only({1, 3})) == std::optional<std::size_t>(3),
+              "otherwise the agreeing answer of best score");
+        check(!ObjectSelection::admissibleChoice(0, scores, only({})) &&
+              !ObjectSelection::admissibleChoice(0, scores, {}), "no agreeing answer: none is kept");
+        check(ObjectSelection::admissibleChoice(9, scores, only({2})) == std::optional<std::size_t>(2),
+              "a choice outside the answers is not kept");
+    }
+
     // The object of a retouch is kept beside the photo, as the object masks are.
     {
         QTemporaryDir folder;
@@ -247,6 +283,13 @@ int main(int argc, char **argv)
             const double iou = either ? double(both) / double(either) : 0.0;
             std::cout << "click selection: IoU " << iou << ' ' << error.toStdString() << '\n';
             check(chosen && iou > 0.8, "a click on the object chooses it");
+            const auto excluded = ObjectSelection::select(*model, *analysis.embedding,
+                                                          {{{0.5f, 0.5f}, true}, {{0.5f, 0.5f}, false}}, &error);
+            check(!excluded && !error.isEmpty(), "contradictory clicks: no answer agrees, and the user is told why");
+            const auto kept = ObjectSelection::select(*model, *analysis.embedding,
+                                                      {{{0.5f, 0.5f}, true}, {{0.05f, 0.05f}, false}}, &error);
+            check(kept && kept->row<std::uint8_t>(120)[160] != 0 && kept->row<std::uint8_t>(12)[16] == 0,
+                  "the kept answer agrees with a positive and a negative click");
             const auto empty = ObjectSelection::select(*model, *analysis.embedding, {}, &error);
             check(!empty && !error.isEmpty(), "without a click nothing is chosen, and the user is told why");
         }

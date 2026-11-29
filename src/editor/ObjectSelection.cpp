@@ -84,6 +84,41 @@ Analysis analyse(const ColorPipeline::WorkingImage &source, const Geometry::Sett
     return {segmenter, result.embedding, {}};
 }
 
+bool agrees(const std::vector<std::uint8_t> &mask, std::size_t width, std::size_t height,
+            const std::vector<LocalAdjustments::ObjectClick> &clicks)
+{
+    if (width == 0 || height == 0 || mask.size() != width * height ||
+        std::none_of(mask.cbegin(), mask.cend(), [](std::uint8_t value) { return value != 0; }))
+        return false;
+    for (const auto &click : clicks) {
+        if (!std::isfinite(click.point.x) || !std::isfinite(click.point.y))
+            return false;
+        // The pixel the click falls in.
+        const auto x = std::size_t(std::clamp(std::floor(double(click.point.x) * double(width)), 0.0, double(width - 1)));
+        const auto y = std::size_t(std::clamp(std::floor(double(click.point.y) * double(height)), 0.0, double(height - 1)));
+        if ((mask[y * width + x] != 0) != click.positive)
+            return false;
+    }
+    return true;
+}
+
+std::optional<std::size_t> admissibleChoice(std::size_t chosen, const std::vector<float> &scores,
+                                            const std::function<bool(std::size_t)> &agreeing)
+{
+    if (!agreeing)
+        return std::nullopt;
+    if (chosen < scores.size() && agreeing(chosen))
+        return chosen;
+    std::optional<std::size_t> best;
+    for (std::size_t i = 0; i < scores.size(); ++i) {
+        if (i == chosen || !std::isfinite(scores[i]) || (best && scores[i] <= scores[*best]))
+            continue;
+        if (agreeing(i))
+            best = i;
+    }
+    return best;
+}
+
 std::shared_ptr<const ipr::Image> select(ipr::neural::ObjectSegmenter &segmenter,
                                          const ipr::neural::ImageEmbedding &embedding,
                                          const std::vector<LocalAdjustments::ObjectClick> &clicks,
@@ -106,10 +141,22 @@ std::shared_ptr<const ipr::Image> select(ipr::neural::ObjectSegmenter &segmenter
     const auto answer = segmenter.segment(embedding, request);
     if (!answer || answer.chosen >= answer.candidates.size())
         return fail(text("Le modèle de détection n'a pas répondu : %1").arg(QString::fromStdString(answer.error)));
-    const auto values = ipr::neural::maskFromLogits(answer.candidates[answer.chosen].logits, embedding.width,
-                                                     embedding.height);
-    if (std::none_of(values.cbegin(), values.cend(), [](std::uint8_t value) { return value != 0; }))
-        return fail(text("Aucun objet trouvé à cet endroit."));
+    // The answers' masks, each made once and only when it is looked at.
+    std::vector<std::vector<std::uint8_t>> masks(answer.candidates.size());
+    const auto maskOf = [&](std::size_t i) -> const std::vector<std::uint8_t> & {
+        if (masks[i].empty())
+            masks[i] = ipr::neural::maskFromLogits(answer.candidates[i].logits, embedding.width, embedding.height);
+        return masks[i];
+    };
+    std::vector<float> scores;
+    for (const auto &candidate : answer.candidates)
+        scores.push_back(candidate.predictedIoU);
+    const auto kept = admissibleChoice(answer.chosen, scores, [&](std::size_t i) {
+        return agrees(maskOf(i), embedding.width, embedding.height, clicks);
+    });
+    if (!kept)
+        return fail(text("Aucune proposition ne respecte tous vos clics : déplacez ou retirez un clic, ou peignez la zone."));
+    const auto &values = maskOf(*kept);
     auto mask = ipr::Image::create(ipr::Size(int(embedding.width), int(embedding.height)), ipr::Depth::U8, 1);
     for (std::size_t y = 0; y < embedding.height; ++y)
         std::copy_n(values.data() + y * embedding.width, embedding.width, mask.mutableRow<std::uint8_t>(int(y)));
