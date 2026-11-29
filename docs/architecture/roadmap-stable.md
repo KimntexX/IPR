@@ -391,3 +391,52 @@ Masques en fait partie, faute de cible définie. [Suivi HDR](https://github.com/
 
 La planification de ces évolutions reste subordonnée au périmètre confirmé
 au jalon S0 et à la validation des fonctions livrées.
+
+## 10. Partage du travail — 29 novembre 2026
+
+Partage entre Claude et Codex pour les priorités de la section 3 et les
+bloquants de la section 4. D5 reste de côté pour le moment ; les profils IPR
+(#39) attendent la décision de l'utilisateur sur la mire. Chaque lot part de
+`dev` à jour, sur la branche indiquée. Codex mesure et qualifie, Claude code
+le moteur et l'interface ; chacun relit le travail de l'autre avant le
+contrôle de l'utilisateur.
+
+### Phase 1 — tout de suite, en parallèle
+
+| Qui | Travail | Branche |
+| --- | --- | --- |
+| Codex | **P1, mesures** : revalidation photographique de la sortie d'OpenCV (O6 de #29) sur des scènes du 60D et du R6 Mark III, contre `v0.7.122-beta`, dernier tag avec OpenCV : tons, détail, optique, géométrie, empilement, panorama. Preuves JSON, planches pour l'utilisateur, liste des écarts à corriger. Proposition de référence pour les déformations linéaire et cubique et mesures de #31. Documentation restante de l'étape O5. | `patch_image_core` |
+| Claude | **P1, moteur** : passe ASan (et UBSan sur Linux), correction des écarts relevés par Codex. Petits bloquants : empreintes `.sha256` en `\n`, rendu du 60D et du R6 Mark III sans Lightroom installé (#39), plantage de `uiPreferencesQmlTests` (#25), cases déjà livrées des issues #28, #32, #38 et #41. | `patch_image_core`, `patch_ci_cd` |
+| Claude | **Site `ipr.drive-photo.fr`** (#36, puis #35) : page FR/EN, téléchargements liés aux releases GitHub, `updates/latest.json`. | à créer |
+| Codex | **Branches non fusionnées** : proposer le sort de `patch_noise_neural`, `patch_neural_restoration`, `patch_raw_bench` et `patch_cfa_path_bench` (section 5). | — |
+
+### Phase 2 — qualification et cadenceur
+
+| Qui | Travail | Branche |
+| --- | --- | --- |
+| Codex | **P2, qualification** : protocole et seuils de refus, reproductibilité du R6 Mark III et du 60D, schéma JSON versionné du rapport et du paquet de contribution (#35), guide de prise de vues, cas de parité Python → C++ de l'estimateur. | `patch_noise` |
+| Claude | **P2, application** : estimateur et carte de bruit commune en C++ (intégration de `patch_noise` et `patch_noise_algorithm`), assistant dans l'application, profil local (enregistrement, import, export, désactivation), affichage « qualifié / estimé ». | `patch_noise` |
+| Claude | **P3, cadenceur** : déplacement des traitements de `imageeditor.cpp` dans des modules. | `patch_editor_sequencer` |
+| Codex | **P3, preuves** : banc de rendus et d'exports identiques au pixel, avant et après, avec `iprRenderServer` sur le corpus 60D et R6 Mark III ; relecture croisée. | `patch_editor_sequencer` |
+
+### Phase 3 — interface de la v1
+
+| Qui | Travail | Branche |
+| --- | --- | --- |
+| Claude | **P4** préférences, à partir de la liste de l'utilisateur ; **P5** chaîne Qt Linguist, textes traduisibles et test ; **P6** choix automatique du développement signé et migration des recettes ; **P8** composant d'infobulle et sa préférence ; application des textes de P7. | `patch_ui`, `patch_raw_opening` |
+| Codex | **P5** traduction anglaise des `.ts`, des manuels et de cette feuille de route ; **P6** mesures de non-régression du développement signé sur le corpus ; **P7** inventaire des messages visibles (QML et C++) avec propositions ; **P8** texte de chaque bouton et curseur. | `patch_documentation`, `patch_ui` |
+
+### Bloquants qui demandent des prises de vues ou un avis de l'utilisateur
+
+| Sujet | Utilisateur | Codex | Claude |
+| --- | --- | --- | --- |
+| HDR (#42) | Séries à fort contraste, à main levée et avec sujet mobile, sur le R6 Mark III et le 60D | Audit `iprHdrAudit`, tolérance des fantômes | Corrections du moteur |
+| Empilement (#23) | Série du 60D | Audit | Disque plein pendant l'écriture |
+| Panorama (#25) | Vrai panorama vertical, série plein format du R6 Mark III | Audits | Corrections |
+| Objectifs (#26) | Export Lightroom avec profil d'objectif, série plein format | Mesure de l'écart | Corrections |
+| Bruit (#14) | Décision de la cible | Planches IPR contre Lightroom, deux parcours | — |
+| Débruitage IA (#32) | Revue des planches | Planches sur des scènes inédites du 60D et du R6 Mark III | — |
+| Retouche (#28) | Revue | Cas de la grille sur les deux boîtiers | Écart entre aperçu et export |
+| Socle (#21) | — | Parité du chemin d'aperçu de l'application | Migration des recettes réelles, actifs `.ipr-data` |
+| Géométrie (#22, #30) | Grille d'alignement, avis sur les propositions | — | — |
+| Installateur (#33) | Une machine Windows vierge (Windows Famille n'a ni Sandbox ni Hyper-V) | — | Procédure et essai |
