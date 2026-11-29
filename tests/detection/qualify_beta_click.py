@@ -259,14 +259,22 @@ def run(args):
         for record in simulated_corrections(truth, clicks[0], infer):
             corrected.append(dict(record, **identity))
     grid = []
+    editor_inputs = []
     grid_dir = output / 'retouch-grid'
     grid_dir.mkdir()
+    grid_controls = {'dust': ('heal', .021), 'crossing_line': ('remove', .09),
+                     'fine_edge': ('heal', .035), 'image_edge': ('remove', .15),
+                     'large_region': ('remove', .55)}
     for name, rgb, target, clicks in grid_cases():
         features = encoder.run(None, {'image': prepared(rgb).numpy()})
         infer = click_decoder(decoder, contract, features)
         cases = audit(target, clicks, infer)
-        Image.fromarray(rgb).save(grid_dir / f'{name}.png')
-        Image.fromarray(target).save(grid_dir / f'{name}-truth.png')
+        source_path, truth_path = grid_dir / f'{name}.png', grid_dir / f'{name}-truth.png'
+        Image.fromarray(rgb).save(source_path)
+        Image.fromarray(target).save(truth_path)
+        kind, brush = grid_controls[name]
+        editor_inputs.append(dict(case=name, image=str(source_path.resolve()),
+                                  truth=str(truth_path.resolve()), kind=kind, brush=brush, clicks=clicks))
         for record in cases:
             xy, labels = prompts(record['clicks'])
             logits, _, _ = infer(xy, labels)
@@ -276,6 +284,8 @@ def run(args):
             record.update(mask=file_name, mask_sha256=sha256(grid_dir / file_name))
         grid.append(dict(case=name, image_sha256=sha256(grid_dir / f'{name}.png'),
                          target_sha256=sha256(grid_dir / f'{name}-truth.png'), cases=cases))
+    (grid_dir / 'editor-inputs.json').write_text(
+        json.dumps(editor_inputs, indent=2) + '\n', encoding='utf-8')
     result = dict(schema_version=1, data_version=2, campaign_id=output.name,
                   measured_at_utc=start.isoformat(), analyzer=Path(__file__).name, analyzer_version=2,
                   protocol='B6 beta click / recorded and simulated corrections', protocol_version=2,
