@@ -277,6 +277,8 @@ target_include_directories(iprImage PUBLIC src/image)
 target_link_libraries(iprImage PUBLIC Threads::Threads)
 set_target_properties(iprImage PROPERTIES AUTOMOC OFF AUTOUIC OFF AUTORCC OFF)
 
+include(CTest)
+
 # Optional neural RAW denoising (preferences, off by default): the module always builds and
 # reports itself unavailable without IPR_ENABLE_ONNX_RUNTIME; see src/neural/README.md.
 add_subdirectory(src/neural)
@@ -448,7 +450,6 @@ if(IPR_BUILD_RAW_BENCHMARK AND IPR_ENABLE_LIBRAW AND
     target_link_libraries(rawLoadBenchmark PRIVATE iprEngine)
 endif()
 
-include(CTest)
 # The tests exercise the tools and live under tests/: both must be present.
 if(BUILD_TESTING AND NOT IPR_BUILD_TOOLS)
     message(FATAL_ERROR "BUILD_TESTING=ON needs IPR_BUILD_TOOLS=ON (the tests use the analysis tools)")

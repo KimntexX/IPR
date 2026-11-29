@@ -339,3 +339,57 @@ suivies par l'[issue #28](https://github.com/KimntexX/IPR/issues/28).
 La prochaine validation proposée porte sur le zoom pleine résolution et la
 comparaison avant/après. Aucune publication, fusion vers `dev` ni création de
 tag n'est effectuée par cette consignation.
+
+## 28 novembre 2026 — Grille B3/B6 pour la retouche assistée
+
+Le banc produit cinq images synthétiques avec une cible connue et des masques
+issus du modèle bêta. Le tableau indique l'IoU du masque retenu après un
+clic, puis le contrôle à conduire dans IPR dès que B6 est raccordé.
+
+| Cas | IoU au premier clic | Contrôle dans IPR |
+| --- | ---: | --- |
+| Poussière | 0,835 | Corriger avec une marge faible. Vérifier à 100 % que le grain voisin subsiste. |
+| Objet sur une ligne | 0,981 | Effacer et suivre la continuité de la ligne de chaque côté de la zone. |
+| Contour fin | 0,859 | Ajouter un clic négatif près de la limite. Vérifier l'absence de halo et de reste visible. |
+| Objet au bord de la photo | 0,994 | Effacer près du bord. Rejouer après rotation et recadrage. |
+| Grande zone | 0,996 | Contrôler la prévisualisation, l'annulation et le message si la reconstruction échoue. |
+
+Pour chaque cas, comparer la même action manuelle B3 et la sélection au clic
+B6. Vérifier que la marge correspond à l'aperçu, qu'une annulation avant
+confirmation laisse l'image et la recette intactes, puis sauvegarder et
+rouvrir le résultat confirmé. Contrôler le rendu hors masque, la parité
+aperçu/export et la réponse si l'actif `.ipr-data` est indisponible.
+La sélection synthétique a été mesurée. La reconstruction, la persistance
+et la recette croisée en IHM restent à exécuter sur le build B6.
+[Preuve des masques et des cinq cibles](../raw/b6-beta-click-v002-20261128T122944Z.json) ·
+[Suivi retouche](https://github.com/KimntexX/IPR/issues/28)
+
+## 29 novembre 2026 — Rejeu de la grille sur le moteur livré
+
+Les cinq cas sont rejoués dans `ImageEditor` hors écran, avec le modèle de
+`v0.9.153-beta` et la marge par défaut de 0,3 %. Le témoin B3 est un seul
+coup de pinceau fixe. Les comptes de pixels mesurent l'étendue du
+changement. La marge peut toucher des pixels hors cible et la qualité
+visuelle de la reconstruction demande son propre contrôle.
+
+| Cas | Outil | IoU du masque B6 persistant | Pixels changés dans la cible B3 → B6 | Pixels changés hors cible B3 → B6 |
+| --- | --- | ---: | ---: | ---: |
+| Poussière | Corriger | 0,835 | 81 → 81 | 150 → 17 |
+| Objet sur une ligne | Effacer | 0,971 | 3 009 → 3 009 | 6 176 → 373 |
+| Contour fin | Corriger | 0,855 | 170 → 0 | 1 240 → 0 |
+| Objet au bord | Effacer | 0,994 | 9 050 → 9 050 | 6 996 → 533 |
+| Grande zone | Effacer | 0,995 | 0 → 101 559 | 0 → 2 618 |
+
+**Limite reproductible.** Le correcteur B6 sur le long contour fin conserve
+l'image intacte avec la source automatique, alors que le masque est présent.
+Les recours disponibles sont le déplacement de la source et la reprise
+au pinceau. La qualité visuelle des grandes reconstructions et la continuité
+des lignes en photographie restent à qualifier.
+
+Les cinq cas passent l'annulation avant validation, la réouverture,
+la conservation de l'actif après rotation et le retour à l'aperçu précédent
+après annulation de la rotation. L'export PNG est identique à l'aperçu sur
+ces petites images. La perte du masque dans `.ipr-data` est signalée et
+sa retouche est ignorée.
+[Mesures de la grille](../raw/b6-retouch-grid-v001-20261129T124325Z.json) ·
+[Suivi Retouche](https://github.com/KimntexX/IPR/issues/28)
