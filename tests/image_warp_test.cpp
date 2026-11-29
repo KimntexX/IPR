@@ -99,6 +99,35 @@ void betweenAndBeyond()
     check(at(out, 0, 0) == 0.0f, "a position that is not a number reads beyond");
 }
 
+void fractionalImpulse()
+{
+    const Image impulse = filled({5, 5}, 1, [](int x, int y, int) {
+        return x == 2 && y == 2 ? 1.0f : 0.0f;
+    });
+    const Image mapX = filled({3, 1}, 1, [](int x, int, int) {
+        constexpr float positions[] = {1.5f, 1.504f, 0.5f};
+        return positions[x];
+    });
+    const Image mapY = filled({3, 1}, 1, [](int, int, int) { return 1.5f; });
+    Image output = Image::create({3, 1}, Depth::F32, 1);
+    remapInto(impulse, output, mapX, mapY, Resampling::Linear, Outside::Zero);
+    check(at(output, 0, 0) == 0.25f && std::abs(at(output, 1, 0) - 0.252f) < 1e-6f &&
+          at(output, 2, 0) == 0.0f, "bilinear remap reads the unquantized coordinate");
+
+    // Keys cubic with a = -0.75 has half-pixel weights [-3, 19, 19, -3] / 32.
+    remapInto(impulse, output, mapX, mapY, Resampling::Cubic, Outside::Zero);
+    check(std::abs(at(output, 0, 0) - 361.0f / 1024.0f) < 1e-6f &&
+          std::abs(at(output, 2, 0) + 57.0f / 1024.0f) < 1e-6f,
+          "Keys cubic half-pixel impulse and negative lobe");
+    check(at(output, 1, 0) > at(output, 0, 0), "cubic remap reads the unquantized coordinate");
+
+    Image single = Image::create({1, 1}, Depth::F32, 1);
+    warpPerspectiveInto(impulse, single, translation(1.504, 1.5), Resampling::Linear, Outside::Zero);
+    check(std::abs(at(single, 0, 0) - 0.252f) < 1e-6f, "perspective reads the unquantized coordinate");
+    warpPerspectiveInto(impulse, single, translation(1.5, 1.5), Resampling::Cubic, Outside::Zero);
+    check(std::abs(at(single, 0, 0) - 361.0f / 1024.0f) < 1e-6f, "cubic perspective half-pixel impulse");
+}
+
 void threadsDoNotChangeTheResult()
 {
     std::mt19937 random(7);
@@ -147,6 +176,7 @@ int main()
         wholePixelsComeBack();
         aFlatImageStaysFlatInside();
         betweenAndBeyond();
+        fractionalImpulse();
         threadsDoNotChangeTheResult();
         refusals();
     } catch (const std::exception &error) {
