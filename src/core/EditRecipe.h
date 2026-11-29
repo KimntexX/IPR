@@ -2,6 +2,9 @@
 #define IPR_CORE_EDITRECIPE_H
 
 #include "ColorMixer.h"
+#include "Geometry.h"
+#include "LocalAdjustments.h"
+#include "Retouch.h"
 #include "PointColor.h"
 #include "ToneCurve.h"
 
@@ -36,6 +39,7 @@ struct Settings
     // sliders act on its camera signal before the lens and colour profiles. A session
     // switch of the editor, not stored in the sidecar.
     bool denoiseBeforeProfile = false;
+    bool neuralDenoiseApplied = false; // transient: inhibits classical luminance, never serialized
     int sharpeningAmount = 0;
     float sharpeningRadius = 1.0f;
     int sharpeningMasking = 0;
@@ -52,6 +56,9 @@ struct Settings
     PointColor::Parameters pointColor;   // picked colours, in picking order (sidecar v9)
     bool automaticWhiteBalance = false;
     ToneCurve::Curves toneCurves;
+    Geometry::Settings geometry;
+    LocalAdjustments::Masks localMasks;
+    Retouch::Operations retouches;
 };
 
 struct RawDevelopment
@@ -67,7 +74,15 @@ struct RawDevelopment
     bool lensProfileResolved = false;
     bool lensCorrectionEnabled = true;
     bool chromaticAberrationEnabled = true;
+    // The development really used (ADR-0021), empty when not recorded: a photo
+    // opens again in this mode, even if the session's has changed.
+    QString developmentMode;
+    int neuralStrength = 0; // 0 disables CFA inference; old recipes stay disabled.
+    QString neuralModelId;
 };
+
+inline const QString StandardDevelopment = QStringLiteral("standard");
+inline const QString SignedDevelopment = QStringLiteral("signed");
 
 struct UserImageMetadata
 {

@@ -2,7 +2,7 @@
 
 Inventaire du 26 octobre 2026 : chaque fonction des panneaux de réglage de Lightroom
 (application de bureau), son état dans IPR et ce qui la planifie. « Validé » renvoie à la
-[matrice de validation](https://github.com/KimntexX/IPR/blob/2facc24332a265f0d24b7939953aa3aed795b583/docs/validation/matrice-validation.md) ; une fonction absente de
+[matrice de validation](https://github.com/KimntexX/IPR/blob/2ad7986d97f36341e0c610c692e4674c3bf23eab/docs/validation/matrice-validation.md) ; une fonction absente de
 tout document est notée **non planifiée**. Les comparaisons se font en boîte noire, sur
 des exports Lightroom, jamais par rétro-ingénierie.
 
@@ -16,7 +16,7 @@ des exports Lightroom, jamais par rétro-ingénierie.
 | Général | Noir et blanc | Fait : niveaux de gris | Mélangeur N&B absent (voir Couleur) |
 | Général | HDR (édition en haute gamme dynamique) | Absent ; le moteur garde des valeurs > 1 | Non planifié |
 | Lumière | Exposition, contraste, hautes lumières, ombres, blancs, noirs | Fait ; ombres, noirs, hautes lumières et blancs validés | Exposition et contraste : comparaison LR aux valeurs intermédiaires à faire |
-| Lumière | Courbe par points (RVB, rouge, vert, bleu) | Fait, calé sur LR le 28 octobre (`patch_curves`) : spline naturelle sur ProPhoto encodé, par canal | [Analyse](https://github.com/KimntexX/IPR/blob/2facc24332a265f0d24b7939953aa3aed795b583/docs/validation/analyses/analyse-courbes.md) ; extrémités déplaçables (noir relevé, blancs coupés) |
+| Lumière | Courbe par points (RVB, rouge, vert, bleu) | Fait, calé sur LR le 28 octobre (`patch_curves`) : spline naturelle sur ProPhoto encodé, par canal | [Analyse](https://github.com/KimntexX/IPR/blob/2ad7986d97f36341e0c610c692e4674c3bf23eab/docs/validation/analyses/analyse-courbes.md) ; extrémités déplaçables (noir relevé, blancs coupés) |
 | Lumière | Courbe paramétrique (hautes lumières, clairs, sombres, ombres, séparateurs) | Absent | Non planifié |
 | Lumière | Outil de réglage ciblé sur l'image | Absent | Non planifié |
 | Couleur | Balance des blancs : température, nuance, telle quelle, automatique | Fait, validé (avant la base Rec.2020 : revalidation courte) | — |
@@ -24,7 +24,7 @@ des exports Lightroom, jamais par rétro-ingénierie.
 | Couleur | Vibrance, saturation | Fait, validé le 22 octobre | — |
 | Couleur | Mélangeur TSL 8 bandes | Fait, calé sur LR | Revue du magenta |
 | Couleur | Mélangeur noir et blanc | Absent | Non planifié |
-| Couleur | Couleur du point | Fait (`patch_point_color`) : moteur calé sur LR (TSV ProPhoto), pipette, pastilles, curseurs et visualisation des plages | [Analyse](https://github.com/KimntexX/IPR/blob/2facc24332a265f0d24b7939953aa3aed795b583/docs/validation/analyses/analyse-couleur-point.md) : variance et trois sources à affiner |
+| Couleur | Couleur du point | Fait (`patch_point_color`) : moteur calé sur LR (TSV ProPhoto), pipette, pastilles, curseurs et visualisation des plages | [Analyse](https://github.com/KimntexX/IPR/blob/2ad7986d97f36341e0c610c692e4674c3bf23eab/docs/validation/analyses/analyse-couleur-point.md) : variance et trois sources à affiner |
 | Couleur | Color grading (3 zones, global, fusion, balance, luminance) | Fait, validé le 26 octobre | — |
 | Effets | Texture, clarté, correction du voile | Fait, validé le 25 octobre (réserves) | — |
 | Effets | Vignettage après recadrage (quantité, milieu, rondeur, contour progressif, hautes lumières, style) | Absent | Non planifié ; dépend du recadrage |
@@ -39,8 +39,8 @@ des exports Lightroom, jamais par rétro-ingénierie.
 | Optique | Défrangeage (violet, vert) | Absent | Non planifié |
 | Optique | Flou d'objectif (IA) | Absent | Non planifié |
 | Géométrie | Upright (auto, niveau, vertical, complet, guidé) | Absent | Non planifié |
-| Géométrie | Transformations manuelles (vertical, horizontal, rotation, aspect, échelle, décalages) | Absent | Non planifié |
-| Recadrer | Recadrage, format, redressement, rotation, miroir | Absent | Non planifié |
+| Géométrie | Transformations manuelles (vertical, horizontal, rotation, aspect, échelle, décalages) | Implémenté et validé par l'utilisateur (B1, [issue #22](https://github.com/KimntexX/IPR/issues/22)) | [Analyse](https://github.com/KimntexX/IPR/blob/2ad7986d97f36341e0c610c692e4674c3bf23eab/docs/validation/analyses/analyse-geometrie.md) |
+| Recadrer | Recadrage, format, redressement, rotation, miroir | Implémenté et validé par l'utilisateur (B1, [issue #22](https://github.com/KimntexX/IPR/issues/22)) | [Analyse](https://github.com/KimntexX/IPR/blob/2ad7986d97f36341e0c610c692e4674c3bf23eab/docs/validation/analyses/analyse-geometrie.md) |
 | Masquage | Pinceau, dégradés linéaire et radial, plages de couleur, de luminance et de profondeur | Absent | Non planifié |
 | Masquage | Sujet, ciel, arrière-plan, objets, personnes (IA) | Absent | Non planifié |
 | Retouche | Correcteur, tampon, suppression (générative ou non), suppression des distractions, yeux rouges | Absent | Non planifié |
@@ -50,6 +50,12 @@ des exports Lightroom, jamais par rétro-ingénierie.
 | — | Flou gaussien | Propre à IPR (pas dans LR) | Cible à définir |
 
 ## Ordre proposé
+
+**Actualisation du31octobre2026 :** le [plan bêta](roadmap-beta.md) organise
+les panneaux géométrie, calques/filtres, suppression d'objets et réseaux locaux.
+Le bruit courant est conservé ; les études incrémentales sont suspendues et
+la piste neuronale prévue pour la bêta. L'ordre initial et l'inventaire datés
+ci-dessus ne doivent pas être lus comme une autorisation de relancer ces études.
 
 1. **Passage en beta** : la règle demande de valider toutes les fonctions de réglage déjà
    présentes. Restent les courbes (exports prêts), la netteté, l'exposition et le contraste

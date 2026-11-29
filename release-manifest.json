@@ -3,33 +3,38 @@
  "policy": "main-production-and-docs/2026-11-01",
  "source": {
   "repository": "https://github.com/KimntexX/IPR",
-  "commit": "2facc24332a265f0d24b7939953aa3aed795b583",
+  "commit": "2ad7986d97f36341e0c610c692e4674c3bf23eab",
   "ci": {
-   "run_id": "41342811574",
-   "workflow": "CI native full tests"
+   "run_id": "46268407153",
+   "workflow": "CI scoped validation"
   }
  },
  "allowlist": {
   "path": "packaging/main-allowlist.txt",
-  "sha256": "40346cdc88d51c013c60c5960ec4d91a6f92354f0e4c38eed15d58573c3d6500"
+  "sha256": "592e52aa8162c111607cbc4e8beb5d34591da699944a3b18bbdc1c7fb8f2c59c"
  },
  "production_profile": {
   "command": "scripts/ci.py --profile production",
   "BUILD_TESTING": "OFF",
   "IPR_BUILD_TOOLS": "OFF"
  },
- "excluded_files": 903,
- "closure_sha256": "1daeb726f39d4892e793cca9686a41641864fe5dfb9cc4d648fa31f41ee9c8b3",
+ "excluded_files": 1811,
+ "closure_sha256": "8b869541e1a8cdf4f104ceef46f3aca82697fe721dd1ec35b8860f9a37e4c477",
  "files": [
+  {
+   "path": ".gitattributes",
+   "mode": "100644",
+   "sha256": "76ad04d2d94cd8af740fdba06a813fb8ebf543fe0707ffa478fb43cc2b934c3b"
+  },
   {
    "path": ".github/actions/setup/action.yml",
    "mode": "100644",
-   "sha256": "0d0376caf959e5b392125cf8265304b02ecff2e2f8c5c0edac28612cdbbb2236"
+   "sha256": "732871baa921c743761d88921bdfd662556cb6fff75b21235b0d677f945ae6f3"
   },
   {
    "path": ".github/workflows/ci.yml",
    "mode": "100644",
-   "sha256": "58777568149496702d637ea4de17f2a69bf9c19f400d3a7b9071e9a76b15ac6a"
+   "sha256": "bfff26ebd81db63c7de89c49189f8fe945546eb28d2e2f1b063015162cd96692"
   },
   {
    "path": ".github/workflows/delivery.yml",
@@ -39,17 +44,17 @@
   {
    "path": ".github/workflows/linux-distributions.yml",
    "mode": "100644",
-   "sha256": "46348a23445bafa3d2919114538f6308a955adf72751523597a64cb93144a6e0"
+   "sha256": "01aa2d49626ae5daf2fb22efdd992b84bf4380a026c84d3ebde22b7e13c769fc"
   },
   {
    "path": ".github/workflows/main.yml",
    "mode": "100644",
-   "sha256": "7a08669cc177edac57b3b088fa698b4ddd75b3212f3ee76e5118cbe8b1fc6055"
+   "sha256": "98a81dc72874eae1f70c48380d8ed44f43b46c3c2d0a3028a0cb300bad6fa5d0"
   },
   {
    "path": ".github/workflows/release.yml",
    "mode": "100644",
-   "sha256": "21899ff13258be67b705829d18d4d29db9ab85b874d65cf8d672287c2a9f54e6"
+   "sha256": "d51da40a6813d7ab72e38ce1b4aec250c6da3bf24563e811d4235e1bb620304c"
   },
   {
    "path": ".gitignore",
@@ -59,12 +64,12 @@
   {
    "path": "AGENTS.md",
    "mode": "100644",
-   "sha256": "ad5e3de2b2ebc9d933f1ecc44b22db8e3ae84be635e782023ffd019f2e78736a"
+   "sha256": "5e0c9c20b8834721a7bbbe94f355dcfa1b71145cd12159c75fd7934157082edf"
   },
   {
    "path": "CMakeLists.txt",
    "mode": "100644",
-   "sha256": "368fe84c57d9e42987c8c18e44dd491e1dc12789ab1241d6f2ba9e3df6e01d5f"
+   "sha256": "89a193d8752d45d5be549817f42ba33334a83df1a7c2665ca52f03abdc0d600a"
   },
   {
    "path": "LICENSE",
@@ -74,15 +79,15 @@
   {
    "path": "README.md",
    "mode": "100644",
-   "sha256": "d423da5742338234785de83e186bdbe700793743326765078b1ba1f5df05cdff",
-   "source_sha256": "4411d13bc7b7702014d62646bfc76b3d877a49e5d8788bc79308cd723d8a700f",
+   "sha256": "e8c1c073b3ab413bb44c30ecbb34ecd7d4a50767f7b647c0ee900f503cbb1531",
+   "source_sha256": "d179da4318dc3ff651251ab126147804c4337c065b6a83d3f7f85fdf9ac7c370",
    "derived": "links_to_dev"
   },
   {
    "path": "README_en.md",
    "mode": "100644",
-   "sha256": "833e660aab9a3f6d0120d8d7a75ba1ee58ccb767b0b0c5f0b9c085a3d47a7558",
-   "source_sha256": "de7cdc17784abb0d94f1b702ec8cce497ada920f6e6b7a00cecf194fc22d1b99",
+   "sha256": "b69b5d32bc02ec154a83f625d19bb50659dbb94ae35584839104cf8cd2816a73",
+   "source_sha256": "c9a897bea02c97cacabf40105fdbd2f22b15521faa332ae2a39145024dec7f13",
    "derived": "links_to_dev"
   },
   {
@@ -91,9 +96,19 @@
    "sha256": "e3ed58787192e5d43d8465c96f8e95a26e83aef8a74fbf15d3bcafedb592c805"
   },
   {
+   "path": "cmake/OnnxRuntime.cmake",
+   "mode": "100644",
+   "sha256": "ba72ed8b09796fc0398de74386a353a627e20db13455dd8df33bd6e9988b4f48"
+  },
+  {
    "path": "config/ipr-ui.ini",
    "mode": "100644",
-   "sha256": "b8d44d5c031fe5bfcdcec1761ccaca9c3f5ce7df185d927ef8dda00c36848400"
+   "sha256": "b2dcc7a29641cca67b8da392103293cdf821062e47a60845111d0320d9d6691c"
+  },
+  {
+   "path": "config/noise-laws.json",
+   "mode": "100644",
+   "sha256": "176dfe8285a3c61d0d9284541ec49823d8f8aaef14d68edb16530dc59517995b"
   },
   {
    "path": "config/raw-normalization.json",
@@ -108,22 +123,22 @@
   {
    "path": "docs/AGENTS.md",
    "mode": "100644",
-   "sha256": "e2f050001bf79d86162deccdce73cfd3321bedaf6cbfe004aea79e8100f9fbe5",
-   "source_sha256": "6857f4fb6c69de8f14f45de71779999de748eabee24b8e11a7618ce4a481f291",
+   "sha256": "236ae2894d97955a47de27920eb7c0430e10b4604549830d8c222b84ee807f2a",
+   "source_sha256": "addf060b49222ec47991190c16fe5ecd06572f26ca2587014ab32e562af024f9",
    "derived": "links_to_dev"
   },
   {
    "path": "docs/INDEX.md",
    "mode": "100644",
-   "sha256": "59a41cdc351f31a80eb767d59d680eba302cb1fe3a102525c84f8c83c67b8e71",
-   "source_sha256": "32bee0a84a0619f754d0922dd92bcc15102a88e0a43d2e1d19777ac40052336d",
+   "sha256": "e2b527e6c9452a4f2b07bc9bf762fb6ae761ef441c606fa3e9bbe950a3a0b645",
+   "source_sha256": "48270444927d63bd9b65c5c9614317c879da92ffe3939dc4af08b95522e203b0",
    "derived": "links_to_dev"
   },
   {
    "path": "docs/INDEX_en.md",
    "mode": "100644",
-   "sha256": "f1c06c5ca9d18b07e279eb418aeb328cf2f44be644e5a4b6b049d8c5d7cfd15c",
-   "source_sha256": "ccefe7beb2300de95c6d6e6abe966037d8491ddb7b7db173655d0077225ae9d3",
+   "sha256": "c7a2d360b78ea4242a66c568cca77f899e9bf9bbb0b54ee3f11c6d4438e20cc1",
+   "source_sha256": "7b0a4682a5a998a3e72f8d0343e51d5116720ce26af6f0b3c3450b533855d88c",
    "derived": "links_to_dev"
   },
   {
@@ -139,26 +154,33 @@
   {
    "path": "docs/architecture/README.md",
    "mode": "100644",
-   "sha256": "a7fdd2f15b9f6221c740cd8aea7b5c12c19e54ce6db46b3bb02c118cc8743f33",
-   "source_sha256": "fc128fe6e0b13a1b44fd51096fca63bb065f58d0ebf6508464044d8c8c94a011",
+   "sha256": "9d30e0a215a01a48be30638b7beef3bfaa5432cf7ad3cf5b0fa650565f533315",
+   "source_sha256": "1a698590d68e1cb34365391ca3c93657f3aeaa424a74fa8239021d0662c2f85a",
    "derived": "links_to_dev"
   },
   {
    "path": "docs/architecture/README_en.md",
    "mode": "100644",
-   "sha256": "64df4ef3fc45e0bead3eb2a0b8f5bdf290bb995259cc6d5c3c541fd3ae56eca2",
-   "source_sha256": "af775f532b7480904a26a7e32ec1e22a1ab1a19d97e97453b30e132f723a5fc0",
+   "sha256": "853e1a3782c4ffc42fc773b495cea73326d208dd76dc5a2ac8a474acf91d7cc6",
+   "source_sha256": "367e0ff6b32c4f33f2780fcc7113cfd216ac19f073a0d607fc5f0cc41027ccf5",
+   "derived": "links_to_dev"
+  },
+  {
+   "path": "docs/architecture/apercu-adaptatif.md",
+   "mode": "100644",
+   "sha256": "6e2395424d9a38a5368974942b44b524bbc1938f257f3d028829e8a119d8632e",
+   "source_sha256": "8a72f6b4d1850d0487aef9c12f36d518883a3e35399900dc782ebaae718b96b0",
    "derived": "links_to_dev"
   },
   {
    "path": "docs/architecture/build-windows-standalone.md",
    "mode": "100644",
-   "sha256": "62a4f90544c520dbd07fddbe9e0fb181e7320165a4f965032b438c4b9192c5a7"
+   "sha256": "22ec4fcfbf6350356df2349f584d67b187dd8079e9b5e3edd8f17781ec5b1fb5"
   },
   {
    "path": "docs/architecture/build-windows-standalone_en.md",
    "mode": "100644",
-   "sha256": "2a71bcc95e8b5cbd9e183d8e1c984831d5c2062a5b2990e82e80200aed7db46c"
+   "sha256": "fb6a1ec522c0fc5b1e0db1ae898efb67a72bb4c233cb621676a1fd5ef5f2a664"
   },
   {
    "path": "docs/architecture/chemin-ouverture-raw.md",
@@ -168,36 +190,50 @@
   {
    "path": "docs/architecture/ci-et-build-multiplateforme.md",
    "mode": "100644",
-   "sha256": "f813d87be1ead152aaeeb9416aa42c8ebe62d951c10a36ae4f867f305105ef01",
-   "source_sha256": "ccc4e1a740764e3b0b50494eff8a1734d72b13886c998191b356e0b1acb87da4",
+   "sha256": "eefd9e8db1b9858487892808ce165bbecddc3526e8da8f82b7d6dbe917ee4dd4",
+   "source_sha256": "7e85b3fd77632e0b19810a5ee19fe315b0c9e4ec46c3bb8df8760f2945ac77ae",
    "derived": "links_to_dev"
   },
   {
    "path": "docs/architecture/ci-et-build-multiplateforme_en.md",
    "mode": "100644",
-   "sha256": "f19d12a1a8a0148251a1de098cae19f6abf28293a4e997c27e74a697332decb9",
+   "sha256": "2a2870f459d18e8d07ae383115e66cdc83869bf31c6f8d4393390aec9774de65",
    "source_sha256": "85718c00d763c18e34be3e84ddac599fb93797cdeab18cb0ebb5ccc7945dbdfa",
    "derived": "links_to_dev"
   },
   {
    "path": "docs/architecture/controle-memoire-images.md",
    "mode": "100644",
-   "sha256": "66a31fb2dbbdcd0eeeffd73e97295754738737beab716e6d8746d736b034550c",
-   "source_sha256": "1db8992f0d54270d4e8edd959384fdc454579bb492100b34c22ad39630ab2bba",
+   "sha256": "ee7ef5138eb9b7d7ac380efc795414d1649ed7803c48b326df1557e9cde25ab4",
+   "source_sha256": "29931dff185ce05893900d161c6c3891a59cb914bfd92d28b9d49147058c7a88",
+   "derived": "links_to_dev"
+  },
+  {
+   "path": "docs/architecture/controle-memoire-images_en.md",
+   "mode": "100644",
+   "sha256": "eae3cdb7f0f25829f0f1310407cea58977ecb52e17a5261ddf667555a7889c96",
+   "source_sha256": "48ac2166b9e02af861bd97aca606ed82a27e040635ec96b9ef1e96a5ab4d0289",
    "derived": "links_to_dev"
   },
   {
    "path": "docs/architecture/denoising-sharpening.md",
    "mode": "100644",
-   "sha256": "9dd1ffa3e85f2102e60ba21fb6d812cf7f9fa1dfa300fe012c780cede6c73f94",
-   "source_sha256": "0b015ab8352f757b82c7e8c1d561170ceefa0a0f175f9b74ef02ce9e39b04934",
+   "sha256": "87237fc38625b157a13eb24c8990a4b6b67d7a25b32caf3dc95eedf30f60fd16",
+   "source_sha256": "01768eab2ecf33594babaafa44f6b96b48d4603ca4fb2609a727705ca6f29780",
    "derived": "links_to_dev"
   },
   {
    "path": "docs/architecture/denoising-sharpening_en.md",
    "mode": "100644",
-   "sha256": "8aabd5394bdd9b33ea8d309e32ad2800b4b80908866386eb24b119b3a1c60b71",
-   "source_sha256": "6b4d4c55c0f7f7514bdd906f86c43a1427d755cbfcf602c50155df5a0dd9d565",
+   "sha256": "d8d5257f985c4f3189c2e9bf805f0d7464dc0779faa93d815ab147c3f9245c93",
+   "source_sha256": "ff608ff3a9bc98e1bbe44be22ebe1994e573a44a563e06cba70cd01b70d4607b",
+   "derived": "links_to_dev"
+  },
+  {
+   "path": "docs/architecture/detection-objets.md",
+   "mode": "100644",
+   "sha256": "4702893eff9dc7d8b947053bd28d6aa3664a90350caa1ac2ffbcdd9124e31d0b",
+   "source_sha256": "41ea8fbb8c87226d7f0d406b52a7993bfcfb997255d70254e12c99dc999ca244",
    "derived": "links_to_dev"
   },
   {
@@ -213,23 +249,36 @@
   {
    "path": "docs/architecture/empilement-et-panorama.md",
    "mode": "100644",
-   "sha256": "3063bcc8746f3b956728c9eb850cf102b7716e38381532c9d9c0123b2f3aad0e"
+   "sha256": "21c9c50c62e8dbf0c97a13b8f443cde549f5a1d459b575d5537c03696d77a9ad",
+   "source_sha256": "ae728d375f36ba3bb57aed3ce66db54527bc74a26b8995d1116e7c283ac5241e",
+   "derived": "links_to_dev"
+  },
+  {
+   "path": "docs/architecture/fusion-hdr.md",
+   "mode": "100644",
+   "sha256": "0ac6b1fc6c480ae6af45a44a8a601c9e8bf05a4971aacf8578d6296216de5f21",
+   "source_sha256": "4b117f01613f4b5d8453429601772f2e21da3c8ddec5c741ce32592add23d4a1",
+   "derived": "links_to_dev"
   },
   {
    "path": "docs/architecture/gestion-branches-git.md",
    "mode": "100644",
-   "sha256": "1c5d456217e2d78b8d2fee2818fe4290f5034888c5037b4611a1e58b67eb4cdf"
+   "sha256": "b40c883b1837527064a95af23513cca45b908d3edbe118df7fd7b6893f8b1b5d",
+   "source_sha256": "01eb68f93d3387073b55abac1fa5890f93038b345ff3f5b672d6485ba640729c",
+   "derived": "links_to_dev"
   },
   {
    "path": "docs/architecture/gestion-branches-git_en.md",
    "mode": "100644",
-   "sha256": "3a01a9b4ad4385f22485b7937b18664e750b64e69acb7f0f8ec1b01f02cefcc0"
+   "sha256": "a6660498114b22a3fed662672b94ddd7146f4e1dbdbfc031cd2312de41846629",
+   "source_sha256": "4079499cefd2e67e1eb16bb4171a5730fb3d40cf03982213af10c61b3b4558fe",
+   "derived": "links_to_dev"
   },
   {
    "path": "docs/architecture/gestion-couleurs-affichage.md",
    "mode": "100644",
-   "sha256": "5ab8cbea503b218fc043076029375a344607141c02349c9f1ee923a35da3ee52",
-   "source_sha256": "07e743585b311bfa45a7277212af52d34bbd9b2c4bcde212bdd3d94c0c8a908f",
+   "sha256": "b0ecad41ad837c42b2454c20f59152dce499f6d576d3f7d7e9a54169bb371fca",
+   "source_sha256": "a741d181855e56fde6a60514c823315572cafdd150f0ff37f5f4b0e066ee7227",
    "derived": "links_to_dev"
   },
   {
@@ -240,13 +289,25 @@
   {
    "path": "docs/architecture/import-images.md",
    "mode": "100644",
-   "sha256": "a350a4b36f32d1fee726230d47e3ec761bc4a1abc8e53b3daf8858faa7ea8c92"
+   "sha256": "b436673e6ea15141dbf10efece09e08802a188c02dd478faac5c4fb922626c48"
+  },
+  {
+   "path": "docs/architecture/import-images_en.md",
+   "mode": "100644",
+   "sha256": "195e9c9fb2b0da0cd05c3a738267395374ea8f9f29597b30e0a78a259e433ac5"
   },
   {
    "path": "docs/architecture/integration-rec2020.md",
    "mode": "100644",
-   "sha256": "bde9704989bbb3b70d34460c4b198cfedfee0055c3c8b2138c9b86041297e7f5",
-   "source_sha256": "ac2f8acf15f3ed8dbe6ef0e279cc55fca42ad55f62ce9583d5217368e0a31ef0",
+   "sha256": "b3d1ad8bbc9ed8540594c66db43a5f35407f80553e6e5a71a1813a31d7393c37",
+   "source_sha256": "d51487bf8ac0d02cb2d104e80c700dc80c2ec178d894aad19fc53b8c311ee2d9",
+   "derived": "links_to_dev"
+  },
+  {
+   "path": "docs/architecture/plan-imageeditor-orchestrateur.md",
+   "mode": "100644",
+   "sha256": "02281b5c3d55dca9be88b328700955ac8bff055cd85dcff2152ee31347f9f053",
+   "source_sha256": "feaca75357ac12daf9233497d5fcfe33bb062a6b7bae0f984e26791f70f6056a",
    "derived": "links_to_dev"
   },
   {
@@ -262,7 +323,7 @@
   {
    "path": "docs/architecture/references/etude-autonomie-profils-camera.md",
    "mode": "100644",
-   "sha256": "f96ad80b75d222fb23b202c756cec86f4356f05b04cd2a1d3ef97f904834f3fe",
+   "sha256": "9ee1762285c37e8d5d67c8682ee898422bc22676fb62d3e1d8035e9046cdca98",
    "source_sha256": "f4a59d8aee86817512c601bd830c5062581c146b582a4062d056827a3f2dc460",
    "derived": "links_to_dev"
   },
@@ -297,68 +358,114 @@
    "sha256": "2f84e9fd02b19f8ca4481e09b3793ebb36e73db292fd32b0fac079314a09f187"
   },
   {
+   "path": "docs/architecture/restauration-neuronale.md",
+   "mode": "100644",
+   "sha256": "427acf15fa961b2ab77bc7481c4f655715ebd1472d44caec09dbe5e97dfe8609",
+   "source_sha256": "38a1ddbb948aeead0261db67b67bbb5121d285dec8456ac00859839d88c4ca70",
+   "derived": "links_to_dev"
+  },
+  {
+   "path": "docs/architecture/restauration-neuronale_en.md",
+   "mode": "100644",
+   "sha256": "f8307c9a51055d980b46a5de28e121b792fa5e5c6713ae60d3f57293fd32a03e",
+   "source_sha256": "4baff4737841bae38ef606d7e3029439c81929204a344ee50894df9d525dd6ac",
+   "derived": "links_to_dev"
+  },
+  {
+   "path": "docs/architecture/roadmap-beta.md",
+   "mode": "100644",
+   "sha256": "44a23b619b150e1b9566a2faf5f1144cd85613a0532aeae4372261de180a2943",
+   "source_sha256": "4e72add615d7c8f7c2906cfcdb22454e347ff9b92acf904cd4c0fa57c433084f",
+   "derived": "links_to_dev"
+  },
+  {
+   "path": "docs/architecture/roadmap-beta_en.md",
+   "mode": "100644",
+   "sha256": "44f70f6a107ebda83753c3bf6e57a032e9167c27881f0ca0102699d4bb89251b",
+   "source_sha256": "43f44af505976cf223809b11782e22fe997fbc1e1edfb86147e6a8e46c4383f8",
+   "derived": "links_to_dev"
+  },
+  {
    "path": "docs/architecture/roadmap-couche-image-sans-opencv.md",
    "mode": "100644",
-   "sha256": "147557050c3e5aef8a29bc2e2792939e13a095997e39108cf14c39c90734f936"
+   "sha256": "3e37853ad23fb8553f52441e8c58101399c7c9912cea5c8fa0e9c14ae84ee739",
+   "source_sha256": "c49d0bcc7273ae65f919883ecf7cfa9ce9c7d9449cbf9e3488607eb9c34dad0a",
+   "derived": "links_to_dev"
   },
   {
    "path": "docs/architecture/roadmap-decodeurs-raw.md",
    "mode": "100644",
-   "sha256": "1b418d542ea7b1cd15db2525b2583af139c930fc45d2b2ce3c91eb25dfbb498d"
+   "sha256": "c354b3b89a03d07cf8d69ddcdcf81ae7ac1884f4e1d3b2892ed011c394fcade3",
+   "source_sha256": "fd06fc180e1cb79e4841a090be8cda2a87d50198ebc426cc9fd61d07b659964b",
+   "derived": "links_to_dev"
   },
   {
    "path": "docs/architecture/roadmap-fonctions-lightroom.md",
    "mode": "100644",
-   "sha256": "1b0f092fa20b884c01636583cac00a02d1d629e20b32da90a7773b121166ac43",
-   "source_sha256": "9255ada428d4f1d8847442d85da67acaed7cf5ca9739db41ecffc7acc3f28308",
+   "sha256": "9d3df7daaedc98a8e584de963d580c6c846a50f7cd8d19d2509c1296dcd01c62",
+   "source_sha256": "ee59e743122a0a3caabf381e37c6b06888b053ffc2ad1ba07dbe463791896d61",
    "derived": "links_to_dev"
   },
   {
    "path": "docs/architecture/roadmap-lumieres.md",
    "mode": "100644",
-   "sha256": "5cb64dad21f8ef89d4e9753aaad182e1d42484f35068d226754a3dea086003d6",
+   "sha256": "0848a05b981bfe560c6a3d908a266fb2dcd084ff4b8d5360184727ef7c1ed0b2",
    "source_sha256": "ffc90aaa85d9f303c808e322e7dcac954435a13882f8161f4b5b921f43b6acec",
    "derived": "links_to_dev"
   },
   {
    "path": "docs/architecture/roadmap-ouverture-raw.md",
    "mode": "100644",
-   "sha256": "313d6b60d41c6d6815334f52a7f180ad6043f0c2f272bc4b1cea5e8e9b997794",
-   "source_sha256": "aeab879bc596b1687cd13718bfd76149067467e496c41859335e003fa92ec219",
+   "sha256": "7dd86396baffd0c344c523c4027172af1467a839d077f1946becbe8bc2b93bd0",
+   "source_sha256": "73f3ebdc683f60ee3a075853538933f286b6942a64a0ace5a8c9ca8e0872dc7e",
+   "derived": "links_to_dev"
+  },
+  {
+   "path": "docs/architecture/roadmap-stable.md",
+   "mode": "100644",
+   "sha256": "9e318becada6ab74d72e93f63d424119bf0e3a1ba93bd65fb3024d2ab488c9cf",
+   "source_sha256": "fb7dc8bfe6d6f8c73e9f1e8eab2cffb23f36c706ceb0a915b89a79e2921d9c9f",
+   "derived": "links_to_dev"
+  },
+  {
+   "path": "docs/architecture/socle-edition-b0.md",
+   "mode": "100644",
+   "sha256": "00c4c9a9651039936468c98a04f3c9c30264c3477dc6406f52869cf24e6fec97",
+   "source_sha256": "6e83165cbddb0658a7b2bbe730698b3d9adf82eef4435533b0bf4c89ce795c9d",
    "derived": "links_to_dev"
   },
   {
    "path": "docs/architecture/suivi-raccordements-ihm.md",
    "mode": "100644",
-   "sha256": "57a55f46681e42332b328f577e176da3936eb2094be76abfa420b45df7da7787",
-   "source_sha256": "ad5387e5813be085cc28925a6007558f5b3ac9a4d47231a9f76a6e36cc205cef",
+   "sha256": "b415db45a8e405436bfe563bd44efd4c5db52133e8bd81b4e1aab5d22ab2ff21",
+   "source_sha256": "b5dd79693e3a1c0a222ad73e8b86b1d9c483d0309c539d86bc71ce03c2680400",
    "derived": "links_to_dev"
   },
   {
    "path": "docs/architecture/tests-cibles-et-build-windows.md",
    "mode": "100644",
-   "sha256": "fe3b8e50322ffacc2afd4eab1b18258c7ad98fd5ab1e75a72987f3bdc3851c6d",
-   "source_sha256": "67db9129608ab0e3e5e1b23de2a745705ac91deb6cd381d4ab52e5dbace2f963",
+   "sha256": "5054ac9123ebe3020788b1ab60011208e72fc75d35a51149370aa1ac1a971ecf",
+   "source_sha256": "cb199fe0be46e90983e1bf340ffc71d899d969f3e2222309b4ee7e0f0fe26cf4",
    "derived": "links_to_dev"
   },
   {
    "path": "docs/architecture/tests-cibles-et-build-windows_en.md",
    "mode": "100644",
-   "sha256": "a7f32fca5a1064d2c76bbc3977c54721850c84409996d9fde3714e99e48e2fb5",
-   "source_sha256": "7fbd11ab64eb425a221243939f5195a5797f2405c2747462cfeea24ea5968a81",
+   "sha256": "c3f4284c4efd55afefa5d53b9b7bf4cfb940701533562af97a342c32e1ab06d5",
+   "source_sha256": "4d8424ccc23fec634f40c375e7c3d028f838bbadcd5d9e4f586a0b14ad1801e2",
    "derived": "links_to_dev"
   },
   {
    "path": "docs/architecture/ui-preferences.md",
    "mode": "100644",
-   "sha256": "69696f3870d8c9a0c49ee555831b7eddd3b172d36c470c6804318902955ae002",
-   "source_sha256": "1927858ba5a4313885cb1869e9d9621b9ff562674e8ddecc17e9ec38276d2674",
+   "sha256": "0bee35f02e50344e0e0bbb6a525958747fdb10eaebb0300972ec6cb8dfff430b",
+   "source_sha256": "bde06f6be290950c9c5a06dd7fa48b1195229318f49b542cc33a1eb4f9a1479d",
    "derived": "links_to_dev"
   },
   {
    "path": "docs/architecture/ui-preferences_en.md",
    "mode": "100644",
-   "sha256": "51eb7e1c512303fc904b2a8b189ebb77e41363aeddbb48cf011a3d5dc7abf5d3",
+   "sha256": "cc30717e255290e39f75da2a57a23a733badd66759f8985dfa52bbeedf5731bc",
    "source_sha256": "5b795862baca8b6c5f2712525448d8b885f57da6dce1719cae44da21ef9ab213",
    "derived": "links_to_dev"
   },
@@ -375,157 +482,297 @@
   {
    "path": "docs/camera-profile-engine.md",
    "mode": "100644",
-   "sha256": "3240b4a56951fe84eff183aac62a3cf6eda02515e9ac4bdd87628e5239f28387",
-   "source_sha256": "6a7be215fca828f35f00cac34cecd82c9854de3bba1f24e4dab297c49e67bcbd",
+   "sha256": "a4d16d09f9e5af680b232c31b6b446d3bf94be8963ce1f5da8df1df362ff05ea",
+   "source_sha256": "3053f0137518b8282296f757f0d88bf67fdb71af2217495315fd5c5820f0ee09",
    "derived": "links_to_dev"
   },
   {
    "path": "docs/decisions/ADR-0001-sidecar-ipr.md",
    "mode": "100644",
-   "sha256": "d28bb80ddf9b59029785178480f17fbc643ad945f1d0b7d7d22373f807c08a79",
-   "source_sha256": "01f7741fb2ead8cbbbfe5faf6a2d94e3da0ca605b991d395f4dbc349b44679b9",
+   "sha256": "c94caf15b8e64221911aed3b9d0cffb98a4cf959b5e7cbc90d050c2221dd5a5b",
+   "source_sha256": "8f6f3495dbdc7433fe78f840c70ab742a687193f3bc8640b13a5241a8c4b99bd",
+   "derived": "links_to_dev"
+  },
+  {
+   "path": "docs/decisions/ADR-0001-sidecar-ipr_en.md",
+   "mode": "100644",
+   "sha256": "e91ed4e05424c4cb843ab5aa172364dd6c0fd42e185cb244762987ea367659d7",
+   "source_sha256": "b7eb6d1b663b3bb7cbc423cab68554c8e9db4189b439ab368f74eba4faf00347",
    "derived": "links_to_dev"
   },
   {
    "path": "docs/decisions/ADR-0002-pipeline-lineaire-et-calibration.md",
    "mode": "100644",
-   "sha256": "48ea74aa0af5945ade4f94f200985c64f0bc30ee0df0afe403fd1e8e069af576",
-   "source_sha256": "b9ff5c37769b97f0b544048c08b8be0dc333fc793f5e726866268f610934c91b",
+   "sha256": "45a0ff0cc9519826e739ee98a45490c091a566147ea2dd8b7349eab6e9ed8ac1",
+   "source_sha256": "fcf897948567b6215c263992467174f8d916469a198439ce0a16e694a003190f",
+   "derived": "links_to_dev"
+  },
+  {
+   "path": "docs/decisions/ADR-0002-pipeline-lineaire-et-calibration_en.md",
+   "mode": "100644",
+   "sha256": "6071d241e6759f1d27fdfd3938ec8fce2176c84161cb768b8a661c2b645d6e5d",
+   "source_sha256": "30b0da7fdf279ca2d9517f168fca7e19e47cceee4a728707d8c32c06e071ac37",
    "derived": "links_to_dev"
   },
   {
    "path": "docs/decisions/ADR-0003-profils-dcp-lcp-locaux.md",
    "mode": "100644",
-   "sha256": "7feeb502c072bf492e14e0e67db3cdb97c232c276b586d7ac63ad6cf744466a8"
+   "sha256": "2577d6f698de04912a0ab2deded79b887fd9a0fbefa86f38347391a789223b4c"
+  },
+  {
+   "path": "docs/decisions/ADR-0003-profils-dcp-lcp-locaux_en.md",
+   "mode": "100644",
+   "sha256": "1cd5e767845a9a2a75107ab11f47cb4be96fd934ad764a909c5c92a31a23a41a"
   },
   {
    "path": "docs/decisions/ADR-0004-preferences-ihm-ini.md",
    "mode": "100644",
-   "sha256": "dab3b17b929862fee507568d8ee6dad49f8d3858a376d5e3d82a3e7554cad5fe"
+   "sha256": "2312501c004afe02cd94a102d7705156d3f8544a961bead4a32a43dfaf133426"
+  },
+  {
+   "path": "docs/decisions/ADR-0004-preferences-ihm-ini_en.md",
+   "mode": "100644",
+   "sha256": "be2e3bc511dcd1bcab983ccf78d3558a37ef845b4f55c228a7f5fdc07bb47dd2"
   },
   {
    "path": "docs/decisions/ADR-0005-melangeur-huit-bandes-luminance-bornee.md",
    "mode": "100644",
-   "sha256": "3eedf96eb244b6ab042c13e88ad11ad3cb1b15563e7d26d423a3d4080862b96c",
-   "source_sha256": "452e69c866eb83b61a3ca3d178f38c7cb284ea7e1f4d2a696feb364002dee529",
+   "sha256": "801e4df29cdcf88372c8ec9c04734f753e917f10b9544b03698c401996b515d5",
+   "source_sha256": "98f3a51f8d49c697b2a9c0ad0f5478465f51bc450e81aaea80ac0d4972340237",
+   "derived": "links_to_dev"
+  },
+  {
+   "path": "docs/decisions/ADR-0005-melangeur-huit-bandes-luminance-bornee_en.md",
+   "mode": "100644",
+   "sha256": "dda055d7705d28156db0253da2ebbba1f6b1d59bedd0e04d0f37b7395c6cba02",
+   "source_sha256": "ad393eb261c6fad67d7d00e962b723cbe17897eb3658e929ee9ca2b7cfc368b4",
    "derived": "links_to_dev"
   },
   {
    "path": "docs/decisions/ADR-0006-restauration-raw-et-retouche-profil.md",
    "mode": "100644",
-   "sha256": "81017f273823ea820651fd6a8631851f9df5dce98d8848f2f4680c2b42767b2a"
+   "sha256": "54ed910b0603ba9126e4caad9dbf105df5f87c64b1d0fb8072eee4f8aa3f0e77"
+  },
+  {
+   "path": "docs/decisions/ADR-0006-restauration-raw-et-retouche-profil_en.md",
+   "mode": "100644",
+   "sha256": "ba9b9183701289ffeb582b115389ab5c440d64bde3a5a3855834d26ae27926c3"
   },
   {
    "path": "docs/decisions/ADR-0007-calibration-raw-par-defaut.md",
    "mode": "100644",
-   "sha256": "5e42396937d44fe3e1666c5ec8443f5229b80913113e742416126d8c6a52fbeb",
-   "source_sha256": "20e68507aeeaa612fa781faeb6f371f337475ebfc4136d8bc13445d7f3e7582b",
+   "sha256": "b2c51d0ec90beaf59946b7ceffadb5aea3ec2b0300b4164e04e1c1aa206a69d4",
+   "source_sha256": "943fb1981f9e8d81a442c17e6d736d37a229db9e22163b28d65e07b73c15aa16",
+   "derived": "links_to_dev"
+  },
+  {
+   "path": "docs/decisions/ADR-0007-calibration-raw-par-defaut_en.md",
+   "mode": "100644",
+   "sha256": "18e018d86e7953fecc4ec1d153e2d315c2cb4777676f04cbd494e535487ee156",
+   "source_sha256": "c98a3f86a91413dac17e43c6f62f9388d5f084416ab73a91e64b29227f8474aa",
    "derived": "links_to_dev"
   },
   {
    "path": "docs/decisions/ADR-0008-separation-travail-affichage-export.md",
    "mode": "100644",
-   "sha256": "84fe0f659be1cf9408c58e245dfb8a4d8d184cefe1349eceb5a5fed39846b773",
-   "source_sha256": "882b1539a80419e43b5a9f6ac888dc604cd259107a80a4194ad7768fc4737480",
+   "sha256": "efad4fa58641b5089be3aad1f54975a56a2f5f3417d87a4fd88f42a29bbe8c23",
+   "source_sha256": "f6de40392a7533f9fce68e92f57aebbbf5e9c5253c5b95664cc784d619e8a328",
+   "derived": "links_to_dev"
+  },
+  {
+   "path": "docs/decisions/ADR-0008-separation-travail-affichage-export_en.md",
+   "mode": "100644",
+   "sha256": "cf54b9c1cf67eccb69777310d1e59714fa712bd1832ec085a2c1e175c3681c74",
+   "source_sha256": "479763fda1393b996ce6e82070227ebf6c022d5cee4bce04ea64a26cc6279f36",
    "derived": "links_to_dev"
   },
   {
    "path": "docs/decisions/ADR-0009-espace-travail-rec2020-lineaire.md",
    "mode": "100644",
-   "sha256": "baaf7273d6cd4958d6a7b507f61fc982419094ccc41df1f143c1935b3a863ebc",
-   "source_sha256": "c1fd18c56f962c3662336604d23a203a0425f42d8e25beca73afbf570f66fcd4",
+   "sha256": "dffdabe72296d9af665b0670be2ca0e67f473cbe0fd067459e2228619740163c",
+   "source_sha256": "4d813a015cac905e0b29cbddf234fc7ea833177b3a5e1a22bbd78763db7ae61a",
+   "derived": "links_to_dev"
+  },
+  {
+   "path": "docs/decisions/ADR-0009-espace-travail-rec2020-lineaire_en.md",
+   "mode": "100644",
+   "sha256": "e043cf003e484c5aad4920798b218e32d5d1e4d397fc4c3770f7201e34261650",
+   "source_sha256": "0dfc6c3bf54f1d88ecb19bd7912e7510d374a3e0ca9ed4b3a9424457a8a5f4e2",
    "derived": "links_to_dev"
   },
   {
    "path": "docs/decisions/ADR-0010-compensation-rendu-par-profil-dcp.md",
    "mode": "100644",
-   "sha256": "c9cbf8c47e44ff38d7a957185c8e2def6bd9c9f83f2b6e56e164385b153dc10e",
-   "source_sha256": "32a7428ed40cdf6b1335a8a8269fbdf7509ea4880b7e366490cd57a53773f380",
+   "sha256": "a1b65f7727a4ba39b48f80a9be67f56d57230c172de585291d90124aa373edcf",
+   "source_sha256": "c30e47af8f918912941167d7dab3e1130b6988ab4c232b77a7e2bec3a32b33f0",
+   "derived": "links_to_dev"
+  },
+  {
+   "path": "docs/decisions/ADR-0010-compensation-rendu-par-profil-dcp_en.md",
+   "mode": "100644",
+   "sha256": "a119d6e96a38ef1a4003c87c74f66afe0f391335f4568a5cc97c7a1edcb55823",
+   "source_sha256": "aef2ed67c98929e67e15c3113d0dd1387b1b317f9165caa52aeadea1701db659",
    "derived": "links_to_dev"
   },
   {
    "path": "docs/decisions/ADR-0011-regles-raw-par-mode-et-configuration-vivante.md",
    "mode": "100644",
-   "sha256": "fe755ac764e77bd43945f66c51afe84c0be3f517aaeab011ebcf508b3ad049ac",
-   "source_sha256": "67b16a765a4d450811b87f899f681f1423242191208b4be8ddde7cf31ba03011",
+   "sha256": "38b6d7da737133b356db996b15a74c6578764f6d2a3fb447f406d6a7dabfad1d",
+   "source_sha256": "20e325bfc78c22beedceb77b5f4f366d223491695b8ae726d9ec9efb8ae71611",
+   "derived": "links_to_dev"
+  },
+  {
+   "path": "docs/decisions/ADR-0011-regles-raw-par-mode-et-configuration-vivante_en.md",
+   "mode": "100644",
+   "sha256": "93c627674b70fdc0e08b08b4bafa9aa7bdb5e907b5f7dbd8494a6a9b10e3353e",
+   "source_sha256": "88ef51af6c7cc8ebc0d2b395287e8ec9e6b2d17e5a96ec896a5fcceb6b11584d",
    "derived": "links_to_dev"
   },
   {
    "path": "docs/decisions/ADR-0012-formats-extensibles-et-caracterisations.md",
    "mode": "100644",
-   "sha256": "87efb28263205b9fd3b491d04352351d1fd12d089be6143fc5e1f8d9e09d4072"
+   "sha256": "e738cdb49b7b12a9625eeea43984d526928b7c1292837057a9c4f24e6a470e70"
+  },
+  {
+   "path": "docs/decisions/ADR-0012-formats-extensibles-et-caracterisations_en.md",
+   "mode": "100644",
+   "sha256": "6c4a73364215ca3d25768df03ea136abebe8aff3e0be37af0fb4617040299072"
   },
   {
    "path": "docs/decisions/ADR-0013-contrat-import-commun.md",
    "mode": "100644",
-   "sha256": "17aef05b0e98c468a939ae0041aa19285d39890333b16733b748a61e47190da9"
+   "sha256": "3a3bda468e1fba0790a728603f0f521e3539b02c3c87c23ad4e59b437057f20d"
+  },
+  {
+   "path": "docs/decisions/ADR-0013-contrat-import-commun_en.md",
+   "mode": "100644",
+   "sha256": "cef41164a3bb4cece86bfc205c26d21613e2343507ce8bfd5d6c37481442b390"
   },
   {
    "path": "docs/decisions/ADR-0014-cache-profils-prepares.md",
    "mode": "100644",
-   "sha256": "23d9d8c04856d64585d705cebe74797c2e9b14d045c27438f0f573f2582ca8d4"
+   "sha256": "8b1f0e96c7d229391785ad73c935839ddbc97e7ff02e3112a7fd31951d78bf57"
+  },
+  {
+   "path": "docs/decisions/ADR-0014-cache-profils-prepares_en.md",
+   "mode": "100644",
+   "sha256": "cf33891125c086c7ec98fd13f36c19db828be3438c9881bdd832806be8a0c954"
   },
   {
    "path": "docs/decisions/ADR-0015-controle-memoire-et-prechargement.md",
    "mode": "100644",
-   "sha256": "1aa36872a8b6744fca5663f37826abfc8114544fe7be941c6d054b082e026e05",
-   "source_sha256": "348eef478664c40fd9f7b36976e66fd66d1f2334bedd233e7c33614b32730087",
+   "sha256": "21ec8e53b6f99321272b7522d80b346440a74b454311ee22a7bbf63778388a06",
+   "source_sha256": "3d6b1704d57a7babc6f6e12dfcc2f1bcea34f753fd5dfe6f4a801f3e3c01309e",
+   "derived": "links_to_dev"
+  },
+  {
+   "path": "docs/decisions/ADR-0015-controle-memoire-et-prechargement_en.md",
+   "mode": "100644",
+   "sha256": "092826cc64efa059e2393496fa8ceeafc18a444e98e190324ee1661735e7ebd9",
+   "source_sha256": "77fd70d57c0754c530cd9d62749303c1ef16972660e67d671c2dc5f0df68151a",
    "derived": "links_to_dev"
   },
   {
    "path": "docs/decisions/ADR-0016-minimum-qt-6-8.md",
    "mode": "100644",
-   "sha256": "f76b20613a54d29f1fbd552ff633d3b88c31dc7ef4d1d4313a50a190dfdb2aef"
+   "sha256": "579ea67632257309ab8f3246ed5496988f07213ea46d1ee0fc247f3b23097619"
+  },
+  {
+   "path": "docs/decisions/ADR-0016-minimum-qt-6-8_en.md",
+   "mode": "100644",
+   "sha256": "70e2f299382913ab0663af21bfd7b54f6352b7615d8c347f56300e47069c2feb"
   },
   {
    "path": "docs/decisions/ADR-0017-imageeditor-cadenceur-modules.md",
    "mode": "100644",
-   "sha256": "ff846935afaa5db3065b3258c44ca3a34d97c2f7c1b4ebef4dc4872b112cbe24"
+   "sha256": "1a051e9dfc6bca8d30f7a5343570bf1000b3ae1da3a01f2d720d8b96a86bb489"
+  },
+  {
+   "path": "docs/decisions/ADR-0017-imageeditor-cadenceur-modules_en.md",
+   "mode": "100644",
+   "sha256": "62b96486aaf111e4d48867894c0022e4057dc0ea5d1e538e2b8ddecdc625a64a"
   },
   {
    "path": "docs/decisions/ADR-0018-independance-decodage-raw-et-couche-image.md",
    "mode": "100644",
-   "sha256": "2fd271495075ae5c7d041c23857b28e2f354edf899e636a67118c546d4ef7f75"
+   "sha256": "4e1944900e33149a15c744149634cd21680c03cf70e2126329b399d9c21a8a60",
+   "source_sha256": "8de5e5ba8d13d66bf45fb940e6af0362ae2716b291057f83b946b0b2cf996e9a",
+   "derived": "links_to_dev"
+  },
+  {
+   "path": "docs/decisions/ADR-0018-independance-decodage-raw-et-couche-image_en.md",
+   "mode": "100644",
+   "sha256": "dbd2f4e0efd8d28138540567cd1c28dd57237dad6f67711e03b8fd8a9ab1c165",
+   "source_sha256": "acd9a1827c4315cf5e62458ad5d0b502ec0fa4186454010fde18d3b9ddf89167",
+   "derived": "links_to_dev"
   },
   {
    "path": "docs/decisions/ADR-0019-analyses-ipr-en-memoire.md",
    "mode": "100644",
-   "sha256": "18e962fb5fc10cb58b12741e7ded5bf598e44c3d6749853a19d348e836f11067",
-   "source_sha256": "36b9985061b2528ea9fa48d5c9fa483e1c3c1992c3c25d4c64cd9c8d6b9236cf",
+   "sha256": "8fd051f1cc9dbd0f139c34caedc001e24a214345e9587d505cd6a5264a51e480",
+   "source_sha256": "bdf937250717f01009ebfdc75881f56d993bfb11b79c93d39539b6c1fe902529",
+   "derived": "links_to_dev"
+  },
+  {
+   "path": "docs/decisions/ADR-0019-analyses-ipr-en-memoire_en.md",
+   "mode": "100644",
+   "sha256": "d8e2eddc7abfc60737b703160b0274cce0361d1215c68cabdb0cf431b2ad6ac6",
+   "source_sha256": "c0b721d684f5bd344b4a163bfc741503c1bda648333d1d9706648244b9b5e975",
    "derived": "links_to_dev"
   },
   {
    "path": "docs/decisions/ADR-0020-lecture-permanente-des-noirs.md",
    "mode": "100644",
-   "sha256": "9c63b1dff95760d8a3a65f829965551af10590d1875dc717e05f7cc823998a29"
+   "sha256": "40ad3d560d47a439e3249f43ff9f69658a5a9525a641053a6cabb6ebefadda89"
+  },
+  {
+   "path": "docs/decisions/ADR-0020-lecture-permanente-des-noirs_en.md",
+   "mode": "100644",
+   "sha256": "c3870d6237b4fc9b55cb9a8b4d707d6453897ded37aaa698c40c6d8b56b7b345"
+  },
+  {
+   "path": "docs/decisions/ADR-0021-socle-edition-beta.md",
+   "mode": "100644",
+   "sha256": "1be41c8e5173e543ab25564499ceaeaf68ae6ea21ba64c293693b56f69440488",
+   "source_sha256": "b33efb195aa5d5757eb20655d1c2851d593a4e046cd94cdd883acc859253f202",
+   "derived": "links_to_dev"
   },
   {
    "path": "docs/decisions/README.md",
    "mode": "100644",
-   "sha256": "73afe8d8a3129cc4f982da0b1856a7e90f9371a3a35d47df6a0c77929ab2789b"
+   "sha256": "6ce2f4b81f90a038d92908a49c3f33e089fdddc91f7b4b7da44fa465513fa7d6"
   },
   {
    "path": "docs/decisions/README_en.md",
    "mode": "100644",
-   "sha256": "fdf8bf1d73094c222c196f2a92b7d28953179744f77b9b384362b77b2d90df35"
+   "sha256": "0681e81a3d86deb4f6c9412bfbaebfe48cf909d43ae8cf3b23177b8ee2c0613a"
   },
   {
    "path": "docs/imageeditor-render-working-image.md",
    "mode": "100644",
-   "sha256": "1441290119a1226fb758660c5549528950caa5927c2ef683911befd8359098b5",
-   "source_sha256": "8d2e3cd4a81315c9be608a79408e1990ca6ee52427cc3274f7e5ff8bdf412c12",
+   "sha256": "158ddde5151af92fb031819f74f04146790b2674cd13c6ac886d4cf1acbe6918",
+   "source_sha256": "5f15ea3812dfb08f738d1f96ba292b15e883785a45299ee5a259792b0cc1214a",
    "derived": "links_to_dev"
   },
   {
-   "path": "docs/installation-opencv-windows.md",
+   "path": "docs/release/beta-final-notes.md",
    "mode": "100644",
-   "sha256": "3ee41dc48a0c101c3a4c7bfbf568bcb3c046610f22aa96939e24cf4b50d38706"
+   "sha256": "58a9b81b8c8cb0c957327dd9c50ecdc29fa7438adecedd6eb6c04f4a828c4a4d",
+   "source_sha256": "10bc50fe88f76f35ec2f0c211b322541a8bd75ab7efab34f7cf6838505ac8fb9",
+   "derived": "links_to_dev"
   },
   {
    "path": "docs/release/validation-summary.md",
    "mode": "100644",
-   "sha256": "48f2d049e1202a63d918875996af4f7a804df8309fa51ac70ef2f634f8c10067",
-   "source_sha256": "3afa4f6eb59b6bc12fa654a2111a9e7c4d8bc13f77143a01adbedeedecd0a9aa",
+   "sha256": "0e71e8446fae0f9bcb90c21ed55442753e63ba8154ee22b7e1fe0de8754154e6",
+   "source_sha256": "a604240c27735b7a3307f1ca2f5a0006bab271374936afcbb63e651abb5c76ce",
+   "derived": "links_to_dev"
+  },
+  {
+   "path": "docs/release/validation-summary_en.md",
+   "mode": "100644",
+   "sha256": "6041b0291a7c778a22a9a69c01fe709f9f2d53ccfa0ae7b4ab4088bf0db4dae2",
+   "source_sha256": "8db5bd2b50472fcce7b7849079e9b23c3cf0e24453420946491861da039d4344",
    "derived": "links_to_dev"
   },
   {
@@ -536,62 +783,62 @@
   {
    "path": "docs/scholar/README.md",
    "mode": "100644",
-   "sha256": "677764787bd6893a74fd6e42fd877be2e26991dc0f1a3a4389650c2ba23796d8"
+   "sha256": "cdede06aa88b9a9310612d36e2cc03db96cf330c3618ec4a37a20741a9655fba"
   },
   {
    "path": "docs/scholar/README_en.md",
    "mode": "100644",
-   "sha256": "7847975285d1ba51eb314fac4993c984fd1d32fe65122dd45739cf80ac96d8e3"
+   "sha256": "b82ea07a46658c13b3d36892b49772a71be686cf207ea324d62d057b9f212fb7"
   },
   {
    "path": "docs/scholar/build.ps1",
    "mode": "100644",
-   "sha256": "482b9a8a9fdb4ea83b954e87d5bc6d7c937ee52f1f7f3daf9f0002aa1194e241"
+   "sha256": "f8cbaf1f8b99e45fe061df688d28a1ab2d06c6ba5a77ff75a87d461d7b307aac"
   },
   {
    "path": "docs/scholar/cours-01-espace-lineaire-colorimetrie.pdf",
    "mode": "100644",
-   "sha256": "97944ed53e37086e769e88c04788c4f9dd9ea14f008f99519ebc7e5991a5cb4c"
+   "sha256": "d4c4aa34a85ec722ec8e244d62e7cfbd93c74500f9cdd4112ee9ac84edaf2400"
   },
   {
    "path": "docs/scholar/cours-01-espace-lineaire-colorimetrie.tex",
    "mode": "100644",
-   "sha256": "d5ba37c6ac476789380f40a068a2104fcde99e7bf9334cff8e0680d9e84fea8b"
+   "sha256": "d230e8a3bb6d81eee4eba9c997b762f6a0839da5e8dfa95da6b4dee3d22e365c"
   },
   {
    "path": "docs/scholar/cours-02-exposition-tonalite.pdf",
    "mode": "100644",
-   "sha256": "64d0de4c0a7261582ab2a8b660f7d1da8be948d81ab1e1d605bfa5e9700e39d7"
+   "sha256": "d869a5b001840880d751ad59f335b8b1113848510b9ae0f5ec40f6bf597f8947"
   },
   {
    "path": "docs/scholar/cours-02-exposition-tonalite.tex",
    "mode": "100644",
-   "sha256": "651c8e2bf9b75b6004c5bad412c9c12e8b0c901090730b8fc76c0bb1c4d5a592"
+   "sha256": "6ec0858ea294d99d94d7afc4acc2fd25b66194554402a8c03607acf83b36b35b"
   },
   {
    "path": "docs/scholar/cours-03-balance-blancs-adaptation.pdf",
    "mode": "100644",
-   "sha256": "9e693754daef4f1cb07b9f8f82b5cf55f6e65b370f94ce660d425cc83bd10b6e"
+   "sha256": "04e8af160f909770e85889d1a9e925e8e5535e7312703ae66c0b363cb1c9934a"
   },
   {
    "path": "docs/scholar/cours-03-balance-blancs-adaptation.tex",
    "mode": "100644",
-   "sha256": "2db4f4990e13b722f4d17672aaaf156997b91142348c5bc5170105056e52e909"
+   "sha256": "7ea2a98f58d4609f38fbfb60193c9d7b43fdd6ae27a66207b87d23bb3f133869"
   },
   {
    "path": "docs/scholar/cours-04-couleur-hsv-mixer-grading.pdf",
    "mode": "100644",
-   "sha256": "7eef6bef9b06bf4b34e701d0bc6ba448cca2f9ae8b4bde513d8c0d1ab5d61722"
+   "sha256": "8b5916da0e3b93425dc427414f003b1066b5d5c11ac03566d9513a830ce75be7"
   },
   {
    "path": "docs/scholar/cours-04-couleur-hsv-mixer-grading.tex",
    "mode": "100644",
-   "sha256": "900e7e510c2ae2a19c0cc97f827c7e6179f5db7efdcbd47a7fb4e33c5b19584b"
+   "sha256": "3ed57ff77f33c51d6687e3a0e269744d36f9a1363541ec558f802148244e87a9"
   },
   {
    "path": "docs/scholar/cours-05-contraste-local-gaussien.pdf",
    "mode": "100644",
-   "sha256": "c70d1bec591d1475a7ad40693e1724687d8d5b41cf2edd8ab47f1786134d49b5"
+   "sha256": "59863fa1ebff385356e8a4ade2385218d66fb89f8eb8c9a5f4d48dcf10b37fbd"
   },
   {
    "path": "docs/scholar/cours-05-contraste-local-gaussien.tex",
@@ -601,7 +848,7 @@
   {
    "path": "docs/scholar/cours-06-voile-atmospherique.pdf",
    "mode": "100644",
-   "sha256": "6f09985c3454cee1df6941939cd6424ddbe753aa04808319d0bb13aed236b9dd"
+   "sha256": "c7fbed98e367919435f71a01aedb51aebb6d90a1b784c1884ab82e2b51265f63"
   },
   {
    "path": "docs/scholar/cours-06-voile-atmospherique.tex",
@@ -611,7 +858,7 @@
   {
    "path": "docs/scholar/cours-07-courbes-interpolation.pdf",
    "mode": "100644",
-   "sha256": "333994b155e38f366f075ec6db03b9458526152fbdf8a9e5dd5b79770bdb5060"
+   "sha256": "fd28e1a984e1c5d4033feac722af2d2318d2e724eb1b173491de1d90a25921e2"
   },
   {
    "path": "docs/scholar/cours-07-courbes-interpolation.tex",
@@ -621,27 +868,27 @@
   {
    "path": "docs/scholar/cours-08-bruit-grain-signal.pdf",
    "mode": "100644",
-   "sha256": "b61dbb097e8afad6aeb0e2de8758664b562d6012ed702f2df3f723869d15a524"
+   "sha256": "0b7bf48c93b97673851fd1fac53dc82286f0f3378191a0a805b74bf963450012"
   },
   {
    "path": "docs/scholar/cours-08-bruit-grain-signal.tex",
    "mode": "100644",
-   "sha256": "7d4a435e700970077a6beec1bbbe25b9ad2435fab7ee5aec54b6cd9bf8f2c27b"
+   "sha256": "6a9bccd2a56516d06ea54eb0b6b6abc7090d36476987e0db5d12d01a9c99f0b7"
   },
   {
    "path": "docs/scholar/cours-09-raw-profils-appareil.pdf",
    "mode": "100644",
-   "sha256": "7998ac55fbe7ba9cdf1abd2bfee8fe502e71cc014eec0e9805c5e73571aee455"
+   "sha256": "85af76a2df336be9513fe342967f8321f638ba0fae14ad88b6926c61760f3b2f"
   },
   {
    "path": "docs/scholar/cours-09-raw-profils-appareil.tex",
    "mode": "100644",
-   "sha256": "49cb4daef8effe7ecb247eb3b3c1b055630866c26f54468f66539eeead9ae16f"
+   "sha256": "f5aaadff94ca916447301fa312cd96cedbdde6dbc12c2668177796d6f4cbb857"
   },
   {
    "path": "docs/scholar/cours-10-filtre-haar-ondelettes.pdf",
    "mode": "100644",
-   "sha256": "a3d1b85380c8a57043a6e0af8996157b296b1caedd2672a5938b9aa5a5cbc721"
+   "sha256": "c38c52cccc7f4ef6fb3e9bd0c9a114cde1ccc18fe75c168b0ae24a71b13882d8"
   },
   {
    "path": "docs/scholar/cours-10-filtre-haar-ondelettes.tex",
@@ -651,7 +898,7 @@
   {
    "path": "docs/scholar/cours-11-architecture-images.pdf",
    "mode": "100644",
-   "sha256": "a17c0cb8edeee60462d3d78e6d3533dd5c75558b253e45594a44a667c062ade2"
+   "sha256": "d8c59d7a6e988c586b11a18ad2cb6406ee31e40c0037453f33bc0180c6e0cc4e"
   },
   {
    "path": "docs/scholar/cours-11-architecture-images.tex",
@@ -676,7 +923,7 @@
   {
    "path": "docs/scholar/cours-11/04-formats.tex",
    "mode": "100644",
-   "sha256": "15a15cfff6842fad51bfd7d66f5d653b08c76455082ff8cf6c6514331c87ca2a"
+   "sha256": "45e8abf53abdd0ff1ce0829c2b38ba6ace959c2ba0b2751e5ddce426016bbf7a"
   },
   {
    "path": "docs/scholar/cours-11/05-raw-couleur-metadonnees.tex",
@@ -739,19 +986,29 @@
    "sha256": "e20e3cf0e737f51821d50fbf2eb777484f16f447a44cf027aa03324ad1e0a13d"
   },
   {
+   "path": "docs/scholar/cours-13-reseaux-neuronaux-de-zero.pdf",
+   "mode": "100644",
+   "sha256": "9d87314833aa39d1d604792a2e2bb342c3fa1336f4969822606224b4a73151c0"
+  },
+  {
+   "path": "docs/scholar/cours-13-reseaux-neuronaux-de-zero.tex",
+   "mode": "100644",
+   "sha256": "37a516f3a0db05cb49e0596b6e82edd79df14679265de7afb4566290bc657961"
+  },
+  {
    "path": "docs/scholar/moteur-graphique-ipr.pdf",
    "mode": "100644",
-   "sha256": "0eb70aa53e53206945b45d3d92396d27e6a7c137f37ade9f876021a732d57cf2"
+   "sha256": "aac48fd0c4a3011b1b79ea6dbbc72ebdd61915bc63ed7e1598d4a3f6d4a98152"
   },
   {
    "path": "docs/scholar/moteur-graphique-ipr.tex",
    "mode": "100644",
-   "sha256": "ad78bf6c6fefcf9064e0c08dc1256722688982a292d840d3b6aef1a5f3b63bfc"
+   "sha256": "25b4b9935368766e2f2b5af8ac0349cd9e76e09885fb6cb65ca789689eeac49b"
   },
   {
    "path": "docs/scholar/preamble.tex",
    "mode": "100644",
-   "sha256": "dbe469a6bc551596945bd099c63746f2ef9999e63f241ec5b210fc1f1eab925d"
+   "sha256": "294bda7a21211b49c4d27f943bb375682ceace8dbc214d5b8e748617a2f45d07"
   },
   {
    "path": "docs/scholar/references-haar.bib",
@@ -799,6 +1056,11 @@
    "sha256": "205fa433771034a49014a0349bc55962ec050b8c126bd04447f4e90b706b0473"
   },
   {
+   "path": "docs/scholar/references/reseaux-exemples.py",
+   "mode": "100644",
+   "sha256": "4e793f10a697784356e90ee625d61e582194c8d6bdafd982787a6d1ce12248a0"
+  },
+  {
    "path": "docs/specifications/README.md",
    "mode": "100644",
    "sha256": "05597260e6bb7c2a9a6ed6499d4cd9a8bb0bee389a16d4307eef8faf9d7ec0b9"
@@ -811,15 +1073,15 @@
   {
    "path": "docs/specifications/reglages-photographiques.md",
    "mode": "100644",
-   "sha256": "642a332e135c349f942bcf81596295fa311092f949a9c9b92aa8323702d6152f",
-   "source_sha256": "a710a2df5bc1c373e0318e0ec8c34d41fe838b0c099a8e945048a0352bac53a6",
+   "sha256": "760f6fe973374eeea588de205aa1569a048b9937885ae2d33cf38b1db6cf66ec",
+   "source_sha256": "1aa9df170a7c1da06cbb766b236d470d2428a31b1f05ceb678285cd4a294f770",
    "derived": "links_to_dev"
   },
   {
    "path": "docs/specifications/zoom-image.md",
    "mode": "100644",
-   "sha256": "19879905771da016f73c462fc76f134958d24995b81ac7bd065ac7b4040e0c1b",
-   "source_sha256": "90870b952e3715fcc6f598e243a1dd4f2ec1b7af120069178707ccefbbffd58a",
+   "sha256": "d6de4f8f34d03b9ac538c97d9cac3bd7488112c0496464c4bd6ebd548ba58e20",
+   "source_sha256": "7eae5d9957da942bfcea2c9ca6dd9a2d4471b0e0bd801639f207e3edeeaac3b9",
    "derived": "links_to_dev"
   },
   {
@@ -830,15 +1092,15 @@
   {
    "path": "docs/technical/latex/README.md",
    "mode": "100644",
-   "sha256": "dd0500fe03eb8e1609cb02f579b3b86200d6f1b878534ad6ea7225d2f56f8c8b",
-   "source_sha256": "f7ebadaa1fe3dc922da05164c5bb9ebc666c884733f9f3311d35e65558c5fbc5",
+   "sha256": "2cb2265dd2b7bed555424a3d560e08d721ca8b8cf42551bc12a36cf173d23526",
+   "source_sha256": "8d82514aa00520dd4757c552e6646dbd50e81bb1c46972a6edcdec0ca9c449ee",
    "derived": "links_to_dev"
   },
   {
    "path": "docs/technical/latex/README_en.md",
    "mode": "100644",
-   "sha256": "8ed892974b9cd437a23079ccc8ece54edd11c9e04be940a1a61ce2dc7a393ed0",
-   "source_sha256": "c668af59f9d62ffc6670b3fc5dad75b8460c6420d825a7bf2680343337f21980",
+   "sha256": "c6c2e9aeadecfdab1034b4efd3cc007d593aa84effeb7b3ecf3f526a5ad79e25",
+   "source_sha256": "fd8c12784aadeda3c2f5fb71329d54c54ff18bacc8dc80d4c6da967f5004d5fb",
    "derived": "links_to_dev"
   },
   {
@@ -849,7 +1111,7 @@
   {
    "path": "docs/technical/latex/chapters/01-projet.tex",
    "mode": "100644",
-   "sha256": "090d67ad15925aae7181414e0dbaac9b55c5f6dc646204403fdf7490cec1a1e1"
+   "sha256": "9bdcd39e44b75848cd4c8fae0e4c01a9be62be0b3e7157465cd9c972d3be4d71"
   },
   {
    "path": "docs/technical/latex/chapters/01-projet_en.tex",
@@ -859,7 +1121,7 @@
   {
    "path": "docs/technical/latex/chapters/02-architecture.tex",
    "mode": "100644",
-   "sha256": "d61b65fd97fc832b286f1cc0a8a05305ae2b3c5f594235a246aa2cec56c8a5e6"
+   "sha256": "a61d1003101ee795c4e4afb0f2b0e1c0e87112d7391cbd8e9293432633aa5aa0"
   },
   {
    "path": "docs/technical/latex/chapters/02-architecture_en.tex",
@@ -869,7 +1131,7 @@
   {
    "path": "docs/technical/latex/chapters/03-parcours-utilisateur.tex",
    "mode": "100644",
-   "sha256": "58244224b877c28ca14734889388ae1bda46e68d3e357eaecc9b96804660269e"
+   "sha256": "f6cff22d01edeb3399e97b6e1e4034773cf218e73f0a631a4b948b71bb4ce6c6"
   },
   {
    "path": "docs/technical/latex/chapters/03-parcours-utilisateur_en.tex",
@@ -879,7 +1141,7 @@
   {
    "path": "docs/technical/latex/chapters/04-diagrammes-classes.tex",
    "mode": "100644",
-   "sha256": "bc155da936c7cc01ab20e4de6fb4e92b1b01b5b019953b25f96ad3cf422ed9cf"
+   "sha256": "d21ef6e24526c0b47457fff95dcac16ecb284f209d39980154d92fdeaaf523ac"
   },
   {
    "path": "docs/technical/latex/chapters/04-diagrammes-classes_en.tex",
@@ -889,7 +1151,7 @@
   {
    "path": "docs/technical/latex/chapters/05-sequences.tex",
    "mode": "100644",
-   "sha256": "1916779bcb005b7258a5bd437f5848c757154caa8974642f3d20f022f8ec40af"
+   "sha256": "a608f86979f10836f0e6dc7290b32c7c4215a4476314309bfe0507e4c33039f0"
   },
   {
    "path": "docs/technical/latex/chapters/05-sequences_en.tex",
@@ -899,7 +1161,7 @@
   {
    "path": "docs/technical/latex/chapters/06-reglages-existants.tex",
    "mode": "100644",
-   "sha256": "5c4c83c275e7d2ce8d03d121ff755658e123f134d2ab21de38d3d70f222d430e"
+   "sha256": "204eb22c181906409b3a15bc05029a5bb191e2fa924a82927b185cf1c09e4647"
   },
   {
    "path": "docs/technical/latex/chapters/06-reglages-existants_en.tex",
@@ -939,7 +1201,7 @@
   {
    "path": "docs/technical/latex/chapters/10-qualite-evolutions.tex",
    "mode": "100644",
-   "sha256": "48f651bc80cdc321cdcfbebbad1bea449fd1c097f11aafa1a7244438e80dfa9a"
+   "sha256": "dc2e8708667ec780e4c18dfc28667f6109a6577abf2973f9264735f7bf76331d"
   },
   {
    "path": "docs/technical/latex/chapters/10-qualite-evolutions_en.tex",
@@ -949,7 +1211,7 @@
   {
    "path": "docs/technical/latex/chapters/11-glossaire.tex",
    "mode": "100644",
-   "sha256": "62dabbd4b4e8b01ab0aa1d67580993cb84493fb52d34805ffda09fd4b3e7410f"
+   "sha256": "54d6c2cb6b002977ae19f40305e19d3cc7b27e0dbad6fe7592e1c4657e65508a"
   },
   {
    "path": "docs/technical/latex/chapters/11-glossaire_en.tex",
@@ -959,7 +1221,7 @@
   {
    "path": "docs/technical/latex/ipr-documentation-technique.tex",
    "mode": "100644",
-   "sha256": "c72ca5b2435d7e8bb270bc9702a8edbdc9871ce33857048f9f092a77e534a406"
+   "sha256": "afe22513a2453a12b364c3119e6d159fcf337b36a789d8316df6cc1063ed03e7"
   },
   {
    "path": "docs/technical/latex/ipr-documentation-technique_en.tex",
@@ -989,7 +1251,7 @@
   {
    "path": "docs/templates/validation-protocol-template.md",
    "mode": "100644",
-   "sha256": "5e21ae9965feaa5f6bcd26c0a5d1237dff0d69d5c838c4c882d030fb522b5c3f",
+   "sha256": "063cffe4df3cf97f0e8c9b4ddc739fddb1245fdd8e25fe963057cf446d32eecf",
    "source_sha256": "d2678110b5f75c9716ea5cfe4585bc106ef3956bcade8d651fea37162c923a87",
    "derived": "links_to_dev"
   },
@@ -1001,8 +1263,15 @@
   {
    "path": "docs/user/README.md",
    "mode": "100644",
-   "sha256": "66d0ce6124dd0612fa3b595a8c34ef96288e89e761bcc08b04eb31eea1e97101",
-   "source_sha256": "47bc8f7c152ebbf7d4097e49c57eacd97ee8d4103b63deef6a977b50109237d5",
+   "sha256": "88ea937fbe0735903e58b4909e3ad41462e0cdab23c50508915fddcfba6a300b",
+   "source_sha256": "2f65af92d3f1329de1571261239a1dbf728813104bac71bcd20de2258ac7a2f9",
+   "derived": "links_to_dev"
+  },
+  {
+   "path": "docs/user/README_en.md",
+   "mode": "100644",
+   "sha256": "625600d18446d8687e1a7d1494794063042eda73336c73cfc964d38c4aa5b876",
+   "source_sha256": "46814016a334a2ed0773bb575ced9e9b76f2fda54f93a7fbd9b4fbfc68c7cc0f",
    "derived": "links_to_dev"
   },
   {
@@ -1011,14 +1280,29 @@
    "sha256": "ef75f3d3a176fe7470c6c9d457e2df8fe9be18791e8a567cf18dab62e7f221d6"
   },
   {
+   "path": "docs/user/latex/chapters/01-demarrage_en.tex",
+   "mode": "100644",
+   "sha256": "704ae9431586215addc343e81422b2f811eb3c57f6e7215f67789b9aa14f4c73"
+  },
+  {
    "path": "docs/user/latex/chapters/02-navigation-comparaison.tex",
    "mode": "100644",
-   "sha256": "1593432363b3f8021dabe9c27985ef25f386e2e7bdbe6ce2acc69b40b233f911"
+   "sha256": "d42ae2406fb24a724555a77a4b7790b802e6390de560458a8e9bdabf5fda1b1a"
+  },
+  {
+   "path": "docs/user/latex/chapters/02-navigation-comparaison_en.tex",
+   "mode": "100644",
+   "sha256": "625d8cf42030864c1bd7688a112264dfb436009d1ea02f43053de81e54e3d91d"
   },
   {
    "path": "docs/user/latex/chapters/03-informations-selection.tex",
    "mode": "100644",
-   "sha256": "c95ec0cee72c111e9d192dc1982afbfb21a69d18f37dbfcdd7a76885f7a312e6"
+   "sha256": "d6262e09b4a7770461e960518bb3c510f2e2d54c066a2e8584fc3ce8f21c3dd8"
+  },
+  {
+   "path": "docs/user/latex/chapters/03-informations-selection_en.tex",
+   "mode": "100644",
+   "sha256": "f9fda2cb4778f9ad215c31c5696c6f25f1696b51599188bfef79fa4192dcdb19"
   },
   {
    "path": "docs/user/latex/chapters/04-raw-profils.tex",
@@ -1026,9 +1310,19 @@
    "sha256": "a0c0905dd992d79083ed2f7d606aa1c18b4a5e64831463414261424d5e8d6b39"
   },
   {
+   "path": "docs/user/latex/chapters/04-raw-profils_en.tex",
+   "mode": "100644",
+   "sha256": "6fc25541d69835cbe22142988133724ebb8789eb8262e698e86a252eb05d8773"
+  },
+  {
    "path": "docs/user/latex/chapters/05-lumiere.tex",
    "mode": "100644",
-   "sha256": "6d481f1afcca0ad80a7b3a6ebd943d23e34b82ddf2f916a9dcc1041f6b7e0b20"
+   "sha256": "20046c985a406213c2f06ec61857c03dcac1c7cd28fcd7f27adae0d8386db34a"
+  },
+  {
+   "path": "docs/user/latex/chapters/05-lumiere_en.tex",
+   "mode": "100644",
+   "sha256": "49943a45b5ccb5a47180bbf7e0da68b0ab20871b1a92d8bbf8ec8d30f21744db"
   },
   {
    "path": "docs/user/latex/chapters/06-courbes.tex",
@@ -1036,9 +1330,19 @@
    "sha256": "c9120e88bac82ef65f76b3799e02874eb224ebbb0f5c048893e981b5bf2a188e"
   },
   {
+   "path": "docs/user/latex/chapters/06-courbes_en.tex",
+   "mode": "100644",
+   "sha256": "34d4d2f6090b92fd49e29287664dd88aaffc939b656e8dd4031f93d8b76b94a5"
+  },
+  {
    "path": "docs/user/latex/chapters/07-couleur.tex",
    "mode": "100644",
    "sha256": "26daf42a5ca80611cc543e8d13bc3576ca31df4a090b8ca9af27366d4c953719"
+  },
+  {
+   "path": "docs/user/latex/chapters/07-couleur_en.tex",
+   "mode": "100644",
+   "sha256": "6700d03199ab8a63bf3e322ae9558b21c1d719011628f9eadfbf7a0d9e7bb9c3"
   },
   {
    "path": "docs/user/latex/chapters/08-melangeur.tex",
@@ -1046,9 +1350,19 @@
    "sha256": "73c6252c6105f9fddd2f61610821a5a019c6de748efd8f530aa1fd1402108b9f"
   },
   {
+   "path": "docs/user/latex/chapters/08-melangeur_en.tex",
+   "mode": "100644",
+   "sha256": "645b7f4739770c576c663a5bc647aca7a4eae74d78b89bb9a1e19abdcddff5c3"
+  },
+  {
    "path": "docs/user/latex/chapters/09-grading.tex",
    "mode": "100644",
-   "sha256": "e864e8449901824c16502b664af6e1d78dd0e3bde4fa1b733bc96b6dcb54097a"
+   "sha256": "9d1d80ab978ab206b1b2a0df2674872b7f4b71a1c8c6de39f41a0e42038bbe46"
+  },
+  {
+   "path": "docs/user/latex/chapters/09-grading_en.tex",
+   "mode": "100644",
+   "sha256": "f84a1d006eeec69808a15c0ef32fda4eb2d53da2e0af61d4159f2758dd91a21a"
   },
   {
    "path": "docs/user/latex/chapters/10-effets.tex",
@@ -1056,9 +1370,19 @@
    "sha256": "631ea3a63b0b3d80150e1fbea4a21e8e3cbb4900e4f11c5a37a7ef55d7ce884c"
   },
   {
+   "path": "docs/user/latex/chapters/10-effets_en.tex",
+   "mode": "100644",
+   "sha256": "2b2ed40e39a42550027bed693bb29dd6e51495507b45b1cfb9f2e8beb5b4efc2"
+  },
+  {
    "path": "docs/user/latex/chapters/11-bruit.tex",
    "mode": "100644",
-   "sha256": "a11a21144da9d1dc1e12c679a30e3b7b1d789b288c6dade9000c5049a833d655"
+   "sha256": "e174c4361e3f9d35ac2f47cd6819d91abd76e188c2fea467f445ef9deb83be27"
+  },
+  {
+   "path": "docs/user/latex/chapters/11-bruit_en.tex",
+   "mode": "100644",
+   "sha256": "afe109214a55d8622dff1580da1a4230f3595ec1b3aabc4abb06a9969ef96fd5"
   },
   {
    "path": "docs/user/latex/chapters/12-nettete.tex",
@@ -1066,9 +1390,19 @@
    "sha256": "4089066b3eb0e45781a918a83160335b8cd25bd7d327ec73434782d92cdf6150"
   },
   {
+   "path": "docs/user/latex/chapters/12-nettete_en.tex",
+   "mode": "100644",
+   "sha256": "d7f8c1be59c2b6df008b188b4de73c3edc60c9486304c480de86da3567896aa8"
+  },
+  {
    "path": "docs/user/latex/chapters/13-optique.tex",
    "mode": "100644",
    "sha256": "84aac22621b44c67d2987f3626ac197ff72abbc0a7f619306cc4845b444eaf15"
+  },
+  {
+   "path": "docs/user/latex/chapters/13-optique_en.tex",
+   "mode": "100644",
+   "sha256": "61889a9c0c571b154abfe4d913a1fb728c5914ea1772a31e5e897291009c4b75"
   },
   {
    "path": "docs/user/latex/chapters/14-preferences.tex",
@@ -1076,9 +1410,19 @@
    "sha256": "3f3bf1410806eecfe6057b8598cd3c1d21193c3dbe336d576d0170b216f54920"
   },
   {
+   "path": "docs/user/latex/chapters/14-preferences_en.tex",
+   "mode": "100644",
+   "sha256": "38a0e40e57f6affbf6911d2123bcca00e394a2a7f422149bff9a13f7af743aa8"
+  },
+  {
    "path": "docs/user/latex/chapters/15-export.tex",
    "mode": "100644",
-   "sha256": "04afafc8f00dcf71343324c9a62050b1ce7014c09acaa9fe0123c394f6f6ae8e"
+   "sha256": "998176f47aaec2bc3beb8d847db896979f9cff794a16e3b1b814f220eba394e1"
+  },
+  {
+   "path": "docs/user/latex/chapters/15-export_en.tex",
+   "mode": "100644",
+   "sha256": "9e9f20d44d1ea2a1630c0423d49c7295e5930318e761c25f9193626bc713ff69"
   },
   {
    "path": "docs/user/latex/chapters/16-depannage.tex",
@@ -1086,14 +1430,29 @@
    "sha256": "cbf3419c9b5a3f8fab807eacd480befd6b0240f42f1f53c0d66a95c7a6dc7021"
   },
   {
+   "path": "docs/user/latex/chapters/16-depannage_en.tex",
+   "mode": "100644",
+   "sha256": "3c224261f1615a2c3aa4ad5ed72a52669b8c95f54d4fef61d4da079a31d72d0e"
+  },
+  {
    "path": "docs/user/latex/chapters/17-recadrage-geometrie.tex",
    "mode": "100644",
-   "sha256": "4da6db7b88fb9552aeb74476f21d57b193c80420d0c1b78ea4b2895c0a201473"
+   "sha256": "c83fb347ad14e9de5a46fa590c599f8cea596fec877ca134857d9f7a5f2836d8"
+  },
+  {
+   "path": "docs/user/latex/chapters/17-recadrage-geometrie_en.tex",
+   "mode": "100644",
+   "sha256": "b88570298326198157614b551203f34e046ca7c5502c924869187da7608b4d57"
   },
   {
    "path": "docs/user/latex/chapters/18-masques-retouche.tex",
    "mode": "100644",
-   "sha256": "1d35dc690b04420b861a0621db46d1b32ea4c0b93fd3aa64339fc36a55aa260b"
+   "sha256": "5254d26b8c56330ff43c753d58e040da2de7c2b0fa7971856be7e8f70cb5ae47"
+  },
+  {
+   "path": "docs/user/latex/chapters/18-masques-retouche_en.tex",
+   "mode": "100644",
+   "sha256": "aea21e2b69ebd4adb5727ed39a37c94e0429013ecf7ca655c31652916deea071"
   },
   {
    "path": "docs/user/latex/chapters/19-ia.tex",
@@ -1101,9 +1460,19 @@
    "sha256": "96ec7b220158329f783bbb88902773ddd1221a29af2081597f414c18f520cac8"
   },
   {
+   "path": "docs/user/latex/chapters/19-ia_en.tex",
+   "mode": "100644",
+   "sha256": "2bdc16fc130d79499b6e0860dfade671142febf1d6ae46b40fc6e92b87fadd4e"
+  },
+  {
    "path": "docs/user/latex/chapters/20-raccourcis.tex",
    "mode": "100644",
-   "sha256": "ae205368010d05744162b645e238ef02e6b649ba7c1698d025402d242d3bdf69"
+   "sha256": "be3339c15a358c28cc303adc8f8a3ec18ce5ea8d4b63b6d5e53e935b7f52224a"
+  },
+  {
+   "path": "docs/user/latex/chapters/20-raccourcis_en.tex",
+   "mode": "100644",
+   "sha256": "8e45a823506f88a7ccaccb396b8a07da377f7f179f9f205238e01c76fb94175a"
   },
   {
    "path": "docs/user/latex/chapters/21-glossaire.tex",
@@ -1111,14 +1480,34 @@
    "sha256": "40ef1adef14fe31a681927ede9ec0e334daefa79c85ba7e25322e6b697e901a1"
   },
   {
+   "path": "docs/user/latex/chapters/21-glossaire_en.tex",
+   "mode": "100644",
+   "sha256": "5ae0a9b96baa1ffd768ee28eeba321a44b063fe5580b86896972ac6acfe7bbd6"
+  },
+  {
+   "path": "docs/user/latex/chapters/22-assembler.tex",
+   "mode": "100644",
+   "sha256": "f8fd723d32579c0427841231c9d03671a83fbafd749d8984f0932ca39502f803"
+  },
+  {
+   "path": "docs/user/latex/chapters/22-assembler_en.tex",
+   "mode": "100644",
+   "sha256": "b2207f06b1b6a0826d8c96a0c19e858a01958fb5dfadc39841da264e2bfa4b84"
+  },
+  {
    "path": "docs/user/latex/compile.ps1",
    "mode": "100644",
-   "sha256": "28dad41245512d330f2c2d3c7cd2a57f723e3e1593f4a60874a1b3d91dd1f991"
+   "sha256": "5f4d43c5f5dc0a387ff7a2a558082e48f53d1c5d44747c2545a3ba4f07150656"
   },
   {
    "path": "docs/user/latex/ipr-livre-utilisateur.tex",
    "mode": "100644",
-   "sha256": "b80176a998e25830e6e7342a1e30811ab4549e64bbfe5ad8a0f6dbbb248c75a0"
+   "sha256": "9e6609a6eb75f27239e134ce129ada0514af5e290813b0036318c0dd8435d253"
+  },
+  {
+   "path": "docs/user/latex/ipr-livre-utilisateur_en.tex",
+   "mode": "100644",
+   "sha256": "bbc7b67fd3dddff8a99477e7eec84d671ec074786035637a8b1e69d4a2f789c6"
   },
   {
    "path": "licenses/ADOBE-DNG-SDK.txt",
@@ -1161,6 +1550,26 @@
    "sha256": "2beb898d522eeb71b807b07ba6175f1d8fad161bc15a064dc2766dc9a0ce54a9"
   },
   {
+   "path": "licenses/directml/LICENSE-CODE.txt",
+   "mode": "100644",
+   "sha256": "fd532481d828e13a0b13ccb598e02338a3617740675a862ee6bdc1541b68e93d"
+  },
+  {
+   "path": "licenses/directml/LICENSE.txt",
+   "mode": "100644",
+   "sha256": "5ebf0876ab82ebe7cbdd34c4bd89f9fd2adf65ec8ba3236066f85b281ae8ea2c"
+  },
+  {
+   "path": "licenses/onnxruntime/LICENSE",
+   "mode": "100644",
+   "sha256": "2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c"
+  },
+  {
+   "path": "licenses/onnxruntime/ThirdPartyNotices.txt",
+   "mode": "100644",
+   "sha256": "e9e90971a8e75a9a8ac0c6412e29c1202d079998389915aa485f46c816c3b4cc"
+  },
+  {
    "path": "packaging/README.md",
    "mode": "100644",
    "sha256": "6ba325f343e8f6ddf72edd0f9c8d408ef7d88c6c5166464b5be66123c541f2cb"
@@ -1168,7 +1577,7 @@
   {
    "path": "packaging/arch/PKGBUILD.in",
    "mode": "100644",
-   "sha256": "ee893cc617f4cf938098f702b5d38387c83fad1c27876938480c76831862246b"
+   "sha256": "8b5f86ed95f27f9d471b8aee018efd8a33bc88d4de82134b5f965c5d9eab4d6e"
   },
   {
    "path": "packaging/delivery-targets.json",
@@ -1178,12 +1587,27 @@
   {
    "path": "packaging/main-allowlist.txt",
    "mode": "100644",
-   "sha256": "40346cdc88d51c013c60c5960ec4d91a6f92354f0e4c38eed15d58573c3d6500"
+   "sha256": "592e52aa8162c111607cbc4e8beb5d34591da699944a3b18bbdc1c7fb8f2c59c"
+  },
+  {
+   "path": "packaging/neural-model.json",
+   "mode": "100644",
+   "sha256": "b833b8823ca13629e04ca5b4aeadf5705c9e2b779e456fea42b479032ec17b10"
+  },
+  {
+   "path": "packaging/neural-runtime.json",
+   "mode": "100644",
+   "sha256": "b17c4bec2298489220051b3c68ba7efce6ce26ac115d40f7e25670f8a6dae85f"
   },
   {
    "path": "packaging/profiles-index.json",
    "mode": "100644",
    "sha256": "7c1051f6e2bc3943b7c1dbe4da229694455681b8875a346c99279e555edb733f"
+  },
+  {
+   "path": "packaging/segmentation-model.json",
+   "mode": "100644",
+   "sha256": "add063f10d8f41269b10e381688024199009c85cf4fdbe14e3ad2e7562c4fcb1"
   },
   {
    "path": "packaging/windows/ipr.iss",
@@ -1208,7 +1632,7 @@
   {
    "path": "scripts/build-windows.ps1",
    "mode": "100644",
-   "sha256": "f682d4f25ede243b12c08a25ead5b5ec285f6be880986a58f88902d2fb6b6c64"
+   "sha256": "2b22d896b68b2692b301a0046b8dbdb8ee5d7c924ebfeac92db5f95aaf40888c"
   },
   {
    "path": "scripts/build-windows.sh",
@@ -1223,7 +1647,7 @@
   {
    "path": "scripts/ci.py",
    "mode": "100644",
-   "sha256": "1c94c6b7d574b1b2916fae6b0bfe1a5645de78d1b05ca334a3ced507bd71e03b"
+   "sha256": "77de31b2734b9fd3aa44d677e738631f447e7859ff0cefc82f36016be0d17ab6"
   },
   {
    "path": "scripts/ci_documents.py",
@@ -1238,7 +1662,12 @@
   {
    "path": "scripts/github_build.py",
    "mode": "100644",
-   "sha256": "97031fd3746a2a5ec88e0697c5c621a82e3855e48d968203633b8850050a4f97"
+   "sha256": "9de98c3d5b2e1d1bea1212a65361148d3c49a62fa31037b6eea7852d6f083225"
+  },
+  {
+   "path": "scripts/neural_assets.py",
+   "mode": "100644",
+   "sha256": "e98ddd3d41ca92942c412da5f14dbdf0baaad578727cdf4ffd16ee38310af62e"
   },
   {
    "path": "scripts/package-windows.ps1",
@@ -1273,12 +1702,12 @@
   {
    "path": "src/README.md",
    "mode": "100644",
-   "sha256": "2a7c241b85af69d14e116bf74cdf1a1c36c5321c40325af4eb241bbf48c9674d"
+   "sha256": "815c2d4f838dcdb1d8a66dfdb0abaac3bf039829d9b33d5518ebba6de50cea1e"
   },
   {
    "path": "src/app/UiPreferences.cpp",
    "mode": "100644",
-   "sha256": "97baf672a29061bae8afc7a60ec1bb609f1c2a36c2f68b72b3bdc2b3e896b69a"
+   "sha256": "6d79155adcebc45e7b30b2c24b64d3f6027e79f1970a0cbfaafdec0126bca6cb"
   },
   {
    "path": "src/app/UiPreferences.h",
@@ -1288,17 +1717,17 @@
   {
    "path": "src/app/main.cpp",
    "mode": "100644",
-   "sha256": "13b21b75bae5d538897cdcc31b726bf986fc4848cb87773820db8e63e872a5d5"
+   "sha256": "4b8dbf8cd4ce1982b8c4601905dd638b75a649e99c175baed7cdeb6a50b8ccb6"
   },
   {
    "path": "src/cache/DecodedImageCache.cpp",
    "mode": "100644",
-   "sha256": "2103a15c663df8ef8f39079940fb3c4587ec84f8d6f3282bd96e360b596f1610"
+   "sha256": "98428756b424ee48c885a44fe4b688a15428784271a6fb5e6c00ba5415e2437b"
   },
   {
    "path": "src/cache/DecodedImageCache.h",
    "mode": "100644",
-   "sha256": "8e6f47a84aa79144c6a564f104f25cde77c133df08e466d9722953cf3d86c161"
+   "sha256": "bad6a477b6b257286c816dc8b109a76a6c4056b747be195dde757992cc5def19"
   },
   {
    "path": "src/cache/ImageCacheController.cpp",
@@ -1313,12 +1742,12 @@
   {
    "path": "src/cache/RenderStageCache.cpp",
    "mode": "100644",
-   "sha256": "44523bd762ee2b1c378955a959d242363554e9780c683fb2ca266f9c32317ed5"
+   "sha256": "7f710cb937160f1cc66181199de3ec0959614bda78c8703e804e27cfa243ae0b"
   },
   {
    "path": "src/cache/RenderStageCache.h",
    "mode": "100644",
-   "sha256": "0eb0d3021aeef85ac128c3d8121d2fa3be44a923f6ad2f76d5a226b34ee1f851"
+   "sha256": "3dbbf59294c6cd1d482eddfde610fc0ac3855f0b8908fd6cf442409de7b4a591"
   },
   {
    "path": "src/cache/SystemMemory.cpp",
@@ -1333,32 +1762,32 @@
   {
    "path": "src/core/ColorAdjustments.cpp",
    "mode": "100644",
-   "sha256": "b9aeead836551e4a9284037910462acaee85e02a9681c4dc51668f70db53a023"
+   "sha256": "cc469d7b261988507d68d5fb73052ccff6fba4217bf7a177bdfb39937a9e4977"
   },
   {
    "path": "src/core/ColorAdjustments.h",
    "mode": "100644",
-   "sha256": "b88b7e3c3934e76735f8ff442d4075ca52e840613b6bd275cfa093cabfe668bc"
+   "sha256": "be0b9f76eedbd47c5832b68b4ad86b3a2a071d4ef330db4051102133f9f06f31"
   },
   {
    "path": "src/core/ColorGrading.cpp",
    "mode": "100644",
-   "sha256": "e34736843c6f20c085fe24be9ded7d944f25451aec2b089f82cacb275c0274e6"
+   "sha256": "2417b708fb294ff1f305dee7daee3b078ab3fd85103c34db29f2b987594cb4cb"
   },
   {
    "path": "src/core/ColorGrading.h",
    "mode": "100644",
-   "sha256": "97122b6e9cdfbf81461dcf7f729fb93d0c09f48648bb03fabbcac9357ef51515"
+   "sha256": "50e4d8515405a723c5672383f727e6db955be9fe09afcb44d6f5a6c6ee3a251e"
   },
   {
    "path": "src/core/ColorMixer.cpp",
    "mode": "100644",
-   "sha256": "e770c3aee7c92111369b8ede08aa78b553e836fb294f4068af67e130aa3e961c"
+   "sha256": "0c1c28f6a01c337121a381fe750d951cecf76afaf45ad301d2f1186f3eca580b"
   },
   {
    "path": "src/core/ColorMixer.h",
    "mode": "100644",
-   "sha256": "354ae2e498ffc56eb519ade68cf7afc0b8ec97563830cea8e19dac45c43a245c"
+   "sha256": "32533c345ae2fa56eb769e755f1524e3930744084eea9f816214f41c5d70e81c"
   },
   {
    "path": "src/core/ColorMixerModel.h",
@@ -1368,62 +1797,92 @@
   {
    "path": "src/core/ColorPipeline.cpp",
    "mode": "100644",
-   "sha256": "5f3c52de8fbc1a502128308c57b9f591f38da4deab5d4477ddf3db2fa39e2ceb"
+   "sha256": "41f6b7be64188ada3ce8c70028629c476b2369468d37b52e399baa5295e3cdca"
   },
   {
    "path": "src/core/ColorPipeline.h",
    "mode": "100644",
-   "sha256": "7a7f7d98590e0a54ff96914fb444e07537a97113b3eb7465ca9055616c912fec"
+   "sha256": "f43a32e63e722c6163b31cb0cc45366eedd2f02a43fb5afaf002086165564d0b"
   },
   {
    "path": "src/core/Contrast.cpp",
    "mode": "100644",
-   "sha256": "1c3a09dac388b464770fcca95c764816ffc48b82a0272382d7aa8e18810ea9f4"
+   "sha256": "3d83c2c5a535d5c00bee4a99d2da2e439e5963b0c036eadea3862e1f44f5ddca"
   },
   {
    "path": "src/core/Contrast.h",
    "mode": "100644",
-   "sha256": "11f0464302410c3fcbbd55721f528c05df44d1c10b4016a158e0bee12e85c21f"
+   "sha256": "179bedf72a2d7b93a17517e93defbdf3fbfe087b5ee9b3eccc80b10253523a7c"
   },
   {
    "path": "src/core/Dehaze.cpp",
    "mode": "100644",
-   "sha256": "1e6a2c320de5c4dd5f51921bbbceba94da38490e2ec1122b93b30099fb3e2353"
+   "sha256": "6213796ec5da295f9278f0f2a816b79a709c18d0f9d29b09655c97356b384ca5"
   },
   {
    "path": "src/core/Dehaze.h",
    "mode": "100644",
-   "sha256": "0faf9c79cc1c8c0e9ac1bc40da5a98e03224696ec79c3fdecadf2256c2d1c60e"
+   "sha256": "a43ca42a04d34ac5789c1f49bb3aa3401983db80ea7e82ca29b94c276fb3043e"
   },
   {
    "path": "src/core/DetailProcessing.cpp",
    "mode": "100644",
-   "sha256": "e428c11ef767a63b3fddc0fe67a21434d37dfdbd80c0bc8f7328d1c45cc5dd6e"
+   "sha256": "2184cd09b5676ab84a8a6c8f8fe521734ec87ca35684256c7e77d1dbde90edf3"
   },
   {
    "path": "src/core/DetailProcessing.h",
    "mode": "100644",
-   "sha256": "a3d44e0cad0ccb79825a46a66046f4402fb3337fb7144d64a82bfecd166e0946"
+   "sha256": "9d1043457d12cf621ca69a340a031a48879e90a69b0667ba1d11896bb839e4cd"
+  },
+  {
+   "path": "src/core/EditHistory.cpp",
+   "mode": "100644",
+   "sha256": "c42e40dfb915c3760bb7d232f96e97b0ef07bec820ce8775cd71a5aaa1e06987"
+  },
+  {
+   "path": "src/core/EditHistory.h",
+   "mode": "100644",
+   "sha256": "1b5dff5bd9bc940a136efa42d64898feb626e6875a8a71e952698a85d067b26b"
   },
   {
    "path": "src/core/EditRecipe.h",
    "mode": "100644",
-   "sha256": "e5aabfd9a1197db128b92f079b5842148198b1673d8237bc91914f85de76059c"
+   "sha256": "0b713db95cae744537b9d499c30cde4c11a9ccbe0358733749e2e41e74d1cd37"
+  },
+  {
+   "path": "src/core/Exposure.cpp",
+   "mode": "100644",
+   "sha256": "3ad216a013f535a234397a73036de8739978f29404ce23e53c49395eb0fe5bad"
+  },
+  {
+   "path": "src/core/Exposure.h",
+   "mode": "100644",
+   "sha256": "bf919eb53efa8e5eb1fe419cc019299e2689c750a4dbb313aea429c1e39ee0e4"
+  },
+  {
+   "path": "src/core/Geometry.cpp",
+   "mode": "100644",
+   "sha256": "d4522695ee9aa39b5bdb4f472bc2411555836c77571acfc09040d6f648abdd2e"
+  },
+  {
+   "path": "src/core/Geometry.h",
+   "mode": "100644",
+   "sha256": "ff293570589b5cf16cd7de142752045a62d568c1345af4a4ee3c1aed3776d6de"
   },
   {
    "path": "src/core/Grain.cpp",
    "mode": "100644",
-   "sha256": "050d9711512fd4f6b377de138c694dc8f89b8f84874d0d631a7ccfc4080e5478"
+   "sha256": "954aff3561b2ae32fb9bbc6ce8158fce660b86e034964cfaf69e060165ecd153"
   },
   {
    "path": "src/core/Grain.h",
    "mode": "100644",
-   "sha256": "d16c40a60217de50135c934996626e9b91fff2dcbe869108909020b273ed8ae7"
+   "sha256": "9e350c5f6eea1bb3d8be4e210eb86f07dbb7fe00e44b56cb9777149adb9c0023"
   },
   {
    "path": "src/core/Histogram.cpp",
    "mode": "100644",
-   "sha256": "0a710a68b9b15ca1bb7fe3f85a710591f369db1debd2ac9ba50b5d760232c195"
+   "sha256": "41bf9720cbc977818f1f211119a5c9ba1c2e67ab596ea609557ae20aa7631abc"
   },
   {
    "path": "src/core/Histogram.h",
@@ -1433,17 +1892,17 @@
   {
    "path": "src/core/ImageExporter.cpp",
    "mode": "100644",
-   "sha256": "c1be1b2d5fd659e95b16d9068616e408f5c995108c9da8b863f0ca9948edd803"
+   "sha256": "f94bf1f0f8e32658885528a6b4c786e40cf4bf2d5165e895c7a5688f010f5ac7"
   },
   {
    "path": "src/core/ImageExporter.h",
    "mode": "100644",
-   "sha256": "e0f680080c235df1d717d1a30c39521a2ef430c296874777fd78f07da87c8054"
+   "sha256": "3365264c71f2bd41168cdbc71d8680984e38c581be14996db6a2ec94a7e066ae"
   },
   {
    "path": "src/core/ImageImporter.cpp",
    "mode": "100644",
-   "sha256": "6cb5a24aaa7c6a6e16c42f984d4f72e91962e5b2c689f4e04e333605b5bd7c81"
+   "sha256": "8067374b515d65689d90e8d00dfef0c93dde23e73cf3c24c638dc913ef34e2cb"
   },
   {
    "path": "src/core/ImageImporter.h",
@@ -1458,67 +1917,127 @@
   {
    "path": "src/core/ImageMetadata.h",
    "mode": "100644",
-   "sha256": "2ad372e79c430ca10f17b0a7065426c6a5b84cf6c9b409d78b354604df03cf6b"
+   "sha256": "2b08128867a94899f2ec98fd7dd1419dd2b4cb96978e2bcf5e6d159ef4d3bad2"
+  },
+  {
+   "path": "src/core/LocalAdjustments.cpp",
+   "mode": "100644",
+   "sha256": "9bc879545b5d5c9b8631fa6e1c1c10c18781a9d8f6a86cc6047ab5521a544ddf"
+  },
+  {
+   "path": "src/core/LocalAdjustments.h",
+   "mode": "100644",
+   "sha256": "de4e9ec5acfc5a9a3a36190ad4ff88cb3d2091a7a7bacc724a36980f131e69fe"
   },
   {
    "path": "src/core/LocalContrast.cpp",
    "mode": "100644",
-   "sha256": "17eee792c48a2af04f09dfea40cb41e047d5a98a1b33b3504ec685f81b14e652"
+   "sha256": "0458a25645b4994cef795af9087bd73acb564cbaba644268fb83ab51a61c428a"
   },
   {
    "path": "src/core/LocalContrast.h",
    "mode": "100644",
-   "sha256": "c365a197380a46f598466a52b664269e7255cff612653b5b9ea853aba6b7eb63"
+   "sha256": "71980db16ee85ebcb7f8895e02f0ecfbbfebb411081826f72c5e76a6df342ed2"
+  },
+  {
+   "path": "src/core/LocalValues.cpp",
+   "mode": "100644",
+   "sha256": "488770e4104aaa1fedadd69ff9bf2c16bbd92f54f93c7c50f2941c795a7cf2df"
+  },
+  {
+   "path": "src/core/LocalValues.h",
+   "mode": "100644",
+   "sha256": "3dd13ecdc0312a7a54579e167ab34a64bbc51b6964e2945f0920e8fbfcb95bb0"
+  },
+  {
+   "path": "src/core/MaskAssets.cpp",
+   "mode": "100644",
+   "sha256": "d3ec5bb818905a54305ca5543895de8ccc0e4787f56b4563d599ac44b074c9ce"
+  },
+  {
+   "path": "src/core/MaskAssets.h",
+   "mode": "100644",
+   "sha256": "217861623aa0e9842ac7dd9d39b83af395a0f791f46d6436436fcbdfdecd3a40"
+  },
+  {
+   "path": "src/core/MaskRaster.cpp",
+   "mode": "100644",
+   "sha256": "875d69ef6a1c64f5a9b34c73cbc96386ce1c795877b93737209e971fc43b7b4f"
+  },
+  {
+   "path": "src/core/MaskRaster.h",
+   "mode": "100644",
+   "sha256": "fd8ca9db6898b2c56cecb87eefd4d461887bbd0213e4b244edc92843e57cabbb"
   },
   {
    "path": "src/core/PerceptualColour.cpp",
    "mode": "100644",
-   "sha256": "636707e2181c90c2136f3a72e0c9a1e778ec326f7bff1ca646e1f9c2fb5c7de7"
+   "sha256": "d200505d5a0a2607853162bddcbb09fcd0b31725c47d853eadee0d7df325fcb9"
   },
   {
    "path": "src/core/PerceptualColour.h",
    "mode": "100644",
-   "sha256": "18db357636bd3f8b2a520ef843afd5422084bbd0370c4c34bddc4437c6ec5fb5"
+   "sha256": "304cd11eea7f2ea6b316fd778401991c5cbca8daa6b77279ff8498446ea744b7"
   },
   {
    "path": "src/core/PointColor.cpp",
    "mode": "100644",
-   "sha256": "9d6ed7ce25d4abadbdb97c3c7d06db0fac63f980c7935a5e0165ccfdbeab1016"
+   "sha256": "0f5479b7f6cde6afdd61de111f6eeddb0f23e9235483f08a56752135a987626c"
   },
   {
    "path": "src/core/PointColor.h",
    "mode": "100644",
-   "sha256": "fc9cf4067463a8bcd80ede081afede2bc636ea0ec1ad4e3991e73ee45679250b"
+   "sha256": "c32c76d32c375634ce46bffe4f0900dc8725459bf7d03efe38a81eb34f58d3ef"
+  },
+  {
+   "path": "src/core/RecipeCodec.cpp",
+   "mode": "100644",
+   "sha256": "69e8fd3bcba7cc923047228b57a39601d0b627f00629ea709453a800868a8d2a"
+  },
+  {
+   "path": "src/core/RecipeCodec.h",
+   "mode": "100644",
+   "sha256": "88ac12f193da469a216519fd28b834de491f7f7b23fefa62ab7b5cfd64747985"
+  },
+  {
+   "path": "src/core/Retouch.cpp",
+   "mode": "100644",
+   "sha256": "d2cc4536690731844cc459dad04b9f6906c3ee8366e5e999964115a70c3661ca"
+  },
+  {
+   "path": "src/core/Retouch.h",
+   "mode": "100644",
+   "sha256": "0e3ec11f8bdd46f697add0a5a6cdda0f0664c12931f03f8c8c8934e7e5e5b1c1"
   },
   {
    "path": "src/core/Sidecar.cpp",
    "mode": "100644",
-   "sha256": "5f7a9510b47048fb08983913943828349d1246a3ade7983030de811607dcd7ff"
+   "sha256": "b5c0e50286665a4c2c71d76b74dab5b3db15c04f03a2e0bddb8e7655e09856c4"
   },
   {
    "path": "src/core/Sidecar.h",
    "mode": "100644",
-   "sha256": "04f6302e1f18db813103f52a385f307fc9de0d6a1f1f132cb0b687bb360f008f"
+   "sha256": "5580daef5ea77feaa05689a61eb551254b927832621140dc253c1dcdf22621ef"
   },
   {
    "path": "src/core/ToneCurve.cpp",
    "mode": "100644",
-   "sha256": "85d1fb04f89a8d54cbafaa108e2414e327ba5f018a81335064ea76d1357498b4"
+   "sha256": "830a5483a4040f01b5e8553c7466ebfe16b48031bc705127dff94c64203b7704"
   },
   {
    "path": "src/core/ToneCurve.h",
    "mode": "100644",
-   "sha256": "deb98e44f21fa7182652c53c24d48d072443800685733ebe7038a3c4af10b775"
+   "sha256": "1168085fa84c49a7ffdbd67699c64aa002138eda81be340fe67038e83914551b"
   },
   {
    "path": "src/core/ToneRecovery.cpp",
    "mode": "100644",
-   "sha256": "3e08b02cc6ae5e5a4d724ca3eb418c59f0fcc532a15adc2a520fe7281a104c50"
+   "sha256": "48fb77e6dc8ea0afbd5bd20c300fb60b0fe042df2989151fc39048942d70c288"
   },
   {
    "path": "src/core/ToneRecovery.h",
    "mode": "100644",
-   "sha256": "7baa26b23e8ee2461853905ca98149fcd2564aeaa6d737b19fe9502eb4a4d13e"
+   "sha256": "8eba2c9a5869cceb621974c77766d1c729f0772585e7c2cf1fe36332252849b5"
   },
   {
    "path": "src/core/ToneRecoveryHighlights.h",
@@ -1533,22 +2052,22 @@
   {
    "path": "src/core/ToneStatistics.cpp",
    "mode": "100644",
-   "sha256": "aba0d01942c90341c8ca1bf60ce7a58de23ed81b3eeeae56daaa9c629751adbf"
+   "sha256": "9c3b665b71932ac743ca20c88fa040f6b72fc46bcf7081aee0b14e51da7f9d2b"
   },
   {
    "path": "src/core/ToneStatistics.h",
    "mode": "100644",
-   "sha256": "8a79827cf07cb3b4c604ff5049616527b7ef8c482a6b579cb3512205861ab4de"
+   "sha256": "ca0d2ce38811ed61f498fa07622c80d416eb46eb8baadea104c6845a6d65f5ad"
   },
   {
    "path": "src/core/Vibrance.cpp",
    "mode": "100644",
-   "sha256": "266c5dd972b7fef3dd567611605ac39e031ef21427bd2db87a73013ac161d318"
+   "sha256": "98621fc914ab5fa7a4e7f5bf66a1b4035ce6a7e1e19c7133d6723dc7a1501f55"
   },
   {
    "path": "src/core/Vibrance.h",
    "mode": "100644",
-   "sha256": "fde7740dc38b75cf2b966d9e3a92bc1ffaed137cef7ed0d96ec37eb0187f1280"
+   "sha256": "d989324dcd47b69f998538a31b2944a344b0a1f8c18b5dfb2b93369693a21680"
   },
   {
    "path": "src/core/VibranceModel.h",
@@ -1558,27 +2077,349 @@
   {
    "path": "src/core/WorkingColorSpace.h",
    "mode": "100644",
-   "sha256": "516f1882cf462bfdd1a258b587d147519fd72ef9938610b5a105290699ce1898"
+   "sha256": "ab0e860e22211f34993c1b0a27e7678a671a095eb1b186f7d4ae5f12e18e7476"
+  },
+  {
+   "path": "src/detect/GuideRefinement.cpp",
+   "mode": "100644",
+   "sha256": "e47763d4f57585cf805edac0d24c64f164f5a3391f5f13dc1a07b7b734c54052"
+  },
+  {
+   "path": "src/detect/GuideRefinement.h",
+   "mode": "100644",
+   "sha256": "fe8a74278c720b710cb3ae66fa5f64160cd21eba821270ffdd2ff779bd99b3a3"
+  },
+  {
+   "path": "src/detect/LineDetection.cpp",
+   "mode": "100644",
+   "sha256": "9bad6829cfc3e86114d58c19ab35fa5c63d0d266d3343c8b86fdcecf812448ed"
+  },
+  {
+   "path": "src/detect/LineDetection.h",
+   "mode": "100644",
+   "sha256": "58f96833adeb04afb62c9172d1743091ce536963963fae7ff7344d1fa1912a2a"
+  },
+  {
+   "path": "src/detect/Straightening.cpp",
+   "mode": "100644",
+   "sha256": "0933bdb8930a39e285a6240a545c42093c440989a7d57f103e75321890818f33"
+  },
+  {
+   "path": "src/detect/Straightening.h",
+   "mode": "100644",
+   "sha256": "3432f0f756e1c388d032f50cb3fce8c5ae22c6ce3da7a380dc0e50e8a3d4bd77"
+  },
+  {
+   "path": "src/editor/AdjustmentTable.cpp",
+   "mode": "100644",
+   "sha256": "bf8c423c07dbaa27d5cd3eb030260de22bd8c5f7564e1c58ca923b1478d039f4"
+  },
+  {
+   "path": "src/editor/AdjustmentTable.h",
+   "mode": "100644",
+   "sha256": "61ecee305d5364cf0a917c745cc89ff908a98b7a1ebe3a11da8c98d9cbc8e0b4"
+  },
+  {
+   "path": "src/editor/DetailTiles.cpp",
+   "mode": "100644",
+   "sha256": "367fed25f14ed3ccb4da309e5159e6a0beadac9b5a406adb226c2840231b76b1"
+  },
+  {
+   "path": "src/editor/DetailTiles.h",
+   "mode": "100644",
+   "sha256": "d86cea0946f498d9b2b27079dc066075675ab85f22ef21920a12f5542730b49b"
+  },
+  {
+   "path": "src/editor/MaskRefinement.cpp",
+   "mode": "100644",
+   "sha256": "f179607fd8e3da217a4ec83bd253bbbaa43e17bad5009580725c373eee22ed67"
+  },
+  {
+   "path": "src/editor/MaskRefinement.h",
+   "mode": "100644",
+   "sha256": "704cb44731f410b9450abfca55268d4c50911b4d0352dcdad074d85b6ec6e15e"
+  },
+  {
+   "path": "src/editor/NeuralDevelopment.cpp",
+   "mode": "100644",
+   "sha256": "6e4d34497e7e8fd271033eb6e63c03298d38fd4825162326c0d3b30ee497550c"
+  },
+  {
+   "path": "src/editor/NeuralDevelopment.h",
+   "mode": "100644",
+   "sha256": "e82efc753cb2cd1eea8433f606272db511af3beb51c77064f8f00e0aaf70825a"
+  },
+  {
+   "path": "src/editor/ObjectSelection.cpp",
+   "mode": "100644",
+   "sha256": "80dcd6aa23913fc3751ca1b65f5f4e29685a18383bed4252126809df7aab2e67"
+  },
+  {
+   "path": "src/editor/ObjectSelection.h",
+   "mode": "100644",
+   "sha256": "2ec264760a2f59496d23f8e618a7e3dc7bfc080f36a47c80eff4ab1e2609db16"
+  },
+  {
+   "path": "src/editor/RenderChain.cpp",
+   "mode": "100644",
+   "sha256": "09403455c7283733322f39ac956b9ca2d384fd7b7dd04f248259a3bed995bf8d"
+  },
+  {
+   "path": "src/editor/RenderChain.h",
+   "mode": "100644",
+   "sha256": "498bd991fb60e27402d1af59c54c69dc509e941fa229601689a7e04c0d7bf0d8"
+  },
+  {
+   "path": "src/editor/SegmentationModel.cpp",
+   "mode": "100644",
+   "sha256": "fc595712c741d1416b27effad2e8dbc6c1b936a73ccdfdb49055dc7f98b69849"
+  },
+  {
+   "path": "src/editor/SegmentationModel.h",
+   "mode": "100644",
+   "sha256": "abed73e3a6ec1bc3fb73ac47922e7a0cc2ad47408b27019db2f31ee18a3358f2"
   },
   {
    "path": "src/editor/imageeditor.cpp",
    "mode": "100644",
-   "sha256": "74e66ab75986df8aa93a2bf4d67373af5047ba94c5afb3561c6769df4039f19e"
+   "sha256": "5542cfcb6c38a4991df7fd6a8c67baee15ea68b079c06bd3b6b120b408f32c13"
   },
   {
    "path": "src/editor/imageeditor.h",
    "mode": "100644",
-   "sha256": "71ee161b43cc4d1cd7c59b137a6757760e3c0d8ce0b4aa4bfa9861485e44567d"
+   "sha256": "3d6dcb7d9fa72da9d07fdf81943839f43d056da9d4c779d105a128defc65d265"
+  },
+  {
+   "path": "src/hdr/HdrJob.cpp",
+   "mode": "100644",
+   "sha256": "b3d5362145310aea4a5295d904a51e4efe1285e4ce99a92fc76e53e7851fa0cf"
+  },
+  {
+   "path": "src/hdr/HdrJob.h",
+   "mode": "100644",
+   "sha256": "baf6c39056899caf39e9903a26ffde0d0e1a31fda05a9d33bda7f72fd2eb66f0"
+  },
+  {
+   "path": "src/hdr/HdrMerge.cpp",
+   "mode": "100644",
+   "sha256": "11f21475a4ac25e8bedb6806bf8427a7e076340b6860f9cbffddde8d1120260a"
+  },
+  {
+   "path": "src/hdr/HdrMerge.h",
+   "mode": "100644",
+   "sha256": "86f28240980e805bc3da31e3a97763c3e5c48954d5fb6b7dc268d6d256015489"
+  },
+  {
+   "path": "src/image/Analysis.cpp",
+   "mode": "100644",
+   "sha256": "dc1c851bdb6ee07118cc5220f3228670d212acad795dc39fe689696fa0dea7e2"
+  },
+  {
+   "path": "src/image/Analysis.h",
+   "mode": "100644",
+   "sha256": "30f339389f9bb55030c3a67286993e31377d0fff5d493cbf375c021564f791d7"
+  },
+  {
+   "path": "src/image/Arrange.cpp",
+   "mode": "100644",
+   "sha256": "9b21dffa9874ea5ba427a0b52c87b04ee721198b4bb12b1b61c3c89e370d2bf5"
+  },
+  {
+   "path": "src/image/Arrange.h",
+   "mode": "100644",
+   "sha256": "17541dec5a430ac8ac2b143a163b3a8acfed181e3c6ea65ad75bdc02ac36e62a"
+  },
+  {
+   "path": "src/image/Filters.cpp",
+   "mode": "100644",
+   "sha256": "c8bb09ef37cf7cefe4117a91706791d6c8f7531efc62e3ebfc08b7e00c13b8f0"
+  },
+  {
+   "path": "src/image/Filters.h",
+   "mode": "100644",
+   "sha256": "048f32d4b6b146bf72437939deb3ad858e796a0c11ad89b1d94dd7c6ba1c5d9e"
+  },
+  {
+   "path": "src/image/HalfFloat.cpp",
+   "mode": "100644",
+   "sha256": "7385248fa9202d790c2b686d6c8ce3bd13184598e0a47c13f8dbab8d38fd7c8a"
+  },
+  {
+   "path": "src/image/HalfFloat.h",
+   "mode": "100644",
+   "sha256": "b3460c0858bdea15703a2f53b528de59a38066a20db45d15da91a9ca8727298a"
+  },
+  {
+   "path": "src/image/Image.cpp",
+   "mode": "100644",
+   "sha256": "c8260879b8910dd151d53d498f5ff027a840edcf8cfebdf3a8f5ecf4114955ab"
+  },
+  {
+   "path": "src/image/Image.h",
+   "mode": "100644",
+   "sha256": "1b67146fb023f9288cae65ef783f925fb1837ea965f8a928067eb775ab9c8fd0"
+  },
+  {
+   "path": "src/image/Neighbourhood.cpp",
+   "mode": "100644",
+   "sha256": "93ac0badb2ade6efd767da2275353afe05bcaab71bf649e81e955a8659d74a02"
+  },
+  {
+   "path": "src/image/Neighbourhood.h",
+   "mode": "100644",
+   "sha256": "adfc732fc506e43ef29c29d547edaa4fc46c2b65431f1a6132da11892ca7429a"
+  },
+  {
+   "path": "src/image/Parallel.cpp",
+   "mode": "100644",
+   "sha256": "181935efae157fd31bf65263a6401de766a842c43737cc013b94bcd1c78a19ec"
+  },
+  {
+   "path": "src/image/Parallel.h",
+   "mode": "100644",
+   "sha256": "8db77a76f14e909315e22a83a541562b7d30699dc55b1f048d0a019e7333ce54"
+  },
+  {
+   "path": "src/image/Pixels.cpp",
+   "mode": "100644",
+   "sha256": "c8d3d9e6b4722d3bd0c75afa28fa7c1f5d5d3b8e7dc5b706fbb1ea2171338464"
+  },
+  {
+   "path": "src/image/Pixels.h",
+   "mode": "100644",
+   "sha256": "35d565a575632523a4f74c91625a54f540f5b78df4246b1167c2c39dfc5f9c9a"
+  },
+  {
+   "path": "src/image/Random.h",
+   "mode": "100644",
+   "sha256": "b118dc6a1caed905d4720e3e37d4dcd46bf79204ebcdd7764685926faeafcb1f"
+  },
+  {
+   "path": "src/image/Resize.cpp",
+   "mode": "100644",
+   "sha256": "afa7f51bc506c1120ec9e8dbcab0195866b12b9094f6be1c7da8faf835fe29f7"
+  },
+  {
+   "path": "src/image/Resize.h",
+   "mode": "100644",
+   "sha256": "0db67aef7744e0c68859621e136313018c90b57a04d1a5968f9afb44dea199b7"
+  },
+  {
+   "path": "src/image/Types.h",
+   "mode": "100644",
+   "sha256": "5dc1d262a2f6f7c0c542034f0fb23c6496e157a10cbb433e6031ff3c4bf1b676"
+  },
+  {
+   "path": "src/image/Warp.cpp",
+   "mode": "100644",
+   "sha256": "ff6b94d04b0cef127d9a8a7277fe98a33e3ca6900ba56faec168b42dd245f804"
+  },
+  {
+   "path": "src/image/Warp.h",
+   "mode": "100644",
+   "sha256": "ad949cd33cc71fede7cfb8dccd92c8ef7dec8a5e22a60529d04a9eca61db20df"
+  },
+  {
+   "path": "src/neural/CMakeLists.txt",
+   "mode": "100644",
+   "sha256": "4ce00182570fcf2b58989964e9ea95f630f3d722e3ed1b3b7ca313311acb5109"
+  },
+  {
+   "path": "src/neural/GesturePrompt.cpp",
+   "mode": "100644",
+   "sha256": "baa87912ecc112d7d8951f2177887aeab16fefe5623d623c269ef9d58cb35add"
+  },
+  {
+   "path": "src/neural/GesturePrompt.h",
+   "mode": "100644",
+   "sha256": "31ce4bb0b2105aa129d62375c7fafcf80d1d0c4075ccae859430dbd7345b6c23"
+  },
+  {
+   "path": "src/neural/NeuralRawDenoiser.cpp",
+   "mode": "100644",
+   "sha256": "c4aaae736cfe1743e61ca1ea351d926207d35f4bc76d3198b1919cf12584cff4"
+  },
+  {
+   "path": "src/neural/NeuralRawDenoiser.h",
+   "mode": "100644",
+   "sha256": "d460b619cc73c11b55f6359725bf4f1cc1bf04d2e69de24cdab497c36f05c55e"
+  },
+  {
+   "path": "src/neural/ObjectSegmenter.cpp",
+   "mode": "100644",
+   "sha256": "7dabd5adf3d273084d67c920a909c6c86bfabbaee71e14c82705ba0311a2f9e2"
+  },
+  {
+   "path": "src/neural/ObjectSegmenter.h",
+   "mode": "100644",
+   "sha256": "cda805ab730c635dd102dc495bb6f33f719c5d402f1a080f3ebe69f2eac455ff"
+  },
+  {
+   "path": "src/neural/README.md",
+   "mode": "100644",
+   "sha256": "b4315b8ae67d7ad2b8abaac952590347893e803ac6304b9f159cbb31bc2a8892",
+   "source_sha256": "9f9c789bcd2740f973299a5764efdc2b13b79e847434c17b46f2249424480539",
+   "derived": "links_to_dev"
+  },
+  {
+   "path": "src/panorama/PanoramaBlend.cpp",
+   "mode": "100644",
+   "sha256": "640fc4ece06c363e17f90bb52b6a23b604da3df22a98ddbba50a2b965000a9d8"
+  },
+  {
+   "path": "src/panorama/PanoramaBlend.h",
+   "mode": "100644",
+   "sha256": "065145046104cbcda59497737db725520e6f65dc71055790fb9485dcdbcf86b9"
+  },
+  {
+   "path": "src/panorama/PanoramaFeatures.cpp",
+   "mode": "100644",
+   "sha256": "bdfe5610de95cb389914e898c78d1c61bc66056bfc9ed4e68634c2a3e5d416ef"
+  },
+  {
+   "path": "src/panorama/PanoramaFeatures.h",
+   "mode": "100644",
+   "sha256": "90836ec95ef38777931cc37abd695952058770a1663eec7970d11ccb7c0a83e8"
+  },
+  {
+   "path": "src/panorama/PanoramaFill.cpp",
+   "mode": "100644",
+   "sha256": "a89d43d468f6ab67c40e05b89ad4c3b6690a49f79e62566608c84fa84c1e4f76"
+  },
+  {
+   "path": "src/panorama/PanoramaFill.h",
+   "mode": "100644",
+   "sha256": "c4f637cf163f1410f2164100aa53f55fef97b9d4d8c752afdb298602c580e3f5"
+  },
+  {
+   "path": "src/panorama/PanoramaGeometry.cpp",
+   "mode": "100644",
+   "sha256": "2ae5d29f824903705ecaf7f7b7c509593d3d9069f7e4e0818034b9e03b454c46"
+  },
+  {
+   "path": "src/panorama/PanoramaGeometry.h",
+   "mode": "100644",
+   "sha256": "f333b0f011df070fb0e5d05f4f2e631b796cf40a38004a52379aeae0f051500f"
+  },
+  {
+   "path": "src/panorama/PanoramaJob.cpp",
+   "mode": "100644",
+   "sha256": "7c966ff22f5bb8b81cf835f9d709356a473bdda2fc677d4097b7abb999dac288"
+  },
+  {
+   "path": "src/panorama/PanoramaJob.h",
+   "mode": "100644",
+   "sha256": "8f9631dcdd08fe16c453f0f4176661ba0cd1700cd51f7b9c4221691289d07b1f"
   },
   {
    "path": "src/profiles/CameraProfileEngine.cpp",
    "mode": "100644",
-   "sha256": "ee75884d3482ba056062f9a4b49ec5000dc8ed22f2aecd6b18b00085045edbf5"
+   "sha256": "c2ca2617760f310245a71bf7b9a16bb5eac310f214ee987bd5da5c511d3d7fd7"
   },
   {
    "path": "src/profiles/CameraProfileEngine.h",
    "mode": "100644",
-   "sha256": "5ccd2ce25a9a22eece6966f176a8e420e1f8832360c1d388fc2c2406e623e54a"
+   "sha256": "815584612dfc75437e272e22d08d4a180b9e97b9ffe2ea4154a3743b7fac01ab"
   },
   {
    "path": "src/profiles/PreparedProfileCache.cpp",
@@ -1593,7 +2434,7 @@
   {
    "path": "src/providers/GradingWheelProvider.cpp",
    "mode": "100644",
-   "sha256": "1aff37d8ba54d4944b527c74d9d14cd51e8696b71fa344ed59025e07f2e3e00b"
+   "sha256": "f5956d5570deaa7f5e7f27f5be651aa4a6b085a6ff8fdae7cfb29288f0b95c02"
   },
   {
    "path": "src/providers/GradingWheelProvider.h",
@@ -1603,7 +2444,7 @@
   {
    "path": "src/providers/ThumbnailProvider.cpp",
    "mode": "100644",
-   "sha256": "080f4be63974114e915835f68c00382cf08e615d12c6608ccac5c87cef2d3f3b"
+   "sha256": "17403860fcf3209732d2dc099314982705fc4a27051d5a185d4667839befbc85"
   },
   {
    "path": "src/providers/ThumbnailProvider.h",
@@ -1613,12 +2454,12 @@
   {
    "path": "src/providers/imageprovider.cpp",
    "mode": "100644",
-   "sha256": "27bb803d2f60c90710cde4abb9d3669dd7296ed03ae29f5a9fd9c5a4f7ad9d0e"
+   "sha256": "edbdbe68716bc3ad4dada5497cbd755ccf75e094002f72bed934ccb69c3a78e0"
   },
   {
    "path": "src/providers/imageprovider.h",
    "mode": "100644",
-   "sha256": "9fdd427740eba5dc0f2d31a7ac257231f69fcb63c6dd1f6d1d152d1890986406"
+   "sha256": "2eb96f49f20dfe9c2650355aae1c91d012267c3d79746d59accd99d618522e6b"
   },
   {
    "path": "src/qml/ActionMenuItem.qml",
@@ -1628,12 +2469,17 @@
   {
    "path": "src/qml/AdjustmentControl.qml",
    "mode": "100644",
-   "sha256": "cafcaf62f311c8e34eb5f7e008430411c4c26110c800b812492ef3585a4962d3"
+   "sha256": "98636f562a0666c0319f1c34af7e8b0eab961596a3fc319712b9fc20dae6d3e3"
   },
   {
    "path": "src/qml/AdvancedRawPreferencesPane.qml",
    "mode": "100644",
-   "sha256": "9e3a89a8183a42483a257f796302adb5a5dc11ea8625c90a7af4b3c4cb7dc781"
+   "sha256": "bf100a7b2a7e9fa040402d3559d86ce9ab3b714c627fa86a5ee690f2316906b7"
+  },
+  {
+   "path": "src/qml/AppMenu.qml",
+   "mode": "100644",
+   "sha256": "6802d7dace7527fd443a4a780a475fb59868d84de17833fff8ad3dfb9e381f37"
   },
   {
    "path": "src/qml/AppearancePreferencesPane.qml",
@@ -1643,7 +2489,12 @@
   {
    "path": "src/qml/ApplicationActions.qml",
    "mode": "100644",
-   "sha256": "8e88dbc197410cae699a5a8c7d6d7f2df1b1acbd91a1f25cd11260d4d42d7655"
+   "sha256": "9b8b8c3370749981b23973ef393a10f7ed4322f71692a0434b07fb644ea2a363"
+  },
+  {
+   "path": "src/qml/AssemblePanel.qml",
+   "mode": "100644",
+   "sha256": "6d0bca7c299d5ae55d1375bd274505c8caa8bfd81ed6e5e944e9e88c865261e8"
   },
   {
    "path": "src/qml/BackendCheckBox.qml",
@@ -1658,7 +2509,7 @@
   {
    "path": "src/qml/ColorGradingModule.qml",
    "mode": "100644",
-   "sha256": "f6c56256704131a39bf5faab02e33af243d372b325e994d64f3ba65e83c1e06c"
+   "sha256": "c6f48b2ed59767deb061c6412dd404d9f5cea61d49b42c7dc9c215e6910e3d62"
   },
   {
    "path": "src/qml/ColorMixerModule.qml",
@@ -1666,9 +2517,19 @@
    "sha256": "790098e9fd7141706bf8ff88c9aa8f28e60cb87a132cf3e1b9ea9adbdf7b8a81"
   },
   {
+   "path": "src/qml/CommandErrorPopup.qml",
+   "mode": "100644",
+   "sha256": "09b3499f111dd1ac413c63dee712cb1f396df7e4edc7c294174a22711fb3bb04"
+  },
+  {
    "path": "src/qml/ConfirmationFooter.qml",
    "mode": "100644",
    "sha256": "41ae0d1d0ae690f3508d86c07fbca20a11c13c2fa1e554b5134995b3e9d20b4c"
+  },
+  {
+   "path": "src/qml/CropOverlay.qml",
+   "mode": "100644",
+   "sha256": "cf422f2af61a1901ce1f42bbcff4064f09b9cb55f58392579e0818d47c7279a6"
   },
   {
    "path": "src/qml/CurveChannelButton.qml",
@@ -1686,9 +2547,19 @@
    "sha256": "7b210bb39347a61d6206435b7ea720668ba89a581d25c1497c371bee28a2426b"
   },
   {
+   "path": "src/qml/GeometryPanel.qml",
+   "mode": "100644",
+   "sha256": "cdb09de45dbcf9f1a9a1d28a50b3d74644998f3bb0aa2fea4ae2e70c92ff8c8f"
+  },
+  {
    "path": "src/qml/HistogramModule.qml",
    "mode": "100644",
    "sha256": "50555c9f13aa4dc571fb51f39b7d185af8e1d79578e0b2f89cccd6bf22595c98"
+  },
+  {
+   "path": "src/qml/HistoryModule.qml",
+   "mode": "100644",
+   "sha256": "1dee18b18c2cff8ae86536794931e527485bae8fbc29ff94663ce3871af5c285"
   },
   {
    "path": "src/qml/ImageBackgroundOptions.qml",
@@ -1703,12 +2574,12 @@
   {
    "path": "src/qml/ImageInfoPanel.qml",
    "mode": "100644",
-   "sha256": "7ba655b414b2ed30b12cee5a4e760847b082d22082ee447ae7431772d73d18cd"
+   "sha256": "c7a69aa6bf60b67762ec186fbcc2324656bcd8267c9d435efaabea27fc7c9cc3"
   },
   {
    "path": "src/qml/ImageViewport.qml",
    "mode": "100644",
-   "sha256": "d75421d9579a49eb1613aec22e449a0322ad99cd1699232c3c516617f7eaa813"
+   "sha256": "c3b0c6e940497f1f49900cd231ff13a784cdbef89379eb8df42d0d14d45cfca1"
   },
   {
    "path": "src/qml/InterfacePaletteSelector.qml",
@@ -1723,7 +2594,17 @@
   {
    "path": "src/qml/Main.qml",
    "mode": "100644",
-   "sha256": "33b706e43b1fdbe7bae0f5abf0045cb2fdc951bbf4f08a5ec7f386cb80b37b9c"
+   "sha256": "dbf8b4cd5fc9f310c63d4b1e704f22e323259385edfd6e9cfdcca06a785bd034"
+  },
+  {
+   "path": "src/qml/MaskOverlay.qml",
+   "mode": "100644",
+   "sha256": "0e2bd506c2965c2f228ad651aa8ef01df4bf5f0a0b9184eeb3ec42fdbf75e88e"
+  },
+  {
+   "path": "src/qml/MasksPanel.qml",
+   "mode": "100644",
+   "sha256": "6b5ed002b0ca1a00ac9aa457625d187cc799a31920fd1df427eaf9d07d692d3e"
   },
   {
    "path": "src/qml/OpticsModule.qml",
@@ -1736,9 +2617,19 @@
    "sha256": "e0fe28bc0ca2dab6c753e53f2de19c3d98697390f5b69636a7905047a552cb3a"
   },
   {
+   "path": "src/qml/PanelScrollBar.qml",
+   "mode": "100644",
+   "sha256": "dd48b0c2928e09e1308c46e94f8fd730d3ac9d0dc419eff6e4f9141b5c057fe6"
+  },
+  {
+   "path": "src/qml/PanelTabBar.qml",
+   "mode": "100644",
+   "sha256": "b6604dd7fd1c5bf3a9207ac40c30d259da3c939de2277c0296d58561859dc4aa"
+  },
+  {
    "path": "src/qml/PhotoContextMenu.qml",
    "mode": "100644",
-   "sha256": "d1d297040772ac3eaa898ad1b8d5e07cd02b33b5de68136b3bab29d8754b268b"
+   "sha256": "bfccd3cc23a80e9bcbce8bc0da9665e458b66932971c8b1c3bc47d0e163724de"
   },
   {
    "path": "src/qml/PointColorModule.qml",
@@ -1748,7 +2639,7 @@
   {
    "path": "src/qml/PreferenceButton.qml",
    "mode": "100644",
-   "sha256": "55caae6c80a5d15adc41d8e3e0b8a31c6c4681e9cb67d35e9924d55c48b156ee"
+   "sha256": "5e3fdb2df8427659395452fe7b6d90f7097caed652a75c2eda5681d54524fae8"
   },
   {
    "path": "src/qml/PreferenceCheckBox.qml",
@@ -1773,12 +2664,12 @@
   {
    "path": "src/qml/PreferencesDialog.qml",
    "mode": "100644",
-   "sha256": "0e83ef0c5f250dd4072b99aecf7c4f1cf1da80ee11f0091f21843b174b4891ab"
+   "sha256": "93fd9563990bb4969f75edeb03689182859395a43da465f1fb2ad26924df9d4f"
   },
   {
    "path": "src/qml/ProcessingStatus.qml",
    "mode": "100644",
-   "sha256": "22f9f5a00188ce71b522bc948ad72cf66bb70e479cb51dfab838d5d5fbdc7d9a"
+   "sha256": "c6069fc3342ef2e404c81576894600a40d79cb0aa6991fe1c6e2d9d53e857973"
   },
   {
    "path": "src/qml/RawCalibrationModule.qml",
@@ -1791,6 +2682,11 @@
    "sha256": "50384cdfc2a767d0eef19a456692f7da07fe8d83d1c0ad33cb803818819e451e"
   },
   {
+   "path": "src/qml/RetouchPanel.qml",
+   "mode": "100644",
+   "sha256": "73a01a2653862da50e53c476fe7f11d9758c158c4d8b0b52089bdbdb9240d4cc"
+  },
+  {
    "path": "src/qml/SectionNote.qml",
    "mode": "100644",
    "sha256": "7b2bd82be4d3dee6f0fa7c805f3f0dd65259d150fb70495d605b032ec043c168"
@@ -1798,7 +2694,7 @@
   {
    "path": "src/qml/Setting.qml",
    "mode": "100644",
-   "sha256": "6034b8ea0ab4ba989222ce30dfa9c32ea6866675b815d41dff1e8a50d517168f"
+   "sha256": "dcefa4a15142f84539a7ab9183ae1d65c85528da287276447ee0d926e87f2003"
   },
   {
    "path": "src/qml/SettingsSection.qml",
@@ -1828,37 +2724,67 @@
   {
    "path": "src/raw/CameraDenoise.cpp",
    "mode": "100644",
-   "sha256": "f6ea5f7d175cb5b31458916fec285a3604fdd0295692787449de56b449b205b5"
+   "sha256": "4c5cfcb95242a0874d8b0dfe416dddca490134d27fadffa340c987aa9b9ad63a"
   },
   {
    "path": "src/raw/CameraDenoise.h",
    "mode": "100644",
-   "sha256": "587b18e8d7e1553257043e631c8d67e9f1db0cb7aade4a425855d6a3789e6c12"
+   "sha256": "bf51a4f481ddf20aaa02d775c8f73fff5388c11506502cf7d70aa059ff95ee58"
+  },
+  {
+   "path": "src/raw/CameraDng.cpp",
+   "mode": "100644",
+   "sha256": "3fd99b0a32c75a0fd24f4295f866b22e553fe0147fcb3275b2d94fa0542f4f15"
+  },
+  {
+   "path": "src/raw/CameraDng.h",
+   "mode": "100644",
+   "sha256": "ea40aaa26c2f8972d21281aad58be73085557bb6615bc20b32c017023c947b05"
   },
   {
    "path": "src/raw/CameraSignal.cpp",
    "mode": "100644",
-   "sha256": "a7a11255cc07b5403e8248d2fe31faa034e7047a799ac390695ec9499efc22f8"
+   "sha256": "6ae9e465ec1374c5962c567e38c8382d383e810228b1ea085211a8fd9dc2ea0e"
   },
   {
    "path": "src/raw/CameraSignal.h",
    "mode": "100644",
-   "sha256": "8c5e749996cb78fc80041b1092c2c0b180fc949c39e4c665e28397f06dc84227"
+   "sha256": "ec4ca96490a97dc9f1d8fa9672613bf7944f6e9740e5dc8e2ed6814ec6af269f"
+  },
+  {
+   "path": "src/raw/CanonMakernotes.cpp",
+   "mode": "100644",
+   "sha256": "ea2fd131e9ede5cd2ee127c765577bcec767fbb919ad4536e868897ca68e36fd"
+  },
+  {
+   "path": "src/raw/CanonMakernotes.h",
+   "mode": "100644",
+   "sha256": "0f06f7c8dddd96dd93007e8812d39d0a67f2cc47d217803cfa25f9ee7255329e"
+  },
+  {
+   "path": "src/raw/CfaNoiseStage.cpp",
+   "mode": "100644",
+   "sha256": "ba673c3c1755b86e24873421ac383da1adfde42b82b029b7abcba3f0c543a78f"
+  },
+  {
+   "path": "src/raw/CfaNoiseStage.h",
+   "mode": "100644",
+   "sha256": "57622f697d33b7e66ec94582199c45399bc668525c409dcdd114dba9359eb730"
   },
   {
    "path": "src/raw/Demosaic.cpp",
    "mode": "100644",
-   "sha256": "1cd90b4cab0394ef4cb66df48782c1a3312c24b4d46cc13b973026dd63e33864"
+   "sha256": "5eed9ced5db5466e4e08fcb6ffd2e6041995c3523aa2a6fb8ede874f0164aa3e"
   },
   {
    "path": "src/raw/Demosaic.h",
    "mode": "100644",
-   "sha256": "2f996212bd64fddff916cbf2ae14106b8cc6bb9a0716214d67bbf14316022043"
+   "sha256": "4c35ce23060572493f93d0a2674522dc51c4c6a05905f8c20e2cf427d8c27c87"
   },
   {
    "path": "src/raw/LibRawInput.cpp",
    "mode": "100644",
-   "sha256": "710acf57aa78109eff020aecafedf5c84981c11efbcda39af3a5b83862b98acc"
+   "sha256": "97675bfb975775c1340e6b4891a0a5550d0520c6080ab3cf088a9f9dd4c70c68"
   },
   {
    "path": "src/raw/LibRawInput.h",
@@ -1866,44 +2792,64 @@
    "sha256": "e5b75d8ba8eb4dade345ecd547c39715770183e2ec8d39a20e786f1d683acd0d"
   },
   {
+   "path": "src/raw/NeuralCfa.cpp",
+   "mode": "100644",
+   "sha256": "e0ba20f753e9ba856f2770fc02e5a93d0b16002b83e8f203ac821c52e13d69e3"
+  },
+  {
+   "path": "src/raw/NeuralCfa.h",
+   "mode": "100644",
+   "sha256": "15ec7c00642ad48df521ba4d86205c801824ba346f1e5e07a383ba5f0d490073"
+  },
+  {
+   "path": "src/raw/NoiseLaw.cpp",
+   "mode": "100644",
+   "sha256": "c84ff2eb8d01081178ff2205f04ea19e885fbd201ec359ae05ebbd6763d58ccf"
+  },
+  {
+   "path": "src/raw/NoiseLaw.h",
+   "mode": "100644",
+   "sha256": "05cb74e5dd602c7cee6f64a910cd71f974c04a194e81b947b5616f57209793dc"
+  },
+  {
    "path": "src/raw/RawBlackLevelEstimator.cpp",
    "mode": "100644",
-   "sha256": "d3e6d749a41b94b1839f911a1adb837010e6e21df81205d1ab32c2658555842b"
+   "sha256": "9a69355710869628e6d722f098aadb0333a8a7b9868d798e211afa4712e1d5cd"
   },
   {
    "path": "src/raw/RawBlackLevelEstimator.h",
    "mode": "100644",
-   "sha256": "79b8b57f9cc092f0bb9cc9797c07816e673197737b10a5605247dafe8ad12a9a"
+   "sha256": "aab50c77bab81568ba863aa3887be371c94791b4d858806867c4f678b2c78a05"
   },
   {
    "path": "src/raw/RawDecoder.cpp",
    "mode": "100644",
-   "sha256": "036bfe648d295b6ad747a3278574c52d377cc1c578f5df2657faf7b4c352a300"
+   "sha256": "2bbf1fcbc258ce60b3b94732155ad8869ed09400c86234bf502cf8748cc4c891"
   },
   {
    "path": "src/raw/RawDecoder.h",
    "mode": "100644",
-   "sha256": "8f2918543cd34c3f938f16e4015b319558061492a10ff017e5eb337b3f55f415"
+   "sha256": "88c8345b79608ce9f53c55fc9cbd20ef7840a8f64657c49beaad75e4538add2d"
   },
   {
    "path": "src/raw/RawDevelopment.cpp",
    "mode": "100644",
-   "sha256": "b6d11bad8978a1bdd1e9488cc56b890cac3f182afc6005e2557d63c9781241e8"
+   "sha256": "eb879d78344811de7959b4245559c4a5f222606b295fae798c34d0913b592be1"
   },
   {
    "path": "src/raw/RawDevelopment.h",
    "mode": "100644",
-   "sha256": "608fbe8bacee1f2f58bcc055a0b275906abecb5d2fb74af4782f1d7d7389e572"
+   "sha256": "f28b3d49a5e16635438f02a76ec8f0e4917bf10c38a8da0c9ace3e51d3de7567"
   },
   {
    "path": "src/raw/RawInput.cpp",
    "mode": "100644",
-   "sha256": "555bc1fe93e76099eefe1d9046352839c47b3ff208df240b7e6639c6de35a9e2"
+   "sha256": "81fd31ae2926aea094da08b2144d65592d593093de9abc71230000227224551d"
   },
   {
    "path": "src/raw/RawInput.h",
    "mode": "100644",
-   "sha256": "d4645356573159f0a2a768386e147cf6d14c2803f10634436cc16e69c3675427"
+   "sha256": "5f83dd647306b870d2dbfcec247738fc93e3c7e8a6489cbf488a74093086340d"
   },
   {
    "path": "src/raw/RawNormalization.cpp",
@@ -1916,9 +2862,79 @@
    "sha256": "022182b3d6618cbc4da5282afa2a91b78d125ab67a073f867c5136585094d5fe"
   },
   {
+   "path": "src/stack/FrameSpool.cpp",
+   "mode": "100644",
+   "sha256": "72e018fe76ca08674677edbd297319af1b94ef6d6b7b9d2e56a6724f892315c0"
+  },
+  {
+   "path": "src/stack/FrameSpool.h",
+   "mode": "100644",
+   "sha256": "a612935e543e3003c87427808d0a2a5a2ce210a080208272dcef2d6d245b501b"
+  },
+  {
+   "path": "src/stack/StackAlignment.cpp",
+   "mode": "100644",
+   "sha256": "143e749cc9e6da45d2bbf052c6b8fe7f9aa25ff32b5745e78955106025a9171f"
+  },
+  {
+   "path": "src/stack/StackAlignment.h",
+   "mode": "100644",
+   "sha256": "9eebea931aacfdfdddbbe5a5fe3720059a84eafb5c74d85c7377ada8eae30254"
+  },
+  {
+   "path": "src/stack/StackJob.cpp",
+   "mode": "100644",
+   "sha256": "5d809fb7de98b7835b31d5df002ca1f93f4924a7194c7ce8f92d45e9c82f0330"
+  },
+  {
+   "path": "src/stack/StackJob.h",
+   "mode": "100644",
+   "sha256": "c7619df0e8a368729ba6ee96bae8097cc77bf420de63fece89a5721b6dbdcd92"
+  },
+  {
+   "path": "src/stack/StackMerge.cpp",
+   "mode": "100644",
+   "sha256": "b0a7c4fdc2c283ae10ea9651de94e02398a8de315bb6199444f76516cdb23f72"
+  },
+  {
+   "path": "src/stack/StackMerge.h",
+   "mode": "100644",
+   "sha256": "f31f6bdddc77e9de435f05246a03c11d4cca076490e47b2b940ce7f22a21d308"
+  },
+  {
+   "path": "src/stack/StackSession.cpp",
+   "mode": "100644",
+   "sha256": "4d2c633127f3b86e72b6979248bebf8382a5fd9c5aa363915c40e4f8f65fc5ac"
+  },
+  {
+   "path": "src/stack/StackSession.h",
+   "mode": "100644",
+   "sha256": "08884c217fb7e62fb676109ffcc320dd6828f338e296e343ac64719f12c1c062"
+  },
+  {
+   "path": "src/stack/StackTurbulence.cpp",
+   "mode": "100644",
+   "sha256": "8aa8c7e4062a1e88be67a8d33baabbfa214b709e1181aae82ac19109705c8be4"
+  },
+  {
+   "path": "src/stack/StackTurbulence.h",
+   "mode": "100644",
+   "sha256": "12b40db2d6eff909df3f955c8b16ebeeb4ec62f35a4ca38a6ba511721dd22030"
+  },
+  {
+   "path": "src/tasks/TaskRunner.cpp",
+   "mode": "100644",
+   "sha256": "953aa251bf0730462bb378911325a2c2d369e1a2c2c9758182784743d02779b6"
+  },
+  {
+   "path": "src/tasks/TaskRunner.h",
+   "mode": "100644",
+   "sha256": "15bfc0b72c05abd563c54f29498631bc0fb9d89a588c8c3675581a95cd1e6790"
+  },
+  {
    "path": "vcpkg.json",
    "mode": "100644",
-   "sha256": "8cc036f5063fb4366d6c246d9912a3f3bd9586cd048f325dcfbf6fe32e8524ff"
+   "sha256": "e403538029270d7971a103ea01bac8d53b98a4d703698040e17c0e61cbb530c7"
   }
  ]
 }

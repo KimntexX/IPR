@@ -1,8 +1,12 @@
 # Empilement et assemblage panoramique
 
 État : **plan de préparation**, approuvé comme base par l'utilisateur le
-29 octobre 2026. Aucun moteur multi-images ni dossier tampon implémenté par
-ce document. Chantier distinct du prototype de débruitage d'une image.
+29 octobre 2026. Chantier distinct du prototype de débruitage d'une image.
+M1, le tampon disque, l'onglet Assembler et le fichier résultat existent
+([analyse](https://github.com/KimntexX/IPR/blob/2ad7986d97f36341e0c610c692e4674c3bf23eab/docs/validation/analyses/analyse-empilement.md)). M3 et M4, le panorama sur une rangée ou
+plusieurs, existent aussi, validés par l'utilisateur à l'usage ([analyse](https://github.com/KimntexX/IPR/blob/2ad7986d97f36341e0c610c692e4674c3bf23eab/docs/validation/analyses/analyse-panorama.md)) ; ils
+s'alignent sur le bas de la vue. L'ancre de M2, le HDR et la recette multi-source ne sont pas
+implémentés.
 
 ## 1. Périmètre et ordre de réalisation
 

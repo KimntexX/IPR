@@ -73,7 +73,7 @@ ApplicationWindow {
             }
         }
 
-        Basic.Menu {
+        AppMenu {
             palette: root.palette
             title: qsTr("Fichier")
             width: 440
@@ -88,10 +88,13 @@ ApplicationWindow {
             Basic.MenuSeparator { }
             ActionMenuItem { action: fileActions.quitAction }
         }
-        Basic.Menu {
+        AppMenu {
             palette: root.palette
             title: qsTr("Édition")
             width: 440
+            ActionMenuItem { action: fileActions.undoAction }
+            ActionMenuItem { action: fileActions.redoAction }
+            Basic.MenuSeparator {}
             ActionMenuItem { action: fileActions.copyAction }
             ActionMenuItem { action: fileActions.pasteAction }
             ActionMenuItem { action: fileActions.applySelectionAction }
@@ -99,7 +102,7 @@ ApplicationWindow {
             ActionMenuItem { action: fileActions.resetAction }
         }
 
-        Basic.Menu {
+        AppMenu {
             palette: root.palette
             title: qsTr("Affichage")
             width: 300
@@ -125,7 +128,7 @@ ApplicationWindow {
                 onTriggered: uiPreferences.setValue("layout/showFilmstrip", checked)
             }
         }
-        Basic.Menu {
+        AppMenu {
             palette: root.palette
             title: qsTr("Préférences")
             width: 400
@@ -185,6 +188,16 @@ ApplicationWindow {
                 anchors.margins: 12
                 source: imageEditor.hasImage ? imageEditor.imageSource : ""
                 originalSource: imageEditor.hasImage ? imageEditor.originalImageSource : ""
+                detailSource: imageEditor.hasImage ? imageEditor.detailImageSource : ""
+                detailRatio: imageEditor.hasImage ? imageEditor.detailRatio : 1
+                detailRendering: imageEditor.detailRendering
+                detailTiles: imageEditor.hasImage ? imageEditor.detailTiles : []
+                originalDetailTiles: imageEditor.hasImage ? imageEditor.originalDetailTiles : []
+                detailSize: imageEditor.detailSize
+                onWantsDetailChanged: imageEditor.detailWanted = wantsDetail
+                onWantsOriginalDetailChanged: imageEditor.detailOriginalWanted = wantsOriginalDetail
+                onDetailViewReported: (x, y, width, height, focusX, focusY) =>
+                    imageEditor.setDetailView(x, y, width, height, focusX, focusY)
                 imageKey: (imageEditor.imageDetails.storage || "") + "/"
                           + (imageEditor.imageDetails.name || "")
                 hasImage: imageEditor.hasImage
@@ -192,6 +205,16 @@ ApplicationWindow {
                 panelColor: uiPreferences.theme.panel
                 visible: imageEditor.hasImage
                 picking: settingsView.pointColorPicking
+                cropEditing: panelTabs.currentKey === "panelTabGeometry"
+                maskShape: masksView.visible ? masksView.overlayShape : retouchView.visible ? retouchView.overlayShape : null
+                maskBrushSize: retouchView.visible ? retouchView.brushSize : masksView.brushSize
+                onMaskShapeEdited: (values) => (retouchView.visible ? retouchView : masksView).applyShape(values)
+                onMaskStrokeDrawn: (points) => (retouchView.visible ? retouchView : masksView).applyStroke(points)
+                onMaskObjectClicked: (x, y, positive) =>
+                    (retouchView.visible ? retouchView : masksView).applyObjectClick(x, y, positive)
+                geometry: imageEditor.geometry
+                showGeometryGrid: geometryView.showGrid
+                onCropEdited: (x, y, width, height) => imageEditor.setGeometryCrop(x, y, width, height)
                 onPointPicked: (x, y) => {
                     imageEditor.addPointColorAt(x, y)
                     settingsView.pointColorPicking = false
@@ -226,6 +249,7 @@ ApplicationWindow {
                 width: Math.max(0, Math.min(implicitWidth, parent.width - 40))
                 height: implicitHeight
                 busy: imageEditor.busy
+                geometryPreview: imageEditor.geometryPreviewActive
                 embeddedPreview: imageEditor.hasImage && imageEditor.embeddedPreview
                 detail: imageEditor.statusMessage
             }
@@ -331,13 +355,63 @@ ApplicationWindow {
             border.color: "#3d4654"
             focus: true
 
+            PanelTabBar {
+                id: panelTabs
+                anchors.top: parent.top
+                anchors.left: parent.left
+                anchors.right: parent.right
+                textColor: uiPreferences.theme.text
+                secondaryTextColor: uiPreferences.theme.secondaryText
+                panelColor: settingsPanel.color
+                lineColor: settingsPanel.border.color
+                outerRadius: settingsPanel.radius
+                // The eyedropper belongs to the Settings tab's panel.
+                onCurrentIndexChanged: settingsView.pointColorPicking = false
+            }
+            // The Geometry tab shows the whole canvas, its crop as a frame.
+            Binding {
+                target: imageEditor
+                property: "cropEditing"
+                value: panelTabs.currentKey === "panelTabGeometry"
+            }
             Setting {
                 id: settingsView
-                anchors.fill: parent
+                anchors.top: panelTabs.bottom
+                anchors.left: parent.left
+                anchors.right: parent.right
+                anchors.bottom: parent.bottom
                 anchors.margins: 14
+                visible: panelTabs.currentKey === "panelTabSettings"
                 editor: imageEditor
                 preferences: uiPreferences
                 resetAction: fileActions.resetAction
+            }
+            GeometryPanel {
+                id: geometryView
+                anchors.fill: settingsView
+                visible: panelTabs.currentKey === "panelTabGeometry"
+                editor: imageEditor
+                preferences: uiPreferences
+            }
+            MasksPanel {
+                id: masksView
+                anchors.fill: settingsView
+                visible: panelTabs.currentKey === "panelTabMasks"
+                editor: imageEditor
+                preferences: uiPreferences
+            }
+            RetouchPanel {
+                id: retouchView
+                anchors.fill: settingsView
+                visible: panelTabs.currentKey === "panelTabRetouch"
+                editor: imageEditor
+                preferences: uiPreferences
+            }
+            AssemblePanel {
+                anchors.fill: settingsView
+                visible: panelTabs.currentKey === "panelTabAssemble"
+                editor: imageEditor
+                preferences: uiPreferences
             }
 
         }
@@ -419,6 +493,7 @@ ApplicationWindow {
         verticalAlignment: Text.AlignVCenter
         elide: Text.ElideRight
         color: uiPreferences.theme.secondaryText
+        font.pointSize: 12
         text: imageEditor.statusMessage + (imageEditor.memoryCacheStatus && imageEditor.memoryCacheStatus.available
             ? qsTr(" | Cache : %1 image(s), %2 Mio%3")
                 .arg(imageEditor.decodedImageCacheEntryCount)
@@ -427,11 +502,23 @@ ApplicationWindow {
         background: Rectangle { color: uiPreferences.theme.panel }
     }
 
+    function commandButtonReleased(button) {
+        commandError.noteRelease(button)
+    }
+
+    CommandErrorPopup {
+        id: commandError
+        parent: Overlay.overlay
+        editor: imageEditor
+        restingGap: applicationFooter.height + 8
+    }
+
     PreferencesDialog {
         id: preferencesDialog
         objectName: "preferencesDialog"
         editor: imageEditor
         preferences: uiPreferences
+        segmentation: typeof segmentationService !== "undefined" ? segmentationService : null
     }
 
     FolderDialog {

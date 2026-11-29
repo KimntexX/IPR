@@ -267,8 +267,8 @@ def bundled_path(path, frameworks):
 
 def relocate_bundled_references(bundle):
     """Absolute install names and references to a library or framework the bundle
-    carries point to that copy. macdeployqt leaves some behind (OpenCV's own ids,
-    paths into the staging folder); references to libraries the bundle does not
+    carries point to that copy. macdeployqt leaves some behind (a Homebrew library's own
+    ids, paths into the staging folder); references to libraries the bundle does not
     carry are left for assert_macos_portable to refuse."""
     frameworks = bundle / 'Contents/Frameworks'
     for binary in macho_files(bundle):
@@ -351,7 +351,7 @@ def package(build, output, label, mode, env, runtime_dirs, native_format=None, v
                 if qt_notices.is_dir(): shutil.copytree(qt_notices, licenses / 'Qt', dirs_exist_ok=True)
         if platform.system() == 'Linux':
             for folder in Path('/usr/share/doc').glob('*'):
-                if folder.name.startswith(('libopencv', 'libraw', 'libtiff', 'libjpeg', 'libpng', 'libwebp', 'zlib')):
+                if folder.name.startswith(('libraw', 'libtiff', 'libjpeg', 'libpng', 'libwebp', 'zlib')):
                     if (folder / 'copyright').exists():
                         shutil.copy2(folder / 'copyright', licenses / (folder.name + '.txt'))
     if platform.system() == 'Darwin':
@@ -371,7 +371,7 @@ def package(build, output, label, mode, env, runtime_dirs, native_format=None, v
                 'source_dirty': dirty,
                 'private_profiles': False, 'signed_release': False, 'smoke': check,
                 'build_dependencies': {k: v for k, v in cache(build).items()
-                    if k in ('Qt6_DIR', 'OpenCV_DIR', 'LIBRAW_LIBRARY', 'TIFF_LIBRARY_RELEASE', 'CMAKE_CXX_COMPILER')},
+                    if k in ('Qt6_DIR', 'LIBRAW_LIBRARY', 'TIFF_LIBRARY_RELEASE', 'CMAKE_CXX_COMPILER')},
                 'files': files}
     (stage / 'package-manifest.json').write_text(json.dumps(manifest, indent=2), encoding='utf8')
     installer_path = None
@@ -417,12 +417,29 @@ def main(argv=None):
     parser.add_argument('--version', default='0.1.0-alpha')
     parser.add_argument('--qt-root', type=Path, default=os.environ.get('QT_ROOT_DIR'))
     parser.add_argument('--runtime-dir', type=Path, action='append', default=[])
+    parser.add_argument('--neural-sdk-dir', type=Path,
+                        help='Verified Windows x64 SDK directory prepared by scripts/neural_assets.py runtime')
+    parser.add_argument('--neural-model', type=Path,
+                        help='Optional ONNX model; requires --neural-sdk-dir and matching manifest SHA-256')
     parser.add_argument('--cmake-arg', action='append', default=[])
     parser.add_argument('--native', choices=('deb', 'rpm', 'arch'))
     parser.add_argument('--windows-installer', action='store_true',
                         help='Compile an Inno Setup installer as well as the Windows standalone ZIP')
     parser.add_argument('--jobs', type=int, default=2)
     args = parser.parse_args(argv)
+    if bool(args.neural_sdk_dir) != bool(args.neural_model):
+        parser.error('--neural-sdk-dir and --neural-model must be provided together')
+    if args.neural_sdk_dir:
+        sdk = args.neural_sdk_dir.resolve()
+        runtime_spec = json.loads((ROOT / 'packaging/neural-runtime.json').read_text(encoding='utf-8'))
+        packages = {item['id']: sdk / item['directory'] for item in runtime_spec['packages']}
+        ort = packages['Microsoft.ML.OnnxRuntime.DirectML']
+        dml = packages['Microsoft.AI.DirectML']
+        args.cmake_arg += ['-DIPR_ENABLE_ONNX_RUNTIME=ON',
+                           '-DIPR_ONNXRUNTIME_ROOT=' + str(ort),
+                           '-DIPR_DIRECTML_ROOT=' + str(dml),
+                           '-DIPR_NEURAL_MODEL=' + str(args.neural_model.resolve())]
+        args.runtime_dir += [ort / 'runtimes/win-x64/native', dml / 'bin/x64-win']
     if args.windows_installer and (os.name != 'nt' or args.mode != 'standalone' or args.action not in ('all', 'package')):
         parser.error('--windows-installer requires Windows standalone all/package')
     if args.verify_package_only and (args.native or args.action not in ('all', 'package')):

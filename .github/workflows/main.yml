@@ -60,7 +60,9 @@ jobs:
         run: |
           installer=()
           if [[ "$RUNNER_OS" == Windows && "$IPR_MODE" == standalone ]]; then
-            installer+=(--windows-installer)
+            # The Windows package carries the AI runtime and models, fetched and checked
+            # against packaging/neural-runtime.json, neural-model.json and segmentation-model.json.
+            installer+=(--windows-installer --with-neural)
           fi
           python scripts/github_build.py --action all --profile production --mode "$IPR_MODE" --verify-package-only "${installer[@]}"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

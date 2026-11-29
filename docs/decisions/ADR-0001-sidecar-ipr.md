@@ -1,7 +1,9 @@
+*[Français](ADR-0001-sidecar-ipr.md) | [English](ADR-0001-sidecar-ipr_en.md)*
+
 # ADR-0001 — Sidecar non destructif `.ipr`
 
 - **Date :** 2 octobre 2026
-- **Statut :** Accepté
+- **Statut :** Remplacé par [ADR-0021](ADR-0021-socle-edition-beta.md) (format CBOR, 1er novembre 2026) ; les fichiers de ce format restent lus et convertis
 - **Décideurs :** Projet IPR
 
 ## Contexte
@@ -31,5 +33,5 @@ latérale. Voir le [contrat optique](../camera-profile-engine.md#persistance-et-
 
 ## Validation et liens
 
-- Recette restante : [matrice de validation](https://github.com/KimntexX/IPR/blob/2facc24332a265f0d24b7939953aa3aed795b583/docs/validation/matrice-validation.md).
-- Conception : [guide du moteur](../scholar/moteur-graphique-ipr.tex) et [rapport de session historique](https://github.com/KimntexX/IPR/blob/2facc24332a265f0d24b7939953aa3aed795b583/docs/reports/sessions/rapport-session-2026-10-02.md).
+- Recette restante : [matrice de validation](https://github.com/KimntexX/IPR/blob/2ad7986d97f36341e0c610c692e4674c3bf23eab/docs/validation/matrice-validation.md).
+- Conception : [guide du moteur](../scholar/moteur-graphique-ipr.tex) et [rapport de session historique](https://github.com/KimntexX/IPR/blob/2ad7986d97f36341e0c610c692e4674c3bf23eab/docs/reports/sessions/rapport-session-2026-10-02.md).

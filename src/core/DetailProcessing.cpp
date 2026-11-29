@@ -1,7 +1,10 @@
 #include "DetailProcessing.h"
 #include "WorkingColorSpace.h"
 
-#include <opencv2/imgproc.hpp>
+#include "Filters.h"
+#include "Neighbourhood.h"
+#include "Parallel.h"
+#include "Pixels.h"
 
 #include <algorithm>
 #include <cmath>
@@ -36,42 +39,125 @@ constexpr float kChromaLogFloor = 1e-5f;  // log2 guide floor, linear Y
 constexpr double kChromaLevelSigma = 4.0;
 constexpr float kChromaEdgeLow = 3.0f, kChromaEdgeHigh = 8.0f;  // in noise units of the level
 
-float luminanceOf(const cv::Vec3f &rgb)
+float luminanceOf(const ipr::Vec3f &rgb)
 {
     return std::max(0.0f, WorkingColor::luminance(rgb));
 }
 
-cv::Mat extractLuminance(const cv::Mat &linearRgb)
+// The sharpening works on the luminance encoded with the sRGB curve, close to how the eye
+// grades contrast: an unsharp mask of linear light barely shows in the shadows.
+float encodeLuminance(float linear)
 {
-    cv::Mat result(linearRgb.rows, linearRgb.cols, CV_32F);
-    for (int y = 0; y < linearRgb.rows; ++y) {
-        const cv::Vec3f *source = linearRgb.ptr<cv::Vec3f>(y);
-        float *target = result.ptr<float>(y);
-        for (int x = 0; x < linearRgb.cols; ++x)
-            target[x] = luminanceOf(source[x]);
-    }
+    return linear <= 0.0031308f ? 12.92f * linear : 1.055f * std::pow(linear, 1.0f / 2.4f) - 0.055f;
+}
+
+float decodeLuminance(float encoded)
+{
+    return encoded <= 0.04045f ? encoded / 12.92f : std::pow((encoded + 0.055f) / 1.055f, 2.4f);
+}
+
+ipr::Image encodedLuminance(const ipr::Image &linearRgb)
+{
+    ipr::Image result = ipr::Image::create(linearRgb.size(), ipr::Depth::F32, 1);
+    ipr::parallelRows(linearRgb.height(), [&](int first, int last) {
+        for (int y = first; y < last; ++y) {
+            const ipr::Vec3f *source = linearRgb.row<ipr::Vec3f>(y);
+            float *target = result.mutableRow<float>(y);
+            for (int x = 0; x < linearRgb.width(); ++x)
+                target[x] = encodeLuminance(luminanceOf(source[x]));
+        }
+    });
     return result;
 }
 
-float estimateNoiseSigma(const cv::Mat &plane)
+// Calibrated on Lightroom's exports (Camera Neutral, radius 1, detail 25, masking 0) of four
+// RAWs at 0, 25, 50, 75, 100 and 150, on their edges (15 November 2026): a Gaussian of 0.7
+// radius, a gain of 1.9 (amount / 50)^1.5, and an overshoot past the 5 x 5 local range (for
+// radius 1) compressed softly within 30 % of that range.
+// Radius and masking, calibrated on the Lightroom factors of the 31 October study (28 scenes,
+// radius 0.5 to 3 and masking 25 to 75 at amount 75, detail 25; 15 November 2026): the Gaussian
+// grows as the square root of the radius, the gain falls as radius^-0.8 and the grain threshold
+// follows the radius; the masking raises that threshold from 0.35-1.05 noise sigma at 0 to
+// 4.35-7.45 at 100, keeping texture as Lightroom's does while sparing the grain.
+constexpr double kSharpenSigmaPerRadius = 0.7, kSharpenSigmaRadiusPower = 0.5;
+constexpr double kSharpenGainAt50 = 1.9, kSharpenGainExponent = 1.5, kSharpenGainRadiusPower = -0.8;
+constexpr float kSharpenOvershootRoom = 0.3f;
+constexpr float kSharpenThresholdLow = 0.35f, kSharpenThresholdHigh = 1.05f;
+constexpr float kSharpenMaskingLow = 4.0f, kSharpenMaskingHigh = 6.4f;
+
+float sharpenGain(float amount)
 {
-    cv::Mat base;
-    cv::GaussianBlur(plane, base, cv::Size(0, 0), 0.8, 0.8, cv::BORDER_REPLICATE);
-    const int step = std::max(1, static_cast<int>(std::sqrt(
-        static_cast<double>(plane.total()) / 16384.0)));
-    std::vector<float> samples;
-    samples.reserve(static_cast<size_t>(plane.total() / (step * step)));
-    for (int y = 0; y < plane.rows; y += step) {
-        const float *values = plane.ptr<float>(y);
-        const float *smoothed = base.ptr<float>(y);
-        for (int x = 0; x < plane.cols; x += step)
+    return amount <= 0.0f ? 0.0f
+        : float(kSharpenGainAt50 * std::pow(double(amount) / 50.0, kSharpenGainExponent));
+}
+
+double sharpenRadius(const DetailProcessing::SharpenSettings &settings)
+{
+    return std::clamp(static_cast<double>(settings.radius), 0.3, 3.0);
+}
+
+double sharpenSigma(const DetailProcessing::SharpenSettings &settings, double pixelScale)
+{
+    return kSharpenSigmaPerRadius * std::pow(sharpenRadius(settings), kSharpenSigmaRadiusPower) * pixelScale;
+}
+
+int sharpenWindowReach(const DetailProcessing::SharpenSettings &settings, double pixelScale)
+{
+    return std::max(1, static_cast<int>(std::lround(2.0 * sharpenSigma(settings, pixelScale) / kSharpenSigmaPerRadius)));
+}
+
+// Past the local extremes the overshoot is compressed: within room, never beyond it.
+float softOvershoot(float value, float minimum, float maximum, float room)
+{
+    if (value > maximum)
+        return maximum + room * std::tanh((value - maximum) / room);
+    if (value < minimum)
+        return minimum - room * std::tanh((minimum - value) / room);
+    return value;
+}
+
+constexpr double kSharpenNoiseBlur = 0.8;
+
+int sharpenNoiseReachOf()
+{
+    return int(ipr::gaussianHalfKernel(kSharpenNoiseBlur).size()) - 1;
+}
+
+// The samples of the sharpening's noise measure in rows of a plane of planeHeight rows,
+// lumaBand holding the full width of rows bandTop onwards. Only the rows multiple of step
+// whose blur the band holds whole (or reaching the plane's edge) are taken: the same values
+// as in the whole plane, whatever band they come from.
+void appendLumaNoiseSamples(const ipr::Image &lumaBand, int bandTop, int planeHeight, int step,
+                            std::vector<float> &samples)
+{
+    if (lumaBand.empty() || step < 1)
+        return;
+    const ipr::Image base = ipr::gaussianBlurred(lumaBand, kSharpenNoiseBlur, ipr::BlurBorder::LastPixel);
+    const int reach = sharpenNoiseReachOf(), bandEnd = bandTop + lumaBand.height();
+    for (int y = (bandTop + step - 1) / step * step; y < bandEnd; y += step) {
+        if ((y - reach < bandTop && bandTop > 0) || (y + reach >= bandEnd && bandEnd < planeHeight))
+            continue;
+        const float *values = lumaBand.row<float>(y - bandTop);
+        const float *smoothed = base.row<float>(y - bandTop);
+        for (int x = 0; x < lumaBand.width(); x += step)
             samples.push_back(std::abs(values[x] - smoothed[x]));
     }
+}
+
+float noiseSigmaOfSamples(std::vector<float> samples)
+{
     if (samples.empty())
         return kNoiseFloor;
     const size_t middle = samples.size() / 2;
     std::nth_element(samples.begin(), samples.begin() + middle, samples.end());
     return std::max(kNoiseFloor, samples[middle] / 0.67449f);
+}
+
+float estimateNoiseSigma(const ipr::Image &plane)
+{
+    std::vector<float> samples;
+    appendLumaNoiseSamples(plane, 0, plane.height(), sharpenNoiseStep(plane.size()), samples);
+    return noiseSigmaOfSamples(std::move(samples));
 }
 
 float smoothStep(float edge0, float edge1, float value)
@@ -81,13 +167,13 @@ float smoothStep(float edge0, float edge1, float value)
     return t * t * (3.0f - 2.0f * t);
 }
 
-float estimateDenoiseSigma(const cv::Mat &plane)
+float estimateDenoiseSigma(const ipr::Image &plane)
 {
     // Unit-norm diagonal Haar filter. MAD estimates output high-frequency noise;
     // demosaicing can correlate it, so this is not a physical sensor-noise model.
     // Sample complete adjacent 2x2 blocks, never decimated individual pixels.
-    const int pairRows = plane.rows / 2;
-    const int pairColumns = plane.cols / 2;
+    const int pairRows = plane.height() / 2;
+    const int pairColumns = plane.width() / 2;
     if (pairRows == 0 || pairColumns == 0)
         return 0.0f;
     const int stride = std::max(1, static_cast<int>(std::sqrt(
@@ -96,8 +182,8 @@ float estimateDenoiseSigma(const cv::Mat &plane)
     samples.reserve(static_cast<size_t>((pairRows + stride - 1) / stride) *
                     ((pairColumns + stride - 1) / stride));
     for (int y = 0; y < pairRows; y += stride) {
-        const float *first = plane.ptr<float>(2 * y);
-        const float *second = plane.ptr<float>(2 * y + 1);
+        const float *first = plane.row<float>(2 * y);
+        const float *second = plane.row<float>(2 * y + 1);
         for (int x = 0; x < pairColumns; x += stride) {
             const int column = 2 * x;
             // Exact constant blocks carry no measurable noise. Letting a large
@@ -120,17 +206,14 @@ float estimateDenoiseSigma(const cv::Mat &plane)
     return *middle / 0.67448975f;
 }
 
-cv::Mat structureProtection(const cv::Mat &guide, float noiseSigma)
+ipr::Image structureProtection(const ipr::Image &guide, float noiseSigma)
 {
-    cv::Mat gradientX, gradientY, magnitude;
     // Sobel's derivative scale is 8. Normalize it before comparing with sigma.
-    cv::Sobel(guide, gradientX, CV_32F, 1, 0, 3, 1.0 / 8.0);
-    cv::Sobel(guide, gradientY, CV_32F, 0, 1, 3, 1.0 / 8.0);
-    cv::magnitude(gradientX, gradientY, magnitude);
+    ipr::Image magnitude = ipr::magnitude(ipr::sobel(guide, true, 1.0 / 8.0), ipr::sobel(guide, false, 1.0 / 8.0));
     const float sigma = std::max(noiseSigma, kDenoiseSigmaEpsilon);
-    for (int y = 0; y < magnitude.rows; ++y) {
-        float *row = magnitude.ptr<float>(y);
-        for (int x = 0; x < magnitude.cols; ++x)
+    for (int y = 0; y < magnitude.height(); ++y) {
+        float *row = magnitude.mutableRow<float>(y);
+        for (int x = 0; x < magnitude.width(); ++x)
             row[x] = smoothStep(0.5f * sigma, 2.0f * sigma, row[x]);
     }
     return magnitude;
@@ -142,31 +225,28 @@ float softThreshold(float value, float threshold)
     return std::copysign(magnitude, value);
 }
 
-cv::Mat denoiseLuminance(const cv::Mat &plane, const cv::Mat &protectionMap,
-                         float noiseSigma, int amount)
+ipr::Image denoiseLuminance(const ipr::Image &plane, const ipr::Image &protectionMap,
+                            float noiseSigma, int amount, NoiseMeasures *record = nullptr,
+                            const NoiseMeasures *given = nullptr)
 {
     if (amount <= 0 || noiseSigma <= kDenoiseSigmaEpsilon)
-        return plane;
+        return plane.share();
 
-    cv::Mat fineBase;
-    cv::GaussianBlur(plane, fineBase, cv::Size(0, 0), kFineSigma, kFineSigma,
-                     cv::BORDER_REPLICATE);
-    cv::Mat coarseBase;
-    cv::GaussianBlur(fineBase, coarseBase, cv::Size(0, 0), kCoarseSigma, kCoarseSigma,
-                     cv::BORDER_REPLICATE);
+    const ipr::Image fineBase = ipr::gaussianBlurred(plane, kFineSigma, ipr::BlurBorder::LastPixel);
+    const ipr::Image coarseBase = ipr::gaussianBlurred(fineBase, kCoarseSigma, ipr::BlurBorder::LastPixel);
 
     const float strength = static_cast<float>(std::clamp(amount, 0, 100)) / 100.0f;
     const float fineThreshold = noiseSigma * kLumaThresholdAtMaximum * strength;
     const float mediumThreshold = fineThreshold * kMediumThresholdRatio;
-    cv::Mat result(plane.rows, plane.cols, CV_32F);
+    ipr::Image result = ipr::Image::create(plane.size(), ipr::Depth::F32, 1);
 
-    for (int y = 0; y < plane.rows; ++y) {
-        const float *original = plane.ptr<float>(y);
-        const float *fine = fineBase.ptr<float>(y);
-        const float *coarse = coarseBase.ptr<float>(y);
-        const float *edge = protectionMap.ptr<float>(y);
-        float *target = result.ptr<float>(y);
-        for (int x = 0; x < plane.cols; ++x) {
+    for (int y = 0; y < plane.height(); ++y) {
+        const float *original = plane.row<float>(y);
+        const float *fine = fineBase.row<float>(y);
+        const float *coarse = coarseBase.row<float>(y);
+        const float *edge = protectionMap.row<float>(y);
+        float *target = result.mutableRow<float>(y);
+        for (int x = 0; x < plane.width(); ++x) {
             // Strong luminance edges protect real detail from the shrinkage.
             const float protection = edge[x] * 0.86f;
             const float fineDetail = original[x] - fine[x];
@@ -181,22 +261,29 @@ cv::Mat denoiseLuminance(const cv::Mat &plane, const cv::Mat &protectionMap,
     // never beyond the original/candidate range. Luminance is nonnegative.
     // This is not an exposure rescale.
     double positive = 0.0, negative = 0.0;
-    for (int y = 0; y < plane.rows; ++y) {
-        const float *original = plane.ptr<float>(y);
-        float *target = result.ptr<float>(y);
-        for (int x = 0; x < plane.cols; ++x) {
+    for (int y = 0; y < plane.height(); ++y) {
+        const float *original = plane.row<float>(y);
+        float *target = result.mutableRow<float>(y);
+        for (int x = 0; x < plane.width(); ++x) {
             target[x] = std::max(0.0f, target[x]);
             const double change = static_cast<double>(target[x]) - original[x];
             positive += std::max(0.0, change);
             negative += std::max(0.0, -change);
         }
     }
-    const float positiveScale = positive > 0.0 ? static_cast<float>(std::min(1.0, negative / positive)) : 1.0f;
-    const float negativeScale = negative > 0.0 ? static_cast<float>(std::min(1.0, positive / negative)) : 1.0f;
-    for (int y = 0; y < plane.rows; ++y) {
-        const float *original = plane.ptr<float>(y);
-        float *target = result.ptr<float>(y);
-        for (int x = 0; x < plane.cols; ++x) {
+    // A part of the image takes the balance of the whole one (given).
+    const float positiveScale = given ? given->positiveScale
+        : positive > 0.0 ? static_cast<float>(std::min(1.0, negative / positive)) : 1.0f;
+    const float negativeScale = given ? given->negativeScale
+        : negative > 0.0 ? static_cast<float>(std::min(1.0, positive / negative)) : 1.0f;
+    if (record) {
+        record->positiveScale = positiveScale;
+        record->negativeScale = negativeScale;
+    }
+    for (int y = 0; y < plane.height(); ++y) {
+        const float *original = plane.row<float>(y);
+        float *target = result.mutableRow<float>(y);
+        for (int x = 0; x < plane.width(); ++x) {
             const float change = target[x] - original[x];
             // A strength-dependent blend also prevents early threshold plateaus
             // from making 25/50/75 indistinguishable on quiet fields.
@@ -206,39 +293,45 @@ cv::Mat denoiseLuminance(const cv::Mat &plane, const cv::Mat &protectionMap,
     return result;
 }
 
-cv::Mat boxMean(const cv::Mat &plane, int radius)
+ipr::Image boxMean(const ipr::Image &plane, int radius)
 {
-    cv::Mat mean;
-    cv::boxFilter(plane, mean, CV_32F, cv::Size(2 * radius + 1, 2 * radius + 1),
-                  cv::Point(-1, -1), true, cv::BORDER_REPLICATE);
-    return mean;
+    return ipr::boxMean(plane, ipr::Size(2 * radius + 1, 2 * radius + 1), ipr::BlurBorder::LastPixel);
 }
 
 // He's guided filter: the plane follows the guide's edges inside each window.
-cv::Mat guidedFilter(const cv::Mat &guide, const cv::Mat &plane, int radius, float eps)
+ipr::Image guidedFilter(const ipr::Image &guide, const ipr::Image &plane, int radius, float eps)
 {
-    const cv::Mat meanGuide = boxMean(guide, radius), meanPlane = boxMean(plane, radius);
-    const cv::Mat covariance = boxMean(guide.mul(plane), radius) - meanGuide.mul(meanPlane);
-    const cv::Mat variance = boxMean(guide.mul(guide), radius) - meanGuide.mul(meanGuide);
-    const cv::Mat a = covariance / (variance + eps);
-    const cv::Mat b = meanPlane - a.mul(meanGuide);
-    return boxMean(a, radius).mul(guide) + boxMean(b, radius);
+    const auto product = [](float p, float q) { return p * q; };
+    const ipr::Image meanGuide = boxMean(guide, radius), meanPlane = boxMean(plane, radius);
+    const ipr::Image meanProduct = boxMean(ipr::mapped(guide, plane, product), radius);
+    const ipr::Image meanSquare = boxMean(ipr::mapped(guide, guide, product), radius);
+    const ipr::Image a = ipr::mapped(meanProduct, meanGuide, meanPlane, [](float gp, float g, float p) { return gp - g * p; });
+    const ipr::Image slope = ipr::mapped(a, meanSquare, meanGuide, [eps](float covariance, float gg, float g) {
+        return covariance / ((gg - g * g) + eps);
+    });
+    const ipr::Image b = ipr::mapped(meanPlane, slope, meanGuide, [](float p, float s, float g) { return p - s * g; });
+    return ipr::mapped(boxMean(slope, radius), guide, boxMean(b, radius), [](float s, float g, float q) { return s * g + q; });
 }
+
+ipr::Image levelMap(const ipr::Image &level, const std::vector<float> &centers, const std::vector<float> &medians);
 
 // Median of value per 1 EV bin of level, interpolated back to each pixel: the
 // typical value at that brightness, sampled on a sparse grid.
-cv::Mat levelMedian(const cv::Mat &value, const cv::Mat &level)
+ipr::Image levelMedian(const ipr::Image &value, const ipr::Image &level, NoiseMeasures *record = nullptr,
+                       const NoiseMeasures *given = nullptr)
 {
-    double low = 0.0, high = 0.0;
-    cv::minMaxLoc(level, &low, &high);
+    if (given)
+        return levelMap(level, given->levelCenters, given->levelMedians);
+    const ipr::Extremes range = ipr::extremesOf(level);
+    const double low = range.smallest, high = range.largest;
     const int first = static_cast<int>(std::floor(low));
     const int bins = std::max(1, static_cast<int>(std::ceil(high)) - first + 1);
     std::vector<std::vector<float>> samples(static_cast<size_t>(bins));
-    const int stride = std::max(1, static_cast<int>(std::sqrt(static_cast<double>(value.total()) / 262144.0)));
-    for (int y = 0; y < value.rows; y += stride) {
-        const float *v = value.ptr<float>(y);
-        const float *l = level.ptr<float>(y);
-        for (int x = 0; x < value.cols; x += stride) {
+    const int stride = std::max(1, static_cast<int>(std::sqrt(double(value.width()) * double(value.height()) / 262144.0)));
+    for (int y = 0; y < value.height(); y += stride) {
+        const float *v = value.row<float>(y);
+        const float *l = level.row<float>(y);
+        for (int x = 0; x < value.width(); x += stride) {
             const int bin = std::clamp(static_cast<int>(std::floor(l[x])) - first, 0, bins - 1);
             samples[static_cast<size_t>(bin)].push_back(v[x]);
         }
@@ -253,13 +346,23 @@ cv::Mat levelMedian(const cv::Mat &value, const cv::Mat &level)
         centers.push_back(static_cast<float>(first + i) + 0.5f);
         medians.push_back(*middle);
     }
-    cv::Mat result(value.rows, value.cols, CV_32F, cv::Scalar(0.0f));
+    if (record) {
+        record->levelCenters = centers;
+        record->levelMedians = medians;
+    }
+    return levelMap(level, centers, medians);
+}
+
+// The typical value at each pixel's level, from the medians per level (empty: zero everywhere).
+ipr::Image levelMap(const ipr::Image &level, const std::vector<float> &centers, const std::vector<float> &medians)
+{
+    ipr::Image result = ipr::filled(level.size(), ipr::Depth::F32, 1, 0.0);
     if (centers.empty())
         return result;
-    for (int y = 0; y < value.rows; ++y) {
-        const float *l = level.ptr<float>(y);
-        float *target = result.ptr<float>(y);
-        for (int x = 0; x < value.cols; ++x) {
+    for (int y = 0; y < level.height(); ++y) {
+        const float *l = level.row<float>(y);
+        float *target = result.mutableRow<float>(y);
+        for (int x = 0; x < level.width(); ++x) {
             const auto upper = std::upper_bound(centers.begin(), centers.end(), l[x]);
             if (upper == centers.begin()) {
                 target[x] = medians.front();
@@ -278,30 +381,27 @@ cv::Mat levelMedian(const cv::Mat &value, const cv::Mat &level)
 // Colour edges that luminance does not show: 1 where the smoothed chroma
 // gradient stands well above its typical value at that brightness, dilated over
 // the filter window so the window does not reach across the edge either.
-cv::Mat colourEdgeProtection(const cv::Mat &chromaOrange, const cv::Mat &chromaGreen,
-                             const cv::Mat &level, double edgeSigma, int radius)
+ipr::Image colourEdgeProtection(const ipr::Image &chromaOrange, const ipr::Image &chromaGreen,
+                                const ipr::Image &level, double edgeSigma, int radius, NoiseMeasures *record,
+                                const NoiseMeasures *given)
 {
-    cv::Mat gradient = cv::Mat::zeros(chromaOrange.rows, chromaOrange.cols, CV_32F);
-    for (const cv::Mat *plane : {&chromaOrange, &chromaGreen}) {
-        cv::Mat smooth, gx, gy;
-        cv::GaussianBlur(*plane, smooth, cv::Size(), edgeSigma, edgeSigma, cv::BORDER_REPLICATE);
-        cv::Sobel(smooth, gx, CV_32F, 1, 0);
-        cv::Sobel(smooth, gy, CV_32F, 0, 1);
-        gradient += gx.mul(gx) + gy.mul(gy);
+    ipr::Image gradient = ipr::Image::zeros(chromaOrange.size(), ipr::Depth::F32, 1);
+    for (const ipr::Image *plane : {&chromaOrange, &chromaGreen}) {
+        const ipr::Image smooth = ipr::gaussianBlurred(*plane, edgeSigma, ipr::BlurBorder::LastPixel);
+        const ipr::Image gx = ipr::sobel(smooth, true), gy = ipr::sobel(smooth, false);
+        gradient = ipr::mapped(gradient, gx, gy, [](float sum, float x, float y) { return sum + (x * x + y * y); });
     }
-    cv::sqrt(gradient, gradient);
-    const cv::Mat typical = levelMedian(gradient, level);
-    cv::Mat protection(gradient.rows, gradient.cols, CV_32F);
-    for (int y = 0; y < gradient.rows; ++y) {
-        const float *edge = gradient.ptr<float>(y);
-        const float *noise = typical.ptr<float>(y);
-        float *target = protection.ptr<float>(y);
-        for (int x = 0; x < gradient.cols; ++x)
+    gradient = ipr::squareRoot(gradient);
+    const ipr::Image typical = levelMedian(gradient, level, record, given);
+    ipr::Image protection = ipr::Image::create(gradient.size(), ipr::Depth::F32, 1);
+    for (int y = 0; y < gradient.height(); ++y) {
+        const float *edge = gradient.row<float>(y);
+        const float *noise = typical.row<float>(y);
+        float *target = protection.mutableRow<float>(y);
+        for (int x = 0; x < gradient.width(); ++x)
             target[x] = noise[x] > 0.0f ? smoothStep(kChromaEdgeLow, kChromaEdgeHigh, edge[x] / noise[x]) : 0.0f;
     }
-    cv::dilate(protection, protection, cv::getStructuringElement(
-        cv::MORPH_RECT, cv::Size(2 * radius + 1, 2 * radius + 1)));
-    return protection;
+    return ipr::maximum(protection, ipr::Size(2 * radius + 1, 2 * radius + 1), ipr::Beyond::Nothing);
 }
 
 // Colour noise. A 5 x 5 median first removes isolated colour dots, which an
@@ -310,8 +410,8 @@ cv::Mat colourEdgeProtection(const cv::Mat &chromaOrange, const cv::Mat &chromaG
 // luminance edges. Weight 1 - (1 - s)^8: nearly all the colour noise goes by
 // 25, as in Lightroom; the radius follows the weight. Colour edges that
 // luminance does not show are kept (colourEdgeProtection).
-void denoiseChrominance(const cv::Mat &luma, cv::Mat *chromaOrange, cv::Mat *chromaGreen, int amount,
-                        double pixelScale)
+void denoiseChrominance(const ipr::Image &luma, ipr::Image *chromaOrange, ipr::Image *chromaGreen, int amount,
+                        double pixelScale, NoiseMeasures *record = nullptr, const NoiseMeasures *given = nullptr)
 {
     const float strength = static_cast<float>(std::clamp(amount, 0, 100)) / 100.0f;
     const float weight = 1.0f - std::pow(1.0f - strength, 8.0f);
@@ -319,53 +419,54 @@ void denoiseChrominance(const cv::Mat &luma, cv::Mat *chromaOrange, cv::Mat *chr
         (kChromaRadiusAtZero + (kChromaRadiusAtMaximum - kChromaRadiusAtZero) * weight) * pixelScale)));
     const auto scaled = [pixelScale](double sigma) { return std::max(0.8, sigma * pixelScale); };
 
-    for (cv::Mat *plane : {chromaOrange, chromaGreen}) {
-        cv::Mat median;
-        cv::medianBlur(*plane, median, pixelScale >= 0.6 ? 5 : 3);
-        cv::addWeighted(*plane, 1.0 - weight, median, weight, 0.0, *plane);
+    for (ipr::Image *plane : {chromaOrange, chromaGreen}) {
+        const ipr::Image median = ipr::median(*plane, pixelScale >= 0.6 ? 5 : 3);
+        *plane = ipr::blended(*plane, 1.0 - weight, median, weight, 0.0);
     }
 
-    cv::Mat logLuma(luma.rows, luma.cols, CV_32F);
-    for (int y = 0; y < luma.rows; ++y) {
-        const float *source = luma.ptr<float>(y);
-        float *target = logLuma.ptr<float>(y);
-        for (int x = 0; x < luma.cols; ++x)
+    ipr::Image logLuma = ipr::Image::create(luma.size(), ipr::Depth::F32, 1);
+    for (int y = 0; y < luma.height(); ++y) {
+        const float *source = luma.row<float>(y);
+        float *target = logLuma.mutableRow<float>(y);
+        for (int x = 0; x < luma.width(); ++x)
             target[x] = std::log2(std::max(source[x], kChromaLogFloor));
     }
-    cv::Mat fineGuide, guide, level;
-    cv::GaussianBlur(logLuma, fineGuide, cv::Size(), kFineSigma, kFineSigma, cv::BORDER_REPLICATE);
+    const ipr::Image fineGuide = ipr::gaussianBlurred(logLuma, kFineSigma, ipr::BlurBorder::LastPixel);
     const double guideSigma = scaled(kChromaGuideSigma);
-    cv::GaussianBlur(logLuma, guide, cv::Size(), guideSigma, guideSigma, cv::BORDER_REPLICATE);
-    cv::GaussianBlur(guide, level, cv::Size(), kChromaLevelSigma, kChromaLevelSigma, cv::BORDER_REPLICATE);
-    const float guideNoise = kChromaGuideNoise * estimateDenoiseSigma(fineGuide);
+    const ipr::Image guide = ipr::gaussianBlurred(logLuma, guideSigma, ipr::BlurBorder::LastPixel);
+    const ipr::Image level = ipr::gaussianBlurred(guide, kChromaLevelSigma, ipr::BlurBorder::LastPixel);
+    const float guideSigma0 = given ? given->guideSigma : estimateDenoiseSigma(fineGuide);
+    if (record)
+        record->guideSigma = guideSigma0;
+    const float guideNoise = kChromaGuideNoise * guideSigma0;
     const float eps = guideNoise * guideNoise + 1e-12f;
-    const cv::Mat colourEdge = colourEdgeProtection(*chromaOrange, *chromaGreen, level,
-                                                    scaled(kChromaEdgeSigma), radius);
+    const ipr::Image colourEdge = colourEdgeProtection(*chromaOrange, *chromaGreen, level,
+                                                       scaled(kChromaEdgeSigma), radius, record, given);
 
-    for (cv::Mat *plane : {chromaOrange, chromaGreen}) {
-        const cv::Mat smoothed = guidedFilter(guide, *plane, radius, eps);
-        for (int y = 0; y < plane->rows; ++y) {
-            float *values = plane->ptr<float>(y);
-            const float *target = smoothed.ptr<float>(y);
-            const float *kept = colourEdge.ptr<float>(y);
-            for (int x = 0; x < plane->cols; ++x)
+    for (ipr::Image *plane : {chromaOrange, chromaGreen}) {
+        const ipr::Image smoothed = guidedFilter(guide, *plane, radius, eps);
+        for (int y = 0; y < plane->height(); ++y) {
+            float *values = plane->mutableRow<float>(y);
+            const float *target = smoothed.row<float>(y);
+            const float *kept = colourEdge.row<float>(y);
+            for (int x = 0; x < plane->width(); ++x)
                 values[x] += weight * (1.0f - kept[x]) * (target[x] - values[x]);
         }
     }
 }
 
-void splitLumaChroma(const cv::Mat &rgb, cv::Mat *luma, cv::Mat *chromaOrange,
-                cv::Mat *chromaGreen)
+void splitLumaChroma(const ipr::Image &rgb, ipr::Image *luma, ipr::Image *chromaOrange,
+                ipr::Image *chromaGreen)
 {
-    luma->create(rgb.rows, rgb.cols, CV_32F);
-    chromaOrange->create(rgb.rows, rgb.cols, CV_32F);
-    chromaGreen->create(rgb.rows, rgb.cols, CV_32F);
-    for (int y = 0; y < rgb.rows; ++y) {
-        const cv::Vec3f *source = rgb.ptr<cv::Vec3f>(y);
-        float *yRow = luma->ptr<float>(y);
-        float *coRow = chromaOrange->ptr<float>(y);
-        float *cgRow = chromaGreen->ptr<float>(y);
-        for (int x = 0; x < rgb.cols; ++x) {
+    *luma = ipr::Image::create(rgb.size(), ipr::Depth::F32, 1);
+    *chromaOrange = ipr::Image::create(rgb.size(), ipr::Depth::F32, 1);
+    *chromaGreen = ipr::Image::create(rgb.size(), ipr::Depth::F32, 1);
+    for (int y = 0; y < rgb.height(); ++y) {
+        const ipr::Vec3f *source = rgb.row<ipr::Vec3f>(y);
+        float *yRow = luma->mutableRow<float>(y);
+        float *coRow = chromaOrange->mutableRow<float>(y);
+        float *cgRow = chromaGreen->mutableRow<float>(y);
+        for (int x = 0; x < rgb.width(); ++x) {
             const float red = source[x][0];
             const float green = source[x][1];
             const float blue = source[x][2];
@@ -376,118 +477,296 @@ void splitLumaChroma(const cv::Mat &rgb, cv::Mat *luma, cv::Mat *chromaOrange,
     }
 }
 
-void mergeLumaChroma(const cv::Mat &luma, const cv::Mat &chromaOrange,
-                const cv::Mat &chromaGreen, cv::Mat *rgb)
+inline ipr::Vec3f mergedPixel(float luma, float co, float cg)
 {
-    for (int y = 0; y < rgb->rows; ++y) {
-        cv::Vec3f *target = rgb->ptr<cv::Vec3f>(y);
-        const float *yRow = luma.ptr<float>(y);
-        const float *coRow = chromaOrange.ptr<float>(y);
-        const float *cgRow = chromaGreen.ptr<float>(y);
-        for (int x = 0; x < rgb->cols; ++x) {
-            const float yValue = std::max(0.0f, yRow[x]);
-            const float co = coRow[x];
-            const float cg = cgRow[x];
-            // Exact inverse of master Y, Co=R-B, Cg=G-(R+B)/2.
-            const auto &w = WorkingColor::lumaWeights();
-            const float k = w[0] + .5f * w[1];
-            const cv::Vec3f deviation((1.f - k) * co - w[1] * cg,
-                                     (.5f - k) * co + (1.f - w[1]) * cg,
-                                     -k * co - w[1] * cg);
-            const float minimum = std::min({deviation[0], deviation[1], deviation[2]});
-            const float chromaScale = minimum < -yValue ? yValue / -minimum : 1.0f;
-            // Compress toward a gray of the same luminance instead of clipping
-            // channels independently (which lifts dark Y). No upper HDR clamp.
-            for (int channel = 0; channel < 3; ++channel)
-                target[x][channel] = std::max(0.0f, yValue + chromaScale * deviation[channel]);
-        }
+    const float yValue = std::max(0.0f, luma);
+    // Exact inverse of master Y, Co=R-B, Cg=G-(R+B)/2.
+    const auto &w = WorkingColor::lumaWeights();
+    const float k = w[0] + .5f * w[1];
+    const ipr::Vec3f deviation((1.f - k) * co - w[1] * cg,
+                             (.5f - k) * co + (1.f - w[1]) * cg,
+                             -k * co - w[1] * cg);
+    const float minimum = std::min({deviation[0], deviation[1], deviation[2]});
+    const float chromaScale = minimum < -yValue ? yValue / -minimum : 1.0f;
+    // Compress toward a gray of the same luminance instead of clipping
+    // channels independently (which lifts dark Y). No upper HDR clamp.
+    ipr::Vec3f merged;
+    for (int channel = 0; channel < 3; ++channel)
+        merged[channel] = std::max(0.0f, yValue + chromaScale * deviation[channel]);
+    return merged;
+}
+
+void mergeLumaChroma(const ipr::Image &luma, const ipr::Image &chromaOrange,
+                const ipr::Image &chromaGreen, ipr::Image *rgb)
+{
+    for (int y = 0; y < rgb->height(); ++y) {
+        ipr::Vec3f *target = rgb->mutableRow<ipr::Vec3f>(y);
+        const float *yRow = luma.row<float>(y);
+        const float *coRow = chromaOrange.row<float>(y);
+        const float *cgRow = chromaGreen.row<float>(y);
+        for (int x = 0; x < rgb->width(); ++x)
+            target[x] = mergedPixel(yRow[x], coRow[x], cgRow[x]);
     }
 }
 
+ipr::Image clampedLuma(const ipr::Image &plane)
+{
+    return ipr::atLeast(plane, kChromaLumaFloor);
 }
 
-void reduceNoise(cv::Mat &linearRgb, const DenoiseSettings &settings, double pixelScale)
+float mixed(const std::vector<const float *> &rows, const LocalValues::Bracket &at, int x)
 {
-    if (linearRgb.empty() || linearRgb.type() != CV_32FC3 ||
-        (settings.luminance <= 0 && settings.chrominance <= 0))
+    const float low = rows[at.low][x];
+    return at.t == 0.0f ? low : low + at.t * (rows[at.high][x] - low);
+}
+
+// The global filters at the values the maps need, mixed per pixel. On the lattice
+// every plane is the global path's own, so a pixel renders as that global value.
+void reduceNoiseLocally(ipr::Image &linearRgb, const DenoiseSettings &settings, double pixelScale,
+                        const ipr::Image &localLuminance, const ipr::Image &localChrominance)
+{
+    constexpr int MaxLatticeValues = 5;
+    const float globalLuminance = float(std::clamp(settings.luminance, 0, 100));
+    const float globalChrominance = float(std::clamp(settings.chrominance, 0, 100));
+    const std::vector<float> luminanceValues = LocalValues::latticeOf(
+        globalLuminance, localLuminance, 0.f, 100.f, 5.f, MaxLatticeValues);
+    const std::vector<float> chrominanceValues = LocalValues::latticeOf(
+        globalChrominance, localChrominance, 0.f, 100.f, 5.f, MaxLatticeValues);
+
+    ipr::Image luma, chromaOrange, chromaGreen;
+    splitLumaChroma(linearRgb, &luma, &chromaOrange, &chromaGreen);
+
+    std::vector<ipr::Image> lumaPlanes;
+    if (std::any_of(luminanceValues.cbegin(), luminanceValues.cend(), [](float v) { return v > 0.f; })) {
+        const float lumaSigma = estimateDenoiseSigma(luma);
+        const ipr::Image lumaGuide = ipr::gaussianBlurred(luma, kFineSigma, ipr::BlurBorder::LastPixel);
+        const ipr::Image protection = structureProtection(lumaGuide, lumaSigma);
+        for (float value : luminanceValues)
+            lumaPlanes.push_back(denoiseLuminance(luma, protection, lumaSigma, int(std::lround(value))));
+    } else {
+        for (size_t i = 0; i < luminanceValues.size(); ++i)
+            lumaPlanes.push_back(luma.share());
+    }
+
+    // Colour relative to the luminance before its denoise, as the global path.
+    std::vector<ipr::Image> orangePlanes, greenPlanes;
+    if (std::any_of(chrominanceValues.cbegin(), chrominanceValues.cend(), [](float v) { return v > 0.f; })) {
+        const ipr::Image divisor = clampedLuma(luma);
+        const ipr::Image orangeRatio = ipr::divided(chromaOrange, divisor);
+        const ipr::Image greenRatio = ipr::divided(chromaGreen, divisor);
+        for (float value : chrominanceValues) {
+            ipr::Image orange = orangeRatio.clone(), green = greenRatio.clone();
+            if (value > 0.f)
+                denoiseChrominance(luma, &orange, &green, int(std::lround(value)), pixelScale);
+            orangePlanes.push_back(std::move(orange));
+            greenPlanes.push_back(std::move(green));
+        }
+    }
+
+    const auto rowsOf = [](const std::vector<ipr::Image> &planes, int y) {
+        std::vector<const float *> rows;
+        for (const ipr::Image &plane : planes) rows.push_back(plane.row<float>(y));
+        return rows;
+    };
+    const auto valueAt = [](float global, const float *localRow, int x) {
+        return localRow && std::isfinite(localRow[x]) ? std::clamp(global + localRow[x], 0.f, 100.f) : global;
+    };
+    const float *const noRow = nullptr;
+    ipr::parallelRows(linearRgb.height(), [&](int first, int last) {
+        for (int y = first; y < last; ++y) {
+            auto *pixels = linearRgb.mutableRow<ipr::Vec3f>(y);
+            const float *luminanceRow = localLuminance.empty() ? noRow : localLuminance.row<float>(y);
+            const float *chrominanceRow = localChrominance.empty() ? noRow : localChrominance.row<float>(y);
+            const std::vector<const float *> lumaRows = rowsOf(lumaPlanes, y);
+            const std::vector<const float *> orangeRows = rowsOf(orangePlanes, y);
+            const std::vector<const float *> greenRows = rowsOf(greenPlanes, y);
+            const float *orangeSource = chromaOrange.row<float>(y), *greenSource = chromaGreen.row<float>(y);
+            for (int x = 0; x < linearRgb.width(); ++x) {
+                const float luminance = valueAt(globalLuminance, luminanceRow, x);
+                const float chrominance = valueAt(globalChrominance, chrominanceRow, x);
+                if (luminance == 0.f && chrominance == 0.f) continue;
+                const float yValue = mixed(lumaRows, LocalValues::bracketOf(luminanceValues, luminance), x);
+                float co = orangeSource[x], cg = greenSource[x];
+                if (chrominance > 0.f) {
+                    const LocalValues::Bracket at = LocalValues::bracketOf(chrominanceValues, chrominance);
+                    const float factor = float(std::max(double(yValue), kChromaLumaFloor));
+                    co = mixed(orangeRows, at, x) * factor;
+                    cg = mixed(greenRows, at, x) * factor;
+                }
+                pixels[x] = mergedPixel(yValue, co, cg);
+            }
+        }
+    });
+}
+
+}
+
+int reduceNoiseReach(const DenoiseSettings &settings, double pixelScale)
+{
+    // How far each filter reads, added along the chain: what a part needs around it.
+    const auto reach = [](double sigma) { return int(ipr::gaussianHalfKernel(sigma).size()) - 1; };
+    int total = 0;
+    if (settings.chrominance > 0) {
+        const float strength = static_cast<float>(std::clamp(settings.chrominance, 0, 100)) / 100.0f;
+        const float weight = 1.0f - std::pow(1.0f - strength, 8.0f);
+        const int radius = std::max(1, static_cast<int>(std::lround(
+            (kChromaRadiusAtZero + (kChromaRadiusAtMaximum - kChromaRadiusAtZero) * weight) * pixelScale)));
+        const auto scaled = [pixelScale](double sigma) { return std::max(0.8, sigma * pixelScale); };
+        const int median = (pixelScale >= 0.6 ? 5 : 3) / 2;
+        // The guide (blurred log luminance) and its level, the colour edges (blur, Sobel, maximum),
+        // the guided filter (two box means): the largest chain from the input to the output.
+        const int guide = reach(scaled(kChromaGuideSigma));
+        const int edge = median + reach(scaled(kChromaEdgeSigma)) + 1 + radius;
+        const int filter = std::max(median, guide) + 2 * radius;
+        total += std::max({guide + reach(kChromaLevelSigma) + 1 + radius, edge, filter}) + 1;
+    }
+    if (settings.luminance > 0)
+        total += reach(kFineSigma) + std::max(reach(kCoarseSigma), 1) + 1;
+    return total;
+}
+
+int sharpenNoiseStep(const ipr::Size &plane)
+{
+    const double total = double(plane.width) * double(plane.height);
+    return std::max(1, static_cast<int>(std::sqrt(total / 16384.0)));
+}
+
+int sharpenNoiseReach()
+{
+    return sharpenNoiseReachOf();
+}
+
+void appendSharpenNoiseSamples(const ipr::Image &linearRgbBand, int bandTop, int planeHeight, int step,
+                               std::vector<float> &samples)
+{
+    if (linearRgbBand.empty() || linearRgbBand.depth() != ipr::Depth::F32 || linearRgbBand.channels() != 3)
+        return;
+    appendLumaNoiseSamples(encodedLuminance(linearRgbBand), bandTop, planeHeight, step, samples);
+}
+
+float sharpenNoiseSigma(std::vector<float> samples)
+{
+    return noiseSigmaOfSamples(std::move(samples));
+}
+
+int sharpenReach(const SharpenSettings &settings, double pixelScale)
+{
+    return std::max(int(ipr::gaussianHalfKernel(sharpenSigma(settings, pixelScale)).size()) - 1,
+                    sharpenWindowReach(settings, pixelScale));
+}
+
+bool denoiseFromAmount(int amount, DenoiseSettings &settings)
+{
+    if (amount < 0 || amount > 100)
+        return false;
+    const double remaining = 1. - double(amount) / 100.;
+    const double squared = remaining * remaining;
+    settings = {amount, int(std::lround(100. * (1. - squared * squared * squared)))};
+    return true;
+}
+
+void reduceNoise(ipr::Image &linearRgb, const DenoiseSettings &settings, double pixelScale,
+                 const LocalValues::Maps &local, NoiseMeasures *record, const NoiseMeasures *given)
+{
+    if (record)
+        *record = {};
+    if (linearRgb.empty() || linearRgb.depth() != ipr::Depth::F32 || linearRgb.channels() != 3) return;
+    const ipr::Image none;
+    const auto usable = [&](LocalValues::Parameter parameter) -> const ipr::Image & {
+        const ipr::Image &map = local[parameter];
+        return !map.empty() && LocalValues::fits(map, linearRgb.size()) ? map : none;
+    };
+    const ipr::Image &localLuminance = usable(LocalValues::DenoiseLuminance);
+    const ipr::Image &localChrominance = usable(LocalValues::DenoiseChrominance);
+    if (!localLuminance.empty() || !localChrominance.empty()) {
+        reduceNoiseLocally(linearRgb, settings, pixelScale, localLuminance, localChrominance);
+        return;
+    }
+    if (settings.luminance <= 0 && settings.chrominance <= 0)
         return;
 
-    cv::Mat luma, chromaOrange, chromaGreen;
+    ipr::Image luma, chromaOrange, chromaGreen;
     splitLumaChroma(linearRgb, &luma, &chromaOrange, &chromaGreen);
 
     // Colour is denoised relative to luminance (Co/Y, Cg/Y), then rebuilt on the
     // final luminance: absolute chroma on a noisy luminance would turn the
     // luminance grain into saturation speckle. The guide is the luminance before
     // its own denoise: it keeps the colour edges the photo shows.
-    const auto clampedLuma = [](const cv::Mat &plane) {
-        cv::Mat bounded;
-        cv::max(plane, kChromaLumaFloor, bounded);
-        return bounded;
-    };
     if (settings.chrominance > 0) {
-        const cv::Mat divisor = clampedLuma(luma);
-        cv::divide(chromaOrange, divisor, chromaOrange);
-        cv::divide(chromaGreen, divisor, chromaGreen);
-        denoiseChrominance(luma, &chromaOrange, &chromaGreen, settings.chrominance, pixelScale);
+        const ipr::Image divisor = clampedLuma(luma);
+        chromaOrange = ipr::divided(chromaOrange, divisor);
+        chromaGreen = ipr::divided(chromaGreen, divisor);
+        denoiseChrominance(luma, &chromaOrange, &chromaGreen, settings.chrominance, pixelScale, record, given);
     }
     if (settings.luminance > 0) {
-        const float lumaSigma = estimateDenoiseSigma(luma);
-        cv::Mat lumaGuide;
-        cv::GaussianBlur(luma, lumaGuide, cv::Size(), kFineSigma, kFineSigma,
-                         cv::BORDER_REPLICATE);
+        const float lumaSigma = given ? given->lumaSigma : estimateDenoiseSigma(luma);
+        if (record)
+            record->lumaSigma = lumaSigma;
+        const ipr::Image lumaGuide = ipr::gaussianBlurred(luma, kFineSigma, ipr::BlurBorder::LastPixel);
         luma = denoiseLuminance(luma, structureProtection(lumaGuide, lumaSigma),
-                                lumaSigma, settings.luminance);
+                                lumaSigma, settings.luminance, record, given);
     }
+    if (record)
+        record->valid = true;
     if (settings.chrominance > 0) {
-        const cv::Mat factor = clampedLuma(luma);
-        chromaOrange = chromaOrange.mul(factor);
-        chromaGreen = chromaGreen.mul(factor);
+        const ipr::Image factor = clampedLuma(luma);
+        chromaOrange = ipr::multiplied(chromaOrange, factor);
+        chromaGreen = ipr::multiplied(chromaGreen, factor);
     }
     mergeLumaChroma(luma, chromaOrange, chromaGreen, &linearRgb);
 }
 
-void sharpen(cv::Mat &linearRgb, const SharpenSettings &settings, double pixelScale)
+void sharpen(ipr::Image &linearRgb, const SharpenSettings &settings, double pixelScale,
+             const LocalValues::Maps &local, const float *noiseSigma)
 {
-    if (linearRgb.empty() || linearRgb.type() != CV_32FC3 || settings.amount <= 0)
+    if (linearRgb.empty() || linearRgb.depth() != ipr::Depth::F32 || linearRgb.channels() != 3) return;
+    const ipr::Image &map = local[LocalValues::Sharpening];
+    const bool hasLocal = !map.empty() && LocalValues::fits(map, linearRgb.size());
+    if (settings.amount <= 0 && !hasLocal)
         return;
 
-    const cv::Mat luma = extractLuminance(linearRgb);
-    cv::Mat localBase;
-    const double radius = std::clamp(static_cast<double>(settings.radius), 0.3, 3.0) * pixelScale;
-    cv::GaussianBlur(luma, localBase, cv::Size(0, 0), radius, radius,
-                     cv::BORDER_REPLICATE);
-    cv::Mat localMinimum, localMaximum;
-    const int kernelSize = std::max(3, static_cast<int>(std::ceil(radius * 2.0)) * 2 + 1);
-    const cv::Mat kernel = cv::getStructuringElement(cv::MORPH_RECT,
-                                                     cv::Size(kernelSize, kernelSize));
-    cv::erode(luma, localMinimum, kernel);
-    cv::dilate(luma, localMaximum, kernel);
+    const ipr::Image encoded = encodedLuminance(linearRgb);
+    const ipr::Image localBase = ipr::gaussianBlurred(encoded, sharpenSigma(settings, pixelScale),
+                                                      ipr::BlurBorder::LastPixel);
+    const int window = 2 * sharpenWindowReach(settings, pixelScale) + 1;
+    const ipr::Image localMinimum = ipr::minimum(encoded, ipr::Size(window, window), ipr::Beyond::Nothing);
+    const ipr::Image localMaximum = ipr::maximum(encoded, ipr::Size(window, window), ipr::Beyond::Nothing);
 
-    const float noiseSigma = estimateNoiseSigma(luma);
-    const float threshold = noiseSigma *
-        (0.35f + 5.5f * static_cast<float>(std::clamp(settings.masking, 0, 100)) / 100.0f);
-    const float amount = static_cast<float>(std::clamp(settings.amount, 0, 200)) / 100.0f;
-    for (int y = 0; y < linearRgb.rows; ++y) {
-        cv::Vec3f *pixels = linearRgb.ptr<cv::Vec3f>(y);
-        const float *sourceLuma = luma.ptr<float>(y);
-        const float *base = localBase.ptr<float>(y);
-        const float *minimum = localMinimum.ptr<float>(y);
-        const float *maximum = localMaximum.ptr<float>(y);
-        for (int x = 0; x < linearRgb.cols; ++x) {
-            const float detail = sourceLuma[x] - base[x];
-            const float edgeMask = smoothStep(threshold, threshold * 3.0f,
-                                              std::abs(detail));
-            if (edgeMask <= 0.0f || sourceLuma[x] <= 1e-6f)
-                continue;
-            const float localRange = std::max(0.0f, maximum[x] - minimum[x]);
-            // Restrict overshoot to a small fraction of the local range. This
-            // retains acutance while preventing the bright/dark halos of USM.
-            const float targetLuma = std::clamp(
-                sourceLuma[x] + detail * amount * edgeMask,
-                minimum[x] - 0.15f * localRange, maximum[x] + 0.15f * localRange);
-            pixels[x] *= std::max(0.0f, targetLuma) / sourceLuma[x];
+    // Grain protection, kept at masking 0 (user's choice of 15 November 2026, unlike
+    // Lightroom): a detail at the level of the noise is not sharpened.
+    const float masking = static_cast<float>(std::clamp(settings.masking, 0, 100)) / 100.0f;
+    const float noise = (noiseSigma ? *noiseSigma : estimateNoiseSigma(encoded)) * float(sharpenRadius(settings));
+    const float thresholdLow = noise * (kSharpenThresholdLow + kSharpenMaskingLow * masking);
+    const float thresholdHigh = noise * (kSharpenThresholdHigh + kSharpenMaskingHigh * masking);
+    const float radiusGain = float(std::pow(sharpenRadius(settings), kSharpenGainRadiusPower));
+    const float gain = radiusGain * sharpenGain(float(std::clamp(settings.amount, 0, 200)));
+    ipr::parallelRows(linearRgb.height(), [&](int first, int last) {
+        for (int y = first; y < last; ++y) {
+            ipr::Vec3f *pixels = linearRgb.mutableRow<ipr::Vec3f>(y);
+            const float *source = encoded.row<float>(y);
+            const float *base = localBase.row<float>(y);
+            const float *minimum = localMinimum.row<float>(y);
+            const float *maximum = localMaximum.row<float>(y);
+            const float *localAmount = hasLocal ? map.row<float>(y) : nullptr;
+            for (int x = 0; x < linearRgb.width(); ++x) {
+                float pixelGain = gain;
+                if (localAmount && std::isfinite(localAmount[x]))
+                    pixelGain = radiusGain * sharpenGain(std::clamp(float(std::clamp(settings.amount, 0, 200)) +
+                                                                        localAmount[x], 0.0f, 200.0f));
+                if (pixelGain <= 0.0f)
+                    continue;
+                const float detail = source[x] - base[x];
+                const float edgeMask = smoothStep(thresholdLow, thresholdHigh, std::abs(detail));
+                const float linear = decodeLuminance(source[x]);
+                if (edgeMask <= 0.0f || linear <= 1e-6f)
+                    continue;
+                const float room = std::max(kSharpenOvershootRoom * (maximum[x] - minimum[x]), 1e-4f);
+                const float target = softOvershoot(source[x] + detail * pixelGain * edgeMask,
+                                                   minimum[x], maximum[x], room);
+                pixels[x] *= decodeLuminance(std::max(0.0f, target)) / linear;
+            }
         }
-    }
+    });
 }
 
 }

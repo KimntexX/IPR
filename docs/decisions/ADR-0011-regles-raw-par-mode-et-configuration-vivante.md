@@ -1,3 +1,5 @@
+*[Français](ADR-0011-regles-raw-par-mode-et-configuration-vivante.md) | [English](ADR-0011-regles-raw-par-mode-et-configuration-vivante_en.md)*
+
 # ADR-0011 — Règles RAW par mode capteur et configuration vivante
 
 **Date :** 16 octobre 2026. **Statut :** accepté par l'utilisateur, implémenté localement.
@@ -96,6 +98,6 @@ CR3 inchangés. Validation visuelle de l'utilisateur à obtenir.
 
 ## Références
 
-- [Rapport unique RAW/profils](https://github.com/KimntexX/IPR/blob/2facc24332a265f0d24b7939953aa3aed795b583/docs/validation/analyses/analyse-base-colorimetrique.md).
+- [Rapport unique RAW/profils](https://github.com/KimntexX/IPR/blob/2ad7986d97f36341e0c610c692e4674c3bf23eab/docs/validation/analyses/analyse-base-colorimetrique.md).
 - [Graphe du chemin de rendu](../architecture/chemin-ouverture-raw.md).
 - [ADR-0007](ADR-0007-calibration-raw-par-defaut.md), [ADR-0010](ADR-0010-compensation-rendu-par-profil-dcp.md).

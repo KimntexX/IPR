@@ -8,7 +8,7 @@ développer des RAW, ajuster le rendu et exporter une image sans modifier l'orig
 
 Le projet est en développement actif. **Fonction disponible ne signifie pas qualité
 entièrement validée** : les résultats et limites sont suivis dans la
-[matrice de validation](https://github.com/KimntexX/IPR/blob/2facc24332a265f0d24b7939953aa3aed795b583/docs/validation/matrice-validation.md).
+[matrice de validation](https://github.com/KimntexX/IPR/blob/2ad7986d97f36341e0c610c692e4674c3bf23eab/docs/validation/matrice-validation.md).
 
 ## Aperçu de l'interface
 
@@ -41,7 +41,8 @@ Voir le [contrat de navigation et de comparaison](docs/specifications/zoom-image
 - Profils optiques **LCP** : commandes indépendantes de correction objectif
   (distorsion/vignettage) et d'aberration chromatique latérale.
 - Mémorisation des profils, de leurs empreintes et des options de développement dans les sidecars.
-- Normalisation RAW expérimentale, désactivée par défaut et limitée aux cas audités.
+- Calibration RAW expérimentale active par défaut, appliquée seulement aux
+  boîtiers/profils/modes caractérisés ; diagnostic de l’application effective.
 
 Les profils ICC des images rendues servent à interpréter leurs couleurs ;
 les DCP interviennent dans le développement RAW et les LCP dans les corrections optiques.
@@ -95,8 +96,8 @@ Les prochaines évolutions comprennent le recadrage et la géométrie manuelle,
 les masques et retouches locales, l'intégration d'IA et l'export par lot.
 Elles ne doivent pas être interprétées comme des fonctionnalités déjà livrées.
 
-Pour l'état précis, consulter la [matrice de validation](https://github.com/KimntexX/IPR/blob/2facc24332a265f0d24b7939953aa3aed795b583/docs/validation/matrice-validation.md)
-et le [rapport Lumières](https://github.com/KimntexX/IPR/blob/2facc24332a265f0d24b7939953aa3aed795b583/docs/validation/analyses/analyse-validation-lumieres-base-2026-10-02.md).
+Pour l'état précis, consulter la [matrice de validation](https://github.com/KimntexX/IPR/blob/2ad7986d97f36341e0c610c692e4674c3bf23eab/docs/validation/matrice-validation.md)
+et le [rapport Lumières](https://github.com/KimntexX/IPR/blob/2ad7986d97f36341e0c610c692e4674c3bf23eab/docs/validation/analyses/analyse-validation-lumieres-base-2026-10-02.md).
 
 ## Compilation
 
@@ -105,12 +106,11 @@ et le [rapport Lumières](https://github.com/KimntexX/IPR/blob/2facc24332a265f0d
 | Dépendance | Usage |
 | --- | --- |
 | Qt ≥ 6.8 | Interface Quick/QML, Core, Gui et Concurrent |
-| OpenCV | Calculs image : `core`, `imgproc`, `imgcodecs` |
 | LibTIFF | Écriture du DNG linéaire |
 | LibRaw ≥ 0.21, facultatif | Décodage CR2/CR3/DNG ; option `IPR_ENABLE_LIBRAW` |
 | CMake ≥ 3.21 et compilateur C++17 | Configuration et compilation |
 
-Qt et OpenCV ne remplacent pas un décodeur RAW. Sans LibRaw, les formats rendus
+Qt ne remplace pas un décodeur RAW. Sans LibRaw, les formats rendus
 restent utilisables, mais le backend RAW actuel n'est pas disponible.
 
 **LibRaw est un décodeur de secours, appelé à être remplacé petit à petit.** IPR
@@ -140,7 +140,6 @@ bash scripts/build-windows.sh --full-tests
 ```
 
 - [Prérequis, options et tests ciblés](docs/architecture/tests-cibles-et-build-windows.md).
-- [Installation OpenCV : MSVC/vcpkg ou MinGW](docs/installation-opencv-windows.md).
 - [Packaging Windows autonome](docs/architecture/build-windows-standalone.md).
 
 Ne pas mélanger bibliothèques MSVC et MinGW. Choisir les dépendances compatibles
@@ -204,12 +203,12 @@ cela ne constitue pas un tone mapping HDR dédié.
 | [Moteur de rendu](docs/imageeditor-render-working-image.md) | Transformations, mathématiques et asynchronisme |
 | [Manuel technique LaTeX](docs/technical/latex/README.md) | Documentation technique et diagrammes |
 | [Cours Scholar](docs/scholar/README.md) | Fondements mathématiques et physiques |
-| [Tests en autonomie](https://github.com/KimntexX/IPR/blob/2facc24332a265f0d24b7939953aa3aed795b583/docs/validation/procedure-tests-autonomes.md) | Génération des images, audits et analyses |
+| [Tests en autonomie](https://github.com/KimntexX/IPR/blob/2ad7986d97f36341e0c610c692e4674c3bf23eab/docs/validation/procedure-tests-autonomes.md) | Génération des images, audits et analyses |
 
 Le build produit aussi `iprGenerateTests.exe`, qui génère des variantes de
 validation pour la revue visuelle sans écrire les sidecars, et
 `iprRenderServer.exe`, qui rend ces mêmes variantes en mémoire pour les
-analyseurs, sans TIFF. Voir le [guide du générateur](https://github.com/KimntexX/IPR/blob/2facc24332a265f0d24b7939953aa3aed795b583/docs/validation/tools/generateur-images-tests.md)
+analyseurs, sans TIFF. Voir le [guide du générateur](https://github.com/KimntexX/IPR/blob/2ad7986d97f36341e0c610c692e4674c3bf23eab/docs/validation/tools/generateur-images-tests.md)
 et `scripts/generate-test-images.ps1`.
 
 Depuis PowerShell : `./scripts/generate-test-images.ps1 couleur` (ou `all`).
@@ -220,7 +219,7 @@ ni fichiers auxiliaires. Les images sont supprimées manuellement après analyse
 Chaque ensemble de fonctionnalités possède un rapport d'analyse évolutif.
 Les **JSON versionnés et horodatés font autorité sur les mesures** ; CSV et
 courbes en sont dérivés. Les images sont temporaires et leur suppression reste
-à l'initiative de l'utilisateur. Voir le [contrat de mémoire des tests](https://github.com/KimntexX/IPR/blob/2facc24332a265f0d24b7939953aa3aed795b583/docs/validation/data/README.md).
+à l'initiative de l'utilisateur. Voir le [contrat de mémoire des tests](https://github.com/KimntexX/IPR/blob/2ad7986d97f36341e0c610c692e4674c3bf23eab/docs/validation/data/README.md).
 
 ## Licences
 

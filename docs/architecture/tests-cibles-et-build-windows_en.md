@@ -10,12 +10,11 @@ bash scripts/build-windows.sh
 
 The Bash launcher uses Python 3.9+ to select tests, then PowerShell and **Windows** CMake/MSVC tools to compile. A launch from WSL produces `appIPR.exe` and `iprGenerateTests.exe` for Windows, not Linux binaries. By default: `build-windows-msvc`, `Release`, two jobs. Close the executable in this folder before linking it; the script refuses to stop it automatically.
 
-Prerequisites: MSVC/Visual Studio Build Tools 2022 x64, CMake and CTest for Windows, Qt MSVC, OpenCV/LibTIFF/LibRaw of the same ABI. The existing CMake cache is reused. On a new machine, provide dependency paths, for example:
+Prerequisites: MSVC/Visual Studio Build Tools 2022 x64, CMake and CTest for Windows, Qt MSVC, LibTIFF/LibRaw of the same ABI. The existing CMake cache is reused. On a new machine, provide dependency paths, for example:
 
 ```bash
 bash scripts/build-windows.sh \
-  --cmake-arg=-DCMAKE_PREFIX_PATH=C:/Qt/VERSION/msvc2022_64 \
-  --cmake-arg=-DOpenCV_DIR=C:/opencv/build/x64/vc16/lib
+  --cmake-arg=-DCMAKE_PREFIX_PATH=C:/Qt/VERSION/msvc2022_64
 ```
 
 Similarly add vcpkg toolchain or required LibRaw/LibTIFF paths. These examples do not constitute automatic dependency installation. Python tests of the comparator require NumPy and Pillow in the launcher's Python; the selector itself only uses the standard library.
@@ -24,7 +23,7 @@ The script adjusts Qt plugins/PATH of its child processes only for tests. It doe
 
 ## Test Policy
 
-Versioned rules are in [scripts/test-rules.json](https://github.com/KimntexX/IPR/blob/2facc24332a265f0d24b7939953aa3aed795b583/scripts/test-rules.json). The fourteen synthetic CTest tests are now recorded on Windows as well as Linux/WSL. Private photographic probes remain separate.
+Versioned rules are in [scripts/test-rules.json](https://github.com/KimntexX/IPR/blob/2ad7986d97f36341e0c610c692e4674c3bf23eab/scripts/test-rules.json). The fourteen synthetic CTest tests are now recorded on Windows as well as Linux/WSL. Private photographic probes remain separate.
 
 The selector compares SHA-256 of code/configuration files to the last successful validation, stored in `build-windows-msvc/.ipr-tested-snapshot.json`. It includes files not tracked by Git and detects additions, deletions, and renames. Photos, archives, documents, and generated outputs are not code and do not trigger CTest. This choice avoids rerunning the entire suite for each build of an already dirty worktree, without requiring a prior commit.
 
