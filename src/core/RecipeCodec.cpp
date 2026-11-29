@@ -185,6 +185,10 @@ QCborArray encodeRetouches(const Retouch::Operations &operations)
         entry.insert(QStringLiteral("sourceX"), double(operation.source.x));
         entry.insert(QStringLiteral("sourceY"), double(operation.source.y));
         entry.insert(QStringLiteral("strokes"), strokes);
+        if (!operation.objectAsset.isEmpty()) {
+            entry.insert(QStringLiteral("object"), operation.objectAsset);
+            entry.insert(QStringLiteral("objectMargin"), double(operation.objectMargin));
+        }
         QCborMap frame;
         store(frame, operation.frame, GeometryInts); store(frame, operation.frame, GeometryFloats);
         store(frame, operation.frame, GeometryDoubles); store(frame, operation.frame, GeometryBools);
@@ -227,6 +231,14 @@ bool decodeRetouches(const QCborArray &list, Retouch::Operations &operations, co
             for (qsizetype i = 0; i + 1 < points.size(); i += 2)
                 stroke.points.emplace_back(float(points.at(i).toDouble()), float(points.at(i + 1).toDouble()));
             operation.strokes.push_back(std::move(stroke));
+        }
+        // Format 17: the object the zone was chosen from (B6), by the name of its mask asset.
+        if (entry.contains(QStringLiteral("object"))) {
+            const QCborValue object = entry.value(QStringLiteral("object"));
+            if (!object.isString() || !LocalAdjustments::validAssetName(object.toString()))
+                return false;
+            operation.objectAsset = object.toString();
+            operation.objectMargin = float(entry.value(QStringLiteral("objectMargin")).toDouble(operation.objectMargin));
         }
         operations.push_back(std::move(operation));
     }

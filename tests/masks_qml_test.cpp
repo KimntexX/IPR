@@ -511,6 +511,22 @@ int main(int argc, char **argv)
                maskAt(editor, refineMask).value(QStringLiteral("shapes")).toList().size() == 2,
                "Apply commits the refined shape")) return 1;
 
+    // Choosing an object (B6) without the detection model: refused, and the panel says why.
+    auto *objectMask = named(panel, QStringLiteral("maskNew_object"));
+    auto *objectBox = named(panel, QStringLiteral("maskObjectSelection"));
+    auto *objectHint = named(panel, QStringLiteral("maskObjectHint"));
+    if (!check(objectMask && objectBox && objectHint, "the panel offers a mask from an object")) return 1;
+    const int masksBefore = editor.localMasks().size();
+    click(objectMask);
+    QCoreApplication::processEvents();
+    if (!check(!panel->property("objectPicking").toBool() && objectBox->isVisible() &&
+               objectHint->property("text").toString().contains(QStringLiteral("préférences")) &&
+               editor.localMasks().size() == masksBefore,
+               "without the model, a mask from an object is refused with the reason")) return 1;
+    click(named(panel, QStringLiteral("maskObjectCancel")));
+    QCoreApplication::processEvents();
+    if (!check(!objectBox->isVisible(), "the reason can be dismissed")) return 1;
+
     std::cout << "masks panel: ok\n";
     return 0;
 }
