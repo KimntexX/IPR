@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "model_id": "ipr-neural-denoise-final-beta1-step150000",
-  "url": null,
+  "url": "https://github.com/KimntexX/IPR/releases/download/v0.9.154-beta/ipr-neural-denoise-final-beta1-step150000.onnx",
   "sha256": "34c19dbfc2220e7342b6df884553c7852a068af23967d933f6ff349dedb146ae",
   "status": "beta1_candidate_attached_to_release",
   "input_divisor": 12303,
