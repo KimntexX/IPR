@@ -15,6 +15,9 @@
 #include <QFile>
 #include <QFileInfo>
 #include <QImage>
+#include <QJsonArray>
+#include <QJsonDocument>
+#include <QJsonObject>
 #include <QTemporaryDir>
 #include <QTimer>
 #include <QUrl>
@@ -68,6 +71,147 @@ QString writePhoto(const QDir &folder, const QString &name, bool object)
     return path;
 }
 
+QJsonObject changes(const QImage &before, const QImage &after, const QImage &truth)
+{
+    if (before.isNull() || after.size() != before.size() || truth.size() != before.size())
+        return {};
+    int inside = 0, outside = 0;
+    for (int y = 0; y < before.height(); ++y) {
+        for (int x = 0; x < before.width(); ++x) {
+            if (before.pixel(x, y) == after.pixel(x, y))
+                continue;
+            if (qGray(truth.pixel(x, y)) > 127) ++inside;
+            else ++outside;
+        }
+    }
+    return {{QStringLiteral("changedInsideTruth"), inside}, {QStringLiteral("changedOutsideTruth"), outside}};
+}
+
+int auditGrid(ImageEditor &editor, ImageProvider &provider, const QDir &scratch,
+              const QString &other, const QString &manifestPath, const QString &outputPath,
+              const std::function<bool(const QString &)> &load, const std::function<bool()> &settled)
+{
+    QFile manifest(manifestPath);
+    if (!manifest.open(QIODevice::ReadOnly) || !QDir().mkpath(outputPath))
+        return 2;
+    const auto inputs = QJsonDocument::fromJson(manifest.readAll()).array();
+    if (inputs.isEmpty())
+        return 2;
+    const QDir outputs(outputPath);
+    QJsonArray results;
+    for (const auto &input : inputs) {
+        const auto spec = input.toObject();
+        const QString id = spec.value(QStringLiteral("case")).toString();
+        const QString source = spec.value(QStringLiteral("image")).toString();
+        const QString photo = scratch.filePath(id + QStringLiteral(".png"));
+        const QImage truth(spec.value(QStringLiteral("truth")).toString());
+        const QString kind = spec.value(QStringLiteral("kind")).toString();
+        const auto clicks = spec.value(QStringLiteral("clicks")).toArray();
+        if (!QFile::copy(source, photo) || truth.isNull() || clicks.isEmpty() || !load(photo) || !settled())
+            return 2;
+
+        QJsonObject row{{QStringLiteral("case"), id}, {QStringLiteral("kind"), kind}};
+        const auto before = provider.image();
+        const auto first = clicks.first().toArray();
+        const int manual = editor.addRetouch(kind);
+        if (manual < 0)
+            return 2;
+        editor.addRetouchStroke(manual, {first.at(0).toDouble(), first.at(1).toDouble()},
+                                spec.value(QStringLiteral("brush")).toDouble(), 0.15);
+        if (!settled())
+            return 2;
+        row.insert(QStringLiteral("manual"), changes(before, provider.image(), truth));
+        editor.removeRetouch(manual);
+        if (!settled() || !editor.beginObjectRetouch(kind) ||
+            !waitFor([&] { return editor.objectSelectionReady(); }, 30000))
+            return 2;
+        editor.addObjectSelectionClick(first.at(0).toDouble(), first.at(1).toDouble(), true);
+        if (!settled())
+            return 2;
+        editor.cancelObjectSelection();
+        if (!settled())
+            return 2;
+        row.insert(QStringLiteral("cancelUnchanged"), editor.retouches().isEmpty() && provider.image() == before);
+        if (!editor.beginObjectRetouch(kind) ||
+            !waitFor([&] { return editor.objectSelectionReady(); }, 30000))
+            return 2;
+        for (const auto &click : clicks) {
+            const auto point = click.toArray();
+            editor.addObjectSelectionClick(point.at(0).toDouble(), point.at(1).toDouble(), point.at(2).toInt() == 1);
+            if (!settled())
+                return 2;
+        }
+        row.insert(QStringLiteral("previewRecipeUntouched"), editor.retouches().isEmpty());
+        if (!editor.objectSelectionHasProposal()) {
+            row.insert(QStringLiteral("status"), QStringLiteral("no-proposal"));
+            row.insert(QStringLiteral("message"), editor.objectSelectionMessage());
+            editor.cancelObjectSelection();
+            results.append(row);
+            continue;
+        }
+        const int applied = editor.applyObjectSelection();
+        if (applied < 0 || !settled())
+            return 2;
+        editor.setRetouchObjectMargin(applied, 0.003);
+        if (!settled())
+            return 2;
+        const auto after = provider.image();
+        row.insert(QStringLiteral("assisted"), changes(before, after, truth));
+        editor.saveCurrentAdjustments();
+        const auto saved = Sidecar::read(photo);
+        if (!saved || saved->settings.retouches.size() != 1)
+            return 2;
+        const auto &edit = saved->settings.retouches.front();
+        const QString maskPath = QDir(MaskAssets::folder(photo)).filePath(edit.objectAsset + QStringLiteral(".png"));
+        const QImage mask(maskPath);
+        if (mask.size() != truth.size())
+            return 2;
+        int intersection = 0, unionArea = 0;
+        for (int y = 0; y < mask.height(); ++y) {
+            for (int x = 0; x < mask.width(); ++x) {
+                const bool selected = qGray(mask.pixel(x, y)) > 127;
+                const bool target = qGray(truth.pixel(x, y)) > 127;
+                intersection += selected && target;
+                unionArea += selected || target;
+            }
+        }
+        row.insert(QStringLiteral("maskIou"), unionArea ? double(intersection) / unionArea : 0.0);
+        if (!load(other) || !settled() || !load(photo) || !settled())
+            return 2;
+        row.insert(QStringLiteral("reopenIdentical"), provider.image() == after);
+        editor.setGeometryValue(QStringLiteral("rotation"), 15.0);
+        if (!settled())
+            return 2;
+        editor.saveCurrentAdjustments();
+        const auto rotated = Sidecar::read(photo);
+        row.insert(QStringLiteral("rotatedAssetUnchanged"), rotated && !rotated->settings.retouches.empty() &&
+                   rotated->settings.retouches.front().objectAsset == edit.objectAsset);
+        editor.undo();
+        if (!settled())
+            return 2;
+        row.insert(QStringLiteral("rotationUndoIdentical"), provider.image() == after);
+        editor.saveCurrentAdjustments();
+        const QString exported = outputs.filePath(id + QStringLiteral("-export.png"));
+        editor.exportImage(QUrl::fromLocalFile(exported), QStringLiteral("PNG"), 100);
+        if (!settled())
+            return 2;
+        const QImage rendered(exported);
+        row.insert(QStringLiteral("export"), changes(before, rendered, truth));
+        row.insert(QStringLiteral("exportVsPreview"), changes(after, rendered, truth));
+        if (!load(other) || !settled() || !QFile::rename(maskPath, maskPath + QStringLiteral(".missing")) ||
+            !load(photo) || !settled())
+            return 2;
+        row.insert(QStringLiteral("missingAssetReported"),
+                   editor.retouches().value(0).toMap().value(QStringLiteral("missing")).toBool());
+        row.insert(QStringLiteral("missingAssetUnchanged"), provider.image() == before);
+        row.insert(QStringLiteral("status"), QStringLiteral("rendered"));
+        results.append(row);
+    }
+    QFile report(outputs.filePath(QStringLiteral("grid-result.json")));
+    return report.open(QIODevice::WriteOnly | QIODevice::NewOnly) &&
+           report.write(QJsonDocument(results).toJson()) > 0 ? 0 : 2;
+}
+
 } // namespace
 
 int main(int argc, char **argv)
@@ -111,6 +255,9 @@ int main(int argc, char **argv)
     SegmentationService service(manifest.readAll(), QCoreApplication::applicationDirPath());
     service.configure(true, QString::fromLocal8Bit(argv[1]));
     editor.setSegmentationService(&service);
+    if (argc == 4)
+        return auditGrid(editor, provider, dir, other, QString::fromLocal8Bit(argv[2]),
+                         QString::fromLocal8Bit(argv[3]), load, settled);
 
     // A removal from a click: the object shows as the zone, nothing is filled before Valider.
     check(!editor.beginObjectRetouch(QStringLiteral("hologram")), "an unknown kind is refused");

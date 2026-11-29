@@ -7668,3 +7668,85 @@ Ces contrôles valident le raccordement, pas la qualité du choix sur de vraies
 photos. La qualification du clic sur le corpus (IoU selon le nombre de clics,
 choix de la sortie, seuil d'abstention) et la grille des cas de retouche
 reviennent à Codex, selon le partage du 28 novembre.
+
+## 28 novembre 2026 — Sélection au clic du modèle bêta pour B6
+
+Le modèle `sam21-tiny-ipr-2718-step8192` est vérifié contre les empreintes du
+manifeste livré. Le banc réutilise 25 objets sur 12 photos de la validation
+de développement, avec références préparées par IA puis relues. L'IoU
+exclut les zones incertaines et se mesure sur des images dont le grand
+côté est limité à 1 024 pixels. Aucun geste de la réserve indépendante
+n'est utilisé.
+
+| Clics | Population | IoU médiane du moteur | IoU médiane avec le meilleur des quatre masques d'après la référence | Choix du moteur incompatible avec au moins un clic |
+| --- | --- | ---: | ---: | ---: |
+| 1 enregistré | 25 objets, 12 photos | 0,902 | 0,924 | 0 / 25 |
+| 2 enregistrés | 2 objets, 1 photo | 0,971 | 0,974 | 0 / 2 |
+| 3 enregistrés | 1 objet, 1 photo | 0,948 | 0,960 | 0 / 1 |
+| 2, dont une correction simulée | 25 objets, 12 photos | 0,881 | 0,906 | 10 / 25 |
+| 3, dont deux corrections simulées | 25 objets, 12 photos | 0,904 | 0,919 | 17 / 25 |
+
+Les corrections simulées cliquent à l'intérieur d'une omission ou d'un
+débordement connu d'après la vérité terrain. Elles révèlent que le choix
+actuel de la sortie unique stable peut ignorer une correction. Après un
+clic, quatre masques ont une IoU inférieure à 0,50. Un plancher de score
+de 0,90 écarte deux cas, mais conserve deux de ces erreurs. À 0,95, ces deux
+erreurs restent présentes. Ces scores ne justifient pas un seuil dur.
+
+Pour B6, conserver le choix du moteur s'il est non vide et respecte les
+clics positifs et négatifs. Sinon, proposer le masque admissible de score
+maximal parmi les quatre. Avec deux clics simulés, au moins un masque
+respecte tous les clics dans 21 cas sur 25. Avec trois, c'est 16 sur 25.
+Lorsque tous les masques sont vides ou incompatibles, s'abstenir et inviter
+à corriger le clic ou à peindre la zone. Toujours montrer le masque avant
+de confirmer la Retouche. Ces règles restent à vérifier dans l'IHM B6.
+
+Quatre cas synthétiques générés par PyTorch donnent le même masque final
+et le même index dans `objectSegmenterModelCaseTests`, sur CPU et DirectML.
+L'IoU est égale à 1 pour les huit comparaisons. La fixture fournit les
+coordonnées normalisées et dans la vue 1 024, les scores, les logits et
+les masques attendus. La grille de retouche comporte cinq cibles
+synthétiques, à compléter dans l'IHM avec le manuel et l'export.
+[Preuve B6](../raw/b6-beta-click-v002-20261128T122944Z.json) ·
+[Grille B3/B6](analyse-retouche.md)
+
+### 29 novembre — Politique de clic et parité sur le candidat livré
+
+Le moteur de `v0.9.153-beta` (`5befd7b`) privilégie le meilleur score des
+sorties 1 à 3 au premier clic. Après plusieurs clics, il retient d'abord la
+sortie 0 si sa stabilité atteint 0,98, avec une bande de logits de ±0,05.
+Ces paramètres classent les propositions. La stabilité élevée d'une sortie
+peut coexister avec un clic négatif couvert par le masque.
+
+La règle proposée pour B6 juge l'admissibilité sur le masque final, dont un
+pixel appartient à l'objet si son logit interpolé dépasse 0. Le choix du
+moteur est conservé si le masque est non vide et satisfait tous les clics.
+Sinon, rechercher le meilleur score parmi les quatre sorties admissibles.
+S'abstenir si cet ensemble est vide. Sur ce lot, le score d'IoU prédit ne
+justifie aucun plancher supplémentaire. La confirmation utilisateur reste
+requise même avec un masque admissible. Le filtrage reste à intégrer au moteur.
+
+Le test `objectSegmenterModelCase` est visible dans CTest depuis la racine du
+projet quand les deux graphes ONNX et `IPR_SEGMENTATION_REFERENCE_CASE` sont
+configurés. Les quatre cas de référence avec le modèle bêta correspondent à
+PyTorch en CPU et DirectML. Le test vérifie l'index de sortie, l'IoU avant et
+après remise à l'échelle et l'annulation.
+[Résultats du candidat livré](../raw/b6-retouch-grid-v001-20261129T124325Z.json) ·
+[Suivi B6](https://github.com/KimntexX/IPR/issues/43)
+
+### 29 novembre — Règle d'admissibilité intégrée au moteur
+
+La règle proposée ci-dessus est intégrée à `ObjectSelection` : le choix du
+moteur est gardé si son masque final est non vide et respecte tous les
+clics (un clic positif dans le masque, un négatif dehors, au pixel du clic
+dans la vue analysée). Sinon, le moteur propose la réponse qui les respecte
+avec le meilleur IoU prédit parmi les quatre. Si aucune ne les respecte, il
+s'abstient et invite à déplacer ou retirer un clic, ou à peindre la zone.
+Aucun plancher de score n'est ajouté. La confirmation par « Valider » reste
+requise.
+
+Contrôles : règle et admissibilité sur des masques synthétiques ; avec le
+modèle livré, deux clics contradictoires au même point donnent une
+abstention, et un clic négatif sur le fond est respecté. Le test de parité
+`objectSegmenterModelCase` passe avec les cas de référence de Codex
+(`b6-beta-click-v002`). 95 tests C++ et 511 tests Python réussissent.

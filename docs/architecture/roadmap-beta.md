@@ -49,7 +49,7 @@ arrêtés au moment des validations ; ce plan ne crée aucun tag.
 | B1 | Panneau Géométrie manuel | B0 | Placement exact, cadrage et export cohérents |
 | B2 | Calques, masques et filtres non destructifs | B0, coordonnées de B1 | Composition et persistance reproductibles |
 | B3 | Suppression d'objets manuelle | B2 | Retouche locale, bords propres et annulation |
-| B4 | Restauration neuronale : bruit puis netteté | B0, contrat RAW et gestion des ressources | Bénéfice visuel/détail qualifié sur machine de référence |
+| B4 | Débruitage neuronal et netteté classique | B0, contrat RAW et gestion des ressources | Bénéfice visuel et détail qualifiés sur la machine de référence |
 | B5 | Détection de formes et segmentation d'objets | B0 ; raccordements B1/B2 | Sélections et propositions corrigibles, erreurs mesurées |
 | B6 | Suppression assistée par détection | B3 + B5 | Sélection assistée sans modification automatique non confirmée |
 | B7 | Empilement multi-images avec référence utilisateur | B0, contrat multi-source et tampon disque | Recalage, recadrage valide et bénéfice sans destruction de détail |
@@ -378,27 +378,22 @@ qu'il faut attendre la fin de tous les réseaux : ces lots dépendent du socle B
 pas de l'entraînement neuronal. Branches proposées, à vérifier au lancement :
 `patch_stacking`, `patch_panorama`, `patch_hdr`. Rien n'est implémenté par ce plan.
 
-## 13. État et prochaines étapes — point du 15 novembre 2026
+## 13. État et prochaines étapes — 29 novembre 2026
 
-Pour B5, le [plan d'action du 21 novembre](detection-objets.md#plan-daction-du-détourage-guidé--21-novembre-2026)
-remplace la prochaine étape au clic indiquée dans ce point historique.
-
-Dernier tag : `v0.8.143-beta` sur `dev` (`919186f`). La release publique de
-`main` reste `release-v0.1.92-alpha`. Ce tableau résume l'avancement ; la
-[matrice](../validation/matrice-validation.md) et les issues portent les validations.
+La référence est `v0.9.153-beta` sur `dev` (`5befd7b`). Sa CI ciblée a réussi sur les quatre plateformes. La [matrice](../validation/matrice-validation.md) donne le détail des validations. [CI GitHub](https://github.com/KimntexX/IPR/actions/runs/46259785777)
 
 | Lot | État | Livré dans | Reste et suivi |
 | --- | --- | --- | --- |
 | B0 | Socle livré, validé en partie | `v0.2.97-beta` | Actifs associés `.ipr-data`, contrats des panneaux ([#21](https://github.com/KimntexX/IPR/issues/21)) |
 | B1 | Panneau Géométrie livré ; redressement d'après les lignes (palier D1 de B5) raccordé | `v0.3.100-beta`, `v0.3.103-beta`, `v0.7.122-beta` | [#22](https://github.com/KimntexX/IPR/issues/22), [#30](https://github.com/KimntexX/IPR/issues/30) : avis sur les propositions de perspective |
 | B2 | Masques livrés, validés à l'usage | `v0.5.110-beta` | Design du panneau ([#24](https://github.com/KimntexX/IPR/issues/24)) |
-| B3 | Retouche livrée ; suivi de la géométrie par les cibles et les sources accepté par l'utilisateur, en attente de livraison sur `patch_object_removal` | `v0.7.118-beta` | Ergonomie ([#28](https://github.com/KimntexX/IPR/issues/28)) |
-| B4 | Débruitage neuronal CFA livré (bêta-1), ouvert aux boîtiers non qualifiés par une loi de bruit estimée ; netteté neuronale non commencée, netteté classique recalibrée sur Lightroom | `v0.8.128-beta`, `v0.8.134-beta`, `v0.8.139-beta`, `v0.8.143-beta` | Qualité hors R6 III, coût CPU, CUDA et Core ML ([#32](https://github.com/KimntexX/IPR/issues/32)) ; netteté ([#13](https://github.com/KimntexX/IPR/issues/13)) |
-| B5 | D0 (licences) et D1 (lignes) faits ; D2, la segmentation au clic, est la prochaine étape | `v0.7.122-beta` (D1) | [#30](https://github.com/KimntexX/IPR/issues/30) ; [plan de la détection](detection-objets.md) |
-| B6 | Non commencé | — | Dépend du masque issu d'un modèle (B5 D4) |
+| B3 | Retouche manuelle livrée. Les cibles et sources suivent la géométrie. | `v0.7.118-beta`, `v0.8.147-beta` | Ergonomie et cas complémentaires. [#28](https://github.com/KimntexX/IPR/issues/28) |
+| B4 | Débruitage neuronal CFA livré (bêta-1), ouvert aux boîtiers non qualifiés par une loi de bruit estimée. Netteté classique retenue pour la bêta. | `v0.8.128-beta`, `v0.8.134-beta`, `v0.8.139-beta`, `v0.8.143-beta` | Qualité hors R6 III, coût CPU, CUDA et Core ML ([#32](https://github.com/KimntexX/IPR/issues/32)). Entraînement du U-Net de netteté prévu dans la [roadmap stable](roadmap-stable.md#entraînement-du-u-net-de-netteté). |
+| B5 | D0–D1 livrés. D2–D4 livrés avec le détourage guidé, SAM 2.1 Tiny adapté et la recette au format 16. | `v0.7.122-beta`, `v0.8.147-beta` | Contours sur gestes réels et D5 (sélections automatiques ciel et sujet) reportés à la stable. [#30](https://github.com/KimntexX/IPR/issues/30) · [#41](https://github.com/KimntexX/IPR/issues/41) |
+| B6 | Choix d'un objet au clic livré dans Masques et Retouche, avec marge et confirmation ; règle d'admissibilité des clics qualifiée par Codex | `v0.9.153-beta` | Qualité visuelle des grandes reconstructions, correcteur sur contours fins. [#43](https://github.com/KimntexX/IPR/issues/43) · [#28](https://github.com/KimntexX/IPR/issues/28) |
 | B7 | Empilement livré, validé par l'utilisateur le 3 novembre | `v0.4.107-beta` | DNG dans Lightroom ([#23](https://github.com/KimntexX/IPR/issues/23)) |
 | B8 | Panorama livré : assemblage validé, remplissage en premier jet | `v0.6.115-beta` | [#25](https://github.com/KimntexX/IPR/issues/25), [#26](https://github.com/KimntexX/IPR/issues/26), [#27](https://github.com/KimntexX/IPR/issues/27) |
-| B9 | En cours sur `patch_hdr` (16 novembre) : DNG flottant, fusion, recalage entre expositions et mode de l'onglet Assembler, qualifiés sur synthèse | — | Séries réelles ([plan du HDR, §7 et §8](fusion-hdr.md)) |
+| B9 | Fusion HDR livrée (mode de l'onglet Assembler, DNG flottant), validée en partie | `v0.9.151-beta` | Forte dynamique, fantômes et DNG dans Photoshop et DxO à la stable. [Plan HDR](fusion-hdr.md) · [#42](https://github.com/KimntexX/IPR/issues/42) · [#40](https://github.com/KimntexX/IPR/issues/40) |
 
 Travaux transverses livrés :
 
@@ -414,17 +409,17 @@ Travaux transverses livrés :
 
 ### Prochaines étapes et partage du travail
 
-| Qui | Travail | Ce qu'il faut de l'utilisateur |
+| Qui | Travail | Contrôle utilisateur |
 | --- | --- | --- |
-| Codex | Livrer les derniers correctifs de la Retouche (`patch_object_removal`) | Accord de fusion après CI verte |
-| Codex et Claude | B5 : candidat SAM 2.1 Tiny adapté à 8 192 pas exporté sur `patch_detection`. Intégration du parcours de masque calculé sur `patch_detection_engine` avec l'exécution ONNX utilisée par B4. | État accepté pour la bêta le 28 novembre. Relecture du lot indépendant et amélioration des contours à la stable. |
-| Claude | Lire la distance de mise au point dans les makernotes Canon (CR2, CR3) pour choisir l'entrée LCP ([#26](https://github.com/KimntexX/IPR/issues/26)) | Rien |
-| Claude | Noirs des scènes de nuit : étudier un noir adapté à la scène sur les 13 exports existants, présenté avant toute intégration ([#38](https://github.com/KimntexX/IPR/issues/38)) | Avis visuel à la fin |
-| Utilisateur | Photos de bâtiments en contre-plongée et avis sur les propositions de perspective (B5 D1) | Photos et avis |
+| Claude | Moteur et IHM B6, qualification B9, puis paquet Windows de la bêta finale. | Contrôle du build et accord de livraison après CI verte. |
+| Codex | Qualification du clic, cas de parité C++, grille B3/B6, preuves JSON et mise à jour de la matrice, des notes de version et du manuel. | Retour sur la recette du build final. |
 
-B6 attend le masque issu d'un modèle (D4). B9 a été lancé par Claude le 16 novembre
-sur `patch_hdr` : tout ce qui ne dépend pas de photos réelles est codé et testé sur
-synthèse ; la suite attend les séries bracketées de l'utilisateur.
+B9 fait passer la mineure à `0.9`. B6 enrichit la Retouche dans la mineure
+courante. Après accord de l'utilisateur, la bêta finale sera publiée comme
+préversion GitHub depuis `dev`, avec le ZIP Windows et les modèles de débruitage
+et de détection.
+
+La [feuille de route stable v1.Y.X](roadmap-stable.md) réunit les sujets reportés à la stable.
 
 Pour la stable `v1`, déjà suivis : installeur ([#33](https://github.com/KimntexX/IPR/issues/33)),
 qualification du bruit des boîtiers et son envoi au projet
