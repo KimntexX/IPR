@@ -423,6 +423,8 @@ La [campagne de rendu](../validation/raw/p1-opencv-exit-v001-20261129T171336Z.js
 compare le dernier tag avec OpenCV (`v0.7.122-beta`, `67b0ac4`) à `dev`
 (`1213ade`). Le [contrôle de transition](../validation/raw/p1-opencv-boundary-v001-20261129T171916Z.json)
 compare le même tag au premier tag sans OpenCV (`v0.7.128-beta`, `7ba4fc2`).
+Le [complément tons et netteté](../validation/raw/p1-opencv-tones-detail-v001-20261129T173628Z.json)
+utilise les mêmes deux tags sur les quatre scènes.
 Les trois binaires tournent sous Ubuntu WSL, avec GCC 13.3, Qt 6.8.3 et
 LibRaw 0.21.2. Le binaire historique lie OpenCV 4.6.0, une version différente
 de l'OpenCV 5.0.0 utilisé pour certaines mesures historiques des noyaux.
@@ -441,18 +443,19 @@ pour les franges rares et les bords d'image.
 
 | RAW | Comparaison | Neutre | Ombres +50 | HL −50 | Texture +50 | Netteté 60 | Objectif | Géométrie |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| `IMG_7217` (60D) | Transition | 0 | — | — | 0 | — | 55 | 0 |
-| `_MG_7597` (60D) | Transition | 0 | — | — | 0 | — | 61 | 0 |
-| `6V1A0032` (R6 III) | Transition | 0 | — | — | 0 | — | 82 | 0 |
-| `6V1A9539` (R6 III) | Transition | 0 | — | — | 0 | — | 44 | 0 |
+| `IMG_7217` (60D) | Transition | 0 | 0 | 0 | 0 | 0 | 55 | 0 |
+| `_MG_7597` (60D) | Transition | 0 | 0 | 0 | 0 | 0 | 61 | 0 |
+| `6V1A0032` (R6 III) | Transition | 0 | 0 | 0 | 0 | 0 | 82 | 0 |
+| `6V1A9539` (R6 III) | Transition | 0 | 0 | 0 | 0 | 0 | 44 | 0 |
 | `IMG_7217` (60D) | Dev | 1 801 | 1 999 | 1 626 | 1 607 | 1 846 | 1 963 | 1 735 |
 | `_MG_7597` (60D) | Dev | 1 278 | 1 133 | 1 255 | 1 285 | 1 502 | 3 366 | 1 263 |
 | `6V1A0032` (R6 III) | Dev | 0 | 0 | 0 | 0 | 3 335 | 17 051 | 0 |
 | `6V1A9539` (R6 III) | Dev | 0 | 0 | 0 | 0 | 845 | 5 256 | 0 |
 
-Valeurs en DN16. À la transition, **99,76 à 100 % des pixels** sont
-strictement identiques au neutre, en texture et en géométrie (maximum
-26 DN16). Avec la correction d'objectif, le P95 est de 44 à 82 DN16.
+Valeurs en DN16. À la transition, **au moins 99,76 % des pixels** sont
+strictement identiques au neutre, avec les tons, la texture, la netteté
+ou la géométrie (maximum 30 DN16). Avec la correction d'objectif, le P95
+est de 44 à 82 DN16.
 Une inspection des pixels rares reste indiquée : sur `6V1A0032`, 0,0495 %
 dépassent deux niveaux sur 255 et le maximum atteint 4 694 DN16.
 Sur les quatre scènes, les déclarations confirment la géométrie et le

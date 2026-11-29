@@ -90,7 +90,7 @@ Intégré à `dev` depuis la branche `patch_render_chain`, après la retouche B3
 
 | Chantier | Lien |
 | --- | --- |
-| [Sortie d'OpenCV](roadmap-couche-image-sans-opencv.md) | Moins de `cv::` dans l'éditeur, et une interface de rendu derrière laquelle changer le type image. **À faire après E1.** |
+| [Sortie d'OpenCV](roadmap-couche-image-sans-opencv.md) | Après E1, la couche image a remplacé OpenCV dans `v0.7.128-beta`. P1 couvre la revalidation photographique avant la reprise du cadenceur. |
 | GPU adaptatif ([issue #22](https://github.com/KimntexX/IPR/issues/22), pour la v1) | `RenderChain` est le seul endroit où brancher un second chemin de calcul |
 | Aperçu adaptatif | Rendre une zone visible à pleine résolution suppose une chaîne appelable sur une région |
 | Masques qui suivent la photo | Les coordonnées sont à un seul endroit |
