@@ -289,6 +289,81 @@ int main()
         passed &= check(ipr::largestDifference(identity, full) == 0., "full resolution is unchanged");
     }
 
+    // Sharpening calibrated on Lightroom (15 November 2026): on a hard edge, the contrast across
+    // it grows with the amount, and past the two levels the overshoot stays within 30 % of the
+    // step, in the sRGB-encoded luminance the sharpening works on.
+    {
+        const auto encoded = [](float linear) {
+            return linear <= 0.0031308f ? 12.92f * linear : 1.055f * std::pow(linear, 1.0f / 2.4f) - 0.055f;
+        };
+        const float dark = .05f, light = .4f;
+        ipr::Image edge = imagetest::filledWith({64, 32}, {dark, dark, dark});
+        imagetest::addTo(edge, {32, 0, 32, 32}, {light - dark, light - dark, light - dark});
+        const float low = encoded(dark), high = encoded(light), step = high - low;
+        double previous = 0.0;
+        for (const int amount : {25, 50, 100, 150, 200}) {
+            auto sharpened = edge.clone();
+            DetailProcessing::sharpen(sharpened, {amount, 1.0f, 0});
+            const ipr::Image luma = component(sharpened);
+            float minimum = 10.f, maximum = -10.f;
+            for (int x = 0; x < luma.width(); ++x) {
+                const float value = encoded(luma.row<float>(16)[x]);
+                minimum = std::min(minimum, value);
+                maximum = std::max(maximum, value);
+            }
+            const double across = encoded(luma.row<float>(16)[32]) - encoded(luma.row<float>(16)[31]);
+            passed &= check(across > previous, "the contrast across an edge grows with the amount");
+            passed &= check(maximum <= high + .3f * step + 1e-4f && minimum >= low - .3f * step - 1e-4f,
+                            "the overshoot stays within 30 % of the step");
+            passed &= check(maximum > high && minimum < low, "the sharpening overshoots on both sides of an edge");
+            previous = across;
+        }
+        // Radius and masking calibrated on Lightroom (15 November 2026), on a fine texture a few times
+        // the grain, in a lightly grained flat field the noise measure sees: a radius of 0.5 still
+        // sharpens it (it did not before), a radius of 3 no more than 1 (it did twice as much), and
+        // masking 25 keeps part of it (it kept almost nothing).
+        ipr::Image texture = ipr::Image::create({256, 64}, ipr::Depth::F32, 3);
+        std::mt19937 textureRng(17);
+        std::normal_distribution<float> flatGrain(0.f, .002f);
+        for (int y = 0; y < texture.height(); ++y)
+            for (int x = 0; x < texture.width(); ++x) {
+                const float v = .2f + flatGrain(textureRng) + (x >= 112 && x < 144 ? .008f * float(std::sin(x * 0.9)) : 0.f);
+                texture.mutableRow<ipr::Vec3f>(y)[x] = ipr::Vec3f(v, v, v);
+            }
+        // RMS of the encoded luminance step across the texture, against the unsharpened one, minus 1.
+        const auto sharpened = [&](int masking, float radius) {
+            auto image = texture.clone();
+            if (masking >= 0)
+                DetailProcessing::sharpen(image, {75, radius, masking});
+            const ipr::Image luma = component(image);
+            double sum = 0.0;
+            int count = 0;
+            for (int y = 8; y < 56; ++y)
+                for (int x = 116; x < 140; ++x) {
+                    const double d = encoded(luma.row<float>(y)[x]) - encoded(luma.row<float>(y)[x - 1]);
+                    sum += d * d;
+                    ++count;
+                }
+            return std::sqrt(sum / count);
+        };
+        const double unsharpened = sharpened(-1, 1.f);
+        const auto effect = [&](int masking, float radius) { return sharpened(masking, radius) / unsharpened - 1.0; };
+        const double atRadiusOne = effect(0, 1.f);
+        passed &= check(atRadiusOne > .5, "the texture is sharpened at radius 1");
+        passed &= check(effect(0, .5f) > .5 * atRadiusOne, "a radius of 0.5 still sharpens a fine texture");
+        passed &= check(effect(0, 3.f) <= atRadiusOne, "a radius of 3 sharpens a fine texture no more than 1");
+        passed &= check(effect(25, 1.f) > .2 * atRadiusOne && effect(75, 1.f) < .05 * atRadiusOne,
+                        "masking 25 keeps part of a texture, 75 spares it with the grain");
+        // Masking 100 spares a flat grain that masking 0 sharpens.
+        const ipr::Image grain = noisy(.1f, .004f, false);
+        auto unmasked = grain.clone(), masked = grain.clone();
+        DetailProcessing::sharpen(unmasked, {100, 1.0f, 0});
+        DetailProcessing::sharpen(masked, {100, 1.0f, 100});
+        const double before = sigma(component(grain));
+        passed &= check(sigma(component(unmasked)) > 1.1 * before, "masking 0 sharpens a strong grain");
+        passed &= check(sigma(component(masked)) < 1.02 * before, "masking 100 spares a flat grain");
+    }
+
     // Coloured HDR noise must not be clipped to SDR by reconstruction.
     auto hdr = noisy(2.f, .02f, true);
     DetailProcessing::reduceNoise(hdr, {100, 100});

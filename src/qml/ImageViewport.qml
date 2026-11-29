@@ -9,6 +9,21 @@ Item {
 
     property url source
     property url originalSource
+    // The whole image at full resolution, once rendered: shown when the zoom enlarges the
+    // preview. detailRatio: full-resolution pixels per preview pixel (1: none to show).
+    property url detailSource
+    property real detailRatio: 1
+    property bool detailRendering: false
+    // Tiles of the full resolution, {x, y, width, height, source} in pixels of detailSize (the
+    // displayed image at full resolution); the visible part goes back by detailViewReported.
+    property var detailTiles: []
+    // The original's tiles, same form, shown on its side of the comparison or while held.
+    property var originalDetailTiles: []
+    property size detailSize: Qt.size(0, 0)
+    // Where the tiles spread from: the pointer after a zoom, the view's centre after a move (-1).
+    property real detailFocusX: -1
+    property real detailFocusY: -1
+    signal detailViewReported(real x, real y, real width, real height, real focusX, real focusY)
     property bool comparisonEnabled: false
     property bool originalHeld: false
     property real comparisonPosition: 0.5
@@ -32,13 +47,16 @@ Item {
     property real maskBrushSize: 0.05
     signal maskShapeEdited(var values)
     signal maskStrokeDrawn(var points)
+    signal maskObjectClicked(real x, real y, bool positive)
     property real previewWidth: 0
     property real previewHeight: 0
     property bool fitMode: true
     property real manualScale: 1
     property real offsetX: 0
     property real offsetY: 0
-    readonly property real maximumScale: 8
+    // Percentages and 100 % count the file's pixels; scales stay in preview pixels.
+    readonly property real actualScale: Math.max(1, detailRatio)
+    readonly property real maximumScale: 4 * Math.max(2, detailRatio)
     readonly property real fitScale: previewWidth > 0 && previewHeight > 0
         ? Math.min(1, width / previewWidth, height / previewHeight) : 1
     readonly property real minimumScale: Math.min(fitScale, 0.05)
@@ -64,6 +82,19 @@ Item {
     readonly property real maxOffsetX: Math.max(0, (canvas.width - width) / 2)
     readonly property real maxOffsetY: Math.max(0, (canvas.height - height) / 2)
     readonly property real toolbarHeight: zoomToolbar.visible ? zoomToolbar.height + 12 : 0
+    // The preview is enlarged on screen: its full-resolution render is asked for.
+    readonly property bool wantsDetail: imageReady && !fitMode && detailRatio > 1
+        && zoomScale * devicePixelRatio > 1.001
+        && !cropEditing && maskShape === null
+    // The comparison and the held original show the full resolution too, both sides.
+    readonly property bool wantsOriginalDetail: wantsDetail && (showingComparison || showingOriginal)
+    readonly property bool showingDetail: wantsDetail && detailCanvas.shown
+    // Beyond 100 %, each pixel of the file shows as a sharp square: nothing finer exists, and
+    // smoothing would hide the grain and the edges being judged. The preview standing in for
+    // a finer image keeps its smoothing; it is not the file's pixels. Only smooth changes:
+    // changing mipmap reloads the image, and the view would blink.
+    readonly property bool crispPixels: !fitMode && zoomScale > actualScale * 1.0001
+    readonly property bool previewIsFile: detailRatio <= 1
 
     function clampPan() {
         offsetX = Math.max(-maxOffsetX, Math.min(maxOffsetX, offsetX))
@@ -84,6 +115,8 @@ Item {
         const imageX = (x - imageLeft) / zoomScale
         const imageY = (y - imageTop) / zoomScale
         const next = Math.max(minimumScale, Math.min(maximumScale, scale))
+        detailFocusX = x
+        detailFocusY = y
         manualScale = next
         fitMode = false
         // Keep the image pixel below the mouse in place, subject to pan bounds.
@@ -94,14 +127,14 @@ Item {
 
     function zoomIn() { setZoom(zoomScale * 1.25) }
     function zoomOut() { setZoom(zoomScale / 1.25) }
-    function actualSize() { setZoom(1) }
+    function actualSize() { setZoom(actualScale) }
 
     function toggleZoom(x, y) {
         if (!imageReady || x < imageLeft || x > imageLeft + canvas.width
                 || y < imageTop || y > imageTop + canvas.height)
             return
         if (fitMode)
-            setZoom(Math.max(1, fitScale * 2), x, y)
+            setZoom(Math.max(actualScale, fitScale * 2), x, y)
         else
             fitImage()
     }
@@ -125,11 +158,73 @@ Item {
             dx = dy
             dy = 0
         }
+        detailFocusX = -1
+        detailFocusY = -1
         offsetX += dx
         offsetY += dy
         clampPan()
         return dx !== 0 || dy !== 0
     }
+
+    // The visible part of the image in pixels of detailSize, and the focus, for the tiles.
+    function reportDetailView() {
+        if (!wantsDetail || detailSize.width <= 0 || detailSize.height <= 0 || canvas.width <= 0 || canvas.height <= 0)
+            return
+        const kx = detailSize.width / canvas.width, ky = detailSize.height / canvas.height
+        const x0 = Math.max(0, imageLeft), x1 = Math.min(width, imageLeft + canvas.width)
+        const y0 = Math.max(0, imageTop), y1 = Math.min(height, imageTop + canvas.height)
+        if (x1 <= x0 || y1 <= y0)
+            return
+        const fx = detailFocusX >= 0 ? detailFocusX : width / 2
+        const fy = detailFocusY >= 0 ? detailFocusY : height / 2
+        detailViewReported((x0 - imageLeft) * kx, (y0 - imageTop) * ky, (x1 - x0) * kx, (y1 - y0) * ky,
+                           (fx - imageLeft) * kx, (fy - imageTop) * ky)
+    }
+
+    // The tiles shown follow detailTiles by source: a tile already loaded stays as it is.
+    function syncTiles() {
+        const wanted = wantsDetail && detailSize.width > 0 && detailTiles ? detailTiles : []
+        const bySource = {}
+        for (let i = 0; i < wanted.length; ++i)
+            bySource[wanted[i].source] = wanted[i]
+        for (let i = tileModel.count - 1; i >= 0; --i)
+            if (!bySource[tileModel.get(i).tileSource])
+                tileModel.remove(i)
+        const present = {}
+        for (let i = 0; i < tileModel.count; ++i)
+            present[tileModel.get(i).tileSource] = true
+        for (let i = 0; i < wanted.length; ++i)
+            if (!present[wanted[i].source])
+                tileModel.append({tileX: wanted[i].x, tileY: wanted[i].y, tileWidth: wanted[i].width,
+                                  tileHeight: wanted[i].height, tileSource: wanted[i].source})
+    }
+    onDetailTilesChanged: syncTiles()
+    // The original's tiles, kept by source as the current ones.
+    function syncOriginalTiles() {
+        const wanted = wantsOriginalDetail && detailSize.width > 0 && originalDetailTiles ? originalDetailTiles : []
+        const bySource = {}
+        for (let i = 0; i < wanted.length; ++i)
+            bySource[wanted[i].source] = wanted[i]
+        for (let i = originalTileModel.count - 1; i >= 0; --i)
+            if (!bySource[originalTileModel.get(i).tileSource])
+                originalTileModel.remove(i)
+        const present = {}
+        for (let i = 0; i < originalTileModel.count; ++i)
+            present[originalTileModel.get(i).tileSource] = true
+        for (let i = 0; i < wanted.length; ++i)
+            if (!present[wanted[i].source])
+                originalTileModel.append({tileX: wanted[i].x, tileY: wanted[i].y, tileWidth: wanted[i].width,
+                                          tileHeight: wanted[i].height, tileSource: wanted[i].source})
+    }
+    onOriginalDetailTilesChanged: syncOriginalTiles()
+    onWantsOriginalDetailChanged: syncOriginalTiles()
+    ListModel { id: originalTileModel }
+    onWantsDetailChanged: { syncTiles(); Qt.callLater(reportDetailView) }
+    onDetailSizeChanged: { syncTiles(); syncOriginalTiles(); Qt.callLater(reportDetailView) }
+    onImageLeftChanged: Qt.callLater(reportDetailView)
+    onImageTopChanged: Qt.callLater(reportDetailView)
+    onZoomScaleChanged: Qt.callLater(reportDetailView)
+    ListModel { id: tileModel }
 
     function resetView() {
         originalHeld = false
@@ -206,7 +301,7 @@ Item {
             asynchronous: true
             retainWhileLoading: true
             cache: false
-            smooth: true
+            smooth: !(root.crispPixels && root.previewIsFile)
             // Mipmapped minification out of fit: a plain bilinear reduction beyond 2x
             // aliases the grain and showed more noise than the image holds.
             mipmap: true
@@ -216,6 +311,48 @@ Item {
                 root.previewWidth = sourceSize.width
                 root.previewHeight = sourceSize.height
                 root.clampPan()
+            }
+        }
+        // Same place and size as the preview: only the pixels are finer.
+        Image {
+            id: detailCanvas
+            objectName: "detailViewportImage"
+            readonly property bool shown: status === Image.Ready
+                && Math.abs(sourceSize.width - root.previewWidth * root.detailRatio) <= root.detailRatio + 1
+                && Math.abs(sourceSize.height - root.previewHeight * root.detailRatio) <= root.detailRatio + 1
+            x: canvas.x
+            y: canvas.y
+            width: canvas.width
+            height: canvas.height
+            source: root.wantsDetail ? root.detailSource : ""
+            asynchronous: true
+            cache: false
+            smooth: !root.crispPixels
+            mipmap: true
+            visible: root.showingDetail
+        }
+        // Tiles of the full resolution over the enlarged preview, where they are ready.
+        Repeater {
+            objectName: "detailTiles"
+            model: tileModel
+            delegate: Image {
+                required property real tileX
+                required property real tileY
+                required property real tileWidth
+                required property real tileHeight
+                required property string tileSource
+                readonly property real scaleX: root.detailSize.width > 0 ? canvas.width / root.detailSize.width : 0
+                readonly property real scaleY: root.detailSize.height > 0 ? canvas.height / root.detailSize.height : 0
+                x: canvas.x + tileX * scaleX
+                y: canvas.y + tileY * scaleY
+                width: tileWidth * scaleX
+                height: tileHeight * scaleY
+                source: tileSource
+                asynchronous: true
+                cache: false
+                smooth: !root.crispPixels
+                mipmap: true
+                visible: root.wantsDetail && status === Image.Ready && !fitCanvas.shown
             }
         }
         Image {
@@ -255,10 +392,34 @@ Item {
             asynchronous: true
             retainWhileLoading: true
             cache: false
-            smooth: true
+            smooth: !(root.crispPixels && root.previewIsFile)
             mipmap: true
             visible: !fitOriginal.shown
             fillMode: Image.PreserveAspectFit
+        }
+        // The original's tiles of the full resolution over its enlarged preview.
+        Repeater {
+            objectName: "originalDetailTiles"
+            model: originalTileModel
+            delegate: Image {
+                required property real tileX
+                required property real tileY
+                required property real tileWidth
+                required property real tileHeight
+                required property string tileSource
+                readonly property real scaleX: root.detailSize.width > 0 ? originalCanvas.width / root.detailSize.width : 0
+                readonly property real scaleY: root.detailSize.height > 0 ? originalCanvas.height / root.detailSize.height : 0
+                x: originalCanvas.x + tileX * scaleX
+                y: originalCanvas.y + tileY * scaleY
+                width: tileWidth * scaleX
+                height: tileHeight * scaleY
+                source: tileSource
+                asynchronous: true
+                cache: false
+                smooth: !root.crispPixels
+                mipmap: true
+                visible: root.wantsOriginalDetail && status === Image.Ready && !fitOriginal.shown
+            }
         }
         Image {
             id: fitOriginal
@@ -310,6 +471,8 @@ Item {
             if (Math.hypot(dx, dy) > Qt.styleHints.startDragDistance)
                 dragged = true
             if (dragged) {
+                root.detailFocusX = -1
+                root.detailFocusY = -1
                 root.offsetX = startOffsetX + dx
                 root.offsetY = startOffsetY + dy
                 root.clampPan()
@@ -375,6 +538,7 @@ Item {
         brushSize: root.maskBrushSize
         onShapeEdited: (values) => root.maskShapeEdited(values)
         onStrokeDrawn: (points) => root.maskStrokeDrawn(points)
+        onObjectClicked: (x, y, positive) => root.maskObjectClicked(x, y, positive)
     }
 
     Canvas {
@@ -477,6 +641,26 @@ Item {
         }
     }
 
+    // The enlarged preview stays on screen until the full-resolution render replaces it.
+    Rectangle {
+        objectName: "detailPendingIndicator"
+        anchors.left: parent.left
+        anchors.bottom: parent.bottom
+        anchors.margins: 6
+        width: detailCaption.implicitWidth + 14
+        height: detailCaption.implicitHeight + 8
+        radius: 3
+        color: Qt.rgba(root.panelColor.r, root.panelColor.g, root.panelColor.b, 0.92)
+        visible: root.wantsDetail && !root.showingDetail && root.detailRendering
+        Text {
+            id: detailCaption
+            anchors.centerIn: parent
+            text: qsTr("Rendu pleine résolution…")
+            color: root.textColor
+            font.pixelSize: 12
+        }
+    }
+
     Rectangle {
         id: zoomToolbar
         objectName: "viewportToolbar"
@@ -502,7 +686,7 @@ Item {
                 Layout.minimumWidth: 46
                 horizontalAlignment: Text.AlignHCenter
                 color: root.textColor
-                text: Math.round(root.zoomScale * 100) + " %"
+                text: Math.round(root.zoomScale / root.actualScale * 100) + " %"
                 font.pixelSize: 12
             }
             PreferenceButton {
@@ -522,7 +706,7 @@ Item {
                 model: [
                     {name: "zoomOutButton", label: "−", tip: qsTr("Réduire — Ctrl −")},
                     {name: "zoomInButton", label: "+", tip: qsTr("Agrandir — Ctrl +")},
-                    {name: "actualSizeButton", label: "100 %", tip: qsTr("100 % de l'aperçu — Ctrl 1")},
+                    {name: "actualSizeButton", label: "100 %", tip: qsTr("100 % des pixels de l'image — Ctrl 1")},
                     {name: "fitImageButton", label: qsTr("Ajuster"), tip: qsTr("Adapter à la fenêtre — Ctrl 0")},
                     {name: "compareImageButton", label: qsTr("Avant/après"), tip: qsTr("Origine à gauche / actuel à droite — Ctrl Maj Y")}
                 ]

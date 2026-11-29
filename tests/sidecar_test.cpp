@@ -83,6 +83,102 @@ bool writeVersion9(const QString &source)
 int main(int argc, char **argv)
 {
     QCoreApplication app(argc, argv);
+    // sidecarTests PHOTO: summary of an existing sidecar (format, masks and their shapes), read only.
+    if (argc > 1) {
+        const auto in = Sidecar::read(QString::fromLocal8Bit(argv[1]));
+        if (!in) {
+            std::cerr << "no readable sidecar\n";
+            return 1;
+        }
+        const char *formats[] = {"current", "older", "newer"};
+        std::cout << "format " << formats[int(in->format)] << ", " << in->settings.localMasks.size() << " mask(s)\n";
+        for (const auto &mask : in->settings.localMasks) {
+            std::cout << "  " << mask.name.toStdString() << ':';
+            for (const auto &shape : mask.shapes)
+                std::cout << ' ' << LocalAdjustments::kindName(shape.kind).toStdString();
+            std::cout << '\n';
+        }
+        return 0;
+    }
+    {
+        EditRecipe::Settings cones;
+        LocalAdjustments::Mask mask;
+        LocalAdjustments::Shape shape;
+        shape.kind = LocalAdjustments::Kind::Trapezoid;
+        shape.startWidth = .17f; shape.endWidth = .51f;
+        shape.diffusion = .73f;
+        mask.frame.rotation = 19;
+        mask.shapes.push_back(shape); cones.localMasks.push_back(mask);
+        EditRecipe::Settings restored;
+        if (!check(RecipeCodec::decodeSettings(RecipeCodec::encodeSettings(cones), restored) &&
+                   restored.localMasks == cones.localMasks, "cone widths and kind round trip")) return 1;
+        {
+            EditRecipe::Settings objects;
+            LocalAdjustments::Mask objectMask;
+            LocalAdjustments::Shape object;
+            object.kind = LocalAdjustments::Kind::Object;
+            object.objectAsset = QString(64, QLatin1Char('a'));
+            object.objectClicks = {{{.25f, .5f}, true}, {{.75f, .1f}, false}};
+            object.objectPixels = std::make_shared<const ipr::Image>(ipr::Image::zeros({8, 4}, ipr::Depth::U8, 1));
+            objectMask.shapes.push_back(object);
+            objects.localMasks.push_back(objectMask);
+            EditRecipe::Settings back;
+            const auto encoded = RecipeCodec::encodeSettings(objects);
+            if (!check(RecipeCodec::decodeSettings(encoded, back) && back.localMasks == objects.localMasks &&
+                       !back.localMasks[0].shapes[0].objectPixels, "an object keeps its asset and clicks, not its pixels")) return 1;
+            auto bad = encoded;
+            auto badMasks = bad.value(QStringLiteral("localMasks")).toArray();
+            auto badMask = badMasks[0].toMap();
+            auto badShapes = badMask.value(QStringLiteral("shapes")).toArray();
+            auto badShape = badShapes[0].toMap();
+            badShape.insert(QStringLiteral("asset"), QStringLiteral("../outside"));
+            badShapes[0] = badShape; badMask.insert(QStringLiteral("shapes"), badShapes);
+            badMasks[0] = badMask; bad.insert(QStringLiteral("localMasks"), badMasks);
+            if (!check(!RecipeCodec::decodeSettings(bad, back), "an object asset that is not a digest is refused")) return 1;
+            badShape.insert(QStringLiteral("asset"), object.objectAsset);
+            badShape.insert(QStringLiteral("clicks"), QCborArray{QCborArray{.5, .5}});
+            badShapes[0] = badShape; badMask.insert(QStringLiteral("shapes"), badShapes);
+            badMasks[0] = badMask; bad.insert(QStringLiteral("localMasks"), badMasks);
+            if (!check(!RecipeCodec::decodeSettings(bad, back), "a malformed click is refused")) return 1;
+        }
+        auto old = RecipeCodec::encodeSettings(cones);
+        auto masks = old.value(QStringLiteral("localMasks")).toArray();
+        auto oldMask = masks[0].toMap();
+        auto shapes = oldMask.value(QStringLiteral("shapes")).toArray();
+        auto oldShape = shapes[0].toMap();
+        oldShape.remove(QStringLiteral("diffusion"));
+        shapes[0] = oldShape; oldMask.insert(QStringLiteral("shapes"), shapes);
+        masks[0] = oldMask; old.insert(QStringLiteral("localMasks"), masks);
+        if (!check(RecipeCodec::decodeSettings(old, restored) && restored.localMasks[0].shapes[0].diffusion == 0,
+                   "missing diffusion migrates to no axial attenuation")) return 1;
+        oldMask.remove(QStringLiteral("frame"));
+        masks[0] = oldMask; old.insert(QStringLiteral("localMasks"), masks);
+        old.insert(QStringLiteral("geometry"), QCborMap{{QStringLiteral("rotation"), 13.0}});
+        if (!check(RecipeCodec::decodeSettings(old, restored) && restored.localMasks[0].frame.rotation == 13,
+                   "older masks anchor to their saved geometry without moving on migration")) return 1;
+        oldMask.insert(QStringLiteral("frame"), QStringLiteral("invalid"));
+        masks[0] = oldMask; old.insert(QStringLiteral("localMasks"), masks);
+        if (!check(!RecipeCodec::decodeSettings(old, restored), "invalid frame refused")) return 1;
+    }
+    {
+        EditRecipe::RawDevelopment neural;
+        neural.neuralStrength = 75;
+        neural.neuralModelId = QStringLiteral("model-test");
+        const auto encoded = RecipeCodec::encodeRaw(neural);
+        EditRecipe::RawDevelopment restored;
+        RecipeCodec::decodeRaw(encoded, restored);
+        if (!check(restored.neuralStrength == 75 && restored.neuralModelId == neural.neuralModelId,
+                   "neural recipe round trip")) return 1;
+        RecipeCodec::decodeRaw(QCborMap{}, restored);
+        if (!check(!RecipeCodec::encodeRaw(restored).contains(QStringLiteral("neuralStrength")),
+                   "inactive recipe contains no neural strength")) return 1;
+        if (!check(restored.neuralStrength == 0 && restored.neuralModelId.isEmpty(),
+                   "old recipes disable neural processing even when reusing an object")) return 1;
+        auto corrupt = encoded;
+        corrupt.insert(QStringLiteral("neuralStrength"), 999);
+        RecipeCodec::decodeRaw(corrupt, restored);
+        if (!check(restored.neuralStrength == 100, "neural strength is bounded")) return 1;
+    }
     QTemporaryDir directory;
     const QString source = QDir(directory.path()).filePath(QStringLiteral("photo.png"));
     if (!check(directory.isValid() && writeBytes(source, "x"), "source written"))
@@ -167,6 +263,95 @@ int main(int argc, char **argv)
         if (!check(in && in->format == Sidecar::Format::Current && in->settings.contrast == 0 &&
                    in->settings.temperature == 4800,
                    "unknown sections and fields are skipped, missing ones take their default")) return 1;
+    }
+
+    // Version 10 still reads and is rewritten in the sole current format.
+    {
+        QCborMap map = documentOf(source);
+        QCborMap header = map.value(QStringLiteral("ipr")).toMap();
+        header.insert(QStringLiteral("format"), 10);
+        map.insert(QStringLiteral("ipr"), header);
+        if (!check(writeDocument(source,map), "version 10 fixture written")) return 1;
+        const auto in = Sidecar::read(source);
+        if (!check(in && in->format == Sidecar::Format::Older && in->settings.temperature == 4800 &&
+                   Sidecar::write(source,*in), "version 10 settings are retained")) return 1;
+        const auto rewritten = Sidecar::read(source);
+        if (!check(rewritten && rewritten->format == Sidecar::Format::Current,
+                   "version 10 migrates to the current format")) return 1;
+    }
+
+    // Format 14 was written by two branches (retouch targets; polygon and raster correction
+    // masks) and 15 added model masks: 16 read all three, fields by name, and wrote their union;
+    // the current format still reads them.
+    {
+        auto withMasks = Sidecar::read(source);
+        if (!check(withMasks.has_value(), "sidecar for the mask formats")) return 1;
+        LocalAdjustments::Mask mask;
+        LocalAdjustments::Shape polygon;
+        polygon.kind = LocalAdjustments::Kind::Polygon;
+        polygon.polygon = {{.2f, .2f}, {.8f, .25f}, {.5f, .9f}};
+        LocalAdjustments::Shape correction;
+        correction.kind = LocalAdjustments::Kind::RasterCorrection;
+        correction.raster = MaskRaster::difference({4, 3}, std::vector<std::uint8_t>(12, 0),
+                                                   {0, 255, 0, 0, 0, 255, 255, 0, 0, 0, 0, 0});
+        LocalAdjustments::Shape object;
+        object.kind = LocalAdjustments::Kind::Object;
+        object.objectAsset = QString(64, QLatin1Char('b'));
+        object.objectClicks = {{{.4f, .6f}, true}};
+        mask.shapes = {polygon, correction, object};
+        withMasks->settings.localMasks = {mask};
+        if (!check(MaskRaster::valid(correction.raster) && Sidecar::write(source, *withMasks),
+                   "polygon, raster correction and object masks written")) return 1;
+        for (const int older : {14, 15}) {
+            QCborMap map = documentOf(source);
+            QCborMap header = map.value(QStringLiteral("ipr")).toMap();
+            header.insert(QStringLiteral("format"), older);
+            map.insert(QStringLiteral("ipr"), header);
+            if (!check(writeDocument(source, map), "older mask format written")) return 1;
+            const auto in = Sidecar::read(source);
+            if (!check(in && in->format == Sidecar::Format::Older && in->settings.localMasks == withMasks->settings.localMasks,
+                       "formats 14 and 15 keep every mask shape")) return 1;
+            if (!check(Sidecar::write(source, *in) && Sidecar::read(source)->format == Sidecar::Format::Current &&
+                       documentOf(source).value(QStringLiteral("ipr")).toMap().value(QStringLiteral("format")).toInteger() ==
+                           Sidecar::FormatVersion,
+                       "the first save writes the current format")) return 1;
+        }
+    }
+
+    // Format 17: a retouch takes its zone from an object mask (B6). The recipe keeps the asset's
+    // name and the margin; the pixels are attached from .ipr-data, not stored in the sidecar.
+    {
+        auto withRetouch = Sidecar::read(source);
+        if (!check(withRetouch.has_value(), "sidecar for the retouch objects")) return 1;
+        Retouch::Operation byObject;
+        byObject.kind = Retouch::Kind::Remove;
+        byObject.objectAsset = QString(64, QLatin1Char('d'));
+        byObject.objectMargin = 0.006f;
+        withRetouch->settings.retouches = {byObject};
+        if (!check(Sidecar::write(source, *withRetouch), "a retouch from an object written")) return 1;
+        const auto in = Sidecar::read(source);
+        if (!check(in && in->format == Sidecar::Format::Current && in->settings.retouches.size() == 1 &&
+                       in->settings.retouches[0] == byObject && !in->settings.retouches[0].objectPixels,
+                   "its object and margin are read back, its pixels are not in the sidecar")) return 1;
+        if (!check(documentOf(source).value(QStringLiteral("ipr")).toMap().value(QStringLiteral("format")).toInteger() == 17,
+                   "it is written at format 17")) return 1;
+        // A format 16 file has retouches without objects: they read as before.
+        withRetouch->settings.retouches = {};
+        Retouch::Operation stroked;
+        LocalAdjustments::BrushStroke stroke;
+        stroke.points = {{.3f, .3f}};
+        stroked.strokes = {stroke};
+        withRetouch->settings.retouches = {stroked};
+        if (!check(Sidecar::write(source, *withRetouch), "a stroked retouch written")) return 1;
+        QCborMap map = documentOf(source);
+        QCborMap header = map.value(QStringLiteral("ipr")).toMap();
+        header.insert(QStringLiteral("format"), 16);
+        map.insert(QStringLiteral("ipr"), header);
+        if (!check(writeDocument(source, map), "format 16 written")) return 1;
+        const auto older = Sidecar::read(source);
+        if (!check(older && older->format == Sidecar::Format::Older && older->settings.retouches.size() == 1 &&
+                       older->settings.retouches[0].objectAsset.isEmpty() && older->settings.retouches[0].strokes.size() == 1,
+                   "format 16 retouches read as before")) return 1;
     }
 
     // A file written by a newer IPR opens read-only: it is read, never overwritten.

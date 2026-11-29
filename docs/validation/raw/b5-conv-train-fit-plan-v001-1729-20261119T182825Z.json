@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-11-19T18:28:25.100673+00:00",
+  "model_id": "ipr-prompted-conv-v002",
+  "model_config_sha256": "c7d2031441e0098fd6404b06e6e631afa685431b4f789a75926fe01547e15ca0",
+  "manifest": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\docs\\validation\\raw\\b5-conv-pilot-input-v001-20261119T125017Z.json",
+  "manifest_sha256": "6ee993b24615df5c22c9874bfa6d02247354232b638e39a8d8346653bc81c328",
+  "code_sha256": {
+    "study_conv_train_fit.py": "0283767e11134464c7dc66e8816b6074b5a0dcb76756533c7754904aaf92a97e",
+    "conv_fit_checkpoints.py": "263b005ca56ef2396d53acd8cd481775c7a01a71b6f92d8294fd75b420ab6278",
+    "prompted_conv_segmenter.py": "b26542a69a1e149e1389cbd410e724acce8c45d6bed45e1b73d4f685f61eedcf",
+    "conv_segmentation_data.py": "95b216bdf738f967f1b541b0bd1f8075a725b00e7571c23dfb3acfa7c7fbd631"
+  },
+  "object_ids": [
+    "f66dad9727324e788bca2737b689d8cc",
+    "028bffd6c10b48af98a61693dd07decf"
+  ],
+  "seed": 1729,
+  "steps": 1024,
+  "side": 512,
+  "batch_size": 2,
+  "learning_rate": 0.0003,
+  "optimizer": "Adam defaults except LR",
+  "precision": "CUDA FP32, TF32 off",
+  "initialization": "From scratch, no transferred weights",
+  "augmentation": "none",
+  "criteria": {
+    "min_iou": 0.95,
+    "all_given_clicks_respected": true
+  },
+  "max_seconds": 1200,
+  "assets": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\train-fit-20261119T182825Z\\1729",
+  "cancel_flag": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\train-fit-20261119T182825Z\\cancel.flag",
+  "qualification": "Train fit only: two people on one identical train photo, no validation/test pixels",
+  "recovery": "Alternating checkpoints every 128 completed updates; OS run lock; exact plan and source hashes; no partial optimizer state saved on failure",
+  "selection": "Left and right people on IMG_3875, selected before this experiment, not from best validation scores"
+}

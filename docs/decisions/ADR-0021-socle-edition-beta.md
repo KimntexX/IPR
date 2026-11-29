@@ -175,3 +175,68 @@ détail et les mesures sont dans l'[analyse de la géométrie](../validation/ana
 - Historique de session seulement : on ne retrouve pas son travail le lendemain.
 - Copie de sauvegarde de chaque `.ipr` mis à jour : remplacée par la règle
   d'évolution testée en CI.
+
+## Révision locale du 13 novembre 2026 — masques attachés à la photo
+
+Après le retour utilisateur sur la rotation, le repère du masque devient son
+**canevas de création**, conservé dans `Mask::frame`. Ce cadre est rattaché à
+la source orientée et corrigée optiquement. L’homographie entre ce cadre et le
+canevas courant transforme le masque complet, sans réécrire ses points, rayons
+ou largeurs à chaque rotation. Les poignées utilisent la transformation directe,
+les gestes la transformation inverse. Le recadrage reste une découpe finale.
+Cette règle remplace l’ancrage fixe au canevas courant décrit dans la première
+mise en œuvre B2 ; elle ne modifie pas encore les opérations de retouche B3.
+
+Le format `.ipr` passe à 13. Pour une recette sans cadre de masque, la migration
+retient la géométrie enregistrée comme cadre de création, pour conserver le
+placement à la première ouverture ; elle ne tente pas de deviner l’objet visé
+dans l’image. L’historique et la recette enregistrent ce cadre avec le masque.
+Une rotation change seulement la géométrie, en une étape annulable.
+
+Le rendu caméra pré-géométrie dispose d’une entrée de cache supplémentaire
+bornée à une image, indexée par source, échelle, réglages caméra et masques.
+Elle est libérée au changement de source ou à la purge. Une rotation seule
+peut la réutiliser ; une modification de masque ou d’exposition l’invalide.
+Le rendu sans cache reste le contrôle numérique, notamment pour l’export.
+
+Pendant un geste de géométrie, un proxy plafonné à 1024 pixels sur son grand
+côté remplace temporairement le proxy normal de 2048 pixels. L’indication
+« Aperçu géométrique rapide » apparaît sur l’image ; les dimensions affichées
+restent inchangées. Le relâchement invalide le résultat provisoire et redemande
+le rendu normal, même si l’angle final revient à sa valeur initiale. L’export
+reste sur la source pleine définition. L’éditeur cadence les modules ; la
+construction des proxies est transférée dans `RenderChain::editProxy`.
+
+État : correctif local `4d2ab6e` sur `patch_masks`. Le 13 novembre 2026,
+l’utilisateur accepte le suivi des masques et constate la géométrie plus rapide.
+Le correctif est publié dans `dev` (`97841ff`) ; la passe de restauration,
+poignées et export après transformation est ensuite acceptée par l’utilisateur.
+La CI de livraison et le tag restent à confirmer. Les détails et la portée de
+la validation sont dans le rapport évolutif des masques.
+
+## Révision locale du 13 novembre 2026 — ancrage des retouches B3
+
+`Retouch::Operation` conserve à son tour un canevas de création, fixe par
+rapport à la source. Les traits et le décalage source du tampon/correcteur sont
+définis dans ce cadre. La couverture et la poignée source utilisent la même
+projection directe que les masques ; les gestes utilisent son inverse.
+
+La retouche reste après les tons : l’ordre photographique n’est pas déplacé
+pour corriger l’ancrage. Si les cadres diffèrent, l’image courante est lue dans
+le cadre de création, l’opération y est évaluée, puis seul son delta RGB est
+reprojeté et ajouté à l’image courante. Cela préserve les pixels hors de la
+zone corrigée ; aucune image entière rééchantillonnée ne remplace le résultat.
+Une source vide est refusée. La reprojection linéaire du delta peut adoucir
+les détails de la zone après transformation : à qualifier visuellement.
+
+La reprojection partagée est centralisée dans `Geometry::reframe`, utilisée par
+les masques et la retouche. La voie sans changement de repère utilise directement
+le calcul existant. Ce sont deux espaces de calcul, pas deux moteurs maintenus.
+
+Le format `.ipr` devient 14. Sans cadre de retouche enregistré, la géométrie
+sauvegardée devient son cadre de création ; la migration conserve le placement
+enregistré, sans deviner l’objet initial d’une ancienne retouche déjà décalée.
+État sur `patch_object_removal` : suppression acceptée visuellement par
+l’utilisateur le 13 novembre 2026 (`3ecf58f`), publication de la branche autorisée.
+La fusion dans `dev` et le tag ne sont pas effectués par cette publication.
+Les preuves et la portée de la validation sont dans le rapport évolutif Retouche.

@@ -33,6 +33,7 @@ set(IPR_INCLUDE_DIRECTORIES
     "${IPR_SOURCE_ROOT}/providers"
     "${IPR_SOURCE_ROOT}/raw"
     "${IPR_SOURCE_ROOT}/stack"
+    "${IPR_SOURCE_ROOT}/hdr"
     "${IPR_SOURCE_ROOT}/detect"
     "${IPR_SOURCE_ROOT}/panorama"
     "${IPR_SOURCE_ROOT}/tasks"
@@ -62,6 +63,8 @@ set(IPR_ENGINE_SOURCES
     src/core/Exposure.cpp
     src/core/LocalAdjustments.h
     src/core/LocalAdjustments.cpp
+    src/core/MaskAssets.h
+    src/core/MaskAssets.cpp
     src/core/LocalValues.h
     src/core/LocalValues.cpp
     src/core/RecipeCodec.h
@@ -94,6 +97,14 @@ set(IPR_ENGINE_SOURCES
     src/core/ColorGrading.cpp
     src/detect/LineDetection.h
     src/detect/LineDetection.cpp
+    src/detect/GuideRefinement.h
+    src/detect/GuideRefinement.cpp
+    src/core/MaskRaster.h
+    src/core/MaskRaster.cpp
+    src/editor/MaskRefinement.h
+    src/editor/MaskRefinement.cpp
+    src/editor/ObjectSelection.h
+    src/editor/ObjectSelection.cpp
     src/detect/Straightening.h
     src/detect/Straightening.cpp
     src/stack/FrameSpool.h
@@ -118,10 +129,16 @@ set(IPR_ENGINE_SOURCES
     src/stack/StackTurbulence.cpp
     src/stack/StackJob.h
     src/stack/StackJob.cpp
+    src/hdr/HdrMerge.h
+    src/hdr/HdrMerge.cpp
+    src/hdr/HdrJob.h
+    src/hdr/HdrJob.cpp
     src/stack/StackSession.h
     src/stack/StackSession.cpp
     src/raw/CameraDng.h
     src/raw/CameraDng.cpp
+    src/raw/CanonMakernotes.h
+    src/raw/CanonMakernotes.cpp
     src/core/PerceptualColour.h
     src/core/PerceptualColour.cpp
     src/core/Contrast.h
@@ -141,10 +158,16 @@ set(IPR_ENGINE_SOURCES
     src/core/VibranceModel.h
     src/editor/imageeditor.h
     src/editor/imageeditor.cpp
+    src/editor/NeuralDevelopment.h
+    src/editor/NeuralDevelopment.cpp
+    src/editor/SegmentationModel.h
+    src/editor/SegmentationModel.cpp
     src/editor/AdjustmentTable.h
     src/editor/AdjustmentTable.cpp
     src/editor/RenderChain.h
     src/editor/RenderChain.cpp
+    src/editor/DetailTiles.h
+    src/editor/DetailTiles.cpp
     src/profiles/CameraProfileEngine.h
     src/profiles/CameraProfileEngine.cpp
     src/profiles/PreparedProfileCache.h
@@ -173,6 +196,12 @@ set(IPR_ENGINE_SOURCES
     src/raw/RawNormalization.cpp
     src/raw/CameraCharacterization.h
     src/raw/CameraCharacterization.cpp
+    src/raw/NoiseLaw.h
+    src/raw/NoiseLaw.cpp
+    src/raw/CfaNoiseStage.h
+    src/raw/CfaNoiseStage.cpp
+    src/raw/NeuralCfa.h
+    src/raw/NeuralCfa.cpp
     src/raw/CameraSignal.h
     src/raw/CameraSignal.cpp
 )
@@ -243,15 +272,22 @@ add_library(iprImage STATIC src/image/Types.h src/image/Image.h src/image/Image.
     src/image/Parallel.h src/image/Parallel.cpp src/image/Filters.h src/image/Filters.cpp
     src/image/Resize.h src/image/Resize.cpp src/image/Warp.h src/image/Warp.cpp src/image/Arrange.h src/image/Arrange.cpp
     src/image/Neighbourhood.h src/image/Neighbourhood.cpp src/image/Pixels.h src/image/Pixels.cpp
-    src/image/Analysis.h src/image/Analysis.cpp src/image/Random.h)
+    src/image/Analysis.h src/image/Analysis.cpp src/image/Random.h src/image/HalfFloat.h src/image/HalfFloat.cpp)
 target_include_directories(iprImage PUBLIC src/image)
 target_link_libraries(iprImage PUBLIC Threads::Threads)
 set_target_properties(iprImage PROPERTIES AUTOMOC OFF AUTOUIC OFF AUTORCC OFF)
 
+include(CTest)
+
+# Optional neural RAW denoising (preferences, off by default): the module always builds and
+# reports itself unavailable without IPR_ENABLE_ONNX_RUNTIME; see src/neural/README.md.
+add_subdirectory(src/neural)
+
 add_library(iprEngine STATIC ${IPR_ENGINE_SOURCES})
 qt_add_resources(iprEngine ipr_ui_defaults
     PREFIX "/"
-    FILES config/ipr-ui.ini config/raw-normalization.json
+    FILES config/ipr-ui.ini config/raw-normalization.json config/noise-laws.json packaging/neural-model.json
+          packaging/segmentation-model.json
 )
 target_include_directories(iprEngine PUBLIC ${IPR_INCLUDE_DIRECTORIES})
 target_link_libraries(iprEngine
@@ -262,6 +298,7 @@ target_link_libraries(iprEngine
         Qt6::Quick
         Qt6::Concurrent
         TIFF::TIFF
+        iprNeural
 )
 
 if(IPR_ENABLE_LIBRAW)
@@ -294,6 +331,13 @@ qt_add_qml_module(appIPR
 )
 
 target_link_libraries(appIPR PRIVATE iprEngine)
+if(WIN32 AND IPR_ENABLE_ONNX_RUNTIME)
+    # The runtime DLLs beside the executable for development runs; install() deploys them in packages.
+    foreach(runtime IN LISTS IPR_NEURAL_RUNTIME_FILES)
+        add_custom_command(TARGET appIPR POST_BUILD COMMAND ${CMAKE_COMMAND}
+            -E copy_if_different "${runtime}" "$<TARGET_FILE_DIR:appIPR>")
+    endforeach()
+endif()
 target_compile_definitions(appIPR PRIVATE IPR_RELEASE_LABEL="${IPR_RELEASE_LABEL}")
 
 # Console tools, intentionally independent of the QML application/sidecar
@@ -329,6 +373,57 @@ install(TARGETS appIPR
     BUNDLE DESTINATION .
     RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
 )
+if(IPR_ENABLE_ONNX_RUNTIME AND IPR_NEURAL_MODEL)
+    file(READ "${CMAKE_CURRENT_SOURCE_DIR}/packaging/neural-model.json" ipr_model_manifest)
+    string(JSON ipr_model_id GET "${ipr_model_manifest}" model_id)
+    string(JSON ipr_model_sha GET "${ipr_model_manifest}" sha256)
+    if(NOT ipr_model_id MATCHES "^[A-Za-z0-9][A-Za-z0-9._-]*$")
+        message(FATAL_ERROR "Invalid neural model identifier")
+    endif()
+    file(SHA256 "${IPR_NEURAL_MODEL}" ipr_actual_model_sha)
+    if(NOT ipr_actual_model_sha STREQUAL ipr_model_sha)
+        message(FATAL_ERROR "Neural model SHA-256 does not match packaging/neural-model.json")
+    endif()
+    if(APPLE)
+        set(ipr_model_destination "appIPR.app/Contents/MacOS/models")
+    else()
+        set(ipr_model_destination "${CMAKE_INSTALL_BINDIR}/models")
+    endif()
+    install(FILES "${IPR_NEURAL_MODEL}" DESTINATION "${ipr_model_destination}"
+        RENAME "${ipr_model_id}.onnx" COMPONENT NeuralModel)
+    add_custom_command(TARGET appIPR POST_BUILD
+        COMMAND ${CMAKE_COMMAND} -E make_directory "$<TARGET_FILE_DIR:appIPR>/models"
+        COMMAND ${CMAKE_COMMAND} -E copy_if_different "${IPR_NEURAL_MODEL}"
+            "$<TARGET_FILE_DIR:appIPR>/models/${ipr_model_id}.onnx")
+endif()
+# Object detection model (B5): a folder holding encoder.onnx and decoder.onnx, checked against
+# packaging/segmentation-model.json and installed under its identifier (SegmentationService).
+set(IPR_SEGMENTATION_MODEL_DIR "" CACHE PATH "Folder of the shipped segmentation model (encoder.onnx, decoder.onnx)")
+if(IPR_ENABLE_ONNX_RUNTIME AND IPR_SEGMENTATION_MODEL_DIR)
+    file(READ "${CMAKE_CURRENT_SOURCE_DIR}/packaging/segmentation-model.json" ipr_segmentation_manifest)
+    string(JSON ipr_segmentation_id GET "${ipr_segmentation_manifest}" model_id)
+    if(NOT ipr_segmentation_id MATCHES "^[A-Za-z0-9][A-Za-z0-9._-]*$")
+        message(FATAL_ERROR "packaging/segmentation-model.json names no valid model")
+    endif()
+    foreach(part IN ITEMS encoder decoder)
+        string(JSON ipr_segmentation_sha GET "${ipr_segmentation_manifest}" "${part}_sha256")
+        file(SHA256 "${IPR_SEGMENTATION_MODEL_DIR}/${part}.onnx" ipr_actual_segmentation_sha)
+        if(NOT ipr_actual_segmentation_sha STREQUAL ipr_segmentation_sha)
+            message(FATAL_ERROR "Segmentation ${part} SHA-256 does not match packaging/segmentation-model.json")
+        endif()
+        if(APPLE)
+            set(ipr_segmentation_destination "appIPR.app/Contents/MacOS/models")
+        else()
+            set(ipr_segmentation_destination "${CMAKE_INSTALL_BINDIR}/models")
+        endif()
+        install(FILES "${IPR_SEGMENTATION_MODEL_DIR}/${part}.onnx" DESTINATION "${ipr_segmentation_destination}"
+            RENAME "${ipr_segmentation_id}-${part}.onnx" COMPONENT SegmentationModel)
+        add_custom_command(TARGET appIPR POST_BUILD
+            COMMAND ${CMAKE_COMMAND} -E make_directory "$<TARGET_FILE_DIR:appIPR>/models"
+            COMMAND ${CMAKE_COMMAND} -E copy_if_different "${IPR_SEGMENTATION_MODEL_DIR}/${part}.onnx"
+                "$<TARGET_FILE_DIR:appIPR>/models/${ipr_segmentation_id}-${part}.onnx")
+    endforeach()
+endif()
 if(APPLE)
     set(IPR_TOOL_DESTINATION "appIPR.app/Contents/MacOS")
     set(IPR_DATA_DESTINATION "appIPR.app/Contents/Resources")
@@ -339,7 +434,7 @@ endif()
 if(IPR_BUILD_TOOLS)
     install(TARGETS iprGenerateTests RUNTIME DESTINATION "${IPR_TOOL_DESTINATION}")
 endif()
-install(FILES config/ipr-ui.ini config/raw-normalization.json DESTINATION "${IPR_DATA_DESTINATION}/config")
+install(FILES config/ipr-ui.ini config/raw-normalization.json config/noise-laws.json DESTINATION "${IPR_DATA_DESTINATION}/config")
 install(FILES packaging/profiles-index.json DESTINATION "${IPR_DATA_DESTINATION}/profiles" RENAME index.json)
 install(DIRECTORY DESTINATION "${IPR_DATA_DESTINATION}/profiles/dcp")
 install(DIRECTORY DESTINATION "${IPR_DATA_DESTINATION}/profiles/lcp")
@@ -355,13 +450,18 @@ if(IPR_BUILD_RAW_BENCHMARK AND IPR_ENABLE_LIBRAW AND
     target_link_libraries(rawLoadBenchmark PRIVATE iprEngine)
 endif()
 
-include(CTest)
 # The tests exercise the tools and live under tests/: both must be present.
 if(BUILD_TESTING AND NOT IPR_BUILD_TOOLS)
     message(FATAL_ERROR "BUILD_TESTING=ON needs IPR_BUILD_TOOLS=ON (the tests use the analysis tools)")
 endif()
 if(BUILD_TESTING AND NOT EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/tests")
     message(FATAL_ERROR "BUILD_TESTING=ON needs tests/, absent from this tree (main carries production code only): configure with -DBUILD_TESTING=OFF")
+endif()
+if(BUILD_TESTING)
+    add_executable(guideRefinementProbe tests/guide_refinement_probe.cpp)
+    target_link_libraries(guideRefinementProbe PRIVATE iprEngine)
+    add_test(NAME guideRefinementTests COMMAND guideRefinementProbe --self-test)
+    set_tests_properties(guideRefinementTests PROPERTIES TIMEOUT 10 LABELS "unit;detection")
 endif()
 if(BUILD_TESTING AND IPR_ENABLE_LIBRAW AND LIBRAW_INCLUDE_DIR AND LIBRAW_LIBRARY)
     add_executable(editorLifecycleTests tests/editor_lifecycle_test.cpp)
@@ -378,6 +478,9 @@ if(BUILD_TESTING AND IPR_ENABLE_LIBRAW AND LIBRAW_INCLUDE_DIR AND LIBRAW_LIBRARY
     target_link_libraries(demosaicProbe PRIVATE iprEngine)
     add_executable(openingLatencyProbe EXCLUDE_FROM_ALL tests/opening_latency_probe.cpp)
     target_link_libraries(openingLatencyProbe PRIVATE iprEngine)
+    # Adaptive preview, step 1: cost of the zoom's full-resolution render (manual, not in CTest).
+    add_executable(detailRenderProbe EXCLUDE_FROM_ALL tests/detail_render_probe.cpp)
+    target_link_libraries(detailRenderProbe PRIVATE iprEngine)
     add_executable(wbCameraProbe EXCLUDE_FROM_ALL tests/wb_camera_probe.cpp)
     target_link_libraries(wbCameraProbe PRIVATE iprEngine)
     add_executable(rawOpeningProbe EXCLUDE_FROM_ALL tests/raw_opening_probe.cpp)
@@ -463,7 +566,47 @@ if(BUILD_TESTING)
     if(WIN32)
         target_link_libraries(iprStackAudit PRIVATE psapi)
     endif()
+    # Manual measurement of the HDR merge on a real bracketed series (plan B9, H2).
+    add_executable(iprHdrAudit tests/hdr_audit.cpp)
+    target_link_libraries(iprHdrAudit PRIVATE iprEngine)
+    if(WIN32)
+        target_link_libraries(iprHdrAudit PRIVATE psapi)
+    endif()
     ipr_add_test(cameraDngTests tests/camera_dng_test.cpp)
+    ipr_add_test(halfFloatTests tests/half_float_test.cpp)
+    set_tests_properties(halfFloatTests PROPERTIES LABELS "unit;export" TIMEOUT 30)
+    ipr_add_test(noiseLawTests tests/noise_law_test.cpp)
+    ipr_add_test(cfaNoiseStageTests tests/cfa_noise_stage_test.cpp)
+    ipr_add_test(neuralCfaTests tests/neural_cfa_test.cpp)
+    set_tests_properties(neuralCfaTests PROPERTIES LABELS "unit;raw;noise" TIMEOUT 60)
+    ipr_add_test(segmentationModelTests tests/segmentation_model_test.cpp)
+    target_compile_definitions(segmentationModelTests PRIVATE
+        SEGMENTATION_MANIFEST="${CMAKE_SOURCE_DIR}/packaging/segmentation-model.json")
+    set_tests_properties(segmentationModelTests PROPERTIES LABELS "unit;detection" TIMEOUT 60)
+    if(IPR_ENABLE_ONNX_RUNTIME AND IPR_SEGMENTATION_MODEL_DIR)
+        # The shipped model refines a gesture through the editor's refinement (B5).
+        add_test(NAME segmentationModelRefinement COMMAND segmentationModelTests "${IPR_SEGMENTATION_MODEL_DIR}")
+        set_tests_properties(segmentationModelRefinement PROPERTIES LABELS "integration;detection" TIMEOUT 300)
+    endif()
+    # Choosing an object by clicks in the editor (B6): the refusal without the model, and with
+    # the shipped model a retouch and a mask from a click.
+    ipr_add_test(editorObjectSelectionTests tests/editor_object_selection_test.cpp)
+    target_compile_definitions(editorObjectSelectionTests PRIVATE
+        SEGMENTATION_MANIFEST="${CMAKE_SOURCE_DIR}/packaging/segmentation-model.json")
+    set_tests_properties(editorObjectSelectionTests PROPERTIES LABELS "unit;detection;retouch" TIMEOUT 120)
+    if(IPR_ENABLE_ONNX_RUNTIME AND IPR_SEGMENTATION_MODEL_DIR)
+        add_test(NAME editorObjectSelection COMMAND editorObjectSelectionTests "${IPR_SEGMENTATION_MODEL_DIR}")
+        set_tests_properties(editorObjectSelection PROPERTIES LABELS "integration;detection;retouch" TIMEOUT 600)
+    endif()
+    # Manual check: RAW files decoded with the network, their noise law qualified or estimated.
+    add_executable(neuralEstimatedDecodeProbe EXCLUDE_FROM_ALL tests/neural_estimated_decode_probe.cpp)
+    target_link_libraries(neuralEstimatedDecodeProbe PRIVATE iprEngine)
+    if(IPR_ENABLE_ONNX_RUNTIME AND IPR_NEURAL_MODEL)
+        add_test(NAME neuralCfaModelTests COMMAND neuralCfaTests "${IPR_NEURAL_MODEL}" "${CMAKE_SOURCE_DIR}/packaging/neural-model.json")
+        set_tests_properties(neuralCfaModelTests PROPERTIES LABELS "integration;raw;noise" TIMEOUT 300)
+    endif()
+    set_tests_properties(cfaNoiseStageTests PROPERTIES LABELS "unit;raw;noise" TIMEOUT 30)
+    set_tests_properties(noiseLawTests PROPERTIES LABELS "unit;raw;noise" TIMEOUT 30)
     set_tests_properties(cameraDngTests PROPERTIES LABELS "unit;stack;export" TIMEOUT 60)
     add_executable(iprPanoramaAudit tests/panorama_audit.cpp)
     target_link_libraries(iprPanoramaAudit PRIVATE iprEngine)
@@ -471,6 +614,11 @@ if(BUILD_TESTING)
         target_link_libraries(iprPanoramaAudit PRIVATE psapi)
     endif()
     ipr_add_test(retouchTests tests/retouch_test.cpp)
+    add_executable(iprRetouchGeometryAudit tests/retouch_geometry_audit.cpp)
+    target_link_libraries(iprRetouchGeometryAudit PRIVATE iprEngine)
+    if(WIN32)
+        target_link_libraries(iprRetouchGeometryAudit PRIVATE psapi)
+    endif()
     set_tests_properties(retouchTests PROPERTIES LABELS "unit;retouch" TIMEOUT 120)
     ipr_add_test(editorRetouchTests tests/editor_retouch_test.cpp)
     set_tests_properties(editorRetouchTests PROPERTIES LABELS "unit;retouch" TIMEOUT 180)
@@ -480,6 +628,10 @@ if(BUILD_TESTING)
     set_tests_properties(stackSessionTests PROPERTIES LABELS "unit;stack" TIMEOUT 180)
     ipr_add_test(stackTests tests/stack_test.cpp)
     set_tests_properties(stackTests PROPERTIES LABELS "unit;stack" TIMEOUT 180)
+    ipr_add_test(hdrMergeTests tests/hdr_merge_test.cpp)
+    set_tests_properties(hdrMergeTests PROPERTIES LABELS "unit;hdr" TIMEOUT 60)
+    ipr_add_test(hdrJobTests tests/hdr_job_test.cpp)
+    set_tests_properties(hdrJobTests PROPERTIES LABELS "unit;hdr" TIMEOUT 180)
     ipr_add_test(geometryTests tests/geometry_test.cpp)
     set_tests_properties(geometryTests PROPERTIES LABELS "unit;geometry" TIMEOUT 60)
     ipr_add_test(localContrastTests tests/local_contrast_test.cpp)
@@ -495,6 +647,7 @@ if(BUILD_TESTING)
     target_include_directories(sidecarJsonTests PRIVATE src/tools)
     ipr_add_test(editHistoryTests tests/edit_history_test.cpp)
     ipr_add_test(localAdjustmentsTests tests/local_adjustments_test.cpp)
+    ipr_add_test(maskAssetsTests tests/mask_assets_test.cpp)
     add_executable(iprMasksAudit tests/masks_audit.cpp)
     target_link_libraries(iprMasksAudit PRIVATE iprEngine)
     ipr_add_test(localValuesTests tests/local_values_test.cpp)
@@ -504,6 +657,10 @@ if(BUILD_TESTING)
     set_tests_properties(editorMasksTests PROPERTIES LABELS "unit;masks" TIMEOUT 180)
     ipr_add_test(editorHistoryTests tests/editor_history_test.cpp)
     set_tests_properties(editorHistoryTests PROPERTIES LABELS "unit;history" TIMEOUT 120)
+    ipr_add_test(editorDetailTests tests/editor_detail_test.cpp)
+    set_tests_properties(editorDetailTests PROPERTIES LABELS "unit;zoom" TIMEOUT 180)
+    ipr_add_test(detailTilesTests tests/detail_tiles_test.cpp)
+    set_tests_properties(detailTilesTests PROPERTIES LABELS "unit;zoom" TIMEOUT 30)
     ipr_add_test(folderRefreshTests tests/folder_refresh_test.cpp)
     set_tests_properties(folderRefreshTests PROPERTIES LABELS "unit;batch" TIMEOUT 120)
     ipr_add_test(toneRecoveryTests tests/tone_recovery_test.cpp)
@@ -606,8 +763,19 @@ if(BUILD_TESTING)
     set_tests_properties(imageImportTests PROPERTIES LABELS "unit;import;pipeline")
     ipr_add_test(rawNormalizationTests tests/raw_normalization_test.cpp)
     ipr_add_test(editorRawDevelopmentTests tests/editor_raw_development_test.cpp)
+    add_executable(editorNeuralTests tests/editor_neural_test.cpp)
+    target_link_libraries(editorNeuralTests PRIVATE iprEngine)
+    target_compile_definitions(editorNeuralTests PRIVATE IPR_QML_DIRECTORY="${CMAKE_CURRENT_SOURCE_DIR}/src/qml")
+    set(IPR_NEURAL_TEST_RAW "" CACHE FILEPATH "Private R6 III RAW for optional editor integration test")
+    if(IPR_ENABLE_ONNX_RUNTIME AND IPR_NEURAL_MODEL AND IPR_NEURAL_TEST_RAW)
+        add_test(NAME editorNeuralIntegration COMMAND editorNeuralTests "${IPR_NEURAL_TEST_RAW}" "${IPR_NEURAL_MODEL}")
+        set_tests_properties(editorNeuralIntegration PROPERTIES LABELS "integration;raw;neural"
+            RUN_SERIAL TRUE TIMEOUT 300)
+    endif()
     set_tests_properties(editorRawDevelopmentTests PROPERTIES LABELS "unit;raw;settings" TIMEOUT 60)
     ipr_add_test(rawBlackLevelEstimatorTests tests/raw_black_level_estimator_test.cpp)
+    ipr_add_test(canonMakernotesTests tests/canon_makernotes_test.cpp)
+    set_tests_properties(canonMakernotesTests PROPERTIES LABELS "unit;raw;profiles" TIMEOUT 20)
     ipr_add_test(cameraProfileEngineTests tests/camera_profile_engine_test.cpp)
     ipr_add_test(preparedProfileCacheTests tests/prepared_profile_cache_test.cpp)
     ipr_add_test(imageCacheControllerTests tests/image_cache_controller_test.cpp)
@@ -629,6 +797,12 @@ if(BUILD_TESTING)
     set_tests_properties(rawDecoderTests demosaicTests rawBlackLevelEstimatorTests rawNormalizationTests
         PROPERTIES LABELS "unit;raw")
     set_tests_properties(cameraProfileEngineTests PROPERTIES LABELS "unit;profiles")
+endif()
+
+if(BUILD_TESTING AND IPR_ENABLE_LIBRAW)
+    # Manual check of the single-RAW noise law against its Python reference.
+    add_executable(noiseLawEstimateProbe EXCLUDE_FROM_ALL tests/noise_law_estimate_probe.cpp)
+    target_link_libraries(noiseLawEstimateProbe PRIVATE iprEngine)
 endif()
 
 if(BUILD_TESTING AND UNIX AND IPR_ENABLE_LIBRAW AND

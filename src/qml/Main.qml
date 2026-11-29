@@ -188,6 +188,16 @@ ApplicationWindow {
                 anchors.margins: 12
                 source: imageEditor.hasImage ? imageEditor.imageSource : ""
                 originalSource: imageEditor.hasImage ? imageEditor.originalImageSource : ""
+                detailSource: imageEditor.hasImage ? imageEditor.detailImageSource : ""
+                detailRatio: imageEditor.hasImage ? imageEditor.detailRatio : 1
+                detailRendering: imageEditor.detailRendering
+                detailTiles: imageEditor.hasImage ? imageEditor.detailTiles : []
+                originalDetailTiles: imageEditor.hasImage ? imageEditor.originalDetailTiles : []
+                detailSize: imageEditor.detailSize
+                onWantsDetailChanged: imageEditor.detailWanted = wantsDetail
+                onWantsOriginalDetailChanged: imageEditor.detailOriginalWanted = wantsOriginalDetail
+                onDetailViewReported: (x, y, width, height, focusX, focusY) =>
+                    imageEditor.setDetailView(x, y, width, height, focusX, focusY)
                 imageKey: (imageEditor.imageDetails.storage || "") + "/"
                           + (imageEditor.imageDetails.name || "")
                 hasImage: imageEditor.hasImage
@@ -196,10 +206,12 @@ ApplicationWindow {
                 visible: imageEditor.hasImage
                 picking: settingsView.pointColorPicking
                 cropEditing: panelTabs.currentKey === "panelTabGeometry"
-                maskShape: masksView.visible ? masksView.currentShape : retouchView.visible ? retouchView.currentShape : null
+                maskShape: masksView.visible ? masksView.overlayShape : retouchView.visible ? retouchView.overlayShape : null
                 maskBrushSize: retouchView.visible ? retouchView.brushSize : masksView.brushSize
                 onMaskShapeEdited: (values) => (retouchView.visible ? retouchView : masksView).applyShape(values)
                 onMaskStrokeDrawn: (points) => (retouchView.visible ? retouchView : masksView).applyStroke(points)
+                onMaskObjectClicked: (x, y, positive) =>
+                    (retouchView.visible ? retouchView : masksView).applyObjectClick(x, y, positive)
                 geometry: imageEditor.geometry
                 showGeometryGrid: geometryView.showGrid
                 onCropEdited: (x, y, width, height) => imageEditor.setGeometryCrop(x, y, width, height)
@@ -237,6 +249,7 @@ ApplicationWindow {
                 width: Math.max(0, Math.min(implicitWidth, parent.width - 40))
                 height: implicitHeight
                 busy: imageEditor.busy
+                geometryPreview: imageEditor.geometryPreviewActive
                 embeddedPreview: imageEditor.hasImage && imageEditor.embeddedPreview
                 detail: imageEditor.statusMessage
             }
@@ -505,6 +518,7 @@ ApplicationWindow {
         objectName: "preferencesDialog"
         editor: imageEditor
         preferences: uiPreferences
+        segmentation: typeof segmentationService !== "undefined" ? segmentationService : null
     }
 
     FolderDialog {

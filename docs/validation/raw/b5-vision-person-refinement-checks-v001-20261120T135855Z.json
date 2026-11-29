@@ -1,0 +1,24 @@
+{
+  "created_utc": "2026-11-20T13:57:55.446675+00:00",
+  "native_seeds_checked": 12,
+  "ui_objects_checked": [
+    "438773d39efc26f14715019deb1bce6f",
+    "081e10466b8dd17217c868b9c3b4dfc2",
+    "a57a6dc3723f0ccbdd17c89f83390fa7",
+    "820a8f3860b5887f2da09f8974617e9b"
+  ],
+  "browser_errors": [],
+  "wrote_annotations": false,
+  "unit_tests": 72,
+  "unit_failures": 0,
+  "csp_bypass": "Test browser only, production CSP unchanged.",
+  "schema_version": 1,
+  "parent_evidence": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\docs\\validation\\raw\\b5-vision-person-refinement-v001-20261120T135543Z.json",
+  "parent_evidence_sha256": "7ba5610c6045455ad09ce265363c505bbacd477e7162a409b62b0c42a431c847",
+  "tools": {
+    "tests\\refine_visual_annotations.py": "d43505890ea5c4db8b115a2b74ff24b0ee6ca971429b39df551219745199b997",
+    "tests\\test_refine_visual_annotations.py": "64a34cedfb255cd76845aa5f7b9f072ef500faca05dce18d840c20eb7708b03c",
+    "tests\\annotation_ui\\app.js": "1d8edbe25949562bb5e424039dceda40d551ec2408c532abecc15118f2feeffd",
+    "tests\\segmentation_training_corpus.py": "17c20b7010190f5a829d5650d6926c05788f1aad55c3814aa23ecc63334d8c73"
+  }
+}

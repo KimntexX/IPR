@@ -11,7 +11,7 @@ runs:
       with:
         python-version: '3.14'
     - shell: bash
-      run: python -m pip install 'numpy>=2.2,<3' 'Pillow>=11,<13' 'PyYAML>=6,<7'
+      run: python -m pip install 'numpy>=2.2,<3' 'Pillow>=11,<13' 'PyYAML>=6,<7' 'psutil>=5.9,<8'
     # The Azure Ubuntu mirror sometimes serves the ~180 MB of packages at 40 kB/s
     # (over an hour, October 2026): keep the downloaded packages between runs. The
     # key follows the runner image, so packages renew with it; an older cache still

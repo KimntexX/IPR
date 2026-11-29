@@ -21,6 +21,7 @@ Acquisition spécialisée rattachée à RAW : [Mires et caractérisation couleur
 
 | Groupe | Protocole maintenu | Couverture / limites |
 | --- | --- | --- |
+| Détection B5 | [Lignes et segmentation au clic](protocole-detection.md) | D1 classique, banc D2 et témoins couleur/luminance ; annotations naturelles et qualification D2 encore attendues |
 | RAW / profils / base | [RAW et profils](protocole-raw-profils.md) | Base, DCP, WB, normalisation, restauration ; génération neutre/auto-WB seulement |
 | Lumières | [Lumières](protocole-lumieres.md) | EV, contraste, ombres, noirs, HL, blancs |
 | Courbes | [Courbes](protocole-courbes.md) | Luminance et R/G/B ; analyseur natif/JSON, rampes/HDR complémentaires |

@@ -1,0 +1,20 @@
+{
+    "guard":  "Accept edits only where native and perturbed estimates agree; raw 8px and 12px comparators",
+    "schema_version":  1,
+    "selection":  "Three gains and at most two losses of 0.25 points; median paired IoU \u003e= 0 for each kind",
+    "training_plan":  "docs/validation/raw/b5-guided-cutout-boundary-plan-v001-20261122T162651Z.json",
+    "inputs":  {
+                   "docs/validation/raw/b5-guided-cutout-geodesic-wide-result-v001-20261122T190514Z.json":  "dd2559ba764110c065a0ce8813c0171958b94b59691a4cc447d60f89e5d95045",
+                   "docs/validation/raw/b5-guided-cutout-geodesic-result-v001-20261122T190331Z.json":  "28ab33e29f277d00f2370ebfe7db9955e6f5245ab5d9dfc07df3b2db6fee007b",
+                   "tests/study_guided_cutout_geodesic.py":  "ffa30a590376d416ed6e6e31238025e8fcecd4da12a55c6792cf8a9de5173d87",
+                   "docs\\validation\\raw\\b5-guided-cutout-user-gestures-result-v001-20261122T153915Z.json":  "ca278701e982b8a0dfc613490fb35c0dba68d977ad017ca6d82eb3cc7e2ca5fb",
+                   "docs/validation/raw/b5-guided-cutout-boundary-plan-v001-20261122T162651Z.json":  "9fcd9cd724103f187328c56dc9bd0c6a48254d66548bea176b9836baa7f838dd",
+                   "tests/study_guided_cutout_junctions.py":  "2c29bc18f41220cb2c729af960249982e3fe9bbcd7995d8182b77e5b658a093b"
+               },
+    "created_utc":  "20261124T124007Z",
+    "baseline_results":  [
+                             "docs/validation/raw/b5-guided-cutout-geodesic-result-v001-20261122T190331Z.json",
+                             "docs/validation/raw/b5-guided-cutout-geodesic-wide-result-v001-20261122T190514Z.json"
+                         ],
+    "material_iou_delta":  0.0025
+}

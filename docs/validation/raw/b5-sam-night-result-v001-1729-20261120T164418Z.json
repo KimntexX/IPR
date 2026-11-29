@@ -1,0 +1,7293 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-11-20T17:56:18.594636+00:00",
+  "model_id": "ipr-sam2-tiny-transfer-v001",
+  "plan_sha256": "4546f7c4342fe67cb55bd1edcd27aaecbc4f01aa492861a4801f376aa90c4d59",
+  "completion": "complete",
+  "error": null,
+  "completed_steps": 32768,
+  "seed": 1729,
+  "losses": [
+    {
+      "step": 1,
+      "loss": 0.11343777179718018,
+      "object_id": "33536226166543998debc049940b32a2",
+      "positive_prompts": 1,
+      "negative_prompts": 0
+    },
+    {
+      "step": 32,
+      "loss": 0.031239325180649757,
+      "object_id": "33536226166543998debc049940b32a2",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 64,
+      "loss": 0.025819998234510422,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 96,
+      "loss": 0.08193891495466232,
+      "object_id": "c8aa947bad5147fbbee68ba332e1a5a3",
+      "positive_prompts": 1,
+      "negative_prompts": 2
+    },
+    {
+      "step": 128,
+      "loss": 0.024927465245127678,
+      "object_id": "33536226166543998debc049940b32a2",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 160,
+      "loss": 0.03181244805455208,
+      "object_id": "551ed5c15235417d98387abe28616dac",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 192,
+      "loss": 0.08194173872470856,
+      "object_id": "f2a19e9a9d734593bf8c16689a1ef7f6",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 224,
+      "loss": 0.023867296054959297,
+      "object_id": "028bffd6c10b48af98a61693dd07decf",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 256,
+      "loss": 0.05133954435586929,
+      "object_id": "c8aa947bad5147fbbee68ba332e1a5a3",
+      "positive_prompts": 1,
+      "negative_prompts": 1
+    },
+    {
+      "step": 288,
+      "loss": 0.012945008464157581,
+      "object_id": "f9ab0bb7588d488ebe07d7d119ca4461",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 320,
+      "loss": 0.03735026344656944,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 352,
+      "loss": 0.017631979659199715,
+      "object_id": "33536226166543998debc049940b32a2",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 384,
+      "loss": 0.008017226122319698,
+      "object_id": "57cec77b30f4438daecc6868a2cf1dc8",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 416,
+      "loss": 0.030420783907175064,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 448,
+      "loss": 0.019189247861504555,
+      "object_id": "f66dad9727324e788bca2737b689d8cc",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 480,
+      "loss": 0.034579720348119736,
+      "object_id": "a5e86309355f460abd72a2cdab2c9f8e",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 512,
+      "loss": 0.029186682775616646,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 544,
+      "loss": 0.03243226930499077,
+      "object_id": "7c298b9922e345049bcc48a3cc874c49",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 576,
+      "loss": 0.03274662047624588,
+      "object_id": "a5e86309355f460abd72a2cdab2c9f8e",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 608,
+      "loss": 0.01681365817785263,
+      "object_id": "33536226166543998debc049940b32a2",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 640,
+      "loss": 0.015360623598098755,
+      "object_id": "028bffd6c10b48af98a61693dd07decf",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 672,
+      "loss": 0.014621191658079624,
+      "object_id": "12b08a81a2c54930beb4a7e3c3378ba6",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 704,
+      "loss": 0.007739178370684385,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 736,
+      "loss": 0.031843360513448715,
+      "object_id": "c8aa947bad5147fbbee68ba332e1a5a3",
+      "positive_prompts": 1,
+      "negative_prompts": 2
+    },
+    {
+      "step": 768,
+      "loss": 0.0030176565051078796,
+      "object_id": "f9ab0bb7588d488ebe07d7d119ca4461",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 800,
+      "loss": 0.15077997744083405,
+      "object_id": "9dfe0e90b56645309e49f4aff2944851",
+      "positive_prompts": 1,
+      "negative_prompts": 1
+    },
+    {
+      "step": 832,
+      "loss": 0.021228281781077385,
+      "object_id": "f66dad9727324e788bca2737b689d8cc",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 864,
+      "loss": 0.0051839896477758884,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 896,
+      "loss": 0.02981540374457836,
+      "object_id": "a5e86309355f460abd72a2cdab2c9f8e",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 928,
+      "loss": 0.026302289217710495,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 960,
+      "loss": 0.005334237590432167,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 992,
+      "loss": 0.04466817155480385,
+      "object_id": "ffc1ff0137ea4a90b676e6758a8490b8",
+      "positive_prompts": 4,
+      "negative_prompts": 0
+    },
+    {
+      "step": 1024,
+      "loss": 0.0059645469300448895,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 1056,
+      "loss": 0.025578411296010017,
+      "object_id": "02c0b87a2c784f3e81f5eb121a6ac5c6",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 1088,
+      "loss": 0.005865312647074461,
+      "object_id": "57cec77b30f4438daecc6868a2cf1dc8",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 1120,
+      "loss": 0.012889831326901913,
+      "object_id": "33536226166543998debc049940b32a2",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 1152,
+      "loss": 0.015715869143605232,
+      "object_id": "02c0b87a2c784f3e81f5eb121a6ac5c6",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 1184,
+      "loss": 0.025152038782835007,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 1216,
+      "loss": 0.004590995144098997,
+      "object_id": "f87236aa92ff4c7aa64ad2ec41d82ade",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 1248,
+      "loss": 0.0246638935059309,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 1280,
+      "loss": 0.005613657645881176,
+      "object_id": "c8aa947bad5147fbbee68ba332e1a5a3",
+      "positive_prompts": 1,
+      "negative_prompts": 1
+    },
+    {
+      "step": 1312,
+      "loss": 0.005288299173116684,
+      "object_id": "57cec77b30f4438daecc6868a2cf1dc8",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 1344,
+      "loss": 0.02503787912428379,
+      "object_id": "a5e86309355f460abd72a2cdab2c9f8e",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 1376,
+      "loss": 0.016803260892629623,
+      "object_id": "f66dad9727324e788bca2737b689d8cc",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 1408,
+      "loss": 0.005371395964175463,
+      "object_id": "57cec77b30f4438daecc6868a2cf1dc8",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 1440,
+      "loss": 0.004077549558132887,
+      "object_id": "54b879f185c84a39891823c2e77310ec",
+      "positive_prompts": 1,
+      "negative_prompts": 1
+    },
+    {
+      "step": 1472,
+      "loss": 0.06808584183454514,
+      "object_id": "f7d6fc2ed31449cfaf39a0875492c06c",
+      "positive_prompts": 1,
+      "negative_prompts": 1
+    },
+    {
+      "step": 1504,
+      "loss": 0.10768672078847885,
+      "object_id": "30c0c0bc640a4472b5503534402a603e",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 1536,
+      "loss": 0.004482606891542673,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 1568,
+      "loss": 0.005641632247716188,
+      "object_id": "57cec77b30f4438daecc6868a2cf1dc8",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 1600,
+      "loss": 0.0035630243364721537,
+      "object_id": "f87236aa92ff4c7aa64ad2ec41d82ade",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 1632,
+      "loss": 0.19535614550113678,
+      "object_id": "f7a0e6289a4e4fef84ded5a5e5bb9419",
+      "positive_prompts": 1,
+      "negative_prompts": 4
+    },
+    {
+      "step": 1664,
+      "loss": 0.005189205519855022,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 1696,
+      "loss": 0.0007522311061620712,
+      "object_id": "c8aa947bad5147fbbee68ba332e1a5a3",
+      "positive_prompts": 1,
+      "negative_prompts": 1
+    },
+    {
+      "step": 1728,
+      "loss": 0.014819135889410973,
+      "object_id": "551ed5c15235417d98387abe28616dac",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 1760,
+      "loss": 0.005398491397500038,
+      "object_id": "57cec77b30f4438daecc6868a2cf1dc8",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 1792,
+      "loss": 0.0009964427445083857,
+      "object_id": "be6994e53c9c43f1af389be05559ef9d",
+      "positive_prompts": 1,
+      "negative_prompts": 2
+    },
+    {
+      "step": 1824,
+      "loss": 0.0019162227399647236,
+      "object_id": "c8aa947bad5147fbbee68ba332e1a5a3",
+      "positive_prompts": 1,
+      "negative_prompts": 2
+    },
+    {
+      "step": 1856,
+      "loss": 0.004985135979950428,
+      "object_id": "57cec77b30f4438daecc6868a2cf1dc8",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 1888,
+      "loss": 0.00038912822492420673,
+      "object_id": "c8aa947bad5147fbbee68ba332e1a5a3",
+      "positive_prompts": 1,
+      "negative_prompts": 1
+    },
+    {
+      "step": 1920,
+      "loss": 0.011318662203848362,
+      "object_id": "618cb049dd984c7cbcef60905f6297d2",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 1952,
+      "loss": 0.005020947195589542,
+      "object_id": "57cec77b30f4438daecc6868a2cf1dc8",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 1984,
+      "loss": 0.023575831204652786,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 2016,
+      "loss": 0.0135800801217556,
+      "object_id": "02c0b87a2c784f3e81f5eb121a6ac5c6",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 2048,
+      "loss": 0.001771091832779348,
+      "object_id": "f87236aa92ff4c7aa64ad2ec41d82ade",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 2080,
+      "loss": 0.013134933076798916,
+      "object_id": "551ed5c15235417d98387abe28616dac",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 2112,
+      "loss": 0.0004440858028829098,
+      "object_id": "c8aa947bad5147fbbee68ba332e1a5a3",
+      "positive_prompts": 1,
+      "negative_prompts": 2
+    },
+    {
+      "step": 2144,
+      "loss": 0.012149098329246044,
+      "object_id": "551ed5c15235417d98387abe28616dac",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 2176,
+      "loss": 0.0007036918541416526,
+      "object_id": "d0bf9702c3f647b682604f9d2f78774f",
+      "positive_prompts": 1,
+      "negative_prompts": 1
+    },
+    {
+      "step": 2208,
+      "loss": 0.018327493220567703,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 2240,
+      "loss": 0.018067067489027977,
+      "object_id": "f3c3fcfa5abc4821afba4891d99d0d37",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 2272,
+      "loss": 0.033101875334978104,
+      "object_id": "f2a19e9a9d734593bf8c16689a1ef7f6",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 2304,
+      "loss": 0.003695369465276599,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 2336,
+      "loss": 0.012684337794780731,
+      "object_id": "02c0b87a2c784f3e81f5eb121a6ac5c6",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 2368,
+      "loss": 0.013044191524386406,
+      "object_id": "028bffd6c10b48af98a61693dd07decf",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 2400,
+      "loss": 0.000299065257422626,
+      "object_id": "c8aa947bad5147fbbee68ba332e1a5a3",
+      "positive_prompts": 1,
+      "negative_prompts": 2
+    },
+    {
+      "step": 2432,
+      "loss": 0.011618925258517265,
+      "object_id": "551ed5c15235417d98387abe28616dac",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 2464,
+      "loss": 0.011433953419327736,
+      "object_id": "028bffd6c10b48af98a61693dd07decf",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 2496,
+      "loss": 0.0007821415783837438,
+      "object_id": "d0bf9702c3f647b682604f9d2f78774f",
+      "positive_prompts": 1,
+      "negative_prompts": 2
+    },
+    {
+      "step": 2528,
+      "loss": 0.006434934213757515,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 2560,
+      "loss": 0.010791459120810032,
+      "object_id": "028bffd6c10b48af98a61693dd07decf",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 2592,
+      "loss": 0.018314750865101814,
+      "object_id": "a5e86309355f460abd72a2cdab2c9f8e",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 2624,
+      "loss": 0.004594753496348858,
+      "object_id": "57cec77b30f4438daecc6868a2cf1dc8",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 2656,
+      "loss": 0.0017842804081737995,
+      "object_id": "d0bf9702c3f647b682604f9d2f78774f",
+      "positive_prompts": 1,
+      "negative_prompts": 2
+    },
+    {
+      "step": 2688,
+      "loss": 0.003577840281650424,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 2720,
+      "loss": 0.010305830277502537,
+      "object_id": "7285e52b2e88463b9bbb294e74251773",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 2752,
+      "loss": 0.0003041153831873089,
+      "object_id": "c8aa947bad5147fbbee68ba332e1a5a3",
+      "positive_prompts": 1,
+      "negative_prompts": 0
+    },
+    {
+      "step": 2784,
+      "loss": 0.010673856362700462,
+      "object_id": "551ed5c15235417d98387abe28616dac",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 2816,
+      "loss": 0.011628324165940285,
+      "object_id": "f66dad9727324e788bca2737b689d8cc",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 2848,
+      "loss": 0.003603605553507805,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 2880,
+      "loss": 0.011840686202049255,
+      "object_id": "02c0b87a2c784f3e81f5eb121a6ac5c6",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 2912,
+      "loss": 0.006349481642246246,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 2944,
+      "loss": 0.026174789294600487,
+      "object_id": "f2a19e9a9d734593bf8c16689a1ef7f6",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 2976,
+      "loss": 0.00418058643117547,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 3008,
+      "loss": 0.005103458184748888,
+      "object_id": "57cec77b30f4438daecc6868a2cf1dc8",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 3040,
+      "loss": 0.02907494083046913,
+      "object_id": "f2a19e9a9d734593bf8c16689a1ef7f6",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 3072,
+      "loss": 0.00490689929574728,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 3104,
+      "loss": 0.00899450946599245,
+      "object_id": "7285e52b2e88463b9bbb294e74251773",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 3136,
+      "loss": 0.006090700626373291,
+      "object_id": "12b08a81a2c54930beb4a7e3c3378ba6",
+      "positive_prompts": 3,
+      "negative_prompts": 3
+    },
+    {
+      "step": 3168,
+      "loss": 0.014028829522430897,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 3200,
+      "loss": 0.017778288573026657,
+      "object_id": "a5e86309355f460abd72a2cdab2c9f8e",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 3232,
+      "loss": 0.015409113839268684,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 3264,
+      "loss": 0.009505849331617355,
+      "object_id": "551ed5c15235417d98387abe28616dac",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 3296,
+      "loss": 0.011217083781957626,
+      "object_id": "7285e52b2e88463b9bbb294e74251773",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 3328,
+      "loss": 0.01002955250442028,
+      "object_id": "551ed5c15235417d98387abe28616dac",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 3360,
+      "loss": 0.0029698675498366356,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 3392,
+      "loss": 0.011428474448621273,
+      "object_id": "7285e52b2e88463b9bbb294e74251773",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 3424,
+      "loss": 0.0005224694032222033,
+      "object_id": "54b879f185c84a39891823c2e77310ec",
+      "positive_prompts": 1,
+      "negative_prompts": 1
+    },
+    {
+      "step": 3456,
+      "loss": 0.003776462050154805,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 3488,
+      "loss": 0.025629349052906036,
+      "object_id": "f2a19e9a9d734593bf8c16689a1ef7f6",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 3520,
+      "loss": 0.009206745773553848,
+      "object_id": "7285e52b2e88463b9bbb294e74251773",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 3552,
+      "loss": 0.014810757711529732,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 3584,
+      "loss": 0.009181180037558079,
+      "object_id": "33536226166543998debc049940b32a2",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 3616,
+      "loss": 0.007511074189096689,
+      "object_id": "a683900f0e8b4dd0b10a7ba9b51e8980",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 3648,
+      "loss": 0.004638043697923422,
+      "object_id": "57cec77b30f4438daecc6868a2cf1dc8",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 3680,
+      "loss": 0.004569132346659899,
+      "object_id": "57cec77b30f4438daecc6868a2cf1dc8",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 3712,
+      "loss": 0.004683122504502535,
+      "object_id": "57cec77b30f4438daecc6868a2cf1dc8",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 3744,
+      "loss": 0.008971450850367546,
+      "object_id": "551ed5c15235417d98387abe28616dac",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 3776,
+      "loss": 0.0016026678495109081,
+      "object_id": "f9ab0bb7588d488ebe07d7d119ca4461",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 3808,
+      "loss": 0.012391350232064724,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 3840,
+      "loss": 0.015771450474858284,
+      "object_id": "9e1dffe7f9e242199c4ad59afe8166b7",
+      "positive_prompts": 3,
+      "negative_prompts": 3
+    },
+    {
+      "step": 3872,
+      "loss": 0.004510754719376564,
+      "object_id": "57cec77b30f4438daecc6868a2cf1dc8",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 3904,
+      "loss": 0.011835673823952675,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 3936,
+      "loss": 0.008756982162594795,
+      "object_id": "f66dad9727324e788bca2737b689d8cc",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 3968,
+      "loss": 0.00020896816567983478,
+      "object_id": "c8aa947bad5147fbbee68ba332e1a5a3",
+      "positive_prompts": 1,
+      "negative_prompts": 2
+    },
+    {
+      "step": 4000,
+      "loss": 0.008620222099125385,
+      "object_id": "f66dad9727324e788bca2737b689d8cc",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 4032,
+      "loss": 0.011963342316448689,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 4064,
+      "loss": 0.003418554784730077,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 4096,
+      "loss": 0.00939797144383192,
+      "object_id": "33536226166543998debc049940b32a2",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 4128,
+      "loss": 0.010008384473621845,
+      "object_id": "02c0b87a2c784f3e81f5eb121a6ac5c6",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 4160,
+      "loss": 0.113007090985775,
+      "object_id": "c1e13e4f0bc8404da7c55e8f0055f17a",
+      "positive_prompts": 1,
+      "negative_prompts": 4
+    },
+    {
+      "step": 4192,
+      "loss": 0.003017049515619874,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 4224,
+      "loss": 0.001389635493978858,
+      "object_id": "f9ab0bb7588d488ebe07d7d119ca4461",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 4256,
+      "loss": 0.009948374703526497,
+      "object_id": "bc8d496d8df44a7781275643caf84584",
+      "positive_prompts": 1,
+      "negative_prompts": 0
+    },
+    {
+      "step": 4288,
+      "loss": 0.017447877675294876,
+      "object_id": "a5e86309355f460abd72a2cdab2c9f8e",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 4320,
+      "loss": 6.891120574437082e-05,
+      "object_id": "c8aa947bad5147fbbee68ba332e1a5a3",
+      "positive_prompts": 1,
+      "negative_prompts": 2
+    },
+    {
+      "step": 4352,
+      "loss": 0.005032078828662634,
+      "object_id": "618cb049dd984c7cbcef60905f6297d2",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 4384,
+      "loss": 0.02021060883998871,
+      "object_id": "f7d6fc2ed31449cfaf39a0875492c06c",
+      "positive_prompts": 1,
+      "negative_prompts": 0
+    },
+    {
+      "step": 4416,
+      "loss": 0.003023965982720256,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 4448,
+      "loss": 0.0025749800261110067,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 4480,
+      "loss": 0.0041277967393398285,
+      "object_id": "57cec77b30f4438daecc6868a2cf1dc8",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 4512,
+      "loss": 0.008923908695578575,
+      "object_id": "02c0b87a2c784f3e81f5eb121a6ac5c6",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 4544,
+      "loss": 0.00649592699483037,
+      "object_id": "551ed5c15235417d98387abe28616dac",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 4576,
+      "loss": 0.004148099571466446,
+      "object_id": "57cec77b30f4438daecc6868a2cf1dc8",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 4608,
+      "loss": 0.009748339653015137,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 4640,
+      "loss": 0.002456122078001499,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 4672,
+      "loss": 0.0012123009655624628,
+      "object_id": "f9ab0bb7588d488ebe07d7d119ca4461",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 4704,
+      "loss": 0.0032881894148886204,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 4736,
+      "loss": 0.010170165449380875,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 4768,
+      "loss": 0.002880781190469861,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 4800,
+      "loss": 0.021881448104977608,
+      "object_id": "769f4c45e5a648c7b893655bbbbc4bea",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 4832,
+      "loss": 0.008476385846734047,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 4864,
+      "loss": 0.013179650530219078,
+      "object_id": "f66dad9727324e788bca2737b689d8cc",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 4896,
+      "loss": 0.00475117564201355,
+      "object_id": "551ed5c15235417d98387abe28616dac",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 4928,
+      "loss": 0.004066098481416702,
+      "object_id": "57cec77b30f4438daecc6868a2cf1dc8",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 4960,
+      "loss": 0.009188523516058922,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 4992,
+      "loss": 0.007266081869602203,
+      "object_id": "c8aa947bad5147fbbee68ba332e1a5a3",
+      "positive_prompts": 1,
+      "negative_prompts": 0
+    },
+    {
+      "step": 5024,
+      "loss": 0.008629141375422478,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 5056,
+      "loss": 0.008315281942486763,
+      "object_id": "f66dad9727324e788bca2737b689d8cc",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 5088,
+      "loss": 0.006508293561637402,
+      "object_id": "551ed5c15235417d98387abe28616dac",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 5120,
+      "loss": 0.0013624824350699782,
+      "object_id": "f9ab0bb7588d488ebe07d7d119ca4461",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 5152,
+      "loss": 0.014876939356327057,
+      "object_id": "a5e86309355f460abd72a2cdab2c9f8e",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 5184,
+      "loss": 0.0031231632456183434,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 5216,
+      "loss": 0.008390047587454319,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 5248,
+      "loss": 0.011838088743388653,
+      "object_id": "f66dad9727324e788bca2737b689d8cc",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 5280,
+      "loss": 0.010339816100895405,
+      "object_id": "dcc77c5b3e174110842b75b6cdea9faf",
+      "positive_prompts": 2,
+      "negative_prompts": 3
+    },
+    {
+      "step": 5312,
+      "loss": 0.007131468970328569,
+      "object_id": "33536226166543998debc049940b32a2",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 5344,
+      "loss": 0.0002434939524391666,
+      "object_id": "f87236aa92ff4c7aa64ad2ec41d82ade",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 5376,
+      "loss": 7.070349238347262e-05,
+      "object_id": "d0bf9702c3f647b682604f9d2f78774f",
+      "positive_prompts": 1,
+      "negative_prompts": 1
+    },
+    {
+      "step": 5408,
+      "loss": 0.0026829305570572615,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 5440,
+      "loss": 0.009367740713059902,
+      "object_id": "f66dad9727324e788bca2737b689d8cc",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 5472,
+      "loss": 0.019194472581148148,
+      "object_id": "f7d6fc2ed31449cfaf39a0875492c06c",
+      "positive_prompts": 1,
+      "negative_prompts": 0
+    },
+    {
+      "step": 5504,
+      "loss": 0.0006029705400578678,
+      "object_id": "f87236aa92ff4c7aa64ad2ec41d82ade",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 5536,
+      "loss": 0.0037860898301005363,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 5568,
+      "loss": 0.025286808609962463,
+      "object_id": "769f4c45e5a648c7b893655bbbbc4bea",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 5600,
+      "loss": 0.00807054340839386,
+      "object_id": "02c0b87a2c784f3e81f5eb121a6ac5c6",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 5632,
+      "loss": 0.0072174882516264915,
+      "object_id": "028bffd6c10b48af98a61693dd07decf",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 5664,
+      "loss": 0.002277203369885683,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 5696,
+      "loss": 0.01375981792807579,
+      "object_id": "25ca582ca9634520903b08b9d9b9df5b",
+      "positive_prompts": 1,
+      "negative_prompts": 2
+    },
+    {
+      "step": 5728,
+      "loss": 0.009486733004450798,
+      "object_id": "f66dad9727324e788bca2737b689d8cc",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 5760,
+      "loss": 0.006120968144387007,
+      "object_id": "f3c3fcfa5abc4821afba4891d99d0d37",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 5792,
+      "loss": 0.00023360372870229185,
+      "object_id": "f87236aa92ff4c7aa64ad2ec41d82ade",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 5824,
+      "loss": 0.007344664540141821,
+      "object_id": "f66dad9727324e788bca2737b689d8cc",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 5856,
+      "loss": 0.009709987789392471,
+      "object_id": "02c0b87a2c784f3e81f5eb121a6ac5c6",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 5888,
+      "loss": 0.007927111349999905,
+      "object_id": "33536226166543998debc049940b32a2",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 5920,
+      "loss": 0.012829139828681946,
+      "object_id": "a5e86309355f460abd72a2cdab2c9f8e",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 5952,
+      "loss": 0.012514209374785423,
+      "object_id": "e7d74d802b13469fa161db2d21ca7527",
+      "positive_prompts": 1,
+      "negative_prompts": 2
+    },
+    {
+      "step": 5984,
+      "loss": 2.2886590159032494e-05,
+      "object_id": "d0bf9702c3f647b682604f9d2f78774f",
+      "positive_prompts": 1,
+      "negative_prompts": 0
+    },
+    {
+      "step": 6016,
+      "loss": 0.0021778217051178217,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 6048,
+      "loss": 0.00834209006279707,
+      "object_id": "02c0b87a2c784f3e81f5eb121a6ac5c6",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 6080,
+      "loss": 0.0028976963367313147,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 6112,
+      "loss": 0.0024591474793851376,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 6144,
+      "loss": 0.002506559481844306,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 6176,
+      "loss": 0.005329981911927462,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 6208,
+      "loss": 0.00040609942516312003,
+      "object_id": "f87236aa92ff4c7aa64ad2ec41d82ade",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 6240,
+      "loss": 0.004696763586252928,
+      "object_id": "f3c3fcfa5abc4821afba4891d99d0d37",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 6272,
+      "loss": 0.0050336760468780994,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 6304,
+      "loss": 0.0025086202658712864,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 6336,
+      "loss": 0.004070563707500696,
+      "object_id": "57cec77b30f4438daecc6868a2cf1dc8",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 6368,
+      "loss": 0.005278661381453276,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 6400,
+      "loss": 0.005121306516230106,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 6432,
+      "loss": 0.006091163959354162,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 6464,
+      "loss": 0.010074337013065815,
+      "object_id": "bc8d496d8df44a7781275643caf84584",
+      "positive_prompts": 1,
+      "negative_prompts": 2
+    },
+    {
+      "step": 6496,
+      "loss": 0.0013283876469358802,
+      "object_id": "551ed5c15235417d98387abe28616dac",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 6528,
+      "loss": 0.008690716698765755,
+      "object_id": "02c0b87a2c784f3e81f5eb121a6ac5c6",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 6560,
+      "loss": 0.01683199219405651,
+      "object_id": "f2a19e9a9d734593bf8c16689a1ef7f6",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 6592,
+      "loss": 0.006949352566152811,
+      "object_id": "7285e52b2e88463b9bbb294e74251773",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 6624,
+      "loss": 0.004938800353556871,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 6656,
+      "loss": 0.006456292700022459,
+      "object_id": "f66dad9727324e788bca2737b689d8cc",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 6688,
+      "loss": 0.010172133333981037,
+      "object_id": "02c0b87a2c784f3e81f5eb121a6ac5c6",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 6720,
+      "loss": 0.07226613163948059,
+      "object_id": "36dff14ae70444eca39d8b4a1eea3c9e",
+      "positive_prompts": 1,
+      "negative_prompts": 1
+    },
+    {
+      "step": 6752,
+      "loss": 0.00030823631095699966,
+      "object_id": "d0bf9702c3f647b682604f9d2f78774f",
+      "positive_prompts": 1,
+      "negative_prompts": 1
+    },
+    {
+      "step": 6784,
+      "loss": 0.04447896033525467,
+      "object_id": "e7d74d802b13469fa161db2d21ca7527",
+      "positive_prompts": 1,
+      "negative_prompts": 3
+    },
+    {
+      "step": 6816,
+      "loss": 0.012249995954334736,
+      "object_id": "a5e86309355f460abd72a2cdab2c9f8e",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 6848,
+      "loss": 0.007144790608435869,
+      "object_id": "f66dad9727324e788bca2737b689d8cc",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 6880,
+      "loss": 1.4210174413165078e-05,
+      "object_id": "d0bf9702c3f647b682604f9d2f78774f",
+      "positive_prompts": 1,
+      "negative_prompts": 0
+    },
+    {
+      "step": 6912,
+      "loss": 0.0036209910176694393,
+      "object_id": "57cec77b30f4438daecc6868a2cf1dc8",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 6944,
+      "loss": 0.004202589858323336,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 6976,
+      "loss": 0.00430699298158288,
+      "object_id": "57cec77b30f4438daecc6868a2cf1dc8",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 7008,
+      "loss": 0.011795764788985252,
+      "object_id": "a5e86309355f460abd72a2cdab2c9f8e",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 7040,
+      "loss": 0.004535049665719271,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 7072,
+      "loss": 3.932099571102299e-05,
+      "object_id": "c8aa947bad5147fbbee68ba332e1a5a3",
+      "positive_prompts": 1,
+      "negative_prompts": 2
+    },
+    {
+      "step": 7104,
+      "loss": 3.819450284936465e-05,
+      "object_id": "c8aa947bad5147fbbee68ba332e1a5a3",
+      "positive_prompts": 1,
+      "negative_prompts": 0
+    },
+    {
+      "step": 7136,
+      "loss": 0.01033789198845625,
+      "object_id": "04c7b10ece8b4a909735a961c6d8784d",
+      "positive_prompts": 1,
+      "negative_prompts": 1
+    },
+    {
+      "step": 7168,
+      "loss": 7.849960820749402e-05,
+      "object_id": "c8aa947bad5147fbbee68ba332e1a5a3",
+      "positive_prompts": 1,
+      "negative_prompts": 1
+    },
+    {
+      "step": 7200,
+      "loss": 0.0017512382473796606,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 7232,
+      "loss": 0.00013593451876658946,
+      "object_id": "54b879f185c84a39891823c2e77310ec",
+      "positive_prompts": 1,
+      "negative_prompts": 0
+    },
+    {
+      "step": 7264,
+      "loss": 0.00030886410968378186,
+      "object_id": "c8aa947bad5147fbbee68ba332e1a5a3",
+      "positive_prompts": 1,
+      "negative_prompts": 2
+    },
+    {
+      "step": 7296,
+      "loss": 0.0029308306984603405,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 7328,
+      "loss": 0.0025552501901984215,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 7360,
+      "loss": 0.001666296273469925,
+      "object_id": "551ed5c15235417d98387abe28616dac",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 7392,
+      "loss": 0.001707159448415041,
+      "object_id": "7c298b9922e345049bcc48a3cc874c49",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 7424,
+      "loss": 0.011675332672894001,
+      "object_id": "a5e86309355f460abd72a2cdab2c9f8e",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 7456,
+      "loss": 0.0065137422643601894,
+      "object_id": "f66dad9727324e788bca2737b689d8cc",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 7488,
+      "loss": 0.007456015329807997,
+      "object_id": "02c0b87a2c784f3e81f5eb121a6ac5c6",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 7520,
+      "loss": 0.003372545586898923,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 7552,
+      "loss": 0.0007604244747199118,
+      "object_id": "f9ab0bb7588d488ebe07d7d119ca4461",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 7584,
+      "loss": 0.0020437731873244047,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 7616,
+      "loss": 0.001984373200684786,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 7648,
+      "loss": 0.001787381712347269,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 7680,
+      "loss": 0.0020335933659225702,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 7712,
+      "loss": 0.0061739301308989525,
+      "object_id": "7285e52b2e88463b9bbb294e74251773",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 7744,
+      "loss": 0.0031418430153280497,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 7776,
+      "loss": 0.004190595354884863,
+      "object_id": "7285e52b2e88463b9bbb294e74251773",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 7808,
+      "loss": 0.0036157402209937572,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 7840,
+      "loss": 0.003532209899276495,
+      "object_id": "7285e52b2e88463b9bbb294e74251773",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 7872,
+      "loss": 0.005339448805898428,
+      "object_id": "028bffd6c10b48af98a61693dd07decf",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 7904,
+      "loss": 0.0001484906388213858,
+      "object_id": "f87236aa92ff4c7aa64ad2ec41d82ade",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 7936,
+      "loss": 0.0015572020784020424,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 7968,
+      "loss": 0.0008537979447282851,
+      "object_id": "551ed5c15235417d98387abe28616dac",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 8000,
+      "loss": 0.005066727288067341,
+      "object_id": "33536226166543998debc049940b32a2",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 8032,
+      "loss": 0.0016169347800314426,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 8064,
+      "loss": 0.0025336281396448612,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 8096,
+      "loss": 5.239473466644995e-05,
+      "object_id": "f87236aa92ff4c7aa64ad2ec41d82ade",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 8128,
+      "loss": 0.011293301358819008,
+      "object_id": "a5e86309355f460abd72a2cdab2c9f8e",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 8160,
+      "loss": 0.0032725022174417973,
+      "object_id": "57cec77b30f4438daecc6868a2cf1dc8",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 8192,
+      "loss": 0.0024271258153021336,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 8224,
+      "loss": 0.0006266265409067273,
+      "object_id": "f9ab0bb7588d488ebe07d7d119ca4461",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 8256,
+      "loss": 0.011346878483891487,
+      "object_id": "a5e86309355f460abd72a2cdab2c9f8e",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 8288,
+      "loss": 0.0019709307234734297,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 8320,
+      "loss": 0.003791108960285783,
+      "object_id": "57cec77b30f4438daecc6868a2cf1dc8",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 8352,
+      "loss": 0.003579905955120921,
+      "object_id": "57cec77b30f4438daecc6868a2cf1dc8",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 8384,
+      "loss": 0.00032663773163221776,
+      "object_id": "54b879f185c84a39891823c2e77310ec",
+      "positive_prompts": 1,
+      "negative_prompts": 1
+    },
+    {
+      "step": 8416,
+      "loss": 0.002340329810976982,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 8448,
+      "loss": 1.8781529433908872e-05,
+      "object_id": "c8aa947bad5147fbbee68ba332e1a5a3",
+      "positive_prompts": 1,
+      "negative_prompts": 0
+    },
+    {
+      "step": 8480,
+      "loss": 0.0007647270685993135,
+      "object_id": "f9ab0bb7588d488ebe07d7d119ca4461",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 8512,
+      "loss": 0.002522819209843874,
+      "object_id": "7285e52b2e88463b9bbb294e74251773",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 8544,
+      "loss": 0.0025213337503373623,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 8576,
+      "loss": 0.0017053848132491112,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 8608,
+      "loss": 0.023908419534564018,
+      "object_id": "04c7b10ece8b4a909735a961c6d8784d",
+      "positive_prompts": 1,
+      "negative_prompts": 1
+    },
+    {
+      "step": 8640,
+      "loss": 0.0017725989455357194,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 8672,
+      "loss": 0.005736965220421553,
+      "object_id": "33536226166543998debc049940b32a2",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 8704,
+      "loss": 0.0006071780226193368,
+      "object_id": "bcb2207d245449ce9a9bec79a9ed43ba",
+      "positive_prompts": 2,
+      "negative_prompts": 5
+    },
+    {
+      "step": 8736,
+      "loss": 0.009866527281701565,
+      "object_id": "a5e86309355f460abd72a2cdab2c9f8e",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 8768,
+      "loss": 0.0005863406113348901,
+      "object_id": "f9ab0bb7588d488ebe07d7d119ca4461",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 8800,
+      "loss": 0.0015322030521929264,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 8832,
+      "loss": 0.0015072633977979422,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 8864,
+      "loss": 0.00967131182551384,
+      "object_id": "a5e86309355f460abd72a2cdab2c9f8e",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 8896,
+      "loss": 0.00157472537830472,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 8928,
+      "loss": 0.009399042464792728,
+      "object_id": "a5e86309355f460abd72a2cdab2c9f8e",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 8960,
+      "loss": 0.0036522718146443367,
+      "object_id": "f3c3fcfa5abc4821afba4891d99d0d37",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 8992,
+      "loss": 0.00031279781251214445,
+      "object_id": "f87236aa92ff4c7aa64ad2ec41d82ade",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 9024,
+      "loss": 0.005362512078136206,
+      "object_id": "02c0b87a2c784f3e81f5eb121a6ac5c6",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 9056,
+      "loss": 0.0013345758197829127,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 9088,
+      "loss": 0.00010620780813042074,
+      "object_id": "03d5648cea644a69aa5aaebbd33e0ed6",
+      "positive_prompts": 1,
+      "negative_prompts": 2
+    },
+    {
+      "step": 9120,
+      "loss": 0.004173414781689644,
+      "object_id": "e9d2a252ef6540688ad74a0addef57f3",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 9152,
+      "loss": 0.00021166380611248314,
+      "object_id": "c8aa947bad5147fbbee68ba332e1a5a3",
+      "positive_prompts": 1,
+      "negative_prompts": 0
+    },
+    {
+      "step": 9184,
+      "loss": 0.004885260947048664,
+      "object_id": "028bffd6c10b48af98a61693dd07decf",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 9216,
+      "loss": 0.0001740031293593347,
+      "object_id": "5ed07821a903454e828214d395f55ca8",
+      "positive_prompts": 1,
+      "negative_prompts": 1
+    },
+    {
+      "step": 9248,
+      "loss": 0.004366849083453417,
+      "object_id": "f7a0e6289a4e4fef84ded5a5e5bb9419",
+      "positive_prompts": 1,
+      "negative_prompts": 4
+    },
+    {
+      "step": 9280,
+      "loss": 0.0051146019250154495,
+      "object_id": "f66dad9727324e788bca2737b689d8cc",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 9312,
+      "loss": 0.006307055242359638,
+      "object_id": "9e1dffe7f9e242199c4ad59afe8166b7",
+      "positive_prompts": 2,
+      "negative_prompts": 3
+    },
+    {
+      "step": 9344,
+      "loss": 0.0054598478600382805,
+      "object_id": "028bffd6c10b48af98a61693dd07decf",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 9376,
+      "loss": 0.0015276283957064152,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 9408,
+      "loss": 8.825716577121057e-06,
+      "object_id": "c8aa947bad5147fbbee68ba332e1a5a3",
+      "positive_prompts": 1,
+      "negative_prompts": 0
+    },
+    {
+      "step": 9440,
+      "loss": 0.0015075119445100427,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 9472,
+      "loss": 0.004760684911161661,
+      "object_id": "33536226166543998debc049940b32a2",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 9504,
+      "loss": 0.010574772022664547,
+      "object_id": "dcc77c5b3e174110842b75b6cdea9faf",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 9536,
+      "loss": 0.0029495940543711185,
+      "object_id": "57cec77b30f4438daecc6868a2cf1dc8",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 9568,
+      "loss": 0.0004402264894451946,
+      "object_id": "551ed5c15235417d98387abe28616dac",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 9600,
+      "loss": 0.0012469695648178458,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 9632,
+      "loss": 9.315422357758507e-05,
+      "object_id": "7c298b9922e345049bcc48a3cc874c49",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 9664,
+      "loss": 0.0028982842341065407,
+      "object_id": "57cec77b30f4438daecc6868a2cf1dc8",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 9696,
+      "loss": 0.004785316530615091,
+      "object_id": "f66dad9727324e788bca2737b689d8cc",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 9728,
+      "loss": 0.004800851456820965,
+      "object_id": "028bffd6c10b48af98a61693dd07decf",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 9760,
+      "loss": 0.00940154492855072,
+      "object_id": "a5e86309355f460abd72a2cdab2c9f8e",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 9792,
+      "loss": 0.0064528207294642925,
+      "object_id": "02c0b87a2c784f3e81f5eb121a6ac5c6",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 9824,
+      "loss": 0.0012932820245623589,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 9856,
+      "loss": 0.001204363303259015,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 9888,
+      "loss": 0.0031282645650207996,
+      "object_id": "57cec77b30f4438daecc6868a2cf1dc8",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 9920,
+      "loss": 0.009642413817346096,
+      "object_id": "a5e86309355f460abd72a2cdab2c9f8e",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 9952,
+      "loss": 0.00210662093013525,
+      "object_id": "a683900f0e8b4dd0b10a7ba9b51e8980",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 9984,
+      "loss": 5.413742474047467e-05,
+      "object_id": "c8aa947bad5147fbbee68ba332e1a5a3",
+      "positive_prompts": 1,
+      "negative_prompts": 1
+    },
+    {
+      "step": 10016,
+      "loss": 0.005642924457788467,
+      "object_id": "f66dad9727324e788bca2737b689d8cc",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 10048,
+      "loss": 0.0012668973067775369,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 10080,
+      "loss": 0.0036908218171447515,
+      "object_id": "33536226166543998debc049940b32a2",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 10112,
+      "loss": 0.009857495315372944,
+      "object_id": "ffc1ff0137ea4a90b676e6758a8490b8",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 10144,
+      "loss": 0.001360735041089356,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 10176,
+      "loss": 0.008805391378700733,
+      "object_id": "a5e86309355f460abd72a2cdab2c9f8e",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 10208,
+      "loss": 0.0008345770183950663,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 10240,
+      "loss": 0.0023187343031167984,
+      "object_id": "7285e52b2e88463b9bbb294e74251773",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 10272,
+      "loss": 0.0003487685171421617,
+      "object_id": "f9ab0bb7588d488ebe07d7d119ca4461",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 10304,
+      "loss": 0.005276501644402742,
+      "object_id": "f66dad9727324e788bca2737b689d8cc",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 10336,
+      "loss": 0.0001914193999255076,
+      "object_id": "c8aa947bad5147fbbee68ba332e1a5a3",
+      "positive_prompts": 1,
+      "negative_prompts": 1
+    },
+    {
+      "step": 10368,
+      "loss": 0.0034749130718410015,
+      "object_id": "02c0b87a2c784f3e81f5eb121a6ac5c6",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 10400,
+      "loss": 0.003626934252679348,
+      "object_id": "33536226166543998debc049940b32a2",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 10432,
+      "loss": 0.0010503977537155151,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 10464,
+      "loss": 0.006914871279150248,
+      "object_id": "ffc1ff0137ea4a90b676e6758a8490b8",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 10496,
+      "loss": 0.006582529749721289,
+      "object_id": "f66dad9727324e788bca2737b689d8cc",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 10528,
+      "loss": 0.001654289779253304,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 10560,
+      "loss": 0.004916728474199772,
+      "object_id": "028bffd6c10b48af98a61693dd07decf",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 10592,
+      "loss": 0.002755166497081518,
+      "object_id": "57cec77b30f4438daecc6868a2cf1dc8",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 10624,
+      "loss": 0.004737704060971737,
+      "object_id": "f66dad9727324e788bca2737b689d8cc",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 10656,
+      "loss": 0.0005138980341143906,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 10688,
+      "loss": 0.0024921835865825415,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 10720,
+      "loss": 0.0004962552338838577,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 10752,
+      "loss": 0.004452372435480356,
+      "object_id": "ebba3deb3e48436eac973d85fc477e44",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 10784,
+      "loss": 0.0034055844880640507,
+      "object_id": "f3c3fcfa5abc4821afba4891d99d0d37",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 10816,
+      "loss": 0.0076749129220843315,
+      "object_id": "a5e86309355f460abd72a2cdab2c9f8e",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 10848,
+      "loss": 0.004566021263599396,
+      "object_id": "028bffd6c10b48af98a61693dd07decf",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 10880,
+      "loss": 2.3237849745783024e-05,
+      "object_id": "54b879f185c84a39891823c2e77310ec",
+      "positive_prompts": 1,
+      "negative_prompts": 2
+    },
+    {
+      "step": 10912,
+      "loss": 0.0032534771598875523,
+      "object_id": "02c0b87a2c784f3e81f5eb121a6ac5c6",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 10944,
+      "loss": 0.0028289768379181623,
+      "object_id": "57cec77b30f4438daecc6868a2cf1dc8",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 10976,
+      "loss": 8.436240023002028e-06,
+      "object_id": "c8aa947bad5147fbbee68ba332e1a5a3",
+      "positive_prompts": 1,
+      "negative_prompts": 1
+    },
+    {
+      "step": 11008,
+      "loss": 0.00040503410855308175,
+      "object_id": "f9ab0bb7588d488ebe07d7d119ca4461",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 11040,
+      "loss": 0.0055193523876369,
+      "object_id": "028bffd6c10b48af98a61693dd07decf",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 11072,
+      "loss": 0.00396204087883234,
+      "object_id": "ebba3deb3e48436eac973d85fc477e44",
+      "positive_prompts": 2,
+      "negative_prompts": 3
+    },
+    {
+      "step": 11104,
+      "loss": 0.0031812649685889482,
+      "object_id": "02c0b87a2c784f3e81f5eb121a6ac5c6",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 11136,
+      "loss": 0.0028518117032945156,
+      "object_id": "57cec77b30f4438daecc6868a2cf1dc8",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 11168,
+      "loss": 0.002941871527582407,
+      "object_id": "57cec77b30f4438daecc6868a2cf1dc8",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 11200,
+      "loss": 0.015801405534148216,
+      "object_id": "769f4c45e5a648c7b893655bbbbc4bea",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 11232,
+      "loss": 0.0028909898828715086,
+      "object_id": "57cec77b30f4438daecc6868a2cf1dc8",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 11264,
+      "loss": 0.004549865145236254,
+      "object_id": "f66dad9727324e788bca2737b689d8cc",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 11296,
+      "loss": 0.0035833916626870632,
+      "object_id": "33536226166543998debc049940b32a2",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 11328,
+      "loss": 0.007929147221148014,
+      "object_id": "ffc1ff0137ea4a90b676e6758a8490b8",
+      "positive_prompts": 4,
+      "negative_prompts": 0
+    },
+    {
+      "step": 11360,
+      "loss": 0.0004677500110119581,
+      "object_id": "f9ab0bb7588d488ebe07d7d119ca4461",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 11392,
+      "loss": 0.006749551743268967,
+      "object_id": "a5e86309355f460abd72a2cdab2c9f8e",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 11424,
+      "loss": 0.002405786421149969,
+      "object_id": "57cec77b30f4438daecc6868a2cf1dc8",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 11456,
+      "loss": 0.002694294787943363,
+      "object_id": "f3c3fcfa5abc4821afba4891d99d0d37",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 11488,
+      "loss": 0.004255535081028938,
+      "object_id": "028bffd6c10b48af98a61693dd07decf",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 11520,
+      "loss": 0.0004236835811752826,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 11552,
+      "loss": 6.856022810097784e-05,
+      "object_id": "716def2bb2bb4fa39b47742dad89a391",
+      "positive_prompts": 1,
+      "negative_prompts": 4
+    },
+    {
+      "step": 11584,
+      "loss": 0.0069264378398656845,
+      "object_id": "a5e86309355f460abd72a2cdab2c9f8e",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 11616,
+      "loss": 0.0022158543579280376,
+      "object_id": "02c0b87a2c784f3e81f5eb121a6ac5c6",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 11648,
+      "loss": 0.002515606814995408,
+      "object_id": "57cec77b30f4438daecc6868a2cf1dc8",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 11680,
+      "loss": 0.0021910204086452723,
+      "object_id": "02c0b87a2c784f3e81f5eb121a6ac5c6",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 11712,
+      "loss": 0.0015956632560119033,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 11744,
+      "loss": 0.003488425863906741,
+      "object_id": "33536226166543998debc049940b32a2",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 11776,
+      "loss": 0.000360698439180851,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 11808,
+      "loss": 4.6757406380493194e-05,
+      "object_id": "f87236aa92ff4c7aa64ad2ec41d82ade",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 11840,
+      "loss": 4.0354367229156196e-05,
+      "object_id": "c8aa947bad5147fbbee68ba332e1a5a3",
+      "positive_prompts": 1,
+      "negative_prompts": 0
+    },
+    {
+      "step": 11872,
+      "loss": 0.006232632789760828,
+      "object_id": "a5e86309355f460abd72a2cdab2c9f8e",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 11904,
+      "loss": 0.003587112994864583,
+      "object_id": "02c0b87a2c784f3e81f5eb121a6ac5c6",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 11936,
+      "loss": 0.0004612387565430254,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 11968,
+      "loss": 0.004046810325235128,
+      "object_id": "028bffd6c10b48af98a61693dd07decf",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 12000,
+      "loss": 0.0015295889461413026,
+      "object_id": "bcb2207d245449ce9a9bec79a9ed43ba",
+      "positive_prompts": 2,
+      "negative_prompts": 5
+    },
+    {
+      "step": 12032,
+      "loss": 0.003380226669833064,
+      "object_id": "02c0b87a2c784f3e81f5eb121a6ac5c6",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 12064,
+      "loss": 0.0003017056733369827,
+      "object_id": "f9ab0bb7588d488ebe07d7d119ca4461",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 12096,
+      "loss": 0.0008690926479175687,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 12128,
+      "loss": 9.866160326055251e-06,
+      "object_id": "c8aa947bad5147fbbee68ba332e1a5a3",
+      "positive_prompts": 1,
+      "negative_prompts": 0
+    },
+    {
+      "step": 12160,
+      "loss": 0.0008916081278584898,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 12192,
+      "loss": 7.528877904405817e-05,
+      "object_id": "551ed5c15235417d98387abe28616dac",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 12224,
+      "loss": 0.00023482946562580764,
+      "object_id": "f9ab0bb7588d488ebe07d7d119ca4461",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 12256,
+      "loss": 0.0024682653602212667,
+      "object_id": "57cec77b30f4438daecc6868a2cf1dc8",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 12288,
+      "loss": 0.0002560541615821421,
+      "object_id": "f9ab0bb7588d488ebe07d7d119ca4461",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 12320,
+      "loss": 0.0028614227194339037,
+      "object_id": "57cec77b30f4438daecc6868a2cf1dc8",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 12352,
+      "loss": 0.010121573694050312,
+      "object_id": "bc8d496d8df44a7781275643caf84584",
+      "positive_prompts": 1,
+      "negative_prompts": 2
+    },
+    {
+      "step": 12384,
+      "loss": 5.370952931116335e-05,
+      "object_id": "be6994e53c9c43f1af389be05559ef9d",
+      "positive_prompts": 1,
+      "negative_prompts": 3
+    },
+    {
+      "step": 12416,
+      "loss": 9.526684152660891e-06,
+      "object_id": "c8aa947bad5147fbbee68ba332e1a5a3",
+      "positive_prompts": 1,
+      "negative_prompts": 2
+    },
+    {
+      "step": 12448,
+      "loss": 8.3327549873502e-06,
+      "object_id": "d0bf9702c3f647b682604f9d2f78774f",
+      "positive_prompts": 1,
+      "negative_prompts": 2
+    },
+    {
+      "step": 12480,
+      "loss": 0.0025689040776342154,
+      "object_id": "57cec77b30f4438daecc6868a2cf1dc8",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 12512,
+      "loss": 0.0001892347790999338,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 12544,
+      "loss": 0.00026491706375963986,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 12576,
+      "loss": 0.001967353280633688,
+      "object_id": "02c0b87a2c784f3e81f5eb121a6ac5c6",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 12608,
+      "loss": 2.0835044779232703e-05,
+      "object_id": "c8aa947bad5147fbbee68ba332e1a5a3",
+      "positive_prompts": 1,
+      "negative_prompts": 0
+    },
+    {
+      "step": 12640,
+      "loss": 8.707476808922365e-05,
+      "object_id": "551ed5c15235417d98387abe28616dac",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 12672,
+      "loss": 0.003620413364842534,
+      "object_id": "028bffd6c10b48af98a61693dd07decf",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 12704,
+      "loss": 0.001256373361684382,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 12736,
+      "loss": 0.002056562341749668,
+      "object_id": "02c0b87a2c784f3e81f5eb121a6ac5c6",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 12768,
+      "loss": 0.006577311083674431,
+      "object_id": "f2a19e9a9d734593bf8c16689a1ef7f6",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 12800,
+      "loss": 0.00018948428623843938,
+      "object_id": "f9ab0bb7588d488ebe07d7d119ca4461",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 12832,
+      "loss": 0.00030868788599036634,
+      "object_id": "551ed5c15235417d98387abe28616dac",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 12864,
+      "loss": 0.005447015166282654,
+      "object_id": "a5e86309355f460abd72a2cdab2c9f8e",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 12896,
+      "loss": 0.00019057131430599838,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 12928,
+      "loss": 0.004982805345207453,
+      "object_id": "a5e86309355f460abd72a2cdab2c9f8e",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 12960,
+      "loss": 0.022912366315722466,
+      "object_id": "36dff14ae70444eca39d8b4a1eea3c9e",
+      "positive_prompts": 1,
+      "negative_prompts": 2
+    },
+    {
+      "step": 12992,
+      "loss": 0.00019700289703905582,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 13024,
+      "loss": 0.0016291599022224545,
+      "object_id": "02c0b87a2c784f3e81f5eb121a6ac5c6",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 13056,
+      "loss": 2.7164569473825395e-05,
+      "object_id": "f87236aa92ff4c7aa64ad2ec41d82ade",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 13088,
+      "loss": 0.0001844048674684018,
+      "object_id": "f9ab0bb7588d488ebe07d7d119ca4461",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 13120,
+      "loss": 0.0009265407570637763,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 13152,
+      "loss": 0.0010344220791012049,
+      "object_id": "bcb2207d245449ce9a9bec79a9ed43ba",
+      "positive_prompts": 2,
+      "negative_prompts": 4
+    },
+    {
+      "step": 13184,
+      "loss": 0.002801246475428343,
+      "object_id": "33536226166543998debc049940b32a2",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 13216,
+      "loss": 0.00024160750035662204,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 13248,
+      "loss": 0.0001350671227555722,
+      "object_id": "f9ab0bb7588d488ebe07d7d119ca4461",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 13280,
+      "loss": 0.0022212876938283443,
+      "object_id": "57cec77b30f4438daecc6868a2cf1dc8",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 13312,
+      "loss": 8.896835788618773e-05,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 13344,
+      "loss": 5.1250164688099176e-05,
+      "object_id": "551ed5c15235417d98387abe28616dac",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 13376,
+      "loss": 0.0031017311848700047,
+      "object_id": "02c0b87a2c784f3e81f5eb121a6ac5c6",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 13408,
+      "loss": 0.0001020035779220052,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 13440,
+      "loss": 2.850001874321606e-05,
+      "object_id": "716def2bb2bb4fa39b47742dad89a391",
+      "positive_prompts": 1,
+      "negative_prompts": 4
+    },
+    {
+      "step": 13472,
+      "loss": 7.19853924238123e-05,
+      "object_id": "551ed5c15235417d98387abe28616dac",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 13504,
+      "loss": 0.00019475472799967974,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 13536,
+      "loss": 0.0008630995289422572,
+      "object_id": "bcb2207d245449ce9a9bec79a9ed43ba",
+      "positive_prompts": 2,
+      "negative_prompts": 3
+    },
+    {
+      "step": 13568,
+      "loss": 0.0017282271292060614,
+      "object_id": "02c0b87a2c784f3e81f5eb121a6ac5c6",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 13600,
+      "loss": 3.7944384530419484e-05,
+      "object_id": "d0bf9702c3f647b682604f9d2f78774f",
+      "positive_prompts": 1,
+      "negative_prompts": 2
+    },
+    {
+      "step": 13632,
+      "loss": 0.0008810819708742201,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 13664,
+      "loss": 0.0014160890132188797,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 13696,
+      "loss": 0.00027413564384914935,
+      "object_id": "f9ab0bb7588d488ebe07d7d119ca4461",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 13728,
+      "loss": 6.936101272003725e-05,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 13760,
+      "loss": 0.0009011690854094923,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 13792,
+      "loss": 8.96978162927553e-05,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 13824,
+      "loss": 0.00013609825691673905,
+      "object_id": "f9ab0bb7588d488ebe07d7d119ca4461",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 13856,
+      "loss": 2.6825910026673228e-05,
+      "object_id": "d0bf9702c3f647b682604f9d2f78774f",
+      "positive_prompts": 1,
+      "negative_prompts": 1
+    },
+    {
+      "step": 13888,
+      "loss": 0.0031746821478009224,
+      "object_id": "028bffd6c10b48af98a61693dd07decf",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 13920,
+      "loss": 0.0019033142598345876,
+      "object_id": "33536226166543998debc049940b32a2",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 13952,
+      "loss": 9.692283492768183e-05,
+      "object_id": "e7d74d802b13469fa161db2d21ca7527",
+      "positive_prompts": 1,
+      "negative_prompts": 1
+    },
+    {
+      "step": 13984,
+      "loss": 0.0031196419149637222,
+      "object_id": "e9d2a252ef6540688ad74a0addef57f3",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 14016,
+      "loss": 9.610108827473596e-05,
+      "object_id": "f87236aa92ff4c7aa64ad2ec41d82ade",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 14048,
+      "loss": 9.213204612024128e-05,
+      "object_id": "551ed5c15235417d98387abe28616dac",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 14080,
+      "loss": 0.003732232842594385,
+      "object_id": "a5e86309355f460abd72a2cdab2c9f8e",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 14112,
+      "loss": 1.414081452821847e-05,
+      "object_id": "c8aa947bad5147fbbee68ba332e1a5a3",
+      "positive_prompts": 1,
+      "negative_prompts": 2
+    },
+    {
+      "step": 14144,
+      "loss": 0.00226953299716115,
+      "object_id": "57cec77b30f4438daecc6868a2cf1dc8",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 14176,
+      "loss": 0.0008085762383416295,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 14208,
+      "loss": 3.898442446370609e-05,
+      "object_id": "551ed5c15235417d98387abe28616dac",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 14240,
+      "loss": 3.7514462746912614e-05,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 14272,
+      "loss": 2.528308868932072e-05,
+      "object_id": "551ed5c15235417d98387abe28616dac",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 14304,
+      "loss": 0.001962212845683098,
+      "object_id": "57cec77b30f4438daecc6868a2cf1dc8",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 14336,
+      "loss": 0.0030087470076978207,
+      "object_id": "028bffd6c10b48af98a61693dd07decf",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 14368,
+      "loss": 0.0010072528384625912,
+      "object_id": "02c0b87a2c784f3e81f5eb121a6ac5c6",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 14400,
+      "loss": 0.0026558679528534412,
+      "object_id": "f66dad9727324e788bca2737b689d8cc",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 14432,
+      "loss": 0.00011612469097599387,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 14464,
+      "loss": 1.7348884284729138e-05,
+      "object_id": "c8aa947bad5147fbbee68ba332e1a5a3",
+      "positive_prompts": 1,
+      "negative_prompts": 0
+    },
+    {
+      "step": 14496,
+      "loss": 0.003320417832583189,
+      "object_id": "9e1dffe7f9e242199c4ad59afe8166b7",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 14528,
+      "loss": 0.00310441292822361,
+      "object_id": "e9d2a252ef6540688ad74a0addef57f3",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 14560,
+      "loss": 0.000505342788528651,
+      "object_id": "551ed5c15235417d98387abe28616dac",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 14592,
+      "loss": 0.00017107657913584262,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 14624,
+      "loss": 0.0029398328624665737,
+      "object_id": "028bffd6c10b48af98a61693dd07decf",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 14656,
+      "loss": 6.305515125859529e-05,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 14688,
+      "loss": 7.5014446338173e-05,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 14720,
+      "loss": 0.0007692120270803571,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 14752,
+      "loss": 0.00246140593662858,
+      "object_id": "028bffd6c10b48af98a61693dd07decf",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 14784,
+      "loss": 0.00021796188957523555,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 14816,
+      "loss": 0.0014206230407580733,
+      "object_id": "02c0b87a2c784f3e81f5eb121a6ac5c6",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 14848,
+      "loss": 0.0010886498494073749,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 14880,
+      "loss": 0.011318294331431389,
+      "object_id": "c8aa947bad5147fbbee68ba332e1a5a3",
+      "positive_prompts": 1,
+      "negative_prompts": 0
+    },
+    {
+      "step": 14912,
+      "loss": 0.0026548646856099367,
+      "object_id": "028bffd6c10b48af98a61693dd07decf",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 14944,
+      "loss": 0.00023774150758981705,
+      "object_id": "12b08a81a2c54930beb4a7e3c3378ba6",
+      "positive_prompts": 2,
+      "negative_prompts": 3
+    },
+    {
+      "step": 14976,
+      "loss": 3.286565333837643e-05,
+      "object_id": "7c298b9922e345049bcc48a3cc874c49",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 15008,
+      "loss": 0.00017146882601082325,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 15040,
+      "loss": 6.768763705622405e-05,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 15072,
+      "loss": 0.0025006679352372885,
+      "object_id": "618cb049dd984c7cbcef60905f6297d2",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 15104,
+      "loss": 0.009992020204663277,
+      "object_id": "bc8d496d8df44a7781275643caf84584",
+      "positive_prompts": 1,
+      "negative_prompts": 1
+    },
+    {
+      "step": 15136,
+      "loss": 5.194233017391525e-05,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 15168,
+      "loss": 0.0006926197675056756,
+      "object_id": "02c0b87a2c784f3e81f5eb121a6ac5c6",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 15200,
+      "loss": 3.6878576793242246e-05,
+      "object_id": "c8aa947bad5147fbbee68ba332e1a5a3",
+      "positive_prompts": 1,
+      "negative_prompts": 1
+    },
+    {
+      "step": 15232,
+      "loss": 4.431386696523987e-05,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 15264,
+      "loss": 0.0005203234031796455,
+      "object_id": "7285e52b2e88463b9bbb294e74251773",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 15296,
+      "loss": 0.0008927511516958475,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 15328,
+      "loss": 5.85611087444704e-05,
+      "object_id": "551ed5c15235417d98387abe28616dac",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 15360,
+      "loss": 0.00019493285799399018,
+      "object_id": "f9ab0bb7588d488ebe07d7d119ca4461",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 15392,
+      "loss": 0.0008789030252955854,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 15424,
+      "loss": 0.0018941696034744382,
+      "object_id": "f66dad9727324e788bca2737b689d8cc",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 15456,
+      "loss": 0.0005556710530072451,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 15488,
+      "loss": 4.394747520564124e-05,
+      "object_id": "25ca582ca9634520903b08b9d9b9df5b",
+      "positive_prompts": 1,
+      "negative_prompts": 1
+    },
+    {
+      "step": 15520,
+      "loss": 0.0005823664832860231,
+      "object_id": "02c0b87a2c784f3e81f5eb121a6ac5c6",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 15552,
+      "loss": 1.606371188245248e-05,
+      "object_id": "d0bf9702c3f647b682604f9d2f78774f",
+      "positive_prompts": 1,
+      "negative_prompts": 0
+    },
+    {
+      "step": 15584,
+      "loss": 0.0007018651813268661,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 15616,
+      "loss": 1.9926965251215734e-05,
+      "object_id": "d0bf9702c3f647b682604f9d2f78774f",
+      "positive_prompts": 1,
+      "negative_prompts": 1
+    },
+    {
+      "step": 15648,
+      "loss": 0.004149266984313726,
+      "object_id": "a5e86309355f460abd72a2cdab2c9f8e",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 15680,
+      "loss": 0.001277768868021667,
+      "object_id": "a683900f0e8b4dd0b10a7ba9b51e8980",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 15712,
+      "loss": 0.0016842592740431428,
+      "object_id": "57cec77b30f4438daecc6868a2cf1dc8",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 15744,
+      "loss": 2.385552397754509e-05,
+      "object_id": "d0bf9702c3f647b682604f9d2f78774f",
+      "positive_prompts": 1,
+      "negative_prompts": 2
+    },
+    {
+      "step": 15776,
+      "loss": 0.001972401747480035,
+      "object_id": "7c298b9922e345049bcc48a3cc874c49",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 15808,
+      "loss": 0.0011670447420328856,
+      "object_id": "02c0b87a2c784f3e81f5eb121a6ac5c6",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 15840,
+      "loss": 0.0002885033318307251,
+      "object_id": "7285e52b2e88463b9bbb294e74251773",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 15872,
+      "loss": 0.001352220308035612,
+      "object_id": "33536226166543998debc049940b32a2",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 15904,
+      "loss": 0.0023890682496130466,
+      "object_id": "a5e86309355f460abd72a2cdab2c9f8e",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 15936,
+      "loss": 0.0006421605939976871,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 15968,
+      "loss": 4.6938999730627984e-05,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 16000,
+      "loss": 8.936312951846048e-05,
+      "object_id": "f9ab0bb7588d488ebe07d7d119ca4461",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 16032,
+      "loss": 0.010317671112716198,
+      "object_id": "bc8d496d8df44a7781275643caf84584",
+      "positive_prompts": 1,
+      "negative_prompts": 1
+    },
+    {
+      "step": 16064,
+      "loss": 2.7394105927669443e-05,
+      "object_id": "c8aa947bad5147fbbee68ba332e1a5a3",
+      "positive_prompts": 1,
+      "negative_prompts": 2
+    },
+    {
+      "step": 16096,
+      "loss": 0.0018352671759203076,
+      "object_id": "33536226166543998debc049940b32a2",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 16128,
+      "loss": 3.575326900318032e-06,
+      "object_id": "c8aa947bad5147fbbee68ba332e1a5a3",
+      "positive_prompts": 1,
+      "negative_prompts": 0
+    },
+    {
+      "step": 16160,
+      "loss": 0.0002591510710772127,
+      "object_id": "bcb2207d245449ce9a9bec79a9ed43ba",
+      "positive_prompts": 2,
+      "negative_prompts": 3
+    },
+    {
+      "step": 16192,
+      "loss": 0.001665011397562921,
+      "object_id": "57cec77b30f4438daecc6868a2cf1dc8",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 16224,
+      "loss": 0.00018174211436416954,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 16256,
+      "loss": 0.00010056347673526034,
+      "object_id": "f9ab0bb7588d488ebe07d7d119ca4461",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 16288,
+      "loss": 0.002468294929713011,
+      "object_id": "f66dad9727324e788bca2737b689d8cc",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 16320,
+      "loss": 0.0008468208834528923,
+      "object_id": "33536226166543998debc049940b32a2",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 16352,
+      "loss": 5.05310672451742e-05,
+      "object_id": "551ed5c15235417d98387abe28616dac",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 16384,
+      "loss": 0.0003050187660846859,
+      "object_id": "02c0b87a2c784f3e81f5eb121a6ac5c6",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 16416,
+      "loss": 1.5933213944663294e-05,
+      "object_id": "d0bf9702c3f647b682604f9d2f78774f",
+      "positive_prompts": 1,
+      "negative_prompts": 2
+    },
+    {
+      "step": 16448,
+      "loss": 3.0001554478076287e-05,
+      "object_id": "f87236aa92ff4c7aa64ad2ec41d82ade",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 16480,
+      "loss": 0.002042850013822317,
+      "object_id": "028bffd6c10b48af98a61693dd07decf",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 16512,
+      "loss": 0.0005262408521957695,
+      "object_id": "02c0b87a2c784f3e81f5eb121a6ac5c6",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 16544,
+      "loss": 0.00011780443310271949,
+      "object_id": "f87236aa92ff4c7aa64ad2ec41d82ade",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 16576,
+      "loss": 0.0016254193615168333,
+      "object_id": "57cec77b30f4438daecc6868a2cf1dc8",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 16608,
+      "loss": 0.0015347771113738418,
+      "object_id": "f66dad9727324e788bca2737b689d8cc",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 16640,
+      "loss": 0.0006077878642827272,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 16672,
+      "loss": 3.988972457591444e-05,
+      "object_id": "f87236aa92ff4c7aa64ad2ec41d82ade",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 16704,
+      "loss": 0.0015608709072694182,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 16736,
+      "loss": 0.00021677727636415511,
+      "object_id": "7285e52b2e88463b9bbb294e74251773",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 16768,
+      "loss": 0.00012429435446392745,
+      "object_id": "f9ab0bb7588d488ebe07d7d119ca4461",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 16800,
+      "loss": 0.0008456589421257377,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 16832,
+      "loss": 9.629678243072703e-05,
+      "object_id": "f9ab0bb7588d488ebe07d7d119ca4461",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 16864,
+      "loss": 4.9215173930861056e-05,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 16896,
+      "loss": 1.4841983102087397e-05,
+      "object_id": "dcc77c5b3e174110842b75b6cdea9faf",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 16928,
+      "loss": 0.0015974477864801884,
+      "object_id": "a5e86309355f460abd72a2cdab2c9f8e",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 16960,
+      "loss": 0.0011224865447729826,
+      "object_id": "57cec77b30f4438daecc6868a2cf1dc8",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 16992,
+      "loss": 0.0006169279804453254,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 17024,
+      "loss": 0.00047083129175007343,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 17056,
+      "loss": 0.0038692490197718143,
+      "object_id": "ffc1ff0137ea4a90b676e6758a8490b8",
+      "positive_prompts": 4,
+      "negative_prompts": 1
+    },
+    {
+      "step": 17088,
+      "loss": 5.475586476677563e-06,
+      "object_id": "c8aa947bad5147fbbee68ba332e1a5a3",
+      "positive_prompts": 1,
+      "negative_prompts": 0
+    },
+    {
+      "step": 17120,
+      "loss": 0.0007029143744148314,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 17152,
+      "loss": 0.00010034521255875006,
+      "object_id": "f9ab0bb7588d488ebe07d7d119ca4461",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 17184,
+      "loss": 0.000795714498963207,
+      "object_id": "33536226166543998debc049940b32a2",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 17216,
+      "loss": 0.00179645128082484,
+      "object_id": "028bffd6c10b48af98a61693dd07decf",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 17248,
+      "loss": 8.761349454289302e-05,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 17280,
+      "loss": 6.932193173270207e-06,
+      "object_id": "c8aa947bad5147fbbee68ba332e1a5a3",
+      "positive_prompts": 1,
+      "negative_prompts": 0
+    },
+    {
+      "step": 17312,
+      "loss": 0.00010085319809149951,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 17344,
+      "loss": 3.489168739179149e-05,
+      "object_id": "551ed5c15235417d98387abe28616dac",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 17376,
+      "loss": 0.0013128167483955622,
+      "object_id": "f66dad9727324e788bca2737b689d8cc",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 17408,
+      "loss": 3.689243385451846e-05,
+      "object_id": "c8aa947bad5147fbbee68ba332e1a5a3",
+      "positive_prompts": 1,
+      "negative_prompts": 1
+    },
+    {
+      "step": 17440,
+      "loss": 0.0019033312564715743,
+      "object_id": "a5e86309355f460abd72a2cdab2c9f8e",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 17472,
+      "loss": 0.0002565145550761372,
+      "object_id": "f9ab0bb7588d488ebe07d7d119ca4461",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 17504,
+      "loss": 3.0418870665016584e-05,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 17536,
+      "loss": 7.324958278331906e-05,
+      "object_id": "f9ab0bb7588d488ebe07d7d119ca4461",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 17568,
+      "loss": 0.001045847893692553,
+      "object_id": "f2a19e9a9d734593bf8c16689a1ef7f6",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 17600,
+      "loss": 0.0012227061670273542,
+      "object_id": "33536226166543998debc049940b32a2",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 17632,
+      "loss": 0.0017001437954604626,
+      "object_id": "f66dad9727324e788bca2737b689d8cc",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 17664,
+      "loss": 7.844261563150212e-05,
+      "object_id": "f9ab0bb7588d488ebe07d7d119ca4461",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 17696,
+      "loss": 2.0100565961911343e-05,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 17728,
+      "loss": 7.856133379391395e-06,
+      "object_id": "c8aa947bad5147fbbee68ba332e1a5a3",
+      "positive_prompts": 1,
+      "negative_prompts": 0
+    },
+    {
+      "step": 17760,
+      "loss": 2.5077417376451194e-05,
+      "object_id": "f87236aa92ff4c7aa64ad2ec41d82ade",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 17792,
+      "loss": 0.001198156038299203,
+      "object_id": "a5e86309355f460abd72a2cdab2c9f8e",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 17824,
+      "loss": 0.0011060861870646477,
+      "object_id": "f2a19e9a9d734593bf8c16689a1ef7f6",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 17856,
+      "loss": 0.00023164035519585013,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 17888,
+      "loss": 0.0016810068627819419,
+      "object_id": "57cec77b30f4438daecc6868a2cf1dc8",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 17920,
+      "loss": 0.0014752427814528346,
+      "object_id": "a5e86309355f460abd72a2cdab2c9f8e",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 17952,
+      "loss": 0.0007902543293312192,
+      "object_id": "f66dad9727324e788bca2737b689d8cc",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 17984,
+      "loss": 7.188549352576956e-05,
+      "object_id": "f9ab0bb7588d488ebe07d7d119ca4461",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 18016,
+      "loss": 9.529066301183775e-05,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 18048,
+      "loss": 0.00015053719107527286,
+      "object_id": "7285e52b2e88463b9bbb294e74251773",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 18080,
+      "loss": 3.133898280793801e-05,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 18112,
+      "loss": 0.00040731666376814246,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 18144,
+      "loss": 7.5089888014190365e-06,
+      "object_id": "c8aa947bad5147fbbee68ba332e1a5a3",
+      "positive_prompts": 1,
+      "negative_prompts": 2
+    },
+    {
+      "step": 18176,
+      "loss": 0.002384713152423501,
+      "object_id": "716def2bb2bb4fa39b47742dad89a391",
+      "positive_prompts": 1,
+      "negative_prompts": 4
+    },
+    {
+      "step": 18208,
+      "loss": 0.010342558845877647,
+      "object_id": "02c0b87a2c784f3e81f5eb121a6ac5c6",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 18240,
+      "loss": 8.91819508979097e-05,
+      "object_id": "4fcc988b430444c88599a3db737a92a5",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 18272,
+      "loss": 0.008240197785198689,
+      "object_id": "04c7b10ece8b4a909735a961c6d8784d",
+      "positive_prompts": 1,
+      "negative_prompts": 0
+    },
+    {
+      "step": 18304,
+      "loss": 0.0006585977389477193,
+      "object_id": "33536226166543998debc049940b32a2",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 18336,
+      "loss": 5.228061127127148e-05,
+      "object_id": "551ed5c15235417d98387abe28616dac",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 18368,
+      "loss": 9.374575165566057e-05,
+      "object_id": "f9ab0bb7588d488ebe07d7d119ca4461",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 18400,
+      "loss": 0.021938607096672058,
+      "object_id": "716def2bb2bb4fa39b47742dad89a391",
+      "positive_prompts": 1,
+      "negative_prompts": 5
+    },
+    {
+      "step": 18432,
+      "loss": 8.072526543401182e-05,
+      "object_id": "f9ab0bb7588d488ebe07d7d119ca4461",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 18464,
+      "loss": 0.0004783596086781472,
+      "object_id": "33536226166543998debc049940b32a2",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 18496,
+      "loss": 0.0004777856811415404,
+      "object_id": "f2a19e9a9d734593bf8c16689a1ef7f6",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 18528,
+      "loss": 3.954904605052434e-05,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 18560,
+      "loss": 4.465039091883227e-05,
+      "object_id": "551ed5c15235417d98387abe28616dac",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 18592,
+      "loss": 2.9302267648745328e-05,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 18624,
+      "loss": 0.0008832829189486802,
+      "object_id": "57cec77b30f4438daecc6868a2cf1dc8",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 18656,
+      "loss": 5.249101741355844e-05,
+      "object_id": "551ed5c15235417d98387abe28616dac",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 18688,
+      "loss": 0.0017944887513294816,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 18720,
+      "loss": 4.428656757227145e-05,
+      "object_id": "54b879f185c84a39891823c2e77310ec",
+      "positive_prompts": 1,
+      "negative_prompts": 2
+    },
+    {
+      "step": 18752,
+      "loss": 0.0020010240841656923,
+      "object_id": "57cec77b30f4438daecc6868a2cf1dc8",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 18784,
+      "loss": 8.672211697557941e-05,
+      "object_id": "f9ab0bb7588d488ebe07d7d119ca4461",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 18816,
+      "loss": 0.0006678746431134641,
+      "object_id": "5ed07821a903454e828214d395f55ca8",
+      "positive_prompts": 1,
+      "negative_prompts": 2
+    },
+    {
+      "step": 18848,
+      "loss": 0.0008681538165546954,
+      "object_id": "f2a19e9a9d734593bf8c16689a1ef7f6",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 18880,
+      "loss": 0.00021737322094850242,
+      "object_id": "7285e52b2e88463b9bbb294e74251773",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 18912,
+      "loss": 0.0010976467747241259,
+      "object_id": "57cec77b30f4438daecc6868a2cf1dc8",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 18944,
+      "loss": 0.0009229368879459798,
+      "object_id": "a5e86309355f460abd72a2cdab2c9f8e",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 18976,
+      "loss": 0.009965266101062298,
+      "object_id": "bc8d496d8df44a7781275643caf84584",
+      "positive_prompts": 1,
+      "negative_prompts": 1
+    },
+    {
+      "step": 19008,
+      "loss": 0.0007641154807060957,
+      "object_id": "57cec77b30f4438daecc6868a2cf1dc8",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 19040,
+      "loss": 0.0006787621532566845,
+      "object_id": "33536226166543998debc049940b32a2",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 19072,
+      "loss": 0.0004083114326931536,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 19104,
+      "loss": 8.984205487649888e-05,
+      "object_id": "f9ab0bb7588d488ebe07d7d119ca4461",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 19136,
+      "loss": 2.1235702661215328e-05,
+      "object_id": "551ed5c15235417d98387abe28616dac",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 19168,
+      "loss": 0.011995544657111168,
+      "object_id": "769f4c45e5a648c7b893655bbbbc4bea",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 19200,
+      "loss": 0.0035435433965176344,
+      "object_id": "ebba3deb3e48436eac973d85fc477e44",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 19232,
+      "loss": 0.000876024307217449,
+      "object_id": "a5e86309355f460abd72a2cdab2c9f8e",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 19264,
+      "loss": 0.00048639814485795796,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 19296,
+      "loss": 0.02276948094367981,
+      "object_id": "36dff14ae70444eca39d8b4a1eea3c9e",
+      "positive_prompts": 1,
+      "negative_prompts": 1
+    },
+    {
+      "step": 19328,
+      "loss": 0.0036523675080388784,
+      "object_id": "ebba3deb3e48436eac973d85fc477e44",
+      "positive_prompts": 3,
+      "negative_prompts": 3
+    },
+    {
+      "step": 19360,
+      "loss": 0.0004937841440550983,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 19392,
+      "loss": 3.219568679924123e-05,
+      "object_id": "551ed5c15235417d98387abe28616dac",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 19424,
+      "loss": 0.0012438868870958686,
+      "object_id": "a5e86309355f460abd72a2cdab2c9f8e",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 19456,
+      "loss": 0.0006627797265537083,
+      "object_id": "a5e86309355f460abd72a2cdab2c9f8e",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 19488,
+      "loss": 3.297740113339387e-05,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 19520,
+      "loss": 4.366541907074861e-05,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 19552,
+      "loss": 9.963249794964213e-06,
+      "object_id": "c8aa947bad5147fbbee68ba332e1a5a3",
+      "positive_prompts": 1,
+      "negative_prompts": 2
+    },
+    {
+      "step": 19584,
+      "loss": 6.867574484203942e-06,
+      "object_id": "d0bf9702c3f647b682604f9d2f78774f",
+      "positive_prompts": 1,
+      "negative_prompts": 1
+    },
+    {
+      "step": 19616,
+      "loss": 4.882412213191856e-06,
+      "object_id": "c8aa947bad5147fbbee68ba332e1a5a3",
+      "positive_prompts": 1,
+      "negative_prompts": 2
+    },
+    {
+      "step": 19648,
+      "loss": 7.031126733636484e-05,
+      "object_id": "f7d6fc2ed31449cfaf39a0875492c06c",
+      "positive_prompts": 1,
+      "negative_prompts": 0
+    },
+    {
+      "step": 19680,
+      "loss": 0.0009095602435991168,
+      "object_id": "57cec77b30f4438daecc6868a2cf1dc8",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 19712,
+      "loss": 0.0003031687519978732,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 19744,
+      "loss": 0.0003765104338526726,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 19776,
+      "loss": 0.0010831847321242094,
+      "object_id": "a5e86309355f460abd72a2cdab2c9f8e",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 19808,
+      "loss": 4.674915544455871e-06,
+      "object_id": "c8aa947bad5147fbbee68ba332e1a5a3",
+      "positive_prompts": 1,
+      "negative_prompts": 1
+    },
+    {
+      "step": 19840,
+      "loss": 0.0006265022093430161,
+      "object_id": "f66dad9727324e788bca2737b689d8cc",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 19872,
+      "loss": 0.00025406520580872893,
+      "object_id": "f66dad9727324e788bca2737b689d8cc",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 19904,
+      "loss": 0.00013984252291265875,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 19936,
+      "loss": 0.00026259123114869,
+      "object_id": "33536226166543998debc049940b32a2",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 19968,
+      "loss": 8.399267244385555e-05,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 20000,
+      "loss": 0.0005152726662345231,
+      "object_id": "f66dad9727324e788bca2737b689d8cc",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 20032,
+      "loss": 0.0006888352800160646,
+      "object_id": "57cec77b30f4438daecc6868a2cf1dc8",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 20064,
+      "loss": 1.0178764568991028e-05,
+      "object_id": "acd3b81b59d84521889cb7338423884a",
+      "positive_prompts": 1,
+      "negative_prompts": 1
+    },
+    {
+      "step": 20096,
+      "loss": 0.000672420603223145,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 20128,
+      "loss": 0.0007686379831284285,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 20160,
+      "loss": 0.000700227974448353,
+      "object_id": "a5e86309355f460abd72a2cdab2c9f8e",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 20192,
+      "loss": 7.716140316915698e-06,
+      "object_id": "c8aa947bad5147fbbee68ba332e1a5a3",
+      "positive_prompts": 1,
+      "negative_prompts": 2
+    },
+    {
+      "step": 20224,
+      "loss": 0.00035832851426675916,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 20256,
+      "loss": 2.2411300960811786e-05,
+      "object_id": "d0bf9702c3f647b682604f9d2f78774f",
+      "positive_prompts": 1,
+      "negative_prompts": 1
+    },
+    {
+      "step": 20288,
+      "loss": 8.810957660898566e-05,
+      "object_id": "f9ab0bb7588d488ebe07d7d119ca4461",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 20320,
+      "loss": 3.9368645957438275e-05,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 20352,
+      "loss": 2.3802101623005e-06,
+      "object_id": "c8aa947bad5147fbbee68ba332e1a5a3",
+      "positive_prompts": 1,
+      "negative_prompts": 1
+    },
+    {
+      "step": 20384,
+      "loss": 4.2661093175411224e-05,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 20416,
+      "loss": 2.178102295147255e-05,
+      "object_id": "551ed5c15235417d98387abe28616dac",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 20448,
+      "loss": 0.00024066917831078172,
+      "object_id": "02c0b87a2c784f3e81f5eb121a6ac5c6",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 20480,
+      "loss": 2.54388723988086e-05,
+      "object_id": "c8aa947bad5147fbbee68ba332e1a5a3",
+      "positive_prompts": 1,
+      "negative_prompts": 2
+    },
+    {
+      "step": 20512,
+      "loss": 0.00012395404337439686,
+      "object_id": "f9ab0bb7588d488ebe07d7d119ca4461",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 20544,
+      "loss": 5.643236363539472e-05,
+      "object_id": "7285e52b2e88463b9bbb294e74251773",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 20576,
+      "loss": 5.805222463095561e-05,
+      "object_id": "fdf5ff8030a8476aac353b0a64620a61",
+      "positive_prompts": 1,
+      "negative_prompts": 2
+    },
+    {
+      "step": 20608,
+      "loss": 2.1937994461040944e-05,
+      "object_id": "f87236aa92ff4c7aa64ad2ec41d82ade",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 20640,
+      "loss": 0.0018943954491987824,
+      "object_id": "a5e86309355f460abd72a2cdab2c9f8e",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 20672,
+      "loss": 1.1962436474277638e-05,
+      "object_id": "f87236aa92ff4c7aa64ad2ec41d82ade",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 20704,
+      "loss": 0.0014449508162215352,
+      "object_id": "57cec77b30f4438daecc6868a2cf1dc8",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 20736,
+      "loss": 0.0006868038326501846,
+      "object_id": "f2a19e9a9d734593bf8c16689a1ef7f6",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 20768,
+      "loss": 5.172225064598024e-05,
+      "object_id": "f9ab0bb7588d488ebe07d7d119ca4461",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 20800,
+      "loss": 5.6415051403746475e-06,
+      "object_id": "f87236aa92ff4c7aa64ad2ec41d82ade",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 20832,
+      "loss": 5.52976689505158e-06,
+      "object_id": "c8aa947bad5147fbbee68ba332e1a5a3",
+      "positive_prompts": 1,
+      "negative_prompts": 0
+    },
+    {
+      "step": 20864,
+      "loss": 0.00035705938353203237,
+      "object_id": "f2a19e9a9d734593bf8c16689a1ef7f6",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 20896,
+      "loss": 0.0005147084011696279,
+      "object_id": "028bffd6c10b48af98a61693dd07decf",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 20928,
+      "loss": 0.00033791869645938277,
+      "object_id": "f2a19e9a9d734593bf8c16689a1ef7f6",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 20960,
+      "loss": 1.5979461750248447e-05,
+      "object_id": "f7a0e6289a4e4fef84ded5a5e5bb9419",
+      "positive_prompts": 1,
+      "negative_prompts": 4
+    },
+    {
+      "step": 20992,
+      "loss": 0.0018106455681845546,
+      "object_id": "618cb049dd984c7cbcef60905f6297d2",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 21024,
+      "loss": 7.1859558374853805e-06,
+      "object_id": "c8aa947bad5147fbbee68ba332e1a5a3",
+      "positive_prompts": 1,
+      "negative_prompts": 0
+    },
+    {
+      "step": 21056,
+      "loss": 0.0007136734202504158,
+      "object_id": "a5e86309355f460abd72a2cdab2c9f8e",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 21088,
+      "loss": 1.1986711797362659e-05,
+      "object_id": "551ed5c15235417d98387abe28616dac",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 21120,
+      "loss": 0.00016541693184990436,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 21152,
+      "loss": 0.0004859573091380298,
+      "object_id": "57cec77b30f4438daecc6868a2cf1dc8",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 21184,
+      "loss": 2.2010808606864884e-05,
+      "object_id": "c8aa947bad5147fbbee68ba332e1a5a3",
+      "positive_prompts": 1,
+      "negative_prompts": 0
+    },
+    {
+      "step": 21216,
+      "loss": 0.031116023659706116,
+      "object_id": "c8aa947bad5147fbbee68ba332e1a5a3",
+      "positive_prompts": 1,
+      "negative_prompts": 1
+    },
+    {
+      "step": 21248,
+      "loss": 0.0001769213704392314,
+      "object_id": "7285e52b2e88463b9bbb294e74251773",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 21280,
+      "loss": 0.00030864757718518376,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 21312,
+      "loss": 0.0007116497727110982,
+      "object_id": "a5e86309355f460abd72a2cdab2c9f8e",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 21344,
+      "loss": 0.0027911460492759943,
+      "object_id": "ffc1ff0137ea4a90b676e6758a8490b8",
+      "positive_prompts": 4,
+      "negative_prompts": 1
+    },
+    {
+      "step": 21376,
+      "loss": 0.03246274217963219,
+      "object_id": "30c0c0bc640a4472b5503534402a603e",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 21408,
+      "loss": 3.6832596379099414e-05,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 21440,
+      "loss": 0.00033930386416614056,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 21472,
+      "loss": 0.00017464514530729502,
+      "object_id": "33536226166543998debc049940b32a2",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 21504,
+      "loss": 0.009557207114994526,
+      "object_id": "769f4c45e5a648c7b893655bbbbc4bea",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 21536,
+      "loss": 5.967744073132053e-05,
+      "object_id": "02c0b87a2c784f3e81f5eb121a6ac5c6",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 21568,
+      "loss": 0.0001364630734315142,
+      "object_id": "f2a19e9a9d734593bf8c16689a1ef7f6",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 21600,
+      "loss": 5.573071030084975e-05,
+      "object_id": "f9ab0bb7588d488ebe07d7d119ca4461",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 21632,
+      "loss": 9.848042100202292e-05,
+      "object_id": "02c0b87a2c784f3e81f5eb121a6ac5c6",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 21664,
+      "loss": 2.842867252184078e-05,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 21696,
+      "loss": 0.0002607705828268081,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 21728,
+      "loss": 4.210292172501795e-05,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 21760,
+      "loss": 1.6150008377735503e-05,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 21792,
+      "loss": 0.00025560479843989015,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 21824,
+      "loss": 0.0008893670747056603,
+      "object_id": "f3c3fcfa5abc4821afba4891d99d0d37",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 21856,
+      "loss": 8.950309711508453e-05,
+      "object_id": "02c0b87a2c784f3e81f5eb121a6ac5c6",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 21888,
+      "loss": 0.00030684733064845204,
+      "object_id": "0ea7a5cb5ada4311a2cffc0f0d38bace",
+      "positive_prompts": 3,
+      "negative_prompts": 3
+    },
+    {
+      "step": 21920,
+      "loss": 0.0002463237615302205,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 21952,
+      "loss": 0.00032274043769575655,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 21984,
+      "loss": 0.004730620421469212,
+      "object_id": "bcb2207d245449ce9a9bec79a9ed43ba",
+      "positive_prompts": 2,
+      "negative_prompts": 5
+    },
+    {
+      "step": 22016,
+      "loss": 0.0005695653962902725,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 22048,
+      "loss": 0.0003260871162638068,
+      "object_id": "a5e86309355f460abd72a2cdab2c9f8e",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 22080,
+      "loss": 2.7270343707641587e-05,
+      "object_id": "f9ab0bb7588d488ebe07d7d119ca4461",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 22112,
+      "loss": 2.638076921357424e-06,
+      "object_id": "c8aa947bad5147fbbee68ba332e1a5a3",
+      "positive_prompts": 1,
+      "negative_prompts": 0
+    },
+    {
+      "step": 22144,
+      "loss": 6.545532960444689e-05,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 22176,
+      "loss": 0.0002537218388170004,
+      "object_id": "33536226166543998debc049940b32a2",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 22208,
+      "loss": 0.00034491776023060083,
+      "object_id": "dcc77c5b3e174110842b75b6cdea9faf",
+      "positive_prompts": 2,
+      "negative_prompts": 3
+    },
+    {
+      "step": 22240,
+      "loss": 0.0003737358783837408,
+      "object_id": "02c0b87a2c784f3e81f5eb121a6ac5c6",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 22272,
+      "loss": 6.0331869462970644e-05,
+      "object_id": "f87236aa92ff4c7aa64ad2ec41d82ade",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 22304,
+      "loss": 0.0003618275804910809,
+      "object_id": "f66dad9727324e788bca2737b689d8cc",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 22336,
+      "loss": 0.0007846342632547021,
+      "object_id": "33536226166543998debc049940b32a2",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 22368,
+      "loss": 0.0002326623216504231,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 22400,
+      "loss": 8.832291314320173e-06,
+      "object_id": "d0bf9702c3f647b682604f9d2f78774f",
+      "positive_prompts": 1,
+      "negative_prompts": 2
+    },
+    {
+      "step": 22432,
+      "loss": 4.611919212038629e-05,
+      "object_id": "f9ab0bb7588d488ebe07d7d119ca4461",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 22464,
+      "loss": 8.18036642158404e-05,
+      "object_id": "f66dad9727324e788bca2737b689d8cc",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 22496,
+      "loss": 3.1188981665764004e-05,
+      "object_id": "d0bf9702c3f647b682604f9d2f78774f",
+      "positive_prompts": 1,
+      "negative_prompts": 2
+    },
+    {
+      "step": 22528,
+      "loss": 0.00028933046269230545,
+      "object_id": "33536226166543998debc049940b32a2",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 22560,
+      "loss": 0.00384595338255167,
+      "object_id": "9dfe0e90b56645309e49f4aff2944851",
+      "positive_prompts": 1,
+      "negative_prompts": 2
+    },
+    {
+      "step": 22592,
+      "loss": 0.00017372016736771911,
+      "object_id": "7285e52b2e88463b9bbb294e74251773",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 22624,
+      "loss": 0.00010827201185747981,
+      "object_id": "f87236aa92ff4c7aa64ad2ec41d82ade",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 22656,
+      "loss": 0.0008102288702502847,
+      "object_id": "02c0b87a2c784f3e81f5eb121a6ac5c6",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 22688,
+      "loss": 1.2053735190420412e-05,
+      "object_id": "f87236aa92ff4c7aa64ad2ec41d82ade",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 22720,
+      "loss": 7.140871457522735e-05,
+      "object_id": "551ed5c15235417d98387abe28616dac",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 22752,
+      "loss": 0.0001900380739243701,
+      "object_id": "a5e86309355f460abd72a2cdab2c9f8e",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 22784,
+      "loss": 0.0003704727569129318,
+      "object_id": "57cec77b30f4438daecc6868a2cf1dc8",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 22816,
+      "loss": 2.4672415747772902e-05,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 22848,
+      "loss": 0.0016262459103018045,
+      "object_id": "7285e52b2e88463b9bbb294e74251773",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 22880,
+      "loss": 0.0005933261709287763,
+      "object_id": "57cec77b30f4438daecc6868a2cf1dc8",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 22912,
+      "loss": 2.5720681151142344e-05,
+      "object_id": "54b879f185c84a39891823c2e77310ec",
+      "positive_prompts": 1,
+      "negative_prompts": 1
+    },
+    {
+      "step": 22944,
+      "loss": 4.07401894335635e-05,
+      "object_id": "acd3b81b59d84521889cb7338423884a",
+      "positive_prompts": 1,
+      "negative_prompts": 3
+    },
+    {
+      "step": 22976,
+      "loss": 0.000329633301589638,
+      "object_id": "028bffd6c10b48af98a61693dd07decf",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 23008,
+      "loss": 0.00033480735146440566,
+      "object_id": "a683900f0e8b4dd0b10a7ba9b51e8980",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 23040,
+      "loss": 0.0003440220607444644,
+      "object_id": "f66dad9727324e788bca2737b689d8cc",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 23072,
+      "loss": 1.7214011677424423e-05,
+      "object_id": "551ed5c15235417d98387abe28616dac",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 23104,
+      "loss": 0.0002123837621184066,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 23136,
+      "loss": 0.00040209502913057804,
+      "object_id": "a5e86309355f460abd72a2cdab2c9f8e",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 23168,
+      "loss": 1.8863505829358473e-05,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 23200,
+      "loss": 1.762200190569274e-05,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 23232,
+      "loss": 3.828130502370186e-06,
+      "object_id": "c8aa947bad5147fbbee68ba332e1a5a3",
+      "positive_prompts": 1,
+      "negative_prompts": 0
+    },
+    {
+      "step": 23264,
+      "loss": 0.00020483165280893445,
+      "object_id": "a5e86309355f460abd72a2cdab2c9f8e",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 23296,
+      "loss": 0.0004542077367659658,
+      "object_id": "02c0b87a2c784f3e81f5eb121a6ac5c6",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 23328,
+      "loss": 0.007188226096332073,
+      "object_id": "769f4c45e5a648c7b893655bbbbc4bea",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 23360,
+      "loss": 0.0003714624617714435,
+      "object_id": "a5e86309355f460abd72a2cdab2c9f8e",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 23392,
+      "loss": 2.7883514121640474e-05,
+      "object_id": "f9ab0bb7588d488ebe07d7d119ca4461",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 23424,
+      "loss": 9.29475027078297e-06,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 23456,
+      "loss": 0.0002334157470613718,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 23488,
+      "loss": 0.000390872941352427,
+      "object_id": "028bffd6c10b48af98a61693dd07decf",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 23520,
+      "loss": 0.0010680407285690308,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 23552,
+      "loss": 1.5160554539761506e-05,
+      "object_id": "c8aa947bad5147fbbee68ba332e1a5a3",
+      "positive_prompts": 1,
+      "negative_prompts": 1
+    },
+    {
+      "step": 23584,
+      "loss": 1.1752796126529574e-05,
+      "object_id": "c8aa947bad5147fbbee68ba332e1a5a3",
+      "positive_prompts": 1,
+      "negative_prompts": 0
+    },
+    {
+      "step": 23616,
+      "loss": 3.057882349821739e-05,
+      "object_id": "d0bf9702c3f647b682604f9d2f78774f",
+      "positive_prompts": 1,
+      "negative_prompts": 2
+    },
+    {
+      "step": 23648,
+      "loss": 4.5959928684169427e-05,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 23680,
+      "loss": 4.6753426431678236e-05,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 23712,
+      "loss": 0.0001981942041311413,
+      "object_id": "a5e86309355f460abd72a2cdab2c9f8e",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 23744,
+      "loss": 3.558108437573537e-05,
+      "object_id": "f9ab0bb7588d488ebe07d7d119ca4461",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 23776,
+      "loss": 0.0001532106107333675,
+      "object_id": "57cec77b30f4438daecc6868a2cf1dc8",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 23808,
+      "loss": 2.800263473545783e-06,
+      "object_id": "c8aa947bad5147fbbee68ba332e1a5a3",
+      "positive_prompts": 1,
+      "negative_prompts": 1
+    },
+    {
+      "step": 23840,
+      "loss": 3.4508731914684176e-05,
+      "object_id": "f9ab0bb7588d488ebe07d7d119ca4461",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 23872,
+      "loss": 6.404788109648507e-06,
+      "object_id": "c8aa947bad5147fbbee68ba332e1a5a3",
+      "positive_prompts": 1,
+      "negative_prompts": 2
+    },
+    {
+      "step": 23904,
+      "loss": 4.9505310016684234e-05,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 23936,
+      "loss": 0.0002989238128066063,
+      "object_id": "57cec77b30f4438daecc6868a2cf1dc8",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 23968,
+      "loss": 5.4138181440066546e-05,
+      "object_id": "02c0b87a2c784f3e81f5eb121a6ac5c6",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 24000,
+      "loss": 8.294699000543915e-06,
+      "object_id": "dcc77c5b3e174110842b75b6cdea9faf",
+      "positive_prompts": 2,
+      "negative_prompts": 3
+    },
+    {
+      "step": 24032,
+      "loss": 4.635634832084179e-05,
+      "object_id": "02c0b87a2c784f3e81f5eb121a6ac5c6",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 24064,
+      "loss": 6.557884626090527e-05,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 24096,
+      "loss": 1.7425163605366834e-05,
+      "object_id": "551ed5c15235417d98387abe28616dac",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 24128,
+      "loss": 0.00016753778618294746,
+      "object_id": "57cec77b30f4438daecc6868a2cf1dc8",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 24160,
+      "loss": 0.000392829068005085,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 24192,
+      "loss": 0.00025301327696070075,
+      "object_id": "57cec77b30f4438daecc6868a2cf1dc8",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 24224,
+      "loss": 9.119501555687748e-06,
+      "object_id": "f87236aa92ff4c7aa64ad2ec41d82ade",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 24256,
+      "loss": 0.0017133187502622604,
+      "object_id": "618cb049dd984c7cbcef60905f6297d2",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 24288,
+      "loss": 4.815346983377822e-06,
+      "object_id": "c8aa947bad5147fbbee68ba332e1a5a3",
+      "positive_prompts": 1,
+      "negative_prompts": 1
+    },
+    {
+      "step": 24320,
+      "loss": 0.0003634747408796102,
+      "object_id": "f66dad9727324e788bca2737b689d8cc",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 24352,
+      "loss": 3.917803496733541e-06,
+      "object_id": "c8aa947bad5147fbbee68ba332e1a5a3",
+      "positive_prompts": 1,
+      "negative_prompts": 0
+    },
+    {
+      "step": 24384,
+      "loss": 2.1508905774680898e-05,
+      "object_id": "f9ab0bb7588d488ebe07d7d119ca4461",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 24416,
+      "loss": 1.800794962036889e-05,
+      "object_id": "551ed5c15235417d98387abe28616dac",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 24448,
+      "loss": 0.00011221584281884134,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 24480,
+      "loss": 3.118055974482559e-05,
+      "object_id": "f9ab0bb7588d488ebe07d7d119ca4461",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 24512,
+      "loss": 3.863587335217744e-05,
+      "object_id": "f9ab0bb7588d488ebe07d7d119ca4461",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 24544,
+      "loss": 4.639623057300923e-06,
+      "object_id": "d0bf9702c3f647b682604f9d2f78774f",
+      "positive_prompts": 1,
+      "negative_prompts": 2
+    },
+    {
+      "step": 24576,
+      "loss": 6.90863307681866e-05,
+      "object_id": "7285e52b2e88463b9bbb294e74251773",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 24608,
+      "loss": 0.0006090717506594956,
+      "object_id": "a5e86309355f460abd72a2cdab2c9f8e",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 24640,
+      "loss": 0.000865616777446121,
+      "object_id": "9e1dffe7f9e242199c4ad59afe8166b7",
+      "positive_prompts": 2,
+      "negative_prompts": 3
+    },
+    {
+      "step": 24672,
+      "loss": 4.9169429985340685e-06,
+      "object_id": "f87236aa92ff4c7aa64ad2ec41d82ade",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 24704,
+      "loss": 0.00016383157344534993,
+      "object_id": "028bffd6c10b48af98a61693dd07decf",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 24736,
+      "loss": 0.00015427838661707938,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 24768,
+      "loss": 4.444069054443389e-05,
+      "object_id": "f9ab0bb7588d488ebe07d7d119ca4461",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 24800,
+      "loss": 0.00017725110228639096,
+      "object_id": "028bffd6c10b48af98a61693dd07decf",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 24832,
+      "loss": 2.6327979867346585e-05,
+      "object_id": "551ed5c15235417d98387abe28616dac",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 24864,
+      "loss": 0.00043812632793560624,
+      "object_id": "a5e86309355f460abd72a2cdab2c9f8e",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 24896,
+      "loss": 1.071956467058044e-05,
+      "object_id": "551ed5c15235417d98387abe28616dac",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 24928,
+      "loss": 4.91130595037248e-05,
+      "object_id": "f9ab0bb7588d488ebe07d7d119ca4461",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 24960,
+      "loss": 0.0003867449995595962,
+      "object_id": "f66dad9727324e788bca2737b689d8cc",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 24992,
+      "loss": 0.000239453642279841,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 25024,
+      "loss": 0.0002166699996450916,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 25056,
+      "loss": 2.7069334464613348e-05,
+      "object_id": "f9ab0bb7588d488ebe07d7d119ca4461",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 25088,
+      "loss": 1.3879460311727598e-05,
+      "object_id": "ebba3deb3e48436eac973d85fc477e44",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 25120,
+      "loss": 1.3053755537839606e-05,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 25152,
+      "loss": 3.148993528157007e-06,
+      "object_id": "c8aa947bad5147fbbee68ba332e1a5a3",
+      "positive_prompts": 1,
+      "negative_prompts": 0
+    },
+    {
+      "step": 25184,
+      "loss": 8.350328243977856e-06,
+      "object_id": "551ed5c15235417d98387abe28616dac",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 25216,
+      "loss": 0.00020084751304239035,
+      "object_id": "028bffd6c10b48af98a61693dd07decf",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 25248,
+      "loss": 0.0001545430568512529,
+      "object_id": "57cec77b30f4438daecc6868a2cf1dc8",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 25280,
+      "loss": 0.0005099094705656171,
+      "object_id": "57cec77b30f4438daecc6868a2cf1dc8",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 25312,
+      "loss": 3.112917966063833e-06,
+      "object_id": "d0bf9702c3f647b682604f9d2f78774f",
+      "positive_prompts": 1,
+      "negative_prompts": 0
+    },
+    {
+      "step": 25344,
+      "loss": 0.00030233562574721873,
+      "object_id": "f2a19e9a9d734593bf8c16689a1ef7f6",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 25376,
+      "loss": 0.00033436433295719326,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 25408,
+      "loss": 0.0001859255862655118,
+      "object_id": "f2a19e9a9d734593bf8c16689a1ef7f6",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 25440,
+      "loss": 0.0002643935731612146,
+      "object_id": "33536226166543998debc049940b32a2",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 25472,
+      "loss": 0.0006799152470193803,
+      "object_id": "028bffd6c10b48af98a61693dd07decf",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 25504,
+      "loss": 0.00042794947512447834,
+      "object_id": "f66dad9727324e788bca2737b689d8cc",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 25536,
+      "loss": 0.0004969313158653677,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 25568,
+      "loss": 4.269398414180614e-05,
+      "object_id": "f9ab0bb7588d488ebe07d7d119ca4461",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 25600,
+      "loss": 1.7192196537507698e-05,
+      "object_id": "551ed5c15235417d98387abe28616dac",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 25632,
+      "loss": 1.2470535693864804e-05,
+      "object_id": "54b879f185c84a39891823c2e77310ec",
+      "positive_prompts": 1,
+      "negative_prompts": 1
+    },
+    {
+      "step": 25664,
+      "loss": 0.0002042916603386402,
+      "object_id": "5ed07821a903454e828214d395f55ca8",
+      "positive_prompts": 1,
+      "negative_prompts": 1
+    },
+    {
+      "step": 25696,
+      "loss": 4.3646763515425846e-05,
+      "object_id": "f9ab0bb7588d488ebe07d7d119ca4461",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 25728,
+      "loss": 4.854454527958296e-05,
+      "object_id": "7285e52b2e88463b9bbb294e74251773",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 25760,
+      "loss": 3.878523057210259e-05,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 25792,
+      "loss": 8.284627256216481e-05,
+      "object_id": "f66dad9727324e788bca2737b689d8cc",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 25824,
+      "loss": 0.0002423946134513244,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 25856,
+      "loss": 0.0003954872372560203,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 25888,
+      "loss": 1.937432898557745e-05,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 25920,
+      "loss": 2.6608129701344296e-05,
+      "object_id": "f9ab0bb7588d488ebe07d7d119ca4461",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 25952,
+      "loss": 0.006456231698393822,
+      "object_id": "716def2bb2bb4fa39b47742dad89a391",
+      "positive_prompts": 1,
+      "negative_prompts": 4
+    },
+    {
+      "step": 25984,
+      "loss": 0.00036459541297517717,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 26016,
+      "loss": 0.00012477548443712294,
+      "object_id": "a5e86309355f460abd72a2cdab2c9f8e",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 26048,
+      "loss": 0.00021077496057841927,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 26080,
+      "loss": 0.009764451533555984,
+      "object_id": "bc8d496d8df44a7781275643caf84584",
+      "positive_prompts": 1,
+      "negative_prompts": 0
+    },
+    {
+      "step": 26112,
+      "loss": 7.869380351621658e-05,
+      "object_id": "33536226166543998debc049940b32a2",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 26144,
+      "loss": 0.0004491212894208729,
+      "object_id": "a5e86309355f460abd72a2cdab2c9f8e",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 26176,
+      "loss": 0.00015327983419410884,
+      "object_id": "7285e52b2e88463b9bbb294e74251773",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 26208,
+      "loss": 0.0002088189503410831,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 26240,
+      "loss": 1.1643108337011654e-05,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 26272,
+      "loss": 0.0002666017971932888,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 26304,
+      "loss": 5.802106898045167e-05,
+      "object_id": "7285e52b2e88463b9bbb294e74251773",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 26336,
+      "loss": 1.5796811567270197e-05,
+      "object_id": "f7a0e6289a4e4fef84ded5a5e5bb9419",
+      "positive_prompts": 1,
+      "negative_prompts": 3
+    },
+    {
+      "step": 26368,
+      "loss": 0.00025482894852757454,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 26400,
+      "loss": 3.303838184365304e-06,
+      "object_id": "c8aa947bad5147fbbee68ba332e1a5a3",
+      "positive_prompts": 1,
+      "negative_prompts": 0
+    },
+    {
+      "step": 26432,
+      "loss": 3.6182314943289384e-05,
+      "object_id": "f9ab0bb7588d488ebe07d7d119ca4461",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 26464,
+      "loss": 0.0001276218972634524,
+      "object_id": "57cec77b30f4438daecc6868a2cf1dc8",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 26496,
+      "loss": 9.510464224149473e-06,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 26528,
+      "loss": 5.518139369087294e-05,
+      "object_id": "33536226166543998debc049940b32a2",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 26560,
+      "loss": 0.00010283040319336578,
+      "object_id": "33536226166543998debc049940b32a2",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 26592,
+      "loss": 3.0893756047589704e-05,
+      "object_id": "551ed5c15235417d98387abe28616dac",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 26624,
+      "loss": 2.209481863246765e-06,
+      "object_id": "f87236aa92ff4c7aa64ad2ec41d82ade",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 26656,
+      "loss": 4.9392976507078856e-05,
+      "object_id": "f7d6fc2ed31449cfaf39a0875492c06c",
+      "positive_prompts": 1,
+      "negative_prompts": 1
+    },
+    {
+      "step": 26688,
+      "loss": 0.0002790630969684571,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 26720,
+      "loss": 0.0002403545076958835,
+      "object_id": "33536226166543998debc049940b32a2",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 26752,
+      "loss": 9.599673830962274e-06,
+      "object_id": "a683900f0e8b4dd0b10a7ba9b51e8980",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 26784,
+      "loss": 2.3957330995472148e-05,
+      "object_id": "02c0b87a2c784f3e81f5eb121a6ac5c6",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 26816,
+      "loss": 1.877658360172063e-05,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 26848,
+      "loss": 4.7306726628448814e-05,
+      "object_id": "02c0b87a2c784f3e81f5eb121a6ac5c6",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 26880,
+      "loss": 2.1947234927210957e-05,
+      "object_id": "f9ab0bb7588d488ebe07d7d119ca4461",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 26912,
+      "loss": 0.00034991177381016314,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 26944,
+      "loss": 8.473056368529797e-05,
+      "object_id": "7285e52b2e88463b9bbb294e74251773",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 26976,
+      "loss": 3.7505035379581386e-06,
+      "object_id": "c8aa947bad5147fbbee68ba332e1a5a3",
+      "positive_prompts": 1,
+      "negative_prompts": 1
+    },
+    {
+      "step": 27008,
+      "loss": 2.700325785554014e-05,
+      "object_id": "f9ab0bb7588d488ebe07d7d119ca4461",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 27040,
+      "loss": 1.0143566214537714e-05,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 27072,
+      "loss": 0.00014642154565081,
+      "object_id": "a5e86309355f460abd72a2cdab2c9f8e",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 27104,
+      "loss": 0.0003583177167456597,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 27136,
+      "loss": 7.072398148011416e-05,
+      "object_id": "be6994e53c9c43f1af389be05559ef9d",
+      "positive_prompts": 1,
+      "negative_prompts": 3
+    },
+    {
+      "step": 27168,
+      "loss": 8.042585977818817e-05,
+      "object_id": "a5e86309355f460abd72a2cdab2c9f8e",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 27200,
+      "loss": 7.455665763700381e-05,
+      "object_id": "f2a19e9a9d734593bf8c16689a1ef7f6",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 27232,
+      "loss": 0.0001579914678586647,
+      "object_id": "a5e86309355f460abd72a2cdab2c9f8e",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 27264,
+      "loss": 4.083958629053086e-06,
+      "object_id": "c8aa947bad5147fbbee68ba332e1a5a3",
+      "positive_prompts": 1,
+      "negative_prompts": 1
+    },
+    {
+      "step": 27296,
+      "loss": 8.894417078408878e-06,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 27328,
+      "loss": 6.914646655786783e-05,
+      "object_id": "f2a19e9a9d734593bf8c16689a1ef7f6",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 27360,
+      "loss": 2.041649895545561e-05,
+      "object_id": "f9ab0bb7588d488ebe07d7d119ca4461",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 27392,
+      "loss": 2.6881009489443386e-06,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 27424,
+      "loss": 4.0110742702381685e-05,
+      "object_id": "551ed5c15235417d98387abe28616dac",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 27456,
+      "loss": 0.00018436468963045627,
+      "object_id": "551ed5c15235417d98387abe28616dac",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 27488,
+      "loss": 0.0001713315723463893,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 27520,
+      "loss": 4.721738878288306e-05,
+      "object_id": "f66dad9727324e788bca2737b689d8cc",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 27552,
+      "loss": 9.532124749966897e-06,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 27584,
+      "loss": 5.450984099297784e-05,
+      "object_id": "028bffd6c10b48af98a61693dd07decf",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 27616,
+      "loss": 0.00018008366168942302,
+      "object_id": "33536226166543998debc049940b32a2",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 27648,
+      "loss": 2.6711128157330677e-05,
+      "object_id": "c8aa947bad5147fbbee68ba332e1a5a3",
+      "positive_prompts": 1,
+      "negative_prompts": 2
+    },
+    {
+      "step": 27680,
+      "loss": 0.00018019473645836115,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 27712,
+      "loss": 0.00012345264258328825,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 27744,
+      "loss": 4.352169707999565e-05,
+      "object_id": "f9ab0bb7588d488ebe07d7d119ca4461",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 27776,
+      "loss": 7.964061296661384e-06,
+      "object_id": "551ed5c15235417d98387abe28616dac",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 27808,
+      "loss": 2.6985617296304554e-05,
+      "object_id": "02c0b87a2c784f3e81f5eb121a6ac5c6",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 27840,
+      "loss": 0.00013162067625671625,
+      "object_id": "33536226166543998debc049940b32a2",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 27872,
+      "loss": 0.00014310117694549263,
+      "object_id": "a683900f0e8b4dd0b10a7ba9b51e8980",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 27904,
+      "loss": 1.236282605532324e-05,
+      "object_id": "f87236aa92ff4c7aa64ad2ec41d82ade",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 27936,
+      "loss": 7.746362825855613e-05,
+      "object_id": "7285e52b2e88463b9bbb294e74251773",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 27968,
+      "loss": 7.0101500568853226e-06,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 28000,
+      "loss": 0.004531300626695156,
+      "object_id": "769f4c45e5a648c7b893655bbbbc4bea",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 28032,
+      "loss": 4.205432560411282e-06,
+      "object_id": "d0bf9702c3f647b682604f9d2f78774f",
+      "positive_prompts": 1,
+      "negative_prompts": 0
+    },
+    {
+      "step": 28064,
+      "loss": 9.663934906711802e-05,
+      "object_id": "a5e86309355f460abd72a2cdab2c9f8e",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 28096,
+      "loss": 0.00025009457021951675,
+      "object_id": "028bffd6c10b48af98a61693dd07decf",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 28128,
+      "loss": 3.479336010059342e-05,
+      "object_id": "02c0b87a2c784f3e81f5eb121a6ac5c6",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 28160,
+      "loss": 6.953596312087029e-05,
+      "object_id": "57cec77b30f4438daecc6868a2cf1dc8",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 28192,
+      "loss": 0.0001545430568512529,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 28224,
+      "loss": 6.733922782586887e-05,
+      "object_id": "a5e86309355f460abd72a2cdab2c9f8e",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 28256,
+      "loss": 0.00023451422748621553,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 28288,
+      "loss": 4.8479643737664446e-05,
+      "object_id": "02c0b87a2c784f3e81f5eb121a6ac5c6",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 28320,
+      "loss": 2.7003475224773865e-06,
+      "object_id": "f87236aa92ff4c7aa64ad2ec41d82ade",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 28352,
+      "loss": 5.084211807115935e-05,
+      "object_id": "028bffd6c10b48af98a61693dd07decf",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 28384,
+      "loss": 0.004904376342892647,
+      "object_id": "769f4c45e5a648c7b893655bbbbc4bea",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 28416,
+      "loss": 9.331489127362147e-05,
+      "object_id": "be6994e53c9c43f1af389be05559ef9d",
+      "positive_prompts": 1,
+      "negative_prompts": 2
+    },
+    {
+      "step": 28448,
+      "loss": 1.6576341295149177e-06,
+      "object_id": "c8aa947bad5147fbbee68ba332e1a5a3",
+      "positive_prompts": 1,
+      "negative_prompts": 0
+    },
+    {
+      "step": 28480,
+      "loss": 1.1296488082734868e-05,
+      "object_id": "c8aa947bad5147fbbee68ba332e1a5a3",
+      "positive_prompts": 1,
+      "negative_prompts": 0
+    },
+    {
+      "step": 28512,
+      "loss": 0.00016718504775781184,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 28544,
+      "loss": 8.301930938614532e-05,
+      "object_id": "a5e86309355f460abd72a2cdab2c9f8e",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 28576,
+      "loss": 0.0002032045740634203,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 28608,
+      "loss": 9.706638957140967e-05,
+      "object_id": "a5e86309355f460abd72a2cdab2c9f8e",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 28640,
+      "loss": 0.00013326019688975066,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 28672,
+      "loss": 0.00013020001642871648,
+      "object_id": "a5e86309355f460abd72a2cdab2c9f8e",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 28704,
+      "loss": 0.00015218369662761688,
+      "object_id": "57cec77b30f4438daecc6868a2cf1dc8",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 28736,
+      "loss": 0.0001147955481428653,
+      "object_id": "028bffd6c10b48af98a61693dd07decf",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 28768,
+      "loss": 0.00013987011334393173,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 28800,
+      "loss": 4.992015874449862e-06,
+      "object_id": "f87236aa92ff4c7aa64ad2ec41d82ade",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 28832,
+      "loss": 1.4771254427614622e-05,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 28864,
+      "loss": 0.019459694623947144,
+      "object_id": "30c0c0bc640a4472b5503534402a603e",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 28896,
+      "loss": 4.336282927397406e-06,
+      "object_id": "551ed5c15235417d98387abe28616dac",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 28928,
+      "loss": 3.283917067165021e-06,
+      "object_id": "c8aa947bad5147fbbee68ba332e1a5a3",
+      "positive_prompts": 1,
+      "negative_prompts": 2
+    },
+    {
+      "step": 28960,
+      "loss": 6.70749504934065e-05,
+      "object_id": "5ed07821a903454e828214d395f55ca8",
+      "positive_prompts": 1,
+      "negative_prompts": 2
+    },
+    {
+      "step": 28992,
+      "loss": 0.000815057079307735,
+      "object_id": "ffc1ff0137ea4a90b676e6758a8490b8",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 29024,
+      "loss": 0.00016687611059751362,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 29056,
+      "loss": 3.1920506444294006e-05,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 29088,
+      "loss": 1.3823685549141373e-05,
+      "object_id": "f9ab0bb7588d488ebe07d7d119ca4461",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 29120,
+      "loss": 0.00013145113189239055,
+      "object_id": "7285e52b2e88463b9bbb294e74251773",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 29152,
+      "loss": 0.00011861375969601795,
+      "object_id": "fdf5ff8030a8476aac353b0a64620a61",
+      "positive_prompts": 1,
+      "negative_prompts": 2
+    },
+    {
+      "step": 29184,
+      "loss": 1.888886117740185e-06,
+      "object_id": "c8aa947bad5147fbbee68ba332e1a5a3",
+      "positive_prompts": 1,
+      "negative_prompts": 0
+    },
+    {
+      "step": 29216,
+      "loss": 0.00016916741151362658,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 29248,
+      "loss": 0.00031589227728545666,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 29280,
+      "loss": 0.0008858195506036282,
+      "object_id": "9e1dffe7f9e242199c4ad59afe8166b7",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 29312,
+      "loss": 5.073073407402262e-05,
+      "object_id": "a5e86309355f460abd72a2cdab2c9f8e",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 29344,
+      "loss": 1.2297721696086228e-05,
+      "object_id": "f87236aa92ff4c7aa64ad2ec41d82ade",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 29376,
+      "loss": 8.55182770465035e-06,
+      "object_id": "d0bf9702c3f647b682604f9d2f78774f",
+      "positive_prompts": 1,
+      "negative_prompts": 0
+    },
+    {
+      "step": 29408,
+      "loss": 0.0003259670047555119,
+      "object_id": "f66dad9727324e788bca2737b689d8cc",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 29440,
+      "loss": 4.908037226414308e-05,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 29472,
+      "loss": 3.80412457161583e-05,
+      "object_id": "f7d6fc2ed31449cfaf39a0875492c06c",
+      "positive_prompts": 1,
+      "negative_prompts": 1
+    },
+    {
+      "step": 29504,
+      "loss": 0.00011607950000325218,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 29536,
+      "loss": 0.0002781059592962265,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 29568,
+      "loss": 3.4768888781400165e-06,
+      "object_id": "d0bf9702c3f647b682604f9d2f78774f",
+      "positive_prompts": 1,
+      "negative_prompts": 1
+    },
+    {
+      "step": 29600,
+      "loss": 0.0002460684918332845,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 29632,
+      "loss": 9.992565173888579e-05,
+      "object_id": "57cec77b30f4438daecc6868a2cf1dc8",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 29664,
+      "loss": 0.00013480850611813366,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 29696,
+      "loss": 3.2108091545524076e-05,
+      "object_id": "551ed5c15235417d98387abe28616dac",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 29728,
+      "loss": 7.533987081842497e-05,
+      "object_id": "57cec77b30f4438daecc6868a2cf1dc8",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 29760,
+      "loss": 2.26022689275851e-06,
+      "object_id": "c8aa947bad5147fbbee68ba332e1a5a3",
+      "positive_prompts": 1,
+      "negative_prompts": 0
+    },
+    {
+      "step": 29792,
+      "loss": 0.0002748585247900337,
+      "object_id": "a5e86309355f460abd72a2cdab2c9f8e",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 29824,
+      "loss": 2.5186067432514392e-05,
+      "object_id": "f87236aa92ff4c7aa64ad2ec41d82ade",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 29856,
+      "loss": 0.0002453755878377706,
+      "object_id": "02c0b87a2c784f3e81f5eb121a6ac5c6",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 29888,
+      "loss": 0.0001924038224387914,
+      "object_id": "7285e52b2e88463b9bbb294e74251773",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 29920,
+      "loss": 0.00014485325664281845,
+      "object_id": "f87236aa92ff4c7aa64ad2ec41d82ade",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 29952,
+      "loss": 0.00020423413661774248,
+      "object_id": "a5e86309355f460abd72a2cdab2c9f8e",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 29984,
+      "loss": 0.000182314746780321,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 30016,
+      "loss": 0.0001334190455963835,
+      "object_id": "33536226166543998debc049940b32a2",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 30048,
+      "loss": 4.758863724418916e-05,
+      "object_id": "f9ab0bb7588d488ebe07d7d119ca4461",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 30080,
+      "loss": 6.794607179472223e-05,
+      "object_id": "57cec77b30f4438daecc6868a2cf1dc8",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 30112,
+      "loss": 8.613440877525136e-05,
+      "object_id": "551ed5c15235417d98387abe28616dac",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 30144,
+      "loss": 0.00011363445082679391,
+      "object_id": "028bffd6c10b48af98a61693dd07decf",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 30176,
+      "loss": 1.0763598766061477e-05,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 30208,
+      "loss": 0.012826141901314259,
+      "object_id": "f7a0e6289a4e4fef84ded5a5e5bb9419",
+      "positive_prompts": 1,
+      "negative_prompts": 2
+    },
+    {
+      "step": 30240,
+      "loss": 0.0003701440873555839,
+      "object_id": "02c0b87a2c784f3e81f5eb121a6ac5c6",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 30272,
+      "loss": 4.710583652922651e-06,
+      "object_id": "d0bf9702c3f647b682604f9d2f78774f",
+      "positive_prompts": 1,
+      "negative_prompts": 1
+    },
+    {
+      "step": 30304,
+      "loss": 1.3550100447901059e-05,
+      "object_id": "f9ab0bb7588d488ebe07d7d119ca4461",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 30336,
+      "loss": 2.158329516532831e-05,
+      "object_id": "c8aa947bad5147fbbee68ba332e1a5a3",
+      "positive_prompts": 1,
+      "negative_prompts": 2
+    },
+    {
+      "step": 30368,
+      "loss": 9.968674567062408e-05,
+      "object_id": "7285e52b2e88463b9bbb294e74251773",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 30400,
+      "loss": 0.00017493299674242735,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 30432,
+      "loss": 1.6041285562096164e-05,
+      "object_id": "be6994e53c9c43f1af389be05559ef9d",
+      "positive_prompts": 1,
+      "negative_prompts": 3
+    },
+    {
+      "step": 30464,
+      "loss": 5.626295751426369e-05,
+      "object_id": "02c0b87a2c784f3e81f5eb121a6ac5c6",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 30496,
+      "loss": 6.977107841521502e-05,
+      "object_id": "f9ab0bb7588d488ebe07d7d119ca4461",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 30528,
+      "loss": 4.28225175710395e-05,
+      "object_id": "5ed07821a903454e828214d395f55ca8",
+      "positive_prompts": 1,
+      "negative_prompts": 0
+    },
+    {
+      "step": 30560,
+      "loss": 2.8439935704227537e-05,
+      "object_id": "02c0b87a2c784f3e81f5eb121a6ac5c6",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 30592,
+      "loss": 6.496628338936716e-05,
+      "object_id": "f66dad9727324e788bca2737b689d8cc",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 30624,
+      "loss": 5.20732191944262e-06,
+      "object_id": "f87236aa92ff4c7aa64ad2ec41d82ade",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 30656,
+      "loss": 2.6882840757025406e-05,
+      "object_id": "a5e86309355f460abd72a2cdab2c9f8e",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 30688,
+      "loss": 0.0001484392414567992,
+      "object_id": "7285e52b2e88463b9bbb294e74251773",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 30720,
+      "loss": 5.622065509669483e-05,
+      "object_id": "a5e86309355f460abd72a2cdab2c9f8e",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 30752,
+      "loss": 2.701333687582519e-05,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 30784,
+      "loss": 2.559996210038662e-05,
+      "object_id": "551ed5c15235417d98387abe28616dac",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 30816,
+      "loss": 0.00028939422918483615,
+      "object_id": "028bffd6c10b48af98a61693dd07decf",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 30848,
+      "loss": 6.98703843227122e-06,
+      "object_id": "c8aa947bad5147fbbee68ba332e1a5a3",
+      "positive_prompts": 1,
+      "negative_prompts": 2
+    },
+    {
+      "step": 30880,
+      "loss": 1.3993068932904862e-05,
+      "object_id": "c8aa947bad5147fbbee68ba332e1a5a3",
+      "positive_prompts": 1,
+      "negative_prompts": 2
+    },
+    {
+      "step": 30912,
+      "loss": 2.0937848603352904e-05,
+      "object_id": "33536226166543998debc049940b32a2",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 30944,
+      "loss": 1.071797487384174e-05,
+      "object_id": "c8aa947bad5147fbbee68ba332e1a5a3",
+      "positive_prompts": 1,
+      "negative_prompts": 0
+    },
+    {
+      "step": 30976,
+      "loss": 2.6369430997874588e-05,
+      "object_id": "f9ab0bb7588d488ebe07d7d119ca4461",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 31008,
+      "loss": 2.4833343559294008e-05,
+      "object_id": "bc8d496d8df44a7781275643caf84584",
+      "positive_prompts": 1,
+      "negative_prompts": 0
+    },
+    {
+      "step": 31040,
+      "loss": 0.0007537528872489929,
+      "object_id": "9e1dffe7f9e242199c4ad59afe8166b7",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 31072,
+      "loss": 2.3905491616460495e-05,
+      "object_id": "a5e86309355f460abd72a2cdab2c9f8e",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 31104,
+      "loss": 4.761421223520301e-05,
+      "object_id": "028bffd6c10b48af98a61693dd07decf",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 31136,
+      "loss": 0.00010578840010566637,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 31168,
+      "loss": 1.585145218996331e-05,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 31200,
+      "loss": 4.9609298002906144e-05,
+      "object_id": "028bffd6c10b48af98a61693dd07decf",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 31232,
+      "loss": 0.0002539076376706362,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 31264,
+      "loss": 8.57422492117621e-05,
+      "object_id": "57cec77b30f4438daecc6868a2cf1dc8",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 31296,
+      "loss": 0.0009841015562415123,
+      "object_id": "618cb049dd984c7cbcef60905f6297d2",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 31328,
+      "loss": 4.692121365224011e-05,
+      "object_id": "a5e86309355f460abd72a2cdab2c9f8e",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 31360,
+      "loss": 2.9274855478433892e-05,
+      "object_id": "f2a19e9a9d734593bf8c16689a1ef7f6",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 31392,
+      "loss": 0.00010816152644110844,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 31424,
+      "loss": 3.074942469538655e-06,
+      "object_id": "d0bf9702c3f647b682604f9d2f78774f",
+      "positive_prompts": 1,
+      "negative_prompts": 0
+    },
+    {
+      "step": 31456,
+      "loss": 3.828373155556619e-05,
+      "object_id": "7285e52b2e88463b9bbb294e74251773",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 31488,
+      "loss": 1.7070466128643602e-05,
+      "object_id": "f87236aa92ff4c7aa64ad2ec41d82ade",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 31520,
+      "loss": 2.566414696048014e-05,
+      "object_id": "f66dad9727324e788bca2737b689d8cc",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 31552,
+      "loss": 1.2598530702234711e-05,
+      "object_id": "c1e13e4f0bc8404da7c55e8f0055f17a",
+      "positive_prompts": 1,
+      "negative_prompts": 4
+    },
+    {
+      "step": 31584,
+      "loss": 0.00017910258611664176,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 31616,
+      "loss": 0.021588150411844254,
+      "object_id": "30c0c0bc640a4472b5503534402a603e",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 31648,
+      "loss": 2.686542211449705e-05,
+      "object_id": "f3c3fcfa5abc4821afba4891d99d0d37",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 31680,
+      "loss": 1.565682396176271e-05,
+      "object_id": "551ed5c15235417d98387abe28616dac",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 31712,
+      "loss": 1.1761869245674461e-05,
+      "object_id": "f9ab0bb7588d488ebe07d7d119ca4461",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 31744,
+      "loss": 0.004051043186336756,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 31776,
+      "loss": 8.445596904493868e-05,
+      "object_id": "f9ab0bb7588d488ebe07d7d119ca4461",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 31808,
+      "loss": 0.0005903866258449852,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 31840,
+      "loss": 5.655041604768485e-06,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 31872,
+      "loss": 4.321730557421688e-06,
+      "object_id": "c8aa947bad5147fbbee68ba332e1a5a3",
+      "positive_prompts": 1,
+      "negative_prompts": 2
+    },
+    {
+      "step": 31904,
+      "loss": 7.442785135935992e-05,
+      "object_id": "f66dad9727324e788bca2737b689d8cc",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 31936,
+      "loss": 1.0639418178470805e-05,
+      "object_id": "f87236aa92ff4c7aa64ad2ec41d82ade",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 31968,
+      "loss": 6.187659164424986e-05,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    },
+    {
+      "step": 32000,
+      "loss": 3.801409911829978e-05,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 32032,
+      "loss": 0.00017670819943305105,
+      "object_id": "a5e86309355f460abd72a2cdab2c9f8e",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 32064,
+      "loss": 2.764454166026553e-06,
+      "object_id": "c8aa947bad5147fbbee68ba332e1a5a3",
+      "positive_prompts": 1,
+      "negative_prompts": 1
+    },
+    {
+      "step": 32096,
+      "loss": 1.227674943038437e-06,
+      "object_id": "c8aa947bad5147fbbee68ba332e1a5a3",
+      "positive_prompts": 1,
+      "negative_prompts": 1
+    },
+    {
+      "step": 32128,
+      "loss": 0.00010654934885678813,
+      "object_id": "57cec77b30f4438daecc6868a2cf1dc8",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 32160,
+      "loss": 0.0001398029999108985,
+      "object_id": "028bffd6c10b48af98a61693dd07decf",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 32192,
+      "loss": 3.412519072298892e-05,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 32224,
+      "loss": 9.349030733574182e-05,
+      "object_id": "57cec77b30f4438daecc6868a2cf1dc8",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 32256,
+      "loss": 1.388496548315743e-05,
+      "object_id": "c8aa947bad5147fbbee68ba332e1a5a3",
+      "positive_prompts": 1,
+      "negative_prompts": 2
+    },
+    {
+      "step": 32288,
+      "loss": 2.4530522750865202e-06,
+      "object_id": "c8aa947bad5147fbbee68ba332e1a5a3",
+      "positive_prompts": 1,
+      "negative_prompts": 2
+    },
+    {
+      "step": 32320,
+      "loss": 0.014201408252120018,
+      "object_id": "30c0c0bc640a4472b5503534402a603e",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 32352,
+      "loss": 6.115108408266678e-05,
+      "object_id": "f87236aa92ff4c7aa64ad2ec41d82ade",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 32384,
+      "loss": 6.343736458802596e-05,
+      "object_id": "a5e86309355f460abd72a2cdab2c9f8e",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 32416,
+      "loss": 1.7198988643940538e-05,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    },
+    {
+      "step": 32448,
+      "loss": 0.00011931241897400469,
+      "object_id": "028bffd6c10b48af98a61693dd07decf",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 32480,
+      "loss": 1.2963788321940228e-05,
+      "object_id": "551ed5c15235417d98387abe28616dac",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 32512,
+      "loss": 2.383044920861721e-05,
+      "object_id": "a5e86309355f460abd72a2cdab2c9f8e",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 32544,
+      "loss": 1.0209999345534015e-05,
+      "object_id": "c8aa947bad5147fbbee68ba332e1a5a3",
+      "positive_prompts": 1,
+      "negative_prompts": 2
+    },
+    {
+      "step": 32576,
+      "loss": 3.0967057682573795e-05,
+      "object_id": "f2a19e9a9d734593bf8c16689a1ef7f6",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 32608,
+      "loss": 4.00660155719379e-06,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 32640,
+      "loss": 4.860970875597559e-06,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "positive_prompts": 3,
+      "negative_prompts": 0
+    },
+    {
+      "step": 32672,
+      "loss": 0.00012334685015957803,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 32704,
+      "loss": 1.076792432286311e-05,
+      "object_id": "c8aa947bad5147fbbee68ba332e1a5a3",
+      "positive_prompts": 1,
+      "negative_prompts": 0
+    },
+    {
+      "step": 32736,
+      "loss": 2.3396252800012007e-05,
+      "object_id": "f2a19e9a9d734593bf8c16689a1ef7f6",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 32768,
+      "loss": 0.0005459729582071304,
+      "object_id": "f2a19e9a9d734593bf8c16689a1ef7f6",
+      "positive_prompts": 3,
+      "negative_prompts": 1
+    }
+  ],
+  "exposure": {
+    "33536226166543998debc049940b32a2": 1365,
+    "d0bf9702c3f647b682604f9d2f78774f": 1024,
+    "acd3b81b59d84521889cb7338423884a": 128,
+    "c8aa947bad5147fbbee68ba332e1a5a3": 2048,
+    "6f403a48f02b4b2caf16b31f2d7bf655": 4096,
+    "02c0b87a2c784f3e81f5eb121a6ac5c6": 2048,
+    "48bd45b4140343e4870641b4d50fff6d": 4096,
+    "551ed5c15235417d98387abe28616dac": 2048,
+    "028bffd6c10b48af98a61693dd07decf": 1365,
+    "d8cb9b5f95d94a198ca73d0998ed00fd": 128,
+    "a5e86309355f460abd72a2cdab2c9f8e": 2048,
+    "57cec77b30f4438daecc6868a2cf1dc8": 2048,
+    "f9ab0bb7588d488ebe07d7d119ca4461": 2048,
+    "f2a19e9a9d734593bf8c16689a1ef7f6": 1024,
+    "f66dad9727324e788bca2737b689d8cc": 1366,
+    "04c7b10ece8b4a909735a961c6d8784d": 128,
+    "7285e52b2e88463b9bbb294e74251773": 1024,
+    "f87236aa92ff4c7aa64ad2ec41d82ade": 1024,
+    "f3c3fcfa5abc4821afba4891d99d0d37": 128,
+    "716def2bb2bb4fa39b47742dad89a391": 128,
+    "f7d6fc2ed31449cfaf39a0875492c06c": 128,
+    "bcb2207d245449ce9a9bec79a9ed43ba": 128,
+    "54b879f185c84a39891823c2e77310ec": 128,
+    "618cb049dd984c7cbcef60905f6297d2": 128,
+    "a683900f0e8b4dd0b10a7ba9b51e8980": 128,
+    "7c298b9922e345049bcc48a3cc874c49": 128,
+    "769f4c45e5a648c7b893655bbbbc4bea": 128,
+    "f7a0e6289a4e4fef84ded5a5e5bb9419": 128,
+    "0ea7a5cb5ada4311a2cffc0f0d38bace": 128,
+    "ffc1ff0137ea4a90b676e6758a8490b8": 128,
+    "03d5648cea644a69aa5aaebbd33e0ed6": 128,
+    "25ca582ca9634520903b08b9d9b9df5b": 128,
+    "9e1dffe7f9e242199c4ad59afe8166b7": 128,
+    "4fcc988b430444c88599a3db737a92a5": 128,
+    "c1e13e4f0bc8404da7c55e8f0055f17a": 128,
+    "5ed07821a903454e828214d395f55ca8": 128,
+    "e7d74d802b13469fa161db2d21ca7527": 128,
+    "ebba3deb3e48436eac973d85fc477e44": 128,
+    "dcc77c5b3e174110842b75b6cdea9faf": 128,
+    "12b08a81a2c54930beb4a7e3c3378ba6": 128,
+    "fdf5ff8030a8476aac353b0a64620a61": 128,
+    "be6994e53c9c43f1af389be05559ef9d": 128,
+    "36dff14ae70444eca39d8b4a1eea3c9e": 128,
+    "e9d2a252ef6540688ad74a0addef57f3": 128,
+    "30c0c0bc640a4472b5503534402a603e": 128,
+    "9dfe0e90b56645309e49f4aff2944851": 128,
+    "bc8d496d8df44a7781275643caf84584": 128
+  },
+  "checkpoints": [
+    {
+      "step": 1024,
+      "path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\sam-night-20261120T164418Z\\1729\\heads-step1024.pt",
+      "sha256": "bc96114b3a4f32d34f459f0eea780898cad8b0189e76493587fed0307469efa4"
+    },
+    {
+      "step": 4096,
+      "path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\sam-night-20261120T164418Z\\1729\\heads-step4096.pt",
+      "sha256": "ba00d4d35da3afe53af0fb72136d744cd948d3dd9b8cd3fd0b04850623cb6f36"
+    },
+    {
+      "step": 8192,
+      "path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\sam-night-20261120T164418Z\\1729\\heads-step8192.pt",
+      "sha256": "3bbfce3a891a0643fd9c22745809e25d426ac60cc96a77efe8c8b2b654e69d1e"
+    },
+    {
+      "step": 16384,
+      "path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\sam-night-20261120T164418Z\\1729\\heads-step16384.pt",
+      "sha256": "a016b8429a0f06dc391d2c3605b16675d9d3ff476f9b7c84ca74e6a68a217752"
+    },
+    {
+      "step": 32768,
+      "path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\sam-night-20261120T164418Z\\1729\\heads-step32768.pt",
+      "sha256": "810b7aa930c7d5ee93481228f088283a60d3777b895efb7c3b00a28e08874692"
+    }
+  ],
+  "initial_parity": [
+    {
+      "multiple": false,
+      "low_logit_max_abs": 0.0,
+      "score_max_abs": 0.0
+    },
+    {
+      "multiple": true,
+      "low_logit_max_abs": 0.0,
+      "score_max_abs": 0.0
+    }
+  ],
+  "frozen_parameters_unchanged": true,
+  "heads_changed": true,
+  "checkpoint": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\sam-night-20261120T164418Z\\1729\\last.pt",
+  "checkpoint_sha256": "72fe823a823de46c01356041e16763b8f5f1329625e4a98a2866843714be64a0",
+  "base_checkpoint_sha256": "7402e0d864fa82708a20fbd15bc84245c2f26dff0eb43a4b5b93452deb34be69",
+  "wall_seconds": 4116.537203999993,
+  "peak_host_wset_bytes": 2803834880,
+  "peak_cuda_bytes": 1359385088,
+  "train_objects": 47,
+  "train_photos": 8,
+  "validation_pixels_opened": false,
+  "test_pixels_opened": false,
+  "trainable_parameters": 4221329,
+  "limits": [
+    "Small, imbalanced TRAIN corpus. No broad quality claim.",
+    "Different seeds specify sampling/prompts from identical pretrained weights.",
+    "Raw encoder features cached; trainable projections recomputed with gradients."
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "created_utc": "20261120T162312Z",
+  "manifest": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\docs\\validation\\raw\\b5-transfer-human-reviewed-v001-20261120T161614Z.json",
+  "manifest_sha256": "73a6eb1a9db7365c7827a2819b12f78ce4ebd299f206f37e7c343cef95699ce7",
+  "cnn": [
+    {
+      "mode": "cnn_1729",
+      "seed": 1729,
+      "checkpoint": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\overnight-20261119T220655Z\\1729\\last.pt",
+      "sha256": "8b8d9e798bc0dcf6183d0e79debc9e18f99d2f0ba6a529ed7fa68461af49b01c",
+      "training_result": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\docs\\validation\\raw\\b5-conv-overnight-result-v001-1729-20261119T220655Z.json",
+      "training_result_sha256": "d04d90eecbe32f98fbdc1e0bff25e0ccc31ad2ef7e09452a76aaea3cc1492b42"
+    },
+    {
+      "mode": "cnn_2718",
+      "seed": 2718,
+      "checkpoint": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\overnight-20261119T220655Z\\2718\\last.pt",
+      "sha256": "21cf9e516d20918d3e7fec8e8738d648a32268e3b67a52a574b27776e5583781",
+      "training_result": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\docs\\validation\\raw\\b5-conv-overnight-result-v001-2718-20261119T220655Z.json",
+      "training_result_sha256": "b70b0bd52379b6252308845c2db8886c5dcf50d5fa6790f426c345ff298822d3"
+    }
+  ],
+  "sam_checkpoint": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\models\\sam2.1_hiera_tiny.pt",
+  "sam_checkpoint_sha256": "7402e0d864fa82708a20fbd15bc84245c2f26dff0eb43a4b5b93452deb34be69",
+  "device": "cuda",
+  "precision": "FP32, TF32 off",
+  "side": 512,
+  "budget_seconds": 1200,
+  "memory_percent_limit": 92,
+  "source_exposure_checked": "docs\\validation\\raw\\b5-conv-pilot-input-v001-20261119T125017Z.json",
+  "source_exposure_sha256": "6ee993b24615df5c22c9874bfa6d02247354232b638e39a8d8346653bc81c328",
+  "disjoint_from_train_keys": [
+    "source_sha256",
+    "capture_id",
+    "leakage_group"
+  ],
+  "prompt_policy": "Recorded points only. Validate at native size, report projected label collisions without moving clicks.",
+  "prediction_policy": "CNN zero logit threshold; SAM maximum internal score; fixed range widths .08/.12. No tuning.",
+  "summary_policy": "All seeds separately; object median and photo macro mean; per-category results. No selected winner.",
+  "code_sha256": {
+    "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\tests\\evaluate_transfer_segmentation.py": "e95b60d1a6e1e0f9259bd9a2d938f26e2232a3c7df765e39db5b7921a16d833a",
+    "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\tests\\prompted_conv_segmenter.py": "b26542a69a1e149e1389cbd410e724acce8c45d6bed45e1b73d4f685f61eedcf",
+    "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\tests\\click_segmentation.py": "cc729144d4b1991c10e8b2d712b902a874cfed91c934557f653badf9ffe5ad23"
+  },
+  "training_started": false,
+  "reserved_test_opened": false,
+  "retry_of": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\docs\\validation\\raw\\b5-transfer-evaluation-plan-v001-20261120T162216Z.json"
+}

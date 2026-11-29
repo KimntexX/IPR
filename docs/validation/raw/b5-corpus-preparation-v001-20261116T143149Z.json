@@ -1,0 +1,1127 @@
+{
+  "schema_version": 1,
+  "created_utc": "20261116T143149Z",
+  "campaign": "b5-reviewed-corpus-preparation",
+  "git_commit": "0c9cc2cf95acff680a4e844305d5a1a431b26ea9",
+  "working_tree_dirty": true,
+  "decisions": {
+    "phase1": "prompted region segmentation",
+    "phase2": "region/category association",
+    "ui_modes": [
+      "sky/background/human/animal presets",
+      "interactive selection"
+    ],
+    "text_prompts": "after stable release"
+  },
+  "training_started": false,
+  "production_modified": false,
+  "new_weights_downloaded": false,
+  "runtime": {
+    "python": "3.14.3",
+    "browser": "Edge via Playwright, Windows",
+    "proposal_model": "official SAM2.1 tiny, unchanged weights"
+  },
+  "planning_estimates_not_performance_guarantees": {
+    "onboarding_photos": [
+      12,
+      20
+    ],
+    "onboarding_masks": [
+      25,
+      40
+    ],
+    "pilot_photos": 120,
+    "pilot_reviewed_masks_minimum": 240,
+    "pilot_reviewed_masks_preferred": [
+      300,
+      360
+    ],
+    "approximate_photo_split": {
+      "train": 80,
+      "validation": 20,
+      "test": 20
+    },
+    "independent_groups_minimum": 24,
+    "not_claimed_sufficient_for_training_from_scratch": true
+  },
+  "catalog_sha256": "edd321028910360c8120f374219d005fa7832da42e4840bd7a34d21e5abc607f",
+  "assistant_catalog_sha256": "40611d43a25145be6fe5aa7d33c6cc785f85df0142ae24961898735fba98e46a",
+  "catalog_counts": {
+    "train": 55,
+    "validation": 20,
+    "test": 20
+  },
+  "camera_counts": {
+    "Canon EOS 60D": 69,
+    "Canon EOS R6 Mark III": 24,
+    "Canon EOS R7": 2
+  },
+  "group_counts": {
+    "train": 28,
+    "validation": 10,
+    "test": 10
+  },
+  "identical_source_hash_cross_split_conflicts": 0,
+  "group_and_near_duplicate_audit": "still required; camera/day grouping is only a proposal",
+  "assignments": [
+    {
+      "id": "4ef4e43679db9aeeee73",
+      "filename": "IMG_3875.JPG",
+      "source_sha256": "a7bb8642b804399ad7a4252a25bf114f3a21a8b20635a996a358b4417d75c0d7",
+      "camera": "Canon EOS 60D",
+      "session": "Canon EOS 60D|2025-01-11",
+      "leakage_group": "Canon EOS 60D|2025-01-11",
+      "split": "train"
+    },
+    {
+      "id": "9919dafbf5b00ae25232",
+      "filename": "IMG_3187.JPG",
+      "source_sha256": "1d60072e365dd5a442461bde19de2a217c869ef998d2c5ca3e8dab3d3b0f433a",
+      "camera": "Canon EOS 60D",
+      "session": "Canon EOS 60D|2025-01-11",
+      "leakage_group": "Canon EOS 60D|2025-01-11",
+      "split": "train"
+    },
+    {
+      "id": "34093d165a6607b5d90a",
+      "filename": "IMG_4189.JPG",
+      "source_sha256": "fda3d873816fe9699b4a6f64eddfd9e32467c8294b1b241248f4450b6b3a88b6",
+      "camera": "Canon EOS 60D",
+      "session": "Canon EOS 60D|2025-02-03",
+      "leakage_group": "Canon EOS 60D|2025-02-03",
+      "split": "train"
+    },
+    {
+      "id": "fac2d2e78e529b1fd70f",
+      "filename": "IMG_4330.JPG",
+      "source_sha256": "42e9167db31461508a803b300372797faf8776be507c9fa128a3804cac5d6b81",
+      "camera": "Canon EOS 60D",
+      "session": "Canon EOS 60D|2025-02-03",
+      "leakage_group": "Canon EOS 60D|2025-02-03",
+      "split": "train"
+    },
+    {
+      "id": "b15d105995b9ca054085",
+      "filename": "IMG_4446.JPG",
+      "source_sha256": "306a5a0ede01354698f356e8ab1e594ea2a2fbededc334b0a6ad34b12db4bca8",
+      "camera": "Canon EOS 60D",
+      "session": "Canon EOS 60D|2025-03-02",
+      "leakage_group": "Canon EOS 60D|2025-03-02",
+      "split": "train"
+    },
+    {
+      "id": "c328364aea5099a041ca",
+      "filename": "IMG_4612.JPG",
+      "source_sha256": "935dfb02d68c849099ed8f53df46f8aaf4697f9e3059697fcbf21a5d159f5690",
+      "camera": "Canon EOS 60D",
+      "session": "Canon EOS 60D|2025-03-02",
+      "leakage_group": "Canon EOS 60D|2025-03-02",
+      "split": "train"
+    },
+    {
+      "id": "9b1974de89f35a161254",
+      "filename": "IMG_5221.JPG",
+      "source_sha256": "a60c212f7ca12beb064b1c46750c57324f6418cc47d16e5638292b8aefd5941f",
+      "camera": "Canon EOS 60D",
+      "session": "Canon EOS 60D|2025-03-15",
+      "leakage_group": "Canon EOS 60D|2025-03-15",
+      "split": "train"
+    },
+    {
+      "id": "a1762fe2d5fb27a5ceee",
+      "filename": "IMG_4767.JPG",
+      "source_sha256": "c22d74b151e0d74afcf05b43f1098fb963192e2c60283ad18f9fa07ef46f6b9b",
+      "camera": "Canon EOS 60D",
+      "session": "Canon EOS 60D|2025-03-15",
+      "leakage_group": "Canon EOS 60D|2025-03-15",
+      "split": "train"
+    },
+    {
+      "id": "2835b629c683c95e567f",
+      "filename": "IMG_5245.JPG",
+      "source_sha256": "fc3f20defa28f4173c2823f43c32c40bee052695c2fed83817b696b4ef0d5d94",
+      "camera": "Canon EOS 60D",
+      "session": "Canon EOS 60D|2025-03-18",
+      "leakage_group": "Canon EOS 60D|2025-03-18",
+      "split": "train"
+    },
+    {
+      "id": "eef97b027906f121c7e0",
+      "filename": "IMG_5364.JPG",
+      "source_sha256": "76ada5e87987f5e4fee35d67a4948910711a912d7e3e6fdba6c85532760810fb",
+      "camera": "Canon EOS 60D",
+      "session": "Canon EOS 60D|2025-03-18",
+      "leakage_group": "Canon EOS 60D|2025-03-18",
+      "split": "train"
+    },
+    {
+      "id": "35ca7287d460c71baf65",
+      "filename": "IMG_5466.JPG",
+      "source_sha256": "9486e83c78acdd2919baad409f9a19db9e2b03d60597b604fdd10df97e211844",
+      "camera": "Canon EOS 60D",
+      "session": "Canon EOS 60D|2025-04-06",
+      "leakage_group": "Canon EOS 60D|2025-04-06",
+      "split": "train"
+    },
+    {
+      "id": "52a1740b9c5a10df95b4",
+      "filename": "IMG_5804.JPG",
+      "source_sha256": "9ab917d02e49762abd3084395b047e39ead528ac3103394c13f37aabde6969cd",
+      "camera": "Canon EOS 60D",
+      "session": "Canon EOS 60D|2025-04-06",
+      "leakage_group": "Canon EOS 60D|2025-04-06",
+      "split": "train"
+    },
+    {
+      "id": "61c74b3e3f5f56277ed2",
+      "filename": "IMG_5869.JPG",
+      "source_sha256": "01cd5af121fd3177334f0bbe240cc9d25562f3b49de913345622cbf57a26991e",
+      "camera": "Canon EOS 60D",
+      "session": "Canon EOS 60D|2025-05-29",
+      "leakage_group": "Canon EOS 60D|2025-05-29",
+      "split": "train"
+    },
+    {
+      "id": "7a1fa099a35305420080",
+      "filename": "IMG_5870.JPG",
+      "source_sha256": "18e92b6b4a1def7cbb6f0d833dad0dda10cb944ea45c64d9c7fa2726b8c9ecfb",
+      "camera": "Canon EOS 60D",
+      "session": "Canon EOS 60D|2025-05-29",
+      "leakage_group": "Canon EOS 60D|2025-05-29",
+      "split": "train"
+    },
+    {
+      "id": "2bd5f164396b8a142882",
+      "filename": "IMG_5932.JPG",
+      "source_sha256": "ab71a0ffa2d537997b811e74102660c1cbb7898e01d83e2df3859f065ef693d1",
+      "camera": "Canon EOS 60D",
+      "session": "Canon EOS 60D|2025-05-31",
+      "leakage_group": "Canon EOS 60D|2025-05-31",
+      "split": "train"
+    },
+    {
+      "id": "f9a91953dd5591f5f717",
+      "filename": "IMG_5882.JPG",
+      "source_sha256": "c882acc2eefb8b99fa2c8bde85c47b0d1200e2fc4bb69033ad5430fb8a92e78e",
+      "camera": "Canon EOS 60D",
+      "session": "Canon EOS 60D|2025-05-31",
+      "leakage_group": "Canon EOS 60D|2025-05-31",
+      "split": "train"
+    },
+    {
+      "id": "7307028c7ddc632abbc5",
+      "filename": "IMG_5956.JPG",
+      "source_sha256": "3ecd14dca5b4c71bac7760a8dceb7d7e9f8d2047765ecd5bc2a3a7e5a0917468",
+      "camera": "Canon EOS 60D",
+      "session": "Canon EOS 60D|2025-06-02",
+      "leakage_group": "Canon EOS 60D|2025-06-02",
+      "split": "train"
+    },
+    {
+      "id": "aa306e6e01ac7eb25d84",
+      "filename": "IMG_5949.JPG",
+      "source_sha256": "d4eb99132bee827dabafef4072ec92a72efbe05e9dbdac81b1fae99feb33f5e6",
+      "camera": "Canon EOS 60D",
+      "session": "Canon EOS 60D|2025-06-02",
+      "leakage_group": "Canon EOS 60D|2025-06-02",
+      "split": "train"
+    },
+    {
+      "id": "a82dbe73c7243e9d4cd5",
+      "filename": "IMG_6203.JPG",
+      "source_sha256": "43d398468b91be004cddbfca77d115df4ed69ff015d9d186c73c4980f23723c9",
+      "camera": "Canon EOS 60D",
+      "session": "Canon EOS 60D|2025-06-04",
+      "leakage_group": "Canon EOS 60D|2025-06-04",
+      "split": "train"
+    },
+    {
+      "id": "c7e9f80293c99018247b",
+      "filename": "IMG_6077.JPG",
+      "source_sha256": "5088b11613afee47c7b43490a5d3dac7b06f3c6c059186a347e4b15f0e1d43a3",
+      "camera": "Canon EOS 60D",
+      "session": "Canon EOS 60D|2025-06-04",
+      "leakage_group": "Canon EOS 60D|2025-06-04",
+      "split": "train"
+    },
+    {
+      "id": "299db73a5c930cb3203a",
+      "filename": "IMG_6258-Enhanced-NR.jpg",
+      "source_sha256": "e022eb3b0cfb5dbc0418d07efc52cbc7f56b55b4300c8cea4ca6fe338a0d497e",
+      "camera": "Canon EOS 60D",
+      "session": "Canon EOS 60D|2025-06-09",
+      "leakage_group": "Canon EOS 60D|2025-06-09",
+      "split": "train"
+    },
+    {
+      "id": "a6e153e301d93b097f94",
+      "filename": "IMG_6308-Enhanced-NR.jpg",
+      "source_sha256": "1dfbe11877f52642bd6eeac5ac94945bf6f4b73f2c17bf4de4d747a2b6513917",
+      "camera": "Canon EOS 60D",
+      "session": "Canon EOS 60D|2025-06-09",
+      "leakage_group": "Canon EOS 60D|2025-06-09",
+      "split": "train"
+    },
+    {
+      "id": "047326bb8fa088cd3dce",
+      "filename": "IMG_6556.jpg",
+      "source_sha256": "9313a2a6ad67d19b6e724c763e2fd29f171e9b03c1f8178d02001724aaf36a75",
+      "camera": "Canon EOS 60D",
+      "session": "Canon EOS 60D|2025-07-12",
+      "leakage_group": "Canon EOS 60D|2025-07-12",
+      "split": "validation"
+    },
+    {
+      "id": "3d17b68048eb9eb9a4a6",
+      "filename": "IMG_6593.jpg",
+      "source_sha256": "760d78bc2f2c3ee83515f9df5f43a7619e221b1ebb34b124ca363d3c7c8e01e1",
+      "camera": "Canon EOS 60D",
+      "session": "Canon EOS 60D|2025-07-12",
+      "leakage_group": "Canon EOS 60D|2025-07-12",
+      "split": "validation"
+    },
+    {
+      "id": "50d56c010323a89ff513",
+      "filename": "IMG_6873.jpg",
+      "source_sha256": "ff3919fdbcd7eb9b7ef844f55a4ec1ff18be2c71cff5e5475d3d8653a4a1677b",
+      "camera": "Canon EOS 60D",
+      "session": "Canon EOS 60D|2025-10-05",
+      "leakage_group": "Canon EOS 60D|2025-10-05",
+      "split": "validation"
+    },
+    {
+      "id": "ce94523544b620e4507c",
+      "filename": "IMG_6874.jpg",
+      "source_sha256": "27860a6ca8cdb6b067daba7c56d6099f316df414f8c7f120e188cf223f7ada74",
+      "camera": "Canon EOS 60D",
+      "session": "Canon EOS 60D|2025-10-05",
+      "leakage_group": "Canon EOS 60D|2025-10-05",
+      "split": "validation"
+    },
+    {
+      "id": "0e261c92f21a373a02ea",
+      "filename": "IMG_6906.jpg",
+      "source_sha256": "22caa9d5d02dec147050f32adaee3f59b280243b0d7a6083e296793cc0d506e9",
+      "camera": "Canon EOS 60D",
+      "session": "Canon EOS 60D|2025-10-06",
+      "leakage_group": "Canon EOS 60D|2025-10-06",
+      "split": "validation"
+    },
+    {
+      "id": "beaf294ca55309e1d32b",
+      "filename": "IMG_6878-2.jpg",
+      "source_sha256": "99b4d96ff5a17f0722ade7a6fdc0217852ed4d27d5e752fb2658ef2e961a4c51",
+      "camera": "Canon EOS 60D",
+      "session": "Canon EOS 60D|2025-10-06",
+      "leakage_group": "Canon EOS 60D|2025-10-06",
+      "split": "validation"
+    },
+    {
+      "id": "5a44246aaf17d2ee8db4",
+      "filename": "IMG_6917.jpg",
+      "source_sha256": "bdd27df8fd5e814cf4f4f64e6459af7b477eb52fb9e7d346cd2f57ba9243d094",
+      "camera": "Canon EOS 60D",
+      "session": "Canon EOS 60D|2025-10-08",
+      "leakage_group": "Canon EOS 60D|2025-10-08",
+      "split": "train"
+    },
+    {
+      "id": "8c9dccdaddb10e517b7e",
+      "filename": "IMG_6996.jpg",
+      "source_sha256": "d7f992302e9ce6ac0f3797e090d0c705d1fe71647e6d0822400d39e00ae29fa5",
+      "camera": "Canon EOS 60D",
+      "session": "Canon EOS 60D|2025-10-08",
+      "leakage_group": "Canon EOS 60D|2025-10-08",
+      "split": "train"
+    },
+    {
+      "id": "3fc6b5340fee4685aa94",
+      "filename": "IMG_7021.jpg",
+      "source_sha256": "dcb8581276a28595d7aab07d2c638af01f1ac04cc5220de28a92a0fefa147538",
+      "camera": "Canon EOS 60D",
+      "session": "Canon EOS 60D|2025-10-09",
+      "leakage_group": "Canon EOS 60D|2025-10-09",
+      "split": "train"
+    },
+    {
+      "id": "c45c029635c85779d42b",
+      "filename": "IMG_7184.jpg",
+      "source_sha256": "39a2b1188230a13c25b35c070f977d51d330d8bf91ce19dac1d1a3d9b34b81b7",
+      "camera": "Canon EOS 60D",
+      "session": "Canon EOS 60D|2025-10-09",
+      "leakage_group": "Canon EOS 60D|2025-10-09",
+      "split": "train"
+    },
+    {
+      "id": "3c2a70ccb0bf79fd6a42",
+      "filename": "IMG_7211-2.jpg",
+      "source_sha256": "e524e6784071f3b87200adc408f1bfa86e8b041591c9bd31a0e54c98390b6acf",
+      "camera": "Canon EOS 60D",
+      "session": "Canon EOS 60D|2025-10-10",
+      "leakage_group": "Canon EOS 60D|2025-10-10",
+      "split": "train"
+    },
+    {
+      "id": "c80ed9062693da472889",
+      "filename": "IMG_7329-2.jpg",
+      "source_sha256": "7e3ce9bd29492caa7de9376f8a83cb0bce767f85c822cea675eae813907045fb",
+      "camera": "Canon EOS 60D",
+      "session": "Canon EOS 60D|2025-10-12",
+      "leakage_group": "Canon EOS 60D|2025-10-12",
+      "split": "validation"
+    },
+    {
+      "id": "caf49b53164cc54706c4",
+      "filename": "IMG_7255.jpg",
+      "source_sha256": "0e60832789187ec64284ab85a28529cb86b2853ea1a14462b8a8d8eb6c85caad",
+      "camera": "Canon EOS 60D",
+      "session": "Canon EOS 60D|2025-10-12",
+      "leakage_group": "Canon EOS 60D|2025-10-12",
+      "split": "validation"
+    },
+    {
+      "id": "122eaf5708036db2cea3",
+      "filename": "IMG_7345.jpg",
+      "source_sha256": "7aedf567728687f61115c93877f7509eb5aa29d8dbf3ca5d71b4ee79b82ec61a",
+      "camera": "Canon EOS 60D",
+      "session": "Canon EOS 60D|2025-10-13",
+      "leakage_group": "Canon EOS 60D|2025-10-13",
+      "split": "train"
+    },
+    {
+      "id": "ec28a972cc8a9f9e5320",
+      "filename": "IMG_7445.jpg",
+      "source_sha256": "37ee889df447910bed2b93ae62a7dad8d94931929f79d2cc7177704588e8b7fe",
+      "camera": "Canon EOS 60D",
+      "session": "Canon EOS 60D|2025-10-13",
+      "leakage_group": "Canon EOS 60D|2025-10-13",
+      "split": "train"
+    },
+    {
+      "id": "5adeff8cb662c7838cf3",
+      "filename": "IMG_7449.jpg",
+      "source_sha256": "e085b86969fb44310975c49710ea7f1486c8e20859f3d9dc5ec0fe7b8b216c32",
+      "camera": "Canon EOS 60D",
+      "session": "Canon EOS 60D|2025-10-14",
+      "leakage_group": "Canon EOS 60D|2025-10-14",
+      "split": "train"
+    },
+    {
+      "id": "ba00a3bf0f20c237d07f",
+      "filename": "_MG_7553.jpg",
+      "source_sha256": "1b2aecc3dd8bc6887d20ce371fb80c8825bb7d3d1d50861cbf8f2f945bca6c27",
+      "camera": "Canon EOS 60D",
+      "session": "Canon EOS 60D|2025-10-14",
+      "leakage_group": "Canon EOS 60D|2025-10-14",
+      "split": "train"
+    },
+    {
+      "id": "24b9f373cd81b9e3b869",
+      "filename": "IMG_7678-2.jpg",
+      "source_sha256": "c8bc7edae47f62c7a1fce709f8ac01fbad44848af2e2a30840e58396463f5661",
+      "camera": "Canon EOS 60D",
+      "session": "Canon EOS 60D|2025-10-15",
+      "leakage_group": "Canon EOS 60D|2025-10-15",
+      "split": "validation"
+    },
+    {
+      "id": "dfb0af4127e8b95c18e5",
+      "filename": "_MG_7561.jpg",
+      "source_sha256": "8f9858a41202d16607b3b1bc91af2c7b1b5344f5037bbbb5e3ddb46c0e703a87",
+      "camera": "Canon EOS 60D",
+      "session": "Canon EOS 60D|2025-10-15",
+      "leakage_group": "Canon EOS 60D|2025-10-15",
+      "split": "validation"
+    },
+    {
+      "id": "1ad918adafc228a25815",
+      "filename": "_MG_7910_DxO.jpg",
+      "source_sha256": "4f03b1db17866a3ad600a3f5b9fbcfe8662331bdf08188e3cb89d69d9f2587ff",
+      "camera": "Canon EOS 60D",
+      "session": "Canon EOS 60D|2025-11-30",
+      "leakage_group": "Canon EOS 60D|2025-11-30",
+      "split": "train"
+    },
+    {
+      "id": "905fcc4df7cc11140171",
+      "filename": "_MG_7862_DxO.jpg",
+      "source_sha256": "df851391d66a2cf8a2543e2ff1a62cffdd7175207b8b66f748631b4f7f63626e",
+      "camera": "Canon EOS 60D",
+      "session": "Canon EOS 60D|2025-11-30",
+      "leakage_group": "Canon EOS 60D|2025-11-30",
+      "split": "train"
+    },
+    {
+      "id": "0700fed1195fffb2e46b",
+      "filename": "IMG_8509.jpg",
+      "source_sha256": "7c59638e7cf59da4178c78660d3f006bbe38d19d6bdd9e3190531e749c778d0e",
+      "camera": "Canon EOS 60D",
+      "session": "Canon EOS 60D|2026-05-03",
+      "leakage_group": "Canon EOS 60D|2026-05-03",
+      "split": "train"
+    },
+    {
+      "id": "b5d70d2513db5a7aa734",
+      "filename": "IMG_8569.jpg",
+      "source_sha256": "cd7018d5691d1266f4984fb70731ec9cf70151bd84bf07573204deb19ac64b94",
+      "camera": "Canon EOS 60D",
+      "session": "Canon EOS 60D|2026-05-03",
+      "leakage_group": "Canon EOS 60D|2026-05-03",
+      "split": "train"
+    },
+    {
+      "id": "20ac13893d8d73e68e21",
+      "filename": "IMG_8658.jpg",
+      "source_sha256": "5337d49640a070e572d434bc4e5ae86fad06104d0567002a700f9ef217614442",
+      "camera": "Canon EOS 60D",
+      "session": "Canon EOS 60D|2026-05-11",
+      "leakage_group": "Canon EOS 60D|2026-05-11",
+      "split": "train"
+    },
+    {
+      "id": "31d57e22ba296dfcae41",
+      "filename": "IMG_8578.jpg",
+      "source_sha256": "fda3be985fca936b2efb2ccbc9bffbfbedd9cfc9ec092ed1f177079f04748a3b",
+      "camera": "Canon EOS 60D",
+      "session": "Canon EOS 60D|2026-05-11",
+      "leakage_group": "Canon EOS 60D|2026-05-11",
+      "split": "train"
+    },
+    {
+      "id": "b3349f0a6b219c5f5956",
+      "filename": "IMG_8677.jpg",
+      "source_sha256": "3d4bafaa2bdb66d7b14ab938d0b53ba9855dddd64211197930c41b5cb8857958",
+      "camera": "Canon EOS 60D",
+      "session": "Canon EOS 60D|2026-05-24",
+      "leakage_group": "Canon EOS 60D|2026-05-24",
+      "split": "train"
+    },
+    {
+      "id": "f28446c88cec943bb31e",
+      "filename": "IMG_8672.jpg",
+      "source_sha256": "f13107e026b0f431d5d305b4f977d19def8e2d6e38a319726d2fd6db6cb2eef8",
+      "camera": "Canon EOS 60D",
+      "session": "Canon EOS 60D|2026-05-24",
+      "leakage_group": "Canon EOS 60D|2026-05-24",
+      "split": "train"
+    },
+    {
+      "id": "af4ffeb77529c8fbf7c1",
+      "filename": "IMG_8723.jpg",
+      "source_sha256": "4813a24f971716373785ea7984a379d22c42eef5bcad03e02506711d02eb015c",
+      "camera": "Canon EOS 60D",
+      "session": "Canon EOS 60D|2026-05-30",
+      "leakage_group": "Canon EOS 60D|2026-05-30",
+      "split": "train"
+    },
+    {
+      "id": "b52f5a70346dd8ccf465",
+      "filename": "IMG_8709.jpg",
+      "source_sha256": "5fdb23d68d61c0bba5c324a6094028d406880eae3db4b211448de7dd85ed67b9",
+      "camera": "Canon EOS 60D",
+      "session": "Canon EOS 60D|2026-05-30",
+      "leakage_group": "Canon EOS 60D|2026-05-30",
+      "split": "train"
+    },
+    {
+      "id": "61475af21a9f794ddbb2",
+      "filename": "IMG_8773.jpg",
+      "source_sha256": "840e1bd492405e8b16a1d60d142366c17771412abde03efd0343b91101393afd",
+      "camera": "Canon EOS 60D",
+      "session": "Canon EOS 60D|2026-06-14",
+      "leakage_group": "Canon EOS 60D|2026-06-14",
+      "split": "train"
+    },
+    {
+      "id": "70ab8be8b8da43cd5255",
+      "filename": "IMG_8726.jpg",
+      "source_sha256": "57a697f9593a4bc5ad74ab42ef4b69acf594c13a672c10b2331b6a026426d5ac",
+      "camera": "Canon EOS 60D",
+      "session": "Canon EOS 60D|2026-06-14",
+      "leakage_group": "Canon EOS 60D|2026-06-14",
+      "split": "train"
+    },
+    {
+      "id": "86d94a1bccf2f48b4df0",
+      "filename": "6V1A8978.jpg",
+      "source_sha256": "02cba06859218aad0cc136851c2b5dcf19c55c97ef260b960a91bd998774c72d",
+      "camera": "Canon EOS R6 Mark III",
+      "session": "Canon EOS R6 Mark III|2026-07-11",
+      "leakage_group": "Canon EOS R6 Mark III|2026-07-11",
+      "split": "train"
+    },
+    {
+      "id": "9b3ced4d5262ef66be10",
+      "filename": "6V1A8931-2.jpg",
+      "source_sha256": "131839fc2b28e7f805a65c48494d708134984d17d427d7400012a7f1d1886817",
+      "camera": "Canon EOS R6 Mark III",
+      "session": "Canon EOS R6 Mark III|2026-07-11",
+      "leakage_group": "Canon EOS R6 Mark III|2026-07-11",
+      "split": "train"
+    },
+    {
+      "id": "1e96a67990abafb952f8",
+      "filename": "6V1A8983.jpg",
+      "source_sha256": "ca62c0b92a0f4a2ff4826b76b619437154cafe7fc80e74f52672d3ea7e2f33e4",
+      "camera": "Canon EOS R6 Mark III",
+      "session": "Canon EOS R6 Mark III|2026-07-14",
+      "leakage_group": "Canon EOS R6 Mark III|2026-07-14",
+      "split": "validation"
+    },
+    {
+      "id": "24fe53faf7552deb76ee",
+      "filename": "6V1A8988.jpg",
+      "source_sha256": "a6e09b7ddf175e486c331139e85a49c0ffba09e1ca73453197ac47b9825cd8d2",
+      "camera": "Canon EOS R6 Mark III",
+      "session": "Canon EOS R6 Mark III|2026-07-14",
+      "leakage_group": "Canon EOS R6 Mark III|2026-07-14",
+      "split": "validation"
+    },
+    {
+      "id": "622b6e563d54f851d524",
+      "filename": "6V1A9018-2.jpg",
+      "source_sha256": "b5d8445ab7ff022df1b83da427645195bb45099f7670bfd331c13b7dbd2d98a9",
+      "camera": "Canon EOS R6 Mark III",
+      "session": "Canon EOS R6 Mark III|2026-07-15",
+      "leakage_group": "Canon EOS R6 Mark III|2026-07-15",
+      "split": "train"
+    },
+    {
+      "id": "d86d97064a253636d6fc",
+      "filename": "6V1A9015-2.jpg",
+      "source_sha256": "8483e7e3e68b9813cba2a8df76fd75eef7d0945095d9102bd313b0a3c6115271",
+      "camera": "Canon EOS R6 Mark III",
+      "session": "Canon EOS R6 Mark III|2026-07-15",
+      "leakage_group": "Canon EOS R6 Mark III|2026-07-15",
+      "split": "train"
+    },
+    {
+      "id": "8fbb75cc9e16775d748d",
+      "filename": "6V1A9238-2.jpg",
+      "source_sha256": "7932c49eebf0dda10349fc8c39005462344e4ff30238555bfab3f512ba42d426",
+      "camera": "Canon EOS R6 Mark III",
+      "session": "Canon EOS R6 Mark III|2026-07-17",
+      "leakage_group": "Canon EOS R6 Mark III|2026-07-17",
+      "split": "train"
+    },
+    {
+      "id": "9d5dce89b334663fea0a",
+      "filename": "6V1A9228.jpg",
+      "source_sha256": "a5343acaa234915f4a61de2b67a5a67e75e426f51c5db787cbb39a3d51e7d8a9",
+      "camera": "Canon EOS R6 Mark III",
+      "session": "Canon EOS R6 Mark III|2026-07-17",
+      "leakage_group": "Canon EOS R6 Mark III|2026-07-17",
+      "split": "train"
+    },
+    {
+      "id": "053551f338747b2d9377",
+      "filename": "6V1A9240.jpg",
+      "source_sha256": "fe9c2bd7077a46bf65d6b60a5cd334dc40d7c7eb49ce626f5d7c5ab5250977bd",
+      "camera": "Canon EOS R6 Mark III",
+      "session": "Canon EOS R6 Mark III|2026-07-21",
+      "leakage_group": "Canon EOS R6 Mark III|2026-07-21",
+      "split": "validation"
+    },
+    {
+      "id": "5fa4e7524de06f67e3c9",
+      "filename": "6V1A9922.jpg",
+      "source_sha256": "ccad7c01bb3ac6dfc7455c3c7896c90604d7d8fde51a115672b5087f3e5c33d6",
+      "camera": "Canon EOS R6 Mark III",
+      "session": "Canon EOS R6 Mark III|2026-07-21",
+      "leakage_group": "Canon EOS R6 Mark III|2026-07-21",
+      "split": "validation"
+    },
+    {
+      "id": "7e70de4a7dc32d269dba",
+      "filename": "6V1A0025.jpg",
+      "source_sha256": "ce8ebafa9de514e98da937a5a3b290e9576d939f2806bb11c325432a89231ab0",
+      "camera": "Canon EOS R6 Mark III",
+      "session": "Canon EOS R6 Mark III|2026-08-05",
+      "leakage_group": "Canon EOS R6 Mark III|2026-08-05",
+      "split": "train"
+    },
+    {
+      "id": "cfd66fcb42967c6014e2",
+      "filename": "6V1A0097.jpg",
+      "source_sha256": "f60561899657f854cabd42ca118d51e14141f83c3c3981c952d4e2d7731cb96f",
+      "camera": "Canon EOS R6 Mark III",
+      "session": "Canon EOS R6 Mark III|2026-08-05",
+      "leakage_group": "Canon EOS R6 Mark III|2026-08-05",
+      "split": "train"
+    },
+    {
+      "id": "493af9b88ff8844b7753",
+      "filename": "6V1A0136-2.jpg",
+      "source_sha256": "e86a5fe569b56e444ee61699d129a939d4517deb82f265ffba1ae58b01c8fcef",
+      "camera": "Canon EOS R6 Mark III",
+      "session": "Canon EOS R6 Mark III|2026-08-12",
+      "leakage_group": "Canon EOS R6 Mark III|2026-08-12",
+      "split": "validation"
+    },
+    {
+      "id": "ed8111c66297de4478e5",
+      "filename": "6V1A0211-2.jpg",
+      "source_sha256": "98035cb29e8e041f6e1283efed369f0e8f29df34f18227700eaac4177409041d",
+      "camera": "Canon EOS R6 Mark III",
+      "session": "Canon EOS R6 Mark III|2026-08-12",
+      "leakage_group": "Canon EOS R6 Mark III|2026-08-12",
+      "split": "validation"
+    },
+    {
+      "id": "609677f56f93486ca598",
+      "filename": "6V1A0233-2.jpg",
+      "source_sha256": "d04b4fc4f9dbed382759a2b8d5102860987f2d42baa5988ddfbfbf72408cb17f",
+      "camera": "Canon EOS R6 Mark III",
+      "session": "Canon EOS R6 Mark III|2026-08-16",
+      "leakage_group": "Canon EOS R6 Mark III|2026-08-16",
+      "split": "train"
+    },
+    {
+      "id": "f39578514778d27eeb79",
+      "filename": "6V1A0277.jpg",
+      "source_sha256": "4d4dd485068d5bb69a7f05bd294cea7533623815fd5932da9856e79f0484ca3c",
+      "camera": "Canon EOS R6 Mark III",
+      "session": "Canon EOS R6 Mark III|2026-08-16",
+      "leakage_group": "Canon EOS R6 Mark III|2026-08-16",
+      "split": "train"
+    },
+    {
+      "id": "2d6861e9b064877aeac9",
+      "filename": "6V1A0278.jpg",
+      "source_sha256": "d44cbd025d7945af393ef449cc1f4f98c95c8a6980beef7e00352dc351f0a372",
+      "camera": "Canon EOS R6 Mark III",
+      "session": "Canon EOS R6 Mark III|2026-08-23",
+      "leakage_group": "Canon EOS R6 Mark III|2026-08-23",
+      "split": "validation"
+    },
+    {
+      "id": "91614b61829a1baa93fa",
+      "filename": "6V1A0641.jpg",
+      "source_sha256": "a9b55e3942aeb5d378f240c6938f6d3bd50ef57f6342cd42d691adea93ac1623",
+      "camera": "Canon EOS R6 Mark III",
+      "session": "Canon EOS R6 Mark III|2026-08-23",
+      "leakage_group": "Canon EOS R6 Mark III|2026-08-23",
+      "split": "validation"
+    },
+    {
+      "id": "6e3848bc75040f78b0b6",
+      "filename": "6V1A0770.jpg",
+      "source_sha256": "440f05102a25853ac2961e376e8483fbea1e792edca6c6d4107545da7f1924ca",
+      "camera": "Canon EOS R6 Mark III",
+      "session": "Canon EOS R6 Mark III|2026-08-25",
+      "leakage_group": "Canon EOS R6 Mark III|2026-08-25",
+      "split": "train"
+    },
+    {
+      "id": "a9c8a94ba7bc18ba4195",
+      "filename": "6V1A1230.jpg",
+      "source_sha256": "0f98da366ac48a7f4a7f83a4cea3a90f4eea97521716a61fdd778afddee75fa0",
+      "camera": "Canon EOS R6 Mark III",
+      "session": "Canon EOS R6 Mark III|2026-08-25",
+      "leakage_group": "Canon EOS R6 Mark III|2026-08-25",
+      "split": "train"
+    },
+    {
+      "id": "88c44cf540ddb5f0bc95",
+      "filename": "7Y6A7618.jpg",
+      "source_sha256": "9cdd697a850b3c4831c4ec21a3d93021d8908152dcfd9a3aeaa9642ba3b1ae69",
+      "camera": "Canon EOS R7",
+      "session": "Canon EOS R7|2025-09-13",
+      "leakage_group": "Canon EOS R7|2025-09-13",
+      "split": "validation"
+    },
+    {
+      "id": "d038fcc50842ad0e672c",
+      "filename": "7Y6A7089.jpg",
+      "source_sha256": "6c637636ed5d11a86e2e33b70f870ab53a342db2bc8cfce11f92dd3088c45150",
+      "camera": "Canon EOS R7",
+      "session": "Canon EOS R7|2025-09-13",
+      "leakage_group": "Canon EOS R7|2025-09-13",
+      "split": "validation"
+    },
+    {
+      "id": "e4116b259f3d0b80ca2a",
+      "filename": "IMG_4677.JPG",
+      "source_sha256": "fdb8e79f0c73f5c78d9e83570992a35849bd5350a2143463d3fb882ebb1ef6ac",
+      "camera": "Canon EOS 60D",
+      "session": "Canon EOS 60D|2025-03-13",
+      "leakage_group": "Canon EOS 60D|2025-03-13",
+      "split": "test"
+    },
+    {
+      "id": "ee1ff7b4404dfc9a7f59",
+      "filename": "IMG_4713.JPG",
+      "source_sha256": "de3db1dbd1890a2cdccc154384507438b78e87e6f201f42f3b10534083766a30",
+      "camera": "Canon EOS 60D",
+      "session": "Canon EOS 60D|2025-03-13",
+      "leakage_group": "Canon EOS 60D|2025-03-13",
+      "split": "test"
+    },
+    {
+      "id": "544ce46236bdeb97be20",
+      "filename": "IMG_6075.JPG",
+      "source_sha256": "2f8391800f0899ad978f17ca026f8f148b337113117b7af3958370bca983a520",
+      "camera": "Canon EOS 60D",
+      "session": "Canon EOS 60D|2025-06-03",
+      "leakage_group": "Canon EOS 60D|2025-06-03",
+      "split": "test"
+    },
+    {
+      "id": "f2e249247d39747a6b46",
+      "filename": "IMG_5966.JPG",
+      "source_sha256": "fdeaf73284f7897669082f244e93b85ff4238554bfca04cbc775e207f4ad9939",
+      "camera": "Canon EOS 60D",
+      "session": "Canon EOS 60D|2025-06-03",
+      "leakage_group": "Canon EOS 60D|2025-06-03",
+      "split": "test"
+    },
+    {
+      "id": "1acbff0eae15e10c8071",
+      "filename": "IMG_6253.JPG",
+      "source_sha256": "35a8c40413328043464fc5145bd6517e73b267c9d3ed4af5fd7f29735e82cadd",
+      "camera": "Canon EOS 60D",
+      "session": "Canon EOS 60D|2025-06-08",
+      "leakage_group": "Canon EOS 60D|2025-06-08",
+      "split": "test"
+    },
+    {
+      "id": "c564367df9bc25f7fd4c",
+      "filename": "IMG_6211.JPG",
+      "source_sha256": "afdd4aa17ec881b6a7fc10c69c8d7087a929104a9ef5967f06a5765f08a5feb3",
+      "camera": "Canon EOS 60D",
+      "session": "Canon EOS 60D|2025-06-08",
+      "leakage_group": "Canon EOS 60D|2025-06-08",
+      "split": "test"
+    },
+    {
+      "id": "03ddbbf18cfb07d0044f",
+      "filename": "IMG_6467.jpg",
+      "source_sha256": "1883c3e43a04da20cef80279082785cbbdf5ca9e3b153220fdb83fac740f3d3f",
+      "camera": "Canon EOS 60D",
+      "session": "Canon EOS 60D|2025-06-21",
+      "leakage_group": "Canon EOS 60D|2025-06-21",
+      "split": "test"
+    },
+    {
+      "id": "9cc8f8d62c72be9b35a5",
+      "filename": "IMG_6382.jpg",
+      "source_sha256": "3aa5536f73a923e36744a03a24f366be842abf8a60bf23d2a1fd633c507d0c2b",
+      "camera": "Canon EOS 60D",
+      "session": "Canon EOS 60D|2025-06-21",
+      "leakage_group": "Canon EOS 60D|2025-06-21",
+      "split": "test"
+    },
+    {
+      "id": "5a4ad3081a061cadfaab",
+      "filename": "IMG_6481.jpg",
+      "source_sha256": "2abf7f39b681723e50d5bb172649c7b35b9b127ccc492e1786fde9ea3e9ecc42",
+      "camera": "Canon EOS 60D",
+      "session": "Canon EOS 60D|2025-07-11",
+      "leakage_group": "Canon EOS 60D|2025-07-11",
+      "split": "test"
+    },
+    {
+      "id": "64ce88eabfe189a65e3a",
+      "filename": "IMG_6551.jpg",
+      "source_sha256": "5fb564246bb5b8e38d26968eb17e07fc9288a20af7f19c08c5b13f00ceab0adc",
+      "camera": "Canon EOS 60D",
+      "session": "Canon EOS 60D|2025-07-11",
+      "leakage_group": "Canon EOS 60D|2025-07-11",
+      "split": "test"
+    },
+    {
+      "id": "23b8809ac90acc81d718",
+      "filename": "IMG_7219-2.jpg",
+      "source_sha256": "e06949ff76891f9d07e9d6bb26a2f339d1637d480e993c5f2e2158824da9a889",
+      "camera": "Canon EOS 60D",
+      "session": "Canon EOS 60D|2025-10-11",
+      "leakage_group": "Canon EOS 60D|2025-10-11",
+      "split": "test"
+    },
+    {
+      "id": "9a3158e5eb120aca6abb",
+      "filename": "IMG_7230.jpg",
+      "source_sha256": "3da66ab3308a5d0cc4fbb018a033d65c88d66c2588c4379ef67d25d7606093ab",
+      "camera": "Canon EOS 60D",
+      "session": "Canon EOS 60D|2025-10-11",
+      "leakage_group": "Canon EOS 60D|2025-10-11",
+      "split": "test"
+    },
+    {
+      "id": "11581d1ec7e6221a4759",
+      "filename": "IMG_8498.jpg",
+      "source_sha256": "6d115c748bfbfcb7565a76ff70d70ebf21b591e6e986a861f8077fa19afdd225",
+      "camera": "Canon EOS 60D",
+      "session": "Canon EOS 60D|2026-05-02",
+      "leakage_group": "Canon EOS 60D|2026-05-02",
+      "split": "test"
+    },
+    {
+      "id": "f10161ab28a550e15a25",
+      "filename": "IMG_8476.jpg",
+      "source_sha256": "0d163688db302f0a9d6c4b71564af53c6401543693291e5b2ecaaca67e2fc903",
+      "camera": "Canon EOS 60D",
+      "session": "Canon EOS 60D|2026-05-02",
+      "leakage_group": "Canon EOS 60D|2026-05-02",
+      "split": "test"
+    },
+    {
+      "id": "29a98aca946ea9c4b8d4",
+      "filename": "IMG_9221.jpg",
+      "source_sha256": "e8a3e38f2675552153325a32055df8a0f28a72d69d6b4ce882c7d7d8328ba9e1",
+      "camera": "Canon EOS 60D",
+      "session": "Canon EOS 60D|2026-07-17",
+      "leakage_group": "Canon EOS 60D|2026-07-17",
+      "split": "test"
+    },
+    {
+      "id": "5938494b41c73ada912f",
+      "filename": "IMG_9222.jpg",
+      "source_sha256": "c2b51e4128020416aef8c07945bb23d3746a0b5f03042a173ec664ec3a0bba6b",
+      "camera": "Canon EOS 60D",
+      "session": "Canon EOS 60D|2026-07-17",
+      "leakage_group": "Canon EOS 60D|2026-07-17",
+      "split": "test"
+    },
+    {
+      "id": "0cbcef271f2f2bb012dc",
+      "filename": "6V1A9071.jpg",
+      "source_sha256": "0d3913481d84b244f5b41b5861857444dd86a1a093e34ae799ea5987c34c6f73",
+      "camera": "Canon EOS R6 Mark III",
+      "session": "Canon EOS R6 Mark III|2026-07-16",
+      "leakage_group": "Canon EOS R6 Mark III|2026-07-16",
+      "split": "test"
+    },
+    {
+      "id": "97b9990cabe55f3b5841",
+      "filename": "6V1A9034.jpg",
+      "source_sha256": "b6445e974b737c4b9977a8997abf928c059f84908b0a422a09b2d2231f288122",
+      "camera": "Canon EOS R6 Mark III",
+      "session": "Canon EOS R6 Mark III|2026-07-16",
+      "leakage_group": "Canon EOS R6 Mark III|2026-07-16",
+      "split": "test"
+    },
+    {
+      "id": "ae32d9495bb8ab46c301",
+      "filename": "6V1A0213.jpg",
+      "source_sha256": "7c7dd90785f5ffe8d60a971560a9d50dfc3cbf9d1984341b8bafd01fbd6a483c",
+      "camera": "Canon EOS R6 Mark III",
+      "session": "Canon EOS R6 Mark III|2026-08-13",
+      "leakage_group": "Canon EOS R6 Mark III|2026-08-13",
+      "split": "test"
+    },
+    {
+      "id": "ae9c1139bc1b60f8c69d",
+      "filename": "6V1A0216-2.jpg",
+      "source_sha256": "bf94b2e5b7b859411b6f7cf1c435d5d882d24a5c35276032224b710577d1cd98",
+      "camera": "Canon EOS R6 Mark III",
+      "session": "Canon EOS R6 Mark III|2026-08-13",
+      "leakage_group": "Canon EOS R6 Mark III|2026-08-13",
+      "split": "test"
+    }
+  ],
+  "initial_annotation_coverage": {
+    "counts": {
+      "validation": {
+        "photos_available": 20,
+        "photos_annotated": 0,
+        "groups": 0,
+        "reviewed_masks": 0,
+        "categories": {},
+        "category_photos": {},
+        "difficulties": {}
+      },
+      "train": {
+        "photos_available": 55,
+        "photos_annotated": 7,
+        "groups": 6,
+        "reviewed_masks": 0,
+        "categories": {},
+        "category_photos": {},
+        "difficulties": {}
+      },
+      "test": {
+        "photos_available": 20,
+        "photos_annotated": 0,
+        "groups": 0,
+        "reviewed_masks": 0,
+        "categories": {},
+        "category_photos": {},
+        "difficulties": {}
+      }
+    },
+    "targets_are_planning_estimates": true,
+    "pilot_target": {
+      "distinct_photos": 120,
+      "reviewed_masks": 240,
+      "groups": 24
+    },
+    "not_a_qualification": true
+  },
+  "manual_draft_import": {
+    "ledger_sha256": "9bf55b4cb993a8157e97a1e3918d14e25625ae36d96dcb2d9ec8753fdd4851ae",
+    "records": [
+      {
+        "object_id": "263f1209191345e6bf53fe3e3c2bb839",
+        "source_sha256": "9ab917d02e49762abd3084395b047e39ead528ac3103394c13f37aabde6969cd",
+        "case_id": "52a1740b9c5a10df95b4",
+        "manual_reference": {
+          "annotation_sha256": "93fc9ef47b0486f96b7b5684b99bd78326b0d10156433ebaa7c633ebe139b6f3",
+          "truth_sha256": "c276132c0c00446f82f2cb7b2ce121f49eeafb8dcdefc4e7d7345a4166a2f653",
+          "original_object_id": "263f1209191345e6bf53fe3e3c2bb839",
+          "original_revision": 1,
+          "pixels_reproduced_exactly": true
+        },
+        "new_truth_sha256": "c276132c0c00446f82f2cb7b2ce121f49eeafb8dcdefc4e7d7345a4166a2f653",
+        "new_status": "draft"
+      },
+      {
+        "object_id": "028bffd6c10b48af98a61693dd07decf",
+        "source_sha256": "a7bb8642b804399ad7a4252a25bf114f3a21a8b20635a996a358b4417d75c0d7",
+        "case_id": "4ef4e43679db9aeeee73",
+        "manual_reference": {
+          "annotation_sha256": "d0f19b737ca4088672c1ba449eeedd837c8a9d7a4dfd9ab6c17fde3d9c45e56f",
+          "truth_sha256": "bd4d1f3edcc12a083266c05538dc38e4cf582662f4fea928ff07f051b5f48b37",
+          "original_object_id": "028bffd6c10b48af98a61693dd07decf",
+          "original_revision": 1,
+          "pixels_reproduced_exactly": true
+        },
+        "new_truth_sha256": "bd4d1f3edcc12a083266c05538dc38e4cf582662f4fea928ff07f051b5f48b37",
+        "new_status": "draft"
+      },
+      {
+        "object_id": "0140e82ae0bd487793795e9e34573f05",
+        "source_sha256": "42e9167db31461508a803b300372797faf8776be507c9fa128a3804cac5d6b81",
+        "case_id": "fac2d2e78e529b1fd70f",
+        "manual_reference": {
+          "annotation_sha256": "259fd268eb654d683b3f08e497d83b8d7c8235234a07dec2352a23113ced9dea",
+          "truth_sha256": "8f5cdd6484199acc1c060a4489aa74c5192715e007e9d36ef064974717fa4453",
+          "original_object_id": "0140e82ae0bd487793795e9e34573f05",
+          "original_revision": 1,
+          "pixels_reproduced_exactly": true
+        },
+        "new_truth_sha256": "8f5cdd6484199acc1c060a4489aa74c5192715e007e9d36ef064974717fa4453",
+        "new_status": "draft"
+      },
+      {
+        "object_id": "3eec0b2b82a848838e563365e466e1d3",
+        "source_sha256": "c882acc2eefb8b99fa2c8bde85c47b0d1200e2fc4bb69033ad5430fb8a92e78e",
+        "case_id": "f9a91953dd5591f5f717",
+        "manual_reference": {
+          "annotation_sha256": "e8bc5f156eabb1a0d47d123191aa0a1a1a2252266321847c900b1460599cf40a",
+          "truth_sha256": "d731e5956fa3e7c06bbbb8ea0f48f309d7fb5c7adfad154f6418fc6ff72b8d38",
+          "original_object_id": "3eec0b2b82a848838e563365e466e1d3",
+          "original_revision": 1,
+          "pixels_reproduced_exactly": true
+        },
+        "new_truth_sha256": "d731e5956fa3e7c06bbbb8ea0f48f309d7fb5c7adfad154f6418fc6ff72b8d38",
+        "new_status": "draft"
+      },
+      {
+        "object_id": "48bd45b4140343e4870641b4d50fff6d",
+        "source_sha256": "18e92b6b4a1def7cbb6f0d833dad0dda10cb944ea45c64d9c7fa2726b8c9ecfb",
+        "case_id": "7a1fa099a35305420080",
+        "manual_reference": {
+          "annotation_sha256": "1d7c3140def4086ab956bd6591b1a432cbeace16bc42caea5cb7f21bba410298",
+          "truth_sha256": "b85d630777d47bf8ebb9dd7de2cafb5f0cb454df646fae256a209bd515f40359",
+          "original_object_id": "48bd45b4140343e4870641b4d50fff6d",
+          "original_revision": 1,
+          "pixels_reproduced_exactly": true
+        },
+        "new_truth_sha256": "b85d630777d47bf8ebb9dd7de2cafb5f0cb454df646fae256a209bd515f40359",
+        "new_status": "draft"
+      },
+      {
+        "object_id": "aa7e8fc9e51d42c785f43a766ecdbf49",
+        "source_sha256": "ab71a0ffa2d537997b811e74102660c1cbb7898e01d83e2df3859f065ef693d1",
+        "case_id": "2bd5f164396b8a142882",
+        "manual_reference": {
+          "annotation_sha256": "e5f050648763142f9844b3138d6631d2a76c97bae0d8fa79c3fb68d09069305f",
+          "truth_sha256": "853265499c8d2216bdfd7f806d50a246f4d127eabb595c11ed67120894dcad0e",
+          "original_object_id": "aa7e8fc9e51d42c785f43a766ecdbf49",
+          "original_revision": 1,
+          "pixels_reproduced_exactly": true
+        },
+        "new_truth_sha256": "853265499c8d2216bdfd7f806d50a246f4d127eabb595c11ed67120894dcad0e",
+        "new_status": "draft"
+      },
+      {
+        "object_id": "3b091467087a416db8577feb6ac7d3fd",
+        "source_sha256": "e022eb3b0cfb5dbc0418d07efc52cbc7f56b55b4300c8cea4ca6fe338a0d497e",
+        "case_id": "299db73a5c930cb3203a",
+        "manual_reference": {
+          "annotation_sha256": "fddf8457c8b2dd1e8e0b9f25e3cca0f1938047c8fa3f48ff7e4ea6f3347ba3c9",
+          "truth_sha256": "f687f9208ff8acf9db36700457bbb5384a943e463cf1c24cb49478fff0f65e12",
+          "original_object_id": "3b091467087a416db8577feb6ac7d3fd",
+          "original_revision": 1,
+          "pixels_reproduced_exactly": true
+        },
+        "new_truth_sha256": "f687f9208ff8acf9db36700457bbb5384a943e463cf1c24cb49478fff0f65e12",
+        "new_status": "draft"
+      }
+    ],
+    "original_masks_unchanged": true,
+    "status": "seven drafts, no automatic reviewed truth"
+  },
+  "implementation_sha256": {
+    "tests/segmentation_training_corpus.py": "e89a31a39a784f45feae12e16924f9acdc4fcf919c17b038ec65bbe239871215",
+    "tests/prepare_segmentation_corpus.py": "3ac0827a448bc69f555552555d654679186664fd926474c8417c560311c708e1",
+    "tests/import_segmentation_references.py": "1488b5469efab6c0787e22319c0d7ee857bf2a284b049512c37eaf92c60b007f",
+    "tests/test_segmentation_corpus.py": "8f8a4256154ae0f3f05979dbf34f734256bcb544b248e1a4bc233f2c13340e80",
+    "tests/corpus_browser_probe.py": "73dfa483e7c5d807630f980283d770a9f34bbee281a235ad33b3bed6451b5dc6",
+    "tests/segmentation_annotation.py": "118ac6c39de0f869581a4b8d03ddf53e44e13fa36b4667f22cdcdb73ae855b61",
+    "tests/segmentation_review.py": "1c20b1e93b3c82eae35b8f7c98c3a11224fa40bdb8b0845f7352f103598e7f60",
+    "tests/test_segmentation_review.py": "926f641d861afcbc5ce440df16eb93148eef96b60f7f4027636036f913e544e9",
+    "tests/review_browser_probe.py": "c53607eabee14666f8e082558822f9930eed983d91b668b403e727a08fd24a39",
+    "tests/start_segmentation_bench.ps1": "5a772a2517223abdf99c6ede83eade1053cbcff61223caeb4d8df2e4cbeb0496",
+    "tests/annotation_ui/app.js": "46273d740fe8e9eafd5dce8175ac40b941168e2eeb6d2c831ed47b7e8dce5e65",
+    "tests/annotation_ui/index.html": "7f2908623c0ef5fca1f13da818fc6deae8f1d5c6f7c89c9ebfe71905522bc022",
+    "tests/annotation_ui/style.css": "e3bb624ef27e81a1898046c85eae555f36593fa1254b29fee4deda4d2b29230e",
+    "tests/review_ui/app.js": "28aa1ea309705ccc3db9c8bfb26ff6b92f54f93dac35bda568bdea8c83e9492c",
+    "tests/review_ui/index.html": "ed62f1df524df790222119465fe3826d5dd62817aa529210cbfa2644d76b6200",
+    "scripts/test-rules.json": "4f4a01f68a5b18808b7e326ae8bc7cf9d2034f8733a5752208fbf30171391a8d"
+  },
+  "checks": {
+    "targeted_python_tests": {
+      "corpus": 17,
+      "annotation": 13,
+      "review": 13,
+      "click_segmentation": 13,
+      "click_refinement": 4,
+      "review_analysis": 4,
+      "test_selection": 19,
+      "total": 83,
+      "passed": true
+    },
+    "edge_corpus": {
+      "passed": true,
+      "source_and_proposal_unchanged": true,
+      "negative_photo_without_fake_object": true,
+      "review_gate_and_reload": true,
+      "photo_inventory_export": true,
+      "javascript_errors": []
+    },
+    "edge_manual_annotation_regression": {
+      "passed": true,
+      "source_unchanged": true
+    },
+    "edge_real_sam": {
+      "passed": true,
+      "selected_logits_refinement": true,
+      "box_and_clear": true,
+      "positive_negative_undo_reset": true,
+      "manual_references_unchanged": true,
+      "last_saved_predict_ms": 34.07429996877909,
+      "process_peak_bytes": 1126621184,
+      "javascript_errors": []
+    }
+  },
+  "limits": [
+    "Prepared annotations are not a qualified learning bench.",
+    "No quality improvement claim for box/logit refinement; only functionality tested.",
+    "Model-assisted annotations carry provenance; final test refuses model seeds.",
+    "No training loader, weight optimization, semantic full-map export or background-mask generation yet.",
+    "Original rendered images, masks and immutable user metadata remain outside Git and must be backed up.",
+    "No ONNX/IPR integration, other OS qualification, push, merge to dev or tag."
+  ]
+}

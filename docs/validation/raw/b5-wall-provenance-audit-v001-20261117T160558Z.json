@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-11-17T16:05:58.707909+00:00",
+  "scene": "6V1A9549",
+  "object_id": "c814873434b241ea8f291eb9a723b1fc",
+  "annotation_sha256": "b1f5305bdc7734ef55d20f3a0f392f8990bd2c3740301b45e880ce2f0b2a72b5",
+  "mask_sha256": "75a355fd7a71335f2677c3f7ee76c99bb5d76100a60c3f90fd27b1137d342cf9",
+  "method": "polygon",
+  "author": "Codex",
+  "guidance": {
+    "name": "Mur visible avec prises",
+    "category": "climbing_wall",
+    "method": "polygon",
+    "polygon": [
+      [
+        0.38,
+        0
+      ],
+      [
+        0.9999,
+        0
+      ],
+      [
+        0.9999,
+        0.9999
+      ],
+      [
+        0.31,
+        0.9999
+      ],
+      [
+        0.31,
+        0.17
+      ]
+    ],
+    "subtract": [
+      "Personne 1"
+    ],
+    "extent": "Zone visible définie par son contour ; éléments humains exclus. Limites dessinées par IA à reprendre au zoom."
+  },
+  "attribution": "Wall contour drawn directly by Codex, not a SAM wall prediction. SAM person mask subsequently subtracted.",
+  "findings": [
+    "Left black climbing wall omitted",
+    "Part of left beige climbing panels omitted",
+    "Top diagonal polygon edge includes ceiling outside the wall",
+    "Seed note refers incorrectly to rock; copied contextual wording does not describe this indoor frame"
+  ],
+  "all_requested_wall_method_counts": {
+    "polygon": 10
+  },
+  "other_wall_contours_visually_audited_by_this_check": false,
+  "mask_modified": false,
+  "model_quality_inference": "Cannot attribute this wall contour failure to SAM. This annotation must not become a reference without correction.",
+  "training_started": false
+}

@@ -18,6 +18,7 @@ Cette zone contient les documents de référence qui décrivent les composants, 
 - [Socle d'édition bêta (B0)](socle-edition-b0.md) : inventaire, décisions, mise en place de l'exécuteur de tâches, de la recette CBOR, de l'historique et des cartes de valeurs locales, bilan B0.4.
 - [Fonctions de Lightroom](roadmap-fonctions-lightroom.md) : chaque fonction du panneau Modifier, son état dans IPR, sa planification et l'ordre proposé.
 - [Plan d'action bêta](roadmap-beta.md) : géométrie, calques/filtres, suppression d'objets et réseaux locaux bruit/netteté/formes/objets ; cible non implémentée.
+- [Feuille de route stable v1.Y.X](roadmap-stable.md) — qualification des boîtiers, profils IPR, installateur, site et publication.
 - [Travail, affichage ICC et export](gestion-couleurs-affichage.md) : séparation cible, distincte du code actuel.
 - [Intégration Rec.2020 linéaire](integration-rec2020.md) : master porté, audit initial, contrats et qualification restant à compléter.
 - [Recette RAW et changement de profil](../decisions/ADR-0006-restauration-raw-et-retouche-profil.md) : choix RAW introduits en v5 et conservés en v6 avec l'optique, tampon pré-DCP et réinitialisations distinctes.
@@ -31,6 +32,7 @@ Cette zone contient les documents de référence qui décrivent les composants, 
 - [Préparation B5 : détection](detection-objets.md) : clic sur un objet, lignes, modèles à évaluer, contrats et validation ; aucun code.
 - [Préparation B9 : fusion HDR](fusion-hdr.md) : fusion radiométrique, DNG flottant, paliers et prises à faire ; aucun code.
 - [`ImageEditor` en orchestrateur](plan-imageeditor-orchestrateur.md) : état mesuré, cible et paliers de la refonte ; aucun code.
+- [Aperçu adaptatif](apercu-adaptatif.md) : zone visible en pleine résolution au zoom ; audit des étapes du rendu, conception et étapes (12 novembre 2026).
 - [Empilement et panorama](empilement-et-panorama.md) : plan multi-images, ancre utilisateur, alignement ciel/sol, recadrage automatique et dossier tampon disque ; non implémenté.
 - [Arborescence des sources](../../src/README.md) : domaines C++/QML et bibliothèque interne `iprEngine`.
 - [Préférences de l’interface](ui-preferences.md) : INI utilisateur, géométrie, sections, couleurs et schéma extensible.

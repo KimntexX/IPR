@@ -1,0 +1,18 @@
+{
+    "schema_version":  1,
+    "arm_guide":  "build-patch_detection/native-refine-cmake/9539-diagnostic-guide.bin",
+    "confirmation":  "docs/validation/raw/b5-guided-cutout-confirmation-plan-v001-20261124T124510Z.json",
+    "max_seconds":  450,
+    "selection":  "Development only. Repeat the same photometric fit with one substantial touched frame edge to isolate the geometry gate. Fit, separation rule and support remain fixed.",
+    "created_utc":  "20261126T122216Z",
+    "historical":  "docs/validation/raw/b5-guided-cutout-user-gestures-result-v001-20261122T153915Z.json",
+    "hashes":  {
+                   "docs/validation/raw/b5-guided-cutout-user-gestures-result-v001-20261122T153915Z.json":  "ca278701e982b8a0dfc613490fb35c0dba68d977ad017ca6d82eb3cc7e2ca5fb",
+                   "docs/validation/raw/b5-guided-cutout-confirmation-plan-v001-20261124T124510Z.json":  "205648eb9d798760c40f5e883f0bcae76814283d566c3e53d30407948819aacf",
+                   "tests/study_guided_photometric_occlusion.py":  "71c6a6a723b4e76849bfae56d31e0d01ad8b655e676292675c79825c4a1033d0",
+                   "tests/study_guided_inverse_prompt.py":  "a0754f2b6d5234d6d709914ece9e30a9f04001ce8f60309735a34c55312b31d1",
+                   "build-patch_detection/native-refine-cmake/9539-diagnostic-guide.bin":  "edd77b7bf95f42d682cdb09bead8b9f07fe04535408776524a30ee3aee989d9d",
+                   "tests/study_guided_cutout_cnn.py":  "0d2aa5ea785c0329a359d708655c9c929f1642a5d6e847a29b3a0763906ab99a"
+               },
+    "minimum_edges":  1
+}

@@ -19,6 +19,7 @@ constexpr int largestMaskCount = 64;
 constexpr int largestShapeCount = 64;
 constexpr int largestStrokeCount = 4096;
 constexpr int largestPointCount = 65536;
+constexpr int largestClickCount = 64;
 
 // In the sliders' units; the modules bound the sums with the global values.
 constexpr std::array<float, LocalValues::ParameterCount> valueLimit{
@@ -66,6 +67,45 @@ void paintLinear(const Shape &shape, ipr::Image &out)
                 }
                 const float t = (float(x) - from.x) * axis.x / lengthSquared + (float(y) - from.y) * axis.y / lengthSquared;
                 row[x] = 1.0f - ImageMath::smoothStep(0.0f, 1.0f, t);
+            }
+        }
+    });
+}
+
+void paintCone(const Shape &shape, ipr::Image &out)
+{
+    const auto start = pixelOf(shape.start, out.size());
+    const auto end = pixelOf(shape.end, out.size());
+    const auto axis = end - start;
+    const float length = std::sqrt(axis.dot(axis));
+    const float scale = float(std::max(out.width(), out.height()));
+    const float nearHalf = shape.kind == Kind::Triangle ? 0.0f : shape.startWidth * scale * 0.5f;
+    const float farHalf = shape.endWidth * scale * 0.5f;
+    if (length < 1e-4f || nearHalf + farHalf < 1e-4f) return;
+    const ipr::Point2f normal{-axis.y / length, axis.x / length};
+    const float inverseLength = 1.0f / length;
+    ipr::parallelRows(out.height(), [&](int first, int last) {
+        for (int y = first; y < last; ++y) {
+            float *row = out.mutableRow<float>(y);
+            for (int x = 0; x < out.width(); ++x) {
+                const ipr::Point2f offset{float(x) - start.x, float(y) - start.y};
+                const float along = offset.dot(axis) * inverseLength * inverseLength;
+                const float halfWidth = nearHalf + along * (farHalf - nearHalf);
+                const float across = std::abs(offset.dot(normal));
+                if (along < 0 || along > 1 || halfWidth <= 0 || across > halfWidth) {
+                    row[x] = 0;
+                    continue;
+                }
+                // Independent axial and transverse limits keep equal-coverage sides
+                // straight. Multiplying these ramps rounds the beam into a bulb.
+                float edge = 1.0f;
+                if (shape.feather > 0) {
+                    edge = ImageMath::smoothStep(0.0f, shape.feather, 1.0f - across / halfWidth);
+                    edge = std::min(edge, std::clamp((1.0f - along) / (shape.feather * 0.5f), 0.0f, 1.0f));
+                    if (nearHalf > 0)
+                        edge = std::min(edge, std::clamp(along / (shape.feather * 0.5f), 0.0f, 1.0f));
+                }
+                row[x] = std::min(edge, 1.0f - shape.diffusion * along);
             }
         }
     });
@@ -211,6 +251,70 @@ void paintRange(const Shape &shape, const ipr::Image &luminance, ipr::Image &out
     });
 }
 
+// The model's pixels cover the whole canvas: bilinear sampling, pixel centres aligned.
+void paintObject(const Shape &shape, ipr::Image &out)
+{
+    const ipr::Image *pixels = shape.objectPixels.get();
+    if (!pixels || pixels->empty() || pixels->depth() != ipr::Depth::U8 || pixels->channels() != 1)
+        return;
+    const int width = pixels->width(), height = pixels->height();
+    const float scaleX = float(width) / float(out.width()), scaleY = float(height) / float(out.height());
+    std::vector<int> x0(size_t(out.width())), x1(size_t(out.width()));
+    std::vector<float> fx(size_t(out.width()));
+    for (int x = 0; x < out.width(); ++x) {
+        const float s = std::clamp((float(x) + 0.5f) * scaleX - 0.5f, 0.0f, float(width - 1));
+        x0[size_t(x)] = int(s);
+        x1[size_t(x)] = std::min(x0[size_t(x)] + 1, width - 1);
+        fx[size_t(x)] = s - float(x0[size_t(x)]);
+    }
+    ipr::parallelRows(out.height(), [&](int from, int to) {
+        for (int y = from; y < to; ++y) {
+            const float s = std::clamp((float(y) + 0.5f) * scaleY - 0.5f, 0.0f, float(height - 1));
+            const int y0 = int(s), y1 = std::min(y0 + 1, height - 1);
+            const float fy = s - float(y0);
+            const std::uint8_t *top = pixels->row<std::uint8_t>(y0);
+            const std::uint8_t *bottom = pixels->row<std::uint8_t>(y1);
+            float *row = out.mutableRow<float>(y);
+            for (int x = 0; x < out.width(); ++x) {
+                const size_t i = size_t(x);
+                const float upper = float(top[x0[i]]) + fx[i] * float(int(top[x1[i]]) - int(top[x0[i]]));
+                const float lower = float(bottom[x0[i]]) + fx[i] * float(int(bottom[x1[i]]) - int(bottom[x0[i]]));
+                row[x] = (upper + fy * (lower - upper)) / 255.0f;
+            }
+        }
+    });
+}
+
+void paintPolygon(const std::vector<ipr::Point2f> &polygon, ipr::Image &out)
+{
+    if (polygon.size() < 3)
+        return;
+    std::vector<ipr::Point2f> points;
+    points.reserve(polygon.size());
+    for (const auto &point : polygon)
+        points.push_back(pixelOf(point, out.size()));
+    ipr::parallelRows(out.height(), [&](int first, int last) {
+        std::vector<float> crossings;
+        crossings.reserve(points.size());
+        for (int y = first; y < last; ++y) {
+            crossings.clear();
+            auto previous = points.back();
+            for (const auto &point : points) {
+                if ((previous.y <= y && point.y > y) || (point.y <= y && previous.y > y))
+                    crossings.push_back(previous.x + (y - previous.y) * (point.x - previous.x) / (point.y - previous.y));
+                previous = point;
+            }
+            std::sort(crossings.begin(), crossings.end());
+            auto *row = out.mutableRow<float>(y);
+            for (size_t i = 1; i < crossings.size(); i += 2) {
+                const int left = int(std::ceil(std::clamp(crossings[i - 1], 0.0f, float(out.width()))));
+                const int right = int(std::ceil(std::clamp(crossings[i], 0.0f, float(out.width()))));
+                std::fill(row + left, row + right, 1.0f);
+            }
+        }
+    });
+}
+
 ipr::Image shapeCoverage(const Shape &shape, const ipr::Size &canvas, const ipr::Image &luminance)
 {
     ipr::Image out = ipr::filled(canvas, ipr::Depth::F32, 1, 0.0);
@@ -221,12 +325,24 @@ ipr::Image shapeCoverage(const Shape &shape, const ipr::Size &canvas, const ipr:
     case Kind::Radial:
         paintRadial(shape, out);
         break;
+    case Kind::Triangle:
+    case Kind::Trapezoid:
+        paintCone(shape, out);
+        break;
     case Kind::Brush:
         for (const BrushStroke &stroke : shape.strokes)
             paintStroke(stroke, out);
         break;
     case Kind::LuminanceRange:
         paintRange(shape, luminance, out);
+        break;
+    case Kind::Object:
+        paintObject(shape, out);
+        break;
+    case Kind::Polygon:
+        paintPolygon(shape.polygon, out);
+        break;
+    case Kind::RasterCorrection: // Applied in order by combinedCoverage with its source map.
         break;
     }
     if (shape.inverted)
@@ -275,6 +391,11 @@ bool readFloat(const QVariant &value, float &number)
 
 } // namespace
 
+bool operator==(const ObjectClick &a, const ObjectClick &b)
+{
+    return a.point == b.point && a.positive == b.positive;
+}
+
 bool operator==(const BrushStroke &a, const BrushStroke &b)
 {
     return a.points == b.points && a.size == b.size && a.feather == b.feather && a.flow == b.flow;
@@ -285,12 +406,15 @@ bool operator==(const Shape &a, const Shape &b)
     return a.kind == b.kind && a.combine == b.combine && a.inverted == b.inverted && a.start == b.start && a.end == b.end &&
            a.center == b.center && a.radiusX == b.radiusX && a.radiusY == b.radiusY && a.angle == b.angle &&
            a.feather == b.feather && a.strokes == b.strokes && a.rangeLow == b.rangeLow &&
-           a.rangeHigh == b.rangeHigh && a.rangeFeather == b.rangeFeather;
+            a.rangeHigh == b.rangeHigh && a.rangeFeather == b.rangeFeather &&
+            a.startWidth == b.startWidth && a.endWidth == b.endWidth && a.diffusion == b.diffusion &&
+            a.objectAsset == b.objectAsset && a.objectClicks == b.objectClicks && // same asset, same pixels
+            a.polygon == b.polygon && a.raster == b.raster;
 }
 
 bool operator==(const Mask &a, const Mask &b)
 {
-    return a.name == b.name && a.visible == b.visible && a.opacity == b.opacity && a.shapes == b.shapes && a.values == b.values;
+    return a.frame == b.frame && a.name == b.name && a.visible == b.visible && a.opacity == b.opacity && a.shapes == b.shapes && a.values == b.values;
 }
 
 bool bound(Masks &masks)
@@ -304,8 +428,9 @@ bool bound(Masks &masks)
         point = {std::clamp(point.x, -4.0f, 5.0f), std::clamp(point.y, -4.0f, 5.0f)};
         return true;
     };
+    qsizetype rasterBytes = 0;
     for (Mask &mask : masks) {
-        if (!std::isfinite(mask.opacity) || int(mask.shapes.size()) > largestShapeCount)
+        if (!Geometry::bound(mask.frame) || !std::isfinite(mask.opacity) || int(mask.shapes.size()) > largestShapeCount)
             return false;
         mask.opacity = std::clamp(mask.opacity, 0.0f, 1.0f);
         for (size_t i = 0; i < mask.values.size(); ++i) {
@@ -314,16 +439,31 @@ bool bound(Masks &masks)
             mask.values[i] = std::clamp(mask.values[i], -valueLimit[i], valueLimit[i]);
         }
         for (Shape &shape : mask.shapes) {
+            rasterBytes += shape.raster.runs.size();
+            if (rasterBytes > 2 * 1024 * 1024 || shape.polygon.size() > largestPointCount ||
+                (shape.kind == Kind::RasterCorrection && !MaskRaster::valid(shape.raster)))
+                return false;
+            for (auto &point : shape.polygon)
+                if (!place(point))
+                    return false;
             if (!place(shape.start) || !place(shape.end) || !place(shape.center) || !std::isfinite(shape.radiusX) ||
                 !std::isfinite(shape.radiusY) || !std::isfinite(shape.angle) || !std::isfinite(shape.feather) ||
                 !std::isfinite(shape.rangeLow) || !std::isfinite(shape.rangeHigh) || !std::isfinite(shape.rangeFeather) ||
-                int(shape.strokes.size()) > largestStrokeCount)
+                !std::isfinite(shape.startWidth) || !std::isfinite(shape.endWidth) || !std::isfinite(shape.diffusion) ||
+                int(shape.strokes.size()) > largestStrokeCount || int(shape.objectClicks.size()) > largestClickCount ||
+                (shape.kind == Kind::Object ? !validAssetName(shape.objectAsset) : !shape.objectAsset.isEmpty()))
                 return false;
+            for (ObjectClick &click : shape.objectClicks)
+                if (!place(click.point))
+                    return false;
             shape.rangeLow = std::clamp(shape.rangeLow, 0.0f, 1.0f);
             shape.rangeHigh = std::clamp(shape.rangeHigh, shape.rangeLow, 1.0f);
             shape.rangeFeather = std::clamp(shape.rangeFeather, 0.0f, 1.0f);
             shape.radiusX = std::clamp(shape.radiusX, 0.0f, 8.0f);
             shape.radiusY = std::clamp(shape.radiusY, 0.0f, 8.0f);
+            shape.startWidth = std::clamp(shape.startWidth, 0.0f, 8.0f);
+            shape.endWidth = std::clamp(shape.endWidth, 0.0f, 8.0f);
+            shape.diffusion = std::clamp(shape.diffusion, 0.0f, 1.0f);
             shape.angle = std::clamp(shape.angle, -360.0f, 360.0f);
             shape.feather = std::clamp(shape.feather, 0.0f, 1.0f);
             for (BrushStroke &stroke : shape.strokes) {
@@ -373,10 +513,16 @@ ipr::Image rangeLuminance(const ipr::Image &linearRgb)
     return luminance;
 }
 
-ipr::Image coverage(const Mask &mask, const ipr::Size &canvas, const ipr::Image &luminance)
+static ipr::Image combinedCoverage(const Mask &mask, const ipr::Size &canvas, const ipr::Image &luminance,
+                                   const ipr::Matrix33d *frameToSource)
 {
     ipr::Image combined = ipr::filled(canvas, ipr::Depth::F32, 1, 0.0);
     for (const Shape &shape : mask.shapes) {
+        if (shape.kind == Kind::RasterCorrection) {
+            if (frameToSource)
+                MaskRaster::apply(shape.raster, *frameToSource, combined);
+            continue;
+        }
         const ipr::Image own = shapeCoverage(shape, canvas, luminance);
         switch (shape.combine) {
         case Combine::Add:
@@ -393,7 +539,27 @@ ipr::Image coverage(const Mask &mask, const ipr::Size &canvas, const ipr::Image 
     return combined;
 }
 
-LocalValues::Maps valueMaps(const Masks &masks, const ipr::Size &canvas, const ipr::Image &luminance)
+ipr::Image coverage(const Mask &mask, const ipr::Size &canvas, const ipr::Image &luminance)
+{
+    const auto identity = ipr::Matrix33d::identity();
+    return combinedCoverage(mask, canvas, luminance, &identity);
+}
+
+ipr::Image canvasCoverage(const Mask &mask, const Geometry::Settings &geometry,
+                         const ipr::Size &source, const ipr::Image &luminance)
+{
+    if (source.empty()) return {};
+    const auto inFrame = Geometry::reframe(luminance, geometry, mask.frame, source);
+    bool invertible = false;
+    const auto frameToSource = Geometry::homography(mask.frame, source).inv(&invertible);
+    return Geometry::reframe(combinedCoverage(mask, Geometry::canvasSize(mask.frame, source), inFrame,
+                                    invertible ? &frameToSource : nullptr),
+                   mask.frame, geometry, source);
+}
+
+static LocalValues::Maps calculateValueMaps(const Masks &masks, const ipr::Size &canvas,
+                                          const ipr::Image &luminance,
+                                          const Geometry::Settings *geometry, const ipr::Size &source)
 {
     LocalValues::Maps maps;
     if (!active(masks) || canvas.empty())
@@ -403,7 +569,10 @@ LocalValues::Maps valueMaps(const Masks &masks, const ipr::Size &canvas, const i
             std::all_of(mask.values.cbegin(), mask.values.cend(), [](float value) { return value == 0.0f; }))
             continue;
         // As OpenCV scaled a Mat: the product plus a zero shift.
-        const ipr::Image weight = ipr::mapped(coverage(mask, canvas, luminance),
+        const auto covered = geometry ? canvasCoverage(mask, *geometry, source, luminance)
+                                      : coverage(mask, canvas, luminance);
+        if (covered.empty()) continue;
+        const ipr::Image weight = ipr::mapped(covered,
                                               [opacity = mask.opacity](float v) { return v * opacity + 0.0f; });
         for (size_t i = 0; i < mask.values.size(); ++i) {
             if (mask.values[i] == 0.0f)
@@ -417,17 +586,15 @@ LocalValues::Maps valueMaps(const Masks &masks, const ipr::Size &canvas, const i
     return maps;
 }
 
-ipr::Image toSource(const ipr::Image &canvasMap, const Geometry::Settings &geometry, const ipr::Size &source)
+LocalValues::Maps valueMaps(const Masks &masks, const ipr::Size &canvas, const ipr::Image &luminance)
 {
-    if (canvasMap.empty() || !Geometry::transformsPixels(geometry))
-        return canvasMap.share();
-    const ipr::Size canvas = canvasMap.size();
-    // From a source pixel's index to a canvas pixel's: normalized at their outer edges in between.
-    const ipr::Matrix33d sourceToNormal(1.0 / source.width, 0, 0.5 / source.width, 0, 1.0 / source.height, 0.5 / source.height, 0, 0, 1);
-    const ipr::Matrix33d normalToCanvas(canvas.width, 0, -0.5, 0, canvas.height, -0.5, 0, 0, 1);
-    const ipr::Matrix33d sourceToCanvas = normalToCanvas * Geometry::homography(geometry, source) * sourceToNormal;
-    ipr::Image out = ipr::warpedPerspective(canvasMap, sourceToCanvas, source, ipr::Resampling::Linear, ipr::Outside::LastPixel);
-    return out;
+    return calculateValueMaps(masks, canvas, luminance, nullptr, {});
+}
+
+LocalValues::Maps canvasValueMaps(const Masks &masks, const Geometry::Settings &geometry,
+                                const ipr::Size &source, const ipr::Image &luminance)
+{
+    return calculateValueMaps(masks, Geometry::canvasSize(geometry, source), luminance, &geometry, source);
 }
 
 void appendKey(QDataStream &stream, const Masks &masks)
@@ -436,6 +603,10 @@ void appendKey(QDataStream &stream, const Masks &masks)
         return;
     stream << qint32(masks.size());
     for (const Mask &mask : masks) {
+        const auto &g = mask.frame;
+        stream << qint32(g.quarterTurns) << g.flipHorizontal << g.flipVertical << g.rotation
+               << qint32(g.vertical) << qint32(g.horizontal) << qint32(g.aspect) << qint32(g.scale)
+               << qint32(g.offsetX) << qint32(g.offsetY);
         stream << mask.visible << mask.opacity << qint32(mask.shapes.size());
         writeFloats(stream, mask.values);
         for (const Shape &shape : mask.shapes) {
@@ -443,6 +614,17 @@ void appendKey(QDataStream &stream, const Masks &masks)
                    << shape.end.x << shape.end.y << shape.center.x << shape.center.y << shape.radiusX << shape.radiusY
                    << shape.angle << shape.feather << shape.rangeLow << shape.rangeHigh << shape.rangeFeather
                    << qint32(shape.strokes.size());
+            if (shape.kind == Kind::Triangle || shape.kind == Kind::Trapezoid)
+                stream << shape.startWidth << shape.endWidth << shape.diffusion;
+            if (shape.kind == Kind::Object)
+                stream << shape.objectAsset << bool(shape.objectPixels);
+            if (shape.kind == Kind::Polygon) {
+                stream << qint32(shape.polygon.size());
+                for (const auto &point : shape.polygon)
+                    stream << point.x << point.y;
+            }
+            if (shape.kind == Kind::RasterCorrection)
+                stream << shape.raster.source << shape.raster.bounds << shape.raster.runs;
             for (const BrushStroke &stroke : shape.strokes) {
                 stream << stroke.size << stroke.feather << stroke.flow << qint32(stroke.points.size());
                 for (const ipr::Point2f &point : stroke.points)
@@ -472,6 +654,11 @@ QString kindName(Kind kind)
     case Kind::Radial: return QStringLiteral("radial");
     case Kind::Brush: return QStringLiteral("brush");
     case Kind::LuminanceRange: return QStringLiteral("luminanceRange");
+    case Kind::Triangle: return QStringLiteral("triangle");
+    case Kind::Trapezoid: return QStringLiteral("trapezoid");
+    case Kind::Object: return QStringLiteral("object");
+    case Kind::Polygon: return QStringLiteral("polygon");
+    case Kind::RasterCorrection: return QStringLiteral("rasterCorrection");
     }
     return {};
 }
@@ -488,7 +675,8 @@ QString combineName(Combine combine)
 
 bool kindNamed(const QString &name, Kind &kind)
 {
-    for (const Kind candidate : {Kind::Linear, Kind::Radial, Kind::Brush, Kind::LuminanceRange})
+    for (const Kind candidate : {Kind::Linear, Kind::Radial, Kind::Brush, Kind::LuminanceRange, Kind::Triangle,
+                                 Kind::Trapezoid, Kind::Polygon, Kind::RasterCorrection, Kind::Object})
         if (name == kindName(candidate)) {
             kind = candidate;
             return true;
@@ -506,6 +694,43 @@ bool combineNamed(const QString &name, Combine &combine)
     return false;
 }
 
+std::vector<QString> objectAssets(const Masks &masks)
+{
+    std::vector<QString> names;
+    for (const Mask &mask : masks)
+        for (const Shape &shape : mask.shapes)
+            if (shape.kind == Kind::Object && std::find(names.begin(), names.end(), shape.objectAsset) == names.end())
+                names.push_back(shape.objectAsset);
+    return names;
+}
+
+void attachObjectPixels(Masks &masks, const std::function<std::shared_ptr<const ipr::Image>(const QString &)> &lookup)
+{
+    for (Mask &mask : masks)
+        for (Shape &shape : mask.shapes) {
+            if (shape.kind != Kind::Object)
+                continue;
+            auto pixels = lookup ? lookup(shape.objectAsset) : nullptr;
+            const bool usable = pixels && !pixels->empty() && pixels->depth() == ipr::Depth::U8 && pixels->channels() == 1;
+            shape.objectPixels = usable ? std::move(pixels) : nullptr;
+        }
+}
+
+bool objectMissing(const Masks &masks)
+{
+    return std::any_of(masks.cbegin(), masks.cend(), [](const Mask &mask) {
+        return std::any_of(mask.shapes.cbegin(), mask.shapes.cend(),
+                           [](const Shape &shape) { return shape.kind == Kind::Object && !shape.objectPixels; });
+    });
+}
+
+bool validAssetName(const QString &name)
+{
+    return name.size() == 64 && std::all_of(name.cbegin(), name.cend(), [](QChar c) {
+        return (c >= QLatin1Char('0') && c <= QLatin1Char('9')) || (c >= QLatin1Char('a') && c <= QLatin1Char('f'));
+    });
+}
+
 QVariantList describe(const Masks &masks)
 {
     QVariantList list;
@@ -520,13 +745,42 @@ QVariantList describe(const Masks &masks)
                 {QStringLiteral("inverted"), shape.inverted}, {QStringLiteral("start"), pointValue(shape.start)},
                 {QStringLiteral("end"), pointValue(shape.end)}, {QStringLiteral("center"), pointValue(shape.center)},
                 {QStringLiteral("radiusX"), double(shape.radiusX)}, {QStringLiteral("radiusY"), double(shape.radiusY)},
+                {QStringLiteral("startWidth"), double(shape.startWidth)}, {QStringLiteral("endWidth"), double(shape.endWidth)},
+                {QStringLiteral("diffusion"), double(shape.diffusion)},
                 {QStringLiteral("angle"), double(shape.angle)}, {QStringLiteral("feather"), double(shape.feather)},
                 {QStringLiteral("strokes"), int(shape.strokes.size())},
                 {QStringLiteral("rangeLow"), double(shape.rangeLow)}, {QStringLiteral("rangeHigh"), double(shape.rangeHigh)},
-                {QStringLiteral("rangeFeather"), double(shape.rangeFeather)}});
+                {QStringLiteral("rangeFeather"), double(shape.rangeFeather)},
+                {QStringLiteral("clicks"), int(shape.objectClicks.size())},
+                {QStringLiteral("missing"), shape.kind == Kind::Object && !shape.objectPixels}});
         list.append(QVariantMap{{QStringLiteral("name"), mask.name}, {QStringLiteral("visible"), mask.visible},
                                 {QStringLiteral("opacity"), double(mask.opacity)}, {QStringLiteral("values"), values},
                                 {QStringLiteral("shapes"), shapes}});
+    }
+    return list;
+}
+
+QVariantList describeOnCanvas(const Masks &masks, const Geometry::Settings &geometry, const ipr::Size &source)
+{
+    QVariantList list = describe(masks);
+    if (source.empty()) return list;
+    const auto current = Geometry::homography(geometry, source);
+    for (size_t i = 0; i < masks.size(); ++i) {
+        const auto frame = Geometry::homography(masks[i].frame, source);
+        bool valid = false;
+        const auto toCanvas = current * frame.inv(&valid);
+        if (!valid) continue;
+        const auto toFrame = toCanvas.inv(&valid);
+        if (!valid) continue;
+        QVariantList forward, inverse;
+        for (int y = 0; y < 3; ++y)
+            for (int x = 0; x < 3; ++x) { forward.append(toCanvas(y,x)); inverse.append(toFrame(y,x)); }
+        QVariantMap item = list[qsizetype(i)].toMap();
+        item.insert(QStringLiteral("frameToCanvas"), forward);
+        item.insert(QStringLiteral("canvasToFrame"), inverse);
+        const auto size = Geometry::canvasSize(masks[i].frame, source);
+        item.insert(QStringLiteral("frameAspect"), double(size.width) / size.height);
+        list[qsizetype(i)] = item;
     }
     return list;
 }
@@ -542,6 +796,9 @@ bool setShapeFields(Shape &shape, const QVariantMap &values)
         else if (key == QStringLiteral("center")) ok = readPoint(value, shape.center);
         else if (key == QStringLiteral("radiusX")) ok = readFloat(value, shape.radiusX);
         else if (key == QStringLiteral("radiusY")) ok = readFloat(value, shape.radiusY);
+        else if (key == QStringLiteral("startWidth")) ok = readFloat(value, shape.startWidth);
+        else if (key == QStringLiteral("endWidth")) ok = readFloat(value, shape.endWidth);
+        else if (key == QStringLiteral("diffusion")) ok = readFloat(value, shape.diffusion);
         else if (key == QStringLiteral("angle")) ok = readFloat(value, shape.angle);
         else if (key == QStringLiteral("feather")) ok = readFloat(value, shape.feather);
         else if (key == QStringLiteral("rangeLow")) ok = readFloat(value, shape.rangeLow);

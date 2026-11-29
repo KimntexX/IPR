@@ -21,18 +21,41 @@ Item {
     property real brushSize: 0.05     // radius, as a share of the canvas's long side
     signal shapeEdited(var values)
     signal strokeDrawn(var points)
+    // Choosing an object (B6): a click keeps the region, a right or Alt click excludes it.
+    signal objectClicked(real x, real y, bool positive)
 
     readonly property string kind: shape ? shape.kind : ""
     // The whole canvas on the screen, of which the image shows the crop.
-    readonly property real canvasWidth: imageWidth / Math.max(1e-6, cropWidth)
+    readonly property real canvasWidth: shape && shape.frameAspect ? canvasHeight * shape.frameAspect : imageWidth / Math.max(1e-6, cropWidth)
     readonly property real canvasHeight: imageHeight / Math.max(1e-6, cropHeight)
 
-    function toCanvas(x, y) {
-        return Qt.point(cropX + (x - imageX) / Math.max(1e-6, imageWidth) * cropWidth,
-                        cropY + (y - imageY) / Math.max(1e-6, imageHeight) * cropHeight)
+    function project(point, matrix) {
+        if (!matrix || matrix.length !== 9) return point
+        const w = matrix[6] * point.x + matrix[7] * point.y + matrix[8]
+        if (w <= 1e-9) return Qt.point(NaN, NaN)
+        return Qt.point((matrix[0]*point.x + matrix[1]*point.y + matrix[2])/w,
+                        (matrix[3]*point.x + matrix[4]*point.y + matrix[5])/w)
     }
-    function screenX(u) { return imageX + (u - cropX) / Math.max(1e-6, cropWidth) * imageWidth }
-    function screenY(v) { return imageY + (v - cropY) / Math.max(1e-6, cropHeight) * imageHeight }
+    // Input edits stay in the creation frame; display uses the current geometry.
+    function toCanvas(x, y) {
+        const point = Qt.point(cropX + (x-imageX)/Math.max(1e-6,imageWidth)*cropWidth,
+                               cropY + (y-imageY)/Math.max(1e-6,imageHeight)*cropHeight)
+        return project(point, shape ? shape.canvasToFrame : null)
+    }
+    function screenPoint(point) {
+        const p = project(point, shape ? shape.frameToCanvas : null)
+        return Qt.point(imageX + (p.x-cropX)/Math.max(1e-6,cropWidth)*imageWidth,
+                        imageY + (p.y-cropY)/Math.max(1e-6,cropHeight)*imageHeight)
+    }
+    function screenX(u, v) { return screenPoint(Qt.point(u,v)).x }
+    function screenY(v, u) { return screenPoint(Qt.point(u,v)).y }
+    function radialPoint(angle) {
+        const theta = (shape ? shape.angle : 0) * Math.PI / 180
+        const x = radiusX * canvasWidth * Math.cos(angle)
+        const y = radiusY * canvasHeight * Math.sin(angle)
+        return Qt.point(centerPoint[0] + (Math.cos(theta)*x-Math.sin(theta)*y)/canvasWidth,
+                        centerPoint[1] + (Math.sin(theta)*x+Math.cos(theta)*y)/canvasHeight)
+    }
 
     // The gesture in progress; its values replace the engine's until the release.
     property var live: ({})
@@ -44,6 +67,21 @@ Item {
     readonly property real radiusX: dragging && live.radiusX !== undefined ? live.radiusX : shape ? shape.radiusX : 0.25
     readonly property real radiusY: dragging && live.radiusY !== undefined ? live.radiusY : shape ? shape.radiusY : 0.25
 
+    readonly property bool cone: kind === "triangle" || kind === "trapezoid"
+    readonly property real startWidth: kind === "triangle" ? 0
+        : dragging && live.startWidth !== undefined ? live.startWidth : shape && shape.startWidth !== undefined ? shape.startWidth : 0.12
+    readonly property real endWidth: dragging && live.endWidth !== undefined ? live.endWidth
+        : shape && shape.endWidth !== undefined ? shape.endWidth : 0.4
+    function coneCorner(atStart, side) {
+        const dx = (endPoint[0] - startPoint[0]) * canvasWidth
+        const dy = (endPoint[1] - startPoint[1]) * canvasHeight
+        const length = Math.max(1e-6, Math.hypot(dx, dy))
+        const base = atStart ? startPoint : endPoint
+        const half = (atStart ? startWidth : endWidth) * Math.max(canvasWidth, canvasHeight) * side / 2
+        return Qt.point(base[0] - dy / length * half / canvasWidth,
+                        base[1] + dx / length * half / canvasHeight)
+    }
+
     function begin(field) {
         activeField = field
         live = ({})
@@ -52,11 +90,21 @@ Item {
     property string activeField: ""
     function movedTo(x, y) {
         const p = toCanvas(x, y)
+        if (!Number.isFinite(p.x) || !Number.isFinite(p.y)) return
         const next = Object.assign({}, live)
-        if (activeField === "radiusX")
-            next.radiusX = Math.abs(p.x - centerPoint[0])
-        else if (activeField === "radiusY")
-            next.radiusY = Math.abs(p.y - centerPoint[1])
+        if (activeField === "startWidth" || activeField === "endWidth") {
+            const base = activeField === "startWidth" ? startPoint : endPoint
+            const dx = (endPoint[0] - startPoint[0]) * canvasWidth
+            const dy = (endPoint[1] - startPoint[1]) * canvasHeight
+            const length = Math.max(1e-6, Math.hypot(dx, dy))
+            const distance = ((p.x-base[0])*canvasWidth*(-dy) + (p.y-base[1])*canvasHeight*dx) / length
+            next[activeField] = 2*Math.abs(distance) / Math.max(canvasWidth,canvasHeight)
+        } else if (activeField === "radiusX" || activeField === "radiusY") {
+            const theta = (shape ? shape.angle : 0) * Math.PI / 180
+            const dx = (p.x-centerPoint[0])*canvasWidth, dy = (p.y-centerPoint[1])*canvasHeight
+            if (activeField === "radiusX") next.radiusX = Math.abs(dx*Math.cos(theta)+dy*Math.sin(theta))/canvasWidth
+            else next.radiusY = Math.abs(-dx*Math.sin(theta)+dy*Math.cos(theta))/canvasHeight
+        }
         else
             next[activeField] = [p.x, p.y]
         live = next
@@ -75,12 +123,105 @@ Item {
         live = ({})
     }
 
+    // Choosing an object: each click goes to the engine, its marker stays until the choice ends.
+    MouseArea {
+        objectName: "objectPicker"
+        anchors.fill: parent
+        enabled: root.kind === "objectClick"
+        visible: enabled
+        acceptedButtons: Qt.LeftButton | Qt.RightButton
+        preventStealing: true
+        cursorShape: Qt.CrossCursor
+        onClicked: (mouse) => {
+            if (mouse.x < root.imageX || mouse.x > root.imageX + root.imageWidth
+                    || mouse.y < root.imageY || mouse.y > root.imageY + root.imageHeight)
+                return
+            const p = root.toCanvas(mouse.x, mouse.y)
+            if (!Number.isFinite(p.x) || !Number.isFinite(p.y))
+                return
+            const positive = mouse.button === Qt.LeftButton && !(mouse.modifiers & Qt.AltModifier)
+            root.objectClicked(p.x, p.y, positive)
+        }
+    }
+    Canvas {
+        id: objectMarkers
+        objectName: "objectMarkers"
+        anchors.fill: parent
+        visible: root.kind === "objectClick"
+        readonly property var watched: [root.shape, root.imageX, root.imageY, root.imageWidth, root.imageHeight,
+            root.cropX, root.cropY, root.cropWidth, root.cropHeight]
+        onWatchedChanged: requestPaint()
+        onPaint: {
+            const c = getContext("2d"); c.reset()
+            if (!visible || !root.shape || !root.shape.clicks) return
+            c.lineWidth = 2
+            for (const click of root.shape.clicks) {
+                const p = root.screenPoint(Qt.point(click[0], click[1]))
+                if (!Number.isFinite(p.x) || !Number.isFinite(p.y)) continue
+                c.fillStyle = click[2] ? "#2e9b4f" : "#c8423b"
+                c.strokeStyle = "#ffffff"
+                c.beginPath(); c.arc(p.x, p.y, 7, 0, 2 * Math.PI); c.fill(); c.stroke()
+                c.beginPath()
+                c.moveTo(p.x - 4, p.y); c.lineTo(p.x + 4, p.y)
+                if (click[2]) { c.moveTo(p.x, p.y - 4); c.lineTo(p.x, p.y + 4) }
+                c.stroke()
+            }
+        }
+    }
+
+    // Source picking uses the whole displayed photo, not just a small handle.
+    MouseArea {
+        objectName: "retouchSourcePicker"
+        anchors.fill: parent
+        enabled: root.kind === "point" && !!root.shape.pickAnywhere
+        visible: enabled
+        acceptedButtons: Qt.LeftButton
+        preventStealing: true
+        cursorShape: Qt.CrossCursor
+        onClicked: (mouse) => {
+            if (mouse.x < root.imageX || mouse.x > root.imageX + root.imageWidth
+                    || mouse.y < root.imageY || mouse.y > root.imageY + root.imageHeight)
+                return
+            const p = root.toCanvas(mouse.x, mouse.y)
+            if (Number.isFinite(p.x) && Number.isFinite(p.y))
+                root.shapeEdited({ center: [p.x, p.y] })
+        }
+    }
+
+    Canvas {
+        id: retouchGuides
+        objectName: "retouchSourceGuides"
+        anchors.fill: parent
+        visible: !!root.shape && !!root.shape.source && !!root.shape.target
+        readonly property var watched: [root.shape, root.live, root.dragging, root.imageX, root.imageY,
+            root.imageWidth, root.imageHeight, root.cropX, root.cropY, root.cropWidth, root.cropHeight]
+        onWatchedChanged: requestPaint()
+        onPaint: {
+            const c = getContext("2d"); c.reset()
+            if (!visible) return
+            const source = root.kind === "point" ? root.centerPoint : root.shape.source
+            const a = root.screenPoint(Qt.point(root.shape.target[0], root.shape.target[1]))
+            const b = root.screenPoint(Qt.point(source[0], source[1]))
+            if (![a.x, a.y, b.x, b.y].every(Number.isFinite)) return
+            c.strokeStyle = "#ffffff"; c.lineWidth = 1
+            c.beginPath(); c.moveTo(a.x, a.y); c.lineTo(b.x, b.y); c.stroke()
+            c.font = "bold 12px sans-serif"
+            for (const marker of [{ p: a, label: qsTr("Cible") }, { p: b, label: qsTr("Source") }]) {
+                c.beginPath(); c.arc(marker.p.x, marker.p.y, 9, 0, 2*Math.PI); c.stroke()
+                const x = Math.max(0, Math.min(width - 65, marker.p.x + 12))
+                const y = Math.max(0, Math.min(height - 22, marker.p.y - 22))
+                c.fillStyle = "#202020"; c.fillRect(x, y, 65, 20)
+                c.fillStyle = "#ffffff"; c.fillText(marker.label, x + 4, y + 14)
+            }
+        }
+    }
+
     // A brush: the stroke follows the hand, and goes to the engine at the release.
     MouseArea {
         id: painter
         objectName: "maskPainter"
         anchors.fill: parent
-        enabled: root.kind === "brush"
+        enabled: root.kind === "brush" || root.kind === "polygon"
         visible: enabled
         acceptedButtons: Qt.LeftButton
         hoverEnabled: true
@@ -98,11 +239,11 @@ Item {
             const flat = []
             for (const point of points) {
                 const onCanvas = root.toCanvas(point.x, point.y)
-                flat.push(onCanvas.x, onCanvas.y)
+                if (Number.isFinite(onCanvas.x) && Number.isFinite(onCanvas.y)) flat.push(onCanvas.x, onCanvas.y)
             }
             points = []
             stroke.requestPaint()
-            if (flat.length > 0)
+            if (flat.length >= (root.kind === "polygon" ? 6 : 2))
                 root.strokeDrawn(flat)
         }
         onCanceled: { points = []; stroke.requestPaint() }
@@ -111,7 +252,7 @@ Item {
         id: stroke
         objectName: "maskStroke"
         anchors.fill: parent
-        visible: root.kind === "brush"
+        visible: root.kind === "brush" || root.kind === "polygon"
         onPaint: {
             const c = getContext("2d")
             c.reset()
@@ -119,13 +260,15 @@ Item {
             const radius = root.brushSize * Math.max(root.canvasWidth, root.canvasHeight)
             if (points.length > 0) {
                 c.strokeStyle = "rgba(255, 255, 255, 0.45)"
-                c.lineWidth = 2 * radius
+                c.lineWidth = root.kind === "polygon" ? 2 : 2 * radius
                 c.lineCap = "round"
                 c.lineJoin = "round"
                 c.beginPath()
                 c.moveTo(points[0].x, points[0].y)
                 for (let i = 1; i < points.length; ++i)
                     c.lineTo(points[i].x, points[i].y)
+                if (root.kind === "polygon" && points.length > 2)
+                    c.closePath()
                 if (points.length === 1)
                     c.lineTo(points[0].x + 0.01, points[0].y)
                 c.stroke()
@@ -133,18 +276,28 @@ Item {
         }
     }
     // The brush's size under the hand.
-    Rectangle {
+    Canvas {
+        id: brushRing
         objectName: "maskBrushRing"
+        anchors.fill: parent
         visible: root.kind === "brush" && painter.containsMouse
-        readonly property real radius2: root.brushSize * Math.max(root.canvasWidth, root.canvasHeight)
-        x: painter.mouseX - radius2
-        y: painter.mouseY - radius2
-        width: 2 * radius2
-        height: 2 * radius2
-        radius: radius2
-        color: "transparent"
-        border.color: "#ffffff"
-        border.width: 1
+        readonly property var watched: [painter.mouseX, painter.mouseY, root.brushSize, root.shape,
+                                        root.imageWidth, root.imageHeight, root.cropX, root.cropY]
+        onWatchedChanged: requestPaint()
+        onPaint: {
+            const c = getContext("2d"); c.reset()
+            const center = root.toCanvas(painter.mouseX,painter.mouseY)
+            if (!Number.isFinite(center.x) || !Number.isFinite(center.y)) return
+            const radius = root.brushSize * Math.max(root.canvasWidth,root.canvasHeight)
+            c.strokeStyle = "#ffffff"; c.lineWidth = 1; c.beginPath()
+            for (let i=0; i<=64; ++i) {
+                const angle = i*2*Math.PI/64
+                const p = root.screenPoint(Qt.point(center.x+radius*Math.cos(angle)/root.canvasWidth,
+                                                   center.y+radius*Math.sin(angle)/root.canvasHeight))
+                if (i===0) c.moveTo(p.x,p.y); else c.lineTo(p.x,p.y)
+            }
+            c.stroke()
+        }
     }
 
     // Gradients: what their handles mean, drawn under them.
@@ -152,10 +305,10 @@ Item {
         id: guides
         objectName: "maskGuides"
         anchors.fill: parent
-        visible: root.kind === "linear" || root.kind === "radial"
+        visible: root.kind === "linear" || root.kind === "radial" || root.cone
         readonly property var watched: [root.startPoint, root.endPoint, root.centerPoint, root.radiusX, root.radiusY,
                                         root.imageX, root.imageY, root.imageWidth, root.imageHeight, root.kind,
-                                        root.shape ? root.shape.angle : 0]
+                                        root.shape ? root.shape.angle : 0, root.startWidth, root.endWidth, root.shape ? root.shape.frameToCanvas : null, root.canvasWidth, root.canvasHeight]
         onWatchedChanged: requestPaint()
         onPaint: {
             const c = getContext("2d")
@@ -163,24 +316,39 @@ Item {
             c.strokeStyle = "#ffffff"
             c.lineWidth = 1
             if (root.kind === "linear") {
-                const ax = root.screenX(root.startPoint[0]), ay = root.screenY(root.startPoint[1])
-                const bx = root.screenX(root.endPoint[0]), by = root.screenY(root.endPoint[1])
-                const length = Math.max(1, Math.hypot(bx - ax, by - ay))
-                // Two lines across the axis, as far as the view goes.
-                const nx = -(by - ay) / length * 4000, ny = (bx - ax) / length * 4000
+                const ax = root.screenX(root.startPoint[0], root.startPoint[1]), ay = root.screenY(root.startPoint[1], root.startPoint[0])
+                const bx = root.screenX(root.endPoint[0], root.endPoint[1]), by = root.screenY(root.endPoint[1], root.endPoint[0])
+                const dx=(root.endPoint[0]-root.startPoint[0])*root.canvasWidth
+                const dy=(root.endPoint[1]-root.startPoint[1])*root.canvasHeight
+                const length=Math.max(1e-6,Math.hypot(dx,dy))
+                const reach=2*Math.max(root.canvasWidth,root.canvasHeight)
+                const nx=-dy/length*reach/root.canvasWidth, ny=dx/length*reach/root.canvasHeight
                 c.beginPath()
-                c.moveTo(ax - nx, ay - ny); c.lineTo(ax + nx, ay + ny)
-                c.moveTo(bx - nx, by - ny); c.lineTo(bx + nx, by + ny)
+                for (const point of [root.startPoint,root.endPoint]) {
+                    const a=root.screenPoint(Qt.point(point[0]-nx,point[1]-ny))
+                    const b=root.screenPoint(Qt.point(point[0]+nx,point[1]+ny))
+                    if (Number.isFinite(a.x) && Number.isFinite(b.x)) { c.moveTo(a.x,a.y); c.lineTo(b.x,b.y) }
+                }
                 c.moveTo(ax, ay); c.lineTo(bx, by)
                 c.stroke()
-            } else if (root.kind === "radial") {
-                c.save()
-                c.translate(root.screenX(root.centerPoint[0]), root.screenY(root.centerPoint[1]))
-                c.rotate((root.shape ? root.shape.angle : 0) * Math.PI / 180)
-                c.scale(Math.max(1, root.radiusX * root.canvasWidth), Math.max(1, root.radiusY * root.canvasHeight))
+            } else if (root.cone) {
+                const points = [root.coneCorner(true,1), root.coneCorner(false,1),
+                                root.coneCorner(false,-1), root.coneCorner(true,-1)]
                 c.beginPath()
-                c.arc(0, 0, 1, 0, 2 * Math.PI)
-                c.restore()
+                for (let i=0; i<points.length; ++i) {
+                    const x=root.screenX(points[i].x, points[i].y), y=root.screenY(points[i].y, points[i].x)
+                    if (i===0) c.moveTo(x,y); else c.lineTo(x,y)
+                }
+                c.closePath()
+                c.moveTo(root.screenX(root.startPoint[0], root.startPoint[1]),root.screenY(root.startPoint[1], root.startPoint[0]))
+                c.lineTo(root.screenX(root.endPoint[0], root.endPoint[1]),root.screenY(root.endPoint[1], root.endPoint[0]))
+                c.stroke()
+            } else if (root.kind === "radial") {
+                c.beginPath()
+                for (let i=0; i<=128; ++i) {
+                    const p = root.screenPoint(root.radialPoint(i*2*Math.PI/128))
+                    if (i===0) c.moveTo(p.x,p.y); else c.lineTo(p.x,p.y)
+                }
                 c.stroke()
             }
         }
@@ -188,19 +356,25 @@ Item {
 
     Repeater {
         // The handles depend on the kind alone: moving one must not recreate it under the hand.
-        model: root.kind === "linear" ? ["start", "end"] : root.kind === "radial" ? ["center", "radiusX", "radiusY"]
+        model: root.kind === "triangle" ? ["start", "end", "endWidth"]
+            : root.kind === "trapezoid" ? ["start", "end", "startWidth", "endWidth"]
+            : root.kind === "linear" ? ["start", "end"] : root.kind === "radial" ? ["center", "radiusX", "radiusY"]
             : root.kind === "point" ? ["center"] : []
         Rectangle {
             id: handle
             required property string modelData
             readonly property point place: modelData === "start" ? Qt.point(root.startPoint[0], root.startPoint[1])
                 : modelData === "end" ? Qt.point(root.endPoint[0], root.endPoint[1])
+                : modelData === "startWidth" ? root.coneCorner(true,1)
+                : modelData === "endWidth" ? root.coneCorner(false,1)
                 : modelData === "center" ? Qt.point(root.centerPoint[0], root.centerPoint[1])
-                : modelData === "radiusX" ? Qt.point(root.centerPoint[0] + root.radiusX, root.centerPoint[1])
-                : Qt.point(root.centerPoint[0], root.centerPoint[1] + root.radiusY)
+                : modelData === "radiusX" ? root.radialPoint(0)
+                : root.radialPoint(Math.PI/2)
             objectName: "maskHandle_" + modelData
-            x: root.screenX(place.x) - width / 2
-            y: root.screenY(place.y) - height / 2
+            readonly property point displayPlace: root.screenPoint(place)
+            visible: Number.isFinite(displayPlace.x) && Number.isFinite(displayPlace.y)
+            x: visible ? displayPlace.x - width / 2 : 0
+            y: visible ? displayPlace.y - height / 2 : 0
             width: 13
             height: 13
             radius: width / 2

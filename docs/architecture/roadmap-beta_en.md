@@ -1,9 +1,12 @@
-<!-- translation-source: docs/architecture/roadmap-beta.md; sha256: 85d3193cc2b1a3e104c0002e68922ca9f38b1ed07b86c70aa063eb1085052dcf -->
+<!-- translation-source: docs/architecture/roadmap-beta.md; sha256: 40109d6124210e33fed908626497d05f1cdaf0d7144661363ee9f3c1e0458255 -->
 *[Français](roadmap-beta.md) | [English](roadmap-beta_en.md)*
 
 # Beta action plan — editing panels and neural processing
 
-Planning date: 31 October 2026. Status: **proposed plan, not implemented**.
+Planning date: 31 October 2026. Status on 15 November 2026: **in progress**,
+B0 to B4, B7 and B8 delivered in the beta with partial validations; status and
+next steps in [§13](#13-status-and-next-steps--15-november-2026). Sections 1 to
+12 remain the original planning.
 User-requested scope: geometry, object removal, layers/filters, neural networks
 for noise/sharpening and for shapes/objects, stacking, horizontal/vertical
 panoramas and HDR merging. “Shapes” means geometric shapes
@@ -46,7 +49,7 @@ this plan creates no tag.
 | B1 | Manual Geometry panel | B0 | Accurate placement, crop and export consistency |
 | B2 | Non-destructive layers, masks and filters | B0, B1 coordinate system | Reproducible composition and persistence |
 | B3 | Manual object removal | B2 | Local editing, clean boundaries and undo |
-| B4 | Neural restoration: noise first, then sharpening | B0, RAW contract, resource management | Qualified visual/detail benefit on reference machine |
+| B4 | Neural denoising and classical sharpening | B0, RAW contract, resource management | Visual improvement and detail validated on the reference machine |
 | B5 | Shape detection and object segmentation | B0; B1/B2 connections | Correctable selections/proposals; measured errors |
 | B6 | Detection-assisted removal | B3 + B5 | Assisted selection without unconfirmed automatic edits |
 | B7 | Multi-image stacking with user-selected reference | B0, multi-source contract and disk staging | Registration, valid crop and benefit without detail destruction |
@@ -361,3 +364,54 @@ panorama and HDR → HDR panorama. B7/B8/B9 numbering does not require waiting f
 all neural networks: these packages depend on B0, not neural training. Proposed
 branches, to check when starting: `patch_stacking`, `patch_panorama`, `patch_hdr`.
 This plan implements none of these features.
+
+## 13. Status and next steps — 29 November 2026
+
+The baseline is `v0.9.153-beta` on `dev` (`5befd7b`). Its scoped CI passed on all four platforms. See the [validation matrix](../validation/matrice-validation.md) for coverage. [GitHub CI](https://github.com/KimntexX/IPR/actions/runs/46259785777)
+
+| Package | Status | Delivered in | Remaining and tracking |
+| --- | --- | --- | --- |
+| B0 | Foundation delivered, partly validated | `v0.2.97-beta` | Associated `.ipr-data` assets, panel contracts ([#21](https://github.com/KimntexX/IPR/issues/21)) |
+| B1 | Geometry panel delivered; straightening from image lines (B5 step D1) connected | `v0.3.100-beta`, `v0.3.103-beta`, `v0.7.122-beta` | [#22](https://github.com/KimntexX/IPR/issues/22), [#30](https://github.com/KimntexX/IPR/issues/30): user opinion on the perspective proposals |
+| B2 | Masks delivered, validated in use | `v0.5.110-beta` | Panel design ([#24](https://github.com/KimntexX/IPR/issues/24)) |
+| B3 | Manual retouch delivered. Targets and sources follow photo geometry. | `v0.7.118-beta`, `v0.8.147-beta` | Usability and additional cases. [#28](https://github.com/KimntexX/IPR/issues/28) |
+| B4 | Neural CFA denoising delivered (beta-1), available for unqualified cameras through an estimated noise law. Classical sharpening remains the beta implementation. | `v0.8.128-beta`, `v0.8.134-beta`, `v0.8.139-beta`, `v0.8.143-beta` | Quality beyond the R6 III, CPU cost, CUDA and Core ML ([#32](https://github.com/KimntexX/IPR/issues/32)). U-Net sharpening training is planned for the [stable release](roadmap-stable.md#entraînement-du-u-net-de-netteté). |
+| B5 | D0–D1 delivered. D2–D4 delivered with guided cutout, adapted SAM 2.1 Tiny and recipe format 16. | `v0.7.122-beta`, `v0.8.147-beta` | Real-gesture contour qualification and D5 automatic sky and subject selection move to stable. [#30](https://github.com/KimntexX/IPR/issues/30) · [#41](https://github.com/KimntexX/IPR/issues/41) |
+| B6 | Object choice by clicks delivered in Masks and Retouch, with margin and confirmation; click admissibility rule qualified by Codex | `v0.9.153-beta` | Visual quality of large reconstructions, healing on thin contours. [#43](https://github.com/KimntexX/IPR/issues/43) · [#28](https://github.com/KimntexX/IPR/issues/28) |
+| B7 | Stacking delivered, validated by the user on 3 November | `v0.4.107-beta` | DNG in Lightroom ([#23](https://github.com/KimntexX/IPR/issues/23)) |
+| B8 | Panorama delivered: stitching validated, filling as a first draft | `v0.6.115-beta` | [#25](https://github.com/KimntexX/IPR/issues/25), [#26](https://github.com/KimntexX/IPR/issues/26), [#27](https://github.com/KimntexX/IPR/issues/27) |
+| B9 | HDR merge delivered (Assemble tab mode, floating-point DNG), partially validated | `v0.9.151-beta` | High dynamic range, ghosting and DNG in Photoshop and DxO move to stable. [HDR plan](fusion-hdr.md) · [#42](https://github.com/KimntexX/IPR/issues/42) · [#40](https://github.com/KimntexX/IPR/issues/40) |
+
+Cross-cutting work delivered:
+
+- render chain and image layer without OpenCV: `v0.7.122-beta` and
+  `v0.7.128-beta` ([#29](https://github.com/KimntexX/IPR/issues/29),
+  [#31](https://github.com/KimntexX/IPR/issues/31));
+- full-resolution zoom, adaptive tiled preview and full-resolution
+  Before/After comparison: from `v0.8.128-beta` to `v0.8.139-beta`;
+- profiles: automatic black of DCP profiles (`v0.8.134-beta`, night blacks in
+  `v0.8.143-beta`, [#38](https://github.com/KimntexX/IPR/issues/38)), corrected
+  reading of LCP lens profiles and withdrawal of Adobe Standard
+  (`v0.8.143-beta`, [#39](https://github.com/KimntexX/IPR/issues/39)).
+
+### Next steps and division of work
+
+| Who | Work | User check |
+| --- | --- | --- |
+| Claude | B6 engine and UI, B9 qualification, final Windows beta package. | Check the build and approve delivery after CI passes. |
+| Codex | Click qualification, C++ parity fixtures, B3/B6 cases, JSON evidence and updates to the matrix, release notes and manual. | Give feedback on the final build. |
+
+B9 raises the minor version to `0.9`. B6 extends Retouch in the current
+minor version. After user approval, the final beta will be a GitHub prerelease
+from `dev`, with a Windows ZIP including both the denoising and detection models.
+
+The [stable v1.Y.X roadmap](roadmap-stable.md) tracks the deferred work.
+
+Already tracked for the stable `v1`: installer ([#33](https://github.com/KimntexX/IPR/issues/33)),
+camera noise qualification and sending it to the project
+([#34](https://github.com/KimntexX/IPR/issues/34), [#35](https://github.com/KimntexX/IPR/issues/35)),
+website and update check ([#36](https://github.com/KimntexX/IPR/issues/36)),
+French and English interface ([#37](https://github.com/KimntexX/IPR/issues/37)),
+IPR's own profiles and a creation module ([#39](https://github.com/KimntexX/IPR/issues/39)),
+macOS packages ([#20](https://github.com/KimntexX/IPR/issues/20)) and DNG in
+Photoshop and DxO ([#9](https://github.com/KimntexX/IPR/issues/9)).

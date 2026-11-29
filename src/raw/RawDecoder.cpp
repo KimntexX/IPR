@@ -2,6 +2,7 @@
 
 #include "CameraDng.h"
 #include "CameraProfileEngine.h"
+#include "CanonMakernotes.h"
 #include "Demosaic.h"
 #include "LibRawInput.h"
 #include "RawBlackLevelEstimator.h"
@@ -209,7 +210,7 @@ int openRaw(LibRaw &raw, const QString &fileName)
 // Black level read by IPR on every RAW after unpacking: measured on the
 // optical black pixels and compared with LibRaw's value, which is kept when it
 // agrees (RawBlackLevelEstimator). Returns true when the measurement replaced it.
-bool readBlackLevel(LibRaw &raw, const QString &fileName)
+bool readBlackLevel(LibRaw &raw, const QString &fileName, std::array<double, 4> *readVariance = nullptr)
 {
     auto &data = raw.imgdata;
     RawBlackLevelEstimator::Input input;
@@ -249,6 +250,16 @@ bool readBlackLevel(LibRaw &raw, const QString &fileName)
         for (int column = 0; column < 2; ++column)
             input.cfaChannels[row * 2 + column] = raw.COLOR(row, column);
 
+    if (readVariance) {
+        // The read noise needs a declared optical black: Canon's makernote areas, else the masked
+        // areas the format declares (CR2 of the EOS 60D). The black itself keeps its own reading.
+        RawBlackLevelEstimator::Input noise = input;
+        if (noise.maskedAreas.empty())
+            for (const auto &m : data.sizes.mask)
+                if (m[2] > m[0] && m[3] > m[1])
+                    noise.maskedAreas.push_back({m[1], m[0], m[3] - m[1], m[2] - m[0]});
+        *readVariance = RawBlackLevelEstimator::readNoise(noise);
+    }
     const auto measured = RawBlackLevelEstimator::measure(input);
     std::array<unsigned int, 4> decoder{};
     for (int channel = 0; channel < 4; ++channel)
@@ -502,11 +513,17 @@ ColorPipeline::WorkingImage decodeWithLibRaw(const QString &fileName,
                                              QString *error)
 {
     RawDecodeTimer timer(fileName);
+    CanonMakernotes::FileInfoCapture canonFileInfo;   // outlives `raw`, which calls back into it
     RawProcessor raw;
     raw.set_progress_handler([](void *context, enum LibRaw_progress, int, int) {
         const auto *options = static_cast<const Options *>(context);
         return options->cancellationRequested && options->cancellationRequested() ? 1 : 0;
     }, const_cast<Options *>(&options));
+#if LIBRAW_COMPILE_CHECK_VERSION_NOTLESS(0, 22)
+    // The makernotes callback came with LibRaw 0.22; older ones (Ubuntu 24.04's 0.21) give
+    // no Canon focus distance, and the lens profile keeps its farthest entry.
+    raw.set_makernotes_handler(&CanonMakernotes::readFileInfo, &canonFileInfo);
+#endif
     int result = openRaw(raw, fileName);
     if (result != LIBRAW_SUCCESS) {
         if (error)
@@ -527,6 +544,7 @@ ColorPipeline::WorkingImage decodeWithLibRaw(const QString &fileName,
         metadata->focalLengthMm = raw.imgdata.other.focal_len;
         metadata->sensorWidthMm = sensorWidthOf(raw);
         metadata->exposureSeconds = raw.imgdata.other.shutter;
+        metadata->aperture = raw.imgdata.other.aperture;
         if (raw.imgdata.other.timestamp > 0)
             metadata->captureDate = QDateTime::fromSecsSinceEpoch(
                 static_cast<qint64>(raw.imgdata.other.timestamp));
@@ -587,6 +605,9 @@ ColorPipeline::WorkingImage decodeWithLibRaw(const QString &fileName,
     capture.focalLengthMm = raw.imgdata.other.focal_len;
     capture.sensorWidthMm = sensorWidthOf(raw);
     capture.aperture = raw.imgdata.other.aperture;
+    if (raw.imgdata.idata.maker_index == LIBRAW_CAMERAMAKER_Canon)
+        capture.focusDistanceM = CanonMakernotes::profileFocusDistanceM(
+            CanonMakernotes::focusRangeFromFileInfo(canonFileInfo.values));
     if (metadata) {
         metadata->dcpProfile = profiles.dcpPath.isEmpty()
                                    ? QString()
@@ -623,7 +644,8 @@ ColorPipeline::WorkingImage decodeWithLibRaw(const QString &fileName,
     }
     if ((result = raw.unpack()) == LIBRAW_SUCCESS) {
         timer.mark("unpack");
-        const bool estimatedOpticalBlackLevel = readBlackLevel(raw, fileName);
+        std::array<double, 4> opticalBlackNoise{};
+        const bool estimatedOpticalBlackLevel = readBlackLevel(raw, fileName, &opticalBlackNoise);
         sourceWhiteBalanceKelvin = estimateWhiteBalanceKelvin(raw);
         if (metadata)
             metadata->opticalBlackLevelEstimated = estimatedOpticalBlackLevel;
@@ -682,12 +704,14 @@ ColorPipeline::WorkingImage decodeWithLibRaw(const QString &fileName,
         }
         timer.mark("black_wb_calibration");
         if (developedByIpr(raw, options)) {
-            const RawInput::Input input = LibRawInput::read(raw);
+            RawInput::Input input = LibRawInput::read(raw);
+            input.readVariance = opticalBlackNoise;
             if (RawInput::valid(input)) {
                 RawDevelopment::Options development;
                 development.adjustWhiteThreshold = calibration ? 0.0 : double(raw.imgdata.params.adjust_maximum_thr);
                 development.median = Demosaic::OpeningMedian;
                 development.cancelled = options.cancellationRequested;
+                if (options.cfaStageFactory) development.cfaStage = options.cfaStageFactory(input);
                 if (options.signedDevelopment) development.policy = RawDevelopment::Policy::Signed;
                 RawDevelopment::Result developed;
                 try {

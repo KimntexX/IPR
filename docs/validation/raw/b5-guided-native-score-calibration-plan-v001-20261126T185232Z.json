@@ -1,0 +1,52 @@
+{
+    "schema_version":  1,
+    "created_utc":  "20261126T185232Z",
+    "hashes":  {
+                   "tests/study_guided_native_score_calibration.py":  "d3fc6267d9e6ee279815788466d084f1a634ea4ed5bda219278dc678911f49cc",
+                   "docs/validation/raw/b5-guided-native-sam-refiner-plan-v001-20261126T184652Z.json":  "fd002df428eb63c767c12c81c4d53f2c8cb38fb2606ef1e827f57793a314e26f",
+                   "docs/validation/raw/b5-guided-native-sam-refiner-result-v001-20261126T184652Z.json":  "21022b1df9223eaf1254e4bb981622e3c1988dde1c326e1b4d2e27eb8a978948",
+                   "docs/validation/raw/b5-guided-orientation-consistency-result-v001-20261126T183923Z.json":  "907185db3be33ed87193ea239810252e83b472ca32d9396f20d3ef4e1b63bcd2",
+                   "build-patch_detection\\guided-native-sam-refiner-20261126T184652Z\\native-refiner.pt":  "a0ee22284923a13264fcebc956506b98a9cff26928e2f788f949b423db287400",
+                   "docs/validation/raw/b5-guided-cutout-confirmation-plan-v001-20261124T124510Z.json":  "205648eb9d798760c40f5e883f0bcae76814283d566c3e53d30407948819aacf",
+                   "docs/validation/raw/b5-guided-cutout-user-gestures-result-v001-20261122T153915Z.json":  "ca278701e982b8a0dfc613490fb35c0dba68d977ad017ca6d82eb3cc7e2ca5fb",
+                   "build-patch_detection/native-refine-cmake/9539-diagnostic-rgb8.bin":  "c7e1548fde537595566e83c3ddb3e5e6f3c8e329fee57ba88ff795c9ae7edbb7",
+                   "build-patch_detection/native-refine-cmake/9539-diagnostic-guide.bin":  "edd77b7bf95f42d682cdb09bead8b9f07fe04535408776524a30ee3aee989d9d",
+                   "build-patch_detection/native-refine-cmake/9539-arm-reference-draft.png":  "575bbed66705fb099ae66c1117fe52e8d66da7c64c70210858bf9ab8adbd6e74",
+                   "tests/study_guided_cutout_cnn.py":  "0d2aa5ea785c0329a359d708655c9c929f1642a5d6e847a29b3a0763906ab99a",
+                   "tests/guided_cutout_cnn.py":  "c09575667e41533b99ee4ff9295f164161db3c8294a1a7c44f0a7a6a4b871a92",
+                   "tests/study_guided_sam_details.py":  "078c6ab4ce9a07c050a7b2545a24504bb34da8c1cbff2db1047c8cb4353c2f52",
+                   "tests/study_guided_occlusion_brackets.py":  "0483135a5b90dfd3d0935e48471500c26b337ebe37bce34833e63dfaeb4e3644"
+               },
+    "confirmation":  "docs/validation/raw/b5-guided-cutout-confirmation-plan-v001-20261124T124510Z.json",
+    "historical":  "docs/validation/raw/b5-guided-cutout-user-gestures-result-v001-20261122T153915Z.json",
+    "diagnostic":  {
+                       "crop":  [
+                                    1980,
+                                    1540,
+                                    4200,
+                                    3070
+                                ],
+                       "view":  [
+                                    2380,
+                                    1820,
+                                    3986,
+                                    2800
+                                ],
+                       "rgb":  "build-patch_detection/native-refine-cmake/9539-diagnostic-rgb8.bin",
+                       "guide":  "build-patch_detection/native-refine-cmake/9539-diagnostic-guide.bin",
+                       "ipr":  "build-patch_detection/native-refine-cmake/9539-diagnostic-ipr.bin"
+                   },
+    "draft":  "build-patch_detection/native-refine-cmake/9539-arm-reference-draft.png",
+    "arm_focus_xyxy":  [
+                           115,
+                           105,
+                           605,
+                           533
+                       ],
+    "checkpoint":  "build-patch_detection\\guided-native-sam-refiner-20261126T184652Z\\native-refiner.pt",
+    "native_result":  "docs/validation/raw/b5-guided-native-sam-refiner-result-v001-20261126T184652Z.json",
+    "orientation_result":  "docs/validation/raw/b5-guided-orientation-consistency-result-v001-20261126T183923Z.json",
+    "max_seconds":  1200,
+    "correction_band":  32,
+    "selection":  "Use one unchanged native U-Net checkpoint, cached SAM outputs, and fixed sigmoid thresholds .50, .75, .90. Measure signed add precision and one cross-orientation agreement condition, plus diagnostic arm. Reserve unopened."
+}
