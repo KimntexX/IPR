@@ -1,7 +1,9 @@
-# IPR v0.9.X-beta — notes de préversion
+# IPR v0.9.153-beta — notes de préversion
 
-Brouillon du 28 novembre 2026. Le numéro de patch, le SHA livré et les
-liens de téléchargement seront ajoutés après la recette du paquet.
+État du 29 novembre 2026. Candidat `5befd7b` de `dev`, avec CI ciblée
+réussie. Le ZIP autonome et ses liens seront confirmés lors de la
+recette de publication.
+[CI du candidat](https://github.com/KimntexX/IPR/actions/runs/46259785777)
 
 ## Masques et retouche
 
@@ -12,13 +14,16 @@ liens de téléchargement seront ajoutés après la recette du paquet.
 - La retouche manuelle reste attachée à la photo lorsque sa géométrie
   change. Pour le correcteur et le tampon, le point source suit aussi
   la transformation.
-- **B6, à confirmer sur le paquet final.** Créer un masque par clics
-  positifs et négatifs, puis le réutiliser pour Effacer ou Corriger.
-  Vérifier l'aperçu et la marge avant de confirmer.
+- **Masque d’objet au clic.** Dans Masques, choisir **Objet (IA)**. Dans
+  Retouche, **À partir d’un objet (IA)** est disponible pour **Effacer**,
+  **Corriger** et **Tampon**. Le clic droit ou Alt+clic exclut une zone.
+  Le bouton **Valider** confirme la proposition. La marge se règle sur
+  la retouche créée. Le compagnon au format 17 référence le masque
+  stocké dans le dossier `.ipr-data` de la photo.
 
 ## Assemblage
 
-- **B9, à confirmer sur le paquet final.** Le mode Fusion HDR assemble des
+- Le mode **Fusion HDR** assemble des
   expositions différentes de la même scène. Un DNG conserve le signal
   de la fusion pour reprendre l'exposition dans IPR.
 - Le premier rendu du DNG HDR peut écrêter des hautes lumières présentes
@@ -29,10 +34,14 @@ liens de téléchargement seront ajoutés après la recette du paquet.
 - La préversion prévoit un ZIP Windows autonome avec les modèles de
   débruitage et de détection. L'autorisation de détection seule ne
   déclenche aucun calcul.
-- La sélection peut déborder ou omettre de petits détails. Contrôler
-  le résultat à 100 % avant de confirmer une retouche. La qualification
+- La sélection travaille sur un aperçu de 2 048 pixels au plus. Le
+  masque peut déborder, omettre de petits détails ou ignorer un clic
+  de correction. Contrôler le résultat à 100 % avant de confirmer
+  une retouche. La qualification
   des contours sur gestes réels et les sélections automatiques de ciel
   et de sujet sont prévues pour la stable.
+- Le correcteur assisté peut rester sans effet sur une zone longue et fine.
+  Vérifier le rendu et déplacer la source ou reprendre au pinceau si nécessaire.
 - Les essais HDR à forte dynamique, le rejet des fantômes dans les scènes
   difficiles et la compatibilité du DNG avec les autres logiciels restent
   à qualifier. La netteté classique est retenue pour cette bêta.
@@ -40,4 +49,5 @@ liens de téléchargement seront ajoutés après la recette du paquet.
 [Matrice de validation](../validation/matrice-validation.md) ·
 [Détourage](https://github.com/KimntexX/IPR/issues/41) ·
 [Retouche](https://github.com/KimntexX/IPR/issues/28) ·
+[Sélection au clic](https://github.com/KimntexX/IPR/issues/43) ·
 [Fusion HDR](https://github.com/KimntexX/IPR/issues/42)

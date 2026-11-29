@@ -7710,3 +7710,27 @@ synthétiques, à compléter dans l'IHM avec le manuel et l'export.
 [Preuve B6](../raw/b6-beta-click-v002-20261128T122944Z.json) ·
 [Grille B3/B6](analyse-retouche.md)
 
+### 29 novembre — Politique de clic et parité sur le candidat livré
+
+Le moteur de `v0.9.153-beta` (`5befd7b`) privilégie le meilleur score des
+sorties 1 à 3 au premier clic. Après plusieurs clics, il retient d'abord la
+sortie 0 si sa stabilité atteint 0,98, avec une bande de logits de ±0,05.
+Ces paramètres classent les propositions. La stabilité élevée d'une sortie
+peut coexister avec un clic négatif couvert par le masque.
+
+La règle proposée pour B6 juge l'admissibilité sur le masque final, dont un
+pixel appartient à l'objet si son logit interpolé dépasse 0. Le choix du
+moteur est conservé si le masque est non vide et satisfait tous les clics.
+Sinon, rechercher le meilleur score parmi les quatre sorties admissibles.
+S'abstenir si cet ensemble est vide. Sur ce lot, le score d'IoU prédit ne
+justifie aucun plancher supplémentaire. La confirmation utilisateur reste
+requise même avec un masque admissible. Le filtrage reste à intégrer au moteur.
+
+Le test `objectSegmenterModelCase` est visible dans CTest depuis la racine du
+projet quand les deux graphes ONNX et `IPR_SEGMENTATION_REFERENCE_CASE` sont
+configurés. Les quatre cas de référence avec le modèle bêta correspondent à
+PyTorch en CPU et DirectML. Le test vérifie l'index de sortie, l'IoU avant et
+après remise à l'échelle et l'annulation.
+[Résultats du candidat livré](../raw/b6-retouch-grid-v001-20261129T124325Z.json) ·
+[Suivi B6](https://github.com/KimntexX/IPR/issues/43)
+

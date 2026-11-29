@@ -79,12 +79,16 @@ JSON de l'étude décrivent l'état antérieur (master sRGB), pas les nouveaux e
 
 ## Lecture des statuts et mesures
 
-Le banc B6 du 28 novembre mesure le modèle bêta au clic sur 25 objets
-de 12 photos et cinq cibles synthétiques, avec quatre références C++
-rejouées sur CPU et DirectML. La validation dans IPR de la retouche assistée
-reste à faire après raccordement. Les contrôles B3/B6 et leurs prérequis
-figurent dans le [rapport Retouche](analyses/analyse-retouche.md).
-[Preuve du banc B6](raw/b6-beta-click-v002-20261128T122944Z.json)
+**B6, candidat `v0.9.153-beta` (29 novembre).** Parcours accepté pour la bêta
+par l'utilisateur. IoU médiane de 0,902 au premier clic sur 25 objets
+du lot de développement et parité C++ sur quatre cas synthétiques,
+en CPU et DirectML. La grille hors écran B3/B6 sur le code livré vérifie
+annulation, rotation, réouverture, export et perte d'actif. Sur le long
+contour fin, le correcteur avec source automatique reste sans effet.
+Le filtrage des propositions selon tous les clics reste à intégrer.
+[Preuve du clic](raw/b6-beta-click-v002-20261128T122944Z.json) ·
+[Preuve de la grille](raw/b6-retouch-grid-v001-20261129T124325Z.json) ·
+[Suivi B6](https://github.com/KimntexX/IPR/issues/43)
 
 Pour B5, l'état du détourage guidé est accepté pour la bêta le 28 novembre
 2026, avec le modèle de Codex pour le geste. La parité entre PyTorch et ONNX
