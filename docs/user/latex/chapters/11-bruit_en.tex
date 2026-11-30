@@ -1,4 +1,4 @@
-% translation-source: docs/user/latex/chapters/11-bruit.tex; sha256: e174c4361e3f9d35ac2f47cd6819d91abd76e188c2fea467f445ef9deb83be27
+% translation-source: docs/user/latex/chapters/11-bruit.tex; sha256: cde8637ed50b98dca9af0fea1461b54e6ed8701a45220c697335e47edff0ef4f
 \chapter{Noise reduction}
 \section{Master control and advanced settings}
 The \emph{Noise reduction} slider spans 0 to 100, with zero as reference.
@@ -20,9 +20,9 @@ corrections and DCP rendering. Changing this may require re-decoding.
 Without a compatible context, the classic path remains active; the checkbox
 alone therefore does not establish the effective processing path.
 This is session state, not an option guaranteed to persist in the sidecar.
-Do not confuse strengths with this path selection. The current prototype
-is not neural. Stabilization does not mean it perfectly preserves all details;
-the neural approach is planned for beta and is not available in this version.
+Do not confuse strengths with this path selection. This path controls
+classic denoising. The separate U-Net control is described in
+\emph{AI-assisted denoising and selection}.
 
 \section{How to use it}
 First correct the useful exposure and examine a fairly uniform dark region,
