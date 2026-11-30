@@ -41,7 +41,7 @@ QML
      ├─ ImageSession     chargement, proxy, préchargement, source courante.
      ├─ EditSession      réglages courants, validation, historique, compagnon.
      ├─ ExportService    export, lots, sélection.
-     ├─ RawController    développement, profils, statut.
+     ├─ RawSelection     développement, profils, statut.
      └─ Panneaux         geometry, masks, retouch (QObject exposés, comme editor.stacking).
 ```
 
@@ -62,7 +62,7 @@ Du plus sûr au plus délicat. Chaque palier est une fusion à part, sans aucun 
 | **E1** | `RenderChain` : sortir `renderWorkingImage`, `renderTones`, `stageKeys`, `cropped`, `maskValues` | **Faible** : déjà statiques | Parité octet par octet sur le corpus. **Fait**, voir ci-dessous |
 | **E2** | Réglages par table : un seul accès par nom, à la place des 87 fonctions proches | Faible | Tests existants ; la table pilote aussi recette et clés. **Fait en partie**, voir ci-dessous |
 | **E3** | `ExportService` : export, lots, sélection | Moyen : tâches, annulation | Tests d'export et de lot ; fichiers identiques au bit près. **Fait**, voir ci-dessous |
-| **E4** | `RawController` : options, profils, statut | Moyen | `editorRawDevelopmentTests`, parité |
+| **E4** | `RawSelection` : options, profils, statut | Moyen | `editorRawDevelopmentTests`, parité. **Fait**, voir ci-dessous |
 | **E5** | Panneaux `geometry`, `masks`, `retouch` en objets exposés | Moyen : **contrat QML** | Tests QML ; IHM-CONN à jour ; moteur puis QML sur branche enfant |
 | **E6** | `EditSession` : réglages, historique, compagnon | **Élevé** : au centre de tout | Tests d'historique et de restauration ; conversion `.ipr` intacte |
 | **E7** | `ImageSession` : chargement, proxy, préchargement | **Élevé** : concurrence, mémoire, latence d'ouverture | `editorImageCacheTests`, mesures d'ouverture, contrôles de ressources |
@@ -101,6 +101,14 @@ Branche `patch_editor_sequencer`, issue de `dev` au tag de la largeur de capteur
   automatique propres à chaque photo, température de prise de vue sans compagnon) et le résumé limité à trois échecs.
 - **Parité :** le serveur de rendu donne des pixels identiques au bit près avant et après sur 30 états, 5 scènes (R6 III, R7, 60D)
   et 6 états : neutre, objectif, ombres, clarté, netteté, géométrie avec recadrage. Contrat QML inchangé.
+- **E4 :** le choix du développement RAW (profil boîtier, manifeste de calibration et profil d'objectif, chacun épinglé par
+  l'empreinte de ses octets, corrections optiques, force neuronale) devient une valeur, `RawSelection::Choice`, que l'éditeur garde
+  à la place de treize membres. Des fonctions libres en tirent les options de décodage, la recette, l'identité de cache et les
+  textes du panneau RAW ; elles retrouvent une ressource déplacée par ses octets et signalent ce qui a changé depuis
+  l'enregistrement. Le nom prévu, `RawController`, cède la place à un espace de noms : le choix ne porte ni ressource ni
+  invariant propre. L'éditeur garde le service neuronal, le mode signé de la session et le rechargement. `imageeditor.cpp` passe
+  de 4 052 à 3 824 lignes ; `raw_selection_test` couvre empreintes, relocalisation, avertissements à l'ouverture, ressources
+  modifiées écartées, options d'un fichier en arrière-plan, identité de cache et textes. Même parité de rendu, 30 états sur 30.
 
 ## 4. Ce que ce plan débloque
 

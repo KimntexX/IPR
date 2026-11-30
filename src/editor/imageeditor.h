@@ -17,6 +17,7 @@
 #include "RenderChain.h"
 #include "RenderStageCache.h"
 #include "RawDecoder.h"
+#include "RawSelection.h"
 #include "NeuralCfa.h"
 #include "StackSession.h"
 #include "TaskRunner.h"
@@ -206,8 +207,6 @@ public:
                          ThumbnailProvider *thumbnailProvider = nullptr,
                          QObject *parent = nullptr,
                          ImageCacheController::Sampler memorySampler = {});
-    // RAW calibration the IHM applies by default (ADR-0007), for offline tools.
-    static QString defaultCalibrationManifest();
 
     using Settings = EditRecipe::Settings;
     using ExportResult = ExportService::Result;
@@ -271,13 +270,13 @@ public:
     bool rawImage() const;
     bool rawProfileFastPathAvailable() const;
     Q_INVOKABLE void resetRawDevelopment();
-    bool lensCorrectionEnabled() const { return m_lensCorrectionEnabled; }
-    bool chromaticAberrationEnabled() const { return m_chromaticAberrationEnabled; }
+    bool lensCorrectionEnabled() const { return m_raw.lensCorrectionEnabled; }
+    bool chromaticAberrationEnabled() const { return m_raw.chromaticAberrationEnabled; }
     Q_INVOKABLE void setLensCorrectionEnabled(bool enabled);
     Q_INVOKABLE void setChromaticAberrationEnabled(bool enabled);
     QString opticalDevelopmentStatus() const;
-    QString selectedCameraProfile() const { return m_cameraProfile; }
-    bool rawNormalizationEnabled() const { return m_rawNormalizationEnabled; }
+    QString selectedCameraProfile() const { return m_raw.cameraProfile; }
+    bool rawNormalizationEnabled() const { return m_raw.normalizationEnabled; }
     bool automaticWhiteBalance() const { return m_settings.automaticWhiteBalance; }
     QString rawNormalizationManifest() const;
     QString rawDevelopmentStatus() const;
@@ -363,8 +362,8 @@ public:
     Q_INVOKABLE void setNeuralDenoiseEnabled(bool enabled);
     Q_INVOKABLE void setNeuralDenoiseStrength(int strength);
     bool neuralDenoiseAllowed() const { return m_neuralAllowed; }
-    bool neuralDenoiseActive() const { return m_neuralApplied && m_neuralStrength > 0; }
-    int neuralDenoiseStrength() const { return m_neuralStrength > 0 ? m_neuralStrength : 50; }
+    bool neuralDenoiseActive() const { return m_neuralApplied && m_raw.neuralStrength > 0; }
+    int neuralDenoiseStrength() const { return m_raw.neuralStrength > 0 ? m_raw.neuralStrength : 50; }
     QString neuralDenoiseUnavailableReason() const;
     bool neuralNoiseLawEstimated() const;
     QString neuralDenoiseEngine() const;
@@ -526,13 +525,8 @@ private:
     // The preview's source (edit proxy, or the image) and its pixel scale.
     const ColorPipeline::WorkingImage &previewSource() const;
     double previewPixelScale() const;
-    static QString cacheKeyForFile(const QString &fileName,
-                                   bool automaticWhiteBalance,
-                                   const QString &profile = {}, const QString &manifest = {},
-                                   const QString &lensProfile = {}, bool lensResolved = false,
-                                   bool lensCorrection = true, bool chromaticAberration = true,
-                                   bool cameraSignalExperiment = false,
-                                   int neuralStrength = 0, const QString &neuralModelId = {});
+    // The cache identity of the open photo's development, with its neural stage when allowed.
+    QString developmentKey(const QString &fileName, bool automaticWhiteBalance) const;
     void reloadRawDevelopment();
     RawDevelopment rawDevelopmentRecipe() const;
     void beginLoad(const QString &fileName, const QString &extension,
@@ -582,7 +576,6 @@ private:
     void schedulePrefetch();
     void startPrefetch();
     void cancelPrefetch();
-    static RawDecoder::Options optionsForFile(const QString &path, bool *automaticWhiteBalance, QString *key);
     void setBusy(bool busy);
     void refreshBusyState();
     void setStatusMessage(const QString &message);
@@ -605,16 +598,12 @@ private:
     ImageImport::Provenance m_importProvenance;
     ImageImport::Capabilities m_importCapabilities;
     QStringList m_importWarnings;
-    QString m_cameraProfile;
-    QString m_normalizationManifest;
-    bool m_rawNormalizationEnabled = true;
+    RawSelection::Choice m_raw;   // the RAW development chosen for the open photo
     bool m_denoiseBeforeProfile = false;   // experimental session switch, kept across images
     bool m_neuralAllowed = false;
     bool m_neuralReload = false;
     bool m_neuralApplied = false;
     QString m_neuralReason;
-    int m_neuralStrength = 0;
-    QString m_neuralModelId;
     QString m_neuralModelPath;
     mutable QString m_neuralServiceId;
     mutable QString m_neuralError;
@@ -628,14 +617,6 @@ private:
     bool m_inAdjustmentGesture = false;
     bool m_geometryGesture = false;
     bool m_restoringHistory = false;
-    QString m_rawDevelopmentWarning;
-    QString m_profileSha256;
-    QString m_manifestSha256;
-    QString m_lensProfile;
-    QString m_lensProfileSha256;
-    bool m_lensProfileResolved = false;
-    bool m_lensCorrectionEnabled = true;
-    bool m_chromaticAberrationEnabled = true;
     RawDevelopment m_appliedRawDevelopment;
     bool m_appliedAutomaticWhiteBalance = false;
     std::shared_ptr<RawDecoder::DcpSource> m_dcpSource;

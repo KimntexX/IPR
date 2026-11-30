@@ -1,3 +1,4 @@
+#include "RawSelection.h"
 #include "TestRecipes.h"
 
 #include <QCoreApplication>
@@ -139,7 +140,7 @@ LoadResult load(const QString &path, const Decode &decode)
     RawDecoder::Options options;
     options.preferCameraNeutral = true;
     options.useNormalizationEnvironment = false;
-    options.normalizationManifest = ImageEditor::defaultCalibrationManifest();
+    options.normalizationManifest = RawSelection::defaultManifest();
     options.lensCorrectionEnabled = decode.lensCorrection;
     options.chromaticAberrationEnabled = decode.chromaticAberration;
     options.signedDevelopment = decode.signedCameraSignal;
