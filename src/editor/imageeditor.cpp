@@ -51,13 +51,6 @@
 
 namespace {
 
-bool hasEmptyZones(const ipr::Image &rgba)
-{
-    ipr::Image alpha;
-    alpha = ipr::channel(rgba, 3);
-    return ipr::extremesOf(alpha).smallest < 1;
-}
-
 QString selectionKey(const QUrl &url)
 {
     if (!url.isLocalFile()) return {};
@@ -1174,7 +1167,7 @@ void ImageEditor::applyAdjustmentsToSelection()
     m_batchApplyWatcher.setFuture(m_tasks.submit<BatchResult>(
         QStringLiteral("batchApply"), Tasks::Priority::Foreground,
         [targets, settings = m_settings, asShot = asShotWhiteBalance(), annotations, current](Tasks::Context &) {
-            BatchResult result = applyToFiles(targets, settings, asShot, annotations);
+            BatchResult result = ExportService::applyToFiles(targets, settings, asShot, annotations);
             result.written += int(current);
             return result;
         }).future);
@@ -1182,55 +1175,11 @@ void ImageEditor::applyAdjustmentsToSelection()
     emit batchApplyChanged();
 }
 
-ImageEditor::BatchResult ImageEditor::applyToFiles(const QStringList &files, const Settings &settings, bool asShot,
-                                                   const QHash<QString, UserImageMetadata> &annotations)
-{
-    BatchResult result;
-    for (const QString &fileName : files) {
-        Sidecar::Document target;
-        if (std::optional<Sidecar::Document> saved = Sidecar::read(fileName)) {
-            target = std::move(*saved);
-            if (target.history.isEmpty())
-                target.history.reset(RecipeCodec::encodeRecipe(target.settings, target.raw));
-        } else {
-            target.metadata = annotations.value(fileName);
-            // The development the target gets when opened without a sidecar.
-            target.raw.normalizationEnabled = true;
-        }
-        // Retouches can be copied across cameras; RAW profiles cannot.
-        Settings copied = settings;
-        copied.geometry = target.settings.geometry;   // the framing belongs to each photo
-        copied.localMasks = target.settings.localMasks;   // and so do zones drawn on it
-        copied.retouches = target.settings.retouches;
-        copied.automaticWhiteBalance = target.settings.automaticWhiteBalance;
-        if (target.settings.automaticWhiteBalance) {
-            copied.temperature = target.settings.temperature;
-            copied.tint = target.settings.tint;
-        } else if (asShot) {
-            copied.temperature = static_cast<int>(std::lround(
-                ImageImport::referenceWhiteBalanceKelvin(fileName).value_or(5200.0)));
-            copied.tint = 0;
-        }
-        target.settings = std::move(copied);
-        target.history.record(RecipeCodec::encodeRecipe(target.settings, target.raw));
-        if (Sidecar::write(fileName, target))
-            ++result.written;
-        else
-            result.failed.append(QFileInfo(fileName).fileName());
-    }
-    return result;
-}
-
 void ImageEditor::finishBatch(const BatchResult &result, const QString &done)
 {
-    if (result.failed.isEmpty()) {
-        setStatusMessage(done);
-        return;
-    }
-    QStringList shown = result.failed.mid(0, 3);
-    if (result.failed.size() > 3) shown.append(QStringLiteral("…"));
-    reportError(done + QLatin1Char(' ') +
-                     tr("Échec pour %n image(s) : %1", nullptr, int(result.failed.size())).arg(shown.join(QStringLiteral(", "))));
+    const ExportService::Summary message = ExportService::summary(result, done);
+    if (message.error) reportError(message.message);
+    else setStatusMessage(message.message);
 }
 
 void ImageEditor::exportSelection(const QUrl &folder, const QString &format, int quality)
@@ -1263,11 +1212,9 @@ void ImageEditor::exportSelection(const QUrl &folder, const QString &format, int
     m_batchExportWatcher.setFuture(m_tasks.submit<BatchResult>(
         QStringLiteral("batchExport"), Tasks::Priority::Foreground,
         [files, folderPath, format = ImageExporter::normalizedFormat(format), quality,
-         resources = m_taskResources, cancel = m_batchExportCancel,
-         neural = m_neuralAllowed ? neuralService() : nullptr,
-         neuralError = m_neuralError, neuralAllowed = m_neuralAllowed](Tasks::Context &context) {
-            return exportFiles(context, files, folderPath, format, quality, &resources->cache, cancel,
-                               neural, neuralError, neuralAllowed);
+         resources = m_taskResources, cancel = m_batchExportCancel, decode = batchDecoder()](Tasks::Context &context) {
+            return ExportService::exportFiles(context, files, folderPath, format, quality, &resources->cache, cancel,
+                                              decode);
         }).future);
     m_batchExporting = true;
     emit batchExportChanged();
@@ -1278,30 +1225,20 @@ void ImageEditor::cancelBatchExport()
     if (m_batchExportCancel) m_batchExportCancel->store(true);
 }
 
-ImageEditor::BatchResult ImageEditor::exportFiles(Tasks::Context &context, const QStringList &files, const QString &folder,
-                              const QString &format, int quality, ImageCacheController *controller,
-                              ImageCacheController::CancelToken cancel,
-                              std::shared_ptr<NeuralCfa::Service> neural,
-                              const QString &neuralError, bool neuralAllowed)
+ExportService::Decoder ImageEditor::batchDecoder() const
 {
-    BatchResult result;
-    const int total = int(files.size());
-    context.progress(0, total);
-    const QString suffix = ImageExporter::suffix(format);
-    for (int index = 0; index < files.size(); ++index) {
-        if (cancel->load()) { result.cancelled = true; break; }
-        const QString &fileName = files.at(index);
-        const QString name = QFileInfo(fileName).fileName();
+    return [neural = m_neuralAllowed ? neuralService() : nullptr, neuralError = m_neuralError,
+            neuralAllowed = m_neuralAllowed](const QString &fileName, const ImageCacheController::CancelToken &cancel) {
+        ExportService::Decoded decoded;
         bool automaticWhiteBalance = false;
         QString key;
         RawDecoder::Options options = optionsForFile(fileName, &automaticWhiteBalance, &key);
         if (key.isEmpty()) {
             // A pinned profile changed since it was saved: never export with a substitute.
-            result.failed.append(tr("%1 (profil enregistré modifié)").arg(name));
-            context.progress(index + 1, total);
-            continue;
+            decoded.error = tr("profil enregistré modifié");
+            return decoded;
         }
-        options.cancellationRequested = [cancel] { return cancel->load(); };
+        options.cancellationRequested = [cancel] { return cancel && cancel->load(); };
         if (neuralAllowed) {
             if (const auto document = Sidecar::read(fileName); document && document->raw.neuralStrength > 0) {
                 // A recipe saved with an earlier model takes the installed one, as the editor does.
@@ -1309,36 +1246,13 @@ ImageEditor::BatchResult ImageEditor::exportFiles(Tasks::Context &context, const
                     neural, document->raw.neuralStrength/100.0f, neuralError, {}};
             }
         }
-        const auto admission = controller->acquire({}, SystemMemory::estimateDecodePeak(fileName), false, cancel).takeResult();
-        if (!admission.reservation) {
-            if (cancel->load()) { result.cancelled = true; break; }
-            result.failed.append(tr("%1 (%2)").arg(name, admission.error));
-            context.progress(index + 1, total);
-            continue;
-        }
-        const auto release = qScopeGuard([&] { controller->release(admission.reservation); });
         LoadResult loaded = loadFromDisk(fileName, automaticWhiteBalance, options);
-        if (cancel->load()) { result.cancelled = true; break; }
-        Settings settings;
-        if (std::optional<Sidecar::Document> saved = Sidecar::read(fileName)) {
-            settings = std::move(saved->settings);
-            settings.neuralDenoiseApplied = loaded.neuralApplied;
-            settings.denoiseBeforeProfile = saved->raw.developmentMode == EditRecipe::SignedDevelopment;
-        } else
-            settings.temperature = static_cast<int>(std::lround(
-                loaded.image.referenceWhiteBalanceKelvin.value_or(5200.0)));
-        const QString base = QFileInfo(fileName).completeBaseName().isEmpty()
-            ? QStringLiteral("image") : QFileInfo(fileName).completeBaseName();
-        const QString target = ImageExporter::availablePath(
-            QDir(folder).filePath(base + QStringLiteral("-IPR.") + suffix));
-        const ExportResult written = loaded.image.isNull()
-            ? ExportResult{false, loaded.error}
-            : writeImage(loaded.image, settings, target, format, quality);
-        if (written.success) ++result.written;
-        else result.failed.append(tr("%1 (%2)").arg(name, written.message));
-        context.progress(index + 1, total);
-    }
-    return result;
+        decoded.image = std::move(loaded.image);
+        decoded.error = loaded.error;
+        decoded.neuralApplied = loaded.neuralApplied;
+        decoded.neuralReason = loaded.neuralReason;
+        return decoded;
+    };
 }
 
 QColor ImageEditor::colorMixerTrackColor(int band, int component, int value) const
@@ -2845,27 +2759,24 @@ void ImageEditor::exportImage(const QUrl &target, const QString &format, int qua
     setBusy(true);
     setStatusMessage(rebuild ? tr("Export en cours : reconstruction pleine résolution…") : tr("Export en cours…"));
     cancelPrefetch();
+    // The full master again, decoded with the current development options (not cancellable).
+    ExportService::Decoder decodeMaster;
+    if (rebuild)
+        decodeMaster = [options, automaticWhiteBalance = settings.automaticWhiteBalance](
+                           const QString &file, const ImageCacheController::CancelToken &) {
+            LoadResult loaded = loadFromDisk(file, automaticWhiteBalance, options);
+            return ExportService::Decoded{std::move(loaded.image), loaded.error, loaded.neuralApplied,
+                                          loaded.neuralReason};
+        };
     m_exportWatcher.setFuture(m_tasks.submit<ExportResult>(
         QStringLiteral("export"), Tasks::Priority::Foreground,
         [source, settings, fileName, format, quality, resources = m_taskResources, rebuild, sourceFile,
-         options](Tasks::Context &) {
-            ImageCacheController *controller = &resources->cache;
+         decodeMaster](Tasks::Context &) {
             const quint64 peak = rebuild ? SystemMemory::estimateDecodePeak(sourceFile)
                                          : SystemMemory::estimateProcessingPeak(
                                                quint64(source->linearRgba.width()) * quint64(source->linearRgba.height()));
-            const auto admission = controller->acquire({}, peak, false).takeResult();
-            if (!admission.reservation) return ExportResult{false, admission.error};
-            const auto release = qScopeGuard([&] { controller->release(admission.reservation); });
-            if (!rebuild)
-                return writeImage(*source, settings, fileName, format, quality);
-            auto master = loadFromDisk(sourceFile, settings.automaticWhiteBalance, options);
-            if (master.image.isNull())
-                return ExportResult{false, tr("Échec de la reconstruction pleine résolution : %1").arg(master.error)};
-            if (settings.neuralDenoiseApplied && !master.neuralApplied)
-                return ExportResult{false, master.neuralReason};
-            // Same tone weights as the preview the user validated.
-            master.image.toneStatistics = source->toneStatistics;
-            return writeImage(master.image, settings, fileName, format, quality);
+            return ExportService::exportImage(*source, settings, fileName, format, quality, &resources->cache, peak,
+                                              decodeMaster, sourceFile);
         }).future);
 }
 
@@ -3253,33 +3164,6 @@ double ImageEditor::previewPixelScale() const
     const int fullExtent = std::max(m_fullSize.width(), m_fullSize.height());
     const int sourceExtent = std::max(source.linearRgba.width(), source.linearRgba.height());
     return fullExtent > 0 && sourceExtent > 0 ? std::min(1.0, double(sourceExtent) / double(fullExtent)) : 1.0;
-}
-
-ImageEditor::ExportResult ImageEditor::writeImage(const ColorPipeline::WorkingImage &source,
-                                                   const Settings &settings, const QString &target,
-                                                   const QString &format, int quality)
-{
-    if (!ImageExporter::supports(format))
-        return {false, tr("Format d'export non pris en charge : %1").arg(format)};
-    const ColorPipeline::WorkingImage rendered = RenderChain::cropped(RenderChain::workingImage(source, settings), settings.geometry);
-    if (rendered.isNull())
-        return {false, tr("Échec du rendu avant export.")};
-    ExportResult result = ImageExporter::write(rendered, target, format, quality);
-    if (result.success && format != QStringLiteral("PNG") && format != QStringLiteral("TIFF") &&
-        hasEmptyZones(rendered.linearRgba))
-        result.message += tr(" Ce format n'a pas de transparence : les zones vides sont noires.");
-    return result;
-}
-
-QImage ImageEditor::renderSrgb16(const ColorPipeline::WorkingImage &source,
-                                 const Settings &settings, QString *error)
-{
-    const ColorPipeline::WorkingImage rendered = RenderChain::cropped(RenderChain::workingImage(source, settings), settings.geometry);
-    if (rendered.isNull()) {
-        if (error) *error = tr("Échec du rendu avant export.");
-        return {};
-    }
-    return ColorPipeline::toSrgb(rendered, ColorPipeline::OutputFormat::HighBitDepth, error);
 }
 
 ImageEditor::LoadResult ImageEditor::loadFromDisk(const QString &fileName,

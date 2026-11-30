@@ -7,6 +7,7 @@
 #include "ColorMixer.h"
 #include "EditHistory.h"
 #include "EditRecipe.h"
+#include "ExportService.h"
 #include "ToneCurve.h"
 #include "DecodedImageCache.h"
 #include "ImageCacheController.h"
@@ -208,10 +209,8 @@ public:
     // RAW calibration the IHM applies by default (ADR-0007), for offline tools.
     static QString defaultCalibrationManifest();
 
-    // Offline tools (test generator, render server): the export pipeline
-    // without sidecars or preferences.
     using Settings = EditRecipe::Settings;
-    using ExportResult = ImageExporter::Result;
+    using ExportResult = ExportService::Result;
     // Move only: a copy shares the images read only, through sharedCopy.
     struct LoadResult : ImageImport::Result
     {
@@ -227,14 +226,6 @@ public:
     static LoadResult loadFromDisk(const QString &fileName,
                                    bool automaticWhiteBalance,
                                    const RawDecoder::Options &rawOptions = {});
-    static ExportResult writeImage(const ColorPipeline::WorkingImage &source,
-                                   const Settings &settings,
-                                   const QString &target, const QString &format,
-                                   int quality);
-    // The 16-bit sRGB pixels of a TIFF export, in memory; null with *error set
-    // on failure.
-    static QImage renderSrgb16(const ColorPipeline::WorkingImage &source,
-                               const Settings &settings, QString *error);
     ~ImageEditor() override;
 
     QAbstractItemModel *imageModel();
@@ -751,19 +742,9 @@ private:
     QTimer m_sidecarDebounce;
     QFutureWatcher<RenderChain::Preview> m_renderWatcher;
     QFutureWatcher<ExportResult> m_exportWatcher;
-    struct BatchResult
-    {
-        int written = 0;
-        QStringList failed;   // file names, with the reason
-        bool cancelled = false;
-    };
-    static BatchResult applyToFiles(const QStringList &files, const Settings &settings, bool asShot,
-                                    const QHash<QString, UserImageMetadata> &annotations);
-    static BatchResult exportFiles(Tasks::Context &context, const QStringList &files, const QString &folder,
-                            const QString &format, int quality, ImageCacheController *controller,
-                              ImageCacheController::CancelToken cancel,
-                              std::shared_ptr<NeuralCfa::Service> neural = {},
-                              const QString &neuralError = {}, bool neuralAllowed = false);
+    using BatchResult = ExportService::BatchResult;
+    // Decodes a selected file with its saved recipe, for a batch export.
+    ExportService::Decoder batchDecoder() const;
     void finishBatch(const BatchResult &result, const QString &done);
     bool asShotWhiteBalance() const;
     QFutureWatcher<BatchResult> m_batchApplyWatcher;

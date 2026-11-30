@@ -61,7 +61,7 @@ Du plus sûr au plus délicat. Chaque palier est une fusion à part, sans aucun 
 | **E0** | Filet de sécurité : mesurer la couverture réelle, ajouter les tests manquants, figer l'état de référence | Nul | Suite verte, parité de rendu de référence |
 | **E1** | `RenderChain` : sortir `renderWorkingImage`, `renderTones`, `stageKeys`, `cropped`, `maskValues` | **Faible** : déjà statiques | Parité octet par octet sur le corpus. **Fait**, voir ci-dessous |
 | **E2** | Réglages par table : un seul accès par nom, à la place des 87 fonctions proches | Faible | Tests existants ; la table pilote aussi recette et clés. **Fait en partie**, voir ci-dessous |
-| **E3** | `ExportService` : export, lots, sélection | Moyen : tâches, annulation | Tests d'export et de lot ; fichiers identiques au bit près |
+| **E3** | `ExportService` : export, lots, sélection | Moyen : tâches, annulation | Tests d'export et de lot ; fichiers identiques au bit près. **Fait**, voir ci-dessous |
 | **E4** | `RawController` : options, profils, statut | Moyen | `editorRawDevelopmentTests`, parité |
 | **E5** | Panneaux `geometry`, `masks`, `retouch` en objets exposés | Moyen : **contrat QML** | Tests QML ; IHM-CONN à jour ; moteur puis QML sur branche enfant |
 | **E6** | `EditSession` : réglages, historique, compagnon | **Élevé** : au centre de tout | Tests d'historique et de restauration ; conversion `.ipr` intacte |
@@ -85,6 +85,22 @@ Intégré à `dev` depuis la branche `patch_render_chain`, après la retouche B3
 - **E2 :** 21 fonctions quasi identiques cèdent la place à `setAdjustment` et `AdjustmentTable`, qui porte noms et bornes. **Restent hors de la
   table** la recette, les clés de cache et les 40 fonctions restantes, ce qui demandera plus que ce palier sans risque : à reprendre
   avec E6. Une valeur qui n'est pas un nombre est désormais refusée, seul changement de comportement.
+
+### État au 30 novembre 2026
+
+Branche `patch_editor_sequencer`, issue de `dev` au tag de la largeur de capteur.
+
+- **E3 :** l'export de l'image ouverte, l'export par lot, l'application d'une recette à la sélection et le message de fin de lot
+  passent dans l'espace de noms `ExportService`, en fonctions libres : ils ne portent aucun état. L'éditeur garde les commandes,
+  leurs vérifications, les tâches et leurs observateurs ; il fournit au service un décodeur, seul lien avec le développement RAW.
+  Le générateur d'images de test, le serveur de rendu et la sonde de latence appellent le service directement. `imageeditor.cpp`
+  passe de 4 168 à 4 052 lignes, `imageeditor.h` de 803 à 784.
+- **Tests :** `export_service_test` couvre le lot (fichier existant gardé, nom libre suivant, échec nommé avec sa raison),
+  l'annulation pendant une image, l'absence de contrôleur, de jeton ou de décodeur, la reconstruction pleine résolution qui échoue,
+  le refus d'un export sans le débruitage neuronal de l'aperçu, le format refusé, l'application d'une recette (cadrage et balance
+  automatique propres à chaque photo, température de prise de vue sans compagnon) et le résumé limité à trois échecs.
+- **Parité :** le serveur de rendu donne des pixels identiques au bit près avant et après sur 30 états, 5 scènes (R6 III, R7, 60D)
+  et 6 états : neutre, objectif, ombres, clarté, netteté, géométrie avec recadrage. Contrat QML inchangé.
 
 ## 4. Ce que ce plan débloque
 

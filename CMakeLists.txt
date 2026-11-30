@@ -166,6 +166,8 @@ set(IPR_ENGINE_SOURCES
     src/editor/SegmentationModel.cpp
     src/editor/AdjustmentTable.h
     src/editor/AdjustmentTable.cpp
+    src/editor/ExportService.h
+    src/editor/ExportService.cpp
     src/editor/RenderChain.h
     src/editor/RenderChain.cpp
     src/editor/DetailTiles.h
@@ -642,6 +644,8 @@ if(BUILD_TESTING)
     ipr_add_test(colorGradingTests tests/color_grading_test.cpp)
     ipr_add_test(imageExportTests tests/image_export_test.cpp)
     ipr_add_test(editorBatchTests tests/batch_test.cpp)
+    ipr_add_test(exportServiceTests tests/export_service_test.cpp)
+    set_tests_properties(exportServiceTests PROPERTIES LABELS "unit;export" TIMEOUT 60)
     set_tests_properties(editorBatchTests PROPERTIES LABELS "unit;export;batch" TIMEOUT 180)
     ipr_add_test(sidecarTests tests/sidecar_test.cpp)
     ipr_add_test(sidecarJsonTests tests/sidecar_json_test.cpp)
