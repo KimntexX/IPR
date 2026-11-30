@@ -4,12 +4,16 @@
 #include "Sidecar.h"
 
 #include <QCoreApplication>
+#include <QCryptographicHash>
 #include <QDir>
 #include <QEventLoop>
 #include <QFile>
 #include <QFileInfo>
 #include <QImage>
 #include <QImageReader>
+#include <QJsonArray>
+#include <QJsonDocument>
+#include <QJsonObject>
 #include <QTemporaryDir>
 
 #include <cmath>
@@ -45,10 +49,10 @@ bool settled(ImageEditor &editor)
     return waitFor([&] { return !editor.busy(); });
 }
 
-bool awaitLoad(ImageEditor &editor, const QString &path)
+bool awaitLoad(ImageEditor &editor, const QString &path, int milliseconds = 60000)
 {
     editor.loadImage(QUrl::fromLocalFile(path));
-    return waitFor([&] { return editor.hasImage() && !editor.busy() && editor.imageSource().size() > 0; });
+    return waitFor([&] { return editor.hasImage() && !editor.busy() && editor.imageSource().size() > 0; }, milliseconds);
 }
 
 // A horizontal ramp on red and a vertical one on green, opaque.
@@ -83,7 +87,7 @@ QByteArray bytesOf(const QString &path)
 }
 
 // Awaits the end of the export, whose result the status message tells.
-QString exported(ImageEditor &editor, const QString &target, const QString &format)
+QString exported(ImageEditor &editor, const QString &target, const QString &format, int milliseconds = 30000)
 {
     QString status;
     QEventLoop loop;
@@ -94,7 +98,7 @@ QString exported(ImageEditor &editor, const QString &target, const QString &form
             loop.quit();
         }
     });
-    QTimer::singleShot(30000, &loop, &QEventLoop::quit);
+    QTimer::singleShot(milliseconds, &loop, &QEventLoop::quit);
     editor.exportImage(QUrl::fromLocalFile(target), format, 92);
     if (status.isEmpty())
         loop.exec();
@@ -102,11 +106,91 @@ QString exported(ImageEditor &editor, const QString &target, const QString &form
     return status;
 }
 
+QJsonObject auditFile(const QString &path)
+{
+    QFile file(path);
+    QCryptographicHash hash(QCryptographicHash::Sha256);
+    const QImageReader reader(path);
+    const QSize size = reader.size();
+    if (!size.isValid() || !file.open(QIODevice::ReadOnly) || !hash.addData(&file))
+        return {};
+    return {{"width", size.width()}, {"height", size.height()}, {"bytes", file.size()},
+            {"sha256", QString::fromLatin1(hash.result().toHex())}};
+}
+
+int sequencerAudit(const QString &source)
+{
+    QTemporaryDir temporary;
+    const QString photo = QDir(temporary.path()).filePath(QFileInfo(source).fileName());
+    if (!check(temporary.isValid() && QFile::copy(source, photo), "copy RAW for parity"))
+        return 2;
+    ImageProvider provider;
+    ImageEditor editor(&provider, nullptr, nullptr, controlledMemory);
+    if (!check(awaitLoad(editor, photo, 150000), "RAW developed in the editor"))
+        return 2;
+
+    QJsonArray results;
+    const auto preview = [&] {
+        const QImage image = provider.image().convertToFormat(QImage::Format_RGBA8888);
+        if (image.isNull())
+            return false;
+        QCryptographicHash hash(QCryptographicHash::Sha256);
+        for (int y = 0; y < image.height(); ++y)
+            hash.addData(QByteArrayView(reinterpret_cast<const char *>(image.constScanLine(y)),
+                                        qsizetype(image.width()) * 4));
+        results.append(QJsonObject{{"state", "mask-geometry"}, {"format", "preview-rgba8"},
+                                   {"width", image.width()}, {"height", image.height()},
+                                   {"sha256", QString::fromLatin1(hash.result().toHex())}});
+        return true;
+    };
+    const auto save = [&](const QString &state, const QString &format) {
+        const QString path = QDir(temporary.path()).filePath(state + "." + format.toLower());
+        if (!exported(editor, path, format, 120000).startsWith(QStringLiteral("Image exportée")))
+            return false;
+        QJsonObject row = auditFile(path);
+        if (row.isEmpty())
+            return false;
+        row.insert("state", state);
+        row.insert("format", format);
+        results.append(row);
+        return true;
+    };
+    if (!check(save("neutral", "TIFF"), "neutral TIFF export"))
+        return 2;
+
+    const int mask = editor.addLocalMask(QStringLiteral("radial"));
+    if (!check(mask >= 0 && settled(editor), "radial mask"))
+        return 2;
+    editor.setLocalMaskShape(mask, 0, {{"center", QVariantList{0.43, 0.52}}, {"radiusX", 0.18}, {"radiusY", 0.15}});
+    editor.setLocalMaskValue(mask, QStringLiteral("exposure"), 0.7);
+    editor.setGeometryValue(QStringLiteral("rotation"), 11);
+    editor.setGeometryValue(QStringLiteral("vertical"), 12);
+    editor.setGeometryCrop(0.09, 0.08, 0.82, 0.84);
+    if (!check(settled(editor) && preview(), "combined mask and geometry"))
+        return 2;
+    for (const QString &format : {QStringLiteral("TIFF"), QStringLiteral("PNG"), QStringLiteral("JPEG")})
+        if (!check(save("mask-geometry", format), "masked geometry export"))
+            return 2;
+
+    editor.saveCurrentAdjustments();
+    QJsonObject sidecar = {{"state", "mask-geometry"}, {"format", "sidecar"}};
+    const auto saved = Sidecar::read(photo);
+    if (!check(saved && saved->settings.localMasks.size() == 1, "mask stored in sidecar"))
+        return 2;
+    sidecar.insert("mask_count", int(saved->settings.localMasks.size()));
+    sidecar.insert("rotation", double(saved->settings.geometry.rotation));
+    results.append(sidecar);
+    std::cout << QJsonDocument(results).toJson(QJsonDocument::Compact).toStdString() << '\n';
+    return 0;
+}
+
 } // namespace
 
 int main(int argc, char **argv)
 {
     QCoreApplication app(argc, argv);
+    if (argc == 3 && QString::fromLocal8Bit(argv[1]) == QStringLiteral("--sequencer-export-audit"))
+        return sequencerAudit(QString::fromLocal8Bit(argv[2]));
     QTemporaryDir directory;
     if (!check(directory.isValid(), "temporary directory")) return 1;
     const QString photo = writeImage(directory.path(), QStringLiteral("photo.png"), 120, 80);
