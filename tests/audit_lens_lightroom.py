@@ -220,11 +220,28 @@ def measure(images, extra=None):
                               corners_centre_relative_ev=corner), points=rows)
 
 
+def compare_with_experiment(sources, previous):
+    prior = previous['sources']
+    for state in ('lr-off', 'lr-on'):
+        if prior[state]['sha256'] != sources[state]['sha256']:
+            raise ValueError(f'Lightroom reference changed: {state}')
+    for state in ('ipr-off', 'ipr-on'):
+        for field in ('source_sha256', 'settings', 'dcp_profile', 'lcp_sha256', 'raw_normalization'):
+            if prior[state]['declaration'][field] != sources[state]['declaration'][field]:
+                raise ValueError(f'IPR comparison changed {field}: {state}')
+    return dict(campaign_id=previous['campaign_id'],
+                neutral_pixel_hash_matches=prior['ipr-off']['sha256'] == sources['ipr-off']['sha256'],
+                corrected_pixel_hash_matches_36mm_experiment=(
+                    prior['ipr-on-sensor']['sha256'] == sources['ipr-on']['sha256']))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    for key in ('lr-off', 'lr-on', 'render-dir', 'selection-log', 'output'):
+    for key in ('lr-off', 'lr-on', 'render-dir', 'output'):
         parser.add_argument('--'+key, required=True, type=Path)
     parser.add_argument('--engine-commit', required=True)
+    parser.add_argument('--selection-log', type=Path, help='Optional trace from an instrumented build')
+    parser.add_argument('--previous-proof', type=Path, help='Earlier 36 mm experiment to check against')
     parser.add_argument('--instrumentation-diff', type=Path)
     parser.add_argument('--sensor-render-dir', type=Path)
     parser.add_argument('--sensor-selection-log', type=Path)
@@ -247,11 +264,11 @@ def main():
         if (declaration['lens_geometry_applied'] != expected or declaration['lens_vignetting_applied'] != expected
                 or declaration['chromatic_aberration_applied'] or 'Camera Neutral' not in declaration['dcp_profile']):
             raise ValueError(f'IPR {key} render did not apply the expected stage')
-    selections = {'default': read_selection(args.selection_log)}
+    selections = {'default': read_selection(args.selection_log)} if args.selection_log else None
     extra = None
     if args.sensor_render_dir:
-        if args.sensor_selection_log is None:
-            parser.error('--sensor-render-dir requires --sensor-selection-log')
+        if selections is None or args.sensor_selection_log is None:
+            parser.error('--sensor-render-dir requires both selection logs')
         sensor_off = read_json(args.sensor_render_dir / 'ipr-off.json')
         if sensor_off['sha256'] != meta['ipr-off']['sha256']:
             raise ValueError('Sensor-width override changed the lens-off control')
@@ -276,6 +293,12 @@ def main():
                   sources=meta,lcp_render_selection=selections,results=measure(images, extra))
     if args.instrumentation_diff:
         report['experiment_switches_diff'] = args.instrumentation_diff.read_text(encoding='utf-8')
+    if args.previous_proof:
+        previous = read_json(args.previous_proof)
+        report['data_version'] = previous['data_version'] + 1
+        report['supersedes_campaign_id'] = previous['campaign_id']
+        report['analyzer_version'] = 2
+        report['experiment_replay'] = compare_with_experiment(meta, previous)
     with args.output.open('x',encoding='utf-8') as stream:
         json.dump(report,stream,indent=2,ensure_ascii=False,allow_nan=False)
         stream.write('\n')

@@ -25,7 +25,16 @@ cadre. Le banc à 36 mm ramène l'écart médian en périphérie de 174,42 à
 2,13 px sans recalage central, et l'écart de gain apparié de −0,40 à
 +0,06 EV. Qualification partielle : correctif moteur, cas de recadrage
 et extension du corpus, dont les coins extrêmes, suivis par [#26](https://github.com/KimntexX/IPR/issues/26).
-[Preuve JSON](raw/p1-lens-0032-v001-20261130T101958Z.json)
+[Preuve de diagnostic](raw/p1-lens-0032-v001-20261130T101958Z.json)
+
+**Correctif optique R6 Mark III, 30 novembre 2026.** Le binaire Windows
+`ff7a8d3` reproduit bit à bit le rendu de l'essai à 36 mm et conserve
+les pixels du neutre. La comparaison Lightroom confirme 2,13 px
+d'écart médian en périphérie et +0,064 EV pour le gain relatif au
+centre. Les tests du plan focal EXIF et du moteur des profils passent.
+La comparaison complète de la série, les coins extrêmes et le
+recadrage APS-C sur un RAW réel restent suivis par [#26](https://github.com/KimntexX/IPR/issues/26).
+[Preuve v002](raw/p1-sensor-width-confirm-v002-20261130T113644Z.json)
 
 Rendu initial : travaux intégrés dans `dev`, avec des investigations historiques sur `patch_raw_opening` ;
 [19 RAW, 46 TIFF présents audités, 19 références LR As Shot](analyses/analyse-base-colorimetrique.md#31-référence-9421-as-shot-conforme-et-reprise--14-octobre-2026).

@@ -646,3 +646,25 @@ format effectif. Qualifier séparément le plein cadre du R6 Mark III, son
 correctif, puis étendre la mesure sur plusieurs focales et une scène
 avec des coins exploitables. La parité entre le profil intégré et le LCP
 installé reste à vérifier sur ces cas. [Issue #26](https://github.com/KimntexX/IPR/issues/26)
+
+### Confirmation du correctif de largeur active — 30 novembre 2026
+
+Le binaire Windows reconstruit depuis `ff7a8d3` (`patch_sensor_width`)
+a été comparé aux mêmes TIFF, avec les mêmes empreintes RAW et LCP et
+la même recette. La [preuve v002](../validation/raw/p1-sensor-width-confirm-v002-20261130T113644Z.json)
+confirme deux égalités bit à bit sur les pixels RGB 16 bits : le neutre
+avec le neutre historique et le rendu corrigé avec l'essai à 36 mm.
+Le binaire utilise le calcul de largeur EXIF du correctif sans
+interrupteur d'essai.
+
+| Mesure avec `ff7a8d3` | Médiane à la périphérie | Repères |
+| --- | ---: | ---: |
+| Écart géométrique à Lightroom, avant recalage central | 2,13 px | 54 |
+| Écart de gain IPR − Lightroom, rapporté au centre | +0,064 EV | 116 |
+
+Les couronnes restent définies comme dans l'étude v001. La comparaison
+des pixels confirme l'essai à 36 mm. Les tests Windows
+`exifFocalPlaneTests` et `cameraProfileEngineTests` passent.
+L'issue #26 garde la qualification sur plusieurs focales, une scène
+dont les coins extrêmes sont exploitables et un CR3 du R6 Mark III
+capturé en recadrage APS-C.
