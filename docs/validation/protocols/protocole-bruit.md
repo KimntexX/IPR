@@ -464,3 +464,78 @@ estimation ne doit pas être publiée sur la nouvelle cible. Le build ne modifie
 aucun fichier source ; les retouches utilisent la sauvegarde normale `.ipr`.
 La [campagne d'intégration](../analyses/analyse-bruit.md#bruit-20261023-prototype)
 ne vaut pas validation de ces scènes ni calibration du capteur.
+
+## Qualification d'un boîtier pour la v1 — 30 novembre 2026
+
+Le contrat `paired-cfa-v1` mesure la variance temporelle de chaque site
+de la mosaïque Bayer, avant dématriçage et balance des blancs. L'ajustement
+utilise `Var(s) = a × max(s, 0) + b`, avec `s` et `a` en DN et `b`
+en DN². L'ordre des quatre sites est la lecture du motif visible de gauche
+à droite, de haut en bas. Pour un diviseur `D` en DN, les coefficients
+normalisés deviennent `a / D` et `b / D²`.
+
+### Prises de vues
+
+1. Préparez un dossier par boîtier et par mode RAW. Commencez par le
+   CR2 natif du 60D et le CR3 plein cadre du R6 Mark III. Gardez les
+   recadrages et le C-RAW dans des séries distinctes.
+2. À chaque ISO, prenez **8 RAW noirs** avec le bouchon fermé, à
+   **1/200 s**, en mode manuel. Gardez la température aussi stable
+   que possible et réservez la dernière paire. Désactivez le mode
+   HDR, les corrections intégrées facultatives et la réduction de
+   bruit à pose longue. Gardez un seul mode d'obturation.
+3. Sur trépied, remplissez le cadre avec un mur clair mat ou une grande
+   feuille blanche éclairée par une source continue stable. Défocalisez
+   légèrement, coupez l'AF et laissez l'ouverture fixe. Évitez les LED
+   avec variateur, les ombres de branches et les reflets. Une surface
+   légèrement beige convient si ses quatre sites Bayer restent exposés.
+4. Prenez **8 niveaux éclairés** en changeant la vitesse. À chaque
+   niveau, prenez deux photos d'affilée avec les mêmes réglages.
+   Couvrez de la pénombre jusqu'à un aplat clair, en gardant de la marge
+   dans tous les canaux. Réservez au moins une paire intermédiaire
+   avant de regarder les résultats. Un ISO demande donc **24 RAW**.
+   Pour une première séance, commencez par le plus bas ISO natif,
+   ISO 1600 et ISO 6400. Une fois ces points exploitables, complétez
+   les ISO intermédiaires qui seront couverts par la loi.
+
+### Seuils de refus proposés pour l'assistant
+
+| Étape | Condition pour retenir les données |
+| --- | --- |
+| Identité | Marque, modèle, mode, dimensions, motif CFA, réglages d'origine et niveaux noir/blanc cohérents. Les huit noirs et les aplats doivent être des captures différentes, identifiées par empreinte. Un groupe incompatible ou indécodable est refusé. |
+| Noirs | Au moins 3 paires d'ajustement et 1 paire réservée. Pour chaque paire, estimer la variance temporelle par `Var(A − B) / 2` sur la zone Bayer centrale, puis prendre la médiane des paires d'ajustement comme variance de lecture. Écart relatif de chaque paire d’ajustement à cette valeur au plus 25 %. |
+| Aplats | Au moins 6 niveaux distincts d'ajustement et 1 niveau réservé. Paires à même ISO, vitesse et ouverture. Refuser une zone saturée à 95 % du signal utile, avec dérive moyenne supérieure à 1 %, écart entre sous-zones supérieur à 5 % ou rapport de texture `4 Var(moyenne) / Var(différence)` supérieur ou égal à 2 après retrait d'un plan. |
+| Couverture | Au moins 32 tuiles de 64 × 64 par site CFA et par niveau restants. Étendue des niveaux d'ajustement ≥ 20 % de la marge entre noir et blanc. Les niveaux réservés doivent tomber dans cette étendue. |
+| Ajustement | Variance de lecture fixée par les noirs, pente strictement positive. Ajustement aux moindres carrés relatifs sur les médianes par niveau et erreur RMS relative ≤ 20 %. |
+| Vérification | Écart relatif absolu médian de variance ≤ 25 % sur les niveaux éclairés réservés et sur les paires de noirs réservées, pour chacun des quatre sites. |
+
+Un ISO qui échoue reçoit un motif précis. Les ISO passés et refusés
+restent distincts dans le rapport. Une loi locale s'applique uniquement
+au mode déclaré et à son domaine de signal et d'ISO qualifié. Les
+coefficients et les contrôles historiques servent de témoins. Une
+nouvelle séance indépendante doit confirmer le passage des seuils v1.
+Ces seuils concernent la composante temporelle du bruit. Les différences
+de deux prises effacent la partie fixe commune et ne qualifient pas à
+elles seules le débruitage visuel.
+
+### Contrats de données pour le portage et le site
+
+- [Rapport local v1](../../../packaging/noise-qualification-v1.schema.json)
+  et [contribution v1](../../../packaging/noise-contribution-v1.schema.json)
+  utilisent JSON Schema Draft 2020-12. Le validateur du rapport charge
+  les deux fichiers ensemble pour résoudre les références relatives.
+- Le formulaire #35 reçoit uniquement `ipr.noise.contribution`, version 1,
+  UTF-8, **96 Kio maximum avant analyse**. Il refuse champs inconnus,
+  clés dupliquées, nombres non finis, doublons d'ISO et plages de signal
+  incohérentes. Le corps contient l'identité du boîtier et du mode,
+  les quatre lois par ISO et leurs contrôles agrégés. Les noms de RAW,
+  empreintes de fichiers, chemins, numéros de série, coordonnées GPS et
+  notes libres ne font pas partie du paquet. Le firmware peut être inconnu.
+- [Validateur de référence](../../../scripts/validate_noise_contribution.py)
+  pour le service. Une contribution validée par le schéma entre en revue.
+  Le paquet ne remplace pas la vérification de la provenance et des prises.
+- [Cas de parité](../../../tests/fixtures/noise-qualification-parity-v1.json)
+  pour le futur port C++. Ils prennent les statistiques issues des tuiles
+  et vérifient la pente, la variance, la conversion normalisée et les refus.
+  Le calcul Python de référence se trouve dans
+  [qualification.py](../../../tests/noise_bench/qualification.py).

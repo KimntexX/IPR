@@ -22006,3 +22006,23 @@ produit est livrée ici.
 - **Chemin du modèle** (15 novembre) : le modèle se charge depuis un dossier
   accentué ou non latin ; un échec affiche une phrase en français, le détail
   reste dans le journal.
+
+## Reproductibilité et contrat P2 — 30 novembre 2026
+
+Les [mesures P2](../raw/p2-noise-replay-v001-20261130T123552Z.json) reproduisent **24 lois CFA du 60D**
+sur les 136 RAW historiques. Les fichiers, paires et comptages de tuiles
+retenues correspondent à la preuve du 13 novembre. Les écarts des pentes
+et des variances de lecture sont nuls.
+
+Les **24 lois du R6 Mark III** sont recalculées à partir des mesures CFA
+historiques mises en mémoire. L'écart maximal de pente est de
+`1,42 × 10⁻¹⁴ DN`, avec variance de lecture identique. Cette reprise
+couvre l'ajustement mathématique sur les données archivées.
+
+Le [protocole P2](../protocols/protocole-bruit.md#qualification-dun-boîtier-pour-la-v1--30-novembre-2026)
+fixe les entrées et les refus pour de nouvelles séances. Le lot 60D
+historique comporte selon l'ISO cinq à onze paires éclairées, sans
+division réservée équivalente. Les données R6 III regroupaient des
+séances différentes. La reproductibilité de ces essais est acquise à
+leurs frontières respectives. La qualification indépendante du jeu
+P2 et le portage C++ sont à effectuer.
