@@ -587,3 +587,62 @@ Conclusion : aucun de ces trois écarts n'est une régression de la sortie
 d'OpenCV. Reste à faire : l'export Lightroom de `6V1A0032`, les scènes de
 nuit de #38 et l'arrêt sous WSL (point 5), qui relève de la libération des
 tâches à la fermeture.
+
+### Correction d'objectif contre Lightroom — 30 novembre 2026
+
+La [preuve #26](../validation/raw/p1-lens-0032-v001-20261130T101958Z.json)
+compare les deux TIFF Lightroom 9.6 de `6V1A0032` et deux rendus IPR par état.
+Les TIFF sont sRGB 16 bits, 4 640 × 6 960, Camera Neutral et balance telle
+que prise. Les réglages audités coïncident, avec correction de profil
+désactivée dans `base/neutre` et activée à 100 % dans `base/objectif`. La
+commande de correction latérale est à zéro dans les deux TIFF. Le binaire
+IPR Windows utilise LibRaw 0.22.2, Camera Neutral et la même calibration
+sur les deux états. Sa sortie fait 4 639 × 6 959.
+
+**Profil actif.** Le TIFF corrigé déclare `LensProfileIsEmbedded=True`,
+`LensProfileName=Camera Settings` et les deux corrections appliquées.
+Lightroom utilise donc le profil intégré pour ce rendu. IPR déclare le
+fichier LCP installé **Canon (Canon RF 24-105mm F2.8 L IS USM Z) - RAW**.
+L'EXIF confirme **24 mm à f/5,6**. La trace du sélecteur IPR montre
+l'entrée 80 dans sa liste, indexée à partir de 0, à 24 mm, 4,970854 APEX
+et 10 000 m. La distance de cette capture est indisponible pour le
+sélecteur, qui prend la distance maximale du profil. Le second modèle
+(24 mm, f/4 et 10 000 m) ne pèse que 0,000041 %. [Documentation Adobe sur les profils intégrés](https://helpx.adobe.com/il_en/lightroom/desktop/edit-photos/edit-photos.html)
+
+**Défaut confirmé dans le moteur.** Pour ce CR3 plein cadre, LibRaw
+déclare `CameraFormat=APSC` et une focale équivalente 35 mm absente.
+`sensorWidthOf()` retourne donc **22,3 mm**. Comme l'entrée du LCP
+ne donne pas `FocalLengthX`, la largeur du capteur fixe l'unité de
+calcul de la distorsion et du vignettage. L'essai à **36 mm** ne change
+que cette échelle et conserve les mêmes pixels dans l'état sans correction.
+[Caractéristiques Canon du R6 Mark III](https://shop.canon.ca/en_ca/p/eos-r6-mark-iii-body)
+
+Les résultats reposent sur **2 688 repères communs**, suivis depuis le
+rendu neutre avec un contrôle aller-retour et une vérification de la
+cohérence spatiale. La couronne extérieure du tableau couvre 70 à 85 %
+du rayon centre–coin. La géométrie utilise le cadre non corrigé comme
+référence de rayon. Le vignettage utilise le cadre Lightroom corrigé,
+avec le gain de chaque logiciel rapporté à son propre centre.
+
+| Mesure dans la couronne extérieure | IPR actuel | IPR, essai à 36 mm | Lightroom |
+| --- | ---: | ---: | ---: |
+| Écart géométrique médian à Lightroom, sans recalage central | 174,42 px | 2,13 px | — |
+| Écart géométrique médian après recalage central | 148,23 px | 5,32 px | — |
+| Gain de luminance médian par rapport au centre | +0,20 EV | +0,63 EV | +0,57 EV |
+| Médiane de l'écart de gain apparié IPR − Lightroom | −0,40 EV | +0,06 EV | — |
+
+Le témoin sans correction diffère d'environ 1 px dans la couronne
+extérieure. Les gains sont mesurés sur la luminance sRGB linéarisée après
+rendu, sur des patches de 17 × 17 px. La sélection de luminance exploitable
+atteint 84,3 % du rayon du cadre Lightroom corrigé. Les quatre coins
+extrêmes restent sans mesure photométrique fiable sur cette scène.
+Le JSON conserve les réglages, les coordonnées des repères, les empreintes
+et le différentiel de l'instrumentation utilisée pour l'essai.
+
+**À corriger côté moteur.** Fiabiliser la largeur active fournie à
+`applyLcp()` lorsque les métadonnées LibRaw contredisent le boîtier et le
+format effectif. Qualifier séparément le plein cadre du R6 Mark III, son
+éventuel recadrage APS-C et le 60D natif APS-C. Rejouer ce banc après le
+correctif, puis étendre la mesure sur plusieurs focales et une scène
+avec des coins exploitables. La parité entre le profil intégré et le LCP
+installé reste à vérifier sur ces cas. [Issue #26](https://github.com/KimntexX/IPR/issues/26)

@@ -18,6 +18,15 @@ Les écarts d'optique et de rendu, les mesures aperçu/export avec masque et
 les cas restant à contrôler figurent dans le
 [rapport de revalidation P1](../architecture/roadmap-couche-image-sans-opencv.md#8-revalidation-photographique-p1--29-novembre-2026).
 
+**Optique R6 Mark III, 30 novembre 2026.** Comparaison Lightroom sur
+`6V1A0032`, 24 mm et f/5,6. Le TIFF confirme le profil intégré
+« Camera Settings ». IPR attribue 22,3 mm au capteur de cette vue plein
+cadre. Le banc à 36 mm ramène l'écart médian en périphérie de 174,42 à
+2,13 px sans recalage central, et l'écart de gain apparié de −0,40 à
++0,06 EV. Qualification partielle : correctif moteur, cas de recadrage
+et extension du corpus, dont les coins extrêmes, suivis par [#26](https://github.com/KimntexX/IPR/issues/26).
+[Preuve JSON](raw/p1-lens-0032-v001-20261130T101958Z.json)
+
 Rendu initial : travaux intégrés dans `dev`, avec des investigations historiques sur `patch_raw_opening` ;
 [19 RAW, 46 TIFF présents audités, 19 références LR As Shot](analyses/analyse-base-colorimetrique.md#31-référence-9421-as-shot-conforme-et-reprise--14-octobre-2026).
 Les premiers essais Couleur du 13 octobre sur `patch_color` sont historiques ; leurs états alors non fusionnés ne décrivent pas le modèle livré et validé ensuite dans `dev`.
