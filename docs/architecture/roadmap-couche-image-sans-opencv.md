@@ -542,3 +542,48 @@ Les mentions historiques d'OpenCV sont distinguées de l'implémentation
 courante dans le manuel technique français et anglais, la documentation
 CI anglaise et la notice des dépendances. Les références mathématiques
 et les preuves d'oracle sont conservées.
+
+### Attribution des écarts — 29 novembre 2026, au soir
+
+La [preuve d'attribution](../validation/raw/p1-attribution-v001-20261129T204159Z.json) rejoue les écarts 1, 2 et 4 avec un
+seul binaire Windows (MSVC 2022, Qt 6.11.2, LibRaw 0.22.2) construit depuis
+`06755a2`, une étape désactivée par une variable d'environnement d'essai.
+Ces interrupteurs ne sont pas commités : leur différentiel est recopié dans
+la preuve.
+
+| Étape désactivée | RAW | P95 (DN16) | P95 de la campagne `dev` | Sens |
+| --- | --- | ---: | ---: | --- |
+| Noir automatique du DCP | `IMG_7217` (60D) | 1 655 | 1 801 | plus sombre |
+| Noir automatique du DCP | `_MG_7597` (60D) | 1 195 | 1 278 | plus sombre |
+| Noir automatique du DCP | R6 III (2 scènes) | 0 | 0 | — |
+| Choix de l'entrée LCP | `6V1A0032` (R6 III) | 19 073 | 17 051 | géométrique |
+| Choix de l'entrée LCP | `6V1A9539` (R6 III) | 6 498 | 5 256 | géométrique |
+| Choix de l'entrée LCP | `_MG_7597` (60D) | 2 703 | 3 366 | coins plus sombres |
+
+- **60D au neutre.** Le noir automatique du DCP (`5b8bae9`, puis `101bca3`
+  et `4ef8797`) explique 92 et 93 % de l'écart. Le Camera Neutral du 60D
+  n'a pas d'étiquette DefaultBlackRender, donc le noir automatique
+  s'applique ; celui du R6 Mark III porte None. C'est une correction
+  voulue, calée sur des exports Lightroom de cinq CR2 du 60D et validée à
+  l'œil le 15 novembre. `IMG_7217` perd 0,83 EV au centre : c'est la scène
+  de nuit trop sombre suivie par [#38](https://github.com/KimntexX/IPR/issues/38),
+  pas une régression de la couche image.
+- **Objectif sur 6V1A0032.** Le choix de l'entrée du profil (`f2948c7`)
+  explique l'écart, du même ordre que la campagne. Avant cette correction,
+  IPR appliquait toujours la première entrée du profil du RF 24-105 F2.8,
+  quelle que soit la focale ; l'écart est surtout géométrique (P99 de
+  40 506 DN16 pour une moyenne signée de −100). Le choix actuel n'a été
+  confronté à Lightroom que sur le 60D (`_MG_7597`, vignetage à 0,003 EV
+  près). Pour le R6 Mark III, il faut un export Lightroom de `6V1A0032`
+  avec la correction de profil d'objectif ([#26](https://github.com/KimntexX/IPR/issues/26)).
+- **Aperçu et export des masques.** Sur une image grise uniforme, les
+  centres des cartes de poids d'un masque radial coïncident à 0,06 px
+  d'aperçu près, sans géométrie, avec rotation et perspective, puis avec le
+  recadrage. Le masque n'est pas déplacé. L'écart de 6 px de la campagne
+  vient du seuil de 4 DN8 appliqué au rendu d'une photo, où l'aperçu réduit
+  et l'export pleine résolution diffèrent déjà sans masque (P95 de 4 DN8).
+
+Conclusion : aucun de ces trois écarts n'est une régression de la sortie
+d'OpenCV. Reste à faire : l'export Lightroom de `6V1A0032`, les scènes de
+nuit de #38 et l'arrêt sous WSL (point 5), qui relève de la libération des
+tâches à la fermeture.
