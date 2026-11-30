@@ -459,6 +459,41 @@ int main(int argc, char **argv)
     if (!check(selection.dcpPath == dcpPath && selection.lcpPath == lcpPath,
                "profiles should be selected by camera and lens restrictions"))
         return 1;
+    {
+        // A cancelled search stops and selects nothing, at once or midway (it read the
+        // whole Adobe folder, 40 s cold, before closing could end the load).
+        for (const int allowedChecks : {0, 3}) {
+            int checks = 0;
+            const auto cancelled = CameraProfileEngine::findProfiles(
+                QStringLiteral("Canon"), QStringLiteral("Canon EOS R6 Mark III"),
+                QStringLiteral("Canon"), QStringLiteral("Canon RF 24-70mm F2.8 L IS USM"),
+                {profileRoot}, [&checks, allowedChecks] { return checks++ >= allowedChecks; });
+            if (!check(cancelled.dcpPath.isEmpty() && cancelled.lcpPath.isEmpty() && checks > allowedChecks,
+                       "a cancelled profile search selects nothing"))
+                return 1;
+        }
+        // The LCP named after the lens is found; when it does not fit this camera, the
+        // search reads every file and still finds the right one under another name.
+        const QString namedRoot = QDir(temporary.path()).filePath("named-lcp");
+        const QString namedPath = QDir(namedRoot).filePath("Canon (Canon RF 24-70mm F2.8 L IS USM) - RAW.lcp");
+        if (!check(QDir().mkpath(namedRoot) && writeFile(namedPath, lcp), "named LCP written"))
+            return 1;
+        const auto named = CameraProfileEngine::findProfiles(
+            QStringLiteral("Canon"), QStringLiteral("Canon EOS R6 Mark III"),
+            QStringLiteral("Canon"), QStringLiteral("Canon RF 24-70mm F2.8 L IS USM"), {namedRoot});
+        QByteArray otherCamera = lcp;
+        otherCamera.replace(QByteArrayLiteral("Canon EOS R6 Mark III"), QByteArrayLiteral("Canon EOS R5 Mark II"));
+        const QString otherPath = QDir(namedRoot).filePath("zz-unnamed.lcp");
+        if (!check(named.lcpPath == namedPath && writeFile(namedPath, otherCamera) && writeFile(otherPath, lcp),
+                   "the LCP named after the lens is selected"))
+            return 1;
+        const auto fallback = CameraProfileEngine::findProfiles(
+            QStringLiteral("Canon"), QStringLiteral("Canon EOS R6 Mark III"),
+            QStringLiteral("Canon"), QStringLiteral("Canon RF 24-70mm F2.8 L IS USM"), {namedRoot});
+        if (!check(fallback.lcpPath == otherPath,
+                   "a named LCP that does not fit falls back to reading every file"))
+            return 1;
+    }
 
     const QString manifestDcpPath = QDir(dcpDirectory).filePath("selected.dcp");
     const QString manifestLcpPath = QDir(lcpDirectory).filePath("selected.lcp");
