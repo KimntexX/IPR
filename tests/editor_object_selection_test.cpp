@@ -179,7 +179,7 @@ int auditGrid(ImageEditor &editor, ImageProvider &provider, const QDir &scratch,
         if (!load(other) || !settled() || !load(photo) || !settled())
             return 2;
         row.insert(QStringLiteral("reopenIdentical"), provider.image() == after);
-        editor.setGeometryValue(QStringLiteral("rotation"), 15.0);
+        editor.geometryControls()->setValue(QStringLiteral("rotation"), 15.0);
         if (!settled())
             return 2;
         editor.saveCurrentAdjustments();

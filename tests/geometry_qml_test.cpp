@@ -186,11 +186,11 @@ int main(int argc, char **argv)
 
     // Buttons reach the engine.
     click(visualItemNamed(panel, QStringLiteral("geometryTurnButton")));
-    if (!check(editor.geometry().value("quarterTurns").toInt() == 1, "the turn button turns")) return 1;
+    if (!check(editor.geometryControls()->values().value("quarterTurns").toInt() == 1, "the turn button turns")) return 1;
     click(visualItemNamed(panel, QStringLiteral("geometryMirrorHorizontalButton")));
-    if (!check(editor.geometry().value("flipHorizontal").toBool(), "the mirror button mirrors")) return 1;
+    if (!check(editor.geometryControls()->values().value("flipHorizontal").toBool(), "the mirror button mirrors")) return 1;
     click(visualItemNamed(panel, QStringLiteral("geometryResetButton")));
-    if (!check(editor.geometry().value("identity").toBool(), "the reset button clears")) return 1;
+    if (!check(editor.geometryControls()->values().value("identity").toBool(), "the reset button clears")) return 1;
     if (!check(waitFor([&] { return !editor.busy(); }), "the preview settles")) return 1;
 
     // The straightening buttons reach the engine; a ramp has no line, and it says so.
@@ -200,22 +200,22 @@ int main(int argc, char **argv)
     click(visualItemNamed(panel, QStringLiteral("geometryStraightenLevelButton")));
     if (!check(editor.statusMessage().contains(QStringLiteral("aucune proposition")), "the level button asks the engine")) return 1;
     if (!check(errors == 1, "a refusal is reported as an error")) return 1;
-    if (!check(editor.geometry().value("identity").toBool(), "a refusal changes nothing")) return 1;
+    if (!check(editor.geometryControls()->values().value("identity").toBool(), "a refusal changes nothing")) return 1;
     for (const char *name : {"geometryStraightenVerticalButton", "geometryStraightenFullButton"}) {
         QQuickItem *button = visualItemNamed(panel, QString::fromLatin1(name));
         if (!check(button != nullptr && button->isEnabled(), name)) return 1;
         click(button);
-        if (!check(editor.geometry().value("identity").toBool(), "a refusal changes nothing")) return 1;
+        if (!check(editor.geometryControls()->values().value("identity").toBool(), "a refusal changes nothing")) return 1;
     }
     if (!check(errors == 3, "each button reports its refusal")) return 1;
 
     // A slider follows the engine, and the engine follows it.
     QObject *rotation = controlWithLabel(panelObject.data(), QStringLiteral("Rotation"));
     if (!check(rotation != nullptr, "the rotation control exists")) return 1;
-    editor.setGeometryValue(QStringLiteral("rotation"), 5);
+    editor.geometryControls()->setValue(QStringLiteral("rotation"), 5);
     if (!check(rotation->property("value").toDouble() == 5, "the panel shows the engine's value")) return 1;
     rotation->setProperty("value", 8.5);
-    if (!check(editor.geometry().value("rotation").toDouble() == 8.5, "the engine takes the panel's value")) return 1;
+    if (!check(editor.geometryControls()->values().value("rotation").toDouble() == 8.5, "the engine takes the panel's value")) return 1;
     const qsizetype before = editor.historySteps().size();
     auto *slider = rotation->findChild<QQuickItem *>(QStringLiteral("adjustmentSlider"));
     auto *knob = slider ? slider->property("handle").value<QQuickItem *>() : nullptr;
@@ -223,7 +223,7 @@ int main(int argc, char **argv)
     unsigned long timestamp = 1000;
     drag(window, knob->mapToScene(QPointF(5, 5)), QPointF(30, 0), timestamp);
     if (!check(waitFor([&] { return !editor.busy(); }), "the preview settles after the drag")) return 1;
-    if (!check(editor.geometry().value("rotation").toDouble() > 8.5, "a drag turns the image")) return 1;
+    if (!check(editor.geometryControls()->values().value("rotation").toDouble() > 8.5, "a drag turns the image")) return 1;
     if (!check(editor.historySteps().size() <= before + 2, "a drag is one step, whatever its moves")) return 1;
     click(visualItemNamed(panel, QStringLiteral("geometryResetButton")));
     settleLayout();
@@ -245,19 +245,19 @@ int main(int argc, char **argv)
     if (!check(panel->property("showGrid").toBool(), "asked always, it stays")) return 1;
     gridCheck->setProperty("checked", false);
     if (!check(waitFor([&] { return !editor.busy(); }), "the preview settles after the grid")) return 1;
-    editor.resetGeometry();
+    editor.geometryControls()->reset();
     if (!check(waitFor([&] { return !editor.busy(); }), "the preview settles before the crop")) return 1;
 
     // The crop's numeric entry, and the note on empty zones.
     QObject *width = controlWithLabel(panelObject.data(), QStringLiteral("Largeur (%)"));
     if (!check(width != nullptr, "the width control exists")) return 1;
     width->setProperty("value", 50);
-    if (!check(std::abs(editor.geometry().value("cropWidth").toDouble() - 0.5) < 1e-9 &&
-               std::abs(editor.geometry().value("cropHeight").toDouble() - 1) < 1e-9,
+    if (!check(std::abs(editor.geometryControls()->values().value("cropWidth").toDouble() - 0.5) < 1e-9 &&
+               std::abs(editor.geometryControls()->values().value("cropHeight").toDouble() - 1) < 1e-9,
                "a typed width changes only the width")) return 1;
-    editor.setGeometryValue(QStringLiteral("rotation"), 10);
+    editor.geometryControls()->setValue(QStringLiteral("rotation"), 10);
     if (!check(visualItemNamed(panel, QStringLiteral("geometryEmptyZonesNote"))->isVisible(), "empty zones are told")) return 1;
-    editor.resetGeometry();
+    editor.geometryControls()->reset();
     if (!check(waitFor([&] { return !editor.busy(); }), "the preview settles without geometry")) return 1;
     settleLayout();
     if (!check(!visualItemNamed(panel, QStringLiteral("geometryEmptyZonesNote"))->isVisible(), "and no longer when there are none")) return 1;

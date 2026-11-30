@@ -223,6 +223,7 @@ ImageEditor::ImageEditor(ImageProvider *provider,
     , m_decodedImageCache(m_taskResources->cache)
     , m_renderStageCache(m_taskResources->stages)
 {
+    m_geometryControls = std::make_unique<GeometryControls>(static_cast<PanelHost &>(*this));
     m_stacking = std::make_unique<StackSession>(
         [manifest = RawSelection::defaultManifest()](const QString &file, const std::function<bool()> &cancelled) {
             RawDecoder::Options options;
@@ -1513,7 +1514,7 @@ void ImageEditor::setAutomaticWhiteBalance(bool enabled)
     emit rawDevelopmentChanged();
     emit adjustmentsReset(m_settings.temperature, m_settings.tint);
     emit pointColorsChanged();
-    emit geometryChanged();
+    emit m_geometryControls->changed();
     emit localMasksChanged();
     emit retouchesChanged();
     scheduleSidecarSave();
@@ -1565,7 +1566,7 @@ void ImageEditor::pasteAdjustments()
     emit adjustmentsReset(static_cast<int>(std::lround(
         m_original.referenceWhiteBalanceKelvin.value_or(5200.0))), 0);
     emit pointColorsChanged();
-    emit geometryChanged();
+    emit m_geometryControls->changed();
     emit localMasksChanged();
     emit retouchesChanged();
     if ((m_copiedNeuralStrength != m_raw.neuralStrength || m_copiedNeuralModelId != m_raw.neuralModelId) && rawImage() &&
@@ -1678,7 +1679,7 @@ void ImageEditor::restoreRecipe(const std::optional<QCborMap> &recipe)
     emit adjustmentsReset(static_cast<int>(std::lround(
         m_original.referenceWhiteBalanceKelvin.value_or(5200.0))), m_settings.tint);
     emit pointColorsChanged();
-    emit geometryChanged();
+    emit m_geometryControls->changed();
     emit localMasksChanged();
     emit retouchesChanged();
     emit rawDevelopmentChanged();
@@ -1767,19 +1768,15 @@ QVariantList ImageEditor::snapshots() const
     return snapshots;
 }
 
-QVariantMap ImageEditor::geometry() const
+ipr::Size ImageEditor::sourceSize() const
 {
-    const Geometry::Settings &g = m_settings.geometry;
-    const ipr::Size source = m_original.isNull() ? ipr::Size() : m_original.linearRgba.size();
-    const ipr::Size canvas = Geometry::canvasSize(g, source);
-    return {{"quarterTurns", g.quarterTurns}, {"flipHorizontal", g.flipHorizontal}, {"flipVertical", g.flipVertical},
-            {"rotation", double(g.rotation)}, {"vertical", g.vertical}, {"horizontal", g.horizontal},
-            {"aspect", g.aspect}, {"scale", g.scale}, {"offsetX", g.offsetX}, {"offsetY", g.offsetY},
-            {"cropX", g.cropX}, {"cropY", g.cropY}, {"cropWidth", g.cropWidth}, {"cropHeight", g.cropHeight},
-            {"cropRatio", g.cropRatio}, {"constrain", g.constrain}, {"canvasWidth", canvas.width},
-            {"canvasHeight", canvas.height}, {"hasCrop", Geometry::hasCrop(g)},
-            {"identity", Geometry::isIdentity(g)},
-            {"emptyZones", !m_original.isNull() && !Geometry::cropInsideImage(g, source)}};
+    return m_original.isNull() ? ipr::Size() : m_original.linearRgba.size();
+}
+
+void ImageEditor::overlayChanged()
+{
+    if (!m_original.isNull())
+        scheduleRender();
 }
 
 bool ImageEditor::cropEditing() const
@@ -1813,7 +1810,7 @@ void ImageEditor::commitGeometry(Geometry::Settings next)
         emit geometryPreviewChanged();
     }
     m_settings.geometry = next;
-    emit geometryChanged();
+    emit m_geometryControls->changed();
     emit localMasksChanged(); // frame-to-canvas handles move with the photo
     emit retouchesChanged();
     scheduleRender();
@@ -2506,108 +2503,6 @@ void ImageEditor::addRetouchStroke(int retouch, const QVariantList &points, doub
     commitRetouches(std::move(next));
 }
 
-void ImageEditor::setGeometryValue(const QString &name, double value)
-{
-    if (!std::isfinite(value))
-        return;
-    Geometry::Settings next = m_settings.geometry;
-    const int rounded = static_cast<int>(std::lround(value));
-    if (name == QStringLiteral("rotation")) next.rotation = static_cast<float>(value);
-    else if (name == QStringLiteral("vertical")) next.vertical = rounded;
-    else if (name == QStringLiteral("horizontal")) next.horizontal = rounded;
-    else if (name == QStringLiteral("aspect")) next.aspect = rounded;
-    else if (name == QStringLiteral("scale")) next.scale = rounded;
-    else if (name == QStringLiteral("offsetX")) next.offsetX = rounded;
-    else if (name == QStringLiteral("offsetY")) next.offsetY = rounded;
-    else return;
-    commitGeometry(next);
-}
-
-void ImageEditor::turnGeometry()
-{
-    if (m_original.isNull()) return;
-    Geometry::Settings next = m_settings.geometry;
-    Geometry::turn(next, m_original.linearRgba.size());
-    commitGeometry(next);
-}
-
-void ImageEditor::mirrorGeometry(bool horizontal)
-{
-    if (m_original.isNull()) return;
-    Geometry::Settings next = m_settings.geometry;
-    Geometry::mirror(next, horizontal, m_original.linearRgba.size());
-    commitGeometry(next);
-}
-
-void ImageEditor::setGeometryCrop(double x, double y, double width, double height)
-{
-    if (m_original.isNull()) return;
-    Geometry::Settings next = m_settings.geometry;
-    Geometry::setCrop(next, m_original.linearRgba.size(), x, y, width, height);
-    commitGeometry(next);
-}
-
-void ImageEditor::setGeometryCropRatio(double ratio)
-{
-    if (m_original.isNull()) return;
-    Geometry::Settings next = m_settings.geometry;
-    Geometry::setCropRatio(next, m_original.linearRgba.size(), ratio);
-    commitGeometry(next);
-}
-
-void ImageEditor::setGeometryConstrain(bool constrain)
-{
-    Geometry::Settings next = m_settings.geometry;
-    next.constrain = constrain;
-    commitGeometry(next);
-}
-
-void ImageEditor::resetGeometryCrop()
-{
-    Geometry::Settings next = m_settings.geometry;
-    next.cropX = next.cropY = 0;
-    next.cropWidth = next.cropHeight = 1;
-    next.cropRatio = 0;
-    commitGeometry(next);
-}
-
-void ImageEditor::proposeStraightening(const QString &mode)
-{
-    Straightening::Mode chosen = Straightening::Mode::Level;
-    if (mode == QStringLiteral("vertical")) chosen = Straightening::Mode::Vertical;
-    else if (mode == QStringLiteral("full")) chosen = Straightening::Mode::Full;
-    else if (mode != QStringLiteral("level")) return;
-    const ColorPipeline::WorkingImage &source = previewSource();
-    if (source.isNull()) {
-        reportError(tr("L'image n'est pas prête : aucune proposition."));
-        return;
-    }
-    const Straightening::Proposal proposal = Straightening::propose(
-        Straightening::linesOf(source.linearRgba), source.linearRgba.size(), m_settings.geometry, chosen);
-    switch (proposal.refusal) {
-    case Straightening::Refusal::None:
-        break;
-    case Straightening::Refusal::NotEnoughEvidence:
-        reportError(tr("Trop peu de lignes pour une correction aussi grande : aucune proposition."));
-        return;
-    case Straightening::Refusal::NoAgreement:
-        reportError(tr("Les lignes de cette photo ne s'accordent pas : aucune proposition."));
-        return;
-    case Straightening::Refusal::NotEnoughLines:
-    case Straightening::Refusal::InvalidInput:
-        reportError(tr("Pas assez de lignes droites dans cette photo : aucune proposition."));
-        return;
-    }
-    commitGeometry(Straightening::applied(m_settings.geometry, proposal));
-    setStatusMessage(tr("Redressement proposé d'après %n ligne(s) : à vérifier, il ne connaît pas la scène.", nullptr,
-                        proposal.supportingLines));
-}
-
-void ImageEditor::resetGeometry()
-{
-    commitGeometry({});
-}
-
 void ImageEditor::resetAdjustments()
 {
     if (m_original.isNull())
@@ -2623,7 +2518,7 @@ void ImageEditor::resetAdjustments()
     emit toneCurvesReset();
     emit adjustmentsReset(m_settings.temperature, m_settings.tint);
     emit pointColorsChanged();
-    emit geometryChanged();
+    emit m_geometryControls->changed();
     emit localMasksChanged();
     emit retouchesChanged();
     emit rawDevelopmentChanged();
@@ -3344,7 +3239,7 @@ void ImageEditor::applyLoadedImage(LoadResult loaded)
             emit rawDevelopmentChanged();
             emit adjustmentsReset(m_settings.temperature, m_settings.tint);
             emit pointColorsChanged();
-            emit geometryChanged();
+            emit m_geometryControls->changed();
             emit localMasksChanged();
     emit retouchesChanged();
             if (!m_pendingLoadIsFreshOpen) scheduleRender();
@@ -3430,7 +3325,7 @@ void ImageEditor::applyLoadedImage(LoadResult loaded)
         emit historyChanged();
         emit adjustmentsReset(m_settings.temperature, m_settings.tint);
         emit pointColorsChanged();
-        emit geometryChanged();
+        emit m_geometryControls->changed();
         emit localMasksChanged();
     emit retouchesChanged();
     }

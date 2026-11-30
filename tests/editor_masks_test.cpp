@@ -551,14 +551,14 @@ void reordering(const QDir &folder)
     const auto saved = Sidecar::read(photo);
     check(saved && LocalAdjustments::describeOnCanvas(saved->settings.localMasks, saved->settings.geometry, {120,80}) == editor.localMasks(), "sidecar retains order");
     check(editor.moveLocalMask(0, 2) && settled() && editor.localMasks() == original, "move back to the end");
-    editor.setGeometryValue(QStringLiteral("rotation"), 19);
+    editor.geometryControls()->setValue(QStringLiteral("rotation"), 19);
     check(settled(), "anchored geometry change renders");
     editor.saveCurrentAdjustments();
     const auto rotated = Sidecar::read(photo);
     check(rotated && rotated->settings.geometry.rotation == 19 && rotated->settings.localMasks[0].frame.rotation == 0,
           "rotation keeps the original creation frame in the saved recipe");
     editor.undo();
-    check(settled() && editor.geometry().value("rotation").toDouble() == 0 && editor.localMasks() == original,
+    check(settled() && editor.geometryControls()->values().value("rotation").toDouble() == 0 && editor.localMasks() == original,
           "one undo restores geometry and mask projection together");
 }
 

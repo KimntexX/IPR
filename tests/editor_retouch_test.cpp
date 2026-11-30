@@ -153,8 +153,8 @@ void commands(const QDir &folder)
     check(removed.pixel(10, 10) == before.pixel(10, 10), "nothing moves elsewhere");
     check(editor.historySteps().size() == steps + 1, "a stroke is one step");
     editor.beginAdjustmentGesture();
-    editor.setGeometryValue(QStringLiteral("rotation"),19);
-    editor.setGeometryValue(QStringLiteral("offsetX"),20);
+    editor.geometryControls()->setValue(QStringLiteral("rotation"),19);
+    editor.geometryControls()->setValue(QStringLiteral("offsetX"),20);
     editor.endAdjustmentGesture();
     check(settled(),"the transformed correction renders");
     Geometry::Settings geometry; geometry.rotation=19; geometry.offsetX=20;

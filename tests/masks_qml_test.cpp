@@ -451,7 +451,7 @@ int main(int argc, char **argv)
     overlay->setProperty("cropX", 0.0); overlay->setProperty("cropY", 0.0);
     overlay->setProperty("cropWidth", 1.0); overlay->setProperty("cropHeight", 1.0);
     panel->setProperty("selectedMask", 0);
-    editor.setGeometryValue(QStringLiteral("rotation"), 20);
+    editor.geometryControls()->setValue(QStringLiteral("rotation"), 20);
     settle();
     overlay->setProperty("shape", panel->property("currentShape"));
     settle();

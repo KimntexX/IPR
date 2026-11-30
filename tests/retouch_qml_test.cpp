@@ -237,7 +237,7 @@ int main(int argc, char **argv)
                std::abs(editor.retouches().at(1).toMap().value("sourceX").toDouble()-.5)<1e-5,
                "redo restores the chosen source")) return 1;
     click(source); settle();
-    editor.setGeometryValue(QStringLiteral("rotation"),20);
+    editor.geometryControls()->setValue(QStringLiteral("rotation"),20);
     if (!check(waitFor([&] { return !editor.busy(); }), "rotated source renders")) return 1;
     settle();
     const auto projected = panel->property("currentShape").toMap();
@@ -251,7 +251,7 @@ int main(int argc, char **argv)
     if (!check(waitFor([&] { return !editor.busy(); }) &&
                std::abs(editor.retouches().at(1).toMap().value("sourceX").toDouble()-.5)<1e-5,
                "source edit remains expressed in the fixed reference frame")) return 1;
-    editor.setGeometryValue(QStringLiteral("rotation"),0);
+    editor.geometryControls()->setValue(QStringLiteral("rotation"),0);
     if (!check(waitFor([&] { return !editor.busy(); }), "reset geometry after source test")) return 1;
     click(source); click(paintTarget);
     settle();

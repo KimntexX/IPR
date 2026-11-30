@@ -167,6 +167,9 @@ set(IPR_ENGINE_SOURCES
     src/editor/AdjustmentTable.h
     src/editor/AdjustmentTable.cpp
     src/editor/ExportService.h
+    src/editor/GeometryControls.h
+    src/editor/GeometryControls.cpp
+    src/editor/PanelHost.h
     src/editor/ExportService.cpp
     src/editor/RawSelection.h
     src/editor/RawSelection.cpp

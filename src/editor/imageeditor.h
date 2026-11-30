@@ -8,6 +8,8 @@
 #include "EditHistory.h"
 #include "EditRecipe.h"
 #include "ExportService.h"
+#include "GeometryControls.h"
+#include "PanelHost.h"
 #include "ToneCurve.h"
 #include "DecodedImageCache.h"
 #include "ImageCacheController.h"
@@ -86,7 +88,7 @@ private:
     QTimer m_refreshTimer;
 };
 
-class ImageEditor final : public QObject
+class ImageEditor final : public QObject, private PanelHost
 {
     Q_OBJECT
     Q_PROPERTY(QAbstractItemModel *imageModel READ imageModel CONSTANT)
@@ -98,6 +100,7 @@ class ImageEditor final : public QObject
     // The photo's camera or ISO has no qualified noise law: the network's is estimated from the photo.
     Q_PROPERTY(bool neuralNoiseLawEstimated READ neuralNoiseLawEstimated NOTIFY rawDevelopmentChanged)
     Q_PROPERTY(QObject *stacking READ stacking CONSTANT)
+    Q_PROPERTY(GeometryControls *geometryControls READ geometryControls CONSTANT)
     Q_PROPERTY(QUrl folder READ folder NOTIFY folderChanged)
     Q_PROPERTY(QString imageSource READ imageSource NOTIFY previewChanged)
     Q_PROPERTY(bool embeddedPreview READ embeddedPreview NOTIFY previewChanged)
@@ -154,7 +157,6 @@ class ImageEditor final : public QObject
     Q_PROPERTY(QVariantList snapshots READ snapshots NOTIFY historyChanged)
     // Point colour: the picked points in picking order, each {colour (sRGB swatch of
     // its source), hue, saturation, luminance, variance, range}.
-    Q_PROPERTY(QVariantMap geometry READ geometry NOTIFY geometryChanged)
     Q_PROPERTY(QVariantList localMasks READ localMasks NOTIFY localMasksChanged)
     // The zone of one mask in the preview (-1: none); never saved nor exported.
     Q_PROPERTY(int localMaskOverlay READ localMaskOverlay WRITE setLocalMaskOverlay NOTIFY localMaskOverlayChanged)
@@ -378,22 +380,10 @@ public:
     Q_INVOKABLE void resetToneCurve(int channel);
     Q_INVOKABLE void resetToneCurves();
     Q_INVOKABLE void resetAdjustments();
-    // The geometry panel. Names: rotation, vertical, horizontal, aspect, scale, offsetX, offsetY.
-    QVariantMap geometry() const;
+    // The geometry panel's commands; the crop being edited shows the whole canvas.
+    GeometryControls *geometryControls() const { return m_geometryControls.get(); }
     bool cropEditing() const;
     void setCropEditing(bool editing);
-    Q_INVOKABLE void setGeometryValue(const QString &name, double value);
-    Q_INVOKABLE void turnGeometry();
-    Q_INVOKABLE void mirrorGeometry(bool horizontal);
-    Q_INVOKABLE void setGeometryCrop(double x, double y, double width, double height);
-    Q_INVOKABLE void setGeometryCropRatio(double ratio);
-    Q_INVOKABLE void setGeometryConstrain(bool constrain);
-    Q_INVOKABLE void resetGeometryCrop();
-    Q_INVOKABLE void resetGeometry();
-    // Proposes a rotation, and perspectives if the lines allow them, from the photo's straight
-    // lines: "level", "vertical" or "full". The result goes in the geometry, where it can be
-    // changed or undone; a refusal changes nothing and says why in the status.
-    Q_INVOKABLE void proposeStraightening(const QString &mode);
 
     // The masks' panel. Coordinates: the normalized canvas (LocalAdjustments). Kinds: linear,
     // radial, brush. Combinations: add, subtract, intersect. A bad index does nothing.
@@ -485,7 +475,6 @@ signals:
     void toneCurvesReset();
     void adjustmentsReset(int temperatureKelvin, int tint);
     void pointColorsChanged();
-    void geometryChanged();
     void localMasksChanged();
     void localMaskOverlayChanged();
     void maskRefinementChanged();
@@ -509,8 +498,8 @@ private:
         const ColorPipeline::WorkingImage &proxy, const ImageMetadata &metadata,
         std::shared_ptr<RawDecoder::DcpSource> dcpSource, QSize fullSize, bool imageIsProxy);
     DecodedImageCache::Entry retainedCurrentEntry() const;
-    void commitGeometry(Geometry::Settings next);
-    bool commitLocalMasks(LocalAdjustments::Masks next);
+    void commitGeometry(Geometry::Settings next) override;
+    bool commitLocalMasks(LocalAdjustments::Masks next) override;
     void finishLocalMaskRefinement();
     void refreshMaskRefinementPreview();
     enum class ObjectTarget { None, Mask, Retouch };
@@ -519,12 +508,17 @@ private:
     void answerObjectClicks();
     void finishObjectClicks();
     void clearObjectSelection();
-    bool commitRetouches(Retouch::Operations next);
+    bool commitRetouches(Retouch::Operations next) override;
     bool originalFramingStale() const;
     RawDecoder::Options developmentOptions() const;
     // The preview's source (edit proxy, or the image) and its pixel scale.
-    const ColorPipeline::WorkingImage &previewSource() const;
-    double previewPixelScale() const;
+    const ColorPipeline::WorkingImage &previewSource() const override;
+    double previewPixelScale() const override;
+    // PanelHost: the recipe and the photo the panels edit.
+    const Settings &recipe() const override { return m_settings; }
+    ipr::Size sourceSize() const override;
+    void overlayChanged() override;
+    void reportStatus(const QString &message) override { setStatusMessage(message); }
     // The cache identity of the open photo's development, with its neural stage when allowed.
     QString developmentKey(const QString &fileName, bool automaticWhiteBalance) const;
     void reloadRawDevelopment();
@@ -579,7 +573,7 @@ private:
     void setBusy(bool busy);
     void refreshBusyState();
     void setStatusMessage(const QString &message);
-    void reportError(const QString &message);
+    void reportError(const QString &message) override;
     // For what comes back at every render or save: once, until the message changes.
     void reportNewError(const QString &message);
     QString currentFileKey() const;
@@ -632,6 +626,7 @@ private:
     };
     std::shared_ptr<TaskResources> m_taskResources;
     std::unique_ptr<StackSession> m_stacking;
+    std::unique_ptr<GeometryControls> m_geometryControls;
     int m_localMaskOverlay = -1;
     int m_maskRefinementTarget = -1;
     bool m_maskRefinementActive = false;
