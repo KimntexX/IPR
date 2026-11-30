@@ -8,6 +8,7 @@
 #include "PreparedProfileCache.h"
 #include "Types.h"
 
+#include <functional>
 #include <optional>
 
 namespace CameraProfileEngine {
@@ -131,9 +132,12 @@ bool dcpMatchesCamera(const QString &path, const QString &cameraMake,
 bool lcpMatchesLens(const QString &path, const QString &cameraMake,
                     const QString &cameraModel, const QString &lensMake,
                     const QString &lensModel);
+// The DCP and LCP of a camera and lens. The first search of a pair reads the whole
+// profile folder; `cancelled` stops it (an empty, uncached selection is returned).
 Selection findProfiles(const QString &cameraMake, const QString &cameraModel,
                        const QString &lensMake, const QString &lensModel,
-                       const QStringList &profileDirectories = {});
+                       const QStringList &profileDirectories = {},
+                       const std::function<bool()> &cancelled = {});
 // Camera RGB input -> linear Rec.2020 D65 output (unbounded float).
 // renderFromCameraSignal returns this same master domain.
 bool applyDcp(const QString &fileName, ipr::Image &cameraRgb,

@@ -1854,9 +1854,12 @@ QStringList availableDcpProfiles(const QString &make, const QString &model,
     const QString key = make + QLatin1Char('|') + model + QLatin1Char('|') + roots.join('|');
     static QMutex mutex;
     static QHash<QString, QStringList> cache;
-    QMutexLocker lock(&mutex);
-    if (cache.contains(key))
-        return cache.value(key);
+    {
+        QMutexLocker lock(&mutex);
+        if (cache.contains(key))
+            return cache.value(key);
+    }
+    // Listed without the lock, which must not stay held while the folder is read.
     QStringList paths;
     const auto configured = selectionFromManifests(roots, make, model, {}, {});
     if (!configured.dcpPath.isEmpty() && dcpMatchesCamera(configured.dcpPath, make, model))
@@ -1875,45 +1878,51 @@ QStringList availableDcpProfiles(const QString &make, const QString &model,
     }
     paths.removeDuplicates();
     std::sort(paths.begin(), paths.end());
+    QMutexLocker lock(&mutex);
     cache.insert(key, paths);
     return paths;
 }
 
-Selection findProfiles(const QString &cameraMake, const QString &cameraModel,
-                       const QString &lensMake, const QString &lensModel,
-                       const QStringList &profileDirectories)
-{
-    if (profileDirectories.isEmpty()) {
-        static QMutex cacheMutex;
-        static QHash<QString, Selection> selectionCache;
-        const QStringList roots = defaultProfileDirectories();
-        const QString cacheKey = persistentSelectionKey(
-            cameraMake, cameraModel, lensMake, lensModel, roots);
-        QMutexLocker locker(&cacheMutex);
-        const auto cached = selectionCache.constFind(cacheKey);
-        if (cached != selectionCache.cend())
-            return cached.value();
-        Selection selection;
-        if (restorePersistentSelection(cacheKey, &selection)) {
-            selectionCache.insert(cacheKey, selection);
-            return selection;
-        }
-        selection = findProfiles(cameraMake, cameraModel, lensMake, lensModel,
-                                 roots);
-        if (qEnvironmentVariableIsSet("IPR_LOG_RAW_TIMING")) {
-            qInfo().noquote()
-                << QStringLiteral("IPR profile selection cache | storing | dcp=%1 | lcp=%2")
-                       .arg(selection.dcpPath, selection.lcpPath);
-        }
-        storePersistentSelection(cacheKey, selection);
-        selectionCache.insert(cacheKey, selection);
-        return selection;
-    }
+namespace {
 
-    Selection selection;
-    const QStringList roots = profileDirectories;
-    selection = selectionFromManifests(roots, cameraMake, cameraModel,
-                                       lensMake, lensModel);
+// The files whose base name, normalized, contains `key` (none for an empty key).
+QStringList namedAfter(const QStringList &files, const QString &key)
+{
+    QStringList named;
+    if (!key.isEmpty())
+        for (const QString &path : files)
+            if (normalized(QFileInfo(path).completeBaseName()).contains(key))
+                named.append(path);
+    return named;
+}
+
+// What an LCP file name surely shares with the lens model the decoder reports: the
+// focal range ("70-200mm" in "70-200mm F2.8 DG OS HSM | Sports 018" and in
+// "Canon (SIGMA 70-200mm F2.8 DG OS HSM S018) - RAW"). The whole model otherwise.
+QString lensNameKey(const QString &lensModel)
+{
+    static const QRegularExpression focal(QStringLiteral("(\\d+(?:[.,]\\d+)?(?:\\s*-\\s*\\d+(?:[.,]\\d+)?)?)\\s*mm"),
+                                          QRegularExpression::CaseInsensitiveOption);
+    const auto match = focal.match(lensModel);
+    return normalized(match.hasMatch() ? match.captured(0) : lensModel);
+}
+
+// Searches the profile directories: a manifest's choice first, then every DCP and
+// LCP file. Stops at the first sign of cancellation and sets *interrupted, so that
+// an incomplete search is never cached.
+Selection searchProfiles(const QString &cameraMake, const QString &cameraModel,
+                         const QString &lensMake, const QString &lensModel,
+                         const QStringList &roots, const std::function<bool()> &cancelled,
+                         bool *interrupted)
+{
+    const auto stop = [&] {
+        if (!cancelled || !cancelled())
+            return false;
+        *interrupted = true;
+        return true;
+    };
+    Selection selection = selectionFromManifests(roots, cameraMake, cameraModel,
+                                                 lensMake, lensModel);
     if (!selection.dcpPath.isEmpty() || !selection.lcpPath.isEmpty())
         return selection;
     QStringList dcpFiles;
@@ -1923,6 +1932,8 @@ Selection findProfiles(const QString &cameraMake, const QString &cameraModel,
             continue;
         QDirIterator iterator(root, QDir::Files, QDirIterator::Subdirectories);
         while (iterator.hasNext()) {
+            if (stop())
+                return {};
             const QString path = iterator.next();
             const QString suffix = QFileInfo(path).suffix().toCaseFolded();
             if (suffix == QStringLiteral("dcp"))
@@ -1936,25 +1947,88 @@ Selection findProfiles(const QString &cameraMake, const QString &cameraModel,
     std::sort(dcpFiles.begin(), dcpFiles.end());
     std::sort(lcpFiles.begin(), lcpFiles.end());
 
-    for (const QString &path : dcpFiles) {
-        const auto profile = preparedDcp(path, nullptr);
-        if (profile && profile->matches(cameraMake, cameraModel, path)) {
-            selection.dcpPath = path;
+    // The files whose name carries the camera model, or the lens's focal range, are
+    // read first: the Adobe folder holds thousands of profiles (4,418 DCP and 3,633
+    // LCP here, 37 s to parse cold) and names each after its camera or lens. Every
+    // file is read only when none of those fits.
+    const QStringList namedDcp = namedAfter(dcpFiles, normalized(cameraModel));
+    for (const QStringList *candidates : std::initializer_list<const QStringList *>{&namedDcp, &dcpFiles}) {
+        for (const QString &path : *candidates) {
+            if (stop())
+                return {};
+            const auto profile = preparedDcp(path, nullptr);
+            if (profile && profile->matches(cameraMake, cameraModel, path)) {
+                selection.dcpPath = path;
+                break;
+            }
+        }
+        if (!selection.dcpPath.isEmpty())
             break;
+    }
+    const QStringList namedLcp = namedAfter(lcpFiles, lensNameKey(lensModel));
+    for (const QStringList *candidates : std::initializer_list<const QStringList *>{&namedLcp, &lcpFiles}) {
+        int bestLcpScore = 0;
+        for (const QString &path : *candidates) {
+            if (stop())
+                return {};
+            const auto profile = preparedLcp(path, nullptr);
+            if (!profile)
+                continue;
+            const int score = lcpMatchScore(*profile, cameraMake, cameraModel,
+                                            lensMake, lensModel);
+            if (score > bestLcpScore) {
+                selection.lcpPath = path;
+                bestLcpScore = score;
+            }
+        }
+        if (bestLcpScore > 0)
+            break;
+    }
+    return selection;
+}
+
+} // namespace
+
+Selection findProfiles(const QString &cameraMake, const QString &cameraModel,
+                       const QString &lensMake, const QString &lensModel,
+                       const QStringList &profileDirectories,
+                       const std::function<bool()> &cancelled)
+{
+    bool interrupted = false;
+    if (!profileDirectories.isEmpty())
+        return searchProfiles(cameraMake, cameraModel, lensMake, lensModel, profileDirectories,
+                              cancelled, &interrupted);
+    static QMutex cacheMutex;
+    static QHash<QString, Selection> selectionCache;
+    const QStringList roots = defaultProfileDirectories();
+    const QString cacheKey = persistentSelectionKey(
+        cameraMake, cameraModel, lensMake, lensModel, roots);
+    {
+        QMutexLocker locker(&cacheMutex);
+        const auto cached = selectionCache.constFind(cacheKey);
+        if (cached != selectionCache.cend())
+            return cached.value();
+        Selection restored;
+        if (restorePersistentSelection(cacheKey, &restored)) {
+            selectionCache.insert(cacheKey, restored);
+            return restored;
         }
     }
-    int bestLcpScore = 0;
-    for (const QString &path : lcpFiles) {
-        const auto profile = preparedLcp(path, nullptr);
-        if (!profile)
-            continue;
-        const int score = lcpMatchScore(*profile, cameraMake, cameraModel,
-                                        lensMake, lensModel);
-        if (score > bestLcpScore) {
-            selection.lcpPath = path;
-            bestLcpScore = score;
-        }
+    // Searched without the lock: a first search can read thousands of files. It must
+    // not hold up the other photos' searches, nor leave a static mutex locked if the
+    // program ends meanwhile; two concurrent first searches only repeat the work.
+    const Selection selection = searchProfiles(cameraMake, cameraModel, lensMake, lensModel, roots,
+                                               cancelled, &interrupted);
+    if (interrupted)
+        return {};
+    if (qEnvironmentVariableIsSet("IPR_LOG_RAW_TIMING")) {
+        qInfo().noquote()
+            << QStringLiteral("IPR profile selection cache | storing | dcp=%1 | lcp=%2")
+                   .arg(selection.dcpPath, selection.lcpPath);
     }
+    QMutexLocker locker(&cacheMutex);
+    storePersistentSelection(cacheKey, selection);
+    selectionCache.insert(cacheKey, selection);
     return selection;
 }
 
