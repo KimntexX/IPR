@@ -31,7 +31,9 @@ def overlay(mask, uncertain=None, reference=False):
 
 
 class Review:
-    def __init__(self, manifest, checkpoint, expected_sha, output, factory=Sam21):
+    def __init__(self, manifest, checkpoint, expected_sha, output, factory=Sam21, available_memory=None):
+        # Free memory in bytes; injected by the tests, whose result must not depend on the machine.
+        self.available_memory=available_memory or (lambda: __import__('psutil').virtual_memory().available)
         self.manifest=Path(manifest).resolve()
         data=json.loads(self.manifest.read_text(encoding='utf-8'))
         self.cases={}
@@ -67,8 +69,7 @@ class Review:
             raise ValueError("La photo a changé depuis l'annotation")
         reused=self.rgb is not None and self.image_hash==digest
         if not reused:
-            import psutil
-            if psutil.virtual_memory().available < (3 if self.model is None else 1)*1024**3:
+            if self.available_memory() < (3 if self.model is None else 1)*1024**3:
                 raise MemoryError('Mémoire disponible insuffisante pour cette analyse')
             self.session=None;self.last=None;self.ref=None
             self.rgb=None;self.image_hash=None
