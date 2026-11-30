@@ -427,7 +427,12 @@ ColorPipeline::WorkingImage decodeCameraDng(const QString &fileName, const Optio
     if (!CameraDng::read(fileName, content, error))
         return {};
     CameraProfileEngine::Selection profiles = CameraProfileEngine::findProfiles(
-        content.cameraMake, content.cameraModel, content.lensMake, content.lensModel, options.profileDirectories);
+        content.cameraMake, content.cameraModel, content.lensMake, content.lensModel, options.profileDirectories,
+        options.cancellationRequested);
+    if (options.cancellationRequested && options.cancellationRequested()) {
+        if (error) *error = QStringLiteral("Chargement annulé.");
+        return {};
+    }
     if (options.preferCameraNeutral)
         preferCameraNeutral(profiles, content.cameraMake, content.cameraModel, options.profileDirectories);
     const QString defaultProfile = profiles.dcpPath;
@@ -561,7 +566,7 @@ ColorPipeline::WorkingImage decodeWithLibRaw(const QString &fileName,
         CameraProfileEngine::findProfiles(
             sourceMetadata.cameraMake, sourceMetadata.cameraModel,
             sourceMetadata.lensMake, sourceMetadata.lensModel,
-            options.profileDirectories);
+            options.profileDirectories, options.cancellationRequested);
     if (options.preferCameraNeutral)
         preferCameraNeutral(profiles, sourceMetadata.cameraMake, sourceMetadata.cameraModel, options.profileDirectories);
     const QString defaultProfile = profiles.dcpPath;
