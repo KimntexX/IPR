@@ -4,7 +4,7 @@
 
 #include <cmath>
 #include <cstdint>
-#include <initializer_list>
+#include <array>
 
 namespace ExifFocalPlane {
 namespace {
@@ -79,12 +79,16 @@ double standardWidthMm(double measuredMm, bool canon)
 {
     if (!(measuredMm > 0.0))
         return 0.0;
-    const auto formats = canon ? std::initializer_list<double>{36.0, 28.7, 22.3}
-                               : std::initializer_list<double>{36.0, 28.7, 23.6, 17.3, 13.2};
+    // Static arrays: an initializer_list chosen by ?: would point to a temporary
+    // array gone at the end of that statement (GCC read freed memory there).
+    static constexpr std::array<double, 3> CanonFormats{36.0, 28.7, 22.3};
+    static constexpr std::array<double, 5> OtherFormats{36.0, 28.7, 23.6, 17.3, 13.2};
+    const double *begin = canon ? CanonFormats.data() : OtherFormats.data();
+    const double *end = begin + (canon ? CanonFormats.size() : OtherFormats.size());
     double nearest = 0.0;
-    for (const double format : formats)
-        if (nearest == 0.0 || std::abs(measuredMm - format) < std::abs(measuredMm - nearest))
-            nearest = format;
+    for (const double *format = begin; format != end; ++format)
+        if (nearest == 0.0 || std::abs(measuredMm - *format) < std::abs(measuredMm - nearest))
+            nearest = *format;
     return std::abs(measuredMm - nearest) <= Tolerance * nearest ? nearest : measuredMm;
 }
 
