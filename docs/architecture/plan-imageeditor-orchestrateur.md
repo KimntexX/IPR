@@ -147,3 +147,39 @@ Branche `patch_editor_sequencer`, issue de `dev` au tag de la largeur de capteur
 
 Quand lancer E0 et E1 : je les proposerais **après la validation de B3**, avant B5, pour éviter d'ajouter encore des
 commandes à `ImageEditor`. Les paliers suivants peuvent s'intercaler entre les lots, sans bloquer les fonctionnalités.
+
+## 8. Référence P3 avant le déplacement des traitements
+
+La [preuve `p3-sequencer-baseline-v001-20261130T124723Z`](../validation/raw/p3-sequencer-baseline-v001-20261130T124723Z.json) fixe le
+rendu du moteur `708137c` sur deux scènes du Canon EOS 60D
+(`IMG_7217`, `_MG_7597`) et deux du Canon EOS R6 Mark III
+(`6V1A0032`, `6V1A9539`). Elle contient 36 états de rendu et six
+observations de l'éditeur par photo.
+
+| Parcours | États couverts | Vérification |
+| --- | --- | --- |
+| `iprRenderServer` | Neutre, développement RAW, balance des blancs, lumière, courbes, couleur, mélangeur, étalonnage, effets, bruit classique et signé, netteté, optique et géométrie | SHA-256 du flux RGB 16 bits, dimensions, profil ICC, déclaration de rendu |
+| `editorGeometryTests` | TIFF neutre, puis masque radial à +0,7 EV avec rotation, perspective et recadrage | Aperçu RGBA8 au bit près, octets des exports TIFF, PNG et JPEG, nombre de masques et rotation enregistrés dans le sidecar |
+
+Rejouer la preuve sur l'ancien moteur et le nouveau avec la même version de Qt,
+de LibRaw et des encodeurs, le même catalogue de profils et les mêmes RAW.
+Compiler les cibles `iprRenderServer` et `editorGeometryTests` en Release,
+puis renseigner les variables de chemin `build`, `corpus`, `campaign` et la variable `candidate` avec le SHA du moteur candidat.
+
+```sh
+python tests/audit_editor_sequencer.py \
+  --server "$build/iprRenderServer" --editor-probe "$build/editorGeometryTests" \
+  --base "$corpus" --revision "$candidate" \
+  --baseline docs/validation/raw/p3-sequencer-baseline-v001-20261130T124723Z.json \
+  --output "$campaign/p3-sequencer-candidat-v001.json"
+```
+
+Le script renvoie un code non nul dès qu'un état diffère, y compris si une
+observation ou une scène manque. Il exclut l'horodatage et l'empreinte de
+l'exécutable des déclarations comparées. Ils restent tracés dans la preuve.
+Avec `--smoke`, utiliser une référence créée avec la même option. Le rejeu court retrouve les 20 observations au bit près sur deux RAW.
+La référence complète a été établie sous WSL avec GCC 13, Qt 6.8.3 et LibRaw 0.21.2.
+
+Ce lot couvre le parcours classique et le débruitage caméra signé. Les modèles
+IA, l'export DNG et les scénarios de concurrence gardent leurs validations
+dédiées.
