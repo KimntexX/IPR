@@ -170,6 +170,8 @@ set(IPR_ENGINE_SOURCES
     src/editor/GeometryControls.h
     src/editor/GeometryControls.cpp
     src/editor/PanelHost.h
+    src/editor/RetouchControls.h
+    src/editor/RetouchControls.cpp
     src/editor/ExportService.cpp
     src/editor/RawSelection.h
     src/editor/RawSelection.cpp

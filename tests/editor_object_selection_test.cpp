@@ -113,15 +113,15 @@ int auditGrid(ImageEditor &editor, ImageProvider &provider, const QDir &scratch,
         QJsonObject row{{QStringLiteral("case"), id}, {QStringLiteral("kind"), kind}};
         const auto before = provider.image();
         const auto first = clicks.first().toArray();
-        const int manual = editor.addRetouch(kind);
+        const int manual = editor.retouchControls()->add(kind);
         if (manual < 0)
             return 2;
-        editor.addRetouchStroke(manual, {first.at(0).toDouble(), first.at(1).toDouble()},
+        editor.retouchControls()->addStroke(manual, {first.at(0).toDouble(), first.at(1).toDouble()},
                                 spec.value(QStringLiteral("brush")).toDouble(), 0.15);
         if (!settled())
             return 2;
         row.insert(QStringLiteral("manual"), changes(before, provider.image(), truth));
-        editor.removeRetouch(manual);
+        editor.retouchControls()->remove(manual);
         if (!settled() || !editor.beginObjectRetouch(kind) ||
             !waitFor([&] { return editor.objectSelectionReady(); }, 30000))
             return 2;
@@ -131,7 +131,7 @@ int auditGrid(ImageEditor &editor, ImageProvider &provider, const QDir &scratch,
         editor.cancelObjectSelection();
         if (!settled())
             return 2;
-        row.insert(QStringLiteral("cancelUnchanged"), editor.retouches().isEmpty() && provider.image() == before);
+        row.insert(QStringLiteral("cancelUnchanged"), editor.retouchControls()->items().isEmpty() && provider.image() == before);
         if (!editor.beginObjectRetouch(kind) ||
             !waitFor([&] { return editor.objectSelectionReady(); }, 30000))
             return 2;
@@ -141,7 +141,7 @@ int auditGrid(ImageEditor &editor, ImageProvider &provider, const QDir &scratch,
             if (!settled())
                 return 2;
         }
-        row.insert(QStringLiteral("previewRecipeUntouched"), editor.retouches().isEmpty());
+        row.insert(QStringLiteral("previewRecipeUntouched"), editor.retouchControls()->items().isEmpty());
         if (!editor.objectSelectionHasProposal()) {
             row.insert(QStringLiteral("status"), QStringLiteral("no-proposal"));
             row.insert(QStringLiteral("message"), editor.objectSelectionMessage());
@@ -152,7 +152,7 @@ int auditGrid(ImageEditor &editor, ImageProvider &provider, const QDir &scratch,
         const int applied = editor.applyObjectSelection();
         if (applied < 0 || !settled())
             return 2;
-        editor.setRetouchObjectMargin(applied, 0.003);
+        editor.retouchControls()->setObjectMargin(applied, 0.003);
         if (!settled())
             return 2;
         const auto after = provider.image();
@@ -202,7 +202,7 @@ int auditGrid(ImageEditor &editor, ImageProvider &provider, const QDir &scratch,
             !load(photo) || !settled())
             return 2;
         row.insert(QStringLiteral("missingAssetReported"),
-                   editor.retouches().value(0).toMap().value(QStringLiteral("missing")).toBool());
+                   editor.retouchControls()->items().value(0).toMap().value(QStringLiteral("missing")).toBool());
         row.insert(QStringLiteral("missingAssetUnchanged"), provider.image() == before);
         row.insert(QStringLiteral("status"), QStringLiteral("rendered"));
         results.append(row);
@@ -268,18 +268,18 @@ int main(int argc, char **argv)
     editor.addObjectSelectionClick(0.5, 0.5, true);
     check(waitFor([&] { return editor.objectSelectionHasProposal() && !editor.objectSelectionBusy(); }) && settled(),
           "a click gives a proposal");
-    check(editor.retouches().isEmpty() && centre() > 200, "nothing changes before the choice is applied");
+    check(editor.retouchControls()->items().isEmpty() && centre() > 200, "nothing changes before the choice is applied");
     const int retouch = editor.applyObjectSelection();
-    check(retouch == 0 && editor.retouches().size() == 1 && editor.objectSelectionTarget().isEmpty(),
+    check(retouch == 0 && editor.retouchControls()->items().size() == 1 && editor.objectSelectionTarget().isEmpty(),
           "the choice makes a retouch and ends");
-    const QVariantMap made = editor.retouches().value(0).toMap();
+    const QVariantMap made = editor.retouchControls()->items().value(0).toMap();
     check(made.value(QStringLiteral("object")).toBool() && !made.value(QStringLiteral("missing")).toBool() &&
           made.value(QStringLiteral("kind")).toString() == QStringLiteral("remove"), "whose zone is the object");
     check(settled() && centre() < 150, "and the object is removed");
 
     // The object is kept beside the photo: the retouch comes back with it.
-    editor.setRetouchObjectMargin(0, 0.01);
-    check(std::abs(editor.retouches().value(0).toMap().value(QStringLiteral("objectMargin")).toDouble() - 0.01) < 1e-6,
+    editor.retouchControls()->setObjectMargin(0, 0.01);
+    check(std::abs(editor.retouchControls()->items().value(0).toMap().value(QStringLiteral("objectMargin")).toDouble() - 0.01) < 1e-6,
           "the margin can be changed");
     check(settled(), "the wider zone renders");
     editor.saveCurrentAdjustments();
@@ -288,7 +288,7 @@ int main(int argc, char **argv)
           QFile::exists(QDir(MaskAssets::folder(photo)).filePath(saved->settings.retouches[0].objectAsset + QStringLiteral(".png"))),
           "the recipe names the object, stored in .ipr-data");
     check(load(other) && settled() && load(photo) && settled(), "the photo opens again");
-    check(editor.retouches().size() == 1 && !editor.retouches().value(0).toMap().value(QStringLiteral("missing")).toBool() &&
+    check(editor.retouchControls()->items().size() == 1 && !editor.retouchControls()->items().value(0).toMap().value(QStringLiteral("missing")).toBool() &&
           centre() < 150, "the retouch comes back with its object");
 
     // A click can be taken back, and a choice cancelled without a trace.
@@ -299,7 +299,7 @@ int main(int argc, char **argv)
     editor.undoObjectSelectionClick();
     check(!editor.objectSelectionHasProposal() && editor.objectSelectionClicks() == 0, "the click is taken back");
     editor.cancelObjectSelection();
-    check(editor.objectSelectionTarget().isEmpty() && editor.retouches().size() == 1 && settled(),
+    check(editor.objectSelectionTarget().isEmpty() && editor.retouchControls()->items().size() == 1 && settled(),
           "a cancelled choice changes nothing");
 
     // A new mask from a click, then an object taken away from it.

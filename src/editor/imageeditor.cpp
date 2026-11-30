@@ -224,6 +224,7 @@ ImageEditor::ImageEditor(ImageProvider *provider,
     , m_renderStageCache(m_taskResources->stages)
 {
     m_geometryControls = std::make_unique<GeometryControls>(static_cast<PanelHost &>(*this));
+    m_retouchControls = std::make_unique<RetouchControls>(static_cast<PanelHost &>(*this));
     m_stacking = std::make_unique<StackSession>(
         [manifest = RawSelection::defaultManifest()](const QString &file, const std::function<bool()> &cancelled) {
             RawDecoder::Options options;
@@ -1516,7 +1517,7 @@ void ImageEditor::setAutomaticWhiteBalance(bool enabled)
     emit pointColorsChanged();
     emit m_geometryControls->changed();
     emit localMasksChanged();
-    emit retouchesChanged();
+    emit m_retouchControls->changed();
     scheduleSidecarSave();
 
     if (m_original.isNull() || !m_currentFile.isLocalFile())
@@ -1568,7 +1569,7 @@ void ImageEditor::pasteAdjustments()
     emit pointColorsChanged();
     emit m_geometryControls->changed();
     emit localMasksChanged();
-    emit retouchesChanged();
+    emit m_retouchControls->changed();
     if ((m_copiedNeuralStrength != m_raw.neuralStrength || m_copiedNeuralModelId != m_raw.neuralModelId) && rawImage() &&
         (m_copiedNeuralStrength == 0 || neuralDenoiseUnavailableReason().isEmpty())) {
         m_raw.neuralStrength = m_copiedNeuralStrength;
@@ -1681,7 +1682,7 @@ void ImageEditor::restoreRecipe(const std::optional<QCborMap> &recipe)
     emit pointColorsChanged();
     emit m_geometryControls->changed();
     emit localMasksChanged();
-    emit retouchesChanged();
+    emit m_retouchControls->changed();
     emit rawDevelopmentChanged();
     emit historyChanged();
     const QString fileName = m_currentFile.toLocalFile();
@@ -1812,7 +1813,7 @@ void ImageEditor::commitGeometry(Geometry::Settings next)
     m_settings.geometry = next;
     emit m_geometryControls->changed();
     emit localMasksChanged(); // frame-to-canvas handles move with the photo
-    emit retouchesChanged();
+    emit m_retouchControls->changed();
     scheduleRender();
 }
 
@@ -2392,31 +2393,6 @@ void ImageEditor::clearObjectSelection()
     m_objectMessage.clear();
 }
 
-void ImageEditor::setRetouchObjectMargin(int retouch, double margin)
-{
-    if (retouch < 0 || retouch >= int(m_settings.retouches.size()) || !std::isfinite(margin))
-        return;
-    Retouch::Operations next = m_settings.retouches;
-    next[size_t(retouch)].objectMargin = float(margin);
-    commitRetouches(std::move(next));
-}
-
-QVariantList ImageEditor::retouches() const
-{
-    return Retouch::describeOnCanvas(m_settings.retouches, m_settings.geometry,
-        m_original.isNull() ? ipr::Size() : m_original.linearRgba.size());
-}
-
-void ImageEditor::setRetouchOverlay(int retouch)
-{
-    if (retouch == m_retouchOverlay)
-        return;
-    m_retouchOverlay = retouch;
-    emit retouchOverlayChanged();
-    if (!m_original.isNull())
-        scheduleRender();
-}
-
 bool ImageEditor::commitRetouches(Retouch::Operations next)
 {
     if (m_original.isNull() || !Retouch::bound(next))
@@ -2424,83 +2400,9 @@ bool ImageEditor::commitRetouches(Retouch::Operations next)
     if (next == m_settings.retouches)
         return true;
     m_settings.retouches = std::move(next);
-    emit retouchesChanged();
+    emit m_retouchControls->changed();
     scheduleRender();
     return true;
-}
-
-int ImageEditor::addRetouch(const QString &kind)
-{
-    Retouch::Operation operation;
-    if (!Retouch::kindNamed(kind, operation.kind) || m_original.isNull())
-        return -1;
-    operation.frame = m_settings.geometry;
-    Retouch::Operations next = m_settings.retouches;
-    next.push_back(operation);
-    return commitRetouches(std::move(next)) ? int(m_settings.retouches.size()) - 1 : -1;
-}
-
-void ImageEditor::removeRetouch(int retouch)
-{
-    if (retouch < 0 || retouch >= int(m_settings.retouches.size()))
-        return;
-    Retouch::Operations next = m_settings.retouches;
-    next.erase(next.begin() + retouch);
-    if (m_retouchOverlay >= int(next.size()))
-        setRetouchOverlay(-1);
-    commitRetouches(std::move(next));
-}
-
-void ImageEditor::setRetouchVisible(int retouch, bool visible)
-{
-    if (retouch < 0 || retouch >= int(m_settings.retouches.size()))
-        return;
-    Retouch::Operations next = m_settings.retouches;
-    next[size_t(retouch)].visible = visible;
-    commitRetouches(std::move(next));
-}
-
-void ImageEditor::setRetouchOpacity(int retouch, double opacity)
-{
-    if (retouch < 0 || retouch >= int(m_settings.retouches.size()) || !std::isfinite(opacity))
-        return;
-    Retouch::Operations next = m_settings.retouches;
-    next[size_t(retouch)].opacity = float(opacity);
-    commitRetouches(std::move(next));
-}
-
-void ImageEditor::setRetouchSource(int retouch, double shiftX, double shiftY)
-{
-    if (retouch < 0 || retouch >= int(m_settings.retouches.size()) || !std::isfinite(shiftX) || !std::isfinite(shiftY))
-        return;
-    Retouch::Operations next = m_settings.retouches;
-    next[size_t(retouch)].source = ipr::Point2f(float(shiftX), float(shiftY));
-    commitRetouches(std::move(next));
-}
-
-void ImageEditor::addRetouchStroke(int retouch, const QVariantList &points, double size, double feather)
-{
-    if (retouch < 0 || retouch >= int(m_settings.retouches.size()) || points.isEmpty() || points.size() % 2 != 0)
-        return;
-    LocalAdjustments::BrushStroke stroke;
-    stroke.size = float(size);
-    stroke.feather = float(feather);
-    for (qsizetype i = 0; i + 1 < points.size(); i += 2)
-        stroke.points.emplace_back(points.at(i).toFloat(), points.at(i + 1).toFloat());
-    Retouch::Operations next = m_settings.retouches;
-    Retouch::Operation &target = next[size_t(retouch)];
-    const bool first = target.strokes.empty();
-    target.strokes.push_back(std::move(stroke));
-    // A first stroke of a heal or a clone comes with a source; the user can move it.
-    if (first && target.kind != Retouch::Kind::Remove) {
-        const ColorPipeline::WorkingImage &source = previewSource();
-        if (!source.isNull()) {
-            const ipr::Image rgb = Geometry::warpRgb(ipr::withoutAlpha(source.linearRgba), m_settings.geometry,
-                                                     RenderChain::geometryQuality(previewPixelScale()));
-            target.source = Retouch::suggestSourceOnCanvas(rgb, target, m_settings.geometry, source.linearRgba.size());
-        }
-    }
-    commitRetouches(std::move(next));
 }
 
 void ImageEditor::resetAdjustments()
@@ -2520,7 +2422,7 @@ void ImageEditor::resetAdjustments()
     emit pointColorsChanged();
     emit m_geometryControls->changed();
     emit localMasksChanged();
-    emit retouchesChanged();
+    emit m_retouchControls->changed();
     emit rawDevelopmentChanged();
     if (m_neuralApplied) {
         m_raw.neuralStrength = 0;
@@ -2612,7 +2514,7 @@ QByteArray ImageEditor::detailKey() const
 bool ImageEditor::detailShowable() const
 {
     return m_detailWanted && !m_geometryGesture && detailRatio() > 1.0 && !m_cropEditing && m_pointColorOverlay < 0 &&
-        m_localMaskOverlay < 0 && maskRefinementPreview() < 0 && m_retouchOverlay < 0 && !m_objectProposal &&
+        m_localMaskOverlay < 0 && maskRefinementPreview() < 0 && m_retouchControls->overlay() < 0 && !m_objectProposal &&
         !m_embeddedPreview && !m_loadWatcher.isRunning();
 }
 
@@ -3241,7 +3143,7 @@ void ImageEditor::applyLoadedImage(LoadResult loaded)
             emit pointColorsChanged();
             emit m_geometryControls->changed();
             emit localMasksChanged();
-    emit retouchesChanged();
+    emit m_retouchControls->changed();
             if (!m_pendingLoadIsFreshOpen) scheduleRender();
         }
         reportError(tr("Échec du développement de « %1 » : %2")
@@ -3327,7 +3229,7 @@ void ImageEditor::applyLoadedImage(LoadResult loaded)
         emit pointColorsChanged();
         emit m_geometryControls->changed();
         emit localMasksChanged();
-    emit retouchesChanged();
+    emit m_retouchControls->changed();
     }
     if (m_pendingLoadIsFreshOpen) emit hasImageChanged();
     m_settings.neuralDenoiseApplied = m_neuralApplied;
@@ -3514,7 +3416,7 @@ void ImageEditor::startRender()
         QStringLiteral("render"), Tasks::Priority::Interactive,
         [sourceCopy, originalCopy, settings, includeOriginal, pixelScale, resources = m_taskResources, overlay,
          maskOverlay = refinement >= 0 ? refinement : objectMaskOverlay >= 0 ? objectMaskOverlay : m_localMaskOverlay,
-         retouchOverlay = objectRetouchOverlay >= 0 ? objectRetouchOverlay : m_retouchOverlay, wholeCanvas, fastGeometry, displaySize](Tasks::Context &) {
+         retouchOverlay = objectRetouchOverlay >= 0 ? objectRetouchOverlay : m_retouchControls->overlay(), wholeCanvas, fastGeometry, displaySize](Tasks::Context &) {
             ImageCacheController *controller = &resources->cache;
             const auto admission = controller->acquire({}, SystemMemory::estimateProcessingPeak(
                 quint64(sourceCopy->linearRgba.width()) * quint64(sourceCopy->linearRgba.height())), false).takeResult();

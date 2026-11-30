@@ -132,21 +132,21 @@ void commands(const QDir &folder)
     };
     const auto spot = [&] { return qRed(provider.image().pixel(provider.image().width() / 2, provider.image().height() / 2)); };
 
-    check(editor.addRetouch(QStringLiteral("remove")) == -1, "no photo, no retouch");
+    check(editor.retouchControls()->add(QStringLiteral("remove")) == -1, "no photo, no retouch");
     check(load(photo), "the photo loads");
-    check(editor.retouches().isEmpty(), "it starts without a retouch");
+    check(editor.retouchControls()->items().isEmpty(), "it starts without a retouch");
     const QImage before = provider.image();
     check(spot() > 200, "the spot shows");
 
     // Added but not painted, it changes nothing.
-    check(editor.addRetouch(QStringLiteral("hologram")) == -1, "an unknown kind is refused");
-    const int remove = editor.addRetouch(QStringLiteral("remove"));
-    check(remove == 0 && editor.retouches().size() == 1, "a retouch is added");
+    check(editor.retouchControls()->add(QStringLiteral("hologram")) == -1, "an unknown kind is refused");
+    const int remove = editor.retouchControls()->add(QStringLiteral("remove"));
+    check(remove == 0 && editor.retouchControls()->items().size() == 1, "a retouch is added");
     check(settled() && provider.image() == before, "without a stroke it changes no pixel");
 
     // Painted, the spot goes; elsewhere nothing moves.
     const qsizetype steps = editor.historySteps().size();
-    editor.addRetouchStroke(remove, {0.5, 0.5}, 0.05, 0.3);
+    editor.retouchControls()->addStroke(remove, {0.5, 0.5}, 0.05, 0.3);
     check(settled(), "the stroke renders");
     const QImage removed = provider.image();
     check(spot() < 150, "the spot is gone");
@@ -177,10 +177,10 @@ void commands(const QDir &folder)
     editor.undo();
     check(settled() && provider.image()==removed,"one undo restores geometry and correction");
 
-    editor.addRetouchStroke(remove, {}, 0.05, 0.3);
-    editor.addRetouchStroke(remove, {0.5}, 0.05, 0.3);
-    editor.addRetouchStroke(7, {0.5, 0.5}, 0.05, 0.3);
-    check(settled() && editor.retouches().at(0).toMap().value(QStringLiteral("strokes")).toInt() == 1, "a stroke that makes no sense is ignored");
+    editor.retouchControls()->addStroke(remove, {}, 0.05, 0.3);
+    editor.retouchControls()->addStroke(remove, {0.5}, 0.05, 0.3);
+    editor.retouchControls()->addStroke(7, {0.5, 0.5}, 0.05, 0.3);
+    check(settled() && editor.retouchControls()->items().at(0).toMap().value(QStringLiteral("strokes")).toInt() == 1, "a stroke that makes no sense is ignored");
 
     // A setting after it: the retouch goes with the image, and the slider's cache sees it.
     editor.setAdjustment(QStringLiteral("contrast"), 20);
@@ -189,59 +189,59 @@ void commands(const QDir &folder)
     check(settled() && provider.image() == removed, "and comes back to the same pixels");
 
     // Off, undone, redone.
-    editor.setRetouchVisible(remove, false);
+    editor.retouchControls()->setVisible(remove, false);
     check(settled() && provider.image() == before, "a hidden retouch does not act");
     editor.undo();
-    check(settled() && provider.image() == removed && editor.retouches().at(0).toMap().value(QStringLiteral("visible")).toBool(), "an undo brings it back");
-    editor.setRetouchOpacity(remove, 0.5);
+    check(settled() && provider.image() == removed && editor.retouchControls()->items().at(0).toMap().value(QStringLiteral("visible")).toBool(), "an undo brings it back");
+    editor.retouchControls()->setOpacity(remove, 0.5);
     check(settled() && spot() > qRed(removed.pixel(removed.width() / 2, removed.height() / 2)) + 20, "opacity shows the object through");
     editor.undo();
     check(settled() && provider.image() == removed, "and can be undone");
 
     // Its zone can be shown; it is never kept.
-    editor.setRetouchOverlay(remove);
+    editor.retouchControls()->setOverlay(remove);
     check(settled() && provider.image() != removed, "its zone shows");
-    editor.setRetouchOverlay(-1);
+    editor.retouchControls()->setOverlay(-1);
     check(settled() && provider.image() == removed, "and goes");
 
     // A heal comes with a source of its own, that can be moved.
-    const int heal = editor.addRetouch(QStringLiteral("heal"));
-    editor.addRetouchStroke(heal, {0.2, 0.2}, 0.03, 0.3);
+    const int heal = editor.retouchControls()->add(QStringLiteral("heal"));
+    editor.retouchControls()->addStroke(heal, {0.2, 0.2}, 0.03, 0.3);
     check(settled(), "a heal renders");
-    const QVariantMap healing = editor.retouches().at(heal).toMap();
+    const QVariantMap healing = editor.retouchControls()->items().at(heal).toMap();
     check(healing.value(QStringLiteral("sourceX")).toDouble() != 0.0 || healing.value(QStringLiteral("sourceY")).toDouble() != 0.0, "a first stroke suggests a source");
-    editor.setRetouchSource(heal, 0.3, 0.1);
-    check(settled() && std::abs(editor.retouches().at(heal).toMap().value(QStringLiteral("sourceX")).toDouble() - 0.3) < 1e-6, "the source moves");
-    editor.setRetouchSource(heal, std::nan(""), 0.1);
-    check(std::abs(editor.retouches().at(heal).toMap().value(QStringLiteral("sourceY")).toDouble() - 0.1) < 1e-6, "not to nowhere");
+    editor.retouchControls()->setSource(heal, 0.3, 0.1);
+    check(settled() && std::abs(editor.retouchControls()->items().at(heal).toMap().value(QStringLiteral("sourceX")).toDouble() - 0.3) < 1e-6, "the source moves");
+    editor.retouchControls()->setSource(heal, std::nan(""), 0.1);
+    check(std::abs(editor.retouchControls()->items().at(heal).toMap().value(QStringLiteral("sourceY")).toDouble() - 0.1) < 1e-6, "not to nowhere");
 
     // What cannot be done is left as it is, and said rather than hidden.
-    const int tooMuch = editor.addRetouch(QStringLiteral("remove"));
+    const int tooMuch = editor.retouchControls()->add(QStringLiteral("remove"));
     const QImage withoutIt = provider.image();
-    editor.addRetouchStroke(tooMuch, {0.5, 0.5}, 1.0, 0.0);
+    editor.retouchControls()->addStroke(tooMuch, {0.5, 0.5}, 1.0, 0.0);
     check(waitFor([&] { return !editor.busy() && editor.statusMessage().contains(QStringLiteral("sans effet")); }), "a zone too large is reported");
     check(provider.image() == withoutIt, "and changes nothing");
-    editor.removeRetouch(tooMuch);
+    editor.retouchControls()->remove(tooMuch);
     check(settled(), "it can be taken away");
 
     // Saved with the photo; the other photo has its own, and pasting edits keeps them apart.
     editor.saveCurrentAdjustments();
     const auto saved = Sidecar::read(photo);
     check(saved && saved->settings.retouches.size() == 2, "retouches are saved in the sidecar");
-    check(load(other) && editor.retouches().isEmpty(), "another photo has its own");
+    check(load(other) && editor.retouchControls()->items().isEmpty(), "another photo has its own");
     editor.setAdjustment(QStringLiteral("contrast"), 25);
     check(settled(), "the other photo renders");
     editor.copyAdjustments();
-    check(load(photo) && editor.retouches().size() == 2, "reopening a photo restores its retouches");
+    check(load(photo) && editor.retouchControls()->items().size() == 2, "reopening a photo restores its retouches");
     check(settled(), "and renders them");
     editor.pasteAdjustments();
-    check(settled() && editor.retouches().size() == 2 && editor.adjustmentValue(QStringLiteral("contrast")) == 25, "a paste keeps the target's retouches");
+    check(settled() && editor.retouchControls()->items().size() == 2 && editor.adjustmentValue(QStringLiteral("contrast")) == 25, "a paste keeps the target's retouches");
 
     // The source is never changed: gone with its retouches, the photo is as it was.
-    editor.removeRetouch(1);
-    editor.removeRetouch(0);
+    editor.retouchControls()->remove(1);
+    editor.retouchControls()->remove(0);
     editor.setAdjustment(QStringLiteral("contrast"), 0);
-    check(settled() && editor.retouches().isEmpty(), "they can be removed");
+    check(settled() && editor.retouchControls()->items().isEmpty(), "they can be removed");
     check(provider.image() == before, "and the photo is as it was");
     QImage file(photo);
     check(qRed(file.pixel(200, 150)) == 250, "the file itself never changed");

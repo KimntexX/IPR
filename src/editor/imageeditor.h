@@ -10,6 +10,7 @@
 #include "ExportService.h"
 #include "GeometryControls.h"
 #include "PanelHost.h"
+#include "RetouchControls.h"
 #include "ToneCurve.h"
 #include "DecodedImageCache.h"
 #include "ImageCacheController.h"
@@ -101,6 +102,7 @@ class ImageEditor final : public QObject, private PanelHost
     Q_PROPERTY(bool neuralNoiseLawEstimated READ neuralNoiseLawEstimated NOTIFY rawDevelopmentChanged)
     Q_PROPERTY(QObject *stacking READ stacking CONSTANT)
     Q_PROPERTY(GeometryControls *geometryControls READ geometryControls CONSTANT)
+    Q_PROPERTY(RetouchControls *retouchControls READ retouchControls CONSTANT)
     Q_PROPERTY(QUrl folder READ folder NOTIFY folderChanged)
     Q_PROPERTY(QString imageSource READ imageSource NOTIFY previewChanged)
     Q_PROPERTY(bool embeddedPreview READ embeddedPreview NOTIFY previewChanged)
@@ -174,8 +176,6 @@ class ImageEditor final : public QObject, private PanelHost
     Q_PROPERTY(bool objectSelectionHasProposal READ objectSelectionHasProposal NOTIFY objectSelectionChanged)
     Q_PROPERTY(int objectSelectionClicks READ objectSelectionClicks NOTIFY objectSelectionChanged)
     Q_PROPERTY(QString objectSelectionMessage READ objectSelectionMessage NOTIFY objectSelectionChanged)
-    Q_PROPERTY(QVariantList retouches READ retouches NOTIFY retouchesChanged)
-    Q_PROPERTY(int retouchOverlay READ retouchOverlay WRITE setRetouchOverlay NOTIFY retouchOverlayChanged)
     Q_PROPERTY(bool cropEditing READ cropEditing WRITE setCropEditing NOTIFY cropEditingChanged)
     Q_PROPERTY(QVariantList pointColors READ pointColors NOTIFY pointColorsChanged)
     // Range overlay of one point in the preview (-1: none); never saved nor exported.
@@ -389,20 +389,8 @@ public:
     // radial, brush. Combinations: add, subtract, intersect. A bad index does nothing.
     QVariantList localMasks() const;
     int localMaskOverlay() const { return m_localMaskOverlay; }
-    QVariantList retouches() const;
-    int retouchOverlay() const { return m_retouchOverlay; }
-    void setRetouchOverlay(int retouch);
-    // kind: "remove", "heal" or "clone". Returns its index, -1 when refused.
-    Q_INVOKABLE int addRetouch(const QString &kind);
-    Q_INVOKABLE void removeRetouch(int retouch);
-    Q_INVOKABLE void setRetouchVisible(int retouch, bool visible);
-    Q_INVOKABLE void setRetouchOpacity(int retouch, double opacity);
-    // From a zone's pixel to its source, shares of the canvas's sides.
-    Q_INVOKABLE void setRetouchSource(int retouch, double shiftX, double shiftY);
-    // points: u, v, u, v..., on the normalized canvas.
-    Q_INVOKABLE void addRetouchStroke(int retouch, const QVariantList &points, double size, double feather);
-    // Widening of a retouch's object, a share of the canvas's long side.
-    Q_INVOKABLE void setRetouchObjectMargin(int retouch, double margin);
+    // The retouch panel's commands.
+    RetouchControls *retouchControls() const { return m_retouchControls.get(); }
     // Choosing an object by clicks (B6), with the detection model. A selection adds an object
     // shape to a mask (-1: a new mask), or makes a new retouch of that kind ("remove", "heal" or
     // "clone") whose zone is the object. Nothing changes before applyObjectSelection.
@@ -479,8 +467,6 @@ signals:
     void localMaskOverlayChanged();
     void maskRefinementChanged();
     void objectSelectionChanged();
-    void retouchesChanged();
-    void retouchOverlayChanged();
     void cropEditingChanged();
     void pointColorOverlayChanged();
 
@@ -627,6 +613,7 @@ private:
     std::shared_ptr<TaskResources> m_taskResources;
     std::unique_ptr<StackSession> m_stacking;
     std::unique_ptr<GeometryControls> m_geometryControls;
+    std::unique_ptr<RetouchControls> m_retouchControls;
     int m_localMaskOverlay = -1;
     int m_maskRefinementTarget = -1;
     bool m_maskRefinementActive = false;
@@ -653,7 +640,6 @@ private:
     QFutureWatcher<ObjectSelection::Analysis> m_objectAnalysisWatcher;
     struct ObjectAnswer { std::shared_ptr<const ipr::Image> mask; QString error; };
     QFutureWatcher<ObjectAnswer> m_objectClickWatcher;
-    int m_retouchOverlay = -1;
     ImageCacheController &m_decodedImageCache;
     // Preview only; cleared with the image it belongs to.
     RenderStageCache &m_renderStageCache;

@@ -3,7 +3,7 @@ import QtQuick.Controls
 import QtQuick.Layouts
 
 // The Retouch tab: removes what should not be in the photo. Every value goes through the engine
-// (editor.*Retouch*), which answers through editor.retouches; nothing is computed here. A retouch
+// (editor.retouchControls), which answers through its items; nothing is computed here. A retouch
 // never writes to the photo: it is worked out at each render, and can be changed or removed.
 Item {
     id: root
@@ -14,7 +14,8 @@ Item {
     readonly property color textColor: preferences ? preferences.theme.text : "#edf2f8"
     readonly property color secondaryTextColor: preferences ? preferences.theme.secondaryText : "#d7dee8"
 
-    readonly property var retouches: editor.retouches
+    readonly property var controls: editor.retouchControls
+    readonly property var retouches: controls.items
     property int selected: -1
     readonly property var current: selected >= 0 && selected < retouches.length ? retouches[selected] : null
     readonly property bool hasSource: current !== null && current.kind !== "remove"
@@ -72,7 +73,7 @@ Item {
     }
 
     function addRetouch(kind) {
-        const index = editor.addRetouch(kind)
+        const index = root.controls.add(kind)
         if (index >= 0) {
             selected = index
             placingSource = false
@@ -112,7 +113,7 @@ Item {
     onVisibleChanged: if (!visible && objectPicking) cancelObject()
 
     function removeRetouch(index) {
-        editor.removeRetouch(index)
+        root.controls.remove(index)
         if (selected >= retouches.length)
             selected = retouches.length - 1
     }
@@ -122,14 +123,14 @@ Item {
         if (current === null || placingSource || points.length === 0)
             return
         const chooseSource = hasSource && !hasPaintedZone
-        editor.addRetouchStroke(selected, points, brushSize, brushFeather)
+        root.controls.addStroke(selected, points, brushSize, brushFeather)
         if (chooseSource && hasPaintedZone)
             placingSource = true
     }
 
     function applyShape(values) {
         if (hasSource && hasPaintedZone && values.center !== undefined) {
-            editor.setRetouchSource(selected, values.center[0] - current.centerX, values.center[1] - current.centerY)
+            root.controls.setSource(selected, values.center[0] - current.centerX, values.center[1] - current.centerY)
             placingSource = false
         }
     }
@@ -154,8 +155,8 @@ Item {
 
     // The zone shows only while this tab is open, and on demand.
     Binding {
-        target: root.editor
-        property: "retouchOverlay"
+        target: root.controls
+        property: "overlay"
         value: root.visible && zoneCheck.checked ? root.selected : -1
     }
 
@@ -305,7 +306,7 @@ Item {
                         objectName: "retouchVisible_" + retouchRow.index
                         textColor: root.textColor
                         checked: retouchRow.modelData.visible
-                        onToggled: root.editor.setRetouchVisible(retouchRow.index, checked)
+                        onToggled: root.controls.setVisible(retouchRow.index, checked)
                         Accessible.name: qsTr("Afficher la retouche %1").arg(retouchRow.index + 1)
                     }
                     PreferenceButton {
@@ -359,7 +360,7 @@ Item {
                     increment: 0.1
                     value: root.current && root.current.objectMargin !== undefined ? root.current.objectMargin * 100 : 0.3
                     adjustmentEnabled: root.current !== null
-                    onValueEdited: if (!root.syncing) root.editor.setRetouchObjectMargin(root.selected, value / 100)
+                    onValueEdited: if (!root.syncing) root.controls.setObjectMargin(root.selected, value / 100)
                 }
                 SectionNote {
                     objectName: "retouchStep"
@@ -432,7 +433,7 @@ Item {
                     maximumValue: 100
                     resetValue: 100
                     adjustmentEnabled: root.current !== null
-                    onValueEdited: if (!root.syncing) root.editor.setRetouchOpacity(root.selected, value / 100)
+                    onValueEdited: if (!root.syncing) root.controls.setOpacity(root.selected, value / 100)
                 }
                 PreferenceButton {
                     objectName: "retouchFinish"
