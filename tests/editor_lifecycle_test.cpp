@@ -9,11 +9,14 @@
 #include <QFile>
 #include <QFileInfo>
 #include <QImage>
+#include <QJsonDocument>
+#include <QJsonObject>
 #include <QTemporaryDir>
 #include <QTimer>
 
 #include <functional>
 #include <iostream>
+#include <memory>
 
 namespace {
 
@@ -42,11 +45,49 @@ QByteArray bytesOf(const QString &path)
     return file.open(QIODevice::ReadOnly) ? file.readAll() : QByteArray();
 }
 
+int auditRawLoad(const QString &source, const QString &mode)
+{
+    const bool cancel = mode == QStringLiteral("cancel");
+    if (!cancel && mode != QStringLiteral("complete"))
+        return 2;
+    QTemporaryDir directory;
+    const QString photo = QDir(directory.path()).filePath(QFileInfo(source).fileName());
+    if (!check(directory.isValid() && QFile::copy(source, photo), "copy RAW to audit directory"))
+        return 2;
+
+    ImageProvider provider;
+    auto editor = std::make_unique<ImageEditor>(&provider, nullptr, nullptr, controlledMemory);
+    QElapsedTimer timer;
+    timer.start();
+    editor->loadImage(QUrl::fromLocalFile(photo));
+    bool completed = false;
+    if (cancel) {
+        QEventLoop loop;
+        QTimer::singleShot(200, Qt::PreciseTimer, &loop, &QEventLoop::quit);
+        loop.exec();
+    } else {
+        completed = waitFor([&] { return editor->hasImage() && !editor->busy(); }, 150000);
+    }
+    const auto loadMs = timer.restart();
+    const bool busyAtClose = editor->busy();
+    const QString statusAtClose = editor->statusMessage();
+    editor.reset();
+    const bool sidecarWritten = Sidecar::read(photo).has_value();
+    const QJsonObject result{{"mode", mode}, {"source", QFileInfo(source).fileName()},
+                             {"load_ms", loadMs}, {"destruction_ms", timer.elapsed()},
+                             {"busy_at_close", busyAtClose}, {"status_at_close", statusAtClose},
+                             {"completed", completed}, {"sidecar_written", sidecarWritten}};
+    std::cout << QJsonDocument(result).toJson(QJsonDocument::Compact).toStdString() << '\n';
+    return (cancel ? busyAtClose && !sidecarWritten : completed) ? 0 : 1;
+}
+
 } // namespace
 
 int main(int argc, char **argv)
 {
     QCoreApplication app(argc, argv);
+    if (argc == 4 && QString::fromLocal8Bit(argv[1]) == QStringLiteral("--raw-load-audit"))
+        return auditRawLoad(QString::fromLocal8Bit(argv[2]), QString::fromLocal8Bit(argv[3]));
     {
         ImageProvider provider;
         // No worker has started. Destruction must not wait on an empty future.

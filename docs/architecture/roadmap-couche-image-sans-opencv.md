@@ -668,3 +668,24 @@ des pixels confirme l'essai à 36 mm. Les tests Windows
 L'issue #26 garde la qualification sur plusieurs focales, une scène
 dont les coins extrêmes sont exploitables et un CR3 du R6 Mark III
 capturé en recadrage APS-C.
+
+### Fermeture pendant la recherche de profils sous WSL — 30 novembre 2026
+
+Le test `editorLifecycleTests --raw-load-audit` a rejoué l'ouverture de
+`6V1A9539.CR3` sous WSL, sur la référence `1213ade` puis sur `ff7a8d3`,
+qui inclut le correctif de recherche des profils `6b96872`. Chaque cas
+utilise un processus neuf, des dossiers XDG vierges et le même catalogue
+Adobe. Le test travaille sur une copie temporaire du RAW.
+
+| Mesure | Avant `6b96872` | Après `6b96872` |
+| --- | ---: | ---: |
+| Fermeture, demandée vers 200 ms pendant le chargement | 60,00 s | 0,90 s |
+| Première ouverture, jusqu'à « Image prête » | 112,38 s | 4,46 s |
+
+Les deux essais d'annulation ont fermé pendant que l'aperçu du boîtier
+était visible et que le développement était encore en cours. Avant le
+correctif, la sonde retrouve la tâche encore active et le mutex détruit
+verrouillé. Ces messages disparaissent sur la version corrigée, qui ne
+crée aucun sidecar lors de l'annulation. Le test de cycle de vie passe
+sous WSL. Cette mesure couvre une exécution par cas et le cache de fichiers
+du système n'a pas été vidé. [Preuve WSL](../validation/raw/p1-profile-shutdown-wsl-v001-20261130T114444Z.json)
