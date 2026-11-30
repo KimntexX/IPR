@@ -1,0 +1,1973 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-11-17T16:43:38.010394+00:00",
+  "baseline_audit": "b5-full-mask-audit-v001-20261117T163237Z.json",
+  "baseline_audit_sha256": "afc4c46aff642d2f2961081e3bf934255b30fbd87ecc8f736dbb420168206e5f",
+  "scope": "Targeted revised proposals after full audit; 11 objects changed, 264 initial masks unchanged; no human qualification",
+  "all_275_baseline_masks_preserved": true,
+  "all_24_rendered_sources_unchanged": true,
+  "human_verified": false,
+  "training_started": false,
+  "changed_objects": [
+    {
+      "audit_id": 11,
+      "scene": "6V1A0283",
+      "object_id": "94fdfa8977b244d58f912a7f81256bde",
+      "before_mask_sha256": "935bb6c3c742f5d09439f361fbc98f756f1b79136de4af5d3d0b92678579526b",
+      "after_mask_sha256": "c9500e3cc68c74054ce8139d2b14956851f13e0ae3ac4650e70b5926317ab8c0",
+      "revision": 2,
+      "seed": {
+        "review_id": "8ddd035048034f5899bca4eec9ddc4f2",
+        "review_sha256": "a6956975af3ac2a9ea5bb0657d90f326ffbe5143d7ee4f27db10ba335aeaae9d",
+        "prediction_sha256": "92c5b600d98fecc4af08c09f8e1d34430914aa5c683d42bf032867e41490c5f1",
+        "model_sha256": "7402e0d864fa82708a20fbd15bc84245c2f26dff0eb43a4b5b93452deb34be69",
+        "seed_analysis_size": [
+          683,
+          1024
+        ],
+        "upsampled_not_full_resolution_truth": true,
+        "ai_preparation": {
+          "actor": "Codex",
+          "human_verified": false,
+          "semantic_detector_used": false,
+          "method": "sam",
+          "name": "Personne 2 accroupie au fond gauche",
+          "proposed_category": "person",
+          "extent": "Personne individuelle visible, cheveux, vêtements et chaussures portées inclus ; aucun corps caché reconstruit.",
+          "guidance": {
+            "name": "Personne 2 accroupie au fond gauche",
+            "category": "person",
+            "method": "sam",
+            "points": [
+              [
+                0.24,
+                0.18
+              ],
+              [
+                0.2,
+                0.24
+              ],
+              [
+                0.16,
+                0.285
+              ],
+              [
+                0.19,
+                0.33
+              ],
+              [
+                0.21,
+                0.35
+              ]
+            ],
+            "labels": [
+              1,
+              1,
+              1,
+              0,
+              0
+            ],
+            "box": [
+              0.12,
+              0.14,
+              0.31,
+              0.325
+            ],
+            "subtract": [
+              "Chien brun"
+            ],
+            "extent": "Personne individuelle visible, cheveux, vêtements et chaussures portées inclus ; aucun corps caché reconstruit.",
+            "max_fraction": 0.75,
+            "revise_object_id": "94fdfa8977b244d58f912a7f81256bde"
+          },
+          "subtracted_object_names": [
+            "Chien brun"
+          ],
+          "notes": [
+            "Personne accroupie : le vêtement gris tenu et non porté est exclu. Contrôler les mains au contact du vêtement.",
+            "Fond relatif recalculé après exclusion du vêtement tenu, contours des autres sujets inchangés."
+          ],
+          "source_plan_sha256": "97e1f1e6145314e7c2d8c334784fbd1e21de850902fb0f827391ab6db341830d",
+          "boundary_resolution_warning": "Mask inferred/drawn at <=1024 pixels; original-definition contours need human review"
+        }
+      },
+      "status": "preannotated_ai",
+      "human_verified": false,
+      "post_correction_review": "Codex saw source/before/after; extent improved on selected cases, fine contour not qualified"
+    },
+    {
+      "audit_id": 14,
+      "scene": "6V1A0283",
+      "object_id": "6ca376320fb44bfd82c10500bcfc5e61",
+      "before_mask_sha256": "2e65bfb4d99474216c6a6bcf018701d97e3b7bcd9b043ab45c06aa9df49f1e61",
+      "after_mask_sha256": "85f968774d426446da3d27e2037bf4d251db338274811c92cb2a76a101ed266f",
+      "revision": 2,
+      "seed": {
+        "review_id": "b8c9eed495c648dea70f2710217f97cf",
+        "review_sha256": "27d1f86fb0d41f18efc9886d57b1c3e0e562bdd28a14ace4f2e53776cc74e5da",
+        "prediction_sha256": "6460dfb4708d0f58a978427d6b0d6a7540b659cc80b144b1d4c038b614ea0d90",
+        "model_sha256": null,
+        "seed_analysis_size": [
+          683,
+          1024
+        ],
+        "upsampled_not_full_resolution_truth": true,
+        "ai_preparation": {
+          "actor": "Codex",
+          "human_verified": false,
+          "semantic_detector_used": false,
+          "method": "complement",
+          "name": "Arrière-plan relatif aux sujets",
+          "proposed_category": "unclassified",
+          "extent": "Complément des personnes et chiens proposés, pas une catégorie sémantique universelle. À revoir après correction des sujets.",
+          "guidance": {
+            "name": "Arrière-plan relatif aux sujets",
+            "category": "unclassified",
+            "method": "complement",
+            "subtract": [
+              "Chien brun",
+              "Personne 1 assise au premier plan",
+              "Personne 2 accroupie au fond gauche",
+              "Personne 3 au chapeau partiellement masquée"
+            ],
+            "extent": "Complément des personnes et chiens proposés, pas une catégorie sémantique universelle. À revoir après correction des sujets.",
+            "revise_object_id": "6ca376320fb44bfd82c10500bcfc5e61"
+          },
+          "subtracted_object_names": [
+            "Chien brun",
+            "Personne 1 assise au premier plan",
+            "Personne 2 accroupie au fond gauche",
+            "Personne 3 au chapeau partiellement masquée"
+          ],
+          "notes": [
+            "Personne accroupie : le vêtement gris tenu et non porté est exclu. Contrôler les mains au contact du vêtement.",
+            "Fond relatif recalculé après exclusion du vêtement tenu, contours des autres sujets inchangés."
+          ],
+          "source_plan_sha256": "97e1f1e6145314e7c2d8c334784fbd1e21de850902fb0f827391ab6db341830d",
+          "boundary_resolution_warning": "Mask inferred/drawn at <=1024 pixels; original-definition contours need human review"
+        }
+      },
+      "status": "preannotated_ai",
+      "human_verified": false,
+      "post_correction_review": "Codex saw source/before/after; extent improved on selected cases, fine contour not qualified"
+    },
+    {
+      "audit_id": 22,
+      "scene": "6V1A0295",
+      "object_id": "b412d22f3c354fb38d3d52ff666bee80",
+      "before_mask_sha256": "a7852bfd4aa902a8c1f8ce096d25682a5f0ebf85ff653e7e7e94729ec7e7c4df",
+      "after_mask_sha256": "7b595041c8bfc5d60d05f10adbc311d09feeaeb11697fc8a2f6fc34b395a1acb",
+      "revision": 2,
+      "seed": {
+        "review_id": "035228616c714af6adfa025e2369273e",
+        "review_sha256": "6afa0f40f138e5e6735497f84db643bc3511f911a8e3ac6e8130f48520de41e1",
+        "prediction_sha256": "637854800ce3153d60210e1efbf4f73ba93f7add9659cc397af2c7354dda35b2",
+        "model_sha256": "7402e0d864fa82708a20fbd15bc84245c2f26dff0eb43a4b5b93452deb34be69",
+        "seed_analysis_size": [
+          683,
+          1024
+        ],
+        "upsampled_not_full_resolution_truth": true,
+        "ai_preparation": {
+          "actor": "Codex",
+          "human_verified": false,
+          "semantic_detector_used": false,
+          "method": "sam_crop",
+          "name": "Personne 1 assise devant",
+          "proposed_category": "person",
+          "extent": "Personne individuelle visible, cheveux, vêtements et chaussures portées inclus ; aucun corps caché reconstruit.",
+          "guidance": {
+            "name": "Personne 1 assise devant",
+            "category": "person",
+            "method": "sam_crop",
+            "points": [
+              [
+                0.28,
+                0.385
+              ],
+              [
+                0.3,
+                0.46
+              ],
+              [
+                0.28,
+                0.607
+              ],
+              [
+                0.445,
+                0.445
+              ],
+              [
+                0.43,
+                0.49
+              ],
+              [
+                0.38,
+                0.315
+              ]
+            ],
+            "labels": [
+              1,
+              1,
+              1,
+              0,
+              0,
+              0
+            ],
+            "box": [
+              0.17,
+              0.33,
+              0.46,
+              0.65
+            ],
+            "subtract": [],
+            "extent": "Personne individuelle visible, cheveux, vêtements et chaussures portées inclus ; aucun corps caché reconstruit.",
+            "max_fraction": 0.75,
+            "revise_object_id": "b412d22f3c354fb38d3d52ff666bee80",
+            "crop": [
+              0.15,
+              0.3,
+              0.51,
+              0.66
+            ],
+            "crop_max_fraction": 0.7
+          },
+          "subtracted_object_names": [],
+          "notes": [
+            "Deux personnes assises : points négatifs sur la jambe et le buste de la personne arrière pour empêcher le transfert d’instance.",
+            "Après correction de la personne de devant, reprendre les membres visibles de la personne au chapeau sans reconstruire les parties cachées.",
+            "Complément des deux personnes recalculé après les corrections de leurs instances ; convention de fond relatif toujours à confirmer.",
+            "Reprise après refus : recadrage local natif pour séparer les personnes. Un refus conserve les anciens fichiers mais interdit leur usage comme nouvelle exclusion dans ce lot."
+          ],
+          "source_plan_sha256": "5cf6ba21a75b20e8242751b0c9e4cb8f73f2a24006b1c57fa6e8f9bd6db5fe8b",
+          "boundary_resolution_warning": "Mask inferred/drawn at <=1024 pixels; original-definition contours need human review",
+          "native_crop_xyxy": [
+            695,
+            2087,
+            2365,
+            4592
+          ]
+        }
+      },
+      "status": "preannotated_ai",
+      "human_verified": false,
+      "post_correction_review": "Codex saw source/before/after; extent improved on selected cases, fine contour not qualified"
+    },
+    {
+      "audit_id": 23,
+      "scene": "6V1A0295",
+      "object_id": "cfd13c481eff44a191665e4887b3463f",
+      "before_mask_sha256": "9027b6844b6144b4cf78264d34d24371f0543216a7c0c7431841ece7d9678fe3",
+      "after_mask_sha256": "58bf6e159512c462c6f87677e145d9e2869295e7995995fb4a2b6ae7d4304b94",
+      "revision": 3,
+      "seed": {
+        "review_id": "83d7632a278443d7accd7fdb270b33ca",
+        "review_sha256": "4674c584219a2da0962a1857fd52e131bc5ef391746d4615cc646587580ddc19",
+        "prediction_sha256": "c12e4e85810dc13b9993c51cfef6c05e4b715612831eecd9ada762d186c1f413",
+        "model_sha256": "7402e0d864fa82708a20fbd15bc84245c2f26dff0eb43a4b5b93452deb34be69",
+        "seed_analysis_size": [
+          683,
+          1024
+        ],
+        "upsampled_not_full_resolution_truth": true,
+        "ai_preparation": {
+          "actor": "Codex",
+          "human_verified": false,
+          "semantic_detector_used": false,
+          "method": "sam_crop",
+          "name": "Personne 2 au chapeau derrière",
+          "proposed_category": "person",
+          "extent": "Personne individuelle visible, cheveux, vêtements et chaussures portées inclus ; aucun corps caché reconstruit.",
+          "guidance": {
+            "name": "Personne 2 au chapeau derrière",
+            "category": "person",
+            "method": "sam_crop",
+            "points": [
+              [
+                0.38,
+                0.31
+              ],
+              [
+                0.39,
+                0.36
+              ],
+              [
+                0.44,
+                0.45
+              ],
+              [
+                0.43,
+                0.49
+              ],
+              [
+                0.28,
+                0.385
+              ],
+              [
+                0.3,
+                0.44
+              ],
+              [
+                0.39,
+                0.54
+              ]
+            ],
+            "labels": [
+              1,
+              1,
+              1,
+              1,
+              0,
+              0,
+              0
+            ],
+            "box": [
+              0.3,
+              0.28,
+              0.51,
+              0.53
+            ],
+            "subtract": [
+              "Personne 1 assise devant"
+            ],
+            "extent": "Personne individuelle visible, cheveux, vêtements et chaussures portées inclus ; aucun corps caché reconstruit.",
+            "max_fraction": 0.75,
+            "revise_object_id": "cfd13c481eff44a191665e4887b3463f",
+            "crop": [
+              0.25,
+              0.26,
+              0.54,
+              0.57
+            ],
+            "crop_max_fraction": 0.7
+          },
+          "subtracted_object_names": [
+            "Personne 1 assise devant"
+          ],
+          "notes": [
+            "Deux personnes assises : points négatifs sur la jambe et le buste de la personne arrière pour empêcher le transfert d’instance.",
+            "Après correction de la personne de devant, reprendre les membres visibles de la personne au chapeau sans reconstruire les parties cachées.",
+            "Complément des deux personnes recalculé après les corrections de leurs instances ; convention de fond relatif toujours à confirmer.",
+            "Reprise après refus : recadrage local natif pour séparer les personnes. Un refus conserve les anciens fichiers mais interdit leur usage comme nouvelle exclusion dans ce lot."
+          ],
+          "source_plan_sha256": "5cf6ba21a75b20e8242751b0c9e4cb8f73f2a24006b1c57fa6e8f9bd6db5fe8b",
+          "boundary_resolution_warning": "Mask inferred/drawn at <=1024 pixels; original-definition contours need human review",
+          "native_crop_xyxy": [
+            1159,
+            1809,
+            2505,
+            3966
+          ]
+        }
+      },
+      "status": "preannotated_ai",
+      "human_verified": false,
+      "post_correction_review": "Codex saw source/before/after; extent improved on selected cases, fine contour not qualified"
+    },
+    {
+      "audit_id": 24,
+      "scene": "6V1A0295",
+      "object_id": "deffe7354edf4a25861047bc82030f2c",
+      "before_mask_sha256": "79bc4a5360ed5cefe5a989c6d982172270630a776031e4ee5080a6ecbd04747e",
+      "after_mask_sha256": "7d879faacb332f7607063498ac113936778a6fa0e787d29868875283f870db26",
+      "revision": 3,
+      "seed": {
+        "review_id": "251f286a8b01410193a63966c151b39f",
+        "review_sha256": "5f41fbaa60eebebdbfdfe40a1d988b173be83a3461137d45402dc840a100972e",
+        "prediction_sha256": "90b7835a24fd85474fb43c0d61a70460dba8694e83168795aeaaf1be3fc1908a",
+        "model_sha256": null,
+        "seed_analysis_size": [
+          683,
+          1024
+        ],
+        "upsampled_not_full_resolution_truth": true,
+        "ai_preparation": {
+          "actor": "Codex",
+          "human_verified": false,
+          "semantic_detector_used": false,
+          "method": "complement",
+          "name": "Arrière-plan relatif aux sujets",
+          "proposed_category": "unclassified",
+          "extent": "Complément des personnes et chiens proposés, pas une catégorie sémantique universelle. À revoir après correction des sujets.",
+          "guidance": {
+            "name": "Arrière-plan relatif aux sujets",
+            "category": "unclassified",
+            "method": "complement",
+            "subtract": [
+              "Personne 1 assise devant",
+              "Personne 2 au chapeau derrière"
+            ],
+            "extent": "Complément des personnes et chiens proposés, pas une catégorie sémantique universelle. À revoir après correction des sujets.",
+            "revise_object_id": "deffe7354edf4a25861047bc82030f2c"
+          },
+          "subtracted_object_names": [
+            "Personne 1 assise devant",
+            "Personne 2 au chapeau derrière"
+          ],
+          "notes": [
+            "Deux personnes assises : points négatifs sur la jambe et le buste de la personne arrière pour empêcher le transfert d’instance.",
+            "Après correction de la personne de devant, reprendre les membres visibles de la personne au chapeau sans reconstruire les parties cachées.",
+            "Complément des deux personnes recalculé après les corrections de leurs instances ; convention de fond relatif toujours à confirmer.",
+            "Reprise après refus : recadrage local natif pour séparer les personnes. Un refus conserve les anciens fichiers mais interdit leur usage comme nouvelle exclusion dans ce lot."
+          ],
+          "source_plan_sha256": "5cf6ba21a75b20e8242751b0c9e4cb8f73f2a24006b1c57fa6e8f9bd6db5fe8b",
+          "boundary_resolution_warning": "Mask inferred/drawn at <=1024 pixels; original-definition contours need human review"
+        }
+      },
+      "status": "preannotated_ai",
+      "human_verified": false,
+      "post_correction_review": "Codex saw source/before/after; extent improved on selected cases, fine contour not qualified"
+    },
+    {
+      "audit_id": 66,
+      "scene": "6V1A9425",
+      "object_id": "285edb5bcfd54b7d888b3d5f82393c48",
+      "before_mask_sha256": "00b5d9e925cdffe1104ba0bf9279bce8b4baf56a3ef7c5838e975b919a0eff4e",
+      "after_mask_sha256": "b572ccb3a1a526e4a211b4cca80f19169f7019a271ef96319b4af0d88e8bed49",
+      "revision": 2,
+      "seed": {
+        "review_id": "d62ba13574d440909aac766fc81d441f",
+        "review_sha256": "8eb17ffd027716e2d89b3c1480b78057fa14f4c90a48c96f67bf7afbdf8c8876",
+        "prediction_sha256": "27e434a89b60a34ceea7f42db7589fbb7c0622f6aad366f01510d832579bf92f",
+        "model_sha256": "7402e0d864fa82708a20fbd15bc84245c2f26dff0eb43a4b5b93452deb34be69",
+        "seed_analysis_size": [
+          683,
+          1024
+        ],
+        "upsampled_not_full_resolution_truth": true,
+        "ai_preparation": {
+          "actor": "Codex",
+          "human_verified": false,
+          "semantic_detector_used": false,
+          "method": "sam_crop",
+          "name": "Prise 02",
+          "proposed_category": "climbing_hold",
+          "extent": "Prise visible individuelle ; hors corps humains, fixations et marquages peints exclus.",
+          "guidance": {
+            "name": "Prise 02",
+            "category": "climbing_hold",
+            "method": "sam_crop",
+            "points": [
+              [
+                0.125,
+                0.34
+              ],
+              [
+                0.125,
+                0.302
+              ],
+              [
+                0.17,
+                0.35
+              ]
+            ],
+            "labels": [
+              1,
+              0,
+              0
+            ],
+            "box": [
+              0.098,
+              0.317,
+              0.155,
+              0.361
+            ],
+            "subtract": [],
+            "extent": "Prise visible individuelle ; hors corps humains, fixations et marquages peints exclus.",
+            "max_fraction": 0.12,
+            "crop": [
+              0.07,
+              0.29,
+              0.19,
+              0.371
+            ],
+            "crop_max_fraction": 0.65,
+            "revise_object_id": "285edb5bcfd54b7d888b3d5f82393c48"
+          },
+          "subtracted_object_names": [],
+          "notes": [
+            "Prise rouge supérieure : fenêtre locale native et exclusion du mur ; contrôler la séparation des deux prises rouges.",
+            "Prise rouge inférieure : même source et même modèle, instance distincte de la supérieure."
+          ],
+          "source_plan_sha256": "97e1f1e6145314e7c2d8c334784fbd1e21de850902fb0f827391ab6db341830d",
+          "boundary_resolution_warning": "Mask inferred/drawn at <=1024 pixels; original-definition contours need human review",
+          "native_crop_xyxy": [
+            324,
+            2018,
+            881,
+            2581
+          ]
+        }
+      },
+      "status": "preannotated_ai",
+      "human_verified": false,
+      "post_correction_review": "Codex saw source/before/after; extent improved on selected cases, fine contour not qualified"
+    },
+    {
+      "audit_id": 67,
+      "scene": "6V1A9425",
+      "object_id": "33c3e583a4664ce1be261401d342233f",
+      "before_mask_sha256": "338c4cf919c5fb78343f753481ccfbb5530f8f7af7a6e2c5a89432ddd5bf4809",
+      "after_mask_sha256": "a8acd617250303f86fbabfeb158fd0111dc5152beb877f4a18ea0b5d97c14805",
+      "revision": 2,
+      "seed": {
+        "review_id": "dea9bf496fe445fc96e31dcbd5f611a9",
+        "review_sha256": "93485ef3575f316e136c1c74bbd1236fcff4c8e9f9468973a43ed2453f89a2b6",
+        "prediction_sha256": "d862be09a57c99ec0a360bc1d8019e1fd464f2136847120a04dd239870ec5d96",
+        "model_sha256": "7402e0d864fa82708a20fbd15bc84245c2f26dff0eb43a4b5b93452deb34be69",
+        "seed_analysis_size": [
+          683,
+          1024
+        ],
+        "upsampled_not_full_resolution_truth": true,
+        "ai_preparation": {
+          "actor": "Codex",
+          "human_verified": false,
+          "semantic_detector_used": false,
+          "method": "sam_crop",
+          "name": "Prise 03",
+          "proposed_category": "climbing_hold",
+          "extent": "Prise visible individuelle ; hors corps humains, fixations et marquages peints exclus.",
+          "guidance": {
+            "name": "Prise 03",
+            "category": "climbing_hold",
+            "method": "sam_crop",
+            "points": [
+              [
+                0.13,
+                0.39
+              ],
+              [
+                0.17,
+                0.4
+              ],
+              [
+                0.12,
+                0.42
+              ]
+            ],
+            "labels": [
+              1,
+              0,
+              0
+            ],
+            "box": [
+              0.097,
+              0.369,
+              0.16,
+              0.41
+            ],
+            "subtract": [],
+            "extent": "Prise visible individuelle ; hors corps humains, fixations et marquages peints exclus.",
+            "max_fraction": 0.12,
+            "crop": [
+              0.07,
+              0.36,
+              0.19,
+              0.43
+            ],
+            "crop_max_fraction": 0.65,
+            "revise_object_id": "33c3e583a4664ce1be261401d342233f"
+          },
+          "subtracted_object_names": [],
+          "notes": [
+            "Prise rouge supérieure : fenêtre locale native et exclusion du mur ; contrôler la séparation des deux prises rouges.",
+            "Prise rouge inférieure : même source et même modèle, instance distincte de la supérieure."
+          ],
+          "source_plan_sha256": "97e1f1e6145314e7c2d8c334784fbd1e21de850902fb0f827391ab6db341830d",
+          "boundary_resolution_warning": "Mask inferred/drawn at <=1024 pixels; original-definition contours need human review",
+          "native_crop_xyxy": [
+            324,
+            2505,
+            881,
+            2992
+          ]
+        }
+      },
+      "status": "preannotated_ai",
+      "human_verified": false,
+      "post_correction_review": "Codex saw source/before/after; extent improved on selected cases, fine contour not qualified"
+    },
+    {
+      "audit_id": 141,
+      "scene": "6V1A9433",
+      "object_id": "a251c34eb93c4c07b4560b255d0a7e79",
+      "before_mask_sha256": "bf9f6ca160bd73997e33348c451ca5d5488e078d34532a0b0b69556c6133e1ac",
+      "after_mask_sha256": "6bd5edb51fdbbf6cf7f2306038ba7b090a82da7d6ea0592c85130defc95f61ca",
+      "revision": 2,
+      "seed": {
+        "review_id": "2874228498244fec87d8af16daa1de28",
+        "review_sha256": "501049c01905da2b501472b38d550440c9d28f38e9a1865606df55e40377bfa6",
+        "prediction_sha256": "c6a7f01addcd7fda13f3e33635d66ca68505a5cd2207ea0d78500a7aebfcbe4d",
+        "model_sha256": "7402e0d864fa82708a20fbd15bc84245c2f26dff0eb43a4b5b93452deb34be69",
+        "seed_analysis_size": [
+          683,
+          1024
+        ],
+        "upsampled_not_full_resolution_truth": true,
+        "ai_preparation": {
+          "actor": "Codex",
+          "human_verified": false,
+          "semantic_detector_used": false,
+          "method": "sam_crop",
+          "name": "Prise 10",
+          "proposed_category": "climbing_hold",
+          "extent": "Prise individuelle visible ; personnes, trous et peintures exclus.",
+          "guidance": {
+            "name": "Prise 10",
+            "category": "climbing_hold",
+            "method": "sam_crop",
+            "points": [
+              [
+                0.464,
+                0.501
+              ],
+              [
+                0.5,
+                0.53
+              ]
+            ],
+            "labels": [
+              1,
+              0
+            ],
+            "box": [
+              0.435,
+              0.488,
+              0.49,
+              0.523
+            ],
+            "subtract": [
+              "Personne 1 debout face au mur"
+            ],
+            "extent": "Prise individuelle visible ; personnes, trous et peintures exclus.",
+            "max_fraction": 0.14,
+            "crop": [
+              0.415,
+              0.476,
+              0.52,
+              0.54
+            ],
+            "crop_max_fraction": 0.65,
+            "revise_object_id": "a251c34eb93c4c07b4560b255d0a7e79"
+          },
+          "subtracted_object_names": [
+            "Personne 1 debout face au mur"
+          ],
+          "notes": [
+            "Petite prise verte à isoler du mur noir, de la prise supérieure et du tee-shirt."
+          ],
+          "source_plan_sha256": "97e1f1e6145314e7c2d8c334784fbd1e21de850902fb0f827391ab6db341830d",
+          "boundary_resolution_warning": "Mask inferred/drawn at <=1024 pixels; original-definition contours need human review",
+          "native_crop_xyxy": [
+            1925,
+            3312,
+            2412,
+            3757
+          ]
+        }
+      },
+      "status": "preannotated_ai",
+      "human_verified": false,
+      "post_correction_review": "Codex saw source/before/after; extent improved on selected cases, fine contour not qualified"
+    },
+    {
+      "audit_id": 244,
+      "scene": "6V1A9549",
+      "object_id": "c814873434b241ea8f291eb9a723b1fc",
+      "before_mask_sha256": "75a355fd7a71335f2677c3f7ee76c99bb5d76100a60c3f90fd27b1137d342cf9",
+      "after_mask_sha256": "080654fb70ff36a6fcbc51db9ea7154eca00e61d96c95d621799e172a2629230",
+      "revision": 2,
+      "seed": {
+        "review_id": "5d857cc6086f4dbfa09e8a675145b57c",
+        "review_sha256": "2cf2f14f21c65019b7771c2b1cd066b01a2917b54e603730366fc316721eb866",
+        "prediction_sha256": "58d351d471af8d231d4daeab1930c5a8156bc6e69ac38d7b7df526bfb640a0f4",
+        "model_sha256": null,
+        "seed_analysis_size": [
+          683,
+          1024
+        ],
+        "upsampled_not_full_resolution_truth": true,
+        "ai_preparation": {
+          "actor": "Codex",
+          "human_verified": false,
+          "semantic_detector_used": false,
+          "method": "polygon",
+          "name": "Mur visible avec prises",
+          "proposed_category": "climbing_wall",
+          "extent": "Toutes les surfaces visibles du mur d’escalade, pans beiges et mur noir gauche avec prises, hors plafond et personne. Limite sombre haute à confirmer.",
+          "guidance": {
+            "name": "Mur visible avec prises",
+            "category": "climbing_wall",
+            "method": "polygon",
+            "polygon": [
+              [
+                0,
+                0.312
+              ],
+              [
+                0.203,
+                0.312
+              ],
+              [
+                0.281,
+                0.195
+              ],
+              [
+                0.348,
+                0.073
+              ],
+              [
+                0.573,
+                0
+              ],
+              [
+                0.9999,
+                0
+              ],
+              [
+                0.9999,
+                0.9999
+              ],
+              [
+                0,
+                0.9999
+              ]
+            ],
+            "subtract": [
+              "Personne 1"
+            ],
+            "extent": "Toutes les surfaces visibles du mur d’escalade, pans beiges et mur noir gauche avec prises, hors plafond et personne. Limite sombre haute à confirmer.",
+            "revise_object_id": "c814873434b241ea8f291eb9a723b1fc"
+          },
+          "subtracted_object_names": [
+            "Personne 1"
+          ],
+          "notes": [
+            "Correction du contour directement dessiné par Codex ; couverture du mur noir gauche ajoutée, plafond exclu. Frontière sombre à contrôler."
+          ],
+          "source_plan_sha256": "97e1f1e6145314e7c2d8c334784fbd1e21de850902fb0f827391ab6db341830d",
+          "boundary_resolution_warning": "Mask inferred/drawn at <=1024 pixels; original-definition contours need human review"
+        }
+      },
+      "status": "preannotated_ai",
+      "human_verified": false,
+      "post_correction_review": "Codex saw source/before/after; extent improved on selected cases, fine contour not qualified"
+    },
+    {
+      "audit_id": 262,
+      "scene": "6V1A9616",
+      "object_id": "a13c3175dd4e4ae3ae7712d22291faa4",
+      "before_mask_sha256": "9b78e73af48ad069279785dc7cb789461693e5fbb72d2b9f1f29210b528689f3",
+      "after_mask_sha256": "b6efb41b43672d403dcad3f9ded745fdb7e4f17c9332674c844b33bd75674c45",
+      "revision": 2,
+      "seed": {
+        "review_id": "bf5b0a9f3c7e41b69ef9d4ec7690a61e",
+        "review_sha256": "27897a65b9c4e032629991c2f253ce765e3cfbca38ba7411a02de21c3ec44ffe",
+        "prediction_sha256": "80a9b85d2e98daca6f41ecdaff156ce3e74487271132a81ef6abe9c37a5ff596",
+        "model_sha256": "7402e0d864fa82708a20fbd15bc84245c2f26dff0eb43a4b5b93452deb34be69",
+        "seed_analysis_size": [
+          683,
+          1024
+        ],
+        "upsampled_not_full_resolution_truth": true,
+        "ai_preparation": {
+          "actor": "Codex",
+          "human_verified": false,
+          "semantic_detector_used": false,
+          "method": "sam_crop",
+          "name": "Prise 06",
+          "proposed_category": "climbing_hold",
+          "extent": "Prise visible individuelle ; hors corps humains, fixations et marquages peints exclus.",
+          "guidance": {
+            "name": "Prise 06",
+            "category": "climbing_hold",
+            "method": "sam_crop",
+            "points": [
+              [
+                0.137,
+                0.471
+              ],
+              [
+                0.1,
+                0.44
+              ],
+              [
+                0.19,
+                0.49
+              ]
+            ],
+            "labels": [
+              1,
+              0,
+              0
+            ],
+            "box": [
+              0.105,
+              0.441,
+              0.18,
+              0.509
+            ],
+            "subtract": [],
+            "extent": "Prise visible individuelle ; hors corps humains, fixations et marquages peints exclus.",
+            "max_fraction": 0.12,
+            "crop": [
+              0.08,
+              0.42,
+              0.2,
+              0.53
+            ],
+            "crop_max_fraction": 0.65,
+            "revise_object_id": "a13c3175dd4e4ae3ae7712d22291faa4"
+          },
+          "subtracted_object_names": [],
+          "notes": [
+            "Prise orange en cœur : exclure le grand marquage noir peint, pas de changement de classe sémantique.",
+            "Petite prise orange : séparer son contour du lettrage noir et des logos peints."
+          ],
+          "source_plan_sha256": "97e1f1e6145314e7c2d8c334784fbd1e21de850902fb0f827391ab6db341830d",
+          "boundary_resolution_warning": "Mask inferred/drawn at <=1024 pixels; original-definition contours need human review",
+          "native_crop_xyxy": [
+            371,
+            2922,
+            927,
+            3688
+          ]
+        }
+      },
+      "status": "preannotated_ai",
+      "human_verified": false,
+      "post_correction_review": "Codex saw source/before/after; extent improved on selected cases, fine contour not qualified"
+    },
+    {
+      "audit_id": 267,
+      "scene": "6V1A9616",
+      "object_id": "3d4fdb545ee044e892e40fb994afb63d",
+      "before_mask_sha256": "a801d117f7a98296826f6481eb6db1d8e5de7fe06e14d3911786d220653b8842",
+      "after_mask_sha256": "3e7b7f9dc987c3945f605d1e1b17e388f51cd1104599dd4ea7fac513fef5c26b",
+      "revision": 2,
+      "seed": {
+        "review_id": "1eb5c70ffbee4a2cb510c0f00970a4c5",
+        "review_sha256": "9752a580a883e41a768b7955015abb49f3f87efbb97c84810bbf4f4bfcd8d19e",
+        "prediction_sha256": "1d73789b4508371ad18683e0e468d7db8459fa00b72014510f8995baebd69f86",
+        "model_sha256": "7402e0d864fa82708a20fbd15bc84245c2f26dff0eb43a4b5b93452deb34be69",
+        "seed_analysis_size": [
+          683,
+          1024
+        ],
+        "upsampled_not_full_resolution_truth": true,
+        "ai_preparation": {
+          "actor": "Codex",
+          "human_verified": false,
+          "semantic_detector_used": false,
+          "method": "sam_crop",
+          "name": "Prise 11",
+          "proposed_category": "climbing_hold",
+          "extent": "Prise visible individuelle ; hors corps humains, fixations et marquages peints exclus.",
+          "guidance": {
+            "name": "Prise 11",
+            "category": "climbing_hold",
+            "method": "sam_crop",
+            "points": [
+              [
+                0.343,
+                0.804
+              ],
+              [
+                0.3,
+                0.78
+              ],
+              [
+                0.395,
+                0.84
+              ]
+            ],
+            "labels": [
+              1,
+              0,
+              0
+            ],
+            "box": [
+              0.31,
+              0.787,
+              0.37,
+              0.824
+            ],
+            "subtract": [],
+            "extent": "Prise visible individuelle ; hors corps humains, fixations et marquages peints exclus.",
+            "max_fraction": 0.12,
+            "crop": [
+              0.28,
+              0.75,
+              0.41,
+              0.86
+            ],
+            "crop_max_fraction": 0.55,
+            "revise_object_id": "3d4fdb545ee044e892e40fb994afb63d"
+          },
+          "subtracted_object_names": [],
+          "notes": [
+            "Prise orange en cœur : exclure le grand marquage noir peint, pas de changement de classe sémantique.",
+            "Petite prise orange : séparer son contour du lettrage noir et des logos peints."
+          ],
+          "source_plan_sha256": "97e1f1e6145314e7c2d8c334784fbd1e21de850902fb0f827391ab6db341830d",
+          "boundary_resolution_warning": "Mask inferred/drawn at <=1024 pixels; original-definition contours need human review",
+          "native_crop_xyxy": [
+            1298,
+            5219,
+            1901,
+            5984
+          ]
+        }
+      },
+      "status": "preannotated_ai",
+      "human_verified": false,
+      "post_correction_review": "Codex saw source/before/after; extent improved on selected cases, fine contour not qualified"
+    }
+  ],
+  "probe_checks_not_ground_truth_accuracy": {
+    "red_upper_contains_upper_not_lower": true,
+    "red_lower_contains_lower_not_upper": true,
+    "wall_left_black_added": true,
+    "wall_ceiling_removed": true,
+    "rear_leg_no_longer_belongs_to_front_person": true,
+    "held_garment_removed": true
+  },
+  "plans": [
+    {
+      "file": "corrections-v001.json",
+      "sha256": "97e1f1e6145314e7c2d8c334784fbd1e21de850902fb0f827391ab6db341830d",
+      "data": {
+        "cases": [
+          {
+            "scene": "6V1A9425",
+            "notes": [
+              "Prise rouge supérieure : fenêtre locale native et exclusion du mur ; contrôler la séparation des deux prises rouges.",
+              "Prise rouge inférieure : même source et même modèle, instance distincte de la supérieure."
+            ],
+            "objects": [
+              {
+                "name": "Prise 02",
+                "category": "climbing_hold",
+                "method": "sam_crop",
+                "points": [
+                  [
+                    0.125,
+                    0.34
+                  ],
+                  [
+                    0.125,
+                    0.302
+                  ],
+                  [
+                    0.17,
+                    0.35
+                  ]
+                ],
+                "labels": [
+                  1,
+                  0,
+                  0
+                ],
+                "box": [
+                  0.098,
+                  0.317,
+                  0.155,
+                  0.361
+                ],
+                "subtract": [],
+                "extent": "Prise visible individuelle ; hors corps humains, fixations et marquages peints exclus.",
+                "max_fraction": 0.12,
+                "crop": [
+                  0.07,
+                  0.29,
+                  0.19,
+                  0.371
+                ],
+                "crop_max_fraction": 0.65,
+                "revise_object_id": "285edb5bcfd54b7d888b3d5f82393c48"
+              },
+              {
+                "name": "Prise 03",
+                "category": "climbing_hold",
+                "method": "sam_crop",
+                "points": [
+                  [
+                    0.13,
+                    0.39
+                  ],
+                  [
+                    0.17,
+                    0.4
+                  ],
+                  [
+                    0.12,
+                    0.42
+                  ]
+                ],
+                "labels": [
+                  1,
+                  0,
+                  0
+                ],
+                "box": [
+                  0.097,
+                  0.369,
+                  0.16,
+                  0.41
+                ],
+                "subtract": [],
+                "extent": "Prise visible individuelle ; hors corps humains, fixations et marquages peints exclus.",
+                "max_fraction": 0.12,
+                "crop": [
+                  0.07,
+                  0.36,
+                  0.19,
+                  0.43
+                ],
+                "crop_max_fraction": 0.65,
+                "revise_object_id": "33c3e583a4664ce1be261401d342233f"
+              }
+            ]
+          },
+          {
+            "scene": "6V1A9433",
+            "notes": [
+              "Petite prise verte à isoler du mur noir, de la prise supérieure et du tee-shirt."
+            ],
+            "objects": [
+              {
+                "name": "Prise 10",
+                "category": "climbing_hold",
+                "method": "sam_crop",
+                "points": [
+                  [
+                    0.464,
+                    0.501
+                  ],
+                  [
+                    0.5,
+                    0.53
+                  ]
+                ],
+                "labels": [
+                  1,
+                  0
+                ],
+                "box": [
+                  0.435,
+                  0.488,
+                  0.49,
+                  0.523
+                ],
+                "subtract": [
+                  "Personne 1 debout face au mur"
+                ],
+                "extent": "Prise individuelle visible ; personnes, trous et peintures exclus.",
+                "max_fraction": 0.14,
+                "crop": [
+                  0.415,
+                  0.476,
+                  0.52,
+                  0.54
+                ],
+                "crop_max_fraction": 0.65,
+                "revise_object_id": "a251c34eb93c4c07b4560b255d0a7e79"
+              }
+            ]
+          },
+          {
+            "scene": "6V1A9616",
+            "notes": [
+              "Prise orange en cœur : exclure le grand marquage noir peint, pas de changement de classe sémantique.",
+              "Petite prise orange : séparer son contour du lettrage noir et des logos peints."
+            ],
+            "objects": [
+              {
+                "name": "Prise 06",
+                "category": "climbing_hold",
+                "method": "sam_crop",
+                "points": [
+                  [
+                    0.137,
+                    0.471
+                  ],
+                  [
+                    0.1,
+                    0.44
+                  ],
+                  [
+                    0.19,
+                    0.49
+                  ]
+                ],
+                "labels": [
+                  1,
+                  0,
+                  0
+                ],
+                "box": [
+                  0.105,
+                  0.441,
+                  0.18,
+                  0.509
+                ],
+                "subtract": [],
+                "extent": "Prise visible individuelle ; hors corps humains, fixations et marquages peints exclus.",
+                "max_fraction": 0.12,
+                "crop": [
+                  0.08,
+                  0.42,
+                  0.2,
+                  0.53
+                ],
+                "crop_max_fraction": 0.65,
+                "revise_object_id": "a13c3175dd4e4ae3ae7712d22291faa4"
+              },
+              {
+                "name": "Prise 11",
+                "category": "climbing_hold",
+                "method": "sam_crop",
+                "points": [
+                  [
+                    0.343,
+                    0.804
+                  ],
+                  [
+                    0.3,
+                    0.78
+                  ],
+                  [
+                    0.395,
+                    0.84
+                  ]
+                ],
+                "labels": [
+                  1,
+                  0,
+                  0
+                ],
+                "box": [
+                  0.31,
+                  0.787,
+                  0.37,
+                  0.824
+                ],
+                "subtract": [],
+                "extent": "Prise visible individuelle ; hors corps humains, fixations et marquages peints exclus.",
+                "max_fraction": 0.12,
+                "crop": [
+                  0.28,
+                  0.75,
+                  0.41,
+                  0.86
+                ],
+                "crop_max_fraction": 0.55,
+                "revise_object_id": "3d4fdb545ee044e892e40fb994afb63d"
+              }
+            ]
+          },
+          {
+            "scene": "6V1A9549",
+            "notes": [
+              "Correction du contour directement dessiné par Codex ; couverture du mur noir gauche ajoutée, plafond exclu. Frontière sombre à contrôler."
+            ],
+            "objects": [
+              {
+                "name": "Mur visible avec prises",
+                "category": "climbing_wall",
+                "method": "polygon",
+                "polygon": [
+                  [
+                    0,
+                    0.312
+                  ],
+                  [
+                    0.203,
+                    0.312
+                  ],
+                  [
+                    0.281,
+                    0.195
+                  ],
+                  [
+                    0.348,
+                    0.073
+                  ],
+                  [
+                    0.573,
+                    0
+                  ],
+                  [
+                    0.9999,
+                    0
+                  ],
+                  [
+                    0.9999,
+                    0.9999
+                  ],
+                  [
+                    0,
+                    0.9999
+                  ]
+                ],
+                "subtract": [
+                  "Personne 1"
+                ],
+                "extent": "Toutes les surfaces visibles du mur d’escalade, pans beiges et mur noir gauche avec prises, hors plafond et personne. Limite sombre haute à confirmer.",
+                "revise_object_id": "c814873434b241ea8f291eb9a723b1fc"
+              }
+            ]
+          },
+          {
+            "scene": "6V1A0295",
+            "notes": [
+              "Deux personnes assises : points négatifs sur la jambe et le buste de la personne arrière pour empêcher le transfert d’instance.",
+              "Après correction de la personne de devant, reprendre les membres visibles de la personne au chapeau sans reconstruire les parties cachées.",
+              "Complément des deux personnes recalculé après les corrections de leurs instances ; convention de fond relatif toujours à confirmer."
+            ],
+            "objects": [
+              {
+                "name": "Personne 1 assise devant",
+                "category": "person",
+                "method": "sam",
+                "points": [
+                  [
+                    0.28,
+                    0.4
+                  ],
+                  [
+                    0.29,
+                    0.49
+                  ],
+                  [
+                    0.28,
+                    0.59
+                  ],
+                  [
+                    0.445,
+                    0.445
+                  ],
+                  [
+                    0.43,
+                    0.49
+                  ],
+                  [
+                    0.38,
+                    0.38
+                  ]
+                ],
+                "labels": [
+                  1,
+                  1,
+                  1,
+                  0,
+                  0,
+                  0
+                ],
+                "box": [
+                  0.17,
+                  0.33,
+                  0.46,
+                  0.65
+                ],
+                "subtract": [],
+                "extent": "Personne individuelle visible, cheveux, vêtements et chaussures portées inclus ; aucun corps caché reconstruit.",
+                "max_fraction": 0.75,
+                "revise_object_id": "b412d22f3c354fb38d3d52ff666bee80"
+              },
+              {
+                "name": "Personne 2 au chapeau derrière",
+                "category": "person",
+                "method": "sam",
+                "points": [
+                  [
+                    0.38,
+                    0.31
+                  ],
+                  [
+                    0.405,
+                    0.37
+                  ],
+                  [
+                    0.45,
+                    0.45
+                  ],
+                  [
+                    0.43,
+                    0.48
+                  ],
+                  [
+                    0.28,
+                    0.45
+                  ],
+                  [
+                    0.29,
+                    0.37
+                  ],
+                  [
+                    0.39,
+                    0.54
+                  ]
+                ],
+                "labels": [
+                  1,
+                  1,
+                  1,
+                  1,
+                  0,
+                  0,
+                  0
+                ],
+                "box": [
+                  0.3,
+                  0.28,
+                  0.51,
+                  0.52
+                ],
+                "subtract": [
+                  "Personne 1 assise devant"
+                ],
+                "extent": "Personne individuelle visible, cheveux, vêtements et chaussures portées inclus ; aucun corps caché reconstruit.",
+                "max_fraction": 0.75,
+                "revise_object_id": "cfd13c481eff44a191665e4887b3463f"
+              },
+              {
+                "name": "Arrière-plan relatif aux sujets",
+                "category": "unclassified",
+                "method": "complement",
+                "subtract": [
+                  "Personne 1 assise devant",
+                  "Personne 2 au chapeau derrière"
+                ],
+                "extent": "Complément des personnes et chiens proposés, pas une catégorie sémantique universelle. À revoir après correction des sujets.",
+                "revise_object_id": "deffe7354edf4a25861047bc82030f2c"
+              }
+            ]
+          },
+          {
+            "scene": "6V1A0283",
+            "notes": [
+              "Personne accroupie : le vêtement gris tenu et non porté est exclu. Contrôler les mains au contact du vêtement.",
+              "Fond relatif recalculé après exclusion du vêtement tenu, contours des autres sujets inchangés."
+            ],
+            "objects": [
+              {
+                "name": "Personne 2 accroupie au fond gauche",
+                "category": "person",
+                "method": "sam",
+                "points": [
+                  [
+                    0.24,
+                    0.18
+                  ],
+                  [
+                    0.2,
+                    0.24
+                  ],
+                  [
+                    0.16,
+                    0.285
+                  ],
+                  [
+                    0.19,
+                    0.33
+                  ],
+                  [
+                    0.21,
+                    0.35
+                  ]
+                ],
+                "labels": [
+                  1,
+                  1,
+                  1,
+                  0,
+                  0
+                ],
+                "box": [
+                  0.12,
+                  0.14,
+                  0.31,
+                  0.325
+                ],
+                "subtract": [
+                  "Chien brun"
+                ],
+                "extent": "Personne individuelle visible, cheveux, vêtements et chaussures portées inclus ; aucun corps caché reconstruit.",
+                "max_fraction": 0.75,
+                "revise_object_id": "94fdfa8977b244d58f912a7f81256bde"
+              },
+              {
+                "name": "Arrière-plan relatif aux sujets",
+                "category": "unclassified",
+                "method": "complement",
+                "subtract": [
+                  "Chien brun",
+                  "Personne 1 assise au premier plan",
+                  "Personne 2 accroupie au fond gauche",
+                  "Personne 3 au chapeau partiellement masquée"
+                ],
+                "extent": "Complément des personnes et chiens proposés, pas une catégorie sémantique universelle. À revoir après correction des sujets.",
+                "revise_object_id": "6ca376320fb44bfd82c10500bcfc5e61"
+              }
+            ]
+          }
+        ],
+        "policy": "Targeted corrections after full 275-mask audit; none human verified; other original defects remain explicitly flagged."
+      }
+    },
+    {
+      "file": "corrections-v002-people.json",
+      "sha256": "5cf6ba21a75b20e8242751b0c9e4cb8f73f2a24006b1c57fa6e8f9bd6db5fe8b",
+      "data": {
+        "cases": [
+          {
+            "scene": "6V1A0295",
+            "notes": [
+              "Deux personnes assises : points négatifs sur la jambe et le buste de la personne arrière pour empêcher le transfert d’instance.",
+              "Après correction de la personne de devant, reprendre les membres visibles de la personne au chapeau sans reconstruire les parties cachées.",
+              "Complément des deux personnes recalculé après les corrections de leurs instances ; convention de fond relatif toujours à confirmer.",
+              "Reprise après refus : recadrage local natif pour séparer les personnes. Un refus conserve les anciens fichiers mais interdit leur usage comme nouvelle exclusion dans ce lot."
+            ],
+            "objects": [
+              {
+                "name": "Personne 1 assise devant",
+                "category": "person",
+                "method": "sam_crop",
+                "points": [
+                  [
+                    0.28,
+                    0.385
+                  ],
+                  [
+                    0.3,
+                    0.46
+                  ],
+                  [
+                    0.28,
+                    0.607
+                  ],
+                  [
+                    0.445,
+                    0.445
+                  ],
+                  [
+                    0.43,
+                    0.49
+                  ],
+                  [
+                    0.38,
+                    0.315
+                  ]
+                ],
+                "labels": [
+                  1,
+                  1,
+                  1,
+                  0,
+                  0,
+                  0
+                ],
+                "box": [
+                  0.17,
+                  0.33,
+                  0.46,
+                  0.65
+                ],
+                "subtract": [],
+                "extent": "Personne individuelle visible, cheveux, vêtements et chaussures portées inclus ; aucun corps caché reconstruit.",
+                "max_fraction": 0.75,
+                "revise_object_id": "b412d22f3c354fb38d3d52ff666bee80",
+                "crop": [
+                  0.15,
+                  0.3,
+                  0.51,
+                  0.66
+                ],
+                "crop_max_fraction": 0.7
+              },
+              {
+                "name": "Personne 2 au chapeau derrière",
+                "category": "person",
+                "method": "sam_crop",
+                "points": [
+                  [
+                    0.38,
+                    0.31
+                  ],
+                  [
+                    0.39,
+                    0.36
+                  ],
+                  [
+                    0.44,
+                    0.45
+                  ],
+                  [
+                    0.43,
+                    0.49
+                  ],
+                  [
+                    0.28,
+                    0.385
+                  ],
+                  [
+                    0.3,
+                    0.44
+                  ],
+                  [
+                    0.39,
+                    0.54
+                  ]
+                ],
+                "labels": [
+                  1,
+                  1,
+                  1,
+                  1,
+                  0,
+                  0,
+                  0
+                ],
+                "box": [
+                  0.3,
+                  0.28,
+                  0.51,
+                  0.53
+                ],
+                "subtract": [
+                  "Personne 1 assise devant"
+                ],
+                "extent": "Personne individuelle visible, cheveux, vêtements et chaussures portées inclus ; aucun corps caché reconstruit.",
+                "max_fraction": 0.75,
+                "revise_object_id": "cfd13c481eff44a191665e4887b3463f",
+                "crop": [
+                  0.25,
+                  0.26,
+                  0.54,
+                  0.57
+                ],
+                "crop_max_fraction": 0.7
+              },
+              {
+                "name": "Arrière-plan relatif aux sujets",
+                "category": "unclassified",
+                "method": "complement",
+                "subtract": [
+                  "Personne 1 assise devant",
+                  "Personne 2 au chapeau derrière"
+                ],
+                "extent": "Complément des personnes et chiens proposés, pas une catégorie sémantique universelle. À revoir après correction des sujets.",
+                "revise_object_id": "deffe7354edf4a25861047bc82030f2c"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "ledgers": [
+    {
+      "file": "ai-batch-v001-20261117T163234Z.json",
+      "sha256": "e5907dd689a7de8ecaa0c0bd5af32860b48e17ea17003f7e22666be176933d32",
+      "data": {
+        "schema_version": 1,
+        "plan_sha256": "97e1f1e6145314e7c2d8c334784fbd1e21de850902fb0f827391ab6db341830d",
+        "catalog_sha256": "cb6e4c6788d67907f98f3fd895dea8d68a3e3d164b4adf858d98b07acd15f1b2",
+        "all_human_verified": false,
+        "training_started": false,
+        "results": [
+          {
+            "scene": "6V1A9425",
+            "case_id": "requested-6V1A9425-0e16fade52",
+            "source_sha256": "0e16fade52ca333b93be6dfadefd012c296cec246dc9c974685bbdd5751706ee",
+            "objects": [
+              {
+                "object_id": "285edb5bcfd54b7d888b3d5f82393c48",
+                "name": "Prise 02",
+                "category": "climbing_hold",
+                "truth_sha256": "b572ccb3a1a526e4a211b4cca80f19169f7019a271ef96319b4af0d88e8bed49",
+                "mask_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\9f8719a1bce14f668f2752df9f5ddd99\\mask.png",
+                "seed_id": "d62ba13574d440909aac766fc81d441f",
+                "status": "preannotated_ai",
+                "human_verified": false,
+                "bbox": [
+                  475,
+                  2215,
+                  706,
+                  2508
+                ]
+              },
+              {
+                "object_id": "33c3e583a4664ce1be261401d342233f",
+                "name": "Prise 03",
+                "category": "climbing_hold",
+                "truth_sha256": "a8acd617250303f86fbabfeb158fd0111dc5152beb877f4a18ea0b5d97c14805",
+                "mask_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\c7e020b3f22f4d8c956a00bd59dbbe85\\mask.png",
+                "seed_id": "dea9bf496fe445fc96e31dcbd5f611a9",
+                "status": "preannotated_ai",
+                "human_verified": false,
+                "bbox": [
+                  469,
+                  2576,
+                  713,
+                  2834
+                ]
+              }
+            ],
+            "failures": [],
+            "coverage": "partial AI proposal; no exhaustive category certified",
+            "notes": [
+              "Prise rouge supérieure : fenêtre locale native et exclusion du mur ; contrôler la séparation des deux prises rouges.",
+              "Prise rouge inférieure : même source et même modèle, instance distincte de la supérieure."
+            ]
+          },
+          {
+            "scene": "6V1A9433",
+            "case_id": "requested-6V1A9433-789cdd4749",
+            "source_sha256": "789cdd4749b9c59559818442b5801c9ba75a2d128a9270e830fd206e7d584a1c",
+            "objects": [
+              {
+                "object_id": "a251c34eb93c4c07b4560b255d0a7e79",
+                "name": "Prise 10",
+                "category": "climbing_hold",
+                "truth_sha256": "6bd5edb51fdbbf6cf7f2306038ba7b090a82da7d6ea0592c85130defc95f61ca",
+                "mask_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\21892d140a3448928dc044ee8a737731\\mask.png",
+                "seed_id": "2874228498244fec87d8af16daa1de28",
+                "status": "preannotated_ai",
+                "human_verified": false,
+                "bbox": [
+                  2031,
+                  3418,
+                  2262,
+                  3622
+                ]
+              }
+            ],
+            "failures": [],
+            "coverage": "partial AI proposal; no exhaustive category certified",
+            "notes": [
+              "Petite prise verte à isoler du mur noir, de la prise supérieure et du tee-shirt."
+            ]
+          },
+          {
+            "scene": "6V1A9616",
+            "case_id": "requested-6V1A9616-cbd035cbf4",
+            "source_sha256": "cbd035cbf4fb4f1314a0c4eba23670a402762bd88131e3060dc1d3a6b958eb44",
+            "objects": [
+              {
+                "object_id": "a13c3175dd4e4ae3ae7712d22291faa4",
+                "name": "Prise 06",
+                "category": "climbing_hold",
+                "truth_sha256": "b6efb41b43672d403dcad3f9ded745fdb7e4f17c9332674c844b33bd75674c45",
+                "mask_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\a9036e369ec746f79078ab7caeaaf94f\\mask.png",
+                "seed_id": "bf5b0a9f3c7e41b69ef9d4ec7690a61e",
+                "status": "preannotated_ai",
+                "human_verified": false,
+                "bbox": [
+                  503,
+                  3072,
+                  822,
+                  3507
+                ]
+              },
+              {
+                "object_id": "3d4fdb545ee044e892e40fb994afb63d",
+                "name": "Prise 11",
+                "category": "climbing_hold",
+                "truth_sha256": "3e7b7f9dc987c3945f605d1e1b17e388f51cd1104599dd4ea7fac513fef5c26b",
+                "mask_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\2613794c21694599b5fc3d5ad213d1a0\\mask.png",
+                "seed_id": "1eb5c70ffbee4a2cb510c0f00970a4c5",
+                "status": "preannotated_ai",
+                "human_verified": false,
+                "bbox": [
+                  1481,
+                  5505,
+                  1705,
+                  5695
+                ]
+              }
+            ],
+            "failures": [],
+            "coverage": "partial AI proposal; no exhaustive category certified",
+            "notes": [
+              "Prise orange en cœur : exclure le grand marquage noir peint, pas de changement de classe sémantique.",
+              "Petite prise orange : séparer son contour du lettrage noir et des logos peints."
+            ]
+          },
+          {
+            "scene": "6V1A9549",
+            "case_id": "requested-6V1A9549-18acaf565b",
+            "source_sha256": "18acaf565b5f90a5950f558cb607abdca4c974a3c5f49965e1ee9df50b813558",
+            "objects": [
+              {
+                "object_id": "c814873434b241ea8f291eb9a723b1fc",
+                "name": "Mur visible avec prises",
+                "category": "climbing_wall",
+                "truth_sha256": "080654fb70ff36a6fcbc51db9ea7154eca00e61d96c95d621799e172a2629230",
+                "mask_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\58628687a5884095997240598f14923a\\mask.png",
+                "seed_id": "5d857cc6086f4dbfa09e8a675145b57c",
+                "status": "preannotated_ai",
+                "human_verified": false,
+                "bbox": [
+                  0,
+                  0,
+                  4639,
+                  6959
+                ]
+              }
+            ],
+            "failures": [],
+            "coverage": "partial AI proposal; no exhaustive category certified",
+            "notes": [
+              "Correction du contour directement dessiné par Codex ; couverture du mur noir gauche ajoutée, plafond exclu. Frontière sombre à contrôler."
+            ]
+          },
+          {
+            "scene": "6V1A0295",
+            "case_id": "requested-6V1A0295-ee7b5b6b2a",
+            "source_sha256": "ee7b5b6b2a7d081b4be15286dde4e38d991dff1d5b99bde7ed31407a34bafa88",
+            "objects": [
+              {
+                "object_id": "cfd13c481eff44a191665e4887b3463f",
+                "name": "Personne 2 au chapeau derrière",
+                "category": "person",
+                "truth_sha256": "be1b1f6302ca41fd5400de24d8852742c826b7abeb32f95b47f15c7af5494060",
+                "mask_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\83e5925a6919416eb6f3dc69b70ad644\\mask.png",
+                "seed_id": "3a0801dfefba4d109b5cb9447f43fef9",
+                "status": "preannotated_ai",
+                "human_verified": false,
+                "bbox": [
+                  1487,
+                  2005,
+                  2289,
+                  3602
+                ]
+              },
+              {
+                "object_id": "deffe7354edf4a25861047bc82030f2c",
+                "name": "Arrière-plan relatif aux sujets",
+                "category": "unclassified",
+                "truth_sha256": "3fbcf7c5150283bfbbe197567e7fe8bb136f2f8e52129eecd3185614a05ba1ea",
+                "mask_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\84708681d4c7438999eaea3a1c92fab3\\mask.png",
+                "seed_id": "76be644a0e074d99932a3955d8042508",
+                "status": "preannotated_ai",
+                "human_verified": false,
+                "bbox": [
+                  0,
+                  0,
+                  4639,
+                  6959
+                ]
+              }
+            ],
+            "failures": [
+              {
+                "name": "Personne 1 assise devant",
+                "reason": "No nonempty bounded candidate satisfies prompts"
+              }
+            ],
+            "coverage": "partial AI proposal; no exhaustive category certified",
+            "notes": [
+              "Deux personnes assises : points négatifs sur la jambe et le buste de la personne arrière pour empêcher le transfert d’instance.",
+              "Après correction de la personne de devant, reprendre les membres visibles de la personne au chapeau sans reconstruire les parties cachées.",
+              "Complément des deux personnes recalculé après les corrections de leurs instances ; convention de fond relatif toujours à confirmer."
+            ]
+          },
+          {
+            "scene": "6V1A0283",
+            "case_id": "requested-6V1A0283-6af2472b0d",
+            "source_sha256": "6af2472b0d8b07073efdb25b27cf4c791fdebd740757e1976e88b3a07a7fff85",
+            "objects": [
+              {
+                "object_id": "94fdfa8977b244d58f912a7f81256bde",
+                "name": "Personne 2 accroupie au fond gauche",
+                "category": "person",
+                "truth_sha256": "c9500e3cc68c74054ce8139d2b14956851f13e0ae3ac4650e70b5926317ab8c0",
+                "mask_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\96112cb7a3524f7f945f7435f86df519\\mask.png",
+                "seed_id": "8ddd035048034f5899bca4eec9ddc4f2",
+                "status": "preannotated_ai",
+                "human_verified": false,
+                "bbox": [
+                  686,
+                  1074,
+                  1243,
+                  2134
+                ]
+              },
+              {
+                "object_id": "6ca376320fb44bfd82c10500bcfc5e61",
+                "name": "Arrière-plan relatif aux sujets",
+                "category": "unclassified",
+                "truth_sha256": "85f968774d426446da3d27e2037bf4d251db338274811c92cb2a76a101ed266f",
+                "mask_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\41eda0fdb3a84248985c0f574e4ae23e\\mask.png",
+                "seed_id": "b8c9eed495c648dea70f2710217f97cf",
+                "status": "preannotated_ai",
+                "human_verified": false,
+                "bbox": [
+                  0,
+                  0,
+                  4639,
+                  6959
+                ]
+              }
+            ],
+            "failures": [],
+            "coverage": "partial AI proposal; no exhaustive category certified",
+            "notes": [
+              "Personne accroupie : le vêtement gris tenu et non porté est exclu. Contrôler les mains au contact du vêtement.",
+              "Fond relatif recalculé après exclusion du vêtement tenu, contours des autres sujets inchangés."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "file": "ai-batch-v001-20261117T163509Z.json",
+      "sha256": "36c697ae5ef9accb4c5997b1530fa5f6caa08a2682cd8965bde7a199c4be56bd",
+      "data": {
+        "schema_version": 1,
+        "plan_sha256": "5cf6ba21a75b20e8242751b0c9e4cb8f73f2a24006b1c57fa6e8f9bd6db5fe8b",
+        "catalog_sha256": "cb6e4c6788d67907f98f3fd895dea8d68a3e3d164b4adf858d98b07acd15f1b2",
+        "all_human_verified": false,
+        "training_started": false,
+        "results": [
+          {
+            "scene": "6V1A0295",
+            "case_id": "requested-6V1A0295-ee7b5b6b2a",
+            "source_sha256": "ee7b5b6b2a7d081b4be15286dde4e38d991dff1d5b99bde7ed31407a34bafa88",
+            "objects": [
+              {
+                "object_id": "b412d22f3c354fb38d3d52ff666bee80",
+                "name": "Personne 1 assise devant",
+                "category": "person",
+                "truth_sha256": "7b595041c8bfc5d60d05f10adbc311d09feeaeb11697fc8a2f6fc34b395a1acb",
+                "mask_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\108706dc21404f3eb84197da8b86697f\\mask.png",
+                "seed_id": "035228616c714af6adfa025e2369273e",
+                "status": "preannotated_ai",
+                "human_verified": false,
+                "bbox": [
+                  863,
+                  2311,
+                  2065,
+                  4424
+                ]
+              },
+              {
+                "object_id": "cfd13c481eff44a191665e4887b3463f",
+                "name": "Personne 2 au chapeau derrière",
+                "category": "person",
+                "truth_sha256": "58bf6e159512c462c6f87677e145d9e2869295e7995995fb4a2b6ae7d4304b94",
+                "mask_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\13e9777058554012a6154423be00354d\\mask.png",
+                "seed_id": "83d7632a278443d7accd7fdb270b33ca",
+                "status": "preannotated_ai",
+                "human_verified": false,
+                "bbox": [
+                  1501,
+                  2018,
+                  2289,
+                  3507
+                ]
+              },
+              {
+                "object_id": "deffe7354edf4a25861047bc82030f2c",
+                "name": "Arrière-plan relatif aux sujets",
+                "category": "unclassified",
+                "truth_sha256": "7d879faacb332f7607063498ac113936778a6fa0e787d29868875283f870db26",
+                "mask_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\ce5983735eb0427fbdec6c2790671d0d\\mask.png",
+                "seed_id": "251f286a8b01410193a63966c151b39f",
+                "status": "preannotated_ai",
+                "human_verified": false,
+                "bbox": [
+                  0,
+                  0,
+                  4639,
+                  6959
+                ]
+              }
+            ],
+            "failures": [],
+            "coverage": "partial AI proposal; no exhaustive category certified",
+            "notes": [
+              "Deux personnes assises : points négatifs sur la jambe et le buste de la personne arrière pour empêcher le transfert d’instance.",
+              "Après correction de la personne de devant, reprendre les membres visibles de la personne au chapeau sans reconstruire les parties cachées.",
+              "Complément des deux personnes recalculé après les corrections de leurs instances ; convention de fond relatif toujours à confirmer.",
+              "Reprise après refus : recadrage local natif pour séparer les personnes. Un refus conserve les anciens fichiers mais interdit leur usage comme nouvelle exclusion dans ce lot."
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "review_limits": [
+    "The five locally cropped holds look separated from their neighbors/wall; native fine boundaries still require human review",
+    "9549 wall coverage fixed, dark ceiling boundary remains a proposal",
+    "0295 person ownership improved, but clothing holes/limb boundaries remain defective; not a reference",
+    "0283 held clothing excluded, but holes in worn dark clothing remain",
+    "No extrapolation to the other failed masks or 471 unannotated RAWs"
+  ],
+  "dependency_bug": {
+    "observed": "First correction attempt failed to revise front person but still reused its old mask in downstream exclusions",
+    "fixed": "Invalidate explicitly revised names before inference and reject pending/failed dependencies",
+    "failed_attempt_preserved": true,
+    "final_people_and_background_replayed_after_fix": true,
+    "regression_test": "test_failed_revision_cannot_supply_old_mask_to_a_dependent_complement"
+  },
+  "checks": {
+    "python": {
+      "counts": {
+        "test_preannotation.py": 13,
+        "test_segmentation_corpus.py": 17,
+        "test_segmentation_annotation.py": 13,
+        "test_segmentation_review.py": 13,
+        "test_click_segmentation.py": 13,
+        "test_click_refinement.py": 4,
+        "test_analyse_segmentation_reviews.py": 4
+      },
+      "run": 77,
+      "passed": true,
+      "failures": 0,
+      "errors": 0
+    },
+    "audit_browser": {
+      "rows": 275,
+      "photo_filter_rows_9549": 21,
+      "deep_link_selects_corrected_wall": true,
+      "before_after_switch": true,
+      "javascript_errors": [],
+      "readonly": true
+    },
+    "gallery_geometry": {
+      "viewports": [
+        [
+          1920,
+          1440
+        ],
+        [
+          1366,
+          768
+        ],
+        [
+          900,
+          1200
+        ]
+      ],
+      "photos_each": 24,
+      "before_after_toggles": 33,
+      "maximum_allowed_error_css_px": 0.1,
+      "javascript_errors": []
+    }
+  },
+  "implementation_sha256": {
+    "tests/audit_segmentation_drafts.py": "952dbc54245523a9e12bc540f05b76aa67c44b37870768d9f5e5eb2e301f509f",
+    "tests/preannotate_requested_scenes.py": "d08f29f99e634a6932be29846729a5ce6d21b99f9bf32c44f326c0dbfc64c794",
+    "tests/segmentation_preannotation_gallery.py": "20ebced7351b8a7bd9749befe6e460819ea3d2fd2f761a869aaf2faffdba34ae",
+    "tests/segmentation_audit_report.py": "823bb1e55c11e9cff0ddbb524313ba978fad8f282da02dd590528581644c9f41",
+    "tests/preannotation_gallery_browser_probe.py": "3405e9b647bc5e348a33c8b91550fa140c4a882eb0d8e9c65811ea87a3fd9155",
+    "tests/test_preannotation.py": "e634871b17ee77e4c8a4e1c2ff59ab5abf48455533f21c0043c610fe84882a05",
+    "scripts/test-rules.json": "9e640c319be41365447fe6bc79da4713d491abfcac14c1e012015428d6ed012b"
+  },
+  "no_push_merge_tag": true,
+  "automatic_sleep": "Disabled at user request; not rearmed"
+}

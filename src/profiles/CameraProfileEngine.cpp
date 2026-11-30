@@ -151,7 +151,7 @@ QString persistentSelectionCacheFile()
     QDir cacheDirectory(cacheRoot);
     if (!cacheDirectory.exists() && !QDir().mkpath(cacheRoot))
         return {};
-    return cacheDirectory.filePath(QStringLiteral("IPR-profile-selection-v1.ini"));
+    return cacheDirectory.filePath(QStringLiteral("IPR-profile-selection-v2.ini"));
 }
 
 QString persistentSelectionKey(const QString &cameraMake,
@@ -497,6 +497,9 @@ public:
                     "Le DCP ne contient aucune matrice 3×3 exploitable.");
             return false;
         }
+        // DefaultBlackRender: 0 (Auto, also when absent) or 1 (None); other values are reserved.
+        const double blackRender = numericValues(bytes, 51110).value(0, 0.0);
+        autoBlackRender = blackRender == 0.0;
         baselineExposure = numericValues(bytes, 51109).value(0, 0.0);
         if (!std::isfinite(baselineExposure) ||
             std::abs(baselineExposure) > 16.0) {
@@ -521,6 +524,13 @@ public:
     bool matches(const QString &make, const QString &model,
                  const QString &fileName) const
     {
+        // Adobe Standard is not offered, selected nor restored (user's decision of 15 November
+        // 2026): IPR renders it without the default curve Lightroom gives it, and the stable
+        // version is to bring IPR's own profiles. Camera Matching profiles stay.
+        const QString adobeStandard = QStringLiteral("adobe standard");
+        if (profileName.trimmed().toCaseFolded() == adobeStandard ||
+            QFileInfo(fileName).completeBaseName().toCaseFolded().endsWith(adobeStandard))
+            return false;
         const QString restriction = normalized(cameraRestriction);
         const QString camera = normalized(make + QLatin1Char(' ') + model);
         const QString modelKey = normalized(model);
@@ -552,6 +562,35 @@ public:
         }
         illuminant.hueMap = interpolateTables(hueSatMap1, hueSatMap2, matrixWeight);
         return true;
+    }
+
+    // Median Y of the camera signal under this profile's matrix, on a 1/8 grid; only for an
+    // Auto black render, the one statistic its black adapts to.
+    std::optional<double> sceneLuminance(const ipr::Image &cameraRgb, double whiteBalanceKelvin) const
+    {
+        if (!autoBlackRender || cameraRgb.empty() || cameraRgb.depth() != ipr::Depth::F32 ||
+            cameraRgb.channels() != 3)
+            return std::nullopt;
+        std::array<double, 9> cameraToXyz{};
+        if (!cameraToXyzMatrix(illuminantWeight(whiteBalanceKelvin), cameraToXyz))
+            return std::nullopt;
+        constexpr int step = 8;
+        std::vector<float> luminance;
+        luminance.reserve(size_t((cameraRgb.width() + step - 1) / step) * size_t((cameraRgb.height() + step - 1) / step));
+        for (int y = 0; y < cameraRgb.height(); y += step) {
+            const ipr::Vec3f *row = cameraRgb.row<ipr::Vec3f>(y);
+            for (int x = 0; x < cameraRgb.width(); x += step) {
+                const double value = cameraToXyz[3] * row[x][0] + cameraToXyz[4] * row[x][1] +
+                                     cameraToXyz[5] * row[x][2];
+                if (std::isfinite(value))
+                    luminance.push_back(float(value));
+            }
+        }
+        if (luminance.empty())
+            return std::nullopt;
+        const auto middle = luminance.begin() + std::ptrdiff_t(luminance.size() / 2);
+        std::nth_element(luminance.begin(), middle, luminance.end());
+        return double(*middle);
     }
 
     bool apply(ipr::Image &rgb, double whiteBalanceKelvin, QString *error,
@@ -598,6 +637,22 @@ public:
         const ipr::Matrix33d proPhotoToWorking = xyzToWorking * proPhotoToXyz;
         const double exposureScale = std::exp2(
             baselineExposure + options.cameraBaselineExposureEv + options.profileExposureCompensationEv);
+        // Auto black render: (x - black) / (white - black) on the scene values, written after the
+        // gain, joined to zero by a quadratic toe from 0 to twice the black (same value and slope
+        // at both ends): the deep shadows keep part of their noise and its colour. A toe over
+        // black +/- black/2 cut them flat (night scenes of the 60D, 15 November 2026). The
+        // black itself is the scene's, read once on the whole signal (autoBlackSceneLuminance).
+        const double black = autoBlackRender
+            ? autoBlackLevel(options.autoBlackSceneLuminance) * exposureScale : 0.0;
+        const double slope = 1.0 / (1.0 - black), toe = black;
+        const auto subtractBlack = [black, slope, toe](ipr::Vec3f &proPhoto) {
+            for (int c = 0; c < 3; ++c) {
+                const double x = proPhoto[c];
+                const double fromFoot = x - (black - toe);
+                proPhoto[c] = float(x >= black + toe ? (x - black) * slope
+                                    : fromFoot <= 0.0 ? 0.0 : slope / (4.0 * toe) * fromFoot * fromFoot);
+            }
+        };
         // Extrema interpolation preserves HSV hue, not Lab hue or saturation.
         // Bounded curves may contain small descending segments (Camera Neutral
         // does). Guard inverted mapped extrema per pixel, not by rejecting the
@@ -628,12 +683,20 @@ public:
                     const ipr::Vec3d xyz(x2, y2, z2);
                     // Preserve the matrix-only path, including extended range.
                     if (hueMap.isEmpty() && lookTable.isEmpty() && toneCurve.isEmpty()) {
-                        row[x] = ipr::Vec3f(xyzToWorking * (xyz * exposureScale));
+                        if (black == 0.0) {
+                            row[x] = ipr::Vec3f(xyzToWorking * (xyz * exposureScale));
+                        } else {
+                            ipr::Vec3f linear(xyzToProPhoto * (xyz * exposureScale));
+                            subtractBlack(linear);
+                            row[x] = ipr::Vec3f(proPhotoToWorking * ipr::Vec3d(linear));
+                        }
                         continue;
                     }
                     ipr::Vec3f out(xyzToProPhoto * (xyz * exposureScale));
                     if (!hueMap.isEmpty())
                         out = applyHueSatMap(out, hueMap, hueSatEncoding);
+                    if (black != 0.0)
+                        subtractBlack(out);
                     if (!lookTable.isEmpty())
                         out = applyHueSatMap(out, lookTable, lookTableEncoding);
                     if (toneCurve.size() >= 4 && toneCurve.size() % 2 == 0) {
@@ -1157,6 +1220,7 @@ private:
     int hueSatEncoding = 0;
     int lookTableEncoding = 0;
     double baselineExposure = 0.0;
+    bool autoBlackRender = true;
     QHash<quint16, TiffEntry> tags;
     QHash<quint16, quint64> entryOffsets;
 };
@@ -1206,6 +1270,9 @@ bool parseLcp(const QByteArray &bytes, LcpData *profile, QString *error)
     ModelSection section = ModelSection::None;
     bool insideModel = false;
     LcpData::Model current;
+    // Adobe's profiles give an entry's focal length, focus distance and aperture on the
+    // rdf:Description around its PerspectiveModel, not on the model: they carry into it.
+    LcpData::Model entry;
     auto assignParameters = [](LcpData::Model &model, ModelSection section,
                                const QXmlStreamAttributes &attributes) {
         bool hasRadial1 = false;
@@ -1316,6 +1383,9 @@ bool parseLcp(const QByteArray &bytes, LcpData *profile, QString *error)
                                     current.hasBlueGreen))
                     parsed.models.append(current);
                 current = {};
+                current.focalLength = entry.focalLength;
+                current.focusDistance = entry.focusDistance;
+                current.aperture = entry.aperture;
                 insideModel = true;
                 section = ModelSection::Geometry;
                 assignParameters(current, section, attributes);
@@ -1348,6 +1418,14 @@ bool parseLcp(const QByteArray &bytes, LcpData *profile, QString *error)
                 for (const QXmlStreamAttribute &attribute : attributes) {
                     const QString key =
                         attribute.name().toString().toCaseFolded();
+                    bool number = false;
+                    const double value = attribute.value().toDouble(&number);
+                    if (number && key == QStringLiteral("focallength"))
+                        entry.focalLength = value;
+                    else if (number && key == QStringLiteral("focusdistance"))
+                        entry.focusDistance = value;
+                    else if (number && key == QStringLiteral("aperturevalue"))
+                        entry.aperture = value;
                     if (key == QStringLiteral("cameramodelrestriction") ||
                         key == QStringLiteral("cameramodel")) {
                         parsed.camera = attribute.value().toString();
@@ -1579,7 +1657,16 @@ LcpData::Model selectLcpModel(const LcpData &profile,
 {
     if (profile.models.size() == 1)
         return profile.models.first();
-    const auto distance = [&capture](const LcpData::Model &model) {
+    // The profile's ApertureValue is in APEX (Av = 2 log2 N: f/8 is 6), the photo's an f-number.
+    const double requestedAperture = capture.aperture > 0.0 ? 2.0 * std::log2(capture.aperture) : 0.0;
+    // A focus distance the decoder does not give (LibRaw has none for Canon) is taken as the
+    // farthest the profile describes: infinity in practice. Ignoring it made every distance of
+    // a focal length and aperture tie, the file's order then blending infinity with 1.2 m.
+    double requestedDistance = capture.focusDistanceM;
+    if (requestedDistance <= 0.0)
+        for (const LcpData::Model &model : profile.models)
+            requestedDistance = std::max(requestedDistance, model.focusDistance);
+    const auto distance = [&capture, requestedAperture, requestedDistance](const LcpData::Model &model) {
         double result = 0.0;
         int dimensions = 0;
         const auto add = [&result, &dimensions](double actual, double requested,
@@ -1592,9 +1679,8 @@ LcpData::Model selectLcpModel(const LcpData &profile,
         };
         add(model.focalLength, capture.focalLengthMm,
             qMax(1.0, capture.focalLengthMm));
-        add(model.focusDistance, capture.focusDistanceM,
-            qMax(1.0, capture.focusDistanceM));
-        add(model.aperture, capture.aperture, qMax(1.0, capture.aperture));
+        add(model.focusDistance, requestedDistance, qMax(1.0, requestedDistance));
+        add(model.aperture, requestedAperture, qMax(1.0, requestedAperture));
         return dimensions == 0 ? 0.0 : std::sqrt(result / dimensions);
     };
 
@@ -1618,8 +1704,9 @@ LcpData::Model selectLcpModel(const LcpData &profile,
     if (firstDistance == 0.0 || second < 0)
         return selected;
     const LcpData::Model &other = profile.models[second];
+    // Inverse distance: the nearer model weighs more; other's share is the first's distance.
     const double denom = firstDistance + secondDistance;
-    const double weight = denom > 0.0 ? secondDistance / denom : 0.0;
+    const double weight = denom > 0.0 ? firstDistance / denom : 0.0;
     const auto blend = [weight](auto &destination, const auto &source) {
         for (size_t i = 0; i < destination.size(); ++i)
             destination[i] = destination[i] * (1.0 - weight) +
@@ -1685,7 +1772,7 @@ LcpData::Model selectLcpModel(const LcpData &profile,
 namespace {
 std::shared_ptr<const DcpProfile> preparedDcp(const QString &path, QString *error)
 {
-    return std::static_pointer_cast<const DcpProfile>(PreparedProfileCache::acquire(path, "dcp-parser-v1",
+    return std::static_pointer_cast<const DcpProfile>(PreparedProfileCache::acquire(path, "dcp-parser-v2",
         [](const QByteArray &bytes, QString *failure) -> PreparedProfileCache::Loaded {
             auto profile = std::make_shared<DcpProfile>();
             if (!profile->load(bytes, failure)) return {};
@@ -1694,7 +1781,7 @@ std::shared_ptr<const DcpProfile> preparedDcp(const QString &path, QString *erro
 }
 std::shared_ptr<const LcpData> preparedLcp(const QString &path, QString *error)
 {
-    return std::static_pointer_cast<const LcpData>(PreparedProfileCache::acquire(path, "lcp-parser-v1",
+    return std::static_pointer_cast<const LcpData>(PreparedProfileCache::acquire(path, "lcp-parser-v2",
         [](const QByteArray &bytes, QString *failure) -> PreparedProfileCache::Loaded {
             auto profile = std::make_shared<LcpData>();
             if (!parseLcp(bytes, profile.get(), failure)) return {};
@@ -1767,9 +1854,12 @@ QStringList availableDcpProfiles(const QString &make, const QString &model,
     const QString key = make + QLatin1Char('|') + model + QLatin1Char('|') + roots.join('|');
     static QMutex mutex;
     static QHash<QString, QStringList> cache;
-    QMutexLocker lock(&mutex);
-    if (cache.contains(key))
-        return cache.value(key);
+    {
+        QMutexLocker lock(&mutex);
+        if (cache.contains(key))
+            return cache.value(key);
+    }
+    // Listed without the lock, which must not stay held while the folder is read.
     QStringList paths;
     const auto configured = selectionFromManifests(roots, make, model, {}, {});
     if (!configured.dcpPath.isEmpty() && dcpMatchesCamera(configured.dcpPath, make, model))
@@ -1788,45 +1878,51 @@ QStringList availableDcpProfiles(const QString &make, const QString &model,
     }
     paths.removeDuplicates();
     std::sort(paths.begin(), paths.end());
+    QMutexLocker lock(&mutex);
     cache.insert(key, paths);
     return paths;
 }
 
-Selection findProfiles(const QString &cameraMake, const QString &cameraModel,
-                       const QString &lensMake, const QString &lensModel,
-                       const QStringList &profileDirectories)
-{
-    if (profileDirectories.isEmpty()) {
-        static QMutex cacheMutex;
-        static QHash<QString, Selection> selectionCache;
-        const QStringList roots = defaultProfileDirectories();
-        const QString cacheKey = persistentSelectionKey(
-            cameraMake, cameraModel, lensMake, lensModel, roots);
-        QMutexLocker locker(&cacheMutex);
-        const auto cached = selectionCache.constFind(cacheKey);
-        if (cached != selectionCache.cend())
-            return cached.value();
-        Selection selection;
-        if (restorePersistentSelection(cacheKey, &selection)) {
-            selectionCache.insert(cacheKey, selection);
-            return selection;
-        }
-        selection = findProfiles(cameraMake, cameraModel, lensMake, lensModel,
-                                 roots);
-        if (qEnvironmentVariableIsSet("IPR_LOG_RAW_TIMING")) {
-            qInfo().noquote()
-                << QStringLiteral("IPR profile selection cache | storing | dcp=%1 | lcp=%2")
-                       .arg(selection.dcpPath, selection.lcpPath);
-        }
-        storePersistentSelection(cacheKey, selection);
-        selectionCache.insert(cacheKey, selection);
-        return selection;
-    }
+namespace {
 
-    Selection selection;
-    const QStringList roots = profileDirectories;
-    selection = selectionFromManifests(roots, cameraMake, cameraModel,
-                                       lensMake, lensModel);
+// The files whose base name, normalized, contains `key` (none for an empty key).
+QStringList namedAfter(const QStringList &files, const QString &key)
+{
+    QStringList named;
+    if (!key.isEmpty())
+        for (const QString &path : files)
+            if (normalized(QFileInfo(path).completeBaseName()).contains(key))
+                named.append(path);
+    return named;
+}
+
+// What an LCP file name surely shares with the lens model the decoder reports: the
+// focal range ("70-200mm" in "70-200mm F2.8 DG OS HSM | Sports 018" and in
+// "Canon (SIGMA 70-200mm F2.8 DG OS HSM S018) - RAW"). The whole model otherwise.
+QString lensNameKey(const QString &lensModel)
+{
+    static const QRegularExpression focal(QStringLiteral("(\\d+(?:[.,]\\d+)?(?:\\s*-\\s*\\d+(?:[.,]\\d+)?)?)\\s*mm"),
+                                          QRegularExpression::CaseInsensitiveOption);
+    const auto match = focal.match(lensModel);
+    return normalized(match.hasMatch() ? match.captured(0) : lensModel);
+}
+
+// Searches the profile directories: a manifest's choice first, then every DCP and
+// LCP file. Stops at the first sign of cancellation and sets *interrupted, so that
+// an incomplete search is never cached.
+Selection searchProfiles(const QString &cameraMake, const QString &cameraModel,
+                         const QString &lensMake, const QString &lensModel,
+                         const QStringList &roots, const std::function<bool()> &cancelled,
+                         bool *interrupted)
+{
+    const auto stop = [&] {
+        if (!cancelled || !cancelled())
+            return false;
+        *interrupted = true;
+        return true;
+    };
+    Selection selection = selectionFromManifests(roots, cameraMake, cameraModel,
+                                                 lensMake, lensModel);
     if (!selection.dcpPath.isEmpty() || !selection.lcpPath.isEmpty())
         return selection;
     QStringList dcpFiles;
@@ -1836,6 +1932,8 @@ Selection findProfiles(const QString &cameraMake, const QString &cameraModel,
             continue;
         QDirIterator iterator(root, QDir::Files, QDirIterator::Subdirectories);
         while (iterator.hasNext()) {
+            if (stop())
+                return {};
             const QString path = iterator.next();
             const QString suffix = QFileInfo(path).suffix().toCaseFolded();
             if (suffix == QStringLiteral("dcp"))
@@ -1849,25 +1947,88 @@ Selection findProfiles(const QString &cameraMake, const QString &cameraModel,
     std::sort(dcpFiles.begin(), dcpFiles.end());
     std::sort(lcpFiles.begin(), lcpFiles.end());
 
-    for (const QString &path : dcpFiles) {
-        const auto profile = preparedDcp(path, nullptr);
-        if (profile && profile->matches(cameraMake, cameraModel, path)) {
-            selection.dcpPath = path;
+    // The files whose name carries the camera model, or the lens's focal range, are
+    // read first: the Adobe folder holds thousands of profiles (4,418 DCP and 3,633
+    // LCP here, 37 s to parse cold) and names each after its camera or lens. Every
+    // file is read only when none of those fits.
+    const QStringList namedDcp = namedAfter(dcpFiles, normalized(cameraModel));
+    for (const QStringList *candidates : std::initializer_list<const QStringList *>{&namedDcp, &dcpFiles}) {
+        for (const QString &path : *candidates) {
+            if (stop())
+                return {};
+            const auto profile = preparedDcp(path, nullptr);
+            if (profile && profile->matches(cameraMake, cameraModel, path)) {
+                selection.dcpPath = path;
+                break;
+            }
+        }
+        if (!selection.dcpPath.isEmpty())
             break;
+    }
+    const QStringList namedLcp = namedAfter(lcpFiles, lensNameKey(lensModel));
+    for (const QStringList *candidates : std::initializer_list<const QStringList *>{&namedLcp, &lcpFiles}) {
+        int bestLcpScore = 0;
+        for (const QString &path : *candidates) {
+            if (stop())
+                return {};
+            const auto profile = preparedLcp(path, nullptr);
+            if (!profile)
+                continue;
+            const int score = lcpMatchScore(*profile, cameraMake, cameraModel,
+                                            lensMake, lensModel);
+            if (score > bestLcpScore) {
+                selection.lcpPath = path;
+                bestLcpScore = score;
+            }
+        }
+        if (bestLcpScore > 0)
+            break;
+    }
+    return selection;
+}
+
+} // namespace
+
+Selection findProfiles(const QString &cameraMake, const QString &cameraModel,
+                       const QString &lensMake, const QString &lensModel,
+                       const QStringList &profileDirectories,
+                       const std::function<bool()> &cancelled)
+{
+    bool interrupted = false;
+    if (!profileDirectories.isEmpty())
+        return searchProfiles(cameraMake, cameraModel, lensMake, lensModel, profileDirectories,
+                              cancelled, &interrupted);
+    static QMutex cacheMutex;
+    static QHash<QString, Selection> selectionCache;
+    const QStringList roots = defaultProfileDirectories();
+    const QString cacheKey = persistentSelectionKey(
+        cameraMake, cameraModel, lensMake, lensModel, roots);
+    {
+        QMutexLocker locker(&cacheMutex);
+        const auto cached = selectionCache.constFind(cacheKey);
+        if (cached != selectionCache.cend())
+            return cached.value();
+        Selection restored;
+        if (restorePersistentSelection(cacheKey, &restored)) {
+            selectionCache.insert(cacheKey, restored);
+            return restored;
         }
     }
-    int bestLcpScore = 0;
-    for (const QString &path : lcpFiles) {
-        const auto profile = preparedLcp(path, nullptr);
-        if (!profile)
-            continue;
-        const int score = lcpMatchScore(*profile, cameraMake, cameraModel,
-                                        lensMake, lensModel);
-        if (score > bestLcpScore) {
-            selection.lcpPath = path;
-            bestLcpScore = score;
-        }
+    // Searched without the lock: a first search can read thousands of files. It must
+    // not hold up the other photos' searches, nor leave a static mutex locked if the
+    // program ends meanwhile; two concurrent first searches only repeat the work.
+    const Selection selection = searchProfiles(cameraMake, cameraModel, lensMake, lensModel, roots,
+                                               cancelled, &interrupted);
+    if (interrupted)
+        return {};
+    if (qEnvironmentVariableIsSet("IPR_LOG_RAW_TIMING")) {
+        qInfo().noquote()
+            << QStringLiteral("IPR profile selection cache | storing | dcp=%1 | lcp=%2")
+                   .arg(selection.dcpPath, selection.lcpPath);
     }
+    QMutexLocker locker(&cacheMutex);
+    storePersistentSelection(cacheKey, selection);
+    selectionCache.insert(cacheKey, selection);
     return selection;
 }
 
@@ -1884,6 +2045,20 @@ DcpWorkingContext sharedCopy(const DcpWorkingContext &context)
     copy.capture = context.capture;
     copy.lensOptions = context.lensOptions;
     return copy;
+}
+
+double autoBlackLevel(std::optional<double> sceneLuminance)
+{
+    if (!sceneLuminance || !std::isfinite(*sceneLuminance) || *sceneLuminance < 0.0)
+        return AutoBlackRenderLevel;
+    return AutoBlackRenderLevel * std::min(1.0, std::sqrt(*sceneLuminance / AutoBlackSceneReference));
+}
+
+std::optional<double> autoBlackSceneLuminance(const QString &profilePath, const ipr::Image &cameraRgb,
+                                              double whiteBalanceKelvin)
+{
+    const auto profile = preparedDcp(profilePath, nullptr);
+    return profile ? profile->sceneLuminance(cameraRgb, whiteBalanceKelvin) : std::nullopt;
 }
 
 bool applyDcp(const QString &fileName, ipr::Image &cameraRgb,

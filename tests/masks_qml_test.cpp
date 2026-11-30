@@ -64,11 +64,12 @@ void click(QQuickItem *button)
     QCoreApplication::processEvents();
 }
 
-void mouse(QQuickWindow &window, QEvent::Type type, const QPointF &point, unsigned long &timestamp)
+void mouse(QQuickWindow &window, QEvent::Type type, const QPointF &point, unsigned long &timestamp,
+           Qt::MouseButton button = Qt::LeftButton)
 {
     QMouseEvent event(type, point, QPointF(window.mapToGlobal(point.toPoint())),
-                      type == QEvent::MouseMove ? Qt::NoButton : Qt::LeftButton,
-                      type == QEvent::MouseButtonRelease ? Qt::NoButton : Qt::MouseButtons(Qt::LeftButton),
+                      type == QEvent::MouseMove ? Qt::NoButton : button,
+                      type == QEvent::MouseButtonRelease ? Qt::NoButton : Qt::MouseButtons(button),
                       Qt::NoModifier);
     event.setTimestamp(timestamp);
     timestamp += 50;
@@ -370,6 +371,161 @@ int main(int argc, char **argv)
     settle();
     if (!check(shapeAt(editor, 0, 0).value(QStringLiteral("strokes")).toInt() == 0, "and not to a gradient")) return 1;
     if (!check(waitFor([&] { return !editor.busy(); }), "the preview settles at the end")) return 1;
+
+    // Tapered cones are real mask kinds, with editable widths and one edit per drag.
+    auto *newTriangle = named(panel, QStringLiteral("maskNew_triangle"));
+    auto *newTrapezoid = named(panel, QStringLiteral("maskNew_trapezoid"));
+    if (!check(newTriangle && newTrapezoid, "both cone presets are offered")) return 1;
+    click(newTriangle); settle();
+    if (!check(panel->property("tool").toString() == "triangle" &&
+               named(panel, "maskEndWidth")->isVisible() && !named(panel, "maskStartWidth")->isVisible(),
+               "triangle exposes its far width")) return 1;
+    const int triangleIndex = panel->property("selectedMask").toInt();
+    auto *diffusion = named(panel, QStringLiteral("maskDiffusion"));
+    if (!check(diffusion && diffusion->isVisible() &&
+               std::abs(diffusion->property("value").toDouble() - 70) < .01,
+               "new cones offer a default spot falloff")) return 1;
+    diffusion->setProperty("value", 95.0);
+    QMetaObject::invokeMethod(diffusion, "valueEdited", Q_ARG(double, 95.0));
+    settle();
+    if (!check(std::abs(shapeAt(editor, triangleIndex, 0).value("diffusion").toDouble() - .95) < .001,
+               "diffusion slider updates the recipe")) return 1;
+    overlay->setProperty("shape", shapeAt(editor, triangleIndex, 0)); settle();
+    if (!check(named(overlay,"maskHandle_start") && named(overlay,"maskHandle_endWidth") &&
+               !named(overlay,"maskHandle_startWidth"), "triangle handles")) return 1;
+    auto *widthHandle = named(overlay, "maskHandle_endWidth");
+    const auto widthAt = centreOf(widthHandle);
+    const int beforeWidthEdit = listening->property("edits").toInt();
+    mouse(window,QEvent::MouseButtonPress,widthAt,timestamp);
+    mouse(window,QEvent::MouseMove,widthAt+QPointF(-60,0),timestamp);
+    if (!check(listening->property("edits").toInt() == beforeWidthEdit, "width is previewed until release")) return 1;
+    mouse(window,QEvent::MouseButtonRelease,widthAt+QPointF(-60,0),timestamp);
+    if (!check(listening->property("edits").toInt() == beforeWidthEdit+1 &&
+               std::abs(listening->property("lastValues").toMap().value("endWidth").toDouble()-.6)<.02,
+               "width drag sends one normalized edit")) return 1;
+    click(newTrapezoid); settle();
+    const int trapezoidIndex = panel->property("selectedMask").toInt();
+    overlay->setProperty("shape", shapeAt(editor,trapezoidIndex,0)); settle();
+    if (!check(panel->property("tool").toString() == "trapezoid" &&
+               named(panel,"maskStartWidth")->isVisible() && named(overlay,"maskHandle_startWidth"),
+               "trapezoid exposes both widths")) return 1;
+    if (!check(waitFor([&] { return !editor.busy(); }), "cone preview settles")) return 1;
+
+    // Reordering commits on release, preserves the selected mask and supports both directions.
+    const QVariantList beforeOrder = editor.localMasks();
+    const int last = int(beforeOrder.size()) - 1;
+    const qsizetype historyBefore = editor.historySteps().size();
+    auto *drag = named(panel, "maskDrag_" + QString::number(last));
+    auto *firstDrag = named(panel, "maskDrag_0");
+    if (!check(drag && firstDrag, "reorder handles exist")) return 1;
+    const QPointF dragFrom = centreOf(drag), dragTo = centreOf(firstDrag);
+    mouse(window, QEvent::MouseButtonPress, dragFrom, timestamp);
+    mouse(window, QEvent::MouseMove, dragTo, timestamp);
+    if (!check(editor.localMasks() == beforeOrder, "drag does not edit before release")) return 1;
+    mouse(window, QEvent::MouseButtonRelease, dragTo, timestamp);
+    settle();
+    if (!check(waitFor([&] { return !editor.busy(); }) && editor.localMasks()[0] == beforeOrder[last] &&
+               panel->property("selectedMask").toInt() == 0 && editor.historySteps().size() == historyBefore + 1,
+               "drop moves the selected mask in one step")) return 1;
+    // Right-clicking the name opens the actual context menu, respecting list boundaries.
+    const auto rightAt = centreOf(named(panel, "maskSelect_0"));
+    mouse(window, QEvent::MouseButtonPress, rightAt, timestamp, Qt::RightButton);
+    mouse(window, QEvent::MouseButtonRelease, rightAt, timestamp, Qt::RightButton);
+    settle();
+    auto *menu = panelObject->findChild<QObject *>(QStringLiteral("maskOrderMenu"));
+    auto *forward = panelObject->findChild<QObject *>(QStringLiteral("maskMoveForward"));
+    auto *backward = panelObject->findChild<QObject *>(QStringLiteral("maskMoveBackward"));
+    if (!check(menu && forward && backward && menu->property("visible").toBool() &&
+               !forward->property("enabled").toBool() && backward->property("enabled").toBool(),
+               "context menu opens and disables movement above the first row")) return 1;
+    QMetaObject::invokeMethod(backward, "triggered");
+    QMetaObject::invokeMethod(menu, "close");
+    settle();
+    if (!check(waitFor([&] { return !editor.busy(); }) && editor.localMasks()[1] == beforeOrder[last] &&
+               panel->property("selectedMask").toInt() == 1, "context action moves behind and follows selection")) return 1;
+    editor.undo();
+    if (!check(waitFor([&] { return !editor.busy(); }) && editor.localMasks()[0] == beforeOrder[last],
+               "context movement can be undone")) return 1;
+
+    // The handles and inverse edit coordinates share the mask's creation frame.
+    overlay->setProperty("cropX", 0.0); overlay->setProperty("cropY", 0.0);
+    overlay->setProperty("cropWidth", 1.0); overlay->setProperty("cropHeight", 1.0);
+    panel->setProperty("selectedMask", 0);
+    editor.setGeometryValue(QStringLiteral("rotation"), 20);
+    settle();
+    overlay->setProperty("shape", panel->property("currentShape"));
+    settle();
+    auto *startHandle = named(overlay, QStringLiteral("maskHandle_start"));
+    if (!check(startHandle != nullptr, "anchored cone has its start handle")) return 1;
+    const auto anchored = panel->property("currentShape").toMap();
+    const auto frameForward = anchored.value("frameToCanvas").toList();
+    const auto point = anchored.value("start").toList();
+    const auto project = [](const QVariantList &m, double x, double y) {
+        const double w = m[6].toDouble()*x + m[7].toDouble()*y + m[8].toDouble();
+        return QPointF((m[0].toDouble()*x + m[1].toDouble()*y + m[2].toDouble())/w,
+                       (m[3].toDouble()*x + m[4].toDouble()*y + m[5].toDouble())/w);
+    };
+    const auto expected = project(frameForward, point[0].toDouble(), point[1].toDouble());
+    const auto actual = centreOf(startHandle);
+    if (!check(std::abs(actual.x()-(360+600*expected.x())) < .01 &&
+               std::abs(actual.y()-400*expected.y()) < .01, "handle follows the geometry projection")) return 1;
+    mouse(window, QEvent::MouseButtonPress, actual, timestamp);
+    mouse(window, QEvent::MouseMove, actual+QPointF(20,10), timestamp);
+    mouse(window, QEvent::MouseButtonRelease, actual+QPointF(20,10), timestamp);
+    const auto editedStart = listening->property("lastValues").toMap().value("start").toList();
+    const auto inverse = anchored.value("canvasToFrame").toList();
+    const auto expectedEdit = project(inverse, expected.x()+20.0/600, expected.y()+10.0/400);
+    if (!check(editedStart.size()==2 && std::abs(editedStart[0].toDouble()-expectedEdit.x()) < .01 &&
+               std::abs(editedStart[1].toDouble()-expectedEdit.y()) < .01,
+               "drag edits return through the inverse frame map")) return 1;
+    if (!check(waitFor([&] { return !editor.busy(); }), "geometry preview settles")) return 1;
+
+    QImage edgeImage(128, 84, QImage::Format_RGB888);
+    for (int y = 0; y < edgeImage.height(); ++y)
+        for (int x = 0; x < edgeImage.width(); ++x)
+            edgeImage.setPixelColor(x, y, x < 64 ? QColor(20, 30, 40) : QColor(130, 155, 190));
+    const QString edgePath = QDir(directory.path()).filePath(QStringLiteral("edge.png"));
+    if (!check(edgeImage.save(edgePath), "refinement fixture is saved")) return 1;
+    editor.loadImage(QUrl::fromLocalFile(edgePath));
+    const auto done = [&] { return !editor.busy() && !editor.maskRefinementBusy(); };
+    if (!check(waitFor(done), "refinement photo renders")) return 1;
+    auto *polygon = named(panel, QStringLiteral("maskNew_polygon"));
+    if (!check(polygon, "closed-contour creation is available")) return 1;
+    click(polygon);
+    const int refineMask = panel->property("selectedMask").toInt();
+    editor.setLocalMaskContour(refineMask, 0, {62.0 / 128, 0.0, 1.0, 0.0, 1.0, 1.0, 62.0 / 128, 1.0});
+    if (!check(waitFor(done), "a closed contour renders")) return 1;
+    auto *refine = named(panel, QStringLiteral("maskRefine"));
+    if (!check(refine && refine->isEnabled(), "a closed contour enables Affiner")) return 1;
+    click(refine);
+    if (!check(waitFor(done) && editor.maskRefinementPreview() == refineMask, "Affiner opens a proposal")) return 1;
+    auto *discard = named(panel, QStringLiteral("maskRefineCancel"));
+    auto *apply = named(panel, QStringLiteral("maskRefineApply"));
+    if (!check(discard && discard->isVisible() && apply && apply->isVisible(), "proposal offers Apply and Cancel")) return 1;
+    click(discard);
+    if (!check(waitFor(done) && editor.maskRefinementPreview() < 0, "Cancel discards the proposal")) return 1;
+    click(refine);
+    if (!check(waitFor(done) && apply->isEnabled(), "proposal is ready for Apply")) return 1;
+    click(apply);
+    if (!check(waitFor(done) && editor.maskRefinementPreview() < 0 &&
+               maskAt(editor, refineMask).value(QStringLiteral("shapes")).toList().size() == 2,
+               "Apply commits the refined shape")) return 1;
+
+    // Choosing an object (B6) without the detection model: refused, and the panel says why.
+    auto *objectMask = named(panel, QStringLiteral("maskNew_object"));
+    auto *objectBox = named(panel, QStringLiteral("maskObjectSelection"));
+    auto *objectHint = named(panel, QStringLiteral("maskObjectHint"));
+    if (!check(objectMask && objectBox && objectHint, "the panel offers a mask from an object")) return 1;
+    const int masksBefore = editor.localMasks().size();
+    click(objectMask);
+    QCoreApplication::processEvents();
+    if (!check(!panel->property("objectPicking").toBool() && objectBox->isVisible() &&
+               objectHint->property("text").toString().contains(QStringLiteral("préférences")) &&
+               editor.localMasks().size() == masksBefore,
+               "without the model, a mask from an object is refused with the reason")) return 1;
+    click(named(panel, QStringLiteral("maskObjectCancel")));
+    QCoreApplication::processEvents();
+    if (!check(!objectBox->isVisible(), "the reason can be dismissed")) return 1;
 
     std::cout << "masks panel: ok\n";
     return 0;

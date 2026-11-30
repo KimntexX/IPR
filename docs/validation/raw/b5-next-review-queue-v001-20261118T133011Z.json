@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-11-18T13:30:11.895887+00:00",
+  "source_catalog_sha256": "cb6e4c6788d67907f98f3fd895dea8d68a3e3d164b4adf858d98b07acd15f1b2",
+  "scope": "Proposed short review queue to diversify current one-photo references; not an automatic approval or sufficient training guarantee",
+  "selection_basis": "Existing manual drafts on four separate train sessions plus two preannotated validation photos from a different session, visually inspected before proposal",
+  "items": [
+    {
+      "case_id": "fac2d2e78e529b1fd70f",
+      "file": "IMG_4330.JPG",
+      "image": "C:\\Users\\victo\\Pictures\\Escalade\\Aldwin\\IMG_4330.JPG",
+      "split": "train",
+      "camera": "Canon EOS 60D",
+      "leakage_group": "Canon EOS 60D|2025-02-03",
+      "capture_id": "fb58f00b034aff63a1965570",
+      "instruction": "Vérifier la prise déjà tracée ; conserver une instance physique et préciser sa catégorie.",
+      "human_action_required": true,
+      "new_photo_required": false
+    },
+    {
+      "case_id": "7a1fa099a35305420080",
+      "file": "IMG_5870.JPG",
+      "image": "C:\\Users\\victo\\Pictures\\Italie\\IMG_5870.JPG",
+      "split": "train",
+      "camera": "Canon EOS 60D",
+      "leakage_group": "Canon EOS 60D|2025-05-29",
+      "capture_id": "6331f3c15a23edf2992f9aa1",
+      "instruction": "Relire le ciel déjà tracé, en suivant l’horizon et les limites visibles.",
+      "human_action_required": true,
+      "new_photo_required": false
+    },
+    {
+      "case_id": "f9a91953dd5591f5f717",
+      "file": "IMG_5882.JPG",
+      "image": "C:\\Users\\victo\\Pictures\\Italie\\IMG_5882.JPG",
+      "split": "train",
+      "camera": "Canon EOS 60D",
+      "leakage_group": "Canon EOS 60D|2025-05-31",
+      "capture_id": "131d57cf984a7b1a53cc2ae4",
+      "instruction": "Relire l’arbre déjà tracé ; préciser quelle végétation appartient à cet objet sans englober automatiquement tout le massif.",
+      "human_action_required": true,
+      "new_photo_required": false
+    },
+    {
+      "case_id": "4ef4e43679db9aeeee73",
+      "file": "IMG_3875.JPG",
+      "image": "C:\\Users\\victo\\Pictures\\Escalade\\Les_petites_ministres\\IMG_3875.JPG",
+      "split": "train",
+      "camera": "Canon EOS 60D",
+      "leakage_group": "Canon EOS 60D|2025-01-11",
+      "capture_id": "91c73b287612e2a7bc5a9cd5",
+      "instruction": "Reprendre la personne centrale entière visible : le vieux masque peut ne couvrir que son vêtement. Exclure les voisins.",
+      "human_action_required": true,
+      "new_photo_required": false
+    },
+    {
+      "case_id": "requested-6V1A0278-daaf915f84",
+      "file": "6V1A0278.png",
+      "image": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\requested-sources\\6V1A0278.png",
+      "split": "validation",
+      "camera": "Canon EOS R6 Mark III",
+      "leakage_group": "Canon EOS R6 Mark III|2026-08-23",
+      "capture_id": "4e63674a1877aefb76fc113f",
+      "instruction": "Relire le chien entier visible, sans laisse ni rocher ; conserver les parties cachées hors du masque.",
+      "human_action_required": true,
+      "new_photo_required": false
+    },
+    {
+      "case_id": "requested-6V1A0435-f9acf20e9e",
+      "file": "6V1A0435.png",
+      "image": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\requested-sources\\6V1A0435.png",
+      "split": "validation",
+      "camera": "Canon EOS R6 Mark III",
+      "leakage_group": "Canon EOS R6 Mark III|2026-08-23",
+      "capture_id": "77ad9056d3c6f68b159601cf",
+      "instruction": "Relire la personne visible sous le rocher, cheveux et vêtements inclus, sans inclure le rocher.",
+      "human_action_required": true,
+      "new_photo_required": false
+    }
+  ],
+  "limits": [
+    "Both validation photos share one session and are not independent groups.",
+    "The old human reference may only be clothing: body intent must be corrected, not automatically accepted.",
+    "Six photos are a practical first complement, not a statistically adequate generalist corpus.",
+    "Final test cases were excluded and their pixels not opened.",
+    "All sources stay in their existing partitions; no same-capture split or relabelling."
+  ]
+}

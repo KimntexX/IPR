@@ -1,0 +1,56 @@
+{
+    "schema_version":  1,
+    "created_utc":  "20261126T183345Z",
+    "hashes":  {
+                   "tests/study_guided_image_proposals.py":  "5ad788af831ffc737b9e4c4977838e2a85c27710a8f42eb33b92a69637ee071e",
+                   "docs/validation/raw/b5-guided-complete-masks-audit-result-v001-20261126T134544Z.json":  "1cac65c319ae888313d1b1f76cb7f0c32ff0db6c5dc2f0ae3399fd14a822a7a0",
+                   "docs/validation/raw/b5-guided-cutout-confirmation-plan-v001-20261124T124510Z.json":  "205648eb9d798760c40f5e883f0bcae76814283d566c3e53d30407948819aacf",
+                   "docs/validation/raw/b5-guided-cutout-user-gestures-result-v001-20261122T153915Z.json":  "ca278701e982b8a0dfc613490fb35c0dba68d977ad017ca6d82eb3cc7e2ca5fb",
+                   "build-patch_detection/native-refine-cmake/9539-diagnostic-rgb8.bin":  "c7e1548fde537595566e83c3ddb3e5e6f3c8e329fee57ba88ff795c9ae7edbb7",
+                   "build-patch_detection/native-refine-cmake/9539-diagnostic-guide.bin":  "edd77b7bf95f42d682cdb09bead8b9f07fe04535408776524a30ee3aee989d9d",
+                   "build-patch_detection/native-refine-cmake/9539-arm-reference-draft.png":  "575bbed66705fb099ae66c1117fe52e8d66da7c64c70210858bf9ab8adbd6e74",
+                   "build-patch_detection/models/sam2.1_hiera_large.pt":  "2647878d5dfa5098f2f8649825738a9345572bae2d4350a2468587ece47dd318",
+                   "build-patch_detection/venv-cuda/Lib/site-packages/sam2/automatic_mask_generator.py":  "b888136cfcd40f04aedcfccf56516f778038414ba9ae2bd41b3725a04ca89cc3",
+                   "tests/study_guided_occlusion_brackets.py":  "0483135a5b90dfd3d0935e48471500c26b337ebe37bce34833e63dfaeb4e3644",
+                   "tests/study_guided_sam_details.py":  "078c6ab4ce9a07c050a7b2545a24504bb34da8c1cbff2db1047c8cb4353c2f52",
+                   "tests/study_guided_cutout_cnn.py":  "0d2aa5ea785c0329a359d708655c9c929f1642a5d6e847a29b3a0763906ab99a",
+                   "tests/study_guided_region_evidence.py":  "72c003927d482ce6d037c940831612b2f0734087cacfbeb9ef8e4015fc9f3c46",
+                   "docs/validation/raw/b5-guided-image-proposals-plan-v001-20261126T182959Z.json":  "a5d7abf85fa58756dfaa7898b00101154bb6a0f4e145959e10b718c566437801",
+                   "docs/validation/raw/b5-guided-image-proposals-result-v001-20261126T182959Z.json":  "b583efad9ad41b32a77275d85f6cebe4620ebafc5abffe27b667b380bcd09b4f",
+                   "docs/validation/raw/b5-guided-sam-weak-native-result-v001-20261126T132332Z.json":  "1ce0b24470ac7b07f39a65e75bc3c776fd4c6b1b7fb5594d7218543f29666085",
+                   "tests/study_guided_sam_weak_native.py":  "913ec05cb8ffee3d2e5ba604d314c383072f403dcee7574bb11d8df52a3c383b"
+               },
+    "confirmation":  "docs/validation/raw/b5-guided-cutout-confirmation-plan-v001-20261124T124510Z.json",
+    "historical":  "docs/validation/raw/b5-guided-cutout-user-gestures-result-v001-20261122T153915Z.json",
+    "diagnostic":  {
+                       "crop":  [
+                                    1980,
+                                    1540,
+                                    4200,
+                                    3070
+                                ],
+                       "view":  [
+                                    2380,
+                                    1820,
+                                    3986,
+                                    2800
+                                ],
+                       "rgb":  "build-patch_detection/native-refine-cmake/9539-diagnostic-rgb8.bin",
+                       "guide":  "build-patch_detection/native-refine-cmake/9539-diagnostic-guide.bin",
+                       "ipr":  "build-patch_detection/native-refine-cmake/9539-diagnostic-ipr.bin"
+                   },
+    "draft":  "build-patch_detection/native-refine-cmake/9539-arm-reference-draft.png",
+    "arm_focus_xyxy":  [
+                           115,
+                           105,
+                           605,
+                           533
+                       ],
+    "side":  768,
+    "points":  12,
+    "max_seconds":  1000,
+    "weights":  "build-patch_detection/models/sam2.1_hiera_large.pt",
+    "audit_result":  "docs/validation/raw/b5-guided-complete-masks-audit-result-v001-20261126T134544Z.json",
+    "selection":  "Reproduce automatic regions and the original weak guided mask. Label only very-overlapping proposal cores or near-exclusive background, and apply signed evidence within 96px of weak boundary. No reference used in model. Development only.",
+    "band":  96
+}

@@ -13,6 +13,7 @@
 #include <cmath>
 #include <iostream>
 #include <limits>
+#include <memory>
 
 using Retouch::Kind;
 using Retouch::Operation;
@@ -264,9 +265,175 @@ void boundsAndNames()
 
 } // namespace
 
+void geometryFollowing()
+{
+    const ipr::Size size(400,300);
+    auto scene = ipr::filled(size, ipr::Depth::F32, 3, .3);
+    auto object = scene.mutableView({112,112,16,16});
+    ipr::fill(object, .95);
+    // An identifiable source patch, away from the target and the borders.
+    for (int y=190; y<230; ++y)
+        for (int x=240; x<280; ++x) imagetest::at<ipr::Vec3f>(scene,y,x) = {.65f,.12f,.08f};
+    for (const auto kind : {Kind::Remove,Kind::Heal,Kind::Clone}) {
+        auto operation = dot(kind,.3f,.4f,.055f);
+        operation.source = {.35f,.3f};
+        auto reference = scene.clone();
+        check(Retouch::apply(reference,{operation})==0, "reference correction succeeds");
+        for (const int mode : {0,1,2,3,4}) {
+            Geometry::Settings geometry;
+            if (mode==0) geometry.rotation=19;
+            if (mode==1) geometry.quarterTurns=1;
+            if (mode==2) geometry.flipHorizontal=true;
+            if (mode==3) geometry.vertical=20;
+            if (mode==4) { geometry.aspect=15; geometry.horizontal=12; }
+            auto changed = Geometry::warpRgb(scene.clone(),geometry,Geometry::Quality::Preview);
+            const auto before=changed.clone();
+            const auto expected=Geometry::warpRgb(reference.clone(),geometry,Geometry::Quality::Preview);
+            check(Retouch::applyOnCanvas(changed,{operation},geometry,size)==0,"anchored correction succeeds");
+            const auto target=Geometry::toCanvas(geometry,size,{.3,.4});
+            const int x=int(target->x*changed.width()), y=int(target->y*changed.height());
+            const auto got=imagetest::at<ipr::Vec3f>(changed,y,x), want=imagetest::at<ipr::Vec3f>(expected,y,x);
+            check(std::abs(got[0]-want[0])<.04f && std::abs(got[1]-want[1])<.04f &&
+                  std::abs(got[2]-want[2])<.04f, "target and sampled source follow the photo");
+            const auto zone=Retouch::canvasCoverage(operation,geometry,size);
+            check(largestChangeOutside(before,changed,zone)==0,"pixels outside the projected correction are unchanged");
+        }
+    }
+    auto operation=dot(Kind::Clone,.3f,.4f,.04f);
+    operation.source={.35f,.3f}; operation.frame.rotation=17;
+    const auto targetInFrame=Geometry::toCanvas(operation.frame,size,{.3,.4});
+    const auto sourceInFrame=Geometry::toCanvas(operation.frame,size,{.65,.7});
+    operation.strokes[0].points[0]={float(targetInFrame->x),float(targetInFrame->y)};
+    operation.source={float(sourceInFrame->x-targetInFrame->x),float(sourceInFrame->y-targetInFrame->y)};
+    auto reset=scene.clone();
+    check(Retouch::applyOnCanvas(reset,{operation},{},size)==0 && imagetest::at<ipr::Vec3f>(reset,120,120)[1]<.2f,
+          "a correction created after rotation remains attached when geometry resets");
+    Operations bad{operation};bad[0].frame.rotation=std::numeric_limits<float>::quiet_NaN();
+    check(!Retouch::bound(bad),"nonfinite frame refused");
+    auto missingSource = ipr::filled(size,ipr::Depth::F32,3,.3);
+    auto empty = missingSource.mutableView({220,170,80,80}); ipr::fill(empty,0);
+    const auto unchanged = missingSource.clone();
+    auto copy = dot(Kind::Clone,.3f,.4f,.04f); copy.source={.35f,.3f};
+    check(Retouch::applyOnCanvas(missingSource,{copy},{},size)==1 &&
+          ipr::largestDifference(missingSource,unchanged)==0,"unavailable source is refused without a black patch");
+}
+
+// An object chosen by the detection model (B6), as U8 pixels covering a canvas of this size.
+std::shared_ptr<const ipr::Image> objectPixels(const ipr::Size &size, const ipr::Recti &box)
+{
+    ipr::Image pixels = ipr::Image::zeros(size, ipr::Depth::U8, 1);
+    for (int y = box.y; y < box.y + box.height; ++y)
+        for (int x = box.x; x < box.x + box.width; ++x)
+            pixels.mutableRow<std::uint8_t>(y)[x] = 255;
+    return std::make_shared<const ipr::Image>(std::move(pixels));
+}
+
+void zonesFromAnObject()
+{
+    // Widening: exact distances, then a fade over one pixel.
+    ipr::Image point = ipr::Image::zeros({41, 41}, ipr::Depth::F32, 1);
+    point.mutableRow<float>(20)[20] = 1.0f;
+    const ipr::Image kept = Retouch::widened(point, 0.0f);
+    check(imagetest::at<float>(kept, 20, 20) == 1.0f && imagetest::at<float>(kept, 20, 21) == 0.0f,
+          "a radius of 0 keeps the object as it is");
+    const ipr::Image wide = Retouch::widened(point, 5.0f);
+    check(imagetest::at<float>(wide, 20, 25) == 1.0f && imagetest::at<float>(wide, 24, 23) == 1.0f,
+          "within the radius, the zone is whole (distance 5 exactly)");
+    check(std::abs(imagetest::at<float>(wide, 24, 24) - float(6.0 - std::sqrt(32.0))) < 1e-5f,
+          "just beyond, it fades with the distance");
+    check(imagetest::at<float>(wide, 20, 26) == 0.0f && imagetest::at<float>(wide, 0, 0) == 0.0f,
+          "one pixel beyond, nothing");
+    check(Retouch::widened(ipr::Image::zeros({4, 4}, ipr::Depth::U8, 1), 2.0f).empty() &&
+          Retouch::widened(point, std::numeric_limits<float>::quiet_NaN()).empty(),
+          "a coverage of another type, or a radius that is not a number, gives nothing");
+
+    // A removal whose zone is the object, widened by its margin, at any resolution.
+    const ipr::Size size(800, 500);
+    const ipr::Image clean = grainy(size, 11);
+    ipr::Image scene = clean.clone();
+    const ipr::Recti spot(380, 230, 40, 40);
+    {
+        ipr::Image object = scene.mutableView(spot);
+        ipr::fill(object, 0.95);
+    }
+    Operation byObject;
+    byObject.kind = Kind::Remove;
+    byObject.objectAsset = QString(64, QLatin1Char('c'));
+    byObject.objectMargin = 0.01f;   // 8 pixels on this canvas
+    byObject.objectPixels = objectPixels({400, 250}, {190, 115, 20, 20});
+    check(Retouch::hasZone(byObject) && Retouch::active({byObject}) && !Retouch::objectMissing({byObject}),
+          "an object with its pixels is a zone");
+    const ipr::Image zone = Retouch::coverage(byObject, size);
+    check(!zone.empty() && imagetest::at<float>(zone, 250, 400) == 1.0f && imagetest::at<float>(zone, 250, 374) == 1.0f,
+          "the zone covers the object and its margin");
+    check(imagetest::at<float>(zone, 250, 368) == 0.0f && imagetest::at<float>(zone, 100, 100) == 0.0f,
+          "and nothing beyond the margin");
+    ipr::Image result = scene.clone();
+    check(Retouch::apply(result, {byObject}) == 0, "the object is removed");
+    check(largestChangeOutside(scene, result, zone) == 0.0, "nothing changes outside its zone");
+    check(ipr::meanOf(imagetest::absoluteDifference(result.copy(spot), clean.copy(spot)))[1] < 0.03,
+          "the scene continues where the object was");
+
+    // With strokes, the zone is both.
+    Operation both = byObject;
+    LocalAdjustments::BrushStroke stroke;
+    stroke.size = 0.03f;
+    stroke.points.emplace_back(0.2f, 0.2f);
+    both.strokes.push_back(stroke);
+    const ipr::Image union_ = Retouch::coverage(both, size);
+    check(imagetest::at<float>(union_, 100, 160) > 0.9f && imagetest::at<float>(union_, 250, 400) == 1.0f,
+          "strokes and object make one zone");
+
+    // Lost pixels: nothing is done, and the loss is reported.
+    Operation lost = byObject;
+    lost.objectPixels.reset();
+    ipr::Image untouched = scene.clone();
+    check(!Retouch::hasZone(lost) && !Retouch::active({lost}) && Retouch::objectMissing({lost}) &&
+          Retouch::apply(untouched, {lost}) == 0 && ipr::largestDifference(untouched, scene) == 0.0,
+          "an object without its pixels does nothing and is reported missing");
+    Operations attached{lost, lost, dot(Kind::Remove, 0.5f, 0.5f, 0.05f)};
+    check(Retouch::objectAssets(attached).size() == 1, "an asset is listed once");
+    Retouch::attachObjectPixels(attached, [&](const QString &name) {
+        return name == byObject.objectAsset ? byObject.objectPixels : nullptr;
+    });
+    check(attached[0].objectPixels && attached[1].objectPixels && !attached[2].objectPixels &&
+          !Retouch::objectMissing(attached), "the pixels are attached by the asset's name");
+    Retouch::attachObjectPixels(attached, [](const QString &) {
+        return std::make_shared<const ipr::Image>(ipr::Image::zeros({4, 4}, ipr::Depth::U8, 3));
+    });
+    check(Retouch::objectMissing(attached), "pixels of another type count as lost");
+
+    // Bounds, equality, key and description.
+    Operations bounded{byObject};
+    bounded[0].objectMargin = 1.0f;
+    check(Retouch::bound(bounded) && bounded[0].objectMargin == 0.05f, "the margin is brought back to its range");
+    bounded[0].objectMargin = std::numeric_limits<float>::infinity();
+    check(!Retouch::bound(bounded), "a margin that is not finite is refused");
+    bounded[0].objectMargin = 0.01f;
+    bounded[0].objectAsset = QStringLiteral("../mask.png");
+    check(!Retouch::bound(bounded), "an asset name that is not a SHA-256 is refused");
+    Operation wider = byObject;
+    wider.objectMargin = 0.02f;
+    check(!(wider == byObject), "the margin is part of the retouch");
+    const auto keyOf = [](const Operations &value) {
+        QByteArray bytes;
+        QDataStream stream(&bytes, QIODevice::WriteOnly);
+        Retouch::appendKey(stream, value);
+        return bytes;
+    };
+    check(!keyOf({byObject}).isEmpty() && keyOf({byObject}) != keyOf({wider}), "the key follows the margin");
+    const QVariantMap entry = Retouch::describe({byObject, lost}).at(0).toMap();
+    const QVariantMap missing = Retouch::describe({byObject, lost}).at(1).toMap();
+    check(entry.value(QStringLiteral("object")).toBool() && !entry.value(QStringLiteral("missing")).toBool() &&
+          missing.value(QStringLiteral("missing")).toBool(), "the panel reads the object and its loss");
+    check(std::abs(entry.value(QStringLiteral("centerX")).toDouble() - 0.5) < 0.01 &&
+          std::abs(entry.value(QStringLiteral("centerY")).toDouble() - 0.5) < 0.01, "and its centre");
+}
+
 int main(int argc, char **argv)
 {
     QCoreApplication application(argc, argv);
+    geometryFollowing();
     removingAnObject();
     previewAndExportAgree();
     cloneAndHeal();
@@ -274,6 +441,7 @@ int main(int argc, char **argv)
     emptyZonesAreRespected();
     tooMuchIsRefused();
     boundsAndNames();
+    zonesFromAnObject();
     if (failures == 0)
         std::cout << "retouch: ok\n";
     return failures == 0 ? 0 : 1;

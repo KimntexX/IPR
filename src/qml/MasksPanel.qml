@@ -5,7 +5,7 @@ import QtQuick.Layouts
 
 // The Masks tab: every value goes through the engine (editor.*LocalMask*), which bounds it and
 // answers through editor.localMasks. A mask is a zone with its own values of the settings,
-// added to the global ones: masks have neither order nor blend mode.
+// added to the global ones: list order organizes masks, without compositing blend modes.
 Item {
     id: root
     objectName: "masksPanel"
@@ -20,18 +20,88 @@ Item {
     property int selectedShape: 0
     readonly property var currentMask: selectedMask >= 0 && selectedMask < masks.length ? masks[selectedMask] : null
     readonly property var currentShape: currentMask && selectedShape >= 0 && selectedShape < currentMask.shapes.length
-                                        ? currentMask.shapes[selectedShape] : null
+                                        ? Object.assign({}, currentMask.shapes[selectedShape], {
+                                            frameToCanvas: currentMask.frameToCanvas,
+                                            canvasToFrame: currentMask.canvasToFrame,
+                                            frameAspect: currentMask.frameAspect }) : null
     readonly property string tool: currentShape ? currentShape.kind : ""
+    // Choosing an object by clicks (B6): the engine analyses the canvas, answers each click and
+    // shows the object as the mask's zone; nothing changes before Valider.
+    readonly property bool objectPicking: editor.objectSelectionTarget === "mask"
+    property var objectClicks: []      // the markers: [x, y, positive] on the selection's canvas
+    property int objectMask: -1        // -1: a new mask
+    property string objectCombine: "add"
+    readonly property var objectShape: {
+        const target = objectMask >= 0 && objectMask < masks.length ? masks[objectMask] : null
+        return { kind: "objectClick", clicks: objectClicks,
+                 frameToCanvas: target ? target.frameToCanvas : undefined,
+                 canvasToFrame: target ? target.canvasToFrame : undefined,
+                 frameAspect: target ? target.frameAspect : undefined }
+    }
+    // What the viewport shows: the clicks while an object is chosen, otherwise the shape in hand.
+    readonly property var overlayShape: objectPicking ? objectShape : currentShape
+    readonly property bool refinementBusy: editor.maskRefinementBusy === true
+    readonly property bool refinementPreview: currentMask && editor.maskRefinementPreview === selectedMask
     // The next stroke's brush: a tool, not part of the recipe.
     property real brushSize: 0.05
     property real brushFeather: 0.5
     property real brushFlow: 1
     property alias showZone: zoneCheck.checked
     property bool syncing: false
+    property int draggedMask: -1
+    property int dropMask: -1
+
+    function moveMask(from, to) {
+        const selected = selectedMask
+        const shape = selectedShape
+        if (!editor.moveLocalMask(from, to))
+            return
+        if (selected === from)
+            selectedMask = to
+        else if (from < selected && selected <= to)
+            selectedMask = selected - 1
+        else if (to <= selected && selected < from)
+            selectedMask = selected + 1
+        selectedShape = shape
+    }
+
+    function updateDrop(y) {
+        let distance = Infinity
+        dropMask = -1
+        for (let i = 0; i < maskRows.count; ++i) {
+            const row = maskRows.itemAt(i)
+            const delta = row ? Math.abs(y - row.mapToItem(root, 0, row.height / 2).y) : Infinity
+            if (delta < distance) {
+                distance = delta
+                dropMask = i
+            }
+        }
+    }
+
+    AppMenu {
+        id: orderMenu
+        parent: scroll
+        objectName: "maskOrderMenu"
+        property int maskIndex: -1
+        ActionMenuItem {
+            objectName: "maskMoveForward"
+            text: qsTr("Passer devant")
+            enabled: orderMenu.maskIndex > 0 && orderMenu.maskIndex < root.masks.length
+            onTriggered: root.moveMask(orderMenu.maskIndex, orderMenu.maskIndex - 1)
+        }
+        ActionMenuItem {
+            objectName: "maskMoveBackward"
+            text: qsTr("Passer derrière")
+            enabled: orderMenu.maskIndex >= 0 && orderMenu.maskIndex < root.masks.length - 1
+            onTriggered: root.moveMask(orderMenu.maskIndex, orderMenu.maskIndex + 1)
+        }
+    }
 
     readonly property var kinds: [
         { key: "brush", label: qsTr("Pinceau") }, { key: "linear", label: qsTr("Dégradé linéaire") },
-        { key: "radial", label: qsTr("Dégradé radial") }, { key: "luminanceRange", label: qsTr("Plage") }
+        { key: "radial", label: qsTr("Dégradé radial") }, { key: "luminanceRange", label: qsTr("Plage") },
+        { key: "triangle", label: qsTr("Cône triangulaire") }, { key: "trapezoid", label: qsTr("Cône trapézoïdal") },
+        { key: "polygon", label: qsTr("Contour fermé") }, { key: "object", label: qsTr("Objet (IA)") }
     ]
     readonly property var combinations: [
         { key: "add", label: qsTr("Ajouter") }, { key: "subtract", label: qsTr("Soustraire") },
@@ -64,7 +134,48 @@ Item {
             { key: "sharpening", label: qsTr("Netteté"), low: -200, high: 200, step: 1, digits: 0 } ] }
     ]
 
+    function chooseObject(mask, combine) {
+        objectClicks = []
+        objectMask = mask
+        objectCombine = combine
+        editor.beginObjectSelection(mask)
+    }
+
+    function applyObjectClick(x, y, positive) {
+        if (!objectPicking)
+            return
+        objectClicks = objectClicks.concat([[x, y, positive]])
+        editor.addObjectSelectionClick(x, y, positive)
+    }
+
+    function undoObjectClick() {
+        objectClicks = objectClicks.slice(0, -1)
+        editor.undoObjectSelectionClick()
+    }
+
+    function validateObject() {
+        const index = editor.applyObjectSelection(objectCombine)
+        objectClicks = []
+        if (index < 0)
+            return
+        selectedMask = index
+        Qt.callLater(function () {
+            if (root.currentMask)
+                root.selectedShape = root.currentMask.shapes.length - 1
+        })
+    }
+
+    function cancelObject() {
+        objectClicks = []
+        editor.cancelObjectSelection()
+    }
+    onObjectPickingChanged: if (!objectPicking) objectClicks = []
+
     function addMask(kind) {
+        if (kind === "object") {
+            chooseObject(-1, "add")
+            return
+        }
         const index = editor.addLocalMask(kind)
         if (index >= 0) {
             selectedMask = index
@@ -79,6 +190,10 @@ Item {
     }
 
     function addShape(kind, combine) {
+        if (kind === "object") {
+            chooseObject(selectedMask, combine)
+            return
+        }
         const index = editor.addLocalMaskShape(selectedMask, kind, combine)
         if (index >= 0)
             selectedShape = index
@@ -88,6 +203,8 @@ Item {
     function applyStroke(points) {
         if (tool === "brush")
             editor.addLocalMaskStroke(selectedMask, selectedShape, points, brushSize, brushFeather, brushFlow)
+        else if (tool === "polygon")
+            editor.setLocalMaskContour(selectedMask, selectedShape, points)
     }
 
     function applyShape(values) {
@@ -108,6 +225,9 @@ Item {
         if (shape) {
             featherControl.value = shape.feather * 100
             angleControl.value = shape.angle
+            startWidthControl.value = shape.startWidth * 100
+            endWidthControl.value = shape.endWidth * 100
+            diffusionControl.value = shape.diffusion * 100
             rangeLowControl.value = shape.rangeLow * 100
             rangeHighControl.value = shape.rangeHigh * 100
             rangeFeatherControl.value = shape.rangeFeather * 100
@@ -137,7 +257,19 @@ Item {
         reload()
     }
     onMasksChanged: Qt.callLater(followEngine)
-    onSelectedMaskChanged: Qt.callLater(reload)
+    onSelectedMaskChanged: {
+        if ((refinementBusy || editor.maskRefinementPreview >= 0) && editor.cancelLocalMaskRefinement)
+            editor.cancelLocalMaskRefinement()
+        if (objectPicking && objectMask >= 0 && selectedMask !== objectMask)
+            cancelObject()
+        Qt.callLater(reload)
+    }
+    onVisibleChanged: {
+        if (!visible && (refinementBusy || editor.maskRefinementPreview >= 0) && editor.cancelLocalMaskRefinement)
+            editor.cancelLocalMaskRefinement()
+        if (!visible && objectPicking)
+            cancelObject()
+    }
     onSelectedShapeChanged: Qt.callLater(reload)
     Component.onCompleted: reload()
 
@@ -216,9 +348,53 @@ Item {
                 }
             }
 
+            // Choosing an object: what the model is doing, and the end of the choice.
+            ColumnLayout {
+                objectName: "maskObjectSelection"
+                Layout.fillWidth: true
+                spacing: 6
+                visible: root.objectPicking || (root.editor.objectSelectionMessage || "").length > 0
+                SectionNote {
+                    objectName: "maskObjectHint"
+                    text: !root.objectPicking ? (root.editor.objectSelectionMessage || "")
+                        : !root.editor.objectSelectionReady ? qsTr("Analyse de l'image par le modèle de détection…")
+                        : root.editor.objectSelectionMessage ? root.editor.objectSelectionMessage
+                        : root.objectClicks.length === 0
+                          ? qsTr("Cliquez sur l'objet. Clic droit ou Alt+clic : exclure une zone.")
+                          : qsTr("Complétez par d'autres clics, puis validez quand la zone affichée convient.")
+                }
+                RowLayout {
+                    Layout.fillWidth: true
+                    spacing: 4
+                    PreferenceButton {
+                        objectName: "maskObjectApply"
+                        Layout.fillWidth: true
+                        visible: root.objectPicking
+                        text: qsTr("Valider")
+                        enabled: root.editor.objectSelectionHasProposal === true && root.editor.objectSelectionBusy !== true
+                        onClicked: root.validateObject()
+                    }
+                    PreferenceButton {
+                        objectName: "maskObjectUndo"
+                        Layout.fillWidth: true
+                        visible: root.objectPicking
+                        text: qsTr("Annuler le clic")
+                        enabled: root.objectClicks.length > 0
+                        onClicked: root.undoObjectClick()
+                    }
+                    PreferenceButton {
+                        objectName: "maskObjectCancel"
+                        Layout.fillWidth: true
+                        text: root.objectPicking ? qsTr("Annuler") : qsTr("Fermer")
+                        onClicked: root.cancelObject()
+                    }
+                }
+            }
+
             // The masks of the photo. A row follows the count, not the values: a slider must not
             // rebuild the list, nor a click remove the button it runs in.
             Repeater {
+                id: maskRows
                 model: root.masks.length
                 RowLayout {
                     id: maskRow
@@ -227,6 +403,49 @@ Item {
                     objectName: "maskRow_" + index
                     Layout.fillWidth: true
                     spacing: 4
+                    TapHandler {
+                        acceptedButtons: Qt.RightButton
+                        onTapped: (eventPoint) => {
+                            orderMenu.maskIndex = maskRow.index
+                            orderMenu.popup(maskRow, eventPoint.position.x, eventPoint.position.y)
+                        }
+                    }
+                    Rectangle {
+                        Layout.preferredWidth: 22
+                        Layout.fillHeight: true
+                        color: root.dropMask === maskRow.index ? dragGlyph.palette.highlight : "transparent"
+                        radius: 3
+                        Label {
+                            id: dragGlyph
+                            anchors.centerIn: parent
+                            text: "⠿"
+                            color: root.textColor
+                        }
+                        MouseArea {
+                            objectName: "maskDrag_" + maskRow.index
+                            anchors.fill: parent
+                            preventStealing: true
+                            cursorShape: pressed ? Qt.ClosedHandCursor : Qt.OpenHandCursor
+                            property real pressY: 0
+                            onPressed: (mouse) => { pressY = mouse.y }
+                            onPositionChanged: (mouse) => {
+                                if (pressed && (root.draggedMask >= 0 || Math.abs(mouse.y - pressY) > 6)) {
+                                    root.draggedMask = maskRow.index
+                                    root.updateDrop(mapToItem(root, mouse.x, mouse.y).y)
+                                }
+                            }
+                            onReleased: {
+                                const from = root.draggedMask
+                                const to = root.dropMask
+                                root.draggedMask = -1
+                                root.dropMask = -1
+                                if (from >= 0 && to >= 0)
+                                    root.moveMask(from, to)
+                            }
+                            onCanceled: { root.draggedMask = -1; root.dropMask = -1 }
+                            Accessible.name: qsTr("Déplacer %1").arg(maskRow.modelData.name)
+                        }
+                    }
                     PreferenceCheckBox {
                         objectName: "maskVisible_" + maskRow.index
                         textColor: root.textColor
@@ -298,6 +517,42 @@ Item {
                     text: qsTr("Afficher la zone")
                     textColor: root.textColor
                 }
+                RowLayout {
+                    Layout.fillWidth: true
+                    PreferenceButton {
+                        objectName: "maskRefine"
+                        Layout.fillWidth: true
+                        visible: !root.refinementPreview && !root.refinementBusy &&
+                                 root.currentMask && typeof root.editor.canRefineLocalMask === "function"
+                        enabled: visible && !root.editor.busy && root.editor.canRefineLocalMask(root.selectedMask)
+                        text: qsTr("Affiner")
+                        onClicked: root.editor.refineLocalMask(root.selectedMask)
+                    }
+                    PreferenceButton {
+                        objectName: "maskRefineApply"
+                        Layout.fillWidth: true
+                        visible: root.refinementPreview
+                        text: qsTr("Appliquer")
+                        enabled: !root.editor.busy
+                        onClicked: root.editor.applyLocalMaskRefinement()
+                    }
+                    PreferenceButton {
+                        objectName: "maskRefineCancel"
+                        visible: root.refinementBusy || root.refinementPreview
+                        text: qsTr("Annuler")
+                        onClicked: root.editor.cancelLocalMaskRefinement()
+                    }
+                }
+                SectionNote {
+                    Layout.fillWidth: true
+                    visible: text.length > 0
+                    text: root.refinementBusy ? qsTr("Affinage du masque en cours…")
+                          : root.refinementPreview ? (root.editor.maskRefinementByModel
+                                                      ? qsTr("Aperçu de l’affinage par le modèle de détection")
+                                                      : qsTr("Aperçu de l’affinage"))
+                          : (root.editor.maskRefinementMessage || "")
+                    color: root.secondaryTextColor
+                }
                 AdjustmentControl {
                     id: opacityControl
                     objectName: "maskOpacity"
@@ -335,6 +590,10 @@ Item {
                             text: {
                                 const kind = root.kinds.find(k => k.key === shapeRow.modelData.kind)
                                 const combine = root.combinations.find(c => c.key === shapeRow.modelData.combine)
+                                if (shapeRow.modelData.kind === "rasterCorrection")
+                                    return qsTr("Affinage du contour")
+                                if (shapeRow.modelData.kind === "object" && shapeRow.modelData.missing)
+                                    return (shapeRow.index > 0 && combine ? combine.label + " : " : "") + qsTr("Objet introuvable")
                                 return (shapeRow.index > 0 && combine ? combine.label + " : " : "") + (kind ? kind.label : "")
                             }
                             onClicked: root.selectedShape = shapeRow.index
@@ -381,9 +640,12 @@ Item {
                 SectionNote {
                     objectName: "maskToolHint"
                     text: root.tool === "brush" ? qsTr("Peignez sur l'image.")
+                        : root.tool === "polygon" ? qsTr("Tracez un contour. Il se ferme quand vous relâchez.")
                         : root.tool === "linear" ? qsTr("Déplacez les deux poignées sur l'image : effet entier avant la première, aucun après la seconde.")
                         : root.tool === "radial" ? qsTr("Déplacez le centre et les bords sur l'image.")
-                        : root.tool === "luminanceRange" ? qsTr("Choisit les tons de l'image avant toute retouche.") : ""
+                        : root.tool === "triangle" || root.tool === "trapezoid" ? qsTr("Déplacez les extrémités pour orienter le cône et les poignées latérales pour l’élargir. Les largeurs sont relatives au grand côté de l’image.")
+                        : root.tool === "luminanceRange" ? qsTr("Choisit les tons de l'image avant toute retouche.")
+                        : root.tool === "object" ? qsTr("Zone choisie par le modèle de détection. Ajoutez, soustrayez ou intersectez une autre forme pour la corriger.") : ""
                 }
                 AdjustmentControl {
                     objectName: "maskBrushSize"
@@ -428,9 +690,45 @@ Item {
                     onValueEdited: root.brushFlow = value / 100
                 }
                 AdjustmentControl {
+                    id: startWidthControl
+                    objectName: "maskStartWidth"
+                    visible: root.tool === "trapezoid"
+                    textColor: root.textColor
+                    secondaryTextColor: root.secondaryTextColor
+                    label: qsTr("Largeur au départ (%)")
+                    minimumValue: 0; maximumValue: 800; resetValue: 12
+                    valueText: value.toFixed(1)
+                    adjustmentEnabled: root.currentShape !== null
+                    onValueEdited: root.sendShapeField("startWidth", value / 100)
+                }
+                AdjustmentControl {
+                    id: endWidthControl
+                    objectName: "maskEndWidth"
+                    visible: root.tool === "triangle" || root.tool === "trapezoid"
+                    textColor: root.textColor
+                    secondaryTextColor: root.secondaryTextColor
+                    label: qsTr("Largeur à l’arrivée (%)")
+                    minimumValue: 0; maximumValue: 800; resetValue: 40
+                    valueText: value.toFixed(1)
+                    adjustmentEnabled: root.currentShape !== null
+                    onValueEdited: root.sendShapeField("endWidth", value / 100)
+                }
+                AdjustmentControl {
+                    id: diffusionControl
+                    objectName: "maskDiffusion"
+                    visible: root.tool === "triangle" || root.tool === "trapezoid"
+                    textColor: root.textColor
+                    secondaryTextColor: root.secondaryTextColor
+                    label: qsTr("Diffusion du spot (%)")
+                    minimumValue: 0; maximumValue: 100; resetValue: 70
+                    valueText: Math.round(value)
+                    adjustmentEnabled: root.currentShape !== null
+                    onValueEdited: root.sendShapeField("diffusion", value / 100)
+                }
+                AdjustmentControl {
                     id: featherControl
                     objectName: "maskFeather"
-                    visible: root.tool === "radial"
+                    visible: root.tool === "radial" || root.tool === "triangle" || root.tool === "trapezoid"
                     textColor: root.textColor
                     secondaryTextColor: root.secondaryTextColor
                     label: qsTr("Contour progressif (%)")
@@ -495,6 +793,7 @@ Item {
                     id: invertedCheck
                     objectName: "maskInverted"
                     Layout.fillWidth: true
+                    visible: root.tool !== "rasterCorrection"
                     text: qsTr("Inverser")
                     textColor: root.textColor
                     onToggled: root.sendShapeField("inverted", checked)

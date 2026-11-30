@@ -1,0 +1,287 @@
+{
+  "schema_version": 1,
+  "data_version": "v001",
+  "campaign": "b5-d2-bench-preflight",
+  "created_utc": "2026-11-15T21:33:14.691391+00:00",
+  "base_commit": "01e87e5e103859f82f289c79cbf0b0907b72bcaa",
+  "dirty": true,
+  "sam2_source_commit": "2b90b9f5ceec907a1c18123530e92e794ad901a4",
+  "dependencies": [
+    "antlr4-python3-runtime==4.9.3",
+    "colorama==0.4.6",
+    "filelock==4.2.4",
+    "fsspec==2026.9.0",
+    "hydra-core==1.3.8",
+    "iopath==0.1.10",
+    "Jinja2==3.1.6",
+    "MarkupSafe==3.0.3",
+    "mpmath==1.3.0",
+    "networkx==3.7",
+    "numpy==2.5.4",
+    "omegaconf==2.3.1",
+    "packaging==26.3",
+    "pillow==13.0.0",
+    "portalocker==4.4.2",
+    "psutil==7.2.2",
+    "PyYAML==6.0.3",
+    "setuptools==78.1.0",
+    "sympy==1.14.0",
+    "torch==2.9.1+cpu",
+    "torchvision==0.24.1+cpu",
+    "tqdm==4.70.1",
+    "typing_extensions==4.16.0"
+  ],
+  "dependency_check": "pip check: no broken requirements",
+  "inventory": {
+    "rendered_jpeg_count": 1815,
+    "metadata_errors": 0,
+    "cameras": {
+      "Canon EOS R6 Mark III": 371,
+      "Canon EOS 60D": 1340,
+      "Canon EOS R7": 71,
+      "unknown": 33
+    },
+    "known_camera_capture_day_groups": 48,
+    "group_counts": [
+      {
+        "session": "Canon EOS 60D|2025-01-11",
+        "images": 287
+      },
+      {
+        "session": "Canon EOS 60D|2025-02-03",
+        "images": 81
+      },
+      {
+        "session": "Canon EOS 60D|2025-03-02",
+        "images": 168
+      },
+      {
+        "session": "Canon EOS 60D|2025-03-13",
+        "images": 26
+      },
+      {
+        "session": "Canon EOS 60D|2025-03-15",
+        "images": 174
+      },
+      {
+        "session": "Canon EOS 60D|2025-03-18",
+        "images": 74
+      },
+      {
+        "session": "Canon EOS 60D|2025-04-06",
+        "images": 57
+      },
+      {
+        "session": "Canon EOS 60D|2025-05-29",
+        "images": 2
+      },
+      {
+        "session": "Canon EOS 60D|2025-05-31",
+        "images": 13
+      },
+      {
+        "session": "Canon EOS 60D|2025-06-02",
+        "images": 6
+      },
+      {
+        "session": "Canon EOS 60D|2025-06-03",
+        "images": 77
+      },
+      {
+        "session": "Canon EOS 60D|2025-06-04",
+        "images": 35
+      },
+      {
+        "session": "Canon EOS 60D|2025-06-08",
+        "images": 43
+      },
+      {
+        "session": "Canon EOS 60D|2025-06-09",
+        "images": 18
+      },
+      {
+        "session": "Canon EOS 60D|2025-06-21",
+        "images": 3
+      },
+      {
+        "session": "Canon EOS 60D|2025-07-11",
+        "images": 23
+      },
+      {
+        "session": "Canon EOS 60D|2025-07-12",
+        "images": 9
+      },
+      {
+        "session": "Canon EOS 60D|2025-10-05",
+        "images": 2
+      },
+      {
+        "session": "Canon EOS 60D|2025-10-06",
+        "images": 14
+      },
+      {
+        "session": "Canon EOS 60D|2025-10-08",
+        "images": 29
+      },
+      {
+        "session": "Canon EOS 60D|2025-10-09",
+        "images": 29
+      },
+      {
+        "session": "Canon EOS 60D|2025-10-10",
+        "images": 3
+      },
+      {
+        "session": "Canon EOS 60D|2025-10-11",
+        "images": 3
+      },
+      {
+        "session": "Canon EOS 60D|2025-10-12",
+        "images": 20
+      },
+      {
+        "session": "Canon EOS 60D|2025-10-13",
+        "images": 25
+      },
+      {
+        "session": "Canon EOS 60D|2025-10-14",
+        "images": 12
+      },
+      {
+        "session": "Canon EOS 60D|2025-10-15",
+        "images": 29
+      },
+      {
+        "session": "Canon EOS 60D|2025-11-30",
+        "images": 21
+      },
+      {
+        "session": "Canon EOS 60D|2026-05-02",
+        "images": 6
+      },
+      {
+        "session": "Canon EOS 60D|2026-05-03",
+        "images": 12
+      },
+      {
+        "session": "Canon EOS 60D|2026-05-11",
+        "images": 19
+      },
+      {
+        "session": "Canon EOS 60D|2026-05-24",
+        "images": 3
+      },
+      {
+        "session": "Canon EOS 60D|2026-05-30",
+        "images": 4
+      },
+      {
+        "session": "Canon EOS 60D|2026-06-14",
+        "images": 11
+      },
+      {
+        "session": "Canon EOS 60D|2026-07-17",
+        "images": 2
+      },
+      {
+        "session": "Canon EOS R6 Mark III|2026-07-11",
+        "images": 5
+      },
+      {
+        "session": "Canon EOS R6 Mark III|2026-07-14",
+        "images": 2
+      },
+      {
+        "session": "Canon EOS R6 Mark III|2026-07-15",
+        "images": 9
+      },
+      {
+        "session": "Canon EOS R6 Mark III|2026-07-16",
+        "images": 6
+      },
+      {
+        "session": "Canon EOS R6 Mark III|2026-07-17",
+        "images": 7
+      },
+      {
+        "session": "Canon EOS R6 Mark III|2026-07-21",
+        "images": 91
+      },
+      {
+        "session": "Canon EOS R6 Mark III|2026-08-05",
+        "images": 16
+      },
+      {
+        "session": "Canon EOS R6 Mark III|2026-08-12",
+        "images": 30
+      },
+      {
+        "session": "Canon EOS R6 Mark III|2026-08-13",
+        "images": 5
+      },
+      {
+        "session": "Canon EOS R6 Mark III|2026-08-16",
+        "images": 10
+      },
+      {
+        "session": "Canon EOS R6 Mark III|2026-08-23",
+        "images": 125
+      },
+      {
+        "session": "Canon EOS R6 Mark III|2026-08-25",
+        "images": 65
+      },
+      {
+        "session": "Canon EOS R7|2025-09-13",
+        "images": 71
+      }
+    ],
+    "inventory_sha256": "8fe8f5a0dc114bc7343822b40ec41907b43abfe681a710c85698338959525542",
+    "selection": "First two distinct known camera/day groups per root; all exploratory; no test reserve",
+    "limits": [
+      "JPEG headers only, not RAW eligibility",
+      "Capture day is a conservative grouping proxy, not a scene identity annotation",
+      "Same-day groups merged across folders",
+      "Unknown EXIF excluded from pilot session selection"
+    ]
+  },
+  "tests": {
+    "click_bench": {
+      "passed": 11,
+      "failed": 0
+    },
+    "test_selection": {
+      "passed": 19,
+      "failed": 0
+    }
+  },
+  "runs": [
+    "b5-click-natural-v001-20261115T212714Z.json",
+    "b5-click-natural-v002-20261115T213014Z.json",
+    "b5-click-synthetic-v001-20261115T213113Z.json"
+  ],
+  "source_sha256": {
+    "tests/click_segmentation.py": "bb9c5c455bd97d2e3c3221a532c3a0f17a18a9422d206516839c320a4cd4b3e8",
+    "tests/segmentation_corpus.py": "cc8dd1b1c2b728ea770610d33f11c82cee891bc61a6fb72c507516029f4c1adf",
+    "tests/make_segmentation_fixtures.py": "0c7f7d84139b59c06dab05e414ae3f2bbea8f79e3c963a50aacefd120140c2f0",
+    "tests/test_click_segmentation.py": "0cf9b6ee6c93a8210e02628c55e081ec4bfee1fc125e676115bedd318d2fa340",
+    "tests/segmentation-requirements.txt": "c42d8d793326ac2cb84925f2bf90de4100ff041e52ddf5dc3c9963ee2015a150"
+  },
+  "observations": {
+    "observer": "Codex, local contact sheets at overview scale; not user acceptance or mask ground truth",
+    "dog_tree_sky": "Masks appear more local to the intended subject than the combined range witness",
+    "climber": "Highest-score mask selects clothing rather than the entire person; semantic granularity remains ambiguous",
+    "v001_prompt_errors": [
+      "paysage-1: click in water below lighthouse, initially mislabeled boat",
+      "italie-2: click on rock beside waterfall"
+    ],
+    "v002_corrections": "Both clicks corrected by viewing the input with a crosshair; no model parameter changes"
+  },
+  "decision": {
+    "D2_qualified": false,
+    "D3_started": false,
+    "reason": "Natural object annotations and an independent reserve still required. No fixed confidence/abstention gate yet."
+  },
+  "production_changed": false,
+  "images_uploaded": false
+}

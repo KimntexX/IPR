@@ -47,6 +47,22 @@ class GithubBuildTests(unittest.TestCase):
         with patch.object(build.platform,'system',return_value='Darwin'), patch.object(build.subprocess,'check_output',return_value='/opt/homebrew'), patch.dict(os.environ,QT_ROOT_DIR=''), self.assertRaises(ValueError):
             build.native_arguments()
 
+    def test_neural_option_adds_the_checked_assets_and_is_not_forwarded(self):
+        paths = {'sdk': Path('n/sdk'), 'model': Path('n/model/denoise.onnx'), 'segmentation': Path('n/segmentation')}
+        with patch.object(build.platform,'system',return_value='Windows'), patch.object(build,'native_arguments',return_value=[]),              patch('neural_assets.prepare',return_value=paths) as prepare, patch.object(build.subprocess,'call',return_value=0) as call:
+            self.assertEqual(build.main(['--action','all','--with-neural','--mode','standalone']),0)
+        prepare.assert_called_once()
+        command = call.call_args.args[0]
+        self.assertNotIn('--with-neural',command)
+        self.assertEqual(command[command.index('--neural-sdk-dir')+1],str(paths['sdk'].resolve()))
+        self.assertEqual(command[command.index('--neural-model')+1],str(paths['model'].resolve()))
+        self.assertIn('--cmake-arg=-DIPR_SEGMENTATION_MODEL_DIR='+str(paths['segmentation'].resolve()),command)
+
+    def test_neural_option_is_windows_only(self):
+        with patch.object(build.platform,'system',return_value='Linux'), patch.object(build.subprocess,'call') as call, self.assertRaises(ValueError):
+            build.main(['--with-neural'])
+        call.assert_not_called()
+
 
 if __name__ == '__main__':
     unittest.main()

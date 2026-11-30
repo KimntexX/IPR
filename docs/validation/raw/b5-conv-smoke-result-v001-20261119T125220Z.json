@@ -1,0 +1,454 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-11-19T12:53:09.022412+00:00",
+  "completion": "complete",
+  "error": null,
+  "plan_sha256": "4e763ecf8c6d3c02edccf6d92fb45648bbdd08f5383d1b278eb248c6938bca00",
+  "manifest_sha256": "6ee993b24615df5c22c9874bfa6d02247354232b638e39a8d8346653bc81c328",
+  "torch": "2.9.1+cpu",
+  "device": "cpu",
+  "code_sha256": {
+    "study_conv_segmentation_smoke.py": "fa7360a66b35f52e9667042be1f94bf3eea0e7241dd8b6094f3d8949692561ac",
+    "conv_segmentation_data.py": "42d32dd5d7f2d458bba15a8f17ae86406b3f6d900cb25ffffe3ee95ab6002532",
+    "prompted_conv_segmenter.py": "292c397adb3c85ef7994541bfa0a42cdeae764e2a846c138ab764f4ada478df1"
+  },
+  "training_started": true,
+  "completed_steps": 32,
+  "steps": [
+    {
+      "step": 1,
+      "object_id": "33536226166543998debc049940b32a2",
+      "capture_id": "91c73b287612e2a7bc5a9cd5",
+      "loss": 0.8044817447662354,
+      "wall_seconds": 20.640789700089954
+    },
+    {
+      "step": 2,
+      "object_id": "d0bf9702c3f647b682604f9d2f78774f",
+      "capture_id": "fb58f00b034aff63a1965570",
+      "loss": 0.8857953548431396,
+      "wall_seconds": 21.31620910007041
+    },
+    {
+      "step": 3,
+      "object_id": "04c7b10ece8b4a909735a961c6d8784d",
+      "capture_id": "4cacf00a6096b9cc6ccb6898",
+      "loss": 0.8799376487731934,
+      "wall_seconds": 21.966223500086926
+    },
+    {
+      "step": 4,
+      "object_id": "c8aa947bad5147fbbee68ba332e1a5a3",
+      "capture_id": "131d57cf984a7b1a53cc2ae4",
+      "loss": 0.8585011959075928,
+      "wall_seconds": 22.59482100000605
+    },
+    {
+      "step": 5,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "capture_id": "ea0b7e70f0b9cb4d6fa701a9",
+      "loss": 0.7721408605575562,
+      "wall_seconds": 23.24444460007362
+    },
+    {
+      "step": 6,
+      "object_id": "a5e86309355f460abd72a2cdab2c9f8e",
+      "capture_id": "867a077a1cc1e63730568d1f",
+      "loss": 0.7256351709365845,
+      "wall_seconds": 23.852172099985182
+    },
+    {
+      "step": 7,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "capture_id": "6331f3c15a23edf2992f9aa1",
+      "loss": 0.7663354873657227,
+      "wall_seconds": 24.493836599984206
+    },
+    {
+      "step": 8,
+      "object_id": "57cec77b30f4438daecc6868a2cf1dc8",
+      "capture_id": "08c0b7f7029896810c795473",
+      "loss": 0.5623743534088135,
+      "wall_seconds": 25.097434199997224
+    },
+    {
+      "step": 9,
+      "object_id": "57cec77b30f4438daecc6868a2cf1dc8",
+      "capture_id": "08c0b7f7029896810c795473",
+      "loss": 0.5492414236068726,
+      "wall_seconds": 25.741770600085147
+    },
+    {
+      "step": 10,
+      "object_id": "c8aa947bad5147fbbee68ba332e1a5a3",
+      "capture_id": "131d57cf984a7b1a53cc2ae4",
+      "loss": 0.8618326783180237,
+      "wall_seconds": 26.357454400043935
+    },
+    {
+      "step": 11,
+      "object_id": "a5e86309355f460abd72a2cdab2c9f8e",
+      "capture_id": "867a077a1cc1e63730568d1f",
+      "loss": 0.7031937837600708,
+      "wall_seconds": 26.965915400069207
+    },
+    {
+      "step": 12,
+      "object_id": "f66dad9727324e788bca2737b689d8cc",
+      "capture_id": "91c73b287612e2a7bc5a9cd5",
+      "loss": 0.753638744354248,
+      "wall_seconds": 27.575299600022845
+    },
+    {
+      "step": 13,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "capture_id": "ea0b7e70f0b9cb4d6fa701a9",
+      "loss": 0.8320935368537903,
+      "wall_seconds": 28.203229500097223
+    },
+    {
+      "step": 14,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "capture_id": "6331f3c15a23edf2992f9aa1",
+      "loss": 0.5865206718444824,
+      "wall_seconds": 28.863301500095986
+    },
+    {
+      "step": 15,
+      "object_id": "5ed07821a903454e828214d395f55ca8",
+      "capture_id": "4cacf00a6096b9cc6ccb6898",
+      "loss": 0.8709062337875366,
+      "wall_seconds": 29.488731799996458
+    },
+    {
+      "step": 16,
+      "object_id": "d0bf9702c3f647b682604f9d2f78774f",
+      "capture_id": "fb58f00b034aff63a1965570",
+      "loss": 0.8691210746765137,
+      "wall_seconds": 30.110096900025383
+    },
+    {
+      "step": 17,
+      "object_id": "f87236aa92ff4c7aa64ad2ec41d82ade",
+      "capture_id": "fb58f00b034aff63a1965570",
+      "loss": 0.8550397753715515,
+      "wall_seconds": 30.746824500034563
+    },
+    {
+      "step": 18,
+      "object_id": "c8aa947bad5147fbbee68ba332e1a5a3",
+      "capture_id": "131d57cf984a7b1a53cc2ae4",
+      "loss": 0.8656500577926636,
+      "wall_seconds": 31.38164720009081
+    },
+    {
+      "step": 19,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "capture_id": "6331f3c15a23edf2992f9aa1",
+      "loss": 0.586997926235199,
+      "wall_seconds": 31.9949537999928
+    },
+    {
+      "step": 20,
+      "object_id": "d8cb9b5f95d94a198ca73d0998ed00fd",
+      "capture_id": "4cacf00a6096b9cc6ccb6898",
+      "loss": 0.8622324466705322,
+      "wall_seconds": 32.606608400004916
+    },
+    {
+      "step": 21,
+      "object_id": "a5e86309355f460abd72a2cdab2c9f8e",
+      "capture_id": "867a077a1cc1e63730568d1f",
+      "loss": 0.7006736993789673,
+      "wall_seconds": 33.21701380005106
+    },
+    {
+      "step": 22,
+      "object_id": "57cec77b30f4438daecc6868a2cf1dc8",
+      "capture_id": "08c0b7f7029896810c795473",
+      "loss": 0.5480062961578369,
+      "wall_seconds": 33.83202710002661
+    },
+    {
+      "step": 23,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "capture_id": "ea0b7e70f0b9cb4d6fa701a9",
+      "loss": 0.823936402797699,
+      "wall_seconds": 34.450038400013
+    },
+    {
+      "step": 24,
+      "object_id": "028bffd6c10b48af98a61693dd07decf",
+      "capture_id": "91c73b287612e2a7bc5a9cd5",
+      "loss": 0.748510479927063,
+      "wall_seconds": 35.08775669999886
+    },
+    {
+      "step": 25,
+      "object_id": "57cec77b30f4438daecc6868a2cf1dc8",
+      "capture_id": "08c0b7f7029896810c795473",
+      "loss": 0.5500209331512451,
+      "wall_seconds": 35.76267440000083
+    },
+    {
+      "step": 26,
+      "object_id": "f66dad9727324e788bca2737b689d8cc",
+      "capture_id": "91c73b287612e2a7bc5a9cd5",
+      "loss": 0.7378961443901062,
+      "wall_seconds": 36.39491880009882
+    },
+    {
+      "step": 27,
+      "object_id": "02c0b87a2c784f3e81f5eb121a6ac5c6",
+      "capture_id": "867a077a1cc1e63730568d1f",
+      "loss": 0.7432446479797363,
+      "wall_seconds": 37.059500400093384
+    },
+    {
+      "step": 28,
+      "object_id": "acd3b81b59d84521889cb7338423884a",
+      "capture_id": "4cacf00a6096b9cc6ccb6898",
+      "loss": 0.8408686518669128,
+      "wall_seconds": 37.749751300085336
+    },
+    {
+      "step": 29,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "capture_id": "6331f3c15a23edf2992f9aa1",
+      "loss": 0.6130599975585938,
+      "wall_seconds": 38.390943200094625
+    },
+    {
+      "step": 30,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "capture_id": "ea0b7e70f0b9cb4d6fa701a9",
+      "loss": 0.8049649000167847,
+      "wall_seconds": 39.0695979000302
+    },
+    {
+      "step": 31,
+      "object_id": "f87236aa92ff4c7aa64ad2ec41d82ade",
+      "capture_id": "fb58f00b034aff63a1965570",
+      "loss": 0.8001815676689148,
+      "wall_seconds": 39.701999800046906
+    },
+    {
+      "step": 32,
+      "object_id": "c8aa947bad5147fbbee68ba332e1a5a3",
+      "capture_id": "131d57cf984a7b1a53cc2ae4",
+      "loss": 0.8012741804122925,
+      "wall_seconds": 40.33269599999767
+    }
+  ],
+  "trained_unique_objects": 15,
+  "validation": {
+    "initial": [
+      {
+        "object_id": "fcc2013564f94e37a39e92b1bbabc6c8",
+        "capture_id": "b8da9c4c0a215a5550e4cca0",
+        "leakage_group": "Canon EOS 60D|2025-07-12",
+        "intersection": 36503,
+        "union": 174592,
+        "iou_512_letterbox": 0.209076017228739
+      },
+      {
+        "object_id": "217ac1f15e754dada36d635423078413",
+        "capture_id": "b8da9c4c0a215a5550e4cca0",
+        "leakage_group": "Canon EOS 60D|2025-07-12",
+        "intersection": 92898,
+        "union": 174592,
+        "iou_512_letterbox": 0.5320862353372434
+      },
+      {
+        "object_id": "84faafc4fd7c4c46a2f9b97288f7ac9f",
+        "capture_id": "8d05c5e6c0e8062034249d52",
+        "leakage_group": "Canon EOS R6 Mark III|2026-07-14",
+        "intersection": 117437,
+        "union": 174592,
+        "iou_512_letterbox": 0.6726367760263929
+      },
+      {
+        "object_id": "0d39dd0bcfe54de4a24fa8e7c9a62959",
+        "capture_id": "8d05c5e6c0e8062034249d52",
+        "leakage_group": "Canon EOS R6 Mark III|2026-07-14",
+        "intersection": 806,
+        "union": 174592,
+        "iou_512_letterbox": 0.004616477272727273
+      },
+      {
+        "object_id": "c25a3f4d1f4a48c7b71cd046419c67ec",
+        "capture_id": "6f63f25f1558390a6a449e25",
+        "leakage_group": "Canon EOS R6 Mark III|2026-07-21",
+        "intersection": 4313,
+        "union": 174592,
+        "iou_512_letterbox": 0.02470330828445748
+      },
+      {
+        "object_id": "ba150247606548c2a710ff853abd5554",
+        "capture_id": "6f63f25f1558390a6a449e25",
+        "leakage_group": "Canon EOS R6 Mark III|2026-07-21",
+        "intersection": 16679,
+        "union": 174592,
+        "iou_512_letterbox": 0.09553129582111437
+      },
+      {
+        "object_id": "ed6daeb1af2043fcae0054604635aee7",
+        "capture_id": "6f63f25f1558390a6a449e25",
+        "leakage_group": "Canon EOS R6 Mark III|2026-07-21",
+        "intersection": 1319,
+        "union": 174592,
+        "iou_512_letterbox": 0.0075547562316715545
+      },
+      {
+        "object_id": "39ea193ae8b64449b15daf533c9bdb2b",
+        "capture_id": "6f63f25f1558390a6a449e25",
+        "leakage_group": "Canon EOS R6 Mark III|2026-07-21",
+        "intersection": 3330,
+        "union": 174592,
+        "iou_512_letterbox": 0.019073038856304986
+      },
+      {
+        "object_id": "5d2b5321773749fea7b1dc11d0812f6f",
+        "capture_id": "4e63674a1877aefb76fc113f",
+        "leakage_group": "Canon EOS R6 Mark III|2026-08-23",
+        "intersection": 22805,
+        "union": 174592,
+        "iou_512_letterbox": 0.13061881414956011
+      },
+      {
+        "object_id": "2f1e3fba01a44e84a9c0bdd11021b3d7",
+        "capture_id": "4e63674a1877aefb76fc113f",
+        "leakage_group": "Canon EOS R6 Mark III|2026-08-23",
+        "intersection": 60892,
+        "union": 174592,
+        "iou_512_letterbox": 0.3487674120234604
+      },
+      {
+        "object_id": "4f94db7a12a54b8898ff13effd14c791",
+        "capture_id": "77ad9056d3c6f68b159601cf",
+        "leakage_group": "Canon EOS R6 Mark III|2026-08-23",
+        "intersection": 23158,
+        "union": 174592,
+        "iou_512_letterbox": 0.13264067082111436
+      },
+      {
+        "object_id": "5fea99a528144d0fb14f1c0bf89a4ce7",
+        "capture_id": "77ad9056d3c6f68b159601cf",
+        "leakage_group": "Canon EOS R6 Mark III|2026-08-23",
+        "intersection": 6830,
+        "union": 174592,
+        "iou_512_letterbox": 0.03911977639296188
+      }
+    ],
+    "last": [
+      {
+        "object_id": "fcc2013564f94e37a39e92b1bbabc6c8",
+        "capture_id": "b8da9c4c0a215a5550e4cca0",
+        "leakage_group": "Canon EOS 60D|2025-07-12",
+        "intersection": 126,
+        "union": 37185,
+        "iou_512_letterbox": 0.003388463089955627
+      },
+      {
+        "object_id": "217ac1f15e754dada36d635423078413",
+        "capture_id": "b8da9c4c0a215a5550e4cca0",
+        "leakage_group": "Canon EOS 60D|2025-07-12",
+        "intersection": 388,
+        "union": 93239,
+        "iou_512_letterbox": 0.004161348791814584
+      },
+      {
+        "object_id": "84faafc4fd7c4c46a2f9b97288f7ac9f",
+        "capture_id": "8d05c5e6c0e8062034249d52",
+        "leakage_group": "Canon EOS R6 Mark III|2026-07-14",
+        "intersection": 0,
+        "union": 117530,
+        "iou_512_letterbox": 0.0
+      },
+      {
+        "object_id": "0d39dd0bcfe54de4a24fa8e7c9a62959",
+        "capture_id": "8d05c5e6c0e8062034249d52",
+        "leakage_group": "Canon EOS R6 Mark III|2026-07-14",
+        "intersection": 66,
+        "union": 899,
+        "iou_512_letterbox": 0.07341490545050056
+      },
+      {
+        "object_id": "c25a3f4d1f4a48c7b71cd046419c67ec",
+        "capture_id": "6f63f25f1558390a6a449e25",
+        "leakage_group": "Canon EOS R6 Mark III|2026-07-21",
+        "intersection": 81,
+        "union": 4625,
+        "iou_512_letterbox": 0.017513513513513514
+      },
+      {
+        "object_id": "ba150247606548c2a710ff853abd5554",
+        "capture_id": "6f63f25f1558390a6a449e25",
+        "leakage_group": "Canon EOS R6 Mark III|2026-07-21",
+        "intersection": 0,
+        "union": 16991,
+        "iou_512_letterbox": 0.0
+      },
+      {
+        "object_id": "ed6daeb1af2043fcae0054604635aee7",
+        "capture_id": "6f63f25f1558390a6a449e25",
+        "leakage_group": "Canon EOS R6 Mark III|2026-07-21",
+        "intersection": 14,
+        "union": 1631,
+        "iou_512_letterbox": 0.008583690987124463
+      },
+      {
+        "object_id": "39ea193ae8b64449b15daf533c9bdb2b",
+        "capture_id": "6f63f25f1558390a6a449e25",
+        "leakage_group": "Canon EOS R6 Mark III|2026-07-21",
+        "intersection": 0,
+        "union": 3642,
+        "iou_512_letterbox": 0.0
+      },
+      {
+        "object_id": "5d2b5321773749fea7b1dc11d0812f6f",
+        "capture_id": "4e63674a1877aefb76fc113f",
+        "leakage_group": "Canon EOS R6 Mark III|2026-08-23",
+        "intersection": 282,
+        "union": 22928,
+        "iou_512_letterbox": 0.01229937194696441
+      },
+      {
+        "object_id": "2f1e3fba01a44e84a9c0bdd11021b3d7",
+        "capture_id": "4e63674a1877aefb76fc113f",
+        "leakage_group": "Canon EOS R6 Mark III|2026-08-23",
+        "intersection": 123,
+        "union": 60915,
+        "iou_512_letterbox": 0.002019207091849298
+      },
+      {
+        "object_id": "4f94db7a12a54b8898ff13effd14c791",
+        "capture_id": "77ad9056d3c6f68b159601cf",
+        "leakage_group": "Canon EOS R6 Mark III|2026-08-23",
+        "intersection": 153,
+        "union": 23476,
+        "iou_512_letterbox": 0.006517294257965582
+      },
+      {
+        "object_id": "5fea99a528144d0fb14f1c0bf89a4ce7",
+        "capture_id": "77ad9056d3c6f68b159601cf",
+        "leakage_group": "Canon EOS R6 Mark III|2026-08-23",
+        "intersection": 34,
+        "union": 7144,
+        "iou_512_letterbox": 0.004759238521836506
+      }
+    ]
+  },
+  "wall_seconds": 42.95799160003662,
+  "peak_process_wset_bytes": 1429381120,
+  "checkpoint": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-receipt-20261119\\smoke-20261119T125220Z\\technical-last.pt",
+  "checkpoint_sha256": "1c6bc8c920e1f77183b394356516ab9a6438e54411efd4c0e3aa310f85c7e3c3",
+  "validation_used_for_selection": false,
+  "final_test_opened": false,
+  "limits": [
+    "Technical learning-pipeline check only, too few steps for quality/convergence conclusions",
+    "Validation IoU is on the 512 letterbox grid, not native and not comparable to earlier SAM scores",
+    "No hyperparameter or checkpoint selection from validation",
+    "Checkpoint is for diagnosis, no production integration"
+  ]
+}

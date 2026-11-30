@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "measured_at_utc": "2026-11-24T19:51:27Z",
+  "source": {
+    "name": "6V1A9539.CR3",
+    "sha256": "8f97ae28841779db992572f31e4de7482c9bd123eaa4bee79967a6be74d631bf",
+    "oriented_size_px": [4639, 6959]
+  },
+  "sidecar": {
+    "format": 14,
+    "sha256": "90924a74fdfd96298c5027694005e1cae4fde5b2b7d05db004d73fa26de14b0f",
+    "mask_index": 0,
+    "shape_order": ["brush", "rasterCorrection"],
+    "geometry": "identity"
+  },
+  "method": "Read the user's saved sidecar with iprSidecarDump and count the inclusion and exclusion lengths in the stored sparse raster runs.",
+  "git_base": "93b9c02",
+  "working_tree_build": true,
+  "brush": {
+    "strokes": 2,
+    "points_per_stroke": [1376, 3252],
+    "radius_fraction_of_long_side": 0.022,
+    "radius_source_px": 153.098,
+    "feather": 0.5,
+    "flow": 1,
+    "isolated_stroke_feather_width_source_px": 76.549
+  },
+  "refinement": {
+    "band_radius_source_px": 12,
+    "bounds_xywh_source_px": [1612, 1168, 1456, 3578],
+    "encoded_runs": 294,
+    "added_pixels": 578,
+    "removed_pixels": 15,
+    "total_changed_pixels": 593
+  },
+  "visual_observation": "The user's screenshot shows a feathered halo on the wall and partially desaturated fingers. There is no reference mask for this gesture in this audit, so contour accuracy and before/after visual improvement were not quantified."
+}

@@ -1,0 +1,1594 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-11-26T14:00:29.727523+00:00",
+  "plan_sha256": "ee0880c359c621eb6e10500966ab284859083ec15b58a37bbcc1254171af4b32",
+  "records": {
+    "current": [
+      {
+        "object_id": "8dfed64e452462e93d03daeb30dc4288",
+        "guide": "paint",
+        "truth_sha256": "907c21296f097207489f1da4e36b85526a374b0c5ec9cad754ee49afc3677ebc",
+        "image": "IMG_8658.jpg",
+        "gesture_sha256": "c3878a56cc93dded8cc3c81a891835e223b1099e5209a2bc47f90b86ccccc4d1",
+        "before": {
+          "false_added": 89286,
+          "missing": 60504
+        },
+        "variants": {
+          "guide": {
+            "false_added": 89286,
+            "missing": 60504,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          },
+          "remove_lit_holes": {
+            "false_added": 89286,
+            "missing": 60504,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          },
+          "silhouette_near": {
+            "false_added": 89286,
+            "missing": 60504,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          }
+        },
+        "gate": {
+          "applied": false,
+          "geometry": {
+            "fraction": 0.169059010363083,
+            "substantial_frame_edges": 0
+          },
+          "reason": "geometry"
+        }
+      },
+      {
+        "object_id": "8dfed64e452462e93d03daeb30dc4288",
+        "guide": "trace",
+        "truth_sha256": "907c21296f097207489f1da4e36b85526a374b0c5ec9cad754ee49afc3677ebc",
+        "image": "IMG_8658.jpg",
+        "gesture_sha256": "e2e1017e9f2ca87324d3038fe962fa173de3b862ede6a81ddcc8dea343aa425c",
+        "before": {
+          "false_added": 108136,
+          "missing": 38848
+        },
+        "variants": {
+          "guide": {
+            "false_added": 108136,
+            "missing": 38848,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          },
+          "remove_lit_holes": {
+            "false_added": 108136,
+            "missing": 38848,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          },
+          "silhouette_near": {
+            "false_added": 108136,
+            "missing": 38848,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          }
+        },
+        "gate": {
+          "applied": false,
+          "geometry": {
+            "fraction": 0.17126542986611226,
+            "substantial_frame_edges": 0
+          },
+          "reason": "geometry"
+        }
+      },
+      {
+        "object_id": "449e3df23e8d25b2084680a11b5ee87b",
+        "guide": "paint",
+        "truth_sha256": "33624abadc3cbfbcc4276a6c20ce0075c4643d1706bf3baab7afedaac1c893eb",
+        "image": "6V1A9946.jpg",
+        "gesture_sha256": "dd9304c25baf6ee2030a2e6b398bb907028bcba18b54d9bb5f60c429c7514264",
+        "before": {
+          "false_added": 75761,
+          "missing": 110303
+        },
+        "variants": {
+          "guide": {
+            "false_added": 75761,
+            "missing": 110303,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          },
+          "remove_lit_holes": {
+            "false_added": 75761,
+            "missing": 110303,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          },
+          "silhouette_near": {
+            "false_added": 75761,
+            "missing": 110303,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          }
+        },
+        "gate": {
+          "applied": false,
+          "geometry": {
+            "fraction": 0.07160928829766151,
+            "substantial_frame_edges": 1
+          },
+          "reason": "weak_relative_separation",
+          "foreground_samples": 12819,
+          "background_samples": 50000,
+          "selected_channels": [
+            1,
+            2
+          ],
+          "background_floor": -0.23959498302092722,
+          "foreground_median": -0.6192229163335765,
+          "background_spread_central_70": 0.4488703925605487
+        }
+      },
+      {
+        "object_id": "449e3df23e8d25b2084680a11b5ee87b",
+        "guide": "trace",
+        "truth_sha256": "33624abadc3cbfbcc4276a6c20ce0075c4643d1706bf3baab7afedaac1c893eb",
+        "image": "6V1A9946.jpg",
+        "gesture_sha256": "652777c71f4c79bbdaac12f9080e6d77254e2841bc995c6620fda3377a3698ae",
+        "before": {
+          "false_added": 67835,
+          "missing": 64775
+        },
+        "variants": {
+          "guide": {
+            "false_added": 67835,
+            "missing": 64775,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          },
+          "remove_lit_holes": {
+            "false_added": 67835,
+            "missing": 64775,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          },
+          "silhouette_near": {
+            "false_added": 67835,
+            "missing": 64775,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          }
+        },
+        "gate": {
+          "applied": false,
+          "geometry": {
+            "fraction": 0.07276078824811733,
+            "substantial_frame_edges": 1
+          },
+          "reason": "weak_relative_separation",
+          "foreground_samples": 12710,
+          "background_samples": 50000,
+          "selected_channels": [
+            1,
+            2
+          ],
+          "background_floor": -0.23231268086306225,
+          "foreground_median": -0.6238258311257657,
+          "background_spread_central_70": 0.4403510570724526
+        }
+      },
+      {
+        "object_id": "9b9027c7c73b0b5dc1972408d36ef0a3",
+        "guide": "paint",
+        "truth_sha256": "71363292161bacd3f79c424949f658e73fd10395f821a02b3e77d32d4f87584b",
+        "image": "IMG_8773.jpg",
+        "gesture_sha256": "99a1b545ea800ac1c8005089093bb905c478552f17b7f2dbb7da81efb5a6508a",
+        "before": {
+          "false_added": 145745,
+          "missing": 35470
+        },
+        "variants": {
+          "guide": {
+            "false_added": 145745,
+            "missing": 35470,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          },
+          "remove_lit_holes": {
+            "false_added": 145745,
+            "missing": 35470,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          },
+          "silhouette_near": {
+            "false_added": 145745,
+            "missing": 35470,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          }
+        },
+        "gate": {
+          "applied": false,
+          "geometry": {
+            "fraction": 0.08286994616626657,
+            "substantial_frame_edges": 0
+          },
+          "reason": "geometry"
+        }
+      },
+      {
+        "object_id": "9b9027c7c73b0b5dc1972408d36ef0a3",
+        "guide": "trace",
+        "truth_sha256": "71363292161bacd3f79c424949f658e73fd10395f821a02b3e77d32d4f87584b",
+        "image": "IMG_8773.jpg",
+        "gesture_sha256": "db29889fb037f8100252f2f17cee72307d79fbb6f3e818e76d7384dd35a5173d",
+        "before": {
+          "false_added": 82380,
+          "missing": 30281
+        },
+        "variants": {
+          "guide": {
+            "false_added": 82380,
+            "missing": 30281,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          },
+          "remove_lit_holes": {
+            "false_added": 82380,
+            "missing": 30281,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          },
+          "silhouette_near": {
+            "false_added": 82380,
+            "missing": 30281,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          }
+        },
+        "gate": {
+          "applied": false,
+          "geometry": {
+            "fraction": 0.07937411363668839,
+            "substantial_frame_edges": 0
+          },
+          "reason": "geometry"
+        }
+      },
+      {
+        "object_id": "ff576210bac1ea2d9380c38e9fdc3dfa",
+        "guide": "paint",
+        "truth_sha256": "ac99d4deeac3f729894d4890f99f271886cf3354696a3af9a55d7300378f8e3f",
+        "image": "IMG_6794.jpg",
+        "gesture_sha256": "3d254c0bc664909eeb80182213160ceba8b1cf2e0e502414a892f837e6eac896",
+        "before": {
+          "false_added": 14556,
+          "missing": 424
+        },
+        "variants": {
+          "guide": {
+            "false_added": 14556,
+            "missing": 424,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          },
+          "remove_lit_holes": {
+            "false_added": 14556,
+            "missing": 424,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          },
+          "silhouette_near": {
+            "false_added": 14556,
+            "missing": 424,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          }
+        },
+        "gate": {
+          "applied": false,
+          "geometry": {
+            "fraction": 0.0077674004058070414,
+            "substantial_frame_edges": 0
+          },
+          "reason": "geometry"
+        }
+      },
+      {
+        "object_id": "ff576210bac1ea2d9380c38e9fdc3dfa",
+        "guide": "trace",
+        "truth_sha256": "ac99d4deeac3f729894d4890f99f271886cf3354696a3af9a55d7300378f8e3f",
+        "image": "IMG_6794.jpg",
+        "gesture_sha256": "466504aee5fb2a1a1aea5a0e7fc7e713fb4b7a94679b17ab5479a06df41de5b6",
+        "before": {
+          "false_added": 14664,
+          "missing": 2379
+        },
+        "variants": {
+          "guide": {
+            "false_added": 14664,
+            "missing": 2379,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          },
+          "remove_lit_holes": {
+            "false_added": 14664,
+            "missing": 2379,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          },
+          "silhouette_near": {
+            "false_added": 14664,
+            "missing": 2379,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          }
+        },
+        "gate": {
+          "applied": false,
+          "geometry": {
+            "fraction": 0.007666763563814586,
+            "substantial_frame_edges": 0
+          },
+          "reason": "geometry"
+        }
+      },
+      {
+        "object_id": "30455dd71f2a4e2876e8af5a91d7d6ec",
+        "guide": "paint",
+        "truth_sha256": "01b1cceeaffc89c1d463e769fa37081bda2aa868523298a3c63cbff2d0db4c9c",
+        "image": "6V1A9238-2.jpg",
+        "gesture_sha256": "395a36838a63cace57b0eba35ccce0a9c7c91171fb8357d0fc6e68b20dae0bc7",
+        "before": {
+          "false_added": 53660,
+          "missing": 57365
+        },
+        "variants": {
+          "guide": {
+            "false_added": 53660,
+            "missing": 57365,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          },
+          "remove_lit_holes": {
+            "false_added": 53660,
+            "missing": 57365,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          },
+          "silhouette_near": {
+            "false_added": 53660,
+            "missing": 57365,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          }
+        },
+        "gate": {
+          "applied": false,
+          "geometry": {
+            "fraction": 0.638631837098692,
+            "substantial_frame_edges": 3
+          },
+          "reason": "geometry"
+        }
+      },
+      {
+        "object_id": "30455dd71f2a4e2876e8af5a91d7d6ec",
+        "guide": "trace",
+        "truth_sha256": "01b1cceeaffc89c1d463e769fa37081bda2aa868523298a3c63cbff2d0db4c9c",
+        "image": "6V1A9238-2.jpg",
+        "gesture_sha256": "2d47f451007245125f2272610bbcb9ada75993126bebb8042f7f35fff1664f52",
+        "before": {
+          "false_added": 107708,
+          "missing": 142363
+        },
+        "variants": {
+          "guide": {
+            "false_added": 107708,
+            "missing": 142363,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          },
+          "remove_lit_holes": {
+            "false_added": 107708,
+            "missing": 142363,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          },
+          "silhouette_near": {
+            "false_added": 107708,
+            "missing": 142363,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          }
+        },
+        "gate": {
+          "applied": false,
+          "geometry": {
+            "fraction": 0.6378289424791914,
+            "substantial_frame_edges": 3
+          },
+          "reason": "geometry"
+        }
+      },
+      {
+        "object_id": "b1c1c6c9f67f74e56a915314e464729c",
+        "guide": "paint",
+        "truth_sha256": "f775d9cdf01f1ac2ce77e9436a48c51b5baa39ba6e34ea4785599ac516a254a3",
+        "image": "IMG_6203.JPG",
+        "gesture_sha256": "11b1a9789944bc33eb401185e3ffd99b21bfcde232cd0e7006e8605ca3b1c3a2",
+        "before": {
+          "false_added": 78826,
+          "missing": 9027
+        },
+        "variants": {
+          "guide": {
+            "false_added": 78826,
+            "missing": 9027,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          },
+          "remove_lit_holes": {
+            "false_added": 78826,
+            "missing": 9027,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          },
+          "silhouette_near": {
+            "false_added": 78826,
+            "missing": 9027,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          }
+        },
+        "gate": {
+          "applied": false,
+          "geometry": {
+            "fraction": 0.051855323627543436,
+            "substantial_frame_edges": 0
+          },
+          "reason": "geometry"
+        }
+      },
+      {
+        "object_id": "b1c1c6c9f67f74e56a915314e464729c",
+        "guide": "trace",
+        "truth_sha256": "f775d9cdf01f1ac2ce77e9436a48c51b5baa39ba6e34ea4785599ac516a254a3",
+        "image": "IMG_6203.JPG",
+        "gesture_sha256": "8a06a073918fd5605edb40f02c85c0a7940c7ee6266a2960bdb61f9a3d52e014",
+        "before": {
+          "false_added": 45065,
+          "missing": 7984
+        },
+        "variants": {
+          "guide": {
+            "false_added": 45065,
+            "missing": 7984,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          },
+          "remove_lit_holes": {
+            "false_added": 45065,
+            "missing": 7984,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          },
+          "silhouette_near": {
+            "false_added": 45065,
+            "missing": 7984,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          }
+        },
+        "gate": {
+          "applied": false,
+          "geometry": {
+            "fraction": 0.050061665880772745,
+            "substantial_frame_edges": 0
+          },
+          "reason": "geometry"
+        }
+      },
+      {
+        "object_id": "4b71b3ee600039bb1f29d20a07592710",
+        "guide": "paint",
+        "truth_sha256": "0808d2bd10b78624f0df75112e1d57948c33dd81d6161615e58bc2d3e6a7df49",
+        "image": "6V1A9015-2.jpg",
+        "gesture_sha256": "a63221951607df9931704225349e44a32a4bebc1b2d3767386c2b83b20d6debd",
+        "before": {
+          "false_added": 12713,
+          "missing": 164085
+        },
+        "variants": {
+          "guide": {
+            "false_added": 12713,
+            "missing": 164085,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          },
+          "remove_lit_holes": {
+            "false_added": 12713,
+            "missing": 164085,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          },
+          "silhouette_near": {
+            "false_added": 12713,
+            "missing": 164085,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          }
+        },
+        "gate": {
+          "applied": false,
+          "geometry": {
+            "fraction": 0.4861765197681332,
+            "substantial_frame_edges": 3
+          },
+          "foreground_samples": 50000,
+          "background_samples": 50000,
+          "selected_channels": [
+            1,
+            0
+          ],
+          "background_floor": -0.2687311771968848,
+          "foreground_median": -1.7448901642554207,
+          "background_spread_central_70": 0.5743095743166106,
+          "reason": "background_not_smooth_or_target_not_darker"
+        }
+      },
+      {
+        "object_id": "4b71b3ee600039bb1f29d20a07592710",
+        "guide": "trace",
+        "truth_sha256": "0808d2bd10b78624f0df75112e1d57948c33dd81d6161615e58bc2d3e6a7df49",
+        "image": "6V1A9015-2.jpg",
+        "gesture_sha256": "5fbdc066abe0b7246be5949041a0128bdb4cc789b3c068edd6aa0a8dcac9cee1",
+        "before": {
+          "false_added": 70360,
+          "missing": 32026
+        },
+        "variants": {
+          "guide": {
+            "false_added": 70360,
+            "missing": 32026,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          },
+          "remove_lit_holes": {
+            "false_added": 70360,
+            "missing": 32026,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          },
+          "silhouette_near": {
+            "false_added": 70360,
+            "missing": 32026,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          }
+        },
+        "gate": {
+          "applied": false,
+          "geometry": {
+            "fraction": 0.4930269334621482,
+            "substantial_frame_edges": 3
+          },
+          "foreground_samples": 50000,
+          "background_samples": 50000,
+          "selected_channels": [
+            1,
+            0
+          ],
+          "background_floor": -0.2594857293655578,
+          "foreground_median": -0.5884947085456032,
+          "background_spread_central_70": 0.5538120638131729,
+          "reason": "background_not_smooth_or_target_not_darker"
+        }
+      },
+      {
+        "object_id": "3b2bf19f54896d898a662eab19dfa4b3",
+        "guide": "paint",
+        "truth_sha256": "a963acd9e7e9a2c3b73515e96a9d7214ba3ab65b8b75614d2db301fcf18132d7",
+        "image": "IMG_5364.JPG",
+        "gesture_sha256": "56298b1109b1cf8a89f8c72be3b83d5de1b09f2e9b8c8f17a016c63231f42582",
+        "before": {
+          "false_added": 112967,
+          "missing": 5624
+        },
+        "variants": {
+          "guide": {
+            "false_added": 112967,
+            "missing": 5624,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          },
+          "remove_lit_holes": {
+            "false_added": 112967,
+            "missing": 5624,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          },
+          "silhouette_near": {
+            "false_added": 112967,
+            "missing": 5624,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          }
+        },
+        "gate": {
+          "applied": false,
+          "geometry": {
+            "fraction": 0.11005852677040466,
+            "substantial_frame_edges": 0
+          },
+          "reason": "geometry"
+        }
+      },
+      {
+        "object_id": "3b2bf19f54896d898a662eab19dfa4b3",
+        "guide": "trace",
+        "truth_sha256": "a963acd9e7e9a2c3b73515e96a9d7214ba3ab65b8b75614d2db301fcf18132d7",
+        "image": "IMG_5364.JPG",
+        "gesture_sha256": "157fdfaa405b0b42f0676322d658146e0d8e9602194678d1877089ee7f310704",
+        "before": {
+          "false_added": 71435,
+          "missing": 2672
+        },
+        "variants": {
+          "guide": {
+            "false_added": 71435,
+            "missing": 2672,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          },
+          "remove_lit_holes": {
+            "false_added": 71435,
+            "missing": 2672,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          },
+          "silhouette_near": {
+            "false_added": 71435,
+            "missing": 2672,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          }
+        },
+        "gate": {
+          "applied": false,
+          "geometry": {
+            "fraction": 0.10777575052869227,
+            "substantial_frame_edges": 0
+          },
+          "reason": "geometry"
+        }
+      }
+    ],
+    "historical": [
+      {
+        "object_id": "be044d6a81a51fe0746226c5d9ce6680",
+        "guide": "paint",
+        "truth_sha256": "e34a7f709f970031054078b9ecd62f46748497cf119deec577efddc63820606e",
+        "image": "IMG_8379_DxO.jpg",
+        "gesture_sha256": "6628e89462f8c62e5052f8ffb9ae186f5f0c37c617840129a3ff476209956abb",
+        "before": {
+          "false_added": 1152,
+          "missing": 1819
+        },
+        "variants": {
+          "guide": {
+            "false_added": 1152,
+            "missing": 1819,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          },
+          "remove_lit_holes": {
+            "false_added": 1152,
+            "missing": 1819,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          },
+          "silhouette_near": {
+            "false_added": 1152,
+            "missing": 1819,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          }
+        },
+        "gate": {
+          "applied": false,
+          "geometry": {
+            "fraction": 0.013119920444139194,
+            "substantial_frame_edges": 0
+          },
+          "reason": "geometry"
+        }
+      },
+      {
+        "object_id": "be044d6a81a51fe0746226c5d9ce6680",
+        "guide": "trace",
+        "truth_sha256": "e34a7f709f970031054078b9ecd62f46748497cf119deec577efddc63820606e",
+        "image": "IMG_8379_DxO.jpg",
+        "gesture_sha256": "8c04ebc56ac5128d2ce87a3b502c68c172801bf46c6858b78976a0cf83d8ca02",
+        "before": {
+          "false_added": 1006,
+          "missing": 1973
+        },
+        "variants": {
+          "guide": {
+            "false_added": 1006,
+            "missing": 1973,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          },
+          "remove_lit_holes": {
+            "false_added": 1006,
+            "missing": 1973,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          },
+          "silhouette_near": {
+            "false_added": 1006,
+            "missing": 1973,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          }
+        },
+        "gate": {
+          "applied": false,
+          "geometry": {
+            "fraction": 0.012958948603479854,
+            "substantial_frame_edges": 0
+          },
+          "reason": "geometry"
+        }
+      },
+      {
+        "object_id": "bbbdc2503eea303217e2123d17edceff",
+        "guide": "paint",
+        "truth_sha256": "63f310c5877fe77f7d39c864d9645b71692fb26d1910e9c7432709dce6d38d48",
+        "image": "IMG_3986.JPG",
+        "gesture_sha256": "0bd4bc7d40c03c828f2e3e4357d3d6d74a899c4f0a2d39789d06f9d828466d81",
+        "before": {
+          "false_added": 164954,
+          "missing": 31867
+        },
+        "variants": {
+          "guide": {
+            "false_added": 164954,
+            "missing": 31867,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          },
+          "remove_lit_holes": {
+            "false_added": 164954,
+            "missing": 31867,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          },
+          "silhouette_near": {
+            "false_added": 164954,
+            "missing": 31867,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          }
+        },
+        "gate": {
+          "applied": false,
+          "geometry": {
+            "fraction": 0.040003842396119114,
+            "substantial_frame_edges": 0
+          },
+          "reason": "geometry"
+        }
+      },
+      {
+        "object_id": "bbbdc2503eea303217e2123d17edceff",
+        "guide": "trace",
+        "truth_sha256": "63f310c5877fe77f7d39c864d9645b71692fb26d1910e9c7432709dce6d38d48",
+        "image": "IMG_3986.JPG",
+        "gesture_sha256": "8154441356db4eeae9c679e583ae34aa37c5f6187a9d8008494078380b9dcf71",
+        "before": {
+          "false_added": 122862,
+          "missing": 37553
+        },
+        "variants": {
+          "guide": {
+            "false_added": 122862,
+            "missing": 37553,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          },
+          "remove_lit_holes": {
+            "false_added": 122862,
+            "missing": 37553,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          },
+          "silhouette_near": {
+            "false_added": 122862,
+            "missing": 37553,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          }
+        },
+        "gate": {
+          "applied": false,
+          "geometry": {
+            "fraction": 0.03721537020961934,
+            "substantial_frame_edges": 0
+          },
+          "reason": "geometry"
+        }
+      },
+      {
+        "object_id": "21ff38d1dfe83504558aaea87b0881e4",
+        "guide": "paint",
+        "truth_sha256": "703b61fd830d60d82c1f13c4268ec83b412f7f76d854151b1bdddcecaf4c300e",
+        "image": "IMG_8116.jpg",
+        "gesture_sha256": "46d4e90fe7eb7e2c5aec88184e9c715f2bb176cee03ab05041a03d9ab2ca9b58",
+        "before": {
+          "false_added": 51416,
+          "missing": 4152454
+        },
+        "variants": {
+          "guide": {
+            "false_added": 51416,
+            "missing": 4152454,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          },
+          "remove_lit_holes": {
+            "false_added": 51416,
+            "missing": 4152454,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          },
+          "silhouette_near": {
+            "false_added": 51416,
+            "missing": 4152454,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          }
+        },
+        "gate": {
+          "applied": false,
+          "geometry": {
+            "fraction": 0.3389025192365398,
+            "substantial_frame_edges": 1
+          },
+          "foreground_samples": 37809,
+          "background_samples": 50000,
+          "selected_channels": [
+            1,
+            0
+          ],
+          "background_floor": -0.4794582291884548,
+          "foreground_median": -0.17546688577164682,
+          "background_spread_central_70": 0.9246114878067463,
+          "reason": "background_not_smooth_or_target_not_darker"
+        }
+      },
+      {
+        "object_id": "21ff38d1dfe83504558aaea87b0881e4",
+        "guide": "trace",
+        "truth_sha256": "703b61fd830d60d82c1f13c4268ec83b412f7f76d854151b1bdddcecaf4c300e",
+        "image": "IMG_8116.jpg",
+        "gesture_sha256": "3f09210215ca2216a367669cd1c00de78ffa66a05cde79c3609526aaa2feaf9c",
+        "before": {
+          "false_added": 21184,
+          "missing": 3822749
+        },
+        "variants": {
+          "guide": {
+            "false_added": 21184,
+            "missing": 3822749,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          },
+          "remove_lit_holes": {
+            "false_added": 21184,
+            "missing": 3822749,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          },
+          "silhouette_near": {
+            "false_added": 21184,
+            "missing": 3822749,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          }
+        },
+        "gate": {
+          "applied": false,
+          "geometry": {
+            "fraction": 0.35258667382901804,
+            "substantial_frame_edges": 1
+          },
+          "foreground_samples": 35970,
+          "background_samples": 50000,
+          "selected_channels": [
+            1,
+            0
+          ],
+          "background_floor": -0.4937705147079111,
+          "foreground_median": -0.01959643489379903,
+          "background_spread_central_70": 0.957676923636612,
+          "reason": "background_not_smooth_or_target_not_darker"
+        }
+      },
+      {
+        "object_id": "564fd81923abfea37b3fe340453e65bd",
+        "guide": "paint",
+        "truth_sha256": "48232c3a47f61c6b8283d6b0043d78a38ddd8e19b2f70a60386d50a602a4af09",
+        "image": "7Y6A7618.jpg",
+        "gesture_sha256": "84031e157bd93cb9b8508d03d119ec956c4f4e7dd657cc7b6d9e2c265772e646",
+        "before": {
+          "false_added": 112852,
+          "missing": 54458
+        },
+        "variants": {
+          "guide": {
+            "false_added": 112852,
+            "missing": 54458,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          },
+          "remove_lit_holes": {
+            "false_added": 112852,
+            "missing": 54458,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          },
+          "silhouette_near": {
+            "false_added": 112852,
+            "missing": 54458,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          }
+        },
+        "gate": {
+          "applied": false,
+          "geometry": {
+            "fraction": 0.05681489670035672,
+            "substantial_frame_edges": 0
+          },
+          "reason": "geometry"
+        }
+      },
+      {
+        "object_id": "564fd81923abfea37b3fe340453e65bd",
+        "guide": "trace",
+        "truth_sha256": "48232c3a47f61c6b8283d6b0043d78a38ddd8e19b2f70a60386d50a602a4af09",
+        "image": "7Y6A7618.jpg",
+        "gesture_sha256": "b4582a50cdbb1b3257d0da79664aec94e00e8fb334ae03a4b942f8810e724a50",
+        "before": {
+          "false_added": 57543,
+          "missing": 42146
+        },
+        "variants": {
+          "guide": {
+            "false_added": 57543,
+            "missing": 42146,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          },
+          "remove_lit_holes": {
+            "false_added": 57543,
+            "missing": 42146,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          },
+          "silhouette_near": {
+            "false_added": 57543,
+            "missing": 42146,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          }
+        },
+        "gate": {
+          "applied": false,
+          "geometry": {
+            "fraction": 0.05549070427070947,
+            "substantial_frame_edges": 0
+          },
+          "reason": "geometry"
+        }
+      },
+      {
+        "object_id": "9c78eae2142d3195be0b4ba5b02b059a",
+        "guide": "paint",
+        "truth_sha256": "6f1015fdafc21a1aec25d61c6ec777d2c3f47e0ea202e4d831219923a2bd60dc",
+        "image": "IMG_3951.JPG",
+        "gesture_sha256": "726325f0eb668e7c79a386dd2995a6039daf433527503aa6a0e3e93c807859c5",
+        "before": {
+          "false_added": 31971,
+          "missing": 23689
+        },
+        "variants": {
+          "guide": {
+            "false_added": 31971,
+            "missing": 23689,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          },
+          "remove_lit_holes": {
+            "false_added": 31971,
+            "missing": 23689,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          },
+          "silhouette_near": {
+            "false_added": 31971,
+            "missing": 23689,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          }
+        },
+        "gate": {
+          "applied": false,
+          "geometry": {
+            "fraction": 0.009523214681212849,
+            "substantial_frame_edges": 0
+          },
+          "reason": "geometry"
+        }
+      },
+      {
+        "object_id": "9c78eae2142d3195be0b4ba5b02b059a",
+        "guide": "trace",
+        "truth_sha256": "6f1015fdafc21a1aec25d61c6ec777d2c3f47e0ea202e4d831219923a2bd60dc",
+        "image": "IMG_3951.JPG",
+        "gesture_sha256": "57caf40c1d81643d77185cf83383ed608178a7f0a747551fd570936dbb4e5815",
+        "before": {
+          "false_added": 19824,
+          "missing": 29936
+        },
+        "variants": {
+          "guide": {
+            "false_added": 19824,
+            "missing": 29936,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          },
+          "remove_lit_holes": {
+            "false_added": 19824,
+            "missing": 29936,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          },
+          "silhouette_near": {
+            "false_added": 19824,
+            "missing": 29936,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          }
+        },
+        "gate": {
+          "applied": false,
+          "geometry": {
+            "fraction": 0.008410516153692272,
+            "substantial_frame_edges": 0
+          },
+          "reason": "geometry"
+        }
+      },
+      {
+        "object_id": "92e6940b2bf0391bae67cc2c1aa75e01",
+        "guide": "paint",
+        "truth_sha256": "c6284843d2f11f0aafa9e2707487d1d7df0fea31ae2c3cb66932c826c7c8eedc",
+        "image": "IMG_8022.jpg",
+        "gesture_sha256": "4d3447d701c208367d3ddc1dc50a763582c0bda802012b87bd6640ab26eb56de",
+        "before": {
+          "false_added": 70890,
+          "missing": 330412
+        },
+        "variants": {
+          "guide": {
+            "false_added": 70890,
+            "missing": 330412,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          },
+          "remove_lit_holes": {
+            "false_added": 70890,
+            "missing": 330412,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          },
+          "silhouette_near": {
+            "false_added": 70890,
+            "missing": 330412,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          }
+        },
+        "gate": {
+          "applied": false,
+          "geometry": {
+            "fraction": 0.5028560657614598,
+            "substantial_frame_edges": 2
+          },
+          "foreground_samples": 50000,
+          "background_samples": 50000,
+          "selected_channels": [
+            1,
+            0
+          ],
+          "background_floor": -0.3600076240629624,
+          "foreground_median": -1.0063850568231816,
+          "background_spread_central_70": 0.8921606790369118,
+          "reason": "background_not_smooth_or_target_not_darker"
+        }
+      },
+      {
+        "object_id": "92e6940b2bf0391bae67cc2c1aa75e01",
+        "guide": "trace",
+        "truth_sha256": "c6284843d2f11f0aafa9e2707487d1d7df0fea31ae2c3cb66932c826c7c8eedc",
+        "image": "IMG_8022.jpg",
+        "gesture_sha256": "70bfd68caf1f483a340cbc4ff93661b156c0b883b5e50825dbf3e3e3eb82e838",
+        "before": {
+          "false_added": 120603,
+          "missing": 276532
+        },
+        "variants": {
+          "guide": {
+            "false_added": 120603,
+            "missing": 276532,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          },
+          "remove_lit_holes": {
+            "false_added": 120603,
+            "missing": 276532,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          },
+          "silhouette_near": {
+            "false_added": 120603,
+            "missing": 276532,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          }
+        },
+        "gate": {
+          "applied": false,
+          "geometry": {
+            "fraction": 0.5091535989476166,
+            "substantial_frame_edges": 2
+          },
+          "foreground_samples": 50000,
+          "background_samples": 50000,
+          "selected_channels": [
+            1,
+            0
+          ],
+          "background_floor": -0.35664037936746557,
+          "foreground_median": -0.9725374724318032,
+          "background_spread_central_70": 0.8854413820547744,
+          "reason": "background_not_smooth_or_target_not_darker"
+        }
+      },
+      {
+        "object_id": "a871939740eabf5d63167890f9e8aca9",
+        "guide": "paint",
+        "truth_sha256": "5ba5234bb211fb3213d49ec58968726ed1cae59df86b6cec98e61a9f54f81f27",
+        "image": "IMG_8109.jpg",
+        "gesture_sha256": "9f1a2970575726d0433257b86e8e477174e5ae79d55bb60d64ba8a7d40bb026b",
+        "before": {
+          "false_added": 493770,
+          "missing": 32020
+        },
+        "variants": {
+          "guide": {
+            "false_added": 493770,
+            "missing": 32020,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0,
+            "detail": {
+              "thin_retained": 0,
+              "thin_total": 4,
+              "far_recovered": 0,
+              "far_total": 2603,
+              "reference_border": 96,
+              "predicted_border": 6367,
+              "within_2px": {
+                "precision_matches": 6,
+                "recall_matches": 6
+              },
+              "within_5px": {
+                "precision_matches": 37,
+                "recall_matches": 41
+              }
+            }
+          },
+          "remove_lit_holes": {
+            "false_added": 136607,
+            "missing": 65184,
+            "reduction": 0.6162136974837863,
+            "recovered_foreground": -33164,
+            "additional_background": -357163,
+            "detail": {
+              "thin_retained": 0,
+              "thin_total": 4,
+              "far_recovered": 0,
+              "far_total": 2603,
+              "reference_border": 96,
+              "predicted_border": 4715,
+              "within_2px": {
+                "precision_matches": 6,
+                "recall_matches": 6
+              },
+              "within_5px": {
+                "precision_matches": 40,
+                "recall_matches": 44
+              }
+            }
+          },
+          "silhouette_near": {
+            "false_added": 140787,
+            "missing": 46496,
+            "reduction": 0.6438064626561936,
+            "recovered_foreground": -14476,
+            "additional_background": -352983,
+            "detail": {
+              "thin_retained": 4,
+              "thin_total": 4,
+              "far_recovered": 683,
+              "far_total": 2603,
+              "reference_border": 96,
+              "predicted_border": 5184,
+              "within_2px": {
+                "precision_matches": 39,
+                "recall_matches": 30
+              },
+              "within_5px": {
+                "precision_matches": 95,
+                "recall_matches": 58
+              }
+            }
+          }
+        },
+        "gate": {
+          "applied": true,
+          "geometry": {
+            "fraction": 0.09735484182098765,
+            "substantial_frame_edges": 2
+          },
+          "attenuation_threshold": -0.5325832036706832,
+          "extension_threshold": -0.7467594046873594,
+          "foreground_samples": 8531,
+          "background_samples": 50000,
+          "selected_channels": [
+            1,
+            0
+          ],
+          "background_floor": -0.1042308016373311,
+          "foreground_median": -0.9609356057040355,
+          "background_spread_central_70": 0.18872295185837984
+        }
+      },
+      {
+        "object_id": "a871939740eabf5d63167890f9e8aca9",
+        "guide": "trace",
+        "truth_sha256": "5ba5234bb211fb3213d49ec58968726ed1cae59df86b6cec98e61a9f54f81f27",
+        "image": "IMG_8109.jpg",
+        "gesture_sha256": "9cad059d338fe2e1dd65ab0af78fb69a786a6855bcf967b5a10cb8942643a892",
+        "before": {
+          "false_added": 612833,
+          "missing": 4972
+        },
+        "variants": {
+          "guide": {
+            "false_added": 612833,
+            "missing": 4972,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0,
+            "detail": {
+              "thin_retained": 4,
+              "thin_total": 4,
+              "far_recovered": 0,
+              "far_total": 19,
+              "reference_border": 96,
+              "predicted_border": 7569,
+              "within_2px": {
+                "precision_matches": 0,
+                "recall_matches": 0
+              },
+              "within_5px": {
+                "precision_matches": 0,
+                "recall_matches": 0
+              }
+            }
+          },
+          "remove_lit_holes": {
+            "false_added": 166256,
+            "missing": 29881,
+            "reduction": 0.6825260397698303,
+            "recovered_foreground": -24909,
+            "additional_background": -446577,
+            "detail": {
+              "thin_retained": 4,
+              "thin_total": 4,
+              "far_recovered": 0,
+              "far_total": 19,
+              "reference_border": 96,
+              "predicted_border": 5573,
+              "within_2px": {
+                "precision_matches": 0,
+                "recall_matches": 0
+              },
+              "within_5px": {
+                "precision_matches": 23,
+                "recall_matches": 15
+              }
+            }
+          },
+          "silhouette_near": {
+            "false_added": 167435,
+            "missing": 26049,
+            "reduction": 0.6868202750058675,
+            "recovered_foreground": -21077,
+            "additional_background": -445398,
+            "detail": {
+              "thin_retained": 4,
+              "thin_total": 4,
+              "far_recovered": 0,
+              "far_total": 19,
+              "reference_border": 96,
+              "predicted_border": 5371,
+              "within_2px": {
+                "precision_matches": 0,
+                "recall_matches": 0
+              },
+              "within_5px": {
+                "precision_matches": 23,
+                "recall_matches": 15
+              }
+            }
+          }
+        },
+        "gate": {
+          "applied": true,
+          "geometry": {
+            "fraction": 0.11066095241412323,
+            "substantial_frame_edges": 2
+          },
+          "attenuation_threshold": -0.4379596833535484,
+          "extension_threshold": -0.6060936862504696,
+          "foreground_samples": 11422,
+          "background_samples": 50000,
+          "selected_channels": [
+            1,
+            0
+          ],
+          "background_floor": -0.10169167755970605,
+          "foreground_median": -0.7742276891473907,
+          "background_spread_central_70": 0.18686761234028726
+        }
+      },
+      {
+        "object_id": "820a8f3860b5887f2da09f8974617e9b",
+        "guide": "paint",
+        "truth_sha256": "2dc64b1e8c662730b943020007741451bb16da23ef3141804bd6211335e2f62b",
+        "image": "IMG_8429_DxO.jpg",
+        "gesture_sha256": "ced80c6ca0625b8a2a7bd9ca6c2215cff886e35780a65df7a5590ac13abead1f",
+        "before": {
+          "false_added": 13224,
+          "missing": 37237
+        },
+        "variants": {
+          "guide": {
+            "false_added": 13224,
+            "missing": 37237,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          },
+          "remove_lit_holes": {
+            "false_added": 13224,
+            "missing": 37237,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          },
+          "silhouette_near": {
+            "false_added": 13224,
+            "missing": 37237,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          }
+        },
+        "gate": {
+          "applied": false,
+          "geometry": {
+            "fraction": 0.25836838942307694,
+            "substantial_frame_edges": 0
+          },
+          "reason": "geometry"
+        }
+      },
+      {
+        "object_id": "820a8f3860b5887f2da09f8974617e9b",
+        "guide": "trace",
+        "truth_sha256": "2dc64b1e8c662730b943020007741451bb16da23ef3141804bd6211335e2f62b",
+        "image": "IMG_8429_DxO.jpg",
+        "gesture_sha256": "eb1922f77f46a8e020f1efae26f003d215d758072666434501a5484693ee4a92",
+        "before": {
+          "false_added": 7879,
+          "missing": 38814
+        },
+        "variants": {
+          "guide": {
+            "false_added": 7879,
+            "missing": 38814,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          },
+          "remove_lit_holes": {
+            "false_added": 7879,
+            "missing": 38814,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          },
+          "silhouette_near": {
+            "false_added": 7879,
+            "missing": 38814,
+            "reduction": 0.0,
+            "recovered_foreground": 0,
+            "additional_background": 0
+          }
+        },
+        "gate": {
+          "applied": false,
+          "geometry": {
+            "fraction": 0.25566370478479855,
+            "substantial_frame_edges": 0
+          },
+          "reason": "geometry"
+        }
+      }
+    ]
+  },
+  "summary": {
+    "current": {
+      "guide": {
+        "median": 0.0,
+        "pooled": 0.0,
+        "regressions": 0,
+        "at_85": 0
+      },
+      "remove_lit_holes": {
+        "median": 0.0,
+        "pooled": 0.0,
+        "regressions": 0,
+        "at_85": 0
+      },
+      "silhouette_near": {
+        "median": 0.0,
+        "pooled": 0.0,
+        "regressions": 0,
+        "at_85": 0
+      }
+    },
+    "historical": {
+      "guide": {
+        "median": 0.0,
+        "pooled": 0.0,
+        "regressions": 0,
+        "at_85": 0
+      },
+      "remove_lit_holes": {
+        "median": 0.0,
+        "pooled": 0.06889910126906729,
+        "regressions": 0,
+        "at_85": 0
+      },
+      "silhouette_near": {
+        "median": 0.0,
+        "pooled": 0.07048476548228641,
+        "regressions": 0,
+        "at_85": 0
+      }
+    }
+  },
+  "arm_9539": {
+    "applied": false,
+    "geometry": {
+      "fraction": 0.12021165697487031,
+      "substantial_frame_edges": 0
+    }
+  },
+  "reserved_test_opened": false,
+  "seconds": 24.174909200053662
+}

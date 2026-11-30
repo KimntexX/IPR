@@ -1,73 +1,100 @@
-<!-- translation-source: docs/release/validation-summary.md; sha256: 18c535667e6d4e3c13166554a39c26990ab5f2d26e2800670ed232ee8feacf61 -->
+<!-- translation-source: docs/release/validation-summary.md; sha256: 5c043f9c2a75bfe03245d6e4745054664777682816f065982ea7de19833341fd -->
 *[Français](validation-summary.md) | [English](validation-summary_en.md)*
 
 # Release validation summary
 
-Release `v0.1.92-alpha`, status on 1 November 2026. The photographic scope
-below is unchanged since `v0.1.86-alpha`: the following six patches concern
-deployment, without changes to `src/`. This documentation update is not a
-new photographic validation. Full measurements, analyses and evidence stay
-on `dev`, at the source commit of this version (see `release-manifest.json`
-at the root); the links below lead there.
+Release `v0.9.154-beta`, final beta, status on 29 November 2026. This summary
+follows the [validation matrix](../validation/matrice-validation.md); full
+measurements, analyses and evidence stay on `dev`, at the source commit of
+this version (see `release-manifest.json` at the root); the links below lead
+there.
 
 ## Checks and distributions for this release
 
-- Source: `dev` `2facc24332a265f0d24b7939953aa3aed795b583`,
-  [successful full CI](https://github.com/KimntexX/IPR/actions/runs/41342811574).
-- Filtered promotion `a67c140`: manifest and fingerprints verified; tests,
-  analysers and measurements remain on `dev`.
-- Merged `main` commit: `23521cdd783d2c23aaa486fd6c3fc2690775e1b7`,
-  [successful production CI](https://github.com/KimntexX/IPR/actions/runs/41347235082),
-  target of `release-v0.1.92-alpha`.
-- Permitted distributions: Windows x64 system and standalone (ZIP and installer),
-  Linux Ubuntu standalone. The macOS system arm64/Intel configurations remain
-  compiled in CI, but **no macOS package is published for this release**;
-  follow-up: [#20](https://github.com/KimntexX/IPR/issues/20).
+- Source: the `dev` commit recorded in `release-manifest.json`, with its full
+  CI green. The beta is also published as a pre-release from `dev`
+  ([v0.9.154-beta](https://github.com/KimntexX/IPR/releases/tag/v0.9.154-beta)).
+- Filtered promotion: manifest and checksums verified; tests, analysers and
+  measurements stay on `dev`.
+- Authorised distributions: Windows x64 standalone (ZIP and installer), with
+  ONNX Runtime 1.23.0 (DirectML) and the denoising and detection models;
+  Windows x64 system and Linux Ubuntu standalone, **without the AI features**.
+  The macOS arm64/Intel system configurations are still built in CI, but
+  **no macOS package is published**; follow-up in
+  [#20](https://github.com/KimntexX/IPR/issues/20).
+- The models are fetched at packaging time from the pre-release, and their
+  SHA-256 checksums are checked against `packaging/neural-model.json` and
+  `packaging/segmentation-model.json`.
 
-These checks neither qualify every Linux distribution nor replace full manual
-testing on user machines without development tools.
+These checks are neither a qualification of every Linux distribution nor a
+complete manual test on user machines without development tools.
 
 ## How IPR is validated
 
-- **Lightroom comparison**: for each adjustment, IPR and Lightroom render the
-  same reference photos at the same settings; differences are measured and
-  then visually reviewed by the user. Lightroom is a reference, not a target:
-  some differences are intentional technical choices.
-- **User visual validation** for each adjustment before delivery.
-- **Automated tests** on Windows, Ubuntu and macOS (arm64 and Intel) at each
-  integration, and a code audit (November 2026).
-
-Adjustment-by-adjustment details are in the
-[validation matrix](../validation/matrice-validation.md).
+- **Parity with Lightroom**: for each adjustment, IPR and Lightroom render the
+  same reference photos at the same values; the difference is measured, then
+  the user compares visually. Lightroom is a reference point, not a target:
+  some differences are deliberate technical choices.
+- **Visual validation by the user** for each adjustment and each panel,
+  before it is delivered.
+- **Automatic tests** on Windows, Ubuntu and macOS (arm64 and Intel) at each
+  integration; the AI features are also checked against PyTorch on reference
+  cases.
+- A feature validated only in part has an issue that says what remains.
 
 ## Covered cameras
 
-Canon EOS R6 Mark III and EOS R7 (CR3), Canon EOS 60D (CR2), developed by
-IPR itself (LibRaw remains a fallback). Other cameras open through LibRaw,
-without dedicated validation.
+Canon EOS R6 Mark III (CR3) and Canon EOS 60D (CR2), developed by IPR
+itself (LibRaw remains as a fallback). The EOS R7 is also developed by IPR,
+but is no longer followed: its corpus is frozen at high sensitivities and it
+leaves the scope of the stable release. Other cameras open through LibRaw,
+without dedicated validation. The noise law of the AI denoising is measured
+for the R6 Mark III; for other cameras it is estimated on the photo.
 
 ## Validated adjustments
 
 | Group | Adjustments | Reservations |
-| --- | --- | --- |
-| Light | Exposure, contrast, shadows, highlights, blacks, whites | Exposure not measured beyond ±2 EV ([#11](https://github.com/KimntexX/IPR/issues/11)); Lightroom's contrast pivot is image-dependent ([#12](https://github.com/KimntexX/IPR/issues/12)) |
+|---|---|---|
+| Light | Exposure, contrast, shadows, highlights, blacks, whites | Exposure not measured beyond ±2 EV ([#11](https://github.com/KimntexX/IPR/issues/11)); Lightroom adapts the contrast pivot to each image ([#12](https://github.com/KimntexX/IPR/issues/12)) |
 | White balance | Temperature, tint | Extreme blues around 2000 K ([#10](https://github.com/KimntexX/IPR/issues/10)) |
-| Colour | Vibrance, saturation, HSL mixer, colour grading, point colour, curves | Large saturated blue skies at +100 vibrance |
-| Effects | Texture, clarity, dehaze, grain, blur | Clarity halos in backlighting; dehaze in night scenes |
-| Detail | Noise reduction, sharpening | IPR removes less luminance noise than Lightroom and retains more detail (technical choice); very noisy images need improvement ([#14](https://github.com/KimntexX/IPR/issues/14)); sharpening Detail control ([#13](https://github.com/KimntexX/IPR/issues/13)) |
-| Optics | Lens correction, lateral chromatic aberration | Strength is not adjustable |
-| Base | Camera Neutral profile on opening | Lightroom fidelity not measured |
+| Colour | Vibrance, saturation, HSL mixer, colour grading, point colour, curves | Large saturated blue skies at +100 (vibrance) |
+| Effects | Texture, clarity, dehaze, grain, blur | Clarity halos against the light; dehaze on night scenes |
+| Detail | Noise reduction, sharpening calibrated on Lightroom | IPR removes less luminance noise than Lightroom and keeps more detail (technical choice); very noisy images to improve ([#14](https://github.com/KimntexX/IPR/issues/14)); sharpening Detail control ([#13](https://github.com/KimntexX/IPR/issues/13)) |
+| Optics | Lens correction, lateral chromatic aberration | Strength not adjustable; lens profiles to validate more widely ([#26](https://github.com/KimntexX/IPR/issues/26)) |
+| Base | Camera Neutral profile on opening, automatic black of DCP profiles | Fidelity to Lightroom not measured; night blacks ([#38](https://github.com/KimntexX/IPR/issues/38)) |
+
+## Beta panels
+
+Each panel is delivered and validated by the user in use; its validation
+remains partial, tracked by its issue.
+
+| Panel | What is validated | Tracking |
+|---|---|---|
+| Geometry | Rotation, perspective, crop, straightening from lines | [#22](https://github.com/KimntexX/IPR/issues/22), [#30](https://github.com/KimntexX/IPR/issues/30) |
+| Masks | Gradients, brush, range, contours, guided cutout "Affiner", object by clicks | [#24](https://github.com/KimntexX/IPR/issues/24), [#41](https://github.com/KimntexX/IPR/issues/41), [#43](https://github.com/KimntexX/IPR/issues/43) |
+| Retouch | Remove, heal, clone, by brush or from an object; follows the geometry | [#28](https://github.com/KimntexX/IPR/issues/28), [#43](https://github.com/KimntexX/IPR/issues/43) |
+| AI denoising | Network on the RAW mosaic, optional, off by default | [#32](https://github.com/KimntexX/IPR/issues/32) |
+| Assemble | Noise-reduction stacking, horizontal or vertical panorama, HDR merge | [#23](https://github.com/KimntexX/IPR/issues/23), [#25](https://github.com/KimntexX/IPR/issues/25), [#27](https://github.com/KimntexX/IPR/issues/27), [#42](https://github.com/KimntexX/IPR/issues/42) |
+
+The AI features (denoising and object detection) are enabled in the
+preferences and run on the machine: no photo is sent anywhere.
 
 ## Validated workflows
 
-Batch adjustment application and export, selection through the context menu,
-open-folder refresh, settings saved in `.ipr` files (older versions remain
-readable), JPEG, PNG, TIFF and linear DNG export. Lightroom reads the DNG;
-Photoshop and DxO have not been checked
+Batch application and export, selection in the right-click menu, refresh of
+the open folder, adjustments saved in `.ipr` files at format 17 (older
+versions are still read), objects of masks and retouches stored in the
+photo's `.ipr-data` folder, editing history, full-resolution zoom and
+before/after comparison, JPEG, PNG, TIFF and DNG export. The DNG (floating
+point included) is read by Lightroom; Photoshop and DxO are not checked
 ([#9](https://github.com/KimntexX/IPR/issues/9)).
 
 ## Known limits
 
-- Above 100%, zoom enlarges the 2048-pixel preview instead of the full-resolution image.
-- Histogram messages remain technical ([#17](https://github.com/KimntexX/IPR/issues/17)).
-- Validation covers the cameras above, not every camera on the market.
+- The interface is in French; English comes with the stable release ([#37](https://github.com/KimntexX/IPR/issues/37)).
+- The object choice works on a view of at most 2,048 pixels: check the mask
+  at 100 % before validating a retouch.
+- The first rendering of an HDR DNG can clip highlights: lower the exposure
+  ([#40](https://github.com/KimntexX/IPR/issues/40)).
+- The histogram messages remain technical ([#17](https://github.com/KimntexX/IPR/issues/17)).
+- The validation covers the cameras above, not every camera on the market.

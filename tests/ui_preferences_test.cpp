@@ -28,6 +28,10 @@ int main(int argc, char **argv)
                    !preferences.setValue("neural/strength", 101) &&
                    !preferences.setValue("neural/enabled", "invalid"),
                    "neural preference is authorization only, disabled by default")) return 1;
+        if (!check(!preferences.value("segmentation/enabled").toBool() &&
+                   preferences.value("segmentation/modelDir").toString().isEmpty() &&
+                   !preferences.setValue("segmentation/enabled", "maybe"),
+                   "object detection is off by default and takes only a boolean")) return 1;
         if (!check(preferences.writable() && QFile::exists(path) &&
                    preferences.value("window/normalWidth").toInt() == 1440 &&
                    preferences.layout().value("imageInfoFontSize").toInt() == 12 &&

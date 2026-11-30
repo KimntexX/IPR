@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-11-20T16:39:30.851668+00:00",
+  "model_id": "ipr-sam2-tiny-transfer-v001",
+  "plan_sha256": "3c65536120401d300e62d26d1ab95b5e7e232ee029bcc703c1438fe4a0d38edb",
+  "completion": "complete",
+  "error": null,
+  "completed_steps": 128,
+  "seed": 314159,
+  "losses": [
+    {
+      "step": 1,
+      "loss": 0.23889754712581635,
+      "object_id": "d0bf9702c3f647b682604f9d2f78774f",
+      "positive_prompts": 1,
+      "negative_prompts": 0
+    },
+    {
+      "step": 32,
+      "loss": 0.01443549431860447,
+      "object_id": "f9ab0bb7588d488ebe07d7d119ca4461",
+      "positive_prompts": 2,
+      "negative_prompts": 2
+    },
+    {
+      "step": 64,
+      "loss": 0.029426326975226402,
+      "object_id": "028bffd6c10b48af98a61693dd07decf",
+      "positive_prompts": 2,
+      "negative_prompts": 0
+    },
+    {
+      "step": 96,
+      "loss": 0.044540610164403915,
+      "object_id": "028bffd6c10b48af98a61693dd07decf",
+      "positive_prompts": 3,
+      "negative_prompts": 2
+    },
+    {
+      "step": 128,
+      "loss": 0.018145140260457993,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "positive_prompts": 2,
+      "negative_prompts": 1
+    }
+  ],
+  "exposure": {
+    "d0bf9702c3f647b682604f9d2f78774f": 4,
+    "f9ab0bb7588d488ebe07d7d119ca4461": 8,
+    "f66dad9727324e788bca2737b689d8cc": 5,
+    "a5e86309355f460abd72a2cdab2c9f8e": 8,
+    "57cec77b30f4438daecc6868a2cf1dc8": 8,
+    "6f403a48f02b4b2caf16b31f2d7bf655": 16,
+    "618cb049dd984c7cbcef60905f6297d2": 1,
+    "48bd45b4140343e4870641b4d50fff6d": 16,
+    "551ed5c15235417d98387abe28616dac": 8,
+    "f87236aa92ff4c7aa64ad2ec41d82ade": 4,
+    "c8aa947bad5147fbbee68ba332e1a5a3": 8,
+    "33536226166543998debc049940b32a2": 6,
+    "f7a0e6289a4e4fef84ded5a5e5bb9419": 1,
+    "02c0b87a2c784f3e81f5eb121a6ac5c6": 8,
+    "30c0c0bc640a4472b5503534402a603e": 1,
+    "7285e52b2e88463b9bbb294e74251773": 4,
+    "028bffd6c10b48af98a61693dd07decf": 5,
+    "f7d6fc2ed31449cfaf39a0875492c06c": 1,
+    "f2a19e9a9d734593bf8c16689a1ef7f6": 4,
+    "36dff14ae70444eca39d8b4a1eea3c9e": 1,
+    "be6994e53c9c43f1af389be05559ef9d": 1,
+    "0ea7a5cb5ada4311a2cffc0f0d38bace": 1,
+    "dcc77c5b3e174110842b75b6cdea9faf": 1,
+    "7c298b9922e345049bcc48a3cc874c49": 1,
+    "acd3b81b59d84521889cb7338423884a": 1,
+    "716def2bb2bb4fa39b47742dad89a391": 1,
+    "04c7b10ece8b4a909735a961c6d8784d": 1,
+    "f3c3fcfa5abc4821afba4891d99d0d37": 1,
+    "9e1dffe7f9e242199c4ad59afe8166b7": 1,
+    "12b08a81a2c54930beb4a7e3c3378ba6": 1,
+    "e9d2a252ef6540688ad74a0addef57f3": 1
+  },
+  "checkpoints": [
+    {
+      "step": 128,
+      "path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\sam-transfer-preflight-20261120T163850Z\\trial\\heads-step128.pt",
+      "sha256": "69258df9696c9d90b1dc68abdba021cbc6a566961dd133d204c66befc3be53de"
+    }
+  ],
+  "initial_parity": [
+    {
+      "multiple": false,
+      "low_logit_max_abs": 0.0,
+      "score_max_abs": 0.0
+    },
+    {
+      "multiple": true,
+      "low_logit_max_abs": 0.0,
+      "score_max_abs": 0.0
+    }
+  ],
+  "frozen_parameters_unchanged": true,
+  "heads_changed": true,
+  "checkpoint": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\sam-transfer-preflight-20261120T163850Z\\trial\\last.pt",
+  "checkpoint_sha256": "377383f1585209cf0c7f7f7e706c73b2ddaafa206c352312b08ce9fff2d7335f",
+  "base_checkpoint_sha256": "7402e0d864fa82708a20fbd15bc84245c2f26dff0eb43a4b5b93452deb34be69",
+  "wall_seconds": 35.46728249998705,
+  "peak_host_wset_bytes": 2759778304,
+  "peak_cuda_bytes": 1271304704,
+  "train_objects": 47,
+  "train_photos": 8,
+  "validation_pixels_opened": false,
+  "test_pixels_opened": false,
+  "trainable_parameters": 4221329,
+  "limits": [
+    "Small, imbalanced TRAIN corpus. No broad quality claim.",
+    "Different seeds specify sampling/prompts from identical pretrained weights.",
+    "Raw encoder features cached; trainable projections recomputed with gradients."
+  ]
+}

@@ -1,0 +1,29 @@
+{
+    "schema_version":  1,
+    "created_utc":  "20261126T182253Z",
+    "hashes":  {
+                   "tests/study_guided_exterior_additional.py":  "7533b241a578366651b602a09a78e31c6cce49535c258e0f011e0c1667e88d44",
+                   "docs/validation/raw/b5-guided-exterior-silhouette-plan-v002-20261126T140003Z.json":  "ee0880c359c621eb6e10500966ab284859083ec15b58a37bbcc1254171af4b32",
+                   "docs/validation/raw/b5-guided-cutout-confirmation-plan-v001-20261124T124510Z.json":  "205648eb9d798760c40f5e883f0bcae76814283d566c3e53d30407948819aacf",
+                   "docs/validation/raw/b5-guided-cutout-user-gestures-result-v001-20261122T153915Z.json":  "ca278701e982b8a0dfc613490fb35c0dba68d977ad017ca6d82eb3cc7e2ca5fb",
+                   "build-patch_detection/guided-independent-20261125T133410Z/catalogue.json":  "cd3e12f74d7d7bb309636c263fdf5a07cad6cbe252c8ac23515a4e265d023316",
+                   "tests/study_guided_exterior_silhouette.py":  "41c5f745a85af30d347aa18052dbef0349f426fbda7d5085c7a50c27f6e3abb4",
+                   "tests/study_guided_photometric_occlusion.py":  "71c6a6a723b4e76849bfae56d31e0d01ad8b655e676292675c79825c4a1033d0",
+                   "build-patch_detection/guided-cnn-expanded-20261122T111132Z/expanded-guides.json":  "6fcbbe3a6dcf6bd6b6a11d975a4678048fd02c2652d7df7750e6aa0b630a4181",
+                   "build-patch_detection/assistant-training-gestures-20261126/gestures-frozen-v2.json":  "b5045a8cf169b7190b83d72bf714015b721a2e65eb5d8f8367977de41012f33c"
+               },
+    "confirmation":  "docs/validation/raw/b5-guided-cutout-confirmation-plan-v001-20261124T124510Z.json",
+    "historical":  "docs/validation/raw/b5-guided-cutout-user-gestures-result-v001-20261122T153915Z.json",
+    "reserve":  "build-patch_detection/guided-independent-20261125T133410Z/catalogue.json",
+    "sources":  {
+                    "simulated":  "build-patch_detection/guided-cnn-expanded-20261122T111132Z/expanded-guides.json",
+                    "drawn_by_assistant":  "build-patch_detection/assistant-training-gestures-20261126/gestures-frozen-v2.json"
+                },
+    "classes":  [
+                    "sky",
+                    "tree",
+                    "vegetation"
+                ],
+    "minimum_ratio":  2,
+    "selection":  "Freeze v002 and evaluate other reviewed sky, tree and vegetation masks. No source or session overlap with the two development groups or reserve. Simulated guides distinguished from assistant freehand."
+}

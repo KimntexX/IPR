@@ -2,6 +2,8 @@
 
 #include "CameraDng.h"
 #include "CameraProfileEngine.h"
+#include "CanonMakernotes.h"
+#include "ExifFocalPlane.h"
 #include "Demosaic.h"
 #include "LibRawInput.h"
 #include "RawBlackLevelEstimator.h"
@@ -426,7 +428,12 @@ ColorPipeline::WorkingImage decodeCameraDng(const QString &fileName, const Optio
     if (!CameraDng::read(fileName, content, error))
         return {};
     CameraProfileEngine::Selection profiles = CameraProfileEngine::findProfiles(
-        content.cameraMake, content.cameraModel, content.lensMake, content.lensModel, options.profileDirectories);
+        content.cameraMake, content.cameraModel, content.lensMake, content.lensModel, options.profileDirectories,
+        options.cancellationRequested);
+    if (options.cancellationRequested && options.cancellationRequested()) {
+        if (error) *error = QStringLiteral("Chargement annulé.");
+        return {};
+    }
     if (options.preferCameraNeutral)
         preferCameraNeutral(profiles, content.cameraMake, content.cameraModel, options.profileDirectories);
     const QString defaultProfile = profiles.dcpPath;
@@ -489,17 +496,22 @@ ColorPipeline::WorkingImage decodeCameraDng(const QString &fileName, const Optio
 
 // The long side of the sensor from what the file tells of its format. Canon's APS-C is smaller
 // than the others'.
-double sensorWidthOf(const LibRaw &raw)
+double sensorWidthOf(const LibRaw &raw, const ExifFocalPlane::Capture &focalPlane)
 {
     const double equivalent = raw.imgdata.lens.FocalLengthIn35mmFormat;
     const double focal = raw.imgdata.other.focal_len;
     if (equivalent > 0.0 && focal > 0.0)
         return 36.0 * focal / equivalent;
+    // The recorded width from the EXIF focal plane: LibRaw's sensor format can be wrong
+    // (APS-C for the EOS R6 Mark III's 36 mm sensor), the format remains a fallback.
+    const bool canon = QString::fromLocal8Bit(raw.imgdata.idata.make).startsWith(QStringLiteral("Canon"), Qt::CaseInsensitive);
+    if (const double measured = ExifFocalPlane::widthMm(focalPlane); measured > 0.0)
+        return ExifFocalPlane::standardWidthMm(measured, canon);
     switch (raw.imgdata.lens.makernotes.CameraFormat) {
     case LIBRAW_FORMAT_FF: return 36.0;
     case LIBRAW_FORMAT_APSH: return 28.7;
     case LIBRAW_FORMAT_APSC:
-        return QString::fromLocal8Bit(raw.imgdata.idata.make).startsWith(QStringLiteral("Canon"), Qt::CaseInsensitive) ? 22.3 : 23.6;
+        return canon ? 22.3 : 23.6;
     case LIBRAW_FORMAT_FT: return 17.3;
     case LIBRAW_FORMAT_1INCH: return 13.2;
     default: return 0.0;
@@ -512,11 +524,19 @@ ColorPipeline::WorkingImage decodeWithLibRaw(const QString &fileName,
                                              QString *error)
 {
     RawDecodeTimer timer(fileName);
+    CanonMakernotes::FileInfoCapture canonFileInfo;   // outlives `raw`, which calls back into it
+    ExifFocalPlane::Capture focalPlane;               // idem
     RawProcessor raw;
     raw.set_progress_handler([](void *context, enum LibRaw_progress, int, int) {
         const auto *options = static_cast<const Options *>(context);
         return options->cancellationRequested && options->cancellationRequested() ? 1 : 0;
     }, const_cast<Options *>(&options));
+#if LIBRAW_COMPILE_CHECK_VERSION_NOTLESS(0, 22)
+    // The makernotes callback came with LibRaw 0.22; older ones (Ubuntu 24.04's 0.21) give
+    // no Canon focus distance, and the lens profile keeps its farthest entry.
+    raw.set_makernotes_handler(&CanonMakernotes::readFileInfo, &canonFileInfo);
+#endif
+    raw.set_exifparser_handler(&ExifFocalPlane::read, &focalPlane);
     int result = openRaw(raw, fileName);
     if (result != LIBRAW_SUCCESS) {
         if (error)
@@ -535,8 +555,9 @@ ColorPipeline::WorkingImage decodeWithLibRaw(const QString &fileName,
         metadata->lensModel = QString::fromLocal8Bit(raw.imgdata.lens.Lens).trimmed();
         metadata->iso = static_cast<int>(std::lround(raw.imgdata.other.iso_speed));
         metadata->focalLengthMm = raw.imgdata.other.focal_len;
-        metadata->sensorWidthMm = sensorWidthOf(raw);
+        metadata->sensorWidthMm = sensorWidthOf(raw, focalPlane);
         metadata->exposureSeconds = raw.imgdata.other.shutter;
+        metadata->aperture = raw.imgdata.other.aperture;
         if (raw.imgdata.other.timestamp > 0)
             metadata->captureDate = QDateTime::fromSecsSinceEpoch(
                 static_cast<qint64>(raw.imgdata.other.timestamp));
@@ -553,7 +574,7 @@ ColorPipeline::WorkingImage decodeWithLibRaw(const QString &fileName,
         CameraProfileEngine::findProfiles(
             sourceMetadata.cameraMake, sourceMetadata.cameraModel,
             sourceMetadata.lensMake, sourceMetadata.lensModel,
-            options.profileDirectories);
+            options.profileDirectories, options.cancellationRequested);
     if (options.preferCameraNeutral)
         preferCameraNeutral(profiles, sourceMetadata.cameraMake, sourceMetadata.cameraModel, options.profileDirectories);
     const QString defaultProfile = profiles.dcpPath;
@@ -595,8 +616,11 @@ ColorPipeline::WorkingImage decodeWithLibRaw(const QString &fileName,
     }
     CameraProfileEngine::CaptureSettings capture;
     capture.focalLengthMm = raw.imgdata.other.focal_len;
-    capture.sensorWidthMm = sensorWidthOf(raw);
+    capture.sensorWidthMm = sensorWidthOf(raw, focalPlane);
     capture.aperture = raw.imgdata.other.aperture;
+    if (raw.imgdata.idata.maker_index == LIBRAW_CAMERAMAKER_Canon)
+        capture.focusDistanceM = CanonMakernotes::profileFocusDistanceM(
+            CanonMakernotes::focusRangeFromFileInfo(canonFileInfo.values));
     if (metadata) {
         metadata->dcpProfile = profiles.dcpPath.isEmpty()
                                    ? QString()

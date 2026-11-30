@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "created_utc": "20261122T163123Z",
+  "inputs": {
+    "docs\\validation\\raw\\b5-guided-cutout-boundary-plan-v001-20261122T162651Z.json": "9fcd9cd724103f187328c56dc9bd0c6a48254d66548bea176b9836baa7f838dd",
+    "docs\\validation\\raw\\b5-guided-cutout-boundary-result-v001-20261122T162651Z.json": "0f23a1de8ac61576bd5dba3ab8dbf6503ac3bfa7595266efaa5ff955b956bf79",
+    "docs\\validation\\raw\\b5-sam-transfer-train-v002-20261120T164418Z.json": "cb3630f8a71ebc2b74e80f5f624555be5509f1bd6b53c51fb9c55595bf8a47c4",
+    "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations-guided-extension-20261121T133846Z\\corpus-reviewed-v001-20261122T111132961281Z.json": "3daa37a973b87458d8a414c9374f92f3598b611e229a5b91ba02af8b022e0515",
+    "docs\\validation\\raw\\b5-transfer-human-reviewed-v001-20261120T161614Z.json": "73a6eb1a9db7365c7827a2819b12f78ce4ebd299f206f37e7c343cef95699ce7",
+    "docs\\validation\\raw\\b5-transfer-event-safe-worklist-v002-20261120T095244Z.json": "dd42cba0ba1986458d9c659453d2ec32795a97f25b48d157f95e1bc657a9df9d",
+    "docs\\validation\\raw\\b5-guided-cutout-user-gestures-result-v001-20261122T153915Z.json": "ca278701e982b8a0dfc613490fb35c0dba68d977ad017ca6d82eb3cc7e2ca5fb",
+    "build-patch_detection\\guided-cnn-expanded-20261122T111132Z\\run\\step-8192.pt": "b87d32fad2fe4aad231eb2d0b3b29676033556517e16bb7717418d7c9260743a",
+    "tests\\study_guided_cutout_adaptation.py": "8eb9684c113eee43b5b9ba364e6d0e10d40290f29bd94a971d81dcf917e37126",
+    "tests\\study_guided_cutout_boundary.py": "b339c21ccf5882706c9e6282f78c6cde691223706b3f29ace39dec3b8991595a",
+    "tests\\compare_guided_cutout_checkpoints.py": "607627513d2eb51670198cc581045b49d8e7007b820b0c641925277f752f52ed",
+    "tests\\study_guided_cutout_cnn.py": "7772b17428ed9bb13ef1a3e1385a0d4ed3e62aa2eae5b9264f4ccb1c4b7d5a46",
+    "tests\\guided_cutout_cnn.py": "26ff4a42aaa9de180f3736f327feb8f68623530e2ffa9dbb17259a83cbc0ac60",
+    "tests\\export_guided_cutout_user_guides.py": "7f0c175eb6761229b5cf13eccc0de0437718fb76a1ac1e274296d98990cc64cf"
+  },
+  "training_plan": "docs\\validation\\raw\\b5-guided-cutout-boundary-plan-v001-20261122T162651Z.json",
+  "boundary_result": "docs\\validation\\raw\\b5-guided-cutout-boundary-result-v001-20261122T162651Z.json",
+  "seed": 1729,
+  "steps": 512,
+  "batch": 4,
+  "tiles_per_gesture": 12,
+  "learning_rate": 0.0002,
+  "preservation_weights": [
+    4,
+    4
+  ],
+  "training_budget_seconds": 180,
+  "selection": "fixed final checkpoint; no validation-based checkpoint selection",
+  "configuration": "start with the frozen 70-mask features and existing guide skip; zero and adapt the head plus last decoder block",
+  "comparison": "same 4px native band; raw guide vs frozen checkpoint vs adapted checkpoint",
+  "success_signal": "paired IoU by gesture type, fewer regressions than frozen checkpoint, boundary F at 2/5 px, zero changed pixels outside band"
+}

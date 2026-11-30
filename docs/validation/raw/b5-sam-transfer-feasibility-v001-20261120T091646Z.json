@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-11-20T09:16:49.344532+00:00",
+  "checkpoint": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\models\\sam2.1_hiera_tiny.pt",
+  "checkpoint_sha256": "7402e0d864fa82708a20fbd15bc84245c2f26dff0eb43a4b5b93452deb34be69",
+  "tool_sha256": "d9e23f00622421f3132f2bc62dd1cdab19fd8ff622684e3772cf48b4b59614a2",
+  "adaptation_source_sha256": "45c56ad8701d8399d5a615b5a013aedd62809fab4791296e50ee3a2877c229cd",
+  "sam_base_source_sha256": "5ac8be9a6e9935d2f4ee6efa1edff87915aa7cdd7da1207e1be21af6462093f2",
+  "torch": "2.9.1+cu128",
+  "sam2_version": "1.0",
+  "device": "NVIDIA GeForce RTX 3060",
+  "precision": "FP32, TF32 off",
+  "total_parameters": 38962498,
+  "trainable_parameters": 4221329,
+  "trainable_modules": [
+    "sam_prompt_encoder",
+    "sam_mask_decoder"
+  ],
+  "frozen_image_encoder_eval": true,
+  "gradient_checks": {
+    "mask_tokens": true,
+    "positive_point_embedding": true,
+    "high_resolution_projection": true
+  },
+  "image_encoder_gradients_absent": true,
+  "mask_shape": [
+    1,
+    3,
+    256,
+    256
+  ],
+  "quality_shape": [
+    1,
+    3
+  ],
+  "synthetic_loss": 1.0063073635101318,
+  "wall_seconds": 1.122872499996447,
+  "peak_cuda_allocated_bytes": 626877952,
+  "peak_host_wset_bytes": 1722662912,
+  "optimizer_updates": 0,
+  "training_started": false,
+  "source_image_pixels_opened": false,
+  "test_pixels_opened": false,
+  "limits": [
+    "Synthetic feasibility only, no quality or training-time qualification",
+    "Some prompt/decoder branches are unused with one positive and no mask prompt",
+    "Future cache must keep raw encoder features or freeze projections explicitly"
+  ],
+  "all_checked_gradients_finite_nonzero": true
+}

@@ -119,7 +119,7 @@ QVariant UiPreferences::normalized(const QString &key, const QVariant &input, bo
     }
     if (key.startsWith(QStringLiteral("sections/")) ||
         key.startsWith(QStringLiteral("layout/show")) || key == QStringLiteral("window/positionSaved") ||
-        key == QStringLiteral("neural/enabled")) {
+        key == QStringLiteral("neural/enabled") || key == QStringLiteral("segmentation/enabled")) {
         const QString text = input.toString().trimmed().toLower();
         *ok = text == QStringLiteral("true") || text == QStringLiteral("false") ||
               text == QStringLiteral("1") || text == QStringLiteral("0");

@@ -1,0 +1,6187 @@
+{
+  "schema_version": 1,
+  "data_version": 2,
+  "campaign_id": "b6-beta-click-v002-20261128T122944Z",
+  "measured_at_utc": "2026-11-28T12:29:46.151599+00:00",
+  "analyzer": "qualify_beta_click.py",
+  "analyzer_version": 2,
+  "protocol": "B6 beta click / recorded and simulated corrections",
+  "protocol_version": 2,
+  "model_id": "sam21-tiny-ipr-2718-step8192",
+  "model_sha256": {
+    "encoder": "26fb3eb4065549cc0021e5294bb32c87145ee8ab80ee8975db695159d1278973",
+    "decoder": "d5bb02911ec748871774e02f9e2f364766a757c37cb47ee1312e304817a500b9"
+  },
+  "corpus": "b5-transfer-human-reviewed-v001-20261120T161614Z.json",
+  "corpus_sha256": "73a6eb1a9db7365c7827a2819b12f78ce4ebd299f206f37e7c343cef95699ce7",
+  "corpus_count": 25,
+  "excluded": [],
+  "ort_version": "1.32.0",
+  "records": [
+    {
+      "click_count": 1,
+      "clicks": [
+        [
+          0.03993055555555555,
+          0.8000578703703703,
+          1
+        ]
+      ],
+      "iou": [
+        0.4928539668424061,
+        0.45243042743673895,
+        0.5137429622733519,
+        0.48943639765393426
+      ],
+      "scores": [
+        0.9931914806365967,
+        0.9345037937164307,
+        0.9726701974868774,
+        0.9927884340286255
+      ],
+      "stability": [
+        0.9994488839900799,
+        0.9989676087237063,
+        0.997707079392376,
+        0.999314411079117
+      ],
+      "selected": 3,
+      "highest_score": 0,
+      "oracle": 2,
+      "object_score": 20.95060157775879,
+      "respects_clicks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "ranked_valid": 0,
+      "object_id": "a871939740eabf5d63167890f9e8aca9",
+      "photo_id": "607c3659d10170c23f69c5ec",
+      "category": "tree",
+      "group": "Canon EOS 60D|2026-01-20",
+      "truth_sha256": "5ba5234bb211fb3213d49ec58968726ed1cae59df86b6cec98e61a9f54f81f27",
+      "source_sha256": "c0a0ec9be84ada5a56966303b359dc8b5a54aadbf1206d2eb65556039b8c0056"
+    },
+    {
+      "click_count": 1,
+      "clicks": [
+        [
+          0.5,
+          0.30005787037037035,
+          1
+        ]
+      ],
+      "iou": [
+        0.7562394430920563,
+        0.9457941751186377,
+        0.33886898256247205,
+        0.6242967236325699
+      ],
+      "scores": [
+        0.9944103956222534,
+        0.9871017932891846,
+        0.3150029182434082,
+        0.979507565498352
+      ],
+      "stability": [
+        0.9966706560765967,
+        0.9979436776801895,
+        0.9737505561322853,
+        0.9963692258765536
+      ],
+      "selected": 1,
+      "highest_score": 0,
+      "oracle": 1,
+      "object_score": 17.757848739624023,
+      "respects_clicks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "ranked_valid": 0,
+      "object_id": "9c88e9b6b85901a548b60c818daaf46a",
+      "photo_id": "607c3659d10170c23f69c5ec",
+      "category": "sky",
+      "group": "Canon EOS 60D|2026-01-20",
+      "truth_sha256": "342910dec1a16739c2719675c607d8e0a4ed6f997b28baa0022f2bc8c42bb21d",
+      "source_sha256": "c0a0ec9be84ada5a56966303b359dc8b5a54aadbf1206d2eb65556039b8c0056"
+    },
+    {
+      "click_count": 1,
+      "clicks": [
+        [
+          0.5,
+          0.30005787037037035,
+          1
+        ]
+      ],
+      "iou": [
+        0.5667717012805392,
+        0.5868052819541706,
+        0.0017270892414603613,
+        0.484480042486155
+      ],
+      "scores": [
+        0.9852685928344727,
+        0.9958124160766602,
+        0.10666170716285706,
+        0.9763072729110718
+      ],
+      "stability": [
+        0.9962335216572504,
+        0.997219730941704,
+        0.9711538461538461,
+        0.9942509488725162
+      ],
+      "selected": 1,
+      "highest_score": 1,
+      "oracle": 1,
+      "object_score": 18.378982543945312,
+      "respects_clicks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "ranked_valid": 1,
+      "object_id": "21ff38d1dfe83504558aaea87b0881e4",
+      "photo_id": "5521262ea45be2eb4615fac0",
+      "category": "sky",
+      "group": "Canon EOS 60D|2026-01-20",
+      "truth_sha256": "703b61fd830d60d82c1f13c4268ec83b412f7f76d854151b1bdddcecaf4c300e",
+      "source_sha256": "b831946014e21fdec4ce127d73efbe29f0337f928b70f5490e7251ea894572d3"
+    },
+    {
+      "click_count": 1,
+      "clicks": [
+        [
+          0.19984567901234568,
+          0.8029513888888888,
+          1
+        ]
+      ],
+      "iou": [
+        0.4089470655926352,
+        0.42391080218795574,
+        0.23808973373482137,
+        0.37743300307928546
+      ],
+      "scores": [
+        0.9946907758712769,
+        0.985892117023468,
+        0.36307817697525024,
+        0.9893588423728943
+      ],
+      "stability": [
+        0.9931770468859342,
+        0.9937906805740897,
+        0.9746543778801844,
+        0.9960501629307791
+      ],
+      "selected": 3,
+      "highest_score": 0,
+      "oracle": 1,
+      "object_score": 19.642885208129883,
+      "respects_clicks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "ranked_valid": 0,
+      "object_id": "2f4802a1aadafed346e0ba7dda6a7826",
+      "photo_id": "5521262ea45be2eb4615fac0",
+      "category": "tree",
+      "group": "Canon EOS 60D|2026-01-20",
+      "truth_sha256": "53fa7b70fe2ce38b7b0a45c6d9761a7041252972382ca103e907cc0f6331c4f2",
+      "source_sha256": "b831946014e21fdec4ce127d73efbe29f0337f928b70f5490e7251ea894572d3"
+    },
+    {
+      "click_count": 1,
+      "clicks": [
+        [
+          0.3,
+          0.6,
+          1
+        ]
+      ],
+      "iou": [
+        0.9613289682482952,
+        0.9624347328517273,
+        0.2038833070118495,
+        0.8768560671545746
+      ],
+      "scores": [
+        0.9765698909759521,
+        0.9713150262832642,
+        0.1950315237045288,
+        0.8868671655654907
+      ],
+      "stability": [
+        0.998758149642968,
+        0.9993788819875776,
+        0.9950580677044725,
+        0.9949826989619377
+      ],
+      "selected": 1,
+      "highest_score": 0,
+      "oracle": 1,
+      "object_score": 19.92708969116211,
+      "respects_clicks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "ranked_valid": 0,
+      "object_id": "20674ebf43e0a46dd0c72e9656adc4dd",
+      "photo_id": "afa273486d5ee42a230bb672",
+      "category": "person",
+      "group": "Canon EOS R7|2025-09-13",
+      "truth_sha256": "fb9afebeed90a1e507db12ba1a68518d224920f1028c1192d2ca720115e5d5f7",
+      "source_sha256": "6c637636ed5d11a86e2e33b70f870ab53a342db2bc8cfce11f92dd3088c45150"
+    },
+    {
+      "click_count": 1,
+      "clicks": [
+        [
+          0.730028735632184,
+          0.5299568965517242,
+          1
+        ]
+      ],
+      "iou": [
+        0.9071608583865794,
+        0.8882824735418348,
+        0.4188508984690817,
+        0.9015544041450777
+      ],
+      "scores": [
+        0.981251060962677,
+        0.9806415438652039,
+        0.46671414375305176,
+        0.9806678891181946
+      ],
+      "stability": [
+        0.9974373576309795,
+        0.9961986822098328,
+        0.9980494148244473,
+        0.9975429975429976
+      ],
+      "selected": 3,
+      "highest_score": 0,
+      "oracle": 0,
+      "object_score": 19.432422637939453,
+      "respects_clicks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "ranked_valid": 0,
+      "object_id": "564fd81923abfea37b3fe340453e65bd",
+      "photo_id": "5bd1064c17cbf47fd12cffd9",
+      "category": "person",
+      "group": "Canon EOS R7|2025-09-13",
+      "truth_sha256": "48232c3a47f61c6b8283d6b0043d78a38ddd8e19b2f70a60386d50a602a4af09",
+      "source_sha256": "9cdd697a850b3c4831c4ec21a3d93021d8908152dcfd9a3aeaa9642ba3b1ae69"
+    },
+    {
+      "click_count": 1,
+      "clicks": [
+        [
+          0.4,
+          0.5,
+          1
+        ]
+      ],
+      "iou": [
+        0.966680325769605,
+        0.9735349716446124,
+        0.28353342993169117,
+        0.9646898817008391
+      ],
+      "scores": [
+        0.9899294376373291,
+        0.9901078939437866,
+        0.36179405450820923,
+        0.9881078004837036
+      ],
+      "stability": [
+        0.99945085118067,
+        0.9994577006507592,
+        0.9962335216572504,
+        0.9994470555709152
+      ],
+      "selected": 1,
+      "highest_score": 1,
+      "oracle": 1,
+      "object_score": 19.457115173339844,
+      "respects_clicks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "ranked_valid": 1,
+      "object_id": "ae8063a8a9ad9b810f4e93fe2132ea5b",
+      "photo_id": "5bd1064c17cbf47fd12cffd9",
+      "category": "person",
+      "group": "Canon EOS R7|2025-09-13",
+      "truth_sha256": "75bfff76fe06352341635075d59f1afad174dadb9b89fe8b17d0dd13143293d8",
+      "source_sha256": "9cdd697a850b3c4831c4ec21a3d93021d8908152dcfd9a3aeaa9642ba3b1ae69"
+    },
+    {
+      "click_count": 1,
+      "clicks": [
+        [
+          0.6899425287356322,
+          0.2799568965517241,
+          1
+        ]
+      ],
+      "iou": [
+        0.7681925164513185,
+        0.8435436960435806,
+        0.539678699312881,
+        0.8568087442126867
+      ],
+      "scores": [
+        0.9683676362037659,
+        0.9771751165390015,
+        0.7496887445449829,
+        0.9677099585533142
+      ],
+      "stability": [
+        0.9948253557567918,
+        0.9983948635634029,
+        1.0,
+        0.9965733866362079
+      ],
+      "selected": 1,
+      "highest_score": 1,
+      "oracle": 3,
+      "object_score": 18.55988311767578,
+      "respects_clicks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "ranked_valid": 1,
+      "object_id": "1d8297bc712738943461021a95a31244",
+      "photo_id": "5bd1064c17cbf47fd12cffd9",
+      "category": "person",
+      "group": "Canon EOS R7|2025-09-13",
+      "truth_sha256": "8a4df290e925a68151273473ef4ebc480872fab08756b1c5b12d5f73e12b2b8e",
+      "source_sha256": "9cdd697a850b3c4831c4ec21a3d93021d8908152dcfd9a3aeaa9642ba3b1ae69"
+    },
+    {
+      "click_count": 1,
+      "clicks": [
+        [
+          0.55,
+          0.7,
+          1
+        ]
+      ],
+      "iou": [
+        0.7757605318303346,
+        0.7702217378097808,
+        0.8228368133497099,
+        0.7812609554034357
+      ],
+      "scores": [
+        0.9779578447341919,
+        0.9817568063735962,
+        0.9089210033416748,
+        0.9692990779876709
+      ],
+      "stability": [
+        0.997100328629422,
+        0.9956323585263958,
+        0.9947864945382324,
+        0.9960111687275628
+      ],
+      "selected": 1,
+      "highest_score": 1,
+      "oracle": 2,
+      "object_score": 22.005525588989258,
+      "respects_clicks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "ranked_valid": 1,
+      "object_id": "438773d39efc26f14715019deb1bce6f",
+      "photo_id": "5bd1064c17cbf47fd12cffd9",
+      "category": "person",
+      "group": "Canon EOS R7|2025-09-13",
+      "truth_sha256": "91766b3ad98fe374a2524bca64cdd541dbbce58eaf6eb6ee48cda49891f02d45",
+      "source_sha256": "9cdd697a850b3c4831c4ec21a3d93021d8908152dcfd9a3aeaa9642ba3b1ae69"
+    },
+    {
+      "click_count": 1,
+      "clicks": [
+        [
+          0.5,
+          0.5499614197530864,
+          1
+        ]
+      ],
+      "iou": [
+        0.8213139318727617,
+        0.9502293623852961,
+        0.2369713809189132,
+        0.5892803169620585
+      ],
+      "scores": [
+        0.9575712084770203,
+        0.9783908128738403,
+        0.4796082079410553,
+        0.7788034677505493
+      ],
+      "stability": [
+        0.98989898989899,
+        0.9990842863538317,
+        0.996645942408377,
+        0.9756765568959895
+      ],
+      "selected": 1,
+      "highest_score": 1,
+      "oracle": 1,
+      "object_score": 21.904804229736328,
+      "respects_clicks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "ranked_valid": 1,
+      "object_id": "4d1ade7b5cf2e5845df633593d405e98",
+      "photo_id": "d366275a743027daa6fe5d2d",
+      "category": "person",
+      "group": "Canon EOS 60D|2025-12-25",
+      "truth_sha256": "baccdf994f99a17afebb051aa63a08b77a170dc67d70991cb676d10cc2d7715f",
+      "source_sha256": "cda9e9cb2dd9ef75c1df3c4acd759b41dafcf944af5867bd2697fa1ae1571e03"
+    },
+    {
+      "click_count": 1,
+      "clicks": [
+        [
+          0.6001157407407407,
+          0.7999614197530864,
+          1
+        ]
+      ],
+      "iou": [
+        0.9753028123387105,
+        0.9760417208765986,
+        0.6529723207045337,
+        0.9384507901792988
+      ],
+      "scores": [
+        0.9945510625839233,
+        0.9931373596191406,
+        0.7704417705535889,
+        0.9726487994194031
+      ],
+      "stability": [
+        0.9992002132764596,
+        0.9994105858776376,
+        0.9976535354902757,
+        0.9977777777777778
+      ],
+      "selected": 1,
+      "highest_score": 0,
+      "oracle": 1,
+      "object_score": 19.706228256225586,
+      "respects_clicks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "ranked_valid": 0,
+      "object_id": "92e6940b2bf0391bae67cc2c1aa75e01",
+      "photo_id": "47cf57bd56613988578fedf1",
+      "category": "person",
+      "group": "Canon EOS 60D|2025-12-25",
+      "truth_sha256": "c6284843d2f11f0aafa9e2707487d1d7df0fea31ae2c3cb66932c826c7c8eedc",
+      "source_sha256": "d90a268960a17768685b129af539eb75cff3d8eb99b48781359f214c3b6342a3"
+    },
+    {
+      "click_count": 1,
+      "clicks": [
+        [
+          0.5,
+          0.8,
+          1
+        ]
+      ],
+      "iou": [
+        0.9488638935015474,
+        0.9524487402153068,
+        0.05191172007715947,
+        0.9445438656351621
+      ],
+      "scores": [
+        0.9989864230155945,
+        0.9987842440605164,
+        0.11456674337387085,
+        0.9987931251525879
+      ],
+      "stability": [
+        0.9997261345852895,
+        0.9994933551580342,
+        0.9622015915119363,
+        0.9995286353994814
+      ],
+      "selected": 3,
+      "highest_score": 0,
+      "oracle": 1,
+      "object_score": 18.2030029296875,
+      "respects_clicks": [
+        true,
+        true,
+        false,
+        true
+      ],
+      "ranked_valid": 0,
+      "object_id": "8bbf0db67d58bc7e09444473961e12e8",
+      "photo_id": "f147d4f98fa856fc6febcf0f",
+      "category": "sea",
+      "group": "Canon EOS R6 Mark III|2026-08-12",
+      "truth_sha256": "3f7cbe29844af6c45e35342940e49c2812a28997129768b2b723f9132b5e38a1",
+      "source_sha256": "e86a5fe569b56e444ee61699d129a939d4517deb82f265ffba1ae58b01c8fcef"
+    },
+    {
+      "click_count": 2,
+      "clicks": [
+        [
+          0.5,
+          0.8,
+          1
+        ],
+        [
+          0.18605594523789404,
+          0.6996809161798314,
+          1
+        ]
+      ],
+      "iou": [
+        0.9494427209008388,
+        0.9552449256693243,
+        0.8819155275087898,
+        0.9468234016030975
+      ],
+      "scores": [
+        0.998961329460144,
+        0.9986433982849121,
+        0.921984076499939,
+        0.9987591505050659
+      ],
+      "stability": [
+        0.9998042593172565,
+        0.9996114392290955,
+        0.9878307327001357,
+        0.9995682041216879
+      ],
+      "selected": 0,
+      "highest_score": 0,
+      "oracle": 1,
+      "object_score": 19.939226150512695,
+      "respects_clicks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "ranked_valid": 0,
+      "object_id": "8bbf0db67d58bc7e09444473961e12e8",
+      "photo_id": "f147d4f98fa856fc6febcf0f",
+      "category": "sea",
+      "group": "Canon EOS R6 Mark III|2026-08-12",
+      "truth_sha256": "3f7cbe29844af6c45e35342940e49c2812a28997129768b2b723f9132b5e38a1",
+      "source_sha256": "e86a5fe569b56e444ee61699d129a939d4517deb82f265ffba1ae58b01c8fcef"
+    },
+    {
+      "click_count": 3,
+      "clicks": [
+        [
+          0.5,
+          0.8,
+          1
+        ],
+        [
+          0.18605594523789404,
+          0.6996809161798314,
+          1
+        ],
+        [
+          0.10044548538590624,
+          0.5728876542449738,
+          0
+        ]
+      ],
+      "iou": [
+        0.9481198268687692,
+        0.9603708745774042,
+        0.8950584595660475,
+        0.9480968978616869
+      ],
+      "scores": [
+        0.9985837936401367,
+        0.9972891807556152,
+        0.9129461050033569,
+        0.9984734058380127
+      ],
+      "stability": [
+        0.999373482653301,
+        0.9995359449321319,
+        0.9925425988418114,
+        0.9995300751879699
+      ],
+      "selected": 0,
+      "highest_score": 0,
+      "oracle": 1,
+      "object_score": 20.095014572143555,
+      "respects_clicks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "ranked_valid": 0,
+      "object_id": "8bbf0db67d58bc7e09444473961e12e8",
+      "photo_id": "f147d4f98fa856fc6febcf0f",
+      "category": "sea",
+      "group": "Canon EOS R6 Mark III|2026-08-12",
+      "truth_sha256": "3f7cbe29844af6c45e35342940e49c2812a28997129768b2b723f9132b5e38a1",
+      "source_sha256": "e86a5fe569b56e444ee61699d129a939d4517deb82f265ffba1ae58b01c8fcef"
+    },
+    {
+      "click_count": 1,
+      "clicks": [
+        [
+          0.2,
+          0.2,
+          1
+        ]
+      ],
+      "iou": [
+        0.992938991567327,
+        0.9140520284581546,
+        0.935536242280655,
+        0.9917189490070286
+      ],
+      "scores": [
+        0.9967066645622253,
+        0.972461462020874,
+        0.8310157060623169,
+        0.9964134097099304
+      ],
+      "stability": [
+        0.9997976476539775,
+        0.9916399898666544,
+        0.9834392137698865,
+        0.9996955937190838
+      ],
+      "selected": 3,
+      "highest_score": 0,
+      "oracle": 0,
+      "object_score": 18.728193283081055,
+      "respects_clicks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "ranked_valid": 0,
+      "object_id": "84267769afccb25f9cc6862098bd4e47",
+      "photo_id": "f147d4f98fa856fc6febcf0f",
+      "category": "sky",
+      "group": "Canon EOS R6 Mark III|2026-08-12",
+      "truth_sha256": "bd9305f7af3f383997e714d8937f4be8ac77fae51058ff1770b0e0d622ee79d8",
+      "source_sha256": "e86a5fe569b56e444ee61699d129a939d4517deb82f265ffba1ae58b01c8fcef"
+    },
+    {
+      "click_count": 2,
+      "clicks": [
+        [
+          0.2,
+          0.2,
+          1
+        ],
+        [
+          0.591237580133042,
+          0.5320912847741603,
+          1
+        ]
+      ],
+      "iou": [
+        0.9928389313300878,
+        0.9319070684727062,
+        0.9570476577027269,
+        0.9924123279628586
+      ],
+      "scores": [
+        0.997242271900177,
+        0.9595251083374023,
+        0.9165411591529846,
+        0.9968283176422119
+      ],
+      "stability": [
+        0.9997724974721941,
+        0.991490063883454,
+        0.9953194415062407,
+        0.9997973554891332
+      ],
+      "selected": 0,
+      "highest_score": 0,
+      "oracle": 0,
+      "object_score": 21.661685943603516,
+      "respects_clicks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "ranked_valid": 0,
+      "object_id": "84267769afccb25f9cc6862098bd4e47",
+      "photo_id": "f147d4f98fa856fc6febcf0f",
+      "category": "sky",
+      "group": "Canon EOS R6 Mark III|2026-08-12",
+      "truth_sha256": "bd9305f7af3f383997e714d8937f4be8ac77fae51058ff1770b0e0d622ee79d8",
+      "source_sha256": "e86a5fe569b56e444ee61699d129a939d4517deb82f265ffba1ae58b01c8fcef"
+    },
+    {
+      "click_count": 1,
+      "clicks": [
+        [
+          0.4,
+          0.3,
+          1
+        ]
+      ],
+      "iou": [
+        0.9636836981157209,
+        0.992967725416845,
+        0.4299603310642049,
+        0.8672373769528381
+      ],
+      "scores": [
+        0.9956104755401611,
+        0.9903942942619324,
+        0.5827733874320984,
+        0.9937745332717896
+      ],
+      "stability": [
+        0.9973202030545327,
+        0.999518153059728,
+        0.9549251152073732,
+        0.9966886622675465
+      ],
+      "selected": 3,
+      "highest_score": 0,
+      "oracle": 1,
+      "object_score": 19.34590721130371,
+      "respects_clicks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "ranked_valid": 0,
+      "object_id": "56f7650d9a5519fcf0fa45f628591939",
+      "photo_id": "5832bd07058deb381032206e",
+      "category": "sky",
+      "group": "Canon EOS R6 Mark III|2026-08-12",
+      "truth_sha256": "264f060955219906f96d1ddbed4969bd5e76ab4dec06961cd41553eab8094bee",
+      "source_sha256": "98035cb29e8e041f6e1283efed369f0e8f29df34f18227700eaac4177409041d"
+    },
+    {
+      "click_count": 1,
+      "clicks": [
+        [
+          0.7000385802469136,
+          0.8000578703703703,
+          1
+        ]
+      ],
+      "iou": [
+        0.8954784138708406,
+        0.8884995019469347,
+        0.8199355134028501,
+        0.9592185700801099
+      ],
+      "scores": [
+        0.9956199526786804,
+        0.9953932166099548,
+        0.8531759977340698,
+        0.9950407147407532
+      ],
+      "stability": [
+        0.9961860055742996,
+        0.9975345644397177,
+        0.9927072671443193,
+        0.9984623541887593
+      ],
+      "selected": 1,
+      "highest_score": 0,
+      "oracle": 3,
+      "object_score": 20.188291549682617,
+      "respects_clicks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "ranked_valid": 0,
+      "object_id": "259fd7e51aaa8fed0e487820d7c98a59",
+      "photo_id": "94b7b7cdf6127bbfcee29252",
+      "category": "sea",
+      "group": "Canon EOS 60D|2025-01-26",
+      "truth_sha256": "a0303673636c0dac3654f749c74b9cce648d84a43479284b51475343a5bfe745",
+      "source_sha256": "5ec946d8d29f4b315ae933d4f6c87ee66c9e484ae6abae315bd7137e70e41d72"
+    },
+    {
+      "click_count": 1,
+      "clicks": [
+        [
+          0.44502314814814814,
+          0.6901041666666666,
+          1
+        ]
+      ],
+      "iou": [
+        0.08044086198387893,
+        0.3731100634043245,
+        0.015298568843559795,
+        0.08636288863299885
+      ],
+      "scores": [
+        0.8915766477584839,
+        0.11016088724136353,
+        0.6524039506912231,
+        0.45798346400260925
+      ],
+      "stability": [
+        0.9787234042553191,
+        0.9876543209876543,
+        1.0,
+        1.0
+      ],
+      "selected": 2,
+      "highest_score": 0,
+      "oracle": 1,
+      "object_score": 18.87017250061035,
+      "respects_clicks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "ranked_valid": 0,
+      "object_id": "9c78eae2142d3195be0b4ba5b02b059a",
+      "photo_id": "94b7b7cdf6127bbfcee29252",
+      "category": "building",
+      "group": "Canon EOS 60D|2025-01-26",
+      "truth_sha256": "6f1015fdafc21a1aec25d61c6ec777d2c3f47e0ea202e4d831219923a2bd60dc",
+      "source_sha256": "5ec946d8d29f4b315ae933d4f6c87ee66c9e484ae6abae315bd7137e70e41d72"
+    },
+    {
+      "click_count": 1,
+      "clicks": [
+        [
+          0.3298611111111111,
+          0.4799382716049383,
+          1
+        ]
+      ],
+      "iou": [
+        0.8110754831441199,
+        0.803918242727504,
+        0.6212148280482358,
+        0.8041878890775326
+      ],
+      "scores": [
+        0.9873836040496826,
+        0.9844744205474854,
+        0.761583685874939,
+        0.9851136207580566
+      ],
+      "stability": [
+        0.9978177850518276,
+        0.9968684759916493,
+        0.9977511244377811,
+        0.9966536530953709
+      ],
+      "selected": 3,
+      "highest_score": 0,
+      "oracle": 0,
+      "object_score": 22.98830795288086,
+      "respects_clicks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "ranked_valid": 0,
+      "object_id": "bbbdc2503eea303217e2123d17edceff",
+      "photo_id": "53bac213c3b6cc7995745530",
+      "category": "building",
+      "group": "Canon EOS 60D|2025-01-26",
+      "truth_sha256": "63f310c5877fe77f7d39c864d9645b71692fb26d1910e9c7432709dce6d38d48",
+      "source_sha256": "86f66146aaae7dd7922f59a8773f85e8e03ebb5564efc7cf9ba7e7b44730ec46"
+    },
+    {
+      "click_count": 1,
+      "clicks": [
+        [
+          0.5,
+          0.75,
+          1
+        ]
+      ],
+      "iou": [
+        0.9923660244343662,
+        0.9921380454283877,
+        0.8923183023272904,
+        0.9925948519817668
+      ],
+      "scores": [
+        0.9993698596954346,
+        0.9991776943206787,
+        0.9313899278640747,
+        0.9993355870246887
+      ],
+      "stability": [
+        0.9996377467850027,
+        0.9996984136558297,
+        0.9904957012358947,
+        0.9998790042046038
+      ],
+      "selected": 3,
+      "highest_score": 0,
+      "oracle": 3,
+      "object_score": 19.537315368652344,
+      "respects_clicks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "ranked_valid": 0,
+      "object_id": "1639940598f5107bba49a467602aaa92",
+      "photo_id": "53bac213c3b6cc7995745530",
+      "category": "sea",
+      "group": "Canon EOS 60D|2025-01-26",
+      "truth_sha256": "7e78e3a5f776400e3750114a71028c5d936a624a1c64c9d32360ff53792f3d9c",
+      "source_sha256": "86f66146aaae7dd7922f59a8773f85e8e03ebb5564efc7cf9ba7e7b44730ec46"
+    },
+    {
+      "click_count": 1,
+      "clicks": [
+        [
+          0.8498168498168498,
+          0.2998046875,
+          1
+        ]
+      ],
+      "iou": [
+        0.9837905325359836,
+        0.9734847423431502,
+        0.959208016971065,
+        0.985012993485458
+      ],
+      "scores": [
+        0.9943317174911499,
+        0.9920650720596313,
+        0.960770845413208,
+        0.9944552183151245
+      ],
+      "stability": [
+        0.999392420445052,
+        0.9984308451019951,
+        0.9981813868901716,
+        0.9994643403734312
+      ],
+      "selected": 3,
+      "highest_score": 3,
+      "oracle": 3,
+      "object_score": 21.117733001708984,
+      "respects_clicks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "ranked_valid": 3,
+      "object_id": "e99ff1bb4c4214c0b5b72a3055f4cd11",
+      "photo_id": "5024c8bb4c7806f2654946d6",
+      "category": "rock",
+      "group": "Canon EOS 60D|2026-04-26",
+      "truth_sha256": "c6fed542fe42ab62b7fedb0168560a0df0ea2b9fc8f3b24492e60a000bc06185",
+      "source_sha256": "0463933c546cfd12815127021f48f25aaadefa700926231d246f335730cb7de8"
+    },
+    {
+      "click_count": 1,
+      "clicks": [
+        [
+          0.4901098901098901,
+          0.490234375,
+          1
+        ]
+      ],
+      "iou": [
+        0.1778923622300999,
+        0.5660741885625966,
+        0.05805515239477504,
+        0.3997771055564401
+      ],
+      "scores": [
+        0.8912626504898071,
+        0.12314963340759277,
+        0.8816085457801819,
+        0.17394095659255981
+      ],
+      "stability": [
+        1.0,
+        0.996551724137931,
+        1.0,
+        0.9850187265917603
+      ],
+      "selected": 2,
+      "highest_score": 0,
+      "oracle": 1,
+      "object_score": 19.724597930908203,
+      "respects_clicks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "ranked_valid": 0,
+      "object_id": "a57a6dc3723f0ccbdd17c89f83390fa7",
+      "photo_id": "5024c8bb4c7806f2654946d6",
+      "category": "person",
+      "group": "Canon EOS 60D|2026-04-26",
+      "truth_sha256": "8ddb3d0c6d37dd7be54207a4e1a28786a878cf2779618363dbe4f7b00e34c74b",
+      "source_sha256": "0463933c546cfd12815127021f48f25aaadefa700926231d246f335730cb7de8"
+    },
+    {
+      "click_count": 1,
+      "clicks": [
+        [
+          0.36996336996337,
+          0.5,
+          1
+        ]
+      ],
+      "iou": [
+        0.9133871055053321,
+        0.9239468324579269,
+        0.2658052351375333,
+        0.9118949870354365
+      ],
+      "scores": [
+        0.9772751927375793,
+        0.9786490201950073,
+        0.27573275566101074,
+        0.9701235890388489
+      ],
+      "stability": [
+        0.9988031119090365,
+        0.9970980847359258,
+        1.0,
+        0.9982100238663485
+      ],
+      "selected": 1,
+      "highest_score": 1,
+      "oracle": 1,
+      "object_score": 20.898334503173828,
+      "respects_clicks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "ranked_valid": 1,
+      "object_id": "74dfdafda2afd30575ee156684d0bab4",
+      "photo_id": "5024c8bb4c7806f2654946d6",
+      "category": "person",
+      "group": "Canon EOS 60D|2026-04-26",
+      "truth_sha256": "fd9589ce57e901e3a2b4573493c63b2f3c7bd09630fc019478eb42fb912bdc2a",
+      "source_sha256": "0463933c546cfd12815127021f48f25aaadefa700926231d246f335730cb7de8"
+    },
+    {
+      "click_count": 1,
+      "clicks": [
+        [
+          0.6197802197802198,
+          0.580078125,
+          1
+        ]
+      ],
+      "iou": [
+        0.7444466680008005,
+        0.7825449569976545,
+        0.6008212664793603,
+        0.7479034567396196
+      ],
+      "scores": [
+        0.9589730501174927,
+        0.9535502195358276,
+        0.6965349912643433,
+        0.9447920322418213
+      ],
+      "stability": [
+        0.9936708860759493,
+        1.0,
+        0.9963369963369964,
+        0.9908015768725361
+      ],
+      "selected": 1,
+      "highest_score": 0,
+      "oracle": 1,
+      "object_score": 21.80970573425293,
+      "respects_clicks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "ranked_valid": 0,
+      "object_id": "be044d6a81a51fe0746226c5d9ce6680",
+      "photo_id": "5024c8bb4c7806f2654946d6",
+      "category": "person",
+      "group": "Canon EOS 60D|2026-04-26",
+      "truth_sha256": "e34a7f709f970031054078b9ecd62f46748497cf119deec577efddc63820606e",
+      "source_sha256": "0463933c546cfd12815127021f48f25aaadefa700926231d246f335730cb7de8"
+    },
+    {
+      "click_count": 1,
+      "clicks": [
+        [
+          0.46007326007326005,
+          0.56982421875,
+          1
+        ]
+      ],
+      "iou": [
+        0.57887848585523,
+        0.5626025678154262,
+        0.22188834414043968,
+        0.6457231324990323
+      ],
+      "scores": [
+        0.920621931552887,
+        0.9182597398757935,
+        0.31131279468536377,
+        0.7890781164169312
+      ],
+      "stability": [
+        0.9879518072289156,
+        0.9936642027455121,
+        0.9888888888888889,
+        0.9922360248447205
+      ],
+      "selected": 1,
+      "highest_score": 0,
+      "oracle": 3,
+      "object_score": 21.01007652282715,
+      "respects_clicks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "ranked_valid": 0,
+      "object_id": "081e10466b8dd17217c868b9c3b4dfc2",
+      "photo_id": "5024c8bb4c7806f2654946d6",
+      "category": "person",
+      "group": "Canon EOS 60D|2026-04-26",
+      "truth_sha256": "4432b5317080a0b080008534eed2fb7d955c1bffff5d2080e567f5c04000a3c2",
+      "source_sha256": "0463933c546cfd12815127021f48f25aaadefa700926231d246f335730cb7de8"
+    },
+    {
+      "click_count": 1,
+      "clicks": [
+        [
+          0.5,
+          0.8498168498168498,
+          1
+        ]
+      ],
+      "iou": [
+        0.978261015133253,
+        0.9690731584124199,
+        0.9823378280687345,
+        0.9810135737473298
+      ],
+      "scores": [
+        0.9964793920516968,
+        0.9936481714248657,
+        0.9641069769859314,
+        0.9970358610153198
+      ],
+      "stability": [
+        0.9992805237786891,
+        0.9994634809356893,
+        0.9993737567229057,
+        0.9993472821554193
+      ],
+      "selected": 3,
+      "highest_score": 3,
+      "oracle": 2,
+      "object_score": 19.362363815307617,
+      "respects_clicks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "ranked_valid": 3,
+      "object_id": "b03947c24c65ca37c40c0a4bba12438f",
+      "photo_id": "472d315605133a9eb46d73b6",
+      "category": "rock",
+      "group": "Canon EOS 60D|2026-04-26",
+      "truth_sha256": "de9601ec089cccebef3c1ac957920d1065c61f2b230ae1b5d3c7d655668d5ebb",
+      "source_sha256": "326c9e538431f0b901d6acddc05ddad0b7252be2199bbfe3f91d15eac14ac0b5"
+    },
+    {
+      "click_count": 1,
+      "clicks": [
+        [
+          0.60009765625,
+          0.35018315018315016,
+          1
+        ]
+      ],
+      "iou": [
+        0.8950537565833878,
+        0.9112446061426517,
+        0.52265090764656,
+        0.8366126122290404
+      ],
+      "scores": [
+        0.9805141687393188,
+        0.9813575744628906,
+        0.7045925259590149,
+        0.9342825412750244
+      ],
+      "stability": [
+        0.9976931230126567,
+        0.9989092892201418,
+        0.9918354016982365,
+        0.9978011727078892
+      ],
+      "selected": 1,
+      "highest_score": 1,
+      "oracle": 1,
+      "object_score": 21.078001022338867,
+      "respects_clicks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "ranked_valid": 1,
+      "object_id": "820a8f3860b5887f2da09f8974617e9b",
+      "photo_id": "472d315605133a9eb46d73b6",
+      "category": "person",
+      "group": "Canon EOS 60D|2026-04-26",
+      "truth_sha256": "2dc64b1e8c662730b943020007741451bb16da23ef3141804bd6211335e2f62b",
+      "source_sha256": "326c9e538431f0b901d6acddc05ddad0b7252be2199bbfe3f91d15eac14ac0b5"
+    }
+  ],
+  "summary": {
+    "1": {
+      "count": 25,
+      "photo_count": 12,
+      "median": {
+        "selected": 0.9015544041450777,
+        "highest_score": 0.9071608583865794,
+        "oracle": 0.9239468324579269
+      },
+      "chosen": {
+        "3": 10,
+        "1": 13,
+        "2": 2
+      },
+      "selected_below_iou_50": 4,
+      "selected_violates_clicks": 0,
+      "thresholds": [
+        {
+          "floor": 0,
+          "retained": 25,
+          "below_iou_50": 4,
+          "below_iou_75": 7
+        },
+        {
+          "floor": 0.5,
+          "retained": 25,
+          "below_iou_50": 4,
+          "below_iou_75": 7
+        },
+        {
+          "floor": 0.7,
+          "retained": 25,
+          "below_iou_50": 4,
+          "below_iou_75": 7
+        },
+        {
+          "floor": 0.8,
+          "retained": 25,
+          "below_iou_50": 4,
+          "below_iou_75": 7
+        },
+        {
+          "floor": 0.9,
+          "retained": 23,
+          "below_iou_50": 2,
+          "below_iou_75": 5
+        },
+        {
+          "floor": 0.95,
+          "retained": 22,
+          "below_iou_50": 2,
+          "below_iou_75": 4
+        }
+      ]
+    },
+    "2": {
+      "count": 2,
+      "photo_count": 1,
+      "median": {
+        "selected": 0.9711408261154633,
+        "highest_score": 0.9711408261154633,
+        "oracle": 0.9740419284997061
+      },
+      "chosen": {
+        "0": 2
+      },
+      "selected_below_iou_50": 0,
+      "selected_violates_clicks": 0,
+      "thresholds": [
+        {
+          "floor": 0,
+          "retained": 2,
+          "below_iou_50": 0,
+          "below_iou_75": 0
+        },
+        {
+          "floor": 0.5,
+          "retained": 2,
+          "below_iou_50": 0,
+          "below_iou_75": 0
+        },
+        {
+          "floor": 0.7,
+          "retained": 2,
+          "below_iou_50": 0,
+          "below_iou_75": 0
+        },
+        {
+          "floor": 0.8,
+          "retained": 2,
+          "below_iou_50": 0,
+          "below_iou_75": 0
+        },
+        {
+          "floor": 0.9,
+          "retained": 2,
+          "below_iou_50": 0,
+          "below_iou_75": 0
+        },
+        {
+          "floor": 0.95,
+          "retained": 2,
+          "below_iou_50": 0,
+          "below_iou_75": 0
+        }
+      ]
+    },
+    "3": {
+      "count": 1,
+      "photo_count": 1,
+      "median": {
+        "selected": 0.9481198268687692,
+        "highest_score": 0.9481198268687692,
+        "oracle": 0.9603708745774042
+      },
+      "chosen": {
+        "0": 1
+      },
+      "selected_below_iou_50": 0,
+      "selected_violates_clicks": 0,
+      "thresholds": [
+        {
+          "floor": 0,
+          "retained": 1,
+          "below_iou_50": 0,
+          "below_iou_75": 0
+        },
+        {
+          "floor": 0.5,
+          "retained": 1,
+          "below_iou_50": 0,
+          "below_iou_75": 0
+        },
+        {
+          "floor": 0.7,
+          "retained": 1,
+          "below_iou_50": 0,
+          "below_iou_75": 0
+        },
+        {
+          "floor": 0.8,
+          "retained": 1,
+          "below_iou_50": 0,
+          "below_iou_75": 0
+        },
+        {
+          "floor": 0.9,
+          "retained": 1,
+          "below_iou_50": 0,
+          "below_iou_75": 0
+        },
+        {
+          "floor": 0.95,
+          "retained": 1,
+          "below_iou_50": 0,
+          "below_iou_75": 0
+        }
+      ]
+    }
+  },
+  "simulated_records": [
+    {
+      "click_count": 1,
+      "clicks": [
+        [
+          0.03993055555555555,
+          0.8000578703703703,
+          1
+        ]
+      ],
+      "iou": [
+        0.4928539668424061,
+        0.45243042743673895,
+        0.5137429622733519,
+        0.48943639765393426
+      ],
+      "scores": [
+        0.9931914806365967,
+        0.9345037937164307,
+        0.9726701974868774,
+        0.9927884340286255
+      ],
+      "stability": [
+        0.9994488839900799,
+        0.9989676087237063,
+        0.997707079392376,
+        0.999314411079117
+      ],
+      "selected": 3,
+      "highest_score": 0,
+      "oracle": 2,
+      "object_score": 20.95060157775879,
+      "respects_clicks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "ranked_valid": 0,
+      "object_id": "a871939740eabf5d63167890f9e8aca9",
+      "photo_id": "607c3659d10170c23f69c5ec",
+      "category": "tree",
+      "group": "Canon EOS 60D|2026-01-20",
+      "truth_sha256": "5ba5234bb211fb3213d49ec58968726ed1cae59df86b6cec98e61a9f54f81f27",
+      "source_sha256": "c0a0ec9be84ada5a56966303b359dc8b5a54aadbf1206d2eb65556039b8c0056"
+    },
+    {
+      "click_count": 2,
+      "clicks": [
+        [
+          0.03993055555555555,
+          0.8000578703703703,
+          1
+        ],
+        [
+          0.22607421875,
+          0.9099560761346999,
+          0
+        ]
+      ],
+      "iou": [
+        0.48866498740554154,
+        0.46329964990451944,
+        0.5139557053228989,
+        0.4859951577892804
+      ],
+      "scores": [
+        0.9925768971443176,
+        0.9808736443519592,
+        0.9672050476074219,
+        0.9924340844154358
+      ],
+      "stability": [
+        0.9998629949308124,
+        0.9990780982483867,
+        0.9975655162537591,
+        0.9993174993174994
+      ],
+      "selected": 0,
+      "highest_score": 0,
+      "oracle": 2,
+      "object_score": 20.75465202331543,
+      "respects_clicks": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "ranked_valid": null,
+      "object_id": "a871939740eabf5d63167890f9e8aca9",
+      "photo_id": "607c3659d10170c23f69c5ec",
+      "category": "tree",
+      "group": "Canon EOS 60D|2026-01-20",
+      "truth_sha256": "5ba5234bb211fb3213d49ec58968726ed1cae59df86b6cec98e61a9f54f81f27",
+      "source_sha256": "c0a0ec9be84ada5a56966303b359dc8b5a54aadbf1206d2eb65556039b8c0056"
+    },
+    {
+      "click_count": 3,
+      "clicks": [
+        [
+          0.03993055555555555,
+          0.8000578703703703,
+          1
+        ],
+        [
+          0.22607421875,
+          0.9099560761346999,
+          0
+        ],
+        [
+          0.20654296875,
+          0.773792093704246,
+          0
+        ]
+      ],
+      "iou": [
+        0.4851792446934822,
+        0.4650155663766265,
+        0.5182772591945918,
+        0.4854053378336146
+      ],
+      "scores": [
+        0.9923151135444641,
+        0.9837667346000671,
+        0.959394097328186,
+        0.9926574230194092
+      ],
+      "stability": [
+        0.9987733406024261,
+        0.999604273842501,
+        0.9973977157727338,
+        0.9993188010899182
+      ],
+      "selected": 0,
+      "highest_score": 3,
+      "oracle": 2,
+      "object_score": 21.044984817504883,
+      "respects_clicks": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "ranked_valid": null,
+      "object_id": "a871939740eabf5d63167890f9e8aca9",
+      "photo_id": "607c3659d10170c23f69c5ec",
+      "category": "tree",
+      "group": "Canon EOS 60D|2026-01-20",
+      "truth_sha256": "5ba5234bb211fb3213d49ec58968726ed1cae59df86b6cec98e61a9f54f81f27",
+      "source_sha256": "c0a0ec9be84ada5a56966303b359dc8b5a54aadbf1206d2eb65556039b8c0056"
+    },
+    {
+      "click_count": 1,
+      "clicks": [
+        [
+          0.5,
+          0.30005787037037035,
+          1
+        ]
+      ],
+      "iou": [
+        0.7562394430920563,
+        0.9457941751186377,
+        0.33886898256247205,
+        0.6242967236325699
+      ],
+      "scores": [
+        0.9944103956222534,
+        0.9871017932891846,
+        0.3150029182434082,
+        0.979507565498352
+      ],
+      "stability": [
+        0.9966706560765967,
+        0.9979436776801895,
+        0.9737505561322853,
+        0.9963692258765536
+      ],
+      "selected": 1,
+      "highest_score": 0,
+      "oracle": 1,
+      "object_score": 17.757848739624023,
+      "respects_clicks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "ranked_valid": 0,
+      "object_id": "9c88e9b6b85901a548b60c818daaf46a",
+      "photo_id": "607c3659d10170c23f69c5ec",
+      "category": "sky",
+      "group": "Canon EOS 60D|2026-01-20",
+      "truth_sha256": "342910dec1a16739c2719675c607d8e0a4ed6f997b28baa0022f2bc8c42bb21d",
+      "source_sha256": "c0a0ec9be84ada5a56966303b359dc8b5a54aadbf1206d2eb65556039b8c0056"
+    },
+    {
+      "click_count": 2,
+      "clicks": [
+        [
+          0.5,
+          0.30005787037037035,
+          1
+        ],
+        [
+          0.02294921875,
+          0.9890190336749634,
+          1
+        ]
+      ],
+      "iou": [
+        0.9553905683771691,
+        0.9581670889262122,
+        0.5083598762034522,
+        0.7200543245818734
+      ],
+      "scores": [
+        0.9979344606399536,
+        0.9959560632705688,
+        0.7187756299972534,
+        0.989844799041748
+      ],
+      "stability": [
+        0.9991519282068678,
+        0.9994288007904162,
+        0.9742988011762045,
+        0.9924407144744062
+      ],
+      "selected": 0,
+      "highest_score": 0,
+      "oracle": 1,
+      "object_score": 19.991737365722656,
+      "respects_clicks": [
+        true,
+        true,
+        false,
+        false
+      ],
+      "ranked_valid": 0,
+      "object_id": "9c88e9b6b85901a548b60c818daaf46a",
+      "photo_id": "607c3659d10170c23f69c5ec",
+      "category": "sky",
+      "group": "Canon EOS 60D|2026-01-20",
+      "truth_sha256": "342910dec1a16739c2719675c607d8e0a4ed6f997b28baa0022f2bc8c42bb21d",
+      "source_sha256": "c0a0ec9be84ada5a56966303b359dc8b5a54aadbf1206d2eb65556039b8c0056"
+    },
+    {
+      "click_count": 3,
+      "clicks": [
+        [
+          0.5,
+          0.30005787037037035,
+          1
+        ],
+        [
+          0.02294921875,
+          0.9890190336749634,
+          1
+        ],
+        [
+          0.03857421875,
+          0.513177159590044,
+          0
+        ]
+      ],
+      "iou": [
+        0.9508725903268511,
+        0.9534660381981807,
+        0.5282273088578667,
+        0.7337563341447663
+      ],
+      "scores": [
+        0.9980176687240601,
+        0.9949343204498291,
+        0.6613498330116272,
+        0.9871999025344849
+      ],
+      "stability": [
+        0.9963145750544802,
+        0.9970996545655999,
+        0.9900780031201248,
+        0.9955815054442165
+      ],
+      "selected": 0,
+      "highest_score": 0,
+      "oracle": 1,
+      "object_score": 20.346935272216797,
+      "respects_clicks": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "ranked_valid": null,
+      "object_id": "9c88e9b6b85901a548b60c818daaf46a",
+      "photo_id": "607c3659d10170c23f69c5ec",
+      "category": "sky",
+      "group": "Canon EOS 60D|2026-01-20",
+      "truth_sha256": "342910dec1a16739c2719675c607d8e0a4ed6f997b28baa0022f2bc8c42bb21d",
+      "source_sha256": "c0a0ec9be84ada5a56966303b359dc8b5a54aadbf1206d2eb65556039b8c0056"
+    },
+    {
+      "click_count": 1,
+      "clicks": [
+        [
+          0.5,
+          0.30005787037037035,
+          1
+        ]
+      ],
+      "iou": [
+        0.5667717012805392,
+        0.5868052819541706,
+        0.0017270892414603613,
+        0.484480042486155
+      ],
+      "scores": [
+        0.9852685928344727,
+        0.9958124160766602,
+        0.10666170716285706,
+        0.9763072729110718
+      ],
+      "stability": [
+        0.9962335216572504,
+        0.997219730941704,
+        0.9711538461538461,
+        0.9942509488725162
+      ],
+      "selected": 1,
+      "highest_score": 1,
+      "oracle": 1,
+      "object_score": 18.378982543945312,
+      "respects_clicks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "ranked_valid": 1,
+      "object_id": "21ff38d1dfe83504558aaea87b0881e4",
+      "photo_id": "5521262ea45be2eb4615fac0",
+      "category": "sky",
+      "group": "Canon EOS 60D|2026-01-20",
+      "truth_sha256": "703b61fd830d60d82c1f13c4268ec83b412f7f76d854151b1bdddcecaf4c300e",
+      "source_sha256": "b831946014e21fdec4ce127d73efbe29f0337f928b70f5490e7251ea894572d3"
+    },
+    {
+      "click_count": 2,
+      "clicks": [
+        [
+          0.5,
+          0.30005787037037035,
+          1
+        ],
+        [
+          0.58935546875,
+          0.9260614934114202,
+          1
+        ]
+      ],
+      "iou": [
+        0.6633478786883583,
+        0.6781960789621498,
+        0.1442868418431075,
+        0.6011368983277167
+      ],
+      "scores": [
+        0.9737730622291565,
+        0.9462989568710327,
+        0.5508111119270325,
+        0.8477846384048462
+      ],
+      "stability": [
+        0.9879781420765027,
+        0.9874990643012201,
+        0.9657347425843846,
+        0.9964506375706587
+      ],
+      "selected": 0,
+      "highest_score": 0,
+      "oracle": 1,
+      "object_score": 20.275035858154297,
+      "respects_clicks": [
+        true,
+        true,
+        false,
+        true
+      ],
+      "ranked_valid": 0,
+      "object_id": "21ff38d1dfe83504558aaea87b0881e4",
+      "photo_id": "5521262ea45be2eb4615fac0",
+      "category": "sky",
+      "group": "Canon EOS 60D|2026-01-20",
+      "truth_sha256": "703b61fd830d60d82c1f13c4268ec83b412f7f76d854151b1bdddcecaf4c300e",
+      "source_sha256": "b831946014e21fdec4ce127d73efbe29f0337f928b70f5490e7251ea894572d3"
+    },
+    {
+      "click_count": 3,
+      "clicks": [
+        [
+          0.5,
+          0.30005787037037035,
+          1
+        ],
+        [
+          0.58935546875,
+          0.9260614934114202,
+          1
+        ],
+        [
+          0.93994140625,
+          0.22181551976573938,
+          1
+        ]
+      ],
+      "iou": [
+        0.6894268656278356,
+        0.7424750619863739,
+        0.5009435624525984,
+        0.6075345865522903
+      ],
+      "scores": [
+        0.9730779528617859,
+        0.9423372745513916,
+        0.6237258911132812,
+        0.8430107831954956
+      ],
+      "stability": [
+        0.9806743927999013,
+        0.9911528150134048,
+        0.9903358168664291,
+        0.9970294002009523
+      ],
+      "selected": 0,
+      "highest_score": 0,
+      "oracle": 1,
+      "object_score": 20.249786376953125,
+      "respects_clicks": [
+        true,
+        true,
+        false,
+        false
+      ],
+      "ranked_valid": 0,
+      "object_id": "21ff38d1dfe83504558aaea87b0881e4",
+      "photo_id": "5521262ea45be2eb4615fac0",
+      "category": "sky",
+      "group": "Canon EOS 60D|2026-01-20",
+      "truth_sha256": "703b61fd830d60d82c1f13c4268ec83b412f7f76d854151b1bdddcecaf4c300e",
+      "source_sha256": "b831946014e21fdec4ce127d73efbe29f0337f928b70f5490e7251ea894572d3"
+    },
+    {
+      "click_count": 1,
+      "clicks": [
+        [
+          0.19984567901234568,
+          0.8029513888888888,
+          1
+        ]
+      ],
+      "iou": [
+        0.4089470655926352,
+        0.42391080218795574,
+        0.23808973373482137,
+        0.37743300307928546
+      ],
+      "scores": [
+        0.9946907758712769,
+        0.985892117023468,
+        0.36307817697525024,
+        0.9893588423728943
+      ],
+      "stability": [
+        0.9931770468859342,
+        0.9937906805740897,
+        0.9746543778801844,
+        0.9960501629307791
+      ],
+      "selected": 3,
+      "highest_score": 0,
+      "oracle": 1,
+      "object_score": 19.642885208129883,
+      "respects_clicks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "ranked_valid": 0,
+      "object_id": "2f4802a1aadafed346e0ba7dda6a7826",
+      "photo_id": "5521262ea45be2eb4615fac0",
+      "category": "tree",
+      "group": "Canon EOS 60D|2026-01-20",
+      "truth_sha256": "53fa7b70fe2ce38b7b0a45c6d9761a7041252972382ca103e907cc0f6331c4f2",
+      "source_sha256": "b831946014e21fdec4ce127d73efbe29f0337f928b70f5490e7251ea894572d3"
+    },
+    {
+      "click_count": 2,
+      "clicks": [
+        [
+          0.19984567901234568,
+          0.8029513888888888,
+          1
+        ],
+        [
+          0.97900390625,
+          0.924597364568082,
+          1
+        ]
+      ],
+      "iou": [
+        0.4014515380395797,
+        0.40955134369536966,
+        0.03339620548097193,
+        0.4754827834573367
+      ],
+      "scores": [
+        0.9273717999458313,
+        0.5159239768981934,
+        0.5287221074104309,
+        0.34793126583099365
+      ],
+      "stability": [
+        0.9902307562742125,
+        0.9926500351520058,
+        0.9957507082152974,
+        0.9903556048376698
+      ],
+      "selected": 0,
+      "highest_score": 0,
+      "oracle": 3,
+      "object_score": 14.823493003845215,
+      "respects_clicks": [
+        true,
+        true,
+        false,
+        true
+      ],
+      "ranked_valid": 0,
+      "object_id": "2f4802a1aadafed346e0ba7dda6a7826",
+      "photo_id": "5521262ea45be2eb4615fac0",
+      "category": "tree",
+      "group": "Canon EOS 60D|2026-01-20",
+      "truth_sha256": "53fa7b70fe2ce38b7b0a45c6d9761a7041252972382ca103e907cc0f6331c4f2",
+      "source_sha256": "b831946014e21fdec4ce127d73efbe29f0337f928b70f5490e7251ea894572d3"
+    },
+    {
+      "click_count": 3,
+      "clicks": [
+        [
+          0.19984567901234568,
+          0.8029513888888888,
+          1
+        ],
+        [
+          0.97900390625,
+          0.924597364568082,
+          1
+        ],
+        [
+          0.31103515625,
+          0.09443631039531479,
+          0
+        ]
+      ],
+      "iou": [
+        0.39920165653277156,
+        0.42039331174543515,
+        0.0342822908114585,
+        0.4621500933557671
+      ],
+      "scores": [
+        0.9545547962188721,
+        0.6637990474700928,
+        0.020006418228149414,
+        0.2859843075275421
+      ],
+      "stability": [
+        0.9893839337958706,
+        0.9934576807261541,
+        0.9944903581267218,
+        0.9947603711003221
+      ],
+      "selected": 0,
+      "highest_score": 0,
+      "oracle": 3,
+      "object_score": 15.061156272888184,
+      "respects_clicks": [
+        false,
+        false,
+        false,
+        true
+      ],
+      "ranked_valid": 3,
+      "object_id": "2f4802a1aadafed346e0ba7dda6a7826",
+      "photo_id": "5521262ea45be2eb4615fac0",
+      "category": "tree",
+      "group": "Canon EOS 60D|2026-01-20",
+      "truth_sha256": "53fa7b70fe2ce38b7b0a45c6d9761a7041252972382ca103e907cc0f6331c4f2",
+      "source_sha256": "b831946014e21fdec4ce127d73efbe29f0337f928b70f5490e7251ea894572d3"
+    },
+    {
+      "click_count": 1,
+      "clicks": [
+        [
+          0.3,
+          0.6,
+          1
+        ]
+      ],
+      "iou": [
+        0.9613289682482952,
+        0.9624347328517273,
+        0.2038833070118495,
+        0.8768560671545746
+      ],
+      "scores": [
+        0.9765698909759521,
+        0.9713150262832642,
+        0.1950315237045288,
+        0.8868671655654907
+      ],
+      "stability": [
+        0.998758149642968,
+        0.9993788819875776,
+        0.9950580677044725,
+        0.9949826989619377
+      ],
+      "selected": 1,
+      "highest_score": 0,
+      "oracle": 1,
+      "object_score": 19.92708969116211,
+      "respects_clicks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "ranked_valid": 0,
+      "object_id": "20674ebf43e0a46dd0c72e9656adc4dd",
+      "photo_id": "afa273486d5ee42a230bb672",
+      "category": "person",
+      "group": "Canon EOS R7|2025-09-13",
+      "truth_sha256": "fb9afebeed90a1e507db12ba1a68518d224920f1028c1192d2ca720115e5d5f7",
+      "source_sha256": "6c637636ed5d11a86e2e33b70f870ab53a342db2bc8cfce11f92dd3088c45150"
+    },
+    {
+      "click_count": 2,
+      "clicks": [
+        [
+          0.3,
+          0.6,
+          1
+        ],
+        [
+          0.13543191800878476,
+          0.42919921875,
+          0
+        ]
+      ],
+      "iou": [
+        0.9347891964693715,
+        0.9558277209213144,
+        0.19952910627083173,
+        0.8094190735274257
+      ],
+      "scores": [
+        0.9560139179229736,
+        0.9500596523284912,
+        0.2563604414463043,
+        0.8691509962081909
+      ],
+      "stability": [
+        0.9980951344290846,
+        0.9987871117439224,
+        0.9952104865137383,
+        0.991216429699842
+      ],
+      "selected": 0,
+      "highest_score": 0,
+      "oracle": 1,
+      "object_score": 19.03896713256836,
+      "respects_clicks": [
+        true,
+        false,
+        true,
+        true
+      ],
+      "ranked_valid": 0,
+      "object_id": "20674ebf43e0a46dd0c72e9656adc4dd",
+      "photo_id": "afa273486d5ee42a230bb672",
+      "category": "person",
+      "group": "Canon EOS R7|2025-09-13",
+      "truth_sha256": "fb9afebeed90a1e507db12ba1a68518d224920f1028c1192d2ca720115e5d5f7",
+      "source_sha256": "6c637636ed5d11a86e2e33b70f870ab53a342db2bc8cfce11f92dd3088c45150"
+    },
+    {
+      "click_count": 3,
+      "clicks": [
+        [
+          0.3,
+          0.6,
+          1
+        ],
+        [
+          0.13543191800878476,
+          0.42919921875,
+          0
+        ],
+        [
+          0.7928257686676428,
+          0.34326171875,
+          1
+        ]
+      ],
+      "iou": [
+        0.9468348812283692,
+        0.9350782118938874,
+        0.5092563509053393,
+        0.9025506239868009
+      ],
+      "scores": [
+        0.9848224520683289,
+        0.9769169688224792,
+        0.6697657108306885,
+        0.9479836225509644
+      ],
+      "stability": [
+        0.9983009833702312,
+        0.9980122404142909,
+        0.9951734539969834,
+        0.9952166572875633
+      ],
+      "selected": 0,
+      "highest_score": 0,
+      "oracle": 0,
+      "object_score": 21.085922241210938,
+      "respects_clicks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "ranked_valid": 0,
+      "object_id": "20674ebf43e0a46dd0c72e9656adc4dd",
+      "photo_id": "afa273486d5ee42a230bb672",
+      "category": "person",
+      "group": "Canon EOS R7|2025-09-13",
+      "truth_sha256": "fb9afebeed90a1e507db12ba1a68518d224920f1028c1192d2ca720115e5d5f7",
+      "source_sha256": "6c637636ed5d11a86e2e33b70f870ab53a342db2bc8cfce11f92dd3088c45150"
+    },
+    {
+      "click_count": 1,
+      "clicks": [
+        [
+          0.730028735632184,
+          0.5299568965517242,
+          1
+        ]
+      ],
+      "iou": [
+        0.9071608583865794,
+        0.8882824735418348,
+        0.4188508984690817,
+        0.9015544041450777
+      ],
+      "scores": [
+        0.981251060962677,
+        0.9806415438652039,
+        0.46671414375305176,
+        0.9806678891181946
+      ],
+      "stability": [
+        0.9974373576309795,
+        0.9961986822098328,
+        0.9980494148244473,
+        0.9975429975429976
+      ],
+      "selected": 3,
+      "highest_score": 0,
+      "oracle": 0,
+      "object_score": 19.432422637939453,
+      "respects_clicks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "ranked_valid": 0,
+      "object_id": "564fd81923abfea37b3fe340453e65bd",
+      "photo_id": "5bd1064c17cbf47fd12cffd9",
+      "category": "person",
+      "group": "Canon EOS R7|2025-09-13",
+      "truth_sha256": "48232c3a47f61c6b8283d6b0043d78a38ddd8e19b2f70a60386d50a602a4af09",
+      "source_sha256": "9cdd697a850b3c4831c4ec21a3d93021d8908152dcfd9a3aeaa9642ba3b1ae69"
+    },
+    {
+      "click_count": 2,
+      "clicks": [
+        [
+          0.730028735632184,
+          0.5299568965517242,
+          1
+        ],
+        [
+          0.69482421875,
+          0.10322108345534407,
+          0
+        ]
+      ],
+      "iou": [
+        0.8810126582278481,
+        0.8908498442071213,
+        0.4170621056473901,
+        0.9205982428520644
+      ],
+      "scores": [
+        0.9837316274642944,
+        0.9827234745025635,
+        0.52646803855896,
+        0.9830304384231567
+      ],
+      "stability": [
+        0.9973262032085561,
+        0.9979736575481256,
+        0.9986970684039088,
+        0.997481813094572
+      ],
+      "selected": 0,
+      "highest_score": 0,
+      "oracle": 3,
+      "object_score": 19.301218032836914,
+      "respects_clicks": [
+        true,
+        false,
+        true,
+        true
+      ],
+      "ranked_valid": 0,
+      "object_id": "564fd81923abfea37b3fe340453e65bd",
+      "photo_id": "5bd1064c17cbf47fd12cffd9",
+      "category": "person",
+      "group": "Canon EOS R7|2025-09-13",
+      "truth_sha256": "48232c3a47f61c6b8283d6b0043d78a38ddd8e19b2f70a60386d50a602a4af09",
+      "source_sha256": "9cdd697a850b3c4831c4ec21a3d93021d8908152dcfd9a3aeaa9642ba3b1ae69"
+    },
+    {
+      "click_count": 3,
+      "clicks": [
+        [
+          0.730028735632184,
+          0.5299568965517242,
+          1
+        ],
+        [
+          0.69482421875,
+          0.10322108345534407,
+          0
+        ],
+        [
+          0.79443359375,
+          0.9831625183016105,
+          1
+        ]
+      ],
+      "iou": [
+        0.847356311468014,
+        0.8090364935315698,
+        0.5213273851451827,
+        0.8902591470743786
+      ],
+      "scores": [
+        0.9858891367912292,
+        0.9772529006004333,
+        0.7166293263435364,
+        0.986865758895874
+      ],
+      "stability": [
+        0.9959514170040485,
+        0.9941242937853108,
+        0.9938712972420838,
+        0.9976605146867689
+      ],
+      "selected": 0,
+      "highest_score": 3,
+      "oracle": 3,
+      "object_score": 21.894298553466797,
+      "respects_clicks": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "ranked_valid": null,
+      "object_id": "564fd81923abfea37b3fe340453e65bd",
+      "photo_id": "5bd1064c17cbf47fd12cffd9",
+      "category": "person",
+      "group": "Canon EOS R7|2025-09-13",
+      "truth_sha256": "48232c3a47f61c6b8283d6b0043d78a38ddd8e19b2f70a60386d50a602a4af09",
+      "source_sha256": "9cdd697a850b3c4831c4ec21a3d93021d8908152dcfd9a3aeaa9642ba3b1ae69"
+    },
+    {
+      "click_count": 1,
+      "clicks": [
+        [
+          0.4,
+          0.5,
+          1
+        ]
+      ],
+      "iou": [
+        0.966680325769605,
+        0.9735349716446124,
+        0.28353342993169117,
+        0.9646898817008391
+      ],
+      "scores": [
+        0.9899294376373291,
+        0.9901078939437866,
+        0.36179405450820923,
+        0.9881078004837036
+      ],
+      "stability": [
+        0.99945085118067,
+        0.9994577006507592,
+        0.9962335216572504,
+        0.9994470555709152
+      ],
+      "selected": 1,
+      "highest_score": 1,
+      "oracle": 1,
+      "object_score": 19.457115173339844,
+      "respects_clicks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "ranked_valid": 1,
+      "object_id": "ae8063a8a9ad9b810f4e93fe2132ea5b",
+      "photo_id": "5bd1064c17cbf47fd12cffd9",
+      "category": "person",
+      "group": "Canon EOS R7|2025-09-13",
+      "truth_sha256": "75bfff76fe06352341635075d59f1afad174dadb9b89fe8b17d0dd13143293d8",
+      "source_sha256": "9cdd697a850b3c4831c4ec21a3d93021d8908152dcfd9a3aeaa9642ba3b1ae69"
+    },
+    {
+      "click_count": 2,
+      "clicks": [
+        [
+          0.4,
+          0.5,
+          1
+        ],
+        [
+          0.45751953125,
+          0.36530014641288433,
+          1
+        ]
+      ],
+      "iou": [
+        0.9530693323080867,
+        0.9598702360273833,
+        0.37611638924124363,
+        0.9425467433737416
+      ],
+      "scores": [
+        0.990172266960144,
+        0.9904581308364868,
+        0.46549391746520996,
+        0.9890655279159546
+      ],
+      "stability": [
+        0.9994436717663422,
+        0.999177406087195,
+        0.9978245105148659,
+        0.9983055634001694
+      ],
+      "selected": 0,
+      "highest_score": 1,
+      "oracle": 1,
+      "object_score": 19.956775665283203,
+      "respects_clicks": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "ranked_valid": null,
+      "object_id": "ae8063a8a9ad9b810f4e93fe2132ea5b",
+      "photo_id": "5bd1064c17cbf47fd12cffd9",
+      "category": "person",
+      "group": "Canon EOS R7|2025-09-13",
+      "truth_sha256": "75bfff76fe06352341635075d59f1afad174dadb9b89fe8b17d0dd13143293d8",
+      "source_sha256": "9cdd697a850b3c4831c4ec21a3d93021d8908152dcfd9a3aeaa9642ba3b1ae69"
+    },
+    {
+      "click_count": 3,
+      "clicks": [
+        [
+          0.4,
+          0.5,
+          1
+        ],
+        [
+          0.45751953125,
+          0.36530014641288433,
+          1
+        ],
+        [
+          0.41064453125,
+          0.9465592972181552,
+          1
+        ]
+      ],
+      "iou": [
+        0.9753468053036303,
+        0.9746179944389174,
+        0.43935316946959896,
+        0.9753282317712999
+      ],
+      "scores": [
+        0.9921793937683105,
+        0.9936796426773071,
+        0.5147201418876648,
+        0.992375373840332
+      ],
+      "stability": [
+        0.9994594594594595,
+        0.9989224137931034,
+        0.9863636363636363,
+        0.9986405655247417
+      ],
+      "selected": 0,
+      "highest_score": 1,
+      "oracle": 0,
+      "object_score": 21.051359176635742,
+      "respects_clicks": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "ranked_valid": null,
+      "object_id": "ae8063a8a9ad9b810f4e93fe2132ea5b",
+      "photo_id": "5bd1064c17cbf47fd12cffd9",
+      "category": "person",
+      "group": "Canon EOS R7|2025-09-13",
+      "truth_sha256": "75bfff76fe06352341635075d59f1afad174dadb9b89fe8b17d0dd13143293d8",
+      "source_sha256": "9cdd697a850b3c4831c4ec21a3d93021d8908152dcfd9a3aeaa9642ba3b1ae69"
+    },
+    {
+      "click_count": 1,
+      "clicks": [
+        [
+          0.6899425287356322,
+          0.2799568965517241,
+          1
+        ]
+      ],
+      "iou": [
+        0.7681925164513185,
+        0.8435436960435806,
+        0.539678699312881,
+        0.8568087442126867
+      ],
+      "scores": [
+        0.9683676362037659,
+        0.9771751165390015,
+        0.7496887445449829,
+        0.9677099585533142
+      ],
+      "stability": [
+        0.9948253557567918,
+        0.9983948635634029,
+        1.0,
+        0.9965733866362079
+      ],
+      "selected": 1,
+      "highest_score": 1,
+      "oracle": 3,
+      "object_score": 18.55988311767578,
+      "respects_clicks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "ranked_valid": 1,
+      "object_id": "1d8297bc712738943461021a95a31244",
+      "photo_id": "5bd1064c17cbf47fd12cffd9",
+      "category": "person",
+      "group": "Canon EOS R7|2025-09-13",
+      "truth_sha256": "8a4df290e925a68151273473ef4ebc480872fab08756b1c5b12d5f73e12b2b8e",
+      "source_sha256": "9cdd697a850b3c4831c4ec21a3d93021d8908152dcfd9a3aeaa9642ba3b1ae69"
+    },
+    {
+      "click_count": 2,
+      "clicks": [
+        [
+          0.6899425287356322,
+          0.2799568965517241,
+          1
+        ],
+        [
+          0.65673828125,
+          0.7166910688140556,
+          1
+        ]
+      ],
+      "iou": [
+        0.8693324489505851,
+        0.8733715951535028,
+        0.5553516228748068,
+        0.8593609891925056
+      ],
+      "scores": [
+        0.9742293357849121,
+        0.9740270972251892,
+        0.8409385085105896,
+        0.9659483432769775
+      ],
+      "stability": [
+        0.9955898566703418,
+        0.9955555555555555,
+        0.9973142345568488,
+        0.9972436604189636
+      ],
+      "selected": 0,
+      "highest_score": 0,
+      "oracle": 1,
+      "object_score": 20.433916091918945,
+      "respects_clicks": [
+        false,
+        true,
+        false,
+        false
+      ],
+      "ranked_valid": 1,
+      "object_id": "1d8297bc712738943461021a95a31244",
+      "photo_id": "5bd1064c17cbf47fd12cffd9",
+      "category": "person",
+      "group": "Canon EOS R7|2025-09-13",
+      "truth_sha256": "8a4df290e925a68151273473ef4ebc480872fab08756b1c5b12d5f73e12b2b8e",
+      "source_sha256": "9cdd697a850b3c4831c4ec21a3d93021d8908152dcfd9a3aeaa9642ba3b1ae69"
+    },
+    {
+      "click_count": 3,
+      "clicks": [
+        [
+          0.6899425287356322,
+          0.2799568965517241,
+          1
+        ],
+        [
+          0.65673828125,
+          0.7166910688140556,
+          1
+        ],
+        [
+          0.66552734375,
+          0.7181551976573939,
+          1
+        ]
+      ],
+      "iou": [
+        0.8714219330855019,
+        0.8148726625883986,
+        0.567101245577473,
+        0.804963218176739
+      ],
+      "scores": [
+        0.9687454700469971,
+        0.9689722061157227,
+        0.7784070372581482,
+        0.9602693319320679
+      ],
+      "stability": [
+        0.9963991769547325,
+        0.9923187710033605,
+        0.991899189918992,
+        0.9927374301675977
+      ],
+      "selected": 0,
+      "highest_score": 1,
+      "oracle": 0,
+      "object_score": 20.59321403503418,
+      "respects_clicks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "ranked_valid": 1,
+      "object_id": "1d8297bc712738943461021a95a31244",
+      "photo_id": "5bd1064c17cbf47fd12cffd9",
+      "category": "person",
+      "group": "Canon EOS R7|2025-09-13",
+      "truth_sha256": "8a4df290e925a68151273473ef4ebc480872fab08756b1c5b12d5f73e12b2b8e",
+      "source_sha256": "9cdd697a850b3c4831c4ec21a3d93021d8908152dcfd9a3aeaa9642ba3b1ae69"
+    },
+    {
+      "click_count": 1,
+      "clicks": [
+        [
+          0.55,
+          0.7,
+          1
+        ]
+      ],
+      "iou": [
+        0.7757605318303346,
+        0.7702217378097808,
+        0.8228368133497099,
+        0.7812609554034357
+      ],
+      "scores": [
+        0.9779578447341919,
+        0.9817568063735962,
+        0.9089210033416748,
+        0.9692990779876709
+      ],
+      "stability": [
+        0.997100328629422,
+        0.9956323585263958,
+        0.9947864945382324,
+        0.9960111687275628
+      ],
+      "selected": 1,
+      "highest_score": 1,
+      "oracle": 2,
+      "object_score": 22.005525588989258,
+      "respects_clicks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "ranked_valid": 1,
+      "object_id": "438773d39efc26f14715019deb1bce6f",
+      "photo_id": "5bd1064c17cbf47fd12cffd9",
+      "category": "person",
+      "group": "Canon EOS R7|2025-09-13",
+      "truth_sha256": "91766b3ad98fe374a2524bca64cdd541dbbce58eaf6eb6ee48cda49891f02d45",
+      "source_sha256": "9cdd697a850b3c4831c4ec21a3d93021d8908152dcfd9a3aeaa9642ba3b1ae69"
+    },
+    {
+      "click_count": 2,
+      "clicks": [
+        [
+          0.55,
+          0.7,
+          1
+        ],
+        [
+          0.63427734375,
+          0.4985358711566618,
+          0
+        ]
+      ],
+      "iou": [
+        0.8206376811594203,
+        0.8352886242923014,
+        0.7658870159850167,
+        0.8171630032301268
+      ],
+      "scores": [
+        0.9747751951217651,
+        0.9769360423088074,
+        0.8867790699005127,
+        0.9603942632675171
+      ],
+      "stability": [
+        0.9966756700602535,
+        0.9956763434218654,
+        0.9934954751131222,
+        0.996535296665223
+      ],
+      "selected": 0,
+      "highest_score": 1,
+      "oracle": 1,
+      "object_score": 22.047273635864258,
+      "respects_clicks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "ranked_valid": 1,
+      "object_id": "438773d39efc26f14715019deb1bce6f",
+      "photo_id": "5bd1064c17cbf47fd12cffd9",
+      "category": "person",
+      "group": "Canon EOS R7|2025-09-13",
+      "truth_sha256": "91766b3ad98fe374a2524bca64cdd541dbbce58eaf6eb6ee48cda49891f02d45",
+      "source_sha256": "9cdd697a850b3c4831c4ec21a3d93021d8908152dcfd9a3aeaa9642ba3b1ae69"
+    },
+    {
+      "click_count": 3,
+      "clicks": [
+        [
+          0.55,
+          0.7,
+          1
+        ],
+        [
+          0.63427734375,
+          0.4985358711566618,
+          0
+        ],
+        [
+          0.62646484375,
+          0.732796486090776,
+          0
+        ]
+      ],
+      "iou": [
+        0.854411318847903,
+        0.8500826347543856,
+        0.7408836837902582,
+        0.858972493086887
+      ],
+      "scores": [
+        0.9740118980407715,
+        0.9629055261611938,
+        0.8731783628463745,
+        0.9611721038818359
+      ],
+      "stability": [
+        0.9969545355666739,
+        0.9953181527984678,
+        0.9933110367892977,
+        0.9974718455527465
+      ],
+      "selected": 0,
+      "highest_score": 0,
+      "oracle": 3,
+      "object_score": 22.319061279296875,
+      "respects_clicks": [
+        false,
+        false,
+        true,
+        false
+      ],
+      "ranked_valid": 2,
+      "object_id": "438773d39efc26f14715019deb1bce6f",
+      "photo_id": "5bd1064c17cbf47fd12cffd9",
+      "category": "person",
+      "group": "Canon EOS R7|2025-09-13",
+      "truth_sha256": "91766b3ad98fe374a2524bca64cdd541dbbce58eaf6eb6ee48cda49891f02d45",
+      "source_sha256": "9cdd697a850b3c4831c4ec21a3d93021d8908152dcfd9a3aeaa9642ba3b1ae69"
+    },
+    {
+      "click_count": 1,
+      "clicks": [
+        [
+          0.5,
+          0.5499614197530864,
+          1
+        ]
+      ],
+      "iou": [
+        0.8213139318727617,
+        0.9502293623852961,
+        0.2369713809189132,
+        0.5892803169620585
+      ],
+      "scores": [
+        0.9575712084770203,
+        0.9783908128738403,
+        0.4796082079410553,
+        0.7788034677505493
+      ],
+      "stability": [
+        0.98989898989899,
+        0.9990842863538317,
+        0.996645942408377,
+        0.9756765568959895
+      ],
+      "selected": 1,
+      "highest_score": 1,
+      "oracle": 1,
+      "object_score": 21.904804229736328,
+      "respects_clicks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "ranked_valid": 1,
+      "object_id": "4d1ade7b5cf2e5845df633593d405e98",
+      "photo_id": "d366275a743027daa6fe5d2d",
+      "category": "person",
+      "group": "Canon EOS 60D|2025-12-25",
+      "truth_sha256": "baccdf994f99a17afebb051aa63a08b77a170dc67d70991cb676d10cc2d7715f",
+      "source_sha256": "cda9e9cb2dd9ef75c1df3c4acd759b41dafcf944af5867bd2697fa1ae1571e03"
+    },
+    {
+      "click_count": 2,
+      "clicks": [
+        [
+          0.5,
+          0.5499614197530864,
+          1
+        ],
+        [
+          0.9568081991215227,
+          0.63623046875,
+          1
+        ]
+      ],
+      "iou": [
+        0.9898402110879357,
+        0.9899555762365584,
+        0.28449723060788246,
+        0.9875377444172845
+      ],
+      "scores": [
+        0.9974086284637451,
+        0.9958253502845764,
+        0.38531315326690674,
+        0.9758737683296204
+      ],
+      "stability": [
+        0.9993940815448966,
+        0.9998243148278285,
+        0.9792647828362114,
+        0.999548142472643
+      ],
+      "selected": 0,
+      "highest_score": 0,
+      "oracle": 1,
+      "object_score": 20.086393356323242,
+      "respects_clicks": [
+        true,
+        true,
+        false,
+        true
+      ],
+      "ranked_valid": 0,
+      "object_id": "4d1ade7b5cf2e5845df633593d405e98",
+      "photo_id": "d366275a743027daa6fe5d2d",
+      "category": "person",
+      "group": "Canon EOS 60D|2025-12-25",
+      "truth_sha256": "baccdf994f99a17afebb051aa63a08b77a170dc67d70991cb676d10cc2d7715f",
+      "source_sha256": "cda9e9cb2dd9ef75c1df3c4acd759b41dafcf944af5867bd2697fa1ae1571e03"
+    },
+    {
+      "click_count": 3,
+      "clicks": [
+        [
+          0.5,
+          0.5499614197530864,
+          1
+        ],
+        [
+          0.9568081991215227,
+          0.63623046875,
+          1
+        ],
+        [
+          0.9231332357247438,
+          0.43505859375,
+          1
+        ]
+      ],
+      "iou": [
+        0.9898475496122833,
+        0.9897891316673209,
+        0.40335816207811315,
+        0.9886642770064957
+      ],
+      "scores": [
+        0.9979250431060791,
+        0.9958628416061401,
+        0.40752333402633667,
+        0.977604329586029
+      ],
+      "stability": [
+        0.999550737376697,
+        0.9998829291135782,
+        0.9780272271315978,
+        0.9997060034103604
+      ],
+      "selected": 0,
+      "highest_score": 0,
+      "oracle": 0,
+      "object_score": 19.498388290405273,
+      "respects_clicks": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "ranked_valid": null,
+      "object_id": "4d1ade7b5cf2e5845df633593d405e98",
+      "photo_id": "d366275a743027daa6fe5d2d",
+      "category": "person",
+      "group": "Canon EOS 60D|2025-12-25",
+      "truth_sha256": "baccdf994f99a17afebb051aa63a08b77a170dc67d70991cb676d10cc2d7715f",
+      "source_sha256": "cda9e9cb2dd9ef75c1df3c4acd759b41dafcf944af5867bd2697fa1ae1571e03"
+    },
+    {
+      "click_count": 1,
+      "clicks": [
+        [
+          0.6001157407407407,
+          0.7999614197530864,
+          1
+        ]
+      ],
+      "iou": [
+        0.9753028123387105,
+        0.9760417208765986,
+        0.6529723207045337,
+        0.9384507901792988
+      ],
+      "scores": [
+        0.9945510625839233,
+        0.9931373596191406,
+        0.7704417705535889,
+        0.9726487994194031
+      ],
+      "stability": [
+        0.9992002132764596,
+        0.9994105858776376,
+        0.9976535354902757,
+        0.9977777777777778
+      ],
+      "selected": 1,
+      "highest_score": 0,
+      "oracle": 1,
+      "object_score": 19.706228256225586,
+      "respects_clicks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "ranked_valid": 0,
+      "object_id": "92e6940b2bf0391bae67cc2c1aa75e01",
+      "photo_id": "47cf57bd56613988578fedf1",
+      "category": "person",
+      "group": "Canon EOS 60D|2025-12-25",
+      "truth_sha256": "c6284843d2f11f0aafa9e2707487d1d7df0fea31ae2c3cb66932c826c7c8eedc",
+      "source_sha256": "d90a268960a17768685b129af539eb75cff3d8eb99b48781359f214c3b6342a3"
+    },
+    {
+      "click_count": 2,
+      "clicks": [
+        [
+          0.6001157407407407,
+          0.7999614197530864,
+          1
+        ],
+        [
+          0.671303074670571,
+          0.49072265625,
+          0
+        ]
+      ],
+      "iou": [
+        0.9656170330048922,
+        0.9745292919992656,
+        0.6370257790180055,
+        0.7760377916866034
+      ],
+      "scores": [
+        0.989642858505249,
+        0.9818168878555298,
+        0.7726225852966309,
+        0.9619515538215637
+      ],
+      "stability": [
+        0.9985174427400079,
+        0.9991426713179211,
+        0.9980936439298833,
+        0.9943595681894587
+      ],
+      "selected": 0,
+      "highest_score": 0,
+      "oracle": 1,
+      "object_score": 19.3465518951416,
+      "respects_clicks": [
+        true,
+        false,
+        true,
+        true
+      ],
+      "ranked_valid": 0,
+      "object_id": "92e6940b2bf0391bae67cc2c1aa75e01",
+      "photo_id": "47cf57bd56613988578fedf1",
+      "category": "person",
+      "group": "Canon EOS 60D|2025-12-25",
+      "truth_sha256": "c6284843d2f11f0aafa9e2707487d1d7df0fea31ae2c3cb66932c826c7c8eedc",
+      "source_sha256": "d90a268960a17768685b129af539eb75cff3d8eb99b48781359f214c3b6342a3"
+    },
+    {
+      "click_count": 3,
+      "clicks": [
+        [
+          0.6001157407407407,
+          0.7999614197530864,
+          1
+        ],
+        [
+          0.671303074670571,
+          0.49072265625,
+          0
+        ],
+        [
+          0.4970717423133236,
+          0.20849609375,
+          1
+        ]
+      ],
+      "iou": [
+        0.9748052773803847,
+        0.9698245328339372,
+        0.2946841336901944,
+        0.9713650562782011
+      ],
+      "scores": [
+        0.9935531616210938,
+        0.9910075664520264,
+        0.39871013164520264,
+        0.9842939376831055
+      ],
+      "stability": [
+        0.9991132131244458,
+        0.998922790264353,
+        0.9899169632265717,
+        0.9990993965957191
+      ],
+      "selected": 0,
+      "highest_score": 0,
+      "oracle": 0,
+      "object_score": 19.25117301940918,
+      "respects_clicks": [
+        true,
+        true,
+        false,
+        true
+      ],
+      "ranked_valid": 0,
+      "object_id": "92e6940b2bf0391bae67cc2c1aa75e01",
+      "photo_id": "47cf57bd56613988578fedf1",
+      "category": "person",
+      "group": "Canon EOS 60D|2025-12-25",
+      "truth_sha256": "c6284843d2f11f0aafa9e2707487d1d7df0fea31ae2c3cb66932c826c7c8eedc",
+      "source_sha256": "d90a268960a17768685b129af539eb75cff3d8eb99b48781359f214c3b6342a3"
+    },
+    {
+      "click_count": 1,
+      "clicks": [
+        [
+          0.5,
+          0.8,
+          1
+        ]
+      ],
+      "iou": [
+        0.9488638935015474,
+        0.9524487402153068,
+        0.05191172007715947,
+        0.9445438656351621
+      ],
+      "scores": [
+        0.9989864230155945,
+        0.9987842440605164,
+        0.11456674337387085,
+        0.9987931251525879
+      ],
+      "stability": [
+        0.9997261345852895,
+        0.9994933551580342,
+        0.9622015915119363,
+        0.9995286353994814
+      ],
+      "selected": 3,
+      "highest_score": 0,
+      "oracle": 1,
+      "object_score": 18.2030029296875,
+      "respects_clicks": [
+        true,
+        true,
+        false,
+        true
+      ],
+      "ranked_valid": 0,
+      "object_id": "8bbf0db67d58bc7e09444473961e12e8",
+      "photo_id": "f147d4f98fa856fc6febcf0f",
+      "category": "sea",
+      "group": "Canon EOS R6 Mark III|2026-08-12",
+      "truth_sha256": "3f7cbe29844af6c45e35342940e49c2812a28997129768b2b723f9132b5e38a1",
+      "source_sha256": "e86a5fe569b56e444ee61699d129a939d4517deb82f265ffba1ae58b01c8fcef"
+    },
+    {
+      "click_count": 2,
+      "clicks": [
+        [
+          0.5,
+          0.8,
+          1
+        ],
+        [
+          0.80029296875,
+          0.5951683748169839,
+          1
+        ]
+      ],
+      "iou": [
+        0.4059309110434938,
+        0.40419865536443117,
+        0.037862000877577885,
+        0.3654031914183856
+      ],
+      "scores": [
+        0.9979437589645386,
+        0.996786892414093,
+        0.2990347743034363,
+        0.9863694310188293
+      ],
+      "stability": [
+        0.99987721021611,
+        0.9995689323377723,
+        0.9154266340177057,
+        0.995699803793329
+      ],
+      "selected": 0,
+      "highest_score": 0,
+      "oracle": 0,
+      "object_score": 17.283157348632812,
+      "respects_clicks": [
+        true,
+        true,
+        false,
+        true
+      ],
+      "ranked_valid": 0,
+      "object_id": "8bbf0db67d58bc7e09444473961e12e8",
+      "photo_id": "f147d4f98fa856fc6febcf0f",
+      "category": "sea",
+      "group": "Canon EOS R6 Mark III|2026-08-12",
+      "truth_sha256": "3f7cbe29844af6c45e35342940e49c2812a28997129768b2b723f9132b5e38a1",
+      "source_sha256": "e86a5fe569b56e444ee61699d129a939d4517deb82f265ffba1ae58b01c8fcef"
+    },
+    {
+      "click_count": 3,
+      "clicks": [
+        [
+          0.5,
+          0.8,
+          1
+        ],
+        [
+          0.80029296875,
+          0.5951683748169839,
+          1
+        ],
+        [
+          0.25830078125,
+          0.29502196193265007,
+          0
+        ]
+      ],
+      "iou": [
+        0.41238743742893363,
+        0.4038958243650452,
+        0.04043735205552246,
+        0.5259499803782625
+      ],
+      "scores": [
+        0.9893074631690979,
+        0.9871534109115601,
+        0.045185387134552,
+        0.9102928638458252
+      ],
+      "stability": [
+        0.9982417650811434,
+        0.9991506316212125,
+        0.9348284960422164,
+        0.9842697980121834
+      ],
+      "selected": 0,
+      "highest_score": 0,
+      "oracle": 3,
+      "object_score": 16.535442352294922,
+      "respects_clicks": [
+        false,
+        false,
+        false,
+        true
+      ],
+      "ranked_valid": 3,
+      "object_id": "8bbf0db67d58bc7e09444473961e12e8",
+      "photo_id": "f147d4f98fa856fc6febcf0f",
+      "category": "sea",
+      "group": "Canon EOS R6 Mark III|2026-08-12",
+      "truth_sha256": "3f7cbe29844af6c45e35342940e49c2812a28997129768b2b723f9132b5e38a1",
+      "source_sha256": "e86a5fe569b56e444ee61699d129a939d4517deb82f265ffba1ae58b01c8fcef"
+    },
+    {
+      "click_count": 1,
+      "clicks": [
+        [
+          0.2,
+          0.2,
+          1
+        ]
+      ],
+      "iou": [
+        0.992938991567327,
+        0.9140520284581546,
+        0.935536242280655,
+        0.9917189490070286
+      ],
+      "scores": [
+        0.9967066645622253,
+        0.972461462020874,
+        0.8310157060623169,
+        0.9964134097099304
+      ],
+      "stability": [
+        0.9997976476539775,
+        0.9916399898666544,
+        0.9834392137698865,
+        0.9996955937190838
+      ],
+      "selected": 3,
+      "highest_score": 0,
+      "oracle": 0,
+      "object_score": 18.728193283081055,
+      "respects_clicks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "ranked_valid": 0,
+      "object_id": "84267769afccb25f9cc6862098bd4e47",
+      "photo_id": "f147d4f98fa856fc6febcf0f",
+      "category": "sky",
+      "group": "Canon EOS R6 Mark III|2026-08-12",
+      "truth_sha256": "bd9305f7af3f383997e714d8937f4be8ac77fae51058ff1770b0e0d622ee79d8",
+      "source_sha256": "e86a5fe569b56e444ee61699d129a939d4517deb82f265ffba1ae58b01c8fcef"
+    },
+    {
+      "click_count": 2,
+      "clicks": [
+        [
+          0.2,
+          0.2,
+          1
+        ],
+        [
+          0.52490234375,
+          0.10322108345534407,
+          1
+        ]
+      ],
+      "iou": [
+        0.9621613144442954,
+        0.8139445048757145,
+        0.001212916379562595,
+        0.9864531060890245
+      ],
+      "scores": [
+        0.8821925520896912,
+        0.7988930940628052,
+        0.15303891897201538,
+        0.6431605815887451
+      ],
+      "stability": [
+        0.994730190523881,
+        0.9926040943080129,
+        0.96,
+        0.9993618704852337
+      ],
+      "selected": 0,
+      "highest_score": 0,
+      "oracle": 3,
+      "object_score": 17.23395538330078,
+      "respects_clicks": [
+        true,
+        true,
+        false,
+        true
+      ],
+      "ranked_valid": 0,
+      "object_id": "84267769afccb25f9cc6862098bd4e47",
+      "photo_id": "f147d4f98fa856fc6febcf0f",
+      "category": "sky",
+      "group": "Canon EOS R6 Mark III|2026-08-12",
+      "truth_sha256": "bd9305f7af3f383997e714d8937f4be8ac77fae51058ff1770b0e0d622ee79d8",
+      "source_sha256": "e86a5fe569b56e444ee61699d129a939d4517deb82f265ffba1ae58b01c8fcef"
+    },
+    {
+      "click_count": 3,
+      "clicks": [
+        [
+          0.2,
+          0.2,
+          1
+        ],
+        [
+          0.52490234375,
+          0.10322108345534407,
+          1
+        ],
+        [
+          0.07080078125,
+          0.6127379209370425,
+          0
+        ]
+      ],
+      "iou": [
+        0.9933567708027138,
+        0.9611637704054765,
+        0.0014252947339607148,
+        0.9876056165220695
+      ],
+      "scores": [
+        0.820803701877594,
+        0.8473138809204102,
+        0.1012413501739502,
+        0.7090409994125366
+      ],
+      "stability": [
+        0.9996980220443907,
+        0.9955198850023957,
+        1.0,
+        0.9996174835517927
+      ],
+      "selected": 0,
+      "highest_score": 1,
+      "oracle": 0,
+      "object_score": 17.555574417114258,
+      "respects_clicks": [
+        false,
+        false,
+        false,
+        true
+      ],
+      "ranked_valid": 3,
+      "object_id": "84267769afccb25f9cc6862098bd4e47",
+      "photo_id": "f147d4f98fa856fc6febcf0f",
+      "category": "sky",
+      "group": "Canon EOS R6 Mark III|2026-08-12",
+      "truth_sha256": "bd9305f7af3f383997e714d8937f4be8ac77fae51058ff1770b0e0d622ee79d8",
+      "source_sha256": "e86a5fe569b56e444ee61699d129a939d4517deb82f265ffba1ae58b01c8fcef"
+    },
+    {
+      "click_count": 1,
+      "clicks": [
+        [
+          0.4,
+          0.3,
+          1
+        ]
+      ],
+      "iou": [
+        0.9636836981157209,
+        0.992967725416845,
+        0.4299603310642049,
+        0.8672373769528381
+      ],
+      "scores": [
+        0.9956104755401611,
+        0.9903942942619324,
+        0.5827733874320984,
+        0.9937745332717896
+      ],
+      "stability": [
+        0.9973202030545327,
+        0.999518153059728,
+        0.9549251152073732,
+        0.9966886622675465
+      ],
+      "selected": 3,
+      "highest_score": 0,
+      "oracle": 1,
+      "object_score": 19.34590721130371,
+      "respects_clicks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "ranked_valid": 0,
+      "object_id": "56f7650d9a5519fcf0fa45f628591939",
+      "photo_id": "5832bd07058deb381032206e",
+      "category": "sky",
+      "group": "Canon EOS R6 Mark III|2026-08-12",
+      "truth_sha256": "264f060955219906f96d1ddbed4969bd5e76ab4dec06961cd41553eab8094bee",
+      "source_sha256": "98035cb29e8e041f6e1283efed369f0e8f29df34f18227700eaac4177409041d"
+    },
+    {
+      "click_count": 2,
+      "clicks": [
+        [
+          0.4,
+          0.3,
+          1
+        ],
+        [
+          0.32373046875,
+          0.6185944363103953,
+          1
+        ]
+      ],
+      "iou": [
+        0.9885109053150176,
+        0.8422306982609084,
+        0.7811548067975905,
+        0.9900397899528901
+      ],
+      "scores": [
+        0.9947085380554199,
+        0.9710517525672913,
+        0.8479819297790527,
+        0.9880344867706299
+      ],
+      "stability": [
+        0.9995010809911857,
+        0.9949267984411755,
+        0.9947379725085911,
+        0.9994726072189524
+      ],
+      "selected": 0,
+      "highest_score": 0,
+      "oracle": 3,
+      "object_score": 19.505634307861328,
+      "respects_clicks": [
+        true,
+        true,
+        false,
+        true
+      ],
+      "ranked_valid": 0,
+      "object_id": "56f7650d9a5519fcf0fa45f628591939",
+      "photo_id": "5832bd07058deb381032206e",
+      "category": "sky",
+      "group": "Canon EOS R6 Mark III|2026-08-12",
+      "truth_sha256": "264f060955219906f96d1ddbed4969bd5e76ab4dec06961cd41553eab8094bee",
+      "source_sha256": "98035cb29e8e041f6e1283efed369f0e8f29df34f18227700eaac4177409041d"
+    },
+    {
+      "click_count": 3,
+      "clicks": [
+        [
+          0.4,
+          0.3,
+          1
+        ],
+        [
+          0.32373046875,
+          0.6185944363103953,
+          1
+        ],
+        [
+          0.27587890625,
+          0.7401171303074671,
+          0
+        ]
+      ],
+      "iou": [
+        0.9907470675879136,
+        0.9721237226548581,
+        0.7330251236593369,
+        0.9801366146444473
+      ],
+      "scores": [
+        0.9949421882629395,
+        0.9738055467605591,
+        0.7627586722373962,
+        0.9932162761688232
+      ],
+      "stability": [
+        0.9995572609208973,
+        0.9974466532919934,
+        0.9885323088477426,
+        0.9994021437417261
+      ],
+      "selected": 0,
+      "highest_score": 0,
+      "oracle": 0,
+      "object_score": 19.755796432495117,
+      "respects_clicks": [
+        true,
+        false,
+        false,
+        true
+      ],
+      "ranked_valid": 0,
+      "object_id": "56f7650d9a5519fcf0fa45f628591939",
+      "photo_id": "5832bd07058deb381032206e",
+      "category": "sky",
+      "group": "Canon EOS R6 Mark III|2026-08-12",
+      "truth_sha256": "264f060955219906f96d1ddbed4969bd5e76ab4dec06961cd41553eab8094bee",
+      "source_sha256": "98035cb29e8e041f6e1283efed369f0e8f29df34f18227700eaac4177409041d"
+    },
+    {
+      "click_count": 1,
+      "clicks": [
+        [
+          0.7000385802469136,
+          0.8000578703703703,
+          1
+        ]
+      ],
+      "iou": [
+        0.8954784138708406,
+        0.8884995019469347,
+        0.8199355134028501,
+        0.9592185700801099
+      ],
+      "scores": [
+        0.9956199526786804,
+        0.9953932166099548,
+        0.8531759977340698,
+        0.9950407147407532
+      ],
+      "stability": [
+        0.9961860055742996,
+        0.9975345644397177,
+        0.9927072671443193,
+        0.9984623541887593
+      ],
+      "selected": 1,
+      "highest_score": 0,
+      "oracle": 3,
+      "object_score": 20.188291549682617,
+      "respects_clicks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "ranked_valid": 0,
+      "object_id": "259fd7e51aaa8fed0e487820d7c98a59",
+      "photo_id": "94b7b7cdf6127bbfcee29252",
+      "category": "sea",
+      "group": "Canon EOS 60D|2025-01-26",
+      "truth_sha256": "a0303673636c0dac3654f749c74b9cce648d84a43479284b51475343a5bfe745",
+      "source_sha256": "5ec946d8d29f4b315ae933d4f6c87ee66c9e484ae6abae315bd7137e70e41d72"
+    },
+    {
+      "click_count": 2,
+      "clicks": [
+        [
+          0.7000385802469136,
+          0.8000578703703703,
+          1
+        ],
+        [
+          0.07666015625,
+          0.9128843338213762,
+          0
+        ]
+      ],
+      "iou": [
+        0.9512396530751506,
+        0.9655759051291901,
+        0.7161332007450519,
+        0.958461753992715
+      ],
+      "scores": [
+        0.9956222772598267,
+        0.9947311282157898,
+        0.8141763210296631,
+        0.9945856332778931
+      ],
+      "stability": [
+        0.9983952070182947,
+        0.9990302769098157,
+        0.9955859633634959,
+        0.999563604625791
+      ],
+      "selected": 0,
+      "highest_score": 0,
+      "oracle": 1,
+      "object_score": 20.271879196166992,
+      "respects_clicks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "ranked_valid": 0,
+      "object_id": "259fd7e51aaa8fed0e487820d7c98a59",
+      "photo_id": "94b7b7cdf6127bbfcee29252",
+      "category": "sea",
+      "group": "Canon EOS 60D|2025-01-26",
+      "truth_sha256": "a0303673636c0dac3654f749c74b9cce648d84a43479284b51475343a5bfe745",
+      "source_sha256": "5ec946d8d29f4b315ae933d4f6c87ee66c9e484ae6abae315bd7137e70e41d72"
+    },
+    {
+      "click_count": 3,
+      "clicks": [
+        [
+          0.7000385802469136,
+          0.8000578703703703,
+          1
+        ],
+        [
+          0.07666015625,
+          0.9128843338213762,
+          0
+        ],
+        [
+          0.03173828125,
+          0.9568081991215227,
+          1
+        ]
+      ],
+      "iou": [
+        0.9044970941567484,
+        0.9071707515081954,
+        0.781597879591064,
+        0.9392409759717245
+      ],
+      "scores": [
+        0.996961236000061,
+        0.9956954717636108,
+        0.807246208190918,
+        0.9941229820251465
+      ],
+      "stability": [
+        0.9986525601357421,
+        0.9987925743321426,
+        0.9872010778039744,
+        0.9974098741938894
+      ],
+      "selected": 0,
+      "highest_score": 0,
+      "oracle": 3,
+      "object_score": 21.53493881225586,
+      "respects_clicks": [
+        false,
+        false,
+        false,
+        true
+      ],
+      "ranked_valid": 3,
+      "object_id": "259fd7e51aaa8fed0e487820d7c98a59",
+      "photo_id": "94b7b7cdf6127bbfcee29252",
+      "category": "sea",
+      "group": "Canon EOS 60D|2025-01-26",
+      "truth_sha256": "a0303673636c0dac3654f749c74b9cce648d84a43479284b51475343a5bfe745",
+      "source_sha256": "5ec946d8d29f4b315ae933d4f6c87ee66c9e484ae6abae315bd7137e70e41d72"
+    },
+    {
+      "click_count": 1,
+      "clicks": [
+        [
+          0.44502314814814814,
+          0.6901041666666666,
+          1
+        ]
+      ],
+      "iou": [
+        0.08044086198387893,
+        0.3731100634043245,
+        0.015298568843559795,
+        0.08636288863299885
+      ],
+      "scores": [
+        0.8915766477584839,
+        0.11016088724136353,
+        0.6524039506912231,
+        0.45798346400260925
+      ],
+      "stability": [
+        0.9787234042553191,
+        0.9876543209876543,
+        1.0,
+        1.0
+      ],
+      "selected": 2,
+      "highest_score": 0,
+      "oracle": 1,
+      "object_score": 18.87017250061035,
+      "respects_clicks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "ranked_valid": 0,
+      "object_id": "9c78eae2142d3195be0b4ba5b02b059a",
+      "photo_id": "94b7b7cdf6127bbfcee29252",
+      "category": "building",
+      "group": "Canon EOS 60D|2025-01-26",
+      "truth_sha256": "6f1015fdafc21a1aec25d61c6ec777d2c3f47e0ea202e4d831219923a2bd60dc",
+      "source_sha256": "5ec946d8d29f4b315ae933d4f6c87ee66c9e484ae6abae315bd7137e70e41d72"
+    },
+    {
+      "click_count": 2,
+      "clicks": [
+        [
+          0.44502314814814814,
+          0.6901041666666666,
+          1
+        ],
+        [
+          0.45361328125,
+          0.7137628111273792,
+          1
+        ]
+      ],
+      "iou": [
+        0.21656260269470917,
+        0.3286228872263785,
+        0.12173054778746505,
+        0.2329059829059829
+      ],
+      "scores": [
+        0.8004871606826782,
+        0.1128832995891571,
+        0.7164760828018188,
+        0.4806778132915497
+      ],
+      "stability": [
+        0.9846153846153847,
+        0.9850230414746544,
+        0.9857142857142858,
+        0.9929577464788732
+      ],
+      "selected": 0,
+      "highest_score": 0,
+      "oracle": 1,
+      "object_score": 19.805694580078125,
+      "respects_clicks": [
+        true,
+        true,
+        false,
+        true
+      ],
+      "ranked_valid": 0,
+      "object_id": "9c78eae2142d3195be0b4ba5b02b059a",
+      "photo_id": "94b7b7cdf6127bbfcee29252",
+      "category": "building",
+      "group": "Canon EOS 60D|2025-01-26",
+      "truth_sha256": "6f1015fdafc21a1aec25d61c6ec777d2c3f47e0ea202e4d831219923a2bd60dc",
+      "source_sha256": "5ec946d8d29f4b315ae933d4f6c87ee66c9e484ae6abae315bd7137e70e41d72"
+    },
+    {
+      "click_count": 3,
+      "clicks": [
+        [
+          0.44502314814814814,
+          0.6901041666666666,
+          1
+        ],
+        [
+          0.45361328125,
+          0.7137628111273792,
+          1
+        ],
+        [
+          0.53564453125,
+          0.7035139092240117,
+          1
+        ]
+      ],
+      "iou": [
+        0.48681197523534897,
+        0.1304310120544619,
+        0.3370583401807724,
+        0.5247084404032417
+      ],
+      "scores": [
+        0.7282918691635132,
+        0.4907478094100952,
+        0.27375859022140503,
+        0.671574592590332
+      ],
+      "stability": [
+        0.9905741216795202,
+        0.9796316359696642,
+        0.9948453608247423,
+        0.990405117270789
+      ],
+      "selected": 0,
+      "highest_score": 0,
+      "oracle": 3,
+      "object_score": 21.146469116210938,
+      "respects_clicks": [
+        true,
+        true,
+        false,
+        true
+      ],
+      "ranked_valid": 0,
+      "object_id": "9c78eae2142d3195be0b4ba5b02b059a",
+      "photo_id": "94b7b7cdf6127bbfcee29252",
+      "category": "building",
+      "group": "Canon EOS 60D|2025-01-26",
+      "truth_sha256": "6f1015fdafc21a1aec25d61c6ec777d2c3f47e0ea202e4d831219923a2bd60dc",
+      "source_sha256": "5ec946d8d29f4b315ae933d4f6c87ee66c9e484ae6abae315bd7137e70e41d72"
+    },
+    {
+      "click_count": 1,
+      "clicks": [
+        [
+          0.3298611111111111,
+          0.4799382716049383,
+          1
+        ]
+      ],
+      "iou": [
+        0.8110754831441199,
+        0.803918242727504,
+        0.6212148280482358,
+        0.8041878890775326
+      ],
+      "scores": [
+        0.9873836040496826,
+        0.9844744205474854,
+        0.761583685874939,
+        0.9851136207580566
+      ],
+      "stability": [
+        0.9978177850518276,
+        0.9968684759916493,
+        0.9977511244377811,
+        0.9966536530953709
+      ],
+      "selected": 3,
+      "highest_score": 0,
+      "oracle": 0,
+      "object_score": 22.98830795288086,
+      "respects_clicks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "ranked_valid": 0,
+      "object_id": "bbbdc2503eea303217e2123d17edceff",
+      "photo_id": "53bac213c3b6cc7995745530",
+      "category": "building",
+      "group": "Canon EOS 60D|2025-01-26",
+      "truth_sha256": "63f310c5877fe77f7d39c864d9645b71692fb26d1910e9c7432709dce6d38d48",
+      "source_sha256": "86f66146aaae7dd7922f59a8773f85e8e03ebb5564efc7cf9ba7e7b44730ec46"
+    },
+    {
+      "click_count": 2,
+      "clicks": [
+        [
+          0.3298611111111111,
+          0.4799382716049383,
+          1
+        ],
+        [
+          0.18374816983894582,
+          0.46142578125,
+          0
+        ]
+      ],
+      "iou": [
+        0.8127833972793861,
+        0.8049762322812728,
+        0.48438268019125075,
+        0.8023989063809146
+      ],
+      "scores": [
+        0.9823089838027954,
+        0.976017951965332,
+        0.6764072179794312,
+        0.9786174893379211
+      ],
+      "stability": [
+        0.9994487320837927,
+        0.9962466487935657,
+        0.9902534113060428,
+        0.9982658959537573
+      ],
+      "selected": 0,
+      "highest_score": 0,
+      "oracle": 0,
+      "object_score": 22.618370056152344,
+      "respects_clicks": [
+        false,
+        false,
+        true,
+        false
+      ],
+      "ranked_valid": 2,
+      "object_id": "bbbdc2503eea303217e2123d17edceff",
+      "photo_id": "53bac213c3b6cc7995745530",
+      "category": "building",
+      "group": "Canon EOS 60D|2025-01-26",
+      "truth_sha256": "63f310c5877fe77f7d39c864d9645b71692fb26d1910e9c7432709dce6d38d48",
+      "source_sha256": "86f66146aaae7dd7922f59a8773f85e8e03ebb5564efc7cf9ba7e7b44730ec46"
+    },
+    {
+      "click_count": 3,
+      "clicks": [
+        [
+          0.3298611111111111,
+          0.4799382716049383,
+          1
+        ],
+        [
+          0.18374816983894582,
+          0.46142578125,
+          0
+        ],
+        [
+          0.21156661786237188,
+          0.46142578125,
+          1
+        ]
+      ],
+      "iou": [
+        0.30042771599657825,
+        0.4926773840585809,
+        0.01582419541766961,
+        0.08112196386896015
+      ],
+      "scores": [
+        0.644768476486206,
+        0.4456624984741211,
+        0.2517729699611664,
+        0.3249000310897827
+      ],
+      "stability": [
+        0.987146529562982,
+        0.9953524399690162,
+        1.0,
+        0.979933110367893
+      ],
+      "selected": 0,
+      "highest_score": 0,
+      "oracle": 1,
+      "object_score": 19.02898597717285,
+      "respects_clicks": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "ranked_valid": null,
+      "object_id": "bbbdc2503eea303217e2123d17edceff",
+      "photo_id": "53bac213c3b6cc7995745530",
+      "category": "building",
+      "group": "Canon EOS 60D|2025-01-26",
+      "truth_sha256": "63f310c5877fe77f7d39c864d9645b71692fb26d1910e9c7432709dce6d38d48",
+      "source_sha256": "86f66146aaae7dd7922f59a8773f85e8e03ebb5564efc7cf9ba7e7b44730ec46"
+    },
+    {
+      "click_count": 1,
+      "clicks": [
+        [
+          0.5,
+          0.75,
+          1
+        ]
+      ],
+      "iou": [
+        0.9923660244343662,
+        0.9921380454283877,
+        0.8923183023272904,
+        0.9925948519817668
+      ],
+      "scores": [
+        0.9993698596954346,
+        0.9991776943206787,
+        0.9313899278640747,
+        0.9993355870246887
+      ],
+      "stability": [
+        0.9996377467850027,
+        0.9996984136558297,
+        0.9904957012358947,
+        0.9998790042046038
+      ],
+      "selected": 3,
+      "highest_score": 0,
+      "oracle": 3,
+      "object_score": 19.537315368652344,
+      "respects_clicks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "ranked_valid": 0,
+      "object_id": "1639940598f5107bba49a467602aaa92",
+      "photo_id": "53bac213c3b6cc7995745530",
+      "category": "sea",
+      "group": "Canon EOS 60D|2025-01-26",
+      "truth_sha256": "7e78e3a5f776400e3750114a71028c5d936a624a1c64c9d32360ff53792f3d9c",
+      "source_sha256": "86f66146aaae7dd7922f59a8773f85e8e03ebb5564efc7cf9ba7e7b44730ec46"
+    },
+    {
+      "click_count": 2,
+      "clicks": [
+        [
+          0.5,
+          0.75,
+          1
+        ],
+        [
+          0.1822840409956076,
+          0.46142578125,
+          1
+        ]
+      ],
+      "iou": [
+        0.9853593549271886,
+        0.9871628423452349,
+        0.8552673097728092,
+        0.9905937220135067
+      ],
+      "scores": [
+        0.9992825984954834,
+        0.9991642236709595,
+        0.9269686341285706,
+        0.9992719888687134
+      ],
+      "stability": [
+        0.9992831327100571,
+        0.9994910636769152,
+        0.9915980914182975,
+        0.9996989312057806
+      ],
+      "selected": 0,
+      "highest_score": 0,
+      "oracle": 3,
+      "object_score": 21.454530715942383,
+      "respects_clicks": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "ranked_valid": null,
+      "object_id": "1639940598f5107bba49a467602aaa92",
+      "photo_id": "53bac213c3b6cc7995745530",
+      "category": "sea",
+      "group": "Canon EOS 60D|2025-01-26",
+      "truth_sha256": "7e78e3a5f776400e3750114a71028c5d936a624a1c64c9d32360ff53792f3d9c",
+      "source_sha256": "86f66146aaae7dd7922f59a8773f85e8e03ebb5564efc7cf9ba7e7b44730ec46"
+    },
+    {
+      "click_count": 3,
+      "clicks": [
+        [
+          0.5,
+          0.75,
+          1
+        ],
+        [
+          0.1822840409956076,
+          0.46142578125,
+          1
+        ],
+        [
+          0.6991215226939971,
+          0.49169921875,
+          0
+        ]
+      ],
+      "iou": [
+        0.9812793772237531,
+        0.9832278383819206,
+        0.8574715557057564,
+        0.9891611793086772
+      ],
+      "scores": [
+        0.9992169141769409,
+        0.9990442991256714,
+        0.9131574630737305,
+        0.9991252422332764
+      ],
+      "stability": [
+        0.9991972886193364,
+        0.9991957823250827,
+        0.992236828485664,
+        0.9994292751794779
+      ],
+      "selected": 0,
+      "highest_score": 0,
+      "oracle": 3,
+      "object_score": 21.31774139404297,
+      "respects_clicks": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "ranked_valid": null,
+      "object_id": "1639940598f5107bba49a467602aaa92",
+      "photo_id": "53bac213c3b6cc7995745530",
+      "category": "sea",
+      "group": "Canon EOS 60D|2025-01-26",
+      "truth_sha256": "7e78e3a5f776400e3750114a71028c5d936a624a1c64c9d32360ff53792f3d9c",
+      "source_sha256": "86f66146aaae7dd7922f59a8773f85e8e03ebb5564efc7cf9ba7e7b44730ec46"
+    },
+    {
+      "click_count": 1,
+      "clicks": [
+        [
+          0.8498168498168498,
+          0.2998046875,
+          1
+        ]
+      ],
+      "iou": [
+        0.9837905325359836,
+        0.9734847423431502,
+        0.959208016971065,
+        0.985012993485458
+      ],
+      "scores": [
+        0.9943317174911499,
+        0.9920650720596313,
+        0.960770845413208,
+        0.9944552183151245
+      ],
+      "stability": [
+        0.999392420445052,
+        0.9984308451019951,
+        0.9981813868901716,
+        0.9994643403734312
+      ],
+      "selected": 3,
+      "highest_score": 3,
+      "oracle": 3,
+      "object_score": 21.117733001708984,
+      "respects_clicks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "ranked_valid": 3,
+      "object_id": "e99ff1bb4c4214c0b5b72a3055f4cd11",
+      "photo_id": "5024c8bb4c7806f2654946d6",
+      "category": "rock",
+      "group": "Canon EOS 60D|2026-04-26",
+      "truth_sha256": "c6fed542fe42ab62b7fedb0168560a0df0ea2b9fc8f3b24492e60a000bc06185",
+      "source_sha256": "0463933c546cfd12815127021f48f25aaadefa700926231d246f335730cb7de8"
+    },
+    {
+      "click_count": 2,
+      "clicks": [
+        [
+          0.8498168498168498,
+          0.2998046875,
+          1
+        ],
+        [
+          0.8673020527859238,
+          0.53759765625,
+          1
+        ]
+      ],
+      "iou": [
+        0.9762039021089433,
+        0.9698797716081424,
+        0.9452724948400597,
+        0.9768251279386748
+      ],
+      "scores": [
+        0.9939867854118347,
+        0.9888312816619873,
+        0.9365406036376953,
+        0.9941540956497192
+      ],
+      "stability": [
+        0.9984159312061552,
+        0.9987982574733364,
+        0.9969320200226062,
+        0.9988401762932034
+      ],
+      "selected": 0,
+      "highest_score": 3,
+      "oracle": 3,
+      "object_score": 23.25487518310547,
+      "respects_clicks": [
+        false,
+        false,
+        true,
+        false
+      ],
+      "ranked_valid": 2,
+      "object_id": "e99ff1bb4c4214c0b5b72a3055f4cd11",
+      "photo_id": "5024c8bb4c7806f2654946d6",
+      "category": "rock",
+      "group": "Canon EOS 60D|2026-04-26",
+      "truth_sha256": "c6fed542fe42ab62b7fedb0168560a0df0ea2b9fc8f3b24492e60a000bc06185",
+      "source_sha256": "0463933c546cfd12815127021f48f25aaadefa700926231d246f335730cb7de8"
+    },
+    {
+      "click_count": 3,
+      "clicks": [
+        [
+          0.8498168498168498,
+          0.2998046875,
+          1
+        ],
+        [
+          0.8673020527859238,
+          0.53759765625,
+          1
+        ],
+        [
+          0.625366568914956,
+          0.46826171875,
+          1
+        ]
+      ],
+      "iou": [
+        0.9450538220466004,
+        0.935241217861793,
+        0.951724925585147,
+        0.9744602534154456
+      ],
+      "scores": [
+        0.9943233728408813,
+        0.9899864792823792,
+        0.9554975628852844,
+        0.9918351173400879
+      ],
+      "stability": [
+        0.9982504738300044,
+        0.9981948155101451,
+        0.996566866267465,
+        0.9988553987027852
+      ],
+      "selected": 0,
+      "highest_score": 0,
+      "oracle": 3,
+      "object_score": 23.708820343017578,
+      "respects_clicks": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "ranked_valid": null,
+      "object_id": "e99ff1bb4c4214c0b5b72a3055f4cd11",
+      "photo_id": "5024c8bb4c7806f2654946d6",
+      "category": "rock",
+      "group": "Canon EOS 60D|2026-04-26",
+      "truth_sha256": "c6fed542fe42ab62b7fedb0168560a0df0ea2b9fc8f3b24492e60a000bc06185",
+      "source_sha256": "0463933c546cfd12815127021f48f25aaadefa700926231d246f335730cb7de8"
+    },
+    {
+      "click_count": 1,
+      "clicks": [
+        [
+          0.4901098901098901,
+          0.490234375,
+          1
+        ]
+      ],
+      "iou": [
+        0.1778923622300999,
+        0.5660741885625966,
+        0.05805515239477504,
+        0.3997771055564401
+      ],
+      "scores": [
+        0.8912626504898071,
+        0.12314963340759277,
+        0.8816085457801819,
+        0.17394095659255981
+      ],
+      "stability": [
+        1.0,
+        0.996551724137931,
+        1.0,
+        0.9850187265917603
+      ],
+      "selected": 2,
+      "highest_score": 0,
+      "oracle": 1,
+      "object_score": 19.724597930908203,
+      "respects_clicks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "ranked_valid": 0,
+      "object_id": "a57a6dc3723f0ccbdd17c89f83390fa7",
+      "photo_id": "5024c8bb4c7806f2654946d6",
+      "category": "person",
+      "group": "Canon EOS 60D|2026-04-26",
+      "truth_sha256": "8ddb3d0c6d37dd7be54207a4e1a28786a878cf2779618363dbe4f7b00e34c74b",
+      "source_sha256": "0463933c546cfd12815127021f48f25aaadefa700926231d246f335730cb7de8"
+    },
+    {
+      "click_count": 2,
+      "clicks": [
+        [
+          0.4901098901098901,
+          0.490234375,
+          1
+        ],
+        [
+          0.5139296187683284,
+          0.57666015625,
+          1
+        ]
+      ],
+      "iou": [
+        0.5805896524033498,
+        0.4751361161524501,
+        0.20524368666559434,
+        0.6336848635235732
+      ],
+      "scores": [
+        0.7833002805709839,
+        0.7419058680534363,
+        0.3216162621974945,
+        0.6136577725410461
+      ],
+      "stability": [
+        0.9861687413554634,
+        0.9968421052631579,
+        0.9852941176470589,
+        0.9887133182844243
+      ],
+      "selected": 0,
+      "highest_score": 0,
+      "oracle": 3,
+      "object_score": 21.26140785217285,
+      "respects_clicks": [
+        true,
+        true,
+        false,
+        true
+      ],
+      "ranked_valid": 0,
+      "object_id": "a57a6dc3723f0ccbdd17c89f83390fa7",
+      "photo_id": "5024c8bb4c7806f2654946d6",
+      "category": "person",
+      "group": "Canon EOS 60D|2026-04-26",
+      "truth_sha256": "8ddb3d0c6d37dd7be54207a4e1a28786a878cf2779618363dbe4f7b00e34c74b",
+      "source_sha256": "0463933c546cfd12815127021f48f25aaadefa700926231d246f335730cb7de8"
+    },
+    {
+      "click_count": 3,
+      "clicks": [
+        [
+          0.4901098901098901,
+          0.490234375,
+          1
+        ],
+        [
+          0.5139296187683284,
+          0.57666015625,
+          1
+        ],
+        [
+          0.47287390029325516,
+          0.58544921875,
+          0
+        ]
+      ],
+      "iou": [
+        0.6555140723721998,
+        0.4879954268292683,
+        0.1913113435237329,
+        0.6186751795690343
+      ],
+      "scores": [
+        0.737367570400238,
+        0.548076868057251,
+        0.3686187267303467,
+        0.5259914398193359
+      ],
+      "stability": [
+        0.9925233644859813,
+        0.9932508436445444,
+        0.9846153846153847,
+        0.9923664122137404
+      ],
+      "selected": 0,
+      "highest_score": 0,
+      "oracle": 0,
+      "object_score": 21.27910614013672,
+      "respects_clicks": [
+        true,
+        false,
+        false,
+        true
+      ],
+      "ranked_valid": 0,
+      "object_id": "a57a6dc3723f0ccbdd17c89f83390fa7",
+      "photo_id": "5024c8bb4c7806f2654946d6",
+      "category": "person",
+      "group": "Canon EOS 60D|2026-04-26",
+      "truth_sha256": "8ddb3d0c6d37dd7be54207a4e1a28786a878cf2779618363dbe4f7b00e34c74b",
+      "source_sha256": "0463933c546cfd12815127021f48f25aaadefa700926231d246f335730cb7de8"
+    },
+    {
+      "click_count": 1,
+      "clicks": [
+        [
+          0.36996336996337,
+          0.5,
+          1
+        ]
+      ],
+      "iou": [
+        0.9133871055053321,
+        0.9239468324579269,
+        0.2658052351375333,
+        0.9118949870354365
+      ],
+      "scores": [
+        0.9772751927375793,
+        0.9786490201950073,
+        0.27573275566101074,
+        0.9701235890388489
+      ],
+      "stability": [
+        0.9988031119090365,
+        0.9970980847359258,
+        1.0,
+        0.9982100238663485
+      ],
+      "selected": 1,
+      "highest_score": 1,
+      "oracle": 1,
+      "object_score": 20.898334503173828,
+      "respects_clicks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "ranked_valid": 1,
+      "object_id": "74dfdafda2afd30575ee156684d0bab4",
+      "photo_id": "5024c8bb4c7806f2654946d6",
+      "category": "person",
+      "group": "Canon EOS 60D|2026-04-26",
+      "truth_sha256": "fd9589ce57e901e3a2b4573493c63b2f3c7bd09630fc019478eb42fb912bdc2a",
+      "source_sha256": "0463933c546cfd12815127021f48f25aaadefa700926231d246f335730cb7de8"
+    },
+    {
+      "click_count": 2,
+      "clicks": [
+        [
+          0.36996336996337,
+          0.5,
+          1
+        ],
+        [
+          0.42888563049853373,
+          0.64794921875,
+          1
+        ]
+      ],
+      "iou": [
+        0.8794647400020352,
+        0.8656126482213439,
+        0.6989418279510938,
+        0.906114231217548
+      ],
+      "scores": [
+        0.9810349941253662,
+        0.9750874042510986,
+        0.7991780638694763,
+        0.9761170148849487
+      ],
+      "stability": [
+        0.9967355821545157,
+        0.9968051118210862,
+        0.9903536977491961,
+        0.9959746981023577
+      ],
+      "selected": 0,
+      "highest_score": 0,
+      "oracle": 3,
+      "object_score": 21.50109100341797,
+      "respects_clicks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "ranked_valid": 0,
+      "object_id": "74dfdafda2afd30575ee156684d0bab4",
+      "photo_id": "5024c8bb4c7806f2654946d6",
+      "category": "person",
+      "group": "Canon EOS 60D|2026-04-26",
+      "truth_sha256": "fd9589ce57e901e3a2b4573493c63b2f3c7bd09630fc019478eb42fb912bdc2a",
+      "source_sha256": "0463933c546cfd12815127021f48f25aaadefa700926231d246f335730cb7de8"
+    },
+    {
+      "click_count": 3,
+      "clicks": [
+        [
+          0.36996336996337,
+          0.5,
+          1
+        ],
+        [
+          0.42888563049853373,
+          0.64794921875,
+          1
+        ],
+        [
+          0.33064516129032256,
+          0.65478515625,
+          0
+        ]
+      ],
+      "iou": [
+        0.9047719261324775,
+        0.903393297319977,
+        0.6944535788666009,
+        0.9188912257994931
+      ],
+      "scores": [
+        0.9812973141670227,
+        0.9779976606369019,
+        0.7807525992393494,
+        0.977597713470459
+      ],
+      "stability": [
+        0.9994337485843715,
+        0.9977591036414566,
+        0.9951417004048583,
+        0.9982300884955753
+      ],
+      "selected": 0,
+      "highest_score": 0,
+      "oracle": 3,
+      "object_score": 22.214237213134766,
+      "respects_clicks": [
+        false,
+        false,
+        true,
+        true
+      ],
+      "ranked_valid": 3,
+      "object_id": "74dfdafda2afd30575ee156684d0bab4",
+      "photo_id": "5024c8bb4c7806f2654946d6",
+      "category": "person",
+      "group": "Canon EOS 60D|2026-04-26",
+      "truth_sha256": "fd9589ce57e901e3a2b4573493c63b2f3c7bd09630fc019478eb42fb912bdc2a",
+      "source_sha256": "0463933c546cfd12815127021f48f25aaadefa700926231d246f335730cb7de8"
+    },
+    {
+      "click_count": 1,
+      "clicks": [
+        [
+          0.6197802197802198,
+          0.580078125,
+          1
+        ]
+      ],
+      "iou": [
+        0.7444466680008005,
+        0.7825449569976545,
+        0.6008212664793603,
+        0.7479034567396196
+      ],
+      "scores": [
+        0.9589730501174927,
+        0.9535502195358276,
+        0.6965349912643433,
+        0.9447920322418213
+      ],
+      "stability": [
+        0.9936708860759493,
+        1.0,
+        0.9963369963369964,
+        0.9908015768725361
+      ],
+      "selected": 1,
+      "highest_score": 0,
+      "oracle": 1,
+      "object_score": 21.80970573425293,
+      "respects_clicks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "ranked_valid": 0,
+      "object_id": "be044d6a81a51fe0746226c5d9ce6680",
+      "photo_id": "5024c8bb4c7806f2654946d6",
+      "category": "person",
+      "group": "Canon EOS 60D|2026-04-26",
+      "truth_sha256": "e34a7f709f970031054078b9ecd62f46748497cf119deec577efddc63820606e",
+      "source_sha256": "0463933c546cfd12815127021f48f25aaadefa700926231d246f335730cb7de8"
+    },
+    {
+      "click_count": 2,
+      "clicks": [
+        [
+          0.6197802197802198,
+          0.580078125,
+          1
+        ],
+        [
+          0.6165689149560117,
+          0.60302734375,
+          1
+        ]
+      ],
+      "iou": [
+        0.42094306235036955,
+        0.8281736760124611,
+        0.04302337995089143,
+        0.3180182087656151
+      ],
+      "scores": [
+        0.7581459283828735,
+        0.34666550159454346,
+        0.3462262749671936,
+        0.5721783638000488
+      ],
+      "stability": [
+        0.9906542056074766,
+        0.9967320261437909,
+        0.9692307692307692,
+        0.9941002949852508
+      ],
+      "selected": 0,
+      "highest_score": 0,
+      "oracle": 1,
+      "object_score": 21.01586151123047,
+      "respects_clicks": [
+        false,
+        true,
+        false,
+        false
+      ],
+      "ranked_valid": 1,
+      "object_id": "be044d6a81a51fe0746226c5d9ce6680",
+      "photo_id": "5024c8bb4c7806f2654946d6",
+      "category": "person",
+      "group": "Canon EOS 60D|2026-04-26",
+      "truth_sha256": "e34a7f709f970031054078b9ecd62f46748497cf119deec577efddc63820606e",
+      "source_sha256": "0463933c546cfd12815127021f48f25aaadefa700926231d246f335730cb7de8"
+    },
+    {
+      "click_count": 3,
+      "clicks": [
+        [
+          0.6197802197802198,
+          0.580078125,
+          1
+        ],
+        [
+          0.6165689149560117,
+          0.60302734375,
+          1
+        ],
+        [
+          0.6004398826979472,
+          0.51416015625,
+          1
+        ]
+      ],
+      "iou": [
+        0.8267632850241546,
+        0.8227453204764605,
+        0.2866429020759069,
+        0.8262632255512706
+      ],
+      "scores": [
+        0.9340261816978455,
+        0.9356485605239868,
+        0.353719562292099,
+        0.9017307162284851
+      ],
+      "stability": [
+        0.9956427015250545,
+        0.9948078920041536,
+        0.9779874213836478,
+        0.9954075774971297
+      ],
+      "selected": 0,
+      "highest_score": 1,
+      "oracle": 0,
+      "object_score": 23.909414291381836,
+      "respects_clicks": [
+        true,
+        true,
+        false,
+        true
+      ],
+      "ranked_valid": 1,
+      "object_id": "be044d6a81a51fe0746226c5d9ce6680",
+      "photo_id": "5024c8bb4c7806f2654946d6",
+      "category": "person",
+      "group": "Canon EOS 60D|2026-04-26",
+      "truth_sha256": "e34a7f709f970031054078b9ecd62f46748497cf119deec577efddc63820606e",
+      "source_sha256": "0463933c546cfd12815127021f48f25aaadefa700926231d246f335730cb7de8"
+    },
+    {
+      "click_count": 1,
+      "clicks": [
+        [
+          0.46007326007326005,
+          0.56982421875,
+          1
+        ]
+      ],
+      "iou": [
+        0.57887848585523,
+        0.5626025678154262,
+        0.22188834414043968,
+        0.6457231324990323
+      ],
+      "scores": [
+        0.920621931552887,
+        0.9182597398757935,
+        0.31131279468536377,
+        0.7890781164169312
+      ],
+      "stability": [
+        0.9879518072289156,
+        0.9936642027455121,
+        0.9888888888888889,
+        0.9922360248447205
+      ],
+      "selected": 1,
+      "highest_score": 0,
+      "oracle": 3,
+      "object_score": 21.01007652282715,
+      "respects_clicks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "ranked_valid": 0,
+      "object_id": "081e10466b8dd17217c868b9c3b4dfc2",
+      "photo_id": "5024c8bb4c7806f2654946d6",
+      "category": "person",
+      "group": "Canon EOS 60D|2026-04-26",
+      "truth_sha256": "4432b5317080a0b080008534eed2fb7d955c1bffff5d2080e567f5c04000a3c2",
+      "source_sha256": "0463933c546cfd12815127021f48f25aaadefa700926231d246f335730cb7de8"
+    },
+    {
+      "click_count": 2,
+      "clicks": [
+        [
+          0.46007326007326005,
+          0.56982421875,
+          1
+        ],
+        [
+          0.5241935483870968,
+          0.50830078125,
+          0
+        ]
+      ],
+      "iou": [
+        0.7312221931431563,
+        0.6572864321608041,
+        0.22877813504823152,
+        0.7212121212121212
+      ],
+      "scores": [
+        0.8455706238746643,
+        0.8587547540664673,
+        0.2505882978439331,
+        0.7358870506286621
+      ],
+      "stability": [
+        0.9970544918998527,
+        0.9987966305655837,
+        0.9883720930232558,
+        0.9854280510018215
+      ],
+      "selected": 0,
+      "highest_score": 1,
+      "oracle": 0,
+      "object_score": 20.579952239990234,
+      "respects_clicks": [
+        false,
+        false,
+        true,
+        true
+      ],
+      "ranked_valid": 3,
+      "object_id": "081e10466b8dd17217c868b9c3b4dfc2",
+      "photo_id": "5024c8bb4c7806f2654946d6",
+      "category": "person",
+      "group": "Canon EOS 60D|2026-04-26",
+      "truth_sha256": "4432b5317080a0b080008534eed2fb7d955c1bffff5d2080e567f5c04000a3c2",
+      "source_sha256": "0463933c546cfd12815127021f48f25aaadefa700926231d246f335730cb7de8"
+    },
+    {
+      "click_count": 3,
+      "clicks": [
+        [
+          0.46007326007326005,
+          0.56982421875,
+          1
+        ],
+        [
+          0.5241935483870968,
+          0.50830078125,
+          0
+        ],
+        [
+          0.5124633431085044,
+          0.57080078125,
+          0
+        ]
+      ],
+      "iou": [
+        0.7133602073135618,
+        0.6862630284576648,
+        0.2985122897800776,
+        0.6732898528742606
+      ],
+      "scores": [
+        0.7132028937339783,
+        0.7083821296691895,
+        0.16581550240516663,
+        0.5240711569786072
+      ],
+      "stability": [
+        0.9893428063943162,
+        0.9961928934010152,
+        0.9855769230769231,
+        0.9978448275862069
+      ],
+      "selected": 0,
+      "highest_score": 0,
+      "oracle": 0,
+      "object_score": 20.411771774291992,
+      "respects_clicks": [
+        false,
+        false,
+        true,
+        false
+      ],
+      "ranked_valid": 2,
+      "object_id": "081e10466b8dd17217c868b9c3b4dfc2",
+      "photo_id": "5024c8bb4c7806f2654946d6",
+      "category": "person",
+      "group": "Canon EOS 60D|2026-04-26",
+      "truth_sha256": "4432b5317080a0b080008534eed2fb7d955c1bffff5d2080e567f5c04000a3c2",
+      "source_sha256": "0463933c546cfd12815127021f48f25aaadefa700926231d246f335730cb7de8"
+    },
+    {
+      "click_count": 1,
+      "clicks": [
+        [
+          0.5,
+          0.8498168498168498,
+          1
+        ]
+      ],
+      "iou": [
+        0.978261015133253,
+        0.9690731584124199,
+        0.9823378280687345,
+        0.9810135737473298
+      ],
+      "scores": [
+        0.9964793920516968,
+        0.9936481714248657,
+        0.9641069769859314,
+        0.9970358610153198
+      ],
+      "stability": [
+        0.9992805237786891,
+        0.9994634809356893,
+        0.9993737567229057,
+        0.9993472821554193
+      ],
+      "selected": 3,
+      "highest_score": 3,
+      "oracle": 2,
+      "object_score": 19.362363815307617,
+      "respects_clicks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "ranked_valid": 3,
+      "object_id": "b03947c24c65ca37c40c0a4bba12438f",
+      "photo_id": "472d315605133a9eb46d73b6",
+      "category": "rock",
+      "group": "Canon EOS 60D|2026-04-26",
+      "truth_sha256": "de9601ec089cccebef3c1ac957920d1065c61f2b230ae1b5d3c7d655668d5ebb",
+      "source_sha256": "326c9e538431f0b901d6acddc05ddad0b7252be2199bbfe3f91d15eac14ac0b5"
+    },
+    {
+      "click_count": 2,
+      "clicks": [
+        [
+          0.5,
+          0.8498168498168498,
+          1
+        ],
+        [
+          0.01318359375,
+          0.49414348462664714,
+          0
+        ]
+      ],
+      "iou": [
+        0.9848882118616078,
+        0.9800618953954391,
+        0.980497374646587,
+        0.9863230056919835
+      ],
+      "scores": [
+        0.9979767799377441,
+        0.9972987174987793,
+        0.9606988430023193,
+        0.9986273050308228
+      ],
+      "stability": [
+        0.9996739012283054,
+        0.9994945848375452,
+        0.99892969182506,
+        0.9996719997084442
+      ],
+      "selected": 0,
+      "highest_score": 3,
+      "oracle": 3,
+      "object_score": 19.959842681884766,
+      "respects_clicks": [
+        false,
+        false,
+        true,
+        false
+      ],
+      "ranked_valid": 2,
+      "object_id": "b03947c24c65ca37c40c0a4bba12438f",
+      "photo_id": "472d315605133a9eb46d73b6",
+      "category": "rock",
+      "group": "Canon EOS 60D|2026-04-26",
+      "truth_sha256": "de9601ec089cccebef3c1ac957920d1065c61f2b230ae1b5d3c7d655668d5ebb",
+      "source_sha256": "326c9e538431f0b901d6acddc05ddad0b7252be2199bbfe3f91d15eac14ac0b5"
+    },
+    {
+      "click_count": 3,
+      "clicks": [
+        [
+          0.5,
+          0.8498168498168498,
+          1
+        ],
+        [
+          0.01318359375,
+          0.49414348462664714,
+          0
+        ],
+        [
+          0.00732421875,
+          0.54099560761347,
+          0
+        ]
+      ],
+      "iou": [
+        0.9878642007443741,
+        0.9857108144228303,
+        0.9796365191652296,
+        0.9881700717386369
+      ],
+      "scores": [
+        0.9983972311019897,
+        0.9980189800262451,
+        0.9429244995117188,
+        0.9988518953323364
+      ],
+      "stability": [
+        0.9994550210725185,
+        0.9997095661644582,
+        0.9986333247146604,
+        0.9995980707395499
+      ],
+      "selected": 0,
+      "highest_score": 3,
+      "oracle": 3,
+      "object_score": 20.353443145751953,
+      "respects_clicks": [
+        false,
+        false,
+        true,
+        true
+      ],
+      "ranked_valid": 3,
+      "object_id": "b03947c24c65ca37c40c0a4bba12438f",
+      "photo_id": "472d315605133a9eb46d73b6",
+      "category": "rock",
+      "group": "Canon EOS 60D|2026-04-26",
+      "truth_sha256": "de9601ec089cccebef3c1ac957920d1065c61f2b230ae1b5d3c7d655668d5ebb",
+      "source_sha256": "326c9e538431f0b901d6acddc05ddad0b7252be2199bbfe3f91d15eac14ac0b5"
+    },
+    {
+      "click_count": 1,
+      "clicks": [
+        [
+          0.60009765625,
+          0.35018315018315016,
+          1
+        ]
+      ],
+      "iou": [
+        0.8950537565833878,
+        0.9112446061426517,
+        0.52265090764656,
+        0.8366126122290404
+      ],
+      "scores": [
+        0.9805141687393188,
+        0.9813575744628906,
+        0.7045925259590149,
+        0.9342825412750244
+      ],
+      "stability": [
+        0.9976931230126567,
+        0.9989092892201418,
+        0.9918354016982365,
+        0.9978011727078892
+      ],
+      "selected": 1,
+      "highest_score": 1,
+      "oracle": 1,
+      "object_score": 21.078001022338867,
+      "respects_clicks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "ranked_valid": 1,
+      "object_id": "820a8f3860b5887f2da09f8974617e9b",
+      "photo_id": "472d315605133a9eb46d73b6",
+      "category": "person",
+      "group": "Canon EOS 60D|2026-04-26",
+      "truth_sha256": "2dc64b1e8c662730b943020007741451bb16da23ef3141804bd6211335e2f62b",
+      "source_sha256": "326c9e538431f0b901d6acddc05ddad0b7252be2199bbfe3f91d15eac14ac0b5"
+    },
+    {
+      "click_count": 2,
+      "clicks": [
+        [
+          0.60009765625,
+          0.35018315018315016,
+          1
+        ],
+        [
+          0.51513671875,
+          0.527818448023426,
+          1
+        ]
+      ],
+      "iou": [
+        0.8849555650716615,
+        0.8782578802623229,
+        0.5124185035703198,
+        0.7257774486989634
+      ],
+      "scores": [
+        0.9839845895767212,
+        0.9779602289199829,
+        0.7210359573364258,
+        0.9271800518035889
+      ],
+      "stability": [
+        0.9976964263479019,
+        0.9979924717691343,
+        0.9845576407506702,
+        0.9937415171165737
+      ],
+      "selected": 0,
+      "highest_score": 0,
+      "oracle": 0,
+      "object_score": 21.731416702270508,
+      "respects_clicks": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "ranked_valid": null,
+      "object_id": "820a8f3860b5887f2da09f8974617e9b",
+      "photo_id": "472d315605133a9eb46d73b6",
+      "category": "person",
+      "group": "Canon EOS 60D|2026-04-26",
+      "truth_sha256": "2dc64b1e8c662730b943020007741451bb16da23ef3141804bd6211335e2f62b",
+      "source_sha256": "326c9e538431f0b901d6acddc05ddad0b7252be2199bbfe3f91d15eac14ac0b5"
+    },
+    {
+      "click_count": 3,
+      "clicks": [
+        [
+          0.60009765625,
+          0.35018315018315016,
+          1
+        ],
+        [
+          0.51513671875,
+          0.527818448023426,
+          1
+        ],
+        [
+          0.90380859375,
+          0.4458272327964861,
+          1
+        ]
+      ],
+      "iou": [
+        0.9340941919713012,
+        0.9370114140035755,
+        0.7338303132793185,
+        0.9162930696427246
+      ],
+      "scores": [
+        0.9902973771095276,
+        0.9848401546478271,
+        0.7615291476249695,
+        0.974039614200592
+      ],
+      "stability": [
+        0.9986362288763712,
+        0.9985249867248805,
+        0.9908930894620035,
+        0.9981853375272199
+      ],
+      "selected": 0,
+      "highest_score": 0,
+      "oracle": 1,
+      "object_score": 21.720991134643555,
+      "respects_clicks": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "ranked_valid": null,
+      "object_id": "820a8f3860b5887f2da09f8974617e9b",
+      "photo_id": "472d315605133a9eb46d73b6",
+      "category": "person",
+      "group": "Canon EOS 60D|2026-04-26",
+      "truth_sha256": "2dc64b1e8c662730b943020007741451bb16da23ef3141804bd6211335e2f62b",
+      "source_sha256": "326c9e538431f0b901d6acddc05ddad0b7252be2199bbfe3f91d15eac14ac0b5"
+    }
+  ],
+  "simulated_summary": {
+    "1": {
+      "count": 25,
+      "photo_count": 12,
+      "median": {
+        "selected": 0.9015544041450777,
+        "highest_score": 0.9071608583865794,
+        "oracle": 0.9239468324579269
+      },
+      "chosen": {
+        "3": 10,
+        "1": 13,
+        "2": 2
+      },
+      "selected_below_iou_50": 4,
+      "selected_violates_clicks": 0,
+      "thresholds": [
+        {
+          "floor": 0,
+          "retained": 25,
+          "below_iou_50": 4,
+          "below_iou_75": 7
+        },
+        {
+          "floor": 0.5,
+          "retained": 25,
+          "below_iou_50": 4,
+          "below_iou_75": 7
+        },
+        {
+          "floor": 0.7,
+          "retained": 25,
+          "below_iou_50": 4,
+          "below_iou_75": 7
+        },
+        {
+          "floor": 0.8,
+          "retained": 25,
+          "below_iou_50": 4,
+          "below_iou_75": 7
+        },
+        {
+          "floor": 0.9,
+          "retained": 23,
+          "below_iou_50": 2,
+          "below_iou_75": 5
+        },
+        {
+          "floor": 0.95,
+          "retained": 22,
+          "below_iou_50": 2,
+          "below_iou_75": 4
+        }
+      ]
+    },
+    "2": {
+      "count": 25,
+      "photo_count": 12,
+      "median": {
+        "selected": 0.8810126582278481,
+        "highest_score": 0.8810126582278481,
+        "oracle": 0.906114231217548
+      },
+      "chosen": {
+        "0": 25
+      },
+      "selected_below_iou_50": 5,
+      "selected_violates_clicks": 10,
+      "thresholds": [
+        {
+          "floor": 0,
+          "retained": 21,
+          "below_iou_50": 4,
+          "below_iou_75": 7
+        },
+        {
+          "floor": 0.5,
+          "retained": 20,
+          "below_iou_50": 4,
+          "below_iou_75": 7
+        },
+        {
+          "floor": 0.7,
+          "retained": 19,
+          "below_iou_50": 3,
+          "below_iou_75": 6
+        },
+        {
+          "floor": 0.8,
+          "retained": 17,
+          "below_iou_50": 3,
+          "below_iou_75": 4
+        },
+        {
+          "floor": 0.9,
+          "retained": 15,
+          "below_iou_50": 2,
+          "below_iou_75": 3
+        },
+        {
+          "floor": 0.95,
+          "retained": 13,
+          "below_iou_50": 1,
+          "below_iou_75": 2
+        }
+      ],
+      "paired_delta": {
+        "median": 0.0038746381142780173,
+        "improved": 13,
+        "regressed": 12
+      }
+    },
+    "3": {
+      "count": 25,
+      "photo_count": 12,
+      "median": {
+        "selected": 0.9044970941567484,
+        "highest_score": 0.9044970941567484,
+        "oracle": 0.9188912257994931
+      },
+      "chosen": {
+        "0": 25
+      },
+      "selected_below_iou_50": 5,
+      "selected_violates_clicks": 17,
+      "thresholds": [
+        {
+          "floor": 0,
+          "retained": 16,
+          "below_iou_50": 3,
+          "below_iou_75": 7
+        },
+        {
+          "floor": 0.5,
+          "retained": 14,
+          "below_iou_50": 1,
+          "below_iou_75": 5
+        },
+        {
+          "floor": 0.7,
+          "retained": 14,
+          "below_iou_50": 1,
+          "below_iou_75": 5
+        },
+        {
+          "floor": 0.8,
+          "retained": 11,
+          "below_iou_50": 0,
+          "below_iou_75": 3
+        },
+        {
+          "floor": 0.9,
+          "retained": 10,
+          "below_iou_50": 0,
+          "below_iou_75": 2
+        },
+        {
+          "floor": 0.95,
+          "retained": 8,
+          "below_iou_50": 0,
+          "below_iou_75": 1
+        }
+      ],
+      "paired_delta": {
+        "median": 0.0029759888827662895,
+        "improved": 16,
+        "regressed": 9
+      }
+    }
+  },
+  "synthetic_grid": [
+    {
+      "case": "dust",
+      "image_sha256": "1040e9d0056056efde95d3dd31cb67b83063ab04a62b552198e2f4185cb9b6df",
+      "target_sha256": "1fcaedee911cd9dc4135acc7b6a556b6eab7e6af5de5afa9f1fb6bdd7288352a",
+      "cases": [
+        {
+          "click_count": 1,
+          "clicks": [
+            [
+              0.47890625,
+              0.4856770833333333,
+              1
+            ]
+          ],
+          "iou": [
+            0.872093023255814,
+            0.8602150537634409,
+            0.8352941176470589,
+            0.8953488372093024
+          ],
+          "scores": [
+            0.9666953682899475,
+            0.8989324569702148,
+            0.9540145397186279,
+            0.9403027892112732
+          ],
+          "stability": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "selected": 2,
+          "highest_score": 0,
+          "oracle": 3,
+          "object_score": 18.35415267944336,
+          "respects_clicks": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "ranked_valid": 0,
+          "mask": "dust-click-1.png",
+          "mask_sha256": "657f68214112ac727c2f1fbc6f2df8ffd131d7eebad5a590ee949bf1875000bc"
+        }
+      ]
+    },
+    {
+      "case": "crossing_line",
+      "image_sha256": "0e79737709c76d99f7866609e57cceae300e7e266197e1a2f089b4fdeaf17352",
+      "target_sha256": "e4c4f05b8200e1d39452b871ae1596a3b5c61549683de4c677a461d796226126",
+      "cases": [
+        {
+          "click_count": 1,
+          "clicks": [
+            [
+              0.46171875,
+              0.57421875,
+              1
+            ]
+          ],
+          "iou": [
+            0.9725438306318227,
+            0.6054174247018395,
+            0.9728925619834711,
+            0.9805344770702739
+          ],
+          "scores": [
+            0.9960606098175049,
+            0.7942816615104675,
+            0.9891627430915833,
+            0.9953235387802124
+          ],
+          "stability": [
+            0.998745294855709,
+            0.9970674486803519,
+            1.0,
+            0.9987562189054726
+          ],
+          "selected": 3,
+          "highest_score": 0,
+          "oracle": 3,
+          "object_score": 23.938203811645508,
+          "respects_clicks": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "ranked_valid": 0,
+          "mask": "crossing_line-click-1.png",
+          "mask_sha256": "a8174b3bdbc5d32e5ea90575acaae53885a7b26e931e654b89bb47ffc65b9644"
+        },
+        {
+          "click_count": 2,
+          "clicks": [
+            [
+              0.46171875,
+              0.57421875,
+              1
+            ],
+            [
+              0.48515625,
+              0.57421875,
+              1
+            ]
+          ],
+          "iou": [
+            0.971211118464593,
+            0.6079983759642712,
+            0.9705785123966942,
+            0.978905735003296
+          ],
+          "scores": [
+            0.9952573776245117,
+            0.7854810953140259,
+            0.9899235367774963,
+            0.9917714595794678
+          ],
+          "stability": [
+            1.0,
+            0.9963316214233309,
+            0.9987484355444305,
+            0.9987623762376238
+          ],
+          "selected": 0,
+          "highest_score": 0,
+          "oracle": 3,
+          "object_score": 25.163049697875977,
+          "respects_clicks": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "ranked_valid": 0,
+          "mask": "crossing_line-click-2.png",
+          "mask_sha256": "944acfb4f3823cd1a88fb87f04388a0864e2c59a0e828c96be9adb72d934d1fa"
+        },
+        {
+          "click_count": 3,
+          "clicks": [
+            [
+              0.46171875,
+              0.57421875,
+              1
+            ],
+            [
+              0.48515625,
+              0.57421875,
+              1
+            ],
+            [
+              0.36953125,
+              0.53515625,
+              0
+            ]
+          ],
+          "iou": [
+            0.970880211780278,
+            0.6760786085385136,
+            0.9675818723122726,
+            0.978870914493232
+          ],
+          "scores": [
+            0.997205913066864,
+            0.8324155807495117,
+            0.963925838470459,
+            0.9969154000282288
+          ],
+          "stability": [
+            0.9987468671679198,
+            0.9975825946817083,
+            0.99625,
+            1.0
+          ],
+          "selected": 0,
+          "highest_score": 0,
+          "oracle": 3,
+          "object_score": 25.832942962646484,
+          "respects_clicks": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "ranked_valid": 0,
+          "mask": "crossing_line-click-3.png",
+          "mask_sha256": "f96eb9faf311000c265df9ff9fbfbc9e9bff739f393f494d0058ef6d1b2c6b7f"
+        }
+      ]
+    },
+    {
+      "case": "fine_edge",
+      "image_sha256": "7839b27ce7e8a2b3fb129c17f5693791235279ff5949f8856248820b8fa2ff5d",
+      "target_sha256": "3c16031ee73c082df8536ca82e781fc613965ce49236683edd1d4cf1aa48c4a9",
+      "cases": [
+        {
+          "click_count": 1,
+          "clicks": [
+            [
+              0.47734375,
+              0.5611979166666666,
+              1
+            ]
+          ],
+          "iou": [
+            0.8821871476888388,
+            0.7213265776140028,
+            0.8972879399884593,
+            0.8585526315789473
+          ],
+          "scores": [
+            0.9808588027954102,
+            0.7200967073440552,
+            0.9601127505302429,
+            0.9831123948097229
+          ],
+          "stability": [
+            0.996039603960396,
+            1.0,
+            1.0,
+            0.9941176470588236
+          ],
+          "selected": 3,
+          "highest_score": 3,
+          "oracle": 2,
+          "object_score": 22.84054946899414,
+          "respects_clicks": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "ranked_valid": 3,
+          "mask": "fine_edge-click-1.png",
+          "mask_sha256": "b6172c134973d3871646a148b9a95fc0af89b9b30f9852356e57d3deac367c8d"
+        },
+        {
+          "click_count": 2,
+          "clicks": [
+            [
+              0.47734375,
+              0.5611979166666666,
+              1
+            ],
+            [
+              0.21953125,
+              0.41015625,
+              1
+            ]
+          ],
+          "iou": [
+            0.8584750411409764,
+            0.4349153483208437,
+            0.8559693318729463,
+            0.8356456776947705
+          ],
+          "scores": [
+            0.9852473735809326,
+            0.35361558198928833,
+            0.9791296720504761,
+            0.9815726280212402
+          ],
+          "stability": [
+            0.9961315280464217,
+            0.957325746799431,
+            0.9904397705544933,
+            0.9943074003795066
+          ],
+          "selected": 0,
+          "highest_score": 0,
+          "oracle": 0,
+          "object_score": 21.47601890563965,
+          "respects_clicks": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "ranked_valid": 0,
+          "mask": "fine_edge-click-2.png",
+          "mask_sha256": "8509c17b824dca73e721abc0a3aca33516f36e254733b9ae87badcc79c3c96bb"
+        },
+        {
+          "click_count": 3,
+          "clicks": [
+            [
+              0.47734375,
+              0.5611979166666666,
+              1
+            ],
+            [
+              0.21953125,
+              0.41015625,
+              1
+            ],
+            [
+              0.55546875,
+              0.6315104166666666,
+              0
+            ]
+          ],
+          "iou": [
+            0.8547241944292736,
+            0.4909147869674185,
+            0.8542576419213974,
+            0.8334220329962746
+          ],
+          "scores": [
+            0.984082818031311,
+            0.36462804675102234,
+            0.9749127626419067,
+            0.9809023141860962
+          ],
+          "stability": [
+            0.9980769230769231,
+            0.9659613615455381,
+            1.0,
+            0.9961977186311787
+          ],
+          "selected": 0,
+          "highest_score": 0,
+          "oracle": 0,
+          "object_score": 21.105852127075195,
+          "respects_clicks": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "ranked_valid": 0,
+          "mask": "fine_edge-click-3.png",
+          "mask_sha256": "122dff0258935fb93357c14677cf94a3b5f7f31ec3309cfd093ae04599bae4cc"
+        }
+      ]
+    },
+    {
+      "case": "image_edge",
+      "image_sha256": "00786ee1881a6c5d9e1277ad6bd7a5663aade311b998b3131e499a76fbfd77c9",
+      "target_sha256": "ddd941dfd303a0539d4a03a6b95f7ff11d338d69ce44f76184e774c795fec59d",
+      "cases": [
+        {
+          "click_count": 1,
+          "clicks": [
+            [
+              0.96796875,
+              0.5846354166666666,
+              1
+            ]
+          ],
+          "iou": [
+            0.9936031763538106,
+            0.0959586854858379,
+            0.9914191419141914,
+            0.9937238493723849
+          ],
+          "scores": [
+            0.9976593852043152,
+            0.45070886611938477,
+            0.9951381683349609,
+            0.9981231689453125
+          ],
+          "stability": [
+            0.9995840266222962,
+            0.9759291353745426,
+            0.9995857497928748,
+            0.9995854063018242
+          ],
+          "selected": 3,
+          "highest_score": 3,
+          "oracle": 3,
+          "object_score": 21.899093627929688,
+          "respects_clicks": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "ranked_valid": 3,
+          "mask": "image_edge-click-1.png",
+          "mask_sha256": "1c50b186a6291e2c58bcd8319bee35de657c8efd429c53c277e94cae2ffeafc0"
+        },
+        {
+          "click_count": 2,
+          "clicks": [
+            [
+              0.96796875,
+              0.5846354166666666,
+              1
+            ],
+            [
+              0.87734375,
+              0.5846354166666666,
+              1
+            ]
+          ],
+          "iou": [
+            0.9934986225895317,
+            0.2949921752738654,
+            0.990650093499065,
+            0.9935007710949548
+          ],
+          "scores": [
+            0.9981536269187927,
+            0.526390552520752,
+            0.9955931901931763,
+            0.9984553456306458
+          ],
+          "stability": [
+            0.9995841995841996,
+            0.9724569640062598,
+            1.0,
+            1.0
+          ],
+          "selected": 0,
+          "highest_score": 3,
+          "oracle": 3,
+          "object_score": 23.024797439575195,
+          "respects_clicks": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "ranked_valid": 3,
+          "mask": "image_edge-click-2.png",
+          "mask_sha256": "e344608197c27de79fd326a5e65e03b6c5c340ecc962844608f498aefb0d4ba0"
+        },
+        {
+          "click_count": 3,
+          "clicks": [
+            [
+              0.96796875,
+              0.5846354166666666,
+              1
+            ],
+            [
+              0.87734375,
+              0.5846354166666666,
+              1
+            ],
+            [
+              0.84296875,
+              0.5846354166666666,
+              0
+            ]
+          ],
+          "iou": [
+            0.9935014869479017,
+            0.5595547309833024,
+            0.9909751265683469,
+            0.9933913426588832
+          ],
+          "scores": [
+            0.9984618425369263,
+            0.6608518362045288,
+            0.9953710436820984,
+            0.9985976219177246
+          ],
+          "stability": [
+            1.0,
+            0.9719238741285096,
+            1.0,
+            0.9995847176079734
+          ],
+          "selected": 0,
+          "highest_score": 3,
+          "oracle": 0,
+          "object_score": 23.23832893371582,
+          "respects_clicks": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "ranked_valid": 3,
+          "mask": "image_edge-click-3.png",
+          "mask_sha256": "f4e30cffcfeea59492d32072ea3ad940595ea676acd580066275ceeb3fa18c86"
+        }
+      ]
+    },
+    {
+      "case": "large_region",
+      "image_sha256": "36ff967125b53ba307cbbb5f437797d3d16af72e8c6661e136b5ecdbb07fba6d",
+      "target_sha256": "071a3bbf3a39195a31c02e12d9be556f088a66358766148d57e8e38e80ea0ba9",
+      "cases": [
+        {
+          "click_count": 1,
+          "clicks": [
+            [
+              0.49609375,
+              0.51953125,
+              1
+            ]
+          ],
+          "iou": [
+            0.9953245324532454,
+            0.585823392325619,
+            0.9940725449719847,
+            0.9957274611297182
+          ],
+          "scores": [
+            0.9947437047958374,
+            0.9195237159729004,
+            0.980422854423523,
+            0.9941012859344482
+          ],
+          "stability": [
+            0.9997048950533033,
+            0.9951868079687466,
+            0.9998521311596614,
+            0.999889339727038
+          ],
+          "selected": 3,
+          "highest_score": 0,
+          "oracle": 3,
+          "object_score": 21.78105926513672,
+          "respects_clicks": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "ranked_valid": 0,
+          "mask": "large_region-click-1.png",
+          "mask_sha256": "bcc7bd39489cf1bcfceeff3f3d9381058f90d5c20e942faf8ef38c2c2e1d4241"
+        },
+        {
+          "click_count": 2,
+          "clicks": [
+            [
+              0.49609375,
+              0.51953125,
+              1
+            ],
+            [
+              0.26640625,
+              0.5221354166666666,
+              1
+            ]
+          ],
+          "iou": [
+            0.9950616556707509,
+            0.5724907691874066,
+            0.9935431244594701,
+            0.9951899479729066
+          ],
+          "scores": [
+            0.9956514835357666,
+            0.9206511974334717,
+            0.9844087362289429,
+            0.9949630498886108
+          ],
+          "stability": [
+            0.9998156342182891,
+            0.9947104442383883,
+            0.9997782295324339,
+            0.9998157157599882
+          ],
+          "selected": 0,
+          "highest_score": 0,
+          "oracle": 3,
+          "object_score": 22.510717391967773,
+          "respects_clicks": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "ranked_valid": 0,
+          "mask": "large_region-click-2.png",
+          "mask_sha256": "3997a9ff9bbb2fc354e6cb07d84b8c51061fa964f2e7ef59725b982bc2cb44b1"
+        },
+        {
+          "click_count": 3,
+          "clicks": [
+            [
+              0.49609375,
+              0.51953125,
+              1
+            ],
+            [
+              0.26640625,
+              0.5221354166666666,
+              1
+            ],
+            [
+              0.17578125,
+              0.7825520833333334,
+              0
+            ]
+          ],
+          "iou": [
+            0.9952066635234952,
+            0.6202446606448145,
+            0.9932389272693325,
+            0.99537691401649
+          ],
+          "scores": [
+            0.9975001811981201,
+            0.8911172151565552,
+            0.9815846681594849,
+            0.9973421692848206
+          ],
+          "stability": [
+            0.999926234647586,
+            0.9948776323278316,
+            0.999741325154281,
+            0.999852643212378
+          ],
+          "selected": 0,
+          "highest_score": 0,
+          "oracle": 3,
+          "object_score": 22.312597274780273,
+          "respects_clicks": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "ranked_valid": 0,
+          "mask": "large_region-click-3.png",
+          "mask_sha256": "8f0ba76fb841483a5f8df0ab38dcb7d6c76decc209448fa680b886f82242e520"
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "Development validation only. Confirmed gesture holdout was not opened.",
+    "Simulated corrections use the reference, and are not recorded user gestures.",
+    "IoU on a 1024px-long-edge proxy with uncertain label 128 excluded.",
+    "People overrepresented; scores cannot set a general-purpose threshold alone."
+  ],
+  "cpp_fixture": [
+    {
+      "clicks": [
+        [
+          0.43,
+          0.5,
+          1
+        ]
+      ],
+      "coordinates_1024": [
+        [
+          440.32000732421875,
+          512.0
+        ]
+      ],
+      "selected": 3,
+      "predicted_iou": [
+        0.9972453117370605,
+        0.9916817545890808,
+        0.9372655153274536,
+        0.996080219745636
+      ],
+      "object_score": 22.116928100585938,
+      "mask_pixels": 61790,
+      "mask_sha256": "f1a7be58a6df164743d71a174b4a55f34162f7d5448ada3c5e79a984b5cdc6db"
+    },
+    {
+      "clicks": [
+        [
+          0.43,
+          0.5,
+          1
+        ],
+        [
+          0.73,
+          0.52,
+          0
+        ]
+      ],
+      "coordinates_1024": [
+        [
+          440.32000732421875,
+          512.0
+        ],
+        [
+          747.52001953125,
+          532.47998046875
+        ]
+      ],
+      "selected": 0,
+      "predicted_iou": [
+        0.995064914226532,
+        0.9439978003501892,
+        0.9834311604499817,
+        0.9950593709945679
+      ],
+      "object_score": 21.066925048828125,
+      "mask_pixels": 49658,
+      "mask_sha256": "e435a453ffa30653a0072b94f3738f15c763bfb82dd1862f10f5b4af7ba297c9"
+    },
+    {
+      "clicks": [
+        [
+          0.43,
+          0.5,
+          1
+        ],
+        [
+          0.73,
+          0.52,
+          0
+        ],
+        [
+          0.33,
+          0.65,
+          1
+        ]
+      ],
+      "coordinates_1024": [
+        [
+          440.32000732421875,
+          512.0
+        ],
+        [
+          747.52001953125,
+          532.47998046875
+        ],
+        [
+          337.9200134277344,
+          665.5999755859375
+        ]
+      ],
+      "selected": 0,
+      "predicted_iou": [
+        0.9936712980270386,
+        0.9510772824287415,
+        0.9886084794998169,
+        0.9882957935333252
+      ],
+      "object_score": 22.476055145263672,
+      "mask_pixels": 40507,
+      "mask_sha256": "eb94597b48922a0253146fcc5a575de255d393d4833426291d1188253eb3aa51"
+    },
+    {
+      "clicks": [
+        [
+          0.05,
+          0.08,
+          1
+        ],
+        [
+          0.43,
+          0.5,
+          0
+        ]
+      ],
+      "coordinates_1024": [
+        [
+          51.20000076293945,
+          81.91999816894531
+        ],
+        [
+          440.32000732421875,
+          512.0
+        ]
+      ],
+      "selected": 0,
+      "predicted_iou": [
+        0.9993038177490234,
+        0.9988880753517151,
+        0.363272100687027,
+        0.9985712766647339
+      ],
+      "object_score": 15.871986389160156,
+      "mask_pixels": 183882,
+      "mask_sha256": "6bf2d694351553d2f2e1ed860cc2787b9ecd4e09d59c117e69143508ddd9a469"
+    }
+  ],
+  "analyzer_sha256": "74eb39ac4ebaef4bf778e61618a870844f0fdfa30ac729da5af2f72f7b113db7",
+  "runtime": {
+    "os": "Windows x64",
+    "backend": "ONNX Runtime CPU for corpus",
+    "preprocessing": "oriented JPEG proxy (up to 1024 pixels), bilinear antialiased stretch to 1024x1024"
+  },
+  "cpp_parity": {
+    "status": "passed",
+    "patch_detection_engine_binary": "objectSegmenterModelCaseTests.exe",
+    "providers": [
+      "CPU",
+      "DirectML"
+    ],
+    "cases_per_provider": 4,
+    "all_chosen_match": true,
+    "min_low_res_iou": 1.0,
+    "min_full_iou": 1.0,
+    "max_predicted_iou_abs_error": 1.19209e-07,
+    "max_input_abs_error": 0,
+    "scope": "synthetic fixture; before B6 IHM and retouch"
+  },
+  "decision": {
+    "score_floor_for_abstention": null,
+    "preview_only": true,
+    "reject_invalid_empty_or_if_no_candidate_respects_all_clicks": true,
+    "retain_engine_choice_if_it_respects_clicks": true,
+    "fallback": "highest predicted IoU among nonempty candidates that respect all clicks",
+    "reject_automatic_retouch": true
+  }
+}

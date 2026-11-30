@@ -27,6 +27,35 @@ neither saved nor exported. The zone also shows while you hold a range slider.
 \emph{Intersect}. A range intersected with a gradient gives, for example, the shadows of the lower
 part of the image alone.
 
+\section{Refining a painted or traced mask}
+Create a mask with \emph{Pinceau} (Brush) or \emph{Contour fermé}
+(Closed outline). Follow the object roughly and release the mouse.
+Enable \emph{Afficher la zone} (Show area), then click \emph{Affiner} (Refine).
+IPR previews the proposed outline. Check fingers, hair, dark edges and small
+gaps between the subject and background.
+
+Click \emph{Appliquer} (Apply) to keep the refinement or \emph{Annuler}
+(Cancel) to return to your original gesture. After applying, \emph{Ctrl+Z}
+undoes the refinement and \emph{Ctrl+Shift+Z} restores it
+(\emph{Cmd} on macOS).
+
+To use the installed detection model, enable
+\emph{Autoriser la détection d’objets (IA)} (Allow AI object detection)
+in the \emph{Avancé · RAW} (Advanced RAW) preferences tab.
+IPR runs detection on request. The preview indicates when it uses the model.
+
+\section{Selecting an object by clicking}
+Enable detection in \emph{Preferences} under \emph{Avancé · RAW}
+(Advanced RAW), then choose \emph{Objet (IA)} (AI object) in Masks.
+Left-click what you want to keep. Right-click or \emph{Alt+click} marks
+an area to exclude. Check the proposal at 100~\% near other objects.
+
+\emph{Annuler le clic} (Undo click) removes the last point and \emph{Annuler}
+(Cancel) exits selection. Click \emph{Valider} (Confirm) to create the mask.
+To extend an existing mask, choose the combination in \emph{Zone} (Area),
+then \emph{Objet (IA)}. After confirmation, use \emph{Ctrl+Z} and
+\emph{Ctrl+Shift+Z} to undo or redo (\emph{Cmd} on macOS).
+
 \section{Adjusting a mask}
 Each mask offers the light, colour, effects and detail settings, and an \emph{Opacity} that weighs
 them all. The box in the list turns it off without losing it, and the two buttons beside it
@@ -53,7 +82,21 @@ For \emph{Heal} and \emph{Clone}, a source is suggested at the first stroke; \em
 shows a handle to choose another. If a zone is too large to reconstruct, or its source falls outside
 the image, the image stays as it is and the message says so.
 
-Straighten first: like a mask's, the zone does not follow the image if the geometry changes later.
+Retouched zones stay attached to the photo after rotation, mirroring,
+perspective correction or cropping. The source markers for Heal and Clone
+follow these transformations too.
+
+\section{Retouching a selected object}
+In Retouch, under \emph{À partir d’un objet (IA)} (From an AI object),
+choose Remove, Heal or Clone. Click to identify the object and inspect its
+outline before choosing \emph{Valider} (Confirm). Check the proposed source
+for Heal and Clone.
+
+\emph{Marge autour de l’objet (\%)} (Object margin) expands the mask.
+It defaults to 0.3~\% of the image's long side. Use a small margin near
+fine edges or adjoining objects. You can extend the target with the brush.
+Keep the \texttt{.ipr-data} folder with the \texttt{.ipr} sidecar when moving
+a retouched photo.
 
 \section{Limits}
 \begin{itemize}
@@ -61,3 +104,6 @@ Straighten first: like a mask's, the zone does not follow the image if the geome
 \item Changing a mask is slower when there are many: beyond about fifteen, the gesture exceeds a
 quarter of a second. Moving another slider does not draw them again.
 \end{itemize}
+AI object selection uses a view of at most 2,048 pixels on its long side.
+Small details may be missed, and a correction click may leave the proposal
+largely unchanged. Check the mask and use the brush where needed.

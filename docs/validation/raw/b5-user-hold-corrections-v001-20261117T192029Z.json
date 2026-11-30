@@ -1,0 +1,3569 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-11-17T19:20:29.431212+00:00",
+  "scope": "User-directed corrections on 6V1A9440, not a new accuracy benchmark",
+  "user_requests": {
+    "07_19": "Exclude blue teardrop finish labels",
+    "20": "Recover weakly textured lower black material",
+    "21": "Recover visible red under hand and lower left",
+    "14": "Two separate holds and exclude two labels",
+    "05_06_08_11": "Exclude through-openings",
+    "03": "Two juxtaposed holds",
+    "mat": "Exclude the front wall from reception mat"
+  },
+  "source": {
+    "file": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\requested-sources\\6V1A9440.png",
+    "sha256": "6ed543fca11b9d31a2481ae24d47138a82e5a44e6bb65ff25304469f401af91f",
+    "oriented_size": [
+      4639,
+      6959
+    ]
+  },
+  "counts": {
+    "scene_before": 31,
+    "scene_after": 33,
+    "new_instances": 2,
+    "existing_instances_revised": 12,
+    "scene_unchanged_instances": 19,
+    "total_ai_instances_on_24_photos": 281,
+    "other_471_raw_unannotated": true,
+    "new_saved_revisions_including_new_instances": 21
+  },
+  "human_verified": false,
+  "training_started": false,
+  "production_engine_changed": false,
+  "model_weights_changed": false,
+  "decision_basis": "User defines object semantics and defects; Codex places prompts and pixel edits. SAM scores are not accuracy against independent ground truth.",
+  "method_attribution": "Six SAM crop predictions, then explicit geometric edits on SHA-256 identified AI parents. New 03 bis and 14 bis are instances, not new photos. Person correction is a local dependency repair where it subtracted red material from hold 21.",
+  "model": {
+    "name": "SAM 2.1 tiny",
+    "device": "CPU",
+    "threads": 8,
+    "checkpoint_sha256": "7402e0d864fa82708a20fbd15bc84245c2f26dff0eb43a4b5b93452deb34be69"
+  },
+  "plans": [
+    {
+      "file": "sam-corrections-v001.json",
+      "sha256": "e488251a689b54db8a91f7d0cb57ee42118b7e4bae2e12b7101df4535284b416",
+      "data": {
+        "cases": [
+          {
+            "scene": "6V1A9440",
+            "objects": [
+              {
+                "name": "Prise 20",
+                "category": "climbing_hold",
+                "method": "sam_crop",
+                "points": [
+                  [
+                    0.671,
+                    0.526
+                  ],
+                  [
+                    0.669,
+                    0.549
+                  ],
+                  [
+                    0.644,
+                    0.511
+                  ],
+                  [
+                    0.697,
+                    0.52
+                  ],
+                  [
+                    0.65,
+                    0.552
+                  ]
+                ],
+                "labels": [
+                  1,
+                  1,
+                  0,
+                  0,
+                  0
+                ],
+                "box": [
+                  0.655,
+                  0.505,
+                  0.691,
+                  0.563
+                ],
+                "subtract": [
+                  "Personne 1 au bas du mur"
+                ],
+                "extent": "Une prise physique visible isolée, hors mur, marquages peints et personne ; contours fins encore à contrôler.",
+                "max_fraction": 0.14,
+                "crop": [
+                  0.625,
+                  0.48,
+                  0.715,
+                  0.57
+                ],
+                "crop_max_fraction": 0.88,
+                "revise_object_id": "bcb2207d245449ce9a9bec79a9ed43ba"
+              },
+              {
+                "name": "Prise 21",
+                "category": "climbing_hold",
+                "method": "sam_crop",
+                "points": [
+                  [
+                    0.587,
+                    0.525
+                  ],
+                  [
+                    0.592,
+                    0.563
+                  ],
+                  [
+                    0.537,
+                    0.547
+                  ],
+                  [
+                    0.616,
+                    0.565
+                  ],
+                  [
+                    0.593,
+                    0.5775
+                  ],
+                  [
+                    0.53,
+                    0.575
+                  ],
+                  [
+                    0.58,
+                    0.542
+                  ]
+                ],
+                "labels": [
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  0,
+                  0
+                ],
+                "box": [
+                  0.525,
+                  0.505,
+                  0.64,
+                  0.584
+                ],
+                "subtract": [
+                  "Personne 1 au bas du mur"
+                ],
+                "extent": "Une prise physique visible isolée, hors mur, marquages peints et personne ; contours fins encore à contrôler.",
+                "max_fraction": 0.14,
+                "crop": [
+                  0.5,
+                  0.485,
+                  0.66,
+                  0.6
+                ],
+                "crop_max_fraction": 0.88,
+                "revise_object_id": "4fcc988b430444c88599a3db737a92a5"
+              },
+              {
+                "name": "Prise 14",
+                "category": "climbing_hold",
+                "method": "sam_crop",
+                "points": [
+                  [
+                    0.1302,
+                    0.5073
+                  ],
+                  [
+                    0.1302,
+                    0.521
+                  ],
+                  [
+                    0.128,
+                    0.529
+                  ],
+                  [
+                    0.137,
+                    0.529
+                  ]
+                ],
+                "labels": [
+                  1,
+                  0,
+                  0,
+                  0
+                ],
+                "box": [
+                  0.093,
+                  0.5,
+                  0.166,
+                  0.5165
+                ],
+                "subtract": [
+                  "Personne 1 au bas du mur"
+                ],
+                "extent": "Prise bleue supérieure de la paire en bas du volume ; exclure la prise inférieure et les deux étiquettes selon le retour utilisateur.",
+                "max_fraction": 0.14,
+                "crop": [
+                  0.07,
+                  0.47,
+                  0.185,
+                  0.55
+                ],
+                "crop_max_fraction": 0.45,
+                "revise_object_id": "716def2bb2bb4fa39b47742dad89a391"
+              },
+              {
+                "name": "Prise 14 bis — bleue inférieure",
+                "category": "climbing_hold",
+                "method": "sam_crop",
+                "points": [
+                  [
+                    0.1302,
+                    0.521
+                  ],
+                  [
+                    0.1302,
+                    0.5073
+                  ],
+                  [
+                    0.128,
+                    0.529
+                  ],
+                  [
+                    0.137,
+                    0.529
+                  ]
+                ],
+                "labels": [
+                  1,
+                  0,
+                  0,
+                  0
+                ],
+                "box": [
+                  0.098,
+                  0.51,
+                  0.165,
+                  0.526
+                ],
+                "subtract": [
+                  "Personne 1 au bas du mur",
+                  "Prise 14"
+                ],
+                "extent": "Deuxième prise bleue, inférieure, dans la paire sous le volume ; instance distincte, hors étiquettes.",
+                "max_fraction": 0.14,
+                "crop": [
+                  0.07,
+                  0.47,
+                  0.185,
+                  0.55
+                ],
+                "crop_max_fraction": 0.45
+              },
+              {
+                "name": "Prise 03 bis — rouge juxtaposée",
+                "category": "climbing_hold",
+                "method": "sam_crop",
+                "points": [
+                  [
+                    0.347,
+                    0.2
+                  ],
+                  [
+                    0.35,
+                    0.218
+                  ],
+                  [
+                    0.32,
+                    0.167
+                  ],
+                  [
+                    0.418,
+                    0.24
+                  ]
+                ],
+                "labels": [
+                  1,
+                  1,
+                  0,
+                  0
+                ],
+                "box": [
+                  0.322,
+                  0.174,
+                  0.402,
+                  0.239
+                ],
+                "subtract": [
+                  "Personne 1 au bas du mur"
+                ],
+                "extent": "Petite prise rouge juxtaposée à la grande prise en godet ; séparation demandée par l’utilisateur.",
+                "max_fraction": 0.14,
+                "crop": [
+                  0.3,
+                  0.15,
+                  0.425,
+                  0.265
+                ],
+                "crop_max_fraction": 0.88
+              },
+              {
+                "name": "Prise 03",
+                "category": "climbing_hold",
+                "method": "sam_crop",
+                "points": [
+                  [
+                    0.43,
+                    0.24
+                  ],
+                  [
+                    0.46,
+                    0.22
+                  ],
+                  [
+                    0.347,
+                    0.2
+                  ],
+                  [
+                    0.35,
+                    0.218
+                  ],
+                  [
+                    0.32,
+                    0.167
+                  ]
+                ],
+                "labels": [
+                  1,
+                  1,
+                  0,
+                  0,
+                  0
+                ],
+                "box": [
+                  0.333,
+                  0.175,
+                  0.495,
+                  0.278
+                ],
+                "subtract": [
+                  "Personne 1 au bas du mur",
+                  "Prise 03 bis — rouge juxtaposée"
+                ],
+                "extent": "Grande prise rouge en godet, hors petite prise rouge juxtaposée et hors prise rouge 02.",
+                "max_fraction": 0.14,
+                "crop": [
+                  0.29,
+                  0.15,
+                  0.52,
+                  0.3
+                ],
+                "crop_max_fraction": 0.88,
+                "revise_object_id": "f3c3fcfa5abc4821afba4891d99d0d37"
+              }
+            ],
+            "notes": [
+              "Corrections sémantiques explicitement fournies par l’utilisateur : 03 et 14 comportent deux prises distinctes ; 20 et 21 sont incomplètes.",
+              "Les coordonnées et contours restent des propositions Codex, sans validation humaine automatique."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "file": "pixel-corrections-v001.json",
+      "sha256": "5855cc4693a4ba09371bf37f1a433ae5a4c92a05b8ec00a46281e9f5334e8580",
+      "data": {
+        "cases": [
+          {
+            "scene": "6V1A9440",
+            "objects": [
+              {
+                "name": "Prise 07",
+                "category": "climbing_hold",
+                "method": "mask_edit",
+                "revise_object_id": "03d5648cea644a69aa5aaebbd33e0ed6",
+                "parent_mask_sha256": "90b16bd0e55b738e59e4e6271956e4c9d5ab3066e8e5195017798e8d4bcaf0f6",
+                "edits": [
+                  {
+                    "kind": "polygon",
+                    "label": 0,
+                    "points": [
+                      [
+                        0.19594740245742617,
+                        0.16252335105618623
+                      ],
+                      [
+                        0.25458072860530284,
+                        0.16252335105618623
+                      ],
+                      [
+                        0.25458072860530284,
+                        0.18278488288547204
+                      ],
+                      [
+                        0.19594740245742617,
+                        0.18278488288547204
+                      ]
+                    ]
+                  }
+                ],
+                "extent": "Une prise physique visible isolée, hors mur, marquages peints et personne ; contours fins encore à contrôler.",
+                "max_fraction": 0.95,
+                "retain_component": {
+                  "frame": [
+                    909,
+                    932,
+                    1182,
+                    1273
+                  ],
+                  "seed": [
+                    1044,
+                    1093
+                  ]
+                }
+              },
+              {
+                "name": "Prise 19",
+                "category": "climbing_hold",
+                "method": "mask_edit",
+                "revise_object_id": "54b879f185c84a39891823c2e77310ec",
+                "parent_mask_sha256": "5aad882a5ee7105dc69d3a384ac083f3a7d3ee240c24f53cee77fc880bcfaea9",
+                "edits": [
+                  {
+                    "kind": "polygon",
+                    "label": 0,
+                    "points": [
+                      [
+                        0.05992670834231516,
+                        0.8183647075729271
+                      ],
+                      [
+                        0.12976934684199182,
+                        0.8183647075729271
+                      ],
+                      [
+                        0.12976934684199182,
+                        0.8498347463716052
+                      ],
+                      [
+                        0.05992670834231516,
+                        0.8498347463716052
+                      ]
+                    ]
+                  }
+                ],
+                "extent": "Une prise physique visible isolée, hors mur, marquages peints et personne ; contours fins encore à contrôler.",
+                "max_fraction": 0.95,
+                "retain_component": {
+                  "frame": [
+                    278,
+                    5497,
+                    603,
+                    5915
+                  ],
+                  "seed": [
+                    436,
+                    5678
+                  ]
+                }
+              },
+              {
+                "name": "Prise 05",
+                "category": "climbing_hold",
+                "method": "mask_edit",
+                "revise_object_id": "f7d6fc2ed31449cfaf39a0875492c06c",
+                "parent_mask_sha256": "9caa7f1f5b7c488cf74bbd252444187b90cf666629e2c9c6251a853e00422b2c",
+                "edits": [
+                  {
+                    "kind": "polygon",
+                    "label": 0,
+                    "points": [
+                      [
+                        0.24509592584608753,
+                        0.22417013938784308
+                      ],
+                      [
+                        0.24682043543867213,
+                        0.22373904296594338
+                      ],
+                      [
+                        0.2489760724294029,
+                        0.22431383819514297
+                      ],
+                      [
+                        0.2489760724294029,
+                        0.22632562149734156
+                      ],
+                      [
+                        0.24768269023496442,
+                        0.22805000718494037
+                      ],
+                      [
+                        0.2453114895451606,
+                        0.23034918810173877
+                      ],
+                      [
+                        0.2444492347488683,
+                        0.22977439287253915
+                      ],
+                      [
+                        0.24401810735072213,
+                        0.22776260957034056
+                      ],
+                      [
+                        0.24401810735072213,
+                        0.2258945250754419
+                      ]
+                    ]
+                  }
+                ],
+                "extent": "Une prise physique visible isolée, hors mur, marquages peints et personne ; contours fins encore à contrôler.",
+                "max_fraction": 0.95
+              },
+              {
+                "name": "Prise 06",
+                "category": "climbing_hold",
+                "method": "mask_edit",
+                "revise_object_id": "36dff14ae70444eca39d8b4a1eea3c9e",
+                "parent_mask_sha256": "394e44975e4ed3fdb3f82d4b48704152ce2c9ef15714c9daefc281303d140ad3",
+                "edits": [
+                  {
+                    "kind": "polygon",
+                    "label": 0,
+                    "points": [
+                      [
+                        0.2619098943737875,
+                        0.10763040666762466
+                      ],
+                      [
+                        0.26449665876266437,
+                        0.10748670786032476
+                      ],
+                      [
+                        0.2672989868506144,
+                        0.10906739474062366
+                      ],
+                      [
+                        0.26773011424876053,
+                        0.11093547923552234
+                      ],
+                      [
+                        0.2653589135589567,
+                        0.11323466015232074
+                      ],
+                      [
+                        0.26277214917007974,
+                        0.11553384106911913
+                      ],
+                      [
+                        0.2614787669756413,
+                        0.11495904583991953
+                      ],
+                      [
+                        0.260616512179349,
+                        0.11251616611582124
+                      ],
+                      [
+                        0.2604009484802759,
+                        0.11007328639172295
+                      ]
+                    ]
+                  }
+                ],
+                "extent": "Une prise physique visible isolée, hors mur, marquages peints et personne ; contours fins encore à contrôler.",
+                "max_fraction": 0.95
+              },
+              {
+                "name": "Prise 08",
+                "category": "climbing_hold",
+                "method": "mask_edit",
+                "revise_object_id": "bc8d496d8df44a7781275643caf84584",
+                "parent_mask_sha256": "c2556c01a6505457267c2d9de259b764298540fc04f868e57efed7b6de932b1f",
+                "edits": [
+                  {
+                    "kind": "polygon",
+                    "label": 0,
+                    "points": [
+                      [
+                        0.2254796292304376,
+                        0.34530823394165827
+                      ],
+                      [
+                        0.22871308471653373,
+                        0.3463141255927576
+                      ],
+                      [
+                        0.22698857512394913,
+                        0.34976289696795515
+                      ],
+                      [
+                        0.22418624703599913,
+                        0.35177468027015374
+                      ],
+                      [
+                        0.223755119637853,
+                        0.350050294582555
+                      ],
+                      [
+                        0.22353955593877992,
+                        0.3470326196292571
+                      ]
+                    ]
+                  }
+                ],
+                "extent": "Une prise physique visible isolée, hors mur, marquages peints et personne ; contours fins encore à contrôler.",
+                "max_fraction": 0.95
+              },
+              {
+                "name": "Prise 11",
+                "category": "climbing_hold",
+                "method": "mask_edit",
+                "revise_object_id": "5ed07821a903454e828214d395f55ca8",
+                "parent_mask_sha256": "d7bedf8174b8e26da95a8cc3e513a2e8d5ceb8b139d25bf9992711e66d4c4818",
+                "edits": [
+                  {
+                    "kind": "polygon",
+                    "label": 0,
+                    "points": [
+                      [
+                        0.7085578788532011,
+                        0.13981893950280214
+                      ],
+                      [
+                        0.7096356973485665,
+                        0.13924414427360252
+                      ],
+                      [
+                        0.7120068980383704,
+                        0.13938784308090243
+                      ],
+                      [
+                        0.7145936624272472,
+                        0.13996263831010203
+                      ],
+                      [
+                        0.7154559172235395,
+                        0.1411122287685012
+                      ],
+                      [
+                        0.7154559172235395,
+                        0.14283661445610002
+                      ],
+                      [
+                        0.7141625350291011,
+                        0.14470469895099872
+                      ],
+                      [
+                        0.7128691528346627,
+                        0.1449920965655985
+                      ],
+                      [
+                        0.7113602069411511,
+                        0.14369880729989942
+                      ],
+                      [
+                        0.7094201336494934,
+                        0.14154332519040091
+                      ]
+                    ]
+                  }
+                ],
+                "extent": "Une prise physique visible isolée, hors mur, marquages peints et personne ; contours fins encore à contrôler.",
+                "max_fraction": 0.95
+              },
+              {
+                "name": "Prise 03 bis — rouge juxtaposée",
+                "category": "climbing_hold",
+                "method": "mask_edit",
+                "revise_object_id": "7c298b9922e345049bcc48a3cc874c49",
+                "parent_mask_sha256": "54793520e333d8c9278012c7103e34cacad9ce3b486b83ab4bc3133a277633f4",
+                "edits": [
+                  {
+                    "kind": "polygon",
+                    "label": 0,
+                    "points": [
+                      [
+                        0.3492131924983833,
+                        0.17574364132777698
+                      ],
+                      [
+                        0.3567579219659409,
+                        0.18062940077597356
+                      ],
+                      [
+                        0.36538046992886397,
+                        0.18608995545336973
+                      ],
+                      [
+                        0.3731407630954947,
+                        0.19212530535996553
+                      ],
+                      [
+                        0.3778831644751024,
+                        0.1981606552665613
+                      ],
+                      [
+                        0.3798232377667601,
+                        0.20448340278775687
+                      ],
+                      [
+                        0.3793921103686139,
+                        0.21008765627245293
+                      ],
+                      [
+                        0.3772364733778832,
+                        0.21569190975714903
+                      ],
+                      [
+                        0.37292519939642166,
+                        0.2221583560856445
+                      ],
+                      [
+                        0.36753610691959476,
+                        0.22747521195574077
+                      ],
+                      [
+                        0.36106919594740244,
+                        0.23164247736743784
+                      ],
+                      [
+                        0.3546022849752102,
+                        0.23422905589883605
+                      ],
+                      [
+                        0.3481353740030179,
+                        0.23480385112803565
+                      ],
+                      [
+                        0.5197240784651864,
+                        0.29975571202759016
+                      ],
+                      [
+                        0.5197240784651864,
+                        0.14987785601379508
+                      ],
+                      [
+                        0.3492131924983833,
+                        0.14987785601379508
+                      ]
+                    ]
+                  }
+                ],
+                "extent": "Petite prise rouge juxtaposée à la grande prise en godet ; séparation demandée par l’utilisateur.",
+                "max_fraction": 0.95
+              },
+              {
+                "name": "Prise 03",
+                "category": "climbing_hold",
+                "method": "mask_edit",
+                "revise_object_id": "f3c3fcfa5abc4821afba4891d99d0d37",
+                "parent_mask_sha256": "e3df3cf52725efaf2c9b9aa7c1b81418f410382a8016594ae2ed063655cf94a6",
+                "edits": [
+                  {
+                    "kind": "polygon",
+                    "label": 255,
+                    "points": [
+                      [
+                        0.36538046992886397,
+                        0.18608995545336973
+                      ],
+                      [
+                        0.3826255658547101,
+                        0.17933611151027445
+                      ],
+                      [
+                        0.3934037508083639,
+                        0.17718062940077597
+                      ],
+                      [
+                        0.39987066178055614,
+                        0.17933611151027445
+                      ],
+                      [
+                        0.40094848027592156,
+                        0.18508406380227044
+                      ],
+                      [
+                        0.39879284328519077,
+                        0.1929874982037649
+                      ],
+                      [
+                        0.39448156930372924,
+                        0.20232792067825836
+                      ],
+                      [
+                        0.3901702953222677,
+                        0.21023135507975285
+                      ],
+                      [
+                        0.3826255658547101,
+                        0.2188532835177468
+                      ],
+                      [
+                        0.37615865488251776,
+                        0.22460123580974278
+                      ],
+                      [
+                        0.36645828842422934,
+                        0.23106768213823825
+                      ],
+                      [
+                        0.3546022849752102,
+                        0.23422905589883605
+                      ],
+                      [
+                        0.36106919594740244,
+                        0.23164247736743784
+                      ],
+                      [
+                        0.36753610691959476,
+                        0.22747521195574077
+                      ],
+                      [
+                        0.37292519939642166,
+                        0.2221583560856445
+                      ],
+                      [
+                        0.3772364733778832,
+                        0.21569190975714903
+                      ],
+                      [
+                        0.3793921103686139,
+                        0.21008765627245293
+                      ],
+                      [
+                        0.3798232377667601,
+                        0.20448340278775687
+                      ],
+                      [
+                        0.3778831644751024,
+                        0.1981606552665613
+                      ],
+                      [
+                        0.3731407630954947,
+                        0.19212530535996553
+                      ]
+                    ]
+                  }
+                ],
+                "extent": "Grande prise rouge en godet, hors petite prise rouge juxtaposée et hors prise rouge 02.",
+                "max_fraction": 0.95,
+                "subtract": [
+                  "Prise 03 bis — rouge juxtaposée"
+                ]
+              },
+              {
+                "name": "Tapis de réception",
+                "category": "mat",
+                "method": "polygon",
+                "revise_object_id": "618cb049dd984c7cbcef60905f6297d2",
+                "polygon": [
+                  [
+                    0.0,
+                    0.8634861330650956
+                  ],
+                  [
+                    0.053890924768269025,
+                    0.8660727115964938
+                  ],
+                  [
+                    0.10778184953653805,
+                    0.8693777841643915
+                  ],
+                  [
+                    0.16167277430480706,
+                    0.8725391579249893
+                  ],
+                  [
+                    0.2155636990730761,
+                    0.8751257364563874
+                  ],
+                  [
+                    0.2694546238413451,
+                    0.8736887483833884
+                  ],
+                  [
+                    0.3233455486096141,
+                    0.8761316281074867
+                  ],
+                  [
+                    0.3772364733778832,
+                    0.8768501221439862
+                  ],
+                  [
+                    0.4311273981461522,
+                    0.8787182066388849
+                  ],
+                  [
+                    0.4850183229144212,
+                    0.8800114959045839
+                  ],
+                  [
+                    0.5389092476826902,
+                    0.8807299899410835
+                  ],
+                  [
+                    0.5928001724509593,
+                    0.8820232792067826
+                  ],
+                  [
+                    0.6466910972192282,
+                    0.8820232792067826
+                  ],
+                  [
+                    0.7005820219874973,
+                    0.8804425923264837
+                  ],
+                  [
+                    0.7544729467557664,
+                    0.8794367006753844
+                  ],
+                  [
+                    0.8083638715240353,
+                    0.8772812185658859
+                  ],
+                  [
+                    0.8622547962923044,
+                    0.8748383388417876
+                  ],
+                  [
+                    0.9114033196809658,
+                    0.8729702543468889
+                  ],
+                  [
+                    0.9114033196809658,
+                    0.8384825405949131
+                  ],
+                  [
+                    0.999784436300927,
+                    0.8384825405949131
+                  ],
+                  [
+                    0.999784436300927,
+                    0.9998563011927001
+                  ],
+                  [
+                    0.0,
+                    0.9998563011927001
+                  ]
+                ],
+                "extent": "Toute la surface visible du tapis, y compris le renfoncement droit, sans mur au premier plan. Limite proposée sur la jonction mur/tapis visible.",
+                "max_fraction": 0.3
+              }
+            ],
+            "notes": [
+              "Corrections demandées par l’utilisateur : ouvertures, étiquettes, séparation de prises et limite du tapis. Contours proposés par Codex, sans approbation humaine automatique."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "file": "pixel-corrections-v002.json",
+      "sha256": "2a31c176d0e6687dc854fdd3c29ec6ffd43309efe2df03630256d4cfac9cae63",
+      "data": {
+        "cases": [
+          {
+            "scene": "6V1A9440",
+            "objects": [
+              {
+                "name": "Prise 03",
+                "category": "climbing_hold",
+                "method": "mask_edit",
+                "revise_object_id": "f3c3fcfa5abc4821afba4891d99d0d37",
+                "parent_mask_sha256": "ba0646bcf80b65504540a023f81883c989275bc8ee4a2192219bd8bf381f02c1",
+                "extent": "Grande prise rouge en godet, hors petite prise rouge juxtaposée et hors prise rouge 02.",
+                "edits": [
+                  {
+                    "kind": "polygon",
+                    "label": 255,
+                    "points": [
+                      [
+                        0.3934037508083639,
+                        0.17689323178617616
+                      ],
+                      [
+                        0.39987066178055614,
+                        0.17674953297887627
+                      ],
+                      [
+                        0.4031041172666523,
+                        0.18034200316137375
+                      ],
+                      [
+                        0.40418193576201766,
+                        0.18508406380227044
+                      ],
+                      [
+                        0.40159517137314077,
+                        0.1937059922402644
+                      ],
+                      [
+                        0.39728389739167924,
+                        0.20261531829285817
+                      ],
+                      [
+                        0.3929726234102177,
+                        0.21123724673085215
+                      ],
+                      [
+                        0.3854278939426601,
+                        0.2205776692053456
+                      ],
+                      [
+                        0.3772364733778832,
+                        0.22704411553384107
+                      ],
+                      [
+                        0.36753610691959476,
+                        0.23351056186233654
+                      ],
+                      [
+                        0.3546022849752102,
+                        0.23983330938353212
+                      ],
+                      [
+                        0.3384350075447295,
+                        0.24543756286822818
+                      ],
+                      [
+                        0.33304591506790254,
+                        0.247161948555827
+                      ],
+                      [
+                        0.33520155205863333,
+                        0.2432820807587297
+                      ],
+                      [
+                        0.351368829489114,
+                        0.23739042965943383
+                      ],
+                      [
+                        0.3643026514334986,
+                        0.23149877856013795
+                      ],
+                      [
+                        0.374003017891787,
+                        0.22546342865354219
+                      ],
+                      [
+                        0.3821944384565639,
+                        0.2188532835177468
+                      ],
+                      [
+                        0.3895236042250485,
+                        0.21008765627245293
+                      ],
+                      [
+                        0.39383487820651003,
+                        0.20160942664175888
+                      ],
+                      [
+                        0.39793058848889845,
+                        0.1929874982037649
+                      ],
+                      [
+                        0.4003017891787023,
+                        0.18508406380227044
+                      ],
+                      [
+                        0.39879284328519077,
+                        0.18005460554677397
+                      ]
+                    ]
+                  }
+                ],
+                "subtract": [
+                  "Prise 03 bis — rouge juxtaposée"
+                ]
+              },
+              {
+                "name": "Prise 08",
+                "category": "climbing_hold",
+                "method": "mask_edit",
+                "revise_object_id": "bc8d496d8df44a7781275643caf84584",
+                "parent_mask_sha256": "b3e0ed333acb805c5bb62c434f8ef0abd5317c7159922d453cb59b5db8ff1ed4",
+                "extent": "Une prise physique visible isolée, hors mur, marquages peints et personne ; contours fins encore à contrôler.",
+                "edits": [],
+                "retain_component": {
+                  "frame": [
+                    881,
+                    2185,
+                    1247,
+                    2651
+                  ],
+                  "seed": [
+                    1080,
+                    2360
+                  ]
+                }
+              },
+              {
+                "name": "Prise 11",
+                "category": "climbing_hold",
+                "method": "mask_edit",
+                "revise_object_id": "5ed07821a903454e828214d395f55ca8",
+                "parent_mask_sha256": "a7645ef4e97eb3a2fb0f8261d845fc3d7bd4a488d4df31912f69f25b90c6cdf8",
+                "extent": "Une prise physique visible isolée, hors mur, marquages peints et personne ; contours fins encore à contrôler.",
+                "edits": [],
+                "retain_component": {
+                  "frame": [
+                    3108,
+                    793,
+                    3497,
+                    1210
+                  ],
+                  "seed": [
+                    3340,
+                    955
+                  ]
+                }
+              }
+            ],
+            "notes": [
+              "Complément de relecture : lèvre matérielle de la grande prise rouge et îlots extérieurs des prises 08/11. Les évidements demandés restent exclus."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "file": "pixel-corrections-v003.json",
+      "sha256": "d82cf7e4fb3384d2acd3e68cc7734178ff6596085e939bbc246c30dddeb8583a",
+      "data": {
+        "cases": [
+          {
+            "scene": "6V1A9440",
+            "objects": [
+              {
+                "name": "Prise 21",
+                "category": "climbing_hold",
+                "method": "mask_edit",
+                "revise_object_id": "4fcc988b430444c88599a3db737a92a5",
+                "parent_mask_sha256": "bcaa5991746322d13dfa372683ece33305a2955771ff7fdaadfec86ba61a23b0",
+                "extent": "Une prise physique visible isolée, hors mur, marquages peints et personne ; contours fins encore à contrôler.",
+                "edits": [
+                  {
+                    "kind": "polygon",
+                    "label": 255,
+                    "points": [
+                      [
+                        0.6109075231730976,
+                        0.5553958902141112
+                      ],
+                      [
+                        0.6152187971545592,
+                        0.5546773961776117
+                      ],
+                      [
+                        0.6184522526406553,
+                        0.5561143842506108
+                      ],
+                      [
+                        0.6210390170295322,
+                        0.5578387699382095
+                      ],
+                      [
+                        0.6216857081267515,
+                        0.5597068544331082
+                      ],
+                      [
+                        0.6184522526406553,
+                        0.5611438425061072
+                      ],
+                      [
+                        0.6145721060573399,
+                        0.5597068544331082
+                      ],
+                      [
+                        0.6119853416684631,
+                        0.5585572639747091
+                      ]
+                    ]
+                  }
+                ],
+                "subtract": [
+                  "Personne 1 au bas du mur"
+                ]
+              }
+            ],
+            "notes": [
+              "Petite lacune résiduelle sur la matière rouge visible sous la main ; ne pas reconstruire la partie cachée par la main."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "file": "pixel-corrections-v004.json",
+      "sha256": "be28c69d3e42b3c8a797ba8f5810a19418c78a74adde66f10b2ce09e0bb2a863",
+      "data": {
+        "cases": [
+          {
+            "scene": "6V1A9440",
+            "objects": [
+              {
+                "name": "Personne 1 au bas du mur",
+                "category": "person",
+                "method": "mask_edit",
+                "revise_object_id": "769f4c45e5a648c7b893655bbbbc4bea",
+                "parent_mask_sha256": "27aaee735d60f405e0ee0828cf74f2b353ce6c59b3cd9cc2cabaf3d454d5aebf",
+                "extent": "Personne individuelle visible, cheveux, vêtements et chaussures portées inclus ; aucun corps caché reconstruit.",
+                "edits": [
+                  {
+                    "kind": "polygon",
+                    "label": 0,
+                    "points": [
+                      [
+                        0.6076740676870015,
+                        0.5539589021411122
+                      ],
+                      [
+                        0.6141409786591938,
+                        0.5532404081046127
+                      ],
+                      [
+                        0.6186678163397283,
+                        0.5532404081046127
+                      ],
+                      [
+                        0.6219012718258246,
+                        0.5532404081046127
+                      ],
+                      [
+                        0.6240569088165553,
+                        0.5561143842506108
+                      ],
+                      [
+                        0.6251347273119207,
+                        0.5597068544331082
+                      ],
+                      [
+                        0.6272903643026514,
+                        0.5625808305791062
+                      ],
+                      [
+                        0.6229790903211899,
+                        0.5632993246156057
+                      ],
+                      [
+                        0.6165121793489976,
+                        0.5618623365426066
+                      ],
+                      [
+                        0.6100452683768054,
+                        0.5604253484696077
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "Prise 21",
+                "category": "climbing_hold",
+                "method": "mask_edit",
+                "revise_object_id": "4fcc988b430444c88599a3db737a92a5",
+                "parent_mask_sha256": "c444c92cff8de9d111ab629cc3561009a9f887cdfcdb1490a715da0f6a6e361a",
+                "extent": "Une prise physique visible isolée, hors mur, marquages peints et personne ; contours fins encore à contrôler.",
+                "edits": [
+                  {
+                    "kind": "polygon",
+                    "label": 255,
+                    "points": [
+                      [
+                        0.6076740676870015,
+                        0.5539589021411122
+                      ],
+                      [
+                        0.6141409786591938,
+                        0.5532404081046127
+                      ],
+                      [
+                        0.6186678163397283,
+                        0.5532404081046127
+                      ],
+                      [
+                        0.6219012718258246,
+                        0.5532404081046127
+                      ],
+                      [
+                        0.6240569088165553,
+                        0.5561143842506108
+                      ],
+                      [
+                        0.6251347273119207,
+                        0.5597068544331082
+                      ],
+                      [
+                        0.6272903643026514,
+                        0.5625808305791062
+                      ],
+                      [
+                        0.6229790903211899,
+                        0.5632993246156057
+                      ],
+                      [
+                        0.6165121793489976,
+                        0.5618623365426066
+                      ],
+                      [
+                        0.6100452683768054,
+                        0.5604253484696077
+                      ]
+                    ]
+                  }
+                ],
+                "subtract": [
+                  "Personne 1 au bas du mur"
+                ]
+              }
+            ],
+            "notes": [
+              "Correction de dépendance : le masque de la personne débordait sous la main sur la matière rouge de la prise. Retrait local dans la personne puis ajout à la prise, hors doigts réels. Contrôle natif effectué."
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "ledgers": [
+    {
+      "file": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\ai-batch-v001-20261117T190518Z.json",
+      "sha256": "64ff892841617a08a15d1f37b33e0bbdbc26bf971d315c8362579e37ee5e25b6",
+      "data": {
+        "schema_version": 1,
+        "plan_sha256": "e488251a689b54db8a91f7d0cb57ee42118b7e4bae2e12b7101df4535284b416",
+        "catalog_sha256": "cb6e4c6788d67907f98f3fd895dea8d68a3e3d164b4adf858d98b07acd15f1b2",
+        "all_human_verified": false,
+        "training_started": false,
+        "results": [
+          {
+            "scene": "6V1A9440",
+            "case_id": "requested-6V1A9440-6ed543fca1",
+            "source_sha256": "6ed543fca11b9d31a2481ae24d47138a82e5a44e6bb65ff25304469f401af91f",
+            "objects": [
+              {
+                "object_id": "bcb2207d245449ce9a9bec79a9ed43ba",
+                "name": "Prise 20",
+                "category": "climbing_hold",
+                "truth_sha256": "5126d1d2a7d84b52a380c7628afa2df67aad041b188381e06beb0026c2a09539",
+                "mask_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\294b6f3b676b4bc2a4d9a777b46c95e2\\mask.png",
+                "seed_id": "fe45d9c853a24c45914452b1ae016ed4",
+                "status": "preannotated_ai",
+                "human_verified": false,
+                "bbox": [
+                  3048,
+                  3559,
+                  3173,
+                  3869
+                ]
+              },
+              {
+                "object_id": "4fcc988b430444c88599a3db737a92a5",
+                "name": "Prise 21",
+                "category": "climbing_hold",
+                "truth_sha256": "bcaa5991746322d13dfa372683ece33305a2955771ff7fdaadfec86ba61a23b0",
+                "mask_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\94fc2d7df79f4d78af5a107957b082f2\\mask.png",
+                "seed_id": "46d9b9bfd0194f9eb91e9e995a920faa",
+                "status": "preannotated_ai",
+                "human_verified": false,
+                "bbox": [
+                  2483,
+                  3532,
+                  2927,
+                  4043
+                ]
+              },
+              {
+                "object_id": "716def2bb2bb4fa39b47742dad89a391",
+                "name": "Prise 14",
+                "category": "climbing_hold",
+                "truth_sha256": "31552f4a684ce52e6c82f1e8e8daa1e6ebcf889214ab3d8002296086175886c0",
+                "mask_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\e92d53a35bb24b2d991f7309b08ee6ba\\mask.png",
+                "seed_id": "7c67c06c0592478fbb456e7a2d192107",
+                "status": "preannotated_ai",
+                "human_verified": false,
+                "bbox": [
+                  459,
+                  3484,
+                  752,
+                  3604
+                ]
+              },
+              {
+                "object_id": "c1e13e4f0bc8404da7c55e8f0055f17a",
+                "name": "Prise 14 bis — bleue inférieure",
+                "category": "climbing_hold",
+                "truth_sha256": "20d5ca420b0ac878739c1f66022a972bae401dbd5b78f40c08ec331cf06c39a5",
+                "mask_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\c385961502d84f328d68143154232d83\\mask.png",
+                "seed_id": "723325c0cb9e4add8660102ece733f75",
+                "status": "preannotated_ai",
+                "human_verified": false,
+                "bbox": [
+                  476,
+                  3555,
+                  748,
+                  3658
+                ]
+              },
+              {
+                "object_id": "7c298b9922e345049bcc48a3cc874c49",
+                "name": "Prise 03 bis — rouge juxtaposée",
+                "category": "climbing_hold",
+                "truth_sha256": "54793520e333d8c9278012c7103e34cacad9ce3b486b83ab4bc3133a277633f4",
+                "mask_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\b38dd738f1cd43718bde69d49e5b34a7\\mask.png",
+                "seed_id": "8216757652664951bca6b841f3c5c86d",
+                "status": "preannotated_ai",
+                "human_verified": false,
+                "bbox": [
+                  1497,
+                  1220,
+                  1858,
+                  1648
+                ]
+              },
+              {
+                "object_id": "f3c3fcfa5abc4821afba4891d99d0d37",
+                "name": "Prise 03",
+                "category": "climbing_hold",
+                "truth_sha256": "e3df3cf52725efaf2c9b9aa7c1b81418f410382a8016594ae2ed063655cf94a6",
+                "mask_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\b1048cc6ab4e4e2998b46a2b13937b70\\mask.png",
+                "seed_id": "2068cdbd79ae4996a976a529215fd7ff",
+                "status": "preannotated_ai",
+                "human_verified": false,
+                "bbox": [
+                  1543,
+                  1232,
+                  2262,
+                  1900
+                ]
+              }
+            ],
+            "failures": [],
+            "coverage": "partial AI proposal; no exhaustive category certified",
+            "notes": [
+              "Corrections sémantiques explicitement fournies par l’utilisateur : 03 et 14 comportent deux prises distinctes ; 20 et 21 sont incomplètes.",
+              "Les coordonnées et contours restent des propositions Codex, sans validation humaine automatique."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "file": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\ai-batch-v001-20261117T191017Z.json",
+      "sha256": "077a249cc789e23d93eed3c0c5177b8506d911529050a2476ecb73877f9191c5",
+      "data": {
+        "schema_version": 1,
+        "plan_sha256": "5855cc4693a4ba09371bf37f1a433ae5a4c92a05b8ec00a46281e9f5334e8580",
+        "catalog_sha256": "cb6e4c6788d67907f98f3fd895dea8d68a3e3d164b4adf858d98b07acd15f1b2",
+        "all_human_verified": false,
+        "training_started": false,
+        "results": [
+          {
+            "scene": "6V1A9440",
+            "case_id": "requested-6V1A9440-6ed543fca1",
+            "source_sha256": "6ed543fca11b9d31a2481ae24d47138a82e5a44e6bb65ff25304469f401af91f",
+            "objects": [
+              {
+                "object_id": "03d5648cea644a69aa5aaebbd33e0ed6",
+                "name": "Prise 07",
+                "category": "climbing_hold",
+                "truth_sha256": "4dc652123fa82d4aa2b257eed878d55e02827ce9e59a852002916252ce3f62e8",
+                "mask_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\63a7a0b0df314605a18f17e91ce0347f\\mask.png",
+                "seed_id": "05f857977c354ab4b7a21f8d8d5da0a6",
+                "status": "preannotated_ai",
+                "human_verified": false,
+                "bbox": [
+                  1013,
+                  1062,
+                  1070,
+                  1131
+                ]
+              },
+              {
+                "object_id": "54b879f185c84a39891823c2e77310ec",
+                "name": "Prise 19",
+                "category": "climbing_hold",
+                "truth_sha256": "fcea7680a740e10dbf8325551ee7411a5be459ade300dbdd95b93523c20307e6",
+                "mask_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\1dd2114f37e74c62b67f4667aad6e7f2\\mask.png",
+                "seed_id": "7eaef9a01bf14e539a665547f211b31d",
+                "status": "preannotated_ai",
+                "human_verified": false,
+                "bbox": [
+                  403,
+                  5624,
+                  470,
+                  5694
+                ]
+              },
+              {
+                "object_id": "f7d6fc2ed31449cfaf39a0875492c06c",
+                "name": "Prise 05",
+                "category": "climbing_hold",
+                "truth_sha256": "e3b7e02d3c7ac647518e08e741a0fa8a58c0d70c444d4263feea1be8d011d50e",
+                "mask_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\3a2b9a59fca9445fa48c7f915da86d22\\mask.png",
+                "seed_id": "12c38248b4634ca084c422c6731e960d",
+                "status": "preannotated_ai",
+                "human_verified": false,
+                "bbox": [
+                  1040,
+                  1434,
+                  1281,
+                  1760
+                ]
+              },
+              {
+                "object_id": "36dff14ae70444eca39d8b4a1eea3c9e",
+                "name": "Prise 06",
+                "category": "climbing_hold",
+                "truth_sha256": "cc060241d8130a2676054b9aba1e9d18e085cbd0eedf2561516bd818a9b6055b",
+                "mask_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\4e99dfd8ce9e42d08c5efbbd7e7a8dc7\\mask.png",
+                "seed_id": "cee92bbf3f12471abaf388e6748cacde",
+                "status": "preannotated_ai",
+                "human_verified": false,
+                "bbox": [
+                  1160,
+                  684,
+                  1316,
+                  872
+                ]
+              },
+              {
+                "object_id": "bc8d496d8df44a7781275643caf84584",
+                "name": "Prise 08",
+                "category": "climbing_hold",
+                "truth_sha256": "b3e0ed333acb805c5bb62c434f8ef0abd5317c7159922d453cb59b5db8ff1ed4",
+                "mask_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\d776991898aa4d2ca14145ee59da0852\\mask.png",
+                "seed_id": "53145ad436c24b2fad7f0876f2d527aa",
+                "status": "preannotated_ai",
+                "human_verified": false,
+                "bbox": [
+                  976,
+                  2297,
+                  1167,
+                  2531
+                ]
+              },
+              {
+                "object_id": "5ed07821a903454e828214d395f55ca8",
+                "name": "Prise 11",
+                "category": "climbing_hold",
+                "truth_sha256": "a7645ef4e97eb3a2fb0f8261d845fc3d7bd4a488d4df31912f69f25b90c6cdf8",
+                "mask_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\43f9b4641bb744c7ad2a380a750c2668\\mask.png",
+                "seed_id": "f5b7b02d4ea74e40b0920036f20554ce",
+                "status": "preannotated_ai",
+                "human_verified": false,
+                "bbox": [
+                  3201,
+                  891,
+                  3407,
+                  1123
+                ]
+              },
+              {
+                "object_id": "7c298b9922e345049bcc48a3cc874c49",
+                "name": "Prise 03 bis — rouge juxtaposée",
+                "category": "climbing_hold",
+                "truth_sha256": "39eb4357f9c0c578ddb488e6b44ff507e543bd21b6227a7f619751f0aa9aa308",
+                "mask_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\7cf3205ab09341909178a77700d23b12\\mask.png",
+                "seed_id": "fcc6074e7ff943b5b3934d2d8ab01434",
+                "status": "preannotated_ai",
+                "human_verified": false,
+                "bbox": [
+                  1497,
+                  1220,
+                  1762,
+                  1648
+                ]
+              },
+              {
+                "object_id": "f3c3fcfa5abc4821afba4891d99d0d37",
+                "name": "Prise 03",
+                "category": "climbing_hold",
+                "truth_sha256": "ba0646bcf80b65504540a023f81883c989275bc8ee4a2192219bd8bf381f02c1",
+                "mask_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\d835d9a67a1f438abdb36a651e9fd349\\mask.png",
+                "seed_id": "592b0b4f825a412b95a5ef2d0012ba7f",
+                "status": "preannotated_ai",
+                "human_verified": false,
+                "bbox": [
+                  1543,
+                  1232,
+                  2262,
+                  1900
+                ]
+              },
+              {
+                "object_id": "618cb049dd984c7cbcef60905f6297d2",
+                "name": "Tapis de réception",
+                "category": "mat",
+                "truth_sha256": "83f9f7670f4340ee9cb58f33ddd0573cc5833840b330cbdd241339b96da03d8e",
+                "mask_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\e2d918bdf3444dff98e7cfb870be1504\\mask.png",
+                "seed_id": "655622e8a82943b19420ccb86f4de0aa",
+                "status": "preannotated_ai",
+                "human_verified": false,
+                "bbox": [
+                  0,
+                  5835,
+                  4639,
+                  6959
+                ]
+              }
+            ],
+            "failures": [],
+            "coverage": "partial AI proposal; no exhaustive category certified",
+            "notes": [
+              "Corrections demandées par l’utilisateur : ouvertures, étiquettes, séparation de prises et limite du tapis. Contours proposés par Codex, sans approbation humaine automatique."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "file": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\ai-batch-v001-20261117T191155Z.json",
+      "sha256": "6998d3b9e1dfa613b2a20fe54de190ab8d60b41c7b3bf811e11a5fe6055642bf",
+      "data": {
+        "schema_version": 1,
+        "plan_sha256": "2a31c176d0e6687dc854fdd3c29ec6ffd43309efe2df03630256d4cfac9cae63",
+        "catalog_sha256": "cb6e4c6788d67907f98f3fd895dea8d68a3e3d164b4adf858d98b07acd15f1b2",
+        "all_human_verified": false,
+        "training_started": false,
+        "results": [
+          {
+            "scene": "6V1A9440",
+            "case_id": "requested-6V1A9440-6ed543fca1",
+            "source_sha256": "6ed543fca11b9d31a2481ae24d47138a82e5a44e6bb65ff25304469f401af91f",
+            "objects": [
+              {
+                "object_id": "f3c3fcfa5abc4821afba4891d99d0d37",
+                "name": "Prise 03",
+                "category": "climbing_hold",
+                "truth_sha256": "54f97e0652199f6be13e4bfcb7ee3b790cdf2215a2344730ed3070c054b0f817",
+                "mask_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\9509d8389e604d649338167b885e67b0\\mask.png",
+                "seed_id": "96b812d86c0d40d28a11078b52c7dd89",
+                "status": "preannotated_ai",
+                "human_verified": false,
+                "bbox": [
+                  1543,
+                  1230,
+                  2262,
+                  1900
+                ]
+              },
+              {
+                "object_id": "bc8d496d8df44a7781275643caf84584",
+                "name": "Prise 08",
+                "category": "climbing_hold",
+                "truth_sha256": "248bce641162e0460a67dfe40dd46c7b2cd7993f3e6232ac79c1c9edb4400cfb",
+                "mask_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\4fac761ebfb3486693507e0c8278cf04\\mask.png",
+                "seed_id": "de2bbdeb918d418c97cf14d6e70e291b",
+                "status": "preannotated_ai",
+                "human_verified": false,
+                "bbox": [
+                  1003,
+                  2336,
+                  1167,
+                  2495
+                ]
+              },
+              {
+                "object_id": "5ed07821a903454e828214d395f55ca8",
+                "name": "Prise 11",
+                "category": "climbing_hold",
+                "truth_sha256": "187ec5e14aacdab552ba2d116c89654de2f6380cb7776f432dc58a38253215ef",
+                "mask_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\e171babf212e47efa87a4a8fd365580c\\mask.png",
+                "seed_id": "ca87973c64ab4f4d8aa1b2212dd9a40c",
+                "status": "preannotated_ai",
+                "human_verified": false,
+                "bbox": [
+                  3201,
+                  891,
+                  3387,
+                  1086
+                ]
+              }
+            ],
+            "failures": [],
+            "coverage": "partial AI proposal; no exhaustive category certified",
+            "notes": [
+              "Complément de relecture : lèvre matérielle de la grande prise rouge et îlots extérieurs des prises 08/11. Les évidements demandés restent exclus."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "file": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\ai-batch-v001-20261117T191600Z.json",
+      "sha256": "3eca33e146b4a32d2fdb95c79070132e20a88cd12fee3a58d2b4908445e25b9d",
+      "data": {
+        "schema_version": 1,
+        "plan_sha256": "d82cf7e4fb3384d2acd3e68cc7734178ff6596085e939bbc246c30dddeb8583a",
+        "catalog_sha256": "cb6e4c6788d67907f98f3fd895dea8d68a3e3d164b4adf858d98b07acd15f1b2",
+        "all_human_verified": false,
+        "training_started": false,
+        "results": [
+          {
+            "scene": "6V1A9440",
+            "case_id": "requested-6V1A9440-6ed543fca1",
+            "source_sha256": "6ed543fca11b9d31a2481ae24d47138a82e5a44e6bb65ff25304469f401af91f",
+            "objects": [
+              {
+                "object_id": "4fcc988b430444c88599a3db737a92a5",
+                "name": "Prise 21",
+                "category": "climbing_hold",
+                "truth_sha256": "c444c92cff8de9d111ab629cc3561009a9f887cdfcdb1490a715da0f6a6e361a",
+                "mask_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\57b46214836746a3a433517df7e557fd\\mask.png",
+                "seed_id": "4387f40e4d7340f294b71f315f2c7556",
+                "status": "preannotated_ai",
+                "human_verified": false,
+                "bbox": [
+                  2483,
+                  3532,
+                  2927,
+                  4043
+                ]
+              }
+            ],
+            "failures": [],
+            "coverage": "partial AI proposal; no exhaustive category certified",
+            "notes": [
+              "Petite lacune résiduelle sur la matière rouge visible sous la main ; ne pas reconstruire la partie cachée par la main."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "file": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\ai-batch-v001-20261117T191740Z.json",
+      "sha256": "068cffa064ca64b97210da910579c46635d7c75e08f15e0a8a6445738a0baab7",
+      "data": {
+        "schema_version": 1,
+        "plan_sha256": "be28c69d3e42b3c8a797ba8f5810a19418c78a74adde66f10b2ce09e0bb2a863",
+        "catalog_sha256": "cb6e4c6788d67907f98f3fd895dea8d68a3e3d164b4adf858d98b07acd15f1b2",
+        "all_human_verified": false,
+        "training_started": false,
+        "results": [
+          {
+            "scene": "6V1A9440",
+            "case_id": "requested-6V1A9440-6ed543fca1",
+            "source_sha256": "6ed543fca11b9d31a2481ae24d47138a82e5a44e6bb65ff25304469f401af91f",
+            "objects": [
+              {
+                "object_id": "769f4c45e5a648c7b893655bbbbc4bea",
+                "name": "Personne 1 au bas du mur",
+                "category": "person",
+                "truth_sha256": "6cefe5ea0300f266af37c498b48975851cd3569bd83920464f0eb2102326a217",
+                "mask_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\1c6114b6eb4641fc8603232feb3d17f7\\mask.png",
+                "seed_id": "70b781c8042c41c9a5b9d7e99ef712a2",
+                "status": "preannotated_ai",
+                "human_verified": false,
+                "bbox": [
+                  1569,
+                  3017,
+                  2893,
+                  5817
+                ]
+              },
+              {
+                "object_id": "4fcc988b430444c88599a3db737a92a5",
+                "name": "Prise 21",
+                "category": "climbing_hold",
+                "truth_sha256": "78432f77b7363807a065e92004803983dd55008c5d776c84dec128220722eed8",
+                "mask_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\bc5fd80c572945759b8942c357f0828b\\mask.png",
+                "seed_id": "9f6a07c9dea144e8a3a5730c0006f6e0",
+                "status": "preannotated_ai",
+                "human_verified": false,
+                "bbox": [
+                  2483,
+                  3532,
+                  2927,
+                  4043
+                ]
+              }
+            ],
+            "failures": [],
+            "coverage": "partial AI proposal; no exhaustive category certified",
+            "notes": [
+              "Correction de dépendance : le masque de la personne débordait sous la main sur la matière rouge de la prise. Retrait local dans la personne puis ajout à la prise, hors doigts réels. Contrôle natif effectué."
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "objects": [
+    {
+      "name": "Prise 07",
+      "object_id": "03d5648cea644a69aa5aaebbd33e0ed6",
+      "before": {
+        "revision": 3,
+        "mask_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\bfd95cfa93b54f35922f7ccfa7e7aca1\\mask.png",
+        "mask_sha256": "90b16bd0e55b738e59e4e6271956e4c9d5ab3066e8e5195017798e8d4bcaf0f6"
+      },
+      "after": {
+        "revision": 4,
+        "mask_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\63a7a0b0df314605a18f17e91ce0347f\\mask.png",
+        "mask_sha256": "4dc652123fa82d4aa2b257eed878d55e02827ce9e59a852002916252ce3f62e8",
+        "annotation_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\63a7a0b0df314605a18f17e91ce0347f\\annotation.json",
+        "annotation_sha256": "a324339b05b997a469fcbd7624ee0ed76c98b320f479e7932f191b70bf67662c",
+        "ai_preparation": {
+          "actor": "Codex",
+          "human_verified": false,
+          "semantic_detector_used": false,
+          "method": "mask_edit",
+          "name": "Prise 07",
+          "proposed_category": "climbing_hold",
+          "extent": "Une prise physique visible isolée, hors mur, marquages peints et personne ; contours fins encore à contrôler.",
+          "guidance": {
+            "name": "Prise 07",
+            "category": "climbing_hold",
+            "method": "mask_edit",
+            "revise_object_id": "03d5648cea644a69aa5aaebbd33e0ed6",
+            "parent_mask_sha256": "90b16bd0e55b738e59e4e6271956e4c9d5ab3066e8e5195017798e8d4bcaf0f6",
+            "edits": [
+              {
+                "kind": "polygon",
+                "label": 0,
+                "points": [
+                  [
+                    0.19594740245742617,
+                    0.16252335105618623
+                  ],
+                  [
+                    0.25458072860530284,
+                    0.16252335105618623
+                  ],
+                  [
+                    0.25458072860530284,
+                    0.18278488288547204
+                  ],
+                  [
+                    0.19594740245742617,
+                    0.18278488288547204
+                  ]
+                ]
+              }
+            ],
+            "extent": "Une prise physique visible isolée, hors mur, marquages peints et personne ; contours fins encore à contrôler.",
+            "max_fraction": 0.95,
+            "retain_component": {
+              "frame": [
+                909,
+                932,
+                1182,
+                1273
+              ],
+              "seed": [
+                1044,
+                1093
+              ]
+            }
+          },
+          "subtracted_object_names": [],
+          "notes": [
+            "Corrections demandées par l’utilisateur : ouvertures, étiquettes, séparation de prises et limite du tapis. Contours proposés par Codex, sans approbation humaine automatique."
+          ],
+          "source_plan_sha256": "5855cc4693a4ba09371bf37f1a433ae5a4c92a05b8ec00a46281e9f5334e8580",
+          "mask_composition_grid": [
+            4639,
+            6959
+          ],
+          "boundary_resolution_warning": "AI-authored pixel edits on an identified parent; no new model inference or human approval",
+          "parent_mask_sha256": "90b16bd0e55b738e59e4e6271956e4c9d5ab3066e8e5195017798e8d4bcaf0f6",
+          "native_crop_xyxy": [
+            909,
+            932,
+            1182,
+            1273
+          ]
+        }
+      },
+      "current_visual_review_codex": "Étiquette bleue de fin retirée ; seule la composante de la prise est conservée.",
+      "human_verified": false
+    },
+    {
+      "name": "Prise 19",
+      "object_id": "54b879f185c84a39891823c2e77310ec",
+      "before": {
+        "revision": 3,
+        "mask_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\61772ebf140f409580a91877e65dbf8f\\mask.png",
+        "mask_sha256": "5aad882a5ee7105dc69d3a384ac083f3a7d3ee240c24f53cee77fc880bcfaea9"
+      },
+      "after": {
+        "revision": 4,
+        "mask_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\1dd2114f37e74c62b67f4667aad6e7f2\\mask.png",
+        "mask_sha256": "fcea7680a740e10dbf8325551ee7411a5be459ade300dbdd95b93523c20307e6",
+        "annotation_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\1dd2114f37e74c62b67f4667aad6e7f2\\annotation.json",
+        "annotation_sha256": "260f9a04d2c049e614352b7a23749d537f5d70bdffd5e9f5e9265bb316f47b80",
+        "ai_preparation": {
+          "actor": "Codex",
+          "human_verified": false,
+          "semantic_detector_used": false,
+          "method": "mask_edit",
+          "name": "Prise 19",
+          "proposed_category": "climbing_hold",
+          "extent": "Une prise physique visible isolée, hors mur, marquages peints et personne ; contours fins encore à contrôler.",
+          "guidance": {
+            "name": "Prise 19",
+            "category": "climbing_hold",
+            "method": "mask_edit",
+            "revise_object_id": "54b879f185c84a39891823c2e77310ec",
+            "parent_mask_sha256": "5aad882a5ee7105dc69d3a384ac083f3a7d3ee240c24f53cee77fc880bcfaea9",
+            "edits": [
+              {
+                "kind": "polygon",
+                "label": 0,
+                "points": [
+                  [
+                    0.05992670834231516,
+                    0.8183647075729271
+                  ],
+                  [
+                    0.12976934684199182,
+                    0.8183647075729271
+                  ],
+                  [
+                    0.12976934684199182,
+                    0.8498347463716052
+                  ],
+                  [
+                    0.05992670834231516,
+                    0.8498347463716052
+                  ]
+                ]
+              }
+            ],
+            "extent": "Une prise physique visible isolée, hors mur, marquages peints et personne ; contours fins encore à contrôler.",
+            "max_fraction": 0.95,
+            "retain_component": {
+              "frame": [
+                278,
+                5497,
+                603,
+                5915
+              ],
+              "seed": [
+                436,
+                5678
+              ]
+            }
+          },
+          "subtracted_object_names": [],
+          "notes": [
+            "Corrections demandées par l’utilisateur : ouvertures, étiquettes, séparation de prises et limite du tapis. Contours proposés par Codex, sans approbation humaine automatique."
+          ],
+          "source_plan_sha256": "5855cc4693a4ba09371bf37f1a433ae5a4c92a05b8ec00a46281e9f5334e8580",
+          "mask_composition_grid": [
+            4639,
+            6959
+          ],
+          "boundary_resolution_warning": "AI-authored pixel edits on an identified parent; no new model inference or human approval",
+          "parent_mask_sha256": "5aad882a5ee7105dc69d3a384ac083f3a7d3ee240c24f53cee77fc880bcfaea9",
+          "native_crop_xyxy": [
+            278,
+            5497,
+            603,
+            5915
+          ]
+        }
+      },
+      "current_visual_review_codex": "Étiquette bleue de fin retirée ; la petite prise reste distincte de celle placée au-dessus.",
+      "human_verified": false
+    },
+    {
+      "name": "Prise 20",
+      "object_id": "bcb2207d245449ce9a9bec79a9ed43ba",
+      "before": {
+        "revision": 3,
+        "mask_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\b57462c67b654872ab84b061826c6181\\mask.png",
+        "mask_sha256": "d8bdcf679fa0554ee60e8892eb21abe0a280c9c78840c3173de1006bb5d6e5ef"
+      },
+      "after": {
+        "revision": 4,
+        "mask_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\294b6f3b676b4bc2a4d9a777b46c95e2\\mask.png",
+        "mask_sha256": "5126d1d2a7d84b52a380c7628afa2df67aad041b188381e06beb0026c2a09539",
+        "annotation_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\294b6f3b676b4bc2a4d9a777b46c95e2\\annotation.json",
+        "annotation_sha256": "64aa2cf55441ea81877624ffdf38ca72a04b987db21c858a758d97766158e9d1",
+        "ai_preparation": {
+          "actor": "Codex",
+          "human_verified": false,
+          "semantic_detector_used": false,
+          "method": "sam_crop",
+          "name": "Prise 20",
+          "proposed_category": "climbing_hold",
+          "extent": "Une prise physique visible isolée, hors mur, marquages peints et personne ; contours fins encore à contrôler.",
+          "guidance": {
+            "name": "Prise 20",
+            "category": "climbing_hold",
+            "method": "sam_crop",
+            "points": [
+              [
+                0.671,
+                0.526
+              ],
+              [
+                0.669,
+                0.549
+              ],
+              [
+                0.644,
+                0.511
+              ],
+              [
+                0.697,
+                0.52
+              ],
+              [
+                0.65,
+                0.552
+              ]
+            ],
+            "labels": [
+              1,
+              1,
+              0,
+              0,
+              0
+            ],
+            "box": [
+              0.655,
+              0.505,
+              0.691,
+              0.563
+            ],
+            "subtract": [
+              "Personne 1 au bas du mur"
+            ],
+            "extent": "Une prise physique visible isolée, hors mur, marquages peints et personne ; contours fins encore à contrôler.",
+            "max_fraction": 0.14,
+            "crop": [
+              0.625,
+              0.48,
+              0.715,
+              0.57
+            ],
+            "crop_max_fraction": 0.88,
+            "revise_object_id": "bcb2207d245449ce9a9bec79a9ed43ba"
+          },
+          "subtracted_object_names": [
+            "Personne 1 au bas du mur"
+          ],
+          "notes": [
+            "Corrections sémantiques explicitement fournies par l’utilisateur : 03 et 14 comportent deux prises distinctes ; 20 et 21 sont incomplètes.",
+            "Les coordonnées et contours restent des propositions Codex, sans validation humaine automatique."
+          ],
+          "source_plan_sha256": "e488251a689b54db8a91f7d0cb57ee42118b7e4bae2e12b7101df4535284b416",
+          "mask_composition_grid": [
+            4639,
+            6959
+          ],
+          "boundary_resolution_warning": "Local inference composed in original pixel grid; human boundary review still required",
+          "native_crop_xyxy": [
+            2899,
+            3340,
+            3316,
+            3966
+          ]
+        }
+      },
+      "current_visual_review_codex": "Base sombre faiblement texturée récupérée. Contour inférieur à confirmer sur la source native.",
+      "human_verified": false
+    },
+    {
+      "name": "Prise 21",
+      "object_id": "4fcc988b430444c88599a3db737a92a5",
+      "before": {
+        "revision": 3,
+        "mask_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\73ad244e97f6456aa9677b1838fa97c2\\mask.png",
+        "mask_sha256": "909b221fadde9aadf51f07b02e7842e25e6afc454b8815e14c818350e3871972"
+      },
+      "after": {
+        "revision": 6,
+        "mask_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\bc5fd80c572945759b8942c357f0828b\\mask.png",
+        "mask_sha256": "78432f77b7363807a065e92004803983dd55008c5d776c84dec128220722eed8",
+        "annotation_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\bc5fd80c572945759b8942c357f0828b\\annotation.json",
+        "annotation_sha256": "fd9fec1467a915a8a06dd3620c2cbc576e0d6d06ac9b7bc495116afaabbce04f",
+        "ai_preparation": {
+          "actor": "Codex",
+          "human_verified": false,
+          "semantic_detector_used": false,
+          "method": "mask_edit",
+          "name": "Prise 21",
+          "proposed_category": "climbing_hold",
+          "extent": "Une prise physique visible isolée, hors mur, marquages peints et personne ; contours fins encore à contrôler.",
+          "guidance": {
+            "name": "Prise 21",
+            "category": "climbing_hold",
+            "method": "mask_edit",
+            "revise_object_id": "4fcc988b430444c88599a3db737a92a5",
+            "parent_mask_sha256": "c444c92cff8de9d111ab629cc3561009a9f887cdfcdb1490a715da0f6a6e361a",
+            "extent": "Une prise physique visible isolée, hors mur, marquages peints et personne ; contours fins encore à contrôler.",
+            "edits": [
+              {
+                "kind": "polygon",
+                "label": 255,
+                "points": [
+                  [
+                    0.6076740676870015,
+                    0.5539589021411122
+                  ],
+                  [
+                    0.6141409786591938,
+                    0.5532404081046127
+                  ],
+                  [
+                    0.6186678163397283,
+                    0.5532404081046127
+                  ],
+                  [
+                    0.6219012718258246,
+                    0.5532404081046127
+                  ],
+                  [
+                    0.6240569088165553,
+                    0.5561143842506108
+                  ],
+                  [
+                    0.6251347273119207,
+                    0.5597068544331082
+                  ],
+                  [
+                    0.6272903643026514,
+                    0.5625808305791062
+                  ],
+                  [
+                    0.6229790903211899,
+                    0.5632993246156057
+                  ],
+                  [
+                    0.6165121793489976,
+                    0.5618623365426066
+                  ],
+                  [
+                    0.6100452683768054,
+                    0.5604253484696077
+                  ]
+                ]
+              }
+            ],
+            "subtract": [
+              "Personne 1 au bas du mur"
+            ]
+          },
+          "subtracted_object_names": [
+            "Personne 1 au bas du mur"
+          ],
+          "notes": [
+            "Correction de dépendance : le masque de la personne débordait sous la main sur la matière rouge de la prise. Retrait local dans la personne puis ajout à la prise, hors doigts réels. Contrôle natif effectué."
+          ],
+          "source_plan_sha256": "be28c69d3e42b3c8a797ba8f5810a19418c78a74adde66f10b2ce09e0bb2a863",
+          "mask_composition_grid": [
+            4639,
+            6959
+          ],
+          "boundary_resolution_warning": "AI-authored pixel edits on an identified parent; no new model inference or human approval",
+          "parent_mask_sha256": "c444c92cff8de9d111ab629cc3561009a9f887cdfcdb1490a715da0f6a6e361a",
+          "native_crop_xyxy": [
+            2319,
+            3375,
+            3061,
+            4175
+          ]
+        }
+      },
+      "current_visual_review_codex": "Surface rouge sous le bras et partie basse gauche récupérées ; le bras et la main restent exclus. La frontière au bracelet reste délicate. Le faux lobe du masque de la personne sur le rouge sous la main est également retiré.",
+      "human_verified": false
+    },
+    {
+      "name": "Prise 14",
+      "object_id": "716def2bb2bb4fa39b47742dad89a391",
+      "before": {
+        "revision": 3,
+        "mask_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\66e05208e85a47a5a3e3a045c79f3561\\mask.png",
+        "mask_sha256": "eee9c0848b74f5c344c49f06a6315f8a22a9d07a52c8b873708a9ae5b172cc04"
+      },
+      "after": {
+        "revision": 4,
+        "mask_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\e92d53a35bb24b2d991f7309b08ee6ba\\mask.png",
+        "mask_sha256": "31552f4a684ce52e6c82f1e8e8daa1e6ebcf889214ab3d8002296086175886c0",
+        "annotation_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\e92d53a35bb24b2d991f7309b08ee6ba\\annotation.json",
+        "annotation_sha256": "6ee74f18f78fd2285d7dfd2789dfa0790e9fd48ef5f3dbd243df85c814974b4d",
+        "ai_preparation": {
+          "actor": "Codex",
+          "human_verified": false,
+          "semantic_detector_used": false,
+          "method": "sam_crop",
+          "name": "Prise 14",
+          "proposed_category": "climbing_hold",
+          "extent": "Prise bleue supérieure de la paire en bas du volume ; exclure la prise inférieure et les deux étiquettes selon le retour utilisateur.",
+          "guidance": {
+            "name": "Prise 14",
+            "category": "climbing_hold",
+            "method": "sam_crop",
+            "points": [
+              [
+                0.1302,
+                0.5073
+              ],
+              [
+                0.1302,
+                0.521
+              ],
+              [
+                0.128,
+                0.529
+              ],
+              [
+                0.137,
+                0.529
+              ]
+            ],
+            "labels": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "box": [
+              0.093,
+              0.5,
+              0.166,
+              0.5165
+            ],
+            "subtract": [
+              "Personne 1 au bas du mur"
+            ],
+            "extent": "Prise bleue supérieure de la paire en bas du volume ; exclure la prise inférieure et les deux étiquettes selon le retour utilisateur.",
+            "max_fraction": 0.14,
+            "crop": [
+              0.07,
+              0.47,
+              0.185,
+              0.55
+            ],
+            "crop_max_fraction": 0.45,
+            "revise_object_id": "716def2bb2bb4fa39b47742dad89a391"
+          },
+          "subtracted_object_names": [
+            "Personne 1 au bas du mur"
+          ],
+          "notes": [
+            "Corrections sémantiques explicitement fournies par l’utilisateur : 03 et 14 comportent deux prises distinctes ; 20 et 21 sont incomplètes.",
+            "Les coordonnées et contours restent des propositions Codex, sans validation humaine automatique."
+          ],
+          "source_plan_sha256": "e488251a689b54db8a91f7d0cb57ee42118b7e4bae2e12b7101df4535284b416",
+          "mask_composition_grid": [
+            4639,
+            6959
+          ],
+          "boundary_resolution_warning": "Local inference composed in original pixel grid; human boundary review still required",
+          "native_crop_xyxy": [
+            324,
+            3270,
+            858,
+            3827
+          ]
+        }
+      },
+      "current_visual_review_codex": "Prise bleue supérieure isolée ; la seconde prise et les deux étiquettes ne font plus partie de cette instance.",
+      "human_verified": false
+    },
+    {
+      "name": "Prise 14 bis — bleue inférieure",
+      "object_id": "c1e13e4f0bc8404da7c55e8f0055f17a",
+      "before": null,
+      "after": {
+        "revision": 1,
+        "mask_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\c385961502d84f328d68143154232d83\\mask.png",
+        "mask_sha256": "20d5ca420b0ac878739c1f66022a972bae401dbd5b78f40c08ec331cf06c39a5",
+        "annotation_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\c385961502d84f328d68143154232d83\\annotation.json",
+        "annotation_sha256": "d734d47506ad320f506919282af8cfa6477dae37ae5598692657fe7420875fa4",
+        "ai_preparation": {
+          "actor": "Codex",
+          "human_verified": false,
+          "semantic_detector_used": false,
+          "method": "sam_crop",
+          "name": "Prise 14 bis — bleue inférieure",
+          "proposed_category": "climbing_hold",
+          "extent": "Deuxième prise bleue, inférieure, dans la paire sous le volume ; instance distincte, hors étiquettes.",
+          "guidance": {
+            "name": "Prise 14 bis — bleue inférieure",
+            "category": "climbing_hold",
+            "method": "sam_crop",
+            "points": [
+              [
+                0.1302,
+                0.521
+              ],
+              [
+                0.1302,
+                0.5073
+              ],
+              [
+                0.128,
+                0.529
+              ],
+              [
+                0.137,
+                0.529
+              ]
+            ],
+            "labels": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "box": [
+              0.098,
+              0.51,
+              0.165,
+              0.526
+            ],
+            "subtract": [
+              "Personne 1 au bas du mur",
+              "Prise 14"
+            ],
+            "extent": "Deuxième prise bleue, inférieure, dans la paire sous le volume ; instance distincte, hors étiquettes.",
+            "max_fraction": 0.14,
+            "crop": [
+              0.07,
+              0.47,
+              0.185,
+              0.55
+            ],
+            "crop_max_fraction": 0.45
+          },
+          "subtracted_object_names": [
+            "Personne 1 au bas du mur",
+            "Prise 14"
+          ],
+          "notes": [
+            "Corrections sémantiques explicitement fournies par l’utilisateur : 03 et 14 comportent deux prises distinctes ; 20 et 21 sont incomplètes.",
+            "Les coordonnées et contours restent des propositions Codex, sans validation humaine automatique."
+          ],
+          "source_plan_sha256": "e488251a689b54db8a91f7d0cb57ee42118b7e4bae2e12b7101df4535284b416",
+          "mask_composition_grid": [
+            4639,
+            6959
+          ],
+          "boundary_resolution_warning": "Local inference composed in original pixel grid; human boundary review still required",
+          "native_crop_xyxy": [
+            324,
+            3270,
+            858,
+            3827
+          ]
+        }
+      },
+      "current_visual_review_codex": "Nouvelle instance pour la prise bleue inférieure ; les étiquettes du bas sont exclues. Contrôler le bord supérieur sombre.",
+      "human_verified": false
+    },
+    {
+      "name": "Prise 03",
+      "object_id": "f3c3fcfa5abc4821afba4891d99d0d37",
+      "before": {
+        "revision": 3,
+        "mask_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\c1ccd8d3245d4da8bcdc642f961e119c\\mask.png",
+        "mask_sha256": "afd687cf1c9ea8ffd163de0dc02113dcec5bc097e8025fd0417166f24a069fa8"
+      },
+      "after": {
+        "revision": 6,
+        "mask_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\9509d8389e604d649338167b885e67b0\\mask.png",
+        "mask_sha256": "54f97e0652199f6be13e4bfcb7ee3b790cdf2215a2344730ed3070c054b0f817",
+        "annotation_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\9509d8389e604d649338167b885e67b0\\annotation.json",
+        "annotation_sha256": "ade4f856de491b5f7dfa93363669fe094482d0d591d1a5d1af91307c3b808d9f",
+        "ai_preparation": {
+          "actor": "Codex",
+          "human_verified": false,
+          "semantic_detector_used": false,
+          "method": "mask_edit",
+          "name": "Prise 03",
+          "proposed_category": "climbing_hold",
+          "extent": "Grande prise rouge en godet, hors petite prise rouge juxtaposée et hors prise rouge 02.",
+          "guidance": {
+            "name": "Prise 03",
+            "category": "climbing_hold",
+            "method": "mask_edit",
+            "revise_object_id": "f3c3fcfa5abc4821afba4891d99d0d37",
+            "parent_mask_sha256": "ba0646bcf80b65504540a023f81883c989275bc8ee4a2192219bd8bf381f02c1",
+            "extent": "Grande prise rouge en godet, hors petite prise rouge juxtaposée et hors prise rouge 02.",
+            "edits": [
+              {
+                "kind": "polygon",
+                "label": 255,
+                "points": [
+                  [
+                    0.3934037508083639,
+                    0.17689323178617616
+                  ],
+                  [
+                    0.39987066178055614,
+                    0.17674953297887627
+                  ],
+                  [
+                    0.4031041172666523,
+                    0.18034200316137375
+                  ],
+                  [
+                    0.40418193576201766,
+                    0.18508406380227044
+                  ],
+                  [
+                    0.40159517137314077,
+                    0.1937059922402644
+                  ],
+                  [
+                    0.39728389739167924,
+                    0.20261531829285817
+                  ],
+                  [
+                    0.3929726234102177,
+                    0.21123724673085215
+                  ],
+                  [
+                    0.3854278939426601,
+                    0.2205776692053456
+                  ],
+                  [
+                    0.3772364733778832,
+                    0.22704411553384107
+                  ],
+                  [
+                    0.36753610691959476,
+                    0.23351056186233654
+                  ],
+                  [
+                    0.3546022849752102,
+                    0.23983330938353212
+                  ],
+                  [
+                    0.3384350075447295,
+                    0.24543756286822818
+                  ],
+                  [
+                    0.33304591506790254,
+                    0.247161948555827
+                  ],
+                  [
+                    0.33520155205863333,
+                    0.2432820807587297
+                  ],
+                  [
+                    0.351368829489114,
+                    0.23739042965943383
+                  ],
+                  [
+                    0.3643026514334986,
+                    0.23149877856013795
+                  ],
+                  [
+                    0.374003017891787,
+                    0.22546342865354219
+                  ],
+                  [
+                    0.3821944384565639,
+                    0.2188532835177468
+                  ],
+                  [
+                    0.3895236042250485,
+                    0.21008765627245293
+                  ],
+                  [
+                    0.39383487820651003,
+                    0.20160942664175888
+                  ],
+                  [
+                    0.39793058848889845,
+                    0.1929874982037649
+                  ],
+                  [
+                    0.4003017891787023,
+                    0.18508406380227044
+                  ],
+                  [
+                    0.39879284328519077,
+                    0.18005460554677397
+                  ]
+                ]
+              }
+            ],
+            "subtract": [
+              "Prise 03 bis — rouge juxtaposée"
+            ]
+          },
+          "subtracted_object_names": [
+            "Prise 03 bis — rouge juxtaposée"
+          ],
+          "notes": [
+            "Complément de relecture : lèvre matérielle de la grande prise rouge et îlots extérieurs des prises 08/11. Les évidements demandés restent exclus."
+          ],
+          "source_plan_sha256": "2a31c176d0e6687dc854fdd3c29ec6ffd43309efe2df03630256d4cfac9cae63",
+          "mask_composition_grid": [
+            4639,
+            6959
+          ],
+          "boundary_resolution_warning": "AI-authored pixel edits on an identified parent; no new model inference or human approval",
+          "parent_mask_sha256": "ba0646bcf80b65504540a023f81883c989275bc8ee4a2192219bd8bf381f02c1",
+          "native_crop_xyxy": [
+            1345,
+            1043,
+            2412,
+            2087
+          ]
+        }
+      },
+      "current_visual_review_codex": "Grande prise rouge séparée de la petite prise juxtaposée ; la paroi intérieure matérielle et sa lèvre appartiennent à la grande prise.",
+      "human_verified": false
+    },
+    {
+      "name": "Prise 03 bis — rouge juxtaposée",
+      "object_id": "7c298b9922e345049bcc48a3cc874c49",
+      "before": null,
+      "after": {
+        "revision": 2,
+        "mask_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\7cf3205ab09341909178a77700d23b12\\mask.png",
+        "mask_sha256": "39eb4357f9c0c578ddb488e6b44ff507e543bd21b6227a7f619751f0aa9aa308",
+        "annotation_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\7cf3205ab09341909178a77700d23b12\\annotation.json",
+        "annotation_sha256": "f7987374882214a410207d589af50a9d7e337980c7b9317546a64cff70030834",
+        "ai_preparation": {
+          "actor": "Codex",
+          "human_verified": false,
+          "semantic_detector_used": false,
+          "method": "mask_edit",
+          "name": "Prise 03 bis — rouge juxtaposée",
+          "proposed_category": "climbing_hold",
+          "extent": "Petite prise rouge juxtaposée à la grande prise en godet ; séparation demandée par l’utilisateur.",
+          "guidance": {
+            "name": "Prise 03 bis — rouge juxtaposée",
+            "category": "climbing_hold",
+            "method": "mask_edit",
+            "revise_object_id": "7c298b9922e345049bcc48a3cc874c49",
+            "parent_mask_sha256": "54793520e333d8c9278012c7103e34cacad9ce3b486b83ab4bc3133a277633f4",
+            "edits": [
+              {
+                "kind": "polygon",
+                "label": 0,
+                "points": [
+                  [
+                    0.3492131924983833,
+                    0.17574364132777698
+                  ],
+                  [
+                    0.3567579219659409,
+                    0.18062940077597356
+                  ],
+                  [
+                    0.36538046992886397,
+                    0.18608995545336973
+                  ],
+                  [
+                    0.3731407630954947,
+                    0.19212530535996553
+                  ],
+                  [
+                    0.3778831644751024,
+                    0.1981606552665613
+                  ],
+                  [
+                    0.3798232377667601,
+                    0.20448340278775687
+                  ],
+                  [
+                    0.3793921103686139,
+                    0.21008765627245293
+                  ],
+                  [
+                    0.3772364733778832,
+                    0.21569190975714903
+                  ],
+                  [
+                    0.37292519939642166,
+                    0.2221583560856445
+                  ],
+                  [
+                    0.36753610691959476,
+                    0.22747521195574077
+                  ],
+                  [
+                    0.36106919594740244,
+                    0.23164247736743784
+                  ],
+                  [
+                    0.3546022849752102,
+                    0.23422905589883605
+                  ],
+                  [
+                    0.3481353740030179,
+                    0.23480385112803565
+                  ],
+                  [
+                    0.5197240784651864,
+                    0.29975571202759016
+                  ],
+                  [
+                    0.5197240784651864,
+                    0.14987785601379508
+                  ],
+                  [
+                    0.3492131924983833,
+                    0.14987785601379508
+                  ]
+                ]
+              }
+            ],
+            "extent": "Petite prise rouge juxtaposée à la grande prise en godet ; séparation demandée par l’utilisateur.",
+            "max_fraction": 0.95
+          },
+          "subtracted_object_names": [],
+          "notes": [
+            "Corrections demandées par l’utilisateur : ouvertures, étiquettes, séparation de prises et limite du tapis. Contours proposés par Codex, sans approbation humaine automatique."
+          ],
+          "source_plan_sha256": "5855cc4693a4ba09371bf37f1a433ae5a4c92a05b8ec00a46281e9f5334e8580",
+          "mask_composition_grid": [
+            4639,
+            6959
+          ],
+          "boundary_resolution_warning": "AI-authored pixel edits on an identified parent; no new model inference or human approval",
+          "parent_mask_sha256": "54793520e333d8c9278012c7103e34cacad9ce3b486b83ab4bc3133a277633f4",
+          "native_crop_xyxy": [
+            1391,
+            1043,
+            1971,
+            1844
+          ]
+        }
+      },
+      "current_visual_review_codex": "Nouvelle instance pour la petite prise rouge ; elle est séparée de la paroi intérieure de la grande. Les deux ombres de contact restent à contrôler.",
+      "human_verified": false
+    },
+    {
+      "name": "Prise 05",
+      "object_id": "f7d6fc2ed31449cfaf39a0875492c06c",
+      "before": {
+        "revision": 3,
+        "mask_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\77bf59f249b44cee80022386cae40613\\mask.png",
+        "mask_sha256": "9caa7f1f5b7c488cf74bbd252444187b90cf666629e2c9c6251a853e00422b2c"
+      },
+      "after": {
+        "revision": 4,
+        "mask_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\3a2b9a59fca9445fa48c7f915da86d22\\mask.png",
+        "mask_sha256": "e3b7e02d3c7ac647518e08e741a0fa8a58c0d70c444d4263feea1be8d011d50e",
+        "annotation_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\3a2b9a59fca9445fa48c7f915da86d22\\annotation.json",
+        "annotation_sha256": "e87a40c817928089e5234328d2872ccb1b5bc59a256648a1f38f940ce74820c1",
+        "ai_preparation": {
+          "actor": "Codex",
+          "human_verified": false,
+          "semantic_detector_used": false,
+          "method": "mask_edit",
+          "name": "Prise 05",
+          "proposed_category": "climbing_hold",
+          "extent": "Une prise physique visible isolée, hors mur, marquages peints et personne ; contours fins encore à contrôler.",
+          "guidance": {
+            "name": "Prise 05",
+            "category": "climbing_hold",
+            "method": "mask_edit",
+            "revise_object_id": "f7d6fc2ed31449cfaf39a0875492c06c",
+            "parent_mask_sha256": "9caa7f1f5b7c488cf74bbd252444187b90cf666629e2c9c6251a853e00422b2c",
+            "edits": [
+              {
+                "kind": "polygon",
+                "label": 0,
+                "points": [
+                  [
+                    0.24509592584608753,
+                    0.22417013938784308
+                  ],
+                  [
+                    0.24682043543867213,
+                    0.22373904296594338
+                  ],
+                  [
+                    0.2489760724294029,
+                    0.22431383819514297
+                  ],
+                  [
+                    0.2489760724294029,
+                    0.22632562149734156
+                  ],
+                  [
+                    0.24768269023496442,
+                    0.22805000718494037
+                  ],
+                  [
+                    0.2453114895451606,
+                    0.23034918810173877
+                  ],
+                  [
+                    0.2444492347488683,
+                    0.22977439287253915
+                  ],
+                  [
+                    0.24401810735072213,
+                    0.22776260957034056
+                  ],
+                  [
+                    0.24401810735072213,
+                    0.2258945250754419
+                  ]
+                ]
+              }
+            ],
+            "extent": "Une prise physique visible isolée, hors mur, marquages peints et personne ; contours fins encore à contrôler.",
+            "max_fraction": 0.95
+          },
+          "subtracted_object_names": [],
+          "notes": [
+            "Corrections demandées par l’utilisateur : ouvertures, étiquettes, séparation de prises et limite du tapis. Contours proposés par Codex, sans approbation humaine automatique."
+          ],
+          "source_plan_sha256": "5855cc4693a4ba09371bf37f1a433ae5a4c92a05b8ec00a46281e9f5334e8580",
+          "mask_composition_grid": [
+            4639,
+            6959
+          ],
+          "boundary_resolution_warning": "AI-authored pixel edits on an identified parent; no new model inference or human approval",
+          "parent_mask_sha256": "9caa7f1f5b7c488cf74bbd252444187b90cf666629e2c9c6251a853e00422b2c",
+          "native_crop_xyxy": [
+            974,
+            1336,
+            1363,
+            1760
+          ]
+        }
+      },
+      "current_visual_review_codex": "Ouverture traversante évidée. Le contour extérieur initial reste bruité et présente encore des débordements : ce masque n’est pas une référence prête.",
+      "human_verified": false
+    },
+    {
+      "name": "Prise 06",
+      "object_id": "36dff14ae70444eca39d8b4a1eea3c9e",
+      "before": {
+        "revision": 3,
+        "mask_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\be80521237d549d2957b698880267182\\mask.png",
+        "mask_sha256": "394e44975e4ed3fdb3f82d4b48704152ce2c9ef15714c9daefc281303d140ad3"
+      },
+      "after": {
+        "revision": 4,
+        "mask_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\4e99dfd8ce9e42d08c5efbbd7e7a8dc7\\mask.png",
+        "mask_sha256": "cc060241d8130a2676054b9aba1e9d18e085cbd0eedf2561516bd818a9b6055b",
+        "annotation_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\4e99dfd8ce9e42d08c5efbbd7e7a8dc7\\annotation.json",
+        "annotation_sha256": "c48998fc89370c826ebfcfeb025c385897aa25d14c9e9b4d49012cf2dd53ec6b",
+        "ai_preparation": {
+          "actor": "Codex",
+          "human_verified": false,
+          "semantic_detector_used": false,
+          "method": "mask_edit",
+          "name": "Prise 06",
+          "proposed_category": "climbing_hold",
+          "extent": "Une prise physique visible isolée, hors mur, marquages peints et personne ; contours fins encore à contrôler.",
+          "guidance": {
+            "name": "Prise 06",
+            "category": "climbing_hold",
+            "method": "mask_edit",
+            "revise_object_id": "36dff14ae70444eca39d8b4a1eea3c9e",
+            "parent_mask_sha256": "394e44975e4ed3fdb3f82d4b48704152ce2c9ef15714c9daefc281303d140ad3",
+            "edits": [
+              {
+                "kind": "polygon",
+                "label": 0,
+                "points": [
+                  [
+                    0.2619098943737875,
+                    0.10763040666762466
+                  ],
+                  [
+                    0.26449665876266437,
+                    0.10748670786032476
+                  ],
+                  [
+                    0.2672989868506144,
+                    0.10906739474062366
+                  ],
+                  [
+                    0.26773011424876053,
+                    0.11093547923552234
+                  ],
+                  [
+                    0.2653589135589567,
+                    0.11323466015232074
+                  ],
+                  [
+                    0.26277214917007974,
+                    0.11553384106911913
+                  ],
+                  [
+                    0.2614787669756413,
+                    0.11495904583991953
+                  ],
+                  [
+                    0.260616512179349,
+                    0.11251616611582124
+                  ],
+                  [
+                    0.2604009484802759,
+                    0.11007328639172295
+                  ]
+                ]
+              }
+            ],
+            "extent": "Une prise physique visible isolée, hors mur, marquages peints et personne ; contours fins encore à contrôler.",
+            "max_fraction": 0.95
+          },
+          "subtracted_object_names": [],
+          "notes": [
+            "Corrections demandées par l’utilisateur : ouvertures, étiquettes, séparation de prises et limite du tapis. Contours proposés par Codex, sans approbation humaine automatique."
+          ],
+          "source_plan_sha256": "5855cc4693a4ba09371bf37f1a433ae5a4c92a05b8ec00a46281e9f5334e8580",
+          "mask_composition_grid": [
+            4639,
+            6959
+          ],
+          "boundary_resolution_warning": "AI-authored pixel edits on an identified parent; no new model inference or human approval",
+          "parent_mask_sha256": "394e44975e4ed3fdb3f82d4b48704152ce2c9ef15714c9daefc281303d140ad3",
+          "native_crop_xyxy": [
+            1076,
+            584,
+            1400,
+            974
+          ]
+        }
+      },
+      "current_visual_review_codex": "Ouverture traversante évidée ; contour fin à relire dans cette zone sombre.",
+      "human_verified": false
+    },
+    {
+      "name": "Prise 08",
+      "object_id": "bc8d496d8df44a7781275643caf84584",
+      "before": {
+        "revision": 3,
+        "mask_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\0a37bc5c804f4b9b8e1a511793e271d8\\mask.png",
+        "mask_sha256": "c2556c01a6505457267c2d9de259b764298540fc04f868e57efed7b6de932b1f"
+      },
+      "after": {
+        "revision": 5,
+        "mask_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\4fac761ebfb3486693507e0c8278cf04\\mask.png",
+        "mask_sha256": "248bce641162e0460a67dfe40dd46c7b2cd7993f3e6232ac79c1c9edb4400cfb",
+        "annotation_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\4fac761ebfb3486693507e0c8278cf04\\annotation.json",
+        "annotation_sha256": "f643f14b24657473940433e5eca514f925e95d29744f0a6f7bcaf63f5318465d",
+        "ai_preparation": {
+          "actor": "Codex",
+          "human_verified": false,
+          "semantic_detector_used": false,
+          "method": "mask_edit",
+          "name": "Prise 08",
+          "proposed_category": "climbing_hold",
+          "extent": "Une prise physique visible isolée, hors mur, marquages peints et personne ; contours fins encore à contrôler.",
+          "guidance": {
+            "name": "Prise 08",
+            "category": "climbing_hold",
+            "method": "mask_edit",
+            "revise_object_id": "bc8d496d8df44a7781275643caf84584",
+            "parent_mask_sha256": "b3e0ed333acb805c5bb62c434f8ef0abd5317c7159922d453cb59b5db8ff1ed4",
+            "extent": "Une prise physique visible isolée, hors mur, marquages peints et personne ; contours fins encore à contrôler.",
+            "edits": [],
+            "retain_component": {
+              "frame": [
+                881,
+                2185,
+                1247,
+                2651
+              ],
+              "seed": [
+                1080,
+                2360
+              ]
+            }
+          },
+          "subtracted_object_names": [],
+          "notes": [
+            "Complément de relecture : lèvre matérielle de la grande prise rouge et îlots extérieurs des prises 08/11. Les évidements demandés restent exclus."
+          ],
+          "source_plan_sha256": "2a31c176d0e6687dc854fdd3c29ec6ffd43309efe2df03630256d4cfac9cae63",
+          "mask_composition_grid": [
+            4639,
+            6959
+          ],
+          "boundary_resolution_warning": "AI-authored pixel edits on an identified parent; no new model inference or human approval",
+          "parent_mask_sha256": "b3e0ed333acb805c5bb62c434f8ef0abd5317c7159922d453cb59b5db8ff1ed4",
+          "native_crop_xyxy": [
+            881,
+            2185,
+            1247,
+            2651
+          ]
+        }
+      },
+      "current_visual_review_codex": "Ouverture traversante évidée et îlot extérieur supprimé. Le contour extérieur reste bruité.",
+      "human_verified": false
+    },
+    {
+      "name": "Prise 11",
+      "object_id": "5ed07821a903454e828214d395f55ca8",
+      "before": {
+        "revision": 3,
+        "mask_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\e1296ec27b6b43048a863dd064bef8ca\\mask.png",
+        "mask_sha256": "d7bedf8174b8e26da95a8cc3e513a2e8d5ceb8b139d25bf9992711e66d4c4818"
+      },
+      "after": {
+        "revision": 5,
+        "mask_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\e171babf212e47efa87a4a8fd365580c\\mask.png",
+        "mask_sha256": "187ec5e14aacdab552ba2d116c89654de2f6380cb7776f432dc58a38253215ef",
+        "annotation_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\e171babf212e47efa87a4a8fd365580c\\annotation.json",
+        "annotation_sha256": "9ec82646556f9ab04c8c83ffff399bea3fe742dc9494b5556e3036de796a692e",
+        "ai_preparation": {
+          "actor": "Codex",
+          "human_verified": false,
+          "semantic_detector_used": false,
+          "method": "mask_edit",
+          "name": "Prise 11",
+          "proposed_category": "climbing_hold",
+          "extent": "Une prise physique visible isolée, hors mur, marquages peints et personne ; contours fins encore à contrôler.",
+          "guidance": {
+            "name": "Prise 11",
+            "category": "climbing_hold",
+            "method": "mask_edit",
+            "revise_object_id": "5ed07821a903454e828214d395f55ca8",
+            "parent_mask_sha256": "a7645ef4e97eb3a2fb0f8261d845fc3d7bd4a488d4df31912f69f25b90c6cdf8",
+            "extent": "Une prise physique visible isolée, hors mur, marquages peints et personne ; contours fins encore à contrôler.",
+            "edits": [],
+            "retain_component": {
+              "frame": [
+                3108,
+                793,
+                3497,
+                1210
+              ],
+              "seed": [
+                3340,
+                955
+              ]
+            }
+          },
+          "subtracted_object_names": [],
+          "notes": [
+            "Complément de relecture : lèvre matérielle de la grande prise rouge et îlots extérieurs des prises 08/11. Les évidements demandés restent exclus."
+          ],
+          "source_plan_sha256": "2a31c176d0e6687dc854fdd3c29ec6ffd43309efe2df03630256d4cfac9cae63",
+          "mask_composition_grid": [
+            4639,
+            6959
+          ],
+          "boundary_resolution_warning": "AI-authored pixel edits on an identified parent; no new model inference or human approval",
+          "parent_mask_sha256": "a7645ef4e97eb3a2fb0f8261d845fc3d7bd4a488d4df31912f69f25b90c6cdf8",
+          "native_crop_xyxy": [
+            3108,
+            793,
+            3497,
+            1210
+          ]
+        }
+      },
+      "current_visual_review_codex": "Ouverture traversante évidée et îlot extérieur supprimé ; contrôler les transitions entre ombre et matière.",
+      "human_verified": false
+    },
+    {
+      "name": "Tapis de réception",
+      "object_id": "618cb049dd984c7cbcef60905f6297d2",
+      "before": {
+        "revision": 3,
+        "mask_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\19ac26b24e4343589c606dcee56265c1\\mask.png",
+        "mask_sha256": "505c76bf4b02cd6831f564af9e491e3625f7a01c796d5241e106e8f6fdb8774c"
+      },
+      "after": {
+        "revision": 4,
+        "mask_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\e2d918bdf3444dff98e7cfb870be1504\\mask.png",
+        "mask_sha256": "83f9f7670f4340ee9cb58f33ddd0573cc5833840b330cbdd241339b96da03d8e",
+        "annotation_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\e2d918bdf3444dff98e7cfb870be1504\\annotation.json",
+        "annotation_sha256": "54470b71ccddffba1611aecbe62e06348f6eaf8fd1f2a5869281262112a62ec2",
+        "ai_preparation": {
+          "actor": "Codex",
+          "human_verified": false,
+          "semantic_detector_used": false,
+          "method": "polygon",
+          "name": "Tapis de réception",
+          "proposed_category": "mat",
+          "extent": "Toute la surface visible du tapis, y compris le renfoncement droit, sans mur au premier plan. Limite proposée sur la jonction mur/tapis visible.",
+          "guidance": {
+            "name": "Tapis de réception",
+            "category": "mat",
+            "method": "polygon",
+            "revise_object_id": "618cb049dd984c7cbcef60905f6297d2",
+            "polygon": [
+              [
+                0.0,
+                0.8634861330650956
+              ],
+              [
+                0.053890924768269025,
+                0.8660727115964938
+              ],
+              [
+                0.10778184953653805,
+                0.8693777841643915
+              ],
+              [
+                0.16167277430480706,
+                0.8725391579249893
+              ],
+              [
+                0.2155636990730761,
+                0.8751257364563874
+              ],
+              [
+                0.2694546238413451,
+                0.8736887483833884
+              ],
+              [
+                0.3233455486096141,
+                0.8761316281074867
+              ],
+              [
+                0.3772364733778832,
+                0.8768501221439862
+              ],
+              [
+                0.4311273981461522,
+                0.8787182066388849
+              ],
+              [
+                0.4850183229144212,
+                0.8800114959045839
+              ],
+              [
+                0.5389092476826902,
+                0.8807299899410835
+              ],
+              [
+                0.5928001724509593,
+                0.8820232792067826
+              ],
+              [
+                0.6466910972192282,
+                0.8820232792067826
+              ],
+              [
+                0.7005820219874973,
+                0.8804425923264837
+              ],
+              [
+                0.7544729467557664,
+                0.8794367006753844
+              ],
+              [
+                0.8083638715240353,
+                0.8772812185658859
+              ],
+              [
+                0.8622547962923044,
+                0.8748383388417876
+              ],
+              [
+                0.9114033196809658,
+                0.8729702543468889
+              ],
+              [
+                0.9114033196809658,
+                0.8384825405949131
+              ],
+              [
+                0.999784436300927,
+                0.8384825405949131
+              ],
+              [
+                0.999784436300927,
+                0.9998563011927001
+              ],
+              [
+                0.0,
+                0.9998563011927001
+              ]
+            ],
+            "extent": "Toute la surface visible du tapis, y compris le renfoncement droit, sans mur au premier plan. Limite proposée sur la jonction mur/tapis visible.",
+            "max_fraction": 0.3
+          },
+          "subtracted_object_names": [],
+          "notes": [
+            "Corrections demandées par l’utilisateur : ouvertures, étiquettes, séparation de prises et limite du tapis. Contours proposés par Codex, sans approbation humaine automatique."
+          ],
+          "source_plan_sha256": "5855cc4693a4ba09371bf37f1a433ae5a4c92a05b8ec00a46281e9f5334e8580",
+          "mask_composition_grid": [
+            4639,
+            6959
+          ],
+          "boundary_resolution_warning": "Full-image SAM input is a <=1024 proxy; polygons and complements are AI drafts, not human truth"
+        }
+      },
+      "current_visual_review_codex": "Limite du premier plan retracée par segments sur le pied courbe du mur ; le prolongement visible en retrait à droite est conservé, sans reconstituer la partie cachée.",
+      "human_verified": false
+    },
+    {
+      "name": "Personne 1 au bas du mur",
+      "object_id": "769f4c45e5a648c7b893655bbbbc4bea",
+      "before": {
+        "revision": 1,
+        "mask_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\dd7c17a47fc54919a10193ae3cf558db\\mask.png",
+        "mask_sha256": "27aaee735d60f405e0ee0828cf74f2b353ce6c59b3cd9cc2cabaf3d454d5aebf"
+      },
+      "after": {
+        "revision": 2,
+        "mask_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\1c6114b6eb4641fc8603232feb3d17f7\\mask.png",
+        "mask_sha256": "6cefe5ea0300f266af37c498b48975851cd3569bd83920464f0eb2102326a217",
+        "annotation_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\1c6114b6eb4641fc8603232feb3d17f7\\annotation.json",
+        "annotation_sha256": "4c23e7b525077f93f6efab0c3cdc7fa3132922a431e1214d5840368665533b91",
+        "ai_preparation": {
+          "actor": "Codex",
+          "human_verified": false,
+          "semantic_detector_used": false,
+          "method": "mask_edit",
+          "name": "Personne 1 au bas du mur",
+          "proposed_category": "person",
+          "extent": "Personne individuelle visible, cheveux, vêtements et chaussures portées inclus ; aucun corps caché reconstruit.",
+          "guidance": {
+            "name": "Personne 1 au bas du mur",
+            "category": "person",
+            "method": "mask_edit",
+            "revise_object_id": "769f4c45e5a648c7b893655bbbbc4bea",
+            "parent_mask_sha256": "27aaee735d60f405e0ee0828cf74f2b353ce6c59b3cd9cc2cabaf3d454d5aebf",
+            "extent": "Personne individuelle visible, cheveux, vêtements et chaussures portées inclus ; aucun corps caché reconstruit.",
+            "edits": [
+              {
+                "kind": "polygon",
+                "label": 0,
+                "points": [
+                  [
+                    0.6076740676870015,
+                    0.5539589021411122
+                  ],
+                  [
+                    0.6141409786591938,
+                    0.5532404081046127
+                  ],
+                  [
+                    0.6186678163397283,
+                    0.5532404081046127
+                  ],
+                  [
+                    0.6219012718258246,
+                    0.5532404081046127
+                  ],
+                  [
+                    0.6240569088165553,
+                    0.5561143842506108
+                  ],
+                  [
+                    0.6251347273119207,
+                    0.5597068544331082
+                  ],
+                  [
+                    0.6272903643026514,
+                    0.5625808305791062
+                  ],
+                  [
+                    0.6229790903211899,
+                    0.5632993246156057
+                  ],
+                  [
+                    0.6165121793489976,
+                    0.5618623365426066
+                  ],
+                  [
+                    0.6100452683768054,
+                    0.5604253484696077
+                  ]
+                ]
+              }
+            ]
+          },
+          "subtracted_object_names": [],
+          "notes": [
+            "Correction de dépendance : le masque de la personne débordait sous la main sur la matière rouge de la prise. Retrait local dans la personne puis ajout à la prise, hors doigts réels. Contrôle natif effectué."
+          ],
+          "source_plan_sha256": "be28c69d3e42b3c8a797ba8f5810a19418c78a74adde66f10b2ce09e0bb2a863",
+          "mask_composition_grid": [
+            4639,
+            6959
+          ],
+          "boundary_resolution_warning": "AI-authored pixel edits on an identified parent; no new model inference or human approval",
+          "parent_mask_sha256": "27aaee735d60f405e0ee0828cf74f2b353ce6c59b3cd9cc2cabaf3d454d5aebf"
+        }
+      },
+      "current_visual_review_codex": "Retrait local de matière rouge de la prise sous la main, indûment incluse dans la personne ; corps et doigts réellement visibles conservés. Contrôle de cette frontière requis.",
+      "human_verified": false
+    }
+  ],
+  "pixel_checks": {
+    "checks": [
+      {
+        "name": "Prise 07",
+        "point_native_xy": [
+          1044,
+          1180
+        ],
+        "meaning": "Label or through-opening excluded",
+        "before": 0,
+        "after": 0,
+        "expected": 0,
+        "passed": true
+      },
+      {
+        "name": "Prise 19",
+        "point_native_xy": [
+          470,
+          5735
+        ],
+        "meaning": "Label or through-opening excluded",
+        "before": 255,
+        "after": 0,
+        "expected": 0,
+        "passed": true
+      },
+      {
+        "name": "Prise 05",
+        "point_native_xy": [
+          1143,
+          1578
+        ],
+        "meaning": "Label or through-opening excluded",
+        "before": 255,
+        "after": 0,
+        "expected": 0,
+        "passed": true
+      },
+      {
+        "name": "Prise 06",
+        "point_native_xy": [
+          1221,
+          769
+        ],
+        "meaning": "Label or through-opening excluded",
+        "before": 255,
+        "after": 0,
+        "expected": 0,
+        "passed": true
+      },
+      {
+        "name": "Prise 08",
+        "point_native_xy": [
+          1051,
+          2420
+        ],
+        "meaning": "Label or through-opening excluded",
+        "before": 255,
+        "after": 0,
+        "expected": 0,
+        "passed": true
+      },
+      {
+        "name": "Prise 11",
+        "point_native_xy": [
+          3303,
+          985
+        ],
+        "meaning": "Label or through-opening excluded",
+        "before": 255,
+        "after": 0,
+        "expected": 0,
+        "passed": true
+      },
+      {
+        "name": "Prise 07",
+        "point_native_xy": [
+          1044,
+          1093
+        ],
+        "meaning": "Visible hold material retained or recovered",
+        "before": 255,
+        "after": 255,
+        "expected": 255,
+        "passed": true
+      },
+      {
+        "name": "Prise 19",
+        "point_native_xy": [
+          436,
+          5678
+        ],
+        "meaning": "Visible hold material retained or recovered",
+        "before": 255,
+        "after": 255,
+        "expected": 255,
+        "passed": true
+      },
+      {
+        "name": "Prise 05",
+        "point_native_xy": [
+          1194,
+          1506
+        ],
+        "meaning": "Visible hold material retained or recovered",
+        "before": 255,
+        "after": 255,
+        "expected": 255,
+        "passed": true
+      },
+      {
+        "name": "Prise 06",
+        "point_native_xy": [
+          1251,
+          714
+        ],
+        "meaning": "Visible hold material retained or recovered",
+        "before": 255,
+        "after": 255,
+        "expected": 255,
+        "passed": true
+      },
+      {
+        "name": "Prise 08",
+        "point_native_xy": [
+          1081,
+          2355
+        ],
+        "meaning": "Visible hold material retained or recovered",
+        "before": 255,
+        "after": 255,
+        "expected": 255,
+        "passed": true
+      },
+      {
+        "name": "Prise 11",
+        "point_native_xy": [
+          3328,
+          923
+        ],
+        "meaning": "Visible hold material retained or recovered",
+        "before": 255,
+        "after": 255,
+        "expected": 255,
+        "passed": true
+      },
+      {
+        "name": "Prise 20",
+        "point_native_xy": [
+          3107,
+          3835
+        ],
+        "meaning": "Visible hold material retained or recovered",
+        "before": 0,
+        "after": 255,
+        "expected": 255,
+        "passed": true
+      },
+      {
+        "name": "Prise 14",
+        "point_native_xy": [
+          604,
+          3695
+        ],
+        "meaning": "Blue labels below the pair excluded",
+        "before": 255,
+        "after": 0,
+        "expected": 0,
+        "passed": true
+      },
+      {
+        "name": "Prise 14 bis — bleue inférieure",
+        "point_native_xy": [
+          604,
+          3695
+        ],
+        "meaning": "Blue labels below the pair excluded",
+        "before": null,
+        "after": 0,
+        "expected": 0,
+        "passed": true
+      },
+      {
+        "name": "Tapis de réception",
+        "point_native_xy": [
+          2300,
+          6100
+        ],
+        "meaning": "Front wall formerly included",
+        "before": 255,
+        "after": 0,
+        "expected": 0,
+        "passed": true
+      },
+      {
+        "name": "Tapis de réception",
+        "point_native_xy": [
+          2300,
+          6160
+        ],
+        "meaning": "Mat below wall retained",
+        "before": 255,
+        "after": 255,
+        "expected": 255,
+        "passed": true
+      },
+      {
+        "name": "Tapis de réception",
+        "point_native_xy": [
+          4400,
+          5900
+        ],
+        "meaning": "Recessed mat retained",
+        "before": 255,
+        "after": 255,
+        "expected": 255,
+        "passed": true
+      },
+      {
+        "name": "Tapis de réception",
+        "point_native_xy": [
+          2000,
+          5800
+        ],
+        "meaning": "Wall excluded",
+        "before": 0,
+        "after": 0,
+        "expected": 0,
+        "passed": true
+      },
+      {
+        "names": [
+          "Prise 14",
+          "Prise 14 bis — bleue inférieure"
+        ],
+        "overlap_pixels": 0,
+        "passed": true
+      },
+      {
+        "names": [
+          "Prise 03",
+          "Prise 03 bis — rouge juxtaposée"
+        ],
+        "overlap_pixels": 0,
+        "passed": true
+      },
+      {
+        "name": "Prise 07",
+        "point_native_xy": [
+          1034,
+          1152
+        ],
+        "meaning": "Finish label excluded",
+        "before": 255,
+        "after": 0,
+        "expected": 0,
+        "passed": true
+      },
+      {
+        "name": "Prise 21",
+        "point_native_xy": [
+          2769,
+          4030
+        ],
+        "meaning": "Lower-left red material recovered",
+        "before": 0,
+        "after": 255,
+        "expected": 255,
+        "passed": true
+      },
+      {
+        "name": "Prise 21",
+        "point_native_xy": [
+          2869,
+          3875
+        ],
+        "meaning": "Visible red material under the hand recovered",
+        "before": 0,
+        "after": 255,
+        "expected": 255,
+        "passed": true
+      },
+      {
+        "name": "Personne 1 au bas du mur",
+        "point_native_xy": [
+          2869,
+          3875
+        ],
+        "meaning": "Red material removed from person",
+        "before": 255,
+        "after": 0,
+        "expected": 0,
+        "passed": true
+      },
+      {
+        "name": "Prise 21",
+        "point_native_xy": [
+          2486,
+          3732
+        ],
+        "meaning": "Forearm excluded",
+        "before": 0,
+        "after": 0,
+        "expected": 0,
+        "passed": true
+      }
+    ],
+    "all_passed": true,
+    "old_masks_preserved": true,
+    "discarded_probe_expectations": [
+      {
+        "name": "Prise 21",
+        "point_native_xy": [
+          2486,
+          3732
+        ],
+        "meaning": "Visible hold material retained or recovered",
+        "before": 0,
+        "after": 0,
+        "expected": 255,
+        "passed": false,
+        "reason": "Inspection native : ce point est sur l’avant-bras ; attente 255 erronée. Aucune matière de prise n’est ajoutée à ce point."
+      }
+    ]
+  },
+  "browser_checks": {
+    "checks": [
+      {
+        "correction_cards": 14,
+        "all_images_loaded": true
+      },
+      {
+        "scene": "6V1A9440",
+        "selectable_objects": 33,
+        "current_notes_visible": true,
+        "three_viewports_alignment_tolerance_css_px": 0.1
+      }
+    ],
+    "javascript_errors": [],
+    "full_gallery_preceding_check": {
+      "photos": 24,
+      "viewports": 3,
+      "before_after_toggles": 105,
+      "alignment_tolerance_css_px": 0.1,
+      "javascript_errors": []
+    },
+    "scope": "Browser function/display only, not boundary accuracy or human validation"
+  },
+  "tests": {
+    "passed": 81,
+    "suites": {
+      "test_preannotation": 17,
+      "test_segmentation_corpus": 17,
+      "test_segmentation_annotation": 13,
+      "test_segmentation_review": 13,
+      "test_click_segmentation": 13,
+      "test_click_refinement": 4,
+      "test_analyse_segmentation_reviews": 4
+    }
+  },
+  "implementation_sha256": {
+    "tests\\preannotate_requested_scenes.py": "e56191b58b5e32ba826eff5cbe6688358d966e894677d07226d33e49440eeca4",
+    "tests\\test_preannotation.py": "3be1ff39e5be93eef969774cfecdb5b84a65f18e29a8863d5e99bceb0277383a",
+    "tests\\segmentation_preannotation_gallery.py": "4d3dbda4543e2685a76a6d071e28b1977e803aa25d9ffe3e11cdc348cb8e3d78"
+  },
+  "review_page": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\user-fixes-9440-v001\\review\\index.html",
+  "limitations": [
+    "No independent human mask available; no new IoU computed.",
+    "05 and 08 outer contours remain defective despite corrected through-openings.",
+    "Contact boundaries at fingers, dark cup rim, and mat seam still require human inspection.",
+    "Other climbing-hold photos have not been automatically reprocessed.",
+    "Private source pixels and immutable annotations remain outside Git; hashes alone cannot replace them."
+  ]
+}

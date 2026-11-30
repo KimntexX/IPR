@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "data_version": "v001",
+  "campaign": "b5-interactive-selection-prototype",
+  "created_utc": "2026-11-16T13:01:41.039775+00:00",
+  "base_commit": "6ca9f5ba11b9cba58df2835ef15b5e9cc64abc4d",
+  "dirty": true,
+  "source_sha256": {
+    "tests/segmentation_review.py": "d809a2cd7ed08fbf5a5f5b6345c41b02c6d08887ca8eb11f1100c6673d90b15f",
+    "tests/local_bench_http.py": "725663be7d40d8a32b4fbad86d59b87780a6c573983eaffff2d8e3cc20cf8c2e",
+    "tests/start_segmentation_bench.ps1": "13719f6f7b98543a7963f3896fc8f8fc4832d36a6aa7468929e00e99df89aae6",
+    "tests/test_segmentation_review.py": "5ae020e818ea47fe0ba05c8b1d5d8cadb9c16eb72d2114fc1b0a9eef3030e692",
+    "tests/test_segmentation_annotation.py": "e480d98565e2022b036453d6e7ed3703e609a915b9dc1a2bf58fed71fa8a9dee",
+    "tests/review_browser_probe.py": "04bd23771f7338a6da8e2dd3eca9537c1094242831a6697f52996b18bce7199e",
+    "tests/review_ui/index.html": "f42a3b8e882314820369cc941533a4939a35e6534432af533ae891bbe834cc0c",
+    "tests/review_ui/app.js": "8b82addf61353f0090fa8e12fbca1006680302ded0ca9f83b234e28c22798ddd",
+    "tests/review_ui/style.css": "37e732b6ff09afa89d278bf31e9546ff6ad0618a28b5f0015ebca4a13d7dd8ca"
+  },
+  "manifest_sha256": "30173fdfb83d314b8ab02acff0d259169f0656556372df02c81682bf3593a615",
+  "model_sha256": "7402e0d864fa82708a20fbd15bc84245c2f26dff0eb43a4b5b93452deb34be69",
+  "input_scope": "Seven manually annotated development objects, EOS 60D; no reserve accepted",
+  "runtime": {
+    "device": "cpu",
+    "threads": 8,
+    "precision": "float32",
+    "image_cache_entries": 1,
+    "max_analysis_side": 1024,
+    "max_clicks": 32,
+    "minimum_memory_before_model_gib": 3,
+    "previous_mask_input": false
+  },
+  "python_tests": {
+    "review": 10,
+    "annotation_transport_regression": 13,
+    "click_bench": 13,
+    "refinement": 4,
+    "failures": 0
+  },
+  "browser_tests": {
+    "test_double": {
+      "passed": true,
+      "runtime": "test double",
+      "reference_hashes_unchanged": true,
+      "clicks_saved": 2,
+      "reference_revelation_tracked": true,
+      "last_saved_predict_ms": 0.3842000151053071,
+      "page_errors": []
+    },
+    "real_model": {
+      "passed": true,
+      "runtime": "real SAM2 CPU",
+      "reference_hashes_unchanged": true,
+      "clicks_saved": 2,
+      "reference_revelation_tracked": true,
+      "last_saved_predict_ms": 32.86159998970106,
+      "negative_prompt_tested": true,
+      "process_peak_bytes": 1125928960,
+      "page_errors": []
+    },
+    "annotation_regression": "Browser workflow passed: polygon, positive click, completion, save, reload, export, undo, draft; source unchanged"
+  },
+  "startup": {
+    "hidden_helper_returns": true,
+    "same_manifest_output_model_reuses_existing_server": true,
+    "model_loading": "Lazy on first image selection"
+  },
+  "safety_contracts": [
+    "Manual references read only on explicit comparison, never used to rank or generate candidates",
+    "Prediction outputs refused inside manual reference store",
+    "Stale sessions/results and out-of-order requests refused",
+    "Clearing prompts invalidates previous result",
+    "Encoder cache invalidated after failed preparation",
+    "Revealing a reference remains recorded after subsequent clicks",
+    "No original source or manual mask changed by browser tests"
+  ],
+  "production_changed": false,
+  "weights_trained": false,
+  "images_uploaded": false,
+  "limits": [
+    "Interactive prototype outside IPR; not D2 qualification",
+    "CPU call duration excludes overlay encoding and browser display",
+    "Process memory excludes browser memory",
+    "Already-started CPU inference is not interrupted; obsolete responses are ignored",
+    "Coordinates through IPR geometry, ONNX/DirectML and other OS remain unqualified",
+    "A new click recomputes candidates from prompts and re-suggests by score; previous selected mask is not fed back"
+  ]
+}

@@ -1,6 +1,6 @@
 # Base colorimétrique — Rapport d'analyse évolutif
 
-**Date initiale :** 6 octobre 2026. **Dernière mise à jour :** 17 octobre 2026.
+**Date initiale :** 6 octobre 2026. **Dernière mise à jour :** 15 novembre 2026 (§56–58).
 **État de référence courant (§51–55) :** master Rec.2020, calibration demandée
 par défaut et règles R6/R7 par mode sans liste de RAW/ISO, configuration vivante.
 Le premier lot d'architecture extensible conserve le rendu des 19 témoins
@@ -5748,6 +5748,264 @@ les budgets. La caractérisation physique indépendante du DCP et la qualificati
 R5/6D Mark II restent ouvertes ; aucune constante acceptée R6/R7 n'est modifiée.
 Les caches de sélection, le catalogue de caractérisations, le LRU des images
 et le tampon caméra actif restent des mécanismes distincts.
+
+## 56. Noir automatique des DCP (`DefaultBlackRender`) — 15 novembre 2026
+
+### Constat
+
+Des CR2 du 60D ouverts avec Camera Neutral paraissent voilés et pâles à côté
+de Lightroom réglé sur le même profil. Mesure sur `_MG_7597` exporté par
+l'utilisateur, avec netteté 40 et bruit de couleur 25 des deux côtés : les
+ombres d'IPR sont relevées d'environ 5 L* (1er centile 33,3 contre 28,0), et
+l'écart en Y linéaire est presque constant, environ 0,027 du blanc, sur toute
+la plage. C'est un décalage additif, pas un écart d'exposition.
+
+### Les noirs du capteur ne sont pas en cause
+
+Contrairement au CR3 du R6 Mark III, dont LibRaw donnait le noir à 0, les niveaux de
+noir de LibRaw et notre mesure sur le cache optique concordent à 4 unités près
+sur environ 10 000, à 100, 1600 et 2000 ISO, sur les cinq CR2.
+
+### Cause
+
+Le §18 (inventaire des tags des profils) notait que `DefaultBlackRender` n'était
+pas exploité. Ce tag DNG vaut 0 (« Auto ») ou 1 (« None ») ; absent, il vaut
+Auto, et le logiciel de développement peut alors retirer un noir avant le rendu.
+Les profils Camera Neutral récents (R6 Mark III, R7, 6D Mark II) portent 1 :
+l'omission était sans effet pour eux. Le Camera Neutral du 60D et les Adobe
+Standard de tous ces boîtiers ne le portent pas.
+
+### Changement (`patch_color`, rendu `profile-render=3`)
+
+Pour un profil Auto, IPR retire 0,005 du blanc au niveau de la scène, avant le
+gain d'exposition, en ProPhoto linéaire, après la table HueSat et avant la
+LookTable et la courbe : (x − noir) / (1 − noir), raccordé à zéro par un pied
+quadratique sur noir ± noir/2. La valeur vient de la boîte noire : un
+ajustement exposition + noir, fait avant la courbe du profil sur les exports
+Lightroom de cinq CR2, donne 0,003 à 0,0075 par photo. Elle coïncide avec les
+ombres par défaut du SDK DNG public (5/1000). Les profils None ne changent pas.
+
+### Mesures
+
+Lightroom : Camera Neutral, As Shot, netteté et bruit à 0. IPR : rendu en
+mémoire, réglages à 0. Écart d'IPR à Lightroom en L* :
+
+| Photo | ISO | 1 % avant | 1 % après | médiane avant | médiane après | 99 % après |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `_MG_7597` | 100 | +4,2 | +2,2 | +2,5 | +1,8 | +2,8 |
+| `_MG_7577` | 100 | +2,6 | −1,2 | +1,3 | +0,1 | +0,3 |
+| `_MG_7587` | 100 | +4,1 | +1,1 | +3,5 | +0,9 | +0,1 |
+| `IMG_7217` | 1600 | +0,3 | 0,0 | +1,1 | −1,4 | +2,2 |
+| `IMG_7222` | 2000 | +4,3 | +0,6 | +3,1 | −0,2 | −0,6 |
+
+La chroma moyenne rejoint Lightroom sur quatre photos (`_MG_7597` 11,47
+contre 11,45). Preuve :
+[default-black-render-eos60d-v001-20261115T140116Z.json](../raw/default-black-render-eos60d-v001-20261115T140116Z.json),
+mesurée par `tests/compare_lightroom_exports.py`.
+
+### Limites et suite
+
+- `IMG_7217`, une photo de nuit dont 85 % des pixels sont sous L* 5, devient
+  trop sombre : 83 % de ses pixels sous L* 2 contre 61 % chez Lightroom. Le
+  noir de Lightroom dépend peut-être de la scène ; il faut d'autres exports de
+  scènes très sombres avant d'affiner le pied ou la valeur.
+- `_MG_7597` garde +1,5 à +2,8 L* : un écart d'exposition (environ −0,12 EV
+  chez Lightroom), propre aux règles de normalisation du 60D, dont la
+  validation visuelle est toujours en attente.
+- Les rendus avec Adobe Standard changent pour tous les boîtiers ; aucune
+  référence Lightroom Adobe Standard n'a encore été remesurée.
+- Sans netteté de part et d'autre, IPR n'est qu'environ 10 % moins piqué
+  (L* RMS à 3 px : 1,03 contre 1,14 sur `_MG_7597`). Le manque de piqué perçu
+  vient surtout de la netteté, environ 2,5 fois plus faible que celle de
+  Lightroom à valeur égale : sujet distinct (issue #13).
+
+### Scènes de nuit et raccord du noir — 15 novembre 2026 (soir)
+
+Neuf photos de nuit du 60D (poses longues ou ISO élevé), exportées par
+l'utilisateur avec Camera Neutral, netteté et bruit à 0, sans correction
+d'objectif, et quatre scènes de jour déjà mesurées. Variantes du noir
+automatique essayées en mémoire :
+
+| Variante | Scènes de jour | Pixels sous L* 2 (nuit) | Chroma (nuit) |
+| --- | --- | ---: | ---: |
+| Lightroom | — | 0,61 à 1,00 | 0,64 à 5,07 |
+| Noir 0,005, raccord ± noir/2 (avant) | référence | 0,85 à 1,00 | 0,01 à 3,02 |
+| Noir sur la luminance seule | inchangées | 0,86 à 1,00 | 0,00 à 1,90 |
+| Noir 0,0025 | ombres +0,6 à +2,2 L* | 0,74 à 1,00 | 0,04 à 4,01 |
+| Sans noir automatique | ombres relevées (+4 L*, §56) | 0,42 à 1,00 | 0,81 à 5,22 |
+| **Noir 0,005, raccord de 0 à 2 × noir (retenu)** | inchangées (±0,01 L*) | 0,83 à 1,00 | 0,08 à 3,21 |
+
+Le raccord plus large garde une partie du bruit des noirs profonds et sa
+couleur, sans toucher aux scènes de jour. Il ne rejoint pas Lightroom sur ces
+scènes de nuit, qu'il garde plus claires et plus colorées qu'aucun noir fixe :
+Lightroom semble adapter son noir à la scène, ce qui n'est pas reproduit
+([issue #38](https://github.com/KimntexX/IPR/issues/38)). Adobe Standard est
+retiré d'IPR le même jour (#39). Preuve :
+[dark-black-render-variants-v001-20261115T181709Z.json](../raw/dark-black-render-variants-v001-20261115T181709Z.json).
+
+Le raccord élargi est validé visuellement par l'utilisateur et livré dans
+`v0.8.143-beta` (rendu `profile-render=5`).
+
+## 57. Profils d'objectif LCP et retrait d'Adobe Standard — 15 novembre 2026
+
+### Lecture des profils LCP d'Adobe
+
+En comparant le vignetage de `_MG_7597` (60D) à Lightroom, la correction
+d'IPR ne changeait pas avec l'objectif. Toutes les entrées des profils LCP
+installés étaient lues avec une focale, une ouverture et une distance nulles.
+Les fichiers d'Adobe placent ces trois valeurs en attributs de l'élément
+`rdf:Description` qui englobe chaque modèle, et non dans le modèle lui-même.
+IPR ne choisissait donc pas l'entrée de la prise de vue.
+
+Corrections livrées dans `v0.8.143-beta` :
+
+- les attributs de l'élément englobant sont reportés dans chaque modèle ;
+- l'ouverture du profil est en APEX (Av = 2 log2 N) : la prise de vue est
+  convertie avant la comparaison ;
+- quand la distance de mise au point est inconnue, l'entrée la plus lointaine
+  est retenue ;
+- les poids d'interpolation en distance inverse sont corrigés ;
+- le cache des profils LCP préparés passe en v2, pour ne pas réutiliser les
+  anciennes lectures.
+
+Test : une grille de profil construite comme celles d'Adobe donne, à f/8,
+l'entrée f/8 la plus lointaine, et à f/7,1 une interpolation plus proche de
+f/8 (`cameraProfileEngineTests`).
+
+Mesure : gain de la correction (activée contre désactivée), médiane par
+couronne, rendu en mémoire pour IPR et exports Lightroom Camera Neutral de
+l'utilisateur :
+
+| Rayon normalisé | IPR (EV) | Lightroom (EV) | Écart (EV) |
+| --- | ---: | ---: | ---: |
+| 0 à 0,2 | +0,000 | −0,002 | +0,003 |
+| 0,2 à 0,4 | +0,004 | +0,002 | +0,002 |
+| 0,4 à 0,6 | +0,005 | +0,004 | +0,001 |
+| 0,6 à 0,8 | +0,005 | +0,002 | +0,003 |
+| 0,8 à 1 | +0,008 | +0,005 | +0,003 |
+
+Preuve :
+[lens-vignetting-lcp-eos60d-v001-20261115T203924Z.json](../raw/lens-vignetting-lcp-eos60d-v001-20261115T203924Z.json).
+Limites : le vignetage de cette prise de vue est faible des deux côtés, et une
+seule photo est mesurée. La distorsion reste à comparer à d'autres focales
+([issue #26](https://github.com/KimntexX/IPR/issues/26)).
+
+### Distance de mise au point des Canon — 15 novembre 2026 (`patch_color`)
+
+LibRaw ne donne pas de distance de mise au point pour Canon : toutes les
+photos prenaient l'entrée la plus lointaine du profil. Les makernotes Canon
+la portent dans l'enregistrement FileInfo (tag 0x0093, tableau d'entiers
+16 bits) : l'indice 20 est la borne lointaine de la plage de netteté, l'indice
+21 la borne proche, en centimètres, 65535 signifiant l'infini. Disposition
+prise dans les tables publiques des tags Canon, et vérifiée sur le corpus :
+
+| Boîtier | Photos | Valeurs lues |
+| --- | ---: | --- |
+| EOS 60D (CR2) | 25 | 20 jusqu'à l'infini (de 25,2 ou 81,9 m), 5 finies (de 3,1 à 25,2 m) |
+| R6 Mark III et R7 (CR3) | 15 | 2 jusqu'à l'infini, 13 finies (de 0,41 à 20,6 m) |
+
+Le rappel des makernotes de LibRaw recueille cet enregistrement (module
+`CanonMakernotes`) ; il n'est utilisé que pour un fichier Canon. Une plage
+finie est prise par son milieu ; une plage qui atteint l'infini garde l'entrée
+la plus lointaine. Contrôle en mémoire, avec et sans la distance :
+`_MG_7597`, mise au point à l'infini, a un rendu identique ; `6V1A0043`
+(0,43 m), `IMG_6954` (3,2 m) et `_MG_7840` (7,4 m) prennent leur entrée,
+la distorsion déplaçant surtout les bords (rapport coin/centre modifié
+jusqu'à 1 %). Aucun export Lightroom de ces photos avec la correction
+d'objectif n'est encore comparé. Rendu `profile-render=6`.
+
+Ce rappel n'existe qu'à partir de LibRaw 0.22. Avec une LibRaw plus ancienne,
+comme le paquet 0.21 d'Ubuntu 24.04 utilisé par les constructions Linux
+système, la distance n'est pas lue et l'entrée la plus lointaine reste choisie
+(16 novembre 2026, CI Ubuntu).
+
+### Retrait d'Adobe Standard
+
+Rendu avec Adobe Standard, les exports de référence de l'utilisateur étaient
+bien plus sombres chez IPR que chez Lightroom (−6 à −28 L* selon les photos).
+Les tables de ces profils sont la propriété d'Adobe, et IPR ne doit pas
+dépendre de leurs droits d'usage. Sur décision de l'utilisateur, Adobe
+Standard n'est plus proposé ni accepté, qu'il soit reconnu par son nom de
+profil ou par son nom de fichier. Les autres profils installés, dont Camera
+Neutral, restent utilisables. Le cache de la sélection des profils passe en
+v2. Pour la version stable, IPR aura ses propres profils et un module de
+création ([issue #39](https://github.com/KimntexX/IPR/issues/39)).
+
+## 58. Noir automatique adapté à la scène — étude, 15 novembre 2026 (nuit)
+
+État : **étude, non intégrée**, à présenter à l'utilisateur
+([issue #38](https://github.com/KimntexX/IPR/issues/38)).
+
+### Le noir de Lightroom dépend de la scène
+
+Même protocole qu'au §56 (Camera Neutral, réglages à 0, sans correction
+d'objectif), sur les neuf nuits et les quatre scènes de jour du 60D. Un
+serveur d'étude remplace le noir de 0,005 par dix valeurs, de 0 à 0,008 ; pour
+chaque photo, la meilleure valeur est celle qui rapproche le plus les
+percentiles 1, 5, 10, 25 et 50 de L* de ceux de Lightroom :
+
+- nuits : 0,0006 à 0,0014 ;
+- jour : 0,002 à 0,0066, avec des écarts d'exposition qui faussent la valeur.
+
+L'ISO n'explique rien : `IMG_4429`, à ISO 125, demande le même noir que des
+nuits à ISO 1000. La luminosité de la scène, elle, sépare nettement les deux
+groupes.
+
+### Loi essayée
+
+Sur le signal de la caméra, au niveau de la scène, on prend la médiane de Y
+(XYZ) sur une grille d'un pixel sur 8 :
+
+noir = 0,005 × min(1, √(médiane / 0,035))
+
+La puissance 0,5 donne la plus petite distance aux nuits ; les puissances 0,75
+et 1 font moins bien. Les scènes dont la médiane dépasse 0,035 gardent le noir
+validé de 0,005.
+
+| Photo | Médiane Y | Noir | Distance fixe | Distance adaptée | Chroma LR / fixe / adaptée |
+| --- | ---: | ---: | ---: | ---: | --- |
+| `IMG_4428` | 0,0015 | 0,0010 | 0,15 | 0,02 | 1,62 / 0,35 / 1,39 |
+| `IMG_4429` | 0,0007 | 0,0007 | 0,07 | 0,02 | 0,97 / 0,12 / 0,69 |
+| `IMG_4430` | 0,0018 | 0,0011 | 0,15 | 0,03 | 1,40 / 0,31 / 1,15 |
+| `IMG_7189` | 0,0004 | 0,0006 | 0,07 | 0,02 | 1,33 / 0,23 / 1,04 |
+| `IMG_7204` | 0,0003 | 0,0005 | 0,05 | 0,02 | 0,85 / 0,13 / 0,63 |
+| `IMG_7213` | 0,0003 | 0,0005 | 0,06 | 0,02 | 1,03 / 0,12 / 0,78 |
+| `IMG_7217` | 0,0024 | 0,0013 | 0,33 | 0,08 | 3,70 / 1,85 / 3,23 |
+| `IMG_8268` | 0,0009 | 0,0008 | 0,06 | 0,02 | 1,49 / 0,25 / 1,11 |
+| `_MG_7940` | 0,0003 | 0,0005 | 0,03 | 0,01 | 0,61 / 0,05 / 0,45 |
+| `_MG_7597` | 0,159 | 0,0050 | 0,48 | 0,48 | — |
+| `_MG_7587` | 0,037 | 0,0050 | 0,99 | 0,99 | 4,53 / 4,48 / 4,48 |
+| `_MG_7577` | 0,103 | 0,0050 | 0,94 | 0,94 | 5,23 / 5,56 / 5,56 |
+| `IMG_7222` | 0,025 | 0,0042 | 2,25 | 1,64 | 12,03 / 13,90 / 13,91 |
+
+Distance : moyenne de |ΔL*| sur les cinq percentiles. Chroma : moyenne
+sous L* 10. Sur `IMG_7217`, la part des pixels sous L* 2 passe de 0,83 à
+0,62, pour 0,61 chez Lightroom. Trois scènes de jour sont inchangées ;
+`IMG_7222`, une pose de 20 s assez claire, se rapproche de Lightroom. Preuve :
+[adaptive-auto-black-eos60d-v001-20261115T213746Z.json](../raw/adaptive-auto-black-eos60d-v001-20261115T213746Z.json).
+
+### Limites et conditions d'une intégration
+
+- Treize photos d'un seul boîtier : la constante 0,035 est ajustée sur elles.
+  Seuls les profils dont `DefaultBlackRender` vaut Auto sont concernés,
+  c'est-à-dire, pour les boîtiers de l'utilisateur, le Camera Neutral du 60D.
+- La médiane doit être calculée une fois par photo, sur le signal caméra
+  complet, et non à chaque rendu. Sinon, le noir varierait avec l'exposition,
+  la balance des blancs ou la tuile rendue.
+- La loi ne copie aucune table d'Adobe : c'est un ajustement en boîte noire
+  sur des exports, comme la valeur de 0,005 elle-même.
+
+### Intégration — 15 novembre 2026 (`patch_color`, non livrée)
+
+Intégration acceptée par l'utilisateur. `CameraSignal::render` lit la médiane
+une fois, sur le signal complet, et la range dans le contexte de travail DCP
+(`DcpRenderOptions::autoBlackSceneLuminance`). Les rendus suivants (balance des
+blancs, exposition, proxy, régions du zoom) reprennent ce contexte, donc le même
+noir. Sans médiane connue, le noir reste de 0,005. Le moteur intégré redonne
+exactement les mesures de l'étude sur les treize photos (écart L* nul).
+Rendu `profile-render=7`. Tests : loi, statistique, rendu et conservation dans
+le contexte (`cameraProfileEngineTests`). Reste à valider visuellement par
+l'utilisateur.
 
 ## Bibliographie et preuves
 
