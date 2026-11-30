@@ -158,11 +158,11 @@ int sequencerAudit(const QString &source)
     if (!check(save("neutral", "TIFF"), "neutral TIFF export"))
         return 2;
 
-    const int mask = editor.addLocalMask(QStringLiteral("radial"));
+    const int mask = editor.maskControls()->add(QStringLiteral("radial"));
     if (!check(mask >= 0 && settled(editor), "radial mask"))
         return 2;
-    editor.setLocalMaskShape(mask, 0, {{"center", QVariantList{0.43, 0.52}}, {"radiusX", 0.18}, {"radiusY", 0.15}});
-    editor.setLocalMaskValue(mask, QStringLiteral("exposure"), 0.7);
+    editor.maskControls()->setShape(mask, 0, {{"center", QVariantList{0.43, 0.52}}, {"radiusX", 0.18}, {"radiusY", 0.15}});
+    editor.maskControls()->setValue(mask, QStringLiteral("exposure"), 0.7);
     editor.geometryControls()->setValue(QStringLiteral("rotation"), 11);
     editor.geometryControls()->setValue(QStringLiteral("vertical"), 12);
     editor.geometryControls()->setCrop(0.09, 0.08, 0.82, 0.84);

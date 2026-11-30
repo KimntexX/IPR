@@ -531,26 +531,26 @@ void reordering(const QDir &folder)
     check(loaded, "reorder source loads");
     if (!loaded) return;
     for (const QString &kind : {QStringLiteral("radial"), QStringLiteral("triangle"), QStringLiteral("trapezoid")}) {
-        check(editor.addLocalMask(kind) >= 0 && settled(), "reorder mask added");
+        check(editor.maskControls()->add(kind) >= 0 && settled(), "reorder mask added");
     }
-    editor.setLocalMaskValue(1, QStringLiteral("exposure"), 0.5);
+    editor.maskControls()->setValue(1, QStringLiteral("exposure"), 0.5);
     check(settled(), "reorder value recorded");
-    const QVariantList original = editor.localMasks();
+    const QVariantList original = editor.maskControls()->items();
     const qsizetype steps = editor.historySteps().size();
-    check(!editor.moveLocalMask(-1, 0) && !editor.moveLocalMask(0, 3), "invalid moves refused");
-    check(editor.moveLocalMask(1, 1) && settled() && editor.historySteps().size() == steps,
+    check(!editor.maskControls()->move(-1, 0) && !editor.maskControls()->move(0, 3), "invalid moves refused");
+    check(editor.maskControls()->move(1, 1) && settled() && editor.historySteps().size() == steps,
           "same-position move leaves history alone");
-    check(editor.moveLocalMask(2, 0) && settled(), "move to the front");
-    check(editor.localMasks() == QVariantList{original[2], original[0], original[1]}, "all mask data follows order");
+    check(editor.maskControls()->move(2, 0) && settled(), "move to the front");
+    check(editor.maskControls()->items() == QVariantList{original[2], original[0], original[1]}, "all mask data follows order");
     check(editor.historySteps().size() == steps + 1, "one move is one history step");
     editor.undo();
-    check(settled() && editor.localMasks() == original, "undo restores exact mask list");
+    check(settled() && editor.maskControls()->items() == original, "undo restores exact mask list");
     editor.redo();
-    check(settled() && editor.localMasks()[0] == original[2], "redo restores order");
+    check(settled() && editor.maskControls()->items()[0] == original[2], "redo restores order");
     editor.saveCurrentAdjustments();
     const auto saved = Sidecar::read(photo);
-    check(saved && LocalAdjustments::describeOnCanvas(saved->settings.localMasks, saved->settings.geometry, {120,80}) == editor.localMasks(), "sidecar retains order");
-    check(editor.moveLocalMask(0, 2) && settled() && editor.localMasks() == original, "move back to the end");
+    check(saved && LocalAdjustments::describeOnCanvas(saved->settings.localMasks, saved->settings.geometry, {120,80}) == editor.maskControls()->items(), "sidecar retains order");
+    check(editor.maskControls()->move(0, 2) && settled() && editor.maskControls()->items() == original, "move back to the end");
     editor.geometryControls()->setValue(QStringLiteral("rotation"), 19);
     check(settled(), "anchored geometry change renders");
     editor.saveCurrentAdjustments();
@@ -558,7 +558,7 @@ void reordering(const QDir &folder)
     check(rotated && rotated->settings.geometry.rotation == 19 && rotated->settings.localMasks[0].frame.rotation == 0,
           "rotation keeps the original creation frame in the saved recipe");
     editor.undo();
-    check(settled() && editor.geometryControls()->values().value("rotation").toDouble() == 0 && editor.localMasks() == original,
+    check(settled() && editor.geometryControls()->values().value("rotation").toDouble() == 0 && editor.maskControls()->items() == original,
           "one undo restores geometry and mask projection together");
 }
 
@@ -581,7 +581,7 @@ void objectAssets(const QDir &folder)
     document.settings.localMasks.push_back(mask);
     check(LocalAdjustments::validAssetName(object.objectAsset) && Sidecar::write(photo, document), "object sidecar written");
     const auto shapeOf = [](ImageEditor &editor) {
-        const QVariantList masks = editor.localMasks();
+        const QVariantList masks = editor.maskControls()->items();
         return masks.isEmpty() ? QVariantMap{} : masks[0].toMap().value(QStringLiteral("shapes")).toList().value(0).toMap();
     };
     {
@@ -593,7 +593,7 @@ void objectAssets(const QDir &folder)
         check(shape.value(QStringLiteral("kind")).toString() == QStringLiteral("object") &&
               !shape.value(QStringLiteral("missing")).toBool() && shape.value(QStringLiteral("clicks")).toInt() == 1,
               "the object reopens with its pixels");
-        editor.setLocalMaskValue(0, QStringLiteral("exposure"), 0.5);
+        editor.maskControls()->setValue(0, QStringLiteral("exposure"), 0.5);
         check(waitFor([&] { return !editor.busy(); }), "an edit after reopening");
         editor.undo();
         check(waitFor([&] { return !editor.busy(); }) && !shapeOf(editor).value(QStringLiteral("missing")).toBool(),
@@ -623,20 +623,20 @@ void commands(const QDir &folder)
     };
 
     // Before any photo, nothing can be added.
-    check(editor.addLocalMask(QStringLiteral("radial")) == -1, "no photo, no mask");
+    check(editor.maskControls()->add(QStringLiteral("radial")) == -1, "no photo, no mask");
     check(load(photo), "the photo loads");
-    check(editor.localMasks().isEmpty(), "it starts without masks");
+    check(editor.maskControls()->items().isEmpty(), "it starts without masks");
     const QImage before = provider.image();
 
     // A mask without a value changes nothing on the image.
-    check(editor.addLocalMask(QStringLiteral("hexagon")) == -1, "an unknown kind is refused");
-    const int mask = editor.addLocalMask(QStringLiteral("radial"));
-    check(mask == 0 && editor.localMasks().size() == 1, "a mask is added");
+    check(editor.maskControls()->add(QStringLiteral("hexagon")) == -1, "an unknown kind is refused");
+    const int mask = editor.maskControls()->add(QStringLiteral("radial"));
+    check(mask == 0 && editor.maskControls()->items().size() == 1, "a mask is added");
     check(settled(), "it settles");
     check(provider.image() == before, "without a value it changes no pixel");
 
     // Its value acts in its zone.
-    editor.setLocalMaskValue(mask, QStringLiteral("exposure"), 1.0);
+    editor.maskControls()->setValue(mask, QStringLiteral("exposure"), 1.0);
     check(settled(), "the value renders");
     QImage lifted = provider.image();
     check(qRed(lifted.pixel(60, 40)) > qRed(before.pixel(60, 40)) + 10, "the centre is lifted");
@@ -644,85 +644,85 @@ void commands(const QDir &folder)
 
     // Each command can be undone, as one step of the history.
     const qsizetype steps = editor.historySteps().size();
-    editor.setLocalMaskVisible(mask, false);
+    editor.maskControls()->setVisible(mask, false);
     check(settled() && provider.image() == before, "a hidden mask does not act");
     check(editor.historySteps().size() == steps + 1, "hiding it is one step");
     editor.undo();
-    check(settled() && editor.localMasks().at(0).toMap().value(QStringLiteral("visible")).toBool(), "an undo brings it back");
+    check(settled() && editor.maskControls()->items().at(0).toMap().value(QStringLiteral("visible")).toBool(), "an undo brings it back");
     check(provider.image() == lifted, "with its effect");
 
     // Shape fields, bounded, and refused when they are not what they should be.
-    editor.setLocalMaskShape(mask, 0, {{QStringLiteral("center"), QVariantList{0.1, 0.1}}, {QStringLiteral("radiusX"), 0.1}, {QStringLiteral("feather"), 5.0}});
+    editor.maskControls()->setShape(mask, 0, {{QStringLiteral("center"), QVariantList{0.1, 0.1}}, {QStringLiteral("radiusX"), 0.1}, {QStringLiteral("feather"), 5.0}});
     check(settled(), "a moved shape renders");
-    const QVariantMap moved = editor.localMasks().at(0).toMap().value(QStringLiteral("shapes")).toList().at(0).toMap();
+    const QVariantMap moved = editor.maskControls()->items().at(0).toMap().value(QStringLiteral("shapes")).toList().at(0).toMap();
     check(moved.value(QStringLiteral("feather")).toDouble() == 1.0, "a value out of range is bounded");
     check(moved.value(QStringLiteral("center")).toList().at(0).toDouble() < 0.11, "the shape has moved");
-    editor.setLocalMaskShape(mask, 0, {{QStringLiteral("center"), QStringLiteral("nowhere")}});
-    editor.setLocalMaskShape(mask, 0, {{QStringLiteral("nothing"), 1}});
-    check(editor.localMasks().at(0).toMap().value(QStringLiteral("shapes")).toList().at(0).toMap().value(QStringLiteral("center")).toList().at(0).toDouble() < 0.11, "a wrong field changes nothing");
+    editor.maskControls()->setShape(mask, 0, {{QStringLiteral("center"), QStringLiteral("nowhere")}});
+    editor.maskControls()->setShape(mask, 0, {{QStringLiteral("nothing"), 1}});
+    check(editor.maskControls()->items().at(0).toMap().value(QStringLiteral("shapes")).toList().at(0).toMap().value(QStringLiteral("center")).toList().at(0).toDouble() < 0.11, "a wrong field changes nothing");
 
     // Bad indexes and values do nothing.
-    const QVariantList unchanged = editor.localMasks();
-    editor.setLocalMaskValue(7, QStringLiteral("exposure"), 1.0);
-    editor.setLocalMaskValue(mask, QStringLiteral("nothing"), 1.0);
-    editor.setLocalMaskValue(mask, QStringLiteral("exposure"), std::numeric_limits<double>::quiet_NaN());
-    editor.setLocalMaskOpacity(-1, 0.5);
-    editor.setLocalMaskOpacity(mask, std::numeric_limits<double>::infinity());
-    editor.removeLocalMask(9);
-    editor.removeLocalMaskShape(mask, 9);
-    editor.setLocalMaskShape(mask, 9, {{QStringLiteral("radiusX"), 0.2}});
-    check(editor.localMasks() == unchanged, "bad commands change nothing");
-    check(editor.duplicateLocalMask(9) == -1 && editor.addLocalMaskShape(9, QStringLiteral("radial"), QStringLiteral("add")) == -1, "and add nothing");
-    check(editor.addLocalMaskShape(mask, QStringLiteral("radial"), QStringLiteral("nothing")) == -1, "an unknown combination is refused");
+    const QVariantList unchanged = editor.maskControls()->items();
+    editor.maskControls()->setValue(7, QStringLiteral("exposure"), 1.0);
+    editor.maskControls()->setValue(mask, QStringLiteral("nothing"), 1.0);
+    editor.maskControls()->setValue(mask, QStringLiteral("exposure"), std::numeric_limits<double>::quiet_NaN());
+    editor.maskControls()->setOpacity(-1, 0.5);
+    editor.maskControls()->setOpacity(mask, std::numeric_limits<double>::infinity());
+    editor.maskControls()->remove(9);
+    editor.maskControls()->removeShape(mask, 9);
+    editor.maskControls()->setShape(mask, 9, {{QStringLiteral("radiusX"), 0.2}});
+    check(editor.maskControls()->items() == unchanged, "bad commands change nothing");
+    check(editor.maskControls()->duplicate(9) == -1 && editor.maskControls()->addShape(9, QStringLiteral("radial"), QStringLiteral("add")) == -1, "and add nothing");
+    check(editor.maskControls()->addShape(mask, QStringLiteral("radial"), QStringLiteral("nothing")) == -1, "an unknown combination is refused");
 
     // A brush: strokes on its shape only; a stroke is one step.
-    const int brush = editor.addLocalMask(QStringLiteral("brush"));
+    const int brush = editor.maskControls()->add(QStringLiteral("brush"));
     check(brush == 1, "a second mask");
-    editor.setLocalMaskValue(brush, QStringLiteral("contrast"), 30.0);
+    editor.maskControls()->setValue(brush, QStringLiteral("contrast"), 30.0);
     settled();
     const qsizetype beforeStroke = editor.historySteps().size();
-    editor.addLocalMaskStroke(brush, 0, {0.2, 0.2, 0.8, 0.8}, 0.1, 0.5, 1.0);
+    editor.maskControls()->addStroke(brush, 0, {0.2, 0.2, 0.8, 0.8}, 0.1, 0.5, 1.0);
     check(settled() && editor.historySteps().size() == beforeStroke + 1, "a stroke is one step");
-    check(editor.localMasks().at(brush).toMap().value(QStringLiteral("shapes")).toList().at(0).toMap().value(QStringLiteral("strokes")).toInt() == 1, "the stroke is kept");
-    editor.addLocalMaskStroke(brush, 0, {0.2, 0.2, 0.8}, 0.1, 0.5, 1.0);
-    editor.addLocalMaskStroke(brush, 0, {}, 0.1, 0.5, 1.0);
-    editor.addLocalMaskStroke(mask, 0, {0.5, 0.5}, 0.1, 0.5, 1.0);
-    check(editor.localMasks().at(brush).toMap().value(QStringLiteral("shapes")).toList().at(0).toMap().value(QStringLiteral("strokes")).toInt() == 1, "malformed points add none");
-    check(editor.localMasks().at(mask).toMap().value(QStringLiteral("shapes")).toList().at(0).toMap().value(QStringLiteral("strokes")).toInt() == 0, "nor a radial shape");
+    check(editor.maskControls()->items().at(brush).toMap().value(QStringLiteral("shapes")).toList().at(0).toMap().value(QStringLiteral("strokes")).toInt() == 1, "the stroke is kept");
+    editor.maskControls()->addStroke(brush, 0, {0.2, 0.2, 0.8}, 0.1, 0.5, 1.0);
+    editor.maskControls()->addStroke(brush, 0, {}, 0.1, 0.5, 1.0);
+    editor.maskControls()->addStroke(mask, 0, {0.5, 0.5}, 0.1, 0.5, 1.0);
+    check(editor.maskControls()->items().at(brush).toMap().value(QStringLiteral("shapes")).toList().at(0).toMap().value(QStringLiteral("strokes")).toInt() == 1, "malformed points add none");
+    check(editor.maskControls()->items().at(mask).toMap().value(QStringLiteral("shapes")).toList().at(0).toMap().value(QStringLiteral("strokes")).toInt() == 0, "nor a radial shape");
 
     // A duplicate, then a shape added to it, removed again.
-    const int copy = editor.duplicateLocalMask(brush);
-    check(copy == 2 && editor.localMasks().size() == 3, "a mask can be duplicated");
-    const int added = editor.addLocalMaskShape(copy, QStringLiteral("linear"), QStringLiteral("subtract"));
+    const int copy = editor.maskControls()->duplicate(brush);
+    check(copy == 2 && editor.maskControls()->items().size() == 3, "a mask can be duplicated");
+    const int added = editor.maskControls()->addShape(copy, QStringLiteral("linear"), QStringLiteral("subtract"));
     check(added == 1, "a shape can be added");
-    editor.removeLocalMaskShape(copy, added);
-    editor.removeLocalMask(copy);
-    check(settled() && editor.localMasks().size() == 2, "and removed");
-    editor.setLocalMaskName(brush, QStringLiteral("Visage"));
-    check(editor.localMasks().at(brush).toMap().value(QStringLiteral("name")).toString() == QStringLiteral("Visage"), "a mask can be named");
+    editor.maskControls()->removeShape(copy, added);
+    editor.maskControls()->remove(copy);
+    check(settled() && editor.maskControls()->items().size() == 2, "and removed");
+    editor.maskControls()->setName(brush, QStringLiteral("Visage"));
+    check(editor.maskControls()->items().at(brush).toMap().value(QStringLiteral("name")).toString() == QStringLiteral("Visage"), "a mask can be named");
 
     // Saved with the photo, and back when it reopens; the other photo has its own.
     check(settled(), "the render settles");
     editor.saveCurrentAdjustments();
     const auto saved = Sidecar::read(photo);
     check(saved && saved->settings.localMasks.size() == 2, "the masks are saved in the sidecar");
-    check(load(other) && editor.localMasks().isEmpty(), "another photo has its own");
+    check(load(other) && editor.maskControls()->items().isEmpty(), "another photo has its own");
     editor.setAdjustment(QStringLiteral("contrast"), 25);
     check(settled(), "the other photo renders");
     editor.copyAdjustments();
-    check(load(photo) && editor.localMasks().size() == 2, "reopening a photo restores its masks");
+    check(load(photo) && editor.maskControls()->items().size() == 2, "reopening a photo restores its masks");
 
     // Pasting edits keeps the target's zones, drawn for it.
     editor.pasteAdjustments();
-    check(settled() && editor.localMasks().size() == 2 && editor.adjustmentValue(QStringLiteral("contrast")) == 25, "a paste keeps the target's masks");
+    check(settled() && editor.maskControls()->items().size() == 2 && editor.adjustmentValue(QStringLiteral("contrast")) == 25, "a paste keeps the target's masks");
 
     // Its zone can be shown in the preview: colour inside, grey outside; it is never kept.
-    const int shown = editor.addLocalMask(QStringLiteral("radial"));
-    editor.setLocalMaskValue(shown, QStringLiteral("saturation"), 1.0);
+    const int shown = editor.maskControls()->add(QStringLiteral("radial"));
+    editor.maskControls()->setValue(shown, QStringLiteral("saturation"), 1.0);
     check(settled(), "a mask to show");
     const QImage plainView = provider.image();
-    editor.setLocalMaskOverlay(shown);
-    check(editor.localMaskOverlay() == shown, "its zone is asked for");
+    editor.maskControls()->setOverlay(shown);
+    check(editor.maskControls()->overlay() == shown, "its zone is asked for");
     check(settled(), "the overlay renders");
     const QImage overlaid = provider.image();
     const auto greyAt = [&](int x, int y) {
@@ -739,19 +739,19 @@ void commands(const QDir &folder)
     check(waitFor([&] { return QFile::exists(exported) && !editor.busy(); }), "an export runs");
     const QImage written(exported);
     check(!written.isNull() && qAbs(qBlue(written.pixel(2, 2)) - qRed(written.pixel(2, 2))) > 20, "and an export shows no overlay");
-    editor.setLocalMaskOverlay(99);
+    editor.maskControls()->setOverlay(99);
     check(settled() && provider.image() == plainView, "an index out of range shows nothing");
-    editor.setLocalMaskOverlay(-1);
+    editor.maskControls()->setOverlay(-1);
     check(settled() && provider.image() == plainView, "removing it brings the image back");
-    editor.removeLocalMask(shown);
+    editor.maskControls()->remove(shown);
     check(settled(), "the mask goes");
 
     // The general reset removes them, like the other edits.
     editor.resetAdjustments();
-    check(settled() && editor.localMasks().isEmpty(), "a reset clears them");
+    check(settled() && editor.maskControls()->items().isEmpty(), "a reset clears them");
     check(provider.image() == before, "and the first image is back");
     editor.undo();
-    check(settled() && editor.localMasks().size() == 2, "an undo restores them");
+    check(settled() && editor.maskControls()->items().size() == 2, "an undo restores them");
 }
 
 void refinement(const QDir &folder)
@@ -775,17 +775,17 @@ void refinement(const QDir &folder)
         check(false, "refinement photo opens");
         return;
     }
-    const int mask = editor.addLocalMask(QStringLiteral("polygon"));
+    const int mask = editor.maskControls()->add(QStringLiteral("polygon"));
     check(mask == 0 && !editor.canRefineLocalMask(mask), "empty contour is ineligible");
-    editor.setLocalMaskContour(mask, 0, {62.0 / 128, 0.0, 1.0, 0.0, 1.0, 1.0, 62.0 / 128, 1.0});
-    editor.setLocalMaskValue(mask, QStringLiteral("exposure"), 0.5);
+    editor.maskControls()->setContour(mask, 0, {62.0 / 128, 0.0, 1.0, 0.0, 1.0, 1.0, 62.0 / 128, 1.0});
+    editor.maskControls()->setValue(mask, QStringLiteral("exposure"), 0.5);
     check(settled() && editor.canRefineLocalMask(mask), "closed contour is eligible");
-    const auto originalMasks = editor.localMasks();
+    const auto originalMasks = editor.maskControls()->items();
     const auto originalPreview = provider.image();
     const auto originalHistory = editor.historySteps().size();
     editor.refineLocalMask(mask);
     check(settled() && editor.maskRefinementPreview() == mask, "native correction appears as a preview");
-    check(provider.image() != originalPreview && editor.localMasks() == originalMasks &&
+    check(provider.image() != originalPreview && editor.maskControls()->items() == originalMasks &&
           editor.historySteps().size() == originalHistory, "preview is visible and stays outside the recipe");
     editor.saveCurrentAdjustments();
     auto saved = Sidecar::read(path);
@@ -797,7 +797,7 @@ void refinement(const QDir &folder)
 
     editor.refineLocalMask(mask);
     editor.cancelLocalMaskRefinement();
-    check(settled() && editor.maskRefinementPreview() < 0 && editor.localMasks() == originalMasks,
+    check(settled() && editor.maskRefinementPreview() < 0 && editor.maskControls()->items() == originalMasks,
           "cancelling a running task cannot publish a result");
     editor.refineLocalMask(mask);
     check(settled() && editor.applyLocalMaskRefinement() && settled(), "the proposal is applied");
@@ -828,7 +828,7 @@ void refinement(const QDir &folder)
     editor.redo();
     check(settled() && provider.image() == refinedPreview, "redo restores the correction");
     editor.saveCurrentAdjustments();
-    check(load(other) && editor.localMasks().isEmpty(), "the correction belongs to the first photo");
+    check(load(other) && editor.maskControls()->items().isEmpty(), "the correction belongs to the first photo");
     check(load(path) && provider.image() == refinedPreview, "reopen restores the refined mask without calculation");
 }
 

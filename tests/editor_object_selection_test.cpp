@@ -307,26 +307,26 @@ int main(int argc, char **argv)
           waitFor([&] { return editor.objectSelectionReady(); }), "a new mask from an object starts");
     editor.addObjectSelectionClick(0.5, 0.5, true);
     check(waitFor([&] { return editor.objectSelectionHasProposal() && !editor.objectSelectionBusy(); }) &&
-          editor.localMasks().isEmpty(), "its proposal adds no mask yet");
-    check(editor.applyObjectSelection() == 0 && editor.localMasks().size() == 1, "the choice makes the mask");
-    const QVariantList shapes = editor.localMasks().value(0).toMap().value(QStringLiteral("shapes")).toList();
+          editor.maskControls()->items().isEmpty(), "its proposal adds no mask yet");
+    check(editor.applyObjectSelection() == 0 && editor.maskControls()->items().size() == 1, "the choice makes the mask");
+    const QVariantList shapes = editor.maskControls()->items().value(0).toMap().value(QStringLiteral("shapes")).toList();
     check(shapes.size() == 1 && shapes.value(0).toMap().value(QStringLiteral("kind")).toString() == QStringLiteral("object"),
           "its zone is the object");
     check(editor.beginObjectSelection(0) && waitFor([&] { return editor.objectSelectionReady(); }), "an object for that mask");
     editor.addObjectSelectionClick(0.5, 0.5, true);
     check(waitFor([&] { return editor.objectSelectionHasProposal() && !editor.objectSelectionBusy(); }), "a proposal for it");
     check(editor.applyObjectSelection(QStringLiteral("subtract")) == 0, "taken away from the mask");
-    const QVariantList both = editor.localMasks().value(0).toMap().value(QStringLiteral("shapes")).toList();
+    const QVariantList both = editor.maskControls()->items().value(0).toMap().value(QStringLiteral("shapes")).toList();
     check(both.size() == 2 && both.value(1).toMap().value(QStringLiteral("combine")).toString() == QStringLiteral("subtract"),
           "as a second shape that subtracts");
-    check(editor.addLocalMaskShape(0, QStringLiteral("object"), QStringLiteral("add")) == -1 &&
-          editor.addLocalMask(QStringLiteral("object")) == -1, "an object shape only comes from a choice");
+    check(editor.maskControls()->addShape(0, QStringLiteral("object"), QStringLiteral("add")) == -1 &&
+          editor.maskControls()->add(QStringLiteral("object")) == -1, "an object shape only comes from a choice");
 
     // An edit of the mask during the choice ends it: the proposal was made for the mask before.
     check(editor.beginObjectSelection(0) && waitFor([&] { return editor.objectSelectionReady(); }), "another choice");
     editor.addObjectSelectionClick(0.5, 0.5, true);
     check(waitFor([&] { return editor.objectSelectionHasProposal() && !editor.objectSelectionBusy(); }), "its proposal");
-    editor.setLocalMaskOpacity(0, 0.5);
+    editor.maskControls()->setOpacity(0, 0.5);
     check(editor.objectSelectionTarget().isEmpty() && !editor.objectSelectionHasProposal(), "an edit of the mask ends the choice");
     check(settled(), "the preview settles at the end");
 

@@ -9,6 +9,7 @@
 #include "EditRecipe.h"
 #include "ExportService.h"
 #include "GeometryControls.h"
+#include "MaskControls.h"
 #include "PanelHost.h"
 #include "RetouchControls.h"
 #include "ToneCurve.h"
@@ -103,6 +104,7 @@ class ImageEditor final : public QObject, private PanelHost
     Q_PROPERTY(QObject *stacking READ stacking CONSTANT)
     Q_PROPERTY(GeometryControls *geometryControls READ geometryControls CONSTANT)
     Q_PROPERTY(RetouchControls *retouchControls READ retouchControls CONSTANT)
+    Q_PROPERTY(MaskControls *maskControls READ maskControls CONSTANT)
     Q_PROPERTY(QUrl folder READ folder NOTIFY folderChanged)
     Q_PROPERTY(QString imageSource READ imageSource NOTIFY previewChanged)
     Q_PROPERTY(bool embeddedPreview READ embeddedPreview NOTIFY previewChanged)
@@ -159,9 +161,7 @@ class ImageEditor final : public QObject, private PanelHost
     Q_PROPERTY(QVariantList snapshots READ snapshots NOTIFY historyChanged)
     // Point colour: the picked points in picking order, each {colour (sRGB swatch of
     // its source), hue, saturation, luminance, variance, range}.
-    Q_PROPERTY(QVariantList localMasks READ localMasks NOTIFY localMasksChanged)
     // The zone of one mask in the preview (-1: none); never saved nor exported.
-    Q_PROPERTY(int localMaskOverlay READ localMaskOverlay WRITE setLocalMaskOverlay NOTIFY localMaskOverlayChanged)
     Q_PROPERTY(bool maskRefinementBusy READ maskRefinementBusy NOTIFY maskRefinementChanged)
     Q_PROPERTY(int maskRefinementPreview READ maskRefinementPreview NOTIFY maskRefinementChanged)
     Q_PROPERTY(QString maskRefinementMessage READ maskRefinementMessage NOTIFY maskRefinementChanged)
@@ -385,10 +385,8 @@ public:
     bool cropEditing() const;
     void setCropEditing(bool editing);
 
-    // The masks' panel. Coordinates: the normalized canvas (LocalAdjustments). Kinds: linear,
-    // radial, brush. Combinations: add, subtract, intersect. A bad index does nothing.
-    QVariantList localMasks() const;
-    int localMaskOverlay() const { return m_localMaskOverlay; }
+    // The masks panel's commands; refining a mask stays here, below.
+    MaskControls *maskControls() const { return m_maskControls.get(); }
     // The retouch panel's commands.
     RetouchControls *retouchControls() const { return m_retouchControls.get(); }
     // Choosing an object by clicks (B6), with the detection model. A selection adds an object
@@ -410,22 +408,6 @@ public:
     bool objectSelectionHasProposal() const { return bool(m_objectProposal); }
     int objectSelectionClicks() const { return int(m_objectClicks.size()); }
     QString objectSelectionMessage() const { return m_objectMessage; }
-    void setLocalMaskOverlay(int mask);
-    // The index of the new mask, -1 when it could not be added.
-    Q_INVOKABLE int addLocalMask(const QString &kind);
-    Q_INVOKABLE void removeLocalMask(int mask);
-    Q_INVOKABLE int duplicateLocalMask(int mask);
-    Q_INVOKABLE bool moveLocalMask(int from, int to);
-    Q_INVOKABLE void setLocalMaskName(int mask, const QString &name);
-    Q_INVOKABLE void setLocalMaskVisible(int mask, bool visible);
-    Q_INVOKABLE void setLocalMaskOpacity(int mask, double opacity);
-    Q_INVOKABLE void setLocalMaskValue(int mask, const QString &parameter, double value);
-    Q_INVOKABLE int addLocalMaskShape(int mask, const QString &kind, const QString &combine);
-    Q_INVOKABLE void removeLocalMaskShape(int mask, int shape);
-    Q_INVOKABLE void setLocalMaskShape(int mask, int shape, const QVariantMap &values);
-    // points: [x0, y0, x1, y1, ...] on the normalized canvas, a stroke as one history step.
-    Q_INVOKABLE void addLocalMaskStroke(int mask, int shape, const QVariantList &points, double size, double feather, double flow);
-    Q_INVOKABLE void setLocalMaskContour(int mask, int shape, const QVariantList &points);
     Q_INVOKABLE bool canRefineLocalMask(int mask) const;
     Q_INVOKABLE void refineLocalMask(int mask);
     Q_INVOKABLE bool applyLocalMaskRefinement();
@@ -463,8 +445,6 @@ signals:
     void toneCurvesReset();
     void adjustmentsReset(int temperatureKelvin, int tint);
     void pointColorsChanged();
-    void localMasksChanged();
-    void localMaskOverlayChanged();
     void maskRefinementChanged();
     void objectSelectionChanged();
     void cropEditingChanged();
@@ -614,7 +594,7 @@ private:
     std::unique_ptr<StackSession> m_stacking;
     std::unique_ptr<GeometryControls> m_geometryControls;
     std::unique_ptr<RetouchControls> m_retouchControls;
-    int m_localMaskOverlay = -1;
+    std::unique_ptr<MaskControls> m_maskControls;
     int m_maskRefinementTarget = -1;
     bool m_maskRefinementActive = false;
     quint64 m_maskRefinementGeneration = 0;

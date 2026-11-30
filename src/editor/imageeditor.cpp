@@ -225,6 +225,7 @@ ImageEditor::ImageEditor(ImageProvider *provider,
 {
     m_geometryControls = std::make_unique<GeometryControls>(static_cast<PanelHost &>(*this));
     m_retouchControls = std::make_unique<RetouchControls>(static_cast<PanelHost &>(*this));
+    m_maskControls = std::make_unique<MaskControls>(static_cast<PanelHost &>(*this));
     m_stacking = std::make_unique<StackSession>(
         [manifest = RawSelection::defaultManifest()](const QString &file, const std::function<bool()> &cancelled) {
             RawDecoder::Options options;
@@ -1516,7 +1517,7 @@ void ImageEditor::setAutomaticWhiteBalance(bool enabled)
     emit adjustmentsReset(m_settings.temperature, m_settings.tint);
     emit pointColorsChanged();
     emit m_geometryControls->changed();
-    emit localMasksChanged();
+    emit m_maskControls->changed();
     emit m_retouchControls->changed();
     scheduleSidecarSave();
 
@@ -1568,7 +1569,7 @@ void ImageEditor::pasteAdjustments()
         m_original.referenceWhiteBalanceKelvin.value_or(5200.0))), 0);
     emit pointColorsChanged();
     emit m_geometryControls->changed();
-    emit localMasksChanged();
+    emit m_maskControls->changed();
     emit m_retouchControls->changed();
     if ((m_copiedNeuralStrength != m_raw.neuralStrength || m_copiedNeuralModelId != m_raw.neuralModelId) && rawImage() &&
         (m_copiedNeuralStrength == 0 || neuralDenoiseUnavailableReason().isEmpty())) {
@@ -1681,7 +1682,7 @@ void ImageEditor::restoreRecipe(const std::optional<QCborMap> &recipe)
         m_original.referenceWhiteBalanceKelvin.value_or(5200.0))), m_settings.tint);
     emit pointColorsChanged();
     emit m_geometryControls->changed();
-    emit localMasksChanged();
+    emit m_maskControls->changed();
     emit m_retouchControls->changed();
     emit rawDevelopmentChanged();
     emit historyChanged();
@@ -1812,25 +1813,9 @@ void ImageEditor::commitGeometry(Geometry::Settings next)
     }
     m_settings.geometry = next;
     emit m_geometryControls->changed();
-    emit localMasksChanged(); // frame-to-canvas handles move with the photo
+    emit m_maskControls->changed(); // frame-to-canvas handles move with the photo
     emit m_retouchControls->changed();
     scheduleRender();
-}
-
-void ImageEditor::setLocalMaskOverlay(int mask)
-{
-    if (mask == m_localMaskOverlay)
-        return;
-    m_localMaskOverlay = mask;
-    emit localMaskOverlayChanged();
-    if (!m_original.isNull())
-        scheduleRender();
-}
-
-QVariantList ImageEditor::localMasks() const
-{
-    return LocalAdjustments::describeOnCanvas(m_settings.localMasks, m_settings.geometry,
-        m_original.isNull() ? ipr::Size() : m_original.linearRgba.size());
 }
 
 bool ImageEditor::commitLocalMasks(LocalAdjustments::Masks next)
@@ -1842,173 +1827,9 @@ bool ImageEditor::commitLocalMasks(LocalAdjustments::Masks next)
     cancelLocalMaskRefinement();
     cancelObjectSelection();
     m_settings.localMasks = std::move(next);
-    emit localMasksChanged();
+    emit m_maskControls->changed();
     scheduleRender();
     return true;
-}
-
-int ImageEditor::addLocalMask(const QString &kind)
-{
-    LocalAdjustments::Shape shape;
-    if (!LocalAdjustments::kindNamed(kind, shape.kind) || shape.kind == LocalAdjustments::Kind::RasterCorrection ||
-        shape.kind == LocalAdjustments::Kind::Object)
-        return -1;
-    if (shape.kind == LocalAdjustments::Kind::Triangle || shape.kind == LocalAdjustments::Kind::Trapezoid)
-        shape.diffusion = 0.7f;
-    LocalAdjustments::Masks next = m_settings.localMasks;
-    LocalAdjustments::Mask mask;
-    mask.frame = m_settings.geometry;
-    mask.name = tr("Masque %1").arg(next.size() + 1);
-    mask.shapes.push_back(shape);
-    next.push_back(std::move(mask));
-    const int index = int(next.size()) - 1;
-    return commitLocalMasks(std::move(next)) ? index : -1;
-}
-
-void ImageEditor::removeLocalMask(int mask)
-{
-    if (mask < 0 || mask >= int(m_settings.localMasks.size()))
-        return;
-    LocalAdjustments::Masks next = m_settings.localMasks;
-    next.erase(next.begin() + mask);
-    commitLocalMasks(std::move(next));
-}
-
-bool ImageEditor::moveLocalMask(int from, int to)
-{
-    const int count = int(m_settings.localMasks.size());
-    if (from < 0 || to < 0 || from >= count || to >= count)
-        return false;
-    if (from == to)
-        return true;
-    LocalAdjustments::Masks next = m_settings.localMasks;
-    if (from < to)
-        std::rotate(next.begin() + from, next.begin() + from + 1, next.begin() + to + 1);
-    else
-        std::rotate(next.begin() + to, next.begin() + from, next.begin() + from + 1);
-    return commitLocalMasks(std::move(next));
-}
-
-int ImageEditor::duplicateLocalMask(int mask)
-{
-    if (mask < 0 || mask >= int(m_settings.localMasks.size()))
-        return -1;
-    LocalAdjustments::Masks next = m_settings.localMasks;
-    next.insert(next.begin() + mask + 1, next[size_t(mask)]);
-    return commitLocalMasks(std::move(next)) ? mask + 1 : -1;
-}
-
-void ImageEditor::setLocalMaskName(int mask, const QString &name)
-{
-    if (mask < 0 || mask >= int(m_settings.localMasks.size()))
-        return;
-    LocalAdjustments::Masks next = m_settings.localMasks;
-    next[size_t(mask)].name = name;
-    commitLocalMasks(std::move(next));
-}
-
-void ImageEditor::setLocalMaskVisible(int mask, bool visible)
-{
-    if (mask < 0 || mask >= int(m_settings.localMasks.size()))
-        return;
-    LocalAdjustments::Masks next = m_settings.localMasks;
-    next[size_t(mask)].visible = visible;
-    commitLocalMasks(std::move(next));
-}
-
-void ImageEditor::setLocalMaskOpacity(int mask, double opacity)
-{
-    if (mask < 0 || mask >= int(m_settings.localMasks.size()))
-        return;
-    LocalAdjustments::Masks next = m_settings.localMasks;
-    next[size_t(mask)].opacity = float(opacity);
-    commitLocalMasks(std::move(next));
-}
-
-void ImageEditor::setLocalMaskValue(int mask, const QString &parameter, double value)
-{
-    const int index = LocalAdjustments::parameterNamed(parameter);
-    if (mask < 0 || mask >= int(m_settings.localMasks.size()) || index < 0)
-        return;
-    LocalAdjustments::Masks next = m_settings.localMasks;
-    next[size_t(mask)].values[size_t(index)] = float(value);
-    commitLocalMasks(std::move(next));
-}
-
-int ImageEditor::addLocalMaskShape(int mask, const QString &kind, const QString &combine)
-{
-    LocalAdjustments::Shape shape;
-    if (mask < 0 || mask >= int(m_settings.localMasks.size()) || !LocalAdjustments::kindNamed(kind, shape.kind) ||
-        shape.kind == LocalAdjustments::Kind::RasterCorrection || shape.kind == LocalAdjustments::Kind::Object ||
-        !LocalAdjustments::combineNamed(combine, shape.combine))
-        return -1;
-    if (shape.kind == LocalAdjustments::Kind::Triangle || shape.kind == LocalAdjustments::Kind::Trapezoid)
-        shape.diffusion = 0.7f;
-    LocalAdjustments::Masks next = m_settings.localMasks;
-    next[size_t(mask)].shapes.push_back(shape);
-    const int index = int(next[size_t(mask)].shapes.size()) - 1;
-    return commitLocalMasks(std::move(next)) ? index : -1;
-}
-
-void ImageEditor::removeLocalMaskShape(int mask, int shape)
-{
-    if (mask < 0 || mask >= int(m_settings.localMasks.size()) || shape < 0 ||
-        shape >= int(m_settings.localMasks[size_t(mask)].shapes.size()))
-        return;
-    LocalAdjustments::Masks next = m_settings.localMasks;
-    next[size_t(mask)].shapes.erase(next[size_t(mask)].shapes.begin() + shape);
-    commitLocalMasks(std::move(next));
-}
-
-void ImageEditor::setLocalMaskShape(int mask, int shape, const QVariantMap &values)
-{
-    if (mask < 0 || mask >= int(m_settings.localMasks.size()) || shape < 0 ||
-        shape >= int(m_settings.localMasks[size_t(mask)].shapes.size()) ||
-        m_settings.localMasks[size_t(mask)].shapes[size_t(shape)].kind == LocalAdjustments::Kind::RasterCorrection)
-        return;
-    LocalAdjustments::Masks next = m_settings.localMasks;
-    if (LocalAdjustments::setShapeFields(next[size_t(mask)].shapes[size_t(shape)], values))
-        commitLocalMasks(std::move(next));
-}
-
-void ImageEditor::addLocalMaskStroke(int mask, int shape, const QVariantList &points, double size, double feather, double flow)
-{
-    if (mask < 0 || mask >= int(m_settings.localMasks.size()) || shape < 0 ||
-        shape >= int(m_settings.localMasks[size_t(mask)].shapes.size()) || points.isEmpty() || points.size() % 2 != 0)
-        return;
-    LocalAdjustments::BrushStroke stroke;
-    stroke.size = float(size);
-    stroke.feather = float(feather);
-    stroke.flow = float(flow);
-    for (qsizetype i = 0; i + 1 < points.size(); i += 2)
-        stroke.points.emplace_back(points.at(i).toFloat(), points.at(i + 1).toFloat());
-    LocalAdjustments::Masks next = m_settings.localMasks;
-    LocalAdjustments::Shape &target = next[size_t(mask)].shapes[size_t(shape)];
-    if (target.kind != LocalAdjustments::Kind::Brush)
-        return;
-    target.strokes.push_back(std::move(stroke));
-    commitLocalMasks(std::move(next));
-}
-
-void ImageEditor::setLocalMaskContour(int mask, int shape, const QVariantList &points)
-{
-    if (mask < 0 || mask >= int(m_settings.localMasks.size()) || shape < 0 ||
-        shape >= int(m_settings.localMasks[size_t(mask)].shapes.size()) ||
-        points.size() < 6 || points.size() % 2 || points.size() > 2 * 65536)
-        return;
-    auto next = m_settings.localMasks;
-    auto &target = next[size_t(mask)].shapes[size_t(shape)];
-    if (target.kind != LocalAdjustments::Kind::Polygon)
-        return;
-    target.polygon.clear();
-    for (qsizetype i = 0; i < points.size(); i += 2) {
-        bool xOk = false, yOk = false;
-        const auto x = points.at(i).toFloat(&xOk), y = points.at(i + 1).toFloat(&yOk);
-        if (!xOk || !yOk)
-            return;
-        target.polygon.emplace_back(x, y);
-    }
-    commitLocalMasks(std::move(next));
 }
 
 bool ImageEditor::canRefineLocalMask(int mask) const
@@ -2421,7 +2242,7 @@ void ImageEditor::resetAdjustments()
     emit adjustmentsReset(m_settings.temperature, m_settings.tint);
     emit pointColorsChanged();
     emit m_geometryControls->changed();
-    emit localMasksChanged();
+    emit m_maskControls->changed();
     emit m_retouchControls->changed();
     emit rawDevelopmentChanged();
     if (m_neuralApplied) {
@@ -2514,7 +2335,7 @@ QByteArray ImageEditor::detailKey() const
 bool ImageEditor::detailShowable() const
 {
     return m_detailWanted && !m_geometryGesture && detailRatio() > 1.0 && !m_cropEditing && m_pointColorOverlay < 0 &&
-        m_localMaskOverlay < 0 && maskRefinementPreview() < 0 && m_retouchControls->overlay() < 0 && !m_objectProposal &&
+        m_maskControls->overlay() < 0 && maskRefinementPreview() < 0 && m_retouchControls->overlay() < 0 && !m_objectProposal &&
         !m_embeddedPreview && !m_loadWatcher.isRunning();
 }
 
@@ -3142,7 +2963,7 @@ void ImageEditor::applyLoadedImage(LoadResult loaded)
             emit adjustmentsReset(m_settings.temperature, m_settings.tint);
             emit pointColorsChanged();
             emit m_geometryControls->changed();
-            emit localMasksChanged();
+            emit m_maskControls->changed();
     emit m_retouchControls->changed();
             if (!m_pendingLoadIsFreshOpen) scheduleRender();
         }
@@ -3228,7 +3049,7 @@ void ImageEditor::applyLoadedImage(LoadResult loaded)
         emit adjustmentsReset(m_settings.temperature, m_settings.tint);
         emit pointColorsChanged();
         emit m_geometryControls->changed();
-        emit localMasksChanged();
+        emit m_maskControls->changed();
     emit m_retouchControls->changed();
     }
     if (m_pendingLoadIsFreshOpen) emit hasImageChanged();
@@ -3415,7 +3236,7 @@ void ImageEditor::startRender()
     m_renderWatcher.setFuture(m_tasks.submit<RenderChain::Preview>(
         QStringLiteral("render"), Tasks::Priority::Interactive,
         [sourceCopy, originalCopy, settings, includeOriginal, pixelScale, resources = m_taskResources, overlay,
-         maskOverlay = refinement >= 0 ? refinement : objectMaskOverlay >= 0 ? objectMaskOverlay : m_localMaskOverlay,
+         maskOverlay = refinement >= 0 ? refinement : objectMaskOverlay >= 0 ? objectMaskOverlay : m_maskControls->overlay(),
          retouchOverlay = objectRetouchOverlay >= 0 ? objectRetouchOverlay : m_retouchControls->overlay(), wholeCanvas, fastGeometry, displaySize](Tasks::Context &) {
             ImageCacheController *controller = &resources->cache;
             const auto admission = controller->acquire({}, SystemMemory::estimateProcessingPeak(
