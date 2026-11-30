@@ -1,8 +1,10 @@
 #include "imageeditor.h"
 #include "controlled_memory.h"
 #include "imageprovider.h"
+#include "RecipeCodec.h"
 #include "Sidecar.h"
 
+#include <QCborValue>
 #include <QCoreApplication>
 #include <QCryptographicHash>
 #include <QDir>
@@ -15,13 +17,15 @@
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QTemporaryDir>
-
-#include <cmath>
 #include <QTimer>
 
+#include <tiffio.h>
+
+#include <cmath>
 #include <functional>
 #include <iostream>
 #include <limits>
+#include <memory>
 
 namespace {
 
@@ -106,16 +110,43 @@ QString exported(ImageEditor &editor, const QString &target, const QString &form
     return status;
 }
 
-QJsonObject auditFile(const QString &path)
+QSize exportSize(const QString &path, const QString &format)
+{
+    if (format != QStringLiteral("DNG"))
+        return QImageReader(path).size();
+#ifdef Q_OS_WIN
+    TIFF *handle = TIFFOpenW(reinterpret_cast<const wchar_t *>(path.utf16()), "r");
+#else
+    TIFF *handle = TIFFOpen(path.toUtf8().constData(), "r");
+#endif
+    const std::unique_ptr<TIFF, decltype(&TIFFClose)> tiff(handle, TIFFClose);
+    uint32_t width = 0, height = 0;
+    if (!tiff || !TIFFGetField(tiff.get(), TIFFTAG_IMAGEWIDTH, &width) ||
+        !TIFFGetField(tiff.get(), TIFFTAG_IMAGELENGTH, &height))
+        return {};
+    return QSize(int(width), int(height));
+}
+
+QJsonObject auditFile(const QString &path, const QString &format)
 {
     QFile file(path);
     QCryptographicHash hash(QCryptographicHash::Sha256);
-    const QImageReader reader(path);
-    const QSize size = reader.size();
-    if (!size.isValid() || !file.open(QIODevice::ReadOnly) || !hash.addData(&file))
+    const QSize size = exportSize(path, format);
+    if (size.isEmpty() || !file.open(QIODevice::ReadOnly) || !hash.addData(&file))
         return {};
     return {{"width", size.width()}, {"height", size.height()}, {"bytes", file.size()},
             {"sha256", QString::fromLatin1(hash.result().toHex())}};
+}
+
+bool recordExport(QJsonArray &results, const QString &path, const QString &state, const QString &format)
+{
+    QJsonObject row = auditFile(path, format);
+    if (row.isEmpty())
+        return false;
+    row.insert("state", state);
+    row.insert("format", format);
+    results.append(row);
+    return true;
 }
 
 int sequencerAudit(const QString &source)
@@ -147,13 +178,7 @@ int sequencerAudit(const QString &source)
         const QString path = QDir(temporary.path()).filePath(state + "." + format.toLower());
         if (!exported(editor, path, format, 120000).startsWith(QStringLiteral("Image exportée")))
             return false;
-        QJsonObject row = auditFile(path);
-        if (row.isEmpty())
-            return false;
-        row.insert("state", state);
-        row.insert("format", format);
-        results.append(row);
-        return true;
+        return recordExport(results, path, state, format);
     };
     if (!check(save("neutral", "TIFF"), "neutral TIFF export"))
         return 2;
@@ -184,6 +209,111 @@ int sequencerAudit(const QString &source)
     return 0;
 }
 
+int sequencerExportServiceAudit(const QString &source, const QString &target)
+{
+    QTemporaryDir temporary;
+    if (!check(temporary.isValid(), "temporary E3 directory"))
+        return 2;
+    const QDir directory(temporary.path());
+    const QString original = directory.filePath(QFileInfo(source).fileName());
+    const QString recipient = directory.filePath(QFileInfo(target).fileName());
+    if (!check(QFile::copy(source, original) && QFile::copy(target, recipient), "copy E3 RAWs"))
+        return 2;
+
+    ImageProvider provider;
+    ImageEditor editor(&provider, nullptr, nullptr, controlledMemory);
+    if (!check(awaitLoad(editor, recipient, 150000), "load selection recipient"))
+        return 2;
+    editor.setImageRating(4);
+    editor.setAdjustment(QStringLiteral("contrast"), -18);
+    editor.setGeometryValue(QStringLiteral("rotation"), -7);
+    const int mask = editor.addLocalMask(QStringLiteral("radial"));
+    if (!check(mask >= 0, "create the recipient's local mask"))
+        return 2;
+    editor.setLocalMaskValue(mask, QStringLiteral("exposure"), -0.5);
+    if (!check(settled(editor), "prepare the recipient's own edits"))
+        return 2;
+    editor.saveCurrentAdjustments();
+    const auto before = Sidecar::read(recipient);
+    if (!check(before && before->settings.contrast == -18 && before->settings.localMasks.size() == 1 &&
+                   before->settings.geometry.rotation == -7 && before->metadata.rating == 4,
+               "read recipient recipe before apply"))
+        return 2;
+
+    if (!check(awaitLoad(editor, original, 150000), "load selection source"))
+        return 2;
+    editor.setAdjustment(QStringLiteral("brightness"), 0.75);
+    editor.setAdjustment(QStringLiteral("contrast"), 24);
+    editor.setGeometryValue(QStringLiteral("rotation"), 11);
+    editor.setGeometryCrop(0.09, 0.08, 0.82, 0.84);
+    if (!check(settled(editor), "prepare source tones and geometry"))
+        return 2;
+
+    QJsonArray results;
+    for (const QString &format : {QStringLiteral("JPEG"), QStringLiteral("PNG"),
+                                  QStringLiteral("TIFF"), QStringLiteral("DNG")}) {
+        const QString path = directory.filePath(QStringLiteral("single.") +
+            (format == QStringLiteral("JPEG") ? QStringLiteral("jpg") : format.toLower()));
+        if (!check(exported(editor, path, format, 120000).startsWith(QStringLiteral("Image exportée")) &&
+                       recordExport(results, path, QStringLiteral("single"), format),
+                   "export selected source format"))
+            return 2;
+    }
+
+    editor.setImageSelected(QUrl::fromLocalFile(original), true);
+    editor.setImageSelected(QUrl::fromLocalFile(recipient), true);
+    editor.applyAdjustmentsToSelection();
+    if (!check(editor.batchApplying() && waitFor([&] { return !editor.batchApplying(); }, 150000),
+               "apply adjustments to the two selected photos"))
+        return 2;
+    const auto applied = Sidecar::read(recipient);
+    const auto saved = Sidecar::read(original);
+    if (!check(applied && saved && applied->settings.brightness == 0.75f && applied->settings.contrast == 24 &&
+                   saved->settings.brightness == 0.75f && saved->settings.geometry.rotation == 11 &&
+                   applied->settings.geometry == before->settings.geometry &&
+                   applied->settings.localMasks == before->settings.localMasks &&
+                   applied->settings.temperature == before->settings.temperature &&
+                   RecipeCodec::encodeRaw(applied->raw) == RecipeCodec::encodeRaw(before->raw) &&
+                   RecipeCodec::encodeMetadata(applied->metadata) == RecipeCodec::encodeMetadata(before->metadata) &&
+                   applied->history.size() == before->history.size() + 1,
+               "copied tones, preserved recipient development, geometry, mask, metadata and prior history"))
+        return 2;
+    for (const auto *document : {&*saved, &*applied}) {
+        const auto recipe = QCborValue(RecipeCodec::encodeRecipe(document->settings, document->raw)).toCbor();
+        const auto history = QCborValue(document->history.toCbor()).toCbor();
+        const auto digest = [](const QByteArray &bytes) {
+            return QString::fromLatin1(QCryptographicHash::hash(bytes, QCryptographicHash::Sha256).toHex());
+        };
+        results.append(QJsonObject{{"state", document == &*saved ? "apply-source" : "apply-recipient"},
+                                   {"format", "sidecar"}, {"recipe_sha256", digest(recipe)},
+                                   {"history_sha256", digest(history)}, {"history_steps", document->history.size()}});
+    }
+
+    if (!check(directory.mkdir(QStringLiteral("batch")), "create batch destination"))
+        return 2;
+    const QDir output(directory.filePath(QStringLiteral("batch")));
+    const QString sourceStem = QFileInfo(original).completeBaseName() + QStringLiteral("-IPR");
+    const QString targetStem = QFileInfo(recipient).completeBaseName() + QStringLiteral("-IPR");
+    const QString occupied = output.filePath(sourceStem + QStringLiteral(".tiff"));
+    if (!check(QFile::copy(directory.filePath(QStringLiteral("single.tiff")), occupied),
+               "reserve an existing destination filename"))
+        return 2;
+    const auto existing = auditFile(occupied, QStringLiteral("TIFF"));
+    editor.exportSelection(QUrl::fromLocalFile(output.absolutePath()), QStringLiteral("TIFF"), 92);
+    if (!check(editor.batchExporting() && waitFor([&] { return !editor.batchExporting(); }, 240000),
+               "wait for the two-file export") ||
+        !check(editor.batchExportDone() == 2 && editor.batchExportTotal() == 2, "batch progress reaches two") ||
+        !check(existing == auditFile(occupied, QStringLiteral("TIFF")), "preserve the existing output") ||
+        !check(recordExport(results, output.filePath(sourceStem + QStringLiteral("-2.tiff")),
+                                QStringLiteral("batch-source"), QStringLiteral("TIFF")) &&
+                   recordExport(results, output.filePath(targetStem + QStringLiteral(".tiff")),
+                                QStringLiteral("batch-recipient"), QStringLiteral("TIFF")),
+               "export both selections with unique names"))
+        return 2;
+    std::cout << QJsonDocument(results).toJson(QJsonDocument::Compact).toStdString() << '\n';
+    return 0;
+}
+
 } // namespace
 
 int main(int argc, char **argv)
@@ -191,6 +321,8 @@ int main(int argc, char **argv)
     QCoreApplication app(argc, argv);
     if (argc == 3 && QString::fromLocal8Bit(argv[1]) == QStringLiteral("--sequencer-export-audit"))
         return sequencerAudit(QString::fromLocal8Bit(argv[2]));
+    if (argc == 4 && QString::fromLocal8Bit(argv[1]) == QStringLiteral("--sequencer-e3-audit"))
+        return sequencerExportServiceAudit(QString::fromLocal8Bit(argv[2]), QString::fromLocal8Bit(argv[3]));
     QTemporaryDir directory;
     if (!check(directory.isValid(), "temporary directory")) return 1;
     const QString photo = writeImage(directory.path(), QStringLiteral("photo.png"), 120, 80);

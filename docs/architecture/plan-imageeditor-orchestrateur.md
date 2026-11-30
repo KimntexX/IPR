@@ -157,5 +157,45 @@ Avec `--smoke`, utiliser une référence créée avec la même option. Le rejeu 
 La référence complète a été établie sous WSL avec GCC 13, Qt 6.8.3 et LibRaw 0.21.2.
 
 Ce lot couvre le parcours classique et le débruitage caméra signé. Les modèles
-IA, l'export DNG et les scénarios de concurrence gardent leurs validations
+IA et les scénarios de concurrence gardent leurs validations
 dédiées.
+
+### 8.1. Palier E3 — export et sélection
+
+La [référence E3](../validation/raw/p3-sequencer-e3-v001-20261130T130126Z.json) fixe
+le comportement avant l'extraction d'`ExportService`. Le Canon EOS R6 Mark III
+sert de photo source et le Canon EOS 60D de destinataire. Les deux RAW sont
+copiés dans le répertoire temporaire de la sonde pour préserver les originaux
+et leurs sidecars.
+
+- Exporter la photo source retouchée et recadrée en JPEG, PNG, TIFF et DNG.
+  Comparer les dimensions et l'empreinte des octets complets.
+- Appliquer +0,75 EV et un contraste de +24 aux deux photos sélectionnées.
+  Vérifier que la recette du 60D conserve sa balance des blancs, son
+  développement RAW, son masque, sa rotation et sa note. Vérifier l'ajout
+  d'une étape à l'historique et comparer les empreintes des recettes et
+  historiques des deux photos.
+- Exporter les deux photos en TIFF dans le même lot. Vérifier le nombre de
+  fichiers, les deux empreintes et la conservation d'un fichier déjà présent
+  sous le nom prévu.
+
+La commande E3 utilise seulement `editorGeometryTests`. Elle se rejoue avant
+et après le déplacement avec le même compilateur, les mêmes bibliothèques,
+profils et RAW.
+
+```sh
+python tests/audit_editor_sequencer.py --e3 \
+  --editor-probe "$build/editorGeometryTests" --base "$corpus" \
+  --revision "$candidate" --baseline docs/validation/raw/p3-sequencer-e3-v001-20261130T130126Z.json \
+  --output "$campaign/p3-sequencer-e3-candidat-v001.json"
+```
+
+Pour les recettes, les octets de `config/raw-normalization.json` font partie
+des entrées du test. Le [premier rejeu](../validation/raw/p3-sequencer-e3-parity-v001-20261130T130528Z.json)
+sur `7157926` retrouve les six exports à l'identique. Les deux recettes
+diffèrent uniquement par l'empreinte du manifeste RAW dans la recette et
+l'historique. Le build de référence hérite d'un checkout Windows en CRLF,
+alors que l'instantané Git du candidat fournit les mêmes données en LF.
+Le [second rejeu](../validation/raw/p3-sequencer-e3-parity-v002-20261130T131012Z.json)
+aligne les octets du manifeste embarqué avant de comparer intégralement les
+recettes et les historiques. Résultat sous WSL avec GCC 13 : huit observations identiques.
