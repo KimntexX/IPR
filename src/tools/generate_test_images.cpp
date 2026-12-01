@@ -1,3 +1,4 @@
+#include "ExportService.h"
 #include "TestRecipes.h"
 #include "SystemMemory.h"
 #include "ParallelJobs.h"
@@ -66,7 +67,7 @@ void write(const LoadResult &source, const Settings &settings, const QString &pa
         + 512LL * 1024 * 1024;
     require(!disk.isValid() || disk.bytesAvailable() < 0 || disk.bytesAvailable() >= needed,
             "Not enough disk space (512 MiB reserve); stopped without deleting files.");
-    const auto result = ImageEditor::writeImage(source.image, settings, path, "TIFF", 100);
+    const auto result = ExportService::writeImage(source.image, settings, path, "TIFF", 100);
     require(result.success, result.message);
     require(QFileInfo::exists(path), "Unexpected export filename: " + result.message);
     // Provenance lives inside the image, never in a companion file.

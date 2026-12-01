@@ -20,7 +20,7 @@ class IprTestImageGenerator
 public:
     static QImage wholeRender(const ImageEditor &editor)
     {
-        return RenderChain::preview(editor.m_original, editor.m_settings, false, 1.0).preview;
+        return RenderChain::preview(editor.m_original, editor.m_edit.settings(), false, 1.0).preview;
     }
 };
 

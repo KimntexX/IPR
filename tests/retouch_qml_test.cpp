@@ -146,7 +146,7 @@ int main(int argc, char **argv)
     // A retouch comes in hand, ready to paint.
     click(remove);
     settle();
-    if (!check(editor.retouches().size() == 1 && panel->property("selected").toInt() == 0, "the button adds a retouch and selects it")) return 1;
+    if (!check(editor.retouchControls()->items().size() == 1 && panel->property("selected").toInt() == 0, "the button adds a retouch and selects it")) return 1;
     if (!check(details->isVisible(), "its details show")) return 1;
     if (!check(panel->property("currentShape").toMap().value(QStringLiteral("kind")).toString() == QStringLiteral("brush"), "the viewport paints")) return 1;
     if (!check(hint->property("text").toString().contains(QStringLiteral("inventée")), "and says that the zone is invented")) return 1;
@@ -157,13 +157,13 @@ int main(int argc, char **argv)
     QMetaObject::invokeMethod(panel, "applyStroke", Q_ARG(QVariant, centre));
     if (!check(waitFor([&] { return !editor.busy(); }), "the stroke renders")) return 1;
     settle();
-    if (!check(editor.retouches().at(0).toMap().value(QStringLiteral("strokes")).toInt() == 1, "the stroke is kept")) return 1;
+    if (!check(editor.retouchControls()->items().at(0).toMap().value(QStringLiteral("strokes")).toInt() == 1, "the stroke is kept")) return 1;
     if (!check(qRed(provider.image().pixel(provider.image().width() / 2, provider.image().height() / 2)) < 180, "the spot is gone")) return 1;
 
     // The opacity goes both ways.
     opacity->setProperty("value", 40);
     QMetaObject::invokeMethod(opacity, "valueEdited", Q_ARG(double, 40.0));
-    if (!check(std::abs(editor.retouches().at(0).toMap().value(QStringLiteral("opacity")).toDouble() - 0.4) < 1e-6, "the opacity reaches the engine")) return 1;
+    if (!check(std::abs(editor.retouchControls()->items().at(0).toMap().value(QStringLiteral("opacity")).toDouble() - 0.4) < 1e-6, "the opacity reaches the engine")) return 1;
     if (!check(waitFor([&] { return !editor.busy(); }), "it renders")) return 1;
     editor.undo();
     if (!check(waitFor([&] { return !editor.busy(); }), "an undo renders")) return 1;
@@ -173,16 +173,16 @@ int main(int argc, char **argv)
     // The zone shows on demand, while the tab is open.
     click(zone);
     settle();
-    if (!check(editor.retouchOverlay() == 0, "the box shows the zone")) return 1;
+    if (!check(editor.retouchControls()->overlay() == 0, "the box shows the zone")) return 1;
     panel->setVisible(false);
     settle();
-    if (!check(editor.retouchOverlay() == -1, "leaving the tab hides it")) return 1;
+    if (!check(editor.retouchControls()->overlay() == -1, "leaving the tab hides it")) return 1;
     panel->setVisible(true);
     settle();
-    if (!check(editor.retouchOverlay() == 0, "coming back shows it")) return 1;
+    if (!check(editor.retouchControls()->overlay() == 0, "coming back shows it")) return 1;
     click(zone);
     settle();
-    if (!check(editor.retouchOverlay() == -1, "the box hides it")) return 1;
+    if (!check(editor.retouchControls()->overlay() == -1, "the box hides it")) return 1;
     if (!check(waitFor([&] { return !editor.busy(); }), "the preview settles")) return 1;
 
     // A clone has a source: suggested, and moved through the viewport's handle.
@@ -195,7 +195,7 @@ int main(int argc, char **argv)
     QMetaObject::invokeMethod(panel, "applyStroke", Q_ARG(QVariant, corner));
     if (!check(waitFor([&] { return !editor.busy(); }), "its stroke renders")) return 1;
     settle();
-    const QVariantMap cloned = editor.retouches().at(1).toMap();
+    const QVariantMap cloned = editor.retouchControls()->items().at(1).toMap();
     if (!check(cloned.value(QStringLiteral("sourceX")).toDouble() != 0.0 || cloned.value(QStringLiteral("sourceY")).toDouble() != 0.0, "it comes with a source")) return 1;
     if (!check(panel->property("placingSource").toBool() && source->isEnabled(),
                "the first stroke opens source picking automatically")) return 1;
@@ -223,21 +223,21 @@ int main(int argc, char **argv)
     mouseClick(sourceWindow,{40+.7*520,30+.6*340});
     if (!check(waitFor([&] { return !editor.busy(); }), "the moved source renders")) return 1;
     settle();
-    if (!check(std::abs(editor.retouches().at(1).toMap().value(QStringLiteral("sourceX")).toDouble() - 0.5) < 1e-5, "the handle moves the source")) return 1;
+    if (!check(std::abs(editor.retouchControls()->items().at(1).toMap().value(QStringLiteral("sourceX")).toDouble() - 0.5) < 1e-5, "the handle moves the source")) return 1;
     if (!check(!panel->property("placingSource").toBool() &&
                panel->property("currentShape").toMap().value("kind").toString()=="brush" &&
-               editor.retouches().at(1).toMap().value("strokes").toInt()==1,
+               editor.retouchControls()->items().at(1).toMap().value("strokes").toInt()==1,
                "a click anywhere on the photo applies the source and resumes painting without another stroke")) return 1;
     editor.undo();
     if (!check(waitFor([&] { return !editor.busy(); }) &&
-               std::abs(editor.retouches().at(1).toMap().value("sourceX").toDouble()-cloned.value("sourceX").toDouble())<1e-6,
+               std::abs(editor.retouchControls()->items().at(1).toMap().value("sourceX").toDouble()-cloned.value("sourceX").toDouble())<1e-6,
                "undo restores the suggested source")) return 1;
     editor.redo();
     if (!check(waitFor([&] { return !editor.busy(); }) &&
-               std::abs(editor.retouches().at(1).toMap().value("sourceX").toDouble()-.5)<1e-5,
+               std::abs(editor.retouchControls()->items().at(1).toMap().value("sourceX").toDouble()-.5)<1e-5,
                "redo restores the chosen source")) return 1;
     click(source); settle();
-    editor.setGeometryValue(QStringLiteral("rotation"),20);
+    editor.geometryControls()->setValue(QStringLiteral("rotation"),20);
     if (!check(waitFor([&] { return !editor.busy(); }), "rotated source renders")) return 1;
     settle();
     const auto projected = panel->property("currentShape").toMap();
@@ -249,15 +249,15 @@ int main(int argc, char **argv)
     movedTo.insert(QStringLiteral("center"), QVariantList{0.7, 0.6});
     QMetaObject::invokeMethod(panel, "applyShape", Q_ARG(QVariant, QVariant(movedTo)));
     if (!check(waitFor([&] { return !editor.busy(); }) &&
-               std::abs(editor.retouches().at(1).toMap().value("sourceX").toDouble()-.5)<1e-5,
+               std::abs(editor.retouchControls()->items().at(1).toMap().value("sourceX").toDouble()-.5)<1e-5,
                "source edit remains expressed in the fixed reference frame")) return 1;
-    editor.setGeometryValue(QStringLiteral("rotation"),0);
+    editor.geometryControls()->setValue(QStringLiteral("rotation"),0);
     if (!check(waitFor([&] { return !editor.busy(); }), "reset geometry after source test")) return 1;
     click(source); click(paintTarget);
     settle();
     if (!check(!panel->property("placingSource").toBool(), "painting can be resumed explicitly")) return 1;
     click(finish); settle();
-    if (!check(panel->property("selected").toInt()==-1 && !details->isVisible() && editor.retouches().size()==2,
+    if (!check(panel->property("selected").toInt()==-1 && !details->isVisible() && editor.retouchControls()->items().size()==2,
                "finishing releases the viewport without deleting the correction")) return 1;
 
     // A retouch can be hidden, chosen and removed from its row.
@@ -265,17 +265,17 @@ int main(int argc, char **argv)
     settle();
     if (!check(panel->property("selected").toInt() == 0, "a row selects its retouch")) return 1;
     click(named(panel, QStringLiteral("retouchVisible_0")));
-    if (!check(!editor.retouches().at(0).toMap().value(QStringLiteral("visible")).toBool(), "a row's box hides it")) return 1;
+    if (!check(!editor.retouchControls()->items().at(0).toMap().value(QStringLiteral("visible")).toBool(), "a row's box hides it")) return 1;
     if (!check(waitFor([&] { return !editor.busy(); }), "it renders")) return 1;
     settle();
     if (!check(qRed(provider.image().pixel(provider.image().width() / 2, provider.image().height() / 2)) > 200, "and the spot is back")) return 1;
 
     click(named(panel, QStringLiteral("retouchRemove_1")));
     settle();
-    if (!check(editor.retouches().size() == 1 && panel->property("selected").toInt() == 0, "a removal falls back on what exists")) return 1;
+    if (!check(editor.retouchControls()->items().size() == 1 && panel->property("selected").toInt() == 0, "a removal falls back on what exists")) return 1;
     click(named(panel, QStringLiteral("retouchRemove_0")));
     settle();
-    if (!check(editor.retouches().isEmpty() && !details->isVisible(), "nothing left, nothing in hand")) return 1;
+    if (!check(editor.retouchControls()->items().isEmpty() && !details->isVisible(), "nothing left, nothing in hand")) return 1;
     if (!check(waitFor([&] { return !editor.busy(); }), "the preview settles at the end")) return 1;
 
     click(heal); settle();
@@ -283,7 +283,7 @@ int main(int argc, char **argv)
     if (!check(waitFor([&] { return !editor.busy(); }) && panel->property("placingSource").toBool(),
                "the corrector offers the same guided source workflow")) return 1;
     click(finish); settle();
-    if (!check(!panel->property("placingSource").toBool() && editor.retouches().size()==1,
+    if (!check(!panel->property("placingSource").toBool() && editor.retouchControls()->items().size()==1,
                "finishing source picking keeps the suggested correction")) return 1;
 
     // Choosing an object (B6) without the detection model: refused, and the panel says why.
@@ -294,7 +294,7 @@ int main(int argc, char **argv)
     click(fromObject); settle();
     if (!check(!panel->property("objectPicking").toBool() && objectBox->isVisible() &&
                objectHint->property("text").toString().contains(QStringLiteral("préférences")) &&
-               editor.retouches().size() == 1, "without the model, a retouch from an object is refused with the reason")) return 1;
+               editor.retouchControls()->items().size() == 1, "without the model, a retouch from an object is refused with the reason")) return 1;
     click(named(panel, QStringLiteral("retouchObjectCancel"))); settle();
     if (!check(!objectBox->isVisible(), "the reason can be dismissed")) return 1;
 

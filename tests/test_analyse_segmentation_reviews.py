@@ -1,5 +1,3 @@
-from optional_dependencies import require
-require('psutil')
 import json
 from pathlib import Path
 import unittest

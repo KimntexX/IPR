@@ -47,10 +47,11 @@ recompilé localement. Les traductions restent sur le chantier documentaire déd
 
 #### IHM-CONN-017 — onglet Retouche (B3)
 
-Le moteur expose sur `editor` : `retouches` (genre, visibilité, opacité, nombre de coups, source,
-centre), `addRetouch(genre)`, `removeRetouch`, `setRetouchVisible`, `setRetouchOpacity`,
-`setRetouchSource(retouche, décalageX, décalageY)`, `addRetouchStroke(retouche, points, taille,
-contour)`, `retouchOverlay`. `MaskOverlay` reçoit un genre `point` pour la poignée de la source.
+Le moteur expose `editor.retouchControls` (`RetouchControls`, palier E5 du cadenceur, 30 novembre
+2026) : `items` (genre, visibilité, opacité, nombre de coups, source, centre), `add(genre)`,
+`remove`, `setVisible`, `setOpacity`, `setSource(retouche, décalageX, décalageY)`,
+`addStroke(retouche, points, taille, contour)`, `setObjectMargin`, `overlay`. La sélection d'un
+objet par clics reste sur `editor` (`beginObjectRetouch`, `addObjectSelectionClick`…). `MaskOverlay` reçoit un genre `point` pour la poignée de la source.
 Une retouche sans effet est signalée par `statusMessage`.
 
 #### IHM-CONN-016 — mode Panorama de l'onglet Assembler (B8)
@@ -61,13 +62,14 @@ annulation, export et réouverture sont ceux de l'empilement. Le panneau ne calc
 
 #### IHM-CONN-015 — panneau Masques (B2)
 
-Le moteur expose sur `editor` : `localMasks` (masques, formes, valeurs), `addLocalMask(type)`,
-`removeLocalMask`, `duplicateLocalMask`, `setLocalMaskName`, `setLocalMaskVisible`,
-`setLocalMaskOpacity`, `setLocalMaskValue(masque, réglage, valeur)`,
-`addLocalMaskShape(masque, type, combinaison)`, `removeLocalMaskShape`,
-`setLocalMaskShape(masque, forme, champs)`, `addLocalMaskStroke(masque, forme, points, taille, contour, flux)`.
+Le moteur expose `editor.maskControls` (`MaskControls`, palier E5 du cadenceur, 30 novembre 2026) :
+`items` (masques, formes, valeurs), `add(type)`, `remove`, `duplicate`, `move(de, vers)`, `setName`,
+`setVisible`, `setOpacity`, `setValue(masque, réglage, valeur)`, `addShape(masque, type, combinaison)`,
+`removeShape`, `setShape(masque, forme, champs)`, `addStroke(masque, forme, points, taille, contour, flux)`,
+`setContour(masque, forme, points)`. L'affinage (`refineLocalMask`…) et la sélection d'objet restent
+sur `editor`.
 Coordonnées : canevas normalisé ; `MaskOverlay` passe de l'écran, recadré ou non, au canevas.
-`localMaskOverlay` montre la zone d'un masque dans l'aperçu, sans l'enregistrer ni l'exporter.
+`maskControls.overlay` montre la zone d'un masque dans l'aperçu, sans l'enregistrer ni l'exporter.
 
 #### IHM-CONN-014 — panneau Assembler (B7)
 
@@ -79,11 +81,11 @@ par `editor.loadImage`.
 
 #### IHM-CONN-013 — panneau Géométrie (B1)
 
-Le moteur expose sur `editor` : `geometry` (valeurs, taille du cadre, `hasCrop`,
-`identity`, `emptyZones`), `cropEditing`, `setGeometryValue(nom, valeur)`,
-`turnGeometry()`, `mirrorGeometry(horizontal)`, `setGeometryCrop(x, y, l, h)`,
-`setGeometryCropRatio(ratio)`, `setGeometryConstrain(actif)`, `resetGeometryCrop()`,
-`resetGeometry()`. L'onglet Géométrie met `cropEditing` à vrai : l'aperçu montre le
+Le moteur expose `editor.geometryControls` (`GeometryControls`, palier E5 du cadenceur,
+30 novembre 2026) : `values` (valeurs, taille du cadre, `hasCrop`, `identity`, `emptyZones`),
+`setValue(nom, valeur)`, `turn()`, `mirror(horizontal)`, `setCrop(x, y, l, h)`,
+`setCropRatio(ratio)`, `setConstrain(actif)`, `resetCrop()`, `reset()`,
+`proposeStraightening(mode)`. `cropEditing` reste sur `editor` : il cadre la vue, pas la recette. L'onglet Géométrie met `cropEditing` à vrai : l'aperçu montre le
 cadre entier ; un glissement du rectangle reste local et n'est envoyé qu'au relâchement.
 
 #### IHM-CONN-012 — historique des retouches (ADR-0021)

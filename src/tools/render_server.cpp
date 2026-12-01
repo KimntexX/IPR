@@ -1,3 +1,4 @@
+#include "ExportService.h"
 #include "TestRecipes.h"
 
 #include <QCoreApplication>
@@ -299,7 +300,7 @@ void render(Masters &masters, const QJsonObject &request)
         }
     }
     QString error;
-    const QImage image = ImageEditor::renderSrgb16(master.image, settings, &error);
+    const QImage image = ExportService::renderSrgb16(master.image, settings, &error);
     require(!image.isNull() && image.format() == QImage::Format_RGBA64, "Render failed: " + error);
     const int width = image.width(), height = image.height();
     std::vector<quint16> rgb(size_t(width) * size_t(height) * 3);
