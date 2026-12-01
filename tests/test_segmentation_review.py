@@ -1,5 +1,3 @@
-from optional_dependencies import require
-require('psutil')
 from contextlib import contextmanager, nullcontext
 import json
 from pathlib import Path
@@ -31,6 +29,9 @@ class FakeModel:
         return masks,np.array([.2,.8,.6]),np.zeros((3,4,4))
 
 
+# Free memory reported to the review in tests: the machine's must not decide the result.
+PLENTY=lambda: 64*1024**3
+
 @contextmanager
 def fixture():
     with tempfile.TemporaryDirectory() as directory:
@@ -44,18 +45,24 @@ def fixture():
             {'id':name,'image':str(image),'truth':str(refs/'mask.png'),'split':'development','diagnostic_target':name}
             for name in ['first','second']]}))
         checkpoint=root/'model.pt';checkpoint.write_bytes(b'fake local checkpoint')
-        service=Review(manifest,checkpoint,sha256(checkpoint),root/'predictions',FakeModel)
+        service=Review(manifest,checkpoint,sha256(checkpoint),root/'predictions',FakeModel,PLENTY)
         yield root,service
 
 
 class ReviewTests(unittest.TestCase):
+    def test_low_memory_refuses_the_analysis_before_loading(self):
+        with fixture() as (root,s):
+            low=Review(s.manifest,s.checkpoint,s.model_sha,root/'low-memory',FakeModel,lambda: 512*1024**2)
+            with self.assertRaises(MemoryError):low.prepare('first')
+            self.assertIsNone(low.model)
+
     def test_training_photo_without_truth_is_selectable_but_not_comparable(self):
         with fixture() as (root,s):
             data=json.loads(s.manifest.read_text())
             for case in data['cases']:
                 case.pop('truth');case['split']='train'
             s.manifest.write_text(json.dumps(data))
-            review=Review(s.manifest,s.checkpoint,s.model_sha,root/'corpus-trials',FakeModel)
+            review=Review(s.manifest,s.checkpoint,s.model_sha,root/'corpus-trials',FakeModel,PLENTY)
             a=review.prepare('first');b=review.predict(a['session'],[[.2,.2]],[1],1)
             self.assertFalse(review.describe()[0]['reference_available'])
             with self.assertRaisesRegex(ValueError,'Aucune référence'):review.compare(a['session'],b['result_id'],0)
