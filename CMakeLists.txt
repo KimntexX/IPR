@@ -219,6 +219,8 @@ set(IPR_ENGINE_SOURCES
     src/raw/CameraCharacterization.cpp
     src/raw/NoiseLaw.h
     src/raw/NoiseLaw.cpp
+    src/raw/NoiseQualification.h
+    src/raw/NoiseQualification.cpp
     src/raw/CfaNoiseStage.h
     src/raw/CfaNoiseStage.cpp
     src/raw/NeuralCfa.h
@@ -530,6 +532,11 @@ if(BUILD_TESTING)
     endfunction()
 
     ipr_add_test(colorPipelineTests tests/color_pipeline_test.cpp)
+    add_executable(noiseQualificationTests tests/noise_qualification_test.cpp)
+    target_link_libraries(noiseQualificationTests PRIVATE iprEngine)
+    add_test(NAME noiseQualificationTests COMMAND noiseQualificationTests
+             ${CMAKE_CURRENT_SOURCE_DIR}/tests/fixtures/noise-qualification-parity-v1.json)
+    set_tests_properties(noiseQualificationTests PROPERTIES LABELS "unit;noise" TIMEOUT 60)
     ipr_add_test(rec2020PipelineTests tests/rec2020_pipeline_test.cpp)
     set_tests_properties(rec2020PipelineTests PROPERTIES LABELS "unit;pipeline;colour" TIMEOUT 60)
     ipr_add_test(renderStageCacheTests tests/render_stage_cache_test.cpp)
