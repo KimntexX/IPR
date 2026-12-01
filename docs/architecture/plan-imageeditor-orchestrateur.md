@@ -63,7 +63,7 @@ Du plus sûr au plus délicat. Chaque palier est une fusion à part, sans aucun 
 | **E2** | Réglages par table : un seul accès par nom, à la place des 87 fonctions proches | Faible | Tests existants ; la table pilote aussi recette et clés. **Fait en partie**, voir ci-dessous |
 | **E3** | `ExportService` : export, lots, sélection | Moyen : tâches, annulation | Tests d'export et de lot ; fichiers identiques au bit près. **Fait**, voir ci-dessous |
 | **E4** | `RawSelection` : options, profils, statut | Moyen | `editorRawDevelopmentTests`, parité. **Fait**, voir ci-dessous |
-| **E5** | Panneaux `geometry`, `masks`, `retouch` en objets exposés | Moyen : **contrat QML** | Tests QML ; IHM-CONN à jour ; moteur puis QML sur branche enfant |
+| **E5** | Panneaux `geometry`, `masks`, `retouch` en objets exposés | Moyen : **contrat QML** | Tests QML ; IHM-CONN à jour ; moteur puis QML sur branche enfant. **Fait**, voir ci-dessous |
 | **E6** | `EditSession` : réglages, historique, compagnon | **Élevé** : au centre de tout | Tests d'historique et de restauration ; conversion `.ipr` intacte |
 | **E7** | `ImageSession` : chargement, proxy, préchargement | **Élevé** : concurrence, mémoire, latence d'ouverture | `editorImageCacheTests`, mesures d'ouverture, contrôles de ressources |
 | **E8** | Reste : façade, nettoyage, retrait de ce qui ne sert plus | Faible | Suite complète |
@@ -109,6 +109,16 @@ Branche `patch_editor_sequencer`, issue de `dev` au tag de la largeur de capteur
   invariant propre. L'éditeur garde le service neuronal, le mode signé de la session et le rechargement. `imageeditor.cpp` passe
   de 4 052 à 3 824 lignes ; `raw_selection_test` couvre empreintes, relocalisation, avertissements à l'ouverture, ressources
   modifiées écartées, options d'un fichier en arrière-plan, identité de cache et textes. Même parité de rendu, 30 états sur 30.
+- **E5 :** sur la branche enfant `patch_editor_panels`, en trois commits. Les commandes des panneaux Géométrie, Retouche et
+  Masques passent dans `GeometryControls`, `RetouchControls` et `MaskControls`, des `QObject` exposés au QML comme
+  `editor.stacking` : `editor.geometryControls`, `editor.retouchControls`, `editor.maskControls`. Chacun construit la valeur
+  suivante et la remet à l'éditeur par `PanelHost`, une interface courte : la recette, la taille de la photo, la source de
+  l'aperçu et les validations, qui gardent historique, sauvegarde et rendu dans l'éditeur. Le cadrage pendant l'édition du
+  recadrage (`cropEditing`), l'affinage des masques et la sélection d'objet par clics restent sur l'éditeur : ils pilotent la
+  vue ou des tâches sur l'aperçu, et suivront E7. Le contrat QML change ; le
+  [suivi des raccordements](suivi-raccordements-ihm.md) (IHM-CONN-013, 015, 017) est à jour. `imageeditor.cpp` passe de
+  3 824 à 3 442 lignes, l'en-tête de 179 à 148 propriétés et commandes exposées. Suite complète, 91 tests sur 91 ; au
+  démarrage de l'application, mêmes avertissements QML que `dev`.
 
 ## 4. Ce que ce plan débloque
 

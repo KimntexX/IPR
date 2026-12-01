@@ -183,14 +183,14 @@ int sequencerAudit(const QString &source)
     if (!check(save("neutral", "TIFF"), "neutral TIFF export"))
         return 2;
 
-    const int mask = editor.addLocalMask(QStringLiteral("radial"));
+    const int mask = editor.maskControls()->add(QStringLiteral("radial"));
     if (!check(mask >= 0 && settled(editor), "radial mask"))
         return 2;
-    editor.setLocalMaskShape(mask, 0, {{"center", QVariantList{0.43, 0.52}}, {"radiusX", 0.18}, {"radiusY", 0.15}});
-    editor.setLocalMaskValue(mask, QStringLiteral("exposure"), 0.7);
-    editor.setGeometryValue(QStringLiteral("rotation"), 11);
-    editor.setGeometryValue(QStringLiteral("vertical"), 12);
-    editor.setGeometryCrop(0.09, 0.08, 0.82, 0.84);
+    editor.maskControls()->setShape(mask, 0, {{"center", QVariantList{0.43, 0.52}}, {"radiusX", 0.18}, {"radiusY", 0.15}});
+    editor.maskControls()->setValue(mask, QStringLiteral("exposure"), 0.7);
+    editor.geometryControls()->setValue(QStringLiteral("rotation"), 11);
+    editor.geometryControls()->setValue(QStringLiteral("vertical"), 12);
+    editor.geometryControls()->setCrop(0.09, 0.08, 0.82, 0.84);
     if (!check(settled(editor) && preview(), "combined mask and geometry"))
         return 2;
     for (const QString &format : {QStringLiteral("TIFF"), QStringLiteral("PNG"), QStringLiteral("JPEG")})
@@ -334,23 +334,23 @@ int main(int argc, char **argv)
     ImageEditor editor(&provider, nullptr, nullptr, controlledMemory);
     if (!check(awaitLoad(editor, photo), "photo loads")) return 1;
     const QImage neutralPreview = provider.image();
-    if (!check(editor.geometry().value("identity").toBool() && editor.geometry().value("canvasWidth").toInt() == 120,
+    if (!check(editor.geometryControls()->values().value("identity").toBool() && editor.geometryControls()->values().value("canvasWidth").toInt() == 120,
                "a photo opens with a neutral geometry")) return 1;
     if (!check(neutralPreview.size() == QSize(120, 80), "the neutral preview has the photo's size")) return 1;
 
     // A quarter turn: the canvas, the preview and the original turn.
-    editor.turnGeometry();
+    editor.geometryControls()->turn();
     if (!check(settled(editor) && provider.image().size() == QSize(80, 120), "a turn swaps the preview's sides")) return 1;
     if (!check(provider.originalImage().size() == QSize(80, 120), "the original turns with it, to stay comparable")) return 1;
-    if (!check(editor.geometry().value("canvasWidth").toInt() == 80, "the panel reads the turned canvas")) return 1;
+    if (!check(editor.geometryControls()->values().value("canvasWidth").toInt() == 80, "the panel reads the turned canvas")) return 1;
     if (!check(editor.historySteps().size() == 2 && editor.canUndo(), "a turn is a history step")) return 1;
     editor.undo();
     if (!check(settled(editor) && provider.image() == neutralPreview, "undoing the turn gives the same preview back")) return 1;
-    if (!check(editor.geometry().value("identity").toBool(), "and the same geometry")) return 1;
+    if (!check(editor.geometryControls()->values().value("identity").toBool(), "and the same geometry")) return 1;
 
     // Within a gesture the original waits for the release: a drag stays fast.
     editor.beginAdjustmentGesture();
-    editor.turnGeometry();
+    editor.geometryControls()->turn();
     if (!check(settled(editor) && provider.image().size() == QSize(80, 120) &&
                provider.originalImage().size() == QSize(120, 80), "a gesture does not render the original")) return 1;
     editor.endAdjustmentGesture();
@@ -359,7 +359,7 @@ int main(int argc, char **argv)
     if (!check(settled(editor) && provider.originalImage().size() == QSize(120, 80), "and an undo follows")) return 1;
 
     // A crop: the preview shows it, the edit view shows the whole canvas.
-    editor.setGeometryCrop(0.25, 0.25, 0.5, 0.5);
+    editor.geometryControls()->setCrop(0.25, 0.25, 0.5, 0.5);
     if (!check(settled(editor) && provider.image().size() == QSize(60, 40), "the preview shows the crop")) return 1;
     if (!check(provider.originalImage().size() == QSize(60, 40), "the original shows the same frame")) return 1;
     const qsizetype stepsBeforeView = editor.historySteps().size();
@@ -371,23 +371,23 @@ int main(int argc, char **argv)
     if (!check(settled(editor) && provider.image().size() == QSize(60, 40), "leaving the edit view shows the crop again")) return 1;
 
     // A rotation leaves empty zones, reported to the panel and transparent.
-    editor.resetGeometryCrop();
-    editor.setGeometryValue(QStringLiteral("rotation"), 15);
-    if (!check(settled(editor) && editor.geometry().value("emptyZones").toBool(), "a rotation reports empty zones")) return 1;
+    editor.geometryControls()->resetCrop();
+    editor.geometryControls()->setValue(QStringLiteral("rotation"), 15);
+    if (!check(settled(editor) && editor.geometryControls()->values().value("emptyZones").toBool(), "a rotation reports empty zones")) return 1;
     const QImage rotated = provider.image();
     if (!check(rotated.size() == QSize(120, 80) && qAlpha(rotated.pixel(0, 0)) == 0, "they are transparent")) return 1;
     if (!check(qAlpha(rotated.pixel(60, 40)) == 255, "the image stays opaque")) return 1;
     if (!check(editor.histogram().size() == 4, "the histogram is computed")) return 1;
 
     // The constraint removes them by cropping, not by filling.
-    editor.setGeometryConstrain(true);
-    if (!check(settled(editor) && !editor.geometry().value("emptyZones").toBool() &&
-               editor.geometry().value("hasCrop").toBool(), "the constraint brings the crop on the image")) return 1;
+    editor.geometryControls()->setConstrain(true);
+    if (!check(settled(editor) && !editor.geometryControls()->values().value("emptyZones").toBool() &&
+               editor.geometryControls()->values().value("hasCrop").toBool(), "the constraint brings the crop on the image")) return 1;
     const QImage constrained = provider.image();
     if (!check(constrained.width() < 120 && qAlpha(constrained.pixel(0, 0)) == 255, "no empty corner remains")) return 1;
-    editor.setGeometryConstrain(false);
-    editor.resetGeometryCrop();
-    if (!check(settled(editor) && editor.geometry().value("emptyZones").toBool(), "without it the empty zones return")) return 1;
+    editor.geometryControls()->setConstrain(false);
+    editor.geometryControls()->resetCrop();
+    if (!check(settled(editor) && editor.geometryControls()->values().value("emptyZones").toBool(), "without it the empty zones return")) return 1;
 
     // Export: the formats with transparency keep it, the others say what they do.
     const QString png = QDir(directory.path()).filePath(QStringLiteral("out.png"));
@@ -403,7 +403,7 @@ int main(int argc, char **argv)
     if (!check(!jpegImage.isNull() && qRed(jpegImage.pixel(1, 1)) < 16 && qGreen(jpegImage.pixel(1, 1)) < 16,
                "and they are black, not repeated pixels")) return 1;
 
-    editor.setGeometryCrop(0.5, 0.5, 0.5, 0.5);
+    editor.geometryControls()->setCrop(0.5, 0.5, 0.5, 0.5);
     const QString tiff = QDir(directory.path()).filePath(QStringLiteral("crop.tif"));
     status = exported(editor, tiff, QStringLiteral("TIFF"));
     QImageReader reader(tiff);
@@ -415,59 +415,59 @@ int main(int argc, char **argv)
     const auto saved = Sidecar::read(photo);
     if (!check(saved && saved->settings.geometry.rotation == 15.f && saved->settings.geometry.cropWidth == 0.5,
                "the geometry is saved in the sidecar")) return 1;
-    if (!check(awaitLoad(editor, other) && editor.geometry().value("identity").toBool(),
+    if (!check(awaitLoad(editor, other) && editor.geometryControls()->values().value("identity").toBool(),
                "another photo has its own geometry")) return 1;
     editor.setAdjustment(QStringLiteral("contrast"), 30);
     if (!check(settled(editor), "the other photo renders")) return 1;
     editor.copyAdjustments();
-    if (!check(awaitLoad(editor, photo) && editor.geometry().value("rotation").toDouble() == 15,
+    if (!check(awaitLoad(editor, photo) && editor.geometryControls()->values().value("rotation").toDouble() == 15,
                "reopening a photo restores its geometry")) return 1;
     if (!check(provider.image().size() == QSize(60, 40), "and its crop")) return 1;
 
     // Pasting edits leaves the framing of the target.
     editor.pasteAdjustments();
-    if (!check(settled(editor) && editor.geometry().value("rotation").toDouble() == 15 &&
+    if (!check(settled(editor) && editor.geometryControls()->values().value("rotation").toDouble() == 15 &&
                editor.adjustmentValue(QStringLiteral("contrast")) == 30, "a paste keeps the target's framing")) return 1;
 
     // Removing a step of the history replays around the geometry.
-    editor.setGeometryValue(QStringLiteral("rotation"), 0);
+    editor.geometryControls()->setValue(QStringLiteral("rotation"), 0);
     if (!check(settled(editor), "the rotation is cleared")) return 1;
-    editor.resetGeometry();
-    if (!check(settled(editor) && editor.geometry().value("identity").toBool(), "the panel's reset clears everything")) return 1;
+    editor.geometryControls()->reset();
+    if (!check(settled(editor) && editor.geometryControls()->values().value("identity").toBool(), "the panel's reset clears everything")) return 1;
     if (!check(provider.image().size() == QSize(120, 80), "and the preview follows")) return 1;
 
     // Invalid values change nothing.
-    editor.setGeometryValue(QStringLiteral("rotation"), std::numeric_limits<double>::quiet_NaN());
-    editor.setGeometryValue(QStringLiteral("nothing"), 5);
-    editor.setGeometryCrop(std::numeric_limits<double>::quiet_NaN(), 0, 1, 1);
-    if (!check(editor.geometry().value("identity").toBool(), "invalid commands change nothing")) return 1;
-    editor.setGeometryValue(QStringLiteral("scale"), 1000);
-    if (!check(editor.geometry().value("scale").toInt() == 150, "values are bounded")) return 1;
+    editor.geometryControls()->setValue(QStringLiteral("rotation"), std::numeric_limits<double>::quiet_NaN());
+    editor.geometryControls()->setValue(QStringLiteral("nothing"), 5);
+    editor.geometryControls()->setCrop(std::numeric_limits<double>::quiet_NaN(), 0, 1, 1);
+    if (!check(editor.geometryControls()->values().value("identity").toBool(), "invalid commands change nothing")) return 1;
+    editor.geometryControls()->setValue(QStringLiteral("scale"), 1000);
+    if (!check(editor.geometryControls()->values().value("scale").toInt() == 150, "values are bounded")) return 1;
 
     // Straightening proposes from the photo's lines, and says why when it does not.
-    editor.setGeometryValue(QStringLiteral("scale"), 100);
+    editor.geometryControls()->setValue(QStringLiteral("scale"), 100);
     if (!check(settled(editor), "the scale is back")) return 1;
-    const QVariantMap before = editor.geometry();
+    const QVariantMap before = editor.geometryControls()->values();
     QString lastError;
     int errors = 0;
     QObject::connect(&editor, &ImageEditor::errorReported, &editor, [&](const QString &message) {
         ++errors;
         lastError = message;
     });
-    editor.proposeStraightening(QStringLiteral("level"));
+    editor.geometryControls()->proposeStraightening(QStringLiteral("level"));
     if (!check(errors == 1 && lastError == editor.statusMessage(), "a ramp has no line: refused, and reported")) return 1;
-    if (!check(editor.geometry() == before, "a refusal changes nothing")) return 1;
-    editor.proposeStraightening(QStringLiteral("level"));
+    if (!check(editor.geometryControls()->values() == before, "a refusal changes nothing")) return 1;
+    editor.geometryControls()->proposeStraightening(QStringLiteral("level"));
     if (!check(errors == 2, "each refused click is reported")) return 1;
     if (!check(editor.statusMessage().contains(QStringLiteral("aucune proposition")), "and it says so")) return 1;
-    editor.proposeStraightening(QStringLiteral("nothing"));
-    if (!check(editor.geometry() == before, "an unknown mode does nothing")) return 1;
+    editor.geometryControls()->proposeStraightening(QStringLiteral("nothing"));
+    if (!check(editor.geometryControls()->values() == before, "an unknown mode does nothing")) return 1;
     {
         ImageProvider emptyProvider;
         ImageEditor empty(&emptyProvider, nullptr, nullptr, controlledMemory);
         int emptyErrors = 0;
         QObject::connect(&empty, &ImageEditor::errorReported, &empty, [&] { ++emptyErrors; });
-        empty.proposeStraightening(QStringLiteral("level"));
+        empty.geometryControls()->proposeStraightening(QStringLiteral("level"));
         if (!check(emptyErrors == 1, "without a photo: reported")) return 1;
         if (!check(empty.statusMessage().contains(QStringLiteral("aucune proposition")), "and it says so")) return 1;
         empty.exportImage(QUrl::fromLocalFile(QStringLiteral("x.png")), QStringLiteral("PNG"), 90);
@@ -477,33 +477,33 @@ int main(int argc, char **argv)
     const QString horizon = writeHorizon(directory.path(), QStringLiteral("horizon.png"), 3.0);
     const QByteArray horizonBytes = bytesOf(horizon);
     if (!check(!horizon.isEmpty() && awaitLoad(editor, horizon), "the horizon loads")) return 1;
-    editor.setGeometryValue(QStringLiteral("scale"), 110);
+    editor.geometryControls()->setValue(QStringLiteral("scale"), 110);
     const int errorsBefore = errors;
-    editor.proposeStraightening(QStringLiteral("level"));
+    editor.geometryControls()->proposeStraightening(QStringLiteral("level"));
     if (!check(errors == errorsBefore, "a horizon gets a proposal, not an error")) return 1;
     if (!check(settled(editor), "the proposal renders")) return 1;
-    if (!check(std::abs(editor.geometry().value("rotation").toDouble() + 3.0) < 0.1, "the proposal levels it")) return 1;
-    if (!check(editor.geometry().value("scale").toInt() == 110, "the rest of the geometry stays")) return 1;
+    if (!check(std::abs(editor.geometryControls()->values().value("rotation").toDouble() + 3.0) < 0.1, "the proposal levels it")) return 1;
+    if (!check(editor.geometryControls()->values().value("scale").toInt() == 110, "the rest of the geometry stays")) return 1;
     if (!check(editor.statusMessage().contains(QStringLiteral("Redressement proposé")), "and it says what happened")) return 1;
     if (!check(bytesOf(horizon) == horizonBytes, "the horizon is never written")) return 1;
     for (const char *mode : {"vertical", "full"}) {
-        editor.resetGeometry();
+        editor.geometryControls()->reset();
         if (!check(settled(editor), "reset before a mode")) return 1;
-        editor.proposeStraightening(QString::fromLatin1(mode));
-        if (!check(settled(editor) && std::abs(editor.geometry().value("rotation").toDouble() + 3.0) < 0.1, mode)) return 1;
+        editor.geometryControls()->proposeStraightening(QString::fromLatin1(mode));
+        if (!check(settled(editor) && std::abs(editor.geometryControls()->values().value("rotation").toDouble() + 3.0) < 0.1, mode)) return 1;
     }
-    editor.resetGeometry();
+    editor.geometryControls()->reset();
     if (!check(settled(editor), "reset")) return 1;
 
     editor.beginAdjustmentGesture();
-    editor.setGeometryValue(QStringLiteral("rotation"), 11);
+    editor.geometryControls()->setValue(QStringLiteral("rotation"), 11);
     if (!check(editor.geometryPreviewActive() && settled(editor), "geometry gesture publishes a fast preview")) return 1;
     const auto displaySize = provider.image().size();
     editor.endAdjustmentGesture();
     if (!check(!editor.geometryPreviewActive() && settled(editor), "release restores normal rendering")) return 1;
     if (!check(provider.image().size() == displaySize, "fast geometry keeps displayed pixel dimensions stable")) return 1;
     editor.undo();
-    if (!check(settled(editor) && editor.geometry().value("rotation").toDouble()==0,
+    if (!check(settled(editor) && editor.geometryControls()->values().value("rotation").toDouble()==0,
                "geometry gesture has one history step")) return 1;
 
     if (!check(bytesOf(photo) == photoBytes, "the photo is never written")) return 1;

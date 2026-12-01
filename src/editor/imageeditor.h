@@ -8,6 +8,10 @@
 #include "EditHistory.h"
 #include "EditRecipe.h"
 #include "ExportService.h"
+#include "GeometryControls.h"
+#include "MaskControls.h"
+#include "PanelHost.h"
+#include "RetouchControls.h"
 #include "ToneCurve.h"
 #include "DecodedImageCache.h"
 #include "ImageCacheController.h"
@@ -86,7 +90,7 @@ private:
     QTimer m_refreshTimer;
 };
 
-class ImageEditor final : public QObject
+class ImageEditor final : public QObject, private PanelHost
 {
     Q_OBJECT
     Q_PROPERTY(QAbstractItemModel *imageModel READ imageModel CONSTANT)
@@ -98,6 +102,9 @@ class ImageEditor final : public QObject
     // The photo's camera or ISO has no qualified noise law: the network's is estimated from the photo.
     Q_PROPERTY(bool neuralNoiseLawEstimated READ neuralNoiseLawEstimated NOTIFY rawDevelopmentChanged)
     Q_PROPERTY(QObject *stacking READ stacking CONSTANT)
+    Q_PROPERTY(GeometryControls *geometryControls READ geometryControls CONSTANT)
+    Q_PROPERTY(RetouchControls *retouchControls READ retouchControls CONSTANT)
+    Q_PROPERTY(MaskControls *maskControls READ maskControls CONSTANT)
     Q_PROPERTY(QUrl folder READ folder NOTIFY folderChanged)
     Q_PROPERTY(QString imageSource READ imageSource NOTIFY previewChanged)
     Q_PROPERTY(bool embeddedPreview READ embeddedPreview NOTIFY previewChanged)
@@ -154,10 +161,7 @@ class ImageEditor final : public QObject
     Q_PROPERTY(QVariantList snapshots READ snapshots NOTIFY historyChanged)
     // Point colour: the picked points in picking order, each {colour (sRGB swatch of
     // its source), hue, saturation, luminance, variance, range}.
-    Q_PROPERTY(QVariantMap geometry READ geometry NOTIFY geometryChanged)
-    Q_PROPERTY(QVariantList localMasks READ localMasks NOTIFY localMasksChanged)
     // The zone of one mask in the preview (-1: none); never saved nor exported.
-    Q_PROPERTY(int localMaskOverlay READ localMaskOverlay WRITE setLocalMaskOverlay NOTIFY localMaskOverlayChanged)
     Q_PROPERTY(bool maskRefinementBusy READ maskRefinementBusy NOTIFY maskRefinementChanged)
     Q_PROPERTY(int maskRefinementPreview READ maskRefinementPreview NOTIFY maskRefinementChanged)
     Q_PROPERTY(QString maskRefinementMessage READ maskRefinementMessage NOTIFY maskRefinementChanged)
@@ -172,8 +176,6 @@ class ImageEditor final : public QObject
     Q_PROPERTY(bool objectSelectionHasProposal READ objectSelectionHasProposal NOTIFY objectSelectionChanged)
     Q_PROPERTY(int objectSelectionClicks READ objectSelectionClicks NOTIFY objectSelectionChanged)
     Q_PROPERTY(QString objectSelectionMessage READ objectSelectionMessage NOTIFY objectSelectionChanged)
-    Q_PROPERTY(QVariantList retouches READ retouches NOTIFY retouchesChanged)
-    Q_PROPERTY(int retouchOverlay READ retouchOverlay WRITE setRetouchOverlay NOTIFY retouchOverlayChanged)
     Q_PROPERTY(bool cropEditing READ cropEditing WRITE setCropEditing NOTIFY cropEditingChanged)
     Q_PROPERTY(QVariantList pointColors READ pointColors NOTIFY pointColorsChanged)
     // Range overlay of one point in the preview (-1: none); never saved nor exported.
@@ -378,41 +380,15 @@ public:
     Q_INVOKABLE void resetToneCurve(int channel);
     Q_INVOKABLE void resetToneCurves();
     Q_INVOKABLE void resetAdjustments();
-    // The geometry panel. Names: rotation, vertical, horizontal, aspect, scale, offsetX, offsetY.
-    QVariantMap geometry() const;
+    // The geometry panel's commands; the crop being edited shows the whole canvas.
+    GeometryControls *geometryControls() const { return m_geometryControls.get(); }
     bool cropEditing() const;
     void setCropEditing(bool editing);
-    Q_INVOKABLE void setGeometryValue(const QString &name, double value);
-    Q_INVOKABLE void turnGeometry();
-    Q_INVOKABLE void mirrorGeometry(bool horizontal);
-    Q_INVOKABLE void setGeometryCrop(double x, double y, double width, double height);
-    Q_INVOKABLE void setGeometryCropRatio(double ratio);
-    Q_INVOKABLE void setGeometryConstrain(bool constrain);
-    Q_INVOKABLE void resetGeometryCrop();
-    Q_INVOKABLE void resetGeometry();
-    // Proposes a rotation, and perspectives if the lines allow them, from the photo's straight
-    // lines: "level", "vertical" or "full". The result goes in the geometry, where it can be
-    // changed or undone; a refusal changes nothing and says why in the status.
-    Q_INVOKABLE void proposeStraightening(const QString &mode);
 
-    // The masks' panel. Coordinates: the normalized canvas (LocalAdjustments). Kinds: linear,
-    // radial, brush. Combinations: add, subtract, intersect. A bad index does nothing.
-    QVariantList localMasks() const;
-    int localMaskOverlay() const { return m_localMaskOverlay; }
-    QVariantList retouches() const;
-    int retouchOverlay() const { return m_retouchOverlay; }
-    void setRetouchOverlay(int retouch);
-    // kind: "remove", "heal" or "clone". Returns its index, -1 when refused.
-    Q_INVOKABLE int addRetouch(const QString &kind);
-    Q_INVOKABLE void removeRetouch(int retouch);
-    Q_INVOKABLE void setRetouchVisible(int retouch, bool visible);
-    Q_INVOKABLE void setRetouchOpacity(int retouch, double opacity);
-    // From a zone's pixel to its source, shares of the canvas's sides.
-    Q_INVOKABLE void setRetouchSource(int retouch, double shiftX, double shiftY);
-    // points: u, v, u, v..., on the normalized canvas.
-    Q_INVOKABLE void addRetouchStroke(int retouch, const QVariantList &points, double size, double feather);
-    // Widening of a retouch's object, a share of the canvas's long side.
-    Q_INVOKABLE void setRetouchObjectMargin(int retouch, double margin);
+    // The masks panel's commands; refining a mask stays here, below.
+    MaskControls *maskControls() const { return m_maskControls.get(); }
+    // The retouch panel's commands.
+    RetouchControls *retouchControls() const { return m_retouchControls.get(); }
     // Choosing an object by clicks (B6), with the detection model. A selection adds an object
     // shape to a mask (-1: a new mask), or makes a new retouch of that kind ("remove", "heal" or
     // "clone") whose zone is the object. Nothing changes before applyObjectSelection.
@@ -432,22 +408,6 @@ public:
     bool objectSelectionHasProposal() const { return bool(m_objectProposal); }
     int objectSelectionClicks() const { return int(m_objectClicks.size()); }
     QString objectSelectionMessage() const { return m_objectMessage; }
-    void setLocalMaskOverlay(int mask);
-    // The index of the new mask, -1 when it could not be added.
-    Q_INVOKABLE int addLocalMask(const QString &kind);
-    Q_INVOKABLE void removeLocalMask(int mask);
-    Q_INVOKABLE int duplicateLocalMask(int mask);
-    Q_INVOKABLE bool moveLocalMask(int from, int to);
-    Q_INVOKABLE void setLocalMaskName(int mask, const QString &name);
-    Q_INVOKABLE void setLocalMaskVisible(int mask, bool visible);
-    Q_INVOKABLE void setLocalMaskOpacity(int mask, double opacity);
-    Q_INVOKABLE void setLocalMaskValue(int mask, const QString &parameter, double value);
-    Q_INVOKABLE int addLocalMaskShape(int mask, const QString &kind, const QString &combine);
-    Q_INVOKABLE void removeLocalMaskShape(int mask, int shape);
-    Q_INVOKABLE void setLocalMaskShape(int mask, int shape, const QVariantMap &values);
-    // points: [x0, y0, x1, y1, ...] on the normalized canvas, a stroke as one history step.
-    Q_INVOKABLE void addLocalMaskStroke(int mask, int shape, const QVariantList &points, double size, double feather, double flow);
-    Q_INVOKABLE void setLocalMaskContour(int mask, int shape, const QVariantList &points);
     Q_INVOKABLE bool canRefineLocalMask(int mask) const;
     Q_INVOKABLE void refineLocalMask(int mask);
     Q_INVOKABLE bool applyLocalMaskRefinement();
@@ -485,13 +445,8 @@ signals:
     void toneCurvesReset();
     void adjustmentsReset(int temperatureKelvin, int tint);
     void pointColorsChanged();
-    void geometryChanged();
-    void localMasksChanged();
-    void localMaskOverlayChanged();
     void maskRefinementChanged();
     void objectSelectionChanged();
-    void retouchesChanged();
-    void retouchOverlayChanged();
     void cropEditingChanged();
     void pointColorOverlayChanged();
 
@@ -509,8 +464,8 @@ private:
         const ColorPipeline::WorkingImage &proxy, const ImageMetadata &metadata,
         std::shared_ptr<RawDecoder::DcpSource> dcpSource, QSize fullSize, bool imageIsProxy);
     DecodedImageCache::Entry retainedCurrentEntry() const;
-    void commitGeometry(Geometry::Settings next);
-    bool commitLocalMasks(LocalAdjustments::Masks next);
+    void commitGeometry(Geometry::Settings next) override;
+    bool commitLocalMasks(LocalAdjustments::Masks next) override;
     void finishLocalMaskRefinement();
     void refreshMaskRefinementPreview();
     enum class ObjectTarget { None, Mask, Retouch };
@@ -519,12 +474,17 @@ private:
     void answerObjectClicks();
     void finishObjectClicks();
     void clearObjectSelection();
-    bool commitRetouches(Retouch::Operations next);
+    bool commitRetouches(Retouch::Operations next) override;
     bool originalFramingStale() const;
     RawDecoder::Options developmentOptions() const;
     // The preview's source (edit proxy, or the image) and its pixel scale.
-    const ColorPipeline::WorkingImage &previewSource() const;
-    double previewPixelScale() const;
+    const ColorPipeline::WorkingImage &previewSource() const override;
+    double previewPixelScale() const override;
+    // PanelHost: the recipe and the photo the panels edit.
+    const Settings &recipe() const override { return m_settings; }
+    ipr::Size sourceSize() const override;
+    void overlayChanged() override;
+    void reportStatus(const QString &message) override { setStatusMessage(message); }
     // The cache identity of the open photo's development, with its neural stage when allowed.
     QString developmentKey(const QString &fileName, bool automaticWhiteBalance) const;
     void reloadRawDevelopment();
@@ -579,7 +539,7 @@ private:
     void setBusy(bool busy);
     void refreshBusyState();
     void setStatusMessage(const QString &message);
-    void reportError(const QString &message);
+    void reportError(const QString &message) override;
     // For what comes back at every render or save: once, until the message changes.
     void reportNewError(const QString &message);
     QString currentFileKey() const;
@@ -632,7 +592,9 @@ private:
     };
     std::shared_ptr<TaskResources> m_taskResources;
     std::unique_ptr<StackSession> m_stacking;
-    int m_localMaskOverlay = -1;
+    std::unique_ptr<GeometryControls> m_geometryControls;
+    std::unique_ptr<RetouchControls> m_retouchControls;
+    std::unique_ptr<MaskControls> m_maskControls;
     int m_maskRefinementTarget = -1;
     bool m_maskRefinementActive = false;
     quint64 m_maskRefinementGeneration = 0;
@@ -658,7 +620,6 @@ private:
     QFutureWatcher<ObjectSelection::Analysis> m_objectAnalysisWatcher;
     struct ObjectAnswer { std::shared_ptr<const ipr::Image> mask; QString error; };
     QFutureWatcher<ObjectAnswer> m_objectClickWatcher;
-    int m_retouchOverlay = -1;
     ImageCacheController &m_decodedImageCache;
     // Preview only; cleared with the image it belongs to.
     RenderStageCache &m_renderStageCache;

@@ -212,9 +212,9 @@ ApplicationWindow {
                 onMaskStrokeDrawn: (points) => (retouchView.visible ? retouchView : masksView).applyStroke(points)
                 onMaskObjectClicked: (x, y, positive) =>
                     (retouchView.visible ? retouchView : masksView).applyObjectClick(x, y, positive)
-                geometry: imageEditor.geometry
+                geometry: imageEditor.geometryControls.values
                 showGeometryGrid: geometryView.showGrid
-                onCropEdited: (x, y, width, height) => imageEditor.setGeometryCrop(x, y, width, height)
+                onCropEdited: (x, y, width, height) => imageEditor.geometryControls.setCrop(x, y, width, height)
                 onPointPicked: (x, y) => {
                     imageEditor.addPointColorAt(x, y)
                     settingsView.pointColorPicking = false

@@ -2,8 +2,8 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 
-// The Geometry tab: every value goes through the engine (ImageEditor::setGeometryValue
-// and its neighbours), which bounds it and answers through editor.geometry.
+// The Geometry tab: every value goes through the engine (GeometryControls::setValue
+// and its neighbours), which bounds it and answers through its values.
 Item {
     id: root
     objectName: "geometryPanel"
@@ -19,7 +19,8 @@ Item {
         || offsetXControl.pressed || offsetYControl.pressed
     readonly property bool showGrid: gridCheck.checked || transforming
     property bool syncing: false
-    readonly property var values: editor.geometry
+    readonly property var controls: editor.geometryControls
+    readonly property var values: controls.values
     readonly property var ratios: [
         { label: qsTr("Libre"), value: 0 },
         { label: qsTr("Original"), value: -1 },
@@ -64,19 +65,19 @@ Item {
 
     function sendCrop() {
         if (!syncing)
-            editor.setGeometryCrop(cropXControl.value / 100, cropYControl.value / 100,
-                                   cropWidthControl.value / 100, cropHeightControl.value / 100)
+            controls.setCrop(cropXControl.value / 100, cropYControl.value / 100,
+                             cropWidthControl.value / 100, cropHeightControl.value / 100)
     }
 
     function sendValue(name, value) {
         if (!syncing)
-            editor.setGeometryValue(name, value)
+            controls.setValue(name, value)
     }
 
     Component.onCompleted: reload()
     Connections {
-        target: root.editor
-        function onGeometryChanged() { root.reload() }
+        target: root.controls
+        function onChanged() { root.reload() }
     }
 
     // A titled group, always open: the panel shows whole, without folding.
@@ -140,7 +141,7 @@ Item {
                     text: qsTr("Pivoter de 90° à droite")
                     Layout.fillWidth: true
                     enabled: root.editor.hasImage
-                    onClicked: root.editor.turnGeometry()
+                    onClicked: root.controls.turn()
                 }
                 RowLayout {
                     Layout.fillWidth: true
@@ -150,7 +151,7 @@ Item {
                         Layout.fillWidth: true
                         Layout.preferredWidth: 1
                         enabled: root.editor.hasImage
-                        onClicked: root.editor.mirrorGeometry(true)
+                        onClicked: root.controls.mirror(true)
                     }
                     PreferenceButton {
                         objectName: "geometryMirrorVerticalButton"
@@ -158,7 +159,7 @@ Item {
                         Layout.fillWidth: true
                         Layout.preferredWidth: 1
                         enabled: root.editor.hasImage
-                        onClicked: root.editor.mirrorGeometry(false)
+                        onClicked: root.controls.mirror(false)
                     }
                 }
             }
@@ -178,7 +179,7 @@ Item {
                         Layout.fillWidth: true
                         Layout.preferredWidth: 1
                         enabled: root.editor.hasImage
-                        onClicked: root.editor.proposeStraightening("level")
+                        onClicked: root.controls.proposeStraightening("level")
                     }
                     PreferenceButton {
                         objectName: "geometryStraightenVerticalButton"
@@ -189,7 +190,7 @@ Item {
                         Layout.fillWidth: true
                         Layout.preferredWidth: 1
                         enabled: root.editor.hasImage
-                        onClicked: root.editor.proposeStraightening("vertical")
+                        onClicked: root.controls.proposeStraightening("vertical")
                     }
                     PreferenceButton {
                         objectName: "geometryStraightenFullButton"
@@ -200,7 +201,7 @@ Item {
                         Layout.fillWidth: true
                         Layout.preferredWidth: 1
                         enabled: root.editor.hasImage
-                        onClicked: root.editor.proposeStraightening("full")
+                        onClicked: root.controls.proposeStraightening("full")
                     }
                 }
             }
@@ -222,7 +223,7 @@ Item {
                         enabled: root.editor.hasImage
                         model: root.ratios
                         textRole: "label"
-                        onActivated: (index) => root.editor.setGeometryCropRatio(
+                        onActivated: (index) => root.controls.setCropRatio(
                             root.ratios[index].value < 0 ? root.originalRatio() : root.ratios[index].value)
                     }
                 }
@@ -287,7 +288,7 @@ Item {
                     textColor: root.textColor
                     Layout.fillWidth: true
                     enabled: root.editor.hasImage
-                    onToggled: root.editor.setGeometryConstrain(checked)
+                    onToggled: root.controls.setConstrain(checked)
                 }
                 SectionNote {
                     objectName: "geometryEmptyZonesNote"
@@ -299,7 +300,7 @@ Item {
                     text: qsTr("Réinitialiser le recadrage")
                     Layout.fillWidth: true
                     enabled: root.editor.hasImage && root.values.hasCrop === true
-                    onClicked: root.editor.resetGeometryCrop()
+                    onClicked: root.controls.resetCrop()
                 }
             }
 
@@ -400,7 +401,7 @@ Item {
                 text: qsTr("Réinitialiser la géométrie")
                 Layout.fillWidth: true
                 enabled: root.editor.hasImage && root.values.identity === false
-                onClicked: root.editor.resetGeometry()
+                onClicked: root.controls.reset()
             }
         }
     }
