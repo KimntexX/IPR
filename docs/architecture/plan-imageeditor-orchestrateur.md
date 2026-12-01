@@ -263,3 +263,27 @@ Pour E5, la sonde passe par `editor.geometryControls` et
 `editor.maskControls`. La substitution des appels a été vérifiée contre la
 sonde du commit E5 avant de reprendre les cas supplémentaires d'export et
 d'application à la sélection du commit `97d2d0d`.
+
+### 8.3. Rejeu du palier E6 — 1er décembre 2026
+
+Le candidat `db5117e` reprend E3 à E5 depuis `dev` (`5119733`).
+Le banc conserve les quatre RAW et la référence `708137c`, avec le même
+environnement GCC 13, Qt 6.8.3 et LibRaw 0.21.2 sous WSL. Le build utilise la
+sonde du candidat et le manifeste de normalisation identique à la référence.
+
+Les neuf tests ciblés passent. `editorHistoryTests` et `historyQmlTests`
+vérifient Annuler/Rétablir, les instantanés et l'historique restauré à la
+réouverture. `editSessionTests` vérifie la reprise d'un compagnon et
+l'enregistrement d'une étape lorsque la recette de lot diffère.
+`editorBatchTests` vérifie le collage et l'application à la sélection,
+notamment la conservation de la balance des blancs de la photo cible.
+Sur les RAW réels, la campagne d'export compare les empreintes des recettes
+et des historiques après l'application à la sélection. Le collage,
+Annuler/Rétablir et les instantanés sont couverts par les tests ciblés sur
+des images de test.
+
+Le rejeu retrouve à l'identique les 144 rendus, les 24 observations de
+l'éditeur et les huit contrôles d'export et d'application à la sélection.
+
+- [Rendus et observations de l'éditeur](../validation/raw/p3-sequencer-e6-parity-v001-20261201T175322Z.json)
+- [Exports et application à la sélection](../validation/raw/p3-sequencer-e6-export-v001-20261201T175322Z.json)
