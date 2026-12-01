@@ -65,7 +65,7 @@ Du plus sûr au plus délicat. Chaque palier est une fusion à part, sans aucun 
 | **E4** | `RawSelection` : options, profils, statut | Moyen | `editorRawDevelopmentTests`, parité. **Fait**, voir ci-dessous |
 | **E5** | Panneaux `geometry`, `masks`, `retouch` en objets exposés | Moyen : **contrat QML** | Tests QML ; IHM-CONN à jour ; moteur puis QML sur branche enfant. **Fait**, voir ci-dessous |
 | **E6** | `EditSession` : réglages, historique, compagnon | **Élevé** : au centre de tout | Tests d'historique et de restauration ; conversion `.ipr` intacte. **Fait**, voir ci-dessous |
-| **E7** | `ImageSession` : chargement, proxy, préchargement | **Élevé** : concurrence, mémoire, latence d'ouverture | `editorImageCacheTests`, mesures d'ouverture, contrôles de ressources |
+| **E7** | `ImageSession` : chargement, proxy, préchargement | **Élevé** : concurrence, mémoire, latence d'ouverture | `editorImageCacheTests`, mesures d'ouverture, contrôles de ressources. **Fait en partie**, voir ci-dessous |
 | **E8** | Reste : façade, nettoyage, retrait de ce qui ne sert plus | Faible | Suite complète |
 
 **E1 d'abord, parce qu'il a le plus de valeur** : c'est lui qui ouvre les trois chantiers suivants.
@@ -136,6 +136,21 @@ par l'utilisateur. E6 reprend sur `patch_editor_sequencer`.
   l'historique, l'étape d'une application par lot, gestes et restaurations, la liste des étapes et des instantanés, et le
   collage. Suite complète, 95 tests sur 95. `imageeditor.cpp` passe à 3 398 lignes : le volume restant tient au
   chargement, au rendu et au constructeur, qui relèvent d'E7.
+- **E7, en trois temps.** Le nom prévu, `ImageSession`, cède la place à deux pièces.
+  - `ImageLoading`, des fonctions libres, porte le travail des tâches : le type du résultat d'un chargement, le décodage
+    avec les statistiques de tons partagées, la vérification des profils d'une entrée de cache, ce qu'une photo laisse
+    au cache, les corps des tâches de chargement (préchargement repris, cache, profil seul ou fichier entier), de
+    préchargement et de développement sans réseau pour la comparaison avant/après. Les outils l'appellent directement.
+  - `Prefetcher`, un `QObject`, porte la planification du préchargement : file des voisines, minuterie, tâche
+    surveillée, générations qui écartent un résultat annulé, pause sous pression mémoire et reprise par l'ouverture de la
+    même photo. L'éditeur lui fournit le cache, une fonction qui soumet la tâche et son état de disponibilité.
+
+  **Reste dans l'éditeur**, faute d'un découpage sans risque à ce stade : l'enchaînement de l'ouverture
+  (`beginLoad`, `applyLoadedImage`, révisions, aperçu intégré au RAW, publication de l'original) et le constructeur
+  qui raccorde les tâches. Ils lisent et écrivent l'état du rendu, du détail et des panneaux ; les séparer demande
+  d'abord de sortir le rendu, à traiter avec E8. `image_loading_test` et `prefetcher_test` couvrent les nouvelles
+  pièces ; suite complète, 97 tests sur 97 ; serveur de rendu identique au bit près sur 30 états. `imageeditor.cpp`
+  passe à 3 180 lignes.
 
 ## 4. Ce que ce plan débloque
 
