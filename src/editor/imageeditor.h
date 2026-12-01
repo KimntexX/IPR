@@ -12,6 +12,7 @@
 #include "ImageLoading.h"
 #include "MaskControls.h"
 #include "PanelHost.h"
+#include "Prefetcher.h"
 #include "RetouchControls.h"
 #include "ToneCurve.h"
 #include "DecodedImageCache.h"
@@ -518,8 +519,6 @@ private:
     void releaseFarTiles();
     void restoreBeforeEmbeddedPreview();
     void schedulePrefetch();
-    void startPrefetch();
-    void cancelPrefetch();
     void setBusy(bool busy);
     void refreshBusyState();
     void setStatusMessage(const QString &message);
@@ -674,15 +673,7 @@ private:
     int m_batchExportDone = 0;
     int m_batchExportTotal = 0;
     QFutureWatcher<LoadResult> m_loadWatcher;
-    QFutureWatcher<LoadResult> m_prefetchWatcher;
-    QTimer m_prefetchTimer;
-    QStringList m_prefetchQueue;
-    QString m_prefetchFile;
-    bool m_prefetchTaskActive = false;
-    std::shared_ptr<LoadResult> m_prefetchTransfer;
-    bool m_prefetchSuspended = false;
-    quint64 m_prefetchGeneration = 0, m_activePrefetchGeneration = 0;
-    std::shared_ptr<std::atomic_bool> m_prefetchCancel;
+    std::unique_ptr<Prefetcher> m_prefetch;   // the neighbours developed in advance
     std::shared_ptr<std::atomic_bool> m_loadCancel;
     // One thread per channel: the tasks mostly wait for memory or run the modules'
     // own parallel loops, and none must queue behind another's wait. Closing waits a

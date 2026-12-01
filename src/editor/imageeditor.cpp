@@ -280,9 +280,17 @@ ImageEditor::ImageEditor(ImageProvider *provider,
         m_originalImageSource.clear();   // the original is rendered again from it
         scheduleRender();
     });
-    m_prefetchTimer.setSingleShot(true);
-    m_prefetchTimer.setInterval(250);
-    connect(&m_prefetchTimer, &QTimer::timeout, this, &ImageEditor::startPrefetch);
+    m_prefetch = std::make_unique<Prefetcher>(
+        m_decodedImageCache,
+        [this](const QString &file, const ImageCacheController::CancelToken &cancel,
+               const std::shared_ptr<LoadResult> &transfer) {
+            return m_tasks.submit<LoadResult>(
+                QStringLiteral("prefetch"), Tasks::Priority::Background,
+                [file, cancel, resources = m_taskResources, transfer](Tasks::Context &) {
+                    return ImageLoading::prefetch(file, cancel, resources->cache, transfer);
+                }).future;
+        },
+        [this] { return !busy(); });
     connect(&m_imageModel, &ImageListModel::entriesRemoved, this, [this](const QStringList &files) {
         bool deselected = false;
         for (const QString &file : files) {
@@ -315,24 +323,10 @@ ImageEditor::ImageEditor(ImageProvider *provider,
             m_memoryWaitMessage.clear();
         }
         if (stats.pressure) {
-            cancelPrefetch(); m_prefetchSuspended = true;
-        } else if (m_prefetchSuspended && !busy()) {
-            m_prefetchSuspended = false; schedulePrefetch();
+            m_prefetch->suspend();
+        } else if (m_prefetch->suspended() && !busy()) {
+            m_prefetch->resume(); schedulePrefetch();
         }
-    });
-    connect(&m_prefetchWatcher, &QFutureWatcher<LoadResult>::finished, this, [this] {
-        LoadResult loaded;
-        try { loaded = Tasks::takeResult(m_prefetchWatcher.future()); } catch (...) { /* speculative result discarded */ }
-        m_prefetchTaskActive = false;
-        m_prefetchTransfer.reset();
-        if (m_activePrefetchGeneration == m_prefetchGeneration && m_prefetchCancel &&
-            !m_prefetchCancel->load() && !loaded.image.isNull()) {
-            const QSize fullSize = loaded.proxyOnly ? loaded.fullSize
-                : QSize(loaded.image.linearRgba.width(), loaded.image.linearRgba.height());
-            m_decodedImageCache.insert(loaded.cacheKey, ImageLoading::retainedEntry(loaded.image, loaded.editProxy,
-                loaded.metadata, loaded.dcpSource, fullSize, loaded.proxyOnly));
-        }
-        if (!m_prefetchQueue.isEmpty() && !busy()) m_prefetchTimer.start();
     });
     m_renderDebounce.setSingleShot(true);
     m_renderDebounce.setInterval(80);
@@ -512,7 +506,7 @@ ImageEditor::ImageEditor(ImageProvider *provider,
 
 ImageEditor::~ImageEditor()
 {
-    cancelPrefetch();
+    m_prefetch->cancel();
     if (m_loadCancel) m_loadCancel->store(true);
     if (m_beforeCancel) m_beforeCancel->store(true);
     if (m_batchExportCancel) m_batchExportCancel->store(true);
@@ -1123,7 +1117,7 @@ void ImageEditor::exportSelection(const QUrl &folder, const QString &format, int
     m_batchExportDone = 0;
     m_batchExportTotal = int(files.size());
     m_batchExportCancel = std::make_shared<std::atomic_bool>(false);
-    cancelPrefetch();
+    m_prefetch->cancel();
     setStatusMessage(tr("Export par lot : 0 / %1…").arg(m_batchExportTotal));
     m_batchExportWatcher.setFuture(m_tasks.submit<BatchResult>(
         QStringLiteral("batchExport"), Tasks::Priority::Foreground,
@@ -1316,7 +1310,7 @@ void ImageEditor::loadImage(const QUrl &fileUrl)
     if (m_loadWatcher.isRunning()) {
         m_queuedFile = fileUrl; // Coalesce navigation; never replace a running watcher's future.
         if (m_loadCancel) m_loadCancel->store(true);
-        cancelPrefetch();
+        m_prefetch->cancel();
         return;
     }
 
@@ -1411,7 +1405,7 @@ void ImageEditor::setNeuralDenoisePreferences(bool enabled, const QString &model
     m_neuralReason.clear();
     m_neuralAllowed = enabled;
     // Permission changes availability only, never the current photo or its recipe.
-    if (enabled) { cancelPrefetch(); neuralService(); }
+    if (enabled) { m_prefetch->cancel(); neuralService(); }
     emit rawDevelopmentChanged();
 }
 
@@ -1805,7 +1799,7 @@ void ImageEditor::refineLocalMask(int mask)
 {
     if (m_maskRefinementActive || maskRefinementPreview() >= 0 || !canRefineLocalMask(mask))
         return;
-    cancelPrefetch();
+    m_prefetch->cancel();
     m_maskRefinementTarget = mask;
     m_maskRefinementGeneration = m_sourceGeneration;
     m_maskRefinementBase = m_edit.settings().localMasks[size_t(mask)];
@@ -1946,7 +1940,7 @@ bool ImageEditor::startObjectSelection(ObjectTarget target, const Geometry::Sett
         return false;
     }
     cancelLocalMaskRefinement();
-    cancelPrefetch();
+    m_prefetch->cancel();
     m_objectTarget = target;
     m_objectFrame = frame;
     m_objectGeneration = m_sourceGeneration;
@@ -2245,7 +2239,7 @@ void ImageEditor::exportImage(const QUrl &target, const QString &format, int qua
     const RawDecoder::Options options = developmentOptions();
     setBusy(true);
     setStatusMessage(rebuild ? tr("Export en cours : reconstruction pleine résolution…") : tr("Export en cours…"));
-    cancelPrefetch();
+    m_prefetch->cancel();
     // The full master again, decoded with the current development options (not cancellable).
     ExportService::Decoder decodeMaster;
     if (rebuild)
@@ -2692,11 +2686,10 @@ void ImageEditor::beginLoad(const QString &fileName, const QString &extension,
 {
     cancelLocalMaskRefinement();
     cancelObjectSelection();
-    const bool promotePrefetch = freshOpen && m_prefetchTaskActive && m_prefetchFile == fileName &&
-        m_prefetchCancel && !m_prefetchCancel->load();
-    if (promotePrefetch) {
-        ++m_prefetchGeneration; m_prefetchQueue.clear(); m_prefetchTimer.stop();
-    } else cancelPrefetch();
+    // A fresh opening of the photo being prefetched takes its development over.
+    Prefetcher::Handover prefetched{m_prefetch->future(), nullptr};
+    if (freshOpen) prefetched = m_prefetch->handOver(fileName);
+    else m_prefetch->cancel();
     // Keep only a shallow reference in the LRU cache, then drop the editor's
     // references before a potentially large new decode starts. A rendering or
     // export already in flight owns its own shallow reference until completion.
@@ -2784,7 +2777,7 @@ void ImageEditor::beginLoad(const QString &fileName, const QString &extension,
     options.retainedDcpSource = std::make_shared<RawDecoder::DcpSource>();
     const auto key = m_currentCacheKey;
     ImageLoading::Request request{fileName, automaticWhiteBalance, options, source, key, cancel,
-                                  m_prefetchWatcher.future(), promotePrefetch ? m_prefetchTransfer : nullptr};
+                                  prefetched.future, prefetched.transfer};
     m_loadWatcher.setFuture(m_tasks.submit<LoadResult>(
         QStringLiteral("load"), Tasks::Priority::Interactive,
         [request = std::move(request), resources = m_taskResources](Tasks::Context &) mutable {
@@ -2960,7 +2953,7 @@ void ImageEditor::scheduleRender()
 {
     if (m_original.isNull())
         return;
-    cancelPrefetch();
+    m_prefetch->cancel();
     ++m_requestedRevision;
     m_renderDebounce.start();
     // Pending work is busy too: otherwise a completed RAW worker briefly
@@ -3169,44 +3162,11 @@ void ImageEditor::dropBeforeDevelopment()
     m_beforeKey.clear();
 }
 
-void ImageEditor::cancelPrefetch()
-{
-    ++m_prefetchGeneration;
-    if (m_prefetchCancel) m_prefetchCancel->store(true);
-    m_prefetchTimer.stop();
-    m_prefetchQueue.clear();
-}
-
 void ImageEditor::schedulePrefetch()
 {
-    if (m_neuralAllowed) { cancelPrefetch(); return; }
+    if (m_neuralAllowed) { m_prefetch->cancel(); return; }
     if (busy() || !hasImage() || !m_currentFile.isLocalFile()) return;
-    const auto files = m_imageModel.localFiles(0, m_imageModel.count() - 1);
-    const int index = files.indexOf(m_currentFile.toLocalFile());
-    if (index < 0) return;
-    m_prefetchQueue.clear();
-    if (index + 1 < files.size()) m_prefetchQueue.append(files[index + 1]);
-    if (index > 0) m_prefetchQueue.append(files[index - 1]);
-    if (!m_prefetchQueue.isEmpty()) m_prefetchTimer.start();
-}
-
-void ImageEditor::startPrefetch()
-{
-    if (busy() || m_prefetchTaskActive || m_prefetchQueue.isEmpty() ||
-        m_decodedImageCache.statistics().pressure) return;
-    const auto file = m_prefetchQueue.takeFirst();
-    m_prefetchFile = file;
-    m_prefetchTaskActive = true;
-    m_activePrefetchGeneration = m_prefetchGeneration;
-    m_prefetchCancel = std::make_shared<std::atomic_bool>(false);
-    m_prefetchTransfer = std::make_shared<LoadResult>();
-    const auto transfer = m_prefetchTransfer;
-    const auto cancel = m_prefetchCancel;
-    m_prefetchWatcher.setFuture(m_tasks.submit<LoadResult>(
-        QStringLiteral("prefetch"), Tasks::Priority::Background,
-        [file, cancel, resources = m_taskResources, transfer](Tasks::Context &) {
-            return ImageLoading::prefetch(file, cancel, resources->cache, transfer);
-        }).future);
+    m_prefetch->plan(m_imageModel.localFiles(0, m_imageModel.count() - 1), m_currentFile.toLocalFile());
 }
 
 void ImageEditor::setBusy(bool busy)
