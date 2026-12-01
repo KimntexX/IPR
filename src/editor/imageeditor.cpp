@@ -9,40 +9,25 @@
 #include "MaskAssets.h"
 #include "SegmentationModel.h"
 #include "ToneCurve.h"
-#include "ToneRecovery.h"
 #include "RawDecoder.h"
-#include "RawNormalization.h"
 #include "CameraProfileEngine.h"
 #include "imageprovider.h"
 #include "ThumbnailProvider.h"
-#include "Straightening.h"
 
-#include "Resize.h"
 #include "Pixels.h"
 
 #include <QDir>
 #include <QCryptographicHash>
 #include <QCoreApplication>
-#include <QDataStream>
 #include <QDateTime>
 #include <QLocale>
-#include <QFile>
 #include <QFileInfo>
-#include <QImageWriter>
-#include <QRegularExpression>
-#include <QSaveFile>
 #include <QScopeGuard>
-#include <QTemporaryFile>
-#include <QDebug>
 
 #include "Image.h"
-#include <tiffio.h>
 
 #include <algorithm>
-#include <cstdint>
 #include <cmath>
-#include <cstring>
-#include <limits>
 #include <optional>
 #include <utility>
 #include <QCborValue>
@@ -2892,51 +2877,6 @@ void ImageEditor::applyLoadedImage(LoadResult loaded)
               .arg(readyName, QDir::toNativeSeparators(MaskAssets::folder(m_currentFile.toLocalFile())))
         : tr("Image prête : %1").arg(readyName));
     scheduleRender();
-}
-
-void ImageEditor::releaseCurrentImage()
-{
-    cancelLocalMaskRefinement();
-    cancelObjectSelection();
-    const bool hadImage = !m_original.isNull();
-    const quint64 cacheSizeBefore = m_decodedImageCache.sizeBytes();
-    const qsizetype cacheCountBefore = m_decodedImageCache.count();
-    if (hadImage && !m_currentCacheKey.isEmpty()) {
-        m_decodedImageCache.insert(m_currentCacheKey, retainedCurrentEntry());
-    }
-
-    // release() drops this owner's reference immediately. It does not clone
-    // pixels and is safe while background workers retain their own ipr::Image.
-    m_original = {};
-    m_editProxy = {};
-    m_geometryProxy = {};
-    if (m_geometryGesture) { m_geometryGesture = false; emit geometryPreviewChanged(); }
-    dropBeforeDevelopment();
-    ++m_sourceGeneration;
-    dropDetail();
-    m_renderStageCache.clear();
-    m_sourceMetadata = {};
-    m_importProvenance = {};
-    m_importCapabilities = {};
-    m_importWarnings.clear();
-    m_dcpSource.reset();
-    m_masterIsProxy = false;
-    m_fullSize = {};
-    m_embeddedPreview = false;
-    m_restorePreview = m_restoreOriginal = QImage();
-    m_displayedFile.clear();
-    emit rawDevelopmentChanged();
-    m_currentCacheKey.clear();
-    m_imageSource.clear();
-    m_originalImageSource.clear();
-    m_provider->setImages({}, {});
-    emit previewChanged();
-
-    if (hadImage)
-        emit hasImageChanged();
-    if (cacheSizeBefore != m_decodedImageCache.sizeBytes() ||
-        cacheCountBefore != m_decodedImageCache.count())
-        emit decodedImageCacheChanged();
 }
 
 void ImageEditor::scheduleRender()

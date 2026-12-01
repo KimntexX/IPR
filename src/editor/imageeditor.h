@@ -2,7 +2,6 @@
 #define IPR_EDITOR_IMAGEEDITOR_H
 
 #include "ColorPipeline.h"
-#include "ImageExporter.h"
 #include "ImageImporter.h"
 #include "ColorMixer.h"
 #include "EditSession.h"
@@ -39,12 +38,10 @@
 #include <QUrl>
 #include <QVariantList>
 #include <QVariantMap>
-#include <QVector>
 #include <QSet>
 #include <QSize>
 #include <QStringList>
 
-#include <array>
 #include <atomic>
 #include <optional>
 
@@ -491,7 +488,6 @@ private:
     void batchExported();
     void exported();
     void loadFinished();
-    void releaseCurrentImage();
     void scheduleRender();
     void scheduleSidecarSave();
     bool saveCurrentSidecar();
