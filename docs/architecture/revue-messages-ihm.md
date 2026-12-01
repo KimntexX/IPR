@@ -17,6 +17,24 @@ Préférences RAW, Masques, Retouche, Assemblage et le bandeau d’ouverture aff
 
 Chaque remplacement conserve les paramètres Qt (`%1`, `%n`) et les pluriels. Les messages composés doivent être relus dans leur fenêtre après application.
 
+### Repères pour les contrôleurs E5 — 1er décembre 2026
+
+L'inventaire ci-dessous reste référencé sur `708137c`. Appliquer les propositions
+de redressement aux emplacements suivants sur le palier E5 (`7a0cf75`).
+
+| Entrée de l'inventaire | Emplacement dans E5 | Contexte Qt |
+| --- | --- | --- |
+| Image en cours de chargement | `src/editor/GeometryControls.cpp:110` | `GeometryControls` |
+| Trop peu de lignes pour la correction | `src/editor/GeometryControls.cpp:120` | `GeometryControls` |
+| Lignes incohérentes | `src/editor/GeometryControls.cpp:123` | `GeometryControls` |
+| Pas assez de lignes droites | `src/editor/GeometryControls.cpp:127` | `GeometryControls` |
+| Proposition de redressement et nombre de lignes | `src/editor/GeometryControls.cpp:131` | `GeometryControls` |
+
+Le nom généré « Masque %1 » vient de `src/editor/MaskControls.cpp:47` sous
+le contexte `MaskControls`. Conserver cette formulation. Le message sur
+les retouches laissées sans effet est émis par le rendu dans
+`src/editor/imageeditor.cpp:446` sous le contexte `ImageEditor`.
+
 ## Rendu, recettes et fichiers
 
 | Emplacement | Contexte | Texte actuel | Proposition | Action |
