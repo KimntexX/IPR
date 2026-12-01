@@ -64,7 +64,7 @@ Du plus sûr au plus délicat. Chaque palier est une fusion à part, sans aucun 
 | **E3** | `ExportService` : export, lots, sélection | Moyen : tâches, annulation | Tests d'export et de lot ; fichiers identiques au bit près. **Fait**, voir ci-dessous |
 | **E4** | `RawSelection` : options, profils, statut | Moyen | `editorRawDevelopmentTests`, parité. **Fait**, voir ci-dessous |
 | **E5** | Panneaux `geometry`, `masks`, `retouch` en objets exposés | Moyen : **contrat QML** | Tests QML ; IHM-CONN à jour ; moteur puis QML sur branche enfant. **Fait**, voir ci-dessous |
-| **E6** | `EditSession` : réglages, historique, compagnon | **Élevé** : au centre de tout | Tests d'historique et de restauration ; conversion `.ipr` intacte |
+| **E6** | `EditSession` : réglages, historique, compagnon | **Élevé** : au centre de tout | Tests d'historique et de restauration ; conversion `.ipr` intacte. **Fait**, voir ci-dessous |
 | **E7** | `ImageSession` : chargement, proxy, préchargement | **Élevé** : concurrence, mémoire, latence d'ouverture | `editorImageCacheTests`, mesures d'ouverture, contrôles de ressources |
 | **E8** | Reste : façade, nettoyage, retrait de ce qui ne sert plus | Faible | Suite complète |
 
@@ -119,6 +119,23 @@ Branche `patch_editor_sequencer`, issue de `dev` au tag de la largeur de capteur
   [suivi des raccordements](suivi-raccordements-ihm.md) (IHM-CONN-013, 015, 017) est à jour. `imageeditor.cpp` passe de
   3 824 à 3 442 lignes, l'en-tête de 179 à 148 propriétés et commandes exposées. Suite complète, 91 tests sur 91 ; au
   démarrage de l'application, mêmes avertissements QML que `dev`.
+
+### État au 1er décembre 2026
+
+E3 à E5 sont intégrés à `dev` (`5119733`), sans tag, après le rejeu du banc de Codex (section 8.2) et l'essai des panneaux
+par l'utilisateur. E6 reprend sur `patch_editor_sequencer`.
+
+- **E6 :** `EditSession` porte l'état d'édition de la photo ouverte : la recette, l'historique, le geste en cours, la
+  restauration d'une étape, la lecture seule d'un compagnon venu d'une version plus récente et le presse-papiers des
+  réglages. Elle porte aussi les règles qui allaient avec : une étape s'enregistre hors geste et hors restauration ; une
+  photo ouverte reprend sa recette et son historique, et une recette enregistrée hors historique (application à une
+  sélection) devient une étape ; un collage laisse à la photo son cadrage, ses masques, ses retouches et son mode de
+  balance. Cette dernière règle, `RecipeTransfer::ontoPhoto`, sert aussi à `ExportService::applyToFiles`, qui l'écrivait
+  une seconde fois. L'éditeur garde les signaux, le rendu, le redéveloppement et l'écriture du fichier. Le contrat QML ne
+  change pas. `edit_session_test` couvre l'ouverture avec ou sans compagnon, la lecture seule, la reprise de
+  l'historique, l'étape d'une application par lot, gestes et restaurations, la liste des étapes et des instantanés, et le
+  collage. Suite complète, 95 tests sur 95. `imageeditor.cpp` passe à 3 398 lignes : le volume restant tient au
+  chargement, au rendu et au constructeur, qui relèvent d'E7.
 
 ## 4. Ce que ce plan débloque
 

@@ -5,7 +5,7 @@
 #include "ImageExporter.h"
 #include "ImageImporter.h"
 #include "ColorMixer.h"
-#include "EditHistory.h"
+#include "EditSession.h"
 #include "EditRecipe.h"
 #include "ExportService.h"
 #include "GeometryControls.h"
@@ -279,7 +279,7 @@ public:
     QString opticalDevelopmentStatus() const;
     QString selectedCameraProfile() const { return m_raw.cameraProfile; }
     bool rawNormalizationEnabled() const { return m_raw.normalizationEnabled; }
-    bool automaticWhiteBalance() const { return m_settings.automaticWhiteBalance; }
+    bool automaticWhiteBalance() const { return m_edit.settings().automaticWhiteBalance; }
     QString rawNormalizationManifest() const;
     QString rawDevelopmentStatus() const;
     Q_INVOKABLE void setCameraProfile(const QString &path);
@@ -309,7 +309,7 @@ public:
     // other at full resolution, into a folder under unique names (name-IPR.ext).
     Q_INVOKABLE void exportSelection(const QUrl &folder, const QString &format, int quality);
     Q_INVOKABLE void cancelBatchExport();
-    bool hasCopiedAdjustments() const { return m_hasCopiedAdjustments; }
+    bool hasCopiedAdjustments() const { return m_edit.hasCopy(); }
     Q_INVOKABLE void copyAdjustments();
     Q_INVOKABLE void pasteAdjustments();
     Q_INVOKABLE void saveCurrentAdjustments();
@@ -326,18 +326,18 @@ public:
     Q_INVOKABLE void removeSnapshot(int index);
     // Applies a snapshot's recipe as a new step.
     Q_INVOKABLE void restoreSnapshot(int index);
-    bool canUndo() const { return m_history.canUndo(); }
-    bool canRedo() const { return m_history.canRedo(); }
-    QVariantList historySteps() const;
-    int historyPosition() const { return m_history.position(); }
-    QVariantList snapshots() const;
+    bool canUndo() const { return m_edit.history().canUndo(); }
+    bool canRedo() const { return m_edit.history().canRedo(); }
+    QVariantList historySteps() const { return m_edit.steps(); }
+    int historyPosition() const { return m_edit.history().position(); }
+    QVariantList snapshots() const { return m_edit.snapshots(); }
     Q_INVOKABLE int colorMixerValue(int band, int component) const;
     // Colour a mixer slider reaches at a value, for the UI tracks (ColorMixer::trackColour).
     Q_INVOKABLE QColor colorMixerTrackColor(int band, int component, int value) const;
     Q_INVOKABLE int colorGradingValue(int zone, int component) const;
     // Colour grading blending [0, 100] (default 50) and balance [-100, 100] (default 0).
-    Q_INVOKABLE int colorGradingBlending() const { return m_settings.gradingBlending; }
-    Q_INVOKABLE int colorGradingBalance() const { return m_settings.gradingBalance; }
+    Q_INVOKABLE int colorGradingBlending() const { return m_edit.settings().gradingBlending; }
+    Q_INVOKABLE int colorGradingBalance() const { return m_edit.settings().gradingBalance; }
     // Colour a grading zone gives at a hue and saturation, for the UI wheel and track
     // (ColorGrading::displayColour).
     Q_INVOKABLE QColor colorGradingDisplayColor(int zone, int hue, int saturation) const;
@@ -481,7 +481,7 @@ private:
     const ColorPipeline::WorkingImage &previewSource() const override;
     double previewPixelScale() const override;
     // PanelHost: the recipe and the photo the panels edit.
-    const Settings &recipe() const override { return m_settings; }
+    const Settings &recipe() const override { return m_edit.settings(); }
     ipr::Size sourceSize() const override;
     void overlayChanged() override;
     void reportStatus(const QString &message) override { setStatusMessage(message); }
@@ -572,11 +572,7 @@ private:
     // A recipe saved with an earlier model takes the installed one (same strength).
     void adoptInstalledNeuralModel();
     bool m_neuralModelUpdated = false;     // until the development reports it
-    bool m_sidecarReadOnly = false;        // the open image's .ipr comes from a newer IPR
-    EditHistory m_history;                 // of the open image, saved in its .ipr
-    bool m_inAdjustmentGesture = false;
     bool m_geometryGesture = false;
-    bool m_restoringHistory = false;
     RawDevelopment m_appliedRawDevelopment;
     bool m_appliedAutomaticWhiteBalance = false;
     std::shared_ptr<RawDecoder::DcpSource> m_dcpSource;
@@ -624,12 +620,8 @@ private:
     // Preview only; cleared with the image it belongs to.
     RenderStageCache &m_renderStageCache;
     QString m_currentCacheKey;
-    Settings m_settings;
+    EditSession m_edit;   // the open photo's recipe, history and companion state
     int m_pointColorOverlay = -1;
-    Settings m_copiedAdjustments;
-    int m_copiedNeuralStrength = 0;
-    QString m_copiedNeuralModelId;
-    bool m_hasCopiedAdjustments = false;
     QString m_imageSource;
     QString m_originalImageSource;
     Geometry::Settings m_originalGeometry;   // the framing the published original shows
@@ -697,7 +689,6 @@ private:
     bool m_batchExporting = false;
     int m_batchExportDone = 0;
     int m_batchExportTotal = 0;
-    bool m_copiedAsShot = false;
     QFutureWatcher<LoadResult> m_loadWatcher;
     QFutureWatcher<LoadResult> m_prefetchWatcher;
     QTimer m_prefetchTimer;

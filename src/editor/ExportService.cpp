@@ -1,5 +1,6 @@
 #include "ExportService.h"
 
+#include "EditSession.h"
 #include "ImageImporter.h"
 #include "Pixels.h"
 #include "RecipeCodec.h"
@@ -137,11 +138,7 @@ BatchResult applyToFiles(const QStringList &files, const Settings &settings, boo
             target.raw.normalizationEnabled = true;
         }
         // Retouches can be copied across cameras; RAW profiles cannot.
-        Settings copied = settings;
-        copied.geometry = target.settings.geometry;   // the framing belongs to each photo
-        copied.localMasks = target.settings.localMasks;   // and so do zones drawn on it
-        copied.retouches = target.settings.retouches;
-        copied.automaticWhiteBalance = target.settings.automaticWhiteBalance;
+        Settings copied = RecipeTransfer::ontoPhoto(settings, target.settings);
         if (target.settings.automaticWhiteBalance) {
             copied.temperature = target.settings.temperature;
             copied.tint = target.settings.tint;
