@@ -478,6 +478,19 @@ private:
     void beginLoad(const QString &fileName, const QString &extension,
                    bool automaticWhiteBalance, bool freshOpen);
     void applyLoadedImage(LoadResult loaded);
+    // What the editor does when its tasks and models report.
+    void embeddedPreviewReady();
+    void beforeDevelopmentReady();
+    void filesRemoved(const QStringList &files);
+    void memoryChanged();
+    void detailRendered();
+    void tileRendered();
+    void previewRendered();
+    void batchApplied();
+    void batchExportProgressed(int done);
+    void batchExported();
+    void exported();
+    void loadFinished();
     void releaseCurrentImage();
     void scheduleRender();
     void scheduleSidecarSave();
