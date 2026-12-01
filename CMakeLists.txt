@@ -184,6 +184,8 @@ set(IPR_ENGINE_SOURCES
     src/editor/RawSelection.h
     src/editor/RawSelection.cpp
     src/editor/RenderChain.h
+    src/editor/RenderJobs.h
+    src/editor/RenderJobs.cpp
     src/editor/RenderChain.cpp
     src/editor/DetailTiles.h
     src/editor/DetailTiles.cpp
@@ -664,6 +666,8 @@ if(BUILD_TESTING)
     ipr_add_test(exportServiceTests tests/export_service_test.cpp)
     ipr_add_test(imageLoadingTests tests/image_loading_test.cpp)
     ipr_add_test(prefetcherTests tests/prefetcher_test.cpp)
+    ipr_add_test(renderJobsTests tests/render_jobs_test.cpp)
+    set_tests_properties(renderJobsTests PROPERTIES LABELS "unit;render" TIMEOUT 120)
     set_tests_properties(prefetcherTests PROPERTIES LABELS "unit;cache" TIMEOUT 60)
     set_tests_properties(imageLoadingTests PROPERTIES LABELS "unit;cache" TIMEOUT 120)
     ipr_add_test(rawSelectionTests tests/raw_selection_test.cpp)

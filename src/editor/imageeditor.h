@@ -21,6 +21,7 @@
 #include "ObjectSelection.h"
 #include "DetailTiles.h"
 #include "RenderChain.h"
+#include "RenderJobs.h"
 #include "RenderStageCache.h"
 #include "RawDecoder.h"
 #include "RawSelection.h"
@@ -453,7 +454,7 @@ private:
     bool commitLocalMasks(LocalAdjustments::Masks next) override;
     void finishLocalMaskRefinement();
     void refreshMaskRefinementPreview();
-    enum class ObjectTarget { None, Mask, Retouch };
+    using ObjectTarget = RenderJobs::ObjectProposal::Target;
     bool startObjectSelection(ObjectTarget target, const Geometry::Settings &frame);
     void finishObjectAnalysis();
     void answerObjectClicks();
@@ -501,13 +502,6 @@ private:
     void startDetailRender();
     void dropDetail();
     // The tiles of the full-resolution view, for a recipe that renders by region.
-    struct TileRender
-    {
-        QImage image;
-        std::optional<RenderChain::WholeMeasures> measures;   // measured for this tile, to keep
-        std::optional<std::vector<float>> originalFloor;      // measured for an original tile, to keep
-        QString error;
-    };
     QByteArray originalTileKey() const;
     bool originalTiled() const;
     void startOriginalTile(const DetailTiles::Tile &tile, const QByteArray &key);
@@ -638,7 +632,7 @@ private:
     QByteArray m_tileFailedKey;
     DetailTiles::Tile m_tileRendering;
     QByteArray m_tileRenderingKey;
-    QFutureWatcher<TileRender> m_tileWatcher;
+    QFutureWatcher<RenderJobs::Tile> m_tileWatcher;
     bool m_tileRenderingOriginal = false;
     bool m_detailOriginalWanted = false;
     std::vector<DetailTiles::Tile> m_originalTiles;   // ready for m_originalTileKey's framing

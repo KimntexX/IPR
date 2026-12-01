@@ -355,8 +355,8 @@ ImageEditor::ImageEditor(ImageProvider *provider,
         emit detailChanged();
         refreshDetail();
     });
-    connect(&m_tileWatcher, &QFutureWatcher<TileRender>::finished, this, [this] {
-        TileRender rendered;
+    connect(&m_tileWatcher, &QFutureWatcher<RenderJobs::Tile>::finished, this, [this] {
+        RenderJobs::Tile rendered;
         try { rendered = Tasks::takeResult(m_tileWatcher.future()); }
         catch (...) { rendered.error = tr("ressources insuffisantes ou traitement interrompu"); }
         const QByteArray key = std::exchange(m_tileRenderingKey, QByteArray());
@@ -2348,13 +2348,7 @@ void ImageEditor::startDetailRender()
     m_detailWatcher.setFuture(m_tasks.submit<RenderChain::Preview>(
         QStringLiteral("detail"), Tasks::Priority::Foreground,
         [source, settings = m_edit.settings(), resources = m_taskResources](Tasks::Context &) {
-            ImageCacheController *controller = &resources->cache;
-            const auto admission = controller->acquire({}, SystemMemory::estimateProcessingPeak(
-                quint64(source->linearRgba.width()) * quint64(source->linearRgba.height())), false).takeResult();
-            if (!admission.reservation) { RenderChain::Preview result; result.error = admission.error; return result; }
-            const auto release = qScopeGuard([&] { controller->release(admission.reservation); });
-            // The export's render: full resolution, no stage cache, no overlay.
-            return RenderChain::preview(*source, settings, false, 1.0);
+            return RenderJobs::detail(*source, settings, resources->cache);
         }).future);
     emit detailChanged();
 }
@@ -2385,39 +2379,21 @@ QSize ImageEditor::detailSize() const
 {
     if (m_masterIsProxy || m_original.isNull())
         return {};
-    const ipr::Size canvas = Geometry::canvasSize(m_edit.settings().geometry, m_original.linearRgba.size());
-    const ipr::Recti crop = Geometry::hasCrop(m_edit.settings().geometry) ? Geometry::cropRect(m_edit.settings().geometry, canvas)
-                                                                   : ipr::Recti(0, 0, canvas.width, canvas.height);
+    const ipr::Recti crop = RenderJobs::detailCrop(m_edit.settings().geometry, m_original.linearRgba.size());
     return {crop.width, crop.height};
 }
 
 QVariantList ImageEditor::detailTiles() const
 {
-    QVariantList tiles;
-    const ipr::Size view(detailSize().width(), detailSize().height());
-    for (const DetailTiles::Tile &tile : m_tiles) {
-        const ipr::Recti rect = DetailTiles::rectOf(tile, view);
-        tiles.append(QVariantMap{{QStringLiteral("x"), rect.x}, {QStringLiteral("y"), rect.y},
-                                 {QStringLiteral("width"), rect.width}, {QStringLiteral("height"), rect.height},
-                                 {QStringLiteral("source"), QStringLiteral("image://editor/tile-%1-%2?revision=%3")
-                                      .arg(tile.column).arg(tile.row).arg(m_tileRevision)}});
-    }
-    return tiles;
+    return RenderJobs::tileList(m_tiles, ipr::Size(detailSize().width(), detailSize().height()), QStringLiteral("tile"),
+                                QStringLiteral("revision=%1").arg(m_tileRevision));
 }
 
 QVariantList ImageEditor::originalDetailTiles() const
 {
-    QVariantList tiles;
-    const ipr::Size view(detailSize().width(), detailSize().height());
-    for (const DetailTiles::Tile &tile : m_originalTiles) {
-        const ipr::Recti rect = DetailTiles::rectOf(tile, view);
-        tiles.append(QVariantMap{{QStringLiteral("x"), rect.x}, {QStringLiteral("y"), rect.y},
-                                 {QStringLiteral("width"), rect.width}, {QStringLiteral("height"), rect.height},
-                                 {QStringLiteral("source"), QStringLiteral("image://editor/otile-%1-%2?key=%3")
-                                      .arg(tile.column).arg(tile.row)
-                                      .arg(QString::fromLatin1(m_originalTileKey.toHex().left(16)))}});
-    }
-    return tiles;
+    return RenderJobs::tileList(m_originalTiles, ipr::Size(detailSize().width(), detailSize().height()),
+                                QStringLiteral("otile"),
+                                QStringLiteral("key=%1").arg(QString::fromLatin1(m_originalTileKey.toHex().left(16))));
 }
 
 void ImageEditor::setDetailOriginalWanted(bool wanted)
@@ -2460,9 +2436,7 @@ void ImageEditor::startOriginalTile(const DetailTiles::Tile &tile, const QByteAr
 {
     const QSize size = detailSize();
     const ipr::Size view(size.width(), size.height());
-    const ipr::Size canvas = Geometry::canvasSize(m_edit.settings().geometry, m_original.linearRgba.size());
-    const ipr::Recti crop = Geometry::hasCrop(m_edit.settings().geometry) ? Geometry::cropRect(m_edit.settings().geometry, canvas)
-                                                                   : ipr::Recti(0, 0, canvas.width, canvas.height);
+    const ipr::Recti crop = RenderJobs::detailCrop(m_edit.settings().geometry, m_original.linearRgba.size());
     const ipr::Recti region = DetailTiles::rectOf(tile, view) + crop.tl();
     std::optional<std::vector<float>> floor;
     if (m_originalFloorKey == key)
@@ -2471,24 +2445,10 @@ void ImageEditor::startOriginalTile(const DetailTiles::Tile &tile, const QByteAr
     m_tileRenderingKey = key;
     m_tileRenderingOriginal = true;
     const auto source = std::make_shared<const ColorPipeline::WorkingImage>(ColorPipeline::sharedCopy(m_original));
-    m_tileWatcher.setFuture(m_tasks.submit<TileRender>(
+    m_tileWatcher.setFuture(m_tasks.submit<RenderJobs::Tile>(
         QStringLiteral("detail-original-tile"), Tasks::Priority::Foreground,
         [source, geometry = m_edit.settings().geometry, region, floor](Tasks::Context &) {
-            TileRender result;
-            std::vector<float> used;
-            if (floor) {
-                used = *floor;
-            } else if (Geometry::resamples(geometry)) {
-                used = Geometry::warpFloor(ipr::withoutAlpha(source->linearRgba));
-                result.originalFloor = used;
-            }
-            const ColorPipeline::WorkingImage part = RenderChain::originalRegion(*source, geometry, region, used);
-            QString error;
-            if (!part.isNull())
-                result.image = ColorPipeline::toSrgb(part, ColorPipeline::OutputFormat::Preview8Bit, &error);
-            if (result.image.isNull())
-                result.error = error.isEmpty() ? QObject::tr("rendu de la tuile impossible") : error;
-            return result;
+            return RenderJobs::originalTile(*source, geometry, region, floor);
         }).future);
     emit detailChanged();
 }
@@ -2587,9 +2547,7 @@ void ImageEditor::scheduleTile()
         return;
     }
     // The tile in the canvas: the view is the crop.
-    const ipr::Size canvas = Geometry::canvasSize(m_edit.settings().geometry, m_original.linearRgba.size());
-    const ipr::Recti crop = Geometry::hasCrop(m_edit.settings().geometry) ? Geometry::cropRect(m_edit.settings().geometry, canvas)
-                                                                   : ipr::Recti(0, 0, canvas.width, canvas.height);
+    const ipr::Recti crop = RenderJobs::detailCrop(m_edit.settings().geometry, m_original.linearRgba.size());
     const ipr::Recti region = DetailTiles::rectOf(*next, view) + crop.tl();
     const QByteArray measuresKey = RenderChain::wholeMeasuresKey(m_edit.settings()) + '|' + QByteArray::number(m_sourceGeneration);
     std::optional<RenderChain::WholeMeasures> measures;
@@ -2598,26 +2556,10 @@ void ImageEditor::scheduleTile()
     m_tileRendering = *next;
     m_tileRenderingKey = key;
     const auto source = std::make_shared<const ColorPipeline::WorkingImage>(ColorPipeline::sharedCopy(m_original));
-    m_tileWatcher.setFuture(m_tasks.submit<TileRender>(
+    m_tileWatcher.setFuture(m_tasks.submit<RenderJobs::Tile>(
         QStringLiteral("detail-tile"), Tasks::Priority::Foreground,
         [source, settings = m_edit.settings(), region, measures](Tasks::Context &) {
-            TileRender result;
-            RenderChain::WholeMeasures used;
-            if (measures) {
-                used = *measures;
-            } else if (RenderChain::measureWhole(*source, settings, used)) {
-                result.measures = used;
-            } else {
-                result.error = QObject::tr("mesure de l'image entière impossible");
-                return result;
-            }
-            const ColorPipeline::WorkingImage part = RenderChain::workingRegion(*source, settings, region, used);
-            QString error;
-            if (!part.isNull())
-                result.image = ColorPipeline::toSrgb(part, ColorPipeline::OutputFormat::Preview8Bit, &error);
-            if (result.image.isNull())
-                result.error = error.isEmpty() ? QObject::tr("rendu de la tuile impossible") : error;
-            return result;
+            return RenderJobs::tile(*source, settings, region, measures);
         }).future);
     emit detailChanged();
 }
@@ -3010,42 +2952,11 @@ void ImageEditor::startRender()
     const auto canvas = Geometry::canvasSize(m_edit.settings().geometry, normal.linearRgba.size());
     const auto rectangle = Geometry::cropRect(m_edit.settings().geometry, canvas);
     const ipr::Size displaySize = m_cropEditing ? canvas : ipr::Size(rectangle.width, rectangle.height);
-    Settings settings = m_edit.settings();
     const int refinement = maskRefinementPreview();
-    if (refinement >= 0 && refinement < int(settings.localMasks.size())) {
-        LocalAdjustments::Shape shape;
-        shape.kind = LocalAdjustments::Kind::RasterCorrection;
-        shape.raster = m_maskRefinementCorrection;
-        settings.localMasks[size_t(refinement)].shapes.push_back(std::move(shape));
-    }
-    int objectMaskOverlay = -1, objectRetouchOverlay = -1;
-    if (m_objectProposal) {
-        // A name per proposal: the render's caches tell one proposal from the next.
-        const QString proposal = QStringLiteral("proposal-%1").arg(m_objectProposalSerial);
-        LocalAdjustments::Shape shape;
-        shape.kind = LocalAdjustments::Kind::Object;
-        shape.objectAsset = proposal;
-        shape.objectPixels = m_objectProposal;
-        if (m_objectTarget == ObjectTarget::Mask && m_objectMask >= 0 && m_objectMask < int(settings.localMasks.size())) {
-            settings.localMasks[size_t(m_objectMask)].shapes.push_back(std::move(shape));
-            objectMaskOverlay = m_objectMask;
-        } else if (m_objectTarget == ObjectTarget::Mask && m_objectMask < 0) {
-            LocalAdjustments::Mask created;   // no values yet: only its zone shows
-            created.frame = m_objectFrame;
-            created.shapes.push_back(std::move(shape));
-            settings.localMasks.push_back(std::move(created));
-            objectMaskOverlay = int(settings.localMasks.size()) - 1;
-        } else if (m_objectTarget == ObjectTarget::Retouch) {
-            Retouch::Operation operation;
-            operation.frame = m_objectFrame;
-            operation.kind = m_objectRetouchKind;
-            operation.visible = false;   // its zone shows; nothing is filled before it is applied
-            operation.objectAsset = proposal;
-            operation.objectPixels = m_objectProposal;
-            settings.retouches.push_back(std::move(operation));
-            objectRetouchOverlay = int(settings.retouches.size()) - 1;
-        }
-    }
+    const RenderJobs::Composed composed = RenderJobs::withTransientShapes(
+        m_edit.settings(), refinement, m_maskRefinementCorrection,
+        {m_objectTarget, m_objectProposal, m_objectProposalSerial, m_objectMask, m_objectFrame, m_objectRetouchKind});
+    const Settings &settings = composed.settings;
     // A point removed or replaced since the overlay was asked shows nothing.
     const int overlay = m_pointColorOverlay < int(std::min(settings.pointColor.count, PointColor::MaxPoints))
         ? m_pointColorOverlay : -1;
@@ -3060,19 +2971,15 @@ void ImageEditor::startRender()
         ? std::make_shared<const ColorPipeline::WorkingImage>(ColorPipeline::sharedCopy(m_beforeProxy)) : nullptr;
     m_activeRevision = m_requestedRevision;
     setBusy(true);
+    RenderJobs::PreviewRequest request{
+        sourceCopy, originalCopy, settings, includeOriginal, pixelScale, overlay,
+        refinement >= 0 ? refinement : composed.maskOverlay >= 0 ? composed.maskOverlay : m_maskControls->overlay(),
+        composed.retouchOverlay >= 0 ? composed.retouchOverlay : m_retouchControls->overlay(),
+        wholeCanvas, fastGeometry, displaySize};
     m_renderWatcher.setFuture(m_tasks.submit<RenderChain::Preview>(
         QStringLiteral("render"), Tasks::Priority::Interactive,
-        [sourceCopy, originalCopy, settings, includeOriginal, pixelScale, resources = m_taskResources, overlay,
-         maskOverlay = refinement >= 0 ? refinement : objectMaskOverlay >= 0 ? objectMaskOverlay : m_maskControls->overlay(),
-         retouchOverlay = objectRetouchOverlay >= 0 ? objectRetouchOverlay : m_retouchControls->overlay(), wholeCanvas, fastGeometry, displaySize](Tasks::Context &) {
-            ImageCacheController *controller = &resources->cache;
-            const auto admission = controller->acquire({}, SystemMemory::estimateProcessingPeak(
-                quint64(sourceCopy->linearRgba.width()) * quint64(sourceCopy->linearRgba.height())), false).takeResult();
-            if (!admission.reservation) { RenderChain::Preview result; result.error = admission.error; return result; }
-            const auto release = qScopeGuard([&] { controller->release(admission.reservation); });
-            auto result = RenderChain::preview(*sourceCopy, settings, includeOriginal, pixelScale, &resources->stages, overlay,
-                                               maskOverlay, wholeCanvas, retouchOverlay, originalCopy.get());
-            return fastGeometry ? RenderChain::displaySized(std::move(result), displaySize) : result;
+        [request = std::move(request), resources = m_taskResources](Tasks::Context &) {
+            return RenderJobs::preview(request, resources->cache, resources->stages);
         }).future);
 }
 
