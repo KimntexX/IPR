@@ -428,7 +428,13 @@ QString sha256(const QString &path)
 QJsonObject study(const QString &path, const QDir &crops)
 {
     StudyRaw raw;
-    require(raw.open_file(QDir::toNativeSeparators(path).toStdWString().c_str()) == LIBRAW_SUCCESS, "cannot open " + path.toStdString());
+#ifdef _WIN32
+    const auto nativePath = QDir::toNativeSeparators(path).toStdWString();
+    const int opened = raw.open_file(nativePath.c_str());
+#else
+    const int opened = raw.open_file(QFile::encodeName(path).constData());
+#endif
+    require(opened == LIBRAW_SUCCESS, "cannot open " + path.toStdString());
     require(raw.unpack() == LIBRAW_SUCCESS, "cannot unpack " + path.toStdString());
     auto &p = raw.imgdata.params;
     p.output_color = 0;   // camera RGB: isolates the demosaic from the colour matrix

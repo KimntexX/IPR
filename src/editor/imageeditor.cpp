@@ -9,40 +9,25 @@
 #include "MaskAssets.h"
 #include "SegmentationModel.h"
 #include "ToneCurve.h"
-#include "ToneRecovery.h"
 #include "RawDecoder.h"
-#include "RawNormalization.h"
 #include "CameraProfileEngine.h"
 #include "imageprovider.h"
 #include "ThumbnailProvider.h"
-#include "Straightening.h"
 
-#include "Resize.h"
 #include "Pixels.h"
 
 #include <QDir>
 #include <QCryptographicHash>
 #include <QCoreApplication>
-#include <QDataStream>
 #include <QDateTime>
 #include <QLocale>
-#include <QFile>
 #include <QFileInfo>
-#include <QImageWriter>
-#include <QRegularExpression>
-#include <QSaveFile>
 #include <QScopeGuard>
-#include <QTemporaryFile>
-#include <QDebug>
 
 #include "Image.h"
-#include <tiffio.h>
 
 #include <algorithm>
-#include <cstdint>
 #include <cmath>
-#include <cstring>
-#include <limits>
 #include <optional>
 #include <utility>
 #include <QCborValue>
@@ -238,48 +223,8 @@ ImageEditor::ImageEditor(ImageProvider *provider,
             return decoded;
         },
         std::shared_ptr<ImageCacheController>(m_taskResources, &m_taskResources->cache));
-    connect(&m_embeddedWatcher, &QFutureWatcher<QImage>::finished, this, [this] {
-        QImage preview;
-        try { preview = Tasks::takeResult(m_embeddedWatcher.future()); } catch (...) { /* optional interim view */ }
-        // Only while that very development still runs: a fast cache hit wins.
-        if (preview.isNull() || m_embeddedRevision != m_requestedLoadRevision || !m_loadWatcher.isRunning())
-            return;
-        if (!m_embeddedPreview) {
-            m_restorePreview = m_provider->image();
-            m_restoreOriginal = m_provider->originalImage();
-            m_restoreImageSource = m_imageSource;
-            m_restoreOriginalSource = m_originalImageSource;
-        }
-        m_embeddedPreview = true;
-        m_provider->setImages(preview, preview);
-        ++m_embeddedSerial;
-        m_imageSource = QStringLiteral("image://editor/preview?embedded=%1").arg(m_embeddedSerial);
-        m_originalImageSource = QStringLiteral("image://editor/original?embedded=%1").arg(m_embeddedSerial);
-        m_histogram.clear();
-        setStatusMessage(tr("Aperçu du boîtier affiché — développement IPR en cours…"));
-        emit histogramChanged();
-        emit previewChanged();
-    });
-    connect(&m_beforeWatcher, &QFutureWatcher<LoadResult>::finished, this, [this] {
-        LoadResult before;
-        try { before = Tasks::takeResult(m_beforeWatcher.future()); } catch (...) { /* the comparison only */ }
-        if (m_beforePending) {
-            m_beforePending = false;
-            if (m_neuralApplied) startBeforeDevelopment();
-            return;
-        }
-        const bool cancelled = m_beforeCancel && m_beforeCancel->load();
-        if (cancelled || !m_neuralApplied || before.cacheKey != plainCacheKey())
-            return;
-        if (before.editProxy.isNull()) {
-            reportNewError(tr("Vue Avant sans débruitage IA indisponible : %1").arg(before.error));
-            return;
-        }
-        m_beforeProxy = std::move(before.editProxy);
-        m_beforeKey = before.cacheKey;
-        m_originalImageSource.clear();   // the original is rendered again from it
-        scheduleRender();
-    });
+    connect(&m_embeddedWatcher, &QFutureWatcher<QImage>::finished, this, &ImageEditor::embeddedPreviewReady);
+    connect(&m_beforeWatcher, &QFutureWatcher<LoadResult>::finished, this, &ImageEditor::beforeDevelopmentReady);
     m_prefetch = std::make_unique<Prefetcher>(
         m_decodedImageCache,
         [this](const QString &file, const ImageCacheController::CancelToken &cancel,
@@ -291,43 +236,8 @@ ImageEditor::ImageEditor(ImageProvider *provider,
                 }).future;
         },
         [this] { return !busy(); });
-    connect(&m_imageModel, &ImageListModel::entriesRemoved, this, [this](const QStringList &files) {
-        bool deselected = false;
-        for (const QString &file : files) {
-            // Selection keys are canonical (selectionKey); a removed file no longer
-            // resolves, its folder still does (a symbolic link, macOS's /var).
-            const QFileInfo info(file);
-            const QString folder = QFileInfo(info.absolutePath()).canonicalFilePath();
-            const QString key = folder.isEmpty() ? info.absoluteFilePath() : QDir(folder).filePath(info.fileName());
-            deselected = m_selectedImageKeys.remove(key) || deselected;
-            // The pixels stay on screen; saving its settings will fail until it comes back.
-            if (m_displayedFile.isLocalFile() &&
-                QFileInfo(m_displayedFile.toLocalFile()).absoluteFilePath() == QFileInfo(file).absoluteFilePath())
-                setStatusMessage(tr("« %1 » a été supprimée, déplacée ou renommée hors d'IPR.")
-                                     .arg(QFileInfo(file).fileName()));
-        }
-        if (deselected)
-            emit selectionChanged();
-    });
-    connect(&m_decodedImageCache, &ImageCacheController::changed, this, [this] {
-        emit decodedImageCacheChanged();
-        const auto stats = m_decodedImageCache.statistics();
-        constexpr double GiB = 1024.0 * 1024.0 * 1024.0;
-        if (stats.waitingRequests) {
-            m_memoryWaitMessage = tr("En attente de libération de mémoire : %1 Gio requis, %2 Gio disponibles. "
-                "Images anciennes déchargées ; fermer d'autres applications si l'attente persiste.")
-                .arg(stats.waitingBytes / GiB, 0, 'f', 1).arg(stats.admissibleBytes / GiB, 0, 'f', 1);
-            setStatusMessage(m_memoryWaitMessage);
-        } else if (!m_memoryWaitMessage.isEmpty()) {
-            if (m_statusMessage == m_memoryWaitMessage) setStatusMessage(tr("Mémoire libérée : traitement repris."));
-            m_memoryWaitMessage.clear();
-        }
-        if (stats.pressure) {
-            m_prefetch->suspend();
-        } else if (m_prefetch->suspended() && !busy()) {
-            m_prefetch->resume(); schedulePrefetch();
-        }
-    });
+    connect(&m_imageModel, &ImageListModel::entriesRemoved, this, &ImageEditor::filesRemoved);
+    connect(&m_decodedImageCache, &ImageCacheController::changed, this, &ImageEditor::memoryChanged);
     m_renderDebounce.setSingleShot(true);
     m_renderDebounce.setInterval(80);
     connect(&m_renderDebounce, &QTimer::timeout, this, &ImageEditor::startRender);
@@ -338,65 +248,8 @@ ImageEditor::ImageEditor(ImageProvider *provider,
     m_detailDelay.setSingleShot(true);
     m_detailDelay.setInterval(350);
     connect(&m_detailDelay, &QTimer::timeout, this, &ImageEditor::startDetailRender);
-    connect(&m_detailWatcher, &QFutureWatcher<RenderChain::Preview>::finished, this, [this] {
-        RenderChain::Preview rendered;
-        try { rendered = Tasks::takeResult(m_detailWatcher.future()); }
-        catch (...) { rendered.error = tr("ressources insuffisantes ou traitement interrompu"); }
-        const QByteArray key = std::exchange(m_detailRenderKey, QByteArray());
-        const bool current = m_detailWanted && detailShowable() && key == detailKey();
-        if (current && !rendered.preview.isNull()) {
-            m_provider->setDetailImage(rendered.preview);
-            m_detailImageKey = key;
-            ++m_detailRevision;
-        } else if (current) {
-            m_detailFailedKey = key;
-            setStatusMessage(tr("Vue pleine résolution indisponible : %1").arg(rendered.error));
-        }
-        emit detailChanged();
-        refreshDetail();
-    });
-    connect(&m_tileWatcher, &QFutureWatcher<TileRender>::finished, this, [this] {
-        TileRender rendered;
-        try { rendered = Tasks::takeResult(m_tileWatcher.future()); }
-        catch (...) { rendered.error = tr("ressources insuffisantes ou traitement interrompu"); }
-        const QByteArray key = std::exchange(m_tileRenderingKey, QByteArray());
-        if (std::exchange(m_tileRenderingOriginal, false)) {
-            const bool wanted = detailShowable() && originalTiled() && key == originalTileKey();
-            if (wanted && rendered.originalFloor) {
-                m_originalFloor = std::move(*rendered.originalFloor);
-                m_originalFloorKey = key;
-            }
-            if (wanted && !rendered.image.isNull() && m_originalTileKey == key &&
-                DetailTiles::kept(m_tileRendering, ipr::Size(detailSize().width(), detailSize().height()), m_tileView)) {
-                m_provider->setDetailTile(QStringLiteral("otile-%1-%2").arg(m_tileRendering.column).arg(m_tileRendering.row),
-                                          rendered.image);
-                m_originalTiles.push_back(m_tileRendering);
-                emit detailTilesChanged();
-            }
-            emit detailChanged();
-            scheduleTile();
-            return;
-        }
-        const bool current = detailShowable() && tiledDetail() && key == detailKey();
-        if (current && rendered.measures) {
-            m_wholeMeasures = std::move(*rendered.measures);
-            m_wholeMeasuresKey = key.isEmpty() ? QByteArray() : RenderChain::wholeMeasuresKey(m_edit.settings())
-                + '|' + QByteArray::number(m_sourceGeneration);
-        }
-        // A tile no longer near the view, of former settings or of a former photo, is dropped.
-        if (current && !rendered.image.isNull() && m_tileKey == key &&
-            DetailTiles::kept(m_tileRendering, ipr::Size(detailSize().width(), detailSize().height()), m_tileView)) {
-            m_provider->setDetailTile(QStringLiteral("tile-%1-%2").arg(m_tileRendering.column).arg(m_tileRendering.row),
-                                      rendered.image);
-            m_tiles.push_back(m_tileRendering);
-            emit detailTilesChanged();
-        } else if (current && rendered.image.isNull()) {
-            m_tileFailedKey = key;
-            setStatusMessage(tr("Vue pleine résolution indisponible : %1").arg(rendered.error));
-        }
-        emit detailChanged();
-        scheduleTile();
-    });
+    connect(&m_detailWatcher, &QFutureWatcher<RenderChain::Preview>::finished, this, &ImageEditor::detailRendered);
+    connect(&m_tileWatcher, &QFutureWatcher<RenderJobs::Tile>::finished, this, &ImageEditor::tileRendered);
 
     connect(&m_maskRefinementWatcher, &QFutureWatcher<MaskRefinement::Proposal>::finished,
             this, &ImageEditor::finishLocalMaskRefinement);
@@ -404,104 +257,284 @@ ImageEditor::ImageEditor(ImageProvider *provider,
             this, &ImageEditor::finishObjectAnalysis);
     connect(&m_objectClickWatcher, &QFutureWatcher<ObjectAnswer>::finished,
             this, &ImageEditor::finishObjectClicks);
-    connect(&m_renderWatcher, &QFutureWatcher<RenderChain::Preview>::finished,
-            this, [this] {
-        RenderChain::Preview rendered;
-        try { rendered = Tasks::takeResult(m_renderWatcher.future()); }
-        catch (...) { rendered.error = tr("Échec du rendu : ressources insuffisantes ou traitement interrompu."); }
-        if (!rendered.error.isEmpty() && m_activeRevision == m_requestedRevision)
-            reportNewError(rendered.error);
-        if (m_activeRevision == m_requestedRevision &&
-            !rendered.preview.isNull()) {
-            // Publish the pair together. The neutral baseline is encoded only
-            // once per decoded source, never on each slider change.
-            const QImage original = rendered.originalPreview.isNull()
-                ? m_provider->originalImage() : rendered.originalPreview;
-            m_provider->setImages(rendered.preview, original);
-            if (!rendered.originalPreview.isNull()) {
-                m_originalImageSource = QStringLiteral("image://editor/original?revision=%1")
-                                            .arg(m_activeRevision);
-                m_originalGeometry = rendered.originalGeometry;
-                m_originalWholeCanvas = rendered.originalWholeCanvas;
-            }
-            m_imageSource = QStringLiteral("image://editor/preview?revision=%1")
-                                .arg(m_activeRevision);
-            m_histogram = rendered.histogram;
-            emit previewChanged();
-            emit histogramChanged();
-            refreshDetail();
-            if (rendered.retouchesNotDone > 0)
-                reportNewError(tr("%n retouche(s) laissée(s) sans effet : la zone est trop grande pour être reconstruite, ou sa source sort de l'image.", nullptr, rendered.retouchesNotDone));
-        }
+    connect(&m_renderWatcher, &QFutureWatcher<RenderChain::Preview>::finished, this, &ImageEditor::previewRendered);
 
-        if (m_renderPending) {
-            m_renderPending = false;
-            startRender();
-        } else {
-            refreshBusyState();
-            if (!busy()) schedulePrefetch();
-        }
-    });
+    connect(&m_batchApplyWatcher, &QFutureWatcher<BatchResult>::finished, this, &ImageEditor::batchApplied);
+    connect(&m_batchExportWatcher, &QFutureWatcher<BatchResult>::progressValueChanged, this, &ImageEditor::batchExportProgressed);
+    connect(&m_batchExportWatcher, &QFutureWatcher<BatchResult>::finished, this, &ImageEditor::batchExported);
 
-    connect(&m_batchApplyWatcher, &QFutureWatcher<BatchResult>::finished, this, [this] {
-        BatchResult result;
-        try { result = Tasks::takeResult(m_batchApplyWatcher.future()); }
-        catch (...) { result.failed.append(tr("traitement interrompu")); }
-        finishBatch(result, tr("Réglages appliqués à %n image(s).", nullptr, result.written));
-        m_batchApplying = false;
-        emit batchApplyChanged();
-    });
-    connect(&m_batchExportWatcher, &QFutureWatcher<BatchResult>::progressValueChanged, this, [this](int done) {
-        m_batchExportDone = done;
-        setStatusMessage(tr("Export par lot : %1 / %2…").arg(done).arg(m_batchExportTotal));
-        emit batchExportChanged();
-    });
-    connect(&m_batchExportWatcher, &QFutureWatcher<BatchResult>::finished, this, [this] {
-        BatchResult result;
-        try { result = Tasks::takeResult(m_batchExportWatcher.future()); }
-        catch (...) { result.failed.append(tr("traitement interrompu")); }
-        finishBatch(result, result.cancelled
-            ? tr("Export par lot annulé : %n image(s) exportée(s).", nullptr, result.written)
-            : tr("Export par lot terminé : %n image(s) exportée(s).", nullptr, result.written));
-        m_batchExportCancel.reset();
-        m_batchExporting = false;
-        emit batchExportChanged();
-        if (!busy()) schedulePrefetch();
-    });
-
-    connect(&m_exportWatcher, &QFutureWatcher<ExportResult>::finished, this, [this] {
-        ExportResult result;
-        try { result = Tasks::takeResult(m_exportWatcher.future()); }
-        catch (...) { result = {false, tr("Échec de l'export : ressources insuffisantes ou traitement interrompu.")}; }
-        if (result.success)
-            setStatusMessage(result.message);
-        else
-            reportError(result.message);
-        refreshBusyState();
-        if (!busy()) schedulePrefetch();
-    });
+    connect(&m_exportWatcher, &QFutureWatcher<ExportResult>::finished, this, &ImageEditor::exported);
 
     // Decoding (especially RAW demosaicing) can take seconds on large files;
     // running it as a task keeps the UI thread responsive, as rendering and export.
-    connect(&m_loadWatcher, &QFutureWatcher<LoadResult>::finished, this, [this] {
-        LoadResult loaded;
-        try { loaded = Tasks::takeResult(m_loadWatcher.future()); }
-        catch (...) { loaded.error = tr("Ressources insuffisantes ou échec du décodeur."); }
-        if (!m_queuedFile.isEmpty()) {
-            const QUrl queued = std::exchange(m_queuedFile, QUrl());
-            loadImage(queued);
-            return;
+    connect(&m_loadWatcher, &QFutureWatcher<LoadResult>::finished, this, &ImageEditor::loadFinished);
+}
+
+
+// Shows the camera's embedded preview while the development runs.
+void ImageEditor::embeddedPreviewReady()
+{
+    QImage preview;
+    try { preview = Tasks::takeResult(m_embeddedWatcher.future()); } catch (...) { /* optional interim view */ }
+    // Only while that very development still runs: a fast cache hit wins.
+    if (preview.isNull() || m_embeddedRevision != m_requestedLoadRevision || !m_loadWatcher.isRunning())
+        return;
+    if (!m_embeddedPreview) {
+        m_restorePreview = m_provider->image();
+        m_restoreOriginal = m_provider->originalImage();
+        m_restoreImageSource = m_imageSource;
+        m_restoreOriginalSource = m_originalImageSource;
+    }
+    m_embeddedPreview = true;
+    m_provider->setImages(preview, preview);
+    ++m_embeddedSerial;
+    m_imageSource = QStringLiteral("image://editor/preview?embedded=%1").arg(m_embeddedSerial);
+    m_originalImageSource = QStringLiteral("image://editor/original?embedded=%1").arg(m_embeddedSerial);
+    m_histogram.clear();
+    setStatusMessage(tr("Aperçu du boîtier affiché — développement IPR en cours…"));
+    emit histogramChanged();
+    emit previewChanged();
+}
+
+// Keeps the development without the network for the before view.
+void ImageEditor::beforeDevelopmentReady()
+{
+    LoadResult before;
+    try { before = Tasks::takeResult(m_beforeWatcher.future()); } catch (...) { /* the comparison only */ }
+    if (m_beforePending) {
+        m_beforePending = false;
+        if (m_neuralApplied) startBeforeDevelopment();
+        return;
+    }
+    const bool cancelled = m_beforeCancel && m_beforeCancel->load();
+    if (cancelled || !m_neuralApplied || before.cacheKey != plainCacheKey())
+        return;
+    if (before.editProxy.isNull()) {
+        reportNewError(tr("Vue Avant sans débruitage IA indisponible : %1").arg(before.error));
+        return;
+    }
+    m_beforeProxy = std::move(before.editProxy);
+    m_beforeKey = before.cacheKey;
+    m_originalImageSource.clear();   // the original is rendered again from it
+    scheduleRender();
+}
+
+// Forgets photos removed from the folder, and says when the open one went.
+void ImageEditor::filesRemoved(const QStringList &files)
+{
+    bool deselected = false;
+    for (const QString &file : files) {
+        // Selection keys are canonical (selectionKey); a removed file no longer
+        // resolves, its folder still does (a symbolic link, macOS's /var).
+        const QFileInfo info(file);
+        const QString folder = QFileInfo(info.absolutePath()).canonicalFilePath();
+        const QString key = folder.isEmpty() ? info.absoluteFilePath() : QDir(folder).filePath(info.fileName());
+        deselected = m_selectedImageKeys.remove(key) || deselected;
+        // The pixels stay on screen; saving its settings will fail until it comes back.
+        if (m_displayedFile.isLocalFile() &&
+            QFileInfo(m_displayedFile.toLocalFile()).absoluteFilePath() == QFileInfo(file).absoluteFilePath())
+            setStatusMessage(tr("« %1 » a été supprimée, déplacée ou renommée hors d'IPR.")
+                                 .arg(QFileInfo(file).fileName()));
+    }
+    if (deselected)
+        emit selectionChanged();
+}
+
+// Reports a wait for memory, and pauses or resumes the prefetch.
+void ImageEditor::memoryChanged()
+{
+    emit decodedImageCacheChanged();
+    const auto stats = m_decodedImageCache.statistics();
+    constexpr double GiB = 1024.0 * 1024.0 * 1024.0;
+    if (stats.waitingRequests) {
+        m_memoryWaitMessage = tr("En attente de libération de mémoire : %1 Gio requis, %2 Gio disponibles. "
+            "Images anciennes déchargées ; fermer d'autres applications si l'attente persiste.")
+            .arg(stats.waitingBytes / GiB, 0, 'f', 1).arg(stats.admissibleBytes / GiB, 0, 'f', 1);
+        setStatusMessage(m_memoryWaitMessage);
+    } else if (!m_memoryWaitMessage.isEmpty()) {
+        if (m_statusMessage == m_memoryWaitMessage) setStatusMessage(tr("Mémoire libérée : traitement repris."));
+        m_memoryWaitMessage.clear();
+    }
+    if (stats.pressure) {
+        m_prefetch->suspend();
+    } else if (m_prefetch->suspended() && !busy()) {
+        m_prefetch->resume(); schedulePrefetch();
+    }
+}
+
+// Publishes the full-resolution detail, or why there is none.
+void ImageEditor::detailRendered()
+{
+    RenderChain::Preview rendered;
+    try { rendered = Tasks::takeResult(m_detailWatcher.future()); }
+    catch (...) { rendered.error = tr("ressources insuffisantes ou traitement interrompu"); }
+    const QByteArray key = std::exchange(m_detailRenderKey, QByteArray());
+    const bool current = m_detailWanted && detailShowable() && key == detailKey();
+    if (current && !rendered.preview.isNull()) {
+        m_provider->setDetailImage(rendered.preview);
+        m_detailImageKey = key;
+        ++m_detailRevision;
+    } else if (current) {
+        m_detailFailedKey = key;
+        setStatusMessage(tr("Vue pleine résolution indisponible : %1").arg(rendered.error));
+    }
+    emit detailChanged();
+    refreshDetail();
+}
+
+// Publishes a tile and keeps what the next ones reuse, then asks for the next.
+void ImageEditor::tileRendered()
+{
+    RenderJobs::Tile rendered;
+    try { rendered = Tasks::takeResult(m_tileWatcher.future()); }
+    catch (...) { rendered.error = tr("ressources insuffisantes ou traitement interrompu"); }
+    const QByteArray key = std::exchange(m_tileRenderingKey, QByteArray());
+    if (std::exchange(m_tileRenderingOriginal, false)) {
+        const bool wanted = detailShowable() && originalTiled() && key == originalTileKey();
+        if (wanted && rendered.originalFloor) {
+            m_originalFloor = std::move(*rendered.originalFloor);
+            m_originalFloorKey = key;
         }
-        // Consume the result so a completed future cannot retain a second
-        // full-resolution pre-DCP buffer after navigation through the LRU.
-        if (m_activeLoadRevision != m_requestedLoadRevision) {
-            // A newer loadImage()/setAutomaticWhiteBalance() call superseded
-            // this one while it was decoding; discard the stale result.
-            refreshBusyState();
-            return;
+        if (wanted && !rendered.image.isNull() && m_originalTileKey == key &&
+            DetailTiles::kept(m_tileRendering, ipr::Size(detailSize().width(), detailSize().height()), m_tileView)) {
+            m_provider->setDetailTile(QStringLiteral("otile-%1-%2").arg(m_tileRendering.column).arg(m_tileRendering.row),
+                                      rendered.image);
+            m_originalTiles.push_back(m_tileRendering);
+            emit detailTilesChanged();
         }
-        applyLoadedImage(std::move(loaded));
-    });
+        emit detailChanged();
+        scheduleTile();
+        return;
+    }
+    const bool current = detailShowable() && tiledDetail() && key == detailKey();
+    if (current && rendered.measures) {
+        m_wholeMeasures = std::move(*rendered.measures);
+        m_wholeMeasuresKey = key.isEmpty() ? QByteArray() : RenderChain::wholeMeasuresKey(m_edit.settings())
+            + '|' + QByteArray::number(m_sourceGeneration);
+    }
+    // A tile no longer near the view, of former settings or of a former photo, is dropped.
+    if (current && !rendered.image.isNull() && m_tileKey == key &&
+        DetailTiles::kept(m_tileRendering, ipr::Size(detailSize().width(), detailSize().height()), m_tileView)) {
+        m_provider->setDetailTile(QStringLiteral("tile-%1-%2").arg(m_tileRendering.column).arg(m_tileRendering.row),
+                                  rendered.image);
+        m_tiles.push_back(m_tileRendering);
+        emit detailTilesChanged();
+    } else if (current && rendered.image.isNull()) {
+        m_tileFailedKey = key;
+        setStatusMessage(tr("Vue pleine résolution indisponible : %1").arg(rendered.error));
+    }
+    emit detailChanged();
+    scheduleTile();
+}
+
+// Publishes the preview, its original and histogram, then renders again if asked.
+void ImageEditor::previewRendered()
+{
+    RenderChain::Preview rendered;
+    try { rendered = Tasks::takeResult(m_renderWatcher.future()); }
+    catch (...) { rendered.error = tr("Échec du rendu : ressources insuffisantes ou traitement interrompu."); }
+    if (!rendered.error.isEmpty() && m_activeRevision == m_requestedRevision)
+        reportNewError(rendered.error);
+    if (m_activeRevision == m_requestedRevision &&
+        !rendered.preview.isNull()) {
+        // Publish the pair together. The neutral baseline is encoded only
+        // once per decoded source, never on each slider change.
+        const QImage original = rendered.originalPreview.isNull()
+            ? m_provider->originalImage() : rendered.originalPreview;
+        m_provider->setImages(rendered.preview, original);
+        if (!rendered.originalPreview.isNull()) {
+            m_originalImageSource = QStringLiteral("image://editor/original?revision=%1")
+                                        .arg(m_activeRevision);
+            m_originalGeometry = rendered.originalGeometry;
+            m_originalWholeCanvas = rendered.originalWholeCanvas;
+        }
+        m_imageSource = QStringLiteral("image://editor/preview?revision=%1")
+                            .arg(m_activeRevision);
+        m_histogram = rendered.histogram;
+        emit previewChanged();
+        emit histogramChanged();
+        refreshDetail();
+        if (rendered.retouchesNotDone > 0)
+            reportNewError(tr("%n retouche(s) laissée(s) sans effet : la zone est trop grande pour être reconstruite, ou sa source sort de l'image.", nullptr, rendered.retouchesNotDone));
+    }
+
+    if (m_renderPending) {
+        m_renderPending = false;
+        startRender();
+    } else {
+        refreshBusyState();
+        if (!busy()) schedulePrefetch();
+    }
+}
+
+// Ends an application of the recipe to the selection.
+void ImageEditor::batchApplied()
+{
+    BatchResult result;
+    try { result = Tasks::takeResult(m_batchApplyWatcher.future()); }
+    catch (...) { result.failed.append(tr("traitement interrompu")); }
+    finishBatch(result, tr("Réglages appliqués à %n image(s).", nullptr, result.written));
+    m_batchApplying = false;
+    emit batchApplyChanged();
+}
+
+// Shows how far a batch export went.
+void ImageEditor::batchExportProgressed(int done)
+{
+    m_batchExportDone = done;
+    setStatusMessage(tr("Export par lot : %1 / %2…").arg(done).arg(m_batchExportTotal));
+    emit batchExportChanged();
+}
+
+// Ends a batch export.
+void ImageEditor::batchExported()
+{
+    BatchResult result;
+    try { result = Tasks::takeResult(m_batchExportWatcher.future()); }
+    catch (...) { result.failed.append(tr("traitement interrompu")); }
+    finishBatch(result, result.cancelled
+        ? tr("Export par lot annulé : %n image(s) exportée(s).", nullptr, result.written)
+        : tr("Export par lot terminé : %n image(s) exportée(s).", nullptr, result.written));
+    m_batchExportCancel.reset();
+    m_batchExporting = false;
+    emit batchExportChanged();
+    if (!busy()) schedulePrefetch();
+}
+
+// Reports the export of the open photo.
+void ImageEditor::exported()
+{
+    ExportResult result;
+    try { result = Tasks::takeResult(m_exportWatcher.future()); }
+    catch (...) { result = {false, tr("Échec de l'export : ressources insuffisantes ou traitement interrompu.")}; }
+    if (result.success)
+        setStatusMessage(result.message);
+    else
+        reportError(result.message);
+    refreshBusyState();
+    if (!busy()) schedulePrefetch();
+}
+
+// Opens a queued photo instead, drops a superseded result, or applies it.
+void ImageEditor::loadFinished()
+{
+    LoadResult loaded;
+    try { loaded = Tasks::takeResult(m_loadWatcher.future()); }
+    catch (...) { loaded.error = tr("Ressources insuffisantes ou échec du décodeur."); }
+    if (!m_queuedFile.isEmpty()) {
+        const QUrl queued = std::exchange(m_queuedFile, QUrl());
+        loadImage(queued);
+        return;
+    }
+    // Consume the result so a completed future cannot retain a second
+    // full-resolution pre-DCP buffer after navigation through the LRU.
+    if (m_activeLoadRevision != m_requestedLoadRevision) {
+        // A newer loadImage()/setAutomaticWhiteBalance() call superseded
+        // this one while it was decoding; discard the stale result.
+        refreshBusyState();
+        return;
+    }
+    applyLoadedImage(std::move(loaded));
 }
 
 ImageEditor::~ImageEditor()
@@ -2348,13 +2381,7 @@ void ImageEditor::startDetailRender()
     m_detailWatcher.setFuture(m_tasks.submit<RenderChain::Preview>(
         QStringLiteral("detail"), Tasks::Priority::Foreground,
         [source, settings = m_edit.settings(), resources = m_taskResources](Tasks::Context &) {
-            ImageCacheController *controller = &resources->cache;
-            const auto admission = controller->acquire({}, SystemMemory::estimateProcessingPeak(
-                quint64(source->linearRgba.width()) * quint64(source->linearRgba.height())), false).takeResult();
-            if (!admission.reservation) { RenderChain::Preview result; result.error = admission.error; return result; }
-            const auto release = qScopeGuard([&] { controller->release(admission.reservation); });
-            // The export's render: full resolution, no stage cache, no overlay.
-            return RenderChain::preview(*source, settings, false, 1.0);
+            return RenderJobs::detail(*source, settings, resources->cache);
         }).future);
     emit detailChanged();
 }
@@ -2385,39 +2412,21 @@ QSize ImageEditor::detailSize() const
 {
     if (m_masterIsProxy || m_original.isNull())
         return {};
-    const ipr::Size canvas = Geometry::canvasSize(m_edit.settings().geometry, m_original.linearRgba.size());
-    const ipr::Recti crop = Geometry::hasCrop(m_edit.settings().geometry) ? Geometry::cropRect(m_edit.settings().geometry, canvas)
-                                                                   : ipr::Recti(0, 0, canvas.width, canvas.height);
+    const ipr::Recti crop = RenderJobs::detailCrop(m_edit.settings().geometry, m_original.linearRgba.size());
     return {crop.width, crop.height};
 }
 
 QVariantList ImageEditor::detailTiles() const
 {
-    QVariantList tiles;
-    const ipr::Size view(detailSize().width(), detailSize().height());
-    for (const DetailTiles::Tile &tile : m_tiles) {
-        const ipr::Recti rect = DetailTiles::rectOf(tile, view);
-        tiles.append(QVariantMap{{QStringLiteral("x"), rect.x}, {QStringLiteral("y"), rect.y},
-                                 {QStringLiteral("width"), rect.width}, {QStringLiteral("height"), rect.height},
-                                 {QStringLiteral("source"), QStringLiteral("image://editor/tile-%1-%2?revision=%3")
-                                      .arg(tile.column).arg(tile.row).arg(m_tileRevision)}});
-    }
-    return tiles;
+    return RenderJobs::tileList(m_tiles, ipr::Size(detailSize().width(), detailSize().height()), QStringLiteral("tile"),
+                                QStringLiteral("revision=%1").arg(m_tileRevision));
 }
 
 QVariantList ImageEditor::originalDetailTiles() const
 {
-    QVariantList tiles;
-    const ipr::Size view(detailSize().width(), detailSize().height());
-    for (const DetailTiles::Tile &tile : m_originalTiles) {
-        const ipr::Recti rect = DetailTiles::rectOf(tile, view);
-        tiles.append(QVariantMap{{QStringLiteral("x"), rect.x}, {QStringLiteral("y"), rect.y},
-                                 {QStringLiteral("width"), rect.width}, {QStringLiteral("height"), rect.height},
-                                 {QStringLiteral("source"), QStringLiteral("image://editor/otile-%1-%2?key=%3")
-                                      .arg(tile.column).arg(tile.row)
-                                      .arg(QString::fromLatin1(m_originalTileKey.toHex().left(16)))}});
-    }
-    return tiles;
+    return RenderJobs::tileList(m_originalTiles, ipr::Size(detailSize().width(), detailSize().height()),
+                                QStringLiteral("otile"),
+                                QStringLiteral("key=%1").arg(QString::fromLatin1(m_originalTileKey.toHex().left(16))));
 }
 
 void ImageEditor::setDetailOriginalWanted(bool wanted)
@@ -2460,9 +2469,7 @@ void ImageEditor::startOriginalTile(const DetailTiles::Tile &tile, const QByteAr
 {
     const QSize size = detailSize();
     const ipr::Size view(size.width(), size.height());
-    const ipr::Size canvas = Geometry::canvasSize(m_edit.settings().geometry, m_original.linearRgba.size());
-    const ipr::Recti crop = Geometry::hasCrop(m_edit.settings().geometry) ? Geometry::cropRect(m_edit.settings().geometry, canvas)
-                                                                   : ipr::Recti(0, 0, canvas.width, canvas.height);
+    const ipr::Recti crop = RenderJobs::detailCrop(m_edit.settings().geometry, m_original.linearRgba.size());
     const ipr::Recti region = DetailTiles::rectOf(tile, view) + crop.tl();
     std::optional<std::vector<float>> floor;
     if (m_originalFloorKey == key)
@@ -2471,24 +2478,10 @@ void ImageEditor::startOriginalTile(const DetailTiles::Tile &tile, const QByteAr
     m_tileRenderingKey = key;
     m_tileRenderingOriginal = true;
     const auto source = std::make_shared<const ColorPipeline::WorkingImage>(ColorPipeline::sharedCopy(m_original));
-    m_tileWatcher.setFuture(m_tasks.submit<TileRender>(
+    m_tileWatcher.setFuture(m_tasks.submit<RenderJobs::Tile>(
         QStringLiteral("detail-original-tile"), Tasks::Priority::Foreground,
         [source, geometry = m_edit.settings().geometry, region, floor](Tasks::Context &) {
-            TileRender result;
-            std::vector<float> used;
-            if (floor) {
-                used = *floor;
-            } else if (Geometry::resamples(geometry)) {
-                used = Geometry::warpFloor(ipr::withoutAlpha(source->linearRgba));
-                result.originalFloor = used;
-            }
-            const ColorPipeline::WorkingImage part = RenderChain::originalRegion(*source, geometry, region, used);
-            QString error;
-            if (!part.isNull())
-                result.image = ColorPipeline::toSrgb(part, ColorPipeline::OutputFormat::Preview8Bit, &error);
-            if (result.image.isNull())
-                result.error = error.isEmpty() ? QObject::tr("rendu de la tuile impossible") : error;
-            return result;
+            return RenderJobs::originalTile(*source, geometry, region, floor);
         }).future);
     emit detailChanged();
 }
@@ -2587,9 +2580,7 @@ void ImageEditor::scheduleTile()
         return;
     }
     // The tile in the canvas: the view is the crop.
-    const ipr::Size canvas = Geometry::canvasSize(m_edit.settings().geometry, m_original.linearRgba.size());
-    const ipr::Recti crop = Geometry::hasCrop(m_edit.settings().geometry) ? Geometry::cropRect(m_edit.settings().geometry, canvas)
-                                                                   : ipr::Recti(0, 0, canvas.width, canvas.height);
+    const ipr::Recti crop = RenderJobs::detailCrop(m_edit.settings().geometry, m_original.linearRgba.size());
     const ipr::Recti region = DetailTiles::rectOf(*next, view) + crop.tl();
     const QByteArray measuresKey = RenderChain::wholeMeasuresKey(m_edit.settings()) + '|' + QByteArray::number(m_sourceGeneration);
     std::optional<RenderChain::WholeMeasures> measures;
@@ -2598,26 +2589,10 @@ void ImageEditor::scheduleTile()
     m_tileRendering = *next;
     m_tileRenderingKey = key;
     const auto source = std::make_shared<const ColorPipeline::WorkingImage>(ColorPipeline::sharedCopy(m_original));
-    m_tileWatcher.setFuture(m_tasks.submit<TileRender>(
+    m_tileWatcher.setFuture(m_tasks.submit<RenderJobs::Tile>(
         QStringLiteral("detail-tile"), Tasks::Priority::Foreground,
         [source, settings = m_edit.settings(), region, measures](Tasks::Context &) {
-            TileRender result;
-            RenderChain::WholeMeasures used;
-            if (measures) {
-                used = *measures;
-            } else if (RenderChain::measureWhole(*source, settings, used)) {
-                result.measures = used;
-            } else {
-                result.error = QObject::tr("mesure de l'image entière impossible");
-                return result;
-            }
-            const ColorPipeline::WorkingImage part = RenderChain::workingRegion(*source, settings, region, used);
-            QString error;
-            if (!part.isNull())
-                result.image = ColorPipeline::toSrgb(part, ColorPipeline::OutputFormat::Preview8Bit, &error);
-            if (result.image.isNull())
-                result.error = error.isEmpty() ? QObject::tr("rendu de la tuile impossible") : error;
-            return result;
+            return RenderJobs::tile(*source, settings, region, measures);
         }).future);
     emit detailChanged();
 }
@@ -2904,51 +2879,6 @@ void ImageEditor::applyLoadedImage(LoadResult loaded)
     scheduleRender();
 }
 
-void ImageEditor::releaseCurrentImage()
-{
-    cancelLocalMaskRefinement();
-    cancelObjectSelection();
-    const bool hadImage = !m_original.isNull();
-    const quint64 cacheSizeBefore = m_decodedImageCache.sizeBytes();
-    const qsizetype cacheCountBefore = m_decodedImageCache.count();
-    if (hadImage && !m_currentCacheKey.isEmpty()) {
-        m_decodedImageCache.insert(m_currentCacheKey, retainedCurrentEntry());
-    }
-
-    // release() drops this owner's reference immediately. It does not clone
-    // pixels and is safe while background workers retain their own ipr::Image.
-    m_original = {};
-    m_editProxy = {};
-    m_geometryProxy = {};
-    if (m_geometryGesture) { m_geometryGesture = false; emit geometryPreviewChanged(); }
-    dropBeforeDevelopment();
-    ++m_sourceGeneration;
-    dropDetail();
-    m_renderStageCache.clear();
-    m_sourceMetadata = {};
-    m_importProvenance = {};
-    m_importCapabilities = {};
-    m_importWarnings.clear();
-    m_dcpSource.reset();
-    m_masterIsProxy = false;
-    m_fullSize = {};
-    m_embeddedPreview = false;
-    m_restorePreview = m_restoreOriginal = QImage();
-    m_displayedFile.clear();
-    emit rawDevelopmentChanged();
-    m_currentCacheKey.clear();
-    m_imageSource.clear();
-    m_originalImageSource.clear();
-    m_provider->setImages({}, {});
-    emit previewChanged();
-
-    if (hadImage)
-        emit hasImageChanged();
-    if (cacheSizeBefore != m_decodedImageCache.sizeBytes() ||
-        cacheCountBefore != m_decodedImageCache.count())
-        emit decodedImageCacheChanged();
-}
-
 void ImageEditor::scheduleRender()
 {
     if (m_original.isNull())
@@ -3010,42 +2940,11 @@ void ImageEditor::startRender()
     const auto canvas = Geometry::canvasSize(m_edit.settings().geometry, normal.linearRgba.size());
     const auto rectangle = Geometry::cropRect(m_edit.settings().geometry, canvas);
     const ipr::Size displaySize = m_cropEditing ? canvas : ipr::Size(rectangle.width, rectangle.height);
-    Settings settings = m_edit.settings();
     const int refinement = maskRefinementPreview();
-    if (refinement >= 0 && refinement < int(settings.localMasks.size())) {
-        LocalAdjustments::Shape shape;
-        shape.kind = LocalAdjustments::Kind::RasterCorrection;
-        shape.raster = m_maskRefinementCorrection;
-        settings.localMasks[size_t(refinement)].shapes.push_back(std::move(shape));
-    }
-    int objectMaskOverlay = -1, objectRetouchOverlay = -1;
-    if (m_objectProposal) {
-        // A name per proposal: the render's caches tell one proposal from the next.
-        const QString proposal = QStringLiteral("proposal-%1").arg(m_objectProposalSerial);
-        LocalAdjustments::Shape shape;
-        shape.kind = LocalAdjustments::Kind::Object;
-        shape.objectAsset = proposal;
-        shape.objectPixels = m_objectProposal;
-        if (m_objectTarget == ObjectTarget::Mask && m_objectMask >= 0 && m_objectMask < int(settings.localMasks.size())) {
-            settings.localMasks[size_t(m_objectMask)].shapes.push_back(std::move(shape));
-            objectMaskOverlay = m_objectMask;
-        } else if (m_objectTarget == ObjectTarget::Mask && m_objectMask < 0) {
-            LocalAdjustments::Mask created;   // no values yet: only its zone shows
-            created.frame = m_objectFrame;
-            created.shapes.push_back(std::move(shape));
-            settings.localMasks.push_back(std::move(created));
-            objectMaskOverlay = int(settings.localMasks.size()) - 1;
-        } else if (m_objectTarget == ObjectTarget::Retouch) {
-            Retouch::Operation operation;
-            operation.frame = m_objectFrame;
-            operation.kind = m_objectRetouchKind;
-            operation.visible = false;   // its zone shows; nothing is filled before it is applied
-            operation.objectAsset = proposal;
-            operation.objectPixels = m_objectProposal;
-            settings.retouches.push_back(std::move(operation));
-            objectRetouchOverlay = int(settings.retouches.size()) - 1;
-        }
-    }
+    const RenderJobs::Composed composed = RenderJobs::withTransientShapes(
+        m_edit.settings(), refinement, m_maskRefinementCorrection,
+        {m_objectTarget, m_objectProposal, m_objectProposalSerial, m_objectMask, m_objectFrame, m_objectRetouchKind});
+    const Settings &settings = composed.settings;
     // A point removed or replaced since the overlay was asked shows nothing.
     const int overlay = m_pointColorOverlay < int(std::min(settings.pointColor.count, PointColor::MaxPoints))
         ? m_pointColorOverlay : -1;
@@ -3060,19 +2959,15 @@ void ImageEditor::startRender()
         ? std::make_shared<const ColorPipeline::WorkingImage>(ColorPipeline::sharedCopy(m_beforeProxy)) : nullptr;
     m_activeRevision = m_requestedRevision;
     setBusy(true);
+    RenderJobs::PreviewRequest request{
+        sourceCopy, originalCopy, settings, includeOriginal, pixelScale, overlay,
+        refinement >= 0 ? refinement : composed.maskOverlay >= 0 ? composed.maskOverlay : m_maskControls->overlay(),
+        composed.retouchOverlay >= 0 ? composed.retouchOverlay : m_retouchControls->overlay(),
+        wholeCanvas, fastGeometry, displaySize};
     m_renderWatcher.setFuture(m_tasks.submit<RenderChain::Preview>(
         QStringLiteral("render"), Tasks::Priority::Interactive,
-        [sourceCopy, originalCopy, settings, includeOriginal, pixelScale, resources = m_taskResources, overlay,
-         maskOverlay = refinement >= 0 ? refinement : objectMaskOverlay >= 0 ? objectMaskOverlay : m_maskControls->overlay(),
-         retouchOverlay = objectRetouchOverlay >= 0 ? objectRetouchOverlay : m_retouchControls->overlay(), wholeCanvas, fastGeometry, displaySize](Tasks::Context &) {
-            ImageCacheController *controller = &resources->cache;
-            const auto admission = controller->acquire({}, SystemMemory::estimateProcessingPeak(
-                quint64(sourceCopy->linearRgba.width()) * quint64(sourceCopy->linearRgba.height())), false).takeResult();
-            if (!admission.reservation) { RenderChain::Preview result; result.error = admission.error; return result; }
-            const auto release = qScopeGuard([&] { controller->release(admission.reservation); });
-            auto result = RenderChain::preview(*sourceCopy, settings, includeOriginal, pixelScale, &resources->stages, overlay,
-                                               maskOverlay, wholeCanvas, retouchOverlay, originalCopy.get());
-            return fastGeometry ? RenderChain::displaySized(std::move(result), displaySize) : result;
+        [request = std::move(request), resources = m_taskResources](Tasks::Context &) {
+            return RenderJobs::preview(request, resources->cache, resources->stages);
         }).future);
 }
 
