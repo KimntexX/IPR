@@ -9,6 +9,7 @@
 #include "EditRecipe.h"
 #include "ExportService.h"
 #include "GeometryControls.h"
+#include "ImageLoading.h"
 #include "MaskControls.h"
 #include "PanelHost.h"
 #include "RetouchControls.h"
@@ -212,21 +213,7 @@ public:
 
     using Settings = EditRecipe::Settings;
     using ExportResult = ExportService::Result;
-    // Move only: a copy shares the images read only, through sharedCopy.
-    struct LoadResult : ImageImport::Result
-    {
-        ColorPipeline::WorkingImage editProxy;
-        QString cacheKey;
-        bool memoryPressure = false;
-        QSize fullSize;          // true source size, also when image is a proxy
-        bool proxyOnly = false;  // image is the edit proxy restored from the cache
-        bool neuralApplied = false;
-        QString neuralReason;
-    };
-    static LoadResult sharedCopy(const LoadResult &loaded);
-    static LoadResult loadFromDisk(const QString &fileName,
-                                   bool automaticWhiteBalance,
-                                   const RawDecoder::Options &rawOptions = {});
+    using LoadResult = ImageLoading::Result;
     ~ImageEditor() override;
 
     QAbstractItemModel *imageModel();
@@ -460,9 +447,6 @@ private:
 
     using UserImageMetadata = EditRecipe::UserImageMetadata;
 
-    static DecodedImageCache::Entry retainedEntry(const ColorPipeline::WorkingImage &image,
-        const ColorPipeline::WorkingImage &proxy, const ImageMetadata &metadata,
-        std::shared_ptr<RawDecoder::DcpSource> dcpSource, QSize fullSize, bool imageIsProxy);
     DecodedImageCache::Entry retainedCurrentEntry() const;
     void commitGeometry(Geometry::Settings next) override;
     bool commitLocalMasks(LocalAdjustments::Masks next) override;

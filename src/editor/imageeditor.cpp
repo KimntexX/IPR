@@ -58,12 +58,6 @@ QString selectionKey(const QUrl &url)
     return canonical.isEmpty() ? info.absoluteFilePath() : canonical;
 }
 
-bool cacheAssetsUnchanged(const DecodedImageCache::Entry &entry)
-{
-    return (!entry.image.dcpContext || RawSelection::digest(entry.image.dcpContext->profilePath) == entry.profileDigest) &&
-        (entry.metadata.lcpPath.isEmpty() || RawSelection::digest(entry.metadata.lcpPath) == entry.metadata.lcpSha256);
-}
-
 QString formatFocalLength(double millimeters)
 {
     if (!std::isfinite(millimeters) || millimeters <= 0.0)
@@ -335,7 +329,7 @@ ImageEditor::ImageEditor(ImageProvider *provider,
             !m_prefetchCancel->load() && !loaded.image.isNull()) {
             const QSize fullSize = loaded.proxyOnly ? loaded.fullSize
                 : QSize(loaded.image.linearRgba.width(), loaded.image.linearRgba.height());
-            m_decodedImageCache.insert(loaded.cacheKey, retainedEntry(loaded.image, loaded.editProxy,
+            m_decodedImageCache.insert(loaded.cacheKey, ImageLoading::retainedEntry(loaded.image, loaded.editProxy,
                 loaded.metadata, loaded.dcpSource, fullSize, loaded.proxyOnly));
         }
         if (!m_prefetchQueue.isEmpty() && !busy()) m_prefetchTimer.start();
@@ -1168,7 +1162,7 @@ ExportService::Decoder ImageEditor::batchDecoder() const
                     neural, document->raw.neuralStrength/100.0f, neuralError, {}};
             }
         }
-        LoadResult loaded = loadFromDisk(fileName, automaticWhiteBalance, options);
+        LoadResult loaded = ImageLoading::fromDisk(fileName, automaticWhiteBalance, options);
         decoded.image = std::move(loaded.image);
         decoded.error = loaded.error;
         decoded.neuralApplied = loaded.neuralApplied;
@@ -2257,7 +2251,7 @@ void ImageEditor::exportImage(const QUrl &target, const QString &format, int qua
     if (rebuild)
         decodeMaster = [options, automaticWhiteBalance = settings.automaticWhiteBalance](
                            const QString &file, const ImageCacheController::CancelToken &) {
-            LoadResult loaded = loadFromDisk(file, automaticWhiteBalance, options);
+            LoadResult loaded = ImageLoading::fromDisk(file, automaticWhiteBalance, options);
             return ExportService::Decoded{std::move(loaded.image), loaded.error, loaded.neuralApplied,
                                           loaded.neuralReason};
         };
@@ -2271,18 +2265,6 @@ void ImageEditor::exportImage(const QUrl &target, const QString &format, int qua
             return ExportService::exportImage(*source, settings, fileName, format, quality, &resources->cache, peak,
                                               decodeMaster, sourceFile);
         }).future);
-}
-
-namespace {
-// Statistics of the neutral rendering (the proxy as loaded), measured once;
-// the master shares them, so preview and export apply the same tone weights.
-void attachToneStatistics(ColorPipeline::WorkingImage &image, ColorPipeline::WorkingImage &proxy)
-{
-    if (proxy.isNull()) return;
-    const auto statistics = ToneRecovery::measure(proxy.linearRgba);
-    proxy.toneStatistics = statistics;
-    image.toneStatistics = statistics;
-}
 }
 
 double ImageEditor::detailRatio() const
@@ -2659,32 +2641,6 @@ double ImageEditor::previewPixelScale() const
     return fullExtent > 0 && sourceExtent > 0 ? std::min(1.0, double(sourceExtent) / double(fullExtent)) : 1.0;
 }
 
-ImageEditor::LoadResult ImageEditor::loadFromDisk(const QString &fileName,
-                                                  bool automaticWhiteBalance,
-                                                  const RawDecoder::Options &rawOptions)
-{
-    auto options = rawOptions;
-    options.automaticWhiteBalance = automaticWhiteBalance;
-    NeuralDevelopment::bindCancellation(options);
-    LoadResult result;
-    if (options.cfaStageFactory && automaticWhiteBalance) {
-        result.error = tr("Le débruitage neuronal expérimental nécessite la balance des blancs du boîtier.");
-        return result;
-    }
-    static_cast<ImageImport::Result &>(result) = ImageImport::load(fileName, options);
-    if (const auto *factory = options.cfaStageFactory.target<NeuralDevelopment::Factory>()) {
-        result.neuralApplied = factory->report && factory->report->called && factory->report->applied;
-        result.neuralReason = factory->report ? factory->report->reason : QString();
-        if (!result.neuralApplied && result.neuralReason.isEmpty())
-            result.neuralReason = tr("Le débruitage IA ne s’est pas appliqué à ce développement.");
-    }
-    if (!result.image.isNull()) {
-        result.editProxy = RenderChain::editProxy(result.image);
-        attachToneStatistics(result.image, result.editProxy);
-    }
-    return result;
-}
-
 // Current recipe, without per-call cancellation or retained camera signal.
 RawDecoder::Options ImageEditor::developmentOptions() const
 {
@@ -2701,44 +2657,9 @@ RawDecoder::Options ImageEditor::developmentOptions() const
     return options;
 }
 
-// Leaving an image keeps only what editing needs: the 2048 px proxy with its
-// own camera signal (about 78 MB for 32 MP instead of about 940 MB). Export
-// rebuilds the full master; a DCP change redecodes. Small images keep all.
-DecodedImageCache::Entry ImageEditor::retainedEntry(const ColorPipeline::WorkingImage &image,
-    const ColorPipeline::WorkingImage &proxy, const ImageMetadata &metadata,
-    std::shared_ptr<RawDecoder::DcpSource> dcpSource, QSize fullSize, bool imageIsProxy)
-{
-    const QString digest = image.dcpContext ? RawSelection::digest(image.dcpContext->profilePath) : QString();
-    const bool proxyIsMaster = proxy.linearRgba.block() == image.linearRgba.block();
-    if (proxyIsMaster && !imageIsProxy)
-        return {ColorPipeline::sharedCopy(image), ColorPipeline::sharedCopy(proxy), metadata, std::move(dcpSource), digest,
-                fullSize, false};
-    return {ColorPipeline::sharedCopy(proxy), ColorPipeline::sharedCopy(proxy), metadata, nullptr, digest, fullSize, true};
-}
-
-ImageEditor::LoadResult ImageEditor::sharedCopy(const LoadResult &loaded)
-{
-    LoadResult copy;
-    copy.image = ColorPipeline::sharedCopy(loaded.image);
-    copy.metadata = loaded.metadata;
-    copy.dcpSource = loaded.dcpSource;
-    copy.provenance = loaded.provenance;
-    copy.capabilities = loaded.capabilities;
-    copy.warnings = loaded.warnings;
-    copy.error = loaded.error;
-    copy.neuralApplied = loaded.neuralApplied;
-    copy.neuralReason = loaded.neuralReason;
-    copy.editProxy = ColorPipeline::sharedCopy(loaded.editProxy);
-    copy.cacheKey = loaded.cacheKey;
-    copy.memoryPressure = loaded.memoryPressure;
-    copy.fullSize = loaded.fullSize;
-    copy.proxyOnly = loaded.proxyOnly;
-    return copy;
-}
-
 DecodedImageCache::Entry ImageEditor::retainedCurrentEntry() const
 {
-    return retainedEntry(m_original, m_editProxy, m_sourceMetadata, m_dcpSource, m_fullSize, m_masterIsProxy);
+    return ImageLoading::retainedEntry(m_original, m_editProxy, m_sourceMetadata, m_dcpSource, m_fullSize, m_masterIsProxy);
 }
 
 
@@ -2862,55 +2783,12 @@ void ImageEditor::beginLoad(const QString &fileName, const QString &extension,
     options.cancellationRequested = [cancel] { return cancel->load(); };
     options.retainedDcpSource = std::make_shared<RawDecoder::DcpSource>();
     const auto key = m_currentCacheKey;
-    auto prefetchFuture = m_prefetchWatcher.future();
-    const auto transfer = promotePrefetch ? m_prefetchTransfer : nullptr;
+    ImageLoading::Request request{fileName, automaticWhiteBalance, options, source, key, cancel,
+                                  m_prefetchWatcher.future(), promotePrefetch ? m_prefetchTransfer : nullptr};
     m_loadWatcher.setFuture(m_tasks.submit<LoadResult>(
         QStringLiteral("load"), Tasks::Priority::Interactive,
-        [fileName, automaticWhiteBalance, options, source, resources = m_taskResources, key, cancel, prefetchFuture,
-         transfer](Tasks::Context &) mutable {
-            ImageCacheController *controller = &resources->cache;
-            if (transfer && prefetchFuture.isStarted()) {
-                prefetchFuture.waitForFinished();
-                auto ready = sharedCopy(*transfer);
-                if (!cancel->load() && !ready.image.isNull() && ready.cacheKey == key) return ready;
-            }
-            const auto peak = SystemMemory::estimateDecodePeak(fileName);
-            auto admission = controller->acquire(key, peak, false, cancel).takeResult();
-            if (admission.cached) {
-                auto &cached = *admission.cached;
-                const auto *neural = options.cfaStageFactory.target<NeuralDevelopment::Factory>();
-                if (cacheAssetsUnchanged(cached) && (!neural || neural->service)) {
-                    LoadResult result;
-                    result.image = std::move(cached.image); result.editProxy = std::move(cached.editProxy);
-                    result.metadata = std::move(cached.metadata); result.dcpSource = std::move(cached.dcpSource);
-                    result.fullSize = cached.fullSize; result.proxyOnly = cached.proxyOnly;
-                    result.neuralApplied = bool(options.cfaStageFactory);
-                    ImageImport::complete(result);
-                    return result;
-                }
-                admission.cached.reset();
-                admission = controller->acquire({}, peak, false, cancel).takeResult();
-            }
-            if (!admission.reservation || cancel->load()) {
-                controller->release(admission.reservation);
-                LoadResult result; result.error = admission.error.isEmpty() ? QStringLiteral("Chargement annulé.") : admission.error;
-                return result;
-            }
-            const auto release = qScopeGuard([&] { controller->release(admission.reservation); });
-            LoadResult loaded;
-            if (source) {
-                loaded.dcpSource = source;
-                loaded.image = RawDecoder::applyProfile(*source, options.dcpProfileOverride, &loaded.metadata, &loaded.error);
-                ImageImport::complete(loaded);
-                if (!loaded.image.isNull()) {
-                    loaded.editProxy = RenderChain::editProxy(loaded.image);
-                    attachToneStatistics(loaded.image, loaded.editProxy);
-                }
-            } else {
-                loaded = loadFromDisk(fileName, automaticWhiteBalance, options);
-            }
-            loaded.memoryPressure = admission.underPressure;
-            return loaded;
+        [request = std::move(request), resources = m_taskResources](Tasks::Context &) mutable {
+            return ImageLoading::load(std::move(request), resources->cache);
         }).future);
 }
 
@@ -3260,7 +3138,7 @@ void ImageEditor::startBeforeDevelopment()
             auto admission = controller->acquire(key, peak, false, cancel).takeResult();
             LoadResult before;
             before.cacheKey = key;
-            if (admission.cached && cacheAssetsUnchanged(*admission.cached)) {
+            if (admission.cached && ImageLoading::cacheAssetsUnchanged(*admission.cached)) {
                 const DecodedImageCache::Entry &cached = *admission.cached;
                 before.editProxy = ColorPipeline::sharedCopy(cached.editProxy.isNull() ? cached.image : cached.editProxy);
                 controller->insert(key, std::move(*admission.cached));   // only looked at
@@ -3275,7 +3153,7 @@ void ImageEditor::startBeforeDevelopment()
                 before.error = admission.error;
                 return before;
             }
-            LoadResult loaded = loadFromDisk(fileName, automaticWhiteBalance, options);
+            LoadResult loaded = ImageLoading::fromDisk(fileName, automaticWhiteBalance, options);
             before.error = loaded.error;
             // Only the proxy is kept: the full master is released here.
             before.editProxy = loaded.editProxy.isNull() ? std::move(loaded.image) : std::move(loaded.editProxy);
@@ -3327,40 +3205,8 @@ void ImageEditor::startPrefetch()
     m_prefetchWatcher.setFuture(m_tasks.submit<LoadResult>(
         QStringLiteral("prefetch"), Tasks::Priority::Background,
         [file, cancel, resources = m_taskResources, transfer](Tasks::Context &) {
-        ImageCacheController *controller = &resources->cache;
-        LoadResult result;
-        bool automaticWB = false;
-        QString key;
-        auto options = RawSelection::optionsForFile(file, &automaticWB, &key);
-        if (cancel->load() || key.isEmpty()) return result;
-        const auto peak = SystemMemory::estimateDecodePeak(file);
-        // Do not spend CPU on an image unlikely to fit the retention cap.
-        if (peak / 2 > controller->budgetBytes()) return result;
-        auto admission = controller->acquire(key, peak, true).takeResult();
-        if (admission.cached && !cacheAssetsUnchanged(*admission.cached)) {
-            admission.cached.reset();
-            admission = controller->acquire({}, peak, true).takeResult();
-        }
-        if (admission.cached) {
-            auto &entry = *admission.cached;
-            result.image = std::move(entry.image); result.editProxy = std::move(entry.editProxy);
-            result.metadata = std::move(entry.metadata); result.dcpSource = std::move(entry.dcpSource);
-            result.fullSize = entry.fullSize; result.proxyOnly = entry.proxyOnly;
-            result.cacheKey = key;
-            *transfer = sharedCopy(result);
-            return result;
-        }
-        if (!admission.reservation) return result;
-        const auto release = qScopeGuard([&] { controller->release(admission.reservation); });
-        if (cancel->load()) return result;
-        options.cancellationRequested = [cancel] { return cancel->load(); };
-        options.retainedDcpSource = std::make_shared<RawDecoder::DcpSource>();
-        result = loadFromDisk(file, automaticWB, options);
-        if (cancel->load()) return LoadResult{};
-        result.cacheKey = key;
-        *transfer = sharedCopy(result);
-        return result;
-    }).future);
+            return ImageLoading::prefetch(file, cancel, resources->cache, transfer);
+        }).future);
 }
 
 void ImageEditor::setBusy(bool busy)

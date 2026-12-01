@@ -15,7 +15,7 @@
 // full-resolution path as the IHM export.
 namespace TestRecipes {
 using Settings = ImageEditor::Settings;
-using LoadResult = ImageEditor::LoadResult;
+using LoadResult = ImageLoading::Result;
 
 struct Feature {
     QString name;

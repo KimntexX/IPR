@@ -171,6 +171,8 @@ set(IPR_ENGINE_SOURCES
     src/editor/ExportService.h
     src/editor/GeometryControls.h
     src/editor/GeometryControls.cpp
+    src/editor/ImageLoading.h
+    src/editor/ImageLoading.cpp
     src/editor/MaskControls.h
     src/editor/MaskControls.cpp
     src/editor/PanelHost.h
@@ -658,6 +660,8 @@ if(BUILD_TESTING)
     ipr_add_test(editSessionTests tests/edit_session_test.cpp)
     set_tests_properties(editSessionTests PROPERTIES LABELS "unit;history" TIMEOUT 60)
     ipr_add_test(exportServiceTests tests/export_service_test.cpp)
+    ipr_add_test(imageLoadingTests tests/image_loading_test.cpp)
+    set_tests_properties(imageLoadingTests PROPERTIES LABELS "unit;cache" TIMEOUT 120)
     ipr_add_test(rawSelectionTests tests/raw_selection_test.cpp)
     set_tests_properties(rawSelectionTests PROPERTIES LABELS "unit;raw" TIMEOUT 60)
     set_tests_properties(exportServiceTests PROPERTIES LABELS "unit;export" TIMEOUT 60)

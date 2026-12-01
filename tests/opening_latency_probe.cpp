@@ -1,4 +1,5 @@
 // Manual measurement only: no changes to rendering, no corpus sidecar writes.
+#include "ImageLoading.h"
 #include "ExportService.h"
 #include "imageeditor.h"
 #include "RenderChain.h"
@@ -235,7 +236,7 @@ public:
         options.normalizationManifest = manifest;
         options.lensCorrectionEnabled = optics;
         options.chromaticAberrationEnabled = optics;
-        auto loaded = ImageEditor::loadFromDisk(raw, false, options);
+        auto loaded = ImageLoading::fromDisk(raw, false, options);
         if (loaded.image.isNull()) return {{"error", loaded.error}};
         ImageEditor::Settings settings;
         settings.temperature = int(std::lround(loaded.image.referenceWhiteBalanceKelvin.value_or(5200.0)));
@@ -262,7 +263,7 @@ public:
         options.normalizationManifest = manifest;
         options.lensCorrectionEnabled = false;
         options.chromaticAberrationEnabled = false;
-        const auto loaded = ImageEditor::loadFromDisk(raw, false, options);
+        const auto loaded = ImageLoading::fromDisk(raw, false, options);
         if (loaded.image.isNull()) return {{"error", loaded.error}};
         const auto digest = [](const ipr::Image &m) {
             QCryptographicHash h(QCryptographicHash::Sha256);
