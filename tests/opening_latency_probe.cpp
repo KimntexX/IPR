@@ -1,4 +1,5 @@
 // Manual measurement only: no changes to rendering, no corpus sidecar writes.
+#include "ImageLoading.h"
 #include "ExportService.h"
 #include "imageeditor.h"
 #include "RenderChain.h"
@@ -235,7 +236,7 @@ public:
         options.normalizationManifest = manifest;
         options.lensCorrectionEnabled = optics;
         options.chromaticAberrationEnabled = optics;
-        auto loaded = ImageEditor::loadFromDisk(raw, false, options);
+        auto loaded = ImageLoading::fromDisk(raw, false, options);
         if (loaded.image.isNull()) return {{"error", loaded.error}};
         ImageEditor::Settings settings;
         settings.temperature = int(std::lround(loaded.image.referenceWhiteBalanceKelvin.value_or(5200.0)));
@@ -262,7 +263,7 @@ public:
         options.normalizationManifest = manifest;
         options.lensCorrectionEnabled = false;
         options.chromaticAberrationEnabled = false;
-        const auto loaded = ImageEditor::loadFromDisk(raw, false, options);
+        const auto loaded = ImageLoading::fromDisk(raw, false, options);
         if (loaded.image.isNull()) return {{"error", loaded.error}};
         const auto digest = [](const ipr::Image &m) {
             QCryptographicHash h(QCryptographicHash::Sha256);
@@ -374,8 +375,8 @@ public:
             QObject::connect(&timeout, &QTimer::timeout, &loop, [&] { timedOut = true; loop.quit(); });
             timeout.start(180000);
             const auto profilesBefore = profiles();
-            const bool prefetchInFlight = editor.m_prefetchTaskActive &&
-                QFileInfo(editor.m_prefetchFile) == QFileInfo(paths[index]);
+            const bool prefetchInFlight = editor.m_prefetch->developing() &&
+                QFileInfo(editor.m_prefetch->developedFile()) == QFileInfo(paths[index]);
             editor.loadImage(QUrl::fromLocalFile(paths[index]));
             if (editor.busy()) loop.exec();
             const double readyMs = elapsed(timer);
@@ -383,8 +384,7 @@ public:
             QObject::disconnect(busyConnection);
             bool prefetchIdle = true;
             if (idleMs > 0) prefetchIdle = waitFor([&] {
-                return !editor.busy() && !editor.m_prefetchTaskActive &&
-                    !editor.m_prefetchTimer.isActive() && editor.m_prefetchQueue.isEmpty();
+                return !editor.busy() && !editor.m_prefetch->developing() && !editor.m_prefetch->planned();
             }, idleMs);
             // Statistics are published asynchronously by the controller thread.
             waitFor([] { return false; }, 100);

@@ -64,8 +64,8 @@ Du plus sûr au plus délicat. Chaque palier est une fusion à part, sans aucun 
 | **E3** | `ExportService` : export, lots, sélection | Moyen : tâches, annulation | Tests d'export et de lot ; fichiers identiques au bit près. **Fait**, voir ci-dessous |
 | **E4** | `RawSelection` : options, profils, statut | Moyen | `editorRawDevelopmentTests`, parité. **Fait**, voir ci-dessous |
 | **E5** | Panneaux `geometry`, `masks`, `retouch` en objets exposés | Moyen : **contrat QML** | Tests QML ; IHM-CONN à jour ; moteur puis QML sur branche enfant. **Fait**, voir ci-dessous |
-| **E6** | `EditSession` : réglages, historique, compagnon | **Élevé** : au centre de tout | Tests d'historique et de restauration ; conversion `.ipr` intacte |
-| **E7** | `ImageSession` : chargement, proxy, préchargement | **Élevé** : concurrence, mémoire, latence d'ouverture | `editorImageCacheTests`, mesures d'ouverture, contrôles de ressources |
+| **E6** | `EditSession` : réglages, historique, compagnon | **Élevé** : au centre de tout | Tests d'historique et de restauration ; conversion `.ipr` intacte. **Fait**, voir ci-dessous |
+| **E7** | `ImageSession` : chargement, proxy, préchargement | **Élevé** : concurrence, mémoire, latence d'ouverture | `editorImageCacheTests`, mesures d'ouverture, contrôles de ressources. **Fait en partie**, voir ci-dessous |
 | **E8** | Reste : façade, nettoyage, retrait de ce qui ne sert plus | Faible | Suite complète |
 
 **E1 d'abord, parce qu'il a le plus de valeur** : c'est lui qui ouvre les trois chantiers suivants.
@@ -119,6 +119,38 @@ Branche `patch_editor_sequencer`, issue de `dev` au tag de la largeur de capteur
   [suivi des raccordements](suivi-raccordements-ihm.md) (IHM-CONN-013, 015, 017) est à jour. `imageeditor.cpp` passe de
   3 824 à 3 442 lignes, l'en-tête de 179 à 148 propriétés et commandes exposées. Suite complète, 91 tests sur 91 ; au
   démarrage de l'application, mêmes avertissements QML que `dev`.
+
+### État au 1er décembre 2026
+
+E3 à E5 sont intégrés à `dev` (`5119733`), sans tag, après le rejeu du banc de Codex (section 8.2) et l'essai des panneaux
+par l'utilisateur. E6 reprend sur `patch_editor_sequencer`.
+
+- **E6 :** `EditSession` porte l'état d'édition de la photo ouverte : la recette, l'historique, le geste en cours, la
+  restauration d'une étape, la lecture seule d'un compagnon venu d'une version plus récente et le presse-papiers des
+  réglages. Elle porte aussi les règles qui allaient avec : une étape s'enregistre hors geste et hors restauration ; une
+  photo ouverte reprend sa recette et son historique, et une recette enregistrée hors historique (application à une
+  sélection) devient une étape ; un collage laisse à la photo son cadrage, ses masques, ses retouches et son mode de
+  balance. Cette dernière règle, `RecipeTransfer::ontoPhoto`, sert aussi à `ExportService::applyToFiles`, qui l'écrivait
+  une seconde fois. L'éditeur garde les signaux, le rendu, le redéveloppement et l'écriture du fichier. Le contrat QML ne
+  change pas. `edit_session_test` couvre l'ouverture avec ou sans compagnon, la lecture seule, la reprise de
+  l'historique, l'étape d'une application par lot, gestes et restaurations, la liste des étapes et des instantanés, et le
+  collage. Suite complète, 95 tests sur 95. `imageeditor.cpp` passe à 3 398 lignes : le volume restant tient au
+  chargement, au rendu et au constructeur, qui relèvent d'E7.
+- **E7, en trois temps.** Le nom prévu, `ImageSession`, cède la place à deux pièces.
+  - `ImageLoading`, des fonctions libres, porte le travail des tâches : le type du résultat d'un chargement, le décodage
+    avec les statistiques de tons partagées, la vérification des profils d'une entrée de cache, ce qu'une photo laisse
+    au cache, les corps des tâches de chargement (préchargement repris, cache, profil seul ou fichier entier), de
+    préchargement et de développement sans réseau pour la comparaison avant/après. Les outils l'appellent directement.
+  - `Prefetcher`, un `QObject`, porte la planification du préchargement : file des voisines, minuterie, tâche
+    surveillée, générations qui écartent un résultat annulé, pause sous pression mémoire et reprise par l'ouverture de la
+    même photo. L'éditeur lui fournit le cache, une fonction qui soumet la tâche et son état de disponibilité.
+
+  **Reste dans l'éditeur**, faute d'un découpage sans risque à ce stade : l'enchaînement de l'ouverture
+  (`beginLoad`, `applyLoadedImage`, révisions, aperçu intégré au RAW, publication de l'original) et le constructeur
+  qui raccorde les tâches. Ils lisent et écrivent l'état du rendu, du détail et des panneaux ; les séparer demande
+  d'abord de sortir le rendu, à traiter avec E8. `image_loading_test` et `prefetcher_test` couvrent les nouvelles
+  pièces ; suite complète, 97 tests sur 97 ; serveur de rendu identique au bit près sur 30 états. `imageeditor.cpp`
+  passe à 3 180 lignes.
 
 ## 4. Ce que ce plan débloque
 
@@ -263,3 +295,62 @@ Pour E5, la sonde passe par `editor.geometryControls` et
 `editor.maskControls`. La substitution des appels a été vérifiée contre la
 sonde du commit E5 avant de reprendre les cas supplémentaires d'export et
 d'application à la sélection du commit `97d2d0d`.
+
+### 8.3. Rejeu du palier E6 — 1er décembre 2026
+
+Le candidat `db5117e` reprend E3 à E5 depuis `dev` (`5119733`).
+Le banc conserve les quatre RAW et la référence `708137c`, avec le même
+environnement GCC 13, Qt 6.8.3 et LibRaw 0.21.2 sous WSL. Le build utilise la
+sonde du candidat et le manifeste de normalisation identique à la référence.
+
+Les neuf tests ciblés passent. `editorHistoryTests` et `historyQmlTests`
+vérifient Annuler/Rétablir, les instantanés et l'historique restauré à la
+réouverture. `editSessionTests` vérifie la reprise d'un compagnon et
+l'enregistrement d'une étape lorsque la recette de lot diffère.
+`editorBatchTests` vérifie le collage et l'application à la sélection,
+notamment la conservation de la balance des blancs de la photo cible.
+Sur les RAW réels, la campagne d'export compare les empreintes des recettes
+et des historiques après l'application à la sélection. Le collage,
+Annuler/Rétablir et les instantanés sont couverts par les tests ciblés sur
+des images de test.
+
+Le rejeu retrouve à l'identique les 144 rendus, les 24 observations de
+l'éditeur et les huit contrôles d'export et d'application à la sélection.
+
+- [Rendus et observations de l'éditeur](../validation/raw/p3-sequencer-e6-parity-v001-20261201T175322Z.json)
+- [Exports et application à la sélection](../validation/raw/p3-sequencer-e6-export-v001-20261201T175322Z.json)
+
+### 8.4. Rejeu du palier E7 — 1er décembre 2026
+
+Le candidat `851e2b1` est comparé aux références `708137c` sur les mêmes
+quatre RAW avec GCC 13, Qt 6.8.3 et LibRaw 0.21.2 sous WSL. Les deux
+exécutions utilisent les mêmes profils et les mêmes octets du manifeste RAW.
+
+Les 144 rendus, les 24 observations de l'éditeur et les huit contrôles
+d'export et d'application à la sélection concordent à l'identique.
+
+- [Rendus et observations de l'éditeur](../validation/raw/p3-sequencer-e7-parity-v001-20261201T181700Z.json)
+- [Exports et application à la sélection](../validation/raw/p3-sequencer-e7-export-v001-20261201T181700Z.json)
+
+Les huit tests ciblés passent sous GCC, dont `imageViewportQmlTests` et
+`stackTests` lors de la passe séquentielle. `editorImageCacheTests` vérifie
+qu'une ouverture reprend le décodage de la voisine en cours, qu'une voisine
+déjà préchargée s'ouvre sans décodage supplémentaire et que ses réglages
+individuels sont restaurés. `prefetcherTests` exerce la file et l'annulation.
+`imageLoadingTests` vérifie la réutilisation d'un développement en cache
+et le choix de l'aperçu sans réseau, y compris si aucun cache ne le contient.
+Ces contrôles de cache et de préchargement emploient des fixtures de test.
+
+Sous Windows, `editorNeuralTests` passe avec DirectML et le modèle bêta
+épinglé sur `6V1A9539.CR3` à ISO 3200. La vue « Avant » conserve le rendu
+sans réseau, la vue « Après » change quand la force est modifiée et la
+désactivation restaure exactement le rendu initial. Le test vérifie aussi
+la réouverture avec une recette IA.
+[Preuve des parcours ciblés](../validation/raw/p3-sequencer-e7-paths-v001-20261201T182130Z.json).
+
+La cible facultative `openingLatencyProbe` échoue à la compilation sous GCC.
+Les lignes 378–388 de `tests/opening_latency_probe.cpp` accèdent toujours à
+`m_prefetchTaskActive`, `m_prefetchFile`, `m_prefetchTimer` et
+`m_prefetchQueue`, retirés d'`ImageEditor`. Le banc de parité utilise
+`iprRenderServer` et `editorGeometryTests`. La latence de navigation sur les
+RAW réels reste à mesurer après raccordement de cette sonde.

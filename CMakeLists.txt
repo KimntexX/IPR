@@ -166,12 +166,18 @@ set(IPR_ENGINE_SOURCES
     src/editor/SegmentationModel.cpp
     src/editor/AdjustmentTable.h
     src/editor/AdjustmentTable.cpp
+    src/editor/EditSession.h
+    src/editor/EditSession.cpp
     src/editor/ExportService.h
     src/editor/GeometryControls.h
     src/editor/GeometryControls.cpp
+    src/editor/ImageLoading.h
+    src/editor/ImageLoading.cpp
     src/editor/MaskControls.h
     src/editor/MaskControls.cpp
     src/editor/PanelHost.h
+    src/editor/Prefetcher.h
+    src/editor/Prefetcher.cpp
     src/editor/RetouchControls.h
     src/editor/RetouchControls.cpp
     src/editor/ExportService.cpp
@@ -653,7 +659,13 @@ if(BUILD_TESTING)
     ipr_add_test(colorGradingTests tests/color_grading_test.cpp)
     ipr_add_test(imageExportTests tests/image_export_test.cpp)
     ipr_add_test(editorBatchTests tests/batch_test.cpp)
+    ipr_add_test(editSessionTests tests/edit_session_test.cpp)
+    set_tests_properties(editSessionTests PROPERTIES LABELS "unit;history" TIMEOUT 60)
     ipr_add_test(exportServiceTests tests/export_service_test.cpp)
+    ipr_add_test(imageLoadingTests tests/image_loading_test.cpp)
+    ipr_add_test(prefetcherTests tests/prefetcher_test.cpp)
+    set_tests_properties(prefetcherTests PROPERTIES LABELS "unit;cache" TIMEOUT 60)
+    set_tests_properties(imageLoadingTests PROPERTIES LABELS "unit;cache" TIMEOUT 120)
     ipr_add_test(rawSelectionTests tests/raw_selection_test.cpp)
     set_tests_properties(rawSelectionTests PROPERTIES LABELS "unit;raw" TIMEOUT 60)
     set_tests_properties(exportServiceTests PROPERTIES LABELS "unit;export" TIMEOUT 60)
