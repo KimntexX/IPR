@@ -354,3 +354,39 @@ Les lignes 378–388 de `tests/opening_latency_probe.cpp` accèdent toujours à
 `m_prefetchQueue`, retirés d'`ImageEditor`. Le banc de parité utilise
 `iprRenderServer` et `editorGeometryTests`. La latence de navigation sur les
 RAW réels reste à mesurer après raccordement de cette sonde.
+
+### 8.5. Rejeu du palier E8 — 1er décembre 2026
+
+Le candidat `82af22e` reprend E6 et E7 depuis `dev` (`8cb17ef`).
+Le banc conserve les quatre RAW et la référence `708137c`. Les mesures
+utilisent GCC 13, Qt 6.8.3 et LibRaw 0.21.2 sous WSL, ainsi que les mêmes
+profils et les mêmes octets du manifeste RAW que la référence.
+
+Les 144 rendus, les 24 observations de l'éditeur et les huit contrôles
+d'export et d'application à la sélection concordent à l'identique.
+
+Les huit tests ciblés passent sous GCC. `editorDetailTests` vérifie les
+tuiles du rendu courant contre le rendu entier, puis la publication des
+tuiles de l'original et leur conservation pendant une retouche.
+`editorMasksTests` vérifie que l'affinage apparaît dans l'aperçu sans
+modifier la recette ni l'historique, que son annulation restaure l'aperçu
+et que son application ajoute une étape. `renderJobsTests` vérifie aussi
+la composition des formes temporaires pour les propositions par clic.
+
+Le test de sélection d'objet est rejoué sous Windows avec l'encodeur et
+le décodeur SAM bêta épinglés, sur l'image de test du banc. Le clic propose
+une zone avant validation. L'annulation laisse la recette intacte et la
+validation rend le masque ou la zone de retouche disponible.
+
+Sous GCC, les cibles ordinaires et dix sondes facultatives compilent sur
+`82af22e`. La onzième, `demosaicProbe`, emploie la surcharge LibRaw pour
+les chemins larges Windows et échoue déjà avec ce code sur `dev`.
+Le correctif `b12b7b1` conserve cette surcharge sous Windows et
+utilise l'encodage des chemins Qt sous Linux. La compilation complète,
+dont `openingLatencyProbe` et les onze sondes, passe avec ce correctif.
+`demosaicProbe` termine une mesure AHD sur une copie de `IMG_7217.CR2`
+dans un dossier accentué.
+
+- [Rendus et observations de l'éditeur](../validation/raw/p3-sequencer-e8-parity-v001-20261201T193117Z.json)
+- [Exports et application à la sélection](../validation/raw/p3-sequencer-e8-export-v001-20261201T193117Z.json)
+- [Tests ciblés, compilation et modèle de sélection](../validation/raw/p3-sequencer-e8-paths-v001-20261201T193749Z.json)
