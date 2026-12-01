@@ -66,7 +66,7 @@ Du plus sûr au plus délicat. Chaque palier est une fusion à part, sans aucun 
 | **E5** | Panneaux `geometry`, `masks`, `retouch` en objets exposés | Moyen : **contrat QML** | Tests QML ; IHM-CONN à jour ; moteur puis QML sur branche enfant. **Fait**, voir ci-dessous |
 | **E6** | `EditSession` : réglages, historique, compagnon | **Élevé** : au centre de tout | Tests d'historique et de restauration ; conversion `.ipr` intacte. **Fait**, voir ci-dessous |
 | **E7** | `ImageSession` : chargement, proxy, préchargement | **Élevé** : concurrence, mémoire, latence d'ouverture | `editorImageCacheTests`, mesures d'ouverture, contrôles de ressources. **Fait en partie**, voir ci-dessous |
-| **E8** | Reste : façade, nettoyage, retrait de ce qui ne sert plus | Faible | Suite complète |
+| **E8** | Reste : façade, nettoyage, retrait de ce qui ne sert plus | Faible | Suite complète. **Fait en partie**, voir ci-dessous |
 
 **E1 d'abord, parce qu'il a le plus de valeur** : c'est lui qui ouvre les trois chantiers suivants.
 
@@ -151,6 +151,26 @@ par l'utilisateur. E6 reprend sur `patch_editor_sequencer`.
   d'abord de sortir le rendu, à traiter avec E8. `image_loading_test` et `prefetcher_test` couvrent les nouvelles
   pièces ; suite complète, 97 tests sur 97 ; serveur de rendu identique au bit près sur 30 états. `imageeditor.cpp`
   passe à 3 180 lignes.
+
+### État au 2 décembre 2026
+
+E6 et E7 sont intégrés à `dev` (`8cb17ef`), sans tag, après le banc de Codex (sections 8.3 et 8.4) et l'essai de
+l'utilisateur. E8 reprend sur `patch_editor_sequencer`, en trois temps.
+
+- **E8a, `RenderJobs` :** des fonctions libres portent le travail des tâches de rendu : l'aperçu sous réservation
+  mémoire, le détail en pleine résolution, une tuile et une tuile de l'original, la composition des formes passagères
+  de l'aperçu (affinage d'un masque en cours, proposition d'objet), le recadrage d'une vue de détail et la liste des
+  tuiles pour le QML. `render_jobs_test` les couvre.
+- **E8b :** les douze réactions que le constructeur raccordait en lambdas (fin d'un rendu, d'un détail, d'une tuile,
+  d'un chargement, d'un export, d'un lot, changements du cache et de la liste) deviennent des fonctions membres
+  nommées. Le constructeur passe à 81 lignes et ne fait plus que raccorder.
+- **E8c :** retrait de `releaseCurrentImage`, sans appel depuis le 17 octobre, et de dix-huit inclusions inutiles.
+
+`imageeditor.cpp` passe de 4 168 lignes avant E3 à 3 075. **L'objectif de 800 lignes n'est pas atteint.** Restent
+dans l'éditeur : les 36 commandes de réglages et leurs propriétés QML, l'enchaînement de l'ouverture
+(`beginLoad`, `applyLoadedImage`), la planification du détail et des tuiles, la sélection d'objet et l'affinage des
+masques, qui lisent et écrivent l'état de la vue. Les sortir demande un objet de vue (aperçu publié, détail, tuiles)
+et un changement du contrat QML des réglages : à décider avant de poursuivre.
 
 ## 4. Ce que ce plan débloque
 
