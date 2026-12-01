@@ -287,3 +287,38 @@ l'éditeur et les huit contrôles d'export et d'application à la sélection.
 
 - [Rendus et observations de l'éditeur](../validation/raw/p3-sequencer-e6-parity-v001-20261201T175322Z.json)
 - [Exports et application à la sélection](../validation/raw/p3-sequencer-e6-export-v001-20261201T175322Z.json)
+
+### 8.4. Rejeu du palier E7 — 1er décembre 2026
+
+Le candidat `851e2b1` est comparé aux références `708137c` sur les mêmes
+quatre RAW avec GCC 13, Qt 6.8.3 et LibRaw 0.21.2 sous WSL. Les deux
+exécutions utilisent les mêmes profils et les mêmes octets du manifeste RAW.
+
+Les 144 rendus, les 24 observations de l'éditeur et les huit contrôles
+d'export et d'application à la sélection concordent à l'identique.
+
+- [Rendus et observations de l'éditeur](../validation/raw/p3-sequencer-e7-parity-v001-20261201T181700Z.json)
+- [Exports et application à la sélection](../validation/raw/p3-sequencer-e7-export-v001-20261201T181700Z.json)
+
+Les huit tests ciblés passent sous GCC, dont `imageViewportQmlTests` et
+`stackTests` lors de la passe séquentielle. `editorImageCacheTests` vérifie
+qu'une ouverture reprend le décodage de la voisine en cours, qu'une voisine
+déjà préchargée s'ouvre sans décodage supplémentaire et que ses réglages
+individuels sont restaurés. `prefetcherTests` exerce la file et l'annulation.
+`imageLoadingTests` vérifie la réutilisation d'un développement en cache
+et le choix de l'aperçu sans réseau, y compris si aucun cache ne le contient.
+Ces contrôles de cache et de préchargement emploient des fixtures de test.
+
+Sous Windows, `editorNeuralTests` passe avec DirectML et le modèle bêta
+épinglé sur `6V1A9539.CR3` à ISO 3200. La vue « Avant » conserve le rendu
+sans réseau, la vue « Après » change quand la force est modifiée et la
+désactivation restaure exactement le rendu initial. Le test vérifie aussi
+la réouverture avec une recette IA.
+[Preuve des parcours ciblés](../validation/raw/p3-sequencer-e7-paths-v001-20261201T182130Z.json).
+
+La cible facultative `openingLatencyProbe` échoue à la compilation sous GCC.
+Les lignes 378–388 de `tests/opening_latency_probe.cpp` accèdent toujours à
+`m_prefetchTaskActive`, `m_prefetchFile`, `m_prefetchTimer` et
+`m_prefetchQueue`, retirés d'`ImageEditor`. Le banc de parité utilise
+`iprRenderServer` et `editorGeometryTests`. La latence de navigation sur les
+RAW réels reste à mesurer après raccordement de cette sonde.
