@@ -3126,31 +3126,7 @@ void ImageEditor::startBeforeDevelopment()
         QStringLiteral("beforeDevelopment"), Tasks::Priority::Interactive,
         [fileName = m_currentFile.toLocalFile(), automaticWhiteBalance = m_edit.settings().automaticWhiteBalance,
          options, key, cancel, resources = m_taskResources](Tasks::Context &) {
-            ImageCacheController *controller = &resources->cache;
-            const quint64 peak = SystemMemory::estimateDecodePeak(fileName);
-            auto admission = controller->acquire(key, peak, false, cancel).takeResult();
-            LoadResult before;
-            before.cacheKey = key;
-            if (admission.cached && ImageLoading::cacheAssetsUnchanged(*admission.cached)) {
-                const DecodedImageCache::Entry &cached = *admission.cached;
-                before.editProxy = ColorPipeline::sharedCopy(cached.editProxy.isNull() ? cached.image : cached.editProxy);
-                controller->insert(key, std::move(*admission.cached));   // only looked at
-                return before;
-            }
-            if (admission.cached) {
-                admission.cached.reset();
-                admission = controller->acquire({}, peak, false, cancel).takeResult();
-            }
-            const auto release = qScopeGuard([&] { controller->release(admission.reservation); });
-            if (!admission.reservation || cancel->load()) {
-                before.error = admission.error;
-                return before;
-            }
-            LoadResult loaded = ImageLoading::fromDisk(fileName, automaticWhiteBalance, options);
-            before.error = loaded.error;
-            // Only the proxy is kept: the full master is released here.
-            before.editProxy = loaded.editProxy.isNull() ? std::move(loaded.image) : std::move(loaded.editProxy);
-            return before;
+            return ImageLoading::withoutNetwork(fileName, automaticWhiteBalance, options, key, cancel, resources->cache);
         }).future);
 }
 

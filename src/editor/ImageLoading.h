@@ -67,6 +67,13 @@ Result load(Request request, ImageCacheController &controller);
 Result prefetch(const QString &fileName, const ImageCacheController::CancelToken &cancel,
                 ImageCacheController &controller, const std::shared_ptr<Result> &transfer);
 
+// The same photo developed without the neural stage, for the before/after comparison: the
+// cache's development when it holds one (looked at, then kept), else a decoding under a memory
+// reservation. Only the edit proxy is kept; `error` says why there is none.
+Result withoutNetwork(const QString &fileName, bool automaticWhiteBalance, const RawDecoder::Options &options,
+                      const QString &cacheKey, const ImageCacheController::CancelToken &cancel,
+                      ImageCacheController &controller);
+
 } // namespace ImageLoading
 
 #endif // IPR_EDITOR_IMAGELOADING_H

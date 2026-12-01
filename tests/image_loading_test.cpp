@@ -117,6 +117,25 @@ int main(int argc, char **argv)
         if (!check(stopped.image.isNull() && !stopped.error.isEmpty(), "a cancelled opening says why")) return 1;
     }
     {
+        // Without the network: the cache's development is looked at and kept, else decoded; the proxy only.
+        auto entry = ImageLoading::retainedEntry(decoded.image, decoded.editProxy, decoded.metadata, nullptr,
+                                                 QSize(64, 40), false);
+        const auto *proxyBlock = entry.editProxy.linearRgba.block();
+        controller.insert(QStringLiteral("before"), std::move(entry));
+        const qsizetype entries = controller.count();
+        const auto fromCache = ImageLoading::withoutNetwork(photo, false, {}, QStringLiteral("before"), token(), controller);
+        if (!check(fromCache.editProxy.linearRgba.block() == proxyBlock && fromCache.image.isNull() &&
+                       controller.count() == entries,
+                   "the cached development is looked at and kept")) return 1;
+        const auto fromFile = ImageLoading::withoutNetwork(photo, false, {}, QStringLiteral("not cached"), token(), controller);
+        if (!check(!fromFile.editProxy.isNull() && fromFile.image.isNull() && fromFile.error.isEmpty() &&
+                       fromFile.cacheKey == QStringLiteral("not cached"),
+                   "an absent development is decoded, its proxy kept")) return 1;
+        const auto stopped = ImageLoading::withoutNetwork(photo, false, {}, QStringLiteral("not cached"), token(true),
+                                                          controller);
+        if (!check(stopped.editProxy.isNull(), "a cancelled comparison develops nothing")) return 1;
+    }
+    {
         // A cached entry whose lens profile changed is not reused.
         const QString lens = QDir(directory.path()).filePath(QStringLiteral("lens.lcp"));
         QFile file(lens);
