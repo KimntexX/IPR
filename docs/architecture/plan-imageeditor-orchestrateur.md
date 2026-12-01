@@ -41,7 +41,7 @@ QML
      ├─ ImageSession     chargement, proxy, préchargement, source courante.
      ├─ EditSession      réglages courants, validation, historique, compagnon.
      ├─ ExportService    export, lots, sélection.
-     ├─ RawController    développement, profils, statut.
+     ├─ RawSelection     développement, profils, statut.
      └─ Panneaux         geometry, masks, retouch (QObject exposés, comme editor.stacking).
 ```
 
@@ -61,9 +61,9 @@ Du plus sûr au plus délicat. Chaque palier est une fusion à part, sans aucun 
 | **E0** | Filet de sécurité : mesurer la couverture réelle, ajouter les tests manquants, figer l'état de référence | Nul | Suite verte, parité de rendu de référence |
 | **E1** | `RenderChain` : sortir `renderWorkingImage`, `renderTones`, `stageKeys`, `cropped`, `maskValues` | **Faible** : déjà statiques | Parité octet par octet sur le corpus. **Fait**, voir ci-dessous |
 | **E2** | Réglages par table : un seul accès par nom, à la place des 87 fonctions proches | Faible | Tests existants ; la table pilote aussi recette et clés. **Fait en partie**, voir ci-dessous |
-| **E3** | `ExportService` : export, lots, sélection | Moyen : tâches, annulation | Tests d'export et de lot ; fichiers identiques au bit près |
-| **E4** | `RawController` : options, profils, statut | Moyen | `editorRawDevelopmentTests`, parité |
-| **E5** | Panneaux `geometry`, `masks`, `retouch` en objets exposés | Moyen : **contrat QML** | Tests QML ; IHM-CONN à jour ; moteur puis QML sur branche enfant |
+| **E3** | `ExportService` : export, lots, sélection | Moyen : tâches, annulation | Tests d'export et de lot ; fichiers identiques au bit près. **Fait**, voir ci-dessous |
+| **E4** | `RawSelection` : options, profils, statut | Moyen | `editorRawDevelopmentTests`, parité. **Fait**, voir ci-dessous |
+| **E5** | Panneaux `geometry`, `masks`, `retouch` en objets exposés | Moyen : **contrat QML** | Tests QML ; IHM-CONN à jour ; moteur puis QML sur branche enfant. **Fait**, voir ci-dessous |
 | **E6** | `EditSession` : réglages, historique, compagnon | **Élevé** : au centre de tout | Tests d'historique et de restauration ; conversion `.ipr` intacte |
 | **E7** | `ImageSession` : chargement, proxy, préchargement | **Élevé** : concurrence, mémoire, latence d'ouverture | `editorImageCacheTests`, mesures d'ouverture, contrôles de ressources |
 | **E8** | Reste : façade, nettoyage, retrait de ce qui ne sert plus | Faible | Suite complète |
@@ -85,6 +85,40 @@ Intégré à `dev` depuis la branche `patch_render_chain`, après la retouche B3
 - **E2 :** 21 fonctions quasi identiques cèdent la place à `setAdjustment` et `AdjustmentTable`, qui porte noms et bornes. **Restent hors de la
   table** la recette, les clés de cache et les 40 fonctions restantes, ce qui demandera plus que ce palier sans risque : à reprendre
   avec E6. Une valeur qui n'est pas un nombre est désormais refusée, seul changement de comportement.
+
+### État au 30 novembre 2026
+
+Branche `patch_editor_sequencer`, issue de `dev` au tag de la largeur de capteur.
+
+- **E3 :** l'export de l'image ouverte, l'export par lot, l'application d'une recette à la sélection et le message de fin de lot
+  passent dans l'espace de noms `ExportService`, en fonctions libres : ils ne portent aucun état. L'éditeur garde les commandes,
+  leurs vérifications, les tâches et leurs observateurs ; il fournit au service un décodeur, seul lien avec le développement RAW.
+  Le générateur d'images de test, le serveur de rendu et la sonde de latence appellent le service directement. `imageeditor.cpp`
+  passe de 4 168 à 4 052 lignes, `imageeditor.h` de 803 à 784.
+- **Tests :** `export_service_test` couvre le lot (fichier existant gardé, nom libre suivant, échec nommé avec sa raison),
+  l'annulation pendant une image, l'absence de contrôleur, de jeton ou de décodeur, la reconstruction pleine résolution qui échoue,
+  le refus d'un export sans le débruitage neuronal de l'aperçu, le format refusé, l'application d'une recette (cadrage et balance
+  automatique propres à chaque photo, température de prise de vue sans compagnon) et le résumé limité à trois échecs.
+- **Parité :** le serveur de rendu donne des pixels identiques au bit près avant et après sur 30 états, 5 scènes (R6 III, R7, 60D)
+  et 6 états : neutre, objectif, ombres, clarté, netteté, géométrie avec recadrage. Contrat QML inchangé.
+- **E4 :** le choix du développement RAW (profil boîtier, manifeste de calibration et profil d'objectif, chacun épinglé par
+  l'empreinte de ses octets, corrections optiques, force neuronale) devient une valeur, `RawSelection::Choice`, que l'éditeur garde
+  à la place de treize membres. Des fonctions libres en tirent les options de décodage, la recette, l'identité de cache et les
+  textes du panneau RAW ; elles retrouvent une ressource déplacée par ses octets et signalent ce qui a changé depuis
+  l'enregistrement. Le nom prévu, `RawController`, cède la place à un espace de noms : le choix ne porte ni ressource ni
+  invariant propre. L'éditeur garde le service neuronal, le mode signé de la session et le rechargement. `imageeditor.cpp` passe
+  de 4 052 à 3 824 lignes ; `raw_selection_test` couvre empreintes, relocalisation, avertissements à l'ouverture, ressources
+  modifiées écartées, options d'un fichier en arrière-plan, identité de cache et textes. Même parité de rendu, 30 états sur 30.
+- **E5 :** sur la branche enfant `patch_editor_panels`, en trois commits. Les commandes des panneaux Géométrie, Retouche et
+  Masques passent dans `GeometryControls`, `RetouchControls` et `MaskControls`, des `QObject` exposés au QML comme
+  `editor.stacking` : `editor.geometryControls`, `editor.retouchControls`, `editor.maskControls`. Chacun construit la valeur
+  suivante et la remet à l'éditeur par `PanelHost`, une interface courte : la recette, la taille de la photo, la source de
+  l'aperçu et les validations, qui gardent historique, sauvegarde et rendu dans l'éditeur. Le cadrage pendant l'édition du
+  recadrage (`cropEditing`), l'affinage des masques et la sélection d'objet par clics restent sur l'éditeur : ils pilotent la
+  vue ou des tâches sur l'aperçu, et suivront E7. Le contrat QML change ; le
+  [suivi des raccordements](suivi-raccordements-ihm.md) (IHM-CONN-013, 015, 017) est à jour. `imageeditor.cpp` passe de
+  3 824 à 3 442 lignes, l'en-tête de 179 à 148 propriétés et commandes exposées. Suite complète, 91 tests sur 91 ; au
+  démarrage de l'application, mêmes avertissements QML que `dev`.
 
 ## 4. Ce que ce plan débloque
 
@@ -123,3 +157,109 @@ Intégré à `dev` depuis la branche `patch_render_chain`, après la retouche B3
 
 Quand lancer E0 et E1 : je les proposerais **après la validation de B3**, avant B5, pour éviter d'ajouter encore des
 commandes à `ImageEditor`. Les paliers suivants peuvent s'intercaler entre les lots, sans bloquer les fonctionnalités.
+
+## 8. Référence P3 avant le déplacement des traitements
+
+La [preuve `p3-sequencer-baseline-v001-20261130T124723Z`](../validation/raw/p3-sequencer-baseline-v001-20261130T124723Z.json) fixe le
+rendu du moteur `708137c` sur deux scènes du Canon EOS 60D
+(`IMG_7217`, `_MG_7597`) et deux du Canon EOS R6 Mark III
+(`6V1A0032`, `6V1A9539`). Elle contient 36 états de rendu et six
+observations de l'éditeur par photo.
+
+| Parcours | États couverts | Vérification |
+| --- | --- | --- |
+| `iprRenderServer` | Neutre, développement RAW, balance des blancs, lumière, courbes, couleur, mélangeur, étalonnage, effets, bruit classique et signé, netteté, optique et géométrie | SHA-256 du flux RGB 16 bits, dimensions, profil ICC, déclaration de rendu |
+| `editorGeometryTests` | TIFF neutre, puis masque radial à +0,7 EV avec rotation, perspective et recadrage | Aperçu RGBA8 au bit près, octets des exports TIFF, PNG et JPEG, nombre de masques et rotation enregistrés dans le sidecar |
+
+Rejouer la preuve sur l'ancien moteur et le nouveau avec la même version de Qt,
+de LibRaw et des encodeurs, le même catalogue de profils et les mêmes RAW.
+Compiler les cibles `iprRenderServer` et `editorGeometryTests` en Release,
+puis renseigner les variables de chemin `build`, `corpus`, `campaign` et la variable `candidate` avec le SHA du moteur candidat.
+
+```sh
+python tests/audit_editor_sequencer.py \
+  --server "$build/iprRenderServer" --editor-probe "$build/editorGeometryTests" \
+  --base "$corpus" --revision "$candidate" \
+  --baseline docs/validation/raw/p3-sequencer-baseline-v001-20261130T124723Z.json \
+  --output "$campaign/p3-sequencer-candidat-v001.json"
+```
+
+Le script renvoie un code non nul dès qu'un état diffère, y compris si une
+observation ou une scène manque. Il exclut l'horodatage et l'empreinte de
+l'exécutable des déclarations comparées. Ils restent tracés dans la preuve.
+Avec `--smoke`, utiliser une référence créée avec la même option. Le rejeu court retrouve les 20 observations au bit près sur deux RAW.
+La référence complète a été établie sous WSL avec GCC 13, Qt 6.8.3 et LibRaw 0.21.2.
+
+Ce lot couvre le parcours classique et le débruitage caméra signé. Les modèles
+IA et les scénarios de concurrence gardent leurs validations
+dédiées.
+
+### 8.1. Palier E3 — export et sélection
+
+La [référence E3](../validation/raw/p3-sequencer-e3-v001-20261130T130126Z.json) fixe
+le comportement avant l'extraction d'`ExportService`. Le Canon EOS R6 Mark III
+sert de photo source et le Canon EOS 60D de destinataire. Les deux RAW sont
+copiés dans le répertoire temporaire de la sonde pour préserver les originaux
+et leurs sidecars.
+
+- Exporter la photo source retouchée et recadrée en JPEG, PNG, TIFF et DNG.
+  Comparer les dimensions et l'empreinte des octets complets.
+- Appliquer +0,75 EV et un contraste de +24 aux deux photos sélectionnées.
+  Vérifier que la recette du 60D conserve sa balance des blancs, son
+  développement RAW, son masque, sa rotation et sa note. Vérifier l'ajout
+  d'une étape à l'historique et comparer les empreintes des recettes et
+  historiques des deux photos.
+- Exporter les deux photos en TIFF dans le même lot. Vérifier le nombre de
+  fichiers, les deux empreintes et la conservation d'un fichier déjà présent
+  sous le nom prévu.
+
+La commande E3 utilise seulement `editorGeometryTests`. Elle se rejoue avant
+et après le déplacement avec le même compilateur, les mêmes bibliothèques,
+profils et RAW.
+
+```sh
+python tests/audit_editor_sequencer.py --e3 \
+  --editor-probe "$build/editorGeometryTests" --base "$corpus" \
+  --revision "$candidate" --baseline docs/validation/raw/p3-sequencer-e3-v001-20261130T130126Z.json \
+  --output "$campaign/p3-sequencer-e3-candidat-v001.json"
+```
+
+Pour les recettes, les octets de `config/raw-normalization.json` font partie
+des entrées du test. Le [premier rejeu](../validation/raw/p3-sequencer-e3-parity-v001-20261130T130528Z.json)
+sur `7157926` retrouve les six exports à l'identique. Les deux recettes
+diffèrent uniquement par l'empreinte du manifeste RAW dans la recette et
+l'historique. Le build de référence hérite d'un checkout Windows en CRLF,
+alors que l'instantané Git du candidat fournit les mêmes données en LF.
+Le [second rejeu](../validation/raw/p3-sequencer-e3-parity-v002-20261130T131012Z.json)
+aligne les octets du manifeste embarqué avant de comparer intégralement les
+recettes et les historiques. Résultat sous WSL avec GCC 13 : huit observations identiques.
+
+### 8.2. Rejeu des paliers E4 et E5 — 1er décembre 2026
+
+Les deux versions candidates partent du même moteur de référence `708137c`.
+Comparer séparément la campagne générale et celle des exports. Les mesures
+utilisent GCC 13, Qt 6.8.3 et LibRaw 0.21.2 sous WSL, ainsi que les mêmes
+profils et les mêmes octets du manifeste RAW que la référence.
+
+| Palier | Révision du moteur | Rendus et observations de l'éditeur | Exports et application à la sélection |
+| --- | --- | --- | --- |
+| E4, choix du développement RAW | `258885f` | [Preuve E4](../validation/raw/p3-sequencer-e4-parity-v001-20261201T121308Z.json) | [Exports E4](../validation/raw/p3-sequencer-e4-export-v001-20261201T121308Z.json) |
+| E5, contrôleurs des panneaux | `7a0cf75` | [Preuve E5](../validation/raw/p3-sequencer-e5-parity-v001-20261201T121308Z.json) | [Exports E5](../validation/raw/p3-sequencer-e5-export-v001-20261201T121308Z.json) |
+
+`editorRawDevelopmentTests` vérifie la réouverture d'une recette RAW avec
+un manifeste mis à jour, les avertissements sur les profils et le cache.
+`rawSelectionTests` vérifie la relocalisation par empreinte et le refus
+d'une ressource modifiée pour les travaux en arrière-plan. Ces deux tests
+utilisent des ressources de test. La campagne photographique utilise les
+quatre RAW du 60D et du R6 Mark III.
+
+Pour chaque palier, les 144 rendus et les 24 observations de l'éditeur
+concordent à l'identique avec la référence. Les huit observations d'export
+et d'application à la sélection concordent aussi. Les quatre tests ciblés passent
+sous GCC pour E4 et E5. Les cinq tests supplémentaires des masques,
+de la retouche et du viewport QML passent aussi pour E5.
+
+Pour E5, la sonde passe par `editor.geometryControls` et
+`editor.maskControls`. La substitution des appels a été vérifiée contre la
+sonde du commit E5 avant de reprendre les cas supplémentaires d'export et
+d'application à la sélection du commit `97d2d0d`.

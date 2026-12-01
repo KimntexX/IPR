@@ -1,3 +1,4 @@
+#include "RawSelection.h"
 #include "TestRecipes.h"
 #include "image_testing.h"
 
@@ -222,7 +223,7 @@ int main(int argc, char **argv)
         TestRecipes::load("sample.generatormockraw");
         check(!received.automaticWhiteBalance && !received.lensCorrectionEnabled
               && !received.chromaticAberrationEnabled
-              && received.normalizationManifest == ImageEditor::defaultCalibrationManifest()
+              && received.normalizationManifest == RawSelection::defaultManifest()
               && !received.normalizationManifest.isEmpty(), "Base decode differs from the IHM recipe");
 
         QTextStream(stdout) << "Generator: root discovery, groups/all, current presets, TIFF/ICC, isolation, shared folders and safety passed.\n";

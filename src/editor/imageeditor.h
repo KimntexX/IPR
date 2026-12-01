@@ -7,6 +7,11 @@
 #include "ColorMixer.h"
 #include "EditHistory.h"
 #include "EditRecipe.h"
+#include "ExportService.h"
+#include "GeometryControls.h"
+#include "MaskControls.h"
+#include "PanelHost.h"
+#include "RetouchControls.h"
 #include "ToneCurve.h"
 #include "DecodedImageCache.h"
 #include "ImageCacheController.h"
@@ -16,6 +21,7 @@
 #include "RenderChain.h"
 #include "RenderStageCache.h"
 #include "RawDecoder.h"
+#include "RawSelection.h"
 #include "NeuralCfa.h"
 #include "StackSession.h"
 #include "TaskRunner.h"
@@ -84,7 +90,7 @@ private:
     QTimer m_refreshTimer;
 };
 
-class ImageEditor final : public QObject
+class ImageEditor final : public QObject, private PanelHost
 {
     Q_OBJECT
     Q_PROPERTY(QAbstractItemModel *imageModel READ imageModel CONSTANT)
@@ -96,6 +102,9 @@ class ImageEditor final : public QObject
     // The photo's camera or ISO has no qualified noise law: the network's is estimated from the photo.
     Q_PROPERTY(bool neuralNoiseLawEstimated READ neuralNoiseLawEstimated NOTIFY rawDevelopmentChanged)
     Q_PROPERTY(QObject *stacking READ stacking CONSTANT)
+    Q_PROPERTY(GeometryControls *geometryControls READ geometryControls CONSTANT)
+    Q_PROPERTY(RetouchControls *retouchControls READ retouchControls CONSTANT)
+    Q_PROPERTY(MaskControls *maskControls READ maskControls CONSTANT)
     Q_PROPERTY(QUrl folder READ folder NOTIFY folderChanged)
     Q_PROPERTY(QString imageSource READ imageSource NOTIFY previewChanged)
     Q_PROPERTY(bool embeddedPreview READ embeddedPreview NOTIFY previewChanged)
@@ -152,10 +161,7 @@ class ImageEditor final : public QObject
     Q_PROPERTY(QVariantList snapshots READ snapshots NOTIFY historyChanged)
     // Point colour: the picked points in picking order, each {colour (sRGB swatch of
     // its source), hue, saturation, luminance, variance, range}.
-    Q_PROPERTY(QVariantMap geometry READ geometry NOTIFY geometryChanged)
-    Q_PROPERTY(QVariantList localMasks READ localMasks NOTIFY localMasksChanged)
     // The zone of one mask in the preview (-1: none); never saved nor exported.
-    Q_PROPERTY(int localMaskOverlay READ localMaskOverlay WRITE setLocalMaskOverlay NOTIFY localMaskOverlayChanged)
     Q_PROPERTY(bool maskRefinementBusy READ maskRefinementBusy NOTIFY maskRefinementChanged)
     Q_PROPERTY(int maskRefinementPreview READ maskRefinementPreview NOTIFY maskRefinementChanged)
     Q_PROPERTY(QString maskRefinementMessage READ maskRefinementMessage NOTIFY maskRefinementChanged)
@@ -170,8 +176,6 @@ class ImageEditor final : public QObject
     Q_PROPERTY(bool objectSelectionHasProposal READ objectSelectionHasProposal NOTIFY objectSelectionChanged)
     Q_PROPERTY(int objectSelectionClicks READ objectSelectionClicks NOTIFY objectSelectionChanged)
     Q_PROPERTY(QString objectSelectionMessage READ objectSelectionMessage NOTIFY objectSelectionChanged)
-    Q_PROPERTY(QVariantList retouches READ retouches NOTIFY retouchesChanged)
-    Q_PROPERTY(int retouchOverlay READ retouchOverlay WRITE setRetouchOverlay NOTIFY retouchOverlayChanged)
     Q_PROPERTY(bool cropEditing READ cropEditing WRITE setCropEditing NOTIFY cropEditingChanged)
     Q_PROPERTY(QVariantList pointColors READ pointColors NOTIFY pointColorsChanged)
     // Range overlay of one point in the preview (-1: none); never saved nor exported.
@@ -205,13 +209,9 @@ public:
                          ThumbnailProvider *thumbnailProvider = nullptr,
                          QObject *parent = nullptr,
                          ImageCacheController::Sampler memorySampler = {});
-    // RAW calibration the IHM applies by default (ADR-0007), for offline tools.
-    static QString defaultCalibrationManifest();
 
-    // Offline tools (test generator, render server): the export pipeline
-    // without sidecars or preferences.
     using Settings = EditRecipe::Settings;
-    using ExportResult = ImageExporter::Result;
+    using ExportResult = ExportService::Result;
     // Move only: a copy shares the images read only, through sharedCopy.
     struct LoadResult : ImageImport::Result
     {
@@ -227,14 +227,6 @@ public:
     static LoadResult loadFromDisk(const QString &fileName,
                                    bool automaticWhiteBalance,
                                    const RawDecoder::Options &rawOptions = {});
-    static ExportResult writeImage(const ColorPipeline::WorkingImage &source,
-                                   const Settings &settings,
-                                   const QString &target, const QString &format,
-                                   int quality);
-    // The 16-bit sRGB pixels of a TIFF export, in memory; null with *error set
-    // on failure.
-    static QImage renderSrgb16(const ColorPipeline::WorkingImage &source,
-                               const Settings &settings, QString *error);
     ~ImageEditor() override;
 
     QAbstractItemModel *imageModel();
@@ -280,13 +272,13 @@ public:
     bool rawImage() const;
     bool rawProfileFastPathAvailable() const;
     Q_INVOKABLE void resetRawDevelopment();
-    bool lensCorrectionEnabled() const { return m_lensCorrectionEnabled; }
-    bool chromaticAberrationEnabled() const { return m_chromaticAberrationEnabled; }
+    bool lensCorrectionEnabled() const { return m_raw.lensCorrectionEnabled; }
+    bool chromaticAberrationEnabled() const { return m_raw.chromaticAberrationEnabled; }
     Q_INVOKABLE void setLensCorrectionEnabled(bool enabled);
     Q_INVOKABLE void setChromaticAberrationEnabled(bool enabled);
     QString opticalDevelopmentStatus() const;
-    QString selectedCameraProfile() const { return m_cameraProfile; }
-    bool rawNormalizationEnabled() const { return m_rawNormalizationEnabled; }
+    QString selectedCameraProfile() const { return m_raw.cameraProfile; }
+    bool rawNormalizationEnabled() const { return m_raw.normalizationEnabled; }
     bool automaticWhiteBalance() const { return m_settings.automaticWhiteBalance; }
     QString rawNormalizationManifest() const;
     QString rawDevelopmentStatus() const;
@@ -372,8 +364,8 @@ public:
     Q_INVOKABLE void setNeuralDenoiseEnabled(bool enabled);
     Q_INVOKABLE void setNeuralDenoiseStrength(int strength);
     bool neuralDenoiseAllowed() const { return m_neuralAllowed; }
-    bool neuralDenoiseActive() const { return m_neuralApplied && m_neuralStrength > 0; }
-    int neuralDenoiseStrength() const { return m_neuralStrength > 0 ? m_neuralStrength : 50; }
+    bool neuralDenoiseActive() const { return m_neuralApplied && m_raw.neuralStrength > 0; }
+    int neuralDenoiseStrength() const { return m_raw.neuralStrength > 0 ? m_raw.neuralStrength : 50; }
     QString neuralDenoiseUnavailableReason() const;
     bool neuralNoiseLawEstimated() const;
     QString neuralDenoiseEngine() const;
@@ -388,41 +380,15 @@ public:
     Q_INVOKABLE void resetToneCurve(int channel);
     Q_INVOKABLE void resetToneCurves();
     Q_INVOKABLE void resetAdjustments();
-    // The geometry panel. Names: rotation, vertical, horizontal, aspect, scale, offsetX, offsetY.
-    QVariantMap geometry() const;
+    // The geometry panel's commands; the crop being edited shows the whole canvas.
+    GeometryControls *geometryControls() const { return m_geometryControls.get(); }
     bool cropEditing() const;
     void setCropEditing(bool editing);
-    Q_INVOKABLE void setGeometryValue(const QString &name, double value);
-    Q_INVOKABLE void turnGeometry();
-    Q_INVOKABLE void mirrorGeometry(bool horizontal);
-    Q_INVOKABLE void setGeometryCrop(double x, double y, double width, double height);
-    Q_INVOKABLE void setGeometryCropRatio(double ratio);
-    Q_INVOKABLE void setGeometryConstrain(bool constrain);
-    Q_INVOKABLE void resetGeometryCrop();
-    Q_INVOKABLE void resetGeometry();
-    // Proposes a rotation, and perspectives if the lines allow them, from the photo's straight
-    // lines: "level", "vertical" or "full". The result goes in the geometry, where it can be
-    // changed or undone; a refusal changes nothing and says why in the status.
-    Q_INVOKABLE void proposeStraightening(const QString &mode);
 
-    // The masks' panel. Coordinates: the normalized canvas (LocalAdjustments). Kinds: linear,
-    // radial, brush. Combinations: add, subtract, intersect. A bad index does nothing.
-    QVariantList localMasks() const;
-    int localMaskOverlay() const { return m_localMaskOverlay; }
-    QVariantList retouches() const;
-    int retouchOverlay() const { return m_retouchOverlay; }
-    void setRetouchOverlay(int retouch);
-    // kind: "remove", "heal" or "clone". Returns its index, -1 when refused.
-    Q_INVOKABLE int addRetouch(const QString &kind);
-    Q_INVOKABLE void removeRetouch(int retouch);
-    Q_INVOKABLE void setRetouchVisible(int retouch, bool visible);
-    Q_INVOKABLE void setRetouchOpacity(int retouch, double opacity);
-    // From a zone's pixel to its source, shares of the canvas's sides.
-    Q_INVOKABLE void setRetouchSource(int retouch, double shiftX, double shiftY);
-    // points: u, v, u, v..., on the normalized canvas.
-    Q_INVOKABLE void addRetouchStroke(int retouch, const QVariantList &points, double size, double feather);
-    // Widening of a retouch's object, a share of the canvas's long side.
-    Q_INVOKABLE void setRetouchObjectMargin(int retouch, double margin);
+    // The masks panel's commands; refining a mask stays here, below.
+    MaskControls *maskControls() const { return m_maskControls.get(); }
+    // The retouch panel's commands.
+    RetouchControls *retouchControls() const { return m_retouchControls.get(); }
     // Choosing an object by clicks (B6), with the detection model. A selection adds an object
     // shape to a mask (-1: a new mask), or makes a new retouch of that kind ("remove", "heal" or
     // "clone") whose zone is the object. Nothing changes before applyObjectSelection.
@@ -442,22 +408,6 @@ public:
     bool objectSelectionHasProposal() const { return bool(m_objectProposal); }
     int objectSelectionClicks() const { return int(m_objectClicks.size()); }
     QString objectSelectionMessage() const { return m_objectMessage; }
-    void setLocalMaskOverlay(int mask);
-    // The index of the new mask, -1 when it could not be added.
-    Q_INVOKABLE int addLocalMask(const QString &kind);
-    Q_INVOKABLE void removeLocalMask(int mask);
-    Q_INVOKABLE int duplicateLocalMask(int mask);
-    Q_INVOKABLE bool moveLocalMask(int from, int to);
-    Q_INVOKABLE void setLocalMaskName(int mask, const QString &name);
-    Q_INVOKABLE void setLocalMaskVisible(int mask, bool visible);
-    Q_INVOKABLE void setLocalMaskOpacity(int mask, double opacity);
-    Q_INVOKABLE void setLocalMaskValue(int mask, const QString &parameter, double value);
-    Q_INVOKABLE int addLocalMaskShape(int mask, const QString &kind, const QString &combine);
-    Q_INVOKABLE void removeLocalMaskShape(int mask, int shape);
-    Q_INVOKABLE void setLocalMaskShape(int mask, int shape, const QVariantMap &values);
-    // points: [x0, y0, x1, y1, ...] on the normalized canvas, a stroke as one history step.
-    Q_INVOKABLE void addLocalMaskStroke(int mask, int shape, const QVariantList &points, double size, double feather, double flow);
-    Q_INVOKABLE void setLocalMaskContour(int mask, int shape, const QVariantList &points);
     Q_INVOKABLE bool canRefineLocalMask(int mask) const;
     Q_INVOKABLE void refineLocalMask(int mask);
     Q_INVOKABLE bool applyLocalMaskRefinement();
@@ -495,13 +445,8 @@ signals:
     void toneCurvesReset();
     void adjustmentsReset(int temperatureKelvin, int tint);
     void pointColorsChanged();
-    void geometryChanged();
-    void localMasksChanged();
-    void localMaskOverlayChanged();
     void maskRefinementChanged();
     void objectSelectionChanged();
-    void retouchesChanged();
-    void retouchOverlayChanged();
     void cropEditingChanged();
     void pointColorOverlayChanged();
 
@@ -519,8 +464,8 @@ private:
         const ColorPipeline::WorkingImage &proxy, const ImageMetadata &metadata,
         std::shared_ptr<RawDecoder::DcpSource> dcpSource, QSize fullSize, bool imageIsProxy);
     DecodedImageCache::Entry retainedCurrentEntry() const;
-    void commitGeometry(Geometry::Settings next);
-    bool commitLocalMasks(LocalAdjustments::Masks next);
+    void commitGeometry(Geometry::Settings next) override;
+    bool commitLocalMasks(LocalAdjustments::Masks next) override;
     void finishLocalMaskRefinement();
     void refreshMaskRefinementPreview();
     enum class ObjectTarget { None, Mask, Retouch };
@@ -529,19 +474,19 @@ private:
     void answerObjectClicks();
     void finishObjectClicks();
     void clearObjectSelection();
-    bool commitRetouches(Retouch::Operations next);
+    bool commitRetouches(Retouch::Operations next) override;
     bool originalFramingStale() const;
     RawDecoder::Options developmentOptions() const;
     // The preview's source (edit proxy, or the image) and its pixel scale.
-    const ColorPipeline::WorkingImage &previewSource() const;
-    double previewPixelScale() const;
-    static QString cacheKeyForFile(const QString &fileName,
-                                   bool automaticWhiteBalance,
-                                   const QString &profile = {}, const QString &manifest = {},
-                                   const QString &lensProfile = {}, bool lensResolved = false,
-                                   bool lensCorrection = true, bool chromaticAberration = true,
-                                   bool cameraSignalExperiment = false,
-                                   int neuralStrength = 0, const QString &neuralModelId = {});
+    const ColorPipeline::WorkingImage &previewSource() const override;
+    double previewPixelScale() const override;
+    // PanelHost: the recipe and the photo the panels edit.
+    const Settings &recipe() const override { return m_settings; }
+    ipr::Size sourceSize() const override;
+    void overlayChanged() override;
+    void reportStatus(const QString &message) override { setStatusMessage(message); }
+    // The cache identity of the open photo's development, with its neural stage when allowed.
+    QString developmentKey(const QString &fileName, bool automaticWhiteBalance) const;
     void reloadRawDevelopment();
     RawDevelopment rawDevelopmentRecipe() const;
     void beginLoad(const QString &fileName, const QString &extension,
@@ -591,11 +536,10 @@ private:
     void schedulePrefetch();
     void startPrefetch();
     void cancelPrefetch();
-    static RawDecoder::Options optionsForFile(const QString &path, bool *automaticWhiteBalance, QString *key);
     void setBusy(bool busy);
     void refreshBusyState();
     void setStatusMessage(const QString &message);
-    void reportError(const QString &message);
+    void reportError(const QString &message) override;
     // For what comes back at every render or save: once, until the message changes.
     void reportNewError(const QString &message);
     QString currentFileKey() const;
@@ -614,16 +558,12 @@ private:
     ImageImport::Provenance m_importProvenance;
     ImageImport::Capabilities m_importCapabilities;
     QStringList m_importWarnings;
-    QString m_cameraProfile;
-    QString m_normalizationManifest;
-    bool m_rawNormalizationEnabled = true;
+    RawSelection::Choice m_raw;   // the RAW development chosen for the open photo
     bool m_denoiseBeforeProfile = false;   // experimental session switch, kept across images
     bool m_neuralAllowed = false;
     bool m_neuralReload = false;
     bool m_neuralApplied = false;
     QString m_neuralReason;
-    int m_neuralStrength = 0;
-    QString m_neuralModelId;
     QString m_neuralModelPath;
     mutable QString m_neuralServiceId;
     mutable QString m_neuralError;
@@ -637,14 +577,6 @@ private:
     bool m_inAdjustmentGesture = false;
     bool m_geometryGesture = false;
     bool m_restoringHistory = false;
-    QString m_rawDevelopmentWarning;
-    QString m_profileSha256;
-    QString m_manifestSha256;
-    QString m_lensProfile;
-    QString m_lensProfileSha256;
-    bool m_lensProfileResolved = false;
-    bool m_lensCorrectionEnabled = true;
-    bool m_chromaticAberrationEnabled = true;
     RawDevelopment m_appliedRawDevelopment;
     bool m_appliedAutomaticWhiteBalance = false;
     std::shared_ptr<RawDecoder::DcpSource> m_dcpSource;
@@ -660,7 +592,9 @@ private:
     };
     std::shared_ptr<TaskResources> m_taskResources;
     std::unique_ptr<StackSession> m_stacking;
-    int m_localMaskOverlay = -1;
+    std::unique_ptr<GeometryControls> m_geometryControls;
+    std::unique_ptr<RetouchControls> m_retouchControls;
+    std::unique_ptr<MaskControls> m_maskControls;
     int m_maskRefinementTarget = -1;
     bool m_maskRefinementActive = false;
     quint64 m_maskRefinementGeneration = 0;
@@ -686,7 +620,6 @@ private:
     QFutureWatcher<ObjectSelection::Analysis> m_objectAnalysisWatcher;
     struct ObjectAnswer { std::shared_ptr<const ipr::Image> mask; QString error; };
     QFutureWatcher<ObjectAnswer> m_objectClickWatcher;
-    int m_retouchOverlay = -1;
     ImageCacheController &m_decodedImageCache;
     // Preview only; cleared with the image it belongs to.
     RenderStageCache &m_renderStageCache;
@@ -751,19 +684,9 @@ private:
     QTimer m_sidecarDebounce;
     QFutureWatcher<RenderChain::Preview> m_renderWatcher;
     QFutureWatcher<ExportResult> m_exportWatcher;
-    struct BatchResult
-    {
-        int written = 0;
-        QStringList failed;   // file names, with the reason
-        bool cancelled = false;
-    };
-    static BatchResult applyToFiles(const QStringList &files, const Settings &settings, bool asShot,
-                                    const QHash<QString, UserImageMetadata> &annotations);
-    static BatchResult exportFiles(Tasks::Context &context, const QStringList &files, const QString &folder,
-                            const QString &format, int quality, ImageCacheController *controller,
-                              ImageCacheController::CancelToken cancel,
-                              std::shared_ptr<NeuralCfa::Service> neural = {},
-                              const QString &neuralError = {}, bool neuralAllowed = false);
+    using BatchResult = ExportService::BatchResult;
+    // Decodes a selected file with its saved recipe, for a batch export.
+    ExportService::Decoder batchDecoder() const;
     void finishBatch(const BatchResult &result, const QString &done);
     bool asShotWhiteBalance() const;
     QFutureWatcher<BatchResult> m_batchApplyWatcher;

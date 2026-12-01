@@ -1,4 +1,5 @@
 // Manual measurement only: no changes to rendering, no corpus sidecar writes.
+#include "ExportService.h"
 #include "imageeditor.h"
 #include "RenderChain.h"
 #include "Sidecar.h"
@@ -239,7 +240,7 @@ public:
         ImageEditor::Settings settings;
         settings.temperature = int(std::lround(loaded.image.referenceWhiteBalanceKelvin.value_or(5200.0)));
         settings.brightness = float(exposureEv);
-        const auto written = ImageEditor::writeImage(loaded.image, settings, out, "TIFF", 100);
+        const auto written = ExportService::writeImage(loaded.image, settings, out, "TIFF", 100);
         return {{"output", out}, {"exposure", exposureEv}, {"success", written.success},
                 {"message", written.message}, {"dcp", loaded.metadata.dcpProfile},
                 {"raw_normalization", loaded.metadata.rawNormalizationApplied}};
