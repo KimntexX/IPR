@@ -199,3 +199,33 @@ alors que l'instantané Git du candidat fournit les mêmes données en LF.
 Le [second rejeu](../validation/raw/p3-sequencer-e3-parity-v002-20261130T131012Z.json)
 aligne les octets du manifeste embarqué avant de comparer intégralement les
 recettes et les historiques. Résultat sous WSL avec GCC 13 : huit observations identiques.
+
+### 8.2. Rejeu des paliers E4 et E5 — 1er décembre 2026
+
+Les deux versions candidates partent du même moteur de référence `708137c`.
+Comparer séparément la campagne générale et celle des exports. Les mesures
+utilisent GCC 13, Qt 6.8.3 et LibRaw 0.21.2 sous WSL, ainsi que les mêmes
+profils et les mêmes octets du manifeste RAW que la référence.
+
+| Palier | Révision du moteur | Rendus et observations de l'éditeur | Exports et application à la sélection |
+| --- | --- | --- | --- |
+| E4, choix du développement RAW | `258885f` | [Preuve E4](../validation/raw/p3-sequencer-e4-parity-v001-20261201T121308Z.json) | [Exports E4](../validation/raw/p3-sequencer-e4-export-v001-20261201T121308Z.json) |
+| E5, contrôleurs des panneaux | `7a0cf75` | [Preuve E5](../validation/raw/p3-sequencer-e5-parity-v001-20261201T121308Z.json) | [Exports E5](../validation/raw/p3-sequencer-e5-export-v001-20261201T121308Z.json) |
+
+`editorRawDevelopmentTests` vérifie la réouverture d'une recette RAW avec
+un manifeste mis à jour, les avertissements sur les profils et le cache.
+`rawSelectionTests` vérifie la relocalisation par empreinte et le refus
+d'une ressource modifiée pour les travaux en arrière-plan. Ces deux tests
+utilisent des ressources de test. La campagne photographique utilise les
+quatre RAW du 60D et du R6 Mark III.
+
+Pour chaque palier, les 144 rendus et les 24 observations de l'éditeur
+concordent à l'identique avec la référence. Les huit observations d'export
+et d'application à la sélection concordent aussi. Les quatre tests ciblés passent
+sous GCC pour E4 et E5. Les cinq tests supplémentaires des masques,
+de la retouche et du viewport QML passent aussi pour E5.
+
+Pour E5, la sonde passe par `editor.geometryControls` et
+`editor.maskControls`. La substitution des appels a été vérifiée contre la
+sonde du commit E5 avant de reprendre les cas supplémentaires d'export et
+d'application à la sélection du commit `97d2d0d`.
