@@ -226,11 +226,11 @@ int sequencerExportServiceAudit(const QString &source, const QString &target)
         return 2;
     editor.setImageRating(4);
     editor.setAdjustment(QStringLiteral("contrast"), -18);
-    editor.setGeometryValue(QStringLiteral("rotation"), -7);
-    const int mask = editor.addLocalMask(QStringLiteral("radial"));
+    editor.geometryControls()->setValue(QStringLiteral("rotation"), -7);
+    const int mask = editor.maskControls()->add(QStringLiteral("radial"));
     if (!check(mask >= 0, "create the recipient's local mask"))
         return 2;
-    editor.setLocalMaskValue(mask, QStringLiteral("exposure"), -0.5);
+    editor.maskControls()->setValue(mask, QStringLiteral("exposure"), -0.5);
     if (!check(settled(editor), "prepare the recipient's own edits"))
         return 2;
     editor.saveCurrentAdjustments();
@@ -244,8 +244,8 @@ int sequencerExportServiceAudit(const QString &source, const QString &target)
         return 2;
     editor.setAdjustment(QStringLiteral("brightness"), 0.75);
     editor.setAdjustment(QStringLiteral("contrast"), 24);
-    editor.setGeometryValue(QStringLiteral("rotation"), 11);
-    editor.setGeometryCrop(0.09, 0.08, 0.82, 0.84);
+    editor.geometryControls()->setValue(QStringLiteral("rotation"), 11);
+    editor.geometryControls()->setCrop(0.09, 0.08, 0.82, 0.84);
     if (!check(settled(editor), "prepare source tones and geometry"))
         return 2;
 
