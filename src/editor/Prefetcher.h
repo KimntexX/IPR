@@ -50,6 +50,10 @@ public:
     Handover handOver(const QString &fileName);
     // The development under way, finished or not; empty when none started.
     QFuture<Result> future() const { return m_watcher.future(); }
+    // Whether a development runs, of which photo, and whether more are planned.
+    bool developing() const { return m_active; }
+    QString developedFile() const { return m_file; }
+    bool planned() const { return m_timer.isActive() || !m_queue.isEmpty(); }
 
     // Starts the next planned development when the editor is idle and the cache has room.
     void start();

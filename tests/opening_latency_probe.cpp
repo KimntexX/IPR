@@ -375,8 +375,8 @@ public:
             QObject::connect(&timeout, &QTimer::timeout, &loop, [&] { timedOut = true; loop.quit(); });
             timeout.start(180000);
             const auto profilesBefore = profiles();
-            const bool prefetchInFlight = editor.m_prefetchTaskActive &&
-                QFileInfo(editor.m_prefetchFile) == QFileInfo(paths[index]);
+            const bool prefetchInFlight = editor.m_prefetch->developing() &&
+                QFileInfo(editor.m_prefetch->developedFile()) == QFileInfo(paths[index]);
             editor.loadImage(QUrl::fromLocalFile(paths[index]));
             if (editor.busy()) loop.exec();
             const double readyMs = elapsed(timer);
@@ -384,8 +384,7 @@ public:
             QObject::disconnect(busyConnection);
             bool prefetchIdle = true;
             if (idleMs > 0) prefetchIdle = waitFor([&] {
-                return !editor.busy() && !editor.m_prefetchTaskActive &&
-                    !editor.m_prefetchTimer.isActive() && editor.m_prefetchQueue.isEmpty();
+                return !editor.busy() && !editor.m_prefetch->developing() && !editor.m_prefetch->planned();
             }, idleMs);
             // Statistics are published asynchronously by the controller thread.
             waitFor([] { return false; }, 100);
