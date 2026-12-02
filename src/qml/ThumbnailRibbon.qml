@@ -51,7 +51,7 @@ Rectangle {
                 implicitWidth: 26
                 visible: ribbon.editor.selectedImageCount > 0
                 text: "×"
-                ToolTip.visible: hovered
+                HelpTip { text: parent.ToolTip.text }
                 ToolTip.text: qsTr("Désélectionner toutes les images")
                 onClicked: ribbon.editor.clearImageSelection()
             }

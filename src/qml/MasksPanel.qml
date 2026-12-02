@@ -470,7 +470,7 @@ Item {
                         text: "⧉"
                         Layout.preferredWidth: 30
                         Accessible.name: qsTr("Dupliquer %1").arg(maskRow.modelData.name)
-                        ToolTip.visible: hovered
+                        HelpTip { text: parent.ToolTip.text }
                         ToolTip.text: qsTr("Dupliquer")
                         hoverEnabled: true
                         onClicked: root.duplicateMask(maskRow.index)
@@ -480,7 +480,7 @@ Item {
                         text: "✕"
                         Layout.preferredWidth: 30
                         Accessible.name: qsTr("Supprimer %1").arg(maskRow.modelData.name)
-                        ToolTip.visible: hovered
+                        HelpTip { text: parent.ToolTip.text }
                         ToolTip.text: qsTr("Supprimer")
                         hoverEnabled: true
                         onClicked: root.controls.remove(maskRow.index)

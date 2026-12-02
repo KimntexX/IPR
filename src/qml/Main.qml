@@ -473,7 +473,7 @@ ApplicationWindow {
             enabled: uiPreferences.writable
             Accessible.name: uiPreferences.layout.showFilmstrip
                 ? qsTr("Replier le ruban des images") : qsTr("Afficher le ruban des images")
-            ToolTip.visible: hovered
+            HelpTip { text: parent.ToolTip.text }
             ToolTip.text: Accessible.name
             onClicked: uiPreferences.setValue("layout/showFilmstrip", !uiPreferences.layout.showFilmstrip)
             contentItem: ChevronIcon {
