@@ -123,6 +123,8 @@ set(IPR_ENGINE_SOURCES
     src/panorama/PanoramaJob.cpp
     src/stack/StackAlignment.h
     src/stack/StackAlignment.cpp
+    src/stack/BayerDrizzle.h
+    src/stack/BayerDrizzle.cpp
     src/stack/StackMerge.h
     src/stack/StackMerge.cpp
     src/stack/StackTurbulence.h
@@ -219,6 +221,16 @@ set(IPR_ENGINE_SOURCES
     src/raw/CameraCharacterization.cpp
     src/raw/NoiseLaw.h
     src/raw/NoiseLaw.cpp
+    src/raw/NoiseQualification.h
+    src/raw/NoiseQualification.cpp
+    src/raw/NoiseReport.h
+    src/raw/NoiseReport.cpp
+    src/raw/NoisePairMeasure.h
+    src/raw/NoisePairMeasure.cpp
+    src/raw/NoiseProfiles.h
+    src/raw/NoiseProfiles.cpp
+    src/raw/NoiseSession.h
+    src/raw/NoiseSession.cpp
     src/raw/CfaNoiseStage.h
     src/raw/CfaNoiseStage.cpp
     src/raw/NeuralCfa.h
@@ -231,6 +243,7 @@ set(IPR_QML_FILES
     src/qml/Main.qml
     src/qml/ApplicationActions.qml
     src/qml/AiActivityPopup.qml
+    src/qml/HelpTip.qml
     src/qml/PhotoContextMenu.qml
     src/qml/ActionMenuItem.qml
     src/qml/ImageViewport.qml
@@ -531,6 +544,25 @@ if(BUILD_TESTING)
     endfunction()
 
     ipr_add_test(colorPipelineTests tests/color_pipeline_test.cpp)
+    add_executable(noiseQualificationTests tests/noise_qualification_test.cpp)
+    target_link_libraries(noiseQualificationTests PRIVATE iprEngine)
+    add_test(NAME noiseQualificationTests COMMAND noiseQualificationTests
+             ${CMAKE_CURRENT_SOURCE_DIR}/tests/fixtures/noise-qualification-parity-v1.json)
+    set_tests_properties(noiseQualificationTests PROPERTIES LABELS "unit;noise" TIMEOUT 60)
+    ipr_add_test(noiseReportTests tests/noise_report_test.cpp)
+    add_executable(noiseSessionTests tests/noise_session_test.cpp)
+    target_link_libraries(noiseSessionTests PRIVATE iprEngine)
+    add_test(NAME noiseSessionTests COMMAND noiseSessionTests
+             ${CMAKE_CURRENT_SOURCE_DIR}/tests/fixtures/noise-session-parity-v1.json)
+    set_tests_properties(noiseSessionTests PROPERTIES LABELS "unit;noise" TIMEOUT 60)
+    ipr_add_test(noiseProfilesTests tests/noise_profiles_test.cpp)
+    set_tests_properties(noiseProfilesTests PROPERTIES LABELS "unit;noise" TIMEOUT 60)
+    add_executable(noisePairMeasureTests tests/noise_pair_measure_test.cpp)
+    target_link_libraries(noisePairMeasureTests PRIVATE iprEngine)
+    add_test(NAME noisePairMeasureTests COMMAND noisePairMeasureTests
+             ${CMAKE_CURRENT_SOURCE_DIR}/tests/fixtures/noise-paired-cfa-parity-v1.json)
+    set_tests_properties(noisePairMeasureTests PROPERTIES LABELS "unit;noise" TIMEOUT 120)
+    set_tests_properties(noiseReportTests PROPERTIES LABELS "unit;noise" TIMEOUT 60)
     ipr_add_test(rec2020PipelineTests tests/rec2020_pipeline_test.cpp)
     set_tests_properties(rec2020PipelineTests PROPERTIES LABELS "unit;pipeline;colour" TIMEOUT 60)
     ipr_add_test(renderStageCacheTests tests/render_stage_cache_test.cpp)
@@ -649,7 +681,8 @@ if(BUILD_TESTING)
     ipr_add_test(stackSessionTests tests/stack_session_test.cpp)
     set_tests_properties(stackSessionTests PROPERTIES LABELS "unit;stack" TIMEOUT 180)
     ipr_add_test(stackTests tests/stack_test.cpp)
-    set_tests_properties(stackTests PROPERTIES LABELS "unit;stack" TIMEOUT 180)
+    # Stacking is a long, known action: about 140 s alone, more when the suite runs in parallel.
+    set_tests_properties(stackTests PROPERTIES LABELS "unit;stack" TIMEOUT 600)
     ipr_add_test(hdrMergeTests tests/hdr_merge_test.cpp)
     set_tests_properties(hdrMergeTests PROPERTIES LABELS "unit;hdr" TIMEOUT 60)
     ipr_add_test(hdrJobTests tests/hdr_job_test.cpp)
@@ -665,6 +698,11 @@ if(BUILD_TESTING)
     ipr_add_test(editSessionTests tests/edit_session_test.cpp)
     set_tests_properties(editSessionTests PROPERTIES LABELS "unit;history" TIMEOUT 60)
     ipr_add_test(exportServiceTests tests/export_service_test.cpp)
+    add_executable(bayerDrizzleTests tests/bayer_drizzle_test.cpp)
+    target_link_libraries(bayerDrizzleTests PRIVATE iprEngine)
+    add_test(NAME bayerDrizzleTests COMMAND bayerDrizzleTests
+             ${CMAKE_CURRENT_SOURCE_DIR}/tests/fixtures/bayer-drizzle-parity-v1.json)
+    set_tests_properties(bayerDrizzleTests PROPERTIES LABELS "unit;stack" TIMEOUT 60)
     ipr_add_test(imageLoadingTests tests/image_loading_test.cpp)
     ipr_add_test(prefetcherTests tests/prefetcher_test.cpp)
     ipr_add_test(renderJobsTests tests/render_jobs_test.cpp)
@@ -738,6 +776,12 @@ if(BUILD_TESTING)
         IPR_QML_DIRECTORY="${IPR_SOURCE_ROOT}/qml")
     set_tests_properties(historyQmlTests PROPERTIES
         LABELS "unit;history;qml" TIMEOUT 60
+        ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_QUICK_BACKEND=software;QT_QUICK_CONTROLS_STYLE=Basic")
+    ipr_add_test(helpTipQmlTests tests/help_tip_qml_test.cpp)
+    target_compile_definitions(helpTipQmlTests PRIVATE
+        IPR_QML_DIRECTORY="${IPR_SOURCE_ROOT}/qml")
+    set_tests_properties(helpTipQmlTests PROPERTIES
+        LABELS "unit;qml" TIMEOUT 60
         ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_QUICK_BACKEND=software;QT_QUICK_CONTROLS_STYLE=Basic")
     ipr_add_test(aiActivityQmlTests tests/ai_activity_qml_test.cpp)
     target_compile_definitions(aiActivityQmlTests PRIVATE

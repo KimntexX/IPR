@@ -1,0 +1,241 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "IPR public noise qualification contribution v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "kind",
+    "schema_version",
+    "algorithm",
+    "camera",
+    "raw",
+    "isos"
+  ],
+  "properties": {
+    "kind": {
+      "const": "ipr.noise.contribution"
+    },
+    "schema_version": {
+      "const": 1
+    },
+    "algorithm": {
+      "const": "paired-cfa-v1"
+    },
+    "camera": {
+      "$ref": "#/$defs/camera"
+    },
+    "raw": {
+      "$ref": "#/$defs/raw"
+    },
+    "isos": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 32,
+      "items": {
+        "$ref": "#/$defs/iso"
+      }
+    }
+  },
+  "$defs": {
+    "camera": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "make",
+        "model",
+        "firmware"
+      ],
+      "properties": {
+        "make": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9 ._()+-]*$"
+        },
+        "model": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9 ._()+-]*$"
+        },
+        "firmware": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 32,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9 ._()+-]*$"
+            }
+          ]
+        }
+      }
+    },
+    "raw": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "format",
+        "mode",
+        "bayer",
+        "bits",
+        "visible_width_px",
+        "visible_height_px"
+      ],
+      "properties": {
+        "format": {
+          "enum": [
+            "CR2",
+            "CR3",
+            "ARW",
+            "NEF",
+            "DNG",
+            "RAF",
+            "ORF",
+            "RW2"
+          ]
+        },
+        "mode": {
+          "enum": [
+            "raw",
+            "c-raw"
+          ]
+        },
+        "bayer": {
+          "enum": [
+            "RGGB",
+            "BGGR",
+            "GRBG",
+            "GBRG"
+          ]
+        },
+        "bits": {
+          "type": "integer",
+          "minimum": 10,
+          "maximum": 16
+        },
+        "visible_width_px": {
+          "type": "integer",
+          "minimum": 64,
+          "maximum": 20000
+        },
+        "visible_height_px": {
+          "type": "integer",
+          "minimum": 64,
+          "maximum": 20000
+        }
+      }
+    },
+    "plane": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "black_dn",
+        "shot_slope_dn",
+        "read_variance_dn2",
+        "signal_min_dn",
+        "signal_max_dn",
+        "fit_rms_relative",
+        "reserved_abs_relative_median",
+        "reserved_dark_abs_relative"
+      ],
+      "properties": {
+        "black_dn": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 65534
+        },
+        "shot_slope_dn": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1024
+        },
+        "read_variance_dn2": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 4294836225
+        },
+        "signal_min_dn": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 65535
+        },
+        "signal_max_dn": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 65535
+        },
+        "fit_rms_relative": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.2
+        },
+        "reserved_abs_relative_median": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.25
+        },
+        "reserved_dark_abs_relative": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.25
+        }
+      }
+    },
+    "iso": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "iso",
+        "white_dn",
+        "dark_pairs_fit",
+        "dark_pairs_reserved",
+        "flat_levels_fit",
+        "flat_levels_reserved",
+        "positions"
+      ],
+      "properties": {
+        "iso": {
+          "type": "integer",
+          "minimum": 25,
+          "maximum": 409600
+        },
+        "white_dn": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 65535
+        },
+        "dark_pairs_fit": {
+          "type": "integer",
+          "minimum": 3,
+          "maximum": 32
+        },
+        "dark_pairs_reserved": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 32
+        },
+        "flat_levels_fit": {
+          "type": "integer",
+          "minimum": 6,
+          "maximum": 32
+        },
+        "flat_levels_reserved": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 32
+        },
+        "positions": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {
+            "$ref": "#/$defs/plane"
+          }
+        }
+      }
+    }
+  }
+}

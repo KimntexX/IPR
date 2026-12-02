@@ -219,7 +219,7 @@ ColumnLayout {
                 Layout.minimumWidth: 0
                 text: parent.modelData.name
                 Accessible.name: qsTr("Restaurer l'instantané %1").arg(parent.modelData.name)
-                ToolTip.visible: hovered
+                HelpTip { text: parent.ToolTip.text }
                 ToolTip.text: qsTr("Restaurer (créé le %1)").arg(
                     Qt.formatDateTime(parent.modelData.created, "dd/MM/yyyy HH:mm"))
                 onClicked: root.editor.restoreSnapshot(parent.index)
@@ -230,7 +230,7 @@ ColumnLayout {
                 text: "−"
                 padding: 0
                 Accessible.name: qsTr("Supprimer l'instantané %1").arg(parent.modelData.name)
-                ToolTip.visible: hovered
+                HelpTip { text: parent.ToolTip.text }
                 ToolTip.text: Accessible.name
                 onClicked: root.editor.removeSnapshot(parent.index)
             }

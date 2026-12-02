@@ -11,6 +11,7 @@ struct ImageMetadata
     QString format;
     QString cameraMake;
     QString cameraModel;
+    QString rawMode = QStringLiteral("raw");   // "c-raw" for a Canon CRAW, the mode of its noise law
     QString lensMake;
     QString lensModel;
     QString embeddedColorProfile;

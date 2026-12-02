@@ -59,8 +59,7 @@ Row {
             hoverEnabled: true
             checked: root.currentIndex === index
             onClicked: root.currentIndex = index
-            ToolTip.visible: hovered
-            ToolTip.delay: 400
+            HelpTip { text: parent.ToolTip.text }
             ToolTip.text: modelData.name
             Accessible.name: modelData.name
             Accessible.role: Accessible.PageTab

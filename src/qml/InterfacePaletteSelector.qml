@@ -52,7 +52,7 @@ ColumnLayout {
                 Accessible.name: modelData.name
                 Accessible.role: Accessible.RadioButton
                 Accessible.checked: root.selectedIndex === index
-                ToolTip.visible: hovered
+                HelpTip { text: parent.ToolTip.text }
                 ToolTip.text: modelData.name
                 onClicked: root.applyPalette(index)
                 contentItem: ColumnLayout {

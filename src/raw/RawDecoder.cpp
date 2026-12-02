@@ -551,6 +551,9 @@ ColorPipeline::WorkingImage decodeWithLibRaw(const QString &fileName,
         metadata->cameraRaw = true;
         metadata->cameraMake = QString::fromLocal8Bit(raw.imgdata.idata.make).trimmed();
         metadata->cameraModel = QString::fromLocal8Bit(raw.imgdata.idata.model).trimmed();
+        if (metadata->cameraMake.compare(QStringLiteral("Canon"), Qt::CaseInsensitive) == 0 &&
+            raw.imgdata.makernotes.canon.Quality == 7)
+            metadata->rawMode = QStringLiteral("c-raw");
         metadata->lensMake = QString::fromLocal8Bit(raw.imgdata.lens.LensMake).trimmed();
         metadata->lensModel = QString::fromLocal8Bit(raw.imgdata.lens.Lens).trimmed();
         metadata->iso = static_cast<int>(std::lround(raw.imgdata.other.iso_speed));

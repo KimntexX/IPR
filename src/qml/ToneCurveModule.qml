@@ -176,8 +176,7 @@ ColumnLayout {
             enabled: module.editor.hasImage
             acceptedButtons: Qt.LeftButton | Qt.RightButton
             property int draggedIndex: -1
-            ToolTip.visible: containsMouse && pressedButtons === Qt.NoButton
-            ToolTip.delay: 900
+            HelpTip { text: parent.ToolTip.text }
             ToolTip.text: qsTr("Fond monochrome : luminance de l’aperçu sRGB, sur une échelle proche de celle des courbes.")
 
             function nearestPoint(mouse) {
@@ -316,7 +315,7 @@ ColumnLayout {
             hoverEnabled: true
             enabled: module.editor.hasImage
             Accessible.name: qsTr("Réinitialiser cette courbe")
-            ToolTip.visible: hovered
+            HelpTip { text: parent.ToolTip.text }
             ToolTip.text: qsTr("Réinitialiser cette courbe")
             onClicked: module.editor.resetToneCurve(module.activeCurve)
             background: Rectangle {
@@ -333,7 +332,7 @@ ColumnLayout {
             hoverEnabled: true
             enabled: module.editor.hasImage
             Accessible.name: qsTr("Réinitialiser les 4 courbes")
-            ToolTip.visible: hovered
+            HelpTip { text: parent.ToolTip.text }
             ToolTip.text: qsTr("Réinitialiser les 4 courbes")
             onClicked: module.editor.resetToneCurves()
             background: Rectangle {
