@@ -47,14 +47,25 @@ struct Session
     NoiseReport::Raw raw;
 };
 
+// A measured pair that failed: the captures to take again, and why.
+struct PairIssue
+{
+    int iso = 0;
+    QString first, second;
+    QString reason;   // the report's reason code
+    QString detail;   // flat pairs: mean_drift, quadrant_nonuniformity, insufficient_tiles, ...
+};
+
 // The pairs a plan asks to measure, all ISOs included.
 int pairCount(const NoiseSession::Plan &plan);
 
 // Measures the planned pairs of the ISOs the plan admits and fits their four sites. An ISO is
 // qualified when its four sites are; otherwise it is rejected with the reasons of its pairs and
 // sites. A fitted flat level unusable at a site is left out there (less coverage); a reserved one
-// keeps its role and refuses the site. A cancelled run qualifies nothing.
-NoiseReport::Report qualify(const Session &session, const Hooks &hooks, const QString &measuredAtUtc);
+// keeps its role and refuses the site. A cancelled run qualifies nothing. The failed pairs go to
+// `issues` when given.
+NoiseReport::Report qualify(const Session &session, const Hooks &hooks, const QString &measuredAtUtc,
+                            std::vector<PairIssue> *issues = nullptr);
 
 } // namespace NoiseAssistant
 

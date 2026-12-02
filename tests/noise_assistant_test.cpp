@@ -3,6 +3,7 @@
 #include "noise_synthetic_session.h"
 
 #include <QCoreApplication>
+#include <QDateTime>
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
@@ -102,7 +103,14 @@ int main(int argc, char **argv)
         NoiseAssistant::Hooks hooks;
         hooks.read = [&](const QString &path, QString *) { return folder.read(path); };
         hooks.progress = [&](int done, int total) { ++calls; last = done; Q_UNUSED(total); };
-        const auto report = NoiseAssistant::qualify(session, hooks, QStringLiteral("2026-12-02T20:00:00Z"));
+        std::vector<NoiseAssistant::PairIssue> issues;
+        const auto report = NoiseAssistant::qualify(session, hooks, QStringLiteral("2026-12-02T20:00:00Z"), &issues);
+        if (!check(issues.size() == 1 && issues[0].iso == 100 && issues[0].first == QStringLiteral("F100_7_0.CR2") &&
+                       issues[0].second == QStringLiteral("F100_7_1.CR2") &&
+                       issues[0].reason == QStringLiteral("texture_or_saturation") &&
+                       issues[0].detail == QStringLiteral("insufficient_tiles"),
+                   QStringLiteral("the saturated pair is named to take again")))
+            return 1;
         if (!check(report.status == QStringLiteral("qualified") && report.qualified.size() == 1 && report.rejected.empty(),
                    QStringLiteral("one ISO qualified, status %1").arg(report.status)) ||
             !check(NoiseAssistant::pairCount(session.plan) == 12 && calls == 12 && last == 12, QStringLiteral("progress by pair")) ||
@@ -143,7 +151,12 @@ int main(int argc, char **argv)
             }
             return folder.read(path);
         };
-        const auto lost = NoiseAssistant::qualify(session, hooks, QStringLiteral("2026-12-02T20:00:00Z"));
+        std::vector<NoiseAssistant::PairIssue> lostIssues;
+        const auto lost = NoiseAssistant::qualify(session, hooks, QStringLiteral("2026-12-02T20:00:00Z"), &lostIssues);
+        if (!check(lostIssues.size() == 1 && lostIssues[0].first == QStringLiteral("D100_2.CR2") &&
+                       lostIssues[0].reason == QStringLiteral("metadata_missing") && lostIssues[0].detail == QStringLiteral("gone"),
+                   QStringLiteral("the unreadable pair is named")))
+            return 1;
         if (!check(lost.status == QStringLiteral("rejected") && lost.rejected.size() == 2 &&
                        lost.rejected[0].reasons.contains(QStringLiteral("metadata_missing")) &&
                        lost.rejected[0].reasons.contains(QStringLiteral("dark_inconsistent")),
@@ -164,9 +177,34 @@ int main(int argc, char **argv)
             return 1;
     }
 
-    // Optional: real RAW files given as arguments are read as the assistant reads them.
+    // Optional: real RAW files given as arguments are read as the assistant reads them; a folder
+    // is qualified as a session and its report printed.
     for (int i = 1; i < argc; ++i) {
         const QString path = QString::fromLocal8Bit(argv[i]);
+        if (QFileInfo(path).isDir()) {
+            NoiseAssistant::Session session;
+            session.folder = path;
+            bool first = true;
+            session.plan = NoiseSession::planFolder(path, [&](const QString &file) -> std::optional<NoiseSession::Capture> {
+                const auto r = RawDecoder::readSensor(file);
+                if (!r) return std::nullopt;
+                if (first) {
+                    session.camera = NoiseAssistant::camera(*r);
+                    session.raw = NoiseAssistant::raw(*r);
+                    first = false;
+                }
+                return NoiseAssistant::capture(*r);
+            });
+            NoiseAssistant::Hooks hooks;
+            hooks.read = [](const QString &file, QString *reason) { return RawDecoder::readSensor(file, reason); };
+            std::vector<NoiseAssistant::PairIssue> issues;
+            const auto report = NoiseAssistant::qualify(session, hooks, QDateTime::currentDateTimeUtc().toString(Qt::ISODate), &issues);
+            std::cout << NoiseReport::write(report).toStdString() << '\n';
+            for (const auto &issue : issues)
+                std::cout << "retake ISO " << issue.iso << ": " << issue.first.toStdString() << " + " << issue.second.toStdString()
+                          << " | " << issue.reason.toStdString() << ' ' << issue.detail.toStdString() << '\n';
+            continue;
+        }
         QString reason;
         const auto r = RawDecoder::readSensor(path, &reason);
         if (!check(r.has_value(), path + QStringLiteral(": ") + reason)) return 1;

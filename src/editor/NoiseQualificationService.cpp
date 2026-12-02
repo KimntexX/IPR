@@ -63,8 +63,13 @@ QVariantMap planView(const NoiseAssistant::Session &session)
             {"ready", ready}};
 }
 
-QVariantMap resultView(const NoiseReport::Report &report)
+QVariantMap resultView(const NoiseReport::Report &report, const std::vector<NoiseAssistant::PairIssue> &issues)
 {
+    // The pairs to take again, by ISO.
+    QHash<int, QVariantList> retakes;
+    for (const auto &issue : issues)
+        retakes[issue.iso].append(QVariantMap{{"first", issue.first}, {"second", issue.second},
+                                              {"reason", issue.reason}, {"detail", issue.detail}});
     QVariantList isos;
     for (const auto &iso : report.qualified) {
         QVariantList slopes, reads;
@@ -73,10 +78,12 @@ QVariantMap resultView(const NoiseReport::Report &report)
             reads.append(law.readVariance);
         }
         isos.append(QVariantMap{{"iso", iso.iso}, {"qualified", true}, {"reasons", QStringList()},
-                                {"white", iso.white}, {"slopes", slopes}, {"reads", reads}});
+                                {"white", iso.white}, {"slopes", slopes}, {"reads", reads},
+                                {"retakes", retakes.value(iso.iso)}});
     }
     for (const auto &iso : report.rejected)
-        isos.append(QVariantMap{{"iso", iso.iso}, {"qualified", false}, {"reasons", iso.reasons}});
+        isos.append(QVariantMap{{"iso", iso.iso}, {"qualified", false}, {"reasons", iso.reasons},
+                                {"retakes", retakes.value(iso.iso)}});
     std::sort(isos.begin(), isos.end(), [](const QVariant &a, const QVariant &b) {
         return a.toMap().value("iso").toInt() < b.toMap().value("iso").toInt();
     });
@@ -251,14 +258,15 @@ void NoiseQualificationService::qualify()
         };
         hooks.cancelled = [this] { return m_cancel.load(); };
         const QString now = QDateTime::currentDateTimeUtc().toString(Qt::ISODate);
-        NoiseReport::Report report = NoiseAssistant::qualify(session, hooks, now);
-        post([this, report = std::move(report)] {
+        std::vector<NoiseAssistant::PairIssue> issues;
+        NoiseReport::Report report = NoiseAssistant::qualify(session, hooks, now, &issues);
+        post([this, report = std::move(report), issues = std::move(issues)] {
             if (report.status == QStringLiteral("cancelled")) {
                 setStage(QStringLiteral("planned"), tr("Mesure annulée."));
                 return;
             }
             m_report = report;
-            m_resultView = resultView(report);
+            m_resultView = resultView(report, issues);
             const int qualified = int(report.qualified.size());
             setStage(QStringLiteral("measured"),
                      qualified ? tr("%n ISO qualifié(s).", nullptr, qualified) : tr("Aucun ISO qualifié."));

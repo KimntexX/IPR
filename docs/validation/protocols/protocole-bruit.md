@@ -695,6 +695,9 @@ Conventions de lecture et de mesure
 - Un ISO est qualifié quand ses quatre sites le sont. Sinon, ses motifs
   réunissent ceux des paires et des sites. Une séance annulée ne qualifie
   rien et n'est pas enregistrée.
+- Chaque paire refusée est listée sous son ISO comme prise à refaire, avec
+  la cause mesurée : dérive d'exposition, éclairage non uniforme, trop peu
+  de zones unies ou fichier devenu illisible.
 - Le planificateur lit au plus quatre RAW à la fois, et la moitié des
   cœurs au plus. La mesure lit les paires une à une.
 
@@ -704,3 +707,13 @@ devenu illisible. Ceux du [service](../../../tests/noise_qualification_service_t
 et de la [fenêtre](../../../tests/noise_qualification_qml_test.cpp) couvrent
 les étapes, l'annulation et les profils. La validation sur une séance réelle
 reste à faire ([issue #34](https://github.com/KimntexX/IPR/issues/34)).
+
+**Essai à blanc sur le corpus existant, 2 décembre 2026.** Les 184 noirs
+et les 15 aplats ISO 1600 du R6 Mark III du corpus colorimétrie ont été
+réunis dans un dossier. La chaîne C++ les lit, les planifie et les mesure
+en 122 s. Tous les ISO sont refusés. Seul ISO 1600 a des aplats, et ses
+sept paires échouent aux seuils v1 : six sur l'écart de 5 % entre quadrants,
+une sur la dérive de 1 %. Il reste donc moins de six niveaux d'ajustement.
+Les autres ISO n'ont que des noirs. Ce corpus précède le protocole v1 :
+il faut de nouvelles prises pour qualifier le boîtier
+([mémoire](../raw/noise-assistant-dry-run-v001-20261202T212431Z.json)).

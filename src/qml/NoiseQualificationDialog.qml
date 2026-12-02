@@ -53,6 +53,17 @@ Basic.Dialog {
         }
         return texts[code] !== undefined ? texts[code] : code
     }
+    // Why a pair failed, from its measurement detail when there is one.
+    function retakeText(retake) {
+        const details = {
+            "mean_drift": qsTr("exposition différente entre les deux prises"),
+            "quadrant_nonuniformity": qsTr("éclairage non uniforme sur le cadre"),
+            "insufficient_tiles": qsTr("trop peu de zones unies et non saturées"),
+            "nonpositive_signal": qsTr("signal nul")
+        }
+        const why = details[retake.detail] !== undefined ? details[retake.detail] : reasonText(retake.reason)
+        return qsTr("À refaire : %1 + %2 — %3").arg(retake.first).arg(retake.second).arg(why)
+    }
     function reasonsText(codes) {
         let texts = []
         for (let i = 0; i < codes.length; ++i)
@@ -407,6 +418,17 @@ Basic.Dialog {
                                   ? qsTr("a = %1 ; b = %2").arg(root.numbers(resultRow.modelData.slopes, 3))
                                     .arg(root.numbers(resultRow.modelData.reads, 2))
                                   : root.reasonsText(resultRow.modelData.reasons)
+                        }
+                        Repeater {
+                            model: resultRow.modelData.retakes || []
+                            delegate: Label {
+                                required property var modelData
+                                Layout.fillWidth: true
+                                Layout.leftMargin: 16
+                                wrapMode: Text.WordWrap
+                                color: root.preferences.theme.secondaryText
+                                text: root.retakeText(modelData)
+                            }
                         }
                     }
                 }

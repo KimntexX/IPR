@@ -119,8 +119,8 @@ void addReason(QStringList &reasons, const QString &reason)
 class IsoRun
 {
 public:
-    IsoRun(const Session &session, const Hooks &hooks, int &done, int total)
-        : m_session(session), m_hooks(hooks), m_done(done), m_total(total)
+    IsoRun(const Session &session, const Hooks &hooks, int iso, int &done, int total, std::vector<PairIssue> *issues)
+        : m_session(session), m_hooks(hooks), m_iso(iso), m_done(done), m_total(total), m_issues(issues)
     {
     }
 
@@ -142,6 +142,7 @@ public:
             m_hooks.progress(m_done, m_total);
         if (!a || !b) {   // readable when planned, not any more
             addReason(reasons, QStringLiteral("metadata_missing"));
+            report(pair, QStringLiteral("metadata_missing"), reason);
             return std::nullopt;
         }
         const auto blackA = blackByPosition(a->input), blackB = blackByPosition(b->input);
@@ -153,6 +154,15 @@ public:
             m_white = whiteA;   // the session checked that the whites of an ISO coincide
         auto result = NoisePairMeasure::measure(a->input.mosaic, b->input.mosaic, kind, blackA, whiteA, blackB, whiteB);
         addReason(reasons, result.reason);
+        if (!result.reason.isEmpty()) {
+            QString detail;
+            for (const auto &site : result.sites)
+                if (!site.reason.isEmpty()) {
+                    detail = site.detail;
+                    break;
+                }
+            report(pair, result.reason, detail);
+        }
         return result;
     }
 
@@ -160,10 +170,18 @@ public:
     double white(size_t site) const { return m_white ? (*m_white)[site] : 0.0; }
 
 private:
+    void report(const NoiseSession::Pair &pair, const QString &reason, const QString &detail)
+    {
+        if (m_issues)
+            m_issues->push_back({m_iso, pair.first, pair.second, reason, detail});
+    }
+
     const Session &m_session;
     const Hooks &m_hooks;
+    int m_iso = 0;
     int &m_done;
     int m_total = 0;
+    std::vector<PairIssue> *m_issues = nullptr;
     bool m_cancelled = false;
     std::array<double, 4> m_blackSum{};
     int m_blackCount = 0;
@@ -267,7 +285,8 @@ IsoOutcome qualifyIso(IsoRun &run, const NoiseSession::IsoPlan &iso)
 
 } // namespace
 
-NoiseReport::Report qualify(const Session &session, const Hooks &hooks, const QString &measuredAtUtc)
+NoiseReport::Report qualify(const Session &session, const Hooks &hooks, const QString &measuredAtUtc,
+                            std::vector<PairIssue> *issues)
 {
     NoiseReport::Report report;
     report.measuredAtUtc = measuredAtUtc;
@@ -287,7 +306,7 @@ NoiseReport::Report qualify(const Session &session, const Hooks &hooks, const QS
             report.rejected.push_back({iso.iso, {QStringLiteral("cancelled")}});
             continue;
         }
-        IsoRun run(session, hooks, done, total);
+        IsoRun run(session, hooks, iso.iso, done, total, issues);
         const IsoOutcome outcome = qualifyIso(run, iso);
         if (run.cancelled()) {
             cancelled = true;
