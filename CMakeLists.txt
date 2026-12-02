@@ -123,6 +123,8 @@ set(IPR_ENGINE_SOURCES
     src/panorama/PanoramaJob.cpp
     src/stack/StackAlignment.h
     src/stack/StackAlignment.cpp
+    src/stack/BayerDrizzle.h
+    src/stack/BayerDrizzle.cpp
     src/stack/StackMerge.h
     src/stack/StackMerge.cpp
     src/stack/StackTurbulence.h
@@ -679,7 +681,8 @@ if(BUILD_TESTING)
     ipr_add_test(stackSessionTests tests/stack_session_test.cpp)
     set_tests_properties(stackSessionTests PROPERTIES LABELS "unit;stack" TIMEOUT 180)
     ipr_add_test(stackTests tests/stack_test.cpp)
-    set_tests_properties(stackTests PROPERTIES LABELS "unit;stack" TIMEOUT 180)
+    # Stacking is a long, known action: about 140 s alone, more when the suite runs in parallel.
+    set_tests_properties(stackTests PROPERTIES LABELS "unit;stack" TIMEOUT 600)
     ipr_add_test(hdrMergeTests tests/hdr_merge_test.cpp)
     set_tests_properties(hdrMergeTests PROPERTIES LABELS "unit;hdr" TIMEOUT 60)
     ipr_add_test(hdrJobTests tests/hdr_job_test.cpp)
@@ -695,6 +698,11 @@ if(BUILD_TESTING)
     ipr_add_test(editSessionTests tests/edit_session_test.cpp)
     set_tests_properties(editSessionTests PROPERTIES LABELS "unit;history" TIMEOUT 60)
     ipr_add_test(exportServiceTests tests/export_service_test.cpp)
+    add_executable(bayerDrizzleTests tests/bayer_drizzle_test.cpp)
+    target_link_libraries(bayerDrizzleTests PRIVATE iprEngine)
+    add_test(NAME bayerDrizzleTests COMMAND bayerDrizzleTests
+             ${CMAKE_CURRENT_SOURCE_DIR}/tests/fixtures/bayer-drizzle-parity-v1.json)
+    set_tests_properties(bayerDrizzleTests PROPERTIES LABELS "unit;stack" TIMEOUT 60)
     ipr_add_test(imageLoadingTests tests/image_loading_test.cpp)
     ipr_add_test(prefetcherTests tests/prefetcher_test.cpp)
     ipr_add_test(renderJobsTests tests/render_jobs_test.cpp)
