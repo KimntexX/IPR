@@ -219,6 +219,16 @@ set(IPR_ENGINE_SOURCES
     src/raw/CameraCharacterization.cpp
     src/raw/NoiseLaw.h
     src/raw/NoiseLaw.cpp
+    src/raw/NoiseQualification.h
+    src/raw/NoiseQualification.cpp
+    src/raw/NoiseReport.h
+    src/raw/NoiseReport.cpp
+    src/raw/NoisePairMeasure.h
+    src/raw/NoisePairMeasure.cpp
+    src/raw/NoiseProfiles.h
+    src/raw/NoiseProfiles.cpp
+    src/raw/NoiseSession.h
+    src/raw/NoiseSession.cpp
     src/raw/CfaNoiseStage.h
     src/raw/CfaNoiseStage.cpp
     src/raw/NeuralCfa.h
@@ -532,6 +542,25 @@ if(BUILD_TESTING)
     endfunction()
 
     ipr_add_test(colorPipelineTests tests/color_pipeline_test.cpp)
+    add_executable(noiseQualificationTests tests/noise_qualification_test.cpp)
+    target_link_libraries(noiseQualificationTests PRIVATE iprEngine)
+    add_test(NAME noiseQualificationTests COMMAND noiseQualificationTests
+             ${CMAKE_CURRENT_SOURCE_DIR}/tests/fixtures/noise-qualification-parity-v1.json)
+    set_tests_properties(noiseQualificationTests PROPERTIES LABELS "unit;noise" TIMEOUT 60)
+    ipr_add_test(noiseReportTests tests/noise_report_test.cpp)
+    add_executable(noiseSessionTests tests/noise_session_test.cpp)
+    target_link_libraries(noiseSessionTests PRIVATE iprEngine)
+    add_test(NAME noiseSessionTests COMMAND noiseSessionTests
+             ${CMAKE_CURRENT_SOURCE_DIR}/tests/fixtures/noise-session-parity-v1.json)
+    set_tests_properties(noiseSessionTests PROPERTIES LABELS "unit;noise" TIMEOUT 60)
+    ipr_add_test(noiseProfilesTests tests/noise_profiles_test.cpp)
+    set_tests_properties(noiseProfilesTests PROPERTIES LABELS "unit;noise" TIMEOUT 60)
+    add_executable(noisePairMeasureTests tests/noise_pair_measure_test.cpp)
+    target_link_libraries(noisePairMeasureTests PRIVATE iprEngine)
+    add_test(NAME noisePairMeasureTests COMMAND noisePairMeasureTests
+             ${CMAKE_CURRENT_SOURCE_DIR}/tests/fixtures/noise-paired-cfa-parity-v1.json)
+    set_tests_properties(noisePairMeasureTests PROPERTIES LABELS "unit;noise" TIMEOUT 120)
+    set_tests_properties(noiseReportTests PROPERTIES LABELS "unit;noise" TIMEOUT 60)
     ipr_add_test(rec2020PipelineTests tests/rec2020_pipeline_test.cpp)
     set_tests_properties(rec2020PipelineTests PROPERTIES LABELS "unit;pipeline;colour" TIMEOUT 60)
     ipr_add_test(renderStageCacheTests tests/render_stage_cache_test.cpp)

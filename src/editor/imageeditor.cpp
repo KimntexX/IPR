@@ -1420,7 +1420,8 @@ QString ImageEditor::neuralDenoiseUnavailableReason() const
     const auto service = neuralService();
     if (!service) return m_neuralError;
     QString reason;
-    if (!service->available(m_sourceMetadata.cameraMake, m_sourceMetadata.cameraModel, m_sourceMetadata.iso, &reason))
+    if (!service->available(m_sourceMetadata.cameraMake, m_sourceMetadata.cameraModel, m_sourceMetadata.iso, &reason,
+                            m_sourceMetadata.rawMode))
         return reason;
     return m_neuralReason;
 }
@@ -1430,7 +1431,8 @@ bool ImageEditor::neuralNoiseLawEstimated() const
     if (!rawImage() || !m_neuralAllowed)
         return false;
     const auto service = neuralService();
-    return service && service->estimated(m_sourceMetadata.cameraMake, m_sourceMetadata.cameraModel, m_sourceMetadata.iso);
+    return service && service->estimated(m_sourceMetadata.cameraMake, m_sourceMetadata.cameraModel, m_sourceMetadata.iso,
+                                         m_sourceMetadata.rawMode);
 }
 
 void ImageEditor::setNeuralDenoisePreferences(bool enabled, const QString &modelPath)
