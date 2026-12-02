@@ -52,8 +52,7 @@ ColumnLayout {
                 Accessible.name: modelData.name
                 Accessible.role: Accessible.RadioButton
                 Accessible.checked: root.selectedIndex === index
-                HelpTip { text: parent.ToolTip.text }
-                ToolTip.text: modelData.name
+                HelpTip { text: qsTr("Applique la palette %1 à l’interface.").arg(modelData.name) }
                 onClicked: root.applyPalette(index)
                 contentItem: ColumnLayout {
                     spacing: 4

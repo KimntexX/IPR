@@ -534,11 +534,17 @@ int main(int argc, char **argv)
                confirmButton->height() == cancelButton->height() &&
                confirmButton->height() >= 36,
                "confirmation buttons must share alignment and comfortable height")) return 1;
-    for (QObject *child : review->findChildren<QObject *>()) {
-        if (child->property("wrapMode").toInt() > 0 && child->property("lineHeight").isValid() &&
-            !check(child->property("lineHeight").toDouble() == 1.5,
-                   "wrapped confirmation text must use 1.5 line spacing")) return 1;
+    auto *reviewBody = review->property("contentItem").value<QObject *>();
+    if (!check(reviewBody, "the confirmation body is present")) return 1;
+    bool foundWrappedText = false;
+    for (QObject *child : reviewBody->findChildren<QObject *>()) {
+        if (child->property("wrapMode").toInt() > 0 && child->property("lineHeight").isValid()) {
+            foundWrappedText = true;
+            if (!check(child->property("lineHeight").toDouble() == 1.5,
+                       "wrapped confirmation text must use 1.5 line spacing")) return 1;
+        }
     }
+    if (!check(foundWrappedText, "the confirmation body contains wrapped text")) return 1;
     QMetaObject::invokeMethod(review, "confirm");
     if (!completed) exportLoop.exec();
     QObject::disconnect(exportConnection);

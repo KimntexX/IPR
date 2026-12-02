@@ -107,6 +107,7 @@ ApplicationWindow {
             title: qsTr("Affichage")
             width: 300
             ActionMenuItem {
+                helpText: qsTr("Affiche ou masque le panneau des informations de la photo.")
                 text: qsTr("Informations de l'image")
                 checkable: true
                 checked: uiPreferences.layout.showImageInfo
@@ -114,6 +115,7 @@ ApplicationWindow {
                 onTriggered: uiPreferences.setValue("layout/showImageInfo", checked)
             }
             ActionMenuItem {
+                helpText: qsTr("Affiche ou masque l’histogramme de la photo.")
                 text: qsTr("Histogramme")
                 checkable: true
                 checked: uiPreferences.layout.showHistogram
@@ -121,6 +123,7 @@ ApplicationWindow {
                 onTriggered: uiPreferences.setValue("layout/showHistogram", checked)
             }
             ActionMenuItem {
+                helpText: qsTr("Affiche ou masque le ruban qui permet de parcourir les photos.")
                 text: qsTr("Ruban des vignettes")
                 checkable: true
                 checked: uiPreferences.layout.showFilmstrip
@@ -267,6 +270,7 @@ ApplicationWindow {
                 }
 
                 PreferenceButton {
+                    HelpTip { text: qsTr("Parcourt les fichiers pour ouvrir une photo dans l’éditeur.") }
                     id: openButton
                     objectName: "openImageButton"
 

@@ -23,6 +23,7 @@ ColumnLayout {
         color: root.preferences.theme.secondaryText
     }
     PreferenceComboBox {
+        HelpTip { text: qsTr("Change la couleur derrière la photo dans la zone de travail.") }
         objectName: "preference_canvasBackground"
         Layout.fillWidth: true
         model: backgroundOptions.choices

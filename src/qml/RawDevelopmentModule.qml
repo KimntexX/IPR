@@ -26,6 +26,7 @@ ColumnLayout {
         Layout.fillWidth: true
     }
     PreferenceComboBox {
+        HelpTip { text: qsTr("Choisit le profil qui donne au RAW son rendu de couleur et de tonalité.") }
         id: profileSelector
         objectName: "cameraProfileSelector"
         Layout.fillWidth: true
@@ -52,6 +53,7 @@ ColumnLayout {
         }
     }
     BackendCheckBox {
+        HelpTip { text: qsTr("Estime la balance des blancs à partir de la photo au lieu des réglages de prise de vue.") }
         objectName: "rawAutomaticWhiteBalanceToggle"
         text: qsTr("Balance des blancs automatique")
         Layout.fillWidth: true

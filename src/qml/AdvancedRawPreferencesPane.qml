@@ -20,6 +20,7 @@ ColumnLayout {
         color: root.preferences.theme.text
     }
     PreferenceCheckBox {
+        HelpTip { text: qsTr("Rend le débruitage IA disponible dans les réglages des RAW pris en charge.") }
         objectName: "neuralDenoiseCheckBox"
         text: qsTr("Autoriser le débruitage IA (U-Net)")
         checked: root.preferences.value("neural/enabled") === true
@@ -43,6 +44,7 @@ ColumnLayout {
         color: root.preferences.theme.text
     }
     PreferenceCheckBox {
+        HelpTip { text: qsTr("Rend disponibles l’affinage de masque et la sélection d’objet à l’aide du modèle.") }
         objectName: "segmentationCheckBox"
         text: qsTr("Autoriser la détection d’objets (IA)")
         checked: root.preferences.value("segmentation/enabled") === true
@@ -84,6 +86,7 @@ ColumnLayout {
         secondaryTextColor: root.preferences.theme.secondaryText
     }
     PreferenceButton {
+        HelpTip { text: qsTr("Rétablit les choix de profil et de calibration RAW de la photo.") }
         objectName: "resetRawDevelopmentButton"
         text: qsTr("Réinitialiser profil / calibration")
         Layout.fillWidth: true

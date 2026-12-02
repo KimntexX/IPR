@@ -32,6 +32,7 @@ Item {
 
     Action {
         id: openImage
+        readonly property string helpText: qsTr("Parcourt les fichiers pour ouvrir une photo.")
         objectName: "openImageAction"
         text: qsTr("Ouvrir une image…")
         shortcut: StandardKey.Open
@@ -40,6 +41,7 @@ Item {
     }
     Action {
         id: openFolder
+        readonly property string helpText: qsTr("Charge les vignettes d’un dossier pour parcourir ses photos.")
         objectName: "openFolderAction"
         text: qsTr("Ouvrir un dossier…")
         shortcut: root.commandModifier + "+Shift+O"
@@ -48,6 +50,7 @@ Item {
     }
     Action {
         id: save
+        readonly property string helpText: qsTr("Enregistre les réglages associés à la photo ouverte.")
         objectName: "saveAdjustmentsAction"
         text: qsTr("Enregistrer les réglages")
         shortcut: StandardKey.Save
@@ -56,6 +59,7 @@ Item {
     }
     Action {
         id: exportPhoto
+        readonly property string helpText: qsTr("Crée un fichier image avec les retouches de la photo ouverte.")
         objectName: "exportImageAction"
         text: qsTr("Exporter…")
         shortcut: root.commandModifier + "+E"
@@ -64,6 +68,7 @@ Item {
     }
     Action {
         id: exportSelection
+        readonly property string helpText: qsTr("Crée un fichier exporté pour chaque photo sélectionnée.")
         objectName: "exportSelectionAction"
         text: qsTr("Exporter la sélection (%1)…").arg(root.editor.selectedImageCount)
         enabled: root.editor.selectedImageCount > 0 && !root.editor.batchExporting
@@ -72,6 +77,7 @@ Item {
     }
     Action {
         id: duplicate
+        readonly property string helpText: qsTr("Crée une copie du fichier source et de ses réglages.")
         objectName: "duplicateImageAction"
         text: qsTr("Dupliquer le fichier et ses réglages")
         shortcut: root.commandModifier + "+D"
@@ -80,6 +86,7 @@ Item {
     }
     Action {
         id: undo
+        readonly property string helpText: qsTr("Annule le dernier changement de réglage.")
         objectName: "undoAction"
         text: qsTr("Annuler")
         shortcut: StandardKey.Undo
@@ -88,6 +95,7 @@ Item {
     }
     Action {
         id: redo
+        readonly property string helpText: qsTr("Rétablit le changement de réglage annulé.")
         objectName: "redoAction"
         text: qsTr("Rétablir")
         shortcut: root.commandModifier + "+Shift+Z"
@@ -101,6 +109,7 @@ Item {
     }
     Action {
         id: copyEdits
+        readonly property string helpText: qsTr("Met les réglages de cette photo en mémoire pour les coller sur une autre.")
         objectName: "copyAdjustmentsAction"
         text: qsTr("Copier les paramètres")
         shortcut: root.commandModifier + "+Shift+C"
@@ -109,6 +118,7 @@ Item {
     }
     Action {
         id: pasteEdits
+        readonly property string helpText: qsTr("Applique à cette photo les réglages copiés.")
         objectName: "pasteAdjustmentsAction"
         text: qsTr("Coller les paramètres")
         shortcut: root.commandModifier + "+Shift+V"
@@ -117,6 +127,7 @@ Item {
     }
     Action {
         id: applySelection
+        readonly property string helpText: qsTr("Applique les réglages de la photo ouverte aux photos sélectionnées.")
         objectName: "applySelectionAction"
         text: qsTr("Appliquer les réglages de l'image ouverte à la sélection (%1)").arg(root.editor.selectedImageCount)
         enabled: root.photoReady && root.editor.selectedImageCount > 0
@@ -125,6 +136,7 @@ Item {
     }
     Action {
         id: reset
+        readonly property string helpText: qsTr("Propose de rétablir les réglages d’origine de la photo.")
         objectName: "resetAdjustmentsAction"
         text: qsTr("Réinitialiser les retouches…")
         shortcut: root.commandModifier + "+Shift+R"
@@ -133,6 +145,7 @@ Item {
     }
     Action {
         id: preferences
+        readonly property string helpText: qsTr("Ouvre les préférences d’interface, d’apparence et de développement RAW.")
         objectName: "preferencesAction"
         text: qsTr("Interface et développement RAW…")
         shortcut: root.commandModifier + "+,"
@@ -141,6 +154,7 @@ Item {
     }
     Action {
         id: quit
+        readonly property string helpText: qsTr("Ferme l’application.")
         objectName: "quitAction"
         text: qsTr("Quitter")
         shortcut: root.commandModifier + "+Q"

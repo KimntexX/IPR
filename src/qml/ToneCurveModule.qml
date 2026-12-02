@@ -176,8 +176,7 @@ ColumnLayout {
             enabled: module.editor.hasImage
             acceptedButtons: Qt.LeftButton | Qt.RightButton
             property int draggedIndex: -1
-            HelpTip { text: parent.ToolTip.text }
-            ToolTip.text: qsTr("Fond monochrome : luminance de l’aperçu sRGB, sur une échelle proche de celle des courbes.")
+            HelpTip { text: qsTr("Double-cliquez pour ajouter un point, puis glissez-le pour ajuster le ton.") }
 
             function nearestPoint(mouse) {
                 let nearest = -1

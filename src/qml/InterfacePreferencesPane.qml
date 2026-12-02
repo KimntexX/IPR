@@ -12,14 +12,21 @@ ColumnLayout {
         color: root.preferences.theme.text
     }
     Repeater {
-        model: [{ key: "showImageInfo", label: qsTr("Afficher les informations de l’image") },
-                { key: "showHistogram", label: qsTr("Afficher l’histogramme") },
-                { key: "showFilmstrip", label: qsTr("Afficher le ruban des images") },
-                { key: "showHelpTips", label: qsTr("Afficher l’aide des commandes après 2 secondes de survol") }]
+        model: [
+            { key: "showImageInfo", label: qsTr("Afficher les informations de l’image"),
+              help: qsTr("Affiche les métadonnées et les marquages de la photo ouverte.") },
+            { key: "showHistogram", label: qsTr("Afficher l’histogramme"),
+              help: qsTr("Affiche la répartition des tons et des canaux de l’aperçu.") },
+            { key: "showFilmstrip", label: qsTr("Afficher le ruban des images"),
+              help: qsTr("Affiche les vignettes du dossier pour naviguer et sélectionner des photos.") },
+            { key: "showHelpTips", label: qsTr("Afficher l’aide des commandes après 2 secondes de survol"),
+              help: qsTr("Affiche une explication après deux secondes de souris immobile sur une commande.") }
+        ]
         PreferenceCheckBox {
             required property var modelData
             Layout.fillWidth: true
             objectName: "preference_" + modelData.key
+            HelpTip { text: modelData.help }
             text: modelData.label
             checked: root.preferences.layout[modelData.key]
             enabled: root.preferences.writable
@@ -36,6 +43,7 @@ ColumnLayout {
         color: root.preferences.theme.secondaryText
     }
     PreferenceSpinBox {
+        HelpTip { text: qsTr("Élargit ou resserre le panneau des réglages à droite.") }
         objectName: "preference_settingsWidth"
         from: 260
         to: 360
@@ -49,6 +57,7 @@ ColumnLayout {
         color: root.preferences.theme.secondaryText
     }
     PreferenceSpinBox {
+        HelpTip { text: qsTr("Ajuste la taille du texte dans le panneau Informations.") }
         objectName: "preference_imageInfoFontSize"
         from: 10
         to: 20

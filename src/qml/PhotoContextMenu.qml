@@ -20,6 +20,7 @@ AppMenu {
         visible: text.length > 0
     }
     ActionMenuItem {
+        helpText: qsTr("Ouvre la photo associée à cette vignette.")
         objectName: "contextOpenTarget"
         text: qsTr("Ouvrir cette image")
         visible: root.hasTarget

@@ -54,6 +54,7 @@ Basic.Dialog {
             HoverHandler { id: pathHover }
         }
         PreferenceButton {
+            HelpTip { text: qsTr("Ferme la fenêtre. Les préférences sont enregistrées au fil des changements.") }
             objectName: "closePreferencesButton"
             Layout.rightMargin: 14
             Layout.bottomMargin: 12
@@ -71,6 +72,8 @@ Basic.Dialog {
             background: Item { }
             component PreferenceTab: Basic.TabButton {
                 id: tab
+                property string helpText
+                HelpTip { text: tab.helpText }
                 implicitHeight: 32
                 contentItem: Text {
                     text: tab.text
@@ -85,9 +88,18 @@ Basic.Dialog {
                     border.color: tab.activeFocus || tab.checked ? root.palette.text : root.palette.mid
                 }
             }
-            PreferenceTab { text: qsTr("Interface") }
-            PreferenceTab { text: qsTr("Apparence") }
-            PreferenceTab { text: qsTr("Avancé · RAW") }
+            PreferenceTab {
+                text: qsTr("Interface")
+                helpText: qsTr("Règle les panneaux visibles, leur taille et l’aide au survol.")
+            }
+            PreferenceTab {
+                text: qsTr("Apparence")
+                helpText: qsTr("Choisit la palette de l’interface et le fond de la zone image.")
+            }
+            PreferenceTab {
+                text: qsTr("Avancé · RAW")
+                helpText: qsTr("Configure les options de développement RAW et autorise les outils IA.")
+            }
         }
         StackLayout {
             Layout.fillWidth: true

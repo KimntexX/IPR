@@ -7,6 +7,7 @@ ColumnLayout {
     id: control
 
     property string label: ""
+    property string helpText: ""
     property string valueText: ""
     property real minimumValue: 0
     property real maximumValue: 100
@@ -41,12 +42,14 @@ ColumnLayout {
         objectName: "adjustmentContextMenu"
         parent: controlSlider
         ActionMenuItem {
+            helpText: qsTr("Remet ce réglage à sa valeur de référence.")
             objectName: "contextResetParameter"
             text: qsTr("Réinitialiser %1").arg(control.label)
             enabled: control.adjustmentEnabled
             onTriggered: control.resetToDefault()
         }
         ActionMenuItem {
+            helpText: qsTr("Place le curseur dans le champ numérique pour saisir une valeur.")
             text: qsTr("Saisir une valeur…")
             enabled: control.adjustmentEnabled
             onTriggered: { valueEditor.forceActiveFocus(); valueEditor.selectAll() }
@@ -91,6 +94,7 @@ ColumnLayout {
         Basic.TextField {
             id: valueEditor
             objectName: "adjustmentValueEditor"
+            HelpTip { text: qsTr("Saisissez la valeur souhaitée, puis validez avec Entrée.") }
 
             Layout.preferredWidth: 50
             Layout.minimumWidth: 50
@@ -207,6 +211,7 @@ ColumnLayout {
     Basic.Slider {
         id: controlSlider
         objectName: "adjustmentSlider"
+        HelpTip { text: control.helpText }
         focusPolicy: Qt.StrongFocus
         Accessible.name: control.label
         Accessible.description: qsTr("Flèches : ajuster. Double-clic : réinitialiser.")
