@@ -660,3 +660,47 @@ paire. Les neuf vecteurs d'ajustement existants couvrent l'étape suivante.
   et vérifient la pente, la variance, la conversion normalisée et les refus.
   Le calcul Python de référence se trouve dans
   [qualification.py](../../../tests/noise_bench/qualification.py).
+
+### Assistant de l'application — 2 décembre 2026
+
+Le menu **Préférences → Qualifier le bruit d'un boîtier…** ouvre l'assistant.
+Il rappelle les prises de vues, puis lit le dossier choisi. Il affiche le
+plan par ISO et les fichiers écartés avec leur motif. **Mesurer et qualifier**
+mesure les paires et ajuste les quatre sites de chaque ISO. Les deux étapes
+sont annulables entre deux fichiers. Un ISO qualifié peut être enregistré
+comme profil local. Le rapport et la contribution #35 s'exportent en JSON.
+La fenêtre gère aussi les profils locaux : import, export, désactivation et
+suppression. Elle liste les boîtiers du catalogue IPR.
+
+Conventions de lecture et de mesure
+([NoiseAssistant](../../../src/raw/NoiseAssistant.h),
+[lecteur](../../../src/raw/RawDecoder.h)) :
+
+- Le lecteur garde la mosaïque visible utilisée par le développement d'IPR.
+  Les noirs sont ceux de la lecture du noir optique d'IPR, par couleur et
+  ramenés aux quatre positions du motif. Le blanc vient de LibRaw.
+- La vitesse et l'ouverture deviennent les rationnels qu'écrit un boîtier :
+  `1/n` sous la seconde si `n` est entier, sinon en dixièmes réduits.
+  L'ordre de prise est l'heure de prise à la seconde. Le nom départage
+  deux prises de la même seconde. Le firmware reste inconnu.
+- Le rôle noir/aplat est proposé par la moyenne des quatre sites dans la
+  zone centrale, avant la planification.
+- Un niveau éclairé de plusieurs paires prend, par site, la médiane des
+  signaux et des variances de ses paires, et leur plus petit nombre de tuiles.
+- Un niveau d'ajustement inutilisable à un site en est retiré, ce qui réduit
+  la couverture. Un niveau réservé inutilisable garde son rôle et refuse le
+  site. Une paire noire illisible ou de variance nulle refuse aussi le site.
+- Le noir de la loi est la moyenne des noirs des prises mesurées de l'ISO.
+  Le blanc retenu est le plus petit des quatre sites.
+- Un ISO est qualifié quand ses quatre sites le sont. Sinon, ses motifs
+  réunissent ceux des paires et des sites. Une séance annulée ne qualifie
+  rien et n'est pas enregistrée.
+- Le planificateur lit au plus quatre RAW à la fois, et la moitié des
+  cœurs au plus. La mesure lit les paires une à une.
+
+Les [tests de la chaîne](../../../tests/noise_assistant_test.cpp) génèrent
+des séances synthétiques de loi connue, dont un niveau saturé et un fichier
+devenu illisible. Ceux du [service](../../../tests/noise_qualification_service_test.cpp)
+et de la [fenêtre](../../../tests/noise_qualification_qml_test.cpp) couvrent
+les étapes, l'annulation et les profils. La validation sur une séance réelle
+reste à faire ([issue #34](https://github.com/KimntexX/IPR/issues/34)).

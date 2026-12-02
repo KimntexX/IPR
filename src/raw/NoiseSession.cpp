@@ -274,12 +274,20 @@ Plan plan(const std::vector<Capture> &captures)
     return result;
 }
 
+QStringList rawFiles(const QString &folder)
+{
+    QStringList files;
+    for (const QFileInfo &info : QDir(folder).entryInfoList(QDir::Files, QDir::Name))
+        if (Formats.contains(info.suffix().toUpper()))
+            files.append(info.absoluteFilePath());
+    return files;
+}
+
 Plan planFolder(const QString &folder, const std::function<std::optional<Capture>(const QString &path)> &read)
 {
     std::vector<Capture> captures;
-    for (const QFileInfo &info : QDir(folder).entryInfoList(QDir::Files, QDir::Name)) {
-        if (!Formats.contains(info.suffix().toUpper()))
-            continue;
+    for (const QString &path : rawFiles(folder)) {
+        const QFileInfo info(path);
         QString digest;
         QFile file(info.absoluteFilePath());
         if (file.open(QIODevice::ReadOnly)) {
