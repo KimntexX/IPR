@@ -123,6 +123,8 @@ set(IPR_ENGINE_SOURCES
     src/panorama/PanoramaJob.cpp
     src/stack/StackAlignment.h
     src/stack/StackAlignment.cpp
+    src/stack/BayerDrizzle.h
+    src/stack/BayerDrizzle.cpp
     src/stack/StackMerge.h
     src/stack/StackMerge.cpp
     src/stack/StackTurbulence.h
@@ -665,6 +667,11 @@ if(BUILD_TESTING)
     ipr_add_test(editSessionTests tests/edit_session_test.cpp)
     set_tests_properties(editSessionTests PROPERTIES LABELS "unit;history" TIMEOUT 60)
     ipr_add_test(exportServiceTests tests/export_service_test.cpp)
+    add_executable(bayerDrizzleTests tests/bayer_drizzle_test.cpp)
+    target_link_libraries(bayerDrizzleTests PRIVATE iprEngine)
+    add_test(NAME bayerDrizzleTests COMMAND bayerDrizzleTests
+             ${CMAKE_CURRENT_SOURCE_DIR}/tests/fixtures/bayer-drizzle-parity-v1.json)
+    set_tests_properties(bayerDrizzleTests PROPERTIES LABELS "unit;stack" TIMEOUT 60)
     ipr_add_test(imageLoadingTests tests/image_loading_test.cpp)
     ipr_add_test(prefetcherTests tests/prefetcher_test.cpp)
     ipr_add_test(renderJobsTests tests/render_jobs_test.cpp)
