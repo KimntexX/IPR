@@ -230,6 +230,7 @@ set(IPR_ENGINE_SOURCES
 set(IPR_QML_FILES
     src/qml/Main.qml
     src/qml/ApplicationActions.qml
+    src/qml/AiActivityPopup.qml
     src/qml/PhotoContextMenu.qml
     src/qml/ActionMenuItem.qml
     src/qml/ImageViewport.qml
@@ -737,6 +738,12 @@ if(BUILD_TESTING)
         IPR_QML_DIRECTORY="${IPR_SOURCE_ROOT}/qml")
     set_tests_properties(historyQmlTests PROPERTIES
         LABELS "unit;history;qml" TIMEOUT 60
+        ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_QUICK_BACKEND=software;QT_QUICK_CONTROLS_STYLE=Basic")
+    ipr_add_test(aiActivityQmlTests tests/ai_activity_qml_test.cpp)
+    target_compile_definitions(aiActivityQmlTests PRIVATE
+        IPR_QML_DIRECTORY="${IPR_SOURCE_ROOT}/qml")
+    set_tests_properties(aiActivityQmlTests PROPERTIES
+        LABELS "unit;qml" TIMEOUT 60
         ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_QUICK_BACKEND=software;QT_QUICK_CONTROLS_STYLE=Basic")
     ipr_add_test(assembleQmlTests tests/assemble_qml_test.cpp)
     target_compile_definitions(assembleQmlTests PRIVATE

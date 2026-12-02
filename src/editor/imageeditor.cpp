@@ -241,6 +241,11 @@ ImageEditor::ImageEditor(ImageProvider *provider,
     m_renderDebounce.setSingleShot(true);
     m_renderDebounce.setInterval(80);
     connect(&m_renderDebounce, &QTimer::timeout, this, &ImageEditor::startRender);
+    for (QFutureWatcherBase *watcher : std::initializer_list<QFutureWatcherBase *>{
+             &m_loadWatcher, &m_exportWatcher, &m_objectAnalysisWatcher, &m_maskRefinementWatcher}) {
+        connect(watcher, &QFutureWatcherBase::started, this, &ImageEditor::refreshAiActivity);
+        connect(watcher, &QFutureWatcherBase::finished, this, &ImageEditor::refreshAiActivity);
+    }
     m_sidecarDebounce.setSingleShot(true);
     m_sidecarDebounce.setInterval(450);
     connect(&m_sidecarDebounce, &QTimer::timeout,
@@ -2275,6 +2280,7 @@ void ImageEditor::exportImage(const QUrl &target, const QString &format, int qua
     m_prefetch->cancel();
     // The full master again, decoded with the current development options (not cancellable).
     ExportService::Decoder decodeMaster;
+    m_exportNeural = rebuild && bool(options.cfaStageFactory);
     if (rebuild)
         decodeMaster = [options, automaticWhiteBalance = settings.automaticWhiteBalance](
                            const QString &file, const ImageCacheController::CancelToken &) {
@@ -2751,6 +2757,7 @@ void ImageEditor::beginLoad(const QString &fileName, const QString &extension,
     options.cancellationRequested = [cancel] { return cancel->load(); };
     options.retainedDcpSource = std::make_shared<RawDecoder::DcpSource>();
     const auto key = m_currentCacheKey;
+    m_loadNeural = bool(options.cfaStageFactory);
     ImageLoading::Request request{fileName, automaticWhiteBalance, options, source, key, cancel,
                                   prefetched.future, prefetched.transfer};
     m_loadWatcher.setFuture(m_tasks.submit<LoadResult>(
@@ -3038,6 +3045,23 @@ void ImageEditor::schedulePrefetch()
     if (m_neuralAllowed) { m_prefetch->cancel(); return; }
     if (busy() || !hasImage() || !m_currentFile.isLocalFile()) return;
     m_prefetch->plan(m_imageModel.localFiles(0, m_imageModel.count() - 1), m_currentFile.toLocalFile());
+}
+
+void ImageEditor::refreshAiActivity()
+{
+    QString activity;
+    if (m_loadWatcher.isRunning() && m_loadNeural)
+        activity = tr("Débruitage IA en cours…");
+    else if (m_exportWatcher.isRunning() && m_exportNeural)
+        activity = tr("Export : développement pleine résolution avec le débruitage IA…");
+    else if (m_objectAnalysisWatcher.isRunning())
+        activity = tr("Analyse de l'image par le modèle de détection…");
+    else if (m_maskRefinementWatcher.isRunning() && m_segmentationService)
+        activity = tr("Affinage du masque par le modèle de détection…");
+    if (activity == m_aiActivity)
+        return;
+    m_aiActivity = activity;
+    emit aiActivityChanged();
 }
 
 void ImageEditor::setBusy(bool busy)
