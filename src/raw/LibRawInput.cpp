@@ -40,6 +40,8 @@ RawInput::Input read(const LibRaw &raw)
     input.make = QString::fromLocal8Bit(d.idata.make).trimmed();
     input.model = QString::fromLocal8Bit(d.idata.model).trimmed();
     input.iso = double(d.other.iso_speed);
+    if (input.make.compare(QStringLiteral("Canon"), Qt::CaseInsensitive) == 0 && d.makernotes.canon.Quality == 7)
+        input.rawMode = QStringLiteral("c-raw");
 #else
     Q_UNUSED(raw);
 #endif

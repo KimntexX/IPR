@@ -373,11 +373,11 @@ Result run(const Request &request)
 }
 
 HdrMerge::NoiseModel noiseModel(const NoiseLaw::Catalog *catalog, const QString &make, const QString &model, int iso,
-                                double whiteCounts)
+                                double whiteCounts, const QString &mode)
 {
     const double white = whiteCounts > 1.0 ? whiteCounts : defaultWhiteCounts;
     if (catalog) {
-        if (const std::optional<NoiseLaw::Law> law = NoiseLaw::resolve(*catalog, make, model, iso, nullptr)) {
+        if (const std::optional<NoiseLaw::Law> law = NoiseLaw::resolve(*catalog, make, model, iso, nullptr, mode)) {
             double shot = 0.0, read = 0.0;
             for (const NoiseLaw::PositionLaw &site : law->positions) {
                 shot += site.shotSlope / 4.0;

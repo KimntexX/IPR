@@ -92,6 +92,11 @@ std::optional<Catalog> parseCatalog(const QByteArray &json, QString *reason)
         CatalogCamera camera;
         camera.make = object.value(QStringLiteral("make")).toString();
         camera.model = object.value(QStringLiteral("model")).toString();
+        camera.mode = object.value(QStringLiteral("mode")).toString(QStringLiteral("raw"));
+        if (camera.mode != QStringLiteral("raw") && camera.mode != QStringLiteral("c-raw")) {
+            fail(reason, QStringLiteral("%1 %2: unknown RAW mode %3").arg(camera.make, camera.model, camera.mode));
+            return std::nullopt;
+        }
         camera.proof = object.value(QStringLiteral("provenance")).toObject().value(QStringLiteral("proof")).toString();
         if (camera.make.isEmpty() || camera.model.isEmpty()) {
             fail(reason, QStringLiteral("each camera needs a make and a model"));
@@ -135,7 +140,7 @@ std::optional<Catalog> loadCatalog(const QString &path, QString *reason)
 }
 
 std::optional<Law> resolve(const Catalog &catalog, const QString &make, const QString &model,
-                           int iso, QString *reason)
+                           int iso, QString *reason, const QString &mode)
 {
     // EXIF often repeats the make in the model ("Canon EOS R6 Mark III"); LibRaw does not.
     QString bareModel = model.trimmed();
@@ -143,10 +148,10 @@ std::optional<Law> resolve(const Catalog &catalog, const QString &make, const QS
         bareModel = bareModel.mid(make.trimmed().size() + 1).trimmed();
     const auto camera = std::find_if(catalog.cameras.begin(), catalog.cameras.end(), [&](const CatalogCamera &entry) {
         return entry.make.compare(make.trimmed(), Qt::CaseInsensitive) == 0
-            && entry.model.compare(bareModel, Qt::CaseInsensitive) == 0;
+            && entry.model.compare(bareModel, Qt::CaseInsensitive) == 0 && entry.mode == mode;
     });
     if (camera == catalog.cameras.end()) {
-        fail(reason, QStringLiteral("no measured noise law for %1 %2").arg(make, model));
+        fail(reason, QStringLiteral("no measured noise law for %1 %2 (%3)").arg(make, model, mode));
         return std::nullopt;
     }
     if (iso <= 0) {
