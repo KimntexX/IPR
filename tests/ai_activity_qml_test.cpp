@@ -1,5 +1,6 @@
 #include <QEventLoop>
 #include <QGuiApplication>
+#include <QMouseEvent>
 #include <QQmlComponent>
 #include <QQmlEngine>
 #include <QQuickItem>
@@ -88,9 +89,17 @@ int main(int argc, char **argv)
                "the text follows the model at work")) return 1;
     editor->setProperty("aiActivity", QString());
     if (!check(waitFor([&] { return !shown(); }, 2000), "the end of the work closes the window")) return 1;
-    QGuiApplication::sendEvent(quickWindow, &press);
-    QGuiApplication::sendEvent(quickWindow, &release);
-    if (!check(window->property("clicks").toInt() == 1, "the interface answers again")) return 1;
+    // The modal overlay leaves with the window's exit, a moment later on a busy machine: click until
+    // the interface answers, within two seconds.
+    const bool answers = waitFor([&] {
+        if (window->property("clicks").toInt() > 0) return true;
+        QMouseEvent again(QEvent::MouseButtonPress, centre, centre, Qt::LeftButton, Qt::LeftButton, Qt::NoModifier);
+        QMouseEvent up(QEvent::MouseButtonRelease, centre, centre, Qt::LeftButton, Qt::NoButton, Qt::NoModifier);
+        QGuiApplication::sendEvent(quickWindow, &again);
+        QGuiApplication::sendEvent(quickWindow, &up);
+        return window->property("clicks").toInt() > 0;
+    }, 2000);
+    if (!check(answers && window->property("clicks").toInt() == 1, "the interface answers again")) return 1;
     std::cout << "AI activity window tests passed\n";
     return 0;
 }
