@@ -504,7 +504,7 @@ normalisés deviennent `a / D` et `b / D²`.
 | --- | --- |
 | Identité | Marque, modèle, mode, dimensions, motif CFA, réglages d'origine et niveaux noir/blanc cohérents. Les huit noirs et les aplats doivent être des captures différentes, identifiées par empreinte. Un groupe incompatible ou indécodable est refusé. |
 | Noirs | Au moins 3 paires d'ajustement et 1 paire réservée. Pour chaque paire, estimer la variance temporelle par `Var(A − B) / 2` sur la zone Bayer centrale, puis prendre la médiane des paires d'ajustement comme variance de lecture. Écart relatif de chaque paire d’ajustement à cette valeur au plus 25 %. |
-| Aplats | Au moins 6 niveaux distincts d'ajustement et 1 niveau réservé. Paires à même ISO, vitesse et ouverture. Refuser une zone saturée à 95 % du signal utile, avec dérive moyenne supérieure à 1 %, écart entre sous-zones supérieur à 5 % ou rapport de texture `4 Var(moyenne) / Var(différence)` supérieur ou égal à 2 après retrait d'un plan. |
+| Aplats | Au moins 6 niveaux distincts d'ajustement et 1 niveau réservé. Paires à même ISO, vitesse et ouverture. Par site, mesurer la dérive moyenne et l'uniformité de quatre sous-zones. Par tuile, contrôler la saturation à 95 % du signal utile, la dérive supérieure à 1 % et le rapport de texture après retrait d'un plan. |
 | Couverture | Au moins 32 tuiles de 64 × 64 par site CFA et par niveau restants. Étendue des niveaux d'ajustement ≥ 20 % de la marge entre noir et blanc. Les niveaux réservés doivent tomber dans cette étendue. |
 | Ajustement | Variance de lecture fixée par les noirs, pente strictement positive. Ajustement aux moindres carrés relatifs sur les médianes par niveau et erreur RMS relative ≤ 20 %. |
 | Vérification | Écart relatif absolu médian de variance ≤ 25 % sur les niveaux éclairés réservés et sur les paires de noirs réservées, pour chacun des quatre sites. |
@@ -517,6 +517,79 @@ nouvelle séance indépendante doit confirmer le passage des seuils v1.
 Ces seuils concernent la composante temporelle du bruit. Les différences
 de deux prises effacent la partie fixe commune et ne qualifient pas à
 elles seules le débruitage visuel.
+
+### Mesure d'une paire de mosaïques — 1er décembre 2026
+
+La [référence Python](../../../tests/noise_bench/paired_cfa.py) reçoit deux
+mosaïques visibles Bayer U16 de mêmes dimensions, dans l'orientation du
+capteur. Le lecteur a déjà retiré les marges optiquement masquées et vérifié
+le motif CFA et les métadonnées de la paire. Il fournit séparément le noir
+et le blanc de chaque prise pour les quatre sites `(0,0), (0,1), (1,0),
+(1,1)`, en ordre ligne puis colonne. Les limites sont en DN absolus,
+avec `0 ≤ noir < blanc ≤ 65535`. Soustraire le noir du site à chaque prise
+en flottants signés. Les valeurs sous le noir restent dans le calcul.
+
+**Zone centrale.** Pour une mosaïque de largeur `W` et de hauteur `H`,
+retenir les `w = floor(W/2)` colonnes et `h = floor(H/2)` lignes de
+cellules Bayer complètes. Écarter la dernière ligne ou colonne impaire.
+Dans ces coordonnées, avec origine `(0,0)` en haut à gauche, utiliser les
+intervalles semi-ouverts `[floor(w/10), w − floor(w/10))` et
+`[floor(h/10), h − floor(h/10))`. La même fenêtre s'applique aux quatre
+sites. Elle doit avoir au moins deux cellules dans chaque direction.
+
+**Paire noire.** Sur toute la zone centrale d'un site, prendre comme signal
+la moyenne de `M = (A+B)/2`. Pour `D = A−B`, mesurer
+`Σ (D − moyenne(D))² / (2 (N−1))`, où `N` est le nombre de cellules
+de la zone. La variance nulle est refusée. Les tuiles et le retrait d'un
+plan sont réservés aux aplats.
+
+**Paire éclairée.** Procéder dans cet ordre sur chaque site.
+
+1. Sur la zone centrale, calculer `s_A = moyenne(A)`, `s_B = moyenne(B)`
+   et `s = (s_A+s_B)/2`. Les deux signaux doivent être strictement positifs.
+   Refuser une dérive `|s_A−s_B|/s > 0,01`. Aucun recalage d'intensité
+   n'est appliqué aux prises.
+2. Couper la zone centrale au milieu de chaque axe, à l'entier inférieur
+   depuis son bord haut et gauche. Pour les quatre quadrants, mesurer
+   la moyenne de `M` avant tout retrait de plan. Refuser si l'écart
+   entre la plus forte et la plus faible dépasse `0,05 × s`.
+3. Parcourir les tuiles non chevauchantes de **64 × 64 cellules par site**
+   depuis le coin haut gauche de la zone. Écarter les bandes incomplètes
+   en bas et à droite. Rejeter une tuile dès qu'une prise contient un
+   échantillon `≥ 0,95 × (blanc − noir)` après soustraction du noir.
+   Refaire le contrôle de signal positif et de dérive sur chaque tuile.
+4. Ajuster sur chacune des deux cartes `M` et `D` un plan indépendant
+   `c + p x + q y` par moindres carrés, avec les axes de la tuile centrés
+   sur `31,5`. Noter `E_M` et `E_D` les sommes des résidus au carré.
+   Refuser si `E_D ≤ 0` ou si `4 E_M ≥ 2 E_D`.
+   Chaque tuile restante contribue par son signal moyen `moyenne(M)`
+   avant retrait du plan et sa variance temporelle
+   **`E_D / (2 × (4096 − 3))`**. Les trois degrés de liberté retirés
+   correspondent à la constante et aux deux pentes.
+5. Si le site conserve au moins **32 tuiles**, calculer séparément
+   la médiane des signaux et la médiane des variances temporelles
+   en DN². Avec un nombre pair, prendre la moyenne des deux valeurs
+   centrales. Ces deux médianes et le nombre de tuiles alimentent
+   `qualify_plane`. Les seuils de 1 % et 5 % sont inclus. À 95 % du
+   signal utile ou avec un rapport de texture égal à 2, la tuile est refusée.
+
+Une paire est exploitable si les quatre sites passent. La sortie garde le
+verdict de chaque site et remonte comme motif de la paire le premier refus
+dans l'ordre CFA. Elle fournit la zone `[x,y,largeur,hauteur]` en cellules,
+les deux statistiques par site et, pour les aplats, les nombres de tuiles
+candidates, retenues et refusées par cause. En cas de refus, les deux
+statistiques du site valent `null`. Les détails de l'aplat distinguent
+`nonpositive_signal`, `mean_drift`, `quadrant_nonuniformity` et
+`insufficient_tiles`. Les codes résumés restent compatibles avec
+`noise-qualification-v1`. Une géométrie ou une représentation non admise
+donne `mosaic_unsupported`. Une table de niveaux invalide donne
+`metadata_missing`.
+
+Les [21 vecteurs synthétiques de parité](../../../tests/fixtures/noise-paired-cfa-parity-v1.json)
+décrivent les valeurs U16 par coefficients entiers, sans générateur
+aléatoire. Ils fixent notamment les conventions de bord, les degrés de
+liberté, la médiane et l'égalité aux seuils. Ils couvrent la mesure de la
+paire. Les neuf vecteurs d'ajustement existants couvrent l'étape suivante.
 
 ### Contrats de données pour le portage et le site
 
