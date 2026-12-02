@@ -107,7 +107,7 @@ ColumnLayout {
                 hoverEnabled: true
                 focusPolicy: Qt.StrongFocus
                 Accessible.name: root.zoneNames[index]
-                ToolTip.visible: hovered
+                HelpTip { text: parent.ToolTip.text }
                 ToolTip.text: root.zoneNames[index]
                 onClicked: root.selectZone(index)
 
@@ -321,7 +321,7 @@ ColumnLayout {
             hoverEnabled: true
             enabled: root.editor.hasImage
             Accessible.name: qsTr("Réinitialiser la zone")
-            ToolTip.visible: hovered
+            HelpTip { text: parent.ToolTip.text }
             ToolTip.text: qsTr("Réinitialiser la zone (double-clic sur la roue)")
             onClicked: root.resetZone()
 

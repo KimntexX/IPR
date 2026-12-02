@@ -88,7 +88,7 @@ ColumnLayout {
                     hoverEnabled: true
                     focusPolicy: Qt.StrongFocus
                     Accessible.name: root.bandNames[index]
-                    ToolTip.visible: hovered
+                    HelpTip { text: parent.ToolTip.text }
                     ToolTip.text: root.bandNames[index]
                     onClicked: root.selectBand(index)
 
@@ -129,7 +129,7 @@ ColumnLayout {
             hoverEnabled: true
             enabled: root.editor.hasImage
             Accessible.name: qsTr("Réinitialiser la bande")
-            ToolTip.visible: hovered
+            HelpTip { text: parent.ToolTip.text }
             ToolTip.text: qsTr("Réinitialiser la bande %1").arg(root.bandNames[root.band])
             onClicked: {
                 root.editor.setColorMixer(root.band, 0, 0, 0)

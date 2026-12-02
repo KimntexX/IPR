@@ -185,7 +185,7 @@ ColumnLayout {
             hoverEnabled: true
             enabled: root.hasPoint
             Accessible.name: qsTr("Retirer la couleur sélectionnée")
-            ToolTip.visible: hovered
+            HelpTip { text: parent.ToolTip.text }
             ToolTip.text: Accessible.name
             onClicked: root.editor.removePointColor(root.selected)
             background: Rectangle {

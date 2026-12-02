@@ -174,8 +174,7 @@ Item {
                         objectName: "geometryStraightenLevelButton"
                         text: qsTr("Niveau")
                         ToolTip.text: qsTr("Une rotation, d'après l'horizon ou les lignes de la photo.")
-                        ToolTip.visible: hovered
-                        ToolTip.delay: 500
+                        HelpTip { text: parent.ToolTip.text }
                         Layout.fillWidth: true
                         Layout.preferredWidth: 1
                         enabled: root.editor.hasImage
@@ -185,8 +184,7 @@ Item {
                         objectName: "geometryStraightenVerticalButton"
                         text: qsTr("Verticales")
                         ToolTip.text: qsTr("Et les verticales rendues parallèles, si la photo en a assez.")
-                        ToolTip.visible: hovered
-                        ToolTip.delay: 500
+                        HelpTip { text: parent.ToolTip.text }
                         Layout.fillWidth: true
                         Layout.preferredWidth: 1
                         enabled: root.editor.hasImage
@@ -196,8 +194,7 @@ Item {
                         objectName: "geometryStraightenFullButton"
                         text: qsTr("Complet")
                         ToolTip.text: qsTr("Et les horizontales aussi.")
-                        ToolTip.visible: hovered
-                        ToolTip.delay: 500
+                        HelpTip { text: parent.ToolTip.text }
                         Layout.fillWidth: true
                         Layout.preferredWidth: 1
                         enabled: root.editor.hasImage

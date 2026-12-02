@@ -26,7 +26,7 @@ ColumnLayout {
             wrapMode: Text.WordWrap
             leftPadding: parent.indicator.width + parent.spacing
         }
-        ToolTip.visible: hovered
+        HelpTip { text: parent.ToolTip.text }
         ToolTip.text: qsTr("Corrige la distorsion et le vignettage lorsque le profil LCP contient ces données.")
     }
     BackendCheckBox {
@@ -43,7 +43,7 @@ ColumnLayout {
             wrapMode: Text.WordWrap
             leftPadding: parent.indicator.width + parent.spacing
         }
-        ToolTip.visible: hovered
+        HelpTip { text: parent.ToolTip.text }
         ToolTip.text: qsTr("Recalage chromatique latéral rouge/bleu selon le LCP. Ne traite pas les franges longitudinales.")
     }
     SectionNote {

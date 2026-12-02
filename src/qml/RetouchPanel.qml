@@ -322,7 +322,7 @@ Item {
                         text: "✕"
                         Layout.preferredWidth: 30
                         Accessible.name: qsTr("Supprimer la retouche %1").arg(retouchRow.index + 1)
-                        ToolTip.visible: hovered
+                        HelpTip { text: parent.ToolTip.text }
                         ToolTip.text: qsTr("Supprimer")
                         hoverEnabled: true
                         onClicked: root.removeRetouch(retouchRow.index)

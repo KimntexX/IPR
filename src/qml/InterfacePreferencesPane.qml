@@ -14,7 +14,8 @@ ColumnLayout {
     Repeater {
         model: [{ key: "showImageInfo", label: qsTr("Afficher les informations de l’image") },
                 { key: "showHistogram", label: qsTr("Afficher l’histogramme") },
-                { key: "showFilmstrip", label: qsTr("Afficher le ruban des images") }]
+                { key: "showFilmstrip", label: qsTr("Afficher le ruban des images") },
+                { key: "showHelpTips", label: qsTr("Afficher l’aide des commandes après 2 secondes de survol") }]
         PreferenceCheckBox {
             required property var modelData
             Layout.fillWidth: true
