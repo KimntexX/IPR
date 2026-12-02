@@ -302,6 +302,14 @@ python tests/stack_detail_audit.py build-patch_stack_detail/demo/manifest.json b
 
 Le calcul sur bord incliné suit le principe ESF → LSF → MTF. [Présentation technique de la méthode](https://library.imaging.org/admin/apis/public/api/ist/website/downloadArticle/ei/34/9/IQSP-357#page=1).
 
+Pour la pile actuelle, le [banc sur rafales réelles](../../tests/stack_detail_from_audit.py)
+lit le JSON et le DNG générés par `iprStackAudit`, ainsi que les RAW
+d'origine. Fournir un petit JSON avec deux extrémités d'un segment
+`edge` et un rectangle `flat`, en coordonnées du DNG de la pile.
+Le banc transforme ces zones vers chaque RAW et mesure le bord sur
+ses pixels natifs. Il retient la MTF50 maximale avant la mesure de la
+pile et conserve les valeurs de toutes les prises dans la preuve.
+
 ### Prises de vues pour le R6 Mark III et le 60D
 
 Utiliser le RAW plein capteur du boîtier, dans des dossiers distincts.

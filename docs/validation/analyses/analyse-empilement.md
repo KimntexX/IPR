@@ -170,3 +170,36 @@ Suite de l'étude. Rejouer avec la pile issue de `StackMerge` et les mêmes
 RAW sur les deux boîtiers. Figer les zones, l'ordre de sélection et les
 paramètres avant de regarder la sortie. Les planches doivent montrer les
 détails, le bruit et les zones à faible couverture à échelle égale.
+
+## 2 décembre 2026 — Pile actuelle sur deux séries réelles (#76)
+
+Le [banc photographique](../../../tests/stack_detail_from_audit.py) reprend
+les transformations de `iprStackAudit` pour retrouver le même bord dans
+chaque RAW, puis mesure la MTF50 sur les pixels natifs de chaque prise.
+La meilleure image est celle dont la MTF50 est la plus haute sur ce bord,
+parmi les vues retenues par la pile. L’ajustement d’une droite se fait près
+du segment décrit dans la preuve. La pile actuelle est mesurée après
+réouverture de son DNG linéaire en Rec.2020. Les deux séries proviennent
+du corpus existant et utilisent des contours naturels, porte et tissu.
+
+| Série | Pile | Meilleure prise | MTF50 seule → pile, cycles/pixel | Bruit résiduel seule → pile |
+| --- | ---: | --- | ---: | ---: |
+| R6 Mark III, porte à main levée | 12 | `6V1A9827.CR3` | 0,210 → 0,198 (−5,9 %) | 0,00874 → 0,00388 (−55,7 %) |
+| EOS 60D, tissu devant un mur | 5 | `IMG_9433.CR2` | 0,1105 → 0,1084 (−1,9 %) | 0,00779 → 0,00366 (−53,0 %) |
+
+Preuves complètes. [R6 Mark III](../raw/stack-detail-real-r6iii-v001-20261202T210512Z.json) et [EOS 60D](../raw/stack-detail-real-60d-v001-20261202T210421Z.json).
+
+La pile réduit le bruit résiduel des aplats dans les deux scènes. Sur
+les bords retenus, elle donne une MTF50 inférieure à la meilleure prise.
+L’écart du 60D est faible et sa répétabilité n’a pas été mesurée.
+Les dépassements autour du bord et la trame d’aplat diminuent.
+Le décalage rouge-vert mesuré augmente d’environ 0,05 pixel côté R6
+et 0,15 pixel en valeur absolue côté 60D. Le bord du tissu oppose deux
+surfaces de couleurs différentes et ne fournit pas une cible de
+qualification de l’aberration chromatique.
+
+Ces deux mesures fixent une première référence de la pile RGB pour le
+portage Bayer drizzle. Quantifier le gain du CFA ×1/×2 sur une mire ou
+plusieurs étoiles isolées, et mesurer la couverture par canal. Utiliser
+des décalages de capteur variés et reporter aussi les échecs de recalage
+ou les zones sans mesure.
