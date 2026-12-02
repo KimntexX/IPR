@@ -227,6 +227,8 @@ set(IPR_ENGINE_SOURCES
     src/raw/NoisePairMeasure.cpp
     src/raw/NoiseProfiles.h
     src/raw/NoiseProfiles.cpp
+    src/raw/NoiseSession.h
+    src/raw/NoiseSession.cpp
     src/raw/CfaNoiseStage.h
     src/raw/CfaNoiseStage.cpp
     src/raw/NeuralCfa.h
@@ -544,6 +546,11 @@ if(BUILD_TESTING)
              ${CMAKE_CURRENT_SOURCE_DIR}/tests/fixtures/noise-qualification-parity-v1.json)
     set_tests_properties(noiseQualificationTests PROPERTIES LABELS "unit;noise" TIMEOUT 60)
     ipr_add_test(noiseReportTests tests/noise_report_test.cpp)
+    add_executable(noiseSessionTests tests/noise_session_test.cpp)
+    target_link_libraries(noiseSessionTests PRIVATE iprEngine)
+    add_test(NAME noiseSessionTests COMMAND noiseSessionTests
+             ${CMAKE_CURRENT_SOURCE_DIR}/tests/fixtures/noise-session-parity-v1.json)
+    set_tests_properties(noiseSessionTests PROPERTIES LABELS "unit;noise" TIMEOUT 60)
     ipr_add_test(noiseProfilesTests tests/noise_profiles_test.cpp)
     set_tests_properties(noiseProfilesTests PROPERTIES LABELS "unit;noise" TIMEOUT 60)
     add_executable(noisePairMeasureTests tests/noise_pair_measure_test.cpp)
