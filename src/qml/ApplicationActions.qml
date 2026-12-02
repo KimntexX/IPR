@@ -24,10 +24,12 @@ Item {
     property alias pasteAction: pasteEdits
     property alias applySelectionAction: applySelection
     property alias preferencesAction: preferences
+    property alias noiseQualificationAction: noiseQualification
     property alias quitAction: quit
     signal openImageRequested()
     signal openFolderRequested()
     signal preferencesRequested()
+    signal noiseQualificationRequested()
     signal resetRequested()
 
     Action {
@@ -151,6 +153,13 @@ Item {
         shortcut: root.commandModifier + "+,"
         enabled: !root.blocked
         onTriggered: root.preferencesRequested()
+    }
+    Action {
+        id: noiseQualification
+        objectName: "noiseQualificationAction"
+        text: qsTr("Qualifier le bruit d'un boîtier…")
+        enabled: !root.blocked
+        onTriggered: root.noiseQualificationRequested()
     }
     Action {
         id: quit

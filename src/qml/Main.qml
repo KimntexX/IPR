@@ -40,10 +40,12 @@ ApplicationWindow {
         editor: imageEditor
         settings: settingsView
         blocked: folderDialog.visible || imageFileDialog.visible || preferencesDialog.visible || aiActivity.visible
+                 || noiseQualificationDialog.visible
                  || resetDialog.visible || settingsView.exportDialogVisible
         onOpenImageRequested: imageFileDialog.open()
         onOpenFolderRequested: folderDialog.open()
         onPreferencesRequested: preferencesDialog.open()
+        onNoiseQualificationRequested: noiseQualificationDialog.open()
         onResetRequested: {
             resetDialog.imageKey = canvas.imageKey
             resetDialog.open()
@@ -137,6 +139,9 @@ ApplicationWindow {
             width: 400
             ActionMenuItem {
                 action: fileActions.preferencesAction
+            }
+            ActionMenuItem {
+                action: fileActions.noiseQualificationAction
             }
         }
     }
@@ -529,6 +534,13 @@ ApplicationWindow {
         editor: imageEditor
         preferences: uiPreferences
         segmentation: typeof segmentationService !== "undefined" ? segmentationService : null
+    }
+
+    NoiseQualificationDialog {
+        id: noiseQualificationDialog
+        objectName: "noiseQualificationDialog"
+        service: typeof noiseQualification !== "undefined" ? noiseQualification : null
+        preferences: uiPreferences
     }
 
     FolderDialog {

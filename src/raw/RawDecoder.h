@@ -11,6 +11,7 @@
 #include <QDateTime>
 #include <QString>
 #include <QStringList>
+#include <array>
 #include <functional>
 #include <memory>
 #include <optional>
@@ -107,6 +108,23 @@ QImage decodeEmbeddedThumbnail(const QString &fileName,
 QImage developThumbnail(const QString &fileName,
                         const QSize &maximumSize,
                         QString *error = nullptr);
+
+// A RAW read for the camera qualification: the visible mosaic as IPR's development reads it (the
+// optical black reading applied, nothing developed) and the capture settings a session pairs on.
+struct SensorReading
+{
+    RawInput::Input input;
+    QString format;                                  // file suffix, upper case
+    std::optional<std::array<qint64, 2>> shutter;    // seconds, as an EXIF rational
+    std::optional<std::array<qint64, 2>> aperture;   // f-number, as an EXIF rational
+    std::optional<qint64> sequence;                  // capture time, seconds since the epoch
+    int bits = 0;                                    // of the white level
+};
+// Empty with a reason for a file LibRaw cannot unpack or without a Bayer mosaic.
+std::optional<SensorReading> readSensor(const QString &fileName, QString *error = nullptr);
+// A positive setting as the EXIF rational a camera writes: 1/n below a second when n is whole,
+// tenths otherwise, reduced. Empty for a value that is not positive and finite.
+std::optional<std::array<qint64, 2>> exifRational(double value);
 
 }
 

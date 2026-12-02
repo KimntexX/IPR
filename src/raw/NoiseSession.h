@@ -85,6 +85,9 @@ struct Plan
 
 Plan plan(const std::vector<Capture> &captures);
 
+// The RAW files of a folder, not of its subfolders, by name: absolute paths.
+QStringList rawFiles(const QString &folder);
+
 // The RAW files of a folder (not its subfolders), hashed, their metadata from `read` (nullopt for
 // a file it cannot read), then planned.
 Plan planFolder(const QString &folder, const std::function<std::optional<Capture>(const QString &path)> &read);
