@@ -22,6 +22,22 @@ Basic.Dialog {
     closePolicy: busy ? Popup.NoAutoClose : Popup.CloseOnEscape
     standardButtons: Dialog.NoButton
 
+    // One surface with one border all around: the header and the footer draw no background of their own.
+    font.pixelSize: 15
+    background: Rectangle {
+        color: root.preferences.theme.panel
+        radius: 6
+        border.width: 1
+        border.color: root.palette.mid
+    }
+
+    // The text of the window: larger than the panels', with a line spacing of 1.5.
+    component TextLabel: Label {
+        lineHeightMode: Text.ProportionalHeight
+        lineHeight: 1.5
+        wrapMode: Text.WordWrap
+    }
+
     palette.window: preferences.theme.panel
     palette.windowText: preferences.theme.text
     palette.text: preferences.theme.text
@@ -79,16 +95,19 @@ Basic.Dialog {
 
     header: Label {
         text: root.title
-        padding: 14
+        leftPadding: root.padding
+        rightPadding: root.padding
+        topPadding: root.padding
+        bottomPadding: 4
         font.bold: true
-        font.pixelSize: 16
+        font.pixelSize: 19
         color: root.preferences.theme.text
-        background: Rectangle { color: root.preferences.theme.panel }
+        background: Item { }
     }
 
     footer: ColumnLayout {
         spacing: 6
-        Label {
+        TextLabel {
             objectName: "noiseQualificationMessage"
             Layout.fillWidth: true
             Layout.leftMargin: 14
@@ -102,7 +121,7 @@ Basic.Dialog {
             Layout.fillWidth: true
             Layout.leftMargin: 14
             Layout.rightMargin: 14
-            Layout.bottomMargin: 12
+            Layout.bottomMargin: 14
             spacing: 8
             PreferenceButton {
                 objectName: "chooseSessionFolderButton"
@@ -172,7 +191,7 @@ Basic.Dialog {
             ColumnLayout {
                 width: home.availableWidth
                 spacing: 10
-                Label {
+                TextLabel {
                     Layout.fillWidth: true
                     wrapMode: Text.WordWrap
                     color: root.preferences.theme.text
@@ -180,12 +199,12 @@ Basic.Dialog {
                                + "Une loi qualifiée remplace l'estimation faite sur chaque photo pour le débruitage, "
                                + "la fusion HDR et l'empilement de ce boîtier.")
                 }
-                Label {
+                TextLabel {
                     text: qsTr("Prises de vues, pour chaque ISO")
                     font.bold: true
                     color: root.preferences.theme.text
                 }
-                Label {
+                TextLabel {
                     Layout.fillWidth: true
                     wrapMode: Text.WordWrap
                     color: root.preferences.theme.secondaryText
@@ -196,12 +215,12 @@ Basic.Dialog {
                                + "de la pénombre à un aplat clair sans saturer.\n"
                                + "• 24 RAW par ISO. Commencez par l'ISO natif le plus bas, ISO 1600 et ISO 6400.")
                 }
-                Label {
+                TextLabel {
                     text: qsTr("Profils locaux")
                     font.bold: true
                     color: root.preferences.theme.text
                 }
-                Label {
+                TextLabel {
                     Layout.fillWidth: true
                     visible: root.service !== null && root.service.profiles.length === 0
                     text: qsTr("Aucun profil local.")
@@ -238,7 +257,7 @@ Basic.Dialog {
                         }
                     }
                 }
-                Label {
+                TextLabel {
                     Layout.fillWidth: true
                     visible: root.service !== null && root.service.profileProblems.length > 0
                     text: root.service ? qsTr("Fichiers ignorés : %1").arg(root.service.profileProblems.join(" ; ")) : ""
@@ -251,14 +270,14 @@ Basic.Dialog {
                     enabled: root.service !== null
                     onClicked: profileImportDialog.open()
                 }
-                Label {
+                TextLabel {
                     text: qsTr("Boîtiers qualifiés par IPR")
                     font.bold: true
                     color: root.preferences.theme.text
                 }
                 Repeater {
                     model: root.service ? root.service.catalogue : []
-                    delegate: Label {
+                    delegate: TextLabel {
                         required property var modelData
                         Layout.fillWidth: true
                         text: qsTr("%1 — %2 — ISO %3").arg(modelData.camera).arg(modelData.mode).arg(modelData.isos)
@@ -266,7 +285,7 @@ Basic.Dialog {
                         wrapMode: Text.WordWrap
                     }
                 }
-                Label {
+                TextLabel {
                     Layout.fillWidth: true
                     wrapMode: Text.WordWrap
                     color: root.preferences.theme.secondaryText
@@ -279,7 +298,7 @@ Basic.Dialog {
         ColumnLayout {
             spacing: 12
             Item { Layout.fillHeight: true }
-            Label {
+            TextLabel {
                 Layout.alignment: Qt.AlignHCenter
                 text: root.stage === "planning" ? qsTr("Lecture et tri des RAW…") : qsTr("Mesure des paires et ajustement des lois…")
                 color: root.preferences.theme.text
@@ -294,7 +313,7 @@ Basic.Dialog {
                 to: 1
                 value: root.service ? root.service.progress : 0
             }
-            Label {
+            TextLabel {
                 Layout.alignment: Qt.AlignHCenter
                 text: root.service ? Math.round(root.service.progress * 100) + " %" : ""
                 color: root.preferences.theme.secondaryText
@@ -311,13 +330,13 @@ Basic.Dialog {
                 width: planPage.availableWidth
                 spacing: 8
                 readonly property var plan: root.service ? root.service.plan : ({})
-                Label {
+                TextLabel {
                     Layout.fillWidth: true
                     wrapMode: Text.WrapAnywhere
                     color: root.preferences.theme.secondaryText
                     text: root.service ? root.service.folder : ""
                 }
-                Label {
+                TextLabel {
                     Layout.fillWidth: true
                     wrapMode: Text.WordWrap
                     color: root.preferences.theme.text
@@ -327,7 +346,7 @@ Basic.Dialog {
                             .arg(planColumn.plan.format).arg(planColumn.plan.mode)
                           : qsTr("%n RAW lisible(s)", "", planColumn.plan.files || 0)
                 }
-                Label {
+                TextLabel {
                     Layout.fillWidth: true
                     visible: (planColumn.plan.reason || "").length > 0
                     wrapMode: Text.WordWrap
@@ -341,7 +360,7 @@ Basic.Dialog {
                         required property var modelData
                         Layout.fillWidth: true
                         spacing: 2
-                        Label {
+                        TextLabel {
                             Layout.fillWidth: true
                             color: root.preferences.theme.text
                             text: qsTr("ISO %1 : noirs %2 + %3 paires, niveaux éclairés %4 + %5 — %6")
@@ -349,7 +368,7 @@ Basic.Dialog {
                                   .arg(isoRow.modelData.flatLevels).arg(isoRow.modelData.flatReserved)
                                   .arg(isoRow.modelData.ready ? qsTr("prêt") : qsTr("incomplet"))
                         }
-                        Label {
+                        TextLabel {
                             Layout.fillWidth: true
                             Layout.leftMargin: 16
                             visible: !isoRow.modelData.ready
@@ -359,7 +378,7 @@ Basic.Dialog {
                         }
                     }
                 }
-                Label {
+                TextLabel {
                     Layout.fillWidth: true
                     visible: (planColumn.plan.excluded || []).length > 0
                     font.bold: true
@@ -368,7 +387,7 @@ Basic.Dialog {
                 }
                 Repeater {
                     model: planColumn.plan.excluded || []
-                    delegate: Label {
+                    delegate: TextLabel {
                         required property var modelData
                         Layout.fillWidth: true
                         Layout.leftMargin: 16
@@ -389,7 +408,7 @@ Basic.Dialog {
                 width: resultPage.availableWidth
                 spacing: 8
                 readonly property var result: root.service ? root.service.result : ({})
-                Label {
+                TextLabel {
                     Layout.fillWidth: true
                     wrapMode: Text.WordWrap
                     color: root.preferences.theme.secondaryText
@@ -402,14 +421,14 @@ Basic.Dialog {
                         required property var modelData
                         Layout.fillWidth: true
                         spacing: 2
-                        Label {
+                        TextLabel {
                             Layout.fillWidth: true
                             font.bold: true
                             color: root.preferences.theme.text
                             text: qsTr("ISO %1 — %2").arg(resultRow.modelData.iso)
                                   .arg(resultRow.modelData.qualified ? qsTr("qualifié") : qsTr("refusé"))
                         }
-                        Label {
+                        TextLabel {
                             Layout.fillWidth: true
                             Layout.leftMargin: 16
                             wrapMode: Text.WordWrap
@@ -421,7 +440,7 @@ Basic.Dialog {
                         }
                         Repeater {
                             model: resultRow.modelData.retakes || []
-                            delegate: Label {
+                            delegate: TextLabel {
                                 required property var modelData
                                 Layout.fillWidth: true
                                 Layout.leftMargin: 16

@@ -7,6 +7,7 @@
 #include <QQmlContext>
 #include <QQmlEngine>
 #include <QQuickItem>
+#include <QQuickWindow>
 #include <QTemporaryDir>
 #include <QTimer>
 
@@ -90,6 +91,11 @@ int main(int argc, char **argv)
     if (!check(waitFor([&] { return service.stage() == QStringLiteral("planned"); }, 60000), "planned") ||
         !check(shown(find("measureSessionButton")) && shown(find("closeQualificationButton")), "the plan offers the measurement"))
         return 1;
+    // Optional: the window as the plan shows it, saved for a visual review.
+    if (argc > 2) {
+        auto *quickWindow = qobject_cast<QQuickWindow *>(window.get());
+        if (!check(quickWindow && quickWindow->grabWindow().save(QString::fromLocal8Bit(argv[2])), "window grabbed")) return 1;
+    }
     QMetaObject::invokeMethod(find("measureSessionButton"), "clicked");
     if (!check(service.busy() || service.stage() == QStringLiteral("measured"), "the button starts the measurement") ||
         !check(waitFor([&] { return service.stage() == QStringLiteral("measured"); }, 60000), "measured") ||
