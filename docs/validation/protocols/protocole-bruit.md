@@ -518,6 +518,54 @@ Ces seuils concernent la composante temporelle du bruit. Les différences
 de deux prises effacent la partie fixe commune et ne qualifient pas à
 elles seules le débruitage visuel.
 
+### Préparer une séance avant la mesure des paires — 2 décembre 2026
+
+La [référence de session](../../../tests/noise_bench/session.py) ouvre un dossier
+non récursif, calcule le SHA-256 de chaque RAW local et demande au lecteur les
+champs ci-dessous. `plan_session` permet de rejouer le même tri à partir de ces
+champs. Le plan retourne la liste des fichiers (rôle, ISO et éventuel refus)
+et, par ISO, les noms de chaque paire d'ajustement ou de réserve.
+
+| Champ du lecteur | Convention |
+| --- | --- |
+| `make`, `model`, `format`, `mode` | Marque et boîtier comparés après retrait des espaces aux extrémités et sans distinction de casse. Format et mode sont les valeurs canoniques du schéma v1. Le mode CR3 provient des métadonnées du boîtier, y compris pour le C-RAW. |
+| `dimensions_hw`, `bayer` | Hauteur et largeur visibles, avant orientation, et motif 2 × 2 à leur origine. |
+| `black_dn`, `white_dn` | Quatre niveaux absolus par prise en ordre CFA, avec `0 ≤ noir < blanc ≤ 65535`. Tous les blancs doivent coïncider site par site à un ISO donné. Le noir peut varier entre prises. |
+| `iso`, `sequence` | ISO entier de 25 à 409600. Ordre natif de capture ou date de prise incluant les sous-secondes si disponibles. Le nom départage deux ordres égaux. |
+| `shutter`, `aperture` | Rationnels EXIF positifs `[numérateur, dénominateur]` sur 32 bits non signés, réduits avant comparaison. Vitesse en secondes et nombre d'ouverture. |
+| `role`, `signal_dn` | Rôle `dark` ou `flat` confirmé par l'utilisateur, facultatif. En son absence, quatre moyennes signées après soustraction du noir dans la zone centrale décrite ci-dessous. Proposer noir si les quatre valeurs absolues sont au plus 20 DN, aplat sinon. Vérifier la proposition sur les aplats très sombres avant de lancer la qualification. |
+
+1. Retirer les fichiers dont les métadonnées ou la géométrie sont invalides
+   (`metadata_missing` ou `mosaic_unsupported`). Pour deux empreintes égales,
+   garder la première prise dans l'ordre de capture et marquer les suivantes
+   `duplicate_input`. La comparaison couvre aussi les noms ou ISO différents.
+2. Refuser un dossier avec plusieurs identités boîtier, format, mode,
+   dimensions ou CFA (`different_camera_or_mode`). Une incohérence des
+   blancs à identité constante refuse seulement l'ISO concerné.
+3. Pour chaque ISO et rôle, comparer les prises successives dans l'ordre
+   de capture. Exiger vitesse et ouverture égales pour les deux prises,
+   1/200 s pour les noirs et une seule ouverture pour tous les aplats de
+   l'ISO. Un écart donne `exposure_drift`. Si les deux prises suivantes
+   concordent, écarter seulement la première. Une dernière prise sans
+   partenaire est signalée par `dark_count` ou `level_count`.
+4. Réserver la dernière paire noire si au moins deux paires existent.
+   Trier les niveaux éclairés par durée croissante et réserver le niveau
+   médian inférieur, avec toutes ses paires, s'il y a au moins trois
+   niveaux. L'affectation est fixée avant de mesurer le bruit. Un niveau
+   inutilisable après mesure réduit la couverture. Les paires réservées
+   gardent leur affectation.
+5. Attendre au minimum trois paires noires d'ajustement, une noire réservée,
+   six niveaux éclairés d'ajustement et un réservé. Vérifier ensuite les
+   pixels avec `measure_pair`, puis ajuster avec `qualify_plane`. Le tri
+   détecte les écarts EXIF et le contrôle de paire détecte les variations
+   d'éclairage à réglages identiques.
+
+Les [dix vecteurs synthétiques de parité](../../../tests/fixtures/noise-session-parity-v1.json)
+fixent les exclusions, les regroupements et la séparation ajustement/réserve.
+Le test de dossier vérifie l'empreinte sur les octets source et le traitement
+d'un RAW illisible. Le lecteur cède au rapport uniquement les empreintes
+calculées. Un fichier inaccessible avant hachage doit être signalé localement.
+
 ### Mesure d'une paire de mosaïques — 1er décembre 2026
 
 La [référence Python](../../../tests/noise_bench/paired_cfa.py) reçoit deux
