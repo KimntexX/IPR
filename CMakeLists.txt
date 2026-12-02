@@ -223,6 +223,8 @@ set(IPR_ENGINE_SOURCES
     src/raw/NoiseQualification.cpp
     src/raw/NoiseReport.h
     src/raw/NoiseReport.cpp
+    src/raw/NoisePairMeasure.h
+    src/raw/NoisePairMeasure.cpp
     src/raw/CfaNoiseStage.h
     src/raw/CfaNoiseStage.cpp
     src/raw/NeuralCfa.h
@@ -540,6 +542,11 @@ if(BUILD_TESTING)
              ${CMAKE_CURRENT_SOURCE_DIR}/tests/fixtures/noise-qualification-parity-v1.json)
     set_tests_properties(noiseQualificationTests PROPERTIES LABELS "unit;noise" TIMEOUT 60)
     ipr_add_test(noiseReportTests tests/noise_report_test.cpp)
+    add_executable(noisePairMeasureTests tests/noise_pair_measure_test.cpp)
+    target_link_libraries(noisePairMeasureTests PRIVATE iprEngine)
+    add_test(NAME noisePairMeasureTests COMMAND noisePairMeasureTests
+             ${CMAKE_CURRENT_SOURCE_DIR}/tests/fixtures/noise-paired-cfa-parity-v1.json)
+    set_tests_properties(noisePairMeasureTests PROPERTIES LABELS "unit;noise" TIMEOUT 120)
     set_tests_properties(noiseReportTests PROPERTIES LABELS "unit;noise" TIMEOUT 60)
     ipr_add_test(rec2020PipelineTests tests/rec2020_pipeline_test.cpp)
     set_tests_properties(rec2020PipelineTests PROPERTIES LABELS "unit;pipeline;colour" TIMEOUT 60)
