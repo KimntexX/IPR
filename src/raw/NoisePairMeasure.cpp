@@ -228,34 +228,48 @@ bool validLevels(const std::vector<double> &black, const std::vector<double> &wh
     return true;
 }
 
+struct Window
+{
+    int top = 0, left = 0, rows = 0, columns = 0;
+};
+
+// The central window in whole Bayer cells, or nothing for a mosaic the contract does not admit.
+std::optional<Window> centralWindow(const ipr::Image &image)
+{
+    if (image.empty() || image.depth() != ipr::Depth::U16 || image.channels() != 1)
+        return std::nullopt;
+    const int height = image.height() / 2, width = image.width() / 2;   // whole Bayer cells
+    Window window;
+    window.top = height / 10;
+    window.left = width / 10;
+    window.rows = height - 2 * window.top;
+    window.columns = width - 2 * window.left;
+    if (window.rows < 2 || window.columns < 2)
+        return std::nullopt;
+    return window;
+}
+
+constexpr std::array<std::pair<int, int>, 4> Offsets{{{0, 0}, {0, 1}, {1, 0}, {1, 1}}};
+
 } // namespace
 
 Result measure(const ipr::Image &a, const ipr::Image &b, Kind kind, const std::vector<double> &blackA,
                const std::vector<double> &whiteA, const std::vector<double> &blackB, const std::vector<double> &whiteB)
 {
     Result result;
-    const auto valid = [](const ipr::Image &image) {
-        return !image.empty() && image.depth() == ipr::Depth::U16 && image.channels() == 1;
-    };
-    if (!valid(a) || !valid(b) || a.size() != b.size()) {
+    const auto window = centralWindow(a);
+    if (!window || !centralWindow(b) || a.size() != b.size()) {
         result.reason = QStringLiteral("mosaic_unsupported");
         return result;
     }
-    const int height = a.height() / 2, width = a.width() / 2;   // whole Bayer cells
-    const int top = height / 10, left = width / 10;
-    const int rows = height - 2 * top, columns = width - 2 * left;
-    if (rows < 2 || columns < 2) {
-        result.reason = QStringLiteral("mosaic_unsupported");
-        return result;
-    }
+    const auto [top, left, rows, columns] = *window;
     if (!validLevels(blackA, whiteA) || !validLevels(blackB, whiteB)) {
         result.reason = QStringLiteral("metadata_missing");
         return result;
     }
     result.window = std::array<int, 4>{left, top, columns, rows};
-    static constexpr std::array<std::pair<int, int>, 4> offsets{{{0, 0}, {0, 1}, {1, 0}, {1, 1}}};
     for (size_t site = 0; site < 4; ++site) {
-        const auto [dy, dx] = offsets[site];
+        const auto [dy, dx] = Offsets[site];
         const Plane planeA = plane(a, dy, dx, top, left, rows, columns, blackA[site]);
         const Plane planeB = plane(b, dy, dx, top, left, rows, columns, blackB[site]);
         result.sites.push_back(kind == Kind::Dark
@@ -268,6 +282,25 @@ Result measure(const ipr::Image &a, const ipr::Image &b, Kind kind, const std::v
             break;
         }
     return result;
+}
+
+std::optional<std::array<double, 4>> siteMeans(const ipr::Image &mosaic, const std::vector<double> &black)
+{
+    const auto window = centralWindow(mosaic);
+    if (!window || black.size() != 4)
+        return std::nullopt;
+    std::array<double, 4> means{};
+    for (size_t site = 0; site < 4; ++site) {
+        const auto [dy, dx] = Offsets[site];
+        Sum sum;
+        for (int y = 0; y < window->rows; ++y) {
+            const auto *row = mosaic.row<std::uint16_t>(2 * (window->top + y) + dy);
+            for (int x = 0; x < window->columns; ++x)
+                sum.add(double(row[2 * (window->left + x) + dx]) - black[site]);
+        }
+        means[site] = sum.value() / (double(window->rows) * double(window->columns));
+    }
+    return means;
 }
 
 } // namespace NoisePairMeasure

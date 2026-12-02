@@ -32,6 +32,7 @@
 #include <functional>
 #include <limits>
 #include <memory>
+#include <numeric>
 #include <optional>
 #include <vector>
 
@@ -1239,6 +1240,56 @@ QImage decodeEmbeddedThumbnail(const QString &fileName,
 QImage developThumbnail(const QString &fileName, const QSize &maximumSize, QString *error)
 {
     return runThumbnail(&FormatOptions::developedThumbnail, fileName, maximumSize, error);
+}
+
+std::optional<std::array<qint64, 2>> exifRational(double value)
+{
+    if (!(std::isfinite(value) && value > 0.0 && value < 4.0e9))
+        return std::nullopt;
+    if (value < 1.0) {
+        const double inverse = 1.0 / value;
+        const double whole = std::round(inverse);
+        if (whole <= 4.0e9 && std::abs(inverse - whole) <= 0.01 * whole)
+            return std::array<qint64, 2>{1, qint64(whole)};
+    }
+    const qint64 tenths = std::llround(value * 10.0);
+    if (tenths <= 0)
+        return std::nullopt;
+    const qint64 common = std::gcd(tenths, qint64(10));
+    return std::array<qint64, 2>{tenths / common, 10 / common};
+}
+
+std::optional<SensorReading> readSensor(const QString &fileName, QString *error)
+{
+    const auto owned = std::make_unique<LibRaw>();   // heap: too large for worker stacks
+    LibRaw &raw = *owned;
+    int result = openRaw(raw, fileName);
+    if (result == LIBRAW_SUCCESS) result = raw.unpack();
+    if (result != LIBRAW_SUCCESS) {
+        if (error) *error = QString::fromLatin1(libraw_strerror(result));
+        return std::nullopt;
+    }
+    std::array<double, 4> opticalBlackNoise{};
+    readBlackLevel(raw, fileName, &opticalBlackNoise);
+    SensorReading reading;
+    reading.input = LibRawInput::read(raw);
+    if (reading.input.mosaic.empty()) {
+        if (error) *error = QStringLiteral("Ce RAW n'a pas de mosaïque Bayer.");
+        return std::nullopt;
+    }
+    reading.input.readVariance = opticalBlackNoise;
+    reading.format = QFileInfo(fileName).suffix().toUpper();
+    const auto &other = raw.imgdata.other;
+    reading.shutter = exifRational(double(other.shutter));
+    reading.aperture = exifRational(double(other.aperture));
+    if (other.timestamp > 0)
+        reading.sequence = qint64(other.timestamp);
+    for (int bits = 10; bits <= 16; ++bits)
+        if (reading.input.white < double(1 << bits)) {
+            reading.bits = bits;
+            break;
+        }
+    return reading;
 }
 
 }

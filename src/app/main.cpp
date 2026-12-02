@@ -6,6 +6,7 @@
 
 #include "imageeditor.h"
 #include "imageprovider.h"
+#include "NoiseQualificationService.h"
 #include "GradingWheelProvider.h"
 #include "SegmentationModel.h"
 #include "ThumbnailProvider.h"
@@ -24,6 +25,8 @@ int main(int argc, char *argv[])
     QObject::connect(&app, &QCoreApplication::aboutToQuit,
                      &uiPreferences, &UiPreferences::sync);
 
+    // Declared before the engine: the interface lets go of it before it waits for its task.
+    NoiseQualificationService noiseQualification;
     QQmlApplicationEngine engine;
     auto *imageProvider = new ImageProvider;
     auto *thumbnailProvider = new ThumbnailProvider;
@@ -55,6 +58,7 @@ int main(int argc, char *argv[])
     engine.rootContext()->setContextProperty("imageEditor", &imageEditor);
     engine.rootContext()->setContextProperty("segmentationService", &segmentationService);
     engine.rootContext()->setContextProperty("uiPreferences", &uiPreferences);
+    engine.rootContext()->setContextProperty("noiseQualification", &noiseQualification);
 
     const QUrl url(QStringLiteral("qrc:/IPR/Main.qml"));
     QObject::connect(

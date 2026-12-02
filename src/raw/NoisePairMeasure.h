@@ -56,6 +56,11 @@ struct Result
 Result measure(const ipr::Image &a, const ipr::Image &b, Kind kind, const std::vector<double> &blackA,
                const std::vector<double> &whiteA, const std::vector<double> &blackB, const std::vector<double> &whiteB);
 
+// The mean of each site over the central window, its black removed: the signal by which the session
+// tells a dark from a flat when the user has not said. Empty for a mosaic the contract does not
+// admit or without four blacks.
+std::optional<std::array<double, 4>> siteMeans(const ipr::Image &mosaic, const std::vector<double> &black);
+
 } // namespace NoisePairMeasure
 
 #endif // IPR_RAW_NOISEPAIRMEASURE_H
