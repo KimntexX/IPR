@@ -28,10 +28,23 @@ Item {
             resting.stop()
     }
 
+    // Where the pointer rests: the window delivers the hover again at each frame of an animation
+    // (the help's own opening among them), which is no move.
+    property point restingAt: Qt.point(-1, -1)
+
     HoverHandler {
         id: hover
-        onHoveredChanged: root.rest()
-        onPointChanged: root.rest()
+        onHoveredChanged: {
+            root.restingAt = hover.point.position
+            root.rest()
+        }
+        onPointChanged: {
+            const position = hover.point.position
+            if (Math.abs(position.x - root.restingAt.x) < 1 && Math.abs(position.y - root.restingAt.y) < 1)
+                return
+            root.restingAt = position
+            root.rest()
+        }
     }
 
     Timer {

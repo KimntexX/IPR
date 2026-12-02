@@ -81,6 +81,10 @@ int main(int argc, char **argv)
         return 1;
     if (!check(!waitFor(shown, 80), "nothing before the delay") || !check(waitFor(shown, 2000), "the help after the rest"))
         return 1;
+    // A hover delivered again at the same place (the window does so at each frame of an animation)
+    // is no move: the help stays.
+    moveTo(quickWindow, {150, 120});
+    if (!check(shown() && !waitFor([&] { return !shown(); }, 300), "a hover without move keeps the help")) return 1;
     // A move hides it; resting again shows it again.
     moveTo(quickWindow, {160, 125});
     if (!check(!shown(), "a move hides the help") || !check(waitFor(shown, 2000), "a new rest shows it again")) return 1;
