@@ -39,7 +39,7 @@ ApplicationWindow {
         objectName: "applicationActions"
         editor: imageEditor
         settings: settingsView
-        blocked: folderDialog.visible || imageFileDialog.visible || preferencesDialog.visible
+        blocked: folderDialog.visible || imageFileDialog.visible || preferencesDialog.visible || aiActivity.visible
                  || resetDialog.visible || settingsView.exportDialogVisible
         onOpenImageRequested: imageFileDialog.open()
         onOpenFolderRequested: folderDialog.open()
@@ -504,6 +504,12 @@ ApplicationWindow {
 
     function commandButtonReleased(button) {
         commandError.noteRelease(button)
+    }
+
+    AiActivityPopup {
+        id: aiActivity
+        parent: Overlay.overlay
+        editor: imageEditor
     }
 
     CommandErrorPopup {
