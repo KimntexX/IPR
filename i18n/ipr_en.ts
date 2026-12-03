@@ -3795,6 +3795,10 @@ Profile exposure compensation: %1 EV, effective baseline %2 EV.
         <translation>The saved lens profile is missing or has changed. Choose a profile again to apply the lens corrections. </translation>
     </message>
     <message>
+        <source>Le profil d’objectif a été remplacé par sa version plus récente : le cadrage peut changer légèrement. </source>
+        <translation>The lens profile was replaced by its later version: the framing may change slightly. </translation>
+    </message>
+    <message>
         <source>IPR ne retrouve pas le profil « %1 ». Choisissez un profil dans Développement RAW.</source>
         <translation>IPR cannot find the profile “%1”. Choose a profile in RAW Development.</translation>
     </message>

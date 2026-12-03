@@ -16,7 +16,9 @@ identiques. Le premier dit « False », le second, « v2 », dit « True ».
 
 **Règle retenue.** IPR agrandit l'image jusqu'à ce que chaque pixel du cadre ait une source, sauf si `AutoScale` vaut « False ».
 Une correction en barillet ne demande aucun agrandissement. Entre deux versions d'un même profil, la recherche automatique prend
-la plus récente. Un profil déjà enregistré dans une recette reste celui de la recette.
+la plus récente. Une photo déjà enregistrée avec une version plus ancienne passe elle aussi à la plus récente, sur décision de
+l'utilisateur du 3 décembre : à l'ouverture avec un message dans le panneau RAW, au préchargement, à l'export par lot et quand une étape
+de l'historique est restaurée. Un profil dont le fichier a changé est signalé, jamais remplacé.
 
 ### Sigma 70-200 F2.8 DG OS HSM S018 à 200 mm, R6 Mark III
 

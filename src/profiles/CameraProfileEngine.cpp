@@ -2192,6 +2192,16 @@ bool renderFromCameraSignal(const DcpWorkingContext &source, int temperature, in
     return true;
 }
 
+QString laterLcpVersion(const QString &path)
+{
+    QString latest = path;
+    if (!path.isEmpty())
+        for (const QFileInfo &file : QFileInfo(path).absoluteDir().entryInfoList({QStringLiteral("*.lcp")}, QDir::Files, QDir::Name))
+            if (newerVersion(file.filePath(), latest))
+                latest = file.absoluteFilePath();
+    return latest == path ? QString() : latest;
+}
+
 bool lcpMatchesLens(const QString &path, const QString &cameraMake,
                     const QString &cameraModel, const QString &lensMake,
                     const QString &lensModel)
