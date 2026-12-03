@@ -137,6 +137,11 @@ QVariant UiPreferences::normalized(const QString &key, const QVariant &input, bo
               text == QStringLiteral("fullscreen");
         return *ok ? QVariant(text) : QVariant{};
     }
+    if (key == QStringLiteral("interface/language")) {
+        const QString text = input.toString().trimmed().toLower();
+        *ok = QStringList{"system", "fr", "en"}.contains(text);
+        return *ok ? QVariant(text) : QVariant{};
+    }
     if (key == QStringLiteral("export/format")) {
         const QString text = input.toString().toUpper();
         *ok = QStringList{"JPEG", "PNG", "TIFF", "DNG"}.contains(text);

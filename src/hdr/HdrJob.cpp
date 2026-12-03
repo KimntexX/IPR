@@ -5,6 +5,7 @@
 
 #include "Pixels.h"
 
+#include <QCoreApplication>
 #include <QDir>
 #include <QStorageInfo>
 #include <QTemporaryDir>
@@ -91,17 +92,17 @@ Result run(const Request &request)
     const auto stopped = [&] {
         if (request.cancelled && request.cancelled()) {
             result.cancelled = true;
-            result.error = QStringLiteral("Annulé.");
+            result.error = QCoreApplication::translate("HdrJob", "Annulé.");
             return true;
         }
         return false;
     };
     if (request.frameCount < 2 || !request.frame) {
-        result.error = QStringLiteral("Il faut au moins deux expositions pour une fusion HDR.");
+        result.error = QCoreApplication::translate("HdrJob", "Il faut au moins deux expositions pour une fusion HDR.");
         return result;
     }
     if (request.referenceIndex < 0 || request.referenceIndex >= request.frameCount) {
-        result.error = QStringLiteral("L'image de référence n'appartient pas à la série.");
+        result.error = QCoreApplication::translate("HdrJob", "L'image de référence n'appartient pas à la série.");
         return result;
     }
     if (stopped())
@@ -117,7 +118,7 @@ Result run(const Request &request)
 
     Frame reference = request.frame(request.referenceIndex);
     if (reference.cameraRgb.empty() || !(reference.cameraRgb.depth() == ipr::Depth::F32 && reference.cameraRgb.channels() == 3)) {
-        result.error = reference.error.isEmpty() ? QStringLiteral("L'image de référence n'a pas pu être décodée.") : reference.error;
+        result.error = reference.error.isEmpty() ? QCoreApplication::translate("HdrJob", "L'image de référence n'a pas pu être décodée.") : reference.error;
         return result;
     }
     const ipr::Size size = reference.cameraRgb.size();
@@ -127,14 +128,14 @@ Result run(const Request &request)
     const QStorageInfo storage(root);
     const quint64 needed = StackJob::scratchBytesNeeded(request.frameCount, size);
     if (!storage.isValid() || quint64(std::max<qint64>(0, storage.bytesAvailable())) < needed + request.minimumFreeDiskBytes) {
-        result.error = QStringLiteral("Espace disque insuffisant dans %1 : %2 Go nécessaires pour le tampon.")
+        result.error = QCoreApplication::translate("HdrJob", "Espace disque insuffisant dans %1 : %2 Go nécessaires pour le tampon.")
             .arg(root).arg(double(needed + request.minimumFreeDiskBytes) / 1e9, 0, 'f', 1);
         return result;
     }
     // Declared before the spool: the files close before their folder goes.
     QTemporaryDir scratch(QDir(root).filePath(QStringLiteral("ipr-hdr-XXXXXX")));
     if (!scratch.isValid()) {
-        result.error = QStringLiteral("Impossible de créer le dossier tampon dans %1.").arg(root);
+        result.error = QCoreApplication::translate("HdrJob", "Impossible de créer le dossier tampon dans %1.").arg(root);
         return result;
     }
 
@@ -169,7 +170,7 @@ Result run(const Request &request)
         entry.noise = reference.noise;
         entry.spans.assign(size_t(size.height), ipr::Vec2i(0, size.width));
         if (!spoolFrame(entry, reference.cameraRgb)) {
-            result.error = QStringLiteral("Écriture impossible dans le dossier tampon (disque plein ?).");
+            result.error = QCoreApplication::translate("HdrJob", "Écriture impossible dans le dossier tampon (disque plein ?).");
             return result;
         }
         kept.push_back(std::move(entry));
@@ -191,8 +192,8 @@ Result run(const Request &request)
         if (frame.cameraRgb.empty() || !(frame.cameraRgb.depth() == ipr::Depth::F32 && frame.cameraRgb.channels() == 3) ||
             frame.cameraRgb.size() != size) {
             report.exclusion = !frame.error.isEmpty() ? frame.error
-                : frame.cameraRgb.empty() ? QStringLiteral("Image illisible.")
-                                          : QStringLiteral("Dimensions différentes de l'image de référence.");
+                : frame.cameraRgb.empty() ? QCoreApplication::translate("HdrJob", "Image illisible.")
+                                          : QCoreApplication::translate("HdrJob", "Dimensions différentes de l'image de référence.");
             advance();
             continue;
         }
@@ -204,7 +205,7 @@ Result run(const Request &request)
         else if (const std::optional<HdrMerge::Ratio> rough = HdrMerge::measureRatio(referenceProxy, HdrMerge::proxyOf(frame.cameraRgb, proxyStep), request.merge))
             guess = meanOf(rough->exposure);
         if (!(guess > 0.0 && std::isfinite(guess))) {
-            report.exclusion = QStringLiteral("Exposition inconnue et impossible à mesurer face à la référence.");
+            report.exclusion = QCoreApplication::translate("HdrJob", "Exposition inconnue et impossible à mesurer face à la référence.");
             advance();
             continue;
         }
@@ -240,7 +241,7 @@ Result run(const Request &request)
         entry.spans.assign(size_t(size.height), ipr::Vec2i(0, size.width));
         StackAlignment::narrowSpans(report.alignment.referenceToFrame, size, report.localLargest, entry.spans);
         if (!spoolFrame(entry, resampled.pixels)) {
-            result.error = QStringLiteral("Écriture impossible dans le dossier tampon (disque plein ?).");
+            result.error = QCoreApplication::translate("HdrJob", "Écriture impossible dans le dossier tampon (disque plein ?).");
             return result;
         }
         kept.push_back(std::move(entry));
@@ -267,7 +268,7 @@ Result run(const Request &request)
         Kept &entry = kept[k];
         FrameReport &report = result.frames[size_t(entry.index)];
         if (!exposures[k]) {
-            report.exclusion = QStringLiteral("Aucune zone bien exposée en commun avec une autre image : exposition impossible à mesurer.");
+            report.exclusion = QCoreApplication::translate("HdrJob", "Aucune zone bien exposée en commun avec une autre image : exposition impossible à mesurer.");
             entry.spool->remove();
             continue;
         }
@@ -276,7 +277,7 @@ Result run(const Request &request)
         if (!report.reference && entry.guess > 0.0 && report.nominalExposure > 0.0) {
             report.nominalGapEv = std::log2(meanOf(report.exposure) / entry.guess);
             if (std::abs(report.nominalGapEv) > largestNominalGapEv)
-                report.warning = QStringLiteral("Exposition mesurée à %1 IL de la valeur prévue : la lumière a peut-être changé pendant la série.")
+                report.warning = QCoreApplication::translate("HdrJob", "Exposition mesurée à %1 IL de la valeur prévue : la lumière a peut-être changé pendant la série.")
                                      .arg(report.nominalGapEv, 0, 'f', 1);
         }
         for (int y = 0; y < size.height; ++y) {
@@ -293,12 +294,12 @@ Result run(const Request &request)
     }
     result.usedFrames = int(merging.size());
     if (result.usedFrames < 2) {
-        result.error = QStringLiteral("Aucune autre exposition n'a pu être recalée et mesurée face à la référence.");
+        result.error = QCoreApplication::translate("HdrJob", "Aucune autre exposition n'a pu être recalée et mesurée face à la référence.");
         return result;
     }
     result.commonArea = StackJob::largestRectangle(spans);
     if (result.commonArea.empty()) {
-        result.error = QStringLiteral("Les images recalées n'ont aucune zone commune.");
+        result.error = QCoreApplication::translate("HdrJob", "Les images recalées n'ont aucune zone commune.");
         return result;
     }
 
@@ -342,7 +343,7 @@ Result run(const Request &request)
         for (size_t i = 0; i < merging.size(); ++i) {
             if (!files[i]->read(size, ipr::Depth::F32, 3, readable.y, readable.height, rows[i])) {
                 result.cameraRgb = {};
-                result.error = QStringLiteral("Lecture impossible dans le dossier tampon.");
+                result.error = QCoreApplication::translate("HdrJob", "Lecture impossible dans le dossier tampon.");
                 return result;
             }
             merging[i].pixels = rows[i].view(ipr::Recti(readable.x, 0, readable.width, readable.height));
@@ -351,7 +352,7 @@ Result run(const Request &request)
         HdrMerge::Statistics statistics;
         if (!HdrMerge::merge(merging, options, merged, &statistics)) {
             result.cameraRgb = {};
-            result.error = QStringLiteral("Fusion impossible.");
+            result.error = QCoreApplication::translate("HdrJob", "Fusion impossible.");
             return result;
         }
         const ipr::Recti middle(result.commonArea.x - readable.x, result.commonArea.y + top - readable.y, result.commonArea.width, height);

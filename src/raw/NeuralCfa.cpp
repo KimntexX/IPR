@@ -17,6 +17,22 @@
 namespace NeuralCfa {
 namespace {
 
+// What the user reads when the network does not denoise.
+QString userMessage(ipr::neural::DenoiseStatus status)
+{
+    switch (status) {
+    case ipr::neural::DenoiseStatus::Cancelled:
+        return QCoreApplication::translate("NeuralCfa", "Débruitage IA annulé.");
+    case ipr::neural::DenoiseStatus::InvalidInput:
+        return QCoreApplication::translate("NeuralCfa", "Débruitage IA impossible : cette image ou sa loi de bruit n'est pas prise en charge.");
+    case ipr::neural::DenoiseStatus::Unavailable:
+        return QCoreApplication::translate("NeuralCfa", "Débruitage IA indisponible : le modèle n'a pas pu être chargé.");
+    default:
+        return QCoreApplication::translate("NeuralCfa", "Le débruitage IA a échoué. Le détail est dans le journal.");
+    }
+}
+
+
 bool fail(QString *reason, const QString &message)
 {
     if (reason)
@@ -127,8 +143,8 @@ bool Service::available(const QString &make, const QString &model, double iso, Q
     // A camera of the catalogue answers for some ISO: the photo's ISO is outside its laws.
     const bool knownCamera = NoiseLaw::resolve(m_catalog, make, model, 6400, nullptr, mode).has_value()
         || NoiseLaw::resolve(m_catalog, make, model, 3200, nullptr, mode).has_value();
-    fail(reason, knownCamera ? QStringLiteral("Débruitage IA indisponible à ISO %1 pour ce boîtier.").arg(int(std::lround(iso)))
-                             : QStringLiteral("Débruitage IA indisponible pour ce boîtier."));
+    fail(reason, knownCamera ? QCoreApplication::translate("NeuralCfa", "Débruitage IA indisponible à ISO %1 pour ce boîtier.").arg(int(std::lround(iso)))
+                             : QCoreApplication::translate("NeuralCfa", "Débruitage IA indisponible pour ce boîtier."));
     return false;
 }
 
@@ -166,8 +182,10 @@ RawDevelopment::CfaStage Service::stageFor(const RawInput::Input &input, float s
         options.cancelled = cancelled;
         ipr::neural::DenoiseResult result = denoiser->denoise(input, networkLaw, options);
         if (!result) {
+            // The user reads a sentence in their language; the technical detail goes to the log.
+            qWarning().noquote() << "IPR neural denoising |" << QString::fromStdString(result.error);
             if (error)
-                *error = QString::fromStdString(result.error.empty() ? std::string("neural denoising unavailable") : result.error);
+                *error = userMessage(result.status);
             return std::optional<CfaNoiseStage::Planes>();
         }
         CfaNoiseStage::Planes output;

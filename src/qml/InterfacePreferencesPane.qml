@@ -7,6 +7,28 @@ ColumnLayout {
     required property var preferences
     spacing: 12
     Label {
+        text: qsTr("Langue")
+        font.bold: true
+        color: root.preferences.theme.text
+    }
+    PreferenceComboBox {
+        objectName: "preference_language"
+        Layout.fillWidth: true
+        // The languages are named in their own language.
+        model: [{ value: "system", label: qsTr("Langue de l’ordinateur") },
+                { value: "fr", label: "Français" }, // i18n: autonym
+                { value: "en", label: "English" }] // i18n: autonym
+        textRole: "label"
+        currentIndex: {
+            const chosen = String(root.preferences.value("interface/language"))
+            for (let index = 0; index < model.length; ++index)
+                if (model[index].value === chosen) return index
+            return 0
+        }
+        enabled: root.preferences.writable
+        onActivated: function(index) { root.preferences.setValue("interface/language", model[index].value) }
+    }
+    Label {
         text: qsTr("Affichage des panneaux")
         font.bold: true
         color: root.preferences.theme.text

@@ -1,4 +1,5 @@
 #include "ImageCacheController.h"
+#include <QCoreApplication>
 #include <QTimer>
 #include <QMutexLocker>
 #include <QPromise>
@@ -110,8 +111,8 @@ struct ImageCacheController::Worker : QObject {
             if ((front.cancel && front.cancel->load()) || !stats.memory.valid) {
                 ++stats.denied;
                 fulfil(front.promise, {{}, 0, stats.memory.valid
-                    ? QStringLiteral("Chargement annulé.")
-                    : QStringLiteral("Mémoire système illisible : traitement refusé par précaution.")});
+                    ? QCoreApplication::translate("ImageCacheController", "Chargement annulé.")
+                    : QCoreApplication::translate("ImageCacheController", "Mémoire système illisible : traitement refusé par précaution.")});
                 waiting.pop_front();
                 continue;
             }
@@ -135,20 +136,20 @@ struct ImageCacheController::Worker : QObject {
         if (background) {
             if (stats.pressure || !cache.budgetBytes() || !foregroundReservations.isEmpty() ||
                 !waiting.empty() || !makeRoom(bytes))
-                return deny(QStringLiteral("Préchargement suspendu : pression mémoire ou traitement prioritaire."));
+                return deny(QCoreApplication::translate("ImageCacheController", "Préchargement suspendu : pression mémoire ou traitement prioritaire."));
             publish(); return fulfil(promise, {{}, reserve(bytes, true), {}});
         }
         if (!stats.memory.valid)
-            return deny(QStringLiteral("Mémoire système illisible : traitement refusé par précaution."));
+            return deny(QCoreApplication::translate("ImageCacheController", "Mémoire système illisible : traitement refusé par précaution."));
         if (!bytes || neverFits(bytes))
-            return deny(QStringLiteral("Image trop volumineuse pour la mémoire de cette machine."));
+            return deny(QCoreApplication::translate("ImageCacheController", "Image trop volumineuse pour la mémoire de cette machine."));
         waiting.push_back({bytes, std::move(cancel), std::move(promise)});
         serveWaiting();
         publish();
     }
     void abort() {
         for (auto &request : waiting)
-            fulfil(request.promise, {{}, 0, QStringLiteral("Chargement annulé.")});
+            fulfil(request.promise, {{}, 0, QCoreApplication::translate("ImageCacheController", "Chargement annulé.")});
         stats.denied += waiting.size();
         waiting.clear();
         publish();
@@ -167,7 +168,7 @@ ImageCacheController::ImageCacheController(QObject *parent, Sampler sampler) : Q
         timer->start(500);
         worker->sample();
     });
-    m_thread.setObjectName(QStringLiteral("IPR memory and image cache"));
+    m_thread.setObjectName(QStringLiteral("IPR memory and image cache")); // i18n: ignore
     m_thread.start();
 }
 ImageCacheController::~ImageCacheController()

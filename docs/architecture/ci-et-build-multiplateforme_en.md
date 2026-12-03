@@ -84,9 +84,9 @@ The first objective is x86_64 on all platforms. macOS arm64 must be a separate n
 | --- | --- | --- | --- |
 | Windows | CMake >= 3.21, Ninja, MSVC Build Tools 2022, vcpkg | Qt 6 MSVC x64, same toolchain as dependencies | OpenCV, LibTIFF, LibRaw via vcpkg or consistent MSVC builds |
 | macOS | CMake, Ninja, Xcode Command Line Tools, Homebrew or official Qt manager | Qt 6 for the targeted architecture | OpenCV, libtiff, LibRaw; beware of Homebrew arm64/x86_64 prefixes |
-| Debian/Ubuntu | CMake, Ninja, GCC/G++, `pkg-config` | `qt6-base-dev`, `qt6-declarative-dev` | `libopencv-dev`, `libtiff-dev`, `libraw-dev` |
-| Fedora | CMake, Ninja, GCC/G++, `pkgconf-pkg-config` | `qt6-qtbase-devel`, `qt6-qtdeclarative-devel` | `opencv-devel`, `libtiff-devel`, `LibRaw-devel` |
-| Arch | CMake, Ninja, `base-devel`, `pkgconf` | `qt6-base`, `qt6-declarative` | `opencv`, `libtiff`, `libraw` |
+| Debian/Ubuntu | CMake, Ninja, GCC/G++, `pkg-config` | `qt6-base-dev`, `qt6-declarative-dev`, `qt6-tools-dev`, `qt6-l10n-tools` | `libopencv-dev`, `libtiff-dev`, `libraw-dev` |
+| Fedora | CMake, Ninja, GCC/G++, `pkgconf-pkg-config` | `qt6-qtbase-devel`, `qt6-qtdeclarative-devel`, `qt6-qttools-devel`, `qt6-linguist` | `opencv-devel`, `libtiff-devel`, `LibRaw-devel` |
+| Arch | CMake, Ninja, `base-devel`, `pkgconf` | `qt6-base`, `qt6-declarative`, `qt6-tools` | `opencv`, `libtiff`, `libraw` |
 
 Package names are the usual names to verify in the target image during implementation. Bootstrap scripts must fail clearly if a package or version is missing, rather than continuing with an incomplete set.
 
