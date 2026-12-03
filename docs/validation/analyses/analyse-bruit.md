@@ -22026,3 +22026,144 @@ division réservée équivalente. Les données R6 III regroupaient des
 séances différentes. La reproductibilité de ces essais est acquise à
 leurs frontières respectives. La qualification indépendante du jeu
 P2 et le portage C++ sont à effectuer.
+
+## 476. Sensibilité des seuils de l’assistant de qualification — 3 décembre 2026
+
+L’assistant C++ livré sur `dev` ne reproduisait aucune loi issue des
+anciennes campagnes. La reprise utilise les données visibles U16 de
+`RawDecoder::readSensor`, les niveaux noirs et blancs employés par
+l’assistant et les paires déterminées par le contrat `paired-cfa-v1`.
+Le 60D fournit 136 CR2 de la séance historique. Le R6 Mark III fournit
+343 CR3 issus des dossiers `blacks` et `iso-*` du protocole
+colorimétrique. Les deux lots sont en RAW complet, avec des dates de
+prise et des conditions propres à leurs campagnes.
+
+| Règle | Valeur courante | Variantes isolées |
+| --- | ---: | --- |
+| Étendue des moyennes des quatre quadrants | 5 % du signal moyen | 10 %, 20 %, puis contrôle désactivé |
+| Dérive de la moyenne entre les deux prises | 1 % sur la zone centrale et par tuile | 2 %, 3 %, 5 % aux deux échelles |
+| Niveaux éclairés | 6 d’ajustement + 1 réservé | 5 + 1 et 4 + 1 |
+
+Le plan de paires, dont la dernière paire noire et le niveau éclairé
+médian inférieur réservés, est figé entre les variantes. Les contrôles
+de saturation, de texture résiduelle, de nombre de tuiles, d’étendue
+du signal et d’erreur de prédiction restent en place. Une comparaison
+supplémentaire évalue les lois ajustées et celles du catalogue sur
+les mêmes mesures réservées, avec la passe de mesure commune
+quadrants désactivés et dérive limitée à 3 %. Cette comparaison ne
+donne aucun statut de qualification. Le catalogue sert de témoin
+historique. Il réutilise une partie des mêmes prises, avec une autre
+méthode d’appariement et d’ajustement.
+
+L’écart entre quadrants mesure une variation spatiale de l’éclairage.
+Un gradient partagé par les deux prises disparaît de leur différence.
+Le retrait du plan et le test de texture opèrent par tuile. La médiane
+du signal et celle de la variance peuvent toutefois provenir de tuiles
+différentes. Le banc compare aussi la variance médiane globale à celle
+des tuiles dont le signal se situe entre les centiles 45 et 55. Ce
+contrôle mesure la sensibilité à cette agrégation.
+
+### EOS 60D
+
+Le plan contient six ISO. Cinq ont moins de six niveaux d’ajustement
+avant même la mesure. À 3 200 ISO, le plan contient bien six niveaux
+d’ajustement et un niveau réservé. Au seuil courant, les sept paires
+sont refusées, cinq pour l’écart entre quadrants et deux pour la dérive
+de la moyenne. À 20 % entre quadrants et 1 % de dérive, le niveau réservé
+passe aux quatre sites. Il reste quatre à cinq niveaux d’ajustement selon
+le site.
+
+Sur les 41 paires éclairées du 60D, le nombre de paires qui passent
+sur les quatre sites passe de 1 à 3 à 10 %, puis à 24 à 20 %. Retirer
+entièrement le contrôle donne également 24 paires. Le relèvement isolé
+de la dérive à 2 %, 3 % ou 5 % laisse une seule paire exploitable. Tous
+les ISO restent refusés avec chaque variante isolée. Les noirs sont bien
+reproductibles, avec au plus 0,42 % d’écart entre la médiane ajustée et
+la paire noire réservée, sur les 24 sites.
+
+L’essai combiné sans contrôle des quadrants, à 3 % de dérive et avec
+quatre niveaux d’ajustement minimum, aboutit à des lois complètes
+à 800, 1 600, 3 200 et 6 400 ISO. Sur ces quatre ISO, les écarts au
+catalogue restent dans 0,8 % pour la pente et 0,17 % pour la variance
+de lecture. L’erreur du modèle sur les aplats réservés des sites
+qualifiés est au plus de 1,97 %. Cette concordance montre qu’un
+gradient partagé n’empêche pas la mesure sur cette séance. Parmi
+les 141 observations par site admises par la passe commune avec
+plus de 5 % de variation entre quadrants, l’écart relatif entre
+les deux médianes de variance est de 0,32 % en médiane, 0,97 %
+au 95ᵉ centile et 1,72 % au maximum.
+
+### EOS R6 Mark III
+
+Sur les 68 paires éclairées, les seuils actuels en refusent 49 pour
+une non-uniformité des quadrants et 19 pour une dérive de la moyenne.
+Avec la dérive à 1 %, 15 paires passent à 10 %, 28 à 20 % et 42 sans
+contrôle des quadrants. Assouplir isolément la dérive jusqu’à 5 %,
+en gardant les quadrants à 5 %, ne rend aucune paire exploitable.
+Abaisser isolément le nombre de niveaux ne qualifie aucun ISO.
+
+| Variante isolée | Résultat du R6 Mark III |
+| --- | --- |
+| Quadrants à 10 % | Aucun site qualifié |
+| Quadrants à 20 % | Trois sites sur quatre à 6 400 ISO. Le rouge ne couvre que 15,2 % du signal utile |
+| Contrôle des quadrants désactivé | Les quatre sites à 6 400 ISO, trois sur quatre à 51 200 ISO |
+
+À 6 400 ISO, le retrait du seuil des quadrants fait passer la plage
+du rouge à 22,8 %. Les pentes des quatre sites diffèrent du catalogue
+de 0,79 % au maximum et les variances de lecture de 0,92 %. Sur
+les mesures réservées de cette variante, l’erreur maximale est de
+0,81 %, contre 1,18 % pour le catalogue. Parmi les 202 observations
+de site à plus de 5 % de variation entre quadrants admises par la
+mesure commune, l’écart entre les deux médianes de variance est de
+0,14 % en médiane, 0,48 % au 95ᵉ centile et 3,17 % au maximum.
+
+L’essai combiné qualifie 6 400 et 16 000 ISO, avec au moins six
+niveaux valides à chaque site. À 16 000 ISO, les pentes restent
+à 0,75 % du catalogue et les variances de lecture à 1,79 %. L’erreur
+maximale sur l’aplat réservé est de 1,10 %, contre 1,25 % pour le
+catalogue, sur les mêmes mesures.
+
+- À 100 ISO, l’aplat réservé `6V1A9658.CR3` / `6V1A9659.CR3`
+  a moins de 0,12 % de dérive, mais ses quatre sites n’ont aucune tuile
+  retenue dans la mesure commune.
+- À 1 600 ISO, le niveau réservé comprend deux paires. L’une passe
+  dans la mesure commune. L’autre, `6V1A9761.CR3` / `6V1A9762.CR3`,
+  dérive de 9,35 à 16,81 % selon le site et invalide le niveau.
+- À 51 200 ISO, le site bleu du niveau réservé atteint 5 977 DN.
+  Le niveau ajusté le plus clair de ce site atteint 5 791 DN. Le
+  contrôle sur le niveau réservé évite ainsi de qualifier par
+  extrapolation. Les trois autres pentes passent sans le seuil
+  des quadrants, avec un écart au catalogue allant jusqu’à 4,26 %.
+- À 12 800 et 25 600 ISO, seules des paires noires sont disponibles.
+  Elles contrôlent la variance de lecture. Une pente photonique
+  exige des aplats.
+
+### Conclusion et décision proposée
+
+Le seuil de quadrants à 5 % élimine des paires dont la variance
+temporelle reste mesurable. La première évolution à qualifier est
+de signaler le gradient global dans l’assistant, avec qualification
+toujours conditionnée à la saturation, à la texture, à la dérive locale
+et globale, aux niveaux utiles et aux mesures réservées. Le seuil de
+20 % récupère une partie des mesures mais refuse encore le rouge du
+R6 Mark III à 6 400 ISO, malgré la cohérence de la loi complète mesurée
+sans ce seuil. L’essai sur les corpus historiques motive ce changement
+de rôle du contrôle. La validation doit se faire sur une séance
+indépendante, avant d’en faire une règle pour tout boîtier.
+
+Garder **1 % de dérive** et **6 niveaux + 1** en production pour
+cette étape. Le relèvement isolé de la dérive ne suffit sur aucun
+des deux boîtiers. Cinq niveaux plus le réservé suffisent à
+l’ajustement de trois ISO du 60D dans l’essai combiné. Descendre
+à quatre ne qualifie aucun ISO supplémentaire sur ces corpus.
+Les limites, prises réservées et prédictions restent distinctes
+des accords avec le catalogue. Le contrat `paired-cfa-v1` reste
+le contrat de production à la clôture de cette étude.
+
+Les 227 paires, empreintes des fichiers, causes d’exclusion,
+mesures par site et lois candidates sont dans la [preuve JSON
+versionnée](../raw/noise-qualification-thresholds-v001-20261203T163200Z.json). Le [banc Python](../../../tests/study_noise_qualification_thresholds.py)
+utilise la sonde facultative `iprNoiseThresholdProbe` avec la lecture
+RAW de `dev` `a8197da`. Les tests de la sonde et de la chaîne de
+qualification ont été vérifiés sous MSVC, ainsi que la compilation de
+la sonde avec GCC 13 dans WSL.
