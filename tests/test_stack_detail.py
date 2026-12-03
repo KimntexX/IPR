@@ -11,6 +11,7 @@ import numpy as np
 
 from bayer_drizzle import bayer_drizzle
 from stack_detail_audit import edge_metrics, flat_metrics, star_metrics
+from stack_detail_from_audit import locate_edge, project
 
 
 class BayerDrizzleTests(unittest.TestCase):
@@ -39,6 +40,22 @@ class BayerDrizzleTests(unittest.TestCase):
 
 
 class StackDetailTests(unittest.TestCase):
+    def test_native_edge_is_fitted_without_resampling(self):
+        y, x = np.indices((96, 96), dtype=np.float64) + .5
+        image = np.tanh((y - 31 - .31 * x) / 1.4)
+        segment = np.asarray([[16., 35.4], [80., 55.2]])
+        for plane, trace in ((image, segment), (image.T, segment[:, ::-1])):
+            line, fit_rms = locate_edge(plane, trace)
+            self.assertLess(fit_rms, .6)
+            self.assertAlmostEqual(line[0 if plane is image else 1], 48., delta=1)
+            self.assertAlmostEqual(line[1 if plane is image else 0], 31 + .31 * 48, delta=.5)
+            self.assertAlmostEqual(line[2 if plane is image else 3], -.31, delta=.03)
+
+    def test_probe_transform_maps_reference_coordinates_to_the_native_frame(self):
+        points = np.asarray([[16., 35.], [80., 55.]])
+        moved = project(points, np.array([[1., 0, 12], [0, 1, -6], [0, 0, 1]]))
+        np.testing.assert_array_equal(moved, [[28., 29.], [92., 49.]])
+
     def test_slanted_edge_recovers_known_frequency_and_colour_offsets(self):
         rect, line, sigma = (0, 0, 40, 48), (20, 24, 1, 0.21), .9
         expected = math.sqrt(math.log(2)) / (math.sqrt(2) * math.pi * sigma)

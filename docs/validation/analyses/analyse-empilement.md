@@ -186,3 +186,75 @@ n'avait jamais été essayé.
   système. Sous Windows et macOS, le test rend seulement le fichier impossible à créer.
 
 Aucun disque réellement plein n'a été essayé dans l'application.
+
+## 2 décembre 2026 — Pile actuelle sur deux séries réelles (#76)
+
+Le [banc photographique](../../../tests/stack_detail_from_audit.py) reprend
+les transformations de `iprStackAudit` pour retrouver le même bord dans
+chaque RAW, puis mesure la MTF50 sur les pixels natifs de chaque prise.
+La meilleure image est celle dont la MTF50 est la plus haute sur ce bord,
+parmi les vues retenues par la pile. L’ajustement d’une droite se fait près
+du segment décrit dans la preuve. La pile actuelle est mesurée après
+réouverture de son DNG linéaire en Rec.2020. Les deux séries proviennent
+du corpus existant et utilisent des contours naturels, porte et tissu.
+
+| Série | Pile | Meilleure prise | MTF50 seule → pile, cycles/pixel | Bruit résiduel seule → pile |
+| --- | ---: | --- | ---: | ---: |
+| R6 Mark III, porte à main levée | 12 | `6V1A9827.CR3` | 0,210 → 0,198 (−5,9 %) | 0,00874 → 0,00388 (−55,7 %) |
+| EOS 60D, tissu devant un mur | 5 | `IMG_9433.CR2` | 0,1105 → 0,1084 (−1,9 %) | 0,00779 → 0,00366 (−53,0 %) |
+
+Preuves complètes. [R6 Mark III](../raw/stack-detail-real-r6iii-v001-20261202T210512Z.json) et [EOS 60D](../raw/stack-detail-real-60d-v001-20261202T210421Z.json).
+
+La pile réduit le bruit résiduel des aplats dans les deux scènes. Sur
+les bords retenus, elle donne une MTF50 inférieure à la meilleure prise.
+L’écart du 60D est faible et sa répétabilité n’a pas été mesurée.
+Les dépassements autour du bord et la trame d’aplat diminuent.
+Le décalage rouge-vert mesuré augmente d’environ 0,05 pixel côté R6
+et 0,15 pixel en valeur absolue côté 60D. Le bord du tissu oppose deux
+surfaces de couleurs différentes et ne fournit pas une cible de
+qualification de l’aberration chromatique.
+
+Ces deux mesures fixent une première référence de la pile RGB pour le
+portage Bayer drizzle. Quantifier le gain du CFA ×1/×2 sur une mire ou
+plusieurs étoiles isolées, et mesurer la couverture par canal. Utiliser
+des décalages de capteur variés et reporter aussi les échecs de recalage
+ou les zones sans mesure.
+
+## 3 décembre 2026 — Conditions de raccordement de Bayer drizzle (#76)
+
+Les mêmes homographies de la pile RGB sont rejouées sur un damier
+Bayer RGGB de signal constant. Trois fenêtres de 64 × 64 pixels natifs
+par scène couvrent le bord, l'aplat et le centre. La simulation suppose
+un même repère CFA après orientation, des poids unitaires et une
+empreinte carrée de 0,8 pixel natif. Elle donne la couverture
+géométrique possible sous ces hypothèses. Elle ne mesure ni le détail
+du rendu CFA ni les erreurs locales du recalage réellement en CFA.
+
+| Rafale | Vues | Erreur de recalage globale par vue, hors référence | Pixels sans au moins un canal, ×1 | Pixels sans au moins un canal, ×2 |
+| --- | ---: | ---: | ---: | ---: |
+| R6 III, porte | 12 | 0,41 à 0,64 px natif | 0 % sur les trois fenêtres | 0 % sur les trois fenêtres |
+| 60D, tissu | 5 | 0,58 à 0,66 px natif | 0 % sur les trois fenêtres | 8,5 à 12,5 % selon la fenêtre |
+
+La pile RGB actuelle réduit le bruit d'environ 56 % sur le R6 III
+et 53 % sur le 60D. Sur les bords mesurés, sa MTF50 reste inférieure
+à celle des meilleures vues de 5,9 % et 1,9 %. La série du R6 III
+offre des décalages assez variés pour essayer le ×2. Son recalage
+global demande une vérification subpixel locale avant de compter
+sur cette couverture. La courte série du 60D laisse des lacunes
+rouges ou bleues au ×2. Jusqu'à 19,8 % des pixels d'un canal y
+reçoivent moins du quart de son poids médian.
+
+**Décision proposée.** Garder la pile RGB par défaut. Essayer d'abord
+Bayer drizzle ×1 sur les deux boîtiers et ×2 sur un lot de 16 à 32
+vues nettes aux décalages variés. Le nombre cible donne une marge
+pour répartir les prises sur les phases Bayer et compenser les
+rejets. La couverture rouge, verte et bleue et la répétition des
+observations par zone font foi. À ×2, vérifier localement un résidu
+de recalage d'environ 0,2 pixel natif ou moins comme première cible
+de qualification. Pour une zone sous-échantillonnée ou mal recalée,
+conserver la pile RGB. Avant d'exposer l'option, mesurer MTF50 ou FWHM,
+bruit à échelle égale et artefacts face à la meilleure vue et à la
+pile actuelle.
+
+[Banc de couverture](../../../tests/stack_drizzle_coverage.py) ·
+[Preuve JSON](../raw/stack-drizzle-coverage-v001-20261203T192020Z.json)
