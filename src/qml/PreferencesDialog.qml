@@ -72,14 +72,14 @@ Basic.Dialog {
             component PreferenceTab: Basic.TabButton {
                 id: tab
                 implicitHeight: 36
-                width: implicitWidth
-                leftPadding: 18
-                rightPadding: 18
+                leftPadding: 12
+                rightPadding: 12
                 contentItem: Text {
                     text: tab.text
                     font: tab.font
                     color: root.preferences.theme.text
                     opacity: tab.checked ? 1 : 0.75
+                    elide: Text.ElideRight
                     horizontalAlignment: Text.AlignHCenter
                     verticalAlignment: Text.AlignVCenter
                 }
@@ -116,6 +116,7 @@ Basic.Dialog {
             PreferenceTab { text: qsTr("Interface") }
             PreferenceTab { text: qsTr("Apparence") }
             PreferenceTab { text: qsTr("Avancé · RAW") }
+            PreferenceTab { text: qsTr("Raccourcis") }
         }
         Rectangle {
             Layout.fillWidth: true
@@ -163,6 +164,14 @@ Basic.Dialog {
                     preferences: root.preferences
                     editor: root.editor
                     segmentation: root.segmentation
+                }
+            }
+            PreferenceScrollView {
+                id: shortcutsScroll
+                objectName: "shortcutsPreferencesPage"
+                ShortcutsPreferencesPane {
+                    width: shortcutsScroll.availableWidth
+                    preferences: root.preferences
                 }
             }
         }

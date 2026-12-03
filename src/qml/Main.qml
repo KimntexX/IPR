@@ -108,27 +108,9 @@ ApplicationWindow {
             palette: root.palette
             title: qsTr("Affichage")
             width: 300
-            ActionMenuItem {
-                text: qsTr("Informations de l'image")
-                checkable: true
-                checked: uiPreferences.layout.showImageInfo
-                enabled: uiPreferences.writable
-                onTriggered: uiPreferences.setValue("layout/showImageInfo", checked)
-            }
-            ActionMenuItem {
-                text: qsTr("Histogramme")
-                checkable: true
-                checked: uiPreferences.layout.showHistogram
-                enabled: uiPreferences.writable
-                onTriggered: uiPreferences.setValue("layout/showHistogram", checked)
-            }
-            ActionMenuItem {
-                text: qsTr("Ruban des vignettes")
-                checkable: true
-                checked: uiPreferences.layout.showFilmstrip
-                enabled: uiPreferences.writable
-                onTriggered: uiPreferences.setValue("layout/showFilmstrip", checked)
-            }
+            ActionMenuItem { action: fileActions.showImageInfoAction }
+            ActionMenuItem { action: fileActions.showHistogramAction }
+            ActionMenuItem { action: fileActions.showFilmstripAction }
         }
         AppMenu {
             palette: root.palette

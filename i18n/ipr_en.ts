@@ -2,14 +2,6 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="en" sourcelanguage="fr">
 <context>
-    <name>ActionMenuItem</name>
-    <message>
-        <source>Maj</source>
-        <extracomment>The Shift key, as printed on a French keyboard.</extracomment>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
     <name>AdjustmentControl</name>
     <message>
         <source>Réinitialiser %1</source>
@@ -181,6 +173,18 @@
     </message>
     <message>
         <source>Quitter</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Informations de l&apos;image</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Histogramme</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Ruban des vignettes</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -1945,18 +1949,6 @@ Repères sRGB indicatifs, pas les masques des curseurs.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Informations de l&apos;image</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Histogramme</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Ruban des vignettes</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Préférences</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2945,6 +2937,10 @@ Repères sRGB indicatifs, pas les masques des curseurs.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Raccourcis</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Préférences en lecture seule : format invalide, plus récent ou fichier inaccessible.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3699,6 +3695,149 @@ Compensation de rendu du profil : %1 EV ; base effective %2 EV.
     </message>
     <message>
         <source>Au moins un réglage numérique diffère de sa valeur de réinitialisation</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>ShortcutsPreferencesPane</name>
+    <message>
+        <source>Fichier</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Ouvrir une image…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Ouvrir un dossier…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Enregistrer les réglages</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Exporter…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Exporter la sélection…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Dupliquer le fichier et ses réglages</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Quitter</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Édition</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Annuler</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Rétablir</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Copier les paramètres</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Coller les paramètres</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Appliquer les réglages à la sélection</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Réinitialiser les retouches…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Affichage</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Informations de l&apos;image</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Histogramme</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Ruban des vignettes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Vue de l&apos;image</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Zoom avant</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Zoom arrière</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Ajuster à la fenêtre</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Taille réelle (100 %)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Comparer avant / après</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Préférences</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Interface et développement RAW…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Qualifier le bruit d&apos;un boîtier…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Ce raccourci n&apos;est pas valable.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>%1 est déjà attribué à « %2 ».</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cliquez sur le raccourci d&apos;une commande puis tapez la nouvelle combinaison ; Échap annule.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Tapez la combinaison…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Effacer le raccourci</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Raccourci par défaut</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Le raccourci par défaut est déjà attribué à une autre commande.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
