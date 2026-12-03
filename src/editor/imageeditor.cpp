@@ -440,6 +440,8 @@ void ImageEditor::previewRendered()
     catch (...) { rendered.error = tr("Le rendu a été interrompu. Relancez le traitement si nécessaire."); }
     if (!rendered.error.isEmpty() && m_activeRevision == m_requestedRevision)
         reportNewError(rendered.error);
+    if (!rendered.preview.isNull())
+        chooseGesturePreview();
     if (m_activeRevision == m_requestedRevision &&
         !rendered.preview.isNull()) {
         // Publish the pair together. The neutral baseline is encoded only
@@ -1618,17 +1620,52 @@ void ImageEditor::setRawDevelopment(const RawDevelopment &raw)
 void ImageEditor::beginAdjustmentGesture()
 {
     m_edit.beginGesture();
+    m_gestureStart = m_edit.settings();
+}
+
+// A full preview of a gesture just came. When it was slow, and the gesture moves only what a
+// smaller image shows as well, the next ones run on the light proxy until the release.
+void ImageEditor::chooseGesturePreview()
+{
+    constexpr qint64 slowMs = 250;
+    if (!m_edit.inGesture() || lightPreviewActive() || m_renderIsLight || !m_gestureStart || m_renderClock.elapsed() <= slowMs)
+        return;
+    // Fine detail does not survive the reduction: its sliders keep the full preview.
+    Settings sameDetail = m_edit.settings();
+    const Settings &start = *m_gestureStart;
+    sameDetail.denoiseLuminance = start.denoiseLuminance;
+    sameDetail.denoiseChrominance = start.denoiseChrominance;
+    sameDetail.sharpeningAmount = start.sharpeningAmount;
+    sameDetail.sharpeningRadius = start.sharpeningRadius;
+    sameDetail.sharpeningMasking = start.sharpeningMasking;
+    sameDetail.texture = start.texture;
+    sameDetail.clarity = start.clarity;
+    sameDetail.grain = start.grain;
+    sameDetail.blur = start.blur;
+    const auto recipe = [](const Settings &settings) { return RecipeCodec::encodeSettings(settings); };
+    if (recipe(sameDetail) != recipe(m_edit.settings()) || recipe(start) == recipe(m_edit.settings()))
+        return;
+    m_slowGesture = true;
+    emit lightPreviewChanged();
+}
+
+void ImageEditor::leaveLightPreview()
+{
+    const bool light = lightPreviewActive();
+    m_geometryGesture = false;
+    m_slowGesture = false;
+    if (light) emit lightPreviewChanged();
 }
 
 void ImageEditor::endAdjustmentGesture()
 {
-    const bool hadFastGeometry = m_geometryGesture;
-    m_geometryGesture = false;
+    const bool hadLightPreview = lightPreviewActive();
     m_geometryProxy = {};
     m_edit.endGesture();
-    if (hadFastGeometry) emit geometryPreviewChanged();
+    m_gestureStart.reset();
+    leaveLightPreview();
     recordHistory();
-    if (!m_original.isNull() && (hadFastGeometry || originalFramingStale())) {
+    if (!m_original.isNull() && (hadLightPreview || originalFramingStale())) {
         ++m_requestedRevision;
         setBusy(true);
         m_renderDebounce.start();
@@ -1794,7 +1831,7 @@ void ImageEditor::commitGeometry(Geometry::Settings next)
         return;
     if (m_edit.inGesture() && !m_geometryGesture) {
         m_geometryGesture = true;
-        emit geometryPreviewChanged();
+        emit lightPreviewChanged();
     }
     m_edit.settings().geometry = next;
     emit m_geometryControls->changed();
@@ -2309,7 +2346,7 @@ QByteArray ImageEditor::detailKey() const
 // The overlays and the crop tool draw on the preview: the detail hides while they show.
 bool ImageEditor::detailShowable() const
 {
-    return m_detailWanted && !m_geometryGesture && detailRatio() > 1.0 && !m_cropEditing && m_pointColorOverlay < 0 &&
+    return m_detailWanted && !lightPreviewActive() && detailRatio() > 1.0 && !m_cropEditing && m_pointColorOverlay < 0 &&
         m_maskControls->overlay() < 0 && maskRefinementPreview() < 0 && m_retouchControls->overlay() < 0 && !m_objectProposal &&
         !m_embeddedPreview && !m_loadWatcher.isRunning();
 }
@@ -2837,7 +2874,7 @@ void ImageEditor::applyLoadedImage(LoadResult loaded)
     if (m_pendingLoadIsFreshOpen) {
         m_histogram.clear();
         emit histogramChanged();
-        if (m_geometryGesture) { m_geometryGesture = false; emit geometryPreviewChanged(); }
+        leaveLightPreview();
         if (std::optional<UserImageMetadata> metadata = m_edit.open(Sidecar::read(m_currentFile.toLocalFile()),
                 static_cast<int>(std::lround(m_original.referenceWhiteBalanceKelvin.value_or(5200.0))))) {
             attachMaskAssets();
@@ -2930,7 +2967,7 @@ void ImageEditor::startRender()
     // Use the capped-resolution edit proxy for the interactive preview (see
     // RenderChain::editProxy()); m_original is reserved for exportImage()/writeImage()
     // so exports are never affected by this optimization.
-    const bool fastGeometry = m_geometryGesture && m_edit.inGesture();
+    const bool fastGeometry = lightPreviewActive() && m_edit.inGesture();
     const auto &normal = previewSource();
     if (fastGeometry && m_geometryProxy.isNull()) m_geometryProxy = RenderChain::editProxy(normal, 1024);
     const auto &input = fastGeometry ? m_geometryProxy : normal;
@@ -2957,6 +2994,8 @@ void ImageEditor::startRender()
     const auto originalCopy = m_neuralApplied && includeOriginal
         ? std::make_shared<const ColorPipeline::WorkingImage>(ColorPipeline::sharedCopy(m_beforeProxy)) : nullptr;
     m_activeRevision = m_requestedRevision;
+    m_renderIsLight = fastGeometry;
+    m_renderClock.start();
     setBusy(true);
     RenderJobs::PreviewRequest request{
         sourceCopy, originalCopy, settings, includeOriginal, pixelScale, overlay,
