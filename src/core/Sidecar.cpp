@@ -9,8 +9,10 @@
 #include <QFile>
 #include <QFileInfo>
 #include <QSaveFile>
+#include <QStringList>
 
 #include <algorithm>
+#include <cstdlib>
 
 namespace Sidecar {
 namespace {
@@ -25,12 +27,32 @@ constexpr qint64 MaxBytes = 16 * 1024 * 1024;
 struct Identity
 {
     qint64 size = -1;
-    qint64 modified = -1;
+    qint64 modified = -1;       // milliseconds since the epoch
+    bool writtenOnce = false;   // a camera's raw file: no program changes its pixels
 };
 
 Identity identityOf(const QFileInfo &source)
 {
-    return {source.size(), source.lastModified().toMSecsSinceEpoch()};
+    static const QStringList cameraRaw{QStringLiteral("cr2"), QStringLiteral("cr3"), QStringLiteral("crw"), QStringLiteral("nef"),
+                                       QStringLiteral("nrw"), QStringLiteral("arw"), QStringLiteral("raf"), QStringLiteral("orf"),
+                                       QStringLiteral("rw2"), QStringLiteral("pef"), QStringLiteral("srw"), QStringLiteral("3fr")};
+    return {source.size(), source.lastModified().toMSecsSinceEpoch(), cameraRaw.contains(source.suffix().toLower())};
+}
+
+// Whether a sidecar saved for `size` and `modified` is this photo's. A raw file keeps its edits
+// when its date changes, by a copy for instance. Another file may have been exported again under
+// its name: its date must hold, but for the clock. Memory cards and many USB disks record the local
+// time: at a change of season, or in another time zone, the same date reads some quarters of an hour away.
+bool belongsTo(const Identity &photo, qint64 size, qint64 modified)
+{
+    if (size != photo.size)
+        return false;
+    if (photo.writtenOnce || modified == photo.modified)
+        return true;
+    constexpr qint64 quarter = 15 * 60 * 1000, resolution = 2000, furthest = 26 * 4 * quarter;
+    const qint64 gap = std::abs(modified - photo.modified);
+    const qint64 rest = gap % quarter;
+    return gap <= furthest + resolution && gap >= quarter - resolution && std::min(rest, quarter - rest) <= resolution;
 }
 
 std::optional<Document> readCbor(const QByteArray &bytes, const Identity &photo)
@@ -45,8 +67,8 @@ std::optional<Document> readCbor(const QByteArray &bytes, const Identity &photo)
     const QCborMap header = map.value(QStringLiteral("ipr")).toMap();
     const QCborMap identity = header.value(QStringLiteral("photo")).toMap();
     const qint64 format = header.value(QStringLiteral("format")).toInteger(-1);
-    if (format < 1 || identity.value(QStringLiteral("size")).toInteger(-2) != photo.size ||
-        identity.value(QStringLiteral("modified")).toInteger(-2) != photo.modified)
+    if (format < 1 || !belongsTo(photo, identity.value(QStringLiteral("size")).toInteger(-2),
+                                 identity.value(QStringLiteral("modified")).toInteger(-2)))
         return std::nullopt;
     Document document;
     document.format = format > FormatVersion ? Format::Newer
@@ -83,8 +105,7 @@ std::optional<Document> readBinary(const QByteArray &bytes, const Identity &phot
     qint64 sourceSize = -1;
     qint64 sourceModified = -1;
     stream >> magic >> version >> sourceSize >> sourceModified;
-    if (magic != BinaryMagic || version < 1 || version > 9 || sourceSize != photo.size ||
-        sourceModified != photo.modified)
+    if (magic != BinaryMagic || version < 1 || version > 9 || !belongsTo(photo, sourceSize, sourceModified))
         return std::nullopt;
 
     Document document;
