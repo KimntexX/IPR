@@ -137,6 +137,65 @@ void previewAndExportAgree()
           "the export finds what the preview shows");
 }
 
+void theExportFollowsThePreview()
+{
+    // A camera's size, whose reduction to the preview is no whole number, and a texture as large as
+    // the patches: two searches would invent two different ones.
+    const ipr::Size size(3480, 2320);
+    ipr::Image scene = ipr::Image::create(size, ipr::Depth::F32, 3);
+    std::mt19937 random(21);
+    std::normal_distribution<float> gaussian(0.0f, 1.0f);
+    ipr::Image blobs = ipr::Image::create(ipr::Size(size.width / 12, size.height / 12), ipr::Depth::F32, 1);
+    for (int y = 0; y < blobs.height(); ++y)
+        for (int x = 0; x < blobs.width(); ++x)
+            imagetest::at<float>(blobs, y, x) = gaussian(random);
+    const ipr::Image texture = ipr::resized(blobs, size, ipr::Interpolation::Linear);
+    for (int y = 0; y < size.height; ++y)
+        for (int x = 0; x < size.width; ++x) {
+            const float level = 0.3f + 0.06f * imagetest::at<float>(texture, y, x) + 0.01f * gaussian(random);
+            imagetest::at<ipr::Vec3f>(scene, y, x) = ipr::Vec3f(0.9f * level, level, 0.8f * level);
+        }
+    const ipr::Size preview(2048, 1365);
+    const ipr::Image smallScene = ipr::resized(scene, preview, ipr::Interpolation::Area);
+    for (const float radius : {0.006f, 0.03f}) {
+        const Operations operations{dot(Kind::Remove, 0.4f, 0.55f, radius)};
+        ipr::Image exported = scene.clone(), shown = smallScene.clone();
+        check(Retouch::apply(exported, operations) == 0 && Retouch::apply(shown, operations) == 0, "a camera's size is retouched");
+        check(largestChangeOutside(scene, exported, Retouch::coverage(operations[0], size)) == 0.0, "the export changes only its zone");
+        const ipr::Image reduced = ipr::resized(exported, preview, ipr::Interpolation::Area);
+        const ipr::Image zone = Retouch::coverage(operations[0], preview);
+        double gap = 0.0, count = 0.0, fine = 0.0, fineCount = 0.0;
+        for (int y = 0; y < preview.height; ++y)
+            for (int x = 0; x < preview.width; ++x)
+                if (imagetest::at<float>(zone, y, x) > 0.5f) {
+                    gap += std::abs(double(imagetest::at<ipr::Vec3f>(reduced, y, x)[1]) - double(imagetest::at<ipr::Vec3f>(shown, y, x)[1]));
+                    count += 1.0;
+                }
+        check(count > 100.0 && gap / count < 0.004, "the export shows the preview's texture");
+        // And it has the fine grain the preview cannot hold.
+        const ipr::Image green = ipr::channel(exported, 1);
+        const ipr::Image grain = imagetest::absoluteDifference(green, ipr::gaussianBlurred(green, 1.5));
+        const ipr::Image whole = Retouch::coverage(operations[0], size);
+        for (int y = 0; y < size.height; ++y)
+            for (int x = 0; x < size.width; ++x)
+                if (imagetest::at<float>(whole, y, x) > 0.5f) {
+                    fine += double(imagetest::at<float>(grain, y, x));
+                    fineCount += 1.0;
+                }
+        check(fine / std::max(1.0, fineCount) > 0.0035, "the export keeps the fine grain");
+        std::cout << "preview and export, radius " << radius << ": " << gap / std::max(1.0, count) << ", grain "
+                  << fine / std::max(1.0, fineCount) << std::endl;
+    }
+    // A speck the preview does not hold is still removed from the export.
+    const Operations speck{dot(Kind::Remove, 0.50003f, 0.50002f, 0.0005f)};
+    ipr::Image dusty = scene.clone();
+    imagetest::at<ipr::Vec3f>(dusty, 1160, 1740) = ipr::Vec3f(1.0f, 1.0f, 1.0f);
+    const ipr::Image before = dusty.clone();
+    check(Retouch::apply(dusty, speck) == 0, "a speck is removed");
+    check(imagetest::at<ipr::Vec3f>(dusty, 1160, 1740)[1] < 0.7f, "a speck is gone");
+    check(largestChangeOutside(before, dusty, Retouch::coverage(speck[0], size)) == 0.0, "and nothing else changes");
+}
+
 void cloneAndHeal()
 {
     const ipr::Size size(600, 400);
@@ -195,16 +254,17 @@ void aSourceIsSuggested()
 
 void emptyZonesAreRespected()
 {
-    // A transform leaves exactly 0 in the corners: it is neither a source nor retouched.
+    // A photo transparent in a corner: that corner is neither a source nor retouched.
     ipr::Image scene = grainy(ipr::Size(600, 400), 21);
-    {
-        ipr::Image corner = scene.mutableView(ipr::Recti(0, 0, 200, 200));
+    ipr::Image present = ipr::filled(scene.size(), ipr::Depth::F32, 1, 1.0);
+    for (ipr::Image *image : {&scene, &present}) {
+        ipr::Image corner = image->mutableView(ipr::Recti(0, 0, 200, 200));
         ipr::fill(corner, 0.0);
     }
     const ipr::Image before = scene.clone();
     Operations remove{dot(Kind::Remove, 0.33f, 0.5f, 0.06f)};
     ipr::Image result = scene.clone();
-    Retouch::apply(result, remove);
+    check(Retouch::apply(result, remove, present) == 0, "a zone beside a transparent corner is removed");
     check(imagetest::largestAbsolute(result.copy(ipr::Recti(0, 0, 100, 100))) == 0, "an empty pixel stays empty");
     double darkest = 1.0;
     const ipr::Image zone = Retouch::coverage(remove[0], result.size());
@@ -213,6 +273,53 @@ void emptyZonesAreRespected()
             if (imagetest::at<float>(zone, y, x) > 0.5f && !(x < 210 && y < 210))
                 darkest = std::min(darkest, double(imagetest::at<ipr::Vec3f>(result, y, x)[1]));
     check(darkest > 0.1, "and no black is brought into the zone");
+    check(Retouch::apply(result, remove, ipr::Image::zeros(ipr::Size(3, 3), ipr::Depth::F32, 1)) == 0, "a presence of another size is refused");
+
+    // Black is a colour of the photo: a black object goes, from the preview and from a larger export.
+    for (const ipr::Size &size : {ipr::Size(800, 600), ipr::Size(3480, 2320)}) {
+        ipr::Image photo = grainy(size, 25);
+        {
+            ipr::Image text = photo.mutableView(ipr::Recti(size.width / 2 - 12, size.height / 2 - 6, 24, 12));
+            ipr::fill(text, 0.0);
+        }
+        check(Retouch::apply(photo, {dot(Kind::Remove, 0.5f, 0.5f, 0.03f)}) == 0 &&
+                  imagetest::at<ipr::Vec3f>(photo, size.height / 2, size.width / 2)[1] > 0.2f, "a pure black object is removed");
+    }
+}
+
+void whatThePreviewMissesIsRemovedToo()
+{
+    // One operation over a large object, a speck far from it and a thread one pixel wide: the preview
+    // shows the first only, the export removes the three. Found by Codex in review.
+    const ipr::Size size(6144, 1536);
+    ipr::Image photo = ipr::filled(size, ipr::Depth::F32, 3, 0.2);
+    auto mask = std::make_shared<ipr::Image>(ipr::Image::zeros(size, ipr::Depth::U8, 1));
+    const ipr::Recti object(3000, 730, 64, 64), speck(6087, 705, 1, 1), thread(700, 300, 90, 1);
+    for (const ipr::Recti &part : {object, speck, thread}) {
+        ipr::Image pixels = photo.mutableView(part), selected = mask->mutableView(part);
+        ipr::fill(pixels, 0.9);
+        ipr::fill(selected, 255.0);
+    }
+    const ipr::Image before = photo.clone();
+    Operation operation;
+    operation.objectMargin = 0.0f;
+    operation.objectPixels = mask;
+    const auto gone = [&photo](const ipr::Recti &part) {
+        double largest = 0.0;
+        for (int y = part.y; y < part.y + part.height; ++y)
+            for (int x = part.x; x < part.x + part.width; ++x)
+                largest = std::max(largest, double(imagetest::at<ipr::Vec3f>(photo, y, x)[1]));
+        return largest < 0.3;
+    };
+    check(Retouch::apply(photo, {operation}) == 0, "an operation of several parts is done");
+    // The object's last columns touch cells of the preview that hold some of it: without a margin, both show it.
+    check(gone(ipr::Recti(object.x + 4, object.y + 4, object.width - 8, object.height - 8)) && gone(speck) && gone(thread),
+          "every part of it is removed");
+    check(largestChangeOutside(before, photo, Retouch::coverage(operation, size)) == 0.0, "and nothing else changes");
+    photo = before.clone();
+    operation.opacity = 0.5f;
+    check(Retouch::apply(photo, {operation}) == 0 && std::abs(imagetest::at<ipr::Vec3f>(photo, speck.y, speck.x)[1] - 0.55f) < 0.02f,
+          "a part the preview misses follows the opacity, once");
 }
 
 void tooMuchIsRefused()
@@ -312,9 +419,11 @@ void geometryFollowing()
     check(!Retouch::bound(bad),"nonfinite frame refused");
     auto missingSource = ipr::filled(size,ipr::Depth::F32,3,.3);
     auto empty = missingSource.mutableView({220,170,80,80}); ipr::fill(empty,0);
+    auto present = ipr::filled(size,ipr::Depth::F32,1,1);
+    auto absent = present.mutableView({220,170,80,80}); ipr::fill(absent,0);
     const auto unchanged = missingSource.clone();
     auto copy = dot(Kind::Clone,.3f,.4f,.04f); copy.source={.35f,.3f};
-    check(Retouch::applyOnCanvas(missingSource,{copy},{},size)==1 &&
+    check(Retouch::applyOnCanvas(missingSource,{copy},{},size,present)==1 &&
           ipr::largestDifference(missingSource,unchanged)==0,"unavailable source is refused without a black patch");
 }
 
@@ -436,9 +545,11 @@ int main(int argc, char **argv)
     geometryFollowing();
     removingAnObject();
     previewAndExportAgree();
+    theExportFollowsThePreview();
     cloneAndHeal();
     aSourceIsSuggested();
     emptyZonesAreRespected();
+    whatThePreviewMissesIsRemovedToo();
     tooMuchIsRefused();
     boundsAndNames();
     zonesFromAnObject();
