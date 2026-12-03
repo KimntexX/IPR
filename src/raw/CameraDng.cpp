@@ -2,6 +2,7 @@
 
 #include "HalfFloat.h"
 
+#include <QCoreApplication>
 #include <QFile>
 #include <QJsonArray>
 #include <QJsonDocument>
@@ -130,16 +131,16 @@ bool readIntegerPixels(TIFF *tiff, const ipr::Vec3d &neutral, double headroom, i
 bool write(const Content &content, const QString &fileName, QString *error)
 {
     if (content.cameraRgb.empty() || content.cameraRgb.depth() != ipr::Depth::F32 || content.cameraRgb.channels() != 3)
-        return fail(error, QStringLiteral("Le signal à écrire est vide ou d'un type inattendu."));
+        return fail(error, QCoreApplication::translate("CameraDng", "Le signal à écrire est vide ou d'un type inattendu."));
     const ipr::Vec3d neutral = content.cameraNeutral;
     if (!(neutral[0] > 0.0 && neutral[1] > 0.0 && neutral[2] > 0.0))
-        return fail(error, QStringLiteral("La balance des blancs du signal est inconnue."));
+        return fail(error, QCoreApplication::translate("CameraDng", "La balance des blancs du signal est inconnue."));
     if (std::all_of(content.colorMatrix.begin(), content.colorMatrix.end(), [](double v) { return v == 0.0; }))
-        return fail(error, QStringLiteral("La matrice couleur du boîtier est inconnue."));
+        return fail(error, QCoreApplication::translate("CameraDng", "La matrice couleur du boîtier est inconnue."));
 
     TIFF *tiff = openTiff(fileName, "w");
     if (!tiff)
-        return fail(error, QStringLiteral("Impossible de créer le fichier DNG."));
+        return fail(error, QCoreApplication::translate("CameraDng", "Impossible de créer le fichier DNG."));
     auto closing = qScopeGuard([&] { TIFFClose(tiff); });
 
     // Floating-point samples need DNG 1.4 to be read.
@@ -184,7 +185,7 @@ bool write(const Content &content, const QString &fileName, QString *error)
         TIFFSetField(tiff, TIFFTAG_BASELINEEXPOSURE, baselineExposure) == 1 &&
         TIFFSetField(tiff, TIFFTAG_CALIBRATIONILLUMINANT1, content.illuminant) == 1;
     if (!configured)
-        return fail(error, QStringLiteral("Impossible d'écrire les métadonnées DNG."));
+        return fail(error, QCoreApplication::translate("CameraDng", "Impossible d'écrire les métadonnées DNG."));
 
     std::vector<uint16_t> row(size_t(content.cameraRgb.width()) * 3);
     for (int y = 0; y < content.cameraRgb.height(); ++y) {
@@ -193,11 +194,11 @@ bool write(const Content &content, const QString &fileName, QString *error)
             for (int c = 0; c < 3; ++c)
                 row[size_t(x) * 3 + size_t(c)] = ipr::toHalf(in[x][c] * toFileScale[size_t(c)]);
         if (TIFFWriteScanline(tiff, row.data(), uint32_t(y), 0) < 0)
-            return fail(error, QStringLiteral("Impossible d'écrire les pixels DNG."));
+            return fail(error, QCoreApplication::translate("CameraDng", "Impossible d'écrire les pixels DNG."));
     }
     // The directory is written at the flush: a full disk shows here, not at TIFFClose.
     if (TIFFFlush(tiff) != 1)
-        return fail(error, QStringLiteral("Impossible de terminer l'écriture du DNG."));
+        return fail(error, QCoreApplication::translate("CameraDng", "Impossible de terminer l'écriture du DNG."));
     return true;
 }
 
@@ -214,11 +215,11 @@ bool read(const QString &fileName, Content &content, QString *error)
 {
     TIFF *tiff = openTiff(fileName, "r");
     if (!tiff)
-        return fail(error, QStringLiteral("Impossible d'ouvrir le fichier DNG."));
+        return fail(error, QCoreApplication::translate("CameraDng", "Impossible d'ouvrir le fichier DNG."));
     const auto closing = qScopeGuard([&] { TIFFClose(tiff); });
     const QJsonObject object = readDescription(tiff);
     if (object.isEmpty())
-        return fail(error, QStringLiteral("Ce DNG n'est pas un signal caméra écrit par IPR."));
+        return fail(error, QCoreApplication::translate("CameraDng", "Ce DNG n'est pas un signal caméra écrit par IPR."));
     const bool integer = object.value(QLatin1String(markerKey)).toInt() == integerFormatVersion;
 
     uint32_t width = 0, height = 0;
@@ -230,14 +231,14 @@ bool read(const QString &fileName, Content &content, QString *error)
         format != (integer ? SAMPLEFORMAT_UINT : SAMPLEFORMAT_IEEEFP) ||
         planar != PLANARCONFIG_CONTIG || width == 0 || height == 0 ||
         qint64(TIFFScanlineSize64(tiff)) != qint64(width) * 6)
-        return fail(error, QStringLiteral("Structure inattendue du fichier DNG."));
+        return fail(error, QCoreApplication::translate("CameraDng", "Structure inattendue du fichier DNG."));
 
     const QJsonArray neutralValues = object.value(QStringLiteral("neutral")).toArray();
     const double headroom = integer ? object.value(QStringLiteral("headroom")).toDouble() : 1.0;
     const ipr::Vec3d neutral(neutralValues.at(0).toDouble(), neutralValues.at(1).toDouble(), neutralValues.at(2).toDouble());
     if (neutralValues.size() != 3 || !(neutral[0] > 0.0 && neutral[1] > 0.0 && neutral[2] > 0.0) ||
         !(headroom >= 1.0 && headroom <= integerLargestHeadroom))
-        return fail(error, QStringLiteral("Description invalide dans le fichier DNG."));
+        return fail(error, QCoreApplication::translate("CameraDng", "Description invalide dans le fichier DNG."));
 
     const char *make = nullptr, *model = nullptr;
     TIFFGetField(tiff, TIFFTAG_MAKE, &make);
@@ -263,7 +264,7 @@ bool read(const QString &fileName, Content &content, QString *error)
                                 : readHalfPixels(tiff, neutral, content.cameraRgb);
     if (!pixels) {
         content.cameraRgb = {};
-        return fail(error, QStringLiteral("Impossible de lire les pixels du DNG."));
+        return fail(error, QCoreApplication::translate("CameraDng", "Impossible de lire les pixels du DNG."));
     }
     return true;
 }

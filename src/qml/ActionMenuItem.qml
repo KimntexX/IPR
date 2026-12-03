@@ -23,7 +23,8 @@ Basic.MenuItem {
         const command = Qt.platform.os === "osx" ? "Cmd" : "Ctrl"
         if (key === StandardKey.Open) return command + "+O"
         if (key === StandardKey.Save) return command + "+S"
-        const label = key ? String(key).replace("Shift", "Maj") : ""
+        //: The Shift key, as printed on a French keyboard.
+        const label = key ? String(key).replace("Shift", qsTr("Maj")) : ""
         return Qt.platform.os === "osx" ? label.replace("Ctrl", "Cmd") : label
     }
     contentItem: RowLayout {
