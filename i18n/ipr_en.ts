@@ -1547,12 +1547,12 @@ Approximate sRGB ranges. The sliders use their own masks.</translation>
         <translation>The saved neural model differs from the installed model.</translation>
     </message>
     <message>
-        <source>Photo développée en mode signé : ce mode est repris. </source>
-        <translation>The photo was developed in signed mode. That mode is retained. </translation>
+        <source>Photo retouchée en développement standard : elle est désormais développée en signé, comme tout RAW CR2 ou CR3. Les réglages sont conservés. </source>
+        <translation>Photo edited in the standard development: it is now developed signed, like every CR2 or CR3 RAW. The settings are kept. </translation>
     </message>
     <message>
-        <source>Photo développée en mode standard : ce mode est repris. </source>
-        <translation>The photo was developed in standard mode. That mode is retained. </translation>
+        <source>Photo retouchée en développement signé : elle est désormais développée en standard, comme tout fichier de ce format. Les réglages sont conservés. </source>
+        <translation>Photo edited in the signed development: it is now developed standard, like every file of this format. The settings are kept. </translation>
     </message>
     <message>
         <source>Configuration de calibration mise à jour automatiquement. </source>
@@ -3587,10 +3587,6 @@ Profile exposure compensation: %1 EV, effective baseline %2 EV.
     <message>
         <source>Intensité</source>
         <translation>Amount</translation>
-    </message>
-    <message>
-        <source>Signal RAW signé, avant les profils (expérimental)</source>
-        <translation>Signed RAW signal, before profiles (experimental)</translation>
     </message>
     <message>
         <source>Perso.</source>

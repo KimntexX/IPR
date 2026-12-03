@@ -58,6 +58,11 @@ QString defaultManifest()
     return {};
 }
 
+bool signedDevelopment(const QString &path)
+{
+    return RawDecoder::developsSigned(path);
+}
+
 QString manifest(const Choice &choice)
 {
     return choice.manifest.isEmpty() ? defaultManifest() : choice.manifest;
@@ -157,7 +162,7 @@ RawDecoder::Options optionsForFile(const QString &path, bool *automaticWhiteBala
     options.automaticLcpSelection = !raw.lensProfileResolved;
     options.lensCorrectionEnabled = raw.lensCorrectionEnabled;
     options.chromaticAberrationEnabled = raw.chromaticAberrationEnabled;
-    options.signedDevelopment = raw.developmentMode == EditRecipe::SignedDevelopment;
+    options.signedDevelopment = signedDevelopment(path);
     options.retainPreLensSignal = options.signedDevelopment;
     if (!saved || raw.normalizationEnabled) {
         options.normalizationManifest = relocate(raw.manifest, raw.manifestSha256, QStringLiteral("config"));
