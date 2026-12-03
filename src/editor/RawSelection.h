@@ -49,6 +49,11 @@ QString engineVersion();
 // format. It follows the format only: a saved recipe in the other mode is developed again in this one.
 bool signedDevelopment(const QString &path);
 
+// A photo saved with a lens profile takes the later version installed beside it, when the saved
+// one is intact: true when the recipe changed. Applies at opening, in background work and to a
+// restored step, so that the former profile does not come back.
+bool takeLaterLensProfile(RawDevelopment &raw);
+
 // The choice a recipe records, as it is (history, refused change).
 Choice fromRecipe(const RawDevelopment &raw);
 // The choice saved for a photo being opened: resources found again by their bytes, and a

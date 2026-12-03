@@ -49,6 +49,7 @@ Basic.Dialog {
         spacing: 12
         Item { Layout.fillWidth: true }
         PreferenceButton {
+            HelpTip { text: qsTr("Ferme la fenêtre. Les préférences sont enregistrées au fil des changements.") }
             objectName: "closePreferencesButton"
             Layout.rightMargin: 14
             Layout.bottomMargin: 12
@@ -71,6 +72,8 @@ Basic.Dialog {
             background: Item { }
             component PreferenceTab: Basic.TabButton {
                 id: tab
+                property string helpText
+                HelpTip { text: tab.helpText }
                 implicitHeight: 36
                 leftPadding: 12
                 rightPadding: 12
@@ -113,10 +116,22 @@ Basic.Dialog {
                     }
                 }
             }
-            PreferenceTab { text: qsTr("Interface") }
-            PreferenceTab { text: qsTr("Apparence") }
-            PreferenceTab { text: qsTr("Avancé · RAW") }
-            PreferenceTab { text: qsTr("Raccourcis") }
+            PreferenceTab {
+                text: qsTr("Interface")
+                helpText: qsTr("Règle les panneaux visibles, leur taille et l’aide au survol.")
+            }
+            PreferenceTab {
+                text: qsTr("Apparence")
+                helpText: qsTr("Choisit la palette de l’interface et le fond de la zone image.")
+            }
+            PreferenceTab {
+                text: qsTr("Avancé · RAW")
+                helpText: qsTr("Configure les options de développement RAW et autorise les outils IA.")
+            }
+            PreferenceTab {
+                text: qsTr("Raccourcis")
+                helpText: qsTr("Permet de consulter et de modifier les raccourcis clavier.")
+            }
         }
         Rectangle {
             Layout.fillWidth: true

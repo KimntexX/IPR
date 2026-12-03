@@ -55,6 +55,8 @@ set(IPR_ENGINE_SOURCES
     src/cache/RenderStageCache.cpp
     src/tasks/TaskRunner.h
     src/tasks/TaskRunner.cpp
+    src/core/UserMessage.h
+    src/core/UserMessage.cpp
     src/core/ColorPipeline.h
     src/core/ImageMetadata.h
     src/core/ImageImporter.h
@@ -577,6 +579,8 @@ if(BUILD_TESTING)
     set_tests_properties(languageTests PROPERTIES LABELS "unit;i18n" TIMEOUT 60)
     ipr_add_test(noiseAssistantTests tests/noise_assistant_test.cpp)
     set_tests_properties(noiseAssistantTests PROPERTIES LABELS "unit;noise" TIMEOUT 120)
+    add_executable(iprNoiseThresholdProbe EXCLUDE_FROM_ALL tests/noise_threshold_probe.cpp)
+    target_link_libraries(iprNoiseThresholdProbe PRIVATE iprEngine)
     add_executable(noiseQualificationServiceTests tests/noise_qualification_service_test.cpp)
     target_link_libraries(noiseQualificationServiceTests PRIVATE iprEngine)
     add_test(NAME noiseQualificationServiceTests COMMAND noiseQualificationServiceTests

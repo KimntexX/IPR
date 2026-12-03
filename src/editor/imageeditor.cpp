@@ -296,7 +296,7 @@ void ImageEditor::embeddedPreviewReady()
     m_imageSource = QStringLiteral("image://editor/preview?embedded=%1").arg(m_embeddedSerial);
     m_originalImageSource = QStringLiteral("image://editor/original?embedded=%1").arg(m_embeddedSerial);
     m_histogram.clear();
-    setStatusMessage(tr("Aperçu du boîtier affiché — développement IPR en cours…"));
+    setStatusMessage(tr("Aperçu du boîtier affiché. IPR développe le RAW…"));
     emit histogramChanged();
     emit previewChanged();
 }
@@ -357,7 +357,7 @@ void ImageEditor::memoryChanged()
             .arg(stats.waitingBytes / GiB, 0, 'f', 1).arg(stats.admissibleBytes / GiB, 0, 'f', 1);
         setStatusMessage(m_memoryWaitMessage);
     } else if (!m_memoryWaitMessage.isEmpty()) {
-        if (m_statusMessage == m_memoryWaitMessage) setStatusMessage(tr("Mémoire libérée : traitement repris."));
+        if (m_statusMessage == m_memoryWaitMessage) setStatusMessage(tr("Mémoire libérée. IPR reprend le traitement."));
         m_memoryWaitMessage.clear();
     }
     if (stats.pressure) {
@@ -437,7 +437,7 @@ void ImageEditor::previewRendered()
 {
     RenderChain::Preview rendered;
     try { rendered = Tasks::takeResult(m_renderWatcher.future()); }
-    catch (...) { rendered.error = tr("Échec du rendu : ressources insuffisantes ou traitement interrompu."); }
+    catch (...) { rendered.error = tr("Le rendu a été interrompu. Relancez le traitement si nécessaire."); }
     if (!rendered.error.isEmpty() && m_activeRevision == m_requestedRevision)
         reportNewError(rendered.error);
     if (m_activeRevision == m_requestedRevision &&
@@ -525,7 +525,7 @@ void ImageEditor::loadFinished()
 {
     LoadResult loaded;
     try { loaded = Tasks::takeResult(m_loadWatcher.future()); }
-    catch (...) { loaded.error = tr("Ressources insuffisantes ou échec du décodeur."); }
+    catch (...) { loaded.error = tr("IPR n’a pas pu ouvrir cette photo. Le journal indique le motif."); }
     if (!m_queuedFile.isEmpty()) {
         const QUrl queued = std::exchange(m_queuedFile, QUrl());
         loadImage(queued);
@@ -850,7 +850,7 @@ void ImageEditor::setRawNormalizationManifest(const QUrl &file)
         return;
     const QFileInfo info(file.toLocalFile());
     if (!info.isFile() || info.size() > 1024 * 1024) {
-        reportError(tr("Manifeste invalide ou supérieur à 1 Mio."));
+        reportError(tr("Choisissez un fichier de calibration valide de 1 Mio maximum."));
         return;
     }
     m_raw.manifest = info.absoluteFilePath();
@@ -988,7 +988,7 @@ void ImageEditor::openImage(const QUrl &fileUrl)
 
     const QFileInfo fileInfo(fileUrl.toLocalFile());
     if (!fileInfo.exists() || !fileInfo.isFile()) {
-        reportError(tr("Le fichier sélectionné est introuvable."));
+        reportError(tr("Le fichier a été déplacé ou supprimé. Choisissez-le de nouveau."));
         return;
     }
 
@@ -1142,7 +1142,7 @@ void ImageEditor::exportSelection(const QUrl &folder, const QString &format, int
         return;
     }
     if (batchExporting() || batchApplying() || m_exportWatcher.isRunning()) {
-        reportError(tr("Un export est déjà en cours."));
+        reportError(tr("Attendez la fin de l’export en cours."));
         return;
     }
     // Each image is exported with its saved recipe: the open one's must be on disk.
@@ -1664,6 +1664,7 @@ void ImageEditor::restoreRecipe(const std::optional<QCborMap> &recipe)
     if (!development.developmentMode.isEmpty())
         development.developmentMode = m_denoiseBeforeProfile ? EditRecipe::SignedDevelopment
                                                              : EditRecipe::StandardDevelopment;
+    RawSelection::takeLaterLensProfile(development);   // and the lens profile its latest version
     cancelLocalMaskRefinement();
     cancelObjectSelection();
     // The automatic white balance and the development choices are applied by the decoder.
@@ -2003,7 +2004,7 @@ void ImageEditor::finishObjectAnalysis()
     try {
         result = Tasks::takeResult(m_objectAnalysisWatcher.future());
     } catch (...) {
-        result.error = tr("Impossible d'analyser l'image pour la détection.");
+        result.error = tr("IPR n’a pas pu analyser cette photo pour créer le masque. Vous pouvez tracer la zone au pinceau.");
     }
     if (m_objectGeneration != m_sourceGeneration) {
         clearObjectSelection();
@@ -2077,7 +2078,7 @@ void ImageEditor::finishObjectClicks()
     try {
         answer = Tasks::takeResult(m_objectClickWatcher.future());
     } catch (...) {
-        answer.error = tr("Le modèle de détection n'a pas répondu.");
+        answer.error = tr("Le modèle de détection n’a proposé aucun masque. Essayez un autre clic ou utilisez le pinceau.");
     }
     if (m_objectClicks.empty()) {
         emit objectSelectionChanged();
@@ -2249,11 +2250,11 @@ void ImageEditor::exportImage(const QUrl &target, const QString &format, int qua
     }
     const QString targetPath = ImageExporter::localPath(target);
     if (targetPath.isEmpty()) {
-        reportError(tr("La destination d'export doit être un fichier local."));
+        reportError(tr("Choisissez une destination accessible sur cet ordinateur."));
         return;
     }
     if (m_exportWatcher.isRunning() || batchExporting()) {
-        reportError(tr("Un export est déjà en cours."));
+        reportError(tr("Attendez la fin de l’export en cours."));
         return;
     }
 
@@ -2615,7 +2616,7 @@ RawDecoder::Options ImageEditor::developmentOptions() const
         QString error = m_neuralError;
         if (m_raw.neuralModelId != m_neuralServiceId) {
             service.reset();
-            error = tr("Le modèle neuronal enregistré ne correspond pas au modèle installé.");
+            error = tr("Cette photo utilise une autre version du modèle. Installez cette version ou désactivez le débruitage IA.");
         }
         options.cfaStageFactory = NeuralDevelopment::Factory{service, m_raw.neuralStrength/100.0f, error, {}};
     }
@@ -2722,7 +2723,7 @@ void ImageEditor::beginLoad(const QString &fileName, const QString &extension,
 
     setBusy(true);
     setStatusMessage(m_neuralAllowed && m_raw.neuralStrength > 0 ? tr("Débruitage IA en cours…")
-                              : freshOpen ? tr("Ouverture de %1...").arg(QFileInfo(fileName).fileName())
+                              : freshOpen ? tr("Ouverture de %1…").arg(QFileInfo(fileName).fileName())
                               : tr("Mise à jour du développement RAW…"));
     ++m_requestedLoadRevision;
     m_activeLoadRevision = m_requestedLoadRevision;
@@ -2768,7 +2769,7 @@ void ImageEditor::applyLoadedImage(LoadResult loaded)
             m_raw = RawSelection::fromRecipe(m_appliedRawDevelopment);
             m_edit.settings().automaticWhiteBalance = m_appliedAutomaticWhiteBalance;
             m_currentCacheKey = developmentKey(m_currentFile.toLocalFile(), m_appliedAutomaticWhiteBalance);
-            m_raw.warning = tr("Modification RAW refusée : %1. Rendu précédent conservé. ").arg(loaded.error);
+            m_raw.warning = tr("Le rendu précédent est toujours affiché. IPR n’a pas pu appliquer le réglage RAW (%1). ").arg(loaded.error);
             restoreBeforeEmbeddedPreview();
             emit rawDevelopmentChanged();
             emit adjustmentsReset(m_edit.settings().temperature, m_edit.settings().tint);

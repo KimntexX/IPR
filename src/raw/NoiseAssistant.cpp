@@ -154,15 +154,12 @@ public:
             m_white = whiteA;   // the session checked that the whites of an ISO coincide
         auto result = NoisePairMeasure::measure(a->input.mosaic, b->input.mosaic, kind, blackA, whiteA, blackB, whiteB);
         addReason(reasons, result.reason);
-        if (!result.reason.isEmpty()) {
-            QString detail;
-            for (const auto &site : result.sites)
-                if (!site.reason.isEmpty()) {
-                    detail = site.detail;
-                    break;
-                }
-            report(pair, result.reason, detail);
-        }
+        const auto failed = std::find_if(result.sites.begin(), result.sites.end(),
+                                         [](const auto &site) { return !site.reason.isEmpty(); });
+        const bool unevenLight = std::any_of(result.sites.begin(), result.sites.end(),
+                                             [](const auto &site) { return site.unevenLight; });
+        if (!result.reason.isEmpty() || unevenLight)
+            report(pair, result.reason, failed == result.sites.end() ? QString() : failed->detail, unevenLight);
         return result;
     }
 
@@ -170,10 +167,10 @@ public:
     double white(size_t site) const { return m_white ? (*m_white)[site] : 0.0; }
 
 private:
-    void report(const NoiseSession::Pair &pair, const QString &reason, const QString &detail)
+    void report(const NoiseSession::Pair &pair, const QString &reason, const QString &detail, bool unevenLight = false)
     {
         if (m_issues)
-            m_issues->push_back({m_iso, pair.first, pair.second, reason, detail});
+            m_issues->push_back({m_iso, pair.first, pair.second, reason, detail, unevenLight});
     }
 
     const Session &m_session;

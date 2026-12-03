@@ -14,10 +14,10 @@
 <context>
     <name>GeometryControls</name>
     <message numerus="yes">
-        <source>Redressement proposé d&apos;après %n ligne(s) : à vérifier, il ne connaît pas la scène.</source>
+        <source>Redressement calculé à partir de %n ligne(s). Vérifiez les verticales et l’horizon.</source>
         <translation>
-            <numerusform>Redressement proposé d&apos;après %n ligne : à vérifier, il ne connaît pas la scène.</numerusform>
-            <numerusform>Redressement proposé d&apos;après %n lignes : à vérifier, il ne connaît pas la scène.</numerusform>
+            <numerusform>Redressement calculé à partir de %n ligne. Vérifiez les verticales et l’horizon.</numerusform>
+            <numerusform>Redressement calculé à partir de %n lignes. Vérifiez les verticales et l’horizon.</numerusform>
         </translation>
     </message>
 </context>
@@ -67,6 +67,16 @@
     </message>
 </context>
 <context>
+    <name>ImageInfoPanel</name>
+    <message numerus="yes">
+        <source>Attribue %n étoile(s) à la photo.</source>
+        <translation>
+            <numerusform>Attribue %n étoile à la photo.</numerusform>
+            <numerusform>Attribue %n étoiles à la photo.</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
     <name>NoiseQualificationDialog</name>
     <message numerus="yes">
         <source>%1 — %2 %3 — %n RAW</source>
@@ -87,6 +97,13 @@
         <translation>
             <numerusform>%n fichier écarté</numerusform>
             <numerusform>%n fichiers écartés</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Éclairage inégal sur %n paire(s) : mesure conservée, rien à refaire pour cette raison.</source>
+        <translation>
+            <numerusform>Éclairage inégal sur %n paire : mesure conservée, rien à refaire pour cette raison.</numerusform>
+            <numerusform>Éclairage inégal sur %n paires : mesure conservée, rien à refaire pour cette raison.</numerusform>
         </translation>
     </message>
 </context>

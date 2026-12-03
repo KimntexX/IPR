@@ -11,6 +11,7 @@
 #include <QVariantMap>
 
 #include <atomic>
+#include <exception>
 #include <functional>
 #include <optional>
 #include <vector>
@@ -31,7 +32,7 @@ class NoiseQualificationService final : public QObject
     // isos [{iso, ready, reasons, darkPairs, darkReserved, flatLevels, flatReserved}], ready (ISO count)
     Q_PROPERTY(QVariantMap plan READ plan NOTIFY stateChanged)
     // status, saved, isos [{iso, qualified, reasons, white, slopes [4], reads [4],
-    // retakes [{first, second, reason, detail}]}]
+    // retakes [{first, second, reason, detail, unevenLight}], unevenKept (pairs measured with that warning)}]
     Q_PROPERTY(QVariantMap result READ result NOTIFY stateChanged)
     Q_PROPERTY(QString message READ message NOTIFY stateChanged)
     // [{name, camera, mode, isos, status, enabled}]
@@ -84,6 +85,8 @@ private:
     void setStage(const QString &stage, const QString &message);
     void setProgress(double progress);
     void post(std::function<void()> work);
+    static QString failureMessage(const std::exception_ptr &failure);
+    void start(std::function<void()> work, const QString &stageAfterFailure);
     bool writeFile(const QUrl &file, const QByteArray &data);
 
     NoiseAssistant::Read m_read;

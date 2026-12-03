@@ -145,6 +145,8 @@ int main(int argc, char **argv)
                 !check(near(site.signal, e.value("signal_dn"), tolerance), where + QStringLiteral("signal")) ||
                 !check(near(site.variance, e.value("variance_dn2"), tolerance), where + QStringLiteral("variance")))
                 return 1;
+            const QJsonArray warnings = site.unevenLight ? QJsonArray{QStringLiteral("quadrant_nonuniformity")} : QJsonArray();
+            if (!check(e.value("warnings").toArray() == warnings, where + QStringLiteral("warnings"))) return 1;
             if (e.contains("candidate_tiles")) {
                 const QJsonObject r = e.value("tile_rejections").toObject();
                 if (!check(site.detail == textOrNull(e.value("detail")) &&

@@ -7750,3 +7750,27 @@ modèle livré, deux clics contradictoires au même point donnent une
 abstention, et un clic négatif sur le fond est respecté. Le test de parité
 `objectSegmenterModelCase` passe avec les cas de référence de Codex
 (`b6-beta-click-v002`). 95 tests C++ et 511 tests Python réussissent.
+
+## 3 décembre 2026 — Refus du redressement sur les photos de l'utilisateur (#30)
+
+L'utilisateur n'obtenait que des refus, par exemple sur `6V1A0101.CR3`, une jetée penchée d'environ 3°. Deux causes :
+
+- **Contours faibles.** Un contour devait dépasser trois fois le gradient médian de toute l'image. Au-dessus d'herbe ou de rochers,
+  un horizon marin qui traverse la photo restait sous ce seuil. Une seconde lecture, à 1,5 fois la médiane, prend ce que la première a laissé.
+- **Lignes courtes.** Une ligne de moins de 12 % du grand côté ne comptait pas : les cinq bords de pilier de la jetée ne donnaient qu'un vote.
+  Les lignes verticales d'au moins 5 % confirment maintenant la direction d'une ligne longue. Elles n'en élisent aucune. Les lignes couchées
+  en sont exclues, à cause des vagues et du sol.
+
+| Corpus | Refus de niveau avant | Seconde lecture | Retenu | Écarté : preuve assouplie |
+| --- | ---: | ---: | ---: | ---: |
+| Sortie en bord de mer, 22 photos | 13 | 8 | 7 | 3 |
+| `tests/image/base`, 40 photos | 37 | 37 | 36 | 35 |
+| `base-hors-protocole`, 75 photos | 57 | 54 | 53 | 48 |
+
+Les planches des nouvelles propositions ont été relues. Les horizons marins et les piliers sont droits ; `6V1A0101` reçoit −3,2°.
+Trois photos de salle d'escalade ne permettent pas de juger. Assouplir la preuve demandée aux grands angles a été écarté :
+le voilier `6V1A0007` était redressé sur son mât, et son horizon penchait de 6°. La détection passe d'environ 30 à 45 ms.
+L'utilisateur a essayé le réglage retenu et l'a accepté le 3 décembre.
+
+Restent refusées d'autres vues de la même jetée (`6V1A0102`, `0103`, `0105`, `0107`), et la stabilité sur les façades n'a pas été reprise.
+[Mesures](../raw/line-straightening-refusals-v001-20261203T172238Z.json)

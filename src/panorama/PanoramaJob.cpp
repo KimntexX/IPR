@@ -154,7 +154,7 @@ Result run(const Request &request)
             result.frameSize = size;
             focalMm = frame.focalMm;
             if (frame.focalMm > 0.0 && frame.sensorWidthMm > 0.0)
-                lens.focalPixels = frame.focalMm * std::max(size.width, size.height) / frame.sensorWidthMm;
+                lens.focalPixels = frame.focalMm * frame.lensZoom * std::max(size.width, size.height) / frame.sensorWidthMm;
             lens.distortionCorrected = frame.lensGeometryCorrected;
             finerScale = std::min(1.0, double(refinementSide) / std::max(size.width, size.height));
             detectionScale = std::min(1.0, double(detectionSide) / std::max(size.width, size.height));
@@ -185,7 +185,7 @@ Result run(const Request &request)
         finer[size_t(index)] = perceptualCopy(frame.cameraRgb, finerScale);
         auto spool = std::make_unique<FrameSpool>(scratch.filePath(QStringLiteral("%1.source").arg(index)));
         if (!spool->write(frame.cameraRgb, result.scratchBytes)) {
-            result.error = QCoreApplication::translate("PanoramaJob", "Écriture impossible dans le dossier tampon (disque plein ?).");
+            result.error = QCoreApplication::translate("PanoramaJob", "IPR ne peut pas écrire dans le dossier temporaire. Vérifiez l’espace libre.");
             return result;
         }
         sources[size_t(index)] = std::move(spool);
@@ -326,7 +326,7 @@ Result run(const Request &request)
         auto colourSpool = std::make_unique<FrameSpool>(scratch.filePath(QStringLiteral("%1.warped").arg(member)));
         auto validSpool = std::make_unique<FrameSpool>(scratch.filePath(QStringLiteral("%1.valid").arg(member)));
         if (!colourSpool->write(warped, result.scratchBytes) || !validSpool->write(valid, result.scratchBytes)) {
-            result.error = QCoreApplication::translate("PanoramaJob", "Écriture impossible dans le dossier tampon (disque plein ?).");
+            result.error = QCoreApplication::translate("PanoramaJob", "IPR ne peut pas écrire dans le dossier temporaire. Vérifiez l’espace libre.");
             return result;
         }
         warpedColour.push_back(std::move(colourSpool));

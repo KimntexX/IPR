@@ -132,7 +132,7 @@ ColumnLayout {
                 onExited: module.hoveredZone = -1
                 ToolTip.visible: containsMouse
                 ToolTip.text: module.hoveredZone >= 0
-                    ? module.toneZones[module.hoveredZone].range + qsTr("\nRepères sRGB indicatifs, pas les masques des curseurs.") : ""
+                    ? module.toneZones[module.hoveredZone].range + qsTr("\nZones indicatives de l’aperçu sRGB. Chaque curseur a sa propre plage d’action.") : ""
             }
         }
         Repeater {
@@ -147,7 +147,7 @@ ColumnLayout {
                     ? (module.shadowsClipped ? "#61afef" : "#58616b")
                     : (module.highlightsClipped ? "#e6c34b" : "#58616b")
                 ToolTip.visible: edgeHover.hovered
-                ToolTip.text: qsTr("Un canal de l’aperçu sRGB atteint %1. Ce n’est pas une mesure d’écrêtage du capteur RAW.").arg(modelData)
+                ToolTip.text: qsTr("Un canal de l’aperçu sRGB atteint %1. Ce repère décrit le rendu affiché.").arg(modelData)
                 HoverHandler { id: edgeHover }
             }
         }

@@ -33,6 +33,9 @@ struct Options
     float perspectiveTilt = 20.0f;      // degrees from an axis, of a line that can show a perspective
     float agreement = 1.5f;             // degrees around the shared direction, of a line that agrees
     float minimumVoteShare = 0.12f;     // of the long side, under which a line does not count: waves, leaves
+    // Of the long side, the shortest line that confirms a direction the voting lines gave: the
+    // pillars of a bridge, the windows of a wall. It elects nothing on its own.
+    float minimumSupportShare = 0.05f;
     float minimumLengthShare = 0.25f;   // of the long side, length that must agree for a small correction
     float degreesPerEvidence = 3.0f;    // this many more degrees ask for that length once more
     float minimumLongestShare = 0.15f;  // of the long side, the longest line that agrees
@@ -59,7 +62,7 @@ struct Proposal
 // The lines of a linear image of floats, RGB or RGBA (its opacity ignored), read on the square
 // root of the luminance so that a step weighs the same in shadows and in lights. Empty on any
 // other type.
-std::vector<LineDetection::Segment> linesOf(const ipr::Image &image);
+std::vector<LineDetection::Segment> linesOf(const ipr::Image &image, const LineDetection::Options &options = {});
 
 // segments: in pixels of a source of this size. base: the geometry in place, whose turns and
 // mirrors stay; only the rotation and the two perspectives are worked out.

@@ -54,6 +54,8 @@ int main(int argc, char **argv)
     Folder folder;
     qint64 sequence = 0;
     addIso(folder.shots, 100, sequence);
+    for (const char *name : {"F100_2_0.CR2", "F100_2_1.CR2", "F100_5_0.CR2", "F100_5_1.CR2"})
+        folder.shots[QString::fromLatin1(name)].gradient = 0.2;   // two levels lit from one side
     QTemporaryDir profiles;
     if (!check(folder.write() && profiles.isValid(), "session written")) return 1;
     NoiseQualificationService service([&](const QString &path, QString *) { return folder.read(path); }, profiles.path(),
@@ -91,7 +93,7 @@ int main(int argc, char **argv)
     if (!check(waitFor([&] { return service.stage() == QStringLiteral("planned"); }, 60000), "planned") ||
         !check(shown(find("measureSessionButton")) && shown(find("closeQualificationButton")), "the plan offers the measurement"))
         return 1;
-    // Optional: the window as the plan shows it, saved for a visual review.
+    // Optional: the window with the plan, then with the result, saved for a visual review.
     if (argc > 2) {
         auto *quickWindow = qobject_cast<QQuickWindow *>(window.get());
         if (!check(quickWindow && quickWindow->grabWindow().save(QString::fromLocal8Bit(argv[2])), "window grabbed")) return 1;
@@ -101,12 +103,7 @@ int main(int argc, char **argv)
         !check(waitFor([&] { return service.stage() == QStringLiteral("measured"); }, 60000), "measured") ||
         !check(shown(find("saveNoiseProfileButton")) && shown(find("exportNoiseContributionButton")), "the result offers to keep it"))
         return 1;
-    QMetaObject::invokeMethod(find("saveNoiseProfileButton"), "clicked");
-    if (!check(service.profiles().size() == 1 && waitFor([&] { return !find("saveNoiseProfileButton")->property("enabled").toBool(); }, 2000),
-               "the profile is kept once"))
-        return 1;
-    QMetaObject::invokeMethod(find("newSessionButton"), "clicked");
-    // Repeater delegates are visual children only: look for the profile row in the item tree.
+    // Repeater delegates are visual children only: look for them in the item tree.
     const std::function<QQuickItem *(QQuickItem *, const QString &)> item = [&](QQuickItem *from, const QString &name) -> QQuickItem * {
         if (!from) return nullptr;
         if (from->objectName() == name) return from;
@@ -115,6 +112,38 @@ int main(int argc, char **argv)
         return nullptr;
     };
     QQuickItem *overlay = qvariant_cast<QQuickItem *>(dialog->property("parent"));
+    if (!check(waitFor([&] {
+                   const QQuickItem *note = item(overlay, QStringLiteral("unevenLightNote"));
+                   return note && note->isVisible() && note->property("text").toString().contains(QLatin1Char('2'));
+               }, 2000), "the two unevenly lit levels are noted, and kept"))
+        return 1;
+    // Every button stays inside the window, at its width and in a narrow one.
+    const auto buttonsInside = [&] {
+        const auto *row = qobject_cast<QQuickItem *>(find("qualificationButtons"));
+        if (!row || row->width() <= 0.0 || row->width() > dialog->property("width").toDouble()) return false;
+        for (const QQuickItem *button : row->childItems())
+            if (button->isVisible() && (button->x() + button->width() > row->width() + 0.5 ||
+                                        button->y() + button->height() > row->height() + 0.5))
+                return false;
+        return true;
+    };
+    if (!check(waitFor(buttonsInside, 2000), "the buttons fit the window")) return 1;
+    window->setProperty("width", 620);
+    if (!check(waitFor([&] { return dialog->property("width").toDouble() < 600.0 && buttonsInside(); }, 2000),
+               "the buttons wrap in a narrow window"))
+        return 1;
+    window->setProperty("width", 900);
+    if (!check(waitFor([&] { return dialog->property("width").toDouble() > 800.0 && buttonsInside(); }, 2000), "the buttons fit the full width again"))
+        return 1;
+    if (argc > 3) {
+        auto *quickWindow = qobject_cast<QQuickWindow *>(window.get());
+        if (!check(quickWindow && quickWindow->grabWindow().save(QString::fromLocal8Bit(argv[3])), "result grabbed")) return 1;
+    }
+    QMetaObject::invokeMethod(find("saveNoiseProfileButton"), "clicked");
+    if (!check(service.profiles().size() == 1 && waitFor([&] { return !find("saveNoiseProfileButton")->property("enabled").toBool(); }, 2000),
+               "the profile is kept once"))
+        return 1;
+    QMetaObject::invokeMethod(find("newSessionButton"), "clicked");
     if (!check(service.stage().isEmpty(), "back to the first page") ||
         !check(waitFor([&] { return item(overlay, QStringLiteral("noiseProfileEnabled0")) != nullptr; }, 2000),
                "the kept profile is listed"))

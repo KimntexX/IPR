@@ -715,7 +715,8 @@ int main(int argc, char **argv)
         if (!check(photoMenu && photoMenu->property("visible").toBool() &&
                    photoMenu->property("currentPhoto").toBool() &&
                    photoMenu->findChild<QObject *>("contextExportImage")->property("enabled").toBool() &&
-                   photoMenu->findChild<QObject *>("contextExportImage")->property("shortcutHint").toString().endsWith("+E") &&
+                   photoMenu->findChild<QObject *>("contextExportImage")->property("shortcutHint").toString() ==
+                       preferences.shortcutLabel(preferences.shortcuts().value("export").toString()) &&
                    !photoMenu->findChild<QObject *>("contextDuplicateImage")->property("enabled").toBool() &&
                    viewport->property("zoomScale").toDouble() == previousZoom,
                    "right-clicking the image must open guarded photo actions without zooming")) return 1;

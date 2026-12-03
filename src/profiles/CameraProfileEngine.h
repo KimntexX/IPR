@@ -111,6 +111,8 @@ struct LcpApplied
     bool geometry = false;
     bool vignetting = false;
     bool chromaticAberration = false;
+    // The enlargement that fills the frame after a pincushion correction; 1 otherwise.
+    double zoom = 1.0;
 };
 
 QStringList defaultProfileDirectories();
@@ -129,6 +131,9 @@ DcpCameraData dcpCameraData(const QString &path);
 
 bool dcpMatchesCamera(const QString &path, const QString &cameraMake,
                        const QString &cameraModel);
+// The latest version Adobe publishes beside a lens profile ("… Z) v2 - RAW.lcp" beside
+// "… Z) - RAW.lcp"), in the same folder; empty when the profile is the latest.
+QString laterLcpVersion(const QString &path);
 bool lcpMatchesLens(const QString &path, const QString &cameraMake,
                     const QString &cameraModel, const QString &lensMake,
                     const QString &lensModel);

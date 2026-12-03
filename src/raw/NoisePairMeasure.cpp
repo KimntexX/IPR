@@ -140,11 +140,6 @@ Site flatSite(const Plane &a, const Plane &b, double headroomA, double headroomB
         site.detail = QStringLiteral("nonpositive_signal");
         return site;
     }
-    if (excessDrift(meanA, meanB)) {
-        site.reason = QStringLiteral("exposure_drift");
-        site.detail = QStringLiteral("mean_drift");
-        return site;
-    }
     // The spread of the four quadrant means, before any plane is removed.
     double lowest = 0.0, highest = 0.0;
     bool first = true;
@@ -155,8 +150,10 @@ Site flatSite(const Plane &a, const Plane &b, double headroomA, double headroomB
             highest = first ? value : std::max(highest, value);
             first = false;
         }
-    if (20.0 * (highest - lowest) > signal) {
-        site.detail = QStringLiteral("quadrant_nonuniformity");
+    site.unevenLight = 20.0 * (highest - lowest) > signal;
+    if (excessDrift(meanA, meanB)) {
+        site.reason = QStringLiteral("exposure_drift");
+        site.detail = QStringLiteral("mean_drift");
         return site;
     }
 

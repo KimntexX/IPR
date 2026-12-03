@@ -30,6 +30,7 @@ struct Shot
     qint64 sequence = 0;
     double signal = 0.0;     // DN above black
     qint64 shutter = 200;    // 1/shutter s
+    double gradient = 0.0;   // share of the signal gained from the left edge to the right one
 };
 
 inline RawDecoder::SensorReading reading(const Shot &shot, quint32 seed)
@@ -38,11 +39,14 @@ inline RawDecoder::SensorReading reading(const Shot &shot, quint32 seed)
     RawInput::Input &input = r.input;
     input.mosaic = ipr::Image::create(ipr::Size(Width, Height), ipr::Depth::U16, 1);
     std::mt19937 random(seed);
-    std::normal_distribution<double> normal(0.0, std::sqrt(ShotSlope * shot.signal + ReadVariance));
+    std::normal_distribution<double> normal;
     for (int y = 0; y < Height; ++y) {
         auto *row = input.mosaic.mutableRow<std::uint16_t>(y);
-        for (int x = 0; x < Width; ++x)
-            row[x] = std::uint16_t(std::clamp(std::lround(Black + shot.signal + normal(random)), 0L, 65535L));
+        for (int x = 0; x < Width; ++x) {
+            const double signal = shot.signal * (1.0 + shot.gradient * (double(x) / (Width - 1) - 0.5));
+            const double noise = std::sqrt(ShotSlope * signal + ReadVariance) * normal(random);
+            row[x] = std::uint16_t(std::clamp(std::lround(Black + signal + noise), 0L, 65535L));
+        }
     }
     input.pattern = {{{RawInput::Red, RawInput::Green}, {RawInput::Green2, RawInput::Blue}}};
     input.black.fill(Black);

@@ -15,7 +15,7 @@ Basic.Dialog {
     readonly property bool busy: service ? service.busy : false
     title: qsTr("Qualifier le bruit d'un boîtier")
     anchors.centerIn: Overlay.overlay
-    width: Math.min(parent ? parent.width - 40 : 760, 760)
+    width: Math.min(parent ? parent.width - 40 : 840, 840)
     height: Math.min(parent ? parent.height - 40 : 680, 680)
     padding: 14
     modal: true
@@ -61,7 +61,7 @@ Basic.Dialog {
             "dark_inconsistent": qsTr("noirs incohérents entre les paires"),
             "level_count": qsTr("pas assez de niveaux éclairés (6 + 1 attendus)"),
             "exposure_drift": qsTr("réglages ou exposition différents dans une paire"),
-            "texture_or_saturation": qsTr("aplat texturé, non uniforme ou saturé"),
+            "texture_or_saturation": qsTr("aplat texturé ou saturé"),
             "insufficient_signal_span": qsTr("niveaux éclairés trop resserrés"),
             "invalid_fit": qsTr("ajustement de la loi invalide"),
             "reserved_error": qsTr("contrôle sur les prises réservées hors tolérance"),
@@ -73,11 +73,12 @@ Basic.Dialog {
     function retakeText(retake) {
         const details = {
             "mean_drift": qsTr("exposition différente entre les deux prises"),
-            "quadrant_nonuniformity": qsTr("éclairage non uniforme sur le cadre"),
             "insufficient_tiles": qsTr("trop peu de zones unies et non saturées"),
             "nonpositive_signal": qsTr("signal nul")
         }
-        const why = details[retake.detail] !== undefined ? details[retake.detail] : reasonText(retake.reason)
+        let why = details[retake.detail] !== undefined ? details[retake.detail] : reasonText(retake.reason)
+        if (retake.unevenLight)
+            why = qsTr("%1 (éclairage inégal sur le cadre)").arg(why)
         return qsTr("À refaire : %1 + %2 — %3").arg(retake.first).arg(retake.second).arg(why)
     }
     function reasonsText(codes) {
@@ -117,7 +118,8 @@ Basic.Dialog {
             color: root.preferences.theme.secondaryText
             wrapMode: Text.WordWrap
         }
-        RowLayout {
+        Flow {   // the five buttons of the result wrap in a narrow window
+            objectName: "qualificationButtons"
             Layout.fillWidth: true
             Layout.leftMargin: 14
             Layout.rightMargin: 14
@@ -125,6 +127,7 @@ Basic.Dialog {
             spacing: 8
             PreferenceButton {
                 objectName: "chooseSessionFolderButton"
+                HelpTip { text: qsTr("Choisit le dossier contenant les noirs et les aplats de la séance.") }
                 visible: root.stage === "" || root.stage === "planned"
                 text: root.stage === "" ? qsTr("Choisir le dossier de la séance…") : qsTr("Autre dossier…")
                 enabled: root.service !== null && !root.busy
@@ -132,6 +135,7 @@ Basic.Dialog {
             }
             PreferenceButton {
                 objectName: "measureSessionButton"
+                HelpTip { text: qsTr("Mesure le bruit dans les paires et vérifie la loi de bruit pour chaque ISO.") }
                 visible: root.stage === "planned"
                 text: qsTr("Mesurer et qualifier")
                 enabled: root.service !== null && root.service.plan.ready > 0
@@ -139,6 +143,7 @@ Basic.Dialog {
             }
             PreferenceButton {
                 objectName: "saveNoiseProfileButton"
+                HelpTip { text: qsTr("Enregistre localement le profil de bruit qualifié pour ce boîtier et ce mode RAW.") }
                 visible: root.stage === "measured"
                 text: root.service && root.service.result.saved ? qsTr("Profil enregistré") : qsTr("Enregistrer le profil local")
                 enabled: root.service !== null && !root.service.result.saved
@@ -147,34 +152,38 @@ Basic.Dialog {
             }
             PreferenceButton {
                 objectName: "exportNoiseReportButton"
+                HelpTip { text: qsTr("Exporte les résultats détaillés de la séance dans un rapport JSON.") }
                 visible: root.stage === "measured"
                 text: qsTr("Exporter le rapport…")
                 onClicked: reportDialog.open()
             }
             PreferenceButton {
                 objectName: "exportNoiseContributionButton"
+                HelpTip { text: qsTr("Crée un fichier JSON de contribution que vous pourrez partager.") }
                 visible: root.stage === "measured"
                 text: qsTr("Exporter la contribution…")
                 enabled: root.service !== null && root.service.result.status !== "rejected"
                 onClicked: contributionDialog.open()
             }
-            Item { Layout.fillWidth: true }
             PreferenceButton {
                 objectName: "newSessionButton"
+                HelpTip { text: qsTr("Ferme les résultats de cette séance pour choisir un autre dossier.") }
                 visible: root.stage === "measured"
                 text: qsTr("Nouvelle séance")
                 onClicked: root.service.reset()
             }
             PreferenceButton {
                 objectName: "cancelQualificationButton"
+                HelpTip { text: qsTr("Demande l’arrêt de la lecture ou des mesures en cours.") }
                 visible: root.busy
                 text: qsTr("Annuler")
                 onClicked: root.service.cancel()
             }
             PreferenceButton {
                 objectName: "closeQualificationButton"
+                HelpTip { text: qsTr("Ferme l’assistant de qualification du bruit.") }
                 visible: !root.busy
-                Layout.preferredWidth: 90
+                width: Math.max(90, implicitWidth)
                 text: qsTr("Fermer")
                 onClicked: root.close()
             }
@@ -236,6 +245,7 @@ Basic.Dialog {
                         spacing: 8
                         PreferenceCheckBox {
                             objectName: "noiseProfileEnabled" + profileRow.index
+                            HelpTip { text: qsTr("Autorise IPR à utiliser ce profil pour les RAW compatibles.") }
                             checked: profileRow.modelData.enabled
                             textColor: root.preferences.theme.text
                             text: qsTr("%1 — %2 — ISO %3").arg(profileRow.modelData.camera)
@@ -245,6 +255,7 @@ Basic.Dialog {
                         }
                         PreferenceButton {
                             text: qsTr("Exporter…")
+                            HelpTip { text: qsTr("Enregistre une copie JSON de ce profil de bruit local.") }
                             onClicked: {
                                 profileExportDialog.profileIndex = profileRow.index
                                 profileExportDialog.open()
@@ -252,6 +263,7 @@ Basic.Dialog {
                         }
                         PreferenceButton {
                             objectName: "removeNoiseProfile" + profileRow.index
+                            HelpTip { text: qsTr("Retire ce profil du catalogue local.") }
                             text: qsTr("Supprimer")
                             onClicked: root.service.removeProfile(profileRow.index)
                         }
@@ -266,6 +278,7 @@ Basic.Dialog {
                 }
                 PreferenceButton {
                     objectName: "importNoiseProfileButton"
+                    HelpTip { text: qsTr("Ajoute au catalogue local un profil de bruit depuis un fichier JSON.") }
                     text: qsTr("Importer un profil…")
                     enabled: root.service !== null
                     onClicked: profileImportDialog.open()
@@ -448,6 +461,16 @@ Basic.Dialog {
                                 color: root.preferences.theme.secondaryText
                                 text: root.retakeText(modelData)
                             }
+                        }
+                        TextLabel {
+                            objectName: "unevenLightNote"
+                            visible: (resultRow.modelData.unevenKept || 0) > 0
+                            Layout.fillWidth: true
+                            Layout.leftMargin: 16
+                            wrapMode: Text.WordWrap
+                            color: root.preferences.theme.secondaryText
+                            text: qsTr("Éclairage inégal sur %n paire(s) : mesure conservée, rien à refaire pour cette raison.",
+                                       "", resultRow.modelData.unevenKept || 0)
                         }
                     }
                 }
