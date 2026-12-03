@@ -516,3 +516,20 @@ composante quelconque reste visible au proxy. Le repli à pleine
 définition s'applique si la boîte du proxy est entièrement vide.
 Un masque disjoint ou un contour fin peut donc être effacé
 partiellement en export. [Preuve du cas limite](../raw/retouch-sparse-edge-v001-20261203T191811Z.json)
+
+### Corrections après la relecture
+
+- **Partie oubliée à l'export : corrigé.** Les parties d'une zone qui tombent entre les pixels de l'aperçu,
+  comme un point ou un fil d'un pixel, sont cherchées séparément à pleine résolution. Sur le cas reproduit
+  ci-dessus, le détail passe de 0,90 à 0,18, la valeur du fond
+  ([preuve](../raw/retouch-sparse-edge-v002-20261203T194512Z.json)). Les suppressions sur photos gardent les mêmes écarts
+  qu'avant cette correction ([preuve](../raw/retouch-preview-export-photos-v002-20261203T194512Z.json)).
+- **Objet noir laissé en place : corrigé.** Un pixel exactement noir était pris pour un pixel vide. Un texte noir
+  sur un JPEG ne s'effaçait donc pas. Les pixels sans photo sont maintenant reconnus par la transparence de
+  l'image source et par la portée du cadre de création. Sur six RAW, avec les noirs à 0, −50 et −100, aucun
+  pixel n'est exactement noir après les tons : ce défaut touchait surtout les images déjà développées.
+- **Reste visible au ras d'un masque sans marge** : les pixels de l'aperçu à cheval sur le bord de l'objet en
+  gardent une partie, à l'aperçu comme à l'export. La marge par défaut d'une sélection d'objet (0,3 % du grand
+  côté) les couvre.
+
+Les tests `whatThePreviewMissesIsRemovedToo` et `emptyZonesAreRespected` couvrent ces cas.
