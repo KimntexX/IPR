@@ -109,7 +109,7 @@ int main(int argc, char **argv)
         changed.lensProfile = missing;
         changed.engineVersion = QStringLiteral("older");
         const RawSelection::Choice choice = RawSelection::fromSaved(changed);
-        if (!check(choice.warning.contains(QStringLiteral("LCP")) &&
+        if (!check(choice.warning.contains(QStringLiteral("objectif enregistré manque")) &&
                        choice.warning.contains(QStringLiteral("Repli automatique")) &&
                        choice.warning.contains(QStringLiteral("moteur")),
                    "a missing lens profile, a changed profile and another engine are reported")) return 1;

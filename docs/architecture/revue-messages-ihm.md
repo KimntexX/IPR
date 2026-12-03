@@ -11,6 +11,21 @@ Première passe statique sur les erreurs, avertissements, refus et états visibl
 - **Ouverture.** Indiquer si l’aperçu du boîtier est déjà visible et quel développement se poursuit. Si une modification RAW échoue, dire quel rendu reste affiché.
 - **Export et assemblage.** Nommer l’étape et préciser la cause exploitable, comme le manque d’espace dans le dossier temporaire.
 
+## Application — 3 décembre 2026
+
+Les principes ci-dessus ont été validés par l'utilisateur le 3 décembre, et les 108 réécritures
+appliquées sur `dev` (branche `patch_messages`). Les textes ont été retrouvés par leur contenu, car
+le découpage d'`ImageEditor` et P5 les avaient déplacés depuis `708137c`. Trois propositions ont été
+adaptées à la forme actuelle du texte :
+
+- l'infobulle de l'histogramme garde son retour à la ligne initial ;
+- l'avertissement du profil d'objectif garde son espace finale, car ces avertissements se suivent ;
+- la note sur le boîtier non qualifié garde le renvoi vers *Préférences → Qualifier le bruit d'un boîtier…*.
+
+Pour les lignes « détail au journal », `UserMessage::logged` écrit le texte technique d'origine
+dans le journal et renvoie la phrase traduite. L'anglais de ces phrases suit le vocabulaire
+de la traduction de Codex (P5).
+
 ## Messages composés à l’exécution
 
 Préférences RAW, Masques, Retouche, Assemblage et le bandeau d’ouverture affichent aussi des motifs transmis par le moteur. Afficher une phrase traduisible liée à l’opération et conserver le diagnostic détaillé dans le journal. Vérifier en particulier les chemins de refus ONNX Runtime, LibRaw et Qt. Les dialogues natifs de l’OS suivent la langue du système.

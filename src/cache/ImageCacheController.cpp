@@ -111,7 +111,7 @@ struct ImageCacheController::Worker : QObject {
             if ((front.cancel && front.cancel->load()) || !stats.memory.valid) {
                 ++stats.denied;
                 fulfil(front.promise, {{}, 0, stats.memory.valid
-                    ? QCoreApplication::translate("ImageCacheController", "Chargement annulé.")
+                    ? QCoreApplication::translate("ImageCacheController", "Ouverture annulée.")
                     : QCoreApplication::translate("ImageCacheController", "Mémoire système illisible : traitement refusé par précaution.")});
                 waiting.pop_front();
                 continue;
@@ -149,7 +149,7 @@ struct ImageCacheController::Worker : QObject {
     }
     void abort() {
         for (auto &request : waiting)
-            fulfil(request.promise, {{}, 0, QCoreApplication::translate("ImageCacheController", "Chargement annulé.")});
+            fulfil(request.promise, {{}, 0, QCoreApplication::translate("ImageCacheController", "Ouverture annulée.")});
         stats.denied += waiting.size();
         waiting.clear();
         publish();
