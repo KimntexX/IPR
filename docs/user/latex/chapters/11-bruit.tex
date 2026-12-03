@@ -27,6 +27,36 @@ développée en signé.
 Le débruitage par U-Net est une commande distincte décrite dans le chapitre
 \emph{Débruitage et sélection assistés par IA}.
 
+\section{Qualifier le bruit d’un boîtier}
+\label{sect:qualifier-bruit}
+Dans le menu \emph{Préférences}, choisir \emph{Qualifier le bruit d’un
+boîtier…}. Utiliser un dossier par boîtier et par mode RAW. Les RAW et
+C-RAW se qualifient séparément. Pour chaque ISO, la fenêtre recommande
+huit noirs à 1/200 s, bouchon fermé, et huit niveaux d’aplat sur trépied.
+Photographier deux fois chaque niveau à ouverture fixe, en faisant varier
+la vitesse sous un éclairage continu. IPR demande six niveaux utilisables
+pour l’ajustement et vérifie séparément le niveau réservé.
+
+Choisir le dossier de la séance et vérifier les ISO prêts dans le plan.
+Lancer \emph{Mesurer et qualifier}. IPR mesure le bruit du capteur et
+contrôle la loi sur des prises réservées. Les résultats distinguent les
+ISO qualifiés des refus et indiquent les paires à refaire. Un avertissement
+\emph{Éclairage inégal} signale une variation dans le cadre. IPR conserve
+la mesure si les autres contrôles passent.
+
+\emph{Enregistrer le profil local} rend les ISO qualifiés disponibles
+sur cette installation d’IPR pour le boîtier et le mode RAW concernés.
+Ils peuvent servir au débruitage, à l’empilement et à la fusion HDR.
+En l’absence de loi pour un ISO, IPR estime le bruit sur chaque photo.
+\emph{Exporter le rapport…} conserve les résultats de la séance.
+\emph{Exporter la contribution…} crée un JSON à partager si on le souhaite.
+
+Si une erreur interrompt la lecture ou la mesure, la fenêtre redevient
+utilisable et indique le problème. Après une erreur de lecture, choisir
+à nouveau le dossier. Après une erreur de mesure, relancer
+\emph{Mesurer et qualifier} depuis le plan. Si le message signale un
+manque de mémoire, fermer d’autres applications avant de recommencer.
+
 \section{Méthode d’utilisation}
 Corriger d’abord l’exposition utile et examiner une zone sombre relativement
 uniforme, puis une zone texturée. Augmenter progressivement la réduction
