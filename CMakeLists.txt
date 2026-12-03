@@ -533,6 +533,9 @@ if(BUILD_TESTING AND IPR_ENABLE_LIBRAW AND LIBRAW_INCLUDE_DIR AND LIBRAW_LIBRARY
     target_link_libraries(demosaicProbe PRIVATE iprEngine)
     add_executable(openingLatencyProbe EXCLUDE_FROM_ALL tests/opening_latency_probe.cpp)
     target_link_libraries(openingLatencyProbe PRIVATE iprEngine)
+    # A slider step to its preview, in the real editor (manual, not in CTest).
+    add_executable(editLatencyProbe EXCLUDE_FROM_ALL tests/edit_latency_probe.cpp)
+    target_link_libraries(editLatencyProbe PRIVATE iprEngine)
     # Adaptive preview, step 1: cost of the zoom's full-resolution render (manual, not in CTest).
     add_executable(detailRenderProbe EXCLUDE_FROM_ALL tests/detail_render_probe.cpp)
     target_link_libraries(detailRenderProbe PRIVATE iprEngine)
@@ -705,6 +708,8 @@ if(BUILD_TESTING)
         target_link_libraries(iprRetouchGeometryAudit PRIVATE psapi)
     endif()
     set_tests_properties(retouchTests PROPERTIES LABELS "unit;retouch" TIMEOUT 120)
+    ipr_add_test(editorPreviewParityTests tests/editor_preview_parity_test.cpp)
+    set_tests_properties(editorPreviewParityTests PROPERTIES LABELS "unit;pipeline;editor" TIMEOUT 300)
     ipr_add_test(editorRetouchTests tests/editor_retouch_test.cpp)
     set_tests_properties(editorRetouchTests PROPERTIES LABELS "unit;retouch" TIMEOUT 180)
     ipr_add_test(panoramaTests tests/panorama_test.cpp)
