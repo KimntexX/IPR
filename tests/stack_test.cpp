@@ -738,7 +738,7 @@ void spool()
     check(!good.read(small.size(), ipr::Depth::U8, 1, 5, 3, band), "rows beyond the image are refused");
 #ifdef Q_OS_LINUX
     FrameSpool full(QStringLiteral("/dev/full"));
-    check(!full.write(small, written), "a full disk shows even for what fits in the buffer");
+    check(!full.write(small, written) && written == 120, "a full disk shows even for what fits in the buffer, and counts nothing");
 #endif
     FrameSpool nowhere(QDir(root.path()).filePath(QStringLiteral("absent/file")));
     check(!nowhere.write(small, written), "a file that cannot be created is refused");
