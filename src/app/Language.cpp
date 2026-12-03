@@ -71,9 +71,10 @@ bool LanguageSwitcher::apply(const QString &language, QQmlEngine *engine)
     } else {
         qWarning().noquote() << "IPR language | no translation for" << language;
     }
-    // Qt's own texts (standard buttons, dialogs), beside the executable or in Qt's folder.
+    // Qt's own texts (key names, standard buttons, dialogs): the qt_<language> catalogue that
+    // windeployqt puts beside the executable, or the one of Qt's folder.
     auto qt = std::make_unique<QTranslator>();
-    const QString name = QStringLiteral("qtbase_%1").arg(language);
+    const QString name = QStringLiteral("qt_%1").arg(language);
     if (qt->load(name, QDir(QCoreApplication::applicationDirPath()).filePath(QStringLiteral("translations"))) ||
         qt->load(name, QLibraryInfo::path(QLibraryInfo::TranslationsPath))) {
         QCoreApplication::installTranslator(qt.get());
