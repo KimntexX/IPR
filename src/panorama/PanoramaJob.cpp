@@ -185,7 +185,7 @@ Result run(const Request &request)
         finer[size_t(index)] = perceptualCopy(frame.cameraRgb, finerScale);
         auto spool = std::make_unique<FrameSpool>(scratch.filePath(QStringLiteral("%1.source").arg(index)));
         if (!spool->write(frame.cameraRgb, result.scratchBytes)) {
-            result.error = QCoreApplication::translate("PanoramaJob", "Écriture impossible dans le dossier tampon (disque plein ?).");
+            result.error = QCoreApplication::translate("PanoramaJob", "IPR ne peut pas écrire dans le dossier temporaire. Vérifiez l’espace libre.");
             return result;
         }
         sources[size_t(index)] = std::move(spool);
@@ -326,7 +326,7 @@ Result run(const Request &request)
         auto colourSpool = std::make_unique<FrameSpool>(scratch.filePath(QStringLiteral("%1.warped").arg(member)));
         auto validSpool = std::make_unique<FrameSpool>(scratch.filePath(QStringLiteral("%1.valid").arg(member)));
         if (!colourSpool->write(warped, result.scratchBytes) || !validSpool->write(valid, result.scratchBytes)) {
-            result.error = QCoreApplication::translate("PanoramaJob", "Écriture impossible dans le dossier tampon (disque plein ?).");
+            result.error = QCoreApplication::translate("PanoramaJob", "IPR ne peut pas écrire dans le dossier temporaire. Vérifiez l’espace libre.");
             return result;
         }
         warpedColour.push_back(std::move(colourSpool));

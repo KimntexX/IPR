@@ -469,7 +469,7 @@ int main(int argc, char **argv)
         QObject::connect(&empty, &ImageEditor::errorReported, &empty, [&] { ++emptyErrors; });
         empty.geometryControls()->proposeStraightening(QStringLiteral("level"));
         if (!check(emptyErrors == 1, "without a photo: reported")) return 1;
-        if (!check(empty.statusMessage().contains(QStringLiteral("aucune proposition")), "and it says so")) return 1;
+        if (!check(empty.statusMessage().contains(QStringLiteral("Attendez la fin du chargement")), "and it says so")) return 1;
         empty.exportImage(QUrl::fromLocalFile(QStringLiteral("x.png")), QStringLiteral("PNG"), 90);
         if (!check(emptyErrors == 2, "an export without a photo is reported")) return 1;
     }
@@ -484,7 +484,7 @@ int main(int argc, char **argv)
     if (!check(settled(editor), "the proposal renders")) return 1;
     if (!check(std::abs(editor.geometryControls()->values().value("rotation").toDouble() + 3.0) < 0.1, "the proposal levels it")) return 1;
     if (!check(editor.geometryControls()->values().value("scale").toInt() == 110, "the rest of the geometry stays")) return 1;
-    if (!check(editor.statusMessage().contains(QStringLiteral("Redressement proposé")), "and it says what happened")) return 1;
+    if (!check(editor.statusMessage().contains(QStringLiteral("Redressement calculé")), "and it says what happened")) return 1;
     if (!check(bytesOf(horizon) == horizonBytes, "the horizon is never written")) return 1;
     for (const char *mode : {"vertical", "full"}) {
         editor.geometryControls()->reset();

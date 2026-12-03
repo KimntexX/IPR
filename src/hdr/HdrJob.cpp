@@ -170,7 +170,7 @@ Result run(const Request &request)
         entry.noise = reference.noise;
         entry.spans.assign(size_t(size.height), ipr::Vec2i(0, size.width));
         if (!spoolFrame(entry, reference.cameraRgb)) {
-            result.error = QCoreApplication::translate("HdrJob", "Écriture impossible dans le dossier tampon (disque plein ?).");
+            result.error = QCoreApplication::translate("HdrJob", "IPR ne peut pas écrire dans le dossier temporaire. Vérifiez l’espace libre.");
             return result;
         }
         kept.push_back(std::move(entry));
@@ -241,7 +241,7 @@ Result run(const Request &request)
         entry.spans.assign(size_t(size.height), ipr::Vec2i(0, size.width));
         StackAlignment::narrowSpans(report.alignment.referenceToFrame, size, report.localLargest, entry.spans);
         if (!spoolFrame(entry, resampled.pixels)) {
-            result.error = QCoreApplication::translate("HdrJob", "Écriture impossible dans le dossier tampon (disque plein ?).");
+            result.error = QCoreApplication::translate("HdrJob", "IPR ne peut pas écrire dans le dossier temporaire. Vérifiez l’espace libre.");
             return result;
         }
         kept.push_back(std::move(entry));

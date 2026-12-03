@@ -11,7 +11,7 @@ ColumnLayout {
     // The titles of the parts in bold; their selectors and notes one tab (24 px) further.
     Label {
         Layout.fillWidth: true
-        text: qsTr("Prototype RAW : Canon EOS R6 Mark III, balance des blancs du boîtier. Les autres réglages de bruit restent disponibles.")
+        text: qsTr("Le débruitage IA travaille sur un RAW compatible avec la balance des blancs du boîtier.")
         wrapMode: Text.WordWrap
         color: root.preferences.theme.secondaryText
     }
@@ -37,10 +37,10 @@ ColumnLayout {
         Layout.fillWidth: true
         visible: root.preferences.value("neural/enabled") === true
         text: root.editor.neuralDenoiseEngine === "DirectML"
-            ? qsTr("Moteur : DirectML. L’autorisation ne traite aucune photo automatiquement.")
+            ? qsTr("Le débruitage utilise DirectML. Activez-le dans Réduction du bruit sur la photo à traiter.")
             : (root.editor.neuralDenoiseEngine === "CPU"
-               ? qsTr("Moteur CPU : traitement lent, environ 50 s pour 24 Mpx sur la machine de référence.")
-               : qsTr("Le moteur sera identifié après le premier traitement. Sans GPU, le traitement peut être long. Le modèle doit être installé."))
+               ? qsTr("Le débruitage utilise le processeur. Sur la machine de référence, une image de 24 Mpx prend environ 50 s.")
+               : qsTr("Installez le modèle pour débruiter une photo. Le panneau indique le moteur utilisé après le premier traitement."))
         wrapMode: Text.WordWrap
         color: root.preferences.theme.secondaryText
     }
@@ -68,13 +68,13 @@ ColumnLayout {
         visible: root.preferences.value("segmentation/enabled") === true
         text: {
             const service = root.segmentation
-            if (!service) return qsTr("Service de détection indisponible dans cette fenêtre.")
+            if (!service) return qsTr("La détection d’objets est indisponible dans cette fenêtre.")
             if (!service.available) return service.reason
             const notice = service.development ? service.reason + "\n" : ""
             if (service.engine === "DirectML")
-                return notice + qsTr("Moteur : DirectML. L’autorisation n’analyse aucune photo automatiquement.")
+                return notice + qsTr("La détection utilise DirectML. Elle démarre quand vous choisissez Objet (IA) ou Affiner.")
             if (service.engine === "CPU")
-                return notice + qsTr("Moteur CPU : environ 1 s par analyse de photo, puis quelques centièmes de seconde par geste.")
+                return notice + qsTr("La détection utilise le processeur. Le premier calcul peut prendre plus de temps que les clics suivants.")
             return notice + qsTr("Le moteur sera identifié à la première analyse. Sans GPU, l’analyse est plus lente.")
         }
         wrapMode: Text.WordWrap

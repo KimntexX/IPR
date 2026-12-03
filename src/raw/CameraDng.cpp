@@ -1,4 +1,5 @@
 #include "CameraDng.h"
+#include "UserMessage.h"
 
 #include "HalfFloat.h"
 
@@ -134,7 +135,7 @@ bool write(const Content &content, const QString &fileName, QString *error)
         return fail(error, QCoreApplication::translate("CameraDng", "Le signal à écrire est vide ou d'un type inattendu."));
     const ipr::Vec3d neutral = content.cameraNeutral;
     if (!(neutral[0] > 0.0 && neutral[1] > 0.0 && neutral[2] > 0.0))
-        return fail(error, QCoreApplication::translate("CameraDng", "La balance des blancs du signal est inconnue."));
+        return fail(error, UserMessage::logged(QCoreApplication::translate("CameraDng", "IPR ne peut pas lire ou écrire ce DNG. Les détails sont dans le journal."), "La balance des blancs du signal est inconnue."));
     if (std::all_of(content.colorMatrix.begin(), content.colorMatrix.end(), [](double v) { return v == 0.0; }))
         return fail(error, QCoreApplication::translate("CameraDng", "La matrice couleur du boîtier est inconnue."));
 
@@ -185,7 +186,7 @@ bool write(const Content &content, const QString &fileName, QString *error)
         TIFFSetField(tiff, TIFFTAG_BASELINEEXPOSURE, baselineExposure) == 1 &&
         TIFFSetField(tiff, TIFFTAG_CALIBRATIONILLUMINANT1, content.illuminant) == 1;
     if (!configured)
-        return fail(error, QCoreApplication::translate("CameraDng", "Impossible d'écrire les métadonnées DNG."));
+        return fail(error, UserMessage::logged(QCoreApplication::translate("CameraDng", "IPR n’a pas pu enregistrer le fichier. Vérifiez le format et la destination. Les détails sont dans le journal."), "Impossible d'écrire les métadonnées DNG."));
 
     std::vector<uint16_t> row(size_t(content.cameraRgb.width()) * 3);
     for (int y = 0; y < content.cameraRgb.height(); ++y) {
@@ -198,7 +199,7 @@ bool write(const Content &content, const QString &fileName, QString *error)
     }
     // The directory is written at the flush: a full disk shows here, not at TIFFClose.
     if (TIFFFlush(tiff) != 1)
-        return fail(error, QCoreApplication::translate("CameraDng", "Impossible de terminer l'écriture du DNG."));
+        return fail(error, UserMessage::logged(QCoreApplication::translate("CameraDng", "IPR n’a pas pu enregistrer le fichier. Vérifiez le format et la destination. Les détails sont dans le journal."), "Impossible de terminer l'écriture du DNG."));
     return true;
 }
 
@@ -231,14 +232,14 @@ bool read(const QString &fileName, Content &content, QString *error)
         format != (integer ? SAMPLEFORMAT_UINT : SAMPLEFORMAT_IEEEFP) ||
         planar != PLANARCONFIG_CONTIG || width == 0 || height == 0 ||
         qint64(TIFFScanlineSize64(tiff)) != qint64(width) * 6)
-        return fail(error, QCoreApplication::translate("CameraDng", "Structure inattendue du fichier DNG."));
+        return fail(error, UserMessage::logged(QCoreApplication::translate("CameraDng", "IPR ne peut pas lire ou écrire ce DNG. Les détails sont dans le journal."), "Structure inattendue du fichier DNG."));
 
     const QJsonArray neutralValues = object.value(QStringLiteral("neutral")).toArray();
     const double headroom = integer ? object.value(QStringLiteral("headroom")).toDouble() : 1.0;
     const ipr::Vec3d neutral(neutralValues.at(0).toDouble(), neutralValues.at(1).toDouble(), neutralValues.at(2).toDouble());
     if (neutralValues.size() != 3 || !(neutral[0] > 0.0 && neutral[1] > 0.0 && neutral[2] > 0.0) ||
         !(headroom >= 1.0 && headroom <= integerLargestHeadroom))
-        return fail(error, QCoreApplication::translate("CameraDng", "Description invalide dans le fichier DNG."));
+        return fail(error, UserMessage::logged(QCoreApplication::translate("CameraDng", "IPR ne peut pas lire ou écrire ce DNG. Les détails sont dans le journal."), "Description invalide dans le fichier DNG."));
 
     const char *make = nullptr, *model = nullptr;
     TIFFGetField(tiff, TIFFTAG_MAKE, &make);
@@ -264,7 +265,7 @@ bool read(const QString &fileName, Content &content, QString *error)
                                 : readHalfPixels(tiff, neutral, content.cameraRgb);
     if (!pixels) {
         content.cameraRgb = {};
-        return fail(error, QCoreApplication::translate("CameraDng", "Impossible de lire les pixels du DNG."));
+        return fail(error, UserMessage::logged(QCoreApplication::translate("CameraDng", "IPR ne peut pas lire ou écrire ce DNG. Les détails sont dans le journal."), "Impossible de lire les pixels du DNG."));
     }
     return true;
 }

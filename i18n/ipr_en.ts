@@ -39,10 +39,6 @@
 <context>
     <name>AdvancedRawPreferencesPane</name>
     <message>
-        <source>Prototype RAW : Canon EOS R6 Mark III, balance des blancs du boîtier. Les autres réglages de bruit restent disponibles.</source>
-        <translation>RAW prototype for the Canon EOS R6 Mark III with as-shot white balance. The other noise controls are still available.</translation>
-    </message>
-    <message>
         <source>Intelligence artificielle — débruitage RAW</source>
         <translation>AI RAW denoising</translation>
     </message>
@@ -53,18 +49,6 @@
     <message>
         <source>Autoriser le débruitage IA (U-Net)</source>
         <translation>Enable AI denoise (U-Net)</translation>
-    </message>
-    <message>
-        <source>Moteur : DirectML. L’autorisation ne traite aucune photo automatiquement.</source>
-        <translation>Backend: DirectML. Enabling this option does not process any photos automatically.</translation>
-    </message>
-    <message>
-        <source>Moteur CPU : traitement lent, environ 50 s pour 24 Mpx sur la machine de référence.</source>
-        <translation>CPU backend: about 50 seconds for a 24 MP photo on the test machine.</translation>
-    </message>
-    <message>
-        <source>Le moteur sera identifié après le premier traitement. Sans GPU, le traitement peut être long. Le modèle doit être installé.</source>
-        <translation>The backend will be shown after the first run. Processing may take a while without a GPU. The model must be installed.</translation>
     </message>
     <message>
         <source>Intelligence artificielle — détection d’objets</source>
@@ -79,16 +63,32 @@
         <translation>Enable AI object detection</translation>
     </message>
     <message>
-        <source>Service de détection indisponible dans cette fenêtre.</source>
+        <source>Le débruitage IA travaille sur un RAW compatible avec la balance des blancs du boîtier.</source>
+        <translation>AI denoising works on a compatible RAW with the camera white balance.</translation>
+    </message>
+    <message>
+        <source>Le débruitage utilise DirectML. Activez-le dans Réduction du bruit sur la photo à traiter.</source>
+        <translation>Denoising uses DirectML. Turn it on in Noise Reduction for the photo to process.</translation>
+    </message>
+    <message>
+        <source>Le débruitage utilise le processeur. Sur la machine de référence, une image de 24 Mpx prend environ 50 s.</source>
+        <translation>Denoising uses the CPU. On the reference machine, a 24 MP image takes about 50 s.</translation>
+    </message>
+    <message>
+        <source>Installez le modèle pour débruiter une photo. Le panneau indique le moteur utilisé après le premier traitement.</source>
+        <translation>Install the model to denoise a photo. The panel shows the engine used after the first run.</translation>
+    </message>
+    <message>
+        <source>La détection d’objets est indisponible dans cette fenêtre.</source>
         <translation>Object detection is unavailable in this window.</translation>
     </message>
     <message>
-        <source>Moteur : DirectML. L’autorisation n’analyse aucune photo automatiquement.</source>
-        <translation>Backend: DirectML. Enabling this option does not analyze any photos automatically.</translation>
+        <source>La détection utilise DirectML. Elle démarre quand vous choisissez Objet (IA) ou Affiner.</source>
+        <translation>Detection uses DirectML. It starts when you choose Object (AI) or Refine.</translation>
     </message>
     <message>
-        <source>Moteur CPU : environ 1 s par analyse de photo, puis quelques centièmes de seconde par geste.</source>
-        <translation>CPU backend: about 1 second to analyze a photo, then a few hundredths of a second per gesture.</translation>
+        <source>La détection utilise le processeur. Le premier calcul peut prendre plus de temps que les clics suivants.</source>
+        <translation>Detection uses the CPU. The first run can take longer than the following clicks.</translation>
     </message>
     <message>
         <source>Le moteur sera identifié à la première analyse. Sans GPU, l’analyse est plus lente.</source>
@@ -486,8 +486,8 @@
         <translation>The image signal to write is empty or has an unexpected type.</translation>
     </message>
     <message>
-        <source>La balance des blancs du signal est inconnue.</source>
-        <translation>The signal’s white balance is unknown.</translation>
+        <source>IPR ne peut pas lire ou écrire ce DNG. Les détails sont dans le journal.</source>
+        <translation>IPR cannot read or write this DNG. The details are in the log.</translation>
     </message>
     <message>
         <source>La matrice couleur du boîtier est inconnue.</source>
@@ -498,16 +498,12 @@
         <translation>Could not create the DNG file.</translation>
     </message>
     <message>
-        <source>Impossible d&apos;écrire les métadonnées DNG.</source>
-        <translation>Could not write the DNG metadata.</translation>
+        <source>IPR n’a pas pu enregistrer le fichier. Vérifiez le format et la destination. Les détails sont dans le journal.</source>
+        <translation>IPR could not save the file. Check the format and the destination. The details are in the log.</translation>
     </message>
     <message>
         <source>Impossible d&apos;écrire les pixels DNG.</source>
         <translation>Could not write the DNG pixel data.</translation>
-    </message>
-    <message>
-        <source>Impossible de terminer l&apos;écriture du DNG.</source>
-        <translation>Could not finish writing the DNG.</translation>
     </message>
     <message>
         <source>Impossible d&apos;ouvrir le fichier DNG.</source>
@@ -517,91 +513,31 @@
         <source>Ce DNG n&apos;est pas un signal caméra écrit par IPR.</source>
         <translation>This DNG does not contain camera data written by IPR.</translation>
     </message>
-    <message>
-        <source>Structure inattendue du fichier DNG.</source>
-        <translation>Unexpected DNG file structure.</translation>
-    </message>
-    <message>
-        <source>Description invalide dans le fichier DNG.</source>
-        <translation>Invalid description in the DNG file.</translation>
-    </message>
-    <message>
-        <source>Impossible de lire les pixels du DNG.</source>
-        <translation>Could not read the DNG pixel data.</translation>
-    </message>
 </context>
 <context>
     <name>CameraProfileEngine</name>
     <message>
-        <source>En-tête TIFF/DCP incomplet.</source>
-        <translation>Incomplete TIFF/DCP header.</translation>
+        <source>IPR ne peut pas utiliser ce profil couleur. Choisissez un profil compatible avec le boîtier.</source>
+        <translation>IPR cannot use this color profile. Choose a profile that matches the camera.</translation>
     </message>
     <message>
         <source>Ordre des octets TIFF invalide.</source>
         <translation>Invalid TIFF byte order.</translation>
     </message>
     <message>
-        <source>Le fichier n&apos;est pas un profil DCP TIFF.</source>
-        <translation>The file is not a TIFF-based DCP profile.</translation>
-    </message>
-    <message>
-        <source>Répertoire TIFF DCP invalide.</source>
-        <translation>Invalid DCP TIFF directory.</translation>
-    </message>
-    <message>
-        <source>Entrée TIFF DCP tronquée.</source>
-        <translation>Truncated DCP TIFF entry.</translation>
-    </message>
-    <message>
-        <source>Énumération DCP invalide ou non prise en charge.</source>
-        <translation>Invalid or unsupported DCP enumeration value.</translation>
-    </message>
-    <message>
-        <source>Dimensions de table DCP absentes ou invalides.</source>
-        <translation>Missing or invalid DCP table dimensions.</translation>
-    </message>
-    <message>
-        <source>Impossible de construire la matrice DCP.</source>
-        <translation>Could not build the DCP matrix.</translation>
-    </message>
-    <message>
-        <source>Exposition de base caméra DCP invalide.</source>
-        <translation>Invalid DCP camera baseline exposure.</translation>
-    </message>
-    <message>
-        <source>L&apos;image caméra DCP doit être RGB flottante.</source>
-        <translation>The DCP camera image must be floating-point RGB.</translation>
-    </message>
-    <message>
-        <source>Dimensions de table DCP invalides.</source>
-        <translation>Invalid DCP table dimensions.</translation>
-    </message>
-    <message>
-        <source>Données de table DCP tronquées.</source>
-        <translation>Truncated DCP table data.</translation>
-    </message>
-    <message>
-        <source>Valeur de table DCP invalide.</source>
-        <translation>Invalid DCP table value.</translation>
-    </message>
-    <message>
-        <source>Paramètres LCP invalides ou hors limites.</source>
-        <translation>Invalid or out-of-range LCP parameters.</translation>
+        <source>IPR ne peut pas utiliser ce profil d’objectif. Vérifiez qu’il correspond à l’objectif de la photo.</source>
+        <translation>IPR cannot use this lens profile. Check that it matches the photo&apos;s lens.</translation>
     </message>
     <message>
         <source>Carte de valeurs locales incompatible avec le signal capteur.</source>
         <translation>The local value map does not match the sensor data.</translation>
     </message>
-    <message>
-        <source>L&apos;image corrigée par LCP doit être RGB flottante.</source>
-        <translation>The LCP-corrected image must be floating-point RGB.</translation>
-    </message>
 </context>
 <context>
     <name>CameraSignal</name>
     <message>
-        <source>Profil DCP absent ou incompatible avec le boîtier.</source>
-        <translation>The DCP profile is missing or incompatible with this camera.</translation>
+        <source>Choisissez un profil couleur compatible avec ce boîtier.</source>
+        <translation>Choose a color profile that matches this camera.</translation>
     </message>
     <message>
         <source>DCP %1 → Rec.2020 linéaire</source>
@@ -784,14 +720,6 @@
         <translation>The source image is empty.</translation>
     </message>
     <message>
-        <source>Impossible de convertir l&apos;image en RGBA flottant.</source>
-        <translation>Could not convert the image to floating-point RGBA.</translation>
-    </message>
-    <message>
-        <source>Impossible de convertir l&apos;image vers Rec.2020 linéaire.</source>
-        <translation>Could not convert the image to linear Rec.2020.</translation>
-    </message>
-    <message>
         <source>sRGB supposé (profil ICC absent ou invalide)</source>
         <translation>Assumed sRGB (missing or invalid ICC profile)</translation>
     </message>
@@ -800,20 +728,16 @@
         <translation>Embedded ICC profile</translation>
     </message>
     <message>
-        <source>L&apos;image source contient des valeurs non finies.</source>
-        <translation>The source image contains non-finite values.</translation>
-    </message>
-    <message>
-        <source>Les données RAW RGB linéaires sont invalides.</source>
-        <translation>The linear RAW RGB data is invalid.</translation>
-    </message>
-    <message>
         <source>RAW — sRGB linéaire</source>
         <translation>RAW — linear sRGB</translation>
     </message>
     <message>
-        <source>La conversion de sortie a produit des valeurs non finies.</source>
-        <translation>Output conversion produced non-finite values.</translation>
+        <source>IPR n’a pas pu préparer le rendu couleur de cette image. Les détails sont dans le journal.</source>
+        <translation>IPR could not prepare the color rendering of this image. The details are in the log.</translation>
+    </message>
+    <message>
+        <source>IPR n’a pas pu préparer les couleurs de cette image. Les détails sont dans le journal.</source>
+        <translation>IPR could not prepare the colors of this image. The details are in the log.</translation>
     </message>
     <message>
         <source>La balance température/nuance attend une image RGB flottante.</source>
@@ -826,18 +750,6 @@
     <message>
         <source>L&apos;image de travail est vide.</source>
         <translation>The working image is empty.</translation>
-    </message>
-    <message>
-        <source>L&apos;image de travail doit être en RGBA flottant 32 bits.</source>
-        <translation>The working image must be in 32-bit floating-point RGBA.</translation>
-    </message>
-    <message>
-        <source>L&apos;image de travail n&apos;est pas en Rec.2020 linéaire.</source>
-        <translation>The working image is not in linear Rec.2020.</translation>
-    </message>
-    <message>
-        <source>L&apos;image de travail contient des valeurs non finies.</source>
-        <translation>The working image contains non-finite values.</translation>
     </message>
     <message>
         <source>Impossible de quantifier l&apos;image de travail.</source>
@@ -971,8 +883,8 @@
 <context>
     <name>GeometryControls</name>
     <message>
-        <source>L&apos;image n&apos;est pas prête : aucune proposition.</source>
-        <translation>No correction suggested. The image is still loading.</translation>
+        <source>Attendez la fin du chargement avant de demander un redressement.</source>
+        <translation>Wait until the photo has loaded before asking for an upright correction.</translation>
     </message>
     <message>
         <source>Trop peu de lignes pour une correction aussi grande : aucune proposition.</source>
@@ -987,10 +899,10 @@
         <translation>There are too few straight lines in this photo to suggest a correction.</translation>
     </message>
     <message numerus="yes">
-        <source>Redressement proposé d&apos;après %n ligne(s) : à vérifier, il ne connaît pas la scène.</source>
+        <source>Redressement calculé à partir de %n ligne(s). Vérifiez les verticales et l’horizon.</source>
         <translation>
-            <numerusform>Suggested correction based on %n line. Check that it suits the scene.</numerusform>
-            <numerusform>Suggested correction based on %n lines. Check that it suits the scene.</numerusform>
+            <numerusform>Upright correction computed from %n line. Check the verticals and the horizon.</numerusform>
+            <numerusform>Upright correction computed from %n lines. Check the verticals and the horizon.</numerusform>
         </translation>
     </message>
 </context>
@@ -1236,8 +1148,8 @@
         <translation>Could not create the scratch folder in %1.</translation>
     </message>
     <message>
-        <source>Écriture impossible dans le dossier tampon (disque plein ?).</source>
-        <translation>Could not write to the scratch folder. The disk may be full.</translation>
+        <source>IPR ne peut pas écrire dans le dossier temporaire. Vérifiez l’espace libre.</source>
+        <translation>IPR cannot write to the temporary folder. Check the free space.</translation>
     </message>
     <message>
         <source>Image illisible.</source>
@@ -1324,13 +1236,13 @@
     </message>
     <message>
         <source>
-Repères sRGB indicatifs, pas les masques des curseurs.</source>
+Zones indicatives de l’aperçu sRGB. Chaque curseur a sa propre plage d’action.</source>
         <translation>
-Approximate sRGB ranges. The sliders use their own masks.</translation>
+Indicative zones of the sRGB preview. Each slider has its own range.</translation>
     </message>
     <message>
-        <source>Un canal de l’aperçu sRGB atteint %1. Ce n’est pas une mesure d’écrêtage du capteur RAW.</source>
-        <translation>One channel in the sRGB preview has reached %1. RAW sensor clipping is measured separately.</translation>
+        <source>Un canal de l’aperçu sRGB atteint %1. Ce repère décrit le rendu affiché.</source>
+        <translation>A channel of the sRGB preview reaches %1. This marker describes the displayed rendering.</translation>
     </message>
     <message>
         <source>Exposition %1 EV</source>
@@ -1562,8 +1474,8 @@ Approximate sRGB ranges. The sliders use their own masks.</translation>
 <context>
     <name>ImageCacheController</name>
     <message>
-        <source>Chargement annulé.</source>
-        <translation>Loading canceled.</translation>
+        <source>Ouverture annulée.</source>
+        <translation>Opening canceled.</translation>
     </message>
     <message>
         <source>Mémoire système illisible : traitement refusé par précaution.</source>
@@ -1589,10 +1501,6 @@ Approximate sRGB ranges. The sliders use their own masks.</translation>
         <translation>Images (%1)</translation>
     </message>
     <message>
-        <source>Aperçu du boîtier affiché — développement IPR en cours…</source>
-        <translation>Showing the camera preview while IPR develops the photo…</translation>
-    </message>
-    <message>
         <source>Vue Avant sans débruitage IA indisponible : %1</source>
         <translation>Before view without AI denoise unavailable: %1</translation>
     </message>
@@ -1605,20 +1513,12 @@ Approximate sRGB ranges. The sliders use their own masks.</translation>
         <translation>Waiting for memory: %1 GiB needed, %2 GiB available. Older images were unloaded. Close other apps if the wait continues.</translation>
     </message>
     <message>
-        <source>Mémoire libérée : traitement repris.</source>
-        <translation>Memory is available. Processing resumed.</translation>
-    </message>
-    <message>
         <source>ressources insuffisantes ou traitement interrompu</source>
         <translation>insufficient resources or processing interrupted</translation>
     </message>
     <message>
         <source>Vue pleine résolution indisponible : %1</source>
         <translation>Full-resolution view unavailable: %1</translation>
-    </message>
-    <message>
-        <source>Échec du rendu : ressources insuffisantes ou traitement interrompu.</source>
-        <translation>Rendering failed due to insufficient resources or an interruption.</translation>
     </message>
     <message numerus="yes">
         <source>%n retouche(s) laissée(s) sans effet : la zone est trop grande pour être reconstruite, ou sa source sort de l&apos;image.</source>
@@ -1661,10 +1561,6 @@ Approximate sRGB ranges. The sliders use their own masks.</translation>
         <translation>Export failed due to insufficient resources or an interruption.</translation>
     </message>
     <message>
-        <source>Ressources insuffisantes ou échec du décodeur.</source>
-        <translation>Insufficient resources or decoder failure.</translation>
-    </message>
-    <message>
         <source>%1 × %2 px — %3</source>
         <translation>%1 × %2 px — %3</translation>
     </message>
@@ -1689,10 +1585,6 @@ Approximate sRGB ranges. The sliders use their own masks.</translation>
         <translation>None</translation>
     </message>
     <message>
-        <source>Manifeste invalide ou supérieur à 1 Mio.</source>
-        <translation>The manifest is invalid or larger than 1 MiB.</translation>
-    </message>
-    <message>
         <source>Le dossier sélectionné n&apos;est pas un dossier local.</source>
         <translation>The selected folder is not local.</translation>
     </message>
@@ -1706,10 +1598,6 @@ Approximate sRGB ranges. The sliders use their own masks.</translation>
     <message>
         <source>Le fichier sélectionné n&apos;est pas local.</source>
         <translation>The selected file is not local.</translation>
-    </message>
-    <message>
-        <source>Le fichier sélectionné est introuvable.</source>
-        <translation>The selected file could not be found.</translation>
     </message>
     <message numerus="yes">
         <source>Application des réglages à %n image(s)…</source>
@@ -1727,8 +1615,32 @@ Approximate sRGB ranges. The sliders use their own masks.</translation>
         <translation>Unsupported export format: %1</translation>
     </message>
     <message>
-        <source>Un export est déjà en cours.</source>
-        <translation>An export is already in progress.</translation>
+        <source>Aperçu du boîtier affiché. IPR développe le RAW…</source>
+        <translation>Camera preview shown. IPR is developing the RAW…</translation>
+    </message>
+    <message>
+        <source>Mémoire libérée. IPR reprend le traitement.</source>
+        <translation>Memory freed. IPR resumes processing.</translation>
+    </message>
+    <message>
+        <source>Le rendu a été interrompu. Relancez le traitement si nécessaire.</source>
+        <translation>Rendering was interrupted. Run it again if needed.</translation>
+    </message>
+    <message>
+        <source>IPR n’a pas pu ouvrir cette photo. Le journal indique le motif.</source>
+        <translation>IPR could not open this photo. The log gives the reason.</translation>
+    </message>
+    <message>
+        <source>Choisissez un fichier de calibration valide de 1 Mio maximum.</source>
+        <translation>Choose a valid calibration file of 1 MiB at most.</translation>
+    </message>
+    <message>
+        <source>Le fichier a été déplacé ou supprimé. Choisissez-le de nouveau.</source>
+        <translation>The file was moved or deleted. Choose it again.</translation>
+    </message>
+    <message>
+        <source>Attendez la fin de l’export en cours.</source>
+        <translation>Wait until the current export finishes.</translation>
     </message>
     <message>
         <source>Export par lot : 0 / %1…</source>
@@ -1775,12 +1687,28 @@ Approximate sRGB ranges. The sliders use their own masks.</translation>
         <translation>Enable AI object detection in Preferences to select an object by clicking.</translation>
     </message>
     <message>
-        <source>Impossible d&apos;analyser l&apos;image pour la détection.</source>
-        <translation>Could not analyze the image for object detection.</translation>
+        <source>IPR n’a pas pu analyser cette photo pour créer le masque. Vous pouvez tracer la zone au pinceau.</source>
+        <translation>IPR could not analyze this photo to create the mask. You can paint the area with the brush.</translation>
     </message>
     <message>
-        <source>Le modèle de détection n&apos;a pas répondu.</source>
-        <translation>The object detection model did not respond.</translation>
+        <source>Le modèle de détection n’a proposé aucun masque. Essayez un autre clic ou utilisez le pinceau.</source>
+        <translation>The detection model proposed no mask. Try another click or use the brush.</translation>
+    </message>
+    <message>
+        <source>Choisissez une destination accessible sur cet ordinateur.</source>
+        <translation>Choose a destination this computer can reach.</translation>
+    </message>
+    <message>
+        <source>Cette photo utilise une autre version du modèle. Installez cette version ou désactivez le débruitage IA.</source>
+        <translation>This photo uses another version of the model. Install that version or turn off AI denoising.</translation>
+    </message>
+    <message>
+        <source>Ouverture de %1…</source>
+        <translation>Opening %1…</translation>
+    </message>
+    <message>
+        <source>Le rendu précédent est toujours affiché. IPR n’a pas pu appliquer le réglage RAW (%1). </source>
+        <translation>The previous rendering is still shown. IPR could not apply the RAW setting (%1). </translation>
     </message>
     <message>
         <source>Impossible d&apos;enregistrer l&apos;objet : %1</source>
@@ -1807,20 +1735,12 @@ Approximate sRGB ranges. The sliders use their own masks.</translation>
         <translation>Open an image before exporting.</translation>
     </message>
     <message>
-        <source>La destination d&apos;export doit être un fichier local.</source>
-        <translation>The export destination must be a local file.</translation>
-    </message>
-    <message>
         <source>Export en cours : reconstruction pleine résolution…</source>
         <translation>Exporting: reconstructing the full-resolution image…</translation>
     </message>
     <message>
         <source>Export en cours…</source>
         <translation>Exporting…</translation>
-    </message>
-    <message>
-        <source>Le modèle neuronal enregistré ne correspond pas au modèle installé.</source>
-        <translation>The saved neural model differs from the installed model.</translation>
     </message>
     <message>
         <source>Photo retouchée en développement standard : elle est désormais développée en signé, comme tout RAW CR2 ou CR3. Les réglages sont conservés. </source>
@@ -1839,16 +1759,8 @@ Approximate sRGB ranges. The sliders use their own masks.</translation>
         <translation>Running AI denoise…</translation>
     </message>
     <message>
-        <source>Ouverture de %1...</source>
-        <translation>Opening %1...</translation>
-    </message>
-    <message>
         <source>Mise à jour du développement RAW…</source>
         <translation>Updating RAW development…</translation>
-    </message>
-    <message>
-        <source>Modification RAW refusée : %1. Rendu précédent conservé. </source>
-        <translation>RAW change rejected: %1. The previous render was kept. </translation>
     </message>
     <message>
         <source>Échec du développement de « %1 » : %2</source>
@@ -1902,16 +1814,12 @@ Approximate sRGB ranges. The sliders use their own masks.</translation>
         <translation>Could not create the DNG file.</translation>
     </message>
     <message>
-        <source>Impossible d&apos;écrire les métadonnées DNG.</source>
-        <translation>Could not write the DNG metadata.</translation>
-    </message>
-    <message>
         <source>Impossible d&apos;écrire les pixels DNG.</source>
         <translation>Could not write the DNG pixel data.</translation>
     </message>
     <message>
-        <source>Impossible de terminer l&apos;écriture du DNG.</source>
-        <translation>Could not finish writing the DNG.</translation>
+        <source>IPR n’a pas pu enregistrer le fichier. Vérifiez le format et la destination. Les détails sont dans le journal.</source>
+        <translation>IPR could not save the file. Check the format and the destination. The details are in the log.</translation>
     </message>
     <message>
         <source>Échec de l&apos;export : aucun nom de fichier disponible.</source>
@@ -2078,16 +1986,16 @@ Approximate sRGB ranges. The sliders use their own masks.</translation>
 <context>
     <name>ImageLoading</name>
     <message>
-        <source>Le débruitage neuronal expérimental nécessite la balance des blancs du boîtier.</source>
-        <translation>Experimental neural denoising requires as-shot white balance.</translation>
+        <source>Choisissez la balance des blancs du boîtier pour utiliser le débruitage IA.</source>
+        <translation>Choose the camera white balance to use AI denoising.</translation>
     </message>
     <message>
-        <source>Le débruitage IA ne s’est pas appliqué à ce développement.</source>
-        <translation>AI denoise was not applied to this development.</translation>
+        <source>Le débruitage IA n’a pas été appliqué à cette photo. Le journal indique la cause.</source>
+        <translation>AI denoising was not applied to this photo. The log gives the cause.</translation>
     </message>
     <message>
-        <source>Chargement annulé.</source>
-        <translation>Loading canceled.</translation>
+        <source>Ouverture annulée.</source>
+        <translation>Opening canceled.</translation>
     </message>
 </context>
 <context>
@@ -2926,6 +2834,10 @@ Approximate sRGB ranges. The sliders use their own masks.</translation>
         <translation>AI denoise failed. See the log for details.</translation>
     </message>
     <message>
+        <source>Le modèle de débruitage est illisible ou incompatible. Vérifiez son installation.</source>
+        <translation>The denoising model is unreadable or incompatible. Check its installation.</translation>
+    </message>
+    <message>
         <source>Modèle de débruitage IA illisible : %1</source>
         <translation>Could not read the AI denoise model: %1</translation>
     </message>
@@ -2934,12 +2846,19 @@ Approximate sRGB ranges. The sliders use their own masks.</translation>
         <translation>AI denoise model %1 does not match its manifest. The file may be damaged or from another version.</translation>
     </message>
     <message>
-        <source>Débruitage IA indisponible à ISO %1 pour ce boîtier.</source>
-        <translation>AI denoise is unavailable at ISO %1 for this camera.</translation>
+        <source>Le débruitage IA est indisponible à ISO %1 sur ce boîtier.</source>
+        <translation>AI denoising is unavailable at ISO %1 on this camera.</translation>
     </message>
     <message>
-        <source>Débruitage IA indisponible pour ce boîtier.</source>
-        <translation>AI denoise is unavailable for this camera.</translation>
+        <source>Ce boîtier est incompatible avec le débruitage IA. Les réglages classiques restent accessibles.</source>
+        <translation>This camera is not supported by AI denoising. The classic settings remain available.</translation>
+    </message>
+</context>
+<context>
+    <name>NoiseLaw</name>
+    <message>
+        <source>IPR n’a pas pu établir une loi de bruit pour cette photo. Utilisez les réglages classiques.</source>
+        <translation>IPR could not establish a noise law for this photo. Use the classic settings.</translation>
     </message>
 </context>
 <context>
@@ -3412,8 +3331,8 @@ Approximate sRGB ranges. The sliders use their own masks.</translation>
         <translation>The focal length differs from the rest of the series.</translation>
     </message>
     <message>
-        <source>Écriture impossible dans le dossier tampon (disque plein ?).</source>
-        <translation>Could not write to the scratch folder. The disk may be full.</translation>
+        <source>IPR ne peut pas écrire dans le dossier temporaire. Vérifiez l’espace libre.</source>
+        <translation>IPR cannot write to the temporary folder. Check the free space.</translation>
     </message>
     <message>
         <source>Aucune image de la série n&apos;a pu être décodée.</source>
@@ -3677,10 +3596,6 @@ Approximate sRGB ranges. The sliders use their own masks.</translation>
         <translation>A decoder already exists for .%1.</translation>
     </message>
     <message>
-        <source>Chargement annulé.</source>
-        <translation>Loading canceled.</translation>
-    </message>
-    <message>
         <source>Ce format RAW n&apos;est pas pris en charge.</source>
         <translation>This RAW format is not supported.</translation>
     </message>
@@ -3717,16 +3632,20 @@ Approximate sRGB ranges. The sliders use their own masks.</translation>
         <translation>The requested profile is missing or incompatible. The profile was selected automatically.</translation>
     </message>
     <message>
-        <source>Aucune règle compatible avec ce boîtier, profil et mode capteur.</source>
-        <translation>No matching rule for this camera, profile, and sensor mode.</translation>
+        <source>Choisissez un profil couleur compatible avec ce boîtier.</source>
+        <translation>Choose a color profile that matches this camera.</translation>
+    </message>
+    <message>
+        <source>Cette installation d’IPR ne peut pas ouvrir les fichiers .%1.</source>
+        <translation>This installation of IPR cannot open .%1 files.</translation>
+    </message>
+    <message>
+        <source>IPR n’a pas pu développer ce RAW. Les détails du décodage sont dans le journal.</source>
+        <translation>IPR could not develop this RAW. The decoding details are in the log.</translation>
     </message>
     <message>
         <source>Le développement du RAW a échoué. Le détail est dans le journal.</source>
         <translation>RAW development failed. See the log for details.</translation>
-    </message>
-    <message>
-        <source>LibRaw n&apos;a pas fourni une image RGB 16 bits.</source>
-        <translation>LibRaw did not return a 16-bit RGB image.</translation>
     </message>
     <message>
         <source>Matrice couleur LibRaw → Rec.2020 linéaire</source>
@@ -3737,28 +3656,24 @@ Approximate sRGB ranges. The sliders use their own masks.</translation>
         <translation>No embedded thumbnail is available.</translation>
     </message>
     <message>
+        <source>Ouverture annulée.</source>
+        <translation>Opening canceled.</translation>
+    </message>
+    <message>
+        <source>Le développement de ce RAW est indisponible avec les réglages choisis. Les détails sont dans le journal.</source>
+        <translation>This RAW cannot be developed with the chosen settings. The details are in the log.</translation>
+    </message>
+    <message>
+        <source>Le RAW n’a pas pu être converti en image exploitable. Les détails sont dans le journal.</source>
+        <translation>The RAW could not be converted into a usable image. The details are in the log.</translation>
+    </message>
+    <message>
         <source>LibRaw a fourni une vignette non prise en charge.</source>
         <translation>LibRaw returned an unsupported thumbnail.</translation>
     </message>
     <message>
         <source>LibRaw n&apos;a pas fourni d&apos;image exploitable pour la vignette.</source>
         <translation>LibRaw did not return a usable thumbnail image.</translation>
-    </message>
-    <message>
-        <source>Un changement de profil calibré nécessite un nouveau décodage.</source>
-        <translation>Changing a calibrated profile requires decoding the RAW file again.</translation>
-    </message>
-    <message>
-        <source>Profil DCP absent ou incompatible avec le boîtier.</source>
-        <translation>The DCP profile is missing or incompatible with this camera.</translation>
-    </message>
-    <message>
-        <source>Aucun décodeur n&apos;est enregistré pour .%1.</source>
-        <translation>No decoder is registered for .%1.</translation>
-    </message>
-    <message>
-        <source>Le décodeur n&apos;a pas fourni un master Rec.2020 linéaire RGBA fini.</source>
-        <translation>The decoder did not produce a valid linear Rec.2020 RGBA working image.</translation>
     </message>
     <message>
         <source>Aucun lecteur de vignette enregistré pour .%1.</source>
@@ -3822,10 +3737,6 @@ Approximate sRGB ranges. The sliders use their own masks.</translation>
 <context>
     <name>RawSelection</name>
     <message>
-        <source>Le LCP enregistré est absent ou modifié : corrections optiques non appliquées. </source>
-        <translation>The saved LCP is missing or has changed. Lens corrections were skipped. </translation>
-    </message>
-    <message>
         <source>Une ressource enregistrée est absente ou modifiée. Repli automatique ; rendu non garanti. </source>
         <translation>A saved resource is missing or has changed. IPR used a fallback and the render may differ. </translation>
     </message>
@@ -3836,10 +3747,6 @@ Approximate sRGB ranges. The sliders use their own masks.</translation>
     <message>
         <source>Automatique (catalogue)</source>
         <translation>Auto (Catalog)</translation>
-    </message>
-    <message>
-        <source>Profil enregistré indisponible : %1</source>
-        <translation>Saved profile unavailable: %1</translation>
     </message>
     <message>
         <source>Ouvrez un RAW pour choisir son profil.</source>
@@ -3866,10 +3773,6 @@ Approximate sRGB ranges. The sliders use their own masks.</translation>
         <translation>Normalization disabled.</translation>
     </message>
     <message>
-        <source>Non appliquée : choisissez un manifeste de calibration.</source>
-        <translation>Skipped. Choose a calibration manifest.</translation>
-    </message>
-    <message>
         <source>Normalisation appliquée — blanc %1, base %2 EV.
 %3</source>
         <translation>Normalization applied — white level %1, baseline %2 EV.
@@ -3884,16 +3787,28 @@ Profile exposure compensation: %1 EV, effective baseline %2 EV.
 %3</translation>
     </message>
     <message>
-        <source>Non appliquée : désactivez la balance des blancs automatique.</source>
-        <translation>Skipped. Turn off Auto White Balance.</translation>
-    </message>
-    <message>
         <source>Normalisation non appliquée. %1</source>
         <translation>Normalization was not applied. %1</translation>
     </message>
     <message>
-        <source>Corrections optiques disponibles pour les RAW.</source>
-        <translation>Lens corrections are available for RAW files.</translation>
+        <source>Le profil d’objectif enregistré manque ou a changé. Choisissez à nouveau un profil pour appliquer les corrections optiques. </source>
+        <translation>The saved lens profile is missing or has changed. Choose a profile again to apply the lens corrections. </translation>
+    </message>
+    <message>
+        <source>IPR ne retrouve pas le profil « %1 ». Choisissez un profil dans Développement RAW.</source>
+        <translation>IPR cannot find the profile “%1”. Choose a profile in RAW Development.</translation>
+    </message>
+    <message>
+        <source>Choisissez un fichier de calibration compatible pour cette photo.</source>
+        <translation>Choose a calibration file that matches this photo.</translation>
+    </message>
+    <message>
+        <source>Choisissez la balance des blancs du boîtier pour appliquer la calibration RAW.</source>
+        <translation>Choose the camera white balance to apply the RAW calibration.</translation>
+    </message>
+    <message>
+        <source>Ouvrez un RAW compatible pour régler les corrections optiques.</source>
+        <translation>Open a compatible RAW to set the lens corrections.</translation>
     </message>
     <message>
         <source>Aucun profil LCP utilisé.</source>
@@ -3932,12 +3847,12 @@ Profile exposure compensation: %1 EV, effective baseline %2 EV.
         <translation>Chromatic aberration correction disabled.</translation>
     </message>
     <message>
-        <source>Correction chromatique latérale appliquée.</source>
-        <translation>Lateral chromatic aberration correction applied.</translation>
+        <source>La correction des franges latérales est appliquée.</source>
+        <translation>Lateral fringe correction is applied.</translation>
     </message>
     <message>
-        <source>Correction chromatique latérale non appliquée (données LCP absentes).</source>
-        <translation>Lateral chromatic aberration correction skipped because the LCP has no correction data.</translation>
+        <source>Le profil d’objectif ne fournit pas de correction des franges latérales.</source>
+        <translation>The lens profile provides no lateral fringe correction.</translation>
     </message>
 </context>
 <context>
@@ -4392,8 +4307,8 @@ Profile exposure compensation: %1 EV, effective baseline %2 EV.
         <translation>AI Denoise</translation>
     </message>
     <message>
-        <source>Boîtier non qualifié : le bruit est estimé sur la photo. Pour un débruitage IA le plus performant et fiable, une qualification du bruit du boîtier est recommandée (Préférences → Qualifier le bruit d&apos;un boîtier…).</source>
-        <translation>Camera not qualified. Noise is estimated from this photo. For more reliable AI denoise, qualify the camera’s noise in Preferences → Qualify Camera Noise….</translation>
+        <source>IPR estime le bruit à partir de cette photo. Vérifiez le rendu dans les ombres et les détails fins. Pour un résultat plus fiable, qualifiez le bruit du boîtier (Préférences → Qualifier le bruit d&apos;un boîtier…).</source>
+        <translation>IPR estimates the noise from this photo. Check the rendering in the shadows and fine details. For a more reliable result, qualify the camera noise (Preferences → Qualify Camera Noise…).</translation>
     </message>
     <message>
         <source>Dose le résultat du débruitage IA. À 0, le modèle est contourné.</source>
@@ -4768,8 +4683,8 @@ Profile exposure compensation: %1 EV, effective baseline %2 EV.
         <translation>Could not create the scratch folder in %1.</translation>
     </message>
     <message>
-        <source>Écriture impossible dans le dossier tampon (disque plein ?).</source>
-        <translation>Could not write to the scratch folder. The disk may be full.</translation>
+        <source>IPR ne peut pas écrire dans le dossier temporaire. Vérifiez l’espace libre.</source>
+        <translation>IPR cannot write to the temporary folder. Check the free space.</translation>
     </message>
     <message>
         <source>Image illisible.</source>

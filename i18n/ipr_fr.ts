@@ -14,10 +14,10 @@
 <context>
     <name>GeometryControls</name>
     <message numerus="yes">
-        <source>Redressement proposé d&apos;après %n ligne(s) : à vérifier, il ne connaît pas la scène.</source>
+        <source>Redressement calculé à partir de %n ligne(s). Vérifiez les verticales et l’horizon.</source>
         <translation>
-            <numerusform>Redressement proposé d&apos;après %n ligne : à vérifier, il ne connaît pas la scène.</numerusform>
-            <numerusform>Redressement proposé d&apos;après %n lignes : à vérifier, il ne connaît pas la scène.</numerusform>
+            <numerusform>Redressement calculé à partir de %n ligne. Vérifiez les verticales et l’horizon.</numerusform>
+            <numerusform>Redressement calculé à partir de %n lignes. Vérifiez les verticales et l’horizon.</numerusform>
         </translation>
     </message>
 </context>

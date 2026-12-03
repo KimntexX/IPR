@@ -197,7 +197,7 @@ Result run(const Request &request)
     referenceReport.used = request.mergeReference;
     referenceReport.alignment.valid = true;
     if (request.mergeReference && !spoolFrame(reference.cameraRgb)) {
-        result.error = QCoreApplication::translate("StackJob", "Écriture impossible dans le dossier tampon (disque plein ?).");
+        result.error = QCoreApplication::translate("StackJob", "IPR ne peut pas écrire dans le dossier temporaire. Vérifiez l’espace libre.");
         return result;
     }
     if (request.correctTurbulence && request.mergeReference)
@@ -265,7 +265,7 @@ Result run(const Request &request)
         }
         registered = ipr::multiplied(registered, std::vector<double>{report.gains[0], report.gains[1], report.gains[2]});
         if (!spoolFrame(registered)) {
-            result.error = QCoreApplication::translate("StackJob", "Écriture impossible dans le dossier tampon (disque plein ?).");
+            result.error = QCoreApplication::translate("StackJob", "IPR ne peut pas écrire dans le dossier temporaire. Vérifiez l’espace libre.");
             return result;
         }
         if (hasPendingView) {
