@@ -150,8 +150,7 @@ Rectangle {
                             text: index < panel.editor.imageRating ? "★" : "☆"
                             font.pixelSize: 18
                             padding: 0
-                            HelpTip { text: parent.ToolTip.text }
-                            ToolTip.text: qsTr("%1 étoile(s)").arg(index + 1)
+                            HelpTip { text: qsTr("Attribue %n étoile(s) à la photo.", "", index + 1) }
                             onClicked: panel.editor.setImageRating(
                                            panel.editor.imageRating === index + 1
                                            ? 0 : index + 1)
@@ -227,8 +226,7 @@ Rectangle {
                             Layout.preferredWidth: 20
                             Layout.preferredHeight: 20
                             padding: 0
-                            HelpTip { text: parent.ToolTip.text }
-                            ToolTip.text: modelData.name
+                            HelpTip { text: qsTr("Applique le libellé de couleur %1 à la photo.").arg(modelData.name) }
                             onClicked: panel.editor.setImageColorLabel(
                                            panel.editor.imageColorLabel === modelData.name
                                            ? "" : modelData.name)

@@ -137,6 +137,7 @@ Item {
                 title: qsTr("Orientation")
 
                 PreferenceButton {
+                    HelpTip { text: qsTr("Tourne la photo d’un quart de tour dans le sens horaire.") }
                     objectName: "geometryTurnButton"
                     text: qsTr("Pivoter de 90° à droite")
                     Layout.fillWidth: true
@@ -146,6 +147,7 @@ Item {
                 RowLayout {
                     Layout.fillWidth: true
                     PreferenceButton {
+                        HelpTip { text: qsTr("Intervertit la gauche et la droite de la photo.") }
                         objectName: "geometryMirrorHorizontalButton"
                         text: qsTr("Miroir horizontal")
                         Layout.fillWidth: true
@@ -154,6 +156,7 @@ Item {
                         onClicked: root.controls.mirror(true)
                     }
                     PreferenceButton {
+                        HelpTip { text: qsTr("Intervertit le haut et le bas de la photo.") }
                         objectName: "geometryMirrorVerticalButton"
                         text: qsTr("Miroir vertical")
                         Layout.fillWidth: true
@@ -214,6 +217,7 @@ Item {
                         color: root.secondaryTextColor
                     }
                     PreferenceComboBox {
+                        HelpTip { text: qsTr("Fixe le rapport largeur sur hauteur du cadre de recadrage.") }
                         id: ratioSelector
                         objectName: "geometryRatioSelector"
                         Layout.fillWidth: true
@@ -225,6 +229,7 @@ Item {
                     }
                 }
                 AdjustmentControl {
+                    helpText: qsTr("Déplace le bord gauche du cadre par rapport à la largeur de la photo.")
                     id: cropXControl
                     textColor: root.textColor
                     secondaryTextColor: root.secondaryTextColor
@@ -236,6 +241,7 @@ Item {
                     onValueEdited: root.sendCrop()
                 }
                 AdjustmentControl {
+                    helpText: qsTr("Déplace le bord supérieur du cadre par rapport à la hauteur de la photo.")
                     id: cropYControl
                     textColor: root.textColor
                     secondaryTextColor: root.secondaryTextColor
@@ -247,6 +253,7 @@ Item {
                     onValueEdited: root.sendCrop()
                 }
                 AdjustmentControl {
+                    helpText: qsTr("Ajuste la largeur du cadre de recadrage.")
                     id: cropWidthControl
                     textColor: root.textColor
                     secondaryTextColor: root.secondaryTextColor
@@ -260,6 +267,7 @@ Item {
                     onValueEdited: root.sendCrop()
                 }
                 AdjustmentControl {
+                    helpText: qsTr("Ajuste la hauteur du cadre de recadrage.")
                     id: cropHeightControl
                     textColor: root.textColor
                     secondaryTextColor: root.secondaryTextColor
@@ -279,6 +287,7 @@ Item {
                         .arg(Math.round(root.values.canvasHeight * root.values.cropHeight))
                 }
                 PreferenceCheckBox {
+                    HelpTip { text: qsTr("Limite le recadrage à la surface couverte par la photo.") }
                     id: constrainCheck
                     objectName: "geometryConstrainCheck"
                     text: qsTr("Contraindre à l'image")
@@ -293,6 +302,7 @@ Item {
                     text: qsTr("L'image ne couvre pas tout le cadre : ces zones restent vides, transparentes en PNG et TIFF, noires en JPEG et DNG. Recadrez ou contraignez pour les retirer.")
                 }
                 PreferenceButton {
+                    HelpTip { text: qsTr("Rétablit les réglages de recadrage.") }
                     objectName: "geometryResetCropButton"
                     text: qsTr("Réinitialiser le recadrage")
                     Layout.fillWidth: true
@@ -306,6 +316,7 @@ Item {
                 title: qsTr("Transformation")
 
                 AdjustmentControl {
+                    helpText: qsTr("Redresse une ligne inclinée, comme un horizon.")
                     id: rotationControl
                     textColor: root.textColor
                     secondaryTextColor: root.secondaryTextColor
@@ -318,6 +329,7 @@ Item {
                     onValueEdited: root.sendValue("rotation", value)
                 }
                 AdjustmentControl {
+                    helpText: qsTr("Ajuste la perspective verticale, par exemple pour redresser un bâtiment.")
                     id: verticalControl
                     textColor: root.textColor
                     secondaryTextColor: root.secondaryTextColor
@@ -329,6 +341,7 @@ Item {
                     onValueEdited: root.sendValue("vertical", value)
                 }
                 AdjustmentControl {
+                    helpText: qsTr("Ajuste la perspective horizontale pour redresser un sujet pris de côté.")
                     id: horizontalControl
                     textColor: root.textColor
                     secondaryTextColor: root.secondaryTextColor
@@ -340,6 +353,7 @@ Item {
                     onValueEdited: root.sendValue("horizontal", value)
                 }
                 AdjustmentControl {
+                    helpText: qsTr("Élargit ou resserre la photo pour ajuster les proportions.")
                     id: aspectControl
                     textColor: root.textColor
                     secondaryTextColor: root.secondaryTextColor
@@ -351,6 +365,7 @@ Item {
                     onValueEdited: root.sendValue("aspect", value)
                 }
                 AdjustmentControl {
+                    helpText: qsTr("Agrandit ou réduit la photo dans le cadre.")
                     id: scaleControl
                     textColor: root.textColor
                     secondaryTextColor: root.secondaryTextColor
@@ -363,6 +378,7 @@ Item {
                     onValueEdited: root.sendValue("scale", value)
                 }
                 AdjustmentControl {
+                    helpText: qsTr("Déplace la photo horizontalement dans le cadre.")
                     id: offsetXControl
                     textColor: root.textColor
                     secondaryTextColor: root.secondaryTextColor
@@ -374,6 +390,7 @@ Item {
                     onValueEdited: root.sendValue("offsetX", value)
                 }
                 AdjustmentControl {
+                    helpText: qsTr("Déplace la photo verticalement dans le cadre.")
                     id: offsetYControl
                     textColor: root.textColor
                     secondaryTextColor: root.secondaryTextColor
@@ -385,6 +402,7 @@ Item {
                     onValueEdited: root.sendValue("offsetY", value)
                 }
                 PreferenceCheckBox {
+                    HelpTip { text: qsTr("Garde les repères de la grille visibles pour aligner les lignes de la photo.") }
                     id: gridCheck
                     objectName: "geometryGridCheck"
                     text: qsTr("Toujours afficher la grille")
@@ -394,6 +412,7 @@ Item {
             }
 
             PreferenceButton {
+                HelpTip { text: qsTr("Rétablit l’orientation, la perspective et le recadrage de départ.") }
                 objectName: "geometryResetButton"
                 text: qsTr("Réinitialiser la géométrie")
                 Layout.fillWidth: true

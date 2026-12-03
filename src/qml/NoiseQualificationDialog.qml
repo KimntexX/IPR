@@ -125,6 +125,7 @@ Basic.Dialog {
             spacing: 8
             PreferenceButton {
                 objectName: "chooseSessionFolderButton"
+                HelpTip { text: qsTr("Choisit le dossier contenant les noirs et les aplats de la séance.") }
                 visible: root.stage === "" || root.stage === "planned"
                 text: root.stage === "" ? qsTr("Choisir le dossier de la séance…") : qsTr("Autre dossier…")
                 enabled: root.service !== null && !root.busy
@@ -132,6 +133,7 @@ Basic.Dialog {
             }
             PreferenceButton {
                 objectName: "measureSessionButton"
+                HelpTip { text: qsTr("Mesure le bruit dans les paires et vérifie la loi de bruit pour chaque ISO.") }
                 visible: root.stage === "planned"
                 text: qsTr("Mesurer et qualifier")
                 enabled: root.service !== null && root.service.plan.ready > 0
@@ -139,6 +141,7 @@ Basic.Dialog {
             }
             PreferenceButton {
                 objectName: "saveNoiseProfileButton"
+                HelpTip { text: qsTr("Enregistre localement le profil de bruit qualifié pour ce boîtier et ce mode RAW.") }
                 visible: root.stage === "measured"
                 text: root.service && root.service.result.saved ? qsTr("Profil enregistré") : qsTr("Enregistrer le profil local")
                 enabled: root.service !== null && !root.service.result.saved
@@ -147,12 +150,14 @@ Basic.Dialog {
             }
             PreferenceButton {
                 objectName: "exportNoiseReportButton"
+                HelpTip { text: qsTr("Exporte les résultats détaillés de la séance dans un rapport JSON.") }
                 visible: root.stage === "measured"
                 text: qsTr("Exporter le rapport…")
                 onClicked: reportDialog.open()
             }
             PreferenceButton {
                 objectName: "exportNoiseContributionButton"
+                HelpTip { text: qsTr("Crée un fichier JSON de contribution que vous pourrez partager.") }
                 visible: root.stage === "measured"
                 text: qsTr("Exporter la contribution…")
                 enabled: root.service !== null && root.service.result.status !== "rejected"
@@ -161,18 +166,21 @@ Basic.Dialog {
             Item { Layout.fillWidth: true }
             PreferenceButton {
                 objectName: "newSessionButton"
+                HelpTip { text: qsTr("Ferme les résultats de cette séance pour choisir un autre dossier.") }
                 visible: root.stage === "measured"
                 text: qsTr("Nouvelle séance")
                 onClicked: root.service.reset()
             }
             PreferenceButton {
                 objectName: "cancelQualificationButton"
+                HelpTip { text: qsTr("Demande l’arrêt de la lecture ou des mesures en cours.") }
                 visible: root.busy
                 text: qsTr("Annuler")
                 onClicked: root.service.cancel()
             }
             PreferenceButton {
                 objectName: "closeQualificationButton"
+                HelpTip { text: qsTr("Ferme l’assistant de qualification du bruit.") }
                 visible: !root.busy
                 Layout.preferredWidth: 90
                 text: qsTr("Fermer")
@@ -236,6 +244,7 @@ Basic.Dialog {
                         spacing: 8
                         PreferenceCheckBox {
                             objectName: "noiseProfileEnabled" + profileRow.index
+                            HelpTip { text: qsTr("Autorise IPR à utiliser ce profil pour les RAW compatibles.") }
                             checked: profileRow.modelData.enabled
                             textColor: root.preferences.theme.text
                             text: qsTr("%1 — %2 — ISO %3").arg(profileRow.modelData.camera)
@@ -245,6 +254,7 @@ Basic.Dialog {
                         }
                         PreferenceButton {
                             text: qsTr("Exporter…")
+                            HelpTip { text: qsTr("Enregistre une copie JSON de ce profil de bruit local.") }
                             onClicked: {
                                 profileExportDialog.profileIndex = profileRow.index
                                 profileExportDialog.open()
@@ -252,6 +262,7 @@ Basic.Dialog {
                         }
                         PreferenceButton {
                             objectName: "removeNoiseProfile" + profileRow.index
+                            HelpTip { text: qsTr("Retire ce profil du catalogue local.") }
                             text: qsTr("Supprimer")
                             onClicked: root.service.removeProfile(profileRow.index)
                         }
@@ -266,6 +277,7 @@ Basic.Dialog {
                 }
                 PreferenceButton {
                     objectName: "importNoiseProfileButton"
+                    HelpTip { text: qsTr("Ajoute au catalogue local un profil de bruit depuis un fichier JSON.") }
                     text: qsTr("Importer un profil…")
                     enabled: root.service !== null
                     onClicked: profileImportDialog.open()

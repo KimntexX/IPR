@@ -144,6 +144,7 @@ ColumnLayout {
     }
 
     AdjustmentControl {
+        helpText: qsTr("Déplace la teinte des pixels de la famille de couleurs sélectionnée.")
         id: hueControl
         trackColors: root.track(0)
         Layout.fillWidth: true
@@ -156,6 +157,7 @@ ColumnLayout {
     }
 
     AdjustmentControl {
+        helpText: qsTr("Ajuste l’intensité de la famille de couleurs sélectionnée.")
         id: saturationControl
         trackColors: root.track(1)
         Layout.fillWidth: true
@@ -168,6 +170,7 @@ ColumnLayout {
     }
 
     AdjustmentControl {
+        helpText: qsTr("Éclaircit ou assombrit la famille de couleurs sélectionnée.")
         id: luminanceControl
         trackColors: root.track(2)
         Layout.fillWidth: true

@@ -109,6 +109,7 @@ ColumnLayout {
                     // Shows the shortcut; clicked, it takes the next combination typed.
                     PreferenceButton {
                         id: field
+                        HelpTip { text: qsTr("Cliquez puis tapez la combinaison de touches voulue. Échap annule la saisie.") }
                         objectName: "shortcut_" + row.modelData.id
                         Layout.preferredWidth: 170
                         enabled: root.preferences.writable
@@ -139,7 +140,7 @@ ColumnLayout {
                         Layout.preferredWidth: 32
                         text: "✕"
                         Accessible.name: qsTr("Effacer le raccourci")
-                        HelpTip { text: qsTr("Effacer le raccourci") }
+                        HelpTip { text: qsTr("Retire le raccourci de cette commande.") }
                         enabled: root.preferences.writable && row.sequence.length > 0
                         onClicked: root.assign(row.modelData.id, "")
                     }
@@ -148,7 +149,7 @@ ColumnLayout {
                         Layout.preferredWidth: 32
                         text: "↺"
                         Accessible.name: qsTr("Raccourci par défaut")
-                        HelpTip { text: qsTr("Raccourci par défaut") }
+                        HelpTip { text: qsTr("Rétablit le raccourci clavier d’origine de cette commande.") }
                         enabled: root.preferences.writable
                         onClicked: {
                             root.notice = ""
