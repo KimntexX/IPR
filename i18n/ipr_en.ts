@@ -2,14 +2,6 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="en" sourcelanguage="fr">
 <context>
-    <name>ActionMenuItem</name>
-    <message>
-        <source>Maj</source>
-        <extracomment>The Shift key, as printed on a French keyboard.</extracomment>
-        <translation>Shift</translation>
-    </message>
-</context>
-<context>
     <name>AdjustmentControl</name>
     <message>
         <source>Réinitialiser %1</source>
@@ -182,6 +174,18 @@
     <message>
         <source>Quitter</source>
         <translation>Quit</translation>
+    </message>
+    <message>
+        <source>Informations de l&apos;image</source>
+        <translation>Image Info</translation>
+    </message>
+    <message>
+        <source>Histogramme</source>
+        <translation>Histogram</translation>
+    </message>
+    <message>
+        <source>Ruban des vignettes</source>
+        <translation>Filmstrip</translation>
     </message>
 </context>
 <context>
@@ -1947,18 +1951,6 @@ Approximate sRGB ranges. The sliders use their own masks.</translation>
         <translation>View</translation>
     </message>
     <message>
-        <source>Informations de l&apos;image</source>
-        <translation>Image Info</translation>
-    </message>
-    <message>
-        <source>Histogramme</source>
-        <translation>Histogram</translation>
-    </message>
-    <message>
-        <source>Ruban des vignettes</source>
-        <translation>Filmstrip</translation>
-    </message>
-    <message>
         <source>Préférences</source>
         <translation>Preferences</translation>
     </message>
@@ -2950,6 +2942,10 @@ Approximate sRGB ranges. The sliders use their own masks.</translation>
         <translation>Advanced RAW</translation>
     </message>
     <message>
+        <source>Raccourcis</source>
+        <translation>Shortcuts</translation>
+    </message>
+    <message>
         <source>Préférences en lecture seule : format invalide, plus récent ou fichier inaccessible.</source>
         <translation>Preferences are read-only. The file is invalid, uses a newer format, or is inaccessible.</translation>
     </message>
@@ -3710,6 +3706,149 @@ Profile exposure compensation: %1 EV, effective baseline %2 EV.
     <message>
         <source>Au moins un réglage numérique diffère de sa valeur de réinitialisation</source>
         <translation>At least one numeric setting differs from its reset value</translation>
+    </message>
+</context>
+<context>
+    <name>ShortcutsPreferencesPane</name>
+    <message>
+        <source>Fichier</source>
+        <translation>File</translation>
+    </message>
+    <message>
+        <source>Ouvrir une image…</source>
+        <translation>Open Image…</translation>
+    </message>
+    <message>
+        <source>Ouvrir un dossier…</source>
+        <translation>Open Folder…</translation>
+    </message>
+    <message>
+        <source>Enregistrer les réglages</source>
+        <translation>Save Edits</translation>
+    </message>
+    <message>
+        <source>Exporter…</source>
+        <translation>Export…</translation>
+    </message>
+    <message>
+        <source>Exporter la sélection…</source>
+        <translation>Export Selected…</translation>
+    </message>
+    <message>
+        <source>Dupliquer le fichier et ses réglages</source>
+        <translation>Duplicate File and Edits</translation>
+    </message>
+    <message>
+        <source>Quitter</source>
+        <translation>Quit</translation>
+    </message>
+    <message>
+        <source>Édition</source>
+        <translation>Edit</translation>
+    </message>
+    <message>
+        <source>Annuler</source>
+        <translation>Undo</translation>
+    </message>
+    <message>
+        <source>Rétablir</source>
+        <translation>Redo</translation>
+    </message>
+    <message>
+        <source>Copier les paramètres</source>
+        <translation>Copy Settings</translation>
+    </message>
+    <message>
+        <source>Coller les paramètres</source>
+        <translation>Paste Settings</translation>
+    </message>
+    <message>
+        <source>Appliquer les réglages à la sélection</source>
+        <translation>Apply Settings to Selected</translation>
+    </message>
+    <message>
+        <source>Réinitialiser les retouches…</source>
+        <translation>Reset Edits…</translation>
+    </message>
+    <message>
+        <source>Affichage</source>
+        <translation>View</translation>
+    </message>
+    <message>
+        <source>Informations de l&apos;image</source>
+        <translation>Image Info</translation>
+    </message>
+    <message>
+        <source>Histogramme</source>
+        <translation>Histogram</translation>
+    </message>
+    <message>
+        <source>Ruban des vignettes</source>
+        <translation>Filmstrip</translation>
+    </message>
+    <message>
+        <source>Vue de l&apos;image</source>
+        <translation>Image View</translation>
+    </message>
+    <message>
+        <source>Zoom avant</source>
+        <translation>Zoom In</translation>
+    </message>
+    <message>
+        <source>Zoom arrière</source>
+        <translation>Zoom Out</translation>
+    </message>
+    <message>
+        <source>Ajuster à la fenêtre</source>
+        <translation>Fit to Window</translation>
+    </message>
+    <message>
+        <source>Taille réelle (100 %)</source>
+        <translation>Actual Size (100%)</translation>
+    </message>
+    <message>
+        <source>Comparer avant / après</source>
+        <translation>Compare Before / After</translation>
+    </message>
+    <message>
+        <source>Préférences</source>
+        <translation>Preferences</translation>
+    </message>
+    <message>
+        <source>Interface et développement RAW…</source>
+        <translation>Interface and RAW Development…</translation>
+    </message>
+    <message>
+        <source>Qualifier le bruit d&apos;un boîtier…</source>
+        <translation>Qualify Camera Noise…</translation>
+    </message>
+    <message>
+        <source>Ce raccourci n&apos;est pas valable.</source>
+        <translation>This shortcut is not valid.</translation>
+    </message>
+    <message>
+        <source>%1 est déjà attribué à « %2 ».</source>
+        <translation>%1 is already assigned to “%2”.</translation>
+    </message>
+    <message>
+        <source>Cliquez sur le raccourci d&apos;une commande puis tapez la nouvelle combinaison ; Échap annule.</source>
+        <translation>Click a command&apos;s shortcut, then type the new combination; Esc cancels.</translation>
+    </message>
+    <message>
+        <source>Tapez la combinaison…</source>
+        <translation>Type the combination…</translation>
+    </message>
+    <message>
+        <source>Effacer le raccourci</source>
+        <translation>Clear Shortcut</translation>
+    </message>
+    <message>
+        <source>Raccourci par défaut</source>
+        <translation>Default Shortcut</translation>
+    </message>
+    <message>
+        <source>Le raccourci par défaut est déjà attribué à une autre commande.</source>
+        <translation>The default shortcut is already assigned to another command.</translation>
     </message>
 </context>
 <context>

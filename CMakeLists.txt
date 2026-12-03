@@ -267,6 +267,7 @@ set(IPR_QML_FILES
         src/qml/ConfirmationFooter.qml
     src/qml/RawCalibrationModule.qml
     src/qml/PreferencesDialog.qml
+    src/qml/ShortcutsPreferencesPane.qml
     src/qml/NoiseQualificationDialog.qml
     src/qml/PreferenceButton.qml
     src/qml/CommandErrorPopup.qml
