@@ -11,6 +11,7 @@
 #include <QVariantMap>
 
 #include <atomic>
+#include <exception>
 #include <functional>
 #include <optional>
 #include <vector>
@@ -84,6 +85,8 @@ private:
     void setStage(const QString &stage, const QString &message);
     void setProgress(double progress);
     void post(std::function<void()> work);
+    static QString failureMessage(const std::exception_ptr &failure);
+    void start(std::function<void()> work, const QString &stageAfterFailure);
     bool writeFile(const QUrl &file, const QByteArray &data);
 
     NoiseAssistant::Read m_read;

@@ -3185,6 +3185,14 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
 <context>
     <name>NoiseQualificationService</name>
     <message>
+        <source>Mémoire insuffisante pour le moment : fermez d&apos;autres applications, puis recommencez.</source>
+        <translation>Not enough memory right now. Close other apps and try again.</translation>
+    </message>
+    <message>
+        <source>L&apos;opération s&apos;est arrêtée sur une erreur. Rien n&apos;a été enregistré : vous pouvez recommencer.</source>
+        <translation>The operation stopped on an error. Nothing was saved: you can try again.</translation>
+    </message>
+    <message>
         <source>Lecture des RAW de la séance…</source>
         <translation>Reading RAW files in the session…</translation>
     </message>

@@ -708,6 +708,9 @@ Conventions de lecture et de mesure
   de 5 % entre quadrants est un avertissement : l'assistant compte, sous
   chaque ISO, les paires mesurées malgré un éclairage inégal, et le
   signale à côté de la cause pour une paire refusée.
+- Une erreur interne pendant la lecture ou la mesure, par exemple un manque
+  de mémoire, rend la main à l'étape précédente avec un message. Rien n'est
+  enregistré et la séance peut être relancée.
 - Le planificateur lit au plus quatre RAW à la fois, et la moitié des
   cœurs au plus. La mesure lit les paires une à une.
 
