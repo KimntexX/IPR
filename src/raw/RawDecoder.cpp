@@ -1019,14 +1019,12 @@ void registerBuiltInHandlers()
             const auto raw = std::make_unique<LibRaw>();
             if (openRaw(*raw, path) != LIBRAW_SUCCESS) return std::nullopt;
             return estimateWhiteBalanceKelvin(*raw);
-        }, developThumbnailWithLibRaw, [](const QString &path) -> std::optional<std::pair<QString, QString>> {
-            const auto raw = std::make_unique<LibRaw>();
-            if (openRaw(*raw, path) != LIBRAW_SUCCESS) return std::nullopt;
-            const auto &names = raw->imgdata.idata;
-            return std::make_pair(QString::fromLocal8Bit(names.make).trimmed(), QString::fromLocal8Bit(names.model).trimmed());
-        }};
-    if (!addFormatHandler({QStringLiteral("cr2")}, decodeCr2, &error, format) ||
-        !addFormatHandler({QStringLiteral("cr3")}, decodeCr3, &error, format) ||
+        }, developThumbnailWithLibRaw};
+    // IPR develops the Canon mosaics itself, signed (P6); the DNG of other cameras stays standard.
+    FormatOptions canon = format;
+    canon.signedDevelopment = true;
+    if (!addFormatHandler({QStringLiteral("cr2")}, decodeCr2, &error, canon) ||
+        !addFormatHandler({QStringLiteral("cr3")}, decodeCr3, &error, canon) ||
         !addFormatHandler({QStringLiteral("dng")},
                           [](const QString &file, const Options &options, ImageMetadata *metadata, QString *message) {
                               return CameraDng::isCameraDng(file) ? decodeCameraDng(file, options, metadata, message)
@@ -1264,20 +1262,15 @@ std::optional<std::array<qint64, 2>> exifRational(double value)
     return std::array<qint64, 2>{tenths / common, 10 / common};
 }
 
-std::optional<std::pair<QString, QString>> cameraIdentity(const QString &fileName)
+bool developsSigned(const QString &fileName)
 {
     ensureBuiltInHandlers();
-    std::function<std::optional<std::pair<QString, QString>>(const QString &)> read;
-    {
-        auto &store = registry();
-        QMutexLocker lock(&store.mutex);
-        for (const auto &handler : store.handlers) {
-            if (handler.extensions.contains(QFileInfo(fileName).suffix().toLower())) {
-                read = handler.options.cameraIdentity; break;
-            }
-        }
-    }
-    return read ? read(fileName) : std::nullopt;
+    auto &store = registry();
+    QMutexLocker lock(&store.mutex);
+    for (const auto &handler : store.handlers)
+        if (handler.extensions.contains(QFileInfo(fileName).suffix().toLower()))
+            return handler.options.signedDevelopment;
+    return false;
 }
 
 std::optional<SensorReading> readSensor(const QString &fileName, QString *error)

@@ -548,7 +548,7 @@ private:
     ImageImport::Capabilities m_importCapabilities;
     QStringList m_importWarnings;
     RawSelection::Choice m_raw;   // the RAW development chosen for the open photo
-    bool m_denoiseBeforeProfile = false;   // signed development, chosen by camera at each opening
+    bool m_denoiseBeforeProfile = false;   // signed development, chosen by format at each opening
     bool m_neuralAllowed = false;
     bool m_neuralReload = false;
     bool m_neuralApplied = false;

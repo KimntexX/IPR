@@ -60,8 +60,7 @@ QString defaultManifest()
 
 bool signedDevelopment(const QString &path)
 {
-    const auto camera = RawDecoder::cameraIdentity(path);
-    return camera && RawNormalization::knowsCamera(defaultManifest(), camera->first, camera->second);
+    return RawDecoder::developsSigned(path);
 }
 
 QString manifest(const Choice &choice)

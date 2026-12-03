@@ -15,7 +15,6 @@
 #include <functional>
 #include <memory>
 #include <optional>
-#include <utility>
 
 namespace RawDecoder {
 
@@ -87,8 +86,8 @@ struct FormatOptions
     std::function<std::optional<double>(const QString &)> asShotWhiteBalanceKelvin;
     // For a file without an embedded preview: a quick development of its sensor data.
     ThumbnailFunction developedThumbnail;
-    // The camera's make and model, read without decoding the pixels.
-    std::function<std::optional<std::pair<QString, QString>>(const QString &)> cameraIdentity;
+    // IPR develops the mosaics of this format signed, keeping the signal below black (P6).
+    bool signedDevelopment = false;
 };
 
 bool registerFormatHandler(const QStringList &extensions,
@@ -112,9 +111,8 @@ QImage developThumbnail(const QString &fileName,
                         const QSize &maximumSize,
                         QString *error = nullptr);
 
-// The make and model a RAW declares, read from its metadata without decoding it; empty for a
-// format without a RAW decoder or a file it cannot open.
-std::optional<std::pair<QString, QString>> cameraIdentity(const QString &fileName);
+// True for a file whose format IPR develops signed: the Canon CR2 and CR3 RAW (P6).
+bool developsSigned(const QString &fileName);
 
 // A RAW read for the camera qualification: the visible mosaic as IPR's development reads it (the
 // optical black reading applied, nothing developed) and the capture settings a session pairs on.

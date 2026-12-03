@@ -1,5 +1,4 @@
 #include "RawSelection.h"
-#include "RawNormalization.h"
 
 #include "Sidecar.h"
 
@@ -162,14 +161,13 @@ int main(int argc, char **argv)
                        options.normalizationManifest.isEmpty() && !options.signedDevelopment &&
                        !RawSelection::signedDevelopment(photo),
                    "a saved choice is read back")) return 1;
-        // The cameras developed signed are those the shipped manifest characterizes.
-        const QString shipped = RawSelection::defaultManifest();
-        if (!check(RawNormalization::knowsCamera(shipped, QStringLiteral("Canon"), QStringLiteral("EOS R6 Mark III")) &&
-                       RawNormalization::knowsCamera(shipped, QStringLiteral(" canon "), QStringLiteral("eos 60d")) &&
-                       !RawNormalization::knowsCamera(shipped, QStringLiteral("Canon"), QStringLiteral("EOS 5D")) &&
-                       !RawNormalization::knowsCamera(shipped, QString(), QStringLiteral("EOS 60D")) &&
-                       !RawNormalization::knowsCamera(QString(), QStringLiteral("Canon"), QStringLiteral("EOS 60D")),
-                   "the shipped manifest names the cameras developed signed")) return 1;
+        // The Canon CR2 and CR3 are developed signed, whatever their case; other formats standard.
+        if (!check(RawSelection::signedDevelopment(QStringLiteral("a/IMG_1.CR2")) &&
+                       RawSelection::signedDevelopment(QStringLiteral("6V1A0001.cr3")) &&
+                       !RawSelection::signedDevelopment(QStringLiteral("scan.dng")) &&
+                       !RawSelection::signedDevelopment(QStringLiteral("photo.jpg")) &&
+                       !RawSelection::signedDevelopment(QStringLiteral("no-extension")),
+                   "the CR2 and CR3 are developed signed")) return 1;
         document.raw.profileSha256 = lensSha;
         if (!check(Sidecar::write(photo, document), "sidecar rewritten")) return 1;
         RawSelection::optionsForFile(photo, &automatic, &key);

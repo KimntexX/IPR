@@ -39,9 +39,6 @@ struct Calibration
 std::optional<Calibration> resolve(const QString &manifestPath,
                                    const Context &context, QString *reason = nullptr);
 QString cacheToken(const QString &manifestPath);
-// True when the manifest characterizes this camera: IPR's development of it is validated, and a
-// photo of it is developed signed (P6). Make and model compare trimmed, without case.
-bool knowsCamera(const QString &manifestPath, const QString &make, const QString &model);
 }
 
 #endif // IPR_RAW_RAWNORMALIZATION_H

@@ -1660,7 +1660,7 @@ void ImageEditor::restoreRecipe(const std::optional<QCborMap> &recipe)
     const QCborMap before = RecipeCodec::encodeRaw(development);
     if (!recipe || !RecipeCodec::decodeRecipe(*recipe, restored, development))
         return;
-    // The development mode follows the camera, whatever the step recorded (P6).
+    // The development mode follows the format, whatever the step recorded (P6).
     if (!development.developmentMode.isEmpty())
         development.developmentMode = m_denoiseBeforeProfile ? EditRecipe::SignedDevelopment
                                                              : EditRecipe::StandardDevelopment;
@@ -2684,7 +2684,7 @@ void ImageEditor::beginLoad(const QString &fileName, const QString &extension,
         if (!m_currentCacheKey.isEmpty() && !m_original.isNull())
             m_decodedImageCache.insert(m_currentCacheKey, retainedCurrentEntry());
         m_raw = {};
-        // The development follows the camera (P6): signed when IPR validated its development.
+        // The development follows the format (P6): signed for a Canon CR2 or CR3 RAW.
         m_denoiseBeforeProfile = RawSelection::signedDevelopment(fileName);
         if (const std::optional<Sidecar::Document> saved = Sidecar::read(fileName)) {
             const RawDevelopment &raw = saved->raw;
@@ -2695,8 +2695,8 @@ void ImageEditor::beginLoad(const QString &fileName, const QString &extension,
             if (!raw.developmentMode.isEmpty() &&
                 (raw.developmentMode == EditRecipe::SignedDevelopment) != m_denoiseBeforeProfile)
                 m_raw.warning += m_denoiseBeforeProfile
-                    ? tr("Photo retouchée en développement standard : elle est désormais développée en signé, comme toute photo de ce boîtier. Les réglages sont conservés. ")
-                    : tr("Photo retouchée en développement signé : elle est désormais développée en standard, comme toute photo de ce boîtier. Les réglages sont conservés. ");
+                    ? tr("Photo retouchée en développement standard : elle est désormais développée en signé, comme tout RAW CR2 ou CR3. Les réglages sont conservés. ")
+                    : tr("Photo retouchée en développement signé : elle est désormais développée en standard, comme tout fichier de ce format. Les réglages sont conservés. ");
         }
     } else if (!m_currentCacheKey.isEmpty()) {
         m_decodedImageCache.insert(m_currentCacheKey, retainedCurrentEntry());
