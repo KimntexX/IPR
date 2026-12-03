@@ -5,6 +5,7 @@
 #include "Filters.h"
 #include "Pixels.h"
 #include "Parallel.h"
+#include "Resize.h"
 
 #include <QStringLiteral>
 #include <QVariantMap>
@@ -21,7 +22,7 @@ constexpr int mostOperations = 1000;
 constexpr int mostStrokesPerOperation = 2000;
 constexpr int mostPointsPerStroke = 20000;
 constexpr float zoneEdge = 0.02f;          // coverage from which a pixel counts as in the zone
-constexpr int previewLongSide = 2048;      // a fill searches at this scale, so that preview and export agree
+constexpr int previewLongSide = 2048;      // the preview's (RenderChain::editProxy): a fill searches there, at any resolution
 constexpr double contextOfZone = 1.0;      // around a zone, what it is invented from: this many of its sides
 constexpr int smallestContext = 48;        // pixels
 constexpr double healBlurOfZone = 0.35;    // of a zone's long side: how slowly a heal's level varies
@@ -61,29 +62,78 @@ void blendIn(ipr::Image &rgb, const ipr::Image &zone, const ipr::Recti &area, co
     }
 }
 
-bool removeZone(ipr::Image &rgb, const ipr::Image &zone, const ipr::Recti &box, float opacity)
+// A zone, what it is invented from, and which of those pixels are real.
+struct Removal
+{
+    ipr::Recti area;
+    ipr::Image region;
+    ipr::Image known;
+};
+
+ipr::Recti removalArea(const ipr::Recti &box, const ipr::Size &image)
 {
     const int reach = std::max(smallestContext, int(contextOfZone * std::max(box.width, box.height)));
-    const ipr::Recti area = ipr::Recti(box.x - reach, box.y - reach, box.width + 2 * reach, box.height + 2 * reach) &
-                          ipr::Recti(0, 0, rgb.width(), rgb.height());
-    ipr::Image region = rgb.copy(area);
-    ipr::Image known = ipr::Image::create(area.size(), ipr::Depth::U8, 1);
+    return ipr::Recti(box.x - reach, box.y - reach, box.width + 2 * reach, box.height + 2 * reach) &
+           ipr::Recti(0, 0, image.width, image.height);
+}
+
+// region: the image over the area. zone: the coverage of the whole image.
+Removal removalOf(const ipr::Image &zone, const ipr::Recti &area, ipr::Image region)
+{
+    Removal removal{area, std::move(region), ipr::Image::create(area.size(), ipr::Depth::U8, 1)};
     for (int y = 0; y < area.height; ++y) {
         const float *weight = zone.row<float>(y + area.y) + area.x;
-        const ipr::Vec3f *pixel = region.row<ipr::Vec3f>(y);
-        std::uint8_t *out = known.mutableRow<std::uint8_t>(y);
+        const ipr::Vec3f *pixel = removal.region.row<ipr::Vec3f>(y);
+        std::uint8_t *out = removal.known.mutableRow<std::uint8_t>(y);
         for (int x = 0; x < area.width; ++x)
             out[x] = weight[x] > zoneEdge || emptyPixel(pixel[x]) ? 0 : 255;
     }
+    return removal;
+}
+
+// The search on the image's own pixels.
+bool searched(Removal &removal, const ipr::Recti &box, PanoramaFill::Places *places)
+{
     PanoramaFill::Options options;
-    // The same search at any resolution: an export does not find something else than its preview.
-    const double toPreview = std::min(1.0, double(previewLongSide) / std::max(rgb.width(), rgb.height()));
-    options.workingSide = std::max(64, int(std::ceil(std::max(area.width, area.height) * toPreview)));
+    options.workingSide = std::max({64, removal.area.width, removal.area.height});
     options.transitionPixels = std::max(4, std::min(box.width, box.height) / 3);
-    const PanoramaFill::Report report = PanoramaFill::fill(region, known, options);
-    if (report.outcome != PanoramaFill::Outcome::Filled)
+    return PanoramaFill::fill(removal.region, removal.known, options, {}, {}, places).outcome == PanoramaFill::Outcome::Filled;
+}
+
+bool removeZone(ipr::Image &rgb, const ipr::Image &zone, const ipr::Recti &box, const Operation &operation)
+{
+    const double toPreview = double(previewLongSide) / std::max(rgb.width(), rgb.height());
+    if (toPreview < 1.0) {
+        // Larger than the preview: the preview decides, on the same pixels as it has, and this
+        // resolution adds the fine detail of the places the preview took.
+        const ipr::Size preview(std::max(1, int(std::lround(rgb.width() * toPreview))),
+                                std::max(1, int(std::lround(rgb.height() * toPreview))));
+        const ipr::Image previewZone = coverage(operation, preview);
+        const ipr::Recti previewBox = zoneOf(previewZone);
+        if (!previewBox.empty()) {
+            const ipr::Recti cells = removalArea(previewBox, preview);
+            const ipr::Recti area = ipr::resizeRegionSource(rgb.size(), preview, cells, ipr::Interpolation::Area);
+            Removal whole = removalOf(zone, area, rgb.copy(area));
+            ipr::Image reduced = ipr::Image::create(cells.size(), ipr::Depth::F32, 3);
+            ipr::resizeRegionInto(whole.region, ipr::Point2i(area.x, area.y), rgb.size(), reduced, ipr::Point2i(cells.x, cells.y),
+                                  preview, ipr::Interpolation::Area);
+            Removal seen = removalOf(previewZone, cells, std::move(reduced));
+            PanoramaFill::Places places;
+            const PanoramaFill::Placement placement{double(preview.width) / rgb.width(), double(preview.height) / rgb.height(),
+                                                    ipr::Point2i(area.x, area.y), ipr::Point2i(cells.x, cells.y)};
+            if (!searched(seen, previewBox, &places) ||
+                !PanoramaFill::fillLarger(whole.region, whole.known, seen.region, seen.known, places, placement))
+                return false;
+            blendIn(rgb, zone, area, whole.region, operation.opacity);
+            return true;
+        }
+        // A speck the preview does not show: this resolution decides.
+    }
+    const ipr::Recti area = removalArea(box, rgb.size());
+    Removal removal = removalOf(zone, area, rgb.copy(area));
+    if (!searched(removal, box, nullptr))
         return false;
-    blendIn(rgb, zone, area, region, opacity);
+    blendIn(rgb, zone, area, removal.region, operation.opacity);
     return true;
 }
 
@@ -416,7 +466,7 @@ int apply(ipr::Image &rgb, const Operations &operations)
         const ipr::Recti box = zoneOf(zone);
         if (box.empty())
             continue;
-        const bool done = operation.kind == Kind::Remove ? removeZone(rgb, zone, box, operation.opacity)
+        const bool done = operation.kind == Kind::Remove ? removeZone(rgb, zone, box, operation)
                                                          : copyZone(rgb, zone, box, operation);
         if (!done)
             ++notDone;

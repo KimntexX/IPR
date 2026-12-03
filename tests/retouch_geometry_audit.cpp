@@ -1,6 +1,9 @@
 #include "Retouch.h"
 #include "Geometry.h"
+#include "Filters.h"
 #include "Pixels.h"
+#include "RawDecoder.h"
+#include "RenderChain.h"
 #include "Resize.h"
 #include "SystemMemory.h"
 
@@ -9,6 +12,7 @@
 #include <QDateTime>
 #include <QElapsedTimer>
 #include <QFile>
+#include <QFileInfo>
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
@@ -134,12 +138,146 @@ QJsonArray mean(const std::array<double,3> &sum, qint64 count)
     for (double value:sum) result.append(count ? QJsonValue(value/double(count)) : QJsonValue(QJsonValue::Null));
     return result;
 }
+
+// --- Removals on real photos: the preview's zone against the export's, reduced to its size ---
+
+ipr::Image rgbOf(const ipr::Image &rgba)
+{
+    ipr::Image rgb = ipr::Image::create(rgba.size(), ipr::Depth::F32, 3);
+    for (int y = 0; y < rgb.height(); ++y) {
+        const float *in = rgba.row<float>(y);
+        auto *out = rgb.mutableRow<ipr::Vec3f>(y);
+        for (int x = 0; x < rgb.width(); ++x)
+            out[x] = {in[4 * x], in[4 * x + 1], in[4 * x + 2]};
+    }
+    return rgb;
+}
+
+double displayLevel(float linear)
+{
+    const double v = std::clamp(double(linear), 0.0, 1.0);
+    return 255.0 * (v <= 0.0031308 ? 12.92 * v : 1.055 * std::pow(v, 1.0 / 2.4) - 0.055);
+}
+
+// Mean difference in display levels over the zone, and 95th percentile of the pixels.
+QJsonObject levelGap(const ipr::Image &a, const ipr::Image &b, const ipr::Image &zone)
+{
+    std::vector<double> gaps;
+    double sum = 0.0;
+    for (int y = 0; y < a.height(); ++y) {
+        const auto *left = a.row<ipr::Vec3f>(y), *right = b.row<ipr::Vec3f>(y);
+        const float *weight = zone.row<float>(y);
+        for (int x = 0; x < a.width(); ++x) {
+            if (weight[x] <= 0.5f) continue;
+            double gap = 0.0;
+            for (int c = 0; c < 3; ++c) gap += std::abs(displayLevel(left[x][c]) - displayLevel(right[x][c])) / 3.0;
+            gaps.push_back(gap);
+            sum += gap;
+        }
+    }
+    if (gaps.empty()) return {{"pixels", 0}};
+    const auto p95 = gaps.begin() + std::ptrdiff_t(0.95 * double(gaps.size() - 1));
+    std::nth_element(gaps.begin(), p95, gaps.end());
+    return {{"pixels", double(gaps.size())}, {"mean_levels", sum / double(gaps.size())}, {"p95_levels", *p95}};
+}
+
+// Root mean square of what a blur of 1.5 pixels removes, luminance, display levels: the fine detail.
+double fineDetail(const ipr::Image &rgb, const ipr::Image &zone, bool inside)
+{
+    ipr::Image luminance = ipr::Image::create(rgb.size(), ipr::Depth::F32, 1);
+    for (int y = 0; y < rgb.height(); ++y) {
+        const auto *in = rgb.row<ipr::Vec3f>(y);
+        float *out = luminance.mutableRow<float>(y);
+        for (int x = 0; x < rgb.width(); ++x)
+            out[x] = float(displayLevel(0.2627f * in[x][0] + 0.6780f * in[x][1] + 0.0593f * in[x][2]));
+    }
+    const ipr::Image blurred = ipr::gaussianBlurred(luminance, 1.5, ipr::BlurBorder::LastPixel);
+    double sum = 0.0;
+    qint64 count = 0;
+    for (int y = 0; y < rgb.height(); ++y) {
+        const float *value = luminance.row<float>(y), *slow = blurred.row<float>(y), *weight = zone.row<float>(y);
+        for (int x = 0; x < rgb.width(); ++x) {
+            if (inside ? weight[x] <= 0.5f : weight[x] > 0.0f) continue;
+            sum += double(value[x] - slow[x]) * double(value[x] - slow[x]);
+            ++count;
+        }
+    }
+    return count ? std::sqrt(sum / double(count)) : 0.0;
+}
+
+ipr::Recti around(const ipr::Image &zone, int margin)
+{
+    int left = zone.width(), top = zone.height(), right = -1, bottom = -1;
+    for (int y = 0; y < zone.height(); ++y)
+        for (int x = 0; x < zone.width(); ++x)
+            if (zone.row<float>(y)[x] > 0.0f) {
+                left = std::min(left, x); right = std::max(right, x);
+                top = std::min(top, y); bottom = y;
+            }
+    return ipr::Recti(left - margin, top - margin, right - left + 1 + 2 * margin, bottom - top + 1 + 2 * margin) &
+           ipr::Recti(0, 0, zone.width(), zone.height());
+}
+
+int photos(const QStringList &files, const QString &output)
+{
+    QJsonArray records;
+    for (const QString &file : files) {
+        const auto master = RawDecoder::decode(file);
+        if (master.isNull()) { std::cerr << "Cannot decode " << file.toStdString() << '\n'; return 1; }
+        const auto proxy = RenderChain::editProxy(master);
+        const ipr::Image full = rgbOf(master.linearRgba), reduced = rgbOf(proxy.linearRgba);
+        for (const float radius : {0.004f, 0.015f, 0.04f}) {   // of the long side: a dust spot, an object, a large zone
+            for (int place = 0; place < 8; ++place) {
+                Retouch::Operation operation;
+                LocalAdjustments::BrushStroke stroke;
+                stroke.size = radius;
+                stroke.feather = 0.2f;
+                const float x = 0.14f + 0.24f * float(place % 4), y = place < 4 ? 0.3f : 0.7f;
+                stroke.points = {{x - radius / 2, y}, {x + radius / 2, y + radius / 3}};
+                operation.strokes.push_back(stroke);
+                ipr::Image preview = reduced.clone(), exported = full.clone();
+                QElapsedTimer timer;
+                timer.start();
+                const int smallFailures = Retouch::apply(preview, {operation});
+                const double smallMs = double(timer.nsecsElapsed()) / 1e6;
+                timer.restart();
+                const int fullFailures = Retouch::apply(exported, {operation});
+                const double fullMs = double(timer.nsecsElapsed()) / 1e6;
+                const ipr::Image zone = Retouch::coverage(operation, reduced.size());
+                const ipr::Image fullZone = Retouch::coverage(operation, full.size());
+                const ipr::Recti window = around(fullZone, 64);
+                QJsonObject record{{"photo", QFileInfo(file).fileName()}, {"radius_long_side", double(radius)}, {"place", place},
+                                   {"preview_not_done", smallFailures}, {"export_not_done", fullFailures},
+                                   {"preview_apply_ms", smallMs}, {"export_apply_ms", fullMs},
+                                   {"gap", levelGap(preview, ipr::resized(exported, preview.size(), ipr::Interpolation::Area), zone)},
+                                   {"export_fine_detail", fineDetail(exported.copy(window), fullZone.copy(window), true)},
+                                   {"surrounding_fine_detail", fineDetail(full.copy(window), fullZone.copy(window), false)}};
+                records.append(record);
+            }
+        }
+        std::cout << QFileInfo(file).fileName().toStdString() << std::endl;
+    }
+    const QJsonObject proof{{"schema_version", 1}, {"data_version", "v001"}, {"campaign", "retouch-preview-export-photos"},
+        {"created_utc", QDateTime::currentDateTimeUtc().toString(Qt::ISODateWithMs)},
+        {"candidate_commit", gitOutput({"rev-parse", "HEAD"})}, {"candidate_dirty", !gitOutput({"status", "--porcelain"}).isEmpty()},
+        {"method", "Removal of 8 places by 3 brush radii per photo, neutral RAW development. The zone of the 2048-pixel preview against "
+                   "the whole-resolution one reduced by area to the same size, mean over RGB of the sRGB-encoded absolute difference "
+                   "(coverage > 0.5). Fine detail: RMS of what a Gaussian blur of 1.5 pixels removes, at whole resolution."},
+        {"records", records}};
+    QFile out(output);
+    const auto bytes = QJsonDocument(proof).toJson(QJsonDocument::Indented);
+    return out.open(QIODevice::NewOnly | QIODevice::WriteOnly) && out.write(bytes) == bytes.size() ? 0 : 1;
+}
 } // namespace
 
 int main(int argc, char **argv)
 {
     QCoreApplication app(argc,argv);
-    if (argc!=2) { std::cerr << "Usage: iprRetouchGeometryAudit OUTPUT.json\n"; return 2; }
+    if (argc > 3 && app.arguments()[1] == QStringLiteral("photos")) {
+        try { return photos(app.arguments().mid(3), app.arguments()[2]); }
+        catch (const std::exception &error) { std::cerr << error.what() << '\n'; return 1; }
+    }
+    if (argc!=2) { std::cerr << "Usage: iprRetouchGeometryAudit OUTPUT.json | photos OUTPUT.json RAW...\n"; return 2; }
     const QString output=QString::fromLocal8Bit(argv[1]);
     if (QFile::exists(output)) { std::cerr << "Evidence already exists\n"; return 2; }
     try {

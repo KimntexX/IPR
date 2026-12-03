@@ -137,6 +137,65 @@ void previewAndExportAgree()
           "the export finds what the preview shows");
 }
 
+void theExportFollowsThePreview()
+{
+    // A camera's size, whose reduction to the preview is no whole number, and a texture as large as
+    // the patches: two searches would invent two different ones.
+    const ipr::Size size(3480, 2320);
+    ipr::Image scene = ipr::Image::create(size, ipr::Depth::F32, 3);
+    std::mt19937 random(21);
+    std::normal_distribution<float> gaussian(0.0f, 1.0f);
+    ipr::Image blobs = ipr::Image::create(ipr::Size(size.width / 12, size.height / 12), ipr::Depth::F32, 1);
+    for (int y = 0; y < blobs.height(); ++y)
+        for (int x = 0; x < blobs.width(); ++x)
+            imagetest::at<float>(blobs, y, x) = gaussian(random);
+    const ipr::Image texture = ipr::resized(blobs, size, ipr::Interpolation::Linear);
+    for (int y = 0; y < size.height; ++y)
+        for (int x = 0; x < size.width; ++x) {
+            const float level = 0.3f + 0.06f * imagetest::at<float>(texture, y, x) + 0.01f * gaussian(random);
+            imagetest::at<ipr::Vec3f>(scene, y, x) = ipr::Vec3f(0.9f * level, level, 0.8f * level);
+        }
+    const ipr::Size preview(2048, 1365);
+    const ipr::Image smallScene = ipr::resized(scene, preview, ipr::Interpolation::Area);
+    for (const float radius : {0.006f, 0.03f}) {
+        const Operations operations{dot(Kind::Remove, 0.4f, 0.55f, radius)};
+        ipr::Image exported = scene.clone(), shown = smallScene.clone();
+        check(Retouch::apply(exported, operations) == 0 && Retouch::apply(shown, operations) == 0, "a camera's size is retouched");
+        check(largestChangeOutside(scene, exported, Retouch::coverage(operations[0], size)) == 0.0, "the export changes only its zone");
+        const ipr::Image reduced = ipr::resized(exported, preview, ipr::Interpolation::Area);
+        const ipr::Image zone = Retouch::coverage(operations[0], preview);
+        double gap = 0.0, count = 0.0, fine = 0.0, fineCount = 0.0;
+        for (int y = 0; y < preview.height; ++y)
+            for (int x = 0; x < preview.width; ++x)
+                if (imagetest::at<float>(zone, y, x) > 0.5f) {
+                    gap += std::abs(double(imagetest::at<ipr::Vec3f>(reduced, y, x)[1]) - double(imagetest::at<ipr::Vec3f>(shown, y, x)[1]));
+                    count += 1.0;
+                }
+        check(count > 100.0 && gap / count < 0.004, "the export shows the preview's texture");
+        // And it has the fine grain the preview cannot hold.
+        const ipr::Image green = ipr::channel(exported, 1);
+        const ipr::Image grain = imagetest::absoluteDifference(green, ipr::gaussianBlurred(green, 1.5));
+        const ipr::Image whole = Retouch::coverage(operations[0], size);
+        for (int y = 0; y < size.height; ++y)
+            for (int x = 0; x < size.width; ++x)
+                if (imagetest::at<float>(whole, y, x) > 0.5f) {
+                    fine += double(imagetest::at<float>(grain, y, x));
+                    fineCount += 1.0;
+                }
+        check(fine / std::max(1.0, fineCount) > 0.0035, "the export keeps the fine grain");
+        std::cout << "preview and export, radius " << radius << ": " << gap / std::max(1.0, count) << ", grain "
+                  << fine / std::max(1.0, fineCount) << std::endl;
+    }
+    // A speck the preview does not hold is still removed from the export.
+    const Operations speck{dot(Kind::Remove, 0.50003f, 0.50002f, 0.0005f)};
+    ipr::Image dusty = scene.clone();
+    imagetest::at<ipr::Vec3f>(dusty, 1160, 1740) = ipr::Vec3f(1.0f, 1.0f, 1.0f);
+    const ipr::Image before = dusty.clone();
+    check(Retouch::apply(dusty, speck) == 0, "a speck is removed");
+    check(imagetest::at<ipr::Vec3f>(dusty, 1160, 1740)[1] < 0.7f, "a speck is gone");
+    check(largestChangeOutside(before, dusty, Retouch::coverage(speck[0], size)) == 0.0, "and nothing else changes");
+}
+
 void cloneAndHeal()
 {
     const ipr::Size size(600, 400);
@@ -436,6 +495,7 @@ int main(int argc, char **argv)
     geometryFollowing();
     removingAnObject();
     previewAndExportAgree();
+    theExportFollowsThePreview();
     cloneAndHeal();
     aSourceIsSuggested();
     emptyZonesAreRespected();
