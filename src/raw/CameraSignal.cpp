@@ -41,7 +41,7 @@ ColorPipeline::WorkingImage render(Source &&source, const QString &profile,
 {
     if (!validate(source, error)) return {};
     if (!CameraProfileEngine::dcpMatchesCamera(profile, source.cameraMake, source.cameraModel)) {
-        if (error) *error = QCoreApplication::translate("CameraSignal", "Profil DCP absent ou incompatible avec le boîtier.");
+        if (error) *error = QCoreApplication::translate("CameraSignal", "Choisissez un profil couleur compatible avec ce boîtier.");
         return {};
     }
     auto context = std::make_shared<CameraProfileEngine::DcpWorkingContext>();

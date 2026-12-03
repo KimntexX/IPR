@@ -367,7 +367,7 @@ int main(int argc,char **argv)
         if (!write(neutral,"broken DCP")) return 1;
         fast.setCameraProfile(neutral);
         if (!check(settle(fast) && fast.selectedCameraProfile() == alternate &&
-                   fastProvider.image() == edited && fast.rawDevelopmentStatus().contains("refusée"),
+                   fastProvider.image() == edited && fast.rawDevelopmentStatus().contains("pas pu appliquer le réglage RAW"),
                    "failed profile edit rolls back recipe and pixels")) return 1;
         fast.loadImage(QUrl::fromLocalFile(fastOther));
         fast.loadImage(QUrl::fromLocalFile(fastRaw));
@@ -435,7 +435,7 @@ int main(int argc,char **argv)
         ImageProvider p;
         ImageEditor optics(&p, nullptr, nullptr, controlledMemory);
         optics.loadImage(QUrl::fromLocalFile(opticRaw));
-        if (!check(settle(optics) && optics.rawDevelopmentStatus().contains("LCP enregistré est absent ou modifié") &&
+        if (!check(settle(optics) && optics.rawDevelopmentStatus().contains("objectif enregistré manque ou a changé") &&
                    optics.opticalDevelopmentStatus().contains("Aucun profil LCP"),
                    "modified LCP warns and never silently substitutes bytes")) return 1;
     }
@@ -444,7 +444,7 @@ int main(int argc,char **argv)
         ImageProvider p;
         ImageEditor optics(&p, nullptr, nullptr, controlledMemory);
         optics.loadImage(QUrl::fromLocalFile(opticRaw));
-        if (!check(settle(optics) && optics.rawDevelopmentStatus().contains("LCP enregistré est absent ou modifié"),
+        if (!check(settle(optics) && optics.rawDevelopmentStatus().contains("objectif enregistré manque ou a changé"),
                    "missing LCP keeps saved fingerprint and warning")) return 1;
     }
     std::cout << "RAW recipe v6, optics, restart, fingerprints, profile-only processing and rollback passed\n";

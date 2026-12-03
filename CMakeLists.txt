@@ -55,6 +55,8 @@ set(IPR_ENGINE_SOURCES
     src/cache/RenderStageCache.cpp
     src/tasks/TaskRunner.h
     src/tasks/TaskRunner.cpp
+    src/core/UserMessage.h
+    src/core/UserMessage.cpp
     src/core/ColorPipeline.h
     src/core/ImageMetadata.h
     src/core/ImageImporter.h

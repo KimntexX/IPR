@@ -107,7 +107,7 @@ void GeometryControls::proposeStraightening(const QString &mode)
     else if (mode != QStringLiteral("level")) return;
     const ColorPipeline::WorkingImage &source = m_host.previewSource();
     if (source.isNull()) {
-        m_host.reportError(tr("L'image n'est pas prête : aucune proposition."));
+        m_host.reportError(tr("Attendez la fin du chargement avant de demander un redressement."));
         return;
     }
     const Geometry::Settings current = m_host.recipe().geometry;
@@ -128,6 +128,6 @@ void GeometryControls::proposeStraightening(const QString &mode)
         return;
     }
     m_host.commitGeometry(Straightening::applied(current, proposal));
-    m_host.reportStatus(tr("Redressement proposé d'après %n ligne(s) : à vérifier, il ne connaît pas la scène.", nullptr,
+    m_host.reportStatus(tr("Redressement calculé à partir de %n ligne(s). Vérifiez les verticales et l’horizon.", nullptr,
                            proposal.supportingLines));
 }
