@@ -566,7 +566,7 @@ Le test de dossier vérifie l'empreinte sur les octets source et le traitement
 d'un RAW illisible. Le lecteur cède au rapport uniquement les empreintes
 calculées. Un fichier inaccessible avant hachage doit être signalé localement.
 
-### Mesure d'une paire de mosaïques — 1er décembre 2026
+### Mesure d'une paire de mosaïques — 1er et 3 décembre 2026
 
 La [référence Python](../../../tests/noise_bench/paired_cfa.py) reçoit deux
 mosaïques visibles Bayer U16 de mêmes dimensions, dans l'orientation du
@@ -595,18 +595,20 @@ plan sont réservés aux aplats.
 
 1. Sur la zone centrale, calculer `s_A = moyenne(A)`, `s_B = moyenne(B)`
    et `s = (s_A+s_B)/2`. Les deux signaux doivent être strictement positifs.
-   Refuser une dérive `|s_A−s_B|/s > 0,01`. Aucun recalage d'intensité
-   n'est appliqué aux prises.
 2. Couper la zone centrale au milieu de chaque axe, à l'entier inférieur
    depuis son bord haut et gauche. Pour les quatre quadrants, mesurer
-   la moyenne de `M` avant tout retrait de plan. Refuser si l'écart
-   entre la plus forte et la plus faible dépasse `0,05 × s`.
-3. Parcourir les tuiles non chevauchantes de **64 × 64 cellules par site**
+   la moyenne de `M` avant tout retrait de plan. Ajouter l'avertissement
+   `quadrant_nonuniformity` si l'écart entre la plus forte et la plus faible
+   dépasse `0,05 × s`.
+3. Refuser une dérive `|s_A−s_B|/s > 0,01`. Aucun recalage d'intensité
+   n'est appliqué aux prises. Conserver l'avertissement de quadrants en
+   cas de refus par la dérive ou par la mesure des tuiles.
+4. Parcourir les tuiles non chevauchantes de **64 × 64 cellules par site**
    depuis le coin haut gauche de la zone. Écarter les bandes incomplètes
    en bas et à droite. Rejeter une tuile dès qu'une prise contient un
    échantillon `≥ 0,95 × (blanc − noir)` après soustraction du noir.
    Refaire le contrôle de signal positif et de dérive sur chaque tuile.
-4. Ajuster sur chacune des deux cartes `M` et `D` un plan indépendant
+5. Ajuster sur chacune des deux cartes `M` et `D` un plan indépendant
    `c + p x + q y` par moindres carrés, avec les axes de la tuile centrés
    sur `31,5`. Noter `E_M` et `E_D` les sommes des résidus au carré.
    Refuser si `E_D ≤ 0` ou si `4 E_M ≥ 2 E_D`.
@@ -614,12 +616,13 @@ plan sont réservés aux aplats.
    avant retrait du plan et sa variance temporelle
    **`E_D / (2 × (4096 − 3))`**. Les trois degrés de liberté retirés
    correspondent à la constante et aux deux pentes.
-5. Si le site conserve au moins **32 tuiles**, calculer séparément
+6. Si le site conserve au moins **32 tuiles**, calculer séparément
    la médiane des signaux et la médiane des variances temporelles
    en DN². Avec un nombre pair, prendre la moyenne des deux valeurs
    centrales. Ces deux médianes et le nombre de tuiles alimentent
-   `qualify_plane`. Les seuils de 1 % et 5 % sont inclus. À 95 % du
-   signal utile ou avec un rapport de texture égal à 2, la tuile est refusée.
+   `qualify_plane`. Une dérive de 1 % passe et un écart de quadrants
+   de 5 % exactement ne déclenche aucun avertissement. À 95 % du signal
+   utile ou avec un rapport de texture égal à 2, la tuile est refusée.
 
 Une paire est exploitable si les quatre sites passent. La sortie garde le
 verdict de chaque site et remonte comme motif de la paire le premier refus
@@ -627,17 +630,21 @@ dans l'ordre CFA. Elle fournit la zone `[x,y,largeur,hauteur]` en cellules,
 les deux statistiques par site et, pour les aplats, les nombres de tuiles
 candidates, retenues et refusées par cause. En cas de refus, les deux
 statistiques du site valent `null`. Les détails de l'aplat distinguent
-`nonpositive_signal`, `mean_drift`, `quadrant_nonuniformity` et
-`insufficient_tiles`. Les codes résumés restent compatibles avec
-`noise-qualification-v1`. Une géométrie ou une représentation non admise
-donne `mosaic_unsupported`. Une table de niveaux invalide donne
-`metadata_missing`.
+`nonpositive_signal`, `mean_drift` et `insufficient_tiles`. Chaque
+site contient un tableau `warnings`, vide pour les noirs et les sites
+sans avertissement. Pour un aplat, `quadrant_nonuniformity` peut
+accompagner des mesures valides ou un motif de refus. Les codes résumés
+restent compatibles avec `noise-qualification-v1`. Une géométrie ou une
+représentation non admise donne `mosaic_unsupported`. Une table de
+niveaux invalide donne `metadata_missing`.
 
-Les [21 vecteurs synthétiques de parité](../../../tests/fixtures/noise-paired-cfa-parity-v1.json)
+Les [23 vecteurs synthétiques de parité](../../../tests/fixtures/noise-paired-cfa-parity-v1.json)
 décrivent les valeurs U16 par coefficients entiers, sans générateur
 aléatoire. Ils fixent notamment les conventions de bord, les degrés de
 liberté, la médiane et l'égalité aux seuils. Ils couvrent la mesure de la
-paire. Les neuf vecteurs d'ajustement existants couvrent l'étape suivante.
+paire, notamment un aplat accepté avec avertissement et deux aplats
+encore refusés pour texture ou dérive. Les neuf vecteurs d'ajustement
+existants couvrent l'étape suivante.
 
 ### Contrats de données pour le portage et le site
 
@@ -696,8 +703,9 @@ Conventions de lecture et de mesure
   réunissent ceux des paires et des sites. Une séance annulée ne qualifie
   rien et n'est pas enregistrée.
 - Chaque paire refusée est listée sous son ISO comme prise à refaire, avec
-  la cause mesurée : dérive d'exposition, éclairage non uniforme, trop peu
-  de zones unies ou fichier devenu illisible.
+  la cause mesurée. Une dérive d'exposition, un manque de zones unies ou
+  un fichier devenu illisible peuvent entraîner ce refus. Le portage
+  de l'avertissement de quadrants dans l'assistant reste à faire.
 - Le planificateur lit au plus quatre RAW à la fois, et la moitié des
   cœurs au plus. La mesure lit les paires une à une.
 
@@ -712,8 +720,9 @@ reste à faire ([issue #34](https://github.com/KimntexX/IPR/issues/34)).
 et les 15 aplats ISO 1600 du R6 Mark III du corpus colorimétrie ont été
 réunis dans un dossier. La chaîne C++ les lit, les planifie et les mesure
 en 122 s. Tous les ISO sont refusés. Seul ISO 1600 a des aplats, et ses
-sept paires échouent aux seuils v1 : six sur l'écart de 5 % entre quadrants,
-une sur la dérive de 1 %. Il reste donc moins de six niveaux d'ajustement.
+sept paires échouent aux seuils alors appliqués. Six dépassent l'écart
+de 5 % entre quadrants et une dépasse la dérive de 1 %. Il reste donc
+moins de six niveaux d'ajustement.
 Les autres ISO n'ont que des noirs. Ce corpus précède le protocole v1 :
 il faut de nouvelles prises pour qualifier le boîtier
 ([mémoire](../raw/noise-assistant-dry-run-v001-20261202T212431Z.json)).
@@ -724,7 +733,16 @@ Le [rapport de sensibilité](../analyses/analyse-bruit.md#476-sensibilité-des-s
 examine les deux boîtiers avec les mêmes paires réservées dans toutes
 les variantes. L’écart global entre quadrants décrit l’uniformité de
 l’éclairage. Un gradient stable peut coexister avec une bonne mesure
-locale de la variance. L’essai propose de qualifier ce contrôle comme
-avertissement sur une séance indépendante, en gardant les autres portes
-de validation. Les seuils de production restent 5 % entre quadrants,
-1 % de dérive et six niveaux d’ajustement plus un niveau réservé.
+locale de la variance. Le 3 décembre, l'utilisateur a validé le passage
+du refus à un avertissement au-delà de 5 %. La référence Python applique
+cette décision. La dérive reste limitée à 1 % sur la zone centrale et
+par tuile. Il faut toujours six niveaux éclairés d'ajustement plus un
+niveau réservé, et les mesures réservées gardent leurs propres contrôles.
+Une séance indépendante reste nécessaire pour valider cette évolution.
+
+Le nom `paired-cfa-v1` désigne la qualification, avec les mêmes
+mesures et le même ajustement. Les vecteurs de la mesure de paire
+identifient la nouvelle règle par `paired-cfa-v1/pair-measurement-v2`.
+L'avertissement est un diagnostic par paire et par site, destiné à
+l'assistant. Le rapport local et le paquet de contribution gardent
+leur schéma et leur identifiant `paired-cfa-v1`.

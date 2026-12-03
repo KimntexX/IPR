@@ -41,32 +41,27 @@ def fixture_mosaic(shape, frame, black, overrides, rectangles, dtype, wave):
 
 
 class PairedCfaTests(unittest.TestCase):
-    def test_threshold_study_keeps_the_baseline_and_isolates_the_two_gates(self):
+    def test_study_without_quadrant_rejection_matches_the_reference(self):
         rng = np.random.default_rng(42)
         shape = (384, 384)
         headrooms = (10000, 10000)
         common = np.full(shape, 1000.)
         noise_a, noise_b = (rng.normal(0, 12, size=shape) for _ in range(2))
-        for label, illumination, offset, quadrants, drift in (
-                ('baseline', common, 0, .05, .01),
-                ('quadrant_nonuniformity', common + np.linspace(-80, 80, shape[1]), 0, .10, .01),
-                ('mean_drift', common, 20, .05, .03)):
+        for label, illumination, offset in (
+                ('uniform', common, 0),
+                ('gradient', common + np.linspace(-80, 80, shape[1]), 0),
+                ('gradient_with_drift', common + np.linspace(-80, 80, shape[1]), 20)):
             with self.subTest(case=label):
                 a, b = illumination + noise_a, illumination + noise_b + offset
                 tiles = flat_tiles(a, b, headrooms)
                 arguments = float(a.mean()), float(b.mean()), paired_cfa.subzone_span(a, b)
                 expected = paired_cfa.measure_flat_site(a, b, headrooms)
-                baseline = tile_gate(tiles, .05, .01, *arguments)
-                self.assertEqual(baseline['detail'], expected['detail'])
-                self.assertEqual(baseline['retained'], expected['retained_tiles'])
-                candidate = tile_gate(tiles, quadrants, drift, *arguments)
-                self.assertIsNone(candidate['detail'])
-                self.assertEqual(candidate['retained'], 36)
-                if label == 'baseline':
-                    self.assertAlmostEqual(baseline['signal_dn'], expected['signal_dn'])
-                    self.assertAlmostEqual(baseline['variance_dn2'], expected['variance_dn2'])
-                else:
-                    self.assertEqual(baseline['detail'], label)
+                candidate = tile_gate(tiles, None, .01, *arguments)
+                self.assertEqual(candidate['detail'], expected['detail'])
+                self.assertEqual(candidate['retained'], expected['retained_tiles'])
+                if expected['reason'] is None:
+                    self.assertAlmostEqual(candidate['signal_dn'], expected['signal_dn'])
+                    self.assertAlmostEqual(candidate['variance_dn2'], expected['variance_dn2'])
 
     def test_porting_reference_vectors(self):
         fixture = json.loads(FIXTURE.read_text(encoding='utf-8'))
