@@ -44,6 +44,15 @@ QString hashOf(const QString &path)
     return hash.addData(&file) ? QString::fromLatin1(hash.result().toHex()) : QString();
 }
 
+// The vNNN of the evidence file name.
+QString versionOf(const QString &path)
+{
+    for (const QString &part : QFileInfo(path).baseName().split(QLatin1Char('-')))
+        if (part.size() == 4 && part.startsWith(QLatin1Char('v')))
+            return part;
+    return {};
+}
+
 QString gitOutput(const QStringList &arguments)
 {
     QProcess process;
@@ -257,7 +266,7 @@ int photos(const QStringList &files, const QString &output)
         }
         std::cout << QFileInfo(file).fileName().toStdString() << std::endl;
     }
-    const QJsonObject proof{{"schema_version", 1}, {"data_version", "v001"}, {"campaign", "retouch-preview-export-photos"},
+    const QJsonObject proof{{"schema_version", 1}, {"data_version", versionOf(output)}, {"campaign", "retouch-preview-export-photos"},
         {"created_utc", QDateTime::currentDateTimeUtc().toString(Qt::ISODateWithMs)},
         {"candidate_commit", gitOutput({"rev-parse", "HEAD"})}, {"candidate_dirty", !gitOutput({"status", "--porcelain"}).isEmpty()},
         {"method", "Removal of 8 places by 3 brush radii per photo, neutral RAW development. The zone of the 2048-pixel preview against "
@@ -327,7 +336,7 @@ int main(int argc, char **argv)
                 }
             }
         }
-        const QJsonObject proof{{"schema_version",1},{"data_version","v001"},
+        const QJsonObject proof{{"schema_version",1},{"data_version",versionOf(output)},
             {"campaign","retouch-preview-export-geometry"},{"created_utc",QDateTime::currentDateTimeUtc().toString(Qt::ISODateWithMs)},
             {"candidate_commit",gitOutput({"rev-parse","HEAD"})},{"candidate_dirty",!gitOutput({"status","--porcelain"}).isEmpty()},
             {"tool_sha256",hashOf(app.applicationFilePath())},{"probe_source_sha256",hashOf(QString::fromUtf8(__FILE__))},
