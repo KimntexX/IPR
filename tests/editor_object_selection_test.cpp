@@ -102,44 +102,51 @@ int auditGrid(ImageEditor &editor, ImageProvider &provider, const QDir &scratch,
     for (const auto &input : inputs) {
         const auto spec = input.toObject();
         const QString id = spec.value(QStringLiteral("case")).toString();
+        const auto cannot = [&](const char *stage) {
+            std::cerr << id.toStdString() << " at " << stage << ": "
+                      << editor.statusMessage().toStdString() << ' '
+                      << editor.objectSelectionMessage().toStdString() << '\n';
+            return 2;
+        };
+        std::cout << "grid " << id.toStdString() << std::endl;
         const QString source = spec.value(QStringLiteral("image")).toString();
         const QString photo = scratch.filePath(id + QStringLiteral(".png"));
         const QImage truth(spec.value(QStringLiteral("truth")).toString());
         const QString kind = spec.value(QStringLiteral("kind")).toString();
         const auto clicks = spec.value(QStringLiteral("clicks")).toArray();
         if (!QFile::copy(source, photo) || truth.isNull() || clicks.isEmpty() || !load(photo) || !settled())
-            return 2;
+            return cannot("input");
 
         QJsonObject row{{QStringLiteral("case"), id}, {QStringLiteral("kind"), kind}};
         const auto before = provider.image();
         const auto first = clicks.first().toArray();
         const int manual = editor.retouchControls()->add(kind);
         if (manual < 0)
-            return 2;
+            return cannot("manual operation");
         editor.retouchControls()->addStroke(manual, {first.at(0).toDouble(), first.at(1).toDouble()},
                                 spec.value(QStringLiteral("brush")).toDouble(), 0.15);
         if (!settled())
-            return 2;
+            return cannot("manual preview");
         row.insert(QStringLiteral("manual"), changes(before, provider.image(), truth));
         editor.retouchControls()->remove(manual);
         if (!settled() || !editor.beginObjectRetouch(kind) ||
             !waitFor([&] { return editor.objectSelectionReady(); }, 30000))
-            return 2;
+            return cannot("start selection to cancel");
         editor.addObjectSelectionClick(first.at(0).toDouble(), first.at(1).toDouble(), true);
         if (!settled())
-            return 2;
+            return cannot("click before cancellation");
         editor.cancelObjectSelection();
         if (!settled())
-            return 2;
+            return cannot("cancel selection");
         row.insert(QStringLiteral("cancelUnchanged"), editor.retouchControls()->items().isEmpty() && provider.image() == before);
         if (!editor.beginObjectRetouch(kind) ||
             !waitFor([&] { return editor.objectSelectionReady(); }, 30000))
-            return 2;
+            return cannot("start selection");
         for (const auto &click : clicks) {
             const auto point = click.toArray();
             editor.addObjectSelectionClick(point.at(0).toDouble(), point.at(1).toDouble(), point.at(2).toInt() == 1);
             if (!settled())
-                return 2;
+                return cannot("selection clicks");
         }
         row.insert(QStringLiteral("previewRecipeUntouched"), editor.retouchControls()->items().isEmpty());
         if (!editor.objectSelectionHasProposal()) {
@@ -151,21 +158,21 @@ int auditGrid(ImageEditor &editor, ImageProvider &provider, const QDir &scratch,
         }
         const int applied = editor.applyObjectSelection();
         if (applied < 0 || !settled())
-            return 2;
+            return cannot("apply selection");
         editor.retouchControls()->setObjectMargin(applied, 0.003);
         if (!settled())
-            return 2;
+            return cannot("apply margin");
         const auto after = provider.image();
         row.insert(QStringLiteral("assisted"), changes(before, after, truth));
         editor.saveCurrentAdjustments();
         const auto saved = Sidecar::read(photo);
         if (!saved || saved->settings.retouches.size() != 1)
-            return 2;
+            return cannot("read saved recipe");
         const auto &edit = saved->settings.retouches.front();
         const QString maskPath = QDir(MaskAssets::folder(photo)).filePath(edit.objectAsset + QStringLiteral(".png"));
         const QImage mask(maskPath);
         if (mask.size() != truth.size())
-            return 2;
+            return cannot("saved mask dimensions");
         int intersection = 0, unionArea = 0;
         for (int y = 0; y < mask.height(); ++y) {
             for (int x = 0; x < mask.width(); ++x) {
@@ -177,30 +184,30 @@ int auditGrid(ImageEditor &editor, ImageProvider &provider, const QDir &scratch,
         }
         row.insert(QStringLiteral("maskIou"), unionArea ? double(intersection) / unionArea : 0.0);
         if (!load(other) || !settled() || !load(photo) || !settled())
-            return 2;
+            return cannot("reopen");
         row.insert(QStringLiteral("reopenIdentical"), provider.image() == after);
         editor.geometryControls()->setValue(QStringLiteral("rotation"), 15.0);
         if (!settled())
-            return 2;
+            return cannot("rotate");
         editor.saveCurrentAdjustments();
         const auto rotated = Sidecar::read(photo);
         row.insert(QStringLiteral("rotatedAssetUnchanged"), rotated && !rotated->settings.retouches.empty() &&
                    rotated->settings.retouches.front().objectAsset == edit.objectAsset);
         editor.undo();
         if (!settled())
-            return 2;
+            return cannot("undo rotation");
         row.insert(QStringLiteral("rotationUndoIdentical"), provider.image() == after);
         editor.saveCurrentAdjustments();
         const QString exported = outputs.filePath(id + QStringLiteral("-export.png"));
         editor.exportImage(QUrl::fromLocalFile(exported), QStringLiteral("PNG"), 100);
         if (!settled())
-            return 2;
+            return cannot("export");
         const QImage rendered(exported);
         row.insert(QStringLiteral("export"), changes(before, rendered, truth));
         row.insert(QStringLiteral("exportVsPreview"), changes(after, rendered, truth));
         if (!load(other) || !settled() || !QFile::rename(maskPath, maskPath + QStringLiteral(".missing")) ||
             !load(photo) || !settled())
-            return 2;
+            return cannot("reopen with missing asset");
         row.insert(QStringLiteral("missingAssetReported"),
                    editor.retouchControls()->items().value(0).toMap().value(QStringLiteral("missing")).toBool());
         row.insert(QStringLiteral("missingAssetUnchanged"), provider.image() == before);

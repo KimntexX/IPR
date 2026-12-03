@@ -277,16 +277,64 @@ int photos(const QStringList &files, const QString &output)
     const auto bytes = QJsonDocument(proof).toJson(QJsonDocument::Indented);
     return out.open(QIODevice::NewOnly | QIODevice::WriteOnly) && out.write(bytes) == bytes.size() ? 0 : 1;
 }
+
+int sparseEdge(const QString &output)
+{
+    const ipr::Size size(6144, 1536), preview(2048, 512);
+    auto image = ipr::Image::create(size, ipr::Depth::F32, 3);
+    auto mask = ipr::Image::zeros(size, ipr::Depth::U8, 1);
+    constexpr int thinX = 6087, thinY = 705;
+    for (int y = 0; y < size.height; ++y) {
+        auto *row = image.mutableRow<ipr::Vec3f>(y);
+        for (int x = 0; x < size.width; ++x)
+            row[x] = {.18f, .20f, .22f};
+    }
+    // Both components are in one object mask. Sampling the 3x reduction at
+    // pixel centres misses the one-pixel component's horizontal phase.
+    for (int y = 730; y < 794; ++y) {
+        auto *row = image.mutableRow<ipr::Vec3f>(y);
+        auto *selected = mask.mutableRow<std::uint8_t>(y);
+        for (int x = 3000; x < 3064; ++x) {
+            row[x] = {.9f, .8f, .7f};
+            selected[x] = 255;
+        }
+    }
+    image.mutableRow<ipr::Vec3f>(thinY)[thinX] = {.9f, .8f, .7f};
+    mask.mutableRow<std::uint8_t>(thinY)[thinX] = 255;
+    Retouch::Operation operation;
+    operation.objectPixels = std::make_shared<const ipr::Image>(mask.share());
+    operation.objectMargin = 0.0f;
+    const auto fullZone = Retouch::coverage(operation, size);
+    const auto previewZone = Retouch::coverage(operation, preview);
+    const auto before = image.row<ipr::Vec3f>(thinY)[thinX];
+    const int failures = Retouch::apply(image, {operation});
+    const auto after = image.row<ipr::Vec3f>(thinY)[thinX];
+    const double centralChange = .9 - double(image.row<ipr::Vec3f>(750)[3030][0]);
+    const QJsonObject proof{{"schema_version", 1}, {"data_version", versionOf(output)},
+        {"campaign", "retouch-sparse-edge"}, {"candidate_commit", gitOutput({"rev-parse", "HEAD"})},
+        {"tool_sha256", hashOf(QCoreApplication::applicationFilePath())},
+        {"created_utc", QDateTime::currentDateTimeUtc().toString(Qt::ISODateWithMs)},
+        {"source_px", QJsonArray{size.width, size.height}}, {"preview_px", QJsonArray{preview.width, preview.height}},
+        {"thin_xy", QJsonArray{thinX, thinY}}, {"full_coverage_thin", fullZone.row<float>(thinY)[thinX]},
+        {"preview_area_around_thin", previewZone.row<float>(thinY / 3)[thinX / 3]},
+        {"thin_before_red", before[0]}, {"thin_after_red", after[0]},
+        {"main_component_red_change", centralChange}, {"reported_failures", failures}};
+    QFile file(output);
+    const auto bytes = QJsonDocument(proof).toJson(QJsonDocument::Indented);
+    return file.open(QIODevice::WriteOnly | QIODevice::NewOnly) && file.write(bytes) == bytes.size() ? 0 : 1;
+}
 } // namespace
 
 int main(int argc, char **argv)
 {
     QCoreApplication app(argc,argv);
+    if (argc == 3 && app.arguments()[1] == QStringLiteral("sparse-edge"))
+        return sparseEdge(app.arguments()[2]);
     if (argc > 3 && app.arguments()[1] == QStringLiteral("photos")) {
         try { return photos(app.arguments().mid(3), app.arguments()[2]); }
         catch (const std::exception &error) { std::cerr << error.what() << '\n'; return 1; }
     }
-    if (argc!=2) { std::cerr << "Usage: iprRetouchGeometryAudit OUTPUT.json | photos OUTPUT.json RAW...\n"; return 2; }
+    if (argc!=2) { std::cerr << "Usage: iprRetouchGeometryAudit OUTPUT.json | photos OUTPUT.json RAW... | sparse-edge OUTPUT.json\n"; return 2; }
     const QString output=QString::fromLocal8Bit(argv[1]);
     if (QFile::exists(output)) { std::cerr << "Evidence already exists\n"; return 2; }
     try {

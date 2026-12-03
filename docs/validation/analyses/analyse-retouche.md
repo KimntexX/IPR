@@ -448,3 +448,71 @@ banc, sur le moteur de `dev` `bf48c7d`, sans preuve versionnée. La mesure sur p
 
 Reste ouvert dans l'[issue #28](https://github.com/KimntexX/IPR/issues/28) : la qualité des grandes
 reconstructions, les objets sur des lignes et les contours fins.
+
+## 3 décembre 2026 — Grille B3/B6 sur fonds photographiques et contour au bord
+
+Motorisation évaluée au commit `8bfd6ac`. La grille reprend poussière,
+objet sur une ligne, contour fin, objet au bord et grande zone. Les
+fonds sont des crops 768 × 768 de deux TIFF neutres associés aux RAW
+`IMG_3135.CR2` (EOS 60D) et `6V1A9539.CR3` (EOS R6 Mark III).
+Des cibles de forme connue sont ajoutées sur ces fonds pour connaître
+la cible et le fond à restaurer. Le témoin de continuité est une ligne
+dessinée sous l'objet occultant. Les TIFF et RAW d'origine sont
+identifiés par empreinte. Les crops mesurent le parcours d'édition
+et l'export PNG sous la limite d'aperçu. Le comportement en pleine
+résolution est observé séparément sur les RAW.
+
+| Cas | IoU 60D / R6 III | Erreur moyenne dans la cible après B6, 60D / R6 III |
+| --- | ---: | ---: |
+| Poussière | 0,892 / 0,892 | 7,38 / 8,89 |
+| Objet sur une ligne | 0,971 / 0,976 | 20,87 / 10,14 |
+| Contour fin | 0,921 / 0,917 | 15,85 / 9,28 |
+| Objet au bord | 0,990 / 0,989 | 7,63 / 8,30 |
+| Grande zone | 0,994 / 0,995 | 13,89 / 9,51 |
+
+L'erreur compare la reconstruction au fond propre, en niveaux RGB
+sur 255. Elle ne s'interprète pas comme un écart aperçu/export. Avec le
+modèle bêta épinglé, le Correcteur change les 1 861 pixels de chaque
+contour fin. Le témoin à un seul coup de pinceau en change 777. Le
+nombre de pixels modifiés traduit la portée du masque. Il ne valide
+pas la reconstruction de chaque texture.
+
+Les dix parcours retrouvent le même aperçu à l'export, le même
+résultat après réouverture et après annulation d'une rotation de 15°,
+et signalent l'absence de l'actif. La proposition sans confirmation
+et l'annulation restent sans effet. Une IoU élevée ne suffit pas
+pour garantir la continuité d'une ligne. En particulier, le P95 de
+l'erreur dans la zone de l'objet sur ligne du 60D atteint 88 niveaux.
+Les grandes zones conservent une erreur moyenne de 9,51 à 13,89
+niveaux. Ces reconstructions restent ouvertes dans #28.
+[Grille photographique](../raw/b6-retouch-grid-photos-v001-20261203T192155Z.json)
+
+Le contrôle complémentaire lance 24 suppressions par RAW, sans
+modèle, en plein format. Les 48 suppressions sont exécutées sans
+refus. L'écart moyen aperçu/export dans la zone, après réduction
+de l'export par aire, a pour médiane 0,82 et 0,54 niveau sur 255
+(60D et R6 III), avec des maxima de 1,16 et 0,71. Cette vérification
+porte sur des zones simples en développement neutre. Elle ne
+qualifie pas les grandes reconstructions ni un trait d'un pixel
+au bord, traité par le test ci-dessous.
+[Contrôle des RAW](../raw/retouch-preview-export-photo-control-v001-20261203T192155Z.json)
+
+Le rejeu des 60 cas géométriques préexistants, dont 30 avec un cadre
+de création tourné de 17°, passe sans modification hors zone dans
+l'aperçu. Ces cas placent la cible dans l'image. Le cas au bord
+ci-dessous complète cette couverture.
+[Rejeu géométrique](../raw/retouch-geometry-replay-v001-20261203T192420Z.json)
+
+### Défaut reproduit au ras du bord
+
+Une image 6 144 × 1 536 contient une grande composante et un détail
+d'un pixel près du bord droit, dans le même masque et sans marge.
+La couverture du détail est de 100 % à pleine définition et nulle
+au proxy 2 048 × 512. Effacer retire bien la grande composante et
+renvoie zéro échec. Le détail reste intact, avec un rouge linéaire
+de 0,9 avant et après. Dans `Retouch.cpp`, la boîte du proxy définit
+la seule zone traitée et mélangée à l'image finale lorsqu'une
+composante quelconque reste visible au proxy. Le repli à pleine
+définition s'applique si la boîte du proxy est entièrement vide.
+Un masque disjoint ou un contour fin peut donc être effacé
+partiellement en export. [Preuve du cas limite](../raw/retouch-sparse-edge-v001-20261203T191811Z.json)
