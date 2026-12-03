@@ -1070,12 +1070,68 @@ int main(int argc, char **argv)
                     applied.geometry && applied.vignetting,
                "lens toggle applies geometry/vignette independently from CA")) return 1;
     {
+        // AutoScale: a pincushion correction pulls the edges in. The image is enlarged until the
+        // corners are filled, unless the profile says False; a barrel correction needs nothing.
+        const auto scaled = [&](const QByteArray &autoScale, const QByteArray &radial) {
+            return QByteArrayLiteral("<rdf:RDF xmlns:rdf=\"http://www.w3.org/1999/02/22-rdf-syntax-ns#\" "
+                                     "xmlns:crs=\"http://ns.adobe.com/camera-raw-settings/1.0/\">"
+                                     "<rdf:Description crs:Lens=\"Scale\" crs:FocalLength=\"200\" ") + autoScale +
+                   QByteArrayLiteral("><crs:PerspectiveModel><crs:GeometryModel crs:RadialDistortParam1=\"") + radial +
+                   QByteArrayLiteral("\"/></crs:PerspectiveModel></rdf:Description></rdf:RDF>");
+        };
+        CameraProfileEngine::CaptureSettings telephoto;
+        telephoto.focalLengthMm = 200;
+        telephoto.sensorWidthMm = 36;
+        const ipr::Size frame{901, 601};
+        const auto zoomOf = [&](const QString &name, const QByteArray &profile, ipr::Image *result = nullptr) {
+            const QString path = QDir(lcpDirectory).filePath(name);
+            ipr::Image ramp = ipr::Image::create(frame, ipr::Depth::F32, 3);
+            for (int y = 0; y < ramp.height(); ++y)
+                for (int x = 0; x < ramp.width(); ++x)
+                    at<ipr::Vec3f>(ramp, y, x) = ipr::Vec3f(float(x), float(y), 1.0f);
+            CameraProfileEngine::LcpApplied done;
+            if (!writeFile(path, profile) ||
+                !CameraProfileEngine::applyLcp(path, ramp, telephoto, &error, {true, false}, &done))
+                return -1.0;
+            if (result) *result = std::move(ramp);
+            return done.zoom;
+        };
+        ipr::Image filled, unfilled;
+        const double fill = zoomOf("scale-absent.lcp", scaled({}, "2"), &filled);
+        // The corner of the result reads the corner of the photo: the zoom solves z = 1 + k (R / (f z))².
+        const double corner = std::hypot(450.0, 300.0) / (200.0 / 35.0 * 901.0);
+        if (!check(std::abs(fill - (1.0 + 2.0 * corner * corner / (fill * fill))) < 2e-4 &&
+                       at<ipr::Vec3f>(filled, 0, 0)[0] >= 0.0f && at<ipr::Vec3f>(filled, 0, 0)[0] < 1.5f &&
+                       at<ipr::Vec3f>(filled, 300, 449)[0] - at<ipr::Vec3f>(filled, 300, 448)[0] < 0.99f,
+                   "without AutoScale, the corrected image is enlarged to its corners"))
+            return 1;
+        if (!check(std::abs(zoomOf("scale-true.lcp", scaled("crs:AutoScale=\"True\"", "2")) - fill) < 1e-12 &&
+                       zoomOf("scale-false.lcp", scaled("crs:AutoScale=\"False\"", "2"), &unfilled) == 1.0 &&
+                       zoomOf("scale-barrel.lcp", scaled({}, "-0.5")) == 1.0,
+                   "AutoScale True fills, False does not, a barrel correction needs no enlargement"))
+            return 1;
+        // Unfilled, the last pixels repeat near the corner, as before.
+        if (!check(at<ipr::Vec3f>(unfilled, 0, 0)[0] == at<ipr::Vec3f>(unfilled, 0, 1)[0],
+                   "a profile that refuses the enlargement keeps its repeated edges"))
+            return 1;
+        // The later version of a profile is chosen over the former one.
+        const QString versions = QDir(temporary.path()).filePath("versions");
+        const QString former = QDir(versions).filePath("Canon (Canon RF 24-70mm F2.8 L IS USM) - RAW.lcp");
+        const QString later = QDir(versions).filePath("Canon (Canon RF 24-70mm F2.8 L IS USM) v2 - RAW.lcp");
+        if (!check(QDir().mkpath(versions) && writeFile(former, lcp) && writeFile(later, lcp), "two versions written"))
+            return 1;
+        const auto newest = CameraProfileEngine::findProfiles("Canon", "EOS R6 Mark III", "Canon",
+                                                              "RF 24-70mm F2.8 L IS USM", {versions});
+        if (!check(newest.lcpPath == later, "the later version of a lens profile is chosen"))
+            return 1;
+    }
+    {
         // A profile's model works in units of the focal length: the same lens moves a pixel
         // by what its focal length says, on any sensor. On a ramp, a pixel reads where it comes from.
         const auto profileWith = [&](const QByteArray &focal) {
             return QByteArrayLiteral("<rdf:RDF xmlns:rdf=\"http://www.w3.org/1999/02/22-rdf-syntax-ns#\" "
                                      "xmlns:crs=\"http://ns.adobe.com/camera-raw-settings/1.0/\">"
-                                     "<rdf:Description crs:Lens=\"Ramp\"><crs:PerspectiveModel crs:FocalLength=\"70\">"
+                                     "<rdf:Description crs:Lens=\"Ramp\" crs:AutoScale=\"False\"><crs:PerspectiveModel crs:FocalLength=\"70\">"
                                      "<crs:GeometryModel crs:RadialDistortParam1=\"0.35\"") + focal +
                    QByteArrayLiteral("/></crs:PerspectiveModel></rdf:Description></rdf:RDF>");
         };

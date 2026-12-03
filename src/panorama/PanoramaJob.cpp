@@ -154,7 +154,7 @@ Result run(const Request &request)
             result.frameSize = size;
             focalMm = frame.focalMm;
             if (frame.focalMm > 0.0 && frame.sensorWidthMm > 0.0)
-                lens.focalPixels = frame.focalMm * std::max(size.width, size.height) / frame.sensorWidthMm;
+                lens.focalPixels = frame.focalMm * frame.lensZoom * std::max(size.width, size.height) / frame.sensorWidthMm;
             lens.distortionCorrected = frame.lensGeometryCorrected;
             finerScale = std::min(1.0, double(refinementSide) / std::max(size.width, size.height));
             detectionScale = std::min(1.0, double(detectionSide) / std::max(size.width, size.height));

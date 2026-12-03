@@ -840,6 +840,7 @@ ColorPipeline::WorkingImage decodeWithLibRaw(const QString &fileName,
             cameraRgb = {};
         if (metadata) {
             metadata->lensGeometryApplied = opticalApplied.geometry;
+            metadata->lensZoom = opticalApplied.zoom;
             metadata->lensVignettingApplied = opticalApplied.vignetting;
             metadata->chromaticAberrationApplied = opticalApplied.chromaticAberration;
         }
@@ -886,6 +887,7 @@ ColorPipeline::WorkingImage decodeWithLibRaw(const QString &fileName,
     }
     if (metadata) {
         metadata->lensGeometryApplied = opticalApplied.geometry;
+        metadata->lensZoom = opticalApplied.zoom;
         metadata->lensVignettingApplied = opticalApplied.vignetting;
         metadata->chromaticAberrationApplied = opticalApplied.chromaticAberration;
     }

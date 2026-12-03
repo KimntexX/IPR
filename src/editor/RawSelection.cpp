@@ -1,5 +1,6 @@
 #include "RawSelection.h"
 
+#include "CameraProfileEngine.h"
 #include "ColorPipeline.h"
 #include "RawNormalization.h"
 #include "Sidecar.h"
@@ -91,9 +92,27 @@ Choice fromRecipe(const RawDevelopment &raw)
     return choice;
 }
 
-Choice fromSaved(const RawDevelopment &raw)
+bool takeLaterLensProfile(RawDevelopment &raw)
 {
+    const QString saved = relocate(raw.lensProfile, raw.lensProfileSha256, QStringLiteral("profiles"));
+    if (saved.isEmpty() || changed(saved, raw.lensProfileSha256))
+        return false;   // reported as such, never replaced silently
+    const QString later = CameraProfileEngine::laterLcpVersion(saved);
+    const QString sha256 = digest(later);
+    if (sha256.isEmpty())
+        return false;
+    raw.lensProfile = later;
+    raw.lensProfileSha256 = sha256;
+    return true;
+}
+
+Choice fromSaved(const RawDevelopment &saved)
+{
+    RawDevelopment raw = saved;
+    const bool later = takeLaterLensProfile(raw);
     Choice choice = fromRecipe(raw);
+    if (later)
+        choice.warning += QCoreApplication::translate("RawSelection", "Le profil d’objectif a été remplacé par sa version plus récente : le cadrage peut changer légèrement. ");
     choice.cameraProfile = relocate(raw.profile, raw.profileSha256, QStringLiteral("profiles"));
     choice.manifest = relocate(raw.manifest, raw.manifestSha256, QStringLiteral("config"));
     choice.lensProfile = relocate(raw.lensProfile, raw.lensProfileSha256, QStringLiteral("profiles"));
@@ -150,7 +169,8 @@ RawDecoder::Options optionsForFile(const QString &path, bool *automaticWhiteBala
 {
     const std::optional<Sidecar::Document> document = Sidecar::read(path);
     const bool saved = document.has_value();
-    const RawDevelopment raw = saved ? document->raw : RawDevelopment{};
+    RawDevelopment raw = saved ? document->raw : RawDevelopment{};
+    takeLaterLensProfile(raw);
     RawDecoder::Options options;
     options.automaticWhiteBalance = saved && document->settings.automaticWhiteBalance;
     *automaticWhiteBalance = options.automaticWhiteBalance;
