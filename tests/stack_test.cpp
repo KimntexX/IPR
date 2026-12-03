@@ -1,6 +1,8 @@
 #include "StackAlignment.h"
 #include "image_testing.h"
 #include "StackJob.h"
+#include "FrameSpool.h"
+#include "full_disk_fixture.h"
 #include "StackMerge.h"
 #include "Filters.h"
 #include "Warp.h"
@@ -686,6 +688,23 @@ void job()
     noRoom.minimumFreeDiskBytes = quint64(1) << 60;
     const StackJob::Result refused = StackJob::run(noRoom);
     check(!refused.success && refused.error.contains(QStringLiteral("disque")) && full.calls == 1, "not enough disk is refused at once");
+    // The disk fills while the frames are written: at the second one, then in the middle.
+    for (const int failing : {1, 3}) {
+        Series filling = makeSeries(size, count);
+        StackJob::Request stopping = request(filling);
+        bool sabotaged = false;
+        stopping.frame = [&](int index) {
+            if (!sabotaged && filling.calls >= failing)
+                sabotaged = fillDiskAt(root.path(), QStringLiteral("%1.frame").arg(failing));
+            return filling.frame(index);
+        };
+        const StackJob::Result stopped = StackJob::run(stopping);
+        check(sabotaged && !stopped.success && !stopped.cancelled && stopped.cameraRgb.empty() &&
+                  stopped.error.contains(QStringLiteral("espace libre")),
+              "a disk that fills stops the stack, with the reason");
+        check(filling.calls < count, "and no other frame is decoded for nothing");
+        check(scratchEmpty(root), "nothing stays after a full disk");
+    }
     Series absent = makeSeries(size, count);
     StackJob::Request badRoot = request(absent);
     badRoot.scratchRoot = QDir(root.path()).filePath(QStringLiteral("does/not/exist"));
@@ -706,11 +725,31 @@ void job()
     check(scratchEmpty(root), "the scratch root stays empty");
 }
 
+void spool()
+{
+    QTemporaryDir root;
+    check(root.isValid(), "a folder for the spool");
+    quint64 written = 0;
+    const ipr::Image small = ipr::filled(ipr::Size(20, 6), ipr::Depth::U8, 1, 7);   // stays in the file's buffer
+    FrameSpool good(QDir(root.path()).filePath(QStringLiteral("good")));
+    ipr::Image band;
+    check(good.write(small, written) && written == 120 && good.read(small.size(), ipr::Depth::U8, 1, 2, 3, band) &&
+              band.height() == 3 && band.row<std::uint8_t>(2)[19] == 7, "a spool gives back its rows");
+    check(!good.read(small.size(), ipr::Depth::U8, 1, 5, 3, band), "rows beyond the image are refused");
+#ifdef Q_OS_LINUX
+    FrameSpool full(QStringLiteral("/dev/full"));
+    check(!full.write(small, written) && written == 120, "a full disk shows even for what fits in the buffer, and counts nothing");
+#endif
+    FrameSpool nowhere(QDir(root.path()).filePath(QStringLiteral("absent/file")));
+    check(!nowhere.write(small, written), "a file that cannot be created is refused");
+}
+
 } // namespace
 
 int main(int argc, char **argv)
 {
     QCoreApplication app(argc, argv);
+    spool();
     rectangles();
     merging();
     alignment();
