@@ -533,6 +533,9 @@ if(BUILD_TESTING AND IPR_ENABLE_LIBRAW AND LIBRAW_INCLUDE_DIR AND LIBRAW_LIBRARY
     target_link_libraries(demosaicProbe PRIVATE iprEngine)
     add_executable(openingLatencyProbe EXCLUDE_FROM_ALL tests/opening_latency_probe.cpp)
     target_link_libraries(openingLatencyProbe PRIVATE iprEngine)
+    # A slider step to its preview, in the real editor (manual, not in CTest).
+    add_executable(editLatencyProbe EXCLUDE_FROM_ALL tests/edit_latency_probe.cpp)
+    target_link_libraries(editLatencyProbe PRIVATE iprEngine)
     # Adaptive preview, step 1: cost of the zoom's full-resolution render (manual, not in CTest).
     add_executable(detailRenderProbe EXCLUDE_FROM_ALL tests/detail_render_probe.cpp)
     target_link_libraries(detailRenderProbe PRIVATE iprEngine)
