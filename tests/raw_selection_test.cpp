@@ -1,4 +1,5 @@
 #include "RawSelection.h"
+#include "RawNormalization.h"
 
 #include "Sidecar.h"
 
@@ -156,9 +157,19 @@ int main(int argc, char **argv)
         document.settings.automaticWhiteBalance = true;
         if (!check(Sidecar::write(photo, document), "sidecar written")) return 1;
         options = RawSelection::optionsForFile(photo, &automatic, &key);
+        // The development mode follows the camera, not the saved recipe: a PNG is never signed.
         if (!check(automatic && !key.isEmpty() && options.dcpProfileOverride == profile &&
-                       options.normalizationManifest.isEmpty() && options.signedDevelopment,
+                       options.normalizationManifest.isEmpty() && !options.signedDevelopment &&
+                       !RawSelection::signedDevelopment(photo),
                    "a saved choice is read back")) return 1;
+        // The cameras developed signed are those the shipped manifest characterizes.
+        const QString shipped = RawSelection::defaultManifest();
+        if (!check(RawNormalization::knowsCamera(shipped, QStringLiteral("Canon"), QStringLiteral("EOS R6 Mark III")) &&
+                       RawNormalization::knowsCamera(shipped, QStringLiteral(" canon "), QStringLiteral("eos 60d")) &&
+                       !RawNormalization::knowsCamera(shipped, QStringLiteral("Canon"), QStringLiteral("EOS 5D")) &&
+                       !RawNormalization::knowsCamera(shipped, QString(), QStringLiteral("EOS 60D")) &&
+                       !RawNormalization::knowsCamera(QString(), QStringLiteral("Canon"), QStringLiteral("EOS 60D")),
+                   "the shipped manifest names the cameras developed signed")) return 1;
         document.raw.profileSha256 = lensSha;
         if (!check(Sidecar::write(photo, document), "sidecar rewritten")) return 1;
         RawSelection::optionsForFile(photo, &automatic, &key);

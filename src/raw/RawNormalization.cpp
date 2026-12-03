@@ -41,6 +41,24 @@ QString cacheToken(const QString &manifestPath)
                                                     QCryptographicHash::Sha256).toHex());
 }
 
+bool knowsCamera(const QString &manifestPath, const QString &make, const QString &model)
+{
+    if (manifestPath.isEmpty() || make.trimmed().isEmpty() || model.trimmed().isEmpty())
+        return false;
+    QString reason;
+    const auto catalog = CameraCharacterization::loadCatalog(manifestPath, &reason);
+    if (!catalog)
+        return false;
+    const auto same = [](const QJsonValue &value, const QString &name) {
+        return value.toString().trimmed().compare(name.trimmed(), Qt::CaseInsensitive) == 0;
+    };
+    for (const QJsonValue &entry : catalog->value(QStringLiteral("entries")).toArray())
+        if (same(entry.toObject().value(QStringLiteral("camera_make")), make) &&
+            same(entry.toObject().value(QStringLiteral("camera_model")), model))
+            return true;
+    return false;
+}
+
 std::optional<Calibration> resolve(const QString &manifestPath,
                                    const Context &c, QString *reason)
 {

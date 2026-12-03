@@ -1019,7 +1019,12 @@ void registerBuiltInHandlers()
             const auto raw = std::make_unique<LibRaw>();
             if (openRaw(*raw, path) != LIBRAW_SUCCESS) return std::nullopt;
             return estimateWhiteBalanceKelvin(*raw);
-        }, developThumbnailWithLibRaw};
+        }, developThumbnailWithLibRaw, [](const QString &path) -> std::optional<std::pair<QString, QString>> {
+            const auto raw = std::make_unique<LibRaw>();
+            if (openRaw(*raw, path) != LIBRAW_SUCCESS) return std::nullopt;
+            const auto &names = raw->imgdata.idata;
+            return std::make_pair(QString::fromLocal8Bit(names.make).trimmed(), QString::fromLocal8Bit(names.model).trimmed());
+        }};
     if (!addFormatHandler({QStringLiteral("cr2")}, decodeCr2, &error, format) ||
         !addFormatHandler({QStringLiteral("cr3")}, decodeCr3, &error, format) ||
         !addFormatHandler({QStringLiteral("dng")},
@@ -1257,6 +1262,22 @@ std::optional<std::array<qint64, 2>> exifRational(double value)
         return std::nullopt;
     const qint64 common = std::gcd(tenths, qint64(10));
     return std::array<qint64, 2>{tenths / common, 10 / common};
+}
+
+std::optional<std::pair<QString, QString>> cameraIdentity(const QString &fileName)
+{
+    ensureBuiltInHandlers();
+    std::function<std::optional<std::pair<QString, QString>>(const QString &)> read;
+    {
+        auto &store = registry();
+        QMutexLocker lock(&store.mutex);
+        for (const auto &handler : store.handlers) {
+            if (handler.extensions.contains(QFileInfo(fileName).suffix().toLower())) {
+                read = handler.options.cameraIdentity; break;
+            }
+        }
+    }
+    return read ? read(fileName) : std::nullopt;
 }
 
 std::optional<SensorReading> readSensor(const QString &fileName, QString *error)

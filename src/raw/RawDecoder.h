@@ -15,6 +15,7 @@
 #include <functional>
 #include <memory>
 #include <optional>
+#include <utility>
 
 namespace RawDecoder {
 
@@ -86,6 +87,8 @@ struct FormatOptions
     std::function<std::optional<double>(const QString &)> asShotWhiteBalanceKelvin;
     // For a file without an embedded preview: a quick development of its sensor data.
     ThumbnailFunction developedThumbnail;
+    // The camera's make and model, read without decoding the pixels.
+    std::function<std::optional<std::pair<QString, QString>>(const QString &)> cameraIdentity;
 };
 
 bool registerFormatHandler(const QStringList &extensions,
@@ -108,6 +111,10 @@ QImage decodeEmbeddedThumbnail(const QString &fileName,
 QImage developThumbnail(const QString &fileName,
                         const QSize &maximumSize,
                         QString *error = nullptr);
+
+// The make and model a RAW declares, read from its metadata without decoding it; empty for a
+// format without a RAW decoder or a file it cannot open.
+std::optional<std::pair<QString, QString>> cameraIdentity(const QString &fileName);
 
 // A RAW read for the camera qualification: the visible mosaic as IPR's development reads it (the
 // optical black reading applied, nothing developed) and the capture settings a session pairs on.

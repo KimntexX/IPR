@@ -347,7 +347,6 @@ public:
     Q_INVOKABLE void setDecodedImageCacheBudgetBytes(qulonglong budgetBytes);
     // Single noise reduction control: one amount in [0, 100] sets both strengths.
     Q_INVOKABLE void setDenoiseAmount(int value);
-    Q_INVOKABLE void setDenoiseBeforeProfile(bool enabled);
     Q_INVOKABLE void setNeuralDenoisePreferences(bool enabled, const QString &modelPath = {});
     Q_INVOKABLE void setNeuralDenoiseEnabled(bool enabled);
     Q_INVOKABLE void setNeuralDenoiseStrength(int strength);
@@ -549,7 +548,7 @@ private:
     ImageImport::Capabilities m_importCapabilities;
     QStringList m_importWarnings;
     RawSelection::Choice m_raw;   // the RAW development chosen for the open photo
-    bool m_denoiseBeforeProfile = false;   // experimental session switch, kept across images
+    bool m_denoiseBeforeProfile = false;   // signed development, chosen by camera at each opening
     bool m_neuralAllowed = false;
     bool m_neuralReload = false;
     bool m_neuralApplied = false;

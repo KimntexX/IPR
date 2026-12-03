@@ -158,7 +158,6 @@ Item {
             denoiseLuminanceSlider.value = editor.adjustmentValue("denoiseLuminance")
             denoiseChrominanceSlider.value = editor.adjustmentValue("denoiseChrominance")
             root.reloadDenoiseAmount()
-            denoiseBeforeProfileCheck.checked = editor.adjustmentValue("denoiseBeforeProfile") > 0
             sharpeningAmountSlider.value = editor.adjustmentValue("sharpeningAmount")
             sharpeningRadiusSlider.value = editor.adjustmentValue("sharpeningRadius")
             sharpeningMaskingSlider.value = editor.adjustmentValue("sharpeningMasking")
@@ -684,16 +683,6 @@ Item {
                         interval: 500
                         onTriggered: editor.setNeuralDenoiseStrength(Math.round(neuralIntensitySlider.value))
                     }
-                }
-
-                PreferenceCheckBox {
-                    id: denoiseBeforeProfileCheck
-                    objectName: "denoiseBeforeProfileCheck"
-                    Layout.fillWidth: true
-                    Layout.minimumWidth: 0
-                    text: qsTr("Signal RAW signé, avant les profils (expérimental)")
-                    enabled: editor.hasImage
-                    onToggled: editor.setDenoiseBeforeProfile(checked)
                 }
 
                 // One amount drives both strengths through the engine's law;
