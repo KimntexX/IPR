@@ -1,4 +1,5 @@
 #include "ExportService.h"
+#include "RawSelection.h"
 
 #include "EditSession.h"
 #include "ImageImporter.h"
@@ -104,10 +105,10 @@ BatchResult exportFiles(Tasks::Context &context, const QStringList &files, const
         if (std::optional<Sidecar::Document> saved = Sidecar::read(fileName)) {
             settings = std::move(saved->settings);
             settings.neuralDenoiseApplied = loaded.neuralApplied;
-            settings.denoiseBeforeProfile = saved->raw.developmentMode == EditRecipe::SignedDevelopment;
         } else
             settings.temperature = static_cast<int>(std::lround(
                 loaded.image.referenceWhiteBalanceKelvin.value_or(5200.0)));
+        settings.denoiseBeforeProfile = RawSelection::signedDevelopment(fileName);   // as it was decoded
         const QString base = QFileInfo(fileName).completeBaseName().isEmpty()
             ? QStringLiteral("image") : QFileInfo(fileName).completeBaseName();
         const QString target = ImageExporter::availablePath(

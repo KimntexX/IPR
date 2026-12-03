@@ -1,4 +1,4 @@
-% translation-source: docs/user/latex/chapters/11-bruit.tex; sha256: cde8637ed50b98dca9af0fea1461b54e6ed8701a45220c697335e47edff0ef4f
+% translation-source: docs/user/latex/chapters/11-bruit.tex; sha256: e5dd2b0e26a9c9c206f3933b17179339ea0a697b253bf865661147d1da163907
 \chapter{Noise reduction}
 \section{Master control and advanced settings}
 The \emph{Noise reduction} slider spans 0 to 100, with zero as reference.
@@ -8,20 +8,23 @@ each component. Its scale is not equivalent to Lightroom's. Open
 may display \emph{Custom} on the master control.
 
 \section{Separate two components}
-\emph{Luminance noise} targets brightness fluctuations; \emph{Color noise}
-targets unwanted chromatic variations. Both controls span0 to 100 and default
+\emph{Luminance Noise} targets brightness fluctuations, and \emph{Color Noise}
+targets unwanted color variation. Both controls range from 0 to 100 and default
 to zero. Their presence does not mean the engine uses AI equivalent to another
 application's.
 
-\section{Experimental RAW path}
-\emph{Signed RAW signal, before profiles (experimental)} is off by default.
-For a compatible RAW and camera context, it selects denoising before optical
-corrections and DCP rendering. Changing this may require re-decoding.
-Without a compatible context, the classic path remains active; the checkbox
-alone therefore does not establish the effective processing path.
-This is session state, not an option guaranteed to persist in the sidecar.
-Do not confuse strengths with this path selection. This path controls
-classic denoising. The separate U-Net control is described in
+\section{Signed development}
+IPR selects the RAW development mode automatically. When it develops a Canon
+CR2 or CR3, it preserves signal below the black level. In this \emph{signed}
+mode, luminance noise reduction works on the sensor signal before lens
+corrections and the DCP profile. Other formats, including DNG, JPEG, and TIFF,
+use standard development.
+
+When a CR2 or CR3 edited in standard mode opens in signed mode, IPR shows
+the change in the RAW panel. It preserves edit settings and history.
+Restoring a history step also uses signed development.
+
+The separate U-Net control is described in
 \emph{AI-assisted denoising and selection}.
 
 \section{How to use it}

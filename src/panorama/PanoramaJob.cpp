@@ -9,6 +9,7 @@
 #include "Resize.h"
 #include "Warp.h"
 
+#include <QCoreApplication>
 #include <QDir>
 #include <QStorageInfo>
 #include <QTemporaryDir>
@@ -97,13 +98,13 @@ Result run(const Request &request)
     const auto stopped = [&] {
         if (request.cancelled && request.cancelled()) {
             result.cancelled = true;
-            result.error = QStringLiteral("Annulé.");
+            result.error = QCoreApplication::translate("PanoramaJob", "Annulé.");
             return true;
         }
         return false;
     };
     if (request.frameCount < 2 || !request.frame) {
-        result.error = QStringLiteral("Il faut au moins deux images pour un panorama.");
+        result.error = QCoreApplication::translate("PanoramaJob", "Il faut au moins deux images pour un panorama.");
         return result;
     }
     if (stopped())
@@ -121,7 +122,7 @@ Result run(const Request &request)
     // Declared before the spools: the files close before their folder goes.
     QTemporaryDir scratch(QDir(root).filePath(QStringLiteral("ipr-panorama-XXXXXX")));
     if (!scratch.isValid()) {
-        result.error = QStringLiteral("Impossible de créer le dossier tampon dans %1.").arg(root);
+        result.error = QCoreApplication::translate("PanoramaJob", "Impossible de créer le dossier tampon dans %1.").arg(root);
         return result;
     }
     const auto freeBytes = [&] {
@@ -144,7 +145,7 @@ Result run(const Request &request)
         report.index = index;
         Frame frame = request.frame(index);
         if (frame.cameraRgb.empty() || frame.cameraRgb.depth() != ipr::Depth::F32 || frame.cameraRgb.channels() != 3) {
-            report.exclusion = frame.error.isEmpty() ? QStringLiteral("Image illisible.") : frame.error;
+            report.exclusion = frame.error.isEmpty() ? QCoreApplication::translate("PanoramaJob", "Image illisible.") : frame.error;
             advance();
             continue;
         }
@@ -161,18 +162,18 @@ Result run(const Request &request)
             // The frames, then a resampled copy of each: the sources leave as they are used.
             const quint64 needed = frameBytes * quint64(request.frameCount) * 2u;
             if (freeBytes() < needed + request.minimumFreeDiskBytes) {
-                result.error = QStringLiteral("Espace disque insuffisant dans %1 : %2 Go nécessaires pour le tampon.")
+                result.error = QCoreApplication::translate("PanoramaJob", "Espace disque insuffisant dans %1 : %2 Go nécessaires pour le tampon.")
                     .arg(root).arg(double(needed + request.minimumFreeDiskBytes) / 1e9, 0, 'f', 1);
                 return result;
             }
         }
         if (frame.cameraRgb.size() != size) {
-            report.exclusion = QStringLiteral("Dimensions différentes du reste de la série.");
+            report.exclusion = QCoreApplication::translate("PanoramaJob", "Dimensions différentes du reste de la série.");
             advance();
             continue;
         }
         if (focalMm > 0.0 && frame.focalMm > 0.0 && std::abs(frame.focalMm - focalMm) > largestFocalGap * focalMm) {
-            report.exclusion = QStringLiteral("Focale différente du reste de la série.");
+            report.exclusion = QCoreApplication::translate("PanoramaJob", "Focale différente du reste de la série.");
             advance();
             continue;
         }
@@ -184,14 +185,14 @@ Result run(const Request &request)
         finer[size_t(index)] = perceptualCopy(frame.cameraRgb, finerScale);
         auto spool = std::make_unique<FrameSpool>(scratch.filePath(QStringLiteral("%1.source").arg(index)));
         if (!spool->write(frame.cameraRgb, result.scratchBytes)) {
-            result.error = QStringLiteral("Écriture impossible dans le dossier tampon (disque plein ?).");
+            result.error = QCoreApplication::translate("PanoramaJob", "Écriture impossible dans le dossier tampon (disque plein ?).");
             return result;
         }
         sources[size_t(index)] = std::move(spool);
         advance();
     }
     if (size.empty()) {
-        result.error = QStringLiteral("Aucune image de la série n'a pu être décodée.");
+        result.error = QCoreApplication::translate("PanoramaJob", "Aucune image de la série n'a pu être décodée.");
         return result;
     }
 
@@ -218,7 +219,7 @@ Result run(const Request &request)
     if (stopped())
         return result;
     if (!solution.valid) {
-        result.error = QStringLiteral("Ces photos ne se recouvrent pas assez pour former un panorama.");
+        result.error = QCoreApplication::translate("PanoramaJob", "Ces photos ne se recouvrent pas assez pour former un panorama.");
         return result;
     }
     PanoramaGeometry::refine(solution, finer, finerScale, size, lens, {}, request.cancelled);
@@ -226,14 +227,14 @@ Result run(const Request &request)
     if (stopped())
         return result;
     if (!solution.valid) {
-        result.error = QStringLiteral("Ces photos ne s'accordent pas sur une même géométrie : ont-elles été prises du même point ?");
+        result.error = QCoreApplication::translate("PanoramaJob", "Ces photos ne s'accordent pas sur une même géométrie : ont-elles été prises du même point ?");
         return result;
     }
     advance();
 
     for (FrameReport &report : result.frames)
         if (report.exclusion.isEmpty())
-            report.exclusion = QStringLiteral("Aucun recouvrement fiable avec le reste de la série.");
+            report.exclusion = QCoreApplication::translate("PanoramaJob", "Aucun recouvrement fiable avec le reste de la série.");
     for (const int member : solution.members) {
         result.frames[size_t(member)].used = true;
         result.frames[size_t(member)].exclusion.clear();
@@ -258,7 +259,7 @@ Result run(const Request &request)
         PanoramaGeometry::FrameView view{solution.worldToCamera[size_t(member)], solution.focal, solution.distortion, size};
         ipr::Rectd area;
         if (!PanoramaGeometry::outline(surface, view, area)) {
-            result.error = QStringLiteral("Ce champ dépasse ce qu'une projection plane peut tenir : choisissez une projection cylindrique ou sphérique.");
+            result.error = QCoreApplication::translate("PanoramaJob", "Ce champ dépasse ce qu'une projection plane peut tenir : choisissez une projection cylindrique ou sphérique.");
             return result;
         }
         whole = outlines.empty() ? area : (area | whole);
@@ -303,12 +304,12 @@ Result run(const Request &request)
         const ipr::Recti area = ipr::Recti(int(std::floor(placed.x)) - 1, int(std::floor(placed.y)) - 1,
                                        int(std::ceil(placed.width)) + 3, int(std::ceil(placed.height)) + 3) & canvasArea;
         if (area.width >= largestWarp || area.height >= largestWarp) {
-            result.error = QStringLiteral("Une photo occupe une trop grande partie de cette projection : choisissez-en une autre.");
+            result.error = QCoreApplication::translate("PanoramaJob", "Une photo occupe une trop grande partie de cette projection : choisissez-en une autre.");
             return result;
         }
         ipr::Image source;
         if (!sources[size_t(member)]->read(size, ipr::Depth::F32, 3, 0, size.height, source)) {
-            result.error = QStringLiteral("Lecture impossible dans le dossier tampon.");
+            result.error = QCoreApplication::translate("PanoramaJob", "Lecture impossible dans le dossier tampon.");
             return result;
         }
         sources[size_t(member)]->remove();
@@ -325,7 +326,7 @@ Result run(const Request &request)
         auto colourSpool = std::make_unique<FrameSpool>(scratch.filePath(QStringLiteral("%1.warped").arg(member)));
         auto validSpool = std::make_unique<FrameSpool>(scratch.filePath(QStringLiteral("%1.valid").arg(member)));
         if (!colourSpool->write(warped, result.scratchBytes) || !validSpool->write(valid, result.scratchBytes)) {
-            result.error = QStringLiteral("Écriture impossible dans le dossier tampon (disque plein ?).");
+            result.error = QCoreApplication::translate("PanoramaJob", "Écriture impossible dans le dossier tampon (disque plein ?).");
             return result;
         }
         warpedColour.push_back(std::move(colourSpool));
@@ -342,7 +343,7 @@ Result run(const Request &request)
     if (stopped())
         return result;
     if (labels.empty()) {
-        result.error = QStringLiteral("Calcul des raccords impossible.");
+        result.error = QCoreApplication::translate("PanoramaJob", "Calcul des raccords impossible.");
         return result;
     }
     advance();
@@ -364,7 +365,7 @@ Result run(const Request &request)
     if (request.edges == Edges::Crop) {
         const ipr::Recti best = PanoramaBlend::lowRectangle(covered);
         if (best.empty()) {
-            result.error = QStringLiteral("Aucun rectangle plein dans ce panorama.");
+            result.error = QCoreApplication::translate("PanoramaJob", "Aucun rectangle plein dans ce panorama.");
             return result;
         }
         result.kept = ipr::Recti(best.x * cell, best.y * cell, best.width * cell, best.height * cell) & canvasArea;
@@ -404,7 +405,7 @@ Result run(const Request &request)
             if (!warpedColour[m]->read(areas[m].size(), ipr::Depth::F32, 3, top - areas[m].y, rows, entry.colour) ||
                 !warpedValid[m]->read(areas[m].size(), ipr::Depth::U8, 1, top - areas[m].y, rows, entry.valid)) {
                 result.cameraRgb = {};
-                result.error = QStringLiteral("Lecture impossible dans le dossier tampon.");
+                result.error = QCoreApplication::translate("PanoramaJob", "Lecture impossible dans le dossier tampon.");
                 return result;
             }
             entry.layer = &layers[m];
@@ -434,13 +435,13 @@ Result run(const Request &request)
         });
         if (filling.outcome == PanoramaFill::Outcome::Cancelled || stopped()) {
             result.cancelled = true;
-            result.error = QStringLiteral("Annulé.");
+            result.error = QCoreApplication::translate("PanoramaJob", "Annulé.");
             result.cameraRgb = {};
             return result;
         }
         if (filling.outcome == PanoramaFill::Outcome::TooLittleKnown) {
             result.cameraRgb = {};
-            result.error = QStringLiteral("Trop peu d'image réelle pour remplir les bords : recadrez plutôt.");
+            result.error = QCoreApplication::translate("PanoramaJob", "Trop peu d'image réelle pour remplir les bords : recadrez plutôt.");
             return result;
         }
         result.filledShare = filling.filledShare;

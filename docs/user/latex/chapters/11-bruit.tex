@@ -12,16 +12,19 @@ Une combinaison indépendante peut afficher \emph{Perso.} sur la commande global
 Les deux contrôles vont de 0 à 100, référence zéro. Leur présence ne signifie
 pas que le moteur utilise une IA équivalente à celle d’un autre logiciel.
 
-\section{Chemin RAW expérimental}
-La case \emph{Signal RAW signé, avant les profils (expérimental)} est désactivée
-par défaut. Elle sélectionne, pour un RAW et un contexte caméra compatibles,
-un débruitage avant les corrections optiques et le rendu DCP. Le changement
-peut nécessiter un redécodage. Sans contexte compatible, le chemin classique
-reste utilisé ; la case seule n'atteste donc pas du chemin effectif.
-Cette sélection est un état de session, pas une option garantie persistée
-dans le sidecar. Les forces et cette sélection ne doivent pas être confondues.
-Ce chemin concerne le débruitage classique. Le débruitage par U-Net est
-une commande distincte décrite dans le chapitre
+\section{Développement signé}
+IPR choisit seul le développement d'un RAW, sans case à cocher. Pour les RAW
+Canon CR2 et CR3, qu'il développe lui-même, il garde le signal sous le noir :
+c'est le développement \emph{signé}. Le débruitage de luminance agit alors sur le
+signal du capteur, avant les corrections optiques et le profil DCP. Les autres
+formats (DNG, JPEG, TIFF…) suivent le développement standard.
+
+Une photo CR2 ou CR3 retouchée autrefois en développement standard s'ouvre en
+développement signé. IPR l'indique dans le panneau RAW. Ses réglages
+et son historique sont conservés ; une étape restaurée est, elle aussi,
+développée en signé.
+
+Le débruitage par U-Net est une commande distincte décrite dans le chapitre
 \emph{Débruitage et sélection assistés par IA}.
 
 \section{Méthode d’utilisation}

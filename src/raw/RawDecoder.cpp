@@ -14,6 +14,7 @@
 #include "Parallel.h"
 #include "Pixels.h"
 
+#include <QCoreApplication>
 #include <QFileInfo>
 #include <QDir>
 #include <QBuffer>
@@ -67,7 +68,7 @@ bool addFormatHandler(const QStringList &extensions, DecodeFunction decodeFuncti
 {
     if (!decodeFunction || extensions.isEmpty()) {
         if (error)
-            *error = QStringLiteral("Un décodeur RAW et au moins une extension sont requis.");
+            *error = QCoreApplication::translate("RawDecoder", "Un décodeur RAW et au moins une extension sont requis.");
         return false;
     }
 
@@ -79,7 +80,7 @@ bool addFormatHandler(const QStringList &extensions, DecodeFunction decodeFuncti
         if (!suffix.match(value).hasMatch() ||
             unique.contains(value)) {
             if (error)
-                *error = QStringLiteral("La liste d'extensions RAW est invalide.");
+                *error = QCoreApplication::translate("RawDecoder", "La liste d'extensions RAW est invalide.");
             return false;
         }
         unique.insert(value);
@@ -92,7 +93,7 @@ bool addFormatHandler(const QStringList &extensions, DecodeFunction decodeFuncti
         for (const QString &extension : normalized) {
             if (handler.extensions.contains(extension)) {
                 if (error)
-                    *error = QStringLiteral("Un décodeur existe déjà pour .%1.")
+                    *error = QCoreApplication::translate("RawDecoder", "Un décodeur existe déjà pour .%1.")
                                  .arg(extension);
                 return false;
             }
@@ -196,6 +197,28 @@ private:
     std::function<bool()> m_cancelled;
     bool m_failed = false;
 };
+
+// What the user reads when LibRaw fails: a sentence in their language, LibRaw's own text in the log.
+QString librawMessage(int code)
+{
+    qWarning().noquote() << "IPR LibRaw |" << libraw_strerror(code);
+    switch (code) {
+    case LIBRAW_CANCELLED_BY_CALLBACK:
+        return QCoreApplication::translate("RawDecoder", "Chargement annulé.");
+    case LIBRAW_FILE_UNSUPPORTED:
+        return QCoreApplication::translate("RawDecoder", "Ce format RAW n'est pas pris en charge.");
+    case LIBRAW_IO_ERROR:
+        return QCoreApplication::translate("RawDecoder", "Lecture du fichier impossible : il est peut-être endommagé ou inaccessible.");
+    case LIBRAW_DATA_ERROR:
+        return QCoreApplication::translate("RawDecoder", "Les données du RAW sont endommagées.");
+    case LIBRAW_UNSUFFICIENT_MEMORY:
+        return QCoreApplication::translate("RawDecoder", "Mémoire insuffisante pour décoder ce RAW.");
+    case LIBRAW_NO_THUMBNAIL:
+        return QCoreApplication::translate("RawDecoder", "Aucune vignette embarquée n'est disponible.");
+    default:
+        return QCoreApplication::translate("RawDecoder", "Décodage du RAW impossible. Le détail est dans le journal.");
+    }
+}
 
 // Opens a RAW by its wide path on Windows: the local 8-bit encoding cannot hold
 // every file name (accented folders such as tests/image/colorimétrie).
@@ -432,7 +455,7 @@ ColorPipeline::WorkingImage decodeCameraDng(const QString &fileName, const Optio
         content.cameraMake, content.cameraModel, content.lensMake, content.lensModel, options.profileDirectories,
         options.cancellationRequested);
     if (options.cancellationRequested && options.cancellationRequested()) {
-        if (error) *error = QStringLiteral("Chargement annulé.");
+        if (error) *error = QCoreApplication::translate("RawDecoder", "Chargement annulé.");
         return {};
     }
     if (options.preferCameraNeutral)
@@ -443,7 +466,7 @@ ColorPipeline::WorkingImage decodeCameraDng(const QString &fileName, const Optio
         profiles.dcpPath = options.dcpProfileOverride;
     if (profiles.dcpPath.isEmpty()) {
         if (error)
-            *error = QStringLiteral("Aucun profil de couleur pour %1 : ce fichier a besoin de celui de son boîtier.")
+            *error = QCoreApplication::translate("RawDecoder", "Aucun profil de couleur pour %1 : ce fichier a besoin de celui de son boîtier.")
                          .arg(content.cameraModel);
         return {};
     }
@@ -457,7 +480,7 @@ ColorPipeline::WorkingImage decodeCameraDng(const QString &fileName, const Optio
     ColorPipeline::WorkingImage image = CameraSignal::render(std::move(signal), profiles.dcpPath, content.renderOptions, error);
     if (image.isNull())
         return {};
-    image.sourceProfile = QStringLiteral("DCP %1 → Rec.2020 linéaire").arg(QFileInfo(profiles.dcpPath).completeBaseName());
+    image.sourceProfile = QCoreApplication::translate("RawDecoder", "DCP %1 → Rec.2020 linéaire").arg(QFileInfo(profiles.dcpPath).completeBaseName());
     image.referenceWhiteBalanceKelvin = content.whiteBalanceKelvin;
     const CameraProfileEngine::DcpRenderOptions &render = content.renderOptions;
     if (metadata) {
@@ -541,7 +564,7 @@ ColorPipeline::WorkingImage decodeWithLibRaw(const QString &fileName,
     int result = openRaw(raw, fileName);
     if (result != LIBRAW_SUCCESS) {
         if (error)
-            *error = QString::fromLatin1(libraw_strerror(result));
+            *error = librawMessage((result));
         return {};
     }
     timer.mark("open_file");
@@ -592,7 +615,7 @@ ColorPipeline::WorkingImage decodeWithLibRaw(const QString &fileName,
         } else {
             profiles.lcpPath.clear();
             if (metadata)
-                metadata->developmentWarning += QStringLiteral(" Profil LCP enregistré introuvable ou incompatible ; corrections optiques non appliquées. ");
+                metadata->developmentWarning += QCoreApplication::translate("RawDecoder", " Profil LCP enregistré introuvable ou incompatible ; corrections optiques non appliquées. ");
         }
     }
     const CameraProfileEngine::LcpRenderOptions opticalOptions{
@@ -607,7 +630,7 @@ ColorPipeline::WorkingImage decodeWithLibRaw(const QString &fileName,
             // apply it to a different camera, but keep automatic import usable.
             qWarning() << "Profil DCP incompatible : sélection automatique conservée.";
             if (metadata)
-                metadata->developmentWarning = QStringLiteral("Profil demandé introuvable ou incompatible ; profil automatique utilisé.");
+                metadata->developmentWarning = QCoreApplication::translate("RawDecoder", "Profil demandé introuvable ou incompatible ; profil automatique utilisé.");
         }
     }
     if (metadata && options.listDcpProfiles)
@@ -615,7 +638,7 @@ ColorPipeline::WorkingImage decodeWithLibRaw(const QString &fileName,
             sourceMetadata.cameraMake, sourceMetadata.cameraModel, options.profileDirectories);
     timer.mark("find_profiles");
     if (options.cancellationRequested && options.cancellationRequested()) {
-        if (error) *error = QStringLiteral("Chargement annulé.");
+        if (error) *error = QCoreApplication::translate("RawDecoder", "Chargement annulé.");
         return {};
     }
     CameraProfileEngine::CaptureSettings capture;
@@ -695,7 +718,7 @@ ColorPipeline::WorkingImage decodeWithLibRaw(const QString &fileName,
         const auto calibration = RawNormalization::resolve(manifest, context, &normalizationReason);
         if (metadata)
             metadata->normalizationReason = normalizationReason.isEmpty()
-                ? QStringLiteral("Aucune règle compatible avec ce boîtier, profil et mode capteur.")
+                ? QCoreApplication::translate("RawDecoder", "Aucune règle compatible avec ce boîtier, profil et mode capteur.")
                 : normalizationReason;
         if (calibration) {
             raw.imgdata.color.maximum = raw.imgdata.rawdata.color.maximum = calibration->whiteLevel;
@@ -740,12 +763,13 @@ ColorPipeline::WorkingImage decodeWithLibRaw(const QString &fileName,
                     }
                 } catch (const std::exception &exception) {
                     decoded = {};
-                    developed.error = QString::fromLocal8Bit(exception.what());
+                    qWarning().noquote() << "IPR development |" << QString::fromLocal8Bit(exception.what());
+                    developed.error = QCoreApplication::translate("RawDecoder", "Le développement du RAW a échoué. Le détail est dans le journal.");
                 }
                 if (decoded.empty()) {
                     if (error)
                         *error = options.cancellationRequested && options.cancellationRequested()
-                                     ? QString::fromLatin1(libraw_strerror(LIBRAW_CANCELLED_BY_CALLBACK))
+                                     ? librawMessage((LIBRAW_CANCELLED_BY_CALLBACK))
                                      : developed.error;
                     return {};
                 }
@@ -766,7 +790,7 @@ ColorPipeline::WorkingImage decodeWithLibRaw(const QString &fileName,
             result = LIBRAW_CANCELLED_BY_CALLBACK;
         if (result != LIBRAW_SUCCESS) {
             if (error)
-                *error = QString::fromLatin1(libraw_strerror(result));
+                *error = librawMessage((result));
             return {};
         }
         processed.reset(raw.dcraw_make_mem_image(&result));
@@ -776,8 +800,8 @@ ColorPipeline::WorkingImage decodeWithLibRaw(const QString &fileName,
             processed->colors != 3) {
             if (error) {
                 *error = result == LIBRAW_SUCCESS
-                             ? QStringLiteral("LibRaw n'a pas fourni une image RGB 16 bits.")
-                             : QString::fromLatin1(libraw_strerror(result));
+                             ? QCoreApplication::translate("RawDecoder", "LibRaw n'a pas fourni une image RGB 16 bits.")
+                             : librawMessage((result));
             }
             return {};
         }
@@ -866,8 +890,8 @@ ColorPipeline::WorkingImage decodeWithLibRaw(const QString &fileName,
     }
     if (!image.isNull()) {
         image.sourceProfile = profiles.dcpPath.isEmpty()
-                                  ? QStringLiteral("Matrice couleur LibRaw → Rec.2020 linéaire")
-                                  : QStringLiteral("DCP %1 → Rec.2020 linéaire")
+                                  ? QCoreApplication::translate("RawDecoder", "Matrice couleur LibRaw → Rec.2020 linéaire")
+                                  : QCoreApplication::translate("RawDecoder", "DCP %1 → Rec.2020 linéaire")
                                         .arg(QFileInfo(profiles.dcpPath).completeBaseName());
         image.referenceWhiteBalanceKelvin = sourceWhiteBalanceKelvin;
     }
@@ -899,7 +923,7 @@ QImage decodeEmbeddedThumbnailWithLibRaw(const QString &fileName,
     int result = openRaw(raw, fileName);
     if (result != LIBRAW_SUCCESS) {
         if (error)
-            *error = QString::fromLatin1(libraw_strerror(result));
+            *error = librawMessage((result));
         return {};
     }
 
@@ -922,7 +946,7 @@ QImage decodeEmbeddedThumbnailWithLibRaw(const QString &fileName,
     result = chosen >= 0 ? raw.unpack_thumb_ex(chosen) : raw.unpack_thumb();
     if (result != LIBRAW_SUCCESS) {
         if (error)
-            *error = QString::fromLatin1(libraw_strerror(result));
+            *error = librawMessage((result));
         return {};
     }
 
@@ -931,8 +955,8 @@ QImage decodeEmbeddedThumbnailWithLibRaw(const QString &fileName,
     if (!processed || result != LIBRAW_SUCCESS) {
         if (error) {
             *error = result == LIBRAW_SUCCESS
-                         ? QStringLiteral("Aucune vignette embarquée n'est disponible.")
-                         : QString::fromLatin1(libraw_strerror(result));
+                         ? QCoreApplication::translate("RawDecoder", "Aucune vignette embarquée n'est disponible.")
+                         : librawMessage((result));
         }
         return {};
     }
@@ -966,7 +990,7 @@ QImage decodeEmbeddedThumbnailWithLibRaw(const QString &fileName,
 
     if (thumbnail.isNull()) {
         if (error)
-            *error = QStringLiteral("LibRaw a fourni une vignette non prise en charge.");
+            *error = QCoreApplication::translate("RawDecoder", "LibRaw a fourni une vignette non prise en charge.");
         return {};
     }
     if (maximumSize.isValid())
@@ -989,14 +1013,14 @@ QImage developThumbnailWithLibRaw(const QString &fileName, const QSize &maximumS
     if (result == LIBRAW_SUCCESS) result = raw.unpack();
     if (result == LIBRAW_SUCCESS) result = raw.dcraw_process();
     if (result != LIBRAW_SUCCESS) {
-        if (error) *error = QString::fromLatin1(libraw_strerror(result));
+        if (error) *error = librawMessage((result));
         return {};
     }
     std::unique_ptr<libraw_processed_image_t, void (*)(libraw_processed_image_t *)> processed(
         raw.dcraw_make_mem_image(&result), &LibRaw::dcraw_clear_mem);
     if (!processed || result != LIBRAW_SUCCESS || processed->type != LIBRAW_IMAGE_BITMAP ||
         processed->bits != 8 || processed->colors != 3) {
-        if (error) *error = QStringLiteral("LibRaw n'a pas fourni d'image exploitable pour la vignette.");
+        if (error) *error = QCoreApplication::translate("RawDecoder", "LibRaw n'a pas fourni d'image exploitable pour la vignette.");
         return {};
     }
     // copy(): the image must outlive LibRaw's buffer, and scaled() may share its source.
@@ -1020,8 +1044,11 @@ void registerBuiltInHandlers()
             if (openRaw(*raw, path) != LIBRAW_SUCCESS) return std::nullopt;
             return estimateWhiteBalanceKelvin(*raw);
         }, developThumbnailWithLibRaw};
-    if (!addFormatHandler({QStringLiteral("cr2")}, decodeCr2, &error, format) ||
-        !addFormatHandler({QStringLiteral("cr3")}, decodeCr3, &error, format) ||
+    // IPR develops the Canon mosaics itself, signed (P6); the DNG of other cameras stays standard.
+    FormatOptions canon = format;
+    canon.signedDevelopment = true;
+    if (!addFormatHandler({QStringLiteral("cr2")}, decodeCr2, &error, canon) ||
+        !addFormatHandler({QStringLiteral("cr3")}, decodeCr3, &error, canon) ||
         !addFormatHandler({QStringLiteral("dng")},
                           [](const QString &file, const Options &options, ImageMetadata *metadata, QString *message) {
                               return CameraDng::isCameraDng(file) ? decodeCameraDng(file, options, metadata, message)
@@ -1049,13 +1076,13 @@ ColorPipeline::WorkingImage applyProfile(const DcpSource &source, const QString 
     // Calibrated camera buffers are bound to the selected profile/white level.
     // Profile changes must resolve calibration/render parameters again by decoding.
     if (source.metadata.rawNormalizationApplied) {
-        if (error) *error = QStringLiteral("Un changement de profil calibré nécessite un nouveau décodage.");
+        if (error) *error = QCoreApplication::translate("RawDecoder", "Un changement de profil calibré nécessite un nouveau décodage.");
         return {};
     }
     const QString path = profile.isEmpty() ? source.defaultProfile : profile;
     if (source.cameraRgb.empty() || !CameraProfileEngine::dcpMatchesCamera(
             path, source.metadata.cameraMake, source.metadata.cameraModel)) {
-        if (error) *error = QStringLiteral("Profil DCP absent ou incompatible avec le boîtier.");
+        if (error) *error = QCoreApplication::translate("RawDecoder", "Profil DCP absent ou incompatible avec le boîtier.");
         return {};
     }
     CameraSignal::Source signal;
@@ -1174,7 +1201,7 @@ ColorPipeline::WorkingImage decode(const QString &fileName,
 
     if (!decoder) {
         if (error)
-            *error = QStringLiteral("Aucun décodeur n'est enregistré pour .%1.")
+            *error = QCoreApplication::translate("RawDecoder", "Aucun décodeur n'est enregistré pour .%1.")
                          .arg(extension);
         return {};
     }
@@ -1190,7 +1217,7 @@ ColorPipeline::WorkingImage decode(const QString &fileName,
     if (!result.isNull() && (result.colorSpace != ColorPipeline::workingColorSpace() ||
         result.linearRgba.depth() != ipr::Depth::F32 || result.linearRgba.channels() != 4 ||
         !ipr::allFinite(result.linearRgba))) {
-        if (error) *error = QStringLiteral("Le décodeur n'a pas fourni un master Rec.2020 linéaire RGBA fini.");
+        if (error) *error = QCoreApplication::translate("RawDecoder", "Le décodeur n'a pas fourni un master Rec.2020 linéaire RGBA fini.");
         return {};
     }
     if (!result.isNull() && metadata && options.retainedDcpSource &&
@@ -1219,7 +1246,7 @@ QImage runThumbnail(ThumbnailFunction FormatOptions::*function, const QString &f
         }
     }
     if (!thumbnail) {
-        if (error) *error = QStringLiteral("Aucun lecteur de vignette enregistré pour .%1.").arg(extension);
+        if (error) *error = QCoreApplication::translate("RawDecoder", "Aucun lecteur de vignette enregistré pour .%1.").arg(extension);
         return {};
     }
     // Execute outside the registry lock: a callback may query supported formats.
@@ -1259,6 +1286,17 @@ std::optional<std::array<qint64, 2>> exifRational(double value)
     return std::array<qint64, 2>{tenths / common, 10 / common};
 }
 
+bool developsSigned(const QString &fileName)
+{
+    ensureBuiltInHandlers();
+    auto &store = registry();
+    QMutexLocker lock(&store.mutex);
+    for (const auto &handler : store.handlers)
+        if (handler.extensions.contains(QFileInfo(fileName).suffix().toLower()))
+            return handler.options.signedDevelopment;
+    return false;
+}
+
 std::optional<SensorReading> readSensor(const QString &fileName, QString *error)
 {
     const auto owned = std::make_unique<LibRaw>();   // heap: too large for worker stacks
@@ -1266,7 +1304,7 @@ std::optional<SensorReading> readSensor(const QString &fileName, QString *error)
     int result = openRaw(raw, fileName);
     if (result == LIBRAW_SUCCESS) result = raw.unpack();
     if (result != LIBRAW_SUCCESS) {
-        if (error) *error = QString::fromLatin1(libraw_strerror(result));
+        if (error) *error = librawMessage((result));
         return std::nullopt;
     }
     std::array<double, 4> opticalBlackNoise{};
@@ -1274,7 +1312,7 @@ std::optional<SensorReading> readSensor(const QString &fileName, QString *error)
     SensorReading reading;
     reading.input = LibRawInput::read(raw);
     if (reading.input.mosaic.empty()) {
-        if (error) *error = QStringLiteral("Ce RAW n'a pas de mosaïque Bayer.");
+        if (error) *error = QCoreApplication::translate("RawDecoder", "Ce RAW n'a pas de mosaïque Bayer.");
         return std::nullopt;
     }
     reading.input.readVariance = opticalBlackNoise;

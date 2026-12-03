@@ -318,9 +318,10 @@ int main(int argc, char **argv)
                    histogram->property("visible").toBool() && dialog->property("visible").toBool(),
                    "panel visibility and preferences dialog should react at runtime")) return 1;
         QObject *tabs = dialog->findChild<QObject *>("preferencesTabs");
-        const QStringList pages{"interfacePreferencesPage", "appearancePreferencesPage", "advancedRawPreferencesPage"};
-        if (!check(tabs && tabs->property("count").toInt() == 3,
-                   "preferences must provide three independent navigation tabs")) return 1;
+        const QStringList pages{"interfacePreferencesPage", "appearancePreferencesPage", "advancedRawPreferencesPage",
+                                "shortcutsPreferencesPage"};
+        if (!check(tabs && tabs->property("count").toInt() == 4,
+                   "preferences must provide four independent navigation tabs")) return 1;
         for (int index = 0; index < pages.size(); ++index) {
             tabs->setProperty("currentIndex", index);
             QCoreApplication::processEvents();
@@ -329,6 +330,60 @@ int main(int argc, char **argv)
                        page->property("contentWidth").toDouble() <= page->width() &&
                        page->findChild<QObject *>("preferenceScrollBar")->property("width").toDouble() == 6,
                        "each preferences page must fit and use a slim scrollbar")) return 1;
+        }
+        // For a visual review: each page of the window saved where IPR_PREFERENCES_GRAB says.
+        if (const QString grab = qEnvironmentVariable("IPR_PREFERENCES_GRAB"); !grab.isEmpty()) {
+            for (int index = 0; index < pages.size(); ++index) {
+                tabs->setProperty("currentIndex", index);
+                QEventLoop drawn;
+                QTimer::singleShot(300, &drawn, &QEventLoop::quit);
+                drawn.exec();
+                if (auto *quick = qobject_cast<QQuickWindow *>(window))
+                    quick->grabWindow().save(QStringLiteral("%1-%2.png").arg(grab).arg(index));
+            }
+        }
+        // A shortcut is typed into its field, then works: Ctrl+H hides the histogram.
+        {
+            tabs->setProperty("currentIndex", 3);
+            QCoreApplication::processEvents();
+            const std::function<QQuickItem *(QQuickItem *, const QString &)> item =
+                [&](QQuickItem *from, const QString &name) -> QQuickItem * {
+                if (!from) return nullptr;
+                if (from->objectName() == name) return from;
+                for (QQuickItem *child : from->childItems())
+                    if (QQuickItem *found = item(child, name)) return found;
+                return nullptr;
+            };
+            auto *quick = qobject_cast<QQuickWindow *>(window);
+            QQuickItem *field = item(quick ? quick->contentItem() : nullptr, QStringLiteral("shortcut_showHistogram"));
+            if (!check(field && preferences.shortcuts().value("showHistogram").toString().isEmpty(),
+                       "the histogram command has a shortcut field, empty")) return 1;
+            QMetaObject::invokeMethod(field, "clicked");
+            QCoreApplication::processEvents();
+            QKeyEvent press(QEvent::KeyPress, Qt::Key_H, Qt::ControlModifier, QStringLiteral("h"));
+            QKeyEvent release(QEvent::KeyRelease, Qt::Key_H, Qt::ControlModifier, QStringLiteral("h"));
+            QCoreApplication::sendEvent(window, &press);
+            QCoreApplication::sendEvent(window, &release);
+            QCoreApplication::processEvents();
+            if (!check(preferences.shortcuts().value("showHistogram").toString() == QStringLiteral("Ctrl+H"),
+                       "the combination typed into the field becomes the shortcut")) return 1;
+            QMetaObject::invokeMethod(dialog, "close");
+            QCoreApplication::processEvents();
+            {
+                QEventLoop closing;
+                QTimer::singleShot(250, &closing, &QEventLoop::quit);
+                closing.exec();
+            }
+            const bool shown = histogram->property("visible").toBool();
+            shortcut(Qt::Key_H, Qt::ControlModifier, "h");
+            if (!check(histogram->property("visible").toBool() != shown, "the new shortcut toggles the histogram")) return 1;
+            shortcut(Qt::Key_H, Qt::ControlModifier, "h");
+            QObject *mark = root->findChild<QObject *>(QStringLiteral("showHistogramAction"));
+            if (!check(mark && mark->property("checked").toBool() == shown && preferences.setShortcut("showHistogram", "").isEmpty(),
+                       "the Display action follows the panel")) return 1;
+            window->requestActivate();
+            QMetaObject::invokeMethod(dialog, "open");
+            QCoreApplication::processEvents();
         }
         tabs->setProperty("currentIndex", 0);
         {

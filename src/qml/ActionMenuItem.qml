@@ -17,15 +17,14 @@ Basic.MenuItem {
         value: control.command ? control.command.text : ""
     }
     onTriggered: if (command) command.trigger()
+    // The shortcut as the system writes it ("Ctrl+Maj+O", "⌘⇧O").
     readonly property string shortcutHint: {
-        if (!source) return ""
-        const key = source.shortcut
-        const command = Qt.platform.os === "osx" ? "Cmd" : "Ctrl"
-        if (key === StandardKey.Open) return command + "+O"
-        if (key === StandardKey.Save) return command + "+S"
-        const label = key ? String(key).replace("Shift", "Maj") : ""
-        return Qt.platform.os === "osx" ? label.replace("Ctrl", "Cmd") : label
+        const key = source && source.shortcut ? String(source.shortcut) : ""
+        if (key.length === 0) return ""
+        return typeof uiPreferences !== "undefined" && uiPreferences ? uiPreferences.shortcutLabel(key) : key
     }
+    // The check mark of a checkable item on the right, after the shortcut.
+    indicator: Item { }
     contentItem: RowLayout {
         spacing: 16
         opacity: control.enabled ? 1 : 0.45
@@ -36,7 +35,6 @@ Basic.MenuItem {
             font: control.font
             Layout.fillWidth: true
             Layout.minimumWidth: 0
-            leftPadding: control.checkable ? 20 : 0
             elide: Text.ElideRight
         }
         Text {
@@ -44,6 +42,16 @@ Basic.MenuItem {
             color: control.palette.windowText
             font.pixelSize: 11
             visible: text.length > 0
+        }
+        Text {
+            objectName: "menuCheckMark"
+            text: "✓"
+            color: control.palette.text
+            font: control.font
+            visible: control.checkable
+            opacity: control.checked ? 1 : 0
+            Layout.preferredWidth: 16
+            horizontalAlignment: Text.AlignRight
         }
     }
     background: Rectangle {

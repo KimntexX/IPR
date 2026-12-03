@@ -221,7 +221,7 @@ ColumnLayout {
                 Accessible.name: qsTr("Restaurer l'instantané %1").arg(parent.modelData.name)
                 HelpTip { text: parent.ToolTip.text }
                 ToolTip.text: qsTr("Restaurer (créé le %1)").arg(
-                    Qt.formatDateTime(parent.modelData.created, "dd/MM/yyyy HH:mm"))
+                    parent.modelData.created.toLocaleString(Qt.locale(), Locale.ShortFormat))
                 onClicked: root.editor.restoreSnapshot(parent.index)
             }
             PreferenceButton {

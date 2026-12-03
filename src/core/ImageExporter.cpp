@@ -55,7 +55,7 @@ bool writeLinearDng(const ColorPipeline::WorkingImage &image,
     TIFF *tiff = openTiffForWrite(fileName);
     if (!tiff) {
         if (error)
-            *error = QStringLiteral("Impossible de créer le fichier DNG.");
+            *error = QCoreApplication::translate("ImageExporter", "Impossible de créer le fichier DNG.");
         return false;
     }
 
@@ -112,7 +112,7 @@ bool writeLinearDng(const ColorPipeline::WorkingImage &image,
         TIFFClose(tiff);
         QFile::remove(fileName);
         if (error)
-            *error = QStringLiteral("Impossible d'écrire les métadonnées DNG.");
+            *error = QCoreApplication::translate("ImageExporter", "Impossible d'écrire les métadonnées DNG.");
         return false;
     }
 
@@ -131,7 +131,7 @@ bool writeLinearDng(const ColorPipeline::WorkingImage &image,
             TIFFClose(tiff);
             QFile::remove(fileName);
             if (error)
-                *error = QStringLiteral("Impossible d'écrire les pixels DNG.");
+                *error = QCoreApplication::translate("ImageExporter", "Impossible d'écrire les pixels DNG.");
             return false;
         }
     }
@@ -142,7 +142,7 @@ bool writeLinearDng(const ColorPipeline::WorkingImage &image,
     if (!flushed) {
         QFile::remove(fileName);
         if (error)
-            *error = QStringLiteral("Impossible de terminer l'écriture du DNG.");
+            *error = QCoreApplication::translate("ImageExporter", "Impossible de terminer l'écriture du DNG.");
         return false;
     }
     return true;
