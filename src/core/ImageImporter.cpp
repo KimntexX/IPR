@@ -2,6 +2,7 @@
 
 #include "Pixels.h"
 
+#include <QCoreApplication>
 #include <QFileInfo>
 #include <QImageReader>
 #include <QRegularExpression>
@@ -197,7 +198,7 @@ bool complete(Result &result)
     }
     if (!valid || !result.error.isEmpty()) {
         if (result.error.isEmpty())
-            result.error = QStringLiteral("L'import n'a pas fourni un master Rec.2020 linéaire RGBA fini.");
+            result.error = QCoreApplication::translate("ImageImporter", "L'import n'a pas fourni un master Rec.2020 linéaire RGBA fini.");
         result.image = {};
         result.dcpSource.reset();
         return false;
@@ -215,7 +216,7 @@ bool complete(Result &result)
     if (!result.metadata.developmentWarning.isEmpty())
         result.warnings.append(result.metadata.developmentWarning);
     if (!result.metadata.cameraRaw && !result.metadata.hasEmbeddedColorProfile)
-        result.warnings.append(QStringLiteral("Profil ICC absent ou invalide : sRGB supposé."));
+        result.warnings.append(QCoreApplication::translate("ImageImporter", "Profil ICC absent ou invalide : sRGB supposé."));
     return true;
 }
 }

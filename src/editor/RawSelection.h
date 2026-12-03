@@ -45,6 +45,15 @@ QString manifest(const Choice &choice);
 // The engine a recipe records, to warn when a photo was developed by another one.
 QString engineVersion();
 
+// The development of a photo (P6): signed for a Canon CR2 or CR3 RAW, standard for any other
+// format. It follows the format only: a saved recipe in the other mode is developed again in this one.
+bool signedDevelopment(const QString &path);
+
+// A photo saved with a lens profile takes the later version installed beside it, when the saved
+// one is intact: true when the recipe changed. Applies at opening, in background work and to a
+// restored step, so that the former profile does not come back.
+bool takeLaterLensProfile(RawDevelopment &raw);
+
 // The choice a recipe records, as it is (history, refused change).
 Choice fromRecipe(const RawDevelopment &raw);
 // The choice saved for a photo being opened: resources found again by their bytes, and a

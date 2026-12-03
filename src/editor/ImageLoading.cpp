@@ -52,8 +52,7 @@ Result fromDisk(const QString &fileName, bool automaticWhiteBalance, const RawDe
     NeuralDevelopment::bindCancellation(options);
     Result result;
     if (options.cfaStageFactory && automaticWhiteBalance) {
-        result.error = QCoreApplication::translate(
-            "ImageLoading", "Le débruitage neuronal expérimental nécessite la balance des blancs du boîtier.");
+        result.error = QCoreApplication::translate("ImageLoading", "Choisissez la balance des blancs du boîtier pour utiliser le débruitage IA.");
         return result;
     }
     static_cast<ImageImport::Result &>(result) = ImageImport::load(fileName, options);
@@ -61,8 +60,7 @@ Result fromDisk(const QString &fileName, bool automaticWhiteBalance, const RawDe
         result.neuralApplied = factory->report && factory->report->called && factory->report->applied;
         result.neuralReason = factory->report ? factory->report->reason : QString();
         if (!result.neuralApplied && result.neuralReason.isEmpty())
-            result.neuralReason = QCoreApplication::translate(
-                "ImageLoading", "Le débruitage IA ne s’est pas appliqué à ce développement.");
+            result.neuralReason = QCoreApplication::translate("ImageLoading", "Le débruitage IA n’a pas été appliqué à cette photo. Le journal indique la cause.");
     }
     if (!result.image.isNull()) {
         result.editProxy = RenderChain::editProxy(result.image);
@@ -120,7 +118,7 @@ Result load(Request request, ImageCacheController &controller)
     if (!admission.reservation || cancel->load()) {
         controller.release(admission.reservation);
         Result result;
-        result.error = admission.error.isEmpty() ? QStringLiteral("Chargement annulé.") : admission.error;
+        result.error = admission.error.isEmpty() ? QCoreApplication::translate("ImageLoading", "Ouverture annulée.") : admission.error;
         return result;
     }
     const auto release = qScopeGuard([&] { controller.release(admission.reservation); });

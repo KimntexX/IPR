@@ -129,6 +129,7 @@ Item {
                 text: qsTr("Crée une nouvelle image à partir des photos sélectionnées dans le ruban. Calcul long, en tâche de fond ; les photos d'origine ne changent pas.")
             }
             PreferenceComboBox {
+                HelpTip { text: qsTr("Choisit entre réduction du bruit par empilement, fusion d’expositions HDR et assemblage panoramique.") }
                 id: modeSelector
                 objectName: "assembleModeSelector"
                 Layout.fillWidth: true
@@ -158,6 +159,7 @@ Item {
                     color: root.secondaryTextColor
                 }
                 PreferenceComboBox {
+                    HelpTip { text: qsTr("Choisit la photo sur laquelle les autres vues seront alignées.") }
                     id: referenceSelector
                     objectName: "assembleReferenceSelector"
                     Layout.fillWidth: true
@@ -173,6 +175,7 @@ Item {
                     color: root.secondaryTextColor
                 }
                 PreferenceComboBox {
+                    HelpTip { text: qsTr("Dose la correction des doublons causés par un sujet mobile dans le HDR.") }
                     id: ghostSelector
                     objectName: "assembleGhostSelector"
                     Layout.fillWidth: true
@@ -194,6 +197,7 @@ Item {
                     color: root.secondaryTextColor
                 }
                 PreferenceComboBox {
+                    HelpTip { text: qsTr("Choisit la manière de projeter les photos sur la surface du panorama.") }
                     id: projectionSelector
                     objectName: "assembleProjectionSelector"
                     Layout.fillWidth: true
@@ -210,6 +214,7 @@ Item {
                     color: root.secondaryTextColor
                 }
                 PreferenceComboBox {
+                    HelpTip { text: qsTr("Détermine si les bords irréguliers sont gardés ou recadrés.") }
                     id: edgesSelector
                     objectName: "assembleEdgesSelector"
                     Layout.fillWidth: true
@@ -224,6 +229,7 @@ Item {
                 text: root.edgeChoices[edgesSelector.currentIndex].note
             }
             PreferenceButton {
+                HelpTip { text: qsTr("Calcule un aperçu à partir des vues sélectionnées et des options choisies.") }
                 objectName: "assembleStartButton"
                 Layout.fillWidth: true
                 visible: !root.session.running
@@ -238,6 +244,7 @@ Item {
                 value: root.session.progress
             }
             PreferenceButton {
+                HelpTip { text: qsTr("Demande l’arrêt de l’assemblage en cours.") }
                 objectName: "assembleCancelButton"
                 Layout.fillWidth: true
                 visible: root.session.running
@@ -258,6 +265,7 @@ Item {
                     color: root.secondaryTextColor
                 }
                 PreferenceComboBox {
+                    HelpTip { text: qsTr("Choisit le format du fichier résultant de l’assemblage.") }
                     id: formatSelector
                     objectName: "assembleFormatSelector"
                     Layout.fillWidth: true
@@ -271,6 +279,7 @@ Item {
                 text: root.formats[formatSelector.currentIndex].note
             }
             PreferenceButton {
+                HelpTip { text: qsTr("Enregistre l’assemblage dans un fichier à l’emplacement choisi.") }
                 objectName: "assembleExportButton"
                 Layout.fillWidth: true
                 visible: root.session.hasResult
@@ -279,6 +288,7 @@ Item {
                 onClicked: root.openExportDialog()
             }
             PreferenceButton {
+                HelpTip { text: qsTr("Ouvre le fichier assemblé dans l’éditeur pour le retoucher.") }
                 objectName: "assembleOpenButton"
                 Layout.fillWidth: true
                 visible: root.session.exportedFile.toString().length > 0

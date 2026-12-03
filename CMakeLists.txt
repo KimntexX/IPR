@@ -19,9 +19,10 @@ option(IPR_BUILD_RAW_BENCHMARK "Build the command-line RAW loading benchmark" OF
 # only. The production profile builds IPR with them and the tests OFF.
 option(IPR_BUILD_TOOLS "Build the analysis tools of src/tools" ON)
 
-find_package(Qt6 6.8 REQUIRED COMPONENTS Core Gui Quick Concurrent)
+find_package(Qt6 6.8 REQUIRED COMPONENTS Core Gui Quick Concurrent LinguistTools)
 find_package(TIFF REQUIRED)
-qt_standard_project_setup()
+# The texts are written in French; English is a translation (P5, issue #37).
+qt_standard_project_setup(I18N_SOURCE_LANGUAGE fr I18N_TRANSLATED_LANGUAGES en)
 
 set(IPR_SOURCE_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/src")
 set(IPR_INCLUDE_DIRECTORIES
@@ -42,6 +43,8 @@ set(IPR_INCLUDE_DIRECTORIES
 set(IPR_ENGINE_SOURCES
     src/app/UiPreferences.h
     src/app/UiPreferences.cpp
+    src/app/Language.h
+    src/app/Language.cpp
     src/cache/DecodedImageCache.h
     src/cache/DecodedImageCache.cpp
     src/cache/SystemMemory.h
@@ -52,6 +55,8 @@ set(IPR_ENGINE_SOURCES
     src/cache/RenderStageCache.cpp
     src/tasks/TaskRunner.h
     src/tasks/TaskRunner.cpp
+    src/core/UserMessage.h
+    src/core/UserMessage.cpp
     src/core/ColorPipeline.h
     src/core/ImageMetadata.h
     src/core/ImageImporter.h
@@ -166,6 +171,8 @@ set(IPR_ENGINE_SOURCES
     src/editor/NeuralDevelopment.cpp
     src/editor/SegmentationModel.h
     src/editor/SegmentationModel.cpp
+    src/editor/NoiseQualificationService.h
+    src/editor/NoiseQualificationService.cpp
     src/editor/AdjustmentTable.h
     src/editor/AdjustmentTable.cpp
     src/editor/EditSession.h
@@ -231,6 +238,8 @@ set(IPR_ENGINE_SOURCES
     src/raw/NoiseProfiles.cpp
     src/raw/NoiseSession.h
     src/raw/NoiseSession.cpp
+    src/raw/NoiseAssistant.h
+    src/raw/NoiseAssistant.cpp
     src/raw/CfaNoiseStage.h
     src/raw/CfaNoiseStage.cpp
     src/raw/NeuralCfa.h
@@ -260,6 +269,8 @@ set(IPR_QML_FILES
         src/qml/ConfirmationFooter.qml
     src/qml/RawCalibrationModule.qml
     src/qml/PreferencesDialog.qml
+    src/qml/ShortcutsPreferencesPane.qml
+    src/qml/NoiseQualificationDialog.qml
     src/qml/PreferenceButton.qml
     src/qml/CommandErrorPopup.qml
     src/qml/PreferenceCheckBox.qml
@@ -366,6 +377,15 @@ qt_add_qml_module(appIPR
 )
 
 target_link_libraries(appIPR PRIVATE iprEngine)
+# i18n/ipr_en.ts holds the English texts and i18n/ipr_fr.ts the French plural forms; their .qm
+# files are built into the application under :/i18n. Update them with the update_translations
+# target after a text changes.
+qt_add_translations(appIPR
+    SOURCE_TARGETS appIPR iprEngine
+    TS_FILE_BASE ipr
+    TS_FILE_DIR i18n
+    RESOURCE_PREFIX /i18n
+    LUPDATE_OPTIONS -locations none -no-obsolete)
 if(WIN32 AND IPR_ENABLE_ONNX_RUNTIME)
     # The runtime DLLs beside the executable for development runs; install() deploys them in packages.
     foreach(runtime IN LISTS IPR_NEURAL_RUNTIME_FILES)
@@ -555,6 +575,17 @@ if(BUILD_TESTING)
     add_test(NAME noiseSessionTests COMMAND noiseSessionTests
              ${CMAKE_CURRENT_SOURCE_DIR}/tests/fixtures/noise-session-parity-v1.json)
     set_tests_properties(noiseSessionTests PROPERTIES LABELS "unit;noise" TIMEOUT 60)
+    ipr_add_test(languageTests tests/language_test.cpp)
+    set_tests_properties(languageTests PROPERTIES LABELS "unit;i18n" TIMEOUT 60)
+    ipr_add_test(noiseAssistantTests tests/noise_assistant_test.cpp)
+    set_tests_properties(noiseAssistantTests PROPERTIES LABELS "unit;noise" TIMEOUT 120)
+    add_executable(iprNoiseThresholdProbe EXCLUDE_FROM_ALL tests/noise_threshold_probe.cpp)
+    target_link_libraries(iprNoiseThresholdProbe PRIVATE iprEngine)
+    add_executable(noiseQualificationServiceTests tests/noise_qualification_service_test.cpp)
+    target_link_libraries(noiseQualificationServiceTests PRIVATE iprEngine)
+    add_test(NAME noiseQualificationServiceTests COMMAND noiseQualificationServiceTests
+             ${CMAKE_CURRENT_SOURCE_DIR}/config/noise-laws.json)
+    set_tests_properties(noiseQualificationServiceTests PROPERTIES LABELS "unit;noise" TIMEOUT 180)
     ipr_add_test(noiseProfilesTests tests/noise_profiles_test.cpp)
     set_tests_properties(noiseProfilesTests PROPERTIES LABELS "unit;noise" TIMEOUT 60)
     add_executable(noisePairMeasureTests tests/noise_pair_measure_test.cpp)
@@ -782,6 +813,15 @@ if(BUILD_TESTING)
         IPR_QML_DIRECTORY="${IPR_SOURCE_ROOT}/qml")
     set_tests_properties(helpTipQmlTests PROPERTIES
         LABELS "unit;qml" TIMEOUT 60
+        ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_QUICK_BACKEND=software;QT_QUICK_CONTROLS_STYLE=Basic")
+    add_executable(noiseQualificationQmlTests tests/noise_qualification_qml_test.cpp)
+    target_link_libraries(noiseQualificationQmlTests PRIVATE iprEngine)
+    target_compile_definitions(noiseQualificationQmlTests PRIVATE
+        IPR_QML_DIRECTORY="${IPR_SOURCE_ROOT}/qml")
+    add_test(NAME noiseQualificationQmlTests COMMAND noiseQualificationQmlTests
+             ${CMAKE_CURRENT_SOURCE_DIR}/config/noise-laws.json)
+    set_tests_properties(noiseQualificationQmlTests PROPERTIES
+        LABELS "unit;noise;qml" TIMEOUT 180
         ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_QUICK_BACKEND=software;QT_QUICK_CONTROLS_STYLE=Basic")
     ipr_add_test(aiActivityQmlTests tests/ai_activity_qml_test.cpp)
     target_compile_definitions(aiActivityQmlTests PRIVATE

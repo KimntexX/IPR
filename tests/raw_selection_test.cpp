@@ -109,11 +109,54 @@ int main(int argc, char **argv)
         changed.lensProfile = missing;
         changed.engineVersion = QStringLiteral("older");
         const RawSelection::Choice choice = RawSelection::fromSaved(changed);
-        if (!check(choice.warning.contains(QStringLiteral("LCP")) &&
+        if (!check(choice.warning.contains(QStringLiteral("objectif enregistré manque")) &&
                        choice.warning.contains(QStringLiteral("Repli automatique")) &&
                        choice.warning.contains(QStringLiteral("moteur")),
                    "a missing lens profile, a changed profile and another engine are reported")) return 1;
         if (!check(RawSelection::fromSaved(saved).warning.isEmpty(), "an unchanged choice opens silently")) return 1;
+    }
+    {
+        // A lens profile with a later version beside it: the photo takes that version, and says so.
+        const QDir folder(QDir(directory.path()).filePath(QStringLiteral("versions")));
+        const QString name = QStringLiteral("Canon (Canon RF 24-105mm F2.8 L IS USM Z)%1 - RAW.lcp");
+        if (!check(QDir().mkpath(folder.path()), "versions folder")) return 1;
+        const QString first = writeFile(folder.filePath(name.arg(QString())), "first");
+        const QString second = writeFile(folder.filePath(name.arg(QStringLiteral(" v2"))), "second");
+        const QString tenth = writeFile(folder.filePath(name.arg(QStringLiteral(" v10"))), "tenth");
+        const QString otherLens = writeFile(folder.filePath(QStringLiteral("Canon (Canon RF 50mm) v3 - RAW.lcp")), "other lens");
+        RawSelection::RawDevelopment raw = saved;
+        raw.lensProfile = first;
+        raw.lensProfileSha256 = RawSelection::digest(first);
+        const auto choice = RawSelection::fromSaved(raw);
+        if (!check(!otherLens.isEmpty() && choice.lensProfile == tenth &&
+                       choice.lensProfileSha256 == RawSelection::digest(tenth) &&
+                       choice.warning.contains(QStringLiteral("version plus récente")),
+                   "the latest version of the same profile, with a message")) return 1;
+        RawSelection::RawDevelopment latest = raw;
+        latest.lensProfile = tenth;
+        latest.lensProfileSha256 = RawSelection::digest(tenth);
+        if (!check(!RawSelection::takeLaterLensProfile(latest) && RawSelection::fromSaved(latest).warning.isEmpty(),
+                   "the latest version opens silently")) return 1;
+        // A profile whose bytes changed is reported, not replaced.
+        RawSelection::RawDevelopment altered = raw;
+        altered.lensProfileSha256 = RawSelection::digest(second);
+        if (!check(!RawSelection::takeLaterLensProfile(altered) && altered.lensProfile == first &&
+                       RawSelection::fromSaved(altered).warning.contains(QStringLiteral("objectif enregistré manque")),
+                   "a changed profile is reported, not replaced")) return 1;
+        RawSelection::RawDevelopment without = raw;
+        without.lensProfile.clear();
+        without.lensProfileSha256.clear();
+        if (!check(!RawSelection::takeLaterLensProfile(without) && without.lensProfile.isEmpty(),
+                   "a photo without lens profile stays without")) return 1;
+        // Background work develops the same version as the opening.
+        const QString photo = folder.filePath(QStringLiteral("saved.png"));
+        Sidecar::Document document;
+        document.raw = raw;
+        bool automatic = false;
+        QString key;
+        if (!check(QImage(8, 8, QImage::Format_RGB32).save(photo, "PNG") && Sidecar::write(photo, document), "photo saved")) return 1;
+        const auto options = RawSelection::optionsForFile(photo, &automatic, &key);
+        if (!check(options.lcpProfileOverride == tenth && !key.isEmpty(), "background work takes the latest version too")) return 1;
     }
     {
         // Decoder options: a pinned resource whose bytes changed is dropped, never applied.
@@ -156,9 +199,18 @@ int main(int argc, char **argv)
         document.settings.automaticWhiteBalance = true;
         if (!check(Sidecar::write(photo, document), "sidecar written")) return 1;
         options = RawSelection::optionsForFile(photo, &automatic, &key);
+        // The development mode follows the camera, not the saved recipe: a PNG is never signed.
         if (!check(automatic && !key.isEmpty() && options.dcpProfileOverride == profile &&
-                       options.normalizationManifest.isEmpty() && options.signedDevelopment,
+                       options.normalizationManifest.isEmpty() && !options.signedDevelopment &&
+                       !RawSelection::signedDevelopment(photo),
                    "a saved choice is read back")) return 1;
+        // The Canon CR2 and CR3 are developed signed, whatever their case; other formats standard.
+        if (!check(RawSelection::signedDevelopment(QStringLiteral("a/IMG_1.CR2")) &&
+                       RawSelection::signedDevelopment(QStringLiteral("6V1A0001.cr3")) &&
+                       !RawSelection::signedDevelopment(QStringLiteral("scan.dng")) &&
+                       !RawSelection::signedDevelopment(QStringLiteral("photo.jpg")) &&
+                       !RawSelection::signedDevelopment(QStringLiteral("no-extension")),
+                   "the CR2 and CR3 are developed signed")) return 1;
         document.raw.profileSha256 = lensSha;
         if (!check(Sidecar::write(photo, document), "sidecar rewritten")) return 1;
         RawSelection::optionsForFile(photo, &automatic, &key);

@@ -191,6 +191,7 @@ Rectangle {
                         }
 
                         BackendCheckBox {
+                            HelpTip { text: qsTr("Ajoute ou retire cette photo de la sélection utilisée pour les actions de lot.") }
                             id: selectionCheck
                             anchors.top: parent.top
                             anchors.right: parent.right

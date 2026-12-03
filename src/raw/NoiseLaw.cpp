@@ -1,5 +1,7 @@
 #include "NoiseLaw.h"
+#include "UserMessage.h"
 
+#include <QCoreApplication>
 #include <QFile>
 #include <QJsonArray>
 #include <QJsonDocument>
@@ -32,7 +34,7 @@ bool parseIso(const QJsonObject &object, CatalogIso &entry, QString *reason)
     entry.iso = object.value(QStringLiteral("iso")).toInt(0);
     const QJsonArray positions = object.value(QStringLiteral("positions")).toArray();
     if (entry.iso <= 0 || positions.size() != 4)
-        return fail(reason, QStringLiteral("each ISO needs a positive value and four CFA positions"));
+        return fail(reason, UserMessage::logged(QCoreApplication::translate("NoiseLaw", "IPR n’a pas pu établir une loi de bruit pour cette photo. Utilisez les réglages classiques."), "each ISO needs a positive value and four CFA positions"));
     for (int i = 0; i < 4; ++i) {
         const QJsonObject position = positions.at(i).toObject();
         const QJsonValue slope = position.value(QStringLiteral("shot_slope_dn"));
@@ -78,12 +80,12 @@ std::optional<Catalog> parseCatalog(const QByteArray &json, QString *reason)
     QJsonParseError error{};
     const QJsonDocument document = QJsonDocument::fromJson(json, &error);
     if (error.error != QJsonParseError::NoError || !document.isObject()) {
-        fail(reason, QStringLiteral("noise law catalogue is not a JSON object"));
+        fail(reason, UserMessage::logged(QCoreApplication::translate("NoiseLaw", "IPR n’a pas pu établir une loi de bruit pour cette photo. Utilisez les réglages classiques."), "noise law catalogue is not a JSON object"));
         return std::nullopt;
     }
     const QJsonObject root = document.object();
     if (root.value(QStringLiteral("schema_version")).toInt() != 1) {
-        fail(reason, QStringLiteral("unsupported noise law catalogue schema"));
+        fail(reason, UserMessage::logged(QCoreApplication::translate("NoiseLaw", "IPR n’a pas pu établir une loi de bruit pour cette photo. Utilisez les réglages classiques."), "unsupported noise law catalogue schema"));
         return std::nullopt;
     }
     Catalog catalog;
@@ -99,7 +101,7 @@ std::optional<Catalog> parseCatalog(const QByteArray &json, QString *reason)
         }
         camera.proof = object.value(QStringLiteral("provenance")).toObject().value(QStringLiteral("proof")).toString();
         if (camera.make.isEmpty() || camera.model.isEmpty()) {
-            fail(reason, QStringLiteral("each camera needs a make and a model"));
+            fail(reason, UserMessage::logged(QCoreApplication::translate("NoiseLaw", "IPR n’a pas pu établir une loi de bruit pour cette photo. Utilisez les réglages classiques."), "each camera needs a make and a model"));
             return std::nullopt;
         }
         for (const QJsonValue &isoValue : object.value(QStringLiteral("isos")).toArray()) {
@@ -119,7 +121,7 @@ std::optional<Catalog> parseCatalog(const QByteArray &json, QString *reason)
         catalog.cameras.push_back(std::move(camera));
     }
     if (catalog.cameras.empty()) {
-        fail(reason, QStringLiteral("noise law catalogue lists no camera"));
+        fail(reason, UserMessage::logged(QCoreApplication::translate("NoiseLaw", "IPR n’a pas pu établir une loi de bruit pour cette photo. Utilisez les réglages classiques."), "noise law catalogue lists no camera"));
         return std::nullopt;
     }
     return catalog;
@@ -133,7 +135,7 @@ std::optional<Catalog> loadCatalog(const QString &path, QString *reason)
         return std::nullopt;
     }
     if (file.size() > MaximumCatalogBytes) {
-        fail(reason, QStringLiteral("noise law catalogue larger than 1 MiB"));
+        fail(reason, UserMessage::logged(QCoreApplication::translate("NoiseLaw", "IPR n’a pas pu établir une loi de bruit pour cette photo. Utilisez les réglages classiques."), "noise law catalogue larger than 1 MiB"));
         return std::nullopt;
     }
     return parseCatalog(file.readAll(), reason);
@@ -288,14 +290,14 @@ std::optional<Law> estimate(const ipr::Image &mosaic, const std::array<double, 4
     };
     if (mosaic.empty() || mosaic.depth() != ipr::Depth::U16 || mosaic.channels() != 1 ||
         mosaic.width() < 2 * (EstimateBlock + 2) || mosaic.height() < 2 * (EstimateBlock + 2))
-        return refuse(QStringLiteral("no mosaic to estimate the noise law from"));
+        return refuse(UserMessage::logged(QCoreApplication::translate("NoiseLaw", "IPR n’a pas pu établir une loi de bruit pour cette photo. Utilisez les réglages classiques."), "no mosaic to estimate the noise law from"));
     for (int p = 0; p < 4; ++p)
         if (!(readVariance[size_t(p)] > 0.0) || !std::isfinite(readVariance[size_t(p)]) ||
             !std::isfinite(black[size_t(p)]) || !(white > black[size_t(p)]))
-            return refuse(QStringLiteral("no optical black to read the read noise from"));
+            return refuse(UserMessage::logged(QCoreApplication::translate("NoiseLaw", "IPR n’a pas pu établir une loi de bruit pour cette photo. Utilisez les réglages classiques."), "no optical black to read the read noise from"));
     Law law;
     law.source = Source::Estimated;
-    law.provenance = QStringLiteral("estimated from this photo (no qualified law for this camera)");
+    law.provenance = UserMessage::logged(QCoreApplication::translate("NoiseLaw", "IPR n’a pas pu établir une loi de bruit pour cette photo. Utilisez les réglages classiques."), "estimated from this photo (no qualified law for this camera)"); // i18n: ignore
     const int width = mosaic.width() / 2, height = mosaic.height() / 2;
     std::vector<double> plane(size_t(width) * size_t(height));
     for (int p = 0; p < 4; ++p) {

@@ -1,3 +1,4 @@
+#include <QFile>
 #include <QGuiApplication>
 #include <QQmlApplicationEngine>
 #include <QQmlContext>
@@ -6,6 +7,8 @@
 
 #include "imageeditor.h"
 #include "imageprovider.h"
+#include "Language.h"
+#include "NoiseQualificationService.h"
 #include "GradingWheelProvider.h"
 #include "SegmentationModel.h"
 #include "ThumbnailProvider.h"
@@ -24,6 +27,8 @@ int main(int argc, char *argv[])
     QObject::connect(&app, &QCoreApplication::aboutToQuit,
                      &uiPreferences, &UiPreferences::sync);
 
+    // Declared before the engine: the interface lets go of it before it waits for its task.
+    NoiseQualificationService noiseQualification;
     QQmlApplicationEngine engine;
     auto *imageProvider = new ImageProvider;
     auto *thumbnailProvider = new ThumbnailProvider;
@@ -55,6 +60,17 @@ int main(int argc, char *argv[])
     engine.rootContext()->setContextProperty("imageEditor", &imageEditor);
     engine.rootContext()->setContextProperty("segmentationService", &segmentationService);
     engine.rootContext()->setContextProperty("uiPreferences", &uiPreferences);
+    engine.rootContext()->setContextProperty("noiseQualification", &noiseQualification);
+
+    // The interface language: the preference, or the system's (P5). A change applies at once.
+    LanguageSwitcher language;
+    const auto applyLanguage = [&] {
+        language.apply(Language::resolve(uiPreferences.value(QStringLiteral("interface/language")).toString(),
+                                         QLocale::system().uiLanguages()),
+                       &engine);
+    };
+    QObject::connect(&uiPreferences, &UiPreferences::preferencesChanged, &language, applyLanguage);
+    applyLanguage();
 
     const QUrl url(QStringLiteral("qrc:/IPR/Main.qml"));
     QObject::connect(
@@ -66,6 +82,9 @@ int main(int argc, char *argv[])
     engine.load(url);
     if (smokeTest) {
         if (engine.rootObjects().isEmpty()) return 3;
+        // Both translations are built into the application.
+        for (const char *name : {":/i18n/ipr_en.qm", ":/i18n/ipr_fr.qm"})
+            if (!QFile::exists(QString::fromLatin1(name))) return 4;
         QTimer::singleShot(1000, &app, [] { QCoreApplication::exit(0); });
     }
 

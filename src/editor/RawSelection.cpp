@@ -1,5 +1,6 @@
 #include "RawSelection.h"
 
+#include "CameraProfileEngine.h"
 #include "ColorPipeline.h"
 #include "RawNormalization.h"
 #include "Sidecar.h"
@@ -58,6 +59,11 @@ QString defaultManifest()
     return {};
 }
 
+bool signedDevelopment(const QString &path)
+{
+    return RawDecoder::developsSigned(path);
+}
+
 QString manifest(const Choice &choice)
 {
     return choice.manifest.isEmpty() ? defaultManifest() : choice.manifest;
@@ -86,14 +92,32 @@ Choice fromRecipe(const RawDevelopment &raw)
     return choice;
 }
 
-Choice fromSaved(const RawDevelopment &raw)
+bool takeLaterLensProfile(RawDevelopment &raw)
 {
+    const QString saved = relocate(raw.lensProfile, raw.lensProfileSha256, QStringLiteral("profiles"));
+    if (saved.isEmpty() || changed(saved, raw.lensProfileSha256))
+        return false;   // reported as such, never replaced silently
+    const QString later = CameraProfileEngine::laterLcpVersion(saved);
+    const QString sha256 = digest(later);
+    if (sha256.isEmpty())
+        return false;
+    raw.lensProfile = later;
+    raw.lensProfileSha256 = sha256;
+    return true;
+}
+
+Choice fromSaved(const RawDevelopment &saved)
+{
+    RawDevelopment raw = saved;
+    const bool later = takeLaterLensProfile(raw);
     Choice choice = fromRecipe(raw);
+    if (later)
+        choice.warning += QCoreApplication::translate("RawSelection", "Le profil d’objectif a été remplacé par sa version plus récente : le cadrage peut changer légèrement. ");
     choice.cameraProfile = relocate(raw.profile, raw.profileSha256, QStringLiteral("profiles"));
     choice.manifest = relocate(raw.manifest, raw.manifestSha256, QStringLiteral("config"));
     choice.lensProfile = relocate(raw.lensProfile, raw.lensProfileSha256, QStringLiteral("profiles"));
     if (changed(choice.lensProfile, choice.lensProfileSha256))
-        choice.warning += QCoreApplication::translate("RawSelection", "Le LCP enregistré est absent ou modifié : corrections optiques non appliquées. ");
+        choice.warning += QCoreApplication::translate("RawSelection", "Le profil d’objectif enregistré manque ou a changé. Choisissez à nouveau un profil pour appliquer les corrections optiques. ");
     if (changed(choice.cameraProfile, choice.profileSha256))
         choice.warning += QCoreApplication::translate("RawSelection", "Une ressource enregistrée est absente ou modifiée. Repli automatique ; rendu non garanti. ");
     if (!raw.engineVersion.isEmpty() && raw.engineVersion != engineVersion())
@@ -145,7 +169,8 @@ RawDecoder::Options optionsForFile(const QString &path, bool *automaticWhiteBala
 {
     const std::optional<Sidecar::Document> document = Sidecar::read(path);
     const bool saved = document.has_value();
-    const RawDevelopment raw = saved ? document->raw : RawDevelopment{};
+    RawDevelopment raw = saved ? document->raw : RawDevelopment{};
+    takeLaterLensProfile(raw);
     RawDecoder::Options options;
     options.automaticWhiteBalance = saved && document->settings.automaticWhiteBalance;
     *automaticWhiteBalance = options.automaticWhiteBalance;
@@ -157,7 +182,7 @@ RawDecoder::Options optionsForFile(const QString &path, bool *automaticWhiteBala
     options.automaticLcpSelection = !raw.lensProfileResolved;
     options.lensCorrectionEnabled = raw.lensCorrectionEnabled;
     options.chromaticAberrationEnabled = raw.chromaticAberrationEnabled;
-    options.signedDevelopment = raw.developmentMode == EditRecipe::SignedDevelopment;
+    options.signedDevelopment = signedDevelopment(path);
     options.retainPreLensSignal = options.signedDevelopment;
     if (!saved || raw.normalizationEnabled) {
         options.normalizationManifest = relocate(raw.manifest, raw.manifestSha256, QStringLiteral("config"));
@@ -209,7 +234,7 @@ QVariantList cameraProfiles(const Choice &choice, const QStringList &available)
     for (const auto &path : available)
         result.append(QVariantMap{{"name", QFileInfo(path).completeBaseName()}, {"path", path}});
     if (!choice.cameraProfile.isEmpty() && !available.contains(choice.cameraProfile))
-        result.append(QVariantMap{{"name", QCoreApplication::translate("RawSelection", "Profil enregistré indisponible : %1")
+        result.append(QVariantMap{{"name", QCoreApplication::translate("RawSelection", "IPR ne retrouve pas le profil « %1 ». Choisissez un profil dans Développement RAW.")
                                                .arg(QFileInfo(choice.cameraProfile).completeBaseName())},
                                   {"path", choice.cameraProfile}});
     return result;
@@ -228,7 +253,7 @@ QString developmentStatus(const Choice &choice, const ImageMetadata &metadata, b
     if (!choice.normalizationEnabled)
         return prefix + QCoreApplication::translate("RawSelection", "Normalisation désactivée.");
     if (manifest(choice).isEmpty())
-        return prefix + QCoreApplication::translate("RawSelection", "Non appliquée : choisissez un manifeste de calibration.");
+        return prefix + QCoreApplication::translate("RawSelection", "Choisissez un fichier de calibration compatible pour cette photo.");
     if (metadata.rawNormalizationApplied) {
         QString status = prefix + QCoreApplication::translate("RawSelection", "Normalisation appliquée — blanc %1, base %2 EV.\n%3")
             .arg(metadata.normalizationWhiteLevel)
@@ -242,13 +267,13 @@ QString developmentStatus(const Choice &choice, const ImageMetadata &metadata, b
         return status;
     }
     if (automaticWhiteBalance)
-        return prefix + QCoreApplication::translate("RawSelection", "Non appliquée : désactivez la balance des blancs automatique.");
+        return prefix + QCoreApplication::translate("RawSelection", "Choisissez la balance des blancs du boîtier pour appliquer la calibration RAW.");
     return prefix + QCoreApplication::translate("RawSelection", "Normalisation non appliquée. %1").arg(metadata.normalizationReason);
 }
 
 QString opticalStatus(const Choice &choice, const ImageMetadata &metadata, bool rawImage)
 {
-    if (!rawImage) return QCoreApplication::translate("RawSelection", "Corrections optiques disponibles pour les RAW.");
+    if (!rawImage) return QCoreApplication::translate("RawSelection", "Ouvrez un RAW compatible pour régler les corrections optiques.");
     QString status = metadata.lcpProfile.isEmpty()
         ? QCoreApplication::translate("RawSelection", "Aucun profil LCP utilisé.") : QCoreApplication::translate("RawSelection", "LCP utilisé : %1").arg(metadata.lcpProfile);
     status += QStringLiteral("\n") + (!choice.lensCorrectionEnabled ? QCoreApplication::translate("RawSelection", "Correction objectif désactivée.")
@@ -256,8 +281,8 @@ QString opticalStatus(const Choice &choice, const ImageMetadata &metadata, bool 
             .arg(metadata.lensGeometryApplied ? QCoreApplication::translate("RawSelection", "appliquée") : QCoreApplication::translate("RawSelection", "non appliquée"))
             .arg(metadata.lensVignettingApplied ? QCoreApplication::translate("RawSelection", "appliqué") : QCoreApplication::translate("RawSelection", "non appliqué")));
     status += QStringLiteral("\n") + (!choice.chromaticAberrationEnabled ? QCoreApplication::translate("RawSelection", "Aberration chromatique désactivée.")
-        : metadata.chromaticAberrationApplied ? QCoreApplication::translate("RawSelection", "Correction chromatique latérale appliquée.")
-        : QCoreApplication::translate("RawSelection", "Correction chromatique latérale non appliquée (données LCP absentes)."));
+        : metadata.chromaticAberrationApplied ? QCoreApplication::translate("RawSelection", "La correction des franges latérales est appliquée.")
+        : QCoreApplication::translate("RawSelection", "Le profil d’objectif ne fournit pas de correction des franges latérales."));
     return status;
 }
 

@@ -15,8 +15,8 @@
 //
 // The measured window is the grid of whole Bayer cells less a tenth of it at each edge; the four
 // sites share it. A dark pair gives the temporal variance Var(A − B) / 2 over the window. A flat
-// pair is screened as a whole (exposure drift of 1 %, quadrant spread of 5 %), then by tiles of
-// 64 × 64 samples of a site: saturation at 95 % of the useful signal, drift, texture after a plane
+// pair is screened as a whole (exposure drift of 1 %; a quadrant spread over 5 % is a warning only,
+// each tile losing its own plane), then by tiles of 64 × 64 samples of a site: saturation at 95 % of the useful signal, drift, texture after a plane
 // is removed from the pair mean and difference. At least 32 tiles must remain; the medians of their
 // signal and temporal variance are the site's measure.
 namespace NoisePairMeasure {
@@ -36,6 +36,7 @@ struct Site
 {
     QString reason;                  // empty when measured; the report's reason names otherwise
     QString detail;                  // flat pairs: why the site failed (insufficient_tiles, ...)
+    bool unevenLight = false;        // flat pairs: the warning quadrant_nonuniformity, measured or not
     std::optional<double> signal;    // DN above black, the mean of the two captures
     std::optional<double> variance;  // temporal variance, DN²
     int candidateTiles = 0;          // flat pairs only
@@ -55,6 +56,11 @@ struct Result
 // caller's work.
 Result measure(const ipr::Image &a, const ipr::Image &b, Kind kind, const std::vector<double> &blackA,
                const std::vector<double> &whiteA, const std::vector<double> &blackB, const std::vector<double> &whiteB);
+
+// The mean of each site over the central window, its black removed: the signal by which the session
+// tells a dark from a flat when the user has not said. Empty for a mosaic the contract does not
+// admit or without four blacks.
+std::optional<std::array<double, 4>> siteMeans(const ipr::Image &mosaic, const std::vector<double> &black);
 
 } // namespace NoisePairMeasure
 

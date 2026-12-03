@@ -40,10 +40,12 @@ ApplicationWindow {
         editor: imageEditor
         settings: settingsView
         blocked: folderDialog.visible || imageFileDialog.visible || preferencesDialog.visible || aiActivity.visible
+                 || noiseQualificationDialog.visible
                  || resetDialog.visible || settingsView.exportDialogVisible
         onOpenImageRequested: imageFileDialog.open()
         onOpenFolderRequested: folderDialog.open()
         onPreferencesRequested: preferencesDialog.open()
+        onNoiseQualificationRequested: noiseQualificationDialog.open()
         onResetRequested: {
             resetDialog.imageKey = canvas.imageKey
             resetDialog.open()
@@ -107,25 +109,16 @@ ApplicationWindow {
             title: qsTr("Affichage")
             width: 300
             ActionMenuItem {
-                text: qsTr("Informations de l'image")
-                checkable: true
-                checked: uiPreferences.layout.showImageInfo
-                enabled: uiPreferences.writable
-                onTriggered: uiPreferences.setValue("layout/showImageInfo", checked)
+                action: fileActions.showImageInfoAction
+                helpText: qsTr("Affiche ou masque le panneau des informations de la photo.")
             }
             ActionMenuItem {
-                text: qsTr("Histogramme")
-                checkable: true
-                checked: uiPreferences.layout.showHistogram
-                enabled: uiPreferences.writable
-                onTriggered: uiPreferences.setValue("layout/showHistogram", checked)
+                action: fileActions.showHistogramAction
+                helpText: qsTr("Affiche ou masque l’histogramme.")
             }
             ActionMenuItem {
-                text: qsTr("Ruban des vignettes")
-                checkable: true
-                checked: uiPreferences.layout.showFilmstrip
-                enabled: uiPreferences.writable
-                onTriggered: uiPreferences.setValue("layout/showFilmstrip", checked)
+                action: fileActions.showFilmstripAction
+                helpText: qsTr("Affiche ou masque le ruban qui permet de parcourir les photos.")
             }
         }
         AppMenu {
@@ -134,6 +127,9 @@ ApplicationWindow {
             width: 400
             ActionMenuItem {
                 action: fileActions.preferencesAction
+            }
+            ActionMenuItem {
+                action: fileActions.noiseQualificationAction
             }
         }
     }
@@ -267,6 +263,7 @@ ApplicationWindow {
                 }
 
                 PreferenceButton {
+                    HelpTip { text: qsTr("Parcourt les fichiers pour ouvrir une photo dans l’éditeur.") }
                     id: openButton
                     objectName: "openImageButton"
 
@@ -525,6 +522,13 @@ ApplicationWindow {
         editor: imageEditor
         preferences: uiPreferences
         segmentation: typeof segmentationService !== "undefined" ? segmentationService : null
+    }
+
+    NoiseQualificationDialog {
+        id: noiseQualificationDialog
+        objectName: "noiseQualificationDialog"
+        service: typeof noiseQualification !== "undefined" ? noiseQualification : null
+        preferences: uiPreferences
     }
 
     FolderDialog {

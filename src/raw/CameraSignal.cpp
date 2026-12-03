@@ -2,6 +2,7 @@
 
 #include "Pixels.h"
 
+#include <QCoreApplication>
 #include <QFileInfo>
 #include <cmath>
 #include <vector>
@@ -40,7 +41,7 @@ ColorPipeline::WorkingImage render(Source &&source, const QString &profile,
 {
     if (!validate(source, error)) return {};
     if (!CameraProfileEngine::dcpMatchesCamera(profile, source.cameraMake, source.cameraModel)) {
-        if (error) *error = QStringLiteral("Profil DCP absent ou incompatible avec le boîtier.");
+        if (error) *error = QCoreApplication::translate("CameraSignal", "Choisissez un profil couleur compatible avec ce boîtier.");
         return {};
     }
     auto context = std::make_shared<CameraProfileEngine::DcpWorkingContext>();
@@ -62,7 +63,7 @@ ColorPipeline::WorkingImage render(Source &&source, const QString &profile,
     result.colorSpace = ColorPipeline::workingColorSpace();
     result.referenceWhiteBalanceKelvin = source.whiteBalanceKelvin;
     result.dcpContext = context;
-    result.sourceProfile = QStringLiteral("DCP %1 → Rec.2020 linéaire").arg(QFileInfo(profile).completeBaseName());
+    result.sourceProfile = QCoreApplication::translate("CameraSignal", "DCP %1 → Rec.2020 linéaire").arg(QFileInfo(profile).completeBaseName());
     return result;
 }
 }

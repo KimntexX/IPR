@@ -20,6 +20,7 @@ struct ImageMetadata
     QString lcpPath;
     QString lcpSha256;
     bool lensGeometryApplied = false;
+    double lensZoom = 1.0;   // the enlargement that fills the frame after that correction
     bool lensVignettingApplied = false;
     bool chromaticAberrationApplied = false;
     QDateTime captureDate;
