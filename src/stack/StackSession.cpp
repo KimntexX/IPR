@@ -335,6 +335,7 @@ StackSession::Outcome StackSession::computePanorama(Tasks::Context &context, con
         frame.focalMm = decoded.metadata.focalLengthMm;
         frame.sensorWidthMm = decoded.metadata.sensorWidthMm;
         frame.lensGeometryCorrected = decoded.metadata.lensGeometryApplied;
+        frame.lensZoom = decoded.metadata.lensZoom;
         frame.cameraRgb = std::move(decoded.cameraRgb);
         return frame;
     };

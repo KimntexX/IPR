@@ -111,6 +111,8 @@ struct LcpApplied
     bool geometry = false;
     bool vignetting = false;
     bool chromaticAberration = false;
+    // The enlargement that fills the frame after a pincushion correction; 1 otherwise.
+    double zoom = 1.0;
 };
 
 QStringList defaultProfileDirectories();

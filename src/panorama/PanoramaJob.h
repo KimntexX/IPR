@@ -22,6 +22,7 @@ struct Frame
     ipr::Image cameraRgb;  // F32, three channels, linear, white 1, the same balance intended across the series
     double focalMm = 0.0;  // 0 when unknown
     double sensorWidthMm = 0.0;        // long side, 0 when unknown
+    double lensZoom = 1.0;             // enlargement of the lens correction: lengthens the focal in pixels
     bool lensGeometryCorrected = false; // a lens profile has removed the distortion
     QString error;
 };
