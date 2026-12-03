@@ -102,7 +102,8 @@ QVariantMap UiPreferences::layout() const
     QVariantMap result;
     for (const QString &key : {QStringLiteral("settingsWidth"), QStringLiteral("imageInfoWidth"),
                               QStringLiteral("filmstripHeight"), QStringLiteral("imageInfoFontSize"), QStringLiteral("showImageInfo"),
-                              QStringLiteral("showHistogram"), QStringLiteral("showFilmstrip")})
+                              QStringLiteral("showHistogram"), QStringLiteral("showFilmstrip"),
+                              QStringLiteral("showHelpTips")})
         result.insert(key, value(QStringLiteral("layout/") + key));
     return result;
 }

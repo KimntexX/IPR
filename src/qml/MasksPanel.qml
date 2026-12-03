@@ -3,8 +3,8 @@ import QtQuick.Controls
 import QtQuick.Controls.Basic as Basic
 import QtQuick.Layouts
 
-// The Masks tab: every value goes through the engine (editor.*LocalMask*), which bounds it and
-// answers through editor.localMasks. A mask is a zone with its own values of the settings,
+// The Masks tab: every value goes through the engine (editor.maskControls), which bounds it and
+// answers through its items. A mask is a zone with its own values of the settings,
 // added to the global ones: list order organizes masks, without compositing blend modes.
 Item {
     id: root
@@ -15,7 +15,8 @@ Item {
     readonly property color textColor: preferences ? preferences.theme.text : "#edf2f8"
     readonly property color secondaryTextColor: preferences ? preferences.theme.secondaryText : "#d7dee8"
 
-    readonly property var masks: editor.localMasks
+    readonly property var controls: editor.maskControls
+    readonly property var masks: controls.items
     property int selectedMask: -1
     property int selectedShape: 0
     readonly property var currentMask: selectedMask >= 0 && selectedMask < masks.length ? masks[selectedMask] : null
@@ -54,7 +55,7 @@ Item {
     function moveMask(from, to) {
         const selected = selectedMask
         const shape = selectedShape
-        if (!editor.moveLocalMask(from, to))
+        if (!root.controls.move(from, to))
             return
         if (selected === from)
             selectedMask = to
@@ -176,7 +177,7 @@ Item {
             chooseObject(-1, "add")
             return
         }
-        const index = editor.addLocalMask(kind)
+        const index = root.controls.add(kind)
         if (index >= 0) {
             selectedMask = index
             selectedShape = 0
@@ -184,7 +185,7 @@ Item {
     }
 
     function duplicateMask(index) {
-        const copy = editor.duplicateLocalMask(index)
+        const copy = root.controls.duplicate(index)
         if (copy >= 0)
             selectedMask = copy
     }
@@ -194,7 +195,7 @@ Item {
             chooseObject(selectedMask, combine)
             return
         }
-        const index = editor.addLocalMaskShape(selectedMask, kind, combine)
+        const index = root.controls.addShape(selectedMask, kind, combine)
         if (index >= 0)
             selectedShape = index
     }
@@ -202,14 +203,14 @@ Item {
     // What the viewport draws, already on the normalized canvas.
     function applyStroke(points) {
         if (tool === "brush")
-            editor.addLocalMaskStroke(selectedMask, selectedShape, points, brushSize, brushFeather, brushFlow)
+            root.controls.addStroke(selectedMask, selectedShape, points, brushSize, brushFeather, brushFlow)
         else if (tool === "polygon")
-            editor.setLocalMaskContour(selectedMask, selectedShape, points)
+            root.controls.setContour(selectedMask, selectedShape, points)
     }
 
     function applyShape(values) {
         if (currentShape)
-            editor.setLocalMaskShape(selectedMask, selectedShape, values)
+            root.controls.setShape(selectedMask, selectedShape, values)
     }
 
     function sendShapeField(name, value) {
@@ -277,8 +278,8 @@ Item {
     // what those sliders select is hard to judge from the edit alone.
     readonly property bool rangeSliderHeld: rangeLowControl.pressed || rangeHighControl.pressed || rangeFeatherControl.pressed
     Binding {
-        target: root.editor
-        property: "localMaskOverlay"
+        target: root.controls
+        property: "overlay"
         value: root.visible && (zoneCheck.checked || root.rangeSliderHeld) ? root.selectedMask : -1
     }
 
@@ -450,7 +451,7 @@ Item {
                         objectName: "maskVisible_" + maskRow.index
                         textColor: root.textColor
                         checked: maskRow.modelData.visible
-                        onToggled: root.editor.setLocalMaskVisible(maskRow.index, checked)
+                        onToggled: root.controls.setVisible(maskRow.index, checked)
                         Accessible.name: qsTr("Afficher %1").arg(maskRow.modelData.name)
                     }
                     PreferenceButton {
@@ -469,7 +470,7 @@ Item {
                         text: "⧉"
                         Layout.preferredWidth: 30
                         Accessible.name: qsTr("Dupliquer %1").arg(maskRow.modelData.name)
-                        ToolTip.visible: hovered
+                        HelpTip { text: parent.ToolTip.text }
                         ToolTip.text: qsTr("Dupliquer")
                         hoverEnabled: true
                         onClicked: root.duplicateMask(maskRow.index)
@@ -479,10 +480,10 @@ Item {
                         text: "✕"
                         Layout.preferredWidth: 30
                         Accessible.name: qsTr("Supprimer %1").arg(maskRow.modelData.name)
-                        ToolTip.visible: hovered
+                        HelpTip { text: parent.ToolTip.text }
                         ToolTip.text: qsTr("Supprimer")
                         hoverEnabled: true
-                        onClicked: root.editor.removeLocalMask(maskRow.index)
+                        onClicked: root.controls.remove(maskRow.index)
                     }
                 }
             }
@@ -502,7 +503,7 @@ Item {
                     color: root.textColor
                     selectByMouse: true
                     Accessible.name: qsTr("Nom du masque")
-                    onEditingFinished: root.editor.setLocalMaskName(root.selectedMask, text)
+                    onEditingFinished: root.controls.setName(root.selectedMask, text)
                     background: Rectangle {
                         radius: 3
                         color: nameField.activeFocus ? nameField.palette.base : "transparent"
@@ -563,7 +564,7 @@ Item {
                     maximumValue: 100
                     resetValue: 100
                     adjustmentEnabled: root.currentMask !== null
-                    onValueEdited: if (!root.syncing) root.editor.setLocalMaskOpacity(root.selectedMask, value / 100)
+                    onValueEdited: if (!root.syncing) root.controls.setOpacity(root.selectedMask, value / 100)
                 }
 
                 Label {
@@ -604,7 +605,7 @@ Item {
                             Layout.preferredWidth: 30
                             enabled: root.currentMask && root.currentMask.shapes.length > 1
                             Accessible.name: qsTr("Retirer cette forme")
-                            onClicked: root.editor.removeLocalMaskShape(root.selectedMask, shapeRow.index)
+                            onClicked: root.controls.removeShape(root.selectedMask, shapeRow.index)
                         }
                     }
                 }
@@ -840,7 +841,7 @@ Item {
                                 // The same colours as the Settings tab's sliders.
                                 trackColors: modelData.track || []
                                 adjustmentEnabled: root.currentMask !== null
-                                onValueEdited: if (!root.syncing) root.editor.setLocalMaskValue(root.selectedMask, modelData.key, value)
+                                onValueEdited: if (!root.syncing) root.controls.setValue(root.selectedMask, modelData.key, value)
                             }
                         }
                     }

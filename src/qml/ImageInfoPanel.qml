@@ -150,7 +150,7 @@ Rectangle {
                             text: index < panel.editor.imageRating ? "★" : "☆"
                             font.pixelSize: 18
                             padding: 0
-                            ToolTip.visible: hovered
+                            HelpTip { text: parent.ToolTip.text }
                             ToolTip.text: qsTr("%1 étoile(s)").arg(index + 1)
                             onClicked: panel.editor.setImageRating(
                                            panel.editor.imageRating === index + 1
@@ -179,7 +179,7 @@ Rectangle {
                         text: panel.editor.imageFlagged ? "⚑" : "⚐"
                         font.pixelSize: 17
                         padding: 0
-                        ToolTip.visible: hovered
+                        HelpTip { text: parent.ToolTip.text }
                         ToolTip.text: panel.editor.imageFlagged
                                       ? qsTr("Retirer le drapeau")
                                       : qsTr("Marquer avec un drapeau")
@@ -227,7 +227,7 @@ Rectangle {
                             Layout.preferredWidth: 20
                             Layout.preferredHeight: 20
                             padding: 0
-                            ToolTip.visible: hovered
+                            HelpTip { text: parent.ToolTip.text }
                             ToolTip.text: modelData.name
                             onClicked: panel.editor.setImageColorLabel(
                                            panel.editor.imageColorLabel === modelData.name

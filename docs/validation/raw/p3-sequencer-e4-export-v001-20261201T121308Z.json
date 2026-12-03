@@ -1,0 +1,97 @@
+{
+  "campaign_id": "p3-sequencer-e4-export-v001-20261201T121308Z",
+  "schema_version": 1,
+  "data_version": 1,
+  "measured_at_utc": "2026-12-01T12:25:14.092874+00:00",
+  "analyzer": "tests/audit_editor_sequencer.py",
+  "analyzer_version": 1,
+  "analyzer_sha256": "c3866f035660eb82fbdd34639817043bb3c16de42efda5e9bac19038a238b72a",
+  "protocol_version": 1,
+  "revision": "258885f",
+  "executable_sha256": null,
+  "editor_probe_sha256": "8d98a8acc5a844eebda611771e00f7f28ebedddc5bdaca48b8c5db8596fd8f41",
+  "smoke": false,
+  "e3": true,
+  "recipe_requests": {},
+  "comparison": "Exact render pixels and declarations, preview pixels, complete export file bytes and sidecar observations.",
+  "selection": {
+    "source": "6V1A0032.CR3",
+    "recipient": "IMG_7217.CR2"
+  },
+  "records": {
+    "selection": {
+      "source_sha256": {
+        "source": "f32a27f60fff34a35215b18be688c2300e371ce27c5e4977cb70567a9e6e702d",
+        "recipient": "6efa0f9ea9fd4d3fe2e6a1760d790c33260c5c10efc033737ce8e5e6c1e4d0ee"
+      },
+      "renders": {},
+      "exports": [
+        {
+          "bytes": 5620184,
+          "format": "JPEG",
+          "height": 5845,
+          "sha256": "e123936d5b12236bae3427f19a51485e0030a65bd16569c7281591cc9081afc2",
+          "state": "single",
+          "width": 3803
+        },
+        {
+          "bytes": 120238962,
+          "format": "PNG",
+          "height": 5845,
+          "sha256": "bbdec379880f5e4a888f5ad1e268b515a35aa7c74f1847989909b005248d4f7d",
+          "state": "single",
+          "width": 3803
+        },
+        {
+          "bytes": 177864080,
+          "format": "TIFF",
+          "height": 5845,
+          "sha256": "a5e2de1db947da92ef9b8d8633db7ddf810242505cc80d83625e5c8d57a67dc6",
+          "state": "single",
+          "width": 3803
+        },
+        {
+          "bytes": 133407258,
+          "format": "DNG",
+          "height": 5845,
+          "sha256": "e5dbac242ec2e3150c8d89cbb11b8d8606e2d1f06a83b393ed6bf89df6899c38",
+          "state": "single",
+          "width": 3803
+        },
+        {
+          "format": "sidecar",
+          "history_sha256": "e7e265b6592249fb1e90da7bf9b26f8fb301bd62972b20ef51a47805693790db",
+          "history_steps": 5,
+          "recipe_sha256": "dfb5b6661b0cafd662da46727deeb8b5bcdb307f2d927c817f9154fe9ebe09c2",
+          "state": "apply-source"
+        },
+        {
+          "format": "sidecar",
+          "history_sha256": "75928d622771906d8563e2844af49106d4188899e99eadcb816fdc9d830a1f15",
+          "history_steps": 6,
+          "recipe_sha256": "64d692705eb4105a69266ad76f7e7235cd669c79eaf9ad9a4139e988b21abf97",
+          "state": "apply-recipient"
+        },
+        {
+          "bytes": 177864080,
+          "format": "TIFF",
+          "height": 5845,
+          "sha256": "a5e2de1db947da92ef9b8d8633db7ddf810242505cc80d83625e5c8d57a67dc6",
+          "state": "batch-source",
+          "width": 3803
+        },
+        {
+          "bytes": 144179338,
+          "format": "TIFF",
+          "height": 3464,
+          "sha256": "3b714694b19c67b00c638e348c768ebfda3036ca6454450748ff4dae967018b0",
+          "state": "batch-recipient",
+          "width": 5202
+        }
+      ]
+    }
+  },
+  "reference_campaign": "p3-sequencer-e3-v001-20261130T130126Z",
+  "changes": [],
+  "status": "passed"
+}

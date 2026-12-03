@@ -92,7 +92,7 @@ ColumnLayout {
                     color: root.textColor
                     Accessible.name: qsTr("Valeurs numériques modifiées")
                     HoverHandler { id: modifiedHover }
-                    ToolTip.visible: modifiedHover.hovered
+                    HelpTip { text: parent.ToolTip.text }
                     ToolTip.text: qsTr("Au moins un réglage numérique diffère de sa valeur de réinitialisation")
                 }
             }

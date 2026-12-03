@@ -1,4 +1,5 @@
 #include "StackSession.h"
+#include "NoiseProfiles.h"
 
 #include "CameraDng.h"
 #include "CameraSignal.h"
@@ -214,7 +215,7 @@ StackSession::Outcome StackSession::computeHdr(Tasks::Context &context, const QS
     result->hdr = true;
     result->referenceFile = files[referenceIndex];
     // The measured noise laws weigh the frames; without them, a generic sensor's.
-    const std::optional<NoiseLaw::Catalog> catalog = NoiseLaw::loadCatalog(QStringLiteral(":/config/noise-laws.json"), nullptr);
+    const std::optional<NoiseLaw::Catalog> catalog = NoiseProfiles::catalog(nullptr);
     std::vector<ImageMetadata> metadata(size_t(files.size()));
     request.frameCount = int(files.size());
     request.referenceIndex = referenceIndex;
@@ -238,7 +239,7 @@ StackSession::Outcome StackSession::computeHdr(Tasks::Context &context, const QS
         if (shot.exposureSeconds > 0.0 && shot.iso > 0)
             frame.nominalExposure = shot.exposureSeconds * shot.iso / (shot.aperture > 0.0 ? shot.aperture * shot.aperture : 1.0);
         frame.noise = HdrJob::noiseModel(catalog ? &*catalog : nullptr, shot.cameraMake, shot.cameraModel, shot.iso,
-                                         double(shot.normalizationWhiteLevel));
+                                         double(shot.normalizationWhiteLevel), shot.rawMode);
         frame.cameraRgb = std::move(decoded.cameraRgb);
         frame.error = decoded.error;
         return frame;

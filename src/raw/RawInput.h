@@ -37,6 +37,8 @@ struct Input
     QString make;
     QString model;
     double iso = 0.0;
+    // The RAW mode a noise law holds for: "raw", or "c-raw" for a Canon CRAW (lossy).
+    QString rawMode = QStringLiteral("raw");
 };
 
 // True when IPR's development can take the input: a non-empty 16-bit mosaic, a

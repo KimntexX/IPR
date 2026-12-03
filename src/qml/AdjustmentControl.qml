@@ -84,7 +84,7 @@ ColumnLayout {
                 onTapped: (point) => parameterMenu.popup(parameterLabel, point.position.x, point.position.y)
             }
             HoverHandler { id: labelHover }
-            ToolTip.visible: labelHover.hovered
+            HelpTip { text: parent.ToolTip.text }
             ToolTip.text: qsTr("Double-clic pour réinitialiser à %1").arg(control.resetValue)
         }
 
@@ -193,7 +193,7 @@ ColumnLayout {
             padding: 0
             hoverEnabled: true
             enabled: control.adjustmentEnabled
-            ToolTip.visible: hovered
+            HelpTip { text: parent.ToolTip.text }
             ToolTip.text: qsTr("Réinitialiser")
             onClicked: control.resetToDefault()
 

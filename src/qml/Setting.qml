@@ -653,7 +653,7 @@ Item {
                     Layout.fillWidth: true
                     visible: editor.rawImage && editor.neuralDenoiseAllowed && editor.neuralNoiseLawEstimated
                         && editor.neuralDenoiseUnavailableReason.length === 0
-                    text: qsTr("Boîtier non qualifié : le bruit est estimé sur la photo. Pour un débruitage IA le plus performant et fiable, une qualification du bruit du boîtier est recommandée.")
+                    text: qsTr("Boîtier non qualifié : le bruit est estimé sur la photo. Pour un débruitage IA le plus performant et fiable, une qualification du bruit du boîtier est recommandée (Préférences → Qualifier le bruit d'un boîtier…).")
                     color: root.secondaryTextColor
                     wrapMode: Text.WordWrap
                 }

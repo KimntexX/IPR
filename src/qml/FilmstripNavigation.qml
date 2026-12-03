@@ -75,8 +75,7 @@ RowLayout {
             hoverEnabled: true
             Accessible.name: modelData < 0 ? qsTr("Image précédente") : qsTr("Image suivante")
             Accessible.description: targetName
-            ToolTip.visible: hovered && enabled
-            ToolTip.delay: 250
+            HelpTip { text: parent.ToolTip.text }
             ToolTip.text: targetName
             onClicked: root.navigate(modelData)
             contentItem: ChevronIcon {

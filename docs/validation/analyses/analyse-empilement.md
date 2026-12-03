@@ -143,3 +143,30 @@ l'utilisateur.
   de netteté ne sont pas mesurés.
 - La parité du rendu sans empilement n'est pas à refaire : aucun fichier du moteur de
   rendu n'est modifié.
+
+## 2 décembre 2026 — Mesure de la définition et référence Bayer drizzle (#76)
+
+Le [banc de définition](../../../tests/stack_detail_audit.py) mesure les mêmes
+zones sur la meilleure vue seule, la pile actuelle et une variante facultative.
+Le [protocole](../../architecture/empilement-et-panorama.md#8-qualification-de-la-définition-76)
+fixe l'échelle physique, la couverture et les prises à comparer. La
+[référence Bayer drizzle](../../../tests/bayer_drizzle.py) et ses
+[neuf cas de parité](../../../tests/fixtures/bayer-drizzle-parity-v1.json)
+fixent les coordonnées et le calcul des poids pour le portage.
+
+La [preuve synthétique v1](../raw/stack-detail-synthetic-v001-20261202T124218Z.json)
+vérifie que la chaîne de mesure retrouve la perte de définition imposée au
+témoin flouté et le niveau de détail attendu du Bayer drizzle sur une grille
+idéale de 16 phases. La pile témoin est une image analytique avec flou et bruit
+imposés. Les mesures de la pile réelle IPR restent à faire sur les vraies rafales.
+
+| État synthétique | MTF50 (cycles/pixel natif) | FWHM grand axe (pixels natifs) | Écart-type de l'aplat sur la grille native |
+| --- | ---: | ---: | ---: |
+| Vue seule | 0,222 | 3,084 | 0,00289 |
+| Témoin flouté | 0,179 | 3,925 | 0,000732 |
+| Bayer drizzle ×2 | 0,220 | 3,071 | 0,000210 |
+
+Suite de l'étude. Rejouer avec la pile issue de `StackMerge` et les mêmes
+RAW sur les deux boîtiers. Figer les zones, l'ordre de sélection et les
+paramètres avant de regarder la sortie. Les planches doivent montrer les
+détails, le bruit et les zones à faible couverture à échelle égale.

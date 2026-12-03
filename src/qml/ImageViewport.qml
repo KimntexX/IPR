@@ -694,7 +694,7 @@ Item {
                 text: qsTr("Origine")
                 implicitHeight: 26
                 enabled: root.comparisonReady
-                ToolTip.visible: hovered
+                HelpTip { text: parent.ToolTip.text }
                 ToolTip.text: qsTr("Maintenir pour voir l’original — Espace dans la vue image")
                 Accessible.name: ToolTip.text
                 onPressed: root.originalHeld = true
@@ -724,7 +724,7 @@ Item {
                     hoverEnabled: true
                     checkable: index === 4
                     checked: index === 4 && root.comparisonEnabled
-                    ToolTip.visible: hovered
+                    HelpTip { text: parent.ToolTip.text }
                     ToolTip.text: modelData.tip
                     Accessible.name: modelData.tip
                     onClicked: {
