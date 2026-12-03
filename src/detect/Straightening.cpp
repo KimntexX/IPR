@@ -214,7 +214,7 @@ PerspectiveSearch searchPerspective(const std::vector<Line> &lines, const ipr::S
 
 } // namespace
 
-std::vector<LineDetection::Segment> linesOf(const ipr::Image &image)
+std::vector<LineDetection::Segment> linesOf(const ipr::Image &image, const LineDetection::Options &options)
 {
     if (image.empty() || image.depth() != ipr::Depth::F32 || (image.channels() != 3 && image.channels() != 4))
         return {};
@@ -227,7 +227,7 @@ std::vector<LineDetection::Segment> linesOf(const ipr::Image &image)
             out[x] = std::sqrt(std::max(0.0f, 0.2627f * in[0] + 0.678f * in[1] + 0.0593f * in[2]));
     }
     return LineDetection::detect({luminance.row<float>(0), luminance.width(), luminance.height(),
-                                  luminance.stepBytes() / std::ptrdiff_t(sizeof(float))});
+                                  luminance.stepBytes() / std::ptrdiff_t(sizeof(float))}, options);
 }
 
 Proposal propose(const std::vector<LineDetection::Segment> &segments, const ipr::Size &source,
@@ -245,7 +245,7 @@ Proposal propose(const std::vector<LineDetection::Segment> &segments, const ipr:
     const double tiltLimit = mode == Mode::Level ? double(options.levelTilt) : double(options.perspectiveTilt);
 
     const double longSide = std::max(source.width, source.height);
-    std::vector<Line> lines;
+    std::vector<Line> lines, supports;
     lines.reserve(segments.size());
     const ipr::Matrix33d h = Geometry::homography(frame, source);
     const ipr::Size canvas = Geometry::canvasSize(frame, source);
@@ -260,7 +260,8 @@ Proposal propose(const std::vector<LineDetection::Segment> &segments, const ipr:
         line.from = {(double(segment.x0) + 0.5) / source.width, (double(segment.y0) + 0.5) / source.height};
         line.to = {(double(segment.x1) + 0.5) / source.width, (double(segment.y1) + 0.5) / source.height};
         line.length = std::hypot(double(segment.x1 - segment.x0), double(segment.y1 - segment.y0));
-        if (line.length < double(options.minimumVoteShare) * longSide || line.length <= 0.0)
+        const bool votes = line.length >= double(options.minimumVoteShare) * longSide;
+        if (line.length <= 0.0 || (!votes && line.length < double(options.minimumSupportShare) * longSide))
             continue;
         const ipr::Point2d a = onCanvas(line.from), b = onCanvas(line.to);
         const double dx = (b.x - a.x) * canvas.width, dy = (b.y - a.y) * canvas.height;
@@ -268,15 +269,18 @@ Proposal propose(const std::vector<LineDetection::Segment> &segments, const ipr:
         const double fromVertical = deviationOf(dx, dy, Axis::Vertical);
         line.axis = std::abs(fromVertical) < std::abs(fromHorizontal) ? Axis::Vertical : Axis::Horizontal;
         line.tilt = line.axis == Axis::Vertical ? fromVertical : fromHorizontal;
-        if (std::abs(line.tilt) <= tiltLimit)
-            lines.push_back(line);
+        // Short upright lines confirm: waves, clouds and the grain of the ground lie flat.
+        if (std::abs(line.tilt) <= tiltLimit && (votes || line.axis == Axis::Vertical))
+            (votes ? lines : supports).push_back(line);
     }
 
     const double needed = double(options.minimumLengthShare) * longSide;
-    double total = 0;
+    double total = 0, possible = 0;
     for (const Line &line : lines)
         total += line.length;
-    if (lines.empty() || total < needed) {
+    for (const Line &line : supports)
+        possible += line.length;
+    if (lines.empty() || total + possible < needed) {
         proposal.refusal = Refusal::NotEnoughLines;
         return proposal;
     }
@@ -284,7 +288,10 @@ Proposal propose(const std::vector<LineDetection::Segment> &segments, const ipr:
     Evaluator evaluator(lines, source, frame);
     const std::vector<double> initial = evaluator.deviations(0.0f, 0, 0);
     const double cap = 2.0 * double(options.agreement);
-    const Shared shared = sharedDirection(lines, initial, tiltLimit, double(options.agreement));
+    Shared shared = sharedDirection(lines, initial, tiltLimit, double(options.agreement));
+    for (const Line &line : supports)
+        if (std::abs(line.tilt - shared.direction) <= double(options.agreement))
+            shared.agreeingLength += line.length;
     if (shared.agreeingLength < needed || shared.agreeingLength < double(options.minimumAgreementShare) * total) {
         proposal.refusal = Refusal::NoAgreement;
         return proposal;
