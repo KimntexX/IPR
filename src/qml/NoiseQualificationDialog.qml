@@ -15,7 +15,7 @@ Basic.Dialog {
     readonly property bool busy: service ? service.busy : false
     title: qsTr("Qualifier le bruit d'un boîtier")
     anchors.centerIn: Overlay.overlay
-    width: Math.min(parent ? parent.width - 40 : 760, 760)
+    width: Math.min(parent ? parent.width - 40 : 840, 840)
     height: Math.min(parent ? parent.height - 40 : 680, 680)
     padding: 14
     modal: true
@@ -61,7 +61,7 @@ Basic.Dialog {
             "dark_inconsistent": qsTr("noirs incohérents entre les paires"),
             "level_count": qsTr("pas assez de niveaux éclairés (6 + 1 attendus)"),
             "exposure_drift": qsTr("réglages ou exposition différents dans une paire"),
-            "texture_or_saturation": qsTr("aplat texturé, non uniforme ou saturé"),
+            "texture_or_saturation": qsTr("aplat texturé ou saturé"),
             "insufficient_signal_span": qsTr("niveaux éclairés trop resserrés"),
             "invalid_fit": qsTr("ajustement de la loi invalide"),
             "reserved_error": qsTr("contrôle sur les prises réservées hors tolérance"),
@@ -73,11 +73,12 @@ Basic.Dialog {
     function retakeText(retake) {
         const details = {
             "mean_drift": qsTr("exposition différente entre les deux prises"),
-            "quadrant_nonuniformity": qsTr("éclairage non uniforme sur le cadre"),
             "insufficient_tiles": qsTr("trop peu de zones unies et non saturées"),
             "nonpositive_signal": qsTr("signal nul")
         }
-        const why = details[retake.detail] !== undefined ? details[retake.detail] : reasonText(retake.reason)
+        let why = details[retake.detail] !== undefined ? details[retake.detail] : reasonText(retake.reason)
+        if (retake.unevenLight)
+            why = qsTr("%1 (éclairage inégal sur le cadre)").arg(why)
         return qsTr("À refaire : %1 + %2 — %3").arg(retake.first).arg(retake.second).arg(why)
     }
     function reasonsText(codes) {
@@ -117,7 +118,8 @@ Basic.Dialog {
             color: root.preferences.theme.secondaryText
             wrapMode: Text.WordWrap
         }
-        RowLayout {
+        Flow {   // the five buttons of the result wrap in a narrow window
+            objectName: "qualificationButtons"
             Layout.fillWidth: true
             Layout.leftMargin: 14
             Layout.rightMargin: 14
@@ -163,7 +165,6 @@ Basic.Dialog {
                 enabled: root.service !== null && root.service.result.status !== "rejected"
                 onClicked: contributionDialog.open()
             }
-            Item { Layout.fillWidth: true }
             PreferenceButton {
                 objectName: "newSessionButton"
                 HelpTip { text: qsTr("Ferme les résultats de cette séance pour choisir un autre dossier.") }
@@ -182,7 +183,7 @@ Basic.Dialog {
                 objectName: "closeQualificationButton"
                 HelpTip { text: qsTr("Ferme l’assistant de qualification du bruit.") }
                 visible: !root.busy
-                Layout.preferredWidth: 90
+                width: Math.max(90, implicitWidth)
                 text: qsTr("Fermer")
                 onClicked: root.close()
             }
@@ -460,6 +461,16 @@ Basic.Dialog {
                                 color: root.preferences.theme.secondaryText
                                 text: root.retakeText(modelData)
                             }
+                        }
+                        TextLabel {
+                            objectName: "unevenLightNote"
+                            visible: (resultRow.modelData.unevenKept || 0) > 0
+                            Layout.fillWidth: true
+                            Layout.leftMargin: 16
+                            wrapMode: Text.WordWrap
+                            color: root.preferences.theme.secondaryText
+                            text: qsTr("Éclairage inégal sur %n paire(s) : mesure conservée, rien à refaire pour cette raison.",
+                                       "", resultRow.modelData.unevenKept || 0)
                         }
                     }
                 }

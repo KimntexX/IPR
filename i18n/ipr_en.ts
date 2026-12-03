@@ -2900,10 +2900,6 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
         <translation>settings or exposure differ within a pair</translation>
     </message>
     <message>
-        <source>aplat texturé, non uniforme ou saturé</source>
-        <translation>textured, uneven, or clipped flat field</translation>
-    </message>
-    <message>
         <source>niveaux éclairés trop resserrés</source>
         <translation>exposure levels are too close together</translation>
     </message>
@@ -2924,8 +2920,8 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
         <translation>exposure differs between the two captures</translation>
     </message>
     <message>
-        <source>éclairage non uniforme sur le cadre</source>
-        <translation>uneven lighting across the frame</translation>
+        <source>aplat texturé ou saturé</source>
+        <translation>textured or clipped flat field</translation>
     </message>
     <message>
         <source>trop peu de zones unies et non saturées</source>
@@ -2934,6 +2930,10 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
     <message>
         <source>signal nul</source>
         <translation>zero signal</translation>
+    </message>
+    <message>
+        <source>%1 (éclairage inégal sur le cadre)</source>
+        <translation>%1 (uneven lighting across the frame)</translation>
     </message>
     <message>
         <source>À refaire : %1 + %2 — %3</source>
@@ -3145,6 +3145,13 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
     <message>
         <source>a = %1 ; b = %2</source>
         <translation>a = %1, b = %2</translation>
+    </message>
+    <message numerus="yes">
+        <source>Éclairage inégal sur %n paire(s) : mesure conservée, rien à refaire pour cette raison.</source>
+        <translation>
+            <numerusform>Uneven lighting in %n pair: measurement kept, nothing to reshoot for this reason.</numerusform>
+            <numerusform>Uneven lighting in %n pairs: measurement kept, nothing to reshoot for this reason.</numerusform>
+        </translation>
     </message>
     <message>
         <source>Dossier de la séance de qualification</source>

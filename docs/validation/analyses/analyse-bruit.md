@@ -22167,3 +22167,29 @@ utilise la sonde facultative `iprNoiseThresholdProbe` avec la lecture
 RAW de `dev` `a8197da`. Les tests de la sonde et de la chaîne de
 qualification ont été vérifiés sous MSVC, ainsi que la compilation de
 la sonde avec GCC 13 dans WSL.
+
+## 477. L’éclairage inégal devient un avertissement dans IPR — 3 décembre 2026
+
+La règle retenue au paragraphe 476 est portée en C++. Les 23 vecteurs de
+parité passent. L’assistant relit ensuite les deux mêmes séries, depuis
+les RAW, avec la seule commande `noiseAssistantTests <dossier>`.
+
+| Boîtier | Paires éclairées gardées malgré l’avertissement | Paires refusées | ISO qualifié |
+| --- | ---: | ---: | --- |
+| EOS R6 Mark III | 42 | 26 | 6 400 |
+| EOS 60D | 4 | 3 | aucun |
+
+À 6 400 ISO, les quatre lois du R6 Mark III sont celles de la référence
+Python. Leurs pentes s’écartent du catalogue de 0,82 % au maximum
+(troisième site) et leurs variances de lecture de 0,92 %. Le 0,79 % cité
+au paragraphe 476 est l’écart du premier site.
+
+Pour le 60D, seul 3 200 ISO a assez de niveaux pour être mesuré, et trois
+paires y dérivent de plus de 1 %. Aucune loi du catalogue ne change. Une
+séance indépendante, faite selon le protocole, reste nécessaire
+([issue #34](https://github.com/KimntexX/IPR/issues/34)).
+
+La fenêtre indique sous chaque ISO le nombre de paires gardées malgré un
+éclairage inégal, et le précise à côté de la cause pour une paire refusée.
+Les rapports et les paires signalées sont dans la
+[preuve JSON](../raw/noise-assistant-uneven-light-v001-20261203T181151Z.json).

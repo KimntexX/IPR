@@ -704,8 +704,10 @@ Conventions de lecture et de mesure
   rien et n'est pas enregistrée.
 - Chaque paire refusée est listée sous son ISO comme prise à refaire, avec
   la cause mesurée. Une dérive d'exposition, un manque de zones unies ou
-  un fichier devenu illisible peuvent entraîner ce refus. Le portage
-  de l'avertissement de quadrants dans l'assistant reste à faire.
+  un fichier devenu illisible peuvent entraîner ce refus. Un écart de plus
+  de 5 % entre quadrants est un avertissement : l'assistant compte, sous
+  chaque ISO, les paires mesurées malgré un éclairage inégal, et le
+  signale à côté de la cause pour une paire refusée.
 - Le planificateur lit au plus quatre RAW à la fois, et la moitié des
   cœurs au plus. La mesure lit les paires une à une.
 

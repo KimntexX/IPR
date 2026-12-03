@@ -31,7 +31,7 @@ class NoiseQualificationService final : public QObject
     // isos [{iso, ready, reasons, darkPairs, darkReserved, flatLevels, flatReserved}], ready (ISO count)
     Q_PROPERTY(QVariantMap plan READ plan NOTIFY stateChanged)
     // status, saved, isos [{iso, qualified, reasons, white, slopes [4], reads [4],
-    // retakes [{first, second, reason, detail}]}]
+    // retakes [{first, second, reason, detail, unevenLight}], unevenKept (pairs measured with that warning)}]
     Q_PROPERTY(QVariantMap result READ result NOTIFY stateChanged)
     Q_PROPERTY(QString message READ message NOTIFY stateChanged)
     // [{name, camera, mode, isos, status, enabled}]

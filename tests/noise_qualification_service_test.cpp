@@ -53,6 +53,10 @@ int main(int argc, char **argv)
     Folder folder;
     qint64 sequence = 0;
     addIso(folder.shots, 100, sequence);
+    // Lit from one side: a level kept with a warning, another refused for its drift.
+    for (const char *name : {"F100_2_0.CR2", "F100_2_1.CR2", "F100_7_0.CR2", "F100_7_1.CR2"})
+        folder.shots[QString::fromLatin1(name)].gradient = 0.2;
+    folder.shots[QStringLiteral("F100_7_1.CR2")].signal *= 1.03;
     if (!check(folder.write(), QStringLiteral("folder written"))) return 1;
     QTemporaryDir profiles, exports;
     std::atomic_int reads{0};
@@ -108,6 +112,12 @@ int main(int argc, char **argv)
         if (!check(result.value("status").toString() == QStringLiteral("qualified") && qualified.value("qualified").toBool() &&
                        std::abs(qualified.value("slopes").toList().value(0).toDouble() / ShotSlope - 1.0) < 0.08,
                    QStringLiteral("result view")))
+            return 1;
+        const QVariantMap retake = first(qualified, "retakes");
+        if (!check(qualified.value("unevenKept").toInt() == 1 && qualified.value("retakes").toList().size() == 1 &&
+                       retake.value("first").toString() == QStringLiteral("F100_7_0.CR2") &&
+                       retake.value("detail").toString() == QStringLiteral("mean_drift") && retake.value("unevenLight").toBool(),
+                   QStringLiteral("a kept pair is counted, a refused one is listed")))
             return 1;
 
         // Kept once as a local profile, exported, then disabled and removed.

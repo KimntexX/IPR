@@ -65,11 +65,16 @@ QVariantMap planView(const NoiseAssistant::Session &session)
 
 QVariantMap resultView(const NoiseReport::Report &report, const std::vector<NoiseAssistant::PairIssue> &issues)
 {
-    // The pairs to take again, by ISO.
+    // By ISO: the pairs to take again, and the number of pairs kept although unevenly lit.
     QHash<int, QVariantList> retakes;
-    for (const auto &issue : issues)
-        retakes[issue.iso].append(QVariantMap{{"first", issue.first}, {"second", issue.second},
-                                              {"reason", issue.reason}, {"detail", issue.detail}});
+    QHash<int, int> unevenKept;
+    for (const auto &issue : issues) {
+        if (issue.reason.isEmpty())
+            ++unevenKept[issue.iso];
+        else
+            retakes[issue.iso].append(QVariantMap{{"first", issue.first}, {"second", issue.second}, {"reason", issue.reason},
+                                                  {"detail", issue.detail}, {"unevenLight", issue.unevenLight}});
+    }
     QVariantList isos;
     for (const auto &iso : report.qualified) {
         QVariantList slopes, reads;
@@ -79,11 +84,11 @@ QVariantMap resultView(const NoiseReport::Report &report, const std::vector<Nois
         }
         isos.append(QVariantMap{{"iso", iso.iso}, {"qualified", true}, {"reasons", QStringList()},
                                 {"white", iso.white}, {"slopes", slopes}, {"reads", reads},
-                                {"retakes", retakes.value(iso.iso)}});
+                                {"retakes", retakes.value(iso.iso)}, {"unevenKept", unevenKept.value(iso.iso)}});
     }
     for (const auto &iso : report.rejected)
         isos.append(QVariantMap{{"iso", iso.iso}, {"qualified", false}, {"reasons", iso.reasons},
-                                {"retakes", retakes.value(iso.iso)}});
+                                {"retakes", retakes.value(iso.iso)}, {"unevenKept", unevenKept.value(iso.iso)}});
     std::sort(isos.begin(), isos.end(), [](const QVariant &a, const QVariant &b) {
         return a.toMap().value("iso").toInt() < b.toMap().value("iso").toInt();
     });
