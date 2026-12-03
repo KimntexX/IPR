@@ -90,6 +90,8 @@ dépendent pas d'un lot prioritaire.
 
 ## 4. Tri des issues ouvertes pour le 60D et le R6 Mark III
 
+*Colonne « Bloquant » mise à jour le 3 décembre 2026.*
+
 **Bloquant** : un résultat faux, une perte de données, un plantage, une
 fonction livrée sans validation sur l'un des deux boîtiers, ou une exigence
 de la règle de la stable. **Confort** : qualité, ergonomie, latence, parité
@@ -105,30 +107,30 @@ boîtier. Une case marquée **à décider** attend le choix de l'utilisateur.
 | [#12](https://github.com/KimntexX/IPR/issues/12) Contraste | — | Pivot adapté à chaque image | — |
 | [#13](https://github.com/KimntexX/IPR/issues/13) Netteté | — | Réglage Détail, effet du masquage sur la texture | U-Net de netteté (section 8) |
 | [#14](https://github.com/KimntexX/IPR/issues/14) Bruit | Contrôle visuel des deux parcours contre Lightroom et décision de la cible, consignée comme choix technique | Bruit de couleur aux faibles valeurs | — |
-| [#17](https://github.com/KimntexX/IPR/issues/17) Histogramme | Textes des zones et de l'écrêtement (P7) | — | — |
+| [#17](https://github.com/KimntexX/IPR/issues/17) Histogramme | — (textes livrés avec P7 et P8) | — | — |
 | [#20](https://github.com/KimntexX/IPR/issues/20) macOS | — | — | Paquets macOS |
-| [#21](https://github.com/KimntexX/IPR/issues/21) Socle B0 | Migration des recettes sur de vrais fichiers (versions 1 à 3, 7 et 8, sidecars de l'audit) ; actifs `.ipr-data` (cache de détection, perte du dossier, actif manquant) ; parité du chemin d'aperçu de l'application | Budget VRAM | Recette multi-sources |
-| [#22](https://github.com/KimntexX/IPR/issues/22) Géométrie | Confirmation de la grille d'alignement par l'utilisateur | Latence de la rotation (523 à 842 ms avec réglages, jugée insuffisante le 5 novembre) ; vignettage après recadrage | — |
-| [#23](https://github.com/KimntexX/IPR/issues/23) Empilement | Série du 60D ; disque plein pendant l'écriture | Passe de turbulence, bords de profondeur, sujet mobile, dossier temporaire, référence choisie | Recette multi-sources, netteté par zone, empilement de mise au point |
+| [#21](https://github.com/KimntexX/IPR/issues/21) Socle B0 | — (anciennes recettes, `.ipr-data` et parité de l'aperçu traités le 3 décembre) | Budget VRAM | Recette multi-sources |
+| [#22](https://github.com/KimntexX/IPR/issues/22) Géométrie | — (grille confirmée le 3 décembre) | Aperçu final après une rotation (0,35 à 1,2 s) ; vignettage après recadrage | — |
+| [#23](https://github.com/KimntexX/IPR/issues/23) Empilement | Série du 60D | Passe de turbulence, bords de profondeur, sujet mobile, dossier temporaire, référence choisie | Recette multi-sources, netteté par zone, empilement de mise au point |
 | [#24](https://github.com/KimntexX/IPR/issues/24) Masques | — | Latence de 16 masques, poignée d'angle du radial, débruitage local avant profil | Design du panneau (sans cible définie), plage de couleurs, masques par modèle |
-| [#25](https://github.com/KimntexX/IPR/issues/25) Panorama | Vrai panorama vertical ; série plein format du R6 Mark III ; plantage inexpliqué de `uiPreferencesQmlTests` | Remplissage du sol et de la végétation, parallaxe locale | Remplissage génératif (#27), déformation des bords, recette, panorama HDR |
-| [#26](https://github.com/KimntexX/IPR/issues/26) Objectifs | Comparaison avec un export Lightroom par l'utilisateur ; série plein format du R6 Mark III | — | Profils d'objectif propres à IPR (avec #39) |
+| [#25](https://github.com/KimntexX/IPR/issues/25) Panorama | Vrai panorama vertical ; série plein format du R6 Mark III | Remplissage du sol et de la végétation, parallaxe locale | Remplissage génératif (#27), déformation des bords, recette, panorama HDR |
+| [#26](https://github.com/KimntexX/IPR/issues/26) Objectifs | Contrôle du Sigma 70-200 sur une photo détaillée jusque dans les coins | — | Profils d'objectif propres à IPR (avec #39) |
 | [#27](https://github.com/KimntexX/IPR/issues/27) U-Net génératif | — | — | Tout le sujet |
-| [#28](https://github.com/KimntexX/IPR/issues/28) Retouche | Écart aperçu/export dans la zone (11,9 niveaux sur 255) ; cas de la grille (poussières, lignes, bord) sur les deux boîtiers | Latence propre de la retouche, grandes zones peu documentées | Reconstruction générative |
+| [#28](https://github.com/KimntexX/IPR/issues/28) Retouche | Revue des reconstructions sur une ligne, un contour fin et une grande zone | Grandes zones peu documentées | Reconstruction générative |
 | [#29](https://github.com/KimntexX/IPR/issues/29) Sortie d'OpenCV | Revalidation photographique, contrôle de l'utilisateur, ASan/UBSan, documentation (P1) | SIMD | — |
-| [#30](https://github.com/KimntexX/IPR/issues/30) Redressement | Avis de l'utilisateur sur les propositions | Stabilité sur les façades, intérieurs, taux de refus ; licences MobileSAM et EfficientSAM sans objet tant que leurs poids ne sont pas livrés | — |
+| [#30](https://github.com/KimntexX/IPR/issues/30) Redressement | — (essais acceptés le 3 décembre) | Stabilité sur les façades, intérieurs, taux de refus ; licences MobileSAM et EfficientSAM sans objet tant que leurs poids ne sont pas livrés | — |
 | [#31](https://github.com/KimntexX/IPR/issues/31) Déformations | Référence linéaire et cubique, aperçu contre export, masques après géométrie, alignement grossier (P1) | Vitesse de Lanczos | — |
 | [#32](https://github.com/KimntexX/IPR/issues/32) Débruitage IA | Qualification visuelle sur des scènes inédites du 60D et du R6 Mark III | Coût sans GPU (avertissement affiché) | CUDA, Core ML, ONNX Runtime pour Linux et macOS |
 | [#33](https://github.com/KimntexX/IPR/issues/33) Installateur | Essai sur Windows vierge : installation, mise à niveau, désinstallation, modèles livrés | Signature Authenticode, canal Microsoft Store | Autres plateformes |
-| [#34](https://github.com/KimntexX/IPR/issues/34) Qualification du bruit | Tout le sujet (P2) | — | — |
+| [#34](https://github.com/KimntexX/IPR/issues/34) Qualification du bruit | Séance indépendante selon le protocole | — | — |
 | [#35](https://github.com/KimntexX/IPR/issues/35) Envoi d'une qualification | — | Formulaire, contrôle et conversion en PR | — |
 | [#36](https://github.com/KimntexX/IPR/issues/36) Site et mises à jour | — | Site, page de téléchargement, vérification des mises à jour | — |
-| [#37](https://github.com/KimntexX/IPR/issues/37) Langues | Tout le sujet (P5) | — | — |
+| [#37](https://github.com/KimntexX/IPR/issues/37) Langues | Contrôle de toute l'application en anglais | — | — |
 | [#38](https://github.com/KimntexX/IPR/issues/38) Noir des DCP | — | Scènes très sombres (IMG_7217) | Autres boîtiers sans la balise |
-| [#39](https://github.com/KimntexX/IPR/issues/39) Profils IPR | **À décider** : profils IPR du 60D et du R6 Mark III, prévus pour la v1 le 15 novembre ; au minimum, vérifier que les deux boîtiers se développent correctement sans Lightroom installé | Module de création de profils | Autres boîtiers |
+| [#39](https://github.com/KimntexX/IPR/issues/39) Profils IPR | **À décider** : sans Lightroom installé, les deux boîtiers se développent, mais le rendu est terne et les hautes lumières sont coupées net (contrôle du 3 décembre). Les profils IPR, eux, sont reportés après la v1 | Profils IPR du 60D et du R6 Mark III, module de création | Autres boîtiers |
 | [#40](https://github.com/KimntexX/IPR/issues/40) Exposition HDR | — | Exposition à l'ouverture d'un DNG fusionné | — |
 | [#41](https://github.com/KimntexX/IPR/issues/41) Détourage | — | Qualité des contours (omissions, débordements, détails fins), modèle de gestes | Cible de 85 % sur références humaines, vue des ombres relevées ; sélections ciel et sujet (D5) confiées à Codex, en parallèle des priorités |
-| [#42](https://github.com/KimntexX/IPR/issues/42) Fusion HDR | Séries à fort contraste sur le R6 Mark III et le 60D, prises par l'utilisateur, puis un audit `iprHdrAudit` ; série à main levée et sujet mobile pour fiabiliser le rejet des fantômes | Tolérance des fantômes fine | DNG dans Photoshop et DxO, lecture des DNG HDR de Lightroom (JPEG XL), panorama HDR |
+| [#42](https://github.com/KimntexX/IPR/issues/42) Fusion HDR | — (la v1 sort avec la fusion actuelle, décision du 3 décembre) | Séries à fort contraste, à main levée et avec sujet mobile, puis audit ; tolérance des fantômes | DNG dans Photoshop et DxO, lecture des DNG HDR de Lightroom (JPEG XL), panorama HDR |
 | [#43](https://github.com/KimntexX/IPR/issues/43) Objet au clic | — | Grandes reconstructions, correcteur sur contours fins, détails fins des grandes photos (seconde analyse locale) | — |
 
 Plusieurs issues portent encore des cases déjà livrées, à cocher lors de
@@ -432,12 +434,12 @@ contrôle de l'utilisateur.
 | Sujet | Utilisateur | Codex | Claude |
 | --- | --- | --- | --- |
 | HDR (#42) | Séries à fort contraste, à main levée et avec sujet mobile, sur le R6 Mark III et le 60D | Audit `iprHdrAudit`, tolérance des fantômes | Corrections du moteur |
-| Empilement (#23) | Série du 60D | Audit | Disque plein pendant l'écriture |
+| Empilement (#23) | Série du 60D | Audit | Fait : disque plein pendant l'écriture |
 | Panorama (#25) | Vrai panorama vertical, série plein format du R6 Mark III | Audits | Corrections |
 | Objectifs (#26) | Export Lightroom avec profil d'objectif, série plein format | Mesure de l'écart | Corrections |
 | Bruit (#14) | Décision de la cible | Planches IPR contre Lightroom, deux parcours | — |
 | Débruitage IA (#32) | Revue des planches | Planches sur des scènes inédites du 60D et du R6 Mark III | — |
-| Retouche (#28) | Revue | Cas de la grille sur les deux boîtiers | Écart entre aperçu et export |
+| Retouche (#28) | Revue | Fait : cas de la grille sur les deux boîtiers | Fait : écart entre aperçu et export |
 | Socle (#21) | — | Parité du chemin d'aperçu de l'application | Migration des recettes réelles, actifs `.ipr-data` |
 | Géométrie (#22, #30) | Grille d'alignement, avis sur les propositions | — | — |
 | Installateur (#33) | Une machine Windows vierge (Windows Famille n'a ni Sandbox ni Hyper-V) | — | Procédure et essai |
