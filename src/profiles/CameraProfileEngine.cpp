@@ -1,4 +1,5 @@
 #include "CameraProfileEngine.h"
+#include "UserMessage.h"
 #include "LocalValues.h"
 #include "WorkingColorSpace.h"
 
@@ -395,14 +396,14 @@ public:
     {
         if (bytes.size() < 8) {
             if (error)
-                *error = QStringLiteral("En-tête TIFF/DCP incomplet.");
+                *error = UserMessage::logged(QCoreApplication::translate("CameraProfileEngine", "IPR ne peut pas utiliser ce profil couleur. Choisissez un profil compatible avec le boîtier."), "En-tête TIFF/DCP incomplet.");
             return false;
         }
 
         const QByteArray order = bytes.left(2);
         if (order != QByteArrayLiteral("II") && order != QByteArrayLiteral("MM")) {
             if (error)
-                *error = QStringLiteral("Ordre des octets TIFF invalide.");
+                *error = QCoreApplication::translate("CameraProfileEngine", "Ordre des octets TIFF invalide.");
             return false;
         }
         littleEndian = order == QByteArrayLiteral("II");
@@ -411,7 +412,7 @@ public:
         if (!readU16(bytes, 2, littleEndian, &magic) || magic != 0x4352 ||
             !readU32(bytes, 4, littleEndian, &ifdOffset)) {
             if (error)
-                *error = QStringLiteral("Le fichier n'est pas un profil DCP TIFF.");
+                *error = UserMessage::logged(QCoreApplication::translate("CameraProfileEngine", "IPR ne peut pas utiliser ce profil couleur. Choisissez un profil compatible avec le boîtier."), "Le fichier n'est pas un profil DCP TIFF.");
             return false;
         }
 
@@ -419,7 +420,7 @@ public:
         if (!readU16(bytes, ifdOffset, littleEndian, &entryCount) ||
             entryCount > 4096) {
             if (error)
-                *error = QStringLiteral("Répertoire TIFF DCP invalide.");
+                *error = UserMessage::logged(QCoreApplication::translate("CameraProfileEngine", "IPR ne peut pas utiliser ce profil couleur. Choisissez un profil compatible avec le boîtier."), "Répertoire TIFF DCP invalide.");
             return false;
         }
 
@@ -432,7 +433,7 @@ public:
                 !readU32(bytes, entryOffset + 4, littleEndian, &entry.count) ||
                 !readU32(bytes, entryOffset + 8, littleEndian, &entry.valueOffset)) {
                 if (error)
-                    *error = QStringLiteral("Entrée TIFF DCP tronquée.");
+                    *error = UserMessage::logged(QCoreApplication::translate("CameraProfileEngine", "IPR ne peut pas utiliser ce profil couleur. Choisissez un profil compatible avec le boîtier."), "Entrée TIFF DCP tronquée.");
                 return false;
             }
             tags.insert(tag, entry);
@@ -460,7 +461,7 @@ public:
             !enumeration(50779, 65535, illuminant2) ||
             !enumeration(51107, 1, hueEncoding) || !enumeration(51108, 1, lookEncoding)) {
             if (error)
-                *error = QStringLiteral("Énumération DCP invalide ou non prise en charge.");
+                *error = UserMessage::logged(QCoreApplication::translate("CameraProfileEngine", "IPR ne peut pas utiliser ce profil couleur. Choisissez un profil compatible avec le boîtier."), "Énumération DCP invalide ou non prise en charge.");
             return false;
         }
         hueSatEncoding = int(hueEncoding);
@@ -471,14 +472,14 @@ public:
         };
         QVector<double> mapDimensions;
         if (!dimensions(50937, tags.contains(50938) || tags.contains(50939), mapDimensions)) {
-            if (error) *error = QStringLiteral("Dimensions de table DCP absentes ou invalides.");
+            if (error) *error = UserMessage::logged(QCoreApplication::translate("CameraProfileEngine", "IPR ne peut pas utiliser ce profil couleur. Choisissez un profil compatible avec le boîtier."), "Dimensions de table DCP absentes ou invalides.");
             return false;
         }
         if (mapDimensions.size() == 3 &&
             (!loadHueSatMap(bytes, mapDimensions, 50938, &hueSatMap1, error) ||
              !loadHueSatMap(bytes, mapDimensions, 50939, &hueSatMap2, error))) return false;
         if (!dimensions(50981, tags.contains(50982), mapDimensions)) {
-            if (error) *error = QStringLiteral("Dimensions de table DCP absentes ou invalides.");
+            if (error) *error = UserMessage::logged(QCoreApplication::translate("CameraProfileEngine", "IPR ne peut pas utiliser ce profil couleur. Choisissez un profil compatible avec le boîtier."), "Dimensions de table DCP absentes ou invalides.");
             return false;
         }
         if (mapDimensions.size() == 3 &&
@@ -493,8 +494,7 @@ public:
         const bool hasColor2 = colorMatrix2.size() == 9;
         if (!hasForward1 && !hasForward2 && !hasColor1 && !hasColor2) {
             if (error)
-                *error = QStringLiteral(
-                    "Le DCP ne contient aucune matrice 3×3 exploitable.");
+                *error = UserMessage::logged(QCoreApplication::translate("CameraProfileEngine", "IPR ne peut pas utiliser ce profil couleur. Choisissez un profil compatible avec le boîtier."), "Le DCP ne contient aucune matrice 3×3 exploitable.");
             return false;
         }
         // DefaultBlackRender: 0 (Auto, also when absent) or 1 (None); other values are reserved.
@@ -504,7 +504,7 @@ public:
         if (!std::isfinite(baselineExposure) ||
             std::abs(baselineExposure) > 16.0) {
             if (error)
-                *error = QStringLiteral("Compensation d'exposition DCP hors limites.");
+                *error = UserMessage::logged(QCoreApplication::translate("CameraProfileEngine", "IPR ne peut pas utiliser ce profil couleur. Choisissez un profil compatible avec le boîtier."), "Compensation d'exposition DCP hors limites.");
             return false;
         }
         profileName = stringValue(bytes, 50936);
@@ -557,7 +557,7 @@ public:
         const double matrixWeight = illuminantWeight(whiteBalanceKelvin);
         if (!cameraToXyzMatrix(matrixWeight, illuminant.cameraToXyz)) {
             if (error)
-                *error = QStringLiteral("Impossible de construire la matrice DCP.");
+                *error = UserMessage::logged(QCoreApplication::translate("CameraProfileEngine", "IPR ne peut pas utiliser ce profil couleur. Choisissez un profil compatible avec le boîtier."), "Impossible de construire la matrice DCP.");
             return false;
         }
         illuminant.hueMap = interpolateTables(hueSatMap1, hueSatMap2, matrixWeight);
@@ -612,12 +612,12 @@ public:
             !std::isfinite(options.profileExposureCompensationEv) ||
             std::abs(options.profileExposureCompensationEv) > 2.0) {
             if (error)
-                *error = QStringLiteral("Exposition de base caméra DCP invalide.");
+                *error = UserMessage::logged(QCoreApplication::translate("CameraProfileEngine", "IPR ne peut pas utiliser ce profil couleur. Choisissez un profil compatible avec le boîtier."), "Exposition de base caméra DCP invalide.");
             return false;
         }
         if (rgb.empty() || rgb.depth() != ipr::Depth::F32 || rgb.channels() != 3) {
             if (error)
-                *error = QStringLiteral("L'image caméra DCP doit être RGB flottante.");
+                *error = UserMessage::logged(QCoreApplication::translate("CameraProfileEngine", "IPR ne peut pas utiliser ce profil couleur. Choisissez un profil compatible avec le boîtier."), "L'image caméra DCP doit être RGB flottante.");
             return false;
         }
         // In place, on pixels of its own: shared ones are copied first, never written.
@@ -746,7 +746,7 @@ public:
                             QString *error) const
     {
         const auto fail = [error] {
-            if (error) *error = QStringLiteral("Balance DCP : matrices ou blanc capteur invalides.");
+            if (error) *error = UserMessage::logged(QCoreApplication::translate("CameraProfileEngine", "IPR ne peut pas utiliser ce profil couleur. Choisissez un profil compatible avec le boîtier."), "Balance DCP : matrices ou blanc capteur invalides.");
             return false;
         };
         if (!std::isfinite(sourceKelvin) || sourceKelvin < 2000 || sourceKelvin > 50000 ||
@@ -841,7 +841,7 @@ private:
             dimensions[0] < 1 || dimensions[1] < 2 || dimensions[2] < 1 ||
             dimensions[0] > 360 || dimensions[1] > 64 || dimensions[2] > 64) {
             if (error)
-                *error = QStringLiteral("Dimensions de table DCP invalides.");
+                *error = UserMessage::logged(QCoreApplication::translate("CameraProfileEngine", "IPR ne peut pas utiliser ce profil couleur. Choisissez un profil compatible avec le boîtier."), "Dimensions de table DCP invalides.");
             return false;
         }
         if (!tags.contains(dataTag)) return true;
@@ -851,13 +851,13 @@ private:
                                    qsizetype(dimensions[2]) * 3;
         if (values.size() != expected) {
             if (error)
-                *error = QStringLiteral("Données de table DCP tronquées.");
+                *error = UserMessage::logged(QCoreApplication::translate("CameraProfileEngine", "IPR ne peut pas utiliser ce profil couleur. Choisissez un profil compatible avec le boîtier."), "Données de table DCP tronquées.");
             return false;
         }
         for (double value : values) {
             if (!std::isfinite(value) || std::abs(value) > 3600.0) {
                 if (error)
-                    *error = QStringLiteral("Valeur de table DCP invalide.");
+                    *error = UserMessage::logged(QCoreApplication::translate("CameraProfileEngine", "IPR ne peut pas utiliser ce profil couleur. Choisissez un profil compatible avec le boîtier."), "Valeur de table DCP invalide.");
                 return false;
             }
         }
@@ -874,7 +874,7 @@ private:
             return true;
         if (toneCurve.size() % 2 != 0) {
             if (error)
-                *error = QStringLiteral("Courbe tonale DCP invalide.");
+                *error = UserMessage::logged(QCoreApplication::translate("CameraProfileEngine", "IPR ne peut pas utiliser ce profil couleur. Choisissez un profil compatible avec le boîtier."), "Courbe tonale DCP invalide.");
             return false;
         }
         for (qsizetype i = 0; i < toneCurve.size(); ++i) {
@@ -882,7 +882,7 @@ private:
                 toneCurve[i] > 4.0 ||
                 (i >= 2 && (i % 2 == 0) && toneCurve[i] <= toneCurve[i - 2])) {
                 if (error)
-                    *error = QStringLiteral("Courbe tonale DCP invalide.");
+                    *error = UserMessage::logged(QCoreApplication::translate("CameraProfileEngine", "IPR ne peut pas utiliser ce profil couleur. Choisissez un profil compatible avec le boîtier."), "Courbe tonale DCP invalide.");
                 return false;
             }
         }
@@ -1261,7 +1261,7 @@ bool parseLcp(const QByteArray &bytes, LcpData *profile, QString *error)
 {
     if (!profile || bytes.size() > MaxProfileSize) {
         if (error)
-            *error = QStringLiteral("Profil LCP illisible ou trop volumineux.");
+            *error = UserMessage::logged(QCoreApplication::translate("CameraProfileEngine", "IPR ne peut pas utiliser ce profil d’objectif. Vérifiez qu’il correspond à l’objectif de la photo."), "Profil LCP illisible ou trop volumineux.");
         return false;
     }
     QXmlStreamReader xml(bytes);
@@ -1551,8 +1551,7 @@ bool parseLcp(const QByteArray &bytes, LcpData *profile, QString *error)
     }
     if (parsed.models.isEmpty()) {
         if (error)
-            *error = QStringLiteral(
-                "Le profil LCP ne contient pas de modèles optiques pris en charge.");
+            *error = UserMessage::logged(QCoreApplication::translate("CameraProfileEngine", "IPR ne peut pas utiliser ce profil d’objectif. Vérifiez qu’il correspond à l’objectif de la photo."), "Le profil LCP ne contient pas de modèles optiques pris en charge.");
         return false;
     }
     for (const LcpData::Model &model : parsed.models) {
@@ -1574,7 +1573,7 @@ bool parseLcp(const QByteArray &bytes, LcpData *profile, QString *error)
             model.vignetteCenterX < 0.0 || model.vignetteCenterX > 1.0 ||
             model.vignetteCenterY < 0.0 || model.vignetteCenterY > 1.0) {
             if (error)
-                *error = QStringLiteral("Paramètres LCP invalides ou hors limites.");
+                *error = UserMessage::logged(QCoreApplication::translate("CameraProfileEngine", "IPR ne peut pas utiliser ce profil d’objectif. Vérifiez qu’il correspond à l’objectif de la photo."), "Paramètres LCP invalides ou hors limites.");
             return false;
         }
     }
@@ -2085,7 +2084,7 @@ bool renderFromCameraSignal(const DcpWorkingContext &source, int temperature, in
                             const LocalValues::Maps &local)
 {
     if (source.cameraRgb.empty() || source.cameraRgb.depth() != ipr::Depth::F32 || source.cameraRgb.channels() != 3) {
-        if (error) *error = QStringLiteral("Source capteur DCP absente.");
+        if (error) *error = UserMessage::logged(QCoreApplication::translate("CameraProfileEngine", "IPR ne peut pas utiliser ce profil couleur. Choisissez un profil compatible avec le boîtier."), "Source capteur DCP absente.");
         return false;
     }
     const auto profile = preparedDcp(source.profilePath, error);
@@ -2103,7 +2102,7 @@ bool renderFromCameraSignal(const DcpWorkingContext &source, int temperature, in
     const ipr::Size size = source.cameraRgb.size();
     if (!LocalValues::fits(localExposure, size) || !LocalValues::fits(localTemperature, size) ||
         !LocalValues::fits(localTint, size)) {
-        if (error) *error = QStringLiteral("Carte de valeurs locales incompatible avec le signal capteur.");
+        if (error) *error = QCoreApplication::translate("CameraProfileEngine", "Carte de valeurs locales incompatible avec le signal capteur.");
         return false;
     }
     const auto applyLocalExposure = [&](ipr::Image &signal) {
@@ -2192,7 +2191,7 @@ bool applyLcp(const QString &fileName, ipr::Image &linearRgb,
         return false;
     if (linearRgb.empty() || linearRgb.depth() != ipr::Depth::F32 || linearRgb.channels() != 3) {
         if (error)
-            *error = QStringLiteral("L'image corrigée par LCP doit être RGB flottante.");
+            *error = UserMessage::logged(QCoreApplication::translate("CameraProfileEngine", "IPR ne peut pas utiliser ce profil d’objectif. Vérifiez qu’il correspond à l’objectif de la photo."), "L'image corrigée par LCP doit être RGB flottante.");
         return false;
     }
     const int width = linearRgb.width(), height = linearRgb.height();

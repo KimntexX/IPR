@@ -109,7 +109,7 @@ int main(int argc, char **argv)
         changed.lensProfile = missing;
         changed.engineVersion = QStringLiteral("older");
         const RawSelection::Choice choice = RawSelection::fromSaved(changed);
-        if (!check(choice.warning.contains(QStringLiteral("LCP")) &&
+        if (!check(choice.warning.contains(QStringLiteral("objectif enregistré manque")) &&
                        choice.warning.contains(QStringLiteral("Repli automatique")) &&
                        choice.warning.contains(QStringLiteral("moteur")),
                    "a missing lens profile, a changed profile and another engine are reported")) return 1;
@@ -156,9 +156,18 @@ int main(int argc, char **argv)
         document.settings.automaticWhiteBalance = true;
         if (!check(Sidecar::write(photo, document), "sidecar written")) return 1;
         options = RawSelection::optionsForFile(photo, &automatic, &key);
+        // The development mode follows the camera, not the saved recipe: a PNG is never signed.
         if (!check(automatic && !key.isEmpty() && options.dcpProfileOverride == profile &&
-                       options.normalizationManifest.isEmpty() && options.signedDevelopment,
+                       options.normalizationManifest.isEmpty() && !options.signedDevelopment &&
+                       !RawSelection::signedDevelopment(photo),
                    "a saved choice is read back")) return 1;
+        // The Canon CR2 and CR3 are developed signed, whatever their case; other formats standard.
+        if (!check(RawSelection::signedDevelopment(QStringLiteral("a/IMG_1.CR2")) &&
+                       RawSelection::signedDevelopment(QStringLiteral("6V1A0001.cr3")) &&
+                       !RawSelection::signedDevelopment(QStringLiteral("scan.dng")) &&
+                       !RawSelection::signedDevelopment(QStringLiteral("photo.jpg")) &&
+                       !RawSelection::signedDevelopment(QStringLiteral("no-extension")),
+                   "the CR2 and CR3 are developed signed")) return 1;
         document.raw.profileSha256 = lensSha;
         if (!check(Sidecar::write(photo, document), "sidecar rewritten")) return 1;
         RawSelection::optionsForFile(photo, &automatic, &key);

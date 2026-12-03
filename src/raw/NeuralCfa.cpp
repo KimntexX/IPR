@@ -1,4 +1,5 @@
 #include "NeuralCfa.h"
+#include "UserMessage.h"
 
 #include "NeuralRawDenoiser.h"
 
@@ -16,6 +17,22 @@
 
 namespace NeuralCfa {
 namespace {
+
+// What the user reads when the network does not denoise.
+QString userMessage(ipr::neural::DenoiseStatus status)
+{
+    switch (status) {
+    case ipr::neural::DenoiseStatus::Cancelled:
+        return QCoreApplication::translate("NeuralCfa", "Débruitage IA annulé.");
+    case ipr::neural::DenoiseStatus::InvalidInput:
+        return QCoreApplication::translate("NeuralCfa", "Débruitage IA impossible : cette image ou sa loi de bruit n'est pas prise en charge.");
+    case ipr::neural::DenoiseStatus::Unavailable:
+        return QCoreApplication::translate("NeuralCfa", "Débruitage IA indisponible : le modèle n'a pas pu être chargé.");
+    default:
+        return QCoreApplication::translate("NeuralCfa", "Le débruitage IA a échoué. Le détail est dans le journal.");
+    }
+}
+
 
 bool fail(QString *reason, const QString &message)
 {
@@ -51,7 +68,7 @@ std::optional<ModelManifest> parseManifest(const QByteArray &json, QString *reas
     QJsonParseError error{};
     const QJsonDocument document = QJsonDocument::fromJson(json, &error);
     if (error.error != QJsonParseError::NoError || !document.isObject()) {
-        fail(reason, QStringLiteral("neural model manifest is not a JSON object"));
+        fail(reason, UserMessage::logged(QCoreApplication::translate("NeuralCfa", "Le modèle de débruitage est illisible ou incompatible. Vérifiez son installation."), "neural model manifest is not a JSON object"));
         return std::nullopt;
     }
     const QJsonObject root = document.object();
@@ -62,12 +79,12 @@ std::optional<ModelManifest> parseManifest(const QByteArray &json, QString *reas
     static const QRegularExpression hex(QStringLiteral("^[0-9a-f]{64}$"));
     if (manifest.modelId.isEmpty() || !hex.match(manifest.sha256).hasMatch()
         || !std::isfinite(manifest.inputDivisor) || manifest.inputDivisor <= 0.0) {
-        fail(reason, QStringLiteral("neural model manifest lacks a model id, SHA-256 or input divisor"));
+        fail(reason, UserMessage::logged(QCoreApplication::translate("NeuralCfa", "Le modèle de débruitage est illisible ou incompatible. Vérifiez son installation."), "neural model manifest lacks a model id, SHA-256 or input divisor"));
         return std::nullopt;
     }
     const QJsonArray rows = root.value(QStringLiteral("noise_law_pattern")).toArray();
     if (rows.size() != 2) {
-        fail(reason, QStringLiteral("neural model manifest lacks the 2x2 pattern of its noise laws"));
+        fail(reason, UserMessage::logged(QCoreApplication::translate("NeuralCfa", "Le modèle de débruitage est illisible ou incompatible. Vérifiez son installation."), "neural model manifest lacks the 2x2 pattern of its noise laws"));
         return std::nullopt;
     }
     for (int y = 0; y < 2; ++y) {
@@ -75,14 +92,14 @@ std::optional<ModelManifest> parseManifest(const QByteArray &json, QString *reas
         for (int x = 0; x < 2; ++x) {
             const auto colour = row.size() == 2 ? colourOf(row.at(x).toString()) : std::nullopt;
             if (!colour) {
-                fail(reason, QStringLiteral("neural model manifest has an unknown CFA colour"));
+                fail(reason, UserMessage::logged(QCoreApplication::translate("NeuralCfa", "Le modèle de débruitage est illisible ou incompatible. Vérifiez son installation."), "neural model manifest has an unknown CFA colour"));
                 return std::nullopt;
             }
             manifest.measuredPattern[size_t(y)][size_t(x)] = *colour;
         }
     }
     if (!CfaNoiseStage::planeOfSite(manifest.measuredPattern)) {
-        fail(reason, QStringLiteral("neural model manifest pattern is not a Bayer cell"));
+        fail(reason, UserMessage::logged(QCoreApplication::translate("NeuralCfa", "Le modèle de débruitage est illisible ou incompatible. Vérifiez son installation."), "neural model manifest pattern is not a Bayer cell"));
         return std::nullopt;
     }
     return manifest;
@@ -118,22 +135,23 @@ Service::Service(std::shared_ptr<ipr::neural::NeuralRawDenoiser> denoiser, Model
 
 Service::~Service() = default;
 
-bool Service::available(const QString &make, const QString &model, double iso, QString *reason) const
+bool Service::available(const QString &make, const QString &model, double iso, QString *reason,
+                        const QString &mode) const
 {
     QString why;
-    if (NoiseLaw::resolve(m_catalog, make, model, int(std::lround(iso)), &why) || m_estimateUnqualified)
+    if (NoiseLaw::resolve(m_catalog, make, model, int(std::lround(iso)), &why, mode) || m_estimateUnqualified)
         return true;
     // A camera of the catalogue answers for some ISO: the photo's ISO is outside its laws.
-    const bool knownCamera = NoiseLaw::resolve(m_catalog, make, model, 6400, nullptr).has_value()
-        || NoiseLaw::resolve(m_catalog, make, model, 3200, nullptr).has_value();
-    fail(reason, knownCamera ? QStringLiteral("Débruitage IA indisponible à ISO %1 pour ce boîtier.").arg(int(std::lround(iso)))
-                             : QStringLiteral("Débruitage IA indisponible pour ce boîtier."));
+    const bool knownCamera = NoiseLaw::resolve(m_catalog, make, model, 6400, nullptr, mode).has_value()
+        || NoiseLaw::resolve(m_catalog, make, model, 3200, nullptr, mode).has_value();
+    fail(reason, knownCamera ? QCoreApplication::translate("NeuralCfa", "Le débruitage IA est indisponible à ISO %1 sur ce boîtier.").arg(int(std::lround(iso)))
+                             : QCoreApplication::translate("NeuralCfa", "Ce boîtier est incompatible avec le débruitage IA. Les réglages classiques restent accessibles."));
     return false;
 }
 
-bool Service::estimated(const QString &make, const QString &model, double iso) const
+bool Service::estimated(const QString &make, const QString &model, double iso, const QString &mode) const
 {
-    return m_estimateUnqualified && !NoiseLaw::resolve(m_catalog, make, model, int(std::lround(iso)), nullptr);
+    return m_estimateUnqualified && !NoiseLaw::resolve(m_catalog, make, model, int(std::lround(iso)), nullptr, mode);
 }
 
 RawDevelopment::CfaStage Service::stageFor(const RawInput::Input &input, float strength,
@@ -141,7 +159,7 @@ RawDevelopment::CfaStage Service::stageFor(const RawInput::Input &input, float s
                                            std::function<void(bool applied, const QString &why)> report) const
 {
     if (!std::isfinite(strength) || strength <= 0.f || strength > 1.f) {
-        fail(reason, QStringLiteral("neural strength outside (0, 1]"));
+        fail(reason, UserMessage::logged(QCoreApplication::translate("NeuralCfa", "Le modèle de débruitage est illisible ou incompatible. Vérifiez son installation."), "neural strength outside (0, 1]"));
         return {};
     }
     CfaNoiseStage::Settings settings;
@@ -165,8 +183,10 @@ RawDevelopment::CfaStage Service::stageFor(const RawInput::Input &input, float s
         options.cancelled = cancelled;
         ipr::neural::DenoiseResult result = denoiser->denoise(input, networkLaw, options);
         if (!result) {
+            // The user reads a sentence in their language; the technical detail goes to the log.
+            qWarning().noquote() << "IPR neural denoising |" << QString::fromStdString(result.error);
             if (error)
-                *error = QString::fromStdString(result.error.empty() ? std::string("neural denoising unavailable") : result.error);
+                *error = userMessage(result.status);
             return std::optional<CfaNoiseStage::Planes>();
         }
         CfaNoiseStage::Planes output;

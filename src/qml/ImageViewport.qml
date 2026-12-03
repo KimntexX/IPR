@@ -694,7 +694,7 @@ Item {
                 text: qsTr("Origine")
                 implicitHeight: 26
                 enabled: root.comparisonReady
-                ToolTip.visible: hovered
+                HelpTip { text: parent.ToolTip.text }
                 ToolTip.text: qsTr("Maintenir pour voir l’original — Espace dans la vue image")
                 Accessible.name: ToolTip.text
                 onPressed: root.originalHeld = true
@@ -724,7 +724,7 @@ Item {
                     hoverEnabled: true
                     checkable: index === 4
                     checked: index === 4 && root.comparisonEnabled
-                    ToolTip.visible: hovered
+                    HelpTip { text: parent.ToolTip.text }
                     ToolTip.text: modelData.tip
                     Accessible.name: modelData.tip
                     onClicked: {
@@ -754,29 +754,32 @@ Item {
         }
     }
 
+    // The view's shortcuts, from the preferences (Preferences > Shortcuts).
+    readonly property var keys: typeof uiPreferences !== "undefined" && uiPreferences ? uiPreferences.shortcuts : ({})
     Shortcut {
-        sequences: ["Ctrl++", "Ctrl+=", "Ctrl+Shift++"]
-        enabled: root.imageReady && root.visible
+        // Ctrl++ also answers to the keys that carry + on the keyboards' main rows.
+        sequences: root.keys.zoomIn === "Ctrl++" ? ["Ctrl++", "Ctrl+=", "Ctrl+Shift++"] : [root.keys.zoomIn || ""]
+        enabled: root.imageReady && root.visible && (root.keys.zoomIn || "").length > 0
         onActivated: root.zoomIn()
     }
     Shortcut {
-        sequence: "Ctrl+-"
-        enabled: root.imageReady && root.visible
+        sequence: root.keys.zoomOut || ""
+        enabled: root.imageReady && root.visible && sequence.length > 0
         onActivated: root.zoomOut()
     }
     Shortcut {
-        sequence: "Ctrl+0"
-        enabled: root.imageReady && root.visible
+        sequence: root.keys.fitImage || ""
+        enabled: root.imageReady && root.visible && sequence.length > 0
         onActivated: root.fitImage()
     }
     Shortcut {
-        sequence: "Ctrl+1"
-        enabled: root.imageReady && root.visible
+        sequence: root.keys.actualSize || ""
+        enabled: root.imageReady && root.visible && sequence.length > 0
         onActivated: root.actualSize()
     }
     Shortcut {
-        sequence: "Ctrl+Shift+Y"
-        enabled: root.comparisonReady && root.visible
+        sequence: root.keys.compare || ""
+        enabled: root.comparisonReady && root.visible && sequence.length > 0
         onActivated: root.toggleComparison()
     }
 }

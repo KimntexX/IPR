@@ -39,11 +39,13 @@ ApplicationWindow {
         objectName: "applicationActions"
         editor: imageEditor
         settings: settingsView
-        blocked: folderDialog.visible || imageFileDialog.visible || preferencesDialog.visible
+        blocked: folderDialog.visible || imageFileDialog.visible || preferencesDialog.visible || aiActivity.visible
+                 || noiseQualificationDialog.visible
                  || resetDialog.visible || settingsView.exportDialogVisible
         onOpenImageRequested: imageFileDialog.open()
         onOpenFolderRequested: folderDialog.open()
         onPreferencesRequested: preferencesDialog.open()
+        onNoiseQualificationRequested: noiseQualificationDialog.open()
         onResetRequested: {
             resetDialog.imageKey = canvas.imageKey
             resetDialog.open()
@@ -106,27 +108,9 @@ ApplicationWindow {
             palette: root.palette
             title: qsTr("Affichage")
             width: 300
-            ActionMenuItem {
-                text: qsTr("Informations de l'image")
-                checkable: true
-                checked: uiPreferences.layout.showImageInfo
-                enabled: uiPreferences.writable
-                onTriggered: uiPreferences.setValue("layout/showImageInfo", checked)
-            }
-            ActionMenuItem {
-                text: qsTr("Histogramme")
-                checkable: true
-                checked: uiPreferences.layout.showHistogram
-                enabled: uiPreferences.writable
-                onTriggered: uiPreferences.setValue("layout/showHistogram", checked)
-            }
-            ActionMenuItem {
-                text: qsTr("Ruban des vignettes")
-                checkable: true
-                checked: uiPreferences.layout.showFilmstrip
-                enabled: uiPreferences.writable
-                onTriggered: uiPreferences.setValue("layout/showFilmstrip", checked)
-            }
+            ActionMenuItem { action: fileActions.showImageInfoAction }
+            ActionMenuItem { action: fileActions.showHistogramAction }
+            ActionMenuItem { action: fileActions.showFilmstripAction }
         }
         AppMenu {
             palette: root.palette
@@ -134,6 +118,9 @@ ApplicationWindow {
             width: 400
             ActionMenuItem {
                 action: fileActions.preferencesAction
+            }
+            ActionMenuItem {
+                action: fileActions.noiseQualificationAction
             }
         }
     }
@@ -473,7 +460,7 @@ ApplicationWindow {
             enabled: uiPreferences.writable
             Accessible.name: uiPreferences.layout.showFilmstrip
                 ? qsTr("Replier le ruban des images") : qsTr("Afficher le ruban des images")
-            ToolTip.visible: hovered
+            HelpTip { text: parent.ToolTip.text }
             ToolTip.text: Accessible.name
             onClicked: uiPreferences.setValue("layout/showFilmstrip", !uiPreferences.layout.showFilmstrip)
             contentItem: ChevronIcon {
@@ -506,6 +493,12 @@ ApplicationWindow {
         commandError.noteRelease(button)
     }
 
+    AiActivityPopup {
+        id: aiActivity
+        parent: Overlay.overlay
+        editor: imageEditor
+    }
+
     CommandErrorPopup {
         id: commandError
         parent: Overlay.overlay
@@ -519,6 +512,13 @@ ApplicationWindow {
         editor: imageEditor
         preferences: uiPreferences
         segmentation: typeof segmentationService !== "undefined" ? segmentationService : null
+    }
+
+    NoiseQualificationDialog {
+        id: noiseQualificationDialog
+        objectName: "noiseQualificationDialog"
+        service: typeof noiseQualification !== "undefined" ? noiseQualification : null
+        preferences: uiPreferences
     }
 
     FolderDialog {

@@ -163,6 +163,8 @@ class ImageEditor final : public QObject, private PanelHost
     // its source), hue, saturation, luminance, variance, range}.
     // The zone of one mask in the preview (-1: none); never saved nor exported.
     Q_PROPERTY(bool maskRefinementBusy READ maskRefinementBusy NOTIFY maskRefinementChanged)
+    // What an AI model is doing now, empty when none works: the interface waits for it.
+    Q_PROPERTY(QString aiActivity READ aiActivity NOTIFY aiActivityChanged)
     Q_PROPERTY(int maskRefinementPreview READ maskRefinementPreview NOTIFY maskRefinementChanged)
     Q_PROPERTY(QString maskRefinementMessage READ maskRefinementMessage NOTIFY maskRefinementChanged)
     // The refinement shown comes from the detection model (B5) rather than the edge refinement.
@@ -345,7 +347,6 @@ public:
     Q_INVOKABLE void setDecodedImageCacheBudgetBytes(qulonglong budgetBytes);
     // Single noise reduction control: one amount in [0, 100] sets both strengths.
     Q_INVOKABLE void setDenoiseAmount(int value);
-    Q_INVOKABLE void setDenoiseBeforeProfile(bool enabled);
     Q_INVOKABLE void setNeuralDenoisePreferences(bool enabled, const QString &modelPath = {});
     Q_INVOKABLE void setNeuralDenoiseEnabled(bool enabled);
     Q_INVOKABLE void setNeuralDenoiseStrength(int strength);
@@ -402,6 +403,7 @@ public:
     int maskRefinementPreview() const { return m_maskRefinementCorrection.runs.isEmpty() ? -1 : m_maskRefinementTarget; }
     QString maskRefinementMessage() const { return m_maskRefinementMessage; }
     bool maskRefinementByModel() const { return m_maskRefinementByModel; }
+    QString aiActivity() const { return m_aiActivity; }
     // Optional detection model for the refinement; it must outlive the editor.
     void setSegmentationService(SegmentationService *service) { m_segmentationService = service; }
     Q_INVOKABLE void exportImage(const QUrl &target, const QString &format,
@@ -432,6 +434,7 @@ signals:
     void adjustmentsReset(int temperatureKelvin, int tint);
     void pointColorsChanged();
     void maskRefinementChanged();
+    void aiActivityChanged();
     void objectSelectionChanged();
     void cropEditingChanged();
     void pointColorOverlayChanged();
@@ -545,7 +548,7 @@ private:
     ImageImport::Capabilities m_importCapabilities;
     QStringList m_importWarnings;
     RawSelection::Choice m_raw;   // the RAW development chosen for the open photo
-    bool m_denoiseBeforeProfile = false;   // experimental session switch, kept across images
+    bool m_denoiseBeforeProfile = false;   // signed development, chosen by format at each opening
     bool m_neuralAllowed = false;
     bool m_neuralReload = false;
     bool m_neuralApplied = false;
@@ -584,6 +587,11 @@ private:
     MaskRaster::Correction m_maskRefinementCorrection;
     QString m_maskRefinementMessage;
     bool m_maskRefinementByModel = false;
+    QString m_aiActivity;
+    bool m_loadNeural = false;     // the running development applies the neural stage
+    bool m_exportNeural = false;   // the running export develops the master with it
+    // Follows the AI tasks as they start and end.
+    void refreshAiActivity();
     SegmentationService *m_segmentationService = nullptr;
     QFutureWatcher<MaskRefinement::Proposal> m_maskRefinementWatcher;
     ObjectTarget m_objectTarget = ObjectTarget::None;

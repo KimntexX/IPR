@@ -322,7 +322,7 @@ Item {
                         text: "✕"
                         Layout.preferredWidth: 30
                         Accessible.name: qsTr("Supprimer la retouche %1").arg(retouchRow.index + 1)
-                        ToolTip.visible: hovered
+                        HelpTip { text: parent.ToolTip.text }
                         ToolTip.text: qsTr("Supprimer")
                         hoverEnabled: true
                         onClicked: root.removeRetouch(retouchRow.index)
@@ -354,7 +354,7 @@ Item {
                     textColor: root.textColor
                     secondaryTextColor: root.secondaryTextColor
                     label: qsTr("Marge autour de l'objet (%)")
-                    valueText: value.toFixed(1)
+                    valueText: Number(value).toLocaleString(Qt.locale(), "f", 1)
                     maximumValue: 5
                     resetValue: 0.3
                     increment: 0.1
@@ -402,7 +402,7 @@ Item {
                     textColor: root.textColor
                     secondaryTextColor: root.secondaryTextColor
                     label: qsTr("Taille (%)")
-                    valueText: value.toFixed(1)
+                    valueText: Number(value).toLocaleString(Qt.locale(), "f", 1)
                     minimumValue: 0.1
                     maximumValue: 20
                     resetValue: 3

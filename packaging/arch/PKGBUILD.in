@@ -7,7 +7,7 @@ url='https://github.com/KimntexX/IPR'
 # Project licence not yet declared: no fabricated SPDX identifier.
 license=('custom')
 depends=('qt6-base' 'qt6-declarative' 'qt6-imageformats' 'libraw' 'libtiff')
-makedepends=('cmake' 'ninja' 'gcc')
+makedepends=('cmake' 'ninja' 'gcc' 'qt6-tools')
 source=('ipr-source.tar')
 sha256sums=('@SHA256@')
 build() {

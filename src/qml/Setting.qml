@@ -158,7 +158,6 @@ Item {
             denoiseLuminanceSlider.value = editor.adjustmentValue("denoiseLuminance")
             denoiseChrominanceSlider.value = editor.adjustmentValue("denoiseChrominance")
             root.reloadDenoiseAmount()
-            denoiseBeforeProfileCheck.checked = editor.adjustmentValue("denoiseBeforeProfile") > 0
             sharpeningAmountSlider.value = editor.adjustmentValue("sharpeningAmount")
             sharpeningRadiusSlider.value = editor.adjustmentValue("sharpeningRadius")
             sharpeningMaskingSlider.value = editor.adjustmentValue("sharpeningMasking")
@@ -297,7 +296,7 @@ Item {
                     secondaryTextColor: root.secondaryTextColor
                     id: brightnessSlider
                     label: qsTr("Exposition (EV)")
-                    valueText: Number(value).toFixed(2)
+                    valueText: Number(value).toLocaleString(Qt.locale(), "f", 2)
                     minimumValue: -5
                     maximumValue: 5
                     increment: 0.01
@@ -653,7 +652,7 @@ Item {
                     Layout.fillWidth: true
                     visible: editor.rawImage && editor.neuralDenoiseAllowed && editor.neuralNoiseLawEstimated
                         && editor.neuralDenoiseUnavailableReason.length === 0
-                    text: qsTr("Boîtier non qualifié : le bruit est estimé sur la photo. Pour un débruitage IA le plus performant et fiable, une qualification du bruit du boîtier est recommandée.")
+                    text: qsTr("IPR estime le bruit à partir de cette photo. Vérifiez le rendu dans les ombres et les détails fins. Pour un résultat plus fiable, qualifiez le bruit du boîtier (Préférences → Qualifier le bruit d'un boîtier…).")
                     color: root.secondaryTextColor
                     wrapMode: Text.WordWrap
                 }
@@ -684,16 +683,6 @@ Item {
                         interval: 500
                         onTriggered: editor.setNeuralDenoiseStrength(Math.round(neuralIntensitySlider.value))
                     }
-                }
-
-                PreferenceCheckBox {
-                    id: denoiseBeforeProfileCheck
-                    objectName: "denoiseBeforeProfileCheck"
-                    Layout.fillWidth: true
-                    Layout.minimumWidth: 0
-                    text: qsTr("Signal RAW signé, avant les profils (expérimental)")
-                    enabled: editor.hasImage
-                    onToggled: editor.setDenoiseBeforeProfile(checked)
                 }
 
                 // One amount drives both strengths through the engine's law;
@@ -790,7 +779,7 @@ Item {
                     id: sharpeningRadiusSlider
                     value: 1.0
                     label: qsTr("Rayon de netteté")
-                    valueText: Number(value).toFixed(1)
+                    valueText: Number(value).toLocaleString(Qt.locale(), "f", 1)
                     minimumValue: 0.3
                     maximumValue: 3.0
                     increment: 0.1
