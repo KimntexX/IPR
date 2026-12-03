@@ -1379,20 +1379,6 @@ void ImageEditor::setDenoiseAmount(int value)
     scheduleRender();
 }
 
-void ImageEditor::setDenoiseBeforeProfile(bool enabled)
-{
-    if (m_denoiseBeforeProfile == enabled)
-        return;
-    m_denoiseBeforeProfile = enabled;
-    m_edit.settings().denoiseBeforeProfile = enabled;
-    // A RAW is decoded again: signed development and the signal before the lens
-    // corrections with the experiment, the application's development without.
-    if (rawImage() && !busy())
-        reloadRawDevelopment();
-    else
-        scheduleRender();
-}
-
 std::shared_ptr<NeuralCfa::Service> ImageEditor::neuralService() const
 {
     if (!m_neuralService)
@@ -1627,8 +1613,6 @@ void ImageEditor::setRawDevelopment(const RawDevelopment &raw)
     m_raw = RawSelection::fromRecipe(raw);
     adoptInstalledNeuralModel();
     m_neuralReload = true;
-    if (!raw.developmentMode.isEmpty())
-        m_denoiseBeforeProfile = raw.developmentMode == EditRecipe::SignedDevelopment;
 }
 
 void ImageEditor::beginAdjustmentGesture()
@@ -1676,6 +1660,10 @@ void ImageEditor::restoreRecipe(const std::optional<QCborMap> &recipe)
     const QCborMap before = RecipeCodec::encodeRaw(development);
     if (!recipe || !RecipeCodec::decodeRecipe(*recipe, restored, development))
         return;
+    // The development mode follows the format, whatever the step recorded (P6).
+    if (!development.developmentMode.isEmpty())
+        development.developmentMode = m_denoiseBeforeProfile ? EditRecipe::SignedDevelopment
+                                                             : EditRecipe::StandardDevelopment;
     cancelLocalMaskRefinement();
     cancelObjectSelection();
     // The automatic white balance and the development choices are applied by the decoder.
@@ -2696,19 +2684,19 @@ void ImageEditor::beginLoad(const QString &fileName, const QString &extension,
         if (!m_currentCacheKey.isEmpty() && !m_original.isNull())
             m_decodedImageCache.insert(m_currentCacheKey, retainedCurrentEntry());
         m_raw = {};
+        // The development follows the format (P6): signed for a Canon CR2 or CR3 RAW.
+        m_denoiseBeforeProfile = RawSelection::signedDevelopment(fileName);
         if (const std::optional<Sidecar::Document> saved = Sidecar::read(fileName)) {
             const RawDevelopment &raw = saved->raw;
             m_raw = RawSelection::fromSaved(raw);
             adoptInstalledNeuralModel();
             automaticWhiteBalance = saved->settings.automaticWhiteBalance;
-            // Developed again as it was: the session's experimental switch follows the photo.
+            // A recipe saved in the other mode is developed in the camera's, its settings kept.
             if (!raw.developmentMode.isEmpty() &&
-                (raw.developmentMode == EditRecipe::SignedDevelopment) != m_denoiseBeforeProfile) {
-                m_denoiseBeforeProfile = raw.developmentMode == EditRecipe::SignedDevelopment;
+                (raw.developmentMode == EditRecipe::SignedDevelopment) != m_denoiseBeforeProfile)
                 m_raw.warning += m_denoiseBeforeProfile
-                    ? tr("Photo développée en mode signé : ce mode est repris. ")
-                    : tr("Photo développée en mode standard : ce mode est repris. ");
-            }
+                    ? tr("Photo retouchée en développement standard : elle est désormais développée en signé, comme tout RAW CR2 ou CR3. Les réglages sont conservés. ")
+                    : tr("Photo retouchée en développement signé : elle est désormais développée en standard, comme tout fichier de ce format. Les réglages sont conservés. ");
         }
     } else if (!m_currentCacheKey.isEmpty()) {
         m_decodedImageCache.insert(m_currentCacheKey, retainedCurrentEntry());

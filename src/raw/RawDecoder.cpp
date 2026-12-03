@@ -1044,8 +1044,11 @@ void registerBuiltInHandlers()
             if (openRaw(*raw, path) != LIBRAW_SUCCESS) return std::nullopt;
             return estimateWhiteBalanceKelvin(*raw);
         }, developThumbnailWithLibRaw};
-    if (!addFormatHandler({QStringLiteral("cr2")}, decodeCr2, &error, format) ||
-        !addFormatHandler({QStringLiteral("cr3")}, decodeCr3, &error, format) ||
+    // IPR develops the Canon mosaics itself, signed (P6); the DNG of other cameras stays standard.
+    FormatOptions canon = format;
+    canon.signedDevelopment = true;
+    if (!addFormatHandler({QStringLiteral("cr2")}, decodeCr2, &error, canon) ||
+        !addFormatHandler({QStringLiteral("cr3")}, decodeCr3, &error, canon) ||
         !addFormatHandler({QStringLiteral("dng")},
                           [](const QString &file, const Options &options, ImageMetadata *metadata, QString *message) {
                               return CameraDng::isCameraDng(file) ? decodeCameraDng(file, options, metadata, message)
@@ -1281,6 +1284,17 @@ std::optional<std::array<qint64, 2>> exifRational(double value)
         return std::nullopt;
     const qint64 common = std::gcd(tenths, qint64(10));
     return std::array<qint64, 2>{tenths / common, 10 / common};
+}
+
+bool developsSigned(const QString &fileName)
+{
+    ensureBuiltInHandlers();
+    auto &store = registry();
+    QMutexLocker lock(&store.mutex);
+    for (const auto &handler : store.handlers)
+        if (handler.extensions.contains(QFileInfo(fileName).suffix().toLower()))
+            return handler.options.signedDevelopment;
+    return false;
 }
 
 std::optional<SensorReading> readSensor(const QString &fileName, QString *error)

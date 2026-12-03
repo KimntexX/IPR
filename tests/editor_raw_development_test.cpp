@@ -133,7 +133,7 @@ int main(int argc,char **argv)
     std::atomic<int> decodes{0};
     std::atomic<bool> environmentDisabled{false};
     std::atomic<bool> signedDecode{false};
-    RawDecoder::registerFormatHandler({"uimockraw"},
+    const RawDecoder::DecodeFunction mockDecode =
         [&](const QString &,const RawDecoder::Options &options,ImageMetadata *meta,QString *) {
             ++decodes;
             environmentDisabled=!options.useNormalizationEnvironment;
@@ -151,7 +151,12 @@ int main(int argc,char **argv)
             ipr::fill(image.linearRgba,std::vector<double>{.1f,.2f,.3f,1.f});
             image.colorSpace=ColorPipeline::workingColorSpace();
             return image;
-        });
+        };
+    RawDecoder::registerFormatHandler({"uimockraw"}, mockDecode);
+    // A second format that IPR develops signed, as the CR2 and CR3 (P6).
+    RawDecoder::FormatOptions signedFormat;
+    signedFormat.signedDevelopment = true;
+    RawDecoder::registerFormatHandler({"signedmockraw"}, mockDecode, nullptr, signedFormat);
     ImageProvider provider;
     ImageEditor editor(&provider, nullptr, nullptr, controlledMemory);
     if(!editor.imageFileFilters().join(' ').contains("*.uimockraw"))return 1;
@@ -206,27 +211,40 @@ int main(int argc,char **argv)
         editor.undo();
         if (!check(settle(editor) && editor.selectedCameraProfile().isEmpty(), "back to the previous development")) return 1;
 
-        // The mode really used is saved, is in the history, and a photo opens again in it.
-        editor.setDenoiseBeforeProfile(true);
-        if (!check(settle(editor) && signedDecode, "the experimental switch develops in signed mode")) return 1;
+        // The development follows the format (P6): standard for this one, signed for a format
+        // developed signed; the mode used is saved.
+        if (!check(!signedDecode && editor.adjustmentValue("denoiseBeforeProfile")==0,
+                   "a format developed standard")) return 1;
+        const QString known = dir.filePath("R6.signedmockraw");
+        if (!write(known, "known")) return 1;
+        editor.loadImage(QUrl::fromLocalFile(known));
+        if (!check(settle(editor) && signedDecode && editor.adjustmentValue("denoiseBeforeProfile")>0,
+                   "a format developed signed")) return 1;
         editor.saveCurrentAdjustments();
-        const auto savedMode = Sidecar::read(raw);
+        auto savedMode = Sidecar::read(known);
         if (!check(savedMode && savedMode->raw.developmentMode==EditRecipe::SignedDevelopment, "the mode used is saved")) return 1;
-        const QString neighbour = dir.filePath("mode.uimockraw");
-        if (!write(neighbour, "neighbour")) return 1;
-        editor.setDenoiseBeforeProfile(true);
-        editor.loadImage(QUrl::fromLocalFile(neighbour));
+        // A recipe saved in standard mode in that format is developed signed, its settings and
+        // history kept; restoring a step keeps the format's mode.
+        const QString older = dir.filePath("R6older.signedmockraw");
+        if (!write(older, "older")) return 1;
+        savedMode->raw.developmentMode = EditRecipe::StandardDevelopment;
+        if (!Sidecar::write(older, *savedMode)) return 1;
+        editor.loadImage(QUrl::fromLocalFile(raw));
         if (!settle(editor)) return 1;
-        editor.setDenoiseBeforeProfile(false);
-        if (!settle(editor)) return 1;
+        editor.loadImage(QUrl::fromLocalFile(older));
+        if (!check(settle(editor) && signedDecode && editor.adjustmentValue("denoiseBeforeProfile")>0 &&
+                   editor.rawDevelopmentStatus().contains(QStringLiteral("désormais développée en signé")) &&
+                   editor.historySteps().size()==savedMode->history.size(),
+                   "a standard recipe is developed signed in that format, settings and history kept")) return 1;
+        if (editor.canUndo()) {
+            editor.undo();
+            if (!check(settle(editor) && signedDecode && editor.adjustmentValue("denoiseBeforeProfile")>0,
+                       "restoring a step keeps the format's mode")) return 1;
+        }
         editor.loadImage(QUrl::fromLocalFile(raw));
         // Served from the cache, whose key holds the mode: no new decode to observe.
-        if (!check(settle(editor) && editor.adjustmentValue("denoiseBeforeProfile")>0 &&
-                   editor.rawDevelopmentStatus().contains(QStringLiteral("mode signé")),
-                   "a photo opens again in its mode, and IPR says so")) return 1;
-        editor.undo();
         if (!check(settle(editor) && editor.adjustmentValue("denoiseBeforeProfile")==0,
-                   "undo restores the previous mode")) return 1;
+                   "the other format is standard again")) return 1;
         decodes = 5;
     }
     // Full restart must restore RAW choices before the first decode, including
