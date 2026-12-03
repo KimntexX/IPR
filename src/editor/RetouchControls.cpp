@@ -99,7 +99,9 @@ void RetouchControls::addStroke(int retouch, const QVariantList &points, double 
         if (!source.isNull()) {
             const ipr::Image rgb = Geometry::warpRgb(ipr::withoutAlpha(source.linearRgba), recipe.geometry,
                                                      RenderChain::geometryQuality(m_host.previewPixelScale()));
-            target.source = Retouch::suggestSourceOnCanvas(rgb, target, recipe.geometry, source.linearRgba.size());
+            target.source = Retouch::suggestSourceOnCanvas(
+                rgb, target, recipe.geometry, source.linearRgba.size(),
+                RenderChain::photoPresence(source, recipe.geometry, m_host.previewPixelScale()));
         }
     }
     m_host.commitRetouches(std::move(next));

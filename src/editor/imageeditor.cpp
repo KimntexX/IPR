@@ -2157,8 +2157,9 @@ int ImageEditor::applyObjectSelection(const QString &combine)
             if (!source.isNull()) {
                 const ipr::Image rgb = Geometry::warpRgb(ipr::withoutAlpha(source.linearRgba), m_edit.settings().geometry,
                                                          RenderChain::geometryQuality(previewPixelScale()));
-                operation.source = Retouch::suggestSourceOnCanvas(rgb, operation, m_edit.settings().geometry,
-                                                                  source.linearRgba.size());
+                operation.source = Retouch::suggestSourceOnCanvas(
+                    rgb, operation, m_edit.settings().geometry, source.linearRgba.size(),
+                    RenderChain::photoPresence(source, m_edit.settings().geometry, previewPixelScale()));
             }
         }
         auto next = m_edit.settings().retouches;
