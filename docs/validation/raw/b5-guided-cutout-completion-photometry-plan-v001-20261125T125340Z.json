@@ -1,0 +1,76 @@
+{
+    "schema_version":  1,
+    "created_utc":  "20261125T125340Z",
+    "assets":  "build-patch_detection/guided-completion-photometry-20261125T125340Z",
+    "hashes":  {
+                   "docs/validation/raw/b5-guided-cutout-completion-regional-plan-v001-20261125T121030Z.json":  "f96d2c6a4fa78f1346634fb2d637033c78067cac79f277e1a33e1507032417e1",
+                   "docs/validation/raw/b5-guided-cutout-completion-regional-result-v001-20261125T121030Z.json":  "cceb5adfe93c6757cfe58416a84c880c62107832cc95b96fdb11316d0d00ba49",
+                   "docs/validation/raw/b5-guided-cutout-confirmation-plan-v001-20261124T124510Z.json":  "205648eb9d798760c40f5e883f0bcae76814283d566c3e53d30407948819aacf",
+                   "build-patch_detection/native-refine-cmake/Release/guideRefinementProbe.exe":  "ca38a828540f05146930b472191c4911550d582308005df3caf40810f57542cd",
+                   "build-patch_detection/native-refine-cmake/Release/iprRenderServer.exe":  "bdec1ad733bbe014c071f9028dcaa17f6a177d6f86df16a003656af50ef5c653",
+                   "../../tests/image/base/6V1A9539.CR3":  "8f97ae28841779db992572f31e4de7482c9bd123eaa4bee79967a6be74d631bf",
+                   "C:/ProgramData/Adobe/CameraRaw/CameraProfiles/Camera/Canon EOS R6 Mark III/Canon EOS R6 Mark III Camera Neutral.dcp":  "10a5fe31a61b3489bb933839846ad260ad9556bde4b57d19ae042b1f95378701",
+                   "build-patch_detection/guided-completion-real-20261124T204525Z/completion.pt":  "9dc0ddab6add5cafae72caa8131dff7314f1fd9583c08107e3b90e64d4cbdd8f",
+                   "build-patch_detection/native-refine-cmake/9539-diagnostic-rgb8.bin":  "c7e1548fde537595566e83c3ddb3e5e6f3c8e329fee57ba88ff795c9ae7edbb7",
+                   "build-patch_detection/native-refine-cmake/9539-diagnostic-guide.bin":  "edd77b7bf95f42d682cdb09bead8b9f07fe04535408776524a30ee3aee989d9d",
+                   "build-patch_detection/native-refine-cmake/9539-arm-reference-draft.png":  "575bbed66705fb099ae66c1117fe52e8d66da7c64c70210858bf9ab8adbd6e74",
+                   "src/tools/render_server.cpp":  "9f83882818af1f9d9966d6a13de984607ad9c4098d1f2fe7ad9e48efe14c7bfd",
+                   "tests/analysis/render.py":  "e6c011f4883d7855aa8f7062094528ff84e10ec88ecc54cfd378d3b01bf45fb9",
+                   "tests/guided_completion_photometry.py":  "6ddcec90dc097224a629d4e89242be8bea2ec5957f2567fa3208b95ac8a86f55",
+                   "tests/study_guided_completion_photometry.py":  "723338714817757000a6d67e434a6c240387999998391af46ee229d5f3885357",
+                   "tests/study_guided_completion_segment_gate.py":  "61b5141f1cccd2ca55131133fb653c01d300236631cc9db2f09c9231230f71c8",
+                   "tests/guided_cutout_completion.py":  "f0af251dfd872a733303f656d9cdaca0ee34d3f571618e5051b39cef8bcbec08",
+                   "tests/guided_completion_regional.py":  "23c196e3841dbe0b3e572e1f92abdcb4f070dc5765b5d62586fa2fb71cbf63bb",
+                   "tests/guided_cutout_cnn.py":  "c09575667e41533b99ee4ff9295f164161db3c8294a1a7c44f0a7a6a4b871a92",
+                   "tests/study_guided_cutout_completion.py":  "b93894c8aeb5d0fd9a07ed02a3e120bc25c8921559a8b4b4fc986188c8c18aad"
+               },
+    "confirmation":  "docs/validation/raw/b5-guided-cutout-confirmation-plan-v001-20261124T124510Z.json",
+    "probe":  "build-patch_detection/native-refine-cmake/Release/guideRefinementProbe.exe",
+    "model":  "build-patch_detection/guided-completion-real-20261124T204525Z/completion.pt",
+    "render_server":  "build-patch_detection/native-refine-cmake/Release/iprRenderServer.exe",
+    "raw":  "../../tests/image/base/6V1A9539.CR3",
+    "dcp":  "C:/ProgramData/Adobe/CameraRaw/CameraProfiles/Camera/Canon EOS R6 Mark III/Canon EOS R6 Mark III Camera Neutral.dcp",
+    "diagnostic":  {
+                       "crop":  [
+                                    1980,
+                                    1540,
+                                    4200,
+                                    3070
+                                ],
+                       "view":  [
+                                    2380,
+                                    1820,
+                                    3986,
+                                    2800
+                                ],
+                       "rgb":  "build-patch_detection/native-refine-cmake/9539-diagnostic-rgb8.bin",
+                       "guide":  "build-patch_detection/native-refine-cmake/9539-diagnostic-guide.bin",
+                       "ipr":  "build-patch_detection/native-refine-cmake/9539-diagnostic-ipr.bin"
+                   },
+    "draft":  "build-patch_detection/native-refine-cmake/9539-arm-reference-draft.png",
+    "arm_focus_xyxy":  [
+                           115,
+                           105,
+                           605,
+                           533
+                       ],
+    "threshold":  0.8,
+    "validation_seed":  5791,
+    "test_radii":  [
+                       44,
+                       70,
+                       92
+                   ],
+    "max_seconds":  720,
+    "criteria":  {
+                     "min_extra_far":  128,
+                     "min_controlled_retention":  0.95
+                 },
+    "policy":  "Compare four fixed detector inputs with the same frozen model. Fine contour and regional veto always use neutral colors. For 9539 generate views before sRGB quantization from the aligned linear Rec.2020 RAW working crop. For JPEG sources invert the sRGB transfer on existing bytes, so their results do not qualify equivalent RAW recovery.",
+    "views":  {
+                  "exposure_ev":  1.5,
+                  "shadow_max_gain":  2.8,
+                  "shadow_half_gain_luma":  0.12,
+                  "black_offset":  0.018
+              }
+}

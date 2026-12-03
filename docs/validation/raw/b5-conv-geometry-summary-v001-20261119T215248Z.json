@@ -1,0 +1,829 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-11-19T21:52:48.015831+00:00",
+  "model_id": "ipr-prompted-conv-v002",
+  "runs": [
+    {
+      "seed": 1729,
+      "variant": "low_lr",
+      "plan": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\docs\\validation\\raw\\b5-conv-geometry-plan-v001-1729-low_lr-20261119T212325Z.json",
+      "plan_sha256": "8c81467548556c827cd691b6685ed759a34fb044f31c1e7636985d97af1978b7",
+      "result": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\docs\\validation\\raw\\b5-conv-geometry-result-v001-1729-low_lr-20261119T212325Z.json",
+      "result_sha256": "4f8d767cef3054b49d4db69e0e735d17de61998b6508d9b882230ca5ed6739fd",
+      "baseline_result": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\docs\\validation\\raw\\b5-conv-sampling-result-v001-1729-mixed_photo_object-20261119T204423Z.json",
+      "baseline_result_sha256": "5f107baa67bfa60edaf753d5e10cfd7eb4350a8bb3e4088b0a428c333bbe8fab",
+      "initial_parent_scores_identical": true,
+      "sample_sequence_identical_to_baseline": true,
+      "exposure_counts_verified": true,
+      "checkpoint_sha256_verified": true,
+      "learning_rate_verified": 0.0001,
+      "augmentation_mode": "none",
+      "train_curve": {
+        "0": {
+          "mean_object_iou": 0.5630098391401012,
+          "mean_photo_iou": 0.7722522772704947,
+          "climbing_iou": 0.462922432314185,
+          "other_photos_mean_iou": 0.8164422551213962
+        },
+        "512": {
+          "mean_object_iou": 0.756140815608224,
+          "mean_photo_iou": 0.9281125835611237,
+          "climbing_iou": 0.6592455734947087,
+          "other_photos_mean_iou": 0.9665221564277544
+        },
+        "1024": {
+          "mean_object_iou": 0.7966124323674513,
+          "mean_photo_iou": 0.9419199839108807,
+          "climbing_iou": 0.7156289603689011,
+          "other_photos_mean_iou": 0.9742472729883064
+        }
+      },
+      "validation": {
+        "objects": [
+          {
+            "object_id": "fcc2013564f94e37a39e92b1bbabc6c8",
+            "capture_id": "b8da9c4c0a215a5550e4cca0",
+            "leakage_group": "Canon EOS 60D|2025-07-12",
+            "intersection": 17322,
+            "union": 77723,
+            "iou": 0.22286839159579533,
+            "positive_count": 1,
+            "negative_count": 0,
+            "clicks_respected": true
+          },
+          {
+            "object_id": "217ac1f15e754dada36d635423078413",
+            "capture_id": "b8da9c4c0a215a5550e4cca0",
+            "leakage_group": "Canon EOS 60D|2025-07-12",
+            "intersection": 21767,
+            "union": 92898,
+            "iou": 0.23431074942409955,
+            "positive_count": 1,
+            "negative_count": 0,
+            "clicks_respected": true
+          },
+          {
+            "object_id": "84faafc4fd7c4c46a2f9b97288f7ac9f",
+            "capture_id": "8d05c5e6c0e8062034249d52",
+            "leakage_group": "Canon EOS R6 Mark III|2026-07-14",
+            "intersection": 20973,
+            "union": 118092,
+            "iou": 0.17759882125800225,
+            "positive_count": 1,
+            "negative_count": 0,
+            "clicks_respected": true
+          },
+          {
+            "object_id": "0d39dd0bcfe54de4a24fa8e7c9a62959",
+            "capture_id": "8d05c5e6c0e8062034249d52",
+            "leakage_group": "Canon EOS R6 Mark III|2026-07-14",
+            "intersection": 806,
+            "union": 64823,
+            "iou": 0.012433858352745167,
+            "positive_count": 1,
+            "negative_count": 0,
+            "clicks_respected": true
+          },
+          {
+            "object_id": "c25a3f4d1f4a48c7b71cd046419c67ec",
+            "capture_id": "6f63f25f1558390a6a449e25",
+            "leakage_group": "Canon EOS R6 Mark III|2026-07-21",
+            "intersection": 57,
+            "union": 4313,
+            "iou": 0.013215859030837005,
+            "positive_count": 1,
+            "negative_count": 0,
+            "clicks_respected": true
+          },
+          {
+            "object_id": "ba150247606548c2a710ff853abd5554",
+            "capture_id": "6f63f25f1558390a6a449e25",
+            "leakage_group": "Canon EOS R6 Mark III|2026-07-21",
+            "intersection": 2583,
+            "union": 24175,
+            "iou": 0.1068459152016546,
+            "positive_count": 1,
+            "negative_count": 0,
+            "clicks_respected": true
+          },
+          {
+            "object_id": "ed6daeb1af2043fcae0054604635aee7",
+            "capture_id": "6f63f25f1558390a6a449e25",
+            "leakage_group": "Canon EOS R6 Mark III|2026-07-21",
+            "intersection": 479,
+            "union": 4699,
+            "iou": 0.10193658225154288,
+            "positive_count": 1,
+            "negative_count": 0,
+            "clicks_respected": true
+          },
+          {
+            "object_id": "39ea193ae8b64449b15daf533c9bdb2b",
+            "capture_id": "6f63f25f1558390a6a449e25",
+            "leakage_group": "Canon EOS R6 Mark III|2026-07-21",
+            "intersection": 0,
+            "union": 3330,
+            "iou": 0.0,
+            "positive_count": 1,
+            "negative_count": 0,
+            "clicks_respected": false
+          },
+          {
+            "object_id": "5d2b5321773749fea7b1dc11d0812f6f",
+            "capture_id": "4e63674a1877aefb76fc113f",
+            "leakage_group": "Canon EOS R6 Mark III|2026-08-23",
+            "intersection": 760,
+            "union": 22807,
+            "iou": 0.033323102556232734,
+            "positive_count": 4,
+            "negative_count": 0,
+            "clicks_respected": true
+          },
+          {
+            "object_id": "2f1e3fba01a44e84a9c0bdd11021b3d7",
+            "capture_id": "4e63674a1877aefb76fc113f",
+            "leakage_group": "Canon EOS R6 Mark III|2026-08-23",
+            "intersection": 7974,
+            "union": 61100,
+            "iou": 0.13050736497545007,
+            "positive_count": 3,
+            "negative_count": 0,
+            "clicks_respected": true
+          },
+          {
+            "object_id": "4f94db7a12a54b8898ff13effd14c791",
+            "capture_id": "77ad9056d3c6f68b159601cf",
+            "leakage_group": "Canon EOS R6 Mark III|2026-08-23",
+            "intersection": 2917,
+            "union": 26630,
+            "iou": 0.1095381149079985,
+            "positive_count": 5,
+            "negative_count": 0,
+            "clicks_respected": true
+          },
+          {
+            "object_id": "5fea99a528144d0fb14f1c0bf89a4ce7",
+            "capture_id": "77ad9056d3c6f68b159601cf",
+            "leakage_group": "Canon EOS R6 Mark III|2026-08-23",
+            "intersection": 3965,
+            "union": 11334,
+            "iou": 0.3498323628021881,
+            "positive_count": 1,
+            "negative_count": 0,
+            "clicks_respected": true
+          }
+        ],
+        "photo_mean_iou": {
+          "b8da9c4c0a215a5550e4cca0": 0.22858957050994744,
+          "8d05c5e6c0e8062034249d52": 0.0950163398053737,
+          "6f63f25f1558390a6a449e25": 0.05549958912100862,
+          "4e63674a1877aefb76fc113f": 0.0819152337658414,
+          "77ad9056d3c6f68b159601cf": 0.2296852388550933
+        },
+        "mean_object_iou": 0.12436759352971218,
+        "mean_photo_iou": 0.1381411944114529,
+        "all_given_clicks_respected": false
+      },
+      "baseline_train_mean_photo_iou": 0.891327317726542,
+      "baseline_validation_mean_photo_iou": 0.15580012748585567,
+      "parent_validation_mean_photo_iou": 0.1855480335135528,
+      "augmentation_counts": {
+        "examples": 0,
+        "flips": 0,
+        "identity_fallbacks": 0,
+        "rejected_candidates": 0
+      },
+      "wall_seconds_active": 379.05518810000103,
+      "peak_host_wset_bytes": 2135293952,
+      "peak_cuda_allocated_bytes": 1376179712
+    },
+    {
+      "seed": 1729,
+      "variant": "low_lr_geometry",
+      "plan": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\docs\\validation\\raw\\b5-conv-geometry-plan-v001-1729-low_lr_geometry-20261119T212325Z.json",
+      "plan_sha256": "bc8f02781d3c2821259f2e40669f9fbe0a4d11a1eb711644a319b87260951073",
+      "result": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\docs\\validation\\raw\\b5-conv-geometry-result-v001-1729-low_lr_geometry-20261119T212325Z.json",
+      "result_sha256": "ca012a3168048b6f8575084c26f4308090da0202ab3acf7bdbe5c299859d1ef5",
+      "baseline_result": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\docs\\validation\\raw\\b5-conv-sampling-result-v001-1729-mixed_photo_object-20261119T204423Z.json",
+      "baseline_result_sha256": "5f107baa67bfa60edaf753d5e10cfd7eb4350a8bb3e4088b0a428c333bbe8fab",
+      "initial_parent_scores_identical": true,
+      "sample_sequence_identical_to_baseline": true,
+      "exposure_counts_verified": true,
+      "checkpoint_sha256_verified": true,
+      "learning_rate_verified": 0.0001,
+      "augmentation_mode": "flip_translate",
+      "train_curve": {
+        "0": {
+          "mean_object_iou": 0.5630098391401012,
+          "mean_photo_iou": 0.7722522772704947,
+          "climbing_iou": 0.462922432314185,
+          "other_photos_mean_iou": 0.8164422551213962
+        },
+        "512": {
+          "mean_object_iou": 0.6746826382216181,
+          "mean_photo_iou": 0.87855781128898,
+          "climbing_iou": 0.5661350359561509,
+          "other_photos_mean_iou": 0.9231896363365271
+        },
+        "1024": {
+          "mean_object_iou": 0.6585618877436311,
+          "mean_photo_iou": 0.8646845657343096,
+          "climbing_iou": 0.5512245570504909,
+          "other_photos_mean_iou": 0.9094645669748551
+        }
+      },
+      "validation": {
+        "objects": [
+          {
+            "object_id": "fcc2013564f94e37a39e92b1bbabc6c8",
+            "capture_id": "b8da9c4c0a215a5550e4cca0",
+            "leakage_group": "Canon EOS 60D|2025-07-12",
+            "intersection": 17104,
+            "union": 68405,
+            "iou": 0.2500402017396389,
+            "positive_count": 1,
+            "negative_count": 0,
+            "clicks_respected": true
+          },
+          {
+            "object_id": "217ac1f15e754dada36d635423078413",
+            "capture_id": "b8da9c4c0a215a5550e4cca0",
+            "leakage_group": "Canon EOS 60D|2025-07-12",
+            "intersection": 3574,
+            "union": 122055,
+            "iou": 0.029281881119167588,
+            "positive_count": 1,
+            "negative_count": 0,
+            "clicks_respected": true
+          },
+          {
+            "object_id": "84faafc4fd7c4c46a2f9b97288f7ac9f",
+            "capture_id": "8d05c5e6c0e8062034249d52",
+            "leakage_group": "Canon EOS R6 Mark III|2026-07-14",
+            "intersection": 3051,
+            "union": 117437,
+            "iou": 0.025979887088396332,
+            "positive_count": 1,
+            "negative_count": 0,
+            "clicks_respected": true
+          },
+          {
+            "object_id": "0d39dd0bcfe54de4a24fa8e7c9a62959",
+            "capture_id": "8d05c5e6c0e8062034249d52",
+            "leakage_group": "Canon EOS R6 Mark III|2026-07-14",
+            "intersection": 497,
+            "union": 2512,
+            "iou": 0.19785031847133758,
+            "positive_count": 1,
+            "negative_count": 0,
+            "clicks_respected": true
+          },
+          {
+            "object_id": "c25a3f4d1f4a48c7b71cd046419c67ec",
+            "capture_id": "6f63f25f1558390a6a449e25",
+            "leakage_group": "Canon EOS R6 Mark III|2026-07-21",
+            "intersection": 352,
+            "union": 4779,
+            "iou": 0.07365557648043523,
+            "positive_count": 1,
+            "negative_count": 0,
+            "clicks_respected": true
+          },
+          {
+            "object_id": "ba150247606548c2a710ff853abd5554",
+            "capture_id": "6f63f25f1558390a6a449e25",
+            "leakage_group": "Canon EOS R6 Mark III|2026-07-21",
+            "intersection": 2912,
+            "union": 30438,
+            "iou": 0.09566988632630265,
+            "positive_count": 1,
+            "negative_count": 0,
+            "clicks_respected": true
+          },
+          {
+            "object_id": "ed6daeb1af2043fcae0054604635aee7",
+            "capture_id": "6f63f25f1558390a6a449e25",
+            "leakage_group": "Canon EOS R6 Mark III|2026-07-21",
+            "intersection": 509,
+            "union": 3849,
+            "iou": 0.1322421408157963,
+            "positive_count": 1,
+            "negative_count": 0,
+            "clicks_respected": true
+          },
+          {
+            "object_id": "39ea193ae8b64449b15daf533c9bdb2b",
+            "capture_id": "6f63f25f1558390a6a449e25",
+            "leakage_group": "Canon EOS R6 Mark III|2026-07-21",
+            "intersection": 20,
+            "union": 3390,
+            "iou": 0.0058997050147492625,
+            "positive_count": 1,
+            "negative_count": 0,
+            "clicks_respected": true
+          },
+          {
+            "object_id": "5d2b5321773749fea7b1dc11d0812f6f",
+            "capture_id": "4e63674a1877aefb76fc113f",
+            "leakage_group": "Canon EOS R6 Mark III|2026-08-23",
+            "intersection": 5087,
+            "union": 24866,
+            "iou": 0.2045765302018821,
+            "positive_count": 4,
+            "negative_count": 0,
+            "clicks_respected": true
+          },
+          {
+            "object_id": "2f1e3fba01a44e84a9c0bdd11021b3d7",
+            "capture_id": "4e63674a1877aefb76fc113f",
+            "leakage_group": "Canon EOS R6 Mark III|2026-08-23",
+            "intersection": 26742,
+            "union": 62283,
+            "iou": 0.42936274745917824,
+            "positive_count": 3,
+            "negative_count": 0,
+            "clicks_respected": true
+          },
+          {
+            "object_id": "4f94db7a12a54b8898ff13effd14c791",
+            "capture_id": "77ad9056d3c6f68b159601cf",
+            "leakage_group": "Canon EOS R6 Mark III|2026-08-23",
+            "intersection": 3490,
+            "union": 25548,
+            "iou": 0.13660560513543135,
+            "positive_count": 5,
+            "negative_count": 0,
+            "clicks_respected": true
+          },
+          {
+            "object_id": "5fea99a528144d0fb14f1c0bf89a4ce7",
+            "capture_id": "77ad9056d3c6f68b159601cf",
+            "leakage_group": "Canon EOS R6 Mark III|2026-08-23",
+            "intersection": 3779,
+            "union": 10144,
+            "iou": 0.3725354889589905,
+            "positive_count": 1,
+            "negative_count": 0,
+            "clicks_respected": true
+          }
+        ],
+        "photo_mean_iou": {
+          "b8da9c4c0a215a5550e4cca0": 0.13966104142940325,
+          "8d05c5e6c0e8062034249d52": 0.11191510277986695,
+          "6f63f25f1558390a6a449e25": 0.07686682715932086,
+          "4e63674a1877aefb76fc113f": 0.3169696388305302,
+          "77ad9056d3c6f68b159601cf": 0.25457054704721094
+        },
+        "mean_object_iou": 0.1628083307342755,
+        "mean_photo_iou": 0.17999663144926642,
+        "all_given_clicks_respected": true
+      },
+      "baseline_train_mean_photo_iou": 0.891327317726542,
+      "baseline_validation_mean_photo_iou": 0.15580012748585567,
+      "parent_validation_mean_photo_iou": 0.1855480335135528,
+      "augmentation_counts": {
+        "examples": 2048,
+        "flips": 980,
+        "identity_fallbacks": 0,
+        "rejected_candidates": 34
+      },
+      "wall_seconds_active": 383.6182931000003,
+      "peak_host_wset_bytes": 2310565888,
+      "peak_cuda_allocated_bytes": 1376179712
+    },
+    {
+      "seed": 2718,
+      "variant": "low_lr",
+      "plan": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\docs\\validation\\raw\\b5-conv-geometry-plan-v001-2718-low_lr-20261119T212325Z.json",
+      "plan_sha256": "ed2a0682cb471220173fa3bd6c8af7340ba4c86a1e4465b7d78483f6e110ece2",
+      "result": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\docs\\validation\\raw\\b5-conv-geometry-result-v001-2718-low_lr-20261119T212325Z.json",
+      "result_sha256": "b4502530e601a8a5baececfe0e4253aebc58785374c0a4ea40798844c71c4b3d",
+      "baseline_result": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\docs\\validation\\raw\\b5-conv-sampling-result-v001-2718-mixed_photo_object-20261119T204423Z.json",
+      "baseline_result_sha256": "67e7f2aad2a238312eeac6e23f42127e1bbb9ddba70243b5f0d6a9c4f95e5e87",
+      "initial_parent_scores_identical": true,
+      "sample_sequence_identical_to_baseline": true,
+      "exposure_counts_verified": true,
+      "checkpoint_sha256_verified": true,
+      "learning_rate_verified": 0.0001,
+      "augmentation_mode": "none",
+      "train_curve": {
+        "0": {
+          "mean_object_iou": 0.5711535686905513,
+          "mean_photo_iou": 0.8369463544231591,
+          "climbing_iou": 0.42948995514758426,
+          "other_photos_mean_iou": 0.8951544114625269
+        },
+        "512": {
+          "mean_object_iou": 0.8084059415948193,
+          "mean_photo_iou": 0.9398942815304597,
+          "climbing_iou": 0.7350426011884196,
+          "other_photos_mean_iou": 0.9691588072936084
+        },
+        "1024": {
+          "mean_object_iou": 0.8072323456453623,
+          "mean_photo_iou": 0.9397017735423406,
+          "climbing_iou": 0.7339562766088097,
+          "other_photos_mean_iou": 0.9690939873899879
+        }
+      },
+      "validation": {
+        "objects": [
+          {
+            "object_id": "fcc2013564f94e37a39e92b1bbabc6c8",
+            "capture_id": "b8da9c4c0a215a5550e4cca0",
+            "leakage_group": "Canon EOS 60D|2025-07-12",
+            "intersection": 8501,
+            "union": 39816,
+            "iou": 0.21350713281093028,
+            "positive_count": 1,
+            "negative_count": 0,
+            "clicks_respected": true
+          },
+          {
+            "object_id": "217ac1f15e754dada36d635423078413",
+            "capture_id": "b8da9c4c0a215a5550e4cca0",
+            "leakage_group": "Canon EOS 60D|2025-07-12",
+            "intersection": 22670,
+            "union": 93244,
+            "iou": 0.24312556303890867,
+            "positive_count": 1,
+            "negative_count": 0,
+            "clicks_respected": true
+          },
+          {
+            "object_id": "84faafc4fd7c4c46a2f9b97288f7ac9f",
+            "capture_id": "8d05c5e6c0e8062034249d52",
+            "leakage_group": "Canon EOS R6 Mark III|2026-07-14",
+            "intersection": 25848,
+            "union": 117437,
+            "iou": 0.22010099031821317,
+            "positive_count": 1,
+            "negative_count": 0,
+            "clicks_respected": true
+          },
+          {
+            "object_id": "0d39dd0bcfe54de4a24fa8e7c9a62959",
+            "capture_id": "8d05c5e6c0e8062034249d52",
+            "leakage_group": "Canon EOS R6 Mark III|2026-07-14",
+            "intersection": 469,
+            "union": 1924,
+            "iou": 0.24376299376299376,
+            "positive_count": 1,
+            "negative_count": 0,
+            "clicks_respected": true
+          },
+          {
+            "object_id": "c25a3f4d1f4a48c7b71cd046419c67ec",
+            "capture_id": "6f63f25f1558390a6a449e25",
+            "leakage_group": "Canon EOS R6 Mark III|2026-07-21",
+            "intersection": 1521,
+            "union": 18531,
+            "iou": 0.08207867897037396,
+            "positive_count": 1,
+            "negative_count": 0,
+            "clicks_respected": true
+          },
+          {
+            "object_id": "ba150247606548c2a710ff853abd5554",
+            "capture_id": "6f63f25f1558390a6a449e25",
+            "leakage_group": "Canon EOS R6 Mark III|2026-07-21",
+            "intersection": 7248,
+            "union": 21606,
+            "iou": 0.3354623715634546,
+            "positive_count": 1,
+            "negative_count": 0,
+            "clicks_respected": true
+          },
+          {
+            "object_id": "ed6daeb1af2043fcae0054604635aee7",
+            "capture_id": "6f63f25f1558390a6a449e25",
+            "leakage_group": "Canon EOS R6 Mark III|2026-07-21",
+            "intersection": 705,
+            "union": 24166,
+            "iou": 0.0291732185715468,
+            "positive_count": 1,
+            "negative_count": 0,
+            "clicks_respected": true
+          },
+          {
+            "object_id": "39ea193ae8b64449b15daf533c9bdb2b",
+            "capture_id": "6f63f25f1558390a6a449e25",
+            "leakage_group": "Canon EOS R6 Mark III|2026-07-21",
+            "intersection": 0,
+            "union": 3847,
+            "iou": 0.0,
+            "positive_count": 1,
+            "negative_count": 0,
+            "clicks_respected": false
+          },
+          {
+            "object_id": "5d2b5321773749fea7b1dc11d0812f6f",
+            "capture_id": "4e63674a1877aefb76fc113f",
+            "leakage_group": "Canon EOS R6 Mark III|2026-08-23",
+            "intersection": 2931,
+            "union": 23258,
+            "iou": 0.12602115401152292,
+            "positive_count": 4,
+            "negative_count": 0,
+            "clicks_respected": true
+          },
+          {
+            "object_id": "2f1e3fba01a44e84a9c0bdd11021b3d7",
+            "capture_id": "4e63674a1877aefb76fc113f",
+            "leakage_group": "Canon EOS R6 Mark III|2026-08-23",
+            "intersection": 20034,
+            "union": 63905,
+            "iou": 0.3134965965104452,
+            "positive_count": 3,
+            "negative_count": 0,
+            "clicks_respected": true
+          },
+          {
+            "object_id": "4f94db7a12a54b8898ff13effd14c791",
+            "capture_id": "77ad9056d3c6f68b159601cf",
+            "leakage_group": "Canon EOS R6 Mark III|2026-08-23",
+            "intersection": 3761,
+            "union": 27541,
+            "iou": 0.13656003776188227,
+            "positive_count": 5,
+            "negative_count": 0,
+            "clicks_respected": true
+          },
+          {
+            "object_id": "5fea99a528144d0fb14f1c0bf89a4ce7",
+            "capture_id": "77ad9056d3c6f68b159601cf",
+            "leakage_group": "Canon EOS R6 Mark III|2026-08-23",
+            "intersection": 5522,
+            "union": 10050,
+            "iou": 0.549452736318408,
+            "positive_count": 1,
+            "negative_count": 0,
+            "clicks_respected": true
+          }
+        ],
+        "photo_mean_iou": {
+          "b8da9c4c0a215a5550e4cca0": 0.22831634792491948,
+          "8d05c5e6c0e8062034249d52": 0.23193199204060347,
+          "6f63f25f1558390a6a449e25": 0.11167856727634384,
+          "4e63674a1877aefb76fc113f": 0.21975887526098406,
+          "77ad9056d3c6f68b159601cf": 0.34300638704014513
+        },
+        "mean_object_iou": 0.20772845613655663,
+        "mean_photo_iou": 0.2269384339085992,
+        "all_given_clicks_respected": false
+      },
+      "baseline_train_mean_photo_iou": 0.925098221394461,
+      "baseline_validation_mean_photo_iou": 0.22871835221174167,
+      "parent_validation_mean_photo_iou": 0.26273283513472445,
+      "augmentation_counts": {
+        "examples": 0,
+        "flips": 0,
+        "identity_fallbacks": 0,
+        "rejected_candidates": 0
+      },
+      "wall_seconds_active": 377.97187759999906,
+      "peak_host_wset_bytes": 2296573952,
+      "peak_cuda_allocated_bytes": 1376179712
+    },
+    {
+      "seed": 2718,
+      "variant": "low_lr_geometry",
+      "plan": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\docs\\validation\\raw\\b5-conv-geometry-plan-v001-2718-low_lr_geometry-20261119T212325Z.json",
+      "plan_sha256": "911ac3207078b5ca487f532e3ad39daeeab3f41104f086fd90e800a9c5d75526",
+      "result": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\docs\\validation\\raw\\b5-conv-geometry-result-v001-2718-low_lr_geometry-20261119T212325Z.json",
+      "result_sha256": "1dbc0f85c74a63d593b2d4c34b98c1cbbbdf1be684a82a5e7c3fc67fca60c7fe",
+      "baseline_result": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\docs\\validation\\raw\\b5-conv-sampling-result-v001-2718-mixed_photo_object-20261119T204423Z.json",
+      "baseline_result_sha256": "67e7f2aad2a238312eeac6e23f42127e1bbb9ddba70243b5f0d6a9c4f95e5e87",
+      "initial_parent_scores_identical": true,
+      "sample_sequence_identical_to_baseline": true,
+      "exposure_counts_verified": true,
+      "checkpoint_sha256_verified": true,
+      "learning_rate_verified": 0.0001,
+      "augmentation_mode": "flip_translate",
+      "train_curve": {
+        "0": {
+          "mean_object_iou": 0.5711535686905513,
+          "mean_photo_iou": 0.8369463544231591,
+          "climbing_iou": 0.42948995514758426,
+          "other_photos_mean_iou": 0.8951544114625269
+        },
+        "512": {
+          "mean_object_iou": 0.7025157742066186,
+          "mean_photo_iou": 0.8970429720580197,
+          "climbing_iou": 0.595835124780333,
+          "other_photos_mean_iou": 0.9400726645262607
+        },
+        "1024": {
+          "mean_object_iou": 0.7629290129360966,
+          "mean_photo_iou": 0.9167484731606672,
+          "climbing_iou": 0.6809668910316921,
+          "other_photos_mean_iou": 0.9504315563219493
+        }
+      },
+      "validation": {
+        "objects": [
+          {
+            "object_id": "fcc2013564f94e37a39e92b1bbabc6c8",
+            "capture_id": "b8da9c4c0a215a5550e4cca0",
+            "leakage_group": "Canon EOS 60D|2025-07-12",
+            "intersection": 9563,
+            "union": 45160,
+            "iou": 0.21175819309123117,
+            "positive_count": 1,
+            "negative_count": 0,
+            "clicks_respected": true
+          },
+          {
+            "object_id": "217ac1f15e754dada36d635423078413",
+            "capture_id": "b8da9c4c0a215a5550e4cca0",
+            "leakage_group": "Canon EOS 60D|2025-07-12",
+            "intersection": 33514,
+            "union": 93506,
+            "iou": 0.3584155027484867,
+            "positive_count": 1,
+            "negative_count": 0,
+            "clicks_respected": true
+          },
+          {
+            "object_id": "84faafc4fd7c4c46a2f9b97288f7ac9f",
+            "capture_id": "8d05c5e6c0e8062034249d52",
+            "leakage_group": "Canon EOS R6 Mark III|2026-07-14",
+            "intersection": 93926,
+            "union": 117437,
+            "iou": 0.7997990411880412,
+            "positive_count": 1,
+            "negative_count": 0,
+            "clicks_respected": true
+          },
+          {
+            "object_id": "0d39dd0bcfe54de4a24fa8e7c9a62959",
+            "capture_id": "8d05c5e6c0e8062034249d52",
+            "leakage_group": "Canon EOS R6 Mark III|2026-07-14",
+            "intersection": 496,
+            "union": 2897,
+            "iou": 0.1712115982050397,
+            "positive_count": 1,
+            "negative_count": 0,
+            "clicks_respected": true
+          },
+          {
+            "object_id": "c25a3f4d1f4a48c7b71cd046419c67ec",
+            "capture_id": "6f63f25f1558390a6a449e25",
+            "leakage_group": "Canon EOS R6 Mark III|2026-07-21",
+            "intersection": 1931,
+            "union": 15957,
+            "iou": 0.12101272168954064,
+            "positive_count": 1,
+            "negative_count": 0,
+            "clicks_respected": true
+          },
+          {
+            "object_id": "ba150247606548c2a710ff853abd5554",
+            "capture_id": "6f63f25f1558390a6a449e25",
+            "leakage_group": "Canon EOS R6 Mark III|2026-07-21",
+            "intersection": 10856,
+            "union": 24354,
+            "iou": 0.4457583969779092,
+            "positive_count": 1,
+            "negative_count": 0,
+            "clicks_respected": true
+          },
+          {
+            "object_id": "ed6daeb1af2043fcae0054604635aee7",
+            "capture_id": "6f63f25f1558390a6a449e25",
+            "leakage_group": "Canon EOS R6 Mark III|2026-07-21",
+            "intersection": 841,
+            "union": 25339,
+            "iou": 0.03318994435455227,
+            "positive_count": 1,
+            "negative_count": 0,
+            "clicks_respected": true
+          },
+          {
+            "object_id": "39ea193ae8b64449b15daf533c9bdb2b",
+            "capture_id": "6f63f25f1558390a6a449e25",
+            "leakage_group": "Canon EOS R6 Mark III|2026-07-21",
+            "intersection": 0,
+            "union": 3330,
+            "iou": 0.0,
+            "positive_count": 1,
+            "negative_count": 0,
+            "clicks_respected": false
+          },
+          {
+            "object_id": "5d2b5321773749fea7b1dc11d0812f6f",
+            "capture_id": "4e63674a1877aefb76fc113f",
+            "leakage_group": "Canon EOS R6 Mark III|2026-08-23",
+            "intersection": 10848,
+            "union": 24025,
+            "iou": 0.45152965660770034,
+            "positive_count": 4,
+            "negative_count": 0,
+            "clicks_respected": true
+          },
+          {
+            "object_id": "2f1e3fba01a44e84a9c0bdd11021b3d7",
+            "capture_id": "4e63674a1877aefb76fc113f",
+            "leakage_group": "Canon EOS R6 Mark III|2026-08-23",
+            "intersection": 21593,
+            "union": 66244,
+            "iou": 0.32596159652194917,
+            "positive_count": 3,
+            "negative_count": 0,
+            "clicks_respected": true
+          },
+          {
+            "object_id": "4f94db7a12a54b8898ff13effd14c791",
+            "capture_id": "77ad9056d3c6f68b159601cf",
+            "leakage_group": "Canon EOS R6 Mark III|2026-08-23",
+            "intersection": 5888,
+            "union": 26026,
+            "iou": 0.22623530315838009,
+            "positive_count": 5,
+            "negative_count": 0,
+            "clicks_respected": true
+          },
+          {
+            "object_id": "5fea99a528144d0fb14f1c0bf89a4ce7",
+            "capture_id": "77ad9056d3c6f68b159601cf",
+            "leakage_group": "Canon EOS R6 Mark III|2026-08-23",
+            "intersection": 4780,
+            "union": 12985,
+            "iou": 0.3681170581440123,
+            "positive_count": 1,
+            "negative_count": 0,
+            "clicks_respected": true
+          }
+        ],
+        "photo_mean_iou": {
+          "b8da9c4c0a215a5550e4cca0": 0.28508684791985894,
+          "8d05c5e6c0e8062034249d52": 0.4855053196965405,
+          "6f63f25f1558390a6a449e25": 0.14999026575550053,
+          "4e63674a1877aefb76fc113f": 0.38874562656482475,
+          "77ad9056d3c6f68b159601cf": 0.2971761806511962
+        },
+        "mean_object_iou": 0.29274908439057024,
+        "mean_photo_iou": 0.3213008481175842,
+        "all_given_clicks_respected": false
+      },
+      "baseline_train_mean_photo_iou": 0.925098221394461,
+      "baseline_validation_mean_photo_iou": 0.22871835221174167,
+      "parent_validation_mean_photo_iou": 0.26273283513472445,
+      "augmentation_counts": {
+        "examples": 2048,
+        "flips": 998,
+        "identity_fallbacks": 0,
+        "rejected_candidates": 38
+      },
+      "wall_seconds_active": 378.19276100000025,
+      "peak_host_wset_bytes": 2299838464,
+      "peak_cuda_allocated_bytes": 1376179712
+    }
+  ],
+  "paired_comparisons": [
+    {
+      "seed": 1729,
+      "validation_low_lr_minus_baseline": -0.017658933074402777,
+      "validation_geometry_minus_low_lr": 0.041855437037813525,
+      "validation_geometry_minus_baseline": 0.024196503963410748,
+      "validation_geometry_minus_parent": -0.005551402064286393,
+      "geometry_vs_low_lr_per_photo": {
+        "b8da9c4c0a215a5550e4cca0": -0.08892852908054419,
+        "8d05c5e6c0e8062034249d52": 0.016898762974493248,
+        "6f63f25f1558390a6a449e25": 0.02136723803831224,
+        "4e63674a1877aefb76fc113f": 0.2350544050646888,
+        "77ad9056d3c6f68b159601cf": 0.02488530819211765
+      },
+      "photos_improved": 4,
+      "photos_regressed": 1
+    },
+    {
+      "seed": 2718,
+      "validation_low_lr_minus_baseline": -0.0017799183031424748,
+      "validation_geometry_minus_low_lr": 0.094362414208985,
+      "validation_geometry_minus_baseline": 0.09258249590584253,
+      "validation_geometry_minus_parent": 0.05856801298285974,
+      "geometry_vs_low_lr_per_photo": {
+        "b8da9c4c0a215a5550e4cca0": 0.056770499994939466,
+        "8d05c5e6c0e8062034249d52": 0.253573327655937,
+        "6f63f25f1558390a6a449e25": 0.03831169847915669,
+        "4e63674a1877aefb76fc113f": 0.1689867513038407,
+        "77ad9056d3c6f68b159601cf": -0.04583020638894891
+      },
+      "photos_improved": 4,
+      "photos_regressed": 1
+    }
+  ],
+  "total_active_seconds": 1518.8381198000006,
+  "conclusions": [
+    "Reduced LR improves training fit but does not improve exposed validation against same-sampling LR0.0003 controls",
+    "Geometry improves exposed validation compared with low LR alone in both seeds, on four of five photos in each seed",
+    "Scores remain low and one seed retains a failed validation click; no model qualified",
+    "Fixed final states only; exposed small validation is not independent evidence of future-scene generalization",
+    "Actual augmentation_mode and logged transforms confirm geometry was used despite inherited text corrected separately"
+  ],
+  "next_proposal": "Plan a longer fixed-endpoint study of the geometric training candidate, with more independent annotated training scenes and a separate unopened qualification set; no architecture change justified by these results alone",
+  "new_training_launched": false,
+  "production_changed": false,
+  "final_test_opened": false
+}

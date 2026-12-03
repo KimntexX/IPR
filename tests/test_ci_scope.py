@@ -31,8 +31,17 @@ class ScopeTests(unittest.TestCase):
     def test_documentary_name_does_not_hide_code(self):
         plan = self.scope(['src/core/ToneRecovery.h'], branch='patch_documentation')
         self.assertTrue(plan['native'])
-        self.assertEqual(plan['tests'], ['imageExportTests', 'toneRecoveryTests'])
+        self.assertEqual(plan['tests'], ['imageExportTests', 'localValuesTests', 'toneRecoveryTests'])
         self.assertNotIn('macos-15-intel', plan['matrix']['os'])
+
+    def test_preferences_components_use_their_focused_qml_tests(self):
+        for path in ('src/qml/PreferencesDialog.qml', 'src/qml/PreferenceButton.qml',
+                     'src/qml/AppearancePreferencesPane.qml', 'src/qml/RawCalibrationModule.qml',
+                     'src/qml/ImageBackgroundOptions.qml', 'src/qml/ImageCanvasBackground.qml',
+                     'src/qml/ChevronIcon.qml', 'src/qml/FilmstripNavigation.qml'):
+            plan = self.scope([path], branch='patch_ui')
+            self.assertFalse(plan['full'])
+            self.assertEqual(plan['tests'], ['uiPreferencesQmlTests'])
 
     def test_python_only_needs_no_native_dependencies(self):
         plan = self.scope(['tests/test_investigate_wb_adaptation.py'])
@@ -106,7 +115,7 @@ class ScopeTests(unittest.TestCase):
         registered = {'tests': [{'name': name} for name in plan['tests']]}
         with patch.object(ci.subprocess, 'check_output', return_value=json.dumps(registered)), patch.object(ci, 'run') as run:
             ci.run_native_tests(ROOT / 'build', ROOT, plan, {})
-            self.assertEqual(run.call_args.args[0][-2:], ['-R', '^(imageExportTests|toneRecoveryTests)$'])
+            self.assertEqual(run.call_args.args[0][-2:], ['-R', '^(imageExportTests|localValuesTests|toneRecoveryTests)$'])
         with patch.object(ci.subprocess, 'check_output', return_value='{"tests": []}'):
             with self.assertRaises(ValueError):
                 ci.run_native_tests(ROOT / 'build', ROOT, plan, {})
@@ -130,14 +139,36 @@ class ScopeTests(unittest.TestCase):
     def test_workflow_gates(self):
         import yaml
         workflow = yaml.load((ROOT / '.github/workflows/ci.yml').read_text(), Loader=yaml.BaseLoader)
-        self.assertEqual(workflow['on']['pull_request']['branches'], ['main', 'dev'])
+        self.assertEqual(workflow['on']['pull_request']['branches'], ['dev'])
+        self.assertNotIn('main', workflow['on']['push']['branches'])
         self.assertNotIn('paths', workflow['on']['pull_request'])
-        self.assertEqual(workflow['jobs']['validation']['if'], 'always()')
+        self.assertEqual(workflow['jobs']['validation']['if'], "always() && github.ref != 'refs/heads/main'")
         self.assertEqual(workflow['jobs']['validation']['needs'], ['scope', 'documents', 'python', 'native'])
         self.assertIn('fromJSON', workflow['jobs']['native']['strategy']['matrix'])
         delivery = yaml.load((ROOT / '.github/workflows/delivery.yml').read_text(), Loader=yaml.BaseLoader)
         self.assertNotIn('push', delivery['on'])
         self.assertEqual(delivery['on']['workflow_run']['branches'], ['dev', 'main'])
+
+    def test_ci_dependencies_respect_the_qt_minimum(self):
+        import yaml
+        load = lambda path: yaml.load((ROOT / path).read_text(encoding='utf8'), Loader=yaml.BaseLoader)
+        self.assertIn('find_package(Qt6 6.8 REQUIRED', (ROOT / 'CMakeLists.txt').read_text())
+        setup = load('.github/actions/setup/action.yml')
+        sdk = next(step for step in setup['runs']['steps'] if 'install-qt-action@' in step.get('uses', ''))
+        self.assertIn("runner.os == 'Linux'", sdk['if'])
+        self.assertGreaterEqual(tuple(map(int, sdk['with']['version'].split('.'))), (6, 8))
+        self.assertFalse(any('qt6-base-dev' in step.get('run', '') for step in setup['runs']['steps']))
+        for workflow in ('ci', 'delivery'):
+            jobs = load(f'.github/workflows/{workflow}.yml')['jobs']
+            job = jobs['packaging-check' if workflow == 'ci' else 'archives']
+            self.assertIn('fromJSON', job['strategy']['matrix'])
+        from delivery_policy import PACKAGE_MATRIX
+        self.assertNotIn(('ubuntu-24.04', 'system'), PACKAGE_MATRIX)
+        distro_matrix = load('.github/workflows/linux-distributions.yml')['jobs']
+        images = [entry['image'] for value in distro_matrix.values()
+                  for entry in value.get('strategy', {}).get('matrix', {}).get('include', [])]
+        self.assertIn('debian:13', images)
+        self.assertNotIn('debian:12', images)
 
 
 if __name__ == '__main__':

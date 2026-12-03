@@ -1,5 +1,5 @@
-#ifndef THUMBNAILPROVIDER_H
-#define THUMBNAILPROVIDER_H
+#ifndef IPR_PROVIDERS_THUMBNAILPROVIDER_H
+#define IPR_PROVIDERS_THUMBNAILPROVIDER_H
 
 #include <QHash>
 #include <QImage>
@@ -10,6 +10,7 @@
 #include <QThreadPool>
 
 #include <functional>
+#include <atomic>
 
 // The thumbnail cache is intentionally a viewport cache, rather than a
 // global LRU: setActiveFiles() evicts each image that leaves the visible
@@ -47,7 +48,8 @@ private:
     mutable QMutex m_mutex;
     QSet<QString> m_activeFiles;
     QHash<QString, CachedThumbnail> m_cache;
+    std::atomic_bool m_stopping{false};
     QThreadPool m_pool;
 };
 
-#endif // THUMBNAILPROVIDER_H
+#endif // IPR_PROVIDERS_THUMBNAILPROVIDER_H

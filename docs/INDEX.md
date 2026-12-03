@@ -11,10 +11,14 @@ Ce fichier est le point d'entrée unique de la documentation versionnée. Il dis
 | Décisions | Choix d'architecture stables et leurs conséquences | [decisions/README.md](decisions/README.md) |
 | Validation | Protocoles, matrice de statut et mesures reproductibles | [validation/README.md](validation/README.md) |
 | Rapports | Journaux de séance et historiques datés | [reports/README.md](reports/README.md) |
+| Utilisateur | Prise en main, familles de réglages et raccourcis | [user/README.md](user/README.md) |
 | Technique | Manuel LaTeX de référence et sources compilables | [technical/latex/README.md](technical/latex/README.md) |
 | Scholar | Cours sur les modèles utilisés par IPR | [scholar/README.md](scholar/README.md) |
 
 ## Règles de gouvernance
+
+Relecture courante : [audit documentaire du 22 octobre 2026](reports/documentation-audit-2026-10-22.md).
+La traduction globale reste conditionnée à la vérification du socle français.
 
 Mise en forme des documents : [conventions LaTeX communes](AGENTS.md).
 

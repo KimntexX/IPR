@@ -1,0 +1,58 @@
+{
+    "schema_version":  1,
+    "created_utc":  "20261124T202758Z",
+    "training":  "docs/validation/raw/b5-guided-cutout-boundary-plan-v001-20261122T162651Z.json",
+    "confirmation":  "docs/validation/raw/b5-guided-cutout-confirmation-plan-v001-20261124T124510Z.json",
+    "ipr_baseline":  "docs/validation/raw/b5-guided-cutout-confirmation-result-v001-20261124T180107Z.json",
+    "held_leakage_groups":  [
+                                "Canon EOS R6 Mark III|2026-10-13"
+                            ],
+    "min_training_gestures":  10,
+    "contrast_weights":  [
+                             4,
+                             0,
+                             0,
+                             0,
+                             0,
+                             -0.4,
+                             0
+                         ],
+    "material_iou_delta":  0.0025,
+    "max_seconds":  480,
+    "assets":  "build-patch_detection/guided-contour-displacement-20261124T202758Z",
+    "diagnostic":  {
+                       "size":  [
+                                    4639,
+                                    6959
+                                ],
+                       "roi":  [
+                                   2380,
+                                   1820,
+                                   3986,
+                                   2800
+                               ],
+                       "rgb":  "build-patch_detection/native-refine-cmake/9539-diagnostic-rgb8.bin",
+                       "guide":  "build-patch_detection/native-refine-cmake/9539-diagnostic-guide.bin",
+                       "ipr":  "build-patch_detection/native-refine-cmake/9539-diagnostic-ipr.bin"
+                   },
+    "hashes":  {
+                   "docs/validation/raw/b5-guided-cutout-boundary-plan-v001-20261122T162651Z.json":  "9fcd9cd724103f187328c56dc9bd0c6a48254d66548bea176b9836baa7f838dd",
+                   "docs/validation/raw/b5-guided-cutout-confirmation-plan-v001-20261124T124510Z.json":  "205648eb9d798760c40f5e883f0bcae76814283d566c3e53d30407948819aacf",
+                   "docs/validation/raw/b5-guided-cutout-confirmation-result-v001-20261124T180107Z.json":  "64569ee7819cac6013d089c005470fa4e238ca83c4259dd7aef555cc4aa766a7",
+                   "build-patch_detection/native-refine-cmake/9539-diagnostic-rgb8.bin":  "c7e1548fde537595566e83c3ddb3e5e6f3c8e329fee57ba88ff795c9ae7edbb7",
+                   "build-patch_detection/native-refine-cmake/9539-diagnostic-guide.bin":  "edd77b7bf95f42d682cdb09bead8b9f07fe04535408776524a30ee3aee989d9d",
+                   "build-patch_detection/native-refine-cmake/9539-diagnostic-ipr.bin":  "015ffcfd029cd4024bbfa76748320f7685a79ee256b1b7b36e07be75dda27273",
+                   "tests/guided_contour_displacement.py":  "45a6ae0714cf8149c16f5b5df54a08c449b74205412690f9382fb2b5a7057bc5",
+                   "tests/study_guided_contour_displacement.py":  "5bbe92ae46b0e19053c4b767cdf496f5e54d93c1afeb048c0aa5cd34a43c5fa7",
+                   "tests/prepare_guided_cutout.py":  "b28e28c7be23f1d07f057121b2be0a597506a0acbf1994c0334a08eadff33976",
+                   "tests/evaluate_guided_cutout_confirmation.py":  "bc30adea1d625fafbd8f42ccc218c16fa188a07e6ea262298d4379668321cef2",
+                   "tests/export_guided_cutout_user_guides.py":  "7f0c175eb6761229b5cf13eccc0de0437718fb76a1ac1e274296d98990cc64cf",
+                   "tests/study_guided_cutout_abstention.py":  "38a430f9787822740933fe561aec6a9aa00a80ea4bb6b74308fc8b78266e0e4a",
+                   "tests/study_guided_cutout_classical.py":  "99913d9b4fa6fcf180647c3e47725a8e66d948d7f471c3ede8373514852671c2",
+                   "tests/study_guided_cutout_geodesic.py":  "ffa30a590376d416ed6e6e31238025e8fcecd4da12a55c6792cf8a9de5173d87",
+                   "tests/study_guided_cutout_cnn.py":  "0d2aa5ea785c0329a359d708655c9c929f1642a5d6e847a29b3a0763906ab99a"
+               },
+    "selection":  "Fixed plus/minus 24 native pixels, 2 pixel candidate increments. Select no settings using the comparison scenes.",
+    "criterion":  "Consider a candidate only if at least three material IoU gains and at most two material IoU losses versus IPR, no negative paired median boundary F at 2 or 5 pixels for either gesture, and no visible critical structural error.",
+    "diagnostic_policy":  "6V1A9539 qualitative only, no training or tuning; case already seen in prior studies."
+}

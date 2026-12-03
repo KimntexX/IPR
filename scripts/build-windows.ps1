@@ -38,7 +38,6 @@ try {
         $env:QML_IMPORT_PATH = Join-Path $qtRoot 'qml'
         $env:QML2_IMPORT_PATH = $env:QML_IMPORT_PATH
     }
-    if ($cache['OpenCV_DIR']) { $runtimeDirectories += Join-Path (Split-Path $cache['OpenCV_DIR']) 'bin' }
     foreach ($key in @('TIFF_LIBRARY_RELEASE', 'LIBRAW_LIBRARY')) {
         if ($cache[$key]) {
             $libraryDirectory = Split-Path $cache[$key]
@@ -53,9 +52,9 @@ try {
         Invoke-Checked 'cmake' $buildArguments  # All targets, including optional integration targets.
     } else {
         $targets = @($plan.targets)
-        # Both executables statically link the engine. Rebuild the generator as
-        # well, even for a targeted application change, to avoid stale exports.
-        if (-not $plan.tests_only) { $targets += @('appIPR', 'iprGenerateTests') }
+        # The executables statically link the engine. Rebuild the test tools as
+        # well, even for a targeted application change, to avoid stale renders.
+        if (-not $plan.tests_only) { $targets += @('appIPR', 'iprGenerateTests', 'iprRenderServer') }
         if ($targets.Count -gt 0) { Invoke-Checked 'cmake' ($buildArguments + @('--target') + $targets) }
     }
     if (@($plan.tests).Count -eq 0) { Write-Output 'No CTest tests selected.'; exit 0 }

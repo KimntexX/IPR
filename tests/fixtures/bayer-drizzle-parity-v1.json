@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "coordinates": "Frame-to-reference centres in native pixel boundary coordinates; entries are [y,x,channel,signal,weight].",
+  "identity": [[1,0,0],[0,1,0],[0,0,1]],
+  "cases": [
+    {"name":"four-sites", "frames":[[[10,20],[30,40]]], "reference_hw":[2,2], "scale":1,
+     "pixfrac":1, "expected":[[0,0,0,10,1],[0,1,1,20,1],[1,0,1,30,1],[1,1,2,40,1]]},
+    {"name":"half-pixel-cfa", "frames":[[[10,20],[30,40]]], "reference_hw":[2,3], "scale":1,
+     "pixfrac":1, "transforms":[[[1,0,0.5],[0,1,0],[0,0,1]]],
+     "expected":[[0,0,0,10,0.5],[0,1,0,10,0.5],[0,1,1,20,0.5],[0,2,1,20,0.5],
+                 [1,0,1,30,0.5],[1,1,1,30,0.5],[1,1,2,40,0.5],[1,2,2,40,0.5]]},
+    {"name":"x2-full-drop", "frames":[[[10]]], "reference_hw":[1,1], "scale":2, "pixfrac":1,
+     "expected":[[0,0,0,10,0.25],[0,1,0,10,0.25],[1,0,0,10,0.25],[1,1,0,10,0.25]]},
+    {"name":"x2-quarter-pixel-shift", "frames":[[[10]]], "reference_hw":[1,1], "scale":2, "pixfrac":0.5,
+     "transforms":[[[1,0,0.25],[0,1,0.25],[0,0,1]]], "expected":[[1,1,0,10,1]]},
+    {"name":"clipped-signed-drop", "frames":[[[-5]]], "reference_hw":[1,1], "scale":1, "pixfrac":1,
+     "transforms":[[[1,0,-0.75],[0,1,0],[0,0,1]]], "expected":[[0,0,0,-5,0.25]]},
+    {"name":"weight-and-mask", "frames":[[[10]],[[30]],[[999]],[[777]]], "reference_hw":[1,1],
+     "scale":1, "pixfrac":0.8, "frame_weights":[1,3,7,0], "valid_masks":[null,null,[[false]],null],
+     "expected":[[0,0,0,25,4]]},
+    {"name":"green-sites-share-a-channel", "frames":[[[1,10],[30,2]],[[3,10],[30,4]]],
+     "reference_hw":[2,2], "scale":1, "pixfrac":1,
+     "transforms":[[[1,0,0],[0,1,0],[0,0,1]],[[1,0,1],[0,1,-1],[0,0,1]]],
+     "valid_masks":[[[false,true],[false,false]],[[false,false],[true,false]]],
+     "expected":[[0,1,1,20,2]]},
+    {"name":"registered-projective-centre", "frames":[[[10,20]]], "reference_hw":[1,1], "scale":1,
+     "pixfrac":0.5, "transforms":[[[1,0,0],[0,1,0],[1,0,0.5]]],
+     "valid_masks":[[[false,true]]], "expected":[[0,0,1,20,1]]},
+    {"name":"bggr-and-no-observation", "pattern":"BGGR", "frames":[[[40]]], "reference_hw":[1,2],
+     "scale":1, "pixfrac":1, "expected":[[0,0,2,40,1]]}
+  ]
+}

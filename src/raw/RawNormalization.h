@@ -1,4 +1,5 @@
-#pragma once
+#ifndef IPR_RAW_RAWNORMALIZATION_H
+#define IPR_RAW_RAWNORMALIZATION_H
 
 #include <QString>
 #include <array>
@@ -17,6 +18,7 @@ struct Context
     std::array<unsigned, 4> black{};
     unsigned globalBlack = 0;
     unsigned nativeWhiteLevel = 0;
+    unsigned specularWhiteLevel = 0; // Canon maker notes, 0 when unknown
     bool cameraWhiteBalance = false;
     bool nativeBaselineUnknown = false;
     QString decoderId;
@@ -38,3 +40,5 @@ std::optional<Calibration> resolve(const QString &manifestPath,
                                    const Context &context, QString *reason = nullptr);
 QString cacheToken(const QString &manifestPath);
 }
+
+#endif // IPR_RAW_RAWNORMALIZATION_H

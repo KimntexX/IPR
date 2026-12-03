@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-11-18T13:20:58.842757+00:00",
+  "reviewed_export": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\corpus-reviewed-v001-20261118T130341004587Z.json",
+  "reviewed_export_sha256": "481cb8ddc76b4cbce376330c65f3c6aa8449ca5dd3d63c8af41aa0f4c959e8df",
+  "tool_sha256": "a0637f2bc639445f5bc095bf7655c5d66ee66bcbd56c614fb1fc25737f447329",
+  "training_started": false,
+  "can_run_exploratory_training": false,
+  "generalization_qualified": false,
+  "blocking_reasons": [
+    "Need at least 2 independently assigned training session/camera groups",
+    "Need at least 1 independent validation session/camera group"
+  ],
+  "minimum_policy": {
+    "train_groups": 2,
+    "validation_groups": 1,
+    "meaning": "Engineering guard against same-scene fitting, not a statistical sufficiency criterion"
+  },
+  "by_split": {
+    "train": {
+      "objects": 32,
+      "captures": 1,
+      "groups": 1,
+      "group_ids": [
+        "Canon EOS R6 Mark III|2026-10-13"
+      ]
+    },
+    "validation": {
+      "objects": 0,
+      "captures": 0,
+      "groups": 0,
+      "group_ids": []
+    },
+    "test": {
+      "objects": 0,
+      "captures": 0,
+      "groups": 0,
+      "group_ids": []
+    }
+  },
+  "category_counts": {
+    "climbing_hold": 29,
+    "climbing_wall": 1,
+    "mat": 1,
+    "person": 1
+  },
+  "camera_object_counts": {
+    "Canon EOS R6 Mark III": 32
+  },
+  "final_test_used_for_learning": false,
+  "reserve_pixels_opened": false,
+  "limits": [
+    "Objects and augmented crops are not independent photos",
+    "Declared grouping and near-duplicate audit still need human qualification",
+    "Passing the minimum gate does not qualify a production model or a training corpus"
+  ]
+}

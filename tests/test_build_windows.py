@@ -13,6 +13,12 @@ RULES = json.loads((ROOT / "scripts/test-rules.json").read_text(encoding="utf-8"
 
 
 class SelectionTests(unittest.TestCase):
+    def test_vibrance_selects_math_export_and_generator(self):
+        selected = build.select_tests(["src/core/Vibrance.h"], RULES)
+        self.assertTrue({"vibranceMathTests", "imageExportTests", "testImageGeneratorTests"}
+                        <= set(selected["tests"]))
+        self.assertIn("vibranceMathTests", selected["targets"])
+
     def test_all_group_entrypoints_are_targeted_without_losing_wb_dependents(self):
         for group in ("raw", "lumiere", "courbes", "couleur", "melangeur", "grading", "effets", "bruit", "nettete", "optique"):
             plan = build.select_tests(["tests/analyse_" + group + ".py"], RULES)
@@ -22,13 +28,13 @@ class SelectionTests(unittest.TestCase):
     def test_tone_recovery_selects_production_and_export_regressions(self):
         plan = build.select_tests(["src/core/ToneRecovery.h"], RULES)
         self.assertFalse(plan["full"])
-        self.assertEqual(set(plan["tests"]), {"toneRecoveryTests", "imageExportTests"})
+        self.assertEqual(set(plan["tests"]), {"toneRecoveryTests", "localValuesTests", "imageExportTests"})
         self.assertIn("toneRecoveryTests", build.select_tests(["src/editor/imageeditor.cpp"], RULES)["tests"])
 
     def test_generator_is_targeted_and_registered(self):
         plan = build.select_tests(["src/tools/generate_test_images.cpp"], RULES)
         self.assertFalse(plan["full"])
-        self.assertEqual(set(plan["tests"]), {"testImageGeneratorTests", "imageExportTests"})
+        self.assertEqual(set(plan["tests"]), {"testImageGeneratorTests", "imageExportTests", "parallelJobsTests"})
         isolated = build.select_tests(["tests/test_image_generator_test.cpp"], RULES)
         self.assertEqual(isolated["targets"], ["testImageGeneratorTests"])
 
@@ -44,7 +50,7 @@ class SelectionTests(unittest.TestCase):
     def test_detail_processing_selects_native_regressions_and_noise_analysis(self):
         plan = build.select_tests(["src/core/DetailProcessing.cpp"], RULES)
         self.assertFalse(plan["full"])
-        self.assertEqual(set(plan["tests"]), {"detailProcessingTests", "colorPipelineTests", "imageExportTests"})
+        self.assertEqual(set(plan["tests"]), {"detailProcessingTests", "localValuesTests", "colorPipelineTests", "imageExportTests"})
         self.assertEqual(plan["python"], ["noise_analysis"])
         isolated = build.select_tests(["tests/detail_processing_test.cpp"], RULES)
         self.assertEqual(isolated["tests"], ["detailProcessingTests"])
@@ -85,6 +91,13 @@ class SelectionTests(unittest.TestCase):
         self.assertFalse(summary['full'])
         self.assertEqual(set(summary['python']),{'raw_opening_analysis','neutral_colour_inspection'})
 
+    def test_vibrance_model_is_targeted(self):
+        for path in ("src/core/Vibrance.cpp", "src/core/VibranceModel.h", "tests/vibrance_math_test.cpp"):
+            plan = build.select_tests([path], RULES)
+            self.assertFalse(plan["full"])
+            self.assertIn("vibranceMathTests", plan["tests"])
+            self.assertIn("imageExportTests", plan["tests"])
+
     def test_raw_normalization_is_targeted(self):
         for path in ("src/raw/RawNormalization.cpp", "src/raw/RawDecoder.cpp", "tests/raw_normalization_test.cpp"):
             plan = build.select_tests([path], RULES)
@@ -108,6 +121,20 @@ class SelectionTests(unittest.TestCase):
         self.assertFalse(plan["full"])
         self.assertIn("colorMixerNeutralProbe", plan["targets"])
         self.assertIn("color_mixer_analysis", plan["python"])
+
+    def test_running_build_executable_blocks_compilation(self):
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "Release"
+            output.mkdir()
+            (output / "appIPR.exe").write_bytes(b"")
+            (output / "iprGenerateTests.exe").write_bytes(b"")
+            listing = ('"System","4","Services","0","1 Ko"\n'
+                       '"appIPR.exe","1234","Console","1","300 000 Ko"\n')
+            self.assertEqual(build.running_build_executables(Path(directory), "Release", lambda: listing),
+                             ["appIPR.exe"])
+            self.assertEqual(build.running_build_executables(Path(directory), "Release",
+                                                             lambda: '"System","4"\n'), [])
+            self.assertEqual(build.running_build_executables(Path(directory), "Debug", lambda: listing), [])
 
     def test_full_guards(self):
         for paths in (["CMakeLists.txt"], ["src/editor/imageeditor.h"], ["src/new_component.cpp"],

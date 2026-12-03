@@ -1,0 +1,1016 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-11-19T13:11:23.041844+00:00",
+  "plan_sha256": "67acfe240ba36ae39e5ba08d0cf0f5cf0323248031abf36c14fbbcfb8e8989ca",
+  "manifest_sha256": "6ee993b24615df5c22c9874bfa6d02247354232b638e39a8d8346653bc81c328",
+  "checkpoint_sha256": "7402e0d864fa82708a20fbd15bc84245c2f26dff0eb43a4b5b93452deb34be69",
+  "model": {
+    "torch": "2.9.1+cpu",
+    "torchvision": "0.24.1+cpu",
+    "sam2": "1.0",
+    "config": "configs/sam2.1/sam2.1_hiera_t.yaml",
+    "config_sha256": "9eb1c5e9db577925464492ccbbf6810731bcbbde31325fb8d297d78c3eb5d9dc",
+    "predictor_source_sha256": "edd7281ec91bea1c5c9ee498b09c823b534fe31e36fc3dfbe7696e6d7a216bef",
+    "postprocessing": false,
+    "hole_and_sprinkle_area": 0
+  },
+  "code_sha256": {
+    "study_conv_segmentation_baselines.py": "ae39824be11b0db45985a7bfa5ce6f25833e12052ca960535957bdd2dd031981",
+    "conv_segmentation_data.py": "42d32dd5d7f2d458bba15a8f17ae86406b3f6d900cb25ffffe3ee95ab6002532",
+    "click_segmentation.py": "cc729144d4b1991c10e8b2d712b902a874cfed91c934557f653badf9ffe5ad23"
+  },
+  "records": [
+    {
+      "object_id": "217ac1f15e754dada36d635423078413",
+      "capture_id": "b8da9c4c0a215a5550e4cca0",
+      "leakage_group": "Canon EOS 60D|2025-07-12",
+      "source_sha256": "9313a2a6ad67d19b6e724c763e2fd29f171e9b03c1f8178d02001724aaf36a75",
+      "truth_sha256": "06c39516b9a91bc514995ffeee30a4faa82c1264bc1f72813060d8ebfffe0c12",
+      "mode": "luminance",
+      "metrics_512_letterbox": {
+        "iou": 0.7353078683388151,
+        "boundary_f": 0.09926347869792139,
+        "valid_pixels": 174592,
+        "boundary_radius_px": 2
+      },
+      "prediction_seconds": 0.20479039999190718,
+      "ranking": null,
+      "prediction": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\baselines-20261119T131040Z\\217ac1f15e754dada36d635423078413-luminance.npy",
+      "prediction_sha256": "a6966901fca0a1c71cb52e6396cb906d06e405811b581d27467bbb0bacb7f9b9"
+    },
+    {
+      "object_id": "217ac1f15e754dada36d635423078413",
+      "capture_id": "b8da9c4c0a215a5550e4cca0",
+      "leakage_group": "Canon EOS 60D|2025-07-12",
+      "source_sha256": "9313a2a6ad67d19b6e724c763e2fd29f171e9b03c1f8178d02001724aaf36a75",
+      "truth_sha256": "06c39516b9a91bc514995ffeee30a4faa82c1264bc1f72813060d8ebfffe0c12",
+      "mode": "color",
+      "metrics_512_letterbox": {
+        "iou": 0.35924657336436994,
+        "boundary_f": 0.4689390731129211,
+        "valid_pixels": 174592,
+        "boundary_radius_px": 2
+      },
+      "prediction_seconds": 0.38284370000474155,
+      "ranking": null,
+      "prediction": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\baselines-20261119T131040Z\\217ac1f15e754dada36d635423078413-color.npy",
+      "prediction_sha256": "6b10c8a385f9e6aa590f6c13d342e093cafe9b91eff95a671d428e1b85c48e0c"
+    },
+    {
+      "object_id": "217ac1f15e754dada36d635423078413",
+      "capture_id": "b8da9c4c0a215a5550e4cca0",
+      "leakage_group": "Canon EOS 60D|2025-07-12",
+      "source_sha256": "9313a2a6ad67d19b6e724c763e2fd29f171e9b03c1f8178d02001724aaf36a75",
+      "truth_sha256": "06c39516b9a91bc514995ffeee30a4faa82c1264bc1f72813060d8ebfffe0c12",
+      "mode": "combined",
+      "metrics_512_letterbox": {
+        "iou": 0.6693685547589829,
+        "boundary_f": 0.4361979166666667,
+        "valid_pixels": 174592,
+        "boundary_radius_px": 2
+      },
+      "prediction_seconds": 0.12539419997483492,
+      "ranking": null,
+      "prediction": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\baselines-20261119T131040Z\\217ac1f15e754dada36d635423078413-combined.npy",
+      "prediction_sha256": "7635854a056e95a652f1cc04e08f63b6295d21f20774a546a3ae4ffdf282bc5d"
+    },
+    {
+      "object_id": "217ac1f15e754dada36d635423078413",
+      "capture_id": "b8da9c4c0a215a5550e4cca0",
+      "leakage_group": "Canon EOS 60D|2025-07-12",
+      "source_sha256": "9313a2a6ad67d19b6e724c763e2fd29f171e9b03c1f8178d02001724aaf36a75",
+      "truth_sha256": "06c39516b9a91bc514995ffeee30a4faa82c1264bc1f72813060d8ebfffe0c12",
+      "mode": "sam21_tiny",
+      "metrics_512_letterbox": {
+        "iou": 0.9875913429976646,
+        "boundary_f": 0.9176817822006106,
+        "valid_pixels": 174592,
+        "boundary_radius_px": 2
+      },
+      "prediction_seconds": 0.180731900036335,
+      "ranking": {
+        "scores": [
+          0.8558405637741089,
+          0.7259473204612732,
+          0.898992121219635
+        ],
+        "selected_index": 2,
+        "policy": "highest internal score, never truth"
+      },
+      "prediction": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\baselines-20261119T131040Z\\217ac1f15e754dada36d635423078413-sam21_tiny.npy",
+      "prediction_sha256": "bccd62dbcdcfcc422811bcb71099f8d00aa99f36b771f6046a1dd1643f90edb6"
+    },
+    {
+      "object_id": "fcc2013564f94e37a39e92b1bbabc6c8",
+      "capture_id": "b8da9c4c0a215a5550e4cca0",
+      "leakage_group": "Canon EOS 60D|2025-07-12",
+      "source_sha256": "9313a2a6ad67d19b6e724c763e2fd29f171e9b03c1f8178d02001724aaf36a75",
+      "truth_sha256": "1f6d8283e2ef327b8c234abb14d694d6d8192f2e2e31313a9e1c39d032ae7f7c",
+      "mode": "luminance",
+      "metrics_512_letterbox": {
+        "iou": 0.24785770373152163,
+        "boundary_f": 0.0547053371611999,
+        "valid_pixels": 174592,
+        "boundary_radius_px": 2
+      },
+      "prediction_seconds": 0.4068900999845937,
+      "ranking": null,
+      "prediction": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\baselines-20261119T131040Z\\fcc2013564f94e37a39e92b1bbabc6c8-luminance.npy",
+      "prediction_sha256": "165f42b2e4ba0eb06e6173883ba5dfffa82702b8dbd8134481e80f0b2be101f5"
+    },
+    {
+      "object_id": "fcc2013564f94e37a39e92b1bbabc6c8",
+      "capture_id": "b8da9c4c0a215a5550e4cca0",
+      "leakage_group": "Canon EOS 60D|2025-07-12",
+      "source_sha256": "9313a2a6ad67d19b6e724c763e2fd29f171e9b03c1f8178d02001724aaf36a75",
+      "truth_sha256": "1f6d8283e2ef327b8c234abb14d694d6d8192f2e2e31313a9e1c39d032ae7f7c",
+      "mode": "color",
+      "metrics_512_letterbox": {
+        "iou": 0.2455038939333291,
+        "boundary_f": 0.18052973977695166,
+        "valid_pixels": 174592,
+        "boundary_radius_px": 2
+      },
+      "prediction_seconds": 0.400614200043492,
+      "ranking": null,
+      "prediction": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\baselines-20261119T131040Z\\fcc2013564f94e37a39e92b1bbabc6c8-color.npy",
+      "prediction_sha256": "dacaabf90a76854dc62df2efef6f3e562f73551494809446262e413b1db1305c"
+    },
+    {
+      "object_id": "fcc2013564f94e37a39e92b1bbabc6c8",
+      "capture_id": "b8da9c4c0a215a5550e4cca0",
+      "leakage_group": "Canon EOS 60D|2025-07-12",
+      "source_sha256": "9313a2a6ad67d19b6e724c763e2fd29f171e9b03c1f8178d02001724aaf36a75",
+      "truth_sha256": "1f6d8283e2ef327b8c234abb14d694d6d8192f2e2e31313a9e1c39d032ae7f7c",
+      "mode": "combined",
+      "metrics_512_letterbox": {
+        "iou": 0.2650532987611639,
+        "boundary_f": 0.1277183293061788,
+        "valid_pixels": 174592,
+        "boundary_radius_px": 2
+      },
+      "prediction_seconds": 0.4004276000196114,
+      "ranking": null,
+      "prediction": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\baselines-20261119T131040Z\\fcc2013564f94e37a39e92b1bbabc6c8-combined.npy",
+      "prediction_sha256": "e6004d5624307996bed4bc5225dbcd1ec5098fdb8ede5115b933a6a2d3e737bb"
+    },
+    {
+      "object_id": "fcc2013564f94e37a39e92b1bbabc6c8",
+      "capture_id": "b8da9c4c0a215a5550e4cca0",
+      "leakage_group": "Canon EOS 60D|2025-07-12",
+      "source_sha256": "9313a2a6ad67d19b6e724c763e2fd29f171e9b03c1f8178d02001724aaf36a75",
+      "truth_sha256": "1f6d8283e2ef327b8c234abb14d694d6d8192f2e2e31313a9e1c39d032ae7f7c",
+      "mode": "sam21_tiny",
+      "metrics_512_letterbox": {
+        "iou": 0.9446839864643598,
+        "boundary_f": 0.6434169789042089,
+        "valid_pixels": 174592,
+        "boundary_radius_px": 2
+      },
+      "prediction_seconds": 0.13577209995128214,
+      "ranking": {
+        "scores": [
+          0.38503602147102356,
+          0.9491634368896484,
+          0.9706494808197021
+        ],
+        "selected_index": 2,
+        "policy": "highest internal score, never truth"
+      },
+      "prediction": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\baselines-20261119T131040Z\\fcc2013564f94e37a39e92b1bbabc6c8-sam21_tiny.npy",
+      "prediction_sha256": "96bf199e7718fd09a8354f3e4851da673a690be9f504e1e1ada5e2835dc7f2cf"
+    },
+    {
+      "object_id": "0d39dd0bcfe54de4a24fa8e7c9a62959",
+      "capture_id": "8d05c5e6c0e8062034249d52",
+      "leakage_group": "Canon EOS R6 Mark III|2026-07-14",
+      "source_sha256": "ca62c0b92a0f4a2ff4826b76b619437154cafe7fc80e74f52672d3ea7e2f33e4",
+      "truth_sha256": "bd2d226a22dc2cab015f81b8a8166e609f384839fdd1ba149bad6990b400fa7d",
+      "mode": "luminance",
+      "metrics_512_letterbox": {
+        "iou": 0.03249986321606391,
+        "boundary_f": 0.09904323982831723,
+        "valid_pixels": 174592,
+        "boundary_radius_px": 2
+      },
+      "prediction_seconds": 0.042865300085395575,
+      "ranking": null,
+      "prediction": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\baselines-20261119T131040Z\\0d39dd0bcfe54de4a24fa8e7c9a62959-luminance.npy",
+      "prediction_sha256": "2381d4e3446495dd5a27a553f16e97de864e0f50661769ee713186a8f95375a4"
+    },
+    {
+      "object_id": "0d39dd0bcfe54de4a24fa8e7c9a62959",
+      "capture_id": "8d05c5e6c0e8062034249d52",
+      "leakage_group": "Canon EOS R6 Mark III|2026-07-14",
+      "source_sha256": "ca62c0b92a0f4a2ff4826b76b619437154cafe7fc80e74f52672d3ea7e2f33e4",
+      "truth_sha256": "bd2d226a22dc2cab015f81b8a8166e609f384839fdd1ba149bad6990b400fa7d",
+      "mode": "color",
+      "metrics_512_letterbox": {
+        "iou": 0.01641187050359712,
+        "boundary_f": 0.013670012748679603,
+        "valid_pixels": 174592,
+        "boundary_radius_px": 2
+      },
+      "prediction_seconds": 0.220239199930802,
+      "ranking": null,
+      "prediction": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\baselines-20261119T131040Z\\0d39dd0bcfe54de4a24fa8e7c9a62959-color.npy",
+      "prediction_sha256": "c205456a57a1b3f75dade13fa336ea41b925c79c730f46bd571da21ec1fa208f"
+    },
+    {
+      "object_id": "0d39dd0bcfe54de4a24fa8e7c9a62959",
+      "capture_id": "8d05c5e6c0e8062034249d52",
+      "leakage_group": "Canon EOS R6 Mark III|2026-07-14",
+      "source_sha256": "ca62c0b92a0f4a2ff4826b76b619437154cafe7fc80e74f52672d3ea7e2f33e4",
+      "truth_sha256": "bd2d226a22dc2cab015f81b8a8166e609f384839fdd1ba149bad6990b400fa7d",
+      "mode": "combined",
+      "metrics_512_letterbox": {
+        "iou": 0.03254616185414498,
+        "boundary_f": 0.09854454495969309,
+        "valid_pixels": 174592,
+        "boundary_radius_px": 2
+      },
+      "prediction_seconds": 0.06663909996859729,
+      "ranking": null,
+      "prediction": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\baselines-20261119T131040Z\\0d39dd0bcfe54de4a24fa8e7c9a62959-combined.npy",
+      "prediction_sha256": "dee525ae701a23b548ee3c2dedb2f0b6bf30ea18ccfc2f25b222f025fbec82dc"
+    },
+    {
+      "object_id": "0d39dd0bcfe54de4a24fa8e7c9a62959",
+      "capture_id": "8d05c5e6c0e8062034249d52",
+      "leakage_group": "Canon EOS R6 Mark III|2026-07-14",
+      "source_sha256": "ca62c0b92a0f4a2ff4826b76b619437154cafe7fc80e74f52672d3ea7e2f33e4",
+      "truth_sha256": "bd2d226a22dc2cab015f81b8a8166e609f384839fdd1ba149bad6990b400fa7d",
+      "mode": "sam21_tiny",
+      "metrics_512_letterbox": {
+        "iou": 0.928395061728395,
+        "boundary_f": 0.9719626168224299,
+        "valid_pixels": 174592,
+        "boundary_radius_px": 2
+      },
+      "prediction_seconds": 0.19284549995791167,
+      "ranking": {
+        "scores": [
+          0.7717262506484985,
+          0.3364902138710022,
+          0.6392950415611267
+        ],
+        "selected_index": 0,
+        "policy": "highest internal score, never truth"
+      },
+      "prediction": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\baselines-20261119T131040Z\\0d39dd0bcfe54de4a24fa8e7c9a62959-sam21_tiny.npy",
+      "prediction_sha256": "b9ff7968a1b6c867b1c190fe9bd15c1fc48939ee1d69d6dee5263c5beae51f84"
+    },
+    {
+      "object_id": "84faafc4fd7c4c46a2f9b97288f7ac9f",
+      "capture_id": "8d05c5e6c0e8062034249d52",
+      "leakage_group": "Canon EOS R6 Mark III|2026-07-14",
+      "source_sha256": "ca62c0b92a0f4a2ff4826b76b619437154cafe7fc80e74f52672d3ea7e2f33e4",
+      "truth_sha256": "0bc166d85ae145c0963a55399b9af8a3c7669fa6c62440da30cc9b4cd5c868ce",
+      "mode": "luminance",
+      "metrics_512_letterbox": {
+        "iou": 0.7739724277697829,
+        "boundary_f": 0.15465443244043214,
+        "valid_pixels": 174592,
+        "boundary_radius_px": 2
+      },
+      "prediction_seconds": 0.17533239990007132,
+      "ranking": null,
+      "prediction": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\baselines-20261119T131040Z\\84faafc4fd7c4c46a2f9b97288f7ac9f-luminance.npy",
+      "prediction_sha256": "b84893c2f49f81310948d584cdeac812ccec90f3ac7244bf7232c75453aeb72b"
+    },
+    {
+      "object_id": "84faafc4fd7c4c46a2f9b97288f7ac9f",
+      "capture_id": "8d05c5e6c0e8062034249d52",
+      "leakage_group": "Canon EOS R6 Mark III|2026-07-14",
+      "source_sha256": "ca62c0b92a0f4a2ff4826b76b619437154cafe7fc80e74f52672d3ea7e2f33e4",
+      "truth_sha256": "0bc166d85ae145c0963a55399b9af8a3c7669fa6c62440da30cc9b4cd5c868ce",
+      "mode": "color",
+      "metrics_512_letterbox": {
+        "iou": 0.9436935489055318,
+        "boundary_f": 0.4515810276679842,
+        "valid_pixels": 174592,
+        "boundary_radius_px": 2
+      },
+      "prediction_seconds": 0.24287839990574867,
+      "ranking": null,
+      "prediction": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\baselines-20261119T131040Z\\84faafc4fd7c4c46a2f9b97288f7ac9f-color.npy",
+      "prediction_sha256": "0d4cd563f5288bb09d6796a40e662e70cef7588460987eb3c2af17f1a934cca9"
+    },
+    {
+      "object_id": "84faafc4fd7c4c46a2f9b97288f7ac9f",
+      "capture_id": "8d05c5e6c0e8062034249d52",
+      "leakage_group": "Canon EOS R6 Mark III|2026-07-14",
+      "source_sha256": "ca62c0b92a0f4a2ff4826b76b619437154cafe7fc80e74f52672d3ea7e2f33e4",
+      "truth_sha256": "0bc166d85ae145c0963a55399b9af8a3c7669fa6c62440da30cc9b4cd5c868ce",
+      "mode": "combined",
+      "metrics_512_letterbox": {
+        "iou": 0.7739724277697829,
+        "boundary_f": 0.15465443244043214,
+        "valid_pixels": 174592,
+        "boundary_radius_px": 2
+      },
+      "prediction_seconds": 0.2437521000392735,
+      "ranking": null,
+      "prediction": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\baselines-20261119T131040Z\\84faafc4fd7c4c46a2f9b97288f7ac9f-combined.npy",
+      "prediction_sha256": "b84893c2f49f81310948d584cdeac812ccec90f3ac7244bf7232c75453aeb72b"
+    },
+    {
+      "object_id": "84faafc4fd7c4c46a2f9b97288f7ac9f",
+      "capture_id": "8d05c5e6c0e8062034249d52",
+      "leakage_group": "Canon EOS R6 Mark III|2026-07-14",
+      "source_sha256": "ca62c0b92a0f4a2ff4826b76b619437154cafe7fc80e74f52672d3ea7e2f33e4",
+      "truth_sha256": "0bc166d85ae145c0963a55399b9af8a3c7669fa6c62440da30cc9b4cd5c868ce",
+      "mode": "sam21_tiny",
+      "metrics_512_letterbox": {
+        "iou": 0.9471676103915041,
+        "boundary_f": 0.48095673102260944,
+        "valid_pixels": 174592,
+        "boundary_radius_px": 2
+      },
+      "prediction_seconds": 0.1615973999723792,
+      "ranking": {
+        "scores": [
+          0.9382196664810181,
+          0.918795645236969,
+          0.9915805459022522
+        ],
+        "selected_index": 2,
+        "policy": "highest internal score, never truth"
+      },
+      "prediction": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\baselines-20261119T131040Z\\84faafc4fd7c4c46a2f9b97288f7ac9f-sam21_tiny.npy",
+      "prediction_sha256": "2f452a11e8d4896876fce48876de92507de0664e33b92239f20979334aaa5bef"
+    },
+    {
+      "object_id": "2f1e3fba01a44e84a9c0bdd11021b3d7",
+      "capture_id": "4e63674a1877aefb76fc113f",
+      "leakage_group": "Canon EOS R6 Mark III|2026-08-23",
+      "source_sha256": "daaf915f84e848046ec44e1b73a42e6d148d482c3817c0cb68aaa2dfeeb804cc",
+      "truth_sha256": "a937652caf2aa78b2c76ace4a6d953420741c3cb8d025951275ca5441e6c88bb",
+      "mode": "luminance",
+      "metrics_512_letterbox": {
+        "iou": 0.16510811431571348,
+        "boundary_f": 0.06435633909940129,
+        "valid_pixels": 174592,
+        "boundary_radius_px": 2
+      },
+      "prediction_seconds": 0.05152839992661029,
+      "ranking": null,
+      "prediction": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\baselines-20261119T131040Z\\2f1e3fba01a44e84a9c0bdd11021b3d7-luminance.npy",
+      "prediction_sha256": "2ac496eab020f9457e6b0dadfdf34b7b4dca1a523c4a4c8bce3ba80fd6781268"
+    },
+    {
+      "object_id": "2f1e3fba01a44e84a9c0bdd11021b3d7",
+      "capture_id": "4e63674a1877aefb76fc113f",
+      "leakage_group": "Canon EOS R6 Mark III|2026-08-23",
+      "source_sha256": "daaf915f84e848046ec44e1b73a42e6d148d482c3817c0cb68aaa2dfeeb804cc",
+      "truth_sha256": "a937652caf2aa78b2c76ace4a6d953420741c3cb8d025951275ca5441e6c88bb",
+      "mode": "color",
+      "metrics_512_letterbox": {
+        "iou": 0.35699783432593396,
+        "boundary_f": 0.05528713166868023,
+        "valid_pixels": 174592,
+        "boundary_radius_px": 2
+      },
+      "prediction_seconds": 0.4985583999659866,
+      "ranking": null,
+      "prediction": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\baselines-20261119T131040Z\\2f1e3fba01a44e84a9c0bdd11021b3d7-color.npy",
+      "prediction_sha256": "6d41712c886a20426d226f3ab300cd1d6877b78e4395484b37252454677255d8"
+    },
+    {
+      "object_id": "2f1e3fba01a44e84a9c0bdd11021b3d7",
+      "capture_id": "4e63674a1877aefb76fc113f",
+      "leakage_group": "Canon EOS R6 Mark III|2026-08-23",
+      "source_sha256": "daaf915f84e848046ec44e1b73a42e6d148d482c3817c0cb68aaa2dfeeb804cc",
+      "truth_sha256": "a937652caf2aa78b2c76ace4a6d953420741c3cb8d025951275ca5441e6c88bb",
+      "mode": "combined",
+      "metrics_512_letterbox": {
+        "iou": 0.1438133674574269,
+        "boundary_f": 0.07189441253788323,
+        "valid_pixels": 174592,
+        "boundary_radius_px": 2
+      },
+      "prediction_seconds": 0.04075899999588728,
+      "ranking": null,
+      "prediction": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\baselines-20261119T131040Z\\2f1e3fba01a44e84a9c0bdd11021b3d7-combined.npy",
+      "prediction_sha256": "c8ad31ddd879718e0e7f769cfb7087e33ebd7257df75c24a65fab99d00d4ac0a"
+    },
+    {
+      "object_id": "2f1e3fba01a44e84a9c0bdd11021b3d7",
+      "capture_id": "4e63674a1877aefb76fc113f",
+      "leakage_group": "Canon EOS R6 Mark III|2026-08-23",
+      "source_sha256": "daaf915f84e848046ec44e1b73a42e6d148d482c3817c0cb68aaa2dfeeb804cc",
+      "truth_sha256": "a937652caf2aa78b2c76ace4a6d953420741c3cb8d025951275ca5441e6c88bb",
+      "mode": "sam21_tiny",
+      "metrics_512_letterbox": {
+        "iou": 0.9686897021386993,
+        "boundary_f": 0.8784727212581406,
+        "valid_pixels": 174592,
+        "boundary_radius_px": 2
+      },
+      "prediction_seconds": 0.16341879998799413,
+      "ranking": {
+        "scores": [
+          0.9439342617988586,
+          0.8971095681190491,
+          0.9541640877723694
+        ],
+        "selected_index": 2,
+        "policy": "highest internal score, never truth"
+      },
+      "prediction": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\baselines-20261119T131040Z\\2f1e3fba01a44e84a9c0bdd11021b3d7-sam21_tiny.npy",
+      "prediction_sha256": "6fd476ae61e48ba3403da5b4d343de45589356b5adf3a916304538c4effb8608"
+    },
+    {
+      "object_id": "5d2b5321773749fea7b1dc11d0812f6f",
+      "capture_id": "4e63674a1877aefb76fc113f",
+      "leakage_group": "Canon EOS R6 Mark III|2026-08-23",
+      "source_sha256": "daaf915f84e848046ec44e1b73a42e6d148d482c3817c0cb68aaa2dfeeb804cc",
+      "truth_sha256": "f47464767142407ab9125a2eccb0a80959bc73f240c315ed504311ca5a1d66b1",
+      "mode": "luminance",
+      "metrics_512_letterbox": {
+        "iou": 0.3400471046861041,
+        "boundary_f": 0.10043479798338908,
+        "valid_pixels": 174592,
+        "boundary_radius_px": 2
+      },
+      "prediction_seconds": 0.3457465999526903,
+      "ranking": null,
+      "prediction": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\baselines-20261119T131040Z\\5d2b5321773749fea7b1dc11d0812f6f-luminance.npy",
+      "prediction_sha256": "9be8a93e7ad809d0bddffd9b5a77a6f2435a7fe98c7ba61218e0907506d3d0e5"
+    },
+    {
+      "object_id": "5d2b5321773749fea7b1dc11d0812f6f",
+      "capture_id": "4e63674a1877aefb76fc113f",
+      "leakage_group": "Canon EOS R6 Mark III|2026-08-23",
+      "source_sha256": "daaf915f84e848046ec44e1b73a42e6d148d482c3817c0cb68aaa2dfeeb804cc",
+      "truth_sha256": "f47464767142407ab9125a2eccb0a80959bc73f240c315ed504311ca5a1d66b1",
+      "mode": "color",
+      "metrics_512_letterbox": {
+        "iou": 0.1319229869264968,
+        "boundary_f": 0.02816668533835022,
+        "valid_pixels": 174592,
+        "boundary_radius_px": 2
+      },
+      "prediction_seconds": 0.45102560007944703,
+      "ranking": null,
+      "prediction": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\baselines-20261119T131040Z\\5d2b5321773749fea7b1dc11d0812f6f-color.npy",
+      "prediction_sha256": "e18b19ac5a974be992e7c9c0de298813df35fa5fc14ab463be37ee8b85b68249"
+    },
+    {
+      "object_id": "5d2b5321773749fea7b1dc11d0812f6f",
+      "capture_id": "4e63674a1877aefb76fc113f",
+      "leakage_group": "Canon EOS R6 Mark III|2026-08-23",
+      "source_sha256": "daaf915f84e848046ec44e1b73a42e6d148d482c3817c0cb68aaa2dfeeb804cc",
+      "truth_sha256": "f47464767142407ab9125a2eccb0a80959bc73f240c315ed504311ca5a1d66b1",
+      "mode": "combined",
+      "metrics_512_letterbox": {
+        "iou": 0.34246778011572854,
+        "boundary_f": 0.09888314794092909,
+        "valid_pixels": 174592,
+        "boundary_radius_px": 2
+      },
+      "prediction_seconds": 0.302290300023742,
+      "ranking": null,
+      "prediction": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\baselines-20261119T131040Z\\5d2b5321773749fea7b1dc11d0812f6f-combined.npy",
+      "prediction_sha256": "a83a26188f7642d2016a1cb8e7757a6ebb1a9b39033214f38ed3be7478819982"
+    },
+    {
+      "object_id": "5d2b5321773749fea7b1dc11d0812f6f",
+      "capture_id": "4e63674a1877aefb76fc113f",
+      "leakage_group": "Canon EOS R6 Mark III|2026-08-23",
+      "source_sha256": "daaf915f84e848046ec44e1b73a42e6d148d482c3817c0cb68aaa2dfeeb804cc",
+      "truth_sha256": "f47464767142407ab9125a2eccb0a80959bc73f240c315ed504311ca5a1d66b1",
+      "mode": "sam21_tiny",
+      "metrics_512_letterbox": {
+        "iou": 0.9466924923154659,
+        "boundary_f": 0.9090176445448439,
+        "valid_pixels": 174592,
+        "boundary_radius_px": 2
+      },
+      "prediction_seconds": 0.14411450002808124,
+      "ranking": {
+        "scores": [
+          0.9245262145996094,
+          0.7388350367546082,
+          0.9072869420051575
+        ],
+        "selected_index": 0,
+        "policy": "highest internal score, never truth"
+      },
+      "prediction": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\baselines-20261119T131040Z\\5d2b5321773749fea7b1dc11d0812f6f-sam21_tiny.npy",
+      "prediction_sha256": "dfdb8e11c81195f4fe5d5d4bdd3bbf8e7a4c544164bcf58784f313ec16ac602a"
+    },
+    {
+      "object_id": "4f94db7a12a54b8898ff13effd14c791",
+      "capture_id": "77ad9056d3c6f68b159601cf",
+      "leakage_group": "Canon EOS R6 Mark III|2026-08-23",
+      "source_sha256": "f9acf20e9e816debc9b4bcdf3a8a1e14d0d8012d93f34b01f2f997c277ce12f9",
+      "truth_sha256": "6d8c13ef307b243fb0d3c1f24e4059ee2da3ab1620fb4645b595959f0aca5e1e",
+      "mode": "luminance",
+      "metrics_512_letterbox": {
+        "iou": 0.15824893825547207,
+        "boundary_f": 0.15629890935437016,
+        "valid_pixels": 174592,
+        "boundary_radius_px": 2
+      },
+      "prediction_seconds": 0.5469348999904469,
+      "ranking": null,
+      "prediction": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\baselines-20261119T131040Z\\4f94db7a12a54b8898ff13effd14c791-luminance.npy",
+      "prediction_sha256": "9a13616104975ec459b8b410b72e09330ccd48f745a759487dab4f3b20e742e6"
+    },
+    {
+      "object_id": "4f94db7a12a54b8898ff13effd14c791",
+      "capture_id": "77ad9056d3c6f68b159601cf",
+      "leakage_group": "Canon EOS R6 Mark III|2026-08-23",
+      "source_sha256": "f9acf20e9e816debc9b4bcdf3a8a1e14d0d8012d93f34b01f2f997c277ce12f9",
+      "truth_sha256": "6d8c13ef307b243fb0d3c1f24e4059ee2da3ab1620fb4645b595959f0aca5e1e",
+      "mode": "color",
+      "metrics_512_letterbox": {
+        "iou": 0.14872486670520974,
+        "boundary_f": 0.14671940695774774,
+        "valid_pixels": 174592,
+        "boundary_radius_px": 2
+      },
+      "prediction_seconds": 0.42639370006509125,
+      "ranking": null,
+      "prediction": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\baselines-20261119T131040Z\\4f94db7a12a54b8898ff13effd14c791-color.npy",
+      "prediction_sha256": "c054d8573c7f755b3a3c675d8a84323501c33eeaba2ece9d97cbc6314ccce314"
+    },
+    {
+      "object_id": "4f94db7a12a54b8898ff13effd14c791",
+      "capture_id": "77ad9056d3c6f68b159601cf",
+      "leakage_group": "Canon EOS R6 Mark III|2026-08-23",
+      "source_sha256": "f9acf20e9e816debc9b4bcdf3a8a1e14d0d8012d93f34b01f2f997c277ce12f9",
+      "truth_sha256": "6d8c13ef307b243fb0d3c1f24e4059ee2da3ab1620fb4645b595959f0aca5e1e",
+      "mode": "combined",
+      "metrics_512_letterbox": {
+        "iou": 0.18858832738975384,
+        "boundary_f": 0.23525529706089449,
+        "valid_pixels": 174592,
+        "boundary_radius_px": 2
+      },
+      "prediction_seconds": 0.27406309999059886,
+      "ranking": null,
+      "prediction": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\baselines-20261119T131040Z\\4f94db7a12a54b8898ff13effd14c791-combined.npy",
+      "prediction_sha256": "241400226fec59e80b37273016c5ad4b469f92bc2c090830ab743dca6847e21d"
+    },
+    {
+      "object_id": "4f94db7a12a54b8898ff13effd14c791",
+      "capture_id": "77ad9056d3c6f68b159601cf",
+      "leakage_group": "Canon EOS R6 Mark III|2026-08-23",
+      "source_sha256": "f9acf20e9e816debc9b4bcdf3a8a1e14d0d8012d93f34b01f2f997c277ce12f9",
+      "truth_sha256": "6d8c13ef307b243fb0d3c1f24e4059ee2da3ab1620fb4645b595959f0aca5e1e",
+      "mode": "sam21_tiny",
+      "metrics_512_letterbox": {
+        "iou": 0.9354002026342452,
+        "boundary_f": 0.8520338026343153,
+        "valid_pixels": 174592,
+        "boundary_radius_px": 2
+      },
+      "prediction_seconds": 0.1817283999407664,
+      "ranking": {
+        "scores": [
+          0.9215480089187622,
+          0.807638943195343,
+          0.9076838493347168
+        ],
+        "selected_index": 0,
+        "policy": "highest internal score, never truth"
+      },
+      "prediction": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\baselines-20261119T131040Z\\4f94db7a12a54b8898ff13effd14c791-sam21_tiny.npy",
+      "prediction_sha256": "1282af4e60b9af8cbd5fec01ffa7105062483690426e18bbc7f707dacb745ae5"
+    },
+    {
+      "object_id": "5fea99a528144d0fb14f1c0bf89a4ce7",
+      "capture_id": "77ad9056d3c6f68b159601cf",
+      "leakage_group": "Canon EOS R6 Mark III|2026-08-23",
+      "source_sha256": "f9acf20e9e816debc9b4bcdf3a8a1e14d0d8012d93f34b01f2f997c277ce12f9",
+      "truth_sha256": "0657f59fab0476db14864faa30f459b9a36f218a18a3ee9e7bae50d246939f3f",
+      "mode": "luminance",
+      "metrics_512_letterbox": {
+        "iou": 0.3719992556293034,
+        "boundary_f": 0.16956216499325807,
+        "valid_pixels": 174592,
+        "boundary_radius_px": 2
+      },
+      "prediction_seconds": 0.03922739997506142,
+      "ranking": null,
+      "prediction": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\baselines-20261119T131040Z\\5fea99a528144d0fb14f1c0bf89a4ce7-luminance.npy",
+      "prediction_sha256": "de8edfb35c85f6dbadfbe47319084e2130f11ffdf8671585969b0eb47a534155"
+    },
+    {
+      "object_id": "5fea99a528144d0fb14f1c0bf89a4ce7",
+      "capture_id": "77ad9056d3c6f68b159601cf",
+      "leakage_group": "Canon EOS R6 Mark III|2026-08-23",
+      "source_sha256": "f9acf20e9e816debc9b4bcdf3a8a1e14d0d8012d93f34b01f2f997c277ce12f9",
+      "truth_sha256": "0657f59fab0476db14864faa30f459b9a36f218a18a3ee9e7bae50d246939f3f",
+      "mode": "color",
+      "metrics_512_letterbox": {
+        "iou": 0.8694898106662813,
+        "boundary_f": 0.7710729104919977,
+        "valid_pixels": 174592,
+        "boundary_radius_px": 2
+      },
+      "prediction_seconds": 0.04432099999394268,
+      "ranking": null,
+      "prediction": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\baselines-20261119T131040Z\\5fea99a528144d0fb14f1c0bf89a4ce7-color.npy",
+      "prediction_sha256": "de0e90149595c311912ed564dc78a1752f53963a28a3e321edfae388b736ca2a"
+    },
+    {
+      "object_id": "5fea99a528144d0fb14f1c0bf89a4ce7",
+      "capture_id": "77ad9056d3c6f68b159601cf",
+      "leakage_group": "Canon EOS R6 Mark III|2026-08-23",
+      "source_sha256": "f9acf20e9e816debc9b4bcdf3a8a1e14d0d8012d93f34b01f2f997c277ce12f9",
+      "truth_sha256": "0657f59fab0476db14864faa30f459b9a36f218a18a3ee9e7bae50d246939f3f",
+      "mode": "combined",
+      "metrics_512_letterbox": {
+        "iou": 0.862223507300853,
+        "boundary_f": 0.7480834337665715,
+        "valid_pixels": 174592,
+        "boundary_radius_px": 2
+      },
+      "prediction_seconds": 0.039435099926777184,
+      "ranking": null,
+      "prediction": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\baselines-20261119T131040Z\\5fea99a528144d0fb14f1c0bf89a4ce7-combined.npy",
+      "prediction_sha256": "1212b1ab9b3c496b94bca3c395b36db960a6ad9f230fa25e0be697adf8c3b4c6"
+    },
+    {
+      "object_id": "5fea99a528144d0fb14f1c0bf89a4ce7",
+      "capture_id": "77ad9056d3c6f68b159601cf",
+      "leakage_group": "Canon EOS R6 Mark III|2026-08-23",
+      "source_sha256": "f9acf20e9e816debc9b4bcdf3a8a1e14d0d8012d93f34b01f2f997c277ce12f9",
+      "truth_sha256": "0657f59fab0476db14864faa30f459b9a36f218a18a3ee9e7bae50d246939f3f",
+      "mode": "sam21_tiny",
+      "metrics_512_letterbox": {
+        "iou": 0.9525119444042276,
+        "boundary_f": 0.9583541159447486,
+        "valid_pixels": 174592,
+        "boundary_radius_px": 2
+      },
+      "prediction_seconds": 0.15252600004896522,
+      "ranking": {
+        "scores": [
+          0.2730101943016052,
+          0.9761649370193481,
+          0.9508093595504761
+        ],
+        "selected_index": 1,
+        "policy": "highest internal score, never truth"
+      },
+      "prediction": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\baselines-20261119T131040Z\\5fea99a528144d0fb14f1c0bf89a4ce7-sam21_tiny.npy",
+      "prediction_sha256": "3299af3ff451735d72c63b3e329ee9f971101bc7fbbfa44dc2fe144638bd1903"
+    },
+    {
+      "object_id": "39ea193ae8b64449b15daf533c9bdb2b",
+      "capture_id": "6f63f25f1558390a6a449e25",
+      "leakage_group": "Canon EOS R6 Mark III|2026-07-21",
+      "source_sha256": "fe9c2bd7077a46bf65d6b60a5cd334dc40d7c7eb49ce626f5d7c5ab5250977bd",
+      "truth_sha256": "0a2f2ae50c83b6399092239f17d9a50f9a8da71443a7d1650bb24c4f58d86561",
+      "mode": "luminance",
+      "metrics_512_letterbox": {
+        "iou": 0.15225225225225225,
+        "boundary_f": 0.20675164588877995,
+        "valid_pixels": 174592,
+        "boundary_radius_px": 2
+      },
+      "prediction_seconds": 0.017461599898524582,
+      "ranking": null,
+      "prediction": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\baselines-20261119T131040Z\\39ea193ae8b64449b15daf533c9bdb2b-luminance.npy",
+      "prediction_sha256": "f9407493b5888cb618ac23220a6437c7039ed5a28285a41f9f710f4eb31710d3"
+    },
+    {
+      "object_id": "39ea193ae8b64449b15daf533c9bdb2b",
+      "capture_id": "6f63f25f1558390a6a449e25",
+      "leakage_group": "Canon EOS R6 Mark III|2026-07-21",
+      "source_sha256": "fe9c2bd7077a46bf65d6b60a5cd334dc40d7c7eb49ce626f5d7c5ab5250977bd",
+      "truth_sha256": "0a2f2ae50c83b6399092239f17d9a50f9a8da71443a7d1650bb24c4f58d86561",
+      "mode": "color",
+      "metrics_512_letterbox": {
+        "iou": 0.1798258781146803,
+        "boundary_f": 0.19354838709677422,
+        "valid_pixels": 174592,
+        "boundary_radius_px": 2
+      },
+      "prediction_seconds": 0.018390499986708164,
+      "ranking": null,
+      "prediction": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\baselines-20261119T131040Z\\39ea193ae8b64449b15daf533c9bdb2b-color.npy",
+      "prediction_sha256": "8db91884ebb4e9e0c8d54d13f449f98460646613b74310734b27a83cd0ed5383"
+    },
+    {
+      "object_id": "39ea193ae8b64449b15daf533c9bdb2b",
+      "capture_id": "6f63f25f1558390a6a449e25",
+      "leakage_group": "Canon EOS R6 Mark III|2026-07-21",
+      "source_sha256": "fe9c2bd7077a46bf65d6b60a5cd334dc40d7c7eb49ce626f5d7c5ab5250977bd",
+      "truth_sha256": "0a2f2ae50c83b6399092239f17d9a50f9a8da71443a7d1650bb24c4f58d86561",
+      "mode": "combined",
+      "metrics_512_letterbox": {
+        "iou": 0.14624624624624624,
+        "boundary_f": 0.18110101183330476,
+        "valid_pixels": 174592,
+        "boundary_radius_px": 2
+      },
+      "prediction_seconds": 0.019190100021660328,
+      "ranking": null,
+      "prediction": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\baselines-20261119T131040Z\\39ea193ae8b64449b15daf533c9bdb2b-combined.npy",
+      "prediction_sha256": "5ef04ad8887bd84ead64d1b4ee41f26ba653a3278a602c6161d1b7c190f8e058"
+    },
+    {
+      "object_id": "39ea193ae8b64449b15daf533c9bdb2b",
+      "capture_id": "6f63f25f1558390a6a449e25",
+      "leakage_group": "Canon EOS R6 Mark III|2026-07-21",
+      "source_sha256": "fe9c2bd7077a46bf65d6b60a5cd334dc40d7c7eb49ce626f5d7c5ab5250977bd",
+      "truth_sha256": "0a2f2ae50c83b6399092239f17d9a50f9a8da71443a7d1650bb24c4f58d86561",
+      "mode": "sam21_tiny",
+      "metrics_512_letterbox": {
+        "iou": 0.9868499701135685,
+        "boundary_f": 1.0,
+        "valid_pixels": 174592,
+        "boundary_radius_px": 2
+      },
+      "prediction_seconds": 0.16232989996206015,
+      "ranking": {
+        "scores": [
+          0.07430598884820938,
+          0.9744958877563477,
+          0.9230464100837708
+        ],
+        "selected_index": 1,
+        "policy": "highest internal score, never truth"
+      },
+      "prediction": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\baselines-20261119T131040Z\\39ea193ae8b64449b15daf533c9bdb2b-sam21_tiny.npy",
+      "prediction_sha256": "aeb6d203d5ddea5f0ec98082a2e3910ece55b6d9d1ae2d157a3d973bdd7aedda"
+    },
+    {
+      "object_id": "ba150247606548c2a710ff853abd5554",
+      "capture_id": "6f63f25f1558390a6a449e25",
+      "leakage_group": "Canon EOS R6 Mark III|2026-07-21",
+      "source_sha256": "fe9c2bd7077a46bf65d6b60a5cd334dc40d7c7eb49ce626f5d7c5ab5250977bd",
+      "truth_sha256": "6f6a913c4dcc4c12c16d47857b3a24ddfe973587a62f3e883fd37cf8781a0e6b",
+      "mode": "luminance",
+      "metrics_512_letterbox": {
+        "iou": 0.007014809041309431,
+        "boundary_f": 0,
+        "valid_pixels": 174592,
+        "boundary_radius_px": 2
+      },
+      "prediction_seconds": 0.013834199984557927,
+      "ranking": null,
+      "prediction": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\baselines-20261119T131040Z\\ba150247606548c2a710ff853abd5554-luminance.npy",
+      "prediction_sha256": "3fa6894a4f6ea090dc54c7ef7a212f6feb6f4a016456892f6f8c44a622be60c0"
+    },
+    {
+      "object_id": "ba150247606548c2a710ff853abd5554",
+      "capture_id": "6f63f25f1558390a6a449e25",
+      "leakage_group": "Canon EOS R6 Mark III|2026-07-21",
+      "source_sha256": "fe9c2bd7077a46bf65d6b60a5cd334dc40d7c7eb49ce626f5d7c5ab5250977bd",
+      "truth_sha256": "6f6a913c4dcc4c12c16d47857b3a24ddfe973587a62f3e883fd37cf8781a0e6b",
+      "mode": "color",
+      "metrics_512_letterbox": {
+        "iou": 0.10987324038124763,
+        "boundary_f": 0.13183597883406475,
+        "valid_pixels": 174592,
+        "boundary_radius_px": 2
+      },
+      "prediction_seconds": 0.3711022000061348,
+      "ranking": null,
+      "prediction": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\baselines-20261119T131040Z\\ba150247606548c2a710ff853abd5554-color.npy",
+      "prediction_sha256": "e090c151c73b73ea52b22508b889f8515f772deda0316b786cc9bd6a8a3d4cb4"
+    },
+    {
+      "object_id": "ba150247606548c2a710ff853abd5554",
+      "capture_id": "6f63f25f1558390a6a449e25",
+      "leakage_group": "Canon EOS R6 Mark III|2026-07-21",
+      "source_sha256": "fe9c2bd7077a46bf65d6b60a5cd334dc40d7c7eb49ce626f5d7c5ab5250977bd",
+      "truth_sha256": "6f6a913c4dcc4c12c16d47857b3a24ddfe973587a62f3e883fd37cf8781a0e6b",
+      "mode": "combined",
+      "metrics_512_letterbox": {
+        "iou": 0.007014809041309431,
+        "boundary_f": 0,
+        "valid_pixels": 174592,
+        "boundary_radius_px": 2
+      },
+      "prediction_seconds": 0.02071720000822097,
+      "ranking": null,
+      "prediction": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\baselines-20261119T131040Z\\ba150247606548c2a710ff853abd5554-combined.npy",
+      "prediction_sha256": "3fa6894a4f6ea090dc54c7ef7a212f6feb6f4a016456892f6f8c44a622be60c0"
+    },
+    {
+      "object_id": "ba150247606548c2a710ff853abd5554",
+      "capture_id": "6f63f25f1558390a6a449e25",
+      "leakage_group": "Canon EOS R6 Mark III|2026-07-21",
+      "source_sha256": "fe9c2bd7077a46bf65d6b60a5cd334dc40d7c7eb49ce626f5d7c5ab5250977bd",
+      "truth_sha256": "6f6a913c4dcc4c12c16d47857b3a24ddfe973587a62f3e883fd37cf8781a0e6b",
+      "mode": "sam21_tiny",
+      "metrics_512_letterbox": {
+        "iou": 0.19924541861300754,
+        "boundary_f": 0.19990853857712157,
+        "valid_pixels": 174592,
+        "boundary_radius_px": 2
+      },
+      "prediction_seconds": 0.15623429999686778,
+      "ranking": {
+        "scores": [
+          0.19532030820846558,
+          0.9657096862792969,
+          0.890850841999054
+        ],
+        "selected_index": 1,
+        "policy": "highest internal score, never truth"
+      },
+      "prediction": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\baselines-20261119T131040Z\\ba150247606548c2a710ff853abd5554-sam21_tiny.npy",
+      "prediction_sha256": "20a3fe48dd5f2543331b655cb98c527ffa1790fbe168cee6e3e6d06ef2b5c66b"
+    },
+    {
+      "object_id": "c25a3f4d1f4a48c7b71cd046419c67ec",
+      "capture_id": "6f63f25f1558390a6a449e25",
+      "leakage_group": "Canon EOS R6 Mark III|2026-07-21",
+      "source_sha256": "fe9c2bd7077a46bf65d6b60a5cd334dc40d7c7eb49ce626f5d7c5ab5250977bd",
+      "truth_sha256": "dfcae2a8cf34e106ed54d4e76a3dfbdd41508542a16ab5b27e5173386b57a1fa",
+      "mode": "luminance",
+      "metrics_512_letterbox": {
+        "iou": 0.04080621179580373,
+        "boundary_f": 0.10713235079075352,
+        "valid_pixels": 174592,
+        "boundary_radius_px": 2
+      },
+      "prediction_seconds": 0.30970440001692623,
+      "ranking": null,
+      "prediction": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\baselines-20261119T131040Z\\c25a3f4d1f4a48c7b71cd046419c67ec-luminance.npy",
+      "prediction_sha256": "62184af9ed8295a1c9c52c17eb4503d55a939f1f4bc83036982f83010313a83f"
+    },
+    {
+      "object_id": "c25a3f4d1f4a48c7b71cd046419c67ec",
+      "capture_id": "6f63f25f1558390a6a449e25",
+      "leakage_group": "Canon EOS R6 Mark III|2026-07-21",
+      "source_sha256": "fe9c2bd7077a46bf65d6b60a5cd334dc40d7c7eb49ce626f5d7c5ab5250977bd",
+      "truth_sha256": "dfcae2a8cf34e106ed54d4e76a3dfbdd41508542a16ab5b27e5173386b57a1fa",
+      "mode": "color",
+      "metrics_512_letterbox": {
+        "iou": 0.03407611113357868,
+        "boundary_f": 0.07437550939000596,
+        "valid_pixels": 174592,
+        "boundary_radius_px": 2
+      },
+      "prediction_seconds": 0.36272779991850257,
+      "ranking": null,
+      "prediction": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\baselines-20261119T131040Z\\c25a3f4d1f4a48c7b71cd046419c67ec-color.npy",
+      "prediction_sha256": "eb2cb5f096f51fe87dea291fc42bc6534d822fb2ba66c5d526759f5566881df1"
+    },
+    {
+      "object_id": "c25a3f4d1f4a48c7b71cd046419c67ec",
+      "capture_id": "6f63f25f1558390a6a449e25",
+      "leakage_group": "Canon EOS R6 Mark III|2026-07-21",
+      "source_sha256": "fe9c2bd7077a46bf65d6b60a5cd334dc40d7c7eb49ce626f5d7c5ab5250977bd",
+      "truth_sha256": "dfcae2a8cf34e106ed54d4e76a3dfbdd41508542a16ab5b27e5173386b57a1fa",
+      "mode": "combined",
+      "metrics_512_letterbox": {
+        "iou": 0.0421474569588645,
+        "boundary_f": 0.11153044555849716,
+        "valid_pixels": 174592,
+        "boundary_radius_px": 2
+      },
+      "prediction_seconds": 0.3039106000214815,
+      "ranking": null,
+      "prediction": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\baselines-20261119T131040Z\\c25a3f4d1f4a48c7b71cd046419c67ec-combined.npy",
+      "prediction_sha256": "4ef104e6f1d10a01542ed99909cff9a5b04674bec8ba5ae88ba7a1bd38a68fb6"
+    },
+    {
+      "object_id": "c25a3f4d1f4a48c7b71cd046419c67ec",
+      "capture_id": "6f63f25f1558390a6a449e25",
+      "leakage_group": "Canon EOS R6 Mark III|2026-07-21",
+      "source_sha256": "fe9c2bd7077a46bf65d6b60a5cd334dc40d7c7eb49ce626f5d7c5ab5250977bd",
+      "truth_sha256": "dfcae2a8cf34e106ed54d4e76a3dfbdd41508542a16ab5b27e5173386b57a1fa",
+      "mode": "sam21_tiny",
+      "metrics_512_letterbox": {
+        "iou": 0.921345760400091,
+        "boundary_f": 0.9314381395905126,
+        "valid_pixels": 174592,
+        "boundary_radius_px": 2
+      },
+      "prediction_seconds": 0.1649087000405416,
+      "ranking": {
+        "scores": [
+          0.07624660432338715,
+          0.61297607421875,
+          0.9624747037887573
+        ],
+        "selected_index": 2,
+        "policy": "highest internal score, never truth"
+      },
+      "prediction": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\baselines-20261119T131040Z\\c25a3f4d1f4a48c7b71cd046419c67ec-sam21_tiny.npy",
+      "prediction_sha256": "1c8fc5f82bf366bd3814e62434c2d676b0bc261ae74cf678c66b8399a4d0a627"
+    },
+    {
+      "object_id": "ed6daeb1af2043fcae0054604635aee7",
+      "capture_id": "6f63f25f1558390a6a449e25",
+      "leakage_group": "Canon EOS R6 Mark III|2026-07-21",
+      "source_sha256": "fe9c2bd7077a46bf65d6b60a5cd334dc40d7c7eb49ce626f5d7c5ab5250977bd",
+      "truth_sha256": "bcf6c2b4fb174c3237c7acc1dfd480458bc8bb628b26be379f392ad24bc33989",
+      "mode": "luminance",
+      "metrics_512_letterbox": {
+        "iou": 0.13959390862944163,
+        "boundary_f": 0.27432561934853356,
+        "valid_pixels": 174592,
+        "boundary_radius_px": 2
+      },
+      "prediction_seconds": 0.02098260005004704,
+      "ranking": null,
+      "prediction": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\baselines-20261119T131040Z\\ed6daeb1af2043fcae0054604635aee7-luminance.npy",
+      "prediction_sha256": "ece45c6cfad185e5d450463e4283b04160d956b89e57ab54c6bc0f3eb22a66a4"
+    },
+    {
+      "object_id": "ed6daeb1af2043fcae0054604635aee7",
+      "capture_id": "6f63f25f1558390a6a449e25",
+      "leakage_group": "Canon EOS R6 Mark III|2026-07-21",
+      "source_sha256": "fe9c2bd7077a46bf65d6b60a5cd334dc40d7c7eb49ce626f5d7c5ab5250977bd",
+      "truth_sha256": "bcf6c2b4fb174c3237c7acc1dfd480458bc8bb628b26be379f392ad24bc33989",
+      "mode": "color",
+      "metrics_512_letterbox": {
+        "iou": 0.1326762699014405,
+        "boundary_f": 0.2085308056872038,
+        "valid_pixels": 174592,
+        "boundary_radius_px": 2
+      },
+      "prediction_seconds": 0.019942800048738718,
+      "ranking": null,
+      "prediction": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\baselines-20261119T131040Z\\ed6daeb1af2043fcae0054604635aee7-color.npy",
+      "prediction_sha256": "d2a92fd41d19c8195f1aa58e280670fe09877c1b6858afeb32e170136c7ce30f"
+    },
+    {
+      "object_id": "ed6daeb1af2043fcae0054604635aee7",
+      "capture_id": "6f63f25f1558390a6a449e25",
+      "leakage_group": "Canon EOS R6 Mark III|2026-07-21",
+      "source_sha256": "fe9c2bd7077a46bf65d6b60a5cd334dc40d7c7eb49ce626f5d7c5ab5250977bd",
+      "truth_sha256": "bcf6c2b4fb174c3237c7acc1dfd480458bc8bb628b26be379f392ad24bc33989",
+      "mode": "combined",
+      "metrics_512_letterbox": {
+        "iou": 0.12282031842304776,
+        "boundary_f": 0.19603960396039605,
+        "valid_pixels": 174592,
+        "boundary_radius_px": 2
+      },
+      "prediction_seconds": 0.02429229998961091,
+      "ranking": null,
+      "prediction": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\baselines-20261119T131040Z\\ed6daeb1af2043fcae0054604635aee7-combined.npy",
+      "prediction_sha256": "1ed91aed922abe85eddcc888af1db9db438fabe9b02667b83c9a365665528ea8"
+    },
+    {
+      "object_id": "ed6daeb1af2043fcae0054604635aee7",
+      "capture_id": "6f63f25f1558390a6a449e25",
+      "leakage_group": "Canon EOS R6 Mark III|2026-07-21",
+      "source_sha256": "fe9c2bd7077a46bf65d6b60a5cd334dc40d7c7eb49ce626f5d7c5ab5250977bd",
+      "truth_sha256": "bcf6c2b4fb174c3237c7acc1dfd480458bc8bb628b26be379f392ad24bc33989",
+      "mode": "sam21_tiny",
+      "metrics_512_letterbox": {
+        "iou": 0.9775280898876404,
+        "boundary_f": 1.0,
+        "valid_pixels": 174592,
+        "boundary_radius_px": 2
+      },
+      "prediction_seconds": 0.14535150001756847,
+      "ranking": {
+        "scores": [
+          0.04172005131840706,
+          0.9712423086166382,
+          0.2829848825931549
+        ],
+        "selected_index": 1,
+        "policy": "highest internal score, never truth"
+      },
+      "prediction": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\baselines-20261119T131040Z\\ed6daeb1af2043fcae0054604635aee7-sam21_tiny.npy",
+      "prediction_sha256": "844354d4c25afd594f420df04f404f0b0554b6404755498eb55ccc8a5ac39730"
+    }
+  ],
+  "encodings": [
+    {
+      "source_sha256": "9313a2a6ad67d19b6e724c763e2fd29f171e9b03c1f8178d02001724aaf36a75",
+      "prepare_seconds": 4.068512099911459
+    },
+    {
+      "source_sha256": "ca62c0b92a0f4a2ff4826b76b619437154cafe7fc80e74f52672d3ea7e2f33e4",
+      "prepare_seconds": 4.0174574999837205
+    },
+    {
+      "source_sha256": "daaf915f84e848046ec44e1b73a42e6d148d482c3817c0cb68aaa2dfeeb804cc",
+      "prepare_seconds": 3.663238100009039
+    },
+    {
+      "source_sha256": "f9acf20e9e816debc9b4bcdf3a8a1e14d0d8012d93f34b01f2f997c277ce12f9",
+      "prepare_seconds": 3.6333114999579266
+    },
+    {
+      "source_sha256": "fe9c2bd7077a46bf65d6b60a5cd334dc40d7c7eb49ce626f5d7c5ab5250977bd",
+      "prepare_seconds": 3.696742199943401
+    }
+  ],
+  "wall_seconds": 40.304866199963726,
+  "peak_process_wset_bytes": 1722245120,
+  "training_started": false,
+  "final_test_opened": false,
+  "limits": [
+    "512 letterbox metrics, not native; unknown pixels excluded",
+    "Padding is black in inputs for every method, unknown in metrics",
+    "Frozen range thresholds .08/.12; no threshold or model tuning",
+    "Small exploratory validation set, not broad generalization evidence"
+  ]
+}

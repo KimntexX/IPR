@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "created_utc": "20261122T164621Z",
+  "inputs": {
+    "docs\\validation\\raw\\b5-guided-cutout-boundary-plan-v001-20261122T162651Z.json": "9fcd9cd724103f187328c56dc9bd0c6a48254d66548bea176b9836baa7f838dd",
+    "docs\\validation\\raw\\b5-guided-cutout-boundary-result-v001-20261122T162651Z.json": "0f23a1de8ac61576bd5dba3ab8dbf6503ac3bfa7595266efaa5ff955b956bf79",
+    "docs\\validation\\raw\\b5-guided-cutout-adaptation-result-v001-20261122T163123Z.json": "8ae3039220a887861667ed7809c6da4c7db178e568a51d6b26febc62d0afa857",
+    "docs\\validation\\raw\\b5-guided-cutout-adaptation-plan-v001-20261122T163123Z.json": "1adc2b53f35f90be214593418a5f784cb33a0cd01dc9da94b60377a9fd5c92f5",
+    "docs\\validation\\raw\\b5-guided-cutout-user-gestures-result-v001-20261122T153915Z.json": "ca278701e982b8a0dfc613490fb35c0dba68d977ad017ca6d82eb3cc7e2ca5fb",
+    "tests\\study_guided_cutout_abstention.py": "38a430f9787822740933fe561aec6a9aa00a80ea4bb6b74308fc8b78266e0e4a",
+    "tests\\study_guided_cutout_boundary.py": "b339c21ccf5882706c9e6282f78c6cde691223706b3f29ace39dec3b8991595a",
+    "tests\\study_guided_cutout_cnn.py": "7772b17428ed9bb13ef1a3e1385a0d4ed3e62aa2eae5b9264f4ccb1c4b7d5a46",
+    "tests\\guided_cutout_cnn.py": "26ff4a42aaa9de180f3736f327feb8f68623530e2ffa9dbb17259a83cbc0ac60",
+    "tests\\compare_guided_cutout_checkpoints.py": "607627513d2eb51670198cc581045b49d8e7007b820b0c641925277f752f52ed",
+    "tests\\export_guided_cutout_user_guides.py": "7f0c175eb6761229b5cf13eccc0de0437718fb76a1ac1e274296d98990cc64cf"
+  },
+  "checkpoint": {
+    "path": "build-patch_detection\\guided-cutout-adaptation-20261122T163123Z\\step-512.pt",
+    "sha256": "da0af57d1cbcf10f8395fa26d28d3c06947c1b4e1493eb77e445fe6a804be346",
+    "step": 512
+  },
+  "training_plan": "docs\\validation\\raw\\b5-guided-cutout-boundary-plan-v001-20261122T162651Z.json",
+  "boundary_result": "docs\\validation\\raw\\b5-guided-cutout-boundary-result-v001-20261122T162651Z.json",
+  "adaptation_result": "docs\\validation\\raw\\b5-guided-cutout-adaptation-result-v001-20261122T163123Z.json",
+  "validation_gestures": "docs\\validation\\raw\\b5-guided-cutout-user-gestures-result-v001-20261122T153915Z.json",
+  "width_native_px": 4,
+  "logit_thresholds": [
+    0.0,
+    0.5,
+    1.0,
+    2.0
+  ],
+  "material_iou_delta": 0.0025,
+  "min_material_training_improvements": 2,
+  "calibration": "Pick from training only; prefer fewer material regressions, then more material gains, then median paired IoU.",
+  "validation_success": "Require fewer material regressions than ungated CNN, at least two material improvements versus raw, and no decline in median paired IoU for either gesture type.",
+  "scope": "A logit magnitude is a ranking signal, not a calibrated probability. No training or reserve evaluation."
+}

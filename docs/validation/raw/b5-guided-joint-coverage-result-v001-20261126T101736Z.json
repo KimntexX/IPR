@@ -1,0 +1,590 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-11-26T10:25:28.839358+00:00",
+  "plan_sha256": "159f44de34903bc24ac9adc9702b2e80cd7476d415b4e580b840a7df1ce4a692",
+  "records": [
+    {
+      "image": "IMG_8658.jpg",
+      "object_id": "8dfed64e452462e93d03daeb30dc4288",
+      "guide": "paint",
+      "category": "person",
+      "baseline": {
+        "false_added": 89286,
+        "missing": 60504
+      },
+      "estimates": {
+        "sam_ceiling": {
+          "missing": 28508,
+          "false_added": 434,
+          "thin_reachable": 0,
+          "thin_total": 0,
+          "far_reachable": 112,
+          "far_total": 1654,
+          "reduction": 0.8067828292943454
+        },
+        "joint_ceiling": {
+          "missing": 5767,
+          "false_added": 434,
+          "thin_reachable": 0,
+          "thin_total": 0,
+          "far_reachable": 1154,
+          "far_total": 1654,
+          "reduction": 0.958602042860004
+        }
+      },
+      "truth_sha256": "907c21296f097207489f1da4e36b85526a374b0c5ec9cad754ee49afc3677ebc",
+      "gesture_sha256": "c3878a56cc93dded8cc3c81a891835e223b1099e5209a2bc47f90b86ccccc4d1",
+      "mask_cache": "build-patch_detection\\guided-joint-coverage-20261126T101736Z\\8dfed64e452462e93d03daeb30dc4288-paint.npz",
+      "mask_cache_sha256": "d075e0a2d8b3fd95ce6f546e2db18a7090de51054aac2490e4032e48aa16dc7f"
+    },
+    {
+      "image": "IMG_8658.jpg",
+      "object_id": "8dfed64e452462e93d03daeb30dc4288",
+      "guide": "trace",
+      "category": "person",
+      "baseline": {
+        "false_added": 108136,
+        "missing": 38848
+      },
+      "estimates": {
+        "sam_ceiling": {
+          "missing": 14232,
+          "false_added": 584,
+          "thin_reachable": 0,
+          "thin_total": 0,
+          "far_reachable": 0,
+          "far_total": 1020,
+          "reduction": 0.8991999129156915
+        },
+        "joint_ceiling": {
+          "missing": 6658,
+          "false_added": 538,
+          "thin_reachable": 0,
+          "thin_total": 0,
+          "far_reachable": 0,
+          "far_total": 1020,
+          "reduction": 0.9510422903173135
+        }
+      },
+      "truth_sha256": "907c21296f097207489f1da4e36b85526a374b0c5ec9cad754ee49afc3677ebc",
+      "gesture_sha256": "e2e1017e9f2ca87324d3038fe962fa173de3b862ede6a81ddcc8dea343aa425c",
+      "mask_cache": "build-patch_detection\\guided-joint-coverage-20261126T101736Z\\8dfed64e452462e93d03daeb30dc4288-trace.npz",
+      "mask_cache_sha256": "cbff374a6b340bd927befb07996f9d8b74b55207f77a2a452b41e2b153b1ec20"
+    },
+    {
+      "image": "6V1A9946.jpg",
+      "object_id": "449e3df23e8d25b2084680a11b5ee87b",
+      "guide": "paint",
+      "category": "building",
+      "baseline": {
+        "false_added": 75761,
+        "missing": 110303
+      },
+      "estimates": {
+        "sam_ceiling": {
+          "missing": 43436,
+          "false_added": 152,
+          "thin_reachable": 86,
+          "thin_total": 1275,
+          "far_reachable": 6184,
+          "far_total": 25614,
+          "reduction": 0.7657365207670479
+        },
+        "joint_ceiling": {
+          "missing": 31387,
+          "false_added": 152,
+          "thin_reachable": 163,
+          "thin_total": 1275,
+          "far_reachable": 7938,
+          "far_total": 25614,
+          "reduction": 0.8304938085819933
+        }
+      },
+      "truth_sha256": "33624abadc3cbfbcc4276a6c20ce0075c4643d1706bf3baab7afedaac1c893eb",
+      "gesture_sha256": "dd9304c25baf6ee2030a2e6b398bb907028bcba18b54d9bb5f60c429c7514264",
+      "mask_cache": "build-patch_detection\\guided-joint-coverage-20261126T101736Z\\449e3df23e8d25b2084680a11b5ee87b-paint.npz",
+      "mask_cache_sha256": "7c1d469c7003f0a6b8beb9d211d918e8e9a653281b7f73febbcb900ff9cbab45"
+    },
+    {
+      "image": "6V1A9946.jpg",
+      "object_id": "449e3df23e8d25b2084680a11b5ee87b",
+      "guide": "trace",
+      "category": "building",
+      "baseline": {
+        "false_added": 67835,
+        "missing": 64775
+      },
+      "estimates": {
+        "sam_ceiling": {
+          "missing": 36715,
+          "false_added": 419,
+          "thin_reachable": 161,
+          "thin_total": 1275,
+          "far_reachable": 0,
+          "far_total": 11147,
+          "reduction": 0.7199758690898123
+        },
+        "joint_ceiling": {
+          "missing": 26165,
+          "false_added": 419,
+          "thin_reachable": 209,
+          "thin_total": 1275,
+          "far_reachable": 0,
+          "far_total": 11147,
+          "reduction": 0.799532463615112
+        }
+      },
+      "truth_sha256": "33624abadc3cbfbcc4276a6c20ce0075c4643d1706bf3baab7afedaac1c893eb",
+      "gesture_sha256": "652777c71f4c79bbdaac12f9080e6d77254e2841bc995c6620fda3377a3698ae",
+      "mask_cache": "build-patch_detection\\guided-joint-coverage-20261126T101736Z\\449e3df23e8d25b2084680a11b5ee87b-trace.npz",
+      "mask_cache_sha256": "7b08e663ab6fe32d683dce659292c7bbce9abeb2c52f3676c12133386fcea6de"
+    },
+    {
+      "image": "IMG_8773.jpg",
+      "object_id": "9b9027c7c73b0b5dc1972408d36ef0a3",
+      "guide": "paint",
+      "category": "person",
+      "baseline": {
+        "false_added": 145745,
+        "missing": 35470
+      },
+      "estimates": {
+        "sam_ceiling": {
+          "missing": 19357,
+          "false_added": 745,
+          "thin_reachable": 0,
+          "thin_total": 35,
+          "far_reachable": 68,
+          "far_total": 7833,
+          "reduction": 0.8890709930193417
+        },
+        "joint_ceiling": {
+          "missing": 17552,
+          "false_added": 745,
+          "thin_reachable": 4,
+          "thin_total": 35,
+          "far_reachable": 271,
+          "far_total": 7833,
+          "reduction": 0.8990315371244102
+        }
+      },
+      "truth_sha256": "71363292161bacd3f79c424949f658e73fd10395f821a02b3e77d32d4f87584b",
+      "gesture_sha256": "99a1b545ea800ac1c8005089093bb905c478552f17b7f2dbb7da81efb5a6508a",
+      "mask_cache": "build-patch_detection\\guided-joint-coverage-20261126T101736Z\\9b9027c7c73b0b5dc1972408d36ef0a3-paint.npz",
+      "mask_cache_sha256": "b5990cfe1df15e211f0876822c9d261e5d9bd8cae1a5177639e53044e99223c2"
+    },
+    {
+      "image": "IMG_8773.jpg",
+      "object_id": "9b9027c7c73b0b5dc1972408d36ef0a3",
+      "guide": "trace",
+      "category": "person",
+      "baseline": {
+        "false_added": 82380,
+        "missing": 30281
+      },
+      "estimates": {
+        "sam_ceiling": {
+          "missing": 6680,
+          "false_added": 1281,
+          "thin_reachable": 0,
+          "thin_total": 35,
+          "far_reachable": 0,
+          "far_total": 0,
+          "reduction": 0.9293366826142143
+        },
+        "joint_ceiling": {
+          "missing": 5326,
+          "false_added": 1281,
+          "thin_reachable": 26,
+          "thin_total": 35,
+          "far_reachable": 0,
+          "far_total": 0,
+          "reduction": 0.9413550385670285
+        }
+      },
+      "truth_sha256": "71363292161bacd3f79c424949f658e73fd10395f821a02b3e77d32d4f87584b",
+      "gesture_sha256": "db29889fb037f8100252f2f17cee72307d79fbb6f3e818e76d7384dd35a5173d",
+      "mask_cache": "build-patch_detection\\guided-joint-coverage-20261126T101736Z\\9b9027c7c73b0b5dc1972408d36ef0a3-trace.npz",
+      "mask_cache_sha256": "e609d4015c7f730a77eca25185699217fea39051890c591eea228f1d8ed1d4a5"
+    },
+    {
+      "image": "IMG_6794.jpg",
+      "object_id": "ff576210bac1ea2d9380c38e9fdc3dfa",
+      "guide": "paint",
+      "category": "other",
+      "baseline": {
+        "false_added": 14556,
+        "missing": 424
+      },
+      "estimates": {
+        "sam_ceiling": {
+          "missing": 0,
+          "false_added": 1863,
+          "thin_reachable": 0,
+          "thin_total": 0,
+          "far_reachable": 0,
+          "far_total": 0,
+          "reduction": 0.8756341789052069
+        },
+        "joint_ceiling": {
+          "missing": 0,
+          "false_added": 1861,
+          "thin_reachable": 0,
+          "thin_total": 0,
+          "far_reachable": 0,
+          "far_total": 0,
+          "reduction": 0.8757676902536715
+        }
+      },
+      "truth_sha256": "ac99d4deeac3f729894d4890f99f271886cf3354696a3af9a55d7300378f8e3f",
+      "gesture_sha256": "3d254c0bc664909eeb80182213160ceba8b1cf2e0e502414a892f837e6eac896",
+      "mask_cache": "build-patch_detection\\guided-joint-coverage-20261126T101736Z\\ff576210bac1ea2d9380c38e9fdc3dfa-paint.npz",
+      "mask_cache_sha256": "124aa3c81bf73520d8c5108257eccc8f6f978d0ae1257f4ba7cacdf8c9234ac4"
+    },
+    {
+      "image": "IMG_6794.jpg",
+      "object_id": "ff576210bac1ea2d9380c38e9fdc3dfa",
+      "guide": "trace",
+      "category": "other",
+      "baseline": {
+        "false_added": 14664,
+        "missing": 2379
+      },
+      "estimates": {
+        "sam_ceiling": {
+          "missing": 0,
+          "false_added": 2347,
+          "thin_reachable": 0,
+          "thin_total": 0,
+          "far_reachable": 0,
+          "far_total": 0,
+          "reduction": 0.8622895030217684
+        },
+        "joint_ceiling": {
+          "missing": 0,
+          "false_added": 2343,
+          "thin_reachable": 0,
+          "thin_total": 0,
+          "far_reachable": 0,
+          "far_total": 0,
+          "reduction": 0.8625242034853019
+        }
+      },
+      "truth_sha256": "ac99d4deeac3f729894d4890f99f271886cf3354696a3af9a55d7300378f8e3f",
+      "gesture_sha256": "466504aee5fb2a1a1aea5a0e7fc7e713fb4b7a94679b17ab5479a06df41de5b6",
+      "mask_cache": "build-patch_detection\\guided-joint-coverage-20261126T101736Z\\ff576210bac1ea2d9380c38e9fdc3dfa-trace.npz",
+      "mask_cache_sha256": "38894a15700e7a0e7ba5bda859271f7a57dc5cbf56070a738a1189a4da381c71"
+    },
+    {
+      "image": "6V1A9238-2.jpg",
+      "object_id": "30455dd71f2a4e2876e8af5a91d7d6ec",
+      "guide": "paint",
+      "category": "sky",
+      "baseline": {
+        "false_added": 53660,
+        "missing": 57365
+      },
+      "estimates": {
+        "sam_ceiling": {
+          "missing": 15234,
+          "false_added": 17739,
+          "thin_reachable": 106,
+          "thin_total": 239,
+          "far_reachable": 11315,
+          "far_total": 19630,
+          "reduction": 0.703012834947084
+        },
+        "joint_ceiling": {
+          "missing": 17,
+          "false_added": 17575,
+          "thin_reachable": 239,
+          "thin_total": 239,
+          "far_reachable": 19613,
+          "far_total": 19630,
+          "reduction": 0.8415492006304887
+        }
+      },
+      "truth_sha256": "01b1cceeaffc89c1d463e769fa37081bda2aa868523298a3c63cbff2d0db4c9c",
+      "gesture_sha256": "395a36838a63cace57b0eba35ccce0a9c7c91171fb8357d0fc6e68b20dae0bc7",
+      "mask_cache": "build-patch_detection\\guided-joint-coverage-20261126T101736Z\\30455dd71f2a4e2876e8af5a91d7d6ec-paint.npz",
+      "mask_cache_sha256": "daa9bf949afe9764829bac6a7d40981b686aad8598c12063151c23f1adf669f8"
+    },
+    {
+      "image": "6V1A9238-2.jpg",
+      "object_id": "30455dd71f2a4e2876e8af5a91d7d6ec",
+      "guide": "trace",
+      "category": "sky",
+      "baseline": {
+        "false_added": 107708,
+        "missing": 142363
+      },
+      "estimates": {
+        "sam_ceiling": {
+          "missing": 9270,
+          "false_added": 25848,
+          "thin_reachable": 170,
+          "thin_total": 239,
+          "far_reachable": 0,
+          "far_total": 3,
+          "reduction": 0.8595678827213071
+        },
+        "joint_ceiling": {
+          "missing": 7476,
+          "false_added": 582,
+          "thin_reachable": 236,
+          "thin_total": 239,
+          "far_reachable": 0,
+          "far_total": 3,
+          "reduction": 0.967777151289034
+        }
+      },
+      "truth_sha256": "01b1cceeaffc89c1d463e769fa37081bda2aa868523298a3c63cbff2d0db4c9c",
+      "gesture_sha256": "2d47f451007245125f2272610bbcb9ada75993126bebb8042f7f35fff1664f52",
+      "mask_cache": "build-patch_detection\\guided-joint-coverage-20261126T101736Z\\30455dd71f2a4e2876e8af5a91d7d6ec-trace.npz",
+      "mask_cache_sha256": "06b31a5005573e1d20b6eefd65bd1124aae87618352350afa91d646236039a0a"
+    },
+    {
+      "image": "IMG_6203.JPG",
+      "object_id": "b1c1c6c9f67f74e56a915314e464729c",
+      "guide": "paint",
+      "category": "person",
+      "baseline": {
+        "false_added": 78826,
+        "missing": 9027
+      },
+      "estimates": {
+        "sam_ceiling": {
+          "missing": 6330,
+          "false_added": 6882,
+          "thin_reachable": 25,
+          "thin_total": 46,
+          "far_reachable": 0,
+          "far_total": 1,
+          "reduction": 0.8496124207482955
+        },
+        "joint_ceiling": {
+          "missing": 4903,
+          "false_added": 6745,
+          "thin_reachable": 29,
+          "thin_total": 46,
+          "far_reachable": 0,
+          "far_total": 1,
+          "reduction": 0.8674148862304076
+        }
+      },
+      "truth_sha256": "f775d9cdf01f1ac2ce77e9436a48c51b5baa39ba6e34ea4785599ac516a254a3",
+      "gesture_sha256": "11b1a9789944bc33eb401185e3ffd99b21bfcde232cd0e7006e8605ca3b1c3a2",
+      "mask_cache": "build-patch_detection\\guided-joint-coverage-20261126T101736Z\\b1c1c6c9f67f74e56a915314e464729c-paint.npz",
+      "mask_cache_sha256": "f0f1e67281c37e8d5a3ebf23d334c8a03b966c67f4ae7e9eb63c636edfff85e2"
+    },
+    {
+      "image": "IMG_6203.JPG",
+      "object_id": "b1c1c6c9f67f74e56a915314e464729c",
+      "guide": "trace",
+      "category": "person",
+      "baseline": {
+        "false_added": 45065,
+        "missing": 7984
+      },
+      "estimates": {
+        "sam_ceiling": {
+          "missing": 6647,
+          "false_added": 7292,
+          "thin_reachable": 20,
+          "thin_total": 46,
+          "far_reachable": 0,
+          "far_total": 1,
+          "reduction": 0.7372429263511093
+        },
+        "joint_ceiling": {
+          "missing": 6113,
+          "false_added": 7212,
+          "thin_reachable": 29,
+          "thin_total": 46,
+          "far_reachable": 0,
+          "far_total": 1,
+          "reduction": 0.7488171313314106
+        }
+      },
+      "truth_sha256": "f775d9cdf01f1ac2ce77e9436a48c51b5baa39ba6e34ea4785599ac516a254a3",
+      "gesture_sha256": "8a06a073918fd5605edb40f02c85c0a7940c7ee6266a2960bdb61f9a3d52e014",
+      "mask_cache": "build-patch_detection\\guided-joint-coverage-20261126T101736Z\\b1c1c6c9f67f74e56a915314e464729c-trace.npz",
+      "mask_cache_sha256": "c358cbc2ad093f0ebc7d6a0c773bbcad9ccc3152e3e235c78b47a8944b983ca8"
+    },
+    {
+      "image": "6V1A9015-2.jpg",
+      "object_id": "4b71b3ee600039bb1f29d20a07592710",
+      "guide": "paint",
+      "category": "sky",
+      "baseline": {
+        "false_added": 12713,
+        "missing": 164085
+      },
+      "estimates": {
+        "sam_ceiling": {
+          "missing": 12648,
+          "false_added": 255,
+          "thin_reachable": 0,
+          "thin_total": 0,
+          "far_reachable": 53697,
+          "far_total": 63388,
+          "reduction": 0.927018405185579
+        },
+        "joint_ceiling": {
+          "missing": 133,
+          "false_added": 255,
+          "thin_reachable": 0,
+          "thin_total": 0,
+          "far_reachable": 63305,
+          "far_total": 63388,
+          "reduction": 0.9978054050385186
+        }
+      },
+      "truth_sha256": "0808d2bd10b78624f0df75112e1d57948c33dd81d6161615e58bc2d3e6a7df49",
+      "gesture_sha256": "a63221951607df9931704225349e44a32a4bebc1b2d3767386c2b83b20d6debd",
+      "mask_cache": "build-patch_detection\\guided-joint-coverage-20261126T101736Z\\4b71b3ee600039bb1f29d20a07592710-paint.npz",
+      "mask_cache_sha256": "72211b4dcb0be801afacf7d920c5f333fdf3d235cb31c276c2a00accb368b3f8"
+    },
+    {
+      "image": "6V1A9015-2.jpg",
+      "object_id": "4b71b3ee600039bb1f29d20a07592710",
+      "guide": "trace",
+      "category": "sky",
+      "baseline": {
+        "false_added": 70360,
+        "missing": 32026
+      },
+      "estimates": {
+        "sam_ceiling": {
+          "missing": 1043,
+          "false_added": 1038,
+          "thin_reachable": 0,
+          "thin_total": 0,
+          "far_reachable": 0,
+          "far_total": 130,
+          "reduction": 0.9796749555603305
+        },
+        "joint_ceiling": {
+          "missing": 133,
+          "false_added": 1038,
+          "thin_reachable": 0,
+          "thin_total": 0,
+          "far_reachable": 0,
+          "far_total": 130,
+          "reduction": 0.988562889457543
+        }
+      },
+      "truth_sha256": "0808d2bd10b78624f0df75112e1d57948c33dd81d6161615e58bc2d3e6a7df49",
+      "gesture_sha256": "5fbdc066abe0b7246be5949041a0128bdb4cc789b3c068edd6aa0a8dcac9cee1",
+      "mask_cache": "build-patch_detection\\guided-joint-coverage-20261126T101736Z\\4b71b3ee600039bb1f29d20a07592710-trace.npz",
+      "mask_cache_sha256": "5583deb25feea1e1651f8728639a4eb4455fc9c7d8a7464f6133f972b17fdb5a"
+    },
+    {
+      "image": "IMG_5364.JPG",
+      "object_id": "3b2bf19f54896d898a662eab19dfa4b3",
+      "guide": "paint",
+      "category": "person",
+      "baseline": {
+        "false_added": 112967,
+        "missing": 5624
+      },
+      "estimates": {
+        "sam_ceiling": {
+          "missing": 4219,
+          "false_added": 27863,
+          "thin_reachable": 94,
+          "thin_total": 130,
+          "far_reachable": 0,
+          "far_total": 26,
+          "reduction": 0.7294735688205681
+        },
+        "joint_ceiling": {
+          "missing": 2963,
+          "false_added": 27686,
+          "thin_reachable": 94,
+          "thin_total": 130,
+          "far_reachable": 0,
+          "far_total": 26,
+          "reduction": 0.7415571164759551
+        }
+      },
+      "truth_sha256": "a963acd9e7e9a2c3b73515e96a9d7214ba3ab65b8b75614d2db301fcf18132d7",
+      "gesture_sha256": "56298b1109b1cf8a89f8c72be3b83d5de1b09f2e9b8c8f17a016c63231f42582",
+      "mask_cache": "build-patch_detection\\guided-joint-coverage-20261126T101736Z\\3b2bf19f54896d898a662eab19dfa4b3-paint.npz",
+      "mask_cache_sha256": "41e0496a6149dda6c36f135aebff722f17714eba5e17bbfcc2cf6a0d6e837f3a"
+    },
+    {
+      "image": "IMG_5364.JPG",
+      "object_id": "3b2bf19f54896d898a662eab19dfa4b3",
+      "guide": "trace",
+      "category": "person",
+      "baseline": {
+        "false_added": 71435,
+        "missing": 2672
+      },
+      "estimates": {
+        "sam_ceiling": {
+          "missing": 1732,
+          "false_added": 27639,
+          "thin_reachable": 114,
+          "thin_total": 130,
+          "far_reachable": 0,
+          "far_total": 26,
+          "reduction": 0.6036676697208091
+        },
+        "joint_ceiling": {
+          "missing": 1076,
+          "false_added": 27599,
+          "thin_reachable": 114,
+          "thin_total": 130,
+          "far_reachable": 0,
+          "far_total": 26,
+          "reduction": 0.6130594950544483
+        }
+      },
+      "truth_sha256": "a963acd9e7e9a2c3b73515e96a9d7214ba3ab65b8b75614d2db301fcf18132d7",
+      "gesture_sha256": "157fdfaa405b0b42f0676322d658146e0d8e9602194678d1877089ee7f310704",
+      "mask_cache": "build-patch_detection\\guided-joint-coverage-20261126T101736Z\\3b2bf19f54896d898a662eab19dfa4b3-trace.npz",
+      "mask_cache_sha256": "4782240b4df34f1a86b708162c0c84e033bd9b488a597af763d87cba89d8192c"
+    }
+  ],
+  "summary": {
+    "sam_ceiling": {
+      "median_reduction": 0.8545901517348014,
+      "gestures_at_85": 8,
+      "median_thin_reachable": 0.4391486265235583,
+      "median_far_reachable": 0.0
+    },
+    "joint_ceiling": {
+      "median_reduction": 0.8715912882420396,
+      "gestures_at_85": 10,
+      "median_thin_reachable": 0.6767558528428094,
+      "median_far_reachable": 0.0
+    }
+  },
+  "arm": {
+    "reference_reviewed": false,
+    "bounds": {
+      "sam_ceiling": {
+        "missing": 0,
+        "false_added": 5898,
+        "thin_reachable": 0,
+        "thin_total": 0,
+        "far_reachable": 1837,
+        "far_total": 1837,
+        "reduction": 0.692267557132422
+      },
+      "joint_ceiling": {
+        "missing": 0,
+        "false_added": 5898,
+        "thin_reachable": 0,
+        "thin_total": 0,
+        "far_reachable": 1837,
+        "far_total": 1837,
+        "reduction": 0.692267557132422
+      }
+    }
+  },
+  "blind_set_opened": false,
+  "seconds": 470.0119100000011
+}
