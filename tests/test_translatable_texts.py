@@ -8,15 +8,15 @@ language) or `// i18n: ignore` (a key, a path or a log, never shown as a sentenc
 import re
 import unittest
 import xml.etree.ElementTree as ElementTree
+from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCES = ROOT / 'src'
 I18N = ROOT / 'i18n'
 
-# Switched on once Codex has translated every text into English: from then on an unfinished
-# English entry fails the test.
-ENGLISH_COMPLETE = False
+ENGLISH_COMPLETE = True
+PLACEHOLDER = re.compile(r'%(?:L?(?:[1-9]\d?|n))')
 
 LITERAL = re.compile(r'"((?:[^"\\\n]|\\.)*)"')
 ACCENTED = re.compile(r'[àâçéèêëîïôûùüÿœÀÂÇÉÈÊËÎÏÔÛÙÜŒ]')
@@ -120,10 +120,23 @@ class TranslatableTexts(unittest.TestCase):
     def test_english_is_complete(self):
         if not ENGLISH_COMPLETE:
             self.skipTest('the English translation is under way')
-        unfinished = [message.findtext('source')
-                      for message in ElementTree.parse(I18N / 'ipr_en.ts').getroot().iter('message')
-                      if message.find('translation').get('type') == 'unfinished']
-        self.assertEqual(unfinished, [], 'English texts left to translate')
+        catalog = ElementTree.parse(I18N / 'ipr_en.ts').getroot()
+        for context in catalog.findall('context'):
+            for message in context.findall('message'):
+                source = message.findtext('source')
+                with self.subTest(context=context.findtext('name'), source=source):
+                    translation = message.find('translation')
+                    self.assertIsNotNone(translation)
+                    self.assertNotEqual(translation.get('type'), 'unfinished')
+                    if message.get('numerus') == 'yes':
+                        forms = [form.text for form in translation.findall('numerusform')]
+                        self.assertEqual(len(forms), 2)
+                    else:
+                        forms = [translation.text]
+                    expected = Counter(PLACEHOLDER.findall(source))
+                    for form in forms:
+                        self.assertTrue(form and form.strip(), 'missing English text')
+                        self.assertEqual(Counter(PLACEHOLDER.findall(form)), expected)
 
 
 class Detection(unittest.TestCase):
