@@ -330,6 +330,17 @@ int main(int argc, char **argv)
                        page->findChild<QObject *>("preferenceScrollBar")->property("width").toDouble() == 6,
                        "each preferences page must fit and use a slim scrollbar")) return 1;
         }
+        // For a visual review: each page of the window saved where IPR_PREFERENCES_GRAB says.
+        if (const QString grab = qEnvironmentVariable("IPR_PREFERENCES_GRAB"); !grab.isEmpty()) {
+            for (int index = 0; index < pages.size(); ++index) {
+                tabs->setProperty("currentIndex", index);
+                QEventLoop drawn;
+                QTimer::singleShot(300, &drawn, &QEventLoop::quit);
+                drawn.exec();
+                if (auto *quick = qobject_cast<QQuickWindow *>(window))
+                    quick->grabWindow().save(QStringLiteral("%1-%2.png").arg(grab).arg(index));
+            }
+        }
         tabs->setProperty("currentIndex", 0);
         {
             auto *neural = dialog->findChild<QObject *>("neuralDenoiseCheckBox");
