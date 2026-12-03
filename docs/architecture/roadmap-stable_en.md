@@ -1,6 +1,6 @@
 # Stable roadmap — IPR v1.Y.X
 
-<!-- translation-source: docs/architecture/roadmap-stable.md; sha256: 056703bc8d9f619397c17e3287f14fdbf0a94552b7f43bbc2efffa0b7784dc80 -->
+<!-- translation-source: docs/architecture/roadmap-stable.md; sha256: 8531855013100ff3c52b5ca76977b0540c0c69a9f5655d1702dc7cee702a5a8a -->
 
 *[Français](roadmap-stable.md) | [English](roadmap-stable_en.md)*
 
@@ -89,6 +89,8 @@ parallel where the dependencies in Section 8 allow.
 
 ## 4. Open issues for the 60D and R6 Mark III
 
+*“Blocking” column updated on December 3, 2026.*
+
 **Release blocker** covers incorrect results, data loss, crashes, shipped
 features without validation on either camera, and stable-release requirements.
 **Improvement** covers quality, usability, latency, close Lightroom parity,
@@ -104,30 +106,30 @@ Items marked **Decision pending** require the project owner’s decision.
 | [#12](https://github.com/KimntexX/IPR/issues/12) Contrast | — | Per-image pivot | — |
 | [#13](https://github.com/KimntexX/IPR/issues/13) Sharpening | — | Detail control and the effect of masking on texture | Sharpening U-Net (Section 8) |
 | [#14](https://github.com/KimntexX/IPR/issues/14) Noise | Visually compare both workflows with Lightroom and record the chosen target as a technical decision | Color noise at low settings | — |
-| [#17](https://github.com/KimntexX/IPR/issues/17) Histogram | Explanations of tonal zones and clipping (P7) | — | — |
+| [#17](https://github.com/KimntexX/IPR/issues/17) Histogram | — (texts delivered with P7 and P8) | — | — |
 | [#20](https://github.com/KimntexX/IPR/issues/20) macOS | — | — | macOS packages |
-| [#21](https://github.com/KimntexX/IPR/issues/21) B0 foundations | Migrate real edit recipes (versions 1 to 3, 7, and 8, using audit sidecars). Cover `.ipr-data` assets, detection cache, folder loss, missing assets, and preview path parity. | VRAM budget | Multiple-source recipes |
-| [#22](https://github.com/KimntexX/IPR/issues/22) Geometry | Project owner confirms the alignment grid | Rotation latency (523–842 ms with adjustments, judged too slow on November 5) and vignetting after cropping | — |
-| [#23](https://github.com/KimntexX/IPR/issues/23) Stacking | 60D series and disk-full behavior during a write | Turbulence pass, depth boundaries, moving subject, temporary folder, and choice of reference | Multiple-source recipes, sharpening by area, and focus stacking |
+| [#21](https://github.com/KimntexX/IPR/issues/21) B0 foundations | — (former recipes, `.ipr-data`, and preview parity settled on December 3) | VRAM budget | Multiple-source recipes |
+| [#22](https://github.com/KimntexX/IPR/issues/22) Geometry | — (grid confirmed on December 3) | Final preview after a rotation (0.35–1.2 s) and vignetting after cropping | — |
+| [#23](https://github.com/KimntexX/IPR/issues/23) Stacking | 60D series | Turbulence pass, depth boundaries, moving subject, temporary folder, and choice of reference | Multiple-source recipes, sharpening by area, and focus stacking |
 | [#24](https://github.com/KimntexX/IPR/issues/24) Masks | — | Latency with 16 masks, radial angle handle, and local denoising before the profile | Panel design (target to be defined), color ranges, and model-generated masks |
-| [#25](https://github.com/KimntexX/IPR/issues/25) Panorama | True vertical panorama, full-frame R6 Mark III series, and unexplained `uiPreferencesQmlTests` crash | Filling ground and vegetation and handling local parallax | Generative fill (#27), edge warping, recipes, and HDR panorama |
-| [#26](https://github.com/KimntexX/IPR/issues/26) Lenses | Comparison with a Lightroom export supplied by the project owner and a full-frame R6 Mark III series | — | IPR lens profiles (with #39) |
+| [#25](https://github.com/KimntexX/IPR/issues/25) Panorama | True vertical panorama and full-frame R6 Mark III series | Filling ground and vegetation and handling local parallax | Generative fill (#27), edge warping, recipes, and HDR panorama |
+| [#26](https://github.com/KimntexX/IPR/issues/26) Lenses | Check the Sigma 70-200 on a photo with detail up to the corners | — | IPR lens profiles (with #39) |
 | [#27](https://github.com/KimntexX/IPR/issues/27) Generative U-Net | — | — | Entire feature |
-| [#28](https://github.com/KimntexX/IPR/issues/28) Retouch | Preview/export difference within the edited area (11.9 levels out of 255). Test dust spots, lines, and image edges on both cameras. | Retouch latency and limited evidence for large areas | Generative reconstruction |
+| [#28](https://github.com/KimntexX/IPR/issues/28) Retouch | Review of reconstructions on a line, a thin edge, and a large area | Limited evidence for large areas | Generative reconstruction |
 | [#29](https://github.com/KimntexX/IPR/issues/29) OpenCV removal | Photographic revalidation, project owner review, ASan/UBSan, and documentation (P1) | SIMD | — |
-| [#30](https://github.com/KimntexX/IPR/issues/30) Straightening | Project owner review of suggestions | Stability on facades and interiors and rejection rate. MobileSAM and EfficientSAM weight licenses are out of scope while those weights are excluded from distribution. | — |
+| [#30](https://github.com/KimntexX/IPR/issues/30) Straightening | — (trials accepted on December 3) | Stability on facades and interiors and rejection rate. MobileSAM and EfficientSAM weight licenses are out of scope while those weights are excluded from distribution. | — |
 | [#31](https://github.com/KimntexX/IPR/issues/31) Warping | Linear and cubic references, preview versus export, masks after geometry, and coarse alignment (P1) | Lanczos performance | — |
 | [#32](https://github.com/KimntexX/IPR/issues/32) AI denoise | Visual qualification on unseen 60D and R6 Mark III scenes | CPU processing time (warning shown) | CUDA, Core ML, and ONNX Runtime for Linux and macOS |
 | [#33](https://github.com/KimntexX/IPR/issues/33) Installer | Test installation, upgrade, removal, and included models on clean Windows | Authenticode signing and Microsoft Store distribution | Other platforms |
-| [#34](https://github.com/KimntexX/IPR/issues/34) Noise qualification | Entire feature (P2) | — | — |
+| [#34](https://github.com/KimntexX/IPR/issues/34) Noise qualification | Independent session following the protocol | — | — |
 | [#35](https://github.com/KimntexX/IPR/issues/35) Qualification contributions | — | Submission form, validation, and conversion into a PR | — |
 | [#36](https://github.com/KimntexX/IPR/issues/36) Website and updates | — | Website, downloads, and update checks | — |
-| [#37](https://github.com/KimntexX/IPR/issues/37) Languages | Entire feature (P5) | — | — |
+| [#37](https://github.com/KimntexX/IPR/issues/37) Languages | Check of the whole application in English | — | — |
 | [#38](https://github.com/KimntexX/IPR/issues/38) DCP black rendering | — | Very dark scenes (IMG_7217) | Other cameras lacking the tag |
-| [#39](https://github.com/KimntexX/IPR/issues/39) IPR profiles | **Decision pending** on 60D and R6 Mark III IPR profiles, planned for v1 on November 15. At a minimum, verify that both cameras develop correctly without Lightroom installed. | Profile creation tool | Other cameras |
+| [#39](https://github.com/KimntexX/IPR/issues/39) IPR profiles | **Decision pending:** without Lightroom installed, both cameras develop, but the rendering is dull and highlights clip abruptly (checked on December 3). IPR profiles themselves are postponed after v1 | IPR profiles of the 60D and R6 Mark III, creation tool | Other cameras |
 | [#40](https://github.com/KimntexX/IPR/issues/40) HDR exposure | — | Initial exposure when opening a merged DNG | — |
 | [#41](https://github.com/KimntexX/IPR/issues/41) Segmentation | — | Edge quality (omissions, spill, fine details) and gesture-guided model | 85% target against human references, lifted-shadow view, and automatic sky and subject selection (D5, assigned to Codex alongside the priority batches) |
-| [#42](https://github.com/KimntexX/IPR/issues/42) HDR merge | High-contrast series on the R6 Mark III and 60D, then an `iprHdrAudit` run. Handheld and moving-subject captures to test deghosting. | Fine-tuning deghosting tolerance | DNG in Photoshop and DxO, opening Lightroom HDR DNG (JPEG XL), and HDR panoramas |
+| [#42](https://github.com/KimntexX/IPR/issues/42) HDR merge | — (v1 ships the current merge, decided on December 3) | High-contrast, handheld, and moving-subject series, then an audit; deghosting tolerance | DNG in Photoshop and DxO, opening Lightroom HDR DNG (JPEG XL), and HDR panoramas |
 | [#43](https://github.com/KimntexX/IPR/issues/43) Click-based object selection | — | Large reconstructions, healing on fine edges, and fine detail in large photos with a second local analysis pass | — |
 
 During the next issue updates, mark work that has already shipped in #28
@@ -414,12 +416,12 @@ reviews the result.
 | Area | Project owner | Codex | Claude |
 | --- | --- | --- | --- |
 | HDR (#42) | High-contrast, handheld, and moving-subject series on the R6 Mark III and 60D | `iprHdrAudit` and ghosting assessment | Engine fixes |
-| Stacking (#23) | 60D series | Audit | Disk-full behavior while writing |
+| Stacking (#23) | 60D series | Audit | Done: disk-full behavior while writing |
 | Panorama (#25) | True vertical panorama and a full-frame R6 Mark III series | Audits | Fixes |
 | Lenses (#26) | Lightroom export with lens profile, plus a full-frame series | Measure differences | Fixes |
 | Noise (#14) | Decide the target | IPR versus Lightroom sheets for both workflows | — |
 | AI denoise (#32) | Review the comparison sheets | Sheets for unseen 60D and R6 Mark III scenes | — |
-| Retouch (#28) | Review the results | Test matrix on both cameras | Preview/export differences |
+| Retouch (#28) | Review the results | Done: test matrix on both cameras | Done: preview/export differences |
 | Foundations (#21) | — | Application preview path parity | Real recipe migration and `.ipr-data` assets |
 | Geometry (#22, #30) | Alignment grid and review of suggestions | — | — |
 | Installer (#33) | Clean Windows machine (Windows Home lacks Sandbox and Hyper-V) | — | Procedure and test |
