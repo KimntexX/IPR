@@ -10,9 +10,22 @@ Le profil DCP du boîtier et le profil LCP de l’objectif ont des rôles diffé
 Ne pas interpréter une case activée comme la preuve que toute correction
 géométrique, de vignettage ou chromatique a effectivement pu être calculée.
 
-Une correction de distorsion peut ramener les bords vers le centre. IPR agrandit
-alors légèrement l’image pour remplir le cadre, comme Lightroom, sauf si le profil
-de l’objectif le refuse. Le cadrage change de quelques pour cent au plus.
+\section{Agrandissement et version du profil}
+Une correction de distorsion peut ramener les bords vers le centre.
+IPR agrandit alors l’image pour remplir le cadre, sauf si le profil LCP
+désactive cet agrandissement. Vérifier le cadre et les bords après activation.
+
+Lorsqu’une version plus récente du même profil est disponible, par
+exemple une version \emph{v2}, IPR la sélectionne automatiquement.
+Si une photo enregistrée utilisait l’ancienne version, le panneau
+\emph{Développement RAW / Profil} annonce le remplacement et le changement
+possible de cadrage. La règle s’applique aussi aux exports par lot et aux
+étapes d’historique restaurées. Vérifier le cadrage, les masques et les
+retouches locales avant d’exporter.
+
+Si le fichier du profil enregistré a disparu ou a changé, suivre
+le message du panneau RAW et sélectionner de nouveau un profil compatible
+pour appliquer les corrections.
 
 \section{Comparer correctement}
 Observer les lignes droites proches des bords, la luminosité des coins et

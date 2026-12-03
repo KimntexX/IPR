@@ -1,4 +1,4 @@
-% translation-source: docs/user/latex/chapters/17-recadrage-geometrie.tex; sha256: c83fb347ad14e9de5a46fa590c599f8cea596fec877ca134857d9f7a5f2836d8
+% translation-source: docs/user/latex/chapters/17-recadrage-geometrie.tex; sha256: 36345a0838bf3afa847e7ad7d1a2b5270e5ca85a766bf2a25ee3cc632c8797fc
 \chapter{Cropping and geometric effects}
 The \emph{Geometry} tab, at the top of the right panel, gathers orientation, cropping
 and manual transformations. Nothing is written into the photo: the geometry is saved
@@ -11,15 +11,18 @@ preview shows the whole frame, with the crop as a rectangle; going back to the
 no pixel. The crop and the transformations follow the image.
 
 \section{Straighten from lines}
-IPR reads the straight lines of the photo and proposes a correction, which the
-\emph{Transformations} sliders then show and which is undone like any other step.
-\emph{Niveau} (Level) proposes a rotation; \emph{Verticales} (Verticals) also makes the
-verticals parallel, if the photo has enough of them; \emph{Complet} (Full) does the same
-with the horizontals. The proposal is mostly useful for a horizon or a building. Without
-lines that are long enough or that agree, IPR proposes nothing: the button takes a red
-edge and grows slightly, and an \emph{Error} message gives the reason for two seconds before
-fading. Any button whose command fails reacts the same way, and the reason stays in the
-message area at the bottom of the window.
+IPR reads lines in the photo and proposes a correction, shown in the
+\emph{Transform} sliders. \emph{Level} proposes a rotation.
+\emph{Verticals} also corrects vertical perspective when the lines
+provide enough evidence. \emph{Full} handles horizontal lines as well.
+Each correction can be undone from history.
+
+If the first pass finds too few usable edges, a second pass looks
+for fainter horizons. Short verticals, such as the edges of pillars,
+can confirm the direction of a long line. When the evidence is still
+insufficient or conflicting, IPR preserves the geometry and shows
+the reason. Use the \emph{Rotation} slider or the perspective controls
+to make the adjustment manually.
 
 \attention{IPR does not know the scene: two power lines across a landscape look like a
 horizon to it. Look at the result before keeping it.}
@@ -30,7 +33,7 @@ release, and the gesture counts as one step. The \emph{Format} list imposes
 proportions, including the original ones; the \emph{Left}, \emph{Top}, \emph{Width}
 and \emph{Height} fields give a numeric entry in percent of the frame.
 
-\section{Transformations}
+\section{Transform}
 \begin{itemize}
 \item \emph{Rotation}: from -45° to 45°, to straighten a horizon. An alignment grid
 appears in the frame while a transform slider is held; \emph{Always show the grid}

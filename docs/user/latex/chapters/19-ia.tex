@@ -1,2 +1,45 @@
-\chapter{Intégration de l’intelligence artificielle}
-% Famille réservée, comme dans la documentation technique. Aucun contenu tant que non commencée.
+\chapter{Débruitage et sélection assistés par IA}
+
+Le ZIP Windows de la bêta finale fournit les modèles de débruitage et de
+détection. Dans \emph{Préférences}, ouvrez \emph{Avancé · RAW} pour autoriser
+chaque outil séparément. Le calcul se lance à votre demande sur la photo
+ouverte. Le panneau signale un modèle manquant ou un moteur indisponible.
+
+\section{Débruiter un RAW}
+\begin{enumerate}
+\item Cochez \emph{Autoriser le débruitage IA (U-Net)} dans les préférences.
+\item Ouvrez un RAW compatible, avec la balance des blancs du boîtier.
+Dans \emph{Réduction du bruit}, cochez \emph{Débruitage IA}.
+\item Ajustez l'\emph{Intensité}, de 0 à 100. À la première activation,
+elle est de 50. Comparez les aplats et les détails fins à 100~\%.
+\end{enumerate}
+
+IPR laisse le dernier rendu visible pendant le calcul. Sous Windows, le
+traitement peut utiliser DirectML. Le chemin CPU est plus lent.
+Quand le débruitage IA est actif, le débruitage classique de luminance et
+sa commande combinée sont grisés. Le bruit de couleur reste réglable.
+En décochant \emph{Débruitage IA}, vous retrouvez les réglages classiques
+de la photo. Le réglage IA appliqué est mémorisé dans le compagnon \texttt{.ipr}.
+
+La loi de bruit du R6 Mark III est mesurée pour les sensibilités du
+catalogue. Sur un RAW compatible sans loi au catalogue, IPR peut estimer le
+bruit à partir de cette photo et l'indique dans le panneau. Vérifiez le
+rendu au zoom. Une photo incompatible affiche le motif du refus.
+
+\section{Sélectionner et retoucher un objet}
+Autorisez \emph{Autoriser la détection d’objets (IA)} dans les préférences.
+Dans \emph{Masques}, choisissez \emph{Objet (IA)}. Un clic gauche désigne
+la zone à garder. Un clic droit ou \emph{Alt+clic} désigne une zone à
+exclure. L'aperçu permet de vérifier la proposition avant \emph{Valider}.
+\emph{Annuler le clic} retire le dernier point.
+
+Dans \emph{Retouche}, la commande \emph{À partir d’un objet (IA)} utilise
+ces clics pour préparer la cible d'\emph{Effacer}, \emph{Corriger} ou
+\emph{Tampon}. Vérifiez la marge et, pour le correcteur et le tampon, la
+source proposée. Conservez le dossier \texttt{.ipr-data} avec le compagnon
+\texttt{.ipr} lorsque vous déplacez une image et ses masques.
+
+\paragraph{Contours fins.}
+La détection utilise une vue allant jusqu'à 2\,048 pixels sur son
+grand côté. Vérifiez les cheveux, les doigts, les petits objets et les bords
+au zoom. Ajoutez un clic de correction ou reprenez le contour au pinceau.
