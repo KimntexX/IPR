@@ -67,6 +67,16 @@
     </message>
 </context>
 <context>
+    <name>ImageInfoPanel</name>
+    <message numerus="yes">
+        <source>Attribue %n étoile(s) à la photo.</source>
+        <translation>
+            <numerusform>Attribue %n étoile à la photo.</numerusform>
+            <numerusform>Attribue %n étoiles à la photo.</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
     <name>NoiseQualificationDialog</name>
     <message numerus="yes">
         <source>%1 — %2 %3 — %n RAW</source>

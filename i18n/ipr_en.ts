@@ -4,8 +4,16 @@
 <context>
     <name>AdjustmentControl</name>
     <message>
+        <source>Remet ce réglage à sa valeur de référence.</source>
+        <translation>Resets this adjustment to its default value.</translation>
+    </message>
+    <message>
         <source>Réinitialiser %1</source>
         <translation>Reset %1</translation>
+    </message>
+    <message>
+        <source>Place le curseur dans le champ numérique pour saisir une valeur.</source>
+        <translation>Focuses the numeric field so you can enter a value.</translation>
     </message>
     <message>
         <source>Saisir une valeur…</source>
@@ -14,6 +22,10 @@
     <message>
         <source>Double-clic pour réinitialiser à %1</source>
         <translation>Double-click to reset to %1</translation>
+    </message>
+    <message>
+        <source>Saisissez la valeur souhaitée, puis validez avec Entrée.</source>
+        <translation>Enter the value, then press Enter to apply it.</translation>
     </message>
     <message>
         <source>Réinitialiser</source>
@@ -31,12 +43,20 @@
         <translation>AI RAW denoising</translation>
     </message>
     <message>
+        <source>Rend le débruitage IA disponible dans les réglages des RAW pris en charge.</source>
+        <translation>Makes AI denoise available in the settings for supported RAW files.</translation>
+    </message>
+    <message>
         <source>Autoriser le débruitage IA (U-Net)</source>
         <translation>Enable AI denoise (U-Net)</translation>
     </message>
     <message>
         <source>Intelligence artificielle — détection d’objets</source>
         <translation>AI object detection</translation>
+    </message>
+    <message>
+        <source>Rend disponibles l’affinage de masque et la sélection d’objet à l’aide du modèle.</source>
+        <translation>Enables AI mask refinement and object selection.</translation>
     </message>
     <message>
         <source>Autoriser la détection d’objets (IA)</source>
@@ -83,6 +103,10 @@
         <translation>No image open</translation>
     </message>
     <message>
+        <source>Rétablit les choix de profil et de calibration RAW de la photo.</source>
+        <translation>Resets the photo’s profile and RAW calibration choices.</translation>
+    </message>
+    <message>
         <source>Réinitialiser profil / calibration</source>
         <translation>Reset profile and calibration</translation>
     </message>
@@ -109,6 +133,10 @@
         <translation>The background behind the photo is independent of the interface colors.</translation>
     </message>
     <message>
+        <source>Change la couleur derrière la photo dans la zone de travail.</source>
+        <translation>Changes the background behind the photo in the image area.</translation>
+    </message>
+    <message>
         <source>Couleur personnalisée (INI)</source>
         <translation>Custom color (INI)</translation>
     </message>
@@ -116,60 +144,120 @@
 <context>
     <name>ApplicationActions</name>
     <message>
+        <source>Parcourt les fichiers pour ouvrir une photo.</source>
+        <translation>Browse for a photo to open.</translation>
+    </message>
+    <message>
         <source>Ouvrir une image…</source>
         <translation>Open Image…</translation>
+    </message>
+    <message>
+        <source>Charge les vignettes d’un dossier pour parcourir ses photos.</source>
+        <translation>Loads a folder’s thumbnails so you can browse its photos.</translation>
     </message>
     <message>
         <source>Ouvrir un dossier…</source>
         <translation>Open Folder…</translation>
     </message>
     <message>
+        <source>Enregistre les réglages associés à la photo ouverte.</source>
+        <translation>Saves the settings associated with the open photo.</translation>
+    </message>
+    <message>
         <source>Enregistrer les réglages</source>
         <translation>Save Edits</translation>
+    </message>
+    <message>
+        <source>Crée un fichier image avec les retouches de la photo ouverte.</source>
+        <translation>Exports the open photo with its edits applied.</translation>
     </message>
     <message>
         <source>Exporter…</source>
         <translation>Export…</translation>
     </message>
     <message>
+        <source>Crée un fichier exporté pour chaque photo sélectionnée.</source>
+        <translation>Exports one file for each selected photo.</translation>
+    </message>
+    <message>
         <source>Exporter la sélection (%1)…</source>
         <translation>Export Selected (%1)…</translation>
+    </message>
+    <message>
+        <source>Crée une copie du fichier source et de ses réglages.</source>
+        <translation>Copies the source file and its edit settings.</translation>
     </message>
     <message>
         <source>Dupliquer le fichier et ses réglages</source>
         <translation>Duplicate File and Edits</translation>
     </message>
     <message>
+        <source>Annule le dernier changement de réglage.</source>
+        <translation>Undoes the last setting change.</translation>
+    </message>
+    <message>
         <source>Annuler</source>
         <translation>Undo</translation>
+    </message>
+    <message>
+        <source>Rétablit le changement de réglage annulé.</source>
+        <translation>Redoes the last setting change you undid.</translation>
     </message>
     <message>
         <source>Rétablir</source>
         <translation>Redo</translation>
     </message>
     <message>
+        <source>Met les réglages de cette photo en mémoire pour les coller sur une autre.</source>
+        <translation>Copies this photo’s settings for use on another photo.</translation>
+    </message>
+    <message>
         <source>Copier les paramètres</source>
         <translation>Copy Settings</translation>
+    </message>
+    <message>
+        <source>Applique à cette photo les réglages copiés.</source>
+        <translation>Applies the copied settings to this photo.</translation>
     </message>
     <message>
         <source>Coller les paramètres</source>
         <translation>Paste Settings</translation>
     </message>
     <message>
+        <source>Applique les réglages de la photo ouverte aux photos sélectionnées.</source>
+        <translation>Applies the open photo’s settings to the selected photos.</translation>
+    </message>
+    <message>
         <source>Appliquer les réglages de l&apos;image ouverte à la sélection (%1)</source>
         <translation>Apply Current Photo Settings to Selected (%1)</translation>
+    </message>
+    <message>
+        <source>Propose de rétablir les réglages d’origine de la photo.</source>
+        <translation>Prompts you to restore the photo’s original settings.</translation>
     </message>
     <message>
         <source>Réinitialiser les retouches…</source>
         <translation>Reset Edits…</translation>
     </message>
     <message>
+        <source>Ouvre les préférences d’interface, d’apparence et de développement RAW.</source>
+        <translation>Opens preferences for the interface, appearance, and RAW development.</translation>
+    </message>
+    <message>
         <source>Interface et développement RAW…</source>
         <translation>Interface and RAW Development…</translation>
     </message>
     <message>
+        <source>Ouvre l’assistant pour mesurer le bruit d’un boîtier à partir de RAW.</source>
+        <translation>Opens the assistant for measuring camera noise from RAW files.</translation>
+    </message>
+    <message>
         <source>Qualifier le bruit d&apos;un boîtier…</source>
         <translation>Qualify Camera Noise…</translation>
+    </message>
+    <message>
+        <source>Ferme l’application.</source>
+        <translation>Closes the application.</translation>
     </message>
     <message>
         <source>Quitter</source>
@@ -295,6 +383,10 @@
         <translation>Creates a new image from the photos selected in the filmstrip. Processing runs in the background and can take a while. The source photos are unchanged.</translation>
     </message>
     <message>
+        <source>Choisit entre réduction du bruit par empilement, fusion d’expositions HDR et assemblage panoramique.</source>
+        <translation>Choose stacking for noise reduction, HDR merge for bracketed exposures, or panorama stitching.</translation>
+    </message>
+    <message>
         <source>%1 photos sélectionnées</source>
         <translation>%1 photos selected</translation>
     </message>
@@ -307,20 +399,44 @@
         <translation>Reference</translation>
     </message>
     <message>
+        <source>Choisit la photo sur laquelle les autres vues seront alignées.</source>
+        <translation>Chooses the photo used to align the other frames.</translation>
+    </message>
+    <message>
         <source>Mouvement</source>
         <translation>Motion</translation>
+    </message>
+    <message>
+        <source>Dose la correction des doublons causés par un sujet mobile dans le HDR.</source>
+        <translation>Controls how HDR merge handles ghosting from moving subjects.</translation>
     </message>
     <message>
         <source>Projection</source>
         <translation>Projection</translation>
     </message>
     <message>
+        <source>Choisit la manière de projeter les photos sur la surface du panorama.</source>
+        <translation>Chooses how the photos are projected onto the panorama.</translation>
+    </message>
+    <message>
         <source>Bords</source>
         <translation>Edges</translation>
     </message>
     <message>
+        <source>Détermine si les bords irréguliers sont gardés ou recadrés.</source>
+        <translation>Chooses how to handle the panorama’s uneven edges.</translation>
+    </message>
+    <message>
+        <source>Calcule un aperçu à partir des vues sélectionnées et des options choisies.</source>
+        <translation>Builds a preview from the selected frames and options.</translation>
+    </message>
+    <message>
         <source>Assembler à nouveau</source>
         <translation>Assemble Again</translation>
+    </message>
+    <message>
+        <source>Demande l’arrêt de l’assemblage en cours.</source>
+        <translation>Requests cancellation of the current assembly.</translation>
     </message>
     <message>
         <source>Annuler</source>
@@ -331,8 +447,20 @@
         <translation>Format</translation>
     </message>
     <message>
+        <source>Choisit le format du fichier résultant de l’assemblage.</source>
+        <translation>Chooses the file format for the assembled image.</translation>
+    </message>
+    <message>
+        <source>Enregistre l’assemblage dans un fichier à l’emplacement choisi.</source>
+        <translation>Saves the assembled image to the selected destination.</translation>
+    </message>
+    <message>
         <source>Exporter…</source>
         <translation>Export…</translation>
+    </message>
+    <message>
+        <source>Ouvre le fichier assemblé dans l’éditeur pour le retoucher.</source>
+        <translation>Opens the assembled image in the editor.</translation>
     </message>
     <message>
         <source>Ouvrir le résultat</source>
@@ -454,6 +582,10 @@
         <translation>Color Grading</translation>
     </message>
     <message>
+        <source>Glissez autour du centre pour choisir la teinte, et vers le bord pour augmenter son intensité.</source>
+        <translation>Drag around the center to pick a hue. Drag toward the edge to increase its intensity.</translation>
+    </message>
+    <message>
         <source>%1 · %2° · %3</source>
         <translation>%1 · %2° · %3</translation>
     </message>
@@ -466,20 +598,40 @@
         <translation>Reset this tonal range (double-click the wheel)</translation>
     </message>
     <message>
+        <source>Choisit la couleur à ajouter à la zone tonale active.</source>
+        <translation>Chooses a color to add to the selected tonal range.</translation>
+    </message>
+    <message>
         <source>Teinte</source>
         <translation>Hue</translation>
+    </message>
+    <message>
+        <source>Dose la couleur ajoutée à la zone tonale active.</source>
+        <translation>Adjusts the strength of the color in the selected tonal range.</translation>
     </message>
     <message>
         <source>Intensité</source>
         <translation>Amount</translation>
     </message>
     <message>
+        <source>Éclaircit ou assombrit la zone tonale active.</source>
+        <translation>Brightens or darkens the selected tonal range.</translation>
+    </message>
+    <message>
         <source>Luminance</source>
         <translation>Luminance</translation>
     </message>
     <message>
+        <source>Ajuste le chevauchement entre les zones tonales et adoucit leurs transitions.</source>
+        <translation>Controls how much tonal ranges overlap and how smoothly they blend.</translation>
+    </message>
+    <message>
         <source>Fusion</source>
         <translation>Blending</translation>
+    </message>
+    <message>
+        <source>Déplace l’équilibre de la coloration entre les ombres et les hautes lumières.</source>
+        <translation>Shifts the color grading balance between shadows and highlights.</translation>
     </message>
     <message>
         <source>Balance</source>
@@ -537,12 +689,24 @@
         <translation>Reset %1 color range</translation>
     </message>
     <message>
+        <source>Déplace la teinte des pixels de la famille de couleurs sélectionnée.</source>
+        <translation>Shifts the hue of pixels in the selected color range.</translation>
+    </message>
+    <message>
         <source>Teinte</source>
         <translation>Hue</translation>
     </message>
     <message>
+        <source>Ajuste l’intensité de la famille de couleurs sélectionnée.</source>
+        <translation>Adjusts saturation in the selected color range.</translation>
+    </message>
+    <message>
         <source>Saturation %1</source>
         <translation>%1 Saturation</translation>
+    </message>
+    <message>
+        <source>Éclaircit ou assombrit la famille de couleurs sélectionnée.</source>
+        <translation>Brightens or darkens the selected color range.</translation>
     </message>
     <message>
         <source>Luminance %1</source>
@@ -606,8 +770,16 @@
 <context>
     <name>ConfirmationFooter</name>
     <message>
+        <source>Ferme la confirmation et conserve l’état actuel.</source>
+        <translation>Closes the confirmation and keeps the current settings.</translation>
+    </message>
+    <message>
         <source>Annuler</source>
         <translation>Cancel</translation>
+    </message>
+    <message>
+        <source>Exécute l’action décrite dans la confirmation.</source>
+        <translation>Performs the action described in the confirmation.</translation>
     </message>
 </context>
 <context>
@@ -699,6 +871,14 @@
         <source>Image suivante</source>
         <translation>Next Image</translation>
     </message>
+    <message>
+        <source>Ouvre la photo précédente (%1).</source>
+        <translation>Opens the previous photo (%1).</translation>
+    </message>
+    <message>
+        <source>Ouvre la photo suivante (%1).</source>
+        <translation>Opens the next photo (%1).</translation>
+    </message>
 </context>
 <context>
     <name>GeometryControls</name>
@@ -745,12 +925,24 @@
         <translation>Orientation</translation>
     </message>
     <message>
+        <source>Tourne la photo d’un quart de tour dans le sens horaire.</source>
+        <translation>Rotates the photo 90° clockwise.</translation>
+    </message>
+    <message>
         <source>Pivoter de 90° à droite</source>
         <translation>Rotate 90° Right</translation>
     </message>
     <message>
+        <source>Intervertit la gauche et la droite de la photo.</source>
+        <translation>Flips the photo from left to right.</translation>
+    </message>
+    <message>
         <source>Miroir horizontal</source>
         <translation>Flip Horizontal</translation>
+    </message>
+    <message>
+        <source>Intervertit le haut et le bas de la photo.</source>
+        <translation>Flips the photo from top to bottom.</translation>
     </message>
     <message>
         <source>Miroir vertical</source>
@@ -793,16 +985,36 @@
         <translation>Aspect Ratio</translation>
     </message>
     <message>
+        <source>Fixe le rapport largeur sur hauteur du cadre de recadrage.</source>
+        <translation>Sets the aspect ratio of the crop frame.</translation>
+    </message>
+    <message>
+        <source>Déplace le bord gauche du cadre par rapport à la largeur de la photo.</source>
+        <translation>Moves the left edge of the crop as a percentage of the photo width.</translation>
+    </message>
+    <message>
         <source>Gauche (%)</source>
         <translation>Left (%)</translation>
+    </message>
+    <message>
+        <source>Déplace le bord supérieur du cadre par rapport à la hauteur de la photo.</source>
+        <translation>Moves the top edge of the crop as a percentage of the photo height.</translation>
     </message>
     <message>
         <source>Haut (%)</source>
         <translation>Top (%)</translation>
     </message>
     <message>
+        <source>Ajuste la largeur du cadre de recadrage.</source>
+        <translation>Adjusts the width of the crop frame.</translation>
+    </message>
+    <message>
         <source>Largeur (%)</source>
         <translation>Width (%)</translation>
+    </message>
+    <message>
+        <source>Ajuste la hauteur du cadre de recadrage.</source>
+        <translation>Adjusts the height of the crop frame.</translation>
     </message>
     <message>
         <source>Hauteur (%)</source>
@@ -813,12 +1025,20 @@
         <translation>%1 × %2 px</translation>
     </message>
     <message>
+        <source>Limite le recadrage à la surface couverte par la photo.</source>
+        <translation>Keeps the crop within the area covered by the photo.</translation>
+    </message>
+    <message>
         <source>Contraindre à l&apos;image</source>
         <translation>Constrain to Image</translation>
     </message>
     <message>
         <source>L&apos;image ne couvre pas tout le cadre : ces zones restent vides, transparentes en PNG et TIFF, noires en JPEG et DNG. Recadrez ou contraignez pour les retirer.</source>
         <translation>The image does not cover the whole frame. Uncovered areas are transparent in PNG and TIFF, and black in JPEG and DNG. Crop or constrain the frame to remove them.</translation>
+    </message>
+    <message>
+        <source>Rétablit les réglages de recadrage.</source>
+        <translation>Resets the crop settings.</translation>
     </message>
     <message>
         <source>Réinitialiser le recadrage</source>
@@ -829,36 +1049,72 @@
         <translation>Transform</translation>
     </message>
     <message>
+        <source>Redresse une ligne inclinée, comme un horizon.</source>
+        <translation>Straightens a tilted line, such as a horizon.</translation>
+    </message>
+    <message>
         <source>Rotation</source>
         <translation>Rotation</translation>
+    </message>
+    <message>
+        <source>Ajuste la perspective verticale, par exemple pour redresser un bâtiment.</source>
+        <translation>Adjusts vertical perspective, for example to straighten a building.</translation>
     </message>
     <message>
         <source>Vertical</source>
         <translation>Vertical</translation>
     </message>
     <message>
+        <source>Ajuste la perspective horizontale pour redresser un sujet pris de côté.</source>
+        <translation>Adjusts horizontal perspective, for example to straighten a photo taken from the side.</translation>
+    </message>
+    <message>
         <source>Horizontal</source>
         <translation>Horizontal</translation>
+    </message>
+    <message>
+        <source>Élargit ou resserre la photo pour ajuster les proportions.</source>
+        <translation>Widens or narrows the photo to adjust its proportions.</translation>
     </message>
     <message>
         <source>Aspect</source>
         <translation>Aspect</translation>
     </message>
     <message>
+        <source>Agrandit ou réduit la photo dans le cadre.</source>
+        <translation>Scales the photo within the frame.</translation>
+    </message>
+    <message>
         <source>Échelle (%)</source>
         <translation>Scale (%)</translation>
+    </message>
+    <message>
+        <source>Déplace la photo horizontalement dans le cadre.</source>
+        <translation>Moves the photo horizontally within the frame.</translation>
     </message>
     <message>
         <source>Décalage horizontal</source>
         <translation>Horizontal Offset</translation>
     </message>
     <message>
+        <source>Déplace la photo verticalement dans le cadre.</source>
+        <translation>Moves the photo vertically within the frame.</translation>
+    </message>
+    <message>
         <source>Décalage vertical</source>
         <translation>Vertical Offset</translation>
     </message>
     <message>
+        <source>Garde les repères de la grille visibles pour aligner les lignes de la photo.</source>
+        <translation>Keeps the grid visible so you can align lines in the photo.</translation>
+    </message>
+    <message>
         <source>Toujours afficher la grille</source>
         <translation>Always Show Grid</translation>
+    </message>
+    <message>
+        <source>Rétablit l’orientation, la perspective et le recadrage de départ.</source>
+        <translation>Resets orientation, perspective, and crop.</translation>
     </message>
     <message>
         <source>Réinitialiser la géométrie</source>
@@ -1124,8 +1380,16 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
         <translation>%1 settings</translation>
     </message>
     <message>
+        <source>Revient à l’état qui précède la dernière action.</source>
+        <translation>Returns to the state before the last change.</translation>
+    </message>
+    <message>
         <source>Annuler</source>
         <translation>Undo</translation>
+    </message>
+    <message>
+        <source>Rétablit la dernière action annulée.</source>
+        <translation>Restores the last change you undid.</translation>
     </message>
     <message>
         <source>Rétablir</source>
@@ -1140,6 +1404,10 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
         <translation>Click to return to a step. Press Delete or right-click to remove its edit.</translation>
     </message>
     <message>
+        <source>Retire cette étape et réapplique les étapes suivantes.</source>
+        <translation>Removes this step and reapplies the steps that follow.</translation>
+    </message>
+    <message>
         <source>Supprimer cette étape</source>
         <translation>Remove This Step</translation>
     </message>
@@ -1148,8 +1416,16 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
         <translation>Snapshots</translation>
     </message>
     <message>
+        <source>Donne un nom à l’état des réglages que vous souhaitez retrouver.</source>
+        <translation>Names the set of edit settings you want to recall later.</translation>
+    </message>
+    <message>
         <source>Nom de l&apos;instantané</source>
         <translation>Snapshot name</translation>
+    </message>
+    <message>
+        <source>Enregistre l’état courant des réglages sous le nom saisi.</source>
+        <translation>Saves the current edit settings under the name you entered.</translation>
     </message>
     <message>
         <source>Créer</source>
@@ -1663,9 +1939,12 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
         <source>Classement</source>
         <translation>Classification</translation>
     </message>
-    <message>
-        <source>%1 étoile(s)</source>
-        <translation>%1-star rating</translation>
+    <message numerus="yes">
+        <source>Attribue %n étoile(s) à la photo.</source>
+        <translation>
+            <numerusform>Gives the photo %n star.</numerusform>
+            <numerusform>Gives the photo %n stars.</numerusform>
+        </translation>
     </message>
     <message>
         <source>Retirer le drapeau</source>
@@ -1694,6 +1973,10 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
     <message>
         <source>Violet</source>
         <translation>Purple</translation>
+    </message>
+    <message>
+        <source>Applique le libellé de couleur %1 à la photo.</source>
+        <translation>Applies the %1 color label to the photo.</translation>
     </message>
     <message>
         <source>Historique</source>
@@ -1796,12 +2079,20 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
         <source>Palette de l’interface</source>
         <translation>Interface Palette</translation>
     </message>
+    <message>
+        <source>Applique la palette %1 à l’interface.</source>
+        <translation>Applies the %1 palette to the interface.</translation>
+    </message>
 </context>
 <context>
     <name>InterfacePreferencesPane</name>
     <message>
         <source>Langue</source>
         <translation>Language</translation>
+    </message>
+    <message>
+        <source>Change la langue de l’interface ou suit celle de l’ordinateur.</source>
+        <translation>Chooses the interface language or follows the system language.</translation>
     </message>
     <message>
         <source>Langue de l’ordinateur</source>
@@ -1816,16 +2107,32 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
         <translation>Show Image Info</translation>
     </message>
     <message>
+        <source>Affiche les métadonnées et les marquages de la photo ouverte.</source>
+        <translation>Shows metadata and labels for the open photo.</translation>
+    </message>
+    <message>
         <source>Afficher l’histogramme</source>
         <translation>Show Histogram</translation>
+    </message>
+    <message>
+        <source>Affiche la répartition des tons et des canaux de l’aperçu.</source>
+        <translation>Shows the distribution of tones and channels in the preview.</translation>
     </message>
     <message>
         <source>Afficher le ruban des images</source>
         <translation>Show Filmstrip</translation>
     </message>
     <message>
+        <source>Affiche les vignettes du dossier pour naviguer et sélectionner des photos.</source>
+        <translation>Shows folder thumbnails for browsing and selecting photos.</translation>
+    </message>
+    <message>
         <source>Afficher l’aide des commandes après 2 secondes de survol</source>
         <translation>Show Help Tips After 2 Seconds</translation>
+    </message>
+    <message>
+        <source>Affiche une explication après deux secondes de souris immobile sur une commande.</source>
+        <translation>Shows help after the pointer rests on a control for two seconds.</translation>
     </message>
     <message>
         <source>Disposition et lisibilité</source>
@@ -1836,8 +2143,16 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
         <translation>Settings Panel Width (px)</translation>
     </message>
     <message>
+        <source>Élargit ou resserre le panneau des réglages à droite.</source>
+        <translation>Makes the Settings panel on the right wider or narrower.</translation>
+    </message>
+    <message>
         <source>Taille du texte des informations (px)</source>
         <translation>Info Text Size (px)</translation>
+    </message>
+    <message>
+        <source>Ajuste la taille du texte dans le panneau Informations.</source>
+        <translation>Adjusts the text size in the Info panel.</translation>
     </message>
 </context>
 <context>
@@ -1859,6 +2174,18 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
         <translation>View</translation>
     </message>
     <message>
+        <source>Affiche ou masque le panneau des informations de la photo.</source>
+        <translation>Shows or hides the Info panel.</translation>
+    </message>
+    <message>
+        <source>Affiche ou masque l’histogramme.</source>
+        <translation>Shows or hides the histogram.</translation>
+    </message>
+    <message>
+        <source>Affiche ou masque le ruban qui permet de parcourir les photos.</source>
+        <translation>Shows or hides the filmstrip for browsing photos.</translation>
+    </message>
+    <message>
         <source>Préférences</source>
         <translation>Preferences</translation>
     </message>
@@ -1869,6 +2196,10 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
     <message>
         <source>Ouvrez un dossier ou une image</source>
         <translation>Open a folder or an image</translation>
+    </message>
+    <message>
+        <source>Parcourt les fichiers pour ouvrir une photo dans l’éditeur.</source>
+        <translation>Browse for a photo to open in the editor.</translation>
     </message>
     <message>
         <source>Ouvrir…</source>
@@ -1944,8 +2275,16 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
 <context>
     <name>MasksPanel</name>
     <message>
+        <source>Remonte le masque d’un cran dans la liste.</source>
+        <translation>Moves the mask up one position in the list.</translation>
+    </message>
+    <message>
         <source>Passer devant</source>
         <translation>Move Up</translation>
+    </message>
+    <message>
+        <source>Descend le masque d’un cran dans la liste.</source>
+        <translation>Moves the mask down one position in the list.</translation>
     </message>
     <message>
         <source>Passer derrière</source>
@@ -1956,32 +2295,64 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
         <translation>Brush</translation>
     </message>
     <message>
+        <source>Peignez directement la zone à retoucher.</source>
+        <translation>Paint directly over the area you want to adjust.</translation>
+    </message>
+    <message>
         <source>Dégradé linéaire</source>
         <translation>Linear Gradient</translation>
+    </message>
+    <message>
+        <source>Tracez une ligne pour faire varier progressivement l’effet dans une direction.</source>
+        <translation>Draw a line to fade the effect in one direction.</translation>
     </message>
     <message>
         <source>Dégradé radial</source>
         <translation>Radial Gradient</translation>
     </message>
     <message>
+        <source>Tracez une ellipse avec une transition adoucie autour de sa zone centrale.</source>
+        <translation>Draw an ellipse with a soft transition around its center.</translation>
+    </message>
+    <message>
         <source>Plage</source>
         <translation>Luminance Range</translation>
+    </message>
+    <message>
+        <source>Sélectionnez une plage de luminosité à l’aide de ses limites sombre et claire.</source>
+        <translation>Select a luminance range by setting its dark and light limits.</translation>
     </message>
     <message>
         <source>Cône triangulaire</source>
         <translation>Triangular Beam</translation>
     </message>
     <message>
+        <source>Tracez un spot qui s’élargit de la pointe vers la base.</source>
+        <translation>Draw a beam that widens from tip to base.</translation>
+    </message>
+    <message>
         <source>Cône trapézoïdal</source>
         <translation>Trapezoid Beam</translation>
+    </message>
+    <message>
+        <source>Tracez un faisceau dont les deux extrémités ont une largeur réglable.</source>
+        <translation>Draw a beam with adjustable width at both ends.</translation>
     </message>
     <message>
         <source>Contour fermé</source>
         <translation>Closed Outline</translation>
     </message>
     <message>
+        <source>Suivez le contour de la zone. Il se ferme quand vous relâchez le pointeur.</source>
+        <translation>Trace the outline. It closes when you release the pointer.</translation>
+    </message>
+    <message>
         <source>Objet (IA)</source>
         <translation>Object (AI)</translation>
+    </message>
+    <message>
+        <source>Cliquez dans l’objet pour guider l’IA, puis validez le masque proposé.</source>
+        <translation>Click inside the object to guide the AI, then confirm the proposed mask.</translation>
     </message>
     <message>
         <source>Ajouter</source>
@@ -2004,24 +2375,48 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
         <translation>Exposure</translation>
     </message>
     <message>
+        <source>Éclaircit ou assombrit les tons dans la zone du masque.</source>
+        <translation>Brightens or darkens tones in the masked area.</translation>
+    </message>
+    <message>
         <source>Contraste</source>
         <translation>Contrast</translation>
+    </message>
+    <message>
+        <source>Renforce ou atténue les écarts entre tons clairs et sombres dans le masque.</source>
+        <translation>Increases or decreases the difference between light and dark tones in the mask.</translation>
     </message>
     <message>
         <source>Hautes lumières</source>
         <translation>Highlights</translation>
     </message>
     <message>
+        <source>Ajuste les tons clairs dans la zone du masque.</source>
+        <translation>Adjusts highlights in the masked area.</translation>
+    </message>
+    <message>
         <source>Ombres</source>
         <translation>Shadows</translation>
+    </message>
+    <message>
+        <source>Ajuste les tons sombres dans la zone du masque.</source>
+        <translation>Adjusts shadows in the masked area.</translation>
     </message>
     <message>
         <source>Blancs</source>
         <translation>Whites</translation>
     </message>
     <message>
+        <source>Déplace le point blanc dans la zone du masque.</source>
+        <translation>Adjusts the white point in the masked area.</translation>
+    </message>
+    <message>
         <source>Noirs</source>
         <translation>Blacks</translation>
+    </message>
+    <message>
+        <source>Déplace le point noir dans la zone du masque.</source>
+        <translation>Adjusts the black point in the masked area.</translation>
     </message>
     <message>
         <source>Couleur</source>
@@ -2032,16 +2427,32 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
         <translation>Temperature</translation>
     </message>
     <message>
+        <source>Réchauffe ou refroidit le rendu dans la zone du masque.</source>
+        <translation>Makes the masked area warmer or cooler.</translation>
+    </message>
+    <message>
         <source>Nuance</source>
         <translation>Tint</translation>
+    </message>
+    <message>
+        <source>Ajuste la dominante verte ou magenta dans la zone du masque.</source>
+        <translation>Adjusts the green or magenta tint in the masked area.</translation>
     </message>
     <message>
         <source>Vibrance</source>
         <translation>Vibrance</translation>
     </message>
     <message>
+        <source>Ajuste surtout les couleurs peu saturées dans la zone du masque.</source>
+        <translation>Adjusts mainly muted colors in the masked area.</translation>
+    </message>
+    <message>
         <source>Saturation</source>
         <translation>Saturation</translation>
+    </message>
+    <message>
+        <source>Renforce ou atténue l’intensité des couleurs dans le masque.</source>
+        <translation>Increases or decreases color intensity in the masked area.</translation>
     </message>
     <message>
         <source>Effets</source>
@@ -2052,12 +2463,24 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
         <translation>Texture</translation>
     </message>
     <message>
+        <source>Renforce ou adoucit les petits détails dans la zone du masque.</source>
+        <translation>Enhances or softens fine detail in the masked area.</translation>
+    </message>
+    <message>
         <source>Clarté</source>
         <translation>Clarity</translation>
     </message>
     <message>
+        <source>Ajuste le contraste local des détails moyens dans le masque.</source>
+        <translation>Adjusts local contrast in medium-sized details in the mask.</translation>
+    </message>
+    <message>
         <source>Correction du voile</source>
         <translation>Dehaze</translation>
+    </message>
+    <message>
+        <source>Atténue ou renforce l’effet de voile dans la zone du masque.</source>
+        <translation>Reduces or increases haze in the masked area.</translation>
     </message>
     <message>
         <source>Détail</source>
@@ -2068,12 +2491,24 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
         <translation>Luminance Noise</translation>
     </message>
     <message>
+        <source>Ajuste l’atténuation du grain de luminance dans la zone du masque.</source>
+        <translation>Adjusts luminance noise reduction in the masked area.</translation>
+    </message>
+    <message>
         <source>Bruit de couleur</source>
         <translation>Color Noise</translation>
     </message>
     <message>
+        <source>Ajuste l’atténuation du bruit coloré dans la zone du masque.</source>
+        <translation>Adjusts color noise reduction in the masked area.</translation>
+    </message>
+    <message>
         <source>Netteté</source>
         <translation>Sharpening</translation>
+    </message>
+    <message>
+        <source>Renforce ou adoucit les contours dans la zone du masque.</source>
+        <translation>Sharpens or softens edges in the masked area.</translation>
     </message>
     <message>
         <source>Masques</source>
@@ -2100,12 +2535,24 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
         <translation>Add more clicks as needed, then confirm when the highlighted area looks right.</translation>
     </message>
     <message>
+        <source>Transforme la proposition affichée en masque utilisable pour les retouches locales.</source>
+        <translation>Turns the previewed selection into a mask for local adjustments.</translation>
+    </message>
+    <message>
         <source>Valider</source>
         <translation>Confirm</translation>
     </message>
     <message>
+        <source>Retire le dernier clic de guidage et recalcule la proposition.</source>
+        <translation>Removes your last guiding click and recalculates the selection.</translation>
+    </message>
+    <message>
         <source>Annuler le clic</source>
         <translation>Undo Click</translation>
+    </message>
+    <message>
+        <source>Quitte la sélection d’objet et abandonne la proposition en cours.</source>
+        <translation>Exits object selection and discards the current proposal.</translation>
     </message>
     <message>
         <source>Annuler</source>
@@ -2120,8 +2567,20 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
         <translation>Move %1</translation>
     </message>
     <message>
+        <source>Glissez cette poignée pour changer l’ordre du masque.</source>
+        <translation>Drag this handle to reorder the mask.</translation>
+    </message>
+    <message>
+        <source>Applique ou suspend les réglages de ce masque.</source>
+        <translation>Turns this mask’s adjustments on or off.</translation>
+    </message>
+    <message>
         <source>Afficher %1</source>
         <translation>Show %1</translation>
+    </message>
+    <message>
+        <source>Sélectionne le masque pour modifier sa zone et ses réglages.</source>
+        <translation>Selects the mask so you can change its area and settings.</translation>
     </message>
     <message>
         <source>Dupliquer %1</source>
@@ -2140,20 +2599,40 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
         <translation>Delete</translation>
     </message>
     <message>
+        <source>Renomme le masque pour le retrouver dans la liste.</source>
+        <translation>Renames the mask so you can find it in the list.</translation>
+    </message>
+    <message>
         <source>Nom du masque</source>
         <translation>Mask Name</translation>
+    </message>
+    <message>
+        <source>Montre dans la photo la zone affectée par le masque actif.</source>
+        <translation>Shows the area of the photo affected by the active mask.</translation>
     </message>
     <message>
         <source>Afficher la zone</source>
         <translation>Show Mask Area</translation>
     </message>
     <message>
+        <source>Utilise l’IA pour ajuster les bords du masque à partir de la zone tracée.</source>
+        <translation>Uses AI to refine the mask edges based on the area you drew.</translation>
+    </message>
+    <message>
         <source>Affiner</source>
         <translation>Refine</translation>
     </message>
     <message>
+        <source>Applique le contour proposé au masque actif.</source>
+        <translation>Applies the proposed outline to the active mask.</translation>
+    </message>
+    <message>
         <source>Appliquer</source>
         <translation>Apply</translation>
+    </message>
+    <message>
+        <source>Ferme l’aperçu d’affinage et conserve le tracé précédent.</source>
+        <translation>Closes the refinement preview and keeps the previous outline.</translation>
     </message>
     <message>
         <source>Affinage du masque en cours…</source>
@@ -2168,12 +2647,20 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
         <translation>Refinement preview</translation>
     </message>
     <message>
+        <source>Dose l’effet de tous les réglages du masque dans sa zone.</source>
+        <translation>Controls the strength of all adjustments in the masked area.</translation>
+    </message>
+    <message>
         <source>Opacité (%)</source>
         <translation>Opacity (%)</translation>
     </message>
     <message>
         <source>Zone</source>
         <translation>Area</translation>
+    </message>
+    <message>
+        <source>Choisit la forme à modifier à l’intérieur du masque actif.</source>
+        <translation>Selects the shape you want to edit within the active mask.</translation>
     </message>
     <message>
         <source>Affinage du contour</source>
@@ -2184,8 +2671,24 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
         <translation>Object not found</translation>
     </message>
     <message>
+        <source>Retire cette forme de la zone du masque.</source>
+        <translation>Removes this shape from the mask.</translation>
+    </message>
+    <message>
         <source>Retirer cette forme</source>
         <translation>Remove This Shape</translation>
+    </message>
+    <message>
+        <source>Choisit si la prochaine forme ajoute, retire ou recoupe la zone du masque.</source>
+        <translation>Chooses whether the next shape adds to, subtracts from, or intersects the masked area.</translation>
+    </message>
+    <message>
+        <source>Choisit l’outil qui dessinera la prochaine forme du masque.</source>
+        <translation>Chooses the tool for drawing the next mask shape.</translation>
+    </message>
+    <message>
+        <source>Ajoute la forme choisie au masque avec la combinaison sélectionnée.</source>
+        <translation>Adds the selected shape to the mask using the chosen combination mode.</translation>
     </message>
     <message>
         <source>Ajouter à la zone</source>
@@ -2220,44 +2723,92 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
         <translation>The model selected this area. Add, subtract, or intersect another shape to correct it.</translation>
     </message>
     <message>
+        <source>Ajuste le diamètre du pinceau de masque.</source>
+        <translation>Adjusts the diameter of the mask brush.</translation>
+    </message>
+    <message>
         <source>Taille (%)</source>
         <translation>Size (%)</translation>
+    </message>
+    <message>
+        <source>Adoucit les bords des prochains coups de pinceau.</source>
+        <translation>Softens the edges of the next brush strokes.</translation>
     </message>
     <message>
         <source>Contour progressif (%)</source>
         <translation>Feather (%)</translation>
     </message>
     <message>
+        <source>Dose la quantité de masque déposée par le pinceau.</source>
+        <translation>Controls how much of the mask the brush applies.</translation>
+    </message>
+    <message>
         <source>Débit (%)</source>
         <translation>Flow (%)</translation>
+    </message>
+    <message>
+        <source>Ajuste la largeur du cône près de son origine.</source>
+        <translation>Adjusts the width near the start of the beam.</translation>
     </message>
     <message>
         <source>Largeur au départ (%)</source>
         <translation>Start Width (%)</translation>
     </message>
     <message>
+        <source>Ajuste la largeur du cône près de son extrémité.</source>
+        <translation>Adjusts the width near the far end of the beam.</translation>
+    </message>
+    <message>
         <source>Largeur à l’arrivée (%)</source>
         <translation>End Width (%)</translation>
+    </message>
+    <message>
+        <source>Étale la lumière du spot de la pointe vers la base.</source>
+        <translation>Changes how the light spreads from the tip to the base of the beam.</translation>
     </message>
     <message>
         <source>Diffusion du spot (%)</source>
         <translation>Beam Spread (%)</translation>
     </message>
     <message>
+        <source>Adoucit la transition entre la zone de la forme et son extérieur.</source>
+        <translation>Softens the transition between the shape and the surrounding area.</translation>
+    </message>
+    <message>
+        <source>Fait tourner la forme sélectionnée.</source>
+        <translation>Rotates the selected shape.</translation>
+    </message>
+    <message>
         <source>Angle</source>
         <translation>Angle</translation>
+    </message>
+    <message>
+        <source>Fixe la limite sombre de la plage de luminance sélectionnée.</source>
+        <translation>Sets the dark limit of the selected luminance range.</translation>
     </message>
     <message>
         <source>Tons sombres (%)</source>
         <translation>Dark Tones (%)</translation>
     </message>
     <message>
+        <source>Fixe la limite claire de la plage de luminance sélectionnée.</source>
+        <translation>Sets the light limit of the selected luminance range.</translation>
+    </message>
+    <message>
         <source>Tons clairs (%)</source>
         <translation>Light Tones (%)</translation>
     </message>
     <message>
+        <source>Adoucit la transition aux limites de la plage de luminance.</source>
+        <translation>Softens the transition at the limits of the luminance range.</translation>
+    </message>
+    <message>
         <source>Lissage (%)</source>
         <translation>Smoothness (%)</translation>
+    </message>
+    <message>
+        <source>Échange l’intérieur et l’extérieur de la forme.</source>
+        <translation>Swaps the inside and outside of the shape.</translation>
     </message>
     <message>
         <source>Inverser</source>
@@ -2389,6 +2940,10 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
         <translation>Reshoot: %1 + %2 — %3</translation>
     </message>
     <message>
+        <source>Choisit le dossier contenant les noirs et les aplats de la séance.</source>
+        <translation>Chooses the folder containing the session’s dark frames and flats.</translation>
+    </message>
+    <message>
         <source>Choisir le dossier de la séance…</source>
         <translation>Choose Session Folder…</translation>
     </message>
@@ -2397,8 +2952,16 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
         <translation>Another Folder…</translation>
     </message>
     <message>
+        <source>Mesure le bruit dans les paires et vérifie la loi de bruit pour chaque ISO.</source>
+        <translation>Measures noise in the pairs and validates the noise model for each ISO.</translation>
+    </message>
+    <message>
         <source>Mesurer et qualifier</source>
         <translation>Measure and Qualify</translation>
+    </message>
+    <message>
+        <source>Enregistre localement le profil de bruit qualifié pour ce boîtier et ce mode RAW.</source>
+        <translation>Saves the qualified noise profile locally for this camera and RAW mode.</translation>
     </message>
     <message>
         <source>Profil enregistré</source>
@@ -2409,20 +2972,40 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
         <translation>Save Local Profile</translation>
     </message>
     <message>
+        <source>Exporte les résultats détaillés de la séance dans un rapport JSON.</source>
+        <translation>Exports the detailed session results as a JSON report.</translation>
+    </message>
+    <message>
         <source>Exporter le rapport…</source>
         <translation>Export Report…</translation>
+    </message>
+    <message>
+        <source>Crée un fichier JSON de contribution que vous pourrez partager.</source>
+        <translation>Creates a contribution JSON file you can choose to share.</translation>
     </message>
     <message>
         <source>Exporter la contribution…</source>
         <translation>Export Contribution…</translation>
     </message>
     <message>
+        <source>Ferme les résultats de cette séance pour choisir un autre dossier.</source>
+        <translation>Closes the current results so you can select another folder.</translation>
+    </message>
+    <message>
         <source>Nouvelle séance</source>
         <translation>New Session</translation>
     </message>
     <message>
+        <source>Demande l’arrêt de la lecture ou des mesures en cours.</source>
+        <translation>Requests cancellation of the current read or measurement.</translation>
+    </message>
+    <message>
         <source>Annuler</source>
         <translation>Cancel</translation>
+    </message>
+    <message>
+        <source>Ferme l’assistant de qualification du bruit.</source>
+        <translation>Closes the noise qualification assistant.</translation>
     </message>
     <message>
         <source>Fermer</source>
@@ -2455,6 +3038,10 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
         <translation>No local profiles.</translation>
     </message>
     <message>
+        <source>Autorise IPR à utiliser ce profil pour les RAW compatibles.</source>
+        <translation>Allows IPR to use this profile for compatible RAW files.</translation>
+    </message>
+    <message>
         <source>%1 — %2 — ISO %3</source>
         <translation>%1 — %2 — ISO %3</translation>
     </message>
@@ -2463,12 +3050,24 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
         <translation>Export…</translation>
     </message>
     <message>
+        <source>Enregistre une copie JSON de ce profil de bruit local.</source>
+        <translation>Saves a JSON copy of this local noise profile.</translation>
+    </message>
+    <message>
+        <source>Retire ce profil du catalogue local.</source>
+        <translation>Removes this profile from the local catalog.</translation>
+    </message>
+    <message>
         <source>Supprimer</source>
         <translation>Delete</translation>
     </message>
     <message>
         <source>Fichiers ignorés : %1</source>
         <translation>Files skipped: %1</translation>
+    </message>
+    <message>
+        <source>Ajoute au catalogue local un profil de bruit depuis un fichier JSON.</source>
+        <translation>Adds a noise profile to the local catalog from a JSON file.</translation>
     </message>
     <message>
         <source>Importer un profil…</source>
@@ -2779,6 +3378,10 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
 <context>
     <name>PhotoContextMenu</name>
     <message>
+        <source>Ouvre la photo associée à cette vignette.</source>
+        <translation>Opens the photo associated with this thumbnail.</translation>
+    </message>
+    <message>
         <source>Ouvrir cette image</source>
         <translation>Open This Image</translation>
     </message>
@@ -2794,12 +3397,20 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
 <context>
     <name>PointColorModule</name>
     <message>
+        <source>Prélève dans la photo une couleur à retoucher et ses teintes voisines.</source>
+        <translation>Samples a color from the photo for editing together with nearby colors.</translation>
+    </message>
+    <message>
         <source>Cliquez dans la photo (Échap pour annuler)</source>
         <translation>Click the photo (Esc to cancel)</translation>
     </message>
     <message>
         <source>Sélectionner une couleur dans la photo</source>
         <translation>Pick a Color from the Photo</translation>
+    </message>
+    <message>
+        <source>Sélectionne cet échantillon de couleur pour le modifier.</source>
+        <translation>Selects this color sample for editing.</translation>
     </message>
     <message>
         <source>Aucune couleur choisie</source>
@@ -2810,24 +3421,48 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
         <translation>Remove Selected Color</translation>
     </message>
     <message>
+        <source>Déplace la teinte des couleurs retenues par l’échantillon.</source>
+        <translation>Shifts the hue of the colors covered by the sample.</translation>
+    </message>
+    <message>
         <source>Changement de teinte</source>
         <translation>Hue Shift</translation>
+    </message>
+    <message>
+        <source>Renforce ou atténue les couleurs retenues par l’échantillon.</source>
+        <translation>Adjusts saturation for the colors covered by the sample.</translation>
     </message>
     <message>
         <source>Changement de saturation</source>
         <translation>Saturation Shift</translation>
     </message>
     <message>
+        <source>Éclaircit ou assombrit les couleurs retenues par l’échantillon.</source>
+        <translation>Brightens or darkens the colors covered by the sample.</translation>
+    </message>
+    <message>
         <source>Changement de luminance</source>
         <translation>Luminance Shift</translation>
+    </message>
+    <message>
+        <source>Rapproche ou écarte les teintes et luminosités autour de la couleur prélevée.</source>
+        <translation>Spreads or gathers hues and lightness values around the sampled color.</translation>
     </message>
     <message>
         <source>Variance</source>
         <translation>Variance</translation>
     </message>
     <message>
+        <source>Élargit ou resserre la plage de couleurs autour de l’échantillon.</source>
+        <translation>Widens or narrows the color range around the sample.</translation>
+    </message>
+    <message>
         <source>Gamme</source>
         <translation>Range</translation>
+    </message>
+    <message>
+        <source>Met en évidence les pixels concernés par l’échantillon.</source>
+        <translation>Highlights the pixels affected by the color sample.</translation>
     </message>
     <message>
         <source>Visualisation des plages</source>
@@ -2845,6 +3480,10 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
         <translation>Preferences</translation>
     </message>
     <message>
+        <source>Ferme la fenêtre. Les préférences sont enregistrées au fil des changements.</source>
+        <translation>Closes the window. Preferences are saved as you change them.</translation>
+    </message>
+    <message>
         <source>Fermer</source>
         <translation>Close</translation>
     </message>
@@ -2853,16 +3492,32 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
         <translation>Interface</translation>
     </message>
     <message>
+        <source>Règle les panneaux visibles, leur taille et l’aide au survol.</source>
+        <translation>Controls which panels are visible, their size, and the help tips.</translation>
+    </message>
+    <message>
         <source>Apparence</source>
         <translation>Appearance</translation>
+    </message>
+    <message>
+        <source>Choisit la palette de l’interface et le fond de la zone image.</source>
+        <translation>Chooses the interface palette and the image area background.</translation>
     </message>
     <message>
         <source>Avancé · RAW</source>
         <translation>Advanced RAW</translation>
     </message>
     <message>
+        <source>Configure les options de développement RAW et autorise les outils IA.</source>
+        <translation>Configures RAW development options and enables AI tools.</translation>
+    </message>
+    <message>
         <source>Raccourcis</source>
         <translation>Shortcuts</translation>
+    </message>
+    <message>
+        <source>Permet de consulter et de modifier les raccourcis clavier.</source>
+        <translation>Shows and lets you change keyboard shortcuts.</translation>
     </message>
     <message>
         <source>Préférences en lecture seule : format invalide, plus récent ou fichier inaccessible.</source>
@@ -2898,8 +3553,16 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
 <context>
     <name>RawCalibrationModule</name>
     <message>
+        <source>Applique la calibration disponible pour ce boîtier à l’ouverture du RAW.</source>
+        <translation>Applies the camera’s available calibration when opening the RAW file.</translation>
+    </message>
+    <message>
         <source>Calibration RAW — rendu du boîtier</source>
         <translation>RAW Calibration — Camera Rendering</translation>
+    </message>
+    <message>
+        <source>Charge un manifeste personnalisé de calibration RAW.</source>
+        <translation>Loads a custom RAW calibration manifest.</translation>
     </message>
     <message>
         <source>Choisir le manifeste…</source>
@@ -3045,6 +3708,14 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
     <message>
         <source>Profil couleur DCP</source>
         <translation>DCP Color Profile</translation>
+    </message>
+    <message>
+        <source>Choisit le profil qui donne au RAW son rendu de couleur et de tonalité.</source>
+        <translation>Chooses the profile that shapes the color and tone of the RAW image.</translation>
+    </message>
+    <message>
+        <source>Estime la balance des blancs à partir de la photo au lieu des réglages de prise de vue.</source>
+        <translation>Estimates white balance from the photo instead of using the capture settings.</translation>
     </message>
     <message>
         <source>Balance des blancs automatique</source>
@@ -3202,6 +3873,10 @@ Profile exposure compensation: %1 EV, effective baseline %2 EV.
         <translation>Remove</translation>
     </message>
     <message>
+        <source>Peignez une zone à effacer et à reconstruire depuis ses alentours.</source>
+        <translation>Paint the area to remove and reconstruct from its surroundings.</translation>
+    </message>
+    <message>
         <source>Peignez ce qui doit disparaître : la zone est inventée à partir de ce qui l&apos;entoure. Convaincant sur un ciel ou une texture régulière, à vérifier ailleurs.</source>
         <translation>Paint over what you want to remove. The area is rebuilt from its surroundings. This works well on skies or even textures. Check the result on other surfaces.</translation>
     </message>
@@ -3210,12 +3885,20 @@ Profile exposure compensation: %1 EV, effective baseline %2 EV.
         <translation>Heal</translation>
     </message>
     <message>
+        <source>Remplace la texture peinte par celle d’une zone source en préservant les tons de la cible.</source>
+        <translation>Replaces texture in the painted area with texture from the source while preserving the target’s tones.</translation>
+    </message>
+    <message>
         <source>Peignez la zone : elle prend la texture d&apos;un autre endroit, à la lumière de ses alentours. Idéal pour une poussière ou un petit défaut.</source>
         <translation>Paint the area to replace its texture with texture from another spot while matching the surrounding tones. Use it for dust spots and small blemishes.</translation>
     </message>
     <message>
         <source>Tampon</source>
         <translation>Clone Stamp</translation>
+    </message>
+    <message>
+        <source>Copie les pixels d’une autre zone dans la zone peinte.</source>
+        <translation>Copies pixels from another area into the painted area.</translation>
     </message>
     <message>
         <source>Peignez la zone à remplacer, puis cliquez sur l&apos;endroit à copier. Le résultat s&apos;applique automatiquement.</source>
@@ -3238,6 +3921,10 @@ Profile exposure compensation: %1 EV, effective baseline %2 EV.
         <translation>From Object (AI)</translation>
     </message>
     <message>
+        <source>Délimite au clic l’objet qui servira de zone à cette retouche.</source>
+        <translation>Uses your clicks to outline the object to retouch.</translation>
+    </message>
+    <message>
         <source>Analyse de l&apos;image par le modèle de détection…</source>
         <translation>Analyzing the image for object detection…</translation>
     </message>
@@ -3250,12 +3937,24 @@ Profile exposure compensation: %1 EV, effective baseline %2 EV.
         <translation>Add more clicks as needed, then confirm when the highlighted area looks right.</translation>
     </message>
     <message>
+        <source>Confirme la zone de l’objet et lance la retouche choisie.</source>
+        <translation>Confirms the object area and applies the selected retouch.</translation>
+    </message>
+    <message>
         <source>Valider</source>
         <translation>Confirm</translation>
     </message>
     <message>
+        <source>Retire le dernier clic donné à l’IA et recalcule la zone.</source>
+        <translation>Removes your last guiding click and recalculates the area.</translation>
+    </message>
+    <message>
         <source>Annuler le clic</source>
         <translation>Undo Click</translation>
+    </message>
+    <message>
+        <source>Abandonne la proposition d’objet en cours.</source>
+        <translation>Discards the current object selection.</translation>
     </message>
     <message>
         <source>Annuler</source>
@@ -3266,8 +3965,16 @@ Profile exposure compensation: %1 EV, effective baseline %2 EV.
         <translation>Close</translation>
     </message>
     <message>
+        <source>Applique ou suspend cette retouche.</source>
+        <translation>Turns this retouch on or off.</translation>
+    </message>
+    <message>
         <source>Afficher la retouche %1</source>
         <translation>Show retouch %1</translation>
+    </message>
+    <message>
+        <source>Sélectionne la retouche pour déplacer sa source ou ajuster sa zone.</source>
+        <translation>Selects the retouch so you can move its source or adjust its area.</translation>
     </message>
     <message>
         <source>%1 %2</source>
@@ -3290,6 +3997,10 @@ Profile exposure compensation: %1 EV, effective baseline %2 EV.
         <translation>The object is missing from the photo’s .ipr-data folder. This retouch was skipped.</translation>
     </message>
     <message>
+        <source>Étend la retouche autour de l’objet pour inclure ses bords.</source>
+        <translation>Extends the retouch around the object to include its edges.</translation>
+    </message>
+    <message>
         <source>Marge autour de l&apos;objet (%)</source>
         <translation>Object Margin (%)</translation>
     </message>
@@ -3306,28 +4017,56 @@ Profile exposure compensation: %1 EV, effective baseline %2 EV.
         <translation>Retouch applied. Paint to extend the target, choose another source, or click Done.</translation>
     </message>
     <message>
+        <source>Montre la zone où la retouche s’applique.</source>
+        <translation>Shows the area where the retouch is applied.</translation>
+    </message>
+    <message>
         <source>Afficher la zone</source>
         <translation>Show Retouch Area</translation>
+    </message>
+    <message>
+        <source>Active le pinceau pour peindre la zone à remplacer.</source>
+        <translation>Activates the brush for painting the area to replace.</translation>
     </message>
     <message>
         <source>Peindre la cible</source>
         <translation>Paint Target</translation>
     </message>
     <message>
+        <source>Permet de cliquer dans la photo pour choisir les pixels à copier ou à adapter.</source>
+        <translation>Click in the photo to choose the pixels to clone or heal from.</translation>
+    </message>
+    <message>
         <source>Choisir la source</source>
         <translation>Choose Source</translation>
+    </message>
+    <message>
+        <source>Ajuste le diamètre du pinceau de retouche.</source>
+        <translation>Adjusts the diameter of the retouch brush.</translation>
     </message>
     <message>
         <source>Taille (%)</source>
         <translation>Size (%)</translation>
     </message>
     <message>
+        <source>Adoucit le bord du prochain coup de pinceau pour fondre la retouche.</source>
+        <translation>Softens the edge of the next brush stroke to blend the retouch.</translation>
+    </message>
+    <message>
         <source>Contour progressif (%)</source>
         <translation>Feather (%)</translation>
     </message>
     <message>
+        <source>Dose la retouche et la part de la photo d’origine visible dans la zone.</source>
+        <translation>Controls how much of the retouch and original photo you see in the area.</translation>
+    </message>
+    <message>
         <source>Opacité (%)</source>
         <translation>Opacity (%)</translation>
+    </message>
+    <message>
+        <source>Quitte l’outil actif et conserve la retouche.</source>
+        <translation>Exits the active tool and keeps the retouch.</translation>
     </message>
     <message>
         <source>Terminer</source>
@@ -3388,6 +4127,10 @@ Profile exposure compensation: %1 EV, effective baseline %2 EV.
         <translation>Settings</translation>
     </message>
     <message>
+        <source>Rétablit les valeurs d’origine des réglages de la photo.</source>
+        <translation>Restores the photo’s default adjustment values.</translation>
+    </message>
+    <message>
         <source>Réinitialiser les réglages</source>
         <translation>Reset Settings</translation>
     </message>
@@ -3400,28 +4143,56 @@ Profile exposure compensation: %1 EV, effective baseline %2 EV.
         <translation>Light</translation>
     </message>
     <message>
+        <source>Transforme la photo en noir et blanc en conservant les différences de luminosité.</source>
+        <translation>Converts the photo to black and white while preserving differences in brightness.</translation>
+    </message>
+    <message>
         <source>Niveaux de gris</source>
         <translation>Grayscale</translation>
+    </message>
+    <message>
+        <source>Éclaircit ou assombrit globalement la photo. +1 EV double l’exposition appliquée.</source>
+        <translation>Brightens or darkens the entire photo. +1 EV doubles the applied exposure.</translation>
     </message>
     <message>
         <source>Exposition (EV)</source>
         <translation>Exposure (EV)</translation>
     </message>
     <message>
+        <source>Renforce ou atténue l’écart entre les tons clairs et sombres.</source>
+        <translation>Increases or decreases the difference between light and dark tones.</translation>
+    </message>
+    <message>
         <source>Contraste</source>
         <translation>Contrast</translation>
+    </message>
+    <message>
+        <source>Ajuste les parties lumineuses de la photo, comme un ciel clair.</source>
+        <translation>Adjusts bright areas such as a clear sky.</translation>
     </message>
     <message>
         <source>Hautes lumières</source>
         <translation>Highlights</translation>
     </message>
     <message>
+        <source>Déplace le niveau des tons les plus clairs et agit sur le point blanc.</source>
+        <translation>Shifts the brightest tones and adjusts the white point.</translation>
+    </message>
+    <message>
         <source>Blancs</source>
         <translation>Whites</translation>
     </message>
     <message>
+        <source>Éclaircit ou assombrit les zones d’ombre pour ajuster les détails qui s’y trouvent.</source>
+        <translation>Brightens or darkens shadows to adjust the detail they contain.</translation>
+    </message>
+    <message>
         <source>Ombres</source>
         <translation>Shadows</translation>
+    </message>
+    <message>
+        <source>Déplace le niveau des tons les plus sombres et agit sur le point noir.</source>
+        <translation>Shifts the darkest tones and adjusts the black point.</translation>
     </message>
     <message>
         <source>Noirs</source>
@@ -3436,16 +4207,32 @@ Profile exposure compensation: %1 EV, effective baseline %2 EV.
         <translation>Color</translation>
     </message>
     <message>
+        <source>Vers la gauche, le rendu devient plus froid. Vers la droite, plus chaud.</source>
+        <translation>Move left for cooler colors or right for warmer colors.</translation>
+    </message>
+    <message>
         <source>Température (K)</source>
         <translation>Temperature (K)</translation>
+    </message>
+    <message>
+        <source>Corrige une dominante verte ou magenta dans la balance des blancs.</source>
+        <translation>Corrects a green or magenta cast in the white balance.</translation>
     </message>
     <message>
         <source>Nuance vert ↔ magenta</source>
         <translation>Green ↔ Magenta Tint</translation>
     </message>
     <message>
+        <source>Accentue surtout les couleurs peu saturées. Réduit leur intensité avec une valeur négative.</source>
+        <translation>Boosts mainly muted colors. Negative values reduce their intensity.</translation>
+    </message>
+    <message>
         <source>Vibrance</source>
         <translation>Vibrance</translation>
+    </message>
+    <message>
+        <source>Renforce ou atténue l’intensité de toutes les couleurs.</source>
+        <translation>Increases or decreases the intensity of all colors.</translation>
     </message>
     <message>
         <source>Saturation</source>
@@ -3468,20 +4255,40 @@ Profile exposure compensation: %1 EV, effective baseline %2 EV.
         <translation>Effects</translation>
     </message>
     <message>
+        <source>Renforce ou adoucit les petits détails de surface, comme le tissu et la pierre.</source>
+        <translation>Enhances or softens fine surface detail, such as fabric or stone.</translation>
+    </message>
+    <message>
         <source>Texture</source>
         <translation>Texture</translation>
+    </message>
+    <message>
+        <source>Ajuste le contraste local des détails de taille moyenne.</source>
+        <translation>Adjusts local contrast in medium-sized details.</translation>
     </message>
     <message>
         <source>Clarté</source>
         <translation>Clarity</translation>
     </message>
     <message>
+        <source>Renforce la séparation des tons dans les zones voilées ou ajoute un effet de brume.</source>
+        <translation>Improves tonal separation in hazy areas or adds a misty effect.</translation>
+    </message>
+    <message>
         <source>Correction du voile</source>
         <translation>Dehaze</translation>
     </message>
     <message>
+        <source>Ajoute un grain visible à la photo.</source>
+        <translation>Adds visible grain to the photo.</translation>
+    </message>
+    <message>
         <source>Grain</source>
         <translation>Grain</translation>
+    </message>
+    <message>
+        <source>Adoucit les détails et les contours par un flou uniforme.</source>
+        <translation>Softens detail and edges with a uniform blur.</translation>
     </message>
     <message>
         <source>Flou gaussien</source>
@@ -3492,6 +4299,10 @@ Profile exposure compensation: %1 EV, effective baseline %2 EV.
         <translation>Noise Reduction</translation>
     </message>
     <message>
+        <source>Développe ce RAW avec le modèle de débruitage IA. Le calcul peut prendre du temps.</source>
+        <translation>Develops this RAW file with AI denoise. Processing may take a while.</translation>
+    </message>
+    <message>
         <source>Débruitage IA</source>
         <translation>AI Denoise</translation>
     </message>
@@ -3500,8 +4311,16 @@ Profile exposure compensation: %1 EV, effective baseline %2 EV.
         <translation>IPR estimates the noise from this photo. Check the rendering in the shadows and fine details. For a more reliable result, qualify the camera noise (Preferences → Qualify Camera Noise…).</translation>
     </message>
     <message>
+        <source>Dose le résultat du débruitage IA. À 0, le modèle est contourné.</source>
+        <translation>Adjusts the strength of AI denoise. At 0, the model is bypassed.</translation>
+    </message>
+    <message>
         <source>Intensité</source>
         <translation>Amount</translation>
+    </message>
+    <message>
+        <source>Ajuste ensemble la réduction du bruit de luminance et celle du bruit de couleur.</source>
+        <translation>Adjusts luminance and color noise reduction together.</translation>
     </message>
     <message>
         <source>Perso.</source>
@@ -3512,8 +4331,16 @@ Profile exposure compensation: %1 EV, effective baseline %2 EV.
         <translation>Advanced</translation>
     </message>
     <message>
+        <source>Atténue le grain de luminosité. Une valeur élevée peut adoucir les détails fins.</source>
+        <translation>Reduces luminance grain. High values can soften fine detail.</translation>
+    </message>
+    <message>
         <source>Bruit de luminance</source>
         <translation>Luminance Noise</translation>
+    </message>
+    <message>
+        <source>Atténue les points et les taches de couleur parasites.</source>
+        <translation>Reduces unwanted colored speckles and blotches.</translation>
     </message>
     <message>
         <source>Bruit de couleur</source>
@@ -3524,12 +4351,24 @@ Profile exposure compensation: %1 EV, effective baseline %2 EV.
         <translation>Sharpening</translation>
     </message>
     <message>
+        <source>Renforce le contraste des contours pour accentuer la netteté.</source>
+        <translation>Increases edge contrast to make the photo appear sharper.</translation>
+    </message>
+    <message>
         <source>Gain de netteté</source>
         <translation>Sharpening Amount</translation>
     </message>
     <message>
+        <source>Définit la largeur des contours accentués par la netteté.</source>
+        <translation>Sets the width of the edges affected by sharpening.</translation>
+    </message>
+    <message>
         <source>Rayon de netteté</source>
         <translation>Sharpening Radius</translation>
+    </message>
+    <message>
+        <source>Réserve la netteté aux contours les plus marqués pour préserver les aplats.</source>
+        <translation>Restricts sharpening to more pronounced edges to preserve smooth areas.</translation>
     </message>
     <message>
         <source>Masquage de netteté</source>
@@ -3548,12 +4387,28 @@ Profile exposure compensation: %1 EV, effective baseline %2 EV.
         <translation>Format</translation>
     </message>
     <message>
+        <source>Choisit le type de fichier produit par l’export.</source>
+        <translation>Chooses the exported file format.</translation>
+    </message>
+    <message>
+        <source>Une qualité élevée préserve davantage de détails et augmente la taille du JPEG.</source>
+        <translation>Higher quality preserves more detail and increases JPEG file size.</translation>
+    </message>
+    <message>
         <source>Qualité JPEG</source>
         <translation>JPEG Quality</translation>
     </message>
     <message>
+        <source>Ouvre le choix du fichier dans lequel exporter la photo et ses retouches.</source>
+        <translation>Chooses where to export the photo with its edits applied.</translation>
+    </message>
+    <message>
         <source>Choisir la destination…</source>
         <translation>Choose Destination…</translation>
+    </message>
+    <message>
+        <source>Exporte les vignettes sélectionnées avec les réglages de chaque photo.</source>
+        <translation>Exports the selected thumbnails using each photo’s settings.</translation>
     </message>
     <message>
         <source>Exporter la sélection (%1)…</source>
@@ -3562,6 +4417,10 @@ Profile exposure compensation: %1 EV, effective baseline %2 EV.
     <message>
         <source>%1 / %2</source>
         <translation>%1 / %2</translation>
+    </message>
+    <message>
+        <source>Arrête l’export des photos restantes.</source>
+        <translation>Stops exporting the remaining photos.</translation>
     </message>
     <message>
         <source>Annuler</source>
@@ -3602,6 +4461,10 @@ Profile exposure compensation: %1 EV, effective baseline %2 EV.
 </context>
 <context>
     <name>SettingsSection</name>
+    <message>
+        <source>Déplie ou replie les commandes de cette section.</source>
+        <translation>Expands or collapses the controls in this section.</translation>
+    </message>
     <message>
         <source>Replier la section</source>
         <translation>Collapse Section</translation>
@@ -3746,6 +4609,10 @@ Profile exposure compensation: %1 EV, effective baseline %2 EV.
         <translation>Click a command&apos;s shortcut, then type the new combination; Esc cancels.</translation>
     </message>
     <message>
+        <source>Cliquez puis tapez la combinaison de touches voulue. Échap annule la saisie.</source>
+        <translation>Click, then press the desired keys. Press Esc to cancel.</translation>
+    </message>
+    <message>
         <source>Tapez la combinaison…</source>
         <translation>Type the combination…</translation>
     </message>
@@ -3754,8 +4621,16 @@ Profile exposure compensation: %1 EV, effective baseline %2 EV.
         <translation>Clear Shortcut</translation>
     </message>
     <message>
+        <source>Retire le raccourci de cette commande.</source>
+        <translation>Clears this command’s keyboard shortcut.</translation>
+    </message>
+    <message>
         <source>Raccourci par défaut</source>
         <translation>Default Shortcut</translation>
+    </message>
+    <message>
+        <source>Rétablit le raccourci clavier d’origine de cette commande.</source>
+        <translation>Restores this command’s default keyboard shortcut.</translation>
     </message>
     <message>
         <source>Le raccourci par défaut est déjà attribué à une autre commande.</source>
@@ -4049,6 +4924,10 @@ Profile exposure compensation: %1 EV, effective baseline %2 EV.
         <translation> — selected for batch processing</translation>
     </message>
     <message>
+        <source>Ajoute ou retire cette photo de la sélection utilisée pour les actions de lot.</source>
+        <translation>Adds or removes this photo from the selection for batch operations.</translation>
+    </message>
+    <message>
         <source>Sélectionner %1 pour traitement groupé</source>
         <translation>Select %1 for batch processing</translation>
     </message>
@@ -4068,8 +4947,8 @@ Profile exposure compensation: %1 EV, effective baseline %2 EV.
         <translation>Tone Curve</translation>
     </message>
     <message>
-        <source>Fond monochrome : luminance de l’aperçu sRGB, sur une échelle proche de celle des courbes.</source>
-        <translation>The grayscale background shows sRGB preview luminance on a scale close to the tone curves.</translation>
+        <source>Double-cliquez pour ajouter un point, puis glissez-le pour ajuster le ton.</source>
+        <translation>Double-click to add a point, then drag it to adjust the tone.</translation>
     </message>
     <message>
         <source>Double-cliquez pour ajouter une poignée, faites-la glisser pour modifier la courbe et utilisez le clic droit pour supprimer une poignée. Les extrémités se déplacent aussi : noir relevé ou blancs coupés.</source>

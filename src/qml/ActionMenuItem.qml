@@ -12,6 +12,8 @@ Basic.MenuItem {
     // guarded item names its action here and sets `enabled` itself.
     property Action command: null
     readonly property Action source: action || command
+    property string helpText: source && typeof source.helpText === "string" ? source.helpText : ""
+    HelpTip { text: control.helpText }
     Binding on text {
         when: control.command !== null
         value: control.command ? control.command.text : ""

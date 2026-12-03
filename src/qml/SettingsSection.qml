@@ -52,6 +52,7 @@ ColumnLayout {
     // property. Caller controls belong only to the collapsible body.
     data: [
         PreferenceButton {
+            HelpTip { text: qsTr("Déplie ou replie les commandes de cette section.") }
             id: header
             objectName: "sectionToggle"
             Layout.fillWidth: true

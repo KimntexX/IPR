@@ -39,6 +39,7 @@ Item {
 
     Action {
         id: openImage
+        readonly property string helpText: qsTr("Parcourt les fichiers pour ouvrir une photo.")
         objectName: "openImageAction"
         shortcut: root.keys.openImage || ""
         text: qsTr("Ouvrir une image…")
@@ -47,6 +48,7 @@ Item {
     }
     Action {
         id: openFolder
+        readonly property string helpText: qsTr("Charge les vignettes d’un dossier pour parcourir ses photos.")
         objectName: "openFolderAction"
         shortcut: root.keys.openFolder || ""
         text: qsTr("Ouvrir un dossier…")
@@ -55,6 +57,7 @@ Item {
     }
     Action {
         id: save
+        readonly property string helpText: qsTr("Enregistre les réglages associés à la photo ouverte.")
         objectName: "saveAdjustmentsAction"
         shortcut: root.keys.save || ""
         text: qsTr("Enregistrer les réglages")
@@ -63,6 +66,7 @@ Item {
     }
     Action {
         id: exportPhoto
+        readonly property string helpText: qsTr("Crée un fichier image avec les retouches de la photo ouverte.")
         objectName: "exportImageAction"
         shortcut: root.keys.export || ""
         text: qsTr("Exporter…")
@@ -71,6 +75,7 @@ Item {
     }
     Action {
         id: exportSelection
+        readonly property string helpText: qsTr("Crée un fichier exporté pour chaque photo sélectionnée.")
         objectName: "exportSelectionAction"
         shortcut: root.keys.exportSelection || ""
         text: qsTr("Exporter la sélection (%1)…").arg(root.editor.selectedImageCount)
@@ -80,6 +85,7 @@ Item {
     }
     Action {
         id: duplicate
+        readonly property string helpText: qsTr("Crée une copie du fichier source et de ses réglages.")
         objectName: "duplicateImageAction"
         shortcut: root.keys.duplicate || ""
         text: qsTr("Dupliquer le fichier et ses réglages")
@@ -88,6 +94,7 @@ Item {
     }
     Action {
         id: undo
+        readonly property string helpText: qsTr("Annule le dernier changement de réglage.")
         objectName: "undoAction"
         shortcut: root.keys.undo || ""
         text: qsTr("Annuler")
@@ -96,6 +103,7 @@ Item {
     }
     Action {
         id: redo
+        readonly property string helpText: qsTr("Rétablit le changement de réglage annulé.")
         objectName: "redoAction"
         shortcut: root.keys.redo || ""
         text: qsTr("Rétablir")
@@ -110,6 +118,7 @@ Item {
     }
     Action {
         id: copyEdits
+        readonly property string helpText: qsTr("Met les réglages de cette photo en mémoire pour les coller sur une autre.")
         objectName: "copyAdjustmentsAction"
         shortcut: root.keys.copySettings || ""
         text: qsTr("Copier les paramètres")
@@ -118,6 +127,7 @@ Item {
     }
     Action {
         id: pasteEdits
+        readonly property string helpText: qsTr("Applique à cette photo les réglages copiés.")
         objectName: "pasteAdjustmentsAction"
         shortcut: root.keys.pasteSettings || ""
         text: qsTr("Coller les paramètres")
@@ -126,6 +136,7 @@ Item {
     }
     Action {
         id: applySelection
+        readonly property string helpText: qsTr("Applique les réglages de la photo ouverte aux photos sélectionnées.")
         objectName: "applySelectionAction"
         shortcut: root.keys.applyToSelection || ""
         text: qsTr("Appliquer les réglages de l'image ouverte à la sélection (%1)").arg(root.editor.selectedImageCount)
@@ -135,6 +146,7 @@ Item {
     }
     Action {
         id: reset
+        readonly property string helpText: qsTr("Propose de rétablir les réglages d’origine de la photo.")
         objectName: "resetAdjustmentsAction"
         shortcut: root.keys.resetEdits || ""
         text: qsTr("Réinitialiser les retouches…")
@@ -143,6 +155,7 @@ Item {
     }
     Action {
         id: preferences
+        readonly property string helpText: qsTr("Ouvre les préférences d’interface, d’apparence et de développement RAW.")
         objectName: "preferencesAction"
         shortcut: root.keys.preferences || ""
         text: qsTr("Interface et développement RAW…")
@@ -151,6 +164,7 @@ Item {
     }
     Action {
         id: noiseQualification
+        readonly property string helpText: qsTr("Ouvre l’assistant pour mesurer le bruit d’un boîtier à partir de RAW.")
         objectName: "noiseQualificationAction"
         shortcut: root.keys.noiseQualification || ""
         text: qsTr("Qualifier le bruit d'un boîtier…")
@@ -159,6 +173,7 @@ Item {
     }
     Action {
         id: quit
+        readonly property string helpText: qsTr("Ferme l’application.")
         objectName: "quitAction"
         shortcut: root.keys.quit || ""
         text: qsTr("Quitter")

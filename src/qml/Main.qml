@@ -108,9 +108,18 @@ ApplicationWindow {
             palette: root.palette
             title: qsTr("Affichage")
             width: 300
-            ActionMenuItem { action: fileActions.showImageInfoAction }
-            ActionMenuItem { action: fileActions.showHistogramAction }
-            ActionMenuItem { action: fileActions.showFilmstripAction }
+            ActionMenuItem {
+                action: fileActions.showImageInfoAction
+                helpText: qsTr("Affiche ou masque le panneau des informations de la photo.")
+            }
+            ActionMenuItem {
+                action: fileActions.showHistogramAction
+                helpText: qsTr("Affiche ou masque l’histogramme.")
+            }
+            ActionMenuItem {
+                action: fileActions.showFilmstripAction
+                helpText: qsTr("Affiche ou masque le ruban qui permet de parcourir les photos.")
+            }
         }
         AppMenu {
             palette: root.palette
@@ -254,6 +263,7 @@ ApplicationWindow {
                 }
 
                 PreferenceButton {
+                    HelpTip { text: qsTr("Parcourt les fichiers pour ouvrir une photo dans l’éditeur.") }
                     id: openButton
                     objectName: "openImageButton"
 
