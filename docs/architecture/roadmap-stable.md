@@ -1,5 +1,7 @@
 # Feuille de route stable — IPR v1.Y.X
 
+*[Français](roadmap-stable.md) | [English](roadmap-stable_en.md)*
+
 **État au 29 novembre 2026.** La bêta est close. Le plan part de la bêta
 finale `v0.9.154-beta` : préversion sur `dev` (`1a78c8e`), puis release
 `release-v0.9.154-beta` sur `main` (`b6ec60c`), promue du commit de `dev`
@@ -151,8 +153,8 @@ objet), #32 (boîtiers non qualifiés ouverts par l'estimateur), #38
   [windows_installer.py](../../scripts/windows_installer.py) n'imposent pas
   `\n`), si bien que `sha256sum -c` échoue alors que l'empreinte est juste.
   À corriger avant la v1 (section 7, Publication).
-- **Version anglaise de ce document.** Elle manque ; elle est générée sur
-  `patch_documentation`, comme les autres traductions.
+- **Version anglaise de ce document.** La traduction est tenue sur
+  `patch_documentation`, comme les autres traductions. [Feuille de route en anglais](roadmap-stable_en.md)
 - **Résumé de validation de la release.** Il citait le R7 parmi les boîtiers
   couverts ; corrigé sur `dev`, il sera publié sur `main` à la prochaine
   promotion.
@@ -291,8 +293,7 @@ recette du candidat. Auditer la licence IPR déjà déclarée
 (`AGPL-3.0-or-later`), les notices des dépendances et la provenance des
 poids et profils effectivement distribués. Ouvrir une procédure de support
 avec version, OS et journal que l'utilisateur peut relire avant partage.
-Écrire les fichiers `.sha256` avec des fins de ligne `
-` sur toutes les
+Écrire les fichiers `.sha256` avec des fins de ligne LF (`\n`) sur toutes les
 plateformes, pour que `sha256sum -c` les vérifie tels quels.
 
 [Build Windows](build-windows-standalone.md) ·
