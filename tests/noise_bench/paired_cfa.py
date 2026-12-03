@@ -30,6 +30,7 @@ def measure_pair(a, b, *, kind, black_a, white_a, black_b, white_b):
     separately for each capture. Metadata/role matching is the caller's job.
     A valid pair keeps all four site results in row-major Bayer order, even
     on rejection. The pair's reason is the first failing site's reason.
+    Warnings are diagnostic codes on each site and do not affect that verdict.
     """
     if kind not in ('dark', 'flat'):
         raise ValueError('Pair kind must be dark or flat')
@@ -70,8 +71,8 @@ def measure_pair(a, b, *, kind, black_a, white_a, black_b, white_b):
 def measure_dark_site(a, b):
     variance = float((a - b).var(ddof=1)) / 2
     if variance <= 0:
-        return dict(reason='dark_inconsistent', signal_dn=None, variance_dn2=None)
-    return dict(reason=None, signal_dn=mean_signal(a.mean(), b.mean()), variance_dn2=variance)
+        return dict(reason='dark_inconsistent', signal_dn=None, variance_dn2=None, warnings=[])
+    return dict(reason=None, signal_dn=mean_signal(a.mean(), b.mean()), variance_dn2=variance, warnings=[])
 
 
 def mean_signal(a, b):
@@ -106,13 +107,13 @@ def measure_flat_site(a, b, headrooms):
     candidate_tiles = (h // TILE_SIDE) * (w // TILE_SIDE)
     rejected = dict(saturation=0, exposure_drift=0, nonpositive_signal=0, zero_variance=0, texture=0)
     result = dict(reason='texture_or_saturation', detail='insufficient_tiles', signal_dn=None, variance_dn2=None,
-                  candidate_tiles=candidate_tiles, retained_tiles=0, tile_rejections=rejected)
+                  candidate_tiles=candidate_tiles, retained_tiles=0, tile_rejections=rejected, warnings=[])
     if min(mean_a, mean_b) <= 0:
         return {**result, 'detail': 'nonpositive_signal'}
+    if 20 * subzone_span(a, b) > signal:
+        result['warnings'].append('quadrant_nonuniformity')
     if excess_drift(mean_a, mean_b):
         return {**result, 'reason': 'exposure_drift', 'detail': 'mean_drift'}
-    if 20 * subzone_span(a, b) > signal:
-        return {**result, 'detail': 'quadrant_nonuniformity'}
 
     signal_tiles, temporal_tiles = [], []
     saturation_a, saturation_b = (0.95 * headroom for headroom in headrooms)

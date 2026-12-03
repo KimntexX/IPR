@@ -2,6 +2,7 @@
 
 #include "NoiseLaw.h"
 #include "RawDecoder.h"
+#include "UserMessage.h"
 
 #include <QDateTime>
 #include <QFileInfo>
@@ -9,9 +10,12 @@
 #include <QSaveFile>
 #include <QThread>
 #include <QThreadPool>
+#include <QUnhandledException>
 #include <QtConcurrent>
 
 #include <algorithm>
+#include <exception>
+#include <new>
 #include <numeric>
 #include <utility>
 
@@ -65,11 +69,16 @@ QVariantMap planView(const NoiseAssistant::Session &session)
 
 QVariantMap resultView(const NoiseReport::Report &report, const std::vector<NoiseAssistant::PairIssue> &issues)
 {
-    // The pairs to take again, by ISO.
+    // By ISO: the pairs to take again, and the number of pairs kept although unevenly lit.
     QHash<int, QVariantList> retakes;
-    for (const auto &issue : issues)
-        retakes[issue.iso].append(QVariantMap{{"first", issue.first}, {"second", issue.second},
-                                              {"reason", issue.reason}, {"detail", issue.detail}});
+    QHash<int, int> unevenKept;
+    for (const auto &issue : issues) {
+        if (issue.reason.isEmpty())
+            ++unevenKept[issue.iso];
+        else
+            retakes[issue.iso].append(QVariantMap{{"first", issue.first}, {"second", issue.second}, {"reason", issue.reason},
+                                                  {"detail", issue.detail}, {"unevenLight", issue.unevenLight}});
+    }
     QVariantList isos;
     for (const auto &iso : report.qualified) {
         QVariantList slopes, reads;
@@ -79,11 +88,11 @@ QVariantMap resultView(const NoiseReport::Report &report, const std::vector<Nois
         }
         isos.append(QVariantMap{{"iso", iso.iso}, {"qualified", true}, {"reasons", QStringList()},
                                 {"white", iso.white}, {"slopes", slopes}, {"reads", reads},
-                                {"retakes", retakes.value(iso.iso)}});
+                                {"retakes", retakes.value(iso.iso)}, {"unevenKept", unevenKept.value(iso.iso)}});
     }
     for (const auto &iso : report.rejected)
         isos.append(QVariantMap{{"iso", iso.iso}, {"qualified", false}, {"reasons", iso.reasons},
-                                {"retakes", retakes.value(iso.iso)}});
+                                {"retakes", retakes.value(iso.iso)}, {"unevenKept", unevenKept.value(iso.iso)}});
     std::sort(isos.begin(), isos.end(), [](const QVariant &a, const QVariant &b) {
         return a.toMap().value("iso").toInt() < b.toMap().value("iso").toInt();
     });
@@ -156,6 +165,38 @@ void NoiseQualificationService::post(std::function<void()> work)
     QMetaObject::invokeMethod(this, std::move(work), Qt::QueuedConnection);
 }
 
+// What the user reads of a failed task. The parallel reading of Qt wraps the first exception.
+QString NoiseQualificationService::failureMessage(const std::exception_ptr &failure)
+{
+    const QString stopped = tr("L'opération s'est arrêtée sur une erreur. Rien n'a été enregistré : vous pouvez recommencer.");
+    try {
+        std::rethrow_exception(failure);
+    } catch (const QUnhandledException &wrapped) {
+        return wrapped.exception() ? failureMessage(wrapped.exception()) : UserMessage::logged(stopped, wrapped.what());
+    } catch (const std::bad_alloc &error) {
+        return UserMessage::logged(tr("Mémoire insuffisante pour le moment : fermez d'autres applications, puis recommencez."),
+                                   error.what());
+    } catch (const std::exception &error) {
+        return UserMessage::logged(stopped, error.what());
+    } catch (...) {
+        return UserMessage::logged(stopped, "unknown exception");
+    }
+}
+
+// Runs `work` in the background. A task that throws gives the window back with a message: left
+// alone, it would stay busy, with no way out, and throw again from the destructor.
+void NoiseQualificationService::start(std::function<void()> work, const QString &stageAfterFailure)
+{
+    m_task = QtConcurrent::run([this, work = std::move(work), stageAfterFailure] {
+        try {
+            work();
+        } catch (...) {
+            const QString message = failureMessage(std::current_exception());
+            post([this, stageAfterFailure, message] { setStage(stageAfterFailure, message); });
+        }
+    });
+}
+
 void NoiseQualificationService::planFolder(const QUrl &folderUrl)
 {
     if (busy() || !m_read)
@@ -170,7 +211,7 @@ void NoiseQualificationService::planFolder(const QUrl &folderUrl)
     m_cancel = false;
     setProgress(0.0);
     setStage(QStringLiteral("planning"), tr("Lecture des RAW de la séance…"));
-    m_task = QtConcurrent::run([this, folder, read = m_read] {
+    start([this, folder, read = m_read] {
         const QStringList files = NoiseSession::rawFiles(folder);
         const qsizetype total = files.size();
         std::vector<std::optional<NoiseSession::Capture>> captures(static_cast<size_t>(total));
@@ -236,7 +277,7 @@ void NoiseQualificationService::planFolder(const QUrl &folderUrl)
                      : ready == 0                     ? tr("Aucun ISO n'a encore les prises demandées.")
                                                       : tr("%n ISO prêt(s) à mesurer.", nullptr, ready));
         });
-    });
+    }, QString());
 }
 
 void NoiseQualificationService::qualify()
@@ -249,7 +290,7 @@ void NoiseQualificationService::qualify()
     m_cancel = false;
     setProgress(0.0);
     setStage(QStringLiteral("measuring"), tr("Mesure des paires…"));
-    m_task = QtConcurrent::run([this, session = *m_session, read = m_read] {
+    start([this, session = *m_session, read = m_read] {
         NoiseAssistant::Hooks hooks;
         hooks.read = read;
         hooks.progress = [this](int done, int total) {
@@ -271,7 +312,7 @@ void NoiseQualificationService::qualify()
             setStage(QStringLiteral("measured"),
                      qualified ? tr("%n ISO qualifié(s).", nullptr, qualified) : tr("Aucun ISO qualifié."));
         });
-    });
+    }, QStringLiteral("planned"));
 }
 
 void NoiseQualificationService::cancel()

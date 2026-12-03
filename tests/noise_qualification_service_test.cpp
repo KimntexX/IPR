@@ -11,6 +11,8 @@
 #include <functional>
 #include <iostream>
 #include <memory>
+#include <new>
+#include <stdexcept>
 
 // The assistant's service on synthetic sessions: planning, measurement, cancellation, local
 // profiles, exports, and a destruction while a task runs.
@@ -53,6 +55,10 @@ int main(int argc, char **argv)
     Folder folder;
     qint64 sequence = 0;
     addIso(folder.shots, 100, sequence);
+    // Lit from one side: a level kept with a warning, another refused for its drift.
+    for (const char *name : {"F100_2_0.CR2", "F100_2_1.CR2", "F100_7_0.CR2", "F100_7_1.CR2"})
+        folder.shots[QString::fromLatin1(name)].gradient = 0.2;
+    folder.shots[QStringLiteral("F100_7_1.CR2")].signal *= 1.03;
     if (!check(folder.write(), QStringLiteral("folder written"))) return 1;
     QTemporaryDir profiles, exports;
     std::atomic_int reads{0};
@@ -109,6 +115,12 @@ int main(int argc, char **argv)
                        std::abs(qualified.value("slopes").toList().value(0).toDouble() / ShotSlope - 1.0) < 0.08,
                    QStringLiteral("result view")))
             return 1;
+        const QVariantMap retake = first(qualified, "retakes");
+        if (!check(qualified.value("unevenKept").toInt() == 1 && qualified.value("retakes").toList().size() == 1 &&
+                       retake.value("first").toString() == QStringLiteral("F100_7_0.CR2") &&
+                       retake.value("detail").toString() == QStringLiteral("mean_drift") && retake.value("unevenLight").toBool(),
+                   QStringLiteral("a kept pair is counted, a refused one is listed")))
+            return 1;
 
         // Kept once as a local profile, exported, then disabled and removed.
         if (!check(service.saveProfile() && !service.saveProfile() && service.result().value("saved").toBool() &&
@@ -152,6 +164,45 @@ int main(int argc, char **argv)
             return 1;
         service.qualify();
         if (!check(service.stage() == QStringLiteral("planned"), QStringLiteral("nothing to measure"))) return 1;
+    }
+
+    // A task that throws gives the window back: the stage before it, a message, and a new try works.
+    {
+        std::atomic_int failure{0};   // 1: out of memory, 2: another error, 3: not an std::exception
+        QTemporaryDir own;
+        NoiseQualificationService service([&](const QString &path, QString *) {
+            if (failure == 1) throw std::bad_alloc();
+            if (failure == 2) throw std::runtime_error("reading broke");
+            if (failure == 3) throw 3;
+            return folder.read(path);
+        }, own.path(), cataloguePath);
+        const QUrl session = QUrl::fromLocalFile(folder.directory.path());
+        for (int kind = 1; kind <= 3; ++kind) {
+            failure = kind;
+            service.planFolder(session);
+            if (!check(waitFor([&] { return !service.busy(); }, 30000) && service.stage().isEmpty() &&
+                           service.message().contains(QStringLiteral("Mémoire")) == (kind == 1) &&
+                           service.message().contains(QStringLiteral("recommencer")) == (kind != 1),
+                       QStringLiteral("planning failure %1: ").arg(kind) + service.message()))
+                return 1;
+        }
+        failure = 0;
+        service.planFolder(session);
+        if (!check(waitFor([&] { return service.stage() == QStringLiteral("planned"); }, 60000), QStringLiteral("planned after the failures")))
+            return 1;
+        failure = 1;
+        service.qualify();
+        if (!check(waitFor([&] { return !service.busy(); }, 30000) && service.stage() == QStringLiteral("planned") &&
+                       service.result().isEmpty() && service.message().contains(QStringLiteral("Mémoire")),
+                   QStringLiteral("measurement failure: ") + service.message()))
+            return 1;
+        failure = 0;
+        service.qualify();
+        if (!check(waitFor([&] { return service.stage() == QStringLiteral("measured"); }, 60000), QStringLiteral("measured after the failure")))
+            return 1;
+        // Destroyed right after a failing task started: nothing throws out of the destructor.
+        failure = 2;
+        service.planFolder(session);
     }
 
     // Destroyed while planning: the destructor cancels and waits, nothing is left running.

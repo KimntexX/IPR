@@ -99,6 +99,13 @@
             <numerusform>%n fichiers écartés</numerusform>
         </translation>
     </message>
+    <message numerus="yes">
+        <source>Éclairage inégal sur %n paire(s) : mesure conservée, rien à refaire pour cette raison.</source>
+        <translation>
+            <numerusform>Éclairage inégal sur %n paire : mesure conservée, rien à refaire pour cette raison.</numerusform>
+            <numerusform>Éclairage inégal sur %n paires : mesure conservée, rien à refaire pour cette raison.</numerusform>
+        </translation>
+    </message>
 </context>
 <context>
     <name>NoiseQualificationService</name>
