@@ -36,7 +36,8 @@ struct Document
 };
 
 QString path(const QString &fileName);
-// No document when the sidecar is absent, damaged or tied to another state of the photo.
+// No document when the sidecar is absent, damaged or tied to another state of the photo: another
+// size, or another date for a file that is not a camera's raw. A shift of the clock is no other state.
 std::optional<Document> read(const QString &fileName);
 // False when writing fails or when the existing sidecar has a newer format.
 bool write(const QString &fileName, const Document &document);

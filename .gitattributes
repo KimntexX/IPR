@@ -1,2 +1,4 @@
 # Generated PDF documents must remain binary, including on Windows.
 *.pdf binary
+# Recipes written by former versions of IPR.
+*.ipr binary

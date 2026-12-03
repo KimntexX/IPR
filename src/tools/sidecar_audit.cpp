@@ -43,6 +43,29 @@ int binaryVersion(const QByteArray &bytes)
     return magic == 0x49505231u ? int(version) : 0;
 }
 
+// The photo a sidecar belongs to, as its header records it: its size and date.
+struct Identity
+{
+    qint64 size = -1;
+    qint64 modified = -1;
+};
+
+Identity identityIn(const QByteArray &bytes)
+{
+    Identity identity;
+    if (binaryVersion(bytes) > 0) {
+        QDataStream stream(bytes);
+        quint32 magic = 0;
+        quint16 version = 0;
+        stream >> magic >> version >> identity.size >> identity.modified;
+        return stream.status() == QDataStream::Ok ? identity : Identity{};
+    }
+    QCborValue value = QCborValue::fromCbor(bytes);
+    if (value.isTag()) value = value.taggedValue();
+    const QCborMap photo = value.toMap().value(QStringLiteral("ipr")).toMap().value(QStringLiteral("photo")).toMap();
+    return {photo.value(QStringLiteral("size")).toInteger(-1), photo.value(QStringLiteral("modified")).toInteger(-1)};
+}
+
 // What a conversion must keep, the mode aside, which older files do not record.
 QCborMap content(const Sidecar::Document &document)
 {
@@ -53,20 +76,24 @@ QCborMap content(const Sidecar::Document &document)
     return map;
 }
 
-QJsonObject audit(const QString &sidecar, const QDir &work)
+QJsonObject audit(const QString &sidecar, const QDir &audited, const QDir &work)
 {
     const QFileInfo sidecarInfo(sidecar);
     const QString photo = sidecar.chopped(4);
     const QByteArray before = readBytes(sidecar);
-    QJsonObject record{{"sidecar", sidecar}, {"sha256", QString::fromLatin1(digest(before))},
+    QJsonObject record{{"sidecar", audited.relativeFilePath(sidecar)}, {"sha256", QString::fromLatin1(digest(before))},
                        {"bytes", int(before.size())}, {"binary_version", binaryVersion(before)}};
+    // Without its photo, a sidecar is tried on a stand-in of the size and date it records.
     const QFileInfo photoInfo(photo);
-    if (!photoInfo.exists()) {
-        record["outcome"] = QStringLiteral("no_photo");
+    const bool beside = photoInfo.exists();
+    record["photo_beside"] = beside;
+    const Identity identity = beside ? Identity{photoInfo.size(), photoInfo.lastModified().toMSecsSinceEpoch()} : identityIn(before);
+    if (identity.size < 0 || identity.modified < 0) {
+        record["outcome"] = QStringLiteral("no_identity");
         return record;
     }
-    const auto read = Sidecar::read(photo);
-    if (!read) {
+    const auto read = beside ? Sidecar::read(photo) : std::nullopt;
+    if (beside && !read) {
         // Its photo has changed since, or it is damaged: an ordinary open ignores it too.
         record["outcome"] = QStringLiteral("not_read");
         return record;
@@ -74,7 +101,7 @@ QJsonObject audit(const QString &sidecar, const QDir &work)
     // A stand-in with the photo's identity, in the working folder.
     const QString standIn = work.filePath(photoInfo.fileName());
     QFile stub(standIn);
-    if (!stub.open(QIODevice::WriteOnly) || !stub.resize(photoInfo.size())) {
+    if (!stub.open(QIODevice::WriteOnly) || !stub.resize(identity.size)) {
         record["outcome"] = QStringLiteral("work_error");
         return record;
     }
@@ -82,7 +109,7 @@ QJsonObject audit(const QString &sidecar, const QDir &work)
     {
         QFile dated(standIn);
         if (!dated.open(QIODevice::ReadWrite) ||
-            !dated.setFileTime(photoInfo.lastModified(), QFileDevice::FileModificationTime)) {
+            !dated.setFileTime(QDateTime::fromMSecsSinceEpoch(identity.modified), QFileDevice::FileModificationTime)) {
             record["outcome"] = QStringLiteral("work_error");
             return record;
         }
@@ -96,7 +123,7 @@ QJsonObject audit(const QString &sidecar, const QDir &work)
     const auto first = Sidecar::read(standIn);
     const bool written = first && Sidecar::write(standIn, *first);
     const auto second = written ? Sidecar::read(standIn) : std::nullopt;
-    const bool kept = first && second && content(*first) == content(*second) && content(*first) == content(*read);
+    const bool kept = first && second && content(*first) == content(*second) && (!read || content(*first) == content(*read));
     record["outcome"] = !first || !written || !second ? QStringLiteral("conversion_failed")
                         : second->format != Sidecar::Format::Current ? QStringLiteral("not_current")
                         : !kept ? QStringLiteral("content_changed") : QStringLiteral("converted");
@@ -131,7 +158,7 @@ int main(int argc, char **argv)
     while (files.hasNext()) {
         const QString sidecar = files.next();
         const QByteArray before = readBytes(sidecar);
-        const QJsonObject record = audit(sidecar, QDir(work.path()));
+        const QJsonObject record = audit(sidecar, QDir(arguments.at(1)), QDir(work.path()));
         untouched = untouched && readBytes(sidecar) == before;
         ++outcomes[record.value("outcome").toString()];
         ++versions[record.value("binary_version").toInt()];
@@ -149,7 +176,8 @@ int main(int argc, char **argv)
         {"measured_at_utc", QDateTime::currentDateTimeUtc().toString(Qt::ISODate)},
         {"status", passed ? "passed" : "failed"}, {"format_version", Sidecar::FormatVersion},
         {"method", "Each sidecar is read beside its real photo, then a copy is converted beside a stand-in of the "
-                   "same size and date, and read again; nothing under the audited folder is written"},
+                   "same size and date, and read again; nothing under the audited folder is written. A sidecar "
+                   "without its photo is converted beside a stand-in of the size and date it records"},
         {"limitations", QJsonArray{"Checks the recipe's fields, not the rendering of the converted recipe",
                                    "Only the versions present in the audited folder are exercised"}},
         {"sources_untouched", untouched}, {"outcomes", outcomeCounts}, {"binary_versions", versionCounts},
