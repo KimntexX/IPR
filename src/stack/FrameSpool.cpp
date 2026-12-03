@@ -11,6 +11,8 @@ bool FrameSpool::write(const ipr::Image &image, quint64 &written)
             return false; // a full disk shows here
         written += quint64(rowBytes);
     }
+    if (!m_file.flush())   // what the buffer still held: closing would ignore its failure
+        return false;
     m_file.close();
     return m_file.error() == QFile::NoError && m_file.open(QIODevice::ReadOnly);
 }

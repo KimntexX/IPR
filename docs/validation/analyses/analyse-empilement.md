@@ -170,3 +170,19 @@ Suite de l'étude. Rejouer avec la pile issue de `StackMerge` et les mêmes
 RAW sur les deux boîtiers. Figer les zones, l'ordre de sélection et les
 paramètres avant de regarder la sortie. Les planches doivent montrer les
 détails, le bruit et les zones à faible couverture à échelle égale.
+
+## 3 décembre 2026 — Disque qui se remplit pendant l'écriture
+
+L'empilement, le panorama et la fusion HDR écrivent leurs images recalées dans un dossier temporaire.
+Le manque de place était refusé avant l'écriture, mais un disque qui se remplit **pendant** l'écriture
+n'avait jamais été essayé.
+
+- **Défaut corrigé** : une petite image tenait dans la mémoire tampon du fichier, et l'erreur de sa
+  dernière écriture était perdue à la fermeture. C'est le cas des masques du panorama. Le tampon est
+  maintenant vidé et contrôlé avant la fermeture (`FrameSpool::write`).
+- **Tests** : `stackTests`, `panoramaTests` et `hdrJobTests` remplissent le disque en cours de travail.
+  Le calcul s'arrête avec le message « Vérifiez l'espace libre », ne rend aucune image et supprime son
+  dossier temporaire. Sous Linux, les écritures passent par `/dev/full` et reçoivent la vraie erreur du
+  système. Sous Windows et macOS, le test rend seulement le fichier impossible à créer.
+
+Aucun disque réellement plein n'a été essayé dans l'application.

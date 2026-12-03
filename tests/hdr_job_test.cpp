@@ -2,6 +2,7 @@
 
 #include "Filters.h"
 #include "Pixels.h"
+#include "full_disk_fixture.h"
 #include "image_testing.h"
 
 #include <QCoreApplication>
@@ -323,6 +324,25 @@ void refusals()
     full.minimumFreeDiskBytes = quint64(1) << 62;
     const HdrJob::Result noDisk = HdrJob::run(full);
     check(!noDisk.success && noDisk.error.contains(QStringLiteral("disque")), "a full disk is said");
+
+    // The disk fills while the second frame is written.
+    HdrJob::Request filling = request(scene, shots, scratch.path());
+    const auto provided = filling.frame;
+    bool sabotaged = false;
+    filling.frame = [&, provided](int index) {
+        if (!sabotaged) {
+            bool every = true;
+            for (int other = 0; other < int(shots.size()); ++other)
+                if (other != filling.referenceIndex)
+                    every = fillDiskAt(scratch.path(), QStringLiteral("%1.frame").arg(other)) && every;
+            sabotaged = every;
+        }
+        return provided(index);
+    };
+    const HdrJob::Result stoppedByDisk = HdrJob::run(filling);
+    check(sabotaged && !stoppedByDisk.success && !stoppedByDisk.cancelled && stoppedByDisk.error.contains(QStringLiteral("espace libre")),
+          "a disk that fills stops the merge, with the reason");
+    check(folderIsEmpty(scratch.path()), "and leaves nothing behind");
 
     // Cancelled after the second frame: stopped, and the scratch folder removed.
     std::atomic_int decoded{0};
