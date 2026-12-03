@@ -18,6 +18,8 @@ cmake/
 config/ipr-ui.ini
 config/raw-normalization.json
 config/noise-laws.json
+# Interface translations, built into the application (P5)
+i18n/
 packaging/
 licenses/
 # Public profile index and empty folders only, never DCP or LCP files

@@ -5,6 +5,7 @@
 #include <QDir>
 #include <QFileInfo>
 #include <QGuiApplication>
+#include <QKeySequence>
 #include <QScreen>
 #include <QStandardPaths>
 #include <QWindow>
@@ -108,9 +109,70 @@ QVariantMap UiPreferences::layout() const
     return result;
 }
 
+QVariantMap UiPreferences::shortcuts() const
+{
+    QVariantMap result;
+    const QString prefix = QStringLiteral("shortcuts/");
+    for (auto it = m_values.cbegin(); it != m_values.cend(); ++it)
+        if (it.key().startsWith(prefix))
+            result.insert(it.key().mid(prefix.size()), it.value());
+    return result;
+}
+
+QString UiPreferences::setShortcut(const QString &command, const QString &sequence)
+{
+    const QString key = QStringLiteral("shortcuts/") + command;
+    bool valid = false;
+    const QString wanted = normalized(key, sequence, &valid).toString();
+    if (!m_defaults.contains(key) || !valid)
+        return QStringLiteral("invalid");
+    if (!wanted.isEmpty()) {
+        const QVariantMap all = shortcuts();
+        for (auto it = all.cbegin(); it != all.cend(); ++it)
+            if (it.key() != command && it.value().toString() == wanted)
+                return it.key();
+    }
+    return setValue(key, wanted) ? QString() : QStringLiteral("invalid");
+}
+
+bool UiPreferences::resetShortcut(const QString &command)
+{
+    const QString key = QStringLiteral("shortcuts/") + command;
+    return m_defaults.contains(key) && setShortcut(command, m_defaults.value(key).toString()).isEmpty();
+}
+
+QString UiPreferences::keySequence(int key, int modifiers) const
+{
+    switch (key) {
+    case Qt::Key_Shift: case Qt::Key_Control: case Qt::Key_Alt: case Qt::Key_Meta:
+    case Qt::Key_AltGr: case Qt::Key_CapsLock: case Qt::Key_unknown: case 0:
+        return {};
+    default:
+        break;
+    }
+    const auto held = Qt::KeyboardModifiers(modifiers) &
+                      (Qt::ShiftModifier | Qt::ControlModifier | Qt::AltModifier | Qt::MetaModifier);
+    return QKeySequence(QKeyCombination(held, Qt::Key(key))).toString(QKeySequence::PortableText);
+}
+
+QString UiPreferences::shortcutLabel(const QString &sequence) const
+{
+    return QKeySequence::fromString(sequence, QKeySequence::PortableText).toString(QKeySequence::NativeText);
+}
+
 QVariant UiPreferences::normalized(const QString &key, const QVariant &input, bool *ok) const
 {
     *ok = true;
+    if (key.startsWith(QStringLiteral("shortcuts/"))) {
+        // An unquoted comma in the ini file splits the value: "Ctrl+," comes back in two parts.
+        const QString text = (input.typeId() == QMetaType::QStringList ? input.toStringList().join(QLatin1Char(','))
+                                                                       : input.toString()).trimmed();
+        if (text.isEmpty())
+            return QString();
+        const QKeySequence sequence = QKeySequence::fromString(text, QKeySequence::PortableText);
+        *ok = sequence.count() == 1 && sequence[0].key() != Qt::Key_unknown;
+        return *ok ? QVariant(sequence.toString(QKeySequence::PortableText)) : QVariant{};
+    }
     if (integerRanges.contains(key)) {
         bool parsed = false;
         const qlonglong number = input.toString().toLongLong(&parsed);
@@ -135,6 +197,11 @@ QVariant UiPreferences::normalized(const QString &key, const QVariant &input, bo
         const QString text = input.toString().toLower();
         *ok = text == QStringLiteral("normal") || text == QStringLiteral("maximized") ||
               text == QStringLiteral("fullscreen");
+        return *ok ? QVariant(text) : QVariant{};
+    }
+    if (key == QStringLiteral("interface/language")) {
+        const QString text = input.toString().trimmed().toLower();
+        *ok = QStringList{"system", "fr", "en"}.contains(text);
         return *ok ? QVariant(text) : QVariant{};
     }
     if (key == QStringLiteral("export/format")) {

@@ -13,16 +13,16 @@ targets unwanted chromatic variations. Both controls span0 to 100 and default
 to zero. Their presence does not mean the engine uses AI equivalent to another
 application's.
 
-\section{Experimental RAW path}
-\emph{Signed RAW signal, before profiles (experimental)} is off by default.
-For a compatible RAW and camera context, it selects denoising before optical
-corrections and DCP rendering. Changing this may require re-decoding.
-Without a compatible context, the classic path remains active; the checkbox
-alone therefore does not establish the effective processing path.
-This is session state, not an option guaranteed to persist in the sidecar.
-Do not confuse strengths with this path selection. The current prototype
-is not neural. Stabilization does not mean it perfectly preserves all details;
-the neural approach is planned for beta and is not available in this version.
+\section{Signed development}
+IPR chooses the development of a RAW itself; there is no check box. For the
+Canon CR2 and CR3 RAW, which it develops itself, it keeps the signal below black:
+this is the \emph{signed} development. The luminance noise reduction then acts on
+the sensor signal, before the lens corrections and the DCP profile. Other formats
+(DNG, JPEG, TIFF…) use the standard development.
+
+A CR2 or CR3 photo edited earlier in the standard development opens in the
+signed development. IPR says so in the RAW panel. Its settings and history
+are kept; a restored step is developed signed too.
 
 \section{How to use it}
 First correct the useful exposure and examine a fairly uniform dark region,

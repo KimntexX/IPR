@@ -31,11 +31,15 @@ ColumnLayout {
         return true
     }
     Label {
+        Layout.fillWidth: true
+        wrapMode: Text.WordWrap
         text: qsTr("Palette de l’interface")
+        font.bold: true
         color: root.preferences.theme.text
     }
     Flow {
         Layout.fillWidth: true
+        Layout.leftMargin: 24   // one tab under the title, as the other preferences
         Layout.preferredHeight: childrenRect.height
         spacing: 6
         Repeater {
@@ -45,7 +49,7 @@ ColumnLayout {
                 required property var modelData
                 required property int index
                 objectName: "interfacePalette" + index
-                width: 92
+                width: 112
                 height: 64
                 padding: 5
                 enabled: root.preferences.writable
@@ -69,7 +73,7 @@ ColumnLayout {
                         text: swatch.modelData.name
                         color: root.preferences.theme.text
                         horizontalAlignment: Text.AlignHCenter
-                        font.pixelSize: 11
+                        elide: Text.ElideRight
                     }
                 }
                 background: Rectangle {

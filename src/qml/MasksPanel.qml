@@ -695,7 +695,7 @@ Item {
                     textColor: root.textColor
                     secondaryTextColor: root.secondaryTextColor
                     label: qsTr("Taille (%)")
-                    valueText: value.toFixed(1)
+                    valueText: Number(value).toLocaleString(Qt.locale(), "f", 1)
                     minimumValue: 0.2
                     maximumValue: 30
                     resetValue: 5
@@ -742,7 +742,7 @@ Item {
                     secondaryTextColor: root.secondaryTextColor
                     label: qsTr("Largeur au départ (%)")
                     minimumValue: 0; maximumValue: 800; resetValue: 12
-                    valueText: value.toFixed(1)
+                    valueText: Number(value).toLocaleString(Qt.locale(), "f", 1)
                     adjustmentEnabled: root.currentShape !== null
                     onValueEdited: root.sendShapeField("startWidth", value / 100)
                 }
@@ -755,7 +755,7 @@ Item {
                     secondaryTextColor: root.secondaryTextColor
                     label: qsTr("Largeur à l’arrivée (%)")
                     minimumValue: 0; maximumValue: 800; resetValue: 40
-                    valueText: value.toFixed(1)
+                    valueText: Number(value).toLocaleString(Qt.locale(), "f", 1)
                     adjustmentEnabled: root.currentShape !== null
                     onValueEdited: root.sendShapeField("endWidth", value / 100)
                 }
@@ -887,7 +887,7 @@ Item {
                                 secondaryTextColor: root.secondaryTextColor
                                 label: modelData.label
                                 helpText: modelData.help
-                                valueText: value.toFixed(modelData.digits)
+                                valueText: Number(value).toLocaleString(Qt.locale(), "f", modelData.digits)
                                 minimumValue: modelData.low
                                 maximumValue: modelData.high
                                 increment: modelData.step

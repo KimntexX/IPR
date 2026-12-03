@@ -1,5 +1,7 @@
 #include "ColorPipeline.h"
 
+#include <QCoreApplication>
+
 #include "Pixels.h"
 #include "Parallel.h"
 
@@ -15,7 +17,7 @@ bool convertSourceToWorking(QImage &image, QString *error)
 {
     if (image.isNull()) {
         if (error)
-            *error = QStringLiteral("L'image source est vide.");
+            *error = QCoreApplication::translate("ColorPipeline", "L'image source est vide.");
         return false;
     }
 
@@ -25,7 +27,7 @@ bool convertSourceToWorking(QImage &image, QString *error)
     QImage highPrecision = image.convertToFormat(QImage::Format_RGBA32FPx4);
     if (highPrecision.isNull()) {
         if (error)
-            *error = QStringLiteral("Impossible de convertir l'image en RGBA flottant.");
+            *error = QCoreApplication::translate("ColorPipeline", "Impossible de convertir l'image en RGBA flottant.");
         return false;
     }
 
@@ -53,7 +55,7 @@ bool convertSourceToWorking(QImage &image, QString *error)
     QImage converted = highPrecision.convertedToColorSpace(working);
     if (converted.isNull()) {
         if (error)
-            *error = QStringLiteral("Impossible de convertir l'image vers Rec.2020 linéaire.");
+            *error = QCoreApplication::translate("ColorPipeline", "Impossible de convertir l'image vers Rec.2020 linéaire.");
         return false;
     }
 
@@ -131,9 +133,9 @@ WorkingImage fromSourceImage(const QImage &source, QString *error)
     const bool hasEmbeddedProfile = source.colorSpace().isValid();
     QString sourceProfile = hasEmbeddedProfile
                                 ? source.colorSpace().description()
-                                : QStringLiteral("sRGB supposé (profil ICC absent ou invalide)");
+                                : QCoreApplication::translate("ColorPipeline", "sRGB supposé (profil ICC absent ou invalide)");
     if (sourceProfile.isEmpty())
-        sourceProfile = QStringLiteral("Profil ICC embarqué");
+        sourceProfile = QCoreApplication::translate("ColorPipeline", "Profil ICC embarqué");
 
     QImage linear = source;
     if (!convertSourceToWorking(linear, error))
@@ -143,7 +145,7 @@ WorkingImage fromSourceImage(const QImage &source, QString *error)
                                                           ipr::Depth::F32, 4, linear.bytesPerLine());
     result.linearRgba = rgbaFloat.clone();
     if (!ipr::allFinite(result.linearRgba)) {
-        if (error) *error = QStringLiteral("L'image source contient des valeurs non finies.");
+        if (error) *error = QCoreApplication::translate("ColorPipeline", "L'image source contient des valeurs non finies.");
         return {};
     }
     result.colorSpace = workingColorSpace();
@@ -169,14 +171,14 @@ WorkingImage fromLinearSrgb(const ipr::Image &rgb, QString *error)
     // Extended range (negative, above 1) is kept; NaN and infinities are refused.
     if (rgb.empty() || !(rgb.depth() == ipr::Depth::F32 && rgb.channels() == 3) || !ipr::allFinite(rgb)) {
         if (error)
-            *error = QStringLiteral("Les données RAW RGB linéaires sont invalides.");
+            *error = QCoreApplication::translate("ColorPipeline", "Les données RAW RGB linéaires sont invalides.");
         return result;
     }
 
     result.linearRgba = ipr::opaque(rgb);
     WorkingColor::transform(result.linearRgba, WorkingColor::fromSrgb());
     result.colorSpace = workingColorSpace();
-    result.sourceProfile = QStringLiteral("RAW — sRGB linéaire");
+    result.sourceProfile = QCoreApplication::translate("ColorPipeline", "RAW — sRGB linéaire");
     return result;
 }
 
@@ -195,7 +197,7 @@ WorkingImage mapToSrgbGamut(const WorkingImage &source, QString *error)
     result.linearRgba = source.linearRgba.clone();
     WorkingColor::transform(result.linearRgba, WorkingColor::toSrgb());
     if (!ipr::allFinite(result.linearRgba)) {
-        if (error) *error = QStringLiteral("La conversion de sortie a produit des valeurs non finies.");
+        if (error) *error = QCoreApplication::translate("ColorPipeline", "La conversion de sortie a produit des valeurs non finies.");
         return {};
     }
     result.colorSpace = QColorSpace(QColorSpace::SRgbLinear);
@@ -361,14 +363,14 @@ bool applyTemperatureTint(ipr::Image &linearRgb, int temperature,
 {
     if (linearRgb.empty() || !(linearRgb.depth() == ipr::Depth::F32 && linearRgb.channels() == 3)) {
         if (error)
-            *error = QStringLiteral("La balance température/nuance attend une image RGB flottante.");
+            *error = QCoreApplication::translate("ColorPipeline", "La balance température/nuance attend une image RGB flottante.");
         return false;
     }
     if (temperature < 2000 || temperature > 50000 || tint < -150 || tint > 150 ||
         !std::isfinite(referenceTemperature) ||
         referenceTemperature < 2000.0 || referenceTemperature > 50000.0) {
         if (error)
-            *error = QStringLiteral("La température et sa référence doivent être comprises entre 2000 et 50000 K, et la nuance entre -150 et 150.");
+            *error = QCoreApplication::translate("ColorPipeline", "La température et sa référence doivent être comprises entre 2000 et 50000 K, et la nuance entre -150 et 150.");
         return false;
     }
 
@@ -413,23 +415,23 @@ QImage toSrgb(const WorkingImage &source, OutputFormat outputFormat, QString *er
 {
     if (source.isNull()) {
         if (error)
-            *error = QStringLiteral("L'image de travail est vide.");
+            *error = QCoreApplication::translate("ColorPipeline", "L'image de travail est vide.");
         return {};
     }
 
     if (!(source.linearRgba.depth() == ipr::Depth::F32 && source.linearRgba.channels() == 4)) {
         if (error)
-            *error = QStringLiteral("L'image de travail doit être en RGBA flottant 32 bits.");
+            *error = QCoreApplication::translate("ColorPipeline", "L'image de travail doit être en RGBA flottant 32 bits.");
         return {};
     }
     if (source.colorSpace != workingColorSpace()) {
         if (error)
-            *error = QStringLiteral("L'image de travail n'est pas en Rec.2020 linéaire.");
+            *error = QCoreApplication::translate("ColorPipeline", "L'image de travail n'est pas en Rec.2020 linéaire.");
         return {};
     }
     if (!ipr::allFinite(source.linearRgba)) {
         if (error)
-            *error = QStringLiteral("L'image de travail contient des valeurs non finies.");
+            *error = QCoreApplication::translate("ColorPipeline", "L'image de travail contient des valeurs non finies.");
         return {};
     }
 
@@ -440,7 +442,7 @@ QImage toSrgb(const WorkingImage &source, OutputFormat outputFormat, QString *er
     QImage encoded = toEncodedSrgbRgba64(gamutMapped.linearRgba);
     if (encoded.isNull()) {
         if (error)
-            *error = QStringLiteral("Impossible de quantifier l'image de travail.");
+            *error = QCoreApplication::translate("ColorPipeline", "Impossible de quantifier l'image de travail.");
         return {};
     }
 
@@ -458,7 +460,7 @@ QImage toSrgb(const WorkingImage &source, OutputFormat outputFormat, QString *er
 
     if (encoded.isNull()) {
         if (error)
-            *error = QStringLiteral("Impossible de convertir l'image sRGB au format demandé.");
+            *error = QCoreApplication::translate("ColorPipeline", "Impossible de convertir l'image sRGB au format demandé.");
         return {};
     }
 

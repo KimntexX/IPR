@@ -1,4 +1,5 @@
 #include "PreparedProfileCache.h"
+#include <QCoreApplication>
 #include <QCryptographicHash>
 #include <QFile>
 #include <QHash>
@@ -48,7 +49,7 @@ std::shared_ptr<const void> acquire(const QString &path, const QByteArray &kind,
     }
     const auto bytes = file.read(maxFileBytes + 1);
     if (bytes.size() > maxFileBytes || file.error() != QFileDevice::NoError) {
-        if (error) *error = QStringLiteral("Lecture du profil incomplète.");
+        if (error) *error = QCoreApplication::translate("PreparedProfileCache", "Lecture du profil incomplète.");
         return {};
     }
     const auto key = kind + ':' + QCryptographicHash::hash(bytes, QCryptographicHash::Sha256).toHex();
@@ -87,7 +88,7 @@ std::shared_ptr<const void> acquire(const QString &path, const QByteArray &kind,
     try {
         profile = loader(bytes, &failure);
     } catch (...) {
-        failure = QStringLiteral("Échec de préparation du profil.");
+        failure = QCoreApplication::translate("PreparedProfileCache", "Échec de préparation du profil.");
     }
     if (!profile.data && failure.isEmpty()) failure = QStringLiteral("Profil invalide.");
     if (!failure.isEmpty()) profile = {};

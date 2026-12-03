@@ -158,7 +158,6 @@ Item {
             denoiseLuminanceSlider.value = editor.adjustmentValue("denoiseLuminance")
             denoiseChrominanceSlider.value = editor.adjustmentValue("denoiseChrominance")
             root.reloadDenoiseAmount()
-            denoiseBeforeProfileCheck.checked = editor.adjustmentValue("denoiseBeforeProfile") > 0
             sharpeningAmountSlider.value = editor.adjustmentValue("sharpeningAmount")
             sharpeningRadiusSlider.value = editor.adjustmentValue("sharpeningRadius")
             sharpeningMaskingSlider.value = editor.adjustmentValue("sharpeningMasking")
@@ -300,7 +299,7 @@ Item {
                     secondaryTextColor: root.secondaryTextColor
                     id: brightnessSlider
                     label: qsTr("Exposition (EV)")
-                    valueText: Number(value).toFixed(2)
+                    valueText: Number(value).toLocaleString(Qt.locale(), "f", 2)
                     minimumValue: -5
                     maximumValue: 5
                     increment: 0.01
@@ -705,17 +704,6 @@ Item {
                     }
                 }
 
-                PreferenceCheckBox {
-                    HelpTip { text: qsTr("Conserve le signal sous le niveau noir pour traiter le bruit de luminance avant le profil couleur.") }
-                    id: denoiseBeforeProfileCheck
-                    objectName: "denoiseBeforeProfileCheck"
-                    Layout.fillWidth: true
-                    Layout.minimumWidth: 0
-                    text: qsTr("Signal RAW signé, avant les profils (expérimental)")
-                    enabled: editor.hasImage
-                    onToggled: editor.setDenoiseBeforeProfile(checked)
-                }
-
                 // One amount drives both strengths through the engine's law;
                 // the advanced controls set them apart, shown as a custom pair.
                 AdjustmentControl {
@@ -815,7 +803,7 @@ Item {
                     id: sharpeningRadiusSlider
                     value: 1.0
                     label: qsTr("Rayon de netteté")
-                    valueText: Number(value).toFixed(1)
+                    valueText: Number(value).toLocaleString(Qt.locale(), "f", 1)
                     minimumValue: 0.3
                     maximumValue: 3.0
                     increment: 0.1

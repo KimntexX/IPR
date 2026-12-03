@@ -120,7 +120,7 @@ Result load(Request request, ImageCacheController &controller)
     if (!admission.reservation || cancel->load()) {
         controller.release(admission.reservation);
         Result result;
-        result.error = admission.error.isEmpty() ? QStringLiteral("Chargement annulé.") : admission.error;
+        result.error = admission.error.isEmpty() ? QCoreApplication::translate("ImageLoading", "Chargement annulé.") : admission.error;
         return result;
     }
     const auto release = qScopeGuard([&] { controller.release(admission.reservation); });
