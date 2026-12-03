@@ -5,7 +5,7 @@ L'interface est écrite en français ; l'anglais est une traduction
 
 | Fichier | Contenu |
 | --- | --- |
-| `ipr_en.ts` | Tous les textes de l'interface et des messages du moteur, à traduire en anglais. |
+| `ipr_en.ts` | Traductions anglaises des textes de l'interface et des messages du moteur. |
 | `ipr_fr.ts` | Les seules formes du pluriel français (`%n image(s)` → « 1 image », « 2 images »). |
 
 La compilation transforme ces fichiers en `.qm`, intégrés à l'exécutable sous `:/i18n`.
@@ -30,8 +30,8 @@ et les nombres déjà écrits gardent leur langue jusqu'à leur prochaine mise �
 - Les nombres suivent la langue : `Number(x).toLocaleString(Qt.locale(), "f", n)` en QML.
 
 [test_translatable_texts.py](../tests/test_translatable_texts.py) refuse un texte français hors
-de ces appels et un pluriel français incomplet. Quand la traduction anglaise sera terminée,
-`ENGLISH_COMPLETE = True` y rendra obligatoire une traduction anglaise complète.
+de ces appels et un pluriel français incomplet. Il vérifie aussi que chaque texte
+anglais est traduit, avec ses variables et ses deux formes s'il s'agit d'un pluriel.
 
 ## Mettre à jour les fichiers
 

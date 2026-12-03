@@ -6,769 +6,770 @@
     <message>
         <source>Maj</source>
         <extracomment>The Shift key, as printed on a French keyboard.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation>Shift</translation>
     </message>
 </context>
 <context>
     <name>AdjustmentControl</name>
     <message>
         <source>Réinitialiser %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Reset %1</translation>
     </message>
     <message>
         <source>Saisir une valeur…</source>
-        <translation type="unfinished"></translation>
+        <translation>Enter a value…</translation>
     </message>
     <message>
         <source>Double-clic pour réinitialiser à %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Double-click to reset to %1</translation>
     </message>
     <message>
         <source>Réinitialiser</source>
-        <translation type="unfinished"></translation>
+        <translation>Reset</translation>
     </message>
     <message>
         <source>Flèches : ajuster. Double-clic : réinitialiser.</source>
-        <translation type="unfinished"></translation>
+        <translation>Use the arrow keys to adjust. Double-click to reset.</translation>
     </message>
 </context>
 <context>
     <name>AdvancedRawPreferencesPane</name>
     <message>
         <source>Prototype RAW : Canon EOS R6 Mark III, balance des blancs du boîtier. Les autres réglages de bruit restent disponibles.</source>
-        <translation type="unfinished"></translation>
+        <translation>RAW prototype for the Canon EOS R6 Mark III with as-shot white balance. The other noise controls are still available.</translation>
     </message>
     <message>
         <source>Intelligence artificielle — débruitage RAW</source>
-        <translation type="unfinished"></translation>
+        <translation>AI RAW denoising</translation>
     </message>
     <message>
         <source>Autoriser le débruitage IA (U-Net)</source>
-        <translation type="unfinished"></translation>
+        <translation>Enable AI denoise (U-Net)</translation>
     </message>
     <message>
         <source>Moteur : DirectML. L’autorisation ne traite aucune photo automatiquement.</source>
-        <translation type="unfinished"></translation>
+        <translation>Backend: DirectML. Enabling this option does not process any photos automatically.</translation>
     </message>
     <message>
         <source>Moteur CPU : traitement lent, environ 50 s pour 24 Mpx sur la machine de référence.</source>
-        <translation type="unfinished"></translation>
+        <translation>CPU backend: about 50 seconds for a 24 MP photo on the test machine.</translation>
     </message>
     <message>
         <source>Le moteur sera identifié après le premier traitement. Sans GPU, le traitement peut être long. Le modèle doit être installé.</source>
-        <translation type="unfinished"></translation>
+        <translation>The backend will be shown after the first run. Processing may take a while without a GPU. The model must be installed.</translation>
     </message>
     <message>
         <source>Intelligence artificielle — détection d’objets</source>
-        <translation type="unfinished"></translation>
+        <translation>AI object detection</translation>
     </message>
     <message>
         <source>Autoriser la détection d’objets (IA)</source>
-        <translation type="unfinished"></translation>
+        <translation>Enable AI object detection</translation>
     </message>
     <message>
         <source>Service de détection indisponible dans cette fenêtre.</source>
-        <translation type="unfinished"></translation>
+        <translation>Object detection is unavailable in this window.</translation>
     </message>
     <message>
         <source>Moteur : DirectML. L’autorisation n’analyse aucune photo automatiquement.</source>
-        <translation type="unfinished"></translation>
+        <translation>Backend: DirectML. Enabling this option does not analyze any photos automatically.</translation>
     </message>
     <message>
         <source>Moteur CPU : environ 1 s par analyse de photo, puis quelques centièmes de seconde par geste.</source>
-        <translation type="unfinished"></translation>
+        <translation>CPU backend: about 1 second to analyze a photo, then a few hundredths of a second per gesture.</translation>
     </message>
     <message>
         <source>Le moteur sera identifié à la première analyse. Sans GPU, l’analyse est plus lente.</source>
-        <translation type="unfinished"></translation>
+        <translation>The backend will be shown after the first analysis. Analysis is slower without a GPU.</translation>
     </message>
     <message>
         <source>Calibration RAW — image ouverte</source>
-        <translation type="unfinished"></translation>
+        <translation>RAW calibration for the open photo</translation>
     </message>
     <message>
         <source>Aucune image ouverte</source>
-        <translation type="unfinished"></translation>
+        <translation>No image open</translation>
     </message>
     <message>
         <source>Réinitialiser profil / calibration</source>
-        <translation type="unfinished"></translation>
+        <translation>Reset profile and calibration</translation>
     </message>
     <message>
         <source>La calibration concerne uniquement l’image ouverte et son fichier .ipr. Le moteur active déjà la calibration par défaut sur les boîtiers compatibles. Ce contrôle ne change pas la valeur par défaut des prochaines images.</source>
-        <translation type="unfinished"></translation>
+        <translation>Calibration applies only to the open photo and its .ipr sidecar. IPR enables calibration by default for supported cameras. This option leaves the default for other photos unchanged.</translation>
     </message>
 </context>
 <context>
     <name>AiActivityPopup</name>
     <message>
         <source>L&apos;interface attend la fin de ce traitement. Il peut durer plusieurs secondes sans carte graphique.</source>
-        <translation type="unfinished"></translation>
+        <translation>The interface will be available when processing finishes. This can take several seconds without a GPU.</translation>
     </message>
 </context>
 <context>
     <name>AppearancePreferencesPane</name>
     <message>
         <source>Fond de la zone image</source>
-        <translation type="unfinished"></translation>
+        <translation>Image area background</translation>
     </message>
     <message>
         <source>Le fond de la photo reste indépendant des couleurs de l’interface.</source>
-        <translation type="unfinished"></translation>
+        <translation>The background behind the photo is independent of the interface colors.</translation>
     </message>
     <message>
         <source>Couleur personnalisée (INI)</source>
-        <translation type="unfinished"></translation>
+        <translation>Custom color (INI)</translation>
     </message>
 </context>
 <context>
     <name>ApplicationActions</name>
     <message>
         <source>Ouvrir une image…</source>
-        <translation type="unfinished"></translation>
+        <translation>Open Image…</translation>
     </message>
     <message>
         <source>Ouvrir un dossier…</source>
-        <translation type="unfinished"></translation>
+        <translation>Open Folder…</translation>
     </message>
     <message>
         <source>Enregistrer les réglages</source>
-        <translation type="unfinished"></translation>
+        <translation>Save Edits</translation>
     </message>
     <message>
         <source>Exporter…</source>
-        <translation type="unfinished"></translation>
+        <translation>Export…</translation>
     </message>
     <message>
         <source>Exporter la sélection (%1)…</source>
-        <translation type="unfinished"></translation>
+        <translation>Export Selected (%1)…</translation>
     </message>
     <message>
         <source>Dupliquer le fichier et ses réglages</source>
-        <translation type="unfinished"></translation>
+        <translation>Duplicate File and Edits</translation>
     </message>
     <message>
         <source>Annuler</source>
-        <translation type="unfinished"></translation>
+        <translation>Undo</translation>
     </message>
     <message>
         <source>Rétablir</source>
-        <translation type="unfinished"></translation>
+        <translation>Redo</translation>
     </message>
     <message>
         <source>Copier les paramètres</source>
-        <translation type="unfinished"></translation>
+        <translation>Copy Settings</translation>
     </message>
     <message>
         <source>Coller les paramètres</source>
-        <translation type="unfinished"></translation>
+        <translation>Paste Settings</translation>
     </message>
     <message>
         <source>Appliquer les réglages de l&apos;image ouverte à la sélection (%1)</source>
-        <translation type="unfinished"></translation>
+        <translation>Apply Current Photo Settings to Selected (%1)</translation>
     </message>
     <message>
         <source>Réinitialiser les retouches…</source>
-        <translation type="unfinished"></translation>
+        <translation>Reset Edits…</translation>
     </message>
     <message>
         <source>Interface et développement RAW…</source>
-        <translation type="unfinished"></translation>
+        <translation>Interface and RAW Development…</translation>
     </message>
     <message>
         <source>Qualifier le bruit d&apos;un boîtier…</source>
-        <translation type="unfinished"></translation>
+        <translation>Qualify Camera Noise…</translation>
     </message>
     <message>
         <source>Quitter</source>
-        <translation type="unfinished"></translation>
+        <translation>Quit</translation>
     </message>
 </context>
 <context>
     <name>AssemblePanel</name>
     <message>
         <source>DNG : signal caméra, à retoucher</source>
-        <translation type="unfinished"></translation>
+        <translation>DNG: camera data for editing</translation>
     </message>
     <message>
         <source>Se rouvre comme un RAW : le profil, la balance et les réglages restent libres.</source>
-        <translation type="unfinished"></translation>
+        <translation>Reopens like a RAW file, with editable profile, white balance, and settings.</translation>
     </message>
     <message>
         <source>TIFF : image rendue, 16 bits</source>
-        <translation type="unfinished"></translation>
+        <translation>TIFF: rendered image, 16-bit</translation>
     </message>
     <message>
         <source>Lisible partout, avec le profil de la photo de référence appliqué.</source>
-        <translation type="unfinished"></translation>
+        <translation>Widely compatible, with the reference photo’s profile applied.</translation>
     </message>
     <message>
         <source>Empilement</source>
-        <translation type="unfinished"></translation>
+        <translation>Stacking</translation>
     </message>
     <message>
         <source>Réduit le bruit d&apos;une série de la même scène, à la même exposition (lune, ciel nocturne, intérieur sombre).</source>
-        <translation type="unfinished"></translation>
+        <translation>Reduces noise in a series of photos of the same scene taken at the same exposure, such as the moon, night sky, or a dark interior.</translation>
     </message>
     <message>
         <source>Panorama</source>
-        <translation type="unfinished"></translation>
+        <translation>Panorama</translation>
     </message>
     <message>
         <source>Assemble des photos prises du même endroit en une seule vue large : une rangée, horizontale ou verticale, ou plusieurs. Le bas de la vue reste de niveau.</source>
-        <translation type="unfinished"></translation>
+        <translation>Stitches photos taken from the same position into one wide view from one horizontal or vertical row, or several rows. The bottom of the view stays level.</translation>
     </message>
     <message>
         <source>Fusion HDR</source>
-        <translation type="unfinished"></translation>
+        <translation>HDR Merge</translation>
     </message>
     <message>
         <source>Fusionne une série de la même scène à des expositions différentes (bracketing) : les ombres viennent des vues claires, les hautes lumières des vues sombres. Le résultat garde les niveaux de l&apos;exposition médiane, ses hautes lumières au-delà du blanc, à retoucher ensuite.</source>
-        <translation type="unfinished"></translation>
+        <translation>Merges bracketed exposures of the same scene. Shadows come from the bright frames and highlights from the dark frames. The result keeps the middle exposure’s levels and retains highlights above white for editing.</translation>
     </message>
     <message>
         <source>Automatique</source>
-        <translation type="unfinished"></translation>
+        <translation>Auto</translation>
     </message>
     <message>
         <source>Cylindrique</source>
-        <translation type="unfinished"></translation>
+        <translation>Cylindrical</translation>
     </message>
     <message>
         <source>Sphérique</source>
-        <translation type="unfinished"></translation>
+        <translation>Spherical</translation>
     </message>
     <message>
         <source>Plane</source>
-        <translation type="unfinished"></translation>
+        <translation>Perspective</translation>
     </message>
     <message>
         <source>Supprimer les fantômes</source>
-        <translation type="unfinished"></translation>
+        <translation>Remove Ghosting</translation>
     </message>
     <message>
         <source>Là où quelque chose a bougé entre les vues (feuillage, passants), seule la référence compte : pas de dédoublement, mais le bruit de la référence à cet endroit.</source>
-        <translation type="unfinished"></translation>
+        <translation>Where something moved between frames, such as leaves or pedestrians, only the reference contributes. This prevents ghosting while retaining the reference frame’s noise in those areas.</translation>
     </message>
     <message>
         <source>Garder toutes les vues</source>
-        <translation type="unfinished"></translation>
+        <translation>Keep All Frames</translation>
     </message>
     <message>
         <source>Pour une scène immobile prise au trépied : toutes les vues comptent partout, le moins de bruit possible.</source>
-        <translation type="unfinished"></translation>
+        <translation>For a static scene shot on a tripod, all frames contribute everywhere to reduce noise as much as possible.</translation>
     </message>
     <message>
         <source>Recadrer</source>
-        <translation type="unfinished"></translation>
+        <translation>Crop</translation>
     </message>
     <message>
         <source>Garde le plus grand rectangle de pixels réels, sans inventer. Coupe plutôt par le haut.</source>
-        <translation type="unfinished"></translation>
+        <translation>Keeps the largest rectangle covered by the original pixels. It favors cropping from the top.</translation>
     </message>
     <message>
         <source>Remplir</source>
-        <translation type="unfinished"></translation>
+        <translation>Fill</translation>
     </message>
     <message>
         <source>Garde toute la surface et complète les coins avec des pixels inventés à partir du reste de l&apos;image. Convaincant sur le ciel, à vérifier sur la roche ou la végétation.</source>
-        <translation type="unfinished"></translation>
+        <translation>Keeps the full area and fills the corners using pixels synthesized from the rest of the image. This works well on skies. Check the result on rocks and vegetation.</translation>
     </message>
     <message>
         <source>Laisser vides</source>
-        <translation type="unfinished"></translation>
+        <translation>Leave Empty</translation>
     </message>
     <message>
         <source>Garde toute la surface, avec ses coins vides, à recadrer ensuite.</source>
-        <translation type="unfinished"></translation>
+        <translation>Keeps the full area with empty corners so you can crop it later.</translation>
     </message>
     <message>
         <source>Assembler</source>
-        <translation type="unfinished"></translation>
+        <translation>Assemble</translation>
     </message>
     <message>
         <source>Crée une nouvelle image à partir des photos sélectionnées dans le ruban. Calcul long, en tâche de fond ; les photos d&apos;origine ne changent pas.</source>
-        <translation type="unfinished"></translation>
+        <translation>Creates a new image from the photos selected in the filmstrip. Processing runs in the background and can take a while. The source photos are unchanged.</translation>
     </message>
     <message>
         <source>%1 photos sélectionnées</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 photos selected</translation>
     </message>
     <message>
         <source>Sélectionnez au moins deux photos dans le ruban.</source>
-        <translation type="unfinished"></translation>
+        <translation>Select at least two photos in the filmstrip.</translation>
     </message>
     <message>
         <source>Référence</source>
-        <translation type="unfinished"></translation>
+        <translation>Reference</translation>
     </message>
     <message>
         <source>Mouvement</source>
-        <translation type="unfinished"></translation>
+        <translation>Motion</translation>
     </message>
     <message>
         <source>Projection</source>
-        <translation type="unfinished"></translation>
+        <translation>Projection</translation>
     </message>
     <message>
         <source>Bords</source>
-        <translation type="unfinished"></translation>
+        <translation>Edges</translation>
     </message>
     <message>
         <source>Assembler à nouveau</source>
-        <translation type="unfinished"></translation>
+        <translation>Assemble Again</translation>
     </message>
     <message>
         <source>Annuler</source>
-        <translation type="unfinished"></translation>
+        <translation>Cancel</translation>
     </message>
     <message>
         <source>Format</source>
-        <translation type="unfinished"></translation>
+        <translation>Format</translation>
     </message>
     <message>
         <source>Exporter…</source>
-        <translation type="unfinished"></translation>
+        <translation>Export…</translation>
     </message>
     <message>
         <source>Ouvrir le résultat</source>
-        <translation type="unfinished"></translation>
+        <translation>Open Result</translation>
     </message>
     <message>
         <source>Exporter l&apos;image assemblée</source>
-        <translation type="unfinished"></translation>
+        <translation>Export Assembled Image</translation>
     </message>
     <message>
         <source>DNG linéaire (*.dng)</source>
-        <translation type="unfinished"></translation>
+        <translation>Linear DNG (*.dng)</translation>
     </message>
     <message>
         <source>Images TIFF (*.tif *.tiff)</source>
-        <translation type="unfinished"></translation>
+        <translation>TIFF images (*.tif *.tiff)</translation>
     </message>
 </context>
 <context>
     <name>CameraDng</name>
     <message>
         <source>Le signal à écrire est vide ou d&apos;un type inattendu.</source>
-        <translation type="unfinished"></translation>
+        <translation>The image signal to write is empty or has an unexpected type.</translation>
     </message>
     <message>
         <source>La balance des blancs du signal est inconnue.</source>
-        <translation type="unfinished"></translation>
+        <translation>The signal’s white balance is unknown.</translation>
     </message>
     <message>
         <source>La matrice couleur du boîtier est inconnue.</source>
-        <translation type="unfinished"></translation>
+        <translation>The camera’s color matrix is unknown.</translation>
     </message>
     <message>
         <source>Impossible de créer le fichier DNG.</source>
-        <translation type="unfinished"></translation>
+        <translation>Could not create the DNG file.</translation>
     </message>
     <message>
         <source>Impossible d&apos;écrire les métadonnées DNG.</source>
-        <translation type="unfinished"></translation>
+        <translation>Could not write the DNG metadata.</translation>
     </message>
     <message>
         <source>Impossible d&apos;écrire les pixels DNG.</source>
-        <translation type="unfinished"></translation>
+        <translation>Could not write the DNG pixel data.</translation>
     </message>
     <message>
         <source>Impossible de terminer l&apos;écriture du DNG.</source>
-        <translation type="unfinished"></translation>
+        <translation>Could not finish writing the DNG.</translation>
     </message>
     <message>
         <source>Impossible d&apos;ouvrir le fichier DNG.</source>
-        <translation type="unfinished"></translation>
+        <translation>Could not open the DNG file.</translation>
     </message>
     <message>
         <source>Ce DNG n&apos;est pas un signal caméra écrit par IPR.</source>
-        <translation type="unfinished"></translation>
+        <translation>This DNG does not contain camera data written by IPR.</translation>
     </message>
     <message>
         <source>Structure inattendue du fichier DNG.</source>
-        <translation type="unfinished"></translation>
+        <translation>Unexpected DNG file structure.</translation>
     </message>
     <message>
         <source>Description invalide dans le fichier DNG.</source>
-        <translation type="unfinished"></translation>
+        <translation>Invalid description in the DNG file.</translation>
     </message>
     <message>
         <source>Impossible de lire les pixels du DNG.</source>
-        <translation type="unfinished"></translation>
+        <translation>Could not read the DNG pixel data.</translation>
     </message>
 </context>
 <context>
     <name>CameraProfileEngine</name>
     <message>
         <source>En-tête TIFF/DCP incomplet.</source>
-        <translation type="unfinished"></translation>
+        <translation>Incomplete TIFF/DCP header.</translation>
     </message>
     <message>
         <source>Ordre des octets TIFF invalide.</source>
-        <translation type="unfinished"></translation>
+        <translation>Invalid TIFF byte order.</translation>
     </message>
     <message>
         <source>Le fichier n&apos;est pas un profil DCP TIFF.</source>
-        <translation type="unfinished"></translation>
+        <translation>The file is not a TIFF-based DCP profile.</translation>
     </message>
     <message>
         <source>Répertoire TIFF DCP invalide.</source>
-        <translation type="unfinished"></translation>
+        <translation>Invalid DCP TIFF directory.</translation>
     </message>
     <message>
         <source>Entrée TIFF DCP tronquée.</source>
-        <translation type="unfinished"></translation>
+        <translation>Truncated DCP TIFF entry.</translation>
     </message>
     <message>
         <source>Énumération DCP invalide ou non prise en charge.</source>
-        <translation type="unfinished"></translation>
+        <translation>Invalid or unsupported DCP enumeration value.</translation>
     </message>
     <message>
         <source>Dimensions de table DCP absentes ou invalides.</source>
-        <translation type="unfinished"></translation>
+        <translation>Missing or invalid DCP table dimensions.</translation>
     </message>
     <message>
         <source>Impossible de construire la matrice DCP.</source>
-        <translation type="unfinished"></translation>
+        <translation>Could not build the DCP matrix.</translation>
     </message>
     <message>
         <source>Exposition de base caméra DCP invalide.</source>
-        <translation type="unfinished"></translation>
+        <translation>Invalid DCP camera baseline exposure.</translation>
     </message>
     <message>
         <source>L&apos;image caméra DCP doit être RGB flottante.</source>
-        <translation type="unfinished"></translation>
+        <translation>The DCP camera image must be floating-point RGB.</translation>
     </message>
     <message>
         <source>Dimensions de table DCP invalides.</source>
-        <translation type="unfinished"></translation>
+        <translation>Invalid DCP table dimensions.</translation>
     </message>
     <message>
         <source>Données de table DCP tronquées.</source>
-        <translation type="unfinished"></translation>
+        <translation>Truncated DCP table data.</translation>
     </message>
     <message>
         <source>Valeur de table DCP invalide.</source>
-        <translation type="unfinished"></translation>
+        <translation>Invalid DCP table value.</translation>
     </message>
     <message>
         <source>Paramètres LCP invalides ou hors limites.</source>
-        <translation type="unfinished"></translation>
+        <translation>Invalid or out-of-range LCP parameters.</translation>
     </message>
     <message>
         <source>Carte de valeurs locales incompatible avec le signal capteur.</source>
-        <translation type="unfinished"></translation>
+        <translation>The local value map does not match the sensor data.</translation>
     </message>
     <message>
         <source>L&apos;image corrigée par LCP doit être RGB flottante.</source>
-        <translation type="unfinished"></translation>
+        <translation>The LCP-corrected image must be floating-point RGB.</translation>
     </message>
 </context>
 <context>
     <name>CameraSignal</name>
     <message>
         <source>Profil DCP absent ou incompatible avec le boîtier.</source>
-        <translation type="unfinished"></translation>
+        <translation>The DCP profile is missing or incompatible with this camera.</translation>
     </message>
     <message>
         <source>DCP %1 → Rec.2020 linéaire</source>
-        <translation type="unfinished"></translation>
+        <translation>DCP %1 → linear Rec.2020</translation>
     </message>
 </context>
 <context>
     <name>CfaNoiseStage</name>
     <message>
         <source>Le débruitage IA a échoué sur cette photo, développée sans lui. Le détail est dans le journal.</source>
-        <translation type="unfinished"></translation>
+        <translation>AI denoise failed on this photo. It was developed without AI denoise. See the log for details.</translation>
     </message>
 </context>
 <context>
     <name>ColorGradingModule</name>
     <message>
         <source>Ombres</source>
-        <translation type="unfinished"></translation>
+        <translation>Shadows</translation>
     </message>
     <message>
         <source>Tons moyens</source>
-        <translation type="unfinished"></translation>
+        <translation>Midtones</translation>
     </message>
     <message>
         <source>Hautes lumières</source>
-        <translation type="unfinished"></translation>
+        <translation>Highlights</translation>
     </message>
     <message>
         <source>Global</source>
-        <translation type="unfinished"></translation>
+        <translation>Global</translation>
     </message>
     <message>
         <source>Moyens</source>
-        <translation type="unfinished"></translation>
+        <translation>Midtones</translation>
     </message>
     <message>
         <source>Hautes</source>
-        <translation type="unfinished"></translation>
+        <translation>Highlights</translation>
     </message>
     <message>
         <source>Color grading</source>
-        <translation type="unfinished"></translation>
+        <translation>Color Grading</translation>
     </message>
     <message>
         <source>%1 · %2° · %3</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 · %2° · %3</translation>
     </message>
     <message>
         <source>Réinitialiser la zone</source>
-        <translation type="unfinished"></translation>
+        <translation>Reset Range</translation>
     </message>
     <message>
         <source>Réinitialiser la zone (double-clic sur la roue)</source>
-        <translation type="unfinished"></translation>
+        <translation>Reset this tonal range (double-click the wheel)</translation>
     </message>
     <message>
         <source>Teinte</source>
-        <translation type="unfinished"></translation>
+        <translation>Hue</translation>
     </message>
     <message>
         <source>Intensité</source>
-        <translation type="unfinished"></translation>
+        <translation>Amount</translation>
     </message>
     <message>
         <source>Luminance</source>
-        <translation type="unfinished"></translation>
+        <translation>Luminance</translation>
     </message>
     <message>
         <source>Fusion</source>
-        <translation type="unfinished"></translation>
+        <translation>Blending</translation>
     </message>
     <message>
         <source>Balance</source>
-        <translation type="unfinished"></translation>
+        <translation>Balance</translation>
     </message>
 </context>
 <context>
     <name>ColorMixerModule</name>
     <message>
         <source>Rouges</source>
-        <translation type="unfinished"></translation>
+        <translation>Reds</translation>
     </message>
     <message>
         <source>Oranges</source>
-        <translation type="unfinished"></translation>
+        <translation>Oranges</translation>
     </message>
     <message>
         <source>Jaunes</source>
-        <translation type="unfinished"></translation>
+        <translation>Yellows</translation>
     </message>
     <message>
         <source>Verts</source>
-        <translation type="unfinished"></translation>
+        <translation>Greens</translation>
     </message>
     <message>
         <source>Cyans</source>
-        <translation type="unfinished"></translation>
+        <translation>Cyans</translation>
     </message>
     <message>
         <source>Bleus</source>
-        <translation type="unfinished"></translation>
+        <translation>Blues</translation>
     </message>
     <message>
         <source>Violets</source>
-        <translation type="unfinished"></translation>
+        <translation>Purples</translation>
     </message>
     <message>
         <source>Magentas</source>
-        <translation type="unfinished"></translation>
+        <translation>Magentas</translation>
     </message>
     <message>
         <source>Mélangeur de couleurs</source>
-        <translation type="unfinished"></translation>
+        <translation>Color Mixer</translation>
     </message>
     <message>
         <source>%1 · %2 · %3 · %4</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 · %2 · %3 · %4</translation>
     </message>
     <message>
         <source>Réinitialiser la bande</source>
-        <translation type="unfinished"></translation>
+        <translation>Reset Color Range</translation>
     </message>
     <message>
         <source>Réinitialiser la bande %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Reset %1 color range</translation>
     </message>
     <message>
         <source>Teinte</source>
-        <translation type="unfinished"></translation>
+        <translation>Hue</translation>
     </message>
     <message>
         <source>Saturation %1</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 Saturation</translation>
     </message>
     <message>
         <source>Luminance %1</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 Luminance</translation>
     </message>
 </context>
 <context>
     <name>ColorPipeline</name>
     <message>
         <source>L&apos;image source est vide.</source>
-        <translation type="unfinished"></translation>
+        <translation>The source image is empty.</translation>
     </message>
     <message>
         <source>Impossible de convertir l&apos;image en RGBA flottant.</source>
-        <translation type="unfinished"></translation>
+        <translation>Could not convert the image to floating-point RGBA.</translation>
     </message>
     <message>
         <source>Impossible de convertir l&apos;image vers Rec.2020 linéaire.</source>
-        <translation type="unfinished"></translation>
+        <translation>Could not convert the image to linear Rec.2020.</translation>
     </message>
     <message>
         <source>sRGB supposé (profil ICC absent ou invalide)</source>
-        <translation type="unfinished"></translation>
+        <translation>Assumed sRGB (missing or invalid ICC profile)</translation>
     </message>
     <message>
         <source>Profil ICC embarqué</source>
-        <translation type="unfinished"></translation>
+        <translation>Embedded ICC profile</translation>
     </message>
     <message>
         <source>L&apos;image source contient des valeurs non finies.</source>
-        <translation type="unfinished"></translation>
+        <translation>The source image contains non-finite values.</translation>
     </message>
     <message>
         <source>Les données RAW RGB linéaires sont invalides.</source>
-        <translation type="unfinished"></translation>
+        <translation>The linear RAW RGB data is invalid.</translation>
     </message>
     <message>
         <source>RAW — sRGB linéaire</source>
-        <translation type="unfinished"></translation>
+        <translation>RAW — linear sRGB</translation>
     </message>
     <message>
         <source>La conversion de sortie a produit des valeurs non finies.</source>
-        <translation type="unfinished"></translation>
+        <translation>Output conversion produced non-finite values.</translation>
     </message>
     <message>
         <source>La balance température/nuance attend une image RGB flottante.</source>
-        <translation type="unfinished"></translation>
+        <translation>Temperature and tint adjustments require a floating-point RGB image.</translation>
     </message>
     <message>
         <source>La température et sa référence doivent être comprises entre 2000 et 50000 K, et la nuance entre -150 et 150.</source>
-        <translation type="unfinished"></translation>
+        <translation>Temperature and its reference must be between 2,000 and 50,000 K, and tint between −150 and 150.</translation>
     </message>
     <message>
         <source>L&apos;image de travail est vide.</source>
-        <translation type="unfinished"></translation>
+        <translation>The working image is empty.</translation>
     </message>
     <message>
         <source>L&apos;image de travail doit être en RGBA flottant 32 bits.</source>
-        <translation type="unfinished"></translation>
+        <translation>The working image must be in 32-bit floating-point RGBA.</translation>
     </message>
     <message>
         <source>L&apos;image de travail n&apos;est pas en Rec.2020 linéaire.</source>
-        <translation type="unfinished"></translation>
+        <translation>The working image is not in linear Rec.2020.</translation>
     </message>
     <message>
         <source>L&apos;image de travail contient des valeurs non finies.</source>
-        <translation type="unfinished"></translation>
+        <translation>The working image contains non-finite values.</translation>
     </message>
     <message>
         <source>Impossible de quantifier l&apos;image de travail.</source>
-        <translation type="unfinished"></translation>
+        <translation>Could not quantize the working image.</translation>
     </message>
     <message>
         <source>Impossible de convertir l&apos;image sRGB au format demandé.</source>
-        <translation type="unfinished"></translation>
+        <translation>Could not convert the sRGB image to the requested format.</translation>
     </message>
 </context>
 <context>
     <name>CommandErrorPopup</name>
     <message>
         <source>Erreur</source>
-        <translation type="unfinished"></translation>
+        <translation>Error</translation>
     </message>
 </context>
 <context>
     <name>ConfirmationFooter</name>
     <message>
         <source>Annuler</source>
-        <translation type="unfinished"></translation>
+        <translation>Cancel</translation>
     </message>
 </context>
 <context>
     <name>ExportReviewDialog</name>
     <message>
         <source>Rendu linéaire, 16 bits — primaires sRGB</source>
-        <translation type="unfinished"></translation>
+        <translation>Linear render, 16-bit — sRGB primaries</translation>
     </message>
     <message>
         <source>sRGB, 8 bits — qualité %1</source>
-        <translation type="unfinished"></translation>
+        <translation>sRGB, 8-bit — quality %1</translation>
     </message>
     <message>
         <source>sRGB, 16 bits</source>
-        <translation type="unfinished"></translation>
+        <translation>sRGB, 16-bit</translation>
     </message>
     <message>
         <source>Vérifier l’export</source>
-        <translation type="unfinished"></translation>
+        <translation>Review Export</translation>
     </message>
     <message>
         <source>Format : %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Format: %1</translation>
     </message>
     <message>
         <source>Dimensions : %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Dimensions: %1</translation>
     </message>
     <message>
         <source>indisponibles</source>
-        <translation type="unfinished"></translation>
+        <translation>unavailable</translation>
     </message>
     <message>
         <source>Destination demandée :
 %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Requested destination:
+%1</translation>
     </message>
     <message>
         <source>L’extension sera adaptée au format. Un numéro sera ajouté si le nom est pris ; aucun fichier existant ne sera remplacé.</source>
-        <translation type="unfinished"></translation>
+        <translation>The extension will match the format. If the name is taken, a number will be added to preserve the existing file.</translation>
     </message>
     <message>
         <source>Ce DNG contient le rendu développé, pas la mosaïque RAW d’origine.</source>
-        <translation type="unfinished"></translation>
+        <translation>This DNG contains the developed image rather than the original RAW mosaic.</translation>
     </message>
     <message>
         <source>Exporter</source>
-        <translation type="unfinished"></translation>
+        <translation>Export</translation>
     </message>
 </context>
 <context>
     <name>ExportService</name>
     <message>
         <source>Format d&apos;export non pris en charge : %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Unsupported export format: %1</translation>
     </message>
     <message>
         <source>Échec du rendu avant export.</source>
-        <translation type="unfinished"></translation>
+        <translation>Rendering failed before export.</translation>
     </message>
     <message>
         <source> Ce format n&apos;a pas de transparence : les zones vides sont noires.</source>
-        <translation type="unfinished"></translation>
+        <translation> This format has no transparency. Empty areas will be black.</translation>
     </message>
     <message>
         <source>Échec de la reconstruction pleine résolution : %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Could not reconstruct the full-resolution image: %1</translation>
     </message>
     <message>
         <source>%1 (%2)</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 (%2)</translation>
     </message>
     <message numerus="yes">
         <source>Échec pour %n image(s) : %1</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>Export failed for %n image: %1</numerusform>
+            <numerusform>Export failed for %n images: %1</numerusform>
         </translation>
     </message>
 </context>
@@ -776,36 +777,36 @@
     <name>FilmstripNavigation</name>
     <message>
         <source>Image précédente</source>
-        <translation type="unfinished"></translation>
+        <translation>Previous Image</translation>
     </message>
     <message>
         <source>Image suivante</source>
-        <translation type="unfinished"></translation>
+        <translation>Next Image</translation>
     </message>
 </context>
 <context>
     <name>GeometryControls</name>
     <message>
         <source>L&apos;image n&apos;est pas prête : aucune proposition.</source>
-        <translation type="unfinished"></translation>
+        <translation>No correction suggested. The image is still loading.</translation>
     </message>
     <message>
         <source>Trop peu de lignes pour une correction aussi grande : aucune proposition.</source>
-        <translation type="unfinished"></translation>
+        <translation>Too few lines to suggest a correction this large.</translation>
     </message>
     <message>
         <source>Les lignes de cette photo ne s&apos;accordent pas : aucune proposition.</source>
-        <translation type="unfinished"></translation>
+        <translation>The lines in this photo do not agree on a correction.</translation>
     </message>
     <message>
         <source>Pas assez de lignes droites dans cette photo : aucune proposition.</source>
-        <translation type="unfinished"></translation>
+        <translation>There are too few straight lines in this photo to suggest a correction.</translation>
     </message>
     <message numerus="yes">
         <source>Redressement proposé d&apos;après %n ligne(s) : à vérifier, il ne connaît pas la scène.</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>Suggested correction based on %n line. Check that it suits the scene.</numerusform>
+            <numerusform>Suggested correction based on %n lines. Check that it suits the scene.</numerusform>
         </translation>
     </message>
 </context>
@@ -813,3218 +814,3228 @@
     <name>GeometryPanel</name>
     <message>
         <source>Libre</source>
-        <translation type="unfinished"></translation>
+        <translation>Free</translation>
     </message>
     <message>
         <source>Original</source>
-        <translation type="unfinished"></translation>
+        <translation>Original</translation>
     </message>
     <message>
         <source>Géométrie</source>
-        <translation type="unfinished"></translation>
+        <translation>Geometry</translation>
     </message>
     <message>
         <source>Orientation</source>
-        <translation type="unfinished"></translation>
+        <translation>Orientation</translation>
     </message>
     <message>
         <source>Pivoter de 90° à droite</source>
-        <translation type="unfinished"></translation>
+        <translation>Rotate 90° Right</translation>
     </message>
     <message>
         <source>Miroir horizontal</source>
-        <translation type="unfinished"></translation>
+        <translation>Flip Horizontal</translation>
     </message>
     <message>
         <source>Miroir vertical</source>
-        <translation type="unfinished"></translation>
+        <translation>Flip Vertical</translation>
     </message>
     <message>
         <source>Redresser d&apos;après les lignes</source>
-        <translation type="unfinished"></translation>
+        <translation>Straighten Using Lines</translation>
     </message>
     <message>
         <source>Niveau</source>
-        <translation type="unfinished"></translation>
+        <translation>Level</translation>
     </message>
     <message>
         <source>Une rotation, d&apos;après l&apos;horizon ou les lignes de la photo.</source>
-        <translation type="unfinished"></translation>
+        <translation>Rotates the photo using the horizon or other lines.</translation>
     </message>
     <message>
         <source>Verticales</source>
-        <translation type="unfinished"></translation>
+        <translation>Verticals</translation>
     </message>
     <message>
         <source>Et les verticales rendues parallèles, si la photo en a assez.</source>
-        <translation type="unfinished"></translation>
+        <translation>Also makes vertical lines parallel when enough are visible.</translation>
     </message>
     <message>
         <source>Complet</source>
-        <translation type="unfinished"></translation>
+        <translation>Full</translation>
     </message>
     <message>
         <source>Et les horizontales aussi.</source>
-        <translation type="unfinished"></translation>
+        <translation>Also makes horizontal lines parallel.</translation>
     </message>
     <message>
         <source>Recadrage</source>
-        <translation type="unfinished"></translation>
+        <translation>Crop</translation>
     </message>
     <message>
         <source>Format</source>
-        <translation type="unfinished"></translation>
+        <translation>Aspect Ratio</translation>
     </message>
     <message>
         <source>Gauche (%)</source>
-        <translation type="unfinished"></translation>
+        <translation>Left (%)</translation>
     </message>
     <message>
         <source>Haut (%)</source>
-        <translation type="unfinished"></translation>
+        <translation>Top (%)</translation>
     </message>
     <message>
         <source>Largeur (%)</source>
-        <translation type="unfinished"></translation>
+        <translation>Width (%)</translation>
     </message>
     <message>
         <source>Hauteur (%)</source>
-        <translation type="unfinished"></translation>
+        <translation>Height (%)</translation>
     </message>
     <message>
         <source>%1 × %2 px</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 × %2 px</translation>
     </message>
     <message>
         <source>Contraindre à l&apos;image</source>
-        <translation type="unfinished"></translation>
+        <translation>Constrain to Image</translation>
     </message>
     <message>
         <source>L&apos;image ne couvre pas tout le cadre : ces zones restent vides, transparentes en PNG et TIFF, noires en JPEG et DNG. Recadrez ou contraignez pour les retirer.</source>
-        <translation type="unfinished"></translation>
+        <translation>The image does not cover the whole frame. Uncovered areas are transparent in PNG and TIFF, and black in JPEG and DNG. Crop or constrain the frame to remove them.</translation>
     </message>
     <message>
         <source>Réinitialiser le recadrage</source>
-        <translation type="unfinished"></translation>
+        <translation>Reset Crop</translation>
     </message>
     <message>
         <source>Transformation</source>
-        <translation type="unfinished"></translation>
+        <translation>Transform</translation>
     </message>
     <message>
         <source>Rotation</source>
-        <translation type="unfinished"></translation>
+        <translation>Rotation</translation>
     </message>
     <message>
         <source>Vertical</source>
-        <translation type="unfinished"></translation>
+        <translation>Vertical</translation>
     </message>
     <message>
         <source>Horizontal</source>
-        <translation type="unfinished"></translation>
+        <translation>Horizontal</translation>
     </message>
     <message>
         <source>Aspect</source>
-        <translation type="unfinished"></translation>
+        <translation>Aspect</translation>
     </message>
     <message>
         <source>Échelle (%)</source>
-        <translation type="unfinished"></translation>
+        <translation>Scale (%)</translation>
     </message>
     <message>
         <source>Décalage horizontal</source>
-        <translation type="unfinished"></translation>
+        <translation>Horizontal Offset</translation>
     </message>
     <message>
         <source>Décalage vertical</source>
-        <translation type="unfinished"></translation>
+        <translation>Vertical Offset</translation>
     </message>
     <message>
         <source>Toujours afficher la grille</source>
-        <translation type="unfinished"></translation>
+        <translation>Always Show Grid</translation>
     </message>
     <message>
         <source>Réinitialiser la géométrie</source>
-        <translation type="unfinished"></translation>
+        <translation>Reset Geometry</translation>
     </message>
 </context>
 <context>
     <name>HdrJob</name>
     <message>
         <source>Annulé.</source>
-        <translation type="unfinished"></translation>
+        <translation>Canceled.</translation>
     </message>
     <message>
         <source>Il faut au moins deux expositions pour une fusion HDR.</source>
-        <translation type="unfinished"></translation>
+        <translation>HDR merge requires at least two exposures.</translation>
     </message>
     <message>
         <source>L&apos;image de référence n&apos;appartient pas à la série.</source>
-        <translation type="unfinished"></translation>
+        <translation>The reference image is not part of this series.</translation>
     </message>
     <message>
         <source>L&apos;image de référence n&apos;a pas pu être décodée.</source>
-        <translation type="unfinished"></translation>
+        <translation>Could not decode the reference image.</translation>
     </message>
     <message>
         <source>Espace disque insuffisant dans %1 : %2 Go nécessaires pour le tampon.</source>
-        <translation type="unfinished"></translation>
+        <translation>Not enough disk space in %1. The scratch buffer requires %2 GB.</translation>
     </message>
     <message>
         <source>Impossible de créer le dossier tampon dans %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>Could not create the scratch folder in %1.</translation>
     </message>
     <message>
         <source>Écriture impossible dans le dossier tampon (disque plein ?).</source>
-        <translation type="unfinished"></translation>
+        <translation>Could not write to the scratch folder. The disk may be full.</translation>
     </message>
     <message>
         <source>Image illisible.</source>
-        <translation type="unfinished"></translation>
+        <translation>The image could not be read.</translation>
     </message>
     <message>
         <source>Dimensions différentes de l&apos;image de référence.</source>
-        <translation type="unfinished"></translation>
+        <translation>The dimensions differ from the reference image.</translation>
     </message>
     <message>
         <source>Exposition inconnue et impossible à mesurer face à la référence.</source>
-        <translation type="unfinished"></translation>
+        <translation>The exposure is unknown and could not be measured against the reference.</translation>
     </message>
     <message>
         <source>Aucune zone bien exposée en commun avec une autre image : exposition impossible à mesurer.</source>
-        <translation type="unfinished"></translation>
+        <translation>No well-exposed area overlaps another image, so exposure could not be measured.</translation>
     </message>
     <message>
         <source>Exposition mesurée à %1 IL de la valeur prévue : la lumière a peut-être changé pendant la série.</source>
-        <translation type="unfinished"></translation>
+        <translation>The measured exposure differs from the expected value by %1 EV. The light may have changed during the series.</translation>
     </message>
     <message>
         <source>Aucune autre exposition n&apos;a pu être recalée et mesurée face à la référence.</source>
-        <translation type="unfinished"></translation>
+        <translation>None of the other exposures could be aligned and measured against the reference.</translation>
     </message>
     <message>
         <source>Les images recalées n&apos;ont aucune zone commune.</source>
-        <translation type="unfinished"></translation>
+        <translation>The aligned images do not overlap.</translation>
     </message>
     <message>
         <source>Lecture impossible dans le dossier tampon.</source>
-        <translation type="unfinished"></translation>
+        <translation>Could not read from the scratch folder.</translation>
     </message>
     <message>
         <source>Fusion impossible.</source>
-        <translation type="unfinished"></translation>
+        <translation>Could not merge the images.</translation>
     </message>
 </context>
 <context>
     <name>HistogramModule</name>
     <message>
         <source>Noirs</source>
-        <translation type="unfinished"></translation>
+        <translation>Blacks</translation>
     </message>
     <message>
         <source>0–10 % · Y &lt; 0,01 · &lt; −6,6 EV</source>
-        <translation type="unfinished"></translation>
+        <translation>0–10% · Y &lt; 0.01 · &lt; −6.6 EV</translation>
     </message>
     <message>
         <source>Ombres</source>
-        <translation type="unfinished"></translation>
+        <translation>Shadows</translation>
     </message>
     <message>
         <source>10–33 % · Y ≈ 0,01–0,09 · −6,6 à −3,5 EV</source>
-        <translation type="unfinished"></translation>
+        <translation>10–33% · Y ≈ 0.01–0.09 · −6.6 to −3.5 EV</translation>
     </message>
     <message>
         <source>Exposition</source>
-        <translation type="unfinished"></translation>
+        <translation>Exposure</translation>
     </message>
     <message>
         <source>33–66 % · Y ≈ 0,09–0,39 · −3,5 à −1,35 EV</source>
-        <translation type="unfinished"></translation>
+        <translation>33–66% · Y ≈ 0.09–0.39 · −3.5 to −1.35 EV</translation>
     </message>
     <message>
         <source>Hautes lumières</source>
-        <translation type="unfinished"></translation>
+        <translation>Highlights</translation>
     </message>
     <message>
         <source>66–90 % · Y ≈ 0,39–0,79 · −1,35 à −0,34 EV</source>
-        <translation type="unfinished"></translation>
+        <translation>66–90% · Y ≈ 0.39–0.79 · −1.35 to −0.34 EV</translation>
     </message>
     <message>
         <source>Blancs</source>
-        <translation type="unfinished"></translation>
+        <translation>Whites</translation>
     </message>
     <message>
         <source>90–100 % · Y &gt; 0,79 · &gt; −0,34 EV</source>
-        <translation type="unfinished"></translation>
+        <translation>90–100% · Y &gt; 0.79 · &gt; −0.34 EV</translation>
     </message>
     <message>
         <source>Histogramme</source>
-        <translation type="unfinished"></translation>
+        <translation>Histogram</translation>
     </message>
     <message>
         <source>
 Repères sRGB indicatifs, pas les masques des curseurs.</source>
-        <translation type="unfinished"></translation>
+        <translation>
+Approximate sRGB ranges. The sliders use their own masks.</translation>
     </message>
     <message>
         <source>Un canal de l’aperçu sRGB atteint %1. Ce n’est pas une mesure d’écrêtage du capteur RAW.</source>
-        <translation type="unfinished"></translation>
+        <translation>One channel in the sRGB preview has reached %1. RAW sensor clipping is measured separately.</translation>
     </message>
     <message>
         <source>Exposition %1 EV</source>
-        <translation type="unfinished"></translation>
+        <translation>Exposure %1 EV</translation>
     </message>
 </context>
 <context>
     <name>HistoryModule</name>
     <message>
         <source>Mélangeur de couleurs</source>
-        <translation type="unfinished"></translation>
+        <translation>Color Mixer</translation>
     </message>
     <message>
         <source>Color grading</source>
-        <translation type="unfinished"></translation>
+        <translation>Color Grading</translation>
     </message>
     <message>
         <source>Exposition</source>
-        <translation type="unfinished"></translation>
+        <translation>Exposure</translation>
     </message>
     <message>
         <source>Contraste</source>
-        <translation type="unfinished"></translation>
+        <translation>Contrast</translation>
     </message>
     <message>
         <source>Flou gaussien</source>
-        <translation type="unfinished"></translation>
+        <translation>Gaussian Blur</translation>
     </message>
     <message>
         <source>Noir et blanc</source>
-        <translation type="unfinished"></translation>
+        <translation>Black &amp; White</translation>
     </message>
     <message>
         <source>Ombres</source>
-        <translation type="unfinished"></translation>
+        <translation>Shadows</translation>
     </message>
     <message>
         <source>Noirs</source>
-        <translation type="unfinished"></translation>
+        <translation>Blacks</translation>
     </message>
     <message>
         <source>Hautes lumières</source>
-        <translation type="unfinished"></translation>
+        <translation>Highlights</translation>
     </message>
     <message>
         <source>Blancs</source>
-        <translation type="unfinished"></translation>
+        <translation>Whites</translation>
     </message>
     <message>
         <source>Température</source>
-        <translation type="unfinished"></translation>
+        <translation>Temperature</translation>
     </message>
     <message>
         <source>Nuance</source>
-        <translation type="unfinished"></translation>
+        <translation>Tint</translation>
     </message>
     <message>
         <source>Vibrance</source>
-        <translation type="unfinished"></translation>
+        <translation>Vibrance</translation>
     </message>
     <message>
         <source>Saturation</source>
-        <translation type="unfinished"></translation>
+        <translation>Saturation</translation>
     </message>
     <message>
         <source>Texture</source>
-        <translation type="unfinished"></translation>
+        <translation>Texture</translation>
     </message>
     <message>
         <source>Clarté</source>
-        <translation type="unfinished"></translation>
+        <translation>Clarity</translation>
     </message>
     <message>
         <source>Correction du voile</source>
-        <translation type="unfinished"></translation>
+        <translation>Dehaze</translation>
     </message>
     <message>
         <source>Grain</source>
-        <translation type="unfinished"></translation>
+        <translation>Grain</translation>
     </message>
     <message>
         <source>Bruit de luminance</source>
-        <translation type="unfinished"></translation>
+        <translation>Luminance Noise</translation>
     </message>
     <message>
         <source>Bruit de couleur</source>
-        <translation type="unfinished"></translation>
+        <translation>Color Noise</translation>
     </message>
     <message>
         <source>Gain de netteté</source>
-        <translation type="unfinished"></translation>
+        <translation>Sharpening Amount</translation>
     </message>
     <message>
         <source>Rayon de netteté</source>
-        <translation type="unfinished"></translation>
+        <translation>Sharpening Radius</translation>
     </message>
     <message>
         <source>Masquage de netteté</source>
-        <translation type="unfinished"></translation>
+        <translation>Sharpening Masking</translation>
     </message>
     <message>
         <source>Couleur du point</source>
-        <translation type="unfinished"></translation>
+        <translation>Point Color</translation>
     </message>
     <message>
         <source>Balance automatique</source>
-        <translation type="unfinished"></translation>
+        <translation>Auto White Balance</translation>
     </message>
     <message>
         <source>Courbe de tonalité</source>
-        <translation type="unfinished"></translation>
+        <translation>Tone Curve</translation>
     </message>
     <message>
         <source>Développement RAW</source>
-        <translation type="unfinished"></translation>
+        <translation>RAW Development</translation>
     </message>
     <message>
         <source>Géométrie</source>
-        <translation type="unfinished"></translation>
+        <translation>Geometry</translation>
     </message>
     <message>
         <source>Masques</source>
-        <translation type="unfinished"></translation>
+        <translation>Masks</translation>
     </message>
     <message>
         <source>Ouverture</source>
-        <translation type="unfinished"></translation>
+        <translation>Open</translation>
     </message>
     <message>
         <source>Réglages</source>
-        <translation type="unfinished"></translation>
+        <translation>Settings</translation>
     </message>
     <message>
         <source>%1 réglages</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 settings</translation>
     </message>
     <message>
         <source>Annuler</source>
-        <translation type="unfinished"></translation>
+        <translation>Undo</translation>
     </message>
     <message>
         <source>Rétablir</source>
-        <translation type="unfinished"></translation>
+        <translation>Redo</translation>
     </message>
     <message>
         <source>Étapes de l&apos;historique</source>
-        <translation type="unfinished"></translation>
+        <translation>History Steps</translation>
     </message>
     <message>
         <source>Clic : revenir à l&apos;étape. Suppr ou clic droit : retirer sa retouche.</source>
-        <translation type="unfinished"></translation>
+        <translation>Click to return to a step. Press Delete or right-click to remove its edit.</translation>
     </message>
     <message>
         <source>Supprimer cette étape</source>
-        <translation type="unfinished"></translation>
+        <translation>Remove This Step</translation>
     </message>
     <message>
         <source>Instantanés</source>
-        <translation type="unfinished"></translation>
+        <translation>Snapshots</translation>
     </message>
     <message>
         <source>Nom de l&apos;instantané</source>
-        <translation type="unfinished"></translation>
+        <translation>Snapshot name</translation>
     </message>
     <message>
         <source>Créer</source>
-        <translation type="unfinished"></translation>
+        <translation>Create</translation>
     </message>
     <message>
         <source>Restaurer l&apos;instantané %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Restore snapshot %1</translation>
     </message>
     <message>
         <source>Restaurer (créé le %1)</source>
-        <translation type="unfinished"></translation>
+        <translation>Restore (created %1)</translation>
     </message>
     <message>
         <source>Supprimer l&apos;instantané %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Delete snapshot %1</translation>
     </message>
 </context>
 <context>
     <name>ImageBackgroundOptions</name>
     <message>
         <source>Anthracite</source>
-        <translation type="unfinished"></translation>
+        <translation>Charcoal</translation>
     </message>
     <message>
         <source>Gris moyen</source>
-        <translation type="unfinished"></translation>
+        <translation>Medium Gray</translation>
     </message>
     <message>
         <source>Noir</source>
-        <translation type="unfinished"></translation>
+        <translation>Black</translation>
     </message>
     <message>
         <source>Blanc</source>
-        <translation type="unfinished"></translation>
+        <translation>White</translation>
     </message>
     <message>
         <source>Bleu marine — dégradé</source>
-        <translation type="unfinished"></translation>
+        <translation>Navy Blue Gradient</translation>
     </message>
     <message>
         <source>Rouge bordeaux — dégradé</source>
-        <translation type="unfinished"></translation>
+        <translation>Burgundy Gradient</translation>
     </message>
 </context>
 <context>
     <name>ImageCacheController</name>
     <message>
         <source>Chargement annulé.</source>
-        <translation type="unfinished"></translation>
+        <translation>Loading canceled.</translation>
     </message>
     <message>
         <source>Mémoire système illisible : traitement refusé par précaution.</source>
-        <translation type="unfinished"></translation>
+        <translation>Could not read system memory information. Processing was stopped as a precaution.</translation>
     </message>
     <message>
         <source>Préchargement suspendu : pression mémoire ou traitement prioritaire.</source>
-        <translation type="unfinished"></translation>
+        <translation>Preloading paused due to memory pressure or a higher-priority task.</translation>
     </message>
     <message>
         <source>Image trop volumineuse pour la mémoire de cette machine.</source>
-        <translation type="unfinished"></translation>
+        <translation>This image is too large for the available memory.</translation>
     </message>
 </context>
 <context>
     <name>ImageEditor</name>
     <message>
         <source>Choisissez un dossier contenant des images.</source>
-        <translation type="unfinished"></translation>
+        <translation>Choose a folder containing images.</translation>
     </message>
     <message>
         <source>Images (%1)</source>
-        <translation type="unfinished"></translation>
+        <translation>Images (%1)</translation>
     </message>
     <message>
         <source>Aperçu du boîtier affiché — développement IPR en cours…</source>
-        <translation type="unfinished"></translation>
+        <translation>Showing the camera preview while IPR develops the photo…</translation>
     </message>
     <message>
         <source>Vue Avant sans débruitage IA indisponible : %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Before view without AI denoise unavailable: %1</translation>
     </message>
     <message>
         <source>« %1 » a été supprimée, déplacée ou renommée hors d&apos;IPR.</source>
-        <translation type="unfinished"></translation>
+        <translation>“%1” was deleted, moved, or renamed outside IPR.</translation>
     </message>
     <message>
         <source>En attente de libération de mémoire : %1 Gio requis, %2 Gio disponibles. Images anciennes déchargées ; fermer d&apos;autres applications si l&apos;attente persiste.</source>
-        <translation type="unfinished"></translation>
+        <translation>Waiting for memory: %1 GiB needed, %2 GiB available. Older images were unloaded. Close other apps if the wait continues.</translation>
     </message>
     <message>
         <source>Mémoire libérée : traitement repris.</source>
-        <translation type="unfinished"></translation>
+        <translation>Memory is available. Processing resumed.</translation>
     </message>
     <message>
         <source>ressources insuffisantes ou traitement interrompu</source>
-        <translation type="unfinished"></translation>
+        <translation>insufficient resources or processing interrupted</translation>
     </message>
     <message>
         <source>Vue pleine résolution indisponible : %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Full-resolution view unavailable: %1</translation>
     </message>
     <message>
         <source>Échec du rendu : ressources insuffisantes ou traitement interrompu.</source>
-        <translation type="unfinished"></translation>
+        <translation>Rendering failed due to insufficient resources or an interruption.</translation>
     </message>
     <message numerus="yes">
         <source>%n retouche(s) laissée(s) sans effet : la zone est trop grande pour être reconstruite, ou sa source sort de l&apos;image.</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>%n retouch was skipped because its area is too large to reconstruct or its source falls outside the image.</numerusform>
+            <numerusform>%n retouches were skipped because their areas are too large to reconstruct or their sources fall outside the image.</numerusform>
         </translation>
     </message>
     <message>
         <source>traitement interrompu</source>
-        <translation type="unfinished"></translation>
+        <translation>processing interrupted</translation>
     </message>
     <message numerus="yes">
         <source>Réglages appliqués à %n image(s).</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>Settings applied to %n image.</numerusform>
+            <numerusform>Settings applied to %n images.</numerusform>
         </translation>
     </message>
     <message>
         <source>Export par lot : %1 / %2…</source>
-        <translation type="unfinished"></translation>
+        <translation>Batch export: %1 / %2…</translation>
     </message>
     <message numerus="yes">
         <source>Export par lot annulé : %n image(s) exportée(s).</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>Batch export canceled: %n image exported.</numerusform>
+            <numerusform>Batch export canceled: %n images exported.</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>Export par lot terminé : %n image(s) exportée(s).</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>Batch export finished: %n image exported.</numerusform>
+            <numerusform>Batch export finished: %n images exported.</numerusform>
         </translation>
     </message>
     <message>
         <source>Échec de l&apos;export : ressources insuffisantes ou traitement interrompu.</source>
-        <translation type="unfinished"></translation>
+        <translation>Export failed due to insufficient resources or an interruption.</translation>
     </message>
     <message>
         <source>Ressources insuffisantes ou échec du décodeur.</source>
-        <translation type="unfinished"></translation>
+        <translation>Insufficient resources or decoder failure.</translation>
     </message>
     <message>
         <source>%1 × %2 px — %3</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 × %2 px — %3</translation>
     </message>
     <message>
         <source> — niveau noir estimé</source>
-        <translation type="unfinished"></translation>
+        <translation> — estimated black level</translation>
     </message>
     <message>
         <source>%1 × %2 px</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 × %2 px</translation>
     </message>
     <message>
         <source>Non renseignée</source>
-        <translation type="unfinished"></translation>
+        <translation>Not available</translation>
     </message>
     <message>
         <source>Non renseigné</source>
-        <translation type="unfinished"></translation>
+        <translation>Not available</translation>
     </message>
     <message>
         <source>Aucun</source>
-        <translation type="unfinished"></translation>
+        <translation>None</translation>
     </message>
     <message>
         <source>Manifeste invalide ou supérieur à 1 Mio.</source>
-        <translation type="unfinished"></translation>
+        <translation>The manifest is invalid or larger than 1 MiB.</translation>
     </message>
     <message>
         <source>Le dossier sélectionné n&apos;est pas un dossier local.</source>
-        <translation type="unfinished"></translation>
+        <translation>The selected folder is not local.</translation>
     </message>
     <message numerus="yes">
         <source>%n image(s) trouvée(s) dans %1.</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>Found %n image in %1.</numerusform>
+            <numerusform>Found %n images in %1.</numerusform>
         </translation>
     </message>
     <message>
         <source>Le fichier sélectionné n&apos;est pas local.</source>
-        <translation type="unfinished"></translation>
+        <translation>The selected file is not local.</translation>
     </message>
     <message>
         <source>Le fichier sélectionné est introuvable.</source>
-        <translation type="unfinished"></translation>
+        <translation>The selected file could not be found.</translation>
     </message>
     <message numerus="yes">
         <source>Application des réglages à %n image(s)…</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>Applying settings to %n image…</numerusform>
+            <numerusform>Applying settings to %n images…</numerusform>
         </translation>
     </message>
     <message>
         <source>Choisissez un dossier local pour l&apos;export par lot.</source>
-        <translation type="unfinished"></translation>
+        <translation>Choose a local folder for batch export.</translation>
     </message>
     <message>
         <source>Format d&apos;export non pris en charge : %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Unsupported export format: %1</translation>
     </message>
     <message>
         <source>Un export est déjà en cours.</source>
-        <translation type="unfinished"></translation>
+        <translation>An export is already in progress.</translation>
     </message>
     <message>
         <source>Export par lot : 0 / %1…</source>
-        <translation type="unfinished"></translation>
+        <translation>Batch export: 0 / %1…</translation>
     </message>
     <message>
         <source>profil enregistré modifié</source>
-        <translation type="unfinished"></translation>
+        <translation>saved profile has changed</translation>
     </message>
     <message>
         <source>Débruitage IA réservé aux images RAW.</source>
-        <translation type="unfinished"></translation>
+        <translation>AI denoise is available only for RAW images.</translation>
     </message>
     <message>
         <source>Autorisez le débruitage IA dans les préférences.</source>
-        <translation type="unfinished"></translation>
+        <translation>Enable AI denoise in Preferences.</translation>
     </message>
     <message>
         <source>Paramètres copiés. Ouvrez une autre image pour les coller.</source>
-        <translation type="unfinished"></translation>
+        <translation>Settings copied. Open another image to paste them.</translation>
     </message>
     <message>
         <source>Réglages enregistrés : %1.ipr</source>
-        <translation type="unfinished"></translation>
+        <translation>Settings saved: %1.ipr</translation>
     </message>
     <message>
         <source>Un masque d&apos;objet est introuvable dans %1 : il est ignoré.</source>
-        <translation type="unfinished"></translation>
+        <translation>An object mask is missing from %1 and was skipped.</translation>
     </message>
     <message>
         <source>Instantané %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Snapshot %1</translation>
     </message>
     <message>
         <source>Impossible de calculer l’affinage.</source>
-        <translation type="unfinished"></translation>
+        <translation>Could not refine the mask.</translation>
     </message>
     <message>
         <source>Cette correction dépasse la capacité de la recette.</source>
-        <translation type="unfinished"></translation>
+        <translation>This correction exceeds the edit recipe’s capacity.</translation>
     </message>
     <message>
         <source>Autorisez la détection d&apos;objets (IA) dans les préférences pour choisir un objet d&apos;un clic.</source>
-        <translation type="unfinished"></translation>
+        <translation>Enable AI object detection in Preferences to select an object by clicking.</translation>
     </message>
     <message>
         <source>Impossible d&apos;analyser l&apos;image pour la détection.</source>
-        <translation type="unfinished"></translation>
+        <translation>Could not analyze the image for object detection.</translation>
     </message>
     <message>
         <source>Le modèle de détection n&apos;a pas répondu.</source>
-        <translation type="unfinished"></translation>
+        <translation>The object detection model did not respond.</translation>
     </message>
     <message>
         <source>Impossible d&apos;enregistrer l&apos;objet : %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Could not save the object: %1</translation>
     </message>
     <message>
         <source>Le masque a changé pendant la sélection : choisissez l&apos;objet de nouveau.</source>
-        <translation type="unfinished"></translation>
+        <translation>The mask changed during selection. Select the object again.</translation>
     </message>
     <message>
         <source>Masque %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Mask %1</translation>
     </message>
     <message>
         <source>Cet objet dépasse la capacité de la recette.</source>
-        <translation type="unfinished"></translation>
+        <translation>This object exceeds the edit recipe’s capacity.</translation>
     </message>
     <message>
         <source>Attendez la fin du développement RAW avant l&apos;export.</source>
-        <translation type="unfinished"></translation>
+        <translation>Wait for RAW development to finish before exporting.</translation>
     </message>
     <message>
         <source>Ouvrez une image avant de l&apos;exporter.</source>
-        <translation type="unfinished"></translation>
+        <translation>Open an image before exporting.</translation>
     </message>
     <message>
         <source>La destination d&apos;export doit être un fichier local.</source>
-        <translation type="unfinished"></translation>
+        <translation>The export destination must be a local file.</translation>
     </message>
     <message>
         <source>Export en cours : reconstruction pleine résolution…</source>
-        <translation type="unfinished"></translation>
+        <translation>Exporting: reconstructing the full-resolution image…</translation>
     </message>
     <message>
         <source>Export en cours…</source>
-        <translation type="unfinished"></translation>
+        <translation>Exporting…</translation>
     </message>
     <message>
         <source>Le modèle neuronal enregistré ne correspond pas au modèle installé.</source>
-        <translation type="unfinished"></translation>
+        <translation>The saved neural model differs from the installed model.</translation>
     </message>
     <message>
         <source>Photo développée en mode signé : ce mode est repris. </source>
-        <translation type="unfinished"></translation>
+        <translation>The photo was developed in signed mode. That mode is retained. </translation>
     </message>
     <message>
         <source>Photo développée en mode standard : ce mode est repris. </source>
-        <translation type="unfinished"></translation>
+        <translation>The photo was developed in standard mode. That mode is retained. </translation>
     </message>
     <message>
         <source>Configuration de calibration mise à jour automatiquement. </source>
-        <translation type="unfinished"></translation>
+        <translation>The calibration configuration was updated automatically. </translation>
     </message>
     <message>
         <source>Débruitage IA en cours…</source>
-        <translation type="unfinished"></translation>
+        <translation>Running AI denoise…</translation>
     </message>
     <message>
         <source>Ouverture de %1...</source>
-        <translation type="unfinished"></translation>
+        <translation>Opening %1...</translation>
     </message>
     <message>
         <source>Mise à jour du développement RAW…</source>
-        <translation type="unfinished"></translation>
+        <translation>Updating RAW development…</translation>
     </message>
     <message>
         <source>Modification RAW refusée : %1. Rendu précédent conservé. </source>
-        <translation type="unfinished"></translation>
+        <translation>RAW change rejected: %1. The previous render was kept. </translation>
     </message>
     <message>
         <source>Échec du développement de « %1 » : %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Could not develop “%1”: %2</translation>
     </message>
     <message>
         <source>Débruitage IA mis à jour : la photo utilise le modèle installé. </source>
-        <translation type="unfinished"></translation>
+        <translation>AI denoise updated: the photo uses the installed model. </translation>
     </message>
     <message>
         <source>Image prête : %1 — ouverte sous pression mémoire : RAM occupée par d&apos;autres applications, Windows peut ralentir en utilisant le fichier d&apos;échange.</source>
-        <translation type="unfinished"></translation>
+        <translation>Image ready: %1 — opened under memory pressure. Other apps are using RAM, so Windows may slow down while using the paging file.</translation>
     </message>
     <message>
         <source>Image prête : %1 — réglages enregistrés par une version plus récente d&apos;IPR, ouverts en lecture seule.</source>
-        <translation type="unfinished"></translation>
+        <translation>Image ready: %1 — settings saved by a newer version of IPR were opened read-only.</translation>
     </message>
     <message>
         <source>Image prête : %1 — un masque d&apos;objet est introuvable dans %2 : il est ignoré.</source>
-        <translation type="unfinished"></translation>
+        <translation>Image ready: %1 — an object mask is missing from %2 and was skipped.</translation>
     </message>
     <message>
         <source>Image prête : %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Image ready: %1</translation>
     </message>
     <message>
         <source>Réglages enregistrés par une version plus récente d&apos;IPR : ouverts en lecture seule, non sauvegardés.</source>
-        <translation type="unfinished"></translation>
+        <translation>These settings were saved by a newer version of IPR. They were opened read-only and were not saved.</translation>
     </message>
     <message>
         <source>Échec de sauvegarde des réglages .ipr : vérifiez les permissions du dossier.</source>
-        <translation type="unfinished"></translation>
+        <translation>Could not save the .ipr settings. Check the folder permissions.</translation>
     </message>
     <message>
         <source>Export : développement pleine résolution avec le débruitage IA…</source>
-        <translation type="unfinished"></translation>
+        <translation>Exporting: developing at full resolution with AI denoise…</translation>
     </message>
     <message>
         <source>Analyse de l&apos;image par le modèle de détection…</source>
-        <translation type="unfinished"></translation>
+        <translation>Analyzing the image for object detection…</translation>
     </message>
     <message>
         <source>Affinage du masque par le modèle de détection…</source>
-        <translation type="unfinished"></translation>
+        <translation>Refining the mask with the object detection model…</translation>
     </message>
 </context>
 <context>
     <name>ImageExporter</name>
     <message>
         <source>Impossible de créer le fichier DNG.</source>
-        <translation type="unfinished"></translation>
+        <translation>Could not create the DNG file.</translation>
     </message>
     <message>
         <source>Impossible d&apos;écrire les métadonnées DNG.</source>
-        <translation type="unfinished"></translation>
+        <translation>Could not write the DNG metadata.</translation>
     </message>
     <message>
         <source>Impossible d&apos;écrire les pixels DNG.</source>
-        <translation type="unfinished"></translation>
+        <translation>Could not write the DNG pixel data.</translation>
     </message>
     <message>
         <source>Impossible de terminer l&apos;écriture du DNG.</source>
-        <translation type="unfinished"></translation>
+        <translation>Could not finish writing the DNG.</translation>
     </message>
     <message>
         <source>Échec de l&apos;export : aucun nom de fichier disponible.</source>
-        <translation type="unfinished"></translation>
+        <translation>Export failed: no file name is available.</translation>
     </message>
     <message>
         <source>Image exportée (DNG linéaire) : %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Image exported (linear DNG): %1</translation>
     </message>
     <message>
         <source>Image exportée : %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Image exported: %1</translation>
     </message>
     <message>
         <source>Échec de l&apos;export (publication de %1) : %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Could not finalize export of %1: %2</translation>
     </message>
     <message>
         <source>Échec de l&apos;export : noms occupés par un autre processus, réessayez.</source>
-        <translation type="unfinished"></translation>
+        <translation>Export failed: another process is using the file names. Try again.</translation>
     </message>
     <message>
         <source>Échec de l&apos;export (création du temporaire) : %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Could not create the temporary export file: %1</translation>
     </message>
     <message>
         <source>Échec de l&apos;export %1 : %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Export as %1 failed: %2</translation>
     </message>
     <message>
         <source>Échec de l&apos;export DNG : %1</source>
-        <translation type="unfinished"></translation>
+        <translation>DNG export failed: %1</translation>
     </message>
     <message>
         <source>Échec de l&apos;export (écriture du temporaire) : %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Could not write the temporary export file: %1</translation>
     </message>
     <message>
         <source>Échec de la conversion couleur : %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Color conversion failed: %1</translation>
     </message>
     <message>
         <source>Échec de l&apos;export : %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Export failed: %1</translation>
     </message>
     <message>
         <source>Échec de l&apos;export (validation du temporaire) : %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Could not validate the temporary export file: %1</translation>
     </message>
 </context>
 <context>
     <name>ImageImporter</name>
     <message>
         <source>L&apos;import n&apos;a pas fourni un master Rec.2020 linéaire RGBA fini.</source>
-        <translation type="unfinished"></translation>
+        <translation>Import did not produce a valid linear Rec.2020 RGBA working image.</translation>
     </message>
     <message>
         <source>Profil ICC absent ou invalide : sRGB supposé.</source>
-        <translation type="unfinished"></translation>
+        <translation>Missing or invalid ICC profile. Assumed sRGB.</translation>
     </message>
 </context>
 <context>
     <name>ImageInfoPanel</name>
     <message>
         <source>Informations</source>
-        <translation type="unfinished"></translation>
+        <translation>Info</translation>
     </message>
     <message>
         <source>Ouvrez une image pour afficher ses informations.</source>
-        <translation type="unfinished"></translation>
+        <translation>Open an image to see its information.</translation>
     </message>
     <message>
         <source>Nom</source>
-        <translation type="unfinished"></translation>
+        <translation>Name</translation>
     </message>
     <message>
         <source>Date</source>
-        <translation type="unfinished"></translation>
+        <translation>Date</translation>
     </message>
     <message>
         <source>Lieu</source>
-        <translation type="unfinished"></translation>
+        <translation>Location</translation>
     </message>
     <message>
         <source>Zone de stockage</source>
-        <translation type="unfinished"></translation>
+        <translation>Storage Location</translation>
     </message>
     <message>
         <source>Notation</source>
-        <translation type="unfinished"></translation>
+        <translation>Rating</translation>
     </message>
     <message>
         <source>Libellé couleur</source>
-        <translation type="unfinished"></translation>
+        <translation>Color Label</translation>
     </message>
     <message>
         <source>Marque / boîtier</source>
-        <translation type="unfinished"></translation>
+        <translation>Make / Camera</translation>
     </message>
     <message>
         <source>Objectif</source>
-        <translation type="unfinished"></translation>
+        <translation>Lens</translation>
     </message>
     <message>
         <source>Format</source>
-        <translation type="unfinished"></translation>
+        <translation>Format</translation>
     </message>
     <message>
         <source>Dimensions</source>
-        <translation type="unfinished"></translation>
+        <translation>Dimensions</translation>
     </message>
     <message>
         <source>Taille</source>
-        <translation type="unfinished"></translation>
+        <translation>Size</translation>
     </message>
     <message>
         <source>Classement</source>
-        <translation type="unfinished"></translation>
+        <translation>Classification</translation>
     </message>
     <message>
         <source>%1 étoile(s)</source>
-        <translation type="unfinished"></translation>
+        <translation>%1-star rating</translation>
     </message>
     <message>
         <source>Retirer le drapeau</source>
-        <translation type="unfinished"></translation>
+        <translation>Remove Flag</translation>
     </message>
     <message>
         <source>Marquer avec un drapeau</source>
-        <translation type="unfinished"></translation>
+        <translation>Flag Photo</translation>
     </message>
     <message>
         <source>Rouge</source>
-        <translation type="unfinished"></translation>
+        <translation>Red</translation>
     </message>
     <message>
         <source>Jaune</source>
-        <translation type="unfinished"></translation>
+        <translation>Yellow</translation>
     </message>
     <message>
         <source>Vert</source>
-        <translation type="unfinished"></translation>
+        <translation>Green</translation>
     </message>
     <message>
         <source>Bleu</source>
-        <translation type="unfinished"></translation>
+        <translation>Blue</translation>
     </message>
     <message>
         <source>Violet</source>
-        <translation type="unfinished"></translation>
+        <translation>Purple</translation>
     </message>
     <message>
         <source>Historique</source>
-        <translation type="unfinished"></translation>
+        <translation>History</translation>
     </message>
 </context>
 <context>
     <name>ImageLoading</name>
     <message>
         <source>Le débruitage neuronal expérimental nécessite la balance des blancs du boîtier.</source>
-        <translation type="unfinished"></translation>
+        <translation>Experimental neural denoising requires as-shot white balance.</translation>
     </message>
     <message>
         <source>Le débruitage IA ne s’est pas appliqué à ce développement.</source>
-        <translation type="unfinished"></translation>
+        <translation>AI denoise was not applied to this development.</translation>
     </message>
     <message>
         <source>Chargement annulé.</source>
-        <translation type="unfinished"></translation>
+        <translation>Loading canceled.</translation>
     </message>
 </context>
 <context>
     <name>ImageViewport</name>
     <message>
         <source>Origine — relâcher pour revenir</source>
-        <translation type="unfinished"></translation>
+        <translation>Original — release to return</translation>
     </message>
     <message>
         <source>Origine ←</source>
-        <translation type="unfinished"></translation>
+        <translation>Original ←</translation>
     </message>
     <message>
         <source>→ Actuel</source>
-        <translation type="unfinished"></translation>
+        <translation>→ Edited</translation>
     </message>
     <message>
         <source>Rendu pleine résolution…</source>
-        <translation type="unfinished"></translation>
+        <translation>Rendering at full resolution…</translation>
     </message>
     <message>
         <source>Origine</source>
-        <translation type="unfinished"></translation>
+        <translation>Original</translation>
     </message>
     <message>
         <source>Maintenir pour voir l’original — Espace dans la vue image</source>
-        <translation type="unfinished"></translation>
+        <translation>Hold to see the original — Space in the image view</translation>
     </message>
     <message>
         <source>Réduire — Ctrl −</source>
-        <translation type="unfinished"></translation>
+        <translation>Zoom Out — Ctrl −</translation>
     </message>
     <message>
         <source>Agrandir — Ctrl +</source>
-        <translation type="unfinished"></translation>
+        <translation>Zoom In — Ctrl +</translation>
     </message>
     <message>
         <source>100 % des pixels de l&apos;image — Ctrl 1</source>
-        <translation type="unfinished"></translation>
+        <translation>View at 100% — Ctrl 1</translation>
     </message>
     <message>
         <source>Ajuster</source>
-        <translation type="unfinished"></translation>
+        <translation>Fit</translation>
     </message>
     <message>
         <source>Adapter à la fenêtre — Ctrl 0</source>
-        <translation type="unfinished"></translation>
+        <translation>Fit to Window — Ctrl 0</translation>
     </message>
     <message>
         <source>Avant/après</source>
-        <translation type="unfinished"></translation>
+        <translation>Before/After</translation>
     </message>
     <message>
         <source>Origine à gauche / actuel à droite — Ctrl Maj Y</source>
-        <translation type="unfinished"></translation>
+        <translation>Original on the left, edited on the right — Ctrl Shift Y</translation>
     </message>
 </context>
 <context>
     <name>InterfacePaletteSelector</name>
     <message>
         <source>Bordeaux</source>
-        <translation type="unfinished"></translation>
+        <translation>Burgundy</translation>
     </message>
     <message>
         <source>Blanc cassé</source>
-        <translation type="unfinished"></translation>
+        <translation>Off-White</translation>
     </message>
     <message>
         <source>Noir mat</source>
-        <translation type="unfinished"></translation>
+        <translation>Matte Black</translation>
     </message>
     <message>
         <source>Bleu marine</source>
-        <translation type="unfinished"></translation>
+        <translation>Navy Blue</translation>
     </message>
     <message>
         <source>Gris actuel</source>
-        <translation type="unfinished"></translation>
+        <translation>Current Gray</translation>
     </message>
     <message>
         <source>Palette de l’interface</source>
-        <translation type="unfinished"></translation>
+        <translation>Interface Palette</translation>
     </message>
 </context>
 <context>
     <name>InterfacePreferencesPane</name>
     <message>
         <source>Langue</source>
-        <translation type="unfinished"></translation>
+        <translation>Language</translation>
     </message>
     <message>
         <source>Langue de l’ordinateur</source>
-        <translation type="unfinished"></translation>
+        <translation>System Language</translation>
     </message>
     <message>
         <source>Affichage des panneaux</source>
-        <translation type="unfinished"></translation>
+        <translation>Panel Visibility</translation>
     </message>
     <message>
         <source>Afficher les informations de l’image</source>
-        <translation type="unfinished"></translation>
+        <translation>Show Image Info</translation>
     </message>
     <message>
         <source>Afficher l’histogramme</source>
-        <translation type="unfinished"></translation>
+        <translation>Show Histogram</translation>
     </message>
     <message>
         <source>Afficher le ruban des images</source>
-        <translation type="unfinished"></translation>
+        <translation>Show Filmstrip</translation>
     </message>
     <message>
         <source>Afficher l’aide des commandes après 2 secondes de survol</source>
-        <translation type="unfinished"></translation>
+        <translation>Show Help Tips After 2 Seconds</translation>
     </message>
     <message>
         <source>Disposition et lisibilité</source>
-        <translation type="unfinished"></translation>
+        <translation>Layout and Readability</translation>
     </message>
     <message>
         <source>Largeur du panneau Réglages (px)</source>
-        <translation type="unfinished"></translation>
+        <translation>Settings Panel Width (px)</translation>
     </message>
     <message>
         <source>Taille du texte des informations (px)</source>
-        <translation type="unfinished"></translation>
+        <translation>Info Text Size (px)</translation>
     </message>
 </context>
 <context>
     <name>Main</name>
     <message>
         <source>IPR — Image Processing Room</source>
-        <translation type="unfinished"></translation>
+        <translation>IPR — Image Processing Room</translation>
     </message>
     <message>
         <source>Fichier</source>
-        <translation type="unfinished"></translation>
+        <translation>File</translation>
     </message>
     <message>
         <source>Édition</source>
-        <translation type="unfinished"></translation>
+        <translation>Edit</translation>
     </message>
     <message>
         <source>Affichage</source>
-        <translation type="unfinished"></translation>
+        <translation>View</translation>
     </message>
     <message>
         <source>Informations de l&apos;image</source>
-        <translation type="unfinished"></translation>
+        <translation>Image Info</translation>
     </message>
     <message>
         <source>Histogramme</source>
-        <translation type="unfinished"></translation>
+        <translation>Histogram</translation>
     </message>
     <message>
         <source>Ruban des vignettes</source>
-        <translation type="unfinished"></translation>
+        <translation>Filmstrip</translation>
     </message>
     <message>
         <source>Préférences</source>
-        <translation type="unfinished"></translation>
+        <translation>Preferences</translation>
     </message>
     <message>
         <source>Largeur du panneau Informations</source>
-        <translation type="unfinished"></translation>
+        <translation>Info panel width</translation>
     </message>
     <message>
         <source>Ouvrez un dossier ou une image</source>
-        <translation type="unfinished"></translation>
+        <translation>Open a folder or an image</translation>
     </message>
     <message>
         <source>Ouvrir…</source>
-        <translation type="unfinished"></translation>
+        <translation>Open…</translation>
     </message>
     <message>
         <source>Sélectionnez une image dans le ruban</source>
-        <translation type="unfinished"></translation>
+        <translation>Select an image in the filmstrip</translation>
     </message>
     <message>
         <source>Largeur du panneau Réglages</source>
-        <translation type="unfinished"></translation>
+        <translation>Settings panel width</translation>
     </message>
     <message>
         <source>Hauteur du ruban</source>
-        <translation type="unfinished"></translation>
+        <translation>Filmstrip height</translation>
     </message>
     <message>
         <source>Replier le ruban des images</source>
-        <translation type="unfinished"></translation>
+        <translation>Collapse Filmstrip</translation>
     </message>
     <message>
         <source>Afficher le ruban des images</source>
-        <translation type="unfinished"></translation>
+        <translation>Show Filmstrip</translation>
     </message>
     <message>
         <source> | Cache : %1 image(s), %2 Mio%3</source>
-        <translation type="unfinished"></translation>
+        <translation> | Cache: %1 image(s), %2 MiB%3</translation>
     </message>
     <message>
         <source> — pression mémoire</source>
-        <translation type="unfinished"></translation>
+        <translation> — memory pressure</translation>
     </message>
     <message>
         <source>Choisir le dossier d&apos;images</source>
-        <translation type="unfinished"></translation>
+        <translation>Choose the Image Folder</translation>
     </message>
     <message>
         <source>Ouvrir une image</source>
-        <translation type="unfinished"></translation>
+        <translation>Open Image</translation>
     </message>
     <message>
         <source>Réinitialiser les retouches ?</source>
-        <translation type="unfinished"></translation>
+        <translation>Reset Edits?</translation>
     </message>
     <message>
         <source>Les retouches de l’image ouverte seront remises à leur référence. Le fichier source, la notation et les choix de profil/calibration sont conservés. Cette action n’a pas d’annulation dans l’interface actuelle.</source>
-        <translation type="unfinished"></translation>
+        <translation>This restores the open photo’s edit settings to their defaults. The source file, rating, profile, and calibration are kept. This action cannot be undone in the current interface.</translation>
     </message>
     <message>
         <source>Réinitialiser</source>
-        <translation type="unfinished"></translation>
+        <translation>Reset</translation>
     </message>
 </context>
 <context>
     <name>MaskControls</name>
     <message>
         <source>Masque %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Mask %1</translation>
     </message>
 </context>
 <context>
     <name>MaskOverlay</name>
     <message>
         <source>Cible</source>
-        <translation type="unfinished"></translation>
+        <translation>Target</translation>
     </message>
     <message>
         <source>Source</source>
-        <translation type="unfinished"></translation>
+        <translation>Source</translation>
     </message>
 </context>
 <context>
     <name>MasksPanel</name>
     <message>
         <source>Passer devant</source>
-        <translation type="unfinished"></translation>
+        <translation>Move Up</translation>
     </message>
     <message>
         <source>Passer derrière</source>
-        <translation type="unfinished"></translation>
+        <translation>Move Down</translation>
     </message>
     <message>
         <source>Pinceau</source>
-        <translation type="unfinished"></translation>
+        <translation>Brush</translation>
     </message>
     <message>
         <source>Dégradé linéaire</source>
-        <translation type="unfinished"></translation>
+        <translation>Linear Gradient</translation>
     </message>
     <message>
         <source>Dégradé radial</source>
-        <translation type="unfinished"></translation>
+        <translation>Radial Gradient</translation>
     </message>
     <message>
         <source>Plage</source>
-        <translation type="unfinished"></translation>
+        <translation>Luminance Range</translation>
     </message>
     <message>
         <source>Cône triangulaire</source>
-        <translation type="unfinished"></translation>
+        <translation>Triangular Beam</translation>
     </message>
     <message>
         <source>Cône trapézoïdal</source>
-        <translation type="unfinished"></translation>
+        <translation>Trapezoid Beam</translation>
     </message>
     <message>
         <source>Contour fermé</source>
-        <translation type="unfinished"></translation>
+        <translation>Closed Outline</translation>
     </message>
     <message>
         <source>Objet (IA)</source>
-        <translation type="unfinished"></translation>
+        <translation>Object (AI)</translation>
     </message>
     <message>
         <source>Ajouter</source>
-        <translation type="unfinished"></translation>
+        <translation>Add</translation>
     </message>
     <message>
         <source>Soustraire</source>
-        <translation type="unfinished"></translation>
+        <translation>Subtract</translation>
     </message>
     <message>
         <source>Intersecter</source>
-        <translation type="unfinished"></translation>
+        <translation>Intersect</translation>
     </message>
     <message>
         <source>Lumière</source>
-        <translation type="unfinished"></translation>
+        <translation>Light</translation>
     </message>
     <message>
         <source>Exposition</source>
-        <translation type="unfinished"></translation>
+        <translation>Exposure</translation>
     </message>
     <message>
         <source>Contraste</source>
-        <translation type="unfinished"></translation>
+        <translation>Contrast</translation>
     </message>
     <message>
         <source>Hautes lumières</source>
-        <translation type="unfinished"></translation>
+        <translation>Highlights</translation>
     </message>
     <message>
         <source>Ombres</source>
-        <translation type="unfinished"></translation>
+        <translation>Shadows</translation>
     </message>
     <message>
         <source>Blancs</source>
-        <translation type="unfinished"></translation>
+        <translation>Whites</translation>
     </message>
     <message>
         <source>Noirs</source>
-        <translation type="unfinished"></translation>
+        <translation>Blacks</translation>
     </message>
     <message>
         <source>Couleur</source>
-        <translation type="unfinished"></translation>
+        <translation>Color</translation>
     </message>
     <message>
         <source>Température</source>
-        <translation type="unfinished"></translation>
+        <translation>Temperature</translation>
     </message>
     <message>
         <source>Nuance</source>
-        <translation type="unfinished"></translation>
+        <translation>Tint</translation>
     </message>
     <message>
         <source>Vibrance</source>
-        <translation type="unfinished"></translation>
+        <translation>Vibrance</translation>
     </message>
     <message>
         <source>Saturation</source>
-        <translation type="unfinished"></translation>
+        <translation>Saturation</translation>
     </message>
     <message>
         <source>Effets</source>
-        <translation type="unfinished"></translation>
+        <translation>Effects</translation>
     </message>
     <message>
         <source>Texture</source>
-        <translation type="unfinished"></translation>
+        <translation>Texture</translation>
     </message>
     <message>
         <source>Clarté</source>
-        <translation type="unfinished"></translation>
+        <translation>Clarity</translation>
     </message>
     <message>
         <source>Correction du voile</source>
-        <translation type="unfinished"></translation>
+        <translation>Dehaze</translation>
     </message>
     <message>
         <source>Détail</source>
-        <translation type="unfinished"></translation>
+        <translation>Detail</translation>
     </message>
     <message>
         <source>Bruit de luminance</source>
-        <translation type="unfinished"></translation>
+        <translation>Luminance Noise</translation>
     </message>
     <message>
         <source>Bruit de couleur</source>
-        <translation type="unfinished"></translation>
+        <translation>Color Noise</translation>
     </message>
     <message>
         <source>Netteté</source>
-        <translation type="unfinished"></translation>
+        <translation>Sharpening</translation>
     </message>
     <message>
         <source>Masques</source>
-        <translation type="unfinished"></translation>
+        <translation>Masks</translation>
     </message>
     <message>
         <source>Chaque masque porte ses propres réglages, ajoutés aux réglages globaux dans sa zone.</source>
-        <translation type="unfinished"></translation>
+        <translation>Each mask has its own adjustments, which are added to the global settings in the masked area.</translation>
     </message>
     <message>
         <source>Nouveau masque</source>
-        <translation type="unfinished"></translation>
+        <translation>New Mask</translation>
     </message>
     <message>
         <source>Analyse de l&apos;image par le modèle de détection…</source>
-        <translation type="unfinished"></translation>
+        <translation>Analyzing the image for object detection…</translation>
     </message>
     <message>
         <source>Cliquez sur l&apos;objet. Clic droit ou Alt+clic : exclure une zone.</source>
-        <translation type="unfinished"></translation>
+        <translation>Click the object. Right-click or Alt-click to exclude an area.</translation>
     </message>
     <message>
         <source>Complétez par d&apos;autres clics, puis validez quand la zone affichée convient.</source>
-        <translation type="unfinished"></translation>
+        <translation>Add more clicks as needed, then confirm when the highlighted area looks right.</translation>
     </message>
     <message>
         <source>Valider</source>
-        <translation type="unfinished"></translation>
+        <translation>Confirm</translation>
     </message>
     <message>
         <source>Annuler le clic</source>
-        <translation type="unfinished"></translation>
+        <translation>Undo Click</translation>
     </message>
     <message>
         <source>Annuler</source>
-        <translation type="unfinished"></translation>
+        <translation>Cancel</translation>
     </message>
     <message>
         <source>Fermer</source>
-        <translation type="unfinished"></translation>
+        <translation>Close</translation>
     </message>
     <message>
         <source>Déplacer %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Move %1</translation>
     </message>
     <message>
         <source>Afficher %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Show %1</translation>
     </message>
     <message>
         <source>Dupliquer %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Duplicate %1</translation>
     </message>
     <message>
         <source>Dupliquer</source>
-        <translation type="unfinished"></translation>
+        <translation>Duplicate</translation>
     </message>
     <message>
         <source>Supprimer %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Delete %1</translation>
     </message>
     <message>
         <source>Supprimer</source>
-        <translation type="unfinished"></translation>
+        <translation>Delete</translation>
     </message>
     <message>
         <source>Nom du masque</source>
-        <translation type="unfinished"></translation>
+        <translation>Mask Name</translation>
     </message>
     <message>
         <source>Afficher la zone</source>
-        <translation type="unfinished"></translation>
+        <translation>Show Mask Area</translation>
     </message>
     <message>
         <source>Affiner</source>
-        <translation type="unfinished"></translation>
+        <translation>Refine</translation>
     </message>
     <message>
         <source>Appliquer</source>
-        <translation type="unfinished"></translation>
+        <translation>Apply</translation>
     </message>
     <message>
         <source>Affinage du masque en cours…</source>
-        <translation type="unfinished"></translation>
+        <translation>Refining the mask…</translation>
     </message>
     <message>
         <source>Aperçu de l’affinage par le modèle de détection</source>
-        <translation type="unfinished"></translation>
+        <translation>Preview of AI mask refinement</translation>
     </message>
     <message>
         <source>Aperçu de l’affinage</source>
-        <translation type="unfinished"></translation>
+        <translation>Refinement preview</translation>
     </message>
     <message>
         <source>Opacité (%)</source>
-        <translation type="unfinished"></translation>
+        <translation>Opacity (%)</translation>
     </message>
     <message>
         <source>Zone</source>
-        <translation type="unfinished"></translation>
+        <translation>Area</translation>
     </message>
     <message>
         <source>Affinage du contour</source>
-        <translation type="unfinished"></translation>
+        <translation>Edge Refinement</translation>
     </message>
     <message>
         <source>Objet introuvable</source>
-        <translation type="unfinished"></translation>
+        <translation>Object not found</translation>
     </message>
     <message>
         <source>Retirer cette forme</source>
-        <translation type="unfinished"></translation>
+        <translation>Remove This Shape</translation>
     </message>
     <message>
         <source>Ajouter à la zone</source>
-        <translation type="unfinished"></translation>
+        <translation>Add to Area</translation>
     </message>
     <message>
         <source>Peignez sur l&apos;image.</source>
-        <translation type="unfinished"></translation>
+        <translation>Paint on the image.</translation>
     </message>
     <message>
         <source>Tracez un contour. Il se ferme quand vous relâchez.</source>
-        <translation type="unfinished"></translation>
+        <translation>Trace an outline. It closes when you release the pointer.</translation>
     </message>
     <message>
         <source>Déplacez les deux poignées sur l&apos;image : effet entier avant la première, aucun après la seconde.</source>
-        <translation type="unfinished"></translation>
+        <translation>Move the two handles on the image. The effect is full before the first handle and fades to zero at the second.</translation>
     </message>
     <message>
         <source>Déplacez le centre et les bords sur l&apos;image.</source>
-        <translation type="unfinished"></translation>
+        <translation>Move the center and edges on the image.</translation>
     </message>
     <message>
         <source>Déplacez les extrémités pour orienter le cône et les poignées latérales pour l’élargir. Les largeurs sont relatives au grand côté de l’image.</source>
-        <translation type="unfinished"></translation>
+        <translation>Move the end points to aim the beam and the side handles to widen it. Widths are relative to the image’s longer side.</translation>
     </message>
     <message>
         <source>Choisit les tons de l&apos;image avant toute retouche.</source>
-        <translation type="unfinished"></translation>
+        <translation>Selects tones from the image before any edits.</translation>
     </message>
     <message>
         <source>Zone choisie par le modèle de détection. Ajoutez, soustrayez ou intersectez une autre forme pour la corriger.</source>
-        <translation type="unfinished"></translation>
+        <translation>The model selected this area. Add, subtract, or intersect another shape to correct it.</translation>
     </message>
     <message>
         <source>Taille (%)</source>
-        <translation type="unfinished"></translation>
+        <translation>Size (%)</translation>
     </message>
     <message>
         <source>Contour progressif (%)</source>
-        <translation type="unfinished"></translation>
+        <translation>Feather (%)</translation>
     </message>
     <message>
         <source>Débit (%)</source>
-        <translation type="unfinished"></translation>
+        <translation>Flow (%)</translation>
     </message>
     <message>
         <source>Largeur au départ (%)</source>
-        <translation type="unfinished"></translation>
+        <translation>Start Width (%)</translation>
     </message>
     <message>
         <source>Largeur à l’arrivée (%)</source>
-        <translation type="unfinished"></translation>
+        <translation>End Width (%)</translation>
     </message>
     <message>
         <source>Diffusion du spot (%)</source>
-        <translation type="unfinished"></translation>
+        <translation>Beam Spread (%)</translation>
     </message>
     <message>
         <source>Angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Angle</translation>
     </message>
     <message>
         <source>Tons sombres (%)</source>
-        <translation type="unfinished"></translation>
+        <translation>Dark Tones (%)</translation>
     </message>
     <message>
         <source>Tons clairs (%)</source>
-        <translation type="unfinished"></translation>
+        <translation>Light Tones (%)</translation>
     </message>
     <message>
         <source>Lissage (%)</source>
-        <translation type="unfinished"></translation>
+        <translation>Smoothness (%)</translation>
     </message>
     <message>
         <source>Inverser</source>
-        <translation type="unfinished"></translation>
+        <translation>Invert</translation>
     </message>
 </context>
 <context>
     <name>NeuralCfa</name>
     <message>
         <source>Débruitage IA annulé.</source>
-        <translation type="unfinished"></translation>
+        <translation>AI denoise canceled.</translation>
     </message>
     <message>
         <source>Débruitage IA impossible : cette image ou sa loi de bruit n&apos;est pas prise en charge.</source>
-        <translation type="unfinished"></translation>
+        <translation>AI denoise is unavailable for this image or noise model.</translation>
     </message>
     <message>
         <source>Débruitage IA indisponible : le modèle n&apos;a pas pu être chargé.</source>
-        <translation type="unfinished"></translation>
+        <translation>AI denoise is unavailable. The model could not be loaded.</translation>
     </message>
     <message>
         <source>Le débruitage IA a échoué. Le détail est dans le journal.</source>
-        <translation type="unfinished"></translation>
+        <translation>AI denoise failed. See the log for details.</translation>
     </message>
     <message>
         <source>Modèle de débruitage IA illisible : %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Could not read the AI denoise model: %1</translation>
     </message>
     <message>
         <source>Le modèle de débruitage IA %1 ne correspond pas à son manifeste : fichier abîmé ou d’une autre version.</source>
-        <translation type="unfinished"></translation>
+        <translation>AI denoise model %1 does not match its manifest. The file may be damaged or from another version.</translation>
     </message>
     <message>
         <source>Débruitage IA indisponible à ISO %1 pour ce boîtier.</source>
-        <translation type="unfinished"></translation>
+        <translation>AI denoise is unavailable at ISO %1 for this camera.</translation>
     </message>
     <message>
         <source>Débruitage IA indisponible pour ce boîtier.</source>
-        <translation type="unfinished"></translation>
+        <translation>AI denoise is unavailable for this camera.</translation>
     </message>
 </context>
 <context>
     <name>NoiseQualificationDialog</name>
     <message>
         <source>Qualifier le bruit d&apos;un boîtier</source>
-        <translation type="unfinished"></translation>
+        <translation>Qualify Camera Noise</translation>
     </message>
     <message>
         <source>plusieurs boîtiers, formats ou modes RAW dans le dossier</source>
-        <translation type="unfinished"></translation>
+        <translation>multiple cameras, RAW formats, or RAW modes in the folder</translation>
     </message>
     <message>
         <source>fichier en double</source>
-        <translation type="unfinished"></translation>
+        <translation>duplicate file</translation>
     </message>
     <message>
         <source>métadonnées absentes ou illisibles</source>
-        <translation type="unfinished"></translation>
+        <translation>missing or unreadable metadata</translation>
     </message>
     <message>
         <source>mosaïque non prise en charge</source>
-        <translation type="unfinished"></translation>
+        <translation>unsupported mosaic</translation>
     </message>
     <message>
         <source>pas assez de paires noires (3 + 1 attendues)</source>
-        <translation type="unfinished"></translation>
+        <translation>too few dark pairs (3 + 1 required)</translation>
     </message>
     <message>
         <source>noirs incohérents entre les paires</source>
-        <translation type="unfinished"></translation>
+        <translation>inconsistent dark frames across pairs</translation>
     </message>
     <message>
         <source>pas assez de niveaux éclairés (6 + 1 attendus)</source>
-        <translation type="unfinished"></translation>
+        <translation>too few illuminated levels (6 + 1 required)</translation>
     </message>
     <message>
         <source>réglages ou exposition différents dans une paire</source>
-        <translation type="unfinished"></translation>
+        <translation>settings or exposure differ within a pair</translation>
     </message>
     <message>
         <source>aplat texturé, non uniforme ou saturé</source>
-        <translation type="unfinished"></translation>
+        <translation>textured, uneven, or clipped flat field</translation>
     </message>
     <message>
         <source>niveaux éclairés trop resserrés</source>
-        <translation type="unfinished"></translation>
+        <translation>exposure levels are too close together</translation>
     </message>
     <message>
         <source>ajustement de la loi invalide</source>
-        <translation type="unfinished"></translation>
+        <translation>invalid noise fit</translation>
     </message>
     <message>
         <source>contrôle sur les prises réservées hors tolérance</source>
-        <translation type="unfinished"></translation>
+        <translation>holdout captures fall outside tolerance</translation>
     </message>
     <message>
         <source>mesure annulée</source>
-        <translation type="unfinished"></translation>
+        <translation>measurement canceled</translation>
     </message>
     <message>
         <source>exposition différente entre les deux prises</source>
-        <translation type="unfinished"></translation>
+        <translation>exposure differs between the two captures</translation>
     </message>
     <message>
         <source>éclairage non uniforme sur le cadre</source>
-        <translation type="unfinished"></translation>
+        <translation>uneven lighting across the frame</translation>
     </message>
     <message>
         <source>trop peu de zones unies et non saturées</source>
-        <translation type="unfinished"></translation>
+        <translation>too few uniform, unclipped areas</translation>
     </message>
     <message>
         <source>signal nul</source>
-        <translation type="unfinished"></translation>
+        <translation>zero signal</translation>
     </message>
     <message>
         <source>À refaire : %1 + %2 — %3</source>
-        <translation type="unfinished"></translation>
+        <translation>Reshoot: %1 + %2 — %3</translation>
     </message>
     <message>
         <source>Choisir le dossier de la séance…</source>
-        <translation type="unfinished"></translation>
+        <translation>Choose Session Folder…</translation>
     </message>
     <message>
         <source>Autre dossier…</source>
-        <translation type="unfinished"></translation>
+        <translation>Another Folder…</translation>
     </message>
     <message>
         <source>Mesurer et qualifier</source>
-        <translation type="unfinished"></translation>
+        <translation>Measure and Qualify</translation>
     </message>
     <message>
         <source>Profil enregistré</source>
-        <translation type="unfinished"></translation>
+        <translation>Profile Saved</translation>
     </message>
     <message>
         <source>Enregistrer le profil local</source>
-        <translation type="unfinished"></translation>
+        <translation>Save Local Profile</translation>
     </message>
     <message>
         <source>Exporter le rapport…</source>
-        <translation type="unfinished"></translation>
+        <translation>Export Report…</translation>
     </message>
     <message>
         <source>Exporter la contribution…</source>
-        <translation type="unfinished"></translation>
+        <translation>Export Contribution…</translation>
     </message>
     <message>
         <source>Nouvelle séance</source>
-        <translation type="unfinished"></translation>
+        <translation>New Session</translation>
     </message>
     <message>
         <source>Annuler</source>
-        <translation type="unfinished"></translation>
+        <translation>Cancel</translation>
     </message>
     <message>
         <source>Fermer</source>
-        <translation type="unfinished"></translation>
+        <translation>Close</translation>
     </message>
     <message>
         <source>La qualification mesure le bruit du capteur avant le dématriçage, ISO par ISO. Une loi qualifiée remplace l&apos;estimation faite sur chaque photo pour le débruitage, la fusion HDR et l&apos;empilement de ce boîtier.</source>
-        <translation type="unfinished"></translation>
+        <translation>Qualification measures sensor noise before demosaicing at each ISO. For this camera, a qualified model replaces per-photo noise estimates for denoising, HDR merge, and stacking.</translation>
     </message>
     <message>
         <source>Prises de vues, pour chaque ISO</source>
-        <translation type="unfinished"></translation>
+        <translation>Capture Instructions for Each ISO</translation>
     </message>
     <message>
         <source>• Un dossier par boîtier et par mode RAW (RAW et C-RAW séparés), en mode manuel, sans réduction du bruit ni mode HDR.
 • 8 noirs, bouchon fermé, à 1/200 s.
 • Sur trépied, un mur mat ou une feuille blanche éclairée par une source continue, légèrement flou : 8 niveaux d&apos;exposition obtenus en changeant la vitesse, 2 photos d&apos;affilée par niveau, ouverture fixe, de la pénombre à un aplat clair sans saturer.
 • 24 RAW par ISO. Commencez par l&apos;ISO natif le plus bas, ISO 1600 et ISO 6400.</source>
-        <translation type="unfinished"></translation>
+        <translation>• Use one folder per camera and RAW mode. Keep RAW and C-RAW separate. Shoot in manual mode with noise reduction and HDR off.
+• Take 8 dark frames with the lens cap on at 1/200 s.
+• On a tripod, aim at a matte wall or white sheet under steady lighting and defocus slightly. Vary only the shutter speed to get 8 levels, from dim to bright without clipping. Take 2 consecutive photos at each level.
+• Take 24 RAW files per ISO. Start with the camera’s lowest native ISO, ISO 1600, and ISO 6400.</translation>
     </message>
     <message>
         <source>Profils locaux</source>
-        <translation type="unfinished"></translation>
+        <translation>Local Profiles</translation>
     </message>
     <message>
         <source>Aucun profil local.</source>
-        <translation type="unfinished"></translation>
+        <translation>No local profiles.</translation>
     </message>
     <message>
         <source>%1 — %2 — ISO %3</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 — %2 — ISO %3</translation>
     </message>
     <message>
         <source>Exporter…</source>
-        <translation type="unfinished"></translation>
+        <translation>Export…</translation>
     </message>
     <message>
         <source>Supprimer</source>
-        <translation type="unfinished"></translation>
+        <translation>Delete</translation>
     </message>
     <message>
         <source>Fichiers ignorés : %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Files skipped: %1</translation>
     </message>
     <message>
         <source>Importer un profil…</source>
-        <translation type="unfinished"></translation>
+        <translation>Import Profile…</translation>
     </message>
     <message>
         <source>Boîtiers qualifiés par IPR</source>
-        <translation type="unfinished"></translation>
+        <translation>Cameras Qualified by IPR</translation>
     </message>
     <message>
         <source>Pour un boîtier ou un ISO absent de ces listes, le bruit est estimé sur chaque photo.</source>
-        <translation type="unfinished"></translation>
+        <translation>For cameras or ISO settings absent from these lists, IPR estimates noise for each photo.</translation>
     </message>
     <message>
         <source>Lecture et tri des RAW…</source>
-        <translation type="unfinished"></translation>
+        <translation>Reading and sorting RAW files…</translation>
     </message>
     <message>
         <source>Mesure des paires et ajustement des lois…</source>
-        <translation type="unfinished"></translation>
+        <translation>Measuring pairs and fitting noise models…</translation>
     </message>
     <message numerus="yes">
         <source>%1 — %2 %3 — %n RAW</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>%1 — %2 %3 — %n RAW file</numerusform>
+            <numerusform>%1 — %2 %3 — %n RAW files</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>%n RAW lisible(s)</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>%n readable RAW file</numerusform>
+            <numerusform>%n readable RAW files</numerusform>
         </translation>
     </message>
     <message>
         <source>Séance refusée : %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Session rejected: %1</translation>
     </message>
     <message>
         <source>ISO %1 : noirs %2 + %3 paires, niveaux éclairés %4 + %5 — %6</source>
-        <translation type="unfinished"></translation>
+        <translation>ISO %1: %2 + %3 dark pairs, %4 + %5 illuminated levels — %6</translation>
     </message>
     <message>
         <source>prêt</source>
-        <translation type="unfinished"></translation>
+        <translation>ready</translation>
     </message>
     <message>
         <source>incomplet</source>
-        <translation type="unfinished"></translation>
+        <translation>incomplete</translation>
     </message>
     <message numerus="yes">
         <source>%n fichier(s) écarté(s)</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>%n file excluded</numerusform>
+            <numerusform>%n files excluded</numerusform>
         </translation>
     </message>
     <message>
         <source>Loi par site de la mosaïque, dans l&apos;ordre du motif : variance = a × signal + b, en unités du RAW.</source>
-        <translation type="unfinished"></translation>
+        <translation>Noise model for each site in mosaic order: variance = a × signal + b, in RAW units.</translation>
     </message>
     <message>
         <source>ISO %1 — %2</source>
-        <translation type="unfinished"></translation>
+        <translation>ISO %1 — %2</translation>
     </message>
     <message>
         <source>qualifié</source>
-        <translation type="unfinished"></translation>
+        <translation>qualified</translation>
     </message>
     <message>
         <source>refusé</source>
-        <translation type="unfinished"></translation>
+        <translation>rejected</translation>
     </message>
     <message>
         <source>a = %1 ; b = %2</source>
-        <translation type="unfinished"></translation>
+        <translation>a = %1, b = %2</translation>
     </message>
     <message>
         <source>Dossier de la séance de qualification</source>
-        <translation type="unfinished"></translation>
+        <translation>Qualification Session Folder</translation>
     </message>
     <message>
         <source>Exporter le rapport de qualification</source>
-        <translation type="unfinished"></translation>
+        <translation>Export Qualification Report</translation>
     </message>
     <message>
         <source>Rapport JSON (*.json)</source>
-        <translation type="unfinished"></translation>
+        <translation>JSON report (*.json)</translation>
     </message>
     <message>
         <source>Exporter la contribution publique</source>
-        <translation type="unfinished"></translation>
+        <translation>Export Public Contribution</translation>
     </message>
     <message>
         <source>Contribution JSON (*.json)</source>
-        <translation type="unfinished"></translation>
+        <translation>JSON contribution (*.json)</translation>
     </message>
     <message>
         <source>Importer un profil de bruit</source>
-        <translation type="unfinished"></translation>
+        <translation>Import Noise Profile</translation>
     </message>
     <message>
         <source>Exporter le profil de bruit</source>
-        <translation type="unfinished"></translation>
+        <translation>Export Noise Profile</translation>
     </message>
 </context>
 <context>
     <name>NoiseQualificationService</name>
     <message>
         <source>Lecture des RAW de la séance…</source>
-        <translation type="unfinished"></translation>
+        <translation>Reading RAW files in the session…</translation>
     </message>
     <message>
         <source>Lecture annulée.</source>
-        <translation type="unfinished"></translation>
+        <translation>Reading canceled.</translation>
     </message>
     <message>
         <source>Aucun RAW dans ce dossier.</source>
-        <translation type="unfinished"></translation>
+        <translation>No RAW files in this folder.</translation>
     </message>
     <message>
         <source>Aucun ISO n&apos;a encore les prises demandées.</source>
-        <translation type="unfinished"></translation>
+        <translation>No ISO setting has all the required captures yet.</translation>
     </message>
     <message numerus="yes">
         <source>%n ISO prêt(s) à mesurer.</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>%n ISO setting ready to measure.</numerusform>
+            <numerusform>%n ISO settings ready to measure.</numerusform>
         </translation>
     </message>
     <message>
         <source>Mesure des paires…</source>
-        <translation type="unfinished"></translation>
+        <translation>Measuring pairs…</translation>
     </message>
     <message>
         <source>Mesure annulée.</source>
-        <translation type="unfinished"></translation>
+        <translation>Measurement canceled.</translation>
     </message>
     <message numerus="yes">
         <source>%n ISO qualifié(s).</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>%n ISO setting qualified.</numerusform>
+            <numerusform>%n ISO settings qualified.</numerusform>
         </translation>
     </message>
     <message>
         <source>Aucun ISO qualifié.</source>
-        <translation type="unfinished"></translation>
+        <translation>No ISO settings qualified.</translation>
     </message>
     <message>
         <source>Profil local enregistré : %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Local profile saved: %1</translation>
     </message>
     <message>
         <source>Écriture impossible : %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Could not write: %1</translation>
     </message>
     <message>
         <source>Fichier écrit : %1</source>
-        <translation type="unfinished"></translation>
+        <translation>File written: %1</translation>
     </message>
     <message>
         <source>Aucun ISO qualifié : rien à partager.</source>
-        <translation type="unfinished"></translation>
+        <translation>There are no qualified ISO settings to share.</translation>
     </message>
     <message>
         <source>Profil importé : %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Profile imported: %1</translation>
     </message>
     <message>
         <source>Profil exporté : %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Profile exported: %1</translation>
     </message>
 </context>
 <context>
     <name>ObjectSelection</name>
     <message>
         <source>Le modèle de détection n&apos;est pas disponible.</source>
-        <translation type="unfinished"></translation>
+        <translation>The object detection model is not available.</translation>
     </message>
 </context>
 <context>
     <name>OpticsModule</name>
     <message>
         <source>Activer la correction de l’objectif</source>
-        <translation type="unfinished"></translation>
+        <translation>Enable Lens Corrections</translation>
     </message>
     <message>
         <source>Corrige la distorsion et le vignettage lorsque le profil LCP contient ces données.</source>
-        <translation type="unfinished"></translation>
+        <translation>Corrects distortion and vignetting when the LCP includes those data.</translation>
     </message>
     <message>
         <source>Supprimer l’aberration chromatique</source>
-        <translation type="unfinished"></translation>
+        <translation>Remove Chromatic Aberration</translation>
     </message>
     <message>
         <source>Recalage chromatique latéral rouge/bleu selon le LCP. Ne traite pas les franges longitudinales.</source>
-        <translation type="unfinished"></translation>
+        <translation>Aligns the red and blue channels using the LCP to correct lateral color fringing. Longitudinal fringing is outside its scope.</translation>
     </message>
 </context>
 <context>
     <name>PanelResizeHandle</name>
     <message>
         <source> — glisser ou flèches ; double-clic pour réinitialiser</source>
-        <translation type="unfinished"></translation>
+        <translation> — drag or use the arrow keys. Double-click to reset</translation>
     </message>
 </context>
 <context>
     <name>PanelTabBar</name>
     <message>
         <source>Réglages</source>
-        <translation type="unfinished"></translation>
+        <translation>Settings</translation>
     </message>
     <message>
         <source>Géométrie</source>
-        <translation type="unfinished"></translation>
+        <translation>Geometry</translation>
     </message>
     <message>
         <source>Masques</source>
-        <translation type="unfinished"></translation>
+        <translation>Masks</translation>
     </message>
     <message>
         <source>Retouche</source>
-        <translation type="unfinished"></translation>
+        <translation>Retouch</translation>
     </message>
     <message>
         <source>Assembler</source>
-        <translation type="unfinished"></translation>
+        <translation>Assemble</translation>
     </message>
 </context>
 <context>
     <name>PanoramaJob</name>
     <message>
         <source>Annulé.</source>
-        <translation type="unfinished"></translation>
+        <translation>Canceled.</translation>
     </message>
     <message>
         <source>Il faut au moins deux images pour un panorama.</source>
-        <translation type="unfinished"></translation>
+        <translation>A panorama requires at least two images.</translation>
     </message>
     <message>
         <source>Impossible de créer le dossier tampon dans %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>Could not create the scratch folder in %1.</translation>
     </message>
     <message>
         <source>Image illisible.</source>
-        <translation type="unfinished"></translation>
+        <translation>The image could not be read.</translation>
     </message>
     <message>
         <source>Espace disque insuffisant dans %1 : %2 Go nécessaires pour le tampon.</source>
-        <translation type="unfinished"></translation>
+        <translation>Not enough disk space in %1. The scratch buffer requires %2 GB.</translation>
     </message>
     <message>
         <source>Dimensions différentes du reste de la série.</source>
-        <translation type="unfinished"></translation>
+        <translation>The dimensions differ from the rest of the series.</translation>
     </message>
     <message>
         <source>Focale différente du reste de la série.</source>
-        <translation type="unfinished"></translation>
+        <translation>The focal length differs from the rest of the series.</translation>
     </message>
     <message>
         <source>Écriture impossible dans le dossier tampon (disque plein ?).</source>
-        <translation type="unfinished"></translation>
+        <translation>Could not write to the scratch folder. The disk may be full.</translation>
     </message>
     <message>
         <source>Aucune image de la série n&apos;a pu être décodée.</source>
-        <translation type="unfinished"></translation>
+        <translation>Could not decode any image in the series.</translation>
     </message>
     <message>
         <source>Ces photos ne se recouvrent pas assez pour former un panorama.</source>
-        <translation type="unfinished"></translation>
+        <translation>These photos do not overlap enough to form a panorama.</translation>
     </message>
     <message>
         <source>Ces photos ne s&apos;accordent pas sur une même géométrie : ont-elles été prises du même point ?</source>
-        <translation type="unfinished"></translation>
+        <translation>These photos do not fit a common geometry. Were they taken from the same position?</translation>
     </message>
     <message>
         <source>Aucun recouvrement fiable avec le reste de la série.</source>
-        <translation type="unfinished"></translation>
+        <translation>No reliable overlap with the rest of the series.</translation>
     </message>
     <message>
         <source>Ce champ dépasse ce qu&apos;une projection plane peut tenir : choisissez une projection cylindrique ou sphérique.</source>
-        <translation type="unfinished"></translation>
+        <translation>The field of view is too wide for a perspective projection. Choose cylindrical or spherical projection.</translation>
     </message>
     <message>
         <source>Une photo occupe une trop grande partie de cette projection : choisissez-en une autre.</source>
-        <translation type="unfinished"></translation>
+        <translation>One photo covers too much of this projection. Choose a different projection.</translation>
     </message>
     <message>
         <source>Lecture impossible dans le dossier tampon.</source>
-        <translation type="unfinished"></translation>
+        <translation>Could not read from the scratch folder.</translation>
     </message>
     <message>
         <source>Calcul des raccords impossible.</source>
-        <translation type="unfinished"></translation>
+        <translation>Could not find seams for the panorama.</translation>
     </message>
     <message>
         <source>Aucun rectangle plein dans ce panorama.</source>
-        <translation type="unfinished"></translation>
+        <translation>The panorama has no fully covered rectangular area.</translation>
     </message>
     <message>
         <source>Trop peu d&apos;image réelle pour remplir les bords : recadrez plutôt.</source>
-        <translation type="unfinished"></translation>
+        <translation>Too little source content to fill the edges. Crop the panorama instead.</translation>
     </message>
 </context>
 <context>
     <name>PhotoContextMenu</name>
     <message>
         <source>Ouvrir cette image</source>
-        <translation type="unfinished"></translation>
+        <translation>Open This Image</translation>
     </message>
     <message>
         <source>Dupliquer : raccordement moteur requis</source>
-        <translation type="unfinished"></translation>
+        <translation>Duplicate: engine support required</translation>
     </message>
     <message>
         <source>Ouvrir cette image pour agir sur ses retouches</source>
-        <translation type="unfinished"></translation>
+        <translation>Open this image to change its edits</translation>
     </message>
 </context>
 <context>
     <name>PointColorModule</name>
     <message>
         <source>Cliquez dans la photo (Échap pour annuler)</source>
-        <translation type="unfinished"></translation>
+        <translation>Click the photo (Esc to cancel)</translation>
     </message>
     <message>
         <source>Sélectionner une couleur dans la photo</source>
-        <translation type="unfinished"></translation>
+        <translation>Pick a Color from the Photo</translation>
     </message>
     <message>
         <source>Aucune couleur choisie</source>
-        <translation type="unfinished"></translation>
+        <translation>No color selected</translation>
     </message>
     <message>
         <source>Retirer la couleur sélectionnée</source>
-        <translation type="unfinished"></translation>
+        <translation>Remove Selected Color</translation>
     </message>
     <message>
         <source>Changement de teinte</source>
-        <translation type="unfinished"></translation>
+        <translation>Hue Shift</translation>
     </message>
     <message>
         <source>Changement de saturation</source>
-        <translation type="unfinished"></translation>
+        <translation>Saturation Shift</translation>
     </message>
     <message>
         <source>Changement de luminance</source>
-        <translation type="unfinished"></translation>
+        <translation>Luminance Shift</translation>
     </message>
     <message>
         <source>Variance</source>
-        <translation type="unfinished"></translation>
+        <translation>Variance</translation>
     </message>
     <message>
         <source>Gamme</source>
-        <translation type="unfinished"></translation>
+        <translation>Range</translation>
     </message>
     <message>
         <source>Visualisation des plages</source>
-        <translation type="unfinished"></translation>
+        <translation>Visualize Range</translation>
     </message>
     <message>
         <source>La visualisation montre en couleur ce que touche la couleur sélectionnée, le reste en gris (aperçu seulement).</source>
-        <translation type="unfinished"></translation>
+        <translation>In the preview, affected areas stay in color and the rest of the photo appears gray.</translation>
     </message>
 </context>
 <context>
     <name>PreferencesDialog</name>
     <message>
         <source>Préférences</source>
-        <translation type="unfinished"></translation>
+        <translation>Preferences</translation>
     </message>
     <message>
         <source>Fermer</source>
-        <translation type="unfinished"></translation>
+        <translation>Close</translation>
     </message>
     <message>
         <source>Interface</source>
-        <translation type="unfinished"></translation>
+        <translation>Interface</translation>
     </message>
     <message>
         <source>Apparence</source>
-        <translation type="unfinished"></translation>
+        <translation>Appearance</translation>
     </message>
     <message>
         <source>Avancé · RAW</source>
-        <translation type="unfinished"></translation>
+        <translation>Advanced RAW</translation>
     </message>
     <message>
         <source>Préférences en lecture seule : format invalide, plus récent ou fichier inaccessible.</source>
-        <translation type="unfinished"></translation>
+        <translation>Preferences are read-only. The file is invalid, uses a newer format, or is inaccessible.</translation>
     </message>
 </context>
 <context>
     <name>PreparedProfileCache</name>
     <message>
         <source>Lecture du profil incomplète.</source>
-        <translation type="unfinished"></translation>
+        <translation>Could not read the complete profile.</translation>
     </message>
     <message>
         <source>Échec de préparation du profil.</source>
-        <translation type="unfinished"></translation>
+        <translation>Could not prepare the profile.</translation>
     </message>
 </context>
 <context>
     <name>ProcessingStatus</name>
     <message>
         <source>Aperçu boîtier — développement en cours…</source>
-        <translation type="unfinished"></translation>
+        <translation>Camera preview — developing…</translation>
     </message>
     <message>
         <source>Aperçu géométrique rapide…</source>
-        <translation type="unfinished"></translation>
+        <translation>Quick geometry preview…</translation>
     </message>
     <message>
         <source>Traitement en cours…</source>
-        <translation type="unfinished"></translation>
+        <translation>Processing…</translation>
     </message>
 </context>
 <context>
     <name>RawCalibrationModule</name>
     <message>
         <source>Calibration RAW — rendu du boîtier</source>
-        <translation type="unfinished"></translation>
+        <translation>RAW Calibration — Camera Rendering</translation>
     </message>
     <message>
         <source>Choisir le manifeste…</source>
-        <translation type="unfinished"></translation>
+        <translation>Choose Manifest…</translation>
     </message>
     <message>
         <source>Aucun manifeste sélectionné</source>
-        <translation type="unfinished"></translation>
+        <translation>No manifest selected</translation>
     </message>
     <message>
         <source>Manifeste de calibration RAW</source>
-        <translation type="unfinished"></translation>
+        <translation>RAW Calibration Manifest</translation>
     </message>
     <message>
         <source>Calibration JSON (*.json)</source>
-        <translation type="unfinished"></translation>
+        <translation>Calibration JSON (*.json)</translation>
     </message>
 </context>
 <context>
     <name>RawDecoder</name>
     <message>
         <source>Un décodeur RAW et au moins une extension sont requis.</source>
-        <translation type="unfinished"></translation>
+        <translation>A RAW decoder and at least one extension are required.</translation>
     </message>
     <message>
         <source>La liste d&apos;extensions RAW est invalide.</source>
-        <translation type="unfinished"></translation>
+        <translation>The RAW extension list is invalid.</translation>
     </message>
     <message>
         <source>Un décodeur existe déjà pour .%1.</source>
-        <translation type="unfinished"></translation>
+        <translation>A decoder already exists for .%1.</translation>
     </message>
     <message>
         <source>Chargement annulé.</source>
-        <translation type="unfinished"></translation>
+        <translation>Loading canceled.</translation>
     </message>
     <message>
         <source>Ce format RAW n&apos;est pas pris en charge.</source>
-        <translation type="unfinished"></translation>
+        <translation>This RAW format is not supported.</translation>
     </message>
     <message>
         <source>Lecture du fichier impossible : il est peut-être endommagé ou inaccessible.</source>
-        <translation type="unfinished"></translation>
+        <translation>Could not read the file. It may be damaged or inaccessible.</translation>
     </message>
     <message>
         <source>Les données du RAW sont endommagées.</source>
-        <translation type="unfinished"></translation>
+        <translation>The RAW data is damaged.</translation>
     </message>
     <message>
         <source>Mémoire insuffisante pour décoder ce RAW.</source>
-        <translation type="unfinished"></translation>
+        <translation>Not enough memory to decode this RAW file.</translation>
     </message>
     <message>
         <source>Décodage du RAW impossible. Le détail est dans le journal.</source>
-        <translation type="unfinished"></translation>
+        <translation>Could not decode the RAW file. See the log for details.</translation>
     </message>
     <message>
         <source>Aucun profil de couleur pour %1 : ce fichier a besoin de celui de son boîtier.</source>
-        <translation type="unfinished"></translation>
+        <translation>No color profile for %1. This file requires its camera’s profile.</translation>
     </message>
     <message>
         <source>DCP %1 → Rec.2020 linéaire</source>
-        <translation type="unfinished"></translation>
+        <translation>DCP %1 → linear Rec.2020</translation>
     </message>
     <message>
         <source> Profil LCP enregistré introuvable ou incompatible ; corrections optiques non appliquées. </source>
-        <translation type="unfinished"></translation>
+        <translation> The saved LCP is missing or incompatible. Lens corrections were skipped. </translation>
     </message>
     <message>
         <source>Profil demandé introuvable ou incompatible ; profil automatique utilisé.</source>
-        <translation type="unfinished"></translation>
+        <translation>The requested profile is missing or incompatible. The profile was selected automatically.</translation>
     </message>
     <message>
         <source>Aucune règle compatible avec ce boîtier, profil et mode capteur.</source>
-        <translation type="unfinished"></translation>
+        <translation>No matching rule for this camera, profile, and sensor mode.</translation>
     </message>
     <message>
         <source>Le développement du RAW a échoué. Le détail est dans le journal.</source>
-        <translation type="unfinished"></translation>
+        <translation>RAW development failed. See the log for details.</translation>
     </message>
     <message>
         <source>LibRaw n&apos;a pas fourni une image RGB 16 bits.</source>
-        <translation type="unfinished"></translation>
+        <translation>LibRaw did not return a 16-bit RGB image.</translation>
     </message>
     <message>
         <source>Matrice couleur LibRaw → Rec.2020 linéaire</source>
-        <translation type="unfinished"></translation>
+        <translation>LibRaw color matrix → linear Rec.2020</translation>
     </message>
     <message>
         <source>Aucune vignette embarquée n&apos;est disponible.</source>
-        <translation type="unfinished"></translation>
+        <translation>No embedded thumbnail is available.</translation>
     </message>
     <message>
         <source>LibRaw a fourni une vignette non prise en charge.</source>
-        <translation type="unfinished"></translation>
+        <translation>LibRaw returned an unsupported thumbnail.</translation>
     </message>
     <message>
         <source>LibRaw n&apos;a pas fourni d&apos;image exploitable pour la vignette.</source>
-        <translation type="unfinished"></translation>
+        <translation>LibRaw did not return a usable thumbnail image.</translation>
     </message>
     <message>
         <source>Un changement de profil calibré nécessite un nouveau décodage.</source>
-        <translation type="unfinished"></translation>
+        <translation>Changing a calibrated profile requires decoding the RAW file again.</translation>
     </message>
     <message>
         <source>Profil DCP absent ou incompatible avec le boîtier.</source>
-        <translation type="unfinished"></translation>
+        <translation>The DCP profile is missing or incompatible with this camera.</translation>
     </message>
     <message>
         <source>Aucun décodeur n&apos;est enregistré pour .%1.</source>
-        <translation type="unfinished"></translation>
+        <translation>No decoder is registered for .%1.</translation>
     </message>
     <message>
         <source>Le décodeur n&apos;a pas fourni un master Rec.2020 linéaire RGBA fini.</source>
-        <translation type="unfinished"></translation>
+        <translation>The decoder did not produce a valid linear Rec.2020 RGBA working image.</translation>
     </message>
     <message>
         <source>Aucun lecteur de vignette enregistré pour .%1.</source>
-        <translation type="unfinished"></translation>
+        <translation>No thumbnail reader is registered for .%1.</translation>
     </message>
     <message>
         <source>Ce RAW n&apos;a pas de mosaïque Bayer.</source>
-        <translation type="unfinished"></translation>
+        <translation>This RAW file has no Bayer mosaic.</translation>
     </message>
 </context>
 <context>
     <name>RawDevelopment</name>
     <message>
         <source>Entrée RAW non prise en charge par le développement IPR.</source>
-        <translation type="unfinished"></translation>
+        <translation>IPR’s RAW development does not support this input.</translation>
     </message>
     <message>
         <source>Débruitage de la mosaïque impossible.</source>
-        <translation type="unfinished"></translation>
+        <translation>Could not denoise the RAW mosaic.</translation>
     </message>
     <message>
         <source>Développement annulé.</source>
-        <translation type="unfinished"></translation>
+        <translation>Development canceled.</translation>
     </message>
     <message>
         <source>Dématriçage annulé ou impossible.</source>
-        <translation type="unfinished"></translation>
+        <translation>Demosaicing was canceled or failed.</translation>
     </message>
 </context>
 <context>
     <name>RawDevelopmentModule</name>
     <message>
         <source>Profil couleur DCP</source>
-        <translation type="unfinished"></translation>
+        <translation>DCP Color Profile</translation>
     </message>
     <message>
         <source>Balance des blancs automatique</source>
-        <translation type="unfinished"></translation>
+        <translation>Auto White Balance</translation>
     </message>
     <message>
         <source>Profils DCP/LCP et réglages enregistrés par image dans le fichier .ipr. Camera Neutral et calibration actifs par défaut pour les boîtiers et modes compatibles. Configuration de calibration mise à jour automatiquement. Nouveaux ISO et hautes lumières à vérifier visuellement ; un boîtier ou mode inconnu ne reçoit pas une règle d&apos;un autre appareil.</source>
-        <translation type="unfinished"></translation>
+        <translation>DCP and LCP profiles and settings are saved per image in its .ipr sidecar. Camera Neutral and calibration are enabled by default for supported cameras and modes. The calibration configuration updates automatically. Check new ISO settings and highlights visually. Unknown cameras or modes only use rules that match them.</translation>
     </message>
     <message>
         <source>Changement de DCP sans redécodage RAW disponible.</source>
-        <translation type="unfinished"></translation>
+        <translation>The DCP profile can be changed without decoding the RAW file again.</translation>
     </message>
     <message>
         <source>Un redécodage peut être nécessaire (balance des blancs, calibration ou tampon indisponible).</source>
-        <translation type="unfinished"></translation>
+        <translation>Some changes may require decoding again, such as white balance or calibration changes, or when the buffer is unavailable.</translation>
     </message>
 </context>
 <context>
     <name>RawSelection</name>
     <message>
         <source>Le LCP enregistré est absent ou modifié : corrections optiques non appliquées. </source>
-        <translation type="unfinished"></translation>
+        <translation>The saved LCP is missing or has changed. Lens corrections were skipped. </translation>
     </message>
     <message>
         <source>Une ressource enregistrée est absente ou modifiée. Repli automatique ; rendu non garanti. </source>
-        <translation type="unfinished"></translation>
+        <translation>A saved resource is missing or has changed. IPR used a fallback and the render may differ. </translation>
     </message>
     <message>
         <source>La version du moteur de rendu a changé. </source>
-        <translation type="unfinished"></translation>
+        <translation>The rendering engine version has changed. </translation>
     </message>
     <message>
         <source>Automatique (catalogue)</source>
-        <translation type="unfinished"></translation>
+        <translation>Auto (Catalog)</translation>
     </message>
     <message>
         <source>Profil enregistré indisponible : %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Saved profile unavailable: %1</translation>
     </message>
     <message>
         <source>Ouvrez un RAW pour choisir son profil.</source>
-        <translation type="unfinished"></translation>
+        <translation>Open a RAW file to choose its profile.</translation>
     </message>
     <message>
         <source>aucun DCP (image non RAW ou matrice LibRaw)</source>
-        <translation type="unfinished"></translation>
+        <translation>no DCP (non-RAW image or LibRaw matrix)</translation>
     </message>
     <message>
         <source>Attention : %1
 </source>
-        <translation type="unfinished"></translation>
+        <translation>Warning: %1
+</translation>
     </message>
     <message>
         <source>Profil utilisé : %1
 </source>
-        <translation type="unfinished"></translation>
+        <translation>Profile in use: %1
+</translation>
     </message>
     <message>
         <source>Normalisation désactivée.</source>
-        <translation type="unfinished"></translation>
+        <translation>Normalization disabled.</translation>
     </message>
     <message>
         <source>Non appliquée : choisissez un manifeste de calibration.</source>
-        <translation type="unfinished"></translation>
+        <translation>Skipped. Choose a calibration manifest.</translation>
     </message>
     <message>
         <source>Normalisation appliquée — blanc %1, base %2 EV.
 %3</source>
-        <translation type="unfinished"></translation>
+        <translation>Normalization applied — white level %1, baseline %2 EV.
+%3</translation>
     </message>
     <message>
         <source>
 Compensation de rendu du profil : %1 EV ; base effective %2 EV.
 %3</source>
-        <translation type="unfinished"></translation>
+        <translation>
+Profile exposure compensation: %1 EV, effective baseline %2 EV.
+%3</translation>
     </message>
     <message>
         <source>Non appliquée : désactivez la balance des blancs automatique.</source>
-        <translation type="unfinished"></translation>
+        <translation>Skipped. Turn off Auto White Balance.</translation>
     </message>
     <message>
         <source>Normalisation non appliquée. %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Normalization was not applied. %1</translation>
     </message>
     <message>
         <source>Corrections optiques disponibles pour les RAW.</source>
-        <translation type="unfinished"></translation>
+        <translation>Lens corrections are available for RAW files.</translation>
     </message>
     <message>
         <source>Aucun profil LCP utilisé.</source>
-        <translation type="unfinished"></translation>
+        <translation>No LCP is in use.</translation>
     </message>
     <message>
         <source>LCP utilisé : %1</source>
-        <translation type="unfinished"></translation>
+        <translation>LCP in use: %1</translation>
     </message>
     <message>
         <source>Correction objectif désactivée.</source>
-        <translation type="unfinished"></translation>
+        <translation>Lens correction disabled.</translation>
     </message>
     <message>
         <source>Distorsion : %1 ; vignettage : %2.</source>
-        <translation type="unfinished"></translation>
+        <translation>Distortion: %1. Vignetting: %2.</translation>
     </message>
     <message>
         <source>appliquée</source>
-        <translation type="unfinished"></translation>
+        <translation>applied</translation>
     </message>
     <message>
         <source>non appliquée</source>
-        <translation type="unfinished"></translation>
+        <translation>not applied</translation>
     </message>
     <message>
         <source>appliqué</source>
-        <translation type="unfinished"></translation>
+        <translation>applied</translation>
     </message>
     <message>
         <source>non appliqué</source>
-        <translation type="unfinished"></translation>
+        <translation>not applied</translation>
     </message>
     <message>
         <source>Aberration chromatique désactivée.</source>
-        <translation type="unfinished"></translation>
+        <translation>Chromatic aberration correction disabled.</translation>
     </message>
     <message>
         <source>Correction chromatique latérale appliquée.</source>
-        <translation type="unfinished"></translation>
+        <translation>Lateral chromatic aberration correction applied.</translation>
     </message>
     <message>
         <source>Correction chromatique latérale non appliquée (données LCP absentes).</source>
-        <translation type="unfinished"></translation>
+        <translation>Lateral chromatic aberration correction skipped because the LCP has no correction data.</translation>
     </message>
 </context>
 <context>
     <name>RenderJobs</name>
     <message>
         <source>mesure de l&apos;image entière impossible</source>
-        <translation type="unfinished"></translation>
+        <translation>could not measure the full image</translation>
     </message>
     <message>
         <source>rendu de la tuile impossible</source>
-        <translation type="unfinished"></translation>
+        <translation>could not render the tile</translation>
     </message>
 </context>
 <context>
     <name>RetouchPanel</name>
     <message>
         <source>Effacer</source>
-        <translation type="unfinished"></translation>
+        <translation>Remove</translation>
     </message>
     <message>
         <source>Peignez ce qui doit disparaître : la zone est inventée à partir de ce qui l&apos;entoure. Convaincant sur un ciel ou une texture régulière, à vérifier ailleurs.</source>
-        <translation type="unfinished"></translation>
+        <translation>Paint over what you want to remove. The area is rebuilt from its surroundings. This works well on skies or even textures. Check the result on other surfaces.</translation>
     </message>
     <message>
         <source>Corriger</source>
-        <translation type="unfinished"></translation>
+        <translation>Heal</translation>
     </message>
     <message>
         <source>Peignez la zone : elle prend la texture d&apos;un autre endroit, à la lumière de ses alentours. Idéal pour une poussière ou un petit défaut.</source>
-        <translation type="unfinished"></translation>
+        <translation>Paint the area to replace its texture with texture from another spot while matching the surrounding tones. Use it for dust spots and small blemishes.</translation>
     </message>
     <message>
         <source>Tampon</source>
-        <translation type="unfinished"></translation>
+        <translation>Clone Stamp</translation>
     </message>
     <message>
         <source>Peignez la zone à remplacer, puis cliquez sur l&apos;endroit à copier. Le résultat s&apos;applique automatiquement.</source>
-        <translation type="unfinished"></translation>
+        <translation>Paint the area to replace, then click the spot to copy from. The result is applied automatically.</translation>
     </message>
     <message>
         <source>Retouche</source>
-        <translation type="unfinished"></translation>
+        <translation>Retouch</translation>
     </message>
     <message>
         <source>Retire ce qui ne doit pas être dans la photo. Ce qui remplace la zone est reconstruit, pas retrouvé. La photo d&apos;origine ne change pas, et chaque retouche peut être modifiée ou retirée.</source>
-        <translation type="unfinished"></translation>
+        <translation>Removes unwanted areas and reconstructs them from surrounding pixels. The original photo stays intact. Each retouch can be changed or removed.</translation>
     </message>
     <message>
         <source>Nouvelle retouche</source>
-        <translation type="unfinished"></translation>
+        <translation>New Retouch</translation>
     </message>
     <message>
         <source>À partir d&apos;un objet (IA)</source>
-        <translation type="unfinished"></translation>
+        <translation>From Object (AI)</translation>
     </message>
     <message>
         <source>Analyse de l&apos;image par le modèle de détection…</source>
-        <translation type="unfinished"></translation>
+        <translation>Analyzing the image for object detection…</translation>
     </message>
     <message>
         <source>Cliquez sur l&apos;objet à retirer. Clic droit ou Alt+clic : exclure une zone.</source>
-        <translation type="unfinished"></translation>
+        <translation>Click the object to remove. Right-click or Alt-click to exclude an area.</translation>
     </message>
     <message>
         <source>Complétez par d&apos;autres clics, puis validez quand la zone affichée convient.</source>
-        <translation type="unfinished"></translation>
+        <translation>Add more clicks as needed, then confirm when the highlighted area looks right.</translation>
     </message>
     <message>
         <source>Valider</source>
-        <translation type="unfinished"></translation>
+        <translation>Confirm</translation>
     </message>
     <message>
         <source>Annuler le clic</source>
-        <translation type="unfinished"></translation>
+        <translation>Undo Click</translation>
     </message>
     <message>
         <source>Annuler</source>
-        <translation type="unfinished"></translation>
+        <translation>Cancel</translation>
     </message>
     <message>
         <source>Fermer</source>
-        <translation type="unfinished"></translation>
+        <translation>Close</translation>
     </message>
     <message>
         <source>Afficher la retouche %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Show retouch %1</translation>
     </message>
     <message>
         <source>%1 %2</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 %2</translation>
     </message>
     <message>
         <source>Supprimer la retouche %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Delete retouch %1</translation>
     </message>
     <message>
         <source>Supprimer</source>
-        <translation type="unfinished"></translation>
+        <translation>Delete</translation>
     </message>
     <message>
         <source>La zone est l&apos;objet choisi, élargi de la marge. Peignez pour la compléter.</source>
-        <translation type="unfinished"></translation>
+        <translation>The area covers the selected object plus the margin. Paint to extend it.</translation>
     </message>
     <message>
         <source>L&apos;objet de cette retouche est introuvable dans le dossier .ipr-data de la photo : la retouche est ignorée.</source>
-        <translation type="unfinished"></translation>
+        <translation>The object is missing from the photo’s .ipr-data folder. This retouch was skipped.</translation>
     </message>
     <message>
         <source>Marge autour de l&apos;objet (%)</source>
-        <translation type="unfinished"></translation>
+        <translation>Object Margin (%)</translation>
     </message>
     <message>
         <source>1. Peignez sur la photo la zone à remplacer.</source>
-        <translation type="unfinished"></translation>
+        <translation>1. Paint the area you want to replace.</translation>
     </message>
     <message>
         <source>2. Cliquez sur la photo à l&apos;endroit à copier, ou faites glisser le repère Source. La correction est appliquée au relâchement.</source>
-        <translation type="unfinished"></translation>
+        <translation>2. Click the part of the photo you want to copy from, or drag the Source marker. The correction is applied when you release it.</translation>
     </message>
     <message>
         <source>Résultat appliqué. Peignez pour compléter la cible, choisissez une autre source ou cliquez sur Terminer.</source>
-        <translation type="unfinished"></translation>
+        <translation>Retouch applied. Paint to extend the target, choose another source, or click Done.</translation>
     </message>
     <message>
         <source>Afficher la zone</source>
-        <translation type="unfinished"></translation>
+        <translation>Show Retouch Area</translation>
     </message>
     <message>
         <source>Peindre la cible</source>
-        <translation type="unfinished"></translation>
+        <translation>Paint Target</translation>
     </message>
     <message>
         <source>Choisir la source</source>
-        <translation type="unfinished"></translation>
+        <translation>Choose Source</translation>
     </message>
     <message>
         <source>Taille (%)</source>
-        <translation type="unfinished"></translation>
+        <translation>Size (%)</translation>
     </message>
     <message>
         <source>Contour progressif (%)</source>
-        <translation type="unfinished"></translation>
+        <translation>Feather (%)</translation>
     </message>
     <message>
         <source>Opacité (%)</source>
-        <translation type="unfinished"></translation>
+        <translation>Opacity (%)</translation>
     </message>
     <message>
         <source>Terminer</source>
-        <translation type="unfinished"></translation>
+        <translation>Done</translation>
     </message>
 </context>
 <context>
     <name>SegmentationModel</name>
     <message>
         <source>Dossier de développement sans encoder.onnx et decoder.onnx : %1</source>
-        <translation type="unfinished"></translation>
+        <translation>The development folder is missing encoder.onnx and decoder.onnx: %1</translation>
     </message>
     <message>
         <source>Aucun modèle de détection n’est livré avec cette version.</source>
-        <translation type="unfinished"></translation>
+        <translation>This version does not ship with an object detection model.</translation>
     </message>
     <message>
         <source>Le modèle de détection %1 n’est pas installé.</source>
-        <translation type="unfinished"></translation>
+        <translation>Object detection model %1 is not installed.</translation>
     </message>
     <message>
         <source>Modèle de détection illisible : %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Could not read the object detection model: %1</translation>
     </message>
     <message>
         <source>Le modèle de détection %1 ne correspond pas à son manifeste : fichier abîmé ou d’une autre version.</source>
-        <translation type="unfinished"></translation>
+        <translation>Object detection model %1 does not match its manifest. The file may be damaged or from another version.</translation>
     </message>
     <message>
         <source>Détection d’objets non autorisée.</source>
-        <translation type="unfinished"></translation>
+        <translation>AI object detection is disabled in Preferences.</translation>
     </message>
     <message>
         <source>Modèle de développement, non vérifié : %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Unverified development model: %1</translation>
     </message>
 </context>
 <context>
     <name>Setting</name>
     <message>
         <source>RVB</source>
-        <translation type="unfinished"></translation>
+        <translation>RGB</translation>
     </message>
     <message>
         <source>Rouge</source>
-        <translation type="unfinished"></translation>
+        <translation>Red</translation>
     </message>
     <message>
         <source>Vert</source>
-        <translation type="unfinished"></translation>
+        <translation>Green</translation>
     </message>
     <message>
         <source>Bleu</source>
-        <translation type="unfinished"></translation>
+        <translation>Blue</translation>
     </message>
     <message>
         <source>Réglages</source>
-        <translation type="unfinished"></translation>
+        <translation>Settings</translation>
     </message>
     <message>
         <source>Réinitialiser les réglages</source>
-        <translation type="unfinished"></translation>
+        <translation>Reset Settings</translation>
     </message>
     <message>
         <source>Développement RAW / Profil</source>
-        <translation type="unfinished"></translation>
+        <translation>RAW Development / Profile</translation>
     </message>
     <message>
         <source>Lumière</source>
-        <translation type="unfinished"></translation>
+        <translation>Light</translation>
     </message>
     <message>
         <source>Niveaux de gris</source>
-        <translation type="unfinished"></translation>
+        <translation>Grayscale</translation>
     </message>
     <message>
         <source>Exposition (EV)</source>
-        <translation type="unfinished"></translation>
+        <translation>Exposure (EV)</translation>
     </message>
     <message>
         <source>Contraste</source>
-        <translation type="unfinished"></translation>
+        <translation>Contrast</translation>
     </message>
     <message>
         <source>Hautes lumières</source>
-        <translation type="unfinished"></translation>
+        <translation>Highlights</translation>
     </message>
     <message>
         <source>Blancs</source>
-        <translation type="unfinished"></translation>
+        <translation>Whites</translation>
     </message>
     <message>
         <source>Ombres</source>
-        <translation type="unfinished"></translation>
+        <translation>Shadows</translation>
     </message>
     <message>
         <source>Noirs</source>
-        <translation type="unfinished"></translation>
+        <translation>Blacks</translation>
     </message>
     <message>
         <source>Courbe de tonalité</source>
-        <translation type="unfinished"></translation>
+        <translation>Tone Curve</translation>
     </message>
     <message>
         <source>Couleur</source>
-        <translation type="unfinished"></translation>
+        <translation>Color</translation>
     </message>
     <message>
         <source>Température (K)</source>
-        <translation type="unfinished"></translation>
+        <translation>Temperature (K)</translation>
     </message>
     <message>
         <source>Nuance vert ↔ magenta</source>
-        <translation type="unfinished"></translation>
+        <translation>Green ↔ Magenta Tint</translation>
     </message>
     <message>
         <source>Vibrance</source>
-        <translation type="unfinished"></translation>
+        <translation>Vibrance</translation>
     </message>
     <message>
         <source>Saturation</source>
-        <translation type="unfinished"></translation>
+        <translation>Saturation</translation>
     </message>
     <message>
         <source>Mélangeur de couleurs</source>
-        <translation type="unfinished"></translation>
+        <translation>Color Mixer</translation>
     </message>
     <message>
         <source>Couleur du point</source>
-        <translation type="unfinished"></translation>
+        <translation>Point Color</translation>
     </message>
     <message>
         <source>Color grading</source>
-        <translation type="unfinished"></translation>
+        <translation>Color Grading</translation>
     </message>
     <message>
         <source>Effets</source>
-        <translation type="unfinished"></translation>
+        <translation>Effects</translation>
     </message>
     <message>
         <source>Texture</source>
-        <translation type="unfinished"></translation>
+        <translation>Texture</translation>
     </message>
     <message>
         <source>Clarté</source>
-        <translation type="unfinished"></translation>
+        <translation>Clarity</translation>
     </message>
     <message>
         <source>Correction du voile</source>
-        <translation type="unfinished"></translation>
+        <translation>Dehaze</translation>
     </message>
     <message>
         <source>Grain</source>
-        <translation type="unfinished"></translation>
+        <translation>Grain</translation>
     </message>
     <message>
         <source>Flou gaussien</source>
-        <translation type="unfinished"></translation>
+        <translation>Gaussian Blur</translation>
     </message>
     <message>
         <source>Réduction du bruit</source>
-        <translation type="unfinished"></translation>
+        <translation>Noise Reduction</translation>
     </message>
     <message>
         <source>Débruitage IA</source>
-        <translation type="unfinished"></translation>
+        <translation>AI Denoise</translation>
     </message>
     <message>
         <source>Boîtier non qualifié : le bruit est estimé sur la photo. Pour un débruitage IA le plus performant et fiable, une qualification du bruit du boîtier est recommandée (Préférences → Qualifier le bruit d&apos;un boîtier…).</source>
-        <translation type="unfinished"></translation>
+        <translation>Camera not qualified. Noise is estimated from this photo. For more reliable AI denoise, qualify the camera’s noise in Preferences → Qualify Camera Noise….</translation>
     </message>
     <message>
         <source>Intensité</source>
-        <translation type="unfinished"></translation>
+        <translation>Amount</translation>
     </message>
     <message>
         <source>Signal RAW signé, avant les profils (expérimental)</source>
-        <translation type="unfinished"></translation>
+        <translation>Signed RAW signal, before profiles (experimental)</translation>
     </message>
     <message>
         <source>Perso.</source>
-        <translation type="unfinished"></translation>
+        <translation>Custom</translation>
     </message>
     <message>
         <source>Avancé</source>
-        <translation type="unfinished"></translation>
+        <translation>Advanced</translation>
     </message>
     <message>
         <source>Bruit de luminance</source>
-        <translation type="unfinished"></translation>
+        <translation>Luminance Noise</translation>
     </message>
     <message>
         <source>Bruit de couleur</source>
-        <translation type="unfinished"></translation>
+        <translation>Color Noise</translation>
     </message>
     <message>
         <source>Netteté</source>
-        <translation type="unfinished"></translation>
+        <translation>Sharpening</translation>
     </message>
     <message>
         <source>Gain de netteté</source>
-        <translation type="unfinished"></translation>
+        <translation>Sharpening Amount</translation>
     </message>
     <message>
         <source>Rayon de netteté</source>
-        <translation type="unfinished"></translation>
+        <translation>Sharpening Radius</translation>
     </message>
     <message>
         <source>Masquage de netteté</source>
-        <translation type="unfinished"></translation>
+        <translation>Sharpening Masking</translation>
     </message>
     <message>
         <source>Corrections optiques</source>
-        <translation type="unfinished"></translation>
+        <translation>Lens Corrections</translation>
     </message>
     <message>
         <source>Export</source>
-        <translation type="unfinished"></translation>
+        <translation>Export</translation>
     </message>
     <message>
         <source>Format</source>
-        <translation type="unfinished"></translation>
+        <translation>Format</translation>
     </message>
     <message>
         <source>Qualité JPEG</source>
-        <translation type="unfinished"></translation>
+        <translation>JPEG Quality</translation>
     </message>
     <message>
         <source>Choisir la destination…</source>
-        <translation type="unfinished"></translation>
+        <translation>Choose Destination…</translation>
     </message>
     <message>
         <source>Exporter la sélection (%1)…</source>
-        <translation type="unfinished"></translation>
+        <translation>Export Selected (%1)…</translation>
     </message>
     <message>
         <source>%1 / %2</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 / %2</translation>
     </message>
     <message>
         <source>Annuler</source>
-        <translation type="unfinished"></translation>
+        <translation>Cancel</translation>
     </message>
     <message>
         <source>Exporter l&apos;image</source>
-        <translation type="unfinished"></translation>
+        <translation>Export Image</translation>
     </message>
     <message>
         <source>Images JPEG (*.jpg *.jpeg)</source>
-        <translation type="unfinished"></translation>
+        <translation>JPEG images (*.jpg *.jpeg)</translation>
     </message>
     <message>
         <source>Images PNG (*.png)</source>
-        <translation type="unfinished"></translation>
+        <translation>PNG images (*.png)</translation>
     </message>
     <message>
         <source>Images TIFF (*.tif *.tiff)</source>
-        <translation type="unfinished"></translation>
+        <translation>TIFF images (*.tif *.tiff)</translation>
     </message>
     <message>
         <source>DNG linéaire rendu IPR (*.dng)</source>
-        <translation type="unfinished"></translation>
+        <translation>IPR rendered linear DNG (*.dng)</translation>
     </message>
     <message>
         <source>Exporter la sélection dans…</source>
-        <translation type="unfinished"></translation>
+        <translation>Export Selected to…</translation>
     </message>
     <message>
         <source>L’image a changé. Fermez ce récapitulatif et recommencez l’export.</source>
-        <translation type="unfinished"></translation>
+        <translation>The image has changed. Close this review and start the export again.</translation>
     </message>
     <message>
         <source>Attendez la fin du traitement avant d’exporter.</source>
-        <translation type="unfinished"></translation>
+        <translation>Wait for processing to finish before exporting.</translation>
     </message>
 </context>
 <context>
     <name>SettingsSection</name>
     <message>
         <source>Replier la section</source>
-        <translation type="unfinished"></translation>
+        <translation>Collapse Section</translation>
     </message>
     <message>
         <source>Déplier la section</source>
-        <translation type="unfinished"></translation>
+        <translation>Expand Section</translation>
     </message>
     <message>
         <source>Valeurs numériques modifiées</source>
-        <translation type="unfinished"></translation>
+        <translation>Numeric values have changed</translation>
     </message>
     <message>
         <source>Au moins un réglage numérique diffère de sa valeur de réinitialisation</source>
-        <translation type="unfinished"></translation>
+        <translation>At least one numeric setting differs from its reset value</translation>
     </message>
 </context>
 <context>
     <name>StackAlignment</name>
     <message>
         <source>Dimensions différentes de l&apos;image de référence.</source>
-        <translation type="unfinished"></translation>
+        <translation>The dimensions differ from the reference image.</translation>
     </message>
     <message>
         <source>Annulé.</source>
-        <translation type="unfinished"></translation>
+        <translation>Canceled.</translation>
     </message>
     <message>
         <source>Pas assez de détails communs pour recaler cette image.</source>
-        <translation type="unfinished"></translation>
+        <translation>There is too little shared detail to align this image.</translation>
     </message>
     <message>
         <source>Le recalage trouvé n&apos;est pas plausible pour une même scène.</source>
-        <translation type="unfinished"></translation>
+        <translation>The alignment is not plausible for two views of the same scene.</translation>
     </message>
 </context>
 <context>
     <name>StackJob</name>
     <message>
         <source>Annulé.</source>
-        <translation type="unfinished"></translation>
+        <translation>Canceled.</translation>
     </message>
     <message>
         <source>Il faut au moins deux images pour un empilement.</source>
-        <translation type="unfinished"></translation>
+        <translation>Stacking requires at least two images.</translation>
     </message>
     <message>
         <source>L&apos;image de référence n&apos;appartient pas à la série.</source>
-        <translation type="unfinished"></translation>
+        <translation>The reference image is not part of this series.</translation>
     </message>
     <message>
         <source>L&apos;image de référence n&apos;a pas pu être décodée.</source>
-        <translation type="unfinished"></translation>
+        <translation>Could not decode the reference image.</translation>
     </message>
     <message>
         <source>Espace disque insuffisant dans %1 : %2 Go nécessaires pour le tampon.</source>
-        <translation type="unfinished"></translation>
+        <translation>Not enough disk space in %1. The scratch buffer requires %2 GB.</translation>
     </message>
     <message>
         <source>Impossible de créer le dossier tampon dans %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>Could not create the scratch folder in %1.</translation>
     </message>
     <message>
         <source>Écriture impossible dans le dossier tampon (disque plein ?).</source>
-        <translation type="unfinished"></translation>
+        <translation>Could not write to the scratch folder. The disk may be full.</translation>
     </message>
     <message>
         <source>Image illisible.</source>
-        <translation type="unfinished"></translation>
+        <translation>The image could not be read.</translation>
     </message>
     <message>
         <source>Dimensions différentes de l&apos;image de référence.</source>
-        <translation type="unfinished"></translation>
+        <translation>The dimensions differ from the reference image.</translation>
     </message>
     <message>
         <source>Sujet trop grand pour la seconde passe.</source>
-        <translation type="unfinished"></translation>
+        <translation>The subject is too large for the second pass.</translation>
     </message>
     <message>
         <source>Aucune zone bien exposée à comparer à la référence.</source>
-        <translation type="unfinished"></translation>
+        <translation>No well-exposed area to compare with the reference.</translation>
     </message>
     <message>
         <source>Exposition trop différente de la référence.</source>
-        <translation type="unfinished"></translation>
+        <translation>The exposure differs too much from the reference.</translation>
     </message>
     <message>
         <source>Aucune autre image n&apos;a pu être recalée sur la référence.</source>
-        <translation type="unfinished"></translation>
+        <translation>None of the other images could be aligned to the reference.</translation>
     </message>
     <message>
         <source>Les images recalées n&apos;ont aucune zone commune.</source>
-        <translation type="unfinished"></translation>
+        <translation>The aligned images do not overlap.</translation>
     </message>
     <message>
         <source>Lecture impossible dans le dossier tampon.</source>
-        <translation type="unfinished"></translation>
+        <translation>Could not read from the scratch folder.</translation>
     </message>
     <message>
         <source>Fusion impossible.</source>
-        <translation type="unfinished"></translation>
+        <translation>Could not merge the images.</translation>
     </message>
 </context>
 <context>
     <name>StackSession</name>
     <message>
         <source>Mémoire insuffisante pour le moment : fermez d&apos;autres applications, puis recommencez.</source>
-        <translation type="unfinished"></translation>
+        <translation>Not enough memory right now. Close other apps and try again.</translation>
     </message>
     <message>
         <source>Sélectionnez au moins deux photos dans le ruban.</source>
-        <translation type="unfinished"></translation>
+        <translation>Select at least two photos in the filmstrip.</translation>
     </message>
     <message>
         <source>Empilement de %1 photos…</source>
-        <translation type="unfinished"></translation>
+        <translation>Stacking %1 photos…</translation>
     </message>
     <message>
         <source>Assemblage de %1 photos en panorama…</source>
-        <translation type="unfinished"></translation>
+        <translation>Stitching %1 photos into a panorama…</translation>
     </message>
     <message>
         <source>Fusion HDR de %1 expositions…</source>
-        <translation type="unfinished"></translation>
+        <translation>Merging %1 exposures into HDR…</translation>
     </message>
     <message>
         <source>Mémoire insuffisante pour la fusion HDR.</source>
-        <translation type="unfinished"></translation>
+        <translation>Not enough memory for HDR merge.</translation>
     </message>
     <message>
         <source>Aucun profil de couleur pour ce boîtier : la fusion HDR a besoin de son signal.</source>
-        <translation type="unfinished"></translation>
+        <translation>Missing color profile for this camera. HDR merge requires its camera data.</translation>
     </message>
     <message>
         <source>%1 écartée : %2</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 skipped: %2</translation>
     </message>
     <message>
         <source>%1 : %2</source>
-        <translation type="unfinished"></translation>
+        <translation>%1: %2</translation>
     </message>
     <message>
         <source>Mémoire insuffisante pour le panorama.</source>
-        <translation type="unfinished"></translation>
+        <translation>Not enough memory for the panorama.</translation>
     </message>
     <message>
         <source>Mémoire insuffisante pour un panorama de cette taille.</source>
-        <translation type="unfinished"></translation>
+        <translation>Not enough memory for a panorama this large.</translation>
     </message>
     <message>
         <source>Aucun profil de couleur pour ce boîtier : le panorama a besoin de son signal.</source>
-        <translation type="unfinished"></translation>
+        <translation>Missing color profile for this camera. The panorama requires its camera data.</translation>
     </message>
     <message>
         <source>plane</source>
-        <translation type="unfinished"></translation>
+        <translation>perspective</translation>
     </message>
     <message>
         <source>sphérique</source>
-        <translation type="unfinished"></translation>
+        <translation>spherical</translation>
     </message>
     <message>
         <source>cylindrique</source>
-        <translation type="unfinished"></translation>
+        <translation>cylindrical</translation>
     </message>
     <message>
         <source>Mémoire insuffisante pour l&apos;empilement.</source>
-        <translation type="unfinished"></translation>
+        <translation>Not enough memory for stacking.</translation>
     </message>
     <message>
         <source>Aucun profil de couleur pour ce boîtier : l&apos;empilement a besoin de son signal.</source>
-        <translation type="unfinished"></translation>
+        <translation>Missing color profile for this camera. Stacking requires its camera data.</translation>
     </message>
     <message>
         <source>L&apos;assemblage a échoué. Le détail est dans le journal.</source>
-        <translation type="unfinished"></translation>
+        <translation>Assembly failed. See the log for details.</translation>
     </message>
     <message>
         <source>Assemblage annulé.</source>
-        <translation type="unfinished"></translation>
+        <translation>Assembly canceled.</translation>
     </message>
     <message>
         <source>Échec de l&apos;assemblage : %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Assembly failed: %1</translation>
     </message>
     <message>
         <source>Panorama de %1 photos, %2 rangée(s), projection %3 : %4 × %5 pixels%6. Choisissez un format pour exporter.</source>
-        <translation type="unfinished"></translation>
+        <translation>Panorama: %1 photos across %2 row(s), %3 projection, %4 × %5 pixels%6. Choose an export format.</translation>
     </message>
     <message>
         <source>, %1 écartée(s)</source>
-        <translation type="unfinished"></translation>
+        <translation>, %1 skipped</translation>
     </message>
     <message>
         <source>, dont %1 % de pixels inventés</source>
-        <translation type="unfinished"></translation>
+        <translation>, with %1% of pixels synthesized</translation>
     </message>
     <message>
         <source>Attention : %1 % de cette image sont inventés, ce qui se verra probablement. Recadrez, ou retirez les photos les plus décalées.
 %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Warning: %1% of this image was synthesized. This may be visible. Crop the panorama or remove the frames with the largest shifts.
+%2</translation>
     </message>
     <message>
         <source>%1 expositions fusionnées sur %2 IL, %3 % de la surface conservée%4. Choisissez un format pour exporter.</source>
-        <translation type="unfinished"></translation>
+        <translation>Merged %1 exposures spanning %2 EV. Kept %3% of the area%4. Choose an export format.</translation>
     </message>
     <message>
         <source>%1 % des pixels sont écrêtés sur toutes les vues : ils restent blancs, rien n&apos;est inventé.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1% of pixels are clipped in every frame. They remain white.</translation>
     </message>
     <message>
         <source>%1 photos empilées, %2 % de la surface conservée%3. Choisissez un format pour exporter.</source>
-        <translation type="unfinished"></translation>
+        <translation>Stacked %1 photos. Kept %2% of the area%3. Choose an export format.</translation>
     </message>
     <message>
         <source>, turbulence corrigée sur le sujet avec les %1 vues les plus nettes</source>
-        <translation type="unfinished"></translation>
+        <translation>, with turbulence corrected around the subject using the %1 sharpest frames</translation>
     </message>
     <message>
         <source>Annulation…</source>
-        <translation type="unfinished"></translation>
+        <translation>Canceling…</translation>
     </message>
     <message>
         <source>Destination ou format d&apos;export invalide.</source>
-        <translation type="unfinished"></translation>
+        <translation>Invalid export destination or format.</translation>
     </message>
     <message>
         <source>Export en cours…</source>
-        <translation type="unfinished"></translation>
+        <translation>Exporting…</translation>
     </message>
     <message>
         <source>Échec du rendu : %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Rendering failed: %1</translation>
     </message>
     <message>
         <source>L&apos;export de l&apos;assemblage a échoué. Le détail est dans le journal.</source>
-        <translation type="unfinished"></translation>
+        <translation>Could not export the assembled image. See the log for details.</translation>
     </message>
     <message>
         <source>Export annulé.</source>
-        <translation type="unfinished"></translation>
+        <translation>Export canceled.</translation>
     </message>
 </context>
 <context>
     <name>StackTurbulence</name>
     <message>
         <source>Zone du sujet invalide.</source>
-        <translation type="unfinished"></translation>
+        <translation>Invalid subject area.</translation>
     </message>
     <message>
         <source>Trop peu de vues pour choisir les plus nettes.</source>
-        <translation type="unfinished"></translation>
+        <translation>Too few frames to select the sharpest.</translation>
     </message>
     <message>
         <source>Annulé.</source>
-        <translation type="unfinished"></translation>
+        <translation>Canceled.</translation>
     </message>
     <message>
         <source>Trop peu de vues utilisables sur le sujet.</source>
-        <translation type="unfinished"></translation>
+        <translation>Too few usable frames covering the subject.</translation>
     </message>
     <message>
         <source>Fusion impossible.</source>
-        <translation type="unfinished"></translation>
+        <translation>Could not merge the images.</translation>
     </message>
 </context>
 <context>
     <name>ThumbnailProvider</name>
     <message>
         <source>Impossible de charger la vignette.</source>
-        <translation type="unfinished"></translation>
+        <translation>Could not load the thumbnail.</translation>
     </message>
 </context>
 <context>
     <name>ThumbnailRibbon</name>
     <message>
         <source>Images du dossier</source>
-        <translation type="unfinished"></translation>
+        <translation>Folder Images</translation>
     </message>
     <message numerus="yes">
         <source>%n image(s)</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>%n image</numerusform>
+            <numerusform>%n images</numerusform>
         </translation>
     </message>
     <message>
         <source> · %1 sélectionnée(s)</source>
-        <translation type="unfinished"></translation>
+        <translation> · %1 selected</translation>
     </message>
     <message>
         <source>Désélectionner toutes les images</source>
-        <translation type="unfinished"></translation>
+        <translation>Deselect All Images</translation>
     </message>
     <message>
         <source> — image ouverte</source>
-        <translation type="unfinished"></translation>
+        <translation> — open image</translation>
     </message>
     <message>
         <source> — sélectionnée pour traitement groupé</source>
-        <translation type="unfinished"></translation>
+        <translation> — selected for batch processing</translation>
     </message>
     <message>
         <source>Sélectionner %1 pour traitement groupé</source>
-        <translation type="unfinished"></translation>
+        <translation>Select %1 for batch processing</translation>
     </message>
     <message>
         <source>Ouverte</source>
-        <translation type="unfinished"></translation>
+        <translation>Open</translation>
     </message>
     <message>
         <source>Sélectionnez un dossier pour afficher ses images.</source>
-        <translation type="unfinished"></translation>
+        <translation>Select a folder to show its images.</translation>
     </message>
 </context>
 <context>
     <name>ToneCurveModule</name>
     <message>
         <source>Courbe de tonalité</source>
-        <translation type="unfinished"></translation>
+        <translation>Tone Curve</translation>
     </message>
     <message>
         <source>Fond monochrome : luminance de l’aperçu sRGB, sur une échelle proche de celle des courbes.</source>
-        <translation type="unfinished"></translation>
+        <translation>The grayscale background shows sRGB preview luminance on a scale close to the tone curves.</translation>
     </message>
     <message>
         <source>Double-cliquez pour ajouter une poignée, faites-la glisser pour modifier la courbe et utilisez le clic droit pour supprimer une poignée. Les extrémités se déplacent aussi : noir relevé ou blancs coupés.</source>
-        <translation type="unfinished"></translation>
+        <translation>Double-click to add a point, drag to change the curve, and right-click to remove a point. Drag the end points to lift the blacks or limit the whites.</translation>
     </message>
     <message>
         <source>Réinitialiser cette courbe</source>
-        <translation type="unfinished"></translation>
+        <translation>Reset This Curve</translation>
     </message>
     <message>
         <source>Toutes</source>
-        <translation type="unfinished"></translation>
+        <translation>All</translation>
     </message>
     <message>
         <source>Réinitialiser les 4 courbes</source>
-        <translation type="unfinished"></translation>
+        <translation>Reset All Four Curves</translation>
     </message>
 </context>
 </TS>
