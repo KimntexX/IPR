@@ -717,3 +717,14 @@ une sur la dérive de 1 %. Il reste donc moins de six niveaux d'ajustement.
 Les autres ISO n'ont que des noirs. Ce corpus précède le protocole v1 :
 il faut de nouvelles prises pour qualifier le boîtier
 ([mémoire](../raw/noise-assistant-dry-run-v001-20261202T212431Z.json)).
+
+### Rejeu des seuils sur les corpus historiques — 3 décembre 2026
+
+Le [rapport de sensibilité](../analyses/analyse-bruit.md#476-sensibilité-des-seuils-de-lassistant-de-qualification--3-décembre-2026)
+examine les deux boîtiers avec les mêmes paires réservées dans toutes
+les variantes. L’écart global entre quadrants décrit l’uniformité de
+l’éclairage. Un gradient stable peut coexister avec une bonne mesure
+locale de la variance. L’essai propose de qualifier ce contrôle comme
+avertissement sur une séance indépendante, en gardant les autres portes
+de validation. Les seuils de production restent 5 % entre quadrants,
+1 % de dérive et six niveaux d’ajustement plus un niveau réservé.

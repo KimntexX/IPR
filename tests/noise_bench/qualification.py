@@ -4,16 +4,19 @@ from math import fsum, isfinite, sqrt
 from statistics import median
 
 
-def qualify_plane(white, black, dark_fit, dark_reserved, flat_fit, flat_reserved):
+def qualify_plane(white, black, dark_fit, dark_reserved, flat_fit, flat_reserved, *, minimum_flat_fit=6):
     """Fit b from dark pairs, fit a from flat levels, and evaluate reserved data.
 
     A flat is (signal DN after black, temporal variance DN², accepted tiles).
     Each item represents a distinct exposure level after pixel-level screening.
     The input is also the contract for the future C++ port of this calculation.
+    The study may vary the minimum fitted levels while retaining the holdout.
     """
     if len(dark_fit) < 3 or not dark_reserved:
         return {'reason': 'dark_count'}
-    if len(flat_fit) < 6 or not flat_reserved:
+    if minimum_flat_fit < 2:
+        raise ValueError('The fit requires at least two distinct exposure levels')
+    if len(flat_fit) < minimum_flat_fit or not flat_reserved:
         return {'reason': 'level_count'}
     if not (isfinite(white) and isfinite(black) and 0 <= black < white <= 65535):
         return {'reason': 'metadata_missing'}
