@@ -524,13 +524,18 @@ int main(int argc, char **argv)
             const auto found = Sidecar::read(photo);
             return found && found->settings.contrast == 33;
         };
-        for (const qint64 seconds : {3600, -3600, 3601, 19800, -86400}) {   // an hour, its rounding, India, a day
+        const QString fixedSize = QDir(directory.path()).filePath(QStringLiteral("clock.ARW"));   // may be uncompressed
+        if (!check(writeBytes(fixedSize, "photo") && dated(fixedSize, taken) && Sidecar::write(fixedSize, edited), "dated ARW written")) return 1;
+        for (const qint64 seconds : {1, 2, 3600, -3600, 3601, 19800, -86400}) {   // roundings, an hour, India, a day
+            if (!check(dated(fixedSize, taken.addSecs(seconds)) && keeps(fixedSize), "a shift of the clock keeps any raw file's edits")) return 1;
             if (!check(dated(raw, taken.addSecs(seconds)) && dated(tiff, taken.addSecs(seconds)) && keeps(raw) && keeps(tiff),
                        "a shift of the clock keeps the edits")) return 1;
         }
         for (const qint64 seconds : {10, 400, 1234567}) {
             if (!check(dated(raw, taken.addSecs(seconds)) && keeps(raw), "a raw file copied with another date keeps its edits")) return 1;
             if (!check(dated(tiff, taken.addSecs(seconds)) && !keeps(tiff), "a picture exported again does not take the former edits")) return 1;
+            if (!check(dated(fixedSize, taken.addSecs(seconds)) && !keeps(fixedSize),
+                       "another picture of a fixed-size raw format does not take the former edits")) return 1;
         }
         // Saved again, the recipe takes the new date.
         if (!check(dated(raw, taken.addSecs(3600)) && Sidecar::write(raw, *Sidecar::read(raw)) && keeps(raw), "shifted recipe saved again")) return 1;
@@ -541,7 +546,7 @@ int main(int argc, char **argv)
         map.insert(QStringLiteral("ipr"), header);
         if (!check(writeDocument(tiff, map) && dated(tiff, taken.addSecs(3600)) && !Sidecar::write(tiff, edited),
                    "a newer recipe is not overwritten after a shift of the clock")) return 1;
-        if (!check(writeBytes(raw, "another photo") && !Sidecar::read(raw), "another raw file does not take the edits")) return 1;
+        if (!check(writeBytes(raw, "another photo") && !Sidecar::read(raw), "a raw file of another size does not take the edits")) return 1;
     }
     if (!check(!Sidecar::read(QDir(directory.path()).filePath(QStringLiteral("absent.png"))),
                "a photo without a sidecar has no document")) return 1;

@@ -268,8 +268,12 @@ La règle est maintenant la suivante (`Sidecar::read`) :
 
 | Photo | Ce qui doit correspondre |
 | --- | --- |
-| RAW d'un boîtier (CR2, CR3, NEF, ARW…) | La taille. Aucun logiciel ne réécrit ces fichiers, et une copie peut changer leur date. |
-| Autre image (TIFF, JPEG, PNG, DNG…) | La taille, et la date à un décalage d'horloge près : un multiple d'un quart d'heure, 26 heures au plus, à 2 secondes près. |
+| CR2 et CR3 | La taille. Ces fichiers sont compressés : deux photos n'ont pas la même. Une copie peut changer leur date. |
+| Autre fichier (TIFF, JPEG, DNG, autre RAW) | La taille, et la date à un décalage d'horloge près : un multiple d'un quart d'heure, 26 heures au plus, à 2 secondes près. |
+
+Les autres RAW restent liés à leur date, car certains constructeurs écrivent des fichiers non compressés, tous
+de la même taille. Cette limite vient de la relecture de Codex. Une empreinte du contenu dans le compagnon serait
+plus sûre encore ; elle demanderait un nouveau format et n'est pas faite.
 
 Une image exportée de nouveau sous le même nom ne reprend donc pas les anciens réglages. Une recette d'un
 format plus récent reste protégée, décalage compris.

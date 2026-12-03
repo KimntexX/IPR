@@ -28,31 +28,32 @@ struct Identity
 {
     qint64 size = -1;
     qint64 modified = -1;       // milliseconds since the epoch
-    bool writtenOnce = false;   // a camera's raw file: no program changes its pixels
+    bool knownBySize = false;   // a compressed raw file: its size changes with the picture
 };
 
 Identity identityOf(const QFileInfo &source)
 {
-    static const QStringList cameraRaw{QStringLiteral("cr2"), QStringLiteral("cr3"), QStringLiteral("crw"), QStringLiteral("nef"),
-                                       QStringLiteral("nrw"), QStringLiteral("arw"), QStringLiteral("raf"), QStringLiteral("orf"),
-                                       QStringLiteral("rw2"), QStringLiteral("pef"), QStringLiteral("srw"), QStringLiteral("3fr")};
-    return {source.size(), source.lastModified().toMSecsSinceEpoch(), cameraRaw.contains(source.suffix().toLower())};
+    // Canon always compresses them. Other makers also write raw files of a fixed size, the same for
+    // two pictures: those go by their date.
+    static const QStringList compressedRaw{QStringLiteral("cr2"), QStringLiteral("cr3")};
+    return {source.size(), source.lastModified().toMSecsSinceEpoch(), compressedRaw.contains(source.suffix().toLower())};
 }
 
-// Whether a sidecar saved for `size` and `modified` is this photo's. A raw file keeps its edits
-// when its date changes, by a copy for instance. Another file may have been exported again under
-// its name: its date must hold, but for the clock. Memory cards and many USB disks record the local
+// Whether a sidecar saved for `size` and `modified` is this photo's. A compressed raw file keeps its
+// edits when its date changes, by a copy for instance: no program changes its pixels, and another
+// picture has another size. Another file may have been exported again under its name: its date must
+// hold, but for the clock. Memory cards and many USB disks round it to two seconds and record the local
 // time: at a change of season, or in another time zone, the same date reads some quarters of an hour away.
 bool belongsTo(const Identity &photo, qint64 size, qint64 modified)
 {
     if (size != photo.size)
         return false;
-    if (photo.writtenOnce || modified == photo.modified)
+    if (photo.knownBySize)
         return true;
     constexpr qint64 quarter = 15 * 60 * 1000, resolution = 2000, furthest = 26 * 4 * quarter;
     const qint64 gap = std::abs(modified - photo.modified);
     const qint64 rest = gap % quarter;
-    return gap <= furthest + resolution && gap >= quarter - resolution && std::min(rest, quarter - rest) <= resolution;
+    return gap <= furthest + resolution && std::min(rest, quarter - rest) <= resolution;
 }
 
 std::optional<Document> readCbor(const QByteArray &bytes, const Identity &photo)
