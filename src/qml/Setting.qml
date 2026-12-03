@@ -296,7 +296,7 @@ Item {
                     secondaryTextColor: root.secondaryTextColor
                     id: brightnessSlider
                     label: qsTr("Exposition (EV)")
-                    valueText: Number(value).toFixed(2)
+                    valueText: Number(value).toLocaleString(Qt.locale(), "f", 2)
                     minimumValue: -5
                     maximumValue: 5
                     increment: 0.01
@@ -779,7 +779,7 @@ Item {
                     id: sharpeningRadiusSlider
                     value: 1.0
                     label: qsTr("Rayon de netteté")
-                    valueText: Number(value).toFixed(1)
+                    valueText: Number(value).toLocaleString(Qt.locale(), "f", 1)
                     minimumValue: 0.3
                     maximumValue: 3.0
                     increment: 0.1

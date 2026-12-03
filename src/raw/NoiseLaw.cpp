@@ -295,7 +295,7 @@ std::optional<Law> estimate(const ipr::Image &mosaic, const std::array<double, 4
             return refuse(QStringLiteral("no optical black to read the read noise from"));
     Law law;
     law.source = Source::Estimated;
-    law.provenance = QStringLiteral("estimated from this photo (no qualified law for this camera)");
+    law.provenance = QStringLiteral("estimated from this photo (no qualified law for this camera)"); // i18n: ignore
     const int width = mosaic.width() / 2, height = mosaic.height() / 2;
     std::vector<double> plane(size_t(width) * size_t(height));
     for (int p = 0; p < 4; ++p) {

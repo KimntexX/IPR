@@ -229,7 +229,7 @@ Item {
                     textColor: root.textColor
                     secondaryTextColor: root.secondaryTextColor
                     label: qsTr("Gauche (%)")
-                    valueText: value.toFixed(1)
+                    valueText: Number(value).toLocaleString(Qt.locale(), "f", 1)
                     maximumValue: 100
                     increment: 0.1
                     adjustmentEnabled: root.editor.hasImage
@@ -240,7 +240,7 @@ Item {
                     textColor: root.textColor
                     secondaryTextColor: root.secondaryTextColor
                     label: qsTr("Haut (%)")
-                    valueText: value.toFixed(1)
+                    valueText: Number(value).toLocaleString(Qt.locale(), "f", 1)
                     maximumValue: 100
                     increment: 0.1
                     adjustmentEnabled: root.editor.hasImage
@@ -251,7 +251,7 @@ Item {
                     textColor: root.textColor
                     secondaryTextColor: root.secondaryTextColor
                     label: qsTr("Largeur (%)")
-                    valueText: value.toFixed(1)
+                    valueText: Number(value).toLocaleString(Qt.locale(), "f", 1)
                     minimumValue: 0.1
                     maximumValue: 100
                     resetValue: 100
@@ -264,7 +264,7 @@ Item {
                     textColor: root.textColor
                     secondaryTextColor: root.secondaryTextColor
                     label: qsTr("Hauteur (%)")
-                    valueText: value.toFixed(1)
+                    valueText: Number(value).toLocaleString(Qt.locale(), "f", 1)
                     minimumValue: 0.1
                     maximumValue: 100
                     resetValue: 100
@@ -310,7 +310,7 @@ Item {
                     textColor: root.textColor
                     secondaryTextColor: root.secondaryTextColor
                     label: qsTr("Rotation")
-                    valueText: value.toFixed(1) + "°"
+                    valueText: Number(value).toLocaleString(Qt.locale(), "f", 1) + "°"
                     minimumValue: -45
                     maximumValue: 45
                     increment: 0.1

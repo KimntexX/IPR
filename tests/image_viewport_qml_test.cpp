@@ -1,4 +1,7 @@
+#include "UiPreferences.h"
+
 #include <QGuiApplication>
+#include <QQmlContext>
 #include <QImage>
 #include <QKeyEvent>
 #include <QMouseEvent>
@@ -115,6 +118,9 @@ int main(int argc, char **argv)
     image.fill(QColor(180, 90, 30, 128));
     if (!image.save(alphaCurrent)) return 1;
     QQmlEngine engine;
+    // The view's shortcuts come from the preferences, as in the application.
+    UiPreferences preferences(directory.filePath(QStringLiteral("ipr-ui.ini")));
+    engine.rootContext()->setContextProperty(QStringLiteral("uiPreferences"), &preferences);
     // Destroy the scoped QML root before its window/rendering surface, including
     // early assertion returns. Visual parenting alone is not QObject ownership.
     QQuickWindow window;

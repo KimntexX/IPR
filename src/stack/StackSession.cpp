@@ -12,6 +12,7 @@
 
 #include "Resize.h"
 
+#include <QDebug>
 #include <QDir>
 #include <QElapsedTimer>
 #include <QFileInfo>
@@ -424,7 +425,8 @@ void StackSession::finished()
     try {
         outcome = Tasks::takeResult(m_watcher.future());
     } catch (const std::exception &exception) {
-        outcome.error = QString::fromLocal8Bit(exception.what());
+        qWarning().noquote() << "IPR assembly |" << QString::fromLocal8Bit(exception.what());
+        outcome.error = tr("L'assemblage a échoué. Le détail est dans le journal.");
     }
     if (!outcome.result) {
         setStatus(outcome.error.isEmpty() || outcome.cancelled ? tr("Assemblage annulé.")
@@ -563,7 +565,8 @@ void StackSession::exportFinished()
     try {
         written = Tasks::takeResult(m_exportWatcher.future());
     } catch (const std::exception &exception) {
-        written.message = QString::fromLocal8Bit(exception.what());
+        qWarning().noquote() << "IPR assembly export |" << QString::fromLocal8Bit(exception.what());
+        written.message = tr("L'export de l'assemblage a échoué. Le détail est dans le journal.");
     }
     if (written.success)
         m_exportedFile = QUrl::fromLocalFile(written.path);

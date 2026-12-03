@@ -97,6 +97,14 @@ ne remplace pas une recette sur les deux systèmes utilisateurs.
 [Plateformes Qt](https://doc.qt.io/qt-6.8/supported-platforms.html),
 [runners GitHub](https://docs.github.com/en/actions/reference/runners/github-hosted-runners).
 
+## Traductions — 3 décembre 2026
+
+La compilation demande le module `LinguistTools` de Qt (`lupdate`, `lrelease`) :
+les traductions de l'interface ([i18n](../../i18n/README.md)) sont intégrées
+à l'exécutable. Le SDK Qt et Homebrew le fournissent. Les paquets des
+distributions l'ajoutent : `qt6-tools-dev` et `qt6-l10n-tools` sous Debian,
+`qt6-qttools-devel` et `qt6-linguist` sous Fedora, `qt6-tools` sous Arch.
+
 ## Minimum Qt 6.8 effectif — 17 octobre 2026
 
 Décision : [ADR-0016](../decisions/ADR-0016-minimum-qt-6-8.md). L'orientation
