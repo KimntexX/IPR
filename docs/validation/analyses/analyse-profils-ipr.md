@@ -59,7 +59,7 @@ IPR prend `IPR Neutral`. Les styles se choisissent aussi dans la liste des profi
 - `cameraDngTests` : un DNG assemblé s'ouvre avec les seuls styles d'IPR ; un gris reste gris ; Camera Neutral reste prioritaire.
 - `rawNormalizationTests` : le point blanc du capteur, sans l'exposition d'un autre profil.
 - Le contrôle des paquets n'accepte que les profils identiques à ceux du dépôt.
-- L'agent a regardé onze photos, avec le JPEG du boîtier et Camera Neutral à côté. **L'avis de l'utilisateur reste à recueillir.**
+- L'agent a regardé onze photos, avec le JPEG du boîtier et Camera Neutral à côté. **L’utilisateur a accepté les trois styles le 4 décembre 2026.**
 
 ### Limites
 
