@@ -1999,6 +1999,25 @@ QString lensNameKey(const QString &lensModel)
     return normalized(focal.hasMatch() ? focal.captured(0) : lensModel);
 }
 
+// Whether the lens names at the beginning of an LCP file can be this lens's; true when they are not
+// there, where only the whole file tells.
+bool mayBeForLens(const QString &path, const QString &lensMake, const QString &lensModel)
+{
+    QFile file(path);
+    if (!file.open(QIODevice::ReadOnly))
+        return false;
+    const QString head = QString::fromUtf8(file.read(8192));
+    static const QRegularExpression names(QStringLiteral("\\b(?:Lens|LensPrettyName|LensModelRestriction)\\s*=\\s*\"([^\"]*)\""),
+                                          QRegularExpression::CaseInsensitiveOption);
+    auto found = names.globalMatch(head);
+    if (!found.hasNext())
+        return true;
+    while (found.hasNext())
+        if (lensMatchScore(found.next().captured(1), lensMake, lensModel) > 0)
+            return true;
+    return false;
+}
+
 // Searches the profile directories: a manifest's choice first, then every DCP and
 // LCP file. Stops at the first sign of cancellation and sets *interrupted, so that
 // an incomplete search is never cached.
@@ -2041,10 +2060,18 @@ Selection searchProfiles(const QString &cameraMake, const QString &cameraModel,
 
     // The files whose name carries the camera model, or the lens's focal range, are
     // read first: the Adobe folder holds thousands of profiles (4,418 DCP and 3,633
-    // LCP here, 37 s to parse cold) and names each after its camera or lens. Every
-    // file is read only when none of those fits.
+    // LCP here, about a minute to parse) and names each after its camera or lens. The
+    // others come only when none of those fits: for a camera, those that are not
+    // Adobe's; for a lens, those that say at their beginning that they may be its.
     const QStringList namedDcp = namedAfter(dcpFiles, normalized(cameraModel));
-    for (const QStringList *candidates : std::initializer_list<const QStringList *>{&namedDcp, &dcpFiles}) {
+    QStringList otherDcp;
+    if (!normalized(cameraModel).isEmpty()) {
+        const QString adobe = QDir::cleanPath(adobeProfileDirectory()) + QLatin1Char('/');
+        for (const QString &path : std::as_const(dcpFiles))
+            if (adobe.size() == 1 || !QDir::cleanPath(path).startsWith(adobe, Qt::CaseInsensitive))
+                otherDcp.append(path);
+    }
+    for (const QStringList *candidates : std::initializer_list<const QStringList *>{&namedDcp, &otherDcp}) {
         for (const QString &path : *candidates) {
             if (stop())
                 return {};
@@ -2057,12 +2084,16 @@ Selection searchProfiles(const QString &cameraMake, const QString &cameraModel,
         if (!selection.dcpPath.isEmpty())
             break;
     }
+    if (normalized(lensModel).isEmpty())
+        return selection;
     const QStringList namedLcp = namedAfter(lcpFiles, lensNameKey(lensModel));
     for (const QStringList *candidates : std::initializer_list<const QStringList *>{&namedLcp, &lcpFiles}) {
         int bestLcpScore = 0;
         for (const QString &path : *candidates) {
             if (stop())
                 return {};
+            if (candidates == &lcpFiles && !mayBeForLens(path, lensMake, lensModel))
+                continue;
             const auto profile = preparedLcp(path, nullptr);
             if (!profile)
                 continue;

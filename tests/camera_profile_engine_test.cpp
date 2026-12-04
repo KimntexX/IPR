@@ -617,6 +617,19 @@ int main(int argc, char **argv)
             !check(writeFile(telephoto, lcpOf("EF-S55-250mm f/4-5.6 IS STM", "nan", "-1")) &&
                    found("EF-S55-250mm f/4-5.6 IS STM").isEmpty(), "a coefficient that is not a number is refused")) return 1;
     }
+    // A photo that names neither its camera nor its lens has no profile, and the folders are not read for it;
+    // a file named after neither is still found by what it says.
+    {
+        const QString folder = QDir(temporary.path()).filePath("Unnamed");
+        if (!check(QDir().mkpath(folder) && writeFile(QDir(folder).filePath("any.lcp"), lcp), "unnamed folder")) return 1;
+        const auto found = [&](const char *make, const char *model, const char *lens) {
+            return CameraProfileEngine::findProfiles(QString::fromLatin1(make), QString::fromLatin1(model), {}, QString::fromLatin1(lens), {folder});
+        };
+        if (!check(found("", "", "").lcpPath.isEmpty() && found("", "", "").dcpPath.isEmpty() &&
+                   found("Canon", "Canon EOS R6 Mark III", "").lcpPath.isEmpty() &&
+                   !found("Canon", "Canon EOS R6 Mark III", "Canon RF 24-70mm F2.8 L IS USM").lcpPath.isEmpty() &&
+                   found("Canon", "Canon EOS R6 Mark III", "Canon RF 85mm F1.2 L USM").lcpPath.isEmpty(), "by the names it gives")) return 1;
+    }
     const QString lensScoringDirectory =
         QDir(temporary.path()).filePath("LensScoring");
     if (!QDir().mkpath(lensScoringDirectory))

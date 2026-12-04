@@ -19,6 +19,9 @@
 #include "RecipeCodec.h"
 #include "Sidecar.h"
 
+#include <QCborMap>
+#include <QCborValue>
+#include <QDataStream>
 #include <QDir>
 #include <QDirIterator>
 #include <QElapsedTimer>
@@ -42,6 +45,8 @@
 namespace {
 
 using Random = std::mt19937;
+
+constexpr qint64 SlowMs = 10'000;   // told, and kept where IPR_KEEP_SLOW says
 
 int below(Random &random, qsizetype limit) { return limit > 0 ? int(random() % std::uint32_t(limit)) : 0; }
 
@@ -134,10 +139,13 @@ void readDng(const QString &path)
 
 void readImage(const QString &path) { ImageImport::load(path); }
 
+int sidecarsRead = 0;
+
 void readSidecar(const QString &path)
 {
     const auto document = Sidecar::read(path.chopped(4));
     if (!document) return;
+    ++sidecarsRead;
     RawSelection::fromSaved(document->raw);
     EditHistory history = document->history;
     for (int step = -1; step <= history.size(); ++step) {
@@ -148,6 +156,21 @@ void readSidecar(const QString &path)
             RecipeCodec::decodeRecipe(*recipe, settings, raw);
         }
     }
+}
+
+// Of the photo a sidecar was saved for, in both of its forms.
+qint64 photoSize(const QByteArray &sidecar)
+{
+    QDataStream stream(sidecar);
+    quint32 magic = 0;
+    quint16 version = 0;
+    qint64 size = 0;
+    stream >> magic >> version >> size;
+    if (version >= 1 && version <= 9 && size > 0 && size < 200'000'000)
+        return size;
+    QCborValue value = QCborValue::fromCbor(sidecar);
+    if (value.isTag()) value = value.taggedValue();
+    return value.toMap().value(QStringLiteral("ipr")).toMap().value(QStringLiteral("photo")).toMap().value(QStringLiteral("size")).toInteger(0);
 }
 
 void readJson(const QString &path)
@@ -301,17 +324,31 @@ int main(int argc, char **argv)
             // Another name each time: the profiles are remembered by theirs.
             const QString path = folder.filePath(QStringLiteral("case-%1.%2").arg(round).arg(kind.suffix == QLatin1String("ipr") ? QStringLiteral("cr3.ipr") : kind.suffix));
             write(path, round == 0 ? sample : damaged(sample, random));
-            if (kind.suffix == QLatin1String("ipr")) write(path.chopped(4), "photo");
+            if (kind.suffix == QLatin1String("ipr")) {
+                // Beside a photo of the size it was saved for, without which it is not even read.
+                QFile photo(path.chopped(4));
+                if (photo.open(QIODevice::WriteOnly)) photo.resize(std::clamp<qint64>(photoSize(sample), 0, 200'000'000));
+            }
             // What was being read is told before the crash it may cause.
             std::fprintf(stderr, "\r%s %d", kind.name.c_str(), round);
             QElapsedTimer one;
             one.start();
             kind.read(path);
             slowest = std::max(slowest, one.elapsed());
+            if (one.elapsed() > SlowMs) {
+                std::cout << kind.name << ", round " << round << ": " << one.elapsed() << " ms" << std::endl;
+                if (const QString keep = qEnvironmentVariable("IPR_KEEP_SLOW"); !keep.isEmpty())
+                    QFile::copy(path, QDir(keep).filePath(QFileInfo(path).fileName()));
+            }
             QFile::remove(path);
             if (kind.suffix == QLatin1String("ipr")) QFile::remove(path.chopped(4));
         }
         std::fprintf(stderr, "\r");
+        if (kind.suffix == QLatin1String("ipr") && sidecarsRead == 0) {
+            std::cerr << "FAILED: no sidecar was read" << std::endl;
+            return 1;
+        }
+        if (kind.suffix == QLatin1String("ipr")) std::cout << sidecarsRead << " sidecars still read, ";
         std::cout << kind.name << ": " << kind.rounds << " files, " << timer.elapsed() << " ms, the slowest " << slowest << " ms" << std::endl;
     }
     QDir(QStandardPaths::writableLocation(QStandardPaths::AppDataLocation)).removeRecursively();

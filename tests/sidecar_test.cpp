@@ -143,6 +143,32 @@ int main(int argc, char **argv)
         return 0;
     }
     {
+        // The packed history says itself how large it is: a damaged one that asks for 4 GB is dropped, and
+        // the recipe still opens.
+        QTemporaryDir folder;
+        const QString photo = folder.filePath(QStringLiteral("photo.cr3"));
+        QFile file(photo);
+        Sidecar::Document document;
+        document.settings.temperature = 4800;
+        document.history.reset(RecipeCodec::encodeRecipe({}, {}));
+        document.history.record(RecipeCodec::encodeRecipe(document.settings, {}));
+        if (!check(file.open(QIODevice::WriteOnly) && file.write("photo") == 5 && file.flush() && Sidecar::write(photo, document), "a sidecar with a history")) return 1;
+        QFile sidecar(Sidecar::path(photo));
+        if (!check(sidecar.open(QIODevice::ReadOnly), "it is there")) return 1;
+        const QByteArray bytes = sidecar.readAll();
+        sidecar.close();
+        QCborValue value = QCborValue::fromCbor(bytes);
+        const QByteArray packed = (value.isTag() ? value.taggedValue() : value).toMap().value(QStringLiteral("history")).toByteArray();
+        QByteArray swollen = packed, damaged = bytes;
+        swollen.replace(0, 4, QByteArray(4, char(0xff)));
+        damaged.replace(packed, swollen);
+        const auto whole = Sidecar::read(photo);
+        if (!check(packed.size() > 4 && damaged != bytes && whole && whole->history.size() == 2, "the whole one is read")) return 1;
+        if (!check(sidecar.open(QIODevice::WriteOnly) && sidecar.write(damaged) == damaged.size() && sidecar.flush(), "damaged")) return 1;
+        const auto kept = Sidecar::read(photo);
+        if (!check(kept && kept->settings.temperature == 4800 && kept->history.isEmpty(), "the recipe opens without its history")) return 1;
+    }
+    {
         EditRecipe::Settings cones;
         LocalAdjustments::Mask mask;
         LocalAdjustments::Shape shape;
