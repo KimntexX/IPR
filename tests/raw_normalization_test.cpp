@@ -27,13 +27,13 @@ int main(int argc,char **argv)
     c.profilePath=dir.filePath("neutral.dcp");
     if(!write(c.profilePath,"dcp"))return 1;
     c.cameraMake="Canon";c.cameraModel="EOS R6 Mark III";
-    c.decoderId="libraw";c.decoderVersion="0.22.2-Release";
+    c.decoderId="libraw";c.decoderVersion="0.22.3-Release";
     c.iso=100;c.black.fill(512);c.nativeWhiteLevel=15871;
     c.cameraWhiteBalance=c.nativeBaselineUnknown=true;
     const auto rule=[&](QString model,int low,int high,int white,double ev){return QJsonObject{
         {"camera_make","Canon"},{"camera_model",model},{"profile_sha256",hash("dcp")},
         {"format_extension","cr3"},
-        {"decoder_id","libraw"},{"decoder_version","0.22.2-Release"},
+        {"decoder_id","libraw"},{"decoder_version","0.22.3-Release"},
         {"native_white_min",13000},{"native_white_max",17000},{"black_min",low},{"black_max",high},
         {"white_level",white},{"baseline_exposure_ev",ev},{"provenance","camera-mode rendering test"}};};
     const QJsonObject low=rule(c.cameraModel,400,640,13995,.26),
@@ -42,8 +42,8 @@ int main(int argc,char **argv)
         {"profile_sha256",hash("dcp")},{"baseline_exposure_ev",.35},
         {"exposure_compensation_ev",-.02},{"provenance","user accepted R7 rendering"}};
     const auto path=dir.filePath("normalization.json");
-    const auto save=[&](QJsonArray entries,QJsonArray render=QJsonArray{},QString version="0.22.2-Release"){
-        if(version!="0.22.2-Release") {
+    const auto save=[&](QJsonArray entries,QJsonArray render=QJsonArray{},QString version="0.22.3-Release"){
+        if(version!="0.22.3-Release") {
             for(qsizetype i=0;i<entries.size();++i) {
                 auto entry=entries[i].toObject();entry["decoder_version"]=version;entries[i]=entry;
             }

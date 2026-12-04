@@ -54,6 +54,11 @@ bool signedDevelopment(const QString &path);
 // restored step, so that the former profile does not come back.
 bool takeLaterLensProfile(RawDevelopment &raw);
 
+// A photo developed with IPR's own calibration takes the one of the running IPR, wherever the
+// copy that developed it was: the calibration goes with the decoder, and that copy may be gone
+// or older. A calibration the user chose stays.
+void useCurrentCalibration(RawDevelopment &raw);
+
 // The choice a recipe records, as it is (history, refused change).
 Choice fromRecipe(const RawDevelopment &raw);
 // The choice saved for a photo being opened: resources found again by their bytes, and a

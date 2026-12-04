@@ -108,9 +108,17 @@ bool takeLaterLensProfile(RawDevelopment &raw)
     return true;
 }
 
+void useCurrentCalibration(RawDevelopment &raw)
+{
+    const QString current = defaultManifest();
+    if (!current.isEmpty() && raw.manifest.endsWith(QLatin1String("/config/raw-normalization.json")))
+        raw.manifest = current;
+}
+
 Choice fromSaved(const RawDevelopment &saved)
 {
     RawDevelopment raw = saved;
+    useCurrentCalibration(raw);
     const bool later = takeLaterLensProfile(raw);
     Choice choice = fromRecipe(raw);
     if (later)
@@ -173,6 +181,7 @@ RawDecoder::Options optionsForFile(const QString &path, bool *automaticWhiteBala
     const bool saved = document.has_value();
     RawDevelopment raw = saved ? document->raw : RawDevelopment{};
     takeLaterLensProfile(raw);
+    useCurrentCalibration(raw);
     RawDecoder::Options options;
     options.automaticWhiteBalance = saved && document->settings.automaticWhiteBalance;
     *automaticWhiteBalance = options.automaticWhiteBalance;
