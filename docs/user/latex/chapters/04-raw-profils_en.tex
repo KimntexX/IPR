@@ -1,4 +1,4 @@
-% translation-source: docs/user/latex/chapters/04-raw-profils.tex; sha256: 8dc823e346d59ac7b0176d2394f22e738a261b32f998ac2e728f85e4e3ec9c39
+% translation-source: docs/user/latex/chapters/04-raw-profils.tex; sha256: b69bb42493ff6027af94c41c0adbb276792788d297b2e7acfb7d8d998a8e5df6
 \chapter{RAW development and profiles}
 \section{Choose the starting rendition}
 The \emph{RAW Development / Profile} group selects a DCP profile compatible
@@ -25,6 +25,23 @@ a complete re-decode when a compatible buffer is available; the interface
 indicates this capability. It does not guarantee that every development
 change is instantaneous. Commands that could change development are disabled
 during some operations.
+
+\section{Choose the profiles of the list and make your own}
+The list names profiles without the camera: it only shows those of the open photo.
+Its last line, \emph{Other…}, opens the \emph{Color profiles} window, with every
+profile usable with this camera, sorted by origin.
+\begin{itemize}
+\item A profile’s checkbox puts it in the list or takes it off, for every camera.
+A photo that uses a profile taken off keeps it.
+\item \emph{Use} applies the profile to the open photo.
+\item \emph{Import a profile…} adds a \texttt{.dcp} file made for this camera.
+\item \emph{Create a profile…} starts from an IPR style: set the contrast and
+saturation, give a name, then \emph{Create and apply}.
+\item \emph{Remove} puts one of your profiles in the bin. Photos that used it show
+a warning and ask for another profile.
+\end{itemize}
+A profile made this way is a matter of taste, not a measure of the camera. It never
+changes once written: for other settings, create another profile.
 
 \section{Automatic white balance and calibration}
 The \emph{Automatic white balance} checkbox appears here once. Manual

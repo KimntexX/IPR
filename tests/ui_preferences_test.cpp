@@ -168,6 +168,18 @@ int main(int argc, char **argv)
     if (!check(windowPreferences.value("window/state").toString() == "maximized",
                "minimizing should not become the next launch state")) return 1;
 
+    // Camera profiles taken off the list, commas and launches included.
+    const QString profilesPath = directory.filePath(QStringLiteral("profiles.ini"));
+    {
+        UiPreferences profiles(profilesPath);
+        if (!check(profiles.hiddenProfiles().isEmpty() && profiles.setProfileHidden("Camera Portrait", true) &&
+                   profiles.setProfileHidden("Camera Landscape", true) && profiles.setProfileHidden("Doux, chaud", true) &&
+                   profiles.setProfileHidden("Camera Landscape", true) && profiles.setProfileHidden("Camera Portrait", false),
+                   "profiles are hidden and shown")) return 1;
+    }
+    if (!check(UiPreferences(profilesPath).hiddenProfiles() == QStringList({"Camera Landscape", "Doux, chaud"}),
+               "the hidden profiles are kept, each once")) return 1;
+
     // Keyboard shortcuts: IPR's by default, one command per combination, kept across launches.
     const QString shortcutsPath = directory.filePath(QStringLiteral("shortcuts.ini"));
     {

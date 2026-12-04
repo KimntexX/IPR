@@ -270,6 +270,7 @@ Item {
 
                 RawDevelopmentModule {
                     editor: root.editor
+                    preferences: root.preferences
                     textColor: root.textColor
                     secondaryTextColor: root.secondaryTextColor
                 }

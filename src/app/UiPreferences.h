@@ -22,6 +22,9 @@ class UiPreferences : public QObject
     // The keyboard shortcut of each command, by its identifier, in portable text ("Ctrl+Shift+O");
     // empty for a command without one.
     Q_PROPERTY(QVariantMap shortcuts READ shortcuts NOTIFY preferencesChanged)
+    // The camera profiles the user took off the list, by their names ("Camera Landscape"), for every
+    // camera.
+    Q_PROPERTY(QStringList hiddenProfiles READ hiddenProfiles NOTIFY preferencesChanged)
 
 public:
     explicit UiPreferences(const QString &filePath = {}, QObject *parent = nullptr);
@@ -36,6 +39,8 @@ public:
 
     Q_INVOKABLE QVariant value(const QString &key) const;
     Q_INVOKABLE bool setValue(const QString &key, const QVariant &value);
+    QStringList hiddenProfiles() const;
+    Q_INVOKABLE bool setProfileHidden(const QString &name, bool hidden);
     Q_INVOKABLE bool sectionExpanded(const QString &section) const;
     Q_INVOKABLE bool setSectionExpanded(const QString &section, bool expanded);
     Q_INVOKABLE void restoreWindow(QWindow *window);

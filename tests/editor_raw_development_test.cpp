@@ -4,6 +4,7 @@
 #include "controlled_memory.h"
 #include "Sidecar.h"
 #include <QCoreApplication>
+#include <QDir>
 #include <QEventLoop>
 #include <QFile>
 #include <QFileInfo>
@@ -62,6 +63,8 @@ QByteArray matrixDcp(int numerator)
 int main(int argc,char **argv)
 {
     QCoreApplication app(argc,argv);
+    QCoreApplication::setOrganizationName(QStringLiteral("IPR-tests"));
+    QCoreApplication::setApplicationName(QStringLiteral("editor-raw-development-%1").arg(QCoreApplication::applicationPid()));
     QStandardPaths::setTestModeEnabled(true);   // the remembered profile searches of the user stay
     {
         ImageProvider defaultsProvider;
@@ -468,6 +471,47 @@ int main(int argc,char **argv)
         if (!check(settle(optics) && optics.opticalDevelopmentStatus().contains("test-lens") &&
                    !optics.rawDevelopmentStatus().contains("manque ou a changé"), "the profile found is kept in the recipe")) return 1;
     }
+    // The user's own camera profiles: made and imported for the photo's camera, applied, kept.
+    const QString ownRaw = dir.filePath("own.ownmockraw");
+    const QString style = QStringLiteral(IPR_OWN_PROFILE_DIRECTORY "/Canon EOS 60D IPR Neutral.dcp");
+    if (!write(ownRaw, "own")) return 1;
+    RawDecoder::registerFormatHandler({"ownmockraw"},
+        [&](const QString &, const RawDecoder::Options &options, ImageMetadata *meta, QString *) {
+            meta->cameraMake = QStringLiteral("Canon");
+            meta->cameraModel = QStringLiteral("EOS 60D");
+            meta->availableDcpProfiles = {style};
+            meta->dcpProfile = QFileInfo(options.dcpProfileOverride.isEmpty() ? style : options.dcpProfileOverride).completeBaseName();
+            ColorPipeline::WorkingImage result;
+            result.linearRgba = ipr::Image::create({8,8},ipr::Depth::F32,4);
+            ipr::fill(result.linearRgba, std::vector<double>{.1, .2, .1, 1.});
+            result.colorSpace = ColorPipeline::workingColorSpace();
+            return result;
+        });
+    QString made;
+    {
+        ImageProvider p;
+        ImageEditor editor(&p, nullptr, nullptr, controlledMemory);
+        if (!check(!editor.createCameraProfile(style, "Doux", 10, 10).isEmpty() && !editor.importCameraProfile(QUrl::fromLocalFile(style)).isEmpty(),
+                   "no profile without a photo")) return 1;
+        editor.loadImage(QUrl::fromLocalFile(ownRaw));
+        if (!check(settle(editor) && editor.selectedCameraProfile() == style && editor.rawDevelopmentStatus().contains("Profil utilisé : IPR Neutral"),
+                   "the profile is named without its camera")) return 1;
+        if (!check(!editor.createCameraProfile(style, "", 10, 10).isEmpty() && editor.selectedCameraProfile() == style, "a refusal changes nothing")) return 1;
+        if (!check(editor.createCameraProfile(style, "Doux", -20, 10).isEmpty() && settle(editor) && editor.selectedCameraProfile() != style &&
+                   editor.cameraProfiles().size() == 3 && editor.rawDevelopmentStatus().contains("Profil utilisé : Doux"),
+                   "a new profile is listed and applied")) return 1;
+        made = editor.selectedCameraProfile();
+        if (!check(!editor.removeCameraProfile(made) && QFileInfo::exists(made), "the photo's profile is not removed")) return 1;
+    }
+    {
+        ImageProvider p;
+        ImageEditor editor(&p, nullptr, nullptr, controlledMemory);
+        editor.loadImage(QUrl::fromLocalFile(ownRaw));
+        if (!check(settle(editor) && editor.selectedCameraProfile() == made, "the photo keeps the user's profile")) return 1;
+        editor.setCameraProfile(style);
+        if (!check(settle(editor) && editor.selectedCameraProfile() == style, "another one is taken")) return 1;
+    }
+    QDir(QFileInfo(made).absolutePath()).removeRecursively();
     std::cout << "RAW recipe v6, optics, restart, fingerprints, profile-only processing and rollback passed\n";
     return 0;
 }

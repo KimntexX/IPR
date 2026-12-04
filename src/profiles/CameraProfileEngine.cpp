@@ -443,6 +443,7 @@ public:
         }
 
         cameraRestriction = xmpCameraRestriction(bytes);
+        uniqueCamera = stringValue(bytes, 50708).remove(QChar(0)).trimmed();
         colorMatrix1 = matrixFromTag(bytes, 50721);
         colorMatrix2 = matrixFromTag(bytes, 50722);
         forwardMatrix1 = matrixFromTag(bytes, 50964);
@@ -516,7 +517,7 @@ public:
     quint64 accountedBytes() const
     {
         quint64 bytes = sizeof(DcpProfile) + 8192 +
-            quint64(cameraRestriction.capacity() + profileName.capacity()) * sizeof(QChar);
+            quint64(cameraRestriction.capacity() + uniqueCamera.capacity() + profileName.capacity()) * sizeof(QChar);
         for (const auto *v : {&colorMatrix1, &colorMatrix2, &forwardMatrix1, &forwardMatrix2,
              &toneCurve, &hueSatMap1.values, &hueSatMap2.values, &lookTable.values})
             bytes += quint64(v->capacity()) * sizeof(double);
@@ -539,6 +540,9 @@ public:
         if (!restriction.isEmpty())
             return restriction == camera || restriction == modelKey ||
                    camera.contains(restriction);
+        // A "Canon EOS 60Da" begins as a "Canon EOS 60D": what the profile says of itself goes first.
+        if (const QString own = normalized(uniqueCamera); !own.isEmpty())
+            return own == camera || own == modelKey;
         const QString fileKey =
             normalized(QFileInfo(fileName).completeBaseName());
         const QString makeModelKey = normalized(make + QLatin1Char(' ') + model);
@@ -1209,6 +1213,7 @@ private:
 
     bool littleEndian = true;
     QString cameraRestriction;
+    QString uniqueCamera;
     QVector<double> colorMatrix1;
     QVector<double> colorMatrix2;
     QVector<double> forwardMatrix1;
@@ -1909,12 +1914,15 @@ Remembered<QStringList> &rememberedDcpLists()
 
 } // namespace
 
+void forgetDcpProfiles()
+{
+    QMutexLocker locker(&rememberedDcpLists().mutex);
+    rememberedDcpLists().found.clear();
+}
+
 void forgetSelections()
 {
-    {
-        QMutexLocker locker(&rememberedDcpLists().mutex);
-        rememberedDcpLists().found.clear();
-    }
+    forgetDcpProfiles();
     QMutexLocker locker(&rememberedSelections().mutex);
     rememberedSelections().found.clear();
     if (const QString fileName = persistentSelectionCacheFile(); !fileName.isEmpty())
