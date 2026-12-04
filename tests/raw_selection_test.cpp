@@ -159,6 +159,24 @@ int main(int argc, char **argv)
         if (!check(options.lcpProfileOverride == tenth && !key.isEmpty(), "background work takes the latest version too")) return 1;
     }
     {
+        // IPR's own calibration follows the running IPR; one the user chose stays.
+        RawSelection::RawDevelopment raw = saved;
+        raw.manifest = QStringLiteral("C:/removed/IPR-0.5/bin/config/raw-normalization.json");
+        raw.manifestSha256 = profileSha;
+        const QString current = RawSelection::defaultManifest();
+        if (!check(!current.isEmpty() && RawSelection::fromSaved(raw).manifest == current &&
+                       RawSelection::fromSaved(saved).manifest == other,
+                   "the calibration of a removed IPR is replaced by the current one")) return 1;
+        const QString photo = QDir(directory.path()).filePath(QStringLiteral("calibrated.png"));
+        Sidecar::Document document;
+        document.raw = raw;
+        bool automatic = false;
+        QString key;
+        if (!check(QImage(8, 8, QImage::Format_RGB32).save(photo, "PNG") && Sidecar::write(photo, document), "photo saved")) return 1;
+        if (!check(RawSelection::optionsForFile(photo, &automatic, &key).normalizationManifest == current,
+                   "background work takes the current calibration too")) return 1;
+    }
+    {
         // Decoder options: a pinned resource whose bytes changed is dropped, never applied.
         RawSelection::Choice choice = RawSelection::fromRecipe(saved);
         choice.manifestSha256.clear();

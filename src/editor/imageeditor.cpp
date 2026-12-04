@@ -1769,6 +1769,7 @@ void ImageEditor::restoreRecipe(const std::optional<QCborMap> &recipe)
         development.developmentMode = m_denoiseBeforeProfile ? EditRecipe::SignedDevelopment
                                                              : EditRecipe::StandardDevelopment;
     RawSelection::takeLaterLensProfile(development);   // and the lens profile its latest version
+    RawSelection::useCurrentCalibration(development);
     cancelLocalMaskRefinement();
     cancelObjectSelection();
     // The automatic white balance and the development choices are applied by the decoder.
