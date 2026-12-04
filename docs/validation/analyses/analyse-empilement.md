@@ -149,10 +149,7 @@ l'utilisateur.
 Le [banc de définition](../../../tests/stack_detail_audit.py) mesure les mêmes
 zones sur la meilleure vue seule, la pile actuelle et une variante facultative.
 Le [protocole](../../architecture/empilement-et-panorama.md#8-qualification-de-la-définition-76)
-fixe l'échelle physique, la couverture et les prises à comparer. La
-[référence Bayer drizzle](../../../tests/bayer_drizzle.py) et ses
-[neuf cas de parité](../../../tests/fixtures/bayer-drizzle-parity-v1.json)
-fixent les coordonnées et le calcul des poids pour le portage.
+fixe l'échelle physique, la couverture et les prises à comparer.
 
 La [preuve synthétique v1](../raw/stack-detail-synthetic-v001-20261202T124218Z.json)
 vérifie que la chaîne de mesure retrouve la perte de définition imposée au
@@ -256,5 +253,29 @@ conserver la pile RGB. Avant d'exposer l'option, mesurer MTF50 ou FWHM,
 bruit à échelle égale et artefacts face à la meilleure vue et à la
 pile actuelle.
 
-[Banc de couverture](../../../tests/stack_drizzle_coverage.py) ·
 [Preuve JSON](../raw/stack-drizzle-coverage-v001-20261203T192020Z.json)
+
+## 4 décembre 2026 — Résultat de l’essai Bayer drizzle à résolution native (#76)
+
+L’essai a utilisé le même recalage, le même recadrage et les mêmes vues que
+la pile RVB. Les mesures de définition et de bruit portent sur les mêmes
+zones après réouverture des DNG en Rec.2020 linéaire. Les temps comprennent
+le décodage, le recalage et la fusion.
+
+| Boîtier | MTF50, meilleure vue → pile RVB → Bayer ×1 (cycles/pixel) | Bruit d’aplat, RVB → Bayer ×1 | Temps, RVB → Bayer ×1 | Pic de RAM, RVB → Bayer ×1 |
+| --- | ---: | ---: | ---: | ---: |
+| EOS 60D, 5 vues | 0,11125 → 0,10978 → 0,10945 | 0,00476 → 0,00475 | 52,60 → 61,43 s | 1,33 → 1,38 Go |
+| EOS R6 Mark III, 12 vues | 0,21459 → 0,22605 → 0,21218 | 0,00419 → 0,00456 | 103,94 → 184,16 s | 2,33 → 2,46 Go |
+
+Le 60D reçoit en moyenne 9,3 % de contribution Bayer. Son résultat est
+proche de la pile RVB, pour environ 9 s de traitement de plus. Sur le R6
+Mark III, la contribution Bayer atteint 85,3 %, la MTF50 recule de 6,1 %
+et le bruit d’aplat augmente de 8,8 %. La trame périodique de luminance
+diminue, avec davantage de sous-dépassement du bord et de décalage
+rouge–vert sur cette zone. Les deux rafales étaient statiques.
+
+**Décision du 4 décembre.** L’essai Bayer ×1 est abandonné. La pile RVB
+reste la méthode d’empilement. Les mesures sont conservées et la branche
+expérimentale `patch_stack_bayer_drizzle` reste disponible dans l’historique.
+[Preuve 60D](../raw/stack-bayer-drizzle-60d-v001-20261204T095349Z.json) ·
+[Preuve R6 Mark III](../raw/stack-bayer-drizzle-r6iii-v001-20261204T095841Z.json)
