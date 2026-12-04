@@ -126,6 +126,27 @@ code source, comme service commercial ; IPR a son code, que les outils ci-dessus
 Dependabot [suit les versions de vcpkg](https://github.blog/changelog/2025-08-12-dependabot-version-updates-now-support-vcpkg/) ;
 pour le code, CodeQL est gratuit sur un dépôt public. Aucun des deux n'est activé à ce jour.
 
+## Changer de version de LibRaw — 5 décembre 2026
+
+L'étalonnage des boîtiers ne vaut que pour la version exacte de LibRaw qui l'a mesuré : changer l'une sans l'autre rend
+les photos sans étalonnage. Pour passer à une nouvelle version :
+
+1. construire la nouvelle LibRaw à côté de l'ancienne, et `decoderParityProbe` avec chacune ;
+2. comparer avec `python tests/compare_decoders.py AVANT.exe APRES.exe DOSSIER…`, sur tout le corpus, puis avec
+   `--calibrations ANCIEN.json NOUVEAU.json` sur quelques dossiers. Toute valeur qui diffère est nommée ;
+3. si rien ne diffère, changer le commit de vcpkg dans `vcpkg.json` et `.github/actions/setup/action.yml`, et
+   `decoder_version` dans `config/raw-normalization.json`. Sinon, l'étalonnage est à revoir, pas à recopier ;
+4. mettre à jour LibRaw dans le vcpkg de chaque poste qui construit IPR.
+
+Une photo déjà retouchée avec l'étalonnage d'IPR prend celui de l'IPR en cours
+(`RawSelection::useCurrentCalibration`) ; un étalonnage choisi par l'utilisateur reste le sien.
+
+**0.22.2 → 0.22.3.** 3 148 fichiers distincts lus (60D, R6 Mark III, R7) et 263 développés : aucune valeur ne diffère
+([lecture](../validation/raw/libraw-0223-parity-v001-20261204T225500Z.json)). 64 photos développées avec l'étalonnage :
+aucun écart ([étalonnage](../validation/raw/libraw-0223-calibrated-parity-v001-20261204T230500Z.json)). 22 fichiers,
+18 DNG et 4 CR2, sont refusés par les deux. Cette version corrige la lecture de CR3 abîmés et la faille CVE-2026-111272 (Nikon).
+Linux et macOS prennent la LibRaw de leur système, sans cette garantie.
+
 ## Traductions — 3 décembre 2026
 
 La compilation demande le module `LinguistTools` de Qt (`lupdate`, `lrelease`) :
