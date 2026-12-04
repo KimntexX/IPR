@@ -172,3 +172,138 @@ indéterminées y restent identifiées par leur numéro.
 [Cinq vecteurs de parité](../../../tests/fixtures/canon-embedded-lens-parity-v1.json) ·
 [Banc TIFF et XMP](../../../tests/audit_embedded_lens_profile.py) ·
 [Preuve JSON](../raw/canon-embedded-lens-v001-20261203T184626Z.json)
+
+## 4 décembre 2026 — Distorsion Canon embarquée et comparaison Lensfun
+
+### Lecture du CTMD dans les logiciels libres
+
+La revue suit le parcours CR3, la lecture des métadonnées et le point où
+le moteur sélectionne une correction. Le support d'un boîtier, l'identification
+de l'objectif et la lecture d'un modèle optique sont trois capacités distinctes.
+Les liens figent les révisions examinées.
+
+| Projet et licence du code examiné | Lecture du CR3 Canon RF et de la correction |
+| --- | --- |
+| darktable `b06f8be`, GPL-3.0 ou ultérieure | La lecture de corrections par métadonnées couvre notamment Sony, Fujifilm, Olympus et Panasonic. Le module optique propose aussi la base Lensfun. Aucun parcours Canon CTMD 14 dans ces deux points. [Lecture EXIF](https://github.com/darktable-org/darktable/blob/b06f8befdeab32bb9c818df7ef8edb5a69f4c4a4/src/common/exif.cc#L1697) · [Module optique](https://github.com/darktable-org/darktable/blob/b06f8befdeab32bb9c818df7ef8edb5a69f4c4a4/src/iop/lens.cc#L65) |
+| RawTherapee `ed85e66`, GPL-3.0 ou ultérieure pour le moteur | Son lecteur Canon entre dans les CTMD de types 7 à 9 pour les MakerNotes. La sélection des corrections depuis les métadonnées couvre DNG, Sony, Fuji, Olympus et Panasonic. [Lecteur CR3](https://github.com/RawTherapee/RawTherapee/blob/ed85e6628fdc7a7ef305cb8c32c7075f70111abf/rtengine/canon_cr3_decoder.cc#L544) · [Sélection des corrections](https://github.com/RawTherapee/RawTherapee/blob/ed85e6628fdc7a7ef305cb8c32c7075f70111abf/rtengine/lensmetadata.cc#L1002) |
+| ART `ec05f66`, GPL-3.0 ou ultérieure | Le parcours Canon lit les MakerNotes des types 7 et 8. Le moteur de corrections embarquées prend aussi en charge Nikon Z dans cette révision. La formule Nikon est propre à son format. Aucun chemin pour la table Canon de type 14. [Lecteur CR3](https://github.com/artpixls/ART/blob/ec05f66d8b4235dc430a255fceef4a6ae92633a0/src/engine/canon_cr3_decoder.cc#L454) · [Sélection des corrections](https://github.com/artpixls/ART/blob/ec05f66d8b4235dc430a255fceef4a6ae92633a0/src/engine/lensexif.cc#L700) |
+| Exiv2 `95e9f03`, GPL-2.0 ou ultérieure | Le lecteur BMFF décode les blocs TIFF `CMT1` à `CMT4`. La table des MakerNotes Canon expose notamment le modèle du boîtier et de l'objectif. Le parseur BMFF examiné n'a pas de cas CTMD 14. [Lecteur BMFF](https://github.com/Exiv2/exiv2/blob/95e9f03b7ffb95083900a0e19c9bfbb64d4ca29e/src/bmffimage.cpp#L503) · [MakerNotes Canon](https://github.com/Exiv2/exiv2/blob/95e9f03b7ffb95083900a0e19c9bfbb64d4ca29e/src/canonmn_int.cpp) · [Licence](https://github.com/Exiv2/exiv2/blob/95e9f03b7ffb95083900a0e19c9bfbb64d4ca29e/LICENSE.txt) |
+| LibRaw `1ff8b4c`, LGPL-2.1 ou CDDL-1.0 | `parseCR3_CTMD` parcourt la piste mais n'entre dans le contenu que pour les types 7, 8 et 9. Le rappel EXIF associé aux MakerNotes n'expose donc pas le type 14. [Lecteur CR3](https://github.com/LibRaw/LibRaw/blob/1ff8b4c4d8c3f752971b8304cc17ed0b532a276e/src/metadata/cr3_parser.cpp#L246) · [Licences](https://github.com/LibRaw/LibRaw/tree/1ff8b4c4d8c3f752971b8304cc17ed0b532a276e) |
+| rawler et dnglab `6cb849b`, LGPL-2.1 | Le lecteur conserve le contenu brut des enregistrements CTMD bornés, y compris les types inconnus. Le type 14 n'a pas de décodage optique. Le chemin des opcodes DNG ne fournit pas de conversion depuis ce type Canon. [Lecteur CTMD](https://github.com/dnglab/dnglab/blob/6cb849bf1d9210fa9905cd35591538f5f13745b5/rawler/src/decoders/cr3.rs#L676) · [Conversion DNG](https://github.com/dnglab/dnglab/blob/6cb849bf1d9210fa9905cd35591538f5f13745b5/rawler/src/dng/convert.rs#L513) · [Licence](https://github.com/dnglab/dnglab/blob/6cb849bf1d9210fa9905cd35591538f5f13745b5/rawler/Cargo.toml#L7) |
+| ExifTool 13.64 `3d7a053`, termes de Perl (Artistic ou GPL) | Le dictionnaire fournit le nombre de points, les positions, le vignettage et les trois suites Q14 du type 14. Le commentaire laisse la signification des trois suites ouverte. [Table publique `LensCorrectionInfo`](https://github.com/exiftool/exiftool/blob/3d7a0538324e9b04aa8930201b007009491321d2/lib/Image/ExifTool/Canon.pm#L10938) · [Licence](https://github.com/exiftool/exiftool/blob/3d7a0538324e9b04aa8930201b007009491321d2/README#L174) |
+
+### Essais de lecture radiale
+
+Les deux paires TIFF sont celles de la première étude et leurs empreintes sont
+vérifiées avant tout calcul. La sélection utilise uniquement `6V1A0032` à
+24 mm. Les mesures de `6V1A9539` à 105 mm sont calculées ensuite, avec la
+même formule et sans réglage supplémentaire. Ce témoin teste le transfert
+entre les focales du corpus historique, avec un seul boîtier et un seul zoom.
+
+Les **216 hypothèses** combinent trois courbes Q14, trois repères (positions
+en pixels, position 4096 à la demi-diagonale, dernier nœud à la demi-diagonale),
+quatre usages de la courbe (facteur, réciproque, intégrale du facteur et
+intégrale de la réciproque), deux sens de transformation et trois échelles
+(unité, remplissage sans réduction et champ maximal). Le remplissage calcule
+l'échelle maximale qui permet de lire tout le périmètre du rectangle dans les
+pixels source en restant dans le domaine des nœuds. Le XMP fournit uniquement
+un contrôle en pixels. Aucune hypothèse ne récupère ses coefficients ni son zoom.
+
+Sur le jeu de sélection, 209 hypothèses couvrent toutes les correspondances
+et sept exigent une évaluation au-delà des nœuds. Le cas retenu à 24 mm traite
+la troisième courbe comme le facteur réciproque d'une carte source vers sortie.
+Il inverse ensuite cette carte pour échantillonner le RAW, avec le repère
+4096 à la demi-diagonale et une échelle unité. Le seuil fixé pour retenir une
+géométrie était de 3 px au P95 sur les deux focales.
+
+| Comparaison en pixels natifs | 24 mm, sélection (4 021 points) | 105 mm, validation (2 758 points) |
+| --- | ---: | ---: |
+| Hypothèse CTMD figée, P95 absolu | 22,69 px | 142,75 px |
+| Hypothèse CTMD figée, médiane signée prédiction − mesure | −10,26 px | +49,26 px |
+| Modèle publié dans le XMP, P95 absolu | 1,67 px | 1,07 px |
+
+La distorsion, l'échelle et l'aberration latérale restent non qualifiées
+depuis le CTMD. Le vignettage reste la donnée optique identifiée par la
+campagne précédente, avec une calibration spécifique au plein format de ce
+boîtier. Les exports intermédiaires et ceux avec aberration activée, listés
+à la fin de la campagne précédente, restent les témoins utiles à une reprise.
+[Banc Python](../../../tests/audit_embedded_radial.py) ·
+[Preuve JSON](../raw/canon-embedded-radial-v001-20261204T101244Z.json)
+
+### Lensfun XML sans bibliothèque, étude sur le Sigma 70–200 S018
+
+La base Lensfun `698cc51` contient le boîtier EOS R6 Mark III en monture RF
+(facteur de recadrage 1) et le Sigma **Sports 018** en Canon EF. La table de
+montures déclare la compatibilité RF vers EF. L'entrée Sigma possède des
+calibrations `ptlens`, `pa` et TCA `poly3`. La recherche du RF 24–105 mm
+F2.8 L IS USM Z dans les XML de cette révision ne trouve pas d'entrée.
+[Boîtiers et montures Canon](https://github.com/lensfun/lensfun/blob/698cc51ba21a6a5e8c1bee8179b7ce4a5c900364/data/db/mil-canon.xml#L234) ·
+[Calibration Sigma](https://github.com/lensfun/lensfun/blob/698cc51ba21a6a5e8c1bee8179b7ce4a5c900364/data/db/slr-sigma.xml#L4173)
+
+Un import indépendant peut utiliser un lecteur XML Qt, préparer des objets
+optiques exploités par les rééchantillonneurs et appliquer les gains en
+lumière linéaire. Les étapes à couvrir sont les suivantes.
+
+1. Indexer marque, modèle, variantes du nom, monture et facteur de recadrage.
+   Vérifier la compatibilité de l'adaptateur et lever toute ambiguïté avec les
+   autres Sigma 70–200. Conserver l'empreinte et la révision de la base dans
+   la sélection et la clé de cache.
+2. Construire une carte inverse de coordonnées. Les polynômes `poly3`,
+   `poly5` et `ptlens` ont pour variable le rayon dans le repère calibré à
+   la demi-hauteur du format paysage. Les rapports rayon source sur rayon
+   corrigé se lisent `1 − k1 + k1·r²`, `1 + k1·r² + k2·r⁴` et
+   `1 − a − b − c + c·r + b·r² + a·r³` dans le repère de la calibration.
+   Le passage au format enregistré utilise la diagonale, le facteur de
+   recadrage et le rapport de côtés. Il faut aussi reproduire le changement
+   de focale réelle de `poly3` et `ptlens` et distinguer l'agrandissement
+   calculé de la distorsion. Une interpolation le long de la focale précède
+   la construction de la carte.
+   [Repères et transformations](https://github.com/lensfun/lensfun/blob/698cc51ba21a6a5e8c1bee8179b7ce4a5c900364/libs/lensfun/modifier.cpp#L22) ·
+   [Coefficients et échelle](https://github.com/lensfun/lensfun/blob/698cc51ba21a6a5e8c1bee8179b7ce4a5c900364/libs/lensfun/mod-coord.cpp#L37)
+3. Pour `pa`, le coin du format calibré vaut 1. La transmission vaut
+   `1 + k1·r² + k2·r⁴ + k3·r⁶`. Le moteur applique son inverse, après avoir
+   contrôlé qu'elle est positive et finie. L'interpolation porte sur la
+   focale, l'inverse de l'ouverture et l'inverse de la distance. Pour la
+   TCA, composer les cartes rouge et bleue avec la géométrie au moment de
+   l'échantillonnage, en gardant le vert comme référence. En TCA `poly3`,
+   le facteur par canal vaut `v + c·r + b·r²`. Sur le Sigma à 200 mm,
+   les deux facteurs sont constants (`vr`, `vb`).
+   [Interpolation par capture](https://github.com/lensfun/lensfun/blob/698cc51ba21a6a5e8c1bee8179b7ce4a5c900364/libs/lensfun/lens.cpp#L1101) ·
+   [TCA](https://github.com/lensfun/lensfun/blob/698cc51ba21a6a5e8c1bee8179b7ce4a5c900364/libs/lensfun/mod-subpix.cpp#L296)
+4. Garder la base XML identifiable et attribuée à Lensfun. Son régime est
+   CC BY-SA 3.0, distinct de la bibliothèque LGPL-3.0. Si une adaptation de
+   la base est distribuée, conserver l'attribution et les conditions du
+   partage à l'identique. L'essai lit la base à part du dépôt IPR.
+   [Licence du projet et de ses données](https://github.com/lensfun/lensfun/blob/698cc51ba21a6a5e8c1bee8179b7ce4a5c900364/README.md#L30) ·
+   [Texte CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/legalcode)
+
+Le seul témoin Lightroom exploitable ici est la Lune de `6V1A0001`. Les
+deux TIFF 16 bits sont à 200 mm, f/9, ISO 640, avec la même netteté, la même
+balance, le même profil Adobe Standard et la CA désactivée. Le contrôle
+d'empreinte rattache les mesures pixel au relevé LCP précédent. La variante
+Lensfun évalue la carte `ptlens` au même point, puis estime son remplissage
+à partir des bords et des coins, avec la marge Lensfun de 0,1 %. L'essai
+utilise la distance de mesure 1 000 m pour approcher l'infini dans la table
+de vignettage. Aucun réglage n'est ajusté sur Lightroom.
+
+| Effet au centre de la Lune, à environ 32 % du rayon vers le coin | Lightroom LCP | IPR LCP | Prédiction Lensfun |
+| --- | ---: | ---: | ---: |
+| Déplacement radial avec remplissage, relatif au neutre de chaque moteur | +2,037 % | +1,960 % | +2,271 % |
+| Variation de luminance linéarisée du rendu / gain optique calculé | +0,0040 EV | +0,0034 EV | +0,0070 EV |
+
+Lensfun prédit un rayon corrigé de **1 378,57 px**, à **+3,15 px** du TIFF
+Lightroom. Avant remplissage, son déplacement vaut **−0,101 %**. À cet
+endroit, l'agrandissement explique l'essentiel du déplacement visible. Les
+EV Lightroom et IPR sont des mesures de rendu, après courbe de tons. Le gain
+Lensfun est celui du modèle en linéaire et vaut **+0,134 EV au coin**, où
+la photo ne fournit aucune mesure exploitable. Le fond noir et l'aberration
+désactivée limitent le test à une observation de géométrie et de luminance
+au centre de la Lune.
+
+Les données Lensfun constituent une piste de repli pour ce Sigma. Une scène
+avec des lignes vers les bords, un aplat uniforme et des exports isolant
+l'aberration latérale seraient nécessaires pour qualifier les trois
+corrections sur ce couple. Aucun profil de la base examinée ne résout le cas
+du RF 24–105 Z.
+[Banc Python](../../../tests/audit_lensfun_sigma.py) ·
+[Preuve JSON](../raw/lensfun-sigma-v001-20261204T101244Z.json)
