@@ -2,6 +2,7 @@
 #include "ImageCacheController.h"
 #include "StackSession.h"
 #include "controlled_memory.h"
+#include "patience.h"
 #include "stack_fixture.h"
 #include "synthetic_dcp.h"
 
@@ -33,7 +34,7 @@ void check(bool condition, const char *message)
     }
 }
 
-bool waitFor(const std::function<bool()> &done, int milliseconds = 60000)
+bool waitFor(const std::function<bool()> &done, int milliseconds = 60000 * Patience)
 {
     QEventLoop loop;
     QTimer poll;
@@ -242,7 +243,7 @@ void panoramas(const QDir &folder, const std::shared_ptr<CameraProfileEngine::Dc
             StackSession assembling(decoder, empty);
             assembling.setReservationPatience(300);
             assembling.startPanorama(frames(folder, 3));
-            check(waitFor([&] { return !assembling.running(); }, 20000), "without memory a panorama does not wait for ever");
+            check(waitFor([&] { return !assembling.running(); }, 20000 * Patience), "without memory a panorama does not wait for ever");
             check(!assembling.hasResult() && assembling.status().contains(QStringLiteral("Mémoire")), "and says why");
         }
         check(waitFor([&] { return empty->statistics().reservedBytes == 0 && empty->statistics().waitingRequests == 0; }), "and leaves nothing behind");

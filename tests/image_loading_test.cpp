@@ -122,10 +122,11 @@ int main(int argc, char **argv)
                                                  QSize(64, 40), false);
         const auto *proxyBlock = entry.editProxy.linearRgba.block();
         controller.insert(QStringLiteral("before"), std::move(entry));
-        const qsizetype entries = controller.count();
         const auto fromCache = ImageLoading::withoutNetwork(photo, false, {}, QStringLiteral("before"), token(), controller);
+        // Insertions are queued: only a second look, behind the first in that queue, says that it was kept.
+        const auto again = ImageLoading::withoutNetwork(photo, false, {}, QStringLiteral("before"), token(), controller);
         if (!check(fromCache.editProxy.linearRgba.block() == proxyBlock && fromCache.image.isNull() &&
-                       controller.count() == entries,
+                       again.editProxy.linearRgba.block() == proxyBlock,
                    "the cached development is looked at and kept")) return 1;
         const auto fromFile = ImageLoading::withoutNetwork(photo, false, {}, QStringLiteral("not cached"), token(), controller);
         if (!check(!fromFile.editProxy.isNull() && fromFile.image.isNull() && fromFile.error.isEmpty() &&

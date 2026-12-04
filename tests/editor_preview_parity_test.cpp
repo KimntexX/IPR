@@ -9,6 +9,7 @@
 #include "controlled_memory.h"
 #include "imageeditor.h"
 #include "imageprovider.h"
+#include "patience.h"
 
 #include <QCoreApplication>
 #include <QDir>
@@ -51,7 +52,7 @@ bool settled(ImageEditor &editor)
 {
     // A command may schedule its render a moment later: idle twice in a row.
     for (int i = 0; i < 2; ++i) {
-        if (!waitFor([&] { return editor.hasImage() && !editor.embeddedPreview() && !editor.busy(); }, 60000))
+        if (!waitFor([&] { return editor.hasImage() && !editor.embeddedPreview() && !editor.busy(); }, 60000 * Patience))
             return false;
         QEventLoop loop;
         QTimer::singleShot(5, &loop, &QEventLoop::quit);
@@ -85,7 +86,7 @@ QString act(ImageEditor &editor, std::mt19937 &random)
         editor.beginAdjustmentGesture();
         for (int i = 0; i < 3; ++i)
             editor.geometryControls()->setValue(QStringLiteral("rotation"), within(-50, 50) / 10.0);
-        waitFor([&] { return !editor.busy(); }, 20000);
+        waitFor([&] { return !editor.busy(); }, 20000 * Patience);
         editor.endAdjustmentGesture();
         return QStringLiteral("rotation drag");
     }
@@ -169,7 +170,7 @@ bool session(const QString &photo, unsigned seed)
             for (int i = 0; i < ActionsPerStop; ++i) {
                 done.append(act(editor, random));
                 // Some renders run to their end between two commands, others are overtaken.
-                if (random() % 3 == 0) waitFor([&] { return !editor.busy(); }, 20000);
+                if (random() % 3 == 0) waitFor([&] { return !editor.busy(); }, 20000 * Patience);
             }
             if (!check(settled(editor), name + QStringLiteral(": settled"))) return false;
             editor.saveCurrentAdjustments();
@@ -211,19 +212,20 @@ bool previewsFollowTheHand(const QString &photo)
         editor.beginAdjustmentGesture();
         int moves = 0;
         QEventLoop loop;
+        constexpr int steps = 400 * Patience;
         QTimer hand;
         QObject::connect(&hand, &QTimer::timeout, &loop, [&] {
-            editor.setAdjustment(name, from + (to - from) * moves / 400.0);
+            editor.setAdjustment(name, from + (to - from) * moves / double(steps));
             *light = *light || editor.tonePreviewActive();
-            // Slow machines have the time they need: until three previews came, or 30 s.
-            if (++moves >= 400 || previews >= 3) loop.quit();
+            // Slow machines have the time they need: until three previews came, or 30 s (more under the sanitizers).
+            if (++moves >= steps || previews >= 3) loop.quit();
         });
         hand.start(5);
-        QTimer::singleShot(30000, &loop, &QEventLoop::quit);
+        QTimer::singleShot(30000 * Patience, &loop, &QEventLoop::quit);
         loop.exec();
         hand.stop();
-        if (moves >= 400)   // the hand now rests at the end, the gesture still open
-            waitFor([&] { return previews >= 3; }, 30000);
+        if (moves >= steps)   // the hand now rests at the end, the gesture still open
+            waitFor([&] { return previews >= 3; }, 30000 * Patience);
         const int during = previews;
         editor.endAdjustmentGesture();
         QObject::disconnect(connection);
