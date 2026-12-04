@@ -1,0 +1,356 @@
+{
+    "campaign": "edit-latency",
+    "created_utc": "2026-12-04T10:04:39Z",
+    "data_version": "v002",
+    "method": "Twelve steps of a slider in the editor, each waiting for its preview, the 80 ms grouping of the gestures included; the display itself is not. Median of the steps after the first. Release: from the end of the gesture to the final preview. Each level of settings adds to the previous one. Continuous: a new value every 8 ms for two seconds, without a pause.",
+    "photos": [
+        {
+            "levels": [
+                {
+                    "contrast_continuous": {
+                        "exact_size_lost": 0,
+                        "final_preview_after_release_ms": 361.5186,
+                        "interface_worst_gap_ms": 24.6706,
+                        "longest_wait_ms": 111.8873,
+                        "move_handling_median_ms": 0.002,
+                        "move_handling_worst_ms": 0.5659,
+                        "previews_per_second": 19
+                    },
+                    "exposure": {
+                        "first_step_ms": 89.6518,
+                        "median_step_ms": 66.9345,
+                        "release_ms": 331.0348,
+                        "worst_step_ms": 75.7797
+                    },
+                    "exposure_by_mouse": {
+                        "exact_size_lost": 0,
+                        "final_preview_after_release_ms": 281.9763,
+                        "interface_worst_gap_ms": 23.3783,
+                        "longest_wait_ms": 104.8509,
+                        "move_handling_median_ms": 0.3646,
+                        "move_handling_worst_ms": 1.3521,
+                        "previews_per_second": 14
+                    },
+                    "exposure_continuous": {
+                        "exact_size_lost": 0,
+                        "final_preview_after_release_ms": 308.3282,
+                        "interface_worst_gap_ms": 21.8393,
+                        "longest_wait_ms": 95.7374,
+                        "move_handling_median_ms": 0.1888,
+                        "move_handling_worst_ms": 0.4765,
+                        "previews_per_second": 15
+                    },
+                    "rotation": {
+                        "first_step_ms": 54.3118,
+                        "median_step_ms": 36.083,
+                        "release_ms": 315.8822,
+                        "worst_step_ms": 62.9762
+                    },
+                    "settings": "none"
+                },
+                {
+                    "contrast_continuous": {
+                        "exact_size_lost": 0,
+                        "final_preview_after_release_ms": 573.5211,
+                        "interface_worst_gap_ms": 29.1553,
+                        "longest_wait_ms": 167.9354,
+                        "move_handling_median_ms": 0.0019,
+                        "move_handling_worst_ms": 0.4433,
+                        "previews_per_second": 10.5
+                    },
+                    "exposure": {
+                        "first_step_ms": 135.4001,
+                        "median_step_ms": 115.715,
+                        "release_ms": 514.5915,
+                        "worst_step_ms": 134.561
+                    },
+                    "exposure_by_mouse": {
+                        "exact_size_lost": 0,
+                        "final_preview_after_release_ms": 571.7663,
+                        "interface_worst_gap_ms": 49.816,
+                        "longest_wait_ms": 218.29780000000005,
+                        "move_handling_median_ms": 0.3343,
+                        "move_handling_worst_ms": 0.9352,
+                        "previews_per_second": 7
+                    },
+                    "exposure_continuous": {
+                        "exact_size_lost": 0,
+                        "final_preview_after_release_ms": 632.6366,
+                        "interface_worst_gap_ms": 35.5369,
+                        "longest_wait_ms": 158.0028,
+                        "move_handling_median_ms": 0.1803,
+                        "move_handling_worst_ms": 0.5036,
+                        "previews_per_second": 8.5
+                    },
+                    "rotation": {
+                        "first_step_ms": 168.7767,
+                        "median_step_ms": 111.0117,
+                        "release_ms": 638.353,
+                        "worst_step_ms": 119.4456
+                    },
+                    "settings": "tones_and_colour"
+                },
+                {
+                    "contrast_continuous": {
+                        "exact_size_lost": 0,
+                        "final_preview_after_release_ms": 904.3782,
+                        "interface_worst_gap_ms": 33.7029,
+                        "longest_wait_ms": 198.9796,
+                        "move_handling_median_ms": 0.0021,
+                        "move_handling_worst_ms": 0.4546,
+                        "previews_per_second": 6.5
+                    },
+                    "exposure": {
+                        "first_step_ms": 215.6793,
+                        "median_step_ms": 163.1253,
+                        "release_ms": 610.34,
+                        "worst_step_ms": 187.0868
+                    },
+                    "exposure_by_mouse": {
+                        "exact_size_lost": 0,
+                        "final_preview_after_release_ms": 698.9402,
+                        "interface_worst_gap_ms": 40.9872,
+                        "longest_wait_ms": 174.69680000000017,
+                        "move_handling_median_ms": 0.3165,
+                        "move_handling_worst_ms": 0.7474,
+                        "previews_per_second": 6
+                    },
+                    "exposure_continuous": {
+                        "exact_size_lost": 0,
+                        "final_preview_after_release_ms": 661.4781,
+                        "interface_worst_gap_ms": 25.7584,
+                        "longest_wait_ms": 319.61159999999995,
+                        "move_handling_median_ms": 0.1904,
+                        "move_handling_worst_ms": 0.5117,
+                        "previews_per_second": 5.5
+                    },
+                    "rotation": {
+                        "first_step_ms": 210.0872,
+                        "median_step_ms": 153.0903,
+                        "release_ms": 730.2923,
+                        "worst_step_ms": 166.0947
+                    },
+                    "settings": "clarity_and_sharpening"
+                },
+                {
+                    "contrast_continuous": {
+                        "exact_size_lost": 0,
+                        "final_preview_after_release_ms": 1186.7894,
+                        "interface_worst_gap_ms": 32.3043,
+                        "longest_wait_ms": 297.6809,
+                        "move_handling_median_ms": 0.0023,
+                        "move_handling_worst_ms": 0.4073,
+                        "previews_per_second": 4
+                    },
+                    "exposure": {
+                        "first_step_ms": 277.7383,
+                        "median_step_ms": 234.2692,
+                        "release_ms": 1077.7569,
+                        "worst_step_ms": 260.4594
+                    },
+                    "exposure_by_mouse": {
+                        "exact_size_lost": 0,
+                        "final_preview_after_release_ms": 1160.4335,
+                        "interface_worst_gap_ms": 26.7412,
+                        "longest_wait_ms": 557.7519,
+                        "move_handling_median_ms": 0.2952,
+                        "move_handling_worst_ms": 1.055,
+                        "previews_per_second": 3
+                    },
+                    "exposure_continuous": {
+                        "exact_size_lost": 0,
+                        "final_preview_after_release_ms": 1240.8167,
+                        "interface_worst_gap_ms": 29.9651,
+                        "longest_wait_ms": 480.66679999999997,
+                        "move_handling_median_ms": 0.1892,
+                        "move_handling_worst_ms": 0.5771,
+                        "previews_per_second": 3.5
+                    },
+                    "rotation": {
+                        "first_step_ms": 288.0978,
+                        "median_step_ms": 219.705,
+                        "release_ms": 1208.3755,
+                        "worst_step_ms": 246.186
+                    },
+                    "settings": "noise_reduction"
+                }
+            ],
+            "photo": "6V1A0032.CR3"
+        },
+        {
+            "levels": [
+                {
+                    "contrast_continuous": {
+                        "exact_size_lost": 0,
+                        "final_preview_after_release_ms": 348.6497,
+                        "interface_worst_gap_ms": 23.5355,
+                        "longest_wait_ms": 106.4547,
+                        "move_handling_median_ms": 0.0019,
+                        "move_handling_worst_ms": 0.5919,
+                        "previews_per_second": 20.5
+                    },
+                    "exposure": {
+                        "first_step_ms": 82.8824,
+                        "median_step_ms": 63.9129,
+                        "release_ms": 334.516,
+                        "worst_step_ms": 76.0355
+                    },
+                    "exposure_by_mouse": {
+                        "exact_size_lost": 0,
+                        "final_preview_after_release_ms": 297.4526,
+                        "interface_worst_gap_ms": 21.6087,
+                        "longest_wait_ms": 115.98149999999998,
+                        "move_handling_median_ms": 0.3583,
+                        "move_handling_worst_ms": 0.8804,
+                        "previews_per_second": 15
+                    },
+                    "exposure_continuous": {
+                        "exact_size_lost": 0,
+                        "final_preview_after_release_ms": 259.8795,
+                        "interface_worst_gap_ms": 22.1837,
+                        "longest_wait_ms": 121.85400000000004,
+                        "move_handling_median_ms": 0.1831,
+                        "move_handling_worst_ms": 0.461,
+                        "previews_per_second": 14.5
+                    },
+                    "rotation": {
+                        "first_step_ms": 75.1503,
+                        "median_step_ms": 46.454,
+                        "release_ms": 373.3263,
+                        "worst_step_ms": 72.8166
+                    },
+                    "settings": "none"
+                },
+                {
+                    "contrast_continuous": {
+                        "exact_size_lost": 0,
+                        "final_preview_after_release_ms": 550.3443,
+                        "interface_worst_gap_ms": 27.7903,
+                        "longest_wait_ms": 185.97,
+                        "move_handling_median_ms": 0.002,
+                        "move_handling_worst_ms": 0.4454,
+                        "previews_per_second": 11
+                    },
+                    "exposure": {
+                        "first_step_ms": 118.6205,
+                        "median_step_ms": 102.6404,
+                        "release_ms": 430.9178,
+                        "worst_step_ms": 123.5629
+                    },
+                    "exposure_by_mouse": {
+                        "exact_size_lost": 0,
+                        "final_preview_after_release_ms": 600.8612,
+                        "interface_worst_gap_ms": 32.3186,
+                        "longest_wait_ms": 122.74629999999979,
+                        "move_handling_median_ms": 0.3328,
+                        "move_handling_worst_ms": 0.9633,
+                        "previews_per_second": 9.5
+                    },
+                    "exposure_continuous": {
+                        "exact_size_lost": 0,
+                        "final_preview_after_release_ms": 631.3549,
+                        "interface_worst_gap_ms": 28.5181,
+                        "longest_wait_ms": 217.2758,
+                        "move_handling_median_ms": 0.1981,
+                        "move_handling_worst_ms": 0.57,
+                        "previews_per_second": 8.5
+                    },
+                    "rotation": {
+                        "first_step_ms": 165.2827,
+                        "median_step_ms": 99.0412,
+                        "release_ms": 556.2733,
+                        "worst_step_ms": 110.664
+                    },
+                    "settings": "tones_and_colour"
+                },
+                {
+                    "contrast_continuous": {
+                        "exact_size_lost": 0,
+                        "final_preview_after_release_ms": 596.181,
+                        "interface_worst_gap_ms": 24.4614,
+                        "longest_wait_ms": 174.2447,
+                        "move_handling_median_ms": 0.0019,
+                        "move_handling_worst_ms": 0.5029,
+                        "previews_per_second": 7.5
+                    },
+                    "exposure": {
+                        "first_step_ms": 179.5507,
+                        "median_step_ms": 159.9715,
+                        "release_ms": 591.1358,
+                        "worst_step_ms": 206.0613
+                    },
+                    "exposure_by_mouse": {
+                        "exact_size_lost": 0,
+                        "final_preview_after_release_ms": 584.5441,
+                        "interface_worst_gap_ms": 24.5498,
+                        "longest_wait_ms": 299.40529999999995,
+                        "move_handling_median_ms": 0.1227,
+                        "move_handling_worst_ms": 0.8106,
+                        "previews_per_second": 6
+                    },
+                    "exposure_continuous": {
+                        "exact_size_lost": 0,
+                        "final_preview_after_release_ms": 819.436,
+                        "interface_worst_gap_ms": 22.8948,
+                        "longest_wait_ms": 183.7578,
+                        "move_handling_median_ms": 0.1845,
+                        "move_handling_worst_ms": 0.4694,
+                        "previews_per_second": 6
+                    },
+                    "rotation": {
+                        "first_step_ms": 199.854,
+                        "median_step_ms": 135.9327,
+                        "release_ms": 735.1588,
+                        "worst_step_ms": 151.5361
+                    },
+                    "settings": "clarity_and_sharpening"
+                },
+                {
+                    "contrast_continuous": {
+                        "exact_size_lost": 0,
+                        "final_preview_after_release_ms": 1053.8266,
+                        "interface_worst_gap_ms": 23.9022,
+                        "longest_wait_ms": 257.7989,
+                        "move_handling_median_ms": 0.002,
+                        "move_handling_worst_ms": 0.3979,
+                        "previews_per_second": 5
+                    },
+                    "exposure": {
+                        "first_step_ms": 234.3609,
+                        "median_step_ms": 223.0483,
+                        "release_ms": 980.4809,
+                        "worst_step_ms": 247.9207
+                    },
+                    "exposure_by_mouse": {
+                        "exact_size_lost": 0,
+                        "final_preview_after_release_ms": 968.6014,
+                        "interface_worst_gap_ms": 24.6812,
+                        "longest_wait_ms": 417.5308,
+                        "move_handling_median_ms": 0.125,
+                        "move_handling_worst_ms": 0.788,
+                        "previews_per_second": 4
+                    },
+                    "exposure_continuous": {
+                        "exact_size_lost": 0,
+                        "final_preview_after_release_ms": 1042.9624,
+                        "interface_worst_gap_ms": 26.4262,
+                        "longest_wait_ms": 245.7478,
+                        "move_handling_median_ms": 0.1851,
+                        "move_handling_worst_ms": 0.4909,
+                        "previews_per_second": 4.5
+                    },
+                    "rotation": {
+                        "first_step_ms": 249.9592,
+                        "median_step_ms": 196.3788,
+                        "release_ms": 1093.208,
+                        "worst_step_ms": 234.2655
+                    },
+                    "settings": "noise_reduction"
+                }
+            ],
+            "photo": "IMG_4345.CR2"
+        }
+    ],
+    "schema_version": 1,
+    "threads": 20
+}

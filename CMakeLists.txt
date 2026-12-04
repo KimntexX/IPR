@@ -536,6 +536,7 @@ if(BUILD_TESTING AND IPR_ENABLE_LIBRAW AND LIBRAW_INCLUDE_DIR AND LIBRAW_LIBRARY
     # A slider step to its preview, in the real editor (manual, not in CTest).
     add_executable(editLatencyProbe EXCLUDE_FROM_ALL tests/edit_latency_probe.cpp)
     target_link_libraries(editLatencyProbe PRIVATE iprEngine)
+    qt_add_resources(editLatencyProbe ipr_latency_probe_qml PREFIX "/IPR" FILES ${IPR_QML_FILES})
     # Adaptive preview, step 1: cost of the zoom's full-resolution render (manual, not in CTest).
     add_executable(detailRenderProbe EXCLUDE_FROM_ALL tests/detail_render_probe.cpp)
     target_link_libraries(detailRenderProbe PRIVATE iprEngine)

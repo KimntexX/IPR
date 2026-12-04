@@ -137,3 +137,32 @@ aussi la passe poignées, annulation/rétablissement, réouverture et export apr
 transformation (« ok, tout est bon »). Aucun chronométrage ou corpus nouveau
 n’est attribué à cette confirmation. La CI de livraison est encore en cours
 lors de cette mise à jour ; le tag reste en attente.
+
+## 4 décembre 2026 — Les aperçus suivent la main
+
+L'utilisateur trouvait que les curseurs n'étaient pas fluides. Deux défauts empêchaient tout aperçu pendant un
+glissement continu :
+
+- chaque mouvement de la souris relançait une attente de 80 ms, et aucun rendu ne partait tant que la main bougeait ;
+- un aperçu terminé pendant que la main continuait était jeté, car il n'était plus le dernier demandé.
+
+Pendant un geste, le premier rendu part maintenant tout de suite, le suivant dès que celui-ci finit, et chacun s'affiche. Pour
+les tons et la couleur, il se calcule sur l'image de 1 024 pixels déjà utilisée par la rotation, sans le débruitage de luminance, la
+netteté ni le grain, qui ne s'y voient pas (environ 1 niveau d'écart sur 255). Le relâchement rend l'aperçu exact. Les curseurs de
+détail gardent l'aperçu complet. La vue ne change plus de méthode de réduction pendant un chargement, ce qui faisait scintiller l'image.
+
+Glissement de l'exposition à la souris pendant deux secondes, une position toutes les 8 ms, dans la fenêtre complète d'IPR sans
+affichage réel. Aperçus par seconde, puis plus longue attente entre deux :
+
+| Réglages déjà posés | Avant | R6 Mark III | Attente | 60D | Attente |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Aucun | 0 | 14,0 | 105 ms | 15,0 | 116 ms |
+| Tons et couleur | 0 | 7,0 | 218 ms | 9,5 | 123 ms |
+| Avec clarté et netteté | 0 | 6,0 | 175 ms | 6,0 | 299 ms |
+| Avec réduction du bruit | 0 | 3,0 | 558 ms | 4,0 | 418 ms |
+
+La valeur « avant » vient du même glissement sur le CR3, mesuré sur `dev` sans preuve versionnée. Codex travaillait sur la même
+machine pendant la mesure finale. **L'utilisateur a essayé le résultat et l'a accepté le 4 décembre 2026.**
+
+Tests : `previewsFollowTheHand` dans `editorPreviewParityTests`. Preuve : [JSON](../raw/edit-latency-v002-20261204T100225Z.json), outil
+`editLatencyProbe`.

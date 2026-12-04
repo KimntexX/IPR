@@ -129,7 +129,9 @@ class ImageEditor final : public QObject, private PanelHost
     Q_PROPERTY(QString statusMessage READ statusMessage NOTIFY statusMessageChanged)
     Q_PROPERTY(bool hasImage READ hasImage NOTIFY hasImageChanged)
     Q_PROPERTY(bool busy READ busy NOTIFY busyChanged)
-    Q_PROPERTY(bool geometryPreviewActive READ geometryPreviewActive NOTIFY geometryPreviewChanged)
+    // Gestures whose previews are computed on fewer pixels, until the release: geometry, tones and colour.
+    Q_PROPERTY(bool geometryPreviewActive READ geometryPreviewActive NOTIFY lightPreviewChanged)
+    Q_PROPERTY(bool tonePreviewActive READ tonePreviewActive NOTIFY lightPreviewChanged)
     Q_PROPERTY(QString imageInfo READ imageInfo NOTIFY imageInfoChanged)
     Q_PROPERTY(QVariantMap imageDetails READ imageDetails NOTIFY imageInfoChanged)
     Q_PROPERTY(int imageRating READ imageRating NOTIFY imageInfoChanged)
@@ -239,6 +241,7 @@ public:
     bool hasImage() const;
     bool busy() const;
     bool geometryPreviewActive() const { return m_geometryGesture; }
+    bool tonePreviewActive() const { return m_toneGesture; }
     QString imageInfo() const;
     QVariantMap imageDetails() const;
     int imageRating() const;
@@ -420,7 +423,7 @@ signals:
     void errorReported(const QString &message);
     void hasImageChanged();
     void busyChanged();
-    void geometryPreviewChanged();
+    void lightPreviewChanged();
     void imageInfoChanged();
     void histogramChanged();
     void decodedImageCacheChanged();
@@ -562,6 +565,13 @@ private:
     void adoptInstalledNeuralModel();
     bool m_neuralModelUpdated = false;     // until the development reports it
     bool m_geometryGesture = false;
+    bool m_toneGesture = false;               // tones or colour, on the same light proxy
+    std::optional<Settings> m_gestureStart;   // the recipe when the gesture began
+    quint64 m_renderGeneration = 0;           // the source the running render works on
+    bool lightPreview() const { return m_geometryGesture || m_toneGesture; }
+    bool gestureSparesDetail() const;
+    void scheduleSoon();
+    void leaveLightPreview();
     RawDevelopment m_appliedRawDevelopment;
     bool m_appliedAutomaticWhiteBalance = false;
     std::shared_ptr<RawDecoder::DcpSource> m_dcpSource;

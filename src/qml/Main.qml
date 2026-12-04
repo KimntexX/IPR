@@ -246,6 +246,7 @@ ApplicationWindow {
                 height: implicitHeight
                 busy: imageEditor.busy
                 geometryPreview: imageEditor.geometryPreviewActive
+                tonePreview: imageEditor.tonePreviewActive
                 embeddedPreview: imageEditor.hasImage && imageEditor.embeddedPreview
                 detail: imageEditor.statusMessage
             }

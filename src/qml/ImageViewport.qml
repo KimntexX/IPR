@@ -63,7 +63,9 @@ Item {
     readonly property real zoomScale: fitMode ? fitScale : manualScale
     readonly property real imageLeft: (width - previewWidth * zoomScale) / 2 + offsetX
     readonly property real imageTop: (height - previewHeight * zoomScale) / 2 + offsetY
-    readonly property bool imageReady: hasImage && canvas.status === Image.Ready
+    // Ready too while a newer preview of the same photo loads: the former stays on screen.
+    readonly property bool imageReady: hasImage
+        && (canvas.status === Image.Ready || (canvas.status === Image.Loading && canvas.readyKey === imageKey))
         && previewWidth > 0 && previewHeight > 0 && width > 0 && height > 0
     readonly property bool canPan: imageReady && (canvas.width > width || canvas.height > height)
     readonly property bool comparisonReady: imageReady && originalCanvas.status === Image.Ready
@@ -307,7 +309,9 @@ Item {
             mipmap: true
             visible: root.hasImage && !fitCanvas.shown
             fillMode: Image.PreserveAspectFit
+            property var readyKey: null   // the photo it last showed
             onStatusChanged: if (status === Image.Ready) {
+                readyKey = root.imageKey
                 root.previewWidth = sourceSize.width
                 root.previewHeight = sourceSize.height
                 root.clampPan()
@@ -358,8 +362,16 @@ Item {
         Image {
             id: fitCanvas
             objectName: "fitViewportImage"
-            readonly property bool shown: root.exactFit && status === Image.Ready
-                && sourceSize.width === root.fitPixels.width && sourceSize.height === root.fitPixels.height
+            // It keeps its place while the next preview loads: giving way to the quicker reduction
+            // each time made the picture shimmer during a drag.
+            property size readyPixels: Qt.size(0, 0)
+            property var readyKey: null
+            readonly property bool shown: root.exactFit && readyPixels === root.fitPixels
+                && (status === Image.Ready || (status === Image.Loading && readyKey === root.imageKey))
+            onStatusChanged: if (status === Image.Ready) {
+                readyPixels = sourceSize
+                readyKey = root.imageKey
+            }
             x: Math.round(canvas.x * root.devicePixelRatio) / root.devicePixelRatio
             y: Math.round(canvas.y * root.devicePixelRatio) / root.devicePixelRatio
             width: root.fitPixels.width / root.devicePixelRatio
