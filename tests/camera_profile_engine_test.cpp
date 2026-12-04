@@ -614,6 +614,10 @@ int main(int argc, char **argv)
                    found("EF-S18-55mm f/3.5-5.6 IS STM").isEmpty(), "a lens without a profile has none") ||
             !check(writeFile(telephoto, lcpOf("EF-S55-250mm f/4-5.6 IS STM", "-15876543488", "1200841162752")) &&
                    found("EF-S55-250mm f/4-5.6 IS STM") == telephoto, "the telephoto's profile is found") ||
+            // One range written in several ways, and a teleconverter's rounded one.
+            !check(found("EF-S55-250mm f/4.0-5.6 IS STM") == telephoto && found("EF-S55.0-250.0mm f/4-5.6 IS STM") == telephoto &&
+                   found("EF-S55-254mm f/4-5.6 IS STM") == telephoto && found("EF-S55-300mm f/4-5.6 IS STM").isEmpty() &&
+                   found("EF-S55-250mm f/4.5-5.6 IS STM").isEmpty(), "the same numbers, however written") ||
             !check(writeFile(telephoto, lcpOf("EF-S55-250mm f/4-5.6 IS STM", "nan", "-1")) &&
                    found("EF-S55-250mm f/4-5.6 IS STM").isEmpty(), "a coefficient that is not a number is refused")) return 1;
     }
@@ -1059,10 +1063,10 @@ int main(int argc, char **argv)
                           "<rdf:Description>"
                           "<crs:PerspectiveModel>"
                           "<crs:ChromaticRedGreenModel>"
-                          "<crs:RadialDistortParam1>0.75</crs:RadialDistortParam1>"
+                          "<crs:RadialDistortParam1>0.5</crs:RadialDistortParam1>"
                           "</crs:ChromaticRedGreenModel>"
                           "<crs:ChromaticBlueGreenModel>"
-                          "<crs:RadialDistortParam1>-0.75</crs:RadialDistortParam1>"
+                          "<crs:RadialDistortParam1>-0.5</crs:RadialDistortParam1>"
                           "</crs:ChromaticBlueGreenModel>"
                           "</crs:PerspectiveModel>"
                           "</rdf:Description></rdf:RDF>");
@@ -1090,6 +1094,46 @@ int main(int argc, char **argv)
                     {false, true}, &applied) && applied.chromaticAberration && !applied.geometry &&
                     !applied.vignetting && imagetest::distance(caOnly, originalChannels) > 0.001,
                "CA toggle works independently from lens correction")) return 1;
+    {
+        // Adobe's way of writing infinity: the far model serves, where none was chosen and IPR crashed.
+        const auto measured = [](const char *distance, const char *radial) {
+            return QByteArrayLiteral("<rdf:Description crs:Lens=\"Far\" crs:FocalLength=\"50\" crs:ApertureValue=\"4\" crs:FocusDistance=\"") + distance +
+                   "\"><crs:PerspectiveModel><crs:GeometryModel crs:RadialDistortParam1=\"" + radial + "\"/></crs:PerspectiveModel></rdf:Description>";
+        };
+        const auto rendered = [&](const char *name, const QByteArray &entries) {
+            const QString path = QDir(lcpDirectory).filePath(QString::fromLatin1(name));
+            writeFile(path, QByteArrayLiteral("<rdf:RDF xmlns:rdf=\"http://www.w3.org/1999/02/22-rdf-syntax-ns#\" "
+                                              "xmlns:crs=\"http://ns.adobe.com/camera-raw-settings/1.0/\">") + entries + "</rdf:RDF>");
+            ipr::Image image = originalChannels.clone();
+            CameraProfileEngine::CaptureSettings wide;
+            wide.focalLengthMm = 50;
+            wide.aperture = 4;
+            CameraProfileEngine::LcpApplied any;
+            return CameraProfileEngine::applyLcp(path, image, wide, &error, {true, true}, &any) && any.geometry ? std::move(image) : ipr::Image();
+        };
+        const ipr::Image infinite = rendered("infinite.lcp", measured("1", "0.3") + measured("inf", "-0.1") + measured("inf", "-0.1"));
+        const ipr::Image far = rendered("far.lcp", measured("1", "0.3") + measured("10000", "-0.1") + measured("10000", "-0.1"));
+        const ipr::Image nothing = rendered("nothing.lcp", measured("nan", "-0.1") + measured("nan", "-0.1"));
+        if (!check(!infinite.empty() && !far.empty() && !nothing.empty() && imagetest::distance(infinite, far) == 0.0, "infinity is a distance")) return 1;
+    }
+    {
+        // Numbers, but no correction: the photo would fold, and it is left as it is.
+        CameraProfileEngine::LcpApplied nothing;
+        for (const char *folding : {"1e40", "-1e40", "-40"}) {
+            const QString path = QDir(lcpDirectory).filePath(QStringLiteral("folding%1.lcp").arg(QLatin1String(folding)));
+            QByteArray folded = lcp;
+            folded.replace("crs:RadialDistortParam1=\"0.25\"", QByteArray("crs:RadialDistortParam1=\"") + folding + '"');
+            folded.replace("crs:RadialDistortParam1=\"0.35\"", QByteArray("crs:RadialDistortParam1=\"") + folding + '"');
+            folded.replace("crs:RadialDistortParam1=\"0.5\"", QByteArray("crs:RadialDistortParam1=\"") + folding + '"');
+            folded.replace("crs:RadialDistortParam1=\"-0.5\"", QByteArray("crs:RadialDistortParam1=\"") + folding + '"');
+            folded.replace("<crs:VignetteModel crs:VignetteModelParam1=\"-2\" crs:VignetteModelParam2=\"0\" crs:VignetteModelParam3=\"0\"/>", "");
+            folded.replace("<crs:VignetteModel crs:VignetteModelParam1=\"-2\"/>", "");
+            ipr::Image image = originalChannels.clone();
+            if (!check(writeFile(path, folded) && CameraProfileEngine::applyLcp(path, image, capture, &error, {true, true}, &nothing) &&
+                       !nothing.geometry && !nothing.chromaticAberration && nothing.zoom == 1.0 && imagetest::distance(image, originalChannels) < 1e-5,
+                       "a model that folds the photo is not applied, and says so")) return 1;
+        }
+    }
     ipr::Image lensOnly = originalChannels.clone();
     if (!check(CameraProfileEngine::applyLcp(lcpPath, lensOnly, capture, &error,
                     {true, false}, &applied) && !applied.chromaticAberration &&

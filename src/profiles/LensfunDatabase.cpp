@@ -169,11 +169,18 @@ bool install(const Release &release, const std::vector<QByteArray> &contents, QS
     if (!write(CompleteMark, mark.toUtf8()))
         return fail(refused);
     const QString target = QDir(place).filePath(release.commit);
-    if (QFileInfo::exists(target) && !QDir(target).removeRecursively())
+    // The one in place serves until the new one is: it only steps aside, and comes back if that fails.
+    const QString aside = target + QStringLiteral(".old");
+    QDir(aside).removeRecursively();
+    const bool replaced = QFileInfo::exists(target);
+    if (replaced && !QDir().rename(target, aside))
         return fail(refused);
-    if (!QDir().rename(staged.path(), target))
+    if (!QDir().rename(staged.path(), target)) {
+        if (replaced) QDir().rename(aside, target);
         return fail(refused);
+    }
     staged.setAutoRemove(false);
+    QDir(aside).removeRecursively();
     // The former releases have served.
     for (const QFileInfo &other : QDir(place).entryInfoList(QDir::Dirs | QDir::NoDotAndDotDot))
         if (other.fileName() != release.commit && hexadecimal(other.fileName(), 40))

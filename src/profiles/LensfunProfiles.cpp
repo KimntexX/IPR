@@ -20,6 +20,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <optional>
 #include <vector>
 
 namespace LensfunProfiles {
@@ -29,6 +30,7 @@ using namespace LensfunCalibration;
 
 const QString Suffix = QStringLiteral(".lensfun");
 constexpr qint64 LargestProfile = 4 * 1024 * 1024;
+constexpr double FullFrameDiagonal = 43.26661530556787;   // mm
 
 QByteArray readFile(const QString &path, qint64 largest)
 {
@@ -106,7 +108,9 @@ QString fileNameOf(const Match &found, const QByteArray &contents)
     return QStringLiteral("%1 (%2)").arg(name.simplified().left(120).trimmed(), digest) + Suffix;
 }
 
-QString writeProfile(const QDir &databaseFolder, const QString &cameraMake, const QString &cameraModel,
+// Empty for a lens the database does not know; nothing when it could not be read or written, which another
+// try may do.
+std::optional<QString> writeProfile(const QDir &databaseFolder, const QString &cameraMake, const QString &cameraModel,
                      const QString &lensMake, const QString &lensModel)
 {
     Database database;
@@ -115,7 +119,7 @@ QString writeProfile(const QDir &databaseFolder, const QString &cameraMake, cons
         read(readFile(databaseFolder.filePath(files[i]), LensfunDatabase::LargestFile), i, database);
     const Match found = match(database, cameraMake, cameraModel, lensMake, lensModel);
     if (const Lens lens = combined(found.lenses); !found || !lens.rectilinear || lens.groups.empty())
-        return {};
+        return QString();
     const QByteArray contents = extract(database, found, databaseFolder, files);
     const QDir folder(LensfunDatabase::profileFolder());
     if (contents.isEmpty() || !QDir().mkpath(folder.path()))
@@ -124,7 +128,9 @@ QString writeProfile(const QDir &databaseFolder, const QString &cameraMake, cons
     if (readFile(path, LargestProfile) == contents)
         return path;
     QSaveFile file(path);
-    return file.open(QIODevice::WriteOnly) && file.write(contents) == contents.size() && file.commit() ? path : QString();
+    if (!file.open(QIODevice::WriteOnly) || file.write(contents) != contents.size() || !file.commit())
+        return {};
+    return path;
 }
 
 bool load(const QString &path, Database &database)
@@ -175,9 +181,10 @@ QString profileFor(const QString &cameraMake, const QString &cameraModel,
     QMutexLocker locker(&mutex);
     if (const auto found = known.constFind(key); found != known.constEnd() && (found->isEmpty() || QFile::exists(*found)))
         return *found;
-    const QString path = writeProfile(QDir(folder), cameraMake, cameraModel, lensMake, lensModel);
-    known.insert(key, path);
-    return path;
+    const std::optional<QString> path = writeProfile(QDir(folder), cameraMake, cameraModel, lensMake, lensModel);
+    if (path)
+        known.insert(key, *path);
+    return path.value_or(QString());
 }
 
 bool isProfile(const QString &path) { return path.endsWith(Suffix, Qt::CaseInsensitive); }
@@ -204,7 +211,15 @@ bool apply(const QString &path, ipr::Image &linearRgb, const CameraProfileEngine
     std::vector<const Lens *> entries;
     for (const Lens &lens : database.lenses)
         entries.push_back(&lens);
-    const Optics optics(combined(entries), database.cameras.front(),
+    // The part of the sensor the photo was taken with: a full-frame camera in its crop mode has another
+    // factor than its own. Near it, its own is kept, as Lensfun measured it.
+    Camera camera = database.cameras.front();
+    if (capture.sensorWidthMm > 0.0) {
+        const double used = FullFrameDiagonal / (capture.sensorWidthMm * std::hypot(1.0, double(std::min(width, height)) / std::max(width, height)));
+        if (std::abs(used / camera.crop - 1.0) > 0.05)
+            camera.crop = used;
+    }
+    const Optics optics(combined(entries), camera,
                         {capture.focalLengthMm, capture.aperture, capture.focusDistanceM}, {width, height});
     const bool geometry = options.lensCorrection && optics.distortion();
     const bool vignetting = options.lensCorrection && optics.vignetting();
