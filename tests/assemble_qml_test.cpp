@@ -1,3 +1,4 @@
+#include "patience.h"
 #include "StackSession.h"
 #include "stack_fixture.h"
 #include "synthetic_dcp.h"
@@ -27,7 +28,7 @@ bool check(bool condition, const char *message)
     return false;
 }
 
-bool waitFor(const std::function<bool()> &done, int milliseconds = 60000)
+bool waitFor(const std::function<bool()> &done, int milliseconds = 60000 * Patience)
 {
     QEventLoop loop;
     QTimer poll;
