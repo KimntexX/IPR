@@ -69,16 +69,17 @@ def locate_edge(rgb, segment, search=8):
     return (line if major == 0 else [line[1], line[0], line[3], line[2]]), residual_rms
 
 
-def inspect(server, source, segment, flat_corners, options):
-    rect = containing_rect(segment, 16)
+def inspect(server, source, segment, flat_corners, options, *, search=8):
+    rect = containing_rect(segment, max(16, search + 2))
     rgb, header = server.working_rgb(source, rect, **options)
-    line, residual = locate_edge(rgb, segment - rect[:2])
+    line, residual = locate_edge(rgb, segment - rect[:2], search=search)
     _, _, w, h = rect
     # Keep the integration strip inside the traced section on its long axis.
     axis = int(np.argmax(abs(segment[1] - segment[0])))
     local_rect = [0, 0, w, h]
-    local_rect[axis] = 16
-    local_rect[axis + 2] -= 32
+    along = max(16, search + 2)
+    local_rect[axis] = along
+    local_rect[axis + 2] -= 2 * along
     mtf = edge_metrics(rgb, local_rect, line, 1)
     if mtf[MTF50] is None:
         raise ValueError('MTF50 outside native Nyquist')

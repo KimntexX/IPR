@@ -258,3 +258,83 @@ pile actuelle.
 
 [Banc de couverture](../../../tests/stack_drizzle_coverage.py) ·
 [Preuve JSON](../raw/stack-drizzle-coverage-v001-20261203T192020Z.json)
+
+## 4 décembre 2026 — Essai Bayer drizzle à résolution native (#76)
+
+Dans **Assembler → Empilement → Méthode**, **Définition (essai)**
+dépose les échantillons de la mosaïque Bayer après soustraction du noir,
+normalisation et balance boîtier. Le centre de chaque dépôt passe par
+le recalage global, le champ local et les corrections optiques du
+développement. Le gain post-recalage de chaque vue et les poids de rejet
+de mouvement viennent de la pile RGB. Les dépôts sont des carrés de
+0,8 pixel natif. Le traitement conserve le recadrage commun et les
+métadonnées de la référence utilisées par l’export DNG.
+
+La géométrie inverse est interpolée sur une grille de 16 pixels. Le
+centre d’une maille dont l’erreur de reconstruction dépasse 0,10 pixel
+natif empêche ses échantillons d’entrer dans la fusion. Ce contrôle
+mesure l’approximation numérique du champ utilisé par IPR. Il ne valide
+pas à lui seul la qualité du recalage photographique.
+
+L’apport Bayer diminue quand l’un des trois canaux manque de poids. Un
+minimum local suivi d’un lissage sur 7 × 7 pixels répartit la transition
+sur six pixels. Un pixel sans couverture prend exactement le résultat
+RGB. Il faut au moins cinq vues retenues pour utiliser les poids de
+rejet actuels. Les mosaïques, les cartes de placement et les vues RGB
+recalées vont dans le tampon disque du travail. Une bande à la fois
+alimente le résultat, avec de petites marges communes.
+
+La campagne conserve le bord et l’aplat de chacune des deux rafales
+du 2 décembre. Les deux sorties sont mesurées après réouverture DNG
+en Rec.2020 linéaire. La meilleure prise du premier banc est figée et
+remesurée avec le développement signé et les corrections optiques
+actives. Les temps des piles comprennent le décodage, le recalage et la
+fusion. Les temps d’écriture et de lecture du DNG sont consignés à part.
+
+Sur le R6 III, le bord et l’aplat ont été relocalisés en recalant
+l’ancienne vue réduite sur la nouvelle pile RGB avant de mesurer le
+Bayer. Le bord de la meilleure prise a été retrouvé par une recherche
+élargie de 64 pixels. Les deux méthodes d’empilement ont les mêmes
+transferts, vues retenues et recadrages. Les coordonnées initiales
+faisaient échouer le contrôle de rectitude sur les deux piles. La
+preuve indique leur report vers la même scène sur la grille actuelle.
+
+| Boîtier et méthode | MTF50 (cycles/pixel) | Bruit d’aplat (écart-type linéaire) | Trame Bayer (amplitude crête à crête, luminance) | Temps (s) | Pic de RAM (Go) |
+|---|---:|---:|---:|---:|---:|
+| 60D, meilleure vue, ISO de la rafale | 0,11125 | 0,00779 | 0,000809 | 3,47 | 1,00 |
+| 60D, pile actuelle, 5 vues | 0,10978 | 0,00476 | 0,000755 | 52,60 | 1,33 |
+| 60D, Bayer ×1 | 0,10945 | 0,00475 | 0,000756 | 61,43 | 1,38 |
+| R6 III, meilleure vue, ISO de la rafale | 0,21459 | 0,00875 | 0,000140 | 4,14 | 1,77 |
+| R6 III, pile actuelle, 12 vues | 0,22605 | 0,00419 | 0,0000693 | 103,94 | 2,33 |
+| R6 III, Bayer ×1 | 0,21218 | 0,00456 | 0,0000150 | 184,16 | 2,46 |
+
+Le 60D reçoit en moyenne 9,3 % de contribution Bayer. Son écart de
+MTF50 de −0,3 % face à la pile actuelle est faible et le bruit est
+quasi identique. Le R6 III reçoit 85,3 % de contribution Bayer et
+perd 6,1 % de MTF50 face à la pile actuelle. Son bruit d’aplat
+augmente de 8,8 %. Le Bayer réduit la périodicité de luminance de cet
+aplat, tandis que le sous-dépassement du bord passe de 1,71 % à 2,15 %
+et l’écart rouge–vert de 0,44 à 0,57 pixel.
+
+Le tampon passe de 1,08 à 1,47 Go sur le 60D et de 4,65 à 6,33 Go sur
+le R6 III. Le pic mémoire est le maximum du working set du processus
+sous Windows pendant la sonde. La sonde conserve aussi une référence
+préchargée. Le temps de la vue seule court jusqu’au premier pixel
+fourni par le serveur. Les quatre DNG se rouvrent. L’écart absolu moyen entre
+le rendu direct et le DNG rouvert reste inférieur à 0,000058 en
+Rec.2020 linéaire pour les quatre exports.
+
+Les contrôles synthétiques couvrent les différentes phases, la
+composition avec le déplacement local et l’optique, les poids de rejet,
+la jonction des bandes, les canaux absents et le nettoyage du tampon.
+Sous Windows, le test de disque plein empêche l’ouverture d’un fichier
+de tampon CFA. Les deux rafales réelles sont statiques.
+
+**Conclusion.** Sur ces deux rafales, le Bayer ×1 n’apporte aucun
+gain de définition. Les mesures favorisent la méthode actuelle comme
+choix par défaut. L’essai Windows reste disponible pour la comparaison
+à l’œil. Une autre conclusion demanderait une mire ou une rafale
+d’étoiles avec des déplacements subpixel mesurés indépendamment.
+
+[Preuve 60D](../raw/stack-bayer-drizzle-60d-v001-20261204T095349Z.json) ·
+[Preuve R6 Mark III](../raw/stack-bayer-drizzle-r6iii-v001-20261204T095841Z.json)
