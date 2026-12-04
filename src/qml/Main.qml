@@ -523,6 +523,7 @@ ApplicationWindow {
         editor: imageEditor
         preferences: uiPreferences
         segmentation: typeof segmentationService !== "undefined" ? segmentationService : null
+        lensService: typeof lensSources !== "undefined" ? lensSources : null
     }
 
     NoiseQualificationDialog {

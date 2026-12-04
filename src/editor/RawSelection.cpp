@@ -1,6 +1,7 @@
 #include "RawSelection.h"
 
 #include "CameraProfileEngine.h"
+#include "LensSource.h"
 #include "ColorPipeline.h"
 #include "RawNormalization.h"
 #include "Sidecar.h"
@@ -224,6 +225,7 @@ QString cacheKey(const QString &fileName, bool automaticWhiteBalance, const QStr
         + QStringLiteral("|lcp=%1|resolved=%2|lens=%3|ca=%4")
             .arg(lensProfile + digest(lensProfile)).arg(lensResolved)
             .arg(lensCorrection).arg(chromaticAberration)
+        + (lensResolved ? QString() : QStringLiteral("|source=") + LensSource::cacheToken())
         + (cameraSignalExperiment ? QStringLiteral("|signed-prelens") : QString())
         + QStringLiteral("|neural=%1:%2").arg(neuralStrength).arg(neuralModelId);
 }
@@ -275,7 +277,7 @@ QString opticalStatus(const Choice &choice, const ImageMetadata &metadata, bool 
 {
     if (!rawImage) return QCoreApplication::translate("RawSelection", "Ouvrez un RAW compatible pour régler les corrections optiques.");
     QString status = metadata.lcpProfile.isEmpty()
-        ? QCoreApplication::translate("RawSelection", "Aucun profil LCP utilisé.") : QCoreApplication::translate("RawSelection", "LCP utilisé : %1").arg(metadata.lcpProfile);
+        ? QCoreApplication::translate("RawSelection", "Aucun profil d’objectif utilisé.") : QCoreApplication::translate("RawSelection", "Profil d’objectif utilisé : %1").arg(metadata.lcpProfile);
     status += QStringLiteral("\n") + (!choice.lensCorrectionEnabled ? QCoreApplication::translate("RawSelection", "Correction objectif désactivée.")
         : QCoreApplication::translate("RawSelection", "Distorsion : %1 ; vignettage : %2.")
             .arg(metadata.lensGeometryApplied ? QCoreApplication::translate("RawSelection", "appliquée") : QCoreApplication::translate("RawSelection", "non appliquée"))

@@ -1,11 +1,34 @@
-% translation-source: docs/user/latex/chapters/13-optique.tex; sha256: 85d79fac05ab58a35a0d2f4cbcd0ff357832e9153806a79ff1ba29d4ef62c44a
+% translation-source: docs/user/latex/chapters/13-optique.tex; sha256: b41f927226c4b3d99bad6e0277a4c11549d73115f42ea6550303773268a297bb
 \chapter{Optical corrections}
 \section{Enable available corrections}
 \emph{Lens Corrections} is near the end of the list, before Export.
 Its checkboxes control lens correction and chromatic aberration reduction.
 Capabilities depend on the RAW, metadata and available lens profile.
-Read diagnostics to see corrections actually applied and whether an LCP
+Read diagnostics to see corrections actually applied and whether a lens
 profile is missing.
+
+\section{Choose where profiles come from}
+\label{sect:source-objectifs}
+In \emph{Preferences}, \emph{Lenses} tab, choose the source of the profiles:
+\begin{itemize}
+\item \emph{Automatic} takes Adobe’s profile if there is one, otherwise Lensfun’s;
+\item \emph{Adobe’s profiles} uses only the profiles installed by Lightroom,
+Camera Raw or Adobe DNG Converter, which is free;
+\item \emph{Lensfun} uses only this open database, measured by photographers.
+\end{itemize}
+
+If a source is missing, a button installs it. DNG Converter is installed in
+another window: read Adobe’s terms and answer them there. Without the Windows
+installation tool, the button opens Adobe’s page. For Lensfun, IPR downloads the
+database, checks every file and installs it for the user’s account. IPR downloads
+nothing before a button is pressed.
+
+This choice applies to photos opened for the first time. A photo opened before
+keeps its profile, even a missing one. To search again, open the photo and use
+\emph{Search for the lens profile} in \emph{Lens Corrections}.
+
+Adobe and Lensfun each measure lenses on their own: framing and corner brightness
+may differ slightly. Lensfun does not know every lens, especially recent ones.
 
 A camera DCP and lens LCP have different roles. An enabled checkbox is not
 proof that every geometric, vignetting or chromatic correction could actually
@@ -13,8 +36,8 @@ be calculated.
 
 \section{Framing and profile versions}
 A distortion correction can pull the edges towards the center.
-IPR then enlarges the image to fill the frame unless the LCP disables
-that enlargement. Check the framing and edges after enabling correction.
+IPR then enlarges the image to fill the frame unless Adobe’s profile
+disables that enlargement. Check the framing and edges after enabling correction.
 
 When a later version of the same profile is available, such as a
 \emph{v2} profile, IPR selects it automatically. If a saved photo used
@@ -24,8 +47,8 @@ to batch exports and restored history steps. Check framing, masks,
 and local retouching before exporting.
 
 If the saved profile file is missing or has changed, follow the message
-in the RAW panel and select a compatible profile again to apply the
-corrections.
+in the RAW panel and use \emph{Search for the lens profile} to apply the
+corrections again.
 
 \section{Compare correctly}
 Inspect straight lines near image edges, corner brightness and fringes along

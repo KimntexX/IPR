@@ -3,6 +3,7 @@
 
 #include "CameraDng.h"
 #include "CameraProfileEngine.h"
+#include "LensSource.h"
 #include "CanonMakernotes.h"
 #include "ExifFocalPlane.h"
 #include "Demosaic.h"
@@ -617,6 +618,9 @@ ColorPipeline::WorkingImage decodeWithLibRaw(const QString &fileName,
     const QString defaultProfile = profiles.dcpPath;
     if (!options.automaticLcpSelection)
         profiles.lcpPath.clear();
+    else if (options.profileDirectories.isEmpty())   // the folders a test gives are its only source
+        profiles.lcpPath = LensSource::profileFor(profiles.lcpPath, sourceMetadata.cameraMake, sourceMetadata.cameraModel,
+                                                  sourceMetadata.lensMake, sourceMetadata.lensModel);
     if (!options.lcpProfileOverride.isEmpty()) {
         if (CameraProfileEngine::lcpMatchesLens(options.lcpProfileOverride,
                 sourceMetadata.cameraMake, sourceMetadata.cameraModel,
@@ -625,7 +629,7 @@ ColorPipeline::WorkingImage decodeWithLibRaw(const QString &fileName,
         } else {
             profiles.lcpPath.clear();
             if (metadata)
-                metadata->developmentWarning += QCoreApplication::translate("RawDecoder", " Profil LCP enregistré introuvable ou incompatible ; corrections optiques non appliquées. ");
+                metadata->developmentWarning += QCoreApplication::translate("RawDecoder", " Le profil d’objectif enregistré manque ou n’est pas celui de cet objectif : les corrections optiques ne sont pas appliquées. Utilisez Rechercher le profil de l’objectif, dans Corrections optiques. ");
         }
     }
     const CameraProfileEngine::LcpRenderOptions opticalOptions{

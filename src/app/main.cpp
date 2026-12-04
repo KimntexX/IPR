@@ -8,6 +8,8 @@
 #include "imageeditor.h"
 #include "imageprovider.h"
 #include "Language.h"
+#include "LensSource.h"
+#include "LensSourceService.h"
 #include "NoiseQualificationService.h"
 #include "GradingWheelProvider.h"
 #include "SegmentationModel.h"
@@ -29,6 +31,13 @@ int main(int argc, char *argv[])
 
     // Declared before the engine: the interface lets go of it before it waits for its task.
     NoiseQualificationService noiseQualification;
+    // Before the editor: the first photo opened already follows the preference.
+    const auto applyLensPreferences = [&uiPreferences] {
+        LensSource::setPreferred(LensSource::fromName(uiPreferences.value(QStringLiteral("lens/source")).toString()));
+    };
+    QObject::connect(&uiPreferences, &UiPreferences::preferencesChanged, &app, applyLensPreferences);
+    applyLensPreferences();
+    LensSourceService lensSources;
     QQmlApplicationEngine engine;
     auto *imageProvider = new ImageProvider;
     auto *thumbnailProvider = new ThumbnailProvider;
@@ -61,6 +70,7 @@ int main(int argc, char *argv[])
     engine.rootContext()->setContextProperty("segmentationService", &segmentationService);
     engine.rootContext()->setContextProperty("uiPreferences", &uiPreferences);
     engine.rootContext()->setContextProperty("noiseQualification", &noiseQualification);
+    engine.rootContext()->setContextProperty("lensSources", &lensSources);
 
     // The interface language: the preference, or the system's (P5). A change applies at once.
     LanguageSwitcher language;

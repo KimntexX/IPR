@@ -54,8 +54,8 @@ boîtiers, puis triés entre bloquant et confort (section 4).
   panneaux utilisables. La validation d'un RAW par le décodeur, l'existence
   d'un profil couleur et la qualification du bruit donnent trois preuves
   distinctes.
-- Livrer l'assistant de qualification locale du bruit. Les profils couleur
-  IPR des deux boîtiers restent à décider (section 4, #39). Conserver le
+- Livrer l'assistant de qualification locale du bruit. Les styles de base
+  IPR des deux boîtiers sont livrés (section 4, #39). Conserver le
   classique comme parcours de référence lorsque
   l'accélération ou le modèle neuronal compatible manque. Mesurer le rendu
   sur la machine de référence, puis vérifier le parcours de base sur une
@@ -127,7 +127,7 @@ boîtier. Une case marquée **à décider** attend le choix de l'utilisateur.
 | [#36](https://github.com/KimntexX/IPR/issues/36) Site et mises à jour | — | Site, page de téléchargement, vérification des mises à jour | — |
 | [#37](https://github.com/KimntexX/IPR/issues/37) Langues | Contrôle de toute l'application en anglais | — | — |
 | [#38](https://github.com/KimntexX/IPR/issues/38) Noir des DCP | — | Scènes très sombres (IMG_7217) | Autres boîtiers sans la balise |
-| [#39](https://github.com/KimntexX/IPR/issues/39) Profils IPR | **À décider** : sans Lightroom installé, les deux boîtiers se développent, mais le rendu est terne et les hautes lumières sont coupées net (contrôle du 3 décembre). Les profils IPR, eux, sont reportés après la v1 | Profils IPR du 60D et du R6 Mark III, module de création | Autres boîtiers |
+| [#39](https://github.com/KimntexX/IPR/issues/39) Profils IPR | Aucun : les styles IPR Neutral, Standard et Vivid du 60D et du R6 Mark III sont dans l'application, acceptés par l'utilisateur le 4 décembre | Profils IPR du 60D et du R6 Mark III, module de création | Autres boîtiers |
 | [#40](https://github.com/KimntexX/IPR/issues/40) Exposition HDR | — | Exposition à l'ouverture d'un DNG fusionné | — |
 | [#41](https://github.com/KimntexX/IPR/issues/41) Détourage | — | Qualité des contours (omissions, débordements, détails fins), modèle de gestes | Cible de 85 % sur références humaines, vue des ombres relevées ; sélections ciel et sujet (D5) confiées à Codex, en parallèle des priorités |
 | [#42](https://github.com/KimntexX/IPR/issues/42) Fusion HDR | — (la v1 sort avec la fusion actuelle, décision du 3 décembre) | Séries à fort contraste, à main levée et avec sujet mobile, puis audit ; tolérance des fantômes | DNG dans Photoshop et DxO, lecture des DNG HDR de Lightroom (JPEG XL), panorama HDR |

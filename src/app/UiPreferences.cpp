@@ -204,6 +204,11 @@ QVariant UiPreferences::normalized(const QString &key, const QVariant &input, bo
         *ok = QStringList{"system", "fr", "en"}.contains(text);
         return *ok ? QVariant(text) : QVariant{};
     }
+    if (key == QStringLiteral("lens/source")) {
+        const QString text = input.toString().trimmed().toLower();
+        *ok = QStringList{"auto", "adobe", "lensfun"}.contains(text);
+        return *ok ? QVariant(text) : QVariant{};
+    }
     if (key == QStringLiteral("export/format")) {
         const QString text = input.toString().toUpper();
         *ok = QStringList{"JPEG", "PNG", "TIFF", "DNG"}.contains(text);
