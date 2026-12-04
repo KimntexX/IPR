@@ -3557,8 +3557,8 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
         <translation>Camera preview — developing…</translation>
     </message>
     <message>
-        <source>Aperçu rapide pendant le réglage…</source>
-        <translation>Quick preview while adjusting…</translation>
+        <source>Aperçu géométrique rapide…</source>
+        <translation>Quick geometry preview…</translation>
     </message>
     <message>
         <source>Traitement en cours…</source>

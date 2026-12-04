@@ -188,6 +188,60 @@ bool session(const QString &photo, unsigned seed)
 
 } // namespace
 
+// A hand that does not stop sees the photo follow it, and the release gives the exact preview back.
+bool previewsFollowTheHand(const QString &photo)
+{
+    ImageProvider provider;
+    ImageEditor editor(&provider, nullptr, nullptr, controlledMemory);
+    editor.loadImage(QUrl::fromLocalFile(photo));
+    if (!check(settled(editor), QStringLiteral("opened for the drags"))) return false;
+    const QSize size = provider.image().size();
+    // A value every 5 ms, never a pause: the previews that came meanwhile, and whether they were light.
+    const auto drag = [&](const QString &name, double from, double to, bool *light) {
+        int previews = 0;
+        QString source = editor.imageSource();
+        bool sameSize = true;
+        *light = false;
+        const auto connection = QObject::connect(&editor, &ImageEditor::previewChanged, &editor, [&] {
+            if (editor.imageSource() == source) return;
+            source = editor.imageSource();
+            ++previews;
+            sameSize = sameSize && provider.image().size() == size;
+        });
+        editor.beginAdjustmentGesture();
+        int moves = 0;
+        QEventLoop loop;
+        QTimer hand;
+        QObject::connect(&hand, &QTimer::timeout, &loop, [&] {
+            editor.setAdjustment(name, from + (to - from) * moves / 400.0);
+            *light = *light || editor.tonePreviewActive();
+            // Slow machines have the time they need: until three previews came, or 30 s.
+            if (++moves >= 400 || previews >= 3) loop.quit();
+        });
+        hand.start(5);
+        QTimer::singleShot(30000, &loop, &QEventLoop::quit);
+        loop.exec();
+        hand.stop();
+        if (moves >= 400)   // the hand now rests at the end, the gesture still open
+            waitFor([&] { return previews >= 3; }, 30000);
+        const int during = previews;
+        editor.endAdjustmentGesture();
+        QObject::disconnect(connection);
+        return sameSize ? during : -1;
+    };
+    bool light = false;
+    if (!check(drag(QStringLiteral("brightness"), 0.0, 1.0, &light) >= 3 && light, QStringLiteral("previews come while exposure moves, on fewer pixels")) ||
+        !check(!editor.tonePreviewActive() && settled(editor), QStringLiteral("the release leaves the light preview")))
+        return false;
+    editor.saveCurrentAdjustments();
+    if (!check(differing(provider.image(), reference(photo)) == 0, QStringLiteral("and shows the exact preview"))) return false;
+    if (!check(drag(QStringLiteral("sharpeningAmount"), 0.0, 120.0, &light) >= 3 && !light,
+               QStringLiteral("sharpening keeps the full preview while it moves")) || !check(settled(editor), QStringLiteral("sharpened")))
+        return false;
+    editor.saveCurrentAdjustments();
+    return check(differing(provider.image(), reference(photo)) == 0, QStringLiteral("the sharpened preview is exact"));
+}
+
 int main(int argc, char **argv)
 {
     QCoreApplication app(argc, argv);
@@ -215,6 +269,7 @@ int main(int argc, char **argv)
         if (!check(image.save(photo, "PNG"), QStringLiteral("input written"))) return 1;
         photos.append(photo);
     }
+    if (!previewsFollowTheHand(photos.front())) return 1;
     for (const QString &photo : photos)
         for (const unsigned seed : {3u, 17u}) {
             QFile::remove(Sidecar::path(photo));

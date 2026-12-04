@@ -497,10 +497,10 @@ int main(int argc, char **argv)
 
     editor.beginAdjustmentGesture();
     editor.geometryControls()->setValue(QStringLiteral("rotation"), 11);
-    if (!check(editor.lightPreviewActive() && settled(editor), "geometry gesture publishes a fast preview")) return 1;
+    if (!check(editor.geometryPreviewActive() && settled(editor), "geometry gesture publishes a fast preview")) return 1;
     const auto displaySize = provider.image().size();
     editor.endAdjustmentGesture();
-    if (!check(!editor.lightPreviewActive() && settled(editor), "release restores normal rendering")) return 1;
+    if (!check(!editor.geometryPreviewActive() && settled(editor), "release restores normal rendering")) return 1;
     if (!check(provider.image().size() == displaySize, "fast geometry keeps displayed pixel dimensions stable")) return 1;
     editor.undo();
     if (!check(settled(editor) && editor.geometryControls()->values().value("rotation").toDouble()==0,

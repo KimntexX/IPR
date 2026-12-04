@@ -245,7 +245,8 @@ ApplicationWindow {
                 width: Math.max(0, Math.min(implicitWidth, parent.width - 40))
                 height: implicitHeight
                 busy: imageEditor.busy
-                lightPreview: imageEditor.lightPreviewActive
+                geometryPreview: imageEditor.geometryPreviewActive
+                tonePreview: imageEditor.tonePreviewActive
                 embeddedPreview: imageEditor.hasImage && imageEditor.embeddedPreview
                 detail: imageEditor.statusMessage
             }
