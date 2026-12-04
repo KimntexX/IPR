@@ -268,6 +268,8 @@ public:
     Q_INVOKABLE void setLensCorrectionEnabled(bool enabled);
     Q_INVOKABLE void setChromaticAberrationEnabled(bool enabled);
     QString opticalDevelopmentStatus() const;
+    // Takes again the lens profile of the preferred source, in place of the recipe's.
+    Q_INVOKABLE void searchLensProfile();
     QString selectedCameraProfile() const { return m_raw.cameraProfile; }
     bool rawNormalizationEnabled() const { return m_raw.normalizationEnabled; }
     bool automaticWhiteBalance() const { return m_edit.settings().automaticWhiteBalance; }

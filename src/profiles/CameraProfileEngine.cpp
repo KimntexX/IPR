@@ -1,4 +1,5 @@
 #include "CameraProfileEngine.h"
+#include "LensfunProfiles.h"
 #include "UserMessage.h"
 #include "LocalValues.h"
 #include "WorkingColorSpace.h"
@@ -152,7 +153,7 @@ QString persistentSelectionCacheFile()
     QDir cacheDirectory(cacheRoot);
     if (!cacheDirectory.exists() && !QDir().mkpath(cacheRoot))
         return {};
-    return cacheDirectory.filePath(QStringLiteral("IPR-profile-selection-v2.ini"));
+    return cacheDirectory.filePath(QStringLiteral("IPR-profile-selection-v3.ini"));
 }
 
 QString persistentSelectionKey(const QString &cameraMake,
@@ -166,6 +167,7 @@ QString persistentSelectionKey(const QString &cameraMake,
     for (const QString &root : roots) {
         const QFileInfo manifest(QDir(root).filePath(QStringLiteral("index.json")));
         rootIdentities.append(QDir::cleanPath(root) + QLatin1Char(':') +
+                              (QFileInfo::exists(root) ? QStringLiteral("there:") : QStringLiteral("absent:")) +
                               QString::number(manifest.size()) + QLatin1Char(':') +
                               QString::number(manifest.lastModified().toMSecsSinceEpoch()));
     }
@@ -1563,17 +1565,13 @@ bool parseLcp(const QByteArray &bytes, LcpData *profile, QString *error)
         return false;
     }
     for (const LcpData::Model &model : parsed.models) {
-        const auto validParameters = [](const auto &parameters, double limit) {
-            for (double value : parameters) {
-                if (!std::isfinite(value) || std::abs(value) > limit)
-                    return false;
-            }
-            return true;
+        // In powers of the focal length over the radius: a telephoto's are very large (1e12 for the
+        // sixth power at 800 mm), so only their being numbers can be asked.
+        const auto validParameters = [](const auto &parameters) {
+            return std::all_of(parameters.begin(), parameters.end(), [](double value) { return std::isfinite(value); });
         };
-        if (!validParameters(model.geometry, 10000.0) ||
-            !validParameters(model.vignetting, 1000000.0) ||
-            !validParameters(model.redGreen, 100.0) ||
-            !validParameters(model.blueGreen, 100.0) ||
+        if (!validParameters(model.geometry) || !validParameters(model.vignetting) ||
+            !validParameters(model.redGreen) || !validParameters(model.blueGreen) ||
             !std::isfinite(model.geometryScale) ||
             std::abs(model.geometryScale) > 100.0 ||
             model.geometryCenterX < 0.0 || model.geometryCenterX > 1.0 ||
@@ -1589,6 +1587,20 @@ bool parseLcp(const QByteArray &bytes, LcpData *profile, QString *error)
     return true;
 }
 
+// What a lens's name says in numbers: "55-250mm" and "f/4-5.6".
+const std::array<QRegularExpression, 2> &lensNumbers()
+{
+    static const std::array<QRegularExpression, 2> numbers{
+        QRegularExpression(QStringLiteral("(\\d+(?:[.,]\\d+)?(?:\\s*-\\s*\\d+(?:[.,]\\d+)?)?)\\s*mm"), QRegularExpression::CaseInsensitiveOption),
+        QRegularExpression(QStringLiteral("\\bf\\s*/?\\s*(\\d+(?:[.,]\\d+)?(?:\\s*-\\s*\\d+(?:[.,]\\d+)?)?)"), QRegularExpression::CaseInsensitiveOption)};
+    return numbers;
+}
+
+QString numberIn(const QString &name, const QRegularExpression &number)
+{
+    return number.match(name).captured(1).remove(QLatin1Char(' ')).replace(QLatin1Char(','), QLatin1Char('.'));
+}
+
 int lensMatchScore(const QString &candidate, const QString &lensMake,
                    const QString &lensModel)
 {
@@ -1599,6 +1611,12 @@ int lensMatchScore(const QString &candidate, const QString &lensMake,
         return 0;
     if (profileLens == lens || profileLens == lensKey)
         return 10000 + profileLens.size();
+    // Another focal range or another aperture is another lens, however alike the names.
+    for (const QRegularExpression &number : lensNumbers()) {
+        const QString own = numberIn(lensModel, number), profiles = numberIn(candidate, number);
+        if (!own.isEmpty() && !profiles.isEmpty() && own != profiles)
+            return 0;
+    }
 
     static const QRegularExpression tokenPattern(
         QStringLiteral("\\p{L}+|\\d+(?:[.,]\\d+)?"));
@@ -1804,6 +1822,31 @@ PreparedProfileCache::Statistics preparedProfileCacheStats() { return PreparedPr
 void configurePreparedProfileCache(quint64 bytes, int entries) { PreparedProfileCache::configure(bytes, entries); }
 void clearPreparedProfileCache() { PreparedProfileCache::clear(); }
 
+QString adobeProfileDirectory()
+{
+    const QString chosen = qEnvironmentVariable("IPR_ADOBE_CAMERARAW_DIR");
+    if (!chosen.isEmpty())
+        return chosen;
+#ifdef Q_OS_WIN
+    return QDir(qEnvironmentVariable("ProgramData", QStringLiteral("C:/ProgramData"))).filePath(QStringLiteral("Adobe/CameraRaw"));
+#elif defined(Q_OS_MACOS)
+    return QStringLiteral("/Library/Application Support/Adobe/CameraRaw");
+#else
+    const QString wslAdobeRoot = QStringLiteral("/mnt/c/ProgramData/Adobe/CameraRaw");
+    return QDir(wslAdobeRoot).exists() ? wslAdobeRoot : QString();
+#endif
+}
+
+bool adobeLensProfilesInstalled()
+{
+    const QString root = adobeProfileDirectory();
+    if (root.isEmpty())
+        return false;
+    QDirIterator lenses(QDir(root).filePath(QStringLiteral("LensProfiles")), {QStringLiteral("*.lcp")},
+                        QDir::Files, QDirIterator::Subdirectories);
+    return lenses.hasNext();
+}
+
 QStringList defaultProfileDirectories()
 {
     QStringList roots;
@@ -1817,23 +1860,7 @@ QStringList defaultProfileDirectories()
         QStandardPaths::AppDataLocation);
     if (!appData.isEmpty())
         roots.append(QDir(appData).filePath(QStringLiteral("profiles")));
-    QString adobeRoot = qEnvironmentVariable("IPR_ADOBE_CAMERARAW_DIR");
-#ifdef Q_OS_WIN
-    if (adobeRoot.isEmpty()) {
-        QString programData = qEnvironmentVariable("ProgramData");
-        if (programData.isEmpty())
-            programData = QStringLiteral("C:/ProgramData");
-        adobeRoot = QDir(programData).filePath(
-            QStringLiteral("Adobe/CameraRaw"));
-    }
-#elif defined(Q_OS_LINUX)
-    if (adobeRoot.isEmpty()) {
-        const QString wslAdobeRoot =
-            QStringLiteral("/mnt/c/ProgramData/Adobe/CameraRaw");
-        if (QDir(wslAdobeRoot).exists())
-            adobeRoot = wslAdobeRoot;
-    }
-#endif
+    const QString adobeRoot = adobeProfileDirectory();
     if (!adobeRoot.isEmpty())
         roots.append(adobeRoot);
     roots.removeDuplicates();
@@ -1858,6 +1885,42 @@ bool isIprProfile(const QString &path)
     return profile && profile->profileName.startsWith(QStringLiteral("IPR "));
 }
 
+namespace {
+
+// What the searches of the profile folders found, until forgetSelections().
+template<typename Found>
+struct Remembered
+{
+    QMutex mutex;
+    QHash<QString, Found> found;
+};
+
+Remembered<Selection> &rememberedSelections()
+{
+    static Remembered<Selection> remembered;
+    return remembered;
+}
+
+Remembered<QStringList> &rememberedDcpLists()
+{
+    static Remembered<QStringList> remembered;
+    return remembered;
+}
+
+} // namespace
+
+void forgetSelections()
+{
+    {
+        QMutexLocker locker(&rememberedDcpLists().mutex);
+        rememberedDcpLists().found.clear();
+    }
+    QMutexLocker locker(&rememberedSelections().mutex);
+    rememberedSelections().found.clear();
+    if (const QString fileName = persistentSelectionCacheFile(); !fileName.isEmpty())
+        QSettings(fileName, QSettings::IniFormat).clear();
+}
+
 QStringList availableDcpProfiles(const QString &make, const QString &model,
                                  const QStringList &directories)
 {
@@ -1865,8 +1928,7 @@ QStringList availableDcpProfiles(const QString &make, const QString &model,
         return {};
     const auto roots = directories.isEmpty() ? defaultProfileDirectories() : directories;
     const QString key = make + QLatin1Char('|') + model + QLatin1Char('|') + roots.join('|');
-    static QMutex mutex;
-    static QHash<QString, QStringList> cache;
+    auto &[mutex, cache] = rememberedDcpLists();
     {
         QMutexLocker lock(&mutex);
         if (cache.contains(key))
@@ -1925,10 +1987,8 @@ bool newerVersion(const QString &path, const QString &current)
 
 QString lensNameKey(const QString &lensModel)
 {
-    static const QRegularExpression focal(QStringLiteral("(\\d+(?:[.,]\\d+)?(?:\\s*-\\s*\\d+(?:[.,]\\d+)?)?)\\s*mm"),
-                                          QRegularExpression::CaseInsensitiveOption);
-    const auto match = focal.match(lensModel);
-    return normalized(match.hasMatch() ? match.captured(0) : lensModel);
+    const auto focal = lensNumbers().front().match(lensModel);
+    return normalized(focal.hasMatch() ? focal.captured(0) : lensModel);
 }
 
 // Searches the profile directories: a manifest's choice first, then every DCP and
@@ -2022,8 +2082,7 @@ Selection findProfiles(const QString &cameraMake, const QString &cameraModel,
     if (!profileDirectories.isEmpty())
         return searchProfiles(cameraMake, cameraModel, lensMake, lensModel, profileDirectories,
                               cancelled, &interrupted);
-    static QMutex cacheMutex;
-    static QHash<QString, Selection> selectionCache;
+    auto &[cacheMutex, selectionCache] = rememberedSelections();
     const QStringList roots = defaultProfileDirectories();
     const QString cacheKey = persistentSelectionKey(
         cameraMake, cameraModel, lensMake, lensModel, roots);
@@ -2212,6 +2271,8 @@ bool lcpMatchesLens(const QString &path, const QString &cameraMake,
                     const QString &cameraModel, const QString &lensMake,
                     const QString &lensModel)
 {
+    if (LensfunProfiles::isProfile(path))
+        return LensfunProfiles::matchesLens(path, cameraMake, cameraModel, lensMake, lensModel);
     const auto profile = preparedLcp(path, nullptr);
     return profile && lcpMatchScore(*profile, cameraMake, cameraModel, lensMake, lensModel) > 0;
 }
@@ -2264,6 +2325,8 @@ bool applyLcp(const QString &fileName, ipr::Image &linearRgb,
               const CaptureSettings &capture, QString *error,
               const LcpRenderOptions &options, LcpApplied *applied)
 {
+    if (LensfunProfiles::isProfile(fileName))
+        return LensfunProfiles::apply(fileName, linearRgb, capture, error, options, applied);
     if (applied) *applied = {};
     const auto profile = preparedLcp(fileName, error);
     if (!profile)

@@ -7,6 +7,7 @@
 #include <QEventLoop>
 #include <QFile>
 #include <QFileInfo>
+#include <QStandardPaths>
 #include <QTemporaryDir>
 #include <QTimer>
 #include <QCryptographicHash>
@@ -61,6 +62,7 @@ QByteArray matrixDcp(int numerator)
 int main(int argc,char **argv)
 {
     QCoreApplication app(argc,argv);
+    QStandardPaths::setTestModeEnabled(true);   // the remembered profile searches of the user stay
     {
         ImageProvider defaultsProvider;
         ImageEditor defaults(&defaultsProvider);
@@ -436,7 +438,7 @@ int main(int argc,char **argv)
         ImageEditor optics(&p, nullptr, nullptr, controlledMemory);
         optics.loadImage(QUrl::fromLocalFile(opticRaw));
         if (!check(settle(optics) && optics.rawDevelopmentStatus().contains("objectif enregistré manque ou a changé") &&
-                   optics.opticalDevelopmentStatus().contains("Aucun profil LCP"),
+                   optics.opticalDevelopmentStatus().contains("Aucun profil d’objectif"),
                    "modified LCP warns and never silently substitutes bytes")) return 1;
     }
     if (!QFile::rename(lens, lens + ".backup")) return 1;
@@ -446,6 +448,25 @@ int main(int argc,char **argv)
         optics.loadImage(QUrl::fromLocalFile(opticRaw));
         if (!check(settle(optics) && optics.rawDevelopmentStatus().contains("objectif enregistré manque ou a changé"),
                    "missing LCP keeps saved fingerprint and warning")) return 1;
+    }
+    // The user asks for a new search: the profile there now replaces the recipe's, the rest stays.
+    if (!QFile::rename(lens + ".backup", lens)) return 1;
+    {
+        ImageProvider p;
+        ImageEditor optics(&p, nullptr, nullptr, controlledMemory);
+        optics.loadImage(QUrl::fromLocalFile(opticRaw));
+        if (!settle(optics)) return 1;
+        optics.searchLensProfile();
+        if (!check(settle(optics) && optics.opticalDevelopmentStatus().contains("test-lens") &&
+                   !optics.rawDevelopmentStatus().contains("manque ou a changé") && optics.adjustmentValue("brightness") == .5 &&
+                   !optics.lensCorrectionEnabled(), "a new search takes the profile found now and keeps the edits")) return 1;
+    }
+    {
+        ImageProvider p;
+        ImageEditor optics(&p, nullptr, nullptr, controlledMemory);
+        optics.loadImage(QUrl::fromLocalFile(opticRaw));
+        if (!check(settle(optics) && optics.opticalDevelopmentStatus().contains("test-lens") &&
+                   !optics.rawDevelopmentStatus().contains("manque ou a changé"), "the profile found is kept in the recipe")) return 1;
     }
     std::cout << "RAW recipe v6, optics, restart, fingerprints, profile-only processing and rollback passed\n";
     return 0;

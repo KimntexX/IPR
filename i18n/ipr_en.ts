@@ -2156,6 +2156,60 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
     </message>
 </context>
 <context>
+    <name>LensSourceService</name>
+    <message>
+        <source>La liste des fichiers de Lensfun manque dans IPR. Réinstallez IPR.</source>
+        <translation>The list of Lensfun files is missing from IPR. Reinstall IPR.</translation>
+    </message>
+    <message>
+        <source>Un fichier de Lensfun n’est pas celui attendu. Rien n’a été installé ; recommencez plus tard.</source>
+        <translation>A Lensfun file is not the expected one. Nothing was installed; try again later.</translation>
+    </message>
+    <message>
+        <source>IPR n’a pas pu télécharger Lensfun. Vérifiez la connexion Internet, puis recommencez.</source>
+        <translation>IPR could not download Lensfun. Check the Internet connection, then try again.</translation>
+    </message>
+    <message>
+        <source>La base Lensfun est installée.</source>
+        <translation>The Lensfun database is installed.</translation>
+    </message>
+    <message>
+        <source>Le téléchargement de Lensfun est annulé.</source>
+        <translation>The Lensfun download was cancelled.</translation>
+    </message>
+    <message>
+        <source>IPR n’a pas pu ouvrir le navigateur. Cherchez « Adobe DNG Converter » sur le site d’Adobe.</source>
+        <translation>IPR could not open the browser. Look for “Adobe DNG Converter” on Adobe’s website.</translation>
+    </message>
+    <message>
+        <source>L’installation de DNG Converter n’a pas démarré. Téléchargez-le depuis le site d’Adobe.</source>
+        <translation>The DNG Converter installation did not start. Download it from Adobe’s website.</translation>
+    </message>
+    <message>
+        <source>Les profils d’objectif d’Adobe sont installés.</source>
+        <translation>Adobe’s lens profiles are installed.</translation>
+    </message>
+    <message>
+        <source>IPR ne trouve pas les profils d’Adobe. Si DNG Converter n’est pas installé, recommencez ou téléchargez-le depuis le site d’Adobe.</source>
+        <translation>IPR cannot find Adobe’s profiles. If DNG Converter is not installed, try again or download it from Adobe’s website.</translation>
+    </message>
+</context>
+<context>
+    <name>LensfunDatabase</name>
+    <message>
+        <source>Le téléchargement de Lensfun est incomplet. Recommencez.</source>
+        <translation>The Lensfun download is incomplete. Try again.</translation>
+    </message>
+    <message>
+        <source>Un fichier de Lensfun est abîmé ou n’est pas celui attendu. Recommencez.</source>
+        <translation>A Lensfun file is damaged or is not the expected one. Try again.</translation>
+    </message>
+    <message>
+        <source>IPR ne peut pas écrire la base Lensfun. Vérifiez l’espace libre et les droits du dossier.</source>
+        <translation>IPR cannot write the Lensfun database. Check the free space and the folder permissions.</translation>
+    </message>
+</context>
+<context>
     <name>Main</name>
     <message>
         <source>IPR — Image Processing Room</source>
@@ -3273,16 +3327,127 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
         <translation>Enable Lens Corrections</translation>
     </message>
     <message>
-        <source>Corrige la distorsion et le vignettage lorsque le profil LCP contient ces données.</source>
-        <translation>Corrects distortion and vignetting when the LCP includes those data.</translation>
-    </message>
-    <message>
         <source>Supprimer l’aberration chromatique</source>
         <translation>Remove Chromatic Aberration</translation>
     </message>
     <message>
-        <source>Recalage chromatique latéral rouge/bleu selon le LCP. Ne traite pas les franges longitudinales.</source>
-        <translation>Aligns the red and blue channels using the LCP to correct lateral color fringing. Longitudinal fringing is outside its scope.</translation>
+        <source>Corrige la distorsion et le vignettage lorsque le profil d’objectif contient ces données.</source>
+        <translation>Corrects distortion and vignetting when the lens profile contains this data.</translation>
+    </message>
+    <message>
+        <source>Recalage latéral du rouge et du bleu selon le profil d’objectif. Ne traite pas les franges longitudinales.</source>
+        <translation>Realigns red and blue laterally from the lens profile. Does not treat longitudinal fringes.</translation>
+    </message>
+    <message>
+        <source>Rechercher le profil de l’objectif</source>
+        <translation>Search for the lens profile</translation>
+    </message>
+    <message>
+        <source>Cherche à nouveau le profil de cette photo dans la source choisie sous Préférences &gt; Objectifs.</source>
+        <translation>Searches again for this photo’s profile in the source chosen under Preferences &gt; Lenses.</translation>
+    </message>
+</context>
+<context>
+    <name>OpticsPreferencesPane</name>
+    <message>
+        <source>Source des corrections d’objectif</source>
+        <translation>Source of the lens corrections</translation>
+    </message>
+    <message>
+        <source>Choisit la base où IPR cherche le profil d’un objectif.</source>
+        <translation>Chooses where IPR looks for a lens profile.</translation>
+    </message>
+    <message>
+        <source>Automatique : Adobe, puis Lensfun</source>
+        <translation>Automatic: Adobe, then Lensfun</translation>
+    </message>
+    <message>
+        <source>Profils d’Adobe</source>
+        <translation>Adobe’s profiles</translation>
+    </message>
+    <message>
+        <source>Lensfun (base libre)</source>
+        <translation>Lensfun (open database)</translation>
+    </message>
+    <message>
+        <source>Ce choix vaut pour les photos que vous ouvrez pour la première fois. Une photo déjà ouverte garde son profil ; pour le changer, utilisez Rechercher le profil de l’objectif dans le panneau Corrections optiques.</source>
+        <translation>This choice applies to the photos you open for the first time. A photo opened before keeps its profile; to change it, use Search for the lens profile in the Lens Corrections panel.</translation>
+    </message>
+    <message>
+        <source>IPR ne lit pas encore les corrections que certains boîtiers inscrivent dans leurs RAW.</source>
+        <translation>IPR does not yet read the corrections that some cameras write in their RAW files.</translation>
+    </message>
+    <message>
+        <source>L’installation des profils est indisponible dans cette fenêtre.</source>
+        <translation>Profiles cannot be installed from this window.</translation>
+    </message>
+    <message>
+        <source>Installés. IPR utilise les profils de Lightroom, de Camera Raw ou de DNG Converter présents sur cet ordinateur.</source>
+        <translation>Installed. IPR uses the profiles of Lightroom, Camera Raw or DNG Converter found on this computer.</translation>
+    </message>
+    <message>
+        <source>Non installés. Adobe DNG Converter est gratuit et contient ces profils.</source>
+        <translation>Not installed. Adobe DNG Converter is free and contains these profiles.</translation>
+    </message>
+    <message>
+        <source>Installe Adobe DNG Converter ou ouvre la page où le télécharger.</source>
+        <translation>Installs Adobe DNG Converter or opens its download page.</translation>
+    </message>
+    <message>
+        <source>Télécharger et installer DNG Converter</source>
+        <translation>Download and install DNG Converter</translation>
+    </message>
+    <message>
+        <source>Ouvrir la page de téléchargement de DNG Converter</source>
+        <translation>Open the DNG Converter download page</translation>
+    </message>
+    <message>
+        <source>Ouvre la page d’Adobe dans le navigateur.</source>
+        <translation>Opens Adobe’s page in the browser.</translation>
+    </message>
+    <message>
+        <source>Voir la page d’Adobe</source>
+        <translation>See Adobe’s page</translation>
+    </message>
+    <message>
+        <source>L’installation se poursuit dans sa propre fenêtre. Lisez les conditions d’Adobe et répondez-y dans cette fenêtre.</source>
+        <translation>The installation goes on in its own window. Read Adobe’s terms and answer them there.</translation>
+    </message>
+    <message>
+        <source>Lensfun</source>
+        <translation>Lensfun</translation>
+    </message>
+    <message>
+        <source>Installée. Une version plus récente est disponible (%1).</source>
+        <translation>Installed. A later version is available (%1).</translation>
+    </message>
+    <message>
+        <source>Installée (version du %1).</source>
+        <translation>Installed (version of %1).</translation>
+    </message>
+    <message>
+        <source>Non installée. Base libre mesurée par des photographes : %1 Mo à télécharger depuis GitHub.</source>
+        <translation>Not installed. An open database measured by photographers: %1 MB to download from GitHub.</translation>
+    </message>
+    <message>
+        <source>Télécharge la base Lensfun, la vérifie et l’installe pour votre compte.</source>
+        <translation>Downloads the Lensfun database, checks it and installs it for your account.</translation>
+    </message>
+    <message>
+        <source>Mettre à jour Lensfun</source>
+        <translation>Update Lensfun</translation>
+    </message>
+    <message>
+        <source>Télécharger et installer Lensfun</source>
+        <translation>Download and install Lensfun</translation>
+    </message>
+    <message>
+        <source>Arrête le téléchargement ; rien n’est installé.</source>
+        <translation>Stops the download; nothing is installed.</translation>
+    </message>
+    <message>
+        <source>Annuler</source>
+        <translation>Cancel</translation>
     </message>
 </context>
 <context>
@@ -3527,6 +3692,14 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
         <translation>Configures RAW development options and enables AI tools.</translation>
     </message>
     <message>
+        <source>Objectifs</source>
+        <translation>Lenses</translation>
+    </message>
+    <message>
+        <source>Choisit d’où viennent les corrections des objectifs et installe les bases qui manquent.</source>
+        <translation>Chooses where the lens corrections come from and installs the missing sources.</translation>
+    </message>
+    <message>
         <source>Raccourcis</source>
         <translation>Shortcuts</translation>
     </message>
@@ -3639,10 +3812,6 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
         <translation>DCP %1 → linear Rec.2020</translation>
     </message>
     <message>
-        <source> Profil LCP enregistré introuvable ou incompatible ; corrections optiques non appliquées. </source>
-        <translation> The saved LCP is missing or incompatible. Lens corrections were skipped. </translation>
-    </message>
-    <message>
         <source>Profil demandé introuvable ou incompatible ; profil automatique utilisé.</source>
         <translation>The requested profile is missing or incompatible. The profile was selected automatically.</translation>
     </message>
@@ -3673,6 +3842,10 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
     <message>
         <source>Ouverture annulée.</source>
         <translation>Opening canceled.</translation>
+    </message>
+    <message>
+        <source> Le profil d’objectif enregistré manque ou n’est pas celui de cet objectif : les corrections optiques ne sont pas appliquées. Utilisez Rechercher le profil de l’objectif, dans Corrections optiques. </source>
+        <translation> The saved lens profile is missing or is not this lens’s: the lens corrections are not applied. Use Search for the lens profile, in Lens Corrections. </translation>
     </message>
     <message>
         <source>Le développement de ce RAW est indisponible avec les réglages choisis. Les détails sont dans le journal.</source>
@@ -3806,6 +3979,14 @@ Profile exposure compensation: %1 EV, effective baseline %2 EV.
         <translation>Normalization was not applied. %1</translation>
     </message>
     <message>
+        <source>Aucun profil d’objectif utilisé.</source>
+        <translation>No lens profile used.</translation>
+    </message>
+    <message>
+        <source>Profil d’objectif utilisé : %1</source>
+        <translation>Lens profile used: %1</translation>
+    </message>
+    <message>
         <source>Le profil d’objectif enregistré manque ou a changé. Choisissez à nouveau un profil pour appliquer les corrections optiques. </source>
         <translation>The saved lens profile is missing or has changed. Choose a profile again to apply the lens corrections. </translation>
     </message>
@@ -3828,14 +4009,6 @@ Profile exposure compensation: %1 EV, effective baseline %2 EV.
     <message>
         <source>Ouvrez un RAW compatible pour régler les corrections optiques.</source>
         <translation>Open a compatible RAW to set the lens corrections.</translation>
-    </message>
-    <message>
-        <source>Aucun profil LCP utilisé.</source>
-        <translation>No LCP is in use.</translation>
-    </message>
-    <message>
-        <source>LCP utilisé : %1</source>
-        <translation>LCP in use: %1</translation>
     </message>
     <message>
         <source>Correction objectif désactivée.</source>

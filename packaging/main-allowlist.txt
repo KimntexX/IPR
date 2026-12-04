@@ -18,6 +18,7 @@ cmake/
 config/ipr-ui.ini
 config/raw-normalization.json
 config/noise-laws.json
+config/lensfun-database.json
 # Interface translations, built into the application (P5)
 i18n/
 packaging/
@@ -26,6 +27,7 @@ licenses/
 profiles/index.json
 profiles/dcp/
 scripts/build_ipr_profiles.py
+scripts/pin_lensfun.py
 profiles/lcp/.gitkeep
 # Production code (the analysis tools of src/tools stay on dev)
 src/README.md

@@ -591,6 +591,32 @@ int main(int argc, char **argv)
     if (!check(lensAliasSelection.lcpPath == lensAliasPath,
                "Adobe LCP lens metadata alias should match the RAW lens string"))
         return 1;
+    // A telephoto's coefficients, in powers of its focal length, are very large: it is found, and a
+    // lens of another range or aperture never takes its place.
+    {
+        const QString folder = QDir(temporary.path()).filePath("Telephoto");
+        if (!check(QDir().mkpath(folder), "telephoto folder")) return 1;
+        const auto lcpOf = [](const char *lens, const char *third, const char *vignetting) {
+            return QByteArrayLiteral("<rdf:RDF xmlns:rdf=\"http://www.w3.org/1999/02/22-rdf-syntax-ns#\" "
+                                     "xmlns:stCamera=\"http://ns.adobe.com/photoshop/1.0/camera-profile\"><rdf:Description>"
+                                     "<rdf:Description stCamera:Lens=\"") + lens +
+                   "\" stCamera:FocalLength=\"250\"><stCamera:PerspectiveModel stCamera:RadialDistortParam1=\"-0.4\" "
+                   "stCamera:RadialDistortParam3=\"" + third + "\"><stCamera:VignetteModel stCamera:VignetteModelParam3=\"" + vignetting +
+                   "\"/></stCamera:PerspectiveModel></rdf:Description></rdf:Description></rdf:RDF>";
+        };
+        const QString standard = QDir(folder).filePath("Canon (Canon EF-S 18-55mm f4-5.6 IS STM) - RAW.lcp");
+        const QString telephoto = QDir(folder).filePath("Canon (Canon EF-S 55-250mm f4-5.6 IS STM) - RAW.lcp");
+        const auto found = [&](const char *lens) {
+            return CameraProfileEngine::findProfiles("Canon", "EOS 60D", {}, QString::fromLatin1(lens), {folder}).lcpPath;
+        };
+        if (!check(writeFile(standard, lcpOf("EF-S18-55mm f/4-5.6 IS STM", "0.1", "-1")) &&
+                   found("EF-S18-55mm f/4-5.6 IS STM") == standard && found("EF-S55-250mm f/4-5.6 IS STM").isEmpty() &&
+                   found("EF-S18-55mm f/3.5-5.6 IS STM").isEmpty(), "a lens without a profile has none") ||
+            !check(writeFile(telephoto, lcpOf("EF-S55-250mm f/4-5.6 IS STM", "-15876543488", "1200841162752")) &&
+                   found("EF-S55-250mm f/4-5.6 IS STM") == telephoto, "the telephoto's profile is found") ||
+            !check(writeFile(telephoto, lcpOf("EF-S55-250mm f/4-5.6 IS STM", "nan", "-1")) &&
+                   found("EF-S55-250mm f/4-5.6 IS STM").isEmpty(), "a coefficient that is not a number is refused")) return 1;
+    }
     const QString lensScoringDirectory =
         QDir(temporary.path()).filePath("LensScoring");
     if (!QDir().mkpath(lensScoringDirectory))

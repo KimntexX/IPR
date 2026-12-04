@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "lensfun_commit": "698cc51ba21a6a5e8c1bee8179b7ce4a5c900364",
+  "image": [
+    6960,
+    4640
+  ],
+  "captures_compared": 6234,
+  "captures_of_lenses_listed_twice": 4,
+  "captures_not_found": 2,
+  "captures_by_model": {
+    "distortion poly3": 996,
+    "distortion poly5": 6,
+    "distortion ptlens": 5096,
+    "tca linear": 8,
+    "tca poly3": 3828,
+    "vignetting pa": 2716
+  },
+  "greatest_difference": {
+    "blue": {
+      "value": 0.0019752778767457846,
+      "at": "Sigma Sigma 17-50mm f/2.8 EX DC HSM, crop 1, 17 mm"
+    },
+    "gain": {
+      "value": 0.005412796178693169,
+      "at": "Sigma Sigma 100-300mm f/4 APO EX DG HSM + Kenko Teleplus PRO 300 AF 1.4× DGX ext., crop 1, 243.6 mm"
+    },
+    "green": {
+      "value": 0.002104148599495712,
+      "at": "Sigma Sigma 17-50mm f/2.8 EX DC HSM, crop 1, 17 mm"
+    },
+    "red": {
+      "value": 0.0015458714328712966,
+      "at": "Sigma Sigma 17-50mm f/2.8 EX DC HSM, crop 1, 17 mm"
+    }
+  },
+  "difference_99_9_percent": {
+    "blue": 0.0010032204671529667,
+    "gain": 6.568876714848617e-05,
+    "green": 0.000724774814919301,
+    "red": 0.0010224307555117401
+  },
+  "fringes_where_a_focal_length_is_measured_twice": 0.1626678859510933,
+  "units": {
+    "green, red, blue": "pixels",
+    "gain": "relative"
+  }
+}

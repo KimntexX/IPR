@@ -19,7 +19,7 @@ option(IPR_BUILD_RAW_BENCHMARK "Build the command-line RAW loading benchmark" OF
 # only. The production profile builds IPR with them and the tests OFF.
 option(IPR_BUILD_TOOLS "Build the analysis tools of src/tools" ON)
 
-find_package(Qt6 6.8 REQUIRED COMPONENTS Core Gui Quick Concurrent LinguistTools)
+find_package(Qt6 6.8 REQUIRED COMPONENTS Core Gui Network Quick Concurrent LinguistTools)
 find_package(TIFF REQUIRED)
 # The texts are written in French; English is a translation (P5, issue #37).
 qt_standard_project_setup(I18N_SOURCE_LANGUAGE fr I18N_TRANSLATED_LANGUAGES en)
@@ -171,6 +171,8 @@ set(IPR_ENGINE_SOURCES
     src/editor/NeuralDevelopment.cpp
     src/editor/SegmentationModel.h
     src/editor/SegmentationModel.cpp
+    src/editor/LensSourceService.h
+    src/editor/LensSourceService.cpp
     src/editor/NoiseQualificationService.h
     src/editor/NoiseQualificationService.cpp
     src/editor/AdjustmentTable.h
@@ -200,6 +202,14 @@ set(IPR_ENGINE_SOURCES
     src/editor/DetailTiles.cpp
     src/profiles/CameraProfileEngine.h
     src/profiles/CameraProfileEngine.cpp
+    src/profiles/LensSource.h
+    src/profiles/LensSource.cpp
+    src/profiles/LensfunDatabase.h
+    src/profiles/LensfunDatabase.cpp
+    src/profiles/LensfunCalibration.h
+    src/profiles/LensfunCalibration.cpp
+    src/profiles/LensfunProfiles.h
+    src/profiles/LensfunProfiles.cpp
     src/profiles/PreparedProfileCache.h
     src/profiles/PreparedProfileCache.cpp
     src/providers/imageprovider.h
@@ -282,6 +292,7 @@ set(IPR_QML_FILES
     src/qml/ImageBackgroundOptions.qml
     src/qml/ImageCanvasBackground.qml
     src/qml/AdvancedRawPreferencesPane.qml
+    src/qml/OpticsPreferencesPane.qml
     src/qml/InterfacePaletteSelector.qml
     src/qml/AppMenu.qml
     src/qml/HistoryModule.qml
@@ -332,7 +343,7 @@ add_subdirectory(src/neural)
 add_library(iprEngine STATIC ${IPR_ENGINE_SOURCES})
 qt_add_resources(iprEngine ipr_ui_defaults
     PREFIX "/"
-    FILES config/ipr-ui.ini config/raw-normalization.json config/noise-laws.json packaging/neural-model.json
+    FILES config/ipr-ui.ini config/raw-normalization.json config/noise-laws.json config/lensfun-database.json packaging/neural-model.json
           packaging/segmentation-model.json
 )
 target_include_directories(iprEngine PUBLIC ${IPR_INCLUDE_DIRECTORIES})
@@ -341,6 +352,7 @@ target_link_libraries(iprEngine
         iprImage
         Qt6::Core
         Qt6::Gui
+        Qt6::Network
         Qt6::Quick
         Qt6::Concurrent
         TIFF::TIFF
@@ -590,6 +602,16 @@ if(BUILD_TESTING)
     set_tests_properties(noiseSessionTests PROPERTIES LABELS "unit;noise" TIMEOUT 60)
     ipr_add_test(languageTests tests/language_test.cpp)
     set_tests_properties(languageTests PROPERTIES LABELS "unit;i18n" TIMEOUT 60)
+    add_executable(lensfunCalibrationTests tests/lensfun_calibration_test.cpp)
+    target_link_libraries(lensfunCalibrationTests PRIVATE iprEngine)
+    add_test(NAME lensfunCalibrationTests COMMAND lensfunCalibrationTests
+             ${CMAKE_CURRENT_SOURCE_DIR}/tests/fixtures/lensfun-parity-v1.json)
+    set_tests_properties(lensfunCalibrationTests PROPERTIES LABELS "unit;profiles" TIMEOUT 60)
+    add_executable(lensSourceTests tests/lens_source_test.cpp)
+    target_link_libraries(lensSourceTests PRIVATE iprEngine)
+    add_test(NAME lensSourceTests COMMAND lensSourceTests
+             ${CMAKE_CURRENT_SOURCE_DIR}/tests/fixtures/lensfun-parity-v1.json)
+    set_tests_properties(lensSourceTests PROPERTIES LABELS "unit;profiles" TIMEOUT 120)
     ipr_add_test(noiseAssistantTests tests/noise_assistant_test.cpp)
     set_tests_properties(noiseAssistantTests PROPERTIES LABELS "unit;noise" TIMEOUT 120)
     add_executable(iprNoiseThresholdProbe EXCLUDE_FROM_ALL tests/noise_threshold_probe.cpp)

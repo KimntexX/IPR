@@ -115,6 +115,10 @@ struct LcpApplied
     double zoom = 1.0;
 };
 
+// Where Lightroom, Camera Raw and DNG Converter keep their profiles, whether there or not; empty
+// where they do not exist.
+QString adobeProfileDirectory();
+bool adobeLensProfilesInstalled();
 QStringList defaultProfileDirectories();
 PreparedProfileCache::Statistics preparedProfileCacheStats();
 void configurePreparedProfileCache(quint64 budgetBytes, int entryLimit = 16);
@@ -145,6 +149,8 @@ Selection findProfiles(const QString &cameraMake, const QString &cameraModel,
                        const QString &lensMake, const QString &lensModel,
                        const QStringList &profileDirectories = {},
                        const std::function<bool()> &cancelled = {});
+// Searches again from now on: profiles were installed, or the user asks for it.
+void forgetSelections();
 // Camera RGB input -> linear Rec.2020 D65 output (unbounded float).
 // renderFromCameraSignal returns this same master domain.
 bool applyDcp(const QString &fileName, ipr::Image &cameraRgb,

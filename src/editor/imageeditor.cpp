@@ -11,6 +11,7 @@
 #include "ToneCurve.h"
 #include "RawDecoder.h"
 #include "CameraProfileEngine.h"
+#include "LensSource.h"
 #include "imageprovider.h"
 #include "ThumbnailProvider.h"
 
@@ -803,6 +804,17 @@ void ImageEditor::setChromaticAberrationEnabled(bool enabled)
 {
     if (busy() || !rawImage() || enabled == m_raw.chromaticAberrationEnabled) return;
     m_raw.chromaticAberrationEnabled = enabled;
+    reloadRawDevelopment();
+}
+
+void ImageEditor::searchLensProfile()
+{
+    if (busy() || !rawImage()) return;
+    LensSource::sourcesChanged();
+    m_raw.lensProfile.clear();
+    m_raw.lensProfileSha256.clear();
+    m_raw.lensProfileResolved = false;
+    m_raw.warning.clear();
     reloadRawDevelopment();
 }
 
@@ -2780,7 +2792,7 @@ void ImageEditor::beginLoad(const QString &fileName, const QString &extension,
         m_dcpSource->chromaticAberrationEnabled == m_raw.chromaticAberrationEnabled &&
         m_dcpSource->preLensSignal == m_denoiseBeforeProfile &&
         m_dcpSource->signedDevelopment == m_denoiseBeforeProfile &&
-        m_dcpSource->metadata.lcpPath == options.lcpProfileOverride &&
+        !options.automaticLcpSelection && m_dcpSource->metadata.lcpPath == options.lcpProfileOverride &&
         m_dcpSource->metadata.lcpSha256 == RawSelection::digest(options.lcpProfileOverride) &&
         (m_raw.cameraProfile.isEmpty() || !options.dcpProfileOverride.isEmpty());
     m_neuralReload = false;

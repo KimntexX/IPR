@@ -9,6 +9,7 @@ Basic.Dialog {
     required property var preferences
     // Object detection service (B5); null when the host provides none.
     property var segmentation: null
+    property var lensService: null
     title: qsTr("Préférences")
     anchors.centerIn: Overlay.overlay
     width: Math.min(parent ? parent.width - 40 : 680, 680)
@@ -129,6 +130,10 @@ Basic.Dialog {
                 helpText: qsTr("Configure les options de développement RAW et autorise les outils IA.")
             }
             PreferenceTab {
+                text: qsTr("Objectifs")
+                helpText: qsTr("Choisit d’où viennent les corrections des objectifs et installe les bases qui manquent.")
+            }
+            PreferenceTab {
                 text: qsTr("Raccourcis")
                 helpText: qsTr("Permet de consulter et de modifier les raccourcis clavier.")
             }
@@ -179,6 +184,15 @@ Basic.Dialog {
                     preferences: root.preferences
                     editor: root.editor
                     segmentation: root.segmentation
+                }
+            }
+            PreferenceScrollView {
+                id: opticsScroll
+                objectName: "opticsPreferencesPage"
+                OpticsPreferencesPane {
+                    width: opticsScroll.availableWidth
+                    preferences: root.preferences
+                    service: root.lensService
                 }
             }
             PreferenceScrollView {

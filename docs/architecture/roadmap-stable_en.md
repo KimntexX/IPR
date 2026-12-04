@@ -1,6 +1,6 @@
 # Stable roadmap — IPR v1.Y.X
 
-<!-- translation-source: docs/architecture/roadmap-stable.md; sha256: 8531855013100ff3c52b5ca76977b0540c0c69a9f5655d1702dc7cee702a5a8a -->
+<!-- translation-source: docs/architecture/roadmap-stable.md; sha256: 86b672a672cceccf629067407dfed894eb7487e68b265cdb8f60a1aad92269b1 -->
 
 *[Français](roadmap-stable.md) | [English](roadmap-stable_en.md)*
 
@@ -55,8 +55,8 @@ lists the remaining work for these cameras by release priority.
   other available variants), ISO ranges, reference lenses, and available
   editing panels. Decoder compatibility, availability of a color profile,
   and camera noise qualification each require their own evidence.
-- Deliver the local noise qualification assistant. A decision is pending
-  on IPR color profiles for the two cameras (Section 4, #39). Keep
+- Deliver the local noise qualification assistant. IPR's base styles
+  for the two cameras are delivered (Section 4, #39). Keep
   conventional processing available when acceleration or a compatible
   neural model is unavailable. Measure image quality on the reference
   machine, then test the basic workflow on a less capable system.
@@ -126,7 +126,7 @@ Items marked **Decision pending** require the project owner’s decision.
 | [#36](https://github.com/KimntexX/IPR/issues/36) Website and updates | — | Website, downloads, and update checks | — |
 | [#37](https://github.com/KimntexX/IPR/issues/37) Languages | Check of the whole application in English | — | — |
 | [#38](https://github.com/KimntexX/IPR/issues/38) DCP black rendering | — | Very dark scenes (IMG_7217) | Other cameras lacking the tag |
-| [#39](https://github.com/KimntexX/IPR/issues/39) IPR profiles | **Decision pending:** without Lightroom installed, both cameras develop, but the rendering is dull and highlights clip abruptly (checked on December 3). IPR profiles themselves are postponed after v1 | IPR profiles of the 60D and R6 Mark III, creation tool | Other cameras |
+| [#39](https://github.com/KimntexX/IPR/issues/39) IPR profiles | None: the IPR Neutral, Standard and Vivid styles of the 60D and R6 Mark III are in the application, accepted by the user on December 4 | IPR profiles of the 60D and R6 Mark III, creation tool | Other cameras |
 | [#40](https://github.com/KimntexX/IPR/issues/40) HDR exposure | — | Initial exposure when opening a merged DNG | — |
 | [#41](https://github.com/KimntexX/IPR/issues/41) Segmentation | — | Edge quality (omissions, spill, fine details) and gesture-guided model | 85% target against human references, lifted-shadow view, and automatic sky and subject selection (D5, assigned to Codex alongside the priority batches) |
 | [#42](https://github.com/KimntexX/IPR/issues/42) HDR merge | — (v1 ships the current merge, decided on December 3) | High-contrast, handheld, and moving-subject series, then an audit; deghosting tolerance | DNG in Photoshop and DxO, opening Lightroom HDR DNG (JPEG XL), and HDR panoramas |

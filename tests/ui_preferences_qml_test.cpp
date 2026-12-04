@@ -1,8 +1,11 @@
+#include "LensSourceService.h"
 #include "UiPreferences.h"
 #include "imageeditor.h"
 #include "controlled_memory.h"
 #include "imageprovider.h"
 
+#include <QFile>
+#include <QCryptographicHash>
 #include <QGuiApplication>
 #include <QFont>
 #include <QFontDatabase>
@@ -179,6 +182,24 @@ int main(int argc, char **argv)
         preferences.setValue("layout/showHistogram", false);
         preferences.setValue("layout/showFilmstrip", false);
         preferences.setValue("theme/background", "#112233");
+        // Neither source on this computer; Lensfun served from a folder.
+        QTemporaryDir lenses;
+        qputenv("IPR_ADOBE_CAMERARAW_DIR", lenses.filePath("adobe").toUtf8());
+        LensfunDatabase::setRootForTests(lenses.filePath("lensfun"));
+        const QByteArray database = "<lensdatabase version=\"2\"></lensdatabase>";
+        QFile served(lenses.filePath("a.xml"));
+        if (!check(served.open(QIODevice::WriteOnly) && served.write(database) == database.size() && served.flush(), "Lensfun served")) return 1;
+        LensfunDatabase::Release release;
+        release.commit = QString(40, QLatin1Char('a'));
+        release.date = QStringLiteral("2026-12-03");
+        release.url = QUrl::fromLocalFile(lenses.path()).toString() + QStringLiteral("/%1");
+        release.credit = QStringLiteral("Lensfun contributors");
+        release.licence = QStringLiteral("CC BY-SA 3.0");
+        release.bytes = database.size();
+        release.files.push_back({QStringLiteral("a.xml"), database.size(),
+                                 QString::fromLatin1(QCryptographicHash::hash(database, QCryptographicHash::Sha256).toHex())});
+        LensSourceService lensSources({release, {}, {}});
+        engine.rootContext()->setContextProperty("lensSources", &lensSources);
         engine.rootContext()->setContextProperty("imageEditor", &editor);
         engine.rootContext()->setContextProperty("uiPreferences", &preferences);
         QQmlComponent mainComponent(&engine, QUrl(QStringLiteral("qrc:/IPR/Main.qml")));
@@ -319,9 +340,9 @@ int main(int argc, char **argv)
                    "panel visibility and preferences dialog should react at runtime")) return 1;
         QObject *tabs = dialog->findChild<QObject *>("preferencesTabs");
         const QStringList pages{"interfacePreferencesPage", "appearancePreferencesPage", "advancedRawPreferencesPage",
-                                "shortcutsPreferencesPage"};
-        if (!check(tabs && tabs->property("count").toInt() == 4,
-                   "preferences must provide four independent navigation tabs")) return 1;
+                                "opticsPreferencesPage", "shortcutsPreferencesPage"};
+        if (!check(tabs && tabs->property("count").toInt() == 5,
+                   "preferences must provide five independent navigation tabs")) return 1;
         for (int index = 0; index < pages.size(); ++index) {
             tabs->setProperty("currentIndex", index);
             QCoreApplication::processEvents();
@@ -342,9 +363,32 @@ int main(int argc, char **argv)
                     quick->grabWindow().save(QStringLiteral("%1-%2.png").arg(grab).arg(index));
             }
         }
-        // A shortcut is typed into its field, then works: Ctrl+H hides the histogram.
+        // The lens sources: one is chosen, then Lensfun is installed from its button.
         {
             tabs->setProperty("currentIndex", 3);
+            QCoreApplication::processEvents();
+            const auto shown = [&](const char *name) {
+                QObject *item = dialog->findChild<QObject *>(QString::fromLatin1(name));
+                return item && item->property("visible").toBool();
+            };
+            QObject *source = dialog->findChild<QObject *>("lensSourceSelector");
+            if (!check(source && source->property("currentIndex").toInt() == 0, "the source is automatic at first")) return 1;
+            QMetaObject::invokeMethod(source, "activated", Q_ARG(int, 2));
+            if (!check(preferences.value("lens/source").toString() == QLatin1String("lensfun") &&
+                       !preferences.setValue("lens/source", "other"),
+                       "the chosen source is kept, another word is not")) return 1;
+            if (!check(shown("installLensfunButton") && shown("installAdobeButton") && !shown("cancelLensfunButton") && !shown("lensSourceMessage"),
+                       "both missing sources offer their installation")) return 1;
+            QMetaObject::invokeMethod(dialog->findChild<QObject *>("installLensfunButton"), "clicked");
+            if (!check(shown("cancelLensfunButton") && shown("lensfunProgress") && !shown("installLensfunButton") &&
+                       !dialog->findChild<QObject *>("installAdobeButton")->property("enabled").toBool(), "one installation at a time")) return 1;
+            for (int waited = 0; waited < 500 && !lensSources.task().isEmpty(); ++waited) settle(10);
+            if (!check(lensSources.lensfunInstalled() && !shown("installLensfunButton") && !shown("cancelLensfunButton") && shown("lensSourceMessage"),
+                       "the page follows the installation")) return 1;
+        }
+        // A shortcut is typed into its field, then works: Ctrl+H hides the histogram.
+        {
+            tabs->setProperty("currentIndex", 4);
             QCoreApplication::processEvents();
             const std::function<QQuickItem *(QQuickItem *, const QString &)> item =
                 [&](QQuickItem *from, const QString &name) -> QQuickItem * {
