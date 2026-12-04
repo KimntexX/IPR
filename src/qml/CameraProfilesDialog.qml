@@ -5,8 +5,8 @@ import QtQuick.Dialogs
 import QtQuick.Layouts
 
 // Every camera profile the open photo can use ("Autre…" of the profile list): one is applied, taken
-// off the list or put back, imported, or made from a style of IPR. On the left and without a shade,
-// so that the photo stays visible while profiles are tried.
+// off the list or put back, imported, or made from a style of IPR. Without a shade and moved by its
+// title, so that the photo stays visible while profiles are tried.
 Basic.Dialog {
     id: root
     required property var editor
@@ -19,14 +19,16 @@ Basic.Dialog {
         { origin: "other", title: qsTr("Autres profils") }
     ]
     title: qsTr("Profils couleur")
-    x: 20
-    y: parent ? Math.max(20, (parent.height - height) / 2) : 20
     width: Math.min(parent ? parent.width - 40 : 560, 560)
     height: Math.min(parent ? parent.height - 40 : 680, 680)
     padding: 14
     modal: true
     dim: false
     standardButtons: Dialog.NoButton
+    // On the left until the user moves it, then where it was left; always whole within the window.
+    property point wanted: Qt.point(20, -1)
+    x: parent ? Math.max(0, Math.min(wanted.x, parent.width - width)) : 0
+    y: parent ? Math.max(0, Math.min(wanted.y < 0 ? (parent.height - height) / 2 : wanted.y, parent.height - height)) : 0
     onOpened: message = ""
     onClosed: variantForm.visible = false
 
@@ -56,6 +58,20 @@ Basic.Dialog {
 
     header: Label {
         text: root.title
+        MouseArea {
+            objectName: "cameraProfilesTitle"
+            anchors.fill: parent
+            cursorShape: Qt.SizeAllCursor
+            property point grabbed   // of the window, from its corner
+            onPressed: mouse => {
+                const at = mapToItem(root.parent, mouse.x, mouse.y)
+                grabbed = Qt.point(at.x - root.x, at.y - root.y)
+            }
+            onPositionChanged: mouse => {
+                const at = mapToItem(root.parent, mouse.x, mouse.y)
+                root.wanted = Qt.point(at.x - grabbed.x, Math.max(0, at.y - grabbed.y))
+            }
+        }
         leftPadding: 14
         topPadding: 14
         bottomPadding: 8

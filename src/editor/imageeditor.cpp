@@ -628,7 +628,7 @@ QString ImageEditor::imageInfo() const
     if (!m_sourceMetadata.lensModel.isEmpty())
         info += QStringLiteral(" / ") + m_sourceMetadata.lensModel;
     if (!m_sourceMetadata.dcpProfile.isEmpty())
-        info += QStringLiteral(" — DCP: ") + m_sourceMetadata.dcpProfile;
+        info += QStringLiteral(" — DCP: ") + RawSelection::profileName(m_raw, m_sourceMetadata);
     if (!m_sourceMetadata.lcpProfile.isEmpty())
         info += QStringLiteral(" — LCP: ") + m_sourceMetadata.lcpProfile;
     if (!m_original.sourceProfile.isEmpty())

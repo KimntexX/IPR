@@ -2,6 +2,7 @@
 
 #include <QFontDatabase>
 #include <QGuiApplication>
+#include <QMouseEvent>
 #include <QQmlComponent>
 #include <QQmlContext>
 #include <QQmlEngine>
@@ -9,6 +10,7 @@
 #include <QQuickWindow>
 #include <QTemporaryDir>
 
+#include <cmath>
 #include <iostream>
 #include <memory>
 
@@ -106,6 +108,39 @@ int main(int argc, char **argv)
     QCoreApplication::processEvents();
     if (!check(dialog->property("visible").toBool() && list->property("currentIndex").toInt() == 2 && asked().isEmpty(),
                "Autre… opens the window and leaves the photo's profile")) return 1;
+    {   // Moved by its title, and never out of the window.
+        auto *quick = qobject_cast<QQuickWindow *>(window.get());
+        const auto drag = [&](QPointF by) {
+            auto *title = qobject_cast<QQuickItem *>(find("cameraProfilesTitle"));
+            if (!title) return;
+            const QPointF from = title->mapToScene({40, 20});
+            const auto send = [&](QEvent::Type type, QPointF at, Qt::MouseButton button, Qt::MouseButtons buttons) {
+                QMouseEvent event(type, at, quick->mapToGlobal(at), button, buttons, Qt::NoModifier);
+                QCoreApplication::sendEvent(quick, &event);
+                QCoreApplication::processEvents();
+            };
+            send(QEvent::MouseButtonPress, from, Qt::LeftButton, Qt::LeftButton);
+            for (int step = 1; step <= 10; ++step)
+                send(QEvent::MouseMove, from + by * step / 10.0, Qt::NoButton, Qt::LeftButton);
+            send(QEvent::MouseButtonRelease, from + by, Qt::LeftButton, Qt::NoButton);
+        };
+        const auto place = [&] { return QPointF(dialog->property("x").toDouble(), dialog->property("y").toDouble()); };
+        const QPointF first = place();
+        drag({300, 30});
+        const QPointF moved = place();
+        if (!check(first.x() == 20 && std::abs(moved.x() - 320) < 1 && std::abs(moved.y() - first.y() - 30) < 1, "the window follows its title")) {
+            std::cerr << moved.x() << ' ' << moved.y() << ' ' << first.y() << std::endl;
+            return 1;
+        }
+        drag({2000, 2000});
+        if (!check(place() == QPointF(1000 - dialog->property("width").toDouble(), 800 - dialog->property("height").toDouble()), "it stays whole in sight")) return 1;
+        QMetaObject::invokeMethod(dialog, "close");
+        QCoreApplication::processEvents();
+        const QPointF left = place();
+        QMetaObject::invokeMethod(dialog, "open");
+        QCoreApplication::processEvents();
+        if (!check(place() == left, "it opens again where it was left")) return 1;
+    }
     list->setProperty("currentIndex", 3);
     QMetaObject::invokeMethod(list, "activated", Q_ARG(int, 3));
     if (!check(asked() == QLatin1String("use landscape.dcp") && list->property("currentIndex").toInt() == 3, "a profile of the list is applied")) return 1;

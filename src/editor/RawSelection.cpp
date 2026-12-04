@@ -252,16 +252,19 @@ QVariantList cameraProfiles(const Choice &choice, const QStringList &available)
     return result;
 }
 
+QString profileName(const Choice &choice, const ImageMetadata &metadata)
+{
+    const bool chosen = !choice.cameraProfile.isEmpty() && QFileInfo(choice.cameraProfile).completeBaseName() == metadata.dcpProfile;
+    return chosen ? CameraProfileLibrary::described({choice.cameraProfile}).front().name : metadata.dcpProfile;
+}
+
 QString developmentStatus(const Choice &choice, const ImageMetadata &metadata, bool hasImage,
                           bool automaticWhiteBalance)
 {
     if (!hasImage)
         return QCoreApplication::translate("RawSelection", "Ouvrez un RAW pour choisir son profil.");
-    // By the name the list gives it, when it is the recipe's.
-    const bool chosen = !choice.cameraProfile.isEmpty() && QFileInfo(choice.cameraProfile).completeBaseName() == metadata.dcpProfile;
     const QString profile = metadata.dcpProfile.isEmpty()
-        ? QCoreApplication::translate("RawSelection", "aucun DCP (image non RAW ou matrice LibRaw)")
-        : chosen ? CameraProfileLibrary::described({choice.cameraProfile}).front().name : metadata.dcpProfile;
+        ? QCoreApplication::translate("RawSelection", "aucun DCP (image non RAW ou matrice LibRaw)") : profileName(choice, metadata);
     const QString warning = choice.warning + metadata.developmentWarning;
     const QString prefix = (warning.isEmpty() ? QString() : QCoreApplication::translate("RawSelection", "Attention : %1\n").arg(warning))
         + QCoreApplication::translate("RawSelection", "Profil utilisé : %1\n").arg(profile);
