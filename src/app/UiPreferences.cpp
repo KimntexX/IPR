@@ -98,6 +98,21 @@ QVariantMap UiPreferences::theme() const
     return result;
 }
 
+QStringList UiPreferences::hiddenProfiles() const
+{
+    return value(QStringLiteral("profiles/hidden")).toString().split(QLatin1Char('|'), Qt::SkipEmptyParts);
+}
+
+bool UiPreferences::setProfileHidden(const QString &name, bool hidden)
+{
+    QStringList names = hiddenProfiles();
+    names.removeAll(name);
+    if (hidden && !name.contains(QLatin1Char('|')))
+        names.append(name);
+    names.sort();
+    return setValue(QStringLiteral("profiles/hidden"), names.join(QLatin1Char('|')));
+}
+
 QVariantMap UiPreferences::layout() const
 {
     QVariantMap result;
@@ -202,6 +217,12 @@ QVariant UiPreferences::normalized(const QString &key, const QVariant &input, bo
     if (key == QStringLiteral("interface/language")) {
         const QString text = input.toString().trimmed().toLower();
         *ok = QStringList{"system", "fr", "en"}.contains(text);
+        return *ok ? QVariant(text) : QVariant{};
+    }
+    if (key == QStringLiteral("profiles/hidden")) {
+        // An unquoted comma in the ini file splits the value, as for the shortcuts.
+        const QString text = input.typeId() == QMetaType::QStringList ? input.toStringList().join(QLatin1Char(',')) : input.toString();
+        *ok = text.size() <= 4096;
         return *ok ? QVariant(text) : QVariant{};
     }
     if (key == QStringLiteral("lens/source")) {

@@ -136,6 +136,25 @@ Les restrictions du profil doivent correspondre aux métadonnées disponibles. U
 
 Lorsque plusieurs LCP correspondent au boîtier, IPR évalue tous les candidats et retient celui dont l'identifiant d'objectif (`Lens` ou `LensPrettyName`) correspond le plus précisément aux métadonnées RAW. Une égalité exacte est prioritaire ; sinon, l'identifiant doit partager à la fois des termes significatifs et des caractéristiques numériques avec l'objectif source. Un identifiant réduit à une seule plage focale, telle que `24-105mm`, n'est donc pas suffisant pour sélectionner un profil : il ne peut plus faire choisir le profil Sigma 24-105 mm f/4 pour un Canon RF 24-105 mm f/2,8. Deux noms qui donnent une focale ou une ouverture différente désignent deux objectifs : l'un ne remplace jamais l'autre. Les coefficients sont écrits en puissances de la focale divisée par le rayon ; ceux d'un téléobjectif sont donc très grands (10¹² au sixième ordre à 800 mm). Le moteur demande seulement qu'ils soient des nombres finis. Jusqu'au 4 décembre 2026, une borne fixe refusait 533 des 3 633 profils installés par Adobe, et un objectif voisin prenait leur place : un EF-S 55-250 mm recevait le profil d'un 18-55 mm.
 
+### Profils de l'utilisateur
+
+`CameraProfileLibrary` décrit les profils comme l'utilisateur les connaît : leur nom
+(`ProfileName`, sans le boîtier) et leur origine (les siens, IPR, Adobe, autres). Deux
+profils de même nom sont distingués par leur fichier. Les siens sont dans
+`AppDataLocation/profiles/dcp`, une racine que le moteur parcourt déjà.
+
+- **Import** : le fichier est copié tel quel sous un nom qui commence par le boîtier, si
+  `UniqueCameraModel` est celui de la photo.
+- **Variante** : à partir d'un style d'IPR ou d'une autre variante, jamais d'un profil
+  d'Adobe. Le contraste transforme la courbe de tonalité, qui garde le noir, le gris moyen
+  (0,18) et le blanc. La saturation multiplie les quatre facteurs de la table de saturation ;
+  une hausse épargne les couleurs déjà pures. Les matrices du boîtier ne changent pas.
+- Un fichier écrit ne change plus, car les recettes gardent son empreinte. La suppression
+  passe par la corbeille et ne touche que ce dossier.
+
+`UniqueCameraModel` prime désormais sur le début du nom de fichier : les profils d'un
+« Canon EOS 60Da » ne sont plus proposés pour un « Canon EOS 60D ».
+
 ### Source des profils d'objectif
 
 `LensSource` porte le choix fait dans **Préférences > Objectifs** (`lens/source`) :

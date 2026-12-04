@@ -1,6 +1,7 @@
 #include "RawSelection.h"
 
 #include "CameraProfileEngine.h"
+#include "CameraProfileLibrary.h"
 #include "LensSource.h"
 #include "ColorPipeline.h"
 #include "RawNormalization.h"
@@ -232,14 +233,29 @@ QString cacheKey(const QString &fileName, bool automaticWhiteBalance, const QStr
 
 QVariantList cameraProfiles(const Choice &choice, const QStringList &available)
 {
+    const auto originOf = [](CameraProfileLibrary::Origin origin) {
+        switch (origin) {
+        case CameraProfileLibrary::Origin::Own: return QStringLiteral("own");
+        case CameraProfileLibrary::Origin::Ipr: return QStringLiteral("ipr");
+        case CameraProfileLibrary::Origin::Adobe: return QStringLiteral("adobe");
+        case CameraProfileLibrary::Origin::Other: break;
+        }
+        return QStringLiteral("other");
+    };
     QVariantList result{QVariantMap{{"name", QCoreApplication::translate("RawSelection", "Automatique (catalogue)")}, {"path", QString()}}};
-    for (const auto &path : available)
-        result.append(QVariantMap{{"name", QFileInfo(path).completeBaseName()}, {"path", path}});
+    for (const CameraProfileLibrary::Profile &profile : CameraProfileLibrary::described(available))
+        result.append(QVariantMap{{"name", profile.name}, {"path", profile.path}, {"origin", originOf(profile.origin)}, {"style", profile.style}});
     if (!choice.cameraProfile.isEmpty() && !available.contains(choice.cameraProfile))
         result.append(QVariantMap{{"name", QCoreApplication::translate("RawSelection", "IPR ne retrouve pas le profil « %1 ». Choisissez un profil dans Développement RAW.")
                                                .arg(QFileInfo(choice.cameraProfile).completeBaseName())},
                                   {"path", choice.cameraProfile}});
     return result;
+}
+
+QString profileName(const Choice &choice, const ImageMetadata &metadata)
+{
+    const bool chosen = !choice.cameraProfile.isEmpty() && QFileInfo(choice.cameraProfile).completeBaseName() == metadata.dcpProfile;
+    return chosen ? CameraProfileLibrary::described({choice.cameraProfile}).front().name : metadata.dcpProfile;
 }
 
 QString developmentStatus(const Choice &choice, const ImageMetadata &metadata, bool hasImage,
@@ -248,7 +264,7 @@ QString developmentStatus(const Choice &choice, const ImageMetadata &metadata, b
     if (!hasImage)
         return QCoreApplication::translate("RawSelection", "Ouvrez un RAW pour choisir son profil.");
     const QString profile = metadata.dcpProfile.isEmpty()
-        ? QCoreApplication::translate("RawSelection", "aucun DCP (image non RAW ou matrice LibRaw)") : metadata.dcpProfile;
+        ? QCoreApplication::translate("RawSelection", "aucun DCP (image non RAW ou matrice LibRaw)") : profileName(choice, metadata);
     const QString warning = choice.warning + metadata.developmentWarning;
     const QString prefix = (warning.isEmpty() ? QString() : QCoreApplication::translate("RawSelection", "Attention : %1\n").arg(warning))
         + QCoreApplication::translate("RawSelection", "Profil utilisé : %1\n").arg(profile);

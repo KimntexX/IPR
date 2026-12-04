@@ -80,6 +80,8 @@ QString cacheKey(const QString &fileName, bool automaticWhiteBalance,
 
 // The profiles offered for the photo: automatic, the available ones, and a saved one missing.
 QVariantList cameraProfiles(const Choice &choice, const QStringList &available);
+// The camera profile of the photo by the name the list gives it; empty without one.
+QString profileName(const Choice &choice, const ImageMetadata &metadata);
 // The RAW panel's status: the profile used, the normalization, the warnings.
 QString developmentStatus(const Choice &choice, const ImageMetadata &metadata, bool hasImage,
                           bool automaticWhiteBalance);

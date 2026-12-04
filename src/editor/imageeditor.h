@@ -276,6 +276,12 @@ public:
     QString rawNormalizationManifest() const;
     QString rawDevelopmentStatus() const;
     Q_INVOKABLE void setCameraProfile(const QString &path);
+    // The user's own camera profiles (CameraProfileLibrary), for the camera of the photo. A new one is
+    // applied to it. Each gives the reason of a refusal, empty when it is done.
+    Q_INVOKABLE QString importCameraProfile(const QUrl &file);
+    Q_INVOKABLE QString createCameraProfile(const QString &style, const QString &name, int contrast, int saturation);
+    // False for the profile of the photo, which must take another one first.
+    Q_INVOKABLE bool removeCameraProfile(const QString &path);
     Q_INVOKABLE void setRawNormalizationEnabled(bool enabled);
     Q_INVOKABLE void setRawNormalizationManifest(const QUrl &file);
     Q_INVOKABLE QUrl defaultExportFile(const QString &format,
@@ -479,6 +485,8 @@ private:
     // The cache identity of the open photo's development, with its neural stage when allowed.
     QString developmentKey(const QString &fileName, bool automaticWhiteBalance) const;
     void reloadRawDevelopment();
+    QStringList usableCameraProfiles() const;
+    void takeNewCameraProfile(const QString &path);
     RawDevelopment rawDevelopmentRecipe() const;
     void beginLoad(const QString &fileName, const QString &extension,
                    bool automaticWhiteBalance, bool freshOpen);

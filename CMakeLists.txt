@@ -202,6 +202,8 @@ set(IPR_ENGINE_SOURCES
     src/editor/DetailTiles.cpp
     src/profiles/CameraProfileEngine.h
     src/profiles/CameraProfileEngine.cpp
+    src/profiles/CameraProfileLibrary.h
+    src/profiles/CameraProfileLibrary.cpp
     src/profiles/LensSource.h
     src/profiles/LensSource.cpp
     src/profiles/LensfunDatabase.h
@@ -293,6 +295,7 @@ set(IPR_QML_FILES
     src/qml/ImageCanvasBackground.qml
     src/qml/AdvancedRawPreferencesPane.qml
     src/qml/OpticsPreferencesPane.qml
+    src/qml/CameraProfilesDialog.qml
     src/qml/InterfacePaletteSelector.qml
     src/qml/AppMenu.qml
     src/qml/HistoryModule.qml
@@ -607,6 +610,14 @@ if(BUILD_TESTING)
     add_test(NAME lensfunCalibrationTests COMMAND lensfunCalibrationTests
              ${CMAKE_CURRENT_SOURCE_DIR}/tests/fixtures/lensfun-parity-v1.json)
     set_tests_properties(lensfunCalibrationTests PROPERTIES LABELS "unit;profiles" TIMEOUT 60)
+    add_executable(cameraProfileLibraryTests tests/camera_profile_library_test.cpp)
+    target_link_libraries(cameraProfileLibraryTests PRIVATE iprEngine)
+    add_test(NAME cameraProfileLibraryTests COMMAND cameraProfileLibraryTests ${CMAKE_CURRENT_SOURCE_DIR}/profiles/dcp)
+    set_tests_properties(cameraProfileLibraryTests PROPERTIES LABELS "unit;profiles" TIMEOUT 60)
+    ipr_add_test(cameraProfilesQmlTests tests/camera_profiles_qml_test.cpp)
+    target_compile_definitions(cameraProfilesQmlTests PRIVATE IPR_QML_DIRECTORY="${IPR_SOURCE_ROOT}/qml")
+    set_tests_properties(cameraProfilesQmlTests PROPERTIES LABELS "unit;profiles;qml" TIMEOUT 60
+        ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_QUICK_BACKEND=software;QT_QUICK_CONTROLS_STYLE=Basic")
     add_executable(lensSourceTests tests/lens_source_test.cpp)
     target_link_libraries(lensSourceTests PRIVATE iprEngine)
     add_test(NAME lensSourceTests COMMAND lensSourceTests
@@ -927,6 +938,7 @@ if(BUILD_TESTING)
     ipr_add_test(rawNormalizationTests tests/raw_normalization_test.cpp)
     target_compile_definitions(rawNormalizationTests PRIVATE IPR_OWN_PROFILE_DIRECTORY="${CMAKE_CURRENT_SOURCE_DIR}/profiles/dcp")
     ipr_add_test(editorRawDevelopmentTests tests/editor_raw_development_test.cpp)
+    target_compile_definitions(editorRawDevelopmentTests PRIVATE IPR_OWN_PROFILE_DIRECTORY="${CMAKE_CURRENT_SOURCE_DIR}/profiles/dcp")
     add_executable(editorNeuralTests tests/editor_neural_test.cpp)
     target_link_libraries(editorNeuralTests PRIVATE iprEngine)
     target_compile_definitions(editorNeuralTests PRIVATE IPR_QML_DIRECTORY="${CMAKE_CURRENT_SOURCE_DIR}/src/qml")

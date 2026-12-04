@@ -151,6 +151,8 @@ Selection findProfiles(const QString &cameraMake, const QString &cameraModel,
                        const std::function<bool()> &cancelled = {});
 // Searches again from now on: profiles were installed, or the user asks for it.
 void forgetSelections();
+// The same for the lists of camera profiles alone: one was added or removed.
+void forgetDcpProfiles();
 // Camera RGB input -> linear Rec.2020 D65 output (unbounded float).
 // renderFromCameraSignal returns this same master domain.
 bool applyDcp(const QString &fileName, ipr::Image &cameraRgb,

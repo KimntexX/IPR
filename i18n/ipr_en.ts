@@ -534,6 +534,176 @@
     </message>
 </context>
 <context>
+    <name>CameraProfileLibrary</name>
+    <message>
+        <source>IPR ne peut pas écrire dans son dossier de profils. Vérifiez l’espace libre et les droits du dossier.</source>
+        <translation>IPR cannot write in its profile folder. Check the free space and the folder permissions.</translation>
+    </message>
+    <message>
+        <source>IPR ne prend pas en charge ce profil.</source>
+        <translation>IPR does not support this profile.</translation>
+    </message>
+    <message>
+        <source>Ce fichier n’est pas un profil couleur DCP.</source>
+        <translation>This file is not a DCP color profile.</translation>
+    </message>
+    <message>
+        <source>Ce profil est fait pour un autre boîtier (%1).</source>
+        <translation>This profile is made for another camera (%1).</translation>
+    </message>
+    <message>
+        <source>inconnu</source>
+        <translation>unknown</translation>
+    </message>
+    <message>
+        <source>Donnez un nom de 1 à 40 lettres, chiffres ou espaces.</source>
+        <translation>Give a name of 1 to 40 letters, digits or spaces.</translation>
+    </message>
+    <message>
+        <source>Un profil porte déjà ce nom. Choisissez-en un autre.</source>
+        <translation>A profile already has this name. Choose another one.</translation>
+    </message>
+    <message>
+        <source>Choisissez un style d’IPR comme point de départ.</source>
+        <translation>Choose an IPR style to start from.</translation>
+    </message>
+</context>
+<context>
+    <name>CameraProfilesDialog</name>
+    <message>
+        <source>Vos profils</source>
+        <translation>Your profiles</translation>
+    </message>
+    <message>
+        <source>Styles d’IPR</source>
+        <translation>IPR styles</translation>
+    </message>
+    <message>
+        <source>Profils d’Adobe</source>
+        <translation>Adobe’s profiles</translation>
+    </message>
+    <message>
+        <source>Autres profils</source>
+        <translation>Other profiles</translation>
+    </message>
+    <message>
+        <source>Profils couleur</source>
+        <translation>Color profiles</translation>
+    </message>
+    <message>
+        <source>Profils utilisables avec le boîtier de cette photo. La case place un profil dans la liste, pour tous les boîtiers.</source>
+        <translation>Profiles usable with this photo’s camera. The checkbox puts a profile in the list, for every camera.</translation>
+    </message>
+    <message>
+        <source>Ouvrez un RAW pour voir les profils de son boîtier.</source>
+        <translation>Open a RAW file to see the profiles of its camera.</translation>
+    </message>
+    <message>
+        <source>Affiche ou masque ce profil dans la liste. Une photo qui l’utilise le garde.</source>
+        <translation>Shows or hides this profile in the list. A photo that uses it keeps it.</translation>
+    </message>
+    <message>
+        <source>%1 (utilisé par cette photo)</source>
+        <translation>%1 (used by this photo)</translation>
+    </message>
+    <message>
+        <source>Met ce profil à la corbeille. Les photos qui l’utilisent demanderont un autre profil.</source>
+        <translation>Puts this profile in the bin. Photos that use it will ask for another profile.</translation>
+    </message>
+    <message>
+        <source>Supprimer</source>
+        <translation>Remove</translation>
+    </message>
+    <message>
+        <source>IPR n’a pas pu mettre ce profil à la corbeille.</source>
+        <translation>IPR could not put this profile in the bin.</translation>
+    </message>
+    <message>
+        <source>Applique ce profil à la photo ouverte.</source>
+        <translation>Applies this profile to the open photo.</translation>
+    </message>
+    <message>
+        <source>Utiliser</source>
+        <translation>Use</translation>
+    </message>
+    <message>
+        <source>Nouveau profil à partir d’un style d’IPR</source>
+        <translation>New profile from an IPR style</translation>
+    </message>
+    <message>
+        <source>Choisit le style de départ.</source>
+        <translation>Chooses the style to start from.</translation>
+    </message>
+    <message>
+        <source>Nom du profil</source>
+        <translation>Profile name</translation>
+    </message>
+    <message>
+        <source>Contraste</source>
+        <translation>Contrast</translation>
+    </message>
+    <message>
+        <source>Renforce ou adoucit le contraste autour du gris moyen.</source>
+        <translation>Strengthens or softens the contrast around middle gray.</translation>
+    </message>
+    <message>
+        <source>Saturation</source>
+        <translation>Saturation</translation>
+    </message>
+    <message>
+        <source>Renforce ou atténue les couleurs. À −100, l’image est en noir et blanc.</source>
+        <translation>Strengthens or weakens the colors. At −100, the image is black and white.</translation>
+    </message>
+    <message>
+        <source>Enregistre le profil et l’applique à la photo ouverte.</source>
+        <translation>Saves the profile and applies it to the open photo.</translation>
+    </message>
+    <message>
+        <source>Créer et appliquer</source>
+        <translation>Create and apply</translation>
+    </message>
+    <message>
+        <source>Le profil « %1 » est créé.</source>
+        <translation>The profile “%1” is created.</translation>
+    </message>
+    <message>
+        <source>Ajoute un fichier .dcp fait pour le boîtier de cette photo.</source>
+        <translation>Adds a .dcp file made for this photo’s camera.</translation>
+    </message>
+    <message>
+        <source>Importer un profil…</source>
+        <translation>Import a profile…</translation>
+    </message>
+    <message>
+        <source>Crée un profil à vous en changeant le contraste et la saturation d’un style d’IPR.</source>
+        <translation>Makes a profile of your own by changing the contrast and saturation of an IPR style.</translation>
+    </message>
+    <message>
+        <source>Créer un profil…</source>
+        <translation>Create a profile…</translation>
+    </message>
+    <message>
+        <source>Ferme la fenêtre.</source>
+        <translation>Closes the window.</translation>
+    </message>
+    <message>
+        <source>Fermer</source>
+        <translation>Close</translation>
+    </message>
+    <message>
+        <source>Importer un profil couleur</source>
+        <translation>Import a color profile</translation>
+    </message>
+    <message>
+        <source>Profil couleur DCP (*.dcp)</source>
+        <translation>DCP color profile (*.dcp)</translation>
+    </message>
+    <message>
+        <source>Le profil est ajouté et appliqué à la photo.</source>
+        <translation>The profile is added and applied to the photo.</translation>
+    </message>
+</context>
+<context>
     <name>CameraSignal</name>
     <message>
         <source>Choisissez un profil couleur compatible avec ce boîtier.</source>
@@ -1583,6 +1753,10 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
     <message>
         <source>Aucun</source>
         <translation>None</translation>
+    </message>
+    <message>
+        <source>Ouvrez d’abord un RAW du boîtier concerné.</source>
+        <translation>Open a RAW file from the camera first.</translation>
     </message>
     <message>
         <source>Le dossier sélectionné n&apos;est pas un dossier local.</source>
@@ -3893,6 +4067,10 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
 </context>
 <context>
     <name>RawDevelopmentModule</name>
+    <message>
+        <source>Autre…</source>
+        <translation>Other…</translation>
+    </message>
     <message>
         <source>Profil couleur DCP</source>
         <translation>DCP Color Profile</translation>

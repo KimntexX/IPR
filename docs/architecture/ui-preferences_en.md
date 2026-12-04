@@ -32,6 +32,7 @@ To return to initial values, with the application closed, rename the user file t
 | `layout` | `showImageInfo`, `showHistogram`, `showFilmstrip` | Visibility, also modifiable in View. |
 | `sections` | `rawDevelopment`, `light`, `curves`, `color`, `mixer`, `grading`, `effects`, `denoise`, `sharpening`, `export` | Ten independent groups; initially RAW Development / Profile and Light are open. |
 | `selection` | `toneCurveChannel=0`, `mixerBand=0`, `gradingZone=0` | Last curve channel, mixer band, and grading zone accessed. |
+| `profiles` | `hidden=` | Camera profiles taken off the list, by name, separated by `\|`, for every camera. |
 | `lens` | `source=auto`, `adobe` or `lensfun` | Source of the lens profiles for photos opened for the first time. |
 | `export` | `format=JPEG`, `quality=92` | Last chosen format and JPEG quality; not the destination directory. |
 

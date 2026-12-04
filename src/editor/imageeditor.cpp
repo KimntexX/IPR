@@ -11,6 +11,7 @@
 #include "ToneCurve.h"
 #include "RawDecoder.h"
 #include "CameraProfileEngine.h"
+#include "CameraProfileLibrary.h"
 #include "LensSource.h"
 #include "imageprovider.h"
 #include "ThumbnailProvider.h"
@@ -627,7 +628,7 @@ QString ImageEditor::imageInfo() const
     if (!m_sourceMetadata.lensModel.isEmpty())
         info += QStringLiteral(" / ") + m_sourceMetadata.lensModel;
     if (!m_sourceMetadata.dcpProfile.isEmpty())
-        info += QStringLiteral(" — DCP: ") + m_sourceMetadata.dcpProfile;
+        info += QStringLiteral(" — DCP: ") + RawSelection::profileName(m_raw, m_sourceMetadata);
     if (!m_sourceMetadata.lcpProfile.isEmpty())
         info += QStringLiteral(" — LCP: ") + m_sourceMetadata.lcpProfile;
     if (!m_original.sourceProfile.isEmpty())
@@ -758,7 +759,57 @@ QStringList ImageEditor::selectedImageUrls() const
 
 QVariantList ImageEditor::cameraProfiles() const
 {
-    return RawSelection::cameraProfiles(m_raw, m_sourceMetadata.availableDcpProfiles);
+    return RawSelection::cameraProfiles(m_raw, usableCameraProfiles());
+}
+
+// Those found when the photo was decoded, and the user's own as they are now: a photo kept in memory
+// does not know the profile added since.
+QStringList ImageEditor::usableCameraProfiles() const
+{
+    QStringList paths;
+    for (const QString &path : m_sourceMetadata.availableDcpProfiles)
+        if (QFileInfo::exists(path))
+            paths.append(path);
+    if (rawImage())
+        paths += CameraProfileLibrary::own(m_sourceMetadata.cameraMake, m_sourceMetadata.cameraModel);
+    paths.removeDuplicates();
+    return paths;
+}
+
+QString ImageEditor::importCameraProfile(const QUrl &file)
+{
+    if (!rawImage())
+        return tr("Ouvrez d’abord un RAW du boîtier concerné.");
+    QString error;
+    const QString path = CameraProfileLibrary::add(file.toLocalFile(), m_sourceMetadata.cameraMake, m_sourceMetadata.cameraModel, &error);
+    if (!path.isEmpty())
+        takeNewCameraProfile(path);
+    return error;
+}
+
+QString ImageEditor::createCameraProfile(const QString &style, const QString &name, int contrast, int saturation)
+{
+    if (!rawImage())
+        return tr("Ouvrez d’abord un RAW du boîtier concerné.");
+    QString error;
+    const QString path = CameraProfileLibrary::create(style, {name, contrast, saturation}, m_sourceMetadata.cameraMake, m_sourceMetadata.cameraModel, &error);
+    if (!path.isEmpty())
+        takeNewCameraProfile(path);
+    return error;
+}
+
+void ImageEditor::takeNewCameraProfile(const QString &path)
+{
+    setCameraProfile(path);
+    emit rawDevelopmentChanged();   // also when the editor is busy and the photo keeps its profile
+}
+
+bool ImageEditor::removeCameraProfile(const QString &path)
+{
+    if (path == m_raw.cameraProfile || !CameraProfileLibrary::remove(path))
+        return false;
+    emit rawDevelopmentChanged();
+    return true;
 }
 
 bool ImageEditor::rawImage() const
@@ -841,7 +892,7 @@ void ImageEditor::reloadRawDevelopment()
 void ImageEditor::setCameraProfile(const QString &path)
 {
     if (busy() || path == m_raw.cameraProfile ||
-        (!path.isEmpty() && !m_sourceMetadata.availableDcpProfiles.contains(path)))
+        (!path.isEmpty() && !usableCameraProfiles().contains(path)))
         return;
     m_raw.cameraProfile = path;
     m_raw.profileSha256 = RawSelection::digest(path);
