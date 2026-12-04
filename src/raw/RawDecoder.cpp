@@ -434,15 +434,18 @@ std::optional<double> estimateWhiteBalanceKelvin(const LibRaw &raw)
     return kelvin;
 }
 
+// Adobe's Camera Neutral where it is installed, as every photo edited so far has had; IPR's own
+// neutral style on a machine without it.
 void preferCameraNeutral(CameraProfileEngine::Selection &profiles, const QString &make, const QString &model,
                          const QStringList &directories)
 {
-    for (const auto &path : CameraProfileEngine::availableDcpProfiles(make, model, directories)) {
-        if (QFileInfo(path).completeBaseName().endsWith(" Camera Neutral", Qt::CaseInsensitive)) {
-            profiles.dcpPath = path;
-            return;
-        }
-    }
+    const QStringList available = CameraProfileEngine::availableDcpProfiles(make, model, directories);
+    for (const QString &neutral : {QStringLiteral(" Camera Neutral"), QStringLiteral(" IPR Neutral")})
+        for (const QString &path : available)
+            if (QFileInfo(path).completeBaseName().endsWith(neutral, Qt::CaseInsensitive)) {
+                profiles.dcpPath = path;
+                return;
+            }
 }
 
 // A camera signal IPR wrote: already demosaicked, corrected and calibrated.
@@ -478,6 +481,12 @@ ColorPipeline::WorkingImage decodeCameraDng(const QString &fileName, const Optio
     signal.whiteBalanceKelvin = content.whiteBalanceKelvin;
     signal.whiteBalanceApplied = true;
     signal.cameraNeutral = content.cameraNeutral;
+    if (CameraProfileEngine::isIprProfile(profiles.dcpPath)) {
+        // The exposure of another profile's calibration: IPR's styles hold their own.
+        content.renderOptions.cameraBaselineExposureEv = 0.0;
+        content.renderOptions.profileExposureCompensationEv = 0.0;
+        content.renderOptions.preserveToneCurveHue = true;
+    }
     ColorPipeline::WorkingImage image = CameraSignal::render(std::move(signal), profiles.dcpPath, content.renderOptions, error);
     if (image.isNull())
         return {};
@@ -726,7 +735,6 @@ ColorPipeline::WorkingImage decodeWithLibRaw(const QString &fileName,
             raw.imgdata.params.adjust_maximum_thr = 0.0f;
             dcpOptions.cameraBaselineExposureEv = calibration->baselineExposureEv;
             dcpOptions.profileExposureCompensationEv = calibration->profileExposureCompensationEv;
-            dcpOptions.preserveToneCurveHue = true;
             if (metadata) {
                 metadata->rawNormalizationApplied = true;
                 metadata->normalizationWhiteLevel = calibration->whiteLevel;
@@ -743,6 +751,7 @@ ColorPipeline::WorkingImage decodeWithLibRaw(const QString &fileName,
         } else if (!normalizationReason.isEmpty()) {
             qWarning().noquote() << normalizationReason;
         }
+        dcpOptions.preserveToneCurveHue = calibration || CameraProfileEngine::isIprProfile(profiles.dcpPath);
         timer.mark("black_wb_calibration");
         if (developedByIpr(raw, options)) {
             RawInput::Input input = LibRawInput::read(raw);

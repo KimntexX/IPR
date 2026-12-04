@@ -143,8 +143,14 @@ def smoke(stage, mode, env):
             'scope': 'QML startup only, not hardware/GPU/RAW/clean-machine certification'}
 
 
+def own_profile(path):
+    """One of IPR's own base styles, as the repository holds it (scripts/build_ipr_profiles.py)."""
+    source = ROOT / 'profiles/dcp' / path.name
+    return ' IPR ' in path.name and source.is_file() and source.read_bytes() == path.read_bytes()
+
+
 def assert_public(stage):
-    private = [str(p) for p in stage.rglob('*') if p.suffix.lower() in ('.dcp', '.lcp', '.cr2', '.cr3')]
+    private = [str(p) for p in stage.rglob('*') if p.suffix.lower() in ('.dcp', '.lcp', '.cr2', '.cr3') and not own_profile(p)]
     audited = ROOT / 'config/raw-normalization.json'
     private += [str(p) for p in stage.rglob('raw-normalization.json')
                 if not audited.is_file() or p.read_bytes() != audited.read_bytes()]

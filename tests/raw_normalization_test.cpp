@@ -85,6 +85,18 @@ int main(int argc,char **argv)
     if(!check(!RawNormalization::resolve({},c),"explicit disable has no config I/O"))return 1;
     if(!write(c.profilePath,"different")||!check(!RawNormalization::resolve(path,c),"modified DCP not assigned another profile's correction"))return 1;
     if(!write(c.profilePath,"dcp"))return 1;
+    {
+        // IPR's own styles: the white of the sensor mode, without the exposure of another profile.
+        auto own=c;own.profilePath=QStringLiteral(IPR_OWN_PROFILE_DIRECTORY "/Canon EOS R6 Mark III IPR Neutral.dcp");
+        if(!save({low,high,r7},{rendering}))return 1;
+        auto found=RawNormalization::resolve(path,own);
+        if(!check(found&&found->whiteLevel==13995&&found->baselineExposureEv==0&&found->profileExposureCompensationEv==0,
+            "an IPR style takes the sensor's white alone"))return 1;
+        own.black.fill(2047);found=RawNormalization::resolve(path,own);
+        if(!check(found&&found->whiteLevel==14351&&found->baselineExposureEv==0,"of the mode the photo was taken in"))return 1;
+        own.black.fill(1024);
+        if(!check(!RawNormalization::resolve(path,own),"and nothing for a mode not measured"))return 1;
+    }
     if(!save({low,low})||!check(!RawNormalization::resolve(path,c),"overlapping rules rejected"))return 1;
     if(!save({low},{},"different")||!check(!RawNormalization::resolve(path,c),"backend mismatch"))return 1;
     for(const auto &key:{QString("format_extension"),QString("decoder_id"),QString("decoder_version"),

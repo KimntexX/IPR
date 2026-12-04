@@ -44,6 +44,19 @@ class DeploymentTests(unittest.TestCase):
                 file.unlink()
             ci.assert_public(stage)
 
+    def test_only_the_own_styles_of_the_repository_are_public(self):
+        with tempfile.TemporaryDirectory() as directory:
+            stage = Path(directory)
+            source = next((ROOT / 'profiles/dcp').glob('* IPR *.dcp'))
+            file = stage / source.name
+            file.write_bytes(source.read_bytes())
+            ci.assert_public(stage)
+            file.write_bytes(source.read_bytes() + b' ')
+            with self.assertRaises(ValueError): ci.assert_public(stage)
+            file.unlink()
+            (stage / 'Camera Neutral.dcp').write_bytes(source.read_bytes())
+            with self.assertRaises(ValueError): ci.assert_public(stage)
+
     def test_only_repository_audited_manifest_is_public(self):
         with tempfile.TemporaryDirectory() as directory:
             stage=Path(directory)
