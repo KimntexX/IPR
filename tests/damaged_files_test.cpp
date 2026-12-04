@@ -17,8 +17,10 @@
 #include "RawNormalization.h"
 #include "RawSelection.h"
 #include "RecipeCodec.h"
+#include "RenderChain.h"
 #include "Sidecar.h"
 
+#include <QCborArray>
 #include <QCborMap>
 #include <QCborValue>
 #include <QDataStream>
@@ -38,6 +40,7 @@
 #include <cstdio>
 #include <functional>
 #include <iostream>
+#include <limits>
 #include <map>
 #include <random>
 #include <string>
@@ -93,6 +96,58 @@ QByteArray damaged(QByteArray bytes, Random &random)
     return bytes;
 }
 
+// A value another program, or a later version, could have written: of the right place, and absurd.
+QCborValue absurd(const QCborValue &value, Random &random)
+{
+    static const double numbers[] = {0.0, -0.0, 1.0, -1.0, 0.5, 100.0, -100.0, 1e-30, 1e9, -1e9, 1e300, -1e300,
+                                     std::numeric_limits<double>::quiet_NaN(), std::numeric_limits<double>::infinity(), -std::numeric_limits<double>::infinity()};
+    static const qint64 integers[] = {0, 1, -1, 7, 100, -100, 255, 65536, std::numeric_limits<int>::max(), std::numeric_limits<int>::min(),
+                                      std::numeric_limits<qint64>::max(), std::numeric_limits<qint64>::min()};
+    switch (below(random, 8)) {
+    case 0: return QCborValue(QCborValue::Null);
+    case 1: return QStringLiteral("?");
+    case 2: return QCborArray();
+    case 3: return value.isInteger() ? QCborValue(numbers[below(random, std::size(numbers))]) : QCborValue(integers[below(random, std::size(integers))]);
+    default: break;
+    }
+    if (value.isDouble()) return numbers[below(random, std::size(numbers))];
+    if (value.isInteger()) return integers[below(random, std::size(integers))];
+    if (value.isBool()) return !value.toBool();
+    return value;
+}
+
+// Each scalar of a tree with a chance in `odds`; lists sometimes grow, shrink or repeat.
+QCborValue wounded(const QCborValue &value, Random &random, int odds)
+{
+    if (value.isMap()) {
+        QCborMap map;
+        for (const auto &entry : value.toMap())
+            if (below(random, 4 * odds)) map.insert(entry.first, wounded(entry.second, random, odds));
+        return map;
+    }
+    if (value.isArray()) {
+        QCborArray array;
+        for (const QCborValue &entry : value.toArray()) {
+            if (!below(random, 4 * odds)) continue;
+            array.append(wounded(entry, random, odds));
+            if (!below(random, 4 * odds)) array.append(array.last());
+        }
+        return array;
+    }
+    return below(random, odds) ? value : absurd(value, random);
+}
+
+// The settings of a sidecar, wounded inside its form: the file itself stays good.
+QByteArray woundedRecipe(const QByteArray &sidecar, Random &random)
+{
+    const QCborValue whole = QCborValue::fromCbor(sidecar);
+    QCborMap map = (whole.isTag() ? whole.taggedValue() : whole).toMap();
+    const int odds = 2 + below(random, 40);
+    for (const QString &part : {QStringLiteral("settings"), QStringLiteral("metadata"), QStringLiteral("raw")})
+        map.insert(part, wounded(map.value(part), random, odds));
+    return (whole.isTag() ? QCborValue(whole.tag(), map) : QCborValue(map)).toCbor();
+}
+
 ipr::Image patch(int width, int height)
 {
     ipr::Image image = ipr::Image::create({width, height}, ipr::Depth::F32, 3);
@@ -146,6 +201,18 @@ void readSidecar(const QString &path)
     const auto document = Sidecar::read(path.chopped(4));
     if (!document) return;
     ++sidecarsRead;
+    // What was read must also render: the preview, and the export of the photo.
+    static const ColorPipeline::WorkingImage photo = [] {
+        ColorPipeline::WorkingImage image;
+        image.linearRgba = ipr::Image::create({180, 120}, ipr::Depth::F32, 4);
+        for (int y = 0; y < 120; ++y)
+            for (int x = 0; x < 180; ++x)
+                image.linearRgba.mutableRow<ipr::Vec4f>(y)[x] = ipr::Vec4f(float(x) / 180.f, 0.5f * float(y) / 120.f, (x / 8 + y / 8) % 2 ? 0.4f : 0.1f, 1.f);
+        image.colorSpace = ColorPipeline::workingColorSpace();
+        return image;
+    }();
+    RenderChain::preview(photo, document->settings, true, 4.0);
+    RenderChain::cropped(RenderChain::workingImage(photo, document->settings), document->settings.geometry);
     RawSelection::fromSaved(document->raw);
     EditHistory history = document->history;
     for (int step = -1; step <= history.size(); ++step) {
@@ -204,6 +271,7 @@ struct Kind
     std::function<void(const QString &)> read;
     QList<QByteArray> samples;
     int rounds = 0;
+    std::function<QByteArray(const QByteArray &, Random &)> damage = [](const QByteArray &sample, Random &random) { return damaged(sample, random); };
 };
 
 const std::map<QString, std::function<void(const QString &)>> &readers()
@@ -266,6 +334,12 @@ int main(int argc, char **argv)
             kind = {("real " + suffix).toStdString(), suffix, reader->second, kind.samples, suffix.startsWith(QLatin1String("cr")) ? std::max(1, rounds / 20) : rounds};
             kind.samples.append(contents(path));
         }
+        if (const auto sidecars = bySuffix.find(QStringLiteral("ipr")); sidecars != bySuffix.end()) {
+            Kind recipes = sidecars->second;
+            recipes.name = "real recipes";
+            recipes.damage = woundedRecipe;
+            kinds.push_back(std::move(recipes));
+        }
         for (auto &[suffix, kind] : bySuffix) kinds.push_back(std::move(kind));
     } else {
         Kind dcp{"dcp", QStringLiteral("dcp"), readDcp, {}, rounds};
@@ -296,15 +370,40 @@ int main(int argc, char **argv)
             kinds.push_back({format.toStdString(), suffix, readImage, {written.success ? contents(written.path) : QByteArray()}, rounds});
         }
 
+        // Something of every panel, so that every reader and every stage of the rendering is reached.
         Sidecar::Document document;
         document.settings.temperature = 4800;
+        document.settings.brightness = 0.4f;
+        document.settings.contrast = 20;
+        document.settings.highlights = -40;
+        document.settings.shadows = 35;
+        document.settings.saturation = 15;
+        document.settings.vibrance = 20;
+        document.settings.texture = 15;
+        document.settings.clarity = 20;
+        document.settings.dehaze = 10;
+        document.settings.grain = 12;
+        document.settings.denoiseLuminance = 20;
+        document.settings.denoiseChrominance = 20;
+        document.settings.sharpeningAmount = 40;
+        document.settings.mixerHue[2] = 12;
+        document.settings.geometry.rotation = 2.0f;
+        for (const auto kind : {LocalAdjustments::Kind::Linear, LocalAdjustments::Kind::Radial, LocalAdjustments::Kind::Trapezoid}) {
+            LocalAdjustments::Mask mask;
+            LocalAdjustments::Shape shape;
+            shape.kind = kind;
+            mask.shapes.push_back(shape);
+            document.settings.localMasks.push_back(mask);
+        }
         EditRecipe::Settings other;
         document.history.reset(RecipeCodec::encodeRecipe(other, document.raw));
         document.history.record(RecipeCodec::encodeRecipe(document.settings, document.raw));
         document.history.addSnapshot(QStringLiteral("snapshot"), 1);
         const QString photo = folder.filePath(QStringLiteral("photo.cr3"));
         write(photo, "photo");
-        kinds.push_back({"ipr", QStringLiteral("ipr"), readSidecar, {Sidecar::write(photo, document) ? contents(Sidecar::path(photo)) : QByteArray()}, rounds});
+        const QByteArray sidecar = Sidecar::write(photo, document) ? contents(Sidecar::path(photo)) : QByteArray();
+        kinds.push_back({"ipr", QStringLiteral("ipr"), readSidecar, {sidecar}, rounds});
+        kinds.push_back({"recipes", QStringLiteral("ipr"), readSidecar, {sidecar}, rounds, woundedRecipe});
         Kind json{"json", QStringLiteral("json"), readJson, {}, rounds};
         for (const char *name : {":/config/noise-laws.json", ":/config/raw-normalization.json", ":/config/lensfun-database.json"}) json.samples.append(contents(QString::fromLatin1(name)));
         kinds.push_back(std::move(json));
@@ -323,7 +422,7 @@ int main(int argc, char **argv)
             const QByteArray &sample = kind.samples[below(random, kind.samples.size())];
             // Another name each time: the profiles are remembered by theirs.
             const QString path = folder.filePath(QStringLiteral("case-%1.%2").arg(round).arg(kind.suffix == QLatin1String("ipr") ? QStringLiteral("cr3.ipr") : kind.suffix));
-            write(path, round == 0 ? sample : damaged(sample, random));
+            write(path, round == 0 ? sample : kind.damage(sample, random));
             if (kind.suffix == QLatin1String("ipr")) {
                 // Beside a photo of the size it was saved for, without which it is not even read.
                 QFile photo(path.chopped(4));
