@@ -1,6 +1,7 @@
 #include "CameraProfileEngine.h"
 #include "LensSource.h"
 #include "LensSourceService.h"
+#include "LensfunCalibration.h"
 #include "LensfunDatabase.h"
 #include "LensfunProfiles.h"
 #include "Pixels.h"
@@ -218,6 +219,20 @@ bool theSourceIsChosen(const QByteArray &xml)
         good = check(LensSource::fromName(LensSource::name(source)) == source, "the names of the preference") && good;
     good = check(LensSource::fromName(QStringLiteral("other")) == Source::Automatic, "an unknown name is automatic") && good;
 
+    // Where the profile cannot be written, nothing is remembered: the next photo may have it.
+    {
+        QTemporaryDir blocked;
+        LensfunDatabase::setRootForTests(blocked.path());
+        QFile inTheWay(blocked.filePath(QStringLiteral("profiles")));   // a file where the folder must be
+        good = check(LensfunDatabase::install(release, {xml}) && inTheWay.open(QIODevice::WriteOnly), "a blocked folder") && good;
+        inTheWay.close();
+        good = check(chosen(Source::Lensfun, {}, lens).isEmpty() && inTheWay.remove() && !chosen(Source::Lensfun, {}, lens).isEmpty(), "tried again once it can") && good;
+        // Installed again over itself, nothing is left aside.
+        good = check(LensfunDatabase::install(release, {xml}) && LensfunDatabase::installedCommit() == release.commit &&
+                     QDir(blocked.path()).entryList(QDir::Dirs | QDir::NoDotAndDotDot) == QStringList({release.commit, QStringLiteral("profiles")}), "installed again") && good;
+        LensfunDatabase::setRootForTests(place.path());
+    }
+
     // The profile stands alone: the database may go.
     QDir(LensfunDatabase::installed()).removeRecursively();
     good = check(CameraProfileEngine::lcpMatchesLens(profile, make, camera, maker, lens) &&
@@ -249,6 +264,26 @@ bool theSourceIsChosen(const QByteArray &xml)
     const auto at = [](const ipr::Image &image, int x, int y) { return image.row<ipr::Vec3f>(y)[x][1]; };
     good = check(std::abs(at(corrected, width / 2, height / 2) - 0.25f) < 0.001f && at(corrected, 2, 2) > 0.3f && at(corrected, 2, 2) < 1.f &&
                  at(untouched, 2, 2) == 0.25f && std::abs(at(only, 2, 2) - at(corrected, 2, 2)) < 1e-5f, "the corners are brightened") && good;
+
+    // The crop mode of a full-frame camera: the photo is the middle of the same lens's image.
+    {
+        const auto edge = [&](double sensorWidth) {
+            CameraProfileEngine::CaptureSettings part = capture;
+            part.sensorWidthMm = sensorWidth;
+            ipr::Image image = photo.clone();
+            CameraProfileEngine::applyLcp(profile, image, part, nullptr, {true, false});
+            return at(image, 2, 2);
+        };
+        const LensfunCalibration::Capture shot{70, 2.8, 0};
+        LensfunCalibration::Database whole;
+        LensfunCalibration::read(xml, 0, whole);
+        const auto found = LensfunCalibration::match(whole, make, camera, maker, lens);
+        LensfunCalibration::Camera cropped = *found.camera;
+        cropped.crop = 1.6;
+        const LensfunCalibration::Optics optics(LensfunCalibration::combined(found.lenses), cropped, shot, {width, height});
+        const double corner = std::hypot(width, height) / 2, wanted = 0.25 / optics.transmission(corner);
+        good = check(std::abs(edge(36.0) - edge(35.9)) < 1e-4 && edge(36.0) > edge(22.5) + 0.05 && std::abs(edge(22.5) - wanted) < 0.01, "the part of the sensor used") && good;
+    }
 
     ipr::Image wrong = ipr::Image::create({10, 10}, ipr::Depth::F32, 1);
     QString error;

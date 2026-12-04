@@ -1569,7 +1569,13 @@ bool parseLcp(const QByteArray &bytes, LcpData *profile, QString *error)
             *error = UserMessage::logged(QCoreApplication::translate("CameraProfileEngine", "IPR ne peut pas utiliser ce profil d’objectif. Vérifiez qu’il correspond à l’objectif de la photo."), "Le profil LCP ne contient pas de modèles optiques pris en charge.");
         return false;
     }
-    for (const LcpData::Model &model : parsed.models) {
+    for (LcpData::Model &model : parsed.models) {
+        // Adobe writes "inf" for a lens focused at infinity (18 Hasselblad profiles) where its others say
+        // 10,000 m. No distance could be compared with it, and no model was the nearest.
+        constexpr double farM = 10000.0;
+        model.focusDistance = std::isnan(model.focusDistance) ? 0.0 : std::clamp(model.focusDistance, 0.0, farM);
+        model.focalLength = std::isfinite(model.focalLength) ? model.focalLength : 0.0;
+        model.aperture = std::isfinite(model.aperture) ? model.aperture : 0.0;
         // In powers of the focal length over the radius: a telephoto's are very large (1e12 for the
         // sixth power at 800 mm), so only their being numbers can be asked.
         const auto validParameters = [](const auto &parameters) {
@@ -1601,9 +1607,23 @@ const std::array<QRegularExpression, 2> &lensNumbers()
     return numbers;
 }
 
-QString numberIn(const QString &name, const QRegularExpression &number)
+// Its ends, equal for one number: "2.8-2.8" is "2.8" and "250.0-560.0" is "250-560".
+std::optional<std::pair<double, double>> numberIn(const QString &name, const QRegularExpression &number)
 {
-    return number.match(name).captured(1).remove(QLatin1Char(' ')).replace(QLatin1Char(','), QLatin1Char('.'));
+    const QString text = number.match(name).captured(1).remove(QLatin1Char(' ')).replace(QLatin1Char(','), QLatin1Char('.'));
+    if (text.isEmpty())
+        return {};
+    const qsizetype dash = text.indexOf(QLatin1Char('-'));
+    const double low = text.left(dash).toDouble();   // the whole text without a dash
+    return std::pair{low, dash < 0 ? low : text.mid(dash + 1).toDouble()};
+}
+
+// Two ways of writing one range: with a teleconverter, Adobe gives 550 mm for a lens that says 560.
+bool sameRange(const std::pair<double, double> &a, const std::pair<double, double> &b)
+{
+    constexpr double tolerance = 0.02;
+    const auto same = [](double x, double y) { return std::abs(x - y) <= tolerance * std::max(x, y); };
+    return same(a.first, b.first) && same(a.second, b.second);
 }
 
 int lensMatchScore(const QString &candidate, const QString &lensMake,
@@ -1618,8 +1638,8 @@ int lensMatchScore(const QString &candidate, const QString &lensMake,
         return 10000 + profileLens.size();
     // Another focal range or another aperture is another lens, however alike the names.
     for (const QRegularExpression &number : lensNumbers()) {
-        const QString own = numberIn(lensModel, number), profiles = numberIn(candidate, number);
-        if (!own.isEmpty() && !profiles.isEmpty() && own != profiles)
+        const auto own = numberIn(lensModel, number), theirs = numberIn(candidate, number);
+        if (own && theirs && !sameRange(*own, *theirs))
             return 0;
     }
 
@@ -1730,7 +1750,7 @@ LcpData::Model selectLcpModel(const LcpData &profile,
             secondDistance = d;
         }
     }
-    LcpData::Model selected = profile.models[first];
+    LcpData::Model selected = profile.models[std::max(first, 0)];
     if (firstDistance == 0.0 || second < 0)
         return selected;
     const LcpData::Model &other = profile.models[second];
@@ -2330,6 +2350,22 @@ inline void distortedOffset(const LcpData::Model &model, double dx, double dy, d
     sy = model.geometryScale * (radial * dy + 2.0 * tangentialY * dy + model.geometry[3] * r2);
 }
 
+// What the parameters make of the photo at hand, out to its farthest corner: their size says nothing, a
+// telephoto's being huge. A corrected radius must be read further out than the one before, and not far
+// from its own place; `reach` is the corner's, in units of the focal length.
+bool soundRadial(const std::array<double, 5> &parameters, double factor, double reach, double lowest, double highest)
+{
+    double before = 0.0;
+    for (int step = 1; step <= 64; ++step) {
+        const double r = reach * step / 64.0, r2 = r * r;
+        const double ratio = factor * (1.0 + r2 * (parameters[0] + r2 * (parameters[1] + r2 * parameters[2])));
+        if (!(ratio >= lowest && ratio <= highest && r * ratio > before))
+            return false;
+        before = r * ratio;
+    }
+    return true;
+}
+
 // The enlargement that leaves no corrected pixel without source, as Lightroom does with a profile
 // that does not refuse it (AutoScale): a pincushion correction pulls the edges in, a barrel one
 // needs none (1). Every pixel of the frame's border must read inside the photo.
@@ -2377,7 +2413,7 @@ bool applyLcp(const QString &fileName, ipr::Image &linearRgb,
     }
     const int width = linearRgb.width(), height = linearRgb.height();
 
-    const LcpData::Model model = selectLcpModel(*profile, capture);
+    LcpData::Model model = selectLcpModel(*profile, capture);
     // The profile's models work in units of the focal length, in pixels: from the profile
     // when it gives it, else from the lens's 35 mm equivalent, as the format defines it. The
     // same parameters then fit whatever sensor the lens is on.
@@ -2388,6 +2424,12 @@ bool applyLcp(const QString &fileName, ipr::Image &linearRgb,
                        : equivalentFocal > 0.0 ? equivalentFocal / 35.0 * longSide : longSide;
     const double cx = model.geometryCenterX * width;
     const double cy = model.geometryCenterY * height;
+    // A model that would fold the photo, or throw its colours apart, is no correction: it is left out, and
+    // told as not applied.
+    const double reach = std::hypot(std::max(cx, width - cx), std::max(cy, height - cy)) / scale;
+    model.hasGeometry = model.hasGeometry && soundRadial(model.geometry, model.geometryScale, reach, 0.3, 3.0);
+    model.hasRedGreen = model.hasRedGreen && soundRadial(model.redGreen, 1.0, reach, 0.3, 3.0);
+    model.hasBlueGreen = model.hasBlueGreen && soundRadial(model.blueGreen, 1.0, reach, 0.3, 3.0);
     const bool geometry = options.lensCorrection && model.hasGeometry;
     // The corrected image is enlarged about the geometry centre until it fills the frame; the
     // chromatic and vignetting models are read where the pixel was before that enlargement.
