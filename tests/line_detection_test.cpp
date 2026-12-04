@@ -42,7 +42,7 @@ Buffer photographed(int width, int height, const Geometry::Settings &truth, doub
     Buffer out{width, height, std::vector<float>(size_t(width) * size_t(height))};
     const ipr::Matrix33d h = Geometry::homography(truth, {width, height});
     std::mt19937 random(11);
-    std::normal_distribution<float> gaussian(0.0f, float(noise));
+    std::normal_distribution<float> gaussian(0.0f, 1.0f);   // its width cannot be zero
     for (int y = 0; y < height; ++y)
         for (int x = 0; x < width; ++x) {
             float sum = 0;
@@ -51,7 +51,7 @@ Buffer photographed(int width, int height, const Geometry::Settings &truth, doub
                     const ipr::Vec3d q = h * ipr::Vec3d((x + sx) / width, (y + sy) / height, 1.0);
                     sum += pattern(q[0] / q[2], q[1] / q[2]);
                 }
-            out.values[size_t(y) * size_t(width) + size_t(x)] = sum / 4.0f + (noise > 0.0 ? gaussian(random) : 0.0f);
+            out.values[size_t(y) * size_t(width) + size_t(x)] = sum / 4.0f + (noise > 0.0 ? float(noise) * gaussian(random) : 0.0f);
         }
     return out;
 }

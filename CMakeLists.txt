@@ -951,6 +951,12 @@ if(BUILD_TESTING)
     ipr_add_test(rawDecoderTests tests/raw_decoder_test.cpp)
     ipr_add_test(demosaicTests tests/demosaic_test.cpp)
     ipr_add_test(imageImportTests tests/image_import_test.cpp)
+    add_executable(damagedFilesTests tests/damaged_files_test.cpp)
+    target_link_libraries(damagedFilesTests PRIVATE iprEngine)
+    add_test(NAME damagedFilesTests COMMAND damagedFilesTests ${CMAKE_CURRENT_SOURCE_DIR}/profiles/dcp
+             ${CMAKE_CURRENT_SOURCE_DIR}/tests/fixtures/lensfun-parity-v1.json)
+    set_tests_properties(damagedFilesTests PROPERTIES LABELS "unit;robustness" TIMEOUT 300
+        ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
     set_tests_properties(imageImportTests PROPERTIES LABELS "unit;import;pipeline")
     ipr_add_test(rawNormalizationTests tests/raw_normalization_test.cpp)
     target_compile_definitions(rawNormalizationTests PRIVATE IPR_OWN_PROFILE_DIRECTORY="${CMAKE_CURRENT_SOURCE_DIR}/profiles/dcp")
