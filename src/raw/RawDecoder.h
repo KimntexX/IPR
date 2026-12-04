@@ -1,6 +1,7 @@
 #ifndef IPR_RAW_RAWDECODER_H
 #define IPR_RAW_RAWDECODER_H
 
+#include "CameraProfileEngine.h"
 #include "ColorPipeline.h"
 #include "ImageMetadata.h"
 #include "RawDevelopment.h"
@@ -36,6 +37,13 @@ struct DcpSource
     bool signedDevelopment = false;   // decoded with Options::signedDevelopment
 };
 
+struct CameraMosaic
+{
+    ipr::Image pixels; // F32, same levels and orientation as the camera RGB before optics
+    std::array<std::array<int, 2>, 2> channels{}; // RGB channel at each oriented Bayer site
+    CameraProfileEngine::LcpSampling optical;
+};
+
 struct Options
 {
     bool automaticWhiteBalance = true;
@@ -62,6 +70,8 @@ struct Options
     // file's sensor data (camera, ISO, levels), or an empty stage when it does not apply.
     // Used only when IPR develops the RAW itself.
     std::function<RawDevelopment::CfaStage(const RawInput::Input &input)> cfaStageFactory;
+    // Optional one-shot output, filled only for a successful camera-space Bayer development.
+    CameraMosaic *cameraMosaic = nullptr;
 };
 
 ColorPipeline::WorkingImage applyProfile(const DcpSource &source, const QString &profile,

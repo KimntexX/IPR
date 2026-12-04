@@ -34,7 +34,8 @@ ipr::Image decisionLuminance(const ipr::Image &frame)
 }
 }
 
-bool merge(const std::vector<ipr::Image> &frames, double rejectionSigma, ipr::Image &merged, Statistics *statistics)
+bool merge(const std::vector<ipr::Image> &frames, double rejectionSigma, ipr::Image &merged, Statistics *statistics,
+           std::vector<ipr::Image> *frameWeights)
 {
     if (frames.empty())
         return false;
@@ -45,6 +46,14 @@ bool merge(const std::vector<ipr::Image> &frames, double rejectionSigma, ipr::Im
     merged = ipr::Image::create(size, ipr::Depth::F32, 3);
     const int count = int(frames.size());
     const bool rejecting = rejectionSigma > 0.0 && count >= minimumFramesForRejection;
+    if (frameWeights) {
+        frameWeights->clear();
+        if (rejecting) {
+            frameWeights->resize(frames.size());
+            for (auto &weights : *frameWeights)
+                weights = ipr::Image::create(size, ipr::Depth::F32, 1);
+        }
+    }
     const float limit = float(rejectionSigma);
     std::atomic<quint64> rejected{0};
 
@@ -58,6 +67,7 @@ bool merge(const std::vector<ipr::Image> &frames, double rejectionSigma, ipr::Im
     ipr::parallelRows(size.height, [&](int first, int last) {
         std::vector<const ipr::Vec3f *> rows(frames.size());
         std::vector<const float *> luminanceRows(frames.size());
+        std::vector<float *> weightRows(frameWeights && rejecting ? frames.size() : 0);
         std::vector<float> order(frames.size());
         quint64 rejectedHere = 0;
         for (int y = first; y < last; ++y) {
@@ -65,6 +75,8 @@ bool merge(const std::vector<ipr::Image> &frames, double rejectionSigma, ipr::Im
                 rows[size_t(i)] = frames[size_t(i)].row<ipr::Vec3f>(y);
                 if (rejecting)
                     luminanceRows[size_t(i)] = luminance[size_t(i)].row<float>(y);
+                if (!weightRows.empty())
+                    weightRows[size_t(i)] = (*frameWeights)[size_t(i)].mutableRow<float>(y);
             }
             ipr::Vec3f *out = merged.mutableRow<ipr::Vec3f>(y);
             for (int x = 0; x < size.width; ++x) {
@@ -92,6 +104,7 @@ bool merge(const std::vector<ipr::Image> &frames, double rejectionSigma, ipr::Im
                             weight = std::max(0.f, (fadeEnd * allowed - distance) / ((fadeEnd - 1.f) * allowed));
                         }
                     }
+                    if (!weightRows.empty()) weightRows[size_t(i)][x] = weight;
                     sum += rows[size_t(i)][x] * weight;
                     weights += weight;
                 }

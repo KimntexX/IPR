@@ -28,7 +28,7 @@ constexpr int decisionWindow = 3;
 // frames: at least one, F32 of three channels, same size. merged: the same of this size, reallocated
 // if needed. rejectionSigma <= 0 keeps every sample. False on invalid frames.
 bool merge(const std::vector<ipr::Image> &frames, double rejectionSigma, ipr::Image &merged,
-           Statistics *statistics = nullptr);
+           Statistics *statistics = nullptr, std::vector<ipr::Image> *frameWeights = nullptr);
 
 } // namespace StackMerge
 

@@ -394,6 +394,8 @@ int main(int argc, char **argv)
     QDir().mkpath(outPath);
     QDir().mkpath(cachePath);
     const QDir out(outPath), cache(cachePath);
+    const bool drizzle = args.contains(QStringLiteral("--bayer-drizzle"));
+    const bool endToEnd = drizzle || args.contains(QStringLiteral("--end-to-end"));
 
     QStringList names = folder.entryList({QStringLiteral("*.CR3"), QStringLiteral("*.CR2"), QStringLiteral("*.DNG")}, QDir::Files, QDir::Name);
     const int limit = value(QStringLiteral("--limit"), QString::number(names.size())).toInt();
@@ -417,7 +419,7 @@ int main(int argc, char **argv)
     QElapsedTimer watch;
     for (int i = 0; i < count; ++i) {
         const QString cached = cache.filePath(names[i] + QStringLiteral(".rgb"));
-        if (QFileInfo::exists(cached) && i != referenceIndex)
+        if (i != referenceIndex && (endToEnd || QFileInfo::exists(cached)))
             continue;
         watch.restart();
         QString error;
@@ -446,6 +448,7 @@ int main(int argc, char **argv)
         StackJob::Request request;
         request.frameCount = int(indexes.size());
         request.referenceIndex = reference;
+        request.method = drizzle ? StackJob::Method::BayerDrizzle : StackJob::Method::Current;
         request.scratchRoot = scratchRoot;
         request.mergeReference = mergeReference;
         request.localRefinement = !args.contains(QStringLiteral("--no-local"));
@@ -453,9 +456,17 @@ int main(int argc, char **argv)
         request.turbulence.keepShare = value(QStringLiteral("--keep"), QStringLiteral("0.5")).toDouble();
         request.frame = [&](int index) {
             StackJob::Frame frame;
-            frame.cameraRgb = readCache(cache.filePath(names[indexes[size_t(index)]] + QStringLiteral(".rgb")));
-            if (frame.cameraRgb.empty())
-                frame.error = QStringLiteral("not decoded");
+            const QString name = names[indexes[size_t(index)]];
+            if (endToEnd) {
+                auto options = decodeOptions();
+                if (drizzle) options.cameraMosaic = &frame.mosaic;
+                const auto image = RawDecoder::decode(folder.filePath(name), options, nullptr, &frame.error);
+                if (image.dcpContext) frame.cameraRgb = image.dcpContext->cameraRgb.share();
+                std::cout << "read " << name.toStdString() << std::endl;
+            } else {
+                frame.cameraRgb = readCache(cache.filePath(name + QStringLiteral(".rgb")));
+                if (frame.cameraRgb.empty()) frame.error = QStringLiteral("not decoded");
+            }
             return frame;
         };
         watch.restart();
@@ -677,6 +688,12 @@ int main(int argc, char **argv)
         {QStringLiteral("campaign_id"), QStringLiteral("b7-stack-audit-v001-") + stamp},
         {QStringLiteral("measured_at_utc"), now.toString(Qt::ISODate)},
         {QStringLiteral("group"), QStringLiteral("b7-stacking")},
+        {QStringLiteral("stack_method"), drizzle ? QStringLiteral("bayer-drizzle-1x") : QStringLiteral("current")},
+        {QStringLiteral("end_to_end_stack_timing"), endToEnd},
+        {QStringLiteral("bayer_blend"), QJsonObject{
+            {QStringLiteral("pixels"), double(whole.drizzle.pixels)},
+            {QStringLiteral("contributed"), double(whole.drizzle.contributed)},
+            {QStringLiteral("sum_of_blend"), whole.drizzle.coverage}}},
         {QStringLiteral("local_refinement"), !args.contains(QStringLiteral("--no-local"))},
         {QStringLiteral("candidate_revision"), gitOutput({QStringLiteral("rev-parse"), QStringLiteral("HEAD")})},
         {QStringLiteral("candidate_dirty"), !gitOutput({QStringLiteral("status"), QStringLiteral("--porcelain")}).isEmpty()},

@@ -744,11 +744,115 @@ void spool()
     check(!nowhere.write(small, written), "a file that cannot be created is refused");
 }
 
+void drizzle()
+{
+    const ipr::Size size(112, 96);
+    const ipr::Recti bounds(0, 0, size.width, size.height);
+    const ipr::Vec3f truth(0.35f, 0.55f, 0.75f);
+    const ipr::Vec3f fallback(0.11f, 0.12f, 0.13f);
+    const auto rgb = [&] {
+        auto image = ipr::Image::create(size, ipr::Depth::F32, 3);
+        for (int y = 0; y < size.height; ++y)
+            std::fill_n(image.mutableRow<ipr::Vec3f>(y), size.width, fallback);
+        return image;
+    };
+    QTemporaryDir root;
+    check(root.isValid(), "a scratch root for Bayer drizzle");
+    quint64 bytes = 0;
+    std::vector<std::unique_ptr<StackDrizzle::Source>> sources;
+    std::vector<ipr::Image> rejection;
+    const std::array<ipr::Point2d, 5> shifts{{{0, 0}, {1, 0}, {0, 1}, {1, 1}, {.35, -.65}}};
+    for (size_t i = 0; i < shifts.size(); ++i) {
+        RawDecoder::CameraMosaic mosaic;
+        mosaic.pixels = ipr::Image::create(size, ipr::Depth::F32, 1);
+        mosaic.channels = {{{0, 1}, {1, 2}}};
+        const ipr::Point2d lensOffset(0.25, -0.5);
+        const ipr::Point2d localOffset(0.375, 0.125);
+        mosaic.optical.sensorAt = [lensOffset](ipr::Point2d pixel, int) { return pixel + lensOffset; };
+        mosaic.optical.gainAt = [](ipr::Point2d) { return 1.25; };
+        auto local = ipr::Image::create({2, 2}, ipr::Depth::F32, 2);
+        for (int y = 0; y < 2; ++y)
+            std::fill_n(local.mutableRow<ipr::Vec2f>(y), 2, ipr::Vec2f(float(localOffset.x), float(localOffset.y)));
+        for (int y = 0; y < size.height; ++y) {
+            auto *out = mosaic.pixels.mutableRow<float>(y);
+            for (int x = 0; x < size.width; ++x)
+                out[x] = i == 4 ? 1.f : truth[mosaic.channels[size_t(y & 1)][size_t(x & 1)]] / 1.25f;
+        }
+        const auto path = root.filePath(QString::number(i));
+        sources.push_back(std::make_unique<StackDrizzle::Source>(path, path + QStringLiteral(".grid")));
+        const auto shift = shifts[i] - lensOffset - localOffset;
+        const ipr::Matrix33d transform(1, 0, shift.x, 0, 1, shift.y, 0, 0, 1);
+        check(StackDrizzle::prepare(mosaic, transform, local, {1.0, 1.0, 1.0}, *sources.back(), bytes, {}),
+              "the CFA stripe and forward maps are prepared");
+        rejection.push_back(ipr::filled(size, ipr::Depth::F32, 1, i == 4 ? 0.0 : 1.0));
+    }
+    ipr::Image out = rgb();
+    StackDrizzle::Statistics stats;
+    check(StackDrizzle::merge(sources, rejection, bounds, bounds, out, stats, {}), "Bayer frames are merged");
+    const auto middle = out.row<ipr::Vec3f>(size.height / 2)[size.width / 2];
+    check(std::abs(middle[0] - truth[0]) < 1e-6f && std::abs(middle[1] - truth[1]) < 1e-6f &&
+          std::abs(middle[2] - truth[2]) < 1e-6f, "gain is applied and the moving CFA samples are rejected");
+    check(stats.contributed > quint64(bounds.area() / 2), "the different phases cover the centre");
+
+    // At a band boundary the same source samples land in the same cells.
+    const ipr::Recti band(0, 31, size.width, 22), kept(0, 37, size.width, 10);
+    ipr::Image strip = rgb().copy(band);
+    std::vector<ipr::Image> decisions;
+    for (const auto &frame : rejection) decisions.push_back(frame.view(band));
+    check(StackDrizzle::merge(sources, decisions, band, kept, strip, stats, {}), "a stripe merges on its own");
+    check(ipr::largestDifference(out.view(kept), strip.view(kept - band.tl())) < 1e-6, "the join has the same pixels");
+
+    sources.resize(1);
+    rejection.resize(1);
+    out = rgb();
+    stats = {};
+    check(StackDrizzle::merge(sources, rejection, bounds, bounds, out, stats, {}) &&
+          stats.contributed == 0 && sameBytes(out, rgb()), "missing colours keep the RGB fallback exactly");
+    check(!StackDrizzle::merge(sources, rejection, bounds, bounds, out, stats, [] { return true; }),
+          "the Bayer band can be cancelled");
+
+    QTemporaryDir jobRoot;
+    auto series = makeSeries({360, 250}, 5);
+    StackJob::Request request;
+    request.frameCount = 5;
+    request.referenceIndex = 2;
+    request.method = StackJob::Method::BayerDrizzle;
+    request.scratchRoot = jobRoot.path();
+    request.minimumFreeDiskBytes = 0;
+    bool sabotaged = false;
+    bool fillDisk = true;
+    request.frame = [&](int index) {
+        if (fillDisk && series.calls == 1) sabotaged = fillDiskAt(jobRoot.path(), QStringLiteral("1.cfa"));
+        auto f = series.frame(index);
+        f.mosaic.channels = {{{0, 1}, {1, 2}}};
+        f.mosaic.pixels = ipr::filled(f.cameraRgb.size(), ipr::Depth::F32, 1, 0.25);
+        return f;
+    };
+    const auto full = StackJob::run(request);
+    check(sabotaged && !full.success && !full.cancelled && full.cameraRgb.empty() &&
+          full.error.contains(QStringLiteral("espace libre")), "a full CFA spool stops the job cleanly");
+    check(scratchEmpty(jobRoot), "the CFA files are cleaned on disk failure");
+    fillDisk = false;
+    series.calls = 0;
+    bool stop = false;
+    request.memoryBudgetBytes = 2 * 1024 * 1024;
+    request.progress = [&](int done, int) { stop = done > request.frameCount; };
+    request.cancelled = [&] { return stop; };
+    const auto stopped = StackJob::run(request);
+    check(stopped.cancelled && !stopped.success && stopped.cameraRgb.empty() && stopped.drizzle.pixels > 0,
+          "the Bayer job cancels after its first band without returning a partial image");
+    check(scratchEmpty(jobRoot), "the CFA files are cleaned on cancellation");
+}
+
 } // namespace
 
 int main(int argc, char **argv)
 {
     QCoreApplication app(argc, argv);
+    if (app.arguments().contains(QStringLiteral("--drizzle-only"))) {
+        drizzle();
+        return passed ? 0 : 1;
+    }
     spool();
     rectangles();
     merging();
@@ -756,6 +860,7 @@ int main(int argc, char **argv)
     localFields();
     parallax();
     job();
+    drizzle();
     turbulence();
     if (passed)
         std::cout << "stack: ok\n";

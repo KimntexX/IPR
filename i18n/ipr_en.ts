@@ -279,6 +279,22 @@
 <context>
     <name>AssemblePanel</name>
     <message>
+        <source>Méthode</source>
+        <translation>Method</translation>
+    </message>
+    <message>
+        <source>Méthode actuelle</source>
+        <translation>Current method</translation>
+    </message>
+    <message>
+        <source>Définition (essai)</source>
+        <translation>Detail (trial)</translation>
+    </message>
+    <message>
+        <source>Essaie de conserver plus de détails à partir des RAW Bayer. Les zones mal couvertes gardent le rendu de la méthode actuelle.</source>
+        <translation>Attempts to retain more detail from Bayer RAW files. Areas with poor coverage keep the result of the current method.</translation>
+    </message>
+    <message>
         <source>DNG : signal caméra, à retoucher</source>
         <translation>DNG: camera data for editing</translation>
     </message>
@@ -4744,6 +4760,14 @@ Profile exposure compensation: %1 EV, effective baseline %2 EV.
 </context>
 <context>
     <name>StackSession</name>
+    <message>
+        <source>Définition utilisée sur %1 % des pixels.</source>
+        <translation>Detail applied to %1% of pixels.</translation>
+    </message>
+    <message>
+        <source>Couverture Bayer insuffisante. Le résultat utilise la méthode actuelle.</source>
+        <translation>Insufficient Bayer coverage. The result uses the current method.</translation>
+    </message>
     <message>
         <source>Mémoire insuffisante pour le moment : fermez d&apos;autres applications, puis recommencez.</source>
         <translation>Not enough memory right now. Close other apps and try again.</translation>

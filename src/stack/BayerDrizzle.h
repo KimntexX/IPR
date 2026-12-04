@@ -19,6 +19,15 @@ namespace BayerDrizzle {
 
 enum class Pattern { RGGB, BGGR, GRBG, GBRG };
 
+struct Footprint
+{
+    int start;
+    std::array<double, 3> weights;
+};
+
+// Square drop projected on one axis. The caller clips the three cells to its band.
+Footprint footprint(double center, double side);
+
 struct Frame
 {
     const ipr::Image *mosaic = nullptr;   // one channel, linear CFA values (U8, U16, S16, S32, F32 or F64)

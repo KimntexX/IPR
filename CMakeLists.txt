@@ -128,6 +128,7 @@ set(IPR_ENGINE_SOURCES
     src/panorama/PanoramaJob.cpp
     src/stack/StackAlignment.h
     src/stack/StackAlignment.cpp
+    src/stack/StackDrizzle.cpp
     src/stack/BayerDrizzle.h
     src/stack/BayerDrizzle.cpp
     src/stack/StackMerge.h

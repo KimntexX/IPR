@@ -115,6 +115,14 @@ struct LcpApplied
     double zoom = 1.0;
 };
 
+// Continuous coordinates used by the optical corrections. Coordinates are pixel
+// indices in the oriented image. An empty function means identity (or unity gain).
+struct LcpSampling
+{
+    std::function<ipr::Point2d(ipr::Point2d, int)> sensorAt;
+    std::function<double(ipr::Point2d)> gainAt;
+};
+
 QStringList defaultProfileDirectories();
 PreparedProfileCache::Statistics preparedProfileCacheStats();
 void configurePreparedProfileCache(quint64 budgetBytes, int entryLimit = 16);
@@ -150,7 +158,8 @@ bool applyDcp(const QString &fileName, ipr::Image &cameraRgb,
               const DcpRenderOptions &options = {});
 bool applyLcp(const QString &fileName, ipr::Image &linearRgb,
               const CaptureSettings &capture = {}, QString *error = nullptr,
-              const LcpRenderOptions &options = {}, LcpApplied *applied = nullptr);
+              const LcpRenderOptions &options = {}, LcpApplied *applied = nullptr,
+              LcpSampling *sampling = nullptr);
 
 }
 

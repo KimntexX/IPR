@@ -174,7 +174,10 @@ int main(int argc, char **argv)
     auto *projection = named(panel, QStringLiteral("assembleProjectionSelector"));
     auto *edges = named(panel, QStringLiteral("assembleEdgesSelector"));
     auto *edgesNote = named(panel, QStringLiteral("assembleEdgesNote"));
+    auto *stackMethod = named(panel, QStringLiteral("assembleStackMethodSelector"));
     if (!check(mode && note && projection && edges && edgesNote, "the panel offers the panorama")) return 1;
+    if (!check(stackMethod && stackMethod->isVisible() && stackMethod->property("count").toInt() == 2 &&
+               stackMethod->property("currentIndex").toInt() == 0, "the current stack comes first with a definition trial")) return 1;
     if (!check(!projection->isVisible() && !edges->isVisible(), "a stack does not ask for a projection")) return 1;
     if (!check(reference->isVisible(), "but for a reference")) return 1;
     const QString stackNote = note->property("text").toString();
@@ -183,6 +186,7 @@ int main(int argc, char **argv)
     if (!check(panel->property("mode").toString() == QStringLiteral("panorama"), "the panorama can be chosen")) return 1;
     if (!check(note->property("text").toString() != stackNote, "and explains itself")) return 1;
     if (!check(projection->isVisible() && edges->isVisible(), "with its projection and its edges")) return 1;
+    if (!check(!stackMethod->isVisible(), "definition is only a stack method")) return 1;
     if (!check(edges->property("currentText").toString() == QStringLiteral("Recadrer"), "cropping comes first: nothing is invented unless asked")) return 1;
     if (!check(!reference->isVisible(), "without a reference")) return 1;
     if (!check(projection->property("currentText").toString() == QStringLiteral("Automatique"), "the automatic projection comes first")) return 1;

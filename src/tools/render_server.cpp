@@ -119,6 +119,7 @@ void workingRgb(Masters &masters, const QJsonObject &request)
     Decode decode;
     decode.lensCorrection = request.value("lensCorrection").toBool();
     decode.chromaticAberration = request.value("chromaticAberration").toBool();
+    decode.signedCameraSignal = request.value("signedDevelopment").toBool();
     if (request.contains("profile")) {
         decode.dcpProfile = request.value("profile").toString();
         require(QFileInfo(decode.dcpProfile).isFile(), "Missing profile: " + decode.dcpProfile);

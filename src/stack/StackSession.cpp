@@ -8,6 +8,7 @@
 #include "ImageCacheController.h"
 #include "ImageExporter.h"
 #include "PanoramaJob.h"
+#include "RawSelection.h"
 #include "SystemMemory.h"
 
 #include "Resize.h"
@@ -115,7 +116,7 @@ QStringList StackSession::localFiles(const QStringList &urls) const
     return files;
 }
 
-void StackSession::start(const QStringList &urls, const QString &reference)
+void StackSession::start(const QStringList &urls, const QString &reference, bool definition)
 {
     if (m_running || m_exporting)
         return;
@@ -135,8 +136,8 @@ void StackSession::start(const QStringList &urls, const QString &reference)
     setStatus(tr("Empilement de %1 photos…").arg(files.size()));
     m_watcher.setFuture(m_tasks.submit<Outcome>(
         QStringLiteral("stack"), Tasks::Priority::Foreground,
-        [files, referenceIndex, decoder = m_decoder, cache = m_cache, patience = m_reservationPatienceMs](Tasks::Context &context) {
-            return compute(context, files, referenceIndex, decoder, cache, patience);
+        [files, referenceIndex, definition, decoder = m_decoder, cache = m_cache, patience = m_reservationPatienceMs](Tasks::Context &context) {
+            return compute(context, files, referenceIndex, decoder, cache, patience, definition);
         }).future);
 }
 
@@ -359,7 +360,8 @@ StackSession::Outcome StackSession::computePanorama(Tasks::Context &context, con
 }
 
 StackSession::Outcome StackSession::compute(Tasks::Context &context, const QStringList &files, int referenceIndex,
-                                            const Decoder &decoder, const std::shared_ptr<ImageCacheController> &cache, int patienceMs)
+                                            const Decoder &decoder, const std::shared_ptr<ImageCacheController> &cache,
+                                            int patienceMs, bool definition)
 {
     Outcome outcome;
     const auto stopped = [&context] { return context.cancelled(); };
@@ -370,7 +372,14 @@ StackSession::Outcome StackSession::compute(Tasks::Context &context, const QStri
     });
     if (cache) {
         QString refusal;
-        reservation = reserve(*cache, SystemMemory::estimateDecodePeak(files.first()) + mergeBytes(), context, patienceMs, &refusal);
+        quint64 allowance = mergeBytes();
+        if (definition) {
+            const auto size = RawDecoder::sourceDimensions(files[referenceIndex]);
+            // An oriented F32 mosaic can briefly coexist with the sensor-oriented one.
+            if (size.isValid())
+                allowance += quint64(size.width()) * quint64(size.height()) * (2 * sizeof(float));
+        }
+        reservation = reserve(*cache, SystemMemory::estimateDecodePeak(files.first()) + allowance, context, patienceMs, &refusal);
         if (!reservation) {
             outcome.cancelled = context.cancelled();
             outcome.error = refusal.isEmpty() ? tr("Mémoire insuffisante pour l'empilement.") : refusal;
@@ -383,11 +392,29 @@ StackSession::Outcome StackSession::compute(Tasks::Context &context, const QStri
     StackJob::Request request;
     request.frameCount = int(files.size());
     request.referenceIndex = referenceIndex;
+    request.method = definition ? StackJob::Method::BayerDrizzle : StackJob::Method::Current;
     request.cancelled = stopped;
     request.progress = [&context](int done, int total) { context.progress(done, total); };
     request.frame = [&](int index) {
         StackJob::Frame frame;
-        Decoded decoded = decoder(files[index], stopped);
+        Decoded decoded;
+        if (definition) {
+            RawDecoder::Options options;
+            options.automaticWhiteBalance = false;
+            options.normalizationManifest = RawSelection::defaultManifest();
+            options.useNormalizationEnvironment = false;
+            options.preferCameraNeutral = true;
+            options.signedDevelopment = true;
+            options.cancellationRequested = stopped;
+            options.cameraMosaic = &frame.mosaic;
+            const auto image = RawDecoder::decode(files[index], options, &decoded.metadata, &decoded.error);
+            if (image.dcpContext) {
+                decoded.context = image.dcpContext;
+                decoded.cameraRgb = image.dcpContext->cameraRgb.share();
+            }
+        } else {
+            decoded = decoder(files[index], stopped);
+        }
         if (index == referenceIndex) {
             result->context = decoded.context;
             result->metadata = decoded.metadata;
@@ -397,6 +424,9 @@ StackSession::Outcome StackSession::compute(Tasks::Context &context, const QStri
                 return frame;
             }
         }
+        if (definition && (decoded.metadata.cameraMake != result->metadata.cameraMake ||
+                           decoded.metadata.cameraModel != result->metadata.cameraModel))
+            frame.mosaic = {};
         frame.cameraRgb = std::move(decoded.cameraRgb);
         frame.error = decoded.error;
         return frame;
@@ -414,6 +444,8 @@ StackSession::Outcome StackSession::compute(Tasks::Context &context, const QStri
     result->areaKept = frame.area() > 0 ? whole / double(frame.area()) : 0.0;
     result->cameraRgb = std::move(job.cameraRgb);
     result->sharpestViews = job.turbulence.applied ? job.turbulence.kept : 0;
+    result->definition = definition;
+    result->drizzleShare = job.drizzle.pixels ? double(job.drizzle.contributed) / job.drizzle.pixels : 0.0;
     outcome.preview = previewOf(result->cameraRgb, *result->context, result->metadata);
     outcome.result = std::move(result);
     return outcome;
@@ -468,12 +500,17 @@ void StackSession::finished()
         setStatus(status);
         return;
     }
-    setStatus(tr("%1 photos empilées, %2 % de la surface conservée%3. Choisissez un format pour exporter.")
+    QString status = tr("%1 photos empilées, %2 % de la surface conservée%3. Choisissez un format pour exporter.")
                   .arg(m_result->usedFrames).arg(qRound(m_result->areaKept * 100.0))
                   .arg((m_result->leftOut > 0 ? tr(", %1 écartée(s)").arg(m_result->leftOut) : QString())
                        + (m_result->sharpestViews > 0
                               ? tr(", turbulence corrigée sur le sujet avec les %1 vues les plus nettes").arg(m_result->sharpestViews)
-                              : QString())));
+                              : QString()));
+    if (m_result->definition)
+        status += QLatin1Char('\n') + (m_result->drizzleShare > 0.0
+            ? tr("Définition utilisée sur %1 % des pixels.").arg(m_result->drizzleShare * 100.0, 0, 'f', 1)
+            : tr("Couverture Bayer insuffisante. Le résultat utilise la méthode actuelle."));
+    setStatus(status);
 }
 
 void StackSession::cancel()
@@ -491,7 +528,8 @@ QUrl StackSession::suggestedExport(const QString &format) const
     const QFileInfo info(m_result->referenceFile);
     const QString normalized = ImageExporter::normalizedFormat(format);
     const QString name = info.completeBaseName()
-        + (m_result->panorama ? QStringLiteral("-panorama.") : m_result->hdr ? QStringLiteral("-hdr.") : QStringLiteral("-empilement."))
+        + (m_result->panorama ? QStringLiteral("-panorama.") : m_result->hdr ? QStringLiteral("-hdr.")
+           : m_result->definition ? QStringLiteral("-empilement-definition.") : QStringLiteral("-empilement."))
         + ImageExporter::suffix(normalized);
     return QUrl::fromLocalFile(ImageExporter::availablePath(info.dir().filePath(name)));
 }

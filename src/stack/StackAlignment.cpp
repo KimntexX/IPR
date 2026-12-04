@@ -412,7 +412,8 @@ LocalField localField(const ipr::Image &reference, const ipr::Image &registered,
                     ? value[column] / share[column] * std::min(1.f, share[column] / wholeWeight) : 0.f;
         }
     }
-    field.displacements = ipr::resized(ipr::merged(axes), reference.size(), ipr::Interpolation::Linear);
+    field.grid = ipr::merged(axes);
+    field.displacements = ipr::resized(field.grid, reference.size(), ipr::Interpolation::Linear);
     double largest = 0.0;
     for (const ipr::Image &axis : axes) {
         const ipr::Extremes range = ipr::extremesOf(axis);
@@ -593,7 +594,7 @@ void narrowSpans(const ipr::Matrix33d &referenceToFrame, const ipr::Size &size, 
 }
 
 Resampled resample(const ipr::Image &frameRgb, const ipr::Image &frameLuminance, const ipr::Image &referenceLuminance,
-                   const ipr::Matrix33d &referenceToFrame, bool localRefinement, const LocalOptions &local)
+                   const ipr::Matrix33d &referenceToFrame, bool localRefinement, const LocalOptions &local, bool keepLocalGrid)
 {
     Resampled result;
     const ipr::Size size = referenceLuminance.size();
@@ -603,9 +604,10 @@ Resampled resample(const ipr::Image &frameRgb, const ipr::Image &frameLuminance,
     }
     // Measured on a cheap resampling, so that the pixels are resampled only once.
     const ipr::Image roughly = ipr::warpedPerspective(frameLuminance, referenceToFrame, size, ipr::Resampling::Linear, ipr::Outside::LastPixel);
-    const LocalField field = localField(referenceLuminance, roughly, local);
+    LocalField field = localField(referenceLuminance, roughly, local);
     result.localBlocks = field.measured;
     result.localLargest = field.largest;
+    if (keepLocalGrid) result.localGrid = std::move(field.grid);
     ipr::Image mapX, mapY;
     sourceMaps(referenceToFrame, field.displacements, mapX, mapY);
     result.pixels = ipr::remapped(frameRgb, mapX, mapY, ipr::Resampling::Lanczos4, ipr::Outside::LastPixel);

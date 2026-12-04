@@ -2256,9 +2256,10 @@ double fillingZoom(const LcpData::Model &model, int width, int height, double cx
 
 bool applyLcp(const QString &fileName, ipr::Image &linearRgb,
               const CaptureSettings &capture, QString *error,
-              const LcpRenderOptions &options, LcpApplied *applied)
+              const LcpRenderOptions &options, LcpApplied *applied, LcpSampling *sampling)
 {
     if (applied) *applied = {};
+    if (sampling) *sampling = {};
     const auto profile = preparedLcp(fileName, error);
     if (!profile)
         return false;
@@ -2285,22 +2286,57 @@ bool applyLcp(const QString &fileName, ipr::Image &linearRgb,
     // chromatic and vignetting models are read where the pixel was before that enlargement.
     const double zoom = geometry && model.autoScale ? fillingZoom(model, width, height, cx, cy, scale) : 1.0;
     // Without enlargement, the coordinates are used as they are, to the last bit.
-    const auto unzoomedX = [&](double x) { return zoom == 1.0 ? x : cx + (x - cx) / zoom; };
-    const auto unzoomedY = [&](double y) { return zoom == 1.0 ? y : cy + (y - cy) / zoom; };
-    const auto zoomedX = [&](double x) { return zoom == 1.0 ? x : cx + (x - cx) * zoom; };
-    const auto zoomedY = [&](double y) { return zoom == 1.0 ? y : cy + (y - cy) * zoom; };
+    const auto unzoomedX = [=](double x) { return zoom == 1.0 ? x : cx + (x - cx) / zoom; };
+    const auto unzoomedY = [=](double y) { return zoom == 1.0 ? y : cy + (y - cy) / zoom; };
+    const auto zoomedX = [=](double x) { return zoom == 1.0 ? x : cx + (x - cx) * zoom; };
+    const auto zoomedY = [=](double y) { return zoom == 1.0 ? y : cy + (y - cy) * zoom; };
+    const auto geometryAt = [=](ipr::Point2d pixel) {
+        double sx = 0.0, sy = 0.0;
+        distortedOffset(model, (pixel.x - cx) / (scale * zoom), (pixel.y - cy) / (scale * zoom), sx, sy);
+        return ipr::Point2d(cx + sx * scale, cy + sy * scale);
+    };
+    const auto chromaticAt = [=](ipr::Point2d pixel, const std::array<double, 5> &ca,
+                                 double caCx, double caCy) {
+        const double dx = (unzoomedX(pixel.x) - caCx) / scale;
+        const double dy = (unzoomedY(pixel.y) - caCy) / scale;
+        const double r2 = dx * dx + dy * dy;
+        const double radial = 1.0 + r2 * (ca[0] + r2 * (ca[1] + r2 * ca[2]));
+        const double tx = ca[3] * dy + ca[4] * dx;
+        const double ty = ca[3] * dx + ca[4] * dy;
+        return ipr::Point2d(zoomedX(caCx + (radial * dx + 2.0 * tx * dx + ca[4] * r2) * scale),
+                            zoomedY(caCy + (radial * dy + 2.0 * ty * dy + ca[3] * r2) * scale));
+    };
+    const auto gainAt = [=](ipr::Point2d pixel) {
+        const double dx = (unzoomedX(pixel.x) - model.vignetteCenterX * width) / scale;
+        const double dy = (unzoomedY(pixel.y) - model.vignetteCenterY * height) / scale;
+        const double r2 = dx * dx + dy * dy;
+        const double opticalAttenuation = 1.0 + r2 * (model.vignetting[0] + r2 *
+                                                  (model.vignetting[1] + r2 * model.vignetting[2]));
+        const double correction = opticalAttenuation > 1e-6 ? 1.0 / opticalAttenuation : 4.0;
+        return qBound(0.25, correction, 4.0);
+    };
+    if (sampling) {
+        if (geometry || (options.chromaticAberration && (model.hasRedGreen || model.hasBlueGreen)))
+            sampling->sensorAt = [=](ipr::Point2d pixel, int channel) {
+                if (options.chromaticAberration && channel == 0 && model.hasRedGreen)
+                    pixel = chromaticAt(pixel, model.redGreen, model.redCenterX * width, model.redCenterY * height);
+                if (options.chromaticAberration && channel == 2 && model.hasBlueGreen)
+                    pixel = chromaticAt(pixel, model.blueGreen, model.blueCenterX * width, model.blueCenterY * height);
+                return geometry ? geometryAt(pixel) : pixel;
+            };
+        if (options.lensCorrection && model.hasVignetting)
+            sampling->gainAt = gainAt;
+    }
     ipr::Image mapX = ipr::Image::create(linearRgb.size(), ipr::Depth::F32, 1);
     ipr::Image mapY = ipr::Image::create(linearRgb.size(), ipr::Depth::F32, 1);
     ipr::parallelRows(height, [&](int first, int last) {
         for (int y = first; y < last; ++y) {
             float *mx = mapX.mutableRow<float>(y);
             float *my = mapY.mutableRow<float>(y);
-            const double dy = (y - cy) / (scale * zoom);
             for (int x = 0; x < width; ++x) {
-                double sx = 0.0, sy = 0.0;
-                distortedOffset(model, (x - cx) / (scale * zoom), dy, sx, sy);
-                mx[x] = float(cx + sx * scale);
-                my[x] = float(cy + sy * scale);
+                const auto sensor = geometryAt({double(x), double(y)});
+                mx[x] = float(sensor.x);
+                my[x] = float(sensor.y);
             }
         }
     });
@@ -2325,16 +2361,9 @@ bool applyLcp(const QString &fileName, ipr::Image &linearRgb,
                     float *mx = caX.mutableRow<float>(y);
                     float *my = caY.mutableRow<float>(y);
                     for (int x = 0; x < width; ++x) {
-                        const double dx = (unzoomedX(x) - caCx) / scale;
-                        const double dy = (unzoomedY(y) - caCy) / scale;
-                        const double r2 = dx * dx + dy * dy;
-                        const double radial = 1.0 + r2 *
-                            (ca[0] + r2 * (ca[1] + r2 * ca[2]));
-                        const double tx = ca[3] * dy + ca[4] * dx;
-                        const double ty = ca[3] * dx + ca[4] * dy;
-                        // Read in the enlarged image, where the unzoomed point now lies.
-                        mx[x] = float(zoomedX(caCx + (radial * dx + 2.0 * tx * dx + ca[4] * r2) * scale));
-                        my[x] = float(zoomedY(caCy + (radial * dy + 2.0 * ty * dy + ca[3] * r2) * scale));
+                        const auto source = chromaticAt({double(x), double(y)}, ca, caCx, caCy);
+                        mx[x] = float(source.x);
+                        my[x] = float(source.y);
                     }
                 }
             });
@@ -2353,26 +2382,11 @@ bool applyLcp(const QString &fileName, ipr::Image &linearRgb,
     if (options.lensCorrection && model.hasVignetting) {
         if (geometryCorrected.frozen())   // shared pixels are copied, never written
             geometryCorrected = geometryCorrected.clone();
-        const double vignetteCx = model.vignetteCenterX * width;
-        const double vignetteCy = model.vignetteCenterY * height;
         ipr::parallelRows(height, [&](int first, int last) {
             for (int y = first; y < last; ++y) {
                 ipr::Vec3f *row = geometryCorrected.mutableRow<ipr::Vec3f>(y);
-                for (int x = 0; x < width; ++x) {
-                    const double dx = (unzoomedX(x) - vignetteCx) / scale;
-                    const double dy = (unzoomedY(y) - vignetteCy) / scale;
-                const double r2 = dx * dx + dy * dy;
-                const double opticalAttenuation =
-                    1.0 + r2 *
-                              (model.vignetting[0] + r2 *
-                               (model.vignetting[1] +
-                                r2 * model.vignetting[2]));
-                const double correction =
-                    opticalAttenuation > 1e-6 ? 1.0 / opticalAttenuation : 4.0;
-                const double gain = qBound(
-                    0.25, correction, 4.0);
-                    row[x] *= float(gain);
-                }
+                for (int x = 0; x < width; ++x)
+                    row[x] *= float(gainAt({double(x), double(y)}));
             }
         });
     }

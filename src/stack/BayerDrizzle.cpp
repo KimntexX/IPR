@@ -67,6 +67,19 @@ bool validInput(const std::vector<Frame> &frames, ipr::Size reference, int scale
 
 } // namespace
 
+Footprint footprint(double center, double side)
+{
+    const double radius = side / 2.0;
+    const int first = int(std::floor(center - radius));
+    Footprint box{first, {}};
+    for (int i = 0; i < 3; ++i) {
+        const double left = first + i;
+        const double overlap = std::min(left + 1.0, center + radius) - std::max(left, center - radius);
+        box.weights[size_t(i)] = std::max(0.0, overlap) / side;
+    }
+    return box;
+}
+
 std::optional<Result> accumulate(const std::vector<Frame> &frames, Pattern pattern, ipr::Size reference, int scale,
                                  double pixfrac, QString *reason)
 {
@@ -99,21 +112,22 @@ std::optional<Result> accumulate(const std::vector<Frame> &frames, Pattern patte
                     continue;   // also a centre sent to infinity or NaN
                 const double value = sample(mosaic, column, row);
                 const int channel = channelOf(pattern, row % 2, column % 2);
-                const long long left = (long long)std::floor(cx - radius), top = (long long)std::floor(cy - radius);
+                const auto horizontal = footprint(cx, side);
+                const auto vertical = footprint(cy, side);
                 // A drop of side <= 2 touches at most three output cells per axis.
                 for (int dy = 0; dy < 3; ++dy) {
-                    const long long iy = top + dy;
-                    const double overlapY = std::min(double(iy + 1), cy + radius) - std::max(double(iy), cy - radius);
-                    if (iy < 0 || iy >= height || !(overlapY > 0.0))
+                    const int iy = vertical.start + dy;
+                    const double wy = vertical.weights[size_t(dy)];
+                    if (iy < 0 || iy >= height || !(wy > 0.0))
                         continue;
                     double *sums = result.rgb.mutableRow<double>(int(iy));
                     double *weights = result.weights.mutableRow<double>(int(iy));
                     for (int dx = 0; dx < 3; ++dx) {
-                        const long long ix = left + dx;
-                        const double overlapX = std::min(double(ix + 1), cx + radius) - std::max(double(ix), cx - radius);
-                        if (ix < 0 || ix >= width || !(overlapX > 0.0))
+                        const int ix = horizontal.start + dx;
+                        const double wx = horizontal.weights[size_t(dx)];
+                        if (ix < 0 || ix >= width || !(wx > 0.0))
                             continue;
-                        const double weight = (overlapX / side) * (overlapY / side) * frame.weight;
+                        const double weight = wx * wy * frame.weight;
                         sums[ix * 3 + channel] += weight * value;
                         weights[ix * 3 + channel] += weight;
                     }

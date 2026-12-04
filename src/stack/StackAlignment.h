@@ -84,6 +84,7 @@ struct LocalField
 {
     ipr::Image displacements;        // F32, two channels, whole size: where a reference pixel lies in the
                                   // registered frame, relative to its own place
+    ipr::Image grid;                 // the same field before the linear upsampling
     int measured = 0;             // blocks kept
     int sites = 0;                // blocks tried
     double largest = 0.0;         // longest displacement of the field, pixels
@@ -101,6 +102,7 @@ constexpr int interpolationMargin = 4;
 struct Resampled
 {
     ipr::Image pixels;          // the frame on the reference's grid, of the reference's size
+    ipr::Image localGrid;       // available on request, for forwarding the sensor samples
     int localBlocks = 0;        // blocks that measured the local field
     double localLargest = 0.0;  // longest local displacement, pixels
 };
@@ -109,7 +111,8 @@ struct Resampled
 // measured between the two levels 0 of their pyramids (square-root luminance, the reference's
 // of its size). The pixels are resampled once, by a Lanczos kernel.
 Resampled resample(const ipr::Image &frameRgb, const ipr::Image &frameLuminance, const ipr::Image &referenceLuminance,
-                   const ipr::Matrix33d &referenceToFrame, bool localRefinement, const LocalOptions &local = {});
+                   const ipr::Matrix33d &referenceToFrame, bool localRefinement, const LocalOptions &local = {},
+                   bool keepLocalGrid = false);
 
 // Narrows spans, one [left, right) per reference row, to where a frame resampled by this
 // transform and a local field of this reach has its pixels, with the kernel's whole support.

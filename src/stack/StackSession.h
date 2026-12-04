@@ -57,7 +57,7 @@ public:
     QUrl exportedFile() const { return m_exportedFile; }
 
     // urls: the frames, at least two; reference: one of them, the middle one when empty.
-    Q_INVOKABLE void start(const QStringList &urls, const QString &reference = {});
+    Q_INVOKABLE void start(const QStringList &urls, const QString &reference = {}, bool definition = false);
     // urls: the frames, at least two, in any order. projection: "automatic", "cylindrical",
     // "spherical" or "rectilinear". edges: "crop" to a rectangle full of real pixels, "keep"
     // the whole canvas with its empty corners, or "fill" them with invented pixels.
@@ -90,6 +90,8 @@ private:
         int leftOut = 0;
         double areaKept = 0.0;
         int sharpestViews = 0;   // of the turbulence pass, 0 when none ran
+        bool definition = false;
+        double drizzleShare = 0.0;
         bool panorama = false;
         int rows = 0;            // of a panorama
         QString projection;      // of a panorama, as shown to the user
@@ -114,7 +116,7 @@ private:
     };
 
     static Outcome compute(Tasks::Context &context, const QStringList &files, int referenceIndex, const Decoder &decoder,
-                           const std::shared_ptr<ImageCacheController> &cache, int patienceMs);
+                           const std::shared_ptr<ImageCacheController> &cache, int patienceMs, bool definition);
     static Outcome computePanorama(Tasks::Context &context, const QStringList &files, PanoramaGeometry::Projection projection, const QString &edges,
                                    const Decoder &decoder, const std::shared_ptr<ImageCacheController> &cache, int patienceMs);
     static Outcome computeHdr(Tasks::Context &context, const QStringList &files, int referenceIndex, bool removeGhosts,

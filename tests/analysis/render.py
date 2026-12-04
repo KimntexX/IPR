@@ -150,10 +150,12 @@ class RenderServer:
     def states(self, base, group):
         return self._request({"op": "list", "base": str(base), "group": group})["states"]
 
-    def working_rgb(self, source, rect, *, lens_correction=False, chromatic_aberration=False, profile=None):
+    def working_rgb(self, source, rect, *, lens_correction=False, chromatic_aberration=False, profile=None,
+                    signed_development=False):
         """A native rectangle of the developed, pre-adjustment Rec.2020 float image."""
         payload = {"op": "working-rgb", "source": str(source), "rect": list(rect),
-                   "lensCorrection": lens_correction, "chromaticAberration": chromatic_aberration}
+                   "lensCorrection": lens_correction, "chromaticAberration": chromatic_aberration,
+                   "signedDevelopment": signed_development}
         if profile is not None:
             payload["profile"] = str(profile)
         header = self._request(payload)

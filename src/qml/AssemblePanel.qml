@@ -68,7 +68,7 @@ Item {
         else if (mode === "hdr")
             session.startHdr(photos, photos[referenceSelector.currentIndex] || "", ghostChoices[ghostSelector.currentIndex].value)
         else
-            session.start(photos, photos[referenceSelector.currentIndex] || "")
+            session.start(photos, photos[referenceSelector.currentIndex] || "", stackMethodSelector.currentIndex === 1)
     }
 
     function exportTo(target) {
@@ -140,6 +140,22 @@ Item {
             SectionNote {
                 objectName: "assembleModeNote"
                 text: root.modes[modeSelector.currentIndex].note
+            }
+            RowLayout {
+                Layout.fillWidth: true
+                visible: root.mode === "stack"
+                Label {
+                    text: qsTr("Méthode")
+                    color: root.secondaryTextColor
+                }
+                PreferenceComboBox {
+                    id: stackMethodSelector
+                    objectName: "assembleStackMethodSelector"
+                    Layout.fillWidth: true
+                    enabled: !root.busy
+                    model: [qsTr("Méthode actuelle"), qsTr("Définition (essai)")]
+                    HelpTip { text: qsTr("Essaie de conserver plus de détails à partir des RAW Bayer. Les zones mal couvertes gardent le rendu de la méthode actuelle.") }
+                }
             }
             Label {
                 objectName: "assembleSelectionCount"

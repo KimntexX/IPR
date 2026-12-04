@@ -2,6 +2,7 @@
 #define IPR_STACK_STACKJOB_H
 
 #include "StackAlignment.h"
+#include "StackDrizzle.h"
 #include "StackMerge.h"
 #include "StackTurbulence.h"
 #include "Types.h"
@@ -20,16 +21,20 @@
 // folder is removed on every path. The sources are only read, through the provider.
 namespace StackJob {
 
+enum class Method { Current, BayerDrizzle };
+
 struct Frame
 {
     ipr::Image cameraRgb;   // F32, three channels, linear, white 1, the same balance intended across the series
     QString error;
+    RawDecoder::CameraMosaic mosaic; // absent if the decoder has no CFA in the same frame
 };
 
 struct Request
 {
     int frameCount = 0;
     int referenceIndex = 0;
+    Method method = Method::Current;
     // Called at most once per index, one at a time, on the job's thread.
     std::function<Frame(int index)> frame;
     // Where the job creates its own folder; the system's temporary folder when empty.
@@ -74,6 +79,7 @@ struct Result
     std::vector<FrameReport> frames;
     int usedFrames = 0;
     StackMerge::Statistics merge;
+    StackDrizzle::Statistics drizzle;
     quint64 scratchBytes = 0;                         // written to the scratch folder
     int bandRows = 0;
     StackTurbulence::Report turbulence;
@@ -85,7 +91,7 @@ struct Result
 ipr::Recti largestRectangle(const std::vector<ipr::Vec2i> &spans);
 
 // Bytes the scratch folder needs for this series.
-quint64 scratchBytesNeeded(int frameCount, const ipr::Size &size);
+quint64 scratchBytesNeeded(int frameCount, const ipr::Size &size, Method method = Method::Current);
 
 Result run(const Request &request);
 

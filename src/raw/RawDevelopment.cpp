@@ -101,6 +101,8 @@ Result develop(const RawInput::Input &input, const Options &options)
         }
     }
     observe(Stage::PreDemosaicCfa, mosaic, true);
+    if (options.preDemosaic)
+        options.preDemosaic(mosaic);
 
     Demosaic::Pattern bayer{};
     for (int y = 0; y < 2; ++y)

@@ -1,12 +1,14 @@
 #include "FrameSpool.h"
 #include "Types.h"
 
-bool FrameSpool::write(const ipr::Image &image, quint64 &written)
+bool FrameSpool::write(const ipr::Image &image, quint64 &written, const std::function<bool()> &cancelled)
 {
     if (!m_file.open(QIODevice::WriteOnly | QIODevice::Truncate))
         return false;
     const qint64 rowBytes = qint64(image.width()) * qint64(image.pixelBytes());
     for (int y = 0; y < image.height(); ++y) {
+        if (cancelled && y % 16 == 0 && cancelled())
+            return false;
         if (m_file.write(reinterpret_cast<const char *>(image.row<unsigned char>(y)), rowBytes) != rowBytes)
             return false; // a full disk shows here
     }

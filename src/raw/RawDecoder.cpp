@@ -683,6 +683,7 @@ ColorPipeline::WorkingImage decodeWithLibRaw(const QString &fileName,
         metadata->profileRenderingProvenance.clear();
         metadata->normalizationProvenance.clear();
     }
+    CameraMosaic mosaic;
     if ((result = raw.unpack()) == LIBRAW_SUCCESS) {
         timer.mark("unpack");
         std::array<double, 4> opticalBlackNoise{};
@@ -754,6 +755,21 @@ ColorPipeline::WorkingImage decodeWithLibRaw(const QString &fileName,
                 development.cancelled = options.cancellationRequested;
                 if (options.cfaStageFactory) development.cfaStage = options.cfaStageFactory(input);
                 if (options.signedDevelopment) development.policy = RawDevelopment::Policy::Signed;
+                if (options.cameraMosaic && !profiles.dcpPath.isEmpty()) {
+                    development.preDemosaic = [&](const ipr::Image &pixels) {
+                        const int flip = input.orientation;
+                        mosaic.pixels = RawDevelopment::orient(pixels.share(), flip);
+                        for (int y = 0; y < 2; ++y)
+                            for (int x = 0; x < 2; ++x) {
+                                const int sx = flip & 4 ? y : x;
+                                const int sy = flip & 4 ? x : y;
+                                const int rx = flip & 1 ? pixels.width() - 1 - sx : sx;
+                                const int ry = flip & 2 ? pixels.height() - 1 - sy : sy;
+                                const int colour = input.pattern[size_t(ry & 1)][size_t(rx & 1)];
+                                mosaic.channels[size_t(y)][size_t(x)] = colour == RawInput::Green2 ? 1 : colour;
+                            }
+                    };
+                }
                 RawDevelopment::Result developed;
                 try {
                     developed = RawDevelopment::develop(input, development);
@@ -836,7 +852,8 @@ ColorPipeline::WorkingImage decodeWithLibRaw(const QString &fileName,
         if (options.retainPreLensSignal && !profiles.lcpPath.isEmpty()) preLens = cameraRgb.clone();
         if (!profiles.lcpPath.isEmpty() &&
             !CameraProfileEngine::applyLcp(profiles.lcpPath, cameraRgb, capture,
-                                            error, opticalOptions, &opticalApplied))
+                                            error, opticalOptions, &opticalApplied,
+                                            mosaic.pixels.empty() ? nullptr : &mosaic.optical))
             cameraRgb = {};
         if (metadata) {
             metadata->lensGeometryApplied = opticalApplied.geometry;
@@ -892,6 +909,8 @@ ColorPipeline::WorkingImage decodeWithLibRaw(const QString &fileName,
         metadata->chromaticAberrationApplied = opticalApplied.chromaticAberration;
     }
     if (!image.isNull()) {
+        if (options.cameraMosaic)
+            *options.cameraMosaic = std::move(mosaic);
         image.sourceProfile = profiles.dcpPath.isEmpty()
                                   ? QCoreApplication::translate("RawDecoder", "Matrice couleur LibRaw → Rec.2020 linéaire")
                                   : QCoreApplication::translate("RawDecoder", "DCP %1 → Rec.2020 linéaire")
@@ -1183,6 +1202,8 @@ ColorPipeline::WorkingImage decode(const QString &fileName,
                                    const Options &options,
                                    ImageMetadata *metadata, QString *error)
 {
+    if (options.cameraMosaic)
+        *options.cameraMosaic = {};
     ensureBuiltInHandlers();
     const QString extension = QFileInfo(fileName).suffix().toLower();
     if (metadata)

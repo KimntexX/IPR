@@ -112,10 +112,11 @@ ipr::Recti largestRectangle(const std::vector<ipr::Vec2i> &spans)
     return best;
 }
 
-quint64 scratchBytesNeeded(int frameCount, const ipr::Size &size)
+quint64 scratchBytesNeeded(int frameCount, const ipr::Size &size, Method method)
 {
-    return quint64(std::max(0, frameCount)) * quint64(std::max(0, size.width)) * quint64(std::max(0, size.height)) *
-           quint64(3 * sizeof(float));
+    const quint64 rgb = quint64(std::max(0, size.width)) * quint64(std::max(0, size.height)) * 3 * sizeof(float);
+    const quint64 cfa = method == Method::BayerDrizzle ? StackDrizzle::scratchBytesNeeded(size) : 0;
+    return quint64(std::max(0, frameCount)) * (rgb + cfa);
 }
 
 Result run(const Request &request)
@@ -158,7 +159,8 @@ Result run(const Request &request)
 
     const QString root = request.scratchRoot.isEmpty() ? QDir::tempPath() : request.scratchRoot;
     const QStorageInfo storage(root);
-    const quint64 needed = scratchBytesNeeded(request.frameCount, size);
+    const bool drizzle = request.method == Method::BayerDrizzle;
+    const quint64 needed = scratchBytesNeeded(request.frameCount, size, request.method);
     if (!storage.isValid() || quint64(std::max<qint64>(0, storage.bytesAvailable())) < needed + request.minimumFreeDiskBytes) {
         result.error = QCoreApplication::translate("StackJob", "Espace disque insuffisant dans %1 : %2 Go nécessaires pour le tampon.")
             .arg(root).arg(double(needed + request.minimumFreeDiskBytes) / 1e9, 0, 'f', 1);
@@ -171,6 +173,7 @@ Result run(const Request &request)
         return result;
     }
     std::vector<std::unique_ptr<FrameSpool>> spool;
+    std::vector<std::unique_ptr<StackDrizzle::Source>> cfa;
 
     std::vector<ipr::Vec2i> spans(size_t(size.height), ipr::Vec2i(0, size.width));
     ipr::Recti subject;
@@ -182,11 +185,21 @@ Result run(const Request &request)
     const StackAlignment::Pyramid referencePyramid = StackAlignment::buildPyramid(reference.cameraRgb, request.alignment);
     const ipr::Image referenceProxy = proxyOf(reference.cameraRgb);
 
-    const auto spoolFrame = [&](const ipr::Image &image) {
+    const auto spoolFrame = [&](const ipr::Image &image, const RawDecoder::CameraMosaic &mosaic,
+                                const ipr::Matrix33d &referenceToFrame, const ipr::Image &localGrid,
+                                const ipr::Vec3d &gains) {
+        std::unique_ptr<StackDrizzle::Source> source;
+        if (drizzle && mosaic.pixels.size() == size) {
+            source = std::make_unique<StackDrizzle::Source>(scratch.filePath(QStringLiteral("%1.cfa").arg(spool.size())),
+                                                            scratch.filePath(QStringLiteral("%1.grid").arg(spool.size())));
+            if (!StackDrizzle::prepare(mosaic, referenceToFrame, localGrid, gains, *source, result.scratchBytes, request.cancelled))
+                return false;
+        }
         auto file = std::make_unique<FrameSpool>(scratch.filePath(QStringLiteral("%1.frame").arg(spool.size())));
-        if (!file->write(image, result.scratchBytes))
+        if (!file->write(image, result.scratchBytes, request.cancelled))
             return false;
         spool.push_back(std::move(file));
+        if (drizzle) cfa.push_back(std::move(source));
         return true;
     };
 
@@ -196,13 +209,16 @@ Result run(const Request &request)
     referenceReport.reference = true;
     referenceReport.used = request.mergeReference;
     referenceReport.alignment.valid = true;
-    if (request.mergeReference && !spoolFrame(reference.cameraRgb)) {
+    if (request.mergeReference && !spoolFrame(reference.cameraRgb, reference.mosaic,
+                                               ipr::Matrix33d::identity(), {}, referenceReport.gains)) {
+        if (stopped()) return result;
         result.error = QCoreApplication::translate("StackJob", "IPR ne peut pas écrire dans le dossier temporaire. Vérifiez l’espace libre.");
         return result;
     }
     if (request.correctTurbulence && request.mergeReference)
         referencePixels = std::move(reference.cameraRgb);
     reference.cameraRgb = {};
+    reference.mosaic = {};
     advance();
 
     for (int index = 0; index < request.frameCount; ++index) {
@@ -247,7 +263,8 @@ Result run(const Request &request)
         }
         referencePixels = {};
         StackAlignment::Resampled resampled = StackAlignment::resample(
-            frame.cameraRgb, framePyramid[0], referencePyramid[0], report.alignment.referenceToFrame, request.localRefinement, request.local);
+            frame.cameraRgb, framePyramid[0], referencePyramid[0], report.alignment.referenceToFrame, request.localRefinement,
+            request.local, drizzle && !frame.mosaic.pixels.empty());
         report.localBlocks = resampled.localBlocks;
         report.localLargest = resampled.localLargest;
         ipr::Image registered = std::move(resampled.pixels);
@@ -264,7 +281,8 @@ Result run(const Request &request)
             continue;
         }
         registered = ipr::multiplied(registered, std::vector<double>{report.gains[0], report.gains[1], report.gains[2]});
-        if (!spoolFrame(registered)) {
+        if (!spoolFrame(registered, frame.mosaic, report.alignment.referenceToFrame, resampled.localGrid, report.gains)) {
+            if (stopped()) return result;
             result.error = QCoreApplication::translate("StackJob", "IPR ne peut pas écrire dans le dossier temporaire. Vérifiez l’espace libre.");
             return result;
         }
@@ -283,15 +301,25 @@ Result run(const Request &request)
         result.error = QCoreApplication::translate("StackJob", "Aucune autre image n'a pu être recalée sur la référence.");
         return result;
     }
+    // The existing motion decision needs five views. Keep RGB for shorter
+    // series where the Bayer samples would otherwise bypass that protection.
+    const bool drizzleActive = drizzle && result.usedFrames >= StackMerge::minimumFramesForRejection &&
+        std::any_of(cfa.begin(), cfa.end(), [](const auto &source) { return source && !source->size.empty(); });
     result.commonArea = largestRectangle(spans);
     if (result.commonArea.empty()) {
         result.error = QCoreApplication::translate("StackJob", "Les images recalées n'ont aucune zone commune.");
         return result;
     }
 
-    const quint64 rowBytes = quint64(size.width) * quint64(3 * sizeof(float));
-    const int bandRows = int(std::clamp<quint64>(request.memoryBudgetBytes / std::max<quint64>(1, rowBytes * quint64(result.usedFrames)),
-                                                 quint64(minimumBandRows), quint64(std::max(minimumBandRows, result.commonArea.height))));
+    const int context = (StackMerge::decisionWindow - 1) / 2 + (drizzleActive ? StackDrizzle::blendContext : 0);
+    const quint64 perPixel = drizzleActive ? quint64(6) * quint64(result.usedFrames) + 10 : 3 * quint64(result.usedFrames);
+    const quint64 rowBytes = quint64(size.width) * perPixel * sizeof(float);
+    const quint64 budgetRows = request.memoryBudgetBytes / std::max<quint64>(1, rowBytes);
+    const int minRows = drizzleActive ? 1 : minimumBandRows;
+    quint64 room = budgetRows;
+    if (drizzleActive) room -= std::min(room, quint64(2 * context));
+    const int bandRows = int(std::clamp<quint64>(room, quint64(minRows),
+                                               quint64(std::max(minRows, result.commonArea.height))));
     result.bandRows = bandRows;
     const int bands = (result.commonArea.height + bandRows - 1) / bandRows;
     total = request.frameCount + bands;
@@ -306,9 +334,8 @@ Result run(const Request &request)
         const int height = std::min(bandRows, result.commonArea.height - top);
         // The decisions look around a pixel: each part reads that much more, the same
         // context whatever the bands. The common area keeps a margin inside the frame.
-        const int context = (StackMerge::decisionWindow - 1) / 2;
-        const ipr::Recti wanted(result.commonArea.x - context, result.commonArea.y + top - context,
-                              result.commonArea.width + 2 * context, height + 2 * context);
+        const ipr::Recti kept(result.commonArea.x, result.commonArea.y + top, result.commonArea.width, height);
+        const ipr::Recti wanted(kept.x - context, kept.y - context, kept.width + 2 * context, kept.height + 2 * context);
         const ipr::Recti readable = wanted & ipr::Recti(0, 0, size.width, size.height);
         for (size_t i = 0; i < spool.size(); ++i) {
             if (!spool[i]->read(size, ipr::Depth::F32, 3, readable.y, readable.height, rows[i])) {
@@ -320,9 +347,16 @@ Result run(const Request &request)
         }
         ipr::Image merged;
         StackMerge::Statistics statistics;
-        if (!StackMerge::merge(cut, request.rejectionSigma, merged, &statistics)) {
+        std::vector<ipr::Image> rejection;
+        if (!StackMerge::merge(cut, request.rejectionSigma, merged, &statistics, drizzleActive ? &rejection : nullptr)) {
             result.cameraRgb = {};
             result.error = QCoreApplication::translate("StackJob", "Fusion impossible.");
+            return result;
+        }
+        if (drizzleActive && !StackDrizzle::merge(cfa, rejection, readable, kept, merged, result.drizzle, request.cancelled)) {
+            result.cameraRgb = {};
+            if (!stopped())
+                result.error = QCoreApplication::translate("StackJob", "Lecture impossible dans le dossier tampon.");
             return result;
         }
         ipr::Image place = result.cameraRgb.mutableView(ipr::Recti(0, top, result.commonArea.width, height));

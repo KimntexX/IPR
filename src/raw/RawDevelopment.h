@@ -73,6 +73,9 @@ struct Options
     // false fails the development with its message (a stage that cannot run keeps the
     // mosaic and returns true). Runs on the developing thread.
     CfaStage cfaStage;
+    // Consumes the actual white-balanced, linear mosaic read by the demosaicer.
+    // A caller retaining it must share or copy it during this call.
+    std::function<void(const ipr::Image &)> preDemosaic;
     // The comparison bench's observer: called once per stage, after it, on the
     // developing thread; an exception fails the development. Empty in the app.
     std::function<void(const Capture &)> observer;
