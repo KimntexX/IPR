@@ -1852,6 +1852,12 @@ bool dcpMatchesCamera(const QString &path, const QString &make, const QString &m
     return profile && profile->matches(make, model, path);
 }
 
+bool isIprProfile(const QString &path)
+{
+    const auto profile = preparedDcp(path, nullptr);
+    return profile && profile->profileName.startsWith(QStringLiteral("IPR "));
+}
+
 QStringList availableDcpProfiles(const QString &make, const QString &model,
                                  const QStringList &directories)
 {

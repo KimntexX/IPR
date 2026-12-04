@@ -24,7 +24,8 @@ packaging/
 licenses/
 # Public profile index and empty folders only, never DCP or LCP files
 profiles/index.json
-profiles/dcp/.gitkeep
+profiles/dcp/
+scripts/build_ipr_profiles.py
 profiles/lcp/.gitkeep
 # Production code (the analysis tools of src/tools stay on dev)
 src/README.md

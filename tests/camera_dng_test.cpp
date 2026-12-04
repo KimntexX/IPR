@@ -241,6 +241,81 @@ void refusals(const QDir &folder)
     check(!CameraDng::read(plain, read, &error) && read.cameraRgb.empty(), "and gives no signal");
 }
 
+// On a machine without Adobe's profiles, IPR's neutral style opens the files IPR assembled; where
+// Camera Neutral is installed, it stays the first choice, and another style is a choice away.
+void openingWithIprStyles(const QDir &folder)
+{
+    if (!RawDecoder::supportedExtensions().contains(QStringLiteral("dng")))
+        return;
+    const QDir own(QStringLiteral(IPR_OWN_PROFILE_DIRECTORY));
+    const QString root = folder.filePath(QStringLiteral("styles"));
+    QDir().mkpath(root);
+    const QStringList names = own.entryList({QStringLiteral("Canon EOS R6 Mark III IPR *.dcp")}, QDir::Files, QDir::Name);
+    check(names.size() == 3, "the R6 Mark III has its three styles");
+    for (const QString &name : names)
+        check(QFile::copy(own.filePath(name), QDir(root).filePath(name)), "a style beside the application");
+    const QString neutral = QDir(root).filePath(QStringLiteral("Canon EOS R6 Mark III IPR Neutral.dcp"));
+    check(CameraProfileEngine::isIprProfile(neutral) &&
+              CameraProfileEngine::dcpMatchesCamera(neutral, QStringLiteral("Canon"), QStringLiteral("EOS R6 Mark III")) &&
+              !CameraProfileEngine::dcpMatchesCamera(neutral, QStringLiteral("Canon"), QStringLiteral("EOS 60D")),
+          "a style knows its camera");
+
+    CameraDng::Content written = sample();
+    // A grey ramp: the same value in the three channels of a balanced signal.
+    for (int y = 0; y < written.cameraRgb.height(); ++y)
+        for (int x = 0; x < written.cameraRgb.width(); ++x)
+            written.cameraRgb.mutableRow<ipr::Vec3f>(y)[x] = ipr::Vec3f::all(float(x) / float(written.cameraRgb.width() - 1));
+    written.cameraMake = QStringLiteral("Canon");
+    written.cameraModel = QStringLiteral("EOS R6 Mark III");
+    written.colorMatrix = CameraProfileEngine::dcpCameraData(neutral).colorMatrix;
+    const QString path = folder.filePath(QStringLiteral("assembled.dng"));
+    QString error;
+    check(CameraDng::write(written, path, &error), "a grey ramp is written");
+    RawDecoder::Options options;
+    options.profileDirectories = {root};
+    options.automaticWhiteBalance = false;
+    options.useNormalizationEnvironment = false;
+    options.preferCameraNeutral = true;
+    ImageMetadata metadata;
+    const auto opened = RawDecoder::decode(path, options, &metadata, &error);
+    check(!opened.isNull() && opened.dcpContext && opened.dcpContext->profilePath.endsWith(QStringLiteral("IPR Neutral.dcp")),
+          "IPR's neutral style opens it, with no other profile installed");
+    if (!opened.isNull()) {
+        const auto at = [&](int x) { return opened.linearRgba.row<ipr::Vec4f>(5)[x]; };
+        const int last = opened.linearRgba.width() - 1;
+        double tint = 0.0;
+        bool rising = true;
+        for (int x = 0; x <= last; ++x) {
+            const ipr::Vec4f v = at(x);
+            tint = std::max({tint, double(std::abs(v[0] - v[1])), double(std::abs(v[2] - v[1]))});
+            rising = rising && (x == 0 || v[1] >= at(x - 1)[1]);
+        }
+        check(tint < 2e-3 && rising, "a grey stays grey, and a brighter one brighter");
+        check(std::abs(at(0)[1]) < 1e-4 && std::abs(at(last)[1] - 1.0f) < 2e-3, "black and white stay in their place");
+        const int grey = int(std::lround(0.060 * last));   // the metered grey of this camera
+        check(std::abs(at(grey)[1] - 0.18f) < 0.02f, "the metered grey takes its place on the screen");
+    }
+    // Another style is a choice, and gives another picture.
+    options.dcpProfileOverride = QDir(root).filePath(QStringLiteral("Canon EOS R6 Mark III IPR Vivid.dcp"));
+    const auto vivid = RawDecoder::decode(path, options, &metadata, &error);
+    check(!vivid.isNull() && vivid.dcpContext->profilePath.endsWith(QStringLiteral("IPR Vivid.dcp")) &&
+              ipr::largestDifference(vivid.linearRgba, opened.linearRgba) > 0.01, "a chosen style is the one used");
+    options.dcpProfileOverride.clear();
+
+    // Camera Neutral installed too: the photos edited so far keep their rendering.
+    const QString both = folder.filePath(QStringLiteral("both"));
+    QDir().mkpath(both);
+    for (const QString &name : names)
+        check(QFile::copy(own.filePath(name), QDir(both).filePath(name)), "a style in the second folder");
+    QFile file(QDir(both).filePath(QStringLiteral("Canon EOS R6 Mark III Camera Neutral.dcp")));
+    check(file.open(QIODevice::WriteOnly) && file.write(SyntheticDcp::make(true)) > 0, "a Camera Neutral");
+    file.close();
+    options.profileDirectories = {both};
+    const auto kept = RawDecoder::decode(path, options, &metadata, &error);
+    check(!kept.isNull() && kept.dcpContext->profilePath.endsWith(QStringLiteral("Camera Neutral.dcp")), "it stays the first choice");
+    check(!CameraProfileEngine::isIprProfile(file.fileName()), "and is not one of IPR's");
+}
+
 void decoding(const QDir &folder)
 {
     if (!RawDecoder::supportedExtensions().contains(QStringLiteral("dng")))
@@ -365,6 +440,7 @@ int main(int argc, char **argv)
     roundTrip(folder);
     integerFormat(folder);
     refusals(folder);
+    openingWithIprStyles(QDir(folder.path()));
     decoding(folder);
     publishing(folder);
     if (passed)

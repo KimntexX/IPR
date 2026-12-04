@@ -26,6 +26,12 @@ def digest(path):
     return result.hexdigest()
 
 
+def own_profile(path):
+    """One of IPR's own base styles, as the repository holds it (scripts/build_ipr_profiles.py)."""
+    source = ROOT / 'profiles/dcp' / path.name
+    return ' IPR ' in path.name and source.is_file() and source.read_bytes() == path.read_bytes()
+
+
 def installed_manifest(stage, label):
     """Validate provenance and every file, then inventory the installed variant."""
     if not LABEL.fullmatch(label):
@@ -52,7 +58,7 @@ def installed_manifest(stage, label):
     for name, path in actual.items():
         if digest(path) != recorded[name]['sha256'] or path.stat().st_size != recorded[name]['bytes']:
             raise ValueError('Payload modified after smoke/inventory: ' + name)
-        if path.suffix.lower() in ('.dcp', '.lcp', '.cr2', '.cr3', '.ipr'):
+        if path.suffix.lower() in ('.dcp', '.lcp', '.cr2', '.cr3', '.ipr') and not own_profile(path):
             raise ValueError('Private profile/image/sidecar in installer')
     required = ('bin/appIPR.exe', 'bin/config/ipr-ui.ini', 'bin/profiles/index.json')
     if any(name not in actual for name in required):

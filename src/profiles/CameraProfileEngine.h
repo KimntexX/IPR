@@ -131,6 +131,8 @@ DcpCameraData dcpCameraData(const QString &path);
 
 bool dcpMatchesCamera(const QString &path, const QString &cameraMake,
                        const QString &cameraModel);
+// One of IPR's own base styles (scripts/build_ipr_profiles.py), by the name it gives itself.
+bool isIprProfile(const QString &path);
 // The latest version Adobe publishes beside a lens profile ("… Z) v2 - RAW.lcp" beside
 // "… Z) - RAW.lcp"), in the same folder; empty when the profile is the latest.
 QString laterLcpVersion(const QString &path);
