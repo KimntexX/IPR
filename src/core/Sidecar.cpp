@@ -57,7 +57,8 @@ bool belongsTo(const Identity &photo, qint64 size, qint64 modified)
     return gap <= furthest + resolution && std::min(rest, quarter - rest) <= resolution;
 }
 
-// What qCompress wrote first, and qUncompress allocates on its word: a damaged one could ask for 4 GB.
+// What qCompress wrote first, and qUncompress allocates on its word: a damaged one could ask for 4 GB. A
+// file made on purpose to swell while it is unpacked is not stopped here.
 // A hundred steps of the largest recipe hold in a few megabytes.
 constexpr quint32 LargestHistory = 128 * 1024 * 1024;
 

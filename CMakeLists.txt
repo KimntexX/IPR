@@ -28,6 +28,7 @@ if(IPR_SANITIZERS)
             message(FATAL_ERROR "MSVC has the address sanitizer only: IPR_SANITIZERS=address")
         endif()
         add_compile_options(/fsanitize=address)
+        string(REPLACE "/RTC1" "" CMAKE_CXX_FLAGS_DEBUG "${CMAKE_CXX_FLAGS_DEBUG}")   # the two exclude each other
     else()
         add_compile_options(-fsanitize=${IPR_SANITIZERS} -fno-omit-frame-pointer -fno-sanitize-recover=all)
         add_link_options(-fsanitize=${IPR_SANITIZERS})
