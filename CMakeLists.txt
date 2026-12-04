@@ -19,7 +19,7 @@ option(IPR_BUILD_RAW_BENCHMARK "Build the command-line RAW loading benchmark" OF
 # only. The production profile builds IPR with them and the tests OFF.
 option(IPR_BUILD_TOOLS "Build the analysis tools of src/tools" ON)
 
-# The memory checks of the CI (scripts/ci.py --sanitizers): every access and every undefined operation
+# The memory checks of the CI (scripts/ci_memory.py): every access and every undefined operation
 # is watched, and a fault stops the program. Never for a package.
 set(IPR_SANITIZERS "" CACHE STRING "Sanitizers to build with, for example address,undefined")
 if(IPR_SANITIZERS)
@@ -1040,4 +1040,17 @@ if(BUILD_TESTING AND UNIX AND IPR_ENABLE_LIBRAW AND
         )
         set_tests_properties(tonalReferenceComparisonProbe PROPERTIES TIMEOUT 180)
     endif()
+endif()
+
+# Everything is several times slower under the sanitizers.
+if(BUILD_TESTING AND IPR_SANITIZERS)
+    get_property(tests DIRECTORY PROPERTY TESTS)
+    foreach(test IN LISTS tests)
+        get_test_property(${test} TIMEOUT timeout)
+        if(NOT timeout)
+            set(timeout 180)
+        endif()
+        math(EXPR timeout "${timeout} * 6")
+        set_tests_properties(${test} PROPERTIES TIMEOUT ${timeout})
+    endforeach()
 endif()
