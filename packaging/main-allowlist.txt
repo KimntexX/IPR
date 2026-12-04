@@ -103,6 +103,7 @@ scripts/background_job.py
 scripts/validate_noise_contribution.py
 scripts/build_mixer_model.py
 scripts/build_vibrance_model.py
+scripts/ci_memory.py
 scripts/ci_scope.py
 scripts/cleanup-analysed-lighting.ps1
 scripts/compare_lumieres_visual.py

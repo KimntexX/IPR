@@ -1,3 +1,4 @@
+#include "patience.h"
 #include "UiPreferences.h"
 
 #include <QGuiApplication>
@@ -49,7 +50,7 @@ bool check(bool value, const char *message)
 void settle()
 {
     QEventLoop loop;
-    QTimer::singleShot(60, &loop, &QEventLoop::quit);
+    QTimer::singleShot(60 * Patience, &loop, &QEventLoop::quit);
     loop.exec();
 }
 bool waitForImage(QObject *viewport)

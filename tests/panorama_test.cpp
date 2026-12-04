@@ -1,5 +1,6 @@
 // The panorama engine on synthetic series whose geometry is known: frames rendered from one
 // viewpoint on a textured world, so that what the engine finds can be compared to the truth.
+#include "patience.h"
 #include "PanoramaBlend.h"
 #include "PanoramaFeatures.h"
 #include "PanoramaFill.h"
@@ -663,7 +664,7 @@ void framesThatNearlyCoincideStayCheap()
     const PanoramaJob::Result result = PanoramaJob::run(request);
     check(result.success && result.usedFrames == 6, "frames that nearly coincide still join");
     std::cout << "nearly coinciding frames: " << watch.elapsed() << " ms\n";
-    check(watch.elapsed() < 30000, "and stay cheap");
+    check(watch.elapsed() < 30000 * Patience, "and stay cheap");
 }
 
 void jobFailsWithItsReason()

@@ -97,6 +97,35 @@ ne remplace pas une recette sur les deux systèmes utilisateurs.
 [Plateformes Qt](https://doc.qt.io/qt-6.8/supported-platforms.html),
 [runners GitHub](https://docs.github.com/en/actions/reference/runners/github-hosted-runners).
 
+## Contrôles mémoire — 4 décembre 2026
+
+Le workflow **Memory checks** (`.github/workflows/memory.yml`) construit IPR sous Ubuntu avec deux outils de
+surveillance et lance toute la suite sur `dev` :
+
+- **AddressSanitizer** voit les lectures et écritures hors limites, l'usage d'une mémoire déjà rendue et les fuites ;
+- **UndefinedBehaviorSanitizer** voit les débordements et les conversions sans résultat défini. Les accès aux
+  conteneurs standard sont vérifiés aussi (`_GLIBCXX_ASSERTIONS`).
+
+Une faute arrête le programme et fait échouer le test. En local, sous Linux : `python scripts/ci_memory.py
+--qt-root DOSSIER_QT`. L'option CMake est `IPR_SANITIZERS` ; `ci.py` et les paquets ne la connaissent pas. Les délais des
+tests sont multipliés (`tests/patience.h` et la fin de `CMakeLists.txt`). Ce workflow n'est pas une barrière de la
+livraison : vérifier qu'il est vert avant une release.
+
+`damagedFilesTests` abîme au hasard, de façon reproductible, chaque type de fichier qu'IPR lit (DCP, LCP, Lensfun, DNG, TIFF,
+PNG, JPEG, `.ipr`, JSON), puis applique les réglages relus à une image. Un troisième argument règle le nombre de
+fichiers, un quatrième désigne un dossier de vrais fichiers, RAW compris, en lecture seule.
+
+**Résultats du 4 décembre.** Suite entière : aucune faute mémoire, aucune fuite. Plus de 100 000 fichiers abîmés :
+aucune faute mémoire. Ils ont révélé deux autres défauts, corrigés : une photo sans nom de boîtier faisait lire tous les
+profils d'Adobe (58 s, 1,8 s depuis), et un historique abîmé pouvait faire réserver 4 Go.
+
+**Autres outils étudiés.** Trivy compare une liste de composants à celle des failles publiées : il ne teste pas
+la mémoire et ne lit pas les manifestes vcpkg. Ses versions de mars 2026 ont été piégées
+([avis](https://github.com/aquasecurity/trivy/security/advisories/GHSA-69fq-xp46-6x23)). MOABI analyse des exécutables sans leur
+code source, comme service commercial ; IPR a son code, que les outils ci-dessus voient mieux. Pour les composants,
+Dependabot [suit les versions de vcpkg](https://github.blog/changelog/2025-08-12-dependabot-version-updates-now-support-vcpkg/) ;
+pour le code, CodeQL est gratuit sur un dépôt public. Aucun des deux n'est activé à ce jour.
+
 ## Traductions — 3 décembre 2026
 
 La compilation demande le module `LinguistTools` de Qt (`lupdate`, `lrelease`) :

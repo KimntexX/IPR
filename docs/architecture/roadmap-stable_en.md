@@ -1,6 +1,6 @@
 # Stable roadmap — IPR v1.Y.X
 
-<!-- translation-source: docs/architecture/roadmap-stable.md; sha256: 86b672a672cceccf629067407dfed894eb7487e68b265cdb8f60a1aad92269b1 -->
+<!-- translation-source: docs/architecture/roadmap-stable.md; sha256: 8761bf6e5bfd1965830e8b81e9ecdadad4907de9ab342ee7f8acb20caef1c365 -->
 
 *[Français](roadmap-stable.md) | [English](roadmap-stable_en.md)*
 
@@ -116,7 +116,7 @@ Items marked **Decision pending** require the project owner’s decision.
 | [#26](https://github.com/KimntexX/IPR/issues/26) Lenses | Check the Sigma 70-200 on a photo with detail up to the corners | — | IPR lens profiles (with #39) |
 | [#27](https://github.com/KimntexX/IPR/issues/27) Generative U-Net | — | — | Entire feature |
 | [#28](https://github.com/KimntexX/IPR/issues/28) Retouch | Review of reconstructions on a line, a thin edge, and a large area | Limited evidence for large areas | Generative reconstruction |
-| [#29](https://github.com/KimntexX/IPR/issues/29) OpenCV removal | Photographic revalidation, project owner review, ASan/UBSan, and documentation (P1) | SIMD | — |
+| [#29](https://github.com/KimntexX/IPR/issues/29) OpenCV removal | Photographic revalidation, project owner review, and documentation (P1); ASan/UBSan passed on December 4 | SIMD | — |
 | [#30](https://github.com/KimntexX/IPR/issues/30) Straightening | — (trials accepted on December 3) | Stability on facades and interiors and rejection rate. MobileSAM and EfficientSAM weight licenses are out of scope while those weights are excluded from distribution. | — |
 | [#31](https://github.com/KimntexX/IPR/issues/31) Warping | Linear and cubic references, preview versus export, masks after geometry, and coarse alignment (P1) | Lanczos performance | — |
 | [#32](https://github.com/KimntexX/IPR/issues/32) AI denoise | Visual qualification on unseen 60D and R6 Mark III scenes | CPU processing time (warning shown) | CUDA, Core ML, and ONNX Runtime for Linux and macOS |

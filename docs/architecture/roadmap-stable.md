@@ -117,7 +117,7 @@ boîtier. Une case marquée **à décider** attend le choix de l'utilisateur.
 | [#26](https://github.com/KimntexX/IPR/issues/26) Objectifs | Contrôle du Sigma 70-200 sur une photo détaillée jusque dans les coins | — | Profils d'objectif propres à IPR (avec #39) |
 | [#27](https://github.com/KimntexX/IPR/issues/27) U-Net génératif | — | — | Tout le sujet |
 | [#28](https://github.com/KimntexX/IPR/issues/28) Retouche | Revue des reconstructions sur une ligne, un contour fin et une grande zone | Grandes zones peu documentées | Reconstruction générative |
-| [#29](https://github.com/KimntexX/IPR/issues/29) Sortie d'OpenCV | Revalidation photographique, contrôle de l'utilisateur, ASan/UBSan, documentation (P1) | SIMD | — |
+| [#29](https://github.com/KimntexX/IPR/issues/29) Sortie d'OpenCV | Revalidation photographique, contrôle de l'utilisateur, documentation (P1) ; ASan/UBSan passés le 4 décembre | SIMD | — |
 | [#30](https://github.com/KimntexX/IPR/issues/30) Redressement | — (essais acceptés le 3 décembre) | Stabilité sur les façades, intérieurs, taux de refus ; licences MobileSAM et EfficientSAM sans objet tant que leurs poids ne sont pas livrés | — |
 | [#31](https://github.com/KimntexX/IPR/issues/31) Déformations | Référence linéaire et cubique, aperçu contre export, masques après géométrie, alignement grossier (P1) | Vitesse de Lanczos | — |
 | [#32](https://github.com/KimntexX/IPR/issues/32) Débruitage IA | Qualification visuelle sur des scènes inédites du 60D et du R6 Mark III | Coût sans GPU (avertissement affiché) | CUDA, Core ML, ONNX Runtime pour Linux et macOS |

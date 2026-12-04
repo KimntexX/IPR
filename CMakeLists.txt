@@ -19,6 +19,24 @@ option(IPR_BUILD_RAW_BENCHMARK "Build the command-line RAW loading benchmark" OF
 # only. The production profile builds IPR with them and the tests OFF.
 option(IPR_BUILD_TOOLS "Build the analysis tools of src/tools" ON)
 
+# The memory checks of the CI (scripts/ci_memory.py): every access and every undefined operation
+# is watched, and a fault stops the program. Never for a package.
+set(IPR_SANITIZERS "" CACHE STRING "Sanitizers to build with, for example address,undefined")
+if(IPR_SANITIZERS)
+    if(MSVC)
+        if(NOT IPR_SANITIZERS STREQUAL "address")
+            message(FATAL_ERROR "MSVC has the address sanitizer only: IPR_SANITIZERS=address")
+        endif()
+        add_compile_options(/fsanitize=address)
+        string(REPLACE "/RTC1" "" CMAKE_CXX_FLAGS_DEBUG "${CMAKE_CXX_FLAGS_DEBUG}")   # the two exclude each other
+    else()
+        add_compile_options(-fsanitize=${IPR_SANITIZERS} -fno-omit-frame-pointer -fno-sanitize-recover=all)
+        add_link_options(-fsanitize=${IPR_SANITIZERS})
+        # The bounds of the standard containers too.
+        add_compile_definitions(_GLIBCXX_ASSERTIONS)
+    endif()
+endif()
+
 find_package(Qt6 6.8 REQUIRED COMPONENTS Core Gui Network Quick Concurrent LinguistTools)
 find_package(TIFF REQUIRED)
 # The texts are written in French; English is a translation (P5, issue #37).
@@ -934,6 +952,12 @@ if(BUILD_TESTING)
     ipr_add_test(rawDecoderTests tests/raw_decoder_test.cpp)
     ipr_add_test(demosaicTests tests/demosaic_test.cpp)
     ipr_add_test(imageImportTests tests/image_import_test.cpp)
+    add_executable(damagedFilesTests tests/damaged_files_test.cpp)
+    target_link_libraries(damagedFilesTests PRIVATE iprEngine)
+    add_test(NAME damagedFilesTests COMMAND damagedFilesTests ${CMAKE_CURRENT_SOURCE_DIR}/profiles/dcp
+             ${CMAKE_CURRENT_SOURCE_DIR}/tests/fixtures/lensfun-parity-v1.json)
+    set_tests_properties(damagedFilesTests PROPERTIES LABELS "unit;robustness" TIMEOUT 300
+        ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
     set_tests_properties(imageImportTests PROPERTIES LABELS "unit;import;pipeline")
     ipr_add_test(rawNormalizationTests tests/raw_normalization_test.cpp)
     target_compile_definitions(rawNormalizationTests PRIVATE IPR_OWN_PROFILE_DIRECTORY="${CMAKE_CURRENT_SOURCE_DIR}/profiles/dcp")
@@ -1017,4 +1041,17 @@ if(BUILD_TESTING AND UNIX AND IPR_ENABLE_LIBRAW AND
         )
         set_tests_properties(tonalReferenceComparisonProbe PROPERTIES TIMEOUT 180)
     endif()
+endif()
+
+# Everything is several times slower under the sanitizers.
+if(BUILD_TESTING AND IPR_SANITIZERS)
+    get_property(tests DIRECTORY PROPERTY TESTS)
+    foreach(test IN LISTS tests)
+        get_test_property(${test} TIMEOUT timeout)
+        if(NOT timeout)
+            set(timeout 180)
+        endif()
+        math(EXPR timeout "${timeout} * 6")
+        set_tests_properties(${test} PROPERTIES TIMEOUT ${timeout})
+    endforeach()
 endif()
