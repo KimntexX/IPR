@@ -30,6 +30,7 @@
 
 #include <QAbstractListModel>
 #include <QColor>
+#include <QElapsedTimer>
 #include <QFileSystemWatcher>
 #include <QFutureWatcher>
 #include <QHash>
@@ -129,7 +130,8 @@ class ImageEditor final : public QObject, private PanelHost
     Q_PROPERTY(QString statusMessage READ statusMessage NOTIFY statusMessageChanged)
     Q_PROPERTY(bool hasImage READ hasImage NOTIFY hasImageChanged)
     Q_PROPERTY(bool busy READ busy NOTIFY busyChanged)
-    Q_PROPERTY(bool geometryPreviewActive READ geometryPreviewActive NOTIFY geometryPreviewChanged)
+    // A gesture whose preview is computed on fewer pixels: geometry, or tones and colour when a full one is slow.
+    Q_PROPERTY(bool lightPreviewActive READ lightPreviewActive NOTIFY lightPreviewChanged)
     Q_PROPERTY(QString imageInfo READ imageInfo NOTIFY imageInfoChanged)
     Q_PROPERTY(QVariantMap imageDetails READ imageDetails NOTIFY imageInfoChanged)
     Q_PROPERTY(int imageRating READ imageRating NOTIFY imageInfoChanged)
@@ -238,7 +240,7 @@ public:
     QString statusMessage() const;
     bool hasImage() const;
     bool busy() const;
-    bool geometryPreviewActive() const { return m_geometryGesture; }
+    bool lightPreviewActive() const { return m_geometryGesture || m_slowGesture; }
     QString imageInfo() const;
     QVariantMap imageDetails() const;
     int imageRating() const;
@@ -420,7 +422,7 @@ signals:
     void errorReported(const QString &message);
     void hasImageChanged();
     void busyChanged();
-    void geometryPreviewChanged();
+    void lightPreviewChanged();
     void imageInfoChanged();
     void histogramChanged();
     void decodedImageCacheChanged();
@@ -562,6 +564,13 @@ private:
     void adoptInstalledNeuralModel();
     bool m_neuralModelUpdated = false;     // until the development reports it
     bool m_geometryGesture = false;
+    // A gesture on tones or colour whose last full preview took longer than a hand waits for.
+    bool m_slowGesture = false;
+    std::optional<Settings> m_gestureStart;   // the recipe when the gesture began
+    QElapsedTimer m_renderClock;              // since the running render started
+    bool m_renderIsLight = false;             // it runs on the light proxy
+    void chooseGesturePreview();
+    void leaveLightPreview();
     RawDevelopment m_appliedRawDevelopment;
     bool m_appliedAutomaticWhiteBalance = false;
     std::shared_ptr<RawDecoder::DcpSource> m_dcpSource;
