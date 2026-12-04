@@ -1,6 +1,4 @@
-import json
 import math
-from pathlib import Path
 import unittest
 
 from optional_dependencies import require
@@ -9,34 +7,8 @@ require('numpy')
 
 import numpy as np
 
-from bayer_drizzle import bayer_drizzle
 from stack_detail_audit import edge_metrics, flat_metrics, star_metrics
 from stack_detail_from_audit import locate_edge, project
-
-
-class BayerDrizzleTests(unittest.TestCase):
-    def test_parity(self):
-        fixture = json.loads((Path(__file__).parent / 'fixtures/bayer-drizzle-parity-v1.json').read_text())
-        for case in fixture['cases']:
-            with self.subTest(case=case['name']):
-                masks = case.get('valid_masks')
-                if masks is not None:
-                    masks = [None if mask is None else np.asarray(mask) for mask in masks]
-                actual, weights = bayer_drizzle(
-                    case['frames'], case.get('transforms', [fixture['identity']] * len(case['frames'])),
-                    case.get('pattern', 'RGGB'), case['reference_hw'], scale=case['scale'],
-                    pixfrac=case['pixfrac'], frame_weights=case.get('frame_weights'), valid_masks=masks)
-                expected, expected_weights = np.zeros_like(actual), np.zeros_like(weights)
-                for y, x, channel, value, weight in case['expected']:
-                    expected[y, x, channel], expected_weights[y, x, channel] = value, weight
-                np.testing.assert_allclose(actual, expected, rtol=0, atol=1e-12)
-                np.testing.assert_allclose(weights, expected_weights, rtol=0, atol=1e-12)
-
-    def test_rejects_nonfinite_samples_and_negative_weights(self):
-        for frames, weights in (([[[float('nan')]]], [1]), ([[[1]]], [-1])):
-            with self.subTest(frames=frames):
-                with self.assertRaises(ValueError):
-                    bayer_drizzle(frames, [np.eye(3)], 'RGGB', (1, 1), frame_weights=weights)
 
 
 class StackDetailTests(unittest.TestCase):

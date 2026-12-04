@@ -228,33 +228,6 @@ tiers. Vérifier licences et attribution avant toute réutilisation concrète.
 
 ## 8. Qualification de la définition (#76)
 
-### Contrat de la référence Bayer drizzle
-
-Fournir au [banc Python](../../tests/bayer_drizzle.py) des mosaïques Bayer
-visibles, de mêmes dimensions, en linéaire signé et dans des unités
-communes entre prises. Garder l'origine du motif CFA après retrait des
-marges. La correction d'exposition, les éventuels drapeaux de saturation ou
-de pixels défectueux et la registration se préparent en amont.
-
-- Un centre source est `(x + 0,5, y + 0,5)` dans une convention où le bord
-  supérieur gauche vaut `(0,0)`. L'homographie va de la prise vers la
-  référence. Diviser par sa coordonnée homogène, puis multiplier par
-  l'échelle de sortie (1 ou 2).
-- Le centre recalé porte un carré de côté `échelle × pixfrac`. Pour ce
-  premier portage, le carré reste parallèle aux axes de la sortie.
-  Chaque pixel intersecté reçoit le poids de la prise multiplié par l'aire
-  d'intersection et divisé par l'aire du carré complet.
-- Accumuler le signal pondéré et le poids dans le seul canal du site source.
-  Les deux sites verts alimentent G. Diviser canal par canal. Le bord rogne
-  le poids hors champ. Zéro poids signale une absence de mesure. Le
-  portage pourra décider du repli à partir de la carte de poids.
-- Commencer à poids égaux. Comparer ensuite, à poses et zones fixes, la
-  sélection des meilleures vues et une pondération par FWHM ou netteté.
-  Étudier séparément la précision du recalage stellaire et la netteté
-  appliquée après fusion.
-
-Sources de la méthode. [Fruchter et Hook, Drizzle](https://arxiv.org/abs/astro-ph/9808087) et [Siril, documentation CFA drizzle](https://siril.readthedocs.io/en/stable/preprocessing/drizzle.html).
-
 ### Mesures et contrôles
 
 1. Utiliser les mêmes prises et le même domaine photométrique linéaire.
@@ -292,13 +265,7 @@ chemin de preuve. Le manifeste fournit `source_revision`, `acquisition`,
 `[x0,y0,nx,ny]`), `stars` (rectangle et niveau de saturation facultatif)
 et `flats` (rectangle). Les tableaux sont gris ou RGB Rec.2020 linéaire.
 La preuve enregistre les empreintes des entrées, la version de NumPy,
-les zones et chaque mesure. Le [générateur synthétique](../../tests/stack_detail_synthetic.py)
-fournit un exemple complet.
-
-```powershell
-python tests/stack_detail_synthetic.py build-patch_stack_detail/demo
-python tests/stack_detail_audit.py build-patch_stack_detail/demo/manifest.json build-patch_stack_detail/demo/preuve.json
-```
+les zones et chaque mesure.
 
 Le calcul sur bord incliné suit le principe ESF → LSF → MTF. [Présentation technique de la méthode](https://library.imaging.org/admin/apis/public/api/ist/website/downloadArticle/ei/34/9/IQSP-357#page=1).
 
