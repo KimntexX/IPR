@@ -19,6 +19,23 @@ option(IPR_BUILD_RAW_BENCHMARK "Build the command-line RAW loading benchmark" OF
 # only. The production profile builds IPR with them and the tests OFF.
 option(IPR_BUILD_TOOLS "Build the analysis tools of src/tools" ON)
 
+# The memory checks of the CI (scripts/ci.py --sanitizers): every access and every undefined operation
+# is watched, and a fault stops the program. Never for a package.
+set(IPR_SANITIZERS "" CACHE STRING "Sanitizers to build with, for example address,undefined")
+if(IPR_SANITIZERS)
+    if(MSVC)
+        if(NOT IPR_SANITIZERS STREQUAL "address")
+            message(FATAL_ERROR "MSVC has the address sanitizer only: IPR_SANITIZERS=address")
+        endif()
+        add_compile_options(/fsanitize=address)
+    else()
+        add_compile_options(-fsanitize=${IPR_SANITIZERS} -fno-omit-frame-pointer -fno-sanitize-recover=all)
+        add_link_options(-fsanitize=${IPR_SANITIZERS})
+        # The bounds of the standard containers too.
+        add_compile_definitions(_GLIBCXX_ASSERTIONS)
+    endif()
+endif()
+
 find_package(Qt6 6.8 REQUIRED COMPONENTS Core Gui Network Quick Concurrent LinguistTools)
 find_package(TIFF REQUIRED)
 # The texts are written in French; English is a translation (P5, issue #37).
