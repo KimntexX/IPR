@@ -532,11 +532,13 @@ int main(int argc, char **argv)
     const QString label = value(QStringLiteral("--label"), QStringLiteral("series"));
     const QStringList names = value(QStringLiteral("--files")).split(QLatin1Char(','), Qt::SkipEmptyParts);
     if (outPath.isEmpty() || cachePath.isEmpty() || !folder.exists() || names.size() < 2) {
-        std::cerr << "usage: iprHdrAudit --folder <dir> --files a.CR2,b.CR2,... --label <name> --out <dir> --cache <dir> [--evidence <dir>] [--scratch <dir>] [--keep-all]\n";
+        std::cerr << "usage: iprHdrAudit --folder <dir> --files a.CR2,b.CR2,... --label <name> --out <dir> --cache <dir> [--evidence <dir>] [--scratch <dir>] [--keep-all] [--conditions <text>]\n";
         return 2;
     }
     // As the application's « Garder toutes les vues »: no frame faded as moving.
     const bool keepAll = args.contains(QStringLiteral("--keep-all"));
+    // What the series is and how it was taken: the evidence's limitations start with it.
+    const QString conditions = value(QStringLiteral("--conditions"), QStringLiteral("A still life on a tripod, indoor light"));
     QDir().mkpath(outPath);
     QDir().mkpath(cachePath);
     const QDir out(outPath), cache(cachePath);
@@ -792,8 +794,8 @@ int main(int argc, char **argv)
              "EXIF exposures gives the measure's gap. Noise: two merges of distinct frames (first and second of each exposure) "
              "differ by their noise only, as the reference and its twin do; their deviations over the flatter half of 32 px tiles, "
              "per stop of the reference's level, against two ideals: the inverse-variance ratio of the noise laws, and the same weights applied to the variance the twins measure (read, shot and a part proportional to the signal, fitted by least squares)")},
-        {QStringLiteral("limitations"), QStringLiteral(
-             "A still life on a tripod, indoor light; twins differ by the shutter's repeatability and a registration rounded to "
+        {QStringLiteral("limitations"), conditions + QStringLiteral(
+             "; twins differ by the shutter's repeatability and a registration rounded to "
              "the pixel; the ideal ratio ignores the demosaicing's correlation, alike for both terms")},
         {QStringLiteral("series"), label},
         {QStringLiteral("folder"), folder.dirName()},
