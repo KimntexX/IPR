@@ -14,6 +14,8 @@ au pipeline Camera Neutral.
 
 ## Catalogue courant
 
+**Photos à prendre pour la v1** : la [liste par priorité](prises-de-vues-v1.md) renvoie au protocole de chaque série.
+
 Mesures transversales : [Performance d’ouverture et navigation](protocole-performance-ouverture.md).
 
 Acquisition spécialisée rattachée à RAW : [Mires et caractérisation couleur](protocole-mires-couleur.md)
@@ -32,7 +34,9 @@ Acquisition spécialisée rattachée à RAW : [Mires et caractérisation couleur
 | Effets | [Effets](protocole-effets.md) | Texture, clarté, voile, grain, flou ; ROI natives/JSON |
 | Bruit | [Bruit](protocole-bruit.md) | Luminance/chrominance, activation, ROI Haar ; IA séparée |
 | Netteté | [Netteté](protocole-nettete.md) | Analyseur natif/JSON ; profils de bord et couplage complémentaires |
+| Empilement | [Empilement](protocole-empilement.md) | Rafales au trépied et à main levée, sujet mobile, Lune, ciel étoilé ; prises à faire |
 | Fusion HDR | [Fusion HDR](protocole-hdr.md) | Séries au trépied, à main levée et avec sujet mobile, R6 Mark III et 60D ; prises à faire |
+| Panorama | [Panorama](protocole-panorama.md) | Horizontal et vertical, R6 Mark III et 60D, parallaxe et bords ; prises à faire |
 | Optique | [Optique](protocole-optique.md) | Objectif et CA indépendants ; séries RAW 0/1, audit spécialisé de géométrie/franges nécessaire |
 | IHM / persistance / export | [Recette transversale](protocole-ihm-persistance-export.md) | Sidecars, INI, zoom/comparaison, noms ; DNG non validé, export par lot non implémenté |
 
