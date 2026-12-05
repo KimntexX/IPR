@@ -7,6 +7,7 @@
 #include "PanoramaFill.h"
 #include "PanoramaJob.h"
 #include "RawDecoder.h"
+#include "p1_panorama_samples.h"
 #include "Filters.h"
 #include "Pixels.h"
 
@@ -340,9 +341,14 @@ int main(int argc, char **argv)
         QString error;
         watch.restart();
         const ColorPipeline::WorkingImage image = CameraSignal::render(std::move(signal), context->profilePath, context->options, &error);
-        const QImage shown = image.isNull() ? QImage() : ColorPipeline::toSrgb(image, ColorPipeline::OutputFormat::Jpeg8Bit, &error);
+        const bool samples = arguments.contains(QStringLiteral("--rgb16"));
+        const auto format = samples ? ColorPipeline::OutputFormat::HighBitDepth : ColorPipeline::OutputFormat::Jpeg8Bit;
+        const QImage shown = image.isNull() ? QImage() : ColorPipeline::toSrgb(image, format, &error);
         report[QStringLiteral("render_seconds")] = watch.elapsed() / 1000.0;
-        if (!shown.isNull())
+        if (samples) {
+            if (!P1Panorama::writeSamples(shown, out.filePath(label + QStringLiteral(".rgb16"))))
+                return 1;
+        } else if (!shown.isNull())
             shown.save(out.filePath(label + QStringLiteral(".jpg")), "JPEG", 92);
         else
             std::cerr << error.toStdString() << '\n';

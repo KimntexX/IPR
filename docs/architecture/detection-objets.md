@@ -35,10 +35,9 @@ corrige, et le résultat est un masque ordinaire, éditable et enregistré dans 
 | D4 | Tracé, pinceau et masque affiné dans l'interface et la recette | Enregistrement, réouverture du masque sans recalcul et retouche manuelle. **Recette** : formes `polygon`, `rasterCorrection` et `object` (actif `.ipr-data`), format 16 ; **service de modèle** et préférence (27 novembre) ; raccordement du modèle dans l'éditeur en cours |
 | D5 | Détection automatique et préfiltres | D4 stabilisé et protocole propre à la détection |
 
-D1 est utile même si le reste échoue, et précède tout réseau, comme le demande la feuille de route :
-ne pas imposer un réseau si la méthode simple suffit. Il ne doit pas s'appuyer sur OpenCV, dont la
-[sortie est planifiée](roadmap-couche-image-sans-opencv.md) : gradients, regroupement de segments et
-points de fuite s'écrivent avec les noyaux déjà nécessaires.
+D1 précède le détourage neuronal. Les gradients, le regroupement de segments
+et les points de fuite utilisent les noyaux de la
+[couche image d'IPR](roadmap-couche-image-sans-opencv.md).
 
 ## 3. Modèles étudiés pour les premiers essais au clic
 

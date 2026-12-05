@@ -21,6 +21,8 @@
 
 #include <tiffio.h>
 
+#include <algorithm>
+#include <array>
 #include <cmath>
 #include <functional>
 #include <iostream>
@@ -314,11 +316,109 @@ int sequencerExportServiceAudit(const QString &source, const QString &target)
     return 0;
 }
 
+QJsonObject comparePreview(const QImage &preview, const QImage &exportedImage)
+{
+    if (preview.isNull() || exportedImage.isNull())
+        return {};
+    const auto reduced = exportedImage.scaled(preview.size(), Qt::IgnoreAspectRatio, Qt::SmoothTransformation);
+    std::array<qint64, 256> histogram{};
+    qint64 samples = 0;
+    qint64 alphaMismatch = 0;
+    for (int y = 0; y < preview.height(); ++y) {
+        for (int x = 0; x < preview.width(); ++x) {
+            const QRgb a = preview.pixel(x, y), b = reduced.pixel(x, y);
+            alphaMismatch += (qAlpha(a) != qAlpha(b));
+            if (qAlpha(a) != 255 || qAlpha(b) != 255)
+                continue;
+            ++samples;
+            ++histogram[std::max({std::abs(qRed(a) - qRed(b)), std::abs(qGreen(a) - qGreen(b)),
+                                  std::abs(qBlue(a) - qBlue(b))})];
+        }
+    }
+    if (samples == 0)
+        return {};
+    const auto percentile = [&](double fraction) {
+        qint64 accumulated = 0;
+        for (int dn = 0; dn < int(histogram.size()); ++dn) {
+            accumulated += histogram[dn];
+            if (accumulated >= fraction * double(samples))
+                return dn;
+        }
+        return 0;
+    };
+    return {{QStringLiteral("opaquePixels"), samples}, {QStringLiteral("alphaMismatchPixels"), alphaMismatch},
+            {QStringLiteral("maxChannelP50Dn8"), percentile(0.50)},
+            {QStringLiteral("maxChannelP95Dn8"), percentile(0.95)},
+            {QStringLiteral("maxChannelMaxDn8"), percentile(1.0)},
+            {QStringLiteral("previewSize"), QStringLiteral("%1x%2").arg(preview.width()).arg(preview.height())},
+            {QStringLiteral("exportSize"), QStringLiteral("%1x%2").arg(exportedImage.width()).arg(exportedImage.height())}};
+}
+
+int photoAudit(const QString &source, const QString &destination)
+{
+    constexpr int decodeTimeout = 240000;
+    constexpr int exportTimeout = 120000;
+    QTemporaryDir scratch;
+    if (!scratch.isValid() || !QDir().mkpath(destination))
+        return 2;
+    const QString copy = QDir(scratch.path()).filePath(QFileInfo(source).fileName());
+    if (!check(QFile::copy(source, copy), "audit source copied to scratch"))
+        return 2;
+    ImageProvider provider;
+    ImageEditor editor(&provider, nullptr, nullptr, controlledMemory);
+    const QDir output(destination);
+    if (!check(awaitLoad(editor, copy, decodeTimeout), "audit RAW loads")) {
+        std::cerr << editor.statusMessage().toStdString() << '\n';
+        return 2;
+    }
+    const int mask = editor.maskControls()->add(QStringLiteral("radial"));
+    if (!check(mask >= 0 && settled(editor), "audit mask created"))
+        return 2;
+    editor.maskControls()->setShape(mask, 0, {{QStringLiteral("center"), QVariantList{0.43, 0.52}},
+                                     {QStringLiteral("radiusX"), 0.18}, {QStringLiteral("radiusY"), 0.15}});
+    editor.maskControls()->setValue(mask, QStringLiteral("exposure"), 0.7);
+    if (!check(settled(editor), "audit mask rendered"))
+        return 2;
+    editor.geometryControls()->setValue(QStringLiteral("rotation"), 11);
+    editor.geometryControls()->setValue(QStringLiteral("vertical"), 12);
+    editor.geometryControls()->setCrop(0.09, 0.08, 0.82, 0.84);
+    if (!check(settled(editor), "audit geometry rendered"))
+        return 2;
+    const auto masked = provider.image();
+    editor.saveCurrentAdjustments();
+    const auto saved = Sidecar::read(copy);
+    const bool maskPersisted = saved && saved->settings.localMasks.size() == 1;
+    const QString maskedPath = output.filePath(QStringLiteral("masked.png"));
+    if (!check(exported(editor, maskedPath, QStringLiteral("PNG"), exportTimeout).startsWith(QStringLiteral("Image exportée")),
+               "audit masked PNG exported"))
+        return 2;
+    editor.maskControls()->setVisible(mask, false);
+    if (!check(settled(editor), "audit unmasked image rendered"))
+        return 2;
+    const auto plain = provider.image();
+    const QString plainPath = output.filePath(QStringLiteral("plain.png"));
+    if (!check(exported(editor, plainPath, QStringLiteral("PNG"), exportTimeout).startsWith(QStringLiteral("Image exportée")),
+               "audit unmasked PNG exported"))
+        return 2;
+    if (!masked.save(output.filePath(QStringLiteral("masked-preview.png"))) ||
+        !plain.save(output.filePath(QStringLiteral("plain-preview.png"))))
+        return 2;
+    const QJsonObject report{{QStringLiteral("source"), QFileInfo(source).fileName()},
+                             {QStringLiteral("maskPersisted"), maskPersisted},
+                             {QStringLiteral("masked"), comparePreview(masked, QImage(maskedPath))},
+                             {QStringLiteral("plain"), comparePreview(plain, QImage(plainPath))}};
+    QFile evidence(output.filePath(QStringLiteral("geometry.json")));
+    return evidence.open(QIODevice::WriteOnly | QIODevice::NewOnly) &&
+           evidence.write(QJsonDocument(report).toJson()) > 0 ? 0 : 2;
+}
+
 } // namespace
 
 int main(int argc, char **argv)
 {
     QCoreApplication app(argc, argv);
+    if (argc == 4 && QString::fromLocal8Bit(argv[1]) == QStringLiteral("--photo-audit"))
+        return photoAudit(QString::fromLocal8Bit(argv[2]), QString::fromLocal8Bit(argv[3]));
     if (argc == 3 && QString::fromLocal8Bit(argv[1]) == QStringLiteral("--sequencer-export-audit"))
         return sequencerAudit(QString::fromLocal8Bit(argv[2]));
     if (argc == 4 && QString::fromLocal8Bit(argv[1]) == QStringLiteral("--sequencer-e3-audit"))

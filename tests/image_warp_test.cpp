@@ -1,5 +1,6 @@
 #include "Warp.h"
 
+#include <algorithm>
 #include <cmath>
 #include <functional>
 #include <iostream>
@@ -99,6 +100,94 @@ void betweenAndBeyond()
     check(at(out, 0, 0) == 0.0f, "a position that is not a number reads beyond");
 }
 
+void fractionalImpulse()
+{
+    const Image impulse = filled({5, 5}, 1, [](int x, int y, int) {
+        return x == 2 && y == 2 ? 1.0f : 0.0f;
+    });
+    const Image mapX = filled({3, 1}, 1, [](int x, int, int) {
+        constexpr float positions[] = {1.5f, 1.504f, 0.5f};
+        return positions[x];
+    });
+    const Image mapY = filled({3, 1}, 1, [](int, int, int) { return 1.5f; });
+    Image output = Image::create({3, 1}, Depth::F32, 1);
+    remapInto(impulse, output, mapX, mapY, Resampling::Linear, Outside::Zero);
+    check(at(output, 0, 0) == 0.25f && std::abs(at(output, 1, 0) - 0.252f) < 1e-6f &&
+          at(output, 2, 0) == 0.0f, "bilinear remap reads the unquantized coordinate");
+
+    // Keys cubic with a = -0.75 has half-pixel weights [-3, 19, 19, -3] / 32.
+    remapInto(impulse, output, mapX, mapY, Resampling::Cubic, Outside::Zero);
+    check(std::abs(at(output, 0, 0) - 361.0f / 1024.0f) < 1e-6f &&
+          std::abs(at(output, 2, 0) + 57.0f / 1024.0f) < 1e-6f,
+          "Keys cubic half-pixel impulse and negative lobe");
+    check(at(output, 1, 0) > at(output, 0, 0), "cubic remap reads the unquantized coordinate");
+
+    Image single = Image::create({1, 1}, Depth::F32, 1);
+    warpPerspectiveInto(impulse, single, translation(1.504, 1.5), Resampling::Linear, Outside::Zero);
+    check(std::abs(at(single, 0, 0) - 0.252f) < 1e-6f, "perspective reads the unquantized coordinate");
+    warpPerspectiveInto(impulse, single, translation(1.5, 1.5), Resampling::Cubic, Outside::Zero);
+    check(std::abs(at(single, 0, 0) - 361.0f / 1024.0f) < 1e-6f, "cubic perspective half-pixel impulse");
+}
+
+double interpolationWeight(double distance, Resampling kernel)
+{
+    const double r = std::abs(distance);
+    if (kernel == Resampling::Linear)
+        return std::max(0.0, 1.0 - r);
+    // Keys' two cubic polynomials with a = -3/4.
+    if (r <= 1.0)
+        return 1.0 - 2.25 * r * r + 1.25 * r * r * r;
+    if (r >= 2.0)
+        return 0.0;
+    return -0.75 * (r - 1.0) * (r - 2.0) * (r - 2.0);
+}
+
+void projectiveOracle()
+{
+    const auto sample = [](int x, int y, int) {
+        return float((x * 41 + y * 31 + x * y * 7) % 211) / 210.0f;
+    };
+    const Image source = filled({37, 29}, 1, sample);
+    const Image mapX = filled({31, 25}, 1, [](int x, int y, int) {
+        return float((.93 * x + .08 * y + 2.503) / (1.0 + .0013 * x - .0009 * y));
+    });
+    const Image mapY = filled({31, 25}, 1, [](int x, int y, int) {
+        return float((-.07 * x + 1.04 * y + 1.217) / (1.0 + .0013 * x - .0009 * y));
+    });
+    Matrix33d mapping = Matrix33d::identity();
+    mapping(0, 0) = .93; mapping(0, 1) = .08; mapping(0, 2) = 2.503;
+    mapping(1, 0) = -.07; mapping(1, 1) = 1.04; mapping(1, 2) = 1.217;
+    mapping(2, 0) = .0013; mapping(2, 1) = -.0009;
+    for (Resampling kernel : {Resampling::Linear, Resampling::Cubic}) {
+        Image warped = Image::create({31, 25}, Depth::F32, 1);
+        Image remapped = Image::create({31, 25}, Depth::F32, 1);
+        warpPerspectiveInto(source, warped, mapping, kernel, Outside::Zero);
+        remapInto(source, remapped, mapX, mapY, kernel, Outside::Zero);
+        const auto expected = [&](double sx, double sy) {
+            double value = 0.0;
+            for (int iy = std::max(0, int(std::floor(sy)) - 1); iy <= std::min(28, int(std::floor(sy)) + 2); ++iy)
+                for (int ix = std::max(0, int(std::floor(sx)) - 1); ix <= std::min(36, int(std::floor(sx)) + 2); ++ix)
+                    value += sample(ix, iy, 0) * interpolationWeight(sx - ix, kernel)
+                             * interpolationWeight(sy - iy, kernel);
+            return value;
+        };
+        double maxWarp = 0.0;
+        double maxRemap = 0.0;
+        for (int y = 0; y < 25; ++y) {
+            for (int x = 0; x < 31; ++x) {
+                const double w = 1.0 + .0013 * x - .0009 * y;
+                const double sx = (.93 * x + .08 * y + 2.503) / w;
+                const double sy = (-.07 * x + 1.04 * y + 1.217) / w;
+                maxWarp = std::max(maxWarp, std::abs(at(warped, x, y) - expected(sx, sy)));
+                maxRemap = std::max(maxRemap, std::abs(at(remapped, x, y) - expected(at(mapX, x, y), at(mapY, x, y))));
+            }
+        }
+        const char *name = kernel == Resampling::Linear ? "linear" : "cubic";
+        std::cout << "projective " << name << ' ' << maxWarp << ' ' << maxRemap << '\n';
+        check(maxWarp < 1e-5 && maxRemap < 1e-5, "projective warp against the analytic kernel");
+    }
+}
+
 void threadsDoNotChangeTheResult()
 {
     std::mt19937 random(7);
@@ -147,6 +236,8 @@ int main()
         wholePixelsComeBack();
         aFlatImageStaysFlatInside();
         betweenAndBeyond();
+        fractionalImpulse();
+        projectiveOracle();
         threadsDoNotChangeTheResult();
         refusals();
     } catch (const std::exception &error) {

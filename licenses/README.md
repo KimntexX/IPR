@@ -9,7 +9,7 @@ licence notices supplied with the exact binaries distributed in a release.
 | Component | IPR use | Licence / distribution notes |
 |---|---|---|
 | Qt 6 (`Core`, `Gui`, `Quick`, `Concurrent`, QML modules) | Application framework | Qt Community Edition components are offered under LGPLv3, GPLv3, or a commercial Qt licence, subject to the module-specific terms. IPR uses Qt under the applicable LGPL option. A distributor must provide required notices and source for LGPL-covered Qt modifications, permit replacement/relinking of the LGPL library, and meet the other LGPL conditions. Verify each module and the exact Qt build before release. |
-| OpenCV | Image-processing library | Apache License 2.0. Preserve copyright, licence and NOTICE notices, and mark modified files as required. Apache-2.0 includes an express patent grant and patent-termination clause. |
+| OpenCV | Historical image-processing dependency through v0.7.122-beta. Some separate Python research tools still use it. | Apache License 2.0 for the historical OpenCV distributions. Consult the notices for the exact programs and versions distributed. |
 | LibRaw | Optional CR2/CR3 and other RAW decoding | Upstream offers the library under LGPL-2.1-or-later or CDDL-1.0. The exact selected licence and any separately licensed files depend on the source/package used to build and distribute IPR. Record that choice and retain its notices. |
 | IPR camera-profile engine | DCP camera rendering and limited LCP radial-distortion processing | Implemented in IPR source without copying or linking a third-party DCP/LCP engine. Adobe profile files remain separate user-supplied data; check the profile vendor's terms before redistributing them. |
 | Adobe DNG SDK | Considered for DCP camera-profile support | Adobe DNG SDK License Agreement (included here) is a custom, non-OSI-approved licence, not an open-source licence. It grants broad use and redistribution rights but includes restrictions/notices, an “AS IS” disclaimer, and an indemnification obligation for distribution in a commercial product. Do not describe a build that includes this SDK as consisting exclusively of open-source components. |
@@ -20,8 +20,7 @@ IPR's own code is licensed under the **GNU Affero General Public License,
 version 3 or later** (AGPL-3.0-or-later), chosen by the copyright holder on
 1 November 2026; the text is the top-level [`LICENSE`](../LICENSE), installed
 as `IPR-AGPL-3.0.txt` beside these notices. The dependencies keep their own
-licences: Qt under its LGPL-3.0 option, OpenCV under Apache-2.0 (compatible
-with GPLv3-family licences), and LibRaw under its **LGPL-2.1-or-later** option
+licences. IPR uses the LGPL-3.0 option for Qt and the **LGPL-2.1-or-later** option for LibRaw
 — its CDDL-1.0 option is not compatible with the AGPL and is not used.
 
 The DNG SDK is not currently integrated into the production build. A future

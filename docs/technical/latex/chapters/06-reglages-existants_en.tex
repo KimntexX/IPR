@@ -89,7 +89,11 @@ Texture and clarity rely on the detail component of a Gaussian blur decompositio
 \begin{equation}
   D_\sigma = Y-G_\sigma(Y), \qquad Y'=Y+aD_\sigma w(Y),
 \end{equation}
-where $G_\sigma$ is a Gaussian blur. Texture uses a short scale ($\sigma\approx1.2$), clarity a wider scale ($\sigma\approx8$). Protection weights limit enhancement in extremes and very low chromaticity areas. The blur primitive is consistent with that documented by OpenCV~\cite{opencvGaussian}.
+where $G_\sigma$ is a Gaussian blur from the IPR image layer. Texture uses
+a short scale ($\sigma\approx1.2$) and clarity a wider scale
+($\sigma\approx8$). Protection weights limit enhancement in extremes and
+very low chromaticity areas. The OpenCV documentation~\cite{opencvGaussian}
+describes the kernel used as a reference during the migration.
 
 \subsection{Haze Correction}
 

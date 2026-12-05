@@ -88,8 +88,10 @@ les met à jour pour ne garder que le confort (section 4).
 
 - **Fusionnés dans `dev`, après le contrôle de l'utilisateur :** P2, P3 ([#77](https://github.com/KimntexX/IPR/issues/77)), et P4 à P8.
 - **P3 :** arrêté pour la v1 à 2 235 lignes, sans changer le contrat QML. Sortir les 36 réglages vient après la v1.
-- **P1 :** les mesures de Codex sont faites, et leurs planches attendent la revue de l'utilisateur. Restent un cas
-  d'aberration chromatique réellement corrigée et un panorama vertical du R6 Mark III.
+- **P1 :** les mesures de Codex sont faites, et la revue de l'utilisateur aussi : 81 cas sur 86 conviennent, aucun
+  n'est jugé faux, et aucune correction de rendu n'est demandée à l'issue de cette revue. Les blancs, les noirs et la
+  courbe de `6V1A0032`, et les deux piles du 60D, restent sans verdict. Restent un cas d'aberration chromatique réellement corrigée,
+  un panorama vertical du R6 Mark III et une rafale du 60D, qui attendent des photos.
 
 Ces lots ne remplacent pas les autres jalons (section 8) : la distribution,
 la couleur et la recette photographique avancent en parallèle quand ils ne
@@ -155,9 +157,10 @@ objet), #32 (boîtiers non qualifiés ouverts par l'estimateur), #38
   | Branche | Contenu | Proposition |
   | --- | --- | --- |
   | `patch_noise`, `patch_noise_algorithm` | Carte de bruit commune, estimateur sur un RAW, bruit de lecture du 60D (36 commits) | À intégrer avec P2 |
-  | `patch_noise_neural` | Études du U-Net, essai d'affinage 60D non retenu (321 commits) | Garder les preuves utiles à P2, sans livrer l'affinage |
-  | `patch_neural_restoration` | Entraînement et choix du modèle livré en bêta-1 (269 commits) | Base du pilote U-Net de netteté (section 8) |
-  | `patch_raw_bench`, `patch_cfa_path_bench` | Banc RAW et comparateur classique de l'étude neuronale ; `patch_cfa_path_bench` n'est pas publiée | À décider : outils de `dev` ou archives |
+  | `patch_noise_neural` (`8009a31`) | Qualification 60D, comparaison loi mesurée/estimée, affinage 60D | Intégration sélective en P2 des preuves 60D et des recettes reproductibles utiles. L'estimateur et le chemin neuronal existent dans `dev`. L'essai d'affinage et ses mesures restent sur la branche de recherche. |
+  | `patch_neural_restoration` (`551b319`) | Entraînement, export et qualification du U-Net bêta | Conserver comme branche de recherche. Reprendre les jeux de références, le chargeur de poids et les méthodes d'évaluation pour le pilote netteté selon les besoins. |
+  | `patch_raw_bench` (`8ec381f`) | Comparaisons RAW, bruit et chrominance autour du DCP, essais après séparation de LibRaw | Conserver comme archive d'études. Porter vers `dev` les bancs individuels quand une nouvelle qualification exige de les rejouer et conserver le lien avec leurs preuves historiques. |
+  | `patch_cfa_path_bench` (`473a1a1`, locale) | Comparateur classique de l'étude neuronale, un commit qui dépend encore de `cv::Mat` | Conserver locale. Porter ce comparateur sur `ipr::Image` seulement si une qualification compare de nouveau les deux chemins à partir du même signal CFA. |
 
 - **Empreintes `.sha256` des paquets Windows.** Corrigé le 5 décembre 2026 : `write_checksum` dans
   [ci.py](../../scripts/ci.py) les écrit avec une fin de ligne LF sur toutes les plateformes. Cela vaut pour les

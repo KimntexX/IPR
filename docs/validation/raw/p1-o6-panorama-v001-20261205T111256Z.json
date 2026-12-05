@@ -1,0 +1,938 @@
+{
+  "campaign_id": "p1-o6-panorama-v001-20261205T111256Z",
+  "analyzer_version": 1,
+  "protocol": "P1 O6 and issue #31",
+  "protocol_version": 1,
+  "schema_version": 1,
+  "data_version": 1,
+  "measured_at_utc": "2026-12-05T11:12:56.159175+00:00",
+  "analyzer": "tests/audit_p1_assembly.py",
+  "environment": "Ubuntu 24.04 WSL, GCC 13.3, Qt 6.8.3, LibRaw Release, reference OpenCV 4.6.0",
+  "reference_commit": "67b0ac4dfc9c684f07858fc8a9ea1b38cad498da",
+  "candidate_commit": "8b88ebe",
+  "reference_libraw": "0.22.2",
+  "candidate_libraw": "0.22.3",
+  "profile_catalogue": {
+    "CameraProfiles/Camera/Canon EOS 60D/Canon EOS 60D Camera Neutral.dcp": "9e60085ae947ce8658e7682fe1a62797e8c4d9176f624f96a22829123875fe9d",
+    "CameraProfiles/Camera/Canon EOS R6 Mark III/Canon EOS R6 Mark III Camera Neutral.dcp": "10a5fe31a61b3489bb933839846ad260ad9556bde4b57d19ae042b1f95378701",
+    "LensProfiles/1.0/Canon (Canon RF 24-105mm F2.8 L IS USM Z) - RAW.lcp": "31113b856ac473b71b549dd85d93ce14217d5207c1136df3601e46036355243d",
+    "LensProfiles/1.0/Canon (Canon RF 24-105mm F2.8 L IS USM Z) v2 - RAW.lcp": "b4d5a6d5d0dd638e780337c590ad911044cc4ae6a0ccab08839c255a5e2b87b5",
+    "LensProfiles/1.0/Canon (SIGMA 70-200mm F2.8 DG OS HSM S018) - RAW.lcp": "d856486fc4691a9fc2fe010c2eb570dccb0594bd3427f3484f88029d4337c7e7"
+  },
+  "domain": "panorama",
+  "reference_tool_sha256": "ba04a308ea9fc181b925872960eb78054c3600b0ee7b29b8d9b283cb80ce1ab2",
+  "candidate_tool_sha256": "94d80124382ea7ec9664d53ba0ed4e83aa8a70d04caa38e00d2d816164abf627",
+  "results": [
+    {
+      "series": "EOS 60D",
+      "photos": [
+        "_MG_7596.CR2",
+        "_MG_7597.CR2",
+        "_MG_7598.CR2",
+        "_MG_7599.CR2",
+        "_MG_7600.CR2",
+        "_MG_7601.CR2"
+      ],
+      "extra_flags": [],
+      "audits": {
+        "reference": {
+          "band_rows": 2541,
+          "canvas_height": 4225,
+          "canvas_width": 18456,
+          "commit": "",
+          "covered_share": 0.844216684723727,
+          "created_utc": "2026-12-05T11:14:37Z",
+          "decode_seconds": 18.542,
+          "distortion": 0,
+          "edges": "crop",
+          "error": "",
+          "filled_share": 0,
+          "focal_mm": 70,
+          "focal_pixels": 16714.319993805693,
+          "frame_height": 3464,
+          "frame_width": 5202,
+          "frames": [
+            {
+              "exclusion": "",
+              "features": 4321,
+              "gain_b": 0.996974365502327,
+              "gain_g": 1.0035492307502305,
+              "gain_r": 1.0285594451176394,
+              "height": 4028,
+              "name": "_MG_7596.CR2",
+              "used": true,
+              "width": 5541,
+              "x": 12915,
+              "y": 197
+            },
+            {
+              "exclusion": "",
+              "features": 4511,
+              "gain_b": 0.9991453843692975,
+              "gain_g": 1.0031700376882386,
+              "gain_r": 1.0210859771334968,
+              "height": 3924,
+              "name": "_MG_7597.CR2",
+              "used": true,
+              "width": 5479,
+              "x": 11206,
+              "y": 77
+            },
+            {
+              "exclusion": "",
+              "features": 4548,
+              "gain_b": 0.9982247146358203,
+              "gain_g": 0.997629326353686,
+              "gain_r": 1.0015412750055965,
+              "height": 3764,
+              "name": "_MG_7598.CR2",
+              "used": true,
+              "width": 5383,
+              "x": 8857,
+              "y": 142
+            },
+            {
+              "exclusion": "",
+              "features": 4496,
+              "gain_b": 1.0010419384238556,
+              "gain_g": 1.0002382032316537,
+              "gain_r": 1.0023320508964835,
+              "height": 3724,
+              "name": "_MG_7599.CR2",
+              "used": true,
+              "width": 5357,
+              "x": 7757,
+              "y": 0
+            },
+            {
+              "exclusion": "",
+              "features": 4456,
+              "gain_b": 1.0033251657963544,
+              "gain_g": 1.0014846551272674,
+              "gain_r": 0.9889837832276308,
+              "height": 3566,
+              "name": "_MG_7600.CR2",
+              "used": true,
+              "width": 5253,
+              "x": 4079,
+              "y": 135
+            },
+            {
+              "exclusion": "",
+              "features": 4005,
+              "gain_b": 1.0013018661098985,
+              "gain_g": 0.9939620902375482,
+              "gain_r": 0.9590442624019747,
+              "height": 3924,
+              "name": "_MG_7601.CR2",
+              "used": true,
+              "width": 5480,
+              "x": 0,
+              "y": 247
+            }
+          ],
+          "free_lens": false,
+          "job_seconds": 9.5,
+          "kept_height": 3042,
+          "kept_width": 17719,
+          "kept_x": 338,
+          "kept_y": 598,
+          "label": "panorama",
+          "layout": "horizontal",
+          "lens_geometry_applied": true,
+          "lens_profile": "Canon (SIGMA 70-200mm F2.8 DG OS HSM S018) - RAW",
+          "no_lens_profile": false,
+          "pairs": [
+            {
+              "a": "_MG_7596.CR2",
+              "b": "_MG_7597.CR2",
+              "points": 1819,
+              "residual_pixels": 2.466156271780191
+            },
+            {
+              "a": "_MG_7596.CR2",
+              "b": "_MG_7598.CR2",
+              "points": 695,
+              "residual_pixels": 1.5503920873073673
+            },
+            {
+              "a": "_MG_7597.CR2",
+              "b": "_MG_7598.CR2",
+              "points": 2278,
+              "residual_pixels": 1.6744316047848466
+            },
+            {
+              "a": "_MG_7597.CR2",
+              "b": "_MG_7599.CR2",
+              "points": 1246,
+              "residual_pixels": 1.1979477492136243
+            },
+            {
+              "a": "_MG_7598.CR2",
+              "b": "_MG_7599.CR2",
+              "points": 2503,
+              "residual_pixels": 1.2357161712944678
+            },
+            {
+              "a": "_MG_7598.CR2",
+              "b": "_MG_7600.CR2",
+              "points": 40,
+              "residual_pixels": 3.770543057382013
+            },
+            {
+              "a": "_MG_7599.CR2",
+              "b": "_MG_7600.CR2",
+              "points": 552,
+              "residual_pixels": 3.539078359298146
+            },
+            {
+              "a": "_MG_7600.CR2",
+              "b": "_MG_7601.CR2",
+              "points": 558,
+              "residual_pixels": 1.3166028024515588
+            }
+          ],
+          "peak_memory_gb": -1,
+          "projection": "cylindrical",
+          "render_seconds": 4.637,
+          "requested_projection": "automatic",
+          "residual_pixels": 1.8503623667756197,
+          "rows": 1,
+          "schema": "ipr-panorama-audit-v001",
+          "scratch_gb": 2.912872462,
+          "seam_cell_pixels": 13,
+          "sensor_width_mm": 22.3,
+          "sources": [
+            {
+              "name": "_MG_7596.CR2",
+              "sha256": "f923f63a95ade7df72312142d6ba72599f93f01a9e671396f9a4b9355c10ed9a"
+            },
+            {
+              "name": "_MG_7597.CR2",
+              "sha256": "9a566271402efa3c393c5fff4e893d7c69f219d96d6f5a15546b8460e9b89a35"
+            },
+            {
+              "name": "_MG_7598.CR2",
+              "sha256": "b0f99d125e86a67b5b0d90983ffc7834951a14e45ccb5eb07fb6e3d46db6f6fd"
+            },
+            {
+              "name": "_MG_7599.CR2",
+              "sha256": "fc43ef7336d2e9cedc5a8ac8a05e992589fbecb0f67ac89552c2f0b783cf8212"
+            },
+            {
+              "name": "_MG_7600.CR2",
+              "sha256": "e803554745de81520df561b7af0ab8555495bbae134fe72ac32a6fae77b2b271"
+            },
+            {
+              "name": "_MG_7601.CR2",
+              "sha256": "474372a59679323ec235c06d38221a06a57b0340a277dc450cc9ebadecab50fb"
+            }
+          ],
+          "span_across_degrees": 12.991257012090147,
+          "span_along_degrees": 61.86166892489874,
+          "success": true,
+          "used_frames": 6,
+          "worst_pair_pixels": 3.770543057382013
+        },
+        "candidate": {
+          "band_rows": 2541,
+          "canvas_height": 4226,
+          "canvas_width": 18458,
+          "commit": "",
+          "covered_share": 0.8419057288516374,
+          "created_utc": "2026-12-05T11:15:16Z",
+          "decode_seconds": 18.729,
+          "distortion": 0,
+          "edges": "crop",
+          "error": "",
+          "filled_share": 0,
+          "focal_mm": 70,
+          "focal_pixels": 16703.98899509021,
+          "frame_height": 3464,
+          "frame_width": 5202,
+          "frames": [
+            {
+              "exclusion": "",
+              "features": 4345,
+              "gain_b": 1.0067587836398726,
+              "gain_g": 1.0115299568655565,
+              "gain_r": 1.0269341113391623,
+              "height": 4030,
+              "name": "_MG_7596.CR2",
+              "used": true,
+              "width": 5542,
+              "x": 12916,
+              "y": 196
+            },
+            {
+              "exclusion": "",
+              "features": 4534,
+              "gain_b": 1.005026430486737,
+              "gain_g": 1.0075363144099796,
+              "gain_r": 1.0173531041015969,
+              "height": 3926,
+              "name": "_MG_7597.CR2",
+              "used": true,
+              "width": 5480,
+              "x": 11207,
+              "y": 77
+            },
+            {
+              "exclusion": "",
+              "features": 4584,
+              "gain_b": 0.9967275743214071,
+              "gain_g": 0.9954834928942371,
+              "gain_r": 1.0007855310498848,
+              "height": 3765,
+              "name": "_MG_7598.CR2",
+              "used": true,
+              "width": 5383,
+              "x": 8859,
+              "y": 143
+            },
+            {
+              "exclusion": "",
+              "features": 4526,
+              "gain_b": 1.0006436453236904,
+              "gain_g": 0.9996996169828403,
+              "gain_r": 1.0002585283144045,
+              "height": 3725,
+              "name": "_MG_7599.CR2",
+              "used": true,
+              "width": 5358,
+              "x": 7758,
+              "y": 0
+            },
+            {
+              "exclusion": "",
+              "features": 4430,
+              "gain_b": 1.0013907204227968,
+              "gain_g": 1.0004442300527427,
+              "gain_r": 0.9902368557368307,
+              "height": 3567,
+              "name": "_MG_7600.CR2",
+              "used": true,
+              "width": 5253,
+              "x": 4080,
+              "y": 135
+            },
+            {
+              "exclusion": "",
+              "features": 3936,
+              "gain_b": 0.989549701415925,
+              "gain_g": 0.9855168864148369,
+              "gain_r": 0.9655912873674802,
+              "height": 3924,
+              "name": "_MG_7601.CR2",
+              "used": true,
+              "width": 5480,
+              "x": 0,
+              "y": 247
+            }
+          ],
+          "free_lens": false,
+          "job_seconds": 15.758,
+          "kept_height": 3042,
+          "kept_width": 17732,
+          "kept_x": 338,
+          "kept_y": 598,
+          "label": "panorama",
+          "layout": "horizontal",
+          "lens_geometry_applied": true,
+          "lens_profile": "Canon (SIGMA 70-200mm F2.8 DG OS HSM S018) - RAW",
+          "no_lens_profile": false,
+          "pairs": [
+            {
+              "a": "_MG_7596.CR2",
+              "b": "_MG_7597.CR2",
+              "points": 1855,
+              "residual_pixels": 2.438673320204612
+            },
+            {
+              "a": "_MG_7596.CR2",
+              "b": "_MG_7598.CR2",
+              "points": 682,
+              "residual_pixels": 1.5327934935510967
+            },
+            {
+              "a": "_MG_7597.CR2",
+              "b": "_MG_7598.CR2",
+              "points": 2294,
+              "residual_pixels": 1.6221249321025804
+            },
+            {
+              "a": "_MG_7597.CR2",
+              "b": "_MG_7599.CR2",
+              "points": 1221,
+              "residual_pixels": 1.2045502086545874
+            },
+            {
+              "a": "_MG_7598.CR2",
+              "b": "_MG_7599.CR2",
+              "points": 2563,
+              "residual_pixels": 1.2160929682919506
+            },
+            {
+              "a": "_MG_7598.CR2",
+              "b": "_MG_7600.CR2",
+              "points": 35,
+              "residual_pixels": 3.877724258411806
+            },
+            {
+              "a": "_MG_7599.CR2",
+              "b": "_MG_7600.CR2",
+              "points": 537,
+              "residual_pixels": 3.583485228177277
+            },
+            {
+              "a": "_MG_7600.CR2",
+              "b": "_MG_7601.CR2",
+              "points": 518,
+              "residual_pixels": 1.3463557291082549
+            }
+          ],
+          "peak_memory_gb": -1,
+          "projection": "cylindrical",
+          "render_seconds": 3.132,
+          "requested_projection": "automatic",
+          "residual_pixels": 1.8325992746170996,
+          "rows": 1,
+          "schema": "ipr-panorama-audit-v001",
+          "scratch_gb": 2.913518744,
+          "seam_cell_pixels": 13,
+          "sensor_width_mm": 22.3,
+          "sources": [
+            {
+              "name": "_MG_7596.CR2",
+              "sha256": "f923f63a95ade7df72312142d6ba72599f93f01a9e671396f9a4b9355c10ed9a"
+            },
+            {
+              "name": "_MG_7597.CR2",
+              "sha256": "9a566271402efa3c393c5fff4e893d7c69f219d96d6f5a15546b8460e9b89a35"
+            },
+            {
+              "name": "_MG_7598.CR2",
+              "sha256": "b0f99d125e86a67b5b0d90983ffc7834951a14e45ccb5eb07fb6e3d46db6f6fd"
+            },
+            {
+              "name": "_MG_7599.CR2",
+              "sha256": "fc43ef7336d2e9cedc5a8ac8a05e992589fbecb0f67ac89552c2f0b783cf8212"
+            },
+            {
+              "name": "_MG_7600.CR2",
+              "sha256": "e803554745de81520df561b7af0ab8555495bbae134fe72ac32a6fae77b2b271"
+            },
+            {
+              "name": "_MG_7601.CR2",
+              "sha256": "474372a59679323ec235c06d38221a06a57b0340a277dc450cc9ebadecab50fb"
+            }
+          ],
+          "span_across_degrees": 12.997870440238586,
+          "span_along_degrees": 61.903478419896004,
+          "success": true,
+          "used_frames": 6,
+          "worst_pair_pixels": 3.877724258411806
+        }
+      },
+      "render": {
+        "units": "sRGB DN16 before file encoding",
+        "reference_shape": [
+          3042,
+          17719,
+          3
+        ],
+        "candidate_shape": [
+          3042,
+          17732,
+          3
+        ],
+        "comparison": "Common top-left canvas extent; includes placement differences.",
+        "metrics": {
+          "pixels": 53901198,
+          "mean_signed_dn16": [
+            -1333.1705807726203,
+            -1357.5388291926276,
+            -1396.3632857659304
+          ],
+          "mae_dn16": [
+            1826.3386322137032,
+            1810.6987477903551,
+            1726.270158002796
+          ],
+          "rmse_dn16": [
+            2459.9192360004145,
+            2410.6753586117447,
+            2270.8826108125654
+          ],
+          "p50_max_channel_dn16": 1864,
+          "p95_max_channel_dn16": 5528,
+          "p99_max_channel_dn16": 9006,
+          "max_dn16": 33704,
+          "identical_fraction": 0.0,
+          "above_1_255": 0.9748253276300093,
+          "above_2_255": 0.9244301768580357
+        }
+      }
+    },
+    {
+      "series": "EOS 60D - optique désactivée",
+      "photos": [
+        "_MG_7596.CR2",
+        "_MG_7597.CR2",
+        "_MG_7598.CR2",
+        "_MG_7599.CR2",
+        "_MG_7600.CR2",
+        "_MG_7601.CR2"
+      ],
+      "extra_flags": [
+        "--no-lens-profile"
+      ],
+      "audits": {
+        "reference": {
+          "band_rows": 2523,
+          "canvas_height": 4255,
+          "canvas_width": 18492,
+          "commit": "",
+          "covered_share": 0.8396872803935348,
+          "created_utc": "2026-12-05T11:16:14Z",
+          "decode_seconds": 26.095,
+          "distortion": -0.008279191903189514,
+          "edges": "crop",
+          "error": "",
+          "filled_share": 0,
+          "focal_mm": 70,
+          "focal_pixels": 16850.397603063964,
+          "frame_height": 3464,
+          "frame_width": 5202,
+          "frames": [
+            {
+              "exclusion": "",
+              "features": 4332,
+              "gain_b": 1.0020589690293786,
+              "gain_g": 1.0036293403000154,
+              "gain_r": 1.016170674417451,
+              "height": 4050,
+              "name": "_MG_7596.CR2",
+              "used": true,
+              "width": 5580,
+              "x": 12912,
+              "y": 204
+            },
+            {
+              "exclusion": "",
+              "features": 4535,
+              "gain_b": 1.004657638267984,
+              "gain_g": 1.0069292081831318,
+              "gain_r": 1.016041171155147,
+              "height": 3949,
+              "name": "_MG_7597.CR2",
+              "used": true,
+              "width": 5520,
+              "x": 11202,
+              "y": 82
+            },
+            {
+              "exclusion": "",
+              "features": 4584,
+              "gain_b": 0.9961271829239878,
+              "gain_g": 0.9951998938051327,
+              "gain_r": 1.0003867061063367,
+              "height": 3790,
+              "name": "_MG_7598.CR2",
+              "used": true,
+              "width": 5424,
+              "x": 8853,
+              "y": 144
+            },
+            {
+              "exclusion": "",
+              "features": 4499,
+              "gain_b": 1.0035096168507036,
+              "gain_g": 1.0045015033668803,
+              "gain_r": 1.0062908544355915,
+              "height": 3752,
+              "name": "_MG_7599.CR2",
+              "used": true,
+              "width": 5400,
+              "x": 7752,
+              "y": 0
+            },
+            {
+              "exclusion": "",
+              "features": 4435,
+              "gain_b": 1.0028405776162364,
+              "gain_g": 1.0023612973315867,
+              "gain_r": 0.9930488130286421,
+              "height": 3583,
+              "name": "_MG_7600.CR2",
+              "used": true,
+              "width": 5293,
+              "x": 4078,
+              "y": 138
+            },
+            {
+              "exclusion": "",
+              "features": 3939,
+              "gain_b": 0.9908784909252483,
+              "gain_g": 0.9875122929449687,
+              "gain_r": 0.9688577150649682,
+              "height": 3945,
+              "name": "_MG_7601.CR2",
+              "used": true,
+              "width": 5519,
+              "x": 0,
+              "y": 255
+            }
+          ],
+          "free_lens": false,
+          "job_seconds": 24.738,
+          "kept_height": 3068,
+          "kept_width": 17758,
+          "kept_x": 338,
+          "kept_y": 598,
+          "label": "panorama",
+          "layout": "horizontal",
+          "lens_geometry_applied": false,
+          "lens_profile": "Canon (SIGMA 70-200mm F2.8 DG OS HSM S018) - RAW",
+          "no_lens_profile": true,
+          "pairs": [
+            {
+              "a": "_MG_7596.CR2",
+              "b": "_MG_7597.CR2",
+              "points": 1819,
+              "residual_pixels": 2.4344424184929223
+            },
+            {
+              "a": "_MG_7596.CR2",
+              "b": "_MG_7598.CR2",
+              "points": 677,
+              "residual_pixels": 1.403615028864163
+            },
+            {
+              "a": "_MG_7597.CR2",
+              "b": "_MG_7598.CR2",
+              "points": 2253,
+              "residual_pixels": 1.681987547074431
+            },
+            {
+              "a": "_MG_7597.CR2",
+              "b": "_MG_7599.CR2",
+              "points": 1242,
+              "residual_pixels": 1.2169065867813436
+            },
+            {
+              "a": "_MG_7598.CR2",
+              "b": "_MG_7599.CR2",
+              "points": 2503,
+              "residual_pixels": 1.2207076911342314
+            },
+            {
+              "a": "_MG_7598.CR2",
+              "b": "_MG_7600.CR2",
+              "points": 32,
+              "residual_pixels": 2.953055422393352
+            },
+            {
+              "a": "_MG_7599.CR2",
+              "b": "_MG_7600.CR2",
+              "points": 525,
+              "residual_pixels": 3.5903640906697096
+            },
+            {
+              "a": "_MG_7600.CR2",
+              "b": "_MG_7601.CR2",
+              "points": 510,
+              "residual_pixels": 1.3077496490051137
+            }
+          ],
+          "peak_memory_gb": -1,
+          "projection": "cylindrical",
+          "render_seconds": 7.064,
+          "requested_projection": "automatic",
+          "residual_pixels": 1.8287736277870312,
+          "rows": 1,
+          "schema": "ipr-panorama-audit-v001",
+          "scratch_gb": 2.934803098,
+          "seam_cell_pixels": 13,
+          "sensor_width_mm": 22.3,
+          "sources": [
+            {
+              "name": "_MG_7596.CR2",
+              "sha256": "f923f63a95ade7df72312142d6ba72599f93f01a9e671396f9a4b9355c10ed9a"
+            },
+            {
+              "name": "_MG_7597.CR2",
+              "sha256": "9a566271402efa3c393c5fff4e893d7c69f219d96d6f5a15546b8460e9b89a35"
+            },
+            {
+              "name": "_MG_7598.CR2",
+              "sha256": "b0f99d125e86a67b5b0d90983ffc7834951a14e45ccb5eb07fb6e3d46db6f6fd"
+            },
+            {
+              "name": "_MG_7599.CR2",
+              "sha256": "fc43ef7336d2e9cedc5a8ac8a05e992589fbecb0f67ac89552c2f0b783cf8212"
+            },
+            {
+              "name": "_MG_7600.CR2",
+              "sha256": "e803554745de81520df561b7af0ab8555495bbae134fe72ac32a6fae77b2b271"
+            },
+            {
+              "name": "_MG_7601.CR2",
+              "sha256": "474372a59679323ec235c06d38221a06a57b0340a277dc450cc9ebadecab50fb"
+            }
+          ],
+          "span_across_degrees": 12.905111736463523,
+          "span_along_degrees": 61.35731919136921,
+          "success": true,
+          "used_frames": 6,
+          "worst_pair_pixels": 3.5903640906697096
+        },
+        "candidate": {
+          "band_rows": 2523,
+          "canvas_height": 4255,
+          "canvas_width": 18492,
+          "commit": "",
+          "covered_share": 0.8396808528872358,
+          "created_utc": "2026-12-05T11:17:10Z",
+          "decode_seconds": 33.106,
+          "distortion": -0.008279584918673307,
+          "edges": "crop",
+          "error": "",
+          "filled_share": 0,
+          "focal_mm": 70,
+          "focal_pixels": 16850.153915091643,
+          "frame_height": 3464,
+          "frame_width": 5202,
+          "frames": [
+            {
+              "exclusion": "",
+              "features": 4332,
+              "gain_b": 1.0020423027485323,
+              "gain_g": 1.0036875772783982,
+              "gain_r": 1.0163027518407857,
+              "height": 4050,
+              "name": "_MG_7596.CR2",
+              "used": true,
+              "width": 5580,
+              "x": 12912,
+              "y": 204
+            },
+            {
+              "exclusion": "",
+              "features": 4535,
+              "gain_b": 1.0046309574207894,
+              "gain_g": 1.0069377378485298,
+              "gain_r": 1.0160716396925165,
+              "height": 3949,
+              "name": "_MG_7597.CR2",
+              "used": true,
+              "width": 5520,
+              "x": 11202,
+              "y": 82
+            },
+            {
+              "exclusion": "",
+              "features": 4584,
+              "gain_b": 0.9960516945497954,
+              "gain_g": 0.9951194283625949,
+              "gain_r": 1.000366015362347,
+              "height": 3790,
+              "name": "_MG_7598.CR2",
+              "used": true,
+              "width": 5424,
+              "x": 8853,
+              "y": 144
+            },
+            {
+              "exclusion": "",
+              "features": 4499,
+              "gain_b": 1.0034782147581698,
+              "gain_g": 1.0043696350883633,
+              "gain_r": 1.0061844018290922,
+              "height": 3752,
+              "name": "_MG_7599.CR2",
+              "used": true,
+              "width": 5400,
+              "x": 7752,
+              "y": 0
+            },
+            {
+              "exclusion": "",
+              "features": 4435,
+              "gain_b": 1.0029228346139754,
+              "gain_g": 1.0024205059792604,
+              "gain_r": 0.9930316546596428,
+              "height": 3583,
+              "name": "_MG_7600.CR2",
+              "used": true,
+              "width": 5293,
+              "x": 4078,
+              "y": 138
+            },
+            {
+              "exclusion": "",
+              "features": 3939,
+              "gain_b": 0.9909461172569439,
+              "gain_g": 0.9875977951788012,
+              "gain_r": 0.9688420197534989,
+              "height": 3945,
+              "name": "_MG_7601.CR2",
+              "used": true,
+              "width": 5519,
+              "x": 0,
+              "y": 255
+            }
+          ],
+          "free_lens": false,
+          "job_seconds": 15.406,
+          "kept_height": 3068,
+          "kept_width": 17758,
+          "kept_x": 338,
+          "kept_y": 598,
+          "label": "panorama",
+          "layout": "horizontal",
+          "lens_geometry_applied": false,
+          "lens_profile": "Canon (SIGMA 70-200mm F2.8 DG OS HSM S018) - RAW",
+          "no_lens_profile": true,
+          "pairs": [
+            {
+              "a": "_MG_7596.CR2",
+              "b": "_MG_7597.CR2",
+              "points": 1819,
+              "residual_pixels": 2.4343961399748317
+            },
+            {
+              "a": "_MG_7596.CR2",
+              "b": "_MG_7598.CR2",
+              "points": 677,
+              "residual_pixels": 1.4037697784490386
+            },
+            {
+              "a": "_MG_7597.CR2",
+              "b": "_MG_7598.CR2",
+              "points": 2253,
+              "residual_pixels": 1.68201645414596
+            },
+            {
+              "a": "_MG_7597.CR2",
+              "b": "_MG_7599.CR2",
+              "points": 1242,
+              "residual_pixels": 1.2166910079301498
+            },
+            {
+              "a": "_MG_7598.CR2",
+              "b": "_MG_7599.CR2",
+              "points": 2503,
+              "residual_pixels": 1.2204403552012884
+            },
+            {
+              "a": "_MG_7598.CR2",
+              "b": "_MG_7600.CR2",
+              "points": 32,
+              "residual_pixels": 2.9530991670595927
+            },
+            {
+              "a": "_MG_7599.CR2",
+              "b": "_MG_7600.CR2",
+              "points": 525,
+              "residual_pixels": 3.590443990404661
+            },
+            {
+              "a": "_MG_7600.CR2",
+              "b": "_MG_7601.CR2",
+              "points": 510,
+              "residual_pixels": 1.307628451558898
+            }
+          ],
+          "peak_memory_gb": -1,
+          "projection": "cylindrical",
+          "render_seconds": 3.896,
+          "requested_projection": "automatic",
+          "residual_pixels": 1.828715465334992,
+          "rows": 1,
+          "schema": "ipr-panorama-audit-v001",
+          "scratch_gb": 2.934803098,
+          "seam_cell_pixels": 13,
+          "sensor_width_mm": 22.3,
+          "sources": [
+            {
+              "name": "_MG_7596.CR2",
+              "sha256": "f923f63a95ade7df72312142d6ba72599f93f01a9e671396f9a4b9355c10ed9a"
+            },
+            {
+              "name": "_MG_7597.CR2",
+              "sha256": "9a566271402efa3c393c5fff4e893d7c69f219d96d6f5a15546b8460e9b89a35"
+            },
+            {
+              "name": "_MG_7598.CR2",
+              "sha256": "b0f99d125e86a67b5b0d90983ffc7834951a14e45ccb5eb07fb6e3d46db6f6fd"
+            },
+            {
+              "name": "_MG_7599.CR2",
+              "sha256": "fc43ef7336d2e9cedc5a8ac8a05e992589fbecb0f67ac89552c2f0b783cf8212"
+            },
+            {
+              "name": "_MG_7600.CR2",
+              "sha256": "e803554745de81520df561b7af0ab8555495bbae134fe72ac32a6fae77b2b271"
+            },
+            {
+              "name": "_MG_7601.CR2",
+              "sha256": "474372a59679323ec235c06d38221a06a57b0340a277dc450cc9ebadecab50fb"
+            }
+          ],
+          "span_across_degrees": 12.905263042882861,
+          "span_along_degrees": 61.35824627887691,
+          "success": true,
+          "used_frames": 6,
+          "worst_pair_pixels": 3.590443990404661
+        }
+      },
+      "render": {
+        "units": "sRGB DN16 before file encoding",
+        "reference_shape": [
+          3068,
+          17758,
+          3
+        ],
+        "candidate_shape": [
+          3068,
+          17758,
+          3
+        ],
+        "comparison": "Common top-left canvas extent; includes placement differences.",
+        "metrics": {
+          "pixels": 54481544,
+          "mean_signed_dn16": [
+            -609.7743913425068,
+            -639.5951386583317,
+            -705.9415599712079
+          ],
+          "mae_dn16": [
+            617.5174985863102,
+            643.6913547641014,
+            708.2360910513108
+          ],
+          "rmse_dn16": [
+            767.5947956210449,
+            778.8445410935543,
+            830.8029095408541
+          ],
+          "p50_max_channel_dn16": 854,
+          "p95_max_channel_dn16": 1402,
+          "p99_max_channel_dn16": 1617,
+          "max_dn16": 8749,
+          "identical_fraction": 4.717193771160377e-06,
+          "above_1_255": 0.7832806096684778,
+          "above_2_255": 0.6762845414219538
+        }
+      }
+    }
+  ],
+  "exclusions": [
+    {
+      "camera": "EOS R6 Mark III",
+      "case": "vertical full-frame panorama",
+      "reason": "No paired series was supplied to this run."
+    }
+  ]
+}
