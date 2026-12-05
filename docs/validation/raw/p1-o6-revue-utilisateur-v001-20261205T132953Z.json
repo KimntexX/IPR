@@ -1,8 +1,23 @@
 {
+ "campaign_id": "p1-o6-revue-utilisateur-v001-20261205T132953Z",
  "schema_version": 1,
- "campaign": "p1-o6-revue-utilisateur",
+ "data_version": 1,
+ "measured_at_utc": "2026-12-05T13:29:53.558Z",
+ "measurement": "The user's visual review of the six local P1 boards; each answer is the user's, exported by the board.",
+ "protocol": "P1 O6 and issue #31",
+ "protocol_version": 1,
+ "analyzer": "tests/audit_p1_revalidation.py (boards reports/revue-p1-2026-12-05, local, not versioned)",
+ "analyzer_version": 1,
+ "analyzer_commit": "6db8454",
+ "software": {
+  "reference": "v0.7.122-beta (67b0ac4)",
+  "candidate": "dev 1dcc35b"
+ },
  "reviewer": "user",
- "engine": "dev 1dcc35b against v0.7.122-beta",
+ "answers": {
+  "conforme": "Oui",
+  "non-juge": "Impossible à juger"
+ },
  "question_by_domain": {
   "tons": "Les ombres, les hautes lumières et les transitions de tons te conviennent-elles ?",
   "detail": "Les textures, le grain et les contours te conviennent-ils ?",
@@ -10,6 +25,15 @@
   "geometrie": "Le cadrage, les lignes et la position des masques te conviennent-ils ?",
   "empilement": "La pile te convient-elle sur les détails, le bruit et les zones mobiles ?",
   "panorama": "Les raccords, les bords et la projection te conviennent-ils ?"
+ },
+ "audit": {
+  "cases": 86,
+  "judged_wrong": 0,
+  "not_judged": [
+   "6V1A0032 whites, blacks and curve (tones)",
+   "the two 60D stacks, measured on IMG_9429 to IMG_9432, without a visual verdict"
+  ],
+  "board_pixels": "The board images are local and not kept as evidence; the measured evidence of each domain is cited."
  },
  "domains": {
   "tons": {
@@ -180,7 +204,10 @@
      "reponse": "conforme",
      "commentaire": ""
     }
-   ]
+   ],
+   "measured_evidence": "p1-o6-tons-v001-20261205T105519Z.json",
+   "answers_file": "reponses-p1-tons.json",
+   "answers_sha256": "0dc1128c6608e10cb868d113c652c3480eca7942beeb93f34b02dd52e5cadab7"
   },
   "detail": {
    "campaign": "revue-p1-2026-12-05",
@@ -329,7 +356,10 @@
      "reponse": "conforme",
      "commentaire": ""
     }
-   ]
+   ],
+   "measured_evidence": "p1-o6-detail-v001-20261205T105519Z.json",
+   "answers_file": "reponses-p1-detail.json",
+   "answers_sha256": "5ca624b23f6fe545c283af5ec038ebcdaf9dfd9e4c04a692e8a8058c3c507d93"
   },
   "optique": {
    "campaign": "revue-p1-2026-12-05",
@@ -378,7 +408,10 @@
      "reponse": "conforme",
      "commentaire": ""
     }
-   ]
+   ],
+   "measured_evidence": "p1-o6-optique-v001-20261205T105519Z.json",
+   "answers_file": "reponses-p1-optique.json",
+   "answers_sha256": "a9b25e4e7ac9fc04020d46f5d0e488406f6a51b0c042217a2bd9b669c970c35f"
   },
   "geometrie": {
    "campaign": "revue-p1-2026-12-05",
@@ -447,7 +480,10 @@
      "reponse": "conforme",
      "commentaire": ""
     }
-   ]
+   ],
+   "measured_evidence": "p1-o6-geometrie-v001-20261205T105519Z.json",
+   "answers_file": "reponses-p1-geometrie.json",
+   "answers_sha256": "6382aa1079ee848fff18d06cd9ca9432a4daaafd0c7aa50816555e2744ef34ae"
   },
   "empilement": {
    "campaign": "revue-p1-2026-12-05",
@@ -477,7 +513,10 @@
      "reponse": "conforme",
      "commentaire": ""
     }
-   ]
+   ],
+   "measured_evidence": "p1-o6-empilement-v001-20261205T111747Z.json",
+   "answers_file": "reponses-p1-empilement.json",
+   "answers_sha256": "4b75de101c264d424056823cfdeb0fd39d2872e6a7ced3705d078f044eed0703"
   },
   "panorama": {
    "campaign": "revue-p1-2026-12-05",
@@ -496,12 +535,10 @@
      "reponse": "conforme",
      "commentaire": ""
     }
-   ]
+   ],
+   "measured_evidence": "p1-o6-panorama-v001-20261205T111256Z.json",
+   "answers_file": "reponses-p1-panorama.json",
+   "answers_sha256": "1084f09fbb5f1c1406dfae84c2f0a006a62f08228fdca9e02ec9d8bd4f4d73e5"
   }
- },
- "exported_utc": "2026-12-05T13:29:53.558Z",
- "answers": {
-  "conforme": "Oui",
-  "non-juge": "Impossible à juger"
  }
 }

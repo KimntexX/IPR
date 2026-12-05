@@ -89,7 +89,8 @@ les met à jour pour ne garder que le confort (section 4).
 - **Fusionnés dans `dev`, après le contrôle de l'utilisateur :** P2, P3 ([#77](https://github.com/KimntexX/IPR/issues/77)), et P4 à P8.
 - **P3 :** arrêté pour la v1 à 2 235 lignes, sans changer le contrat QML. Sortir les 36 réglages vient après la v1.
 - **P1 :** les mesures de Codex sont faites, et la revue de l'utilisateur aussi : 81 cas sur 86 conviennent, aucun
-  n'est jugé faux, et le moteur n'est pas à corriger. Restent un cas d'aberration chromatique réellement corrigée,
+  n'est jugé faux, et aucune correction de rendu n'est demandée à l'issue de cette revue. Les blancs, les noirs et la
+  courbe de `6V1A0032`, et les deux piles du 60D, restent sans verdict. Restent un cas d'aberration chromatique réellement corrigée,
   un panorama vertical du R6 Mark III et une rafale du 60D, qui attendent des photos.
 
 Ces lots ne remplacent pas les autres jalons (section 8) : la distribution,

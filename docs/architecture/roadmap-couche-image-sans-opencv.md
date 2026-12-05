@@ -961,9 +961,10 @@ isole l'arrondi sans reproduire ce maximum historique à l'identique.
   détail, l'optique, la géométrie et le panorama du 60D conviennent tous, la netteté comprise. Cinq cas restent
   impossibles à juger :
   - les blancs, les noirs et la courbe de `6V1A0032` ;
-  - les deux piles du 60D, dont la série manque encore (#23).
+  - les deux piles du 60D, mesurées sur `IMG_9429` à `IMG_9432`, qui restent sans verdict visuel. La rafale du
+    60D attendue dans #23 est un point distinct.
 
-  Aucune correction du moteur n'est demandée. [Réponses de l'utilisateur](../validation/raw/p1-o6-revue-utilisateur-v001-20261205T132953Z.json)
+  Aucune correction de rendu n'est demandée à l'issue de cette revue. [Réponses de l'utilisateur](../validation/raw/p1-o6-revue-utilisateur-v001-20261205T132953Z.json)
 
 [Issue #31](https://github.com/KimntexX/IPR/issues/31)
 

@@ -21,7 +21,8 @@ les cas restant à contrôler figurent dans le
 **Sortie d'OpenCV, O6 et #31, 5 décembre 2026.** Rejeu du Canon EOS 60D et
 du Canon EOS R6 Mark III entre `v0.7.122-beta` et le moteur de `dev`
 `1dcc35b`. Revue de l'utilisateur le 5 décembre : 81 cas sur 86 conviennent et aucun n'est jugé faux. Les blancs,
-les noirs et la courbe de `6V1A0032`, et les deux piles du 60D, restent impossibles à juger.
+les noirs et la courbe de `6V1A0032`, et les deux piles du 60D mesurées sur `IMG_9429` à `IMG_9432`, restent sans
+verdict ; aucune correction de rendu n'est demandée.
 [Réponses](raw/p1-o6-revue-utilisateur-v001-20261205T132953Z.json). Le
 [rejeu du 5 décembre](../architecture/roadmap-couche-image-sans-opencv.md#rejeu-o6-et-31--5-décembre-2026)
 relie les mesures et la liste des cases de suivi. L'oracle analytique
