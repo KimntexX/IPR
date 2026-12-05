@@ -215,6 +215,9 @@ P3 de la stable reprend sur `patch_editor_sequencer`, depuis `dev` `1dcc35b`. Le
   `imageeditor.cpp` passe à 2 235 lignes. Même banc, au bit près. Le chemin réel avec le réseau (DirectML) reste à
   essayer dans l'application.
 
+**Décision du 5 décembre 2026 :** P3 s'arrête ici pour la v1, sans changer le contrat QML. Sortir les 36 réglages et leurs
+propriétés QML vient après la v1 ; ce travail est suivi dans l'[issue #77](https://github.com/KimntexX/IPR/issues/77).
+
 ## 4. Ce que ce plan débloque
 
 | Chantier | Lien |
