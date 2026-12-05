@@ -1852,26 +1852,6 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
         <translation>Snapshot %1</translation>
     </message>
     <message>
-        <source>Impossible de calculer l’affinage.</source>
-        <translation>Could not refine the mask.</translation>
-    </message>
-    <message>
-        <source>Cette correction dépasse la capacité de la recette.</source>
-        <translation>This correction exceeds the edit recipe’s capacity.</translation>
-    </message>
-    <message>
-        <source>Autorisez la détection d&apos;objets (IA) dans les préférences pour choisir un objet d&apos;un clic.</source>
-        <translation>Enable AI object detection in Preferences to select an object by clicking.</translation>
-    </message>
-    <message>
-        <source>IPR n’a pas pu analyser cette photo pour créer le masque. Vous pouvez tracer la zone au pinceau.</source>
-        <translation>IPR could not analyze this photo to create the mask. You can paint the area with the brush.</translation>
-    </message>
-    <message>
-        <source>Le modèle de détection n’a proposé aucun masque. Essayez un autre clic ou utilisez le pinceau.</source>
-        <translation>The detection model proposed no mask. Try another click or use the brush.</translation>
-    </message>
-    <message>
         <source>Choisissez une destination accessible sur cet ordinateur.</source>
         <translation>Choose a destination this computer can reach.</translation>
     </message>
@@ -1886,22 +1866,6 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
     <message>
         <source>Le rendu précédent est toujours affiché. IPR n’a pas pu appliquer le réglage RAW (%1). </source>
         <translation>The previous rendering is still shown. IPR could not apply the RAW setting (%1). </translation>
-    </message>
-    <message>
-        <source>Impossible d&apos;enregistrer l&apos;objet : %1</source>
-        <translation>Could not save the object: %1</translation>
-    </message>
-    <message>
-        <source>Le masque a changé pendant la sélection : choisissez l&apos;objet de nouveau.</source>
-        <translation>The mask changed during selection. Select the object again.</translation>
-    </message>
-    <message>
-        <source>Masque %1</source>
-        <translation>Mask %1</translation>
-    </message>
-    <message>
-        <source>Cet objet dépasse la capacité de la recette.</source>
-        <translation>This object exceeds the edit recipe’s capacity.</translation>
     </message>
     <message>
         <source>Attendez la fin du développement RAW avant l&apos;export.</source>
@@ -2501,6 +2465,17 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
     <message>
         <source>Source</source>
         <translation>Source</translation>
+    </message>
+</context>
+<context>
+    <name>MaskRefiner</name>
+    <message>
+        <source>Impossible de calculer l’affinage.</source>
+        <translation>Could not refine the mask.</translation>
+    </message>
+    <message>
+        <source>Cette correction dépasse la capacité de la recette.</source>
+        <translation>This correction exceeds the edit recipe’s capacity.</translation>
     </message>
 </context>
 <context>
@@ -3488,6 +3463,37 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
     <message>
         <source>Profil exporté : %1</source>
         <translation>Profile exported: %1</translation>
+    </message>
+</context>
+<context>
+    <name>ObjectPicker</name>
+    <message>
+        <source>Autorisez la détection d&apos;objets (IA) dans les préférences pour choisir un objet d&apos;un clic.</source>
+        <translation>Enable AI object detection in Preferences to select an object by clicking.</translation>
+    </message>
+    <message>
+        <source>IPR n’a pas pu analyser cette photo pour créer le masque. Vous pouvez tracer la zone au pinceau.</source>
+        <translation>IPR could not analyze this photo to create the mask. You can paint the area with the brush.</translation>
+    </message>
+    <message>
+        <source>Le modèle de détection n’a proposé aucun masque. Essayez un autre clic ou utilisez le pinceau.</source>
+        <translation>The detection model proposed no mask. Try another click or use the brush.</translation>
+    </message>
+    <message>
+        <source>Impossible d&apos;enregistrer l&apos;objet : %1</source>
+        <translation>Could not save the object: %1</translation>
+    </message>
+    <message>
+        <source>Le masque a changé pendant la sélection : choisissez l&apos;objet de nouveau.</source>
+        <translation>The mask changed during selection. Select the object again.</translation>
+    </message>
+    <message>
+        <source>Masque %1</source>
+        <translation>Mask %1</translation>
+    </message>
+    <message>
+        <source>Cet objet dépasse la capacité de la recette.</source>
+        <translation>This object exceeds the edit recipe’s capacity.</translation>
     </message>
 </context>
 <context>

@@ -205,6 +205,11 @@ set(IPR_ENGINE_SOURCES
     src/editor/PanelHost.h
     src/editor/DetailView.h
     src/editor/DetailView.cpp
+    src/editor/ImageToolHost.h
+    src/editor/MaskRefiner.h
+    src/editor/MaskRefiner.cpp
+    src/editor/ObjectPicker.h
+    src/editor/ObjectPicker.cpp
     src/editor/Prefetcher.h
     src/editor/Prefetcher.cpp
     src/editor/RetouchControls.h

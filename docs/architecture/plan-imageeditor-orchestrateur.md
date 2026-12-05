@@ -189,6 +189,12 @@ P3 de la stable reprend sur `patch_editor_sequencer`, depuis `dev` `1dcc35b`. Le
   l'en-tête perd 28 membres. Le banc de Codex donne des pixels identiques au bit près, sur 144 rendus et 24 états de
   l'éditeur ([preuve](../validation/raw/p3-detail-view-parity-v001-20261205T105612Z.json)) ; `editorDetailTests` couvre
   les tuiles, l'original et la libération.
+- **E8e, `ObjectPicker` et `MaskRefiner` :** la sélection d'objet par clics et l'affinage d'un masque quittent l'éditeur.
+  Ce sont des `QObject` portant leurs tâches. Ils partagent `ImageToolHost`, qui leur donne la recette, l'aperçu, l'image en
+  pleine résolution, la photo ouverte et les validations, et qui rend l'aperçu quand une proposition change. Quand la
+  sélection d'objet démarre, elle arrête l'affinage, comme avant. Les commandes QML gardent leur nom. `imageeditor.cpp`
+  passe à 2 501 lignes, et l'en-tête perd encore 23 membres. Même banc, au bit près ([preuve](../validation/raw/p3-object-tools-parity-v001-20261205T111851Z.json)) ;
+  `editorObjectSelectionTests` et `editorMasksTests` couvrent les deux outils.
 
 ## 4. Ce que ce plan débloque
 

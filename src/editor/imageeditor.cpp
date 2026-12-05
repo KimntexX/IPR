@@ -1,5 +1,7 @@
 #include "imageeditor.h"
 #include "DetailView.h"
+#include "MaskRefiner.h"
+#include "ObjectPicker.h"
 #include "AdjustmentTable.h"
 #include "NeuralDevelopment.h"
 #include "DetailProcessing.h"
@@ -244,7 +246,7 @@ ImageEditor::ImageEditor(ImageProvider *provider,
     m_renderDebounce.setSingleShot(true);
     connect(&m_renderDebounce, &QTimer::timeout, this, &ImageEditor::startRender);
     for (QFutureWatcherBase *watcher : std::initializer_list<QFutureWatcherBase *>{
-             &m_loadWatcher, &m_exportWatcher, &m_objectAnalysisWatcher, &m_maskRefinementWatcher}) {
+             &m_loadWatcher, &m_exportWatcher}) {
         connect(watcher, &QFutureWatcherBase::started, this, &ImageEditor::refreshAiActivity);
         connect(watcher, &QFutureWatcherBase::finished, this, &ImageEditor::refreshAiActivity);
     }
@@ -257,12 +259,13 @@ ImageEditor::ImageEditor(ImageProvider *provider,
     connect(m_detail.get(), &DetailView::changed, this, &ImageEditor::detailChanged);
     connect(m_detail.get(), &DetailView::tilesChanged, this, &ImageEditor::detailTilesChanged);
 
-    connect(&m_maskRefinementWatcher, &QFutureWatcher<MaskRefinement::Proposal>::finished,
-            this, &ImageEditor::finishLocalMaskRefinement);
-    connect(&m_objectAnalysisWatcher, &QFutureWatcher<ObjectSelection::Analysis>::finished,
-            this, &ImageEditor::finishObjectAnalysis);
-    connect(&m_objectClickWatcher, &QFutureWatcher<ObjectAnswer>::finished,
-            this, &ImageEditor::finishObjectClicks);
+    const auto cache = std::shared_ptr<ImageCacheController>(m_taskResources, &m_taskResources->cache);
+    m_objectPicker = std::make_unique<ObjectPicker>(static_cast<ImageToolHost &>(*this), m_tasks, cache);
+    m_maskRefiner = std::make_unique<MaskRefiner>(static_cast<ImageToolHost &>(*this), m_tasks, cache);
+    connect(m_objectPicker.get(), &ObjectPicker::changed, this, &ImageEditor::objectSelectionChanged);
+    connect(m_maskRefiner.get(), &MaskRefiner::changed, this, &ImageEditor::maskRefinementChanged);
+    connect(m_objectPicker.get(), &ObjectPicker::activityChanged, this, &ImageEditor::refreshAiActivity);
+    connect(m_maskRefiner.get(), &MaskRefiner::activityChanged, this, &ImageEditor::refreshAiActivity);
     connect(&m_renderWatcher, &QFutureWatcher<RenderChain::Preview>::finished, this, &ImageEditor::previewRendered);
 
     connect(&m_batchApplyWatcher, &QFutureWatcher<BatchResult>::finished, this, &ImageEditor::batchApplied);
@@ -1857,72 +1860,14 @@ bool ImageEditor::commitLocalMasks(LocalAdjustments::Masks next)
     return true;
 }
 
-bool ImageEditor::canRefineLocalMask(int mask) const
+void ImageEditor::toolStarting(const QObject *tool)
 {
-    return mask >= 0 && mask < int(m_edit.settings().localMasks.size()) && !m_original.isNull() &&
-           !m_masterIsProxy && !m_loadWatcher.isRunning() && m_currentFile == m_displayedFile &&
-           MaskRefinement::eligible(m_edit.settings().localMasks[size_t(mask)]);
-}
-
-void ImageEditor::refineLocalMask(int mask)
-{
-    if (m_maskRefinementActive || maskRefinementPreview() >= 0 || !canRefineLocalMask(mask))
-        return;
     m_prefetch->cancel();
-    m_maskRefinementTarget = mask;
-    m_maskRefinementGeneration = m_sourceGeneration;
-    m_maskRefinementBase = m_edit.settings().localMasks[size_t(mask)];
-    m_maskRefinementMessage.clear();
-    m_maskRefinementByModel = false;
-    m_maskRefinementActive = true;
-    emit maskRefinementChanged();
-    const auto source = std::make_shared<const ColorPipeline::WorkingImage>(ColorPipeline::sharedCopy(m_original));
-    // The model is loaded (and its files checked) in the task, not on the interface thread.
-    MaskRefinement::SegmenterProvider segmenter;
-    if (m_segmentationService)
-        segmenter = [service = m_segmentationService] { return service->segmenter(); };
-    m_maskRefinementWatcher.setFuture(m_tasks.submit<MaskRefinement::Proposal>(
-        QStringLiteral("mask-refinement"), Tasks::Priority::Interactive,
-        [source, base = m_maskRefinementBase, resources = m_taskResources, segmenter](Tasks::Context &context) {
-            auto &cache = resources->cache;
-            const auto size = source->linearRgba.size();
-            const auto pixels = quint64(size.width) * size.height;
-            const auto bytes = SystemMemory::estimateProcessingPeak(pixels);
-            const auto admission = cache.acquire({}, bytes, false).takeResult();
-            if (!admission.reservation)
-                return MaskRefinement::Proposal{{}, admission.error};
-            const auto release = qScopeGuard([&] { cache.release(admission.reservation); });
-            return MaskRefinement::propose(*source, base, [&] { return context.cancelled(); }, segmenter);
-        }).future);
+    if (tool == m_objectPicker.get())
+        m_maskRefiner->cancel();
 }
 
-void ImageEditor::finishLocalMaskRefinement()
-{
-    m_maskRefinementActive = false;
-    const int mask = m_maskRefinementTarget;
-    if (m_maskRefinementGeneration == m_sourceGeneration && canRefineLocalMask(mask) &&
-        m_edit.settings().localMasks[size_t(mask)] == m_maskRefinementBase) {
-        try {
-            auto result = Tasks::takeResult(m_maskRefinementWatcher.future());
-            m_maskRefinementMessage = std::move(result.error);
-            m_maskRefinementCorrection = std::move(result.correction);
-            m_maskRefinementByModel = result.model;
-            if (result.model && m_segmentationService)
-                m_segmentationService->refreshEngine();   // the preferences show the engine used
-        } catch (...) {
-            m_maskRefinementMessage = tr("Impossible de calculer l’affinage.");
-        }
-        if (maskRefinementPreview() >= 0)
-            refreshMaskRefinementPreview();
-        else {
-            m_maskRefinementTarget = -1;
-            m_maskRefinementBase = {};
-        }
-    }
-    emit maskRefinementChanged();
-}
-
-void ImageEditor::refreshMaskRefinementPreview()
+void ImageEditor::proposalChanged()
 {
     if (m_original.isNull())
         return;
@@ -1930,314 +1875,6 @@ void ImageEditor::refreshMaskRefinementPreview()
     scheduleSoon();
     setBusy(true);
     m_detail->refresh();
-}
-
-bool ImageEditor::applyLocalMaskRefinement()
-{
-    const int mask = maskRefinementPreview();
-    if (mask < 0 || !canRefineLocalMask(mask) || !(m_edit.settings().localMasks[size_t(mask)] == m_maskRefinementBase))
-        return false;
-    auto next = m_edit.settings().localMasks;
-    LocalAdjustments::Shape shape;
-    shape.kind = LocalAdjustments::Kind::RasterCorrection;
-    shape.raster = m_maskRefinementCorrection;
-    next[size_t(mask)].shapes.push_back(std::move(shape));
-    if (commitLocalMasks(std::move(next)))
-        return true;
-    m_maskRefinementMessage = tr("Cette correction dépasse la capacité de la recette.");
-    emit maskRefinementChanged();
-    return false;
-}
-
-void ImageEditor::cancelLocalMaskRefinement()
-{
-    if (m_maskRefinementTarget < 0 && m_maskRefinementMessage.isEmpty())
-        return;
-    const bool wasVisible = maskRefinementPreview() >= 0;
-    if (m_maskRefinementActive)
-        m_tasks.cancel(QStringLiteral("mask-refinement"));
-    m_maskRefinementTarget = -1;
-    m_maskRefinementBase = {};
-    m_maskRefinementCorrection = {};
-    m_maskRefinementMessage.clear();
-    if (wasVisible)
-        refreshMaskRefinementPreview();
-    emit maskRefinementChanged();
-}
-
-QString ImageEditor::objectSelectionTarget() const
-{
-    switch (m_objectTarget) {
-    case ObjectTarget::Mask: return QStringLiteral("mask");
-    case ObjectTarget::Retouch: return QStringLiteral("retouch");
-    case ObjectTarget::None: break;
-    }
-    return {};
-}
-
-bool ImageEditor::beginObjectSelection(int mask)
-{
-    cancelObjectSelection();
-    if (mask < -1 || mask >= int(m_edit.settings().localMasks.size()))
-        return false;
-    m_objectMask = mask;
-    if (mask < 0)   // a new mask, on the current canvas
-        return startObjectSelection(ObjectTarget::Mask, m_edit.settings().geometry);
-    m_objectMaskBase = m_edit.settings().localMasks[size_t(mask)];
-    return startObjectSelection(ObjectTarget::Mask, m_objectMaskBase.frame);
-}
-
-bool ImageEditor::beginObjectRetouch(const QString &kind)
-{
-    cancelObjectSelection();
-    if (!Retouch::kindNamed(kind, m_objectRetouchKind))
-        return false;
-    return startObjectSelection(ObjectTarget::Retouch, m_edit.settings().geometry);
-}
-
-// The model analyses the canvas once, in a task; clicks placed meanwhile wait for it.
-bool ImageEditor::startObjectSelection(ObjectTarget target, const Geometry::Settings &frame)
-{
-    if (m_original.isNull() || m_loadWatcher.isRunning() || m_currentFile != m_displayedFile) {
-        clearObjectSelection();
-        return false;
-    }
-    if (!m_segmentationService || !m_segmentationService->enabled()) {
-        clearObjectSelection();
-        m_objectMessage = tr("Autorisez la détection d'objets (IA) dans les préférences pour choisir un objet d'un clic.");
-        emit objectSelectionChanged();
-        return false;
-    }
-    cancelLocalMaskRefinement();
-    m_prefetch->cancel();
-    m_objectTarget = target;
-    m_objectFrame = frame;
-    m_objectGeneration = m_sourceGeneration;
-    m_objectMessage.clear();
-    const auto source = std::make_shared<const ColorPipeline::WorkingImage>(ColorPipeline::sharedCopy(previewSource()));
-    m_objectAnalysisWatcher.setFuture(m_tasks.submit<ObjectSelection::Analysis>(
-        QStringLiteral("object-analysis"), Tasks::Priority::Interactive,
-        [source, frame, service = m_segmentationService, resources = m_taskResources](Tasks::Context &context) {
-            QString reason;
-            auto segmenter = service->segmenter(&reason);
-            if (!segmenter)
-                return ObjectSelection::Analysis{nullptr, nullptr, reason.isEmpty()
-                    ? QCoreApplication::translate("ObjectSelection", "Le modèle de détection n'est pas disponible.") : reason};
-            auto &cache = resources->cache;
-            const auto size = source->linearRgba.size();
-            const auto admission = cache.acquire({}, SystemMemory::estimateProcessingPeak(
-                quint64(size.width) * quint64(size.height)), false).takeResult();
-            if (!admission.reservation)
-                return ObjectSelection::Analysis{nullptr, nullptr, admission.error};
-            const auto release = qScopeGuard([&] { cache.release(admission.reservation); });
-            return ObjectSelection::analyse(*source, frame, segmenter, [&] { return context.cancelled(); });
-        }).future);
-    emit objectSelectionChanged();
-    return true;
-}
-
-void ImageEditor::finishObjectAnalysis()
-{
-    if (m_objectTarget == ObjectTarget::None)
-        return;
-    ObjectSelection::Analysis result;
-    try {
-        result = Tasks::takeResult(m_objectAnalysisWatcher.future());
-    } catch (...) {
-        result.error = tr("IPR n’a pas pu analyser cette photo pour créer le masque. Vous pouvez tracer la zone au pinceau.");
-    }
-    if (m_objectGeneration != m_sourceGeneration) {
-        clearObjectSelection();
-        emit objectSelectionChanged();
-        return;
-    }
-    if (!result.embedding || !result.segmenter) {
-        const QString reason = result.error;
-        clearObjectSelection();
-        m_objectMessage = reason;
-        emit objectSelectionChanged();
-        return;
-    }
-    m_objectSegmenter = std::move(result.segmenter);
-    m_objectEmbedding = std::move(result.embedding);
-    if (m_segmentationService)
-        m_segmentationService->refreshEngine();   // the preferences show the engine used
-    if (!m_objectClicks.empty())
-        answerObjectClicks();
-    emit objectSelectionChanged();
-}
-
-void ImageEditor::addObjectSelectionClick(double x, double y, bool positive)
-{
-    if (m_objectTarget == ObjectTarget::None || !std::isfinite(x) || !std::isfinite(y))
-        return;
-    m_objectClicks.push_back({ipr::Point2f(float(x), float(y)), positive});
-    if (m_objectEmbedding && !m_objectClickWatcher.isRunning())
-        answerObjectClicks();
-    emit objectSelectionChanged();
-}
-
-void ImageEditor::undoObjectSelectionClick()
-{
-    if (m_objectTarget == ObjectTarget::None || m_objectClicks.empty())
-        return;
-    m_objectClicks.pop_back();
-    if (m_objectClicks.empty()) {
-        const bool wasVisible = bool(m_objectProposal);
-        m_objectProposal.reset();
-        m_objectAnsweredClicks.clear();
-        m_objectMessage.clear();
-        if (wasVisible)
-            refreshMaskRefinementPreview();
-    } else if (m_objectEmbedding && !m_objectClickWatcher.isRunning()) {
-        answerObjectClicks();
-    }
-    emit objectSelectionChanged();
-}
-
-// The decoder answers in a few tens of milliseconds; clicks placed meanwhile are answered next.
-void ImageEditor::answerObjectClicks()
-{
-    if (!m_objectEmbedding || !m_objectSegmenter || m_objectClicks.empty())
-        return;
-    m_objectAnsweredClicks = m_objectClicks;
-    m_objectClickWatcher.setFuture(m_tasks.submit<ObjectAnswer>(
-        QStringLiteral("object-click"), Tasks::Priority::Interactive,
-        [segmenter = m_objectSegmenter, embedding = m_objectEmbedding, clicks = m_objectClicks](Tasks::Context &) {
-            ObjectAnswer answer;
-            answer.mask = ObjectSelection::select(*segmenter, *embedding, clicks, &answer.error);
-            return answer;
-        }).future);
-}
-
-void ImageEditor::finishObjectClicks()
-{
-    if (m_objectTarget == ObjectTarget::None)
-        return;
-    ObjectAnswer answer;
-    try {
-        answer = Tasks::takeResult(m_objectClickWatcher.future());
-    } catch (...) {
-        answer.error = tr("Le modèle de détection n’a proposé aucun masque. Essayez un autre clic ou utilisez le pinceau.");
-    }
-    if (m_objectClicks.empty()) {
-        emit objectSelectionChanged();
-        return;
-    }
-    if (!(m_objectAnsweredClicks == m_objectClicks)) {
-        answerObjectClicks();
-        emit objectSelectionChanged();
-        return;
-    }
-    m_objectProposal = std::move(answer.mask);
-    m_objectMessage = answer.error;
-    ++m_objectProposalSerial;
-    refreshMaskRefinementPreview();
-    emit objectSelectionChanged();
-}
-
-int ImageEditor::applyObjectSelection(const QString &combine)
-{
-    if (m_objectTarget == ObjectTarget::None || !m_objectProposal || objectSelectionBusy() ||
-        !(m_objectAnsweredClicks == m_objectClicks) || m_original.isNull())
-        return -1;
-    QString error;
-    const QString name = MaskAssets::store(m_currentFile.toLocalFile(), *m_objectProposal, &error);
-    if (name.isEmpty()) {
-        m_objectMessage = tr("Impossible d'enregistrer l'objet : %1").arg(error);
-        emit objectSelectionChanged();
-        return -1;
-    }
-    const ObjectTarget target = m_objectTarget;
-    const auto pixels = m_objectProposal;
-    const auto clicks = m_objectClicks;
-    const int mask = m_objectMask;
-    const LocalAdjustments::Mask base = m_objectMaskBase;
-    const Geometry::Settings frame = m_objectFrame;
-    const Retouch::Kind kind = m_objectRetouchKind;
-    clearObjectSelection();
-    int result = -1;
-    if (target == ObjectTarget::Mask) {
-        if (mask >= int(m_edit.settings().localMasks.size()) || (mask >= 0 && !(m_edit.settings().localMasks[size_t(mask)] == base))) {
-            m_objectMessage = tr("Le masque a changé pendant la sélection : choisissez l'objet de nouveau.");
-            refreshMaskRefinementPreview();
-            emit objectSelectionChanged();
-            return -1;
-        }
-        LocalAdjustments::Shape shape;
-        shape.kind = LocalAdjustments::Kind::Object;
-        if (!LocalAdjustments::combineNamed(combine, shape.combine))
-            shape.combine = LocalAdjustments::Combine::Add;
-        shape.objectAsset = name;
-        shape.objectClicks = clicks;
-        shape.objectPixels = pixels;
-        auto next = m_edit.settings().localMasks;
-        const int index = mask >= 0 ? mask : int(next.size());
-        if (mask < 0) {
-            LocalAdjustments::Mask created;
-            created.frame = frame;
-            created.name = tr("Masque %1").arg(next.size() + 1);
-            shape.combine = LocalAdjustments::Combine::Add;
-            created.shapes.push_back(std::move(shape));
-            next.push_back(std::move(created));
-        } else {
-            next[size_t(mask)].shapes.push_back(std::move(shape));
-        }
-        if (commitLocalMasks(std::move(next)))
-            result = index;
-    } else {
-        Retouch::Operation operation;
-        operation.frame = frame;
-        operation.kind = kind;
-        operation.objectAsset = name;
-        operation.objectPixels = pixels;
-        // A heal or a clone comes with a source, as after a first stroke; the user can move it.
-        if (kind != Retouch::Kind::Remove) {
-            const ColorPipeline::WorkingImage &source = previewSource();
-            if (!source.isNull()) {
-                const ipr::Image rgb = Geometry::warpRgb(ipr::withoutAlpha(source.linearRgba), m_edit.settings().geometry,
-                                                         RenderChain::geometryQuality(previewPixelScale()));
-                operation.source = Retouch::suggestSourceOnCanvas(
-                    rgb, operation, m_edit.settings().geometry, source.linearRgba.size(),
-                    RenderChain::photoPresence(source, m_edit.settings().geometry, previewPixelScale()));
-            }
-        }
-        auto next = m_edit.settings().retouches;
-        next.push_back(std::move(operation));
-        if (commitRetouches(std::move(next)))
-            result = int(m_edit.settings().retouches.size()) - 1;
-    }
-    if (result < 0)
-        m_objectMessage = tr("Cet objet dépasse la capacité de la recette.");
-    refreshMaskRefinementPreview();
-    emit objectSelectionChanged();
-    return result;
-}
-
-void ImageEditor::cancelObjectSelection()
-{
-    if (m_objectTarget == ObjectTarget::None && m_objectMessage.isEmpty())
-        return;
-    m_tasks.cancel(QStringLiteral("object-analysis"));
-    m_tasks.cancel(QStringLiteral("object-click"));
-    const bool wasVisible = bool(m_objectProposal);
-    clearObjectSelection();
-    if (wasVisible)
-        refreshMaskRefinementPreview();
-    emit objectSelectionChanged();
-}
-
-void ImageEditor::clearObjectSelection()
-{
-    m_objectTarget = ObjectTarget::None;
-    m_objectMask = -1;
-    m_objectMaskBase = {};
-    m_objectSegmenter.reset();
-    m_objectEmbedding.reset();
-    m_objectClicks.clear();
-    m_objectAnsweredClicks.clear();
-    m_objectProposal.reset();
-    m_objectMessage.clear();
 }
 
 bool ImageEditor::commitRetouches(Retouch::Operations next)
@@ -2345,11 +1982,16 @@ QByteArray ImageEditor::sourceIdentity() const
     return m_currentCacheKey.toUtf8() + '|' + QByteArray::number(m_sourceGeneration);
 }
 
+bool ImageEditor::photoSettled() const
+{
+    return !m_original.isNull() && !m_loadWatcher.isRunning() && m_currentFile == m_displayedFile;
+}
+
 // The overlays and the crop tool draw on the preview: the detail hides while they show.
 bool ImageEditor::detailVisible() const
 {
     return !lightPreview() && detailRatio() > 1.0 && !m_cropEditing && m_pointColorOverlay < 0 &&
-        m_maskControls->overlay() < 0 && maskRefinementPreview() < 0 && m_retouchControls->overlay() < 0 && !m_objectProposal &&
+        m_maskControls->overlay() < 0 && maskRefinementPreview() < 0 && m_retouchControls->overlay() < 0 && !m_objectPicker->hasProposal() &&
         !m_embeddedPreview && !m_loadWatcher.isRunning();
 }
 
@@ -2703,8 +2345,7 @@ void ImageEditor::startRender()
     const ipr::Size displaySize = m_cropEditing ? canvas : ipr::Size(rectangle.width, rectangle.height);
     const int refinement = maskRefinementPreview();
     const RenderJobs::Composed composed = RenderJobs::withTransientShapes(
-        m_edit.settings(), refinement, m_maskRefinementCorrection,
-        {m_objectTarget, m_objectProposal, m_objectProposalSerial, m_objectMask, m_objectFrame, m_objectRetouchKind});
+        m_edit.settings(), refinement, m_maskRefiner->correction(), m_objectPicker->proposal());
     Settings settings = composed.settings;
     if (fastGeometry) {
         // Four times smaller each way than the photo, these do not show, and cost the most.
@@ -2815,9 +2456,9 @@ void ImageEditor::refreshAiActivity()
         activity = tr("Débruitage IA en cours…");
     else if (m_exportWatcher.isRunning() && m_exportNeural)
         activity = tr("Export : développement pleine résolution avec le débruitage IA…");
-    else if (m_objectAnalysisWatcher.isRunning())
+    else if (m_objectPicker->analysing())
         activity = tr("Analyse de l'image par le modèle de détection…");
-    else if (m_maskRefinementWatcher.isRunning() && m_segmentationService)
+    else if (m_maskRefiner->computing() && m_maskRefiner->usesModel())
         activity = tr("Affinage du masque par le modèle de détection…");
     if (activity == m_aiActivity)
         return;
