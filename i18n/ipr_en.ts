@@ -953,6 +953,17 @@
     </message>
 </context>
 <context>
+    <name>DetailView</name>
+    <message>
+        <source>ressources insuffisantes ou traitement interrompu</source>
+        <translation>insufficient resources or processing interrupted</translation>
+    </message>
+    <message>
+        <source>Vue pleine résolution indisponible : %1</source>
+        <translation>Full-resolution view unavailable: %1</translation>
+    </message>
+</context>
+<context>
     <name>ExportReviewDialog</name>
     <message>
         <source>Rendu linéaire, 16 bits — primaires sRGB</source>
@@ -1682,14 +1693,6 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
         <source>En attente de libération de mémoire : %1 Gio requis, %2 Gio disponibles. Images anciennes déchargées ; fermer d&apos;autres applications si l&apos;attente persiste.</source>
         <translation>Waiting for memory: %1 GiB needed, %2 GiB available. Older images were unloaded. Close other apps if the wait continues.</translation>
     </message>
-    <message>
-        <source>ressources insuffisantes ou traitement interrompu</source>
-        <translation>insufficient resources or processing interrupted</translation>
-    </message>
-    <message>
-        <source>Vue pleine résolution indisponible : %1</source>
-        <translation>Full-resolution view unavailable: %1</translation>
-    </message>
     <message numerus="yes">
         <source>%n retouche(s) laissée(s) sans effet : la zone est trop grande pour être reconstruite, ou sa source sort de l&apos;image.</source>
         <translation>
@@ -1729,30 +1732,6 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
     <message>
         <source>Échec de l&apos;export : ressources insuffisantes ou traitement interrompu.</source>
         <translation>Export failed due to insufficient resources or an interruption.</translation>
-    </message>
-    <message>
-        <source>%1 × %2 px — %3</source>
-        <translation>%1 × %2 px — %3</translation>
-    </message>
-    <message>
-        <source> — niveau noir estimé</source>
-        <translation> — estimated black level</translation>
-    </message>
-    <message>
-        <source>%1 × %2 px</source>
-        <translation>%1 × %2 px</translation>
-    </message>
-    <message>
-        <source>Non renseignée</source>
-        <translation>Not available</translation>
-    </message>
-    <message>
-        <source>Non renseigné</source>
-        <translation>Not available</translation>
-    </message>
-    <message>
-        <source>Aucun</source>
-        <translation>None</translation>
     </message>
     <message>
         <source>Ouvrez d’abord un RAW du boîtier concerné.</source>
@@ -1849,26 +1828,6 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
         <translation>Snapshot %1</translation>
     </message>
     <message>
-        <source>Impossible de calculer l’affinage.</source>
-        <translation>Could not refine the mask.</translation>
-    </message>
-    <message>
-        <source>Cette correction dépasse la capacité de la recette.</source>
-        <translation>This correction exceeds the edit recipe’s capacity.</translation>
-    </message>
-    <message>
-        <source>Autorisez la détection d&apos;objets (IA) dans les préférences pour choisir un objet d&apos;un clic.</source>
-        <translation>Enable AI object detection in Preferences to select an object by clicking.</translation>
-    </message>
-    <message>
-        <source>IPR n’a pas pu analyser cette photo pour créer le masque. Vous pouvez tracer la zone au pinceau.</source>
-        <translation>IPR could not analyze this photo to create the mask. You can paint the area with the brush.</translation>
-    </message>
-    <message>
-        <source>Le modèle de détection n’a proposé aucun masque. Essayez un autre clic ou utilisez le pinceau.</source>
-        <translation>The detection model proposed no mask. Try another click or use the brush.</translation>
-    </message>
-    <message>
         <source>Choisissez une destination accessible sur cet ordinateur.</source>
         <translation>Choose a destination this computer can reach.</translation>
     </message>
@@ -1885,22 +1844,6 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
         <translation>The previous rendering is still shown. IPR could not apply the RAW setting (%1). </translation>
     </message>
     <message>
-        <source>Impossible d&apos;enregistrer l&apos;objet : %1</source>
-        <translation>Could not save the object: %1</translation>
-    </message>
-    <message>
-        <source>Le masque a changé pendant la sélection : choisissez l&apos;objet de nouveau.</source>
-        <translation>The mask changed during selection. Select the object again.</translation>
-    </message>
-    <message>
-        <source>Masque %1</source>
-        <translation>Mask %1</translation>
-    </message>
-    <message>
-        <source>Cet objet dépasse la capacité de la recette.</source>
-        <translation>This object exceeds the edit recipe’s capacity.</translation>
-    </message>
-    <message>
         <source>Attendez la fin du développement RAW avant l&apos;export.</source>
         <translation>Wait for RAW development to finish before exporting.</translation>
     </message>
@@ -1915,18 +1858,6 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
     <message>
         <source>Export en cours…</source>
         <translation>Exporting…</translation>
-    </message>
-    <message>
-        <source>Photo retouchée en développement standard : elle est désormais développée en signé, comme tout RAW CR2 ou CR3. Les réglages sont conservés. </source>
-        <translation>Photo edited in the standard development: it is now developed signed, like every CR2 or CR3 RAW. The settings are kept. </translation>
-    </message>
-    <message>
-        <source>Photo retouchée en développement signé : elle est désormais développée en standard, comme tout fichier de ce format. Les réglages sont conservés. </source>
-        <translation>Photo edited in the signed development: it is now developed standard, like every file of this format. The settings are kept. </translation>
-    </message>
-    <message>
-        <source>Configuration de calibration mise à jour automatiquement. </source>
-        <translation>The calibration configuration was updated automatically. </translation>
     </message>
     <message>
         <source>Débruitage IA en cours…</source>
@@ -2498,6 +2429,17 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
     <message>
         <source>Source</source>
         <translation>Source</translation>
+    </message>
+</context>
+<context>
+    <name>MaskRefiner</name>
+    <message>
+        <source>Impossible de calculer l’affinage.</source>
+        <translation>Could not refine the mask.</translation>
+    </message>
+    <message>
+        <source>Cette correction dépasse la capacité de la recette.</source>
+        <translation>This correction exceeds the edit recipe’s capacity.</translation>
     </message>
 </context>
 <context>
@@ -3488,6 +3430,37 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
     </message>
 </context>
 <context>
+    <name>ObjectPicker</name>
+    <message>
+        <source>Autorisez la détection d&apos;objets (IA) dans les préférences pour choisir un objet d&apos;un clic.</source>
+        <translation>Enable AI object detection in Preferences to select an object by clicking.</translation>
+    </message>
+    <message>
+        <source>IPR n’a pas pu analyser cette photo pour créer le masque. Vous pouvez tracer la zone au pinceau.</source>
+        <translation>IPR could not analyze this photo to create the mask. You can paint the area with the brush.</translation>
+    </message>
+    <message>
+        <source>Le modèle de détection n’a proposé aucun masque. Essayez un autre clic ou utilisez le pinceau.</source>
+        <translation>The detection model proposed no mask. Try another click or use the brush.</translation>
+    </message>
+    <message>
+        <source>Impossible d&apos;enregistrer l&apos;objet : %1</source>
+        <translation>Could not save the object: %1</translation>
+    </message>
+    <message>
+        <source>Le masque a changé pendant la sélection : choisissez l&apos;objet de nouveau.</source>
+        <translation>The mask changed during selection. Select the object again.</translation>
+    </message>
+    <message>
+        <source>Masque %1</source>
+        <translation>Mask %1</translation>
+    </message>
+    <message>
+        <source>Cet objet dépasse la capacité de la recette.</source>
+        <translation>This object exceeds the edit recipe’s capacity.</translation>
+    </message>
+</context>
+<context>
     <name>ObjectSelection</name>
     <message>
         <source>Le modèle de détection n&apos;est pas disponible.</source>
@@ -3746,6 +3719,33 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
     <message>
         <source>Ouvrir cette image pour agir sur ses retouches</source>
         <translation>Open this image to change its edits</translation>
+    </message>
+</context>
+<context>
+    <name>PhotoInfo</name>
+    <message>
+        <source>%1 × %2 px — %3</source>
+        <translation>%1 × %2 px — %3</translation>
+    </message>
+    <message>
+        <source> — niveau noir estimé</source>
+        <translation> — estimated black level</translation>
+    </message>
+    <message>
+        <source>%1 × %2 px</source>
+        <translation>%1 × %2 px</translation>
+    </message>
+    <message>
+        <source>Non renseignée</source>
+        <translation>Not available</translation>
+    </message>
+    <message>
+        <source>Non renseigné</source>
+        <translation>Not available</translation>
+    </message>
+    <message>
+        <source>Aucun</source>
+        <translation>None</translation>
     </message>
 </context>
 <context>
@@ -4167,6 +4167,18 @@ Profile exposure compensation: %1 EV, effective baseline %2 EV.
     <message>
         <source>Le profil d’objectif enregistré manque ou a changé. Choisissez à nouveau un profil pour appliquer les corrections optiques. </source>
         <translation>The saved lens profile is missing or has changed. Choose a profile again to apply the lens corrections. </translation>
+    </message>
+    <message>
+        <source>Photo retouchée en développement standard : elle est désormais développée en signé, comme tout RAW CR2 ou CR3. Les réglages sont conservés. </source>
+        <translation>Photo edited in the standard development: it is now developed signed, like every CR2 or CR3 RAW. The settings are kept. </translation>
+    </message>
+    <message>
+        <source>Photo retouchée en développement signé : elle est désormais développée en standard, comme tout fichier de ce format. Les réglages sont conservés. </source>
+        <translation>Photo edited in the signed development: it is now developed standard, like every file of this format. The settings are kept. </translation>
+    </message>
+    <message>
+        <source>Configuration de calibration mise à jour automatiquement. </source>
+        <translation>The calibration configuration was updated automatically. </translation>
     </message>
     <message>
         <source>Le profil d’objectif a été remplacé par sa version plus récente : le cadrage peut changer légèrement. </source>

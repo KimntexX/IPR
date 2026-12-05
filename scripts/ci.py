@@ -73,6 +73,17 @@ def digest(path):
     return h.hexdigest()
 
 
+def write_checksum(path, exclusive=False):
+    """Writes PATH.sha256 as sha256sum writes it, with a LF on every platform, and returns its path.
+
+    exclusive: never replace an existing file."""
+    path = Path(path)
+    checksum = path.with_name(path.name + '.sha256')
+    with checksum.open('x' if exclusive else 'w', encoding='ascii', newline='\n') as stream:
+        stream.write(digest(path) + '  ' + path.name + '\n')
+    return checksum
+
+
 def release_version(label):
     match = VERSION.fullmatch(label)
     if not match:
@@ -405,7 +416,7 @@ def package(build, output, label, mode, env, runtime_dirs, native_format=None, v
             with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf8') as stream:
                 stream.write('arch_recipe=' + str(recipe) + '\n')
     for path in packages:
-        path.with_name(path.name + '.sha256').write_text(digest(path) + '  ' + path.name + '\n', encoding='ascii')
+        write_checksum(path)
     print('Package:', archive, flush=True)
 
 

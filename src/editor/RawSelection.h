@@ -59,6 +59,20 @@ bool takeLaterLensProfile(RawDevelopment &raw);
 // or older. A calibration the user chose stays.
 void useCurrentCalibration(RawDevelopment &raw);
 
+// A recipe saved in the other development mode is developed in the format's own (P6), its settings
+// kept: the choice says so.
+void warnOtherMode(Choice &choice, const QString &savedMode, bool signedDevelopment);
+// The calibration is live configuration: the choice follows its current bytes, and says so when it
+// had recorded others.
+void followCalibration(Choice &choice);
+// After a development, the lens profile (even none) and the camera profile chosen automatically
+// become the photo's own, so that they stay when the catalogue changes.
+void keepResolvedProfiles(Choice &choice, const ImageMetadata &metadata, bool rawFile);
+// Whether a new development can start from `source`, the camera signal of the former one: only the
+// camera profile or what follows it changed. A neural stage or a calibration always decodes again.
+bool reusesCameraSignal(const RawDecoder::DcpSource &source, const RawDecoder::Options &options, const Choice &choice,
+                        bool automaticWhiteBalance, bool signedDevelopment);
+
 // The choice a recipe records, as it is (history, refused change).
 Choice fromRecipe(const RawDevelopment &raw);
 // The choice saved for a photo being opened: resources found again by their bytes, and a

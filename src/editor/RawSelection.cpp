@@ -115,6 +115,57 @@ void useCurrentCalibration(RawDevelopment &raw)
         raw.manifest = current;
 }
 
+void warnOtherMode(Choice &choice, const QString &savedMode, bool signedDevelopment)
+{
+    if (savedMode.isEmpty() || (savedMode == EditRecipe::SignedDevelopment) == signedDevelopment)
+        return;
+    choice.warning += signedDevelopment
+        ? QCoreApplication::translate("RawSelection", "Photo retouchée en développement standard : elle est désormais développée en signé, comme tout RAW CR2 ou CR3. Les réglages sont conservés. ")
+        : QCoreApplication::translate("RawSelection", "Photo retouchée en développement signé : elle est désormais développée en standard, comme tout fichier de ce format. Les réglages sont conservés. ");
+}
+
+void followCalibration(Choice &choice)
+{
+    if (!choice.normalizationEnabled)
+        return;
+    const QString current = digest(manifest(choice));
+    if (current.isEmpty() || current == choice.manifestSha256)
+        return;
+    if (!choice.manifestSha256.isEmpty())
+        choice.warning += QCoreApplication::translate("RawSelection", "Configuration de calibration mise à jour automatiquement. ");
+    choice.manifestSha256 = current;
+}
+
+void keepResolvedProfiles(Choice &choice, const ImageMetadata &metadata, bool rawFile)
+{
+    if (!choice.lensProfileResolved && rawFile) {
+        choice.lensProfile = metadata.lcpPath;
+        choice.lensProfileSha256 = metadata.lcpSha256;
+        choice.lensProfileResolved = true;   // an intentionally absent profile too
+    }
+    if (!choice.cameraProfile.isEmpty())
+        return;
+    for (const auto &path : metadata.availableDcpProfiles)
+        if (QFileInfo(path).completeBaseName() == metadata.dcpProfile) {
+            choice.cameraProfile = path;
+            choice.profileSha256 = digest(path);
+            return;
+        }
+}
+
+bool reusesCameraSignal(const RawDecoder::DcpSource &source, const RawDecoder::Options &options, const Choice &choice,
+                        bool automaticWhiteBalance, bool signedDevelopment)
+{
+    return !options.cfaStageFactory && !choice.normalizationEnabled && !source.cameraRgb.empty() &&
+        source.automaticWhiteBalance == automaticWhiteBalance &&
+        source.lensCorrectionEnabled == choice.lensCorrectionEnabled &&
+        source.chromaticAberrationEnabled == choice.chromaticAberrationEnabled &&
+        source.preLensSignal == signedDevelopment && source.signedDevelopment == signedDevelopment &&
+        !options.automaticLcpSelection && source.metadata.lcpPath == options.lcpProfileOverride &&
+        source.metadata.lcpSha256 == digest(options.lcpProfileOverride) &&
+        (choice.cameraProfile.isEmpty() || !options.dcpProfileOverride.isEmpty());
+}
+
 Choice fromSaved(const RawDevelopment &saved)
 {
     RawDevelopment raw = saved;

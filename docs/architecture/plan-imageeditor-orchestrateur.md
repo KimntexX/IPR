@@ -172,6 +172,52 @@ dans l'éditeur : les 36 commandes de réglages et leurs propriétés QML, l'enc
 masques, qui lisent et écrivent l'état de la vue. Les sortir demande un objet de vue (aperçu publié, détail, tuiles)
 et un changement du contrat QML des réglages : à décider avant de poursuivre.
 
+### État au 5 décembre 2026
+
+P3 de la stable reprend sur `patch_editor_sequencer`, depuis `dev` `1dcc35b`. Le contrat QML des réglages ne change pas.
+
+- **E8d, `DetailView` :** la vue pleine résolution du zoom quitte l'éditeur. Cela comprend l'image entière, les tuiles de la
+  partie visible, celles de l'original pour la comparaison, leur ordre, leurs clés et le délai de repos. C'est un `QObject`,
+  comme `Prefetcher`, qui porte des minuteries et des tâches surveillées. Il atteint l'éditeur par `DetailView::Host` :
+  - l'image en pleine résolution ;
+  - la recette ;
+  - une identité de la source (photo et génération) ;
+  - ce qui masque le détail ;
+  - l'état du rendu de l'aperçu.
+
+  L'éditeur garde ses propriétés QML, qui renvoient vers lui. `imageeditor.cpp` passe de 3 207 à 2 860 lignes, et
+  l'en-tête perd 28 membres. Le banc de Codex donne des pixels identiques au bit près, sur 144 rendus et 24 états de
+  l'éditeur ([preuve](../validation/raw/p3-detail-view-parity-v001-20261205T105612Z.json)) ; `editorDetailTests` couvre
+  les tuiles, l'original et la libération.
+- **E8e, `ObjectPicker` et `MaskRefiner` :** la sélection d'objet par clics et l'affinage d'un masque quittent l'éditeur.
+  Ce sont des `QObject` portant leurs tâches. Ils partagent `ImageToolHost`, qui leur donne la recette, l'aperçu, l'image en
+  pleine résolution, la photo ouverte et les validations, et qui rend l'aperçu quand une proposition change. Quand la
+  sélection d'objet démarre, elle arrête l'affinage, comme avant. Les commandes QML gardent leur nom. `imageeditor.cpp`
+  passe à 2 501 lignes, et l'en-tête perd encore 23 membres. Même banc, au bit près ([preuve](../validation/raw/p3-object-tools-parity-v001-20261205T111851Z.json)) ;
+  `editorObjectSelectionTests` et `editorMasksTests` couvrent les deux outils.
+- **E8f :** `ImageListModel`, le modèle du dossier ouvert, prend ses propres fichiers. L'ouverture d'une photo reste
+  dans l'éditeur : elle lit et écrit une vingtaine de ses états, et une interface pour les lui rendre n'aurait pas de
+  bénéfice. Ses calculs en sortent vers `RawSelection`, en fonctions libres testées :
+  - l'avertissement d'une recette enregistrée dans l'autre mode de développement ;
+  - le suivi d'un étalonnage mis à jour ;
+  - la mémorisation des profils choisis automatiquement ;
+  - la condition de réutilisation du signal du boîtier.
+
+  `imageeditor.cpp` passe à 2 348 lignes. Même banc, au bit près.
+- **E8g, `PhotoInfo` :** la ligne d'information sous l'image et le panneau d'informations deviennent des fonctions
+  libres, à partir des faits lus dans le fichier et des notes de l'utilisateur. `photo_info_test` couvre les formats de
+  durée et de focale, les valeurs absentes, la photo en cours d'ouverture et la photo développée. `imageeditor.cpp` passe
+  à 2 274 lignes. Même banc, au bit près.
+- **E8h, `BeforeDevelopment` :** la vue « avant » de la comparaison sous débruitage IA, c'est-à-dire le même
+  développement sans le réseau, devient un `QObject`, comme `Prefetcher`. L'éditeur lui fournit la tâche. Il fait un
+  développement à la fois : un souhait plus récent attend la fin du précédent, qui est annulé, et un résultat qui n'est plus
+  voulu est écarté. `before_development_test` couvre ces cas, l'échec signalé et le développement déjà à portée de main.
+  `imageeditor.cpp` passe à 2 235 lignes. Même banc, au bit près. Le chemin réel avec le réseau (DirectML) reste à
+  essayer dans l'application.
+
+**Décision du 5 décembre 2026 :** P3 s'arrête ici pour la v1, sans changer le contrat QML. Sortir les 36 réglages et leurs
+propriétés QML vient après la v1 ; ce travail est suivi dans l'[issue #77](https://github.com/KimntexX/IPR/issues/77).
+
 ## 4. Ce que ce plan débloque
 
 | Chantier | Lien |

@@ -10,7 +10,14 @@
 #include "GeometryControls.h"
 #include "ImageLoading.h"
 #include "MaskControls.h"
+#include "BeforeDevelopment.h"
+#include "DetailView.h"
+#include "ImageToolHost.h"
+#include "MaskRefiner.h"
+#include "ObjectPicker.h"
+#include "ImageListModel.h"
 #include "PanelHost.h"
+#include "PhotoInfo.h"
 #include "Prefetcher.h"
 #include "RetouchControls.h"
 #include "ToneCurve.h"
@@ -28,9 +35,7 @@
 #include "StackSession.h"
 #include "TaskRunner.h"
 
-#include <QAbstractListModel>
 #include <QColor>
-#include <QFileSystemWatcher>
 #include <QFutureWatcher>
 #include <QHash>
 #include <QImage>
@@ -49,48 +54,7 @@ class ImageProvider;
 class SegmentationService;
 class ThumbnailProvider;
 
-class ImageListModel final : public QAbstractListModel
-{
-    Q_OBJECT
-
-public:
-    enum Role
-    {
-        FileNameRole = Qt::UserRole + 1,
-        FileUrlRole
-    };
-    Q_ENUM(Role)
-
-    explicit ImageListModel(QObject *parent = nullptr);
-
-    int rowCount(const QModelIndex &parent = {}) const override;
-    QVariant data(const QModelIndex &index, int role) const override;
-    QHash<int, QByteArray> roleNames() const override;
-
-    void setFolder(const QUrl &folder);
-    int count() const;
-    QStringList localFiles(int first, int last) const;
-
-signals:
-    // Images that left the folder outside IPR (deleted, moved or renamed).
-    void entriesRemoved(const QStringList &localFiles);
-
-private:
-    struct Entry
-    {
-        QString fileName;
-        QUrl fileUrl;
-    };
-    static QList<Entry> listFolder(const QString &path);
-    void refresh();
-
-    QList<Entry> m_entries;
-    QString m_folderPath;
-    QFileSystemWatcher m_watcher;
-    QTimer m_refreshTimer;
-};
-
-class ImageEditor final : public QObject, private PanelHost
+class ImageEditor final : public QObject, private PanelHost, private DetailView::Host, private ImageToolHost
 {
     Q_OBJECT
     Q_PROPERTY(QAbstractItemModel *imageModel READ imageModel CONSTANT)
@@ -224,19 +188,22 @@ public:
     QUrl folder() const;
     QString imageSource() const;
     QString originalImageSource() const;
-    bool detailWanted() const { return m_detailWanted; }
-    void setDetailWanted(bool wanted);
-    QString detailImageSource() const { return m_detailSource; }
-    bool detailRendering() const { return m_detailWatcher.isRunning() || m_tileWatcher.isRunning(); }
+    bool detailWanted() const { return m_detail->wanted(); }
+    void setDetailWanted(bool wanted) { m_detail->setWanted(wanted); }
+    QString detailImageSource() const { return m_detail->imageSource(); }
+    bool detailRendering() const { return m_detail->rendering(); }
     double detailRatio() const;
-    QVariantList detailTiles() const;
-    QVariantList originalDetailTiles() const;
-    bool detailOriginalWanted() const { return m_detailOriginalWanted; }
-    void setDetailOriginalWanted(bool wanted);
-    QSize detailSize() const;
+    QVariantList detailTiles() const { return m_detail->tiles(); }
+    QVariantList originalDetailTiles() const { return m_detail->originalTiles(); }
+    bool detailOriginalWanted() const { return m_detail->originalWanted(); }
+    void setDetailOriginalWanted(bool wanted) { m_detail->setOriginalWanted(wanted); }
+    QSize detailSize() const { return m_detail->size(); }
     // The visible part of the displayed image, in pixels of detailSize, and the point the tiles
     // spread from (the pointer after a zoom, else the view's centre).
-    Q_INVOKABLE void setDetailView(double x, double y, double width, double height, double focusX, double focusY);
+    Q_INVOKABLE void setDetailView(double x, double y, double width, double height, double focusX, double focusY)
+    {
+        m_detail->setView(x, y, width, height, focusX, focusY);
+    }
     QString statusMessage() const;
     bool hasImage() const;
     bool busy() const;
@@ -390,33 +357,40 @@ public:
     // Choosing an object by clicks (B6), with the detection model. A selection adds an object
     // shape to a mask (-1: a new mask), or makes a new retouch of that kind ("remove", "heal" or
     // "clone") whose zone is the object. Nothing changes before applyObjectSelection.
-    Q_INVOKABLE bool beginObjectSelection(int mask);
-    Q_INVOKABLE bool beginObjectRetouch(const QString &kind);
+    Q_INVOKABLE bool beginObjectSelection(int mask) { return m_objectPicker->beginForMask(mask); }
+    Q_INVOKABLE bool beginObjectRetouch(const QString &kind) { return m_objectPicker->beginForRetouch(kind); }
     // x, y: normalized coordinates of the selection's canvas (the mask's, or the current one
     // for a retouch); positive keeps the region, negative excludes it.
-    Q_INVOKABLE void addObjectSelectionClick(double x, double y, bool positive);
-    Q_INVOKABLE void undoObjectSelectionClick();
+    Q_INVOKABLE void addObjectSelectionClick(double x, double y, bool positive) { m_objectPicker->addClick(x, y, positive); }
+    Q_INVOKABLE void undoObjectSelectionClick() { m_objectPicker->undoClick(); }
     // combine: "add", "subtract" or "intersect" for a shape added to a mask; ignored for a new
     // mask or a retouch. The index of the mask or of the new retouch, -1 when refused.
-    Q_INVOKABLE int applyObjectSelection(const QString &combine = QStringLiteral("add"));
-    Q_INVOKABLE void cancelObjectSelection();
-    QString objectSelectionTarget() const;
-    bool objectSelectionBusy() const { return m_objectAnalysisWatcher.isRunning() || m_objectClickWatcher.isRunning(); }
-    bool objectSelectionReady() const { return bool(m_objectEmbedding); }
-    bool objectSelectionHasProposal() const { return bool(m_objectProposal); }
-    int objectSelectionClicks() const { return int(m_objectClicks.size()); }
-    QString objectSelectionMessage() const { return m_objectMessage; }
-    Q_INVOKABLE bool canRefineLocalMask(int mask) const;
-    Q_INVOKABLE void refineLocalMask(int mask);
-    Q_INVOKABLE bool applyLocalMaskRefinement();
-    Q_INVOKABLE void cancelLocalMaskRefinement();
-    bool maskRefinementBusy() const { return m_maskRefinementActive; }
-    int maskRefinementPreview() const { return m_maskRefinementCorrection.runs.isEmpty() ? -1 : m_maskRefinementTarget; }
-    QString maskRefinementMessage() const { return m_maskRefinementMessage; }
-    bool maskRefinementByModel() const { return m_maskRefinementByModel; }
+    Q_INVOKABLE int applyObjectSelection(const QString &combine = QStringLiteral("add"))
+    {
+        return m_objectPicker->apply(combine);
+    }
+    Q_INVOKABLE void cancelObjectSelection() { m_objectPicker->cancel(); }
+    QString objectSelectionTarget() const { return m_objectPicker->target(); }
+    bool objectSelectionBusy() const { return m_objectPicker->busy(); }
+    bool objectSelectionReady() const { return m_objectPicker->ready(); }
+    bool objectSelectionHasProposal() const { return m_objectPicker->hasProposal(); }
+    int objectSelectionClicks() const { return m_objectPicker->clicks(); }
+    QString objectSelectionMessage() const { return m_objectPicker->message(); }
+    Q_INVOKABLE bool canRefineLocalMask(int mask) const { return m_maskRefiner->canRefine(mask); }
+    Q_INVOKABLE void refineLocalMask(int mask) { m_maskRefiner->refine(mask); }
+    Q_INVOKABLE bool applyLocalMaskRefinement() { return m_maskRefiner->apply(); }
+    Q_INVOKABLE void cancelLocalMaskRefinement() { m_maskRefiner->cancel(); }
+    bool maskRefinementBusy() const { return m_maskRefiner->busy(); }
+    int maskRefinementPreview() const { return m_maskRefiner->preview(); }
+    QString maskRefinementMessage() const { return m_maskRefiner->message(); }
+    bool maskRefinementByModel() const { return m_maskRefiner->byModel(); }
     QString aiActivity() const { return m_aiActivity; }
     // Optional detection model for the refinement; it must outlive the editor.
-    void setSegmentationService(SegmentationService *service) { m_segmentationService = service; }
+    void setSegmentationService(SegmentationService *service)
+    {
+        m_objectPicker->setService(service);
+        m_maskRefiner->setService(service);
+    }
     Q_INVOKABLE void exportImage(const QUrl &target, const QString &format,
                                  int quality);
 
@@ -463,14 +437,14 @@ private:
     DecodedImageCache::Entry retainedCurrentEntry() const;
     void commitGeometry(Geometry::Settings next) override;
     bool commitLocalMasks(LocalAdjustments::Masks next) override;
-    void finishLocalMaskRefinement();
-    void refreshMaskRefinementPreview();
-    using ObjectTarget = RenderJobs::ObjectProposal::Target;
-    bool startObjectSelection(ObjectTarget target, const Geometry::Settings &frame);
-    void finishObjectAnalysis();
-    void answerObjectClicks();
-    void finishObjectClicks();
-    void clearObjectSelection();
+    // What the interface tells of the open photo.
+    PhotoInfo::Facts photoFacts() const;
+    // ImageToolHost: what the object selection and the mask refinement reach.
+    bool photoSettled() const override;
+    quint64 sourceGeneration() const override { return m_sourceGeneration; }
+    QString photoPath() const override { return m_currentFile.toLocalFile(); }
+    void proposalChanged() override;
+    void toolStarting(const QObject *tool) override;
     bool commitRetouches(Retouch::Operations next) override;
     bool originalFramingStale() const;
     RawDecoder::Options developmentOptions() const;
@@ -493,11 +467,8 @@ private:
     void applyLoadedImage(LoadResult loaded);
     // What the editor does when its tasks and models report.
     void embeddedPreviewReady();
-    void beforeDevelopmentReady();
     void filesRemoved(const QStringList &files);
     void memoryChanged();
-    void detailRendered();
-    void tileRendered();
     void previewRendered();
     void batchApplied();
     void batchExportProgressed(int done);
@@ -518,24 +489,14 @@ private:
     // The current development's cache key without the network.
     QString plainCacheKey() const;
     // Develops (or finds in the cache) the "before" of a photo the network was applied to.
-    void startBeforeDevelopment();
-    void dropBeforeDevelopment();
     // The full-resolution view: what it shows, when it is shown, its background render.
-    QByteArray detailKey() const;
-    bool detailShowable() const;
-    void refreshDetail();
-    void startDetailRender();
-    void dropDetail();
-    // The tiles of the full-resolution view, for a recipe that renders by region.
-    QByteArray originalTileKey() const;
-    bool originalTiled() const;
-    void startOriginalTile(const DetailTiles::Tile &tile, const QByteArray &key);
-    void dropOriginalTiles();
-    bool tiledDetail() const;
-    ipr::Recti detailViewRect() const;
-    void scheduleTile();
-    void dropTiles();
-    void releaseFarTiles();
+    // DetailView::Host: what the full-resolution view reaches.
+    const ColorPipeline::WorkingImage &fullResolution() const override { return m_original; }
+    bool fullResolutionIsProxy() const override { return m_masterIsProxy; }
+    QByteArray sourceIdentity() const override;
+    bool detailVisible() const override;
+    bool originalComparable() const override { return !m_neuralApplied; }
+    bool previewRendering() const override { return m_renderWatcher.isRunning(); }
     void restoreBeforeEmbeddedPreview();
     void schedulePrefetch();
     void setBusy(bool busy);
@@ -600,36 +561,11 @@ private:
     std::unique_ptr<GeometryControls> m_geometryControls;
     std::unique_ptr<RetouchControls> m_retouchControls;
     std::unique_ptr<MaskControls> m_maskControls;
-    int m_maskRefinementTarget = -1;
-    bool m_maskRefinementActive = false;
-    quint64 m_maskRefinementGeneration = 0;
-    LocalAdjustments::Mask m_maskRefinementBase;
-    MaskRaster::Correction m_maskRefinementCorrection;
-    QString m_maskRefinementMessage;
-    bool m_maskRefinementByModel = false;
     QString m_aiActivity;
     bool m_loadNeural = false;     // the running development applies the neural stage
     bool m_exportNeural = false;   // the running export develops the master with it
     // Follows the AI tasks as they start and end.
     void refreshAiActivity();
-    SegmentationService *m_segmentationService = nullptr;
-    QFutureWatcher<MaskRefinement::Proposal> m_maskRefinementWatcher;
-    ObjectTarget m_objectTarget = ObjectTarget::None;
-    int m_objectMask = -1;
-    Retouch::Kind m_objectRetouchKind = Retouch::Kind::Remove;
-    Geometry::Settings m_objectFrame;
-    quint64 m_objectGeneration = 0;
-    LocalAdjustments::Mask m_objectMaskBase;   // the target mask when the selection began
-    std::shared_ptr<ipr::neural::ObjectSegmenter> m_objectSegmenter;
-    std::shared_ptr<const ipr::neural::ImageEmbedding> m_objectEmbedding;
-    std::vector<LocalAdjustments::ObjectClick> m_objectClicks;
-    std::vector<LocalAdjustments::ObjectClick> m_objectAnsweredClicks;   // what the proposal answers
-    std::shared_ptr<const ipr::Image> m_objectProposal;
-    quint64 m_objectProposalSerial = 0;   // tells the render's caches one proposal from the next
-    QString m_objectMessage;
-    QFutureWatcher<ObjectSelection::Analysis> m_objectAnalysisWatcher;
-    struct ObjectAnswer { std::shared_ptr<const ipr::Image> mask; QString error; };
-    QFutureWatcher<ObjectAnswer> m_objectClickWatcher;
     ImageCacheController &m_decodedImageCache;
     // Preview only; cleared with the image it belongs to.
     RenderStageCache &m_renderStageCache;
@@ -648,39 +584,7 @@ private:
     quint64 m_embeddedRevision = 0, m_embeddedSerial = 0;
     // The comparison's "before" while the network is applied: the edit proxy of the same
     // development without the network, keyed by that development's cache key.
-    ColorPipeline::WorkingImage m_beforeProxy;
-    QString m_beforeKey;
-    QFutureWatcher<LoadResult> m_beforeWatcher;
-    std::shared_ptr<std::atomic_bool> m_beforeCancel;
-    bool m_beforePending = false;
-    bool m_detailWanted = false;
-    QString m_detailSource;
-    QByteArray m_detailImageKey;           // what the provider's detail image shows
-    QByteArray m_detailRenderKey;          // what the running render will show
-    QByteArray m_detailFailedKey;          // not retried until the settings or the source change
     quint64 m_sourceGeneration = 0;        // a new decoded source: a detail of the former is stale
-    int m_detailRevision = 0;
-    QTimer m_detailDelay;                  // the settings rest before a full-resolution render
-    QFutureWatcher<RenderChain::Preview> m_detailWatcher;
-    // Tiles: those ready for m_tileKey's settings, the one rendering, the view they serve.
-    std::vector<DetailTiles::Tile> m_tiles;
-    int m_tileRevision = 0;
-    QByteArray m_tileKey;
-    QByteArray m_tileFailedKey;
-    DetailTiles::Tile m_tileRendering;
-    QByteArray m_tileRenderingKey;
-    QFutureWatcher<RenderJobs::Tile> m_tileWatcher;
-    bool m_tileRenderingOriginal = false;
-    bool m_detailOriginalWanted = false;
-    std::vector<DetailTiles::Tile> m_originalTiles;   // ready for m_originalTileKey's framing
-    QByteArray m_originalTileKey;
-    std::vector<float> m_originalFloor;               // the whole source's warp floor, for its key
-    QByteArray m_originalFloorKey;
-    ipr::Recti m_tileView;                 // visible part, pixels of detailSize; empty: not told yet
-    ipr::Point2d m_tileFocus;
-    ipr::Point2d m_tileMotion;
-    RenderChain::WholeMeasures m_wholeMeasures;
-    QByteArray m_wholeMeasuresKey;
     bool m_embeddedPreview = false;
     QImage m_restorePreview, m_restoreOriginal;
     QString m_restoreImageSource, m_restoreOriginalSource;
@@ -710,6 +614,11 @@ private:
     // own parallel loops, and none must queue behind another's wait. Closing waits a
     // minute at most, longer than a RAW development.
     Tasks::TaskRunner m_tasks{8, 60000};
+    // After m_tasks: they submit to it.
+    std::unique_ptr<DetailView> m_detail;
+    std::unique_ptr<ObjectPicker> m_objectPicker;
+    std::unique_ptr<MaskRefiner> m_maskRefiner;
+    std::unique_ptr<BeforeDevelopment> m_before;   // the comparison's development without the network
     quint64 m_requestedRevision = 0;
     quint64 m_activeRevision = 0;
     quint64 m_requestedLoadRevision = 0;
