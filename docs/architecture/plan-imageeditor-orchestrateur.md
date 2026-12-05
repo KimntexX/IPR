@@ -204,6 +204,10 @@ P3 de la stable reprend sur `patch_editor_sequencer`, depuis `dev` `1dcc35b`. Le
   - la condition de réutilisation du signal du boîtier.
 
   `imageeditor.cpp` passe à 2 348 lignes. Même banc, au bit près.
+- **E8g, `PhotoInfo` :** la ligne d'information sous l'image et le panneau d'informations deviennent des fonctions
+  libres, à partir des faits lus dans le fichier et des notes de l'utilisateur. `photo_info_test` couvre les formats de
+  durée et de focale, les valeurs absentes, la photo en cours d'ouverture et la photo développée. `imageeditor.cpp` passe
+  à 2 274 lignes. Même banc, au bit près.
 
 ## 4. Ce que ce plan débloque
 

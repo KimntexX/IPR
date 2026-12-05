@@ -1734,30 +1734,6 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
         <translation>Export failed due to insufficient resources or an interruption.</translation>
     </message>
     <message>
-        <source>%1 × %2 px — %3</source>
-        <translation>%1 × %2 px — %3</translation>
-    </message>
-    <message>
-        <source> — niveau noir estimé</source>
-        <translation> — estimated black level</translation>
-    </message>
-    <message>
-        <source>%1 × %2 px</source>
-        <translation>%1 × %2 px</translation>
-    </message>
-    <message>
-        <source>Non renseignée</source>
-        <translation>Not available</translation>
-    </message>
-    <message>
-        <source>Non renseigné</source>
-        <translation>Not available</translation>
-    </message>
-    <message>
-        <source>Aucun</source>
-        <translation>None</translation>
-    </message>
-    <message>
         <source>Ouvrez d’abord un RAW du boîtier concerné.</source>
         <translation>Open a RAW file from the camera first.</translation>
     </message>
@@ -3743,6 +3719,33 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
     <message>
         <source>Ouvrir cette image pour agir sur ses retouches</source>
         <translation>Open this image to change its edits</translation>
+    </message>
+</context>
+<context>
+    <name>PhotoInfo</name>
+    <message>
+        <source>%1 × %2 px — %3</source>
+        <translation>%1 × %2 px — %3</translation>
+    </message>
+    <message>
+        <source> — niveau noir estimé</source>
+        <translation> — estimated black level</translation>
+    </message>
+    <message>
+        <source>%1 × %2 px</source>
+        <translation>%1 × %2 px</translation>
+    </message>
+    <message>
+        <source>Non renseignée</source>
+        <translation>Not available</translation>
+    </message>
+    <message>
+        <source>Non renseigné</source>
+        <translation>Not available</translation>
+    </message>
+    <message>
+        <source>Aucun</source>
+        <translation>None</translation>
     </message>
 </context>
 <context>

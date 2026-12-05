@@ -1,5 +1,6 @@
 #include "imageeditor.h"
 #include "DetailView.h"
+#include "PhotoInfo.h"
 #include "MaskRefiner.h"
 #include "ObjectPicker.h"
 #include "AdjustmentTable.h"
@@ -46,28 +47,6 @@ QString selectionKey(const QUrl &url)
     const QFileInfo info(url.toLocalFile());
     const QString canonical = info.canonicalFilePath();
     return canonical.isEmpty() ? info.absoluteFilePath() : canonical;
-}
-
-QString formatFocalLength(double millimeters)
-{
-    if (!std::isfinite(millimeters) || millimeters <= 0.0)
-        return {};
-    const int decimals = std::abs(millimeters - std::round(millimeters)) < 0.05 ? 0 : 1;
-    return QStringLiteral("%1 mm").arg(QLocale().toString(millimeters, 'f', decimals));
-}
-
-QString formatExposureTime(double seconds)
-{
-    if (!std::isfinite(seconds) || seconds <= 0.0)
-        return {};
-    if (seconds >= 1.0) {
-        const int decimals = seconds < 10.0 &&
-                             std::abs(seconds - std::round(seconds)) >= 0.01 ? 1 : 0;
-        return QStringLiteral("%1 s").arg(QLocale().toString(seconds, 'f', decimals));
-    }
-
-    const int denominator = static_cast<int>(std::lround(1.0 / seconds));
-    return denominator > 0 ? QStringLiteral("1/%1 s").arg(denominator) : QString{};
 }
 
 }
@@ -436,85 +415,32 @@ QVariantList ImageEditor::histogram() const
     return m_histogram;
 }
 
+PhotoInfo::Facts ImageEditor::photoFacts() const
+{
+    PhotoInfo::Facts facts;
+    facts.file = m_currentFile.toLocalFile();
+    facts.displayedFile = m_displayedFile.toLocalFile();
+    if (!m_original.isNull())
+        facts.fullSize = m_fullSize;
+    facts.metadata = m_sourceMetadata;
+    facts.provenance = m_importProvenance;
+    facts.importWarnings = m_importWarnings;
+    facts.cameraProfileName = RawSelection::profileName(m_raw, m_sourceMetadata);
+    facts.colorProfile = m_original.sourceProfile;
+    facts.rating = imageRating();
+    facts.colorLabel = imageColorLabel();
+    facts.flagged = imageFlagged();
+    return facts;
+}
+
 QString ImageEditor::imageInfo() const
 {
-    if (m_original.isNull())
-        return {};
-    QString info = tr("%1 × %2 px — %3")
-                       .arg(m_fullSize.width())
-                       .arg(m_fullSize.height())
-                       .arg(m_displayedFile.fileName()); // Not a target still waiting for memory.
-    if (!m_sourceMetadata.cameraModel.isEmpty())
-        info += QStringLiteral(" — ") + m_sourceMetadata.cameraModel;
-    if (!m_sourceMetadata.lensModel.isEmpty())
-        info += QStringLiteral(" / ") + m_sourceMetadata.lensModel;
-    if (!m_sourceMetadata.dcpProfile.isEmpty())
-        info += QStringLiteral(" — DCP: ") + RawSelection::profileName(m_raw, m_sourceMetadata);
-    if (!m_sourceMetadata.lcpProfile.isEmpty())
-        info += QStringLiteral(" — LCP: ") + m_sourceMetadata.lcpProfile;
-    if (!m_original.sourceProfile.isEmpty())
-        info += QStringLiteral(" — Couleur: ") + m_original.sourceProfile;
-    if (m_sourceMetadata.opticalBlackLevelEstimated)
-        info += tr(" — niveau noir estimé");
-    return info;
+    return PhotoInfo::summary(photoFacts());
 }
 
 QVariantMap ImageEditor::imageDetails() const
 {
-    if (m_currentFile.isEmpty())
-        return {};
-
-    const QFileInfo fileInfo(m_currentFile.toLocalFile());
-    QStringList cameraParts;
-    if (!m_sourceMetadata.cameraMake.isEmpty())
-        cameraParts.append(m_sourceMetadata.cameraMake);
-    if (!m_sourceMetadata.cameraModel.isEmpty())
-        cameraParts.append(m_sourceMetadata.cameraModel);
-    const QString camera = cameraParts.join(QLatin1Char(' '));
-    const QDateTime date = m_sourceMetadata.captureDate.isValid()
-                               ? m_sourceMetadata.captureDate
-                               : fileInfo.lastModified();
-    const QString dimensions = m_original.isNull()
-                                   ? QString()
-                                   : tr("%1 × %2 px")
-                                         .arg(m_fullSize.width())
-                                         .arg(m_fullSize.height());
-
-    return {
-        {QStringLiteral("name"), fileInfo.fileName()},
-        {QStringLiteral("importDecoder"), m_importProvenance.decoderId},
-        {QStringLiteral("importDecoderVersion"), m_importProvenance.decoderVersion},
-        {QStringLiteral("importColorOrigin"), int(m_importProvenance.colorOrigin)},
-        {QStringLiteral("importSourceProfile"), m_importProvenance.sourceProfile},
-        {QStringLiteral("importWarnings"), m_importWarnings},
-        {QStringLiteral("date"), date.isValid()
-                                     ? QLocale().toString(date, QLocale::ShortFormat)
-                                     : tr("Non renseignée")},
-        {QStringLiteral("location"), m_sourceMetadata.location.isEmpty()
-                                         ? tr("Non renseigné")
-                                         : m_sourceMetadata.location},
-        {QStringLiteral("storage"), fileInfo.absolutePath()},
-        {QStringLiteral("rating"), imageRating() > 0
-                                       ? QString::number(imageRating()) +
-                                             QStringLiteral(" / 5")
-                                       : tr("Non renseignée")},
-        {QStringLiteral("colorLabel"), imageColorLabel().isEmpty()
-                                             ? tr("Aucun")
-                                             : imageColorLabel()},
-        {QStringLiteral("flagged"), imageFlagged()},
-        {QStringLiteral("brand"), camera.isEmpty() ? tr("Non renseignée") : camera},
-        {QStringLiteral("lens"), m_sourceMetadata.lensModel.isEmpty()
-                                     ? tr("Non renseigné")
-                                     : m_sourceMetadata.lensModel},
-        {QStringLiteral("iso"), m_sourceMetadata.iso > 0
-                                    ? QStringLiteral("ISO %1").arg(m_sourceMetadata.iso)
-                                    : QString{}},
-        {QStringLiteral("focalLength"), formatFocalLength(m_sourceMetadata.focalLengthMm)},
-        {QStringLiteral("exposureTime"), formatExposureTime(m_sourceMetadata.exposureSeconds)},
-        {QStringLiteral("format"), m_sourceMetadata.format.toUpper()},
-        {QStringLiteral("dimensions"), dimensions},
-        {QStringLiteral("fileSize"), QLocale().formattedDataSize(fileInfo.size())}
-    };
+    return PhotoInfo::details(photoFacts());
 }
 
 int ImageEditor::imageRating() const

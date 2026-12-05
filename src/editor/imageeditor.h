@@ -16,6 +16,7 @@
 #include "ObjectPicker.h"
 #include "ImageListModel.h"
 #include "PanelHost.h"
+#include "PhotoInfo.h"
 #include "Prefetcher.h"
 #include "RetouchControls.h"
 #include "ToneCurve.h"
@@ -435,6 +436,8 @@ private:
     DecodedImageCache::Entry retainedCurrentEntry() const;
     void commitGeometry(Geometry::Settings next) override;
     bool commitLocalMasks(LocalAdjustments::Masks next) override;
+    // What the interface tells of the open photo.
+    PhotoInfo::Facts photoFacts() const;
     // ImageToolHost: what the object selection and the mask refinement reach.
     bool photoSettled() const override;
     quint64 sourceGeneration() const override { return m_sourceGeneration; }

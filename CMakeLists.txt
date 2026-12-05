@@ -212,6 +212,8 @@ set(IPR_ENGINE_SOURCES
     src/editor/MaskRefiner.cpp
     src/editor/ObjectPicker.h
     src/editor/ObjectPicker.cpp
+    src/editor/PhotoInfo.h
+    src/editor/PhotoInfo.cpp
     src/editor/Prefetcher.h
     src/editor/Prefetcher.cpp
     src/editor/RetouchControls.h
@@ -814,6 +816,8 @@ if(BUILD_TESTING)
     set_tests_properties(prefetcherTests PROPERTIES LABELS "unit;cache" TIMEOUT 60)
     set_tests_properties(imageLoadingTests PROPERTIES LABELS "unit;cache" TIMEOUT 120)
     ipr_add_test(rawSelectionTests tests/raw_selection_test.cpp)
+    ipr_add_test(photoInfoTests tests/photo_info_test.cpp)
+    set_tests_properties(photoInfoTests PROPERTIES LABELS "unit;editor" TIMEOUT 30)
     set_tests_properties(rawSelectionTests PROPERTIES LABELS "unit;raw" TIMEOUT 60)
     set_tests_properties(exportServiceTests PROPERTIES LABELS "unit;export" TIMEOUT 60)
     set_tests_properties(editorBatchTests PROPERTIES LABELS "unit;export;batch" TIMEOUT 180)
