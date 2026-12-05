@@ -26,8 +26,8 @@ ColumnLayout {
             wrapMode: Text.WordWrap
             leftPadding: parent.indicator.width + parent.spacing
         }
-        ToolTip.visible: hovered
-        ToolTip.text: qsTr("Corrige la distorsion et le vignettage lorsque le profil LCP contient ces données.")
+        HelpTip { text: parent.ToolTip.text }
+        ToolTip.text: qsTr("Corrige la distorsion et le vignettage lorsque le profil d’objectif contient ces données.")
     }
     BackendCheckBox {
         objectName: "chromaticAberrationToggle"
@@ -43,8 +43,16 @@ ColumnLayout {
             wrapMode: Text.WordWrap
             leftPadding: parent.indicator.width + parent.spacing
         }
-        ToolTip.visible: hovered
-        ToolTip.text: qsTr("Recalage chromatique latéral rouge/bleu selon le LCP. Ne traite pas les franges longitudinales.")
+        HelpTip { text: parent.ToolTip.text }
+        ToolTip.text: qsTr("Recalage latéral du rouge et du bleu selon le profil d’objectif. Ne traite pas les franges longitudinales.")
+    }
+    PreferenceButton {
+        objectName: "searchLensProfileButton"
+        Layout.fillWidth: true
+        text: qsTr("Rechercher le profil de l’objectif")
+        enabled: root.editor.rawImage && !root.editor.busy
+        onClicked: root.editor.searchLensProfile()
+        HelpTip { text: qsTr("Cherche à nouveau le profil de cette photo dans la source choisie sous Préférences > Objectifs.") }
     }
     SectionNote {
         objectName: "opticalDevelopmentStatusLabel"

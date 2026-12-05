@@ -9,10 +9,14 @@ bool FrameSpool::write(const ipr::Image &image, quint64 &written)
     for (int y = 0; y < image.height(); ++y) {
         if (m_file.write(reinterpret_cast<const char *>(image.row<unsigned char>(y)), rowBytes) != rowBytes)
             return false; // a full disk shows here
-        written += quint64(rowBytes);
     }
+    if (!m_file.flush())   // what the buffer still held: closing would ignore its failure
+        return false;
     m_file.close();
-    return m_file.error() == QFile::NoError && m_file.open(QIODevice::ReadOnly);
+    if (m_file.error() != QFile::NoError || !m_file.open(QIODevice::ReadOnly))
+        return false;
+    written += quint64(image.height()) * quint64(rowBytes);
+    return true;
 }
 
 bool FrameSpool::read(const ipr::Size &size, ipr::Depth depth, int channels, int row, int rows, ipr::Image &band)

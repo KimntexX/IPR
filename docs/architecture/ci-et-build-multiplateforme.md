@@ -97,6 +97,64 @@ ne remplace pas une recette sur les deux systèmes utilisateurs.
 [Plateformes Qt](https://doc.qt.io/qt-6.8/supported-platforms.html),
 [runners GitHub](https://docs.github.com/en/actions/reference/runners/github-hosted-runners).
 
+## Contrôles mémoire — 4 décembre 2026
+
+Le workflow **Memory checks** (`.github/workflows/memory.yml`) construit IPR sous Ubuntu avec deux outils de
+surveillance et lance toute la suite sur `dev` :
+
+- **AddressSanitizer** voit les lectures et écritures hors limites, l'usage d'une mémoire déjà rendue et les fuites ;
+- **UndefinedBehaviorSanitizer** voit les débordements et les conversions sans résultat défini. Les accès aux
+  conteneurs standard sont vérifiés aussi (`_GLIBCXX_ASSERTIONS`).
+
+Une faute arrête le programme et fait échouer le test. En local, sous Linux : `python scripts/ci_memory.py
+--qt-root DOSSIER_QT`. L'option CMake est `IPR_SANITIZERS` ; `ci.py` et les paquets ne la connaissent pas. Les délais des
+tests sont multipliés : par 10 pour leurs attentes (`tests/patience.h`) et pour leur durée maximale (fin de `CMakeLists.txt`). Ce workflow n'est pas une barrière de la
+livraison : vérifier qu'il est vert avant une release.
+
+`damagedFilesTests` abîme au hasard, de façon reproductible, chaque type de fichier qu'IPR lit (DCP, LCP, Lensfun, DNG, TIFF,
+PNG, JPEG, `.ipr`, JSON), puis applique les réglages relus à une image. Un troisième argument règle le nombre de
+fichiers, un quatrième désigne un dossier de vrais fichiers, RAW compris, en lecture seule.
+
+**Résultats du 4 décembre.** Suite entière : aucune faute mémoire, aucune fuite. Plus de 100 000 fichiers abîmés :
+aucune faute mémoire. Ils ont révélé deux autres défauts, corrigés : une photo sans nom de boîtier faisait lire tous les
+profils d'Adobe (58 s, 1,8 s depuis), et un historique abîmé pouvait faire réserver 4 Go.
+
+**Autres outils étudiés.** Trivy compare une liste de composants à celle des failles publiées : il ne teste pas
+la mémoire et ne lit pas les manifestes vcpkg. Ses versions de mars 2026 ont été piégées
+([avis](https://github.com/aquasecurity/trivy/security/advisories/GHSA-69fq-xp46-6x23)). MOABI analyse des exécutables sans leur
+code source, comme service commercial ; IPR a son code, que les outils ci-dessus voient mieux. Pour les composants,
+Dependabot [suit les versions de vcpkg](https://github.blog/changelog/2025-08-12-dependabot-version-updates-now-support-vcpkg/) ;
+pour le code, CodeQL est gratuit sur un dépôt public. Aucun des deux n'est activé à ce jour.
+
+## Changer de version de LibRaw — 5 décembre 2026
+
+L'étalonnage des boîtiers ne vaut que pour la version exacte de LibRaw qui l'a mesuré : changer l'une sans l'autre rend
+les photos sans étalonnage. Pour passer à une nouvelle version :
+
+1. construire la nouvelle LibRaw à côté de l'ancienne, et `decoderParityProbe` avec chacune ;
+2. comparer avec `python tests/compare_decoders.py AVANT.exe APRES.exe DOSSIER…`, sur tout le corpus, puis avec
+   `--calibrations ANCIEN.json NOUVEAU.json` sur quelques dossiers. Toute valeur qui diffère est nommée ;
+3. si rien ne diffère, changer le commit de vcpkg dans `vcpkg.json` et `.github/actions/setup/action.yml`, et
+   `decoder_version` dans `config/raw-normalization.json`. Sinon, l'étalonnage est à revoir, pas à recopier ;
+4. mettre à jour LibRaw dans le vcpkg de chaque poste qui construit IPR.
+
+Une photo déjà retouchée avec l'étalonnage d'IPR prend celui de l'IPR en cours
+(`RawSelection::useCurrentCalibration`) ; un étalonnage choisi par l'utilisateur reste le sien.
+
+**0.22.2 → 0.22.3.** 3 148 fichiers distincts lus (60D, R6 Mark III, R7) et 263 développés : aucune valeur ne diffère
+([lecture](../validation/raw/libraw-0223-parity-v001-20261204T225500Z.json)). 64 photos développées avec l'étalonnage :
+aucun écart ([étalonnage](../validation/raw/libraw-0223-calibrated-parity-v001-20261204T230500Z.json)). 22 fichiers,
+18 DNG et 4 CR2, sont refusés par les deux. Cette version corrige la lecture de CR3 abîmés et la faille CVE-2026-111272 (Nikon).
+Linux et macOS prennent la LibRaw de leur système, sans cette garantie.
+
+## Traductions — 3 décembre 2026
+
+La compilation demande le module `LinguistTools` de Qt (`lupdate`, `lrelease`) :
+les traductions de l'interface ([i18n](../../i18n/README.md)) sont intégrées
+à l'exécutable. Le SDK Qt et Homebrew le fournissent. Les paquets des
+distributions l'ajoutent : `qt6-tools-dev` et `qt6-l10n-tools` sous Debian,
+`qt6-qttools-devel` et `qt6-linguist` sous Fedora, `qt6-tools` sous Arch.
+
 ## Minimum Qt 6.8 effectif — 17 octobre 2026
 
 Décision : [ADR-0016](../decisions/ADR-0016-minimum-qt-6-8.md). L'orientation

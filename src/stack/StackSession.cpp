@@ -1,4 +1,5 @@
 #include "StackSession.h"
+#include "NoiseProfiles.h"
 
 #include "CameraDng.h"
 #include "CameraSignal.h"
@@ -11,6 +12,7 @@
 
 #include "Resize.h"
 
+#include <QDebug>
 #include <QDir>
 #include <QElapsedTimer>
 #include <QFileInfo>
@@ -214,7 +216,7 @@ StackSession::Outcome StackSession::computeHdr(Tasks::Context &context, const QS
     result->hdr = true;
     result->referenceFile = files[referenceIndex];
     // The measured noise laws weigh the frames; without them, a generic sensor's.
-    const std::optional<NoiseLaw::Catalog> catalog = NoiseLaw::loadCatalog(QStringLiteral(":/config/noise-laws.json"), nullptr);
+    const std::optional<NoiseLaw::Catalog> catalog = NoiseProfiles::catalog(nullptr);
     std::vector<ImageMetadata> metadata(size_t(files.size()));
     request.frameCount = int(files.size());
     request.referenceIndex = referenceIndex;
@@ -238,7 +240,7 @@ StackSession::Outcome StackSession::computeHdr(Tasks::Context &context, const QS
         if (shot.exposureSeconds > 0.0 && shot.iso > 0)
             frame.nominalExposure = shot.exposureSeconds * shot.iso / (shot.aperture > 0.0 ? shot.aperture * shot.aperture : 1.0);
         frame.noise = HdrJob::noiseModel(catalog ? &*catalog : nullptr, shot.cameraMake, shot.cameraModel, shot.iso,
-                                         double(shot.normalizationWhiteLevel));
+                                         double(shot.normalizationWhiteLevel), shot.rawMode);
         frame.cameraRgb = std::move(decoded.cameraRgb);
         frame.error = decoded.error;
         return frame;
@@ -333,6 +335,7 @@ StackSession::Outcome StackSession::computePanorama(Tasks::Context &context, con
         frame.focalMm = decoded.metadata.focalLengthMm;
         frame.sensorWidthMm = decoded.metadata.sensorWidthMm;
         frame.lensGeometryCorrected = decoded.metadata.lensGeometryApplied;
+        frame.lensZoom = decoded.metadata.lensZoom;
         frame.cameraRgb = std::move(decoded.cameraRgb);
         return frame;
     };
@@ -423,7 +426,8 @@ void StackSession::finished()
     try {
         outcome = Tasks::takeResult(m_watcher.future());
     } catch (const std::exception &exception) {
-        outcome.error = QString::fromLocal8Bit(exception.what());
+        qWarning().noquote() << "IPR assembly |" << QString::fromLocal8Bit(exception.what());
+        outcome.error = tr("L'assemblage a échoué. Le détail est dans le journal.");
     }
     if (!outcome.result) {
         setStatus(outcome.error.isEmpty() || outcome.cancelled ? tr("Assemblage annulé.")
@@ -562,7 +566,8 @@ void StackSession::exportFinished()
     try {
         written = Tasks::takeResult(m_exportWatcher.future());
     } catch (const std::exception &exception) {
-        written.message = QString::fromLocal8Bit(exception.what());
+        qWarning().noquote() << "IPR assembly export |" << QString::fromLocal8Bit(exception.what());
+        written.message = tr("L'export de l'assemblage a échoué. Le détail est dans le journal.");
     }
     if (written.success)
         m_exportedFile = QUrl::fromLocalFile(written.path);

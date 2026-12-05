@@ -3,7 +3,7 @@ import QtQuick.Controls
 import QtQuick.Layouts
 
 // The Retouch tab: removes what should not be in the photo. Every value goes through the engine
-// (editor.*Retouch*), which answers through editor.retouches; nothing is computed here. A retouch
+// (editor.retouchControls), which answers through its items; nothing is computed here. A retouch
 // never writes to the photo: it is worked out at each render, and can be changed or removed.
 Item {
     id: root
@@ -14,7 +14,8 @@ Item {
     readonly property color textColor: preferences ? preferences.theme.text : "#edf2f8"
     readonly property color secondaryTextColor: preferences ? preferences.theme.secondaryText : "#d7dee8"
 
-    readonly property var retouches: editor.retouches
+    readonly property var controls: editor.retouchControls
+    readonly property var retouches: controls.items
     property int selected: -1
     readonly property var current: selected >= 0 && selected < retouches.length ? retouches[selected] : null
     readonly property bool hasSource: current !== null && current.kind !== "remove"
@@ -33,10 +34,13 @@ Item {
 
     readonly property var kinds: [
         { key: "remove", label: qsTr("Effacer"),
+          help: qsTr("Peignez une zone à effacer et à reconstruire depuis ses alentours."),
           note: qsTr("Peignez ce qui doit disparaître : la zone est inventée à partir de ce qui l'entoure. Convaincant sur un ciel ou une texture régulière, à vérifier ailleurs.") },
         { key: "heal", label: qsTr("Corriger"),
+          help: qsTr("Remplace la texture peinte par celle d’une zone source en préservant les tons de la cible."),
           note: qsTr("Peignez la zone : elle prend la texture d'un autre endroit, à la lumière de ses alentours. Idéal pour une poussière ou un petit défaut.") },
         { key: "clone", label: qsTr("Tampon"),
+          help: qsTr("Copie les pixels d’une autre zone dans la zone peinte."),
           note: qsTr("Peignez la zone à remplacer, puis cliquez sur l'endroit à copier. Le résultat s'applique automatiquement.") }
     ]
     function labelOf(kind) {
@@ -72,7 +76,7 @@ Item {
     }
 
     function addRetouch(kind) {
-        const index = editor.addRetouch(kind)
+        const index = root.controls.add(kind)
         if (index >= 0) {
             selected = index
             placingSource = false
@@ -112,7 +116,7 @@ Item {
     onVisibleChanged: if (!visible && objectPicking) cancelObject()
 
     function removeRetouch(index) {
-        editor.removeRetouch(index)
+        root.controls.remove(index)
         if (selected >= retouches.length)
             selected = retouches.length - 1
     }
@@ -122,14 +126,14 @@ Item {
         if (current === null || placingSource || points.length === 0)
             return
         const chooseSource = hasSource && !hasPaintedZone
-        editor.addRetouchStroke(selected, points, brushSize, brushFeather)
+        root.controls.addStroke(selected, points, brushSize, brushFeather)
         if (chooseSource && hasPaintedZone)
             placingSource = true
     }
 
     function applyShape(values) {
         if (hasSource && hasPaintedZone && values.center !== undefined) {
-            editor.setRetouchSource(selected, values.center[0] - current.centerX, values.center[1] - current.centerY)
+            root.controls.setSource(selected, values.center[0] - current.centerX, values.center[1] - current.centerY)
             placingSource = false
         }
     }
@@ -154,8 +158,8 @@ Item {
 
     // The zone shows only while this tab is open, and on demand.
     Binding {
-        target: root.editor
-        property: "retouchOverlay"
+        target: root.controls
+        property: "overlay"
         value: root.visible && zoneCheck.checked ? root.selected : -1
     }
 
@@ -214,6 +218,7 @@ Item {
                     PreferenceButton {
                         required property var modelData
                         objectName: "retouchNew_" + modelData.key
+                        HelpTip { text: modelData.help }
                         Layout.fillWidth: true
                         Layout.preferredWidth: 1
                         text: modelData.label
@@ -237,6 +242,7 @@ Item {
                 Repeater {
                     model: root.kinds
                     PreferenceButton {
+                        HelpTip { text: qsTr("Délimite au clic l’objet qui servira de zone à cette retouche.") }
                         required property var modelData
                         objectName: "retouchObject_" + modelData.key
                         Layout.fillWidth: true
@@ -266,6 +272,7 @@ Item {
                     Layout.fillWidth: true
                     spacing: 4
                     PreferenceButton {
+                        HelpTip { text: qsTr("Confirme la zone de l’objet et lance la retouche choisie.") }
                         objectName: "retouchObjectApply"
                         Layout.fillWidth: true
                         visible: root.objectPicking
@@ -274,6 +281,7 @@ Item {
                         onClicked: root.validateObject()
                     }
                     PreferenceButton {
+                        HelpTip { text: qsTr("Retire le dernier clic donné à l’IA et recalcule la zone.") }
                         objectName: "retouchObjectUndo"
                         Layout.fillWidth: true
                         visible: root.objectPicking
@@ -282,6 +290,7 @@ Item {
                         onClicked: root.undoObjectClick()
                     }
                     PreferenceButton {
+                        HelpTip { text: qsTr("Abandonne la proposition d’objet en cours.") }
                         objectName: "retouchObjectCancel"
                         Layout.fillWidth: true
                         text: root.objectPicking ? qsTr("Annuler") : qsTr("Fermer")
@@ -302,13 +311,15 @@ Item {
                     Layout.fillWidth: true
                     spacing: 4
                     PreferenceCheckBox {
+                        HelpTip { text: qsTr("Applique ou suspend cette retouche.") }
                         objectName: "retouchVisible_" + retouchRow.index
                         textColor: root.textColor
                         checked: retouchRow.modelData.visible
-                        onToggled: root.editor.setRetouchVisible(retouchRow.index, checked)
+                        onToggled: root.controls.setVisible(retouchRow.index, checked)
                         Accessible.name: qsTr("Afficher la retouche %1").arg(retouchRow.index + 1)
                     }
                     PreferenceButton {
+                        HelpTip { text: qsTr("Sélectionne la retouche pour déplacer sa source ou ajuster sa zone.") }
                         objectName: "retouchSelect_" + retouchRow.index
                         Layout.fillWidth: true
                         Layout.minimumWidth: 0
@@ -321,7 +332,7 @@ Item {
                         text: "✕"
                         Layout.preferredWidth: 30
                         Accessible.name: qsTr("Supprimer la retouche %1").arg(retouchRow.index + 1)
-                        ToolTip.visible: hovered
+                        HelpTip { text: parent.ToolTip.text }
                         ToolTip.text: qsTr("Supprimer")
                         hoverEnabled: true
                         onClicked: root.removeRetouch(retouchRow.index)
@@ -348,18 +359,19 @@ Item {
                     text: qsTr("L'objet de cette retouche est introuvable dans le dossier .ipr-data de la photo : la retouche est ignorée.")
                 }
                 AdjustmentControl {
+                    helpText: qsTr("Étend la retouche autour de l’objet pour inclure ses bords.")
                     objectName: "retouchObjectMargin"
                     visible: root.current !== null && root.current.object === true
                     textColor: root.textColor
                     secondaryTextColor: root.secondaryTextColor
                     label: qsTr("Marge autour de l'objet (%)")
-                    valueText: value.toFixed(1)
+                    valueText: Number(value).toLocaleString(Qt.locale(), "f", 1)
                     maximumValue: 5
                     resetValue: 0.3
                     increment: 0.1
                     value: root.current && root.current.objectMargin !== undefined ? root.current.objectMargin * 100 : 0.3
                     adjustmentEnabled: root.current !== null
-                    onValueEdited: if (!root.syncing) root.editor.setRetouchObjectMargin(root.selected, value / 100)
+                    onValueEdited: if (!root.syncing) root.controls.setObjectMargin(root.selected, value / 100)
                 }
                 SectionNote {
                     objectName: "retouchStep"
@@ -371,6 +383,7 @@ Item {
                             : qsTr("Résultat appliqué. Peignez pour compléter la cible, choisissez une autre source ou cliquez sur Terminer.")
                 }
                 PreferenceCheckBox {
+                    HelpTip { text: qsTr("Montre la zone où la retouche s’applique.") }
                     id: zoneCheck
                     objectName: "retouchShowZone"
                     Layout.fillWidth: true
@@ -381,6 +394,7 @@ Item {
                     Layout.fillWidth: true
                     visible: root.hasSource
                     PreferenceButton {
+                        HelpTip { text: qsTr("Active le pinceau pour peindre la zone à remplacer.") }
                         objectName: "retouchPaintTarget"
                         Layout.fillWidth: true
                         text: qsTr("Peindre la cible")
@@ -388,6 +402,7 @@ Item {
                         onClicked: root.placingSource = false
                     }
                     PreferenceButton {
+                        HelpTip { text: qsTr("Permet de cliquer dans la photo pour choisir les pixels à copier ou à adapter.") }
                         objectName: "retouchPlaceSource"
                         Layout.fillWidth: true
                         text: qsTr("Choisir la source")
@@ -397,11 +412,12 @@ Item {
                     }
                 }
                 AdjustmentControl {
+                    helpText: qsTr("Ajuste le diamètre du pinceau de retouche.")
                     objectName: "retouchBrushSize"
                     textColor: root.textColor
                     secondaryTextColor: root.secondaryTextColor
                     label: qsTr("Taille (%)")
-                    valueText: value.toFixed(1)
+                    valueText: Number(value).toLocaleString(Qt.locale(), "f", 1)
                     minimumValue: 0.1
                     maximumValue: 20
                     resetValue: 3
@@ -411,6 +427,7 @@ Item {
                     onValueEdited: root.brushSize = value / 100
                 }
                 AdjustmentControl {
+                    helpText: qsTr("Adoucit le bord du prochain coup de pinceau pour fondre la retouche.")
                     objectName: "retouchBrushFeather"
                     textColor: root.textColor
                     secondaryTextColor: root.secondaryTextColor
@@ -423,6 +440,7 @@ Item {
                     onValueEdited: root.brushFeather = value / 100
                 }
                 AdjustmentControl {
+                    helpText: qsTr("Dose la retouche et la part de la photo d’origine visible dans la zone.")
                     id: opacityControl
                     objectName: "retouchOpacity"
                     textColor: root.textColor
@@ -432,9 +450,10 @@ Item {
                     maximumValue: 100
                     resetValue: 100
                     adjustmentEnabled: root.current !== null
-                    onValueEdited: if (!root.syncing) root.editor.setRetouchOpacity(root.selected, value / 100)
+                    onValueEdited: if (!root.syncing) root.controls.setOpacity(root.selected, value / 100)
                 }
                 PreferenceButton {
+                    HelpTip { text: qsTr("Quitte l’outil actif et conserve la retouche.") }
                     objectName: "retouchFinish"
                     Layout.fillWidth: true
                     text: qsTr("Terminer")

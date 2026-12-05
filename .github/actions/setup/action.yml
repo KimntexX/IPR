@@ -63,7 +63,7 @@ runs:
       uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       with:
         repository: microsoft/vcpkg
-        ref: e456309491fd875487bf02b8a0dca76c1b1b00cc
+        ref: cace6cfeb7168ac586733cccf589d1d0f3337ca0
         path: build-tools/vcpkg
         persist-credentials: false
     - if: runner.os == 'Windows'

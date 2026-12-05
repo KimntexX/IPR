@@ -8,6 +8,7 @@
 #include "PreparedProfileCache.h"
 #include "Types.h"
 
+#include <functional>
 #include <optional>
 
 namespace CameraProfileEngine {
@@ -110,8 +111,14 @@ struct LcpApplied
     bool geometry = false;
     bool vignetting = false;
     bool chromaticAberration = false;
+    // The enlargement that fills the frame after a pincushion correction; 1 otherwise.
+    double zoom = 1.0;
 };
 
+// Where Lightroom, Camera Raw and DNG Converter keep their profiles, whether there or not; empty
+// where they do not exist.
+QString adobeProfileDirectory();
+bool adobeLensProfilesInstalled();
 QStringList defaultProfileDirectories();
 PreparedProfileCache::Statistics preparedProfileCacheStats();
 void configurePreparedProfileCache(quint64 budgetBytes, int entryLimit = 16);
@@ -128,12 +135,24 @@ DcpCameraData dcpCameraData(const QString &path);
 
 bool dcpMatchesCamera(const QString &path, const QString &cameraMake,
                        const QString &cameraModel);
+// One of IPR's own base styles (scripts/build_ipr_profiles.py), by the name it gives itself.
+bool isIprProfile(const QString &path);
+// The latest version Adobe publishes beside a lens profile ("… Z) v2 - RAW.lcp" beside
+// "… Z) - RAW.lcp"), in the same folder; empty when the profile is the latest.
+QString laterLcpVersion(const QString &path);
 bool lcpMatchesLens(const QString &path, const QString &cameraMake,
                     const QString &cameraModel, const QString &lensMake,
                     const QString &lensModel);
+// The DCP and LCP of a camera and lens. The first search of a pair reads the whole
+// profile folder; `cancelled` stops it (an empty, uncached selection is returned).
 Selection findProfiles(const QString &cameraMake, const QString &cameraModel,
                        const QString &lensMake, const QString &lensModel,
-                       const QStringList &profileDirectories = {});
+                       const QStringList &profileDirectories = {},
+                       const std::function<bool()> &cancelled = {});
+// Searches again from now on: profiles were installed, or the user asks for it.
+void forgetSelections();
+// The same for the lists of camera profiles alone: one was added or removed.
+void forgetDcpProfiles();
 // Camera RGB input -> linear Rec.2020 D65 output (unbounded float).
 // renderFromCameraSignal returns this same master domain.
 bool applyDcp(const QString &fileName, ipr::Image &cameraRgb,

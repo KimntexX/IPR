@@ -225,3 +225,74 @@ sans mélanger ce chantier aux modifications non validées de `patch_raw_bench`.
 
 Ces références ne décident ni de la licence d'IPR ni de l'incorporation de code
 tiers. Vérifier licences et attribution avant toute réutilisation concrète.
+
+## 8. Qualification de la définition (#76)
+
+### Mesures et contrôles
+
+1. Utiliser les mêmes prises et le même domaine photométrique linéaire.
+   Verrouiller le traitement photographique, les gains et les dimensions
+   de la référence. Déclarer la meilleure vue parmi la série sur le
+   critère principal, MTF50 ou FWHM, avant de calculer les variantes de
+   pile. Conserver l'ensemble des mesures par vue et le nom de celle retenue.
+2. Rejouer la pile actuelle avec `iprStackAudit` et son DNG linéaire.
+   Pour préparer les entrées NumPy du banc, lire le RAW témoin et le DNG
+   par `working-rgb` du serveur de rendu en Rec.2020 linéaire. Mettre la
+   meilleure vue, la pile et le candidat sur la même grille de référence,
+   avec origine et recadrage communs. Documenter le coût du recalage et,
+   s'il rééchantillonne la vue seule, mesurer aussi sa définition avant
+   recalage sur une zone correspondante. Conserver les cartes de poids.
+3. Figer les zones `[x,y,largeur,hauteur]` en pixels natifs. Pour un bord
+   incliné contrasté et non saturé, relever MTF50 en cycles par pixel natif,
+   dépassements de part et d'autre du bord et décalage R/G et B/G. Pour le
+   ciel, relever la FWHM des grand et petit axes d'au moins cinq étoiles
+   isolées sans saturation, en pixels natifs. Sur la Lune, observer aussi
+   plusieurs reliefs du terminateur et le limbe. Un limbe trop irrégulier
+   reste un témoin visuel.
+4. Sur une zone uniforme, reporter le bruit résiduel après retrait d'un
+   plan et l'écart maximal des moyennes groupées par phase de la grille
+   Bayer, en luminance et par canal. Pour le ×2, comparer aussi le bruit
+   après réduction par moyennes 2 × 2. Contrôler à l'œil les trames, halos,
+   franges, détails doubles et zones mal couvertes à un cadrage et un
+   grossissement communs. Évaluer le renforcement final comme un état
+   supplémentaire pour distinguer l'amélioration de définition d'un halo.
+
+Le [banc](../../tests/stack_detail_audit.py) prend un manifeste JSON et un
+chemin de preuve. Le manifeste fournit `source_revision`, `acquisition`,
+`best_single`, `current_stack` et éventuellement `candidate`. Chaque
+état indique `linear_npy`, `scale` et, si disponible, `weight_npy`.
+`regions` contient des listes `edges` (rectangle et droite
+`[x0,y0,nx,ny]`), `stars` (rectangle et niveau de saturation facultatif)
+et `flats` (rectangle). Les tableaux sont gris ou RGB Rec.2020 linéaire.
+La preuve enregistre les empreintes des entrées, la version de NumPy,
+les zones et chaque mesure.
+
+Le calcul sur bord incliné suit le principe ESF → LSF → MTF. [Présentation technique de la méthode](https://library.imaging.org/admin/apis/public/api/ist/website/downloadArticle/ei/34/9/IQSP-357#page=1).
+
+Pour la pile actuelle, le [banc sur rafales réelles](../../tests/stack_detail_from_audit.py)
+lit le JSON et le DNG générés par `iprStackAudit`, ainsi que les RAW
+d'origine. Fournir un petit JSON avec deux extrémités d'un segment
+`edge` et un rectangle `flat`, en coordonnées du DNG de la pile.
+Le banc transforme ces zones vers chaque RAW et mesure le bord sur
+ses pixels natifs. Il retient la MTF50 maximale avant la mesure de la
+pile et conserve les valeurs de toutes les prises dans la preuve.
+
+### Prises de vues pour le R6 Mark III et le 60D
+
+Utiliser le RAW plein capteur du boîtier, dans des dossiers distincts.
+Fixer exposition, ISO, ouverture, focale et mise au point manuelle pendant
+une série. Conserver toutes les prises originales, l'ordre et les informations
+sur l'objectif et le support. Les copies d'un même fichier n'apportent aucune
+phase de capteur supplémentaire.
+
+| Série, pour chaque boîtier | Premier lot | Ce qu'elle vérifie |
+| --- | --- | --- |
+| Trépied, mire ou bord oblique, appareil immobile | 16 vues. Bord net légèrement incliné, texture fine et une plage mate uniforme. Ajouter si possible une seconde série avec de légers déplacements irréguliers du cadrage. | Antibruit à phases quasi identiques, puis gain possible avec des décalages mesurables. |
+| Main levée, scène nocturne fixe | 24 à 32 vues en rafale, détail fin et lignes sur un plan dominant. Garder une plage uniforme et des lumières ponctuelles. | Phases naturelles, flou de bougé, parallaxe, poids de netteté. |
+| Champ d'étoiles, sur trépied | 24 à 48 vues. Poses assez courtes pour garder des étoiles rondes à la focale utilisée. En suivi motorisé, faire une série avec légers décalages réguliers de cadrage si possible. | FWHM, répartition des phases, qualité de registration et trame. |
+| Lune, sur trépied | 32 à 64 vues à vitesse courte avec détails visibles au terminateur et hautes lumières non saturées. Garder la série existante si disponible, indiquer les changements de cadrage. | Choix des meilleures vues, turbulence, gain de détail et halos. |
+
+Commencer avec une série par configuration sur chaque boîtier. Si les
+déplacements couvrent mal la grille ×2, prévoir un second lot indépendant
+avec plus de diversité. Le [rapport d'empilement](../validation/analyses/analyse-empilement.md)
+garde les résultats par série et les échecs de couverture.

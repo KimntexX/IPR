@@ -9,8 +9,11 @@
 #include <QFile>
 #include <QFileInfo>
 #include <QSaveFile>
+#include <QStringList>
+#include <QtEndian>
 
 #include <algorithm>
+#include <cstdlib>
 
 namespace Sidecar {
 namespace {
@@ -25,12 +28,43 @@ constexpr qint64 MaxBytes = 16 * 1024 * 1024;
 struct Identity
 {
     qint64 size = -1;
-    qint64 modified = -1;
+    qint64 modified = -1;       // milliseconds since the epoch
+    bool knownBySize = false;   // a compressed raw file: its size changes with the picture
 };
 
 Identity identityOf(const QFileInfo &source)
 {
-    return {source.size(), source.lastModified().toMSecsSinceEpoch()};
+    // Canon always compresses them. Other makers also write raw files of a fixed size, the same for
+    // two pictures: those go by their date.
+    static const QStringList compressedRaw{QStringLiteral("cr2"), QStringLiteral("cr3")};
+    return {source.size(), source.lastModified().toMSecsSinceEpoch(), compressedRaw.contains(source.suffix().toLower())};
+}
+
+// Whether a sidecar saved for `size` and `modified` is this photo's. A compressed raw file keeps its
+// edits when its date changes, by a copy for instance: no program changes its pixels, and another
+// picture has another size. Another file may have been exported again under its name: its date must
+// hold, but for the clock. Memory cards and many USB disks round it to two seconds and record the local
+// time: at a change of season, or in another time zone, the same date reads some quarters of an hour away.
+bool belongsTo(const Identity &photo, qint64 size, qint64 modified)
+{
+    if (size != photo.size)
+        return false;
+    if (photo.knownBySize)
+        return true;
+    constexpr qint64 quarter = 15 * 60 * 1000, resolution = 2000, furthest = 26 * 4 * quarter;
+    const qint64 gap = std::abs(modified - photo.modified);
+    const qint64 rest = gap % quarter;
+    return gap <= furthest + resolution && std::min(rest, quarter - rest) <= resolution;
+}
+
+// What qCompress wrote first, and qUncompress allocates on its word: a damaged one could ask for 4 GB. A
+// file made on purpose to swell while it is unpacked is not stopped here.
+// A hundred steps of the largest recipe hold in a few megabytes.
+constexpr quint32 LargestHistory = 128 * 1024 * 1024;
+
+quint32 unpackedSize(const QByteArray &packed)
+{
+    return packed.size() < 4 ? 0 : qFromBigEndian<quint32>(packed.constData());
 }
 
 std::optional<Document> readCbor(const QByteArray &bytes, const Identity &photo)
@@ -45,8 +79,8 @@ std::optional<Document> readCbor(const QByteArray &bytes, const Identity &photo)
     const QCborMap header = map.value(QStringLiteral("ipr")).toMap();
     const QCborMap identity = header.value(QStringLiteral("photo")).toMap();
     const qint64 format = header.value(QStringLiteral("format")).toInteger(-1);
-    if (format < 1 || identity.value(QStringLiteral("size")).toInteger(-2) != photo.size ||
-        identity.value(QStringLiteral("modified")).toInteger(-2) != photo.modified)
+    if (format < 1 || !belongsTo(photo, identity.value(QStringLiteral("size")).toInteger(-2),
+                                 identity.value(QStringLiteral("modified")).toInteger(-2)))
         return std::nullopt;
     Document document;
     document.format = format > FormatVersion ? Format::Newer
@@ -57,8 +91,8 @@ std::optional<Document> readCbor(const QByteArray &bytes, const Identity &photo)
     RecipeCodec::decodeRaw(map.value(QStringLiteral("raw")).toMap(), document.raw);
     // The history is secondary: a damaged one is dropped, the recipe still opens.
     const QCborValue history = map.value(QStringLiteral("history"));
-    if (history.isByteArray()) {
-        const QCborValue steps = QCborValue::fromCbor(qUncompress(history.toByteArray()));
+    if (const QByteArray packed = history.toByteArray(); !packed.isEmpty() && unpackedSize(packed) <= LargestHistory) {
+        const QCborValue steps = QCborValue::fromCbor(qUncompress(packed));
         if (auto restored = EditHistory::fromCbor(steps.toMap()))
             document.history = std::move(*restored);
     }
@@ -83,8 +117,7 @@ std::optional<Document> readBinary(const QByteArray &bytes, const Identity &phot
     qint64 sourceSize = -1;
     qint64 sourceModified = -1;
     stream >> magic >> version >> sourceSize >> sourceModified;
-    if (magic != BinaryMagic || version < 1 || version > 9 || sourceSize != photo.size ||
-        sourceModified != photo.modified)
+    if (magic != BinaryMagic || version < 1 || version > 9 || !belongsTo(photo, sourceSize, sourceModified))
         return std::nullopt;
 
     Document document;

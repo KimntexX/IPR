@@ -18,11 +18,16 @@ cmake/
 config/ipr-ui.ini
 config/raw-normalization.json
 config/noise-laws.json
+config/lensfun-database.json
+# Interface translations, built into the application (P5)
+i18n/
 packaging/
 licenses/
 # Public profile index and empty folders only, never DCP or LCP files
 profiles/index.json
-profiles/dcp/.gitkeep
+profiles/dcp/
+scripts/build_ipr_profiles.py
+scripts/pin_lensfun.py
 profiles/lcp/.gitkeep
 # Production code (the analysis tools of src/tools stay on dev)
 src/README.md
@@ -94,8 +99,11 @@ scripts/audit_camera_levels.py
 scripts/audit_translations.py
 scripts/build_highlights_references.py
 scripts/build_noise_laws.py
+scripts/background_job.py
+scripts/validate_noise_contribution.py
 scripts/build_mixer_model.py
 scripts/build_vibrance_model.py
+scripts/ci_memory.py
 scripts/ci_scope.py
 scripts/cleanup-analysed-lighting.ps1
 scripts/compare_lumieres_visual.py

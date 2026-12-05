@@ -1,19 +1,39 @@
-% translation-source: docs/user/latex/chapters/14-preferences.tex; sha256: 3f3bf1410806eecfe6057b8598cd3c1d21193c3dbe336d576d0170b216f54920
+% translation-source: docs/user/latex/chapters/14-preferences.tex; sha256: 0eb8b0458d81aa4c79918f3b67e498cd0c25ec5b76d24c7201ff8f125702895e
 \chapter{Preferences and layout}
 \section{Open preferences}
-Use \emph{Preferences} or \touche{Ctrl + comma}. The three tabs are
-\emph{Interface}, \emph{Appearance} and \emph{Advanced · RAW}.
+In \emph{Preferences}, choose \emph{Interface and RAW Development…}
+or press the default shortcut, \touche{Ctrl + comma}. The tabs are
+\emph{Interface}, \emph{Appearance}, \emph{Advanced RAW}, and \emph{Shortcuts}.
 Interface preferences are distinct from each photo's edits.
 
 \section{Interface}
-Show or hide Information, Histogram and Filmstrip; choose Adjustments width
-(260--360 px) and information text size(10--20 px). The same panels can be
+Show or hide Image Info, Histogram, and Filmstrip. Choose the Settings
+panel width (260--360 px) and Info text size (10--20 px). The same panels can be
 hidden from the View menu.
 
-Handles between side panels and the image view resize Information(210--300 px)
-and Adjustments. The handle above the filmstrip sets its height(100--260 px).
+Handles between the side panels and the image view resize Info (210--300 px)
+and Settings. The handle above the filmstrip sets its height (100--260 px).
 Drag, or focus a handle and use arrow keys in 10 px increments.
 Double-click restores the usual size. Dimensions are stored in the INI file.
+
+\section{Language and help tips}
+In the \emph{Interface} tab, choose \emph{Language}, then select French,
+English, or the system language. IPR uses English when the system has no
+supported language. The interface updates immediately. Messages and
+numbers that are already visible change language the next time they update.
+
+Help tips are on by default. Rest the pointer on a button, slider, or
+checkbox for two seconds to see what it does. Moving the pointer closes
+the tip. Histogram values and processing information may appear as soon
+as you move the pointer over them.
+
+To turn off help tips, clear \emph{Show Help Tips After 2 Seconds} in
+the \emph{Interface} tab. Camera noise qualification has a separate
+entry in the \emph{Preferences} menu (section~\ref{sect:qualifier-bruit}).
+
+\section{Lenses}
+The \emph{Lenses} tab chooses the source of the lens corrections and installs the
+missing databases (section~\ref{sect:source-objectifs}).
 
 \section{Appearance}
 Available palettes are Burgundy, Off-white, Matte black, Navy blue and Current
@@ -25,12 +45,22 @@ backgrounds use gradients.
 influence of colored surroundings. The interface palette does not change
 exported pixels and is not an ICC display profile.}
 
-\section{Advanced · RAW}
+\section{Advanced RAW}
 This tab exposes calibration for the open image, its manifest and profile/
 calibration reset. This last button differs from \emph{Reset adjustments},
 which restores edit references but does not automatically erase every RAW
 development choice. General reset is also available with
 \touche{Ctrl + Shift + R} and requires confirmation for the open photo.
+
+\section{Customize keyboard shortcuts}
+\label{sect:preferences-raccourcis}
+In \emph{Shortcuts}, click a command’s shortcut and press the keys you want
+to assign. Press \touche{Esc} to cancel. If the combination is in use, IPR
+shows the command it is assigned to.
+
+Use the cross button to clear the shortcut. Use the reset arrow to restore
+its default if it is available. IPR saves changes in preferences.
+Chapter~\ref{chap:raccourcis} lists the default shortcuts.
 
 \section{Persistence and adjustment state}
 Expanded sections, dimensions, colors and some interface choices are remembered.
@@ -40,4 +70,3 @@ a backup of the file.
 A bold numeric-control name and a dot on its section indicate a difference
 from its reset value. This does not yet cover all curves, checkboxes and
 recipes; it is not a comprehensive saved/unsaved indicator.
-Extended-hover explanatory tooltips remain planned for beta.

@@ -6,6 +6,7 @@
 #include <QCborValue>
 #include <QCoreApplication>
 #include <QDataStream>
+#include <QDateTime>
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
@@ -78,6 +79,47 @@ bool writeVersion9(const QString &source)
     stream << qint32(1) << 0.3 << 0.5 << 0.4 << qint32(-20) << qint32(10) << qint32(5) << qint32(0) << qint32(60);
     return stream.status() == QDataStream::Ok;
 }
+
+// Files written by the code of their time (5004e4c for version 7, 8081a25 for version 8), of a photo
+// of 1000 bytes: what an alpha left on a disk, not what this test believes it left.
+bool convertsHistoricalFile(const QDir &folder, int version)
+{
+    const QString source = folder.filePath(QStringLiteral("historical-%1.CR3").arg(version));
+    QFile photo(source);
+    if (!photo.open(QIODevice::WriteOnly) || !photo.resize(1000)) return false;
+    photo.close();
+    if (!photo.open(QIODevice::ReadWrite) ||
+        !photo.setFileTime(QDateTime::fromMSecsSinceEpoch(1761480000000), QFileDevice::FileModificationTime)) return false;
+    photo.close();
+    if (!QFile::copy(QStringLiteral(IPR_FIXTURES "/sidecar-v%1.ipr").arg(version), Sidecar::path(source))) return false;
+    QFile::setPermissions(Sidecar::path(source), QFile::ReadOwner | QFile::WriteOwner);
+
+    const auto holds = [version](const Sidecar::Document &d) {
+        const auto &s = d.settings;
+        bool mixer = true;
+        for (int i = 0; i < 8; ++i)
+            mixer = mixer && s.mixerHue[size_t(i)] == i + 1 && s.mixerSaturation[size_t(i)] == -i - 2 && s.mixerLuminance[size_t(i)] == 3 * i;
+        bool grading = s.gradingBlending == 62 && s.gradingBalance == -14;
+        for (int i = 0; i < 4; ++i) {   // the global wheel and the luminances come with version 8
+            grading = grading && s.gradingHue[size_t(i)] == (version == 8 || i < 3 ? 30 + 60 * i : 0) &&
+                      s.gradingSaturation[size_t(i)] == (version == 8 || i < 3 ? 8 + i : 0) &&
+                      s.gradingLuminance[size_t(i)] == (version == 8 ? 5 - 4 * i : 0);
+        }
+        return s.brightness == 0.35f && s.contrast == 18 && s.shadows == 42 && s.blacks == -7 && s.highlights == -63 && s.whites == 11 &&
+               s.temperature == 5450 && s.tint == 6 && s.vibrance == 14 && s.saturation == -3 && s.texture == 21 && s.clarity == 9 &&
+               s.dehaze == 5 && s.grain == 2 && s.denoiseLuminance == 25 && s.denoiseChrominance == 31 && s.sharpeningAmount == 48 &&
+               s.sharpeningRadius == 1.25f && s.sharpeningMasking == 17 && mixer && grading && !s.automaticWhiteBalance &&
+               s.toneCurves[ToneCurve::Luminance].size() == 3 && s.toneCurves[ToneCurve::Luminance][1].y == 0.55f &&
+               s.pointColor.count == 0 && s.localMasks.empty() && s.retouches.empty() &&
+               d.metadata.rating == 4 && d.metadata.colorLabel == QStringLiteral("blue") && d.metadata.flagged &&
+               d.raw.profile == QStringLiteral("profiles/Camera Standard \u00e9.dcp") && d.raw.lensProfile == QStringLiteral("profiles/lens.lcp") &&
+               d.raw.lensProfileResolved && d.raw.lensCorrectionEnabled && !d.raw.chromaticAberrationEnabled;
+    };
+    const auto older = Sidecar::read(source);
+    if (!older || older->format != Sidecar::Format::Older || !holds(*older) || !Sidecar::write(source, *older)) return false;
+    const auto current = Sidecar::read(source);
+    return current && current->format == Sidecar::Format::Current && holds(*current);
+}
 }
 
 int main(int argc, char **argv)
@@ -99,6 +141,32 @@ int main(int argc, char **argv)
             std::cout << '\n';
         }
         return 0;
+    }
+    {
+        // The packed history says itself how large it is: a damaged one that asks for 4 GB is dropped, and
+        // the recipe still opens.
+        QTemporaryDir folder;
+        const QString photo = folder.filePath(QStringLiteral("photo.cr3"));
+        QFile file(photo);
+        Sidecar::Document document;
+        document.settings.temperature = 4800;
+        document.history.reset(RecipeCodec::encodeRecipe({}, {}));
+        document.history.record(RecipeCodec::encodeRecipe(document.settings, {}));
+        if (!check(file.open(QIODevice::WriteOnly) && file.write("photo") == 5 && file.flush() && Sidecar::write(photo, document), "a sidecar with a history")) return 1;
+        QFile sidecar(Sidecar::path(photo));
+        if (!check(sidecar.open(QIODevice::ReadOnly), "it is there")) return 1;
+        const QByteArray bytes = sidecar.readAll();
+        sidecar.close();
+        QCborValue value = QCborValue::fromCbor(bytes);
+        const QByteArray packed = (value.isTag() ? value.taggedValue() : value).toMap().value(QStringLiteral("history")).toByteArray();
+        QByteArray swollen = packed, damaged = bytes;
+        swollen.replace(0, 4, QByteArray(4, char(0xff)));
+        damaged.replace(packed, swollen);
+        const auto whole = Sidecar::read(photo);
+        if (!check(packed.size() > 4 && damaged != bytes && whole && whole->history.size() == 2, "the whole one is read")) return 1;
+        if (!check(sidecar.open(QIODevice::WriteOnly) && sidecar.write(damaged) == damaged.size() && sidecar.flush(), "damaged")) return 1;
+        const auto kept = Sidecar::read(photo);
+        if (!check(kept && kept->settings.temperature == 4800 && kept->history.isEmpty(), "the recipe opens without its history")) return 1;
     }
     {
         EditRecipe::Settings cones;
@@ -369,6 +437,14 @@ int main(int argc, char **argv)
                    "a newer sidecar is never overwritten")) return 1;
     }
 
+    {
+        QTemporaryDir historical;
+        for (const int version : {7, 8})
+            if (!check(historical.isValid() && convertsHistoricalFile(QDir(historical.path()), version),
+                       version == 7 ? "a file written by version 7 is converted" : "a file written by version 8 is converted"))
+                return 1;
+    }
+
     // A former binary sidecar is converted in memory, then rewritten at the current format.
     {
         if (!check(writeVersion9(source), "version 9 sidecar written")) return 1;
@@ -457,6 +533,47 @@ int main(int argc, char **argv)
     // A sidecar belongs to one state of its photo.
     if (!check(Sidecar::write(source, {}) && writeBytes(source, "changed") && !Sidecar::read(source),
                "a sidecar of another version of the photo is ignored")) return 1;
+    // The date of the same photo may shift: a change of season on a memory card, a copy of a raw file.
+    {
+        const QDateTime taken = QDateTime::fromMSecsSinceEpoch(1761480000000);
+        const auto dated = [](const QString &path, const QDateTime &date) {
+            QFile file(path);
+            return file.open(QIODevice::ReadWrite) && file.setFileTime(date, QFileDevice::FileModificationTime);
+        };
+        Sidecar::Document edited;
+        edited.settings.contrast = 33;
+        const QString raw = QDir(directory.path()).filePath(QStringLiteral("clock.CR3"));
+        const QString tiff = QDir(directory.path()).filePath(QStringLiteral("clock.tif"));
+        for (const QString &photo : {raw, tiff})
+            if (!check(writeBytes(photo, "photo") && dated(photo, taken) && Sidecar::write(photo, edited), "dated photo written")) return 1;
+        const auto keeps = [](const QString &photo) {
+            const auto found = Sidecar::read(photo);
+            return found && found->settings.contrast == 33;
+        };
+        const QString fixedSize = QDir(directory.path()).filePath(QStringLiteral("clock.ARW"));   // may be uncompressed
+        if (!check(writeBytes(fixedSize, "photo") && dated(fixedSize, taken) && Sidecar::write(fixedSize, edited), "dated ARW written")) return 1;
+        for (const qint64 seconds : {1, 2, 3600, -3600, 3601, 19800, -86400}) {   // roundings, an hour, India, a day
+            if (!check(dated(fixedSize, taken.addSecs(seconds)) && keeps(fixedSize), "a shift of the clock keeps any raw file's edits")) return 1;
+            if (!check(dated(raw, taken.addSecs(seconds)) && dated(tiff, taken.addSecs(seconds)) && keeps(raw) && keeps(tiff),
+                       "a shift of the clock keeps the edits")) return 1;
+        }
+        for (const qint64 seconds : {10, 400, 1234567}) {
+            if (!check(dated(raw, taken.addSecs(seconds)) && keeps(raw), "a raw file copied with another date keeps its edits")) return 1;
+            if (!check(dated(tiff, taken.addSecs(seconds)) && !keeps(tiff), "a picture exported again does not take the former edits")) return 1;
+            if (!check(dated(fixedSize, taken.addSecs(seconds)) && !keeps(fixedSize),
+                       "another picture of a fixed-size raw format does not take the former edits")) return 1;
+        }
+        // Saved again, the recipe takes the new date.
+        if (!check(dated(raw, taken.addSecs(3600)) && Sidecar::write(raw, *Sidecar::read(raw)) && keeps(raw), "shifted recipe saved again")) return 1;
+        // A newer file stays protected through the shift too.
+        QCborMap map = documentOf(tiff);
+        QCborMap header = map.value(QStringLiteral("ipr")).toMap();
+        header.insert(QStringLiteral("format"), Sidecar::FormatVersion + 1);
+        map.insert(QStringLiteral("ipr"), header);
+        if (!check(writeDocument(tiff, map) && dated(tiff, taken.addSecs(3600)) && !Sidecar::write(tiff, edited),
+                   "a newer recipe is not overwritten after a shift of the clock")) return 1;
+        if (!check(writeBytes(raw, "another photo") && !Sidecar::read(raw), "a raw file of another size does not take the edits")) return 1;
+    }
     if (!check(!Sidecar::read(QDir(directory.path()).filePath(QStringLiteral("absent.png"))),
                "a photo without a sidecar has no document")) return 1;
 

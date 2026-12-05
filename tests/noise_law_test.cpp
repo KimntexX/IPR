@@ -103,6 +103,17 @@ void shippedCatalogue()
     const auto low = NoiseLaw::resolve(*catalog, QStringLiteral("Canon"), QStringLiteral("EOS R6 Mark III"), 3200, &reason);
     const auto high = NoiseLaw::resolve(*catalog, QStringLiteral("Canon"), QStringLiteral("EOS R6 Mark III"), 51200, &reason);
     check(low && high && high->positions[1].shotSlope > 10 * low->positions[1].shotSlope, "the shot slope grows with ISO");
+
+    // The EOS 60D, qualified on 13 November 2026 from ISO 100 to 6400 (decision of 2 December 2026).
+    const auto eos60d = NoiseLaw::resolve(*catalog, QStringLiteral("Canon"), QStringLiteral("Canon EOS 60D"), 1600, &reason);
+    check(eos60d && eos60d->source == NoiseLaw::Source::Measured && eos60d->positions[0].shotSlope > 6.0 &&
+              eos60d->positions[0].shotSlope < 7.5 && eos60d->positions[0].readVariance > 300.0,
+          "a 60D at ISO 1600 has its measured law");
+    const auto between = NoiseLaw::resolve(*catalog, QStringLiteral("Canon"), QStringLiteral("EOS 60D"), 200, &reason);
+    check(between && between->source == NoiseLaw::Source::Interpolated, "a 60D ISO between two measured ones is interpolated");
+    for (const int iso : {50, 12800})
+        check(!NoiseLaw::resolve(*catalog, QStringLiteral("Canon"), QStringLiteral("EOS 60D"), iso, &reason),
+              "a 60D ISO outside 100 to 6400 has no catalogue law");
 }
 
 } // namespace

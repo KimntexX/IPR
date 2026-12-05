@@ -42,7 +42,7 @@ Buffer photographed(int width, int height, const Geometry::Settings &truth, doub
     Buffer out{width, height, std::vector<float>(size_t(width) * size_t(height))};
     const ipr::Matrix33d h = Geometry::homography(truth, {width, height});
     std::mt19937 random(11);
-    std::normal_distribution<float> gaussian(0.0f, float(noise));
+    std::normal_distribution<float> gaussian(0.0f, 1.0f);   // its width cannot be zero
     for (int y = 0; y < height; ++y)
         for (int x = 0; x < width; ++x) {
             float sum = 0;
@@ -51,7 +51,7 @@ Buffer photographed(int width, int height, const Geometry::Settings &truth, doub
                     const ipr::Vec3d q = h * ipr::Vec3d((x + sx) / width, (y + sy) / height, 1.0);
                     sum += pattern(q[0] / q[2], q[1] / q[2]);
                 }
-            out.values[size_t(y) * size_t(width) + size_t(x)] = sum / 4.0f + (noise > 0.0 ? gaussian(random) : 0.0f);
+            out.values[size_t(y) * size_t(width) + size_t(x)] = sum / 4.0f + (noise > 0.0 ? float(noise) * gaussian(random) : 0.0f);
         }
     return out;
 }
@@ -153,6 +153,28 @@ void aLineBehindAnObstacleIsOneLine()
                 shifted.values[size_t(y) * 1000 + size_t(x)] = 0.6f;
     for (const auto &segment : LineDetection::detect(shifted.image()))
         check(segment.length < 500.0f, "not merged across a step");
+}
+
+void aFaintHorizonIsFoundInABusyImage()
+{
+    // A soft sea horizon over a ground whose texture raises the gradients of the whole image.
+    Buffer image = flat(1000, 800, 0.50f);
+    std::mt19937 random(7);
+    std::normal_distribution<float> gaussian(0.0f, 0.12f);
+    for (int y = 200; y < 800; ++y)
+        for (int x = 0; x < 1000; ++x)
+            image.values[size_t(y) * 1000 + size_t(x)] = y < 300 ? 0.44f : 0.35f + gaussian(random);
+    const auto longest = [&image](float faintFactor) {
+        LineDetection::Options options;
+        options.faintFactor = faintFactor;
+        float length = 0;
+        for (const auto &segment : LineDetection::detect(image.image(), options))
+            if (std::abs(segment.y0 - 199.5f) < 2.0f && std::abs(segment.y1 - 199.5f) < 2.0f)
+                length = std::max(length, segment.length);
+        return length;
+    };
+    check(longest(0.0f) == 0.0f, "the first reading alone misses it");
+    check(longest(LineDetection::Options{}.faintFactor) > 950.0f, "the second reading finds it across the image");
 }
 
 void noiseAloneDrawsNoLongLine()
@@ -382,6 +404,37 @@ void wavesDoNotOutvoteAHorizon()
     check(waves.refusal == Straightening::Refusal::NotEnoughLines, "waves alone level nothing");
 }
 
+void shortUprightLinesConfirmALongOne()
+{
+    // Pillars of a bridge: one long edge, five short ones, all leaning by three degrees.
+    const auto upright = [](float x, float length, float degrees) {
+        const float radians = degrees * 3.14159265f / 180.0f;
+        return LineDetection::Segment{x, 200, x - length * std::sin(radians), 200 + length * std::cos(radians), length, 1};
+    };
+    std::vector<LineDetection::Segment> pillars{upright(100, 160, 3)};
+    for (int i = 0; i < 5; ++i) pillars.push_back(upright(200.0f + 60.0f * float(i), 56, 3));
+    const auto result = Straightening::propose(pillars, {800, 600}, {}, Straightening::Mode::Level);
+    check(result.valid() && std::abs(result.rotation + 3.0f) < 0.1f, "the short pillars confirm the long one");
+
+    // Alone, they elect nothing.
+    const std::vector<LineDetection::Segment> alone(pillars.begin() + 1, pillars.end());
+    check(!Straightening::propose(alone, {800, 600}, {}, Straightening::Mode::Level).valid(), "short lines elect nothing");
+
+    // Leaning otherwise, they confirm nothing.
+    std::vector<LineDetection::Segment> other{pillars.front()};
+    for (int i = 0; i < 5; ++i) other.push_back(upright(200.0f + 60.0f * float(i), 56, -4));
+    check(!Straightening::propose(other, {800, 600}, {}, Straightening::Mode::Level).valid(), "nor another direction");
+
+    // Lying flat, as waves do, they confirm nothing either.
+    std::vector<LineDetection::Segment> waves{pillars.front()};
+    const float radians = 3.0f * 3.14159265f / 180.0f;
+    for (int i = 0; i < 5; ++i) {
+        const float y = 100.0f + 60.0f * float(i);
+        waves.push_back({300, y, 300 + 56 * std::cos(radians), y + 56 * std::sin(radians), 56, 1});
+    }
+    check(!Straightening::propose(waves, {800, 600}, {}, Straightening::Mode::Level).valid(), "nor the waves");
+}
+
 void aPerspectiveNeedsManyLongLines()
 {
     // Five lines that converge, but short: not enough to turn a whole photo.
@@ -437,6 +490,7 @@ int main()
         aSlowCurveIsNotALine();
         aThinLineIsOneSegment();
         aLineBehindAnObstacleIsOneLine();
+        aFaintHorizonIsFoundInABusyImage();
         noiseAloneDrawsNoLongLine();
         aCircleIsNotALine();
         nonFinitePixelsDoNotBreakIt();
@@ -454,6 +508,7 @@ int main()
         aLargeCorrectionNeedsMoreEvidence();
         manyShortLinesDoNotOutweighALongOne();
         wavesDoNotOutvoteAHorizon();
+        shortUprightLinesConfirmALongOne();
         aPerspectiveNeedsManyLongLines();
         aPerspectiveNeedsLinesApart();
         theTurnsOfTheBaseStay();

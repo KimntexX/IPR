@@ -1,6 +1,7 @@
 #include "imageeditor.h"
 #include "controlled_memory.h"
 #include "imageprovider.h"
+#include "MaskControls.h"
 #include "RenderChain.h"
 
 #include <QCoreApplication>
@@ -20,7 +21,7 @@ class IprTestImageGenerator
 public:
     static QImage wholeRender(const ImageEditor &editor)
     {
-        return RenderChain::preview(editor.m_original, editor.m_settings, false, 1.0).preview;
+        return RenderChain::preview(editor.m_original, editor.m_edit.settings(), false, 1.0).preview;
     }
 };
 
@@ -161,12 +162,11 @@ int main(int argc, char **argv)
     if (!check(editor.originalDetailTiles().isEmpty() &&
                provider.detailTileCount() == int(editor.detailTiles().size()), "the comparison closed frees them")) return 1;
 
-    // The camera-signal noise reduction measures its model on the whole source and renders whole:
-    // no tile.
+    // A local mask is computed on the whole image, which then renders whole: no tile.
     const QString previewBefore = editor.imageSource();
-    editor.setDenoiseBeforeProfile(true);
-    editor.setAdjustment(QStringLiteral("denoiseLuminance"), 30);
-    if (!check(waitFor([&] { return editor.imageSource() != previewBefore; }), "the noise reduction preview is published")) return 1;
+    const int mask = editor.maskControls()->add(QStringLiteral("radial"));
+    editor.maskControls()->setValue(mask, QStringLiteral("exposure"), 0.5);
+    if (!check(waitFor([&] { return editor.imageSource() != previewBefore; }), "the masked preview is published")) return 1;
     if (!check(waitFor([&] { return !editor.detailImageSource().isEmpty() && settled(editor); }),
                "the whole detail is rendered")) return 1;
     if (!check(editor.detailTiles().isEmpty() && provider.detailTileCount() == 0, "no tile with the whole image")) return 1;
@@ -177,7 +177,7 @@ int main(int argc, char **argv)
     // Changed settings: the former detail is hidden at the next preview, then rendered again.
     const QString first = editor.detailImageSource();
     const QString previewOfDetail = editor.imageSource();
-    editor.setAdjustment(QStringLiteral("contrast"), -40);   // the noise reduction stays: still whole
+    editor.setAdjustment(QStringLiteral("contrast"), -40);   // the mask stays: still whole
     if (!check(waitFor([&] { return editor.imageSource() != previewOfDetail; }), "the new preview is published")) return 1;
     if (!check(editor.detailImageSource() != first, "a detail of other settings is never shown")) return 1;
     if (!check(waitFor([&] { return !editor.detailImageSource().isEmpty() && settled(editor); }),

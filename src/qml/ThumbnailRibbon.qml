@@ -51,7 +51,7 @@ Rectangle {
                 implicitWidth: 26
                 visible: ribbon.editor.selectedImageCount > 0
                 text: "×"
-                ToolTip.visible: hovered
+                HelpTip { text: parent.ToolTip.text }
                 ToolTip.text: qsTr("Désélectionner toutes les images")
                 onClicked: ribbon.editor.clearImageSelection()
             }
@@ -191,6 +191,7 @@ Rectangle {
                         }
 
                         BackendCheckBox {
+                            HelpTip { text: qsTr("Ajoute ou retire cette photo de la sélection utilisée pour les actions de lot.") }
                             id: selectionCheck
                             anchors.top: parent.top
                             anchors.right: parent.right

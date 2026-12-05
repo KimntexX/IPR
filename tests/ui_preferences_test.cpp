@@ -167,5 +167,59 @@ int main(int argc, char **argv)
     windowPreferences.saveWindow(&window);
     if (!check(windowPreferences.value("window/state").toString() == "maximized",
                "minimizing should not become the next launch state")) return 1;
+
+    // Camera profiles taken off the list, commas and launches included.
+    const QString profilesPath = directory.filePath(QStringLiteral("profiles.ini"));
+    {
+        UiPreferences profiles(profilesPath);
+        if (!check(profiles.hiddenProfiles().isEmpty() && profiles.setProfileHidden("Camera Portrait", true) &&
+                   profiles.setProfileHidden("Camera Landscape", true) && profiles.setProfileHidden("Doux, chaud", true) &&
+                   profiles.setProfileHidden("Camera Landscape", true) && profiles.setProfileHidden("Camera Portrait", false),
+                   "profiles are hidden and shown")) return 1;
+    }
+    if (!check(UiPreferences(profilesPath).hiddenProfiles() == QStringList({"Camera Landscape", "Doux, chaud"}),
+               "the hidden profiles are kept, each once")) return 1;
+
+    // Keyboard shortcuts: IPR's by default, one command per combination, kept across launches.
+    const QString shortcutsPath = directory.filePath(QStringLiteral("shortcuts.ini"));
+    {
+        UiPreferences keys(shortcutsPath);
+        const QVariantMap shortcuts = keys.shortcuts();
+        if (!check(shortcuts.value("openImage").toString() == "Ctrl+O" && shortcuts.value("preferences").toString() == "Ctrl+," &&
+                   shortcuts.contains("showHistogram") && shortcuts.value("showHistogram").toString().isEmpty(),
+                   "default shortcuts, a command without one left empty")) return 1;
+        if (!check(keys.setShortcut("showHistogram", "Ctrl+H").isEmpty() &&
+                   keys.shortcuts().value("showHistogram").toString() == "Ctrl+H",
+                   "a free combination is given")) return 1;
+        if (!check(keys.setShortcut("showFilmstrip", "Ctrl+H") == "showHistogram" &&
+                   keys.shortcuts().value("showFilmstrip").toString().isEmpty(),
+                   "a combination already held is refused, naming its holder")) return 1;
+        if (!check(keys.setShortcut("openImage", "not a key sequence at all") == "invalid" &&
+                   keys.setShortcut("unknownCommand", "Ctrl+J") == "invalid" &&
+                   keys.shortcuts().value("openImage").toString() == "Ctrl+O",
+                   "an invalid combination or command changes nothing")) return 1;
+        if (!check(keys.setShortcut("openImage", "").isEmpty() && keys.shortcuts().value("openImage").toString().isEmpty() &&
+                   keys.resetShortcut("openImage") && keys.shortcuts().value("openImage").toString() == "Ctrl+O",
+                   "a shortcut is cleared and set back to IPR's")) return 1;
+        if (!check(keys.setShortcut("quit", "Ctrl+O") == "openImage" && keys.setShortcut("openImage", "").isEmpty() &&
+                   keys.setShortcut("quit", "Ctrl+O").isEmpty() && !keys.resetShortcut("openImage") &&
+                   keys.shortcuts().value("openImage").toString().isEmpty(),
+                   "a default already taken is not given back")) return 1;
+        if (!check(keys.keySequence(Qt::Key_O, Qt::ControlModifier | Qt::ShiftModifier) == "Ctrl+Shift+O" &&
+                   keys.keySequence(Qt::Key_Shift, Qt::ShiftModifier).isEmpty() &&
+                   keys.keySequence(Qt::Key_F5, Qt::NoModifier) == "F5" &&
+                   keys.keySequence(Qt::Key_Comma, Qt::ControlModifier) == "Ctrl+,",
+                   "a typed combination in portable text, a modifier alone ignored")) return 1;
+        if (!check(keys.setShortcut("noiseQualification", "Ctrl+Alt+,").isEmpty() && keys.sync(),
+                   "a combination with a comma is saved")) return 1;
+    }
+    {
+        UiPreferences reopened(shortcutsPath);
+        const QVariantMap shortcuts = reopened.shortcuts();
+        if (!check(shortcuts.value("showHistogram").toString() == "Ctrl+H" && shortcuts.value("quit").toString() == "Ctrl+O" &&
+                   shortcuts.value("noiseQualification").toString() == "Ctrl+Alt+," &&
+                   shortcuts.value("preferences").toString() == "Ctrl+,",
+                   "shortcuts read back after a new launch")) return 1;
+    }
     return 0;
 }

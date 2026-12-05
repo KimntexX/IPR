@@ -459,6 +459,41 @@ int main(int argc, char **argv)
     if (!check(selection.dcpPath == dcpPath && selection.lcpPath == lcpPath,
                "profiles should be selected by camera and lens restrictions"))
         return 1;
+    {
+        // A cancelled search stops and selects nothing, at once or midway (it read the
+        // whole Adobe folder, 40 s cold, before closing could end the load).
+        for (const int allowedChecks : {0, 3}) {
+            int checks = 0;
+            const auto cancelled = CameraProfileEngine::findProfiles(
+                QStringLiteral("Canon"), QStringLiteral("Canon EOS R6 Mark III"),
+                QStringLiteral("Canon"), QStringLiteral("Canon RF 24-70mm F2.8 L IS USM"),
+                {profileRoot}, [&checks, allowedChecks] { return checks++ >= allowedChecks; });
+            if (!check(cancelled.dcpPath.isEmpty() && cancelled.lcpPath.isEmpty() && checks > allowedChecks,
+                       "a cancelled profile search selects nothing"))
+                return 1;
+        }
+        // The LCP named after the lens is found; when it does not fit this camera, the
+        // search reads every file and still finds the right one under another name.
+        const QString namedRoot = QDir(temporary.path()).filePath("named-lcp");
+        const QString namedPath = QDir(namedRoot).filePath("Canon (Canon RF 24-70mm F2.8 L IS USM) - RAW.lcp");
+        if (!check(QDir().mkpath(namedRoot) && writeFile(namedPath, lcp), "named LCP written"))
+            return 1;
+        const auto named = CameraProfileEngine::findProfiles(
+            QStringLiteral("Canon"), QStringLiteral("Canon EOS R6 Mark III"),
+            QStringLiteral("Canon"), QStringLiteral("Canon RF 24-70mm F2.8 L IS USM"), {namedRoot});
+        QByteArray otherCamera = lcp;
+        otherCamera.replace(QByteArrayLiteral("Canon EOS R6 Mark III"), QByteArrayLiteral("Canon EOS R5 Mark II"));
+        const QString otherPath = QDir(namedRoot).filePath("zz-unnamed.lcp");
+        if (!check(named.lcpPath == namedPath && writeFile(namedPath, otherCamera) && writeFile(otherPath, lcp),
+                   "the LCP named after the lens is selected"))
+            return 1;
+        const auto fallback = CameraProfileEngine::findProfiles(
+            QStringLiteral("Canon"), QStringLiteral("Canon EOS R6 Mark III"),
+            QStringLiteral("Canon"), QStringLiteral("Canon RF 24-70mm F2.8 L IS USM"), {namedRoot});
+        if (!check(fallback.lcpPath == otherPath,
+                   "a named LCP that does not fit falls back to reading every file"))
+            return 1;
+    }
 
     const QString manifestDcpPath = QDir(dcpDirectory).filePath("selected.dcp");
     const QString manifestLcpPath = QDir(lcpDirectory).filePath("selected.lcp");
@@ -556,6 +591,49 @@ int main(int argc, char **argv)
     if (!check(lensAliasSelection.lcpPath == lensAliasPath,
                "Adobe LCP lens metadata alias should match the RAW lens string"))
         return 1;
+    // A telephoto's coefficients, in powers of its focal length, are very large: it is found, and a
+    // lens of another range or aperture never takes its place.
+    {
+        const QString folder = QDir(temporary.path()).filePath("Telephoto");
+        if (!check(QDir().mkpath(folder), "telephoto folder")) return 1;
+        const auto lcpOf = [](const char *lens, const char *third, const char *vignetting) {
+            return QByteArrayLiteral("<rdf:RDF xmlns:rdf=\"http://www.w3.org/1999/02/22-rdf-syntax-ns#\" "
+                                     "xmlns:stCamera=\"http://ns.adobe.com/photoshop/1.0/camera-profile\"><rdf:Description>"
+                                     "<rdf:Description stCamera:Lens=\"") + lens +
+                   "\" stCamera:FocalLength=\"250\"><stCamera:PerspectiveModel stCamera:RadialDistortParam1=\"-0.4\" "
+                   "stCamera:RadialDistortParam3=\"" + third + "\"><stCamera:VignetteModel stCamera:VignetteModelParam3=\"" + vignetting +
+                   "\"/></stCamera:PerspectiveModel></rdf:Description></rdf:Description></rdf:RDF>";
+        };
+        const QString standard = QDir(folder).filePath("Canon (Canon EF-S 18-55mm f4-5.6 IS STM) - RAW.lcp");
+        const QString telephoto = QDir(folder).filePath("Canon (Canon EF-S 55-250mm f4-5.6 IS STM) - RAW.lcp");
+        const auto found = [&](const char *lens) {
+            return CameraProfileEngine::findProfiles("Canon", "EOS 60D", {}, QString::fromLatin1(lens), {folder}).lcpPath;
+        };
+        if (!check(writeFile(standard, lcpOf("EF-S18-55mm f/4-5.6 IS STM", "0.1", "-1")) &&
+                   found("EF-S18-55mm f/4-5.6 IS STM") == standard && found("EF-S55-250mm f/4-5.6 IS STM").isEmpty() &&
+                   found("EF-S18-55mm f/3.5-5.6 IS STM").isEmpty(), "a lens without a profile has none") ||
+            !check(writeFile(telephoto, lcpOf("EF-S55-250mm f/4-5.6 IS STM", "-15876543488", "1200841162752")) &&
+                   found("EF-S55-250mm f/4-5.6 IS STM") == telephoto, "the telephoto's profile is found") ||
+            // One range written in several ways, and a teleconverter's rounded one.
+            !check(found("EF-S55-250mm f/4.0-5.6 IS STM") == telephoto && found("EF-S55.0-250.0mm f/4-5.6 IS STM") == telephoto &&
+                   found("EF-S55-254mm f/4-5.6 IS STM") == telephoto && found("EF-S55-300mm f/4-5.6 IS STM").isEmpty() &&
+                   found("EF-S55-250mm f/4.5-5.6 IS STM").isEmpty(), "the same numbers, however written") ||
+            !check(writeFile(telephoto, lcpOf("EF-S55-250mm f/4-5.6 IS STM", "nan", "-1")) &&
+                   found("EF-S55-250mm f/4-5.6 IS STM").isEmpty(), "a coefficient that is not a number is refused")) return 1;
+    }
+    // A photo that names neither its camera nor its lens has no profile, and the folders are not read for it;
+    // a file named after neither is still found by what it says.
+    {
+        const QString folder = QDir(temporary.path()).filePath("Unnamed");
+        if (!check(QDir().mkpath(folder) && writeFile(QDir(folder).filePath("any.lcp"), lcp), "unnamed folder")) return 1;
+        const auto found = [&](const char *make, const char *model, const char *lens) {
+            return CameraProfileEngine::findProfiles(QString::fromLatin1(make), QString::fromLatin1(model), {}, QString::fromLatin1(lens), {folder});
+        };
+        if (!check(found("", "", "").lcpPath.isEmpty() && found("", "", "").dcpPath.isEmpty() &&
+                   found("Canon", "Canon EOS R6 Mark III", "").lcpPath.isEmpty() &&
+                   !found("Canon", "Canon EOS R6 Mark III", "Canon RF 24-70mm F2.8 L IS USM").lcpPath.isEmpty() &&
+                   found("Canon", "Canon EOS R6 Mark III", "Canon RF 85mm F1.2 L USM").lcpPath.isEmpty(), "by the names it gives")) return 1;
+    }
     const QString lensScoringDirectory =
         QDir(temporary.path()).filePath("LensScoring");
     if (!QDir().mkpath(lensScoringDirectory))
@@ -998,10 +1076,10 @@ int main(int argc, char **argv)
                           "<rdf:Description>"
                           "<crs:PerspectiveModel>"
                           "<crs:ChromaticRedGreenModel>"
-                          "<crs:RadialDistortParam1>0.75</crs:RadialDistortParam1>"
+                          "<crs:RadialDistortParam1>0.5</crs:RadialDistortParam1>"
                           "</crs:ChromaticRedGreenModel>"
                           "<crs:ChromaticBlueGreenModel>"
-                          "<crs:RadialDistortParam1>-0.75</crs:RadialDistortParam1>"
+                          "<crs:RadialDistortParam1>-0.5</crs:RadialDistortParam1>"
                           "</crs:ChromaticBlueGreenModel>"
                           "</crs:PerspectiveModel>"
                           "</rdf:Description></rdf:RDF>");
@@ -1029,18 +1107,114 @@ int main(int argc, char **argv)
                     {false, true}, &applied) && applied.chromaticAberration && !applied.geometry &&
                     !applied.vignetting && imagetest::distance(caOnly, originalChannels) > 0.001,
                "CA toggle works independently from lens correction")) return 1;
+    {
+        // Adobe's way of writing infinity: the far model serves, where none was chosen and IPR crashed.
+        const auto measured = [](const char *distance, const char *radial) {
+            return QByteArrayLiteral("<rdf:Description crs:Lens=\"Far\" crs:FocalLength=\"50\" crs:ApertureValue=\"4\" crs:FocusDistance=\"") + distance +
+                   "\"><crs:PerspectiveModel><crs:GeometryModel crs:RadialDistortParam1=\"" + radial + "\"/></crs:PerspectiveModel></rdf:Description>";
+        };
+        const auto rendered = [&](const char *name, const QByteArray &entries) {
+            const QString path = QDir(lcpDirectory).filePath(QString::fromLatin1(name));
+            writeFile(path, QByteArrayLiteral("<rdf:RDF xmlns:rdf=\"http://www.w3.org/1999/02/22-rdf-syntax-ns#\" "
+                                              "xmlns:crs=\"http://ns.adobe.com/camera-raw-settings/1.0/\">") + entries + "</rdf:RDF>");
+            ipr::Image image = originalChannels.clone();
+            CameraProfileEngine::CaptureSettings wide;
+            wide.focalLengthMm = 50;
+            wide.aperture = 4;
+            CameraProfileEngine::LcpApplied any;
+            return CameraProfileEngine::applyLcp(path, image, wide, &error, {true, true}, &any) && any.geometry ? std::move(image) : ipr::Image();
+        };
+        const ipr::Image infinite = rendered("infinite.lcp", measured("1", "0.3") + measured("inf", "-0.1") + measured("inf", "-0.1"));
+        const ipr::Image far = rendered("far.lcp", measured("1", "0.3") + measured("10000", "-0.1") + measured("10000", "-0.1"));
+        const ipr::Image nothing = rendered("nothing.lcp", measured("nan", "-0.1") + measured("nan", "-0.1"));
+        if (!check(!infinite.empty() && !far.empty() && !nothing.empty() && imagetest::distance(infinite, far) == 0.0, "infinity is a distance")) return 1;
+    }
+    {
+        // Numbers, but no correction: the photo would fold, and it is left as it is.
+        CameraProfileEngine::LcpApplied nothing;
+        for (const char *folding : {"1e40", "-1e40", "-40"}) {
+            const QString path = QDir(lcpDirectory).filePath(QStringLiteral("folding%1.lcp").arg(QLatin1String(folding)));
+            QByteArray folded = lcp;
+            folded.replace("crs:RadialDistortParam1=\"0.25\"", QByteArray("crs:RadialDistortParam1=\"") + folding + '"');
+            folded.replace("crs:RadialDistortParam1=\"0.35\"", QByteArray("crs:RadialDistortParam1=\"") + folding + '"');
+            folded.replace("crs:RadialDistortParam1=\"0.5\"", QByteArray("crs:RadialDistortParam1=\"") + folding + '"');
+            folded.replace("crs:RadialDistortParam1=\"-0.5\"", QByteArray("crs:RadialDistortParam1=\"") + folding + '"');
+            folded.replace("<crs:VignetteModel crs:VignetteModelParam1=\"-2\" crs:VignetteModelParam2=\"0\" crs:VignetteModelParam3=\"0\"/>", "");
+            folded.replace("<crs:VignetteModel crs:VignetteModelParam1=\"-2\"/>", "");
+            ipr::Image image = originalChannels.clone();
+            if (!check(writeFile(path, folded) && CameraProfileEngine::applyLcp(path, image, capture, &error, {true, true}, &nothing) &&
+                       !nothing.geometry && !nothing.chromaticAberration && nothing.zoom == 1.0 && imagetest::distance(image, originalChannels) < 1e-5,
+                       "a model that folds the photo is not applied, and says so")) return 1;
+        }
+    }
     ipr::Image lensOnly = originalChannels.clone();
     if (!check(CameraProfileEngine::applyLcp(lcpPath, lensOnly, capture, &error,
                     {true, false}, &applied) && !applied.chromaticAberration &&
                     applied.geometry && applied.vignetting,
                "lens toggle applies geometry/vignette independently from CA")) return 1;
     {
+        // AutoScale: a pincushion correction pulls the edges in. The image is enlarged until the
+        // corners are filled, unless the profile says False; a barrel correction needs nothing.
+        const auto scaled = [&](const QByteArray &autoScale, const QByteArray &radial) {
+            return QByteArrayLiteral("<rdf:RDF xmlns:rdf=\"http://www.w3.org/1999/02/22-rdf-syntax-ns#\" "
+                                     "xmlns:crs=\"http://ns.adobe.com/camera-raw-settings/1.0/\">"
+                                     "<rdf:Description crs:Lens=\"Scale\" crs:FocalLength=\"200\" ") + autoScale +
+                   QByteArrayLiteral("><crs:PerspectiveModel><crs:GeometryModel crs:RadialDistortParam1=\"") + radial +
+                   QByteArrayLiteral("\"/></crs:PerspectiveModel></rdf:Description></rdf:RDF>");
+        };
+        CameraProfileEngine::CaptureSettings telephoto;
+        telephoto.focalLengthMm = 200;
+        telephoto.sensorWidthMm = 36;
+        const ipr::Size frame{901, 601};
+        const auto zoomOf = [&](const QString &name, const QByteArray &profile, ipr::Image *result = nullptr) {
+            const QString path = QDir(lcpDirectory).filePath(name);
+            ipr::Image ramp = ipr::Image::create(frame, ipr::Depth::F32, 3);
+            for (int y = 0; y < ramp.height(); ++y)
+                for (int x = 0; x < ramp.width(); ++x)
+                    at<ipr::Vec3f>(ramp, y, x) = ipr::Vec3f(float(x), float(y), 1.0f);
+            CameraProfileEngine::LcpApplied done;
+            if (!writeFile(path, profile) ||
+                !CameraProfileEngine::applyLcp(path, ramp, telephoto, &error, {true, false}, &done))
+                return -1.0;
+            if (result) *result = std::move(ramp);
+            return done.zoom;
+        };
+        ipr::Image filled, unfilled;
+        const double fill = zoomOf("scale-absent.lcp", scaled({}, "2"), &filled);
+        // The corner of the result reads the corner of the photo: the zoom solves z = 1 + k (R / (f z))².
+        const double corner = std::hypot(450.0, 300.0) / (200.0 / 35.0 * 901.0);
+        if (!check(std::abs(fill - (1.0 + 2.0 * corner * corner / (fill * fill))) < 2e-4 &&
+                       at<ipr::Vec3f>(filled, 0, 0)[0] >= 0.0f && at<ipr::Vec3f>(filled, 0, 0)[0] < 1.5f &&
+                       at<ipr::Vec3f>(filled, 300, 449)[0] - at<ipr::Vec3f>(filled, 300, 448)[0] < 0.99f,
+                   "without AutoScale, the corrected image is enlarged to its corners"))
+            return 1;
+        if (!check(std::abs(zoomOf("scale-true.lcp", scaled("crs:AutoScale=\"True\"", "2")) - fill) < 1e-12 &&
+                       zoomOf("scale-false.lcp", scaled("crs:AutoScale=\"False\"", "2"), &unfilled) == 1.0 &&
+                       zoomOf("scale-barrel.lcp", scaled({}, "-0.5")) == 1.0,
+                   "AutoScale True fills, False does not, a barrel correction needs no enlargement"))
+            return 1;
+        // Unfilled, the last pixels repeat near the corner, as before.
+        if (!check(at<ipr::Vec3f>(unfilled, 0, 0)[0] == at<ipr::Vec3f>(unfilled, 0, 1)[0],
+                   "a profile that refuses the enlargement keeps its repeated edges"))
+            return 1;
+        // The later version of a profile is chosen over the former one.
+        const QString versions = QDir(temporary.path()).filePath("versions");
+        const QString former = QDir(versions).filePath("Canon (Canon RF 24-70mm F2.8 L IS USM) - RAW.lcp");
+        const QString later = QDir(versions).filePath("Canon (Canon RF 24-70mm F2.8 L IS USM) v2 - RAW.lcp");
+        if (!check(QDir().mkpath(versions) && writeFile(former, lcp) && writeFile(later, lcp), "two versions written"))
+            return 1;
+        const auto newest = CameraProfileEngine::findProfiles("Canon", "EOS R6 Mark III", "Canon",
+                                                              "RF 24-70mm F2.8 L IS USM", {versions});
+        if (!check(newest.lcpPath == later, "the later version of a lens profile is chosen"))
+            return 1;
+    }
+    {
         // A profile's model works in units of the focal length: the same lens moves a pixel
         // by what its focal length says, on any sensor. On a ramp, a pixel reads where it comes from.
         const auto profileWith = [&](const QByteArray &focal) {
             return QByteArrayLiteral("<rdf:RDF xmlns:rdf=\"http://www.w3.org/1999/02/22-rdf-syntax-ns#\" "
                                      "xmlns:crs=\"http://ns.adobe.com/camera-raw-settings/1.0/\">"
-                                     "<rdf:Description crs:Lens=\"Ramp\"><crs:PerspectiveModel crs:FocalLength=\"70\">"
+                                     "<rdf:Description crs:Lens=\"Ramp\" crs:AutoScale=\"False\"><crs:PerspectiveModel crs:FocalLength=\"70\">"
                                      "<crs:GeometryModel crs:RadialDistortParam1=\"0.35\"") + focal +
                    QByteArrayLiteral("/></crs:PerspectiveModel></rdf:Description></rdf:RDF>");
         };

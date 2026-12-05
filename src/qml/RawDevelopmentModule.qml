@@ -12,10 +12,19 @@ ColumnLayout {
     implicitWidth: 0
     spacing: 8
 
+    // Without it, every profile is in the list and "Autre…" is not.
+    property var preferences: null
+    // The photo's own profile stays in the list, hidden or not.
+    readonly property var listed: {
+        const hidden = preferences ? preferences.hiddenProfiles : []
+        const shown = editor.cameraProfiles.filter(profile => hidden.indexOf(profile.name) < 0
+                                                   || profile.path === editor.selectedCameraProfile)
+        return preferences ? shown.concat([{ name: qsTr("Autre…"), path: "", other: true }]) : shown
+    }
+
     function selectedIndex() {
-        const profiles = editor.cameraProfiles
-        for (let i = 0; i < profiles.length; ++i)
-            if (profiles[i].path === editor.selectedCameraProfile)
+        for (let i = 0; i < listed.length; ++i)
+            if (!listed[i].other && listed[i].path === editor.selectedCameraProfile)
                 return i
         return 0
     }
@@ -26,17 +35,23 @@ ColumnLayout {
         Layout.fillWidth: true
     }
     PreferenceComboBox {
+        HelpTip { text: qsTr("Choisit le profil qui donne au RAW son rendu de couleur et de tonalité.") }
         id: profileSelector
         objectName: "cameraProfileSelector"
         Layout.fillWidth: true
         Layout.minimumWidth: 0
         implicitWidth: 0
-        model: root.editor.cameraProfiles
+        model: root.listed
         textRole: "name"
         currentIndex: root.selectedIndex()
         enabled: root.editor.rawImage && !root.editor.busy && count > 1
         onActivated: function(index) {
-            root.editor.setCameraProfile(model[index].path)
+            if (model[index].other)
+                profilesDialog.item.open()
+            else
+                root.editor.setCameraProfile(model[index].path)
+            // "Autre…" is a command, and a change may be refused: the list shows the photo's profile.
+            currentIndex = Qt.binding(() => root.selectedIndex())
         }
         contentItem: Text {
             text: profileSelector.displayText
@@ -51,7 +66,19 @@ ColumnLayout {
             border.color: profileSelector.activeFocus ? profileSelector.palette.text : profileSelector.palette.mid
         }
     }
+    Loader {
+        id: profilesDialog
+        active: root.preferences !== null
+        visible: false
+        sourceComponent: CameraProfilesDialog {
+            objectName: "cameraProfilesDialog"
+            parent: Overlay.overlay
+            editor: root.editor
+            preferences: root.preferences
+        }
+    }
     BackendCheckBox {
+        HelpTip { text: qsTr("Estime la balance des blancs à partir de la photo au lieu des réglages de prise de vue.") }
         objectName: "rawAutomaticWhiteBalanceToggle"
         text: qsTr("Balance des blancs automatique")
         Layout.fillWidth: true

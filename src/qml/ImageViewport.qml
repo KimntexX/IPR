@@ -63,7 +63,9 @@ Item {
     readonly property real zoomScale: fitMode ? fitScale : manualScale
     readonly property real imageLeft: (width - previewWidth * zoomScale) / 2 + offsetX
     readonly property real imageTop: (height - previewHeight * zoomScale) / 2 + offsetY
-    readonly property bool imageReady: hasImage && canvas.status === Image.Ready
+    // Ready too while a newer preview of the same photo loads: the former stays on screen.
+    readonly property bool imageReady: hasImage
+        && (canvas.status === Image.Ready || (canvas.status === Image.Loading && canvas.readyKey === imageKey))
         && previewWidth > 0 && previewHeight > 0 && width > 0 && height > 0
     readonly property bool canPan: imageReady && (canvas.width > width || canvas.height > height)
     readonly property bool comparisonReady: imageReady && originalCanvas.status === Image.Ready
@@ -307,7 +309,9 @@ Item {
             mipmap: true
             visible: root.hasImage && !fitCanvas.shown
             fillMode: Image.PreserveAspectFit
+            property var readyKey: null   // the photo it last showed
             onStatusChanged: if (status === Image.Ready) {
+                readyKey = root.imageKey
                 root.previewWidth = sourceSize.width
                 root.previewHeight = sourceSize.height
                 root.clampPan()
@@ -358,8 +362,16 @@ Item {
         Image {
             id: fitCanvas
             objectName: "fitViewportImage"
-            readonly property bool shown: root.exactFit && status === Image.Ready
-                && sourceSize.width === root.fitPixels.width && sourceSize.height === root.fitPixels.height
+            // It keeps its place while the next preview loads: giving way to the quicker reduction
+            // each time made the picture shimmer during a drag.
+            property size readyPixels: Qt.size(0, 0)
+            property var readyKey: null
+            readonly property bool shown: root.exactFit && readyPixels === root.fitPixels
+                && (status === Image.Ready || (status === Image.Loading && readyKey === root.imageKey))
+            onStatusChanged: if (status === Image.Ready) {
+                readyPixels = sourceSize
+                readyKey = root.imageKey
+            }
             x: Math.round(canvas.x * root.devicePixelRatio) / root.devicePixelRatio
             y: Math.round(canvas.y * root.devicePixelRatio) / root.devicePixelRatio
             width: root.fitPixels.width / root.devicePixelRatio
@@ -694,7 +706,7 @@ Item {
                 text: qsTr("Origine")
                 implicitHeight: 26
                 enabled: root.comparisonReady
-                ToolTip.visible: hovered
+                HelpTip { text: parent.ToolTip.text }
                 ToolTip.text: qsTr("Maintenir pour voir l’original — Espace dans la vue image")
                 Accessible.name: ToolTip.text
                 onPressed: root.originalHeld = true
@@ -724,7 +736,7 @@ Item {
                     hoverEnabled: true
                     checkable: index === 4
                     checked: index === 4 && root.comparisonEnabled
-                    ToolTip.visible: hovered
+                    HelpTip { text: parent.ToolTip.text }
                     ToolTip.text: modelData.tip
                     Accessible.name: modelData.tip
                     onClicked: {
@@ -754,29 +766,32 @@ Item {
         }
     }
 
+    // The view's shortcuts, from the preferences (Preferences > Shortcuts).
+    readonly property var keys: typeof uiPreferences !== "undefined" && uiPreferences ? uiPreferences.shortcuts : ({})
     Shortcut {
-        sequences: ["Ctrl++", "Ctrl+=", "Ctrl+Shift++"]
-        enabled: root.imageReady && root.visible
+        // Ctrl++ also answers to the keys that carry + on the keyboards' main rows.
+        sequences: root.keys.zoomIn === "Ctrl++" ? ["Ctrl++", "Ctrl+=", "Ctrl+Shift++"] : [root.keys.zoomIn || ""]
+        enabled: root.imageReady && root.visible && (root.keys.zoomIn || "").length > 0
         onActivated: root.zoomIn()
     }
     Shortcut {
-        sequence: "Ctrl+-"
-        enabled: root.imageReady && root.visible
+        sequence: root.keys.zoomOut || ""
+        enabled: root.imageReady && root.visible && sequence.length > 0
         onActivated: root.zoomOut()
     }
     Shortcut {
-        sequence: "Ctrl+0"
-        enabled: root.imageReady && root.visible
+        sequence: root.keys.fitImage || ""
+        enabled: root.imageReady && root.visible && sequence.length > 0
         onActivated: root.fitImage()
     }
     Shortcut {
-        sequence: "Ctrl+1"
-        enabled: root.imageReady && root.visible
+        sequence: root.keys.actualSize || ""
+        enabled: root.imageReady && root.visible && sequence.length > 0
         onActivated: root.actualSize()
     }
     Shortcut {
-        sequence: "Ctrl+Shift+Y"
-        enabled: root.comparisonReady && root.visible
+        sequence: root.keys.compare || ""
+        enabled: root.comparisonReady && root.visible && sequence.length > 0
         onActivated: root.toggleComparison()
     }
 }

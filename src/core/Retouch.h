@@ -74,22 +74,24 @@ ipr::Image widened(const ipr::Image &object, float radius);
 ipr::Image coverage(const Operation &operation, const ipr::Size &canvas);
 
 // Applies the visible retouches in order, each seeing the result of the ones before, to a linear
-// F32 of three channels image on the canvas. Pixels outside the zones do not change. An empty pixel, exactly 0
-// where a transform left nothing, is never taken as a source. Returns how many could not be done:
-// a zone that takes too much of what surrounds it to be invented is left as it is.
-int apply(ipr::Image &rgb, const Operations &operations);
+// F32 of three channels image on the canvas. Pixels outside the zones do not change. Returns how many
+// could not be done: a zone that takes too much of what surrounds it to be invented is left as it is.
+// present: F32 of one channel of the image's size, 1 where it holds the photo, for a photo with
+// transparent parts; empty when it holds it everywhere. What is not the photo is neither retouched
+// nor taken as a source; its colour says nothing, a photo has black pixels too.
+int apply(ipr::Image &rgb, const Operations &operations, const ipr::Image &present = {});
 // Apply fixed-frame operations on the current canvas, preserving pixels outside
 // the projected correction. The raw source size defines normalized geometry.
 int applyOnCanvas(ipr::Image &rgb, const Operations &operations, const Geometry::Settings &geometry,
-                  const ipr::Size &source);
+                  const ipr::Size &source, const ipr::Image &present = {});
 ipr::Image canvasCoverage(const Operation &operation, const Geometry::Settings &geometry, const ipr::Size &source);
-ipr::Point2f suggestSourceOnCanvas(const ipr::Image &rgb, const Operation &operation,
-                                  const Geometry::Settings &geometry, const ipr::Size &source);
+ipr::Point2f suggestSourceOnCanvas(const ipr::Image &rgb, const Operation &operation, const Geometry::Settings &geometry,
+                                  const ipr::Size &source, const ipr::Image &present = {});
 QVariantList describeOnCanvas(const Operations &operations, const Geometry::Settings &geometry, const ipr::Size &source);
 
 // Where to take a zone from: the place nearby whose surroundings best match the zone's. Shares of
 // the canvas's sides, or (0, 0) when there is none. rgb: linear F32 of three channels, on the canvas.
-ipr::Point2f suggestSource(const ipr::Image &rgb, const Operation &operation);
+ipr::Point2f suggestSource(const ipr::Image &rgb, const Operation &operation, const ipr::Image &present = {});
 
 // What a render's result depends on, for the cache keys. Adds nothing without a retouch.
 void appendKey(QDataStream &stream, const Operations &operations);

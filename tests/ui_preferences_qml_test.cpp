@@ -1,8 +1,11 @@
+#include "LensSourceService.h"
 #include "UiPreferences.h"
 #include "imageeditor.h"
 #include "controlled_memory.h"
 #include "imageprovider.h"
 
+#include <QFile>
+#include <QCryptographicHash>
 #include <QGuiApplication>
 #include <QFont>
 #include <QFontDatabase>
@@ -179,6 +182,24 @@ int main(int argc, char **argv)
         preferences.setValue("layout/showHistogram", false);
         preferences.setValue("layout/showFilmstrip", false);
         preferences.setValue("theme/background", "#112233");
+        // Neither source on this computer; Lensfun served from a folder.
+        QTemporaryDir lenses;
+        qputenv("IPR_ADOBE_CAMERARAW_DIR", lenses.filePath("adobe").toUtf8());
+        LensfunDatabase::setRootForTests(lenses.filePath("lensfun"));
+        const QByteArray database = "<lensdatabase version=\"2\"></lensdatabase>";
+        QFile served(lenses.filePath("a.xml"));
+        if (!check(served.open(QIODevice::WriteOnly) && served.write(database) == database.size() && served.flush(), "Lensfun served")) return 1;
+        LensfunDatabase::Release release;
+        release.commit = QString(40, QLatin1Char('a'));
+        release.date = QStringLiteral("2026-12-03");
+        release.url = QUrl::fromLocalFile(lenses.path()).toString() + QStringLiteral("/%1");
+        release.credit = QStringLiteral("Lensfun contributors");
+        release.licence = QStringLiteral("CC BY-SA 3.0");
+        release.bytes = database.size();
+        release.files.push_back({QStringLiteral("a.xml"), database.size(),
+                                 QString::fromLatin1(QCryptographicHash::hash(database, QCryptographicHash::Sha256).toHex())});
+        LensSourceService lensSources({release, {}, {}});
+        engine.rootContext()->setContextProperty("lensSources", &lensSources);
         engine.rootContext()->setContextProperty("imageEditor", &editor);
         engine.rootContext()->setContextProperty("uiPreferences", &preferences);
         QQmlComponent mainComponent(&engine, QUrl(QStringLiteral("qrc:/IPR/Main.qml")));
@@ -318,9 +339,10 @@ int main(int argc, char **argv)
                    histogram->property("visible").toBool() && dialog->property("visible").toBool(),
                    "panel visibility and preferences dialog should react at runtime")) return 1;
         QObject *tabs = dialog->findChild<QObject *>("preferencesTabs");
-        const QStringList pages{"interfacePreferencesPage", "appearancePreferencesPage", "advancedRawPreferencesPage"};
-        if (!check(tabs && tabs->property("count").toInt() == 3,
-                   "preferences must provide three independent navigation tabs")) return 1;
+        const QStringList pages{"interfacePreferencesPage", "appearancePreferencesPage", "advancedRawPreferencesPage",
+                                "opticsPreferencesPage", "shortcutsPreferencesPage"};
+        if (!check(tabs && tabs->property("count").toInt() == 5,
+                   "preferences must provide five independent navigation tabs")) return 1;
         for (int index = 0; index < pages.size(); ++index) {
             tabs->setProperty("currentIndex", index);
             QCoreApplication::processEvents();
@@ -329,6 +351,83 @@ int main(int argc, char **argv)
                        page->property("contentWidth").toDouble() <= page->width() &&
                        page->findChild<QObject *>("preferenceScrollBar")->property("width").toDouble() == 6,
                        "each preferences page must fit and use a slim scrollbar")) return 1;
+        }
+        // For a visual review: each page of the window saved where IPR_PREFERENCES_GRAB says.
+        if (const QString grab = qEnvironmentVariable("IPR_PREFERENCES_GRAB"); !grab.isEmpty()) {
+            for (int index = 0; index < pages.size(); ++index) {
+                tabs->setProperty("currentIndex", index);
+                QEventLoop drawn;
+                QTimer::singleShot(300, &drawn, &QEventLoop::quit);
+                drawn.exec();
+                if (auto *quick = qobject_cast<QQuickWindow *>(window))
+                    quick->grabWindow().save(QStringLiteral("%1-%2.png").arg(grab).arg(index));
+            }
+        }
+        // The lens sources: one is chosen, then Lensfun is installed from its button.
+        {
+            tabs->setProperty("currentIndex", 3);
+            QCoreApplication::processEvents();
+            const auto shown = [&](const char *name) {
+                QObject *item = dialog->findChild<QObject *>(QString::fromLatin1(name));
+                return item && item->property("visible").toBool();
+            };
+            QObject *source = dialog->findChild<QObject *>("lensSourceSelector");
+            if (!check(source && source->property("currentIndex").toInt() == 0, "the source is automatic at first")) return 1;
+            QMetaObject::invokeMethod(source, "activated", Q_ARG(int, 2));
+            if (!check(preferences.value("lens/source").toString() == QLatin1String("lensfun") &&
+                       !preferences.setValue("lens/source", "other"),
+                       "the chosen source is kept, another word is not")) return 1;
+            if (!check(shown("installLensfunButton") && shown("installAdobeButton") && !shown("cancelLensfunButton") && !shown("lensSourceMessage"),
+                       "both missing sources offer their installation")) return 1;
+            QMetaObject::invokeMethod(dialog->findChild<QObject *>("installLensfunButton"), "clicked");
+            if (!check(shown("cancelLensfunButton") && shown("lensfunProgress") && !shown("installLensfunButton") &&
+                       !dialog->findChild<QObject *>("installAdobeButton")->property("enabled").toBool(), "one installation at a time")) return 1;
+            for (int waited = 0; waited < 500 && !lensSources.task().isEmpty(); ++waited) settle(10);
+            if (!check(lensSources.lensfunInstalled() && !shown("installLensfunButton") && !shown("cancelLensfunButton") && shown("lensSourceMessage"),
+                       "the page follows the installation")) return 1;
+        }
+        // A shortcut is typed into its field, then works: Ctrl+H hides the histogram.
+        {
+            tabs->setProperty("currentIndex", 4);
+            QCoreApplication::processEvents();
+            const std::function<QQuickItem *(QQuickItem *, const QString &)> item =
+                [&](QQuickItem *from, const QString &name) -> QQuickItem * {
+                if (!from) return nullptr;
+                if (from->objectName() == name) return from;
+                for (QQuickItem *child : from->childItems())
+                    if (QQuickItem *found = item(child, name)) return found;
+                return nullptr;
+            };
+            auto *quick = qobject_cast<QQuickWindow *>(window);
+            QQuickItem *field = item(quick ? quick->contentItem() : nullptr, QStringLiteral("shortcut_showHistogram"));
+            if (!check(field && preferences.shortcuts().value("showHistogram").toString().isEmpty(),
+                       "the histogram command has a shortcut field, empty")) return 1;
+            QMetaObject::invokeMethod(field, "clicked");
+            QCoreApplication::processEvents();
+            QKeyEvent press(QEvent::KeyPress, Qt::Key_H, Qt::ControlModifier, QStringLiteral("h"));
+            QKeyEvent release(QEvent::KeyRelease, Qt::Key_H, Qt::ControlModifier, QStringLiteral("h"));
+            QCoreApplication::sendEvent(window, &press);
+            QCoreApplication::sendEvent(window, &release);
+            QCoreApplication::processEvents();
+            if (!check(preferences.shortcuts().value("showHistogram").toString() == QStringLiteral("Ctrl+H"),
+                       "the combination typed into the field becomes the shortcut")) return 1;
+            QMetaObject::invokeMethod(dialog, "close");
+            QCoreApplication::processEvents();
+            {
+                QEventLoop closing;
+                QTimer::singleShot(250, &closing, &QEventLoop::quit);
+                closing.exec();
+            }
+            const bool shown = histogram->property("visible").toBool();
+            shortcut(Qt::Key_H, Qt::ControlModifier, "h");
+            if (!check(histogram->property("visible").toBool() != shown, "the new shortcut toggles the histogram")) return 1;
+            shortcut(Qt::Key_H, Qt::ControlModifier, "h");
+            QObject *mark = root->findChild<QObject *>(QStringLiteral("showHistogramAction"));
+            if (!check(mark && mark->property("checked").toBool() == shown && preferences.setShortcut("showHistogram", "").isEmpty(),
+                       "the Display action follows the panel")) return 1;
+            window->requestActivate();
+            QMetaObject::invokeMethod(dialog, "open");
+            QCoreApplication::processEvents();
         }
         tabs->setProperty("currentIndex", 0);
         {
@@ -660,7 +759,8 @@ int main(int argc, char **argv)
         if (!check(photoMenu && photoMenu->property("visible").toBool() &&
                    photoMenu->property("currentPhoto").toBool() &&
                    photoMenu->findChild<QObject *>("contextExportImage")->property("enabled").toBool() &&
-                   photoMenu->findChild<QObject *>("contextExportImage")->property("shortcutHint").toString().endsWith("+E") &&
+                   photoMenu->findChild<QObject *>("contextExportImage")->property("shortcutHint").toString() ==
+                       preferences.shortcutLabel(preferences.shortcuts().value("export").toString()) &&
                    !photoMenu->findChild<QObject *>("contextDuplicateImage")->property("enabled").toBool() &&
                    viewport->property("zoomScale").toDouble() == previousZoom,
                    "right-clicking the image must open guarded photo actions without zooming")) return 1;

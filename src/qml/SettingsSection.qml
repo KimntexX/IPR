@@ -52,6 +52,7 @@ ColumnLayout {
     // property. Caller controls belong only to the collapsible body.
     data: [
         PreferenceButton {
+            HelpTip { text: qsTr("Déplie ou replie les commandes de cette section.") }
             id: header
             objectName: "sectionToggle"
             Layout.fillWidth: true
@@ -92,7 +93,7 @@ ColumnLayout {
                     color: root.textColor
                     Accessible.name: qsTr("Valeurs numériques modifiées")
                     HoverHandler { id: modifiedHover }
-                    ToolTip.visible: modifiedHover.hovered
+                    HelpTip { text: parent.ToolTip.text }
                     ToolTip.text: qsTr("Au moins un réglage numérique diffère de sa valeur de réinitialisation")
                 }
             }

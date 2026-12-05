@@ -1,6 +1,9 @@
 #include "Retouch.h"
 #include "Geometry.h"
+#include "Filters.h"
 #include "Pixels.h"
+#include "RawDecoder.h"
+#include "RenderChain.h"
 #include "Resize.h"
 #include "SystemMemory.h"
 
@@ -9,6 +12,7 @@
 #include <QDateTime>
 #include <QElapsedTimer>
 #include <QFile>
+#include <QFileInfo>
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
@@ -38,6 +42,15 @@ QString hashOf(const QString &path)
     if (!file.open(QIODevice::ReadOnly)) return {};
     QCryptographicHash hash(QCryptographicHash::Sha256);
     return hash.addData(&file) ? QString::fromLatin1(hash.result().toHex()) : QString();
+}
+
+// The vNNN of the evidence file name.
+QString versionOf(const QString &path)
+{
+    for (const QString &part : QFileInfo(path).baseName().split(QLatin1Char('-')))
+        if (part.size() == 4 && part.startsWith(QLatin1Char('v')))
+            return part;
+    return {};
 }
 
 QString gitOutput(const QStringList &arguments)
@@ -134,12 +147,194 @@ QJsonArray mean(const std::array<double,3> &sum, qint64 count)
     for (double value:sum) result.append(count ? QJsonValue(value/double(count)) : QJsonValue(QJsonValue::Null));
     return result;
 }
+
+// --- Removals on real photos: the preview's zone against the export's, reduced to its size ---
+
+ipr::Image rgbOf(const ipr::Image &rgba)
+{
+    ipr::Image rgb = ipr::Image::create(rgba.size(), ipr::Depth::F32, 3);
+    for (int y = 0; y < rgb.height(); ++y) {
+        const float *in = rgba.row<float>(y);
+        auto *out = rgb.mutableRow<ipr::Vec3f>(y);
+        for (int x = 0; x < rgb.width(); ++x)
+            out[x] = {in[4 * x], in[4 * x + 1], in[4 * x + 2]};
+    }
+    return rgb;
+}
+
+double displayLevel(float linear)
+{
+    const double v = std::clamp(double(linear), 0.0, 1.0);
+    return 255.0 * (v <= 0.0031308 ? 12.92 * v : 1.055 * std::pow(v, 1.0 / 2.4) - 0.055);
+}
+
+// Mean difference in display levels over the zone, and 95th percentile of the pixels.
+QJsonObject levelGap(const ipr::Image &a, const ipr::Image &b, const ipr::Image &zone)
+{
+    std::vector<double> gaps;
+    double sum = 0.0;
+    for (int y = 0; y < a.height(); ++y) {
+        const auto *left = a.row<ipr::Vec3f>(y), *right = b.row<ipr::Vec3f>(y);
+        const float *weight = zone.row<float>(y);
+        for (int x = 0; x < a.width(); ++x) {
+            if (weight[x] <= 0.5f) continue;
+            double gap = 0.0;
+            for (int c = 0; c < 3; ++c) gap += std::abs(displayLevel(left[x][c]) - displayLevel(right[x][c])) / 3.0;
+            gaps.push_back(gap);
+            sum += gap;
+        }
+    }
+    if (gaps.empty()) return {{"pixels", 0}};
+    const auto p95 = gaps.begin() + std::ptrdiff_t(0.95 * double(gaps.size() - 1));
+    std::nth_element(gaps.begin(), p95, gaps.end());
+    return {{"pixels", double(gaps.size())}, {"mean_levels", sum / double(gaps.size())}, {"p95_levels", *p95}};
+}
+
+// Root mean square of what a blur of 1.5 pixels removes, luminance, display levels: the fine detail.
+double fineDetail(const ipr::Image &rgb, const ipr::Image &zone, bool inside)
+{
+    ipr::Image luminance = ipr::Image::create(rgb.size(), ipr::Depth::F32, 1);
+    for (int y = 0; y < rgb.height(); ++y) {
+        const auto *in = rgb.row<ipr::Vec3f>(y);
+        float *out = luminance.mutableRow<float>(y);
+        for (int x = 0; x < rgb.width(); ++x)
+            out[x] = float(displayLevel(0.2627f * in[x][0] + 0.6780f * in[x][1] + 0.0593f * in[x][2]));
+    }
+    const ipr::Image blurred = ipr::gaussianBlurred(luminance, 1.5, ipr::BlurBorder::LastPixel);
+    double sum = 0.0;
+    qint64 count = 0;
+    for (int y = 0; y < rgb.height(); ++y) {
+        const float *value = luminance.row<float>(y), *slow = blurred.row<float>(y), *weight = zone.row<float>(y);
+        for (int x = 0; x < rgb.width(); ++x) {
+            if (inside ? weight[x] <= 0.5f : weight[x] > 0.0f) continue;
+            sum += double(value[x] - slow[x]) * double(value[x] - slow[x]);
+            ++count;
+        }
+    }
+    return count ? std::sqrt(sum / double(count)) : 0.0;
+}
+
+ipr::Recti around(const ipr::Image &zone, int margin)
+{
+    int left = zone.width(), top = zone.height(), right = -1, bottom = -1;
+    for (int y = 0; y < zone.height(); ++y)
+        for (int x = 0; x < zone.width(); ++x)
+            if (zone.row<float>(y)[x] > 0.0f) {
+                left = std::min(left, x); right = std::max(right, x);
+                top = std::min(top, y); bottom = y;
+            }
+    return ipr::Recti(left - margin, top - margin, right - left + 1 + 2 * margin, bottom - top + 1 + 2 * margin) &
+           ipr::Recti(0, 0, zone.width(), zone.height());
+}
+
+int photos(const QStringList &files, const QString &output)
+{
+    QJsonArray records;
+    for (const QString &file : files) {
+        const auto master = RawDecoder::decode(file);
+        if (master.isNull()) { std::cerr << "Cannot decode " << file.toStdString() << '\n'; return 1; }
+        const auto proxy = RenderChain::editProxy(master);
+        const ipr::Image full = rgbOf(master.linearRgba), reduced = rgbOf(proxy.linearRgba);
+        for (const float radius : {0.004f, 0.015f, 0.04f}) {   // of the long side: a dust spot, an object, a large zone
+            for (int place = 0; place < 8; ++place) {
+                Retouch::Operation operation;
+                LocalAdjustments::BrushStroke stroke;
+                stroke.size = radius;
+                stroke.feather = 0.2f;
+                const float x = 0.14f + 0.24f * float(place % 4), y = place < 4 ? 0.3f : 0.7f;
+                stroke.points = {{x - radius / 2, y}, {x + radius / 2, y + radius / 3}};
+                operation.strokes.push_back(stroke);
+                ipr::Image preview = reduced.clone(), exported = full.clone();
+                QElapsedTimer timer;
+                timer.start();
+                const int smallFailures = Retouch::apply(preview, {operation});
+                const double smallMs = double(timer.nsecsElapsed()) / 1e6;
+                timer.restart();
+                const int fullFailures = Retouch::apply(exported, {operation});
+                const double fullMs = double(timer.nsecsElapsed()) / 1e6;
+                const ipr::Image zone = Retouch::coverage(operation, reduced.size());
+                const ipr::Image fullZone = Retouch::coverage(operation, full.size());
+                const ipr::Recti window = around(fullZone, 64);
+                QJsonObject record{{"photo", QFileInfo(file).fileName()}, {"radius_long_side", double(radius)}, {"place", place},
+                                   {"preview_not_done", smallFailures}, {"export_not_done", fullFailures},
+                                   {"preview_apply_ms", smallMs}, {"export_apply_ms", fullMs},
+                                   {"gap", levelGap(preview, ipr::resized(exported, preview.size(), ipr::Interpolation::Area), zone)},
+                                   {"export_fine_detail", fineDetail(exported.copy(window), fullZone.copy(window), true)},
+                                   {"surrounding_fine_detail", fineDetail(full.copy(window), fullZone.copy(window), false)}};
+                records.append(record);
+            }
+        }
+        std::cout << QFileInfo(file).fileName().toStdString() << std::endl;
+    }
+    const QJsonObject proof{{"schema_version", 1}, {"data_version", versionOf(output)}, {"campaign", "retouch-preview-export-photos"},
+        {"created_utc", QDateTime::currentDateTimeUtc().toString(Qt::ISODateWithMs)},
+        {"candidate_commit", gitOutput({"rev-parse", "HEAD"})}, {"candidate_dirty", !gitOutput({"status", "--porcelain"}).isEmpty()},
+        {"method", "Removal of 8 places by 3 brush radii per photo, neutral RAW development. The zone of the 2048-pixel preview against "
+                   "the whole-resolution one reduced by area to the same size, mean over RGB of the sRGB-encoded absolute difference "
+                   "(coverage > 0.5). Fine detail: RMS of what a Gaussian blur of 1.5 pixels removes, at whole resolution."},
+        {"records", records}};
+    QFile out(output);
+    const auto bytes = QJsonDocument(proof).toJson(QJsonDocument::Indented);
+    return out.open(QIODevice::NewOnly | QIODevice::WriteOnly) && out.write(bytes) == bytes.size() ? 0 : 1;
+}
+
+int sparseEdge(const QString &output)
+{
+    const ipr::Size size(6144, 1536), preview(2048, 512);
+    auto image = ipr::Image::create(size, ipr::Depth::F32, 3);
+    auto mask = ipr::Image::zeros(size, ipr::Depth::U8, 1);
+    constexpr int thinX = 6087, thinY = 705;
+    for (int y = 0; y < size.height; ++y) {
+        auto *row = image.mutableRow<ipr::Vec3f>(y);
+        for (int x = 0; x < size.width; ++x)
+            row[x] = {.18f, .20f, .22f};
+    }
+    // Both components are in one object mask. Sampling the 3x reduction at
+    // pixel centres misses the one-pixel component's horizontal phase.
+    for (int y = 730; y < 794; ++y) {
+        auto *row = image.mutableRow<ipr::Vec3f>(y);
+        auto *selected = mask.mutableRow<std::uint8_t>(y);
+        for (int x = 3000; x < 3064; ++x) {
+            row[x] = {.9f, .8f, .7f};
+            selected[x] = 255;
+        }
+    }
+    image.mutableRow<ipr::Vec3f>(thinY)[thinX] = {.9f, .8f, .7f};
+    mask.mutableRow<std::uint8_t>(thinY)[thinX] = 255;
+    Retouch::Operation operation;
+    operation.objectPixels = std::make_shared<const ipr::Image>(mask.share());
+    operation.objectMargin = 0.0f;
+    const auto fullZone = Retouch::coverage(operation, size);
+    const auto previewZone = Retouch::coverage(operation, preview);
+    const auto before = image.row<ipr::Vec3f>(thinY)[thinX];
+    const int failures = Retouch::apply(image, {operation});
+    const auto after = image.row<ipr::Vec3f>(thinY)[thinX];
+    const double centralChange = .9 - double(image.row<ipr::Vec3f>(750)[3030][0]);
+    const QJsonObject proof{{"schema_version", 1}, {"data_version", versionOf(output)},
+        {"campaign", "retouch-sparse-edge"}, {"candidate_commit", gitOutput({"rev-parse", "HEAD"})},
+        {"tool_sha256", hashOf(QCoreApplication::applicationFilePath())},
+        {"created_utc", QDateTime::currentDateTimeUtc().toString(Qt::ISODateWithMs)},
+        {"source_px", QJsonArray{size.width, size.height}}, {"preview_px", QJsonArray{preview.width, preview.height}},
+        {"thin_xy", QJsonArray{thinX, thinY}}, {"full_coverage_thin", fullZone.row<float>(thinY)[thinX]},
+        {"preview_area_around_thin", previewZone.row<float>(thinY / 3)[thinX / 3]},
+        {"thin_before_red", before[0]}, {"thin_after_red", after[0]},
+        {"main_component_red_change", centralChange}, {"reported_failures", failures}};
+    QFile file(output);
+    const auto bytes = QJsonDocument(proof).toJson(QJsonDocument::Indented);
+    return file.open(QIODevice::WriteOnly | QIODevice::NewOnly) && file.write(bytes) == bytes.size() ? 0 : 1;
+}
 } // namespace
 
 int main(int argc, char **argv)
 {
     QCoreApplication app(argc,argv);
-    if (argc!=2) { std::cerr << "Usage: iprRetouchGeometryAudit OUTPUT.json\n"; return 2; }
+    if (argc == 3 && app.arguments()[1] == QStringLiteral("sparse-edge"))
+        return sparseEdge(app.arguments()[2]);
+    if (argc > 3 && app.arguments()[1] == QStringLiteral("photos")) {
+        try { return photos(app.arguments().mid(3), app.arguments()[2]); }
+        catch (const std::exception &error) { std::cerr << error.what() << '\n'; return 1; }
+    }
+    if (argc!=2) { std::cerr << "Usage: iprRetouchGeometryAudit OUTPUT.json | photos OUTPUT.json RAW... | sparse-edge OUTPUT.json\n"; return 2; }
     const QString output=QString::fromLocal8Bit(argv[1]);
     if (QFile::exists(output)) { std::cerr << "Evidence already exists\n"; return 2; }
     try {
@@ -189,7 +384,7 @@ int main(int argc, char **argv)
                 }
             }
         }
-        const QJsonObject proof{{"schema_version",1},{"data_version","v001"},
+        const QJsonObject proof{{"schema_version",1},{"data_version",versionOf(output)},
             {"campaign","retouch-preview-export-geometry"},{"created_utc",QDateTime::currentDateTimeUtc().toString(Qt::ISODateWithMs)},
             {"candidate_commit",gitOutput({"rev-parse","HEAD"})},{"candidate_dirty",!gitOutput({"status","--porcelain"}).isEmpty()},
             {"tool_sha256",hashOf(app.applicationFilePath())},{"probe_source_sha256",hashOf(QString::fromUtf8(__FILE__))},

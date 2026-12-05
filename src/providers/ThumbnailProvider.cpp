@@ -2,6 +2,7 @@
 
 #include "RawDecoder.h"
 
+#include <QCoreApplication>
 #include <QFileInfo>
 #include <QImageReader>
 #include <QMutexLocker>
@@ -46,7 +47,7 @@ public:
         } catch (...) {
             // No exception may escape a Qt worker. Keep completion as the
             // final action, including when decoding or allocation fails.
-            m_error = QStringLiteral("Impossible de charger la vignette.");
+            m_error = QCoreApplication::translate("ThumbnailProvider", "Impossible de charger la vignette.");
         }
         emit finished();
     }

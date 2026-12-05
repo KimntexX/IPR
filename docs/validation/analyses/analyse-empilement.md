@@ -143,3 +143,139 @@ l'utilisateur.
   de netteté ne sont pas mesurés.
 - La parité du rendu sans empilement n'est pas à refaire : aucun fichier du moteur de
   rendu n'est modifié.
+
+## 2 décembre 2026 — Mesure de la définition et référence Bayer drizzle (#76)
+
+Le [banc de définition](../../../tests/stack_detail_audit.py) mesure les mêmes
+zones sur la meilleure vue seule, la pile actuelle et une variante facultative.
+Le [protocole](../../architecture/empilement-et-panorama.md#8-qualification-de-la-définition-76)
+fixe l'échelle physique, la couverture et les prises à comparer.
+
+La [preuve synthétique v1](../raw/stack-detail-synthetic-v001-20261202T124218Z.json)
+vérifie que la chaîne de mesure retrouve la perte de définition imposée au
+témoin flouté et le niveau de détail attendu du Bayer drizzle sur une grille
+idéale de 16 phases. La pile témoin est une image analytique avec flou et bruit
+imposés. Les mesures de la pile réelle IPR restent à faire sur les vraies rafales.
+
+| État synthétique | MTF50 (cycles/pixel natif) | FWHM grand axe (pixels natifs) | Écart-type de l'aplat sur la grille native |
+| --- | ---: | ---: | ---: |
+| Vue seule | 0,222 | 3,084 | 0,00289 |
+| Témoin flouté | 0,179 | 3,925 | 0,000732 |
+| Bayer drizzle ×2 | 0,220 | 3,071 | 0,000210 |
+
+Suite de l'étude. Rejouer avec la pile issue de `StackMerge` et les mêmes
+RAW sur les deux boîtiers. Figer les zones, l'ordre de sélection et les
+paramètres avant de regarder la sortie. Les planches doivent montrer les
+détails, le bruit et les zones à faible couverture à échelle égale.
+
+## 3 décembre 2026 — Disque qui se remplit pendant l'écriture
+
+L'empilement, le panorama et la fusion HDR écrivent leurs images recalées dans un dossier temporaire.
+Le manque de place était refusé avant l'écriture, mais un disque qui se remplit **pendant** l'écriture
+n'avait jamais été essayé.
+
+- **Défaut corrigé** : une petite image tenait dans la mémoire tampon du fichier, et l'erreur de sa
+  dernière écriture était perdue à la fermeture. C'est le cas des masques du panorama. Le tampon est
+  maintenant vidé et contrôlé avant la fermeture (`FrameSpool::write`).
+- **Tests** : `stackTests`, `panoramaTests` et `hdrJobTests` remplissent le disque en cours de travail.
+  Le calcul s'arrête avec le message « Vérifiez l'espace libre », ne rend aucune image et supprime son
+  dossier temporaire. Sous Linux, les écritures passent par `/dev/full` et reçoivent la vraie erreur du
+  système. Sous Windows et macOS, le test rend seulement le fichier impossible à créer.
+
+Aucun disque réellement plein n'a été essayé dans l'application.
+
+## 2 décembre 2026 — Pile actuelle sur deux séries réelles (#76)
+
+Le [banc photographique](../../../tests/stack_detail_from_audit.py) reprend
+les transformations de `iprStackAudit` pour retrouver le même bord dans
+chaque RAW, puis mesure la MTF50 sur les pixels natifs de chaque prise.
+La meilleure image est celle dont la MTF50 est la plus haute sur ce bord,
+parmi les vues retenues par la pile. L’ajustement d’une droite se fait près
+du segment décrit dans la preuve. La pile actuelle est mesurée après
+réouverture de son DNG linéaire en Rec.2020. Les deux séries proviennent
+du corpus existant et utilisent des contours naturels, porte et tissu.
+
+| Série | Pile | Meilleure prise | MTF50 seule → pile, cycles/pixel | Bruit résiduel seule → pile |
+| --- | ---: | --- | ---: | ---: |
+| R6 Mark III, porte à main levée | 12 | `6V1A9827.CR3` | 0,210 → 0,198 (−5,9 %) | 0,00874 → 0,00388 (−55,7 %) |
+| EOS 60D, tissu devant un mur | 5 | `IMG_9433.CR2` | 0,1105 → 0,1084 (−1,9 %) | 0,00779 → 0,00366 (−53,0 %) |
+
+Preuves complètes. [R6 Mark III](../raw/stack-detail-real-r6iii-v001-20261202T210512Z.json) et [EOS 60D](../raw/stack-detail-real-60d-v001-20261202T210421Z.json).
+
+La pile réduit le bruit résiduel des aplats dans les deux scènes. Sur
+les bords retenus, elle donne une MTF50 inférieure à la meilleure prise.
+L’écart du 60D est faible et sa répétabilité n’a pas été mesurée.
+Les dépassements autour du bord et la trame d’aplat diminuent.
+Le décalage rouge-vert mesuré augmente d’environ 0,05 pixel côté R6
+et 0,15 pixel en valeur absolue côté 60D. Le bord du tissu oppose deux
+surfaces de couleurs différentes et ne fournit pas une cible de
+qualification de l’aberration chromatique.
+
+Ces deux mesures fixent une première référence de la pile RGB pour le
+portage Bayer drizzle. Quantifier le gain du CFA ×1/×2 sur une mire ou
+plusieurs étoiles isolées, et mesurer la couverture par canal. Utiliser
+des décalages de capteur variés et reporter aussi les échecs de recalage
+ou les zones sans mesure.
+
+## 3 décembre 2026 — Conditions de raccordement de Bayer drizzle (#76)
+
+Les mêmes homographies de la pile RGB sont rejouées sur un damier
+Bayer RGGB de signal constant. Trois fenêtres de 64 × 64 pixels natifs
+par scène couvrent le bord, l'aplat et le centre. La simulation suppose
+un même repère CFA après orientation, des poids unitaires et une
+empreinte carrée de 0,8 pixel natif. Elle donne la couverture
+géométrique possible sous ces hypothèses. Elle ne mesure ni le détail
+du rendu CFA ni les erreurs locales du recalage réellement en CFA.
+
+| Rafale | Vues | Erreur de recalage globale par vue, hors référence | Pixels sans au moins un canal, ×1 | Pixels sans au moins un canal, ×2 |
+| --- | ---: | ---: | ---: | ---: |
+| R6 III, porte | 12 | 0,41 à 0,64 px natif | 0 % sur les trois fenêtres | 0 % sur les trois fenêtres |
+| 60D, tissu | 5 | 0,58 à 0,66 px natif | 0 % sur les trois fenêtres | 8,5 à 12,5 % selon la fenêtre |
+
+La pile RGB actuelle réduit le bruit d'environ 56 % sur le R6 III
+et 53 % sur le 60D. Sur les bords mesurés, sa MTF50 reste inférieure
+à celle des meilleures vues de 5,9 % et 1,9 %. La série du R6 III
+offre des décalages assez variés pour essayer le ×2. Son recalage
+global demande une vérification subpixel locale avant de compter
+sur cette couverture. La courte série du 60D laisse des lacunes
+rouges ou bleues au ×2. Jusqu'à 19,8 % des pixels d'un canal y
+reçoivent moins du quart de son poids médian.
+
+**Décision proposée.** Garder la pile RGB par défaut. Essayer d'abord
+Bayer drizzle ×1 sur les deux boîtiers et ×2 sur un lot de 16 à 32
+vues nettes aux décalages variés. Le nombre cible donne une marge
+pour répartir les prises sur les phases Bayer et compenser les
+rejets. La couverture rouge, verte et bleue et la répétition des
+observations par zone font foi. À ×2, vérifier localement un résidu
+de recalage d'environ 0,2 pixel natif ou moins comme première cible
+de qualification. Pour une zone sous-échantillonnée ou mal recalée,
+conserver la pile RGB. Avant d'exposer l'option, mesurer MTF50 ou FWHM,
+bruit à échelle égale et artefacts face à la meilleure vue et à la
+pile actuelle.
+
+[Preuve JSON](../raw/stack-drizzle-coverage-v001-20261203T192020Z.json)
+
+## 4 décembre 2026 — Résultat de l’essai Bayer drizzle à résolution native (#76)
+
+L’essai a utilisé le même recalage, le même recadrage et les mêmes vues que
+la pile RVB. Les mesures de définition et de bruit portent sur les mêmes
+zones après réouverture des DNG en Rec.2020 linéaire. Les temps comprennent
+le décodage, le recalage et la fusion.
+
+| Boîtier | MTF50, meilleure vue → pile RVB → Bayer ×1 (cycles/pixel) | Bruit d’aplat, RVB → Bayer ×1 | Temps, RVB → Bayer ×1 | Pic de RAM, RVB → Bayer ×1 |
+| --- | ---: | ---: | ---: | ---: |
+| EOS 60D, 5 vues | 0,11125 → 0,10978 → 0,10945 | 0,00476 → 0,00475 | 52,60 → 61,43 s | 1,33 → 1,38 Go |
+| EOS R6 Mark III, 12 vues | 0,21459 → 0,22605 → 0,21218 | 0,00419 → 0,00456 | 103,94 → 184,16 s | 2,33 → 2,46 Go |
+
+Le 60D reçoit en moyenne 9,3 % de contribution Bayer. Son résultat est
+proche de la pile RVB, pour environ 9 s de traitement de plus. Sur le R6
+Mark III, la contribution Bayer atteint 85,3 %, la MTF50 recule de 6,1 %
+et le bruit d’aplat augmente de 8,8 %. La trame périodique de luminance
+diminue, avec davantage de sous-dépassement du bord et de décalage
+rouge–vert sur cette zone. Les deux rafales étaient statiques.
+
+**Décision du 4 décembre.** L’essai Bayer ×1 est abandonné. La pile RVB
+reste la méthode d’empilement. Les mesures sont conservées et la branche
+expérimentale `patch_stack_bayer_drizzle` reste disponible dans l’historique.
+[Preuve 60D](../raw/stack-bayer-drizzle-60d-v001-20261204T095349Z.json) ·
+[Preuve R6 Mark III](../raw/stack-bayer-drizzle-r6iii-v001-20261204T095841Z.json)
