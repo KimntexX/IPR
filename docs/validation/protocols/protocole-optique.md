@@ -76,3 +76,39 @@ Indiquez les noms des RAW du mur, de la façade et du recadrage 1,6×.
 Le banc vérifie les métadonnées avant de comparer les structures recalées
 et les gains de vignettage du centre aux coins.
 [Issue #26](https://github.com/KimntexX/IPR/issues/26)
+
+## Mesurer un objectif avec l'assistant — 5 décembre 2026
+
+L'assistant d'objectif (branche `patch_lens_assistant`, pas encore dans `dev`) crée le profil d'un objectif sur un
+boîtier. Il mesure la distorsion et les franges colorées sur des photos d'une scène lointaine, et le vignettage sur des
+aplats. Ce profil ne vaut que pour ce boîtier et cet objectif. Il sert jusqu'à 10 % au-delà des focales mesurées : il
+faut donc mesurer les deux bouts d'un zoom. Le mode d'emploi rejoindra le chapitre « Optique » du manuel avec
+l'assistant.
+
+**Réglages communs.** RAW, mode manuel, 100 à 400 ISO, mise au point manuelle à l'infini. Coupez la stabilisation
+sur l'objectif **et** sur le boîtier.
+
+**La scène.** À chaque focale, 9 photos à f/8, sur trépied si possible :
+- visez des bâtiments détaillés à plus de 100 m, sans premier plan proche, avec peu de ciel, sans arbres agités ni
+  passants ;
+- faites 3 rangées de 3 photos, de gauche à droite, en décalant d'une demi-image à chaque fois ;
+- gardez la même exposition et la même mise au point pour les 9.
+
+**Les aplats.** Aux mêmes focales, une photo par ouverture. Plaquez un diffuseur blanc contre l'objectif (plastique
+opalin ou feuille blanche bien tendue), puis visez un ciel uniforme ou un mur clair. Placez l'histogramme vers le
+milieu, sans zone brûlée. Sans aplat, le vignettage n'est pas mesuré.
+
+**Plan pour le Sigma 70-200 mm F2.8 DG OS HSM S018 sur le R6 Mark III.**
+
+| Série | Focales | Réglages | Photos |
+| --- | --- | --- | --- |
+| Scène | 70, 100, 135 et 200 mm | f/8, 9 photos par focale | 36 |
+| Aplats | 70, 100, 135 et 200 mm | f/2,8, f/4, f/5,6 et f/8 | 16 |
+
+Rangez les photos dans `tests/image/objectifs/sigma-70-200/scene` et `tests/image/objectifs/sigma-70-200/aplats`,
+sans les trier par focale : IPR la lit dans les fichiers. L'assistant trie aussi lui-même les scènes et les aplats, et
+dit quelles photos refaire.
+
+Le profil obtenu est ensuite comparé à ceux d'Adobe et de Lensfun ([#26](https://github.com/KimntexX/IPR/issues/26)).
+Le RF 24-105 mm F2.8 vient après le Sigma : selon le résultat, sa liste de prises pourra être raccourcie. Un objectif
+derrière un multiplicateur se mesure comme un objectif à part ([#78](https://github.com/KimntexX/IPR/issues/78)).
