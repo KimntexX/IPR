@@ -78,10 +78,10 @@ def metrics(before, after, neutral=None):
         histogram += np.bincount(magnitude.max(axis=2).ravel(), minlength=len(histogram))
     total = h * w
     cdf = np.cumsum(histogram)
-    p95, p99 = [int(np.searchsorted(cdf, q * total)) for q in (.95, .99)]
+    p50, p95, p99 = [int(np.searchsorted(cdf, q * total)) for q in (.50, .95, .99)]
     return dict(pixels=total, mean_signed_dn16=(sums / total).tolist(),
                 mae_dn16=(absolute / total).tolist(), rmse_dn16=np.sqrt(squared / total).tolist(),
-                p95_max_channel_dn16=p95, p99_max_channel_dn16=p99,
+                p50_max_channel_dn16=p50, p95_max_channel_dn16=p95, p99_max_channel_dn16=p99,
                 max_dn16=int(np.flatnonzero(histogram)[-1]), identical_fraction=float(histogram[0] / total),
                 above_1_255=float(histogram[258:].sum() / total),
                 above_2_255=float(histogram[515:].sum() / total))

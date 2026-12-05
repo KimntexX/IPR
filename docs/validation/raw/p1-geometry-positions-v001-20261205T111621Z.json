@@ -1,0 +1,154 @@
+{
+  "campaign_id": "p1-geometry-positions-v001-20261205T111621Z",
+  "analyzer_version": 1,
+  "protocol": "P1 O6 and issue #31",
+  "protocol_version": 1,
+  "schema_version": 1,
+  "data_version": 1,
+  "measured_at_utc": "2026-12-05T11:16:21.412304+00:00",
+  "analyzer": "tests/audit_p1_geometry_positions.py",
+  "parent_geometry_proof": "p1-o6-geometrie-v001-20261205T105519Z.json",
+  "candidate": {
+    "commit": "8b88ebe",
+    "dev_base": "1dcc35b",
+    "libraw": "0.22.3",
+    "executable_sha256": "a1780b29fcd9d82198e195458ff5a596a9d449b8e46263e217cbf90c3eda6c91",
+    "raw_manifest_sha256": "e706769780f2c54dbeff591e087b02120ef997147ca282ba38bedd1d8b3f0c79"
+  },
+  "numpy_version": "1.26.4",
+  "results": [
+    {
+      "source": "IMG_7217.CR2",
+      "plain": {
+        "status": "measured",
+        "candidates": 105,
+        "retained": 105,
+        "median_dx_dy_px": [
+          0.026010690910918222,
+          0.03068673731736841
+        ],
+        "p50_px": 0.13385545002917207,
+        "p95_px": 0.22702624564553772,
+        "max_px": 0.2831721506543667
+      },
+      "masked": {
+        "status": "measured",
+        "candidates": 122,
+        "retained": 122,
+        "median_dx_dy_px": [
+          0.002077313586899526,
+          0.021124853970112458
+        ],
+        "p50_px": 0.10794566472675822,
+        "p95_px": 0.23666166514139456,
+        "max_px": 0.271642218064727
+      },
+      "sample_hashes": {
+        "IMG_7217-application-0.png": "df91d27e1ac952b619230e6e966ffd45f11e224ebe9f7fb7938b2a7e61ffaff7",
+        "IMG_7217-application-1.png": "2320af69784a8702d4629c94bba55e2a74e6ef1776532094952d391a0c30ed9d",
+        "IMG_7217-application-2.png": "72951a64bf67be52cd230a8777049f4781ac069150439cf8c90aae65ffa9f073",
+        "IMG_7217-application-3.png": "d355b337645fb9d1b292ac268f002d4f6a576237974c1e8af3d1df3b5492823b"
+      }
+    },
+    {
+      "source": "_MG_7597.CR2",
+      "plain": {
+        "status": "measured",
+        "candidates": 334,
+        "retained": 334,
+        "median_dx_dy_px": [
+          0.0006981511727819444,
+          0.0028345250477561862
+        ],
+        "p50_px": 0.11264636512038068,
+        "p95_px": 0.22105038386962486,
+        "max_px": 0.26209882605008955
+      },
+      "masked": {
+        "status": "measured",
+        "candidates": 334,
+        "retained": 334,
+        "median_dx_dy_px": [
+          0.0016119914061119298,
+          0.003413021077602935
+        ],
+        "p50_px": 0.11280223679305457,
+        "p95_px": 0.21852728182528705,
+        "max_px": 0.28363804778973245
+      },
+      "sample_hashes": {
+        "_MG_7597-application-0.png": "902dd519c42bc7d18f27784163c1f99ca48d4e23527ddfc60cad2adc9e9e58c0",
+        "_MG_7597-application-1.png": "37eba9156f1fb054d7a24b5c1cd5864b4003e071b6a0614f2300fdf6db0eeb57",
+        "_MG_7597-application-2.png": "0874850b7785bc36838da87ffda188d50c9e8ccddaa415f124e04372b76d98fc",
+        "_MG_7597-application-3.png": "d8f07165f30ed2566e03ef6231a5dd432eb363a614c703de42d7d03c731ce2d1"
+      }
+    },
+    {
+      "source": "6V1A0032.CR3",
+      "plain": {
+        "status": "measured",
+        "candidates": 335,
+        "retained": 335,
+        "median_dx_dy_px": [
+          -0.0057968447594422,
+          0.005227141580599659
+        ],
+        "p50_px": 0.044896481989261404,
+        "p95_px": 0.10312218262763485,
+        "max_px": 0.1769646508652089
+      },
+      "masked": {
+        "status": "measured",
+        "candidates": 334,
+        "retained": 334,
+        "median_dx_dy_px": [
+          -0.0033895449369269613,
+          0.00411931100385108
+        ],
+        "p50_px": 0.04448153936665985,
+        "p95_px": 0.10019776269237193,
+        "max_px": 0.18893473595155735
+      },
+      "sample_hashes": {
+        "6V1A0032-application-0.png": "78c392aaee81215842898196f3cb20da2f93c5bf877f32e433fcbe6a456c54c0",
+        "6V1A0032-application-1.png": "5cf6819cc28f99ccbe48688b2dcd453cd755739cf40d8921901b715528c6e657",
+        "6V1A0032-application-2.png": "cfccfb6bfbe699ad8f0d4b183544693666cd72a169ab4b6456953f9c04378be3",
+        "6V1A0032-application-3.png": "0cde3b03d2a4f2c92c214ab4586a91e1f2be60e2e54250c1958f14f518fe3540"
+      }
+    },
+    {
+      "source": "6V1A9539.CR3",
+      "plain": {
+        "status": "measured",
+        "candidates": 324,
+        "retained": 324,
+        "median_dx_dy_px": [
+          -0.00030497585621206287,
+          0.0003032341371001146
+        ],
+        "p50_px": 0.044346032576775794,
+        "p95_px": 0.10301073361033922,
+        "max_px": 0.1328188169842772
+      },
+      "masked": {
+        "status": "measured",
+        "candidates": 325,
+        "retained": 325,
+        "median_dx_dy_px": [
+          -0.001787438158136805,
+          0.0008850879047665188
+        ],
+        "p50_px": 0.04310929671713201,
+        "p95_px": 0.09728213497119789,
+        "max_px": 0.12211692524014368
+      },
+      "sample_hashes": {
+        "6V1A9539-application-0.png": "e85ff9be488112888d2875da663c52aa63ac42145008e58afd20bed177cd53df",
+        "6V1A9539-application-1.png": "c6230fff13a42a7700c88593f6c3452a431de323eeffb25e33597186a54cbd6e",
+        "6V1A9539-application-2.png": "1034e2f5a0be3c3f52d8443dbdc3f61b3454498f246734ed7835e2475ddafca7",
+        "6V1A9539-application-3.png": "35097939095d9959fd6040c83ff66cde7e0ecd08743d0e4503f5d0bcf9e4e8f1"
+      }
+    }
+  ],
+  "method": "Phase correlation on 96 × 96 opaque luma tiles, 72 px stride, Hann window, 0.025–0.23 cycles/px, ±4 px search, interior normalized peak of at least 0.4, subpixel parabolic fit. Tile array shifts compare rendered texture."
+}

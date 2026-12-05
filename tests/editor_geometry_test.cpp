@@ -337,14 +337,19 @@ QJsonObject comparePreview(const QImage &preview, const QImage &exportedImage)
     }
     if (samples == 0)
         return {};
-    qint64 accumulated = 0;
-    int p95 = 0;
-    for (; p95 < int(histogram.size()) - 1; ++p95) {
-        accumulated += histogram[p95];
-        if (accumulated >= 0.95 * double(samples)) break;
-    }
+    const auto percentile = [&](double fraction) {
+        qint64 accumulated = 0;
+        for (int dn = 0; dn < int(histogram.size()); ++dn) {
+            accumulated += histogram[dn];
+            if (accumulated >= fraction * double(samples))
+                return dn;
+        }
+        return 0;
+    };
     return {{QStringLiteral("opaquePixels"), samples}, {QStringLiteral("alphaMismatchPixels"), alphaMismatch},
-            {QStringLiteral("maxChannelP95Dn8"), p95},
+            {QStringLiteral("maxChannelP50Dn8"), percentile(0.50)},
+            {QStringLiteral("maxChannelP95Dn8"), percentile(0.95)},
+            {QStringLiteral("maxChannelMaxDn8"), percentile(1.0)},
             {QStringLiteral("previewSize"), QStringLiteral("%1x%2").arg(preview.width()).arg(preview.height())},
             {QStringLiteral("exportSize"), QStringLiteral("%1x%2").arg(exportedImage.width()).arg(exportedImage.height())}};
 }
@@ -384,7 +389,7 @@ int photoAudit(const QString &source, const QString &destination)
     const auto saved = Sidecar::read(copy);
     const bool maskPersisted = saved && saved->settings.localMasks.size() == 1;
     const QString maskedPath = output.filePath(QStringLiteral("masked.png"));
-    if (!check(exported(editor, maskedPath, QStringLiteral("PNG"), exportTimeout).contains(QFileInfo(maskedPath).fileName()),
+    if (!check(exported(editor, maskedPath, QStringLiteral("PNG"), exportTimeout).startsWith(QStringLiteral("Image exportée")),
                "audit masked PNG exported"))
         return 2;
     editor.maskControls()->setVisible(mask, false);
@@ -392,7 +397,7 @@ int photoAudit(const QString &source, const QString &destination)
         return 2;
     const auto plain = provider.image();
     const QString plainPath = output.filePath(QStringLiteral("plain.png"));
-    if (!check(exported(editor, plainPath, QStringLiteral("PNG"), exportTimeout).contains(QFileInfo(plainPath).fileName()),
+    if (!check(exported(editor, plainPath, QStringLiteral("PNG"), exportTimeout).startsWith(QStringLiteral("Image exportée")),
                "audit unmasked PNG exported"))
         return 2;
     if (!masked.save(output.filePath(QStringLiteral("masked-preview.png"))) ||

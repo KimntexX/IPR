@@ -18,6 +18,15 @@ Les écarts d'optique et de rendu, les mesures aperçu/export avec masque et
 les cas restant à contrôler figurent dans le
 [rapport de revalidation P1](../architecture/roadmap-couche-image-sans-opencv.md#8-revalidation-photographique-p1--29-novembre-2026).
 
+**Sortie d'OpenCV, O6 et #31, 5 décembre 2026.** Rejeu du Canon EOS 60D et
+du Canon EOS R6 Mark III entre `v0.7.122-beta` et le moteur de `dev`
+`1dcc35b`. La revue photographique reste ouverte. Le
+[rejeu du 5 décembre](../architecture/roadmap-couche-image-sans-opencv.md#rejeu-o6-et-31--5-décembre-2026)
+relie les mesures et la liste des cases de suivi. L'oracle analytique
+valide les déformations bilinéaire et bicubique à 10⁻⁵ en unités de
+signal. [Issue #29](https://github.com/KimntexX/IPR/issues/29) ·
+[Issue #31](https://github.com/KimntexX/IPR/issues/31)
+
 **Optique R6 Mark III, 30 novembre 2026.** Comparaison Lightroom sur
 `6V1A0032`, 24 mm et f/5,6. Le TIFF confirme le profil intégré
 « Camera Settings ». IPR attribue 22,3 mm au capteur de cette vue plein
