@@ -108,7 +108,7 @@ surveillance et lance toute la suite sur `dev` :
 
 Une faute arrête le programme et fait échouer le test. En local, sous Linux : `python scripts/ci_memory.py
 --qt-root DOSSIER_QT`. L'option CMake est `IPR_SANITIZERS` ; `ci.py` et les paquets ne la connaissent pas. Les délais des
-tests sont multipliés (`tests/patience.h` et la fin de `CMakeLists.txt`). Ce workflow n'est pas une barrière de la
+tests sont multipliés : par 10 pour leurs attentes (`tests/patience.h`) et pour leur durée maximale (fin de `CMakeLists.txt`). Ce workflow n'est pas une barrière de la
 livraison : vérifier qu'il est vert avant une release.
 
 `damagedFilesTests` abîme au hasard, de façon reproductible, chaque type de fichier qu'IPR lit (DCP, LCP, Lensfun, DNG, TIFF,

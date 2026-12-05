@@ -1,3 +1,4 @@
+#include "patience.h"
 #include "ThumbnailProvider.h"
 #include <QGuiApplication>
 #include <QElapsedTimer>
@@ -19,7 +20,7 @@ bool check(bool condition, const char *message)
     if (!condition) std::cerr << message << '\n';
     return condition;
 }
-bool waitFor(const std::function<bool()> &done, int ms = 5000)
+bool waitFor(const std::function<bool()> &done, int ms = 5000 * Patience)
 {
     QElapsedTimer clock; clock.start();
     while (!done() && clock.elapsed() < ms) {
