@@ -1,0 +1,507 @@
+{
+ "schema_version": 1,
+ "campaign": "p1-o6-revue-utilisateur",
+ "reviewer": "user",
+ "engine": "dev 1dcc35b against v0.7.122-beta",
+ "question_by_domain": {
+  "tons": "Les ombres, les hautes lumières et les transitions de tons te conviennent-elles ?",
+  "detail": "Les textures, le grain et les contours te conviennent-ils ?",
+  "optique": "Les lignes, les coins et les franges de couleur te conviennent-ils ?",
+  "geometrie": "Le cadrage, les lignes et la position des masques te conviennent-ils ?",
+  "empilement": "La pile te convient-elle sur les détails, le bruit et les zones mobiles ?",
+  "panorama": "Les raccords, les bords et la projection te conviennent-ils ?"
+ },
+ "domains": {
+  "tons": {
+   "campaign": "revue-p1-2026-12-05",
+   "exported_utc": "2026-12-05T13:20:46.301Z",
+   "counts": {
+    "conforme": 29,
+    "non-juge": 3
+   },
+   "cases": [
+    {
+     "cas": "IMG_7217-neutre",
+     "reponse": "conforme",
+     "commentaire": ""
+    },
+    {
+     "cas": "IMG_7217-exposition",
+     "reponse": "conforme",
+     "commentaire": ""
+    },
+    {
+     "cas": "IMG_7217-contraste",
+     "reponse": "conforme",
+     "commentaire": ""
+    },
+    {
+     "cas": "IMG_7217-ombres",
+     "reponse": "conforme",
+     "commentaire": ""
+    },
+    {
+     "cas": "IMG_7217-hautes-lumieres",
+     "reponse": "conforme",
+     "commentaire": ""
+    },
+    {
+     "cas": "IMG_7217-blancs",
+     "reponse": "conforme",
+     "commentaire": ""
+    },
+    {
+     "cas": "IMG_7217-noirs",
+     "reponse": "conforme",
+     "commentaire": ""
+    },
+    {
+     "cas": "IMG_7217-courbe",
+     "reponse": "conforme",
+     "commentaire": ""
+    },
+    {
+     "cas": "_MG_7597-neutre",
+     "reponse": "conforme",
+     "commentaire": ""
+    },
+    {
+     "cas": "_MG_7597-exposition",
+     "reponse": "conforme",
+     "commentaire": ""
+    },
+    {
+     "cas": "_MG_7597-contraste",
+     "reponse": "conforme",
+     "commentaire": ""
+    },
+    {
+     "cas": "_MG_7597-ombres",
+     "reponse": "conforme",
+     "commentaire": ""
+    },
+    {
+     "cas": "_MG_7597-hautes-lumieres",
+     "reponse": "conforme",
+     "commentaire": ""
+    },
+    {
+     "cas": "_MG_7597-blancs",
+     "reponse": "conforme",
+     "commentaire": ""
+    },
+    {
+     "cas": "_MG_7597-noirs",
+     "reponse": "conforme",
+     "commentaire": ""
+    },
+    {
+     "cas": "_MG_7597-courbe",
+     "reponse": "conforme",
+     "commentaire": ""
+    },
+    {
+     "cas": "6V1A0032-neutre",
+     "reponse": "conforme",
+     "commentaire": ""
+    },
+    {
+     "cas": "6V1A0032-exposition",
+     "reponse": "conforme",
+     "commentaire": ""
+    },
+    {
+     "cas": "6V1A0032-contraste",
+     "reponse": "conforme",
+     "commentaire": ""
+    },
+    {
+     "cas": "6V1A0032-ombres",
+     "reponse": "conforme",
+     "commentaire": ""
+    },
+    {
+     "cas": "6V1A0032-hautes-lumieres",
+     "reponse": "conforme",
+     "commentaire": ""
+    },
+    {
+     "cas": "6V1A0032-blancs",
+     "reponse": "non-juge",
+     "commentaire": ""
+    },
+    {
+     "cas": "6V1A0032-noirs",
+     "reponse": "non-juge",
+     "commentaire": ""
+    },
+    {
+     "cas": "6V1A0032-courbe",
+     "reponse": "non-juge",
+     "commentaire": ""
+    },
+    {
+     "cas": "6V1A9539-neutre",
+     "reponse": "conforme",
+     "commentaire": ""
+    },
+    {
+     "cas": "6V1A9539-exposition",
+     "reponse": "conforme",
+     "commentaire": ""
+    },
+    {
+     "cas": "6V1A9539-contraste",
+     "reponse": "conforme",
+     "commentaire": ""
+    },
+    {
+     "cas": "6V1A9539-ombres",
+     "reponse": "conforme",
+     "commentaire": ""
+    },
+    {
+     "cas": "6V1A9539-hautes-lumieres",
+     "reponse": "conforme",
+     "commentaire": ""
+    },
+    {
+     "cas": "6V1A9539-blancs",
+     "reponse": "conforme",
+     "commentaire": ""
+    },
+    {
+     "cas": "6V1A9539-noirs",
+     "reponse": "conforme",
+     "commentaire": ""
+    },
+    {
+     "cas": "6V1A9539-courbe",
+     "reponse": "conforme",
+     "commentaire": ""
+    }
+   ]
+  },
+  "detail": {
+   "campaign": "revue-p1-2026-12-05",
+   "exported_utc": "2026-12-05T13:25:03.045Z",
+   "counts": {
+    "conforme": 28
+   },
+   "cases": [
+    {
+     "cas": "IMG_7217-texture",
+     "reponse": "conforme",
+     "commentaire": ""
+    },
+    {
+     "cas": "IMG_7217-clarte",
+     "reponse": "conforme",
+     "commentaire": ""
+    },
+    {
+     "cas": "IMG_7217-voile",
+     "reponse": "conforme",
+     "commentaire": ""
+    },
+    {
+     "cas": "IMG_7217-voile-et-courbe",
+     "reponse": "conforme",
+     "commentaire": ""
+    },
+    {
+     "cas": "IMG_7217-netteté",
+     "reponse": "conforme",
+     "commentaire": ""
+    },
+    {
+     "cas": "IMG_7217-bruit-luminance",
+     "reponse": "conforme",
+     "commentaire": ""
+    },
+    {
+     "cas": "IMG_7217-bruit-couleur",
+     "reponse": "conforme",
+     "commentaire": ""
+    },
+    {
+     "cas": "_MG_7597-texture",
+     "reponse": "conforme",
+     "commentaire": ""
+    },
+    {
+     "cas": "_MG_7597-clarte",
+     "reponse": "conforme",
+     "commentaire": ""
+    },
+    {
+     "cas": "_MG_7597-voile",
+     "reponse": "conforme",
+     "commentaire": ""
+    },
+    {
+     "cas": "_MG_7597-voile-et-courbe",
+     "reponse": "conforme",
+     "commentaire": ""
+    },
+    {
+     "cas": "_MG_7597-netteté",
+     "reponse": "conforme",
+     "commentaire": ""
+    },
+    {
+     "cas": "_MG_7597-bruit-luminance",
+     "reponse": "conforme",
+     "commentaire": ""
+    },
+    {
+     "cas": "_MG_7597-bruit-couleur",
+     "reponse": "conforme",
+     "commentaire": ""
+    },
+    {
+     "cas": "6V1A0032-texture",
+     "reponse": "conforme",
+     "commentaire": ""
+    },
+    {
+     "cas": "6V1A0032-clarte",
+     "reponse": "conforme",
+     "commentaire": ""
+    },
+    {
+     "cas": "6V1A0032-voile",
+     "reponse": "conforme",
+     "commentaire": ""
+    },
+    {
+     "cas": "6V1A0032-voile-et-courbe",
+     "reponse": "conforme",
+     "commentaire": ""
+    },
+    {
+     "cas": "6V1A0032-netteté",
+     "reponse": "conforme",
+     "commentaire": ""
+    },
+    {
+     "cas": "6V1A0032-bruit-luminance",
+     "reponse": "conforme",
+     "commentaire": ""
+    },
+    {
+     "cas": "6V1A0032-bruit-couleur",
+     "reponse": "conforme",
+     "commentaire": ""
+    },
+    {
+     "cas": "6V1A9539-texture",
+     "reponse": "conforme",
+     "commentaire": ""
+    },
+    {
+     "cas": "6V1A9539-clarte",
+     "reponse": "conforme",
+     "commentaire": ""
+    },
+    {
+     "cas": "6V1A9539-voile",
+     "reponse": "conforme",
+     "commentaire": ""
+    },
+    {
+     "cas": "6V1A9539-voile-et-courbe",
+     "reponse": "conforme",
+     "commentaire": ""
+    },
+    {
+     "cas": "6V1A9539-netteté",
+     "reponse": "conforme",
+     "commentaire": ""
+    },
+    {
+     "cas": "6V1A9539-bruit-luminance",
+     "reponse": "conforme",
+     "commentaire": ""
+    },
+    {
+     "cas": "6V1A9539-bruit-couleur",
+     "reponse": "conforme",
+     "commentaire": ""
+    }
+   ]
+  },
+  "optique": {
+   "campaign": "revue-p1-2026-12-05",
+   "exported_utc": "2026-12-05T13:25:56.478Z",
+   "counts": {
+    "conforme": 8
+   },
+   "cases": [
+    {
+     "cas": "IMG_7217-correction-objectif",
+     "reponse": "conforme",
+     "commentaire": ""
+    },
+    {
+     "cas": "IMG_7217-aberrations-chromatiques",
+     "reponse": "conforme",
+     "commentaire": ""
+    },
+    {
+     "cas": "_MG_7597-correction-objectif",
+     "reponse": "conforme",
+     "commentaire": ""
+    },
+    {
+     "cas": "_MG_7597-aberrations-chromatiques",
+     "reponse": "conforme",
+     "commentaire": ""
+    },
+    {
+     "cas": "6V1A0032-correction-objectif",
+     "reponse": "conforme",
+     "commentaire": ""
+    },
+    {
+     "cas": "6V1A0032-aberrations-chromatiques",
+     "reponse": "conforme",
+     "commentaire": ""
+    },
+    {
+     "cas": "6V1A9539-correction-objectif",
+     "reponse": "conforme",
+     "commentaire": ""
+    },
+    {
+     "cas": "6V1A9539-aberrations-chromatiques",
+     "reponse": "conforme",
+     "commentaire": ""
+    }
+   ]
+  },
+  "geometrie": {
+   "campaign": "revue-p1-2026-12-05",
+   "exported_utc": "2026-12-05T13:27:52.606Z",
+   "counts": {
+    "conforme": 12
+   },
+   "cases": [
+    {
+     "cas": "IMG_7217-projection",
+     "reponse": "conforme",
+     "commentaire": ""
+    },
+    {
+     "cas": "IMG_7217-recadrage",
+     "reponse": "conforme",
+     "commentaire": ""
+    },
+    {
+     "cas": "_MG_7597-projection",
+     "reponse": "conforme",
+     "commentaire": ""
+    },
+    {
+     "cas": "_MG_7597-recadrage",
+     "reponse": "conforme",
+     "commentaire": ""
+    },
+    {
+     "cas": "6V1A0032-projection",
+     "reponse": "conforme",
+     "commentaire": ""
+    },
+    {
+     "cas": "6V1A0032-recadrage",
+     "reponse": "conforme",
+     "commentaire": ""
+    },
+    {
+     "cas": "6V1A9539-projection",
+     "reponse": "conforme",
+     "commentaire": ""
+    },
+    {
+     "cas": "6V1A9539-recadrage",
+     "reponse": "conforme",
+     "commentaire": ""
+    },
+    {
+     "cas": "IMG_7217-application",
+     "reponse": "conforme",
+     "commentaire": ""
+    },
+    {
+     "cas": "_MG_7597-application",
+     "reponse": "conforme",
+     "commentaire": ""
+    },
+    {
+     "cas": "6V1A0032-application",
+     "reponse": "conforme",
+     "commentaire": ""
+    },
+    {
+     "cas": "6V1A9539-application",
+     "reponse": "conforme",
+     "commentaire": ""
+    }
+   ]
+  },
+  "empilement": {
+   "campaign": "revue-p1-2026-12-05",
+   "exported_utc": "2026-12-05T13:29:22.254Z",
+   "counts": {
+    "non-juge": 2,
+    "conforme": 2
+   },
+   "cases": [
+    {
+     "cas": "EOS 60D",
+     "reponse": "non-juge",
+     "commentaire": ""
+    },
+    {
+     "cas": "EOS R6 Mark III",
+     "reponse": "conforme",
+     "commentaire": ""
+    },
+    {
+     "cas": "EOS 60D - correction locale",
+     "reponse": "non-juge",
+     "commentaire": ""
+    },
+    {
+     "cas": "EOS R6 Mark III - huit vues",
+     "reponse": "conforme",
+     "commentaire": ""
+    }
+   ]
+  },
+  "panorama": {
+   "campaign": "revue-p1-2026-12-05",
+   "exported_utc": "2026-12-05T13:29:53.558Z",
+   "counts": {
+    "conforme": 2
+   },
+   "cases": [
+    {
+     "cas": "EOS 60D",
+     "reponse": "conforme",
+     "commentaire": ""
+    },
+    {
+     "cas": "EOS 60D - optique désactivée",
+     "reponse": "conforme",
+     "commentaire": ""
+    }
+   ]
+  }
+ },
+ "exported_utc": "2026-12-05T13:29:53.558Z",
+ "answers": {
+  "conforme": "Oui",
+  "non-juge": "Impossible à juger"
+ }
+}

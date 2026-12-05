@@ -954,9 +954,16 @@ isole l'arrondi sans reproduire ce maximum historique à l'identique.
 - [ ] Valider l'optique sur un cas où une aberration chromatique
   latérale est réellement corrigée, et rejouer un panorama vertical
   du R6 Mark III. Garder la validation photographique globale ouverte.
-- [ ] Recueillir le contrôle visuel sur les six planches. La géométrie
+- [x] Recueillir le contrôle visuel sur les six planches. La géométrie
   de détail de `6V1A0032`, les changements des profils d'objectif, la
   netteté et les deux assemblages sont les cas à regarder en priorité.
+  Fait le 5 décembre 2026 : 81 cas sur 86 conviennent à l'utilisateur, et aucun n'est jugé faux. Les tons, le
+  détail, l'optique, la géométrie et le panorama du 60D conviennent tous, la netteté comprise. Cinq cas restent
+  impossibles à juger :
+  - les blancs, les noirs et la courbe de `6V1A0032` ;
+  - les deux piles du 60D, dont la série manque encore (#23).
+
+  Aucune correction du moteur n'est demandée. [Réponses de l'utilisateur](../validation/raw/p1-o6-revue-utilisateur-v001-20261205T132953Z.json)
 
 [Issue #31](https://github.com/KimntexX/IPR/issues/31)
 
