@@ -271,6 +271,65 @@ blanc de la référence, les tons moyens les niveaux de 2⁻⁷ à 2⁻². Il n'
 5. **Ressources :** 5 à 56 s de fusion après décodage (32 vues de 18 Mpx pour la plus longue), 1,5 Go de
    mémoire au plus, tampon vidé.
 
+## 10. Couchers de soleil, le 5 décembre 2026
+
+**Corpus.** Quatre séries prises par l'utilisateur au coucher du soleil, sur des arbres nus devant le ciel,
+avec le Sigma 70-200 mm à 70 mm, ISO 100, la vitesse seule changeant d'une vue à l'autre. L'appareil était
+au trépied, mais **déclenché à la main**, sans retardateur ni télécommande. Les RAW sont copiés des cartes,
+sans écriture, dans `tests/image/hdr/{r6iii,60d}-3-coucher/{f8,f4}`.
+
+| Série | Vues | Temps (vues par temps) | Étendue | Décalage entre vues : max / médian |
+| --- | --- | --- | --- | --- |
+| `r6iii-coucher-f8` | `6V1A9617`–`9630` | 1/1000 (2), 1/250 (2), 1/60 (3), 1/15 (3), 1/4 s (4) | 7,6 IL | 25 / 5 px |
+| `r6iii-coucher-f4` | `6V1A9631`–`9658` | 1/2000 (5), 1/500 (6), 1/125 (5), 1/30 (6), 1/8 s (6) | 7,9 IL | 14 / 4 px |
+| `60d-coucher-f8` | `IMG_9535`–`9550` | 1/1000 (4), 1/250 (4), 1/60 (3), 1/4 s (5) | 8,0 IL | 183 / 49 px |
+| `60d-coucher-f4` | `IMG_9551`–`9565` | 1/2000 à 1/8 s, 3 vues par temps | 7,8 IL | 247 / 59 px |
+
+L'appareil a donc bougé à chaque pression : peu sur le R6 Mark III, jusqu'à 247 pixels sur le 60D. La lumière
+baissait pendant les deux minutes environ de chaque série, et les branches pouvaient bouger au vent. Ces séries
+relèvent donc du palier H3 (vues décalées), pas des paliers H0 et H2, qui demandent une scène et une lumière
+stables.
+
+**Audit.** Même outil et même méthode qu'au §9, la vue du pas médian en référence, avec le rejet des fantômes
+puis en gardant toutes les vues. L'outil prend maintenant la description de la série (`--conditions`), qui
+ouvre les limites de chaque preuve ; il écrivait jusque-là celle des séries d'intérieur de novembre. Les huit
+preuves sont `docs/validation/raw/b9-hdr-audit-v001-*-coucher-*-20261205T18*.json`, mesurées avec l'outil commité
+(`candidate_dirty` faux), sources intactes.
+
+| Série | Expositions mesurées vs EXIF | Linéarité (rapport par niveau) | Bruit ombres : mesuré / lois / mesuré-cible | Recalage : résidu max | Échantillons écartés comme mobiles |
+| --- | --- | --- | --- | --- | --- |
+| `r6iii-coucher-f8` | ≤ 0,45 IL, alerte « la lumière a peut-être changé » | 0,835 à 1,049 | non mesurable | 0,67 px | 8,4 % |
+| `r6iii-coucher-f4` | ≤ 0,15 IL | 0,937 à 1,148 | non mesurable | 0,72 px | 14,5 % |
+| `60d-coucher-f8` | ≤ 0,13 IL | 0,943 à 1,047 | non mesurable | 0,91 px | 11,8 % |
+| `60d-coucher-f4` | ≤ 0,22 IL (1/2000 s) | 0,982 à 1,017 | 0,30 / 0,15 / 0,32 | 0,44 px | 3,6 % |
+
+**Lecture.**
+
+1. **Le recalage tient** : toutes les vues sont gardées et remises en place à moins d'un pixel, jusqu'à
+   247 pixels de décalage. Sur les rendus (R6 Mark III à f/4 et 60D à f/8, exposition −2 IL), les branches
+   restent nettes, sans dédoublement visible. Le palier H3 est montré pour un décalage de l'appareil sur une
+   scène fixe ; la main levée proprement dite (rotation, flou de bougé) reste à voir avec les séries 4 et 5 du
+   protocole.
+2. **Les expositions mesurées suivent les EXIF** à 0,22 IL près, sauf sur `r6iii-coucher-f8`, où la lumière a
+   baissé de 0,3 à 0,5 IL pendant la série. IPR l'a signalé de lui-même, et la fusion utilise les expositions
+   mesurées, pas celles des EXIF.
+3. **La mesure du bruit ne vaut que si les vues jumelles sont identiques au bruit près.** Ici, elles diffèrent
+   aussi par la lumière qui baisse et par l'interpolation du recalage. Sur trois séries, l'ajustement de la loi
+   de bruit donne des coefficients négatifs : la cible n'est pas définie et le rapport mesuré (0,38 à 1,09) ne
+   se lit pas. Seule `60d-coucher-f4` s'y prête : le bruit des ombres atteint la cible mesurée (0,30 pour 0,32),
+   soit environ 1,7 IL gagnés, comme au §9. À +5 IL sur le buisson à l'ombre, la fusion est plus détaillée et
+   plus propre que la vue de référence.
+4. **La linéarité** reste à ± 1,8 % sur `60d-coucher-f4`. Ailleurs, l'écart (jusqu'à −16 %) suit la lumière
+   qui change et les bords des branches recalés, pas la réponse d'IPR.
+5. **Le rejet des fantômes** écarte 3,6 à 14,5 % des échantillons. Une part vient des branches au vent, une
+   autre peut-être de la lumière qui change ; ces séries ne permettent pas de faire la différence. La question
+   reste celle du §9, point 4, à trancher sur une scène qui bouge vraiment (H4).
+6. **Ressources :** 19 à 78 s de fusion après décodage (28 vues de 24 Mpx pour la plus longue), 2,1 Go de
+   mémoire au plus.
+
+Pour les séries 1 à 3 du protocole, le retardateur de 2 s ou le téléphone, déjà demandés, sont indispensables :
+sans eux, la mesure du bruit et de la linéarité n'est pas possible.
+
 ### Reste à faire
 
 La validation partielle est suivie par l'[issue #42](https://github.com/KimntexX/IPR/issues/42).
@@ -279,7 +338,7 @@ La validation partielle est suivie par l'[issue #42](https://github.com/KimntexX
 | --- | --- | --- |
 | H0 | Séries à fort contraste du §7, en lumière qui ne scintille pas (jour, ou poses ≥ 1/50 s), R6 III et 60D | Utilisateur |
 | H1 | Ouverture du DNG flottant dans Photoshop et DxO (Lightroom : fait, #23) ; lecture du DNG 1.7 JPEG XL de Lightroom par IPR (dépendance libjxl à décider) | Utilisateur |
-| H2 | Fait sur le 60D en lumière scintillante (§9) ; à refaire sur une scène à fort contraste, où des zones sont écrêtées | Claude, avec les séries |
-| H3–H4 | Main levée, sujet mobile, robustesse du rejet des fantômes au scintillement | Claude, avec les séries |
+| H2 | Fait sur le 60D en lumière scintillante (§9) et sur `60d-coucher-f4` (§10) ; à refaire sur une scène à fort contraste et une lumière stable, au retardateur, sur les deux boîtiers | Claude, avec les séries |
+| H3–H4 | Recalage de vues décalées montré sur les deux boîtiers (§10) ; reste la vraie main levée, le sujet mobile et la robustesse du rejet des fantômes | Claude, avec les séries |
 | H5 | Compensation initiale à l'ouverture (premier rendu écrêté au blanc) : reportée le 17 novembre faute de recul, suivie par [#40](https://github.com/KimntexX/IPR/issues/40) ; validation visuelle | Utilisateur |
 | H6 | Panorama HDR | Après qualification de B8 et B9 |

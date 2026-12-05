@@ -1,9 +1,9 @@
 # Protocole — Fusion HDR
 
-Version 1 — 5 décembre 2026. Statut : prises à faire. Appliquer le [socle commun](protocole-commun.md).
+Version 1 — 5 décembre 2026. Statut : série 3 prise le 5 décembre 2026, les autres à faire. Appliquer le [socle commun](protocole-commun.md).
 
 Ce protocole dit quelles séries photographier pour valider la fusion HDR (lot B9, onglet *Assembler*). Il complète le
-[rapport de la fusion HDR](../../architecture/fusion-hdr.md) (§7 et §9) et l'[issue #42](https://github.com/KimntexX/IPR/issues/42).
+[rapport de la fusion HDR](../../architecture/fusion-hdr.md) (§7, §9 et §10) et l'[issue #42](https://github.com/KimntexX/IPR/issues/42).
 Les séries servent à trois paliers :
 
 - **H0 et H2, fort contraste :** des zones restent écrêtées dans toutes les vues sauf la plus sombre. On mesure la
@@ -72,6 +72,11 @@ mélangent pas, et la feuille n'entre pas dans la fusion.
 
 Total : 45 photos pour le R6 Mark III, 41 pour le 60D. Les séries 1 à 3 sont prioritaires. Si le temps manque,
 faites-les d'abord sur le R6 Mark III.
+
+**Série 3, prise le 5 décembre 2026** à f/8 et à f/4 sur les deux boîtiers, au trépied mais déclenchée à la main
+(rapport, §10). L'appareil a bougé à chaque pression, jusqu'à 247 pixels, et la lumière baissait : elle valide le
+recalage, pas le bruit ni la linéarité. Ne pas la refaire ; le retardateur ou le téléphone sont indispensables
+pour les séries 1 et 2, qui mesureront le bruit et la linéarité sous une lumière stable.
 
 ## Référence Lightroom
 
