@@ -953,6 +953,17 @@
     </message>
 </context>
 <context>
+    <name>DetailView</name>
+    <message>
+        <source>ressources insuffisantes ou traitement interrompu</source>
+        <translation>insufficient resources or processing interrupted</translation>
+    </message>
+    <message>
+        <source>Vue pleine résolution indisponible : %1</source>
+        <translation>Full-resolution view unavailable: %1</translation>
+    </message>
+</context>
+<context>
     <name>ExportReviewDialog</name>
     <message>
         <source>Rendu linéaire, 16 bits — primaires sRGB</source>
@@ -1681,14 +1692,6 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
     <message>
         <source>En attente de libération de mémoire : %1 Gio requis, %2 Gio disponibles. Images anciennes déchargées ; fermer d&apos;autres applications si l&apos;attente persiste.</source>
         <translation>Waiting for memory: %1 GiB needed, %2 GiB available. Older images were unloaded. Close other apps if the wait continues.</translation>
-    </message>
-    <message>
-        <source>ressources insuffisantes ou traitement interrompu</source>
-        <translation>insufficient resources or processing interrupted</translation>
-    </message>
-    <message>
-        <source>Vue pleine résolution indisponible : %1</source>
-        <translation>Full-resolution view unavailable: %1</translation>
     </message>
     <message numerus="yes">
         <source>%n retouche(s) laissée(s) sans effet : la zone est trop grande pour être reconstruite, ou sa source sort de l&apos;image.</source>

@@ -10,6 +10,7 @@
 #include "GeometryControls.h"
 #include "ImageLoading.h"
 #include "MaskControls.h"
+#include "DetailView.h"
 #include "PanelHost.h"
 #include "Prefetcher.h"
 #include "RetouchControls.h"
@@ -90,7 +91,7 @@ private:
     QTimer m_refreshTimer;
 };
 
-class ImageEditor final : public QObject, private PanelHost
+class ImageEditor final : public QObject, private PanelHost, private DetailView::Host
 {
     Q_OBJECT
     Q_PROPERTY(QAbstractItemModel *imageModel READ imageModel CONSTANT)
@@ -224,19 +225,22 @@ public:
     QUrl folder() const;
     QString imageSource() const;
     QString originalImageSource() const;
-    bool detailWanted() const { return m_detailWanted; }
-    void setDetailWanted(bool wanted);
-    QString detailImageSource() const { return m_detailSource; }
-    bool detailRendering() const { return m_detailWatcher.isRunning() || m_tileWatcher.isRunning(); }
+    bool detailWanted() const { return m_detail->wanted(); }
+    void setDetailWanted(bool wanted) { m_detail->setWanted(wanted); }
+    QString detailImageSource() const { return m_detail->imageSource(); }
+    bool detailRendering() const { return m_detail->rendering(); }
     double detailRatio() const;
-    QVariantList detailTiles() const;
-    QVariantList originalDetailTiles() const;
-    bool detailOriginalWanted() const { return m_detailOriginalWanted; }
-    void setDetailOriginalWanted(bool wanted);
-    QSize detailSize() const;
+    QVariantList detailTiles() const { return m_detail->tiles(); }
+    QVariantList originalDetailTiles() const { return m_detail->originalTiles(); }
+    bool detailOriginalWanted() const { return m_detail->originalWanted(); }
+    void setDetailOriginalWanted(bool wanted) { m_detail->setOriginalWanted(wanted); }
+    QSize detailSize() const { return m_detail->size(); }
     // The visible part of the displayed image, in pixels of detailSize, and the point the tiles
     // spread from (the pointer after a zoom, else the view's centre).
-    Q_INVOKABLE void setDetailView(double x, double y, double width, double height, double focusX, double focusY);
+    Q_INVOKABLE void setDetailView(double x, double y, double width, double height, double focusX, double focusY)
+    {
+        m_detail->setView(x, y, width, height, focusX, focusY);
+    }
     QString statusMessage() const;
     bool hasImage() const;
     bool busy() const;
@@ -496,8 +500,6 @@ private:
     void beforeDevelopmentReady();
     void filesRemoved(const QStringList &files);
     void memoryChanged();
-    void detailRendered();
-    void tileRendered();
     void previewRendered();
     void batchApplied();
     void batchExportProgressed(int done);
@@ -521,21 +523,13 @@ private:
     void startBeforeDevelopment();
     void dropBeforeDevelopment();
     // The full-resolution view: what it shows, when it is shown, its background render.
-    QByteArray detailKey() const;
-    bool detailShowable() const;
-    void refreshDetail();
-    void startDetailRender();
-    void dropDetail();
-    // The tiles of the full-resolution view, for a recipe that renders by region.
-    QByteArray originalTileKey() const;
-    bool originalTiled() const;
-    void startOriginalTile(const DetailTiles::Tile &tile, const QByteArray &key);
-    void dropOriginalTiles();
-    bool tiledDetail() const;
-    ipr::Recti detailViewRect() const;
-    void scheduleTile();
-    void dropTiles();
-    void releaseFarTiles();
+    // DetailView::Host: what the full-resolution view reaches.
+    const ColorPipeline::WorkingImage &fullResolution() const override { return m_original; }
+    bool fullResolutionIsProxy() const override { return m_masterIsProxy; }
+    QByteArray sourceIdentity() const override;
+    bool detailVisible() const override;
+    bool originalComparable() const override { return !m_neuralApplied; }
+    bool previewRendering() const override { return m_renderWatcher.isRunning(); }
     void restoreBeforeEmbeddedPreview();
     void schedulePrefetch();
     void setBusy(bool busy);
@@ -653,34 +647,7 @@ private:
     QFutureWatcher<LoadResult> m_beforeWatcher;
     std::shared_ptr<std::atomic_bool> m_beforeCancel;
     bool m_beforePending = false;
-    bool m_detailWanted = false;
-    QString m_detailSource;
-    QByteArray m_detailImageKey;           // what the provider's detail image shows
-    QByteArray m_detailRenderKey;          // what the running render will show
-    QByteArray m_detailFailedKey;          // not retried until the settings or the source change
     quint64 m_sourceGeneration = 0;        // a new decoded source: a detail of the former is stale
-    int m_detailRevision = 0;
-    QTimer m_detailDelay;                  // the settings rest before a full-resolution render
-    QFutureWatcher<RenderChain::Preview> m_detailWatcher;
-    // Tiles: those ready for m_tileKey's settings, the one rendering, the view they serve.
-    std::vector<DetailTiles::Tile> m_tiles;
-    int m_tileRevision = 0;
-    QByteArray m_tileKey;
-    QByteArray m_tileFailedKey;
-    DetailTiles::Tile m_tileRendering;
-    QByteArray m_tileRenderingKey;
-    QFutureWatcher<RenderJobs::Tile> m_tileWatcher;
-    bool m_tileRenderingOriginal = false;
-    bool m_detailOriginalWanted = false;
-    std::vector<DetailTiles::Tile> m_originalTiles;   // ready for m_originalTileKey's framing
-    QByteArray m_originalTileKey;
-    std::vector<float> m_originalFloor;               // the whole source's warp floor, for its key
-    QByteArray m_originalFloorKey;
-    ipr::Recti m_tileView;                 // visible part, pixels of detailSize; empty: not told yet
-    ipr::Point2d m_tileFocus;
-    ipr::Point2d m_tileMotion;
-    RenderChain::WholeMeasures m_wholeMeasures;
-    QByteArray m_wholeMeasuresKey;
     bool m_embeddedPreview = false;
     QImage m_restorePreview, m_restoreOriginal;
     QString m_restoreImageSource, m_restoreOriginalSource;
@@ -710,6 +677,7 @@ private:
     // own parallel loops, and none must queue behind another's wait. Closing waits a
     // minute at most, longer than a RAW development.
     Tasks::TaskRunner m_tasks{8, 60000};
+    std::unique_ptr<DetailView> m_detail;   // after m_tasks: it submits to it
     quint64 m_requestedRevision = 0;
     quint64 m_activeRevision = 0;
     quint64 m_requestedLoadRevision = 0;

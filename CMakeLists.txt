@@ -203,6 +203,8 @@ set(IPR_ENGINE_SOURCES
     src/editor/MaskControls.h
     src/editor/MaskControls.cpp
     src/editor/PanelHost.h
+    src/editor/DetailView.h
+    src/editor/DetailView.cpp
     src/editor/Prefetcher.h
     src/editor/Prefetcher.cpp
     src/editor/RetouchControls.h

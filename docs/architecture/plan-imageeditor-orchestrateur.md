@@ -172,6 +172,24 @@ dans l'éditeur : les 36 commandes de réglages et leurs propriétés QML, l'enc
 masques, qui lisent et écrivent l'état de la vue. Les sortir demande un objet de vue (aperçu publié, détail, tuiles)
 et un changement du contrat QML des réglages : à décider avant de poursuivre.
 
+### État au 5 décembre 2026
+
+P3 de la stable reprend sur `patch_editor_sequencer`, depuis `dev` `1dcc35b`. Le contrat QML des réglages ne change pas.
+
+- **E8d, `DetailView` :** la vue pleine résolution du zoom quitte l'éditeur. Cela comprend l'image entière, les tuiles de la
+  partie visible, celles de l'original pour la comparaison, leur ordre, leurs clés et le délai de repos. C'est un `QObject`,
+  comme `Prefetcher`, qui porte des minuteries et des tâches surveillées. Il atteint l'éditeur par `DetailView::Host` :
+  - l'image en pleine résolution ;
+  - la recette ;
+  - une identité de la source (photo et génération) ;
+  - ce qui masque le détail ;
+  - l'état du rendu de l'aperçu.
+
+  L'éditeur garde ses propriétés QML, qui renvoient vers lui. `imageeditor.cpp` passe de 3 207 à 2 860 lignes, et
+  l'en-tête perd 28 membres. Le banc de Codex donne des pixels identiques au bit près, sur 144 rendus et 24 états de
+  l'éditeur ([preuve](../validation/raw/p3-detail-view-parity-v001-20261205T105612Z.json)) ; `editorDetailTests` couvre
+  les tuiles, l'original et la libération.
+
 ## 4. Ce que ce plan débloque
 
 | Chantier | Lien |
