@@ -208,6 +208,12 @@ P3 de la stable reprend sur `patch_editor_sequencer`, depuis `dev` `1dcc35b`. Le
   libres, à partir des faits lus dans le fichier et des notes de l'utilisateur. `photo_info_test` couvre les formats de
   durée et de focale, les valeurs absentes, la photo en cours d'ouverture et la photo développée. `imageeditor.cpp` passe
   à 2 274 lignes. Même banc, au bit près.
+- **E8h, `BeforeDevelopment` :** la vue « avant » de la comparaison sous débruitage IA, c'est-à-dire le même
+  développement sans le réseau, devient un `QObject`, comme `Prefetcher`. L'éditeur lui fournit la tâche. Il fait un
+  développement à la fois : un souhait plus récent attend la fin du précédent, qui est annulé, et un résultat qui n'est plus
+  voulu est écarté. `before_development_test` couvre ces cas, l'échec signalé et le développement déjà à portée de main.
+  `imageeditor.cpp` passe à 2 235 lignes. Même banc, au bit près. Le chemin réel avec le réseau (DirectML) reste à
+  essayer dans l'application.
 
 ## 4. Ce que ce plan débloque
 

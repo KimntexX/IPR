@@ -10,6 +10,7 @@
 #include "GeometryControls.h"
 #include "ImageLoading.h"
 #include "MaskControls.h"
+#include "BeforeDevelopment.h"
 #include "DetailView.h"
 #include "ImageToolHost.h"
 #include "MaskRefiner.h"
@@ -466,7 +467,6 @@ private:
     void applyLoadedImage(LoadResult loaded);
     // What the editor does when its tasks and models report.
     void embeddedPreviewReady();
-    void beforeDevelopmentReady();
     void filesRemoved(const QStringList &files);
     void memoryChanged();
     void previewRendered();
@@ -489,8 +489,6 @@ private:
     // The current development's cache key without the network.
     QString plainCacheKey() const;
     // Develops (or finds in the cache) the "before" of a photo the network was applied to.
-    void startBeforeDevelopment();
-    void dropBeforeDevelopment();
     // The full-resolution view: what it shows, when it is shown, its background render.
     // DetailView::Host: what the full-resolution view reaches.
     const ColorPipeline::WorkingImage &fullResolution() const override { return m_original; }
@@ -586,11 +584,6 @@ private:
     quint64 m_embeddedRevision = 0, m_embeddedSerial = 0;
     // The comparison's "before" while the network is applied: the edit proxy of the same
     // development without the network, keyed by that development's cache key.
-    ColorPipeline::WorkingImage m_beforeProxy;
-    QString m_beforeKey;
-    QFutureWatcher<LoadResult> m_beforeWatcher;
-    std::shared_ptr<std::atomic_bool> m_beforeCancel;
-    bool m_beforePending = false;
     quint64 m_sourceGeneration = 0;        // a new decoded source: a detail of the former is stale
     bool m_embeddedPreview = false;
     QImage m_restorePreview, m_restoreOriginal;
@@ -625,6 +618,7 @@ private:
     std::unique_ptr<DetailView> m_detail;
     std::unique_ptr<ObjectPicker> m_objectPicker;
     std::unique_ptr<MaskRefiner> m_maskRefiner;
+    std::unique_ptr<BeforeDevelopment> m_before;   // the comparison's development without the network
     quint64 m_requestedRevision = 0;
     quint64 m_activeRevision = 0;
     quint64 m_requestedLoadRevision = 0;

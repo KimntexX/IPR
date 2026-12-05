@@ -203,6 +203,8 @@ set(IPR_ENGINE_SOURCES
     src/editor/MaskControls.h
     src/editor/MaskControls.cpp
     src/editor/PanelHost.h
+    src/editor/BeforeDevelopment.h
+    src/editor/BeforeDevelopment.cpp
     src/editor/DetailView.h
     src/editor/DetailView.cpp
     src/editor/ImageListModel.h
@@ -817,6 +819,8 @@ if(BUILD_TESTING)
     set_tests_properties(imageLoadingTests PROPERTIES LABELS "unit;cache" TIMEOUT 120)
     ipr_add_test(rawSelectionTests tests/raw_selection_test.cpp)
     ipr_add_test(photoInfoTests tests/photo_info_test.cpp)
+    ipr_add_test(beforeDevelopmentTests tests/before_development_test.cpp)
+    set_tests_properties(beforeDevelopmentTests PROPERTIES LABELS "unit;editor" TIMEOUT 60)
     set_tests_properties(photoInfoTests PROPERTIES LABELS "unit;editor" TIMEOUT 30)
     set_tests_properties(rawSelectionTests PROPERTIES LABELS "unit;raw" TIMEOUT 60)
     set_tests_properties(exportServiceTests PROPERTIES LABELS "unit;export" TIMEOUT 60)

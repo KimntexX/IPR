@@ -1,4 +1,5 @@
 #include "imageeditor.h"
+#include "BeforeDevelopment.h"
 #include "DetailView.h"
 #include "PhotoInfo.h"
 #include "MaskRefiner.h"
@@ -91,7 +92,25 @@ ImageEditor::ImageEditor(ImageProvider *provider,
         },
         std::shared_ptr<ImageCacheController>(m_taskResources, &m_taskResources->cache));
     connect(&m_embeddedWatcher, &QFutureWatcher<QImage>::finished, this, &ImageEditor::embeddedPreviewReady);
-    connect(&m_beforeWatcher, &QFutureWatcher<LoadResult>::finished, this, &ImageEditor::beforeDevelopmentReady);
+    m_before = std::make_unique<BeforeDevelopment>(
+        [this](const QString &key, const ImageCacheController::CancelToken &cancel) {
+            RawDecoder::Options options = developmentOptions();
+            options.cfaStageFactory = {};
+            options.cancellationRequested = [cancel] { return cancel->load(); };
+            return m_tasks.submit<LoadResult>(
+                QStringLiteral("beforeDevelopment"), Tasks::Priority::Interactive,
+                [fileName = m_currentFile.toLocalFile(), automaticWhiteBalance = m_edit.settings().automaticWhiteBalance,
+                 options, key, cancel, resources = m_taskResources](Tasks::Context &) {
+                    return ImageLoading::withoutNetwork(fileName, automaticWhiteBalance, options, key, cancel, resources->cache);
+                }).future;
+        });
+    connect(m_before.get(), &BeforeDevelopment::ready, this, [this] {
+        m_originalImageSource.clear();   // the original is rendered again from it
+        scheduleRender();
+    });
+    connect(m_before.get(), &BeforeDevelopment::failed, this, [this](const QString &error) {
+        reportNewError(tr("Vue Avant sans débruitage IA indisponible : %1").arg(error));
+    });
     m_prefetch = std::make_unique<Prefetcher>(
         m_decodedImageCache,
         [this](const QString &file, const ImageCacheController::CancelToken &cancel,
@@ -165,29 +184,6 @@ void ImageEditor::embeddedPreviewReady()
     setStatusMessage(tr("Aperçu du boîtier affiché. IPR développe le RAW…"));
     emit histogramChanged();
     emit previewChanged();
-}
-
-// Keeps the development without the network for the before view.
-void ImageEditor::beforeDevelopmentReady()
-{
-    LoadResult before;
-    try { before = Tasks::takeResult(m_beforeWatcher.future()); } catch (...) { /* the comparison only */ }
-    if (m_beforePending) {
-        m_beforePending = false;
-        if (m_neuralApplied) startBeforeDevelopment();
-        return;
-    }
-    const bool cancelled = m_beforeCancel && m_beforeCancel->load();
-    if (cancelled || !m_neuralApplied || before.cacheKey != plainCacheKey())
-        return;
-    if (before.editProxy.isNull()) {
-        reportNewError(tr("Vue Avant sans débruitage IA indisponible : %1").arg(before.error));
-        return;
-    }
-    m_beforeProxy = std::move(before.editProxy);
-    m_beforeKey = before.cacheKey;
-    m_originalImageSource.clear();   // the original is rendered again from it
-    scheduleRender();
 }
 
 // Forgets photos removed from the folder, and says when the open one went.
@@ -349,7 +345,7 @@ ImageEditor::~ImageEditor()
 {
     m_prefetch->cancel();
     if (m_loadCancel) m_loadCancel->store(true);
-    if (m_beforeCancel) m_beforeCancel->store(true);
+    m_before->drop();
     if (m_batchExportCancel) m_batchExportCancel->store(true);
     // Workers waiting for memory must not delay or deadlock closing.
     m_decodedImageCache.abortWaiting();
@@ -1882,11 +1878,10 @@ void ImageEditor::beginLoad(const QString &fileName, const QString &extension,
     ++m_requestedRevision;
     m_renderPending = false;
     if (freshOpen) {
-        dropBeforeDevelopment();
+        m_before->drop();
     } else if (!m_neuralApplied && !m_original.isNull()) {
         // The development the network may replace is the comparison's "before".
-        m_beforeProxy = ColorPipeline::sharedCopy(previewSource());
-        m_beforeKey = m_currentCacheKey;
+        m_before->keep(ColorPipeline::sharedCopy(previewSource()), m_currentCacheKey);
     }
     if (freshOpen) {
         m_neuralReason.clear();
@@ -2031,9 +2026,9 @@ void ImageEditor::applyLoadedImage(LoadResult loaded)
     // Freeze only after restoring the incoming image's settings (not old WB).
     m_currentCacheKey = developmentKey(m_currentFile.toLocalFile(), m_edit.settings().automaticWhiteBalance);
     if (m_neuralApplied)
-        startBeforeDevelopment();
+        m_before->want(plainCacheKey());
     else
-        dropBeforeDevelopment();
+        m_before->drop();
     emit rawDevelopmentChanged();
     m_appliedRawDevelopment = rawDevelopmentRecipe();
     m_appliedAutomaticWhiteBalance = m_edit.settings().automaticWhiteBalance;
@@ -2132,12 +2127,12 @@ void ImageEditor::startRender()
     const bool wholeCanvas = m_cropEditing;
     // Within a gesture the original can wait for the release (endAdjustmentGesture).
     // With the network applied, the original is the development without it, once ready
-    // (startBeforeDevelopment renders again then); never the denoised source.
-    const bool beforeReady = !m_neuralApplied || !m_beforeProxy.isNull();
+    // (BeforeDevelopment::ready renders again then); never the denoised source.
+    const bool beforeReady = !m_neuralApplied || !m_before->proxy().isNull();
     const bool includeOriginal = beforeReady && (m_originalImageSource.isEmpty() ||
                                  (!m_edit.inGesture() && originalFramingStale()));
     const auto originalCopy = m_neuralApplied && includeOriginal
-        ? std::make_shared<const ColorPipeline::WorkingImage>(ColorPipeline::sharedCopy(m_beforeProxy)) : nullptr;
+        ? std::make_shared<const ColorPipeline::WorkingImage>(ColorPipeline::sharedCopy(m_before->proxy())) : nullptr;
     m_activeRevision = m_requestedRevision;
     m_renderGeneration = m_sourceGeneration;
     setBusy(true);
@@ -2179,40 +2174,6 @@ QString ImageEditor::plainCacheKey() const
     return RawSelection::cacheKey(m_currentFile.toLocalFile(), m_edit.settings().automaticWhiteBalance, m_raw.cameraProfile,
         m_raw.normalizationEnabled ? rawNormalizationManifest() : QString(), m_raw.lensProfile, m_raw.lensProfileResolved,
         m_raw.lensCorrectionEnabled, m_raw.chromaticAberrationEnabled, m_denoiseBeforeProfile);
-}
-
-void ImageEditor::startBeforeDevelopment()
-{
-    const QString key = plainCacheKey();
-    if (!m_beforeProxy.isNull() && m_beforeKey == key)
-        return;
-    m_beforeProxy = {};
-    m_beforeKey.clear();
-    if (m_beforeWatcher.isRunning()) {   // never replace a running watcher's future
-        if (m_beforeCancel) m_beforeCancel->store(true);
-        m_beforePending = true;
-        return;
-    }
-    m_beforePending = false;
-    RawDecoder::Options options = developmentOptions();
-    options.cfaStageFactory = {};
-    m_beforeCancel = std::make_shared<std::atomic_bool>(false);
-    const auto cancel = m_beforeCancel;
-    options.cancellationRequested = [cancel] { return cancel->load(); };
-    m_beforeWatcher.setFuture(m_tasks.submit<LoadResult>(
-        QStringLiteral("beforeDevelopment"), Tasks::Priority::Interactive,
-        [fileName = m_currentFile.toLocalFile(), automaticWhiteBalance = m_edit.settings().automaticWhiteBalance,
-         options, key, cancel, resources = m_taskResources](Tasks::Context &) {
-            return ImageLoading::withoutNetwork(fileName, automaticWhiteBalance, options, key, cancel, resources->cache);
-        }).future);
-}
-
-void ImageEditor::dropBeforeDevelopment()
-{
-    if (m_beforeCancel) m_beforeCancel->store(true);
-    m_beforePending = false;
-    m_beforeProxy = {};
-    m_beforeKey.clear();
 }
 
 void ImageEditor::schedulePrefetch()
