@@ -243,6 +243,107 @@ int main(int argc, char **argv)
                    "the cache identity changes with each development choice")) return 1;
     }
     {
+        // A recipe of the other development mode is told; the same mode, or none, is not.
+        RawSelection::Choice choice;
+        RawSelection::warnOtherMode(choice, {}, true);
+        RawSelection::warnOtherMode(choice, EditRecipe::SignedDevelopment, true);
+        RawSelection::warnOtherMode(choice, EditRecipe::StandardDevelopment, false);
+        if (!check(choice.warning.isEmpty(), "the same development mode opens silently")) return 1;
+        RawSelection::warnOtherMode(choice, EditRecipe::StandardDevelopment, true);
+        if (!check(choice.warning.contains(QStringLiteral("développée en signé")), "a standard recipe now signed is told")) return 1;
+        choice.warning.clear();
+        RawSelection::warnOtherMode(choice, EditRecipe::SignedDevelopment, false);
+        if (!check(choice.warning.contains(QStringLiteral("développée en standard")), "a signed recipe now standard is told")) return 1;
+    }
+    {
+        // The calibration follows its bytes; a first digest is taken silently, a changed one told.
+        RawSelection::Choice choice;
+        choice.manifest = other;
+        RawSelection::followCalibration(choice);
+        if (!check(choice.manifestSha256 == RawSelection::digest(other) && choice.warning.isEmpty(),
+                   "a first calibration digest is taken silently")) return 1;
+        RawSelection::followCalibration(choice);
+        if (!check(choice.warning.isEmpty(), "an unchanged calibration stays silent")) return 1;
+        choice.manifestSha256 = QStringLiteral("former bytes");
+        RawSelection::followCalibration(choice);
+        if (!check(choice.manifestSha256 == RawSelection::digest(other) && choice.warning.contains(QStringLiteral("calibration")),
+                   "updated calibration bytes are followed and told")) return 1;
+        RawSelection::Choice off;
+        off.manifest = other;
+        off.normalizationEnabled = false;
+        RawSelection::followCalibration(off);
+        if (!check(off.manifestSha256.isEmpty(), "no calibration followed without normalization")) return 1;
+        RawSelection::Choice gone;
+        gone.manifest = missing;
+        gone.manifestSha256 = QStringLiteral("kept");
+        RawSelection::followCalibration(gone);
+        if (!check(gone.manifestSha256 == QStringLiteral("kept") && gone.warning.isEmpty(), "a missing calibration changes nothing")) return 1;
+    }
+    {
+        // The profiles chosen automatically become the photo's own.
+        ImageMetadata metadata;
+        metadata.lcpPath = lens;
+        metadata.lcpSha256 = lensSha;
+        metadata.dcpProfile = QStringLiteral("camera");
+        metadata.availableDcpProfiles = {other, profile};
+        RawSelection::Choice choice;
+        RawSelection::keepResolvedProfiles(choice, metadata, true);
+        if (!check(choice.lensProfile == lens && choice.lensProfileSha256 == lensSha && choice.lensProfileResolved &&
+                       choice.cameraProfile == profile && choice.profileSha256 == profileSha,
+                   "the automatic lens and camera profiles are kept")) return 1;
+        RawSelection::Choice image;
+        RawSelection::keepResolvedProfiles(image, metadata, false);
+        if (!check(!image.lensProfileResolved && image.lensProfile.isEmpty(), "an image that is not RAW keeps no lens profile")) return 1;
+        RawSelection::Choice chosen;
+        chosen.cameraProfile = other;
+        chosen.lensProfileResolved = true;
+        metadata.lcpPath.clear();
+        RawSelection::keepResolvedProfiles(chosen, metadata, true);
+        if (!check(chosen.cameraProfile == other && chosen.lensProfile.isEmpty(), "a profile the user chose stays")) return 1;
+        RawSelection::Choice none;
+        RawSelection::keepResolvedProfiles(none, metadata, true);
+        if (!check(none.lensProfileResolved && none.lensProfile.isEmpty(), "no lens profile is kept as none")) return 1;
+    }
+    {
+        // The former camera signal serves again only when nothing before the profile changed.
+        RawDecoder::DcpSource source;
+        source.cameraRgb = ipr::Image::zeros(ipr::Size(4, 4), ipr::Depth::F32, 3);
+        source.metadata.lcpPath = lens;
+        source.metadata.lcpSha256 = lensSha;
+        source.preLensSignal = source.signedDevelopment = true;
+        RawSelection::Choice choice;
+        choice.normalizationEnabled = false;
+        RawDecoder::Options options;
+        options.automaticLcpSelection = false;
+        options.lcpProfileOverride = lens;
+        const auto reuses = [&] { return RawSelection::reusesCameraSignal(source, options, choice, false, true); };
+        if (!check(reuses(), "a change after the camera signal reuses it")) return 1;
+        if (!check(!RawSelection::reusesCameraSignal(source, options, choice, true, true) &&
+                       !RawSelection::reusesCameraSignal(source, options, choice, false, false),
+                   "another white balance or development decodes again")) return 1;
+        choice.lensCorrectionEnabled = false;
+        if (!check(!reuses(), "another lens correction decodes again")) return 1;
+        choice.lensCorrectionEnabled = true;
+        choice.normalizationEnabled = true;
+        if (!check(!reuses(), "a calibration decodes again")) return 1;
+        choice.normalizationEnabled = false;
+        options.lcpProfileOverride = other;
+        if (!check(!reuses(), "another lens profile decodes again")) return 1;
+        options.lcpProfileOverride = lens;
+        options.automaticLcpSelection = true;
+        if (!check(!reuses(), "an automatic lens choice decodes again")) return 1;
+        options.automaticLcpSelection = false;
+        choice.cameraProfile = profile;
+        if (!check(!reuses(), "a chosen camera profile without its path decodes again")) return 1;
+        options.dcpProfileOverride = profile;
+        if (!check(reuses(), "a chosen camera profile reuses the signal")) return 1;
+        options.cfaStageFactory = [](const RawInput::Input &) { return RawDevelopment::CfaStage{}; };
+        if (!check(!reuses(), "a neural stage decodes again")) return 1;
+        options.cfaStageFactory = {};
+        source.cameraRgb = {};
+        if (!check(!reuses(), "no former signal, no reuse")) return 1;
+    }
+    {
         // Texts of the RAW panel.
         RawSelection::Choice choice;
         choice.cameraProfile = missing;
