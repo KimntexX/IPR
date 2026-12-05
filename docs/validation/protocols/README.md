@@ -32,6 +32,7 @@ Acquisition spécialisée rattachée à RAW : [Mires et caractérisation couleur
 | Effets | [Effets](protocole-effets.md) | Texture, clarté, voile, grain, flou ; ROI natives/JSON |
 | Bruit | [Bruit](protocole-bruit.md) | Luminance/chrominance, activation, ROI Haar ; IA séparée |
 | Netteté | [Netteté](protocole-nettete.md) | Analyseur natif/JSON ; profils de bord et couplage complémentaires |
+| Fusion HDR | [Fusion HDR](protocole-hdr.md) | Séries au trépied, à main levée et avec sujet mobile, R6 Mark III et 60D ; prises à faire |
 | Optique | [Optique](protocole-optique.md) | Objectif et CA indépendants ; séries RAW 0/1, audit spécialisé de géométrie/franges nécessaire |
 | IHM / persistance / export | [Recette transversale](protocole-ihm-persistance-export.md) | Sidecars, INI, zoom/comparaison, noms ; DNG non validé, export par lot non implémenté |
 
