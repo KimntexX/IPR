@@ -28,6 +28,22 @@ class DeploymentTests(unittest.TestCase):
             self.assertIn('-DIPR_ENABLE_ONNX_RUNTIME=ON', command)
             self.assertTrue(any(arg.startswith('-DIPR_NEURAL_MODEL=') for arg in command))
             self.assertTrue(any(arg.startswith('-DIPR_ONNXRUNTIME_ROOT=') for arg in command))
+
+    def test_checksums_are_written_as_sha256sum_reads_them(self):
+        with tempfile.TemporaryDirectory() as folder:
+            package = Path(folder) / 'IPR-1.0.0-windows-x64-setup.exe'
+            package.write_bytes(b'installer bytes')
+            checksum = ci.write_checksum(package)
+            self.assertEqual(checksum.name, package.name + '.sha256')
+            # Exact bytes: lowercase digest, two spaces, the name, one LF and no CR, on every platform.
+            self.assertEqual(checksum.read_bytes(), (ci.digest(package) + '  ' + package.name + '\n').encode('ascii'))
+            self.assertNotIn(b'\r', checksum.read_bytes())
+            package.write_bytes(b'other bytes')
+            ci.write_checksum(package)
+            self.assertTrue(checksum.read_text(encoding='ascii').startswith(ci.digest(package)))
+            with self.assertRaises(FileExistsError):
+                ci.write_checksum(package, exclusive=True)
+
     def test_version_phases(self):
         for label in ('v0.1.7-alpha', '0.2.1-beta', 'v0.3.2-beta', 'v1.0.0'):
             self.assertEqual(ci.release_version(label)[0], label.removeprefix('v'))

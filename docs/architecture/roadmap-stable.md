@@ -84,13 +84,20 @@ les met à jour pour ne garder que le confort (section 4).
 | P7 | **Revue des messages** | Textes de l'histogramme et libellé « Exposition ± EV » ([#17](https://github.com/KimntexX/IPR/issues/17)), erreurs techniques jamais affichées brutes (détail dans le journal, avec #37), messages de l'IA qui disent la cause réelle (modèle absent, boîtier non qualifié, ressources), messages de refus. La liste des messages à revoir est établie avec l'utilisateur. | Messages relus par l'utilisateur, tests QML qui les lisent à jour. |
 | P8 | **Infobulles d'aide** | Chaque bouton et curseur reçoit un texte court qui explique son effet. L'infobulle apparaît après 2 s de souris immobile sur la commande et disparaît au mouvement ou à la sortie. Activée par défaut, désactivable par une case des préférences (volet Interface). Un composant QML commun remplace les infobulles éparses ; les textes sont traduisibles (P5). | Couverture de toutes les commandes, tests du délai et de la désactivation, contrôle de l'utilisateur. |
 
+**État au 5 décembre 2026.**
+
+- **Fusionnés dans `dev`, après le contrôle de l'utilisateur :** P2, P3 ([#77](https://github.com/KimntexX/IPR/issues/77)), et P4 à P8.
+- **P3 :** arrêté pour la v1 à 2 235 lignes, sans changer le contrat QML. Sortir les 36 réglages vient après la v1.
+- **P1 :** les mesures de Codex sont faites, et leurs planches attendent la revue de l'utilisateur. Restent un cas
+  d'aberration chromatique réellement corrigée et un panorama vertical du R6 Mark III.
+
 Ces lots ne remplacent pas les autres jalons (section 8) : la distribution,
 la couleur et la recette photographique avancent en parallèle quand ils ne
 dépendent pas d'un lot prioritaire.
 
 ## 4. Tri des issues ouvertes pour le 60D et le R6 Mark III
 
-*Colonne « Bloquant » mise à jour le 3 décembre 2026.*
+*Colonne « Bloquant » mise à jour le 5 décembre 2026.*
 
 **Bloquant** : un résultat faux, une perte de données, un plantage, une
 fonction livrée sans validation sur l'un des deux boîtiers, ou une exigence
@@ -106,7 +113,7 @@ boîtier. Une case marquée **à décider** attend le choix de l'utilisateur.
 | [#11](https://github.com/KimntexX/IPR/issues/11) Exposition | — | Au-delà de ±2 EV | — |
 | [#12](https://github.com/KimntexX/IPR/issues/12) Contraste | — | Pivot adapté à chaque image | — |
 | [#13](https://github.com/KimntexX/IPR/issues/13) Netteté | — | Réglage Détail, effet du masquage sur la texture | U-Net de netteté (section 8) |
-| [#14](https://github.com/KimntexX/IPR/issues/14) Bruit | Contrôle visuel des deux parcours contre Lightroom et décision de la cible, consignée comme choix technique | Bruit de couleur aux faibles valeurs | — |
+| [#14](https://github.com/KimntexX/IPR/issues/14) Bruit | — (contrôle visuel fait ; IPR garde sa propre réponse, décision du 5 décembre) | Comparer la luminance à un export Lightroom | Réentraîner le modèle ou un modèle v2 plus grand, au choix dans l'interface |
 | [#17](https://github.com/KimntexX/IPR/issues/17) Histogramme | — (textes livrés avec P7 et P8) | — | — |
 | [#20](https://github.com/KimntexX/IPR/issues/20) macOS | — | — | Paquets macOS |
 | [#21](https://github.com/KimntexX/IPR/issues/21) Socle B0 | — (anciennes recettes, `.ipr-data` et parité de l'aperçu traités le 3 décembre) | Budget VRAM | Recette multi-sources |
@@ -120,7 +127,7 @@ boîtier. Une case marquée **à décider** attend le choix de l'utilisateur.
 | [#29](https://github.com/KimntexX/IPR/issues/29) Sortie d'OpenCV | Revalidation photographique, contrôle de l'utilisateur, documentation (P1) ; ASan/UBSan passés le 4 décembre | SIMD | — |
 | [#30](https://github.com/KimntexX/IPR/issues/30) Redressement | — (essais acceptés le 3 décembre) | Stabilité sur les façades, intérieurs, taux de refus ; licences MobileSAM et EfficientSAM sans objet tant que leurs poids ne sont pas livrés | — |
 | [#31](https://github.com/KimntexX/IPR/issues/31) Déformations | Référence linéaire et cubique, aperçu contre export, masques après géométrie, alignement grossier (P1) | Vitesse de Lanczos | — |
-| [#32](https://github.com/KimntexX/IPR/issues/32) Débruitage IA | Qualification visuelle sur des scènes inédites du 60D et du R6 Mark III | Coût sans GPU (avertissement affiché) | CUDA, Core ML, ONNX Runtime pour Linux et macOS |
+| [#32](https://github.com/KimntexX/IPR/issues/32) Débruitage IA | — (réseau préféré sur 5 scènes inédites sur 7, aucune rejetée, 5 décembre) | Coût sans GPU (avertissement affiché) | CUDA, Core ML, ONNX Runtime pour Linux et macOS |
 | [#33](https://github.com/KimntexX/IPR/issues/33) Installateur | Essai sur Windows vierge : installation, mise à niveau, désinstallation, modèles livrés | Signature Authenticode, canal Microsoft Store | Autres plateformes |
 | [#34](https://github.com/KimntexX/IPR/issues/34) Qualification du bruit | Séance indépendante selon le protocole | — | — |
 | [#35](https://github.com/KimntexX/IPR/issues/35) Envoi d'une qualification | — | Formulaire, contrôle et conversion en PR | — |
@@ -132,6 +139,8 @@ boîtier. Une case marquée **à décider** attend le choix de l'utilisateur.
 | [#41](https://github.com/KimntexX/IPR/issues/41) Détourage | — | Qualité des contours (omissions, débordements, détails fins), modèle de gestes | Cible de 85 % sur références humaines, vue des ombres relevées ; sélections ciel et sujet (D5) confiées à Codex, en parallèle des priorités |
 | [#42](https://github.com/KimntexX/IPR/issues/42) Fusion HDR | — (la v1 sort avec la fusion actuelle, décision du 3 décembre) | Séries à fort contraste, à main levée et avec sujet mobile, puis audit ; tolérance des fantômes | DNG dans Photoshop et DxO, lecture des DNG HDR de Lightroom (JPEG XL), panorama HDR |
 | [#43](https://github.com/KimntexX/IPR/issues/43) Objet au clic | — | Grandes reconstructions, correcteur sur contours fins, détails fins des grandes photos (seconde analyse locale) | — |
+| [#77](https://github.com/KimntexX/IPR/issues/77) Cadenceur (P3) | — (arrêté pour la v1 le 5 décembre) | — | Sortir les 36 réglages, ce qui change le contrat QML |
+| [#78](https://github.com/KimntexX/IPR/issues/78) Multiplicateurs | — (aucun chez l'utilisateur) | Détecter le couple, prendre son profil ou aucun, le mesurer avec l'assistant | — |
 
 Plusieurs issues portent encore des cases déjà livrées, à cocher lors de
 leur prochaine mise à jour : #28 (zone qui suit la géométrie, clic sur un
@@ -150,11 +159,9 @@ objet), #32 (boîtiers non qualifiés ouverts par l'estimateur), #38
   | `patch_neural_restoration` | Entraînement et choix du modèle livré en bêta-1 (269 commits) | Base du pilote U-Net de netteté (section 8) |
   | `patch_raw_bench`, `patch_cfa_path_bench` | Banc RAW et comparateur classique de l'étude neuronale ; `patch_cfa_path_bench` n'est pas publiée | À décider : outils de `dev` ou archives |
 
-- **Empreintes `.sha256` des paquets Windows.** Elles sont écrites avec des
-  fins de ligne CRLF ([ci.py](../../scripts/ci.py) et
-  [windows_installer.py](../../scripts/windows_installer.py) n'imposent pas
-  `\n`), si bien que `sha256sum -c` échoue alors que l'empreinte est juste.
-  À corriger avant la v1 (section 7, Publication).
+- **Empreintes `.sha256` des paquets Windows.** Corrigé le 5 décembre 2026 : `write_checksum` dans
+  [ci.py](../../scripts/ci.py) les écrit avec une fin de ligne LF sur toutes les plateformes. Cela vaut pour les
+  paquets, l'installateur et la provenance de la release, et `sha256sum -c` les vérifie tels quels.
 - **Version anglaise de ce document.** La traduction est tenue sur
   `patch_documentation`, comme les autres traductions. [Feuille de route en anglais](roadmap-stable_en.md)
 - **Résumé de validation de la release.** Il citait le R7 parmi les boîtiers
@@ -295,8 +302,8 @@ recette du candidat. Auditer la licence IPR déjà déclarée
 (`AGPL-3.0-or-later`), les notices des dépendances et la provenance des
 poids et profils effectivement distribués. Ouvrir une procédure de support
 avec version, OS et journal que l'utilisateur peut relire avant partage.
-Écrire les fichiers `.sha256` avec des fins de ligne LF (`\n`) sur toutes les
-plateformes, pour que `sha256sum -c` les vérifie tels quels.
+Les fichiers `.sha256` sont écrits avec des fins de ligne LF sur toutes les
+plateformes (corrigé le 5 décembre 2026), et `sha256sum -c` les vérifie tels quels.
 
 [Build Windows](build-windows-standalone.md) ·
 [CI et paquets](ci-et-build-multiplateforme.md) ·

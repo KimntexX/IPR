@@ -13,7 +13,7 @@ from urllib.parse import quote
 import zipfile
 
 import delivery_policy as policy
-from ci import cache, release_version
+from ci import cache, release_version, write_checksum
 
 ROOT = Path(__file__).resolve().parents[1]
 HOSTS = {'windows-2022': 'windows-x64', 'ubuntu-24.04': 'ubuntu-24.04-x64',
@@ -218,9 +218,7 @@ def publish(plan, plan_path, directory):
     provenance = directory / ('IPR-' + plan['tag'] + '-provenance.json')
     write_json(provenance, dict(schema=1, plan=plan, artifacts=records,
                                published_payloads='The same bytes verified by the build and download jobs; no rebuild'))
-    checksum = provenance.with_name(provenance.name + '.sha256')
-    with checksum.open('x', encoding='ascii') as stream:
-        stream.write(digest(provenance) + '  ' + provenance.name + '\n')
+    checksum = write_checksum(provenance, exclusive=True)
     assets = [directory / item['name'] for record in records for item in record['files']] + [provenance, checksum]
     notes = directory.parent / 'release-notes.md'
     with notes.open('x', encoding='utf-8') as stream:
