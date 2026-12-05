@@ -94,6 +94,8 @@ Les mesures sont possibles parce que le signal attendu est physique :
 
 ## 7. Ce qu'il me faut de l'utilisateur
 
+Les prises sont détaillées depuis le 5 décembre 2026 dans le [protocole de la fusion HDR](../validation/protocols/protocole-hdr.md).
+
 Une recherche sur les EXIF des CR2 de `Pictures\RAW` ne trouve aucun bracketing : au moins trois vues en moins de
 trois secondes, même ouverture et même ISO, deux stops d'écart. Les CR3 et les autres dossiers n'ont pas été lus.
 Pour H0 et H2 :
