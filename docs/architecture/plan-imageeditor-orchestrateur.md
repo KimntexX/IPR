@@ -195,6 +195,15 @@ P3 de la stable reprend sur `patch_editor_sequencer`, depuis `dev` `1dcc35b`. Le
   sélection d'objet démarre, elle arrête l'affinage, comme avant. Les commandes QML gardent leur nom. `imageeditor.cpp`
   passe à 2 501 lignes, et l'en-tête perd encore 23 membres. Même banc, au bit près ([preuve](../validation/raw/p3-object-tools-parity-v001-20261205T111851Z.json)) ;
   `editorObjectSelectionTests` et `editorMasksTests` couvrent les deux outils.
+- **E8f :** `ImageListModel`, le modèle du dossier ouvert, prend ses propres fichiers. L'ouverture d'une photo reste
+  dans l'éditeur : elle lit et écrit une vingtaine de ses états, et une interface pour les lui rendre n'aurait pas de
+  bénéfice. Ses calculs en sortent vers `RawSelection`, en fonctions libres testées :
+  - l'avertissement d'une recette enregistrée dans l'autre mode de développement ;
+  - le suivi d'un étalonnage mis à jour ;
+  - la mémorisation des profils choisis automatiquement ;
+  - la condition de réutilisation du signal du boîtier.
+
+  `imageeditor.cpp` passe à 2 348 lignes. Même banc, au bit près.
 
 ## 4. Ce que ce plan débloque
 

@@ -1976,30 +1976,15 @@ void ImageEditor::beginLoad(const QString &fileName, const QString &extension,
             m_raw = RawSelection::fromSaved(raw);
             adoptInstalledNeuralModel();
             automaticWhiteBalance = saved->settings.automaticWhiteBalance;
-            // A recipe saved in the other mode is developed in the camera's, its settings kept.
-            if (!raw.developmentMode.isEmpty() &&
-                (raw.developmentMode == EditRecipe::SignedDevelopment) != m_denoiseBeforeProfile)
-                m_raw.warning += m_denoiseBeforeProfile
-                    ? tr("Photo retouchée en développement standard : elle est désormais développée en signé, comme tout RAW CR2 ou CR3. Les réglages sont conservés. ")
-                    : tr("Photo retouchée en développement signé : elle est désormais développée en standard, comme tout fichier de ce format. Les réglages sont conservés. ");
+            RawSelection::warnOtherMode(m_raw, raw.developmentMode, m_denoiseBeforeProfile);
         }
     } else if (!m_currentCacheKey.isEmpty()) {
         m_decodedImageCache.insert(m_currentCacheKey, retainedCurrentEntry());
         emit decodedImageCacheChanged();
     }
 
-    // The selected manifest is live application/user configuration, not an
-    // immutable profile asset. Follow updates automatically; validate its rules
-    // in RawNormalization and include the new digest in cache/recipe identity.
-    // DCP/LCP fingerprints remain pinned independently.
-    if (m_raw.normalizationEnabled) {
-        const auto currentDigest = RawSelection::digest(rawNormalizationManifest());
-        if (!currentDigest.isEmpty() && currentDigest != m_raw.manifestSha256) {
-            if (!m_raw.manifestSha256.isEmpty())
-                m_raw.warning += tr("Configuration de calibration mise à jour automatiquement. ");
-            m_raw.manifestSha256 = currentDigest;
-        }
-    }
+    // The calibration follows its updates; DCP and LCP fingerprints remain pinned.
+    RawSelection::followCalibration(m_raw);
     m_currentFile = QUrl::fromLocalFile(fileName);
     m_provider->setUrl(m_currentFile);
     m_pendingLoadIsFreshOpen = freshOpen;
@@ -2016,15 +2001,8 @@ void ImageEditor::beginLoad(const QString &fileName, const QString &extension,
 
     setBusy(true);
     RawDecoder::Options options = developmentOptions();
-    const bool fast = !m_neuralApplied && !m_neuralReload && !options.cfaStageFactory && !freshOpen && !m_raw.normalizationEnabled && m_dcpSource &&
-        !m_dcpSource->cameraRgb.empty() && m_dcpSource->automaticWhiteBalance == automaticWhiteBalance &&
-        m_dcpSource->lensCorrectionEnabled == m_raw.lensCorrectionEnabled &&
-        m_dcpSource->chromaticAberrationEnabled == m_raw.chromaticAberrationEnabled &&
-        m_dcpSource->preLensSignal == m_denoiseBeforeProfile &&
-        m_dcpSource->signedDevelopment == m_denoiseBeforeProfile &&
-        !options.automaticLcpSelection && m_dcpSource->metadata.lcpPath == options.lcpProfileOverride &&
-        m_dcpSource->metadata.lcpSha256 == RawSelection::digest(options.lcpProfileOverride) &&
-        (m_raw.cameraProfile.isEmpty() || !options.dcpProfileOverride.isEmpty());
+    const bool fast = !m_neuralApplied && !m_neuralReload && !freshOpen && m_dcpSource &&
+        RawSelection::reusesCameraSignal(*m_dcpSource, options, m_raw, automaticWhiteBalance, m_denoiseBeforeProfile);
     m_neuralReload = false;
     const auto source = fast ? m_dcpSource : nullptr;
     m_loadCancel = std::make_shared<std::atomic_bool>(false);
@@ -2086,22 +2064,8 @@ void ImageEditor::applyLoadedImage(LoadResult loaded)
     m_importProvenance = std::move(loaded.provenance);
     m_importCapabilities = loaded.capabilities;
     m_importWarnings = std::move(loaded.warnings);
-    if (!m_raw.lensProfileResolved && RawDecoder::supportedExtensions().contains(
-            QFileInfo(m_currentFile.toLocalFile()).suffix().toLower())) {
-        m_raw.lensProfile = m_sourceMetadata.lcpPath;
-        m_raw.lensProfileSha256 = m_sourceMetadata.lcpSha256;
-        m_raw.lensProfileResolved = true; // Also remember an intentionally absent profile.
-    }
-    // Freeze the automatically resolved DCP into this image's recipe.
-    if (m_raw.cameraProfile.isEmpty()) {
-        for (const auto &path : m_sourceMetadata.availableDcpProfiles) {
-            if (QFileInfo(path).completeBaseName() == m_sourceMetadata.dcpProfile) {
-                m_raw.cameraProfile = path;
-                m_raw.profileSha256 = RawSelection::digest(path);
-                break;
-            }
-        }
-    }
+    RawSelection::keepResolvedProfiles(m_raw, m_sourceMetadata, RawDecoder::supportedExtensions().contains(
+        QFileInfo(m_currentFile.toLocalFile()).suffix().toLower()));
     m_dcpSource = std::move(loaded.dcpSource);
     m_embeddedPreview = false;
     m_restorePreview = m_restoreOriginal = QImage();

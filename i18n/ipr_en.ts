@@ -1884,18 +1884,6 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
         <translation>Exporting…</translation>
     </message>
     <message>
-        <source>Photo retouchée en développement standard : elle est désormais développée en signé, comme tout RAW CR2 ou CR3. Les réglages sont conservés. </source>
-        <translation>Photo edited in the standard development: it is now developed signed, like every CR2 or CR3 RAW. The settings are kept. </translation>
-    </message>
-    <message>
-        <source>Photo retouchée en développement signé : elle est désormais développée en standard, comme tout fichier de ce format. Les réglages sont conservés. </source>
-        <translation>Photo edited in the signed development: it is now developed standard, like every file of this format. The settings are kept. </translation>
-    </message>
-    <message>
-        <source>Configuration de calibration mise à jour automatiquement. </source>
-        <translation>The calibration configuration was updated automatically. </translation>
-    </message>
-    <message>
         <source>Débruitage IA en cours…</source>
         <translation>Running AI denoise…</translation>
     </message>
@@ -4176,6 +4164,18 @@ Profile exposure compensation: %1 EV, effective baseline %2 EV.
     <message>
         <source>Le profil d’objectif enregistré manque ou a changé. Choisissez à nouveau un profil pour appliquer les corrections optiques. </source>
         <translation>The saved lens profile is missing or has changed. Choose a profile again to apply the lens corrections. </translation>
+    </message>
+    <message>
+        <source>Photo retouchée en développement standard : elle est désormais développée en signé, comme tout RAW CR2 ou CR3. Les réglages sont conservés. </source>
+        <translation>Photo edited in the standard development: it is now developed signed, like every CR2 or CR3 RAW. The settings are kept. </translation>
+    </message>
+    <message>
+        <source>Photo retouchée en développement signé : elle est désormais développée en standard, comme tout fichier de ce format. Les réglages sont conservés. </source>
+        <translation>Photo edited in the signed development: it is now developed standard, like every file of this format. The settings are kept. </translation>
+    </message>
+    <message>
+        <source>Configuration de calibration mise à jour automatiquement. </source>
+        <translation>The calibration configuration was updated automatically. </translation>
     </message>
     <message>
         <source>Le profil d’objectif a été remplacé par sa version plus récente : le cadrage peut changer légèrement. </source>
