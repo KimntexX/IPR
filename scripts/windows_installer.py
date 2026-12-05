@@ -315,7 +315,8 @@ def build_installer(stage, output, label, iscc=None, verify_only=False, exercise
             # Exclusive creation protects existing outputs even after a concurrent build.
             with artifact.open('xb') as destination, built.open('rb') as source:
                 shutil.copyfileobj(source, destination)
-            artifact.with_suffix('.exe.sha256').write_text(digest(artifact) + '  ' + artifact.name + '\n', encoding='ascii')
+            from ci import write_checksum
+            write_checksum(artifact)
     return None if verify_only else artifact
 
 
