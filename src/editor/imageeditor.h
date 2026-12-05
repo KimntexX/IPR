@@ -14,6 +14,7 @@
 #include "ImageToolHost.h"
 #include "MaskRefiner.h"
 #include "ObjectPicker.h"
+#include "ImageListModel.h"
 #include "PanelHost.h"
 #include "Prefetcher.h"
 #include "RetouchControls.h"
@@ -32,9 +33,7 @@
 #include "StackSession.h"
 #include "TaskRunner.h"
 
-#include <QAbstractListModel>
 #include <QColor>
-#include <QFileSystemWatcher>
 #include <QFutureWatcher>
 #include <QHash>
 #include <QImage>
@@ -52,47 +51,6 @@
 class ImageProvider;
 class SegmentationService;
 class ThumbnailProvider;
-
-class ImageListModel final : public QAbstractListModel
-{
-    Q_OBJECT
-
-public:
-    enum Role
-    {
-        FileNameRole = Qt::UserRole + 1,
-        FileUrlRole
-    };
-    Q_ENUM(Role)
-
-    explicit ImageListModel(QObject *parent = nullptr);
-
-    int rowCount(const QModelIndex &parent = {}) const override;
-    QVariant data(const QModelIndex &index, int role) const override;
-    QHash<int, QByteArray> roleNames() const override;
-
-    void setFolder(const QUrl &folder);
-    int count() const;
-    QStringList localFiles(int first, int last) const;
-
-signals:
-    // Images that left the folder outside IPR (deleted, moved or renamed).
-    void entriesRemoved(const QStringList &localFiles);
-
-private:
-    struct Entry
-    {
-        QString fileName;
-        QUrl fileUrl;
-    };
-    static QList<Entry> listFolder(const QString &path);
-    void refresh();
-
-    QList<Entry> m_entries;
-    QString m_folderPath;
-    QFileSystemWatcher m_watcher;
-    QTimer m_refreshTimer;
-};
 
 class ImageEditor final : public QObject, private PanelHost, private DetailView::Host, private ImageToolHost
 {

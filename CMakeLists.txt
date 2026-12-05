@@ -205,6 +205,8 @@ set(IPR_ENGINE_SOURCES
     src/editor/PanelHost.h
     src/editor/DetailView.h
     src/editor/DetailView.cpp
+    src/editor/ImageListModel.h
+    src/editor/ImageListModel.cpp
     src/editor/ImageToolHost.h
     src/editor/MaskRefiner.h
     src/editor/MaskRefiner.cpp
