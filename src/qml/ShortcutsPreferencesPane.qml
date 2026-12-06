@@ -31,6 +31,15 @@ ColumnLayout {
             { id: "pasteSettings", label: qsTr("Coller les paramètres") },
             { id: "applyToSelection", label: qsTr("Appliquer les réglages à la sélection") },
             { id: "resetEdits", label: qsTr("Réinitialiser les retouches…") } ] },
+        { title: qsTr("Photo"), commands: [
+            { id: "previousImage", label: qsTr("Photo précédente") },
+            { id: "nextImage", label: qsTr("Photo suivante") },
+            { id: "rating0", label: qsTr("Sans note") },
+            { id: "rating1", label: qsTr("%n étoile(s)", "", 1) },
+            { id: "rating2", label: qsTr("%n étoile(s)", "", 2) },
+            { id: "rating3", label: qsTr("%n étoile(s)", "", 3) },
+            { id: "rating4", label: qsTr("%n étoile(s)", "", 4) },
+            { id: "rating5", label: qsTr("%n étoile(s)", "", 5) } ] },
         { title: qsTr("Affichage"), commands: [
             { id: "showImageInfo", label: qsTr("Informations de l'image") },
             { id: "showHistogram", label: qsTr("Histogramme") },
@@ -42,8 +51,11 @@ ColumnLayout {
             { id: "actualSize", label: qsTr("Taille réelle (100 %)") },
             { id: "compare", label: qsTr("Comparer avant / après") } ] },
         { title: qsTr("Préférences"), commands: [
-            { id: "preferences", label: qsTr("Interface et développement RAW…") },
-            { id: "noiseQualification", label: qsTr("Qualifier le bruit d'un boîtier…") } ] }
+            { id: "preferences", label: qsTr("Préférences…") },
+            { id: "noiseQualification", label: qsTr("Qualifier le bruit d'un boîtier…") } ] },
+        { title: qsTr("Aide"), commands: [
+            { id: "reportProblem", label: qsTr("Signaler un problème…") },
+            { id: "about", label: qsTr("À propos d’IPR…") } ] }
     ]
 
     function labelOf(command) {

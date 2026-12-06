@@ -186,13 +186,15 @@ int main(int argc, char **argv)
         UiPreferences keys(shortcutsPath);
         const QVariantMap shortcuts = keys.shortcuts();
         if (!check(shortcuts.value("openImage").toString() == "Ctrl+O" && shortcuts.value("preferences").toString() == "Ctrl+," &&
-                   shortcuts.contains("showHistogram") && shortcuts.value("showHistogram").toString().isEmpty(),
+                   shortcuts.value("showHistogram").toString() == "F8" && shortcuts.value("nextImage").toString() == "Right" &&
+                   shortcuts.value("rating0").toString() == "0" &&
+                   shortcuts.contains("exportSelection") && shortcuts.value("exportSelection").toString().isEmpty(),
                    "default shortcuts, a command without one left empty")) return 1;
         if (!check(keys.setShortcut("showHistogram", "Ctrl+H").isEmpty() &&
                    keys.shortcuts().value("showHistogram").toString() == "Ctrl+H",
                    "a free combination is given")) return 1;
         if (!check(keys.setShortcut("showFilmstrip", "Ctrl+H") == "showHistogram" &&
-                   keys.shortcuts().value("showFilmstrip").toString().isEmpty(),
+                   keys.shortcuts().value("showFilmstrip").toString() == "F6",
                    "a combination already held is refused, naming its holder")) return 1;
         if (!check(keys.setShortcut("openImage", "not a key sequence at all") == "invalid" &&
                    keys.setShortcut("unknownCommand", "Ctrl+J") == "invalid" &&

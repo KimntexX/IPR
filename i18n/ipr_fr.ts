@@ -2,6 +2,23 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="fr" sourcelanguage="fr">
 <context>
+    <name>ApplicationActions</name>
+    <message numerus="yes">
+        <source>Donne %n étoile(s) à la photo.</source>
+        <translation>
+            <numerusform>Donne %n étoile à la photo.</numerusform>
+            <numerusform>Donne %n étoiles à la photo.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n étoile(s)</source>
+        <translation>
+            <numerusform>%n étoile</numerusform>
+            <numerusform>%n étoiles</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
     <name>ExportService</name>
     <message numerus="yes">
         <source>Échec pour %n image(s) : %1</source>
@@ -121,6 +138,16 @@
         <translation>
             <numerusform>%n ISO qualifié.</numerusform>
             <numerusform>%n ISO qualifiés.</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>ShortcutsPreferencesPane</name>
+    <message numerus="yes">
+        <source>%n étoile(s)</source>
+        <translation>
+            <numerusform>%n étoile</numerusform>
+            <numerusform>%n étoiles</numerusform>
         </translation>
     </message>
 </context>

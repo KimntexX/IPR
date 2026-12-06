@@ -61,6 +61,8 @@ set(IPR_INCLUDE_DIRECTORIES
 set(IPR_ENGINE_SOURCES
     src/app/UiPreferences.h
     src/app/UiPreferences.cpp
+    src/app/ApplicationInfo.h
+    src/app/ApplicationInfo.cpp
     src/app/Language.h
     src/app/Language.cpp
     src/cache/DecodedImageCache.h
@@ -292,6 +294,7 @@ set(IPR_ENGINE_SOURCES
 set(IPR_QML_FILES
     src/qml/Main.qml
     src/qml/ApplicationActions.qml
+    src/qml/AboutDialog.qml
     src/qml/AiActivityPopup.qml
     src/qml/HelpTip.qml
     src/qml/PhotoContextMenu.qml
