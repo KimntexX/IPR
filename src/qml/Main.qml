@@ -41,7 +41,7 @@ ApplicationWindow {
         settings: settingsView
         blocked: folderDialog.visible || imageFileDialog.visible || preferencesDialog.visible || aiActivity.visible
                  || noiseQualificationDialog.visible
-                 || resetDialog.visible || settingsView.exportDialogVisible || aboutDialog.visible
+                 || resetDialog.visible || settingsView.exportDialogVisible || aboutDialog.visible || licencesDialog.visible
         hasPreviousImage: filmstripNavigation.previousName.length > 0
         hasNextImage: filmstripNavigation.nextName.length > 0
         onPreviousImageRequested: filmstripNavigation.navigate(-1)
@@ -563,6 +563,14 @@ ApplicationWindow {
     AboutDialog {
         id: aboutDialog
         objectName: "aboutDialog"
+        preferences: uiPreferences
+        info: typeof appInfo !== "undefined" ? appInfo : null
+        onLicencesRequested: licencesDialog.open()
+    }
+
+    LicencesDialog {
+        id: licencesDialog
+        objectName: "licencesDialog"
         preferences: uiPreferences
         info: typeof appInfo !== "undefined" ? appInfo : null
     }

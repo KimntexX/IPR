@@ -6,6 +6,7 @@
 #include <QTimer>
 
 #include "ApplicationInfo.h"
+#include "IprVersion.h"
 #include "imageeditor.h"
 #include "imageprovider.h"
 #include "Language.h"
@@ -22,7 +23,7 @@ int main(int argc, char *argv[])
     QGuiApplication app(argc, argv);
     QCoreApplication::setOrganizationName(QStringLiteral("IPR"));
     QCoreApplication::setApplicationName(QStringLiteral("IPR"));
-    QCoreApplication::setApplicationVersion(QStringLiteral(IPR_RELEASE_LABEL));
+    QCoreApplication::setApplicationVersion(QStringLiteral(IPR_VERSION_LABEL));
     const bool smokeTest = app.arguments().contains(QStringLiteral("--smoke-test"));
     QTemporaryDir smokePreferences;
     if (smokeTest && !smokePreferences.isValid()) return 2;

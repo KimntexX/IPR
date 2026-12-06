@@ -58,7 +58,7 @@ int main(int argc, char **argv)
                    !preferences.setValue("export/quality", 101) &&
                    !preferences.setValue("selection/mixerBand", 8) &&
                    !preferences.setValue("unknown/code", "anything") &&
-                   !preferences.setValue("meta/schemaVersion", 2),
+                   !preferences.setValue("meta/schemaVersion", 3),
                    "invalid or unrecognized keys should not mutate preferences")) return 1;
         // Destructor flushes pending changes even before the debounce fires.
     }
@@ -95,7 +95,7 @@ int main(int argc, char **argv)
     const QString newerPath = directory.filePath(QStringLiteral("newer.ini"));
     {
         QSettings newer(newerPath, QSettings::IniFormat);
-        newer.setValue("meta/schemaVersion", 3);
+        newer.setValue("meta/schemaVersion", 4);
         newer.setValue("theme/background", "#987654");
         newer.sync();
     }
@@ -125,7 +125,7 @@ int main(int argc, char **argv)
         {
             UiPreferences migrated(legacyPath);
             if (!check(migrated.value("selection/mixerBand").toInt() == 7 &&
-                       migrated.value("meta/schemaVersion").toInt() == 2 &&
+                       migrated.value("meta/schemaVersion").toInt() == 3 &&
                        migrated.setValue("selection/mixerBand", 6),
                        "schema 1 magenta must migrate to 7; schema 2 must allow violet at 6")) return 1;
         }
@@ -134,6 +134,32 @@ int main(int argc, char **argv)
         if (!check(again.value("selection/mixerBand").toInt() == 6 &&
                    stored.value("custom/keepMe").toString() == "preserve",
                    "migration must be idempotent and retain unknown keys")) return 1;
+    }
+
+    // Schema 2 saved the panels' shortcuts empty: they take IPR's keys, unless another command holds one.
+    {
+        const QString schema2Path = directory.filePath(QStringLiteral("schema2.ini"));
+        {
+            QSettings schema2(schema2Path, QSettings::IniFormat);
+            schema2.setValue("meta/schemaVersion", 2);
+            schema2.setValue("shortcuts/showImageInfo", "");
+            schema2.setValue("shortcuts/showHistogram", "");
+            schema2.setValue("shortcuts/showFilmstrip", "");
+            schema2.setValue("shortcuts/quit", "F6");
+            schema2.sync();
+        }
+        {
+            UiPreferences migrated(schema2Path);
+            const QVariantMap keys = migrated.shortcuts();
+            if (!check(keys.value("showImageInfo").toString() == "F7" && keys.value("showHistogram").toString() == "F8" &&
+                       keys.value("showFilmstrip").toString().isEmpty() && keys.value("quit").toString() == "F6" &&
+                       migrated.value("meta/schemaVersion").toInt() == 3,
+                       "schema 2: empty panel shortcuts take IPR's keys, never one another command holds")) return 1;
+            if (!check(migrated.setShortcut("showHistogram", "").isEmpty() && migrated.sync(), "a shortcut cleared after")) return 1;
+        }
+        UiPreferences again(schema2Path);
+        if (!check(again.shortcuts().value("showHistogram").toString().isEmpty(),
+                   "schema 3: a shortcut cleared by the user stays cleared")) return 1;
     }
 
     const QRect screen(-1920, 40, 1920, 1040);

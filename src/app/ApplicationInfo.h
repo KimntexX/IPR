@@ -3,19 +3,32 @@
 
 #include <QObject>
 #include <QString>
+#include <QStringList>
 #include <QUrl>
 
-// What the About window and the Help menu show: the version, the licence, where the licence texts
-// of the delivered components are, and where the sources and the reported problems live.
+#include <optional>
+
+// What the About window and the Help menu show: the version, the licence, the licence texts of the
+// delivered components, and where the sources and the reporting page are.
 namespace ApplicationInfo {
 
 inline constexpr char SourceUrl[] = "https://github.com/KimntexX/IPR";
-inline constexpr char IssuesUrl[] = "https://github.com/KimntexX/IPR/issues";
+inline constexpr char SiteUrl[] = "https://ipr.drive-photo.fr/";
+// The largest licence text shown in the interface; the notices of ONNX Runtime take about 330 kB.
+inline constexpr qint64 LargestLicenceBytes = 4 * 1024 * 1024;
 
 // The folder of the licence texts installed beside the program: share/IPR/licenses next to bin on
 // Windows and Linux, Contents/Resources/licenses in a macOS bundle. Empty when none exists, as in a
 // build tree.
 QString licencesFolder(const QString &applicationDirectory);
+// The text files of that folder, by path relative to it with '/' separators, sorted; none for an
+// empty or missing folder.
+QStringList licenceFiles(const QString &folder);
+// The text of one of those files, nothing for a path that leaves the folder, a missing file or one
+// too large to show.
+std::optional<QString> licenceText(const QString &folder, const QString &relativePath);
+// The site's reporting page in the language of the interface: French for "fr…", English otherwise.
+QUrl reportPage(const QString &language);
 
 }
 
@@ -26,8 +39,7 @@ class ApplicationInfoObject : public QObject
     Q_PROPERTY(QString version READ version CONSTANT)
     Q_PROPERTY(QString qtVersion READ qtVersion CONSTANT)
     Q_PROPERTY(QUrl sourceUrl READ sourceUrl CONSTANT)
-    Q_PROPERTY(QUrl issuesUrl READ issuesUrl CONSTANT)
-    Q_PROPERTY(QUrl licencesUrl READ licencesUrl CONSTANT)
+    Q_PROPERTY(QStringList licenceFiles READ licenceFiles CONSTANT)
 
 public:
     explicit ApplicationInfoObject(const QString &applicationDirectory, QObject *parent = nullptr);
@@ -35,13 +47,16 @@ public:
     QString version() const { return m_version; }
     QString qtVersion() const { return m_qtVersion; }
     QUrl sourceUrl() const { return QUrl(QString::fromLatin1(ApplicationInfo::SourceUrl)); }
-    QUrl issuesUrl() const { return QUrl(QString::fromLatin1(ApplicationInfo::IssuesUrl)); }
-    QUrl licencesUrl() const { return m_licencesUrl; }
+    QStringList licenceFiles() const { return m_licenceFiles; }
+    // The text of a licence file, empty when it cannot be shown.
+    Q_INVOKABLE QString licenceText(const QString &relativePath) const;
+    Q_INVOKABLE QUrl reportPage(const QString &language) const { return ApplicationInfo::reportPage(language); }
 
 private:
     QString m_version;
     QString m_qtVersion;
-    QUrl m_licencesUrl;
+    QString m_licencesFolder;
+    QStringList m_licenceFiles;
 };
 
 #endif // IPR_APP_APPLICATIONINFO_H

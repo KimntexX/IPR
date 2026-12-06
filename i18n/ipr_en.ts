@@ -4,8 +4,48 @@
 <context>
     <name>AboutDialog</name>
     <message>
+        <source>LGPL-2.1 ou ultérieure</source>
+        <translation>LGPL-2.1 or later</translation>
+    </message>
+    <message>
+        <source>licence LibTIFF (type BSD)</source>
+        <translation>LibTIFF licence (BSD-like)</translation>
+    </message>
+    <message>
+        <source>licence zlib</source>
+        <translation>zlib licence</translation>
+    </message>
+    <message>
+        <source>licence JasPer 2.0</source>
+        <translation>JasPer licence 2.0</translation>
+    </message>
+    <message>
+        <source>licence Microsoft DirectML (Windows)</source>
+        <translation>Microsoft DirectML licence (Windows)</translation>
+    </message>
+    <message>
+        <source>Modèle de détection, dérivé de SAM 2.1 (Meta)</source>
+        <translation>Detection model, derived from SAM 2.1 (Meta)</translation>
+    </message>
+    <message>
+        <source>Base Lensfun des objectifs</source>
+        <translation>Lensfun lens database</translation>
+    </message>
+    <message>
+        <source>CC BY-SA 3.0, téléchargée à la demande</source>
+        <translation>CC BY-SA 3.0, downloaded on request</translation>
+    </message>
+    <message>
         <source>À propos d’IPR</source>
         <translation>About IPR</translation>
+    </message>
+    <message>
+        <source>Lire les licences…</source>
+        <translation>Read the Licences…</translation>
+    </message>
+    <message>
+        <source>Affiche les textes de licence installés avec IPR.</source>
+        <translation>Shows the licence texts installed with IPR.</translation>
     </message>
     <message>
         <source>IPR — Image Processing Room</source>
@@ -20,16 +60,20 @@
         <translation>unknown</translation>
     </message>
     <message>
-        <source>Copyright © 2026 les contributeurs d’IPR.
+        <source>Copyright © 2026 KimntexX et les contributeurs d’IPR.
 
-IPR est un logiciel libre : vous pouvez le redistribuer et le modifier selon les termes de la licence GNU Affero General Public License, version 3 ou ultérieure, publiée par la Free Software Foundation. Il est fourni SANS AUCUNE GARANTIE, ni de qualité marchande, ni d’adéquation à un usage particulier.
+IPR est un logiciel libre : vous pouvez le redistribuer et le modifier selon les termes de la licence GNU Affero General Public License, version 3 ou ultérieure, publiée par la Free Software Foundation. Il est fourni SANS AUCUNE GARANTIE, ni de qualité marchande, ni d’adéquation à un usage particulier.</source>
+        <translation>Copyright © 2026 KimntexX and the IPR contributors.
 
-Les composants livrés avec IPR (Qt, LibRaw, ONNX Runtime, les modèles et les profils) gardent leurs propres licences, dont les textes sont installés avec le programme.</source>
-        <translation>Copyright © 2026 the IPR contributors.
-
-IPR is free software: you can redistribute it and modify it under the terms of the GNU Affero General Public License, version 3 or later, as published by the Free Software Foundation. It comes WITHOUT ANY WARRANTY, without even the implied warranty of merchantability or fitness for a particular purpose.
-
-The components delivered with IPR (Qt, LibRaw, ONNX Runtime, the models and the profiles) keep their own licences, whose texts are installed with the program.</translation>
+IPR is free software: you can redistribute it and modify it under the terms of the GNU Affero General Public License, version 3 or later, as published by the Free Software Foundation. It comes WITHOUT ANY WARRANTY, without even the implied warranty of merchantability or fitness for a particular purpose.</translation>
+    </message>
+    <message>
+        <source>Les composants livrés avec IPR gardent leurs propres licences :</source>
+        <translation>The components delivered with IPR keep their own licences:</translation>
+    </message>
+    <message>
+        <source>Le réseau de débruitage livré avec IPR suit la licence d’IPR.</source>
+        <translation>The denoising network delivered with IPR follows the IPR licence.</translation>
     </message>
     <message>
         <source>Code source</source>
@@ -38,14 +82,6 @@ The components delivered with IPR (Qt, LibRaw, ONNX Runtime, the models and the 
     <message>
         <source>Ouvre le dépôt des sources d’IPR dans le navigateur.</source>
         <translation>Opens the IPR source repository in the browser.</translation>
-    </message>
-    <message>
-        <source>Licences</source>
-        <translation>Licences</translation>
-    </message>
-    <message>
-        <source>Ouvre le dossier des textes de licence installés avec IPR.</source>
-        <translation>Opens the folder of the licence texts installed with IPR.</translation>
     </message>
     <message>
         <source>Les textes de licence sont installés avec le programme ; cette copie n’en a pas.</source>
@@ -365,8 +401,8 @@ The components delivered with IPR (Qt, LibRaw, ONNX Runtime, the models and the 
         <translation>About IPR…</translation>
     </message>
     <message>
-        <source>Ouvre la page des problèmes signalés d’IPR dans le navigateur.</source>
-        <translation>Opens the page of IPR’s reported problems in the browser.</translation>
+        <source>Ouvre le formulaire de signalement du site d’IPR dans le navigateur.</source>
+        <translation>Opens the reporting form of the IPR website in the browser.</translation>
     </message>
     <message>
         <source>Signaler un problème…</source>
@@ -2421,6 +2457,21 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
     <message>
         <source>IPR ne peut pas écrire la base Lensfun. Vérifiez l’espace libre et les droits du dossier.</source>
         <translation>IPR cannot write the Lensfun database. Check the free space and the folder permissions.</translation>
+    </message>
+</context>
+<context>
+    <name>LicencesDialog</name>
+    <message>
+        <source>Licences</source>
+        <translation>Licences</translation>
+    </message>
+    <message>
+        <source>Ce texte ne peut pas être affiché.</source>
+        <translation>This text cannot be shown.</translation>
+    </message>
+    <message>
+        <source>Fermer</source>
+        <translation>Close</translation>
     </message>
 </context>
 <context>

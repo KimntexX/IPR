@@ -249,12 +249,13 @@ Item {
     }
     Action {
         id: reportProblem
-        readonly property string helpText: qsTr("Ouvre la page des problèmes signalés d’IPR dans le navigateur.")
+        readonly property string helpText: qsTr("Ouvre le formulaire de signalement du site d’IPR dans le navigateur.")
         objectName: "reportProblemAction"
         shortcut: root.keys.reportProblem || ""
         text: qsTr("Signaler un problème…")
         enabled: !root.blocked
-        onTriggered: Qt.openUrlExternally(typeof appInfo !== "undefined" && appInfo ? appInfo.issuesUrl : "")
+        // The site's form, in the language of the interface; the site turns a report into an issue.
+        onTriggered: if (typeof appInfo !== "undefined" && appInfo) Qt.openUrlExternally(appInfo.reportPage(Qt.locale().name))
     }
     // The panels of the Display menu.
     component PanelAction: Action {

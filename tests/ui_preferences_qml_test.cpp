@@ -212,6 +212,29 @@ int main(int argc, char **argv)
                    ApplicationInfo::licencesFolder(installed.filePath(QStringLiteral("bin"))) ==
                        QFileInfo(installed.filePath(QStringLiteral("share/IPR/licenses"))).canonicalFilePath(),
                    "the licence folder is found beside an installed program, and only there")) return 1;
+        const QString licences = installed.filePath(QStringLiteral("share/IPR/licenses"));
+        {
+            QDir(licences).mkpath(QStringLiteral("onnxruntime"));
+            QFile mit(licences + QStringLiteral("/MIT.txt"));
+            QFile onnx(licences + QStringLiteral("/onnxruntime/LICENSE"));
+            QFile image(licences + QStringLiteral("/logo.png"));
+            QFile outside(installed.filePath(QStringLiteral("share/IPR/secret.txt")));
+            if (!check(mit.open(QIODevice::WriteOnly) && mit.write("Permission is hereby granted, gratuitement.") > 0 &&
+                       onnx.open(QIODevice::WriteOnly) && onnx.write("MIT License") > 0 &&
+                       image.open(QIODevice::WriteOnly) && outside.open(QIODevice::WriteOnly),
+                       "licence fixtures")) return 1;
+        }
+        if (!check(ApplicationInfo::licenceFiles(licences) == QStringList({"MIT.txt", "onnxruntime/LICENSE"}) &&
+                   ApplicationInfo::licenceText(licences, QStringLiteral("MIT.txt")).value_or(QString()) ==
+                       QStringLiteral("Permission is hereby granted, gratuitement.") &&
+                   !ApplicationInfo::licenceText(licences, QStringLiteral("../secret.txt")) &&
+                   !ApplicationInfo::licenceText(licences, installed.filePath(QStringLiteral("share/IPR/secret.txt"))) &&
+                   !ApplicationInfo::licenceText(licences, QStringLiteral("missing.txt")) &&
+                   ApplicationInfo::licenceFiles(QString()).isEmpty(),
+                   "the licence texts are listed and read inside their folder only")) return 1;
+        if (!check(ApplicationInfo::reportPage(QStringLiteral("fr_FR")) == QUrl("https://ipr.drive-photo.fr/fr/signaler/") &&
+                   ApplicationInfo::reportPage(QStringLiteral("en_US")) == QUrl("https://ipr.drive-photo.fr/en/report/"),
+                   "a report goes to the site's form, in the language of the interface")) return 1;
         QCoreApplication::setApplicationVersion(QStringLiteral("1.0.0-test"));
         ApplicationInfoObject applicationInfo(installed.filePath(QStringLiteral("bin")));
         engine.rootContext()->setContextProperty("appInfo", &applicationInfo);
@@ -752,12 +775,25 @@ int main(int argc, char **argv)
             QObject *about = root->findChild<QObject *>("aboutDialog");
             QObject *version = about ? about->findChild<QObject *>("aboutVersion") : nullptr;
             QObject *licence = about ? about->findChild<QObject *>("aboutLicence") : nullptr;
-            QObject *licences = about ? about->findChild<QObject *>("aboutLicencesButton") : nullptr;
-            if (!check(about && about->property("visible").toBool() && version && licence && licences &&
+            QObject *licencesButton = about ? about->findChild<QObject *>("aboutLicencesButton") : nullptr;
+            if (!check(about && about->property("visible").toBool() && version && licence && licencesButton &&
                        version->property("text").toString().contains(QStringLiteral("1.0.0-test")) &&
                        licence->property("text").toString().contains(QStringLiteral("GNU Affero General Public License")) &&
-                       licences->property("enabled").toBool(),
-                       "About shows the version, the licence and the licence texts")) return 1;
+                       licence->property("text").toString().contains(QStringLiteral("KimntexX")) &&
+                       about->property("components").toList().size() >= 10 &&
+                       licencesButton->property("enabled").toBool(),
+                       "About shows the version, the licence, the components' licences and their texts")) return 1;
+            QMetaObject::invokeMethod(licencesButton, "clicked");
+            QCoreApplication::processEvents();
+            QObject *reader = root->findChild<QObject *>("licencesDialog");
+            QObject *shown = reader ? reader->findChild<QObject *>("licenceText") : nullptr;
+            if (!check(reader && reader->property("visible").toBool() && shown &&
+                       shown->property("text").toString() == QStringLiteral("Permission is hereby granted, gratuitement."),
+                       "the licence reader shows the first installed text")) return 1;
+            reader->setProperty("current", 1);
+            QCoreApplication::processEvents();
+            if (!check(shown->property("text").toString() == QStringLiteral("MIT License"), "choosing a file shows its text")) return 1;
+            QMetaObject::invokeMethod(reader, "close");
             QMetaObject::invokeMethod(about, "close");
             QCoreApplication::processEvents();
         }
