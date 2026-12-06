@@ -2517,24 +2517,32 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
         <translation>Help</translation>
     </message>
     <message>
+        <source>Prise en main</source>
+        <translation>Getting Started</translation>
+    </message>
+    <message>
         <source>Largeur du panneau Informations</source>
         <translation>Info panel width</translation>
     </message>
     <message>
-        <source>Ouvrez un dossier ou une image</source>
-        <translation>Open a folder or an image</translation>
-    </message>
-    <message>
-        <source>Parcourt les fichiers pour ouvrir une photo dans l’éditeur.</source>
-        <translation>Browse for a photo to open in the editor.</translation>
-    </message>
-    <message>
-        <source>Ouvrir…</source>
-        <translation>Open…</translation>
-    </message>
-    <message>
         <source>Sélectionnez une image dans le ruban</source>
         <translation>Select an image in the filmstrip</translation>
+    </message>
+    <message>
+        <source>Ajustez l’exposition dans Lumière, comparez avec Avant/après, puis cliquez sur Exporter…</source>
+        <translation>Adjust Exposure under Light, use Before/After to compare, then click Export…</translation>
+    </message>
+    <message>
+        <source>Ouvrez une photo pour ajuster son exposition, comparer le résultat et l’exporter.</source>
+        <translation>Open a photo to adjust its exposure, compare it and export the result.</translation>
+    </message>
+    <message>
+        <source>IPR conserve vos réglages dans un fichier .ipr à côté de l’original. L’export crée une copie avec vos retouches.</source>
+        <translation>IPR saves your settings in an .ipr file alongside the original. Export creates a copy with your edits.</translation>
+    </message>
+    <message>
+        <source>Fermer</source>
+        <translation>Close</translation>
     </message>
     <message>
         <source>Largeur du panneau Réglages</source>
@@ -2567,6 +2575,10 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
     <message>
         <source>Choisir le dossier d&apos;images</source>
         <translation>Choose the Image Folder</translation>
+    </message>
+    <message>
+        <source>Ouvrir une photo…</source>
+        <translation>Open a Photo…</translation>
     </message>
     <message>
         <source>Ouvrir une image</source>

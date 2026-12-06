@@ -28,6 +28,13 @@ Item {
     // Choosing an object by clicks (B6): the engine shows the object as the zone of the retouch
     // to come; nothing is filled before Valider.
     readonly property bool objectPicking: editor.objectSelectionTarget === "retouch"
+    readonly property string sourceInstruction: !hasPaintedZone
+        ? qsTr("1. Peignez sur la photo la zone à remplacer.")
+        : placingSource
+            ? qsTr("2. Cliquez sur la photo à l'endroit à copier, ou faites glisser le repère Source. La correction est appliquée au relâchement.")
+            : qsTr("Résultat appliqué. Peignez pour compléter la cible, choisissez une autre source ou cliquez sur Terminer.")
+    readonly property string canvasInstruction: current && current.kind === "clone" && !objectPicking
+        ? sourceInstruction : ""
     property var objectClicks: []      // the markers: [x, y, positive] on the current canvas
     readonly property var overlayShape: objectPicking ? ({ kind: "objectClick", clicks: objectClicks }) : currentShape
     property bool syncing: false
@@ -375,12 +382,8 @@ Item {
                 }
                 SectionNote {
                     objectName: "retouchStep"
-                    visible: root.hasSource
-                    text: !root.hasPaintedZone
-                        ? qsTr("1. Peignez sur la photo la zone à remplacer.")
-                        : root.placingSource
-                            ? qsTr("2. Cliquez sur la photo à l'endroit à copier, ou faites glisser le repère Source. La correction est appliquée au relâchement.")
-                            : qsTr("Résultat appliqué. Peignez pour compléter la cible, choisissez une autre source ou cliquez sur Terminer.")
+                    visible: root.hasSource && root.canvasInstruction.length === 0
+                    text: root.sourceInstruction
                 }
                 PreferenceCheckBox {
                     HelpTip { text: qsTr("Montre la zone où la retouche s’applique.") }

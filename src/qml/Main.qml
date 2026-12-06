@@ -30,6 +30,8 @@ ApplicationWindow {
         uiPreferences.theme.text.r, uiPreferences.theme.text.g, uiPreferences.theme.text.b, 0.18))
     palette.highlightedText: uiPreferences.theme.text
     readonly property bool folderOpen: imageEditor.folder.toString().length > 0
+    property bool automaticGettingStarted: Boolean(uiPreferences.value("layout/showGettingStarted"))
+    property bool gettingStartedRequested: false
 
     Component.onCompleted: uiPreferences.restoreWindow(root)
     onClosing: uiPreferences.saveWindow(root)
@@ -155,6 +157,12 @@ ApplicationWindow {
             palette: root.palette
             title: qsTr("Aide")
             width: 300
+            ActionMenuItem {
+                objectName: "gettingStartedMenuItem"
+                text: qsTr("Prise en main")
+                onTriggered: root.gettingStartedRequested = true
+            }
+            Basic.MenuSeparator { }
             ActionMenuItem { action: fileActions.reportProblemAction }
             Basic.MenuSeparator { }
             ActionMenuItem { action: fileActions.aboutAction }
@@ -209,6 +217,8 @@ ApplicationWindow {
 
                 anchors.fill: parent
                 anchors.margins: 12
+                anchors.topMargin: gettingStarted.visible ? gettingStarted.height + 24 : 12
+                exportAction: fileActions.exportAction
                 source: imageEditor.hasImage ? imageEditor.imageSource : ""
                 originalSource: imageEditor.hasImage ? imageEditor.originalImageSource : ""
                 detailSource: imageEditor.hasImage ? imageEditor.detailImageSource : ""
@@ -268,7 +278,7 @@ ApplicationWindow {
                 anchors.top: parent.top
                 anchors.left: parent.left
                 anchors.margins: 20
-                anchors.topMargin: canvas.toolbarHeight + 20
+                anchors.topMargin: canvas.y + canvas.toolbarHeight + 8
                 width: Math.max(0, Math.min(implicitWidth, parent.width - 40))
                 height: implicitHeight
                 busy: imageEditor.busy
@@ -278,46 +288,28 @@ ApplicationWindow {
                 detail: imageEditor.statusMessage
             }
 
-            ColumnLayout {
+            GridLayout {
                 anchors.centerIn: parent
+                width: Math.min(parent.width - 24, 420)
+                columns: width >= 300 ? 2 : 1
                 visible: !imageEditor.hasImage && !root.folderOpen
-                spacing: 12
-
-                Label {
-                    Layout.alignment: Qt.AlignHCenter
-                    color: "#aeb8c8"
-                    font.pixelSize: 18
-                    text: qsTr("Ouvrez un dossier ou une image")
-                }
+                columnSpacing: 8
+                rowSpacing: 8
 
                 PreferenceButton {
-                    HelpTip { text: qsTr("Parcourt les fichiers pour ouvrir une photo dans l’éditeur.") }
-                    id: openButton
                     objectName: "openImageButton"
-
-                    Layout.alignment: Qt.AlignHCenter
-                    text: qsTr("Ouvrir…")
-                    implicitHeight: 30
-                    leftPadding: 16
-                    rightPadding: 16
-                    onClicked: fileActions.openImageAction.trigger()
-
-                    contentItem: Text {
-                        text: openButton.text
-                        color: openButton.palette.buttonText
-                        opacity: openButton.enabled ? 1 : 0.45
-                        horizontalAlignment: Text.AlignHCenter
-                        verticalAlignment: Text.AlignVCenter
-                    }
-
-                    background: Rectangle {
-                        radius: 3
-                        color: openButton.down || openButton.hovered ? openButton.palette.mid : openButton.palette.button
-                        border.width: 1
-                        border.color: openButton.palette.mid
-                    }
+                    Layout.fillWidth: true
+                    action: fileActions.openImageAction
+                    text: qsTr("Ouvrir une photo…")
+                    font.bold: true
+                    HelpTip { text: fileActions.openImageAction.helpText }
                 }
-
+                PreferenceButton {
+                    objectName: "openFolderButton"
+                    Layout.fillWidth: true
+                    action: fileActions.openFolderAction
+                    HelpTip { text: fileActions.openFolderAction.helpText }
+                }
             }
 
             Label {
@@ -329,6 +321,7 @@ ApplicationWindow {
             }
 
             Rectangle {
+                id: imageStatusOverlay
                 objectName: "imageStatusOverlay"
                 anchors.left: parent.left
                 anchors.bottom: parent.bottom
@@ -350,6 +343,84 @@ ApplicationWindow {
                     elide: Text.ElideRight
                     color: "#edf2f8"
                     font.pixelSize: 12
+                }
+            }
+
+            Rectangle {
+                id: gettingStarted
+                objectName: "gettingStartedGuide"
+                anchors.top: parent.top
+                anchors.left: parent.left
+                anchors.right: parent.right
+                anchors.margins: 12
+                height: guideContent.implicitHeight + 20
+                visible: root.gettingStartedRequested || (root.automaticGettingStarted && imageEditor.hasImage)
+                color: root.palette.window
+                border.color: root.palette.mid
+                radius: 6
+
+                ColumnLayout {
+                    id: guideContent
+                    anchors.top: parent.top
+                    anchors.left: parent.left
+                    anchors.right: parent.right
+                    anchors.margins: 10
+                    spacing: 4
+                    RowLayout {
+                        Layout.fillWidth: true
+                        Label {
+                            Layout.fillWidth: true
+                            text: qsTr("Prise en main")
+                            color: root.palette.windowText
+                            font.bold: true
+                        }
+                        PreferenceButton {
+                            objectName: "dismissGettingStartedButton"
+                            text: qsTr("Fermer")
+                            onClicked: {
+                                root.automaticGettingStarted = false
+                                root.gettingStartedRequested = false
+                                uiPreferences.setValue("layout/showGettingStarted", false)
+                            }
+                        }
+                    }
+                    Label {
+                        Layout.fillWidth: true
+                        wrapMode: Text.WordWrap
+                        color: root.palette.windowText
+                        text: imageEditor.hasImage
+                            ? qsTr("Ajustez l’exposition dans Lumière, comparez avec Avant/après, puis cliquez sur Exporter…")
+                            : qsTr("Ouvrez une photo pour ajuster son exposition, comparer le résultat et l’exporter.")
+                    }
+                    Label {
+                        Layout.fillWidth: true
+                        wrapMode: Text.WordWrap
+                        color: uiPreferences.theme.secondaryText
+                        text: qsTr("IPR conserve vos réglages dans un fichier .ipr à côté de l’original. L’export crée une copie avec vos retouches.")
+                    }
+                }
+            }
+
+            Rectangle {
+                objectName: "retouchCanvasTip"
+                anchors.horizontalCenter: parent.horizontalCenter
+                anchors.bottom: imageStatusOverlay.top
+                anchors.bottomMargin: 8
+                width: Math.min(parent.width - 24, retouchTip.implicitWidth + 16)
+                height: retouchTip.height + 12
+                visible: imageEditor.hasImage && retouchView.visible && retouchTip.text.length > 0
+                radius: 4
+                color: root.palette.window
+                border.color: root.palette.mid
+
+                Text {
+                    id: retouchTip
+                    anchors.centerIn: parent
+                    width: parent.width - 16
+                    text: retouchView.canvasInstruction
+                    wrapMode: Text.WordWrap
+                    horizontalAlignment: Text.AlignHCenter
+                    color: root.palette.windowText
                 }
             }
         }
