@@ -954,6 +954,52 @@ IPR is free software: you can redistribute it and modify it under the terms of t
     </message>
 </context>
 <context>
+    <name>ColorLabel</name>
+    <message>
+        <source>Rouge</source>
+        <translation>Red</translation>
+    </message>
+    <message>
+        <source>Jaune</source>
+        <translation>Yellow</translation>
+    </message>
+    <message>
+        <source>Vert</source>
+        <translation>Green</translation>
+    </message>
+    <message>
+        <source>Bleu</source>
+        <translation>Blue</translation>
+    </message>
+    <message>
+        <source>Violet</source>
+        <translation>Purple</translation>
+    </message>
+</context>
+<context>
+    <name>ColorLabelPalette</name>
+    <message>
+        <source>Rouge</source>
+        <translation>Red</translation>
+    </message>
+    <message>
+        <source>Jaune</source>
+        <translation>Yellow</translation>
+    </message>
+    <message>
+        <source>Vert</source>
+        <translation>Green</translation>
+    </message>
+    <message>
+        <source>Bleu</source>
+        <translation>Blue</translation>
+    </message>
+    <message>
+        <source>Violet</source>
+        <translation>Purple</translation>
+    </message>
+</context>
+<context>
     <name>ColorMixerModule</name>
     <message>
         <source>Rouges</source>
@@ -1185,6 +1231,37 @@ IPR is free software: you can redistribute it and modify it under the terms of t
             <numerusform>Export failed for %n image: %1</numerusform>
             <numerusform>Export failed for %n images: %1</numerusform>
         </translation>
+    </message>
+</context>
+<context>
+    <name>FilmstripFilterBar</name>
+    <message>
+        <source>Montre de nouveau les photos de toutes les notes.</source>
+        <translation>Shows the photos of every rating again.</translation>
+    </message>
+    <message numerus="yes">
+        <source>Montre seulement les photos d’au moins %n étoile(s).</source>
+        <translation><numerusform>Shows only the photos with at least %n star.</numerusform><numerusform>Shows only the photos with at least %n stars.</numerusform></translation>
+    </message>
+    <message>
+        <source>Retire le libellé %1 du filtre.</source>
+        <translation>Removes the %1 label from the filter.</translation>
+    </message>
+    <message>
+        <source>Montre aussi les photos au libellé %1.</source>
+        <translation>Also shows the photos with the %1 label.</translation>
+    </message>
+    <message>
+        <source>Montre de nouveau les photos sans drapeau.</source>
+        <translation>Shows the unflagged photos again.</translation>
+    </message>
+    <message>
+        <source>Montre seulement les photos marquées d’un drapeau.</source>
+        <translation>Shows only the flagged photos.</translation>
+    </message>
+    <message>
+        <source>Retire le filtre : toutes les photos du dossier sont de nouveau montrées.</source>
+        <translation>Removes the filter: every photo of the folder is shown again.</translation>
     </message>
 </context>
 <context>
@@ -2203,26 +2280,6 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
     <message>
         <source>Marquer avec un drapeau</source>
         <translation>Flag Photo</translation>
-    </message>
-    <message>
-        <source>Rouge</source>
-        <translation>Red</translation>
-    </message>
-    <message>
-        <source>Jaune</source>
-        <translation>Yellow</translation>
-    </message>
-    <message>
-        <source>Vert</source>
-        <translation>Green</translation>
-    </message>
-    <message>
-        <source>Bleu</source>
-        <translation>Blue</translation>
-    </message>
-    <message>
-        <source>Violet</source>
-        <translation>Purple</translation>
     </message>
     <message>
         <source>Applique le libellé de couleur %1 à la photo.</source>
@@ -5498,6 +5555,10 @@ Profile exposure compensation: %1 EV, effective baseline %2 EV.
         <translation>Folder Images</translation>
     </message>
     <message numerus="yes">
+        <source>%1 sur %n image(s)</source>
+        <translation><numerusform>%1 of %n image</numerusform><numerusform>%1 of %n images</numerusform></translation>
+    </message>
+    <message numerus="yes">
         <source>%n image(s)</source>
         <translation>
             <numerusform>%n image</numerusform>
@@ -5531,6 +5592,10 @@ Profile exposure compensation: %1 EV, effective baseline %2 EV.
     <message>
         <source>Ouverte</source>
         <translation>Open</translation>
+    </message>
+    <message>
+        <source>Aucune photo du dossier ne correspond au filtre.</source>
+        <translation>No photo of the folder matches the filter.</translation>
     </message>
     <message>
         <source>Sélectionnez un dossier pour afficher ses images.</source>

@@ -1,3 +1,4 @@
+#include "ColorLabel.h"
 #include "RecipeCodec.h"
 #include "Sidecar.h"
 
@@ -576,6 +577,55 @@ int main(int argc, char **argv)
     }
     if (!check(!Sidecar::read(QDir(directory.path()).filePath(QStringLiteral("absent.png"))),
                "a photo without a sidecar has no document")) return 1;
+
+    // Colour labels go by a stable key; the translated names earlier versions saved, and the names
+    // Lightroom writes, are read as that key.
+    if (!check(ColorLabel::keys() == QStringList({"red", "yellow", "green", "blue", "purple"}) &&
+               ColorLabel::normalized(QStringLiteral("Rouge")) == QStringLiteral("red") &&
+               ColorLabel::normalized(QStringLiteral(" violet ")) == QStringLiteral("purple") &&
+               ColorLabel::normalized(QStringLiteral("Yellow")) == QStringLiteral("yellow") &&
+               ColorLabel::normalized(QStringLiteral("GREEN")) == QStringLiteral("green") &&
+               ColorLabel::normalized(QStringLiteral("blue")) == QStringLiteral("blue") &&
+               ColorLabel::normalized(QString()).isEmpty() &&
+               ColorLabel::normalized(QStringLiteral("To Print")) == QStringLiteral("To Print") &&
+               ColorLabel::displayName(QStringLiteral("purple")) == QStringLiteral("Violet") &&
+               ColorLabel::displayName(QStringLiteral("To Print")) == QStringLiteral("To Print"),
+               "colour labels have stable keys and their former names")) return 1;
+    {
+        const QString labelled = QDir(directory.path()).filePath(QStringLiteral("labelled.png"));
+        Sidecar::Document document;
+        document.metadata.rating = 3;
+        document.metadata.ratingSet = true;
+        document.metadata.colorLabel = QStringLiteral("red");
+        document.metadata.colorLabelSet = true;
+        document.metadata.flagged = true;
+        document.settings.contrast = 25;
+        document.history.reset(RecipeCodec::encodeRecipe({}, {}));
+        document.history.record(RecipeCodec::encodeRecipe(document.settings, {}));
+        if (!check(writeBytes(labelled, "labelled photo") && Sidecar::write(labelled, document),
+                   "labelled sidecar written")) return 1;
+        // A label saved under its French name by an earlier IPR.
+        QCborMap map = documentOf(labelled);
+        QCborMap metadata = map.value(QStringLiteral("metadata")).toMap();
+        metadata.insert(QStringLiteral("colorLabel"), QStringLiteral("Rouge"));
+        map.insert(QStringLiteral("metadata"), metadata);
+        if (!check(writeDocument(labelled, map), "former label written")) return 1;
+        const auto full = Sidecar::read(labelled);
+        const auto light = Sidecar::readMetadata(labelled);
+        if (!check(full && full->metadata.colorLabel == QStringLiteral("red") && full->history.size() == 2,
+                   "a former label name is read as its key")) return 1;
+        if (!check(light && light->rating == 3 && light->ratingSet && light->colorLabel == QStringLiteral("red") &&
+                   light->colorLabelSet && light->flagged,
+                   "the metadata alone reads the stars, the label and the flag")) return 1;
+        if (!check(!Sidecar::readMetadata(QDir(directory.path()).filePath(QStringLiteral("absent.png"))) &&
+                   writeBytes(labelled, "the same photo, edited elsewhere") && !Sidecar::readMetadata(labelled),
+                   "the metadata alone follows the same identity of the photo as the whole sidecar")) return 1;
+        const QString former = QDir(directory.path()).filePath(QStringLiteral("former.png"));
+        if (!check(writeBytes(former, "former photo") && writeVersion9(former), "former binary sidecar written")) return 1;
+        const auto binary = Sidecar::readMetadata(former);
+        if (!check(binary && binary->rating == 3 && binary->colorLabel == QStringLiteral("green") && binary->flagged,
+                   "the metadata alone of a former binary sidecar")) return 1;
+    }
 
     std::cout << "sidecar: ok\n";
     return 0;

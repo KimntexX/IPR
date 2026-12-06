@@ -65,6 +65,7 @@ ImageEditor::ImageEditor(ImageProvider *provider,
     , m_provider(provider)
     , m_thumbnailProvider(thumbnailProvider)
     , m_imageModel(this)
+    , m_imageFilter(this)
     , m_original()
     , m_taskResources(std::make_shared<TaskResources>(std::move(memorySampler)))
     , m_decodedImageCache(m_taskResources->cache)
@@ -123,6 +124,10 @@ ImageEditor::ImageEditor(ImageProvider *provider,
         },
         [this] { return !busy(); });
     connect(&m_imageModel, &ImageListModel::entriesRemoved, this, &ImageEditor::filesRemoved);
+    m_imageFilter.setSourceModel(&m_imageModel);
+    m_annotations = std::make_unique<FilmstripAnnotations>(m_imageModel, m_tasks);
+    connect(this, &ImageEditor::imageInfoChanged, this, &ImageEditor::syncFilmstripPhoto);
+    connect(this, &ImageEditor::hasImageChanged, this, &ImageEditor::syncFilmstripPhoto);
     connect(&m_decodedImageCache, &ImageCacheController::changed, this, &ImageEditor::memoryChanged);
     m_renderDebounce.setSingleShot(true);
     connect(&m_renderDebounce, &QTimer::timeout, this, &ImageEditor::startRender);
@@ -373,7 +378,15 @@ ImageEditor::~ImageEditor()
 
 QAbstractItemModel *ImageEditor::imageModel()
 {
-    return &m_imageModel;
+    return &m_imageFilter;
+}
+
+void ImageEditor::syncFilmstripPhoto()
+{
+    const QString file = hasImage() && m_currentFile.isLocalFile() ? m_currentFile.toLocalFile() : QString();
+    m_imageFilter.setPinnedFile(file);
+    if (!file.isEmpty())
+        m_imageModel.setAnnotation(file, {imageRating(), imageColorLabel(), imageFlagged()});
 }
 
 QUrl ImageEditor::folder() const
@@ -819,7 +832,7 @@ void ImageEditor::setThumbnailWindow(int firstVisible, int lastVisible,
     if (!m_thumbnailProvider)
         return;
 
-    const int count = m_imageModel.count();
+    const int count = m_imageFilter.count();
     if (count == 0 || lastVisible < firstVisible) {
         m_thumbnailProvider->setActiveFiles({});
         return;
@@ -828,7 +841,7 @@ void ImageEditor::setThumbnailWindow(int firstVisible, int lastVisible,
     const int margin = std::max(0, prefetchCount);
     const int first = std::max(0, firstVisible - margin);
     const int last = std::min(count - 1, lastVisible + margin);
-    m_thumbnailProvider->setActiveFiles(m_imageModel.localFiles(first, last));
+    m_thumbnailProvider->setActiveFiles(m_imageFilter.localFiles(first, last));
 }
 
 void ImageEditor::setImageRating(int rating)
@@ -2180,7 +2193,7 @@ void ImageEditor::schedulePrefetch()
 {
     if (m_neuralAllowed) { m_prefetch->cancel(); return; }
     if (busy() || !hasImage() || !m_currentFile.isLocalFile()) return;
-    m_prefetch->plan(m_imageModel.localFiles(0, m_imageModel.count() - 1), m_currentFile.toLocalFile());
+    m_prefetch->plan(m_imageFilter.localFiles(0, m_imageFilter.count() - 1), m_currentFile.toLocalFile());
 }
 
 void ImageEditor::refreshAiActivity()

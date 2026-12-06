@@ -1,5 +1,6 @@
 #include "Sidecar.h"
 
+#include "ColorLabel.h"
 #include "RecipeCodec.h"
 
 #include <QCborMap>
@@ -67,7 +68,9 @@ quint32 unpackedSize(const QByteArray &packed)
     return packed.size() < 4 ? 0 : qFromBigEndian<quint32>(packed.constData());
 }
 
-std::optional<Document> readCbor(const QByteArray &bytes, const Identity &photo)
+// The sections of a CBOR sidecar of this photo, and its format; nothing for another photo's or a
+// damaged one. The history stays packed.
+std::optional<QCborMap> cborSections(const QByteArray &bytes, const Identity &photo, qint64 &format)
 {
     QCborParserError error;
     QCborValue value = QCborValue::fromCbor(bytes, &error);
@@ -75,13 +78,23 @@ std::optional<Document> readCbor(const QByteArray &bytes, const Identity &photo)
         return std::nullopt;
     if (value.isTag() && value.tag() == QCborTag(QCborKnownTags::Signature))
         value = value.taggedValue();
-    const QCborMap map = value.toMap();
+    QCborMap map = value.toMap();
     const QCborMap header = map.value(QStringLiteral("ipr")).toMap();
     const QCborMap identity = header.value(QStringLiteral("photo")).toMap();
-    const qint64 format = header.value(QStringLiteral("format")).toInteger(-1);
+    format = header.value(QStringLiteral("format")).toInteger(-1);
     if (format < 1 || !belongsTo(photo, identity.value(QStringLiteral("size")).toInteger(-2),
                                  identity.value(QStringLiteral("modified")).toInteger(-2)))
         return std::nullopt;
+    return map;
+}
+
+std::optional<Document> readCbor(const QByteArray &bytes, const Identity &photo)
+{
+    qint64 format = -1;
+    const std::optional<QCborMap> sections = cborSections(bytes, photo, format);
+    if (!sections)
+        return std::nullopt;
+    const QCborMap &map = *sections;
     Document document;
     document.format = format > FormatVersion ? Format::Newer
         : format < FormatVersion ? Format::Older : Format::Current;
@@ -198,6 +211,7 @@ std::optional<Document> readBinary(const QByteArray &bytes, const Identity &phot
     if (stream.status() != QDataStream::Ok || !RecipeCodec::bound(loaded))
         return std::nullopt;
     metadata.rating = std::clamp(metadata.rating, 0, 5);
+    metadata.colorLabel = ColorLabel::normalized(metadata.colorLabel);
     return document;
 }
 
@@ -209,12 +223,17 @@ std::optional<QByteArray> readSidecarBytes(const QString &sidecar)
     return file.readAll();
 }
 
-std::optional<Document> parse(const QByteArray &bytes, const Identity &photo)
+bool isBinary(const QByteArray &bytes)
 {
     QDataStream magic(bytes);
     quint32 first = 0;
     magic >> first;
-    return first == BinaryMagic ? readBinary(bytes, photo) : readCbor(bytes, photo);
+    return first == BinaryMagic;
+}
+
+std::optional<Document> parse(const QByteArray &bytes, const Identity &photo)
+{
+    return isBinary(bytes) ? readBinary(bytes, photo) : readCbor(bytes, photo);
 }
 }
 
@@ -232,6 +251,28 @@ std::optional<Document> read(const QString &fileName)
     if (!bytes)
         return std::nullopt;
     return parse(*bytes, identityOf(sourceInfo));
+}
+
+std::optional<UserImageMetadata> readMetadata(const QString &fileName)
+{
+    const QFileInfo sourceInfo(fileName);
+    if (!sourceInfo.exists())
+        return std::nullopt;
+    const std::optional<QByteArray> bytes = readSidecarBytes(path(fileName));
+    if (!bytes)
+        return std::nullopt;
+    const Identity photo = identityOf(sourceInfo);
+    if (isBinary(*bytes)) {
+        std::optional<Document> document = readBinary(*bytes, photo);
+        return document ? std::optional(document->metadata) : std::nullopt;
+    }
+    qint64 format = -1;
+    const std::optional<QCborMap> sections = cborSections(*bytes, photo, format);
+    if (!sections)
+        return std::nullopt;
+    UserImageMetadata metadata;
+    RecipeCodec::decodeMetadata(sections->value(QStringLiteral("metadata")).toMap(), metadata);
+    return metadata;
 }
 
 bool write(const QString &fileName, const Document &document)

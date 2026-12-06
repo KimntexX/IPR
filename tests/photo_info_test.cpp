@@ -99,7 +99,7 @@ int main(int argc, char **argv)
                    details.value("format").toString() == QStringLiteral("CR2") &&
                    details.value("dimensions").toString() == QStringLiteral("5184 × 3456 px") &&
                    details.value("rating").toString() == QStringLiteral("4 / 5") &&
-                   details.value("colorLabel").toString() == QStringLiteral("red") && details.value("flagged").toBool() &&
+                   details.value("colorLabel").toString() == QStringLiteral("Rouge") && details.value("flagged").toBool() &&
                    details.value("storage").toString() == QFileInfo(file).absolutePath(),
                "the panel tells what was read and what the user gave")) return 1;
     std::cout << "photo info tests passed\n";
