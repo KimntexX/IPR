@@ -48,7 +48,7 @@ protected:
     bool filterAcceptsRow(int sourceRow, const QModelIndex &sourceParent) const override;
 
 private:
-    // Filters again after a criterion changed, begun by beginFilterChange().
+    // Filters again after a criterion changed (invalidateRowsFilter: Qt 6.8 has no begin/endFilterChange).
     void endCriteriaChange();
 
     int m_minimumRating = 0;

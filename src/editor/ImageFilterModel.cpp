@@ -32,7 +32,6 @@ void ImageFilterModel::setMinimumRating(int rating)
     rating = std::clamp(rating, 0, 5);
     if (rating == m_minimumRating)
         return;
-    beginFilterChange();
     m_minimumRating = rating;
     endCriteriaChange();
 }
@@ -46,7 +45,6 @@ void ImageFilterModel::setColorLabels(const QStringList &labels)
     }
     if (chosen == m_colorLabels)
         return;
-    beginFilterChange();
     m_colorLabels = chosen;
     endCriteriaChange();
 }
@@ -55,7 +53,6 @@ void ImageFilterModel::setFlaggedOnly(bool flaggedOnly)
 {
     if (flaggedOnly == m_flaggedOnly)
         return;
-    beginFilterChange();
     m_flaggedOnly = flaggedOnly;
     endCriteriaChange();
 }
@@ -82,7 +79,6 @@ void ImageFilterModel::clear()
 {
     if (!active())
         return;
-    beginFilterChange();
     m_minimumRating = 0;
     m_colorLabels.clear();
     m_flaggedOnly = false;
@@ -93,9 +89,8 @@ void ImageFilterModel::setPinnedFile(const QString &localFile)
 {
     if (localFile == m_pinnedFile)
         return;
-    beginFilterChange();
     m_pinnedFile = localFile;
-    endFilterChange(Direction::Rows);
+    invalidateRowsFilter();
 }
 
 QStringList ImageFilterModel::localFiles(int first, int last) const
@@ -122,6 +117,6 @@ bool ImageFilterModel::filterAcceptsRow(int sourceRow, const QModelIndex &source
 
 void ImageFilterModel::endCriteriaChange()
 {
-    endFilterChange(Direction::Rows);
+    invalidateRowsFilter();
     emit criteriaChanged();
 }
