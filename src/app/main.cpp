@@ -5,6 +5,8 @@
 #include <QTemporaryDir>
 #include <QTimer>
 
+#include "ApplicationInfo.h"
+#include "IprVersion.h"
 #include "imageeditor.h"
 #include "imageprovider.h"
 #include "Language.h"
@@ -21,7 +23,7 @@ int main(int argc, char *argv[])
     QGuiApplication app(argc, argv);
     QCoreApplication::setOrganizationName(QStringLiteral("IPR"));
     QCoreApplication::setApplicationName(QStringLiteral("IPR"));
-    QCoreApplication::setApplicationVersion(QStringLiteral(IPR_RELEASE_LABEL));
+    QCoreApplication::setApplicationVersion(QStringLiteral(IPR_VERSION_LABEL));
     const bool smokeTest = app.arguments().contains(QStringLiteral("--smoke-test"));
     QTemporaryDir smokePreferences;
     if (smokeTest && !smokePreferences.isValid()) return 2;
@@ -38,6 +40,8 @@ int main(int argc, char *argv[])
     QObject::connect(&uiPreferences, &UiPreferences::preferencesChanged, &app, applyLensPreferences);
     applyLensPreferences();
     LensSourceService lensSources;
+    // Declared before the engine, so that it outlives the interface that reads it.
+    ApplicationInfoObject applicationInfo(QCoreApplication::applicationDirPath());
     QQmlApplicationEngine engine;
     auto *imageProvider = new ImageProvider;
     auto *thumbnailProvider = new ThumbnailProvider;
@@ -69,6 +73,7 @@ int main(int argc, char *argv[])
     engine.rootContext()->setContextProperty("imageEditor", &imageEditor);
     engine.rootContext()->setContextProperty("segmentationService", &segmentationService);
     engine.rootContext()->setContextProperty("uiPreferences", &uiPreferences);
+    engine.rootContext()->setContextProperty("appInfo", &applicationInfo);
     engine.rootContext()->setContextProperty("noiseQualification", &noiseQualification);
     engine.rootContext()->setContextProperty("lensSources", &lensSources);
 

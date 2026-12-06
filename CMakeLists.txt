@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 3.21)
 
 set(IPR_RELEASE_VERSION "0.1.0" CACHE STRING "Numeric release version")
 project(IPR VERSION "${IPR_RELEASE_VERSION}")
-set(IPR_RELEASE_LABEL "0.1.0-alpha" CACHE STRING "Release label (no automatic tag creation)")
+set(IPR_RELEASE_LABEL "" CACHE STRING "Release label of a published build; empty: the Git description, read at each build")
 set(IPR_DEPLOY_MODE "system" CACHE STRING "system or standalone runtime")
 set_property(CACHE IPR_DEPLOY_MODE PROPERTY STRINGS system standalone)
 if(NOT IPR_DEPLOY_MODE MATCHES "^(system|standalone)$")
@@ -61,6 +61,8 @@ set(IPR_INCLUDE_DIRECTORIES
 set(IPR_ENGINE_SOURCES
     src/app/UiPreferences.h
     src/app/UiPreferences.cpp
+    src/app/ApplicationInfo.h
+    src/app/ApplicationInfo.cpp
     src/app/Language.h
     src/app/Language.cpp
     src/cache/DecodedImageCache.h
@@ -292,6 +294,8 @@ set(IPR_ENGINE_SOURCES
 set(IPR_QML_FILES
     src/qml/Main.qml
     src/qml/ApplicationActions.qml
+    src/qml/AboutDialog.qml
+    src/qml/LicencesDialog.qml
     src/qml/AiActivityPopup.qml
     src/qml/HelpTip.qml
     src/qml/PhotoContextMenu.qml
@@ -437,7 +441,18 @@ if(WIN32 AND IPR_ENABLE_ONNX_RUNTIME)
             -E copy_if_different "${runtime}" "$<TARGET_FILE_DIR:appIPR>")
     endforeach()
 endif()
-target_compile_definitions(appIPR PRIVATE IPR_RELEASE_LABEL="${IPR_RELEASE_LABEL}")
+# The version shown by the application, written at each build (cmake/IprVersion.cmake).
+find_package(Git QUIET)
+set(IPR_VERSION_HEADER "${CMAKE_CURRENT_BINARY_DIR}/generated/IprVersion.h")
+add_custom_target(iprVersion
+    COMMAND ${CMAKE_COMMAND} "-DLABEL=${IPR_RELEASE_LABEL}" "-DGIT=${GIT_EXECUTABLE}"
+            "-DSOURCE_DIR=${CMAKE_CURRENT_SOURCE_DIR}" "-DOUTPUT=${IPR_VERSION_HEADER}"
+            -P "${CMAKE_CURRENT_SOURCE_DIR}/cmake/IprVersion.cmake"
+    BYPRODUCTS "${IPR_VERSION_HEADER}"
+    COMMENT "IPR version: the release label or the Git description"
+    VERBATIM)
+add_dependencies(appIPR iprVersion)
+target_include_directories(appIPR PRIVATE "${CMAKE_CURRENT_BINARY_DIR}/generated")
 
 # Console tools, intentionally independent of the QML application/sidecar
 # lifecycle: TIFF exports for visual review and in-memory renders for analysis,

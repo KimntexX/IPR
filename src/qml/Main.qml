@@ -41,7 +41,12 @@ ApplicationWindow {
         settings: settingsView
         blocked: folderDialog.visible || imageFileDialog.visible || preferencesDialog.visible || aiActivity.visible
                  || noiseQualificationDialog.visible
-                 || resetDialog.visible || settingsView.exportDialogVisible
+                 || resetDialog.visible || settingsView.exportDialogVisible || aboutDialog.visible || licencesDialog.visible
+        hasPreviousImage: filmstripNavigation.previousName.length > 0
+        hasNextImage: filmstripNavigation.nextName.length > 0
+        onPreviousImageRequested: filmstripNavigation.navigate(-1)
+        onNextImageRequested: filmstripNavigation.navigate(1)
+        onAboutRequested: aboutDialog.open()
         onOpenImageRequested: imageFileDialog.open()
         onOpenFolderRequested: folderDialog.open()
         onPreferencesRequested: preferencesDialog.open()
@@ -103,6 +108,20 @@ ApplicationWindow {
             Basic.MenuSeparator { }
             ActionMenuItem { action: fileActions.resetAction }
         }
+        AppMenu {
+            palette: root.palette
+            title: qsTr("Photo")
+            width: 320
+            ActionMenuItem { action: fileActions.previousImageAction }
+            ActionMenuItem { action: fileActions.nextImageAction }
+            Basic.MenuSeparator { }
+            ActionMenuItem { action: fileActions.ratingActions[0] }
+            ActionMenuItem { action: fileActions.ratingActions[1] }
+            ActionMenuItem { action: fileActions.ratingActions[2] }
+            ActionMenuItem { action: fileActions.ratingActions[3] }
+            ActionMenuItem { action: fileActions.ratingActions[4] }
+            ActionMenuItem { action: fileActions.ratingActions[5] }
+        }
 
         AppMenu {
             palette: root.palette
@@ -131,6 +150,14 @@ ApplicationWindow {
             ActionMenuItem {
                 action: fileActions.noiseQualificationAction
             }
+        }
+        AppMenu {
+            palette: root.palette
+            title: qsTr("Aide")
+            width: 300
+            ActionMenuItem { action: fileActions.reportProblemAction }
+            Basic.MenuSeparator { }
+            ActionMenuItem { action: fileActions.aboutAction }
         }
     }
 
@@ -492,11 +519,18 @@ ApplicationWindow {
         elide: Text.ElideRight
         color: uiPreferences.theme.secondaryText
         font.pointSize: 12
-        text: imageEditor.statusMessage + (imageEditor.memoryCacheStatus && imageEditor.memoryCacheStatus.available
-            ? qsTr(" | Cache : %1 image(s), %2 Mio%3")
-                .arg(imageEditor.decodedImageCacheEntryCount)
-                .arg(Math.round(imageEditor.decodedImageCacheSizeBytes / 1048576))
-                .arg(imageEditor.memoryCacheStatus.pressure ? qsTr(" — pression mémoire") : "") : "")
+        // The message of the moment; the state of the image cache only when the pointer asks for it,
+        // and, unasked, only the memory running short, which slows the opening of photos.
+        readonly property bool cacheKnown: imageEditor.memoryCacheStatus && imageEditor.memoryCacheStatus.available
+        readonly property bool memoryShort: cacheKnown && imageEditor.memoryCacheStatus.pressure === true
+        text: imageEditor.statusMessage
+              + (memoryShort ? qsTr(" | Mémoire presque pleine : IPR garde moins de photos prêtes") : "")
+        HoverHandler { id: footerHover }
+        ToolTip.visible: footerHover.hovered && cacheKnown
+        ToolTip.delay: 600
+        ToolTip.text: cacheKnown ? qsTr("Photos prêtes en mémoire : %1, soit %2 Mio")
+                                     .arg(imageEditor.decodedImageCacheEntryCount)
+                                     .arg(Math.round(imageEditor.decodedImageCacheSizeBytes / 1048576)) : ""
         background: Rectangle { color: uiPreferences.theme.panel }
     }
 
@@ -524,6 +558,21 @@ ApplicationWindow {
         preferences: uiPreferences
         segmentation: typeof segmentationService !== "undefined" ? segmentationService : null
         lensService: typeof lensSources !== "undefined" ? lensSources : null
+    }
+
+    AboutDialog {
+        id: aboutDialog
+        objectName: "aboutDialog"
+        preferences: uiPreferences
+        info: typeof appInfo !== "undefined" ? appInfo : null
+        onLicencesRequested: licencesDialog.open()
+    }
+
+    LicencesDialog {
+        id: licencesDialog
+        objectName: "licencesDialog"
+        preferences: uiPreferences
+        info: typeof appInfo !== "undefined" ? appInfo : null
     }
 
     NoiseQualificationDialog {
@@ -580,7 +629,7 @@ ApplicationWindow {
             close()
         }
         contentItem: Label {
-            text: qsTr("Les retouches de l’image ouverte seront remises à leur référence. Le fichier source, la notation et les choix de profil/calibration sont conservés. Cette action n’a pas d’annulation dans l’interface actuelle.")
+            text: qsTr("Les retouches de l’image ouverte seront remises à leur référence. Le fichier source, la notation et les choix de profil/calibration sont conservés. Annuler, ou l’historique, les rétablit.")
             color: uiPreferences.theme.text
             wrapMode: Text.WordWrap
             lineHeight: 1.5

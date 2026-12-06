@@ -21,7 +21,7 @@ const QMap<QString, QPair<int, int>> integerRanges{
     {"layout/imageInfoFontSize", {10, 20}},
     {"layout/filmstripHeight", {100, 260}}, {"selection/toneCurveChannel", {0, 3}},
     {"selection/mixerBand", {0, 7}}, {"selection/gradingZone", {0, 3}},
-    {"export/quality", {1, 100}}, {"meta/schemaVersion", {2, 2}}
+    {"export/quality", {1, 100}}, {"meta/schemaVersion", {3, 3}}
 };
 }
 
@@ -52,7 +52,7 @@ UiPreferences::UiPreferences(const QString &filePath, QObject *parent)
     // Force parsing before deciding whether the file can safely be updated.
     m_settings.allKeys();
     const int version = m_settings.value(QStringLiteral("meta/schemaVersion"), 1).toInt();
-    m_writable = m_settings.status() == QSettings::NoError && version <= 2;
+    m_writable = m_settings.status() == QSettings::NoError && version <= 3;
     if (!m_writable)
         qWarning() << "UI preferences read-only (invalid file or newer schema):" << m_settings.fileName();
 
@@ -72,6 +72,21 @@ UiPreferences::UiPreferences(const QString &filePath, QObject *parent)
         // The last band in schema 1 was magenta; violet is newly inserted at 6.
         m_values.insert(QStringLiteral("selection/mixerBand"), 7);
         m_pending.insert(QStringLiteral("selection/mixerBand"));
+    }
+    if (m_writable && version <= 2) {
+        // Schema 2 saved every shortcut, the empty ones too: the panels' new keys (schema 3) would
+        // stay empty. An empty one takes IPR's, unless another command already holds that key.
+        for (const char *command : {"showImageInfo", "showHistogram", "showFilmstrip"}) {
+            const QString key = QStringLiteral("shortcuts/") + QLatin1String(command);
+            const QVariant wanted = m_defaults.value(key);
+            bool held = false;
+            for (auto it = m_values.cbegin(); it != m_values.cend(); ++it)
+                held = held || (it.key().startsWith(QStringLiteral("shortcuts/")) && it.value() == wanted);
+            if (m_values.value(key).toString().isEmpty() && !held) {
+                m_values.insert(key, wanted);
+                m_pending.insert(key);
+            }
+        }
     }
     m_saveTimer.setSingleShot(true);
     m_saveTimer.setInterval(400);

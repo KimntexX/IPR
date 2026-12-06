@@ -219,7 +219,19 @@ int main(int argc, char **argv)
     };
     if (!check(label(0) == QStringLiteral("Ouverture") && label(1) == QStringLiteral("Contraste"),
                "steps carry the names the panels use")) return 1;
+    // Resetting the edits is one step, which undo takes back.
+    const qsizetype beforeReset = editor.historySteps().size();
     editor.resetAdjustments();
+    settleLayout();
+    if (!check(editor.adjustmentValue(QStringLiteral("contrast")) == 0 &&
+               editor.historySteps().size() == beforeReset + 1,
+               "resetting the edits is one history step")) return 1;
+    editor.undo();
+    settleLayout();
+    if (!check(editor.adjustmentValue(QStringLiteral("contrast")) == dragged &&
+               contrast->property("value").toDouble() == dragged, "undo takes the reset back")) return 1;
+    editor.redo();
+    settleLayout();
     editor.setAdjustment(QStringLiteral("saturation"), 20);
     editor.undo();
     editor.undo();

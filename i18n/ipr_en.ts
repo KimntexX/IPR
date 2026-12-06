@@ -2,6 +2,97 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="en" sourcelanguage="fr">
 <context>
+    <name>AboutDialog</name>
+    <message>
+        <source>LGPL-2.1 ou ultérieure</source>
+        <translation>LGPL-2.1 or later</translation>
+    </message>
+    <message>
+        <source>licence LibTIFF (type BSD)</source>
+        <translation>LibTIFF licence (BSD-like)</translation>
+    </message>
+    <message>
+        <source>licence zlib</source>
+        <translation>zlib licence</translation>
+    </message>
+    <message>
+        <source>licence JasPer 2.0</source>
+        <translation>JasPer licence 2.0</translation>
+    </message>
+    <message>
+        <source>licence Microsoft DirectML (Windows)</source>
+        <translation>Microsoft DirectML licence (Windows)</translation>
+    </message>
+    <message>
+        <source>Modèle de détection, dérivé de SAM 2.1 (Meta)</source>
+        <translation>Detection model, derived from SAM 2.1 (Meta)</translation>
+    </message>
+    <message>
+        <source>Base Lensfun des objectifs</source>
+        <translation>Lensfun lens database</translation>
+    </message>
+    <message>
+        <source>CC BY-SA 3.0, téléchargée à la demande</source>
+        <translation>CC BY-SA 3.0, downloaded on request</translation>
+    </message>
+    <message>
+        <source>À propos d’IPR</source>
+        <translation>About IPR</translation>
+    </message>
+    <message>
+        <source>Lire les licences…</source>
+        <translation>Read the Licences…</translation>
+    </message>
+    <message>
+        <source>Affiche les textes de licence installés avec IPR.</source>
+        <translation>Shows the licence texts installed with IPR.</translation>
+    </message>
+    <message>
+        <source>IPR — Image Processing Room</source>
+        <translation>IPR — Image Processing Room</translation>
+    </message>
+    <message>
+        <source>Version %1, avec Qt %2</source>
+        <translation>Version %1, with Qt %2</translation>
+    </message>
+    <message>
+        <source>inconnue</source>
+        <translation>unknown</translation>
+    </message>
+    <message>
+        <source>Copyright © 2026 KimntexX et les contributeurs d’IPR.
+
+IPR est un logiciel libre : vous pouvez le redistribuer et le modifier selon les termes de la licence GNU Affero General Public License, version 3 ou ultérieure, publiée par la Free Software Foundation. Il est fourni SANS AUCUNE GARANTIE, ni de qualité marchande, ni d’adéquation à un usage particulier.</source>
+        <translation>Copyright © 2026 KimntexX and the IPR contributors.
+
+IPR is free software: you can redistribute it and modify it under the terms of the GNU Affero General Public License, version 3 or later, as published by the Free Software Foundation. It comes WITHOUT ANY WARRANTY, without even the implied warranty of merchantability or fitness for a particular purpose.</translation>
+    </message>
+    <message>
+        <source>Les composants livrés avec IPR gardent leurs propres licences :</source>
+        <translation>The components delivered with IPR keep their own licences:</translation>
+    </message>
+    <message>
+        <source>Le réseau de débruitage livré avec IPR suit la licence d’IPR.</source>
+        <translation>The denoising network delivered with IPR follows the IPR licence.</translation>
+    </message>
+    <message>
+        <source>Code source</source>
+        <translation>Source Code</translation>
+    </message>
+    <message>
+        <source>Ouvre le dépôt des sources d’IPR dans le navigateur.</source>
+        <translation>Opens the IPR source repository in the browser.</translation>
+    </message>
+    <message>
+        <source>Les textes de licence sont installés avec le programme ; cette copie n’en a pas.</source>
+        <translation>The licence texts are installed with the program; this copy has none.</translation>
+    </message>
+    <message>
+        <source>Fermer</source>
+        <translation>Close</translation>
+    </message>
+</context>
+<context>
     <name>AdjustmentControl</name>
     <message>
         <source>Remet ce réglage à sa valeur de référence.</source>
@@ -244,8 +335,8 @@
         <translation>Opens preferences for the interface, appearance, and RAW development.</translation>
     </message>
     <message>
-        <source>Interface et développement RAW…</source>
-        <translation>Interface and RAW Development…</translation>
+        <source>Préférences…</source>
+        <translation>Preferences…</translation>
     </message>
     <message>
         <source>Ouvre l’assistant pour mesurer le bruit d’un boîtier à partir de RAW.</source>
@@ -262,6 +353,60 @@
     <message>
         <source>Quitter</source>
         <translation>Quit</translation>
+    </message>
+    <message>
+        <source>Ouvre la photo qui précède dans le dossier.</source>
+        <translation>Opens the previous photo of the folder.</translation>
+    </message>
+    <message>
+        <source>Photo précédente</source>
+        <translation>Previous Photo</translation>
+    </message>
+    <message>
+        <source>Ouvre la photo qui suit dans le dossier.</source>
+        <translation>Opens the next photo of the folder.</translation>
+    </message>
+    <message>
+        <source>Photo suivante</source>
+        <translation>Next Photo</translation>
+    </message>
+    <message>
+        <source>Retire la note de la photo.</source>
+        <translation>Removes the photo’s rating.</translation>
+    </message>
+    <message numerus="yes">
+        <source>Donne %n étoile(s) à la photo.</source>
+        <translation>
+            <numerusform>Gives the photo %n star.</numerusform>
+            <numerusform>Gives the photo %n stars.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Sans note</source>
+        <translation>No Rating</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n étoile(s)</source>
+        <translation>
+            <numerusform>%n Star</numerusform>
+            <numerusform>%n Stars</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Affiche la version d’IPR, sa licence et celles des composants livrés.</source>
+        <translation>Shows the IPR version, its licence and those of the delivered components.</translation>
+    </message>
+    <message>
+        <source>À propos d’IPR…</source>
+        <translation>About IPR…</translation>
+    </message>
+    <message>
+        <source>Ouvre le formulaire de signalement du site d’IPR dans le navigateur.</source>
+        <translation>Opens the reporting form of the IPR website in the browser.</translation>
+    </message>
+    <message>
+        <source>Signaler un problème…</source>
+        <translation>Report a Problem…</translation>
     </message>
     <message>
         <source>Informations de l&apos;image</source>
@@ -2315,6 +2460,21 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
     </message>
 </context>
 <context>
+    <name>LicencesDialog</name>
+    <message>
+        <source>Licences</source>
+        <translation>Licences</translation>
+    </message>
+    <message>
+        <source>Ce texte ne peut pas être affiché.</source>
+        <translation>This text cannot be shown.</translation>
+    </message>
+    <message>
+        <source>Fermer</source>
+        <translation>Close</translation>
+    </message>
+</context>
+<context>
     <name>Main</name>
     <message>
         <source>IPR — Image Processing Room</source>
@@ -2327,6 +2487,10 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
     <message>
         <source>Édition</source>
         <translation>Edit</translation>
+    </message>
+    <message>
+        <source>Photo</source>
+        <translation>Photo</translation>
     </message>
     <message>
         <source>Affichage</source>
@@ -2347,6 +2511,10 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
     <message>
         <source>Préférences</source>
         <translation>Preferences</translation>
+    </message>
+    <message>
+        <source>Aide</source>
+        <translation>Help</translation>
     </message>
     <message>
         <source>Largeur du panneau Informations</source>
@@ -2385,12 +2553,16 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
         <translation>Show Filmstrip</translation>
     </message>
     <message>
-        <source> | Cache : %1 image(s), %2 Mio%3</source>
-        <translation> | Cache: %1 image(s), %2 MiB%3</translation>
+        <source> | Mémoire presque pleine : IPR garde moins de photos prêtes</source>
+        <translation> | Memory almost full: IPR keeps fewer photos ready</translation>
     </message>
     <message>
-        <source> — pression mémoire</source>
-        <translation> — memory pressure</translation>
+        <source>Photos prêtes en mémoire : %1, soit %2 Mio</source>
+        <translation>Photos ready in memory: %1, %2 MiB</translation>
+    </message>
+    <message>
+        <source>Les retouches de l’image ouverte seront remises à leur référence. Le fichier source, la notation et les choix de profil/calibration sont conservés. Annuler, ou l’historique, les rétablit.</source>
+        <translation>The open image’s edits will be reset to their defaults. The source file, the rating and the profile/calibration choices are kept. Undo, or the history, brings the edits back.</translation>
     </message>
     <message>
         <source>Choisir le dossier d&apos;images</source>
@@ -2403,10 +2575,6 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
     <message>
         <source>Réinitialiser les retouches ?</source>
         <translation>Reset Edits?</translation>
-    </message>
-    <message>
-        <source>Les retouches de l’image ouverte seront remises à leur référence. Le fichier source, la notation et les choix de profil/calibration sont conservés. Cette action n’a pas d’annulation dans l’interface actuelle.</source>
-        <translation>This restores the open photo’s edit settings to their defaults. The source file, rating, profile, and calibration are kept. This action cannot be undone in the current interface.</translation>
     </message>
     <message>
         <source>Réinitialiser</source>
@@ -4927,6 +5095,29 @@ Profile exposure compensation: %1 EV, effective baseline %2 EV.
         <translation>Reset Edits…</translation>
     </message>
     <message>
+        <source>Photo</source>
+        <translation>Photo</translation>
+    </message>
+    <message>
+        <source>Photo précédente</source>
+        <translation>Previous Photo</translation>
+    </message>
+    <message>
+        <source>Photo suivante</source>
+        <translation>Next Photo</translation>
+    </message>
+    <message>
+        <source>Sans note</source>
+        <translation>No Rating</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n étoile(s)</source>
+        <translation>
+            <numerusform>%n Star</numerusform>
+            <numerusform>%n Stars</numerusform>
+        </translation>
+    </message>
+    <message>
         <source>Affichage</source>
         <translation>View</translation>
     </message>
@@ -4971,12 +5162,24 @@ Profile exposure compensation: %1 EV, effective baseline %2 EV.
         <translation>Preferences</translation>
     </message>
     <message>
-        <source>Interface et développement RAW…</source>
-        <translation>Interface and RAW Development…</translation>
+        <source>Préférences…</source>
+        <translation>Preferences…</translation>
     </message>
     <message>
         <source>Qualifier le bruit d&apos;un boîtier…</source>
         <translation>Qualify Camera Noise…</translation>
+    </message>
+    <message>
+        <source>Aide</source>
+        <translation>Help</translation>
+    </message>
+    <message>
+        <source>Signaler un problème…</source>
+        <translation>Report a Problem…</translation>
+    </message>
+    <message>
+        <source>À propos d’IPR…</source>
+        <translation>About IPR…</translation>
     </message>
     <message>
         <source>Ce raccourci n&apos;est pas valable.</source>

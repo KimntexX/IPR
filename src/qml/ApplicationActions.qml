@@ -31,11 +31,29 @@ Item {
     property alias showImageInfoAction: showImageInfo
     property alias showHistogramAction: showHistogram
     property alias showFilmstripAction: showFilmstrip
+    property alias previousImageAction: previousImage
+    property alias nextImageAction: nextImage
+    property alias aboutAction: about
+    property alias reportProblemAction: reportProblem
+    // The rating actions, from no star to five.
+    readonly property var ratingActions: [rating0, rating1, rating2, rating3, rating4, rating5]
+    // Whether the folder has a photo before and after the open one (from the navigation).
+    property bool hasPreviousImage: false
+    property bool hasNextImage: false
+    // A focused slider, spin box or text field keeps the arrows and digits it edits.
+    readonly property bool editingFocus: {
+        const item = Window.activeFocusItem
+        return !!item && (item.cursorPosition !== undefined || item.stepSize !== undefined)
+    }
+    readonly property bool photoKeysReady: editor.hasImage && !editor.busy && !blocked && !editingFocus
     signal openImageRequested()
     signal openFolderRequested()
     signal preferencesRequested()
     signal noiseQualificationRequested()
     signal resetRequested()
+    signal previousImageRequested()
+    signal nextImageRequested()
+    signal aboutRequested()
 
     Action {
         id: openImage
@@ -158,7 +176,7 @@ Item {
         readonly property string helpText: qsTr("Ouvre les préférences d’interface, d’apparence et de développement RAW.")
         objectName: "preferencesAction"
         shortcut: root.keys.preferences || ""
-        text: qsTr("Interface et développement RAW…")
+        text: qsTr("Préférences…")
         enabled: !root.blocked
         onTriggered: root.preferencesRequested()
     }
@@ -179,6 +197,65 @@ Item {
         text: qsTr("Quitter")
         enabled: !root.blocked
         onTriggered: Qt.quit()
+    }
+    Action {
+        id: previousImage
+        readonly property string helpText: qsTr("Ouvre la photo qui précède dans le dossier.")
+        objectName: "previousImageAction"
+        shortcut: root.keys.previousImage || ""
+        text: qsTr("Photo précédente")
+        enabled: root.photoKeysReady && root.hasPreviousImage
+        onTriggered: root.previousImageRequested()
+    }
+    Action {
+        id: nextImage
+        readonly property string helpText: qsTr("Ouvre la photo qui suit dans le dossier.")
+        objectName: "nextImageAction"
+        shortcut: root.keys.nextImage || ""
+        text: qsTr("Photo suivante")
+        enabled: root.photoKeysReady && root.hasNextImage
+        onTriggered: root.nextImageRequested()
+    }
+    // The note of the open photo, from no star to five.
+    component RatingAction: Action {
+        required property int stars
+        readonly property string helpText: stars === 0 ? qsTr("Retire la note de la photo.")
+                                                       : qsTr("Donne %n étoile(s) à la photo.", "", stars)
+        objectName: "rating" + stars + "Action"
+        shortcut: root.keys["rating" + stars] || ""
+        text: stars === 0 ? qsTr("Sans note") : qsTr("%n étoile(s)", "", stars)
+        checkable: true
+        checked: root.editor.imageRating === stars
+        enabled: root.photoKeysReady
+        onTriggered: {
+            root.editor.setImageRating(stars)
+            checked = Qt.binding(() => root.editor.imageRating === stars)
+        }
+    }
+    RatingAction { id: rating0; stars: 0 }
+    RatingAction { id: rating1; stars: 1 }
+    RatingAction { id: rating2; stars: 2 }
+    RatingAction { id: rating3; stars: 3 }
+    RatingAction { id: rating4; stars: 4 }
+    RatingAction { id: rating5; stars: 5 }
+    Action {
+        id: about
+        readonly property string helpText: qsTr("Affiche la version d’IPR, sa licence et celles des composants livrés.")
+        objectName: "aboutAction"
+        shortcut: root.keys.about || ""
+        text: qsTr("À propos d’IPR…")
+        enabled: !root.blocked
+        onTriggered: root.aboutRequested()
+    }
+    Action {
+        id: reportProblem
+        readonly property string helpText: qsTr("Ouvre le formulaire de signalement du site d’IPR dans le navigateur.")
+        objectName: "reportProblemAction"
+        shortcut: root.keys.reportProblem || ""
+        text: qsTr("Signaler un problème…")
+        enabled: !root.blocked
+        // The site's form, in the language of the interface; the site turns a report into an issue.
+        onTriggered: if (typeof appInfo !== "undefined" && appInfo) Qt.openUrlExternally(appInfo.reportPage(Qt.locale().name))
     }
     // The panels of the Display menu.
     component PanelAction: Action {
