@@ -77,10 +77,10 @@ Basic.Dialog {
                     onClicked: root.current = index
                 }
             }
-            ScrollView {
+            PreferenceScrollView {
+                objectName: "licenceScroller"
                 Layout.fillWidth: true
                 Layout.fillHeight: true
-                clip: true
                 background: Rectangle { color: root.palette.base; radius: 3 }
                 TextArea {
                     objectName: "licenceText"

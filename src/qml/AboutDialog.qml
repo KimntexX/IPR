@@ -82,10 +82,8 @@ Basic.Dialog {
         Item { Layout.preferredWidth: 12; Layout.preferredHeight: 52 }
     }
 
-    contentItem: ScrollView {
+    contentItem: PreferenceScrollView {
         id: scroller
-        clip: true
-        contentWidth: availableWidth
         implicitHeight: Math.min(text.implicitHeight, 520)
         ColumnLayout {
             id: text

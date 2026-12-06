@@ -783,6 +783,9 @@ int main(int argc, char **argv)
                        about->property("components").toList().size() >= 10 &&
                        licencesButton->property("enabled").toBool(),
                        "About shows the version, the licence, the components' licences and their texts")) return 1;
+            QObject *aboutBar = about->findChild<QObject *>("preferenceScrollBar");
+            if (!check(aboutBar && aboutBar->property("width").toDouble() == 6,
+                       "About scrolls with the thin bar of the interface")) return 1;
             QMetaObject::invokeMethod(licencesButton, "clicked");
             QCoreApplication::processEvents();
             QObject *reader = root->findChild<QObject *>("licencesDialog");
@@ -790,6 +793,10 @@ int main(int argc, char **argv)
             if (!check(reader && reader->property("visible").toBool() && shown &&
                        shown->property("text").toString() == QStringLiteral("Permission is hereby granted, gratuitement."),
                        "the licence reader shows the first installed text")) return 1;
+            QObject *readerScroller = reader->findChild<QObject *>("licenceScroller");
+            QObject *readerBar = readerScroller ? readerScroller->findChild<QObject *>("preferenceScrollBar") : nullptr;
+            if (!check(readerBar && readerBar->property("width").toDouble() == 6,
+                       "the licence text scrolls with the thin bar of the interface")) return 1;
             reader->setProperty("current", 1);
             QCoreApplication::processEvents();
             if (!check(shown->property("text").toString() == QStringLiteral("MIT License"), "choosing a file shows its text")) return 1;
