@@ -50,7 +50,7 @@ Item {
     function screenX(u, v) { return screenPoint(Qt.point(u,v)).x }
     function screenY(v, u) { return screenPoint(Qt.point(u,v)).y }
     function radialPoint(angle) {
-        const theta = (shape ? shape.angle : 0) * Math.PI / 180
+        const theta = radialAngle * Math.PI / 180
         const x = radiusX * canvasWidth * Math.cos(angle)
         const y = radiusY * canvasHeight * Math.sin(angle)
         return Qt.point(centerPoint[0] + (Math.cos(theta)*x-Math.sin(theta)*y)/canvasWidth,
@@ -66,6 +66,29 @@ Item {
     readonly property var centerPoint: dragging && live.center ? live.center : shape && shape.center ? shape.center : [0.5, 0.5]
     readonly property real radiusX: dragging && live.radiusX !== undefined ? live.radiusX : shape ? shape.radiusX : 0.25
     readonly property real radiusY: dragging && live.radiusY !== undefined ? live.radiusY : shape ? shape.radiusY : 0.25
+    readonly property real radialAngle: shown("angle", shape && shape.angle !== undefined ? shape.angle : 0)
+    readonly property point radialRotationHandle: kind === "radial" ? rotationHandlePosition() : Qt.point(NaN, NaN)
+    property real rotationStartDirection: 0
+
+    function rotationHandlePosition() {
+        const center = screenPoint(Qt.point(centerPoint[0], centerPoint[1]))
+        const edge = screenPoint(radialPoint(Math.PI))
+        const dx = edge.x - center.x, dy = edge.y - center.y
+        const length = Math.hypot(dx, dy)
+        if (!(length > 1e-6))
+            return Qt.point(NaN, NaN)
+        const x = 42 * dx / length, y = 42 * dy / length
+        const negative = Qt.point(center.x + x, center.y + y)
+        if (negative.x >= 10 && negative.x <= width - 10 && negative.y >= 10 && negative.y <= height - 10)
+            return negative
+        return Qt.point(center.x - x, center.y - y)
+    }
+
+    function radialDirection(point) {
+        const dx = (point.x - centerPoint[0]) * canvasWidth
+        const dy = (point.y - centerPoint[1]) * canvasHeight
+        return Math.hypot(dx, dy) > 1 ? Math.atan2(dy, dx) * 180 / Math.PI : NaN
+    }
 
     readonly property bool cone: kind === "triangle" || kind === "trapezoid"
     readonly property real startWidth: kind === "triangle" ? 0
@@ -82,9 +105,11 @@ Item {
                         base[1] + dx / length * half / canvasHeight)
     }
 
-    function begin(field) {
+    function begin(field, x, y) {
         activeField = field
         live = ({})
+        if (field === "angle")
+            rotationStartDirection = radialDirection(toCanvas(x, y))
         dragging = true
     }
     property string activeField: ""
@@ -99,8 +124,14 @@ Item {
             const length = Math.max(1e-6, Math.hypot(dx, dy))
             const distance = ((p.x-base[0])*canvasWidth*(-dy) + (p.y-base[1])*canvasHeight*dx) / length
             next[activeField] = 2*Math.abs(distance) / Math.max(canvasWidth,canvasHeight)
+        } else if (activeField === "angle") {
+            const change = radialDirection(p) - rotationStartDirection
+            if (!Number.isFinite(change))
+                return
+            const angle = shape.angle + change
+            next.angle = ((angle + 180) % 360 + 360) % 360 - 180
         } else if (activeField === "radiusX" || activeField === "radiusY") {
-            const theta = (shape ? shape.angle : 0) * Math.PI / 180
+            const theta = radialAngle * Math.PI / 180
             const dx = (p.x-centerPoint[0])*canvasWidth, dy = (p.y-centerPoint[1])*canvasHeight
             if (activeField === "radiusX") next.radiusX = Math.abs(dx*Math.cos(theta)+dy*Math.sin(theta))/canvasWidth
             else next.radiusY = Math.abs(-dx*Math.sin(theta)+dy*Math.cos(theta))/canvasHeight
@@ -308,7 +339,8 @@ Item {
         visible: root.kind === "linear" || root.kind === "radial" || root.cone
         readonly property var watched: [root.startPoint, root.endPoint, root.centerPoint, root.radiusX, root.radiusY,
                                         root.imageX, root.imageY, root.imageWidth, root.imageHeight, root.kind,
-                                        root.shape ? root.shape.angle : 0, root.startWidth, root.endWidth, root.shape ? root.shape.frameToCanvas : null, root.canvasWidth, root.canvasHeight]
+                                        root.radialAngle, root.radialRotationHandle, root.startWidth, root.endWidth,
+                                        root.shape ? root.shape.frameToCanvas : null, root.canvasWidth, root.canvasHeight]
         onWatchedChanged: requestPaint()
         onPaint: {
             const c = getContext("2d")
@@ -350,6 +382,14 @@ Item {
                     if (i===0) c.moveTo(p.x,p.y); else c.lineTo(p.x,p.y)
                 }
                 c.stroke()
+                const handle = root.radialRotationHandle
+                if (Number.isFinite(handle.x) && Number.isFinite(handle.y)) {
+                    const center = root.screenPoint(Qt.point(root.centerPoint[0], root.centerPoint[1]))
+                    c.beginPath()
+                    c.moveTo(center.x, center.y)
+                    c.lineTo(handle.x, handle.y)
+                    c.stroke()
+                }
             }
         }
     }
@@ -358,7 +398,7 @@ Item {
         // The handles depend on the kind alone: moving one must not recreate it under the hand.
         model: root.kind === "triangle" ? ["start", "end", "endWidth"]
             : root.kind === "trapezoid" ? ["start", "end", "startWidth", "endWidth"]
-            : root.kind === "linear" ? ["start", "end"] : root.kind === "radial" ? ["center", "radiusX", "radiusY"]
+            : root.kind === "linear" ? ["start", "end"] : root.kind === "radial" ? ["center", "radiusX", "radiusY", "angle"]
             : root.kind === "point" ? ["center"] : []
         Rectangle {
             id: handle
@@ -371,15 +411,22 @@ Item {
                 : modelData === "radiusX" ? root.radialPoint(0)
                 : root.radialPoint(Math.PI/2)
             objectName: "maskHandle_" + modelData
-            readonly property point displayPlace: root.screenPoint(place)
+            readonly property bool rotating: modelData === "angle"
+            readonly property point displayPlace: rotating ? root.radialRotationHandle : root.screenPoint(place)
             visible: Number.isFinite(displayPlace.x) && Number.isFinite(displayPlace.y)
             x: visible ? displayPlace.x - width / 2 : 0
             y: visible ? displayPlace.y - height / 2 : 0
-            width: 13
-            height: 13
+            width: rotating ? 17 : 13
+            height: width
             radius: width / 2
-            color: "#ffffff"
-            border.color: "#202020"
+            color: rotating ? "#202020" : "#ffffff"
+            border.color: rotating ? "#ffffff" : "#202020"
+            border.width: rotating ? 2 : 1
+            Loader {
+                anchors.fill: parent
+                active: handle.rotating
+                sourceComponent: HelpTip { text: qsTr("Faites glisser cette poignée pour incliner l’ellipse.") }
+            }
             MouseArea {
                 anchors.fill: parent
                 anchors.margins: -6
@@ -387,7 +434,10 @@ Item {
                 preventStealing: true
                 cursorShape: Qt.SizeAllCursor
                 // The handle moves under the hand: its gesture runs in the overlay's coordinates.
-                onPressed: root.begin(handle.modelData)
+                onPressed: (mouse) => {
+                    const at = mapToItem(root, mouse.x, mouse.y)
+                    root.begin(handle.modelData, at.x, at.y)
+                }
                 onPositionChanged: (mouse) => {
                     if (!pressed || !root.dragging)
                         return
