@@ -683,7 +683,7 @@ Item {
                     text: root.tool === "brush" ? qsTr("Peignez sur l'image.")
                         : root.tool === "polygon" ? qsTr("Tracez un contour. Il se ferme quand vous relâchez.")
                         : root.tool === "linear" ? qsTr("Déplacez les deux poignées sur l'image : effet entier avant la première, aucun après la seconde.")
-                        : root.tool === "radial" ? qsTr("Déplacez le centre et les bords sur l'image.")
+                        : root.tool === "radial" ? qsTr("Déplacez le centre et les bords. Faites glisser l’anneau pour incliner l’ellipse.")
                         : root.tool === "triangle" || root.tool === "trapezoid" ? qsTr("Déplacez les extrémités pour orienter le cône et les poignées latérales pour l’élargir. Les largeurs sont relatives au grand côté de l’image.")
                         : root.tool === "luminanceRange" ? qsTr("Choisit les tons de l'image avant toute retouche.")
                         : root.tool === "object" ? qsTr("Zone choisie par le modèle de détection. Ajoutez, soustrayez ou intersectez une autre forme pour la corriger.") : ""
@@ -795,8 +795,8 @@ Item {
                     secondaryTextColor: root.secondaryTextColor
                     label: qsTr("Angle")
                     valueText: Math.round(value) + "°"
-                    minimumValue: -90
-                    maximumValue: 90
+                    minimumValue: -180
+                    maximumValue: 180
                     adjustmentEnabled: true
                     onValueEdited: root.sendShapeField("angle", value)
                 }

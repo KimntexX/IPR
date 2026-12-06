@@ -2667,6 +2667,10 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
         <source>Source</source>
         <translation>Source</translation>
     </message>
+    <message>
+        <source>Faites glisser cette poignée pour incliner l’ellipse.</source>
+        <translation>Drag this handle to rotate the ellipse.</translation>
+    </message>
 </context>
 <context>
     <name>MaskRefiner</name>
@@ -3114,8 +3118,8 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
         <translation>Move the two handles on the image. The effect is full before the first handle and fades to zero at the second.</translation>
     </message>
     <message>
-        <source>Déplacez le centre et les bords sur l&apos;image.</source>
-        <translation>Move the center and edges on the image.</translation>
+        <source>Déplacez le centre et les bords. Faites glisser l’anneau pour incliner l’ellipse.</source>
+        <translation>Move the center and edges. Drag the ring to rotate the ellipse.</translation>
     </message>
     <message>
         <source>Déplacez les extrémités pour orienter le cône et les poignées latérales pour l’élargir. Les largeurs sont relatives au grand côté de l’image.</source>

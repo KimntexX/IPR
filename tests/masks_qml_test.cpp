@@ -338,6 +338,48 @@ int main(int argc, char **argv)
     const QVariantMap sentEdge = listening->property("lastValues").toMap();
     if (!check(std::abs(sentEdge.value(QStringLiteral("radiusX")).toDouble() - 0.35) < 0.01 && !sentEdge.contains(QStringLiteral("radiusY")), "its radius, and no other")) return 1;
 
+    // The rotation handle changes only the angle, in the mask's creation frame.
+    const QVariantMap radial = shapeAt(editor, 0, 0);
+    QVariantMap skewedRadial = radial;
+    skewedRadial.insert("frameAspect", 1.5);
+    skewedRadial.insert("frameToCanvas", QVariantList{1, .15, -.075, 0, 1, 0, 0, 0, 1});
+    skewedRadial.insert("canvasToFrame", QVariantList{1, -.15, .075, 0, 1, 0, 0, 0, 1});
+    overlay->setProperty("cropX", .25);
+    overlay->setProperty("cropY", .25);
+    overlay->setProperty("cropWidth", .5);
+    overlay->setProperty("cropHeight", .5);
+    overlay->setProperty("shape", skewedRadial);
+    settle();
+    auto *angleHandle = named(overlay, QStringLiteral("maskHandle_angle"));
+    if (!check(angleHandle && angleHandle->isVisible(), "the radial rotation handle is visible")) return 1;
+    const int beforeRotation = listening->property("edits").toInt();
+    const QPointF angleStart = centreOf(angleHandle);
+    const QPointF angleEnd(360 + 226.5, 140);
+    mouse(window, QEvent::MouseButtonPress, angleStart, timestamp);
+    mouse(window, QEvent::MouseMove, angleEnd, timestamp);
+    if (!check(std::abs(overlay->property("radialAngle").toDouble() - 45) < .1 &&
+               listening->property("edits").toInt() == beforeRotation &&
+               centreOf(angleHandle).y() < angleStart.y() - 10,
+               "the handle and oval rotate on the diagonal before committing an edit")) return 1;
+    mouse(window, QEvent::MouseButtonRelease, angleEnd, timestamp);
+    const QVariantMap sentAngle = listening->property("lastValues").toMap();
+    if (!check(listening->property("edits").toInt() == beforeRotation + 1 &&
+               sentAngle.size() == 1 && std::abs(sentAngle.value("angle").toDouble() - 45) < .1,
+               "release sends just the angle in the creation frame despite skew and cropping")) return 1;
+    editor.maskControls()->setShape(0, 0, sentAngle);
+    if (!check(waitFor([&] { return !editor.busy(); }) &&
+               std::abs(shapeAt(editor, 0, 0).value("angle").toDouble() - 45) < .1 &&
+               shapeAt(editor, 0, 0).value("radiusX") == radial.value("radiusX") &&
+               shapeAt(editor, 0, 0).value("radiusY") == radial.value("radiusY"),
+               "the recipe stores the orientation with both radii intact")) return 1;
+    editor.undo();
+    if (!check(waitFor([&] { return !editor.busy(); }) && shapeAt(editor, 0, 0).value("angle") == radial.value("angle"),
+               "undo restores the previous orientation")) return 1;
+    overlay->setProperty("cropX", 0.0);
+    overlay->setProperty("cropY", 0.0);
+    overlay->setProperty("cropWidth", 1.0);
+    overlay->setProperty("cropHeight", 1.0);
+
     // A brush: a stroke goes out once, at the release, on the canvas.
     QVariantMap brushShape;
     brushShape.insert(QStringLiteral("kind"), QStringLiteral("brush"));
