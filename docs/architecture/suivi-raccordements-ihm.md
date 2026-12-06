@@ -2,7 +2,9 @@
 
 ## Prise en main — 6 décembre 2026
 
-Lot IHM pour la v1 sur `patch_ui`, à partir de `dev` `552bdca` (`v0.9.185-beta`).
+Lot IHM fusionné dans `dev` sur `ef81728` (`v0.9.186-beta`).
+Le contrôle automatisé Windows a réussi. Le test avec trois nouveaux
+utilisateurs reste à faire.
 
 1. Rendre l'ouverture d'une photo et celle d'un dossier accessibles dès l'accueil
    avec les commandes du menu Fichier.
@@ -23,7 +25,7 @@ Lot IHM pour la v1 sur `patch_ui`, à partir de `dev` `552bdca` (`v0.9.185-beta`
    commandes elle trouve et si elle distingue le fichier `.ipr` de la photo
    exportée.
 
-## État actuel — 22 octobre 2026
+## État au 22 octobre 2026
 
 La première livraison IHM est déjà intégrée dans `dev` par la
 [PR #7](https://github.com/KimntexX/IPR/pull/7), commit `87706c2`.

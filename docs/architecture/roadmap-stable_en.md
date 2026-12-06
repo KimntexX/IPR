@@ -1,6 +1,6 @@
 # Stable roadmap — IPR v1.Y.X
 
-<!-- translation-source: docs/architecture/roadmap-stable.md; sha256: 8761bf6e5bfd1965830e8b81e9ecdadad4907de9ab342ee7f8acb20caef1c365 -->
+<!-- translation-source: docs/architecture/roadmap-stable.md; sha256: 2540db954514468742c1dc404c896f0d955e7b573f9343718d1a72b1a29092c5 -->
 
 *[Français](roadmap-stable.md) | [English](roadmap-stable_en.md)*
 
@@ -84,12 +84,29 @@ issues or update them to reflect remaining improvements (Section 4).
 | P7 | **Review user-facing messages** | Review histogram guidance and the Exposure ± EV label. Translate technical errors into explanatory messages and keep raw details in the log. Report the actual cause of AI failures, such as a missing model, an unqualified camera, or a resource limit. Review rejection messages with the project owner. [#17](https://github.com/KimntexX/IPR/issues/17) · [#37](https://github.com/KimntexX/IPR/issues/37) | Messages reviewed by the project owner, with corresponding QML tests updated. |
 | P8 | **Help tips** | Give each button and slider a brief description of its effect. Show it after two seconds of mouse rest on the control and hide it on movement or exit. Enable tips by default with a switch in Interface preferences. Use a shared QML component and translatable text. | All controls covered. Delay and opt-out tested. Usability reviewed by the project owner. |
 
+**Status on December 5, 2026.**
+
+- **Merged into `dev` after the owner's review** — P2, P3
+  ([#77](https://github.com/KimntexX/IPR/issues/77)) and P4 through P8.
+- **P3** stops at 2,235 lines for v1 and preserves the QML contract.
+  Moving the 36 adjustments out of the editor is planned after v1.
+- **P1** — the measurements and the owner's review are complete. The owner
+  approved 81 of 86 cases, rejected none and requested no rendering changes.
+  The whites, blacks and tone curve of `6V1A0032` and the two 60D stacks were
+  inconclusive. Further captures are needed for lateral fringing correction,
+  an R6 Mark III vertical panorama and a 60D burst.
+
 Distribution, color, and photographic acceptance testing continue in
 parallel where the dependencies in Section 8 allow.
 
+**Getting Started, December 6, 2026.** The first-photo guide, open and export
+actions and Clone guidance are in `dev` (`v0.9.186-beta`). A usability test
+with three new users remains pending.
+[UI tracking](suivi-raccordements-ihm.md#prise-en-main--6-décembre-2026).
+
 ## 4. Open issues for the 60D and R6 Mark III
 
-*“Blocking” column updated on December 3, 2026.*
+*“Blocking” column updated on December 5, 2026.*
 
 **Release blocker** covers incorrect results, data loss, crashes, shipped
 features without validation on either camera, and stable-release requirements.
@@ -105,7 +122,7 @@ Items marked **Decision pending** require the project owner’s decision.
 | [#11](https://github.com/KimntexX/IPR/issues/11) Exposure | — | Beyond ±2 EV | — |
 | [#12](https://github.com/KimntexX/IPR/issues/12) Contrast | — | Per-image pivot | — |
 | [#13](https://github.com/KimntexX/IPR/issues/13) Sharpening | — | Detail control and the effect of masking on texture | Sharpening U-Net (Section 8) |
-| [#14](https://github.com/KimntexX/IPR/issues/14) Noise | Visually compare both workflows with Lightroom and record the chosen target as a technical decision | Color noise at low settings | — |
+| [#14](https://github.com/KimntexX/IPR/issues/14) Noise | — (visual review complete. The owner decided on December 5 to keep IPR's response.) | Compare luminance with a Lightroom export | Retrain the model or offer a larger v2 model in the interface |
 | [#17](https://github.com/KimntexX/IPR/issues/17) Histogram | — (texts delivered with P7 and P8) | — | — |
 | [#20](https://github.com/KimntexX/IPR/issues/20) macOS | — | — | macOS packages |
 | [#21](https://github.com/KimntexX/IPR/issues/21) B0 foundations | — (former recipes, `.ipr-data`, and preview parity settled on December 3) | VRAM budget | Multiple-source recipes |
@@ -116,10 +133,10 @@ Items marked **Decision pending** require the project owner’s decision.
 | [#26](https://github.com/KimntexX/IPR/issues/26) Lenses | Check the Sigma 70-200 on a photo with detail up to the corners | — | IPR lens profiles (with #39) |
 | [#27](https://github.com/KimntexX/IPR/issues/27) Generative U-Net | — | — | Entire feature |
 | [#28](https://github.com/KimntexX/IPR/issues/28) Retouch | Review of reconstructions on a line, a thin edge, and a large area | Limited evidence for large areas | Generative reconstruction |
-| [#29](https://github.com/KimntexX/IPR/issues/29) OpenCV removal | Photographic revalidation, project owner review, and documentation (P1); ASan/UBSan passed on December 4 | SIMD | — |
+| [#29](https://github.com/KimntexX/IPR/issues/29) OpenCV removal | O6 remains partial. Check lateral fringing correction and an R6 Mark III vertical panorama. | SIMD | — |
 | [#30](https://github.com/KimntexX/IPR/issues/30) Straightening | — (trials accepted on December 3) | Stability on facades and interiors and rejection rate. MobileSAM and EfficientSAM weight licenses are out of scope while those weights are excluded from distribution. | — |
-| [#31](https://github.com/KimntexX/IPR/issues/31) Warping | Linear and cubic references, preview versus export, masks after geometry, and coarse alignment (P1) | Lanczos performance | — |
-| [#32](https://github.com/KimntexX/IPR/issues/32) AI denoise | Visual qualification on unseen 60D and R6 Mark III scenes | CPU processing time (warning shown) | CUDA, Core ML, and ONNX Runtime for Linux and macOS |
+| [#31](https://github.com/KimntexX/IPR/issues/31) Warping | — (reference tests, preview/export, masks and coarse alignment verified in P1) | Measure the Lanczos kernel alone under matching conditions | — |
+| [#32](https://github.com/KimntexX/IPR/issues/32) AI denoise | — (AI preferred on five of seven unseen scenes and rejected on none, December 5) | CPU processing time (warning shown) | CUDA, Core ML, and ONNX Runtime for Linux and macOS |
 | [#33](https://github.com/KimntexX/IPR/issues/33) Installer | Test installation, upgrade, removal, and included models on clean Windows | Authenticode signing and Microsoft Store distribution | Other platforms |
 | [#34](https://github.com/KimntexX/IPR/issues/34) Noise qualification | Independent session following the protocol | — | — |
 | [#35](https://github.com/KimntexX/IPR/issues/35) Qualification contributions | — | Submission form, validation, and conversion into a PR | — |
@@ -129,8 +146,10 @@ Items marked **Decision pending** require the project owner’s decision.
 | [#39](https://github.com/KimntexX/IPR/issues/39) IPR profiles | None: the IPR Neutral, Standard and Vivid styles of the 60D and R6 Mark III are in the application, accepted by the user on December 4 | IPR profiles of the 60D and R6 Mark III, creation tool | Other cameras |
 | [#40](https://github.com/KimntexX/IPR/issues/40) HDR exposure | — | Initial exposure when opening a merged DNG | — |
 | [#41](https://github.com/KimntexX/IPR/issues/41) Segmentation | — | Edge quality (omissions, spill, fine details) and gesture-guided model | 85% target against human references, lifted-shadow view, and automatic sky and subject selection (D5, assigned to Codex alongside the priority batches) |
-| [#42](https://github.com/KimntexX/IPR/issues/42) HDR merge | — (v1 ships the current merge, decided on December 3) | High-contrast, handheld, and moving-subject series, then an audit; deghosting tolerance | DNG in Photoshop and DxO, opening Lightroom HDR DNG (JPEG XL), and HDR panoramas |
+| [#42](https://github.com/KimntexX/IPR/issues/42) HDR merge | — (v1 ships the current merge, decided on December 3) | Audit high-contrast, handheld and moving-subject series. The sunset sequence was checked on both cameras on December 5. | DNG in Photoshop and DxO, opening Lightroom HDR DNG (JPEG XL), and HDR panoramas |
 | [#43](https://github.com/KimntexX/IPR/issues/43) Click-based object selection | — | Large reconstructions, healing on fine edges, and fine detail in large photos with a second local analysis pass | — |
+| [#77](https://github.com/KimntexX/IPR/issues/77) Editor orchestration (P3) | — (closed for v1 on December 5) | — | Move the 36 adjustments, which changes the QML contract |
+| [#78](https://github.com/KimntexX/IPR/issues/78) Teleconverters | — (the owner has none) | Detect the lens and teleconverter pair, use its specific profile when available, and measure it with the assistant | — |
 
 During the next issue updates, mark work that has already shipped in #28
 (area follows geometry and click-based object selection), #32 (estimator
@@ -144,15 +163,16 @@ for unqualified cameras), #38 (Adobe Standard removed November 15), and
 
   | Branch | Contents | Proposal |
   | --- | --- | --- |
-  | `patch_noise`, `patch_noise_algorithm` | Shared noise map, single-RAW estimator, and 60D read noise (36 commits) | Integrate with P2 |
-  | `patch_noise_neural` | U-Net studies and a rejected 60D fine-tuning experiment (321 commits) | Keep the evidence useful to P2. The fine-tuning experiment stays out of the release. |
-  | `patch_neural_restoration` | Training and selection of the model released in beta 1 (269 commits) | Basis for the sharpening U-Net pilot (Section 8) |
-  | `patch_raw_bench`, `patch_cfa_path_bench` | RAW bench and conventional baseline for the neural denoising research. `patch_cfa_path_bench` is unpublished. | Decide whether to retain as development tools or archive. |
+  | `patch_noise`, `patch_noise_algorithm` | Shared noise map, single-RAW estimator, and 60D read noise | The P2 engine and both camera profiles are in `dev`. An independent session remains pending. |
+  | `patch_noise_neural` (`8009a31`) | 60D qualification, measured versus estimated noise model, 60D fine-tuning | Select useful 60D evidence and reproducible P2 procedures. The estimator and neural pipeline are in `dev`. Fine-tuning and its measures remain on the research branch. |
+  | `patch_neural_restoration` (`551b319`) | Beta U-Net training, export and qualification | Keep the research branch. Reuse references, the weight loader and evaluation methods for the sharpening pilot as needed. |
+  | `patch_raw_bench` (`8ec381f`) | RAW, noise and chroma comparisons around the DCP, and tests after separating LibRaw | Archive the studies. Port individual benches when a new qualification requires them, with links to their historical evidence. |
+  | `patch_cfa_path_bench` (`473a1a1`, local) | Conventional comparison for the neural study, still using `cv::Mat` | Keep it local. Port it to `ipr::Image` if a new qualification compares both pipelines using the same CFA signal. |
 
-- **Windows package checksums.** CRLF in the `.sha256` files causes
-  `sha256sum -c` to fail even when the checksum is correct. The scripts
-  need to write LF line endings before v1. [Publication](#publication) ·
-  [ci.py](../../scripts/ci.py) · [windows_installer.py](../../scripts/windows_installer.py)
+- **Windows package checksums.** Since December 5, `write_checksum` in
+  [ci.py](../../scripts/ci.py) writes LF line endings on every platform.
+  This applies to packages, the installer and release provenance.
+  `sha256sum -c` can verify these files directly.
 - **English roadmap.** The translation follows the same `patch_documentation`
   workflow as other English documentation. [French roadmap](roadmap-stable.md)
 - **Release validation summary.** The summary formerly listed the R7 as
@@ -281,9 +301,9 @@ Keep both current promotion gates. Require full CI to pass for the source
 candidate’s code, assets, notices, and acceptance results. Audit the declared
 IPR license (`AGPL-3.0-or-later`), dependency notices, and the provenance of
 distributed weights and profiles. Provide a support procedure that includes
-the version, OS, and a log the user can review before sharing. Write
-`.sha256` files with LF line endings on every platform so `sha256sum -c`
-can verify the files directly.
+the version, OS, and a log the user can review before sharing.
+Since December 5, `.sha256` files have LF line endings on every platform.
+`sha256sum -c` can verify them directly.
 
 [Windows build](build-windows-standalone.md) ·
 [CI and packaging](ci-et-build-multiplateforme.md) ·

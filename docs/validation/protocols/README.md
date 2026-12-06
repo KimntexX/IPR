@@ -23,7 +23,7 @@ Acquisition spécialisée rattachée à RAW : [Mires et caractérisation couleur
 
 | Groupe | Protocole maintenu | Couverture / limites |
 | --- | --- | --- |
-| Détection B5 | [Lignes et segmentation au clic](protocole-detection.md) | D1 classique, banc D2 et témoins couleur/luminance ; annotations naturelles et qualification D2 encore attendues |
+| Détection | [Lignes et segmentation au clic](protocole-detection.md) | Redressement, détourage guidé et choix d’objet au clic. Les limites de qualification sont dans la matrice. |
 | RAW / profils / base | [RAW et profils](protocole-raw-profils.md) | Base, DCP, WB, normalisation, restauration ; génération neutre/auto-WB seulement |
 | Lumières | [Lumières](protocole-lumieres.md) | EV, contraste, ombres, noirs, HL, blancs |
 | Courbes | [Courbes](protocole-courbes.md) | Luminance et R/G/B ; analyseur natif/JSON, rampes/HDR complémentaires |
@@ -38,11 +38,11 @@ Acquisition spécialisée rattachée à RAW : [Mires et caractérisation couleur
 | Fusion HDR | [Fusion HDR](protocole-hdr.md) | Séries au trépied, à main levée et avec sujet mobile, R6 Mark III et 60D ; prises à faire |
 | Panorama | [Panorama](protocole-panorama.md) | Horizontal et vertical, R6 Mark III et 60D, parallaxe et bords ; prises à faire |
 | Optique | [Optique](protocole-optique.md) | Objectif et CA indépendants ; séries RAW 0/1, audit spécialisé de géométrie/franges nécessaire |
-| IHM / persistance / export | [Recette transversale](protocole-ihm-persistance-export.md) | Sidecars, INI, zoom/comparaison, noms ; DNG non validé, export par lot non implémenté |
+| IHM / persistance / export | [Recette transversale](protocole-ihm-persistance-export.md) | Prise en main, sidecars, INI, zoom, export à l’unité et par lot, lecture DNG dans des logiciels tiers |
 
-Tous les groupes photographiques du générateur sont couverts. Recadrage,
-géométrie utilisateur, masques et IA restent hors recette de production tant
-qu'ils ne sont pas implémentés.
+Tous les groupes photographiques du générateur sont couverts. La géométrie,
+les masques, la retouche et l’IA ont leurs propres recettes et limites dans
+la [matrice](../matrice-validation.md).
 
 ## Fusions et méthodes spécialisées
 

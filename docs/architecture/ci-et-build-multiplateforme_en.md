@@ -6,6 +6,7 @@
 | Workflow | Role |
 | --- | --- |
 | [ci.yml](../../.github/workflows/ci.yml) | Selects tests for changes on feature branches and validates `dev`. Native jobs cover Windows x64, Ubuntu x64, macOS arm64 and macOS Intel. |
+| [memory.yml](../../.github/workflows/memory.yml) | Runs the suite with AddressSanitizer and UndefinedBehaviorSanitizer on Ubuntu. |
 | [main.yml](../../.github/workflows/main.yml) | Verifies the production snapshot against the tested `dev` commit, then builds and smoke-tests the declared production configurations. |
 | [delivery.yml](../../.github/workflows/delivery.yml) | Prepares downloadable production packages for eligible `dev` and `main` runs. |
 | [linux-distributions.yml](../../.github/workflows/linux-distributions.yml) | Builds system packages for the declared Debian, Fedora and Arch targets. |
@@ -44,6 +45,25 @@ libraries and QML imports. Supported desktop configurations still need a
 user-machine test.
 [Windows standalone build](build-windows-standalone_en.md) ·
 [Deployment notes](../../packaging/README.md)
+
+## Memory checks and LibRaw updates
+
+The memory workflow runs the full native suite on `dev`. Use
+`python scripts/ci_memory.py --qt-root QT_DIRECTORY` locally on Linux.
+CMake enables instrumentation with `IPR_SANITIZERS`. The workflow is
+reviewed before a release separately from the automated publication checks.
+The `damagedFilesTests` suite exercises supported files and recipes with
+reproducible corruptions.
+
+The camera calibration manifest is tied to the exact LibRaw version. A
+version update requires a comparison of both decoders with
+`decoderParityProbe` and `tests/compare_decoders.py`, followed by a check
+with the two calibration manifests. Update the Windows vcpkg pin and
+`decoder_version` in `config/raw-normalization.json` only after
+establishing parity. The 0.22.3 update was checked on 3,148 files.
+System LibRaw builds on Linux and macOS do not share that guarantee.
+[Decoder parity](../validation/raw/libraw-0223-parity-v001-20261204T225500Z.json) ·
+[Calibrated rendering parity](../validation/raw/libraw-0223-calibrated-parity-v001-20261204T230500Z.json)
 
 ## Promotion and publication
 

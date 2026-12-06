@@ -5,8 +5,9 @@
 L'image dispose d'un zoom d'affichage, sans modification des réglages
 photographiques ni des dimensions d'export. La barre en haut à droite de
 l'aperçu affiche le pourcentage et les boutons **−**, **+**, **100 %** et
-**Ajuster**, ainsi que **Avant/après**. Elle n'apparaît qu'après ouverture
-d'une image.
+**Ajuster**, **Origine**, **Avant/après** et **Exporter…**. Elle apparaît
+après l’ouverture d’une image. Exporter ouvre le même choix de destination
+et le même récapitulatif que Ctrl E.
 
 | Commande | Effet |
 | --- | --- |
@@ -17,10 +18,13 @@ d'une image.
 | Bouton 100 % ou Ctrl 1 | Afficher à 100 % des pixels de l'image (pleine résolution, voir plus bas). |
 | Bouton Ajuster ou Ctrl 0 | Recentrer et adapter à la surface disponible. |
 | Molette sans Ctrl | Déplacer verticalement une image agrandie, sans changer le zoom. Le défilement horizontal et Maj + molette permettent un déplacement horizontal. |
-| Bouton Avant/après ou Ctrl Maj C | Activer / désactiver la comparaison origine à gauche, actuel à droite. |
+| Bouton Avant/après ou Ctrl Maj Y | Activer ou désactiver la comparaison, origine à gauche et actuel à droite. |
+| Maintenir Origine ou Espace dans la vue image | Afficher l’origine jusqu’au relâchement. |
 | Glisser la séparation verticale | Modifier la répartition sans déplacer l'image ou changer son zoom. |
 
-Les raccourcis sont actifs dans la fenêtre lorsque l'aperçu est visible et
+Les valeurs du tableau sont les raccourcis par défaut. Les raccourcis de zoom
+et de comparaison sont modifiables dans Préférences → Raccourcis. Ils sont
+actifs dans la fenêtre lorsque l'aperçu est visible et
 prêt. Les contrôles de zoom sont désactivés pendant son chargement et aux
 bornes appropriées. La vue ajustée ne suragrandit pas une petite image.
 

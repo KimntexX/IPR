@@ -1,6 +1,9 @@
+<!-- translation-source: docs/architecture/ui-preferences.md; sha256: e24ab9b7c9921756206478e28f7db727573bc47b94ceddf00e77d75e5b8296ba -->
+*[Français](ui-preferences.md) | [English](ui-preferences_en.md)*
+
 # Global UI Preferences
 
-Implementation: `src/app/UiPreferences.{h,cpp}`, `Main.qml`, `Setting.qml`, and `SettingsSection.qml`. Current schema: **2**, updated October 4, 2026.
+Implementation in `src/app/UiPreferences.{h,cpp}`, `Main.qml`, `Setting.qml`, and `SettingsSection.qml`. Current schema **3**, checked against `v0.9.186-beta`.
 
 ## Two Distinct Persistences
 
@@ -10,47 +13,68 @@ INI is chosen for its readability, named groups, and Qt integration. JSON would 
 
 ## Location and Usage
 
-If `config/ipr-ui.ini` exists next to the executable, the application uses this local file: this is portable mode, which requires a writable folder. Otherwise, the path is calculated by `QStandardPaths::AppConfigLocation`, with organization and application names `IPR`. It is neither relative to the working directory nor placed next to photos. Qt determines the directory according to the system; **View → Preferences File...** displays the exact path. The file is created at first launch of this version, if the user directory is accessible. [QStandardPaths Documentation](https://doc.qt.io/qt-6/qstandardpaths.html).
+If `config/ipr-ui.ini` exists next to the executable, the application uses
+that file. Portable mode requires a writable folder. Otherwise, Qt uses
+`QStandardPaths::AppConfigLocation` with `IPR` as both the organization
+and application name. IPR creates the file at first launch if it can write
+to the directory. [QStandardPaths documentation](https://doc.qt.io/qt-6/qstandardpaths.html)
 
 The versioned template [config/ipr-ui.ini](../../config/ipr-ui.ini) is embedded in CMake resources (`:/config/ipr-ui.ini`). It provides values for missing keys; it does not replace already recorded choices. Modifying this template requires recompilation. To customize an existing installation:
 
-1. Read the path in the View menu and close IPR.
+1. Locate the file for your installation as described above, then close IPR.
 2. Make a backup copy of the user file.
-3. Modify desired values with a UTF-8 editor, preserving schema version 2 and key names (do not manually modify the version).
+3. Edit the values in a UTF-8 editor. Preserve the schema version and key names.
 4. Restart IPR. Values are read at startup; there is no monitoring of external modifications during execution.
 
 To return to initial values, with the application closed, rename the user file to backup, then restart IPR. No photographic sidecar is affected. The user file may be reordered/rewritten by QSettings: the versioned template constitutes the commented reference.
 
-## Schema 2 Contract
+## Schema 3 Contract
 
 | Group | Keys and Values | Current Effect |
 | --- | --- | --- |
-| `meta` | `schemaVersion=2` | Contract version, not modifiable by QML API. |
+| `meta` | `schemaVersion=3` | Contract version, read-only through the QML API. |
 | `window` | `normalWidth=1440`, `normalHeight=900`, `normalX=0`, `normalY=0`, `positionSaved=false`, `state=normal` | Normal window size/position; normal, maximized, or full-screen state. |
 | `theme` | `background`, `panel`, `canvas`, `text`, `secondaryText` | Opaque colors `#RRGGBB`: background, surfaces, preview, and main control texts. |
-| `layout` | `settingsWidth=320`, `imageInfoWidth=250`, `filmstripHeight=120` | Panel dimensions in Qt logical units. |
+| `layout` | `settingsWidth=320`, `imageInfoWidth=250`, `filmstripHeight=120`, `imageInfoFontSize=12` | Panel dimensions and info text size in Qt logical units. |
 | `layout` | `showImageInfo`, `showHistogram`, `showFilmstrip` | Visibility, also modifiable in View. |
-| `sections` | `rawDevelopment`, `light`, `curves`, `color`, `mixer`, `grading`, `effects`, `denoise`, `sharpening`, `export` | Ten independent groups; initially RAW Development / Profile and Light are open. |
+| `layout` | `showHelpTips=true`, `showGettingStarted=true` | Help tips after 2 seconds and the guide on the first photo. Closing the guide stops it from appearing automatically. Reopen it from Help → Getting Started. |
+| `sections` | `rawDevelopment`, `light`, `curves`, `color`, `mixer`, `grading`, `effects`, `denoise`, `sharpening`, `optics`, `export` | Eleven independent groups. Only Light is expanded by default. Saved section states are preserved. |
 | `selection` | `toneCurveChannel=0`, `mixerBand=0`, `gradingZone=0` | Last curve channel, mixer band, and grading zone accessed. |
+| `interface` | `language=system`, `fr` or `en` | System language by default, with a choice of French or English. |
+| `shortcuts` | One key combination per command ID | Editable in Shortcuts. Defaults are listed in the INI template. |
+| `neural`, `segmentation` | `enabled=false`, `modelPath` or `modelDir` | Permissions and paths for local denoise and object detection models. |
 | `profiles` | `hidden=` | Camera profiles taken off the list, by name, separated by `\|`, for every camera. |
 | `lens` | `source=auto`, `adobe` or `lensfun` | Source of the lens profiles for photos opened for the first time. |
 | `export` | `format=JPEG`, `quality=92` | Last chosen format and JPEG quality; not the destination directory. |
 
-Sizes are not yet adjustable by separator dragging: they are customized in INI. Colors concern connected surfaces and main texts, not a complete light/dark theme system: some nested modules, borders, and controls keep their current palette.
+Resize the panels with their mouse and keyboard handles or in Preferences.
+The dialog has Interface, Appearance, Shortcuts, Lenses and Advanced RAW tabs.
+Five palettes (Burgundy, Off-white, Matte Black, Navy Blue, Current Gray) apply
+to the panels and preferences dialog. The photo background has its own setting
+and blue and burgundy choices use a gradient. Graphs retain their semantic
+colors. Native open and save dialogs use system colors.
+See the [user guide](../user/README_en.md) for gestures and shortcuts.
 
 ### Bounds and Error Handling
 
 - Normal size: width 1000-8192, height 650-8192; coordinates ±200000.
 - Settings width: 260-360; info: 210-300; ribbon: 100-260.
-- Curve channel: 0-3; HSL band: 0-7 (violet 6, magenta 7); grading zone: 0-2.
+- Info text size from 10 to 20, default 12.
+- Curve channel from 0 to 3, HSL band from 0 to 7 (violet 6, magenta 7), grading zone from 0 to 3.
 - JPEG quality: 1-100; format: JPEG, PNG, TIFF, or DNG.
 - Booleans: `true`, `false`, `1`, or `0`; valid and opaque theme colors.
 
 On loading, a known invalid value reverts to template value and is repaired if the file is writable. The API rejects new invalid values and unknown keys. External keys already present are preserved in INI but are not exposed as application features.
 
-A schema higher than 2 is opened read-only: the application does not overwrite a file with a newer version. A parsing or writing error is reported in the console and preferences dialog. The interface remains usable, but persistence is no longer guaranteed for this execution.
+A schema higher than 3 is opened read-only. Parsing or writing errors are
+reported in the console and preferences dialog. The interface remains usable
+for that session, with limited persistence.
 
-Migration from schema 1, or an old file without version: the old `selection/mixerBand=6` (magenta) becomes 7; other selections are unchanged. The schema is rewritten to 2. A schema 2 that selects 6 preserves this violet choice at subsequent starts; no photographic value is copied or modified. See [ADR-0005](../decisions/ADR-0005-melangeur-huit-bandes-luminance-bornee.md).
+In schema 1 and files without a version, the old magenta
+`selection/mixerBand=6` becomes 7. In schema 2, the choice of 6 still means
+violet. Migration from schema 1 or 2 to schema 3 fills empty panel shortcuts
+(F6, F7, F8) if the keys are available. Photo adjustments are preserved.
+See [ADR-0005](../decisions/ADR-0005-melangeur-huit-bandes-luminance-bornee.md).
 
 ### Reserved Parameters, No Current Effect
 

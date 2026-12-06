@@ -97,6 +97,11 @@ Ces lots ne remplacent pas les autres jalons (section 8) : la distribution,
 la couleur et la recette photographique avancent en parallèle quand ils ne
 dépendent pas d'un lot prioritaire.
 
+**Prise en main, 6 décembre 2026.** Le guide de première photo, les commandes
+d’ouverture et d’export et l’aide du Tampon sont dans `dev` (`v0.9.186-beta`).
+La recette avec trois personnes découvrant IPR reste à faire.
+[Suivi IHM](suivi-raccordements-ihm.md#prise-en-main--6-décembre-2026).
+
 ## 4. Tri des issues ouvertes pour le 60D et le R6 Mark III
 
 *Colonne « Bloquant » mise à jour le 5 décembre 2026.*
@@ -126,9 +131,9 @@ boîtier. Une case marquée **à décider** attend le choix de l'utilisateur.
 | [#26](https://github.com/KimntexX/IPR/issues/26) Objectifs | Contrôle du Sigma 70-200 sur une photo détaillée jusque dans les coins | — | Profils d'objectif propres à IPR (avec #39) |
 | [#27](https://github.com/KimntexX/IPR/issues/27) U-Net génératif | — | — | Tout le sujet |
 | [#28](https://github.com/KimntexX/IPR/issues/28) Retouche | Revue des reconstructions sur une ligne, un contour fin et une grande zone | Grandes zones peu documentées | Reconstruction générative |
-| [#29](https://github.com/KimntexX/IPR/issues/29) Sortie d'OpenCV | Revalidation photographique, contrôle de l'utilisateur, documentation (P1) ; ASan/UBSan passés le 4 décembre | SIMD | — |
+| [#29](https://github.com/KimntexX/IPR/issues/29) Sortie d'OpenCV | O6 reste partiel. Rejouer une correction de franges latérales et un panorama vertical R6 Mark III. | SIMD | — |
 | [#30](https://github.com/KimntexX/IPR/issues/30) Redressement | — (essais acceptés le 3 décembre) | Stabilité sur les façades, intérieurs, taux de refus ; licences MobileSAM et EfficientSAM sans objet tant que leurs poids ne sont pas livrés | — |
-| [#31](https://github.com/KimntexX/IPR/issues/31) Déformations | Référence linéaire et cubique, aperçu contre export, masques après géométrie, alignement grossier (P1) | Vitesse de Lanczos | — |
+| [#31](https://github.com/KimntexX/IPR/issues/31) Déformations | — (oracles, aperçu/export, masques et alignement grossier vérifiés en P1) | Vitesse de Lanczos seul, à conditions identiques | — |
 | [#32](https://github.com/KimntexX/IPR/issues/32) Débruitage IA | — (réseau préféré sur 5 scènes inédites sur 7, aucune rejetée, 5 décembre) | Coût sans GPU (avertissement affiché) | CUDA, Core ML, ONNX Runtime pour Linux et macOS |
 | [#33](https://github.com/KimntexX/IPR/issues/33) Installateur | Essai sur Windows vierge : installation, mise à niveau, désinstallation, modèles livrés | Signature Authenticode, canal Microsoft Store | Autres plateformes |
 | [#34](https://github.com/KimntexX/IPR/issues/34) Qualification du bruit | Séance indépendante selon le protocole | — | — |
@@ -139,7 +144,7 @@ boîtier. Une case marquée **à décider** attend le choix de l'utilisateur.
 | [#39](https://github.com/KimntexX/IPR/issues/39) Profils IPR | Aucun : les styles IPR Neutral, Standard et Vivid du 60D et du R6 Mark III sont dans l'application, acceptés par l'utilisateur le 4 décembre | Profils IPR du 60D et du R6 Mark III, module de création | Autres boîtiers |
 | [#40](https://github.com/KimntexX/IPR/issues/40) Exposition HDR | — | Exposition à l'ouverture d'un DNG fusionné | — |
 | [#41](https://github.com/KimntexX/IPR/issues/41) Détourage | — | Qualité des contours (omissions, débordements, détails fins), modèle de gestes | Cible de 85 % sur références humaines, vue des ombres relevées ; sélections ciel et sujet (D5) confiées à Codex, en parallèle des priorités |
-| [#42](https://github.com/KimntexX/IPR/issues/42) Fusion HDR | — (la v1 sort avec la fusion actuelle, décision du 3 décembre) | Séries à fort contraste, à main levée et avec sujet mobile, puis audit ; tolérance des fantômes | DNG dans Photoshop et DxO, lecture des DNG HDR de Lightroom (JPEG XL), panorama HDR |
+| [#42](https://github.com/KimntexX/IPR/issues/42) Fusion HDR | — (la v1 sort avec la fusion actuelle, décision du 3 décembre) | Séries à fort contraste, à main levée et avec sujet mobile, puis audit. Le coucher de soleil a été contrôlé sur les deux boîtiers le 5 décembre. | DNG dans Photoshop et DxO, lecture des DNG HDR de Lightroom (JPEG XL), panorama HDR |
 | [#43](https://github.com/KimntexX/IPR/issues/43) Objet au clic | — | Grandes reconstructions, correcteur sur contours fins, détails fins des grandes photos (seconde analyse locale) | — |
 | [#77](https://github.com/KimntexX/IPR/issues/77) Cadenceur (P3) | — (arrêté pour la v1 le 5 décembre) | — | Sortir les 36 réglages, ce qui change le contrat QML |
 | [#78](https://github.com/KimntexX/IPR/issues/78) Multiplicateurs | — (aucun chez l'utilisateur) | Détecter le couple, prendre son profil ou aucun, le mesurer avec l'assistant | — |
@@ -156,7 +161,7 @@ objet), #32 (boîtiers non qualifiés ouverts par l'estimateur), #38
 
   | Branche | Contenu | Proposition |
   | --- | --- | --- |
-  | `patch_noise`, `patch_noise_algorithm` | Carte de bruit commune, estimateur sur un RAW, bruit de lecture du 60D (36 commits) | À intégrer avec P2 |
+  | `patch_noise`, `patch_noise_algorithm` | Carte de bruit commune, estimateur sur un RAW, bruit de lecture du 60D | Le moteur P2 et les lois des deux boîtiers sont dans `dev`. La séance indépendante reste à faire. |
   | `patch_noise_neural` (`8009a31`) | Qualification 60D, comparaison loi mesurée/estimée, affinage 60D | Intégration sélective en P2 des preuves 60D et des recettes reproductibles utiles. L'estimateur et le chemin neuronal existent dans `dev`. L'essai d'affinage et ses mesures restent sur la branche de recherche. |
   | `patch_neural_restoration` (`551b319`) | Entraînement, export et qualification du U-Net bêta | Conserver comme branche de recherche. Reprendre les jeux de références, le chargeur de poids et les méthodes d'évaluation pour le pilote netteté selon les besoins. |
   | `patch_raw_bench` (`8ec381f`) | Comparaisons RAW, bruit et chrominance autour du DCP, essais après séparation de LibRaw | Conserver comme archive d'études. Porter vers `dev` les bancs individuels quand une nouvelle qualification exige de les rejouer et conserver le lien avec leurs preuves historiques. |

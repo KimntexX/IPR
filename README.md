@@ -14,14 +14,15 @@ entièrement validée** : les résultats et limites sont suivis dans la
 
 ![Interface d'IPR : informations à gauche, aperçu au centre, réglages à droite et ruban de vignettes en bas](docs/asset/ipr-interface.png)
 
-*Écran d'accueil sans image ouverte. Les réglages sont regroupés en sections
-repliables ; l'histogramme reste en haut du panneau de droite.*
+*Aperçu de la disposition des panneaux. L’accueil actuel propose deux commandes,
+Ouvrir une photo et Ouvrir un dossier.*
 
 ## Fonctionnalités
 
 ### Navigation et consultation
 
-- Ouverture d'une image et accès à son dossier ; parcours des fichiers JPEG, PNG, TIFF et RAW pris en charge.
+- Ouverture d’une photo ou d’un dossier, puis navigation au clavier, par le menu Photo ou dans le ruban.
+- Fiche **Prise en main** dès la première photo, accessible ensuite depuis le menu **Aide**.
 - Ruban horizontal de vignettes avec chargement autour de la zone visible et libération des éléments éloignés.
 - Panneau d'informations : nom, dimensions et métadonnées disponibles du boîtier, de l'objectif et de la prise de vue.
 - Notation par étoiles, libellés de couleur et marquage par drapeau.
@@ -30,7 +31,7 @@ repliables ; l'histogramme reste en haut du panneau de droite.*
 
 La comparaison « origine » utilise la base décodée et profilée avant les retouches :
 ce n'est ni la mosaïque RAW ni nécessairement le JPEG intégré du boîtier.
-Le zoom porte sur le proxy d'aperçu, pas sur une vue RAW pleine résolution.
+Le zoom affiche des tuiles en pleine définition de l’image développée lorsque les détails sont prêts.
 Voir le [contrat de navigation et de comparaison](docs/specifications/zoom-image.md).
 
 ### Développement RAW et optique
@@ -38,16 +39,15 @@ Voir le [contrat de navigation et de comparaison](docs/specifications/zoom-image
 - Import **CR2, CR3 et DNG** via le backend facultatif LibRaw.
 - Sélection et activation de profils caméra **DCP**, dont Camera Neutral lorsque le profil compatible est disponible.
 - Balance des blancs du fichier source et option de balance automatique.
-- Profils optiques **LCP** : commandes indépendantes de correction objectif
-  (distorsion/vignettage) et d'aberration chromatique latérale.
+- Profils optiques Adobe **LCP** ou **Lensfun** selon les préférences et la
+  disponibilité. La correction d’objectif et celle des franges latérales sont indépendantes.
 - Mémorisation des profils, de leurs empreintes et des options de développement dans les sidecars.
 - Calibration RAW expérimentale active par défaut, appliquée seulement aux
   boîtiers/profils/modes caractérisés ; diagnostic de l’application effective.
 
-Les profils ICC des images rendues servent à interpréter leurs couleurs ;
-les DCP interviennent dans le développement RAW et les LCP dans les corrections optiques.
-La correction des franges longitudinales et la correction CA sans modèle LCP
-ne sont pas implémentées. Voir le [moteur de profils](docs/camera-profile-engine.md).
+Les profils ICC des images rendues servent à interpréter leurs couleurs.
+Les DCP interviennent dans le développement RAW. Les corrections optiques
+dépendent des coefficients du profil retenu. Voir le [moteur de profils](docs/camera-profile-engine.md).
 
 ### Réglages photographiques
 
@@ -59,7 +59,7 @@ ne sont pas implémentées. Voir le [moteur de profils](docs/camera-profile-engi
 | Mélangeur de couleurs | Teinte, saturation et luminance sur huit bandes : rouge, orange, jaune, vert, cyan, bleu, violet et magenta |
 | Color grading | Roues chromatiques pour ombres, tons moyens et hautes lumières |
 | Effets | Texture, clarté, correction du voile, grain et flou |
-| Réduction du bruit | Traitements classiques de luminance et de chrominance |
+| Réduction du bruit | Traitements classiques de luminance et de chrominance, débruitage IA optionnel sur les RAW admissibles |
 | Netteté | Quantité, rayon et masquage |
 
 Les champs numériques et les curseurs sont liés. La température neutre dépend
@@ -67,21 +67,27 @@ de la référence détectée à l'ouverture, pas d'une température universelle 
 à toutes les photos. Les méthodes, paramètres et limites sont détaillés dans les
 [spécifications des réglages](docs/specifications/reglages-photographiques.md).
 
+### Géométrie, retouche et assemblage
+
+- Recadrage, rotation, perspective et redressement automatique.
+- Masques locaux, affinage guidé du contour et sélection d’objet au clic si le modèle est installé et autorisé.
+- Retouche par tampon, correcteur et effacement.
+- Empilement antibruit, panorama et fusion HDR.
+
 ### Sauvegarde, préférences et export
 
 - Retouches non destructives conservées dans des **sidecars `.ipr`** ; lecture des versions historiques prises en charge.
 - Préférences d'interface dans **`ipr-ui.ini`** : état de fenêtre, sections et paramètres d'affichage.
 - Rendu et export en arrière-plan pour conserver une interface réactive.
-- Export de l'image active en **JPEG, PNG, TIFF ou DNG linéaire rendu**.
+- Export de l’image active ou de la sélection en **JPEG, PNG, TIFF ou DNG linéaire rendu**.
 - Dialogue adapté au format choisi et numérotation automatique pour éviter d'écraser un export existant.
 
-**L'application de réglages par lot n'est pas un export par lot** :
-la file d'export multiple reste à implémenter. Le DNG exporté contient un rendu
-RGB linéaire avec les retouches intégrées, pas la mosaïque RAW originale ;
-sa compatibilité Lightroom n'est pas encore validée.
+L’export par lot applique la recette de chaque photo. Le DNG rendu contient
+les retouches dans un rendu RGB linéaire. Un export a été relu dans Lightroom.
+Voir le [manuel](docs/user/README.md) et la [matrice de validation](docs/validation/matrice-validation.md).
 
-Le menu **Affichage → Fichier de préférences…** indique l'emplacement du fichier INI.
-Voir les [préférences d'IHM](docs/architecture/ui-preferences.md)
+L’emplacement du fichier INI dépend de l’installation. Voir les
+[préférences d’IHM](docs/architecture/ui-preferences.md#emplacement-et-utilisation)
 et le [modèle de configuration](config/ipr-ui.ini).
 
 ## État du projet et prochaines étapes
@@ -92,9 +98,9 @@ L'exposition a été revalidée ; l'amplitude positive des ombres et la saturati
 des blancs/hautes lumières restent à affiner. La qualité du bruit, de la netteté
 et des autres réglages suit des campagnes séparées.
 
-Les prochaines évolutions comprennent le recadrage et la géométrie manuelle,
-les masques et retouches locales, l'intégration d'IA et l'export par lot.
-Elles ne doivent pas être interprétées comme des fonctionnalités déjà livrées.
+La qualification de la première stable porte sur les Canon EOS 60D et
+EOS R6 Mark III. Les validations ouvertes et leur priorité figurent dans
+la [feuille de route stable](docs/architecture/roadmap-stable.md).
 
 Pour l'état précis, consulter la [matrice de validation](docs/validation/matrice-validation.md)
 et le [rapport Lumières](docs/validation/analyses/analyse-validation-lumieres-base-2026-10-02.md).

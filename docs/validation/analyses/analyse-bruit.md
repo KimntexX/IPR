@@ -8,7 +8,7 @@ se sont arrêtées au §473 sans nouveau modèle retenu ; le débruitage classiq
 de `DetailProcessing` reste celui de `dev`. Le débruitage neuronal (U-Net sur
 la mosaïque CFA, R6 Mark III, DirectML) est livré en pre-release
 `v0.8.128-beta` ; son analyse est dans le
-[rapport de restauration neuronale](analyse-restauration-neuronale.md) et sa
+[rapport de restauration neuronale sur la branche de recherche](https://github.com/KimntexX/IPR/blob/551b3198fcff8bda9b4c517aa06a5cef89fb3d14/docs/validation/analyses/analyse-restauration-neuronale.md) et sa
 validation partielle dans l'[issue #32](https://github.com/KimntexX/IPR/issues/32).
 
 Tri du 12 novembre (décision de l'utilisateur) : toutes les preuves JSON des
@@ -14678,7 +14678,7 @@ la version2 conserve son propre hash de code et ses nouvelles graines.
 ## 264. Résultat du transfert — 26 octobre 2026, contours confirmés, taches fines non résolues
 
 Job réussi16:12:02–16:13:40 UTC ; JSON
-[contexte-recherche-wiener-bruit-v002-20261026T161335Z.json](../raw/contexte-recherche-wiener-bruit-v002-20261026T161335Z.json).
+[contexte-recherche-wiener-bruit-v002-20261026T161335Z.json.gz](../raw/contexte-recherche-wiener-bruit-v002-20261026T161335Z.json.gz).
 592 champs nouveaux, huit répétitions par configuration. Les192 marches
 horizontales/diagonales ont une MSE active plus basse en21 qu'en9.
 
@@ -21977,7 +21977,7 @@ Les campagnes de recherche classique sont closes et conservées comme
 historique ; elles ne valident pas le moteur courant. Prochaines actions :
 porter le petit banc retenu (référence des rafales, noirs, bruit résiduel,
 validité des zones), puis l'utiliser pour affiner le U-Net sur bruit réel
-(voir le [rapport de restauration neuronale](analyse-restauration-neuronale.md)).
+(voir le [rapport de restauration neuronale sur la branche de recherche](https://github.com/KimntexX/IPR/blob/551b3198fcff8bda9b4c517aa06a5cef89fb3d14/docs/validation/analyses/analyse-restauration-neuronale.md)).
 Le 60D est qualifié sur six ISO (§474) ; reste à décider son entrée au
 catalogue. L'estimateur sur une photo est porté en C++ (§475), désactivé tant
 que l'éditeur n'indique pas « qualifié / estimé » à l'utilisateur.

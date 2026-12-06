@@ -3,7 +3,7 @@
 # Préférences globales de l’interface
 
 Implémentation : `src/app/UiPreferences.{h,cpp}`, `Main.qml`, `Setting.qml` et
-`SettingsSection.qml`. Schéma courant : **2**, introduit le 4 octobre 2026, relu sur `dev` le 22 octobre 2026.
+`SettingsSection.qml`. Schéma courant **3**, vérifié sur `v0.9.186-beta`.
 
 ## Deux persistances distinctes
 
@@ -25,7 +25,7 @@ ce fichier local : c'est le mode portable, qui exige un dossier inscriptible.
 Sinon, le chemin est calculé par `QStandardPaths::AppConfigLocation`, avec les noms
 d’organisation et d’application `IPR`. Il n’est ni relatif au dossier de travail,
 ni placé à côté des photos. Qt détermine le répertoire selon
-le système ; **Affichage → Fichier de préférences…** affiche le chemin exact.
+le système.
 Le fichier est créé au premier lancement de cette version, si le répertoire
 utilisateur est accessible. [Documentation QStandardPaths](https://doc.qt.io/qt-6/qstandardpaths.html).
 
@@ -34,10 +34,10 @@ dans les ressources CMake (`:/config/ipr-ui.ini`). Il fournit les valeurs des
 clés manquantes ; il ne remplace pas les choix déjà enregistrés. Modifier ce
 modèle exige une recompilation. Pour personnaliser une installation existante :
 
-1. Lire le chemin dans le menu Affichage et fermer IPR.
+1. Repérer le fichier selon le mode d’installation ci-dessus et fermer IPR.
 2. Faire une copie de sauvegarde du fichier utilisateur.
 3. Modifier les valeurs souhaitées avec un éditeur UTF-8, en conservant la
-   version du schéma à 2 et les noms des clés (ne pas modifier la version manuellement).
+   version du schéma et les noms des clés.
 4. Relancer IPR. Les valeurs sont lues au démarrage ; il n’y a pas de surveillance
    des modifications externes pendant l’exécution.
 
@@ -46,23 +46,27 @@ utilisateur en sauvegarde puis relancer IPR. Aucun sidecar photographique n’es
 touché. Le fichier utilisateur peut être réordonné/réécrit par QSettings : le
 modèle versionné constitue la référence commentée.
 
-## Contrat du schéma 2
+## Contrat du schéma 3
 
 | Groupe | Clés et valeurs | Effet actuel |
 | --- | --- | --- |
-| `meta` | `schemaVersion=2` | Version du contrat, non modifiable par l’API QML. |
+| `meta` | `schemaVersion=3` | Version du contrat, non modifiable par l’API QML. |
 | `window` | `normalWidth=1440`, `normalHeight=900`, `normalX=0`, `normalY=0`, `positionSaved=false`, `state=normal` | Taille/position de la fenêtre normale ; état normal, maximisé ou plein écran. |
 | `theme` | `background`, `panel`, `canvas`, `text`, `secondaryText` | Couleurs opaques `#RRGGBB` : fond, surfaces, aperçu et textes des contrôles principaux. |
 | `layout` | `settingsWidth=320`, `imageInfoWidth=250`, `filmstripHeight=120`, `imageInfoFontSize=12` | Dimensions des panneaux et taille du texte d'information en unités logiques Qt. |
 | `layout` | `showImageInfo`, `showHistogram`, `showFilmstrip` | Visibilité, également modifiable dans Affichage. |
-| `sections` | `rawDevelopment`, `light`, `curves`, `color`, `mixer`, `grading`, `effects`, `denoise`, `sharpening`, `optics`, `export` | Onze groupes indépendants ; initialement Développement RAW / Profil et Lumière sont ouverts. |
+| `layout` | `showHelpTips=true`, `showGettingStarted=true` | Infobulles après 2 s et fiche sur la première photo. Fermer la fiche désactive son affichage automatique. Aide → Prise en main la rouvre. |
+| `sections` | `rawDevelopment`, `light`, `curves`, `color`, `mixer`, `grading`, `effects`, `denoise`, `sharpening`, `optics`, `export` | Onze groupes indépendants. Lumière est le seul groupe ouvert par défaut. Les états enregistrés sont conservés. |
 | `selection` | `toneCurveChannel=0`, `mixerBand=0`, `gradingZone=0` | Dernier canal de courbe, bande du mélangeur et zone du grading consultés. |
+| `interface` | `language=system`, `fr` ou `en` | Langue du système par défaut, français ou anglais au choix. |
+| `shortcuts` | Une combinaison par identifiant de commande | Modifiables dans Raccourcis. Les valeurs d’origine sont dans le modèle INI. |
+| `neural`, `segmentation` | `enabled=false`, `modelPath` ou `modelDir` | Autorisations et chemins des modèles locaux de débruitage et de détection. |
 | `profiles` | `hidden=` | Profils couleur retirés de la liste, par nom, séparés par `\|`, pour tous les boîtiers. |
 | `lens` | `source=auto`, `adobe` ou `lensfun` | Source des profils d’objectif des photos ouvertes pour la première fois. |
 | `export` | `format=JPEG`, `quality=92` | Dernier format choisi et qualité JPEG ; pas le répertoire de destination. |
 
 Les tailles se règlent avec les séparateurs souris/clavier et dans les
-préférences. Le dialogue comporte Interface, Apparence et Avancé · RAW.
+préférences. Le dialogue comporte Interface, Apparence, Raccourcis, Objectifs et Avancé · RAW.
 Cinq palettes (bordeaux, blanc cassé, noir mat, bleu marine, gris) modifient
 surfaces et textes, y compris le dialogue de préférences. Le fond photo reste
 indépendant ; les choix bleu et bordeaux produisent un dégradé visuel.
@@ -75,7 +79,7 @@ Voir le [manuel utilisateur](../user/README.md) pour les gestes et raccourcis.
 - Taille normale : largeur 1000–8192, hauteur 650–8192 ; coordonnées ±200000.
 - Largeur réglages : 260–360 ; informations : 210–300 ; ruban : 100–260.
 - Texte des informations : 10–20, référence 12.
-- Canal de courbe : 0–3 ; bande HSL : 0–7 (violet 6, magenta 7) ; zone grading : 0–2.
+- Canal de courbe de 0 à 3, bande HSL de 0 à 7 (violet 6, magenta 7), zone de grading de 0 à 3.
 - Qualité JPEG : 1–100 ; format : JPEG, PNG, TIFF ou DNG.
 - Booléens : `true`, `false`, `1` ou `0` ; couleurs de thème valides et opaques.
 
@@ -84,15 +88,16 @@ réparée si le fichier est inscriptible. L’API refuse les nouvelles valeurs
 invalides et les clés inconnues. Les clés externes déjà présentes sont conservées
 dans l’INI, mais ne sont pas exposées comme fonctionnalités de l’application.
 
-Un schéma supérieur à 2 est ouvert en lecture seule : l’application ne réécrit
+Un schéma supérieur à 3 est ouvert en lecture seule : l’application ne réécrit
 pas le fichier d’une version plus récente. Une erreur de parsing ou d’écriture
 est signalée en console et dans le dialogue de préférences. L’interface reste
 utilisable mais la persistance n’est plus garantie pour cette exécution.
 
-Migration depuis le schéma 1, ou un ancien fichier sans version : l'ancien
-`selection/mixerBand=6` (magenta) devient 7 ; les autres sélections sont inchangées.
-Le schéma est réécrit à 2. Un schéma 2 qui sélectionne 6 conserve ce choix violet
-aux démarrages suivants ; aucune valeur photographique n'est copiée ni modifiée.
+Pour le schéma 1, ou un fichier sans version, l’ancien magenta
+`selection/mixerBand=6` devient 7. Le choix 6 du schéma 2 reste violet.
+La migration des schémas 1 et 2 vers le schéma 3 complète les raccourcis
+vides des panneaux (F6, F7, F8) si les touches sont libres. Les réglages
+photographiques sont conservés.
 Voir [ADR-0005](../decisions/ADR-0005-melangeur-huit-bandes-luminance-bornee.md).
 
 ### Paramètres réservés, sans effet actuel

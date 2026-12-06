@@ -1,4 +1,4 @@
-<!-- translation-source: docs/architecture/README.md; sha256: 9643183a07df62f4c760debc4b38974ded4013151608616f3e783c86619c5335 -->
+<!-- translation-source: docs/architecture/README.md; sha256: f3931721744f51c85e792acc3305dec06826225dcdfbf27598f4099d1ab29f92 -->
 *[Français](README.md) | [English](README_en.md)*
 
 # Architecture
@@ -18,18 +18,19 @@ This area contains reference documents that describe components, data contracts,
 - [Light roadmap](roadmap-lumieres.md): six controls, integrated plan B, Rec.2020 campaigns and 21 October highlight reservation.
 - [Lightroom feature inventory](roadmap-fonctions-lightroom.md): coverage, implementation status and planning.
 - [Editing foundation of the beta, B0](socle-edition-b0.md), in French: inventory, decisions, task runner, CBOR recipe, history, local value maps and B0.4 report.
-- [Beta action plan](roadmap-beta_en.md): geometry, layers/filters, removal and local noise/sharpening/shapes/objects networks; not implemented.
+- [Beta action plan](roadmap-beta_en.md) covers deliveries, validation and deferred work.
+- [Stable roadmap](roadmap-stable_en.md) tracks decisions and remaining v1 checks.
 - [Working, display ICC and export](gestion-couleurs-affichage.md): target separation, distinct from current code.
 - [Linear Rec.2020 integration](integration-rec2020.md): master port, initial audit and remaining qualification.
 - [RAW Restoration and Profile Adjustment](../decisions/ADR-0006-restauration-raw-et-retouche-profil_en.md): RAW choices introduced in v5, retained with optics in v6; pre-DCP buffer and distinct resets.
 - [Detailed CPU Engine Guide](../scholar/moteur-graphique-ipr.tex): explanation of constants, asynchrony, and sidecars.
 - [Architecture and Profile References](references/): dependency licenses, DCP creation, and Adobe profile usage note.
 - [Camera-profile autonomy study](references/etude-autonomie-profils-camera.md): DCP data/rights, external corpora and proposed MCP analysis bridge.
-- [CI and Multiplatform Build](ci-et-build-multiplateforme.md): Windows/macOS/Linux matrix, prerequisites, packaging, and GitHub roadmap.
+- [CI and Multiplatform Build](ci-et-build-multiplateforme_en.md): tests, packaging and publication for Windows, macOS and Linux.
 - [Denoising and Sharpening](denoising-sharpening_en.md): algorithms, pipeline order, AI/GPU limits, and expected validation.
 - [Neural B4 preparation](restauration-neuronale_en.md): local models, RGB/RAW contracts, host inventory and proposed bench; no qualified inference.
-- [B5 preparation: detection](detection-objets.md): clicking on an object, lines, models to assess, contracts and validation; no code.
-- [B9 preparation: HDR merge](fusion-hdr.md): radiometric merge, floating-point DNG, steps and shots to make; no code.
+- [Detection and cutout](detection-objets.md) covers straightening, click-based object selection, guided cutout and their qualification.
+- [HDR merge](fusion-hdr.md) covers radiometric merge, floating-point DNG, tests and captures still needed.
 - [`ImageEditor` as an orchestrator](plan-imageeditor-orchestrateur.md): measured state, target and steps of the refactoring; no code.
 - [Stacking and panorama](empilement-et-panorama.md): multi-image plan, user anchor, sky/ground alignment, automatic crop and disk scratch directory; not implemented.
 - [Source Tree](../../src/README.md): C++/QML domains and internal `iprEngine` library.
