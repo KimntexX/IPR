@@ -24,7 +24,7 @@ deux fois chacun, sur trépied et sous un éclairage continu ([#34](https://gith
 
 | Sujet | Boîtier | Photos | Protocole |
 | --- | --- | --- | --- |
-| **HDR** : trois séries au trépied (extérieur, intérieur avec fenêtre, coucher de soleil), par temps clair | R6 Mark III, puis 60D | 30 par boîtier | [Fusion HDR](protocole-hdr.md), séries 1 à 3 |
+| **HDR** : deux séries au trépied, au retardateur (extérieur, intérieur avec fenêtre), par temps clair | R6 Mark III, puis 60D | 20 par boîtier | [Fusion HDR](protocole-hdr.md), séries 1 et 2 |
 | HDR à main levée et sujet mobile | R6 Mark III et 60D | 11 à 15 par boîtier | [Fusion HDR](protocole-hdr.md), séries 4 à 6 |
 | Panorama : vertical au 60D, premier plan proche, sol et végétation aux bords | 60D, R6 Mark III | 13 à 17 | [Panorama](protocole-panorama.md), séries 4 à 6 |
 | Empilement : sujet mobile, Lune au 60D | R6 Mark III, 60D | 66 et plus | [Empilement](protocole-empilement.md), séries 3 et 4 |
@@ -45,6 +45,7 @@ deux fois chacun, sur trépied et sous un éclairage continu ([#34](https://gith
 - Empilement sur rafales du R6 Mark III (dont `6V1A9539`) et sur la Lune au R6 Mark III.
 - Séries HDR du 60D du 13 novembre : faussées par le scintillement d'une lampe, elles ne sont pas à refaire telles
   quelles. Les nouvelles séries suivent le protocole HDR.
+- Série HDR 3, coucher de soleil, sur les deux boîtiers (5 décembre).
 
 ## Pour toutes les séries
 
