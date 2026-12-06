@@ -266,7 +266,6 @@ Item {
                 preferences: root.preferences
                 textColor: root.textColor
                 title: qsTr("Développement RAW / Profil")
-                expanded: true
 
                 RawDevelopmentModule {
                     editor: root.editor

@@ -191,6 +191,8 @@ int main(int argc, char **argv)
     if (!check(panel->property("selected").toInt() == 1, "a second retouch comes in hand")) return 1;
     if (!check(source->isVisible(), "a clone has a source to move")) return 1;
     if (!check(!source->isEnabled(), "a source cannot be chosen before painting a target")) return 1;
+    const QString targetInstruction = panel->property("canvasInstruction").toString();
+    if (!check(targetInstruction.startsWith("1."), "clone guidance starts with painting the target")) return 1;
     const QVariant corner(QVariantList{0.2, 0.2});
     QMetaObject::invokeMethod(panel, "applyStroke", Q_ARG(QVariant, corner));
     if (!check(waitFor([&] { return !editor.busy(); }), "its stroke renders")) return 1;
@@ -199,6 +201,8 @@ int main(int argc, char **argv)
     if (!check(cloned.value(QStringLiteral("sourceX")).toDouble() != 0.0 || cloned.value(QStringLiteral("sourceY")).toDouble() != 0.0, "it comes with a source")) return 1;
     if (!check(panel->property("placingSource").toBool() && source->isEnabled(),
                "the first stroke opens source picking automatically")) return 1;
+    const QString sourceInstruction = panel->property("canvasInstruction").toString();
+    if (!check(sourceInstruction.startsWith("2."), "clone guidance then asks for the source")) return 1;
     const QVariantMap handle = panel->property("currentShape").toMap();
     if (!check(handle.value(QStringLiteral("kind")).toString() == QStringLiteral("point"), "the viewport shows the source's handle")) return 1;
     if (!check(std::abs(handle.value(QStringLiteral("center")).toList().at(0).toDouble() - (0.2 + cloned.value(QStringLiteral("sourceX")).toDouble())) < 1e-6, "at the source")) return 1;
@@ -228,6 +232,9 @@ int main(int argc, char **argv)
                panel->property("currentShape").toMap().value("kind").toString()=="brush" &&
                editor.retouchControls()->items().at(1).toMap().value("strokes").toInt()==1,
                "a click anywhere on the photo applies the source and resumes painting without another stroke")) return 1;
+    const QString completedInstruction = panel->property("canvasInstruction").toString();
+    if (!check(!completedInstruction.isEmpty() && completedInstruction != targetInstruction &&
+               completedInstruction != sourceInstruction, "clone guidance confirms the applied result")) return 1;
     editor.undo();
     if (!check(waitFor([&] { return !editor.busy(); }) &&
                std::abs(editor.retouchControls()->items().at(1).toMap().value("sourceX").toDouble()-cloned.value("sourceX").toDouble())<1e-6,

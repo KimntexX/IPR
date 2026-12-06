@@ -2,7 +2,7 @@ import QtQuick
 import QtQuick.Controls
 
 // The right panel's tabs, as on mock-up A chosen by the user on 1 November 2026: joined
-// to the top of the panel, the current one open into it, each one's name on hover.
+// to the top of the panel, the current one open into it and named.
 // A tab appears with its panel's delivery. Icons are drawn in a 24-unit square.
 Row {
     id: root
@@ -112,31 +112,55 @@ Row {
                     c.stroke()
                 }
             }
-            contentItem: Canvas {
-                readonly property color stroke: tab.checked ? root.textColor : root.secondaryTextColor
-                onStrokeChanged: requestPaint()
-                onWidthChanged: requestPaint()
-                onHeightChanged: requestPaint()
-                onPaint: {
-                    const c = getContext("2d")
-                    c.reset()
-                    c.translate(Math.round(width / 2) - 12, Math.round(height / 2) - 12)
-                    c.strokeStyle = stroke
-                    c.lineWidth = 1.6
-                    c.lineCap = "round"
-                    c.lineJoin = "round"
-                    for (const points of tab.modelData.lines) {
-                        c.beginPath()
-                        c.moveTo(points[0], points[1])
-                        for (let at = 2; at < points.length; at += 2)
-                            c.lineTo(points[at], points[at + 1])
-                        c.stroke()
+            padding: 0
+            contentItem: Item {
+                Canvas {
+                    anchors.top: parent.top
+                    anchors.left: parent.left
+                    anchors.right: parent.right
+                    anchors.bottom: tabName.visible ? tabName.top : parent.bottom
+                    readonly property color stroke: tab.checked ? root.textColor : root.secondaryTextColor
+                    onStrokeChanged: requestPaint()
+                    onWidthChanged: requestPaint()
+                    onHeightChanged: requestPaint()
+                    onPaint: {
+                        const c = getContext("2d")
+                        c.reset()
+                        c.translate(Math.round(width / 2) - 12, Math.round(height / 2) - 12)
+                        c.strokeStyle = stroke
+                        c.lineWidth = 1.6
+                        c.lineCap = "round"
+                        c.lineJoin = "round"
+                        for (const points of tab.modelData.lines) {
+                            c.beginPath()
+                            c.moveTo(points[0], points[1])
+                            for (let at = 2; at < points.length; at += 2)
+                                c.lineTo(points[at], points[at + 1])
+                            c.stroke()
+                        }
+                        for (const ring of tab.modelData.rings) {
+                            c.beginPath()
+                            c.arc(ring[0], ring[1], 2, 0, 2 * Math.PI)
+                            c.stroke()
+                        }
                     }
-                    for (const ring of tab.modelData.rings) {
-                        c.beginPath()
-                        c.arc(ring[0], ring[1], 2, 0, 2 * Math.PI)
-                        c.stroke()
-                    }
+                }
+                Text {
+                    id: tabName
+                    objectName: "panelTabName"
+                    anchors.left: parent.left
+                    anchors.right: parent.right
+                    anchors.bottom: parent.bottom
+                    anchors.margins: 2
+                    visible: tab.checked
+                    text: tab.modelData.name
+                    fontSizeMode: Text.HorizontalFit
+                    minimumPixelSize: 9
+                    elide: Text.ElideRight
+                    horizontalAlignment: Text.AlignHCenter
+                    font.pixelSize: 11
+                    color: root.textColor
+                    Accessible.ignored: true
                 }
             }
         }

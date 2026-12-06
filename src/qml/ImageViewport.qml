@@ -30,6 +30,7 @@ Item {
     // Stable photo identity: preview URLs change on every adjustment.
     property string imageKey: ""
     property bool hasImage: false
+    property Action exportAction: null
     property color textColor: "#edf2f8"
     property color panelColor: "#2a3039"
     signal contextMenuRequested(real x, real y)
@@ -689,7 +690,7 @@ Item {
             id: controls
             anchors.centerIn: parent
             width: Math.max(0, parent.width - 12)
-            columns: root.width < 360 ? 3 : (root.width < 520 ? 4 : 7)
+            columns: root.width < 300 ? 3 : (root.width < 520 ? 4 : 8)
             columnSpacing: 3
             rowSpacing: 3
 
@@ -761,6 +762,16 @@ Item {
                         color: zoomButton.down || zoomButton.checked || zoomButton.hovered
                             ? zoomButton.palette.mid : zoomButton.palette.button
                     }
+                }
+            }
+            PreferenceButton {
+                objectName: "viewportExportButton"
+                visible: root.exportAction !== null
+                action: root.exportAction
+                implicitHeight: 26
+                HelpTip {
+                    text: root.exportAction && typeof root.exportAction.helpText === "string"
+                          ? root.exportAction.helpText : ""
                 }
             }
         }

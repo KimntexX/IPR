@@ -353,6 +353,15 @@ int main(int argc, char **argv)
                    !root->findChild<QObject *>("duplicateImageAction")->property("enabled").toBool() &&
                    !root->findChild<QObject *>("exportImageAction")->property("enabled").toBool(),
                    "file actions must guard unavailable engine APIs and missing images")) return 1;
+        auto *openPhotoButton = root->findChild<QQuickItem *>("openImageButton");
+        auto *openFolderButton = root->findChild<QQuickItem *>("openFolderButton");
+        auto *guide = root->findChild<QQuickItem *>("gettingStartedGuide");
+        if (!check(openPhotoButton && openPhotoButton->isVisible() &&
+                   openPhotoButton->property("action").value<QObject *>() == root->findChild<QObject *>("openImageAction") &&
+                   openFolderButton && openFolderButton->isVisible() &&
+                   openFolderButton->property("action").value<QObject *>() == root->findChild<QObject *>("openFolderAction") &&
+                   guide && !guide->isVisible(), "welcome offers distinct photo and folder actions")) return 1;
+        if (!check(captureReview(window, "first-use-welcome"), "welcome capture should save")) return 1;
         qobject_cast<QQuickWindow *>(window)->contentItem()->forceActiveFocus();
         shortcut(Qt::Key_O, Qt::ControlModifier, "o");
         QObject *openDialog = root->findChild<QObject *>("openImageDialog");
@@ -626,6 +635,19 @@ int main(int argc, char **argv)
         if (!check(image.save(first) && image.save(second), "navigation fixtures should save")) return 1;
         editor.openImage(QUrl::fromLocalFile(first));
         settleEditor(editor);
+        auto *dismissGuide = root->findChild<QQuickItem *>("dismissGettingStartedButton");
+        auto *reopenGuide = root->findChild<QObject *>("gettingStartedMenuItem");
+        if (!check(guide->isVisible() && dismissGuide && reopenGuide &&
+                   !openPhotoButton->isVisible() && !openFolderButton->isVisible(),
+                   "the first photo shows the guide and replaces the welcome buttons")) return 1;
+        if (!check(captureReview(window, "first-use-photo"), "first photo capture should save")) return 1;
+        if (!check(QMetaObject::invokeMethod(dismissGuide, "click") && !guide->isVisible() && preferences.sync(),
+                   "dismissing the guide saves the choice")) return 1;
+        if (!check(!UiPreferences(preferences.filePath()).value("layout/showGettingStarted").toBool(),
+                   "a new preferences instance loads the dismissal")) return 1;
+        if (!check(QMetaObject::invokeMethod(reopenGuide, "triggered") && guide->isVisible() &&
+                   QMetaObject::invokeMethod(dismissGuide, "click") && !guide->isVisible(),
+                   "the Help menu can reopen the guide after dismissal")) return 1;
         editor.setAdjustment(QStringLiteral("brightness"), 1);
         settleEditor(editor);
         shortcut(Qt::Key_R, Qt::ControlModifier | Qt::ShiftModifier, "R");
@@ -657,10 +679,23 @@ int main(int argc, char **argv)
         if (!check(QFileInfo::exists(first + ".ipr"), "save shortcut must persist edits")) return 1;
         editor.resetAdjustments();
         settleEditor(editor);
+        auto *exportButton = visualItem(qobject_cast<QQuickWindow *>(window)->contentItem(), "viewportExportButton");
         shortcut(Qt::Key_E, Qt::ControlModifier, "e");
         auto *exportChooser = root->findChild<QObject *>("exportDialog");
-        if (!check(exportChooser->property("visible").toBool(), "Ctrl E must open the existing export flow")) return 1;
+        if (!check(exportChooser && exportChooser->property("visible").toBool(),
+                   "Ctrl E must open the existing export flow")) return 1;
         QMetaObject::invokeMethod(exportChooser, "close");
+        if (!check(exportButton && exportButton->isVisible() &&
+                   exportButton->property("action").value<QObject *>() == root->findChild<QObject *>("exportImageAction"),
+                   "the toolbar uses the same export action as Ctrl E")) return 1;
+        auto *settingsTab = visualItem(qobject_cast<QQuickWindow *>(window)->contentItem(), "panelTabSettings");
+        auto *retouchTab = visualItem(qobject_cast<QQuickWindow *>(window)->contentItem(), "panelTabRetouch");
+        auto *settingsTabName = settingsTab ? visualItem(settingsTab, "panelTabName") : nullptr;
+        auto *retouchTabName = retouchTab ? visualItem(retouchTab, "panelTabName") : nullptr;
+        if (!check(settingsTabName && settingsTabName->isVisible() && retouchTabName && !retouchTabName->isVisible() &&
+                   QMetaObject::invokeMethod(retouchTab, "click") && retouchTabName->isVisible() &&
+                   !settingsTabName->isVisible() && QMetaObject::invokeMethod(settingsTab, "click"),
+                   "the visible name follows the active tab")) return 1;
         QCoreApplication::processEvents();
         auto *firstStar = visualItem(qobject_cast<QQuickWindow *>(window)->contentItem(), "imageRatingStar0");
         auto *starGlyph = visualItem(qobject_cast<QQuickWindow *>(window)->contentItem(), "imageRatingGlyph0");

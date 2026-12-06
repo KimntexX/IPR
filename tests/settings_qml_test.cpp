@@ -121,7 +121,7 @@ int main(int argc, char **argv)
                    body->parentItem() == section,
                    "the section header must not be inside its collapsible body"))
             return 1;
-        const bool initiallyOpen = name == QStringLiteral("lightSection") || name == QStringLiteral("rawDevelopmentSection");
+        const bool initiallyOpen = name == QStringLiteral("lightSection");
         if (!check(section->property("expanded").toBool() == initiallyOpen &&
                    body->isVisible() == initiallyOpen,
                    "RAW development and Light should start expanded"))

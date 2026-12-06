@@ -1,5 +1,28 @@
 # IHM — suivi des raccordements au moteur
 
+## Prise en main — 6 décembre 2026
+
+Lot IHM pour la v1 sur `patch_ui`, à partir de `dev` `552bdca` (`v0.9.185-beta`).
+
+1. Rendre l'ouverture d'une photo et celle d'un dossier accessibles dès l'accueil
+   avec les commandes du menu Fichier.
+2. Afficher l'exposition dès le premier développement. Ouvrir Lumière et replier
+   RAW / Profil par défaut. Conserver les états de sections déjà enregistrés.
+   Afficher le nom de l'onglet actif sous son icône.
+3. Rapprocher Avant/après et Exporter. Réutiliser la commande d'export et son
+   récapitulatif. Ajouter une aide non modale sur la première photo, refermable
+   et accessible depuis Aide → Prise en main. Expliquer le compagnon `.ipr`
+   au moment de présenter l'export.
+4. Afficher l'étape du tampon au bord de l'image pendant le geste, avec les
+   états déjà exposés par le panneau Retouche.
+5. Vérifier les profils de préférences vierges et existants, les fenêtres
+   étroites et les libellés français et anglais. Pour l'essai visuel, demander
+   à trois personnes qui découvrent IPR d'ouvrir une photo, de l'éclaircir,
+   de comparer le résultat et de retrouver le fichier exporté.
+   Laisser chaque personne avancer seule, puis noter où elle hésite, quelles
+   commandes elle trouve et si elle distingue le fichier `.ipr` de la photo
+   exportée.
+
 ## État actuel — 22 octobre 2026
 
 La première livraison IHM est déjà intégrée dans `dev` par la
