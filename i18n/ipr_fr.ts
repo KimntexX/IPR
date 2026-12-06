@@ -29,6 +29,13 @@
     </message>
 </context>
 <context>
+    <name>FilmstripFilterBar</name>
+    <message numerus="yes">
+        <source>Montre seulement les photos d’au moins %n étoile(s).</source>
+        <translation><numerusform>Montre seulement les photos d’au moins %n étoile.</numerusform><numerusform>Montre seulement les photos d’au moins %n étoiles.</numerusform></translation>
+    </message>
+</context>
+<context>
     <name>GeometryControls</name>
     <message numerus="yes">
         <source>Redressement calculé à partir de %n ligne(s). Vérifiez les verticales et l’horizon.</source>
@@ -153,6 +160,10 @@
 </context>
 <context>
     <name>ThumbnailRibbon</name>
+    <message numerus="yes">
+        <source>%1 sur %n image(s)</source>
+        <translation><numerusform>%1 sur %n image</numerusform><numerusform>%1 sur %n images</numerusform></translation>
+    </message>
     <message numerus="yes">
         <source>%n image(s)</source>
         <translation>

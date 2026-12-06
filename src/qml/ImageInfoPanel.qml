@@ -17,6 +17,8 @@ Rectangle {
     radius: 8
     border.color: "#3d4654"
 
+    ColorLabelPalette { id: labelPalette }
+
     ColumnLayout {
         anchors.fill: parent
         anchors.margins: 12
@@ -212,31 +214,26 @@ Rectangle {
                     spacing: 6
 
                     Repeater {
-                        model: [
-                            { "name": qsTr("Rouge"), "color": "#dc5a63" },
-                            { "name": qsTr("Jaune"), "color": "#e7c95b" },
-                            { "name": qsTr("Vert"), "color": "#72b879" },
-                            { "name": qsTr("Bleu"), "color": "#649edc" },
-                            { "name": qsTr("Violet"), "color": "#a77ad3" }
-                        ]
+                        model: labelPalette.labels
 
                         delegate: Basic.ToolButton {
                             required property var modelData
+                            objectName: "imageColorLabel_" + modelData.key
 
                             Layout.preferredWidth: 20
                             Layout.preferredHeight: 20
                             padding: 0
                             HelpTip { text: qsTr("Applique le libellé de couleur %1 à la photo.").arg(modelData.name) }
                             onClicked: panel.editor.setImageColorLabel(
-                                           panel.editor.imageColorLabel === modelData.name
-                                           ? "" : modelData.name)
+                                           panel.editor.imageColorLabel === modelData.key
+                                           ? "" : modelData.key)
 
                             background: Rectangle {
                                 radius: width / 2
                                 color: modelData.color
-                                border.width: panel.editor.imageColorLabel === modelData.name
+                                border.width: panel.editor.imageColorLabel === modelData.key
                                               ? 3 : 1
-                                border.color: panel.editor.imageColorLabel === modelData.name
+                                border.color: panel.editor.imageColorLabel === modelData.key
                                               ? parent.palette.text : parent.palette.mid
                             }
                         }

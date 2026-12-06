@@ -1,5 +1,7 @@
 #include "ImageImporter.h"
 
+#include "ColorLabel.h"
+
 #include "Pixels.h"
 
 #include <QCoreApplication>
@@ -160,8 +162,8 @@ Result load(const QString &fileName, const RawDecoder::Options &rawOptions)
             result.metadata.location = readMetadataText(
                 loaded, {QStringLiteral("Location"), QStringLiteral("GPSPosition"),
                          QStringLiteral("LocationShown")});
-            result.metadata.colorLabel = readMetadataText(
-                loaded, {QStringLiteral("ColorLabel"), QStringLiteral("Label")});
+            result.metadata.colorLabel = ColorLabel::normalized(readMetadataText(
+                loaded, {QStringLiteral("ColorLabel"), QStringLiteral("Label")}));
             bool ratingOk = false;
             const int rating = readMetadataText(loaded, {QStringLiteral("Rating")})
                                    .toInt(&ratingOk);

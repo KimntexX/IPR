@@ -1,5 +1,7 @@
 #include "PhotoInfo.h"
 
+#include "ColorLabel.h"
+
 #include <QCoreApplication>
 #include <QDateTime>
 #include <QFileInfo>
@@ -84,7 +86,7 @@ QVariantMap details(const Facts &facts)
         {QStringLiteral("location"), orUnknown(metadata.location, QT_TRANSLATE_NOOP("PhotoInfo", "Non renseigné"))},
         {QStringLiteral("storage"), fileInfo.absolutePath()},
         {QStringLiteral("rating"), facts.rating > 0 ? QString::number(facts.rating) + QStringLiteral(" / 5") : unknownDate},
-        {QStringLiteral("colorLabel"), orUnknown(facts.colorLabel, QT_TRANSLATE_NOOP("PhotoInfo", "Aucun"))},
+        {QStringLiteral("colorLabel"), orUnknown(ColorLabel::displayName(facts.colorLabel), QT_TRANSLATE_NOOP("PhotoInfo", "Aucun"))},
         {QStringLiteral("flagged"), facts.flagged},
         {QStringLiteral("brand"), orUnknown(camera, QT_TRANSLATE_NOOP("PhotoInfo", "Non renseignée"))},
         {QStringLiteral("lens"), orUnknown(metadata.lensModel, QT_TRANSLATE_NOOP("PhotoInfo", "Non renseigné"))},

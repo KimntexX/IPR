@@ -16,6 +16,8 @@
 #include "MaskRefiner.h"
 #include "ObjectPicker.h"
 #include "ImageListModel.h"
+#include "ImageFilterModel.h"
+#include "FilmstripAnnotations.h"
 #include "PanelHost.h"
 #include "PhotoInfo.h"
 #include "Prefetcher.h"
@@ -57,7 +59,9 @@ class ThumbnailProvider;
 class ImageEditor final : public QObject, private PanelHost, private DetailView::Host, private ImageToolHost
 {
     Q_OBJECT
+    // The photos of the folder as the film strip shows them: filtered by imageFilter.
     Q_PROPERTY(QAbstractItemModel *imageModel READ imageModel CONSTANT)
+    Q_PROPERTY(ImageFilterModel *imageFilter READ imageFilter CONSTANT)
     Q_PROPERTY(QString neuralDenoiseEngine READ neuralDenoiseEngine NOTIFY rawDevelopmentChanged)
     Q_PROPERTY(bool neuralDenoiseAllowed READ neuralDenoiseAllowed NOTIFY rawDevelopmentChanged)
     Q_PROPERTY(bool neuralDenoiseActive READ neuralDenoiseActive NOTIFY rawDevelopmentChanged)
@@ -184,6 +188,7 @@ public:
     ~ImageEditor() override;
 
     QAbstractItemModel *imageModel();
+    ImageFilterModel *imageFilter() { return &m_imageFilter; }
     QObject *stacking() { return m_stacking.get(); }
     QUrl folder() const;
     QString imageSource() const;
@@ -506,10 +511,13 @@ private:
     // For what comes back at every render or save: once, until the message changes.
     void reportNewError(const QString &message);
     QString currentFileKey() const;
+    // The open photo pinned in the filtered strip, with its stars, label and flag as IPR knows them.
+    void syncFilmstripPhoto();
 
     ImageProvider *m_provider;
     ThumbnailProvider *m_thumbnailProvider;
     ImageListModel m_imageModel;
+    ImageFilterModel m_imageFilter;   // after m_imageModel, its source
     QUrl m_folder;
     QUrl m_currentFile;
     QUrl m_displayedFile;
@@ -619,6 +627,7 @@ private:
     std::unique_ptr<ObjectPicker> m_objectPicker;
     std::unique_ptr<MaskRefiner> m_maskRefiner;
     std::unique_ptr<BeforeDevelopment> m_before;   // the comparison's development without the network
+    std::unique_ptr<FilmstripAnnotations> m_annotations;
     quint64 m_requestedRevision = 0;
     quint64 m_activeRevision = 0;
     quint64 m_requestedLoadRevision = 0;

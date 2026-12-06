@@ -32,6 +32,12 @@ QVariant ImageListModel::data(const QModelIndex &index, int role) const
         return entry.fileName;
     case FileUrlRole:
         return entry.fileUrl;
+    case RatingRole:
+        return entry.annotation.rating;
+    case ColorLabelRole:
+        return entry.annotation.colorLabel;
+    case FlaggedRole:
+        return entry.annotation.flagged;
     default:
         return {};
     }
@@ -39,9 +45,9 @@ QVariant ImageListModel::data(const QModelIndex &index, int role) const
 
 QHash<int, QByteArray> ImageListModel::roleNames() const
 {
-    return {{FileNameRole, "fileName"}, {FileUrlRole, "fileUrl"}};
+    return {{FileNameRole, "fileName"}, {FileUrlRole, "fileUrl"}, {RatingRole, "rating"},
+            {ColorLabelRole, "colorLabel"}, {FlaggedRole, "flagged"}};
 }
-
 
 
 QList<ImageListModel::Entry> ImageListModel::listFolder(const QString &path)
@@ -67,6 +73,8 @@ void ImageListModel::setFolder(const QUrl &folder)
     if (!m_folderPath.isEmpty())
         m_watcher.addPath(m_folderPath);
     endResetModel();
+    if (!m_entries.isEmpty())
+        emit annotationsNeeded();
 }
 
 // Rows change in place, so the filmstrip keeps its position and thumbnails.
@@ -86,15 +94,19 @@ void ImageListModel::refresh()
         endRemoveRows();
     }
     // The remaining entries keep the listing's order: each new one goes in its place.
+    bool added = false;
     for (int row = 0; row < int(current.size()); ++row) {
         if (row < int(m_entries.size()) && m_entries.at(row).fileName == current.at(row).fileName)
             continue;
         beginInsertRows({}, row, row);
         m_entries.insert(row, current.at(row));
         endInsertRows();
+        added = true;
     }
     if (!removed.isEmpty())
         emit entriesRemoved(removed);
+    if (added)
+        emit annotationsNeeded();
 }
 
 int ImageListModel::count() const
@@ -102,15 +114,50 @@ int ImageListModel::count() const
     return m_entries.size();
 }
 
-QStringList ImageListModel::localFiles(int first, int last) const
+QStringList ImageListModel::unannotatedFiles() const
 {
     QStringList files;
-    const int entryCount = static_cast<int>(m_entries.size());
-    first = std::max(0, first);
-    last = std::min(last, entryCount - 1);
-    for (int index = first; index <= last; ++index)
-        files.append(m_entries.at(index).fileUrl.toLocalFile());
+    for (const Entry &entry : m_entries) {
+        if (!entry.annotated)
+            files.append(entry.fileUrl.toLocalFile());
+    }
     return files;
+}
+
+void ImageListModel::setEntryAnnotation(int row, const Annotation &annotation)
+{
+    Entry &entry = m_entries[row];
+    const bool changed = !(entry.annotation == annotation);
+    entry.annotation = annotation;
+    entry.annotated = true;
+    if (changed) {
+        const QModelIndex at = index(row);
+        emit dataChanged(at, at, {RatingRole, ColorLabelRole, FlaggedRole});
+    }
+}
+
+void ImageListModel::setAnnotation(const QString &localFile, const Annotation &annotation)
+{
+    for (int row = 0; row < int(m_entries.size()); ++row) {
+        if (m_entries.at(row).fileUrl.toLocalFile() == localFile) {
+            setEntryAnnotation(row, annotation);
+            return;
+        }
+    }
+}
+
+void ImageListModel::addAnnotations(const QString &folder, const QHash<QString, Annotation> &annotations)
+{
+    if (folder != m_folderPath)
+        return;
+    for (int row = 0; row < int(m_entries.size()); ++row) {
+        const Entry &entry = m_entries.at(row);
+        if (entry.annotated)
+            continue;
+        const auto found = annotations.constFind(entry.fileUrl.toLocalFile());
+        if (found != annotations.cend())
+            setEntryAnnotation(row, *found);
+    }
 }
 
 QStringList ImageListModel::patterns()

@@ -83,6 +83,8 @@ set(IPR_ENGINE_SOURCES
     src/core/ImageImporter.cpp
     src/core/ImageExporter.h
     src/core/ImageExporter.cpp
+    src/core/ColorLabel.h
+    src/core/ColorLabel.cpp
     src/core/EditRecipe.h
     src/core/Exposure.h
     src/core/Exposure.cpp
@@ -211,6 +213,10 @@ set(IPR_ENGINE_SOURCES
     src/editor/DetailView.cpp
     src/editor/ImageListModel.h
     src/editor/ImageListModel.cpp
+    src/editor/ImageFilterModel.h
+    src/editor/ImageFilterModel.cpp
+    src/editor/FilmstripAnnotations.h
+    src/editor/FilmstripAnnotations.cpp
     src/editor/ImageToolHost.h
     src/editor/MaskRefiner.h
     src/editor/MaskRefiner.cpp
@@ -306,6 +312,8 @@ set(IPR_QML_FILES
     src/qml/RawDevelopmentModule.qml
     src/qml/BackendCheckBox.qml
     src/qml/OpticsModule.qml
+    src/qml/ColorLabelPalette.qml
+    src/qml/FilmstripFilterBar.qml
     src/qml/FilmstripNavigation.qml
     src/qml/ChevronIcon.qml
         src/qml/ProcessingStatus.qml
@@ -863,6 +871,8 @@ if(BUILD_TESTING)
     set_tests_properties(detailTilesTests PROPERTIES LABELS "unit;zoom" TIMEOUT 30)
     ipr_add_test(folderRefreshTests tests/folder_refresh_test.cpp)
     set_tests_properties(folderRefreshTests PROPERTIES LABELS "unit;batch" TIMEOUT 120)
+    ipr_add_test(imageFilterTests tests/image_filter_test.cpp)
+    set_tests_properties(imageFilterTests PROPERTIES LABELS "unit;ui" TIMEOUT 60)
     ipr_add_test(toneRecoveryTests tests/tone_recovery_test.cpp)
     set_tests_properties(toneRecoveryTests PROPERTIES LABELS "unit;pipeline;lighting")
     add_executable(testImageGeneratorTests tests/test_image_generator_test.cpp)

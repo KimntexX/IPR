@@ -1,4 +1,6 @@
 #include "RecipeCodec.h"
+
+#include "ColorLabel.h"
 #include "Types.h"
 
 #include <QCborArray>
@@ -581,6 +583,7 @@ void decodeMetadata(const QCborMap &map, UserImageMetadata &metadata)
     load(map, metadata, MetadataStrings);
     load(map, metadata, MetadataBools);
     metadata.rating = std::clamp(metadata.rating, 0, 5);
+    metadata.colorLabel = ColorLabel::normalized(metadata.colorLabel);
 }
 
 QCborMap encodeRaw(const RawDevelopment &raw)

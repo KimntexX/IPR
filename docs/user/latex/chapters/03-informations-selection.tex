@@ -80,11 +80,29 @@ d’export multiple. \touche{Ctrl + clic} ajoute ou retire uniquement la vignett
 visée sans ouvrir la photo ; un clic simple l’ouvre sans effacer la sélection.
 La sélection d’une plage par Maj-clic n’est pas implémentée.}
 
+\section{Filtrer le ruban}
+Au-dessus des vignettes, le filtre du ruban montre seulement certaines photos du
+dossier. Cliquer sur une étoile garde les photos d’au moins ce nombre d’étoiles ;
+cliquer de nouveau sur la même étoile retire ce critère. Les pastilles de couleur
+gardent les photos de l’un des libellés choisis : plusieurs couleurs peuvent être
+cochées. Le drapeau garde les photos marquées. Les critères se combinent : au moins
+quatre étoiles \emph{et} un libellé rouge, par exemple.
+
+Le compteur indique alors le nombre de photos montrées sur le total du dossier, et
+la croix placée à sa droite retire le filtre. Les flèches et les touches \touche{Flèche gauche} et
+\touche{Flèche droite} ne parcourent que les photos montrées. La photo ouverte reste affichée même
+si elle ne correspond plus au filtre, par exemple après avoir baissé sa note ; elle
+quitte le ruban quand une autre photo s’ouvre. Le filtre reste actif d’un dossier à
+l’autre pendant la séance et n’est pas conservé à la fermeture d’IPR.
+
+Le filtre lit la note, le libellé et le drapeau enregistrés par IPR à côté de chaque
+photo. Les notes données dans un autre logiciel ou sur le boîtier, et enregistrées dans
+un fichier \texttt{.xmp}, ne sont pas encore lues.
+
 \section{Les badges du ruban}
-Le badge de la vignette ouverte peut rappeler sa note, son drapeau et son
-libellé. L’absence de badge sur les autres vignettes ne signifie pas qu’elles
-ne sont pas notées ou retouchées : ces données ne sont pas encore exposées
-pour toutes les lignes du modèle.
+Le badge de la vignette ouverte rappelle sa note, son drapeau et son libellé.
+Les autres vignettes n’ont pas de badge ; le filtre du ruban permet de retrouver
+les photos notées ou marquées.
 
 \section{Clic droit sur une vignette}
 Le menu vise la vignette sous la souris. Sur une photo différente de celle

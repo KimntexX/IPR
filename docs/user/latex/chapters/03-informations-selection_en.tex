@@ -1,4 +1,4 @@
-% translation-source: docs/user/latex/chapters/03-informations-selection.tex; sha256: 2f1174a0e98ff4bf71d8616fc67f071120e0fd522346145c8df53513c17e22ad
+% translation-source: docs/user/latex/chapters/03-informations-selection.tex; sha256: 4b4e3140ed472778caf01c12748ef2e2803e613eaac636ff33674e3b111d2f89
 \chapter{Information, rating and selection}
 \section{Read image information}
 The left panel describes the open photo: name, available date, storage,
@@ -74,10 +74,27 @@ command. \touche{Ctrl + click} only toggles the targeted thumbnail without
 opening it; an ordinary click opens it without clearing the selection.
 Shift-click range selection is not implemented.}
 
+\section{Filter the filmstrip}
+Above the thumbnails, the filmstrip filter shows only some photos of the folder.
+Clicking a star keeps the photos with at least that many stars; clicking the same
+star again removes that criterion. The colour dots keep the photos with one of the
+chosen labels: several colours can be ticked. The flag keeps the flagged photos.
+The criteria combine: at least four stars \emph{and} a red label, for instance.
+
+The counter then gives the number of photos shown out of the folder's total, and the
+cross on its right removes the filter. The arrows and the \touche{Left arrow} and
+\touche{Right arrow} keys go through the photos shown only. The open photo stays shown
+even when it no longer matches the filter, after lowering its rating for instance; it
+leaves the filmstrip when another photo opens. The filter stays active from one folder
+to the next during the session and is not kept when IPR closes.
+
+The filter reads the rating, label and flag IPR saved beside each photo. Ratings given
+in another program or on the camera, and saved in an \texttt{.xmp} file, are not read
+yet.
+
 \section{Filmstrip badges}
-The open thumbnail's badge may show rating, flag and label. No badge on another
-thumbnail does not mean that it has no rating or edits: those data are not yet
-exposed for every model row.
+The open thumbnail's badge shows its rating, flag and label. The other thumbnails have
+no badge; the filmstrip filter finds the rated or flagged photos.
 
 \section{Right-click a thumbnail}
 The menu targets the thumbnail under the pointer. For a photo other than the

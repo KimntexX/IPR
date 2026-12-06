@@ -788,6 +788,53 @@ int main(int argc, char **argv)
         shortcut(Qt::Key_0, Qt::NoModifier, QStringLiteral("0"));
         if (!check(editor.imageRating() == 0, "0 takes the rating away")) return 1;
         {
+            // The film strip filter: the ribbon's stars filter, the open photo stays, the arrows
+            // go through the photos shown only.
+            ImageFilterModel *filter = editor.imageFilter();
+            // Made by repeaters: found in the visual tree.
+            QQuickItem *content = qobject_cast<QQuickWindow *>(window)->contentItem();
+            QObject *threeStars = visualItem(content, "filterStar2");
+            QObject *redLabel = visualItem(content, "filterColor_red");
+            QObject *clearFilter = root->findChild<QObject *>(QStringLiteral("clearFilterButton"));
+            // The ribbon is hidden here: the bar's state stands for its cross.
+            QObject *filterBar = root->findChild<QObject *>(QStringLiteral("filmstripFilterBar"));
+            QObject *count = root->findChild<QObject *>(QStringLiteral("filmstripCount"));
+            if (!check(filter && threeStars && redLabel && clearFilter && filterBar && count && !filter->active(),
+                       "the ribbon has its filter")) return 1;
+            shortcut(Qt::Key_3, Qt::NoModifier, QStringLiteral("3"));
+            shortcut(Qt::Key_Right, Qt::NoModifier, QString());
+            settleEditor(editor);
+            if (!check(editor.imageDetails().value("name").toString() == "02.png" && editor.imageRating() == 0,
+                       "the second photo has no stars")) return 1;
+            QMetaObject::invokeMethod(threeStars, "click");
+            QCoreApplication::processEvents();
+            if (!check(filter->minimumRating() == 3 && filter->count() == 2 &&
+                       filterBar->property("active").toBool() &&
+                       count->property("text").toString().startsWith(QStringLiteral("2 sur 2")),
+                       "the open photo stays shown while it does not match")) return 1;
+            shortcut(Qt::Key_Left, Qt::NoModifier, QString());
+            settleEditor(editor);
+            if (!check(editor.imageDetails().value("name").toString() == "01.png" && filter->count() == 1 &&
+                       navigation->property("nextName").toString().isEmpty() &&
+                       !root->findChild<QObject *>("nextImageAction")->property("enabled").toBool(),
+                       "the photo left leaves the strip, and the arrows skip it")) return 1;
+            QMetaObject::invokeMethod(redLabel, "click");
+            QCoreApplication::processEvents();
+            if (!check(filter->colorLabels() == QStringList({"red"}) && filter->count() == 1,
+                       "the open photo stays when a label is asked")) return 1;
+            QMetaObject::invokeMethod(visualItem(content, "imageColorLabel_red"), "click");
+            QCoreApplication::processEvents();
+            if (!check(editor.imageColorLabel() == QStringLiteral("red"), "the info panel stores the label's key")) return 1;
+            QMetaObject::invokeMethod(clearFilter, "click");
+            QCoreApplication::processEvents();
+            if (!check(!filter->active() && filter->count() == 2 && !filterBar->property("active").toBool() &&
+                       count->property("text").toString().startsWith(QStringLiteral("2 image")),
+                       "clearing the filter shows the folder again")) return 1;
+            editor.setImageColorLabel(QString());
+            shortcut(Qt::Key_0, Qt::NoModifier, QStringLiteral("0"));
+            if (!check(editor.imageRating() == 0 && editor.imageColorLabel().isEmpty(), "the photo is as before")) return 1;
+        }
+        {
             // A focused slider keeps the arrows and the digits it edits.
             QQuickItem *slider = nullptr;
             for (QQuickItem *candidate : root->findChildren<QQuickItem *>(QStringLiteral("adjustmentSlider")))
