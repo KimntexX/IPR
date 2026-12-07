@@ -1,0 +1,545 @@
+{
+  "campaign_id": "p1-o6-revue-utilisateur-v002-20261207T122639Z",
+  "schema_version": 1,
+  "data_version": 2,
+  "measured_at_utc": "2026-12-07T12:26:39.700Z",
+  "measurement": "The user's visual review of the six local P1 boards; each answer is the user's, exported by the board.",
+  "protocol": "P1 O6 and issue #31",
+  "protocol_version": 1,
+  "analyzer": "tests/audit_p1_revalidation.py (boards reports/revue-p1-2026-12-05, local, not versioned)",
+  "analyzer_version": 1,
+  "analyzer_commit": "6db8454",
+  "software": {
+    "reference": "v0.7.122-beta (67b0ac4)",
+    "candidate": "dev 1dcc35b"
+  },
+  "reviewer": "user",
+  "answers": {
+    "conforme": "Oui",
+    "non-juge": "Impossible à juger"
+  },
+  "question_by_domain": {
+    "tons": "Les ombres, les hautes lumières et les transitions de tons te conviennent-elles ?",
+    "detail": "Les textures, le grain et les contours te conviennent-ils ?",
+    "optique": "Les lignes, les coins et les franges de couleur te conviennent-ils ?",
+    "geometrie": "Le cadrage, les lignes et la position des masques te conviennent-ils ?",
+    "empilement": "La pile te convient-elle sur les détails, le bruit et les zones mobiles ?",
+    "panorama": "Les raccords, les bords et la projection te conviennent-ils ?"
+  },
+  "audit": {
+    "cases": 86,
+    "judged_wrong": 0,
+    "not_judged": [
+      "the two 60D stacks, measured on IMG_9429 to IMG_9432, without a visual verdict"
+    ],
+    "board_pixels": "The board images are local and not kept as evidence; the measured evidence of each domain is cited.",
+    "revision": "v002: the three 6V1A0032 tone cases, \"non-juge\" in v001, judged conform by the user from their measured difference (max 40 / 65,535, P95 0)."
+  },
+  "domains": {
+    "tons": {
+      "campaign": "revue-p1-2026-12-05",
+      "exported_utc": "2026-12-05T13:20:46.301Z",
+      "counts": {
+        "conforme": 32,
+        "non-juge": 0
+      },
+      "cases": [
+        {
+          "cas": "IMG_7217-neutre",
+          "reponse": "conforme",
+          "commentaire": ""
+        },
+        {
+          "cas": "IMG_7217-exposition",
+          "reponse": "conforme",
+          "commentaire": ""
+        },
+        {
+          "cas": "IMG_7217-contraste",
+          "reponse": "conforme",
+          "commentaire": ""
+        },
+        {
+          "cas": "IMG_7217-ombres",
+          "reponse": "conforme",
+          "commentaire": ""
+        },
+        {
+          "cas": "IMG_7217-hautes-lumieres",
+          "reponse": "conforme",
+          "commentaire": ""
+        },
+        {
+          "cas": "IMG_7217-blancs",
+          "reponse": "conforme",
+          "commentaire": ""
+        },
+        {
+          "cas": "IMG_7217-noirs",
+          "reponse": "conforme",
+          "commentaire": ""
+        },
+        {
+          "cas": "IMG_7217-courbe",
+          "reponse": "conforme",
+          "commentaire": ""
+        },
+        {
+          "cas": "_MG_7597-neutre",
+          "reponse": "conforme",
+          "commentaire": ""
+        },
+        {
+          "cas": "_MG_7597-exposition",
+          "reponse": "conforme",
+          "commentaire": ""
+        },
+        {
+          "cas": "_MG_7597-contraste",
+          "reponse": "conforme",
+          "commentaire": ""
+        },
+        {
+          "cas": "_MG_7597-ombres",
+          "reponse": "conforme",
+          "commentaire": ""
+        },
+        {
+          "cas": "_MG_7597-hautes-lumieres",
+          "reponse": "conforme",
+          "commentaire": ""
+        },
+        {
+          "cas": "_MG_7597-blancs",
+          "reponse": "conforme",
+          "commentaire": ""
+        },
+        {
+          "cas": "_MG_7597-noirs",
+          "reponse": "conforme",
+          "commentaire": ""
+        },
+        {
+          "cas": "_MG_7597-courbe",
+          "reponse": "conforme",
+          "commentaire": ""
+        },
+        {
+          "cas": "6V1A0032-neutre",
+          "reponse": "conforme",
+          "commentaire": ""
+        },
+        {
+          "cas": "6V1A0032-exposition",
+          "reponse": "conforme",
+          "commentaire": ""
+        },
+        {
+          "cas": "6V1A0032-contraste",
+          "reponse": "conforme",
+          "commentaire": ""
+        },
+        {
+          "cas": "6V1A0032-ombres",
+          "reponse": "conforme",
+          "commentaire": ""
+        },
+        {
+          "cas": "6V1A0032-hautes-lumieres",
+          "reponse": "conforme",
+          "commentaire": ""
+        },
+        {
+          "cas": "6V1A0032-blancs",
+          "reponse": "conforme",
+          "commentaire": "Judged conform by the user on 7 December 2026: the measured difference with the reference is 0 at the 95th percentile and 40 levels of 65,535 at most, invisible on the board."
+        },
+        {
+          "cas": "6V1A0032-noirs",
+          "reponse": "conforme",
+          "commentaire": "Judged conform by the user on 7 December 2026: the measured difference with the reference is 0 at the 95th percentile and 40 levels of 65,535 at most, invisible on the board."
+        },
+        {
+          "cas": "6V1A0032-courbe",
+          "reponse": "conforme",
+          "commentaire": "Judged conform by the user on 7 December 2026: the measured difference with the reference is 0 at the 95th percentile and 40 levels of 65,535 at most, invisible on the board."
+        },
+        {
+          "cas": "6V1A9539-neutre",
+          "reponse": "conforme",
+          "commentaire": ""
+        },
+        {
+          "cas": "6V1A9539-exposition",
+          "reponse": "conforme",
+          "commentaire": ""
+        },
+        {
+          "cas": "6V1A9539-contraste",
+          "reponse": "conforme",
+          "commentaire": ""
+        },
+        {
+          "cas": "6V1A9539-ombres",
+          "reponse": "conforme",
+          "commentaire": ""
+        },
+        {
+          "cas": "6V1A9539-hautes-lumieres",
+          "reponse": "conforme",
+          "commentaire": ""
+        },
+        {
+          "cas": "6V1A9539-blancs",
+          "reponse": "conforme",
+          "commentaire": ""
+        },
+        {
+          "cas": "6V1A9539-noirs",
+          "reponse": "conforme",
+          "commentaire": ""
+        },
+        {
+          "cas": "6V1A9539-courbe",
+          "reponse": "conforme",
+          "commentaire": ""
+        }
+      ],
+      "measured_evidence": "p1-o6-tons-v001-20261205T105519Z.json",
+      "answers_file": "reponses-p1-tons.json",
+      "answers_sha256": "0dc1128c6608e10cb868d113c652c3480eca7942beeb93f34b02dd52e5cadab7"
+    },
+    "detail": {
+      "campaign": "revue-p1-2026-12-05",
+      "exported_utc": "2026-12-05T13:25:03.045Z",
+      "counts": {
+        "conforme": 28
+      },
+      "cases": [
+        {
+          "cas": "IMG_7217-texture",
+          "reponse": "conforme",
+          "commentaire": ""
+        },
+        {
+          "cas": "IMG_7217-clarte",
+          "reponse": "conforme",
+          "commentaire": ""
+        },
+        {
+          "cas": "IMG_7217-voile",
+          "reponse": "conforme",
+          "commentaire": ""
+        },
+        {
+          "cas": "IMG_7217-voile-et-courbe",
+          "reponse": "conforme",
+          "commentaire": ""
+        },
+        {
+          "cas": "IMG_7217-netteté",
+          "reponse": "conforme",
+          "commentaire": ""
+        },
+        {
+          "cas": "IMG_7217-bruit-luminance",
+          "reponse": "conforme",
+          "commentaire": ""
+        },
+        {
+          "cas": "IMG_7217-bruit-couleur",
+          "reponse": "conforme",
+          "commentaire": ""
+        },
+        {
+          "cas": "_MG_7597-texture",
+          "reponse": "conforme",
+          "commentaire": ""
+        },
+        {
+          "cas": "_MG_7597-clarte",
+          "reponse": "conforme",
+          "commentaire": ""
+        },
+        {
+          "cas": "_MG_7597-voile",
+          "reponse": "conforme",
+          "commentaire": ""
+        },
+        {
+          "cas": "_MG_7597-voile-et-courbe",
+          "reponse": "conforme",
+          "commentaire": ""
+        },
+        {
+          "cas": "_MG_7597-netteté",
+          "reponse": "conforme",
+          "commentaire": ""
+        },
+        {
+          "cas": "_MG_7597-bruit-luminance",
+          "reponse": "conforme",
+          "commentaire": ""
+        },
+        {
+          "cas": "_MG_7597-bruit-couleur",
+          "reponse": "conforme",
+          "commentaire": ""
+        },
+        {
+          "cas": "6V1A0032-texture",
+          "reponse": "conforme",
+          "commentaire": ""
+        },
+        {
+          "cas": "6V1A0032-clarte",
+          "reponse": "conforme",
+          "commentaire": ""
+        },
+        {
+          "cas": "6V1A0032-voile",
+          "reponse": "conforme",
+          "commentaire": ""
+        },
+        {
+          "cas": "6V1A0032-voile-et-courbe",
+          "reponse": "conforme",
+          "commentaire": ""
+        },
+        {
+          "cas": "6V1A0032-netteté",
+          "reponse": "conforme",
+          "commentaire": ""
+        },
+        {
+          "cas": "6V1A0032-bruit-luminance",
+          "reponse": "conforme",
+          "commentaire": ""
+        },
+        {
+          "cas": "6V1A0032-bruit-couleur",
+          "reponse": "conforme",
+          "commentaire": ""
+        },
+        {
+          "cas": "6V1A9539-texture",
+          "reponse": "conforme",
+          "commentaire": ""
+        },
+        {
+          "cas": "6V1A9539-clarte",
+          "reponse": "conforme",
+          "commentaire": ""
+        },
+        {
+          "cas": "6V1A9539-voile",
+          "reponse": "conforme",
+          "commentaire": ""
+        },
+        {
+          "cas": "6V1A9539-voile-et-courbe",
+          "reponse": "conforme",
+          "commentaire": ""
+        },
+        {
+          "cas": "6V1A9539-netteté",
+          "reponse": "conforme",
+          "commentaire": ""
+        },
+        {
+          "cas": "6V1A9539-bruit-luminance",
+          "reponse": "conforme",
+          "commentaire": ""
+        },
+        {
+          "cas": "6V1A9539-bruit-couleur",
+          "reponse": "conforme",
+          "commentaire": ""
+        }
+      ],
+      "measured_evidence": "p1-o6-detail-v001-20261205T105519Z.json",
+      "answers_file": "reponses-p1-detail.json",
+      "answers_sha256": "5ca624b23f6fe545c283af5ec038ebcdaf9dfd9e4c04a692e8a8058c3c507d93"
+    },
+    "optique": {
+      "campaign": "revue-p1-2026-12-05",
+      "exported_utc": "2026-12-05T13:25:56.478Z",
+      "counts": {
+        "conforme": 8
+      },
+      "cases": [
+        {
+          "cas": "IMG_7217-correction-objectif",
+          "reponse": "conforme",
+          "commentaire": ""
+        },
+        {
+          "cas": "IMG_7217-aberrations-chromatiques",
+          "reponse": "conforme",
+          "commentaire": ""
+        },
+        {
+          "cas": "_MG_7597-correction-objectif",
+          "reponse": "conforme",
+          "commentaire": ""
+        },
+        {
+          "cas": "_MG_7597-aberrations-chromatiques",
+          "reponse": "conforme",
+          "commentaire": ""
+        },
+        {
+          "cas": "6V1A0032-correction-objectif",
+          "reponse": "conforme",
+          "commentaire": ""
+        },
+        {
+          "cas": "6V1A0032-aberrations-chromatiques",
+          "reponse": "conforme",
+          "commentaire": ""
+        },
+        {
+          "cas": "6V1A9539-correction-objectif",
+          "reponse": "conforme",
+          "commentaire": ""
+        },
+        {
+          "cas": "6V1A9539-aberrations-chromatiques",
+          "reponse": "conforme",
+          "commentaire": ""
+        }
+      ],
+      "measured_evidence": "p1-o6-optique-v001-20261205T105519Z.json",
+      "answers_file": "reponses-p1-optique.json",
+      "answers_sha256": "a9b25e4e7ac9fc04020d46f5d0e488406f6a51b0c042217a2bd9b669c970c35f"
+    },
+    "geometrie": {
+      "campaign": "revue-p1-2026-12-05",
+      "exported_utc": "2026-12-05T13:27:52.606Z",
+      "counts": {
+        "conforme": 12
+      },
+      "cases": [
+        {
+          "cas": "IMG_7217-projection",
+          "reponse": "conforme",
+          "commentaire": ""
+        },
+        {
+          "cas": "IMG_7217-recadrage",
+          "reponse": "conforme",
+          "commentaire": ""
+        },
+        {
+          "cas": "_MG_7597-projection",
+          "reponse": "conforme",
+          "commentaire": ""
+        },
+        {
+          "cas": "_MG_7597-recadrage",
+          "reponse": "conforme",
+          "commentaire": ""
+        },
+        {
+          "cas": "6V1A0032-projection",
+          "reponse": "conforme",
+          "commentaire": ""
+        },
+        {
+          "cas": "6V1A0032-recadrage",
+          "reponse": "conforme",
+          "commentaire": ""
+        },
+        {
+          "cas": "6V1A9539-projection",
+          "reponse": "conforme",
+          "commentaire": ""
+        },
+        {
+          "cas": "6V1A9539-recadrage",
+          "reponse": "conforme",
+          "commentaire": ""
+        },
+        {
+          "cas": "IMG_7217-application",
+          "reponse": "conforme",
+          "commentaire": ""
+        },
+        {
+          "cas": "_MG_7597-application",
+          "reponse": "conforme",
+          "commentaire": ""
+        },
+        {
+          "cas": "6V1A0032-application",
+          "reponse": "conforme",
+          "commentaire": ""
+        },
+        {
+          "cas": "6V1A9539-application",
+          "reponse": "conforme",
+          "commentaire": ""
+        }
+      ],
+      "measured_evidence": "p1-o6-geometrie-v001-20261205T105519Z.json",
+      "answers_file": "reponses-p1-geometrie.json",
+      "answers_sha256": "6382aa1079ee848fff18d06cd9ca9432a4daaafd0c7aa50816555e2744ef34ae"
+    },
+    "empilement": {
+      "campaign": "revue-p1-2026-12-05",
+      "exported_utc": "2026-12-05T13:29:22.254Z",
+      "counts": {
+        "non-juge": 2,
+        "conforme": 2
+      },
+      "cases": [
+        {
+          "cas": "EOS 60D",
+          "reponse": "non-juge",
+          "commentaire": ""
+        },
+        {
+          "cas": "EOS R6 Mark III",
+          "reponse": "conforme",
+          "commentaire": ""
+        },
+        {
+          "cas": "EOS 60D - correction locale",
+          "reponse": "non-juge",
+          "commentaire": ""
+        },
+        {
+          "cas": "EOS R6 Mark III - huit vues",
+          "reponse": "conforme",
+          "commentaire": ""
+        }
+      ],
+      "measured_evidence": "p1-o6-empilement-v001-20261205T111747Z.json",
+      "answers_file": "reponses-p1-empilement.json",
+      "answers_sha256": "4b75de101c264d424056823cfdeb0fd39d2872e6a7ced3705d078f044eed0703"
+    },
+    "panorama": {
+      "campaign": "revue-p1-2026-12-05",
+      "exported_utc": "2026-12-05T13:29:53.558Z",
+      "counts": {
+        "conforme": 2
+      },
+      "cases": [
+        {
+          "cas": "EOS 60D",
+          "reponse": "conforme",
+          "commentaire": ""
+        },
+        {
+          "cas": "EOS 60D - optique désactivée",
+          "reponse": "conforme",
+          "commentaire": ""
+        }
+      ],
+      "measured_evidence": "p1-o6-panorama-v001-20261205T111256Z.json",
+      "answers_file": "reponses-p1-panorama.json",
+      "answers_sha256": "1084f09fbb5f1c1406dfae84c2f0a006a62f08228fdca9e02ec9d8bd4f4d73e5"
+    }
+  },
+  "supersedes": "p1-o6-revue-utilisateur-v001-20261205T132953Z.json"
+}

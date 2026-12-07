@@ -93,6 +93,17 @@ les met à jour pour ne garder que le confort (section 4).
   courbe de `6V1A0032`, et les deux piles du 60D, restent sans verdict. Restent un cas d'aberration chromatique réellement corrigée,
   un panorama vertical du R6 Mark III et une rafale du 60D, qui attendent des photos.
 
+**Au 7 décembre 2026.**
+
+- **Livrés dans `dev` :** ergonomie de la v1 (`v0.9.185-beta`), filtre du ruban (`v0.9.187-beta`),
+  poignée de rotation du masque radial (`v0.9.188-beta`).
+- **Préparation de la release (`patch_release`) :** audit des licences livrées, notices de Qt
+  ajoutées aux paquets, matrice de validation et résumé de validation de la release à jour.
+- **P1 :** les blancs, les noirs et la courbe de `6V1A0032` diffèrent de la référence de 40 niveaux
+  sur 65 535 au plus, et de 0 au 95e centile : l'écart est invisible. L'utilisateur les juge conformes
+  le 7 décembre ([réponses v002](../validation/raw/p1-o6-revue-utilisateur-v002-20261207T122639Z.json)). Les deux piles du 60D seront jugées avec la
+  nouvelle rafale.
+
 Ces lots ne remplacent pas les autres jalons (section 8) : la distribution,
 la couleur et la recette photographique avancent en parallèle quand ils ne
 dépendent pas d'un lot prioritaire.
@@ -144,10 +155,9 @@ boîtier. Une case marquée **à décider** attend le choix de l'utilisateur.
 | [#77](https://github.com/KimntexX/IPR/issues/77) Cadenceur (P3) | — (arrêté pour la v1 le 5 décembre) | — | Sortir les 36 réglages, ce qui change le contrat QML |
 | [#78](https://github.com/KimntexX/IPR/issues/78) Multiplicateurs | — (aucun chez l'utilisateur) | Détecter le couple, prendre son profil ou aucun, le mesurer avec l'assistant | — |
 
-Plusieurs issues portent encore des cases déjà livrées, à cocher lors de
-leur prochaine mise à jour : #28 (zone qui suit la géométrie, clic sur un
-objet), #32 (boîtiers non qualifiés ouverts par l'estimateur), #38
-(Adobe Standard retiré le 15 novembre) et #41 (choix au clic livré par B6).
+Les cases déjà livrées de #28, #32, #33, #37, #38 et #41 sont cochées depuis
+le 7 décembre 2026 ; #33 et #37 portent chacune leur dernier bloquant (essai sur
+un Windows vierge, contrôle de l'anglais).
 
 ## 5. Autres points à suivre
 
@@ -161,6 +171,11 @@ objet), #32 (boîtiers non qualifiés ouverts par l'estimateur), #38
   | `patch_neural_restoration` (`551b319`) | Entraînement, export et qualification du U-Net bêta | Conserver comme branche de recherche. Reprendre les jeux de références, le chargeur de poids et les méthodes d'évaluation pour le pilote netteté selon les besoins. |
   | `patch_raw_bench` (`8ec381f`) | Comparaisons RAW, bruit et chrominance autour du DCP, essais après séparation de LibRaw | Conserver comme archive d'études. Porter vers `dev` les bancs individuels quand une nouvelle qualification exige de les rejouer et conserver le lien avec leurs preuves historiques. |
   | `patch_cfa_path_bench` (`473a1a1`, locale) | Comparateur classique de l'étude neuronale, un commit qui dépend encore de `cv::Mat` | Conserver locale. Porter ce comparateur sur `ipr::Image` seulement si une qualification compare de nouveau les deux chemins à partir du même signal CFA. |
+  | `patch_profile_search_cancel` (`2e6e016`, locale) | Recherche des profils annulable | Déjà dans `dev` sous un autre commit (`a1f7042`) : **archivée** le 7 décembre 2026, décision de l'utilisateur. |
+  | `patch_lens_fill` (`1e83909`, locale) | Agrandissement après une correction en coussinet | Remplacé dans `dev` par l'AutoScale des profils (`e02365f`, #26) : **archivée** le 7 décembre 2026, décision de l'utilisateur. |
+  | `patch_stack_bayer_drizzle` (`580bee8`, locale) | Essai de drizzle Bayer | Abandonné le 4 décembre 2026, aucun gain de définition (#76) : **archivée** le 7 décembre 2026, décision de l'utilisateur. |
+  | `patch_embedded_lens_profile` (`03e940f`, locale) | Évaluation de la distorsion enregistrée par le boîtier et de Lensfun, preuves JSON | À intégrer avec #45, ses preuves restant la mémoire de l'étude. |
+  | `patch_lens_assistant` (locale) | Assistant de mesure d'objectif | Attend les prises du Sigma 70-200 et l'essai de l'utilisateur (#26). |
 
 - **Empreintes `.sha256` des paquets Windows.** Corrigé le 5 décembre 2026 : `write_checksum` dans
   [ci.py](../../scripts/ci.py) les écrit avec une fin de ligne LF sur toutes les plateformes. Cela vaut pour les
@@ -443,13 +458,15 @@ contrôle de l'utilisateur.
 
 | Sujet | Utilisateur | Codex | Claude |
 | --- | --- | --- | --- |
-| HDR (#42) | Séries à fort contraste, à main levée et avec sujet mobile, sur le R6 Mark III et le 60D | Audit `iprHdrAudit`, tolérance des fantômes | Corrections du moteur |
+| HDR (#42) | Après la v1 (décision du 3 décembre) : séries à fort contraste, à main levée et avec sujet mobile | Audit `iprHdrAudit`, tolérance des fantômes | Corrections du moteur |
 | Empilement (#23) | Série du 60D | Audit | Fait : disque plein pendant l'écriture |
 | Panorama (#25) | Vrai panorama vertical, série plein format du R6 Mark III | Audits | Corrections |
-| Objectifs (#26) | Export Lightroom avec profil d'objectif, série plein format | Mesure de l'écart | Corrections |
-| Bruit (#14) | Décision de la cible | Planches IPR contre Lightroom, deux parcours | — |
-| Débruitage IA (#32) | Revue des planches | Planches sur des scènes inédites du 60D et du R6 Mark III | — |
-| Retouche (#28) | Revue | Fait : cas de la grille sur les deux boîtiers | Fait : écart entre aperçu et export |
-| Socle (#21) | — | Parité du chemin d'aperçu de l'application | Migration des recettes réelles, actifs `.ipr-data` |
-| Géométrie (#22, #30) | Grille d'alignement, avis sur les propositions | — | — |
-| Installateur (#33) | Une machine Windows vierge (Windows Famille n'a ni Sandbox ni Hyper-V) | — | Procédure et essai |
+| Objectifs (#26) | Prises du Sigma 70-200 pour l'assistant, photo détaillée jusque dans les coins | Mesure de l'écart | Assistant d'objectif (`patch_lens_assistant`) |
+| Bruit (#14) | Fait : IPR garde sa propre réponse (5 décembre) | Planches IPR contre Lightroom, deux parcours | — |
+| Qualification du bruit (#34) | Séance indépendante selon le protocole | Relecture du rapport | — |
+| Débruitage IA (#32) | Fait : réseau préféré sur 5 scènes inédites sur 7 (5 décembre) | Planches sur des scènes inédites du 60D et du R6 Mark III | — |
+| Retouche (#28) | Revue d'une ligne, d'un contour fin et d'une grande zone | Fait : cas de la grille sur les deux boîtiers | Fait : écart entre aperçu et export |
+| Socle (#21) | — | Fait (3 décembre) | Fait (3 décembre) |
+| Géométrie (#22, #30) | Fait : grille et propositions acceptées (3 décembre) | — | — |
+| Langues (#37) | Contrôle de toute l'application en anglais | — | Corrections |
+| Installateur (#33) | Une machine Windows vierge : machine virtuelle VMware (Windows Famille n'a ni Sandbox ni Hyper-V) | — | Procédure et essai |

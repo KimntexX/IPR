@@ -1,74 +1,73 @@
-# Third-party licences and IPR licence options
-
-This directory contains licence texts and a working inventory of the third-party
-components currently used or considered by IPR. It is not a substitute for the
-licence notices supplied with the exact binaries distributed in a release.
-
-## Component inventory
-
-| Component | IPR use | Licence / distribution notes |
-|---|---|---|
-| Qt 6 (`Core`, `Gui`, `Quick`, `Concurrent`, QML modules) | Application framework | Qt Community Edition components are offered under LGPLv3, GPLv3, or a commercial Qt licence, subject to the module-specific terms. IPR uses Qt under the applicable LGPL option. A distributor must provide required notices and source for LGPL-covered Qt modifications, permit replacement/relinking of the LGPL library, and meet the other LGPL conditions. Verify each module and the exact Qt build before release. |
-| OpenCV | Historical image-processing dependency through v0.7.122-beta. Some separate Python research tools still use it. | Apache License 2.0 for the historical OpenCV distributions. Consult the notices for the exact programs and versions distributed. |
-| LibRaw | Optional CR2/CR3 and other RAW decoding | Upstream offers the library under LGPL-2.1-or-later or CDDL-1.0. The exact selected licence and any separately licensed files depend on the source/package used to build and distribute IPR. Record that choice and retain its notices. |
-| LibTIFF, libjpeg-turbo, zlib, XZ Utils (liblzma), Little CMS, JasPer, libspng | TIFF export and the libraries LibRaw and LibTIFF load | LibTIFF licence (BSD-like); IJG, BSD-3-Clause and zlib; zlib; 0BSD; MIT; JasPer licence 2.0; BSD-2-Clause. The packages copy each vcpkg `copyright` file here as `vcpkg-<name>.txt`. |
-| ONNX Runtime and DirectML (Windows) | Neural denoising and object detection | ONNX Runtime: MIT, with its `ThirdPartyNotices.txt`; DirectML: Microsoft DirectML licence, redistributable with the application. Texts in `onnxruntime/` and `directml/`. |
-| Object detection model `sam21-tiny-ipr` | Click selection (B6), fine-tuned from SAM 2.1 tiny | SAM 2.1 weights by Meta under Apache-2.0 (`Apache-2.0.txt`); the fine-tuning is IPR's own. |
-| Neural denoising model `ipr-neural-denoise` | Neural denoising | Trained by the IPR project; distributed under IPR's licence. |
-| Lensfun lens database | Lens profiles, downloaded on the user's request, not delivered | CC BY-SA 3.0, credited in the preferences. |
-| IPR camera-profile engine | DCP camera rendering and limited LCP radial-distortion processing | Implemented in IPR source without copying or linking a third-party DCP/LCP engine. Adobe profile files remain separate user-supplied data; check the profile vendor's terms before redistributing them. |
-| Adobe DNG SDK | Considered for DCP camera-profile support | Adobe DNG SDK License Agreement (included here) is a custom, non-OSI-approved licence, not an open-source licence. It grants broad use and redistribution rights but includes restrictions/notices, an “AS IS” disclaimer, and an indemnification obligation for distribution in a commercial product. Do not describe a build that includes this SDK as consisting exclusively of open-source components. |
-
-## Current project licensing status
+# Third-party licences
 
 IPR's own code is licensed under the **GNU Affero General Public License,
 version 3 or later** (AGPL-3.0-or-later), chosen by the copyright holder on
-1 November 2026; the text is the top-level [`LICENSE`](../LICENSE), installed
-as `IPR-AGPL-3.0.txt` beside these notices. The dependencies keep their own
-licences. IPR uses the LGPL-3.0 option for Qt and the **LGPL-2.1-or-later** option for LibRaw
-— its CDDL-1.0 option is not compatible with the AGPL and is not used.
+1 November 2026. The text is the top-level [`LICENSE`](../LICENSE), installed
+as `IPR-AGPL-3.0.txt` beside these notices. Each dependency keeps its own
+licence.
 
-The DNG SDK is not currently integrated into the production build. A future
-integration must remain an explicit, optional dependency and preserve Adobe's
-licence notice. The SDK's custom terms require a separate compatibility review
-before combining it with an IPR release under LGPL, GPL, or another OSI licence.
+This folder holds the licence texts, and this inventory of what an IPR package
+ships. The packages add the notices of the exact binaries they carry:
+`vcpkg-<name>.txt` for the libraries built by vcpkg, `Qt/` for Qt, and
+`onnxruntime/` and `directml/` for the AI runtime.
 
-## Choosing a licence for IPR
+## What a package ships
 
-| Licence | Main advantage | Main trade-off | Fit for IPR |
+Audited on 7 December 2026, against the Windows standalone package of
+`v0.9.154-beta` and a package built from `dev`.
+
+Until this audit the Windows packages also carried Qt PDF and Qt Quick 3D,
+brought by plugins IPR never loads (`qpdf`, the QML debugger); the deployment
+now leaves them out (`cmake/Deployment.cmake`).
+
+| Component | IPR use | Licence | Notice in the package |
 |---|---|---|---|
-| LGPL-3.0-or-later | Keeps modifications to IPR available under copyleft while permitting proprietary applications to use the library under the LGPL conditions. | Distribution of a combined application still requires careful compliance: notices, relinking/replacement rights, and disclosure of modifications to LGPL-covered components. It does not itself make a custom-licensed dependency open source. | A reasonable choice if the intent is to encourage a shared editor while allowing commercial use, after checking Qt and optional SDK compatibility. |
-| LGPL-2.1-or-later | Similar library-level copyleft with a version choice that can ease use with older ecosystems. | Older terms have less explicit installation/relinking language than LGPLv3; Apache-2.0 combinations need a version-specific compatibility review. | Possible, but LGPL-3.0-or-later is generally clearer for a new Qt 6 project. |
-| GPL-3.0-or-later | Strong copyleft: distributed derivatives of IPR generally need to remain under GPL-compatible terms. | Less suitable if proprietary extensions or closed integrations are intended. Additional proprietary SDK terms can create a serious compatibility question. | Suitable only if the goal is to require downstream distributed editor derivatives to remain free software. |
-| MIT | Very simple permissive terms; broad reuse with minimal conditions. | Does not require downstream modifications to stay open, and has no express patent grant comparable to Apache-2.0. | Good when maximum reuse is more important than copyleft. |
-| Apache-2.0 | Permissive, with explicit patent grants and patent-litigation termination terms. | More notice and patent language than MIT; does not require downstream source publication. | A strong permissive alternative for an application/library where patent clarity is desired. |
+| Qt 6: Core, Gui, Network, Concurrent, Qml, Quick, Quick Controls, Quick Dialogs, Quick Effects, Quick Layouts, Quick Shapes, Svg, OpenGL, Labs Folder List Model, with their plugins | Application framework | LGPL-3.0 option of Qt, used as shared libraries the user can replace | `LGPL-3.0.txt`, `GPL-3.0.txt`; `Qt/THIRD-PARTY-NOTICES.txt` lists the components bundled in Qt (PCRE2, zlib, libpng, libjpeg, FreeType, HarfBuzz, Unicode data and others) with their licences and copyrights; the SPDX documents (`Qt/*.spdx.json`) come from the Qt build |
+| `opengl32sw.dll` (Windows) | Software OpenGL when no graphics driver works, deployed by Qt | Mesa llvmpipe, MIT, built and distributed by The Qt Company | — (not in Qt's SBOM: see below) |
+| `D3Dcompiler_47.dll` (Windows) | Shader compiler for Qt's Direct3D renderer, deployed by Qt | Microsoft redistributable of the Windows SDK | — |
+| Visual C++ runtime 14.4x (Windows): `msvcp140*.dll`, `vcruntime140*.dll`, `concrt140.dll`, `vccorlib140.dll` | C and C++ runtime that IPR, Qt and ONNX Runtime import; Windows does not ship it, so the DLLs sit beside `appIPR.exe` | Microsoft "Distributable Code" of Visual Studio, copied from the compiler's redistributable folder (app-local deployment) | — |
+| LibRaw | RAW decoding as a fallback, beside IPR's own decoders | LGPL-2.1 option of LibRaw (its CDDL-1.0 option is not compatible with the AGPL and is not used) | `LibRaw-LGPL-2.1.txt`, `vcpkg-libraw.txt` |
+| LibTIFF, libjpeg-turbo, zlib, XZ Utils (liblzma), Little CMS, JasPer, libspng | TIFF export and the libraries LibRaw and LibTIFF load | LibTIFF licence (BSD-like); IJG, BSD-3-Clause and zlib; zlib; 0BSD; MIT; JasPer licence 2.0; BSD-2-Clause | `vcpkg-<name>.txt` on Windows; the Debian `copyright` files on Linux |
+| ONNX Runtime 1.23.0 (Windows) | Neural denoising and click selection | MIT, with its third-party notices | `onnxruntime/LICENSE`, `onnxruntime/ThirdPartyNotices.txt` |
+| DirectML 1.15.4 (Windows) | GPU for the neural models | Microsoft DirectML licence, redistributable with an application | `directml/LICENSE.txt`, `directml/LICENSE-CODE.txt` |
+| Model `ipr-neural-denoise-final-beta1-step150000` | Neural denoising | IPR's own model, trained on Canon RAW photographs of the project's author; distributed under IPR's licence | `IPR-AGPL-3.0.txt` |
+| Model `sam21-tiny-ipr-2718-step8192` | Click selection (B6) | SAM 2.1 tiny weights by Meta under Apache-2.0, fine-tuned by IPR on the author's photographs | `Apache-2.0.txt` |
+| IPR camera styles (`profiles/dcp/* IPR *.dcp`: Neutral, Standard, Vivid of the EOS 60D and R6 Mark III) | Camera rendering without third-party profiles | IPR's own data, built by `scripts/build_ipr_profiles.py` without Adobe data; IPR's licence | `IPR-AGPL-3.0.txt` |
 
-### Practical recommendation
+Not shipped, and so without a notice in the package:
 
-For the stated goal—an open-source Qt photo editor whose improvements remain
-available while allowing commercial use—**LGPL-3.0-or-later** is a reasonable
-starting point for IPR's own code. Keep the DNG SDK optional and separately
-licensed; do not bundle it in an LGPL-only distribution until a qualified
-licensing review confirms the intended combination and release obligations.
-If the DNG SDK is mandatory in every build, resolve that licensing issue before
-declaring an OSI-approved project licence.
+- **Adobe profiles** (DCP, LCP): read where Adobe software installed them on
+  the user's machine, never copied into a package (`assert_public` in
+  `scripts/ci.py` refuses them).
+- **Lensfun lens database**: downloaded at the user's request, CC BY-SA 3.0,
+  credited in the preferences.
+- **OpenCV**: an engine dependency until `v0.7.122-beta`; only some separate
+  Python research tools still use it.
+- **Adobe DNG SDK**: never integrated. Its agreement is kept here
+  (`ADOBE-DNG-SDK.txt`) for the record of that study; it is a custom licence,
+  not an open-source one, and would need its own review before any integration.
+  The packages leave it out, as they leave out `CDDL-1.0.txt`.
 
-These notes are technical project guidance, not legal advice. The copyright
-holders should review the exact Qt modules, LibRaw package, build/link mode,
-redistribution method, and Adobe SDK terms with counsel before a public or
-commercial release.
+## Remaining points
+
+- The packages are not signed yet (Authenticode, issue #33).
+- `opengl32sw.dll`, `D3Dcompiler_47.dll` and the Visual C++ runtime have no notice
+  in the package yet: add Mesa's MIT notice and Microsoft's redistribution terms,
+  or stop deploying them. App-local runtime DLLs are not updated by Windows Update:
+  a new IPR package brings the newer runtime.
+- The macOS packages (issue #20) take their Qt from Homebrew and do not copy
+  its notices yet.
+- These notes are technical project guidance, not legal advice.
 
 ## Primary sources
 
-- Qt licensing: <https://www.qt.io/licensing/open-source-lgpl-obligations>
-- Qt module licences: <https://doc.qt.io/qt-6/licensing.html>
-- OpenCV licence: <https://github.com/opencv/opencv/blob/4.x/LICENSE>
+- Qt licensing: <https://doc.qt.io/qt-6/licensing.html>
+- Qt LGPL obligations: <https://www.qt.io/licensing/open-source-lgpl-obligations>
 - LibRaw licence choices: <https://github.com/LibRaw/LibRaw/blob/master/COPYRIGHT>
-- LibRaw LGPL text: <https://github.com/LibRaw/LibRaw/blob/master/LICENSE.LGPL>
-- LibRaw CDDL text: <https://github.com/LibRaw/LibRaw/blob/master/LICENSE.CDDL>
+- ONNX Runtime licence: <https://github.com/microsoft/onnxruntime/blob/main/LICENSE>
+- DirectML licence: <https://www.nuget.org/packages/Microsoft.AI.DirectML/>
+- Visual C++ redistribution: <https://learn.microsoft.com/cpp/windows/redistributing-visual-cpp-files>
+- SAM 2 licence: <https://github.com/facebookresearch/sam2#license>
 - Adobe DNG SDK: <https://www.adobe.com/go/dng_sdk>
-- GNU LGPL 2.1: <https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html>
-- GNU LGPL 3: <https://www.gnu.org/licenses/lgpl-3.0.html>
-- GNU GPL 3: <https://www.gnu.org/licenses/gpl-3.0.html>
-- MIT licence: <https://opensource.org/license/mit>
-- Apache 2.0 licence: <https://www.apache.org/licenses/LICENSE-2.0>
+- GNU licences: <https://www.gnu.org/licenses/>
+- SPDX licence list: <https://spdx.org/licenses/>
