@@ -39,6 +39,8 @@
 
 #include <QColor>
 #include <QFutureWatcher>
+
+class QTemporaryDir;
 #include <QHash>
 #include <QImage>
 #include <QTimer>
@@ -398,8 +400,13 @@ public:
     }
     Q_INVOKABLE void exportImage(const QUrl &target, const QString &format,
                                  int quality);
+    bool exportPhotoForDestination(const QString &target, int quality,
+                                   const std::shared_ptr<QTemporaryDir> &directory);
+    bool exportSelectionFileForDestination(const QString &file, int quality,
+                                            const std::shared_ptr<QTemporaryDir> &directory);
 
 signals:
+    void destinationExported(const QString &path, const QString &error);
     void rawDevelopmentChanged();
     void folderChanged();
     void previewChanged();
@@ -601,6 +608,12 @@ private:
     QTimer m_renderDebounce;
     QTimer m_sidecarDebounce;
     QFutureWatcher<RenderChain::Preview> m_renderWatcher;
+    bool startPhotoExport(const QUrl &target, const QString &format, int quality,
+                          std::shared_ptr<QTemporaryDir> directory = {});
+    bool startBatchExport(const QStringList &files, const QUrl &folder, const QString &format, int quality,
+                          std::shared_ptr<QTemporaryDir> directory = {});
+    bool m_destinationPhotoExport = false;
+    bool m_destinationBatchExport = false;
     QFutureWatcher<ExportResult> m_exportWatcher;
     using BatchResult = ExportService::BatchResult;
     // Decodes a selected file with its saved recipe, for a batch export.

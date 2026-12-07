@@ -116,8 +116,10 @@ BatchResult exportFiles(Tasks::Context &context, const QStringList &files, const
         const Result written = loaded.image.isNull()
             ? Result{false, loaded.error}
             : writeImage(loaded.image, settings, target, format, quality);
-        if (written.success) ++result.written;
-        else result.failed.append(QCoreApplication::translate("ExportService", "%1 (%2)").arg(name, written.message));
+        if (written.success) {
+            ++result.written;
+            result.writtenPaths.append(written.path);
+        } else result.failed.append(QCoreApplication::translate("ExportService", "%1 (%2)").arg(name, written.message));
         context.progress(index + 1, total);
     }
     return result;

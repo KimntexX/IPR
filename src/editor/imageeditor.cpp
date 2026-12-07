@@ -29,6 +29,7 @@
 #include <QDateTime>
 #include <QLocale>
 #include <QFileInfo>
+#include <QTemporaryDir>
 #include <QScopeGuard>
 
 #include "Image.h"
@@ -306,8 +307,11 @@ void ImageEditor::batchExported()
         : tr("Export par lot terminé : %n image(s) exportée(s).", nullptr, result.written));
     m_batchExportCancel.reset();
     m_batchExporting = false;
+    const bool destination = std::exchange(m_destinationBatchExport, false);
     emit batchExportChanged();
     if (!busy()) schedulePrefetch();
+    if (destination)
+        emit destinationExported(result.writtenPaths.value(0), result.failed.value(0));
 }
 
 // Reports the export of the open photo.
@@ -320,8 +324,11 @@ void ImageEditor::exported()
         setStatusMessage(result.message);
     else
         reportError(result.message);
+    const bool destination = std::exchange(m_destinationPhotoExport, false);
     refreshBusyState();
     if (!busy()) schedulePrefetch();
+    if (destination)
+        emit destinationExported(result.success ? result.path : QString{}, result.success ? QString{} : result.message);
 }
 
 // Opens a queued photo instead, drops a superseded result, or applies it.
@@ -952,26 +959,40 @@ void ImageEditor::finishBatch(const BatchResult &result, const QString &done)
 
 void ImageEditor::exportSelection(const QUrl &folder, const QString &format, int quality)
 {
+    QStringList files(m_selectedImageKeys.cbegin(), m_selectedImageKeys.cend());
+    files.sort();
+    startBatchExport(files, folder, format, quality);
+}
+
+bool ImageEditor::exportSelectionFileForDestination(const QString &file, int quality,
+                                                     const std::shared_ptr<QTemporaryDir> &directory)
+{
+    return directory && directory->isValid()
+        && startBatchExport({file}, QUrl::fromLocalFile(directory->path()), QStringLiteral("JPEG"), quality, directory);
+}
+
+bool ImageEditor::startBatchExport(const QStringList &files, const QUrl &folder, const QString &format, int quality,
+                                   std::shared_ptr<QTemporaryDir> directory)
+{
     const QString folderPath = ImageExporter::localPath(folder);
-    if (m_selectedImageKeys.isEmpty() || folderPath.isEmpty() || !QFileInfo(folderPath).isDir()) {
+    if (files.isEmpty() || folderPath.isEmpty() || !QFileInfo(folderPath).isDir()) {
         reportError(tr("Choisissez un dossier local pour l'export par lot."));
-        return;
+        return false;
     }
     if (!ImageExporter::supports(format)) {
         reportError(tr("Format d'export non pris en charge : %1").arg(format));
-        return;
+        return false;
     }
     if (batchExporting() || batchApplying() || m_exportWatcher.isRunning()) {
         reportError(tr("Attendez la fin de l’export en cours."));
-        return;
+        return false;
     }
     // Each image is exported with its saved recipe: the open one's must be on disk.
-    if (hasImage() && m_selectedImageKeys.contains(currentFileKey())) {
+    if (hasImage() && files.contains(currentFileKey())) {
         m_sidecarDebounce.stop();
         saveCurrentSidecar();
     }
-    QStringList files(m_selectedImageKeys.cbegin(), m_selectedImageKeys.cend());
-    files.sort();
+    m_destinationBatchExport = bool(directory);
     m_batchExportDone = 0;
     m_batchExportTotal = int(files.size());
     m_batchExportCancel = std::make_shared<std::atomic_bool>(false);
@@ -980,12 +1001,15 @@ void ImageEditor::exportSelection(const QUrl &folder, const QString &format, int
     m_batchExportWatcher.setFuture(m_tasks.submit<BatchResult>(
         QStringLiteral("batchExport"), Tasks::Priority::Foreground,
         [files, folderPath, format = ImageExporter::normalizedFormat(format), quality,
-         resources = m_taskResources, cancel = m_batchExportCancel, decode = batchDecoder()](Tasks::Context &context) {
+         resources = m_taskResources, cancel = m_batchExportCancel, decode = batchDecoder(),
+         directory = std::move(directory)](Tasks::Context &context) {
+            Q_UNUSED(directory); // A temporary export owns its directory until the encoder finishes.
             return ExportService::exportFiles(context, files, folderPath, format, quality, &resources->cache, cancel,
                                               decode);
         }).future);
     m_batchExporting = true;
     emit batchExportChanged();
+    return true;
 }
 
 void ImageEditor::cancelBatchExport()
@@ -1736,23 +1760,37 @@ void ImageEditor::resetAdjustments()
 
 void ImageEditor::exportImage(const QUrl &target, const QString &format, int quality)
 {
+    startPhotoExport(target, format, quality);
+}
+
+bool ImageEditor::exportPhotoForDestination(const QString &target, int quality,
+                                            const std::shared_ptr<QTemporaryDir> &directory)
+{
+    return directory && directory->isValid()
+        && startPhotoExport(QUrl::fromLocalFile(target), QStringLiteral("JPEG"), quality, directory);
+}
+
+bool ImageEditor::startPhotoExport(const QUrl &target, const QString &format, int quality,
+                                   std::shared_ptr<QTemporaryDir> directory)
+{
     if (m_loadWatcher.isRunning()) {
         reportError(tr("Attendez la fin du développement RAW avant l'export."));
-        return;
+        return false;
     }
     if (m_original.isNull()) {
         reportError(tr("Ouvrez une image avant de l'exporter."));
-        return;
+        return false;
     }
     const QString targetPath = ImageExporter::localPath(target);
     if (targetPath.isEmpty()) {
         reportError(tr("Choisissez une destination accessible sur cet ordinateur."));
-        return;
+        return false;
     }
     if (m_exportWatcher.isRunning() || batchExporting()) {
         reportError(tr("Attendez la fin de l’export en cours."));
-        return;
+        return false;
     }
+    m_destinationPhotoExport = bool(directory);
 
     // Shared with the task, read only: std::function copies what it captures.
     const auto source = std::make_shared<const ColorPipeline::WorkingImage>(ColorPipeline::sharedCopy(m_original));
@@ -1778,13 +1816,15 @@ void ImageEditor::exportImage(const QUrl &target, const QString &format, int qua
     m_exportWatcher.setFuture(m_tasks.submit<ExportResult>(
         QStringLiteral("export"), Tasks::Priority::Foreground,
         [source, settings, fileName, format, quality, resources = m_taskResources, rebuild, sourceFile,
-         decodeMaster](Tasks::Context &) {
+         decodeMaster, directory = std::move(directory)](Tasks::Context &) {
+            Q_UNUSED(directory);
             const quint64 peak = rebuild ? SystemMemory::estimateDecodePeak(sourceFile)
                                          : SystemMemory::estimateProcessingPeak(
                                                quint64(source->linearRgba.width()) * quint64(source->linearRgba.height()));
             return ExportService::exportImage(*source, settings, fileName, format, quality, &resources->cache, peak,
                                               decodeMaster, sourceFile);
         }).future);
+    return true;
 }
 
 double ImageEditor::detailRatio() const
