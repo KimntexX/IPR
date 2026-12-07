@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-11-18T22:12:09.813743+00:00",
+  "architecture": "prompted-convolutional-encoder-decoder-v001",
+  "initialization": "Random from scratch, PyTorch default Conv2d initialization, seed 1729",
+  "parameters": 1765969,
+  "channels": [
+    24,
+    48,
+    96,
+    192
+  ],
+  "input_domain": "oriented RGB sRGB encoded [0,1], separate positive/negative Gaussian maps",
+  "output_domain": "one binary mask logits, not a semantic label or calibrated confidence",
+  "prototype_limit": "Single mask; no high-resolution crop refinement or multimask yet",
+  "loss": {
+    "bce_weight": 0.5,
+    "soft_dice_weight": 0.5,
+    "ignore_label": 128,
+    "all_unknown_batch": "refused"
+  },
+  "smoke_test": {
+    "shape": [
+      1,
+      3,
+      512,
+      512
+    ],
+    "encode_seconds_single_run": 0.05667880002874881,
+    "decode_seconds_single_run": 0.18999189999885857,
+    "cached_features_bytes": 47185920,
+    "finite": true,
+    "prompt_changes_output": true,
+    "timing_qualified": false
+  },
+  "precision": "float32",
+  "device": "cpu",
+  "threads": 4,
+  "torch": "2.9.1+cpu",
+  "python_files_sha256": {
+    "prompted_conv_segmenter.py": "3b468664b25e0e220832427f937716d5285508ffae000466760b3adac1120b19",
+    "test_prompted_conv_segmenter.py": "33a2b2b46ebc7c9cac3c648b33df8865e2ce914d8d95840b426d6c05d16cf4f8"
+  },
+  "tests": {
+    "module_tests": 5,
+    "all_passed": true
+  },
+  "training_started": false,
+  "user_pixels_opened": false,
+  "reserve_opened": false,
+  "weights_downloaded": false,
+  "process_peak_wset_bytes": 601366528,
+  "limits": [
+    "Untrained architecture preparation, no quality evidence",
+    "Forward timing is one synthetic pass, not an inference benchmark",
+    "Existing reviewed references still cover a single training capture",
+    "Source and session split audits remain required before learning"
+  ]
+}

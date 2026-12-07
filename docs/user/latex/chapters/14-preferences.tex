@@ -1,7 +1,9 @@
 \chapter{Préférences et disposition}
 \section{Ouvrir les préférences}
-Utiliser le menu \emph{Préférences} ou \touche{Ctrl + virgule}. Les trois onglets
-sont \emph{Interface}, \emph{Apparence} et \emph{Avancé · RAW}.
+Dans le menu \emph{Préférences}, choisir \emph{Préférences…}
+ou utiliser \touche{Ctrl + virgule} avec le raccourci par défaut.
+Les onglets sont \emph{Interface}, \emph{Apparence}, \emph{Avancé · RAW}
+et \emph{Raccourcis}.
 Les préférences d’interface sont distinctes des retouches de chaque photo.
 
 \section{Interface}
@@ -14,6 +16,27 @@ redimensionner Informations (210--300 px) et Réglages. Celle au-dessus du ruban
 ajuste sa hauteur (100--260 px). Glisser à la souris, ou donner le focus à
 la poignée et utiliser les flèches au pas de 10 px. Un double-clic restaure
 la taille usuelle. Les dimensions sont mémorisées dans l’INI.
+
+\section{Langue et aide au survol}
+Dans l’onglet \emph{Interface}, la liste \emph{Langue} permet de choisir
+le français, l’anglais ou la langue de l’ordinateur. IPR utilise l’anglais
+si la langue de l’ordinateur ne correspond à aucune langue disponible.
+Le changement s’applique immédiatement à l’interface. Les messages et
+nombres déjà affichés sont retraduits à leur prochaine mise à jour.
+
+L’aide des commandes est activée par défaut. Laisser le pointeur immobile
+deux secondes sur un bouton, un curseur ou une case pour lire son rôle.
+Déplacer le pointeur ferme l’aide. Les valeurs d’un histogramme ou les
+informations de traitement peuvent s’afficher directement au survol.
+
+Pour désactiver les infobulles d’aide, décocher \emph{Afficher l’aide des
+commandes après 2 secondes de survol} dans l’onglet \emph{Interface}.
+Pour la qualification du bruit, utiliser la commande séparée du menu
+\emph{Préférences} (section~\ref{sect:qualifier-bruit}).
+
+\section{Objectifs}
+L’onglet \emph{Objectifs} choisit la source des corrections optiques et installe
+les bases qui manquent (section~\ref{sect:source-objectifs}).
 
 \section{Apparence}
 Les palettes proposées sont Bordeaux, Blanc cassé, Noir mat, Bleu marine et
@@ -33,6 +56,17 @@ mais n’efface pas automatiquement tous les choix de développement RAW.
 La réinitialisation générale est également accessible avec
 \touche{Ctrl + Maj + R} et demande confirmation avant d’agir sur la photo ouverte.
 
+\section{Personnaliser les raccourcis}
+\label{sect:preferences-raccourcis}
+Dans \emph{Raccourcis}, cliquer sur la combinaison d’une commande, puis
+taper les touches voulues. \touche{Échap} annule la saisie. Si la
+combinaison est déjà attribuée, IPR indique la commande qui la possède.
+
+Le bouton en croix efface le raccourci de la commande. La flèche de
+réinitialisation reprend sa valeur d’origine si elle est disponible. Les
+changements sont enregistrés dans les préférences. L’aide-mémoire du
+chapitre~\ref{chap:raccourcis} donne les valeurs par défaut.
+
 \section{Persistance et état des réglages}
 Les sections dépliées, dimensions, couleurs et certains choix d’interface
 sont mémorisés. Le chemin du fichier INI apparaît dans les préférences.
@@ -42,4 +76,11 @@ Un nom de contrôle numérique en gras et un point sur sa section indiquent
 une différence par rapport à sa valeur de réinitialisation. Ce repère ne
 couvre pas encore toutes les courbes, cases et recettes ; ce n’est pas
 un indicateur exhaustif de fichier enregistré ou non enregistré.
-Les mémos explicatifs au survol prolongé restent prévus pour la phase bêta.
+
+\section{Aide et à propos}
+Le menu \emph{Aide} propose \emph{Signaler un problème…}, qui ouvre le
+formulaire du site d’IPR dans la langue de l’interface, et \emph{À propos
+d’IPR…}. Cette fenêtre donne la version, à citer dans un signalement, la
+licence d’IPR (GNU AGPL, version 3 ou ultérieure) et la liste des composants
+livrés avec leurs licences. \emph{Lire les licences…} affiche les textes
+installés avec le programme ; une copie de développement n’en a pas.

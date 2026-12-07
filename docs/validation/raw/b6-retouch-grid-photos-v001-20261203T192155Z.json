@@ -1,0 +1,522 @@
+{
+  "schema_version": 1,
+  "data_version": 1,
+  "campaign_id": "b6-retouch-grid-photos-v001-20261203T192155Z",
+  "measured_at_utc": "2026-12-03T19:24:00.240584+00:00",
+  "tested_engine": "8bfd6ac",
+  "model_id": "sam21-tiny-ipr-2718-step8192",
+  "provider_policy": "segmentation service default",
+  "tool_sha256": "d2f0fa699316f3d057b04c3cd330c32e5a88d326079b079d8c090c9cc5cfdf1d",
+  "script_sha256": "e366b463eaf280b50375293515be2028f981d420e1b633f93aa8fc8144c49590",
+  "model_sha256": {
+    "encoder": "26fb3eb4065549cc0021e5294bb32c87145ee8ab80ee8975db695159d1278973",
+    "decoder": "d5bb02911ec748871774e02f9e2f364766a757c37cb47ee1312e304817a500b9"
+  },
+  "method": "B3/B6 in ImageEditor. Identical 768px crops from real neutral photographs with controlled overlays. The line under its occluder is a known test pattern. The TIFF, RAW and backgrounds are never edited. These crops stay below the 2048px export search threshold.",
+  "photos": {
+    "IMG_3135": {
+      "camera": "EOS 60D",
+      "raw_sha256": "7bf4440bcdafc359762d0db40e92dcbf1948886b6aa3ca250cecb96496309165",
+      "neutral_tiff_sha256": "157b9e5008f1c468a357b116571328dcdadf13d069a9e0fabe6f3470c8410e26",
+      "crop_xywh": [
+        2933,
+        1344,
+        768,
+        768
+      ]
+    },
+    "6V1A9539": {
+      "camera": "EOS R6 Mark III",
+      "raw_sha256": "8f97ae28841779db992572f31e4de7482c9bd123eaa4bee79967a6be74d631bf",
+      "neutral_tiff_sha256": "f99d1ad1600f9cb998002d1071eddbac6bbaac79ab38266a890c50b5234d13d9",
+      "crop_xywh": [
+        3235,
+        2608,
+        768,
+        768
+      ]
+    }
+  },
+  "results": [
+    {
+      "assisted": {
+        "changedInsideTruth": 97,
+        "changedOutsideTruth": 136
+      },
+      "cancelUnchanged": true,
+      "case": "IMG_3135-dust",
+      "export": {
+        "changedInsideTruth": 97,
+        "changedOutsideTruth": 136
+      },
+      "exportVsPreview": {
+        "changedInsideTruth": 0,
+        "changedOutsideTruth": 0
+      },
+      "kind": "heal",
+      "manual": {
+        "changedInsideTruth": 97,
+        "changedOutsideTruth": 851
+      },
+      "maskIou": 0.8921568627450981,
+      "missingAssetReported": true,
+      "missingAssetUnchanged": true,
+      "previewRecipeUntouched": true,
+      "reopenIdentical": true,
+      "rotatedAssetUnchanged": true,
+      "rotationUndoIdentical": true,
+      "status": "rendered",
+      "against_clean_photo": {
+        "target_pixels": 97,
+        "target_mae_before": 57.096221923828125,
+        "target_mae_after": 7.381443500518799,
+        "target_residual_p95": 12.333333015441895,
+        "outside_mae_after": 0.0013401680625975132,
+        "outside_changed_over_two_levels": 106
+      },
+      "brush": 0.023,
+      "clicks": [
+        [
+          0.5136897001303781,
+          0.5136897001303781,
+          1
+        ]
+      ],
+      "source_sha256": "14217a66406a407dd99ba28388414fdaa6c28662a629893cc2cd99be99d02f5a",
+      "mask_truth_sha256": "9f4d63a281c2c808a2a3b517f75562c5a6c97072847f15429dd9c69f79ba0011"
+    },
+    {
+      "assisted": {
+        "changedInsideTruth": 4071,
+        "changedOutsideTruth": 728
+      },
+      "cancelUnchanged": true,
+      "case": "IMG_3135-crossing_line",
+      "export": {
+        "changedInsideTruth": 4071,
+        "changedOutsideTruth": 728
+      },
+      "exportVsPreview": {
+        "changedInsideTruth": 0,
+        "changedOutsideTruth": 0
+      },
+      "kind": "remove",
+      "manual": {
+        "changedInsideTruth": 4071,
+        "changedOutsideTruth": 13785
+      },
+      "maskIou": 0.9712615684364345,
+      "missingAssetReported": true,
+      "missingAssetUnchanged": true,
+      "previewRecipeUntouched": true,
+      "reopenIdentical": true,
+      "rotatedAssetUnchanged": true,
+      "rotationUndoIdentical": true,
+      "status": "rendered",
+      "against_clean_photo": {
+        "target_pixels": 4071,
+        "target_mae_before": 65.44264221191406,
+        "target_mae_after": 20.87439727783203,
+        "target_residual_p95": 88.0,
+        "outside_mae_after": 0.013596173375844955,
+        "outside_changed_over_two_levels": 630
+      },
+      "brush": 0.1,
+      "clicks": [
+        [
+          0.500651890482399,
+          0.500651890482399,
+          1
+        ]
+      ],
+      "source_sha256": "46e824f59dfaa9a66e7a36237772aae8a7a134ea9a9e7f5fd9edbad4f60d0451",
+      "mask_truth_sha256": "37294c2e528aac6ae9f744849667cbbe96900b751c3743fae297c409f89c0606"
+    },
+    {
+      "assisted": {
+        "changedInsideTruth": 1861,
+        "changedOutsideTruth": 1464
+      },
+      "cancelUnchanged": true,
+      "case": "IMG_3135-thin_boundary",
+      "export": {
+        "changedInsideTruth": 1861,
+        "changedOutsideTruth": 1464
+      },
+      "exportVsPreview": {
+        "changedInsideTruth": 0,
+        "changedOutsideTruth": 0
+      },
+      "kind": "heal",
+      "manual": {
+        "changedInsideTruth": 777,
+        "changedOutsideTruth": 4089
+      },
+      "maskIou": 0.9210126582278481,
+      "missingAssetReported": true,
+      "missingAssetUnchanged": true,
+      "previewRecipeUntouched": true,
+      "reopenIdentical": true,
+      "rotatedAssetUnchanged": true,
+      "rotationUndoIdentical": true,
+      "status": "rendered",
+      "against_clean_photo": {
+        "target_pixels": 1861,
+        "target_mae_before": 62.43793487548828,
+        "target_mae_after": 15.853841781616211,
+        "target_residual_p95": 40.33333206176758,
+        "outside_mae_after": 0.033904626965522766,
+        "outside_changed_over_two_levels": 1307
+      },
+      "brush": 0.052,
+      "clicks": [
+        [
+          0.5123859191655802,
+          0.49282920469361147,
+          1
+        ],
+        [
+          0.5149934810951761,
+          0.5097783572359843,
+          0
+        ]
+      ],
+      "source_sha256": "5295b1cccc1b8f0f6a966e4364ddb49aa37604e95f9fcd19503b21d1a1c010b3",
+      "mask_truth_sha256": "d26c71e9a36da7731b8e3e846cecaf2565ec8a1fb80ce168b89489f8d699b277"
+    },
+    {
+      "assisted": {
+        "changedInsideTruth": 5935,
+        "changedOutsideTruth": 554
+      },
+      "cancelUnchanged": true,
+      "case": "IMG_3135-edge_object",
+      "export": {
+        "changedInsideTruth": 5935,
+        "changedOutsideTruth": 554
+      },
+      "exportVsPreview": {
+        "changedInsideTruth": 0,
+        "changedOutsideTruth": 0
+      },
+      "kind": "remove",
+      "manual": {
+        "changedInsideTruth": 5935,
+        "changedOutsideTruth": 8426
+      },
+      "maskIou": 0.9897289105910085,
+      "missingAssetReported": true,
+      "missingAssetUnchanged": true,
+      "previewRecipeUntouched": true,
+      "reopenIdentical": true,
+      "rotatedAssetUnchanged": true,
+      "rotationUndoIdentical": true,
+      "status": "rendered",
+      "against_clean_photo": {
+        "target_pixels": 5935,
+        "target_mae_before": 67.7537841796875,
+        "target_mae_after": 7.625273704528809,
+        "target_residual_p95": 18.0,
+        "outside_mae_after": 0.00580532755702734,
+        "outside_changed_over_two_levels": 423
+      },
+      "brush": 0.115,
+      "clicks": [
+        [
+          0.01955671447196871,
+          0.590612777053455,
+          1
+        ]
+      ],
+      "source_sha256": "6c9e4503544afd20db1cde41e22f920477d8cfb6b724580866f11cf4bdd69c95",
+      "mask_truth_sha256": "c5a32438f0f9df5b405139c29f196862e978040525eaf17c0d9d55501d7730a3"
+    },
+    {
+      "assisted": {
+        "changedInsideTruth": 90621,
+        "changedOutsideTruth": 3501
+      },
+      "cancelUnchanged": true,
+      "case": "IMG_3135-large_object",
+      "export": {
+        "changedInsideTruth": 90621,
+        "changedOutsideTruth": 3501
+      },
+      "exportVsPreview": {
+        "changedInsideTruth": 0,
+        "changedOutsideTruth": 0
+      },
+      "kind": "remove",
+      "manual": {
+        "changedInsideTruth": 64734,
+        "changedOutsideTruth": 73
+      },
+      "maskIou": 0.99446711619056,
+      "missingAssetReported": true,
+      "missingAssetUnchanged": true,
+      "previewRecipeUntouched": true,
+      "reopenIdentical": true,
+      "rotatedAssetUnchanged": true,
+      "rotationUndoIdentical": true,
+      "status": "rendered",
+      "against_clean_photo": {
+        "target_pixels": 90621,
+        "target_mae_before": 62.8662223815918,
+        "target_mae_after": 13.887882232666016,
+        "target_residual_p95": 35.66666793823242,
+        "outside_mae_after": 0.06947608292102814,
+        "outside_changed_over_two_levels": 3031
+      },
+      "brush": 0.19,
+      "clicks": [
+        [
+          0.5280312907431551,
+          0.5371577574967406,
+          1
+        ]
+      ],
+      "source_sha256": "b47931996982d7d3d3914e8b18ef604e785e0c8186e7856f50c104ce4fbaa6ec",
+      "mask_truth_sha256": "137d09f7786149a434f13444a0b93c1e66909a0ab459fa73cc6b744fca830622"
+    },
+    {
+      "assisted": {
+        "changedInsideTruth": 97,
+        "changedOutsideTruth": 135
+      },
+      "cancelUnchanged": true,
+      "case": "6V1A9539-dust",
+      "export": {
+        "changedInsideTruth": 97,
+        "changedOutsideTruth": 135
+      },
+      "exportVsPreview": {
+        "changedInsideTruth": 0,
+        "changedOutsideTruth": 0
+      },
+      "kind": "heal",
+      "manual": {
+        "changedInsideTruth": 97,
+        "changedOutsideTruth": 845
+      },
+      "maskIou": 0.8921568627450981,
+      "missingAssetReported": true,
+      "missingAssetUnchanged": true,
+      "previewRecipeUntouched": true,
+      "reopenIdentical": true,
+      "rotatedAssetUnchanged": true,
+      "rotationUndoIdentical": true,
+      "status": "rendered",
+      "against_clean_photo": {
+        "target_pixels": 97,
+        "target_mae_before": 77.34364318847656,
+        "target_mae_after": 8.890034675598145,
+        "target_residual_p95": 16.0,
+        "outside_mae_after": 0.0017307442612946033,
+        "outside_changed_over_two_levels": 115
+      },
+      "brush": 0.023,
+      "clicks": [
+        [
+          0.5136897001303781,
+          0.5136897001303781,
+          1
+        ]
+      ],
+      "source_sha256": "d29ef38b4695cd1711c8881bf30d9e13944ddd5a49b25714d71b589b3f408b68",
+      "mask_truth_sha256": "9f4d63a281c2c808a2a3b517f75562c5a6c97072847f15429dd9c69f79ba0011"
+    },
+    {
+      "assisted": {
+        "changedInsideTruth": 4071,
+        "changedOutsideTruth": 723
+      },
+      "cancelUnchanged": true,
+      "case": "6V1A9539-crossing_line",
+      "export": {
+        "changedInsideTruth": 4071,
+        "changedOutsideTruth": 723
+      },
+      "exportVsPreview": {
+        "changedInsideTruth": 0,
+        "changedOutsideTruth": 0
+      },
+      "kind": "remove",
+      "manual": {
+        "changedInsideTruth": 4071,
+        "changedOutsideTruth": 13799
+      },
+      "maskIou": 0.9763529985372988,
+      "missingAssetReported": true,
+      "missingAssetUnchanged": true,
+      "previewRecipeUntouched": true,
+      "reopenIdentical": true,
+      "rotatedAssetUnchanged": true,
+      "rotationUndoIdentical": true,
+      "status": "rendered",
+      "against_clean_photo": {
+        "target_pixels": 4071,
+        "target_mae_before": 82.34757995605469,
+        "target_mae_after": 10.144107818603516,
+        "target_residual_p95": 28.5,
+        "outside_mae_after": 0.008888843469321728,
+        "outside_changed_over_two_levels": 612
+      },
+      "brush": 0.1,
+      "clicks": [
+        [
+          0.500651890482399,
+          0.500651890482399,
+          1
+        ]
+      ],
+      "source_sha256": "c7faa48c549719b9ebfc2088d4bc08c3ebd4ddb297458e0c37405594d6ed2ac8",
+      "mask_truth_sha256": "37294c2e528aac6ae9f744849667cbbe96900b751c3743fae297c409f89c0606"
+    },
+    {
+      "assisted": {
+        "changedInsideTruth": 1861,
+        "changedOutsideTruth": 1350
+      },
+      "cancelUnchanged": true,
+      "case": "6V1A9539-thin_boundary",
+      "export": {
+        "changedInsideTruth": 1861,
+        "changedOutsideTruth": 1350
+      },
+      "exportVsPreview": {
+        "changedInsideTruth": 0,
+        "changedOutsideTruth": 0
+      },
+      "kind": "heal",
+      "manual": {
+        "changedInsideTruth": 777,
+        "changedOutsideTruth": 4090
+      },
+      "maskIou": 0.916969382459782,
+      "missingAssetReported": true,
+      "missingAssetUnchanged": true,
+      "previewRecipeUntouched": true,
+      "reopenIdentical": true,
+      "rotatedAssetUnchanged": true,
+      "rotationUndoIdentical": true,
+      "status": "rendered",
+      "against_clean_photo": {
+        "target_pixels": 1861,
+        "target_mae_before": 79.5817642211914,
+        "target_mae_after": 9.275299072265625,
+        "target_residual_p95": 18.0,
+        "outside_mae_after": 0.017430802807211876,
+        "outside_changed_over_two_levels": 1172
+      },
+      "brush": 0.052,
+      "clicks": [
+        [
+          0.5123859191655802,
+          0.49282920469361147,
+          1
+        ],
+        [
+          0.5149934810951761,
+          0.5097783572359843,
+          0
+        ]
+      ],
+      "source_sha256": "0a47451a85b43e90e05e67d9b1a81536266d65a6e1a0e2fd237be5b2441a0119",
+      "mask_truth_sha256": "d26c71e9a36da7731b8e3e846cecaf2565ec8a1fb80ce168b89489f8d699b277"
+    },
+    {
+      "assisted": {
+        "changedInsideTruth": 5935,
+        "changedOutsideTruth": 550
+      },
+      "cancelUnchanged": true,
+      "case": "6V1A9539-edge_object",
+      "export": {
+        "changedInsideTruth": 5935,
+        "changedOutsideTruth": 550
+      },
+      "exportVsPreview": {
+        "changedInsideTruth": 0,
+        "changedOutsideTruth": 0
+      },
+      "kind": "remove",
+      "manual": {
+        "changedInsideTruth": 5935,
+        "changedOutsideTruth": 8458
+      },
+      "maskIou": 0.9888851465139777,
+      "missingAssetReported": true,
+      "missingAssetUnchanged": true,
+      "previewRecipeUntouched": true,
+      "reopenIdentical": true,
+      "rotatedAssetUnchanged": true,
+      "rotationUndoIdentical": true,
+      "status": "rendered",
+      "against_clean_photo": {
+        "target_pixels": 5935,
+        "target_mae_before": 79.12895202636719,
+        "target_mae_after": 8.29783821105957,
+        "target_residual_p95": 15.666666984558105,
+        "outside_mae_after": 0.005925783887505531,
+        "outside_changed_over_two_levels": 452
+      },
+      "brush": 0.115,
+      "clicks": [
+        [
+          0.01955671447196871,
+          0.590612777053455,
+          1
+        ]
+      ],
+      "source_sha256": "57b74d44fd94f428821bc5bdfaa4d88108f9162f2a6d47480747caa368bfa971",
+      "mask_truth_sha256": "c5a32438f0f9df5b405139c29f196862e978040525eaf17c0d9d55501d7730a3"
+    },
+    {
+      "assisted": {
+        "changedInsideTruth": 90621,
+        "changedOutsideTruth": 3349
+      },
+      "cancelUnchanged": true,
+      "case": "6V1A9539-large_object",
+      "export": {
+        "changedInsideTruth": 90621,
+        "changedOutsideTruth": 3349
+      },
+      "exportVsPreview": {
+        "changedInsideTruth": 0,
+        "changedOutsideTruth": 0
+      },
+      "kind": "remove",
+      "manual": {
+        "changedInsideTruth": 64591,
+        "changedOutsideTruth": 49
+      },
+      "maskIou": 0.994868915094859,
+      "missingAssetReported": true,
+      "missingAssetUnchanged": true,
+      "previewRecipeUntouched": true,
+      "reopenIdentical": true,
+      "rotatedAssetUnchanged": true,
+      "rotationUndoIdentical": true,
+      "status": "rendered",
+      "against_clean_photo": {
+        "target_pixels": 90621,
+        "target_mae_before": 81.05775451660156,
+        "target_mae_after": 9.512699127197266,
+        "target_residual_p95": 19.0,
+        "outside_mae_after": 0.05132848024368286,
+        "outside_changed_over_two_levels": 2925
+      },
+      "brush": 0.19,
+      "clicks": [
+        [
+          0.5280312907431551,
+          0.5371577574967406,
+          1
+        ]
+      ],
+      "source_sha256": "e7681487c19c2ae0b26331a380872781174dfe9e438159aefe447e787ee3490c",
+      "mask_truth_sha256": "137d09f7786149a434f13444a0b93c1e66909a0ab459fa73cc6b744fca830622"
+    }
+  ]
+}

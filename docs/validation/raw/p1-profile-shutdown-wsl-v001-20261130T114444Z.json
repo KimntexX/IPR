@@ -1,0 +1,97 @@
+{
+  "campaign_id": "p1-profile-shutdown-wsl-v001-20261130T114444Z",
+  "schema_version": 1,
+  "data_version": 1,
+  "measured_at_utc": "2026-11-30T11:44:44.781373+00:00",
+  "analyzer": "editorLifecycleTests --raw-load-audit",
+  "protocol_version": 1,
+  "analyzer_source_sha256": "86de80b1142e0d9d4e5cfce26fcf1cdc420a326f7487b9a8ceab8a59dea48a89",
+  "runner_sha256": "744b5f0e8aea01ea88d9d8ba06dabf2c1ffc9e468d767fb06f6b5af7be856077",
+  "environment": "Ubuntu WSL x64, GCC 13.3, Qt 6.8.3, LibRaw 0.21.2, Release",
+  "fixtures": {
+    "raw": "tests/image/base/6V1A9539.CR3",
+    "sha256": "8f97ae28841779db992572f31e4de7482c9bd123eaa4bee79967a6be74d631bf",
+    "profiles": "Same installed Adobe profile directory and RAW configuration"
+  },
+  "protocol": "Fresh process and XDG data/cache/config directories for each case. Same RAW copied to a temporary directory. At 200 ms after loadImage, destroy the editor while busy. Separately measure completion of initial RAW loading. QElapsedTimer in milliseconds.",
+  "coverage_limit": "One iteration per case. The system file cache was not flushed.",
+  "results": {
+    "baseline": {
+      "production_source": "1213ade",
+      "executable_sha256": "ec61aae3562afa611fe414248aff5d42e69df5d03504e554d5d6f39e6a8c8fd6",
+      "cases": {
+        "cancel": {
+          "exit_code": 0,
+          "process_result": {
+            "busy_at_close": true,
+            "completed": false,
+            "destruction_ms": 60000,
+            "load_ms": 201,
+            "mode": "cancel",
+            "sidecar_written": false,
+            "source": "6V1A9539.CR3",
+            "status_at_close": "Aperçu du boîtier affiché — développement IPR en cours…"
+          },
+          "locked_mutex_warning": true,
+          "live_task_warning": true,
+          "stderr": "seturl\nTaskRunner: a task did not stop within 60000 ms; left running at close\nQMutex: destroying locked mutex\n"
+        },
+        "complete": {
+          "exit_code": 0,
+          "process_result": {
+            "busy_at_close": false,
+            "completed": true,
+            "destruction_ms": 21,
+            "load_ms": 112376,
+            "mode": "complete",
+            "sidecar_written": true,
+            "source": "6V1A9539.CR3",
+            "status_at_close": "Image prête : 6V1A9539.CR3"
+          },
+          "locked_mutex_warning": false,
+          "live_task_warning": false,
+          "stderr": "seturl\nIPR black | 6V1A9539.CR3 | measured on the optical black (2048 2048 2048 2048) replaces LibRaw (0 32 96 64)\n"
+        }
+      }
+    },
+    "fixed": {
+      "production_source": "ff7a8d3",
+      "executable_sha256": "cee84a6c37307ddbda46026702a67d51cade292e1d290e6ab65f039243d13159",
+      "cases": {
+        "cancel": {
+          "exit_code": 0,
+          "process_result": {
+            "busy_at_close": true,
+            "completed": false,
+            "destruction_ms": 901,
+            "load_ms": 201,
+            "mode": "cancel",
+            "sidecar_written": false,
+            "source": "6V1A9539.CR3",
+            "status_at_close": "Aperçu du boîtier affiché — développement IPR en cours…"
+          },
+          "locked_mutex_warning": false,
+          "live_task_warning": false,
+          "stderr": "seturl\n"
+        },
+        "complete": {
+          "exit_code": 0,
+          "process_result": {
+            "busy_at_close": false,
+            "completed": true,
+            "destruction_ms": 19,
+            "load_ms": 4461,
+            "mode": "complete",
+            "sidecar_written": true,
+            "source": "6V1A9539.CR3",
+            "status_at_close": "Image prête : 6V1A9539.CR3"
+          },
+          "locked_mutex_warning": false,
+          "live_task_warning": false,
+          "stderr": "seturl\nIPR black | 6V1A9539.CR3 | measured on the optical black (2048 2048 2048 2048) replaces LibRaw (0 32 96 64)\n"
+        }
+      }
+    }
+  },
+  "corrected_lifecycle_ctest_passed": true
+}

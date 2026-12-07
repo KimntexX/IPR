@@ -10,7 +10,7 @@ Le paquet « système » utilise les bibliothèques installées, sans les embarq
 | Workflow | Déclenchement | Contenu |
 | --- | --- | --- |
 | `ci.yml` | Push dev/patch_*, PR vers dev, manuel hors main | Tests ciblés sur les branches de groupe ; validation complète de dev |
-| `main.yml` | Push main, PR vers main, manuel sur main | Vérification de la promotion et de la CI dev source, compilation production et smoke sur sept configurations, sans tests ni outils d'analyse |
+| `main.yml` | Push main, PR vers main, manuel sur main | Vérification de la promotion et de la CI dev source, compilation production et smoke selon la liste versionnée, sans tests ni outils d'analyse |
 | `delivery.yml` | CI réussie sur dev/main, ou manuel limité à dev/main | Archives production depuis le SHA dev testé exact ; sur main, deux barrières CI et manifeste de promotion obligatoires |
 | `linux-distributions.yml` | Manuel sur dev/main après les mêmes barrières | Debian 13 `.deb`, Fedora 43 `.rpm`, Arch `.pkg.tar.zst`, bibliothèques système ; profil production sans relancer les tests |
 | `release.yml` | Manuel sur main uniquement | Construction depuis le dev figé, empreintes et provenance, publication facultative des mêmes octets après approbation |
@@ -34,7 +34,7 @@ Pour une GitHub Release, lancer `release.yml` sur main avec un **tag existant
 sur le SHA main promu**. Ne pas déplacer un tag de validation dev : les
 archives source automatiques GitHub doivent elles aussi pointer vers main,
 sans y réintroduire les tests et analyses. La nomenclature retenue pour main
-est `release-v0.1.X-alpha`, distincte du tag de validation dev `v0.1.X-alpha`.
+est `release-v0.Y.X-beta`, distincte du tag de validation dev `v0.Y.X-beta`.
 Le script accepte le préfixe facultatif `release-` : il conserve le tag complet
 pour GitHub et ne le retire que pour calculer la version des paquets.
 Le workflow ne crée aucun tag. Une licence `LICENSE` doit exister dans le
@@ -49,8 +49,27 @@ crée une release brouillon puis la publie sans reconstruction. Une release
 existante n'est jamais remplacée ; un échec après création laisse un brouillon
 à examiner, sans remplacement automatique des fichiers.
 
-Les sept configurations sont Windows x64 et macOS arm64/x64 dans les deux
-modes, plus Ubuntu 24.04 standalone. Les inventaires et le fichier de
+Les configurations de CI production et celles publiées sont définies dans
+`packaging/delivery-targets.json`, respectivement `production_ci` et
+`published`. Une configuration publiée doit appartenir à la CI production.
+Les workflows main, release, archives automatiques et contrôle de packaging
+consomment cette politique, sans matrice parallèle codée en dur. Les tests
+natifs complets de dev restent sur les quatre plateformes.
+
+Préparation **conditionnelle** du report macOS pour cette release, suivie
+par [l'issue #20](https://github.com/KimntexX/IPR/issues/20), confirmée par
+l'utilisateur : aucun paquet macOS publié si le run macOS n'est pas vert.
+`published` contient alors trois configurations : Windows système, Windows
+standalone (ZIP et installateur), Ubuntu standalone. `production_ci` conserve
+en plus macOS arm64/Intel système (cinq configurations) ; les tests natifs dev
+gardent les quatre OS. À intégrer uniquement après confirmation de la
+condition d'échec et du report, sans annoncer macOS comme livré.
+
+Pour rétablir les paquets macOS après qualification, ajouter les entrées
+souhaitées à `published` et, si absentes, à `production_ci`, tester le nouveau dev puis refaire une
+promotion. Aucun drapeau legacy, aucune tolérance aux artefacts manquants :
+la release exige exactement tous les paquets déclarés, ni plus ni moins, et
+le plan de release enregistre cette sélection. Les inventaires et le fichier de
 provenance joint conservent SHA dev/main, runs CI, options production,
 dépendances observées et SHA-256 des livrables. Les tests hors ligne du
 raccordement ne remplacent pas l'exécution réelle des workflows sur GitHub.
@@ -62,6 +81,13 @@ Qt 6.8.3 dans les deux modes, et aucune archive système Ubuntu 24.04 n'est prod
 Les paquets Debian 13, Fedora et Arch utilisent leurs dépôts natifs (Qt ≥ 6.8).
 macOS : runners `macos-15` arm64 et `macos-15-intel` x64 ; Homebrew pour les
 dépendances tierces et Qt système, SDK Qt officiel 6.8.3 pour le standalone.
+`github_build.py` fixe `Qt6_DIR` sur le SDK choisi et les chemins LibRaw/TIFF
+sur leurs préfixes de formule Homebrew (`opt/libraw`, `opt/libtiff`). Le
+`CMAKE_PREFIX_PATH` n'ajoute pas le préfixe global Homebrew : ses en-têtes Qt
+peuvent sinon masquer ceux du SDK standalone. Les bibliothèques Homebrew ne
+sont ni désinstallées ni déliées ; le mode système garde son Qt Homebrew.
+Ce raccordement est testé hors ligne ; la compilation et le smoke sur les
+deux architectures macOS restent à qualifier dans la CI production.
 Le minimum macOS effectif dépend des bouteilles Homebrew : ne pas annoncer
 macOS 12 sur la seule base du support de Qt. Les versions installées figurent
 dans les journaux ; Homebrew et Arch sont évolutifs, pas hermétiques.
@@ -70,6 +96,64 @@ Qt 6.8 couvre Windows 10 1809+ et Windows 11, mais le runner Windows Server
 ne remplace pas une recette sur les deux systèmes utilisateurs.
 [Plateformes Qt](https://doc.qt.io/qt-6.8/supported-platforms.html),
 [runners GitHub](https://docs.github.com/en/actions/reference/runners/github-hosted-runners).
+
+## Contrôles mémoire — 4 décembre 2026
+
+Le workflow **Memory checks** (`.github/workflows/memory.yml`) construit IPR sous Ubuntu avec deux outils de
+surveillance et lance toute la suite sur `dev` :
+
+- **AddressSanitizer** voit les lectures et écritures hors limites, l'usage d'une mémoire déjà rendue et les fuites ;
+- **UndefinedBehaviorSanitizer** voit les débordements et les conversions sans résultat défini. Les accès aux
+  conteneurs standard sont vérifiés aussi (`_GLIBCXX_ASSERTIONS`).
+
+Une faute arrête le programme et fait échouer le test. En local, sous Linux : `python scripts/ci_memory.py
+--qt-root DOSSIER_QT`. L'option CMake est `IPR_SANITIZERS` ; `ci.py` et les paquets ne la connaissent pas. Les délais des
+tests sont multipliés : par 10 pour leurs attentes (`tests/patience.h`) et pour leur durée maximale (fin de `CMakeLists.txt`). Ce workflow n'est pas une barrière de la
+livraison : vérifier qu'il est vert avant une release.
+
+`damagedFilesTests` abîme au hasard, de façon reproductible, chaque type de fichier qu'IPR lit (DCP, LCP, Lensfun, DNG, TIFF,
+PNG, JPEG, `.ipr`, JSON), puis applique les réglages relus à une image. Un troisième argument règle le nombre de
+fichiers, un quatrième désigne un dossier de vrais fichiers, RAW compris, en lecture seule.
+
+**Résultats du 4 décembre.** Suite entière : aucune faute mémoire, aucune fuite. Plus de 100 000 fichiers abîmés :
+aucune faute mémoire. Ils ont révélé deux autres défauts, corrigés : une photo sans nom de boîtier faisait lire tous les
+profils d'Adobe (58 s, 1,8 s depuis), et un historique abîmé pouvait faire réserver 4 Go.
+
+**Autres outils étudiés.** Trivy compare une liste de composants à celle des failles publiées : il ne teste pas
+la mémoire et ne lit pas les manifestes vcpkg. Ses versions de mars 2026 ont été piégées
+([avis](https://github.com/aquasecurity/trivy/security/advisories/GHSA-69fq-xp46-6x23)). MOABI analyse des exécutables sans leur
+code source, comme service commercial ; IPR a son code, que les outils ci-dessus voient mieux. Pour les composants,
+Dependabot [suit les versions de vcpkg](https://github.blog/changelog/2025-08-12-dependabot-version-updates-now-support-vcpkg/) ;
+pour le code, CodeQL est gratuit sur un dépôt public. Aucun des deux n'est activé à ce jour.
+
+## Changer de version de LibRaw — 5 décembre 2026
+
+L'étalonnage des boîtiers ne vaut que pour la version exacte de LibRaw qui l'a mesuré : changer l'une sans l'autre rend
+les photos sans étalonnage. Pour passer à une nouvelle version :
+
+1. construire la nouvelle LibRaw à côté de l'ancienne, et `decoderParityProbe` avec chacune ;
+2. comparer avec `python tests/compare_decoders.py AVANT.exe APRES.exe DOSSIER…`, sur tout le corpus, puis avec
+   `--calibrations ANCIEN.json NOUVEAU.json` sur quelques dossiers. Toute valeur qui diffère est nommée ;
+3. si rien ne diffère, changer le commit de vcpkg dans `vcpkg.json` et `.github/actions/setup/action.yml`, et
+   `decoder_version` dans `config/raw-normalization.json`. Sinon, l'étalonnage est à revoir, pas à recopier ;
+4. mettre à jour LibRaw dans le vcpkg de chaque poste qui construit IPR.
+
+Une photo déjà retouchée avec l'étalonnage d'IPR prend celui de l'IPR en cours
+(`RawSelection::useCurrentCalibration`) ; un étalonnage choisi par l'utilisateur reste le sien.
+
+**0.22.2 → 0.22.3.** 3 148 fichiers distincts lus (60D, R6 Mark III, R7) et 263 développés : aucune valeur ne diffère
+([lecture](../validation/raw/libraw-0223-parity-v001-20261204T225500Z.json)). 64 photos développées avec l'étalonnage :
+aucun écart ([étalonnage](../validation/raw/libraw-0223-calibrated-parity-v001-20261204T230500Z.json)). 22 fichiers,
+18 DNG et 4 CR2, sont refusés par les deux. Cette version corrige la lecture de CR3 abîmés et la faille CVE-2026-111272 (Nikon).
+Linux et macOS prennent la LibRaw de leur système, sans cette garantie.
+
+## Traductions — 3 décembre 2026
+
+La compilation demande le module `LinguistTools` de Qt (`lupdate`, `lrelease`) :
+les traductions de l'interface ([i18n](../../i18n/README.md)) sont intégrées
+à l'exécutable. Le SDK Qt et Homebrew le fournissent. Les paquets des
+distributions l'ajoutent : `qt6-tools-dev` et `qt6-l10n-tools` sous Debian,
+`qt6-qttools-devel` et `qt6-linguist` sous Fedora, `qt6-tools` sous Arch.
 
 ## Minimum Qt 6.8 effectif — 17 octobre 2026
 
@@ -85,8 +169,10 @@ depuis `patch_light` :
 - Plus aucun chemin propre à Qt < 6.8 : le contournement de conversion RGBA64
   vers flottant, propre à Qt 6.4.2, est supprimé. Qt 6.8.3 convertit exactement.
 
-La version de flux `QDataStream::Qt_6_4` des sidecars `.ipr` (ADR-0001) est un
-**format de fichier**, pas un minimum de compilation : elle reste inchangée.
+La version de flux `QDataStream::Qt_6_4` des anciens sidecars `.ipr` binaires
+(ADR-0001) est un **format de fichier**, pas un minimum de compilation : elle
+reste celle de leur lecture. Les sidecars courants sont des documents CBOR
+(ADR-0021).
 
 ## Orientation de compatibilité Qt ≥ 6.8 — 15 octobre 2026
 
@@ -205,7 +291,7 @@ photographique privés ne sont pas remplacés par ces tests synthétiques.
 | Événement / modification | Validation |
 | --- | --- |
 | Push `patch_*`, documentation seule | Lecture UTF-8, JSON valides, liens locaux signalés ; aucune compilation native |
-| Push `patch_*`, tests/analyse Python seulement | Suites Python concernées, sans installer Qt/OpenCV/LibRaw |
+| Push `patch_*`, tests/analyse Python seulement | Suites Python concernées, sans installer Qt/LibRaw |
 | Push `patch_*`, code photographique cartographié | Compilation des cibles et tests sélectionnés, Windows, Ubuntu et macOS ARM |
 | Modification transversale, inconnue ou ≥20 fichiers de code | Tous les tests, quatre plateformes, Intel compris |
 | Push `dev`/`main`, PR vers `dev`/`main`, lancement manuel | Tous les tests, quatre plateformes |
@@ -263,7 +349,7 @@ Pas de `pull_request_target`, de permission d'écriture ou de publication de
 release automatique. Le token GitHub est utilisé en lecture seule, sans
 être enregistré dans les artefacts.
 
-Les tags suivent `v0.1.X-alpha`, puis `v0.Y.X-beta` (Y >= 2), puis `v1.Y.X`.
+Les tags ont suivi `v0.1.X-alpha`, suivent `v0.Y.X-beta` (Y >= 2), puis suivront `v1.Y.X`.
 Le script ne crée ni tag ni fusion et ne calcule pas le nombre de patchs livrés.
 Les labels manuels identifient des constructions, pas une validation stable.
 
@@ -337,7 +423,7 @@ Standalone : bibliothèques dynamiques Qt et tierces ; sous Linux restent glibc,
 chargeur et pilotes du système. Système : DLL/bibliothèques et modules QML
 doivent être installés dans les versions ABI compatibles. Les paquets natifs
 déclarent les dépendances ; les archives génériques ne les installent pas.
-Windows système nécessite le runtime Visual C++ et Qt/OpenCV/LibRaw/TIFF dans
+Windows système nécessite le runtime Visual C++ et Qt/LibRaw/TIFF dans
 PATH. macOS système utilise Homebrew de la même architecture.
 
 Pas de signature Authenticode, certificat Apple Developer ID ou notarisation
@@ -397,6 +483,19 @@ Windows standalone seulement. Le test d’installation est réservé aux runners
 GitHub hébergés jetables ; il refuse une installation IPR préexistante.
 Il couvre installation, réinstallation, démarrage et désinstallation, pas
 la mise à niveau depuis chaque version historique ni une validation photographique.
+
+Le désinstalleur peut relancer une copie temporaire puis quitter avant elle.
+Le test attend donc tout l'arbre de processus dans un
+[Job Object Windows](https://learn.microsoft.com/en-us/windows/win32/procthread/job-objects),
+et vérifie que `uninstall.log` peut être ouvert exclusivement avant le
+nettoyage. Une barrière de démarrage empêche le lanceur de créer ses enfants
+avant son rattachement au job. L'attente normale est limitée à 120 secondes ;
+en cas d'échec ou d'interruption, le job arrête ses descendants avec une
+attente de terminaison/libération bornée à 15 secondes. Les erreurs restent
+fatales : pas d'ignorance des fichiers verrouillés ni de suppression différée
+annoncée comme un succès. Le test Inno complet reste à confirmer sur le
+runner ; les tests locaux utilisent des processus Python jetables, sans
+installation ni modification du registre utilisateur.
 
 Les préférences installées passent par `QStandardPaths::AppConfigLocation`,
 et les profils personnels par `AppDataLocation/profiles`, hors du désinstalleur.

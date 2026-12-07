@@ -1,0 +1,48 @@
+% translation-source: docs/user/latex/chapters/19-ia.tex; sha256: 0cc85f7b015d6989eb2a38e83f62241361e53fc32ae374d8087c77189f3ba2bf
+\chapter{AI-assisted denoising and selection}
+
+The final beta Windows ZIP includes the denoising and object detection
+models. In \emph{Preferences}, open \emph{Avancé · RAW} (Advanced RAW)
+to allow each tool separately. IPR runs it on the open photo when you
+request it. The panel reports a missing model or an unavailable engine.
+
+\section{Denoising a RAW file}
+\begin{enumerate}
+\item Enable \emph{Autoriser le débruitage IA (U-Net)} (Allow AI denoising)
+in Preferences.
+\item Open a supported RAW with the camera's white balance. In
+\emph{Réduction du bruit} (Noise reduction), enable \emph{Débruitage IA}
+(AI denoising).
+\item Adjust \emph{Intensité} (Intensity) from 0 to 100. The initial
+value is 50. Check smooth areas and fine detail at 100~\%.
+\end{enumerate}
+
+IPR keeps the previous rendering visible while it works. On Windows,
+the processing can use DirectML. CPU processing takes longer.
+While AI denoising is active, the classic luminance and combined controls
+are disabled. Colour noise remains adjustable. Clear \emph{Débruitage IA}
+to return to the photo's classic settings. The applied AI setting is saved
+in the \texttt{.ipr} sidecar.
+
+The R6 Mark III noise law is measured at the ISO settings in the catalogue.
+For supported RAW files without a catalogue entry, IPR can estimate noise
+from the photo and flags the estimate in the panel. Check the result at
+full zoom. When a photo is ineligible, the panel gives the reason.
+
+\section{Selecting and retouching an object}
+Enable \emph{Autoriser la détection d’objets (IA)} (Allow AI object detection)
+in Preferences. In Masks, choose \emph{Objet (IA)} (AI object).
+Left-click a part you want to keep. Right-click or \emph{Alt+click}
+to exclude an area. Inspect the preview before choosing \emph{Valider}
+(Confirm). \emph{Annuler le clic} (Undo click) removes the last point.
+
+In Retouch, \emph{À partir d’un objet (IA)} (From an AI object) uses the
+same clicks to prepare the target for Erase, Heal or Clone. Check the
+margin and the proposed source for Heal and Clone. Keep the
+\texttt{.ipr-data} folder with the \texttt{.ipr} sidecar when moving
+a photo and its masks.
+
+\paragraph{Fine edges.}
+Detection uses a view up to 2,048 pixels on the long side. Check hair,
+fingers, small objects and edges at full zoom. Add a corrective click
+or refine the outline with the brush.

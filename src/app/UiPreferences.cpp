@@ -5,6 +5,7 @@
 #include <QDir>
 #include <QFileInfo>
 #include <QGuiApplication>
+#include <QKeySequence>
 #include <QScreen>
 #include <QStandardPaths>
 #include <QWindow>
@@ -20,7 +21,7 @@ const QMap<QString, QPair<int, int>> integerRanges{
     {"layout/imageInfoFontSize", {10, 20}},
     {"layout/filmstripHeight", {100, 260}}, {"selection/toneCurveChannel", {0, 3}},
     {"selection/mixerBand", {0, 7}}, {"selection/gradingZone", {0, 3}},
-    {"export/quality", {1, 100}}, {"meta/schemaVersion", {2, 2}}
+    {"export/quality", {1, 100}}, {"meta/schemaVersion", {3, 3}}
 };
 }
 
@@ -51,7 +52,7 @@ UiPreferences::UiPreferences(const QString &filePath, QObject *parent)
     // Force parsing before deciding whether the file can safely be updated.
     m_settings.allKeys();
     const int version = m_settings.value(QStringLiteral("meta/schemaVersion"), 1).toInt();
-    m_writable = m_settings.status() == QSettings::NoError && version <= 2;
+    m_writable = m_settings.status() == QSettings::NoError && version <= 3;
     if (!m_writable)
         qWarning() << "UI preferences read-only (invalid file or newer schema):" << m_settings.fileName();
 
@@ -71,6 +72,21 @@ UiPreferences::UiPreferences(const QString &filePath, QObject *parent)
         // The last band in schema 1 was magenta; violet is newly inserted at 6.
         m_values.insert(QStringLiteral("selection/mixerBand"), 7);
         m_pending.insert(QStringLiteral("selection/mixerBand"));
+    }
+    if (m_writable && version <= 2) {
+        // Schema 2 saved every shortcut, the empty ones too: the panels' new keys (schema 3) would
+        // stay empty. An empty one takes IPR's, unless another command already holds that key.
+        for (const char *command : {"showImageInfo", "showHistogram", "showFilmstrip"}) {
+            const QString key = QStringLiteral("shortcuts/") + QLatin1String(command);
+            const QVariant wanted = m_defaults.value(key);
+            bool held = false;
+            for (auto it = m_values.cbegin(); it != m_values.cend(); ++it)
+                held = held || (it.key().startsWith(QStringLiteral("shortcuts/")) && it.value() == wanted);
+            if (m_values.value(key).toString().isEmpty() && !held) {
+                m_values.insert(key, wanted);
+                m_pending.insert(key);
+            }
+        }
     }
     m_saveTimer.setSingleShot(true);
     m_saveTimer.setInterval(400);
@@ -97,19 +113,96 @@ QVariantMap UiPreferences::theme() const
     return result;
 }
 
+QStringList UiPreferences::hiddenProfiles() const
+{
+    return value(QStringLiteral("profiles/hidden")).toString().split(QLatin1Char('|'), Qt::SkipEmptyParts);
+}
+
+bool UiPreferences::setProfileHidden(const QString &name, bool hidden)
+{
+    QStringList names = hiddenProfiles();
+    names.removeAll(name);
+    if (hidden && !name.contains(QLatin1Char('|')))
+        names.append(name);
+    names.sort();
+    return setValue(QStringLiteral("profiles/hidden"), names.join(QLatin1Char('|')));
+}
+
 QVariantMap UiPreferences::layout() const
 {
     QVariantMap result;
     for (const QString &key : {QStringLiteral("settingsWidth"), QStringLiteral("imageInfoWidth"),
                               QStringLiteral("filmstripHeight"), QStringLiteral("imageInfoFontSize"), QStringLiteral("showImageInfo"),
-                              QStringLiteral("showHistogram"), QStringLiteral("showFilmstrip")})
+                              QStringLiteral("showHistogram"), QStringLiteral("showFilmstrip"),
+                              QStringLiteral("showHelpTips")})
         result.insert(key, value(QStringLiteral("layout/") + key));
     return result;
+}
+
+QVariantMap UiPreferences::shortcuts() const
+{
+    QVariantMap result;
+    const QString prefix = QStringLiteral("shortcuts/");
+    for (auto it = m_values.cbegin(); it != m_values.cend(); ++it)
+        if (it.key().startsWith(prefix))
+            result.insert(it.key().mid(prefix.size()), it.value());
+    return result;
+}
+
+QString UiPreferences::setShortcut(const QString &command, const QString &sequence)
+{
+    const QString key = QStringLiteral("shortcuts/") + command;
+    bool valid = false;
+    const QString wanted = normalized(key, sequence, &valid).toString();
+    if (!m_defaults.contains(key) || !valid)
+        return QStringLiteral("invalid");
+    if (!wanted.isEmpty()) {
+        const QVariantMap all = shortcuts();
+        for (auto it = all.cbegin(); it != all.cend(); ++it)
+            if (it.key() != command && it.value().toString() == wanted)
+                return it.key();
+    }
+    return setValue(key, wanted) ? QString() : QStringLiteral("invalid");
+}
+
+bool UiPreferences::resetShortcut(const QString &command)
+{
+    const QString key = QStringLiteral("shortcuts/") + command;
+    return m_defaults.contains(key) && setShortcut(command, m_defaults.value(key).toString()).isEmpty();
+}
+
+QString UiPreferences::keySequence(int key, int modifiers) const
+{
+    switch (key) {
+    case Qt::Key_Shift: case Qt::Key_Control: case Qt::Key_Alt: case Qt::Key_Meta:
+    case Qt::Key_AltGr: case Qt::Key_CapsLock: case Qt::Key_unknown: case 0:
+        return {};
+    default:
+        break;
+    }
+    const auto held = Qt::KeyboardModifiers(modifiers) &
+                      (Qt::ShiftModifier | Qt::ControlModifier | Qt::AltModifier | Qt::MetaModifier);
+    return QKeySequence(QKeyCombination(held, Qt::Key(key))).toString(QKeySequence::PortableText);
+}
+
+QString UiPreferences::shortcutLabel(const QString &sequence) const
+{
+    return QKeySequence::fromString(sequence, QKeySequence::PortableText).toString(QKeySequence::NativeText);
 }
 
 QVariant UiPreferences::normalized(const QString &key, const QVariant &input, bool *ok) const
 {
     *ok = true;
+    if (key.startsWith(QStringLiteral("shortcuts/"))) {
+        // An unquoted comma in the ini file splits the value: "Ctrl+," comes back in two parts.
+        const QString text = (input.typeId() == QMetaType::QStringList ? input.toStringList().join(QLatin1Char(','))
+                                                                       : input.toString()).trimmed();
+        if (text.isEmpty())
+            return QString();
+        const QKeySequence sequence = QKeySequence::fromString(text, QKeySequence::PortableText);
+        *ok = sequence.count() == 1 && sequence[0].key() != Qt::Key_unknown;
+        return *ok ? QVariant(sequence.toString(QKeySequence::PortableText)) : QVariant{};
+    }
     if (integerRanges.contains(key)) {
         bool parsed = false;
         const qlonglong number = input.toString().toLongLong(&parsed);
@@ -118,7 +211,8 @@ QVariant UiPreferences::normalized(const QString &key, const QVariant &input, bo
         return *ok ? QVariant(static_cast<int>(number)) : QVariant{};
     }
     if (key.startsWith(QStringLiteral("sections/")) ||
-        key.startsWith(QStringLiteral("layout/show")) || key == QStringLiteral("window/positionSaved")) {
+        key.startsWith(QStringLiteral("layout/show")) || key == QStringLiteral("window/positionSaved") ||
+        key == QStringLiteral("neural/enabled") || key == QStringLiteral("segmentation/enabled")) {
         const QString text = input.toString().trimmed().toLower();
         *ok = text == QStringLiteral("true") || text == QStringLiteral("false") ||
               text == QStringLiteral("1") || text == QStringLiteral("0");
@@ -133,6 +227,22 @@ QVariant UiPreferences::normalized(const QString &key, const QVariant &input, bo
         const QString text = input.toString().toLower();
         *ok = text == QStringLiteral("normal") || text == QStringLiteral("maximized") ||
               text == QStringLiteral("fullscreen");
+        return *ok ? QVariant(text) : QVariant{};
+    }
+    if (key == QStringLiteral("interface/language")) {
+        const QString text = input.toString().trimmed().toLower();
+        *ok = QStringList{"system", "fr", "en"}.contains(text);
+        return *ok ? QVariant(text) : QVariant{};
+    }
+    if (key == QStringLiteral("profiles/hidden")) {
+        // An unquoted comma in the ini file splits the value, as for the shortcuts.
+        const QString text = input.typeId() == QMetaType::QStringList ? input.toStringList().join(QLatin1Char(',')) : input.toString();
+        *ok = text.size() <= 4096;
+        return *ok ? QVariant(text) : QVariant{};
+    }
+    if (key == QStringLiteral("lens/source")) {
+        const QString text = input.toString().trimmed().toLower();
+        *ok = QStringList{"auto", "adobe", "lensfun"}.contains(text);
         return *ok ? QVariant(text) : QVariant{};
     }
     if (key == QStringLiteral("export/format")) {
@@ -176,6 +286,7 @@ bool UiPreferences::sync()
     m_saveTimer.stop();
     if (!m_writable)
         return false;
+    m_settings.remove(QStringLiteral("neural/strength")); // Per-photo only; remove the replaced preference.
     if (!m_pending.isEmpty()) {
         const QString directory = QFileInfo(m_settings.fileName()).absolutePath();
         if (!QDir().mkpath(directory)) {

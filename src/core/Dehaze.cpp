@@ -1,12 +1,21 @@
 #include "Dehaze.h"
+#include "LocalValues.h"
 #include "WorkingColorSpace.h"
 
-#include <opencv2/imgproc.hpp>
+#include "Filters.h"
+#include "Resize.h"
+#include "Neighbourhood.h"
+#include "Parallel.h"
+#include "Pixels.h"
+
 
 #include <algorithm>
 #include <array>
 #include <cmath>
 #include <utility>
+#include <mutex>
+#include <memory>
+#include <map>
 #include <vector>
 
 namespace Dehaze {
@@ -42,15 +51,15 @@ constexpr double DetailMeanSigma = 64.0;     // full-image pixels: the local mea
 constexpr float MinLog2Gain = -4.f, MaxLog2Gain = 2.5f;
 constexpr float HighlightRange = 0.5f;   // EV below the airlight where highlights are kept
 
-DetailLaw detailLawAt(int value)
+DetailLaw detailLawAt(float value)
 {
-    value = std::clamp(value, DetailLaws.front().value, DetailLaws.back().value);
+    value = std::clamp(value, float(DetailLaws.front().value), float(DetailLaws.back().value));
     size_t i = 1;
-    while (i + 1 < DetailLaws.size() && DetailLaws[i].value < value) ++i;
+    while (i + 1 < DetailLaws.size() && float(DetailLaws[i].value) < value) ++i;
     const DetailLaw &low = DetailLaws[i - 1], &high = DetailLaws[i];
-    const float t = float(value - low.value) / float(high.value - low.value);
+    const float t = (value - float(low.value)) / float(high.value - low.value);
     const auto mix = [t](float x, float y) { return x + t * (y - x); };
-    return {value, mix(low.c0, high.c0), mix(low.ch, high.ch), mix(low.cu, high.cu)};
+    return {int(value), mix(low.c0, high.c0), mix(low.ch, high.ch), mix(low.cu, high.cu)};
 }
 
 constexpr std::array<float, 13> ToneKnots{-10.f, -8.f, -6.f, -5.f, -4.f, -3.f, -2.5f, -2.f, -1.5f, -1.f, -0.5f, 0.f, 0.6f};
@@ -157,7 +166,7 @@ const std::array<Law, 6> Laws{{
 }};
 
 // Law at a slider value: linear between the two measured values around it, zero at 0.
-Law lawAt(int value)
+Law lawAt(float value)
 {
     std::array<const Law *, Laws.size() + 1> rows{};
     static const Law zero{0, 0.f, 0.f, 0.f, 0.f, {}};
@@ -166,13 +175,13 @@ Law lawAt(int value)
         if (n == 3) rows[n++] = &zero;
         rows[n++] = &law;
     }
-    value = std::clamp(value, rows.front()->value, rows.back()->value);
+    value = std::clamp(value, float(rows.front()->value), float(rows.back()->value));
     size_t i = 1;
-    while (i + 1 < rows.size() && rows[i]->value < value) ++i;
+    while (i + 1 < rows.size() && float(rows[i]->value) < value) ++i;
     const Law &low = *rows[i - 1], &high = *rows[i];
-    const float t = float(value - low.value) / float(high.value - low.value);
+    const float t = (value - float(low.value)) / float(high.value - low.value);
     const auto mix = [t](float a, float b) { return a + t * (b - a); };
-    Law result{value, mix(low.low, high.low), mix(low.high, high.high), mix(low.beta, high.beta),
+    Law result{int(value), mix(low.low, high.low), mix(low.high, high.high), mix(low.beta, high.beta),
                mix(low.kappa, high.kappa), {}};
     for (size_t k = 0; k < ToneKnots.size(); ++k)
         for (size_t j = 0; j < HazeKnots.size(); ++j)
@@ -199,28 +208,28 @@ float gainAt(const Law &law, float tone, float haze)
     return std::clamp(g, law.low, law.high);
 }
 
-float srgbLuminance(const cv::Vec3f &s) { return 0.2126f * s[0] + 0.7152f * s[1] + 0.0722f * s[2]; }
+float srgbLuminance(const ipr::Vec3f &s) { return 0.2126f * s[0] + 0.7152f * s[1] + 0.0722f * s[2]; }
 
 // Airlight of a reduced linear sRGB image: level A = max(0.03, 99th percentile of
 // the luminance; max RGB put saturated colours far above the brightest tones),
 // colour = mean of the haziest pixels (brightest eroded dark channel, He et al.
 // 2009) at luminance 1.
-struct Airlight { float level; cv::Vec3f colour; };
+struct Airlight { float level; ipr::Vec3f colour; };
 
-Airlight airlightOf(const cv::Mat &srgb, const cv::Mat &dark)
+Airlight airlightOf(const ipr::Image &srgb, const ipr::Image &dark)
 {
     std::vector<float> maxima, darks;
-    maxima.reserve(srgb.total());
-    darks.reserve(srgb.total());
-    for (int y = 0; y < srgb.rows; ++y) {
-        const auto *row = srgb.ptr<cv::Vec3f>(y);
-        const float *d = dark.ptr<float>(y);
-        for (int x = 0; x < srgb.cols; ++x) {
+    maxima.reserve(size_t(srgb.width()) * size_t(srgb.height()));
+    darks.reserve(size_t(srgb.width()) * size_t(srgb.height()));
+    for (int y = 0; y < srgb.height(); ++y) {
+        const auto *row = srgb.row<ipr::Vec3f>(y);
+        const float *d = dark.row<float>(y);
+        for (int x = 0; x < srgb.width(); ++x) {
             maxima.push_back(std::max(0.f, srgbLuminance(row[x])));
             darks.push_back(d[x]);
         }
     }
-    Airlight result{0.03f, cv::Vec3f(1.f, 1.f, 1.f)};
+    Airlight result{0.03f, ipr::Vec3f(1.f, 1.f, 1.f)};
     if (maxima.empty()) return result;
     auto at = maxima.begin() + std::ptrdiff_t((maxima.size() - 1) * 99 / 100);
     std::nth_element(maxima.begin(), at, maxima.end());
@@ -228,22 +237,22 @@ Airlight airlightOf(const cv::Mat &srgb, const cv::Mat &dark)
     at = darks.begin() + std::ptrdiff_t(double(darks.size() - 1) * (1.0 - HaziestShare));
     std::nth_element(darks.begin(), at, darks.end());
     const float threshold = *at;
-    cv::Vec3d sum(0, 0, 0);
-    for (int y = 0; y < srgb.rows; ++y) {
-        const auto *row = srgb.ptr<cv::Vec3f>(y);
-        const float *d = dark.ptr<float>(y);
-        for (int x = 0; x < srgb.cols; ++x)
-            if (d[x] >= threshold) sum += cv::Vec3d(row[x]);
+    ipr::Vec3d sum(0, 0, 0);
+    for (int y = 0; y < srgb.height(); ++y) {
+        const auto *row = srgb.row<ipr::Vec3f>(y);
+        const float *d = dark.row<float>(y);
+        for (int x = 0; x < srgb.width(); ++x)
+            if (d[x] >= threshold) sum += ipr::Vec3d(row[x]);
     }
     const double luminance = 0.2126 * sum[0] + 0.7152 * sum[1] + 0.0722 * sum[2];
-    if (luminance > 1e-9) result.colour = cv::Vec3f(sum / luminance);
+    if (luminance > 1e-9) result.colour = ipr::Vec3f(sum / luminance);
     return result;
 }
 
 // Log ratios to green, taken from the airlight's (centre), d, gain
 // kappa h d / (1 + (d / R0)^2), luminance kept: the haze's cast is removed and
 // its faint colours expanded, strong colours barely.
-cv::Vec3f saturate(const cv::Vec3f &s, float gain, const cv::Vec2f &centre)
+ipr::Vec3f saturate(const ipr::Vec3f &s, float gain, const ipr::Vec2f &centre)
 {
     if (gain <= 0.f || s[0] <= 1e-6f || s[1] <= 1e-6f || s[2] <= 1e-6f) return s;
     const auto expand = [gain](float r, float c) {
@@ -256,70 +265,142 @@ cv::Vec3f saturate(const cv::Vec3f &s, float gain, const cv::Vec2f &centre)
     return {green * red, green, green * blue};
 }
 
+// What the pixel stage reads of the law at a slider value.
+struct PixelLaw
+{
+    float beta = 0.f, kappa = 0.f;
+    DetailLaw detail{};
+    bool removing = false;
+};
+
+PixelLaw pixelLawAt(float value)
+{
+    const Law law = lawAt(value);
+    return {law.beta, law.kappa, detailLawAt(value), value > 0.f};
+}
+
 } // namespace
 
-void apply(cv::Mat &linearRgb, int amount, double pixelScale)
+namespace {
+
+// The reduced maps of an image, which do not depend on the slider: the reduced linear sRGB, the
+// haze (eroded dark channel, smoothed), the local tone and the base before the law, and the airlight.
+struct Reduced
 {
-    if (amount == 0 || linearRgb.empty() || linearRgb.type() != CV_32FC3) return;
-    const Law law = lawAt(amount);
-    const cv::Matx33f toSrgb(WorkingColor::toSrgb()), fromSrgb(WorkingColor::fromSrgb());
+    ipr::Image small, dark, tone, before;
+    Airlight airlight{0.03f, ipr::Vec3f(1.f, 1.f, 1.f)};
+    ipr::Vec2f centre;
+    double baseSigma = 0.0;
+};
+
+Reduced reduce(const ipr::Image &linearRgb, double pixelScale)
+{
+    Reduced r;
+    const ipr::Matrix33f toSrgb(WorkingColor::toSrgb());
     // Haze measured in linear sRGB at 1/4 of the full resolution, as fitted, then enlarged.
     const int reduction = std::max(1, int(std::lround(FittedReduction * pixelScale)));
     const double scale = pixelScale / reduction;   // pixels of the reduced image per full-image pixel
-    cv::Mat small;
-    cv::resize(linearRgb, small, cv::Size(std::max(1, linearRgb.cols / reduction), std::max(1, linearRgb.rows / reduction)),
-               0, 0, cv::INTER_AREA);
-    cv::Mat dark(small.size(), CV_32F);
-    for (int y = 0; y < small.rows; ++y) {
-        auto *row = small.ptr<cv::Vec3f>(y);
-        float *d = dark.ptr<float>(y);
-        for (int x = 0; x < small.cols; ++x) {
+    r.small = ipr::resized(linearRgb, ipr::Size(std::max(1, linearRgb.width() / reduction), std::max(1, linearRgb.height() / reduction)),
+                           ipr::Interpolation::Area);
+    ipr::Image dark = ipr::Image::create(r.small.size(), ipr::Depth::F32, 1);
+    for (int y = 0; y < r.small.height(); ++y) {
+        auto *row = r.small.mutableRow<ipr::Vec3f>(y);
+        float *d = dark.mutableRow<float>(y);
+        for (int x = 0; x < r.small.width(); ++x) {
             row[x] = toSrgb * row[x];
             d[x] = std::max(0.f, std::min({row[x][0], row[x][1], row[x][2]}));
         }
     }
     const int window = int(DarkWindow * scale) + 1;
-    cv::erode(dark, dark, cv::getStructuringElement(cv::MORPH_RECT, cv::Size(window, window)));
-    const Airlight airlight = airlightOf(small, dark);
-    const cv::Vec2f centre(std::log2(std::max(airlight.colour[0], 1e-6f) / std::max(airlight.colour[1], 1e-6f)),
-                           std::log2(std::max(airlight.colour[2], 1e-6f) / std::max(airlight.colour[1], 1e-6f)));
-    cv::GaussianBlur(dark, dark, cv::Size(0, 0), HazeSigma * scale, HazeSigma * scale, cv::BORDER_REFLECT);
+    dark = ipr::minimum(dark, ipr::Size(window, window), ipr::Beyond::Nothing);
+    r.airlight = airlightOf(r.small, dark);
+    r.centre = ipr::Vec2f(std::log2(std::max(r.airlight.colour[0], 1e-6f) / std::max(r.airlight.colour[1], 1e-6f)),
+                          std::log2(std::max(r.airlight.colour[2], 1e-6f) / std::max(r.airlight.colour[1], 1e-6f)));
+    r.dark = ipr::gaussianBlurred(dark, HazeSigma * scale, ipr::BlurBorder::MirrorEdge);
     // Tone change of the law, smoothed into a base: Lightroom's change is a smooth
     // local map, not a per-pixel curve. On the reduced image: log2 luminance before
     // and after the law, both blurred at BaseSigma.
-    cv::Mat before(small.size(), CV_32F), after(small.size(), CV_32F);
-    for (int y = 0; y < small.rows; ++y) {
-        const auto *row = small.ptr<cv::Vec3f>(y);
-        const float *d = dark.ptr<float>(y);
-        float *b = before.ptr<float>(y), *a = after.ptr<float>(y);
-        for (int x = 0; x < small.cols; ++x) {
+    ipr::Image before = ipr::Image::create(r.small.size(), ipr::Depth::F32, 1);
+    for (int y = 0; y < r.small.height(); ++y) {
+        const auto *row = r.small.row<ipr::Vec3f>(y);
+        float *b = before.mutableRow<float>(y);
+        for (int x = 0; x < r.small.width(); ++x)
+            b[x] = std::log2(std::max(0.f, srgbLuminance(row[x])) + LogFloor);
+    }
+    r.baseSigma = BaseSigma * scale;
+    const double meanSigma = DetailMeanSigma * scale;
+    const float airlightLevel = std::log2(r.airlight.level + LogFloor);
+    r.tone = ipr::mapped(ipr::gaussianBlurred(before, meanSigma, ipr::BlurBorder::MirrorEdge),
+                         [airlightLevel](float v) { return v - airlightLevel; });
+    r.before = ipr::gaussianBlurred(before, r.baseSigma, ipr::BlurBorder::MirrorEdge);
+    return r;
+}
+
+// The smoothed tone change of a law, on the reduced image.
+ipr::Image shiftAt(const Reduced &r, const Law &law)
+{
+    ipr::Image after = ipr::Image::create(r.small.size(), ipr::Depth::F32, 1);
+    for (int y = 0; y < r.small.height(); ++y) {
+        const auto *row = r.small.row<ipr::Vec3f>(y);
+        const float *d = r.dark.row<float>(y);
+        float *a = after.mutableRow<float>(y);
+        for (int x = 0; x < r.small.width(); ++x) {
             const float luminance = std::max(0.f, srgbLuminance(row[x]));
-            const float h = std::clamp(d[x] / airlight.level, 0.f, 1.f);
+            const float h = std::clamp(d[x] / r.airlight.level, 0.f, 1.f);
             const float target = luminance > 1e-6f
-                ? luminance * std::exp2(gainAt(law, std::log2(luminance / airlight.level), h)) : luminance;
-            b[x] = std::log2(luminance + LogFloor);
+                ? luminance * std::exp2(gainAt(law, std::log2(luminance / r.airlight.level), h)) : luminance;
             a[x] = std::log2(target + LogFloor);
         }
     }
-    const double baseSigma = BaseSigma * scale, meanSigma = DetailMeanSigma * scale;
-    cv::Mat tone;
-    cv::GaussianBlur(before, tone, cv::Size(0, 0), meanSigma, meanSigma, cv::BORDER_REFLECT);
-    tone -= std::log2(airlight.level + LogFloor);
-    cv::GaussianBlur(before, before, cv::Size(0, 0), baseSigma, baseSigma, cv::BORDER_REFLECT);
-    cv::GaussianBlur(after, after, cv::Size(0, 0), baseSigma, baseSigma, cv::BORDER_REFLECT);
-    cv::Mat shift = after - before;
-    cv::Mat haze, base, toneShift, localTone;
-    cv::resize(dark, haze, linearRgb.size(), 0, 0, cv::INTER_LINEAR);
-    cv::resize(tone, localTone, linearRgb.size(), 0, 0, cv::INTER_LINEAR);
-    cv::resize(before, base, linearRgb.size(), 0, 0, cv::INTER_LINEAR);
-    cv::resize(shift, toneShift, linearRgb.size(), 0, 0, cv::INTER_LINEAR);
-    const DetailLaw detail = detailLawAt(amount);
-    cv::parallel_for_(cv::Range(0, linearRgb.rows), [&](const cv::Range &rows) {
-        for (int y = rows.start; y < rows.end; ++y) {
-            auto *row = linearRgb.ptr<cv::Vec3f>(y);
-            const float *hr = haze.ptr<float>(y), *br = base.ptr<float>(y), *tr = toneShift.ptr<float>(y);
-            const float *ur = localTone.ptr<float>(y);
-            for (int x = 0; x < linearRgb.cols; ++x) {
+    after = ipr::gaussianBlurred(after, r.baseSigma, ipr::BlurBorder::MirrorEdge);
+    return ipr::mapped(after, r.before, [](float a, float b) { return a - b; });
+}
+
+// The enlarged maps the pixel stage reads, for the pixels of linearRgb: the whole image, or the
+// part at origin of a canvas.
+struct Maps
+{
+    ipr::Image haze, localTone, base, toneShift;
+};
+
+ipr::Image enlarged(const ipr::Image &map, const ipr::Image &linearRgb, const ipr::Point2i *origin, const ipr::Size &canvas)
+{
+    if (!origin)
+        return ipr::resized(map, linearRgb.size(), ipr::Interpolation::Linear);
+    ipr::Image out = ipr::Image::create(linearRgb.size(), ipr::Depth::F32, 1);
+    ipr::resizeRegionInto(map, {0, 0}, map.size(), out, *origin, canvas, ipr::Interpolation::Linear);
+    return out;
+}
+
+// Per pixel, at full resolution: the tone change, the detail gain and the colour.
+void pixelStage(ipr::Image &linearRgb, const Maps &maps, const Reduced &r, int amount, bool hasLocal,
+                const ipr::Image &localValues)
+{
+    const ipr::Matrix33f toSrgb(WorkingColor::toSrgb()), fromSrgb(WorkingColor::fromSrgb());
+    const Airlight &airlight = r.airlight;
+    const ipr::Vec2f centre = r.centre;
+    const ipr::Image &haze = maps.haze, &localTone = maps.localTone, &base = maps.base, &toneShift = maps.toneShift;
+    // Per half slider unit when local: whole values read the global law exactly.
+    const PixelLaw globalLaw = hasLocal ? PixelLaw{} : pixelLawAt(float(amount));
+    std::vector<PixelLaw> pixelLaws;
+    if (hasLocal)
+        for (int half = -200; half <= 200; ++half)
+            pixelLaws.push_back(pixelLawAt(float(half) / 2.f));
+    ipr::parallelRows(linearRgb.height(), [&](int first, int last) {
+        for (int y = first; y < last; ++y) {
+            auto *row = linearRgb.mutableRow<ipr::Vec3f>(y);
+            const float *hr = haze.row<float>(y), *br = base.row<float>(y), *tr = toneShift.row<float>(y);
+            const float *ur = localTone.row<float>(y);
+            const float *values = hasLocal ? localValues.row<float>(y) : nullptr;
+            for (int x = 0; x < linearRgb.width(); ++x) {
+                const PixelLaw *lawOfPixel = &globalLaw;
+                if (values) {
+                    const float own = std::isfinite(values[x]) ? float(amount) + values[x] : float(amount);
+                    const float half = std::round(std::clamp(own, -100.f, 100.f) * 2.f);
+                    if (half == 0.f) continue;   // no haze change here: the pixel stays untouched
+                    lawOfPixel = &pixelLaws[size_t(int(half) + 200)];
+                }
+                const DetailLaw &detail = lawOfPixel->detail;
                 const float luminance = WorkingColor::luminance(row[x]);
                 if (luminance <= 1e-6f) continue;
                 const float h = std::clamp(hr[x] / airlight.level, 0.f, 1.f);
@@ -332,22 +413,98 @@ void apply(cv::Mat &linearRgb, int amount, double pixelScale)
                 // tones rose 0.5 EV (6V1A9539) and turned white (IMG_7953).
                 const float deviation = level - br[x];
                 const float own = std::log2(luminance / airlight.level);
-                const float detailGain = amount > 0 && deviation > 0.f
+                const float detailGain = lawOfPixel->removing && deviation > 0.f
                     ? 1.f + (gain - 1.f) * std::clamp(-own / HighlightRange, 0.f, 1.f) : gain;
                 const float target = std::max(0.f, std::exp2(br[x] + tr[x] + detailGain * deviation) - LogFloor);
-                const cv::Vec3f s = toSrgb * row[x];
-                cv::Vec3f out = s * (target / luminance);
-                if (law.beta > 0.f) {
+                const ipr::Vec3f s = toSrgb * row[x];
+                ipr::Vec3f out = s * (target / luminance);
+                if (lawOfPixel->beta > 0.f) {
                     // Part of the change is light of the airlight's colour.
-                    cv::Vec3f z = s + airlight.colour * (target - luminance);
+                    ipr::Vec3f z = s + airlight.colour * (target - luminance);
                     for (int c = 0; c < 3; ++c) z[c] = std::max(0.f, z[c]);
                     const float lz = srgbLuminance(z);
-                    if (lz > 1e-9f) out = (1.f - law.beta) * out + law.beta * z * (target / lz);
+                    if (lz > 1e-9f) out = (1.f - lawOfPixel->beta) * out + lawOfPixel->beta * z * (target / lz);
                 }
-                row[x] = fromSrgb * saturate(out, law.kappa * h, centre);
+                row[x] = fromSrgb * saturate(out, lawOfPixel->kappa * h, centre);
             }
         }
     });
+}
+
+} // namespace
+
+struct Layers::State
+{
+    Reduced reduced;
+    std::mutex lock;
+    std::map<int, std::shared_ptr<const ipr::Image>> shifts;   // per slider value, made once
+
+    std::shared_ptr<const ipr::Image> shift(int amount)
+    {
+        std::lock_guard<std::mutex> guard(lock);
+        auto &kept = shifts[amount];
+        if (!kept)
+            kept = std::make_shared<const ipr::Image>(shiftAt(reduced, lawAt(float(amount))));
+        return kept;
+    }
+};
+
+void apply(ipr::Image &linearRgb, int amount, double pixelScale, const ipr::Image &localValues, Layers *record)
+{
+    if (record)
+        *record = {};
+    if (linearRgb.empty() || !(linearRgb.depth() == ipr::Depth::F32 && linearRgb.channels() == 3)) return;
+    const bool hasLocal = !localValues.empty() && LocalValues::fits(localValues, linearRgb.size());
+    if (amount == 0 && !hasLocal) return;
+    Reduced r = reduce(linearRgb, pixelScale);
+    ipr::Image shift;
+    if (hasLocal) {
+        // The tone change at the values the map needs, mixed per reduced pixel.
+        const ipr::Image reducedValues = ipr::resized(localValues, r.small.size(), ipr::Interpolation::Area);
+        const std::vector<float> lattice = LocalValues::latticeOf(float(amount), reducedValues, -100.f, 100.f, 5.f, 8);
+        std::vector<ipr::Image> shifts;
+        for (float value : lattice)
+            shifts.push_back(value == 0.f ? ipr::filled(r.small.size(), ipr::Depth::F32, 1, 0.0) : shiftAt(r, lawAt(value)));
+        shift = ipr::Image::create(r.small.size(), ipr::Depth::F32, 1);
+        for (int y = 0; y < r.small.height(); ++y) {
+            const float *values = reducedValues.row<float>(y);
+            float *out = shift.mutableRow<float>(y);
+            for (int x = 0; x < r.small.width(); ++x) {
+                const float value = std::isfinite(values[x]) ? float(amount) + values[x] : float(amount);
+                const LocalValues::Bracket at = LocalValues::bracketOf(lattice, std::clamp(value, -100.f, 100.f));
+                const float low = shifts[at.low].row<float>(y)[x];
+                out[x] = at.t == 0.f ? low : low + at.t * (shifts[at.high].row<float>(y)[x] - low);
+            }
+        }
+    } else {
+        shift = shiftAt(r, lawAt(float(amount)));
+    }
+    const Maps maps{enlarged(r.dark, linearRgb, nullptr, {}), enlarged(r.tone, linearRgb, nullptr, {}),
+                    enlarged(r.before, linearRgb, nullptr, {}), enlarged(shift, linearRgb, nullptr, {})};
+    if (record && !hasLocal && pixelScale == 1.0) {
+        auto state = std::make_shared<Layers::State>();
+        state->shifts[amount] = std::make_shared<const ipr::Image>(std::move(shift));
+        state->reduced = std::move(r);
+        record->canvas = linearRgb.size();
+        record->state = std::move(state);
+        pixelStage(linearRgb, maps, record->state->reduced, amount, false, localValues);
+        return;
+    }
+    pixelStage(linearRgb, maps, r, amount, hasLocal, localValues);
+}
+
+bool applyRegion(ipr::Image &linearRgb, int amount, ipr::Point2i origin, const Layers &layers)
+{
+    if (linearRgb.empty() || !(linearRgb.depth() == ipr::Depth::F32 && linearRgb.channels() == 3) || !layers.state)
+        return false;
+    if (amount == 0)
+        return true;
+    const Reduced &r = layers.state->reduced;
+    const std::shared_ptr<const ipr::Image> shift = layers.state->shift(amount);
+    const Maps maps{enlarged(r.dark, linearRgb, &origin, layers.canvas), enlarged(r.tone, linearRgb, &origin, layers.canvas),
+                    enlarged(r.before, linearRgb, &origin, layers.canvas), enlarged(*shift, linearRgb, &origin, layers.canvas)};
+    pixelStage(linearRgb, maps, r, amount, false, {});
+    return true;
 }
 
 } // namespace Dehaze

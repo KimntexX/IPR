@@ -2,9 +2,8 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Controls.Basic as Basic
 
-Basic.Menu {
+AppMenu {
     id: root
-    popupType: Popup.Item
     width: Math.min(440, parent && parent.Window.window ? parent.Window.window.width - 24 : 440)
     required property var actions
     required property var editor
@@ -21,6 +20,7 @@ Basic.Menu {
         visible: text.length > 0
     }
     ActionMenuItem {
+        helpText: qsTr("Ouvre la photo associée à cette vignette.")
         objectName: "contextOpenTarget"
         text: qsTr("Ouvrir cette image")
         visible: root.hasTarget

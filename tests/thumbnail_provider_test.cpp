@@ -1,3 +1,4 @@
+#include "patience.h"
 #include "ThumbnailProvider.h"
 #include <QGuiApplication>
 #include <QElapsedTimer>
@@ -19,7 +20,7 @@ bool check(bool condition, const char *message)
     if (!condition) std::cerr << message << '\n';
     return condition;
 }
-bool waitFor(const std::function<bool()> &done, int ms = 5000)
+bool waitFor(const std::function<bool()> &done, int ms = 5000 * Patience)
 {
     QElapsedTimer clock; clock.start();
     while (!done() && clock.elapsed() < ms) {
@@ -93,12 +94,21 @@ int main(int argc, char **argv)
     auto hit = request(provider, files[0], responses);
     if (!check(waitFor([&] { return hit.done->load(); }) && calls.load() == beforeHit &&
         hit.image().pixelColor(0, 0) == Qt::red, "active cache hit avoids a second decode")) return 3;
+    // A worker may finish before request() connects to finished(), as the QML engine allows
+    // (QQuickImageResponsePrivate keeps that state for it, not for this test): the decodes stay
+    // held until the test listens.
+    const auto held = [&](ThumbnailProvider &from, const QString &file) {
+        release.store(false);
+        auto r = request(from, file, responses);
+        release.store(true);
+        return r;
+    };
     // Left the ribbon window: decoded once, never cached again.
     provider.setActiveFiles({files[1]});
-    auto stale = request(provider, files[0], responses);
+    auto stale = held(provider, files[0]);
     if (!check(waitFor([&] { return stale.done->load(); }) && calls.load() == beforeHit + 1,
         "evicted file is decoded again")) return 4;
-    auto again = request(provider, files[0], responses);
+    auto again = held(provider, files[0]);
     if (!check(waitFor([&] { return again.done->load(); }) && calls.load() == beforeHit + 2,
         "inactive file is not repopulated in the cache")) return 4;
     // A delegate scrolled away before its turn: skip the decode, still finish.
@@ -116,10 +126,11 @@ int main(int argc, char **argv)
     if (!check(waitFor([&] { for (auto &r : busy) if (!r.done->load()) return false; return true; }),
                "active responses finish before cleanup")) return 5;
     {
-        ThumbnailProvider throwing([](const QString &, const QSize &) -> QImage {
+        ThumbnailProvider throwing([&](const QString &, const QSize &) -> QImage {
+            while (!release.load()) QThread::msleep(1);
             throw std::runtime_error("synthetic decode failure");
         }, 1);
-        auto failed = request(throwing, "C:/ipr/failure.CR3", responses);
+        auto failed = held(throwing, QStringLiteral("C:/ipr/failure.CR3"));
         if (!check(waitFor([&] { return failed.done->load(); }) &&
                    !failed.response->errorString().isEmpty(), "loader exception finishes with an error")) return 6;
     }

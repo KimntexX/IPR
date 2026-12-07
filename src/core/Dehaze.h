@@ -1,7 +1,10 @@
 #ifndef IPR_CORE_DEHAZE_H
 #define IPR_CORE_DEHAZE_H
 
-#include <opencv2/core.hpp>
+#include "Image.h"
+#include "Types.h"
+
+#include <memory>
 
 // Dehaze following Lightroom's response, fitted on its neutral -> state pairs.
 // Tone (tests/study_dehaze_law.py, etude-loi-voile-v009): the luminance Y gains
@@ -16,10 +19,30 @@
 // Study: docs/validation/analyses/analyse-effets.md.
 namespace Dehaze {
 
-// Linear RGB image (CV_32FC3), in place; slider value in [-100, 100]. RGB stays nonnegative.
+// Linear RGB image (F32 of three channels), in place; slider value in [-100, 100]. RGB stays nonnegative.
 // pixelScale: pixels of this image per pixel of the full image (1 for the master,
 // below 1 for the preview proxy); radii are defined on the full image.
-void apply(cv::Mat &linearRgb, int amount, double pixelScale = 1.0);
+// local: per-pixel value added to the slider (LocalValues), the sum within
+// [-100, 100]; empty for none. The smooth tone change is computed at a few values
+// of the map (at most 8, one 64-pixel blur each) and mixed per pixel; a pixel at
+// zero stays untouched.
+// The reduced maps of a whole canvas at full resolution (without local values), kept so that a
+// part of it renders alone: they do not depend on the slider; the tone change of each slider value
+// is made from them once, when a part first asks for it. Shared by every copy.
+struct Layers
+{
+    struct State;
+    ipr::Size canvas;
+    std::shared_ptr<State> state;
+};
+
+// record: when given, receives the layers of this render, only at pixelScale 1 without local values.
+void apply(ipr::Image &linearRgb, int amount, double pixelScale = 1.0, const ipr::Image &local = {},
+           Layers *record = nullptr);
+// A part of apply on the whole canvas, the same pixels: linearRgb holds the part at origin of the
+// canvas (every stage before it at full resolution); layers recorded by apply on the whole canvas
+// with the same input, at any slider value. Reads no pixel around the part. False without layers.
+bool applyRegion(ipr::Image &linearRgb, int amount, ipr::Point2i origin, const Layers &layers);
 
 } // namespace Dehaze
 

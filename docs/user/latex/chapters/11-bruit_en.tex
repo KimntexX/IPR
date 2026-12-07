@@ -1,0 +1,73 @@
+% translation-source: docs/user/latex/chapters/11-bruit.tex; sha256: 674f73eab4039e3493aecc137db96eb8a15396a5d8f001d50d7ad85e95712745
+\chapter{Noise reduction}
+\section{Master control and advanced settings}
+The \emph{Noise reduction} slider spans 0 to 100, with zero as reference.
+It controls luminance and color together, with a different progression for
+each component. Its scale is not equivalent to Lightroom's. Open
+\emph{Advanced} to adjust the two components independently. A custom pair
+may display \emph{Custom} on the master control.
+
+\section{Separate two components}
+\emph{Luminance Noise} targets brightness fluctuations, and \emph{Color Noise}
+targets unwanted color variation. Both controls range from 0 to 100 and default
+to zero. Their presence does not mean the engine uses AI equivalent to another
+application's.
+
+\section{Signed development}
+IPR selects the RAW development mode automatically. When it develops a Canon
+CR2 or CR3, it preserves signal below the black level. In this \emph{signed}
+mode, luminance noise reduction works on the sensor signal before lens
+corrections and the DCP profile. Other formats, including DNG, JPEG, and TIFF,
+use standard development.
+
+When a CR2 or CR3 edited in standard mode opens in signed mode, IPR shows
+the change in the RAW panel. It preserves edit settings and history.
+Restoring a history step also uses signed development.
+
+The separate U-Net control is described in
+\emph{AI-assisted denoising and selection}.
+
+\section{Qualify camera noise}
+\label{sect:qualifier-bruit}
+In the \emph{Preferences} menu, choose \emph{Qualify Camera Noise…}.
+Use a separate folder for each camera and RAW mode. RAW and C-RAW are
+qualified separately. For each ISO, the dialog recommends eight darks
+at 1/200 s with the lens cap on, and eight flat-field levels on a tripod.
+Take two photos at each level under steady light, changing the shutter
+speed while keeping the aperture fixed. IPR requires six usable levels
+for fitting and checks the reserved level separately.
+
+Choose the session folder and check which ISO values are ready in the plan.
+Select \emph{Measure and Qualify}. IPR measures sensor noise and checks
+the estimated law on reserved captures. Results distinguish qualified ISO
+values from refusals and show which pairs to reshoot. An \emph{Uneven
+lighting} warning indicates variation across the frame. IPR keeps the
+measurement when the other checks pass.
+
+\emph{Save Local Profile} makes qualified ISO values available to this
+installation of IPR for the matching camera and RAW mode. IPR can use
+them for denoising, stacking, and HDR merging. When no law is available
+at an ISO, IPR estimates noise for each photo. \emph{Export Report…}
+saves the session results. \emph{Export Contribution…} creates a JSON
+file you can share if you wish.
+
+If an error interrupts reading or measurement, the dialog becomes
+usable again and displays the problem. After a read error, select
+the folder again. After a measurement error, select
+\emph{Measure and Qualify} again from the plan. If the message reports
+insufficient memory, close other applications before retrying.
+
+\section{How to use it}
+First correct the useful exposure and examine a fairly uniform dark region,
+then a textured region. Gradually increase color reduction if colored blotches
+are visible. Then adjust luminance while checking hair, fabric and fine detail.
+Return to fit-to-view to assess the overall impression.
+
+\paragraph{Example.}
+For a high-ISO photo, do not judge only the dark background. Also compare
+texture and a sharp edge. Use \touche{Ctrl + 1}, remembering the preview's
+resolution, then inspect a full-resolution export before a final detail decision.
+
+\attention{Stronger noise reduction may remove real detail. A Lightroom
+reference made with AI denoising is not an equal-algorithm comparison.}
+\gestesreglages

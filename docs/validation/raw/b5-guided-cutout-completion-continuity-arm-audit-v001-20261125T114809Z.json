@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "measured_at_utc": "2026-11-25T11:48:09.579882+00:00",
+  "plan_sha256": "d3bee10ad74d3e048f7e00c2f850cfa6f49aa7cadefb1dca326bb78a4c12b8ed",
+  "source": "6V1A9539",
+  "reference_reviewed": false,
+  "method": "Diagnostic upper bounds: keep all connected tracked strips, then only the existing strong anchors and their bounded intervals before colour consistency.",
+  "proposed_draft_pixels": 4648,
+  "draft_pixels_on_tracked_connected_strips": 3645,
+  "draft_pixels_with_anchors_before_chroma": 0,
+  "draft_pixels_after_full_control": 0
+}

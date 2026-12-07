@@ -1,0 +1,65 @@
+% translation-source: docs/user/latex/chapters/04-raw-profils.tex; sha256: f072cd917239b74ac90d4b00fe2d248c8c67be4e68a04c74ded9abd853873ab4
+\chapter{RAW development and profiles}
+\section{Choose the starting rendition}
+The \emph{RAW Development / Profile} group selects a DCP profile compatible
+with the photo. Choices depend on the camera, installed profiles and build.
+Check the description of the profile actually used, not just the requested
+name in a list.
+
+A camera profile defines a starting rendition: it may change colors, contrast
+and apparent brightness before edits. Two applications need not produce
+identical pixels from similarly named profiles. This group does not treat
+a JPEG as a RAW and apply a camera DCP to it.
+
+\section{IPR’s styles}
+IPR contains three styles for the EOS 60D and the EOS R6 Mark III: \emph{IPR Neutral},
+\emph{IPR Standard} and \emph{IPR Vivid}. They need no other software.
+\emph{Neutral} is the softest, \emph{Standard} has more contrast, and \emph{Vivid}
+also strengthens the colors. Without Adobe’s profiles on the computer, a photo opens
+with \emph{IPR Neutral}. With them, it opens with \emph{Camera Neutral}; IPR’s styles
+stay in the list.
+
+\section{Change profiles}
+Select a list entry, wait for processing, then compare. The engine can avoid
+a complete re-decode when a compatible buffer is available; the interface
+indicates this capability. It does not guarantee that every development
+change is instantaneous. Commands that could change development are disabled
+during some operations.
+
+\section{Choose the profiles of the list and make your own}
+The list names profiles without the camera: it only shows those of the open photo.
+Its last line, \emph{Other…}, opens the \emph{Color profiles} window, with every
+profile usable with this camera, sorted by origin.
+Move the window by its title to clear the photo.
+\begin{itemize}
+\item A profile’s checkbox puts it in the list or takes it off, for every camera.
+A photo that uses a profile taken off keeps it.
+\item \emph{Use} applies the profile to the open photo.
+\item \emph{Import a profile…} adds a \texttt{.dcp} file made for this camera.
+\item \emph{Create a profile…} starts from an IPR style: set the contrast and
+saturation, give a name, then \emph{Create and apply}.
+\item \emph{Remove} puts one of your profiles in the bin. Photos that used it show
+a warning and ask for another profile.
+\end{itemize}
+A profile made this way is a matter of taste, not a measure of the camera. It never
+changes once written: for other settings, create another profile.
+
+\section{Automatic white balance and calibration}
+The \emph{Automatic white balance} checkbox appears here once. Manual
+temperature and tint remain under \emph{Color}. Do not confuse automatic
+balance, shooting temperature and the DCP profile.
+
+RAW calibration is an advanced preference, accessed using
+\touche{Ctrl + comma}, \emph{Advanced · RAW} tab. Compatible cameras and modes
+have default calibration. Check its applied status in the description:
+an enabled checkbox does not guarantee that an unknown file has an available
+characterization.
+
+\attention{The advanced choice concerns the open image and its sidecar, not
+a new global preference for every subsequent photo. Change the calibration
+manifest only under a controlled protocol.}
+
+\paragraph{Example.}
+To compare profiles, keep edits identical, disable corrections unnecessary
+for the test, change only the profile, then inspect skin tones, vivid colors
+and highlights. Record white balance for reproducibility.

@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-11-25T13:20:57.436268+00:00",
+  "worklist_sha256": "dd42cba0ba1986458d9c659453d2ec32795a97f25b48d157f95e1bc657a9df9d",
+  "paths_read": "annotation metadata only; no held image or mask pixels read",
+  "locked_test_cases": 20,
+  "locked_session_groups": 10,
+  "locked_cameras": {
+    "Canon EOS 60D": 16,
+    "Canon EOS R6 Mark III": 4
+  },
+  "locked_cases_with_reviewed_references": 0,
+  "locked_cases_with_recorded_gestures": 0
+}

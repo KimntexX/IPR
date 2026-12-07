@@ -11,6 +11,7 @@ struct ImageMetadata
     QString format;
     QString cameraMake;
     QString cameraModel;
+    QString rawMode = QStringLiteral("raw");   // "c-raw" for a Canon CRAW, the mode of its noise law
     QString lensMake;
     QString lensModel;
     QString embeddedColorProfile;
@@ -19,13 +20,16 @@ struct ImageMetadata
     QString lcpPath;
     QString lcpSha256;
     bool lensGeometryApplied = false;
+    double lensZoom = 1.0;   // the enlargement that fills the frame after that correction
     bool lensVignettingApplied = false;
     bool chromaticAberrationApplied = false;
     QDateTime captureDate;
     QString location;
     int iso = 0;
     double focalLengthMm = 0.0;
+    double sensorWidthMm = 0.0;     // long side, 0 when unknown; the format's, not a measure of this body
     double exposureSeconds = 0.0;
+    double aperture = 0.0;          // f-number, 0 when unknown
     int rating = 0;
     QString colorLabel;
     bool opticalBlackLevelEstimated = false;

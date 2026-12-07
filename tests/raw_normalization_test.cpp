@@ -27,13 +27,13 @@ int main(int argc,char **argv)
     c.profilePath=dir.filePath("neutral.dcp");
     if(!write(c.profilePath,"dcp"))return 1;
     c.cameraMake="Canon";c.cameraModel="EOS R6 Mark III";
-    c.decoderId="libraw";c.decoderVersion="0.22.2-Release";
+    c.decoderId="libraw";c.decoderVersion="0.22.3-Release";
     c.iso=100;c.black.fill(512);c.nativeWhiteLevel=15871;
     c.cameraWhiteBalance=c.nativeBaselineUnknown=true;
     const auto rule=[&](QString model,int low,int high,int white,double ev){return QJsonObject{
         {"camera_make","Canon"},{"camera_model",model},{"profile_sha256",hash("dcp")},
         {"format_extension","cr3"},
-        {"decoder_id","libraw"},{"decoder_version","0.22.2-Release"},
+        {"decoder_id","libraw"},{"decoder_version","0.22.3-Release"},
         {"native_white_min",13000},{"native_white_max",17000},{"black_min",low},{"black_max",high},
         {"white_level",white},{"baseline_exposure_ev",ev},{"provenance","camera-mode rendering test"}};};
     const QJsonObject low=rule(c.cameraModel,400,640,13995,.26),
@@ -42,8 +42,8 @@ int main(int argc,char **argv)
         {"profile_sha256",hash("dcp")},{"baseline_exposure_ev",.35},
         {"exposure_compensation_ev",-.02},{"provenance","user accepted R7 rendering"}};
     const auto path=dir.filePath("normalization.json");
-    const auto save=[&](QJsonArray entries,QJsonArray render=QJsonArray{},QString version="0.22.2-Release"){
-        if(version!="0.22.2-Release") {
+    const auto save=[&](QJsonArray entries,QJsonArray render=QJsonArray{},QString version="0.22.3-Release"){
+        if(version!="0.22.3-Release") {
             for(qsizetype i=0;i<entries.size();++i) {
                 auto entry=entries[i].toObject();entry["decoder_version"]=version;entries[i]=entry;
             }
@@ -85,6 +85,18 @@ int main(int argc,char **argv)
     if(!check(!RawNormalization::resolve({},c),"explicit disable has no config I/O"))return 1;
     if(!write(c.profilePath,"different")||!check(!RawNormalization::resolve(path,c),"modified DCP not assigned another profile's correction"))return 1;
     if(!write(c.profilePath,"dcp"))return 1;
+    {
+        // IPR's own styles: the white of the sensor mode, without the exposure of another profile.
+        auto own=c;own.profilePath=QStringLiteral(IPR_OWN_PROFILE_DIRECTORY "/Canon EOS R6 Mark III IPR Neutral.dcp");
+        if(!save({low,high,r7},{rendering}))return 1;
+        auto found=RawNormalization::resolve(path,own);
+        if(!check(found&&found->whiteLevel==13995&&found->baselineExposureEv==0&&found->profileExposureCompensationEv==0,
+            "an IPR style takes the sensor's white alone"))return 1;
+        own.black.fill(2047);found=RawNormalization::resolve(path,own);
+        if(!check(found&&found->whiteLevel==14351&&found->baselineExposureEv==0,"of the mode the photo was taken in"))return 1;
+        own.black.fill(1024);
+        if(!check(!RawNormalization::resolve(path,own),"and nothing for a mode not measured"))return 1;
+    }
     if(!save({low,low})||!check(!RawNormalization::resolve(path,c),"overlapping rules rejected"))return 1;
     if(!save({low},{},"different")||!check(!RawNormalization::resolve(path,c),"backend mismatch"))return 1;
     for(const auto &key:{QString("format_extension"),QString("decoder_id"),QString("decoder_version"),

@@ -13,7 +13,7 @@ from urllib.parse import quote
 import zipfile
 
 import delivery_policy as policy
-from ci import cache, release_version
+from ci import cache, release_version, write_checksum
 
 ROOT = Path(__file__).resolve().parents[1]
 HOSTS = {'windows-2022': 'windows-x64', 'ubuntu-24.04': 'ubuntu-24.04-x64',
@@ -58,6 +58,8 @@ def existing_tag_commit(repository, tag):
 def validate_plan(plan):
     if plan.get('schema') != 1:
         raise ValueError('Unsupported release plan')
+    if plan.get('published_configurations') != json.loads(policy.matrix_value(policy.PACKAGE_MATRIX))['include']:
+        raise ValueError('Release plan differs from the selected publication targets')
     repository = os.environ['GITHUB_REPOSITORY']
     if plan.get('repository') != repository:
         raise ValueError('Foreign release plan')
@@ -80,7 +82,8 @@ def make_plan(tag):
     if approval['branch'] != 'main' or policy.git('rev-parse', 'HEAD') != approval['main_sha']:
         raise ValueError('Release planning must check out its exact main commit')
     plan = dict(schema=1, repository=os.environ['GITHUB_REPOSITORY'], tag=tag,
-                version=version_from_tag(tag), created_utc=datetime.now(timezone.utc).isoformat(), **approval)
+                version=version_from_tag(tag), created_utc=datetime.now(timezone.utc).isoformat(),
+                published_configurations=json.loads(policy.matrix_value(policy.PACKAGE_MATRIX))['include'], **approval)
     validate_plan(plan)
     return plan
 
@@ -215,9 +218,7 @@ def publish(plan, plan_path, directory):
     provenance = directory / ('IPR-' + plan['tag'] + '-provenance.json')
     write_json(provenance, dict(schema=1, plan=plan, artifacts=records,
                                published_payloads='The same bytes verified by the build and download jobs; no rebuild'))
-    checksum = provenance.with_name(provenance.name + '.sha256')
-    with checksum.open('x', encoding='ascii') as stream:
-        stream.write(digest(provenance) + '  ' + provenance.name + '\n')
+    checksum = write_checksum(provenance, exclusive=True)
     assets = [directory / item['name'] for record in records for item in record['files']] + [provenance, checksum]
     notes = directory.parent / 'release-notes.md'
     with notes.open('x', encoding='utf-8') as stream:
@@ -251,7 +252,8 @@ def main(argv=None):
             parser.error('plan requires --tag and --output')
         plan = make_plan(args.tag)
         write_json(args.output, plan)
-        policy.emit({key: plan[key] for key in ('build_sha', 'main_sha', 'tag', 'version')})
+        policy.emit(dict({key: plan[key] for key in ('build_sha', 'main_sha', 'tag', 'version')},
+                         package_matrix=policy.matrix_value(policy.PACKAGE_MATRIX)))
         return 0
     if not args.plan:
         parser.error('--plan is required')

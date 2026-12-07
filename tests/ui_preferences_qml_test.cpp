@@ -1,8 +1,12 @@
+#include "ApplicationInfo.h"
+#include "LensSourceService.h"
 #include "UiPreferences.h"
 #include "imageeditor.h"
 #include "controlled_memory.h"
 #include "imageprovider.h"
 
+#include <QFile>
+#include <QCryptographicHash>
 #include <QGuiApplication>
 #include <QFont>
 #include <QFontDatabase>
@@ -24,6 +28,7 @@
 #include <QUrl>
 #include <QWindow>
 #include <QtQml>
+#include <functional>
 #include <iostream>
 #include <cmath>
 
@@ -178,8 +183,61 @@ int main(int argc, char **argv)
         preferences.setValue("layout/showHistogram", false);
         preferences.setValue("layout/showFilmstrip", false);
         preferences.setValue("theme/background", "#112233");
+        // Neither source on this computer; Lensfun served from a folder.
+        QTemporaryDir lenses;
+        qputenv("IPR_ADOBE_CAMERARAW_DIR", lenses.filePath("adobe").toUtf8());
+        LensfunDatabase::setRootForTests(lenses.filePath("lensfun"));
+        const QByteArray database = "<lensdatabase version=\"2\"></lensdatabase>";
+        QFile served(lenses.filePath("a.xml"));
+        if (!check(served.open(QIODevice::WriteOnly) && served.write(database) == database.size() && served.flush(), "Lensfun served")) return 1;
+        LensfunDatabase::Release release;
+        release.commit = QString(40, QLatin1Char('a'));
+        release.date = QStringLiteral("2026-12-03");
+        release.url = QUrl::fromLocalFile(lenses.path()).toString() + QStringLiteral("/%1");
+        release.credit = QStringLiteral("Lensfun contributors");
+        release.licence = QStringLiteral("CC BY-SA 3.0");
+        release.bytes = database.size();
+        release.files.push_back({QStringLiteral("a.xml"), database.size(),
+                                 QString::fromLatin1(QCryptographicHash::hash(database, QCryptographicHash::Sha256).toHex())});
+        LensSourceService lensSources({release, {}, {}});
+        engine.rootContext()->setContextProperty("lensSources", &lensSources);
         engine.rootContext()->setContextProperty("imageEditor", &editor);
         engine.rootContext()->setContextProperty("uiPreferences", &preferences);
+        // An installed program: its licence texts beside it, in share/IPR/licenses.
+        QTemporaryDir installed;
+        if (!check(installed.isValid() && QDir(installed.path()).mkpath(QStringLiteral("bin")) &&
+                   QDir(installed.path()).mkpath(QStringLiteral("share/IPR/licenses")), "an installed layout")) return 1;
+        if (!check(ApplicationInfo::licencesFolder(QString()).isEmpty() &&
+                   ApplicationInfo::licencesFolder(installed.path()).isEmpty() &&
+                   ApplicationInfo::licencesFolder(installed.filePath(QStringLiteral("bin"))) ==
+                       QFileInfo(installed.filePath(QStringLiteral("share/IPR/licenses"))).canonicalFilePath(),
+                   "the licence folder is found beside an installed program, and only there")) return 1;
+        const QString licences = installed.filePath(QStringLiteral("share/IPR/licenses"));
+        {
+            QDir(licences).mkpath(QStringLiteral("onnxruntime"));
+            QFile mit(licences + QStringLiteral("/MIT.txt"));
+            QFile onnx(licences + QStringLiteral("/onnxruntime/LICENSE"));
+            QFile image(licences + QStringLiteral("/logo.png"));
+            QFile outside(installed.filePath(QStringLiteral("share/IPR/secret.txt")));
+            if (!check(mit.open(QIODevice::WriteOnly) && mit.write("Permission is hereby granted, gratuitement.") > 0 &&
+                       onnx.open(QIODevice::WriteOnly) && onnx.write("MIT License") > 0 &&
+                       image.open(QIODevice::WriteOnly) && outside.open(QIODevice::WriteOnly),
+                       "licence fixtures")) return 1;
+        }
+        if (!check(ApplicationInfo::licenceFiles(licences) == QStringList({"MIT.txt", "onnxruntime/LICENSE"}) &&
+                   ApplicationInfo::licenceText(licences, QStringLiteral("MIT.txt")).value_or(QString()) ==
+                       QStringLiteral("Permission is hereby granted, gratuitement.") &&
+                   !ApplicationInfo::licenceText(licences, QStringLiteral("../secret.txt")) &&
+                   !ApplicationInfo::licenceText(licences, installed.filePath(QStringLiteral("share/IPR/secret.txt"))) &&
+                   !ApplicationInfo::licenceText(licences, QStringLiteral("missing.txt")) &&
+                   ApplicationInfo::licenceFiles(QString()).isEmpty(),
+                   "the licence texts are listed and read inside their folder only")) return 1;
+        if (!check(ApplicationInfo::reportPage(QStringLiteral("fr_FR")) == QUrl("https://ipr.drive-photo.fr/fr/signaler/") &&
+                   ApplicationInfo::reportPage(QStringLiteral("en_US")) == QUrl("https://ipr.drive-photo.fr/en/report/"),
+                   "a report goes to the site's form, in the language of the interface")) return 1;
+        QCoreApplication::setApplicationVersion(QStringLiteral("1.0.0-test"));
+        ApplicationInfoObject applicationInfo(installed.filePath(QStringLiteral("bin")));
+        engine.rootContext()->setContextProperty("appInfo", &applicationInfo);
         QQmlComponent mainComponent(&engine, QUrl(QStringLiteral("qrc:/IPR/Main.qml")));
         QScopedPointer<QObject> root(mainComponent.create());
         if (!root) { std::cerr << mainComponent.errorString().toStdString(); return 1; }
@@ -202,6 +260,91 @@ int main(int argc, char **argv)
                    !histogram->property("visible").toBool() &&
                    root->property("color").value<QColor>() == QColor("#112233"),
                    "Main should restore the window, theme and hidden panels")) return 1;
+        auto *footer = root->property("footer").value<QObject *>();
+        if (!check(footer && footer->property("font").value<QFont>().pointSize() == 12,
+                   "the message area is written at 12 points")) return 1;
+
+        // A failed command shows where the user acted, two seconds, then fades.
+        auto *errorPopup = root->findChild<QObject *>(QStringLiteral("commandErrorPopup"));
+        if (!check(errorPopup != nullptr, "the window has its error message")) return 1;
+        const auto settle = [](int milliseconds) {
+            QEventLoop loop;
+            QTimer::singleShot(milliseconds, &loop, &QEventLoop::quit);
+            loop.exec();
+        };
+        const auto until = [&](const std::function<bool()> &done, int milliseconds) {
+            QElapsedTimer clock;
+            clock.start();
+            while (!done() && clock.elapsed() < milliseconds)
+                settle(5);
+            return done();
+        };
+        // Without a click, above the footer, and no button touched.
+        emit editor.errorReported(QStringLiteral("no button"));
+        if (!check(until([&] { return errorPopup->property("opened").toBool(); }, 1000) &&
+                   errorPopup->property("shownOn").value<QObject *>() == nullptr &&
+                   errorPopup->property("detail").toString() == QStringLiteral("no button"),
+                   "an error without a click shows by itself")) return 1;
+        QMetaObject::invokeMethod(errorPopup, "close");
+        if (!check(until([&] { return !errorPopup->property("visible").toBool(); }, 2000), "it can be closed")) return 1;
+
+        QQmlComponent buttonComponent(&engine, QUrl(QStringLiteral("qrc:/IPR/PreferenceButton.qml")));
+        auto *probeWindow = qobject_cast<QQuickWindow *>(window);
+        QScopedPointer<QObject> buttonObject(buttonComponent.createWithInitialProperties(
+            {{QStringLiteral("width"), 120}, {QStringLiteral("x"), 200}, {QStringLiteral("y"), 200}}));
+        auto *probeButton = qobject_cast<QQuickItem *>(buttonObject.data());
+        if (!check(probeWindow && probeButton, "a button to press")) return 1;
+        probeButton->setParentItem(probeWindow->contentItem());
+        probeButton->setZ(1000);
+        const QPointF inside = probeButton->mapToScene(QPointF(60, 15));
+        const auto press = [&](QEvent::Type type, const QPointF &point) {
+            QMouseEvent event(type, point, QPointF(probeWindow->mapToGlobal(point.toPoint())), Qt::LeftButton,
+                              type == QEvent::MouseButtonRelease ? Qt::NoButton : Qt::MouseButtons(Qt::LeftButton),
+                              Qt::NoModifier);
+            QCoreApplication::sendEvent(probeWindow, &event);
+            QCoreApplication::processEvents();
+        };
+        settle(50);
+        press(QEvent::MouseButtonPress, inside);
+        press(QEvent::MouseButtonRelease, inside);
+        emit editor.errorReported(QStringLiteral("this button"));
+        QElapsedTimer shown;
+        shown.start();
+        if (!check(until([&] { return errorPopup->property("opened").toBool(); }, 1000) &&
+                   errorPopup->property("shownOn").value<QObject *>() == probeButton &&
+                   probeButton->property("errorShown").toBool(), "the error shows on the button just released")) return 1;
+        if (!check(until([&] { return probeButton->scale() > 1.05; }, 1000), "the button grows")) return 1;
+        if (!check(errorPopup->property("y").toReal() >= inside.y(), "the message is under the button")) return 1;
+        settle(1000);
+        if (!check(errorPopup->property("opened").toBool() && errorPopup->property("opacity").toReal() == 1.0,
+                   "it stays fully visible for the first second")) return 1;
+        if (!check(until([&] { const qreal o = errorPopup->property("opacity").toReal(); return o > 0.0 && o < 1.0; }, 2500),
+                   "then it fades")) return 1;
+        if (!check(shown.elapsed() >= 1900, "not before two seconds")) return 1;
+        if (!check(!probeButton->property("errorShown").toBool(), "the button lets go as it fades")) return 1;
+        if (!check(until([&] { return !errorPopup->property("visible").toBool(); }, 1500), "and it leaves by itself")) return 1;
+        if (!check(until([&] { return probeButton->scale() == 1.0; }, 1000), "the button returns to its size")) return 1;
+
+        // A release long ago does not answer for a later failure, and a press elsewhere takes it away.
+        press(QEvent::MouseButtonPress, inside);
+        press(QEvent::MouseButtonRelease, inside);
+        settle(1100);
+        emit editor.errorReported(QStringLiteral("much later"));
+        if (!check(until([&] { return errorPopup->property("opened").toBool(); }, 1000) &&
+                   errorPopup->property("shownOn").value<QObject *>() == nullptr &&
+                   !probeButton->property("errorShown").toBool(), "a late failure is not the button's")) return 1;
+        press(QEvent::MouseButtonPress, inside);
+        press(QEvent::MouseButtonRelease, inside);
+        if (!check(until([&] { return !errorPopup->property("visible").toBool(); }, 1500), "a press takes it away")) return 1;
+        // A button that goes away while its error shows leaves nothing behind.
+        press(QEvent::MouseButtonPress, inside);
+        press(QEvent::MouseButtonRelease, inside);
+        emit editor.errorReported(QStringLiteral("gone"));
+        if (!check(until([&] { return errorPopup->property("shownOn").value<QObject *>() == probeButton; }, 1000), "shown on it")) return 1;
+        buttonObject.reset();
+        if (!check(errorPopup->property("shownOn").value<QObject *>() == nullptr, "the message forgets a button that left")) return 1;
+        QMetaObject::invokeMethod(errorPopup, "close");
+        if (!check(until([&] { return !errorPopup->property("visible").toBool(); }, 1500), "and closes")) return 1;
         preferences.setValue("layout/showImageInfo", true);
         preferences.setValue("layout/showHistogram", true);
         preferences.setValue("layout/showFilmstrip", true);
@@ -210,6 +353,15 @@ int main(int argc, char **argv)
                    !root->findChild<QObject *>("duplicateImageAction")->property("enabled").toBool() &&
                    !root->findChild<QObject *>("exportImageAction")->property("enabled").toBool(),
                    "file actions must guard unavailable engine APIs and missing images")) return 1;
+        auto *openPhotoButton = root->findChild<QQuickItem *>("openImageButton");
+        auto *openFolderButton = root->findChild<QQuickItem *>("openFolderButton");
+        auto *guide = root->findChild<QQuickItem *>("gettingStartedGuide");
+        if (!check(openPhotoButton && openPhotoButton->isVisible() &&
+                   openPhotoButton->property("action").value<QObject *>() == root->findChild<QObject *>("openImageAction") &&
+                   openFolderButton && openFolderButton->isVisible() &&
+                   openFolderButton->property("action").value<QObject *>() == root->findChild<QObject *>("openFolderAction") &&
+                   guide && !guide->isVisible(), "welcome offers distinct photo and folder actions")) return 1;
+        if (!check(captureReview(window, "first-use-welcome"), "welcome capture should save")) return 1;
         qobject_cast<QQuickWindow *>(window)->contentItem()->forceActiveFocus();
         shortcut(Qt::Key_O, Qt::ControlModifier, "o");
         QObject *openDialog = root->findChild<QObject *>("openImageDialog");
@@ -232,9 +384,10 @@ int main(int argc, char **argv)
                    histogram->property("visible").toBool() && dialog->property("visible").toBool(),
                    "panel visibility and preferences dialog should react at runtime")) return 1;
         QObject *tabs = dialog->findChild<QObject *>("preferencesTabs");
-        const QStringList pages{"interfacePreferencesPage", "appearancePreferencesPage", "advancedRawPreferencesPage"};
-        if (!check(tabs && tabs->property("count").toInt() == 3,
-                   "preferences must provide three independent navigation tabs")) return 1;
+        const QStringList pages{"interfacePreferencesPage", "appearancePreferencesPage", "advancedRawPreferencesPage",
+                                "opticsPreferencesPage", "shortcutsPreferencesPage"};
+        if (!check(tabs && tabs->property("count").toInt() == 5,
+                   "preferences must provide five independent navigation tabs")) return 1;
         for (int index = 0; index < pages.size(); ++index) {
             tabs->setProperty("currentIndex", index);
             QCoreApplication::processEvents();
@@ -244,7 +397,97 @@ int main(int argc, char **argv)
                        page->findChild<QObject *>("preferenceScrollBar")->property("width").toDouble() == 6,
                        "each preferences page must fit and use a slim scrollbar")) return 1;
         }
+        // For a visual review: each page of the window saved where IPR_PREFERENCES_GRAB says.
+        if (const QString grab = qEnvironmentVariable("IPR_PREFERENCES_GRAB"); !grab.isEmpty()) {
+            for (int index = 0; index < pages.size(); ++index) {
+                tabs->setProperty("currentIndex", index);
+                QEventLoop drawn;
+                QTimer::singleShot(300, &drawn, &QEventLoop::quit);
+                drawn.exec();
+                if (auto *quick = qobject_cast<QQuickWindow *>(window))
+                    quick->grabWindow().save(QStringLiteral("%1-%2.png").arg(grab).arg(index));
+            }
+        }
+        // The lens sources: one is chosen, then Lensfun is installed from its button.
+        {
+            tabs->setProperty("currentIndex", 3);
+            QCoreApplication::processEvents();
+            const auto shown = [&](const char *name) {
+                QObject *item = dialog->findChild<QObject *>(QString::fromLatin1(name));
+                return item && item->property("visible").toBool();
+            };
+            QObject *source = dialog->findChild<QObject *>("lensSourceSelector");
+            if (!check(source && source->property("currentIndex").toInt() == 0, "the source is automatic at first")) return 1;
+            QMetaObject::invokeMethod(source, "activated", Q_ARG(int, 2));
+            if (!check(preferences.value("lens/source").toString() == QLatin1String("lensfun") &&
+                       !preferences.setValue("lens/source", "other"),
+                       "the chosen source is kept, another word is not")) return 1;
+            if (!check(shown("installLensfunButton") && shown("installAdobeButton") && !shown("cancelLensfunButton") && !shown("lensSourceMessage"),
+                       "both missing sources offer their installation")) return 1;
+            QMetaObject::invokeMethod(dialog->findChild<QObject *>("installLensfunButton"), "clicked");
+            if (!check(shown("cancelLensfunButton") && shown("lensfunProgress") && !shown("installLensfunButton") &&
+                       !dialog->findChild<QObject *>("installAdobeButton")->property("enabled").toBool(), "one installation at a time")) return 1;
+            for (int waited = 0; waited < 500 && !lensSources.task().isEmpty(); ++waited) settle(10);
+            if (!check(lensSources.lensfunInstalled() && !shown("installLensfunButton") && !shown("cancelLensfunButton") && shown("lensSourceMessage"),
+                       "the page follows the installation")) return 1;
+        }
+        // A shortcut is typed into its field, then works: Ctrl+H hides the histogram.
+        {
+            tabs->setProperty("currentIndex", 4);
+            QCoreApplication::processEvents();
+            const std::function<QQuickItem *(QQuickItem *, const QString &)> item =
+                [&](QQuickItem *from, const QString &name) -> QQuickItem * {
+                if (!from) return nullptr;
+                if (from->objectName() == name) return from;
+                for (QQuickItem *child : from->childItems())
+                    if (QQuickItem *found = item(child, name)) return found;
+                return nullptr;
+            };
+            auto *quick = qobject_cast<QQuickWindow *>(window);
+            QQuickItem *field = item(quick ? quick->contentItem() : nullptr, QStringLiteral("shortcut_showHistogram"));
+            if (!check(field && preferences.shortcuts().value("showHistogram").toString() == QStringLiteral("F8"),
+                       "the histogram command has a shortcut field, F8 by default")) return 1;
+            QMetaObject::invokeMethod(field, "clicked");
+            QCoreApplication::processEvents();
+            QKeyEvent press(QEvent::KeyPress, Qt::Key_H, Qt::ControlModifier, QStringLiteral("h"));
+            QKeyEvent release(QEvent::KeyRelease, Qt::Key_H, Qt::ControlModifier, QStringLiteral("h"));
+            QCoreApplication::sendEvent(window, &press);
+            QCoreApplication::sendEvent(window, &release);
+            QCoreApplication::processEvents();
+            if (!check(preferences.shortcuts().value("showHistogram").toString() == QStringLiteral("Ctrl+H"),
+                       "the combination typed into the field becomes the shortcut")) return 1;
+            QMetaObject::invokeMethod(dialog, "close");
+            QCoreApplication::processEvents();
+            {
+                QEventLoop closing;
+                QTimer::singleShot(250, &closing, &QEventLoop::quit);
+                closing.exec();
+            }
+            const bool shown = histogram->property("visible").toBool();
+            shortcut(Qt::Key_H, Qt::ControlModifier, "h");
+            if (!check(histogram->property("visible").toBool() != shown, "the new shortcut toggles the histogram")) return 1;
+            shortcut(Qt::Key_H, Qt::ControlModifier, "h");
+            QObject *mark = root->findChild<QObject *>(QStringLiteral("showHistogramAction"));
+            if (!check(mark && mark->property("checked").toBool() == shown && preferences.resetShortcut("showHistogram") &&
+                       preferences.shortcuts().value("showHistogram").toString() == QStringLiteral("F8"),
+                       "the Display action follows the panel; Reset gives back IPR's shortcut")) return 1;
+            window->requestActivate();
+            QMetaObject::invokeMethod(dialog, "open");
+            QCoreApplication::processEvents();
+        }
         tabs->setProperty("currentIndex", 0);
+        {
+            auto *neural = dialog->findChild<QObject *>("neuralDenoiseCheckBox");
+            auto *strength = dialog->findChild<QObject *>("neuralDenoiseStrength");
+            if (!check(neural && !strength && !neural->property("checked").toBool() &&
+                       neural->property("text").toString().contains(QStringLiteral("U-Net")),
+                       "neural preference is permission only, with no strength")) return 1;
+            auto *segmentation = dialog->findChild<QObject *>("segmentationCheckBox");
+            auto *segmentationStatus = dialog->findChild<QObject *>("segmentationStatusLabel");
+            if (!check(segmentation && !segmentation->property("checked").toBool() && segmentationStatus &&
+                       !segmentationStatus->property("visible").toBool(),
+                       "object detection is an authorisation, off by default")) return 1;
+        }
         QObject *background = dialog->findChild<QObject *>("preference_canvasBackground");
         QObject *infoSize = dialog->findChild<QObject *>("preference_imageInfoFontSize");
         if (!check(infoSize, "preferences must expose information text sizing")) return 1;
@@ -392,13 +635,28 @@ int main(int argc, char **argv)
         if (!check(image.save(first) && image.save(second), "navigation fixtures should save")) return 1;
         editor.openImage(QUrl::fromLocalFile(first));
         settleEditor(editor);
-        editor.setBrightness(1);
+        auto *dismissGuide = root->findChild<QQuickItem *>("dismissGettingStartedButton");
+        auto *reopenGuide = root->findChild<QObject *>("gettingStartedMenuItem");
+        if (!check(guide->isVisible() && dismissGuide && reopenGuide &&
+                   !openPhotoButton->isVisible() && !openFolderButton->isVisible(),
+                   "the first photo shows the guide and replaces the welcome buttons")) return 1;
+        if (!check(captureReview(window, "first-use-photo"), "first photo capture should save")) return 1;
+        if (!check(QMetaObject::invokeMethod(dismissGuide, "click") && !guide->isVisible() && preferences.sync(),
+                   "dismissing the guide saves the choice")) return 1;
+        if (!check(!UiPreferences(preferences.filePath()).value("layout/showGettingStarted").toBool(),
+                   "a new preferences instance loads the dismissal")) return 1;
+        if (!check(QMetaObject::invokeMethod(reopenGuide, "triggered") && guide->isVisible() &&
+                   QMetaObject::invokeMethod(dismissGuide, "click") && !guide->isVisible(),
+                   "the Help menu can reopen the guide after dismissal")) return 1;
+        editor.setAdjustment(QStringLiteral("brightness"), 1);
         settleEditor(editor);
         shortcut(Qt::Key_R, Qt::ControlModifier | Qt::ShiftModifier, "R");
         auto *resetConfirmation = root->findChild<QObject *>("resetAdjustmentsDialog");
         if (!check(resetConfirmation && resetConfirmation->property("visible").toBool() && editor.adjustmentValue("brightness") == 1,
                    "reset shortcut must ask before changing the current recipe")) return 1;
         if (!check(captureReview(window, "reset-confirmation"), "confirmation capture should save when requested")) return 1;
+        if (!check(resetConfirmation->property("contentItem").value<QObject *>()->property("text").toString()
+                       .contains(QStringLiteral("Annuler")), "the reset confirmation says that undo takes it back")) return 1;
         QMetaObject::invokeMethod(resetConfirmation, "close");
         QCoreApplication::processEvents();
         shortcut(Qt::Key_R, Qt::ControlModifier | Qt::ShiftModifier, "R");
@@ -407,7 +665,7 @@ int main(int argc, char **argv)
         if (!check(editor.adjustmentValue("brightness") == 0, "confirmed reset must update the engine")) return 1;
         if (!check(!root->findChild<QObject *>("pasteAdjustmentsAction")->property("enabled").toBool(),
                    "paste must be unavailable before copying a recipe")) return 1;
-        editor.setBrightness(.75f);
+        editor.setAdjustment(QStringLiteral("brightness"), .75f);
         settleEditor(editor);
         shortcut(Qt::Key_C, Qt::ControlModifier | Qt::ShiftModifier, "C");
         if (!check(editor.hasCopiedAdjustments(), "copy shortcut must capture current edits")) return 1;
@@ -421,10 +679,23 @@ int main(int argc, char **argv)
         if (!check(QFileInfo::exists(first + ".ipr"), "save shortcut must persist edits")) return 1;
         editor.resetAdjustments();
         settleEditor(editor);
+        auto *exportButton = visualItem(qobject_cast<QQuickWindow *>(window)->contentItem(), "viewportExportButton");
         shortcut(Qt::Key_E, Qt::ControlModifier, "e");
         auto *exportChooser = root->findChild<QObject *>("exportDialog");
-        if (!check(exportChooser->property("visible").toBool(), "Ctrl E must open the existing export flow")) return 1;
+        if (!check(exportChooser && exportChooser->property("visible").toBool(),
+                   "Ctrl E must open the existing export flow")) return 1;
         QMetaObject::invokeMethod(exportChooser, "close");
+        if (!check(exportButton && exportButton->isVisible() &&
+                   exportButton->property("action").value<QObject *>() == root->findChild<QObject *>("exportImageAction"),
+                   "the toolbar uses the same export action as Ctrl E")) return 1;
+        auto *settingsTab = visualItem(qobject_cast<QQuickWindow *>(window)->contentItem(), "panelTabSettings");
+        auto *retouchTab = visualItem(qobject_cast<QQuickWindow *>(window)->contentItem(), "panelTabRetouch");
+        auto *settingsTabName = settingsTab ? visualItem(settingsTab, "panelTabName") : nullptr;
+        auto *retouchTabName = retouchTab ? visualItem(retouchTab, "panelTabName") : nullptr;
+        if (!check(settingsTabName && settingsTabName->isVisible() && retouchTabName && !retouchTabName->isVisible() &&
+                   QMetaObject::invokeMethod(retouchTab, "click") && retouchTabName->isVisible() &&
+                   !settingsTabName->isVisible() && QMetaObject::invokeMethod(settingsTab, "click"),
+                   "the visible name follows the active tab")) return 1;
         QCoreApplication::processEvents();
         auto *firstStar = visualItem(qobject_cast<QQuickWindow *>(window)->contentItem(), "imageRatingStar0");
         auto *starGlyph = visualItem(qobject_cast<QQuickWindow *>(window)->contentItem(), "imageRatingGlyph0");
@@ -501,6 +772,122 @@ int main(int argc, char **argv)
         settleEditor(editor);
         if (!check(editor.imageDetails().value("name").toString() == "01.png",
                    "previous arrow must return to the announced photo")) return 1;
+        // The keyboard goes through the folder and rates the open photo.
+        shortcut(Qt::Key_Right, Qt::NoModifier, QString());
+        settleEditor(editor);
+        if (!check(editor.imageDetails().value("name").toString() == "02.png", "Right opens the next photo")) return 1;
+        shortcut(Qt::Key_Right, Qt::NoModifier, QString());
+        settleEditor(editor);
+        if (!check(editor.imageDetails().value("name").toString() == "02.png", "Right stops at the last photo")) return 1;
+        shortcut(Qt::Key_Left, Qt::NoModifier, QString());
+        settleEditor(editor);
+        if (!check(editor.imageDetails().value("name").toString() == "01.png", "Left opens the previous photo")) return 1;
+        shortcut(Qt::Key_3, Qt::NoModifier, QStringLiteral("3"));
+        if (!check(editor.imageRating() == 3 &&
+                   root->findChild<QObject *>("rating3Action")->property("checked").toBool(), "3 gives three stars")) return 1;
+        shortcut(Qt::Key_0, Qt::NoModifier, QStringLiteral("0"));
+        if (!check(editor.imageRating() == 0, "0 takes the rating away")) return 1;
+        {
+            // The film strip filter: the ribbon's stars filter, the open photo stays, the arrows
+            // go through the photos shown only.
+            ImageFilterModel *filter = editor.imageFilter();
+            // Made by repeaters: found in the visual tree.
+            QQuickItem *content = qobject_cast<QQuickWindow *>(window)->contentItem();
+            QObject *threeStars = visualItem(content, "filterStar2");
+            QObject *redLabel = visualItem(content, "filterColor_red");
+            QObject *clearFilter = root->findChild<QObject *>(QStringLiteral("clearFilterButton"));
+            // The ribbon is hidden here: the bar's state stands for its cross.
+            QObject *filterBar = root->findChild<QObject *>(QStringLiteral("filmstripFilterBar"));
+            QObject *count = root->findChild<QObject *>(QStringLiteral("filmstripCount"));
+            if (!check(filter && threeStars && redLabel && clearFilter && filterBar && count && !filter->active(),
+                       "the ribbon has its filter")) return 1;
+            shortcut(Qt::Key_3, Qt::NoModifier, QStringLiteral("3"));
+            shortcut(Qt::Key_Right, Qt::NoModifier, QString());
+            settleEditor(editor);
+            if (!check(editor.imageDetails().value("name").toString() == "02.png" && editor.imageRating() == 0,
+                       "the second photo has no stars")) return 1;
+            QMetaObject::invokeMethod(threeStars, "click");
+            QCoreApplication::processEvents();
+            if (!check(filter->minimumRating() == 3 && filter->count() == 2 &&
+                       filterBar->property("active").toBool() &&
+                       count->property("text").toString().startsWith(QStringLiteral("2 sur 2")),
+                       "the open photo stays shown while it does not match")) return 1;
+            shortcut(Qt::Key_Left, Qt::NoModifier, QString());
+            settleEditor(editor);
+            if (!check(editor.imageDetails().value("name").toString() == "01.png" && filter->count() == 1 &&
+                       navigation->property("nextName").toString().isEmpty() &&
+                       !root->findChild<QObject *>("nextImageAction")->property("enabled").toBool(),
+                       "the photo left leaves the strip, and the arrows skip it")) return 1;
+            QMetaObject::invokeMethod(redLabel, "click");
+            QCoreApplication::processEvents();
+            if (!check(filter->colorLabels() == QStringList({"red"}) && filter->count() == 1,
+                       "the open photo stays when a label is asked")) return 1;
+            QMetaObject::invokeMethod(visualItem(content, "imageColorLabel_red"), "click");
+            QCoreApplication::processEvents();
+            if (!check(editor.imageColorLabel() == QStringLiteral("red"), "the info panel stores the label's key")) return 1;
+            QMetaObject::invokeMethod(clearFilter, "click");
+            QCoreApplication::processEvents();
+            if (!check(!filter->active() && filter->count() == 2 && !filterBar->property("active").toBool() &&
+                       count->property("text").toString().startsWith(QStringLiteral("2 image")),
+                       "clearing the filter shows the folder again")) return 1;
+            editor.setImageColorLabel(QString());
+            shortcut(Qt::Key_0, Qt::NoModifier, QStringLiteral("0"));
+            if (!check(editor.imageRating() == 0 && editor.imageColorLabel().isEmpty(), "the photo is as before")) return 1;
+        }
+        {
+            // A focused slider keeps the arrows and the digits it edits.
+            QQuickItem *slider = nullptr;
+            for (QQuickItem *candidate : root->findChildren<QQuickItem *>(QStringLiteral("adjustmentSlider")))
+                if (!slider && candidate->isVisible()) slider = candidate;
+            if (!check(slider != nullptr, "a slider to focus")) return 1;
+            slider->forceActiveFocus();
+            QCoreApplication::processEvents();
+            if (!check(!root->findChild<QObject *>("nextImageAction")->property("enabled").toBool() &&
+                       !root->findChild<QObject *>("rating3Action")->property("enabled").toBool(),
+                       "a focused slider keeps the arrows and the digits")) return 1;
+            qobject_cast<QQuickItem *>(root->findChild<QObject *>("imageViewport"))->forceActiveFocus();
+            QCoreApplication::processEvents();
+            if (!check(root->findChild<QObject *>("nextImageAction")->property("enabled").toBool(),
+                       "the photo keys come back with the focus on the image")) return 1;
+        }
+        // About IPR: the version and the licence, the sources and the licence texts.
+        QMetaObject::invokeMethod(root->findChild<QObject *>("aboutAction"), "trigger");
+        QCoreApplication::processEvents();
+        {
+            QObject *about = root->findChild<QObject *>("aboutDialog");
+            QObject *version = about ? about->findChild<QObject *>("aboutVersion") : nullptr;
+            QObject *licence = about ? about->findChild<QObject *>("aboutLicence") : nullptr;
+            QObject *licencesButton = about ? about->findChild<QObject *>("aboutLicencesButton") : nullptr;
+            if (!check(about && about->property("visible").toBool() && version && licence && licencesButton &&
+                       version->property("text").toString().contains(QStringLiteral("1.0.0-test")) &&
+                       licence->property("text").toString().contains(QStringLiteral("GNU Affero General Public License")) &&
+                       licence->property("text").toString().contains(QStringLiteral("KimntexX")) &&
+                       about->property("components").toList().size() >= 10 &&
+                       licencesButton->property("enabled").toBool(),
+                       "About shows the version, the licence, the components' licences and their texts")) return 1;
+            QObject *aboutBar = about->findChild<QObject *>("preferenceScrollBar");
+            if (!check(aboutBar && aboutBar->property("width").toDouble() == 6,
+                       "About scrolls with the thin bar of the interface")) return 1;
+            QMetaObject::invokeMethod(licencesButton, "clicked");
+            QCoreApplication::processEvents();
+            QObject *reader = root->findChild<QObject *>("licencesDialog");
+            QObject *shown = reader ? reader->findChild<QObject *>("licenceText") : nullptr;
+            if (!check(reader && reader->property("visible").toBool() && shown &&
+                       shown->property("text").toString() == QStringLiteral("Permission is hereby granted, gratuitement."),
+                       "the licence reader shows the first installed text")) return 1;
+            QObject *readerScroller = reader->findChild<QObject *>("licenceScroller");
+            QObject *readerBar = readerScroller ? readerScroller->findChild<QObject *>("preferenceScrollBar") : nullptr;
+            if (!check(readerBar && readerBar->property("width").toDouble() == 6,
+                       "the licence text scrolls with the thin bar of the interface")) return 1;
+            reader->setProperty("current", 1);
+            QCoreApplication::processEvents();
+            if (!check(shown->property("text").toString() == QStringLiteral("MIT License"), "choosing a file shows its text")) return 1;
+            QMetaObject::invokeMethod(reader, "close");
+            QMetaObject::invokeMethod(about, "close");
+            QCoreApplication::processEvents();
+        }
+        if (!check(!root->property("footer").value<QObject *>()->property("text").toString().contains(QStringLiteral("Mio")),
+                   "the status bar keeps the cache figures for its tooltip")) return 1;
         const QPointF collapsedTogglePosition = toggle->mapToItem(nullptr, QPointF(0, 0));
         if (!check(collapsedTogglePosition.x() == expandedTogglePosition.x() &&
                    collapsedTogglePosition.y() > expandedTogglePosition.y(),
@@ -562,7 +949,8 @@ int main(int argc, char **argv)
         if (!check(photoMenu && photoMenu->property("visible").toBool() &&
                    photoMenu->property("currentPhoto").toBool() &&
                    photoMenu->findChild<QObject *>("contextExportImage")->property("enabled").toBool() &&
-                   photoMenu->findChild<QObject *>("contextExportImage")->property("shortcutHint").toString().endsWith("+E") &&
+                   photoMenu->findChild<QObject *>("contextExportImage")->property("shortcutHint").toString() ==
+                       preferences.shortcutLabel(preferences.shortcuts().value("export").toString()) &&
                    !photoMenu->findChild<QObject *>("contextDuplicateImage")->property("enabled").toBool() &&
                    viewport->property("zoomScale").toDouble() == previousZoom,
                    "right-clicking the image must open guarded photo actions without zooming")) return 1;

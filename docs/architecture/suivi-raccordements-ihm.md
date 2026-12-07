@@ -1,5 +1,28 @@
 # IHM — suivi des raccordements au moteur
 
+## Prise en main — 6 décembre 2026
+
+Lot IHM pour la v1 sur `patch_ui`, à partir de `dev` `552bdca` (`v0.9.185-beta`).
+
+1. Rendre l'ouverture d'une photo et celle d'un dossier accessibles dès l'accueil
+   avec les commandes du menu Fichier.
+2. Afficher l'exposition dès le premier développement. Ouvrir Lumière et replier
+   RAW / Profil par défaut. Conserver les états de sections déjà enregistrés.
+   Afficher le nom de l'onglet actif sous son icône.
+3. Rapprocher Avant/après et Exporter. Réutiliser la commande d'export et son
+   récapitulatif. Ajouter une aide non modale sur la première photo, refermable
+   et accessible depuis Aide → Prise en main. Expliquer le compagnon `.ipr`
+   au moment de présenter l'export.
+4. Afficher l'étape du tampon au bord de l'image pendant le geste, avec les
+   états déjà exposés par le panneau Retouche.
+5. Vérifier les profils de préférences vierges et existants, les fenêtres
+   étroites et les libellés français et anglais. Pour l'essai visuel, demander
+   à trois personnes qui découvrent IPR d'ouvrir une photo, de l'éclaircir,
+   de comparer le résultat et de retrouver le fichier exporté.
+   Laisser chaque personne avancer seule, puis noter où elle hésite, quelles
+   commandes elle trouve et si elle distingue le fichier `.ipr` de la photo
+   exportée.
+
 ## État actuel — 22 octobre 2026
 
 La première livraison IHM est déjà intégrée dans `dev` par la
@@ -38,6 +61,88 @@ recompilé localement. Les traductions restent sur le chantier documentaire déd
 | IHM-CONN-002 | À spécifier | Histogramme analytique en amont des courbes, distinct de l'aperçu sRGB |
 | IHM-CONN-003 | En attente moteur | États typés des traitements et révisions de rendu |
 | IHM-CONN-004 | En attente moteur | Comparaison canonique des recettes par groupe |
+| IHM-CONN-012 | Raccordé sur `patch_ui_history`, validé visuellement par l'utilisateur le 2 novembre 2026 | Historique et instantanés : voir ci-dessous |
+| IHM-CONN-013 | Raccordé et validé par l'utilisateur, intégré à `dev` | Panneau Géométrie : voir ci-dessous |
+| IHM-CONN-014 | Raccordé et validé par l'utilisateur | Panneau Assembler : voir ci-dessous |
+| IHM-CONN-015 | Raccordé (`v0.5.110-beta`) ; fonctions validées par l'utilisateur, design à revoir | Panneau Masques : voir ci-dessous |
+| IHM-CONN-016 | Raccordé et assemblage validé par l'utilisateur | Mode Panorama de l'onglet Assembler : voir ci-dessous |
+| IHM-CONN-017 | Raccordé sur `patch_ui_object_removal`, à valider | Onglet Retouche : voir ci-dessous |
+
+#### IHM-CONN-017 — onglet Retouche (B3)
+
+Le moteur expose `editor.retouchControls` (`RetouchControls`, palier E5 du cadenceur, 30 novembre
+2026) : `items` (genre, visibilité, opacité, nombre de coups, source, centre), `add(genre)`,
+`remove`, `setVisible`, `setOpacity`, `setSource(retouche, décalageX, décalageY)`,
+`addStroke(retouche, points, taille, contour)`, `setObjectMargin`, `overlay`. La sélection d'un
+objet par clics reste sur `editor` (`beginObjectRetouch`, `addObjectSelectionClick`…). `MaskOverlay` reçoit un genre `point` pour la poignée de la source.
+Une retouche sans effet est signalée par `statusMessage`.
+
+#### IHM-CONN-016 — mode Panorama de l'onglet Assembler (B8)
+
+`editor.stacking` (`StackSession`) ajoute `startPanorama(urls, projection, garderLesBords)` ;
+`projection` vaut `automatic`, `cylindrical`, `spherical` ou `rectilinear`. Progression, aperçu,
+annulation, export et réouverture sont ceux de l'empilement. Le panneau ne calcule rien.
+
+#### IHM-CONN-015 — panneau Masques (B2)
+
+Le moteur expose `editor.maskControls` (`MaskControls`, palier E5 du cadenceur, 30 novembre 2026) :
+`items` (masques, formes, valeurs), `add(type)`, `remove`, `duplicate`, `move(de, vers)`, `setName`,
+`setVisible`, `setOpacity`, `setValue(masque, réglage, valeur)`, `addShape(masque, type, combinaison)`,
+`removeShape`, `setShape(masque, forme, champs)`, `addStroke(masque, forme, points, taille, contour, flux)`,
+`setContour(masque, forme, points)`. L'affinage (`refineLocalMask`…) et la sélection d'objet restent
+sur `editor`.
+Coordonnées : canevas normalisé ; `MaskOverlay` passe de l'écran, recadré ou non, au canevas.
+`maskControls.overlay` montre la zone d'un masque dans l'aperçu, sans l'enregistrer ni l'exporter.
+
+#### IHM-CONN-014 — panneau Assembler (B7)
+
+Le moteur expose `editor.stacking` (`StackSession`) : `running`, `exporting`, `hasResult`,
+`progress`, `status`, `preview`, `exportedFile`, `start(urls, référence)`, `cancel()`,
+`exportResult(cible, format)`, `suggestedExport(format)`, `discard()`. Le panneau lit la
+sélection du ruban (`selectedImageUrls`) et ne calcule rien : il ouvre le résultat exporté
+par `editor.loadImage`.
+
+#### IHM-CONN-013 — panneau Géométrie (B1)
+
+Le moteur expose `editor.geometryControls` (`GeometryControls`, palier E5 du cadenceur,
+30 novembre 2026) : `values` (valeurs, taille du cadre, `hasCrop`, `identity`, `emptyZones`),
+`setValue(nom, valeur)`, `turn()`, `mirror(horizontal)`, `setCrop(x, y, l, h)`,
+`setCropRatio(ratio)`, `setConstrain(actif)`, `resetCrop()`, `reset()`,
+`proposeStraightening(mode)`. `cropEditing` reste sur `editor` : il cadre la vue, pas la recette. L'onglet Géométrie met `cropEditing` à vrai : l'aperçu montre le
+cadre entier ; un glissement du rectangle reste local et n'est envoyé qu'au relâchement.
+
+#### IHM-CONN-012 — historique des retouches (ADR-0021)
+
+Le moteur expose sur `editor` (contrat C++ dans `src/editor/imageeditor.h`) :
+
+- `beginAdjustmentGesture()` / `endAdjustmentGesture()` : à appeler à l'appui
+  et au relâchement de chaque curseur, roue ou point de courbe glissé
+  (`onPressedChanged`). Tout le geste devient une seule étape ; un changement
+  hors geste (bouton, coller, réinitialiser) est une étape à lui seul.
+  Sans ce raccordement, chaque valeur intermédiaire d'un glissement est une étape.
+- `undo()`, `redo()`, `canUndo`, `canRedo` : raccourcis `Ctrl+Z` et
+  `Ctrl+Maj+Z` (ou `Ctrl+Y`), boutons grisés selon `canUndo` / `canRedo`.
+- `historySteps` (liste de `{changes}`, noms techniques des champs de la recette
+  modifiés, la première étape étant l'ouverture), `historyPosition`,
+  `goToHistoryStep(i)` : liste de l'historique ; l'IHM traduit les noms de
+  champs en libellés de réglages.
+- `snapshots` (`{name, created}`), `addSnapshot(nom)`, `removeSnapshot(i)`,
+  `restoreSnapshot(i)` : instantanés nommés ; restaurer crée une nouvelle étape.
+- Signal `historyChanged` pour tout ce qui précède.
+
+Raccordement réalisé sur la branche locale `patch_ui_history`, créée depuis
+`patch_editing_core` parce que ce contrat n'est pas encore dans `dev` ; elle
+rejoindra `patch_ui` une fois le moteur intégré. Curseurs et champs de saisie
+(`AdjustmentControl`) et roues d'étalonnage encadrent leur geste ; la courbe ne
+s'applique qu'au relâchement et fait déjà une étape. Menu Édition, `Ctrl+Z`,
+`Ctrl+Maj+Z` et `Ctrl+Y`, partie Historique (`HistoryModule`) dans le panneau
+d'informations à gauche, sous les libellés, à la demande de l'utilisateur, test `historyQmlTests`
+avec de vrais glissements. `removeHistoryStep(i)` retire la retouche d'une étape,
+les suivantes étant rejouées sans elle : touche Suppr sur l'étape courante de la
+liste, ou clic droit sur une étape. Tous les menus dérivent désormais du modèle
+`AppMenu`, qui reprend la palette de l'interface. Validé visuellement par
+l'utilisateur le 2 novembre 2026 ; les flèches du clavier font encore une étape par
+pression.
 | IHM-CONN-005 | En attente moteur | Rôles légers des vignettes : classement et présence de retouches |
 | IHM-CONN-006 | En attente moteur | Descripteur d'export et résultat typé avec destination réellement publiée |
 | IHM-CONN-007 | Raccordé et validé sur Windows | Compléter la qualification des permissions et des plateformes cibles |

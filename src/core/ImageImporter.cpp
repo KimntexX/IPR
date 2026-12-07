@@ -1,5 +1,10 @@
 #include "ImageImporter.h"
 
+#include "ColorLabel.h"
+
+#include "Pixels.h"
+
+#include <QCoreApplication>
 #include <QFileInfo>
 #include <QImageReader>
 #include <QRegularExpression>
@@ -157,8 +162,8 @@ Result load(const QString &fileName, const RawDecoder::Options &rawOptions)
             result.metadata.location = readMetadataText(
                 loaded, {QStringLiteral("Location"), QStringLiteral("GPSPosition"),
                          QStringLiteral("LocationShown")});
-            result.metadata.colorLabel = readMetadataText(
-                loaded, {QStringLiteral("ColorLabel"), QStringLiteral("Label")});
+            result.metadata.colorLabel = ColorLabel::normalized(readMetadataText(
+                loaded, {QStringLiteral("ColorLabel"), QStringLiteral("Label")}));
             bool ratingOk = false;
             const int rating = readMetadataText(loaded, {QStringLiteral("Rating")})
                                    .toInt(&ratingOk);
@@ -184,18 +189,18 @@ bool complete(Result &result)
     result.warnings.clear();
     const auto &image = result.image;
     bool valid = !image.isNull() && image.colorSpace == ColorPipeline::workingColorSpace() &&
-        image.linearRgba.dims == 2 && image.linearRgba.type() == CV_32FC4 &&
-        cv::checkRange(image.linearRgba, true);
+        image.linearRgba.depth() == ipr::Depth::F32 && image.linearRgba.channels() == 4 &&
+        ipr::allFinite(image.linearRgba);
     if (valid) {
-        for (int y=0; y<image.linearRgba.rows && valid; ++y) {
-            const auto *row = image.linearRgba.ptr<cv::Vec4f>(y);
-            for (int x=0; x<image.linearRgba.cols; ++x)
+        for (int y=0; y<image.linearRgba.height() && valid; ++y) {
+            const auto *row = image.linearRgba.row<ipr::Vec4f>(y);
+            for (int x=0; x<image.linearRgba.width(); ++x)
                 if (row[x][3] < 0.f || row[x][3] > 1.f) { valid=false; break; }
         }
     }
     if (!valid || !result.error.isEmpty()) {
         if (result.error.isEmpty())
-            result.error = QStringLiteral("L'import n'a pas fourni un master Rec.2020 linéaire RGBA fini.");
+            result.error = QCoreApplication::translate("ImageImporter", "L'import n'a pas fourni un master Rec.2020 linéaire RGBA fini.");
         result.image = {};
         result.dcpSource.reset();
         return false;
@@ -213,7 +218,7 @@ bool complete(Result &result)
     if (!result.metadata.developmentWarning.isEmpty())
         result.warnings.append(result.metadata.developmentWarning);
     if (!result.metadata.cameraRaw && !result.metadata.hasEmbeddedColorProfile)
-        result.warnings.append(QStringLiteral("Profil ICC absent ou invalide : sRGB supposé."));
+        result.warnings.append(QCoreApplication::translate("ImageImporter", "Profil ICC absent ou invalide : sRGB supposé."));
     return true;
 }
 }

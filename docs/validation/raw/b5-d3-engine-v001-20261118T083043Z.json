@@ -1,0 +1,369 @@
+{
+ "schema_version": 1,
+ "campaign": "b5-d3-engine-v001",
+ "created_at_utc": "2026-11-18T08:30:43+00:00",
+ "purpose": "B5 D3: click segmentation engine in C++ on the ONNX Runtime of B4, model-agnostic, SAM 2.1 tiny as provisional model",
+ "branch": "patch_detection_engine",
+ "base_commit": "ade986237c1d9c57cfa50cb442e71fa5fb198480",
+ "tools": {
+  "tests/detection/export_sam21_onnx.py": "9d52324f9a9125006b68d349bfd353142275e0db5707027182dca64c338ffd89",
+  "tests/detection/make_segmentation_reference.py": "d579d823c1186305a401d6ea6f0fa749228ff25f61a10aba9af444724178b9d5",
+  "src/neural/ObjectSegmenter.cpp": "434c21271a8b9928c46c27110c96e64788427e42846bb806c56587e008853a3b",
+  "src/neural/ObjectSegmenter.h": "ecf384bb5003b8c0e8272cb9120729afa2817c9f67bde393a8b143912497908d",
+  "tests/object_segmenter_test.cpp": "381ef8e8846f10694e067e6fc07f6e8fb9be18058e24b48a89551271b541b789",
+  "tests/object_segmenter_model_case_test.cpp": "24e3ded7d1bc5b876e8a0d41c453ad97febb3aaac631b8493e638810789a3775"
+ },
+ "sam2_code": {
+  "repository": "https://github.com/facebookresearch/sam2",
+  "commit": "2b90b9f",
+  "license": "Apache-2.0"
+ },
+ "onnx_export": {
+  "schema_version": 1,
+  "tool": "tests/detection/export_sam21_onnx.py",
+  "config": "configs/sam2.1/sam2.1_hiera_t.yaml",
+  "opset": 17,
+  "checkpoint": {
+   "name": "sam2.1_hiera_tiny.pt",
+   "sha256": "7402e0d864fa82708a20fbd15bc84245c2f26dff0eb43a4b5b93452deb34be69"
+  },
+  "encoder": {
+   "name": "sam21-tiny-encoder.onnx",
+   "sha256": "a85b6eb059469379a9ed5d04248895461a798d6c79db3778f89ac3049faa25c7",
+   "bytes": 109471864
+  },
+  "decoder": {
+   "name": "sam21-tiny-decoder.onnx",
+   "sha256": "ca6fb366fd32abf6f515177b5e3c67e07042d1664b11d619e21334cb43749a92",
+   "bytes": 17037391
+  },
+  "versions": {
+   "python": "3.14.3",
+   "torch": "2.9.1+cpu",
+   "onnx": "1.23.2",
+   "onnxruntime": "1.32.0"
+  },
+  "images": [
+   {
+    "name": "natural-inputs-v001.jpg",
+    "sha256": "9a040e3073d58017f2709643f8746f9f97cda95b7197a79ac210524fb99581fd"
+   },
+   {
+    "name": "refinement-person-v001.jpg",
+    "sha256": "12a1233761bff2786baa320c1cb4926785411963c822c0f41d0a25bc5aa3a42b"
+   },
+   {
+    "name": "human-comparison-v001.jpg",
+    "sha256": "e55145647c1e2bb5a35c048cce8e38c7aa9e478ab4b21099040481bf84822f5b"
+   }
+  ],
+  "rows": [
+   {
+    "image": "natural-inputs-v001.jpg",
+    "clicks": 1,
+    "chosen": 2,
+    "max_logit_error": 9.500980377197266e-05,
+    "low_res_iou": 1.0,
+    "iou_error": 4.76837158203125e-07
+   },
+   {
+    "image": "natural-inputs-v001.jpg",
+    "clicks": 2,
+    "chosen": 3,
+    "max_logit_error": 6.4849853515625e-05,
+    "low_res_iou": 1.0,
+    "iou_error": 2.980232238769531e-07
+   },
+   {
+    "image": "natural-inputs-v001.jpg",
+    "clicks": 3,
+    "chosen": 2,
+    "max_logit_error": 0.000118255615234375,
+    "low_res_iou": 1.0,
+    "iou_error": 1.9669532775878906e-06
+   },
+   {
+    "image": "natural-inputs-v001.jpg",
+    "clicks": 1,
+    "chosen": 3,
+    "max_logit_error": 7.82012939453125e-05,
+    "low_res_iou": 1.0,
+    "iou_error": 2.9206275939941406e-06
+   },
+   {
+    "image": "natural-inputs-v001.jpg",
+    "clicks": 2,
+    "chosen": 1,
+    "max_logit_error": 2.8133392333984375e-05,
+    "low_res_iou": 1.0,
+    "iou_error": 9.5367431640625e-07
+   },
+   {
+    "image": "natural-inputs-v001.jpg",
+    "clicks": 3,
+    "chosen": 1,
+    "max_logit_error": 3.24249267578125e-05,
+    "low_res_iou": 1.0,
+    "iou_error": 4.470348358154297e-07,
+    "feature_error": 1.1086463928222656e-05
+   },
+   {
+    "image": "refinement-person-v001.jpg",
+    "clicks": 1,
+    "chosen": 1,
+    "max_logit_error": 3.999471664428711e-05,
+    "low_res_iou": 1.0,
+    "iou_error": 4.172325134277344e-07
+   },
+   {
+    "image": "refinement-person-v001.jpg",
+    "clicks": 2,
+    "chosen": 2,
+    "max_logit_error": 6.771087646484375e-05,
+    "low_res_iou": 1.0,
+    "iou_error": 5.364418029785156e-07
+   },
+   {
+    "image": "refinement-person-v001.jpg",
+    "clicks": 3,
+    "chosen": 1,
+    "max_logit_error": 1.9550323486328125e-05,
+    "low_res_iou": 1.0,
+    "iou_error": 8.642673492431641e-07
+   },
+   {
+    "image": "refinement-person-v001.jpg",
+    "clicks": 1,
+    "chosen": 1,
+    "max_logit_error": 6.389617919921875e-05,
+    "low_res_iou": 1.0,
+    "iou_error": 4.76837158203125e-07
+   },
+   {
+    "image": "refinement-person-v001.jpg",
+    "clicks": 2,
+    "chosen": 1,
+    "max_logit_error": 3.6716461181640625e-05,
+    "low_res_iou": 1.0,
+    "iou_error": 5.662441253662109e-07
+   },
+   {
+    "image": "refinement-person-v001.jpg",
+    "clicks": 3,
+    "chosen": 1,
+    "max_logit_error": 1.621246337890625e-05,
+    "low_res_iou": 1.0,
+    "iou_error": 2.9802322387695312e-08,
+    "feature_error": 1.0713934898376465e-05
+   },
+   {
+    "image": "human-comparison-v001.jpg",
+    "clicks": 1,
+    "chosen": 3,
+    "max_logit_error": 0.00012969970703125,
+    "low_res_iou": 1.0,
+    "iou_error": 2.0265579223632812e-06
+   },
+   {
+    "image": "human-comparison-v001.jpg",
+    "clicks": 2,
+    "chosen": 2,
+    "max_logit_error": 0.0001468658447265625,
+    "low_res_iou": 1.0,
+    "iou_error": 5.364418029785156e-07
+   },
+   {
+    "image": "human-comparison-v001.jpg",
+    "clicks": 3,
+    "chosen": 1,
+    "max_logit_error": 6.580352783203125e-05,
+    "low_res_iou": 1.0,
+    "iou_error": 5.960464477539063e-08
+   },
+   {
+    "image": "human-comparison-v001.jpg",
+    "clicks": 1,
+    "chosen": 3,
+    "max_logit_error": 0.0001163482666015625,
+    "low_res_iou": 1.0,
+    "iou_error": 1.6093254089355469e-06
+   },
+   {
+    "image": "human-comparison-v001.jpg",
+    "clicks": 2,
+    "chosen": 0,
+    "max_logit_error": 8.96453857421875e-05,
+    "low_res_iou": 1.0,
+    "iou_error": 2.9802322387695312e-06
+   },
+   {
+    "image": "human-comparison-v001.jpg",
+    "clicks": 3,
+    "chosen": 1,
+    "max_logit_error": 3.147125244140625e-05,
+    "low_res_iou": 1.0,
+    "iou_error": 1.430511474609375e-06,
+    "feature_error": 1.6033649444580078e-05
+   }
+  ],
+  "worst": {
+   "max_logit_error": 0.0001468658447265625,
+   "min_low_res_iou": 1.0,
+   "max_iou_error": 2.9802322387695312e-06,
+   "max_feature_error": 1.6033649444580078e-05
+  }
+ },
+ "reference_case": {
+  "source": "tests/image/base/capture/6V1A9910.jpg",
+  "source_sha256": "e3205408d1ce4f275aad5b54f00925d8c2cd416dcbccfb67b8dbbd15e95ad791",
+  "width": 800,
+  "height": 401,
+  "case_txt": [
+   "800 401 4",
+   "1 0.5 0.45 1 1 0.982940 0.980380 0.921091 0.978673",
+   "1 0.3 0.6 1 3 0.186578 0.061069 0.015721 0.116228",
+   "2 0.5 0.45 1 0.2 0.2 0 0 0.980681 0.972320 0.251670 0.973286",
+   "3 0.45 0.4 1 0.55 0.55 1 0.8 0.85 0 0 0.986400 0.962919 0.537934 0.974445"
+  ],
+  "files": {
+   "case.txt": "a2bda4fe14fa2e98a80f2455ae88d5c14a1f928a738df3343345d63fec35d703",
+   "image.bin": "f57fd4a57fe116b728bdb1e3c717cf27983325cd51dd795046f95d3fa271767f",
+   "input.bin": "a0a7c33859bdfef151af91ad3e248581fe408ad64316e09188de2032d8a99663",
+   "logits-0.bin": "2e870de58a54d57f7e8980eb6ce35717d1f1344c206667b2ae0d4d2f30b847c0",
+   "logits-1.bin": "7ff409a5ff1bc65e8e690d0001cf40652d783ac22f2a4124a1f5b3b221313321",
+   "logits-2.bin": "6374ff39fd9f83cf5c052a08111b3934d1366d1f74670c207864edf498cb7358",
+   "logits-3.bin": "f7cecd0c53a2ebdff508ced53213d328d1825a1fe126c5d6c2f00251b4c6587e",
+   "mask-0.bin": "bc6f88864908268cc214803f518324bdfbc893bc68dc5d6703a5eb522cc8e005",
+   "mask-1.bin": "26517da76eb946030b1bd6a3bb2f2e292f546975b3662e4388ce388f689affb8",
+   "mask-2.bin": "34ef5348db0817d4e35429d4a08c1cfdb4b9f73bbd577e17c47f9ec2292f27c7",
+   "mask-3.bin": "bbb03f6916b88b406add3e344b6d038659603ba7021df71aefca99b5d2a032a1"
+  }
+ },
+ "cpp_runtime": {
+  "onnxruntime": "Microsoft.ML.OnnxRuntime.DirectML 1.23.0",
+  "directml": "1.15.4",
+  "cpu_threads": 8,
+  "machine": {
+   "os": "Windows-11-10.0.26300-SP0",
+   "gpu": "NVIDIA GeForce RTX 3060 12 GB"
+  },
+  "runs": [
+   {
+    "input_largest_difference": 0.0,
+    "engine": "CPU",
+    "first_analysis_ms": 3227.44,
+    "next_analysis_ms": 724.027,
+    "embedding_mib": 16.0,
+    "cases": [
+     {
+      "case": 0,
+      "chosen": 1,
+      "expected": 1,
+      "low_res_iou": 1.0,
+      "full_iou": 1.0,
+      "predicted_iou_error": 1.78814e-07,
+      "click_ms": 19.2505,
+      "upsampling_ms": 0.7414
+     },
+     {
+      "case": 1,
+      "chosen": 3,
+      "expected": 3,
+      "low_res_iou": 1.0,
+      "full_iou": 1.0,
+      "predicted_iou_error": 1.05798e-06,
+      "click_ms": 15.7862,
+      "upsampling_ms": 0.7173
+     },
+     {
+      "case": 2,
+      "chosen": 0,
+      "expected": 0,
+      "low_res_iou": 1.0,
+      "full_iou": 1.0,
+      "predicted_iou_error": 5.96046e-08,
+      "click_ms": 15.4367,
+      "upsampling_ms": 0.6779
+     },
+     {
+      "case": 3,
+      "chosen": 0,
+      "expected": 0,
+      "low_res_iou": 1.0,
+      "full_iou": 1.0,
+      "predicted_iou_error": 1.19209e-07,
+      "click_ms": 15.9811,
+      "upsampling_ms": 0.7906
+     }
+    ],
+    "cancelled_after_ms": 66.6303,
+    "cancel_status": 1
+   },
+   {
+    "input_largest_difference": 0.0,
+    "engine": "DirectML",
+    "first_analysis_ms": 3109.38,
+    "next_analysis_ms": 107.393,
+    "embedding_mib": 16.0,
+    "cases": [
+     {
+      "case": 0,
+      "chosen": 1,
+      "expected": 1,
+      "low_res_iou": 1.0,
+      "full_iou": 1.0,
+      "predicted_iou_error": 1.78814e-07,
+      "click_ms": 28.6344,
+      "upsampling_ms": 0.4572
+     },
+     {
+      "case": 1,
+      "chosen": 3,
+      "expected": 3,
+      "low_res_iou": 1.0,
+      "full_iou": 1.0,
+      "predicted_iou_error": 4.91738e-07,
+      "click_ms": 13.9134,
+      "upsampling_ms": 0.7579
+     },
+     {
+      "case": 2,
+      "chosen": 0,
+      "expected": 0,
+      "low_res_iou": 1.0,
+      "full_iou": 1.0,
+      "predicted_iou_error": 5.96046e-08,
+      "click_ms": 12.8795,
+      "upsampling_ms": 0.4247
+     },
+     {
+      "case": 3,
+      "chosen": 0,
+      "expected": 0,
+      "low_res_iou": 1.0,
+      "full_iou": 1.0,
+      "predicted_iou_error": 1.19209e-07,
+      "click_ms": 13.3829,
+      "upsampling_ms": 0.4159
+     }
+    ],
+    "cancelled_after_ms": 98.6195,
+    "cancel_status": 1
+   }
+  ]
+ },
+ "thresholds": {
+  "input_largest_difference": 0.002,
+  "low_res_iou": 0.98,
+  "full_iou": 0.98,
+  "predicted_iou_error": 0.02,
+  "cancel_within_ms": "next analysis + 500"
+ },
+ "verdict": "passed",
+ "limits": [
+  "One real photo and four click sets; parity, not segmentation quality (quality is the D2 bench of Codex).",
+  "Input is display-referred sRGB; the IPR neutral render feeding it is D4.",
+  "SAM 2.1 tiny is provisional and replaceable; no decision on the final model.",
+  "Weights and ONNX files stay in the build folder, neither committed nor shipped."
+ ]
+}

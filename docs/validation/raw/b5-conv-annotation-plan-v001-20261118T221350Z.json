@@ -1,0 +1,378 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-11-18T22:13:50.828765+00:00",
+  "catalog_sha256": "cb6e4c6788d67907f98f3fd895dea8d68a3e3d164b4adf858d98b07acd15f1b2",
+  "photos": 12,
+  "new_masks_requested": 27,
+  "current_reviewed_masks": 32,
+  "current_reviewed_captures": 1,
+  "scope": "First exploratory convolutional pilot, not sufficient evidence for a general-purpose model",
+  "annotation_owner": "Human final contours and review; Codex prepares code, targets and audit. Existing AI/manual drafts may be edited, never auto-approved.",
+  "items": [
+    {
+      "id": "fac2d2e78e529b1fd70f",
+      "image": "C:\\Users\\victo\\Pictures\\Escalade\\Aldwin\\IMG_4330.JPG",
+      "camera": "Canon EOS 60D",
+      "session": "Canon EOS 60D|2025-02-03",
+      "split": "train",
+      "source_hint": {
+        "camera": "Canon EOS 60D",
+        "taken": "2025:02:03 21:16:12"
+      },
+      "leakage_group": "Canon EOS 60D|2025-02-03",
+      "capture_id": "fb58f00b034aff63a1965570",
+      "source_sha256": "42e9167db31461508a803b300372797faf8776be507c9fa128a3804cac5d6b81",
+      "targets": [
+        {
+          "name": "Personne centrale en noir",
+          "category": "person",
+          "instruction": "La personne qui étend la jambe vers la droite : corps entier visible, cheveux, vêtements et chaussons ; sans corde, baudrier détaché ni voisin.",
+          "human_final_contour_required": true
+        },
+        {
+          "name": "Grand volume gris central",
+          "category": "climbing_hold",
+          "instruction": "Le grand volume polygonal gris derrière les grimpeurs, uniquement ses parties visibles ; exclure les prises fixées dessus et les corps.",
+          "human_final_contour_required": true
+        },
+        {
+          "name": "Grande prise verte basse",
+          "category": "climbing_hold",
+          "instruction": "La grande prise verte allongée en bas à droite ; faces sombres incluses, ombre sur le mur exclue.",
+          "human_final_contour_required": true
+        },
+        {
+          "name": "Prise noire sous le pied droit",
+          "category": "climbing_hold",
+          "instruction": "La prise noire au bord droit sous le chausson levé ; exclure le chausson, conserver les parties visibles du dessous.",
+          "human_final_contour_required": true
+        }
+      ]
+    },
+    {
+      "id": "7a1fa099a35305420080",
+      "image": "C:\\Users\\victo\\Pictures\\Italie\\IMG_5870.JPG",
+      "camera": "Canon EOS 60D",
+      "session": "Canon EOS 60D|2025-05-29",
+      "split": "train",
+      "source_hint": {
+        "camera": "Canon EOS 60D",
+        "taken": "2025:05:29 19:38:13"
+      },
+      "leakage_group": "Canon EOS 60D|2025-05-29",
+      "capture_id": "6331f3c15a23edf2992f9aa1",
+      "source_sha256": "18e92b6b4a1def7cbb6f0d833dad0dda10cb944ea45c64d9c7fa2726b8c9ecfb",
+      "targets": [
+        {
+          "name": "Ciel",
+          "category": "sky",
+          "instruction": "Tout le ciel jusqu’à la ligne d’horizon, sans le paysage terrestre.",
+          "human_final_contour_required": true
+        }
+      ]
+    },
+    {
+      "id": "f9a91953dd5591f5f717",
+      "image": "C:\\Users\\victo\\Pictures\\Italie\\IMG_5882.JPG",
+      "camera": "Canon EOS 60D",
+      "session": "Canon EOS 60D|2025-05-31",
+      "split": "train",
+      "source_hint": {
+        "camera": "Canon EOS 60D",
+        "taken": "2025:05:31 10:52:59"
+      },
+      "leakage_group": "Canon EOS 60D|2025-05-31",
+      "capture_id": "131d57cf984a7b1a53cc2ae4",
+      "source_sha256": "c882acc2eefb8b99fa2c8bde85c47b0d1200e2fc4bb69033ad5430fb8a92e78e",
+      "targets": [
+        {
+          "name": "Ciel",
+          "category": "sky",
+          "instruction": "Ciel visible au-dessus des crêtes, sans les arbres ni la falaise.",
+          "human_final_contour_required": true
+        },
+        {
+          "name": "Cascade principale",
+          "category": "water",
+          "instruction": "Seulement l’eau de la cascade blanche au milieu de la falaise ; sans les rochers voisins ni la brume indécidable.",
+          "human_final_contour_required": true
+        }
+      ]
+    },
+    {
+      "id": "4ef4e43679db9aeeee73",
+      "image": "C:\\Users\\victo\\Pictures\\Escalade\\Les_petites_ministres\\IMG_3875.JPG",
+      "camera": "Canon EOS 60D",
+      "session": "Canon EOS 60D|2025-01-11",
+      "split": "train",
+      "source_hint": {
+        "camera": "Canon EOS 60D",
+        "taken": "2025:01:11 19:35:23"
+      },
+      "leakage_group": "Canon EOS 60D|2025-01-11",
+      "capture_id": "91c73b287612e2a7bc5a9cd5",
+      "source_sha256": "a7bb8642b804399ad7a4252a25bf114f3a21a8b20635a996a358b4417d75c0d7",
+      "targets": [
+        {
+          "name": "Personne debout à gauche",
+          "category": "person",
+          "instruction": "La personne en veste marron à gauche des trois personnes debout ; pas la personne assise derrière.",
+          "human_final_contour_required": true
+        },
+        {
+          "name": "Personne debout au centre",
+          "category": "person",
+          "instruction": "La personne au centre, tête et vêtements inclus ; le vieux tracé peut ne décrire que son vêtement.",
+          "human_final_contour_required": true
+        },
+        {
+          "name": "Personne debout à droite",
+          "category": "person",
+          "instruction": "La personne en haut blanc, individuellement, sans les deux voisines.",
+          "human_final_contour_required": true
+        }
+      ]
+    },
+    {
+      "id": "requested-6V1A0278-daaf915f84",
+      "image": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\requested-sources\\6V1A0278.png",
+      "camera": "Canon EOS R6 Mark III",
+      "session": "Canon EOS R6 Mark III|2026-08-23",
+      "leakage_group": "Canon EOS R6 Mark III|2026-08-23",
+      "split": "validation",
+      "raw_source": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\colorimÃ©trie\\protocole\\100EOSR6\\6V1A0278.CR3",
+      "raw_sha256": "68d3834ee6a99da5d3d3210049ebde00b690ebfcf531ac17ab9a5f170286d737",
+      "render_record_sha256": "4f4dce7e2ad453c91541dbaf69f5dee5a9ca9b2f8a8e846d97cc6f2dcfa30b00",
+      "date_hint": "2026:08:23 15:03:29",
+      "date_hint_method": "Unique ASCII EXIF-format timestamp in first 4 MiB; group audit required",
+      "capture_id": "4e63674a1877aefb76fc113f",
+      "source_sha256": "daaf915f84e848046ec44e1b73a42e6d148d482c3817c0cb68aaa2dfeeb804cc",
+      "targets": [
+        {
+          "name": "Chien",
+          "category": "dog",
+          "instruction": "Tout le chien visible, poils et pattes inclus ; sans laisse, sans rocher, sans reconstituer les zones cachées.",
+          "human_final_contour_required": true
+        },
+        {
+          "name": "Grand bloc clair à gauche",
+          "category": "rock",
+          "instruction": "Le bloc clair vertical sur la gauche, jusqu’à sa limite visible ; exclure le chien, sa laisse et les autres blocs.",
+          "human_final_contour_required": true
+        }
+      ]
+    },
+    {
+      "id": "requested-6V1A0435-f9acf20e9e",
+      "image": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\requested-sources\\6V1A0435.png",
+      "camera": "Canon EOS R6 Mark III",
+      "session": "Canon EOS R6 Mark III|2026-08-23",
+      "leakage_group": "Canon EOS R6 Mark III|2026-08-23",
+      "split": "validation",
+      "raw_source": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\colorimÃ©trie\\protocole\\100EOSR6\\6V1A0435.CR3",
+      "raw_sha256": "735485fa50d88440576261e6a724ebbd7f4815911d7edd1490a86f8fff9e97f7",
+      "render_record_sha256": "0fb680db077b8679b8e13044e0542aaa544e6d7a0f87beed800d89480cf8e1d3",
+      "date_hint": "2026:08:23 18:03:36",
+      "date_hint_method": "Unique ASCII EXIF-format timestamp in first 4 MiB; group audit required",
+      "capture_id": "77ad9056d3c6f68b159601cf",
+      "source_sha256": "f9acf20e9e816debc9b4bcdf3a8a1e14d0d8012d93f34b01f2f997c277ce12f9",
+      "targets": [
+        {
+          "name": "Grimpeur",
+          "category": "person",
+          "instruction": "Tout le grimpeur visible sous le rocher, mains, cheveux et vêtements inclus ; exclure la roche et le tapis.",
+          "human_final_contour_required": true
+        },
+        {
+          "name": "Tapis bleu",
+          "category": "mat",
+          "instruction": "Le tapis bleu visible en bas ; exclure le tapis orange, le grimpeur et les ombres projetées hors du tapis.",
+          "human_final_contour_required": true
+        }
+      ]
+    },
+    {
+      "id": "b15d105995b9ca054085",
+      "image": "C:\\Users\\victo\\Pictures\\Escalade\\Pen_Hir\\02_03_25\\IMG_4446.JPG",
+      "camera": "Canon EOS 60D",
+      "session": "Canon EOS 60D|2025-03-02",
+      "split": "train",
+      "source_hint": {
+        "camera": "Canon EOS 60D",
+        "taken": "2025:03:02 13:19:49"
+      },
+      "leakage_group": "Canon EOS 60D|2025-03-02",
+      "capture_id": "08c0b7f7029896810c795473",
+      "source_sha256": "306a5a0ede01354698f356e8ab1e594ea2a2fbededc334b0a6ad34b12db4bca8",
+      "targets": [
+        {
+          "name": "Personne au premier plan",
+          "category": "person",
+          "instruction": "Toute la personne visible, capuche et vêtements inclus ; sans inventer la partie hors cadre.",
+          "human_final_contour_required": true
+        },
+        {
+          "name": "Lunettes",
+          "category": "accessory",
+          "instruction": "Les lunettes : monture et verres visibles ; exclure le reste du visage et les vides hors de l’accessoire.",
+          "human_final_contour_required": true
+        }
+      ]
+    },
+    {
+      "id": "7e70de4a7dc32d269dba",
+      "image": "C:\\Users\\victo\\Pictures\\Paysage\\fleur\\6V1A0025.jpg",
+      "camera": "Canon EOS R6 Mark III",
+      "session": "Canon EOS R6 Mark III|2026-08-05",
+      "split": "train",
+      "source_hint": {
+        "camera": "Canon EOS R6 Mark III",
+        "taken": "2026:08:05 13:29:21"
+      },
+      "leakage_group": "Canon EOS R6 Mark III|2026-08-05",
+      "capture_id": "ea0b7e70f0b9cb4d6fa701a9",
+      "source_sha256": "ce8ebafa9de514e98da937a5a3b290e9576d939f2806bb11c325432a89231ab0",
+      "targets": [
+        {
+          "name": "Grappe de fleurs violettes",
+          "category": "flower",
+          "instruction": "L’ensemble des pétales violets de la grappe nette centrale ; sans tige, feuilles vertes ni fleurs brunes fanées.",
+          "human_final_contour_required": true
+        }
+      ]
+    },
+    {
+      "id": "6e3848bc75040f78b0b6",
+      "image": "C:\\Users\\victo\\Pictures\\Escalade\\Lauriane\\6V1A0770.jpg",
+      "camera": "Canon EOS R6 Mark III",
+      "session": "Canon EOS R6 Mark III|2026-08-25",
+      "split": "train",
+      "source_hint": {
+        "camera": "Canon EOS R6 Mark III",
+        "taken": "2026:08:25 15:27:59"
+      },
+      "leakage_group": "Canon EOS R6 Mark III|2026-08-25",
+      "capture_id": "867a077a1cc1e63730568d1f",
+      "source_sha256": "440f05102a25853ac2961e376e8483fbea1e792edca6c6d4107545da7f1924ca",
+      "targets": [
+        {
+          "name": "Personne bouclée devant",
+          "category": "person",
+          "instruction": "La personne aux cheveux bouclés au premier plan ; silhouette visible entière, sans sac ni matériel séparé.",
+          "human_final_contour_required": true
+        },
+        {
+          "name": "Personne derrière à gauche",
+          "category": "person",
+          "instruction": "La personne aux cheveux courts derrière ; conserver seulement ses parties visibles, sans reconstruire derrière la première.",
+          "human_final_contour_required": true
+        }
+      ]
+    },
+    {
+      "id": "1e96a67990abafb952f8",
+      "image": "C:\\Users\\victo\\Pictures\\Paysage\\pleneuf\\6V1A8983.jpg",
+      "camera": "Canon EOS R6 Mark III",
+      "session": "Canon EOS R6 Mark III|2026-07-14",
+      "split": "validation",
+      "source_hint": {
+        "camera": "Canon EOS R6 Mark III",
+        "taken": "2026:07:14 15:29:00"
+      },
+      "leakage_group": "Canon EOS R6 Mark III|2026-07-14",
+      "capture_id": "8d05c5e6c0e8062034249d52",
+      "source_sha256": "ca62c0b92a0f4a2ff4826b76b619437154cafe7fc80e74f52672d3ea7e2f33e4",
+      "targets": [
+        {
+          "name": "Ciel",
+          "category": "sky",
+          "instruction": "Le ciel, sans les arbres ni le fin horizon maritime visible.",
+          "human_final_contour_required": true
+        },
+        {
+          "name": "Grande balle de paille au premier plan",
+          "category": "object",
+          "instruction": "Le gros cylindre de paille au premier plan, centre-droit ; ses deux faces visibles, sans son ombre portée au sol.",
+          "human_final_contour_required": true
+        }
+      ]
+    },
+    {
+      "id": "053551f338747b2d9377",
+      "image": "C:\\Users\\victo\\Pictures\\Escalade\\Marianne\\6V1A9240.jpg",
+      "camera": "Canon EOS R6 Mark III",
+      "session": "Canon EOS R6 Mark III|2026-07-21",
+      "split": "validation",
+      "source_hint": {
+        "camera": "Canon EOS R6 Mark III",
+        "taken": "2026:07:21 18:07:17"
+      },
+      "leakage_group": "Canon EOS R6 Mark III|2026-07-21",
+      "capture_id": "6f63f25f1558390a6a449e25",
+      "source_sha256": "fe9c2bd7077a46bf65d6b60a5cd334dc40d7c7eb49ce626f5d7c5ab5250977bd",
+      "targets": [
+        {
+          "name": "Personne au premier plan",
+          "category": "person",
+          "instruction": "La personne debout au premier plan ; exclure le grimpeur au fond et les volumes du mur.",
+          "human_final_contour_required": true
+        },
+        {
+          "name": "Grand volume vert",
+          "category": "climbing_hold",
+          "instruction": "Le grand élément vert courbe en haut à gauche ; toutes ses faces visibles, ombre et volume gris exclus.",
+          "human_final_contour_required": true
+        },
+        {
+          "name": "Prise rouge à gauche",
+          "category": "climbing_hold",
+          "instruction": "La grande prise rouge sur le volume gris au bord gauche ; ne pas englober le volume.",
+          "human_final_contour_required": true
+        },
+        {
+          "name": "Volume gris sous la prise rouge",
+          "category": "climbing_hold",
+          "instruction": "Le volume gris polygonal derrière cette prise rouge ; exclure les prises fixées dessus et le mur beige.",
+          "human_final_contour_required": true
+        }
+      ]
+    },
+    {
+      "id": "047326bb8fa088cd3dce",
+      "image": "C:\\Users\\victo\\Pictures\\Paysage\\Sunset\\IMG_6556.jpg",
+      "camera": "Canon EOS 60D",
+      "session": "Canon EOS 60D|2025-07-12",
+      "split": "validation",
+      "source_hint": {
+        "camera": "Canon EOS 60D",
+        "taken": "2025:07:12 22:21:33"
+      },
+      "leakage_group": "Canon EOS 60D|2025-07-12",
+      "capture_id": "b8da9c4c0a215a5550e4cca0",
+      "source_sha256": "9313a2a6ad67d19b6e724c763e2fd29f171e9b03c1f8178d02001724aaf36a75",
+      "targets": [
+        {
+          "name": "Ciel au coucher du soleil",
+          "category": "sky",
+          "instruction": "Tout le ciel jusqu’à l’horizon, nuages et disque solaire inclus ; sans la mer.",
+          "human_final_contour_required": true
+        },
+        {
+          "name": "Mer",
+          "category": "water",
+          "instruction": "La surface de mer visible avec le reflet solaire ; sans le ciel ni la silhouette terrestre au premier plan.",
+          "human_final_contour_required": true
+        }
+      ]
+    }
+  ],
+  "rules": [
+    "One visible instance/explicit region per mask; existing same-target draft should be revised instead of duplicated",
+    "Surface darkened on object is included; cast shadow on other surface is excluded",
+    "Native masks, holes retained, no reconstructed occlusion; 128 if genuinely uncertain",
+    "Validation groups remain separate, final test untouched",
+    "Session/date metadata does not prove scene independence; near-duplicate review still required",
+    "This targeted inventory is deliberately incomplete: do not certify category exhaustiveness"
+  ],
+  "training_started": false
+}

@@ -1,3 +1,5 @@
+#include "ImageLoading.h"
+#include "RawSelection.h"
 #include "TestRecipes.h"
 
 #include <QCoreApplication>
@@ -139,12 +141,13 @@ LoadResult load(const QString &path, const Decode &decode)
     RawDecoder::Options options;
     options.preferCameraNeutral = true;
     options.useNormalizationEnvironment = false;
-    options.normalizationManifest = ImageEditor::defaultCalibrationManifest();
+    options.normalizationManifest = RawSelection::defaultManifest();
     options.lensCorrectionEnabled = decode.lensCorrection;
     options.chromaticAberrationEnabled = decode.chromaticAberration;
     options.signedDevelopment = decode.signedCameraSignal;
     options.retainPreLensSignal = decode.signedCameraSignal;
-    LoadResult result = ImageEditor::loadFromDisk(path, decode.automaticWhiteBalance, options);
+    options.dcpProfileOverride = decode.dcpProfile;
+    LoadResult result = ImageLoading::fromDisk(path, decode.automaticWhiteBalance, options);
     require(!result.image.isNull(), "Decode failed for " + path + ": " + result.error);
     result.editProxy = {};
     return result;

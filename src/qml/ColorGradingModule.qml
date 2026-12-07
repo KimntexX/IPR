@@ -107,7 +107,7 @@ ColumnLayout {
                 hoverEnabled: true
                 focusPolicy: Qt.StrongFocus
                 Accessible.name: root.zoneNames[index]
-                ToolTip.visible: hovered
+                HelpTip { text: parent.ToolTip.text }
                 ToolTip.text: root.zoneNames[index]
                 onClicked: root.selectZone(index)
 
@@ -239,6 +239,8 @@ ColumnLayout {
 
             MouseArea {
                 id: wheelPointerArea
+                objectName: "gradingWheelArea"
+                HelpTip { text: qsTr("Glissez autour du centre pour choisir la teinte, et vers le bord pour augmenter son intensité.") }
                 anchors.fill: parent
                 enabled: root.editor.hasImage
                 // The enclosing settings pane is a ScrollView.  Without this,
@@ -277,8 +279,12 @@ ColumnLayout {
                               Math.hypot(mouse.x - cursor.x, mouse.y - cursor.y) < 12
                     last = Qt.point(mouse.x, mouse.y)
                     virtualPoint = last
+                    root.editor.beginAdjustmentGesture()
                     apply(virtualPoint)
                 }
+                // One history step per drag, also when the press is taken away.
+                onReleased: root.editor.endAdjustmentGesture()
+                onCanceled: root.editor.endAdjustmentGesture()
                 onPositionChanged: function(mouse) {
                     if (!pressed)
                         return
@@ -316,7 +322,7 @@ ColumnLayout {
             hoverEnabled: true
             enabled: root.editor.hasImage
             Accessible.name: qsTr("Réinitialiser la zone")
-            ToolTip.visible: hovered
+            HelpTip { text: parent.ToolTip.text }
             ToolTip.text: qsTr("Réinitialiser la zone (double-clic sur la roue)")
             onClicked: root.resetZone()
 
@@ -328,6 +334,7 @@ ColumnLayout {
     }
 
     AdjustmentControl {
+        helpText: qsTr("Choisit la couleur à ajouter à la zone tonale active.")
         id: hueControl
         trackColors: root.hueTrack
         Layout.fillWidth: true
@@ -345,6 +352,7 @@ ColumnLayout {
     }
 
     AdjustmentControl {
+        helpText: qsTr("Dose la couleur ajoutée à la zone tonale active.")
         id: intensityControl
         trackColors: [root.editor.colorGradingDisplayColor(root.zone, root.hue, 0),
                       root.editor.colorGradingDisplayColor(root.zone, root.hue, 100)]
@@ -360,6 +368,7 @@ ColumnLayout {
 
     // Lightens or darkens the zone, with the chroma Lightroom gives it.
     AdjustmentControl {
+        helpText: qsTr("Éclaircit ou assombrit la zone tonale active.")
         id: luminanceControl
         trackColors: ["#15181d", "#8b8e94", "#f2f4f7"]
         Layout.fillWidth: true
@@ -376,6 +385,7 @@ ColumnLayout {
 
     // Shared by the three zones, as in Lightroom; the global wheel ignores them.
     AdjustmentControl {
+        helpText: qsTr("Ajuste le chevauchement entre les zones tonales et adoucit leurs transitions.")
         id: blendingControl
         Layout.fillWidth: true
         label: qsTr("Fusion")
@@ -388,6 +398,7 @@ ColumnLayout {
     }
 
     AdjustmentControl {
+        helpText: qsTr("Déplace l’équilibre de la coloration entre les ombres et les hautes lumières.")
         id: balanceControl
         Layout.fillWidth: true
         label: qsTr("Balance")

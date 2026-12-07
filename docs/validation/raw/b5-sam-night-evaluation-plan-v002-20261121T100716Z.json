@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "created_utc": "20261121T100716Z",
+  "manifest": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\docs\\validation\\raw\\b5-transfer-human-reviewed-v001-20261120T161614Z.json",
+  "manifest_sha256": "73a6eb1a9db7365c7827a2819b12f78ce4ebd299f206f37e7c343cef95699ce7",
+  "base_checkpoint": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\models\\sam2.1_hiera_tiny.pt",
+  "base_checkpoint_sha256": "7402e0d864fa82708a20fbd15bc84245c2f26dff0eb43a4b5b93452deb34be69",
+  "trials": [
+    {
+      "seed": 1729,
+      "result": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\docs\\validation\\raw\\b5-sam-night-result-v001-1729-20261120T164418Z.json"
+    },
+    {
+      "seed": 2718,
+      "result": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\docs\\validation\\raw\\b5-sam-night-result-v001-2718-20261120T164418Z.json"
+    }
+  ],
+  "evaluation_steps": [
+    8192,
+    16384,
+    32768
+  ],
+  "assets": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\sam-night-20261120T164418Z\\validation-postprocess-v002",
+  "deadline_unix": 1795256836.039202,
+  "max_seconds": 900,
+  "code_sha256": {
+    "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\tests\\evaluate_sam_transfer.py": "6ee46260340069c6bd1395430476acdf05917c241c90f8ac78706c6b8a4988b8",
+    "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\tests\\evaluate_transfer_segmentation.py": "e95b60d1a6e1e0f9259bd9a2d938f26e2232a3c7df765e39db5b7921a16d833a",
+    "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\tests\\sam_photo_fit.py": "181237b1d926338e002cb71924fda35736a13412d17ca2d92b34688a4abf05e5",
+    "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\tests\\sam_transfer_data.py": "1a72729fb73c8dddf456444d0ceb11c0ccd7483db359f5c12a900a9d7ef31b55",
+    "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\tests\\click_segmentation.py": "cc729144d4b1991c10e8b2d712b902a874cfed91c934557f653badf9ffe5ad23",
+    "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\venv-cuda\\Lib\\site-packages\\sam2\\build_sam.py": "d962a9ebc5b65aa03a8d74159742b9993b8affb44b205ba78685db8d199dc3a7",
+    "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\venv-cuda\\Lib\\site-packages\\sam2\\modeling\\sam2_base.py": "5ac8be9a6e9935d2f4ee6efa1edff87915aa7cdd7da1207e1be21af6462093f2",
+    "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\venv-cuda\\Lib\\site-packages\\sam2\\sam2_image_predictor.py": "edd7281ec91bea1c5c9ee498b09c823b534fe31e36fc3dfbe7696e6d7a216bef",
+    "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\venv-cuda\\Lib\\site-packages\\sam2\\utils\\transforms.py": "c200d1931d501ea70cd73a84128dfa20f92b3f1f4e2d74760d032410fda0d0be",
+    "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\venv-cuda\\Lib\\site-packages\\sam2\\modeling\\sam\\mask_decoder.py": "b53d185daee38021270aa57f607281418b5544bfe549d91abd6dbcea48420432",
+    "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\venv-cuda\\Lib\\site-packages\\sam2\\modeling\\sam\\prompt_encoder.py": "4dd05bad47c1b0a16cc6f4c095b877433e7d96f80160dc06f4b7f9559b0c3b3b",
+    "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\venv-cuda\\Lib\\site-packages\\sam2\\configs\\sam2.1\\sam2.1_hiera_t.yaml": "9eb1c5e9db577925464492ccbbf6810731bcbbde31325fb8d297d78c3eb5d9dc"
+  },
+  "selection": "No automatic best model or seed. Retain all fixed states and official baseline.",
+  "previous_plan": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\docs\\validation\\raw\\b5-sam-night-evaluation-plan-v001-20261120T164418Z.json",
+  "correction": "Resize raw logits before threshold; preserve separate low-logit clamp as official API. No training or model selection."
+}

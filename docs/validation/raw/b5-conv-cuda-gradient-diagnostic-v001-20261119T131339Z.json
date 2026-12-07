@@ -1,0 +1,258 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-11-19T13:13:39.901475+00:00",
+  "torch": "2.9.1+cu128",
+  "dtype": "F32 at512 / independent F64 at64x96",
+  "model_sha256": "292c397adb3c85ef7994541bfa0a42cdeae764e2a846c138ab764f4ada478df1",
+  "seed": 1729,
+  "parameters": [
+    {
+      "parameter": "encoder.0.0.weight",
+      "max_abs_error": 1.1874362826347351e-08,
+      "cpu_max_abs_gradient": 0.0007544526597484946,
+      "relative_l2": 7.145186752365815e-06,
+      "allclose_original": true
+    },
+    {
+      "parameter": "encoder.0.0.bias",
+      "max_abs_error": 1.7229467630386353e-08,
+      "cpu_max_abs_gradient": 0.0014167047338560224,
+      "relative_l2": 9.41426915696659e-06,
+      "allclose_original": true
+    },
+    {
+      "parameter": "encoder.0.2.weight",
+      "max_abs_error": 4.540197551250458e-08,
+      "cpu_max_abs_gradient": 0.003345812438055873,
+      "relative_l2": 6.300867677780947e-06,
+      "allclose_original": true
+    },
+    {
+      "parameter": "encoder.0.2.bias",
+      "max_abs_error": 6.193295121192932e-08,
+      "cpu_max_abs_gradient": 0.006715541239827871,
+      "relative_l2": 7.881714766218833e-06,
+      "allclose_original": true
+    },
+    {
+      "parameter": "encoder.1.0.weight",
+      "max_abs_error": 6.039044819772243e-10,
+      "cpu_max_abs_gradient": 7.587036088807508e-05,
+      "relative_l2": 4.108287806084695e-06,
+      "allclose_original": true
+    },
+    {
+      "parameter": "encoder.1.0.bias",
+      "max_abs_error": 1.0040821507573128e-09,
+      "cpu_max_abs_gradient": 0.000306997710140422,
+      "relative_l2": 3.7377409420589034e-06,
+      "allclose_original": true
+    },
+    {
+      "parameter": "encoder.1.2.weight",
+      "max_abs_error": 1.0113581083714962e-09,
+      "cpu_max_abs_gradient": 0.00010765819024527445,
+      "relative_l2": 4.6887537819477e-06,
+      "allclose_original": true
+    },
+    {
+      "parameter": "encoder.1.2.bias",
+      "max_abs_error": 3.026798367500305e-09,
+      "cpu_max_abs_gradient": 0.0007304868195205927,
+      "relative_l2": 3.894230093645029e-06,
+      "allclose_original": true
+    },
+    {
+      "parameter": "encoder.2.0.weight",
+      "max_abs_error": 1.2278178473934531e-11,
+      "cpu_max_abs_gradient": 2.7400728868087754e-06,
+      "relative_l2": 2.3434448034247988e-06,
+      "allclose_original": true
+    },
+    {
+      "parameter": "encoder.2.0.bias",
+      "max_abs_error": 7.457856554538012e-11,
+      "cpu_max_abs_gradient": 4.223775249556638e-05,
+      "relative_l2": 2.144107140156606e-06,
+      "allclose_original": true
+    },
+    {
+      "parameter": "encoder.2.2.weight",
+      "max_abs_error": 3.183231456205249e-11,
+      "cpu_max_abs_gradient": 4.647679361369228e-06,
+      "relative_l2": 2.4556354139768313e-06,
+      "allclose_original": true
+    },
+    {
+      "parameter": "encoder.2.2.bias",
+      "max_abs_error": 2.6921043172478676e-10,
+      "cpu_max_abs_gradient": 7.271515642059967e-05,
+      "relative_l2": 3.018388573310233e-06,
+      "allclose_original": true
+    },
+    {
+      "parameter": "encoder.3.0.weight",
+      "max_abs_error": 5.968558980384842e-13,
+      "cpu_max_abs_gradient": 2.28407316171797e-07,
+      "relative_l2": 1.8594536397408267e-06,
+      "allclose_original": true
+    },
+    {
+      "parameter": "encoder.3.0.bias",
+      "max_abs_error": 1.1709744285326451e-11,
+      "cpu_max_abs_gradient": 5.2974078244005796e-06,
+      "relative_l2": 1.8695176026996166e-06,
+      "allclose_original": true
+    },
+    {
+      "parameter": "encoder.3.2.weight",
+      "max_abs_error": 1.9895196601282805e-12,
+      "cpu_max_abs_gradient": 8.414389185418258e-07,
+      "relative_l2": 1.873839391020147e-06,
+      "allclose_original": true
+    },
+    {
+      "parameter": "encoder.3.2.bias",
+      "max_abs_error": 3.183231456205249e-11,
+      "cpu_max_abs_gradient": 1.9261588022345677e-05,
+      "relative_l2": 1.7567462800191531e-06,
+      "allclose_original": true
+    },
+    {
+      "parameter": "bottleneck.0.weight",
+      "max_abs_error": 3.467448550509289e-12,
+      "cpu_max_abs_gradient": 1.176016326098761e-06,
+      "relative_l2": 1.8786738321516458e-06,
+      "allclose_original": true
+    },
+    {
+      "parameter": "bottleneck.0.bias",
+      "max_abs_error": 5.3660187404602766e-11,
+      "cpu_max_abs_gradient": 3.102132541243918e-05,
+      "relative_l2": 1.716613149754126e-06,
+      "allclose_original": true
+    },
+    {
+      "parameter": "bottleneck.2.weight",
+      "max_abs_error": 8.86757334228605e-12,
+      "cpu_max_abs_gradient": 3.2447921967104776e-06,
+      "relative_l2": 2.0120378631773037e-06,
+      "allclose_original": true
+    },
+    {
+      "parameter": "bottleneck.2.bias",
+      "max_abs_error": 1.8917489796876907e-10,
+      "cpu_max_abs_gradient": 8.885934948921204e-05,
+      "relative_l2": 2.05803126858193e-06,
+      "allclose_original": true
+    },
+    {
+      "parameter": "decoder.0.0.weight",
+      "max_abs_error": 7.73070496506989e-11,
+      "cpu_max_abs_gradient": 1.4448622096097097e-05,
+      "relative_l2": 2.5439796779933816e-06,
+      "allclose_original": true
+    },
+    {
+      "parameter": "decoder.0.0.bias",
+      "max_abs_error": 7.8580342233181e-10,
+      "cpu_max_abs_gradient": 0.00033507609623484313,
+      "relative_l2": 2.431412782047395e-06,
+      "allclose_original": true
+    },
+    {
+      "parameter": "decoder.0.2.weight",
+      "max_abs_error": 1.000444171950221e-10,
+      "cpu_max_abs_gradient": 2.4180957552744076e-05,
+      "relative_l2": 2.748397896290933e-06,
+      "allclose_original": true
+    },
+    {
+      "parameter": "decoder.0.2.bias",
+      "max_abs_error": 2.7939677238464355e-09,
+      "cpu_max_abs_gradient": 0.0007624809513799846,
+      "relative_l2": 2.5273660612480495e-06,
+      "allclose_original": true
+    },
+    {
+      "parameter": "decoder.1.0.weight",
+      "max_abs_error": 1.4988472685217857e-09,
+      "cpu_max_abs_gradient": 0.00018210294365417212,
+      "relative_l2": 4.191460585455728e-06,
+      "allclose_original": true
+    },
+    {
+      "parameter": "decoder.1.0.bias",
+      "max_abs_error": 8.96397978067398e-09,
+      "cpu_max_abs_gradient": 0.0028028504457324743,
+      "relative_l2": 3.3615406867331226e-06,
+      "allclose_original": true
+    },
+    {
+      "parameter": "decoder.1.2.weight",
+      "max_abs_error": 1.5861587598919868e-09,
+      "cpu_max_abs_gradient": 0.00020389178826007992,
+      "relative_l2": 3.6415067883924844e-06,
+      "allclose_original": true
+    },
+    {
+      "parameter": "decoder.1.2.bias",
+      "max_abs_error": 5.774199962615967e-08,
+      "cpu_max_abs_gradient": 0.006780020426958799,
+      "relative_l2": 4.315799323587458e-06,
+      "allclose_original": true
+    },
+    {
+      "parameter": "decoder.2.0.weight",
+      "max_abs_error": 8.568167686462402e-08,
+      "cpu_max_abs_gradient": 0.006380573846399784,
+      "relative_l2": 6.857085502027891e-06,
+      "allclose_original": true
+    },
+    {
+      "parameter": "decoder.2.0.bias",
+      "max_abs_error": 7.692724466323853e-07,
+      "cpu_max_abs_gradient": 0.02612285688519478,
+      "relative_l2": 2.1820176337838152e-05,
+      "allclose_original": true
+    },
+    {
+      "parameter": "decoder.2.2.weight",
+      "max_abs_error": 1.7578713595867157e-08,
+      "cpu_max_abs_gradient": 0.0014179093996062875,
+      "relative_l2": 6.472425639652389e-06,
+      "allclose_original": true
+    },
+    {
+      "parameter": "decoder.2.2.bias",
+      "max_abs_error": 4.406273365020752e-05,
+      "cpu_max_abs_gradient": 0.038918428122997284,
+      "relative_l2": 0.001031120637971034,
+      "allclose_original": false
+    },
+    {
+      "parameter": "head.weight",
+      "max_abs_error": 1.210719347000122e-08,
+      "cpu_max_abs_gradient": 0.01725875958800316,
+      "relative_l2": 6.611623403851497e-07,
+      "allclose_original": true
+    },
+    {
+      "parameter": "head.bias",
+      "max_abs_error": 0.0,
+      "cpu_max_abs_gradient": 0.22189252078533173,
+      "relative_l2": 0.0,
+      "allclose_original": true
+    }
+  ],
+  "f64_control": {
+    "forward_max_abs_error": 1.1102230246251565e-16,
+    "gradient_max_abs_error": 5.551115123125783e-17,
+    "declared_atol": 1e-10,
+    "passed": true
+  },
+  "original_fp32_threshold_changed": false,
+  "training_started": false,
+  "user_pixels_opened": false,
+  "interpretation": "Cross-device gradient elementwise threshold remains failed; report relative norms and independent double-precision mathematical control, not bitwise training parity"
+}

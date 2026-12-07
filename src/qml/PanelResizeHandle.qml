@@ -65,6 +65,6 @@ Item {
         }
         onDoubleClicked: root.resizeTo(root.defaultSize)
     }
-    ToolTip.visible: pointer.containsMouse && !pointer.pressed
+    HelpTip { text: parent.ToolTip.text }
     ToolTip.text: description + qsTr(" — glisser ou flèches ; double-clic pour réinitialiser")
 }

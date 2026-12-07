@@ -1,12 +1,20 @@
+#include <QFile>
 #include <QGuiApplication>
 #include <QQmlApplicationEngine>
 #include <QQmlContext>
 #include <QTemporaryDir>
 #include <QTimer>
 
+#include "ApplicationInfo.h"
+#include "IprVersion.h"
 #include "imageeditor.h"
 #include "imageprovider.h"
+#include "Language.h"
+#include "LensSource.h"
+#include "LensSourceService.h"
+#include "NoiseQualificationService.h"
 #include "GradingWheelProvider.h"
+#include "SegmentationModel.h"
 #include "ThumbnailProvider.h"
 #include "UiPreferences.h"
 
@@ -15,7 +23,7 @@ int main(int argc, char *argv[])
     QGuiApplication app(argc, argv);
     QCoreApplication::setOrganizationName(QStringLiteral("IPR"));
     QCoreApplication::setApplicationName(QStringLiteral("IPR"));
-    QCoreApplication::setApplicationVersion(QStringLiteral(IPR_RELEASE_LABEL));
+    QCoreApplication::setApplicationVersion(QStringLiteral(IPR_VERSION_LABEL));
     const bool smokeTest = app.arguments().contains(QStringLiteral("--smoke-test"));
     QTemporaryDir smokePreferences;
     if (smokeTest && !smokePreferences.isValid()) return 2;
@@ -23,6 +31,17 @@ int main(int argc, char *argv[])
     QObject::connect(&app, &QCoreApplication::aboutToQuit,
                      &uiPreferences, &UiPreferences::sync);
 
+    // Declared before the engine: the interface lets go of it before it waits for its task.
+    NoiseQualificationService noiseQualification;
+    // Before the editor: the first photo opened already follows the preference.
+    const auto applyLensPreferences = [&uiPreferences] {
+        LensSource::setPreferred(LensSource::fromName(uiPreferences.value(QStringLiteral("lens/source")).toString()));
+    };
+    QObject::connect(&uiPreferences, &UiPreferences::preferencesChanged, &app, applyLensPreferences);
+    applyLensPreferences();
+    LensSourceService lensSources;
+    // Declared before the engine, so that it outlives the interface that reads it.
+    ApplicationInfoObject applicationInfo(QCoreApplication::applicationDirPath());
     QQmlApplicationEngine engine;
     auto *imageProvider = new ImageProvider;
     auto *thumbnailProvider = new ThumbnailProvider;
@@ -30,9 +49,43 @@ int main(int argc, char *argv[])
     engine.addImageProvider(QLatin1String("thumbnail"), thumbnailProvider);
     engine.addImageProvider(QLatin1String("gradingwheel"), new GradingWheelProvider);
 
+    // Declared before the editor: it outlives the editor's refinement tasks.
+    SegmentationService segmentationService;
     ImageEditor imageEditor(imageProvider, thumbnailProvider);
+    const auto applyNeuralPreferences = [&] {
+        imageEditor.setNeuralDenoisePreferences(
+            uiPreferences.value(QStringLiteral("neural/enabled")).toBool(),
+            uiPreferences.value(QStringLiteral("neural/modelPath")).toString());
+    };
+    QObject::connect(&uiPreferences, &UiPreferences::preferencesChanged,
+                     &imageEditor, applyNeuralPreferences);
+    applyNeuralPreferences();
+    // Object detection (B5): authorisation and optional development model folder.
+    imageEditor.setSegmentationService(&segmentationService);
+    const auto applySegmentationPreferences = [&] {
+        segmentationService.configure(
+            uiPreferences.value(QStringLiteral("segmentation/enabled")).toBool(),
+            uiPreferences.value(QStringLiteral("segmentation/modelDir")).toString());
+    };
+    QObject::connect(&uiPreferences, &UiPreferences::preferencesChanged,
+                     &segmentationService, applySegmentationPreferences);
+    applySegmentationPreferences();
     engine.rootContext()->setContextProperty("imageEditor", &imageEditor);
+    engine.rootContext()->setContextProperty("segmentationService", &segmentationService);
     engine.rootContext()->setContextProperty("uiPreferences", &uiPreferences);
+    engine.rootContext()->setContextProperty("appInfo", &applicationInfo);
+    engine.rootContext()->setContextProperty("noiseQualification", &noiseQualification);
+    engine.rootContext()->setContextProperty("lensSources", &lensSources);
+
+    // The interface language: the preference, or the system's (P5). A change applies at once.
+    LanguageSwitcher language;
+    const auto applyLanguage = [&] {
+        language.apply(Language::resolve(uiPreferences.value(QStringLiteral("interface/language")).toString(),
+                                         QLocale::system().uiLanguages()),
+                       &engine);
+    };
+    QObject::connect(&uiPreferences, &UiPreferences::preferencesChanged, &language, applyLanguage);
+    applyLanguage();
 
     const QUrl url(QStringLiteral("qrc:/IPR/Main.qml"));
     QObject::connect(
@@ -44,6 +97,9 @@ int main(int argc, char *argv[])
     engine.load(url);
     if (smokeTest) {
         if (engine.rootObjects().isEmpty()) return 3;
+        // Both translations are built into the application.
+        for (const char *name : {":/i18n/ipr_en.qm", ":/i18n/ipr_fr.qm"})
+            if (!QFile::exists(QString::fromLatin1(name))) return 4;
         QTimer::singleShot(1000, &app, [] { QCoreApplication::exit(0); });
     }
 

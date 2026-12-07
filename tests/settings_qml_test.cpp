@@ -121,7 +121,7 @@ int main(int argc, char **argv)
                    body->parentItem() == section,
                    "the section header must not be inside its collapsible body"))
             return 1;
-        const bool initiallyOpen = name == QStringLiteral("lightSection") || name == QStringLiteral("rawDevelopmentSection");
+        const bool initiallyOpen = name == QStringLiteral("lightSection");
         if (!check(section->property("expanded").toBool() == initiallyOpen &&
                    body->isVisible() == initiallyOpen,
                    "RAW development and Light should start expanded"))
@@ -322,7 +322,7 @@ int main(int argc, char **argv)
         const QString stableText = profileStatus->property("text").toString();
         const qreal stableHeight = profileStatus->height();
         const qreal stableLightY = lightSection->y();
-        editor.setBrightness(width / 1000.0);
+        editor.setAdjustment(QStringLiteral("brightness"), width / 1000.0);
         if (!check(editor.busy() && profileStatus->property("text").toString() == stableText,
                    "processing must not replace the RAW profile description")) return 1;
         settleLayout();
@@ -335,7 +335,7 @@ int main(int argc, char **argv)
                    "finishing a render must preserve profile text and control positions")) return 1;
     }
     panel->setWidth(320);
-    editor.setBrightness(0);
+    editor.setAdjustment(QStringLiteral("brightness"), 0);
     // Point colour: a picked point becomes a selected swatch; removal keeps a valid selection.
     auto *pointModule = root->findChild<QQuickItem *>("pointColorModule");
     for (int attempt = 0; attempt < 100 && editor.busy(); ++attempt) settleLayout();
@@ -443,7 +443,7 @@ int main(int argc, char **argv)
     for (int attempt = 0; attempt < 100 && editor.busy(); ++attempt) settleLayout();
     editor.copyAdjustments();
     if (!check(editor.hasCopiedAdjustments(), "copy must retain a complete settings snapshot")) return 1;
-    editor.setDenoiseLuminance(7); // Editing the source must not change the snapshot.
+    editor.setAdjustment(QStringLiteral("denoiseLuminance"), 7); // Editing the source must not change the snapshot.
     for (int attempt = 0; attempt < 100 && editor.busy(); ++attempt) settleLayout();
     if (!check(awaitLoad(editor, QUrl::fromLocalFile(second)) &&
                noise->property("value").toInt() == 0 && sharp->property("value").toInt() == 0 &&
@@ -478,12 +478,11 @@ int main(int argc, char **argv)
                editor.automaticWhiteBalance() == targetWhiteBalance,
                "paste must restore the snapshot and UI while preserving target metadata and development")) return 1;
     editor.saveCurrentAdjustments();
-    EditRecipe::Settings saved;
-    EditRecipe::UserImageMetadata savedMetadata;
-    if (!check(Sidecar::read(second, &saved, &savedMetadata) && saved.denoiseLuminance == 43 &&
-               saved.gradingBlending == 80 && saved.gradingBalance == -30 &&
-               saved.gradingSaturation[3] == 15 && saved.gradingLuminance[2] == -40 &&
-               savedMetadata.rating == 2 && savedMetadata.colorLabel == "blue" &&
+    const auto saved = Sidecar::read(second);
+    if (!check(saved && saved->settings.denoiseLuminance == 43 &&
+               saved->settings.gradingBlending == 80 && saved->settings.gradingBalance == -30 &&
+               saved->settings.gradingSaturation[3] == 15 && saved->settings.gradingLuminance[2] == -40 &&
+               saved->metadata.rating == 2 && saved->metadata.colorLabel == "blue" &&
                editor.statusMessage().startsWith(QStringLiteral("Réglages enregistrés")),
                "manual save must persist the latest recipe and metadata and report success")) return 1;
     editor.resetAdjustments();
@@ -535,11 +534,17 @@ int main(int argc, char **argv)
                confirmButton->height() == cancelButton->height() &&
                confirmButton->height() >= 36,
                "confirmation buttons must share alignment and comfortable height")) return 1;
-    for (QObject *child : review->findChildren<QObject *>()) {
-        if (child->property("wrapMode").toInt() > 0 && child->property("lineHeight").isValid() &&
-            !check(child->property("lineHeight").toDouble() == 1.5,
-                   "wrapped confirmation text must use 1.5 line spacing")) return 1;
+    auto *reviewBody = review->property("contentItem").value<QObject *>();
+    if (!check(reviewBody, "the confirmation body is present")) return 1;
+    bool foundWrappedText = false;
+    for (QObject *child : reviewBody->findChildren<QObject *>()) {
+        if (child->property("wrapMode").toInt() > 0 && child->property("lineHeight").isValid()) {
+            foundWrappedText = true;
+            if (!check(child->property("lineHeight").toDouble() == 1.5,
+                       "wrapped confirmation text must use 1.5 line spacing")) return 1;
+        }
     }
+    if (!check(foundWrappedText, "the confirmation body contains wrapped text")) return 1;
     QMetaObject::invokeMethod(review, "confirm");
     if (!completed) exportLoop.exec();
     QObject::disconnect(exportConnection);

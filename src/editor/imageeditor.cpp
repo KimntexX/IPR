@@ -1,57 +1,46 @@
 #include "imageeditor.h"
-#include "CameraDenoise.h"
-
-#include "Dehaze.h"
-#include "Grain.h"
+#include "BeforeDevelopment.h"
+#include "DetailView.h"
+#include "PhotoInfo.h"
+#include "MaskRefiner.h"
+#include "ObjectPicker.h"
+#include "AdjustmentTable.h"
+#include "NeuralDevelopment.h"
 #include "DetailProcessing.h"
-#include "LocalContrast.h"
-#include "ColorAdjustments.h"
 #include "ColorGrading.h"
-#include "Contrast.h"
-#include "Histogram.h"
 #include "ImageExporter.h"
+#include "RecipeCodec.h"
 #include "Sidecar.h"
+#include "MaskAssets.h"
+#include "SegmentationModel.h"
 #include "ToneCurve.h"
-#include "ToneRecovery.h"
 #include "RawDecoder.h"
-#include "RawNormalization.h"
 #include "CameraProfileEngine.h"
+#include "CameraProfileLibrary.h"
+#include "LensSource.h"
 #include "imageprovider.h"
 #include "ThumbnailProvider.h"
 
+#include "Pixels.h"
+
 #include <QDir>
-#include <QDirIterator>
 #include <QCryptographicHash>
 #include <QCoreApplication>
-#include <QDataStream>
+#include <QDateTime>
 #include <QLocale>
-#include <QFile>
 #include <QFileInfo>
-#include <QImageWriter>
-#include <QRegularExpression>
-#include <QSaveFile>
 #include <QScopeGuard>
-#include <QTemporaryFile>
-#include <QtConcurrent/QtConcurrentRun>
-#include <QDebug>
 
-#include <opencv2/core.hpp>
-#include <opencv2/imgproc.hpp>
-#include <tiffio.h>
+#include "Image.h"
 
 #include <algorithm>
-#include <cstdint>
 #include <cmath>
-#include <cstring>
-#include <limits>
 #include <optional>
 #include <utility>
+#include <QCborValue>
 #include <vector>
 
 namespace {
-
-// Keys of the cached render stages, defined with the render below.
-RenderStageCache::Keys stageKeys(const EditRecipe::Settings &s);
 
 QString selectionKey(const QUrl &url)
 {
@@ -61,190 +50,13 @@ QString selectionKey(const QUrl &url)
     return canonical.isEmpty() ? info.absoluteFilePath() : canonical;
 }
 
-QString defaultNormalizationManifest()
-{
-    const QStringList candidates{qEnvironmentVariable("IPR_RAW_NORMALIZATION_MANIFEST"),
-        QDir(QCoreApplication::applicationDirPath()).filePath("config/raw-normalization.json"),
-        QStringLiteral(":/config/raw-normalization.json")};
-    for (const auto &path : candidates)
-        if (!path.isEmpty() && QFileInfo(path).isFile()) return QFileInfo(path).absoluteFilePath();
-    return {};
-}
-
-QString resourceDigest(const QString &path)
-{
-    QFile file(path);
-    if (path.isEmpty() || !file.open(QIODevice::ReadOnly)) return {};
-    QCryptographicHash hash(QCryptographicHash::Sha256);
-    if (!hash.addData(&file)) return {};
-    return QString::fromLatin1(hash.result().toHex());
-}
-
-bool cacheAssetsUnchanged(const DecodedImageCache::Entry &entry)
-{
-    return (!entry.image.dcpContext || resourceDigest(entry.image.dcpContext->profilePath) == entry.profileDigest) &&
-        (entry.metadata.lcpPath.isEmpty() || resourceDigest(entry.metadata.lcpPath) == entry.metadata.lcpSha256);
-}
-
-// Relocation is allowed only for identical bytes, never by filename alone.
-QString relocateResource(const QString &path, const QString &digest, const QString &folder)
-{
-    if (path.isEmpty() || QFileInfo(path).isFile() || digest.isEmpty()) return path;
-    const QString root = QDir(QCoreApplication::applicationDirPath()).filePath(folder);
-    QDirIterator files(root, {QFileInfo(path).fileName()}, QDir::Files, QDirIterator::Subdirectories);
-    while (files.hasNext()) {
-        const auto candidate = files.next();
-        if (resourceDigest(candidate) == digest) return candidate;
-    }
-    return path;
-}
-
-QString formatFocalLength(double millimeters)
-{
-    if (!std::isfinite(millimeters) || millimeters <= 0.0)
-        return {};
-    const int decimals = std::abs(millimeters - std::round(millimeters)) < 0.05 ? 0 : 1;
-    return QStringLiteral("%1 mm").arg(QLocale().toString(millimeters, 'f', decimals));
-}
-
-QString formatExposureTime(double seconds)
-{
-    if (!std::isfinite(seconds) || seconds <= 0.0)
-        return {};
-    if (seconds >= 1.0) {
-        const int decimals = seconds < 10.0 &&
-                             std::abs(seconds - std::round(seconds)) >= 0.01 ? 1 : 0;
-        return QStringLiteral("%1 s").arg(QLocale().toString(seconds, 'f', decimals));
-    }
-
-    const int denominator = static_cast<int>(std::lround(1.0 / seconds));
-    return denominator > 0 ? QStringLiteral("1/%1 s").arg(denominator) : QString{};
-}
-
-}
-
-ImageListModel::ImageListModel(QObject *parent)
-    : QAbstractListModel(parent)
-{
-    // Images added, removed or renamed outside IPR reach the filmstrip. One copy
-    // fires several notifications: they are coalesced into one listing.
-    m_refreshTimer.setSingleShot(true);
-    m_refreshTimer.setInterval(300);
-    connect(&m_watcher, &QFileSystemWatcher::directoryChanged, &m_refreshTimer, qOverload<>(&QTimer::start));
-    connect(&m_refreshTimer, &QTimer::timeout, this, &ImageListModel::refresh);
-}
-
-int ImageListModel::rowCount(const QModelIndex &parent) const
-{
-    return parent.isValid() ? 0 : m_entries.size();
-}
-
-QVariant ImageListModel::data(const QModelIndex &index, int role) const
-{
-    if (!index.isValid() || index.row() < 0 || index.row() >= m_entries.size())
-        return {};
-
-    const Entry &entry = m_entries.at(index.row());
-    switch (role) {
-    case FileNameRole:
-        return entry.fileName;
-    case FileUrlRole:
-        return entry.fileUrl;
-    default:
-        return {};
-    }
-}
-
-QHash<int, QByteArray> ImageListModel::roleNames() const
-{
-    return {{FileNameRole, "fileName"}, {FileUrlRole, "fileUrl"}};
-}
-
-namespace {
-QStringList supportedImagePatterns()
-{
-    QStringList patterns = {"*.jpg", "*.jpeg", "*.png", "*.tif", "*.tiff"};
-    for (const QString &extension : RawDecoder::supportedExtensions()) {
-        patterns.append(QStringLiteral("*.%1").arg(extension));
-        patterns.append(QStringLiteral("*.%1").arg(extension.toUpper()));
-    }
-    return patterns;
-}
 }
 
 QStringList ImageEditor::imageFileFilters() const
 {
-    return {tr("Images (%1)").arg(supportedImagePatterns().join(QLatin1Char(' ')))};
+    return {tr("Images (%1)").arg(ImageListModel::patterns().join(QLatin1Char(' ')))};
 }
 
-QList<ImageListModel::Entry> ImageListModel::listFolder(const QString &path)
-{
-    QList<Entry> entries;
-    if (path.isEmpty())
-        return entries;
-    const QFileInfoList files = QDir(path).entryInfoList(
-        supportedImagePatterns(), QDir::Files | QDir::Readable | QDir::NoSymLinks, QDir::Name | QDir::IgnoreCase);
-    for (const QFileInfo &file : files)
-        entries.append({file.fileName(), QUrl::fromLocalFile(file.absoluteFilePath())});
-    return entries;
-}
-
-void ImageListModel::setFolder(const QUrl &folder)
-{
-    beginResetModel();
-    m_refreshTimer.stop();
-    if (!m_watcher.directories().isEmpty())
-        m_watcher.removePaths(m_watcher.directories());
-    m_folderPath = folder.toLocalFile();
-    m_entries = listFolder(m_folderPath);
-    if (!m_folderPath.isEmpty())
-        m_watcher.addPath(m_folderPath);
-    endResetModel();
-}
-
-// Rows change in place, so the filmstrip keeps its position and thumbnails.
-void ImageListModel::refresh()
-{
-    const QList<Entry> current = listFolder(m_folderPath);
-    QSet<QString> present;
-    for (const Entry &entry : current)
-        present.insert(entry.fileName);
-    QStringList removed;
-    for (int row = int(m_entries.size()) - 1; row >= 0; --row) {
-        if (present.contains(m_entries.at(row).fileName))
-            continue;
-        removed.prepend(m_entries.at(row).fileUrl.toLocalFile());
-        beginRemoveRows({}, row, row);
-        m_entries.removeAt(row);
-        endRemoveRows();
-    }
-    // The remaining entries keep the listing's order: each new one goes in its place.
-    for (int row = 0; row < int(current.size()); ++row) {
-        if (row < int(m_entries.size()) && m_entries.at(row).fileName == current.at(row).fileName)
-            continue;
-        beginInsertRows({}, row, row);
-        m_entries.insert(row, current.at(row));
-        endInsertRows();
-    }
-    if (!removed.isEmpty())
-        emit entriesRemoved(removed);
-}
-
-int ImageListModel::count() const
-{
-    return m_entries.size();
-}
-
-QStringList ImageListModel::localFiles(int first, int last) const
-{
-    QStringList files;
-    const int entryCount = static_cast<int>(m_entries.size());
-    first = std::max(0, first);
-    last = std::min(last, entryCount - 1);
-    for (int index = first; index <= last; ++index)
-        files.append(m_entries.at(index).fileUrl.toLocalFile());
-    return files;
-}
 
 ImageEditor::ImageEditor(ImageProvider *provider,
                          ThumbnailProvider *thumbnailProvider, QObject *parent,
@@ -253,230 +65,328 @@ ImageEditor::ImageEditor(ImageProvider *provider,
     , m_provider(provider)
     , m_thumbnailProvider(thumbnailProvider)
     , m_imageModel(this)
+    , m_imageFilter(this)
     , m_original()
-    , m_decodedImageCache(nullptr, std::move(memorySampler))
+    , m_taskResources(std::make_shared<TaskResources>(std::move(memorySampler)))
+    , m_decodedImageCache(m_taskResources->cache)
+    , m_renderStageCache(m_taskResources->stages)
 {
-    m_embeddedPool.setMaxThreadCount(1);
-    connect(&m_embeddedWatcher, &QFutureWatcher<QImage>::finished, this, [this] {
-        QImage preview;
-        try { preview = m_embeddedWatcher.result(); } catch (...) { /* optional interim view */ }
-        // Only while that very development still runs: a fast cache hit wins.
-        if (preview.isNull() || m_embeddedRevision != m_requestedLoadRevision || !m_loadWatcher.isRunning())
-            return;
-        if (!m_embeddedPreview) {
-            m_restorePreview = m_provider->image();
-            m_restoreOriginal = m_provider->originalImage();
-            m_restoreImageSource = m_imageSource;
-            m_restoreOriginalSource = m_originalImageSource;
-        }
-        m_embeddedPreview = true;
-        m_provider->setImages(preview, preview);
-        ++m_embeddedSerial;
-        m_imageSource = QStringLiteral("image://editor/preview?embedded=%1").arg(m_embeddedSerial);
-        m_originalImageSource = QStringLiteral("image://editor/original?embedded=%1").arg(m_embeddedSerial);
-        m_histogram.clear();
-        setStatusMessage(tr("Aperçu du boîtier affiché — développement IPR en cours…"));
-        emit histogramChanged();
-        emit previewChanged();
+    m_geometryControls = std::make_unique<GeometryControls>(static_cast<PanelHost &>(*this));
+    m_retouchControls = std::make_unique<RetouchControls>(static_cast<PanelHost &>(*this));
+    m_maskControls = std::make_unique<MaskControls>(static_cast<PanelHost &>(*this));
+    m_stacking = std::make_unique<StackSession>(
+        [manifest = RawSelection::defaultManifest()](const QString &file, const std::function<bool()> &cancelled) {
+            RawDecoder::Options options;
+            options.automaticWhiteBalance = false;
+            options.normalizationManifest = manifest;
+            options.useNormalizationEnvironment = false;
+            options.preferCameraNeutral = true;
+            options.signedDevelopment = true;
+            options.cancellationRequested = cancelled;
+            StackSession::Decoded decoded;
+            const ColorPipeline::WorkingImage image = RawDecoder::decode(file, options, &decoded.metadata, &decoded.error);
+            if (image.dcpContext) {
+                decoded.context = image.dcpContext;
+                decoded.cameraRgb = image.dcpContext->cameraRgb.share();
+            }
+            return decoded;
+        },
+        std::shared_ptr<ImageCacheController>(m_taskResources, &m_taskResources->cache));
+    connect(&m_embeddedWatcher, &QFutureWatcher<QImage>::finished, this, &ImageEditor::embeddedPreviewReady);
+    m_before = std::make_unique<BeforeDevelopment>(
+        [this](const QString &key, const ImageCacheController::CancelToken &cancel) {
+            RawDecoder::Options options = developmentOptions();
+            options.cfaStageFactory = {};
+            options.cancellationRequested = [cancel] { return cancel->load(); };
+            return m_tasks.submit<LoadResult>(
+                QStringLiteral("beforeDevelopment"), Tasks::Priority::Interactive,
+                [fileName = m_currentFile.toLocalFile(), automaticWhiteBalance = m_edit.settings().automaticWhiteBalance,
+                 options, key, cancel, resources = m_taskResources](Tasks::Context &) {
+                    return ImageLoading::withoutNetwork(fileName, automaticWhiteBalance, options, key, cancel, resources->cache);
+                }).future;
+        });
+    connect(m_before.get(), &BeforeDevelopment::ready, this, [this] {
+        m_originalImageSource.clear();   // the original is rendered again from it
+        scheduleRender();
     });
-    m_prefetchPool.setMaxThreadCount(1);
-    m_prefetchPool.setExpiryTimeout(5000);
-    m_prefetchTimer.setSingleShot(true);
-    m_prefetchTimer.setInterval(250);
-    connect(&m_prefetchTimer, &QTimer::timeout, this, &ImageEditor::startPrefetch);
-    connect(&m_imageModel, &ImageListModel::entriesRemoved, this, [this](const QStringList &files) {
-        bool deselected = false;
-        for (const QString &file : files) {
-            // Selection keys are canonical (selectionKey); a removed file no longer
-            // resolves, its folder still does (a symbolic link, macOS's /var).
-            const QFileInfo info(file);
-            const QString folder = QFileInfo(info.absolutePath()).canonicalFilePath();
-            const QString key = folder.isEmpty() ? info.absoluteFilePath() : QDir(folder).filePath(info.fileName());
-            deselected = m_selectedImageKeys.remove(key) || deselected;
-            // The pixels stay on screen; saving its settings will fail until it comes back.
-            if (m_displayedFile.isLocalFile() &&
-                QFileInfo(m_displayedFile.toLocalFile()).absoluteFilePath() == QFileInfo(file).absoluteFilePath())
-                setStatusMessage(tr("« %1 » a été supprimée, déplacée ou renommée hors d'IPR.")
-                                     .arg(QFileInfo(file).fileName()));
-        }
-        if (deselected)
-            emit selectionChanged();
+    connect(m_before.get(), &BeforeDevelopment::failed, this, [this](const QString &error) {
+        reportNewError(tr("Vue Avant sans débruitage IA indisponible : %1").arg(error));
     });
-    connect(&m_decodedImageCache, &ImageCacheController::changed, this, [this] {
-        emit decodedImageCacheChanged();
-        const auto stats = m_decodedImageCache.statistics();
-        constexpr double GiB = 1024.0 * 1024.0 * 1024.0;
-        if (stats.waitingRequests) {
-            m_memoryWaitMessage = tr("En attente de libération de mémoire : %1 Gio requis, %2 Gio disponibles. "
-                "Images anciennes déchargées ; fermer d'autres applications si l'attente persiste.")
-                .arg(stats.waitingBytes / GiB, 0, 'f', 1).arg(stats.admissibleBytes / GiB, 0, 'f', 1);
-            setStatusMessage(m_memoryWaitMessage);
-        } else if (!m_memoryWaitMessage.isEmpty()) {
-            if (m_statusMessage == m_memoryWaitMessage) setStatusMessage(tr("Mémoire libérée : traitement repris."));
-            m_memoryWaitMessage.clear();
-        }
-        if (stats.pressure) {
-            cancelPrefetch(); m_prefetchSuspended = true;
-        } else if (m_prefetchSuspended && !busy()) {
-            m_prefetchSuspended = false; schedulePrefetch();
-        }
-    });
-    connect(&m_prefetchWatcher, &QFutureWatcher<LoadResult>::finished, this, [this] {
-        LoadResult loaded;
-        try { loaded = m_prefetchWatcher.future().takeResult(); } catch (...) { /* speculative result discarded */ }
-        m_prefetchTaskActive = false;
-        m_prefetchTransfer.reset();
-        if (m_activePrefetchGeneration == m_prefetchGeneration && m_prefetchCancel &&
-            !m_prefetchCancel->load() && !loaded.image.isNull()) {
-            const QSize fullSize = loaded.proxyOnly ? loaded.fullSize
-                : QSize(loaded.image.linearRgba.cols, loaded.image.linearRgba.rows);
-            m_decodedImageCache.insert(loaded.cacheKey, retainedEntry(loaded.image, loaded.editProxy,
-                loaded.metadata, loaded.dcpSource, fullSize, loaded.proxyOnly));
-        }
-        if (!m_prefetchQueue.isEmpty() && !busy()) m_prefetchTimer.start();
-    });
+    m_prefetch = std::make_unique<Prefetcher>(
+        m_decodedImageCache,
+        [this](const QString &file, const ImageCacheController::CancelToken &cancel,
+               const std::shared_ptr<LoadResult> &transfer) {
+            return m_tasks.submit<LoadResult>(
+                QStringLiteral("prefetch"), Tasks::Priority::Background,
+                [file, cancel, resources = m_taskResources, transfer](Tasks::Context &) {
+                    return ImageLoading::prefetch(file, cancel, resources->cache, transfer);
+                }).future;
+        },
+        [this] { return !busy(); });
+    connect(&m_imageModel, &ImageListModel::entriesRemoved, this, &ImageEditor::filesRemoved);
+    m_imageFilter.setSourceModel(&m_imageModel);
+    m_annotations = std::make_unique<FilmstripAnnotations>(m_imageModel, m_tasks);
+    connect(this, &ImageEditor::imageInfoChanged, this, &ImageEditor::syncFilmstripPhoto);
+    connect(this, &ImageEditor::hasImageChanged, this, &ImageEditor::syncFilmstripPhoto);
+    connect(&m_decodedImageCache, &ImageCacheController::changed, this, &ImageEditor::memoryChanged);
     m_renderDebounce.setSingleShot(true);
-    m_renderDebounce.setInterval(80);
     connect(&m_renderDebounce, &QTimer::timeout, this, &ImageEditor::startRender);
+    for (QFutureWatcherBase *watcher : std::initializer_list<QFutureWatcherBase *>{
+             &m_loadWatcher, &m_exportWatcher}) {
+        connect(watcher, &QFutureWatcherBase::started, this, &ImageEditor::refreshAiActivity);
+        connect(watcher, &QFutureWatcherBase::finished, this, &ImageEditor::refreshAiActivity);
+    }
     m_sidecarDebounce.setSingleShot(true);
     m_sidecarDebounce.setInterval(450);
     connect(&m_sidecarDebounce, &QTimer::timeout,
             this, &ImageEditor::saveCurrentSidecar);
+    m_detail = std::make_unique<DetailView>(static_cast<DetailView::Host &>(*this), *m_provider, m_tasks,
+        std::shared_ptr<ImageCacheController>(m_taskResources, &m_taskResources->cache));
+    connect(m_detail.get(), &DetailView::changed, this, &ImageEditor::detailChanged);
+    connect(m_detail.get(), &DetailView::tilesChanged, this, &ImageEditor::detailTilesChanged);
 
-    connect(&m_renderWatcher, &QFutureWatcher<RenderResult>::finished,
-            this, [this] {
-        RenderResult rendered;
-        try { rendered = m_renderWatcher.result(); }
-        catch (...) { rendered.error = tr("Échec du rendu : ressources insuffisantes ou traitement interrompu."); }
-        if (!rendered.error.isEmpty() && m_activeRevision == m_requestedRevision)
-            setStatusMessage(rendered.error);
-        if (m_activeRevision == m_requestedRevision &&
-            !rendered.preview.isNull()) {
-            // Publish the pair together. The neutral baseline is encoded only
-            // once per decoded source, never on each slider change.
-            const QImage original = rendered.originalPreview.isNull()
-                ? m_provider->originalImage() : rendered.originalPreview;
-            m_provider->setImages(rendered.preview, original);
-            if (!rendered.originalPreview.isNull())
-                m_originalImageSource = QStringLiteral("image://editor/original?revision=%1")
-                                            .arg(m_activeRevision);
-            m_imageSource = QStringLiteral("image://editor/preview?revision=%1")
-                                .arg(m_activeRevision);
-            m_histogram = rendered.histogram;
-            emit previewChanged();
-            emit histogramChanged();
-        }
+    const auto cache = std::shared_ptr<ImageCacheController>(m_taskResources, &m_taskResources->cache);
+    m_objectPicker = std::make_unique<ObjectPicker>(static_cast<ImageToolHost &>(*this), m_tasks, cache);
+    m_maskRefiner = std::make_unique<MaskRefiner>(static_cast<ImageToolHost &>(*this), m_tasks, cache);
+    connect(m_objectPicker.get(), &ObjectPicker::changed, this, &ImageEditor::objectSelectionChanged);
+    connect(m_maskRefiner.get(), &MaskRefiner::changed, this, &ImageEditor::maskRefinementChanged);
+    connect(m_objectPicker.get(), &ObjectPicker::activityChanged, this, &ImageEditor::refreshAiActivity);
+    connect(m_maskRefiner.get(), &MaskRefiner::activityChanged, this, &ImageEditor::refreshAiActivity);
+    connect(&m_renderWatcher, &QFutureWatcher<RenderChain::Preview>::finished, this, &ImageEditor::previewRendered);
 
-        if (m_renderPending) {
-            m_renderPending = false;
-            startRender();
-        } else {
-            refreshBusyState();
-            if (!busy()) schedulePrefetch();
-        }
-    });
+    connect(&m_batchApplyWatcher, &QFutureWatcher<BatchResult>::finished, this, &ImageEditor::batchApplied);
+    connect(&m_batchExportWatcher, &QFutureWatcher<BatchResult>::progressValueChanged, this, &ImageEditor::batchExportProgressed);
+    connect(&m_batchExportWatcher, &QFutureWatcher<BatchResult>::finished, this, &ImageEditor::batchExported);
 
-    connect(&m_batchApplyWatcher, &QFutureWatcher<BatchResult>::finished, this, [this] {
-        BatchResult result;
-        try { result = m_batchApplyWatcher.result(); }
-        catch (...) { result.failed.append(tr("traitement interrompu")); }
-        finishBatch(result, tr("Réglages appliqués à %n image(s).", nullptr, result.written));
-        m_batchApplying = false;
-        emit batchApplyChanged();
-    });
-    connect(&m_batchExportWatcher, &QFutureWatcher<BatchResult>::progressValueChanged, this, [this](int done) {
-        m_batchExportDone = done;
-        setStatusMessage(tr("Export par lot : %1 / %2…").arg(done).arg(m_batchExportTotal));
-        emit batchExportChanged();
-    });
-    connect(&m_batchExportWatcher, &QFutureWatcher<BatchResult>::finished, this, [this] {
-        BatchResult result;
-        try { result = m_batchExportWatcher.result(); }
-        catch (...) { result.failed.append(tr("traitement interrompu")); }
-        finishBatch(result, result.cancelled
-            ? tr("Export par lot annulé : %n image(s) exportée(s).", nullptr, result.written)
-            : tr("Export par lot terminé : %n image(s) exportée(s).", nullptr, result.written));
-        m_batchExportCancel.reset();
-        m_batchExporting = false;
-        emit batchExportChanged();
-        if (!busy()) schedulePrefetch();
-    });
-
-    connect(&m_exportWatcher, &QFutureWatcher<ExportResult>::finished, this, [this] {
-        ExportResult result;
-        try { result = m_exportWatcher.result(); }
-        catch (...) { result = {false, tr("Échec de l'export : ressources insuffisantes ou traitement interrompu.")}; }
-        setStatusMessage(result.message);
-        refreshBusyState();
-        if (!busy()) schedulePrefetch();
-    });
+    connect(&m_exportWatcher, &QFutureWatcher<ExportResult>::finished, this, &ImageEditor::exported);
 
     // Decoding (especially RAW demosaicing) can take seconds on large files;
-    // running it on QtConcurrent keeps the UI thread responsive, mirroring
-    // the pattern already used for rendering and export.
-    connect(&m_loadWatcher, &QFutureWatcher<LoadResult>::finished, this, [this] {
-        LoadResult loaded;
-        try { loaded = m_loadWatcher.future().takeResult(); }
-        catch (...) { loaded.error = tr("Ressources insuffisantes ou échec du décodeur."); }
-        if (!m_queuedFile.isEmpty()) {
-            const QUrl queued = std::exchange(m_queuedFile, QUrl());
-            loadImage(queued);
-            return;
+    // running it as a task keeps the UI thread responsive, as rendering and export.
+    connect(&m_loadWatcher, &QFutureWatcher<LoadResult>::finished, this, &ImageEditor::loadFinished);
+}
+
+
+// Shows the camera's embedded preview while the development runs.
+void ImageEditor::embeddedPreviewReady()
+{
+    QImage preview;
+    try { preview = Tasks::takeResult(m_embeddedWatcher.future()); } catch (...) { /* optional interim view */ }
+    // Only while that very development still runs: a fast cache hit wins.
+    if (preview.isNull() || m_embeddedRevision != m_requestedLoadRevision || !m_loadWatcher.isRunning())
+        return;
+    if (!m_embeddedPreview) {
+        m_restorePreview = m_provider->image();
+        m_restoreOriginal = m_provider->originalImage();
+        m_restoreImageSource = m_imageSource;
+        m_restoreOriginalSource = m_originalImageSource;
+    }
+    m_embeddedPreview = true;
+    m_provider->setImages(preview, preview);
+    ++m_embeddedSerial;
+    m_imageSource = QStringLiteral("image://editor/preview?embedded=%1").arg(m_embeddedSerial);
+    m_originalImageSource = QStringLiteral("image://editor/original?embedded=%1").arg(m_embeddedSerial);
+    m_histogram.clear();
+    setStatusMessage(tr("Aperçu du boîtier affiché. IPR développe le RAW…"));
+    emit histogramChanged();
+    emit previewChanged();
+}
+
+// Forgets photos removed from the folder, and says when the open one went.
+void ImageEditor::filesRemoved(const QStringList &files)
+{
+    bool deselected = false;
+    for (const QString &file : files) {
+        // Selection keys are canonical (selectionKey); a removed file no longer
+        // resolves, its folder still does (a symbolic link, macOS's /var).
+        const QFileInfo info(file);
+        const QString folder = QFileInfo(info.absolutePath()).canonicalFilePath();
+        const QString key = folder.isEmpty() ? info.absoluteFilePath() : QDir(folder).filePath(info.fileName());
+        deselected = m_selectedImageKeys.remove(key) || deselected;
+        // The pixels stay on screen; saving its settings will fail until it comes back.
+        if (m_displayedFile.isLocalFile() &&
+            QFileInfo(m_displayedFile.toLocalFile()).absoluteFilePath() == QFileInfo(file).absoluteFilePath())
+            setStatusMessage(tr("« %1 » a été supprimée, déplacée ou renommée hors d'IPR.")
+                                 .arg(QFileInfo(file).fileName()));
+    }
+    if (deselected)
+        emit selectionChanged();
+}
+
+// Reports a wait for memory, and pauses or resumes the prefetch.
+void ImageEditor::memoryChanged()
+{
+    emit decodedImageCacheChanged();
+    const auto stats = m_decodedImageCache.statistics();
+    constexpr double GiB = 1024.0 * 1024.0 * 1024.0;
+    if (stats.waitingRequests) {
+        m_memoryWaitMessage = tr("En attente de libération de mémoire : %1 Gio requis, %2 Gio disponibles. "
+            "Images anciennes déchargées ; fermer d'autres applications si l'attente persiste.")
+            .arg(stats.waitingBytes / GiB, 0, 'f', 1).arg(stats.admissibleBytes / GiB, 0, 'f', 1);
+        setStatusMessage(m_memoryWaitMessage);
+    } else if (!m_memoryWaitMessage.isEmpty()) {
+        if (m_statusMessage == m_memoryWaitMessage) setStatusMessage(tr("Mémoire libérée. IPR reprend le traitement."));
+        m_memoryWaitMessage.clear();
+    }
+    if (stats.pressure) {
+        m_prefetch->suspend();
+    } else if (m_prefetch->suspended() && !busy()) {
+        m_prefetch->resume(); schedulePrefetch();
+    }
+}
+
+// Publishes the preview, its original and histogram, then renders again if asked.
+void ImageEditor::previewRendered()
+{
+    RenderChain::Preview rendered;
+    try { rendered = Tasks::takeResult(m_renderWatcher.future()); }
+    catch (...) { rendered.error = tr("Le rendu a été interrompu. Relancez le traitement si nécessaire."); }
+    if (!rendered.error.isEmpty() && m_activeRevision == m_requestedRevision)
+        reportNewError(rendered.error);
+    // Within a gesture a preview shows although the hand has moved on since: the next one is on its way.
+    const bool current = m_activeRevision == m_requestedRevision;
+    const bool onTheWay = m_edit.inGesture() && m_renderGeneration == m_sourceGeneration && !m_loadWatcher.isRunning();
+    if ((current || onTheWay) && !rendered.preview.isNull()) {
+        // Publish the pair together. The neutral baseline is encoded only
+        // once per decoded source, never on each slider change.
+        const QImage original = rendered.originalPreview.isNull()
+            ? m_provider->originalImage() : rendered.originalPreview;
+        m_provider->setImages(rendered.preview, original);
+        if (!rendered.originalPreview.isNull()) {
+            m_originalImageSource = QStringLiteral("image://editor/original?revision=%1")
+                                        .arg(m_activeRevision);
+            m_originalGeometry = rendered.originalGeometry;
+            m_originalWholeCanvas = rendered.originalWholeCanvas;
         }
-        // Consume the result so a completed future cannot retain a second
-        // full-resolution pre-DCP buffer after navigation through the LRU.
-        if (m_activeLoadRevision != m_requestedLoadRevision) {
-            // A newer loadImage()/setAutomaticWhiteBalance() call superseded
-            // this one while it was decoding; discard the stale result.
-            refreshBusyState();
-            return;
-        }
-        applyLoadedImage(std::move(loaded));
-    });
+        m_imageSource = QStringLiteral("image://editor/preview?revision=%1")
+                            .arg(m_activeRevision);
+        m_histogram = rendered.histogram;
+        emit previewChanged();
+        emit histogramChanged();
+        m_detail->refresh();
+        if (current && rendered.retouchesNotDone > 0)
+            reportNewError(tr("%n retouche(s) laissée(s) sans effet : la zone est trop grande pour être reconstruite, ou sa source sort de l'image.", nullptr, rendered.retouchesNotDone));
+    }
+
+    if (m_renderPending) {
+        m_renderPending = false;
+        startRender();
+    } else {
+        refreshBusyState();
+        if (!busy()) schedulePrefetch();
+    }
+}
+
+// Ends an application of the recipe to the selection.
+void ImageEditor::batchApplied()
+{
+    BatchResult result;
+    try { result = Tasks::takeResult(m_batchApplyWatcher.future()); }
+    catch (...) { result.failed.append(tr("traitement interrompu")); }
+    finishBatch(result, tr("Réglages appliqués à %n image(s).", nullptr, result.written));
+    m_batchApplying = false;
+    emit batchApplyChanged();
+}
+
+// Shows how far a batch export went.
+void ImageEditor::batchExportProgressed(int done)
+{
+    m_batchExportDone = done;
+    setStatusMessage(tr("Export par lot : %1 / %2…").arg(done).arg(m_batchExportTotal));
+    emit batchExportChanged();
+}
+
+// Ends a batch export.
+void ImageEditor::batchExported()
+{
+    BatchResult result;
+    try { result = Tasks::takeResult(m_batchExportWatcher.future()); }
+    catch (...) { result.failed.append(tr("traitement interrompu")); }
+    finishBatch(result, result.cancelled
+        ? tr("Export par lot annulé : %n image(s) exportée(s).", nullptr, result.written)
+        : tr("Export par lot terminé : %n image(s) exportée(s).", nullptr, result.written));
+    m_batchExportCancel.reset();
+    m_batchExporting = false;
+    emit batchExportChanged();
+    if (!busy()) schedulePrefetch();
+}
+
+// Reports the export of the open photo.
+void ImageEditor::exported()
+{
+    ExportResult result;
+    try { result = Tasks::takeResult(m_exportWatcher.future()); }
+    catch (...) { result = {false, tr("Échec de l'export : ressources insuffisantes ou traitement interrompu.")}; }
+    if (result.success)
+        setStatusMessage(result.message);
+    else
+        reportError(result.message);
+    refreshBusyState();
+    if (!busy()) schedulePrefetch();
+}
+
+// Opens a queued photo instead, drops a superseded result, or applies it.
+void ImageEditor::loadFinished()
+{
+    LoadResult loaded;
+    try { loaded = Tasks::takeResult(m_loadWatcher.future()); }
+    catch (...) { loaded.error = tr("IPR n’a pas pu ouvrir cette photo. Le journal indique le motif."); }
+    if (!m_queuedFile.isEmpty()) {
+        const QUrl queued = std::exchange(m_queuedFile, QUrl());
+        loadImage(queued);
+        return;
+    }
+    // Consume the result so a completed future cannot retain a second
+    // full-resolution pre-DCP buffer after navigation through the LRU.
+    if (m_activeLoadRevision != m_requestedLoadRevision) {
+        // A newer loadImage()/setAutomaticWhiteBalance() call superseded
+        // this one while it was decoding; discard the stale result.
+        refreshBusyState();
+        return;
+    }
+    applyLoadedImage(std::move(loaded));
 }
 
 ImageEditor::~ImageEditor()
 {
-    cancelPrefetch();
+    m_prefetch->cancel();
     if (m_loadCancel) m_loadCancel->store(true);
+    m_before->drop();
+    if (m_batchExportCancel) m_batchExportCancel->store(true);
     // Workers waiting for memory must not delay or deadlock closing.
     m_decodedImageCache.abortWaiting();
-    if (m_prefetchWatcher.future().isStarted()) m_prefetchWatcher.waitForFinished();
     // Final flush, even when the 450 ms debounce has not elapsed yet.
     m_sidecarDebounce.stop();
-    // Qt 6.4 can wait forever on an unstarted/consumed future (takeResult).
-    if (m_loadWatcher.future().isStarted())
-        m_loadWatcher.waitForFinished();
+    // A running export or batch application ends; a stuck task cannot hold the close.
+    m_tasks.shutdown();
     if (!m_pendingLoadIsFreshOpen && !m_original.isNull()) {
         // If closed during a RAW edit, persist the last committed base, not a
         // requested profile whose worker result has not yet been published.
-        m_cameraProfile = m_appliedRawDevelopment.profile;
-        m_profileSha256 = m_appliedRawDevelopment.profileSha256;
-        m_normalizationManifest = m_appliedRawDevelopment.manifest;
-        m_manifestSha256 = m_appliedRawDevelopment.manifestSha256;
-        m_rawNormalizationEnabled = m_appliedRawDevelopment.normalizationEnabled;
-        m_lensProfile = m_appliedRawDevelopment.lensProfile;
-        m_lensProfileSha256 = m_appliedRawDevelopment.lensProfileSha256;
-        m_lensProfileResolved = m_appliedRawDevelopment.lensProfileResolved;
-        m_lensCorrectionEnabled = m_appliedRawDevelopment.lensCorrectionEnabled;
-        m_chromaticAberrationEnabled = m_appliedRawDevelopment.chromaticAberrationEnabled;
-        m_settings.automaticWhiteBalance = m_appliedAutomaticWhiteBalance;
+        m_raw.cameraProfile = m_appliedRawDevelopment.profile;
+        m_raw.profileSha256 = m_appliedRawDevelopment.profileSha256;
+        m_raw.manifest = m_appliedRawDevelopment.manifest;
+        m_raw.manifestSha256 = m_appliedRawDevelopment.manifestSha256;
+        m_raw.normalizationEnabled = m_appliedRawDevelopment.normalizationEnabled;
+        m_raw.lensProfile = m_appliedRawDevelopment.lensProfile;
+        m_raw.lensProfileSha256 = m_appliedRawDevelopment.lensProfileSha256;
+        m_raw.lensProfileResolved = m_appliedRawDevelopment.lensProfileResolved;
+        m_raw.lensCorrectionEnabled = m_appliedRawDevelopment.lensCorrectionEnabled;
+        m_raw.chromaticAberrationEnabled = m_appliedRawDevelopment.chromaticAberrationEnabled;
+        m_edit.settings().automaticWhiteBalance = m_appliedAutomaticWhiteBalance;
     }
     saveCurrentSidecar();
-    if (m_renderWatcher.future().isStarted())
-        m_renderWatcher.waitForFinished();
-    if (m_exportWatcher.future().isStarted())
-        m_exportWatcher.waitForFinished();
-    if (m_batchExportCancel) m_batchExportCancel->store(true);
-    if (m_batchExportWatcher.future().isStarted())
-        m_batchExportWatcher.waitForFinished();
-    if (m_batchApplyWatcher.future().isStarted())
-        m_batchApplyWatcher.waitForFinished();
 }
 
 QAbstractItemModel *ImageEditor::imageModel()
 {
-    return &m_imageModel;
+    return &m_imageFilter;
+}
+
+void ImageEditor::syncFilmstripPhoto()
+{
+    const QString file = hasImage() && m_currentFile.isLocalFile() ? m_currentFile.toLocalFile() : QString();
+    m_imageFilter.setPinnedFile(file);
+    if (!file.isEmpty())
+        m_imageModel.setAnnotation(file, {imageRating(), imageColorLabel(), imageFlagged()});
 }
 
 QUrl ImageEditor::folder() const
@@ -514,85 +424,32 @@ QVariantList ImageEditor::histogram() const
     return m_histogram;
 }
 
+PhotoInfo::Facts ImageEditor::photoFacts() const
+{
+    PhotoInfo::Facts facts;
+    facts.file = m_currentFile.toLocalFile();
+    facts.displayedFile = m_displayedFile.toLocalFile();
+    if (!m_original.isNull())
+        facts.fullSize = m_fullSize;
+    facts.metadata = m_sourceMetadata;
+    facts.provenance = m_importProvenance;
+    facts.importWarnings = m_importWarnings;
+    facts.cameraProfileName = RawSelection::profileName(m_raw, m_sourceMetadata);
+    facts.colorProfile = m_original.sourceProfile;
+    facts.rating = imageRating();
+    facts.colorLabel = imageColorLabel();
+    facts.flagged = imageFlagged();
+    return facts;
+}
+
 QString ImageEditor::imageInfo() const
 {
-    if (m_original.isNull())
-        return {};
-    QString info = tr("%1 × %2 px — %3")
-                       .arg(m_fullSize.width())
-                       .arg(m_fullSize.height())
-                       .arg(m_displayedFile.fileName()); // Not a target still waiting for memory.
-    if (!m_sourceMetadata.cameraModel.isEmpty())
-        info += QStringLiteral(" — ") + m_sourceMetadata.cameraModel;
-    if (!m_sourceMetadata.lensModel.isEmpty())
-        info += QStringLiteral(" / ") + m_sourceMetadata.lensModel;
-    if (!m_sourceMetadata.dcpProfile.isEmpty())
-        info += QStringLiteral(" — DCP: ") + m_sourceMetadata.dcpProfile;
-    if (!m_sourceMetadata.lcpProfile.isEmpty())
-        info += QStringLiteral(" — LCP: ") + m_sourceMetadata.lcpProfile;
-    if (!m_original.sourceProfile.isEmpty())
-        info += QStringLiteral(" — Couleur: ") + m_original.sourceProfile;
-    if (m_sourceMetadata.opticalBlackLevelEstimated)
-        info += tr(" — niveau noir estimé");
-    return info;
+    return PhotoInfo::summary(photoFacts());
 }
 
 QVariantMap ImageEditor::imageDetails() const
 {
-    if (m_currentFile.isEmpty())
-        return {};
-
-    const QFileInfo fileInfo(m_currentFile.toLocalFile());
-    QStringList cameraParts;
-    if (!m_sourceMetadata.cameraMake.isEmpty())
-        cameraParts.append(m_sourceMetadata.cameraMake);
-    if (!m_sourceMetadata.cameraModel.isEmpty())
-        cameraParts.append(m_sourceMetadata.cameraModel);
-    const QString camera = cameraParts.join(QLatin1Char(' '));
-    const QDateTime date = m_sourceMetadata.captureDate.isValid()
-                               ? m_sourceMetadata.captureDate
-                               : fileInfo.lastModified();
-    const QString dimensions = m_original.isNull()
-                                   ? QString()
-                                   : tr("%1 × %2 px")
-                                         .arg(m_fullSize.width())
-                                         .arg(m_fullSize.height());
-
-    return {
-        {QStringLiteral("name"), fileInfo.fileName()},
-        {QStringLiteral("importDecoder"), m_importProvenance.decoderId},
-        {QStringLiteral("importDecoderVersion"), m_importProvenance.decoderVersion},
-        {QStringLiteral("importColorOrigin"), int(m_importProvenance.colorOrigin)},
-        {QStringLiteral("importSourceProfile"), m_importProvenance.sourceProfile},
-        {QStringLiteral("importWarnings"), m_importWarnings},
-        {QStringLiteral("date"), date.isValid()
-                                     ? QLocale().toString(date, QLocale::ShortFormat)
-                                     : tr("Non renseignée")},
-        {QStringLiteral("location"), m_sourceMetadata.location.isEmpty()
-                                         ? tr("Non renseigné")
-                                         : m_sourceMetadata.location},
-        {QStringLiteral("storage"), fileInfo.absolutePath()},
-        {QStringLiteral("rating"), imageRating() > 0
-                                       ? QString::number(imageRating()) +
-                                             QStringLiteral(" / 5")
-                                       : tr("Non renseignée")},
-        {QStringLiteral("colorLabel"), imageColorLabel().isEmpty()
-                                             ? tr("Aucun")
-                                             : imageColorLabel()},
-        {QStringLiteral("flagged"), imageFlagged()},
-        {QStringLiteral("brand"), camera.isEmpty() ? tr("Non renseignée") : camera},
-        {QStringLiteral("lens"), m_sourceMetadata.lensModel.isEmpty()
-                                     ? tr("Non renseigné")
-                                     : m_sourceMetadata.lensModel},
-        {QStringLiteral("iso"), m_sourceMetadata.iso > 0
-                                    ? QStringLiteral("ISO %1").arg(m_sourceMetadata.iso)
-                                    : QString{}},
-        {QStringLiteral("focalLength"), formatFocalLength(m_sourceMetadata.focalLengthMm)},
-        {QStringLiteral("exposureTime"), formatExposureTime(m_sourceMetadata.exposureSeconds)},
-        {QStringLiteral("format"), m_sourceMetadata.format.toUpper()},
-        {QStringLiteral("dimensions"), dimensions},
-        {QStringLiteral("fileSize"), QLocale().formattedDataSize(fileInfo.size())}
-    };
+    return PhotoInfo::details(photoFacts());
 }
 
 int ImageEditor::imageRating() const
@@ -658,12 +515,57 @@ QStringList ImageEditor::selectedImageUrls() const
 
 QVariantList ImageEditor::cameraProfiles() const
 {
-    QVariantList result{QVariantMap{{"name", tr("Automatique (catalogue)")}, {"path", QString()}}};
-    for (const auto &path : m_sourceMetadata.availableDcpProfiles)
-        result.append(QVariantMap{{"name", QFileInfo(path).completeBaseName()}, {"path", path}});
-    if (!m_cameraProfile.isEmpty() && !m_sourceMetadata.availableDcpProfiles.contains(m_cameraProfile))
-        result.append(QVariantMap{{"name", tr("Profil enregistré indisponible : %1").arg(QFileInfo(m_cameraProfile).completeBaseName())}, {"path", m_cameraProfile}});
-    return result;
+    return RawSelection::cameraProfiles(m_raw, usableCameraProfiles());
+}
+
+// Those found when the photo was decoded, and the user's own as they are now: a photo kept in memory
+// does not know the profile added since.
+QStringList ImageEditor::usableCameraProfiles() const
+{
+    QStringList paths;
+    for (const QString &path : m_sourceMetadata.availableDcpProfiles)
+        if (QFileInfo::exists(path))
+            paths.append(path);
+    if (rawImage())
+        paths += CameraProfileLibrary::own(m_sourceMetadata.cameraMake, m_sourceMetadata.cameraModel);
+    paths.removeDuplicates();
+    return paths;
+}
+
+QString ImageEditor::importCameraProfile(const QUrl &file)
+{
+    if (!rawImage())
+        return tr("Ouvrez d’abord un RAW du boîtier concerné.");
+    QString error;
+    const QString path = CameraProfileLibrary::add(file.toLocalFile(), m_sourceMetadata.cameraMake, m_sourceMetadata.cameraModel, &error);
+    if (!path.isEmpty())
+        takeNewCameraProfile(path);
+    return error;
+}
+
+QString ImageEditor::createCameraProfile(const QString &style, const QString &name, int contrast, int saturation)
+{
+    if (!rawImage())
+        return tr("Ouvrez d’abord un RAW du boîtier concerné.");
+    QString error;
+    const QString path = CameraProfileLibrary::create(style, {name, contrast, saturation}, m_sourceMetadata.cameraMake, m_sourceMetadata.cameraModel, &error);
+    if (!path.isEmpty())
+        takeNewCameraProfile(path);
+    return error;
+}
+
+void ImageEditor::takeNewCameraProfile(const QString &path)
+{
+    setCameraProfile(path);
+    emit rawDevelopmentChanged();   // also when the editor is busy and the photo keeps its profile
+}
+
+bool ImageEditor::removeCameraProfile(const QString &path)
+{
+    if (path == m_raw.cameraProfile || !CameraProfileLibrary::remove(path))
+        return false;
+    emit rawDevelopmentChanged();
+    return true;
 }
 
 bool ImageEditor::rawImage() const
@@ -673,96 +575,64 @@ bool ImageEditor::rawImage() const
 
 bool ImageEditor::rawProfileFastPathAvailable() const
 {
-    return rawImage() && m_importCapabilities.profileWithoutRedecode && !m_rawNormalizationEnabled && m_dcpSource && !m_dcpSource->cameraRgb.empty()
-        && m_dcpSource->automaticWhiteBalance == m_settings.automaticWhiteBalance
-        && m_dcpSource->lensCorrectionEnabled == m_lensCorrectionEnabled
-        && m_dcpSource->chromaticAberrationEnabled == m_chromaticAberrationEnabled
-        && m_dcpSource->metadata.lcpPath == m_lensProfile
-        && m_dcpSource->metadata.lcpSha256 == resourceDigest(m_lensProfile);
+    return rawImage() && m_importCapabilities.profileWithoutRedecode && !m_raw.normalizationEnabled && m_dcpSource && !m_dcpSource->cameraRgb.empty()
+        && m_dcpSource->automaticWhiteBalance == m_edit.settings().automaticWhiteBalance
+        && m_dcpSource->lensCorrectionEnabled == m_raw.lensCorrectionEnabled
+        && m_dcpSource->chromaticAberrationEnabled == m_raw.chromaticAberrationEnabled
+        && m_dcpSource->metadata.lcpPath == m_raw.lensProfile
+        && m_dcpSource->metadata.lcpSha256 == RawSelection::digest(m_raw.lensProfile);
 }
 
 void ImageEditor::resetRawDevelopment()
 {
     if (busy() || !rawImage()) return;
-    m_cameraProfile.clear();
-    m_profileSha256.clear();
-    m_normalizationManifest.clear();
-    m_manifestSha256.clear();
-    m_rawNormalizationEnabled = false;
-    m_rawDevelopmentWarning.clear();
+    m_raw.cameraProfile.clear();
+    m_raw.profileSha256.clear();
+    m_raw.manifest.clear();
+    m_raw.manifestSha256.clear();
+    m_raw.normalizationEnabled = false;
+    m_raw.warning.clear();
     reloadRawDevelopment();
-}
-
-QString ImageEditor::defaultCalibrationManifest()
-{
-    return defaultNormalizationManifest();
 }
 
 QString ImageEditor::rawNormalizationManifest() const
 {
-    if (!m_normalizationManifest.isEmpty())
-        return m_normalizationManifest;
-    return defaultNormalizationManifest();
+    return RawSelection::manifest(m_raw);
 }
 
 void ImageEditor::setLensCorrectionEnabled(bool enabled)
 {
-    if (busy() || !rawImage() || enabled == m_lensCorrectionEnabled) return;
-    m_lensCorrectionEnabled = enabled;
+    if (busy() || !rawImage() || enabled == m_raw.lensCorrectionEnabled) return;
+    m_raw.lensCorrectionEnabled = enabled;
     reloadRawDevelopment();
 }
 
 void ImageEditor::setChromaticAberrationEnabled(bool enabled)
 {
-    if (busy() || !rawImage() || enabled == m_chromaticAberrationEnabled) return;
-    m_chromaticAberrationEnabled = enabled;
+    if (busy() || !rawImage() || enabled == m_raw.chromaticAberrationEnabled) return;
+    m_raw.chromaticAberrationEnabled = enabled;
+    reloadRawDevelopment();
+}
+
+void ImageEditor::searchLensProfile()
+{
+    if (busy() || !rawImage()) return;
+    LensSource::sourcesChanged();
+    m_raw.lensProfile.clear();
+    m_raw.lensProfileSha256.clear();
+    m_raw.lensProfileResolved = false;
+    m_raw.warning.clear();
     reloadRawDevelopment();
 }
 
 QString ImageEditor::opticalDevelopmentStatus() const
 {
-    if (!rawImage()) return tr("Corrections optiques disponibles pour les RAW.");
-    QString text = m_sourceMetadata.lcpProfile.isEmpty()
-        ? tr("Aucun profil LCP utilisé.") : tr("LCP utilisé : %1").arg(m_sourceMetadata.lcpProfile);
-    text += QStringLiteral("\n") + (!m_lensCorrectionEnabled ? tr("Correction objectif désactivée.")
-        : tr("Distorsion : %1 ; vignettage : %2.")
-            .arg(m_sourceMetadata.lensGeometryApplied ? tr("appliquée") : tr("non appliquée"))
-            .arg(m_sourceMetadata.lensVignettingApplied ? tr("appliqué") : tr("non appliqué")));
-    text += QStringLiteral("\n") + (!m_chromaticAberrationEnabled ? tr("Aberration chromatique désactivée.")
-        : m_sourceMetadata.chromaticAberrationApplied ? tr("Correction chromatique latérale appliquée.")
-        : tr("Correction chromatique latérale non appliquée (données LCP absentes)."));
-    return text;
+    return RawSelection::opticalStatus(m_raw, m_sourceMetadata, rawImage());
 }
 
 QString ImageEditor::rawDevelopmentStatus() const
 {
-    if (!hasImage())
-        return tr("Ouvrez un RAW pour choisir son profil.");
-    const QString profile = m_sourceMetadata.dcpProfile.isEmpty()
-        ? tr("aucun DCP (image non RAW ou matrice LibRaw)") : m_sourceMetadata.dcpProfile;
-    const QString warning = m_rawDevelopmentWarning + m_sourceMetadata.developmentWarning;
-    const QString prefix = (warning.isEmpty() ? QString() : tr("Attention : %1\n").arg(warning))
-        + tr("Profil utilisé : %1\n").arg(profile);
-    if (!m_rawNormalizationEnabled)
-        return prefix + tr("Normalisation désactivée.");
-    if (rawNormalizationManifest().isEmpty())
-        return prefix + tr("Non appliquée : choisissez un manifeste de calibration.");
-    if (m_sourceMetadata.rawNormalizationApplied) {
-        QString status = prefix + tr("Normalisation appliquée — blanc %1, base %2 EV.\n%3")
-            .arg(m_sourceMetadata.normalizationWhiteLevel)
-            .arg(m_sourceMetadata.normalizationBaselineExposureEv, 0, 'f', 2)
-            .arg(m_sourceMetadata.normalizationProvenance);
-        if (m_sourceMetadata.profileExposureCompensationEv != 0.0)
-            status += tr("\nCompensation de rendu du profil : %1 EV ; base effective %2 EV.\n%3")
-                .arg(m_sourceMetadata.profileExposureCompensationEv, 0, 'f', 2)
-                .arg(m_sourceMetadata.normalizationBaselineExposureEv +
-                     m_sourceMetadata.profileExposureCompensationEv, 0, 'f', 2)
-                .arg(m_sourceMetadata.profileRenderingProvenance);
-        return status;
-    }
-    if (m_settings.automaticWhiteBalance)
-        return prefix + tr("Non appliquée : désactivez la balance des blancs automatique.");
-    return prefix + tr("Normalisation non appliquée. %1").arg(m_sourceMetadata.normalizationReason);
+    return RawSelection::developmentStatus(m_raw, m_sourceMetadata, hasImage(), m_edit.settings().automaticWhiteBalance);
 }
 
 void ImageEditor::reloadRawDevelopment()
@@ -772,25 +642,25 @@ void ImageEditor::reloadRawDevelopment()
         return;
     const auto path = m_currentFile.toLocalFile();
     if (RawDecoder::supportedExtensions().contains(QFileInfo(path).suffix().toLower()))
-        beginLoad(path, QFileInfo(path).suffix().toLower(), m_settings.automaticWhiteBalance, false);
+        beginLoad(path, QFileInfo(path).suffix().toLower(), m_edit.settings().automaticWhiteBalance, false);
 }
 
 void ImageEditor::setCameraProfile(const QString &path)
 {
-    if (busy() || path == m_cameraProfile ||
-        (!path.isEmpty() && !m_sourceMetadata.availableDcpProfiles.contains(path)))
+    if (busy() || path == m_raw.cameraProfile ||
+        (!path.isEmpty() && !usableCameraProfiles().contains(path)))
         return;
-    m_cameraProfile = path;
-    m_profileSha256 = resourceDigest(path);
-    m_rawDevelopmentWarning.clear();
+    m_raw.cameraProfile = path;
+    m_raw.profileSha256 = RawSelection::digest(path);
+    m_raw.warning.clear();
     reloadRawDevelopment();
 }
 
 void ImageEditor::setRawNormalizationEnabled(bool enabled)
 {
-    if (busy() || enabled == m_rawNormalizationEnabled)
+    if (busy() || enabled == m_raw.normalizationEnabled)
         return;
-    m_rawNormalizationEnabled = enabled;
+    m_raw.normalizationEnabled = enabled;
     reloadRawDevelopment();
 }
 
@@ -800,13 +670,13 @@ void ImageEditor::setRawNormalizationManifest(const QUrl &file)
         return;
     const QFileInfo info(file.toLocalFile());
     if (!info.isFile() || info.size() > 1024 * 1024) {
-        setStatusMessage(tr("Manifeste invalide ou supérieur à 1 Mio."));
+        reportError(tr("Choisissez un fichier de calibration valide de 1 Mio maximum."));
         return;
     }
-    m_normalizationManifest = info.absoluteFilePath();
-    m_manifestSha256 = resourceDigest(m_normalizationManifest);
-    m_rawDevelopmentWarning.clear();
-    if (m_rawNormalizationEnabled)
+    m_raw.manifest = info.absoluteFilePath();
+    m_raw.manifestSha256 = RawSelection::digest(m_raw.manifest);
+    m_raw.warning.clear();
+    if (m_raw.normalizationEnabled)
         reloadRawDevelopment();
     else {
         m_appliedRawDevelopment = rawDevelopmentRecipe();
@@ -845,7 +715,7 @@ QVariantList ImageEditor::toneCurve(int channel) const
         return {};
 
     const QVector<ToneCurvePoint> &curve =
-        m_settings.toneCurves[static_cast<size_t>(channel)];
+        m_edit.settings().toneCurves[static_cast<size_t>(channel)];
     QVariantList points;
     points.reserve(curve.size() + 2);
     if (curve.isEmpty()) {
@@ -891,7 +761,7 @@ void ImageEditor::setToneCurve(int channel, const QVariantList &points)
             received.append({x, y});
     }
     // The end points are the curve's own (raised black, clipped whites).
-    m_settings.toneCurves[static_cast<size_t>(channel)] = ToneCurve::normalized(std::move(received));
+    m_edit.settings().toneCurves[static_cast<size_t>(channel)] = ToneCurve::normalized(std::move(received));
     emit toneCurveChanged(channel);
     scheduleRender();
 }
@@ -900,7 +770,7 @@ void ImageEditor::resetToneCurve(int channel)
 {
     if (channel < LuminanceCurve || channel > BlueCurve)
         return;
-    m_settings.toneCurves[static_cast<size_t>(channel)].clear();
+    m_edit.settings().toneCurves[static_cast<size_t>(channel)].clear();
     emit toneCurveChanged(channel);
     scheduleRender();
 }
@@ -908,7 +778,7 @@ void ImageEditor::resetToneCurve(int channel)
 void ImageEditor::resetToneCurves()
 {
     for (int channel = LuminanceCurve; channel <= BlueCurve; ++channel)
-        m_settings.toneCurves[static_cast<size_t>(channel)].clear();
+        m_edit.settings().toneCurves[static_cast<size_t>(channel)].clear();
     emit toneCurvesReset();
     scheduleRender();
 }
@@ -916,7 +786,7 @@ void ImageEditor::resetToneCurves()
 void ImageEditor::openFolder(const QUrl &folder)
 {
     if (!folder.isLocalFile()) {
-        setStatusMessage(tr("Le dossier sélectionné n'est pas un dossier local."));
+        reportError(tr("Le dossier sélectionné n'est pas un dossier local."));
         return;
     }
 
@@ -932,13 +802,13 @@ void ImageEditor::openFolder(const QUrl &folder)
 void ImageEditor::openImage(const QUrl &fileUrl)
 {
     if (!fileUrl.isLocalFile()) {
-        setStatusMessage(tr("Le fichier sélectionné n'est pas local."));
+        reportError(tr("Le fichier sélectionné n'est pas local."));
         return;
     }
 
     const QFileInfo fileInfo(fileUrl.toLocalFile());
     if (!fileInfo.exists() || !fileInfo.isFile()) {
-        setStatusMessage(tr("Le fichier sélectionné est introuvable."));
+        reportError(tr("Le fichier a été déplacé ou supprimé. Choisissez-le de nouveau."));
         return;
     }
 
@@ -962,7 +832,7 @@ void ImageEditor::setThumbnailWindow(int firstVisible, int lastVisible,
     if (!m_thumbnailProvider)
         return;
 
-    const int count = m_imageModel.count();
+    const int count = m_imageFilter.count();
     if (count == 0 || lastVisible < firstVisible) {
         m_thumbnailProvider->setActiveFiles({});
         return;
@@ -971,7 +841,7 @@ void ImageEditor::setThumbnailWindow(int firstVisible, int lastVisible,
     const int margin = std::max(0, prefetchCount);
     const int first = std::max(0, firstVisible - margin);
     const int last = std::min(count - 1, lastVisible + margin);
-    m_thumbnailProvider->setActiveFiles(m_imageModel.localFiles(first, last));
+    m_thumbnailProvider->setActiveFiles(m_imageFilter.localFiles(first, last));
 }
 
 void ImageEditor::setImageRating(int rating)
@@ -1037,7 +907,7 @@ void ImageEditor::clearImageSelection()
 
 bool ImageEditor::asShotWhiteBalance() const
 {
-    return m_settings.tint == 0 && m_settings.temperature ==
+    return m_edit.settings().tint == 0 && m_edit.settings().temperature ==
         static_cast<int>(std::lround(m_original.referenceWhiteBalanceKelvin.value_or(5200.0)));
 }
 
@@ -1062,74 +932,37 @@ void ImageEditor::applyAdjustmentsToSelection()
     for (const QString &fileName : std::as_const(targets))
         annotations.insert(fileName, m_userImageMetadata.value(fileName));
     setStatusMessage(tr("Application des réglages à %n image(s)…", nullptr, int(targets.size()) + int(current)));
-    m_batchApplyWatcher.setFuture(QtConcurrent::run(
-        [targets, settings = m_settings, asShot = asShotWhiteBalance(), annotations, current] {
-            BatchResult result = applyToFiles(targets, settings, asShot, annotations);
+    m_batchApplyWatcher.setFuture(m_tasks.submit<BatchResult>(
+        QStringLiteral("batchApply"), Tasks::Priority::Foreground,
+        [targets, settings = m_edit.settings(), asShot = asShotWhiteBalance(), annotations, current](Tasks::Context &) {
+            BatchResult result = ExportService::applyToFiles(targets, settings, asShot, annotations);
             result.written += int(current);
             return result;
-        }));
+        }).future);
     m_batchApplying = true;
     emit batchApplyChanged();
 }
 
-ImageEditor::BatchResult ImageEditor::applyToFiles(const QStringList &files, const Settings &settings, bool asShot,
-                                                   const QHash<QString, UserImageMetadata> &annotations)
-{
-    BatchResult result;
-    for (const QString &fileName : files) {
-        Settings target;
-        UserImageMetadata targetMetadata;
-        RawDevelopment targetRaw;
-        const bool hasSidecar = Sidecar::read(fileName, &target, &targetMetadata, &targetRaw);
-        if (!hasSidecar) {
-            targetMetadata = annotations.value(fileName);
-            // The development the target gets when opened without a sidecar.
-            targetRaw.normalizationEnabled = true;
-        }
-        // Retouches can be copied across cameras; RAW profiles cannot.
-        Settings copied = settings;
-        copied.automaticWhiteBalance = target.automaticWhiteBalance;
-        if (target.automaticWhiteBalance) {
-            copied.temperature = target.temperature;
-            copied.tint = target.tint;
-        } else if (asShot) {
-            copied.temperature = static_cast<int>(std::lround(
-                ImageImport::referenceWhiteBalanceKelvin(fileName).value_or(5200.0)));
-            copied.tint = 0;
-        }
-        if (Sidecar::write(fileName, copied, targetMetadata, targetRaw))
-            ++result.written;
-        else
-            result.failed.append(QFileInfo(fileName).fileName());
-    }
-    return result;
-}
-
 void ImageEditor::finishBatch(const BatchResult &result, const QString &done)
 {
-    if (result.failed.isEmpty()) {
-        setStatusMessage(done);
-        return;
-    }
-    QStringList shown = result.failed.mid(0, 3);
-    if (result.failed.size() > 3) shown.append(QStringLiteral("…"));
-    setStatusMessage(done + QLatin1Char(' ') +
-                     tr("Échec pour %n image(s) : %1", nullptr, int(result.failed.size())).arg(shown.join(QStringLiteral(", "))));
+    const ExportService::Summary message = ExportService::summary(result, done);
+    if (message.error) reportError(message.message);
+    else setStatusMessage(message.message);
 }
 
 void ImageEditor::exportSelection(const QUrl &folder, const QString &format, int quality)
 {
     const QString folderPath = ImageExporter::localPath(folder);
     if (m_selectedImageKeys.isEmpty() || folderPath.isEmpty() || !QFileInfo(folderPath).isDir()) {
-        setStatusMessage(tr("Choisissez un dossier local pour l'export par lot."));
+        reportError(tr("Choisissez un dossier local pour l'export par lot."));
         return;
     }
     if (!ImageExporter::supports(format)) {
-        setStatusMessage(tr("Format d'export non pris en charge : %1").arg(format));
+        reportError(tr("Format d'export non pris en charge : %1").arg(format));
         return;
     }
     if (batchExporting() || batchApplying() || m_exportWatcher.isRunning()) {
-        setStatusMessage(tr("Un export est déjà en cours."));
+        reportError(tr("Attendez la fin de l’export en cours."));
         return;
     }
     // Each image is exported with its saved recipe: the open one's must be on disk.
@@ -1142,10 +975,15 @@ void ImageEditor::exportSelection(const QUrl &folder, const QString &format, int
     m_batchExportDone = 0;
     m_batchExportTotal = int(files.size());
     m_batchExportCancel = std::make_shared<std::atomic_bool>(false);
-    cancelPrefetch();
+    m_prefetch->cancel();
     setStatusMessage(tr("Export par lot : 0 / %1…").arg(m_batchExportTotal));
-    m_batchExportWatcher.setFuture(QtConcurrent::run(&ImageEditor::exportFiles, files, folderPath,
-        ImageExporter::normalizedFormat(format), quality, &m_decodedImageCache, m_batchExportCancel));
+    m_batchExportWatcher.setFuture(m_tasks.submit<BatchResult>(
+        QStringLiteral("batchExport"), Tasks::Priority::Foreground,
+        [files, folderPath, format = ImageExporter::normalizedFormat(format), quality,
+         resources = m_taskResources, cancel = m_batchExportCancel, decode = batchDecoder()](Tasks::Context &context) {
+            return ExportService::exportFiles(context, files, folderPath, format, quality, &resources->cache, cancel,
+                                              decode);
+        }).future);
     m_batchExporting = true;
     emit batchExportChanged();
 }
@@ -1155,75 +993,55 @@ void ImageEditor::cancelBatchExport()
     if (m_batchExportCancel) m_batchExportCancel->store(true);
 }
 
-void ImageEditor::exportFiles(QPromise<BatchResult> &promise, const QStringList &files, const QString &folder,
-                              const QString &format, int quality, ImageCacheController *controller,
-                              ImageCacheController::CancelToken cancel)
+ExportService::Decoder ImageEditor::batchDecoder() const
 {
-    BatchResult result;
-    promise.setProgressRange(0, int(files.size()));
-    const QString suffix = ImageExporter::suffix(format);
-    for (int index = 0; index < files.size(); ++index) {
-        if (cancel->load()) { result.cancelled = true; break; }
-        const QString &fileName = files.at(index);
-        const QString name = QFileInfo(fileName).fileName();
+    return [neural = m_neuralAllowed ? neuralService() : nullptr, neuralError = m_neuralError,
+            neuralAllowed = m_neuralAllowed](const QString &fileName, const ImageCacheController::CancelToken &cancel) {
+        ExportService::Decoded decoded;
         bool automaticWhiteBalance = false;
         QString key;
-        RawDecoder::Options options = optionsForFile(fileName, &automaticWhiteBalance, &key);
+        RawDecoder::Options options = RawSelection::optionsForFile(fileName, &automaticWhiteBalance, &key);
         if (key.isEmpty()) {
             // A pinned profile changed since it was saved: never export with a substitute.
-            result.failed.append(tr("%1 (profil enregistré modifié)").arg(name));
-            promise.setProgressValue(index + 1);
-            continue;
+            decoded.error = tr("profil enregistré modifié");
+            return decoded;
         }
-        options.cancellationRequested = [cancel] { return cancel->load(); };
-        const auto admission = controller->acquire({}, SystemMemory::estimateDecodePeak(fileName), false, cancel).result();
-        if (!admission.reservation) {
-            if (cancel->load()) { result.cancelled = true; break; }
-            result.failed.append(tr("%1 (%2)").arg(name, admission.error));
-            promise.setProgressValue(index + 1);
-            continue;
+        options.cancellationRequested = [cancel] { return cancel && cancel->load(); };
+        if (neuralAllowed) {
+            if (const auto document = Sidecar::read(fileName); document && document->raw.neuralStrength > 0) {
+                // A recipe saved with an earlier model takes the installed one, as the editor does.
+                options.cfaStageFactory = NeuralDevelopment::Factory{
+                    neural, document->raw.neuralStrength/100.0f, neuralError, {}};
+            }
         }
-        const auto release = qScopeGuard([&] { controller->release(admission.reservation); });
-        LoadResult loaded = loadFromDisk(fileName, automaticWhiteBalance, options);
-        if (cancel->load()) { result.cancelled = true; break; }
-        Settings settings;
-        UserImageMetadata metadata;
-        if (!Sidecar::read(fileName, &settings, &metadata))
-            settings.temperature = static_cast<int>(std::lround(
-                loaded.image.referenceWhiteBalanceKelvin.value_or(5200.0)));
-        const QString base = QFileInfo(fileName).completeBaseName().isEmpty()
-            ? QStringLiteral("image") : QFileInfo(fileName).completeBaseName();
-        const QString target = ImageExporter::availablePath(
-            QDir(folder).filePath(base + QStringLiteral("-IPR.") + suffix));
-        const ExportResult written = loaded.image.isNull()
-            ? ExportResult{false, loaded.error}
-            : writeImage(loaded.image, settings, target, format, quality);
-        if (written.success) ++result.written;
-        else result.failed.append(tr("%1 (%2)").arg(name, written.message));
-        promise.setProgressValue(index + 1);
-    }
-    promise.addResult(result);
+        LoadResult loaded = ImageLoading::fromDisk(fileName, automaticWhiteBalance, options);
+        decoded.image = std::move(loaded.image);
+        decoded.error = loaded.error;
+        decoded.neuralApplied = loaded.neuralApplied;
+        decoded.neuralReason = loaded.neuralReason;
+        return decoded;
+    };
 }
 
 QColor ImageEditor::colorMixerTrackColor(int band, int component, int value) const
 {
-    const cv::Vec3f colour = ColorMixer::trackColour(band, component, value);
+    const ipr::Vec3f colour = ColorMixer::trackColour(band, component, value);
     return QColor::fromRgbF(colour[0], colour[1], colour[2]);
 }
 
 QColor ImageEditor::colorGradingDisplayColor(int zone, int hue, int saturation) const
 {
-    const cv::Vec3f colour = ColorGrading::displayColour(zone, hue, saturation);
+    const ipr::Vec3f colour = ColorGrading::displayColour(zone, hue, saturation);
     return QColor::fromRgbF(colour[0], colour[1], colour[2]);
 }
 
 QVariantList ImageEditor::pointColors() const
 {
     QVariantList points;
-    const size_t count = std::min(m_settings.pointColor.count, PointColor::MaxPoints);
+    const size_t count = std::min(m_edit.settings().pointColor.count, PointColor::MaxPoints);
     for (size_t i = 0; i < count; ++i) {
-        const PointColor::Point &p = m_settings.pointColor.points[i];
-        const cv::Vec3f swatch = WorkingColor::encodedInGamut(WorkingColor::workingToOklab(PointColor::fromHsv(p.source)));
+        const PointColor::Point &p = m_edit.settings().pointColor.points[i];
+        const ipr::Vec3f swatch = WorkingColor::encodedInGamut(WorkingColor::workingToOklab(PointColor::fromHsv(p.source)));
         points.append(QVariantMap{{"colour", QColor::fromRgbF(swatch[0], swatch[1], swatch[2])},
                                   {"hue", p.hueShift}, {"saturation", p.saturationShift},
                                   {"luminance", p.luminanceShift}, {"variance", p.variance}, {"range", p.range}});
@@ -1234,24 +1052,24 @@ QVariantList ImageEditor::pointColors() const
 bool ImageEditor::addPointColorAt(qreal x, qreal y)
 {
     const ColorPipeline::WorkingImage &source = previewSource();
-    if (source.isNull() || m_settings.pointColor.count >= PointColor::MaxPoints)
+    if (source.isNull() || m_edit.settings().pointColor.count >= PointColor::MaxPoints)
         return false;
     // The colour entering the point colour: the tones' output the preview keeps,
     // or rendered here when it was not kept, then saturation, vibrance and mixer.
     const double pixelScale = previewPixelScale();
-    cv::Mat tones = m_renderStageCache.peek(source.linearRgba, pixelScale, 0, stageKeys(m_settings)[0]);
-    if (tones.empty()) {
-        cv::cvtColor(source.linearRgba, tones, cv::COLOR_RGBA2RGB);
-        const int reference = static_cast<int>(std::lround(source.referenceWhiteBalanceKelvin.value_or(5200.0)));
-        if (!renderTones(source, m_settings, reference, previewPixelScale(), tones))
-            return false;
-    }
-    const auto colour = PerceptualColour::colourBeforePointColour(tones, x, y, 2, perceptualParameters(m_settings));
+    const ipr::Image tones = RenderChain::tonesOutput(source, m_edit.settings(), pixelScale, &m_renderStageCache);
+    if (tones.empty())
+        return false;
+    // The tones cover the whole canvas; the view may show its crop.
+    const ipr::Point2d onCanvas = m_cropEditing ? ipr::Point2d(x, y)
+                                               : Geometry::viewToCanvas(m_edit.settings().geometry, {x, y});
+    const auto colour = PerceptualColour::colourBeforePointColour(tones, onCanvas.x, onCanvas.y, 2,
+                                                                  RenderChain::perceptualParameters(m_edit.settings()));
     if (!colour)
         return false;
     PointColor::Point point;
     point.source = PointColor::toHsv(*colour);
-    m_settings.pointColor.points[m_settings.pointColor.count++] = point;
+    m_edit.settings().pointColor.points[m_edit.settings().pointColor.count++] = point;
     emit pointColorsChanged();
     scheduleSidecarSave();
     return true;
@@ -1259,10 +1077,10 @@ bool ImageEditor::addPointColorAt(qreal x, qreal y)
 
 void ImageEditor::setPointColorValue(int index, int component, int value)
 {
-    if (index < 0 || index >= int(std::min(m_settings.pointColor.count, PointColor::MaxPoints)) ||
+    if (index < 0 || index >= int(std::min(m_edit.settings().pointColor.count, PointColor::MaxPoints)) ||
         component < 0 || component > 4)
         return;
-    PointColor::Point &point = m_settings.pointColor.points[size_t(index)];
+    PointColor::Point &point = m_edit.settings().pointColor.points[size_t(index)];
     int &target = component == 0 ? point.hueShift : component == 1 ? point.saturationShift
                   : component == 2 ? point.luminanceShift : component == 3 ? point.variance : point.range;
     value = qBound(component == 4 ? 0 : -100, value, 100);
@@ -1275,7 +1093,7 @@ void ImageEditor::setPointColorValue(int index, int component, int value)
 
 void ImageEditor::setPointColorOverlay(int index)
 {
-    index = index >= 0 && index < int(std::min(m_settings.pointColor.count, PointColor::MaxPoints)) ? index : -1;
+    index = index >= 0 && index < int(std::min(m_edit.settings().pointColor.count, PointColor::MaxPoints)) ? index : -1;
     if (m_pointColorOverlay == index)
         return;
     m_pointColorOverlay = index;
@@ -1285,7 +1103,7 @@ void ImageEditor::setPointColorOverlay(int index)
 
 void ImageEditor::removePointColor(int index)
 {
-    PointColor::Parameters &points = m_settings.pointColor;
+    PointColor::Parameters &points = m_edit.settings().pointColor;
     if (index < 0 || index >= int(std::min(points.count, PointColor::MaxPoints)))
         return;
     std::move(points.points.begin() + index + 1, points.points.begin() + points.count, points.points.begin() + index);
@@ -1296,73 +1114,61 @@ void ImageEditor::removePointColor(int index)
 
 int ImageEditor::colorMixerValue(int band, int component) const
 {
-    if (band < 0 || band >= static_cast<int>(m_settings.mixerHue.size()))
+    if (band < 0 || band >= static_cast<int>(m_edit.settings().mixerHue.size()))
         return 0;
     if (component == 0)
-        return m_settings.mixerHue[static_cast<size_t>(band)];
+        return m_edit.settings().mixerHue[static_cast<size_t>(band)];
     if (component == 1)
-        return m_settings.mixerSaturation[static_cast<size_t>(band)];
+        return m_edit.settings().mixerSaturation[static_cast<size_t>(band)];
     if (component == 2)
-        return m_settings.mixerLuminance[static_cast<size_t>(band)];
+        return m_edit.settings().mixerLuminance[static_cast<size_t>(band)];
     return 0;
 }
 
 int ImageEditor::colorGradingValue(int zone, int component) const
 {
-    if (zone < 0 || zone >= static_cast<int>(m_settings.gradingHue.size()))
+    if (zone < 0 || zone >= static_cast<int>(m_edit.settings().gradingHue.size()))
         return 0;
     const size_t index = static_cast<size_t>(zone);
-    return component == 0 ? m_settings.gradingHue[index]
-         : component == 1 ? m_settings.gradingSaturation[index] : m_settings.gradingLuminance[index];
+    return component == 0 ? m_edit.settings().gradingHue[index]
+         : component == 1 ? m_edit.settings().gradingSaturation[index] : m_edit.settings().gradingLuminance[index];
+}
+
+void ImageEditor::setAdjustment(const QString &name, double value)
+{
+    if (AdjustmentTable::write(m_edit.settings(), name, value) == AdjustmentTable::Written::Changed)
+        scheduleRender();
 }
 
 double ImageEditor::adjustmentValue(const QString &name) const
 {
-    if (name == QStringLiteral("brightness")) return m_settings.brightness;
-    if (name == QStringLiteral("contrast")) return m_settings.contrast;
-    if (name == QStringLiteral("blur")) return m_settings.blur;
-    if (name == QStringLiteral("shadows")) return m_settings.shadows;
-    if (name == QStringLiteral("blacks")) return m_settings.blacks;
-    if (name == QStringLiteral("highlights")) return m_settings.highlights;
-    if (name == QStringLiteral("whites")) return m_settings.whites;
-    if (name == QStringLiteral("temperature")) return m_settings.temperature;
-    if (name == QStringLiteral("tint")) return m_settings.tint;
-    if (name == QStringLiteral("vibrance")) return m_settings.vibrance;
-    if (name == QStringLiteral("saturation")) return m_settings.saturation;
-    if (name == QStringLiteral("texture")) return m_settings.texture;
-    if (name == QStringLiteral("clarity")) return m_settings.clarity;
-    if (name == QStringLiteral("dehaze")) return m_settings.dehaze;
-    if (name == QStringLiteral("grain")) return m_settings.grain;
-    if (name == QStringLiteral("denoiseLuminance")) return m_settings.denoiseLuminance;
-    if (name == QStringLiteral("denoiseChrominance")) return m_settings.denoiseChrominance;
+    double value = 0.0;
+    if (AdjustmentTable::read(m_edit.settings(), name, value))
+        return value;
     if (name == QStringLiteral("denoiseAmount")) {
         // -1: a custom pair from the advanced controls, not reachable by one amount.
-        CameraDenoise::Settings law;
-        return CameraDenoise::settingsFromAmount(m_settings.denoiseLuminance, law) &&
-                       law.chrominance == m_settings.denoiseChrominance
-                   ? m_settings.denoiseLuminance : -1.0;
+        DetailProcessing::DenoiseSettings law;
+        return DetailProcessing::denoiseFromAmount(m_edit.settings().denoiseLuminance, law) &&
+                       law.chrominance == m_edit.settings().denoiseChrominance
+                   ? m_edit.settings().denoiseLuminance : -1.0;
     }
-    if (name == QStringLiteral("denoiseBeforeProfile")) return m_settings.denoiseBeforeProfile ? 1.0 : 0.0;
-    if (name == QStringLiteral("sharpeningAmount")) return m_settings.sharpeningAmount;
-    if (name == QStringLiteral("sharpeningRadius")) return m_settings.sharpeningRadius;
-    if (name == QStringLiteral("sharpeningMasking")) return m_settings.sharpeningMasking;
-    if (name == QStringLiteral("grayscale")) return m_settings.grayscale ? 1.0 : 0.0;
+    if (name == QStringLiteral("denoiseBeforeProfile")) return m_edit.settings().denoiseBeforeProfile ? 1.0 : 0.0;
     if (name == QStringLiteral("automaticWhiteBalance"))
-        return m_settings.automaticWhiteBalance ? 1.0 : 0.0;
+        return m_edit.settings().automaticWhiteBalance ? 1.0 : 0.0;
     return 0.0;
 }
 
 void ImageEditor::loadImage(const QUrl &fileUrl)
 {
     if (!fileUrl.isLocalFile()) {
-        setStatusMessage(tr("Le fichier sélectionné n'est pas local."));
+        reportError(tr("Le fichier sélectionné n'est pas local."));
         return;
     }
 
     if (m_loadWatcher.isRunning()) {
         m_queuedFile = fileUrl; // Coalesce navigation; never replace a running watcher's future.
         if (m_loadCancel) m_loadCancel->store(true);
-        cancelPrefetch();
+        m_prefetch->cancel();
         return;
     }
 
@@ -1380,244 +1186,139 @@ void ImageEditor::setDecodedImageCacheBudgetBytes(qulonglong budgetBytes)
 }
 
 
-void ImageEditor::setBrightness(float value)
-{
-    value = qBound(-5.00, value, 5.00);
-    if (m_settings.brightness == value)
-        return;
-    m_settings.brightness = value;
-    scheduleRender();
-}
-
-void ImageEditor::setContrast(int value)
-{
-    value = qBound(-100, value, 100);
-    if (m_settings.contrast == value)
-        return;
-    m_settings.contrast = value;
-    scheduleRender();
-}
-
-void ImageEditor::setBlur(int value)
-{
-    value = qBound(0, value, 20);
-    if (m_settings.blur == value)
-        return;
-    m_settings.blur = value;
-    scheduleRender();
-}
-
-void ImageEditor::setGrayscale(bool enabled)
-{
-    if (m_settings.grayscale == enabled)
-        return;
-    m_settings.grayscale = enabled;
-    scheduleRender();
-}
-
-void ImageEditor::setShadows(int value) {
-    value = qBound(-100, value, 100);
-    if (m_settings.shadows == value)
-        return;
-    m_settings.shadows = value;
-    scheduleRender();
-}
-void ImageEditor::setBlacks(int value) {
-    value = qBound(-100, value, 100);
-    if (m_settings.blacks == value)
-        return;
-    m_settings.blacks = value;
-    scheduleRender();
-}
-void ImageEditor::setHighlights(int value) {
-    value = qBound(-100, value, 100);
-    if (m_settings.highlights == value)
-        return;
-    m_settings.highlights = value;
-    scheduleRender();
-}
-void ImageEditor::setWhites(int value) {
-    value = qBound(-100, value, 100);
-    if (m_settings.whites == value)
-        return;
-    m_settings.whites = value;
-    scheduleRender();
-}
-void ImageEditor::setTemperature(int value)
-{
-    value = qBound(2000, value, 50000);
-    if (m_settings.temperature == value)
-        return;
-    m_settings.temperature = value;
-    scheduleRender();
-}
-void ImageEditor::setTint(int value) {
-    value = qBound(-150, value, 150);
-    if (m_settings.tint == value)
-        return;
-    m_settings.tint = value;
-    scheduleRender();
-}
-void ImageEditor::setVibrance(int value)
-{
-    value = qBound(-100, value, 100);
-    if (m_settings.vibrance == value)
-        return;
-    m_settings.vibrance = value;
-    scheduleRender();
-}
-void ImageEditor::setSaturation(int value)
-{
-    value = qBound(-100, value, 100);
-    if (m_settings.saturation == value)
-        return;
-    m_settings.saturation = value;
-    scheduleRender();
-}
-void ImageEditor::setTexture(int value)
-{
-    value = qBound(-100, value, 100);
-    if (m_settings.texture == value)
-        return;
-    m_settings.texture = value;
-    scheduleRender();
-}
-void ImageEditor::setClarity(int value)
-{
-    value = qBound(-100, value, 100);
-    if (m_settings.clarity == value)
-        return;
-    m_settings.clarity = value;
-    scheduleRender();
-}
-void ImageEditor::setDehaze(int value)
-{
-    value = qBound(-100, value, 100);
-    if (m_settings.dehaze == value)
-        return;
-    m_settings.dehaze = value;
-    scheduleRender();
-}
-void ImageEditor::setGrain(int value)
-{
-    value = qBound(0, value, 100);
-    if (m_settings.grain == value)
-        return;
-    m_settings.grain = value;
-    scheduleRender();
-}
-
-void ImageEditor::setDenoiseLuminance(int value)
-{
-    value = qBound(0, value, 100);
-    if (m_settings.denoiseLuminance == value)
-        return;
-    m_settings.denoiseLuminance = value;
-    scheduleRender();
-}
-
-void ImageEditor::setDenoiseChrominance(int value)
-{
-    value = qBound(0, value, 100);
-    if (m_settings.denoiseChrominance == value)
-        return;
-    m_settings.denoiseChrominance = value;
-    scheduleRender();
-}
-
 void ImageEditor::setDenoiseAmount(int value)
 {
-    CameraDenoise::Settings strengths;
-    if (!CameraDenoise::settingsFromAmount(qBound(0, value, 100), strengths))
+    DetailProcessing::DenoiseSettings strengths;
+    if (!DetailProcessing::denoiseFromAmount(qBound(0, value, 100), strengths))
         return;
-    if (m_settings.denoiseLuminance == strengths.luminance &&
-        m_settings.denoiseChrominance == strengths.chrominance)
+    if (m_edit.settings().denoiseLuminance == strengths.luminance &&
+        m_edit.settings().denoiseChrominance == strengths.chrominance)
         return;
-    m_settings.denoiseLuminance = strengths.luminance;
-    m_settings.denoiseChrominance = strengths.chrominance;
+    m_edit.settings().denoiseLuminance = strengths.luminance;
+    m_edit.settings().denoiseChrominance = strengths.chrominance;
     scheduleRender();
 }
 
-void ImageEditor::setDenoiseBeforeProfile(bool enabled)
+std::shared_ptr<NeuralCfa::Service> ImageEditor::neuralService() const
 {
-    if (m_denoiseBeforeProfile == enabled)
-        return;
-    m_denoiseBeforeProfile = enabled;
-    m_settings.denoiseBeforeProfile = enabled;
-    // A RAW is decoded again: signed development and the signal before the lens
-    // corrections with the experiment, the application's development without.
-    if (rawImage() && !busy())
-        reloadRawDevelopment();
-    else
-        scheduleRender();
+    if (!m_neuralService)
+        m_neuralService = NeuralDevelopment::create(m_neuralModelPath, &m_neuralServiceId, &m_neuralError);
+    return m_neuralService;
 }
 
-void ImageEditor::setSharpeningAmount(int value)
+void ImageEditor::adoptInstalledNeuralModel()
 {
-    value = qBound(0, value, 200);
-    if (m_settings.sharpeningAmount == value)
-        return;
-    m_settings.sharpeningAmount = value;
-    scheduleRender();
+    if (!m_neuralAllowed || m_raw.neuralStrength <= 0 || m_raw.neuralModelId.isEmpty() || !neuralService()) return;
+    if (m_raw.neuralModelId == m_neuralServiceId) return;
+    m_raw.neuralModelId = m_neuralServiceId;
+    m_neuralModelUpdated = true;
 }
 
-void ImageEditor::setSharpeningRadius(float value)
+QString ImageEditor::neuralDenoiseEngine() const
 {
-    value = qBound(0.3f, value, 3.0f);
-    if (std::abs(m_settings.sharpeningRadius - value) < 0.0001f)
-        return;
-    m_settings.sharpeningRadius = value;
-    scheduleRender();
+    return m_neuralService ? m_neuralService->engine() : QStringLiteral("Unavailable");
 }
 
-void ImageEditor::setSharpeningMasking(int value)
+QString ImageEditor::neuralDenoiseUnavailableReason() const
 {
-    value = qBound(0, value, 100);
-    if (m_settings.sharpeningMasking == value)
-        return;
-    m_settings.sharpeningMasking = value;
-    scheduleRender();
+    if (!rawImage()) return tr("Débruitage IA réservé aux images RAW.");
+    if (!m_neuralAllowed) return tr("Autorisez le débruitage IA dans les préférences.");
+    const auto service = neuralService();
+    if (!service) return m_neuralError;
+    QString reason;
+    if (!service->available(m_sourceMetadata.cameraMake, m_sourceMetadata.cameraModel, m_sourceMetadata.iso, &reason,
+                            m_sourceMetadata.rawMode))
+        return reason;
+    return m_neuralReason;
+}
+
+bool ImageEditor::neuralNoiseLawEstimated() const
+{
+    if (!rawImage() || !m_neuralAllowed)
+        return false;
+    const auto service = neuralService();
+    return service && service->estimated(m_sourceMetadata.cameraMake, m_sourceMetadata.cameraModel, m_sourceMetadata.iso,
+                                         m_sourceMetadata.rawMode);
+}
+
+void ImageEditor::setNeuralDenoisePreferences(bool enabled, const QString &modelPath)
+{
+    if (enabled == m_neuralAllowed && modelPath == m_neuralModelPath) return;
+    if (modelPath != m_neuralModelPath) {
+        m_neuralService.reset(); m_neuralServiceId.clear(); m_neuralError.clear();
+    }
+    m_neuralModelPath = modelPath;
+    m_neuralReason.clear();
+    m_neuralAllowed = enabled;
+    // Permission changes availability only, never the current photo or its recipe.
+    if (enabled) { m_prefetch->cancel(); neuralService(); }
+    emit rawDevelopmentChanged();
+}
+
+void ImageEditor::setNeuralDenoiseEnabled(bool enabled)
+{
+    if (busy() || !rawImage()) return;
+    if (enabled && !neuralDenoiseUnavailableReason().isEmpty()) {
+        setStatusMessage(neuralDenoiseUnavailableReason()); return;
+    }
+    if (enabled == neuralDenoiseActive()) return;
+    m_raw.neuralStrength = enabled ? 50 : 0;
+    m_neuralReason.clear();
+    m_raw.neuralModelId = enabled ? m_neuralServiceId : QString();
+    m_neuralReload = true;
+    reloadRawDevelopment();
+}
+
+void ImageEditor::setNeuralDenoiseStrength(int strength)
+{
+    if (busy() || !m_neuralAllowed || !neuralDenoiseActive()) return;
+    strength = std::clamp(strength, 0, 100);
+    if (strength == m_raw.neuralStrength) return;
+    m_raw.neuralStrength = strength;
+    if (strength == 0) m_raw.neuralModelId.clear();
+    m_neuralReload = true;
+    reloadRawDevelopment();
 }
 
 void ImageEditor::setColorMixer(int band, int hue, int saturation, int luminance)
 {
-    if (band < 0 || band >= static_cast<int>(m_settings.mixerHue.size()))
+    if (band < 0 || band >= static_cast<int>(m_edit.settings().mixerHue.size()))
         return;
     const size_t index = static_cast<size_t>(band);
     hue = qBound(-100, hue, 100);
     saturation = qBound(-100, saturation, 100);
     luminance = qBound(-100, luminance, 100);
-    if (m_settings.mixerHue[index] == hue &&
-        m_settings.mixerSaturation[index] == saturation &&
-        m_settings.mixerLuminance[index] == luminance)
+    if (m_edit.settings().mixerHue[index] == hue &&
+        m_edit.settings().mixerSaturation[index] == saturation &&
+        m_edit.settings().mixerLuminance[index] == luminance)
         return;
-    m_settings.mixerHue[index] = hue;
-    m_settings.mixerSaturation[index] = saturation;
-    m_settings.mixerLuminance[index] = luminance;
+    m_edit.settings().mixerHue[index] = hue;
+    m_edit.settings().mixerSaturation[index] = saturation;
+    m_edit.settings().mixerLuminance[index] = luminance;
     scheduleRender();
 }
 
 void ImageEditor::setColorGrading(int zone, int hue, int saturation)
 {
-    if (zone < 0 || zone >= static_cast<int>(m_settings.gradingHue.size()))
+    if (zone < 0 || zone >= static_cast<int>(m_edit.settings().gradingHue.size()))
         return;
     const size_t index = static_cast<size_t>(zone);
     hue = qBound(0, hue, 359);
     saturation = qBound(0, saturation, 100);
-    if (m_settings.gradingHue[index] == hue &&
-        m_settings.gradingSaturation[index] == saturation)
+    if (m_edit.settings().gradingHue[index] == hue &&
+        m_edit.settings().gradingSaturation[index] == saturation)
         return;
-    m_settings.gradingHue[index] = hue;
-    m_settings.gradingSaturation[index] = saturation;
+    m_edit.settings().gradingHue[index] = hue;
+    m_edit.settings().gradingSaturation[index] = saturation;
     scheduleRender();
 }
 
 void ImageEditor::setColorGradingLuminance(int zone, int luminance)
 {
-    if (zone < 0 || zone >= static_cast<int>(m_settings.gradingLuminance.size()))
+    if (zone < 0 || zone >= static_cast<int>(m_edit.settings().gradingLuminance.size()))
         return;
     luminance = qBound(-100, luminance, 100);
-    int &target = m_settings.gradingLuminance[static_cast<size_t>(zone)];
+    int &target = m_edit.settings().gradingLuminance[static_cast<size_t>(zone)];
     if (target == luminance)
         return;
     target = luminance;
@@ -1627,28 +1328,31 @@ void ImageEditor::setColorGradingLuminance(int zone, int luminance)
 void ImageEditor::setColorGradingBlending(int blending)
 {
     blending = qBound(0, blending, 100);
-    if (m_settings.gradingBlending == blending)
+    if (m_edit.settings().gradingBlending == blending)
         return;
-    m_settings.gradingBlending = blending;
+    m_edit.settings().gradingBlending = blending;
     scheduleRender();
 }
 
 void ImageEditor::setColorGradingBalance(int balance)
 {
     balance = qBound(-100, balance, 100);
-    if (m_settings.gradingBalance == balance)
+    if (m_edit.settings().gradingBalance == balance)
         return;
-    m_settings.gradingBalance = balance;
+    m_edit.settings().gradingBalance = balance;
     scheduleRender();
 }
 void ImageEditor::setAutomaticWhiteBalance(bool enabled)
 {
-    if (busy() || m_settings.automaticWhiteBalance == enabled)
+    if (busy() || m_edit.settings().automaticWhiteBalance == enabled)
         return;
-    m_settings.automaticWhiteBalance = enabled;
+    m_edit.settings().automaticWhiteBalance = enabled;
     emit rawDevelopmentChanged();
-    emit adjustmentsReset(m_settings.temperature, m_settings.tint);
+    emit adjustmentsReset(m_edit.settings().temperature, m_edit.settings().tint);
     emit pointColorsChanged();
+    emit m_geometryControls->changed();
+    emit m_maskControls->changed();
+    emit m_retouchControls->changed();
     scheduleSidecarSave();
 
     if (m_original.isNull() || !m_currentFile.isLocalFile())
@@ -1665,31 +1369,34 @@ void ImageEditor::setAutomaticWhiteBalance(bool enabled)
 void ImageEditor::copyAdjustments()
 {
     if (!hasImage() || busy() || embeddedPreview()) return;
-    m_copiedAdjustments = m_settings;
-    m_copiedAsShot = asShotWhiteBalance();
-    m_hasCopiedAdjustments = true;
+    m_edit.copy({m_edit.settings(), m_neuralApplied ? m_raw.neuralStrength : 0,
+                 m_neuralApplied ? m_raw.neuralModelId : QString(), asShotWhiteBalance()});
     emit copiedAdjustmentsChanged();
     setStatusMessage(tr("Paramètres copiés. Ouvrez une autre image pour les coller."));
 }
 
 void ImageEditor::pasteAdjustments()
 {
-    if (!m_hasCopiedAdjustments || !hasImage() || busy() || embeddedPreview()) return;
+    if (!m_edit.hasCopy() || !hasImage() || busy() || embeddedPreview()) return;
     // Transfer edits, not the target's camera development, optics or metadata.
-    const bool automaticWhiteBalance = m_settings.automaticWhiteBalance;
-    m_settings = m_copiedAdjustments;
-    m_settings.automaticWhiteBalance = automaticWhiteBalance;
-    m_settings.denoiseBeforeProfile = m_denoiseBeforeProfile;
-    if (m_copiedAsShot) {   // the target's own as-shot white balance
-        m_settings.temperature = static_cast<int>(std::lround(
-            m_original.referenceWhiteBalanceKelvin.value_or(5200.0)));
-        m_settings.tint = 0;
-    }
+    m_edit.settings() = m_edit.pasted(static_cast<int>(std::lround(m_original.referenceWhiteBalanceKelvin.value_or(5200.0))),
+                                      m_neuralApplied, m_denoiseBeforeProfile);
     emit toneCurvesReset();
     emit adjustmentsReset(static_cast<int>(std::lround(
         m_original.referenceWhiteBalanceKelvin.value_or(5200.0))), 0);
     emit pointColorsChanged();
-    scheduleRender();
+    emit m_geometryControls->changed();
+    emit m_maskControls->changed();
+    emit m_retouchControls->changed();
+    const EditSession::Copied &copied = m_edit.copied();
+    if ((copied.neuralStrength != m_raw.neuralStrength || copied.neuralModelId != m_raw.neuralModelId) && rawImage() &&
+        (copied.neuralStrength == 0 || neuralDenoiseUnavailableReason().isEmpty())) {
+        m_raw.neuralStrength = copied.neuralStrength;
+        m_raw.neuralModelId = copied.neuralModelId;
+        adoptInstalledNeuralModel();
+        m_neuralReload = true;
+        reloadRawDevelopment();
+    } else scheduleRender();
 }
 
 void ImageEditor::saveCurrentAdjustments()
@@ -1700,45 +1407,356 @@ void ImageEditor::saveCurrentAdjustments()
         setStatusMessage(tr("Réglages enregistrés : %1.ipr").arg(m_currentFile.toLocalFile()));
 }
 
+bool ImageEditor::historyEditable() const
+{
+    return !m_original.isNull() && !m_loadWatcher.isRunning();
+}
+
+// Every recipe change reaches scheduleSidecarSave(): outside a gesture or a
+// restoration, the recipe it leaves becomes a step.
+void ImageEditor::recordHistory()
+{
+    // A development under way: the step comes with its result, which may refuse it.
+    if (m_original.isNull() || m_loadWatcher.isRunning())
+        return;
+    if (m_edit.record(rawDevelopmentRecipe()))
+        emit historyChanged();
+}
+
+QCborMap ImageEditor::currentRecipe() const
+{
+    return m_edit.recipe(rawDevelopmentRecipe());
+}
+
+void ImageEditor::setRawDevelopment(const RawDevelopment &raw)
+{
+    m_raw = RawSelection::fromRecipe(raw);
+    adoptInstalledNeuralModel();
+    m_neuralReload = true;
+}
+
+void ImageEditor::beginAdjustmentGesture()
+{
+    m_edit.beginGesture();
+    m_gestureStart = m_edit.settings();
+}
+
+// Whether the gesture moves only what a smaller image shows as well: tones and colour. Fine detail
+// does not survive the reduction, and its sliders keep the full preview.
+bool ImageEditor::gestureSparesDetail() const
+{
+    if (!m_edit.inGesture() || !m_gestureStart)
+        return false;
+    Settings sameDetail = m_edit.settings();
+    const Settings &start = *m_gestureStart;
+    sameDetail.denoiseLuminance = start.denoiseLuminance;
+    sameDetail.denoiseChrominance = start.denoiseChrominance;
+    sameDetail.sharpeningAmount = start.sharpeningAmount;
+    sameDetail.sharpeningRadius = start.sharpeningRadius;
+    sameDetail.sharpeningMasking = start.sharpeningMasking;
+    sameDetail.texture = start.texture;
+    sameDetail.clarity = start.clarity;
+    sameDetail.grain = start.grain;
+    sameDetail.blur = start.blur;
+    return RecipeCodec::encodeSettings(sameDetail) == RecipeCodec::encodeSettings(m_edit.settings());
+}
+
+// The render of what just changed. A hand that keeps moving must not put it off: within a gesture
+// the first starts at once, and each next one when the running one ends (m_renderPending).
+void ImageEditor::scheduleSoon()
+{
+    constexpr int groupingMs = 80;
+    if (!m_edit.inGesture())
+        m_renderDebounce.start(groupingMs);
+    else if (!m_renderDebounce.isActive())
+        m_renderDebounce.start(0);
+}
+
+void ImageEditor::leaveLightPreview()
+{
+    const bool light = lightPreview();
+    m_geometryGesture = false;
+    m_toneGesture = false;
+    if (light) emit lightPreviewChanged();
+}
+
+void ImageEditor::endAdjustmentGesture()
+{
+    const bool hadLightPreview = lightPreview();
+    m_geometryProxy = {};
+    m_edit.endGesture();
+    m_gestureStart.reset();
+    leaveLightPreview();
+    recordHistory();
+    if (!m_original.isNull() && (hadLightPreview || originalFramingStale())) {
+        ++m_requestedRevision;
+        setBusy(true);
+        scheduleSoon();
+    }
+}
+
+bool ImageEditor::originalFramingStale() const
+{
+    return m_originalGeometry != m_edit.settings().geometry || m_originalWholeCanvas != m_cropEditing;
+}
+
+// A recipe carries the names of its object masks, not their pixels: they are read from
+// the photo's .ipr-data. A lost one is ignored by the render and reported.
+void ImageEditor::attachMaskAssets()
+{
+    if (LocalAdjustments::objectAssets(m_edit.settings().localMasks).empty() && Retouch::objectAssets(m_edit.settings().retouches).empty())
+        return;
+    const QString photo = m_currentFile.toLocalFile();
+    const bool masks = MaskAssets::attach(photo, m_edit.settings().localMasks);
+    if (!(MaskAssets::attach(photo, m_edit.settings().retouches) && masks))
+        setStatusMessage(tr("Un masque d'objet est introuvable dans %1 : il est ignoré.")
+                             .arg(QDir::toNativeSeparators(MaskAssets::folder(m_currentFile.toLocalFile()))));
+}
+
+void ImageEditor::restoreRecipe(const std::optional<QCborMap> &recipe)
+{
+    Settings restored;
+    RawDevelopment development = rawDevelopmentRecipe();
+    const QCborMap before = RecipeCodec::encodeRaw(development);
+    if (!recipe || !RecipeCodec::decodeRecipe(*recipe, restored, development))
+        return;
+    // The development mode follows the format, whatever the step recorded (P6).
+    if (!development.developmentMode.isEmpty())
+        development.developmentMode = m_denoiseBeforeProfile ? EditRecipe::SignedDevelopment
+                                                             : EditRecipe::StandardDevelopment;
+    RawSelection::takeLaterLensProfile(development);   // and the lens profile its latest version
+    RawSelection::useCurrentCalibration(development);
+    cancelLocalMaskRefinement();
+    cancelObjectSelection();
+    // The automatic white balance and the development choices are applied by the decoder.
+    const bool redevelop = restored.automaticWhiteBalance != m_edit.settings().automaticWhiteBalance ||
+                           RecipeCodec::encodeRaw(development) != before;
+    if (RecipeCodec::encodeRaw(development) != before)
+        setRawDevelopment(development);
+    restored.denoiseBeforeProfile = m_denoiseBeforeProfile;
+    restored.neuralDenoiseApplied = m_neuralApplied;
+    const auto restoring = m_edit.restoring();
+    m_edit.settings() = std::move(restored);
+    attachMaskAssets();
+    emit toneCurvesReset();
+    emit adjustmentsReset(static_cast<int>(std::lround(
+        m_original.referenceWhiteBalanceKelvin.value_or(5200.0))), m_edit.settings().tint);
+    emit pointColorsChanged();
+    emit m_geometryControls->changed();
+    emit m_maskControls->changed();
+    emit m_retouchControls->changed();
+    emit rawDevelopmentChanged();
+    emit historyChanged();
+    const QString fileName = m_currentFile.toLocalFile();
+    const QString extension = QFileInfo(fileName).suffix().toLower();
+    if (redevelop && m_currentFile.isLocalFile() && RawDecoder::supportedExtensions().contains(extension))
+        beginLoad(fileName, extension, m_edit.settings().automaticWhiteBalance, false);
+    else
+        scheduleRender();
+}
+
+void ImageEditor::undo()
+{
+    if (!historyEditable()) return;
+    endAdjustmentGesture();
+    restoreRecipe(m_edit.history().undo());
+}
+
+void ImageEditor::redo()
+{
+    if (!historyEditable()) return;
+    endAdjustmentGesture();
+    restoreRecipe(m_edit.history().redo());
+}
+
+void ImageEditor::goToHistoryStep(int step)
+{
+    if (!historyEditable()) return;
+    endAdjustmentGesture();
+    restoreRecipe(m_edit.history().moveTo(step));
+}
+
+void ImageEditor::removeHistoryStep(int step)
+{
+    if (!historyEditable()) return;
+    endAdjustmentGesture();
+    if (!m_edit.history().removeStep(step)) return;
+    const std::optional<QCborMap> recipe = m_edit.history().moveTo(m_edit.history().position());
+    if (recipe && *recipe != currentRecipe())
+        restoreRecipe(recipe);
+    emit historyChanged();
+    scheduleSidecarSave();
+}
+
+void ImageEditor::addSnapshot(const QString &name)
+{
+    if (!historyEditable()) return;
+    endAdjustmentGesture();
+    const QString trimmed = name.trimmed();
+    m_edit.history().addSnapshot(trimmed.isEmpty() ? tr("Instantané %1").arg(m_edit.history().snapshots().size() + 1) : trimmed,
+                          QDateTime::currentMSecsSinceEpoch());
+    emit historyChanged();
+    scheduleSidecarSave();
+}
+
+void ImageEditor::removeSnapshot(int index)
+{
+    if (!historyEditable() || !m_edit.history().removeSnapshot(index)) return;
+    emit historyChanged();
+    scheduleSidecarSave();
+}
+
+void ImageEditor::restoreSnapshot(int index)
+{
+    if (!historyEditable()) return;
+    endAdjustmentGesture();
+    restoreRecipe(m_edit.history().snapshot(index));
+    recordHistory();
+}
+
+
+
+ipr::Size ImageEditor::sourceSize() const
+{
+    return m_original.isNull() ? ipr::Size() : m_original.linearRgba.size();
+}
+
+void ImageEditor::overlayChanged()
+{
+    if (!m_original.isNull())
+        scheduleRender();
+}
+
+bool ImageEditor::cropEditing() const
+{
+    return m_cropEditing;
+}
+
+void ImageEditor::setCropEditing(bool editing)
+{
+    if (m_cropEditing == editing)
+        return;
+    m_cropEditing = editing;
+    emit cropEditingChanged();
+    // The framing of the view, not of the recipe: no history step, no save.
+    if (!m_original.isNull()) {
+        ++m_requestedRevision;
+        setBusy(true);
+        scheduleSoon();
+    }
+}
+
+void ImageEditor::commitGeometry(Geometry::Settings next)
+{
+    if (m_original.isNull() || !Geometry::bound(next))
+        return;
+    Geometry::applyConstraint(next, m_original.linearRgba.size());
+    if (next == m_edit.settings().geometry)
+        return;
+    if (m_edit.inGesture() && !m_geometryGesture) {
+        m_geometryGesture = true;
+        emit lightPreviewChanged();
+    }
+    m_edit.settings().geometry = next;
+    emit m_geometryControls->changed();
+    emit m_maskControls->changed(); // frame-to-canvas handles move with the photo
+    emit m_retouchControls->changed();
+    scheduleRender();
+}
+
+bool ImageEditor::commitLocalMasks(LocalAdjustments::Masks next)
+{
+    if (m_original.isNull() || !LocalAdjustments::bound(next))
+        return false;
+    if (next == m_edit.settings().localMasks)
+        return true;
+    cancelLocalMaskRefinement();
+    cancelObjectSelection();
+    m_edit.settings().localMasks = std::move(next);
+    emit m_maskControls->changed();
+    scheduleRender();
+    return true;
+}
+
+void ImageEditor::toolStarting(const QObject *tool)
+{
+    m_prefetch->cancel();
+    if (tool == m_objectPicker.get())
+        m_maskRefiner->cancel();
+}
+
+void ImageEditor::proposalChanged()
+{
+    if (m_original.isNull())
+        return;
+    ++m_requestedRevision;
+    scheduleSoon();
+    setBusy(true);
+    m_detail->refresh();
+}
+
+bool ImageEditor::commitRetouches(Retouch::Operations next)
+{
+    if (m_original.isNull() || !Retouch::bound(next))
+        return false;
+    if (next == m_edit.settings().retouches)
+        return true;
+    m_edit.settings().retouches = std::move(next);
+    emit m_retouchControls->changed();
+    scheduleRender();
+    return true;
+}
+
 void ImageEditor::resetAdjustments()
 {
     if (m_original.isNull())
         return;
-    const bool automaticWhiteBalance = m_settings.automaticWhiteBalance;
-    m_settings = {};
-    m_settings.automaticWhiteBalance = automaticWhiteBalance;
-    m_settings.denoiseBeforeProfile = m_denoiseBeforeProfile;
-    m_settings.temperature = static_cast<int>(std::lround(
+    cancelLocalMaskRefinement();
+    cancelObjectSelection();
+    const bool automaticWhiteBalance = m_edit.settings().automaticWhiteBalance;
+    m_edit.settings() = {};
+    m_edit.settings().automaticWhiteBalance = automaticWhiteBalance;
+    m_edit.settings().denoiseBeforeProfile = m_denoiseBeforeProfile;
+    m_edit.settings().temperature = static_cast<int>(std::lround(
         m_original.referenceWhiteBalanceKelvin.value_or(5200.0)));
     emit toneCurvesReset();
-    emit adjustmentsReset(m_settings.temperature, m_settings.tint);
+    emit adjustmentsReset(m_edit.settings().temperature, m_edit.settings().tint);
     emit pointColorsChanged();
+    emit m_geometryControls->changed();
+    emit m_maskControls->changed();
+    emit m_retouchControls->changed();
     emit rawDevelopmentChanged();
-    scheduleRender();
+    if (m_neuralApplied) {
+        m_raw.neuralStrength = 0;
+        m_raw.neuralModelId.clear();
+        m_neuralReload = true;
+        reloadRawDevelopment();
+    } else scheduleRender();
 }
 
 void ImageEditor::exportImage(const QUrl &target, const QString &format, int quality)
 {
     if (m_loadWatcher.isRunning()) {
-        setStatusMessage(tr("Attendez la fin du développement RAW avant l'export."));
+        reportError(tr("Attendez la fin du développement RAW avant l'export."));
         return;
     }
     if (m_original.isNull()) {
-        setStatusMessage(tr("Ouvrez une image avant de l'exporter."));
+        reportError(tr("Ouvrez une image avant de l'exporter."));
         return;
     }
     const QString targetPath = ImageExporter::localPath(target);
     if (targetPath.isEmpty()) {
-        setStatusMessage(tr("La destination d'export doit être un fichier local."));
+        reportError(tr("Choisissez une destination accessible sur cet ordinateur."));
         return;
     }
     if (m_exportWatcher.isRunning() || batchExporting()) {
-        setStatusMessage(tr("Un export est déjà en cours."));
+        reportError(tr("Attendez la fin de l’export en cours."));
         return;
     }
 
-    const ColorPipeline::WorkingImage source = m_original;
-    const Settings settings = m_settings;
+    // Shared with the task, read only: std::function copies what it captures.
+    const auto source = std::make_shared<const ColorPipeline::WorkingImage>(ColorPipeline::sharedCopy(m_original));
+    const Settings settings = m_edit.settings();
     const QString fileName = targetPath;
     // Never export a restored proxy: rebuild the full master with this recipe.
     const bool rebuild = m_masterIsProxy;
@@ -1746,180 +1764,53 @@ void ImageEditor::exportImage(const QUrl &target, const QString &format, int qua
     const RawDecoder::Options options = developmentOptions();
     setBusy(true);
     setStatusMessage(rebuild ? tr("Export en cours : reconstruction pleine résolution…") : tr("Export en cours…"));
-    cancelPrefetch();
-    auto *controller = &m_decodedImageCache;
-    m_exportWatcher.setFuture(QtConcurrent::run(
-        [source, settings, fileName, format, quality, controller, rebuild, sourceFile, options] {
+    m_prefetch->cancel();
+    // The full master again, decoded with the current development options (not cancellable).
+    ExportService::Decoder decodeMaster;
+    m_exportNeural = rebuild && bool(options.cfaStageFactory);
+    if (rebuild)
+        decodeMaster = [options, automaticWhiteBalance = settings.automaticWhiteBalance](
+                           const QString &file, const ImageCacheController::CancelToken &) {
+            LoadResult loaded = ImageLoading::fromDisk(file, automaticWhiteBalance, options);
+            return ExportService::Decoded{std::move(loaded.image), loaded.error, loaded.neuralApplied,
+                                          loaded.neuralReason};
+        };
+    m_exportWatcher.setFuture(m_tasks.submit<ExportResult>(
+        QStringLiteral("export"), Tasks::Priority::Foreground,
+        [source, settings, fileName, format, quality, resources = m_taskResources, rebuild, sourceFile,
+         decodeMaster](Tasks::Context &) {
             const quint64 peak = rebuild ? SystemMemory::estimateDecodePeak(sourceFile)
-                                         : SystemMemory::estimateProcessingPeak(source.linearRgba.total());
-            const auto admission = controller->acquire({}, peak, false).result();
-            if (!admission.reservation) return ExportResult{false, admission.error};
-            const auto release = qScopeGuard([&] { controller->release(admission.reservation); });
-            if (!rebuild)
-                return writeImage(source, settings, fileName, format, quality);
-            auto master = loadFromDisk(sourceFile, settings.automaticWhiteBalance, options);
-            if (master.image.isNull())
-                return ExportResult{false, tr("Échec de la reconstruction pleine résolution : %1").arg(master.error)};
-            // Same tone weights as the preview the user validated.
-            master.image.toneStatistics = source.toneStatistics;
-            return writeImage(master.image, settings, fileName, format, quality);
-        }));
+                                         : SystemMemory::estimateProcessingPeak(
+                                               quint64(source->linearRgba.width()) * quint64(source->linearRgba.height()));
+            return ExportService::exportImage(*source, settings, fileName, format, quality, &resources->cache, peak,
+                                              decodeMaster, sourceFile);
+        }).future);
 }
 
-namespace {
-// Statistics of the neutral rendering (the proxy as loaded), measured once;
-// the master shares them, so preview and export apply the same tone weights.
-void attachToneStatistics(ColorPipeline::WorkingImage &image, ColorPipeline::WorkingImage &proxy)
+double ImageEditor::detailRatio() const
 {
-    if (proxy.isNull()) return;
-    const auto statistics = ToneRecovery::measure(proxy.linearRgba);
-    proxy.toneStatistics = statistics;
-    image.toneStatistics = statistics;
-}
+    // A restored proxy has no full resolution in memory; a small image is its own preview.
+    if (m_masterIsProxy || m_original.isNull() || m_editProxy.isNull() || m_editProxy.linearRgba.width() <= 0)
+        return 1.0;
+    return std::max(1.0, double(m_original.linearRgba.width()) / double(m_editProxy.linearRgba.width()));
 }
 
-namespace {
-// Keys of the cached stages, in pipeline order: each one appends its stage's
-// settings to the previous key, so equal keys mean equal input to the next stage.
-RenderStageCache::Keys stageKeys(const EditRecipe::Settings &s)
+QByteArray ImageEditor::sourceIdentity() const
 {
-    RenderStageCache::Keys keys;
-    QByteArray key;
-    QDataStream stream(&key, QIODevice::WriteOnly);
-    const auto ints = [&stream](const auto &values) { for (int value : values) stream << qint32(value); };
-    stream << s.grayscale << s.brightness << qint32(s.contrast) << qint32(s.temperature) << qint32(s.tint)
-           << qint32(s.shadows) << qint32(s.blacks) << qint32(s.highlights) << qint32(s.whites);
-    if (s.denoiseBeforeProfile)   // the camera-signal luminance denoise belongs to the first stage then
-        stream << qint32(s.denoiseLuminance);
-    keys[0] = key;
-    stream << qint32(s.saturation) << qint32(s.vibrance) << qint32(s.gradingBlending) << qint32(s.gradingBalance);
-    ints(s.mixerHue); ints(s.mixerSaturation); ints(s.mixerLuminance); ints(s.gradingHue); ints(s.gradingSaturation);
-    ints(s.gradingLuminance);
-    const size_t points = std::min(s.pointColor.count, PointColor::MaxPoints);
-    stream << qint32(points);
-    for (size_t i = 0; i < points; ++i) {
-        const PointColor::Point &p = s.pointColor.points[i];
-        stream << p.source[0] << p.source[1] << p.source[2] << qint32(p.hueShift) << qint32(p.saturationShift)
-               << qint32(p.luminanceShift) << qint32(p.variance) << qint32(p.range);
-    }
-    keys[1] = key;
-    stream << qint32(s.denoiseLuminance) << qint32(s.denoiseChrominance);
-    keys[2] = key;
-    stream << qint32(s.texture) << qint32(s.clarity);
-    keys[3] = key;
-    stream << qint32(s.dehaze);
-    keys[4] = key;
-    return keys;
-}
+    return m_currentCacheKey.toUtf8() + '|' + QByteArray::number(m_sourceGeneration);
 }
 
-ColorPipeline::WorkingImage ImageEditor::renderWorkingImage(
-    const ColorPipeline::WorkingImage &source, const Settings &settings, double pixelScale,
-    RenderStageCache *cache)
+bool ImageEditor::photoSettled() const
 {
-    if (source.isNull() || source.colorSpace != ColorPipeline::workingColorSpace() ||
-        source.linearRgba.type() != CV_32FC4 || !cv::checkRange(source.linearRgba, true))
-        return {};
-
-    const int referenceTemperature = static_cast<int>(std::lround(
-        source.referenceWhiteBalanceKelvin.value_or(5200.0)));
-    const bool hasToneCurves = !ToneCurve::isIdentity(settings.toneCurves);
-    // A neutral pipeline returns its shallow source and therefore avoids all
-    // RGB split/merge buffers and per-pixel passes.
-    if (!settings.grayscale && settings.brightness == 0.0f &&
-        settings.contrast == 0 && settings.blur == 0 && settings.shadows == 0 &&
-        settings.blacks == 0 && settings.highlights == 0 && settings.whites == 0 &&
-        settings.temperature == referenceTemperature && settings.tint == 0 &&
-        settings.vibrance == 0 && settings.saturation == 0 &&
-        settings.texture == 0 && settings.clarity == 0 && settings.dehaze == 0 &&
-        settings.grain == 0 && settings.denoiseLuminance == 0 &&
-        settings.denoiseChrominance == 0 && settings.sharpeningAmount == 0 &&
-        std::all_of(settings.mixerHue.cbegin(), settings.mixerHue.cend(),
-                    [](int value) { return value == 0; }) &&
-        std::all_of(settings.mixerSaturation.cbegin(), settings.mixerSaturation.cend(),
-                    [](int value) { return value == 0; }) &&
-        std::all_of(settings.mixerLuminance.cbegin(), settings.mixerLuminance.cend(),
-                    [](int value) { return value == 0; }) &&
-        std::all_of(settings.gradingSaturation.cbegin(), settings.gradingSaturation.cend(),
-                    [](int value) { return value == 0; }) &&
-        std::all_of(settings.gradingLuminance.cbegin(), settings.gradingLuminance.cend(),
-                    [](int value) { return value == 0; }) && !PointColor::active(settings.pointColor) &&
-        !hasToneCurves)
-        return source;
-
-    // Each costly stage runs only past the cached output it resumes from, then
-    // hands its output to the cache when asked to keep it.
-    RenderStageCache::Start start;
-    if (cache) start = cache->begin(source.linearRgba, pixelScale, stageKeys(settings));
-    const auto runs = [&start](int stage) { return start.stage < stage; };
-    const auto reached = [&](int stage, const cv::Mat &rgb) { if (cache) cache->store(start, stage, rgb); };
-    cv::Mat adjusted = start.rgb;
-    if (runs(0)) {
-        cv::cvtColor(source.linearRgba, adjusted, cv::COLOR_RGBA2RGB);
-        if (!renderTones(source, settings, referenceTemperature, pixelScale, adjusted)) return {};
-        reached(0, adjusted);
-    }
-    if (runs(1)) {
-        PerceptualColour::apply(adjusted, perceptualParameters(settings));
-        reached(1, adjusted);
-    }
-    // Denoise before local-detail enhancement and sharpening. The operation
-    // runs in linear RGB and keeps luminance and chrominance independent so
-    // coloured speckles can be removed without flattening edge detail.
-    // With the camera-signal denoise, luminance was denoised before the profile;
-    // colour noise is removed here on both paths.
-    if (runs(2)) {
-        const bool cameraLuminance = settings.denoiseBeforeProfile && source.dcpContext;
-        DetailProcessing::reduceNoise(adjusted, {cameraLuminance ? 0 : settings.denoiseLuminance,
-                                                 settings.denoiseChrominance}, pixelScale);
-        reached(2, adjusted);
-    }
-    if (runs(3)) {
-        LocalContrast::apply(adjusted, settings.texture, settings.clarity, pixelScale);
-        reached(3, adjusted);
-    }
-    if (runs(4)) {
-        Dehaze::apply(adjusted, settings.dehaze, pixelScale);
-        reached(4, adjusted);
-    }
-    ToneCurve::apply(adjusted, settings.toneCurves);
-
-    if (settings.blur > 0) {
-        const double sigma = static_cast<double>(settings.blur) / 2.0 * pixelScale;
-        cv::GaussianBlur(adjusted, adjusted, cv::Size(0, 0), sigma);
-    }
-
-    // Capture/output sharpening follows denoise and all contrast operations.
-    // Its adaptive mask suppresses low-contrast noise and the local bound
-    // limits the bright/dark halos produced by a naive unsharp mask.
-    if (settings.sharpeningAmount > 0) {
-        DetailProcessing::sharpen(adjusted, {settings.sharpeningAmount,
-                                              settings.sharpeningRadius,
-                                              settings.sharpeningMasking}, pixelScale);
-    }
-
-    Grain::apply(adjusted, settings.grain, pixelScale);
-
-    std::vector<cv::Mat> channels;
-    cv::split(adjusted, channels);
-    cv::Mat alpha;
-    cv::extractChannel(source.linearRgba, alpha, 3);
-    channels.push_back(alpha);
-    cv::Mat rgbaOutput;
-    cv::merge(channels, rgbaOutput);
-
-    return {rgbaOutput, source.colorSpace, source.sourceProfile,
-            source.referenceWhiteBalanceKelvin};
+    return !m_original.isNull() && !m_loadWatcher.isRunning() && m_currentFile == m_displayedFile;
 }
 
-// Camera-signal development, grayscale, exposure, contrast, white balance and
-// the four tone controls, in place on the source's RGB.
-PerceptualColour::Parameters ImageEditor::perceptualParameters(const Settings &settings)
+// The overlays and the crop tool draw on the preview: the detail hides while they show.
+bool ImageEditor::detailVisible() const
 {
-    return {settings.saturation, settings.vibrance,
-            {settings.mixerHue, settings.mixerSaturation, settings.mixerLuminance},
-            settings.pointColor, settings.gradingHue, settings.gradingSaturation,
-            settings.gradingLuminance, settings.gradingBlending, settings.gradingBalance};
+    return !lightPreview() && detailRatio() > 1.0 && !m_cropEditing && m_pointColorOverlay < 0 &&
+        m_maskControls->overlay() < 0 && maskRefinementPreview() < 0 && m_retouchControls->overlay() < 0 && !m_objectPicker->hasProposal() &&
+        !m_embeddedPreview && !m_loadWatcher.isRunning();
 }
 
 const ColorPipeline::WorkingImage &ImageEditor::previewSource() const
@@ -1931,304 +1822,47 @@ double ImageEditor::previewPixelScale() const
 {
     const ColorPipeline::WorkingImage &source = previewSource();
     const int fullExtent = std::max(m_fullSize.width(), m_fullSize.height());
-    const int sourceExtent = std::max(source.linearRgba.cols, source.linearRgba.rows);
+    const int sourceExtent = std::max(source.linearRgba.width(), source.linearRgba.height());
     return fullExtent > 0 && sourceExtent > 0 ? std::min(1.0, double(sourceExtent) / double(fullExtent)) : 1.0;
-}
-
-bool ImageEditor::renderTones(const ColorPipeline::WorkingImage &source, const Settings &settings,
-                              int referenceTemperature, double pixelScale, cv::Mat &adjusted)
-{
-    const bool whiteBalanceEdit = settings.temperature != referenceTemperature || settings.tint != 0;
-    // RAW with a DCP: exposure and white balance act on the scene-linear camera
-    // signal before the profile tone curve, so highlights keep its shoulder.
-    const bool sceneExposure = source.dcpContext && settings.brightness != 0.0f;
-    // Experimental: the luminance denoise acts on the camera signal, before the
-    // profile; colour noise is removed after the tones (reduceNoise).
-    const CameraDenoise::Settings cameraDenoise{settings.denoiseLuminance, 0};
-    const bool denoiseCamera = source.dcpContext && settings.denoiseBeforeProfile &&
-                               !CameraDenoise::identity(cameraDenoise);
-    if (source.dcpContext && (whiteBalanceEdit || sceneExposure || denoiseCamera)) {
-        QString error;
-        const CameraProfileEngine::DcpWorkingContext *camera = source.dcpContext.get();
-        CameraProfileEngine::DcpWorkingContext denoised;
-        if (denoiseCamera) {
-            // From the retained source each time: never denoised twice.
-            // Before the lens corrections when the decode kept that signal, then them again.
-            // CameraDenoise publishes a new buffer and never writes the retained one.
-            denoised = *source.dcpContext;
-            const bool preLens = !source.dcpContext->preLensCameraRgb.empty();
-            denoised.cameraRgb = preLens ? source.dcpContext->preLensCameraRgb : source.dcpContext->cameraRgb;
-            CameraDenoise::Context denoiseContext;
-            denoiseContext.pixelScale = pixelScale;
-            if (!CameraDenoise::apply(denoised.cameraRgb, cameraDenoise, denoiseContext) ||
-                (preLens && !CameraProfileEngine::applyLcp(denoised.lcpPath, denoised.cameraRgb, denoised.capture,
-                                                           &error, denoised.lensOptions))) {
-                qWarning() << "Échec du débruitage du signal caméra :" << error;
-                return false;
-            }
-            camera = &denoised;
-        }
-        if (camera->cameraRgb.size() != adjusted.size() ||
-            !CameraProfileEngine::renderFromCameraSignal(*camera,
-                settings.temperature, settings.tint, settings.brightness, adjusted, &error)) {
-            qWarning() << "Échec du rendu capteur avant DCP :" << error;
-            return false;
-        }
-    }
-
-    if (settings.grayscale) ColorAdjustments::toGrayscale(adjusted);
-
-    // One brightness unit is one EV in linear light. Sources without a camera
-    // signal (rendered rasters, RAW without DCP) have no profile curve to precede.
-    if (settings.brightness != 0.0f && !sceneExposure) {
-        const float exposureFactor = static_cast<float>(
-            std::exp2(static_cast<double>(settings.brightness)));
-        adjusted *= exposureFactor;
-    }
-
-    Contrast::apply(adjusted, settings.contrast);
-
-    QString colorError;
-    if (!source.dcpContext && whiteBalanceEdit &&
-        !ColorPipeline::applyTemperatureTint(
-            adjusted, settings.temperature,
-            source.referenceWhiteBalanceKelvin.value_or(5200.0),
-            settings.tint, &colorError)) {
-        qWarning() << "Échec de la balance température/nuance :" << colorError;
-        return false;
-    }
-
-    // Shadows, Blacks, Highlights and Whites, weighted by the statistics
-    // measured at load (ToneRecovery).
-    const ToneRecovery::Amounts tones{static_cast<float>(settings.shadows) / 100.0f,
-        static_cast<float>(settings.blacks) / 100.0f,
-        static_cast<float>(settings.highlights) / 100.0f,
-        static_cast<float>(settings.whites) / 100.0f};
-    if (!ToneRecovery::identity(tones))
-        ToneRecovery::apply(adjusted, tones, source.toneStatistics ? *source.toneStatistics
-                                                                   : ToneRecovery::measure(source.linearRgba));
-    return true;
-}
-
-ImageEditor::RenderResult ImageEditor::renderPreview(
-    const ColorPipeline::WorkingImage &source, const Settings &settings,
-    bool includeOriginal, double pixelScale, RenderStageCache *cache, int overlayPoint)
-{
-    RenderResult result;
-    if (includeOriginal) {
-        // The decoded source includes camera/profile transforms and its decode
-        // white balance, but none of the editor settings (including sidecars).
-        QString error;
-        result.originalPreview = ColorPipeline::toSrgb(
-            source, ColorPipeline::OutputFormat::Preview8Bit, &error);
-        if (result.originalPreview.isNull())
-            qWarning() << "Échec du rendu de l'origine :" << error;
-    }
-    ColorPipeline::WorkingImage rendered =
-        renderWorkingImage(source, settings, pixelScale, cache);
-    if (rendered.isNull())
-        return result;
-    if (overlayPoint >= 0) {
-        // Weights on the colour entering the point colour: the tones' output the
-        // render just kept, or rendered here.
-        cv::Mat tones = cache ? cache->peek(source.linearRgba, pixelScale, 0, stageKeys(settings)[0]) : cv::Mat();
-        if (tones.empty()) {
-            cv::cvtColor(source.linearRgba, tones, cv::COLOR_RGBA2RGB);
-            const int reference = static_cast<int>(std::lround(source.referenceWhiteBalanceKelvin.value_or(5200.0)));
-            if (!renderTones(source, settings, reference, pixelScale, tones)) tones.release();
-        }
-        const cv::Mat weights = PerceptualColour::pointWeights(tones, perceptualParameters(settings), overlayPoint);
-        if (!weights.empty() && weights.size() == rendered.linearRgba.size()) {
-            // A neutral pipeline hands back the source buffer itself: overlay a copy.
-            rendered.linearRgba = rendered.linearRgba.clone();
-            ColorAdjustments::showWeights(rendered.linearRgba, weights);
-        }
-    }
-
-    QString error;
-    result.preview = ColorPipeline::toSrgb(
-        rendered, ColorPipeline::OutputFormat::Preview8Bit, &error);
-    if (result.preview.isNull()) {
-        qWarning() << "Échec du rendu de l'aperçu :" << error;
-        return result;
-    }
-
-    result.histogram = Histogram::compute(result.preview);
-    return result;
-}
-
-ImageEditor::ExportResult ImageEditor::writeImage(const ColorPipeline::WorkingImage &source,
-                                                   const Settings &settings, const QString &target,
-                                                   const QString &format, int quality)
-{
-    if (!ImageExporter::supports(format))
-        return {false, tr("Format d'export non pris en charge : %1").arg(format)};
-    const ColorPipeline::WorkingImage rendered = renderWorkingImage(source, settings);
-    if (rendered.isNull())
-        return {false, tr("Échec du rendu avant export.")};
-    return ImageExporter::write(rendered, target, format, quality);
-}
-
-QImage ImageEditor::renderSrgb16(const ColorPipeline::WorkingImage &source,
-                                 const Settings &settings, QString *error)
-{
-    const ColorPipeline::WorkingImage rendered = renderWorkingImage(source, settings);
-    if (rendered.isNull()) {
-        if (error) *error = tr("Échec du rendu avant export.");
-        return {};
-    }
-    return ColorPipeline::toSrgb(rendered, ColorPipeline::OutputFormat::HighBitDepth, error);
-}
-
-ImageEditor::LoadResult ImageEditor::loadFromDisk(const QString &fileName,
-                                                  bool automaticWhiteBalance,
-                                                  const RawDecoder::Options &rawOptions)
-{
-    auto options = rawOptions;
-    options.automaticWhiteBalance = automaticWhiteBalance;
-    LoadResult result;
-    static_cast<ImageImport::Result &>(result) = ImageImport::load(fileName, options);
-    if (!result.image.isNull()) {
-        result.editProxy = buildEditProxy(result.image);
-        attachToneStatistics(result.image, result.editProxy);
-    }
-    return result;
 }
 
 // Current recipe, without per-call cancellation or retained camera signal.
 RawDecoder::Options ImageEditor::developmentOptions() const
 {
-    RawDecoder::Options options;
-    options.dcpProfileOverride = m_cameraProfile;
-    options.lcpProfileOverride = m_lensProfile;
-    options.automaticLcpSelection = !m_lensProfileResolved;
-    options.lensCorrectionEnabled = m_lensCorrectionEnabled;
-    options.chromaticAberrationEnabled = m_chromaticAberrationEnabled;
-    if (!m_lensProfileSha256.isEmpty() && resourceDigest(options.lcpProfileOverride) != m_lensProfileSha256) {
-        options.lcpProfileOverride.clear();
-        options.automaticLcpSelection = false;
+    RawDecoder::Options options = RawSelection::options(m_raw, m_denoiseBeforeProfile);
+    if (m_neuralAllowed && m_raw.neuralStrength > 0) {
+        auto service = neuralService();
+        QString error = m_neuralError;
+        if (m_raw.neuralModelId != m_neuralServiceId) {
+            service.reset();
+            error = tr("Cette photo utilise une autre version du modèle. Installez cette version ou désactivez le débruitage IA.");
+        }
+        options.cfaStageFactory = NeuralDevelopment::Factory{service, m_raw.neuralStrength/100.0f, error, {}};
     }
-    options.normalizationManifest = m_rawNormalizationEnabled ? rawNormalizationManifest() : QString();
-    // Never silently apply bytes different from the saved recipe.
-    if (!m_profileSha256.isEmpty() && resourceDigest(options.dcpProfileOverride) != m_profileSha256)
-        options.dcpProfileOverride.clear();
-    if (!m_manifestSha256.isEmpty() && resourceDigest(options.normalizationManifest) != m_manifestSha256)
-        options.normalizationManifest.clear();
-    options.useNormalizationEnvironment = false;
-    options.listDcpProfiles = true;
-    options.preferCameraNeutral = true;
-    // Experimental camera-signal denoise: the signed development (values below the
-    // black kept) and the signal before the lens corrections.
-    options.signedDevelopment = m_denoiseBeforeProfile;
-    options.retainPreLensSignal = m_denoiseBeforeProfile;
     return options;
-}
-
-// Leaving an image keeps only what editing needs: the 2048 px proxy with its
-// own camera signal (about 78 MB for 32 MP instead of about 940 MB). Export
-// rebuilds the full master; a DCP change redecodes. Small images keep all.
-DecodedImageCache::Entry ImageEditor::retainedEntry(const ColorPipeline::WorkingImage &image,
-    const ColorPipeline::WorkingImage &proxy, const ImageMetadata &metadata,
-    std::shared_ptr<RawDecoder::DcpSource> dcpSource, QSize fullSize, bool imageIsProxy)
-{
-    const QString digest = image.dcpContext ? resourceDigest(image.dcpContext->profilePath) : QString();
-    const bool proxyIsMaster = proxy.linearRgba.datastart == image.linearRgba.datastart;
-    if (proxyIsMaster && !imageIsProxy)
-        return {image, proxy, metadata, std::move(dcpSource), digest, fullSize, false};
-    return {proxy, proxy, metadata, nullptr, digest, fullSize, true};
 }
 
 DecodedImageCache::Entry ImageEditor::retainedCurrentEntry() const
 {
-    return retainedEntry(m_original, m_editProxy, m_sourceMetadata, m_dcpSource, m_fullSize, m_masterIsProxy);
+    return ImageLoading::retainedEntry(m_original, m_editProxy, m_sourceMetadata, m_dcpSource, m_fullSize, m_masterIsProxy);
 }
 
-ColorPipeline::WorkingImage ImageEditor::buildEditProxy(
-    const ColorPipeline::WorkingImage &source)
-{
-    // Interactive preview rendering (every slider drag) re-applies the
-    // pipeline from the last cached stage before the edited one
-    // (RenderStageCache), so its cost scales directly with pixel count. Camera RAW files routinely
-    // exceed 24-50 Mpx while the on-screen preview (Main.qml's "canvas"
-    // Image, fitted inside the editor pane) is at most a few Mpx, so editing
-    // on a capped-resolution proxy removes most of that redundant work
-    // without any visible quality loss, while export keeps using the full
-    // resolution m_original untouched.
-    if (source.isNull())
-        return {};
-
-    constexpr int kEditProxyMaxDimension = 2048;
-    const int longestSide =
-        std::max(source.linearRgba.cols, source.linearRgba.rows);
-    if (longestSide <= kEditProxyMaxDimension)
-        return source; // Shallow cv::Mat copy: no extra pixel data is allocated.
-
-    const double scale =
-        static_cast<double>(kEditProxyMaxDimension) / static_cast<double>(longestSide);
-    const cv::Size proxySize(
-        std::max(1, static_cast<int>(std::lround(source.linearRgba.cols * scale))),
-        std::max(1, static_cast<int>(std::lround(source.linearRgba.rows * scale))));
-
-    ColorPipeline::WorkingImage proxy;
-    cv::resize(source.linearRgba, proxy.linearRgba, proxySize, 0, 0, cv::INTER_AREA);
-    // Area averaging rounds alpha slightly above 1; a proxy restored from the
-    // cache is revalidated as a master, which requires alpha within [0, 1].
-    for (int y = 0; y < proxy.linearRgba.rows; ++y) {
-        auto *row = proxy.linearRgba.ptr<cv::Vec4f>(y);
-        for (int x = 0; x < proxy.linearRgba.cols; ++x)
-            row[x][3] = std::clamp(row[x][3], 0.f, 1.f);
-    }
-    proxy.colorSpace = source.colorSpace;
-    proxy.sourceProfile = source.sourceProfile;
-    proxy.referenceWhiteBalanceKelvin = source.referenceWhiteBalanceKelvin;
-    if (source.dcpContext) {
-        auto context = std::make_shared<CameraProfileEngine::DcpWorkingContext>(*source.dcpContext);
-        cv::resize(source.dcpContext->cameraRgb, context->cameraRgb, proxySize, 0, 0, cv::INTER_AREA);
-        if (!source.dcpContext->preLensCameraRgb.empty())
-            cv::resize(source.dcpContext->preLensCameraRgb, context->preLensCameraRgb, proxySize, 0, 0, cv::INTER_AREA);
-        proxy.dcpContext = context;
-    }
-    return proxy;
-}
-
-QString ImageEditor::cacheKeyForFile(const QString &fileName,
-                                     bool automaticWhiteBalance,
-                                     const QString &profile, const QString &manifest,
-                                     const QString &lensProfile, bool lensResolved,
-                                     bool lensCorrection, bool chromaticAberration,
-                                     bool cameraSignalExperiment)
-{
-    const QFileInfo fileInfo(fileName);
-    if (!fileInfo.exists() || !fileInfo.isFile())
-        return {};
-
-    const QString canonicalPath = fileInfo.canonicalFilePath();
-    const QString path = canonicalPath.isEmpty() ? fileInfo.absoluteFilePath()
-                                                  : canonicalPath;
-    const QFileInfo profileInfo(profile);
-    return QStringLiteral("%1\x1f%2\x1f%3\x1f%4\x1f%5\x1f%6\x1f%7\x1f%8")
-        .arg(path)
-        .arg(fileInfo.size())
-        .arg(fileInfo.lastModified().toMSecsSinceEpoch())
-        .arg(automaticWhiteBalance ? 1 : 0)
-        .arg(RawNormalization::cacheToken(manifest))
-        .arg(profile + resourceDigest(profile)).arg(profileInfo.size()).arg(profileInfo.lastModified().toMSecsSinceEpoch())
-        + QStringLiteral("|engine=") + ColorPipeline::engineIdentity()
-        + QStringLiteral("|lcp=%1|resolved=%2|lens=%3|ca=%4")
-            .arg(lensProfile + resourceDigest(lensProfile)).arg(lensResolved)
-            .arg(lensCorrection).arg(chromaticAberration)
-        + (cameraSignalExperiment ? QStringLiteral("|signed-prelens") : QString());
-}
 
 ImageEditor::RawDevelopment ImageEditor::rawDevelopmentRecipe() const
 {
-    const QString manifest = m_normalizationManifest.isEmpty() && m_rawNormalizationEnabled
-        ? rawNormalizationManifest() : m_normalizationManifest;
-    return {m_cameraProfile, m_profileSha256, manifest,
-            m_manifestSha256.isEmpty() ? resourceDigest(manifest) : m_manifestSha256,
-            m_rawNormalizationEnabled, ColorPipeline::engineIdentity() + QStringLiteral("|libraw=") + RawDecoder::backendVersion(),
-            m_lensProfile, m_lensProfileSha256, m_lensProfileResolved,
-            m_lensCorrectionEnabled, m_chromaticAberrationEnabled};
+    return RawSelection::recipe(m_raw,
+                                rawImage() ? (m_denoiseBeforeProfile ? EditRecipe::SignedDevelopment
+                                                                     : EditRecipe::StandardDevelopment)
+                                           : QString(),
+                                m_neuralApplied);
+}
+
+QString ImageEditor::developmentKey(const QString &fileName, bool automaticWhiteBalance) const
+{
+    return RawSelection::cacheKey(fileName, automaticWhiteBalance, m_raw.cameraProfile,
+        m_raw.normalizationEnabled ? rawNormalizationManifest() : QString(),
+        m_raw.lensProfile, m_raw.lensProfileResolved, m_raw.lensCorrectionEnabled, m_raw.chromaticAberrationEnabled,
+        m_denoiseBeforeProfile, m_neuralAllowed ? m_raw.neuralStrength : 0, m_raw.neuralModelId);
 }
 
 QString ImageEditor::currentFileKey() const
@@ -2241,11 +1875,12 @@ QString ImageEditor::currentFileKey() const
 void ImageEditor::beginLoad(const QString &fileName, const QString &extension,
                             bool automaticWhiteBalance, bool freshOpen)
 {
-    const bool promotePrefetch = freshOpen && m_prefetchTaskActive && m_prefetchFile == fileName &&
-        m_prefetchCancel && !m_prefetchCancel->load();
-    if (promotePrefetch) {
-        ++m_prefetchGeneration; m_prefetchQueue.clear(); m_prefetchTimer.stop();
-    } else cancelPrefetch();
+    cancelLocalMaskRefinement();
+    cancelObjectSelection();
+    // A fresh opening of the photo being prefetched takes its development over.
+    Prefetcher::Handover prefetched{m_prefetch->future(), nullptr};
+    if (freshOpen) prefetched = m_prefetch->handOver(fileName);
+    else m_prefetch->cancel();
     // Keep only a shallow reference in the LRU cache, then drop the editor's
     // references before a potentially large new decode starts. A rendering or
     // export already in flight owns its own shallow reference until completion.
@@ -2256,72 +1891,42 @@ void ImageEditor::beginLoad(const QString &fileName, const QString &extension,
     ++m_requestedRevision;
     m_renderPending = false;
     if (freshOpen) {
+        m_before->drop();
+    } else if (!m_neuralApplied && !m_original.isNull()) {
+        // The development the network may replace is the comparison's "before".
+        m_before->keep(ColorPipeline::sharedCopy(previewSource()), m_currentCacheKey);
+    }
+    if (freshOpen) {
+        m_neuralReason.clear();
         // Retain the displayed image until its replacement is ready. Cache
         // eviction can release only the cache reference, never these pixels.
         if (!m_currentCacheKey.isEmpty() && !m_original.isNull())
             m_decodedImageCache.insert(m_currentCacheKey, retainedCurrentEntry());
-        Settings persisted;
-        UserImageMetadata metadata;
-        RawDevelopment raw;
-        m_cameraProfile.clear();
-        m_profileSha256.clear();
-        m_normalizationManifest.clear();
-        m_manifestSha256.clear();
-        m_rawNormalizationEnabled = true;
-        m_rawDevelopmentWarning.clear();
-        m_lensProfile.clear();
-        m_lensProfileSha256.clear();
-        m_lensProfileResolved = false;
-        m_lensCorrectionEnabled = true;
-        m_chromaticAberrationEnabled = true;
-        if (Sidecar::read(fileName, &persisted, &metadata, &raw)) {
-            automaticWhiteBalance = persisted.automaticWhiteBalance;
-            m_cameraProfile = relocateResource(raw.profile, raw.profileSha256, "profiles");
-            m_profileSha256 = raw.profileSha256;
-            m_normalizationManifest = relocateResource(raw.manifest, raw.manifestSha256, "config");
-            m_manifestSha256 = raw.manifestSha256;
-            m_rawNormalizationEnabled = raw.normalizationEnabled;
-            m_lensProfile = relocateResource(raw.lensProfile, raw.lensProfileSha256, "profiles");
-            m_lensProfileSha256 = raw.lensProfileSha256;
-            m_lensProfileResolved = raw.lensProfileResolved;
-            m_lensCorrectionEnabled = raw.lensCorrectionEnabled;
-            m_chromaticAberrationEnabled = raw.chromaticAberrationEnabled;
-            if (!m_lensProfile.isEmpty() && (resourceDigest(m_lensProfile).isEmpty() ||
-                    (!m_lensProfileSha256.isEmpty() && resourceDigest(m_lensProfile) != m_lensProfileSha256)))
-                m_rawDevelopmentWarning += tr("Le LCP enregistré est absent ou modifié : corrections optiques non appliquées. ");
-            if (!m_cameraProfile.isEmpty() && (resourceDigest(m_cameraProfile).isEmpty() ||
-                    (!m_profileSha256.isEmpty() && resourceDigest(m_cameraProfile) != m_profileSha256)))
-                m_rawDevelopmentWarning += tr("Une ressource enregistrée est absente ou modifiée. Repli automatique ; rendu non garanti. ");
-            if (!raw.engineVersion.isEmpty() && raw.engineVersion != rawDevelopmentRecipe().engineVersion)
-                m_rawDevelopmentWarning += tr("La version du moteur de rendu a changé. ");
+        m_raw = {};
+        // The development follows the format (P6): signed for a Canon CR2 or CR3 RAW.
+        m_denoiseBeforeProfile = RawSelection::signedDevelopment(fileName);
+        if (const std::optional<Sidecar::Document> saved = Sidecar::read(fileName)) {
+            const RawDevelopment &raw = saved->raw;
+            m_raw = RawSelection::fromSaved(raw);
+            adoptInstalledNeuralModel();
+            automaticWhiteBalance = saved->settings.automaticWhiteBalance;
+            RawSelection::warnOtherMode(m_raw, raw.developmentMode, m_denoiseBeforeProfile);
         }
     } else if (!m_currentCacheKey.isEmpty()) {
         m_decodedImageCache.insert(m_currentCacheKey, retainedCurrentEntry());
         emit decodedImageCacheChanged();
     }
 
-    // The selected manifest is live application/user configuration, not an
-    // immutable profile asset. Follow updates automatically; validate its rules
-    // in RawNormalization and include the new digest in cache/recipe identity.
-    // DCP/LCP fingerprints remain pinned independently.
-    if (m_rawNormalizationEnabled) {
-        const auto currentDigest = resourceDigest(rawNormalizationManifest());
-        if (!currentDigest.isEmpty() && currentDigest != m_manifestSha256) {
-            if (!m_manifestSha256.isEmpty())
-                m_rawDevelopmentWarning += tr("Configuration de calibration mise à jour automatiquement. ");
-            m_manifestSha256 = currentDigest;
-        }
-    }
+    // The calibration follows its updates; DCP and LCP fingerprints remain pinned.
+    RawSelection::followCalibration(m_raw);
     m_currentFile = QUrl::fromLocalFile(fileName);
     m_provider->setUrl(m_currentFile);
     m_pendingLoadIsFreshOpen = freshOpen;
-    m_currentCacheKey = cacheKeyForFile(fileName, automaticWhiteBalance, m_cameraProfile,
-            m_rawNormalizationEnabled ? rawNormalizationManifest() : QString(),
-            m_lensProfile, m_lensProfileResolved, m_lensCorrectionEnabled, m_chromaticAberrationEnabled,
-            m_denoiseBeforeProfile);
+    m_currentCacheKey = developmentKey(fileName, automaticWhiteBalance);
 
     setBusy(true);
-    setStatusMessage(freshOpen ? tr("Ouverture de %1...").arg(QFileInfo(fileName).fileName())
+    setStatusMessage(m_neuralAllowed && m_raw.neuralStrength > 0 ? tr("Débruitage IA en cours…")
+                              : freshOpen ? tr("Ouverture de %1…").arg(QFileInfo(fileName).fileName())
                               : tr("Mise à jour du développement RAW…"));
     ++m_requestedLoadRevision;
     m_activeLoadRevision = m_requestedLoadRevision;
@@ -2330,99 +1935,47 @@ void ImageEditor::beginLoad(const QString &fileName, const QString &extension,
 
     setBusy(true);
     RawDecoder::Options options = developmentOptions();
-    const bool fast = !freshOpen && !m_rawNormalizationEnabled && m_dcpSource &&
-        !m_dcpSource->cameraRgb.empty() && m_dcpSource->automaticWhiteBalance == automaticWhiteBalance &&
-        m_dcpSource->lensCorrectionEnabled == m_lensCorrectionEnabled &&
-        m_dcpSource->chromaticAberrationEnabled == m_chromaticAberrationEnabled &&
-        m_dcpSource->preLensSignal == m_denoiseBeforeProfile &&
-        m_dcpSource->signedDevelopment == m_denoiseBeforeProfile &&
-        m_dcpSource->metadata.lcpPath == options.lcpProfileOverride &&
-        m_dcpSource->metadata.lcpSha256 == resourceDigest(options.lcpProfileOverride) &&
-        (m_cameraProfile.isEmpty() || !options.dcpProfileOverride.isEmpty());
+    const bool fast = !m_neuralApplied && !m_neuralReload && !freshOpen && m_dcpSource &&
+        RawSelection::reusesCameraSignal(*m_dcpSource, options, m_raw, automaticWhiteBalance, m_denoiseBeforeProfile);
+    m_neuralReload = false;
     const auto source = fast ? m_dcpSource : nullptr;
     m_loadCancel = std::make_shared<std::atomic_bool>(false);
     const auto cancel = m_loadCancel;
     options.cancellationRequested = [cancel] { return cancel->load(); };
     options.retainedDcpSource = std::make_shared<RawDecoder::DcpSource>();
-    auto *controller = &m_decodedImageCache;
     const auto key = m_currentCacheKey;
-    auto prefetchFuture = m_prefetchWatcher.future();
-    const auto transfer = promotePrefetch ? m_prefetchTransfer : nullptr;
-    m_loadWatcher.setFuture(QtConcurrent::run(
-        [fileName, automaticWhiteBalance, options, source, controller, key, cancel, prefetchFuture, transfer]() mutable {
-            if (transfer && prefetchFuture.isStarted()) {
-                prefetchFuture.waitForFinished();
-                auto ready = *transfer;
-                if (!cancel->load() && !ready.image.isNull() && ready.cacheKey == key) return ready;
-            }
-            const auto peak = SystemMemory::estimateDecodePeak(fileName);
-            auto admission = controller->acquire(key, peak, false, cancel).result();
-            if (admission.cached) {
-                auto &cached = *admission.cached;
-                if (cacheAssetsUnchanged(cached)) {
-                    LoadResult result;
-                    result.image = std::move(cached.image); result.editProxy = std::move(cached.editProxy);
-                    result.metadata = std::move(cached.metadata); result.dcpSource = std::move(cached.dcpSource);
-                    result.fullSize = cached.fullSize; result.proxyOnly = cached.proxyOnly;
-                    ImageImport::complete(result);
-                    return result;
-                }
-                admission.cached.reset();
-                admission = controller->acquire({}, peak, false, cancel).result();
-            }
-            if (!admission.reservation || cancel->load()) {
-                controller->release(admission.reservation);
-                LoadResult result; result.error = admission.error.isEmpty() ? QStringLiteral("Chargement annulé.") : admission.error;
-                return result;
-            }
-            const auto release = qScopeGuard([&] { controller->release(admission.reservation); });
-            LoadResult loaded;
-            if (source) {
-                loaded.dcpSource = source;
-                loaded.image = RawDecoder::applyProfile(*source, options.dcpProfileOverride, &loaded.metadata, &loaded.error);
-                ImageImport::complete(loaded);
-                if (!loaded.image.isNull()) {
-                    loaded.editProxy = buildEditProxy(loaded.image);
-                    attachToneStatistics(loaded.image, loaded.editProxy);
-                }
-            } else {
-                loaded = loadFromDisk(fileName, automaticWhiteBalance, options);
-            }
-            loaded.memoryPressure = admission.underPressure;
-            return loaded;
-        }));
+    m_loadNeural = bool(options.cfaStageFactory);
+    ImageLoading::Request request{fileName, automaticWhiteBalance, options, source, key, cancel,
+                                  prefetched.future, prefetched.transfer};
+    m_loadWatcher.setFuture(m_tasks.submit<LoadResult>(
+        QStringLiteral("load"), Tasks::Priority::Interactive,
+        [request = std::move(request), resources = m_taskResources](Tasks::Context &) mutable {
+            return ImageLoading::load(std::move(request), resources->cache);
+        }).future);
 }
 
 void ImageEditor::applyLoadedImage(LoadResult loaded)
 {
     if (loaded.image.isNull()) {
+        m_neuralModelUpdated = false;
         const auto failedName = QFileInfo(m_currentFile.toLocalFile()).fileName();
         if (!m_original.isNull()) {
             m_currentFile = m_displayedFile;
             m_provider->setUrl(m_currentFile);
-            m_cameraProfile = m_appliedRawDevelopment.profile;
-            m_profileSha256 = m_appliedRawDevelopment.profileSha256;
-            m_normalizationManifest = m_appliedRawDevelopment.manifest;
-            m_manifestSha256 = m_appliedRawDevelopment.manifestSha256;
-            m_rawNormalizationEnabled = m_appliedRawDevelopment.normalizationEnabled;
-            m_lensProfile = m_appliedRawDevelopment.lensProfile;
-            m_lensProfileSha256 = m_appliedRawDevelopment.lensProfileSha256;
-            m_lensProfileResolved = m_appliedRawDevelopment.lensProfileResolved;
-            m_lensCorrectionEnabled = m_appliedRawDevelopment.lensCorrectionEnabled;
-            m_chromaticAberrationEnabled = m_appliedRawDevelopment.chromaticAberrationEnabled;
-            m_settings.automaticWhiteBalance = m_appliedAutomaticWhiteBalance;
-            m_currentCacheKey = cacheKeyForFile(m_currentFile.toLocalFile(), m_appliedAutomaticWhiteBalance,
-                m_cameraProfile, m_rawNormalizationEnabled ? rawNormalizationManifest() : QString(),
-                m_lensProfile, m_lensProfileResolved, m_lensCorrectionEnabled, m_chromaticAberrationEnabled,
-                m_denoiseBeforeProfile);
-            m_rawDevelopmentWarning = tr("Modification RAW refusée : %1. Rendu précédent conservé. ").arg(loaded.error);
+            m_raw = RawSelection::fromRecipe(m_appliedRawDevelopment);
+            m_edit.settings().automaticWhiteBalance = m_appliedAutomaticWhiteBalance;
+            m_currentCacheKey = developmentKey(m_currentFile.toLocalFile(), m_appliedAutomaticWhiteBalance);
+            m_raw.warning = tr("Le rendu précédent est toujours affiché. IPR n’a pas pu appliquer le réglage RAW (%1). ").arg(loaded.error);
             restoreBeforeEmbeddedPreview();
             emit rawDevelopmentChanged();
-            emit adjustmentsReset(m_settings.temperature, m_settings.tint);
+            emit adjustmentsReset(m_edit.settings().temperature, m_edit.settings().tint);
             emit pointColorsChanged();
+            emit m_geometryControls->changed();
+            emit m_maskControls->changed();
+    emit m_retouchControls->changed();
             if (!m_pendingLoadIsFreshOpen) scheduleRender();
         }
-        setStatusMessage(tr("Échec du développement de « %1 » : %2")
+        reportError(tr("Échec du développement de « %1 » : %2")
                              .arg(failedName,
                                   loaded.error));
         emit hasImageChanged();
@@ -2430,34 +1983,33 @@ void ImageEditor::applyLoadedImage(LoadResult loaded)
         return;
     }
 
+    m_neuralApplied = loaded.neuralApplied;
+    m_neuralReason = loaded.neuralReason;
+    if (m_neuralApplied && m_neuralModelUpdated)
+        m_raw.warning += tr("Débruitage IA mis à jour : la photo utilise le modèle installé. ");
+    m_neuralModelUpdated = false;
+    if (!m_neuralApplied) {
+        if (m_raw.neuralStrength > 0 && !loaded.neuralReason.isEmpty())
+            m_raw.warning += loaded.neuralReason + QLatin1Char(' ');
+        m_raw.neuralStrength = 0;
+        m_raw.neuralModelId.clear();
+    }
     m_sourceMetadata = std::move(loaded.metadata);
     m_importProvenance = std::move(loaded.provenance);
     m_importCapabilities = loaded.capabilities;
     m_importWarnings = std::move(loaded.warnings);
-    if (!m_lensProfileResolved && RawDecoder::supportedExtensions().contains(
-            QFileInfo(m_currentFile.toLocalFile()).suffix().toLower())) {
-        m_lensProfile = m_sourceMetadata.lcpPath;
-        m_lensProfileSha256 = m_sourceMetadata.lcpSha256;
-        m_lensProfileResolved = true; // Also remember an intentionally absent profile.
-    }
-    // Freeze the automatically resolved DCP into this image's recipe.
-    if (m_cameraProfile.isEmpty()) {
-        for (const auto &path : m_sourceMetadata.availableDcpProfiles) {
-            if (QFileInfo(path).completeBaseName() == m_sourceMetadata.dcpProfile) {
-                m_cameraProfile = path;
-                m_profileSha256 = resourceDigest(path);
-                break;
-            }
-        }
-    }
+    RawSelection::keepResolvedProfiles(m_raw, m_sourceMetadata, RawDecoder::supportedExtensions().contains(
+        QFileInfo(m_currentFile.toLocalFile()).suffix().toLower()));
     m_dcpSource = std::move(loaded.dcpSource);
     m_embeddedPreview = false;
     m_restorePreview = m_restoreOriginal = QImage();
     m_masterIsProxy = loaded.proxyOnly;
+    ++m_sourceGeneration;
     m_fullSize = loaded.proxyOnly ? loaded.fullSize
-        : QSize(loaded.image.linearRgba.cols, loaded.image.linearRgba.rows);
+        : QSize(loaded.image.linearRgba.width(), loaded.image.linearRgba.height());
     m_original = std::move(loaded.image);
     m_editProxy = std::move(loaded.editProxy);
+    m_geometryProxy = {};
     m_renderStageCache.clear();
     m_displayedFile = m_currentFile;
     // Refresh comparison without blanking the displayed pair while rendering.
@@ -2466,81 +2018,54 @@ void ImageEditor::applyLoadedImage(LoadResult loaded)
     if (m_pendingLoadIsFreshOpen) {
         m_histogram.clear();
         emit histogramChanged();
-        m_settings = {};
-        m_settings.temperature = static_cast<int>(std::lround(
-            m_original.referenceWhiteBalanceKelvin.value_or(5200.0)));
-        UserImageMetadata metadata;
-        Settings persisted;
-        if (Sidecar::read(m_currentFile.toLocalFile(), &persisted, &metadata)) {
-            m_settings = std::move(persisted);
-            m_userImageMetadata.insert(currentFileKey(), std::move(metadata));
+        leaveLightPreview();
+        if (std::optional<UserImageMetadata> metadata = m_edit.open(Sidecar::read(m_currentFile.toLocalFile()),
+                static_cast<int>(std::lround(m_original.referenceWhiteBalanceKelvin.value_or(5200.0))))) {
+            attachMaskAssets();
+            m_userImageMetadata.insert(currentFileKey(), std::move(*metadata));
         }
-        m_settings.denoiseBeforeProfile = m_denoiseBeforeProfile;
-        emit adjustmentsReset(m_settings.temperature, m_settings.tint);
+        m_edit.settings().denoiseBeforeProfile = m_denoiseBeforeProfile;
+        // The opening state, or a recipe saved outside the history (batch application).
+        m_edit.settle(rawDevelopmentRecipe());
+        emit historyChanged();
+        emit adjustmentsReset(m_edit.settings().temperature, m_edit.settings().tint);
         emit pointColorsChanged();
+        emit m_geometryControls->changed();
+        emit m_maskControls->changed();
+    emit m_retouchControls->changed();
     }
     if (m_pendingLoadIsFreshOpen) emit hasImageChanged();
+    m_edit.settings().neuralDenoiseApplied = m_neuralApplied;
     // Freeze only after restoring the incoming image's settings (not old WB).
-    m_currentCacheKey = cacheKeyForFile(m_currentFile.toLocalFile(), m_settings.automaticWhiteBalance,
-        m_cameraProfile, m_rawNormalizationEnabled ? rawNormalizationManifest() : QString(),
-        m_lensProfile, m_lensProfileResolved, m_lensCorrectionEnabled, m_chromaticAberrationEnabled,
-        m_denoiseBeforeProfile);
+    m_currentCacheKey = developmentKey(m_currentFile.toLocalFile(), m_edit.settings().automaticWhiteBalance);
+    if (m_neuralApplied)
+        m_before->want(plainCacheKey());
+    else
+        m_before->drop();
     emit rawDevelopmentChanged();
     m_appliedRawDevelopment = rawDevelopmentRecipe();
-    m_appliedAutomaticWhiteBalance = m_settings.automaticWhiteBalance;
+    m_appliedAutomaticWhiteBalance = m_edit.settings().automaticWhiteBalance;
     const QString readyName = QFileInfo(m_currentFile.toLocalFile()).fileName();
     setStatusMessage(loaded.memoryPressure
         ? tr("Image prête : %1 — ouverte sous pression mémoire : RAM occupée par d'autres applications, "
              "Windows peut ralentir en utilisant le fichier d'échange.").arg(readyName)
+        : m_edit.readOnly()
+        ? tr("Image prête : %1 — réglages enregistrés par une version plus récente d'IPR, "
+             "ouverts en lecture seule.").arg(readyName)
+        : LocalAdjustments::objectMissing(m_edit.settings().localMasks) || Retouch::objectMissing(m_edit.settings().retouches)
+        ? tr("Image prête : %1 — un masque d'objet est introuvable dans %2 : il est ignoré.")
+              .arg(readyName, QDir::toNativeSeparators(MaskAssets::folder(m_currentFile.toLocalFile())))
         : tr("Image prête : %1").arg(readyName));
     scheduleRender();
-}
-
-void ImageEditor::releaseCurrentImage()
-{
-    const bool hadImage = !m_original.isNull();
-    const quint64 cacheSizeBefore = m_decodedImageCache.sizeBytes();
-    const qsizetype cacheCountBefore = m_decodedImageCache.count();
-    if (hadImage && !m_currentCacheKey.isEmpty()) {
-        m_decodedImageCache.insert(m_currentCacheKey, retainedCurrentEntry());
-    }
-
-    // release() drops this owner's reference immediately. It does not clone
-    // pixels and is safe while background workers retain their own cv::Mat.
-    m_original = {};
-    m_editProxy = {};
-    m_renderStageCache.clear();
-    m_sourceMetadata = {};
-    m_importProvenance = {};
-    m_importCapabilities = {};
-    m_importWarnings.clear();
-    m_dcpSource.reset();
-    m_masterIsProxy = false;
-    m_fullSize = {};
-    m_embeddedPreview = false;
-    m_restorePreview = m_restoreOriginal = QImage();
-    m_displayedFile.clear();
-    emit rawDevelopmentChanged();
-    m_currentCacheKey.clear();
-    m_imageSource.clear();
-    m_originalImageSource.clear();
-    m_provider->setImages({}, {});
-    emit previewChanged();
-
-    if (hadImage)
-        emit hasImageChanged();
-    if (cacheSizeBefore != m_decodedImageCache.sizeBytes() ||
-        cacheCountBefore != m_decodedImageCache.count())
-        emit decodedImageCacheChanged();
 }
 
 void ImageEditor::scheduleRender()
 {
     if (m_original.isNull())
         return;
-    cancelPrefetch();
+    m_prefetch->cancel();
     ++m_requestedRevision;
-    m_renderDebounce.start();
+    scheduleSoon();
     // Pending work is busy too: otherwise a completed RAW worker briefly
     // reported "ready" while the old preview was still displayed (80 ms gap).
     setBusy(true);
@@ -2549,6 +2074,7 @@ void ImageEditor::scheduleRender()
 
 void ImageEditor::scheduleSidecarSave()
 {
+    recordHistory();
     if (!m_original.isNull() && m_currentFile.isLocalFile())
         m_sidecarDebounce.start();
 }
@@ -2559,10 +2085,15 @@ bool ImageEditor::saveCurrentSidecar()
         return false;
     if (m_currentFile != m_displayedFile) return false;
     if (m_loadWatcher.isRunning()) return false;
-    if (!Sidecar::write(m_currentFile.toLocalFile(), m_settings,
-                 m_userImageMetadata.value(currentFileKey()), rawDevelopmentRecipe()))
+    if (m_edit.readOnly()) {
+        reportNewError(tr("Réglages enregistrés par une version plus récente d'IPR : "
+                            "ouverts en lecture seule, non sauvegardés."));
+        return false;
+    }
+    if (!Sidecar::write(m_currentFile.toLocalFile(),
+                        m_edit.document(m_userImageMetadata.value(currentFileKey()), rawDevelopmentRecipe())))
     {
-        setStatusMessage(tr("Échec de sauvegarde des réglages .ipr : vérifiez les permissions du dossier."));
+        reportNewError(tr("Échec de sauvegarde des réglages .ipr : vérifiez les permissions du dossier."));
         return false;
     }
     return true;
@@ -2578,69 +2109,66 @@ void ImageEditor::startRender()
     }
 
     // Use the capped-resolution edit proxy for the interactive preview (see
-    // buildEditProxy()); m_original is reserved for exportImage()/writeImage()
+    // RenderChain::editProxy()); m_original is reserved for exportImage()/writeImage()
     // so exports are never affected by this optimization.
-    const ColorPipeline::WorkingImage sourceCopy = previewSource();
-    const double pixelScale = previewPixelScale();
-    const Settings settings = m_settings;
+    if (!lightPreview() && gestureSparesDetail()) {
+        m_toneGesture = true;
+        emit lightPreviewChanged();
+    }
+    const bool fastGeometry = lightPreview() && m_edit.inGesture();
+    const auto &normal = previewSource();
+    if (fastGeometry && m_geometryProxy.isNull()) m_geometryProxy = RenderChain::editProxy(normal, 1024);
+    const auto &input = fastGeometry ? m_geometryProxy : normal;
+    const auto sourceCopy = std::make_shared<const ColorPipeline::WorkingImage>(ColorPipeline::sharedCopy(input));
+    const double pixelScale = previewPixelScale() * double(input.linearRgba.width()) / normal.linearRgba.width();
+    const auto canvas = Geometry::canvasSize(m_edit.settings().geometry, normal.linearRgba.size());
+    const auto rectangle = Geometry::cropRect(m_edit.settings().geometry, canvas);
+    const ipr::Size displaySize = m_cropEditing ? canvas : ipr::Size(rectangle.width, rectangle.height);
+    const int refinement = maskRefinementPreview();
+    const RenderJobs::Composed composed = RenderJobs::withTransientShapes(
+        m_edit.settings(), refinement, m_maskRefiner->correction(), m_objectPicker->proposal());
+    Settings settings = composed.settings;
+    if (fastGeometry) {
+        // Four times smaller each way than the photo, these do not show, and cost the most.
+        settings.denoiseLuminance = 0;
+        settings.sharpeningAmount = 0;
+        settings.grain = 0;
+    }
     // A point removed or replaced since the overlay was asked shows nothing.
     const int overlay = m_pointColorOverlay < int(std::min(settings.pointColor.count, PointColor::MaxPoints))
         ? m_pointColorOverlay : -1;
-    const bool includeOriginal = m_originalImageSource.isEmpty();
+    const bool wholeCanvas = m_cropEditing;
+    // Within a gesture the original can wait for the release (endAdjustmentGesture).
+    // With the network applied, the original is the development without it, once ready
+    // (BeforeDevelopment::ready renders again then); never the denoised source.
+    const bool beforeReady = !m_neuralApplied || !m_before->proxy().isNull();
+    const bool includeOriginal = beforeReady && (m_originalImageSource.isEmpty() ||
+                                 (!m_edit.inGesture() && originalFramingStale()));
+    const auto originalCopy = m_neuralApplied && includeOriginal
+        ? std::make_shared<const ColorPipeline::WorkingImage>(ColorPipeline::sharedCopy(m_before->proxy())) : nullptr;
     m_activeRevision = m_requestedRevision;
+    m_renderGeneration = m_sourceGeneration;
     setBusy(true);
-    auto *controller = &m_decodedImageCache;
-    auto *stages = &m_renderStageCache;
-    m_renderWatcher.setFuture(QtConcurrent::run(
-        [sourceCopy, settings, includeOriginal, pixelScale, controller, stages, overlay] {
-            const auto admission = controller->acquire({}, SystemMemory::estimateProcessingPeak(sourceCopy.linearRgba.total()), false).result();
-            if (!admission.reservation) { RenderResult result; result.error = admission.error; return result; }
-            const auto release = qScopeGuard([&] { controller->release(admission.reservation); });
-            return renderPreview(sourceCopy, settings, includeOriginal, pixelScale, stages, overlay);
-        }));
-}
-
-RawDecoder::Options ImageEditor::optionsForFile(const QString &path, bool *automaticWhiteBalance, QString *key)
-{
-    Settings settings;
-    UserImageMetadata metadata;
-    RawDevelopment raw;
-    const bool saved = Sidecar::read(path, &settings, &metadata, &raw);
-    RawDecoder::Options options;
-    options.automaticWhiteBalance = saved && settings.automaticWhiteBalance;
-    *automaticWhiteBalance = options.automaticWhiteBalance;
-    options.preferCameraNeutral = true;
-    options.listDcpProfiles = true;
-    options.useNormalizationEnvironment = false;
-    options.dcpProfileOverride = relocateResource(raw.profile, raw.profileSha256, "profiles");
-    options.lcpProfileOverride = relocateResource(raw.lensProfile, raw.lensProfileSha256, "profiles");
-    options.automaticLcpSelection = !raw.lensProfileResolved;
-    options.lensCorrectionEnabled = raw.lensCorrectionEnabled;
-    options.chromaticAberrationEnabled = raw.chromaticAberrationEnabled;
-    if (!saved || raw.normalizationEnabled) {
-        options.normalizationManifest = relocateResource(raw.manifest, raw.manifestSha256, "config");
-        if (options.normalizationManifest.isEmpty()) options.normalizationManifest = defaultNormalizationManifest();
-    }
-    // Invalid pinned resources are handled with warnings by foreground import;
-    // speculative work must never cache a silent replacement.
-    if ((!raw.profileSha256.isEmpty() && resourceDigest(options.dcpProfileOverride) != raw.profileSha256) ||
-        (!raw.lensProfileSha256.isEmpty() && resourceDigest(options.lcpProfileOverride) != raw.lensProfileSha256)) {
-        key->clear(); return options;
-    }
-    *key = cacheKeyForFile(path, options.automaticWhiteBalance, options.dcpProfileOverride,
-        options.normalizationManifest, options.lcpProfileOverride, raw.lensProfileResolved,
-        options.lensCorrectionEnabled, options.chromaticAberrationEnabled,
-        options.retainPreLensSignal && options.signedDevelopment);
-    return options;
+    RenderJobs::PreviewRequest request{
+        sourceCopy, originalCopy, settings, includeOriginal, pixelScale, overlay,
+        refinement >= 0 ? refinement : composed.maskOverlay >= 0 ? composed.maskOverlay : m_maskControls->overlay(),
+        composed.retouchOverlay >= 0 ? composed.retouchOverlay : m_retouchControls->overlay(),
+        wholeCanvas, fastGeometry, displaySize};
+    m_renderWatcher.setFuture(m_tasks.submit<RenderChain::Preview>(
+        QStringLiteral("render"), Tasks::Priority::Interactive,
+        [request = std::move(request), resources = m_taskResources](Tasks::Context &) {
+            return RenderJobs::preview(request, resources->cache, resources->stages);
+        }).future);
 }
 
 void ImageEditor::startEmbeddedPreview(const QString &fileName)
 {
     // About 13 ms on the CR3 corpus versus about 4 s for the development.
     m_embeddedRevision = m_requestedLoadRevision;
-    m_embeddedWatcher.setFuture(QtConcurrent::run(&m_embeddedPool, [fileName] {
-        return RawDecoder::decodeEmbeddedThumbnail(fileName, QSize(2048, 2048));
-    }));
+    m_embeddedWatcher.setFuture(m_tasks.submit<QImage>(
+        QStringLiteral("embeddedPreview"), Tasks::Priority::Interactive, [fileName](Tasks::Context &) {
+            return RawDecoder::decodeEmbeddedThumbnail(fileName, QSize(2048, 2048));
+        }).future);
 }
 
 void ImageEditor::restoreBeforeEmbeddedPreview()
@@ -2654,73 +2182,35 @@ void ImageEditor::restoreBeforeEmbeddedPreview()
     emit previewChanged();
 }
 
-void ImageEditor::cancelPrefetch()
+QString ImageEditor::plainCacheKey() const
 {
-    ++m_prefetchGeneration;
-    if (m_prefetchCancel) m_prefetchCancel->store(true);
-    m_prefetchTimer.stop();
-    m_prefetchQueue.clear();
+    return RawSelection::cacheKey(m_currentFile.toLocalFile(), m_edit.settings().automaticWhiteBalance, m_raw.cameraProfile,
+        m_raw.normalizationEnabled ? rawNormalizationManifest() : QString(), m_raw.lensProfile, m_raw.lensProfileResolved,
+        m_raw.lensCorrectionEnabled, m_raw.chromaticAberrationEnabled, m_denoiseBeforeProfile);
 }
 
 void ImageEditor::schedulePrefetch()
 {
+    if (m_neuralAllowed) { m_prefetch->cancel(); return; }
     if (busy() || !hasImage() || !m_currentFile.isLocalFile()) return;
-    const auto files = m_imageModel.localFiles(0, m_imageModel.count() - 1);
-    const int index = files.indexOf(m_currentFile.toLocalFile());
-    if (index < 0) return;
-    m_prefetchQueue.clear();
-    if (index + 1 < files.size()) m_prefetchQueue.append(files[index + 1]);
-    if (index > 0) m_prefetchQueue.append(files[index - 1]);
-    if (!m_prefetchQueue.isEmpty()) m_prefetchTimer.start();
+    m_prefetch->plan(m_imageFilter.localFiles(0, m_imageFilter.count() - 1), m_currentFile.toLocalFile());
 }
 
-void ImageEditor::startPrefetch()
+void ImageEditor::refreshAiActivity()
 {
-    if (busy() || m_prefetchTaskActive || m_prefetchQueue.isEmpty() ||
-        m_decodedImageCache.statistics().pressure) return;
-    const auto file = m_prefetchQueue.takeFirst();
-    m_prefetchFile = file;
-    m_prefetchTaskActive = true;
-    m_activePrefetchGeneration = m_prefetchGeneration;
-    m_prefetchCancel = std::make_shared<std::atomic_bool>(false);
-    m_prefetchTransfer = std::make_shared<LoadResult>();
-    const auto transfer = m_prefetchTransfer;
-    const auto cancel = m_prefetchCancel;
-    auto *controller = &m_decodedImageCache;
-    m_prefetchWatcher.setFuture(QtConcurrent::run(&m_prefetchPool, [file, cancel, controller, transfer] {
-        LoadResult result;
-        bool automaticWB = false;
-        QString key;
-        auto options = optionsForFile(file, &automaticWB, &key);
-        if (cancel->load() || key.isEmpty()) return result;
-        const auto peak = SystemMemory::estimateDecodePeak(file);
-        // Do not spend CPU on an image unlikely to fit the retention cap.
-        if (peak / 2 > controller->budgetBytes()) return result;
-        auto admission = controller->acquire(key, peak, true).result();
-        if (admission.cached && !cacheAssetsUnchanged(*admission.cached)) {
-            admission.cached.reset();
-            admission = controller->acquire({}, peak, true).result();
-        }
-        if (admission.cached) {
-            auto &entry = *admission.cached;
-            result.image = std::move(entry.image); result.editProxy = std::move(entry.editProxy);
-            result.metadata = std::move(entry.metadata); result.dcpSource = std::move(entry.dcpSource);
-            result.fullSize = entry.fullSize; result.proxyOnly = entry.proxyOnly;
-            result.cacheKey = key;
-            *transfer = result;
-            return result;
-        }
-        if (!admission.reservation) return result;
-        const auto release = qScopeGuard([&] { controller->release(admission.reservation); });
-        if (cancel->load()) return result;
-        options.cancellationRequested = [cancel] { return cancel->load(); };
-        options.retainedDcpSource = std::make_shared<RawDecoder::DcpSource>();
-        result = loadFromDisk(file, automaticWB, options);
-        if (cancel->load()) return LoadResult{};
-        result.cacheKey = key;
-        *transfer = result;
-        return result;
-    }));
+    QString activity;
+    if (m_loadWatcher.isRunning() && m_loadNeural)
+        activity = tr("Débruitage IA en cours…");
+    else if (m_exportWatcher.isRunning() && m_exportNeural)
+        activity = tr("Export : développement pleine résolution avec le débruitage IA…");
+    else if (m_objectPicker->analysing())
+        activity = tr("Analyse de l'image par le modèle de détection…");
+    else if (m_maskRefiner->computing() && m_maskRefiner->usesModel())
+        activity = tr("Affinage du masque par le modèle de détection…");
+    if (activity == m_aiActivity)
+        return;
+    m_aiActivity = activity;
+    emit aiActivityChanged();
 }
 
 void ImageEditor::setBusy(bool busy)
@@ -2743,4 +2233,16 @@ void ImageEditor::setStatusMessage(const QString &message)
         return;
     m_statusMessage = message;
     emit statusMessageChanged();
+}
+
+void ImageEditor::reportError(const QString &message)
+{
+    setStatusMessage(message);
+    emit errorReported(message);
+}
+
+void ImageEditor::reportNewError(const QString &message)
+{
+    if (m_statusMessage != message)
+        reportError(message);
 }

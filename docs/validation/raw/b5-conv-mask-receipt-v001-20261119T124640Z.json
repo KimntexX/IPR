@@ -1,0 +1,2144 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-11-19T12:46:40.319539+00:00",
+  "annotation_plan": "docs/validation/raw/b5-conv-annotation-plan-v002-20261118T221501Z.json",
+  "annotation_plan_sha256": "e5c881d93debbc4614686cae76dbe4c022d6726d41289f5482d1671c8810bc1e",
+  "reviewed_export": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\corpus-reviewed-v001-20261119T124422071639Z.json",
+  "reviewed_export_sha256": "f59543364ac59ea9c9ac65483f0d884c4a59d981da30ff96c98aea1ac699511a",
+  "audit_tool_sha256": "506c8a75f1ed27e0a517d03563ca9f42adbb72e160482ec7aab625be548e7c29",
+  "all_reviewed_objects": 60,
+  "requested_photo_reviewed_objects": 28,
+  "readiness_metadata_only": {
+    "can_run_exploratory_training": true,
+    "generalization_qualified": false,
+    "blocking_reasons": [],
+    "minimum_policy": {
+      "train_groups": 2,
+      "validation_groups": 1,
+      "meaning": "Engineering guard against same-scene fitting, not a statistical sufficiency criterion"
+    },
+    "by_split": {
+      "train": {
+        "objects": 47,
+        "captures": 8,
+        "groups": 8,
+        "group_ids": [
+          "Canon EOS 60D|2025-01-11",
+          "Canon EOS 60D|2025-02-03",
+          "Canon EOS 60D|2025-03-02",
+          "Canon EOS 60D|2025-05-29",
+          "Canon EOS 60D|2025-05-31",
+          "Canon EOS R6 Mark III|2026-08-05",
+          "Canon EOS R6 Mark III|2026-08-25",
+          "Canon EOS R6 Mark III|2026-10-13"
+        ]
+      },
+      "validation": {
+        "objects": 13,
+        "captures": 5,
+        "groups": 4,
+        "group_ids": [
+          "Canon EOS 60D|2025-07-12",
+          "Canon EOS R6 Mark III|2026-07-14",
+          "Canon EOS R6 Mark III|2026-07-21",
+          "Canon EOS R6 Mark III|2026-08-23"
+        ]
+      },
+      "test": {
+        "objects": 0,
+        "captures": 0,
+        "groups": 0,
+        "group_ids": []
+      }
+    },
+    "category_counts": {
+      "unclassified": 25,
+      "animal": 1,
+      "rock": 1,
+      "person": 2,
+      "climbing_hold": 29,
+      "climbing_wall": 1,
+      "mat": 1
+    },
+    "camera_object_counts": {
+      "Canon EOS 60D": 14,
+      "Canon EOS R6 Mark III": 46
+    },
+    "final_test_used_for_learning": false,
+    "reserve_pixels_opened": false,
+    "limits": [
+      "Objects and augmented crops are not independent photos",
+      "Declared grouping and near-duplicate audit still need human qualification",
+      "Passing the minimum gate does not qualify a production model or a training corpus"
+    ]
+  },
+  "native_records": [
+    {
+      "object_id": "33536226166543998debc049940b32a2",
+      "revision": 1,
+      "category": "unclassified",
+      "name": "humaine 3",
+      "extent": "humaine au centre",
+      "truth": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\377e9ccb86af47f09dc771d1d070611d\\mask.png",
+      "truth_sha256": "29402172a583f183ba5b7bf1ddaea4ab44aec1e44556871f4ac6ddf520dccb53",
+      "source_sha256": "a7bb8642b804399ad7a4252a25bf114f3a21a8b20635a996a358b4417d75c0d7",
+      "oriented_size": [
+        5184,
+        3456
+      ],
+      "bbox_xyxy_exclusive": [
+        2663,
+        1246,
+        3750,
+        3456
+      ],
+      "mask_pixels": {
+        "background": 16256570,
+        "uncertain": 0,
+        "foreground": 1659334
+      },
+      "seed": null,
+      "reviewer": "victor",
+      "points": [
+        [
+          0.5924563017479301,
+          0.7088316467341307
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "image": "C:\\Users\\victo\\Pictures\\Escalade\\Les_petites_ministres\\IMG_3875.JPG",
+      "case_id": "4ef4e43679db9aeeee73",
+      "split": "train",
+      "capture_id": "91c73b287612e2a7bc5a9cd5",
+      "alternative_render_of": null,
+      "leakage_group": "Canon EOS 60D|2025-01-11",
+      "camera": "Canon EOS 60D",
+      "category_parent": null,
+      "detection_eligible": false,
+      "audit": {
+        "size": [
+          5184,
+          3456
+        ],
+        "mask_pixels": {
+          "background": 16256570,
+          "uncertain": 0,
+          "foreground": 1659334
+        },
+        "labels": [
+          0,
+          255
+        ],
+        "bbox_matches": true,
+        "prompts_consistent": true,
+        "mask_sha256_matches": true
+      }
+    },
+    {
+      "object_id": "028bffd6c10b48af98a61693dd07decf",
+      "revision": 2,
+      "category": "unclassified",
+      "name": "Humaine 1",
+      "extent": "humaine Ã  droite de l'image",
+      "truth": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\4373403194054a0580d1b95f777f152c\\mask.png",
+      "truth_sha256": "9cef90105ff12911fa146d35e4b8388c864b42aabe03de299be2915f5d541050",
+      "source_sha256": "a7bb8642b804399ad7a4252a25bf114f3a21a8b20635a996a358b4417d75c0d7",
+      "oriented_size": [
+        5184,
+        3456
+      ],
+      "bbox_xyxy_exclusive": [
+        3456,
+        966,
+        4912,
+        3456
+      ],
+      "mask_pixels": {
+        "background": 15520167,
+        "uncertain": 0,
+        "foreground": 2395737
+      },
+      "seed": null,
+      "reviewer": "victor",
+      "points": [
+        [
+          0.7729296527159395,
+          0.6059661620658949
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "manual_reference": {
+        "annotation_sha256": "d0f19b737ca4088672c1ba449eeedd837c8a9d7a4dfd9ab6c17fde3d9c45e56f",
+        "truth_sha256": "bd4d1f3edcc12a083266c05538dc38e4cf582662f4fea928ff07f051b5f48b37",
+        "original_object_id": "028bffd6c10b48af98a61693dd07decf",
+        "original_revision": 1,
+        "pixels_reproduced_exactly": true
+      },
+      "image": "C:\\Users\\victo\\Pictures\\Escalade\\Les_petites_ministres\\IMG_3875.JPG",
+      "case_id": "4ef4e43679db9aeeee73",
+      "split": "train",
+      "capture_id": "91c73b287612e2a7bc5a9cd5",
+      "alternative_render_of": null,
+      "leakage_group": "Canon EOS 60D|2025-01-11",
+      "camera": "Canon EOS 60D",
+      "category_parent": null,
+      "detection_eligible": false,
+      "audit": {
+        "size": [
+          5184,
+          3456
+        ],
+        "mask_pixels": {
+          "background": 15520167,
+          "uncertain": 0,
+          "foreground": 2395737
+        },
+        "labels": [
+          0,
+          255
+        ],
+        "bbox_matches": true,
+        "prompts_consistent": true,
+        "mask_sha256_matches": true
+      }
+    },
+    {
+      "object_id": "f66dad9727324e788bca2737b689d8cc",
+      "revision": 2,
+      "category": "unclassified",
+      "name": "humaine 2",
+      "extent": "humaine Ã  droite",
+      "truth": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\b8da5becf8bd437cb46388bcdeb3dce8\\mask.png",
+      "truth_sha256": "cc2d0eb1bcb217f85a3a684bb2947440fe1dc1ea8e8b7aca5039ab55578a358e",
+      "source_sha256": "a7bb8642b804399ad7a4252a25bf114f3a21a8b20635a996a358b4417d75c0d7",
+      "oriented_size": [
+        5184,
+        3456
+      ],
+      "bbox_xyxy_exclusive": [
+        1416,
+        896,
+        2711,
+        3456
+      ],
+      "mask_pixels": {
+        "background": 15468483,
+        "uncertain": 0,
+        "foreground": 2447421
+      },
+      "seed": null,
+      "reviewer": "victor",
+      "points": [
+        [
+          0.41997593261131166,
+          0.7314981949458483
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "image": "C:\\Users\\victo\\Pictures\\Escalade\\Les_petites_ministres\\IMG_3875.JPG",
+      "case_id": "4ef4e43679db9aeeee73",
+      "split": "train",
+      "capture_id": "91c73b287612e2a7bc5a9cd5",
+      "alternative_render_of": null,
+      "leakage_group": "Canon EOS 60D|2025-01-11",
+      "camera": "Canon EOS 60D",
+      "category_parent": null,
+      "detection_eligible": false,
+      "audit": {
+        "size": [
+          5184,
+          3456
+        ],
+        "mask_pixels": {
+          "background": 15468483,
+          "uncertain": 0,
+          "foreground": 2447421
+        },
+        "labels": [
+          0,
+          255
+        ],
+        "bbox_matches": true,
+        "prompts_consistent": true,
+        "mask_sha256_matches": true
+      }
+    },
+    {
+      "object_id": "7285e52b2e88463b9bbb294e74251773",
+      "revision": 3,
+      "category": "unclassified",
+      "name": "grand volume gris",
+      "extent": "volume avec prises petites et moyenne dessus.",
+      "truth": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\116d9d702fce4731be6d095b39569750\\mask.png",
+      "truth_sha256": "3c411ff9153a843654ebb118fd918e64d96c95542cd8e7ed87c6c9d60ef75594",
+      "source_sha256": "42e9167db31461508a803b300372797faf8776be507c9fa128a3804cac5d6b81",
+      "oriented_size": [
+        3456,
+        5184
+      ],
+      "bbox_xyxy_exclusive": [
+        1739,
+        236,
+        2692,
+        2388
+      ],
+      "mask_pixels": {
+        "background": 16619758,
+        "uncertain": 0,
+        "foreground": 1296146
+      },
+      "seed": null,
+      "reviewer": "victor",
+      "points": [
+        [
+          0.6755510428565384,
+          0.2378158844765343
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "image": "C:\\Users\\victo\\Pictures\\Escalade\\Aldwin\\IMG_4330.JPG",
+      "case_id": "fac2d2e78e529b1fd70f",
+      "split": "train",
+      "capture_id": "fb58f00b034aff63a1965570",
+      "alternative_render_of": null,
+      "leakage_group": "Canon EOS 60D|2025-02-03",
+      "camera": "Canon EOS 60D",
+      "category_parent": null,
+      "detection_eligible": false,
+      "audit": {
+        "size": [
+          3456,
+          5184
+        ],
+        "mask_pixels": {
+          "background": 16619758,
+          "uncertain": 0,
+          "foreground": 1296146
+        },
+        "labels": [
+          0,
+          255
+        ],
+        "bbox_matches": true,
+        "prompts_consistent": true,
+        "mask_sha256_matches": true
+      }
+    },
+    {
+      "object_id": "f2a19e9a9d734593bf8c16689a1ef7f6",
+      "revision": 2,
+      "category": "unclassified",
+      "name": "humain",
+      "extent": "Grimpeur cheveux long noir attachÃ© en chignon avec baudrier, longe et sac Ã  magnÃ©sie",
+      "truth": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\a7c0137b792e4bdd8b206cd0cf8e6983\\mask.png",
+      "truth_sha256": "bd813e7346dc72ad2f07dcc8652d75db9aba09ac379a6a90ebac5e6da77a843e",
+      "source_sha256": "42e9167db31461508a803b300372797faf8776be507c9fa128a3804cac5d6b81",
+      "oriented_size": [
+        3456,
+        5184
+      ],
+      "bbox_xyxy_exclusive": [
+        905,
+        1824,
+        3005,
+        3901
+      ],
+      "mask_pixels": {
+        "background": 16581461,
+        "uncertain": 0,
+        "foreground": 1334443
+      },
+      "seed": null,
+      "reviewer": "victor",
+      "points": [
+        [
+          0.3931454116478331,
+          0.4356968417566952
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "image": "C:\\Users\\victo\\Pictures\\Escalade\\Aldwin\\IMG_4330.JPG",
+      "case_id": "fac2d2e78e529b1fd70f",
+      "split": "train",
+      "capture_id": "fb58f00b034aff63a1965570",
+      "alternative_render_of": null,
+      "leakage_group": "Canon EOS 60D|2025-02-03",
+      "camera": "Canon EOS 60D",
+      "category_parent": null,
+      "detection_eligible": false,
+      "audit": {
+        "size": [
+          3456,
+          5184
+        ],
+        "mask_pixels": {
+          "background": 16581461,
+          "uncertain": 0,
+          "foreground": 1334443
+        },
+        "labels": [
+          0,
+          255
+        ],
+        "bbox_matches": true,
+        "prompts_consistent": true,
+        "mask_sha256_matches": true
+      }
+    },
+    {
+      "object_id": "d0bf9702c3f647b682604f9d2f78774f",
+      "revision": 2,
+      "category": "unclassified",
+      "name": "prise pied",
+      "extent": "petite prise noir sous pied et Ã  cÃ´tÃ© d'une corde",
+      "truth": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\444ee4e936e44d319f46954e166b9e4f\\mask.png",
+      "truth_sha256": "c49996cb9e8a2f89cbdbab12f8cd3823e30cf7aa6d684d6bd2eba86d91bc6d2c",
+      "source_sha256": "42e9167db31461508a803b300372797faf8776be507c9fa128a3804cac5d6b81",
+      "oriented_size": [
+        3456,
+        5184
+      ],
+      "bbox_xyxy_exclusive": [
+        2650,
+        3798,
+        2730,
+        3898
+      ],
+      "mask_pixels": {
+        "background": 17909592,
+        "uncertain": 0,
+        "foreground": 6312
+      },
+      "seed": null,
+      "reviewer": "victor",
+      "points": [
+        [
+          0.7831979233388396,
+          0.7420242951376013
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "image": "C:\\Users\\victo\\Pictures\\Escalade\\Aldwin\\IMG_4330.JPG",
+      "case_id": "fac2d2e78e529b1fd70f",
+      "split": "train",
+      "capture_id": "fb58f00b034aff63a1965570",
+      "alternative_render_of": null,
+      "leakage_group": "Canon EOS 60D|2025-02-03",
+      "camera": "Canon EOS 60D",
+      "category_parent": null,
+      "detection_eligible": false,
+      "audit": {
+        "size": [
+          3456,
+          5184
+        ],
+        "mask_pixels": {
+          "background": 17909592,
+          "uncertain": 0,
+          "foreground": 6312
+        },
+        "labels": [
+          0,
+          255
+        ],
+        "bbox_matches": true,
+        "prompts_consistent": true,
+        "mask_sha256_matches": true
+      }
+    },
+    {
+      "object_id": "f87236aa92ff4c7aa64ad2ec41d82ade",
+      "revision": 1,
+      "category": "unclassified",
+      "name": "grande prise d'escalade",
+      "extent": "grande prise d'escalade verte",
+      "truth": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\cb6212b8fe194a359b1ee605bbd8b57f\\mask.png",
+      "truth_sha256": "308628b25d10d0426a34d239b87d60b680b088611441d054802aa12c7eb062b4",
+      "source_sha256": "42e9167db31461508a803b300372797faf8776be507c9fa128a3804cac5d6b81",
+      "oriented_size": [
+        3456,
+        5184
+      ],
+      "bbox_xyxy_exclusive": [
+        2001,
+        3954,
+        2415,
+        4803
+      ],
+      "mask_pixels": {
+        "background": 17677898,
+        "uncertain": 0,
+        "foreground": 238006
+      },
+      "seed": null,
+      "reviewer": "victor",
+      "points": [
+        [
+          0.6315574189589938,
+          0.8379651844218773
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "image": "C:\\Users\\victo\\Pictures\\Escalade\\Aldwin\\IMG_4330.JPG",
+      "case_id": "fac2d2e78e529b1fd70f",
+      "split": "train",
+      "capture_id": "fb58f00b034aff63a1965570",
+      "alternative_render_of": null,
+      "leakage_group": "Canon EOS 60D|2025-02-03",
+      "camera": "Canon EOS 60D",
+      "category_parent": null,
+      "detection_eligible": false,
+      "audit": {
+        "size": [
+          3456,
+          5184
+        ],
+        "mask_pixels": {
+          "background": 17677898,
+          "uncertain": 0,
+          "foreground": 238006
+        },
+        "labels": [
+          0,
+          255
+        ],
+        "bbox_matches": true,
+        "prompts_consistent": true,
+        "mask_sha256_matches": true
+      }
+    },
+    {
+      "object_id": "57cec77b30f4438daecc6868a2cf1dc8",
+      "revision": 1,
+      "category": "unclassified",
+      "name": "Humain",
+      "extent": "Humain avec sweet Ã  capuche, bonnet et lunette de soleil",
+      "truth": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\247b8f967053446aadb254065f968247\\mask.png",
+      "truth_sha256": "7f72eab07c90bdba76b2256106f8cd82b10647d72f6e0dc8bfdccd28343fb2a5",
+      "source_sha256": "306a5a0ede01354698f356e8ab1e594ea2a2fbededc334b0a6ad34b12db4bca8",
+      "oriented_size": [
+        3456,
+        5184
+      ],
+      "bbox_xyxy_exclusive": [
+        0,
+        500,
+        3456,
+        5184
+      ],
+      "mask_pixels": {
+        "background": 6192822,
+        "uncertain": 0,
+        "foreground": 11723082
+      },
+      "seed": null,
+      "reviewer": "victor",
+      "points": [
+        [
+          0.4140752180990942,
+          0.7564559216384684
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "image": "C:\\Users\\victo\\Pictures\\Escalade\\Pen_Hir\\02_03_25\\IMG_4446.JPG",
+      "case_id": "b15d105995b9ca054085",
+      "split": "train",
+      "capture_id": "08c0b7f7029896810c795473",
+      "alternative_render_of": null,
+      "leakage_group": "Canon EOS 60D|2025-03-02",
+      "camera": "Canon EOS 60D",
+      "category_parent": null,
+      "detection_eligible": false,
+      "audit": {
+        "size": [
+          3456,
+          5184
+        ],
+        "mask_pixels": {
+          "background": 6192822,
+          "uncertain": 0,
+          "foreground": 11723082
+        },
+        "labels": [
+          0,
+          255
+        ],
+        "bbox_matches": true,
+        "prompts_consistent": true,
+        "mask_sha256_matches": true
+      }
+    },
+    {
+      "object_id": "551ed5c15235417d98387abe28616dac",
+      "revision": 1,
+      "category": "unclassified",
+      "name": "Lunette",
+      "extent": "Lunette de soleil sur humain",
+      "truth": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\9be940bc88c04f349db8563734af549f\\mask.png",
+      "truth_sha256": "cb95d3f738a308bf1bcc99cdde1398b1d6b5fa75576ac63ca189e33444bce3c9",
+      "source_sha256": "306a5a0ede01354698f356e8ab1e594ea2a2fbededc334b0a6ad34b12db4bca8",
+      "oriented_size": [
+        3456,
+        5184
+      ],
+      "bbox_xyxy_exclusive": [
+        1126,
+        1660,
+        2346,
+        2223
+      ],
+      "mask_pixels": {
+        "background": 17508345,
+        "uncertain": 0,
+        "foreground": 407559
+      },
+      "seed": null,
+      "reviewer": "victor",
+      "points": [
+        [
+          0.4835329966189423,
+          0.3717720391807658
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "image": "C:\\Users\\victo\\Pictures\\Escalade\\Pen_Hir\\02_03_25\\IMG_4446.JPG",
+      "case_id": "b15d105995b9ca054085",
+      "split": "train",
+      "capture_id": "08c0b7f7029896810c795473",
+      "alternative_render_of": null,
+      "leakage_group": "Canon EOS 60D|2025-03-02",
+      "camera": "Canon EOS 60D",
+      "category_parent": null,
+      "detection_eligible": false,
+      "audit": {
+        "size": [
+          3456,
+          5184
+        ],
+        "mask_pixels": {
+          "background": 17508345,
+          "uncertain": 0,
+          "foreground": 407559
+        },
+        "labels": [
+          0,
+          255
+        ],
+        "bbox_matches": true,
+        "prompts_consistent": true,
+        "mask_sha256_matches": true
+      }
+    },
+    {
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "revision": 2,
+      "category": "unclassified",
+      "name": "Ciel",
+      "extent": "Ciel au dessus de la chaine des alpes et du jura",
+      "truth": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\5d8c04f35cd24760a82016094fff6cd4\\mask.png",
+      "truth_sha256": "d57820da0ebe6c54feb0f784dc529be432ba12bbb18aa83fd11479ce0979aa4e",
+      "source_sha256": "18e92b6b4a1def7cbb6f0d833dad0dda10cb944ea45c64d9c7fa2726b8c9ecfb",
+      "oriented_size": [
+        5184,
+        3456
+      ],
+      "bbox_xyxy_exclusive": [
+        0,
+        0,
+        5184,
+        1910
+      ],
+      "mask_pixels": {
+        "background": 8421284,
+        "uncertain": 0,
+        "foreground": 9494620
+      },
+      "seed": null,
+      "reviewer": "victor",
+      "points": [
+        [
+          0.6007717423567824,
+          0.22128227960819233
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "manual_reference": {
+        "annotation_sha256": "1d7c3140def4086ab956bd6591b1a432cbeace16bc42caea5cb7f21bba410298",
+        "truth_sha256": "b85d630777d47bf8ebb9dd7de2cafb5f0cb454df646fae256a209bd515f40359",
+        "original_object_id": "48bd45b4140343e4870641b4d50fff6d",
+        "original_revision": 1,
+        "pixels_reproduced_exactly": true
+      },
+      "image": "C:\\Users\\victo\\Pictures\\Italie\\IMG_5870.JPG",
+      "case_id": "7a1fa099a35305420080",
+      "split": "train",
+      "capture_id": "6331f3c15a23edf2992f9aa1",
+      "alternative_render_of": null,
+      "leakage_group": "Canon EOS 60D|2025-05-29",
+      "camera": "Canon EOS 60D",
+      "category_parent": null,
+      "detection_eligible": false,
+      "audit": {
+        "size": [
+          5184,
+          3456
+        ],
+        "mask_pixels": {
+          "background": 8421284,
+          "uncertain": 0,
+          "foreground": 9494620
+        },
+        "labels": [
+          0,
+          255
+        ],
+        "bbox_matches": true,
+        "prompts_consistent": true,
+        "mask_sha256_matches": true
+      }
+    },
+    {
+      "object_id": "f9ab0bb7588d488ebe07d7d119ca4461",
+      "revision": 1,
+      "category": "unclassified",
+      "name": "Ciel",
+      "extent": "Ciel au dessus de montagne et de forÃªt de sapins",
+      "truth": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\41fe8443e46043f68e7f4537a0bc5dd5\\mask.png",
+      "truth_sha256": "68173cf6000a3a765968f1c26594aba5471433aae57476647562acba14c6cc41",
+      "source_sha256": "c882acc2eefb8b99fa2c8bde85c47b0d1200e2fc4bb69033ad5430fb8a92e78e",
+      "oriented_size": [
+        3456,
+        5184
+      ],
+      "bbox_xyxy_exclusive": [
+        0,
+        0,
+        3456,
+        2105
+      ],
+      "mask_pixels": {
+        "background": 14345199,
+        "uncertain": 0,
+        "foreground": 3570705
+      },
+      "seed": null,
+      "reviewer": "victor",
+      "points": [
+        [
+          0.8462959341113067,
+          0.16353317421397087
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "image": "C:\\Users\\victo\\Pictures\\Italie\\IMG_5882.JPG",
+      "case_id": "f9a91953dd5591f5f717",
+      "split": "train",
+      "capture_id": "131d57cf984a7b1a53cc2ae4",
+      "alternative_render_of": null,
+      "leakage_group": "Canon EOS 60D|2025-05-31",
+      "camera": "Canon EOS 60D",
+      "category_parent": null,
+      "detection_eligible": false,
+      "audit": {
+        "size": [
+          3456,
+          5184
+        ],
+        "mask_pixels": {
+          "background": 14345199,
+          "uncertain": 0,
+          "foreground": 3570705
+        },
+        "labels": [
+          0,
+          255
+        ],
+        "bbox_matches": true,
+        "prompts_consistent": true,
+        "mask_sha256_matches": true
+      }
+    },
+    {
+      "object_id": "c8aa947bad5147fbbee68ba332e1a5a3",
+      "revision": 1,
+      "category": "unclassified",
+      "name": "Cascade",
+      "extent": "Cascade d'eau sortant du haut d'une falaise et finissant au sime d'arbre",
+      "truth": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\c6c972196c7b4b0bb58d308af3f2e760\\mask.png",
+      "truth_sha256": "76a43e923f7dea5e0a98eb1399c2b69d419aeea5813f60af6dd13c17400415af",
+      "source_sha256": "c882acc2eefb8b99fa2c8bde85c47b0d1200e2fc4bb69033ad5430fb8a92e78e",
+      "oriented_size": [
+        3456,
+        5184
+      ],
+      "bbox_xyxy_exclusive": [
+        1363,
+        2125,
+        1601,
+        3078
+      ],
+      "mask_pixels": {
+        "background": 17873243,
+        "uncertain": 0,
+        "foreground": 42661
+      },
+      "seed": null,
+      "reviewer": "victor",
+      "points": [
+        [
+          0.443844501420553,
+          0.5260975456517641
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "image": "C:\\Users\\victo\\Pictures\\Italie\\IMG_5882.JPG",
+      "case_id": "f9a91953dd5591f5f717",
+      "split": "train",
+      "capture_id": "131d57cf984a7b1a53cc2ae4",
+      "alternative_render_of": null,
+      "leakage_group": "Canon EOS 60D|2025-05-31",
+      "camera": "Canon EOS 60D",
+      "category_parent": null,
+      "detection_eligible": false,
+      "audit": {
+        "size": [
+          3456,
+          5184
+        ],
+        "mask_pixels": {
+          "background": 17873243,
+          "uncertain": 0,
+          "foreground": 42661
+        },
+        "labels": [
+          0,
+          255
+        ],
+        "bbox_matches": true,
+        "prompts_consistent": true,
+        "mask_sha256_matches": true
+      }
+    },
+    {
+      "object_id": "fcc2013564f94e37a39e92b1bbabc6c8",
+      "revision": 1,
+      "category": "unclassified",
+      "name": "Mer",
+      "extent": "Mer au couchÃ© de soleil",
+      "truth": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\3bad035efe5c4cf1abd606399856e726\\mask.png",
+      "truth_sha256": "1f6d8283e2ef327b8c234abb14d694d6d8192f2e2e31313a9e1c39d032ae7f7c",
+      "source_sha256": "9313a2a6ad67d19b6e724c763e2fd29f171e9b03c1f8178d02001724aaf36a75",
+      "oriented_size": [
+        3456,
+        5184
+      ],
+      "bbox_xyxy_exclusive": [
+        0,
+        2744,
+        3456,
+        4117
+      ],
+      "mask_pixels": {
+        "background": 14172295,
+        "uncertain": 0,
+        "foreground": 3743609
+      },
+      "seed": null,
+      "reviewer": "victor",
+      "points": [
+        [
+          0.23909504528947698,
+          0.6549421193232413
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "image": "C:\\Users\\victo\\Pictures\\Paysage\\Sunset\\IMG_6556.jpg",
+      "case_id": "047326bb8fa088cd3dce",
+      "split": "validation",
+      "capture_id": "b8da9c4c0a215a5550e4cca0",
+      "alternative_render_of": null,
+      "leakage_group": "Canon EOS 60D|2025-07-12",
+      "camera": "Canon EOS 60D",
+      "category_parent": null,
+      "detection_eligible": false,
+      "audit": {
+        "size": [
+          3456,
+          5184
+        ],
+        "mask_pixels": {
+          "background": 14172295,
+          "uncertain": 0,
+          "foreground": 3743609
+        },
+        "labels": [
+          0,
+          255
+        ],
+        "bbox_matches": true,
+        "prompts_consistent": true,
+        "mask_sha256_matches": true
+      }
+    },
+    {
+      "object_id": "217ac1f15e754dada36d635423078413",
+      "revision": 1,
+      "category": "unclassified",
+      "name": "ciel",
+      "extent": "ciel au couchÃ© de soleil",
+      "truth": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\4f0df0b765e64fff9a925e2c1b47f42f\\mask.png",
+      "truth_sha256": "06c39516b9a91bc514995ffeee30a4faa82c1264bc1f72813060d8ebfffe0c12",
+      "source_sha256": "9313a2a6ad67d19b6e724c763e2fd29f171e9b03c1f8178d02001724aaf36a75",
+      "oriented_size": [
+        3456,
+        5184
+      ],
+      "bbox_xyxy_exclusive": [
+        0,
+        0,
+        3456,
+        2777
+      ],
+      "mask_pixels": {
+        "background": 8383182,
+        "uncertain": 0,
+        "foreground": 9532722
+      },
+      "seed": null,
+      "reviewer": "victor",
+      "points": [
+        [
+          0.6518345368785741,
+          0.19991095280498664
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "image": "C:\\Users\\victo\\Pictures\\Paysage\\Sunset\\IMG_6556.jpg",
+      "case_id": "047326bb8fa088cd3dce",
+      "split": "validation",
+      "capture_id": "b8da9c4c0a215a5550e4cca0",
+      "alternative_render_of": null,
+      "leakage_group": "Canon EOS 60D|2025-07-12",
+      "camera": "Canon EOS 60D",
+      "category_parent": null,
+      "detection_eligible": false,
+      "audit": {
+        "size": [
+          3456,
+          5184
+        ],
+        "mask_pixels": {
+          "background": 8383182,
+          "uncertain": 0,
+          "foreground": 9532722
+        },
+        "labels": [
+          0,
+          255
+        ],
+        "bbox_matches": true,
+        "prompts_consistent": true,
+        "mask_sha256_matches": true
+      }
+    },
+    {
+      "object_id": "84faafc4fd7c4c46a2f9b97288f7ac9f",
+      "revision": 1,
+      "category": "unclassified",
+      "name": "Ciel",
+      "extent": "Ciel au dessus de la mer sur jour de brume",
+      "truth": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\4207002236404dc18026f06f39336e17\\mask.png",
+      "truth_sha256": "0bc166d85ae145c0963a55399b9af8a3c7669fa6c62440da30cc9b4cd5c868ce",
+      "source_sha256": "ca62c0b92a0f4a2ff4826b76b619437154cafe7fc80e74f52672d3ea7e2f33e4",
+      "oriented_size": [
+        6960,
+        4640
+      ],
+      "bbox_xyxy_exclusive": [
+        0,
+        0,
+        6960,
+        3176
+      ],
+      "mask_pixels": {
+        "background": 10577524,
+        "uncertain": 0,
+        "foreground": 21716876
+      },
+      "seed": null,
+      "reviewer": "victor",
+      "points": [
+        [
+          0.43441636582430804,
+          0.3461191335740072
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "image": "C:\\Users\\victo\\Pictures\\Paysage\\pleneuf\\6V1A8983.jpg",
+      "case_id": "1e96a67990abafb952f8",
+      "split": "validation",
+      "capture_id": "8d05c5e6c0e8062034249d52",
+      "alternative_render_of": null,
+      "leakage_group": "Canon EOS R6 Mark III|2026-07-14",
+      "camera": "Canon EOS R6 Mark III",
+      "category_parent": null,
+      "detection_eligible": false,
+      "audit": {
+        "size": [
+          6960,
+          4640
+        ],
+        "mask_pixels": {
+          "background": 10577524,
+          "uncertain": 0,
+          "foreground": 21716876
+        },
+        "labels": [
+          0,
+          255
+        ],
+        "bbox_matches": true,
+        "prompts_consistent": true,
+        "mask_sha256_matches": true
+      }
+    },
+    {
+      "object_id": "0d39dd0bcfe54de4a24fa8e7c9a62959",
+      "revision": 1,
+      "category": "unclassified",
+      "name": "balle de paille",
+      "extent": "Double balle de paille avec une abimÃ©",
+      "truth": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\e8adc1bac2dd4f6d8c41da6197813ca7\\mask.png",
+      "truth_sha256": "bd2d226a22dc2cab015f81b8a8166e609f384839fdd1ba149bad6990b400fa7d",
+      "source_sha256": "ca62c0b92a0f4a2ff4826b76b619437154cafe7fc80e74f52672d3ea7e2f33e4",
+      "oriented_size": [
+        6960,
+        4640
+      ],
+      "bbox_xyxy_exclusive": [
+        4056,
+        3733,
+        4639,
+        4064
+      ],
+      "mask_pixels": {
+        "background": 32145526,
+        "uncertain": 0,
+        "foreground": 148874
+      },
+      "seed": null,
+      "reviewer": "victor",
+      "points": [
+        [
+          0.6338556566810972,
+          0.8458858726575262
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "image": "C:\\Users\\victo\\Pictures\\Paysage\\pleneuf\\6V1A8983.jpg",
+      "case_id": "1e96a67990abafb952f8",
+      "split": "validation",
+      "capture_id": "8d05c5e6c0e8062034249d52",
+      "alternative_render_of": null,
+      "leakage_group": "Canon EOS R6 Mark III|2026-07-14",
+      "camera": "Canon EOS R6 Mark III",
+      "category_parent": null,
+      "detection_eligible": false,
+      "audit": {
+        "size": [
+          6960,
+          4640
+        ],
+        "mask_pixels": {
+          "background": 32145526,
+          "uncertain": 0,
+          "foreground": 148874
+        },
+        "labels": [
+          0,
+          255
+        ],
+        "bbox_matches": true,
+        "prompts_consistent": true,
+        "mask_sha256_matches": true
+      }
+    },
+    {
+      "object_id": "c25a3f4d1f4a48c7b71cd046419c67ec",
+      "revision": 1,
+      "category": "unclassified",
+      "name": "prise d'escalade",
+      "extent": "volume sans les prises dessus.",
+      "truth": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\203500acc430413da7a2bb11c470359b\\mask.png",
+      "truth_sha256": "dfcae2a8cf34e106ed54d4e76a3dfbdd41508542a16ab5b27e5173386b57a1fa",
+      "source_sha256": "fe9c2bd7077a46bf65d6b60a5cd334dc40d7c7eb49ce626f5d7c5ab5250977bd",
+      "oriented_size": [
+        4640,
+        6960
+      ],
+      "bbox_xyxy_exclusive": [
+        0,
+        1990,
+        948,
+        3648
+      ],
+      "mask_pixels": {
+        "background": 31498156,
+        "uncertain": 0,
+        "foreground": 796244
+      },
+      "seed": null,
+      "reviewer": "victor",
+      "points": [
+        [
+          0.05229685247569785,
+          0.381371349867922
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "image": "C:\\Users\\victo\\Pictures\\Escalade\\Marianne\\6V1A9240.jpg",
+      "case_id": "053551f338747b2d9377",
+      "split": "validation",
+      "capture_id": "6f63f25f1558390a6a449e25",
+      "alternative_render_of": null,
+      "leakage_group": "Canon EOS R6 Mark III|2026-07-21",
+      "camera": "Canon EOS R6 Mark III",
+      "category_parent": null,
+      "detection_eligible": false,
+      "audit": {
+        "size": [
+          4640,
+          6960
+        ],
+        "mask_pixels": {
+          "background": 31498156,
+          "uncertain": 0,
+          "foreground": 796244
+        },
+        "labels": [
+          0,
+          255
+        ],
+        "bbox_matches": true,
+        "prompts_consistent": true,
+        "mask_sha256_matches": true
+      }
+    },
+    {
+      "object_id": "ba150247606548c2a710ff853abd5554",
+      "revision": 1,
+      "category": "unclassified",
+      "name": "Humaine",
+      "extent": "Humaine au cheveux court noirs et en tenu de sport",
+      "truth": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\43f0f59cd3f042f69eac4134557db7e1\\mask.png",
+      "truth_sha256": "6f6a913c4dcc4c12c16d47857b3a24ddfe973587a62f3e883fd37cf8781a0e6b",
+      "source_sha256": "fe9c2bd7077a46bf65d6b60a5cd334dc40d7c7eb49ce626f5d7c5ab5250977bd",
+      "oriented_size": [
+        4640,
+        6960
+      ],
+      "bbox_xyxy_exclusive": [
+        1419,
+        3224,
+        2595,
+        6951
+      ],
+      "mask_pixels": {
+        "background": 29209080,
+        "uncertain": 0,
+        "foreground": 3085320
+      },
+      "seed": null,
+      "reviewer": "victor",
+      "points": [
+        [
+          0.4716584053468598,
+          0.6264094314993165
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "image": "C:\\Users\\victo\\Pictures\\Escalade\\Marianne\\6V1A9240.jpg",
+      "case_id": "053551f338747b2d9377",
+      "split": "validation",
+      "capture_id": "6f63f25f1558390a6a449e25",
+      "alternative_render_of": null,
+      "leakage_group": "Canon EOS R6 Mark III|2026-07-21",
+      "camera": "Canon EOS R6 Mark III",
+      "category_parent": null,
+      "detection_eligible": false,
+      "audit": {
+        "size": [
+          4640,
+          6960
+        ],
+        "mask_pixels": {
+          "background": 29209080,
+          "uncertain": 0,
+          "foreground": 3085320
+        },
+        "labels": [
+          0,
+          255
+        ],
+        "bbox_matches": true,
+        "prompts_consistent": true,
+        "mask_sha256_matches": true
+      }
+    },
+    {
+      "object_id": "ed6daeb1af2043fcae0054604635aee7",
+      "revision": 1,
+      "category": "unclassified",
+      "name": "prise d'escalade",
+      "extent": "prise d'escalade rouge",
+      "truth": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\4da840a59dd7448ca9f16fbb9957916c\\mask.png",
+      "truth_sha256": "bcf6c2b4fb174c3237c7acc1dfd480458bc8bb628b26be379f392ad24bc33989",
+      "source_sha256": "fe9c2bd7077a46bf65d6b60a5cd334dc40d7c7eb49ce626f5d7c5ab5250977bd",
+      "oriented_size": [
+        4640,
+        6960
+      ],
+      "bbox_xyxy_exclusive": [
+        389,
+        2325,
+        861,
+        3033
+      ],
+      "mask_pixels": {
+        "background": 32049525,
+        "uncertain": 0,
+        "foreground": 244875
+      },
+      "seed": null,
+      "reviewer": "victor",
+      "points": [
+        [
+          0.13715589611550943,
+          0.3632812901501681
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "image": "C:\\Users\\victo\\Pictures\\Escalade\\Marianne\\6V1A9240.jpg",
+      "case_id": "053551f338747b2d9377",
+      "split": "validation",
+      "capture_id": "6f63f25f1558390a6a449e25",
+      "alternative_render_of": null,
+      "leakage_group": "Canon EOS R6 Mark III|2026-07-21",
+      "camera": "Canon EOS R6 Mark III",
+      "category_parent": null,
+      "detection_eligible": false,
+      "audit": {
+        "size": [
+          4640,
+          6960
+        ],
+        "mask_pixels": {
+          "background": 32049525,
+          "uncertain": 0,
+          "foreground": 244875
+        },
+        "labels": [
+          0,
+          255
+        ],
+        "bbox_matches": true,
+        "prompts_consistent": true,
+        "mask_sha256_matches": true
+      }
+    },
+    {
+      "object_id": "39ea193ae8b64449b15daf533c9bdb2b",
+      "revision": 1,
+      "category": "unclassified",
+      "name": "prise d'escalade",
+      "extent": "prise d'escalade verte",
+      "truth": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\d88e7a6b67824dd2864e466d784622d9\\mask.png",
+      "truth_sha256": "0a2f2ae50c83b6399092239f17d9a50f9a8da71443a7d1650bb24c4f58d86561",
+      "source_sha256": "fe9c2bd7077a46bf65d6b60a5cd334dc40d7c7eb49ce626f5d7c5ab5250977bd",
+      "oriented_size": [
+        4640,
+        6960
+      ],
+      "bbox_xyxy_exclusive": [
+        1132,
+        1889,
+        2056,
+        3062
+      ],
+      "mask_pixels": {
+        "background": 31680143,
+        "uncertain": 0,
+        "foreground": 614257
+      },
+      "seed": null,
+      "reviewer": "victor",
+      "points": [
+        [
+          0.42084165246953076,
+          0.34749360166921917
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "image": "C:\\Users\\victo\\Pictures\\Escalade\\Marianne\\6V1A9240.jpg",
+      "case_id": "053551f338747b2d9377",
+      "split": "validation",
+      "capture_id": "6f63f25f1558390a6a449e25",
+      "alternative_render_of": null,
+      "leakage_group": "Canon EOS R6 Mark III|2026-07-21",
+      "camera": "Canon EOS R6 Mark III",
+      "category_parent": null,
+      "detection_eligible": false,
+      "audit": {
+        "size": [
+          4640,
+          6960
+        ],
+        "mask_pixels": {
+          "background": 31680143,
+          "uncertain": 0,
+          "foreground": 614257
+        },
+        "labels": [
+          0,
+          255
+        ],
+        "bbox_matches": true,
+        "prompts_consistent": true,
+        "mask_sha256_matches": true
+      }
+    },
+    {
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "revision": 1,
+      "category": "unclassified",
+      "name": "grappe de fleur",
+      "extent": "grappe de fleur violette avec fleurs fanÃ©es",
+      "truth": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\f670fc07028d4d0e8fce24377b4c66f5\\mask.png",
+      "truth_sha256": "d9d583b21aafd2fa8c4322eaa744f2bd728e73c66165eb0383f61661d6f7f2ef",
+      "source_sha256": "ce8ebafa9de514e98da937a5a3b290e9576d939f2806bb11c325432a89231ab0",
+      "oriented_size": [
+        3161,
+        4741
+      ],
+      "bbox_xyxy_exclusive": [
+        693,
+        1686,
+        2031,
+        2865
+      ],
+      "mask_pixels": {
+        "background": 14314760,
+        "uncertain": 0,
+        "foreground": 671541
+      },
+      "seed": null,
+      "reviewer": "victor",
+      "points": [
+        [
+          0.4594419749994783,
+          0.4777382012466607
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "image": "C:\\Users\\victo\\Pictures\\Paysage\\fleur\\6V1A0025.jpg",
+      "case_id": "7e70de4a7dc32d269dba",
+      "split": "train",
+      "capture_id": "ea0b7e70f0b9cb4d6fa701a9",
+      "alternative_render_of": null,
+      "leakage_group": "Canon EOS R6 Mark III|2026-08-05",
+      "camera": "Canon EOS R6 Mark III",
+      "category_parent": null,
+      "detection_eligible": false,
+      "audit": {
+        "size": [
+          3161,
+          4741
+        ],
+        "mask_pixels": {
+          "background": 14314760,
+          "uncertain": 0,
+          "foreground": 671541
+        },
+        "labels": [
+          0,
+          255
+        ],
+        "bbox_matches": true,
+        "prompts_consistent": true,
+        "mask_sha256_matches": true
+      }
+    },
+    {
+      "object_id": "a5e86309355f460abd72a2cdab2c9f8e",
+      "revision": 1,
+      "category": "unclassified",
+      "name": "Humaine",
+      "extent": "Humaine aux cheveux bouclÃ©s",
+      "truth": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\0b79e44342114132b9a4641abcbec6f2\\mask.png",
+      "truth_sha256": "f0f3a9c64359bb64997cc60aecf173f9ad4c698ad53e83e2245b0127553e622c",
+      "source_sha256": "440f05102a25853ac2961e376e8483fbea1e792edca6c6d4107545da7f1924ca",
+      "oriented_size": [
+        4640,
+        6960
+      ],
+      "bbox_xyxy_exclusive": [
+        985,
+        1696,
+        3496,
+        6957
+      ],
+      "mask_pixels": {
+        "background": 25128527,
+        "uncertain": 0,
+        "foreground": 7165873
+      },
+      "seed": null,
+      "reviewer": "victor",
+      "points": [
+        [
+          0.4314396627290562,
+          0.6478183437221727
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "image": "C:\\Users\\victo\\Pictures\\Escalade\\Lauriane\\6V1A0770.jpg",
+      "case_id": "6e3848bc75040f78b0b6",
+      "split": "train",
+      "capture_id": "867a077a1cc1e63730568d1f",
+      "alternative_render_of": null,
+      "leakage_group": "Canon EOS R6 Mark III|2026-08-25",
+      "camera": "Canon EOS R6 Mark III",
+      "category_parent": null,
+      "detection_eligible": false,
+      "audit": {
+        "size": [
+          4640,
+          6960
+        ],
+        "mask_pixels": {
+          "background": 25128527,
+          "uncertain": 0,
+          "foreground": 7165873
+        },
+        "labels": [
+          0,
+          255
+        ],
+        "bbox_matches": true,
+        "prompts_consistent": true,
+        "mask_sha256_matches": true
+      }
+    },
+    {
+      "object_id": "02c0b87a2c784f3e81f5eb121a6ac5c6",
+      "revision": 1,
+      "category": "unclassified",
+      "name": "Humain",
+      "extent": "Humain aux cheveux grisonnant",
+      "truth": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\ee00cb2dcabd42e39750670198214b19\\mask.png",
+      "truth_sha256": "8aa9d3b00e55cc35fe3a4a9e91bf8b70d7efe14736e10fd95f6fcf493b8efee7",
+      "source_sha256": "440f05102a25853ac2961e376e8483fbea1e792edca6c6d4107545da7f1924ca",
+      "oriented_size": [
+        4640,
+        6960
+      ],
+      "bbox_xyxy_exclusive": [
+        37,
+        1292,
+        1593,
+        6876
+      ],
+      "mask_pixels": {
+        "background": 27874320,
+        "uncertain": 0,
+        "foreground": 4420080
+      },
+      "seed": null,
+      "reviewer": "victor",
+      "points": [
+        [
+          0.1282297449597195,
+          0.4510240427426536
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "image": "C:\\Users\\victo\\Pictures\\Escalade\\Lauriane\\6V1A0770.jpg",
+      "case_id": "6e3848bc75040f78b0b6",
+      "split": "train",
+      "capture_id": "867a077a1cc1e63730568d1f",
+      "alternative_render_of": null,
+      "leakage_group": "Canon EOS R6 Mark III|2026-08-25",
+      "camera": "Canon EOS R6 Mark III",
+      "category_parent": null,
+      "detection_eligible": false,
+      "audit": {
+        "size": [
+          4640,
+          6960
+        ],
+        "mask_pixels": {
+          "background": 27874320,
+          "uncertain": 0,
+          "foreground": 4420080
+        },
+        "labels": [
+          0,
+          255
+        ],
+        "bbox_matches": true,
+        "prompts_consistent": true,
+        "mask_sha256_matches": true
+      }
+    },
+    {
+      "object_id": "8392ae5c59c04b0381e0ff2013f2a091",
+      "revision": 2,
+      "category": "unclassified",
+      "name": "ArriÃ¨re-plan relatif au chien",
+      "extent": "ComplÃ©ment du chien visible, pas une catÃ©gorie sÃ©mantique universelle ; laisse et harnais Ã  contrÃ´ler.",
+      "truth": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\c048520552da4947b6e3a8679fa2c715\\mask.png",
+      "truth_sha256": "cf7ef5c6f9273c1de45cf5943804d1b88ff2a1728e336826c532ffc510ee9c4c",
+      "source_sha256": "daaf915f84e848046ec44e1b73a42e6d148d482c3817c0cb68aaa2dfeeb804cc",
+      "oriented_size": [
+        4639,
+        6959
+      ],
+      "bbox_xyxy_exclusive": [
+        0,
+        0,
+        4639,
+        6959
+      ],
+      "mask_pixels": {
+        "background": 4348117,
+        "uncertain": 0,
+        "foreground": 27934684
+      },
+      "seed": {
+        "review_id": "1f7ee8d54ba5494085337c8d74b6dcc0",
+        "review_sha256": "6f5f8ef770737c34bacd5840c70c67e6f365701d820317e84e28d94167cfeffd",
+        "prediction_sha256": "7c13d2f8b5aebe903e4d91dffc84f0127b14b24c6f27bb38a05ed64eb2cf9ceb",
+        "model_sha256": null,
+        "seed_analysis_size": [
+          683,
+          1024
+        ],
+        "upsampled_not_full_resolution_truth": true,
+        "ai_preparation": {
+          "actor": "Codex",
+          "human_verified": false,
+          "semantic_detector_used": false,
+          "method": "complement",
+          "name": "ArriÃ¨re-plan relatif au chien",
+          "proposed_category": "unclassified",
+          "extent": "ComplÃ©ment du chien visible, pas une catÃ©gorie sÃ©mantique universelle ; laisse et harnais Ã  contrÃ´ler.",
+          "guidance": {
+            "name": "ArriÃ¨re-plan relatif au chien",
+            "category": "unclassified",
+            "method": "complement",
+            "subtract": [
+              "Chien 1"
+            ],
+            "extent": "ComplÃ©ment du chien visible, pas une catÃ©gorie sÃ©mantique universelle ; laisse et harnais Ã  contrÃ´ler."
+          },
+          "subtracted_object_names": [
+            "Chien 1"
+          ],
+          "notes": [
+            "Laisse hors du chien Ã  exclure de son masque.",
+            "Pas de ciel, mer, arbre ou fleur nettement identifiable dans ce cadrage.",
+            "Rocher : dÃ©coupage en deux faces proposÃ©, identitÃ© physique Ã  confirmer."
+          ],
+          "source_plan_sha256": "8f69d34edf87dbc269fc7c69c4bbf147e4c7badf3f4fb8c1072158d335a99a0d",
+          "boundary_resolution_warning": "Mask inferred/drawn at <=1024 pixels; original-definition contours need human review"
+        }
+      },
+      "reviewer": "victor",
+      "points": [
+        [
+          0.23649181095989608,
+          0.3600508273644308
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "image": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\requested-sources\\6V1A0278.png",
+      "case_id": "requested-6V1A0278-daaf915f84",
+      "split": "validation",
+      "capture_id": "4e63674a1877aefb76fc113f",
+      "alternative_render_of": null,
+      "leakage_group": "Canon EOS R6 Mark III|2026-08-23",
+      "camera": "Canon EOS R6 Mark III",
+      "category_parent": null,
+      "detection_eligible": false,
+      "audit": {
+        "size": [
+          4639,
+          6959
+        ],
+        "mask_pixels": {
+          "background": 4348117,
+          "uncertain": 0,
+          "foreground": 27934684
+        },
+        "labels": [
+          0,
+          255
+        ],
+        "bbox_matches": true,
+        "prompts_consistent": true,
+        "mask_sha256_matches": true
+      }
+    },
+    {
+      "object_id": "5d2b5321773749fea7b1dc11d0812f6f",
+      "revision": 2,
+      "category": "dog",
+      "name": "Chien 1",
+      "extent": "Chien visible avec le harnais portÃ© ; laisse en dehors du corps exclue. Pattes, oreilles et poils Ã  relire.",
+      "truth": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\0a0f039fbcdd4566b9142c8f04e3698b\\mask.png",
+      "truth_sha256": "f47464767142407ab9125a2eccb0a80959bc73f240c315ed504311ca5a1d66b1",
+      "source_sha256": "daaf915f84e848046ec44e1b73a42e6d148d482c3817c0cb68aaa2dfeeb804cc",
+      "oriented_size": [
+        4639,
+        6959
+      ],
+      "bbox_xyxy_exclusive": [
+        1046,
+        2066,
+        4639,
+        4411
+      ],
+      "mask_pixels": {
+        "background": 28068886,
+        "uncertain": 0,
+        "foreground": 4213915
+      },
+      "seed": {
+        "review_id": "b863e70bdfa14843bc5f31d2e26ec800",
+        "review_sha256": "1d0077b7f9ef3ba67d4767e9e76558e10a66c8ec6c68240b16c6b62674e904ee",
+        "prediction_sha256": "dfd3ffbb0f48df6c607cfcfc8f91c247d3721e494f067e71261525e7357742e5",
+        "model_sha256": "7402e0d864fa82708a20fbd15bc84245c2f26dff0eb43a4b5b93452deb34be69",
+        "seed_analysis_size": [
+          683,
+          1024
+        ],
+        "upsampled_not_full_resolution_truth": true,
+        "ai_preparation": {
+          "actor": "Codex",
+          "human_verified": false,
+          "semantic_detector_used": false,
+          "method": "sam",
+          "name": "Chien 1",
+          "proposed_category": "dog",
+          "extent": "Chien visible avec le harnais portÃ© ; laisse en dehors du corps exclue. Pattes, oreilles et poils Ã  relire.",
+          "guidance": {
+            "name": "Chien 1",
+            "category": "dog",
+            "method": "sam",
+            "points": [
+              [
+                0.55,
+                0.42
+              ],
+              [
+                0.6,
+                0.52
+              ],
+              [
+                0.9,
+                0.53
+              ],
+              [
+                0.28,
+                0.615
+              ]
+            ],
+            "labels": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "box": [
+              0.2,
+              0.285,
+              0.9999,
+              0.65
+            ],
+            "subtract": [],
+            "extent": "Chien visible avec le harnais portÃ© ; laisse en dehors du corps exclue. Pattes, oreilles et poils Ã  relire.",
+            "max_fraction": 0.6
+          },
+          "subtracted_object_names": [],
+          "notes": [
+            "Laisse hors du chien Ã  exclure de son masque.",
+            "Pas de ciel, mer, arbre ou fleur nettement identifiable dans ce cadrage.",
+            "Rocher : dÃ©coupage en deux faces proposÃ©, identitÃ© physique Ã  confirmer."
+          ],
+          "source_plan_sha256": "8f69d34edf87dbc269fc7c69c4bbf147e4c7badf3f4fb8c1072158d335a99a0d",
+          "boundary_resolution_warning": "Mask inferred/drawn at <=1024 pixels; original-definition contours need human review"
+        }
+      },
+      "reviewer": "victor",
+      "points": [
+        [
+          0.55,
+          0.42
+        ],
+        [
+          0.6,
+          0.52
+        ],
+        [
+          0.9,
+          0.53
+        ],
+        [
+          0.28,
+          0.615
+        ]
+      ],
+      "labels": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "image": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\requested-sources\\6V1A0278.png",
+      "case_id": "requested-6V1A0278-daaf915f84",
+      "split": "validation",
+      "capture_id": "4e63674a1877aefb76fc113f",
+      "alternative_render_of": null,
+      "leakage_group": "Canon EOS R6 Mark III|2026-08-23",
+      "camera": "Canon EOS R6 Mark III",
+      "category_parent": "animal",
+      "detection_eligible": false,
+      "audit": {
+        "size": [
+          4639,
+          6959
+        ],
+        "mask_pixels": {
+          "background": 28068886,
+          "uncertain": 0,
+          "foreground": 4213915
+        },
+        "labels": [
+          0,
+          255
+        ],
+        "bbox_matches": true,
+        "prompts_consistent": true,
+        "mask_sha256_matches": true
+      }
+    },
+    {
+      "object_id": "2f1e3fba01a44e84a9c0bdd11021b3d7",
+      "revision": 2,
+      "category": "rock",
+      "name": "Rocher derriÃ¨re le chien",
+      "extent": "Parties visibles uniquement ; proposition IA Ã  relire, sans reconstruction des parties cachÃ©es.",
+      "truth": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\eefef4d5eac4498d89f1f5773edeca86\\mask.png",
+      "truth_sha256": "a937652caf2aa78b2c76ace4a6d953420741c3cb8d025951275ca5441e6c88bb",
+      "source_sha256": "daaf915f84e848046ec44e1b73a42e6d148d482c3817c0cb68aaa2dfeeb804cc",
+      "oriented_size": [
+        4639,
+        6959
+      ],
+      "bbox_xyxy_exclusive": [
+        0,
+        0,
+        4619,
+        3742
+      ],
+      "mask_pixels": {
+        "background": 21031251,
+        "uncertain": 0,
+        "foreground": 11251550
+      },
+      "seed": {
+        "review_id": "88f65d17404e4a9d81811927c4c74f85",
+        "review_sha256": "a4abb9f6aacac2844295eb3823b05c307125ad8728e670a39c9253ee7610334d",
+        "prediction_sha256": "d9edb87e520e79825240507490eff51a7ca991bc04e48f646f4da7b5b87825c8",
+        "model_sha256": "7402e0d864fa82708a20fbd15bc84245c2f26dff0eb43a4b5b93452deb34be69",
+        "seed_analysis_size": [
+          683,
+          1024
+        ],
+        "upsampled_not_full_resolution_truth": true,
+        "ai_preparation": {
+          "actor": "Codex",
+          "human_verified": false,
+          "semantic_detector_used": false,
+          "method": "sam",
+          "name": "Rocher derriÃ¨re le chien",
+          "proposed_category": "rock",
+          "extent": "Parties visibles uniquement ; proposition IA Ã  relire, sans reconstruction des parties cachÃ©es.",
+          "guidance": {
+            "name": "Rocher derriÃ¨re le chien",
+            "category": "rock",
+            "method": "sam",
+            "points": [
+              [
+                0.3,
+                0.2
+              ],
+              [
+                0.72,
+                0.18
+              ]
+            ],
+            "labels": [
+              1,
+              1
+            ],
+            "box": [
+              0,
+              0,
+              0.9999,
+              0.6
+            ],
+            "subtract": [
+              "Chien 1"
+            ],
+            "extent": "Parties visibles uniquement ; proposition IA Ã  relire, sans reconstruction des parties cachÃ©es.",
+            "max_fraction": 0.95
+          },
+          "subtracted_object_names": [
+            "Chien 1"
+          ],
+          "notes": [
+            "Laisse hors du chien Ã  exclure de son masque.",
+            "Pas de ciel, mer, arbre ou fleur nettement identifiable dans ce cadrage.",
+            "Rocher : dÃ©coupage en deux faces proposÃ©, identitÃ© physique Ã  confirmer."
+          ],
+          "source_plan_sha256": "8f69d34edf87dbc269fc7c69c4bbf147e4c7badf3f4fb8c1072158d335a99a0d",
+          "boundary_resolution_warning": "Mask inferred/drawn at <=1024 pixels; original-definition contours need human review"
+        }
+      },
+      "reviewer": "victor",
+      "points": [
+        [
+          0.3,
+          0.2
+        ],
+        [
+          0.72,
+          0.18
+        ],
+        [
+          0.24671479990628928,
+          0.34187791494225134
+        ]
+      ],
+      "labels": [
+        1,
+        1,
+        1
+      ],
+      "image": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\requested-sources\\6V1A0278.png",
+      "case_id": "requested-6V1A0278-daaf915f84",
+      "split": "validation",
+      "capture_id": "4e63674a1877aefb76fc113f",
+      "alternative_render_of": null,
+      "leakage_group": "Canon EOS R6 Mark III|2026-08-23",
+      "camera": "Canon EOS R6 Mark III",
+      "category_parent": null,
+      "detection_eligible": false,
+      "audit": {
+        "size": [
+          4639,
+          6959
+        ],
+        "mask_pixels": {
+          "background": 21031251,
+          "uncertain": 0,
+          "foreground": 11251550
+        },
+        "labels": [
+          0,
+          255
+        ],
+        "bbox_matches": true,
+        "prompts_consistent": true,
+        "mask_sha256_matches": true
+      }
+    },
+    {
+      "object_id": "4f94db7a12a54b8898ff13effd14c791",
+      "revision": 2,
+      "category": "person",
+      "name": "Personne 1",
+      "extent": "Personne visible individuellement, cheveux, vÃªtements et chaussons compris. Ã‰quipement portÃ© inclus provisoirement ; aucune partie cachÃ©e reconstruite.",
+      "truth": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\52814ad5739e496fa206f11e2f10e89d\\mask.png",
+      "truth_sha256": "6d8c13ef307b243fb0d3c1f24e4059ee2da3ab1620fb4645b595959f0aca5e1e",
+      "source_sha256": "f9acf20e9e816debc9b4bcdf3a8a1e14d0d8012d93f34b01f2f997c277ce12f9",
+      "oriented_size": [
+        4639,
+        6959
+      ],
+      "bbox_xyxy_exclusive": [
+        367,
+        3350,
+        3654,
+        6130
+      ],
+      "mask_pixels": {
+        "background": 28009402,
+        "uncertain": 0,
+        "foreground": 4273399
+      },
+      "seed": {
+        "review_id": "14c77aa27d054fd3b8fbeee5ff4adc4a",
+        "review_sha256": "e536c4b5b57742781bbdced11f116d1d5741608d82820c96f1346d6742db7051",
+        "prediction_sha256": "4d712b99cdf08a49736959436f02ea38f7db467f6facc2a4ad9bd726eb3a6e48",
+        "model_sha256": "7402e0d864fa82708a20fbd15bc84245c2f26dff0eb43a4b5b93452deb34be69",
+        "seed_analysis_size": [
+          683,
+          1024
+        ],
+        "upsampled_not_full_resolution_truth": true,
+        "ai_preparation": {
+          "actor": "Codex",
+          "human_verified": false,
+          "semantic_detector_used": false,
+          "method": "sam",
+          "name": "Personne 1",
+          "proposed_category": "person",
+          "extent": "Personne visible individuellement, cheveux, vÃªtements et chaussons compris. Ã‰quipement portÃ© inclus provisoirement ; aucune partie cachÃ©e reconstruite.",
+          "guidance": {
+            "name": "Personne 1",
+            "category": "person",
+            "method": "sam",
+            "points": [
+              [
+                0.68,
+                0.77
+              ],
+              [
+                0.52,
+                0.8
+              ],
+              [
+                0.36,
+                0.6
+              ],
+              [
+                0.55,
+                0.63
+              ],
+              [
+                0.24,
+                0.7
+              ]
+            ],
+            "labels": [
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "box": [
+              0.06,
+              0.475,
+              0.82,
+              0.88
+            ],
+            "subtract": [],
+            "extent": "Personne visible individuellement, cheveux, vÃªtements et chaussons compris. Ã‰quipement portÃ© inclus provisoirement ; aucune partie cachÃ©e reconstruite.",
+            "max_fraction": 0.7
+          },
+          "subtracted_object_names": [],
+          "notes": [
+            "Cheveux, doigts et chaussons Ã  contrÃ´ler au contact du rocher.",
+            "Pas de chien, arbre ou fleur distinct observÃ© dans ce premier cadrage.",
+            "Roche : proposition de rÃ©gion visible, pas inventaire de chaque fissure ou bloc.",
+            "Les crash-pads extÃ©rieurs ne sont pas assimilÃ©s Ã  la roche ; dÃ©bordements Ã  vÃ©rifier."
+          ],
+          "source_plan_sha256": "8f69d34edf87dbc269fc7c69c4bbf147e4c7badf3f4fb8c1072158d335a99a0d",
+          "boundary_resolution_warning": "Mask inferred/drawn at <=1024 pixels; original-definition contours need human review"
+        }
+      },
+      "reviewer": "victor",
+      "points": [
+        [
+          0.68,
+          0.77
+        ],
+        [
+          0.52,
+          0.8
+        ],
+        [
+          0.36,
+          0.6
+        ],
+        [
+          0.55,
+          0.63
+        ],
+        [
+          0.24,
+          0.7
+        ]
+      ],
+      "labels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "image": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\requested-sources\\6V1A0435.png",
+      "case_id": "requested-6V1A0435-f9acf20e9e",
+      "split": "validation",
+      "capture_id": "77ad9056d3c6f68b159601cf",
+      "alternative_render_of": null,
+      "leakage_group": "Canon EOS R6 Mark III|2026-08-23",
+      "camera": "Canon EOS R6 Mark III",
+      "category_parent": null,
+      "detection_eligible": false,
+      "audit": {
+        "size": [
+          4639,
+          6959
+        ],
+        "mask_pixels": {
+          "background": 28009402,
+          "uncertain": 0,
+          "foreground": 4273399
+        },
+        "labels": [
+          0,
+          255
+        ],
+        "bbox_matches": true,
+        "prompts_consistent": true,
+        "mask_sha256_matches": true
+      }
+    },
+    {
+      "object_id": "5fea99a528144d0fb14f1c0bf89a4ce7",
+      "revision": 1,
+      "category": "unclassified",
+      "name": "crash-pad",
+      "extent": "crash-pad bleu",
+      "truth": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\9fb79ad01e9a4a27b84b7b6315dc4772\\mask.png",
+      "truth_sha256": "0657f59fab0476db14864faa30f459b9a36f218a18a3ee9e7bae50d246939f3f",
+      "source_sha256": "f9acf20e9e816debc9b4bcdf3a8a1e14d0d8012d93f34b01f2f997c277ce12f9",
+      "oriented_size": [
+        4639,
+        6959
+      ],
+      "bbox_xyxy_exclusive": [
+        2509,
+        5831,
+        4639,
+        6959
+      ],
+      "mask_pixels": {
+        "background": 31019729,
+        "uncertain": 0,
+        "foreground": 1263072
+      },
+      "seed": null,
+      "reviewer": "victor",
+      "points": [
+        [
+          0.833545532341216,
+          0.8909171861086376
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "image": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\requested-sources\\6V1A0435.png",
+      "case_id": "requested-6V1A0435-f9acf20e9e",
+      "split": "validation",
+      "capture_id": "77ad9056d3c6f68b159601cf",
+      "alternative_render_of": null,
+      "leakage_group": "Canon EOS R6 Mark III|2026-08-23",
+      "camera": "Canon EOS R6 Mark III",
+      "category_parent": null,
+      "detection_eligible": false,
+      "audit": {
+        "size": [
+          4639,
+          6959
+        ],
+        "mask_pixels": {
+          "background": 31019729,
+          "uncertain": 0,
+          "foreground": 1263072
+        },
+        "labels": [
+          0,
+          255
+        ],
+        "bbox_matches": true,
+        "prompts_consistent": true,
+        "mask_sha256_matches": true
+      }
+    }
+  ],
+  "errors": [],
+  "user_pixels_modified": false,
+  "training_started": false,
+  "scope": "Technical receipt and visual-review preparation, not semantic acceptance of every planned target",
+  "limits": [
+    "28 reviewed objects on 12 planned photos, one extra background object",
+    "User descriptions differ from initial target plan; intention matching still under review",
+    "Unclassified references are valid for class-agnostic segmentation, not semantic training",
+    "No final-test images opened",
+    "An initial audit assumed mask_pixels was a scalar, failed before mask analysis; corrected to current three-count mapping, two contract tests pass"
+  ]
+}

@@ -1,0 +1,1439 @@
+{
+  "schema_version": 1,
+  "data_version": 1,
+  "campaign_id": "p1-opencv-tones-detail-v001-20261129T173628Z",
+  "measured_at_utc": "2026-11-29T17:36:56.680092+00:00",
+  "analyzer": "tests/audit_opencv_exit.py",
+  "analyzer_version": 1,
+  "protocol": "P1/O6 common recipes",
+  "protocol_version": 1,
+  "reference": {
+    "commit": "67b0ac4",
+    "sha256": "7903e86ed7d98eb36fc1ded4f9f7d5c9d17e097a80eb328c2710cb25b90d833e"
+  },
+  "candidate": {
+    "commit": "7ba4fc2",
+    "sha256": "2b098ad98ce17f9d805b554e1050b90e3e8cedca7460272d26e87d657b0ee660"
+  },
+  "environment": "Ubuntu WSL, GCC 13.3, Qt 6.8.3, LibRaw 0.21.2, reference OpenCV 4.6.0",
+  "calibration_sha256": "c01cd196f9d35141281e8d7852de4e19e9cbacddb4c7ed29bf8196b3676fc30c",
+  "alert_screen": {
+    "p95_dn16": 257,
+    "above_2_255_fraction": 0.01
+  },
+  "limits": [
+    "Screening metrics on encoded sRGB, not perceptual thresholds.",
+    "Differences between the last OpenCV tag and current dev can include other changes.",
+    "Per-case optic execution is read from declarations."
+  ],
+  "results": [
+    {
+      "scene": "IMG_7217.CR2",
+      "expected_camera": "EOS 60D",
+      "state": "neutral",
+      "request": {},
+      "errors": {},
+      "reference": {
+        "dcp_profile": "Canon EOS 60D Camera Neutral",
+        "lcp_profile": "Canon (SIGMA 70-200mm F2.8 DG OS HSM S018) - RAW",
+        "lcp_sha256": "d856486fc4691a9fc2fe010c2eb570dccb0594bd3427f3484f88029d4337c7e7",
+        "raw_normalization": false,
+        "lens_geometry_applied": false,
+        "lens_vignetting_applied": false,
+        "chromatic_aberration_applied": false,
+        "shape": [
+          3464,
+          5202,
+          3
+        ],
+        "qt_version": "6.8.3",
+        "source_sha256": "6efa0f9ea9fd4d3fe2e6a1760d790c33260c5c10efc033737ce8e5e6c1e4d0ee",
+        "pixels_sha256": "8d74e7116e32caf7615d4fffa4a32547afed14b439baa73d487cd47353be401b",
+        "seconds": 3.634481631
+      },
+      "candidate": {
+        "dcp_profile": "Canon EOS 60D Camera Neutral",
+        "lcp_profile": "Canon (SIGMA 70-200mm F2.8 DG OS HSM S018) - RAW",
+        "lcp_sha256": "d856486fc4691a9fc2fe010c2eb570dccb0594bd3427f3484f88029d4337c7e7",
+        "raw_normalization": false,
+        "lens_geometry_applied": false,
+        "lens_vignetting_applied": false,
+        "chromatic_aberration_applied": false,
+        "shape": [
+          3464,
+          5202,
+          3
+        ],
+        "qt_version": "6.8.3",
+        "source_sha256": "6efa0f9ea9fd4d3fe2e6a1760d790c33260c5c10efc033737ce8e5e6c1e4d0ee",
+        "pixels_sha256": "0bcde1ba08804967491b00b13632f49557d2dbca435eb8239c4ce54de2402a04",
+        "seconds": 3.8040509480000004
+      },
+      "encoded_srgb16": {
+        "pixels": 18019728,
+        "mean_signed_dn16": [
+          1.942315666473989e-06,
+          8.87915733245252e-07,
+          -9.989051999009086e-06
+        ],
+        "mae_dn16": [
+          6.098871192728325e-05,
+          1.1875872932155246e-05,
+          4.650458652872008e-05
+        ],
+        "rmse_dn16": [
+          0.027802628302434282,
+          0.00582775915739754,
+          0.025544218024214495
+        ],
+        "p95_max_channel_dn16": 0,
+        "p99_max_channel_dn16": 0,
+        "max_dn16": 26,
+        "identical_fraction": 0.9999915093058008,
+        "above_1_255": 0.0,
+        "above_2_255": 0.0
+      }
+    },
+    {
+      "scene": "IMG_7217.CR2",
+      "expected_camera": "EOS 60D",
+      "state": "shadows",
+      "request": {
+        "feature": "shadows",
+        "value": 50
+      },
+      "errors": {},
+      "reference": {
+        "dcp_profile": "Canon EOS 60D Camera Neutral",
+        "lcp_profile": "Canon (SIGMA 70-200mm F2.8 DG OS HSM S018) - RAW",
+        "lcp_sha256": "d856486fc4691a9fc2fe010c2eb570dccb0594bd3427f3484f88029d4337c7e7",
+        "raw_normalization": false,
+        "lens_geometry_applied": false,
+        "lens_vignetting_applied": false,
+        "chromatic_aberration_applied": false,
+        "shape": [
+          3464,
+          5202,
+          3
+        ],
+        "qt_version": "6.8.3",
+        "source_sha256": "6efa0f9ea9fd4d3fe2e6a1760d790c33260c5c10efc033737ce8e5e6c1e4d0ee",
+        "pixels_sha256": "ea4782f7ef87b1469da110739a25ccc2e6427cee45ff962a7cd75cd8154bfe0c",
+        "seconds": 1.042848997
+      },
+      "candidate": {
+        "dcp_profile": "Canon EOS 60D Camera Neutral",
+        "lcp_profile": "Canon (SIGMA 70-200mm F2.8 DG OS HSM S018) - RAW",
+        "lcp_sha256": "d856486fc4691a9fc2fe010c2eb570dccb0594bd3427f3484f88029d4337c7e7",
+        "raw_normalization": false,
+        "lens_geometry_applied": false,
+        "lens_vignetting_applied": false,
+        "chromatic_aberration_applied": false,
+        "shape": [
+          3464,
+          5202,
+          3
+        ],
+        "qt_version": "6.8.3",
+        "source_sha256": "6efa0f9ea9fd4d3fe2e6a1760d790c33260c5c10efc033737ce8e5e6c1e4d0ee",
+        "pixels_sha256": "f429835a323d694f950a37023f997580e0b3bb2a64da9eeaa8a9b2b6ff9b6c6e",
+        "seconds": 0.9195091620000007
+      },
+      "encoded_srgb16": {
+        "pixels": 18019728,
+        "mean_signed_dn16": [
+          1.6648419998348477e-06,
+          4.994525999504543e-07,
+          -1.1043451932237822e-05
+        ],
+        "mae_dn16": [
+          6.503982746021471e-05,
+          1.3263241265350952e-05,
+          5.099965992827417e-05
+        ],
+        "rmse_dn16": [
+          0.03006859150969626,
+          0.006541134411992738,
+          0.028356008026287897
+        ],
+        "p95_max_channel_dn16": 0,
+        "p99_max_channel_dn16": 0,
+        "max_dn16": 30,
+        "identical_fraction": 0.9999915093058008,
+        "above_1_255": 0.0,
+        "above_2_255": 0.0
+      },
+      "adjustment_delta": {
+        "pixels": 18019728,
+        "mean_signed_dn16": [
+          -2.774736666391413e-07,
+          -3.884631332947978e-07,
+          -1.0543999332287369e-06
+        ],
+        "mae_dn16": [
+          5.271999666143685e-06,
+          2.9412208663748976e-06,
+          6.492883799355906e-06
+        ],
+        "rmse_dn16": [
+          0.0030805193391794557,
+          0.0017785386697191069,
+          0.003564869413046244
+        ],
+        "p95_max_channel_dn16": 0,
+        "p99_max_channel_dn16": 0,
+        "max_dn16": 5,
+        "identical_fraction": 0.9999928411794007,
+        "above_1_255": 0.0,
+        "above_2_255": 0.0
+      }
+    },
+    {
+      "scene": "IMG_7217.CR2",
+      "expected_camera": "EOS 60D",
+      "state": "highlights",
+      "request": {
+        "feature": "highlights",
+        "value": -50
+      },
+      "errors": {},
+      "reference": {
+        "dcp_profile": "Canon EOS 60D Camera Neutral",
+        "lcp_profile": "Canon (SIGMA 70-200mm F2.8 DG OS HSM S018) - RAW",
+        "lcp_sha256": "d856486fc4691a9fc2fe010c2eb570dccb0594bd3427f3484f88029d4337c7e7",
+        "raw_normalization": false,
+        "lens_geometry_applied": false,
+        "lens_vignetting_applied": false,
+        "chromatic_aberration_applied": false,
+        "shape": [
+          3464,
+          5202,
+          3
+        ],
+        "qt_version": "6.8.3",
+        "source_sha256": "6efa0f9ea9fd4d3fe2e6a1760d790c33260c5c10efc033737ce8e5e6c1e4d0ee",
+        "pixels_sha256": "e96199977268c6051f3c27e1f42b862072585297249f50ebab73b130d522cd2a",
+        "seconds": 1.0022848970000027
+      },
+      "candidate": {
+        "dcp_profile": "Canon EOS 60D Camera Neutral",
+        "lcp_profile": "Canon (SIGMA 70-200mm F2.8 DG OS HSM S018) - RAW",
+        "lcp_sha256": "d856486fc4691a9fc2fe010c2eb570dccb0594bd3427f3484f88029d4337c7e7",
+        "raw_normalization": false,
+        "lens_geometry_applied": false,
+        "lens_vignetting_applied": false,
+        "chromatic_aberration_applied": false,
+        "shape": [
+          3464,
+          5202,
+          3
+        ],
+        "qt_version": "6.8.3",
+        "source_sha256": "6efa0f9ea9fd4d3fe2e6a1760d790c33260c5c10efc033737ce8e5e6c1e4d0ee",
+        "pixels_sha256": "3c31487ce684f975db4387d79ed986b388fa22b6d806c95b0bd7204ab258c450",
+        "seconds": 0.7877717460000007
+      },
+      "encoded_srgb16": {
+        "pixels": 18019728,
+        "mean_signed_dn16": [
+          1.2208841332122215e-06,
+          2.774736666391413e-07,
+          -6.99233639930636e-06
+        ],
+        "mae_dn16": [
+          4.961229159507846e-05,
+          1.0599494065615197e-05,
+          3.57386082631214e-05
+        ],
+        "rmse_dn16": [
+          0.02311740214528843,
+          0.005144996384583188,
+          0.019983495715891454
+        ],
+        "p95_max_channel_dn16": 0,
+        "p99_max_channel_dn16": 0,
+        "max_dn16": 22,
+        "identical_fraction": 0.9999912873268675,
+        "above_1_255": 0.0,
+        "above_2_255": 0.0
+      },
+      "adjustment_delta": {
+        "pixels": 18019728,
+        "mean_signed_dn16": [
+          -7.214315332617673e-07,
+          -6.104420666061108e-07,
+          2.9967155997027256e-06
+        ],
+        "mae_dn16": [
+          1.2153346598794387e-05,
+          3.3851787329975237e-06,
+          1.3318735998678781e-05
+        ],
+        "rmse_dn16": [
+          0.005418183637569065,
+          0.0018398855217098492,
+          0.006646337918655001
+        ],
+        "p95_max_channel_dn16": 0,
+        "p99_max_channel_dn16": 0,
+        "max_dn16": 8,
+        "identical_fraction": 0.9999913983163342,
+        "above_1_255": 0.0,
+        "above_2_255": 0.0
+      }
+    },
+    {
+      "scene": "IMG_7217.CR2",
+      "expected_camera": "EOS 60D",
+      "state": "sharpness",
+      "request": {
+        "sharpening": {
+          "amount": 60,
+          "radius": 1.5,
+          "masking": 35
+        }
+      },
+      "errors": {},
+      "reference": {
+        "dcp_profile": "Canon EOS 60D Camera Neutral",
+        "lcp_profile": "Canon (SIGMA 70-200mm F2.8 DG OS HSM S018) - RAW",
+        "lcp_sha256": "d856486fc4691a9fc2fe010c2eb570dccb0594bd3427f3484f88029d4337c7e7",
+        "raw_normalization": false,
+        "lens_geometry_applied": false,
+        "lens_vignetting_applied": false,
+        "chromatic_aberration_applied": false,
+        "shape": [
+          3464,
+          5202,
+          3
+        ],
+        "qt_version": "6.8.3",
+        "source_sha256": "6efa0f9ea9fd4d3fe2e6a1760d790c33260c5c10efc033737ce8e5e6c1e4d0ee",
+        "pixels_sha256": "5071b6f7e5cff708a1ef232cff273238b1603e24d90aec15f183314abe8d7567",
+        "seconds": 1.1819709230000015
+      },
+      "candidate": {
+        "dcp_profile": "Canon EOS 60D Camera Neutral",
+        "lcp_profile": "Canon (SIGMA 70-200mm F2.8 DG OS HSM S018) - RAW",
+        "lcp_sha256": "d856486fc4691a9fc2fe010c2eb570dccb0594bd3427f3484f88029d4337c7e7",
+        "raw_normalization": false,
+        "lens_geometry_applied": false,
+        "lens_vignetting_applied": false,
+        "chromatic_aberration_applied": false,
+        "shape": [
+          3464,
+          5202,
+          3
+        ],
+        "qt_version": "6.8.3",
+        "source_sha256": "6efa0f9ea9fd4d3fe2e6a1760d790c33260c5c10efc033737ce8e5e6c1e4d0ee",
+        "pixels_sha256": "ed66e3a80bebd6acc81663dd41ca733b2edf9fef79d93100176b7be85a2ce631",
+        "seconds": 0.8131430760000029
+      },
+      "encoded_srgb16": {
+        "pixels": 18019728,
+        "mean_signed_dn16": [
+          1.6648419998348477e-06,
+          8.87915733245252e-07,
+          -9.54509413238646e-06
+        ],
+        "mae_dn16": [
+          9.567292025717591e-05,
+          3.3518818930008265e-05,
+          6.903544825981835e-05
+        ],
+        "rmse_dn16": [
+          0.0290166520131081,
+          0.007359542086839397,
+          0.026062531264875594
+        ],
+        "p95_max_channel_dn16": 0,
+        "p99_max_channel_dn16": 0,
+        "max_dn16": 26,
+        "identical_fraction": 0.9999155370158751,
+        "above_1_255": 0.0,
+        "above_2_255": 0.0
+      },
+      "adjustment_delta": {
+        "pixels": 18019728,
+        "mean_signed_dn16": [
+          -2.774736666391413e-07,
+          0.0,
+          4.43957866622626e-07
+        ],
+        "mae_dn16": [
+          3.501717672985963e-05,
+          2.419570373093312e-05,
+          2.3085809064376554e-05
+        ],
+        "rmse_dn16": [
+          0.006192484213102955,
+          0.005008354965872364,
+          0.004850749110292056
+        ],
+        "p95_max_channel_dn16": 0,
+        "p99_max_channel_dn16": 0,
+        "max_dn16": 5,
+        "identical_fraction": 0.9999214749523411,
+        "above_1_255": 0.0,
+        "above_2_255": 0.0
+      }
+    },
+    {
+      "scene": "_MG_7597.CR2",
+      "expected_camera": "EOS 60D",
+      "state": "neutral",
+      "request": {},
+      "errors": {},
+      "reference": {
+        "dcp_profile": "Canon EOS 60D Camera Neutral",
+        "lcp_profile": "Canon (SIGMA 70-200mm F2.8 DG OS HSM S018) - RAW",
+        "lcp_sha256": "d856486fc4691a9fc2fe010c2eb570dccb0594bd3427f3484f88029d4337c7e7",
+        "raw_normalization": false,
+        "lens_geometry_applied": false,
+        "lens_vignetting_applied": false,
+        "chromatic_aberration_applied": false,
+        "shape": [
+          3464,
+          5202,
+          3
+        ],
+        "qt_version": "6.8.3",
+        "source_sha256": "9a566271402efa3c393c5fff4e893d7c69f219d96d6f5a15546b8460e9b89a35",
+        "pixels_sha256": "59bee1665ba9abc14add2ef05e8c82eb46e884e0cd1377f46161516b7804713f",
+        "seconds": 4.6530718570000005
+      },
+      "candidate": {
+        "dcp_profile": "Canon EOS 60D Camera Neutral",
+        "lcp_profile": "Canon (SIGMA 70-200mm F2.8 DG OS HSM S018) - RAW",
+        "lcp_sha256": "d856486fc4691a9fc2fe010c2eb570dccb0594bd3427f3484f88029d4337c7e7",
+        "raw_normalization": false,
+        "lens_geometry_applied": false,
+        "lens_vignetting_applied": false,
+        "chromatic_aberration_applied": false,
+        "shape": [
+          3464,
+          5202,
+          3
+        ],
+        "qt_version": "6.8.3",
+        "source_sha256": "9a566271402efa3c393c5fff4e893d7c69f219d96d6f5a15546b8460e9b89a35",
+        "pixels_sha256": "3ce3d17975432d1f4db1d694d2f59bf456ee1afb12e5cbd6a9d9058daf296f2e",
+        "seconds": 4.037290650999999
+      },
+      "encoded_srgb16": {
+        "pixels": 18019728,
+        "mean_signed_dn16": [
+          4.883536532848886e-06,
+          -8.87915733245252e-07,
+          1.4428630665235346e-06
+        ],
+        "mae_dn16": [
+          0.00010111140412330309,
+          1.7758314664905042e-05,
+          7.747064772564824e-05
+        ],
+        "rmse_dn16": [
+          0.018572971285332363,
+          0.004555768899385456,
+          0.016108798001121156
+        ],
+        "p95_max_channel_dn16": 0,
+        "p99_max_channel_dn16": 0,
+        "max_dn16": 8,
+        "identical_fraction": 0.9999297991623403,
+        "above_1_255": 0.0,
+        "above_2_255": 0.0
+      }
+    },
+    {
+      "scene": "_MG_7597.CR2",
+      "expected_camera": "EOS 60D",
+      "state": "shadows",
+      "request": {
+        "feature": "shadows",
+        "value": 50
+      },
+      "errors": {},
+      "reference": {
+        "dcp_profile": "Canon EOS 60D Camera Neutral",
+        "lcp_profile": "Canon (SIGMA 70-200mm F2.8 DG OS HSM S018) - RAW",
+        "lcp_sha256": "d856486fc4691a9fc2fe010c2eb570dccb0594bd3427f3484f88029d4337c7e7",
+        "raw_normalization": false,
+        "lens_geometry_applied": false,
+        "lens_vignetting_applied": false,
+        "chromatic_aberration_applied": false,
+        "shape": [
+          3464,
+          5202,
+          3
+        ],
+        "qt_version": "6.8.3",
+        "source_sha256": "9a566271402efa3c393c5fff4e893d7c69f219d96d6f5a15546b8460e9b89a35",
+        "pixels_sha256": "18167ecbbdf3da8623662cdbe0420c8bd05217a63ca583717f158560eed01987",
+        "seconds": 1.213194786999999
+      },
+      "candidate": {
+        "dcp_profile": "Canon EOS 60D Camera Neutral",
+        "lcp_profile": "Canon (SIGMA 70-200mm F2.8 DG OS HSM S018) - RAW",
+        "lcp_sha256": "d856486fc4691a9fc2fe010c2eb570dccb0594bd3427f3484f88029d4337c7e7",
+        "raw_normalization": false,
+        "lens_geometry_applied": false,
+        "lens_vignetting_applied": false,
+        "chromatic_aberration_applied": false,
+        "shape": [
+          3464,
+          5202,
+          3
+        ],
+        "qt_version": "6.8.3",
+        "source_sha256": "9a566271402efa3c393c5fff4e893d7c69f219d96d6f5a15546b8460e9b89a35",
+        "pixels_sha256": "28008dc7caec520c436619c7e731b1e6341079300e7354bfbc875b3756ef576c",
+        "seconds": 0.9287062209999988
+      },
+      "encoded_srgb16": {
+        "pixels": 18019728,
+        "mean_signed_dn16": [
+          4.3840839328984324e-06,
+          -1.0543999332287369e-06,
+          1.0543999332287369e-06
+        ],
+        "mae_dn16": [
+          0.00010371965658971101,
+          2.0477556597968626e-05,
+          8.085582645864577e-05
+        ],
+        "rmse_dn16": [
+          0.019315566058570207,
+          0.004833557978447729,
+          0.017096513107580487
+        ],
+        "p95_max_channel_dn16": 0,
+        "p99_max_channel_dn16": 0,
+        "max_dn16": 9,
+        "identical_fraction": 0.9999278568466738,
+        "above_1_255": 0.0,
+        "above_2_255": 0.0
+      },
+      "adjustment_delta": {
+        "pixels": 18019728,
+        "mean_signed_dn16": [
+          -4.994525999504543e-07,
+          -1.6648419998348477e-07,
+          -3.884631332947978e-07
+        ],
+        "mae_dn16": [
+          3.235342953012387e-05,
+          1.8590735664822466e-05,
+          2.824681926386458e-05
+        ],
+        "rmse_dn16": [
+          0.005697755610482037,
+          0.004311697538652551,
+          0.005335616009157321
+        ],
+        "p95_max_channel_dn16": 0,
+        "p99_max_channel_dn16": 0,
+        "max_dn16": 2,
+        "identical_fraction": 0.9999394552459393,
+        "above_1_255": 0.0,
+        "above_2_255": 0.0
+      }
+    },
+    {
+      "scene": "_MG_7597.CR2",
+      "expected_camera": "EOS 60D",
+      "state": "highlights",
+      "request": {
+        "feature": "highlights",
+        "value": -50
+      },
+      "errors": {},
+      "reference": {
+        "dcp_profile": "Canon EOS 60D Camera Neutral",
+        "lcp_profile": "Canon (SIGMA 70-200mm F2.8 DG OS HSM S018) - RAW",
+        "lcp_sha256": "d856486fc4691a9fc2fe010c2eb570dccb0594bd3427f3484f88029d4337c7e7",
+        "raw_normalization": false,
+        "lens_geometry_applied": false,
+        "lens_vignetting_applied": false,
+        "chromatic_aberration_applied": false,
+        "shape": [
+          3464,
+          5202,
+          3
+        ],
+        "qt_version": "6.8.3",
+        "source_sha256": "9a566271402efa3c393c5fff4e893d7c69f219d96d6f5a15546b8460e9b89a35",
+        "pixels_sha256": "f8473fedf266c90b8c58cabafefeb012aa1cf8cffe7d3282b24d7bfc72efce24",
+        "seconds": 1.0104667350000014
+      },
+      "candidate": {
+        "dcp_profile": "Canon EOS 60D Camera Neutral",
+        "lcp_profile": "Canon (SIGMA 70-200mm F2.8 DG OS HSM S018) - RAW",
+        "lcp_sha256": "d856486fc4691a9fc2fe010c2eb570dccb0594bd3427f3484f88029d4337c7e7",
+        "raw_normalization": false,
+        "lens_geometry_applied": false,
+        "lens_vignetting_applied": false,
+        "chromatic_aberration_applied": false,
+        "shape": [
+          3464,
+          5202,
+          3
+        ],
+        "qt_version": "6.8.3",
+        "source_sha256": "9a566271402efa3c393c5fff4e893d7c69f219d96d6f5a15546b8460e9b89a35",
+        "pixels_sha256": "ba5e17a6f9b266493f11db34fa65ca3046f8b0ec80c3a449748a24aa7792acd0",
+        "seconds": 0.825286865999999
+      },
+      "encoded_srgb16": {
+        "pixels": 18019728,
+        "mean_signed_dn16": [
+          6.659367999339391e-06,
+          9.434104665730804e-07,
+          0.0
+        ],
+        "mae_dn16": [
+          0.00010322020398976055,
+          1.7702819931577215e-05,
+          7.924647919213875e-05
+        ],
+        "rmse_dn16": [
+          0.01854606042171435,
+          0.004561855433695329,
+          0.016191266789249713
+        ],
+        "p95_max_channel_dn16": 0,
+        "p99_max_channel_dn16": 0,
+        "max_dn16": 9,
+        "identical_fraction": 0.9999259700257407,
+        "above_1_255": 0.0,
+        "above_2_255": 0.0
+      },
+      "adjustment_delta": {
+        "pixels": 18019728,
+        "mean_signed_dn16": [
+          1.775831466490504e-06,
+          1.8313261998183325e-06,
+          -1.4428630665235346e-06
+        ],
+        "mae_dn16": [
+          3.307486106338564e-05,
+          1.781380939823287e-05,
+          2.8746271863815035e-05
+        ],
+        "rmse_dn16": [
+          0.005751074774630012,
+          0.004220640875297598,
+          0.005361554985618914
+        ],
+        "p95_max_channel_dn16": 0,
+        "p99_max_channel_dn16": 0,
+        "max_dn16": 1,
+        "identical_fraction": 0.9999386228249394,
+        "above_1_255": 0.0,
+        "above_2_255": 0.0
+      }
+    },
+    {
+      "scene": "_MG_7597.CR2",
+      "expected_camera": "EOS 60D",
+      "state": "sharpness",
+      "request": {
+        "sharpening": {
+          "amount": 60,
+          "radius": 1.5,
+          "masking": 35
+        }
+      },
+      "errors": {},
+      "reference": {
+        "dcp_profile": "Canon EOS 60D Camera Neutral",
+        "lcp_profile": "Canon (SIGMA 70-200mm F2.8 DG OS HSM S018) - RAW",
+        "lcp_sha256": "d856486fc4691a9fc2fe010c2eb570dccb0594bd3427f3484f88029d4337c7e7",
+        "raw_normalization": false,
+        "lens_geometry_applied": false,
+        "lens_vignetting_applied": false,
+        "chromatic_aberration_applied": false,
+        "shape": [
+          3464,
+          5202,
+          3
+        ],
+        "qt_version": "6.8.3",
+        "source_sha256": "9a566271402efa3c393c5fff4e893d7c69f219d96d6f5a15546b8460e9b89a35",
+        "pixels_sha256": "dc11143675cac6633abbb90c3f953560adc2010c888ff3fb0103c27cd2566376",
+        "seconds": 1.0952734549999974
+      },
+      "candidate": {
+        "dcp_profile": "Canon EOS 60D Camera Neutral",
+        "lcp_profile": "Canon (SIGMA 70-200mm F2.8 DG OS HSM S018) - RAW",
+        "lcp_sha256": "d856486fc4691a9fc2fe010c2eb570dccb0594bd3427f3484f88029d4337c7e7",
+        "raw_normalization": false,
+        "lens_geometry_applied": false,
+        "lens_vignetting_applied": false,
+        "chromatic_aberration_applied": false,
+        "shape": [
+          3464,
+          5202,
+          3
+        ],
+        "qt_version": "6.8.3",
+        "source_sha256": "9a566271402efa3c393c5fff4e893d7c69f219d96d6f5a15546b8460e9b89a35",
+        "pixels_sha256": "eb48f92a3f1ca2275e5a02f7e0922d5fd8d2e0c6885b8e876e8d1e9f73d3d708",
+        "seconds": 0.8106242539999968
+      },
+      "encoded_srgb16": {
+        "pixels": 18019728,
+        "mean_signed_dn16": [
+          1.5538525331791912e-06,
+          -5.327494399471513e-06,
+          2.3307787997687866e-06
+        ],
+        "mae_dn16": [
+          0.00034950583049866236,
+          0.00023396579571012392,
+          0.0002739220037061603
+        ],
+        "rmse_dn16": [
+          0.02453808991358,
+          0.01542599807175301,
+          0.02135546109284678
+        ],
+        "p95_max_channel_dn16": 0,
+        "p99_max_channel_dn16": 0,
+        "max_dn16": 8,
+        "identical_fraction": 0.9992744063617387,
+        "above_1_255": 0.0,
+        "above_2_255": 0.0
+      },
+      "adjustment_delta": {
+        "pixels": 18019728,
+        "mean_signed_dn16": [
+          -3.3296839996696953e-06,
+          -4.4395786662262604e-06,
+          8.87915733245252e-07
+        ],
+        "mae_dn16": [
+          0.0002516131209083733,
+          0.00021987013344485556,
+          0.0001997810399801817
+        ],
+        "rmse_dn16": [
+          0.0158658157803193,
+          0.014842981213741334,
+          0.014134392098006257
+        ],
+        "p95_max_channel_dn16": 0,
+        "p99_max_channel_dn16": 0,
+        "max_dn16": 2,
+        "identical_fraction": 0.9993356170525992,
+        "above_1_255": 0.0,
+        "above_2_255": 0.0
+      }
+    },
+    {
+      "scene": "6V1A0032.CR3",
+      "expected_camera": "EOS R6 Mark III",
+      "state": "neutral",
+      "request": {},
+      "errors": {},
+      "reference": {
+        "dcp_profile": "Canon EOS R6 Mark III Camera Neutral",
+        "lcp_profile": "Canon (Canon RF 24-105mm F2.8 L IS USM Z) - RAW",
+        "lcp_sha256": "31113b856ac473b71b549dd85d93ce14217d5207c1136df3601e46036355243d",
+        "raw_normalization": false,
+        "lens_geometry_applied": false,
+        "lens_vignetting_applied": false,
+        "chromatic_aberration_applied": false,
+        "shape": [
+          6959,
+          4639,
+          3
+        ],
+        "qt_version": "6.8.3",
+        "source_sha256": "f32a27f60fff34a35215b18be688c2300e371ce27c5e4977cb70567a9e6e702d",
+        "pixels_sha256": "2870f984972d73c0e71af2419616294b851fc2168c740135f74360def350a69a",
+        "seconds": 5.563917363000002
+      },
+      "candidate": {
+        "dcp_profile": "Canon EOS R6 Mark III Camera Neutral",
+        "lcp_profile": "Canon (Canon RF 24-105mm F2.8 L IS USM Z) - RAW",
+        "lcp_sha256": "31113b856ac473b71b549dd85d93ce14217d5207c1136df3601e46036355243d",
+        "raw_normalization": false,
+        "lens_geometry_applied": false,
+        "lens_vignetting_applied": false,
+        "chromatic_aberration_applied": false,
+        "shape": [
+          6959,
+          4639,
+          3
+        ],
+        "qt_version": "6.8.3",
+        "source_sha256": "f32a27f60fff34a35215b18be688c2300e371ce27c5e4977cb70567a9e6e702d",
+        "pixels_sha256": "e4fbf2d450a118ab76c0220bae30583e93aa710a81d265312c41394025f7c77e",
+        "seconds": 4.958448889000003
+      },
+      "encoded_srgb16": {
+        "pixels": 32282801,
+        "mean_signed_dn16": [
+          -2.4161472234085265e-06,
+          1.1770973652503078e-06,
+          -4.64643696809332e-07
+        ],
+        "mae_dn16": [
+          8.921158978739175e-05,
+          2.0010655209255232e-05,
+          4.736268082809791e-05
+        ],
+        "rmse_dn16": [
+          0.019014593043517082,
+          0.004839219184867568,
+          0.012714756397320146
+        ],
+        "p95_max_channel_dn16": 0,
+        "p99_max_channel_dn16": 0,
+        "max_dn16": 12,
+        "identical_fraction": 0.999955239323874,
+        "above_1_255": 0.0,
+        "above_2_255": 0.0
+      }
+    },
+    {
+      "scene": "6V1A0032.CR3",
+      "expected_camera": "EOS R6 Mark III",
+      "state": "shadows",
+      "request": {
+        "feature": "shadows",
+        "value": 50
+      },
+      "errors": {},
+      "reference": {
+        "dcp_profile": "Canon EOS R6 Mark III Camera Neutral",
+        "lcp_profile": "Canon (Canon RF 24-105mm F2.8 L IS USM Z) - RAW",
+        "lcp_sha256": "31113b856ac473b71b549dd85d93ce14217d5207c1136df3601e46036355243d",
+        "raw_normalization": false,
+        "lens_geometry_applied": false,
+        "lens_vignetting_applied": false,
+        "chromatic_aberration_applied": false,
+        "shape": [
+          6959,
+          4639,
+          3
+        ],
+        "qt_version": "6.8.3",
+        "source_sha256": "f32a27f60fff34a35215b18be688c2300e371ce27c5e4977cb70567a9e6e702d",
+        "pixels_sha256": "2e33bd0890f59d98b77e3cb1a725f54adb715acddff18026616f1ac7aa5b5e75",
+        "seconds": 2.2361015790000067
+      },
+      "candidate": {
+        "dcp_profile": "Canon EOS R6 Mark III Camera Neutral",
+        "lcp_profile": "Canon (Canon RF 24-105mm F2.8 L IS USM Z) - RAW",
+        "lcp_sha256": "31113b856ac473b71b549dd85d93ce14217d5207c1136df3601e46036355243d",
+        "raw_normalization": false,
+        "lens_geometry_applied": false,
+        "lens_vignetting_applied": false,
+        "chromatic_aberration_applied": false,
+        "shape": [
+          6959,
+          4639,
+          3
+        ],
+        "qt_version": "6.8.3",
+        "source_sha256": "f32a27f60fff34a35215b18be688c2300e371ce27c5e4977cb70567a9e6e702d",
+        "pixels_sha256": "3d1f115926a8440222d8f47cdc14bbd30864d54eddca5c57544d3444dae7375c",
+        "seconds": 1.7873307069999953
+      },
+      "encoded_srgb16": {
+        "pixels": 32282801,
+        "mean_signed_dn16": [
+          -1.455883583335907e-06,
+          -1.5488123226977734e-07,
+          -1.920527280145239e-06
+        ],
+        "mae_dn16": [
+          9.94027748707431e-05,
+          2.3758781030183845e-05,
+          5.767777089726508e-05
+        ],
+        "rmse_dn16": [
+          0.02288482900956494,
+          0.00589799328312537,
+          0.01829560928696945
+        ],
+        "p95_max_channel_dn16": 0,
+        "p99_max_channel_dn16": 0,
+        "max_dn16": 20,
+        "identical_fraction": 0.9999552083476276,
+        "above_1_255": 0.0,
+        "above_2_255": 0.0
+      },
+      "adjustment_delta": {
+        "pixels": 32282801,
+        "mean_signed_dn16": [
+          9.602636400726195e-07,
+          -1.331978597520085e-06,
+          -1.455883583335907e-06
+        ],
+        "mae_dn16": [
+          2.759983559047432e-05,
+          1.7253769274853195e-05,
+          2.3696828537275932e-05
+        ],
+        "rmse_dn16": [
+          0.007754024398151424,
+          0.004435077958532603,
+          0.008001743648750935
+        ],
+        "p95_max_channel_dn16": 0,
+        "p99_max_channel_dn16": 0,
+        "max_dn16": 9,
+        "identical_fraction": 0.9999642534115921,
+        "above_1_255": 0.0,
+        "above_2_255": 0.0
+      }
+    },
+    {
+      "scene": "6V1A0032.CR3",
+      "expected_camera": "EOS R6 Mark III",
+      "state": "highlights",
+      "request": {
+        "feature": "highlights",
+        "value": -50
+      },
+      "errors": {},
+      "reference": {
+        "dcp_profile": "Canon EOS R6 Mark III Camera Neutral",
+        "lcp_profile": "Canon (Canon RF 24-105mm F2.8 L IS USM Z) - RAW",
+        "lcp_sha256": "31113b856ac473b71b549dd85d93ce14217d5207c1136df3601e46036355243d",
+        "raw_normalization": false,
+        "lens_geometry_applied": false,
+        "lens_vignetting_applied": false,
+        "chromatic_aberration_applied": false,
+        "shape": [
+          6959,
+          4639,
+          3
+        ],
+        "qt_version": "6.8.3",
+        "source_sha256": "f32a27f60fff34a35215b18be688c2300e371ce27c5e4977cb70567a9e6e702d",
+        "pixels_sha256": "cc164e218c2c514c6ceeb75ba5ae4e20df78c98f96d850bf818e84d1a6a062fa",
+        "seconds": 1.9778776760000056
+      },
+      "candidate": {
+        "dcp_profile": "Canon EOS R6 Mark III Camera Neutral",
+        "lcp_profile": "Canon (Canon RF 24-105mm F2.8 L IS USM Z) - RAW",
+        "lcp_sha256": "31113b856ac473b71b549dd85d93ce14217d5207c1136df3601e46036355243d",
+        "raw_normalization": false,
+        "lens_geometry_applied": false,
+        "lens_vignetting_applied": false,
+        "chromatic_aberration_applied": false,
+        "shape": [
+          6959,
+          4639,
+          3
+        ],
+        "qt_version": "6.8.3",
+        "source_sha256": "f32a27f60fff34a35215b18be688c2300e371ce27c5e4977cb70567a9e6e702d",
+        "pixels_sha256": "b91ab28a165c9ccdbf09841469de2445a35a1ea238a7120f8b53b1068708e6a1",
+        "seconds": 1.5370945800000015
+      },
+      "encoded_srgb16": {
+        "pixels": 32282801,
+        "mean_signed_dn16": [
+          -2.5710284556783036e-06,
+          3.097624645395547e-07,
+          -1.3010023510661296e-06
+        ],
+        "mae_dn16": [
+          9.500414787428141e-05,
+          2.118775257450554e-05,
+          4.4791652372419606e-05
+        ],
+        "rmse_dn16": [
+          0.018353928194987733,
+          0.004826400038680435,
+          0.011454928196150134
+        ],
+        "p95_max_channel_dn16": 0,
+        "p99_max_channel_dn16": 0,
+        "max_dn16": 11,
+        "identical_fraction": 0.9999530090341293,
+        "above_1_255": 0.0,
+        "above_2_255": 0.0
+      },
+      "adjustment_delta": {
+        "pixels": 32282801,
+        "mean_signed_dn16": [
+          -1.5488123226977734e-07,
+          -8.673349007107531e-07,
+          -8.363586542567976e-07
+        ],
+        "mae_dn16": [
+          3.348532241672586e-05,
+          1.809012792910999e-05,
+          1.8183056668471858e-05
+        ],
+        "rmse_dn16": [
+          0.006445087004436347,
+          0.004253249102640238,
+          0.004336194368054893
+        ],
+        "p95_max_channel_dn16": 0,
+        "p99_max_channel_dn16": 0,
+        "max_dn16": 3,
+        "identical_fraction": 0.9999588945209557,
+        "above_1_255": 0.0,
+        "above_2_255": 0.0
+      }
+    },
+    {
+      "scene": "6V1A0032.CR3",
+      "expected_camera": "EOS R6 Mark III",
+      "state": "sharpness",
+      "request": {
+        "sharpening": {
+          "amount": 60,
+          "radius": 1.5,
+          "masking": 35
+        }
+      },
+      "errors": {},
+      "reference": {
+        "dcp_profile": "Canon EOS R6 Mark III Camera Neutral",
+        "lcp_profile": "Canon (Canon RF 24-105mm F2.8 L IS USM Z) - RAW",
+        "lcp_sha256": "31113b856ac473b71b549dd85d93ce14217d5207c1136df3601e46036355243d",
+        "raw_normalization": false,
+        "lens_geometry_applied": false,
+        "lens_vignetting_applied": false,
+        "chromatic_aberration_applied": false,
+        "shape": [
+          6959,
+          4639,
+          3
+        ],
+        "qt_version": "6.8.3",
+        "source_sha256": "f32a27f60fff34a35215b18be688c2300e371ce27c5e4977cb70567a9e6e702d",
+        "pixels_sha256": "356d8d41346f8b6b1af08bbdec1127cd1d794054385119d4a4cabed8dcfd10c6",
+        "seconds": 1.9261471010000122
+      },
+      "candidate": {
+        "dcp_profile": "Canon EOS R6 Mark III Camera Neutral",
+        "lcp_profile": "Canon (Canon RF 24-105mm F2.8 L IS USM Z) - RAW",
+        "lcp_sha256": "31113b856ac473b71b549dd85d93ce14217d5207c1136df3601e46036355243d",
+        "raw_normalization": false,
+        "lens_geometry_applied": false,
+        "lens_vignetting_applied": false,
+        "chromatic_aberration_applied": false,
+        "shape": [
+          6959,
+          4639,
+          3
+        ],
+        "qt_version": "6.8.3",
+        "source_sha256": "f32a27f60fff34a35215b18be688c2300e371ce27c5e4977cb70567a9e6e702d",
+        "pixels_sha256": "ce09592a933764f935b7ab7649d08d7aef511d6090163fde48ebaf6b18daafe2",
+        "seconds": 1.326189484000011
+      },
+      "encoded_srgb16": {
+        "pixels": 32282801,
+        "mean_signed_dn16": [
+          -6.535988001784604e-06,
+          1.3629548439740406e-06,
+          5.018151925540785e-06
+        ],
+        "mae_dn16": [
+          0.00022906934252700067,
+          0.0001706171654683867,
+          0.0002203650172734392
+        ],
+        "rmse_dn16": [
+          0.02265355325335697,
+          0.013297082941727401,
+          0.01825832315240008
+        ],
+        "p95_max_channel_dn16": 0,
+        "p99_max_channel_dn16": 0,
+        "max_dn16": 14,
+        "identical_fraction": 0.9994958615889619,
+        "above_1_255": 0.0,
+        "above_2_255": 0.0
+      },
+      "adjustment_delta": {
+        "pixels": 32282801,
+        "mean_signed_dn16": [
+          -4.119840778376077e-06,
+          1.858574787237328e-07,
+          5.4827956223501175e-06
+        ],
+        "mae_dn16": [
+          0.00015460244605169173,
+          0.00016336872379816113,
+          0.00018545478751983137
+        ],
+        "rmse_dn16": [
+          0.012488610847314676,
+          0.012834783934376736,
+          0.013711121023791442
+        ],
+        "p95_max_channel_dn16": 0,
+        "p99_max_channel_dn16": 0,
+        "max_dn16": 7,
+        "identical_fraction": 0.9995127126670328,
+        "above_1_255": 0.0,
+        "above_2_255": 0.0
+      }
+    },
+    {
+      "scene": "6V1A9539.CR3",
+      "expected_camera": "EOS R6 Mark III",
+      "state": "neutral",
+      "request": {},
+      "errors": {},
+      "reference": {
+        "dcp_profile": "Canon EOS R6 Mark III Camera Neutral",
+        "lcp_profile": "Canon (Canon RF 24-105mm F2.8 L IS USM Z) - RAW",
+        "lcp_sha256": "31113b856ac473b71b549dd85d93ce14217d5207c1136df3601e46036355243d",
+        "raw_normalization": false,
+        "lens_geometry_applied": false,
+        "lens_vignetting_applied": false,
+        "chromatic_aberration_applied": false,
+        "shape": [
+          6959,
+          4639,
+          3
+        ],
+        "qt_version": "6.8.3",
+        "source_sha256": "8f97ae28841779db992572f31e4de7482c9bd123eaa4bee79967a6be74d631bf",
+        "pixels_sha256": "7a32ef3eba9a620eba940470d7672f9c954ca63b819f483210063242f76dce89",
+        "seconds": 5.460797469999989
+      },
+      "candidate": {
+        "dcp_profile": "Canon EOS R6 Mark III Camera Neutral",
+        "lcp_profile": "Canon (Canon RF 24-105mm F2.8 L IS USM Z) - RAW",
+        "lcp_sha256": "31113b856ac473b71b549dd85d93ce14217d5207c1136df3601e46036355243d",
+        "raw_normalization": false,
+        "lens_geometry_applied": false,
+        "lens_vignetting_applied": false,
+        "chromatic_aberration_applied": false,
+        "shape": [
+          6959,
+          4639,
+          3
+        ],
+        "qt_version": "6.8.3",
+        "source_sha256": "8f97ae28841779db992572f31e4de7482c9bd123eaa4bee79967a6be74d631bf",
+        "pixels_sha256": "b859e2b6f26f13e164079cf2d28ff007682a2d51f9607e6573416db74e8298d1",
+        "seconds": 4.7477652639999945
+      },
+      "encoded_srgb16": {
+        "pixels": 32282801,
+        "mean_signed_dn16": [
+          2.1683372517768827e-06,
+          -5.575724361711984e-07,
+          -1.0841686258884414e-06
+        ],
+        "mae_dn16": [
+          0.00016900640065278103,
+          3.3578251156087724e-05,
+          0.00010039401475726967
+        ],
+        "rmse_dn16": [
+          0.036564118982312675,
+          0.007213882036923336,
+          0.02540452902275817
+        ],
+        "p95_max_channel_dn16": 0,
+        "p99_max_channel_dn16": 0,
+        "max_dn16": 16,
+        "identical_fraction": 0.9999686210623422,
+        "above_1_255": 0.0,
+        "above_2_255": 0.0
+      }
+    },
+    {
+      "scene": "6V1A9539.CR3",
+      "expected_camera": "EOS R6 Mark III",
+      "state": "shadows",
+      "request": {
+        "feature": "shadows",
+        "value": 50
+      },
+      "errors": {},
+      "reference": {
+        "dcp_profile": "Canon EOS R6 Mark III Camera Neutral",
+        "lcp_profile": "Canon (Canon RF 24-105mm F2.8 L IS USM Z) - RAW",
+        "lcp_sha256": "31113b856ac473b71b549dd85d93ce14217d5207c1136df3601e46036355243d",
+        "raw_normalization": false,
+        "lens_geometry_applied": false,
+        "lens_vignetting_applied": false,
+        "chromatic_aberration_applied": false,
+        "shape": [
+          6959,
+          4639,
+          3
+        ],
+        "qt_version": "6.8.3",
+        "source_sha256": "8f97ae28841779db992572f31e4de7482c9bd123eaa4bee79967a6be74d631bf",
+        "pixels_sha256": "1fd95e0c9f5f493dd2b9f40b5eaa59227f01cc545d626207e339010fa853b437",
+        "seconds": 2.1050914930000033
+      },
+      "candidate": {
+        "dcp_profile": "Canon EOS R6 Mark III Camera Neutral",
+        "lcp_profile": "Canon (Canon RF 24-105mm F2.8 L IS USM Z) - RAW",
+        "lcp_sha256": "31113b856ac473b71b549dd85d93ce14217d5207c1136df3601e46036355243d",
+        "raw_normalization": false,
+        "lens_geometry_applied": false,
+        "lens_vignetting_applied": false,
+        "chromatic_aberration_applied": false,
+        "shape": [
+          6959,
+          4639,
+          3
+        ],
+        "qt_version": "6.8.3",
+        "source_sha256": "8f97ae28841779db992572f31e4de7482c9bd123eaa4bee79967a6be74d631bf",
+        "pixels_sha256": "757722b5ac23027da44281782a14ef96545d5e9bc12fab19d89de1e16f592e0b",
+        "seconds": 1.6993117579999932
+      },
+      "encoded_srgb16": {
+        "pixels": 32282801,
+        "mean_signed_dn16": [
+          1.7036935549675507e-06,
+          -1.2080736117042632e-06,
+          -1.331978597520085e-06
+        ],
+        "mae_dn16": [
+          0.00017659558103400011,
+          3.689270952666096e-05,
+          0.00010454483178209971
+        ],
+        "rmse_dn16": [
+          0.03816943540935453,
+          0.007837467493916239,
+          0.02666221820989064
+        ],
+        "p95_max_channel_dn16": 0,
+        "p99_max_channel_dn16": 0,
+        "max_dn16": 19,
+        "identical_fraction": 0.9999686210623422,
+        "above_1_255": 0.0,
+        "above_2_255": 0.0
+      },
+      "adjustment_delta": {
+        "pixels": 32282801,
+        "mean_signed_dn16": [
+          -4.64643696809332e-07,
+          -6.505011755330648e-07,
+          -2.4780997163164374e-07
+        ],
+        "mae_dn16": [
+          1.2917094771299429e-05,
+          1.1430234941509568e-05,
+          1.3071976003569208e-05
+        ],
+        "rmse_dn16": [
+          0.003745963112957978,
+          0.003399138115364745,
+          0.003683421771509814
+        ],
+        "p95_max_channel_dn16": 0,
+        "p99_max_channel_dn16": 0,
+        "max_dn16": 3,
+        "identical_fraction": 0.9999754977890549,
+        "above_1_255": 0.0,
+        "above_2_255": 0.0
+      }
+    },
+    {
+      "scene": "6V1A9539.CR3",
+      "expected_camera": "EOS R6 Mark III",
+      "state": "highlights",
+      "request": {
+        "feature": "highlights",
+        "value": -50
+      },
+      "errors": {},
+      "reference": {
+        "dcp_profile": "Canon EOS R6 Mark III Camera Neutral",
+        "lcp_profile": "Canon (Canon RF 24-105mm F2.8 L IS USM Z) - RAW",
+        "lcp_sha256": "31113b856ac473b71b549dd85d93ce14217d5207c1136df3601e46036355243d",
+        "raw_normalization": false,
+        "lens_geometry_applied": false,
+        "lens_vignetting_applied": false,
+        "chromatic_aberration_applied": false,
+        "shape": [
+          6959,
+          4639,
+          3
+        ],
+        "qt_version": "6.8.3",
+        "source_sha256": "8f97ae28841779db992572f31e4de7482c9bd123eaa4bee79967a6be74d631bf",
+        "pixels_sha256": "5fdadef7137a6ffe8014ba008c554a487dd69c32a4436ff9604602ad38f60220",
+        "seconds": 2.1421837870000076
+      },
+      "candidate": {
+        "dcp_profile": "Canon EOS R6 Mark III Camera Neutral",
+        "lcp_profile": "Canon (Canon RF 24-105mm F2.8 L IS USM Z) - RAW",
+        "lcp_sha256": "31113b856ac473b71b549dd85d93ce14217d5207c1136df3601e46036355243d",
+        "raw_normalization": false,
+        "lens_geometry_applied": false,
+        "lens_vignetting_applied": false,
+        "chromatic_aberration_applied": false,
+        "shape": [
+          6959,
+          4639,
+          3
+        ],
+        "qt_version": "6.8.3",
+        "source_sha256": "8f97ae28841779db992572f31e4de7482c9bd123eaa4bee79967a6be74d631bf",
+        "pixels_sha256": "c91bb36959bfc7cf777ddad4502a5357d5f6073c2252e736492d9ff2f8bc7e95",
+        "seconds": 1.584036421999997
+      },
+      "encoded_srgb16": {
+        "pixels": 32282801,
+        "mean_signed_dn16": [
+          1.9515035265991942e-06,
+          -5.885486826251539e-07,
+          -1.7966222943294171e-06
+        ],
+        "mae_dn16": [
+          0.00014270756741337283,
+          3.08833177145936e-05,
+          8.276853052496901e-05
+        ],
+        "rmse_dn16": [
+          0.030921574980816283,
+          0.00655469708160768,
+          0.021398384870881488
+        ],
+        "p95_max_channel_dn16": 0,
+        "p99_max_channel_dn16": 0,
+        "max_dn16": 14,
+        "identical_fraction": 0.9999686210623422,
+        "above_1_255": 0.0,
+        "above_2_255": 0.0
+      },
+      "adjustment_delta": {
+        "pixels": 32282801,
+        "mean_signed_dn16": [
+          -2.1683372517768827e-07,
+          -3.097624645395547e-08,
+          -7.124536684409758e-07
+        ],
+        "mae_dn16": [
+          2.9086695420264182e-05,
+          1.0996567491154191e-05,
+          2.165239627131487e-05
+        ],
+        "rmse_dn16": [
+          0.0067134520621290805,
+          0.0033347372425679978,
+          0.00532383935758483
+        ],
+        "p95_max_channel_dn16": 0,
+        "p99_max_channel_dn16": 0,
+        "max_dn16": 3,
+        "identical_fraction": 0.9999702318271577,
+        "above_1_255": 0.0,
+        "above_2_255": 0.0
+      }
+    },
+    {
+      "scene": "6V1A9539.CR3",
+      "expected_camera": "EOS R6 Mark III",
+      "state": "sharpness",
+      "request": {
+        "sharpening": {
+          "amount": 60,
+          "radius": 1.5,
+          "masking": 35
+        }
+      },
+      "errors": {},
+      "reference": {
+        "dcp_profile": "Canon EOS R6 Mark III Camera Neutral",
+        "lcp_profile": "Canon (Canon RF 24-105mm F2.8 L IS USM Z) - RAW",
+        "lcp_sha256": "31113b856ac473b71b549dd85d93ce14217d5207c1136df3601e46036355243d",
+        "raw_normalization": false,
+        "lens_geometry_applied": false,
+        "lens_vignetting_applied": false,
+        "chromatic_aberration_applied": false,
+        "shape": [
+          6959,
+          4639,
+          3
+        ],
+        "qt_version": "6.8.3",
+        "source_sha256": "8f97ae28841779db992572f31e4de7482c9bd123eaa4bee79967a6be74d631bf",
+        "pixels_sha256": "204c96c752f2a54f8fe1f44974f7f2ce35fbf887775e9b68fb75a76ef93523fb",
+        "seconds": 2.297366494000002
+      },
+      "candidate": {
+        "dcp_profile": "Canon EOS R6 Mark III Camera Neutral",
+        "lcp_profile": "Canon (Canon RF 24-105mm F2.8 L IS USM Z) - RAW",
+        "lcp_sha256": "31113b856ac473b71b549dd85d93ce14217d5207c1136df3601e46036355243d",
+        "raw_normalization": false,
+        "lens_geometry_applied": false,
+        "lens_vignetting_applied": false,
+        "chromatic_aberration_applied": false,
+        "shape": [
+          6959,
+          4639,
+          3
+        ],
+        "qt_version": "6.8.3",
+        "source_sha256": "8f97ae28841779db992572f31e4de7482c9bd123eaa4bee79967a6be74d631bf",
+        "pixels_sha256": "582ef4bea3289aa1edd76481af248204e3d35bd9c216d0a529de949f9c67b621",
+        "seconds": 1.397753673000011
+      },
+      "encoded_srgb16": {
+        "pixels": 32282801,
+        "mean_signed_dn16": [
+          -5.603602983520544e-05,
+          -4.3366745035537656e-05,
+          -2.4006591001815487e-05
+        ],
+        "mae_dn16": [
+          0.00043611457382523904,
+          0.00023387066072736378,
+          0.0002473453279348344
+        ],
+        "rmse_dn16": [
+          0.042086989687747156,
+          0.016053733849074162,
+          0.02808686647603972
+        ],
+        "p95_max_channel_dn16": 0,
+        "p99_max_channel_dn16": 0,
+        "max_dn16": 16,
+        "identical_fraction": 0.9993695094796762,
+        "above_1_255": 0.0,
+        "above_2_255": 0.0
+      },
+      "adjustment_delta": {
+        "pixels": 32282801,
+        "mean_signed_dn16": [
+          -5.820436708698232e-05,
+          -4.2809172599366456e-05,
+          -2.2922422375927045e-05
+        ],
+        "mae_dn16": [
+          0.00027218827759090667,
+          0.00021280681313867405,
+          0.00015345632493289537
+        ],
+        "rmse_dn16": [
+          0.017032103453223063,
+          0.014880128011978716,
+          0.012514627524269304
+        ],
+        "p95_max_channel_dn16": 0,
+        "p99_max_channel_dn16": 0,
+        "max_dn16": 6,
+        "identical_fraction": 0.9993876925363446,
+        "above_1_255": 0.0,
+        "above_2_255": 0.0
+      }
+    }
+  ]
+}

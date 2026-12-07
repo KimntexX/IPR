@@ -13,8 +13,34 @@ par un clic. Choisir un libellé rouge, jaune, vert, bleu ou violet ; cliquer
 sur la même couleur retire le libellé. Ces choix de classement ne recolorent
 pas les pixels et ne correspondent pas aux bandes du mélangeur.
 
-Aucun raccourci numérique de notation ou de drapeau n’est déclaré pour
-l’instant. Les commandes se trouvent dans le panneau Informations.
+Les touches \touche{1} à \touche{5} donnent la note, \touche{0} la retire ; le menu
+\emph{Photo} propose les mêmes commandes. Le drapeau et les libellés n’ont pas de
+raccourci : leurs commandes se trouvent dans le panneau Informations.
+
+\section{Historique et instantanés}
+Sous les libellés, le panneau gauche liste les étapes de la photo ouverte, la
+plus récente en haut. Un glissement de curseur ou de roue, un point de courbe
+déplacé, une valeur saisie ou un choix de profil comptent chacun pour une étape.
+Les cent dernières étapes restent enregistrées dans le compagnon de la photo et
+reviennent à sa réouverture.
+
+\emph{Annuler} et \emph{Rétablir} se trouvent dans cette partie et dans le menu
+\emph{Édition}. Cliquer sur une étape y revient ; les étapes plus récentes
+s’affichent atténuées et restent accessibles jusqu’à la prochaine retouche.
+Annuler un changement de profil développe de nouveau la photo.
+
+Pour retirer une retouche du milieu de l’historique, faire un clic droit sur son
+étape et choisir \emph{Supprimer cette étape}, ou appuyer sur \touche{Suppr}
+quand la liste a le focus : l’étape courante est alors retirée. Les étapes
+suivantes sont rejouées sans cette retouche et gardent ce qu’elles ont
+elles-mêmes changé. L’ouverture ne se supprime pas.
+
+Un instantané garde l’état courant sous un nom. Saisir ce nom puis choisir
+\emph{Créer} ; un clic sur l’instantané le restaure en créant une nouvelle étape.
+
+\attention{Une fois enregistré par cette version, un compagnon n’est plus relu
+par une ancienne version d’IPR. Un compagnon écrit par une version plus récente
+s’ouvre en lecture seule.}
 
 \section{Copier et coller les paramètres}
 Sur une image prête, choisir \emph{Édition > Copier les paramètres} ou
@@ -26,9 +52,12 @@ Il reste disponible pendant la session, même après un changement de dossier.
 
 Le collage remplace toutes les retouches, courbes, mélangeur et grading inclus.
 Il conserve le profil, la calibration, l’optique, la balance automatique et le
-classement du destinataire. Température et nuance manuelles sont copiées en
-valeur absolue ; deux boîtiers ne produiront pas nécessairement la même couleur.
-Il n’existe pas encore de sélection des seules familles à coller ni d’annulation.
+classement du destinataire. Si la source est en balance telle quelle,
+le destinataire reprend sa propre balance telle quelle ; une température et
+une nuance personnalisées sont copiées en valeur absolue. Deux boîtiers ne
+produiront pas nécessairement la même couleur.
+Il n’existe pas encore de sélection des seules familles à coller ; un collage
+s’annule comme une autre étape de l’historique.
 \touche{Ctrl + C} et \touche{Ctrl + V} restent disponibles pour les champs texte.
 
 \section{Copier les retouches à plusieurs photos}
@@ -37,7 +66,8 @@ Il n’existe pas encore de sélection des seules familles à coller ni d’annu
 \item Cocher les cases des vignettes destinataires ou utiliser
 \touche{Ctrl + clic}, sans confondre case cochée
 et image ouverte. Le compteur indique le nombre de fichiers sélectionnés.
-\item Cliquer sur \emph{Appliquer à N}. Vérifier le message de résultat.
+\item Faire un clic droit et choisir \emph{Appliquer les réglages de l’image ouverte
+à la sélection}, aussi présent dans le menu \emph{Édition}. Vérifier le message de résultat.
 \item Décocher les fichiers, ou utiliser le bouton de désélection générale.
 \end{enumerate}
 Cette action écrit les retouches dans les compagnons des destinataires.
@@ -50,11 +80,29 @@ d’export multiple. \touche{Ctrl + clic} ajoute ou retire uniquement la vignett
 visée sans ouvrir la photo ; un clic simple l’ouvre sans effacer la sélection.
 La sélection d’une plage par Maj-clic n’est pas implémentée.}
 
+\section{Filtrer le ruban}
+Au-dessus des vignettes, le filtre du ruban montre seulement certaines photos du
+dossier. Cliquer sur une étoile garde les photos d’au moins ce nombre d’étoiles ;
+cliquer de nouveau sur la même étoile retire ce critère. Les pastilles de couleur
+gardent les photos de l’un des libellés choisis : plusieurs couleurs peuvent être
+cochées. Le drapeau garde les photos marquées. Les critères se combinent : au moins
+quatre étoiles \emph{et} un libellé rouge, par exemple.
+
+Le compteur indique alors le nombre de photos montrées sur le total du dossier, et
+la croix placée à sa droite retire le filtre. Les flèches et les touches \touche{Flèche gauche} et
+\touche{Flèche droite} ne parcourent que les photos montrées. La photo ouverte reste affichée même
+si elle ne correspond plus au filtre, par exemple après avoir baissé sa note ; elle
+quitte le ruban quand une autre photo s’ouvre. Le filtre reste actif d’un dossier à
+l’autre pendant la séance et n’est pas conservé à la fermeture d’IPR.
+
+Le filtre lit la note, le libellé et le drapeau enregistrés par IPR à côté de chaque
+photo. Les notes données dans un autre logiciel ou sur le boîtier, et enregistrées dans
+un fichier \texttt{.xmp}, ne sont pas encore lues.
+
 \section{Les badges du ruban}
-Le badge de la vignette ouverte peut rappeler sa note, son drapeau et son
-libellé. L’absence de badge sur les autres vignettes ne signifie pas qu’elles
-ne sont pas notées ou retouchées : ces données ne sont pas encore exposées
-pour toutes les lignes du modèle.
+Le badge de la vignette ouverte rappelle sa note, son drapeau et son libellé.
+Les autres vignettes n’ont pas de badge ; le filtre du ruban permet de retrouver
+les photos notées ou marquées.
 
 \section{Clic droit sur une vignette}
 Le menu vise la vignette sous la souris. Sur une photo différente de celle

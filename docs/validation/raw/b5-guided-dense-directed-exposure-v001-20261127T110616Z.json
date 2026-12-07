@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "result_sha256": "f59283fb515757791ccd5fca7c42a1a74e6becdf7d4dbd0aad83ea4879651fdc",
+  "scope": "extraction, before minibatch sampling",
+  "counts": {
+    "original": {
+      "patches": 408,
+      "remove_pixels": 266527,
+      "add_pixels": 473289,
+      "patches_with_remove": 237,
+      "patches_with_add": 317
+    },
+    "directed": {
+      "patches": 408,
+      "remove_pixels": 275301,
+      "add_pixels": 420957,
+      "patches_with_remove": 258,
+      "patches_with_add": 311
+    }
+  },
+  "reserved_test_opened": false
+}

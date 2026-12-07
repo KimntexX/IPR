@@ -1,0 +1,150 @@
+{
+ "schema_version": 1,
+ "data_version": "v001",
+ "campaign": "ipr-profile-calibration",
+ "created_utc": "2026-12-04T10:44:20+00:00",
+ "method": "Photos taken in the Neutral picture style are paired block by block: the signal of the sensor, as IPR develops it with the camera's LibRaw matrix and no curve, and the embedded JPEG. A 3x3 correction that keeps greys, the contrast and the middle grey of IPR's curve are fitted on three quarters of the photos and judged on the others. The evidence holds no name of photo. Needs numpy, scipy, Pillow and rawpy.",
+ "units": "Oklab chroma x100",
+ "cameras": {
+  "Canon EOS R6 Mark III": {
+   "neutral_photos": 222,
+   "used": 23,
+   "blocks": 6672,
+   "held_out": 5,
+   "pairs_sha256": "99e6f665fa215b589ca964a5fae5b8e55bb87d0536dfde6ca0e6b063a46fae0c",
+   "fitted": {
+    "correction": [
+     [
+      0.7418,
+      0.1218,
+      0.1364
+     ],
+     [
+      -0.0114,
+      0.6999,
+      0.3115
+     ],
+     [
+      -0.0561,
+      -0.0345,
+      1.0906
+     ]
+    ],
+    "contrast": 1.517,
+    "middle_grey": 0.0193
+   },
+   "on_the_fit": {
+    "chroma_gap_median": 0.322,
+    "chroma_gap_p95": 1.344,
+    "saturation_ratio": 0.926,
+    "blue_hue_turn_degrees": 0.5,
+    "exposure_spread_ev": 0.293
+   },
+   "held_out_libraw": {
+    "chroma_gap_median": 1.316,
+    "chroma_gap_p95": 4.356,
+    "saturation_ratio": 1.315,
+    "blue_hue_turn_degrees": 16.2,
+    "exposure_spread_ev": 0.25
+   },
+   "held_out_fitted": {
+    "chroma_gap_median": 0.45,
+    "chroma_gap_p95": 2.95,
+    "saturation_ratio": 0.972,
+    "blue_hue_turn_degrees": -19.0,
+    "exposure_spread_ev": 0.171
+   },
+   "held_out_shipped": {
+    "chroma_gap_median": 0.476,
+    "chroma_gap_p95": 2.937,
+    "saturation_ratio": 0.964,
+    "blue_hue_turn_degrees": -17.7,
+    "exposure_spread_ev": 0.173
+   },
+   "shipped": {
+    "correction": [
+     0.754,
+     0.101,
+     0.145,
+     -0.009,
+     0.694,
+     0.315,
+     -0.07,
+     -0.029,
+     1.099
+    ],
+    "middle_grey": 0.06
+   }
+  },
+  "Canon EOS 60D": {
+   "neutral_photos": 631,
+   "used": 42,
+   "blocks": 10645,
+   "held_out": 10,
+   "pairs_sha256": "5fa035077b1bde3fa067114110a7bb97606d7da4cd6df92b4176682cdce02bd1",
+   "fitted": {
+    "correction": [
+     [
+      0.7573,
+      0.1287,
+      0.1141
+     ],
+     [
+      0.1349,
+      0.6089,
+      0.2562
+     ],
+     [
+      0.037,
+      -0.1149,
+      1.0779
+     ]
+    ],
+    "contrast": 1.571,
+    "middle_grey": 0.0315
+   },
+   "on_the_fit": {
+    "chroma_gap_median": 0.122,
+    "chroma_gap_p95": 0.67,
+    "saturation_ratio": 0.974,
+    "blue_hue_turn_degrees": -4.1,
+    "exposure_spread_ev": 0.342
+   },
+   "held_out_libraw": {
+    "chroma_gap_median": 0.172,
+    "chroma_gap_p95": 2.498,
+    "saturation_ratio": 1.16,
+    "blue_hue_turn_degrees": 25.5,
+    "exposure_spread_ev": 0.244
+   },
+   "held_out_fitted": {
+    "chroma_gap_median": 0.148,
+    "chroma_gap_p95": 0.831,
+    "saturation_ratio": 0.943,
+    "blue_hue_turn_degrees": 2.8,
+    "exposure_spread_ev": 0.243
+   },
+   "held_out_shipped": {
+    "chroma_gap_median": 0.167,
+    "chroma_gap_p95": 0.766,
+    "saturation_ratio": 0.949,
+    "blue_hue_turn_degrees": 0.4,
+    "exposure_spread_ev": 0.236
+   },
+   "shipped": {
+    "correction": [
+     0.688,
+     0.234,
+     0.078,
+     0.094,
+     0.679,
+     0.227,
+     -0.008,
+     -0.002,
+     1.01
+    ],
+    "middle_grey": 0.09
+   }
+  }
+ }
+}

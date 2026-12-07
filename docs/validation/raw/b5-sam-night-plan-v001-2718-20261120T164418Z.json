@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "created_utc": "20261120T164418Z",
+  "checkpoint": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\models\\sam2.1_hiera_tiny.pt",
+  "checkpoint_sha256": "7402e0d864fa82708a20fbd15bc84245c2f26dff0eb43a4b5b93452deb34be69",
+  "train_manifest": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\docs\\validation\\raw\\b5-sam-transfer-train-v002-20261120T164418Z.json",
+  "train_manifest_sha256": "cb3630f8a71ebc2b74e80f5f624555be5509f1bd6b53c51fb9c55595bf8a47c4",
+  "validation_manifest": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\docs\\validation\\raw\\b5-transfer-human-reviewed-v001-20261120T161614Z.json",
+  "validation_manifest_sha256": "73a6eb1a9db7365c7827a2819b12f78ce4ebd299f206f37e7c343cef95699ce7",
+  "code_sha256": {
+    "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\tests\\study_sam_transfer.py": "75f979998df7f4b184cd4f2073128f22b41dd5f6a9e346a4672500ac5eb0ae8b",
+    "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\tests\\sam_transfer_data.py": "1a72729fb73c8dddf456444d0ceb11c0ccd7483db359f5c12a900a9d7ef31b55",
+    "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\tests\\sam_adaptation.py": "45c56ad8701d8399d5a615b5a013aedd62809fab4791296e50ee3a2877c229cd",
+    "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\tests\\sam_photo_fit.py": "278562d1a8f3c0ab991ce434b721fe997e92689f811663db4395539a97688322",
+    "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\tests\\conv_fit_checkpoints.py": "f9e9a8e1d233ab3c313296df0f1ccfcc1146e9ea33f2449fac2eb0871c9abeaf",
+    "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\tests\\conv_segmentation_data.py": "95b216bdf738f967f1b541b0bd1f8075a725b00e7571c23dfb3acfa7c7fbd631",
+    "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\tests\\prompted_conv_segmenter.py": "b26542a69a1e149e1389cbd410e724acce8c45d6bed45e1b73d4f685f61eedcf",
+    "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\tests\\click_segmentation.py": "cc729144d4b1991c10e8b2d712b902a874cfed91c934557f653badf9ffe5ad23",
+    "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\venv-cuda\\Lib\\site-packages\\sam2\\build_sam.py": "d962a9ebc5b65aa03a8d74159742b9993b8affb44b205ba78685db8d199dc3a7",
+    "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\venv-cuda\\Lib\\site-packages\\sam2\\modeling\\sam2_base.py": "5ac8be9a6e9935d2f4ee6efa1edff87915aa7cdd7da1207e1be21af6462093f2",
+    "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\venv-cuda\\Lib\\site-packages\\sam2\\sam2_image_predictor.py": "edd7281ec91bea1c5c9ee498b09c823b534fe31e36fc3dfbe7696e6d7a216bef",
+    "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\venv-cuda\\Lib\\site-packages\\sam2\\utils\\transforms.py": "c200d1931d501ea70cd73a84128dfa20f92b3f1f4e2d74760d032410fda0d0be",
+    "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\venv-cuda\\Lib\\site-packages\\sam2\\modeling\\sam\\mask_decoder.py": "b53d185daee38021270aa57f607281418b5544bfe549d91abd6dbcea48420432",
+    "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\venv-cuda\\Lib\\site-packages\\sam2\\modeling\\sam\\prompt_encoder.py": "4dd05bad47c1b0a16cc6f4c095b877433e7d96f80160dc06f4b7f9559b0c3b3b",
+    "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\venv-cuda\\Lib\\site-packages\\sam2\\configs\\sam2.1\\sam2.1_hiera_t.yaml": "9eb1c5e9db577925464492ccbbf6810731bcbbde31325fb8d297d78c3eb5d9dc"
+  },
+  "seed": 2718,
+  "steps": 32768,
+  "milestones": [
+    1024,
+    4096,
+    8192,
+    16384,
+    32768
+  ],
+  "learning_rate": 1e-05,
+  "assets": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\sam-night-20261120T164418Z\\2718",
+  "deadline_unix": 1795220996.773212,
+  "max_seconds": 12600,
+  "max_rss_bytes": 4294967296,
+  "max_cuda_bytes": 4294967296,
+  "cache_bytes": 536870912,
+  "cancel_flag": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\sam-night-20261120T164418Z\\cancel.flag",
+  "precision": "FP32 TF32 off",
+  "torch": "2.9.1+cu128",
+  "sampling": "One photo-balanced target per step; recorded prompts on even steps, extra known interior TRAIN-only prompts on odd steps.",
+  "optimizer": "AdamW lr1e-5 weight_decay .01; global grad norm clipped1; image encoder frozen.",
+  "policy": "Both seeds start from official base, never from CNN or technical preflight. No validation pixels before both runs end.",
+  "limits": [
+    "Only 47 reviewed train masks on 8 photos; one person. No broad qualification promised."
+  ]
+}
