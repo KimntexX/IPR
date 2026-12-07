@@ -1,4 +1,5 @@
 #include "ApplicationInfo.h"
+#include "ExportDestinations.h"
 #include "LensSourceService.h"
 #include "UiPreferences.h"
 #include "imageeditor.h"
@@ -24,6 +25,7 @@
 #include <QQmlContext>
 #include <QQmlEngine>
 #include <QScopedPointer>
+#include <QSettings>
 #include <QTemporaryDir>
 #include <QUrl>
 #include <QWindow>
@@ -93,6 +95,183 @@ QObject *qualityControl(QObject *root)
         if (child->property("label").toString() == QStringLiteral("Qualité JPEG")) return child;
     return nullptr;
 }
+
+bool checkDriveReview(QQmlEngine &engine)
+{
+    const QString samples = QStringLiteral(IPR_QML_DIRECTORY "/../../docs/validation/raw/");
+    QQmlComponent fixture(&engine);
+    fixture.setData(R"QML(
+import QtQuick
+import QtQuick.Controls
+
+ApplicationWindow {
+    id: window
+    objectName: "driveReviewFixture"
+    width: 1280
+    height: 820
+    visible: true
+    // IPR's interface palettes (InterfacePaletteSelector), applied as Main.qml applies them.
+    property var theme: ({ background: "#20242b", panel: "#2a3039", text: "#edf2f8" })
+    property string samples: ""
+    color: theme.background
+    palette.window: theme.panel
+    palette.windowText: theme.text
+    palette.text: theme.text
+    palette.buttonText: theme.text
+    palette.base: Qt.darker(theme.panel, 1.10)
+    palette.button: Qt.darker(theme.panel, 1.10)
+    palette.mid: Qt.tint(theme.panel, Qt.rgba(Qt.color(theme.text).r, Qt.color(theme.text).g, Qt.color(theme.text).b, 0.25))
+
+    QtObject {
+        id: editor
+        readonly property bool hasImage: false
+        function thumbnailSource(url) { return url }
+    }
+    QtObject {
+        id: destination
+        objectName: "driveReviewDestination"
+        readonly property var accounts: [
+            { label: "drive-photo · Camille", key: "drive-photo" },
+            { label: "Studio · Camille", key: "studio" }
+        ]
+        readonly property string selectedAccount: "studio"
+        readonly property var folders: [
+            { id: "portfolio", label: "Portfolio" },
+            { id: "prints", label: "Tirages" },
+            { id: "shared", label: "À partager" },
+            { id: "archives", label: "Archives / Décembre" }
+        ]
+        property var selectedFolders: ["portfolio"]
+        readonly property var photos: [
+            { name: "6V1A0112.CR3", url: window.samples + "extraits-bruit-v2-6V1A0112-2026-10-05.png" },
+            { name: "6V1A9421.CR3", url: window.samples + "extraits-bruit-v2-6V1A9421-2026-10-05.png" },
+            { name: "IMG_8677.jpg", url: "" },
+            { name: "IMG_8709.jpg", url: "" }
+        ]
+        readonly property bool busy: false
+        readonly property bool finished: false
+        readonly property bool loading: false
+        readonly property int total: photos.length
+        readonly property string message: ""
+        readonly property var folderLinks: []
+        function setFolderSelected(key, selected) {
+            selectedFolders = selected ? selectedFolders.concat([key])
+                                       : selectedFolders.filter(folder => folder !== key)
+        }
+    }
+
+    DriveExportDialog {
+        id: review
+        objectName: "driveReview"
+        anchors.centerIn: Overlay.overlay
+        width: Math.min(window.width - 64, 1240)
+        height: Math.min(window.height - 48, 780)
+        destinations: destination
+        editor: editor
+        palette: window.palette
+        Component.onCompleted: open()
+    }
+}
+)QML", QUrl::fromLocalFile(QStringLiteral(IPR_QML_DIRECTORY "/test-drive-review.qml")));
+    QScopedPointer<QObject> object(fixture.create());
+    if (!object)
+        std::cerr << fixture.errorString().toStdString() << '\n';
+    auto *window = qobject_cast<QQuickWindow *>(object.data());
+    if (!check(window, "drive review fixture opens"))
+        return false;
+    window->setProperty("samples", QUrl::fromLocalFile(QDir::cleanPath(samples) + QLatin1Char('/')).toString());
+    const auto settle = [](int milliseconds) {
+        QEventLoop frame;
+        QTimer::singleShot(milliseconds, &frame, &QEventLoop::quit);
+        frame.exec();
+    };
+    settle(70);
+
+    auto *review = object->findChild<QObject *>("driveReview");
+    auto *destination = object->findChild<QObject *>("driveReviewDestination");
+    auto *pick = visualItem(window->contentItem(), "drivePicker");
+    auto *folders = visualItem(window->contentItem(), "driveFolderList");
+    auto *photos = visualItem(window->contentItem(), "drivePhotoList");
+    auto *row = visualItem(window->contentItem(), "driveFolderRow_prints");
+    auto *first = visualItem(window->contentItem(), "driveFolderRow_portfolio");
+    auto *all = visualItem(window->contentItem(), "driveSelectAll");
+    auto *none = visualItem(window->contentItem(), "driveSelectNone");
+    auto *summary = visualItem(window->contentItem(), "driveSendSummary");
+    auto *send = visualItem(window->contentItem(), "driveSendButton");
+    if (!check(review && destination && pick && folders && photos && row && first && all && none && summary && send,
+               "drive review exposes the drive, the folders, the photos and the selection shortcuts"))
+        return false;
+    if (!check(review->property("width").toInt() >= 1200 && pick->property("count").toInt() == 2
+               && pick->property("currentValue").toString() == QStringLiteral("studio")
+               && folders->mapToItem(nullptr, QPointF()).x() < photos->mapToItem(nullptr, QPointF()).x()
+               && photos->property("count").toInt() == 4 && row->height() >= 56,
+               "large review shows tall folder cards beside the four photos"))
+        return false;
+    const auto selected = [&] { return listValue(destination->property("selectedFolders")).size(); };
+    const auto click = [&](QQuickItem *item, QPointF at) {
+        const auto point = item->mapToItem(nullptr, at);
+        for (const auto type : {QEvent::MouseButtonPress, QEvent::MouseButtonRelease}) {
+            QMouseEvent event(type, point, QPointF(window->mapToGlobal(point.toPoint())), Qt::LeftButton,
+                              type == QEvent::MouseButtonPress ? Qt::LeftButton : Qt::NoButton, Qt::NoModifier);
+            QCoreApplication::sendEvent(window, &event);
+        }
+        QCoreApplication::processEvents();
+    };
+    const auto clickRowEnd = [&] { click(row, QPointF(row->width() - 12, row->height() / 2)); };
+    clickRowEnd();
+    if (!check(row->property("selected").toBool() && selected() == 2,
+               "a click at the far end of the card adds that folder")
+        || !check(summary->property("text").toString().contains(QStringLiteral("2")), "the summary counts the folders"))
+        return false;
+
+    // Contrast on every palette IPR offers: text on the cards, the selection and the card
+    // borders against the panel (WCAG 1.4.3 and 1.4.11).
+    struct Palette { const char *name; const char *background; const char *panel; const char *text; };
+    const Palette palettes[] = {
+        {"drive-review-dark", "#20242b", "#2a3039", "#edf2f8"},
+        {"drive-review-light", "#e6e1d7", "#f4f0e6", "#292823"},
+        {"drive-review-navy", "#111c2b", "#1b2d45", "#eaf1fc"},
+        {"drive-review-burgundy", "#291a20", "#42252e", "#faeef1"},
+        {"drive-review-black", "#111214", "#1c1e21", "#ececee"},
+    };
+    for (const auto &palette : palettes) {
+        window->setProperty("theme", QVariantMap{{QStringLiteral("background"), QString::fromLatin1(palette.background)},
+                                                 {QStringLiteral("panel"), QString::fromLatin1(palette.panel)},
+                                                 {QStringLiteral("text"), QString::fromLatin1(palette.text)}});
+        QCoreApplication::processEvents();
+        const QColor panel(QString::fromLatin1(palette.panel));
+        const auto color = [&](QObject *from, const char *property) { return from->property(property).value<QColor>(); };
+        const std::string name = palette.name;
+        if (!check(contrast(color(row, "rowBackground"), color(row, "rowText")) >= 4.5, (name + ": selected text").c_str())
+            || !check(contrast(color(review, "selectedBackground"), panel) >= 3.0, (name + ": selection on the panel").c_str())
+            || !check(contrast(color(review, "cardBorder"), panel) >= 3.0, (name + ": card border on the panel").c_str())
+            || !check(contrast(color(review, "cardBorder"), color(review, "cardBackground")) >= 3.0,
+                      (name + ": card border on the card").c_str()))
+            return false;
+        auto *other = visualItem(window->contentItem(), "driveFolderRow_shared");
+        if (!check(other && !other->property("selected").toBool()
+                   && contrast(color(other, "rowBackground"), color(other, "rowText")) >= 4.5,
+                   (name + ": unselected text").c_str()))
+            return false;
+        if (QString::fromLatin1(palette.name).endsWith(QStringLiteral("dark"))
+            || QString::fromLatin1(palette.name).endsWith(QStringLiteral("light"))
+            || QString::fromLatin1(palette.name).endsWith(QStringLiteral("navy"))) {
+            settle(150);
+            if (!check(captureReview(window, QString::fromLatin1(palette.name)), (name + " capture").c_str()))
+                return false;
+        }
+    }
+
+    click(none, QPointF(none->width() / 2, none->height() / 2));
+    if (!check(selected() == 0 && !send->property("enabled").toBool(), "« Aucun » clears the folders and disables sending"))
+        return false;
+    click(all, QPointF(all->width() / 2, all->height() / 2));
+    if (!check(selected() == 4 && send->property("enabled").toBool(), "« Tout sélectionner » checks the four folders"))
+        return false;
+    clickRowEnd();
+    return check(!row->property("selected").toBool() && selected() == 3,
+                 "clicking the same card again removes that folder");
+}
 }
 
 int main(int argc, char **argv)
@@ -111,6 +290,16 @@ int main(int argc, char **argv)
     const QString path = directory.filePath(QStringLiteral("ipr-ui.ini"));
     ImageProvider provider;
     ImageEditor editor(&provider, nullptr, nullptr, controlledMemory);
+    const auto accountPath = directory.filePath(QStringLiteral("remote.ini"));
+    {
+        QSettings settings(accountPath, QSettings::IniFormat);
+        // Metadata only: this account has no vault entry and cannot make a network request.
+        settings.setValue(QStringLiteral("accounts"), QByteArray(R"([{
+            "id":"test-drive","name":"Test Drive","protocol":"ipr-v1","auth":"token",
+            "base_url":"https://example.invalid/api/v1/","user_id":7,"user_name":"Test","persisted":false
+        }])"));
+    }
+    ExportDestinations destinations(editor, accountPath);
     QQmlEngine engine;
     QQmlComponent component(&engine,
         QUrl::fromLocalFile(QStringLiteral(IPR_QML_DIRECTORY "/Setting.qml")));
@@ -202,6 +391,7 @@ int main(int argc, char **argv)
         LensSourceService lensSources({release, {}, {}});
         engine.rootContext()->setContextProperty("lensSources", &lensSources);
         engine.rootContext()->setContextProperty("imageEditor", &editor);
+        engine.rootContext()->setContextProperty("exportDestinations", &destinations);
         engine.rootContext()->setContextProperty("uiPreferences", &preferences);
         // An installed program: its licence texts beside it, in share/IPR/licenses.
         QTemporaryDir installed;
@@ -1015,7 +1205,21 @@ int main(int argc, char **argv)
                    !photoMenu->findChild<QObject *>("contextApplySelection")->property("visible").toBool() &&
                    editor.imageDetails().value("name").toString() == "01.png",
                    "another thumbnail's context must not silently open it or mutate the current photo")) return 1;
+        QObject *sendTarget = photoMenu->findChild<QObject *>("contextSendPhoto");
+        if (!check(sendTarget && sendTarget->property("visible").toBool() && sendTarget->property("enabled").toBool(),
+                   "another local thumbnail offers its own drive export")) return 1;
         QMetaObject::invokeMethod(photoMenu, "close");
+        QMetaObject::invokeMethod(sendTarget, "triggered");
+        QCoreApplication::processEvents();
+        QObject *driveDialog = root->findChild<QObject *>("driveExportDialog");
+        QObject *drivePicker = driveDialog ? driveDialog->findChild<QObject *>("drivePicker") : nullptr;
+        QObject *drivePhotoList = driveDialog ? driveDialog->findChild<QObject *>("drivePhotoList") : nullptr;
+        if (!check(driveDialog && driveDialog->property("visible").toBool() && drivePicker && drivePhotoList
+                   && drivePicker->property("count").toInt() == 1 && drivePhotoList->property("count").toInt() == 1
+                   && destinations.photoNames() == QStringList{QStringLiteral("02.png")}
+                   && editor.imageDetails().value("name").toString() == "01.png",
+                   "context send opens a preview with the connected drive and the clicked filename")) return 1;
+        QMetaObject::invokeMethod(driveDialog, "close");
         QCoreApplication::processEvents();
         viewport->forceActiveFocus();
         shortcut(Qt::Key_F10, Qt::ShiftModifier, "");
@@ -1050,5 +1254,5 @@ int main(int argc, char **argv)
         if (!check(!QFileInfo::exists(photos.filePath("review-only.tiff")), "review capture must not export a photo")) return 1;
         window->close();
     }
-    return 0;
+    return checkDriveReview(engine) ? 0 : 1;
 }

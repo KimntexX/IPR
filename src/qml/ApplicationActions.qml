@@ -6,6 +6,7 @@ Item {
     required property var editor
     required property var settings
     property bool blocked: false
+    property bool exportAvailable: false
     // The shortcut of each command, from the preferences (Preferences > Shortcuts); Qt maps Ctrl
     // to the Command key on macOS.
     readonly property var keys: typeof uiPreferences !== "undefined" && uiPreferences ? uiPreferences.shortcuts : ({})
@@ -18,6 +19,8 @@ Item {
     property alias saveAction: save
     property alias exportAction: exportPhoto
     property alias exportSelectionAction: exportSelection
+    property alias sendPhotoAction: sendPhoto
+    property alias sendSelectionAction: sendSelection
     property alias duplicateAction: duplicate
     property alias resetAction: reset
     property alias undoAction: undo
@@ -46,6 +49,8 @@ Item {
         return !!item && (item.cursorPosition !== undefined || item.stepSize !== undefined)
     }
     readonly property bool photoKeysReady: editor.hasImage && !editor.busy && !blocked && !editingFocus
+    signal sendPhotoRequested()
+    signal sendSelectionRequested()
     signal openImageRequested()
     signal openFolderRequested()
     signal preferencesRequested()
@@ -100,6 +105,25 @@ Item {
         enabled: root.editor.selectedImageCount > 0 && !root.editor.batchExporting
                  && !root.editor.batchApplying && !root.blocked
         onTriggered: root.settings.openBatchExportDialog()
+    }
+    Action {
+        id: sendPhoto
+        objectName: "sendPhotoAction"
+        readonly property string helpText: qsTr("Prépare un JPEG de la photo ouverte, puis demande où l’envoyer.")
+        shortcut: root.keys.sendPhoto || ""
+        text: qsTr("Envoyer vers drive…")
+        enabled: root.exportAvailable && root.photoReady && !root.editor.batchExporting
+        onTriggered: root.sendPhotoRequested()
+    }
+    Action {
+        id: sendSelection
+        objectName: "sendSelectionAction"
+        readonly property string helpText: qsTr("Envoie un JPEG par photo sélectionnée, dans le dossier confirmé.")
+        shortcut: root.keys.sendSelection || ""
+        text: qsTr("Envoyer la sélection…")
+        enabled: root.exportAvailable && root.editor.selectedImageCount > 0 && !root.editor.busy
+                 && !root.editor.batchExporting && !root.editor.batchApplying && !root.blocked
+        onTriggered: root.sendSelectionRequested()
     }
     Action {
         id: duplicate

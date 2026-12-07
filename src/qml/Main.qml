@@ -29,6 +29,19 @@ ApplicationWindow {
     palette.highlight: Qt.tint(uiPreferences.theme.panel, Qt.rgba(
         uiPreferences.theme.text.r, uiPreferences.theme.text.g, uiPreferences.theme.text.b, 0.18))
     palette.highlightedText: uiPreferences.theme.text
+    readonly property var destinations: typeof exportDestinations !== "undefined" ? exportDestinations : null
+
+    function openDriveExport(selection, target) {
+        if (!destinations || destinations.busy || destinations.configuring)
+            return
+        if (destinations.accounts.length === 0) {
+            exportAccountsDialog.open()
+            return
+        }
+        destinations.prepare(selection, Number(uiPreferences.value("export/quality")), target || "")
+        driveExportDialog.open()
+    }
+
     readonly property bool folderOpen: imageEditor.folder.toString().length > 0
     property bool automaticGettingStarted: Boolean(uiPreferences.value("layout/showGettingStarted"))
     property bool gettingStartedRequested: false
@@ -42,8 +55,12 @@ ApplicationWindow {
         editor: imageEditor
         settings: settingsView
         blocked: folderDialog.visible || imageFileDialog.visible || preferencesDialog.visible || aiActivity.visible
+                 || driveExportDialog.visible || exportAccountsDialog.visible
                  || noiseQualificationDialog.visible
                  || resetDialog.visible || settingsView.exportDialogVisible || aboutDialog.visible || licencesDialog.visible
+        exportAvailable: Boolean(root.destinations)
+        onSendPhotoRequested: root.openDriveExport(false)
+        onSendSelectionRequested: root.openDriveExport(true)
         hasPreviousImage: filmstripNavigation.previousName.length > 0
         hasNextImage: filmstripNavigation.nextName.length > 0
         onPreviousImageRequested: filmstripNavigation.navigate(-1)
@@ -65,6 +82,7 @@ ApplicationWindow {
         actions: fileActions
         editor: imageEditor
         currentImageKey: canvas.imageKey
+        onSendTargetRequested: (target) => root.openDriveExport(false, target)
         palette: root.palette
     }
 
@@ -93,6 +111,8 @@ ApplicationWindow {
             ActionMenuItem { action: fileActions.saveAction }
             ActionMenuItem { action: fileActions.exportAction }
             ActionMenuItem { action: fileActions.exportSelectionAction }
+            ActionMenuItem { visible: Boolean(root.destinations); action: fileActions.sendPhotoAction }
+            ActionMenuItem { visible: Boolean(root.destinations); action: fileActions.sendSelectionAction }
             ActionMenuItem { action: fileActions.duplicateAction }
             Basic.MenuSeparator { }
             ActionMenuItem { action: fileActions.quitAction }
@@ -151,6 +171,12 @@ ApplicationWindow {
             }
             ActionMenuItem {
                 action: fileActions.noiseQualificationAction
+            }
+            ActionMenuItem {
+                visible: Boolean(root.destinations)
+                text: qsTr("Destinations d’export…")
+                helpText: qsTr("Ajoute ou retire les comptes utilisés pour envoyer des photos.")
+                onTriggered: exportAccountsDialog.open()
             }
         }
         AppMenu {
@@ -620,6 +646,25 @@ ApplicationWindow {
         parent: Overlay.overlay
         editor: imageEditor
         restingGap: applicationFooter.height + 8
+    }
+
+    ExportAccountsDialog {
+        id: exportAccountsDialog
+        destinations: root.destinations
+        anchors.centerIn: Overlay.overlay
+        width: Math.min(root.width - 40, 650)
+        palette: root.palette
+    }
+
+    DriveExportDialog {
+        id: driveExportDialog
+        objectName: "driveExportDialog"
+        destinations: root.destinations
+        editor: imageEditor
+        anchors.centerIn: Overlay.overlay
+        width: Math.min(root.width - 64, 1240)
+        height: Math.min(root.height - 48, 780)
+        palette: root.palette
     }
 
     PreferencesDialog {

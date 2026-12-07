@@ -36,6 +36,10 @@ now leaves them out (`cmake/Deployment.cmake`).
 
 Not shipped, and so without a notice in the package:
 
+- **System credential stores** for export destination tokens: Windows Credential
+  Manager and macOS Keychain are provided by the operating system. On Linux,
+  IPR can use the optional system-provided `secret-tool` command for Secret Service.
+
 - **Adobe profiles** (DCP, LCP): read where Adobe software installed them on
   the user's machine, never copied into a package (`assert_public` in
   `scripts/ci.py` refuses them).

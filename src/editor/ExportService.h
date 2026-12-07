@@ -29,6 +29,7 @@ struct BatchResult
     int written = 0;
     QStringList failed;   // file names, with the reason
     bool cancelled = false;
+    QStringList writtenPaths;
 };
 
 // A photo decoded with its saved recipe, for a batch export or a full-resolution rebuild.

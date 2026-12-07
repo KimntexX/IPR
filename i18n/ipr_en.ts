@@ -275,6 +275,22 @@ IPR is free software: you can redistribute it and modify it under the terms of t
         <translation>Export Selected (%1)…</translation>
     </message>
     <message>
+        <source>Prépare un JPEG de la photo ouverte, puis demande où l’envoyer.</source>
+        <translation>Prepares a JPEG of the open photo, then asks where to send it.</translation>
+    </message>
+    <message>
+        <source>Envoyer vers drive…</source>
+        <translation>Send to Drive…</translation>
+    </message>
+    <message>
+        <source>Envoie un JPEG par photo sélectionnée, dans le dossier confirmé.</source>
+        <translation>Sends one JPEG per selected photo to the confirmed folder.</translation>
+    </message>
+    <message>
+        <source>Envoyer la sélection…</source>
+        <translation>Send Selection…</translation>
+    </message>
+    <message>
         <source>Crée une copie du fichier source et de ses réglages.</source>
         <translation>Copies the source file and its edit settings.</translation>
     </message>
@@ -1155,6 +1171,257 @@ IPR is free software: you can redistribute it and modify it under the terms of t
     </message>
 </context>
 <context>
+    <name>DriveExportDialog</name>
+    <message>
+        <source>Envoyer des photos</source>
+        <translation>Send Photos</translation>
+    </message>
+    <message>
+        <source>Photo %1 sur %2 · %3</source>
+        <translation>Photo %1 of %2 · %3</translation>
+    </message>
+    <message>
+        <source>Drive de destination</source>
+        <translation>Destination Drive</translation>
+    </message>
+    <message>
+        <source>Drive</source>
+        <translation>Drive</translation>
+    </message>
+    <message>
+        <source>Choisit parmi les drives connectés à IPR.</source>
+        <translation>Chooses from the drives connected to IPR.</translation>
+    </message>
+    <message>
+        <source>1. Dossiers de destination</source>
+        <translation>1. Destination folders</translation>
+    </message>
+    <message>
+        <source>Tout sélectionner</source>
+        <translation>Select all</translation>
+    </message>
+    <message>
+        <source>Coche tous les dossiers de ce drive.</source>
+        <translation>Selects every folder of this drive.</translation>
+    </message>
+    <message>
+        <source>Aucun</source>
+        <translation>None</translation>
+    </message>
+    <message>
+        <source>Décoche tous les dossiers.</source>
+        <translation>Clears every folder.</translation>
+    </message>
+    <message>
+        <source>Cliquez n’importe où sur le dossier pour l’ajouter à l’envoi ou l’en retirer.</source>
+        <translation>Click anywhere on the folder to add it to the upload or remove it.</translation>
+    </message>
+    <message>
+        <source>2. Photos à envoyer en JPEG</source>
+        <translation>2. Photos to send as JPEG</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n photo(s)</source>
+        <translation>
+            <numerusform>%n photo</numerusform>
+            <numerusform>%n photos</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Dossier en cours : %1</source>
+        <translation>Current folder: %1</translation>
+    </message>
+    <message>
+        <source>Progression de l’envoi</source>
+        <translation>Upload progress</translation>
+    </message>
+    <message>
+        <source>Galerie à ouvrir sur le site</source>
+        <translation>Gallery to open on the website</translation>
+    </message>
+    <message>
+        <source>Choisit la galerie à vérifier dans le navigateur.</source>
+        <translation>Chooses the gallery to check in the browser.</translation>
+    </message>
+    <message>
+        <source>Ouvrir le dossier sur le site</source>
+        <translation>Open Folder on Website</translation>
+    </message>
+    <message>
+        <source>Ouvre la galerie dans le navigateur pour vérifier les photos reçues.</source>
+        <translation>Opens the gallery in the browser so you can check the photos received.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n dossier(s)</source>
+        <translation>
+            <numerusform>%n folder</numerusform>
+            <numerusform>%n folders</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Choisissez au moins un dossier.</source>
+        <translation>Choose at least one folder.</translation>
+    </message>
+    <message>
+        <source>Arrêter l’envoi</source>
+        <translation>Stop Sending</translation>
+    </message>
+    <message>
+        <source>Fermer</source>
+        <translation>Close</translation>
+    </message>
+    <message>
+        <source>Arrête les envois restants ou ferme le bilan.</source>
+        <translation>Stops the remaining uploads or closes the summary.</translation>
+    </message>
+    <message>
+        <source>Envoyer</source>
+        <translation>Send</translation>
+    </message>
+    <message>
+        <source>Envoie les JPEG dans tous les dossiers cochés.</source>
+        <translation>Sends the JPEGs to every selected folder.</translation>
+    </message>
+</context>
+<context>
+    <name>ExportAccountsDialog</name>
+    <message>
+        <source>Destinations d’export</source>
+        <translation>Export Destinations</translation>
+    </message>
+    <message>
+        <source>%1 · %2</source>
+        <translation>%1 · %2</translation>
+    </message>
+    <message>
+        <source>Envoi autorisé</source>
+        <translation>Uploads allowed</translation>
+    </message>
+    <message>
+        <source>Droits vérifiés au prochain envoi</source>
+        <translation>Permissions will be checked before sending</translation>
+    </message>
+    <message>
+        <source>Le coffre système est indisponible. Le jeton est gardé pour cette session seulement.</source>
+        <translation>The system credential store is unavailable. The token is kept for this session only.</translation>
+    </message>
+    <message>
+        <source>Remplacer le jeton</source>
+        <translation>Replace Token</translation>
+    </message>
+    <message>
+        <source>Renseigne l’adresse de ce compte pour saisir un nouveau jeton d’envoi.</source>
+        <translation>Fills in the account address so you can enter a new upload token.</translation>
+    </message>
+    <message>
+        <source>Retirer</source>
+        <translation>Remove</translation>
+    </message>
+    <message>
+        <source>Retire le compte d’IPR. Révoquez aussi le jeton sur le site pour l’invalider.</source>
+        <translation>Removes the account from IPR. Revoke the token on the website to invalidate it.</translation>
+    </message>
+    <message>
+        <source>Ajouter un compte</source>
+        <translation>Add an account</translation>
+    </message>
+    <message>
+        <source>Serveur configuré</source>
+        <translation>Configured server</translation>
+    </message>
+    <message>
+        <source>Renseigne l’adresse d’un service installé sur cet ordinateur.</source>
+        <translation>Fills in the address of a service configured on this computer.</translation>
+    </message>
+    <message>
+        <source>Adresse HTTPS du serveur</source>
+        <translation>Server HTTPS address</translation>
+    </message>
+    <message>
+        <source>Jeton avec le droit d’envoi</source>
+        <translation>Token with upload permission</translation>
+    </message>
+    <message>
+        <source>Connecter</source>
+        <translation>Connect</translation>
+    </message>
+    <message>
+        <source>Vérifie le jeton d’envoi et ajoute ce compte aux destinations.</source>
+        <translation>Verifies the upload token and adds this account to your destinations.</translation>
+    </message>
+    <message>
+        <source>Vérification du compte…</source>
+        <translation>Checking account…</translation>
+    </message>
+    <message>
+        <source>Sur drive-photo, créez le jeton dans Mon profil → Applications et cochez Envoi.</source>
+        <translation>On drive-photo, create the token under My Profile → Applications and enable uploads.</translation>
+    </message>
+</context>
+<context>
+    <name>ExportDestinations</name>
+    <message>
+        <source>Saisissez une adresse HTTPS et un jeton d’envoi valide.</source>
+        <translation>Enter an HTTPS address and a valid upload token.</translation>
+    </message>
+    <message>
+        <source>Impossible de supprimer le jeton du coffre système.</source>
+        <translation>Could not remove the token from the system credential store.</translation>
+    </message>
+    <message>
+        <source>Le coffre système a refusé le remplacement du jeton.</source>
+        <translation>The system credential store refused to replace the token.</translation>
+    </message>
+    <message>
+        <source>Annulation en cours…</source>
+        <translation>Cancelling…</translation>
+    </message>
+    <message>
+        <source>Préparation du JPEG…</source>
+        <translation>Preparing JPEG…</translation>
+    </message>
+    <message>
+        <source>Envoi en cours…</source>
+        <translation>Sending…</translation>
+    </message>
+    <message>
+        <source>Envois réussis : %1 · Échecs : %2 · Restants : %3</source>
+        <translation>Uploads sent: %1 · Failed: %2 · Remaining: %3</translation>
+    </message>
+    <message>
+        <source>Vérification des droits et chargement des dossiers…</source>
+        <translation>Checking permissions and loading folders…</translation>
+    </message>
+    <message>
+        <source>Ajoutez ou remplacez le jeton dans les préférences d’envoi.</source>
+        <translation>Add or replace the token in the export destination preferences.</translation>
+    </message>
+    <message>
+        <source>Ce compte ne peut envoyer de photos dans aucun dossier.</source>
+        <translation>This account has no folders it can upload to.</translation>
+    </message>
+    <message>
+        <source>Impossible de créer le dossier d’export temporaire.</source>
+        <translation>Could not create the temporary export folder.</translation>
+    </message>
+    <message>
+        <source>Impossible de préparer cette photo pour l’envoi.</source>
+        <translation>Could not prepare this photo for upload.</translation>
+    </message>
+    <message>
+        <source>L’export JPEG a échoué.</source>
+        <translation>JPEG export failed.</translation>
+    </message>
+    <message>
+        <source>%1 — %2 — %3</source>
+        <translation>%1 — %2 — %3</translation>
+    </message>
+    <message>
+        <source>%1 — %2</source>
+        <translation>%1 — %2</translation>
+    </message>
+</context>
+<context>
     <name>ExportReviewDialog</name>
     <message>
         <source>Rendu linéaire, 16 bits — primaires sRGB</source>
@@ -1241,7 +1508,10 @@ IPR is free software: you can redistribute it and modify it under the terms of t
     </message>
     <message numerus="yes">
         <source>Montre seulement les photos d’au moins %n étoile(s).</source>
-        <translation><numerusform>Shows only the photos with at least %n star.</numerusform><numerusform>Shows only the photos with at least %n stars.</numerusform></translation>
+        <translation>
+            <numerusform>Shows only the photos with at least %n star.</numerusform>
+            <numerusform>Shows only the photos with at least %n stars.</numerusform>
+        </translation>
     </message>
     <message>
         <source>Retire le libellé %1 du filtre.</source>
@@ -2463,6 +2733,89 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
     </message>
 </context>
 <context>
+    <name>IprProtocol</name>
+    <message>
+        <source>Jeton refusé. Remplacez-le dans les préférences d’envoi.</source>
+        <translation>Token rejected. Replace it in the export destination preferences.</translation>
+    </message>
+    <message>
+        <source>Changez votre mot de passe sur le site avant de réessayer.</source>
+        <translation>Change your password on the website, then try again.</translation>
+    </message>
+    <message>
+        <source>Ce jeton n’autorise pas l’envoi. Activez le droit d’envoi sur le site.</source>
+        <translation>This token cannot upload. Enable uploads on the website.</translation>
+    </message>
+    <message>
+        <source>Ce compte ne peut pas envoyer de photos dans ce dossier.</source>
+        <translation>This account cannot upload to this folder.</translation>
+    </message>
+    <message>
+        <source>Ce dossier n’est plus disponible.</source>
+        <translation>This folder is no longer available.</translation>
+    </message>
+    <message>
+        <source>Cette photo n’est plus disponible.</source>
+        <translation>This photo is no longer available.</translation>
+    </message>
+    <message>
+        <source>Ce fichier n’est pas disponible sur le serveur.</source>
+        <translation>This file is unavailable on the server.</translation>
+    </message>
+    <message>
+        <source>Le serveur a refusé la page demandée.</source>
+        <translation>The server rejected the requested page.</translation>
+    </message>
+    <message>
+        <source>Le serveur n’autorise pas cette action.</source>
+        <translation>The server does not allow this action.</translation>
+    </message>
+    <message>
+        <source>L’empreinte du fichier ne correspond pas.</source>
+        <translation>The file checksum does not match.</translation>
+    </message>
+    <message>
+        <source>Le fichier dépasse la taille maximale du serveur.</source>
+        <translation>The file exceeds the server&apos;s size limit.</translation>
+    </message>
+    <message>
+        <source>Le serveur n’accepte pas ce format de fichier.</source>
+        <translation>The server does not accept this file format.</translation>
+    </message>
+    <message>
+        <source>Le serveur n’a pas reconnu l’image.</source>
+        <translation>The server did not recognize the image.</translation>
+    </message>
+    <message>
+        <source>Trop de requêtes. Patientez avant de réessayer.</source>
+        <translation>Too many requests. Wait before trying again.</translation>
+    </message>
+    <message>
+        <source>Le serveur a mis trop de temps à répondre.</source>
+        <translation>The server took too long to respond.</translation>
+    </message>
+    <message>
+        <source>Le serveur est injoignable. Vérifiez la connexion.</source>
+        <translation>The server is unreachable. Check your connection.</translation>
+    </message>
+    <message>
+        <source>Envoi non confirmé. Vérifiez le dossier sur le site avant de réessayer.</source>
+        <translation>Upload not confirmed. Check the folder on the website before trying again.</translation>
+    </message>
+    <message>
+        <source>Le serveur rencontre un problème. Réessayez plus tard.</source>
+        <translation>The server encountered a problem. Try again later.</translation>
+    </message>
+    <message>
+        <source>Ce serveur ne propose pas l’API IPR v1.</source>
+        <translation>This server does not provide the IPR v1 API.</translation>
+    </message>
+    <message>
+        <source>La réponse du serveur est incompatible avec l’API IPR v1.</source>
+        <translation>The server response is incompatible with the IPR v1 API.</translation>
+    </message>
+</context>
+<context>
     <name>LensSourceService</name>
     <message>
         <source>La liste des fichiers de Lensfun manque dans IPR. Réinstallez IPR.</source>
@@ -2568,6 +2921,14 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
     <message>
         <source>Préférences</source>
         <translation>Preferences</translation>
+    </message>
+    <message>
+        <source>Destinations d’export…</source>
+        <translation>Export Destinations…</translation>
+    </message>
+    <message>
+        <source>Ajoute ou retire les comptes utilisés pour envoyer des photos.</source>
+        <translation>Adds or removes accounts used to send photos.</translation>
     </message>
     <message>
         <source>Aide</source>
@@ -3954,6 +4315,10 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
         <translation>Open This Image</translation>
     </message>
     <message>
+        <source>Prépare la photo de ce menu pour l’envoyer dans les dossiers choisis.</source>
+        <translation>Prepares this photo for upload to the selected folders.</translation>
+    </message>
+    <message>
         <source>Dupliquer : raccordement moteur requis</source>
         <translation>Duplicate: engine support required</translation>
     </message>
@@ -5132,6 +5497,14 @@ Profile exposure compensation: %1 EV, effective baseline %2 EV.
         <translation>Export Selected…</translation>
     </message>
     <message>
+        <source>Envoyer vers drive…</source>
+        <translation>Send to Drive…</translation>
+    </message>
+    <message>
+        <source>Envoyer la sélection…</source>
+        <translation>Send Selection…</translation>
+    </message>
+    <message>
         <source>Dupliquer le fichier et ses réglages</source>
         <translation>Duplicate File and Edits</translation>
     </message>
@@ -5560,7 +5933,10 @@ Profile exposure compensation: %1 EV, effective baseline %2 EV.
     </message>
     <message numerus="yes">
         <source>%1 sur %n image(s)</source>
-        <translation><numerusform>%1 of %n image</numerusform><numerusform>%1 of %n images</numerusform></translation>
+        <translation>
+            <numerusform>%1 of %n image</numerusform>
+            <numerusform>%1 of %n images</numerusform>
+        </translation>
     </message>
     <message numerus="yes">
         <source>%n image(s)</source>

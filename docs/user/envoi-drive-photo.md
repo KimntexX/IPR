@@ -1,0 +1,30 @@
+# Envoyer une photo vers drive-photo
+
+*[Français](envoi-drive-photo.md) | [English](envoi-drive-photo_en.md)*
+
+1. Sur drive-photo, ouvrez **Mon profil → Applications**. Créez un jeton et
+   cochez **Envoi**.
+2. Dans IPR, ouvrez **Préférences → Destinations d’export**. Saisissez
+   l’adresse HTTPS affichée sur le site et le jeton, puis cliquez sur
+   **Connecter**. L’adresse de drive-photo est proposée par défaut.
+3. Faites un clic droit sur la photo ou sur sa vignette, puis choisissez
+   **Envoyer vers drive…**. Cette commande est aussi dans **Fichier**
+   (`Ctrl+Alt+E` par défaut, `⌘+Option+E` sur macOS). Pour envoyer
+   plusieurs photos, sélectionnez-les dans le ruban avec `Ctrl+clic`, puis
+   choisissez **Fichier → Envoyer la sélection…**.
+4. Choisissez un drive connecté dans le menu **Drive**, en haut à droite.
+   À gauche, cliquez n’importe où sur la carte d’un dossier pour l’ajouter à
+   l’envoi ou l’en retirer : un dossier retenu est coché et s’affiche en
+   couleur inversée. **Tout sélectionner** et **Aucun** cochent ou décochent
+   tous les dossiers. À droite, vérifiez les vignettes des photos ; le bas de
+   la fenêtre résume l’envoi (nombre de photos et de dossiers). Cliquez sur
+   **Envoyer** : IPR applique les retouches et prépare un JPEG par photo avec
+   la dernière qualité d’export, puis l’envoie dans chaque dossier coché.
+   Le bilan permet d’ouvrir chacune des galeries sur le site.
+
+**Arrêter l’envoi** interrompt le lot. Si un envoi est donné comme non confirmé,
+vérifiez sur le site si la photo est arrivée avant de la renvoyer.
+
+Pour retirer un compte de cet ordinateur, utilisez **Retirer** dans les
+préférences d’envoi. Révoquez le jeton dans **Applications** sur le site pour
+l’invalider aussi côté serveur.

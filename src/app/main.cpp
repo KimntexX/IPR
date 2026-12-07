@@ -3,9 +3,11 @@
 #include <QQmlApplicationEngine>
 #include <QQmlContext>
 #include <QTemporaryDir>
+#include <QStandardPaths>
 #include <QTimer>
 
 #include "ApplicationInfo.h"
+#include "ExportDestinations.h"
 #include "IprVersion.h"
 #include "imageeditor.h"
 #include "imageprovider.h"
@@ -70,6 +72,10 @@ int main(int argc, char *argv[])
     QObject::connect(&uiPreferences, &UiPreferences::preferencesChanged,
                      &segmentationService, applySegmentationPreferences);
     applySegmentationPreferences();
+    const auto accountSettings = smokeTest ? smokePreferences.filePath(QStringLiteral("remote.ini"))
+        : QStandardPaths::writableLocation(QStandardPaths::AppConfigLocation) + QStringLiteral("/remote.ini");
+    ExportDestinations exportDestinations(imageEditor, accountSettings);
+    engine.rootContext()->setContextProperty("exportDestinations", &exportDestinations);
     engine.rootContext()->setContextProperty("imageEditor", &imageEditor);
     engine.rootContext()->setContextProperty("segmentationService", &segmentationService);
     engine.rootContext()->setContextProperty("uiPreferences", &uiPreferences);
