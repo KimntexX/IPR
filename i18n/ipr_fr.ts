@@ -19,6 +19,23 @@
     </message>
 </context>
 <context>
+    <name>DriveExportDialog</name>
+    <message numerus="yes">
+        <source>%n photo(s)</source>
+        <translation>
+            <numerusform>%n photo</numerusform>
+            <numerusform>%n photos</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n dossier(s)</source>
+        <translation>
+            <numerusform>%n dossier</numerusform>
+            <numerusform>%n dossiers</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
     <name>ExportService</name>
     <message numerus="yes">
         <source>Échec pour %n image(s) : %1</source>
@@ -32,7 +49,10 @@
     <name>FilmstripFilterBar</name>
     <message numerus="yes">
         <source>Montre seulement les photos d’au moins %n étoile(s).</source>
-        <translation><numerusform>Montre seulement les photos d’au moins %n étoile.</numerusform><numerusform>Montre seulement les photos d’au moins %n étoiles.</numerusform></translation>
+        <translation>
+            <numerusform>Montre seulement les photos d’au moins %n étoile.</numerusform>
+            <numerusform>Montre seulement les photos d’au moins %n étoiles.</numerusform>
+        </translation>
     </message>
 </context>
 <context>
@@ -162,7 +182,10 @@
     <name>ThumbnailRibbon</name>
     <message numerus="yes">
         <source>%1 sur %n image(s)</source>
-        <translation><numerusform>%1 sur %n image</numerusform><numerusform>%1 sur %n images</numerusform></translation>
+        <translation>
+            <numerusform>%1 sur %n image</numerusform>
+            <numerusform>%1 sur %n images</numerusform>
+        </translation>
     </message>
     <message numerus="yes">
         <source>%n image(s)</source>

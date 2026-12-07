@@ -3,64 +3,139 @@ import QtQuick.Controls
 import QtQuick.Controls.Basic as Basic
 import QtQuick.Layouts
 
+// Sending finished photos to a connected drive: folders on the left, chosen with one click
+// anywhere on their card; the photos on the right, shown for checking only.
 Basic.Dialog {
     id: root
     required property var destinations
+    // The editor, for the thumbnails; without it the photos show their file type.
+    property var editor: null
     readonly property bool inProgress: Boolean(destinations && destinations.busy)
     readonly property bool finished: Boolean(destinations && destinations.finished)
     readonly property bool picking: !inProgress && !finished
-    readonly property bool lightPalette: palette.window.hslLightness > 0.55
-    readonly property color selectedBackground: lightPalette ? "#dae8ff" : "#254579"
-    readonly property color selectedText: lightPalette ? "#162e53" : "#f4f8ff"
-    readonly property color selectionBorder: lightPalette ? "#31599b" : "#9bc0ff"
-    readonly property color actionBackground: lightPalette ? "#2b5292" : "#a7c7ff"
-    readonly property color actionText: lightPalette ? "#ffffff" : "#12294f"
-    title: qsTr("Envoyer des photos")
-    modal: true
-    padding: 20
-    closePolicy: inProgress ? Popup.NoAutoClose : Popup.CloseOnEscape
-    background: Rectangle { color: root.palette.window; border.color: root.palette.mid; radius: 8 }
+    readonly property var photos: destinations && destinations.photos ? destinations.photos : []
+    readonly property int selectedCount: destinations ? destinations.selectedFolders.length : 0
 
-    header: Label {
-        text: root.title
-        leftPadding: 20
-        topPadding: 18
-        font.pixelSize: 22
-        font.bold: true
-        color: root.palette.windowText
+    // Colours follow the interface palette the user chose. The selection is inverted (light on a
+    // dark palette, dark on a light one) so that it stands out from any panel colour; unselected
+    // cards keep a border of at least 3:1 against the panel (checked by the QML test).
+    readonly property color ink: palette.windowText
+    readonly property bool lightPalette: palette.window.hslLightness > 0.55
+    readonly property color cardBackground: Qt.tint(palette.window, Qt.rgba(ink.r, ink.g, ink.b, 0.06))
+    readonly property color cardBorder: Qt.tint(palette.window, Qt.rgba(ink.r, ink.g, ink.b, 0.55))
+    readonly property color selectedBackground: lightPalette ? "#24508f" : "#b7d1ff"
+    readonly property color selectedText: lightPalette ? "#ffffff" : "#0d2142"
+    readonly property color quietText: Qt.tint(palette.window, Qt.rgba(ink.r, ink.g, ink.b, 0.78))
+
+    function thumbnailFor(photo) {
+        if (!editor) return ""
+        if (photo.url && photo.url.toString().length > 0) return editor.thumbnailSource(photo.url)
+        return photos.length === 1 && editor.hasImage ? editor.imageSource : ""
+    }
+    function selectAllFolders(selected) {
+        for (const folder of destinations.folders)
+            if ((destinations.selectedFolders.indexOf(folder.id) >= 0) !== selected)
+                destinations.setFolderSelected(folder.id, selected)
     }
 
-    component ReviewPane: Rectangle {
+    title: qsTr("Envoyer des photos")
+    modal: true
+    padding: 24
+    topPadding: 12
+    closePolicy: inProgress ? Popup.NoAutoClose : Popup.CloseOnEscape
+    background: Rectangle { color: root.palette.window; border.color: root.cardBorder; radius: 10 }
+
+    header: RowLayout {
+        spacing: 16
+        Label {
+            Layout.fillWidth: true
+            Layout.leftMargin: 24
+            Layout.topMargin: 20
+            text: root.title
+            font.pixelSize: 24
+            font.bold: true
+            color: root.ink
+        }
+        Label {
+            Layout.topMargin: 20
+            visible: root.picking
+            text: qsTr("Drive")
+            font.bold: true
+            color: root.ink
+        }
+        PreferenceComboBox {
+            id: drivePicker
+            objectName: "drivePicker"
+            visible: root.picking
+            Layout.topMargin: 20
+            Layout.rightMargin: 24
+            Layout.preferredWidth: 360
+            Layout.preferredHeight: 40
+            model: root.destinations ? root.destinations.accounts : []
+            textRole: "label"
+            valueRole: "key"
+            Accessible.name: qsTr("Drive de destination")
+            currentIndex: count > 0 ? Math.max(0, indexOfValue(root.destinations.selectedAccount)) : -1
+            indicator: ChevronIcon {
+                anchors.right: parent.right
+                anchors.rightMargin: 12
+                anchors.verticalCenter: parent.verticalCenter
+                direction: "down"
+                strokeColor: drivePicker.palette.text
+            }
+            onActivated: root.destinations.selectAccount(currentValue)
+            HelpTip { text: qsTr("Choisit parmi les drives connectés à IPR.") }
+        }
+    }
+
+    component Pane: Rectangle {
         id: pane
         required property string heading
-        required property string countText
+        property alias tools: paneTools.data
         default property alias entries: paneContent.data
-        color: root.palette.button
-        border.color: root.palette.mid
-        radius: 6
+        color: "transparent"
+        border.color: root.cardBorder
+        radius: 8
         ColumnLayout {
             anchors.fill: parent
-            anchors.margins: 12
-            spacing: 10
+            anchors.margins: 16
+            spacing: 12
             RowLayout {
                 Layout.fillWidth: true
+                Layout.preferredHeight: 32
+                spacing: 4
                 Label {
                     Layout.fillWidth: true
                     text: pane.heading
+                    font.pixelSize: 16
                     font.bold: true
-                    color: root.palette.windowText
+                    color: root.ink
+                    elide: Text.ElideRight
                 }
-                Label {
-                    text: pane.countText
-                    color: root.palette.windowText
+                RowLayout {
+                    id: paneTools
+                    spacing: 4
                 }
             }
             ColumnLayout {
                 id: paneContent
                 Layout.fillWidth: true
                 Layout.fillHeight: true
-                spacing: 0
+                spacing: 8
             }
+        }
+    }
+
+    component LinkButton: Basic.Button {
+        id: link
+        flat: true
+        padding: 6
+        font.underline: hovered || visualFocus
+        contentItem: Label { text: link.text; color: root.ink; font: link.font }
+        background: Rectangle {
+            radius: 4
+            color: link.down ? root.cardBackground : "transparent"
+            border.color: link.visualFocus ? root.ink : "transparent"
         }
     }
 
@@ -68,49 +143,34 @@ Basic.Dialog {
         spacing: 16
 
         RowLayout {
-            Layout.fillWidth: true
-            visible: root.picking
-            spacing: 12
-            Label {
-                text: qsTr("Drive de destination")
-                font.bold: true
-            }
-            PreferenceComboBox {
-                id: drivePicker
-                objectName: "drivePicker"
-                Layout.fillWidth: true
-                Layout.maximumWidth: 520
-                Layout.preferredHeight: 40
-                model: root.destinations ? root.destinations.accounts : []
-                textRole: "label"
-                valueRole: "key"
-                Accessible.name: qsTr("Drive de destination")
-                currentIndex: count > 0 ? Math.max(0, indexOfValue(root.destinations.selectedAccount)) : -1
-                indicator: ChevronIcon {
-                    anchors.right: parent.right
-                    anchors.rightMargin: 12
-                    anchors.verticalCenter: parent.verticalCenter
-                    direction: "down"
-                    strokeColor: drivePicker.palette.text
-                }
-                onActivated: root.destinations.selectAccount(currentValue)
-                HelpTip { text: qsTr("Choisit parmi les drives connectés à IPR.") }
-            }
-            Item { Layout.fillWidth: true }
-        }
-        RowLayout {
             visible: root.picking
             Layout.fillWidth: true
             Layout.fillHeight: true
-            spacing: 16
+            spacing: 20
 
-            ReviewPane {
+            Pane {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
-                Layout.preferredWidth: 480
-                heading: qsTr("Dossiers de destination")
-                countText: qsTr("Sélection : %1 / %2").arg(root.destinations ? root.destinations.selectedFolders.length : 0)
-                               .arg(folderList.count)
+                Layout.preferredWidth: 520
+                heading: qsTr("1. Dossiers de destination")
+                tools: [
+                    LinkButton {
+                        objectName: "driveSelectAll"
+                        visible: folderList.count > 1
+                        text: qsTr("Tout sélectionner")
+                        enabled: root.selectedCount < folderList.count
+                        onClicked: root.selectAllFolders(true)
+                        HelpTip { text: qsTr("Coche tous les dossiers de ce drive.") }
+                    },
+                    LinkButton {
+                        objectName: "driveSelectNone"
+                        visible: folderList.count > 1
+                        text: qsTr("Aucun")
+                        enabled: root.selectedCount > 0
+                        onClicked: root.selectAllFolders(false)
+                        HelpTip { text: qsTr("Décoche tous les dossiers.") }
+                    }
+                ]
 
                 Label {
                     Layout.fillWidth: true
@@ -118,6 +178,7 @@ Basic.Dialog {
                     text: root.picking && root.destinations ? root.destinations.message : ""
                     textFormat: Text.PlainText
                     wrapMode: Text.WordWrap
+                    color: root.ink
                 }
                 ListView {
                     id: folderList
@@ -125,19 +186,23 @@ Basic.Dialog {
                     Layout.fillWidth: true
                     Layout.fillHeight: true
                     clip: true
-                    spacing: 6
+                    spacing: 8
+                    keyNavigationEnabled: true
                     model: root.destinations ? root.destinations.folders : []
                     Basic.ScrollBar.vertical: Basic.ScrollBar { }
                     delegate: Basic.ItemDelegate {
                         id: folderRow
                         required property var modelData
                         readonly property bool selected: root.destinations.selectedFolders.indexOf(modelData.id) >= 0
-                        readonly property color rowText: selected ? root.selectedText : root.palette.text
-                        readonly property color rowBackground: selected ? root.selectedBackground : root.palette.base
+                        readonly property color rowText: selected ? root.selectedText : root.ink
+                        readonly property color rowBackground: selected ? root.selectedBackground : root.cardBackground
                         objectName: "driveFolderRow_" + modelData.id
-                        width: ListView.view.width - 14
-                        height: 48
+                        width: ListView.view.width - (ListView.view.contentHeight > ListView.view.height ? 14 : 0)
+                        height: 60
+                        leftPadding: 16
+                        rightPadding: 16
                         hoverEnabled: true
+                        focusPolicy: Qt.StrongFocus
                         text: modelData.label
                         Accessible.role: Accessible.CheckBox
                         Accessible.name: text
@@ -148,38 +213,50 @@ Basic.Dialog {
                         Keys.onEnterPressed: clicked()
 
                         background: Rectangle {
-                            radius: 5
-                            color: !folderRow.selected && folderRow.hovered ? root.palette.button : folderRow.rowBackground
-                            border.color: folderRow.activeFocus ? folderRow.rowText
-                                          : folderRow.selected ? root.selectionBorder : root.palette.mid
-                            border.width: folderRow.activeFocus || folderRow.selected ? 2 : 1
+                            radius: 8
+                            color: folderRow.down ? Qt.darker(folderRow.rowBackground, root.lightPalette ? 1.06 : 1.15)
+                                                  : folderRow.rowBackground
+                            border.width: 2
+                            border.color: folderRow.selected ? root.selectedBackground
+                                          : folderRow.hovered ? root.selectedBackground : root.cardBorder
+                            // Keyboard focus: a ring outside the card, in the text colour.
+                            Rectangle {
+                                anchors.fill: parent
+                                anchors.margins: -4
+                                radius: 11
+                                color: "transparent"
+                                border.width: 2
+                                border.color: root.ink
+                                visible: folderRow.visualFocus
+                            }
                         }
                         contentItem: RowLayout {
-                            spacing: 12
+                            spacing: 14
                             Rectangle {
-                                Layout.preferredWidth: 22
-                                Layout.preferredHeight: 22
-                                radius: 4
-                                color: folderRow.selected ? root.actionBackground : root.palette.base
-                                border.color: folderRow.selected ? root.actionBackground : root.palette.text
+                                Layout.preferredWidth: 24
+                                Layout.preferredHeight: 24
+                                radius: 5
+                                color: folderRow.selected ? root.selectedText : "transparent"
+                                border.width: 2
+                                border.color: folderRow.selected ? root.selectedText : root.cardBorder
                                 Canvas {
                                     anchors.centerIn: parent
-                                    width: 14
-                                    height: 14
+                                    width: 16
+                                    height: 16
                                     visible: folderRow.selected
-                                    property color stroke: root.actionText
+                                    property color stroke: root.selectedBackground
                                     onStrokeChanged: requestPaint()
                                     onPaint: {
                                         const pen = getContext("2d")
                                         pen.reset()
                                         pen.strokeStyle = stroke
-                                        pen.lineWidth = 2
+                                        pen.lineWidth = 2.5
                                         pen.lineCap = "round"
                                         pen.lineJoin = "round"
                                         pen.beginPath()
-                                        pen.moveTo(2, 7)
-                                        pen.lineTo(5, 10)
-                                        pen.lineTo(12, 3)
+                                        pen.moveTo(3, 8)
+                                        pen.lineTo(6.5, 11.5)
+                                        pen.lineTo(13, 4.5)
                                         pen.stroke()
                                     }
                                 }
@@ -189,47 +266,87 @@ Basic.Dialog {
                                 text: folderRow.text
                                 textFormat: Text.PlainText
                                 color: folderRow.rowText
+                                font.pixelSize: 15
                                 font.bold: folderRow.selected
                                 elide: Text.ElideRight
                             }
                         }
-                        HelpTip { text: qsTr("Cliquez sur la ligne pour ajouter ou retirer ce dossier de l’envoi.") }
+                        HelpTip { text: qsTr("Cliquez n’importe où sur le dossier pour l’ajouter à l’envoi ou l’en retirer.") }
                     }
                 }
             }
 
-            ReviewPane {
+            Pane {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
-                Layout.preferredWidth: 420
-                heading: qsTr("Photos à envoyer en JPEG")
-                countText: String(photoList.count)
+                Layout.preferredWidth: 560
+                heading: qsTr("2. Photos à envoyer en JPEG")
+                tools: [
+                    Label {
+                        text: qsTr("%n photo(s)", "", photoList.count)
+                        color: root.quietText
+                    }
+                ]
 
-                ListView {
+                GridView {
                     id: photoList
                     objectName: "drivePhotoList"
                     Layout.fillWidth: true
                     Layout.fillHeight: true
                     clip: true
-                    spacing: 6
-                    model: root.destinations ? root.destinations.photoNames : []
+                    interactive: contentHeight > height
+                    cellWidth: Math.floor(width / Math.max(1, Math.floor(width / 168)))
+                    cellHeight: 156
+                    model: root.photos
                     Basic.ScrollBar.vertical: Basic.ScrollBar { }
-                    delegate: Label {
-                        required property string modelData
-                        width: ListView.view.width - 14
-                        height: Math.max(40, implicitHeight)
-                        padding: 8
-                        text: modelData
-                        textFormat: Text.PlainText
-                        color: root.palette.text
-                        wrapMode: Text.WrapAnywhere
-                        maximumLineCount: 2
-                        elide: Text.ElideRight
-                        verticalAlignment: Text.AlignVCenter
-                        background: Rectangle { color: root.palette.base; radius: 5 }
-                        HoverHandler { id: photoHover }
-                        ToolTip.visible: photoHover.hovered && truncated
-                        ToolTip.text: text
+                    delegate: Item {
+                        id: photoCell
+                        required property var modelData
+                        width: GridView.view.cellWidth
+                        height: GridView.view.cellHeight
+                        Column {
+                            anchors.fill: parent
+                            anchors.margins: 6
+                            spacing: 6
+                            Rectangle {
+                                width: parent.width
+                                height: 112
+                                radius: 4
+                                color: Qt.darker(root.palette.window, root.lightPalette ? 1.08 : 1.35)
+                                Image {
+                                    id: thumbnail
+                                    anchors.fill: parent
+                                    anchors.margins: 2
+                                    source: root.thumbnailFor(photoCell.modelData)
+                                    sourceSize.width: 320
+                                    sourceSize.height: 224
+                                    fillMode: Image.PreserveAspectFit
+                                    asynchronous: true
+                                    cache: false
+                                }
+                                Label {
+                                    anchors.centerIn: parent
+                                    visible: thumbnail.status !== Image.Ready
+                                    text: photoCell.modelData.name.split(".").pop().toUpperCase()
+                                    textFormat: Text.PlainText
+                                    color: root.quietText
+                                    font.pixelSize: 18
+                                    font.bold: true
+                                }
+                            }
+                            Label {
+                                id: photoName
+                                width: parent.width
+                                horizontalAlignment: Text.AlignHCenter
+                                text: photoCell.modelData.name
+                                textFormat: Text.PlainText
+                                color: root.ink
+                                elide: Text.ElideMiddle
+                                HoverHandler { id: nameHover }
+                                ToolTip.visible: nameHover.hovered && truncated
+                                ToolTip.text: text
+                            }
+                        }
                     }
                 }
             }
@@ -241,6 +358,7 @@ Basic.Dialog {
                            .arg(root.destinations.total).arg(root.destinations.photo) : ""
             textFormat: Text.PlainText
             wrapMode: Text.WordWrap
+            color: root.ink
         }
         Label {
             Layout.fillWidth: true
@@ -248,6 +366,7 @@ Basic.Dialog {
             text: visible ? qsTr("Dossier en cours : %1").arg(root.destinations.folderName) : ""
             textFormat: Text.PlainText
             wrapMode: Text.WordWrap
+            color: root.ink
         }
         ProgressBar {
             Layout.fillWidth: true
@@ -262,6 +381,7 @@ Basic.Dialog {
             text: root.destinations ? root.destinations.message : ""
             textFormat: Text.PlainText
             wrapMode: Text.WordWrap
+            color: root.ink
         }
         ScrollView {
             Layout.fillWidth: true
@@ -269,11 +389,11 @@ Basic.Dialog {
             visible: root.finished && root.destinations.failures.length > 0
             clip: true
             Label {
-                id: failureList
                 width: parent ? parent.width : 0
                 text: root.destinations ? root.destinations.failures.join("\n") : ""
                 textFormat: Text.PlainText
                 wrapMode: Text.WordWrap
+                color: root.ink
             }
         }
         RowLayout {
@@ -289,7 +409,7 @@ Basic.Dialog {
                 HelpTip { text: qsTr("Choisit la galerie à vérifier dans le navigateur.") }
             }
             PreferenceButton {
-                palette.buttonText: root.palette.windowText
+                palette.buttonText: root.ink
                 text: qsTr("Ouvrir le dossier sur le site")
                 enabled: linkPicker.currentIndex >= 0
                 onClicked: Qt.openUrlExternally(linkPicker.currentValue)
@@ -302,10 +422,24 @@ Basic.Dialog {
         }
         RowLayout {
             Layout.fillWidth: true
-            Item { Layout.fillWidth: true }
+            spacing: 12
+            Label {
+                objectName: "driveSendSummary"
+                Layout.fillWidth: true
+                visible: root.picking
+                text: root.selectedCount > 0
+                      ? qsTr("%n photo(s)", "", root.photos.length) + "  →  " + qsTr("%n dossier(s)", "", root.selectedCount)
+                      : qsTr("Choisissez au moins un dossier.")
+                textFormat: Text.PlainText
+                color: root.ink
+                font.pixelSize: 15
+                elide: Text.ElideRight
+            }
+            Item { Layout.fillWidth: true; visible: !root.picking }
             PreferenceButton {
-                Layout.preferredHeight: 40
-                palette.buttonText: root.palette.windowText
+                Layout.minimumWidth: 110
+                Layout.preferredHeight: 42
+                palette.buttonText: root.ink
                 text: root.inProgress ? qsTr("Arrêter l’envoi") : qsTr("Fermer")
                 enabled: !root.inProgress || !root.destinations.cancelling
                 onClicked: {
@@ -315,15 +449,17 @@ Basic.Dialog {
                 HelpTip { text: qsTr("Arrête les envois restants ou ferme le bilan.") }
             }
             PreferenceButton {
-                Layout.minimumWidth: 124
-                Layout.preferredHeight: 40
-                palette.button: root.actionBackground
-                palette.buttonText: root.actionText
-                palette.mid: Qt.tint(root.actionBackground, root.lightPalette ? "#20000000" : "#24ffffff")
+                objectName: "driveSendButton"
+                Layout.minimumWidth: 140
+                Layout.preferredHeight: 42
+                palette.button: root.selectedBackground
+                palette.buttonText: root.selectedText
+                palette.mid: root.selectedBackground
+                font.bold: true
                 text: qsTr("Envoyer")
                 visible: root.picking
                 enabled: Boolean(root.destinations && !root.destinations.loading
-                                 && root.destinations.selectedFolders.length > 0 && root.destinations.total > 0)
+                                 && root.selectedCount > 0 && root.destinations.total > 0)
                 onClicked: root.destinations.sendSelected()
                 HelpTip { text: qsTr("Envoie les JPEG dans tous les dossiers cochés.") }
             }

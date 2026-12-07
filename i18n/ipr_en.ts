@@ -1177,22 +1177,6 @@ IPR is free software: you can redistribute it and modify it under the terms of t
         <translation>Send Photos</translation>
     </message>
     <message>
-        <source>Dossiers de destination</source>
-        <translation>Destination folders</translation>
-    </message>
-    <message>
-        <source>Sélection : %1 / %2</source>
-        <translation>Selected: %1 / %2</translation>
-    </message>
-    <message>
-        <source>Cliquez sur la ligne pour ajouter ou retirer ce dossier de l’envoi.</source>
-        <translation>Click the row to add or remove this folder from the upload.</translation>
-    </message>
-    <message>
-        <source>Photos à envoyer en JPEG</source>
-        <translation>Photos to send as JPEG</translation>
-    </message>
-    <message>
         <source>Photo %1 sur %2 · %3</source>
         <translation>Photo %1 of %2 · %3</translation>
     </message>
@@ -1201,8 +1185,47 @@ IPR is free software: you can redistribute it and modify it under the terms of t
         <translation>Destination Drive</translation>
     </message>
     <message>
+        <source>Drive</source>
+        <translation>Drive</translation>
+    </message>
+    <message>
         <source>Choisit parmi les drives connectés à IPR.</source>
         <translation>Chooses from the drives connected to IPR.</translation>
+    </message>
+    <message>
+        <source>1. Dossiers de destination</source>
+        <translation>1. Destination folders</translation>
+    </message>
+    <message>
+        <source>Tout sélectionner</source>
+        <translation>Select all</translation>
+    </message>
+    <message>
+        <source>Coche tous les dossiers de ce drive.</source>
+        <translation>Selects every folder of this drive.</translation>
+    </message>
+    <message>
+        <source>Aucun</source>
+        <translation>None</translation>
+    </message>
+    <message>
+        <source>Décoche tous les dossiers.</source>
+        <translation>Clears every folder.</translation>
+    </message>
+    <message>
+        <source>Cliquez n’importe où sur le dossier pour l’ajouter à l’envoi ou l’en retirer.</source>
+        <translation>Click anywhere on the folder to add it to the upload or remove it.</translation>
+    </message>
+    <message>
+        <source>2. Photos à envoyer en JPEG</source>
+        <translation>2. Photos to send as JPEG</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n photo(s)</source>
+        <translation>
+            <numerusform>%n photo</numerusform>
+            <numerusform>%n photos</numerusform>
+        </translation>
     </message>
     <message>
         <source>Dossier en cours : %1</source>
@@ -1227,6 +1250,17 @@ IPR is free software: you can redistribute it and modify it under the terms of t
     <message>
         <source>Ouvre la galerie dans le navigateur pour vérifier les photos reçues.</source>
         <translation>Opens the gallery in the browser so you can check the photos received.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n dossier(s)</source>
+        <translation>
+            <numerusform>%n folder</numerusform>
+            <numerusform>%n folders</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Choisissez au moins un dossier.</source>
+        <translation>Choose at least one folder.</translation>
     </message>
     <message>
         <source>Arrêter l’envoi</source>

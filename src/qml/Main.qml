@@ -660,9 +660,10 @@ ApplicationWindow {
         id: driveExportDialog
         objectName: "driveExportDialog"
         destinations: root.destinations
+        editor: imageEditor
         anchors.centerIn: Overlay.overlay
-        width: Math.min(root.width - 64, 1120)
-        height: Math.min(root.height - 48, 690)
+        width: Math.min(root.width - 64, 1240)
+        height: Math.min(root.height - 48, 780)
         palette: root.palette
     }
 

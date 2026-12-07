@@ -19,7 +19,8 @@ class ExportDestinations final : public QObject {
     Q_PROPERTY(QVariantList folders READ folders NOTIFY foldersChanged)
     Q_PROPERTY(QString selectedAccount READ selectedAccount NOTIFY foldersChanged)
     Q_PROPERTY(QStringList selectedFolders READ selectedFolders NOTIFY selectionChanged)
-    Q_PROPERTY(QStringList photoNames READ photoNames NOTIFY photosChanged)
+    // The photos to send: {name, url}; url is empty for the open photo, which is exported from memory.
+    Q_PROPERTY(QVariantList photos READ photos NOTIFY photosChanged)
     Q_PROPERTY(QString accountMessage READ accountMessage NOTIFY accountsChanged)
     Q_PROPERTY(QString message READ message NOTIFY changed)
     Q_PROPERTY(QStringList failures READ failures NOTIFY changed)
@@ -52,6 +53,7 @@ public:
     QString selectedAccount() const { return m_selectedAccount; }
     QStringList selectedFolders() const { return m_selectedFolders; }
     QStringList photoNames() const { return m_photoNames; }
+    QVariantList photos() const;
     QString accountMessage() const;
     QString message() const;
     QStringList failures() const { return m_failures; }

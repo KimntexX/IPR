@@ -352,6 +352,9 @@ bool editorRoundTrip()
         ok &= check(waitFor([&] { return !exports.loading() && exports.folders().size() == 2; })
                     && server.posts == 0 && exports.photoNames() == QStringList{QStringLiteral("a.png")}
                     && exports.selectedFolders() == QStringList{gallery}, "preparation lists the photo and defaults to one folder");
+        ok &= check(exports.photos().size() == 1
+                    && exports.photos().first().toMap().value(QStringLiteral("url")).toUrl().isEmpty(),
+                    "the open photo, exported from memory, has no file to show as a thumbnail");
         exports.setFolderSelected(gallery, false);
         exports.sendSelected();
         ok &= check(!exports.busy() && server.posts == 0, "no upload when every folder is unchecked");
@@ -381,6 +384,10 @@ bool editorRoundTrip()
                     && exports.selectedFolders() == QStringList{gallery, otherGallery}
                     && exports.photoNames() == QStringList{QStringLiteral("a.png"), QStringLiteral("b.png")},
                     "both previous folders and the source filenames are restored");
+        ok &= check(exports.photos().size() == 2
+                    && exports.photos().at(0).toMap().value(QStringLiteral("url")).toUrl() == QUrl::fromLocalFile(a)
+                    && exports.photos().at(1).toMap().value(QStringLiteral("name")).toString() == QStringLiteral("b.png"),
+                    "the selection lists each photo with its file, for its thumbnail");
         exports.sendSelected();
         ok &= check(waitFor([&] { return exports.finished() && tempEmpty(); })
                     && exports.failures().isEmpty() && server.posts == 6 && rendered == 3 && server.validPosts,

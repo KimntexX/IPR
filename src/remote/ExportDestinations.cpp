@@ -439,6 +439,18 @@ void ExportDestinations::removeAccount(const QString &key)
     dispatch([key](Worker &worker) { worker.remove(key); });
 }
 
+QVariantList ExportDestinations::photos() const
+{
+    QVariantList rows;
+    for (qsizetype i = 0; i < m_files.size(); ++i) {
+        const QFileInfo file(m_files.at(i));
+        rows.append(QVariantMap{{QStringLiteral("name"), m_photoNames.value(i)},
+                                {QStringLiteral("url"), m_exportFromFiles && file.isAbsolute()
+                                                         ? QUrl::fromLocalFile(file.filePath()) : QUrl()}});
+    }
+    return rows;
+}
+
 void ExportDestinations::prepare(bool selection, int quality, const QUrl &target)
 {
     if (m_busy || m_configuring)
