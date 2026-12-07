@@ -2,7 +2,8 @@
 
 # Résumé de validation de la release
 
-Release `v0.9.154-beta`, bêta finale, état au 29 novembre 2026. Ce résumé
+État de `dev` au 7 décembre 2026 (`v0.9.188-beta`), préparé pour la prochaine
+promotion vers `main` ; la dernière release publiée est `v0.9.154-beta`. Ce résumé
 reprend la [matrice de validation](../validation/matrice-validation.md) ; les
 mesures, analyses et preuves complètes restent sur la branche `dev`, au commit
 dont cette version est issue (voir `release-manifest.json` à la racine) ; les
@@ -11,8 +12,8 @@ liens ci-dessous y mènent.
 ## Vérifications et distributions de cette release
 
 - Source : le commit de `dev` inscrit dans `release-manifest.json`, avec sa CI
-  complète verte. La bêta est aussi publiée en préversion depuis `dev`
-  ([v0.9.154-beta](https://github.com/KimntexX/IPR/releases/tag/v0.9.154-beta)).
+  complète verte. Chaque version validée est aussi étiquetée sur `dev`
+  ([v0.9.188-beta](https://github.com/KimntexX/IPR/releases/tag/v0.9.188-beta)).
 - Promotion filtrée : manifeste et empreintes vérifiés ; tests, analyseurs et
   mesures restent sur `dev`.
 - Distributions autorisées : Windows x64 standalone (ZIP et installateur),
@@ -24,6 +25,9 @@ liens ci-dessous y mènent.
 - Les modèles sont récupérés au moment de l'empaquetage depuis la préversion,
   et leurs empreintes SHA-256 sont contrôlées contre les manifestes
   `packaging/neural-model.json` et `packaging/segmentation-model.json`.
+- Licences : chaque paquet porte les notices de ce qu'il livre, dont celles de
+  Qt tirées de ses documents SPDX ; inventaire audité le 7 décembre 2026 dans
+  [licenses/README.md](../../licenses/README.md).
 
 Ces contrôles ne constituent ni une qualification de tous les Linux, ni un
 test manuel complet sur des machines utilisateur sans outils de développement.
@@ -59,8 +63,8 @@ R6 Mark III ; pour les autres boîtiers, elle est estimée sur la photo.
 | Couleur | Vibrance, saturation, mélangeur TSL, étalonnage des couleurs, couleur du point, courbes | Grands ciels bleus saturés à +100 (vibrance) |
 | Effets | Texture, clarté, correction du voile, grain, flou | Halos de clarté en contre-jour ; voile sur les scènes nocturnes |
 | Détail | Réduction du bruit, netteté calibrée sur Lightroom | IPR retire moins de bruit de luminance que Lightroom et garde plus de détail (choix technique) ; images très bruitées à améliorer ([#14](https://github.com/KimntexX/IPR/issues/14)) ; réglage Détail de la netteté ([#13](https://github.com/KimntexX/IPR/issues/13)) |
-| Optique | Correction d'objectif, aberration chromatique latérale | Intensité non réglable ; profils d'objectif à valider plus largement ([#26](https://github.com/KimntexX/IPR/issues/26)) |
-| Base | Profil Camera Neutral à l'ouverture, noir automatique des profils DCP | Fidélité à Lightroom non mesurée ; noirs de nuit ([#38](https://github.com/KimntexX/IPR/issues/38)) |
+| Optique | Correction d'objectif, aberration chromatique latérale ; profils d'objectif d'Adobe s'ils sont installés, sinon de Lensfun | Intensité non réglable ; profils d'objectif à valider plus largement ([#26](https://github.com/KimntexX/IPR/issues/26)) ; profil enregistré par le boîtier dans le CR3 ([#45](https://github.com/KimntexX/IPR/issues/45)) |
+| Base | Styles d'IPR Neutral, Standard et Vivid du 60D et du R6 Mark III ; Camera Neutral d'Adobe à l'ouverture s'il est installé ; noir automatique des profils DCP | Fidélité à Lightroom non mesurée ; noirs de nuit ([#38](https://github.com/KimntexX/IPR/issues/38)) ; profils mesurés sur mire après la v1 ([#39](https://github.com/KimntexX/IPR/issues/39)) |
 
 ## Panneaux de la bêta
 
@@ -75,13 +79,18 @@ reste partielle, suivie par son issue.
 | Débruitage IA | Réseau sur la mosaïque RAW, facultatif, désactivé par défaut | [#32](https://github.com/KimntexX/IPR/issues/32) |
 | Assembler | Empilement antibruit, panorama horizontal ou vertical, fusion HDR | [#23](https://github.com/KimntexX/IPR/issues/23), [#25](https://github.com/KimntexX/IPR/issues/25), [#27](https://github.com/KimntexX/IPR/issues/27), [#42](https://github.com/KimntexX/IPR/issues/42) |
 
+La qualification du bruit d'un boîtier se fait dans l'application (menu
+Préférences) : elle mesure la loi de bruit sur une série de prises et
+l'enregistre comme profil local ([#34](https://github.com/KimntexX/IPR/issues/34)).
+
 Les fonctions d'IA (débruitage et détection d'objets) s'activent dans les
 préférences et tournent sur la machine : aucune photo n'est envoyée.
 
 ## Flux de travail validés
 
 Application de réglages et export par lot, sélection dans le menu du clic
-droit, actualisation du dossier ouvert, réglages enregistrés dans les fichiers
+droit, actualisation du dossier ouvert, filtre du ruban par étoiles,
+étiquettes de couleur et marque, réglages enregistrés dans les fichiers
 `.ipr` au format 17 (les anciennes versions restent lues), objets des masques
 et retouches rangés dans le dossier `.ipr-data` de la photo, historique des
 retouches, zoom en pleine résolution et comparaison Avant/Après, export JPEG,
@@ -90,10 +99,13 @@ Photoshop et DxO ne sont pas vérifiés ([#9](https://github.com/KimntexX/IPR/is
 
 ## Limites connues
 
-- L'interface est en français ; l'anglais vient avec la stable ([#37](https://github.com/KimntexX/IPR/issues/37)).
+- L'interface est en français et en anglais, selon la langue du système ou le
+  choix des préférences ; le contrôle complet de l'anglais reste à faire
+  ([#37](https://github.com/KimntexX/IPR/issues/37)).
+- Les paquets Windows ne sont pas encore signés : Windows peut avertir au
+  premier lancement ([#33](https://github.com/KimntexX/IPR/issues/33)).
 - Le choix d'un objet travaille sur une vue de 2 048 pixels au plus : contrôler
   le masque à 100 % avant de valider une retouche.
 - Le premier rendu d'un DNG HDR peut écrêter des hautes lumières : baisser
   l'exposition ([#40](https://github.com/KimntexX/IPR/issues/40)).
-- Les messages de l'histogramme restent techniques ([#17](https://github.com/KimntexX/IPR/issues/17)).
 - La validation porte sur les boîtiers ci-dessus, pas sur tous ceux du marché.
