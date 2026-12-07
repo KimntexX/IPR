@@ -966,6 +966,10 @@ isole l'arrondi sans reproduire ce maximum historique à l'identique.
 
   Aucune correction de rendu n'est demandée à l'issue de cette revue. [Réponses de l'utilisateur](../validation/raw/p1-o6-revue-utilisateur-v001-20261205T132953Z.json)
 
+  Le 7 décembre 2026, l'utilisateur juge conformes les trois cas de tons de `6V1A0032` : leur écart
+  est nul au 95e centile et de 40 niveaux sur 65 535 au plus. Seules les deux piles du 60D restent
+  sans verdict. [Réponses v002](../validation/raw/p1-o6-revue-utilisateur-v002-20261207T122639Z.json)
+
 [Issue #31](https://github.com/KimntexX/IPR/issues/31)
 
 - [x] Proposer et vérifier l'oracle analytique indépendant d'OpenCV

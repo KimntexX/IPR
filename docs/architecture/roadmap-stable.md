@@ -100,8 +100,9 @@ les met à jour pour ne garder que le confort (section 4).
 - **Préparation de la release (`patch_release`) :** audit des licences livrées, notices de Qt
   ajoutées aux paquets, matrice de validation et résumé de validation de la release à jour.
 - **P1 :** les blancs, les noirs et la courbe de `6V1A0032` diffèrent de la référence de 40 niveaux
-  sur 65 535 au plus, et de 0 au 95e centile : l'écart est invisible, d'où l'avis « impossible à
-  juger ». Les deux piles du 60D seront jugées avec la nouvelle rafale.
+  sur 65 535 au plus, et de 0 au 95e centile : l'écart est invisible. L'utilisateur les juge conformes
+  le 7 décembre ([réponses v002](../validation/raw/p1-o6-revue-utilisateur-v002-20261207T122639Z.json)). Les deux piles du 60D seront jugées avec la
+  nouvelle rafale.
 
 Ces lots ne remplacent pas les autres jalons (section 8) : la distribution,
 la couleur et la recette photographique avancent en parallèle quand ils ne
@@ -170,9 +171,9 @@ un Windows vierge, contrôle de l'anglais).
   | `patch_neural_restoration` (`551b319`) | Entraînement, export et qualification du U-Net bêta | Conserver comme branche de recherche. Reprendre les jeux de références, le chargeur de poids et les méthodes d'évaluation pour le pilote netteté selon les besoins. |
   | `patch_raw_bench` (`8ec381f`) | Comparaisons RAW, bruit et chrominance autour du DCP, essais après séparation de LibRaw | Conserver comme archive d'études. Porter vers `dev` les bancs individuels quand une nouvelle qualification exige de les rejouer et conserver le lien avec leurs preuves historiques. |
   | `patch_cfa_path_bench` (`473a1a1`, locale) | Comparateur classique de l'étude neuronale, un commit qui dépend encore de `cv::Mat` | Conserver locale. Porter ce comparateur sur `ipr::Image` seulement si une qualification compare de nouveau les deux chemins à partir du même signal CFA. |
-  | `patch_profile_search_cancel` (`2e6e016`, locale) | Recherche des profils annulable | Déjà dans `dev` sous un autre commit (`a1f7042`) : archiver. |
-  | `patch_lens_fill` (`1e83909`, locale) | Agrandissement après une correction en coussinet | Remplacé dans `dev` par l'AutoScale des profils (`e02365f`, #26) : archiver. |
-  | `patch_stack_bayer_drizzle` (`580bee8`, locale) | Essai de drizzle Bayer | Abandonné le 4 décembre 2026, aucun gain de définition (#76) : archiver. |
+  | `patch_profile_search_cancel` (`2e6e016`, locale) | Recherche des profils annulable | Déjà dans `dev` sous un autre commit (`a1f7042`) : **archivée** le 7 décembre 2026, décision de l'utilisateur. |
+  | `patch_lens_fill` (`1e83909`, locale) | Agrandissement après une correction en coussinet | Remplacé dans `dev` par l'AutoScale des profils (`e02365f`, #26) : **archivée** le 7 décembre 2026, décision de l'utilisateur. |
+  | `patch_stack_bayer_drizzle` (`580bee8`, locale) | Essai de drizzle Bayer | Abandonné le 4 décembre 2026, aucun gain de définition (#76) : **archivée** le 7 décembre 2026, décision de l'utilisateur. |
   | `patch_embedded_lens_profile` (`03e940f`, locale) | Évaluation de la distorsion enregistrée par le boîtier et de Lensfun, preuves JSON | À intégrer avec #45, ses preuves restant la mémoire de l'étude. |
   | `patch_lens_assistant` (locale) | Assistant de mesure d'objectif | Attend les prises du Sigma 70-200 et l'essai de l'utilisateur (#26). |
 
