@@ -309,14 +309,23 @@ bool transport()
                 && server.validPosts && progressed, "JPEG, checksum and progress reach the mock server");
 
     server.response = Server::Cut;
-    ok &= check(send(folder, ExportDestination::Progress{}).second == QStringLiteral("delivery_uncertain")
-                && server.posts == 2, "connection cut reports uncertainty without a retry");
+    ok &= check(send(folder, ExportDestination::Progress{}).second == QStringLiteral("delivery_uncertain"),
+                "connection cut reports uncertainty");
+#if QT_VERSION >= QT_VERSION_CHECK(6, 10, 0)
+    ok &= check(server.posts == 2, "connection cut is not retried");
+#else
+    // Before Qt 6.10, Qt itself resends an HTTP/1.1 POST up to three times when the
+    // server closes the connection before answering (QTBUG-134694); IPR cannot stop it.
+    ok &= check(server.posts >= 2 && server.posts <= 5, "connection cut is resent by Qt at most three times");
+#endif
 
     server.response = Server::Hold;
+    const int postsBeforeHold = server.posts;
     std::optional<QString> cancelled;
     client.send(folder, path, std::make_shared<std::atomic_bool>(false), {},
                 [&](qint64, QString error) { cancelled = std::move(error); });
-    ok &= check(waitFor([&] { return server.posts == 3; }), "upload reached the server before cancellation");
+    ok &= check(waitFor([&] { return server.posts == postsBeforeHold + 1; }),
+                "upload reached the server before cancellation");
     client.abort();
     ok &= check(waitFor([&] { return cancelled.has_value(); })
                 && *cancelled == QStringLiteral("delivery_uncertain"), "abort acknowledges possible delivery");
