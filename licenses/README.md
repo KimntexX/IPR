@@ -25,6 +25,7 @@ now leaves them out (`cmake/Deployment.cmake`).
 | Qt 6: Core, Gui, Network, Concurrent, Qml, Quick, Quick Controls, Quick Dialogs, Quick Effects, Quick Layouts, Quick Shapes, Svg, OpenGL, Labs Folder List Model, with their plugins | Application framework | LGPL-3.0 option of Qt, used as shared libraries the user can replace | `LGPL-3.0.txt`, `GPL-3.0.txt`; `Qt/THIRD-PARTY-NOTICES.txt` lists the components bundled in Qt (PCRE2, zlib, libpng, libjpeg, FreeType, HarfBuzz, Unicode data and others) with their licences and copyrights; the SPDX documents (`Qt/*.spdx.json`) come from the Qt build |
 | `opengl32sw.dll` (Windows) | Software OpenGL when no graphics driver works, deployed by Qt | Mesa llvmpipe, MIT, built and distributed by The Qt Company | — (not in Qt's SBOM: see below) |
 | `D3Dcompiler_47.dll` (Windows) | Shader compiler for Qt's Direct3D renderer, deployed by Qt | Microsoft redistributable of the Windows SDK | — |
+| Visual C++ runtime 14.4x (Windows): `msvcp140*.dll`, `vcruntime140*.dll`, `concrt140.dll`, `vccorlib140.dll` | C and C++ runtime that IPR, Qt and ONNX Runtime import; Windows does not ship it, so the DLLs sit beside `appIPR.exe` | Microsoft "Distributable Code" of Visual Studio, copied from the compiler's redistributable folder (app-local deployment) | — |
 | LibRaw | RAW decoding as a fallback, beside IPR's own decoders | LGPL-2.1 option of LibRaw (its CDDL-1.0 option is not compatible with the AGPL and is not used) | `LibRaw-LGPL-2.1.txt`, `vcpkg-libraw.txt` |
 | LibTIFF, libjpeg-turbo, zlib, XZ Utils (liblzma), Little CMS, JasPer, libspng | TIFF export and the libraries LibRaw and LibTIFF load | LibTIFF licence (BSD-like); IJG, BSD-3-Clause and zlib; zlib; 0BSD; MIT; JasPer licence 2.0; BSD-2-Clause | `vcpkg-<name>.txt` on Windows; the Debian `copyright` files on Linux |
 | ONNX Runtime 1.23.0 (Windows) | Neural denoising and click selection | MIT, with its third-party notices | `onnxruntime/LICENSE`, `onnxruntime/ThirdPartyNotices.txt` |
@@ -50,8 +51,10 @@ Not shipped, and so without a notice in the package:
 ## Remaining points
 
 - The packages are not signed yet (Authenticode, issue #33).
-- `opengl32sw.dll` and `D3Dcompiler_47.dll` have no notice in the package yet:
-  add Mesa's MIT notice and Microsoft's redistribution terms, or stop deploying them.
+- `opengl32sw.dll`, `D3Dcompiler_47.dll` and the Visual C++ runtime have no notice
+  in the package yet: add Mesa's MIT notice and Microsoft's redistribution terms,
+  or stop deploying them. App-local runtime DLLs are not updated by Windows Update:
+  a new IPR package brings the newer runtime.
 - The macOS packages (issue #20) take their Qt from Homebrew and do not copy
   its notices yet.
 - These notes are technical project guidance, not legal advice.
@@ -63,6 +66,7 @@ Not shipped, and so without a notice in the package:
 - LibRaw licence choices: <https://github.com/LibRaw/LibRaw/blob/master/COPYRIGHT>
 - ONNX Runtime licence: <https://github.com/microsoft/onnxruntime/blob/main/LICENSE>
 - DirectML licence: <https://www.nuget.org/packages/Microsoft.AI.DirectML/>
+- Visual C++ redistribution: <https://learn.microsoft.com/cpp/windows/redistributing-visual-cpp-files>
 - SAM 2 licence: <https://github.com/facebookresearch/sam2#license>
 - Adobe DNG SDK: <https://www.adobe.com/go/dng_sdk>
 - GNU licences: <https://www.gnu.org/licenses/>

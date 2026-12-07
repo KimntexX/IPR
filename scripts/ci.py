@@ -8,6 +8,7 @@ import platform
 import plistlib
 import re
 import shutil
+import struct
 import subprocess
 import sys
 import tarfile
@@ -166,6 +167,55 @@ def assert_public(stage):
     private += [str(p) for p in stage.rglob('raw-normalization.json')
                 if not audited.is_file() or p.read_bytes() != audited.read_bytes()]
     if private: raise ValueError('Private profiles/calibration in public package: ' + ', '.join(private))
+
+
+def pe_imports(path):
+    """The DLL names a Windows binary imports, delay-loaded ones included, in lower case;
+    empty for a file that is not a PE image."""
+    data = Path(path).read_bytes()
+    if len(data) < 0x40 or data[:2] != b'MZ': return []
+    header = struct.unpack_from('<I', data, 0x3c)[0]
+    if data[header:header + 4] != b'PE\0\0': return []
+    sections, optional_size = struct.unpack_from('<H', data, header + 6)[0], struct.unpack_from('<H', data, header + 20)[0]
+    optional = header + 24
+    directories = optional + (112 if struct.unpack_from('<H', data, optional)[0] == 0x20b else 96)
+    table = optional + optional_size
+    spans = [struct.unpack_from('<IIII', data, table + 40 * i + 8) for i in range(sections)]
+
+    def offset(rva):
+        for size, address, _, raw in spans:
+            if address <= rva < address + max(size, 1): return rva - address + raw
+        raise ValueError(f'{Path(path).name}: import table outside its sections')
+
+    names = []
+    for index, name_field, step in ((1, 12, 20), (13, 4, 32)):   # imports, delay-load imports
+        rva = struct.unpack_from('<I', data, directories + 8 * index)[0]
+        if not rva: continue
+        entry = offset(rva)
+        while name_rva := struct.unpack_from('<I', data, entry + name_field)[0]:
+            start = offset(name_rva)
+            names.append(data[start:data.index(b'\0', start)].decode('ascii').lower())
+            entry += step
+    return names
+
+
+# The Visual C++ runtime: not part of Windows, so a standalone package carries what it imports.
+VC_RUNTIME = re.compile(r'^(msvcp140[a-z0-9_]*|vcruntime140[a-z0-9_]*|concrt140|vccorlib140|vcomp140)\.dll$')
+DEBUG_RUNTIME = re.compile(r'^(msvcp140d[a-z0-9_]*|vcruntime140[a-z0-9_]*d|vcruntime140d[a-z0-9_]*|ucrtbased|concrt140d|vcomp140d)\.dll$')
+
+
+def assert_windows_runtime(stage):
+    """Every Visual C++ runtime DLL a shipped binary imports sits in bin/, beside appIPR.exe,
+    where the loader looks first; a debug runtime, which may not be redistributed, is refused."""
+    bin_dir = stage / 'bin'
+    shipped = {p.name.lower() for p in bin_dir.glob('*.dll')}
+    missing, debug = set(), set()
+    for binary in sorted(p for p in stage.rglob('*') if p.suffix.lower() in ('.exe', '.dll')):
+        for name in pe_imports(binary):
+            if DEBUG_RUNTIME.match(name): debug.add(f'{binary.name} -> {name}')
+            elif VC_RUNTIME.match(name) and name not in shipped: missing.add(f'{binary.name} -> {name}')
+    if debug: raise ValueError('Debug Visual C++ runtime imported: ' + ', '.join(sorted(debug)))
+    if missing: raise ValueError('Visual C++ runtime missing from bin/: ' + ', '.join(sorted(missing)))
 
 
 def shipped_name(name):
@@ -402,6 +452,8 @@ def package(build, output, label, mode, env, runtime_dirs, native_format=None, v
             for binary in (stage / 'appIPR.app/Contents/MacOS').iterdir():
                 if binary.is_file(): rewrite_homebrew(binary)
     assert_public(stage)
+    if os.name == 'nt' and mode == 'standalone':
+        assert_windows_runtime(stage)
     licenses = stage / ('appIPR.app/Contents/Resources/licenses' if platform.system() == 'Darwin' else 'share/IPR/licenses')
     for directory in runtime_dirs:
         vcpkg_share = Path(directory).parent / 'share'

@@ -3,6 +3,7 @@ import contextlib
 import io
 import json
 from pathlib import Path
+import struct
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -104,6 +105,64 @@ class DeploymentTests(unittest.TestCase):
             self.assertNotIn('moc', notices)
             self.assertEqual(ci.qt_notices(stage, root / 'missing', root / 'other'), [])
             self.assertFalse((root / 'other').exists())
+
+    @staticmethod
+    def portable_executable(imports, delayed=()):
+        """A minimal 64-bit PE image whose only section holds its import tables."""
+        raw, rva = 0x200, 0x1000
+        names_at = 20 * (len(imports) + 1) + 32 * (len(delayed) + 1)
+        names = bytearray()
+
+        def name_rva(name):
+            at = rva + names_at + len(names)
+            names.extend(name.encode('ascii') + b'\0')
+            return at
+
+        body = bytearray()
+        for name in imports:
+            body += struct.pack('<5I', 0, 0, 0, name_rva(name), 0)
+        body += bytes(20)
+        delay_rva = rva + len(body)
+        for name in delayed:
+            body += struct.pack('<8I', 1, name_rva(name), 0, 0, 0, 0, 0, 0)
+        body += bytes(32) + names
+        image = bytearray(raw)
+        image[:2] = b'MZ'
+        struct.pack_into('<I', image, 0x3c, 0x40)
+        image[0x40:0x44] = b'PE\0\0'
+        struct.pack_into('<HH', image, 0x44, 0x8664, 1)    # machine, one section
+        struct.pack_into('<H', image, 0x54, 240)           # optional header size
+        optional = 0x58
+        struct.pack_into('<H', image, optional, 0x20b)     # PE32+
+        struct.pack_into('<II', image, optional + 112 + 8, rva, 20 * (len(imports) + 1))
+        if delayed:
+            struct.pack_into('<II', image, optional + 112 + 8 * 13, delay_rva, 32 * (len(delayed) + 1))
+        struct.pack_into('<4I', image, optional + 240 + 8, len(body), rva, len(body), raw)
+        return bytes(image + body)
+
+    def test_pe_imports_list_direct_and_delayed_dlls(self):
+        with tempfile.TemporaryDirectory() as directory:
+            binary, text = Path(directory) / 'a.dll', Path(directory) / 'qmldir'
+            binary.write_bytes(self.portable_executable(['MSVCP140.dll', 'KERNEL32.dll'], ['VCRUNTIME140_1.dll']))
+            text.write_text('module QtQuick\n', encoding='utf8')
+            self.assertEqual(ci.pe_imports(binary), ['msvcp140.dll', 'kernel32.dll', 'vcruntime140_1.dll'])
+            self.assertEqual(ci.pe_imports(text), [])
+
+    def test_windows_package_carries_the_visual_cpp_runtime_it_imports(self):
+        with tempfile.TemporaryDirectory() as directory:
+            stage = Path(directory)
+            (stage / 'bin/plugins/platforms').mkdir(parents=True)
+            (stage / 'bin/appIPR.exe').write_bytes(self.portable_executable(['MSVCP140.dll', 'KERNEL32.dll']))
+            (stage / 'bin/plugins/platforms/qwindows.dll').write_bytes(
+                self.portable_executable(['USER32.dll'], ['VCRUNTIME140_1.dll']))
+            with self.assertRaisesRegex(ValueError, r'appIPR\.exe -> msvcp140\.dll.*qwindows\.dll -> vcruntime140_1\.dll'):
+                ci.assert_windows_runtime(stage)
+            for runtime in ('msvcp140.dll', 'vcruntime140_1.dll'):
+                (stage / 'bin' / runtime).write_bytes(self.portable_executable(['KERNEL32.dll']))
+            ci.assert_windows_runtime(stage)
+            (stage / 'bin/debug.dll').write_bytes(self.portable_executable(['VCRUNTIME140D.dll']))
+            with self.assertRaisesRegex(ValueError, 'Debug Visual C\\+\\+ runtime imported: debug.dll -> vcruntime140d.dll'):
+                ci.assert_windows_runtime(stage)
 
     def test_only_the_own_styles_of_the_repository_are_public(self):
         with tempfile.TemporaryDirectory() as directory:

@@ -429,7 +429,13 @@ Un paquet standalone sans ces documents est refusé. L'inventaire tenu à jour
 est [licenses/README.md](../../licenses/README.md).
 
 Standalone : bibliothèques dynamiques Qt et tierces ; sous Linux restent glibc,
-chargeur et pilotes du système. Système : DLL/bibliothèques et modules QML
+chargeur et pilotes du système. Sous Windows, le runtime Visual C++ (`msvcp140*`,
+`vcruntime140*`…) est copié à côté d'`appIPR.exe` depuis le dossier redistribuable
+du compilateur (`InstallRequiredSystemLibraries`), car Windows ne le fournit pas :
+`scripts/ci.py` lit les imports de chaque `.exe` et `.dll` du paquet et refuse
+une DLL de ce runtime absente de `bin/` ou une version de débogage. Le smoke ne
+le voit pas, car le runtime est déjà dans `System32` sur les postes de build
+(défaut trouvé le 7 décembre 2026 sur une VM Windows 11 neuve : `0xc0000142`). Système : DLL/bibliothèques et modules QML
 doivent être installés dans les versions ABI compatibles. Les paquets natifs
 déclarent les dépendances ; les archives génériques ne les installent pas.
 Windows système nécessite le runtime Visual C++ et Qt/LibRaw/TIFF dans
