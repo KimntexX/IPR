@@ -18,6 +18,9 @@
 namespace {
 
 constexpr qint64 maxJson = 8 * 1024 * 1024;
+// Set on a reply that IPR aborts itself (the user cancels): any other cancellation is an expired
+// transfer timeout, which Qt before 6.11 reports as OperationCanceledError too.
+constexpr char abortedByIpr[] = "iprAborted";
 
 qint64 retryDelay(const QByteArray &header)
 {
@@ -54,7 +57,8 @@ QString failure(QNetworkReply &reply, int status, const QJsonObject &data, bool 
     if (upload)
         return QStringLiteral("delivery_uncertain");
     switch (reply.error()) {
-    case QNetworkReply::OperationCanceledError: return QStringLiteral("cancelled");
+    case QNetworkReply::OperationCanceledError:
+        return reply.property(abortedByIpr).toBool() ? QStringLiteral("cancelled") : QStringLiteral("timeout");
     case QNetworkReply::TimeoutError: return QStringLiteral("timeout");
     default: return QStringLiteral("network");
     }
@@ -220,8 +224,10 @@ void IprDestination::send(const QUuid &folder, const QString &jpeg, const Export
 void IprDestination::abort()
 {
     for (auto *reply : m_network.findChildren<QNetworkReply *>()) {
-        if (!reply->isFinished())
+        if (!reply->isFinished()) {
+            reply->setProperty(abortedByIpr, true);
             reply->abort();
+        }
         reply->deleteLater();
     }
 }
@@ -276,7 +282,9 @@ void IprDestination::request(const QUrl &url, std::unique_ptr<QHttpMultiPart> mu
         const auto data = QJsonDocument::fromJson(response->data).object();
         if (status == 429)
             m_retry.insert(key, QDeadlineTimer(retryDelay(reply->rawHeader("Retry-After"))));
-        auto error = failure(*reply, status, data, upload);
+        // An oversized reply is aborted on purpose: report it as such, not as a timeout.
+        auto error = response->tooBig ? (upload ? QStringLiteral("delivery_uncertain") : QStringLiteral("response"))
+                                      : failure(*reply, status, data, upload);
         if (error.isEmpty() && (response->tooBig || data.isEmpty() || status != (upload ? 201 : 200)))
             error = upload ? QStringLiteral("delivery_uncertain") : QStringLiteral("response");
         if (form) {
