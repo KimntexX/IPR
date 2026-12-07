@@ -174,6 +174,7 @@ un Windows vierge, contrôle de l'anglais).
   | `patch_profile_search_cancel` (`2e6e016`, locale) | Recherche des profils annulable | Déjà dans `dev` sous un autre commit (`a1f7042`) : **archivée** le 7 décembre 2026, décision de l'utilisateur. |
   | `patch_lens_fill` (`1e83909`, locale) | Agrandissement après une correction en coussinet | Remplacé dans `dev` par l'AutoScale des profils (`e02365f`, #26) : **archivée** le 7 décembre 2026, décision de l'utilisateur. |
   | `patch_stack_bayer_drizzle` (`580bee8`, locale) | Essai de drizzle Bayer | Abandonné le 4 décembre 2026, aucun gain de définition (#76) : **archivée** le 7 décembre 2026, décision de l'utilisateur. |
+  | `patch_cloud_sources` (`1a85bbb`, locale) | Prototype de navigation dans les photos d'un serveur IPR v1 (drive-photo) pour les ouvrir et les retoucher | Fondé sur une première consigne erronée : drive-photo partage des photos finies et n'est pas un stockage de photos à retoucher. IPR y envoie seulement (`patch_export_destinations`, #81) ; drive-photo n'est pas une source du panneau Sources (#85) : **archivée** le 7 décembre 2026, décision de l'utilisateur. |
   | `patch_embedded_lens_profile` (`03e940f`, locale) | Évaluation de la distorsion enregistrée par le boîtier et de Lensfun, preuves JSON | À intégrer avec #45, ses preuves restant la mémoire de l'étude. |
   | `patch_lens_assistant` (locale) | Assistant de mesure d'objectif | Attend les prises du Sigma 70-200 et l'essai de l'utilisateur (#26). |
 
