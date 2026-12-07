@@ -22,7 +22,7 @@ ColumnLayout {
             { id: "save", label: qsTr("Enregistrer les réglages") },
             { id: "export", label: qsTr("Exporter…") },
             { id: "exportSelection", label: qsTr("Exporter la sélection…") },
-            { id: "sendPhoto", label: qsTr("Envoyer vers drive-photo…") },
+            { id: "sendPhoto", label: qsTr("Envoyer vers drive…") },
             { id: "sendSelection", label: qsTr("Envoyer la sélection…") },
             { id: "duplicate", label: qsTr("Dupliquer le fichier et ses réglages") },
             { id: "quit", label: qsTr("Quitter") } ] },

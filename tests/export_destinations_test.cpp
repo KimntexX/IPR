@@ -26,6 +26,7 @@
 namespace {
 
 const QString gallery = QStringLiteral("3e4c40e7-c339-41c5-8929-bcede9fc1051");
+const QString otherGallery = QStringLiteral("b951273a-ef61-4ea6-81d1-a80733be68a4");
 const QString readOnlyGallery = QStringLiteral("801eb95c-6ba4-46da-80bf-a5e543ddbaf0");
 const QUuid folder(gallery);
 const QByteArray token = QByteArray("dpa_") + QByteArray(43, 'A'); // Synthetic fixture.
@@ -69,7 +70,7 @@ QJsonObject folders()
             {QStringLiteral("owner"), QJsonObject{{QStringLiteral("id"), 7}, {QStringLiteral("name"), QStringLiteral("Test")}}},
             {QStringLiteral("can_upload"), allowed}, {QStringLiteral("web_url"), QStringLiteral("/gallery/") + key + u'/'}};
     };
-    return {{QStringLiteral("folders"), QJsonArray{row(gallery, true), row(readOnlyGallery, false)}}};
+    return {{QStringLiteral("folders"), QJsonArray{row(gallery, true), row(otherGallery, true), row(readOnlyGallery, false)}}};
 }
 
 class Server {
@@ -133,12 +134,16 @@ public:
                 ? data.sliced(jpegStart, jpegEnd + 2 - jpegStart) : QByteArray{};
             const auto hash = QCryptographicHash::hash(jpeg, QCryptographicHash::Sha256).toHex();
             const auto expected = "name=\"sha256\"\r\n\r\n" + hash;
-            const auto destination = "/api/v1/folders/" + gallery.toUtf8() + "/pictures/";
-            validPosts &= path == destination && headers.contains("multipart/form-data; boundary=")
+            const auto folderId = QString::fromLatin1(path.split('/').value(4));
+            validPosts &= (folderId == gallery || folderId == otherGallery)
+                       && path == "/api/v1/folders/" + folderId.toUtf8() + "/pictures/"
+                       && headers.contains("multipart/form-data; boundary=")
                        && data.contains("name=\"file\"; filename=") && data.contains(expected)
                        && !QImage::fromData(jpeg, "JPEG").isNull();
             names.append(data.split('\n').value(1));
-            const QJsonObject picture{{QStringLiteral("id"), posts}, {QStringLiteral("folder"), gallery}};
+            destinations.append(folderId);
+            checksums.append(hash);
+            const QJsonObject picture{{QStringLiteral("id"), posts}, {QStringLiteral("folder"), folderId}};
             reply(socket, "201 Created", QJsonDocument(QJsonObject{
                 {QStringLiteral("picture"), picture}}).toJson(QJsonDocument::Compact));
         } else if (response == Proxy) {
@@ -169,6 +174,8 @@ public:
     bool validPosts = true;
     bool listening = false;
     QList<QByteArray> names;
+    QStringList destinations;
+    QList<QByteArray> checksums;
 };
 
 template<typename T, typename Call>
@@ -215,7 +222,7 @@ bool protocol()
     ok &= check(!RemoteService::fromAddress(QStringLiteral("http://127.0.0.1")), "HTTP is rejected in production");
     const auto base = QUrl(QStringLiteral("https://example.test/api/v1/"));
     const auto definitions = IprProtocol::readFolders(folders(), base);
-    ok &= check(definitions && definitions->size() == 2 && definitions->first().webUrl.host() == base.host()
+    ok &= check(definitions && definitions->size() == 3 && definitions->first().webUrl.host() == base.host()
                 && definitions->first().canUpload && !definitions->last().canUpload,
                 "folder rights and site URLs are parsed");
     for (const char *name : {"invalid_page", "file_missing", "checksum_mismatch", "invalid_token",
@@ -266,7 +273,7 @@ bool transport()
     const auto listed = receive<QList<ExportDestination::Folder>>(client, [&](auto done) {
         client.folders(std::move(done));
     });
-    ok &= check(listed.second.isEmpty() && listed.first.size() == 1 && listed.first.first().id == folder,
+    ok &= check(listed.second.isEmpty() && listed.first.size() == 2 && listed.first.first().id == folder,
                 "only writable folders are listed");
 
     QTemporaryDir temporary;
@@ -317,6 +324,8 @@ bool editorRoundTrip()
     makeImage(b);
     ImageProvider provider;
     ImageEditor editor(&provider, nullptr, nullptr, controlledMemory);
+    int rendered = 0;
+    QObject::connect(&editor, &ImageEditor::destinationExported, &editor, [&](const auto &, const auto &) { ++rendered; });
     editor.openImage(QUrl::fromLocalFile(a));
     if (!check(waitFor([&] { return editor.hasImage() && !editor.busy(); }), "editor loads local image"))
         return false;
@@ -340,12 +349,21 @@ bool editorRoundTrip()
         ok &= check(waitFor([&] { return !exports.configuring() && exports.accounts().size() == 1; }),
                     "accounts are verified and persisted through the injected vault");
         exports.prepare(false, 92);
-        ok &= check(waitFor([&] { return !exports.loading() && exports.folders().size() == 1; })
-                    && server.posts == 0, "preparing the dialog sends nothing");
-        exports.sendTo(gallery);
+        ok &= check(waitFor([&] { return !exports.loading() && exports.folders().size() == 2; })
+                    && server.posts == 0 && exports.photoNames() == QStringList{QStringLiteral("a.png")}
+                    && exports.selectedFolders() == QStringList{gallery}, "preparation lists the photo and defaults to one folder");
+        exports.setFolderSelected(gallery, false);
+        exports.sendSelected();
+        ok &= check(!exports.busy() && server.posts == 0, "no upload when every folder is unchecked");
+        exports.setFolderSelected(gallery, true);
+        exports.setFolderSelected(otherGallery, true);
+        exports.setFolderSelected(readOnlyGallery, true);
+        exports.sendSelected();
         ok &= check(waitFor([&] { return exports.finished() && tempEmpty(); })
-                    && exports.failures().isEmpty() && server.posts == 1 && server.validPosts,
-                    "open photo round trip cleans temporary export");
+                    && exports.failures().isEmpty() && exports.completed() == 2 && server.posts == 2
+                    && rendered == 1 && server.validPosts && server.checksums.value(0) == server.checksums.value(1)
+                    && server.destinations == QStringList{gallery, otherGallery},
+                    "open photo is rendered once and sent to both writable folders");
     }
 
     QFile preferences(config);
@@ -359,25 +377,40 @@ bool editorRoundTrip()
         ExportDestinations exports(editor, config, ExportDestinations::LoopbackForTests{vault, scratch.path()});
         ok &= check(waitFor([&] { return exports.accounts().size() == 1; }), "previous account is available");
         exports.prepare(true, 92);
-        ok &= check(waitFor([&] { return !exports.loading() && exports.folders().size() == 1; })
-                    && exports.lastFolder() == gallery && exports.total() == 2, "last destination and batch restored");
-        exports.sendTo(gallery);
+        ok &= check(waitFor([&] { return !exports.loading() && exports.folders().size() == 2; })
+                    && exports.selectedFolders() == QStringList{gallery, otherGallery}
+                    && exports.photoNames() == QStringList{QStringLiteral("a.png"), QStringLiteral("b.png")},
+                    "both previous folders and the source filenames are restored");
+        exports.sendSelected();
         ok &= check(waitFor([&] { return exports.finished() && tempEmpty(); })
-                    && exports.failures().isEmpty() && server.posts == 3 && server.validPosts,
-                    "selected JPEGs sent in sequence and removed");
-        ok &= check(server.names.value(1).contains("a-IPR.jpg") && server.names.value(2).contains("b-IPR.jpg"),
-                    "each selection file keeps its own name");
+                    && exports.failures().isEmpty() && server.posts == 6 && rendered == 3 && server.validPosts,
+                    "two selected photos are each rendered once and sent to both folders");
+        ok &= check(server.names.value(2).contains("a-IPR.jpg") && server.names.value(3).contains("a-IPR.jpg")
+                    && server.names.value(4).contains("b-IPR.jpg") && server.names.value(5).contains("b-IPR.jpg"),
+                    "each selection file keeps its own name in both galleries");
+
+        exports.prepare(false, 92, QUrl::fromLocalFile(b));
+        ok &= check(waitFor([&] { return !exports.loading() && exports.folders().size() == 2; })
+                    && exports.photoNames() == QStringList{QStringLiteral("b.png")}, "context target is the clicked thumbnail");
+        exports.setFolderSelected(otherGallery, false);
+        exports.sendSelected();
+        ok &= check(waitFor([&] { return exports.finished() && tempEmpty(); })
+                    && exports.failures().isEmpty() && server.posts == 7 && rendered == 4
+                    && server.names.value(6).contains("b-IPR.jpg")
+                    && editor.imageDetails().value(QStringLiteral("name")) == QStringLiteral("a.png"),
+                    "context export sends the clicked photo without changing the open photo");
 
         server.response = Server::Hold;
         exports.prepare(true, 90);
-        const bool foldersReady = waitFor([&] { return !exports.loading() && exports.folders().size() == 1; });
+        const bool foldersReady = waitFor([&] { return !exports.loading() && exports.folders().size() == 2; });
         ok &= check(foldersReady, "reload folders for cancellation");
-        exports.sendTo(gallery);
-        ok &= check(waitFor([&] { return server.posts == 4; }), "first item reached the waiting server");
+        exports.setFolderSelected(otherGallery, true);
+        exports.sendSelected();
+        ok &= check(waitFor([&] { return server.posts == 8; }), "first item reached the waiting server");
         exports.cancel();
         ok &= check(waitFor([&] { return exports.finished() && tempEmpty(); })
-                    && exports.failures().size() == 1 && exports.completed() == 1 && server.posts == 4,
-                    "cancellation reports the uncertain image and skips the next item");
+                    && exports.failures().size() == 1 && exports.completed() == 1 && server.posts == 8,
+                    "cancellation reports the uncertain transfer and skips the remaining galleries and photos");
         exports.removeAccount(key);
         ok &= check(waitFor([&] { return !exports.configuring() && exports.accounts().isEmpty(); }),
                     "removing the account updates its list");

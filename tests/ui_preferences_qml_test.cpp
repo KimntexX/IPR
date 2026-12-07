@@ -1,4 +1,5 @@
 #include "ApplicationInfo.h"
+#include "ExportDestinations.h"
 #include "LensSourceService.h"
 #include "UiPreferences.h"
 #include "imageeditor.h"
@@ -24,6 +25,7 @@
 #include <QQmlContext>
 #include <QQmlEngine>
 #include <QScopedPointer>
+#include <QSettings>
 #include <QTemporaryDir>
 #include <QUrl>
 #include <QWindow>
@@ -111,6 +113,16 @@ int main(int argc, char **argv)
     const QString path = directory.filePath(QStringLiteral("ipr-ui.ini"));
     ImageProvider provider;
     ImageEditor editor(&provider, nullptr, nullptr, controlledMemory);
+    const auto accountPath = directory.filePath(QStringLiteral("remote.ini"));
+    {
+        QSettings settings(accountPath, QSettings::IniFormat);
+        // Metadata only: this account has no vault entry and cannot make a network request.
+        settings.setValue(QStringLiteral("accounts"), QByteArray(R"([{
+            "id":"test-drive","name":"Test Drive","protocol":"ipr-v1","auth":"token",
+            "base_url":"https://example.invalid/api/v1/","user_id":7,"user_name":"Test","persisted":false
+        }])"));
+    }
+    ExportDestinations destinations(editor, accountPath);
     QQmlEngine engine;
     QQmlComponent component(&engine,
         QUrl::fromLocalFile(QStringLiteral(IPR_QML_DIRECTORY "/Setting.qml")));
@@ -202,6 +214,7 @@ int main(int argc, char **argv)
         LensSourceService lensSources({release, {}, {}});
         engine.rootContext()->setContextProperty("lensSources", &lensSources);
         engine.rootContext()->setContextProperty("imageEditor", &editor);
+        engine.rootContext()->setContextProperty("exportDestinations", &destinations);
         engine.rootContext()->setContextProperty("uiPreferences", &preferences);
         // An installed program: its licence texts beside it, in share/IPR/licenses.
         QTemporaryDir installed;
@@ -1015,7 +1028,21 @@ int main(int argc, char **argv)
                    !photoMenu->findChild<QObject *>("contextApplySelection")->property("visible").toBool() &&
                    editor.imageDetails().value("name").toString() == "01.png",
                    "another thumbnail's context must not silently open it or mutate the current photo")) return 1;
+        QObject *sendTarget = photoMenu->findChild<QObject *>("contextSendPhoto");
+        if (!check(sendTarget && sendTarget->property("visible").toBool() && sendTarget->property("enabled").toBool(),
+                   "another local thumbnail offers its own drive export")) return 1;
         QMetaObject::invokeMethod(photoMenu, "close");
+        QMetaObject::invokeMethod(sendTarget, "triggered");
+        QCoreApplication::processEvents();
+        QObject *driveDialog = root->findChild<QObject *>("driveExportDialog");
+        QObject *drivePicker = driveDialog ? driveDialog->findChild<QObject *>("drivePicker") : nullptr;
+        QObject *drivePhotoList = driveDialog ? driveDialog->findChild<QObject *>("drivePhotoList") : nullptr;
+        if (!check(driveDialog && driveDialog->property("visible").toBool() && drivePicker && drivePhotoList
+                   && drivePicker->property("count").toInt() == 1 && drivePhotoList->property("count").toInt() == 1
+                   && destinations.photoNames() == QStringList{QStringLiteral("02.png")}
+                   && editor.imageDetails().value("name").toString() == "01.png",
+                   "context send opens a preview with the connected drive and the clicked filename")) return 1;
+        QMetaObject::invokeMethod(driveDialog, "close");
         QCoreApplication::processEvents();
         viewport->forceActiveFocus();
         shortcut(Qt::Key_F10, Qt::ShiftModifier, "");

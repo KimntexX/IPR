@@ -78,7 +78,8 @@ bool canContinue(const QString &error)
 {
     return error == QStringLiteral("file_missing") || error == QStringLiteral("file_too_large")
         || error == QStringLiteral("unsupported_type") || error == QStringLiteral("invalid_image")
-        || error == QStringLiteral("checksum_mismatch");
+        || error == QStringLiteral("checksum_mismatch") || error == QStringLiteral("folder_forbidden")
+        || error == QStringLiteral("folder_not_found");
 }
 
 } // namespace
@@ -204,17 +205,17 @@ public:
                         {QStringLiteral("webUrl"), folder.webUrl}});
                 }
                 QSettings settings(m_path, QSettings::IniFormat);
-                loaded(choices, settings.value(QStringLiteral("last-folder/") + key).toString(),
+                loaded(choices, settings.value(QStringLiteral("last-folder/") + key).toStringList(),
                        error.isEmpty() && choices.isEmpty() ? QStringLiteral("empty_folders") : error);
             });
         });
     }
 
-    void remember(const QString &folder)
+    void remember(const QStringList &folders)
     {
         if (!m_active.isEmpty()) {
             QSettings settings(m_path, QSettings::IniFormat);
-            settings.setValue(QStringLiteral("last-folder/") + m_active, folder);
+            settings.setValue(QStringLiteral("last-folder/") + m_active, folders);
         }
     }
 
@@ -233,7 +234,7 @@ public:
             }
         }, [this, directory = std::move(directory)](qint64, const QString &error) {
             Q_UNUSED(directory);
-            post([error](ExportDestinations &ui) { ui.fileFinished(error, true); });
+            post([error](ExportDestinations &ui) { ui.uploadFinished(error); });
         });
     }
 
@@ -256,16 +257,24 @@ private:
         });
     }
 
-    void loaded(const QVariantList &folders, const QString &last, const QString &error)
+    void loaded(const QVariantList &folders, const QStringList &last, const QString &error)
     {
         post([folders, last, error, revision = m_revision](ExportDestinations &ui) {
             if (ui.m_revision != revision)
                 return;
             ui.m_folders = folders;
-            ui.m_lastFolder = last;
+            ui.m_selectedFolders.clear();
+            for (const auto &row : folders) {
+                const auto folder = row.toMap().value(QStringLiteral("id")).toString();
+                if (last.contains(folder))
+                    ui.m_selectedFolders.append(folder);
+            }
+            if (ui.m_selectedFolders.isEmpty() && !folders.isEmpty())
+                ui.m_selectedFolders.append(folders.first().toMap().value(QStringLiteral("id")).toString());
             ui.m_error = error;
             ui.m_loading = false;
             emit ui.foldersChanged();
+            emit ui.selectionChanged();
             emit ui.changed();
         });
     }
@@ -276,7 +285,7 @@ private:
         for (const auto &entry : std::as_const(m_entries)) {
             rows.append(QVariantMap{{QStringLiteral("key"), keyOf(entry)},
                                     {QStringLiteral("name"), entry.name},
-                                    {QStringLiteral("label"), entry.name + QStringLiteral(" · ") + entry.service.name},
+                                    {QStringLiteral("label"), entry.service.name + QStringLiteral(" · ") + entry.name},
                                     {QStringLiteral("server"), entry.service.name},
                                     {QStringLiteral("address"), entry.service.base.toString()},
                                     {QStringLiteral("temporary"), !entry.persisted},
@@ -383,8 +392,9 @@ QString ExportDestinations::message() const
         return m_rendering ? tr("Préparation du JPEG…") : tr("Envoi en cours…");
     }
     if (m_finished) {
-        return tr("Envoyées : %1 · En échec : %2 · Restantes : %3")
-            .arg(m_sent).arg(m_failures.size()).arg(m_files.size() - m_next);
+        const auto count = qint64(m_files.size()) * m_targets.size();
+        return tr("Envois réussis : %1 · Échecs : %2 · Restants : %3")
+            .arg(m_sent).arg(m_completed - m_sent).arg(count - m_completed);
     }
     if (m_loading)
         return tr("Vérification des droits et chargement des dossiers…");
@@ -429,18 +439,23 @@ void ExportDestinations::removeAccount(const QString &key)
     dispatch([key](Worker &worker) { worker.remove(key); });
 }
 
-void ExportDestinations::prepare(bool selection, int quality)
+void ExportDestinations::prepare(bool selection, int quality, const QUrl &target)
 {
     if (m_busy || m_configuring)
         return;
-    m_selection = selection;
+    m_exportFromFiles = selection || !target.isEmpty();
     m_quality = std::clamp(quality, 1, 100);
     m_files.clear();
+    m_photoNames.clear();
     m_failures.clear();
     m_error.clear();
     m_photo.clear();
-    m_folderUrl.clear();
-    m_next = 0;
+    m_folderName.clear();
+    m_folderLinks.clear();
+    m_targets.clear();
+    m_photoIndex = 0;
+    m_folderIndex = 0;
+    m_completed = 0;
     m_sent = 0;
     m_progress = -1;
     m_finished = false;
@@ -451,11 +466,16 @@ void ExportDestinations::prepare(bool selection, int quality)
                 m_files.append(path);
         }
         m_files.sort();
-    } else if (m_editor.hasImage()) {
+    } else if (target.isLocalFile()) {
+        m_files.append(target.toLocalFile());
+    } else if (target.isEmpty() && m_editor.hasImage()) {
         const auto name = m_editor.imageDetails().value(QStringLiteral("name")).toString();
         if (!name.isEmpty())
             m_files.append(name);
     }
+    for (const auto &path : std::as_const(m_files))
+        m_photoNames.append(QFileInfo(path).fileName());
+    emit photosChanged();
     auto key = m_selectedAccount;
     const auto found = std::any_of(m_accounts.cbegin(), m_accounts.cend(), [&](const auto &row) {
         return row.toMap().value(QStringLiteral("key")).toString() == key;
@@ -472,29 +492,56 @@ void ExportDestinations::selectAccount(const QString &key)
     ++m_revision;
     m_selectedAccount = key;
     m_folders.clear();
-    m_lastFolder.clear();
+    m_selectedFolders.clear();
     m_error = key.isEmpty() ? QStringLiteral("needs_token") : QString{};
     m_loading = !key.isEmpty();
     emit foldersChanged();
+    emit selectionChanged();
     emit changed();
     if (m_loading)
         dispatch([key, revision = m_revision](Worker &worker) { worker.loadFolders(key, revision); });
 }
 
-void ExportDestinations::sendTo(const QString &folder)
+void ExportDestinations::setFolderSelected(const QString &folder, bool selected)
 {
-    if (m_busy || m_finished || m_configuring || m_loading || m_files.isEmpty())
+    if (m_busy || m_finished || m_loading)
         return;
-    const auto found = std::find_if(m_folders.cbegin(), m_folders.cend(), [&](const auto &row) {
-        return row.toMap().value(QStringLiteral("id")).toString() == folder;
-    });
-    m_destination = QUuid(folder);
-    if (m_destination.isNull() || found == m_folders.cend())
+    if (m_selectedFolders.contains(folder) == selected)
         return;
-    m_folderUrl = found->toMap().value(QStringLiteral("webUrl")).toUrl();
+    if (selected) {
+        const auto available = std::any_of(m_folders.cbegin(), m_folders.cend(), [&](const auto &row) {
+            return row.toMap().value(QStringLiteral("id")).toString() == folder;
+        });
+        if (!available)
+            return;
+        m_selectedFolders.append(folder);
+    } else {
+        m_selectedFolders.removeAll(folder);
+    }
+    emit selectionChanged();
+}
+
+void ExportDestinations::sendSelected()
+{
+    if (m_busy || m_finished || m_configuring || m_loading || m_files.isEmpty() || m_selectedFolders.isEmpty())
+        return;
+
+    m_targets.clear();
+    m_folderLinks.clear();
+    for (const auto &row : std::as_const(m_folders)) {
+        const auto details = row.toMap();
+        const auto key = details.value(QStringLiteral("id")).toString();
+        if (!m_selectedFolders.contains(key) || QUuid(key).isNull())
+            continue;
+        m_targets.append({QUuid(key), details.value(QStringLiteral("label")).toString()});
+        if (!details.value(QStringLiteral("webUrl")).toUrl().isEmpty())
+            m_folderLinks.append(details);
+    }
+    if (m_targets.isEmpty())
+        return;
     m_cancel = std::make_shared<std::atomic_bool>(false);
     m_busy = true;
-    dispatch([folder](Worker &worker) { worker.remember(folder); });
+    dispatch([folders = m_selectedFolders](Worker &worker) { worker.remember(folders); });
     exportNext();
 }
 
@@ -502,48 +549,63 @@ void ExportDestinations::exportNext()
 {
     if (!m_busy)
         return;
-    if (m_cancelling || m_next >= m_files.size()) {
+    if (m_cancelling || m_photoIndex >= m_files.size()) {
         finish();
         return;
     }
-    const auto file = m_files.at(m_next);
-    m_photo = QFileInfo(file).fileName();
+    const auto file = m_files.at(m_photoIndex);
+    m_photo = m_photoNames.at(m_photoIndex);
     m_rendering = true;
     m_progress = -1;
     emit changed();
     m_directory = m_scratch.isEmpty() ? std::make_shared<QTemporaryDir>()
         : std::make_shared<QTemporaryDir>(QDir(m_scratch).filePath(QStringLiteral("IPR-XXXXXX")));
     if (!m_directory->isValid()) {
-        fileFinished(tr("Impossible de créer le dossier d’export temporaire."), false);
+        photoExportFailed(tr("Impossible de créer le dossier d’export temporaire."));
         return;
     }
     const auto name = QFileInfo(file).completeBaseName() + QStringLiteral("-IPR.jpg");
-    const bool started = m_selection ? m_editor.exportSelectionFileForDestination(file, m_quality, m_directory)
+    const bool started = m_exportFromFiles ? m_editor.exportSelectionFileForDestination(file, m_quality, m_directory)
         : m_editor.exportPhotoForDestination(m_directory->filePath(name), m_quality, m_directory);
     if (!started)
-        fileFinished(tr("Impossible de préparer cette photo pour l’envoi."), false);
+        photoExportFailed(tr("Impossible de préparer cette photo pour l’envoi."));
 }
 
 void ExportDestinations::exported(const QString &path, const QString &error)
 {
     if (!m_busy || !m_rendering)
         return;
+    m_rendering = false;
     if (m_cancelling) {
         finish();
         return;
     }
     if (path.isEmpty()) {
-        fileFinished(error.isEmpty() ? tr("L’export JPEG a échoué.") : error, false);
+        photoExportFailed(error.isEmpty() ? tr("L’export JPEG a échoué.") : error);
         return;
     }
-    m_rendering = false;
+    m_exportPath = path;
+    sendToNextFolder();
+}
+
+void ExportDestinations::sendToNextFolder()
+{
+    if (!m_busy)
+        return;
+    if (m_cancelling) {
+        finish();
+        return;
+    }
+    const auto &target = m_targets.at(m_folderIndex);
+    m_folderName = target.label;
+    m_progress = -1;
     emit changed();
-    dispatch([path, folder = m_destination, directory = m_directory, cancel = m_cancel](Worker &worker) mutable {
+    dispatch([path = m_exportPath, folder = target.id, directory = m_directory, cancel = m_cancel](Worker &worker) mutable {
         worker.upload(folder, path, std::move(directory), cancel);
     });
 }
 
-void ExportDestinations::fileFinished(const QString &error, bool fromServer)
+void ExportDestinations::uploadFinished(const QString &error)
 {
     if (!m_busy)
         return;
@@ -551,18 +613,37 @@ void ExportDestinations::fileFinished(const QString &error, bool fromServer)
         finish();
         return;
     }
-    ++m_next;
-    m_directory.reset();
+    ++m_completed;
     if (error.isEmpty()) {
         ++m_sent;
     } else {
-        const auto detail = fromServer ? IprProtocol::message(error) : error;
-        m_failures.append(tr("%1 — %2").arg(m_photo, detail));
+        m_failures.append(tr("%1 — %2 — %3").arg(m_photo, m_folderName, IprProtocol::message(error)));
     }
-    if (m_cancelling || (fromServer && !error.isEmpty() && !canContinue(error))) {
+    if (m_cancelling || (!error.isEmpty() && !canContinue(error))) {
         finish();
         return;
     }
+    if (++m_folderIndex < m_targets.size())
+        QTimer::singleShot(0, this, &ExportDestinations::sendToNextFolder);
+    else
+        advancePhoto();
+}
+
+void ExportDestinations::photoExportFailed(const QString &error)
+{
+    m_completed += m_targets.size();
+    m_failures.append(tr("%1 — %2").arg(m_photo, error));
+    advancePhoto();
+}
+
+void ExportDestinations::advancePhoto()
+{
+    m_directory.reset();
+    m_exportPath.clear();
+    m_folderName.clear();
+    m_rendering = false;
+    m_folderIndex = 0;
+    ++m_photoIndex;
     QTimer::singleShot(0, this, &ExportDestinations::exportNext);
 }
 
@@ -587,7 +668,7 @@ void ExportDestinations::cancel()
         m_cancel->store(true);
     emit changed();
     if (m_rendering) {
-        if (m_selection)
+        if (m_exportFromFiles)
             m_editor.cancelBatchExport();
     } else {
         dispatch([](Worker &worker) { worker.abort(); });

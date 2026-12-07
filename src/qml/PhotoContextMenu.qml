@@ -13,6 +13,7 @@ AppMenu {
     property string currentImageKey: ""
     readonly property bool currentPhoto: editor.hasImage && targetKey === currentImageKey
     readonly property bool hasTarget: targetUrl.toString().length > 0
+    signal sendTargetRequested(url target)
     function openFor(item, x, y) { popup(item, x, y) }
     ActionMenuItem {
         text: root.targetName
@@ -61,6 +62,24 @@ AppMenu {
         objectName: "contextExportSelection"
         action: root.actions.exportSelectionAction
         visible: root.editor.selectedImageCount > 0
+        implicitHeight: visible ? 32 : 0
+        height: implicitHeight
+    }
+    ActionMenuItem {
+        objectName: "contextSendPhoto"
+        text: root.actions.sendPhotoAction.text
+        helpText: qsTr("Prépare la photo de ce menu pour l’envoyer dans les dossiers choisis.")
+        visible: root.actions.exportAvailable && (root.currentPhoto || root.hasTarget)
+        implicitHeight: visible ? 32 : 0
+        height: implicitHeight
+        enabled: visible && !root.actions.blocked && !root.editor.busy
+                 && !root.editor.batchExporting && !root.editor.batchApplying
+        onTriggered: root.sendTargetRequested(root.currentPhoto ? "" : root.targetUrl)
+    }
+    ActionMenuItem {
+        objectName: "contextSendSelection"
+        action: root.actions.sendSelectionAction
+        visible: root.actions.exportAvailable && root.editor.selectedImageCount > 0
         implicitHeight: visible ? 32 : 0
         height: implicitHeight
     }

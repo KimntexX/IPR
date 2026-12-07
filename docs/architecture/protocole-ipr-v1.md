@@ -23,10 +23,11 @@ du jeton sont suspendues pendant le délai `Retry-After`. Un envoi interrompu ou
 réponse est incertaine doit être vérifié sur le site. L’API crée une nouvelle photo pour
 chaque envoi et le client ne renvoie jamais automatiquement un JPEG.
 
-Pour une sélection, IPR prépare puis envoie chaque JPEG à son tour. Le fichier temporaire
-reste disponible jusqu’à la fin de l’envoi ou de son annulation, puis son dossier est
-supprimé. Une erreur propre au fichier peut laisser le lot continuer. Une erreur de droits,
-de réseau ou de débit interrompt le lot et indique les photos restantes.
+Chaque photo est exportée une fois en JPEG puis envoyée successivement dans tous les
+dossiers cochés du drive choisi. Le fichier temporaire reste disponible jusqu’à la fin
+des envois de la photo ou de leur annulation. Une erreur propre à un fichier ou à un
+dossier est signalée dans le bilan. Une erreur d’authentification, de réseau ou de débit
+interrompt le lot et indique les envois restants.
 
 ## Déclarer un service et ajouter un adaptateur
 

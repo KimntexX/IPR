@@ -7,13 +7,16 @@
 2. Dans IPR, ouvrez **Préférences → Destinations d’export**. Saisissez
    l’adresse HTTPS affichée sur le site et le jeton, puis cliquez sur
    **Connecter**. L’adresse de drive-photo est proposée par défaut.
-3. Ouvrez la photo, puis choisissez **Fichier → Envoyer vers drive-photo…**
+3. Faites un clic droit sur la photo ou sur sa vignette, puis choisissez
+   **Envoyer vers drive…**. Cette commande est aussi dans **Fichier**
    (`Ctrl+Alt+E` par défaut, `⌘+Option+E` sur macOS). Pour envoyer
    plusieurs photos, sélectionnez-les dans le ruban avec `Ctrl+clic`, puis
    choisissez **Fichier → Envoyer la sélection…**.
-4. Choisissez le compte et le dossier, puis cliquez sur **Envoyer**. IPR applique
-   les retouches de chaque photo et reprend la dernière qualité JPEG utilisée
-   pour l’export. Le bilan permet d’ouvrir le dossier sur le site.
+4. Choisissez un drive connecté dans le menu déroulant. Cochez les dossiers
+   où envoyer les photos, vérifiez leurs noms dans la liste puis cliquez sur
+   **Envoyer**. IPR applique les retouches et prépare un JPEG par photo avec
+   la dernière qualité d’export, puis l’envoie dans chaque dossier coché.
+   Le bilan permet d’ouvrir chacune des galeries sur le site.
 
 **Arrêter l’envoi** interrompt le lot. Si un envoi est donné comme non confirmé,
 vérifiez sur le site si la photo est arrivée avant de la renvoyer.

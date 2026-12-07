@@ -111,7 +111,7 @@ Item {
         objectName: "sendPhotoAction"
         readonly property string helpText: qsTr("Prépare un JPEG de la photo ouverte, puis demande où l’envoyer.")
         shortcut: root.keys.sendPhoto || ""
-        text: qsTr("Envoyer vers drive-photo…")
+        text: qsTr("Envoyer vers drive…")
         enabled: root.exportAvailable && root.photoReady && !root.editor.batchExporting
         onTriggered: root.sendPhotoRequested()
     }

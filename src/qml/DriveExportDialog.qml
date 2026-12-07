@@ -8,6 +8,7 @@ Basic.Dialog {
     required property var destinations
     readonly property bool inProgress: Boolean(destinations && destinations.busy)
     readonly property bool finished: Boolean(destinations && destinations.finished)
+    readonly property bool picking: !inProgress && !finished
     title: qsTr("Envoyer des photos")
     modal: true
     padding: 16
@@ -19,46 +20,89 @@ Basic.Dialog {
 
         Label {
             Layout.fillWidth: true
-            text: qsTr("Compte de destination")
-            visible: !root.inProgress && !root.finished
+            text: qsTr("Drive de destination")
+            visible: root.picking
         }
         PreferenceComboBox {
+            objectName: "drivePicker"
             Layout.fillWidth: true
-            visible: !root.inProgress && !root.finished
+            visible: root.picking
             model: root.destinations ? root.destinations.accounts : []
             textRole: "label"
             valueRole: "key"
             currentIndex: model.length > 0 ? indexOfValue(root.destinations.selectedAccount) : -1
             onActivated: root.destinations.selectAccount(currentValue)
-            HelpTip { text: qsTr("Choisit le compte dont les droits d’envoi seront vérifiés.") }
+            HelpTip { text: qsTr("Choisit parmi les drives connectés à IPR.") }
         }
         Label {
             Layout.fillWidth: true
-            text: qsTr("Dossier de destination")
-            visible: !root.inProgress && !root.finished
+            text: qsTr("Dossiers de destination · %1 cochés").arg(root.destinations ? root.destinations.selectedFolders.length : 0)
+            visible: root.picking && folderList.count > 0
         }
-        PreferenceComboBox {
-            id: folderPicker
+        ListView {
+            id: folderList
+            objectName: "driveFolderList"
             Layout.fillWidth: true
-            visible: !root.inProgress && !root.finished
+            Layout.preferredHeight: Math.min(count * 32, 160)
+            visible: root.picking && count > 0
+            clip: true
             model: root.destinations ? root.destinations.folders : []
-            textRole: "label"
-            valueRole: "id"
-            currentIndex: {
-                if (model.length === 0)
-                    return -1
-                const last = indexOfValue(root.destinations.lastFolder)
-                return last < 0 ? 0 : last
+            Basic.ScrollBar.vertical: Basic.ScrollBar { }
+            delegate: BackendCheckBox {
+                id: folderCheck
+                required property var modelData
+                width: folderList.width - 16
+                height: 32
+                text: modelData.label
+                backendChecked: root.destinations.selectedFolders.indexOf(modelData.id) >= 0
+                onChangeRequested: (selected) => root.destinations.setFolderSelected(modelData.id, selected)
+                contentItem: Label {
+                    leftPadding: folderCheck.indicator.width + folderCheck.spacing
+                    text: folderCheck.text
+                    textFormat: Text.PlainText
+                    color: folderCheck.palette.windowText
+                    verticalAlignment: Text.AlignVCenter
+                    elide: Text.ElideRight
+                }
+                HelpTip { text: qsTr("Cochez chaque dossier qui doit recevoir les photos.") }
             }
-            HelpTip { text: qsTr("Choisit parmi les dossiers où ce compte peut envoyer des JPEG.") }
         }
         Label {
             Layout.fillWidth: true
-            visible: Boolean(!root.finished && root.destinations && root.destinations.total > 0)
-            text: !visible ? "" : root.inProgress
-                  ? qsTr("Photo %1 sur %2 · %3").arg(root.destinations.completed + 1)
-                       .arg(root.destinations.total).arg(root.destinations.photo)
-                  : qsTr("Photos à envoyer en JPEG : %1").arg(root.destinations.total)
+            visible: root.picking && photoList.count > 0
+            text: qsTr("Photos à envoyer en JPEG : %1").arg(photoList.count)
+        }
+        ListView {
+            id: photoList
+            objectName: "drivePhotoList"
+            Layout.fillWidth: true
+            Layout.preferredHeight: Math.min(count * 26, 130)
+            visible: root.picking && count > 0
+            clip: true
+            model: root.destinations ? root.destinations.photoNames : []
+            Basic.ScrollBar.vertical: Basic.ScrollBar { }
+            delegate: Label {
+                required property string modelData
+                width: photoList.width - 16
+                height: 26
+                text: modelData
+                textFormat: Text.PlainText
+                elide: Text.ElideMiddle
+                verticalAlignment: Text.AlignVCenter
+            }
+        }
+        Label {
+            Layout.fillWidth: true
+            visible: root.inProgress
+            text: visible ? qsTr("Photo %1 sur %2 · %3").arg(root.destinations.photoNumber)
+                           .arg(root.destinations.total).arg(root.destinations.photo) : ""
+            textFormat: Text.PlainText
+            wrapMode: Text.WordWrap
+        }
+        Label {
+            Layout.fillWidth: true
+            visible: root.inProgress && root.destinations.folderName.length > 0
+            text: visible ? qsTr("Dossier en cours : %1").arg(root.destinations.folderName) : ""
             textFormat: Text.PlainText
             wrapMode: Text.WordWrap
         }
@@ -91,13 +135,26 @@ Basic.Dialog {
         }
         RowLayout {
             Layout.fillWidth: true
-            Item { Layout.fillWidth: true }
+            visible: root.finished && linkPicker.count > 0
+            PreferenceComboBox {
+                id: linkPicker
+                Layout.fillWidth: true
+                model: root.destinations ? root.destinations.folderLinks : []
+                textRole: "label"
+                valueRole: "webUrl"
+                Accessible.name: qsTr("Galerie à ouvrir sur le site")
+                HelpTip { text: qsTr("Choisit la galerie à vérifier dans le navigateur.") }
+            }
             PreferenceButton {
                 text: qsTr("Ouvrir le dossier sur le site")
-                visible: root.finished && root.destinations.folderUrl.toString().length > 0
-                onClicked: Qt.openUrlExternally(root.destinations.folderUrl)
+                enabled: linkPicker.currentIndex >= 0
+                onClicked: Qt.openUrlExternally(linkPicker.currentValue)
                 HelpTip { text: qsTr("Ouvre la galerie dans le navigateur pour vérifier les photos reçues.") }
             }
+        }
+        RowLayout {
+            Layout.fillWidth: true
+            Item { Layout.fillWidth: true }
             PreferenceButton {
                 text: root.inProgress ? qsTr("Arrêter l’envoi") : qsTr("Fermer")
                 enabled: !root.inProgress || !root.destinations.cancelling
@@ -109,11 +166,11 @@ Basic.Dialog {
             }
             PreferenceButton {
                 text: qsTr("Envoyer")
-                visible: !root.inProgress && !root.finished
-                enabled: Boolean(root.destinations && !root.destinations.loading && folderPicker.currentIndex >= 0
-                                 && root.destinations.total > 0)
-                onClicked: root.destinations.sendTo(folderPicker.currentValue)
-                HelpTip { text: qsTr("Exporte les photos en JPEG puis les envoie dans le dossier choisi.") }
+                visible: root.picking
+                enabled: Boolean(root.destinations && !root.destinations.loading
+                                 && root.destinations.selectedFolders.length > 0 && root.destinations.total > 0)
+                onClicked: root.destinations.sendSelected()
+                HelpTip { text: qsTr("Envoie les JPEG dans tous les dossiers cochés.") }
             }
         }
     }

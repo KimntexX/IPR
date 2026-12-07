@@ -279,8 +279,8 @@ IPR is free software: you can redistribute it and modify it under the terms of t
         <translation>Prepares a JPEG of the open photo, then asks where to send it.</translation>
     </message>
     <message>
-        <source>Envoyer vers drive-photo…</source>
-        <translation>Send to drive-photo…</translation>
+        <source>Envoyer vers drive…</source>
+        <translation>Send to Drive…</translation>
     </message>
     <message>
         <source>Envoie un JPEG par photo sélectionnée, dans le dossier confirmé.</source>
@@ -1177,22 +1177,6 @@ IPR is free software: you can redistribute it and modify it under the terms of t
         <translation>Send Photos</translation>
     </message>
     <message>
-        <source>Compte de destination</source>
-        <translation>Destination account</translation>
-    </message>
-    <message>
-        <source>Choisit le compte dont les droits d’envoi seront vérifiés.</source>
-        <translation>Chooses the account whose upload permissions will be checked.</translation>
-    </message>
-    <message>
-        <source>Dossier de destination</source>
-        <translation>Destination folder</translation>
-    </message>
-    <message>
-        <source>Choisit parmi les dossiers où ce compte peut envoyer des JPEG.</source>
-        <translation>Chooses from the folders where this account can upload JPEGs.</translation>
-    </message>
-    <message>
         <source>Photo %1 sur %2 · %3</source>
         <translation>Photo %1 of %2 · %3</translation>
     </message>
@@ -1201,8 +1185,36 @@ IPR is free software: you can redistribute it and modify it under the terms of t
         <translation>Photos to send as JPEG: %1</translation>
     </message>
     <message>
+        <source>Drive de destination</source>
+        <translation>Destination Drive</translation>
+    </message>
+    <message>
+        <source>Choisit parmi les drives connectés à IPR.</source>
+        <translation>Chooses from the drives connected to IPR.</translation>
+    </message>
+    <message>
+        <source>Dossiers de destination · %1 cochés</source>
+        <translation>Destination folders · %1 selected</translation>
+    </message>
+    <message>
+        <source>Cochez chaque dossier qui doit recevoir les photos.</source>
+        <translation>Select each folder that should receive the photos.</translation>
+    </message>
+    <message>
+        <source>Dossier en cours : %1</source>
+        <translation>Current folder: %1</translation>
+    </message>
+    <message>
         <source>Progression de l’envoi</source>
         <translation>Upload progress</translation>
+    </message>
+    <message>
+        <source>Galerie à ouvrir sur le site</source>
+        <translation>Gallery to open on the website</translation>
+    </message>
+    <message>
+        <source>Choisit la galerie à vérifier dans le navigateur.</source>
+        <translation>Chooses the gallery to check in the browser.</translation>
     </message>
     <message>
         <source>Ouvrir le dossier sur le site</source>
@@ -1229,8 +1241,8 @@ IPR is free software: you can redistribute it and modify it under the terms of t
         <translation>Send</translation>
     </message>
     <message>
-        <source>Exporte les photos en JPEG puis les envoie dans le dossier choisi.</source>
-        <translation>Exports the photos as JPEGs and sends them to the selected folder.</translation>
+        <source>Envoie les JPEG dans tous les dossiers cochés.</source>
+        <translation>Sends the JPEGs to every selected folder.</translation>
     </message>
 </context>
 <context>
@@ -1335,8 +1347,8 @@ IPR is free software: you can redistribute it and modify it under the terms of t
         <translation>Sending…</translation>
     </message>
     <message>
-        <source>Envoyées : %1 · En échec : %2 · Restantes : %3</source>
-        <translation>Sent: %1 · Failed: %2 · Remaining: %3</translation>
+        <source>Envois réussis : %1 · Échecs : %2 · Restants : %3</source>
+        <translation>Uploads sent: %1 · Failed: %2 · Remaining: %3</translation>
     </message>
     <message>
         <source>Vérification des droits et chargement des dossiers…</source>
@@ -1361,6 +1373,10 @@ IPR is free software: you can redistribute it and modify it under the terms of t
     <message>
         <source>L’export JPEG a échoué.</source>
         <translation>JPEG export failed.</translation>
+    </message>
+    <message>
+        <source>%1 — %2 — %3</source>
+        <translation>%1 — %2 — %3</translation>
     </message>
     <message>
         <source>%1 — %2</source>
@@ -2722,7 +2738,7 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
     </message>
     <message>
         <source>Le fichier dépasse la taille maximale du serveur.</source>
-        <translation>The file exceeds the server's size limit.</translation>
+        <translation>The file exceeds the server&apos;s size limit.</translation>
     </message>
     <message>
         <source>Le serveur n’accepte pas ce format de fichier.</source>
@@ -4261,6 +4277,10 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
         <translation>Open This Image</translation>
     </message>
     <message>
+        <source>Prépare la photo de ce menu pour l’envoyer dans les dossiers choisis.</source>
+        <translation>Prepares this photo for upload to the selected folders.</translation>
+    </message>
+    <message>
         <source>Dupliquer : raccordement moteur requis</source>
         <translation>Duplicate: engine support required</translation>
     </message>
@@ -5439,8 +5459,8 @@ Profile exposure compensation: %1 EV, effective baseline %2 EV.
         <translation>Export Selected…</translation>
     </message>
     <message>
-        <source>Envoyer vers drive-photo…</source>
-        <translation>Send to drive-photo…</translation>
+        <source>Envoyer vers drive…</source>
+        <translation>Send to Drive…</translation>
     </message>
     <message>
         <source>Envoyer la sélection…</source>

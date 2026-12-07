@@ -31,14 +31,14 @@ ApplicationWindow {
     palette.highlightedText: uiPreferences.theme.text
     readonly property var destinations: typeof exportDestinations !== "undefined" ? exportDestinations : null
 
-    function openDriveExport(selection) {
+    function openDriveExport(selection, target) {
         if (!destinations || destinations.busy || destinations.configuring)
             return
         if (destinations.accounts.length === 0) {
             exportAccountsDialog.open()
             return
         }
-        destinations.prepare(selection, Number(uiPreferences.value("export/quality")))
+        destinations.prepare(selection, Number(uiPreferences.value("export/quality")), target || "")
         driveExportDialog.open()
     }
 
@@ -82,6 +82,7 @@ ApplicationWindow {
         actions: fileActions
         editor: imageEditor
         currentImageKey: canvas.imageKey
+        onSendTargetRequested: (target) => root.openDriveExport(false, target)
         palette: root.palette
     }
 
@@ -657,6 +658,7 @@ ApplicationWindow {
 
     DriveExportDialog {
         id: driveExportDialog
+        objectName: "driveExportDialog"
         destinations: root.destinations
         anchors.centerIn: Overlay.overlay
         width: Math.min(root.width - 40, 610)
