@@ -1,9 +1,10 @@
-<!-- translation-source: docs/release/validation-summary.md; sha256: 5c043f9c2a75bfe03245d6e4745054664777682816f065982ea7de19833341fd -->
+<!-- translation-source: docs/release/validation-summary.md; sha256: be6ffc5688b042364c28d40d6cb0cf978a50470394c26d4cead8eda56e50d0ec -->
 *[Français](validation-summary.md) | [English](validation-summary_en.md)*
 
 # Release validation summary
 
-Release `v0.9.154-beta`, final beta, status on 29 November 2026. This summary
+State of `dev` on 7 December 2026 (`v0.9.188-beta`), prepared for the next
+promotion to `main`; the last published release is `v0.9.154-beta`. This summary
 follows the [validation matrix](../validation/matrice-validation.md); full
 measurements, analyses and evidence stay on `dev`, at the source commit of
 this version (see `release-manifest.json` at the root); the links below lead
@@ -12,8 +13,8 @@ there.
 ## Checks and distributions for this release
 
 - Source: the `dev` commit recorded in `release-manifest.json`, with its full
-  CI green. The beta is also published as a pre-release from `dev`
-  ([v0.9.154-beta](https://github.com/KimntexX/IPR/releases/tag/v0.9.154-beta)).
+  CI green. Each validated version is also tagged on `dev`
+  ([v0.9.188-beta](https://github.com/KimntexX/IPR/releases/tag/v0.9.188-beta)).
 - Filtered promotion: manifest and checksums verified; tests, analysers and
   measurements stay on `dev`.
 - Authorised distributions: Windows x64 standalone (ZIP and installer), with
@@ -25,6 +26,9 @@ there.
 - The models are fetched at packaging time from the pre-release, and their
   SHA-256 checksums are checked against `packaging/neural-model.json` and
   `packaging/segmentation-model.json`.
+- Licences: each package carries the notices of what it ships, including
+  Qt's, taken from its SPDX documents; inventory audited on 7 December 2026
+  in [licenses/README.md](../../licenses/README.md).
 
 These checks are neither a qualification of every Linux distribution nor a
 complete manual test on user machines without development tools.
@@ -60,8 +64,8 @@ for the R6 Mark III; for other cameras it is estimated on the photo.
 | Colour | Vibrance, saturation, HSL mixer, colour grading, point colour, curves | Large saturated blue skies at +100 (vibrance) |
 | Effects | Texture, clarity, dehaze, grain, blur | Clarity halos against the light; dehaze on night scenes |
 | Detail | Noise reduction, sharpening calibrated on Lightroom | IPR removes less luminance noise than Lightroom and keeps more detail (technical choice); very noisy images to improve ([#14](https://github.com/KimntexX/IPR/issues/14)); sharpening Detail control ([#13](https://github.com/KimntexX/IPR/issues/13)) |
-| Optics | Lens correction, lateral chromatic aberration | Strength not adjustable; lens profiles to validate more widely ([#26](https://github.com/KimntexX/IPR/issues/26)) |
-| Base | Camera Neutral profile on opening, automatic black of DCP profiles | Fidelity to Lightroom not measured; night blacks ([#38](https://github.com/KimntexX/IPR/issues/38)) |
+| Optics | Lens correction, lateral chromatic aberration; Adobe lens profiles when installed, Lensfun otherwise | Strength not adjustable; lens profiles to validate more widely ([#26](https://github.com/KimntexX/IPR/issues/26)); profile the camera records in the CR3 ([#45](https://github.com/KimntexX/IPR/issues/45)) |
+| Base | IPR's Neutral, Standard and Vivid styles for the 60D and R6 Mark III; Adobe's Camera Neutral on opening when installed; automatic black of DCP profiles | Fidelity to Lightroom not measured; night blacks ([#38](https://github.com/KimntexX/IPR/issues/38)); profiles measured on a chart after the v1 ([#39](https://github.com/KimntexX/IPR/issues/39)) |
 
 ## Beta panels
 
@@ -76,13 +80,18 @@ remains partial, tracked by its issue.
 | AI denoising | Network on the RAW mosaic, optional, off by default | [#32](https://github.com/KimntexX/IPR/issues/32) |
 | Assemble | Noise-reduction stacking, horizontal or vertical panorama, HDR merge | [#23](https://github.com/KimntexX/IPR/issues/23), [#25](https://github.com/KimntexX/IPR/issues/25), [#27](https://github.com/KimntexX/IPR/issues/27), [#42](https://github.com/KimntexX/IPR/issues/42) |
 
+A camera's noise is qualified in the application (Preferences menu): it
+measures the noise law on a series of shots and saves it as a local
+profile ([#34](https://github.com/KimntexX/IPR/issues/34)).
+
 The AI features (denoising and object detection) are enabled in the
 preferences and run on the machine: no photo is sent anywhere.
 
 ## Validated workflows
 
 Batch application and export, selection in the right-click menu, refresh of
-the open folder, adjustments saved in `.ipr` files at format 17 (older
+the open folder, filmstrip filter by stars, colour labels and flag,
+adjustments saved in `.ipr` files at format 17 (older
 versions are still read), objects of masks and retouches stored in the
 photo's `.ipr-data` folder, editing history, full-resolution zoom and
 before/after comparison, JPEG, PNG, TIFF and DNG export. The DNG (floating
@@ -91,10 +100,13 @@ point included) is read by Lightroom; Photoshop and DxO are not checked
 
 ## Known limits
 
-- The interface is in French; English comes with the stable release ([#37](https://github.com/KimntexX/IPR/issues/37)).
+- The interface is in French and English, following the system language or
+  the choice in the preferences; the full check of the English remains to do
+  ([#37](https://github.com/KimntexX/IPR/issues/37)).
+- The Windows packages are not signed yet: Windows may warn on the first
+  start ([#33](https://github.com/KimntexX/IPR/issues/33)).
 - The object choice works on a view of at most 2,048 pixels: check the mask
   at 100 % before validating a retouch.
 - The first rendering of an HDR DNG can clip highlights: lower the exposure
   ([#40](https://github.com/KimntexX/IPR/issues/40)).
-- The histogram messages remain technical ([#17](https://github.com/KimntexX/IPR/issues/17)).
 - The validation covers the cameras above, not every camera on the market.
