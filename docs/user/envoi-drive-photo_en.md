@@ -11,8 +11,9 @@
    The same command is available in **File** (`Ctrl+Alt+E` by default,
    `Command+Option+E` on macOS). To send several photos,
    `Ctrl+click` them in the filmstrip, then choose **File → Send Selection…**.
-4. Choose a connected drive from the drop-down list. Select the destination
-   folders and check the photo filenames before clicking **Send**. IPR renders
+4. Choose a connected drive from the drop-down list. Click the folder rows
+   on the left to select or clear them. Check the photo filenames on the right,
+   then click **Send**. IPR renders
    one JPEG per photo with its edits and the last export quality, then sends
    it to every selected folder. The summary can open each gallery on the website.
 

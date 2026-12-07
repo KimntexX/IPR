@@ -95,6 +95,124 @@ QObject *qualityControl(QObject *root)
         if (child->property("label").toString() == QStringLiteral("Qualité JPEG")) return child;
     return nullptr;
 }
+
+bool checkDriveReview(QQmlEngine &engine)
+{
+    QQmlComponent fixture(&engine);
+    fixture.setData(R"QML(
+import QtQuick
+import QtQuick.Controls
+
+ApplicationWindow {
+    id: window
+    objectName: "driveReviewFixture"
+    width: 1200
+    height: 760
+    visible: true
+    color: light ? "#eaeef3" : "#1d232c"
+    property bool light: false
+
+    QtObject {
+        id: destination
+        objectName: "driveReviewDestination"
+        readonly property var accounts: [
+            { label: "drive-photo · Camille", key: "drive-photo" },
+            { label: "Studio · Camille", key: "studio" }
+        ]
+        readonly property string selectedAccount: "studio"
+        readonly property var folders: [
+            { id: "portfolio", label: "Portfolio" },
+            { id: "prints", label: "Tirages" },
+            { id: "shared", label: "À partager" },
+            { id: "archives", label: "Archives / Décembre" }
+        ]
+        property var selectedFolders: ["portfolio"]
+        readonly property var photoNames: [
+            "6V1A0032.CR3", "7Y6A7599.CR3", "IMG_8677.jpg", "IMG_8709.jpg"
+        ]
+        readonly property bool busy: false
+        readonly property bool finished: false
+        readonly property bool loading: false
+        readonly property int total: photoNames.length
+        readonly property string message: ""
+        readonly property var folderLinks: []
+        function setFolderSelected(key, selected) {
+            selectedFolders = selected ? selectedFolders.concat([key])
+                                       : selectedFolders.filter(folder => folder !== key)
+        }
+    }
+
+    DriveExportDialog {
+        id: review
+        objectName: "driveReview"
+        anchors.centerIn: Overlay.overlay
+        width: Math.min(window.width - 64, 1120)
+        height: Math.min(window.height - 48, 690)
+        destinations: destination
+        palette.window: window.light ? "#f7f8fb" : "#252d39"
+        palette.windowText: window.light ? "#222c39" : "#edf2fa"
+        palette.text: palette.windowText
+        palette.button: window.light ? "#f0f3f8" : "#202732"
+        palette.base: window.light ? "#ffffff" : "#2a3342"
+        palette.mid: window.light ? "#a5b0c1" : "#4c5a70"
+        Component.onCompleted: open()
+    }
+}
+)QML", QUrl::fromLocalFile(QStringLiteral(IPR_QML_DIRECTORY "/test-drive-review.qml")));
+    QScopedPointer<QObject> object(fixture.create());
+    if (!object)
+        std::cerr << fixture.errorString().toStdString() << '\n';
+    auto *window = qobject_cast<QQuickWindow *>(object.data());
+    if (!check(window, "drive review fixture opens"))
+        return false;
+    QEventLoop frame;
+    QTimer::singleShot(70, &frame, &QEventLoop::quit);
+    frame.exec();
+
+    auto *review = object->findChild<QObject *>("driveReview");
+    auto *destination = object->findChild<QObject *>("driveReviewDestination");
+    auto *pick = visualItem(window->contentItem(), "drivePicker");
+    auto *folders = visualItem(window->contentItem(), "driveFolderList");
+    auto *photos = visualItem(window->contentItem(), "drivePhotoList");
+    auto *row = visualItem(window->contentItem(), "driveFolderRow_prints");
+    if (!check(review && destination && pick && folders && photos && row,
+               "drive review exposes both lists and the connected-drive control"))
+        return false;
+    if (!check(review->property("width").toInt() >= 1000 && pick->property("count").toInt() == 2
+               && pick->property("currentValue").toString() == QStringLiteral("studio")
+               && folders->mapToItem(nullptr, QPointF()).x() < photos->mapToItem(nullptr, QPointF()).x()
+               && photos->property("count").toInt() == 4,
+               "large review shows the folders and filenames side by side"))
+        return false;
+
+    const auto clickRowEnd = [&] {
+        const auto point = row->mapToItem(nullptr, QPointF(row->width() - 12, row->height() / 2));
+        for (const auto type : {QEvent::MouseButtonPress, QEvent::MouseButtonRelease}) {
+            QMouseEvent event(type, point, QPointF(window->mapToGlobal(point.toPoint())), Qt::LeftButton,
+                              type == QEvent::MouseButtonPress ? Qt::LeftButton : Qt::NoButton, Qt::NoModifier);
+            QCoreApplication::sendEvent(window, &event);
+        }
+        QCoreApplication::processEvents();
+    };
+    clickRowEnd();
+    if (!check(row->property("selected").toBool() && listValue(destination->property("selectedFolders")).size() == 2,
+               "a click at the far end of the row adds that folder"))
+        return false;
+    const auto rowContrast = [&] {
+        return contrast(row->property("rowBackground").value<QColor>(), row->property("rowText").value<QColor>());
+    };
+    if (!check(rowContrast() >= 4.5, "selected folder text contrasts with the dark selection")
+        || !check(captureReview(window, "drive-review-dark"), "drive review dark capture"))
+        return false;
+    window->setProperty("light", true);
+    QCoreApplication::processEvents();
+    if (!check(rowContrast() >= 4.5, "selected folder text contrasts with the light selection")
+        || !check(captureReview(window, "drive-review-light"), "drive review light capture"))
+        return false;
+    clickRowEnd();
+    return check(!row->property("selected").toBool() && listValue(destination->property("selectedFolders")).size() == 1,
+                 "clicking the same row again removes that folder");
+}
 }
 
 int main(int argc, char **argv)
@@ -1077,5 +1195,5 @@ int main(int argc, char **argv)
         if (!check(!QFileInfo::exists(photos.filePath("review-only.tiff")), "review capture must not export a photo")) return 1;
         window->close();
     }
-    return 0;
+    return checkDriveReview(engine) ? 0 : 1;
 }

@@ -1177,12 +1177,24 @@ IPR is free software: you can redistribute it and modify it under the terms of t
         <translation>Send Photos</translation>
     </message>
     <message>
-        <source>Photo %1 sur %2 · %3</source>
-        <translation>Photo %1 of %2 · %3</translation>
+        <source>Dossiers de destination</source>
+        <translation>Destination folders</translation>
     </message>
     <message>
-        <source>Photos à envoyer en JPEG : %1</source>
-        <translation>Photos to send as JPEG: %1</translation>
+        <source>Sélection : %1 / %2</source>
+        <translation>Selected: %1 / %2</translation>
+    </message>
+    <message>
+        <source>Cliquez sur la ligne pour ajouter ou retirer ce dossier de l’envoi.</source>
+        <translation>Click the row to add or remove this folder from the upload.</translation>
+    </message>
+    <message>
+        <source>Photos à envoyer en JPEG</source>
+        <translation>Photos to send as JPEG</translation>
+    </message>
+    <message>
+        <source>Photo %1 sur %2 · %3</source>
+        <translation>Photo %1 of %2 · %3</translation>
     </message>
     <message>
         <source>Drive de destination</source>
@@ -1191,14 +1203,6 @@ IPR is free software: you can redistribute it and modify it under the terms of t
     <message>
         <source>Choisit parmi les drives connectés à IPR.</source>
         <translation>Chooses from the drives connected to IPR.</translation>
-    </message>
-    <message>
-        <source>Dossiers de destination · %1 cochés</source>
-        <translation>Destination folders · %1 selected</translation>
-    </message>
-    <message>
-        <source>Cochez chaque dossier qui doit recevoir les photos.</source>
-        <translation>Select each folder that should receive the photos.</translation>
     </message>
     <message>
         <source>Dossier en cours : %1</source>

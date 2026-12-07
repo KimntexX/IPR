@@ -661,7 +661,8 @@ ApplicationWindow {
         objectName: "driveExportDialog"
         destinations: root.destinations
         anchors.centerIn: Overlay.overlay
-        width: Math.min(root.width - 40, 610)
+        width: Math.min(root.width - 64, 1120)
+        height: Math.min(root.height - 48, 690)
         palette: root.palette
     }
 

@@ -12,9 +12,9 @@
    (`Ctrl+Alt+E` par défaut, `⌘+Option+E` sur macOS). Pour envoyer
    plusieurs photos, sélectionnez-les dans le ruban avec `Ctrl+clic`, puis
    choisissez **Fichier → Envoyer la sélection…**.
-4. Choisissez un drive connecté dans le menu déroulant. Cochez les dossiers
-   où envoyer les photos, vérifiez leurs noms dans la liste puis cliquez sur
-   **Envoyer**. IPR applique les retouches et prépare un JPEG par photo avec
+4. Choisissez un drive connecté dans le menu déroulant. Cliquez sur les lignes
+   des dossiers à gauche pour les sélectionner ou les désélectionner. Vérifiez
+   les noms des photos à droite, puis cliquez sur **Envoyer**. IPR applique les retouches et prépare un JPEG par photo avec
    la dernière qualité d’export, puis l’envoie dans chaque dossier coché.
    Le bilan permet d’ouvrir chacune des galeries sur le site.
 
