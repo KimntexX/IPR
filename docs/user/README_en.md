@@ -1,4 +1,4 @@
-<!-- translation-source: docs/user/README.md; sha256: 2f65af92d3f1329de1571261239a1dbf728813104bac71bcd20de2258ac7a2f9 -->
+<!-- translation-source: docs/user/README.md; sha256: 85a7d18ee2b095cec0f216971372e3dc1b663aa22afce0db54a208cc6aa7bd71 -->
 *[Français](README.md) | [English](README_en.md)*
 
 # IPR user guide
@@ -19,6 +19,7 @@ and [beta roadmap](../architecture/roadmap-beta.md).
 - [French LaTeX root](latex/ipr-livre-utilisateur.tex).
 - [English LaTeX root](latex/ipr-livre-utilisateur_en.tex).
 - [Chapters by family](latex/chapters/).
+- [Opening photos from a remote source](sources-distantes_en.md).
 - Build from the worktree root:
   `powershell -ExecutionPolicy Bypass -File docs/user/latex/compile.ps1`.
   This builds both languages; use `-Language fr` or `en` for one.

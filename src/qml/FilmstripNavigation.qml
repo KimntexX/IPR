@@ -6,6 +6,7 @@ import QtQml.Models
 RowLayout {
     id: root
     required property var editor
+    property var sources: null
     spacing: 6
     property int currentIndex: -1
     readonly property int imageCount: folderItems.items.count
@@ -30,7 +31,10 @@ RowLayout {
             return
         const name = editor.imageDetails.name
         for (let index = 0; index < imageCount; ++index) {
-            if (nameAt(index) === name) {
+            const row = folderItems.items.get(index).model
+            const rowName = sources && sources.active && row.fileUrl
+                            ? decodeURIComponent(row.fileUrl.toString().split('/').pop()) : nameAt(index)
+            if (rowName === name) {
                 currentIndex = index
                 return
             }
@@ -40,7 +44,9 @@ RowLayout {
         const target = currentIndex + direction
         if (editor.busy || currentIndex < 0 || target < 0 || target >= imageCount)
             return
-        editor.loadImage(folderItems.items.get(target).model.fileUrl)
+        const row = folderItems.items.get(target).model
+        if (sources && sources.active) sources.openPhoto(row.remoteId)
+        else editor.loadImage(row.fileUrl)
     }
     onImageCountChanged: synchronize()
     Component.onCompleted: synchronize()

@@ -29,7 +29,8 @@ ApplicationWindow {
     palette.highlight: Qt.tint(uiPreferences.theme.panel, Qt.rgba(
         uiPreferences.theme.text.r, uiPreferences.theme.text.g, uiPreferences.theme.text.b, 0.18))
     palette.highlightedText: uiPreferences.theme.text
-    readonly property bool folderOpen: imageEditor.folder.toString().length > 0
+    readonly property var sources: typeof remoteSources !== "undefined" ? remoteSources : null
+    readonly property bool folderOpen: imageEditor.folder.toString().length > 0 || Boolean(sources && sources.active)
     property bool automaticGettingStarted: Boolean(uiPreferences.value("layout/showGettingStarted"))
     property bool gettingStartedRequested: false
 
@@ -42,7 +43,7 @@ ApplicationWindow {
         editor: imageEditor
         settings: settingsView
         blocked: folderDialog.visible || imageFileDialog.visible || preferencesDialog.visible || aiActivity.visible
-                 || noiseQualificationDialog.visible
+                 || noiseQualificationDialog.visible || sourcesDialog.visible
                  || resetDialog.visible || settingsView.exportDialogVisible || aboutDialog.visible || licencesDialog.visible
         hasPreviousImage: filmstripNavigation.previousName.length > 0
         hasNextImage: filmstripNavigation.nextName.length > 0
@@ -89,6 +90,13 @@ ApplicationWindow {
 
             ActionMenuItem { action: fileActions.openImageAction }
             ActionMenuItem { action: fileActions.openFolderAction }
+            ActionMenuItem {
+                visible: Boolean(root.sources)
+                action: Action {
+                    text: qsTr("Sources distantes…")
+                    onTriggered: sourcesDialog.open()
+                }
+            }
             Basic.MenuSeparator { }
             ActionMenuItem { action: fileActions.saveAction }
             ActionMenuItem { action: fileActions.exportAction }
@@ -264,6 +272,7 @@ ApplicationWindow {
             FilmstripNavigation {
                 id: filmstripNavigation
                 objectName: "collapsedFilmstripNavigation"
+                sources: root.sources
                 anchors.right: parent.right
                 anchors.bottom: parent.bottom
                 anchors.margins: 12
@@ -516,6 +525,7 @@ ApplicationWindow {
     ThumbnailRibbon {
         id: filmstrip
         activeImageIndex: filmstripNavigation.currentIndex
+        sources: root.sources
         objectName: "thumbnailRibbon"
         anchors.left: parent.left
         anchors.right: parent.right
@@ -594,7 +604,10 @@ ApplicationWindow {
         // and, unasked, only the memory running short, which slows the opening of photos.
         readonly property bool cacheKnown: imageEditor.memoryCacheStatus && imageEditor.memoryCacheStatus.available
         readonly property bool memoryShort: cacheKnown && imageEditor.memoryCacheStatus.pressure === true
-        text: imageEditor.statusMessage
+        text: (root.sources && root.sources.active && root.sources.downloading
+               ? qsTr("Téléchargement de l’original…")
+               : root.sources && root.sources.active && root.sources.message.length > 0
+                 ? root.sources.message : imageEditor.statusMessage)
               + (memoryShort ? qsTr(" | Mémoire presque pleine : IPR garde moins de photos prêtes") : "")
         HoverHandler { id: footerHover }
         ToolTip.visible: footerHover.hovered && cacheKnown
@@ -653,6 +666,14 @@ ApplicationWindow {
         preferences: uiPreferences
     }
 
+    RemoteSourcesDialog {
+        id: sourcesDialog
+        sources: root.sources
+        anchors.centerIn: Overlay.overlay
+        width: Math.min(root.width - 40, 590)
+        palette: root.palette
+    }
+
     FolderDialog {
         id: folderDialog
         objectName: "openFolderDialog"
@@ -660,7 +681,10 @@ ApplicationWindow {
         title: qsTr("Choisir le dossier d'images")
         currentFolder: StandardPaths.standardLocations(
                            StandardPaths.PicturesLocation)[0]
-        onAccepted: imageEditor.openFolder(selectedFolder)
+        onAccepted: {
+            if (root.sources) root.sources.leave()
+            imageEditor.openFolder(selectedFolder)
+        }
     }
 
     FileDialog {
@@ -670,7 +694,10 @@ ApplicationWindow {
         title: qsTr("Ouvrir une image")
         fileMode: FileDialog.OpenFile
         nameFilters: imageEditor.imageFileFilters()
-        onAccepted: imageEditor.openImage(selectedFile)
+        onAccepted: {
+            if (root.sources) root.sources.leave()
+            imageEditor.openImage(selectedFile)
+        }
     }
 
     Basic.Dialog {

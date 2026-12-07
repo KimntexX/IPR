@@ -41,6 +41,8 @@ src/image/
 src/panorama/
 src/profiles/
 src/providers/
+src/remote/
+services/
 src/qml/
 src/raw/
 src/neural/

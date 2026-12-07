@@ -6,6 +6,13 @@ Rectangle {
     id: ribbon
 
     required property var editor
+    property var sources: null
+    readonly property bool distant: Boolean(sources && sources.active)
+
+    function openPhoto(id, url) {
+        if (distant && id.length > 0) sources.openPhoto(id)
+        else editor.loadImage(url)
+    }
     // The filter of the strip (ImageFilterModel); its rows are the ones shown.
     readonly property var filter: editor ? editor.imageFilter : null
     property int thumbnailPrefetchCount: 4
@@ -36,12 +43,31 @@ Rectangle {
             Layout.fillWidth: true
 
             Label {
-                text: qsTr("Images du dossier")
+                text: ribbon.distant ? qsTr("Images du dossier distant") : qsTr("Images du dossier")
                 color: palette.windowText
                 font.bold: true
                 font.pixelSize: 13
             }
+            ProgressBar {
+                visible: ribbon.distant && ribbon.sources.downloading
+                indeterminate: visible && ribbon.sources.progress < 0
+                value: visible ? Math.max(0, ribbon.sources.progress) : 0
+                Accessible.name: qsTr("Téléchargement de l’original")
+            }
+            PreferenceButton {
+                visible: ribbon.distant && ribbon.sources.downloading
+                text: qsTr("Annuler le téléchargement")
+                onClicked: ribbon.sources.cancelDownload()
+                HelpTip { text: qsTr("Interrompt le téléchargement de l’original.") }
+            }
+            Label {
+                visible: ribbon.distant && ribbon.sources.message.length > 0
+                text: visible ? ribbon.sources.message : ""
+                Layout.fillWidth: true
+                elide: Text.ElideRight
+            }
             FilmstripFilterBar {
+                visible: !ribbon.distant
                 objectName: "filmstripFilterBar"
                 Layout.leftMargin: 12
                 filter: ribbon.filter
@@ -92,6 +118,10 @@ Rectangle {
                     return
                 }
 
+                if (ribbon.distant) {
+                    ribbon.editor.setThumbnailWindow(0, -1, 0)
+                    return
+                }
                 const viewportLeft = Math.max(0, contentX)
                 const itemExtent = ribbon.thumbnailDelegateWidth + spacing
                 const firstVisible = Math.max(0, Math.floor(viewportLeft / itemExtent))
@@ -123,15 +153,25 @@ Rectangle {
                 required property string fileName
                 required property url fileUrl
                 required property int index
+                required property var model
                 objectName: "thumbnail_" + index
+                readonly property string sourceId: typeof model.remoteId === "string" ? model.remoteId : ""
+                readonly property url sourceThumbnail: typeof model.remoteThumbnail === "undefined" ? "" : model.remoteThumbnail
                 readonly property bool opened: index === ribbon.activeImageIndex
+                function loadRemoteThumbnail() {
+                    if (sourceId.length > 0 && ribbon.visible && ribbon.distant)
+                        ribbon.sources.requestThumbnail(sourceId)
+                }
+                Component.onCompleted: loadRemoteThumbnail()
+                onVisibleChanged: loadRemoteThumbnail()
+                onSourceIdChanged: loadRemoteThumbnail()
                 readonly property bool batchSelected: selectionCheck.checked
 
                 width: ribbon.thumbnailDelegateWidth
                 height: ribbon.thumbnailDelegateHeight
                 highlighted: opened
                 onClicked: {
-                    ribbon.editor.loadImage(fileUrl)
+                    ribbon.openPhoto(sourceId, fileUrl)
                 }
                 hoverEnabled: true
                 ToolTip.visible: hovered
@@ -143,20 +183,20 @@ Rectangle {
                     anchors.fill: parent
                     acceptedButtons: Qt.LeftButton | Qt.RightButton
                     onClicked: (mouse) => {
-                        if (mouse.button === Qt.RightButton) {
+                        if (mouse.button === Qt.RightButton && !ribbon.distant) {
                             ribbon.contextMenuRequested(imageDelegate, imageDelegate.fileUrl,
                                 imageDelegate.fileName, imageDelegate.index, mouse.x, mouse.y)
-                        } else if (mouse.modifiers & Qt.ControlModifier) {
+                        } else if (mouse.button === Qt.LeftButton && !ribbon.distant && (mouse.modifiers & Qt.ControlModifier)) {
                             ribbon.editor.setImageSelected(imageDelegate.fileUrl,
                                                            !imageDelegate.batchSelected)
-                        } else {
+                        } else if (mouse.button === Qt.LeftButton) {
                             imageDelegate.forceActiveFocus()
-                            ribbon.editor.loadImage(imageDelegate.fileUrl)
+                            ribbon.openPhoto(imageDelegate.sourceId, imageDelegate.fileUrl)
                         }
                     }
                 }
                 Keys.onPressed: (event) => {
-                    if (event.key === Qt.Key_Menu || (event.key === Qt.Key_F10 && event.modifiers === Qt.ShiftModifier)) {
+                    if (!ribbon.distant && (event.key === Qt.Key_Menu || (event.key === Qt.Key_F10 && event.modifiers === Qt.ShiftModifier))) {
                         ribbon.contextMenuRequested(imageDelegate, fileUrl, fileName, index, width / 2, height / 2)
                         event.accepted = true
                     }
@@ -183,7 +223,7 @@ Rectangle {
 
                             anchors.fill: parent
                             anchors.margins: 1
-                            source: index >= thumbnailList.thumbnailFirst &&
+                            source: ribbon.distant ? imageDelegate.sourceThumbnail : index >= thumbnailList.thumbnailFirst &&
                                     index <= thumbnailList.thumbnailLast
                                     ? ribbon.editor.thumbnailSource(fileUrl) : ""
                             sourceSize.width: 116
@@ -205,6 +245,7 @@ Rectangle {
                         BackendCheckBox {
                             HelpTip { text: qsTr("Ajoute ou retire cette photo de la sélection utilisée pour les actions de lot.") }
                             id: selectionCheck
+                            visible: !ribbon.distant
                             anchors.top: parent.top
                             anchors.right: parent.right
                             anchors.margins: 1

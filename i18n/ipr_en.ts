@@ -1241,7 +1241,10 @@ IPR is free software: you can redistribute it and modify it under the terms of t
     </message>
     <message numerus="yes">
         <source>Montre seulement les photos d’au moins %n étoile(s).</source>
-        <translation><numerusform>Shows only the photos with at least %n star.</numerusform><numerusform>Shows only the photos with at least %n stars.</numerusform></translation>
+        <translation>
+            <numerusform>Shows only the photos with at least %n star.</numerusform>
+            <numerusform>Shows only the photos with at least %n stars.</numerusform>
+        </translation>
     </message>
     <message>
         <source>Retire le libellé %1 du filtre.</source>
@@ -2461,6 +2464,101 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
         <source>Ajuste la taille du texte dans le panneau Informations.</source>
         <translation>Adjusts the text size in the Info panel.</translation>
     </message>
+    <message>
+        <source>Taille maximale du cache distant (Mio)</source>
+        <translation>Remote cache limit (MiB)</translation>
+    </message>
+    <message>
+        <source>Limite l’espace réservé aux photos téléchargées et à leurs vignettes. Les retouches locales sont conservées.</source>
+        <translation>Limits the space used by downloaded photos and thumbnails. Local edits are kept.</translation>
+    </message>
+</context>
+<context>
+    <name>IprProtocol</name>
+    <message>
+        <source>Jeton refusé. Remplacez-le depuis Sources.</source>
+        <translation>Token rejected. Replace it in Remote Sources.</translation>
+    </message>
+    <message>
+        <source>Changez votre mot de passe sur le site avant de réessayer.</source>
+        <translation>Change your password on the website, then try again.</translation>
+    </message>
+    <message>
+        <source>Ce jeton ne donne pas accès à cette action.</source>
+        <translation>This token does not allow this action.</translation>
+    </message>
+    <message>
+        <source>Ce compte ne peut pas accéder à ce dossier.</source>
+        <translation>This account cannot access this folder.</translation>
+    </message>
+    <message>
+        <source>Ce dossier n’est plus disponible.</source>
+        <translation>This folder is no longer available.</translation>
+    </message>
+    <message>
+        <source>Cette photo n’est plus disponible.</source>
+        <translation>This photo is no longer available.</translation>
+    </message>
+    <message>
+        <source>Ce fichier n’est pas disponible sur le serveur.</source>
+        <translation>This file is unavailable on the server.</translation>
+    </message>
+    <message>
+        <source>Le serveur a refusé la page demandée.</source>
+        <translation>The server rejected the requested page.</translation>
+    </message>
+    <message>
+        <source>Le serveur n’autorise pas cette action.</source>
+        <translation>The server does not allow this action.</translation>
+    </message>
+    <message>
+        <source>L’empreinte du fichier ne correspond pas.</source>
+        <translation>The file checksum does not match.</translation>
+    </message>
+    <message>
+        <source>Le fichier dépasse la taille maximale du serveur.</source>
+        <translation>The file exceeds the server's size limit.</translation>
+    </message>
+    <message>
+        <source>Le serveur n’accepte pas ce format de fichier.</source>
+        <translation>The server does not accept this file format.</translation>
+    </message>
+    <message>
+        <source>Le serveur n’a pas reconnu l’image.</source>
+        <translation>The server did not recognize the image.</translation>
+    </message>
+    <message>
+        <source>Trop de requêtes. Patientez avant de réessayer.</source>
+        <translation>Too many requests. Wait before trying again.</translation>
+    </message>
+    <message>
+        <source>Le serveur a mis trop de temps à répondre.</source>
+        <translation>The server took too long to respond.</translation>
+    </message>
+    <message>
+        <source>Le serveur est injoignable. Vérifiez la connexion.</source>
+        <translation>The server is unreachable. Check your connection.</translation>
+    </message>
+    <message>
+        <source>Impossible d’écrire le fichier dans le cache.</source>
+        <translation>Could not write the file to the cache.</translation>
+    </message>
+    <message>
+        <source>Le téléchargement est incomplet.</source>
+        <translation>The download is incomplete.</translation>
+    </message>
+    <message>
+        <source>Le serveur rencontre un problème. Réessayez plus tard.</source>
+        <translation>The server encountered a problem. Try again later.</translation>
+    </message>
+    <message>
+        <source>Ce serveur ne propose pas l’API IPR v1.</source>
+        <translation>This server does not provide the IPR v1 API.</translation>
+    </message>
+    <message>
+        <source>La réponse du serveur est incompatible avec l’API IPR v1.</source>
+        <translation>The server response is incompatible with the IPR v1 API.</translation>
+    </message>
 </context>
 <context>
     <name>LensSourceService</name>
@@ -2542,6 +2640,10 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
         <translation>File</translation>
     </message>
     <message>
+        <source>Sources distantes…</source>
+        <translation>Remote Sources…</translation>
+    </message>
+    <message>
         <source>Édition</source>
         <translation>Edit</translation>
     </message>
@@ -2616,6 +2718,10 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
     <message>
         <source>Afficher le ruban des images</source>
         <translation>Show Filmstrip</translation>
+    </message>
+    <message>
+        <source>Téléchargement de l’original…</source>
+        <translation>Downloading original…</translation>
     </message>
     <message>
         <source> | Mémoire presque pleine : IPR garde moins de photos prêtes</source>
@@ -4479,6 +4585,88 @@ Profile exposure compensation: %1 EV, effective baseline %2 EV.
     </message>
 </context>
 <context>
+    <name>RemoteSources</name>
+    <message>
+        <source>Saisissez une adresse HTTPS et un jeton valide.</source>
+        <translation>Enter an HTTPS address and a valid token.</translation>
+    </message>
+    <message>
+        <source>Remplacez le jeton pour vous reconnecter. Les photos mises en cache restent disponibles.</source>
+        <translation>Replace the token to reconnect. Cached photos remain available.</translation>
+    </message>
+    <message>
+        <source>Cette photo n’est pas dans le cache. Reconnectez-vous pour la télécharger.</source>
+        <translation>This photo is not cached. Reconnect to download it.</translation>
+    </message>
+    <message>
+        <source>Impossible de supprimer le jeton du coffre système.</source>
+        <translation>Could not remove the token from the system credential store.</translation>
+    </message>
+</context>
+<context>
+    <name>RemoteSourcesDialog</name>
+    <message>
+        <source>Sources distantes</source>
+        <translation>Remote Sources</translation>
+    </message>
+    <message>
+        <source>Compte distant</source>
+        <translation>Remote account</translation>
+    </message>
+    <message>
+        <source>Affiche les dossiers de ce compte. Sélectionnez-le à nouveau pour actualiser la liste.</source>
+        <translation>Shows this account’s folders. Select it again to refresh the list.</translation>
+    </message>
+    <message>
+        <source>Retirer le compte</source>
+        <translation>Remove Account</translation>
+    </message>
+    <message>
+        <source>Retire le compte d’IPR. Révoquez son jeton sur le site pour bloquer tout accès ultérieur.</source>
+        <translation>Removes the account from IPR. Revoke its token on the website to prevent further access.</translation>
+    </message>
+    <message>
+        <source>Le coffre système est indisponible. Le jeton est conservé pour cette session seulement.</source>
+        <translation>The system credential store is unavailable. The token is kept for this session only.</translation>
+    </message>
+    <message>
+        <source>%1 · %2</source>
+        <translation>%1 · %2</translation>
+    </message>
+    <message>
+        <source>Affiche les vignettes de ce dossier dans le ruban.</source>
+        <translation>Shows this folder’s thumbnails in the filmstrip.</translation>
+    </message>
+    <message>
+        <source>Ajouter un compte ou remplacer son jeton</source>
+        <translation>Add an account or replace its token</translation>
+    </message>
+    <message>
+        <source>Serveur configuré</source>
+        <translation>Configured server</translation>
+    </message>
+    <message>
+        <source>Renseigne l’adresse d’un service configuré sur cet ordinateur.</source>
+        <translation>Fills in the address of a service configured on this computer.</translation>
+    </message>
+    <message>
+        <source>Adresse HTTPS du serveur</source>
+        <translation>Server HTTPS address</translation>
+    </message>
+    <message>
+        <source>Jeton créé sur le site</source>
+        <translation>Token from the website</translation>
+    </message>
+    <message>
+        <source>Connecter</source>
+        <translation>Connect</translation>
+    </message>
+    <message>
+        <source>Vérifie le jeton et charge les dossiers auxquels le compte a accès.</source>
+        <translation>Verifies the token and loads the folders this account can access.</translation>
+    </message>
+</context>
+<context>
     <name>RenderJobs</name>
     <message>
         <source>mesure de l&apos;image entière impossible</source>
@@ -5558,9 +5746,28 @@ Profile exposure compensation: %1 EV, effective baseline %2 EV.
         <source>Images du dossier</source>
         <translation>Folder Images</translation>
     </message>
+    <message>
+        <source>Images du dossier distant</source>
+        <translation>Remote folder photos</translation>
+    </message>
+    <message>
+        <source>Téléchargement de l’original</source>
+        <translation>Downloading original</translation>
+    </message>
+    <message>
+        <source>Annuler le téléchargement</source>
+        <translation>Cancel Download</translation>
+    </message>
+    <message>
+        <source>Interrompt le téléchargement de l’original.</source>
+        <translation>Stops downloading the original photo.</translation>
+    </message>
     <message numerus="yes">
         <source>%1 sur %n image(s)</source>
-        <translation><numerusform>%1 of %n image</numerusform><numerusform>%1 of %n images</numerusform></translation>
+        <translation>
+            <numerusform>%1 of %n image</numerusform>
+            <numerusform>%1 of %n images</numerusform>
+        </translation>
     </message>
     <message numerus="yes">
         <source>%n image(s)</source>

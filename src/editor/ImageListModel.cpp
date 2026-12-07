@@ -38,6 +38,10 @@ QVariant ImageListModel::data(const QModelIndex &index, int role) const
         return entry.annotation.colorLabel;
     case FlaggedRole:
         return entry.annotation.flagged;
+    case RemoteIdRole:
+        return entry.remoteId;
+    case RemoteThumbnailRole:
+        return entry.remoteThumbnail;
     default:
         return {};
     }
@@ -46,7 +50,8 @@ QVariant ImageListModel::data(const QModelIndex &index, int role) const
 QHash<int, QByteArray> ImageListModel::roleNames() const
 {
     return {{FileNameRole, "fileName"}, {FileUrlRole, "fileUrl"}, {RatingRole, "rating"},
-            {ColorLabelRole, "colorLabel"}, {FlaggedRole, "flagged"}};
+            {ColorLabelRole, "colorLabel"}, {FlaggedRole, "flagged"},
+            {RemoteIdRole, "remoteId"}, {RemoteThumbnailRole, "remoteThumbnail"}};
 }
 
 
@@ -68,6 +73,7 @@ void ImageListModel::setFolder(const QUrl &folder)
     m_refreshTimer.stop();
     if (!m_watcher.directories().isEmpty())
         m_watcher.removePaths(m_watcher.directories());
+    m_remoteRows.clear();
     m_folderPath = folder.toLocalFile();
     m_entries = listFolder(m_folderPath);
     if (!m_folderPath.isEmpty())
@@ -75,6 +81,29 @@ void ImageListModel::setFolder(const QUrl &folder)
     endResetModel();
     if (!m_entries.isEmpty())
         emit annotationsNeeded();
+}
+
+void ImageListModel::appendRemote(const QList<RemoteRow> &rows)
+{
+    if (rows.isEmpty())
+        return;
+    const auto first = int(m_entries.size());
+    beginInsertRows({}, first, first + int(rows.size()) - 1);
+    for (const auto &row : rows) {
+        m_remoteRows.insert(row.id, int(m_entries.size()));
+        m_entries.append(Entry{row.name, row.original, {}, false, row.id, {}});
+    }
+    endInsertRows();
+}
+
+void ImageListModel::setRemoteThumbnail(const QString &id, const QUrl &thumbnail)
+{
+    const int row = m_remoteRows.value(id, -1);
+    if (row < 0 || m_entries[row].remoteThumbnail == thumbnail)
+        return;
+    m_entries[row].remoteThumbnail = thumbnail;
+    const auto item = index(row);
+    emit dataChanged(item, item, {RemoteThumbnailRole});
 }
 
 // Rows change in place, so the filmstrip keeps its position and thumbnails.

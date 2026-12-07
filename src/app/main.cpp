@@ -3,6 +3,7 @@
 #include <QQmlApplicationEngine>
 #include <QQmlContext>
 #include <QTemporaryDir>
+#include <QStandardPaths>
 #include <QTimer>
 
 #include "ApplicationInfo.h"
@@ -10,6 +11,7 @@
 #include "imageeditor.h"
 #include "imageprovider.h"
 #include "Language.h"
+#include "../remote/RemoteSources.h"
 #include "LensSource.h"
 #include "LensSourceService.h"
 #include "NoiseQualificationService.h"
@@ -70,6 +72,28 @@ int main(int argc, char *argv[])
     QObject::connect(&uiPreferences, &UiPreferences::preferencesChanged,
                      &segmentationService, applySegmentationPreferences);
     applySegmentationPreferences();
+    const auto cacheLocation = smokeTest ? smokePreferences.path()
+        : QStandardPaths::writableLocation(QStandardPaths::CacheLocation);
+    const auto remoteSettings = smokeTest ? smokePreferences.filePath(QStringLiteral("remote.ini"))
+        : QStandardPaths::writableLocation(QStandardPaths::AppConfigLocation) + QStringLiteral("/remote.ini");
+    auto *filmstripModel = qobject_cast<ImageListModel *>(imageEditor.imageFilter()->sourceModel());
+    if (!filmstripModel)
+        return 5;
+    RemoteSources remoteSources(*filmstripModel, cacheLocation + QStringLiteral("/remote"), remoteSettings);
+    QObject::connect(&remoteSources, &RemoteSources::fileReady, &imageEditor, &ImageEditor::loadImage);
+    QObject::connect(&remoteSources, &RemoteSources::activeChanged, &imageEditor, [&] {
+        if (remoteSources.active()) {
+            imageEditor.clearImageSelection();
+            imageEditor.imageFilter()->clear();
+        }
+    });
+    const auto applyRemotePreferences = [&] {
+        remoteSources.setCacheLimit(uiPreferences.value(QStringLiteral("remote/cacheMiB")).toLongLong()
+                                    * 1024 * 1024);
+    };
+    QObject::connect(&uiPreferences, &UiPreferences::preferencesChanged, &remoteSources, applyRemotePreferences);
+    applyRemotePreferences();
+    engine.rootContext()->setContextProperty("remoteSources", &remoteSources);
     engine.rootContext()->setContextProperty("imageEditor", &imageEditor);
     engine.rootContext()->setContextProperty("segmentationService", &segmentationService);
     engine.rootContext()->setContextProperty("uiPreferences", &uiPreferences);

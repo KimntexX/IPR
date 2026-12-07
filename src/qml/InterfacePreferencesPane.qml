@@ -105,4 +105,21 @@ ColumnLayout {
         enabled: root.preferences.writable
         onValueModified: root.preferences.setValue("layout/imageInfoFontSize", value)
     }
+    Label {
+        Layout.fillWidth: true
+        Layout.leftMargin: 24
+        wrapMode: Text.WordWrap
+        text: qsTr("Taille maximale du cache distant (Mio)")
+        color: root.preferences.theme.secondaryText
+    }
+    PreferenceSpinBox {
+        Layout.leftMargin: 24
+        from: 256
+        to: 32768
+        stepSize: 256
+        value: Number(root.preferences.value("remote/cacheMiB")) || 2048
+        enabled: root.preferences.writable
+        onValueModified: root.preferences.setValue("remote/cacheMiB", value)
+        HelpTip { text: qsTr("Limite l’espace réservé aux photos téléchargées et à leurs vignettes. Les retouches locales sont conservées.") }
+    }
 }

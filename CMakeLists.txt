@@ -61,6 +61,12 @@ set(IPR_INCLUDE_DIRECTORIES
 set(IPR_ENGINE_SOURCES
     src/app/UiPreferences.h
     src/app/UiPreferences.cpp
+    src/remote/CredentialStore.cpp
+    src/remote/IprProtocol.cpp
+    src/remote/RemoteCache.cpp
+    src/remote/RemoteClient.cpp
+    src/remote/RemoteService.cpp
+    src/remote/RemoteSources.cpp
     src/app/ApplicationInfo.h
     src/app/ApplicationInfo.cpp
     src/app/Language.h
@@ -358,6 +364,7 @@ set(IPR_QML_FILES
     src/qml/SectionNote.qml
     src/qml/ImageInfoPanel.qml
     src/qml/ThumbnailRibbon.qml
+    src/qml/RemoteSourcesDialog.qml
 )
 
 # The module keeps its public QML type names and qrc URLs stable while the
@@ -388,7 +395,7 @@ add_library(iprEngine STATIC ${IPR_ENGINE_SOURCES})
 qt_add_resources(iprEngine ipr_ui_defaults
     PREFIX "/"
     FILES config/ipr-ui.ini config/raw-normalization.json config/noise-laws.json config/lensfun-database.json packaging/neural-model.json
-          packaging/segmentation-model.json
+          packaging/segmentation-model.json services/drive-photo.json
 )
 target_include_directories(iprEngine PUBLIC ${IPR_INCLUDE_DIRECTORIES})
 target_link_libraries(iprEngine
@@ -402,6 +409,14 @@ target_link_libraries(iprEngine
         TIFF::TIFF
         iprNeural
 )
+
+if(WIN32)
+    target_link_libraries(iprEngine PRIVATE Advapi32)
+elseif(APPLE)
+    find_library(IPR_SECURITY_FRAMEWORK Security REQUIRED)
+    find_library(IPR_COREFOUNDATION_FRAMEWORK CoreFoundation REQUIRED)
+    target_link_libraries(iprEngine PRIVATE ${IPR_SECURITY_FRAMEWORK} ${IPR_COREFOUNDATION_FRAMEWORK})
+endif()
 
 if(IPR_ENABLE_LIBRAW)
     find_path(LIBRAW_INCLUDE_DIR
@@ -644,6 +659,8 @@ if(BUILD_TESTING)
     endfunction()
 
     ipr_add_test(colorPipelineTests tests/color_pipeline_test.cpp)
+    ipr_add_test(remoteSourcesTests tests/remote_sources_test.cpp)
+    set_tests_properties(remoteSourcesTests PROPERTIES LABELS "unit;remote" TIMEOUT 25)
     add_executable(noiseQualificationTests tests/noise_qualification_test.cpp)
     target_link_libraries(noiseQualificationTests PRIVATE iprEngine)
     add_test(NAME noiseQualificationTests COMMAND noiseQualificationTests

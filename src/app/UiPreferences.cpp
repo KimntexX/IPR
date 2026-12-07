@@ -21,7 +21,7 @@ const QMap<QString, QPair<int, int>> integerRanges{
     {"layout/imageInfoFontSize", {10, 20}},
     {"layout/filmstripHeight", {100, 260}}, {"selection/toneCurveChannel", {0, 3}},
     {"selection/mixerBand", {0, 7}}, {"selection/gradingZone", {0, 3}},
-    {"export/quality", {1, 100}}, {"meta/schemaVersion", {3, 3}}
+    {"export/quality", {1, 100}}, {"remote/cacheMiB", {256, 32768}}, {"meta/schemaVersion", {3, 3}}
 };
 }
 

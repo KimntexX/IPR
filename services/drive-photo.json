@@ -1,0 +1,7 @@
+{
+  "id": "drive-photo",
+  "name": "drive-photo",
+  "protocol": "ipr-v1",
+  "base_url": "https://drive-photo.fr/api/v1/",
+  "auth": "token"
+}

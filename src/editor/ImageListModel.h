@@ -25,7 +25,9 @@ public:
         FileUrlRole,
         RatingRole,
         ColorLabelRole,
-        FlaggedRole
+        FlaggedRole,
+        RemoteIdRole,
+        RemoteThumbnailRole
     };
     Q_ENUM(Role)
 
@@ -46,7 +48,15 @@ public:
     QVariant data(const QModelIndex &index, int role) const override;
     QHash<int, QByteArray> roleNames() const override;
 
+    struct RemoteRow {
+        QString id;
+        QString name;
+        QUrl original;
+    };
+
     void setFolder(const QUrl &folder);
+    void appendRemote(const QList<RemoteRow> &rows);
+    void setRemoteThumbnail(const QString &id, const QUrl &thumbnail);
     QString folderPath() const { return m_folderPath; }
     int count() const;
     // The images whose annotation is still unknown: neither read nor given.
@@ -72,6 +82,8 @@ private:
         QUrl fileUrl;
         Annotation annotation;
         bool annotated = false;
+        QString remoteId;
+        QUrl remoteThumbnail;
     };
     static QList<Entry> listFolder(const QString &path);
     void refresh();
@@ -79,6 +91,7 @@ private:
 
     QList<Entry> m_entries;
     QString m_folderPath;
+    QHash<QString, int> m_remoteRows;
     QFileSystemWatcher m_watcher;
     QTimer m_refreshTimer;
 };

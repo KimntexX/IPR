@@ -98,8 +98,11 @@ QStringList ImageFilterModel::localFiles(int first, int last) const
     QStringList files;
     first = std::max(0, first);
     last = std::min(last, rowCount() - 1);
-    for (int row = first; row <= last; ++row)
-        files.append(index(row, 0).data(ImageListModel::FileUrlRole).toUrl().toLocalFile());
+    for (int row = first; row <= last; ++row) {
+        const auto item = index(row, 0);
+        if (item.data(ImageListModel::RemoteIdRole).toString().isEmpty())
+            files.append(item.data(ImageListModel::FileUrlRole).toUrl().toLocalFile());
+    }
     return files;
 }
 
