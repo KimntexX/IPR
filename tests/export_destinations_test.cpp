@@ -73,6 +73,18 @@ QJsonObject folders()
     return {{QStringLiteral("folders"), QJsonArray{row(gallery, true), row(otherGallery, true), row(readOnlyGallery, false)}}};
 }
 
+// A header's value, its name compared without case as HTTP requires: Qt 6.8 sends
+// "authorization", later versions "Authorization".
+QByteArray headerValue(const QByteArray &headers, const QByteArray &name)
+{
+    for (const auto &line : headers.split('\n')) {
+        const auto colon = line.indexOf(':');
+        if (colon > 0 && line.left(colon).trimmed().compare(name, Qt::CaseInsensitive) == 0)
+            return line.sliced(colon + 1).trimmed();
+    }
+    return {};
+}
+
 class Server {
 public:
     enum Response { Accept, Hold, Cut, RateLimit, Proxy, Slow, Redirect };
@@ -111,8 +123,9 @@ public:
     void route(QTcpSocket *socket, const QByteArray &method, const QByteArray &path,
                const QByteArray &headers, const QByteArray &data)
     {
-        const bool reader = headers.contains("Authorization: Bearer " + readToken);
-        if (!reader && !headers.contains("Authorization: Bearer " + token)) {
+        const auto authorization = headerValue(headers, "authorization");
+        const bool reader = authorization == "Bearer " + readToken;
+        if (!reader && authorization != "Bearer " + token) {
             reply(socket, "401 Unauthorized", R"({"error":{"code":"invalid_token"}})");
             return;
         }
@@ -385,7 +398,8 @@ bool editorRoundTrip()
                     && exports.photoNames() == QStringList{QStringLiteral("a.png"), QStringLiteral("b.png")},
                     "both previous folders and the source filenames are restored");
         ok &= check(exports.photos().size() == 2
-                    && exports.photos().at(0).toMap().value(QStringLiteral("url")).toUrl() == QUrl::fromLocalFile(a)
+                    && QFileInfo(exports.photos().at(0).toMap().value(QStringLiteral("url")).toUrl().toLocalFile())
+                           .canonicalFilePath() == QFileInfo(a).canonicalFilePath()
                     && exports.photos().at(1).toMap().value(QStringLiteral("name")).toString() == QStringLiteral("b.png"),
                     "the selection lists each photo with its file, for its thumbnail");
         exports.sendSelected();
