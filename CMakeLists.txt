@@ -569,7 +569,10 @@ install(FILES config/ipr-ui.ini config/raw-normalization.json config/noise-laws.
 install(FILES packaging/profiles-index.json DESTINATION "${IPR_DATA_DESTINATION}/profiles" RENAME index.json)
 install(FILES ${IPR_OWN_PROFILES} DESTINATION "${IPR_DATA_DESTINATION}/profiles/dcp")
 install(DIRECTORY DESTINATION "${IPR_DATA_DESTINATION}/profiles/lcp")
-install(DIRECTORY licenses/ DESTINATION "${IPR_DATA_DESTINATION}/licenses")
+# The notices of what the package ships: not the Adobe DNG SDK (not integrated) nor the CDDL
+# option of LibRaw (IPR uses its LGPL option).
+install(DIRECTORY licenses/ DESTINATION "${IPR_DATA_DESTINATION}/licenses"
+        PATTERN "ADOBE-DNG-SDK.txt" EXCLUDE PATTERN "CDDL-1.0.txt" EXCLUDE)
 install(FILES LICENSE DESTINATION "${IPR_DATA_DESTINATION}/licenses" RENAME IPR-AGPL-3.0.txt)
 install(FILES packaging/README.md DESTINATION "${IPR_DATA_DESTINATION}")
 qt_finalize_executable(appIPR)

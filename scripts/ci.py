@@ -168,6 +168,55 @@ def assert_public(stage):
     if private: raise ValueError('Private profiles/calibration in public package: ' + ', '.join(private))
 
 
+def shipped_name(name):
+    """A file name without its folder, case or shared-library version: Qt6Core.dll and
+    libQt6Core.so.6.8.3 compare as the package and the SBOM write them."""
+    base = Path(name).name.lower()
+    return base[:base.index('.so') + 3] if '.so.' in base else base
+
+
+# Documents with no file of their own, holding the attributions of another repository's files.
+QT_COMPANION_SBOM = {'qtpdf': ('qtwebengine-chromium-pdf',)}
+
+
+def qt_notices(stage, sbom, destination):
+    """Copy the SPDX documents of the Qt repositories whose files the package ships, with a
+    readable list of their components, licences and copyrights. Returns the copied documents."""
+    if not sbom.is_dir(): return []
+    # Libraries and plugins only: qmldir and other shared names would match unrelated modules.
+    shipped = {shipped_name(p.name) for p in stage.rglob('*') if p.is_file()}
+    shipped = {name for name in shipped if name.endswith(('.dll', '.so', '.dylib'))}
+    documents = {}
+    for path in sorted(sbom.glob('*.spdx.json')):
+        document = json.loads(path.read_text(encoding='utf8'))
+        documents[path.name.rsplit('-', 1)[0]] = (path, document)
+    chosen = [name for name, (_, document) in documents.items()
+              if any(shipped_name(f.get('fileName', '')) in shipped for f in document.get('files', []))]
+    for name in list(chosen):
+        chosen += [c for c in QT_COMPANION_SBOM.get(name, ()) if c in documents and c not in chosen]
+    if not chosen: return []
+    destination.mkdir(parents=True, exist_ok=True)
+    lines = ['Qt components shipped with IPR, from the SPDX documents (SBOM) of the Qt build.',
+             'Qt itself is used under the LGPL-3.0 option (LGPL-3.0.txt and GPL-3.0.txt beside this folder).',
+             'Licence texts named by their SPDX identifier: https://spdx.org/licenses/', '']
+    for name in chosen:
+        path, document = documents[name]
+        shutil.copy2(path, destination / path.name)
+        lines += ['== ' + document.get('name', name), '']
+        for item in document.get('packages', []):
+            licence = item.get('licenseConcluded') or item.get('licenseDeclared') or 'NOASSERTION'
+            if 'Qt-GPL-exception' in licence: continue  # moc, rcc and the other build tools
+            lines += [item.get('name', '?') + ' ' + item.get('versionInfo', ''), '  Licence: ' + licence]
+            copyright_text = (item.get('copyrightText') or '').strip()
+            if copyright_text and copyright_text != 'NOASSERTION':
+                lines += ['  ' + line for line in copyright_text.splitlines()]
+            lines.append('')
+        for extracted in document.get('hasExtractedLicensingInfos', []):
+            lines += ['-- ' + extracted.get('licenseId', ''), extracted.get('extractedText', ''), '']
+    (destination / 'THIRD-PARTY-NOTICES.txt').write_text('\n'.join(lines), encoding='utf8', newline='\n')
+    return chosen
+
+
 def platform_name():
     machine = platform.machine().lower()
     arch = {'amd64': 'x64', 'x86_64': 'x64', 'aarch64': 'arm64'}.get(machine, machine)
@@ -358,14 +407,15 @@ def package(build, output, label, mode, env, runtime_dirs, native_format=None, v
         vcpkg_share = Path(directory).parent / 'share'
         if vcpkg_share.is_dir():
             for notice in vcpkg_share.glob('*/copyright'):
+                # vcpkg-cmake and the like are build helpers, never shipped.
+                if notice.parent.name.startswith('vcpkg-'): continue
                 destination = licenses / ('vcpkg-' + notice.parent.name + '.txt')
                 shutil.copy2(notice, destination)
     if mode == 'standalone':
         qt_root = env.get('QT_ROOT_DIR')
-        if qt_root:
-            for folder in ('Licenses', 'LICENSES'):
-                qt_notices = Path(qt_root) / folder
-                if qt_notices.is_dir(): shutil.copytree(qt_notices, licenses / 'Qt', dirs_exist_ok=True)
+        documents = qt_notices(stage, Path(qt_root) / 'sbom', licenses / 'Qt') if qt_root else []
+        if not documents and platform.system() != 'Darwin':
+            raise ValueError('A standalone package ships Qt: QT_ROOT_DIR must hold the SBOM of its modules')
         if platform.system() == 'Linux':
             for folder in Path('/usr/share/doc').glob('*'):
                 if folder.name.startswith(('libraw', 'libtiff', 'libjpeg', 'libpng', 'libwebp', 'zlib')):

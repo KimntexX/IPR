@@ -60,6 +60,51 @@ class DeploymentTests(unittest.TestCase):
                 file.unlink()
             ci.assert_public(stage)
 
+    def test_shipped_names_ignore_folder_case_and_library_version(self):
+        self.assertEqual(ci.shipped_name('./lib/libQt6Core.so.6.8.3'), 'libqt6core.so')
+        self.assertEqual(ci.shipped_name('libQt6Core.so.6'), 'libqt6core.so')
+        self.assertEqual(ci.shipped_name('./bin/Qt6Core.dll'), 'qt6core.dll')
+
+    def test_qt_notices_follow_the_shipped_libraries(self):
+        def document(name, files, packages=(), extracted=()):
+            return {'name': name, 'files': [{'fileName': f} for f in files],
+                    'packages': list(packages), 'hasExtractedLicensingInfos': list(extracted)}
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            stage, sbom = root / 'stage', root / 'sbom'
+            (stage / 'bin/qml/QtQuick').mkdir(parents=True)
+            sbom.mkdir()
+            for shipped in ('bin/Qt6Core.dll', 'bin/Qt6Pdf.dll', 'bin/qml/QtQuick/qmldir'):
+                (stage / shipped).touch()
+            documents = {
+                'qtbase-6.8.3': document('qtbase', ['./bin/Qt6Core.dll', './bin/moc.exe'], [
+                    {'name': 'Core', 'versionInfo': '6.8.3', 'licenseConcluded': 'LGPL-3.0-only',
+                     'copyrightText': 'Copyright (C) The Qt Company Ltd.'},
+                    {'name': 'moc', 'licenseConcluded': 'GPL-3.0-only WITH Qt-GPL-exception-1.0'},
+                    {'name': 'BundledPcre2', 'licenseConcluded': 'LicenseRef-PCRE2'}],
+                    [{'licenseId': 'LicenseRef-PCRE2', 'extractedText': 'PCRE2 terms'}]),
+                'qtpdf-6.8.3': document('qtpdf', ['./bin/Qt6Pdf.dll']),
+                'qtwebengine-chromium-pdf-6.8.3': document('chromium-pdf', [], [
+                    {'name': 'pdfium', 'licenseConcluded': 'BSD-3-Clause'}]),
+                # Only a qmldir in common with the package: not shipped.
+                'qtmultimedia-6.8.3': document('qtmultimedia', ['./qml/QtQuick/qmldir', './bin/Qt6Multimedia.dll']),
+            }
+            for name, content in documents.items():
+                (sbom / (name + '.spdx.json')).write_text(json.dumps(content), encoding='utf8')
+            destination = root / 'licenses/Qt'
+            chosen = ci.qt_notices(stage, sbom, destination)
+            self.assertEqual(chosen, ['qtbase', 'qtpdf', 'qtwebengine-chromium-pdf'])
+            self.assertEqual(sorted(p.name for p in destination.glob('*.spdx.json')),
+                             ['qtbase-6.8.3.spdx.json', 'qtpdf-6.8.3.spdx.json',
+                              'qtwebengine-chromium-pdf-6.8.3.spdx.json'])
+            notices = (destination / 'THIRD-PARTY-NOTICES.txt').read_text(encoding='utf8')
+            for expected in ('Core 6.8.3', 'Licence: LGPL-3.0-only', 'Copyright (C) The Qt Company Ltd.',
+                             'pdfium', 'PCRE2 terms'):
+                self.assertIn(expected, notices)
+            self.assertNotIn('moc', notices)
+            self.assertEqual(ci.qt_notices(stage, root / 'missing', root / 'other'), [])
+            self.assertFalse((root / 'other').exists())
+
     def test_only_the_own_styles_of_the_repository_are_public(self):
         with tempfile.TemporaryDirectory() as directory:
             stage = Path(directory)

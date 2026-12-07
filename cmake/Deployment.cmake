@@ -1,8 +1,11 @@
 # Public payloads never copy local profiles or audited calibration files.
 if(IPR_DEPLOY_MODE STREQUAL "standalone")
     if(WIN32)
+        # Leave out what IPR never loads: the PDF image plugin (with Qt PDF) and the QML
+        # debugger plugins (with Qt Quick 3D's profiler); licenses/README.md lists the rest.
         qt_generate_deploy_qml_app_script(TARGET appIPR OUTPUT_SCRIPT ipr_deploy
-            DEPLOY_TOOL_OPTIONS --include-plugins qoffscreen)
+            DEPLOY_TOOL_OPTIONS --include-plugins qoffscreen --exclude-plugins qpdf
+                                --skip-plugin-types qmltooling)
     elseif(NOT APPLE)
         # The generator ships with the development archives only.
         set(ipr_deploy_tools "")

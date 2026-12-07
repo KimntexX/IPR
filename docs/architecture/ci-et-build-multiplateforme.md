@@ -413,11 +413,20 @@ leurs résultats ne sont pas attendus avant le compte rendu de cette action.
 
 ## Contenu des paquets et limites
 
-Application, générateur CLI, configuration initiale, dossiers `profiles/dcp` et
-`profiles/lcp` vides, licences, mémoire `package-manifest.json` (UTC, commit,
+Application, générateur CLI (profil de développement seulement), configuration
+initiale, styles d'IPR dans `profiles/dcp`, dossier
+`profiles/lcp` vide, licences, mémoire `package-manifest.json` (UTC, commit,
 mode, dépendances, fichiers et empreintes). Aucun profil Adobe, RAW du corpus
 ou `raw-normalization.json` privé. L'index public est généré depuis un modèle
 vide indépendant de l'index local.
+
+Licences : `share/IPR/licenses` reçoit les textes du dépôt (sauf l'accord du SDK
+DNG d'Adobe, jamais intégré, et l'option CDDL de LibRaw, non retenue), les
+notices vcpkg des bibliothèques livrées et, en standalone, les notices de Qt :
+`scripts/ci.py` copie les documents SPDX (`sbom/`) des dépôts Qt dont le paquet
+livre une bibliothèque ou un module, et en tire `Qt/THIRD-PARTY-NOTICES.txt`.
+Un paquet standalone sans ces documents est refusé. L'inventaire tenu à jour
+est [licenses/README.md](../../licenses/README.md).
 
 Standalone : bibliothèques dynamiques Qt et tierces ; sous Linux restent glibc,
 chargeur et pilotes du système. Système : DLL/bibliothèques et modules QML
@@ -428,9 +437,9 @@ PATH. macOS système utilise Homebrew de la même architecture.
 
 Pas de signature Authenticode, certificat Apple Developer ID ou notarisation
 configurés. La signature macOS ad hoc n'est pas une signature de distribution.
-Pas de publication publique automatique : choisir la licence IPR et vérifier
-les notices, sources correspondantes et obligations LGPL avant une release.
-Les fichiers de licences génériques ne constituent pas un audit juridique.
+Pas de publication publique automatique. IPR est sous AGPL-3.0-or-later
+depuis le 1er novembre 2026 ; l'audit des notices du 7 décembre 2026 est
+consigné dans l'inventaire des licences. Il ne constitue pas un audit juridique.
 
 ## Validation locale du 11 octobre 2026
 
