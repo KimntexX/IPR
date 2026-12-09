@@ -299,6 +299,7 @@ Item {
                     secondaryTextColor: root.secondaryTextColor
                     id: brightnessSlider
                     label: qsTr("Exposition (EV)")
+                    adjustmentKeys: ["brightness"]
                     valueText: Number(value).toLocaleString(Qt.locale(), "f", 2)
                     minimumValue: -5
                     maximumValue: 5
@@ -316,6 +317,7 @@ Item {
                     secondaryTextColor: root.secondaryTextColor
                     id: contrastSlider
                     label: qsTr("Contraste")
+                    adjustmentKeys: ["contrast"]
                     valueText: Math.round(value)
                     minimumValue: -100
                     maximumValue: 100
@@ -332,6 +334,7 @@ Item {
                     secondaryTextColor: root.secondaryTextColor
                     id: highlightsSlider
                     label: qsTr("Hautes lumières")
+                    adjustmentKeys: ["highlights"]
                     valueText: Math.round(value)
                     minimumValue: -100
                     maximumValue: 100
@@ -348,6 +351,7 @@ Item {
                     secondaryTextColor: root.secondaryTextColor
                     id: whitesSlider
                     label: qsTr("Blancs")
+                    adjustmentKeys: ["whites"]
                     valueText: Math.round(value)
                     minimumValue: -100
                     maximumValue: 100
@@ -364,6 +368,7 @@ Item {
                     secondaryTextColor: root.secondaryTextColor
                     id: shadowSlider
                     label: qsTr("Ombres")
+                    adjustmentKeys: ["shadows"]
                     valueText: Math.round(value)
                     minimumValue: -100
                     maximumValue: 100
@@ -380,6 +385,7 @@ Item {
                     secondaryTextColor: root.secondaryTextColor
                     id: blacksSlider
                     label: qsTr("Noirs")
+                    adjustmentKeys: ["blacks"]
                     valueText: Math.round(value)
                     minimumValue: -100
                     maximumValue: 100
@@ -448,6 +454,7 @@ Item {
                     id: temperatureSlider
                     trackColors: ["#477dda", "#c4c6c4", "#e8ae4e"]
                     label: qsTr("Température (K)")
+                    adjustmentKeys: ["temperature"]
                     valueText: Math.round(value)
                     minimumValue: 2000
                     maximumValue: 50000
@@ -467,6 +474,7 @@ Item {
                     id: tintSlider
                     trackColors: ["#63b777", "#c4c6c4", "#c46eb5"]
                     label: qsTr("Nuance vert ↔ magenta")
+                    adjustmentKeys: ["tint"]
                     valueText: Math.round(value)
                     minimumValue: -150
                     maximumValue: 150
@@ -484,6 +492,7 @@ Item {
                     id: vibranceSlider
                     trackColors: ["#78828b", "#719e9e", "#b4b93c", "#dc6845"]
                     label: qsTr("Vibrance")
+                    adjustmentKeys: ["vibrance"]
                     valueText: Math.round(value)
                     minimumValue: -100
                     maximumValue: 100
@@ -501,6 +510,7 @@ Item {
                     id: saturationSlider
                     trackColors: ["#78828b", "#78a5a4", "#5cae6c", "#d2c247", "#db6559"]
                     label: qsTr("Saturation")
+                    adjustmentKeys: ["saturation"]
                     valueText: Math.round(value)
                     minimumValue: -100
                     maximumValue: 100
@@ -574,6 +584,7 @@ Item {
                     secondaryTextColor: root.secondaryTextColor
                     id: textureSlider
                     label: qsTr("Texture")
+                    adjustmentKeys: ["texture"]
                     valueText: Math.round(value)
                     minimumValue: -100
                     maximumValue: 100
@@ -590,6 +601,7 @@ Item {
                     secondaryTextColor: root.secondaryTextColor
                     id: claritySlider
                     label: qsTr("Clarté")
+                    adjustmentKeys: ["clarity"]
                     valueText: Math.round(value)
                     minimumValue: -100
                     maximumValue: 100
@@ -606,6 +618,7 @@ Item {
                     secondaryTextColor: root.secondaryTextColor
                     id: dehazeSlider
                     label: qsTr("Correction du voile")
+                    adjustmentKeys: ["dehaze"]
                     valueText: Math.round(value)
                     minimumValue: -100
                     maximumValue: 100
@@ -622,6 +635,7 @@ Item {
                     secondaryTextColor: root.secondaryTextColor
                     id: grainSlider
                     label: qsTr("Grain")
+                    adjustmentKeys: ["grain"]
                     valueText: Math.round(value)
                     minimumValue: 0
                     maximumValue: 100
@@ -638,6 +652,7 @@ Item {
                     secondaryTextColor: root.secondaryTextColor
                     id: blurSlider
                     label: qsTr("Flou gaussien")
+                    adjustmentKeys: ["blur"]
                     valueText: Math.round(value)
                     maximumValue: 20
                     adjustmentEnabled: editor.hasImage
@@ -714,6 +729,7 @@ Item {
                     property bool custom: false
                     property bool syncing: false
                     label: qsTr("Réduction du bruit")
+                    adjustmentKeys: ["denoiseLuminance", "denoiseChrominance"]
                     valueText: custom ? qsTr("Perso.") : Math.round(value)
                     minimumValue: 0
                     maximumValue: 100
@@ -741,6 +757,7 @@ Item {
                         secondaryTextColor: root.secondaryTextColor
                         id: denoiseLuminanceSlider
                         label: qsTr("Bruit de luminance")
+                        adjustmentKeys: ["denoiseLuminance"]
                         valueText: Math.round(value)
                         minimumValue: 0
                         maximumValue: 100
@@ -759,6 +776,7 @@ Item {
                         secondaryTextColor: root.secondaryTextColor
                         id: denoiseChrominanceSlider
                         label: qsTr("Bruit de couleur")
+                        adjustmentKeys: ["denoiseChrominance"]
                         valueText: Math.round(value)
                         minimumValue: 0
                         maximumValue: 100
@@ -786,6 +804,7 @@ Item {
                     secondaryTextColor: root.secondaryTextColor
                     id: sharpeningAmountSlider
                     label: qsTr("Gain de netteté")
+                    adjustmentKeys: ["sharpeningAmount"]
                     valueText: Math.round(value)
                     minimumValue: 0
                     maximumValue: 200
@@ -803,6 +822,7 @@ Item {
                     id: sharpeningRadiusSlider
                     value: 1.0
                     label: qsTr("Rayon de netteté")
+                    adjustmentKeys: ["sharpeningRadius"]
                     valueText: Number(value).toLocaleString(Qt.locale(), "f", 1)
                     minimumValue: 0.3
                     maximumValue: 3.0
@@ -821,6 +841,7 @@ Item {
                     secondaryTextColor: root.secondaryTextColor
                     id: sharpeningMaskingSlider
                     label: qsTr("Masquage de netteté")
+                    adjustmentKeys: ["sharpeningMasking"]
                     valueText: Math.round(value)
                     minimumValue: 0
                     maximumValue: 100

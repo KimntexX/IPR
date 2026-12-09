@@ -41,7 +41,8 @@ public:
         // the cache: a proxy has no finer pixels to show.
         virtual const ColorPipeline::WorkingImage &fullResolution() const = 0;
         virtual bool fullResolutionIsProxy() const = 0;
-        virtual const EditRecipe::Settings &recipe() const = 0;
+        // The recipe shown, which an adjustment held off can differ from the edited one.
+        virtual EditRecipe::Settings shownRecipe() const = 0;
         // The open photo and its decoded source: a detail of another one is stale.
         virtual QByteArray sourceIdentity() const = 0;
         // Nothing hides the detail: a finer image than the preview, no overlay, no tool drawing on the

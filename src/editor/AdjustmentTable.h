@@ -19,6 +19,8 @@ enum class Written {
 Written write(EditRecipe::Settings &settings, const QString &name, double value);
 // False for an unknown name. A switch reads 1 or 0.
 bool read(const EditRecipe::Settings &settings, const QString &name, double &value);
+// Gives `target` the named adjustment of `source`. False for an unknown name.
+bool copy(const EditRecipe::Settings &source, EditRecipe::Settings &target, const QString &name);
 
 } // namespace AdjustmentTable
 

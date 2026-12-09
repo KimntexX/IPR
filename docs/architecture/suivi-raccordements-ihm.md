@@ -331,6 +331,28 @@ Pour chaque demande, renseigner :
 
 ## Journal
 
+### Réglage maintenu hors de l’image — 9 décembre 2026
+
+Un appui long (0,5 s) sur le nom d’un curseur de Réglages montre la photo sans
+ce réglage tant que le bouton reste enfoncé : le nom est barré et le curseur
+estompé. Le relâchement, un glissement hors du nom ou la désactivation du
+contrôle rétablissent l’affichage. La valeur neutre est celle de la
+réinitialisation (balance de référence pour la température, rayon 1).
+Le curseur « Réduction du bruit » retire ensemble le bruit de luminance et
+le bruit de couleur. Le double-clic reste la réinitialisation.
+
+Raccordement moteur : `ImageEditor::suspendAdjustments(noms, actif)` accepte
+les réglages simples d’`AdjustmentTable`. L’aperçu et la vue au 100 % rendent
+ce réglage à sa valeur neutre, sans toucher la recette, l’historique, le
+fichier `.ipr` ni l’export. L’ouverture d’une photo efface la liste. Les
+contrôles déclarent leurs clés dans `adjustmentKeys` ; sans clé, pas d’appui long.
+Les courbes, mélangeurs, étalonnage, masques, l’intensité neuronale et la
+qualité JPEG ne sont pas concernés.
+Tests : `adjustment_table_test` (copie d’un réglage), `editor_history_test`
+(aperçu sans le réglage, identique au réglage neutre, aucune étape
+d’historique, effacement à l’ouverture) et `settings_qml_test` (appui court,
+appui long réel, relâchement, contrôle sans clé).
+
 ### Documentation et vérification des commandes de fichier
 
 À cette étape du 19 octobre, le livre utilisateur décrivait les nouveaux

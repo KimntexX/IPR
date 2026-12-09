@@ -115,6 +115,10 @@ IPR is free software: you can redistribute it and modify it under the terms of t
         <translation>Double-click to reset to %1</translation>
     </message>
     <message>
+        <source>Double-clic pour réinitialiser à %1. Appui long pour voir la photo sans ce réglage.</source>
+        <translation>Double-click to reset to %1. Press and hold to see the photo without this setting.</translation>
+    </message>
+    <message>
         <source>Saisissez la valeur souhaitée, puis validez avec Entrée.</source>
         <translation>Enter the value, then press Enter to apply it.</translation>
     </message>

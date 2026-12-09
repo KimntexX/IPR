@@ -118,4 +118,10 @@ bool read(const Settings &settings, const QString &name, double &value)
     return true;
 }
 
+bool copy(const Settings &source, Settings &target, const QString &name)
+{
+    double value = 0.0;
+    return read(source, name, value) && write(target, name, value) != Written::Unknown;
+}
+
 } // namespace AdjustmentTable

@@ -326,6 +326,9 @@ public:
     // A plain adjustment of the recipe, by its name in AdjustmentTable; bounded there.
     Q_INVOKABLE void setAdjustment(const QString &name, double value);
     Q_INVOKABLE double adjustmentValue(const QString &name) const;
+    // While asked, the preview and the full-resolution view show these plain adjustments at their
+    // neutral value: never the recipe, its history, its sidecar or an export. Cleared at each opening.
+    Q_INVOKABLE void suspendAdjustments(const QStringList &names, bool suspended);
     Q_INVOKABLE void setImageRating(int rating);
     Q_INVOKABLE void setImageColorLabel(const QString &colorLabel);
     Q_INVOKABLE void setImageFlagged(bool flagged);
@@ -465,6 +468,10 @@ private:
     double previewPixelScale() const override;
     // PanelHost: the recipe and the photo the panels edit.
     const Settings &recipe() const override { return m_edit.settings(); }
+    // The recipe of the opening state: what a reset gives and what a suspended adjustment shows.
+    Settings neutralAdjustments() const;
+    // DetailView::Host: the recipe with the suspended adjustments at their neutral value.
+    Settings shownRecipe() const override;
     ipr::Size sourceSize() const override;
     void overlayChanged() override;
     void reportStatus(const QString &message) override { setStatusMessage(message); }
@@ -553,10 +560,13 @@ private:
     bool m_geometryGesture = false;
     bool m_toneGesture = false;               // tones or colour, on the same light proxy
     std::optional<Settings> m_gestureStart;   // the recipe when the gesture began
+    QSet<QString> m_suspendedAdjustments;    // held off in the view only (suspendAdjustments)
     quint64 m_renderGeneration = 0;           // the source the running render works on
     bool lightPreview() const { return m_geometryGesture || m_toneGesture; }
     bool gestureSparesDetail() const;
     void scheduleSoon();
+    // Renders the preview again without recording the recipe: scheduleRender records it.
+    void requestPreview();
     void leaveLightPreview();
     RawDevelopment m_appliedRawDevelopment;
     bool m_appliedAutomaticWhiteBalance = false;

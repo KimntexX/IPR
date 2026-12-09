@@ -122,6 +122,23 @@ void decimalsAndSwitches()
     check(AdjustmentTable::write(settings, QStringLiteral("grayscale"), 0) == Written::Changed, "off again");
 }
 
+void copyTakesOneAdjustment()
+{
+    Settings edited;
+    edited.contrast = 40;
+    edited.sharpeningRadius = 2.0f;
+    edited.saturation = -30;
+    const Settings neutral;
+    check(AdjustmentTable::copy(neutral, edited, QStringLiteral("contrast")), "a known name copies");
+    check(edited.contrast == neutral.contrast, "the named adjustment takes the source's value");
+    check(edited.saturation == -30 && edited.sharpeningRadius == 2.0f, "the others keep theirs");
+    check(AdjustmentTable::copy(neutral, edited, QStringLiteral("sharpeningRadius")) &&
+          edited.sharpeningRadius == neutral.sharpeningRadius, "a decimal copies too");
+    const Settings before = edited;
+    check(!AdjustmentTable::copy(neutral, edited, QStringLiteral("nothing")), "an unknown name copies nothing");
+    check(edited.saturation == before.saturation, "and nothing changes");
+}
+
 } // namespace
 
 int main()
@@ -131,6 +148,7 @@ int main()
         eachNameReachesItsOwnField();
         whatItAnswers();
         decimalsAndSwitches();
+        copyTakesOneAdjustment();
     } catch (const std::exception &error) {
         std::cerr << "FAILED: " << error.what() << '\n';
         return 1;

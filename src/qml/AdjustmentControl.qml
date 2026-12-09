@@ -18,23 +18,49 @@ ColumnLayout {
     property alias value: controlSlider.value
     readonly property alias pressed: controlSlider.pressed
     property bool adjustmentEnabled: false
+    // The recipe adjustments this control drives: a long press on its label shows the photo
+    // without them until the release, without changing the recipe. None: no long press.
+    property var adjustmentKeys: []
+    readonly property bool suspended: suspension.active
     readonly property bool modified: Math.abs(value - resetValue) > Math.max(0.000001, increment / 10)
 
     function resetToDefault() {
         if (adjustmentEnabled) value = resetValue
     }
 
-    // A drag or a typed value is one history step: the first ancestor that holds
-    // the editor frames it, without each of the panels' many controls wiring it.
-    function frameGesture(active) {
+    // The first ancestor that holds the editor, without each of the panels' many controls wiring it.
+    function findEditor() {
         for (let item = control.parent; item; item = item.parent) {
-            if (item.editor) {
-                if (active) item.editor.beginAdjustmentGesture()
-                else item.editor.endAdjustmentGesture()
-                return
-            }
+            if (item.editor)
+                return item.editor
         }
+        return null
     }
+
+    // A drag or a typed value is one history step.
+    function frameGesture(active) {
+        const editor = findEditor()
+        if (!editor) return
+        if (active) editor.beginAdjustmentGesture()
+        else editor.endAdjustmentGesture()
+    }
+
+    // Asks the editor to show the photo without this control's adjustments, or with them again.
+    function suspend(active) {
+        if (active === suspension.active || (active && (!adjustmentEnabled || adjustmentKeys.length === 0)))
+            return
+        const editor = findEditor()
+        if (!editor) return
+        suspension.active = active
+        editor.suspendAdjustments(adjustmentKeys, active)
+    }
+
+    QtObject {
+        id: suspension
+        property bool active: false
+    }
+    onAdjustmentEnabledChanged: if (!adjustmentEnabled) suspend(false)
+    Component.onDestruction: suspend(false)
 
     AppMenu {
         id: parameterMenu
@@ -75,20 +101,31 @@ ColumnLayout {
 
         Label {
             id: parameterLabel
+            objectName: "adjustmentLabel"
             Layout.fillWidth: true
             Layout.minimumWidth: 0
             text: control.label
             elide: Text.ElideRight
             color: control.secondaryTextColor
             font.bold: control.modified
-            TapHandler { onTapped: if (tapCount === 2) control.resetToDefault() }
+            font.strikeout: control.suspended
+            TapHandler {
+                objectName: "adjustmentLabelPress"
+                longPressThreshold: 0.5
+                onTapped: if (tapCount === 2) control.resetToDefault()
+                onLongPressed: control.suspend(true)
+                onPressedChanged: if (!pressed) control.suspend(false)
+                onCanceled: control.suspend(false)
+            }
             TapHandler {
                 acceptedButtons: Qt.RightButton
                 onTapped: (point) => parameterMenu.popup(parameterLabel, point.position.x, point.position.y)
             }
             HoverHandler { id: labelHover }
             HelpTip { text: parent.ToolTip.text }
-            ToolTip.text: qsTr("Double-clic pour réinitialiser à %1").arg(control.resetValue)
+            ToolTip.text: control.adjustmentKeys.length > 0
+                ? qsTr("Double-clic pour réinitialiser à %1. Appui long pour voir la photo sans ce réglage.").arg(control.resetValue)
+                : qsTr("Double-clic pour réinitialiser à %1").arg(control.resetValue)
         }
 
         Basic.TextField {
@@ -241,6 +278,7 @@ ColumnLayout {
         to: control.maximumValue
         stepSize: control.increment
         enabled: control.adjustmentEnabled
+        opacity: control.suspended ? 0.4 : 1
         onValueChanged: control.valueEdited(value)
         onMirroredChanged: colorTrack.requestPaint()
 
