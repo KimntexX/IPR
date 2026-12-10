@@ -2,7 +2,7 @@
 
 # Résumé de validation de la release
 
-État de `dev` au 7 décembre 2026 (`v0.9.188-beta`), préparé pour la prochaine
+État de `dev` au 10 décembre 2026 (`v0.9.200-beta`), préparé pour la prochaine
 promotion vers `main` ; la dernière release publiée est `v0.9.154-beta`. Ce résumé
 reprend la [matrice de validation](../validation/matrice-validation.md) ; les
 mesures, analyses et preuves complètes restent sur la branche `dev`, au commit
@@ -13,7 +13,7 @@ liens ci-dessous y mènent.
 
 - Source : le commit de `dev` inscrit dans `release-manifest.json`, avec sa CI
   complète verte. Chaque version validée est aussi étiquetée sur `dev`
-  ([v0.9.188-beta](https://github.com/KimntexX/IPR/releases/tag/v0.9.188-beta)).
+  ([v0.9.200-beta](https://github.com/KimntexX/IPR/releases/tag/v0.9.200-beta)).
 - Promotion filtrée : manifeste et empreintes vérifiés ; tests, analyseurs et
   mesures restent sur `dev`.
 - Distributions autorisées : Windows x64 standalone (ZIP et installateur),
@@ -96,6 +96,9 @@ et retouches rangés dans le dossier `.ipr-data` de la photo, historique des
 retouches, zoom en pleine résolution et comparaison Avant/Après, export JPEG,
 PNG, TIFF et DNG. Le DNG (y compris flottant) est lu par Lightroom ;
 Photoshop et DxO ne sont pas vérifiés ([#9](https://github.com/KimntexX/IPR/issues/9)).
+Maintenir le clic sur le nom d'un réglage montre la photo sans lui. Le menu
+**Édition → Drives** envoie la photo ou la sélection en JPEG vers un serveur
+drive-photo ([#81](https://github.com/KimntexX/IPR/issues/81)).
 
 ## Limites connues
 
@@ -108,4 +111,8 @@ Photoshop et DxO ne sont pas vérifiés ([#9](https://github.com/KimntexX/IPR/is
   le masque à 100 % avant de valider une retouche.
 - Le premier rendu d'un DNG HDR peut écrêter des hautes lumières : baisser
   l'exposition ([#40](https://github.com/KimntexX/IPR/issues/40)).
+- drive-photo est le seul drive pris en charge, en envoi seulement ;
+  **Ouvrir depuis un drive…** n'est pas disponible. Une photo d'un dossier
+  synchronisé restée en ligne affiche une vignette d'attente ; l'ouvrir la
+  télécharge ([#80](https://github.com/KimntexX/IPR/issues/80)).
 - La validation porte sur les boîtiers ci-dessus, pas sur tous ceux du marché.

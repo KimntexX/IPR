@@ -1,9 +1,9 @@
-<!-- translation-source: docs/release/validation-summary.md; sha256: be6ffc5688b042364c28d40d6cb0cf978a50470394c26d4cead8eda56e50d0ec -->
+<!-- translation-source: docs/release/validation-summary.md; sha256: cb57fd1bd293b89d2ce3575946b0b66c44513b1d3a6b28674ae20a8cc999ac38 -->
 *[Français](validation-summary.md) | [English](validation-summary_en.md)*
 
 # Release validation summary
 
-State of `dev` on 7 December 2026 (`v0.9.188-beta`), prepared for the next
+State of `dev` on 10 December 2026 (`v0.9.200-beta`), prepared for the next
 promotion to `main`; the last published release is `v0.9.154-beta`. This summary
 follows the [validation matrix](../validation/matrice-validation.md); full
 measurements, analyses and evidence stay on `dev`, at the source commit of
@@ -14,7 +14,7 @@ there.
 
 - Source: the `dev` commit recorded in `release-manifest.json`, with its full
   CI green. Each validated version is also tagged on `dev`
-  ([v0.9.188-beta](https://github.com/KimntexX/IPR/releases/tag/v0.9.188-beta)).
+  ([v0.9.200-beta](https://github.com/KimntexX/IPR/releases/tag/v0.9.200-beta)).
 - Filtered promotion: manifest and checksums verified; tests, analysers and
   measurements stay on `dev`.
 - Authorised distributions: Windows x64 standalone (ZIP and installer), with
@@ -97,6 +97,9 @@ photo's `.ipr-data` folder, editing history, full-resolution zoom and
 before/after comparison, JPEG, PNG, TIFF and DNG export. The DNG (floating
 point included) is read by Lightroom; Photoshop and DxO are not checked
 ([#9](https://github.com/KimntexX/IPR/issues/9)).
+Holding the click on an adjustment's name shows the photo without it. The
+**Edit → Drives** menu sends the photo or the selection as JPEG to a
+drive-photo server ([#81](https://github.com/KimntexX/IPR/issues/81)).
 
 ## Known limits
 
@@ -109,4 +112,8 @@ point included) is read by Lightroom; Photoshop and DxO are not checked
   at 100 % before validating a retouch.
 - The first rendering of an HDR DNG can clip highlights: lower the exposure
   ([#40](https://github.com/KimntexX/IPR/issues/40)).
+- drive-photo is the only supported drive, for sending only; **Open from a
+  Drive…** is not available. A photo of a synced folder that is kept online
+  shows a placeholder thumbnail; opening it downloads it
+  ([#80](https://github.com/KimntexX/IPR/issues/80)).
 - The validation covers the cameras above, not every camera on the market.

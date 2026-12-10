@@ -2,14 +2,16 @@
 
 *[Français](roadmap-stable.md) | [English](roadmap-stable_en.md)*
 
-**État au 29 novembre 2026.** La bêta est close. Le plan part de la bêta
+**État au 10 décembre 2026.** La bêta est close. Le plan part de la bêta
 finale `v0.9.154-beta` : préversion sur `dev` (`1a78c8e`), puis release
 `release-v0.9.154-beta` sur `main` (`b6ec60c`), promue du commit de `dev`
 `2ad7986` dont la CI complète est verte. Les paquets Windows standalone (ZIP
 et installateur) embarquent ONNX Runtime et les modèles de débruitage et de
 détection. Les lots B6 (choix d'un objet au clic) et B9 (fusion HDR) sont
 livrés et validés en partie ([#43](https://github.com/KimntexX/IPR/issues/43),
-[#42](https://github.com/KimntexX/IPR/issues/42)).
+[#42](https://github.com/KimntexX/IPR/issues/42)). Depuis, les priorités P2 à
+P8 sont dans `dev`, dont le dernier tag est `v0.9.200-beta` ; `main` n'a pas
+été promue de nouveau. P1 attend des photos (section 3).
 
 La première stable avance **par petits lots**, dans l'ordre des priorités de
 la section 3. Elle ne porte que sur les boîtiers Canon que l'utilisateur
@@ -104,13 +106,27 @@ les met à jour pour ne garder que le confort (section 4).
   le 7 décembre ([réponses v002](../validation/raw/p1-o6-revue-utilisateur-v002-20261207T122639Z.json)). Les deux piles du 60D seront jugées avec la
   nouvelle rafale.
 
+**Au 10 décembre 2026.**
+
+- **Livrés dans `dev` :** préparation de la release (`v0.9.190-beta`) ; envoi des photos finies
+  vers drive-photo (#81, validé en partie : un seul service, le protocole IPR v1) ; appui long sur
+  le nom d'un réglage ou d'une valeur de masque pour voir la photo sans lui (`v0.9.197-beta`) ;
+  commandes des drives regroupées dans **Édition → Drives** (import, envoi, gestion), plusieurs
+  drives connectés, **Ouvrir depuis un drive…** grisé (`v0.9.200-beta`).
+- **Accueil des autres stockages (`patch_storage_sources`, à fusionner sur accord) :** le code
+  reconnaît un fichier resté en ligne dans un dossier synchronisé et ne le télécharge pas pour
+  une vignette ou un préchargement ; un drive déclare son protocole et son authentification ;
+  les identifiants de dossier sont opaques. L'intégration des services eux-mêmes vient après la
+  v1 (#80 à #87, section 4). [Drives et sources](drives-et-sources.md)
+
 Ces lots ne remplacent pas les autres jalons (section 8) : la distribution,
 la couleur et la recette photographique avancent en parallèle quand ils ne
 dépendent pas d'un lot prioritaire.
 
 ## 4. Tri des issues ouvertes pour le 60D et le R6 Mark III
 
-*Colonne « Bloquant » mise à jour le 5 décembre 2026.*
+*Colonne « Bloquant » mise à jour le 5 décembre 2026 ; lignes #79 à #87 ajoutées le
+10 décembre 2026.*
 
 **Bloquant** : un résultat faux, une perte de données, un plantage, une
 fonction livrée sans validation sur l'un des deux boîtiers, ou une exigence
@@ -154,6 +170,15 @@ boîtier. Une case marquée **à décider** attend le choix de l'utilisateur.
 | [#43](https://github.com/KimntexX/IPR/issues/43) Objet au clic | — | Grandes reconstructions, correcteur sur contours fins, détails fins des grandes photos (seconde analyse locale) | — |
 | [#77](https://github.com/KimntexX/IPR/issues/77) Cadenceur (P3) | — (arrêté pour la v1 le 5 décembre) | — | Sortir les 36 réglages, ce qui change le contrat QML |
 | [#78](https://github.com/KimntexX/IPR/issues/78) Multiplicateurs | — (aucun chez l'utilisateur) | Détecter le couple, prendre son profil ou aucun, le mesurer avec l'assistant | — |
+| [#79](https://github.com/KimntexX/IPR/issues/79) Notes XMP | — | — | Lire notes et libellés des XMP (le filtre du ruban lit ceux d'IPR) |
+| [#80](https://github.com/KimntexX/IPR/issues/80) Dossiers synchronisés et réseau | — | Préparé : vignette d'attente et pas de préchargement pour un fichier resté en ligne | Indicateur « en ligne » dans le ruban, ouverture lente ou échouée, compagnons `.ipr` synchronisés, partages SMB et chemins UNC, essais sur OneDrive réel |
+| [#81](https://github.com/KimntexX/IPR/issues/81) Destinations d'envoi | — (drive-photo livré) | — | Autres services, sur le même modèle (#82 à #87) |
+| [#82](https://github.com/KimntexX/IPR/issues/82) WebDAV | — | — | Envoi et ouverture : Nextcloud, NAS |
+| [#83](https://github.com/KimntexX/IPR/issues/83) Google Drive | — | — | Envoi, avec OAuth 2 |
+| [#84](https://github.com/KimntexX/IPR/issues/84) Lightroom (cloud) | — | — | Envoi, selon l'accès à l'API d'Adobe |
+| [#85](https://github.com/KimntexX/IPR/issues/85) Panneau Sources | — | — | Parcourir et ouvrir les photos d'un compte connecté (**Ouvrir depuis un drive…**) |
+| [#86](https://github.com/KimntexX/IPR/issues/86) OneDrive | — | — | Envoi, parcours et ouverture, avec OAuth 2 |
+| [#87](https://github.com/KimntexX/IPR/issues/87) Dropbox | — | — | Envoi, parcours et ouverture, avec OAuth 2 |
 
 Les cases déjà livrées de #28, #32, #33, #37, #38 et #41 sont cochées depuis
 le 7 décembre 2026 ; #33 et #37 portent chacune leur dernier bloquant (essai sur
@@ -166,7 +191,7 @@ un Windows vierge, contrôle de l'anglais).
 
   | Branche | Contenu | Proposition |
   | --- | --- | --- |
-  | `patch_noise`, `patch_noise_algorithm` | Carte de bruit commune, estimateur sur un RAW, bruit de lecture du 60D (36 commits) | À intégrer avec P2 |
+  | `patch_noise`, `patch_noise_algorithm` | Carte de bruit commune, estimateur sur un RAW, bruit de lecture du 60D (36 commits) | **Intégrées** dans `dev` avec P2. |
   | `patch_noise_neural` (`8009a31`) | Qualification 60D, comparaison loi mesurée/estimée, affinage 60D | Intégration sélective en P2 des preuves 60D et des recettes reproductibles utiles. L'estimateur et le chemin neuronal existent dans `dev`. L'essai d'affinage et ses mesures restent sur la branche de recherche. |
   | `patch_neural_restoration` (`551b319`) | Entraînement, export et qualification du U-Net bêta | Conserver comme branche de recherche. Reprendre les jeux de références, le chargeur de poids et les méthodes d'évaluation pour le pilote netteté selon les besoins. |
   | `patch_raw_bench` (`8ec381f`) | Comparaisons RAW, bruit et chrominance autour du DCP, essais après séparation de LibRaw | Conserver comme archive d'études. Porter vers `dev` les bancs individuels quand une nouvelle qualification exige de les rejouer et conserver le lien avec leurs preuves historiques. |
@@ -177,6 +202,8 @@ un Windows vierge, contrôle de l'anglais).
   | `patch_cloud_sources` (`1a85bbb`, locale) | Prototype de navigation dans les photos d'un serveur IPR v1 (drive-photo) pour les ouvrir et les retoucher | Fondé sur une première consigne erronée : drive-photo partage des photos finies et n'est pas un stockage de photos à retoucher. IPR y envoie seulement (`patch_export_destinations`, #81) ; drive-photo n'est pas une source du panneau Sources (#85) : **archivée** le 7 décembre 2026, décision de l'utilisateur. |
   | `patch_embedded_lens_profile` (`03e940f`, locale) | Évaluation de la distorsion enregistrée par le boîtier et de Lensfun, preuves JSON | À intégrer avec #45, ses preuves restant la mémoire de l'étude. |
   | `patch_lens_assistant` (locale) | Assistant de mesure d'objectif | Attend les prises du Sigma 70-200 et l'essai de l'utilisateur (#26). |
+  | `patch_detection` (`12c8def`) | Sélections ciel et sujet (D5), corpus de détourage | Travail de Codex en cours (#41). |
+  | `patch_storage_sources` (locale) | Accueil des dossiers synchronisés et des autres drives (#80, #81) | À fusionner dans `dev` sur accord de l'utilisateur. |
 
 - **Empreintes `.sha256` des paquets Windows.** Corrigé le 5 décembre 2026 : `write_checksum` dans
   [ci.py](../../scripts/ci.py) les écrit avec une fin de ligne LF sur toutes les plateformes. Cela vaut pour les
@@ -410,6 +437,11 @@ et `X` les correctifs.
   pour le bruit corrélé.
 - Lecture des DNG HDR de Lightroom, en DNG 1.7 compressé JPEG XL : décider
   l'ajout de libjxl.
+- Autres stockages, dans l'ordre proposé le 10 décembre 2026 : dossiers
+  synchronisés et partages réseau (#80), WebDAV (#82), puis OneDrive, Dropbox
+  et Google Drive (#86, #87, #83) avec OAuth 2, enfin Lightroom (#84) ; le
+  panneau Sources (#85) ouvre les photos d'un compte connecté. Le code de la v1
+  les accueille sans les intégrer. [Drives et sources](drives-et-sources.md)
 
 Pour le HDR, les séries à fort contraste, à main levée et avec sujet mobile
 entrent dans la v1 (section 4) ; l'interopérabilité DNG externe la suit.
