@@ -1182,6 +1182,45 @@ double ImageEditor::adjustmentValue(const QString &name) const
     return 0.0;
 }
 
+void ImageEditor::suspendAdjustments(const QStringList &names, bool suspended)
+{
+    bool changed = false;
+    const Settings neutral = neutralAdjustments();
+    for (const QString &name : names) {
+        Settings probe = m_edit.settings();
+        if (!AdjustmentTable::holdOff(probe, neutral, name))
+            continue;   // names nothing that can be held off
+        if (!suspended)
+            changed |= m_suspendedAdjustments.remove(name);
+        else if (!m_suspendedAdjustments.contains(name)) {
+            m_suspendedAdjustments.insert(name);
+            changed = true;
+        }
+    }
+    if (changed) {
+        requestPreview();
+        m_detail->refresh();
+    }
+}
+
+EditRecipe::Settings ImageEditor::neutralAdjustments() const
+{
+    Settings neutral;
+    neutral.temperature = static_cast<int>(std::lround(m_original.referenceWhiteBalanceKelvin.value_or(5200.0)));
+    return neutral;
+}
+
+EditRecipe::Settings ImageEditor::shownRecipe() const
+{
+    Settings shown = m_edit.settings();
+    if (!m_suspendedAdjustments.isEmpty()) {
+        const Settings neutral = neutralAdjustments();
+        for (const QString &name : m_suspendedAdjustments)
+            AdjustmentTable::holdOff(shown, neutral, name);
+    }
+    return shown;
+}
+
 void ImageEditor::loadImage(const QUrl &fileUrl)
 {
     if (!fileUrl.isLocalFile()) {
@@ -1738,11 +1777,9 @@ void ImageEditor::resetAdjustments()
     cancelLocalMaskRefinement();
     cancelObjectSelection();
     const bool automaticWhiteBalance = m_edit.settings().automaticWhiteBalance;
-    m_edit.settings() = {};
+    m_edit.settings() = neutralAdjustments();
     m_edit.settings().automaticWhiteBalance = automaticWhiteBalance;
     m_edit.settings().denoiseBeforeProfile = m_denoiseBeforeProfile;
-    m_edit.settings().temperature = static_cast<int>(std::lround(
-        m_original.referenceWhiteBalanceKelvin.value_or(5200.0)));
     emit toneCurvesReset();
     emit adjustmentsReset(m_edit.settings().temperature, m_edit.settings().tint);
     emit pointColorsChanged();
@@ -2059,6 +2096,7 @@ void ImageEditor::applyLoadedImage(LoadResult loaded)
         m_histogram.clear();
         emit histogramChanged();
         leaveLightPreview();
+        m_suspendedAdjustments.clear();
         if (std::optional<UserImageMetadata> metadata = m_edit.open(Sidecar::read(m_currentFile.toLocalFile()),
                 static_cast<int>(std::lround(m_original.referenceWhiteBalanceKelvin.value_or(5200.0))))) {
             attachMaskAssets();
@@ -2103,13 +2141,20 @@ void ImageEditor::scheduleRender()
 {
     if (m_original.isNull())
         return;
+    requestPreview();
+    scheduleSidecarSave();
+}
+
+void ImageEditor::requestPreview()
+{
+    if (m_original.isNull())
+        return;
     m_prefetch->cancel();
     ++m_requestedRevision;
     scheduleSoon();
     // Pending work is busy too: otherwise a completed RAW worker briefly
     // reported "ready" while the old preview was still displayed (80 ms gap).
     setBusy(true);
-    scheduleSidecarSave();
 }
 
 void ImageEditor::scheduleSidecarSave()
@@ -2166,7 +2211,7 @@ void ImageEditor::startRender()
     const ipr::Size displaySize = m_cropEditing ? canvas : ipr::Size(rectangle.width, rectangle.height);
     const int refinement = maskRefinementPreview();
     const RenderJobs::Composed composed = RenderJobs::withTransientShapes(
-        m_edit.settings(), refinement, m_maskRefiner->correction(), m_objectPicker->proposal());
+        shownRecipe(), refinement, m_maskRefiner->correction(), m_objectPicker->proposal());
     Settings settings = composed.settings;
     if (fastGeometry) {
         // Four times smaller each way than the photo, these do not show, and cost the most.

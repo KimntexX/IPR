@@ -19,6 +19,10 @@ enum class Written {
 Written write(EditRecipe::Settings &settings, const QString &name, double value);
 // False for an unknown name. A switch reads 1 or 0.
 bool read(const EditRecipe::Settings &settings, const QString &name, double &value);
+// Takes out of `shown` what `key` names, as `neutral` has it: a plain adjustment by its name,
+// "mask/<index>" for a whole mask, "mask/<index>/<parameter>" for one value of a mask.
+// False, and `shown` unchanged, for a key that names nothing in `shown`.
+bool holdOff(EditRecipe::Settings &shown, const EditRecipe::Settings &neutral, const QString &key);
 
 } // namespace AdjustmentTable
 

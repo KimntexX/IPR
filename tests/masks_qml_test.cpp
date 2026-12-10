@@ -186,6 +186,11 @@ int main(int argc, char **argv)
     click(named(panel, QStringLiteral("maskSelect_0")));
     settle();
     if (!check(panel->property("selectedMask").toInt() == 0 && exposure->property("value").toDouble() == 0.5, "selecting a mask shows its values")) return 1;
+    // A long press on a slider's name holds off what the mask in hand carries.
+    const auto heldKeys = [&](QQuickItem *control) { return control->property("adjustmentKeys").toStringList(); };
+    if (!check(heldKeys(exposure) == QStringList{QStringLiteral("mask/0/exposure")} &&
+               heldKeys(named(panel, QStringLiteral("maskOpacity"))) == QStringList{QStringLiteral("mask/0")},
+               "the sliders hold off the value, or the whole mask, of the mask in hand")) return 1;
 
     // Opacity, visibility, name.
     named(panel, QStringLiteral("maskOpacity"))->setProperty("value", 40);

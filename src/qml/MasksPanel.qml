@@ -595,6 +595,8 @@ Item {
                     textColor: root.textColor
                     secondaryTextColor: root.secondaryTextColor
                     label: qsTr("Opacité (%)")
+                    adjustmentKeys: root.currentMask ? ["mask/" + root.selectedMask] : []
+                    holdHint: qsTr("Appui long pour voir la photo sans ce masque.")
                     valueText: Math.round(value)
                     maximumValue: 100
                     resetValue: 100
@@ -886,6 +888,7 @@ Item {
                                 textColor: root.textColor
                                 secondaryTextColor: root.secondaryTextColor
                                 label: modelData.label
+                                adjustmentKeys: root.currentMask ? ["mask/" + root.selectedMask + "/" + modelData.key] : []
                                 helpText: modelData.help
                                 valueText: Number(value).toLocaleString(Qt.locale(), "f", modelData.digits)
                                 minimumValue: modelData.low

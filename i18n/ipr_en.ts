@@ -115,6 +115,10 @@ IPR is free software: you can redistribute it and modify it under the terms of t
         <translation>Double-click to reset to %1</translation>
     </message>
     <message>
+        <source>Appui long pour voir la photo sans ce réglage.</source>
+        <translation>Press and hold to see the photo without this setting.</translation>
+    </message>
+    <message>
         <source>Saisissez la valeur souhaitée, puis validez avec Entrée.</source>
         <translation>Enter the value, then press Enter to apply it.</translation>
     </message>
@@ -3046,6 +3050,10 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
 </context>
 <context>
     <name>MasksPanel</name>
+    <message>
+        <source>Appui long pour voir la photo sans ce masque.</source>
+        <translation>Press and hold to see the photo without this mask.</translation>
+    </message>
     <message>
         <source>Remonte le masque d’un cran dans la liste.</source>
         <translation>Moves the mask up one position in the list.</translation>

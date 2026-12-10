@@ -7,6 +7,7 @@
 #include <QEventLoop>
 #include <QDir>
 #include <QFileInfo>
+#include <QFont>
 #include <QFile>
 #include <QGuiApplication>
 #include <QImage>
@@ -756,6 +757,60 @@ int main(int argc, char **argv)
     QMetaObject::invokeMethod(parameterMenu->findChild<QObject *>("contextResetParameter"), "triggered");
     if (!check(gesture->property("value").toDouble() == 0, "parameter context reset must use its declared reference")) return 1;
     QMetaObject::invokeMethod(parameterMenu, "close");
+
+    // A long press on the label holds the adjustment off until the release, without changing it.
+    QQuickWindow holdWindow;
+    holdWindow.resize(280, 100);
+    QQmlComponent holdComponent(&engine);
+    holdComponent.setData(
+        "import QtQuick\n"
+        "Item {\n"
+        "    property var editor\n"
+        "    AdjustmentControl { minimumValue: -100; maximumValue: 100; value: 30;\n"
+        "                        adjustmentEnabled: true; adjustmentKeys: [\"contrast\"] }\n"
+        "}\n",
+        QUrl::fromLocalFile(QStringLiteral(IPR_QML_DIRECTORY "/AdjustmentHoldTest.qml")));
+    QScopedPointer<QObject> holdRoot(holdComponent.createWithInitialProperties(
+        {{QStringLiteral("editor"), QVariant::fromValue(&editor)}}));
+    if (!holdRoot) { std::cerr << holdComponent.errorString().toStdString(); return 1; }
+    auto *holdItem = qobject_cast<QQuickItem *>(holdRoot.data());
+    holdItem->setParentItem(holdWindow.contentItem());
+    holdItem->setWidth(240); holdItem->setHeight(60);
+    auto *held = holdItem->childItems().value(0);
+    if (!check(held, "the held control exists")) return 1;
+    held->setX(10); held->setY(10); held->setWidth(240);
+    holdWindow.show();
+    settleLayout();
+    auto *heldLabel = held->findChild<QQuickItem *>("adjustmentLabel");
+    if (!check(heldLabel, "the control's label exists")) return 1;
+    const QPointF labelPoint = heldLabel->mapToItem(nullptr, QPointF(4, heldLabel->height() / 2));
+    unsigned long holdTime = 100000;
+    const auto pressLabel = [&](QEvent::Type type, unsigned long after) {
+        holdTime += after;
+        QMouseEvent event(type, labelPoint, QPointF(holdWindow.mapToGlobal(labelPoint.toPoint())), Qt::LeftButton,
+                          type == QEvent::MouseButtonRelease ? Qt::NoButton : Qt::LeftButton, Qt::NoModifier);
+        event.setTimestamp(holdTime);
+        QCoreApplication::sendEvent(&holdWindow, &event);
+        QCoreApplication::processEvents();
+    };
+    pressLabel(QEvent::MouseButtonPress, 0);
+    settleLayout();
+    pressLabel(QEvent::MouseButtonRelease, 50);
+    if (!check(!held->property("suspended").toBool() && held->property("value").toDouble() == 30,
+               "a short press on the label holds nothing off")) return 1;
+    pressLabel(QEvent::MouseButtonPress, 2000);
+    for (int attempt = 0; attempt < 40 && !held->property("suspended").toBool(); ++attempt) settleLayout();
+    if (!check(held->property("suspended").toBool() && heldLabel->property("font").value<QFont>().strikeOut(),
+               "a long press on the label holds the adjustment off, and says so")) return 1;
+    pressLabel(QEvent::MouseButtonRelease, 900);
+    if (!check(!held->property("suspended").toBool() && held->property("value").toDouble() == 30,
+               "the release brings the adjustment back unchanged")) return 1;
+    held->setProperty("adjustmentKeys", QVariantList{});
+    pressLabel(QEvent::MouseButtonPress, 2000);
+    for (int attempt = 0; attempt < 15; ++attempt) settleLayout();
+    const bool heldWithoutKeys = held->property("suspended").toBool();
+    pressLabel(QEvent::MouseButtonRelease, 900);
+    if (!check(!heldWithoutKeys, "a control without adjustment keys has no long press")) return 1;
 
     QQmlComponent statusComponent(&engine,
         QUrl::fromLocalFile(QStringLiteral(IPR_QML_DIRECTORY "/ProcessingStatus.qml")));

@@ -24,7 +24,7 @@ DetailView::DetailView(Host &host, ImageProvider &provider, Tasks::TaskRunner &t
 
 QByteArray DetailView::key() const
 {
-    return m_host.sourceIdentity() + '|' + QCborValue(RecipeCodec::encodeRecipe(m_host.recipe(), {})).toCbor();
+    return m_host.sourceIdentity() + '|' + QCborValue(RecipeCodec::encodeRecipe(m_host.shownRecipe(), {})).toCbor();
 }
 
 bool DetailView::showable() const
@@ -35,7 +35,7 @@ bool DetailView::showable() const
 bool DetailView::tiled() const
 {
     return !m_host.fullResolution().isNull() && !m_host.fullResolutionIsProxy() &&
-        RenderChain::rendersByRegion(m_host.recipe());
+        RenderChain::rendersByRegion(m_host.shownRecipe());
 }
 
 bool DetailView::originalTiled() const
@@ -48,14 +48,14 @@ bool DetailView::originalTiled() const
 QByteArray DetailView::originalKey() const
 {
     EditRecipe::Settings framing;
-    framing.geometry = m_host.recipe().geometry;
+    framing.geometry = m_host.shownRecipe().geometry;
     return QCryptographicHash::hash(m_host.sourceIdentity() + '|' + QCborValue(RecipeCodec::encodeRecipe(framing, {})).toCbor(),
                                     QCryptographicHash::Sha256);
 }
 
 QByteArray DetailView::measuresKey() const
 {
-    return RenderChain::wholeMeasuresKey(m_host.recipe()) + '|' + m_host.sourceIdentity();
+    return RenderChain::wholeMeasuresKey(m_host.shownRecipe()) + '|' + m_host.sourceIdentity();
 }
 
 QSize DetailView::size() const
@@ -63,7 +63,7 @@ QSize DetailView::size() const
     const ColorPipeline::WorkingImage &source = m_host.fullResolution();
     if (m_host.fullResolutionIsProxy() || source.isNull())
         return {};
-    const ipr::Recti crop = RenderJobs::detailCrop(m_host.recipe().geometry, source.linearRgba.size());
+    const ipr::Recti crop = RenderJobs::detailCrop(m_host.shownRecipe().geometry, source.linearRgba.size());
     return {crop.width, crop.height};
 }
 
@@ -189,7 +189,7 @@ void DetailView::startRender()
     m_renderKey = current;
     m_watcher.setFuture(m_tasks.submit<RenderChain::Preview>(
         QStringLiteral("detail"), Tasks::Priority::Foreground,
-        [source, settings = m_host.recipe(), cache = m_cache](Tasks::Context &) {
+        [source, settings = m_host.shownRecipe(), cache = m_cache](Tasks::Context &) {
             return RenderJobs::detail(*source, settings, *cache);
         }).future);
     emit changed();
@@ -293,7 +293,7 @@ void DetailView::scheduleTile()
     }
     // The tile in the canvas: the view is the crop.
     const ColorPipeline::WorkingImage &whole = m_host.fullResolution();
-    const ipr::Recti crop = RenderJobs::detailCrop(m_host.recipe().geometry, whole.linearRgba.size());
+    const ipr::Recti crop = RenderJobs::detailCrop(m_host.shownRecipe().geometry, whole.linearRgba.size());
     const ipr::Recti region = DetailTiles::rectOf(*next, view) + crop.tl();
     std::optional<RenderChain::WholeMeasures> measures;
     if (m_wholeMeasuresKey == measuresKey() && m_wholeMeasures.valid)
@@ -303,7 +303,7 @@ void DetailView::scheduleTile()
     const auto source = std::make_shared<const ColorPipeline::WorkingImage>(ColorPipeline::sharedCopy(whole));
     m_tileWatcher.setFuture(m_tasks.submit<RenderJobs::Tile>(
         QStringLiteral("detail-tile"), Tasks::Priority::Foreground,
-        [source, settings = m_host.recipe(), region, measures](Tasks::Context &) {
+        [source, settings = m_host.shownRecipe(), region, measures](Tasks::Context &) {
             return RenderJobs::tile(*source, settings, region, measures);
         }).future);
     emit changed();
@@ -312,7 +312,7 @@ void DetailView::scheduleTile()
 void DetailView::startOriginalTile(const DetailTiles::Tile &tile, const QByteArray &framing)
 {
     const ColorPipeline::WorkingImage &whole = m_host.fullResolution();
-    const ipr::Recti crop = RenderJobs::detailCrop(m_host.recipe().geometry, whole.linearRgba.size());
+    const ipr::Recti crop = RenderJobs::detailCrop(m_host.shownRecipe().geometry, whole.linearRgba.size());
     const ipr::Recti region = DetailTiles::rectOf(tile, viewSize()) + crop.tl();
     std::optional<std::vector<float>> floor;
     if (m_originalFloorKey == framing)
@@ -323,7 +323,7 @@ void DetailView::startOriginalTile(const DetailTiles::Tile &tile, const QByteArr
     const auto source = std::make_shared<const ColorPipeline::WorkingImage>(ColorPipeline::sharedCopy(whole));
     m_tileWatcher.setFuture(m_tasks.submit<RenderJobs::Tile>(
         QStringLiteral("detail-original-tile"), Tasks::Priority::Foreground,
-        [source, geometry = m_host.recipe().geometry, region, floor](Tasks::Context &) {
+        [source, geometry = m_host.shownRecipe().geometry, region, floor](Tasks::Context &) {
             return RenderJobs::originalTile(*source, geometry, region, floor);
         }).future);
     emit changed();

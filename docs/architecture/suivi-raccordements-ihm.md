@@ -331,6 +331,37 @@ Pour chaque demande, renseigner :
 
 ## Journal
 
+### Réglage maintenu hors de l’image — 9 décembre 2026
+
+Un appui long (0,5 s) sur le nom d’un curseur de Réglages montre la photo sans
+ce réglage tant que le bouton reste enfoncé : le nom est barré et le curseur
+estompé. Le relâchement, un glissement hors du nom ou la désactivation du
+contrôle rétablissent l’affichage. La valeur neutre est celle de la
+réinitialisation (balance de référence pour la température, rayon 1).
+Le curseur « Réduction du bruit » retire ensemble le bruit de luminance et
+le bruit de couleur. Le double-clic reste la réinitialisation.
+
+Dans le panneau Masques (10 décembre), le geste vaut pour les réglages du
+masque sélectionné : son nom maintenu retire cette valeur du masque seulement.
+Maintenir « Opacité » retire le masque entier, comme sa case de visibilité,
+sans la cocher. Les champs de forme et de pinceau ne sont pas concernés.
+
+Raccordement moteur : `ImageEditor::suspendAdjustments(clés, actif)`. Une clé
+est un réglage simple d’`AdjustmentTable`, `mask/<n>` pour un masque entier ou
+`mask/<n>/<réglage>` pour une valeur d’un masque (`AdjustmentTable::holdOff`).
+L’aperçu et la vue au 100 % rendent sans ce qui est maintenu, sans toucher la
+recette, l’historique, le fichier `.ipr` ni l’export. L’ouverture d’une photo
+efface la liste. Les contrôles déclarent leurs clés dans `adjustmentKeys` ;
+sans clé, pas d’appui long ; le relâchement rend les clés prises à l’appui.
+Les courbes, mélangeurs, étalonnage, l’intensité neuronale et la qualité JPEG
+ne sont pas concernés.
+Tests : `adjustment_table_test` (clés reconnues ou refusées), `editor_history_test`
+(aperçu sans le réglage, identique au réglage neutre, aucune étape
+d’historique, effacement à l’ouverture) et `settings_qml_test` (appui court,
+appui long réel, relâchement, contrôle sans clé), `editor_masks_test` (valeur
+ou masque entier retirés puis rendus, rien d’enregistré) et `masks_qml_test`
+(clés du masque sélectionné).
+
 ### Documentation et vérification des commandes de fichier
 
 À cette étape du 19 octobre, le livre utilisateur décrivait les nouveaux

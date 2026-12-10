@@ -122,6 +122,44 @@ void decimalsAndSwitches()
     check(AdjustmentTable::write(settings, QStringLiteral("grayscale"), 0) == Written::Changed, "off again");
 }
 
+void holdOffTakesOutWhatItNames()
+{
+    Settings edited;
+    edited.contrast = 40;
+    edited.sharpeningRadius = 2.0f;
+    edited.saturation = -30;
+    LocalAdjustments::Mask mask;
+    mask.values[size_t(LocalAdjustments::parameterNamed(QStringLiteral("exposure")))] = 0.8f;
+    mask.values[size_t(LocalAdjustments::parameterNamed(QStringLiteral("contrast")))] = 25;
+    edited.localMasks.push_back(mask);
+    Settings neutral;
+    neutral.temperature = 4800;
+
+    Settings shown = edited;
+    check(AdjustmentTable::holdOff(shown, neutral, QStringLiteral("contrast")), "a plain adjustment is held off");
+    check(shown.contrast == neutral.contrast && shown.saturation == -30 && shown.sharpeningRadius == 2.0f,
+          "only the named adjustment takes its neutral value");
+    check(AdjustmentTable::holdOff(shown, neutral, QStringLiteral("temperature")) && shown.temperature == 4800,
+          "the neutral value is the one given, not a constant");
+
+    const int exposure = LocalAdjustments::parameterNamed(QStringLiteral("exposure"));
+    const int contrast = LocalAdjustments::parameterNamed(QStringLiteral("contrast"));
+    shown = edited;
+    check(AdjustmentTable::holdOff(shown, neutral, QStringLiteral("mask/0/exposure")), "a mask value is held off");
+    check(shown.localMasks[0].values[size_t(exposure)] == 0 && shown.localMasks[0].values[size_t(contrast)] == 25 &&
+          shown.localMasks[0].visible, "only that value of the mask is taken out");
+    check(AdjustmentTable::holdOff(shown, neutral, QStringLiteral("mask/0")) && !shown.localMasks[0].visible,
+          "a whole mask is held off");
+
+    for (const char *nothing : {"nothing", "mask", "mask/1", "mask/-1", "mask/x", "mask/0/nothing",
+                                "mask/0/exposure/more", "other/0", ""}) {
+        shown = edited;
+        check(!AdjustmentTable::holdOff(shown, neutral, QString::fromLatin1(nothing)), std::string(nothing) + " names nothing");
+        check(shown.contrast == 40 && shown.localMasks[0].visible &&
+              shown.localMasks[0].values[size_t(exposure)] == 0.8f, std::string(nothing) + " changes nothing");
+    }
+}
+
 } // namespace
 
 int main()
@@ -131,6 +169,7 @@ int main()
         eachNameReachesItsOwnField();
         whatItAnswers();
         decimalsAndSwitches();
+        holdOffTakesOutWhatItNames();
     } catch (const std::exception &error) {
         std::cerr << "FAILED: " << error.what() << '\n';
         return 1;
