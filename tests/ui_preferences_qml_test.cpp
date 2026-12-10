@@ -1249,6 +1249,8 @@ int main(int argc, char **argv)
         QCoreApplication::processEvents();
         if (!check(addForm->property("visible").toBool() && !addDrive->property("visible").toBool(),
                    "the button opens the form to connect a drive")) return 1;
+        if (!check(accountsDialog->findChild<QObject *>("driveAddress")->property("text").toString().isEmpty(),
+                   "the form proposes no address")) return 1;
         if (!check(captureReview(window, "drives-dialog-add"), "drive form capture should save")) return 1;
         QMetaObject::invokeMethod(accountsDialog->findChild<QObject *>("cancelAddDrive"), "clicked");
         QCoreApplication::processEvents();

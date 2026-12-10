@@ -5,8 +5,8 @@
 1. On drive-photo, open **My Profile → Applications**. Create a token with
    upload permission.
 2. In IPR, open **Edit → Drives → Manage Drives…**. Enter the HTTPS address
-   shown on the website and your token, then click **Connect**. The drive-photo
-   address is offered by default. To connect another drive, click
+   shown on the website and your token, then click **Connect**. To connect
+   another drive, click
    **Add a Drive…** under the list of connected drives: IPR keeps them all.
 3. Right-click a photo or its thumbnail and choose **Send to a Drive…**.
    The same command is available in **Edit → Drives** (`Ctrl+Alt+E` by

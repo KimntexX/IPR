@@ -99,7 +99,7 @@ Basic.Dialog {
             visible: !root.formShown
             text: qsTr("Ajouter un drive…")
             enabled: Boolean(root.destinations && !root.destinations.configuring)
-            onClicked: root.showForm(root.destinations.services.length > 0 ? root.destinations.services[0].address : "")
+            onClicked: root.showForm("")
             HelpTip { text: qsTr("Connecte un autre drive avec son adresse et un jeton d’envoi.") }
         }
 
@@ -125,9 +125,8 @@ Basic.Dialog {
             }
             Basic.TextField {
                 id: address
+                objectName: "driveAddress"
                 Layout.fillWidth: true
-                text: root.destinations && root.destinations.services.length > 0
-                      ? root.destinations.services[0].address : ""
                 placeholderText: qsTr("Adresse HTTPS du serveur")
                 Accessible.name: placeholderText
                 inputMethodHints: Qt.ImhUrlCharactersOnly
