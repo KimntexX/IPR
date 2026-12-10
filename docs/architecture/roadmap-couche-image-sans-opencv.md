@@ -257,7 +257,8 @@ travaille désormais sur des copies neuves.
 - **Sur les modules** : recalage de l'empilement identique au millionième, rares pixels jusqu'à 134 niveaux sur 65 535 par
   l'alignement grossier ; panorama aux mêmes points, écart résiduel de 1,8459 à 1,8466 px par la pyramide.
 - **Lenteur à reprendre** : Lanczos tourne environ trois fois plus lentement qu'OpenCV ; la fusion de l'empilement passe de 9,2 à
-  15,1 s sur 8 vues.
+  15,1 s sur 8 vues. Mesure du noyau seul le 10 décembre 2026 : l'écart n'est plus que de 1,3 à 1,6 fois (section
+  « Vitesse de Lanczos » plus bas).
 - **Une erreur trouvée par la mesure** : la bordure d'une région se faisait en miroir au bord de la tuile, quand OpenCV lit
   l'image autour ; chaque jointure de tuile du dématriçage était fausse. Corrigée avant le commit ; l'oracle compare désormais une
   région aussi.
@@ -979,5 +980,41 @@ isole l'arrondi sans reproduire ce maximum historique à l'identique.
 - [x] Examiner la queue d'écarts de l'empilement et mesurer séparément
   l'effet de l'arrondi du recalage grossier. Le pic historique de
   134 DN16 reste documenté comme une mesure de bout en bout.
-- [ ] Mesurer la vitesse du noyau Lanczos à données et conditions
-  identiques. Les durées de ce rejeu mesurent les assemblages complets.
+- [x] Mesurer la vitesse du noyau Lanczos à données et conditions
+  identiques (10 décembre 2026, section suivante).
+
+### Vitesse de Lanczos — 10 décembre 2026
+
+Le noyau seul, mesuré contre OpenCV 4.14 sur les mêmes données : bruit
+uniforme de la taille d'un maître (6 960 × 4 640), homographie du type de
+l'alignement de l'empilement (0,4°, échelle 1,0015, termes perspectifs),
+remap par un champ lisse, 3 et 4 canaux, 1 et 8 threads, sur le poste chargé.
+**Les sorties sont identiques au bit près** à celles d'OpenCV 4.14, avant
+comme après le changement, avec MSVC comme avec clang.
+
+| 8 threads, 3 canaux (MSVC) | Avant | Après | OpenCV 4.14 |
+| --- | --- | --- | --- |
+| Perspective (alignement de l'empilement) | 316 ms | 260 ms (−18 %) | 164 à 186 ms |
+| Remap (empilement, turbulence, panorama) | 224 ms | 213 ms (−5 %) | 157 à 165 ms |
+
+- **L'écart n'est plus de trois fois** mais de 1,3 à 1,6 fois sur 3 canaux,
+  le cas de l'empilement et du panorama. Sur 4 canaux, 1,1 à 1,3 fois en
+  perspective et à parité en remap.
+- **Le changement retenu** calcule les positions d'un bloc de perspective et
+  d'une ligne de remap dans une boucle à part, arrondies sans appel à
+  `std::lrint` : le compilateur peut la vectoriser. Un test fixe l'arrondi
+  au 1/32 (égalités vers le pair, NaN, positions hors de l'image).
+- **Le reste de l'écart tient au compilateur.** MSVC, qui construit le paquet
+  Windows, garde la somme 8 × 8 en scalaire. Clang vectorise le même C++
+  standard sur les canaux : il rejoint OpenCV en remap sur 3 canaux et le
+  dépasse nettement sur 4 canaux (130 ms contre 247 à 264).
+- **Essayés puis retirés, faute de gain mesurable :** un lecteur choisi une
+  fois par appel plutôt qu'à chaque pixel, des tuiles de 32 × 128 comme
+  OpenCV, la somme canal par canal écrite comme OpenCV (plus lente avec
+  clang), et `/arch:AVX2` à titre de diagnostic.
+- **Non essayés** : des instructions SIMD explicites, ou la construction du
+  paquet Windows avec clang-cl. Les deux sortent du C++ standard ou de la
+  chaîne d'outils actuelle ; ce serait une décision à part. Le reste de
+  l'écart relève du confort (section 4 de la feuille de route de la stable).
+
+[Mesure](../validation/raw/p1-lanczos-speed-v001-20261210T164544Z.json)
