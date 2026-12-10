@@ -1,15 +1,16 @@
-name: Linux package trial
-# Trial of the Linux AppImage on patch_linux_packages only: the production build makes and starts
-# it on Ubuntu 24.04, then a copy is started in the containers of the Red Hat, Debian and Arch
-# families. Removed once the AppImage and the Flatpak join the release checks.
+name: Linux packages
+# The Linux packages as users get them (#88): the production build makes and starts the AppImage
+# on Ubuntu 24.04, a copy is started in clean containers of the Red Hat, Debian and Arch families,
+# and the Flatpak is built on the KDE runtime, installed and started. On every push to dev and to
+# the Linux group branch; the release still publishes the AppImage only.
 on:
   push:
-    branches: [patch_linux_packages]
+    branches: [dev, patch_linux_packages]
   workflow_dispatch:
 permissions:
   contents: read
 concurrency:
-  group: linux-package-${{ github.ref }}
+  group: linux-packages-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   appimage:
@@ -25,7 +26,7 @@ jobs:
       - name: Build, deploy and start the standalone package and its AppImage
         shell: bash
         run: python scripts/github_build.py --action all --profile production --mode standalone --verify-package-only
-      - name: Keep an AppImage of the verified stage for the distribution trials
+      - name: Keep an AppImage of the verified stage for the distribution checks
         shell: bash
         run: |
           stage=$(ls -d dist/.staging/IPR-*-standalone)
@@ -34,12 +35,12 @@ jobs:
           sys.path.insert(0, 'scripts')
           from ci import runtime_environment
           from linux_appimage import build_appimage
-          build_appimage(sys.argv[1], 'trial', 'trial', runtime_environment(), 'build-tools/appimage')
+          build_appimage(sys.argv[1], 'check', 'check', runtime_environment(), 'build-tools/appimage')
           PY
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: appimage-trial
-          path: trial/*.AppImage
+          name: appimage-check
+          path: check/*.AppImage
           retention-days: 7
   distributions:
     needs: appimage
@@ -63,7 +64,7 @@ jobs:
           fi
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
-          name: appimage-trial
+          name: appimage-check
       - name: Start IPR from the AppImage
         shell: bash
         env:
@@ -93,18 +94,18 @@ jobs:
           flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
           flatpak-builder --user --install-deps-from=flathub --disable-rofiles-fuse --force-clean \
             --repo=repo build packaging/flatpak/fr.drive_photo.IPR.yml
-          flatpak build-bundle repo IPR-trial.flatpak fr.drive_photo.IPR
+          flatpak build-bundle repo IPR-check.flatpak fr.drive_photo.IPR
       - name: Install the Flatpak and start IPR as a user would
         shell: bash
         run: |
           # The container has no machine id, which the session bus of flatpak run needs.
           [ -s /etc/machine-id ] || tr -d - < /proc/sys/kernel/random/uuid > /etc/machine-id
-          flatpak --user install -y --noninteractive IPR-trial.flatpak
+          flatpak --user install -y --noninteractive IPR-check.flatpak
           flatpak --user run --env=QT_QPA_PLATFORM=offscreen --env=QT_QUICK_BACKEND=software \
             fr.drive_photo.IPR --smoke-test 2>&1 | tee smoke.log
           ! grep -Eiq 'failed to load|is not installed|Type .* unavailable|ReferenceError|Error:' smoke.log
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: flatpak-trial
-          path: IPR-trial.flatpak
+          name: flatpak-check
+          path: IPR-check.flatpak
           retention-days: 7

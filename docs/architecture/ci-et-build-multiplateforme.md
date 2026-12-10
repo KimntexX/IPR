@@ -208,10 +208,20 @@ L'utilisateur veut qu'IPR tourne sur les trois grandes familles : Red Hat
 L'archive autonome Ubuntu 24.04 reste produite jusqu'à ce que l'AppImage la
 remplace.
 
+Le workflow **Linux packages** (`linux-packages.yml`), à chaque push sur `dev`
+et sur `patch_linux_packages`, construit l'AppImage depuis l'étape autonome
+vérifiée et la démarre dans des conteneurs vierges Fedora, Debian, Ubuntu et
+Arch, puis construit le Flatpak sur le runtime KDE, l'installe et le démarre.
+Ce sont des démarrages sans écran : l'essai sur un vrai bureau de chaque
+famille et la publication du Flatpak avec la release restent suivis dans
+[#88](https://github.com/KimntexX/IPR/issues/88).
+
 ### Cibles Linux à qualifier
 
 Instantané documentaire au 15 octobre 2026, pas un engagement sur les versions
-futures des dépôts ni une validation d'exécution d'IPR :
+futures des dépôts ni une validation d'exécution d'IPR. Les paquets système
+proposés ici sont remplacés par la décision du 10 décembre 2026 (Flatpak et
+AppImage) ; le tableau reste pour les versions de Qt relevées :
 
 | Famille / cible | Qt des dépôts observé | Stratégie proposée |
 | --- | --- | --- |
