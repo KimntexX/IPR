@@ -173,6 +173,23 @@ class DeliveryPolicyTests(unittest.TestCase):
             with patch.object(ci.subprocess, 'check_output', return_value='appIPR:\n\t/opt/homebrew/lib/libraw.dylib (compatibility version 1)\n'), self.assertRaises(ValueError):
                 ci.assert_macos_portable(Path(directory))
 
+    def test_mac_universal_binary_headers_are_not_dependencies(self):
+        # otool prints a header per architecture of a universal binary; the second one
+        # names the binary itself and is not a library it links to (#20).
+        with tempfile.TemporaryDirectory() as directory:
+            binary = Path(directory) / 'QtConcurrent'
+            binary.write_bytes(b'\xca\xfe\xba\xbe')
+            fat = (f'{binary} (architecture x86_64):\n'
+                   '\t@rpath/QtConcurrent.framework/Versions/A/QtConcurrent (compatibility version 6.0.0)\n'
+                   '\t/usr/lib/libc++.1.dylib (compatibility version 1.0.0)\n'
+                   f'{binary} (architecture arm64):\n'
+                   '\t@rpath/QtConcurrent.framework/Versions/A/QtConcurrent (compatibility version 6.0.0)\n'
+                   '\t/usr/lib/libc++.1.dylib (compatibility version 1.0.0)\n')
+            with patch.object(ci.subprocess, 'check_output', return_value=fat):
+                self.assertEqual(ci.otool_names('-L', binary),
+                                 ['@rpath/QtConcurrent.framework/Versions/A/QtConcurrent', '/usr/lib/libc++.1.dylib'])
+                ci.assert_macos_portable(Path(directory))
+
     def test_linux_deployment_has_real_build_executable(self):
         script = (ROOT / 'cmake/Deployment.cmake').read_text()
         self.assertIn('$<TARGET_FILE:appIPR>', script)

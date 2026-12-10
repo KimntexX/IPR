@@ -277,10 +277,21 @@ def platform_name():
     return name + '-' + arch
 
 
+def otool_names(flag, binary):
+    """Install names `otool -D` (the binary's id) or `otool -L` (its dependencies) prints,
+    once each. A universal binary gets a header line per architecture, `path (architecture
+    arm64):`, which names the file itself, not a library: headers end with a colon."""
+    names = []
+    for line in subprocess.check_output(['otool', flag, str(binary)], text=True).splitlines():
+        name = line.strip().split(' (', 1)[0]
+        if line.rstrip().endswith(':') or not name or name in names:
+            continue
+        names.append(name)
+    return names
+
+
 def rewrite_homebrew(binary):
-    lines = subprocess.check_output(['otool', '-L', str(binary)], text=True).splitlines()[1:]
-    for line in lines:
-        old = line.strip().split(' (', 1)[0]
+    for old in otool_names('-L', binary):
         new = re.sub(r'/Cellar/([^/]+)/[^/]+/', r'/opt/\1/', old)
         if new != old:
             if not Path(new).exists(): raise ValueError('Missing Homebrew opt dependency: ' + new)
@@ -303,8 +314,7 @@ def macos_dependencies(binaries):
     """Install names the binaries link to (otool -L)."""
     names = set()
     for binary in binaries:
-        lines = subprocess.check_output(['otool', '-L', str(binary)], text=True).splitlines()[1:]
-        names.update(line.strip().split(' (', 1)[0] for line in lines)
+        names.update(otool_names('-L', binary))
     return names
 
 
@@ -388,15 +398,12 @@ def relocate_bundled_references(bundle):
     carry are left for assert_macos_portable to refuse."""
     frameworks = bundle / 'Contents/Frameworks'
     for binary in macho_files(bundle):
-        ids = [line.strip() for line in
-               subprocess.check_output(['otool', '-D', str(binary)], text=True).splitlines()[1:]]
+        ids = otool_names('-D', binary)
         own = ids[0] if ids else ''
         target = bundled_path(own, frameworks) if external(own) else None
         if target:
             run(['install_name_tool', '-id', '@executable_path/../Frameworks/' + target, binary])
-        lines = subprocess.check_output(['otool', '-L', str(binary)], text=True).splitlines()[1:]
-        for line in lines:
-            dependency = line.strip().split(' (', 1)[0]
+        for dependency in otool_names('-L', binary):
             target = bundled_path(dependency, frameworks) if dependency != own and external(dependency) else None
             if target:
                 run(['install_name_tool', '-change', dependency, '@executable_path/../Frameworks/' + target, binary])
@@ -404,9 +411,7 @@ def relocate_bundled_references(bundle):
 
 def assert_macos_portable(bundle):
     for binary in macho_files(bundle):
-        lines = subprocess.check_output(['otool', '-L', str(binary)], text=True).splitlines()[1:]
-        for line in lines:
-            dependency = line.strip().split(' (', 1)[0]
+        for dependency in otool_names('-L', binary):
             if external(dependency):
                 raise ValueError(f'Standalone still uses an external library: {binary.name}: {dependency}')
 
