@@ -420,6 +420,12 @@ elseif(APPLE)
     find_library(IPR_SECURITY_FRAMEWORK Security REQUIRED)
     find_library(IPR_COREFOUNDATION_FRAMEWORK CoreFoundation REQUIRED)
     target_link_libraries(iprEngine PRIVATE ${IPR_SECURITY_FRAMEWORK} ${IPR_COREFOUNDATION_FRAMEWORK})
+elseif(UNIX)
+    # The Secret Service (or its Flatpak portal) keeps the drives' tokens.
+    find_package(PkgConfig REQUIRED)
+    pkg_check_modules(IPR_LIBSECRET REQUIRED IMPORTED_TARGET libsecret-1)
+    target_sources(iprEngine PRIVATE src/remote/LinuxSecret.h src/remote/LinuxSecret.cpp)
+    target_link_libraries(iprEngine PRIVATE PkgConfig::IPR_LIBSECRET)
 endif()
 
 if(IPR_ENABLE_LIBRAW)

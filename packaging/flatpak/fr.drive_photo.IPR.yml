@@ -1,0 +1,56 @@
+# Flatpak of IPR: the Linux installer for the Red Hat, Debian and Arch families alike.
+# Qt comes from the KDE runtime; LibRaw is built here. Built in CI by
+# .github/workflows/linux-package.yml from the checked-out sources.
+app-id: fr.drive_photo.IPR
+runtime: org.kde.Platform
+runtime-version: '6.10'
+sdk: org.kde.Sdk
+command: appIPR
+finish-args:
+  - --share=ipc
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+  # Photos are edited where they are: the .ipr sidecars and .ipr-data folders sit beside them.
+  - --filesystem=home
+  - --filesystem=/media
+  - --filesystem=/run/media
+  - --filesystem=/mnt
+  # Sending to a drive and checking for updates.
+  - --share=network
+modules:
+  - name: libraw
+    buildsystem: autotools
+    config-opts:
+      - --disable-static
+      - --disable-examples
+    cleanup:
+      - /include
+      - /lib/pkgconfig
+      - /share/doc
+    sources:
+      - type: archive
+        url: https://www.libraw.org/data/LibRaw-0.22.3.tar.gz
+        sha256: 789f3c33466210a1a0907f747a97c715d21bbf4af712f257fcbbd90111b227e4
+  - name: ipr
+    buildsystem: cmake-ninja
+    config-opts:
+      - -DCMAKE_BUILD_TYPE=Release
+      - -DBUILD_TESTING=OFF
+      - -DIPR_BUILD_TOOLS=OFF
+      - -DIPR_DEPLOY_MODE=system
+    post-install:
+      - install -Dm644 "${FLATPAK_BUILDER_BUILDDIR}"/packaging/linux/fr.drive_photo.IPR.desktop /app/share/applications/fr.drive_photo.IPR.desktop
+      - install -Dm644 "${FLATPAK_BUILDER_BUILDDIR}"/packaging/linux/fr.drive_photo.IPR.svg /app/share/icons/hicolor/scalable/apps/fr.drive_photo.IPR.svg
+      - install -Dm644 "${FLATPAK_BUILDER_BUILDDIR}"/packaging/linux/fr.drive_photo.IPR.metainfo.xml /app/share/metainfo/fr.drive_photo.IPR.metainfo.xml
+    sources:
+      - type: dir
+        path: ../..
+        skip:
+          - .git
+          - .worktrees
+          - build-windows-msvc
+          - build-dev-ia
+          - build-ci
+          - dist
+          - tests/image
