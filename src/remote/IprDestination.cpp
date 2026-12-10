@@ -195,10 +195,11 @@ void IprDestination::folders(ExportDestination::Receive<QList<ExportDestination:
     });
 }
 
-void IprDestination::send(const QUuid &folder, const QString &jpeg, const ExportDestination::CancelFlag &cancel,
+void IprDestination::send(const QString &folder, const QString &jpeg, const ExportDestination::CancelFlag &cancel,
                           ExportDestination::Progress progress, ExportDestination::Receive<qint64> done)
 {
-    if (!m_account || !m_writable.contains(folder)) {
+    const QUuid id(folder);
+    if (!m_account || id.isNull() || !m_writable.contains(folder)) {
         done(0, QStringLiteral("folder_forbidden"));
         return;
     }
@@ -211,13 +212,13 @@ void IprDestination::send(const QUuid &folder, const QString &jpeg, const Export
         done(0, upload.error.isEmpty() ? QStringLiteral("cancelled") : upload.error);
         return;
     }
-    const auto url = IprProtocol::folderPictures(m_base, folder);
+    const auto url = IprProtocol::folderPictures(m_base, id);
     request(url, std::move(upload.body), std::move(progress),
-            [done = std::move(done), folder](const auto &data, QString error) {
-        const auto id = IprProtocol::readCreatedPicture(data, folder);
-        if (error.isEmpty() && !id)
+            [done = std::move(done), id](const auto &data, QString error) {
+        const auto picture = IprProtocol::readCreatedPicture(data, id);
+        if (error.isEmpty() && !picture)
             error = QStringLiteral("delivery_uncertain");
-        done(id.value_or(0), std::move(error));
+        done(picture.value_or(0), std::move(error));
     });
 }
 

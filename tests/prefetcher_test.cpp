@@ -5,11 +5,17 @@
 
 #include <QCoreApplication>
 #include <QElapsedTimer>
+#include <QFile>
 #include <QImage>
 #include <QPromise>
+#include <QTemporaryDir>
 
 #include <iostream>
 #include <memory>
+
+#if defined(Q_OS_WIN)
+#include <windows.h>
+#endif
 
 namespace {
 
@@ -138,6 +144,35 @@ int main(int argc, char **argv)
         prefetcher.plan(files, QStringLiteral("z"));
         if (!check(!waitFor([&] { return tasks.calls.size() > 1; }, 500), "an unknown photo plans nothing")) return 1;
     }
+#if defined(Q_OS_WIN)
+    {
+        // A neighbour kept online by a synced folder is skipped; the other one is still developed.
+        QTemporaryDir folder;
+        if (!check(folder.isValid(), "temporary folder")) return 1;
+        QStringList photos;
+        for (const char *name : {"before.cr3", "open.cr3", "after.cr3"}) {
+            photos.append(folder.filePath(QString::fromLatin1(name)));
+            QFile file(photos.back());
+            if (!check(file.open(QIODevice::WriteOnly) && file.write("raw") == 3, "a photo is written")) return 1;
+        }
+        const auto after = reinterpret_cast<const wchar_t *>(photos[2].utf16());
+        const DWORD attributes = GetFileAttributesW(after);
+        if (!check(attributes != INVALID_FILE_ATTRIBUTES
+                       && SetFileAttributesW(after, attributes | FILE_ATTRIBUTE_OFFLINE), "the photo is marked online"))
+            return 1;
+        ImageCacheController cache(nullptr, controlledMemory);
+        FakeTasks tasks;
+        Prefetcher prefetcher(cache, tasks.submit(), [] { return true; });
+        prefetcher.plan(photos, photos[1]);
+        const bool started = waitFor([&] { return tasks.calls.size() == 1; });
+        const bool skipped = started && tasks.calls[0].file == photos[0]
+                          && !waitFor([&] { return tasks.calls.size() > 1; }, 500);
+        prefetcher.cancel();
+        if (started) tasks.finish(QStringLiteral("before"));
+        SetFileAttributesW(after, attributes);
+        if (!check(skipped, "a photo kept online is not prefetched")) return 1;
+    }
+#endif
     std::cout << "prefetcher tests passed\n";
     return 0;
 }

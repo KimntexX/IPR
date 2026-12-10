@@ -96,7 +96,7 @@ std::optional<QList<Folder>> readFolders(const QJsonObject &object, const QUrl &
         if (id.isNull() || name.isEmpty() || !canUpload.isBool() || seen.contains(id))
             return std::nullopt;
         seen.insert(id);
-        folders.append({id, name, owner, canUpload.toBool(),
+        folders.append({id.toString(QUuid::WithoutBraces), name, owner, canUpload.toBool(),
                         sameOrigin(base, row.value(QStringLiteral("web_url")).toString())});
     }
     return folders;

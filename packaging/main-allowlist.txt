@@ -47,6 +47,7 @@ src/qml/
 src/raw/
 src/neural/
 src/stack/
+src/storage/
 src/tasks/
 # Build, packaging, delivery and promotion scripts
 scripts/build-windows.ps1

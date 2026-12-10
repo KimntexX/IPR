@@ -25,7 +25,7 @@ public:
     void configure(QUrl base, QByteArray token) override;
     void account(ExportDestination::Receive<ExportDestination::Account> done) override;
     void folders(ExportDestination::Receive<QList<ExportDestination::Folder>> done) override;
-    void send(const QUuid &folder, const QString &jpeg, const ExportDestination::CancelFlag &cancel,
+    void send(const QString &folder, const QString &jpeg, const ExportDestination::CancelFlag &cancel,
               ExportDestination::Progress progress, ExportDestination::Receive<qint64> done) override;
     void abort() override;
 
@@ -40,7 +40,7 @@ private:
     QByteArray m_requestKey;
     QHash<QByteArray, QDeadlineTimer> m_retry;
     std::optional<ExportDestination::Account> m_account;
-    QSet<QUuid> m_writable;
+    QSet<QString> m_writable;
     int m_timeoutMs = 30000;
     bool m_loopback = false;
 };
