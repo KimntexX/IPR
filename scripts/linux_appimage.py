@@ -10,6 +10,8 @@ import shutil
 import stat
 import subprocess
 import tempfile
+import time
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -31,14 +33,34 @@ def appimage_name(label):
     return 'IPR-' + label + '-linux-x86_64.AppImage'
 
 
-def fetch_tool(name, cache, download=urllib.request.urlretrieve):
+def transient(error):
+    """True for a network failure worth retrying: no answer, or a server error (5xx)."""
+    if isinstance(error, urllib.error.HTTPError):
+        return error.code >= 500
+    return isinstance(error, OSError)
+
+
+def download_with_retries(url, path, download, attempts=4, wait=time.sleep):
+    """Downloads `url` to `path`, retrying transient failures; no partial file is left on failure."""
+    for attempt in range(attempts):
+        try:
+            download(url, path)
+            return
+        except OSError as error:
+            Path(path).unlink(missing_ok=True)
+            if attempt == attempts - 1 or not transient(error):
+                raise
+            wait(5 * 2 ** attempt)
+
+
+def fetch_tool(name, cache, download=urllib.request.urlretrieve, wait=time.sleep):
     """Path of a pinned tool in `cache`, downloaded once and always checked."""
     tool = json.loads(TOOLS.read_text(encoding='utf8'))['tools'][name]
     path = Path(cache) / (name + '-' + tool['version'])
     if not path.is_file():
         path.parent.mkdir(parents=True, exist_ok=True)
         partial = path.with_name(path.name + '.part')
-        download(tool['url'], partial)
+        download_with_retries(tool['url'], partial, download, wait=wait)
         partial.replace(path)
     if digest(path) != tool['sha256']:
         path.unlink()

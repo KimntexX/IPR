@@ -46,6 +46,39 @@ class AppImageTest(unittest.TestCase):
                     appimage.fetch_tool('runtime', cache, download)
                 self.assertFalse(path.exists())
 
+    def test_a_transient_download_failure_is_retried(self):
+        failures = [appimage.urllib.error.HTTPError('u', 502, 'Bad Gateway', {}, None),
+                    appimage.urllib.error.URLError('reset')]
+        waits = []
+        with tempfile.TemporaryDirectory() as directory:
+            target = Path(directory) / 'tool.part'
+
+            def download(url, path):
+                Path(path).write_bytes(b'partial')
+                if failures:
+                    raise failures.pop(0)
+                Path(path).write_bytes(b'tool')
+
+            appimage.download_with_retries('u', target, download, wait=waits.append)
+            self.assertEqual(target.read_bytes(), b'tool')
+            self.assertEqual(waits, [5, 10])
+
+    def test_a_lasting_or_client_download_failure_is_raised_without_partial_file(self):
+        with tempfile.TemporaryDirectory() as directory:
+            target = Path(directory) / 'tool.part'
+            for code, calls_expected in ((404, 1), (503, 3)):
+                calls = []
+
+                def download(url, path, code=code, calls=calls):
+                    calls.append(url)
+                    Path(path).write_bytes(b'partial')
+                    raise appimage.urllib.error.HTTPError(url, code, 'failure', {}, None)
+
+                with self.assertRaises(appimage.urllib.error.HTTPError):
+                    appimage.download_with_retries('u', target, download, attempts=3, wait=lambda _: None)
+                self.assertEqual(len(calls), calls_expected)
+                self.assertFalse(target.exists())
+
     def test_desktop_entry_starts_the_application_with_its_icon(self):
         entry = configparser.ConfigParser(interpolation=None)
         entry.optionxform = str
