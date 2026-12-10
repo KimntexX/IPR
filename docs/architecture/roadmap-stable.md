@@ -31,7 +31,7 @@ boîtiers, puis triés entre bloquant et confort (section 4).
 | --- | --- | --- |
 | Téléchargement public et mises à jour | Releases GitHub, archives et empreintes produites par la chaîne de publication | Site FR/EN sur le Raspberry Pi à `ipr.drive-photo.fr`, liens et empreintes vérifiés, contrôle de mise à jour désactivable et formulaire de contribution volontaire. [#35](https://github.com/KimntexX/IPR/issues/35) · [#36](https://github.com/KimntexX/IPR/issues/36) |
 | Installation Windows | Installateur Inno Setup par utilisateur dans la CI, avec procédure de vérification du cycle de vie. ZIP autonome disponible. Installation et premier lancement réussis sur une machine virtuelle Windows vierge le 10 décembre 2026. | Signature Authenticode d'un éditeur vérifié, mise à niveau depuis une version précédente, désinstallation, compte standard et chemin avec accents, vérification des modèles livrés. Étudier en parallèle un paquet Microsoft Store si l'installation sans avertissement SmartScreen dès le premier téléchargement est requise. [#33](https://github.com/KimntexX/IPR/issues/33) |
-| Compatibilité Linux et macOS | Linux (décision du 10 décembre 2026, `patch_linux_packages`) : Flatpak et AppImage, les paquets natifs .deb, .rpm et Arch sont retirés. L'AppImage démarre dans les conteneurs Fedora 43, Debian 13, Ubuntu 24.04 et Arch ; le Flatpak se construit sur le runtime KDE 6.10. macOS (`patch_macos_package`) : deux corrections du déploiement en essai ; le site présente une archive macOS comme expérimentale dès qu'une release en porte une. | Linux : démarrage du Flatpak installé, essai sur un vrai bureau de chaque famille, publication du Flatpak avec la release, puis Flathub. macOS : paquets verts en CI, essai sur un Mac, signature et notarisation Apple pour sortir de l'expérimental. [Paquets](../../packaging/README.md) · [#88](https://github.com/KimntexX/IPR/issues/88) · [#20](https://github.com/KimntexX/IPR/issues/20) |
+| Compatibilité Linux et macOS | Linux (décision du 10 décembre 2026, dans `dev`) : Flatpak et AppImage, les paquets natifs .deb, .rpm et Arch sont retirés. L'AppImage démarre dans les conteneurs Fedora 43, Debian 13, Ubuntu 24.04 et Arch ; le Flatpak se construit sur le runtime KDE 6.10, s'installe et démarre en CI. macOS (dans `dev`) : paquets autonomes arm64 et Intel construits et démarrés en CI, publiés avec chaque release ; le site les présente comme expérimentaux. | Linux : essai sur un vrai bureau de chaque famille, publication du Flatpak avec la release, puis Flathub. macOS : essai sur un Mac, signature et notarisation Apple pour sortir de l'expérimental. [Paquets](../../packaging/README.md) · [#88](https://github.com/KimntexX/IPR/issues/88) · [#20](https://github.com/KimntexX/IPR/issues/20) |
 | Bruit des boîtiers | Catalogue livré pour le R6 Mark III, estimateur à partir d'une photo compatible et indication « estimée » pour le parcours neuronal. Le script `build_noise_laws.py` convertit un banc de mesures déjà calculé. | Assistant local de prise de vues et qualification, loi réutilisable par boîtier et mode RAW, seuils de refus, deuxième boîtier CR2 qualifié, consommateur déclaré pour chaque débruiteur. [#32](https://github.com/KimntexX/IPR/issues/32) · [#34](https://github.com/KimntexX/IPR/issues/34) · [#35](https://github.com/KimntexX/IPR/issues/35) |
 | Profils couleur et optiques | Calibration RAW et moteur DCP/LCP. Profils couleur Adobe lus localement dans la bêta. | Profils IPR mesurés sur mire pour les boîtiers retenus, parcours utilisateur de création, validation sur scènes réservées et décision de distribution des corrections optiques. [#26](https://github.com/KimntexX/IPR/issues/26) · [#38](https://github.com/KimntexX/IPR/issues/38) · [#39](https://github.com/KimntexX/IPR/issues/39) |
 | Documentation, interface et support | Manuels, documentation technique et matrice de validation. | Interface FR/EN, sélecteur de langue, messages d'erreur et mémos d'aide traduits, manuels synchronisés avec le build livré et procédure de diagnostic partageable à la demande. [#17](https://github.com/KimntexX/IPR/issues/17) · [#37](https://github.com/KimntexX/IPR/issues/37) |
@@ -122,9 +122,9 @@ les met à jour pour ne garder que le confort (section 4).
   les identifiants de dossier sont opaques. L'intégration des services eux-mêmes vient après la
   v1 (#80 à #87, section 4). [Drives et sources](drives-et-sources.md)
 - **Installateurs par famille de systèmes :** Windows, installation et premier lancement réussis
-  sur une machine virtuelle vierge (#33). Linux, Flatpak et AppImage sur `patch_linux_packages`,
-  jetons des drives dans le trousseau via libsecret (#88). macOS, déploiement corrigé sur
-  `patch_macos_package` et page de téléchargement prête pour une archive expérimentale (#20).
+  sur une machine virtuelle vierge (#33). Linux, Flatpak et AppImage dans `dev` le 10 décembre 2026,
+  jetons des drives dans le trousseau via libsecret (#88). macOS, paquets autonomes arm64 et Intel
+  construits et démarrés en CI, publiés comme expérimentaux (#20).
 
 Ces lots ne remplacent pas les autres jalons (section 8) : la distribution,
 la couleur et la recette photographique avancent en parallèle quand ils ne
@@ -212,8 +212,9 @@ un Windows vierge, contrôle de l'anglais).
   | `patch_lens_assistant` (locale) | Assistant de mesure d'objectif | Attend les prises du Sigma 70-200 et l'essai de l'utilisateur (#26). |
   | `patch_detection` (`12c8def`) | Sélections ciel et sujet (D5), corpus de détourage | Travail de Codex en cours (#41). |
   | `patch_storage_sources` | Accueil des dossiers synchronisés et des autres drives (#80, #81) | **Fusionnée** dans `dev` (`80e1c4f`) le 10 décembre 2026. |
-  | `patch_linux_packages` | Flatpak, AppImage, retrait des paquets natifs, libsecret (#88) | À fusionner dans `dev` sur accord de l'utilisateur, une fois le Flatpak démarré en CI. |
-  | `patch_macos_package` | Paquets macOS autonomes arm64 et Intel (#20) | À fusionner dans `dev` sur accord de l'utilisateur, une fois les deux paquets verts en CI. |
+  | `patch_linux_packages` | Flatpak, AppImage, retrait des paquets natifs, libsecret (#88) | **Fusionnée** dans `dev` (`eb531f2`) le 10 décembre 2026. |
+  | `patch_macos_package` | Paquets macOS autonomes arm64 et Intel (#20) | **Fusionnée** dans `dev` (`560fd42`) le 10 décembre 2026. |
+  | `patch_lanczos_speed` | Noyau de Lanczos plus rapide, sortie identique au bit près (#31) | **Fusionnée** dans `dev` (`7a44c42`) le 10 décembre 2026. |
 
 - **Empreintes `.sha256` des paquets Windows.** Corrigé le 5 décembre 2026 : `write_checksum` dans
   [ci.py](../../scripts/ci.py) les écrit avec une fin de ligne LF sur toutes les plateformes. Cela vaut pour les
