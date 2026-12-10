@@ -651,6 +651,22 @@ void commands(const QDir &folder)
     check(settled() && editor.maskControls()->items().at(0).toMap().value(QStringLiteral("visible")).toBool(), "an undo brings it back");
     check(provider.image() == lifted, "with its effect");
 
+    // A long press on a mask's slider holds its value, or the whole mask, off the view only.
+    const qsizetype stepsBeforeHold = editor.historySteps().size();
+    editor.suspendAdjustments({QStringLiteral("mask/0/exposure")}, true);
+    check(settled() && provider.image() == before, "a mask value held off does not act");
+    editor.suspendAdjustments({QStringLiteral("mask/0/exposure")}, false);
+    check(settled() && provider.image() == lifted, "the release gives it back");
+    editor.suspendAdjustments({QStringLiteral("mask/0")}, true);
+    check(settled() && provider.image() == before, "a whole mask held off does not act");
+    editor.suspendAdjustments({QStringLiteral("mask/0")}, false);
+    check(settled() && provider.image() == lifted, "the release gives the mask back");
+    check(editor.historySteps().size() == stepsBeforeHold &&
+          editor.maskControls()->items().at(0).toMap().value(QStringLiteral("visible")).toBool(),
+          "holding a mask off records nothing and changes no mask");
+    editor.suspendAdjustments({QStringLiteral("mask/3")}, true);
+    check(!editor.busy(), "a mask that does not exist cannot be held off");
+
     // Shape fields, bounded, and refused when they are not what they should be.
     editor.maskControls()->setShape(mask, 0, {{QStringLiteral("center"), QVariantList{0.1, 0.1}}, {QStringLiteral("radiusX"), 0.1}, {QStringLiteral("feather"), 5.0}});
     check(settled(), "a moved shape renders");

@@ -1185,10 +1185,11 @@ double ImageEditor::adjustmentValue(const QString &name) const
 void ImageEditor::suspendAdjustments(const QStringList &names, bool suspended)
 {
     bool changed = false;
+    const Settings neutral = neutralAdjustments();
     for (const QString &name : names) {
-        double value = 0.0;
-        if (!AdjustmentTable::read(m_edit.settings(), name, value))
-            continue;   // only the plain adjustments have a neutral value here
+        Settings probe = m_edit.settings();
+        if (!AdjustmentTable::holdOff(probe, neutral, name))
+            continue;   // names nothing that can be held off
         if (!suspended)
             changed |= m_suspendedAdjustments.remove(name);
         else if (!m_suspendedAdjustments.contains(name)) {
@@ -1215,7 +1216,7 @@ EditRecipe::Settings ImageEditor::shownRecipe() const
     if (!m_suspendedAdjustments.isEmpty()) {
         const Settings neutral = neutralAdjustments();
         for (const QString &name : m_suspendedAdjustments)
-            AdjustmentTable::copy(neutral, shown, name);
+            AdjustmentTable::holdOff(shown, neutral, name);
     }
     return shown;
 }

@@ -326,8 +326,9 @@ public:
     // A plain adjustment of the recipe, by its name in AdjustmentTable; bounded there.
     Q_INVOKABLE void setAdjustment(const QString &name, double value);
     Q_INVOKABLE double adjustmentValue(const QString &name) const;
-    // While asked, the preview and the full-resolution view show these plain adjustments at their
-    // neutral value: never the recipe, its history, its sidecar or an export. Cleared at each opening.
+    // While asked, the preview and the full-resolution view show the photo without these
+    // adjustments (keys of AdjustmentTable::holdOff, masks included): never the recipe, its history,
+    // its sidecar or an export. Cleared at each opening.
     Q_INVOKABLE void suspendAdjustments(const QStringList &names, bool suspended);
     Q_INVOKABLE void setImageRating(int rating);
     Q_INVOKABLE void setImageColorLabel(const QString &colorLabel);

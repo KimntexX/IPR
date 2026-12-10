@@ -18,9 +18,11 @@ ColumnLayout {
     property alias value: controlSlider.value
     readonly property alias pressed: controlSlider.pressed
     property bool adjustmentEnabled: false
-    // The recipe adjustments this control drives: a long press on its label shows the photo
-    // without them until the release, without changing the recipe. None: no long press.
+    // The recipe adjustments this control drives (keys of the editor's suspendAdjustments): a long
+    // press on its label shows the photo without them until the release, without changing the
+    // recipe. None: no long press.
     property var adjustmentKeys: []
+    property string holdHint: qsTr("Appui long pour voir la photo sans ce réglage.")
     readonly property bool suspended: suspension.active
     readonly property bool modified: Math.abs(value - resetValue) > Math.max(0.000001, increment / 10)
 
@@ -46,18 +48,21 @@ ColumnLayout {
     }
 
     // Asks the editor to show the photo without this control's adjustments, or with them again.
+    // The release gives back the keys held, even if the control's keys changed meanwhile.
     function suspend(active) {
         if (active === suspension.active || (active && (!adjustmentEnabled || adjustmentKeys.length === 0)))
             return
         const editor = findEditor()
         if (!editor) return
+        if (active) suspension.keys = adjustmentKeys.slice()
         suspension.active = active
-        editor.suspendAdjustments(adjustmentKeys, active)
+        editor.suspendAdjustments(suspension.keys, active)
     }
 
     QtObject {
         id: suspension
         property bool active: false
+        property var keys: []
     }
     onAdjustmentEnabledChanged: if (!adjustmentEnabled) suspend(false)
     Component.onDestruction: suspend(false)
@@ -123,9 +128,8 @@ ColumnLayout {
             }
             HoverHandler { id: labelHover }
             HelpTip { text: parent.ToolTip.text }
-            ToolTip.text: control.adjustmentKeys.length > 0
-                ? qsTr("Double-clic pour réinitialiser à %1. Appui long pour voir la photo sans ce réglage.").arg(control.resetValue)
-                : qsTr("Double-clic pour réinitialiser à %1").arg(control.resetValue)
+            ToolTip.text: qsTr("Double-clic pour réinitialiser à %1").arg(control.resetValue) +
+                (control.adjustmentKeys.length > 0 ? ". " + control.holdHint : "")
         }
 
         Basic.TextField {
