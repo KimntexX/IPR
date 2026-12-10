@@ -61,6 +61,7 @@ ApplicationWindow {
         exportAvailable: Boolean(root.destinations)
         onSendPhotoRequested: root.openDriveExport(false)
         onSendSelectionRequested: root.openDriveExport(true)
+        onManageDrivesRequested: exportAccountsDialog.open()
         hasPreviousImage: filmstripNavigation.previousName.length > 0
         hasNextImage: filmstripNavigation.nextName.length > 0
         onPreviousImageRequested: filmstripNavigation.navigate(-1)
@@ -111,13 +112,12 @@ ApplicationWindow {
             ActionMenuItem { action: fileActions.saveAction }
             ActionMenuItem { action: fileActions.exportAction }
             ActionMenuItem { action: fileActions.exportSelectionAction }
-            ActionMenuItem { visible: Boolean(root.destinations); action: fileActions.sendPhotoAction }
-            ActionMenuItem { visible: Boolean(root.destinations); action: fileActions.sendSelectionAction }
             ActionMenuItem { action: fileActions.duplicateAction }
             Basic.MenuSeparator { }
             ActionMenuItem { action: fileActions.quitAction }
         }
         AppMenu {
+            objectName: "editMenu"
             palette: root.palette
             title: qsTr("Édition")
             width: 440
@@ -129,6 +129,19 @@ ApplicationWindow {
             ActionMenuItem { action: fileActions.applySelectionAction }
             Basic.MenuSeparator { }
             ActionMenuItem { action: fileActions.resetAction }
+            Basic.MenuSeparator { }
+            // Every drive connected or to connect: import, export, then the accounts.
+            AppMenu {
+                objectName: "drivesMenu"
+                title: qsTr("Drives")
+                width: 340
+                ActionMenuItem { action: fileActions.openFromDriveAction }
+                Basic.MenuSeparator { }
+                ActionMenuItem { visible: Boolean(root.destinations); action: fileActions.sendPhotoAction }
+                ActionMenuItem { visible: Boolean(root.destinations); action: fileActions.sendSelectionAction }
+                Basic.MenuSeparator { }
+                ActionMenuItem { visible: Boolean(root.destinations); action: fileActions.manageDrivesAction }
+            }
         }
         AppMenu {
             palette: root.palette
@@ -171,12 +184,6 @@ ApplicationWindow {
             }
             ActionMenuItem {
                 action: fileActions.noiseQualificationAction
-            }
-            ActionMenuItem {
-                visible: Boolean(root.destinations)
-                text: qsTr("Destinations d’export…")
-                helpText: qsTr("Ajoute ou retire les comptes utilisés pour envoyer des photos.")
-                onTriggered: exportAccountsDialog.open()
             }
         }
         AppMenu {
@@ -650,6 +657,7 @@ ApplicationWindow {
 
     ExportAccountsDialog {
         id: exportAccountsDialog
+        objectName: "exportAccountsDialog"
         destinations: root.destinations
         anchors.centerIn: Overlay.overlay
         width: Math.min(root.width - 40, 650)

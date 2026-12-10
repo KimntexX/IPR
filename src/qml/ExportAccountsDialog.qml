@@ -6,7 +6,7 @@ import QtQuick.Layouts
 Basic.Dialog {
     id: root
     required property var destinations
-    title: qsTr("Destinations d’export")
+    title: qsTr("Drives")
     modal: true
     padding: 14
     standardButtons: Dialog.Close

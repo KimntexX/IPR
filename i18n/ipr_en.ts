@@ -283,16 +283,32 @@ IPR is free software: you can redistribute it and modify it under the terms of t
         <translation>Prepares a JPEG of the open photo, then asks where to send it.</translation>
     </message>
     <message>
-        <source>Envoyer vers drive…</source>
-        <translation>Send to Drive…</translation>
-    </message>
-    <message>
         <source>Envoie un JPEG par photo sélectionnée, dans le dossier confirmé.</source>
         <translation>Sends one JPEG per selected photo to the confirmed folder.</translation>
     </message>
     <message>
-        <source>Envoyer la sélection…</source>
-        <translation>Send Selection…</translation>
+        <source>Envoyer vers un drive…</source>
+        <translation>Send to a Drive…</translation>
+    </message>
+    <message>
+        <source>Envoyer la sélection vers un drive…</source>
+        <translation>Send Selection to a Drive…</translation>
+    </message>
+    <message>
+        <source>Ouvrira une photo stockée sur un drive connecté. Pas encore disponible.</source>
+        <translation>Will open a photo stored on a connected drive. Not available yet.</translation>
+    </message>
+    <message>
+        <source>Ouvrir depuis un drive…</source>
+        <translation>Open from a Drive…</translation>
+    </message>
+    <message>
+        <source>Connecte, remplace ou retire les comptes des drives utilisés par IPR.</source>
+        <translation>Connects, replaces or removes the drive accounts IPR uses.</translation>
+    </message>
+    <message>
+        <source>Gérer les drives…</source>
+        <translation>Manage Drives…</translation>
     </message>
     <message>
         <source>Crée une copie du fichier source et de ses réglages.</source>
@@ -1290,8 +1306,8 @@ IPR is free software: you can redistribute it and modify it under the terms of t
 <context>
     <name>ExportAccountsDialog</name>
     <message>
-        <source>Destinations d’export</source>
-        <translation>Export Destinations</translation>
+        <source>Drives</source>
+        <translation>Drives</translation>
     </message>
     <message>
         <source>%1 · %2</source>
@@ -2903,6 +2919,10 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
         <translation>Edit</translation>
     </message>
     <message>
+        <source>Drives</source>
+        <translation>Drives</translation>
+    </message>
+    <message>
         <source>Photo</source>
         <translation>Photo</translation>
     </message>
@@ -2925,14 +2945,6 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
     <message>
         <source>Préférences</source>
         <translation>Preferences</translation>
-    </message>
-    <message>
-        <source>Destinations d’export…</source>
-        <translation>Export Destinations…</translation>
-    </message>
-    <message>
-        <source>Ajoute ou retire les comptes utilisés pour envoyer des photos.</source>
-        <translation>Adds or removes accounts used to send photos.</translation>
     </message>
     <message>
         <source>Aide</source>
@@ -5505,14 +5517,6 @@ Profile exposure compensation: %1 EV, effective baseline %2 EV.
         <translation>Export Selected…</translation>
     </message>
     <message>
-        <source>Envoyer vers drive…</source>
-        <translation>Send to Drive…</translation>
-    </message>
-    <message>
-        <source>Envoyer la sélection…</source>
-        <translation>Send Selection…</translation>
-    </message>
-    <message>
         <source>Dupliquer le fichier et ses réglages</source>
         <translation>Duplicate File and Edits</translation>
     </message>
@@ -5547,6 +5551,14 @@ Profile exposure compensation: %1 EV, effective baseline %2 EV.
     <message>
         <source>Réinitialiser les retouches…</source>
         <translation>Reset Edits…</translation>
+    </message>
+    <message>
+        <source>Envoyer vers un drive…</source>
+        <translation>Send to a Drive…</translation>
+    </message>
+    <message>
+        <source>Envoyer la sélection vers un drive…</source>
+        <translation>Send Selection to a Drive…</translation>
     </message>
     <message>
         <source>Photo</source>

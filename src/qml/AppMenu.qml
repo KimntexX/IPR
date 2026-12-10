@@ -9,6 +9,8 @@ import QtQuick.Controls.Basic as Basic
 Basic.Menu {
     id: root
     popupType: Popup.Item
+    // The entry of a submenu declared inside this menu.
+    delegate: ActionMenuItem { }
 
     Binding {
         target: root
