@@ -64,6 +64,7 @@ scripts/release_github.py
 scripts/smoke-windows-standalone.ps1
 scripts/smoke_package.py
 scripts/windows_installer.py
+scripts/linux_appimage.py
 .github/
 # Documentation, without the analytic tracking
 README.md

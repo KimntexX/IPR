@@ -66,6 +66,7 @@
     "audit_raw_render_parity": "test_audit_raw_render_parity.py",
     "study_sources": "test_study_sources.py",
     "windows_installer": "test_windows_installer.py",
+    "linux_appimage": "test_linux_appimage.py",
     "opening_latency": "test_measure_opening_latency.py",
     "profile_rendering_integration": "test_verify_profile_rendering_integration.py",
     "r7_gain_study": "test_investigate_r7_gain.py",
@@ -230,6 +231,7 @@
     {"patterns": ["tests/study_sources.py", "tests/test_study_sources.py", "tests/study_demosaic.py", "tests/demosaic_probe.cpp", "tests/study_lr_neutral_noise.py", "tests/study_lr_aligned.py", "tests/study_effects_response.py", "tests/study_effects_amplitude.py", "tests/study_effects_tone_protection.py", "tests/study_clarity_adaptation.py", "tests/study_dehaze_law.py", "tests/study_dehaze_detail.py", "tests/study_grading_response.py", "tests/study_grading_blend.py", "tests/study_grading_luminance.py", "tests/study_grading_ipr.py", "tests/study_clarity_masking.py", "tests/study_clarity_affine_grid.py", "tests/study_clarity_clahe.py", "tests/study_grain.py"], "tests": [], "python": ["study_sources"]},
     {"patterns": ["tests/test_build_windows.py"], "tests": [], "python": ["selection"]},
     {"patterns": ["tests/test_windows_installer.py"], "tests": [], "python": ["windows_installer"]},
+    {"patterns": ["tests/test_linux_appimage.py"], "tests": [], "python": ["linux_appimage"]},
     {"patterns": ["src/editor/NeuralDevelopment.*", "tests/editor_neural_test.cpp"], "tests": ["sidecarTests", "uiPreferencesTests", "uiPreferencesQmlTests", "editorRawDevelopmentTests", "editorHistoryTests"]}
   ]
 }

@@ -164,11 +164,6 @@ class ScopeTests(unittest.TestCase):
             self.assertIn('fromJSON', job['strategy']['matrix'])
         from delivery_policy import PACKAGE_MATRIX
         self.assertNotIn(('ubuntu-24.04', 'system'), PACKAGE_MATRIX)
-        distro_matrix = load('.github/workflows/linux-distributions.yml')['jobs']
-        images = [entry['image'] for value in distro_matrix.values()
-                  for entry in value.get('strategy', {}).get('matrix', {}).get('include', [])]
-        self.assertIn('debian:13', images)
-        self.assertNotIn('debian:12', images)
 
 
 if __name__ == '__main__':

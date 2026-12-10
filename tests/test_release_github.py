@@ -3,6 +3,7 @@ import json
 import os
 from pathlib import Path
 import sys
+import tarfile
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -186,6 +187,35 @@ class ReleaseTests(unittest.TestCase):
                 installer.write_bytes(b'changed')
                 with self.assertRaises(ValueError):
                     release.inventory(PLAN, plan_path, directory, Path(temporary), 'windows-2022', 'standalone')
+
+    def test_linux_inventory_requires_the_appimage(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            directory = Path(temporary) / 'dist'
+            directory.mkdir()
+            plan_path = Path(temporary) / 'plan.json'
+            plan_path.write_text(json.dumps(PLAN), encoding='utf8')
+            package = dict(commit=DEV, source_dirty=False, version=PLAN['version'], mode='standalone',
+                           platform='ubuntu-24.04-x64', private_profiles=False,
+                           smoke={'startup': 'passed'}, github_delivery_approval=APPROVAL)
+            archive = directory / 'IPR.tar.gz'
+            member = Path(temporary) / 'IPR' / 'package-manifest.json'
+            member.parent.mkdir()
+            member.write_text(json.dumps(package), encoding='utf8')
+            with tarfile.open(archive, 'w:gz') as stream:
+                stream.add(member.parent, arcname='IPR')
+            image = directory / 'IPR-linux-x86_64.AppImage'
+            files = (archive, image)
+            state = dict(BUILD_TESTING='OFF', IPR_BUILD_TOOLS='OFF', IPR_DEPLOY_MODE='standalone', IPR_RELEASE_LABEL=PLAN['version'])
+            with patch.object(release, 'validate_plan'), patch.object(policy, 'git', side_effect=lambda *args: DEV if args[0] == 'rev-parse' else ''), patch.object(release, 'cache', return_value=state):
+                image.write_bytes(b'appimage')
+                for file in files:
+                    file.with_name(file.name + '.sha256').write_text(release.digest(file) + '  ' + file.name + '\n', encoding='ascii')
+                record = release.inventory(PLAN, plan_path, directory, Path(temporary), 'ubuntu-24.04', 'standalone')
+                self.assertEqual(len(record['files']), 4)
+                image.unlink()
+                image.with_name(image.name + '.sha256').unlink()
+                with self.assertRaises(ValueError):
+                    release.inventory(PLAN, plan_path, directory, Path(temporary), 'ubuntu-24.04', 'standalone')
 
     def create_downloads(self, directory):
         plan_path = directory.parent / 'plan.json'

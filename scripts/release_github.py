@@ -138,8 +138,9 @@ def inventory(plan, plan_path, directory, build, runner, mode):
         raise ValueError('Release artifacts must be built from clean pinned dev sources')
     payloads = sorted(p for p in directory.iterdir() if p.is_file() and not p.name.endswith('.sha256'))
     archives = [p for p in payloads if p.name.endswith(('.zip', '.tar.gz'))]
-    installers = [p for p in payloads if p.name.endswith('-setup.exe')]
-    expected_installers = 1 if (runner, mode) == ('windows-2022', 'standalone') else 0
+    installers = [p for p in payloads if p.name.endswith(('-setup.exe', '.AppImage'))]
+    # The Windows installer, or the Linux AppImage, beside the standalone archive.
+    expected_installers = 1 if (runner, mode) in (('windows-2022', 'standalone'), ('ubuntu-24.04', 'standalone')) else 0
     if len(archives) != 1 or len(installers) != expected_installers or len(payloads) != len(archives) + len(installers):
         raise ValueError('Unexpected or missing release payload')
     package = archive_manifest(archives[0])

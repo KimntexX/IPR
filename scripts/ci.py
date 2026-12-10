@@ -121,6 +121,13 @@ def runtime_environment(qt_root=None, runtime_dirs=()):
     return env
 
 
+def check_smoke_output(output):
+    """Refuses a start whose output reports a QML or runtime error, else prints it."""
+    if re.search(r'failed to load|is not installed|Type .* unavailable|ReferenceError|Error:', output, re.I):
+        raise RuntimeError('QML/runtime smoke errors: ' + output)
+    print(output, flush=True)
+
+
 def smoke(stage, mode, env):
     if platform.system() == 'Darwin':
         binary = stage / 'appIPR.app/Contents/MacOS/appIPR'
@@ -146,10 +153,7 @@ def smoke(stage, mode, env):
     except subprocess.CalledProcessError as error:
         raise RuntimeError(f'Package startup failed (exit {error.returncode}): '
                            + (error.stdout or '') + (error.stderr or '')) from error
-    output = completed.stdout + completed.stderr
-    if re.search(r'failed to load|is not installed|Type .* unavailable|ReferenceError|Error:', output, re.I):
-        raise RuntimeError('QML/runtime smoke errors: ' + output)
-    print(output, flush=True)
+    check_smoke_output(completed.stdout + completed.stderr)
     return {'startup': 'passed', 'platform': 'offscreen', 'cwd': 'outside repository',
             'developer_search_paths_removed': mode == 'standalone',
             'scope': 'QML startup only, not hardware/GPU/RAW/clean-machine certification'}
@@ -411,24 +415,9 @@ def assert_macos_portable(bundle):
                 raise ValueError(f'Standalone still uses an external library: {binary.name}: {dependency}')
 
 
-def arch_recipe(output, label):
-    recipe = output / 'arch-recipe'
-    recipe.mkdir(exist_ok=False)
-    source = recipe / 'ipr-source.tar'
-    run(['git', 'archive', '--format=tar', '--prefix=IPR/', '-o', source, 'HEAD'], cwd=ROOT)
-    template = (ROOT / 'packaging/arch/PKGBUILD.in').read_text(encoding='utf8')
-    template = template.replace('@VERSION@', label.replace('-', '_').replace('+', '_'))
-    template = template.replace('@LABEL@', label).replace('@SHA256@', digest(source))
-    template = template.replace('@NUMERIC@', release_version(label)[1])
-    (recipe / 'PKGBUILD').write_text(template, encoding='utf8')
-    return recipe
-
-
-def package(build, output, label, mode, env, runtime_dirs, native_format=None, verify_only=False, approval=None, installer=False):
+def package(build, output, label, mode, env, runtime_dirs, verify_only=False, approval=None, installer=False):
     if installer and (os.name != 'nt' or mode != 'standalone'):
         raise ValueError('Windows installer requires Windows standalone mode')
-    if native_format and (mode != 'system' or platform.system() != 'Linux'):
-        raise ValueError('Native packages require Linux system mode')
     name = 'IPR-' + label + '-' + platform_name() + '-' + mode
     stage = output / '.staging' / name
     archive = output / (name + ('.zip' if os.name == 'nt' else '.tar.gz'))
@@ -493,11 +482,15 @@ def package(build, output, label, mode, env, runtime_dirs, native_format=None, v
                     if k in ('Qt6_DIR', 'LIBRAW_LIBRARY', 'TIFF_LIBRARY_RELEASE', 'CMAKE_CXX_COMPILER')},
                 'files': files}
     (stage / 'package-manifest.json').write_text(json.dumps(manifest, indent=2), encoding='utf8')
-    installer_path = None
+    installer_path = appimage_path = None
     if installer:
         from windows_installer import build_installer
         installer_path = build_installer(stage, output, label, verify_only=verify_only,
                                         exercise_install=os.environ.get('GITHUB_ACTIONS') == 'true')
+    if platform.system() == 'Linux' and mode == 'standalone':
+        from linux_appimage import build_appimage
+        appimage_path = build_appimage(stage, output, label, env, ROOT / 'build-tools/appimage',
+                                       verify_only=verify_only)
     if verify_only:
         print('Packaging verification passed; no downloadable archive created.', flush=True)
         return
@@ -506,17 +499,8 @@ def package(build, output, label, mode, env, runtime_dirs, native_format=None, v
     else:
         with tarfile.open(archive, 'w:gz') as stream: stream.add(stage, arcname=name)
     packages = [archive] + ([installer_path] if installer_path else [])
-    if native_format in ('deb', 'rpm'):
-        if mode != 'system' or platform.system() != 'Linux': raise ValueError('Native packages require Linux system mode')
-        before = set(output.iterdir())
-        run(['cpack', '--config', build / 'CPackConfig.cmake', '-G', native_format.upper(), '-B', output], cwd=ROOT, env=env)
-        packages += sorted(p for p in set(output.iterdir()) - before if p.suffix in ('.deb', '.rpm'))
-        if len(packages) == 1: raise RuntimeError('CPack produced no native package')
-    elif native_format == 'arch':
-        recipe = arch_recipe(output, label)
-        if os.environ.get('GITHUB_OUTPUT'):
-            with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf8') as stream:
-                stream.write('arch_recipe=' + str(recipe) + '\n')
+    if appimage_path:
+        packages.append(appimage_path)
     for path in packages:
         write_checksum(path)
     print('Package:', archive, flush=True)
@@ -541,7 +525,6 @@ def main(argv=None):
     parser.add_argument('--neural-model', type=Path,
                         help='Optional ONNX model; requires --neural-sdk-dir and matching manifest SHA-256')
     parser.add_argument('--cmake-arg', action='append', default=[])
-    parser.add_argument('--native', choices=('deb', 'rpm', 'arch'))
     parser.add_argument('--windows-installer', action='store_true',
                         help='Compile an Inno Setup installer as well as the Windows standalone ZIP')
     parser.add_argument('--jobs', type=int, default=2)
@@ -561,8 +544,8 @@ def main(argv=None):
         args.runtime_dir += [ort / 'runtimes/win-x64/native', dml / 'bin/x64-win']
     if args.windows_installer and (os.name != 'nt' or args.mode != 'standalone' or args.action not in ('all', 'package')):
         parser.error('--windows-installer requires Windows standalone all/package')
-    if args.verify_package_only and (args.native or args.action not in ('all', 'package')):
-        parser.error('Packaging verification requires all/package without native distro archives')
+    if args.verify_package_only and args.action not in ('all', 'package'):
+        parser.error('Packaging verification requires all/package')
     if args.profile == 'production' and (args.action in ('test', 'python') or args.test_plan):
         parser.error('The production profile builds and packages without tests')
     if args.test_plan and args.action in ('all', 'package'):
@@ -616,7 +599,7 @@ def main(argv=None):
             from delivery_policy import verify_publication_environment
             approval = verify_publication_environment()
         package(build, args.output_dir.resolve(), label, args.mode, env, args.runtime_dir,
-                args.native, args.verify_package_only, approval, args.windows_installer)
+                args.verify_package_only, approval, args.windows_installer)
     return 0
 
 

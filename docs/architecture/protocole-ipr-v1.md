@@ -46,5 +46,5 @@ renvoie seulement le résultat de la photo ou d’un membre de la sélection.
 
 Les requêtes, le calcul SHA-256 et l’accès au coffre s’exécutent sur un thread Qt dédié.
 IPR utilise le Gestionnaire d’identification Windows, le Trousseau macOS ou Secret Service
-sous Linux via la commande facultative `secret-tool`. Le port `qtkeychain-qt6` a été évalué.
+sous Linux via libsecret (son portail dans un Flatpak), avec le schéma de `secret-tool`. Le port `qtkeychain-qt6` a été évalué.
 Les coffres natifs suffisent à cette étape, sans installer une deuxième chaîne Qt.

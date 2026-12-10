@@ -8,7 +8,6 @@
 | [ci.yml](../../.github/workflows/ci.yml) | Selects tests for changes on feature branches and validates `dev`. Native jobs cover Windows x64, Ubuntu x64, macOS arm64 and macOS Intel. |
 | [main.yml](../../.github/workflows/main.yml) | Verifies the production snapshot against the tested `dev` commit, then builds and smoke-tests the declared production configurations. |
 | [delivery.yml](../../.github/workflows/delivery.yml) | Prepares downloadable production packages for eligible `dev` and `main` runs. |
-| [linux-distributions.yml](../../.github/workflows/linux-distributions.yml) | Builds system packages for the declared Debian, Fedora and Arch targets. |
 | [release.yml](../../.github/workflows/release.yml) | Builds the declared release matrix and optionally publishes the verified artifacts after approval. |
 
 CI evidence on a feature branch consists of logs and test results. Downloadable

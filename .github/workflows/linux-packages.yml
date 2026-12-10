@@ -1,0 +1,111 @@
+name: Linux packages
+# The Linux packages as users get them (#88): the production build makes and starts the AppImage
+# on Ubuntu 24.04, a copy is started in clean containers of the Red Hat, Debian and Arch families,
+# and the Flatpak is built on the KDE runtime, installed and started. On every push to dev and to
+# the Linux group branch; the release still publishes the AppImage only.
+on:
+  push:
+    branches: [dev, patch_linux_packages]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: linux-packages-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  appimage:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+        with:
+          mode: standalone
+      - name: Build, deploy and start the standalone package and its AppImage
+        shell: bash
+        run: python scripts/github_build.py --action all --profile production --mode standalone --verify-package-only
+      - name: Keep an AppImage of the verified stage for the distribution checks
+        shell: bash
+        run: |
+          stage=$(ls -d dist/.staging/IPR-*-standalone)
+          python - "$stage" <<'PY'
+          import sys
+          sys.path.insert(0, 'scripts')
+          from ci import runtime_environment
+          from linux_appimage import build_appimage
+          build_appimage(sys.argv[1], 'check', 'check', runtime_environment(), 'build-tools/appimage')
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: appimage-check
+          path: check/*.AppImage
+          retention-days: 7
+  distributions:
+    needs: appimage
+    strategy:
+      fail-fast: false
+      matrix:
+        image: ['fedora:43', 'debian:13', 'ubuntu:24.04', 'archlinux:latest']
+    runs-on: ubuntu-24.04
+    container: ${{ matrix.image }}
+    timeout-minutes: 30
+    steps:
+      - name: Desktop libraries a workstation has
+        shell: bash
+        run: |
+          if command -v dnf >/dev/null; then
+            dnf install -y mesa-libGL mesa-libEGL fontconfig dejavu-sans-fonts libxkbcommon dbus-libs
+          elif command -v apt-get >/dev/null; then
+            apt-get update && apt-get install -y --no-install-recommends libgl1 libegl1 fontconfig fonts-dejavu-core libxkbcommon0 libdbus-1-3
+          else
+            pacman -Sy --noconfirm mesa fontconfig ttf-dejavu libxkbcommon dbus
+          fi
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: appimage-check
+      - name: Start IPR from the AppImage
+        shell: bash
+        env:
+          APPIMAGE_EXTRACT_AND_RUN: '1'
+          QT_QPA_PLATFORM: offscreen
+          QT_QUICK_BACKEND: software
+        run: |
+          image=$(ls ./*.AppImage)
+          chmod +x "$image"
+          cd "$(mktemp -d)"
+          "$OLDPWD/$image" --smoke-test 2>&1 | tee smoke.log
+          ! grep -Eiq 'failed to load|is not installed|Type .* unavailable|ReferenceError|Error:' smoke.log
+  flatpak:
+    runs-on: ubuntu-24.04
+    container:
+      # Flathub's builder image with the KDE 6.10 runtime and SDK, pinned by digest.
+      image: ghcr.io/flathub-infra/flatpak-github-actions:kde-6.10@sha256:f8bd34d995b16c9b3d328a0ba4796a74cd3c283d90d5df5195ce60ce8dcabe83
+      options: --privileged
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Build the Flatpak and its single-file bundle
+        shell: bash
+        run: |
+          flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+          flatpak-builder --user --install-deps-from=flathub --disable-rofiles-fuse --force-clean \
+            --repo=repo build packaging/flatpak/fr.drive_photo.IPR.yml
+          flatpak build-bundle repo IPR-check.flatpak fr.drive_photo.IPR
+      - name: Install the Flatpak and start IPR as a user would
+        shell: bash
+        run: |
+          # The container has no machine id, which the session bus of flatpak run needs.
+          [ -s /etc/machine-id ] || tr -d - < /proc/sys/kernel/random/uuid > /etc/machine-id
+          flatpak --user install -y --noninteractive IPR-check.flatpak
+          flatpak --user run --env=QT_QPA_PLATFORM=offscreen --env=QT_QUICK_BACKEND=software \
+            fr.drive_photo.IPR --smoke-test 2>&1 | tee smoke.log
+          ! grep -Eiq 'failed to load|is not installed|Type .* unavailable|ReferenceError|Error:' smoke.log
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: flatpak-check
+          path: IPR-check.flatpak
+          retention-days: 7
