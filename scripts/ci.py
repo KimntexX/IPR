@@ -121,6 +121,13 @@ def runtime_environment(qt_root=None, runtime_dirs=()):
     return env
 
 
+def check_smoke_output(output):
+    """Refuses a start whose output reports a QML or runtime error, else prints it."""
+    if re.search(r'failed to load|is not installed|Type .* unavailable|ReferenceError|Error:', output, re.I):
+        raise RuntimeError('QML/runtime smoke errors: ' + output)
+    print(output, flush=True)
+
+
 def smoke(stage, mode, env):
     if platform.system() == 'Darwin':
         binary = stage / 'appIPR.app/Contents/MacOS/appIPR'
@@ -146,10 +153,7 @@ def smoke(stage, mode, env):
     except subprocess.CalledProcessError as error:
         raise RuntimeError(f'Package startup failed (exit {error.returncode}): '
                            + (error.stdout or '') + (error.stderr or '')) from error
-    output = completed.stdout + completed.stderr
-    if re.search(r'failed to load|is not installed|Type .* unavailable|ReferenceError|Error:', output, re.I):
-        raise RuntimeError('QML/runtime smoke errors: ' + output)
-    print(output, flush=True)
+    check_smoke_output(completed.stdout + completed.stderr)
     return {'startup': 'passed', 'platform': 'offscreen', 'cwd': 'outside repository',
             'developer_search_paths_removed': mode == 'standalone',
             'scope': 'QML startup only, not hardware/GPU/RAW/clean-machine certification'}
@@ -478,11 +482,15 @@ def package(build, output, label, mode, env, runtime_dirs, verify_only=False, ap
                     if k in ('Qt6_DIR', 'LIBRAW_LIBRARY', 'TIFF_LIBRARY_RELEASE', 'CMAKE_CXX_COMPILER')},
                 'files': files}
     (stage / 'package-manifest.json').write_text(json.dumps(manifest, indent=2), encoding='utf8')
-    installer_path = None
+    installer_path = appimage_path = None
     if installer:
         from windows_installer import build_installer
         installer_path = build_installer(stage, output, label, verify_only=verify_only,
                                         exercise_install=os.environ.get('GITHUB_ACTIONS') == 'true')
+    if platform.system() == 'Linux' and mode == 'standalone':
+        from linux_appimage import build_appimage
+        appimage_path = build_appimage(stage, output, label, env, ROOT / 'build-tools/appimage',
+                                       verify_only=verify_only)
     if verify_only:
         print('Packaging verification passed; no downloadable archive created.', flush=True)
         return
@@ -491,6 +499,8 @@ def package(build, output, label, mode, env, runtime_dirs, verify_only=False, ap
     else:
         with tarfile.open(archive, 'w:gz') as stream: stream.add(stage, arcname=name)
     packages = [archive] + ([installer_path] if installer_path else [])
+    if appimage_path:
+        packages.append(appimage_path)
     for path in packages:
         write_checksum(path)
     print('Package:', archive, flush=True)

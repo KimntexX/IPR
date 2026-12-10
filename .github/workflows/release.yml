@@ -96,6 +96,7 @@ jobs:
           path: |
             dist/*.zip
             dist/*-setup.exe
+            dist/*.AppImage
             dist/*.tar.gz
             dist/*.sha256
             dist/release-inventory-*.json
