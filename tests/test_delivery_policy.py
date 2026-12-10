@@ -184,14 +184,12 @@ class DeliveryPolicyTests(unittest.TestCase):
         delivery = load('delivery.yml')
         self.assertNotIn('push', delivery['on'])
         self.assertEqual(delivery['on']['workflow_run']['branches'], ['dev', 'main'])
-        for filename in ('delivery.yml', 'linux-distributions.yml'):
-            workflow = load(filename)
-            self.assertIn('refs/heads/dev', workflow['jobs']['approval']['if'])
-            self.assertIn('refs/heads/main', workflow['jobs']['approval']['if'])
-            job = workflow['jobs']['archives' if filename == 'delivery.yml' else 'distro']
-            self.assertEqual(job['needs'], 'approval')
-            checkout = next(step for step in job['steps'] if step.get('uses', '').startswith('actions/checkout@'))
-            self.assertEqual(checkout['with']['ref'], '${{ needs.approval.outputs.build_sha }}')
+        self.assertIn('refs/heads/dev', delivery['jobs']['approval']['if'])
+        self.assertIn('refs/heads/main', delivery['jobs']['approval']['if'])
+        job = delivery['jobs']['archives']
+        self.assertEqual(job['needs'], 'approval')
+        checkout = next(step for step in job['steps'] if step.get('uses', '').startswith('actions/checkout@'))
+        self.assertEqual(checkout['with']['ref'], '${{ needs.approval.outputs.build_sha }}')
         validation = load('ci.yml')
         verification = validation['jobs']['packaging-check']
         self.assertIn('refs/heads/patch_ci_cd', verification['if'])

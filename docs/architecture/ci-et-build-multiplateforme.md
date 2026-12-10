@@ -12,7 +12,6 @@ Le paquet « système » utilise les bibliothèques installées, sans les embarq
 | `ci.yml` | Push dev/patch_*, PR vers dev, manuel hors main | Tests ciblés sur les branches de groupe ; validation complète de dev |
 | `main.yml` | Push main, PR vers main, manuel sur main | Vérification de la promotion et de la CI dev source, compilation production et smoke selon la liste versionnée, sans tests ni outils d'analyse |
 | `delivery.yml` | CI réussie sur dev/main, ou manuel limité à dev/main | Archives production depuis le SHA dev testé exact ; sur main, deux barrières CI et manifeste de promotion obligatoires |
-| `linux-distributions.yml` | Manuel sur dev/main après les mêmes barrières | Debian 13 `.deb`, Fedora 43 `.rpm`, Arch `.pkg.tar.zst`, bibliothèques système ; profil production sans relancer les tests |
 | `release.yml` | Manuel sur main uniquement | Construction depuis le dev figé, empreintes et provenance, publication facultative des mêmes octets après approbation |
 
 ### Promotion et release — raccordement du 1er novembre 2026
@@ -78,7 +77,8 @@ Windows x64 : MSVC 2022, Qt 6.8.3, vcpkg épinglé au commit du manifeste.
 Linux standalone : Ubuntu 24.04 x64, Qt 6.8.3 ; pas un binaire universel glibc.
 Ubuntu 24.04 ne fournit que Qt 6.4.2 : la CI Linux y compile donc avec le SDK
 Qt 6.8.3 dans les deux modes, et aucune archive système Ubuntu 24.04 n'est produite.
-Les paquets Debian 13, Fedora et Arch utilisent leurs dépôts natifs (Qt ≥ 6.8).
+Il n'y a plus de paquet natif `.deb`, `.rpm` ou Arch (décision du 10 décembre 2026,
+section « Paquets Linux »).
 macOS : runners `macos-15` arm64 et `macos-15-intel` x64 ; Homebrew pour les
 dépendances tierces et Qt système, SDK Qt officiel 6.8.3 pour le standalone.
 `github_build.py` fixe `Qt6_DIR` sur le SDK choisi et les chemins LibRaw/TIFF
@@ -188,6 +188,26 @@ Qt 6.4. Elle est appliquée depuis le 17 octobre (section précédente).
   remplacer. Cela ne rend pas le paquet indépendant de la glibc, des pilotes
   graphiques et des dépendances de la plateforme.
 
+### Paquets Linux — décision du 10 décembre 2026
+
+L'utilisateur veut qu'IPR tourne sur les trois grandes familles : Red Hat
+(Fedora, RHEL), Debian (Debian, Ubuntu, Mint) et Arch (Arch, Manjaro). Retenu :
+
+- **Flatpak**, l'installateur Linux, prévu sur Flathub. Un seul paquet pour
+  les trois familles, installé depuis la logithèque (GNOME Logiciels, Discover,
+  Pamac), avec entrée de menu et mises à jour. Qt vient du runtime KDE, ce
+  qui évite le Qt 6.4 d'Ubuntu 24.04. Le bac à sable doit permettre d'écrire
+  les compagnons `.ipr` à côté des photos et de garder les identifiants des
+  drives dans le coffre du système.
+- **AppImage**, un fichier unique à télécharger depuis le site, sans
+  installation, tiré de l'archive autonome.
+- Les paquets natifs `.deb`, `.rpm` et Arch, jamais publiés, sont **retirés**
+  (workflow, CPack, recette Arch) : trois formats à tenir pour chaque version
+  de distribution, pour une couverture plus étroite.
+
+L'archive autonome Ubuntu 24.04 reste produite jusqu'à ce que l'AppImage la
+remplace.
+
 ### Cibles Linux à qualifier
 
 Instantané documentaire au 15 octobre 2026, pas un engagement sur les versions
@@ -268,11 +288,8 @@ Le wrapper `scripts/package-windows.ps1` appelle ce même moteur, sans implémen
 parallèle. `scripts/github_build.py` ajoute les chemins vcpkg/Homebrew des runners.
 Tous les modes exigent Qt >= 6.8.
 
-Linux natif : `--native deb`, `--native rpm` ou `--native arch`, en mode système,
-sur la distribution cible. Arch produit une recette à partir du commit courant ;
-le workflow la compile sans root avec `makepkg`. Ne pas utiliser cette commande
-sur des sources non commitées. Les archives existantes ne sont jamais écrasées.
-Choisir un nouveau dossier de sortie pour répéter une livraison.
+Les archives existantes ne sont jamais écrasées. Choisir un nouveau dossier
+de sortie pour répéter une livraison.
 
 Dans GitHub, consulter **Actions → CI scoped validation** après le push de la
 branche. Les workflows manuels doivent exister dans la branche par défaut pour
@@ -436,8 +453,8 @@ du compilateur (`InstallRequiredSystemLibraries`), car Windows ne le fournit pas
 une DLL de ce runtime absente de `bin/` ou une version de débogage. Le smoke ne
 le voit pas, car le runtime est déjà dans `System32` sur les postes de build
 (défaut trouvé le 7 décembre 2026 sur une VM Windows 11 neuve : `0xc0000142`). Système : DLL/bibliothèques et modules QML
-doivent être installés dans les versions ABI compatibles. Les paquets natifs
-déclarent les dépendances ; les archives génériques ne les installent pas.
+doivent être installés dans les versions ABI compatibles ; les archives
+génériques ne les installent pas.
 Windows système nécessite le runtime Visual C++ et Qt/LibRaw/TIFF dans
 PATH. macOS système utilise Homebrew de la même architecture.
 
@@ -522,6 +539,3 @@ La signature de distribution reste à organiser.
 - [Qt : déploiement QML CMake](https://doc.qt.io/qt-6.8/qt-generate-deploy-qml-app-script.html).
 - [Qt : dépendances à l'exécution](https://doc.qt.io/qt-6.8/qt-deploy-runtime-dependencies.html).
 - [Qt : imports QML](https://doc.qt.io/qt-6.8/qt-deploy-qml-imports.html).
-- [CMake : CPack Debian](https://cmake.org/cmake/help/latest/cpack_gen/deb.html).
-- [CMake : CPack RPM](https://cmake.org/cmake/help/latest/cpack_gen/rpm.html).
-- [Arch : création de paquets](https://wiki.archlinux.org/title/Creating_packages).
