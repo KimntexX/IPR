@@ -21,6 +21,8 @@ Item {
     property alias exportSelectionAction: exportSelection
     property alias sendPhotoAction: sendPhoto
     property alias sendSelectionAction: sendSelection
+    property alias openFromDriveAction: openFromDrive
+    property alias manageDrivesAction: manageDrives
     property alias duplicateAction: duplicate
     property alias resetAction: reset
     property alias undoAction: undo
@@ -51,6 +53,7 @@ Item {
     readonly property bool photoKeysReady: editor.hasImage && !editor.busy && !blocked && !editingFocus
     signal sendPhotoRequested()
     signal sendSelectionRequested()
+    signal manageDrivesRequested()
     signal openImageRequested()
     signal openFolderRequested()
     signal preferencesRequested()
@@ -111,7 +114,7 @@ Item {
         objectName: "sendPhotoAction"
         readonly property string helpText: qsTr("Prépare un JPEG de la photo ouverte, puis demande où l’envoyer.")
         shortcut: root.keys.sendPhoto || ""
-        text: qsTr("Envoyer vers drive…")
+        text: qsTr("Envoyer vers un drive…")
         enabled: root.exportAvailable && root.photoReady && !root.editor.batchExporting
         onTriggered: root.sendPhotoRequested()
     }
@@ -120,10 +123,26 @@ Item {
         objectName: "sendSelectionAction"
         readonly property string helpText: qsTr("Envoie un JPEG par photo sélectionnée, dans le dossier confirmé.")
         shortcut: root.keys.sendSelection || ""
-        text: qsTr("Envoyer la sélection…")
+        text: qsTr("Envoyer la sélection vers un drive…")
         enabled: root.exportAvailable && root.editor.selectedImageCount > 0 && !root.editor.busy
                  && !root.editor.batchExporting && !root.editor.batchApplying && !root.blocked
         onTriggered: root.sendSelectionRequested()
+    }
+    // Opening a photo stored on a drive is not offered yet: the command shows where it will be.
+    Action {
+        id: openFromDrive
+        objectName: "openFromDriveAction"
+        readonly property string helpText: qsTr("Ouvrira une photo stockée sur un drive connecté. Pas encore disponible.")
+        text: qsTr("Ouvrir depuis un drive…")
+        enabled: false
+    }
+    Action {
+        id: manageDrives
+        objectName: "manageDrivesAction"
+        readonly property string helpText: qsTr("Connecte, remplace ou retire les comptes des drives utilisés par IPR.")
+        text: qsTr("Gérer les drives…")
+        enabled: root.exportAvailable && !root.blocked
+        onTriggered: root.manageDrivesRequested()
     }
     Action {
         id: duplicate

@@ -1221,6 +1221,58 @@ int main(int argc, char **argv)
                    "context send opens a preview with the connected drive and the clicked filename")) return 1;
         QMetaObject::invokeMethod(driveDialog, "close");
         QCoreApplication::processEvents();
+
+        // The drives live in Edit > Drives: opening from a drive (not yet offered, always greyed),
+        // sending, then the accounts of every drive.
+        QObject *drivesMenu = root->findChild<QObject *>("drivesMenu");
+        QObject *actions = root->findChild<QObject *>("applicationActions");
+        const auto action = [&](const char *name) { return actions->property(name).value<QObject *>(); };
+        if (!check(drivesMenu && drivesMenu->property("count").toInt() == 6,
+                   "the Drives submenu holds its import, export and accounts entries")) return 1;
+        QObject *openFromDrive = action("openFromDriveAction");
+        if (!check(openFromDrive && !openFromDrive->property("enabled").toBool() &&
+                   openFromDrive->property("text").toString() == QStringLiteral("Ouvrir depuis un drive…"),
+                   "opening from a drive is shown, greyed")) return 1;
+        QObject *manageDrives = action("manageDrivesAction");
+        if (!check(manageDrives && manageDrives->property("enabled").toBool(), "the drives can be managed")) return 1;
+        QMetaObject::invokeMethod(manageDrives, "trigger");
+        QCoreApplication::processEvents();
+        QObject *accountsDialog = root->findChild<QObject *>("exportAccountsDialog");
+        if (!check(accountsDialog && accountsDialog->property("visible").toBool(),
+                   "managing the drives opens their accounts")) return 1;
+        QObject *addDrive = accountsDialog->findChild<QObject *>("addDriveButton");
+        QObject *addForm = accountsDialog->findChild<QObject *>("addDriveForm");
+        if (!check(addDrive && addForm && addDrive->property("visible").toBool() && !addForm->property("visible").toBool(),
+                   "with a drive connected, another one is added with a button")) return 1;
+        if (!check(captureReview(window, "drives-dialog"), "drives dialog capture should save")) return 1;
+        QMetaObject::invokeMethod(addDrive, "clicked");
+        QCoreApplication::processEvents();
+        if (!check(addForm->property("visible").toBool() && !addDrive->property("visible").toBool(),
+                   "the button opens the form to connect a drive")) return 1;
+        if (!check(accountsDialog->findChild<QObject *>("driveAddress")->property("text").toString().isEmpty(),
+                   "the form proposes no address")) return 1;
+        if (!check(captureReview(window, "drives-dialog-add"), "drive form capture should save")) return 1;
+        QMetaObject::invokeMethod(accountsDialog->findChild<QObject *>("cancelAddDrive"), "clicked");
+        QCoreApplication::processEvents();
+        if (!check(!addForm->property("visible").toBool() && addDrive->property("visible").toBool(),
+                   "cancelling closes the form")) return 1;
+        if (!check(!openFromDrive->property("enabled").toBool(), "opening from a drive stays greyed")) return 1;
+        QMetaObject::invokeMethod(accountsDialog, "close");
+        QCoreApplication::processEvents();
+        if (!qEnvironmentVariableIsEmpty("IPR_UI_CAPTURE_DIRECTORY")) {
+            QObject *editMenu = root->findChild<QObject *>("editMenu");
+            editMenu->setProperty("x", 80);
+            editMenu->setProperty("y", 30);
+            QMetaObject::invokeMethod(editMenu, "open");
+            QCoreApplication::processEvents();
+            drivesMenu->setProperty("x", 80 + editMenu->property("width").toReal() - 4);
+            drivesMenu->setProperty("y", 30 + 8 * 32);
+            QMetaObject::invokeMethod(drivesMenu, "open");
+            if (!check(captureReview(window, "drives-menu"), "drives menu capture should save")) return 1;
+            QMetaObject::invokeMethod(drivesMenu, "close");
+            QMetaObject::invokeMethod(editMenu, "close");
+            QCoreApplication::processEvents();
+        }
         viewport->forceActiveFocus();
         shortcut(Qt::Key_F10, Qt::ShiftModifier, "");
         if (!check(photoMenu->property("visible").toBool() && photoMenu->property("currentPhoto").toBool(),

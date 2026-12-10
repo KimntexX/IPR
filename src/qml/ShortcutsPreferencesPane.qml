@@ -22,8 +22,6 @@ ColumnLayout {
             { id: "save", label: qsTr("Enregistrer les réglages") },
             { id: "export", label: qsTr("Exporter…") },
             { id: "exportSelection", label: qsTr("Exporter la sélection…") },
-            { id: "sendPhoto", label: qsTr("Envoyer vers drive…") },
-            { id: "sendSelection", label: qsTr("Envoyer la sélection…") },
             { id: "duplicate", label: qsTr("Dupliquer le fichier et ses réglages") },
             { id: "quit", label: qsTr("Quitter") } ] },
         { title: qsTr("Édition"), commands: [
@@ -32,7 +30,9 @@ ColumnLayout {
             { id: "copySettings", label: qsTr("Copier les paramètres") },
             { id: "pasteSettings", label: qsTr("Coller les paramètres") },
             { id: "applyToSelection", label: qsTr("Appliquer les réglages à la sélection") },
-            { id: "resetEdits", label: qsTr("Réinitialiser les retouches…") } ] },
+            { id: "resetEdits", label: qsTr("Réinitialiser les retouches…") },
+            { id: "sendPhoto", label: qsTr("Envoyer vers un drive…") },
+            { id: "sendSelection", label: qsTr("Envoyer la sélection vers un drive…") } ] },
         { title: qsTr("Photo"), commands: [
             { id: "previousImage", label: qsTr("Photo précédente") },
             { id: "nextImage", label: qsTr("Photo suivante") },
