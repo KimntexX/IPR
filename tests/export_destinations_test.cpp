@@ -28,7 +28,7 @@ namespace {
 const QString gallery = QStringLiteral("3e4c40e7-c339-41c5-8929-bcede9fc1051");
 const QString otherGallery = QStringLiteral("b951273a-ef61-4ea6-81d1-a80733be68a4");
 const QString readOnlyGallery = QStringLiteral("801eb95c-6ba4-46da-80bf-a5e543ddbaf0");
-const QUuid folder(gallery);
+const QString folder(gallery);
 const QByteArray token = QByteArray("dpa_") + QByteArray(43, 'A'); // Synthetic fixture.
 const QByteArray readToken = QByteArray("dpa_") + QByteArray(43, 'B');
 
@@ -232,6 +232,14 @@ bool protocol()
     ok &= check(!IprProtocol::readSession(input), "missing token claims are rejected");
     ok &= check(!RemoteService::parse(R"({"id":"../x","name":"Unsafe","base_url":"https://example.test","protocol":"ipr-v1","auth":"token"})"),
                 "unsafe service ID is rejected");
+    const auto known = RemoteService::parse(R"({"id":"known","name":"Known","base_url":"https://example.test","protocol":"ipr-v1","auth":"token"})");
+    ok &= check(known && known->protocol == RemoteService::Protocol::IprV1 && known->auth == RemoteService::Auth::Token
+                    && RemoteService::protocolName(known->protocol) == QStringLiteral("ipr-v1")
+                    && RemoteService::authName(known->auth) == QStringLiteral("token"),
+                "protocol and authentication are read and named back");
+    ok &= check(!RemoteService::parse(R"({"id":"webdav","name":"Later","base_url":"https://example.test","protocol":"webdav","auth":"token"})")
+                    && !RemoteService::parse(R"({"id":"oauth","name":"Later","base_url":"https://example.test","protocol":"ipr-v1","auth":"oauth2"})"),
+                "a protocol or authentication IPR lacks is rejected");
     ok &= check(!RemoteService::fromAddress(QStringLiteral("http://127.0.0.1")), "HTTP is rejected in production");
     const auto base = QUrl(QStringLiteral("https://example.test/api/v1/"));
     const auto definitions = IprProtocol::readFolders(folders(), base);
@@ -292,13 +300,15 @@ bool transport()
     QTemporaryDir temporary;
     const auto path = temporary.filePath(QStringLiteral("test-été.jpg"));
     makeImage(path);
-    const auto send = [&](const QUuid &id, auto progress = ExportDestination::Progress{}) {
+    const auto send = [&](const QString &id, auto progress = ExportDestination::Progress{}) {
         return receive<qint64>(client, [&](auto done) {
             client.send(id, path, std::make_shared<std::atomic_bool>(false), progress, std::move(done));
         });
     };
-    ok &= check(send(QUuid(readOnlyGallery), ExportDestination::Progress{}).second == QStringLiteral("folder_forbidden"),
+    ok &= check(send(readOnlyGallery, ExportDestination::Progress{}).second == QStringLiteral("folder_forbidden"),
                 "read-only folder rejected before transport");
+    ok &= check(send(QStringLiteral("not-a-folder"), ExportDestination::Progress{}).second == QStringLiteral("folder_forbidden"),
+                "malformed folder ID rejected before transport");
     ok &= check(send(folder, ExportDestination::Progress{}).second == QStringLiteral("file_too_large") && server.posts == 0,
                 "large file rejected before transport");
     server.limit = 65536;

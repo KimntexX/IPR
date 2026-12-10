@@ -38,7 +38,8 @@ dans le répertoire de configuration d’IPR. Les limites viennent de l’appel 
 Les fichiers de service contiennent seulement la configuration publique.
 
 Un nouveau protocole implémente `ExportDestination::Client` et expose un compte, ses
-dossiers inscriptibles et l’envoi d’un JPEG avec progression et annulation. Le module
+dossiers inscriptibles et l’envoi d’un JPEG avec progression et annulation. Les étapes
+d’ajout sont dans [Drives et sources](drives-et-sources.md). Le module
 `IprDestination` fournit l’implémentation IPR v1 et le test `exportDestinationsTests`
 programme le faux serveur. Le contrôleur d’envoi cadence les exports, et `ImageEditor`
 renvoie seulement le résultat de la photo ou d’un membre de la sélection.

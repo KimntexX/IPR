@@ -1,4 +1,4 @@
-<!-- translation-source: docs/user/README.md; sha256: 6b640fb936af245778124f80025f17b18d119d1d5e280648484edee752ed5f24 -->
+<!-- translation-source: docs/user/README.md; sha256: 37be47752ee4468e8cef6176aa31b44486a7c385a0d35b79620f1c29acf02071 -->
 *[Français](README.md) | [English](README_en.md)*
 
 # IPR user guide
@@ -11,9 +11,14 @@ of the [technical documentation](../technical/latex/README_en.md).
 **Source-checked state on 31 October 2026:** copy/paste, manual saving and
 `Ctrl+click` are connected in `dev`, as are batch application and export.
 Physical duplication with `Ctrl+D` remains unavailable in this reference;
-`Ctrl+S` works, as do `Ctrl+Z`, `Ctrl+Shift+Z` and `Ctrl+Y` for the history. Noise has a master control and advanced controls, with an
-experimental signed-RAW checkbox. This review is not a new photographic
-validation. See the [UI status](../architecture/suivi-raccordements-ihm.md)
+`Ctrl+S` works, as do `Ctrl+Z`, `Ctrl+Shift+Z` and `Ctrl+Y` for the history.
+Noise has a master control and advanced controls. This review is not a new
+photographic validation.
+
+**Additions up to 10 December 2026:** the signed-RAW checkbox is gone, IPR
+chooses the development by itself (Noise chapter); holding the click on an
+adjustment's name shows the photo without it (keyboard reference);
+**Edit → Drives** sends photos to a drive (Export chapter). See the [UI status](../architecture/suivi-raccordements-ihm.md)
 and [beta roadmap](../architecture/roadmap-beta.md).
 
 - [French LaTeX root](latex/ipr-livre-utilisateur.tex).

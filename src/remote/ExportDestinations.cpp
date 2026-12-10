@@ -15,6 +15,7 @@
 #include <QTimer>
 
 #include <algorithm>
+#include <map>
 #include <utility>
 
 namespace {
@@ -91,8 +92,6 @@ public:
 
     void start()
     {
-        m_client = m_loopbackTimeout > 0 ? new IprDestination(IprDestination::LoopbackForTests{m_loopbackTimeout}, this)
-                                         : new IprDestination(this);
         QSettings settings(m_path, QSettings::IniFormat);
         const auto entries = QJsonDocument::fromJson(settings.value(QStringLiteral("accounts")).toByteArray()).array();
         for (const auto &value : entries) {
@@ -117,8 +116,9 @@ public:
 
     void add(RemoteService::Definition service, QByteArray token)
     {
-        m_client->configure(service.base, token);
-        m_client->account([this, service, token](const auto &account, const QString &error) {
+        auto &drive = client(service.protocol);
+        drive.configure(service.base, token);
+        drive.account([this, service, token](const auto &account, const QString &error) {
             if (!error.isEmpty()) {
                 configured(error);
                 return;
@@ -147,7 +147,7 @@ public:
             return;
         }
         if (m_active == key) {
-            m_client->configure({}, {});
+            client(entry.service.protocol).configure({}, {});
             m_active.clear();
         }
         m_entries.remove(key);
@@ -163,7 +163,7 @@ public:
         m_revision = revision;
         m_active.clear();
         // Cancel a request queued for the previous account before reading a possibly locked vault.
-        m_client->abort();
+        abort();
         auto it = m_entries.find(key);
         if (it == m_entries.end()) {
             loaded({}, {}, QStringLiteral("needs_token"));
@@ -176,8 +176,9 @@ public:
             return;
         }
 
-        m_client->configure(it->service.base, it->token);
-        m_client->account([this, key, revision](const auto &account, QString error) {
+        auto &drive = client(it->service.protocol);
+        drive.configure(it->service.base, it->token);
+        drive.account([this, &drive, key, revision](const auto &account, QString error) {
             if (m_revision != revision)
                 return;
             if (error.isEmpty() && account.userId != m_entries.value(key).id)
@@ -191,14 +192,14 @@ public:
             save();
             publishAccounts();
             m_active = key;
-            m_client->folders([this, key, revision](const auto &folders, const QString &error) {
+            drive.folders([this, key, revision](const auto &folders, const QString &error) {
                 if (m_revision != revision)
                     return;
                 QVariantList choices;
                 const auto token = m_entries.value(key).token;
                 for (const auto &folder : folders) {
                     choices.append(QVariantMap{
-                        {QStringLiteral("id"), folder.id.toString(QUuid::WithoutBraces)},
+                        {QStringLiteral("id"), folder.id},
                         {QStringLiteral("label"), safeLabel(folder.owner.isEmpty() ? folder.name
                                              : folder.name + QStringLiteral(" · ") + folder.owner, token)},
                         {QStringLiteral("owner"), safeLabel(folder.owner, token)},
@@ -219,10 +220,10 @@ public:
         }
     }
 
-    void upload(const QUuid &folder, const QString &path, std::shared_ptr<QTemporaryDir> directory,
+    void upload(const QString &folder, const QString &path, std::shared_ptr<QTemporaryDir> directory,
                 const ExportDestination::CancelFlag &cancel)
     {
-        m_client->send(folder, path, cancel, [this](qint64 sent, qint64 total) {
+        client(m_entries.value(m_active).service.protocol).send(folder, path, cancel, [this](qint64 sent, qint64 total) {
             if (total > 0) {
                 const double progress = std::clamp(double(sent) / total, 0.0, 1.0);
                 post([progress](ExportDestinations &ui) {
@@ -238,7 +239,11 @@ public:
         });
     }
 
-    void abort() { m_client->abort(); }
+    void abort()
+    {
+        for (const auto &[protocol, drive] : m_clients)
+            drive->abort();
+    }
 
 private:
     void post(std::function<void(ExportDestinations &)> operation)
@@ -303,8 +308,8 @@ private:
         for (const auto &entry : std::as_const(m_entries)) {
             rows.append(QJsonObject{
                 {QStringLiteral("id"), entry.service.id}, {QStringLiteral("name"), entry.service.name},
-                {QStringLiteral("protocol"), QStringLiteral("ipr-v1")},
-                {QStringLiteral("auth"), QStringLiteral("token")},
+                {QStringLiteral("protocol"), RemoteService::protocolName(entry.service.protocol)},
+                {QStringLiteral("auth"), RemoteService::authName(entry.service.auth)},
                 {QStringLiteral("base_url"), entry.service.base.toString(QUrl::FullyEncoded)},
                 {QStringLiteral("user_id"), entry.id}, {QStringLiteral("user_name"), entry.name},
                 {QStringLiteral("persisted"), entry.persisted},
@@ -318,7 +323,23 @@ private:
     const QString m_path;
     CredentialStore::Vault m_vault;
     const int m_loopbackTimeout;
-    ExportDestination::Client *m_client = nullptr;
+    // The client of a protocol, made for the first account that uses it, owned by this worker.
+    ExportDestination::Client &client(RemoteService::Protocol protocol)
+    {
+        ExportDestination::Client *&slot = m_clients[protocol];
+        if (!slot) {
+            switch (protocol) {
+            case RemoteService::Protocol::IprV1:
+                slot = m_loopbackTimeout > 0
+                    ? new IprDestination(IprDestination::LoopbackForTests{m_loopbackTimeout}, this)
+                    : new IprDestination(this);
+                break;
+            }
+        }
+        return *slot;
+    }
+
+    std::map<RemoteService::Protocol, ExportDestination::Client *> m_clients;
     QMap<QString, AccountEntry> m_entries;
     QString m_active;
     quint64 m_revision = 0;
@@ -543,9 +564,9 @@ void ExportDestinations::sendSelected()
     for (const auto &row : std::as_const(m_folders)) {
         const auto details = row.toMap();
         const auto key = details.value(QStringLiteral("id")).toString();
-        if (!m_selectedFolders.contains(key) || QUuid(key).isNull())
+        if (key.isEmpty() || !m_selectedFolders.contains(key))
             continue;
-        m_targets.append({QUuid(key), details.value(QStringLiteral("label")).toString()});
+        m_targets.append({key, details.value(QStringLiteral("label")).toString()});
         if (!details.value(QStringLiteral("webUrl")).toUrl().isEmpty())
             m_folderLinks.append(details);
     }

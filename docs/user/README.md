@@ -12,9 +12,13 @@ sauvegarde manuelle et `Ctrl+clic` sont raccordés dans `dev`, ainsi que
 l'application et l'export par lot. La duplication physique `Ctrl+D` reste
 indisponible dans cette référence ; `Ctrl+S` est fonctionnel, de même que
 `Ctrl+Z`, `Ctrl+Maj+Z` et `Ctrl+Y` pour l'historique. Le panneau Bruit
-expose une commande globale et ses contrôles avancés, avec une case expérimentale
-pour le signal RAW signé. Cette relecture n'est pas une nouvelle validation
-photographique. Voir le [bilan IHM](../architecture/suivi-raccordements-ihm.md)
+expose une commande globale et ses contrôles avancés. Cette relecture n'est pas
+une nouvelle validation photographique.
+
+**Compléments jusqu'au 10 décembre 2026 :** la case du signal RAW signé a
+disparu, IPR choisit seul le développement (chapitre Bruit) ; maintenir le clic
+sur le nom d'un réglage montre la photo sans lui (aide-mémoire clavier) ;
+**Édition → Drives** envoie des photos vers un drive (chapitre Export). Voir le [bilan IHM](../architecture/suivi-raccordements-ihm.md)
 et la [feuille de route bêta](../architecture/roadmap-beta.md).
 
 - [Source principale LaTeX](latex/ipr-livre-utilisateur.tex).

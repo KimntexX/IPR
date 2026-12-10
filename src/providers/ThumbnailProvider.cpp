@@ -1,6 +1,7 @@
 #include "ThumbnailProvider.h"
 
 #include "RawDecoder.h"
+#include "StorageLocation.h"
 
 #include <QCoreApplication>
 #include <QFileInfo>
@@ -147,6 +148,9 @@ QImage ThumbnailProvider::produce(const QString &fileName, const QSize &size)
 
 QImage ThumbnailProvider::loadThumbnail(const QString &fileName, const QSize &size)
 {
+    // A file kept online by a drive's client is not downloaded to draw its thumbnail.
+    if (StorageLocation::keptOnline(fileName))
+        return {};
     const QString extension = QFileInfo(fileName).suffix().toLower();
     QImage thumbnail;
     if (RawDecoder::supportedExtensions().contains(extension)) {

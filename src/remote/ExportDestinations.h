@@ -110,7 +110,7 @@ private:
     QStringList m_photoNames;
     QStringList m_selectedFolders;
     struct Destination {
-        QUuid id;
+        QString id;
         QString label;
     };
     QList<Destination> m_targets;

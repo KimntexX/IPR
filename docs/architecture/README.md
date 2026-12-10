@@ -36,6 +36,8 @@ Cette zone contient les documents de référence qui décrivent les composants, 
 - [Empilement et panorama](empilement-et-panorama.md) : plan multi-images, ancre utilisateur, alignement ciel/sol, recadrage automatique et dossier tampon disque ; non implémenté.
 - [Arborescence des sources](../../src/README.md) : domaines C++/QML et bibliothèque interne `iprEngine`.
 - [Préférences de l’interface](ui-preferences.md) : INI utilisateur, géométrie, sections, couleurs et schéma extensible.
+- [Envoi avec le protocole IPR v1](protocole-ipr-v1.md) : requêtes, jeton, coffre du système et envoi d’un JPEG vers drive-photo.
+- [Drives, dossiers synchronisés et partages réseau](drives-et-sources.md) : fichiers restés en ligne, protocoles et authentifications déclarés, ajout d’un service.
 - [Build Windows autonome](build-windows-standalone.md) : configuration portable, dépendances et restrictions sur les profils tiers.
 - [Mesures et courbes](../validation/metrics/README.md) : provenance des CSV et limites de comparaison.
 

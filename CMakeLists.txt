@@ -52,6 +52,7 @@ set(IPR_INCLUDE_DIRECTORIES
     "${IPR_SOURCE_ROOT}/providers"
     "${IPR_SOURCE_ROOT}/raw"
     "${IPR_SOURCE_ROOT}/remote"
+    "${IPR_SOURCE_ROOT}/storage"
     "${IPR_SOURCE_ROOT}/stack"
     "${IPR_SOURCE_ROOT}/hdr"
     "${IPR_SOURCE_ROOT}/detect"
@@ -67,6 +68,8 @@ set(IPR_ENGINE_SOURCES
     src/remote/IprDestination.cpp
     src/remote/IprProtocol.cpp
     src/remote/RemoteService.cpp
+    src/storage/StorageLocation.h
+    src/storage/StorageLocation.cpp
     src/app/ApplicationInfo.h
     src/app/ApplicationInfo.cpp
     src/app/Language.h
@@ -1047,6 +1050,9 @@ if(BUILD_TESTING)
     # Paced by the controller's 500 ms sampling; macOS runners coalesce timers.
     set_tests_properties(imageCacheControllerTests PROPERTIES LABELS "unit;cache;memory;thread" TIMEOUT 60)
     ipr_add_test(thumbnailProviderTests tests/thumbnail_provider_test.cpp)
+    ipr_add_test(storageLocationTests tests/storage_location_test.cpp)
+    set_tests_properties(storageLocationTests PROPERTIES LABELS "unit;storage;thumbnail" TIMEOUT 20
+        ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
     set_tests_properties(thumbnailProviderTests PROPERTIES LABELS "unit;thumbnail;thread" TIMEOUT 20)
     set_tests_properties(preparedProfileCacheTests PROPERTIES LABELS "unit;profiles;cache" TIMEOUT 30)
     set_tests_properties(colorPipelineTests PROPERTIES LABELS "unit;pipeline")

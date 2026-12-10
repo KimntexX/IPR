@@ -1,5 +1,6 @@
 #include "Prefetcher.h"
 
+#include "StorageLocation.h"
 #include "TaskRunner.h"
 
 #include <atomic>
@@ -21,8 +22,12 @@ void Prefetcher::plan(const QStringList &files, const QString &current)
     const int index = int(files.indexOf(current));
     if (index < 0) return;
     m_queue.clear();
-    if (index + 1 < files.size()) m_queue.append(files[index + 1]);
-    if (index > 0) m_queue.append(files[index - 1]);
+    // A neighbour kept online in a synced folder is not downloaded before the user opens it.
+    const auto plan = [this](const QString &file) {
+        if (!StorageLocation::keptOnline(file)) m_queue.append(file);
+    };
+    if (index + 1 < files.size()) plan(files[index + 1]);
+    if (index > 0) plan(files[index - 1]);
     if (!m_queue.isEmpty()) m_timer.start();
 }
 
