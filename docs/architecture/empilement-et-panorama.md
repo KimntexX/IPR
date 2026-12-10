@@ -62,8 +62,9 @@ Recadrage proposé / nouvelle image éditable / export explicite
 - Géométrie estimée sur des proxies, raffinée au besoin à pleine définition ;
   composer autant que possible les déformations pour limiter les rééchantillonnages.
 
-Les modules d'OpenCV peuvent servir de référence ou d'adaptateur expérimental,
-pas de contrat public du nouveau moteur : préserver la
+OpenCV n'est plus une dépendance depuis `v0.7.128-beta` : l'empilement et le
+panorama passent par la couche image d'IPR. Ses modules d'assemblage restent
+une référence documentaire, ni contrat ni adaptateur ; voir la
 [roadmap d'indépendance de la couche image](roadmap-couche-image-sans-opencv.md).
 Auditer les types acceptés par chaque brique ; aucun passage entier8 bits ne
 doit être imposé aux pixels de fusion sous prétexte que le proxy géométrique

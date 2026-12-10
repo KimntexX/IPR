@@ -129,6 +129,60 @@ void fractionalImpulse()
     check(std::abs(at(single, 0, 0) - 361.0f / 1024.0f) < 1e-6f, "cubic perspective half-pixel impulse");
 }
 
+// Lanczos reads its positions at a 1/32 of a pixel, rounded to the nearest, ties to even: halfway
+// between two steps, it reads the even one. Not a number, or far beyond, reads beyond the image.
+void lanczosPositionsAreRoundedToEven()
+{
+    std::mt19937 random(11);
+    std::uniform_real_distribution<float> uniform(0.0f, 1.0f);
+    const Image image = filled({24, 20}, 3, [&](int, int, int) { return uniform(random); });
+    const float step = 1.0f / 32.0f;
+    // Each pair: the position read, and the step it must give.
+    const float read[][2] = {{8.0f + 1.5f * step, 8.0f + 2.0f * step},   // tie, to the even step 2
+                             {8.0f + 2.5f * step, 8.0f + 2.0f * step},   // tie, to the even step 2
+                             {8.0f + 0.5f * step, 8.0f},                  // tie, to the even step 0
+                             {8.0f + 2.6f * step, 8.0f + 3.0f * step},   // nearest
+                             {-0.5f * step, 0.0f},                        // a tie below zero, to zero
+                             {-1.5f * step, -2.0f * step}};               // to the even step -2
+    const int count = int(sizeof(read) / sizeof(read[0]));
+    const auto sampled = [&](int column) {
+        return filled({count, 1}, 1, [&](int x, int, int) { return read[x][column]; });
+    };
+    const Image mapY = filled({count, 1}, 1, [](int, int, int) { return 6.0f + 3.5f / 32.0f; });
+    Image got = Image::create({count, 1}, Depth::F32, 3), wanted = Image::create({count, 1}, Depth::F32, 3);
+    remapInto(image, got, sampled(0), mapY, Resampling::Lanczos4, Outside::LastPixel);
+    remapInto(image, wanted, sampled(1), mapY, Resampling::Lanczos4, Outside::LastPixel);
+    for (int x = 0; x < count; ++x)
+        for (int c = 0; c < 3; ++c)
+            check(at(got, x, 0, c) == at(wanted, x, 0, c), "a map position rounded to the nearest 1/32, ties to even");
+
+    // The same rounding for a perspective position: a shift of 2.5/32 reads the step 2/32.
+    Image shifted = Image::create({8, 6}, Depth::F32, 3), even = Image::create({8, 6}, Depth::F32, 3);
+    warpPerspectiveInto(image, shifted, translation(4.0 + 2.5 / 32.0, 5.0), Resampling::Lanczos4, Outside::LastPixel);
+    warpPerspectiveInto(image, even, translation(4.0 + 2.0 / 32.0, 5.0), Resampling::Lanczos4, Outside::LastPixel);
+    for (int y = 0; y < 6; ++y)
+        for (int v = 0; v < 8 * 3; ++v)
+            check(shifted.row<float>(y)[v] == even.row<float>(y)[v], "a perspective position rounded to even");
+
+    // Not a number reads beyond: zero there, or the last pixel. So does a position beyond any int.
+    const Image beyond = filled({3, 1}, 1, [](int x, int, int) {
+        return x == 0 ? std::nanf("") : x == 1 ? 1e30f : -1e30f;
+    });
+    const Image row = filled({3, 1}, 1, [](int, int, int) { return 5.0f; });
+    Image out = Image::create({3, 1}, Depth::F32, 3);
+    remapInto(image, out, beyond, row, Resampling::Lanczos4, Outside::Zero);
+    for (int x = 0; x < 3; ++x)
+        check(at(out, x, 0, 0) == 0.0f, "Lanczos reads zero beyond the image");
+    remapInto(image, out, beyond, row, Resampling::Lanczos4, Outside::LastPixel);
+    check(at(out, 1, 0, 2) == at(image, 23, 5, 2) && at(out, 2, 0, 2) == at(image, 0, 5, 2),
+          "Lanczos reads the last pixel far beyond the image");
+    Matrix33d away = translation(0.0, 0.0);
+    away(2, 2) = 0.0; // every point sent to infinity reads at the origin
+    Image origin = Image::create({2, 2}, Depth::F32, 3);
+    warpPerspectiveInto(image, origin, away, Resampling::Lanczos4, Outside::LastPixel);
+    check(origin.row<float>(1)[3 + 1] == at(image, 0, 0, 1), "a point at infinity reads at the origin");
+}
+
 double interpolationWeight(double distance, Resampling kernel)
 {
     const double r = std::abs(distance);
@@ -237,6 +291,7 @@ int main()
         aFlatImageStaysFlatInside();
         betweenAndBeyond();
         fractionalImpulse();
+        lanczosPositionsAreRoundedToEven();
         projectiveOracle();
         threadsDoNotChangeTheResult();
         refusals();
