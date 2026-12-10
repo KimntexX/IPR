@@ -30,8 +30,8 @@ boîtiers, puis triés entre bloquant et confort (section 4).
 | Sujet | Disponible aujourd'hui | Travail restant pour la stable |
 | --- | --- | --- |
 | Téléchargement public et mises à jour | Releases GitHub, archives et empreintes produites par la chaîne de publication | Site FR/EN sur le Raspberry Pi à `ipr.drive-photo.fr`, liens et empreintes vérifiés, contrôle de mise à jour désactivable et formulaire de contribution volontaire. [#35](https://github.com/KimntexX/IPR/issues/35) · [#36](https://github.com/KimntexX/IPR/issues/36) |
-| Installation Windows | Installateur Inno Setup par utilisateur dans la CI, avec procédure de vérification du cycle de vie. ZIP autonome disponible. | Signature Authenticode d'un éditeur vérifié, contrôle après téléchargement sur Windows vierge, essais de mise à niveau et vérification des modèles livrés. Étudier en parallèle un paquet Microsoft Store si l'installation sans avertissement SmartScreen dès le premier téléchargement est requise. [#33](https://github.com/KimntexX/IPR/issues/33) |
-| Compatibilité Linux et macOS | Standalone Linux ciblant Ubuntu 24.04 selon la documentation du paquet. Travail de déploiement macOS ouvert. | Périmètre exact par distribution et architecture, essai sur machine propre, validation du paquet macOS et signature/notarisation pour sa publication. [Paquets](../../packaging/README.md) · [#20](https://github.com/KimntexX/IPR/issues/20) |
+| Installation Windows | Installateur Inno Setup par utilisateur dans la CI, avec procédure de vérification du cycle de vie. ZIP autonome disponible. Installation et premier lancement réussis sur une machine virtuelle Windows vierge le 10 décembre 2026. | Signature Authenticode d'un éditeur vérifié, mise à niveau depuis une version précédente, désinstallation, compte standard et chemin avec accents, vérification des modèles livrés. Étudier en parallèle un paquet Microsoft Store si l'installation sans avertissement SmartScreen dès le premier téléchargement est requise. [#33](https://github.com/KimntexX/IPR/issues/33) |
+| Compatibilité Linux et macOS | Linux (décision du 10 décembre 2026, `patch_linux_packages`) : Flatpak et AppImage, les paquets natifs .deb, .rpm et Arch sont retirés. L'AppImage démarre dans les conteneurs Fedora 43, Debian 13, Ubuntu 24.04 et Arch ; le Flatpak se construit sur le runtime KDE 6.10. macOS (`patch_macos_package`) : deux corrections du déploiement en essai ; le site présente une archive macOS comme expérimentale dès qu'une release en porte une. | Linux : démarrage du Flatpak installé, essai sur un vrai bureau de chaque famille, publication du Flatpak avec la release, puis Flathub. macOS : paquets verts en CI, essai sur un Mac, signature et notarisation Apple pour sortir de l'expérimental. [Paquets](../../packaging/README.md) · [#88](https://github.com/KimntexX/IPR/issues/88) · [#20](https://github.com/KimntexX/IPR/issues/20) |
 | Bruit des boîtiers | Catalogue livré pour le R6 Mark III, estimateur à partir d'une photo compatible et indication « estimée » pour le parcours neuronal. Le script `build_noise_laws.py` convertit un banc de mesures déjà calculé. | Assistant local de prise de vues et qualification, loi réutilisable par boîtier et mode RAW, seuils de refus, deuxième boîtier CR2 qualifié, consommateur déclaré pour chaque débruiteur. [#32](https://github.com/KimntexX/IPR/issues/32) · [#34](https://github.com/KimntexX/IPR/issues/34) · [#35](https://github.com/KimntexX/IPR/issues/35) |
 | Profils couleur et optiques | Calibration RAW et moteur DCP/LCP. Profils couleur Adobe lus localement dans la bêta. | Profils IPR mesurés sur mire pour les boîtiers retenus, parcours utilisateur de création, validation sur scènes réservées et décision de distribution des corrections optiques. [#26](https://github.com/KimntexX/IPR/issues/26) · [#38](https://github.com/KimntexX/IPR/issues/38) · [#39](https://github.com/KimntexX/IPR/issues/39) |
 | Documentation, interface et support | Manuels, documentation technique et matrice de validation. | Interface FR/EN, sélecteur de langue, messages d'erreur et mémos d'aide traduits, manuels synchronisés avec le build livré et procédure de diagnostic partageable à la demande. [#17](https://github.com/KimntexX/IPR/issues/17) · [#37](https://github.com/KimntexX/IPR/issues/37) |
@@ -39,10 +39,13 @@ boîtiers, puis triés entre bloquant et confort (section 4).
 
 ## 2. Périmètre proposé pour la première stable
 
-- **Windows x64 en priorité**, avec installateur et ZIP portable. Maintenir
-  Linux dans la première stable si son paquet passe la recette sur la cible
-  annoncée. Décider séparément pour macOS Apple Silicon et Intel, selon les
-  preuves disponibles et la capacité à tenir le support.
+- **Un installateur par famille de systèmes si possible** (souhait de
+  l'utilisateur du 10 décembre 2026). Windows x64 en priorité, avec
+  installateur et ZIP portable. Linux : Flatpak pour les familles Red Hat,
+  Debian/Ubuntu et Arch/Manjaro, AppImage en complément (glibc 2.39 ou plus
+  récente), [#88](https://github.com/KimntexX/IPR/issues/88). macOS Apple Silicon et Intel : archive proposée comme
+  expérimentale sur le site tant qu'aucun essai sur un Mac ni signature
+  Apple ne l'a validée, [#20](https://github.com/KimntexX/IPR/issues/20).
 - **Valider tous les panneaux livrés sur le 60D et le R6 Mark III**, avec
   accord de l'utilisateur avant le premier tag stable. Ce sont les seuls
   boîtiers du périmètre de la v1.
@@ -113,11 +116,15 @@ les met à jour pour ne garder que le confort (section 4).
   le nom d'un réglage ou d'une valeur de masque pour voir la photo sans lui (`v0.9.197-beta`) ;
   commandes des drives regroupées dans **Édition → Drives** (import, envoi, gestion), plusieurs
   drives connectés, **Ouvrir depuis un drive…** grisé (`v0.9.200-beta`).
-- **Accueil des autres stockages (`patch_storage_sources`, à fusionner sur accord) :** le code
+- **Accueil des autres stockages (`patch_storage_sources`, fusionné dans `dev` `80e1c4f`) :** le code
   reconnaît un fichier resté en ligne dans un dossier synchronisé et ne le télécharge pas pour
   une vignette ou un préchargement ; un drive déclare son protocole et son authentification ;
   les identifiants de dossier sont opaques. L'intégration des services eux-mêmes vient après la
   v1 (#80 à #87, section 4). [Drives et sources](drives-et-sources.md)
+- **Installateurs par famille de systèmes :** Windows, installation et premier lancement réussis
+  sur une machine virtuelle vierge (#33). Linux, Flatpak et AppImage sur `patch_linux_packages`,
+  jetons des drives dans le trousseau via libsecret (#88). macOS, déploiement corrigé sur
+  `patch_macos_package` et page de téléchargement prête pour une archive expérimentale (#20).
 
 Ces lots ne remplacent pas les autres jalons (section 8) : la distribution,
 la couleur et la recette photographique avancent en parallèle quand ils ne
@@ -125,8 +132,8 @@ dépendent pas d'un lot prioritaire.
 
 ## 4. Tri des issues ouvertes pour le 60D et le R6 Mark III
 
-*Colonne « Bloquant » mise à jour le 5 décembre 2026 ; lignes #79 à #87 ajoutées le
-10 décembre 2026.*
+*Colonne « Bloquant » mise à jour le 5 décembre 2026 ; lignes #79 à #88 ajoutées et lignes
+#20 et #33 mises à jour le 10 décembre 2026.*
 
 **Bloquant** : un résultat faux, une perte de données, un plantage, une
 fonction livrée sans validation sur l'un des deux boîtiers, ou une exigence
@@ -144,7 +151,7 @@ boîtier. Une case marquée **à décider** attend le choix de l'utilisateur.
 | [#13](https://github.com/KimntexX/IPR/issues/13) Netteté | — | Réglage Détail, effet du masquage sur la texture | U-Net de netteté (section 8) |
 | [#14](https://github.com/KimntexX/IPR/issues/14) Bruit | — (contrôle visuel fait ; IPR garde sa propre réponse, décision du 5 décembre) | Comparer la luminance à un export Lightroom | Réentraîner le modèle ou un modèle v2 plus grand, au choix dans l'interface |
 | [#17](https://github.com/KimntexX/IPR/issues/17) Histogramme | — (textes livrés avec P7 et P8) | — | — |
-| [#20](https://github.com/KimntexX/IPR/issues/20) macOS | — | — | Paquets macOS |
+| [#20](https://github.com/KimntexX/IPR/issues/20) macOS | — (archive expérimentale sur le site, décision du 10 décembre) | Paquets verts en CI, essai sur un Mac | Signature et notarisation Apple |
 | [#21](https://github.com/KimntexX/IPR/issues/21) Socle B0 | — (anciennes recettes, `.ipr-data` et parité de l'aperçu traités le 3 décembre) | Budget VRAM | Recette multi-sources |
 | [#22](https://github.com/KimntexX/IPR/issues/22) Géométrie | — (grille confirmée le 3 décembre) | Aperçu final après une rotation (0,35 à 1,2 s) ; vignettage après recadrage | — |
 | [#23](https://github.com/KimntexX/IPR/issues/23) Empilement | Série du 60D | Passe de turbulence, bords de profondeur, sujet mobile, dossier temporaire, référence choisie | Recette multi-sources, netteté par zone, empilement de mise au point |
@@ -157,7 +164,7 @@ boîtier. Une case marquée **à décider** attend le choix de l'utilisateur.
 | [#30](https://github.com/KimntexX/IPR/issues/30) Redressement | — (essais acceptés le 3 décembre) | Stabilité sur les façades, intérieurs, taux de refus ; licences MobileSAM et EfficientSAM sans objet tant que leurs poids ne sont pas livrés | — |
 | [#31](https://github.com/KimntexX/IPR/issues/31) Déformations | Référence linéaire et cubique, aperçu contre export, masques après géométrie, alignement grossier (P1) | Vitesse de Lanczos | — |
 | [#32](https://github.com/KimntexX/IPR/issues/32) Débruitage IA | — (réseau préféré sur 5 scènes inédites sur 7, aucune rejetée, 5 décembre) | Coût sans GPU (avertissement affiché) | CUDA, Core ML, ONNX Runtime pour Linux et macOS |
-| [#33](https://github.com/KimntexX/IPR/issues/33) Installateur | Essai sur Windows vierge : installation, mise à niveau, désinstallation, modèles livrés | Signature Authenticode, canal Microsoft Store | Autres plateformes |
+| [#33](https://github.com/KimntexX/IPR/issues/33) Installateur | Essai sur Windows vierge : mise à niveau, désinstallation, compte standard et chemin avec accents (installation et lancement réussis le 10 décembre) | Signature Authenticode, canal Microsoft Store | Autres plateformes |
 | [#34](https://github.com/KimntexX/IPR/issues/34) Qualification du bruit | Séance indépendante selon le protocole | — | — |
 | [#35](https://github.com/KimntexX/IPR/issues/35) Envoi d'une qualification | — | Formulaire, contrôle et conversion en PR | — |
 | [#36](https://github.com/KimntexX/IPR/issues/36) Site et mises à jour | — | Site, page de téléchargement, vérification des mises à jour | — |
@@ -169,6 +176,7 @@ boîtier. Une case marquée **à décider** attend le choix de l'utilisateur.
 | [#42](https://github.com/KimntexX/IPR/issues/42) Fusion HDR | — (la v1 sort avec la fusion actuelle, décision du 3 décembre) | Séries à fort contraste, à main levée et avec sujet mobile, puis audit ; tolérance des fantômes | DNG dans Photoshop et DxO, lecture des DNG HDR de Lightroom (JPEG XL), panorama HDR |
 | [#43](https://github.com/KimntexX/IPR/issues/43) Objet au clic | — | Grandes reconstructions, correcteur sur contours fins, détails fins des grandes photos (seconde analyse locale) | — |
 | [#77](https://github.com/KimntexX/IPR/issues/77) Cadenceur (P3) | — (arrêté pour la v1 le 5 décembre) | — | Sortir les 36 réglages, ce qui change le contrat QML |
+| [#88](https://github.com/KimntexX/IPR/issues/88) Paquets Linux | Démarrage du Flatpak installé ; essai sur un vrai bureau des trois familles (ouvrir, retoucher, exporter un CR2 et un CR3) | Flathub, notice d'installation | IA sous Linux (#32) |
 | [#78](https://github.com/KimntexX/IPR/issues/78) Multiplicateurs | — (aucun chez l'utilisateur) | Détecter le couple, prendre son profil ou aucun, le mesurer avec l'assistant | — |
 | [#79](https://github.com/KimntexX/IPR/issues/79) Notes XMP | — | — | Lire notes et libellés des XMP (le filtre du ruban lit ceux d'IPR) |
 | [#80](https://github.com/KimntexX/IPR/issues/80) Dossiers synchronisés et réseau | — | Préparé : vignette d'attente et pas de préchargement pour un fichier resté en ligne | Indicateur « en ligne » dans le ruban, ouverture lente ou échouée, compagnons `.ipr` synchronisés, partages SMB et chemins UNC, essais sur OneDrive réel |
@@ -203,7 +211,9 @@ un Windows vierge, contrôle de l'anglais).
   | `patch_embedded_lens_profile` (`03e940f`, locale) | Évaluation de la distorsion enregistrée par le boîtier et de Lensfun, preuves JSON | À intégrer avec #45, ses preuves restant la mémoire de l'étude. |
   | `patch_lens_assistant` (locale) | Assistant de mesure d'objectif | Attend les prises du Sigma 70-200 et l'essai de l'utilisateur (#26). |
   | `patch_detection` (`12c8def`) | Sélections ciel et sujet (D5), corpus de détourage | Travail de Codex en cours (#41). |
-  | `patch_storage_sources` (locale) | Accueil des dossiers synchronisés et des autres drives (#80, #81) | À fusionner dans `dev` sur accord de l'utilisateur. |
+  | `patch_storage_sources` | Accueil des dossiers synchronisés et des autres drives (#80, #81) | **Fusionnée** dans `dev` (`80e1c4f`) le 10 décembre 2026. |
+  | `patch_linux_packages` | Flatpak, AppImage, retrait des paquets natifs, libsecret (#88) | À fusionner dans `dev` sur accord de l'utilisateur, une fois le Flatpak démarré en CI. |
+  | `patch_macos_package` | Paquets macOS autonomes arm64 et Intel (#20) | À fusionner dans `dev` sur accord de l'utilisateur, une fois les deux paquets verts en CI. |
 
 - **Empreintes `.sha256` des paquets Windows.** Corrigé le 5 décembre 2026 : `write_checksum` dans
   [ci.py](../../scripts/ci.py) les écrit avec une fin de ligne LF sur toutes les plateformes. Cela vaut pour les
@@ -502,4 +512,6 @@ contrôle de l'utilisateur.
 | Socle (#21) | — | Fait (3 décembre) | Fait (3 décembre) |
 | Géométrie (#22, #30) | Fait : grille et propositions acceptées (3 décembre) | — | — |
 | Langues (#37) | Contrôle de toute l'application en anglais | — | Corrections |
-| Installateur (#33) | Une machine Windows vierge : machine virtuelle VMware (Windows Famille n'a ni Sandbox ni Hyper-V) | — | Procédure et essai |
+| Installateur (#33) | Machine virtuelle VMware vierge : installation et lancement faits le 10 décembre ; mise à niveau, désinstallation, compte standard et chemin avec accents | — | Procédure et essai |
+| Paquets Linux (#88) | Un vrai bureau par famille (Fedora, Ubuntu ou Debian, Manjaro), machine ou VM | — | Paquets, essais en CI |
+| macOS (#20) | Essai sur un Mac emprunté, quand il y en a un | — | Paquets, page de téléchargement |
