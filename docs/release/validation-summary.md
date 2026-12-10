@@ -19,9 +19,10 @@ liens ci-dessous y mènent.
 - Distributions autorisées : Windows x64 standalone (ZIP et installateur),
   avec ONNX Runtime 1.23.0 (DirectML) et les modèles de débruitage et de
   détection ; Windows x64 système et Linux Ubuntu standalone, **sans les
-  fonctions d'IA**. Les configurations macOS système arm64/Intel restent
-  compilées en CI, mais **aucun paquet macOS n'est publié** ; reprise suivie
-  par [#20](https://github.com/KimntexX/IPR/issues/20).
+  fonctions d'IA**. Archives macOS autonomes arm64 et Intel,
+  construites et démarrées en CI depuis le 10 décembre 2026, mais **ni
+  essayées sur un Mac ni signées par Apple** : proposées comme expérimentales,
+  sans les fonctions d'IA ([#20](https://github.com/KimntexX/IPR/issues/20)).
 - Les modèles sont récupérés au moment de l'empaquetage depuis la préversion,
   et leurs empreintes SHA-256 sont contrôlées contre les manifestes
   `packaging/neural-model.json` et `packaging/segmentation-model.json`.

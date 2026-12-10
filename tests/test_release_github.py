@@ -326,12 +326,12 @@ class ReleaseTests(unittest.TestCase):
             self.assertEqual(release.main(['--action','plan','--tag',PLAN['tag'],'--output','unused.json']),0)
         self.assertEqual(json.loads(emit.call_args.args[0]['package_matrix'])['include'],PLAN['published_configurations'])
 
-    def test_suspended_configuration_cannot_be_inventoried(self):
+    def test_unpublished_configuration_cannot_be_inventoried(self):
+        # macOS system builds are checked in CI but not published; its standalone bundles are (#20).
         for runner in ('macos-15', 'macos-15-intel'):
-            for mode in ('system', 'standalone'):
-                with self.subTest(runner=runner,mode=mode), patch.object(release, 'validate_plan'), patch.object(release, 'cache') as cache, self.assertRaises(ValueError):
-                    release.inventory(PLAN, Path('unused'), Path('unused'), Path('unused'), runner, mode)
-                cache.assert_not_called()
+            with self.subTest(runner=runner), patch.object(release, 'validate_plan'), patch.object(release, 'cache') as cache, self.assertRaises(ValueError):
+                release.inventory(PLAN, Path('unused'), Path('unused'), Path('unused'), runner, 'system')
+            cache.assert_not_called()
 
     def test_existing_release_or_changed_gate_never_overwrites_or_publishes(self):
         for existing in (True, False):

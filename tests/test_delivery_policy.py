@@ -31,10 +31,12 @@ def jobs():
 class DeliveryPolicyTests(unittest.TestCase):
     def test_selected_policy_is_strict_reversible_and_keeps_macos_system(self):
         expected = {('windows-2022','system'), ('windows-2022','standalone'),
-                    ('ubuntu-24.04','standalone'), ('macos-15','system'), ('macos-15-intel','system')}
+                    ('ubuntu-24.04','standalone'), ('macos-15','system'), ('macos-15-intel','system'),
+                    ('macos-15','standalone'), ('macos-15-intel','standalone')}
         self.assertEqual(set(policy.PRODUCTION_MATRIX), expected)
+        # macOS system builds are checked, not published; its standalone bundles are (#20).
         self.assertEqual(set(policy.PACKAGE_MATRIX),
-                         {entry for entry in expected if not entry[0].startswith('macos')})
+                         {entry for entry in expected if entry[1] == 'standalone' or entry[0] == 'windows-2022'})
         self.assertEqual(policy.PLATFORMS, {'windows-2022','ubuntu-24.04','macos-15','macos-15-intel'})
         selected=json.loads((ROOT/'packaging/delivery-targets.json').read_text())
         with tempfile.TemporaryDirectory() as temporary:
@@ -172,6 +174,65 @@ class DeliveryPolicyTests(unittest.TestCase):
                 ci.assert_macos_portable(Path(directory))
             with patch.object(ci.subprocess, 'check_output', return_value='appIPR:\n\t/opt/homebrew/lib/libraw.dylib (compatibility version 1)\n'), self.assertRaises(ValueError):
                 ci.assert_macos_portable(Path(directory))
+
+    def test_mac_universal_binary_headers_are_not_dependencies(self):
+        # otool prints a header per architecture of a universal binary; the second one
+        # names the binary itself and is not a library it links to (#20).
+        with tempfile.TemporaryDirectory() as directory:
+            binary = Path(directory) / 'QtConcurrent'
+            binary.write_bytes(b'\xca\xfe\xba\xbe')
+            fat = (f'{binary} (architecture x86_64):\n'
+                   '\t@rpath/QtConcurrent.framework/Versions/A/QtConcurrent (compatibility version 6.0.0)\n'
+                   '\t/usr/lib/libc++.1.dylib (compatibility version 1.0.0)\n'
+                   f'{binary} (architecture arm64):\n'
+                   '\t@rpath/QtConcurrent.framework/Versions/A/QtConcurrent (compatibility version 6.0.0)\n'
+                   '\t/usr/lib/libc++.1.dylib (compatibility version 1.0.0)\n')
+            with patch.object(ci.subprocess, 'check_output', return_value=fat):
+                self.assertEqual(ci.otool_names('-L', binary),
+                                 ['@rpath/QtConcurrent.framework/Versions/A/QtConcurrent', '/usr/lib/libc++.1.dylib'])
+                ci.assert_macos_portable(Path(directory))
+
+    def test_mac_rpath_libraries_are_copied_until_the_bundle_is_closed(self):
+        # Homebrew's libwebp asks for @rpath/libsharpyuv, which macdeployqt left out (#20);
+        # a copied library's own @rpath needs are followed too.
+        macho = b'\xcf\xfa\xed\xfe'
+        links = {'libwebp.7.dylib': ['@rpath/libwebp.7.dylib', '@rpath/libsharpyuv.0.dylib'],
+                 'libsharpyuv.0.dylib': ['@rpath/libsharpyuv.0.dylib', '@rpath/libextra.1.dylib'],
+                 'libextra.1.dylib': ['/usr/lib/libSystem.B.dylib'],
+                 'appIPR': ['@rpath/QtCore.framework/Versions/A/QtCore', '@rpath/libmissing.dylib']}
+        with tempfile.TemporaryDirectory() as directory:
+            bundle = Path(directory) / 'appIPR.app'
+            frameworks = bundle / 'Contents/Frameworks'
+            frameworks.mkdir(parents=True)
+            (bundle / 'Contents/MacOS').mkdir()
+            (bundle / 'Contents/MacOS/appIPR').write_bytes(macho)
+            (frameworks / 'libwebp.7.dylib').write_bytes(macho)
+            homebrew = Path(directory) / 'homebrew/lib'
+            homebrew.mkdir(parents=True)
+            for name in ('libsharpyuv.0.dylib', 'libextra.1.dylib'):
+                (homebrew / name).write_bytes(macho + name.encode())
+            with patch.object(ci, 'otool_names', side_effect=lambda flag, binary: links[Path(binary).name]):
+                ci.bundle_rpath_libraries(bundle, [Path(directory) / 'qt/lib', homebrew])
+            self.assertEqual(sorted(path.name for path in frameworks.iterdir()),
+                             ['libextra.1.dylib', 'libsharpyuv.0.dylib', 'libwebp.7.dylib'])
+            self.assertEqual((frameworks / 'libsharpyuv.0.dylib').read_bytes(), macho + b'libsharpyuv.0.dylib')
+            # Frameworks stay macdeployqt's; a library found nowhere is not invented.
+            self.assertFalse((frameworks / 'QtCore.framework').exists())
+            self.assertFalse((frameworks / 'libmissing.dylib').exists())
+
+    def test_mac_standalone_rejects_an_unresolved_rpath_library(self):
+        with tempfile.TemporaryDirectory() as directory:
+            bundle = Path(directory)
+            frameworks = bundle / 'Contents/Frameworks'
+            frameworks.mkdir(parents=True)
+            (frameworks / 'libwebp.7.dylib').write_bytes(b'\xcf\xfa\xed\xfe')
+            links = {'-D': ['@rpath/libwebp.7.dylib'],
+                     '-L': ['@rpath/libwebp.7.dylib', '@rpath/libsharpyuv.0.dylib']}
+            with patch.object(ci, 'otool_names', side_effect=lambda flag, binary: links[flag]):
+                with self.assertRaisesRegex(ValueError, 'libsharpyuv'):
+                    ci.assert_macos_portable(bundle)
+                (frameworks / 'libsharpyuv.0.dylib').write_bytes(b'not a binary')
+                ci.assert_macos_portable(bundle)
 
     def test_linux_deployment_has_real_build_executable(self):
         script = (ROOT / 'cmake/Deployment.cmake').read_text()

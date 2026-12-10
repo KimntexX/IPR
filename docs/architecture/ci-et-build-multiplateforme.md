@@ -55,14 +55,16 @@ Les workflows main, release, archives automatiques et contrôle de packaging
 consomment cette politique, sans matrice parallèle codée en dur. Les tests
 natifs complets de dev restent sur les quatre plateformes.
 
-Préparation **conditionnelle** du report macOS pour cette release, suivie
-par [l'issue #20](https://github.com/KimntexX/IPR/issues/20), confirmée par
-l'utilisateur : aucun paquet macOS publié si le run macOS n'est pas vert.
-`published` contient alors trois configurations : Windows système, Windows
-standalone (ZIP et installateur), Ubuntu standalone. `production_ci` conserve
-en plus macOS arm64/Intel système (cinq configurations) ; les tests natifs dev
-gardent les quatre OS. À intégrer uniquement après confirmation de la
-condition d'échec et du report, sans annoncer macOS comme livré.
+**macOS, 10 décembre 2026** ([#20](https://github.com/KimntexX/IPR/issues/20)) :
+les paquets autonomes arm64 et Intel se construisent et démarrent de nouveau en
+CI, après deux correctifs du déploiement (en-têtes `otool` des binaires
+universels, bibliothèques `@rpath` de Homebrew). Ils rejoignent `published`,
+qui compte cinq configurations : Windows système, Windows standalone (ZIP et
+installateur), Ubuntu standalone, macOS arm64 et Intel standalone.
+`production_ci` garde en plus les deux builds macOS système (sept
+configurations). Sans essai sur un Mac ni signature Apple, le site présente
+l'archive macOS comme **expérimentale**, et aucun document ne l'annonce comme
+validée.
 
 Pour rétablir les paquets macOS après qualification, ajouter les entrées
 souhaitées à `published` et, si absentes, à `production_ci`, tester le nouveau dev puis refaire une
