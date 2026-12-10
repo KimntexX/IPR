@@ -286,7 +286,7 @@ gamut le permet et évite les franges colorées dans les blancs très lumineux.
 
 ### Flou gaussien
 
-Pour `blur > 0`, un flou gaussien est appliqué au tampon RGB avec `sigma = blur / 2`. OpenCV choisit la taille du noyau (`Size(0, 0)`). L'alpha n'est pas flouté, car il est réintégré depuis les canaux source à la fin.
+Pour `blur > 0`, un flou gaussien est appliqué au tampon RGB avec `sigma = blur / 2`, par `ipr::gaussianBlurred` de la couche image : son rayon couvre environ quatre sigmas, la règle qu'OpenCV suivait pour les flottants. L'alpha n'est pas flouté, car il est réintégré depuis les canaux source à la fin.
 
 ### Reconstruction RGBA et retour
 

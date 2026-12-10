@@ -1,6 +1,12 @@
 # Traitement d'image avec Qt/QML et C++
 
 > Document de cadrage pour le projet **IPR**, relu le 9 septembre 2026.
+>
+> **Mise à jour du 10 décembre 2026 :** OpenCV, conseillé ici au cadrage, a été remplacé par la
+> couche image d'IPR (`src/image/`, C++ standard) et n'est plus une dépendance depuis `v0.7.128-beta`
+> ([ADR-0018](decisions/ADR-0018-independance-decodage-raw-et-couche-image.md),
+> [sortie d'OpenCV](architecture/roadmap-couche-image-sans-opencv.md)). Les sections sur OpenCV
+> décrivent le choix initial ; le reste du cadrage (Qt, QML, formats de pixels) reste valable.
 
 ## Objectif et choix conseillé
 
