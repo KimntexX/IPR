@@ -97,7 +97,7 @@ jobs:
       - name: Start IPR inside the Flatpak
         shell: bash
         run: |
-          flatpak-builder --run build packaging/flatpak/fr.drive_photo.IPR.yml \
+          flatpak-builder --disable-rofiles-fuse --run build packaging/flatpak/fr.drive_photo.IPR.yml \
             env QT_QPA_PLATFORM=offscreen QT_QUICK_BACKEND=software appIPR --smoke-test 2>&1 | tee smoke.log
           ! grep -Eiq 'failed to load|is not installed|Type .* unavailable|ReferenceError|Error:' smoke.log
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
