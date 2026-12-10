@@ -31,10 +31,12 @@ def jobs():
 class DeliveryPolicyTests(unittest.TestCase):
     def test_selected_policy_is_strict_reversible_and_keeps_macos_system(self):
         expected = {('windows-2022','system'), ('windows-2022','standalone'),
-                    ('ubuntu-24.04','standalone'), ('macos-15','system'), ('macos-15-intel','system')}
+                    ('ubuntu-24.04','standalone'), ('macos-15','system'), ('macos-15-intel','system'),
+                    ('macos-15','standalone'), ('macos-15-intel','standalone')}
         self.assertEqual(set(policy.PRODUCTION_MATRIX), expected)
+        # macOS system builds are checked, not published; its standalone bundles are (#20).
         self.assertEqual(set(policy.PACKAGE_MATRIX),
-                         {entry for entry in expected if not entry[0].startswith('macos')})
+                         {entry for entry in expected if entry[1] == 'standalone' or entry[0] == 'windows-2022'})
         self.assertEqual(policy.PLATFORMS, {'windows-2022','ubuntu-24.04','macos-15','macos-15-intel'})
         selected=json.loads((ROOT/'packaging/delivery-targets.json').read_text())
         with tempfile.TemporaryDirectory() as temporary:
