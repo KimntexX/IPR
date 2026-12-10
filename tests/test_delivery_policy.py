@@ -190,6 +190,48 @@ class DeliveryPolicyTests(unittest.TestCase):
                                  ['@rpath/QtConcurrent.framework/Versions/A/QtConcurrent', '/usr/lib/libc++.1.dylib'])
                 ci.assert_macos_portable(Path(directory))
 
+    def test_mac_rpath_libraries_are_copied_until_the_bundle_is_closed(self):
+        # Homebrew's libwebp asks for @rpath/libsharpyuv, which macdeployqt left out (#20);
+        # a copied library's own @rpath needs are followed too.
+        macho = b'\xcf\xfa\xed\xfe'
+        links = {'libwebp.7.dylib': ['@rpath/libwebp.7.dylib', '@rpath/libsharpyuv.0.dylib'],
+                 'libsharpyuv.0.dylib': ['@rpath/libsharpyuv.0.dylib', '@rpath/libextra.1.dylib'],
+                 'libextra.1.dylib': ['/usr/lib/libSystem.B.dylib'],
+                 'appIPR': ['@rpath/QtCore.framework/Versions/A/QtCore', '@rpath/libmissing.dylib']}
+        with tempfile.TemporaryDirectory() as directory:
+            bundle = Path(directory) / 'appIPR.app'
+            frameworks = bundle / 'Contents/Frameworks'
+            frameworks.mkdir(parents=True)
+            (bundle / 'Contents/MacOS').mkdir()
+            (bundle / 'Contents/MacOS/appIPR').write_bytes(macho)
+            (frameworks / 'libwebp.7.dylib').write_bytes(macho)
+            homebrew = Path(directory) / 'homebrew/lib'
+            homebrew.mkdir(parents=True)
+            for name in ('libsharpyuv.0.dylib', 'libextra.1.dylib'):
+                (homebrew / name).write_bytes(macho + name.encode())
+            with patch.object(ci, 'otool_names', side_effect=lambda flag, binary: links[Path(binary).name]):
+                ci.bundle_rpath_libraries(bundle, [Path(directory) / 'qt/lib', homebrew])
+            self.assertEqual(sorted(path.name for path in frameworks.iterdir()),
+                             ['libextra.1.dylib', 'libsharpyuv.0.dylib', 'libwebp.7.dylib'])
+            self.assertEqual((frameworks / 'libsharpyuv.0.dylib').read_bytes(), macho + b'libsharpyuv.0.dylib')
+            # Frameworks stay macdeployqt's; a library found nowhere is not invented.
+            self.assertFalse((frameworks / 'QtCore.framework').exists())
+            self.assertFalse((frameworks / 'libmissing.dylib').exists())
+
+    def test_mac_standalone_rejects_an_unresolved_rpath_library(self):
+        with tempfile.TemporaryDirectory() as directory:
+            bundle = Path(directory)
+            frameworks = bundle / 'Contents/Frameworks'
+            frameworks.mkdir(parents=True)
+            (frameworks / 'libwebp.7.dylib').write_bytes(b'\xcf\xfa\xed\xfe')
+            links = {'-D': ['@rpath/libwebp.7.dylib'],
+                     '-L': ['@rpath/libwebp.7.dylib', '@rpath/libsharpyuv.0.dylib']}
+            with patch.object(ci, 'otool_names', side_effect=lambda flag, binary: links[flag]):
+                with self.assertRaisesRegex(ValueError, 'libsharpyuv'):
+                    ci.assert_macos_portable(bundle)
+                (frameworks / 'libsharpyuv.0.dylib').write_bytes(b'not a binary')
+                ci.assert_macos_portable(bundle)
+
     def test_linux_deployment_has_real_build_executable(self):
         script = (ROOT / 'cmake/Deployment.cmake').read_text()
         self.assertIn('$<TARGET_FILE:appIPR>', script)

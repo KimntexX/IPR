@@ -332,13 +332,15 @@ def deploy_macos(stage, env):
     # The generator is in development archives only (production: IPR_BUILD_TOOLS=OFF).
     if (bundle / 'Contents/MacOS/iprGenerateTests').is_file():
         extra.append('-executable=appIPR.app/Contents/MacOS/iprGenerateTests')
-    # Libraries reached through @rpath (libwebp's libsharpyuv...) are resolved
-    # in Homebrew's lib folder too, after Qt's, so that they are copied.
+    # Libraries reached through @rpath (libwebp's libsharpyuv...) are looked up in
+    # Qt's lib folder, then in Homebrew's.
     brew = shutil.which('brew')
-    homebrew = ['-libpath=' + subprocess.check_output([brew, '--prefix'], text=True).strip() + '/lib'] if brew else []
+    library_dirs = [qt_root / 'lib']
+    if brew:
+        library_dirs.append(Path(subprocess.check_output([brew, '--prefix'], text=True).strip()) / 'lib')
     completed = run([qt_root / 'bin/macdeployqt', 'appIPR.app', *extra,
                      '-qmldir=' + str(ROOT / 'src/qml'),
-                     '-libpath=' + str(qt_root / 'lib'), *homebrew, '-always-overwrite'],
+                     *('-libpath=' + str(path) for path in library_dirs), '-always-overwrite'],
                     cwd=stage, env=env, capture_output=True, text=True)
     output = completed.stdout + completed.stderr
     print(output, flush=True)
@@ -353,6 +355,7 @@ def deploy_macos(stage, env):
         raise RuntimeError('macdeployqt reported unresolved dependencies: ' + '; '.join(unexplained))
     if drivers.is_dir():
         shutil.rmtree(drivers)
+    bundle_rpath_libraries(bundle, library_dirs)
     relocate_bundled_references(bundle)
     with (bundle / 'Contents/Info.plist').open('rb') as stream:
         executable = plistlib.load(stream)['CFBundleExecutable']
@@ -391,6 +394,35 @@ def bundled_path(path, frameworks):
     return parts[-1] if parts and (frameworks / parts[-1]).is_file() else None
 
 
+def rpath_library(name):
+    """Library a `@rpath/...` install name asks for, relative to Contents/Frameworks."""
+    return name[len('@rpath/'):] if name.startswith('@rpath/') else None
+
+
+def bundle_rpath_libraries(bundle, library_dirs):
+    """Copies into Contents/Frameworks the plain libraries a bundled binary asks for through
+    @rpath and macdeployqt did not deploy (Homebrew's libwebp asks for @rpath/libsharpyuv),
+    then theirs, until the bundle is closed. Frameworks are left to macdeployqt; a library
+    found in none of `library_dirs` is left for assert_macos_portable to refuse."""
+    frameworks = bundle / 'Contents/Frameworks'
+    copied = True
+    while copied:
+        copied = False
+        for binary in list(macho_files(bundle)):
+            for dependency in otool_names('-L', binary):
+                wanted = rpath_library(dependency)
+                if not wanted or '/' in wanted or (frameworks / wanted).exists():
+                    continue
+                source = next((Path(folder) / wanted for folder in library_dirs
+                               if (Path(folder) / wanted).is_file()), None)
+                if source is None:
+                    continue
+                frameworks.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(source.resolve(), frameworks / wanted)
+                (frameworks / wanted).chmod(0o644)
+                copied = True
+
+
 def relocate_bundled_references(bundle):
     """Absolute install names and references to a library or framework the bundle
     carries point to that copy. macdeployqt leaves some behind (a Homebrew library's own
@@ -410,10 +442,18 @@ def relocate_bundled_references(bundle):
 
 
 def assert_macos_portable(bundle):
+    """Every library a bundled binary links to is the system's or the bundle's own: no
+    absolute path outside the system, no @rpath name missing from Contents/Frameworks."""
+    frameworks = bundle / 'Contents/Frameworks'
     for binary in macho_files(bundle):
+        ids = otool_names('-D', binary)
+        own = ids[0] if ids else ''
         for dependency in otool_names('-L', binary):
             if external(dependency):
                 raise ValueError(f'Standalone still uses an external library: {binary.name}: {dependency}')
+            wanted = rpath_library(dependency)
+            if wanted and dependency != own and not (frameworks / wanted).exists():
+                raise ValueError(f'Standalone lacks a library it loads: {binary.name}: {dependency}')
 
 
 def arch_recipe(output, label):
