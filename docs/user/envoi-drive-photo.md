@@ -6,8 +6,9 @@
    cochez **Envoi**.
 2. Dans IPR, ouvrez **Édition → Drives → Gérer les drives…**. Saisissez
    l’adresse HTTPS affichée sur le site et le jeton, puis cliquez sur
-   **Connecter**. L’adresse de drive-photo est proposée par défaut. Ajoutez
-   de la même façon chaque autre drive : IPR garde tous les comptes connectés.
+   **Connecter**. L’adresse de drive-photo est proposée par défaut. Pour
+   connecter un autre drive, cliquez sur **Ajouter un drive…** sous la liste
+   des drives connectés : IPR les garde tous.
 3. Faites un clic droit sur la photo ou sur sa vignette, puis choisissez
    **Envoyer vers un drive…**. Cette commande est aussi dans
    **Édition → Drives** (`Ctrl+Alt+E` par défaut, `⌘+Option+E` sur macOS).

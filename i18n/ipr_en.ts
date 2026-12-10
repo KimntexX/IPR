@@ -1310,6 +1310,14 @@ IPR is free software: you can redistribute it and modify it under the terms of t
         <translation>Drives</translation>
     </message>
     <message>
+        <source>Drives connectés</source>
+        <translation>Connected Drives</translation>
+    </message>
+    <message>
+        <source>Aucun drive connecté.</source>
+        <translation>No drive connected.</translation>
+    </message>
+    <message>
         <source>%1 · %2</source>
         <translation>%1 · %2</translation>
     </message>
@@ -1342,8 +1350,24 @@ IPR is free software: you can redistribute it and modify it under the terms of t
         <translation>Removes the account from IPR. Revoke the token on the website to invalidate it.</translation>
     </message>
     <message>
-        <source>Ajouter un compte</source>
-        <translation>Add an account</translation>
+        <source>Ajouter un drive…</source>
+        <translation>Add a Drive…</translation>
+    </message>
+    <message>
+        <source>Connecte un autre drive avec son adresse et un jeton d’envoi.</source>
+        <translation>Connects another drive with its address and an upload token.</translation>
+    </message>
+    <message>
+        <source>Ajouter un drive</source>
+        <translation>Add a Drive</translation>
+    </message>
+    <message>
+        <source>Vérifie le jeton d’envoi et ajoute ce drive à IPR.</source>
+        <translation>Checks the upload token and adds this drive to IPR.</translation>
+    </message>
+    <message>
+        <source>Annuler</source>
+        <translation>Cancel</translation>
     </message>
     <message>
         <source>Serveur configuré</source>
@@ -1364,10 +1388,6 @@ IPR is free software: you can redistribute it and modify it under the terms of t
     <message>
         <source>Connecter</source>
         <translation>Connect</translation>
-    </message>
-    <message>
-        <source>Vérifie le jeton d’envoi et ajoute ce compte aux destinations.</source>
-        <translation>Verifies the upload token and adds this account to your destinations.</translation>
     </message>
     <message>
         <source>Vérification du compte…</source>
