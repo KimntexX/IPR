@@ -14,12 +14,25 @@ import zipfile
 
 import delivery_policy as policy
 from ci import cache, release_version, write_checksum
+import linux_flatpak
 
 ROOT = Path(__file__).resolve().parents[1]
 HOSTS = {'windows-2022': 'windows-x64', 'ubuntu-24.04': 'ubuntu-24.04-x64',
          'macos-15': 'darwin-arm64', 'macos-15-intel': 'darwin-x64'}
 APPROVAL_KEYS = ('branch', 'sha', 'main_sha', 'build_sha', 'dev_ci_run_id',
                  'ci_run_id', 'closure_sha256', 'allowlist_sha256')
+# The Flatpak is built beside the archives, in Flathub's KDE builder container on this runner (#88).
+FLATPAK = ('ubuntu-24.04', 'flatpak')
+
+
+def release_entries():
+    return set(policy.PACKAGE_MATRIX) | {FLATPAK}
+
+
+def production_options(mode, version):
+    # The Flatpak builds IPR as a system build of the KDE runtime's Qt.
+    return {'BUILD_TESTING': 'OFF', 'IPR_BUILD_TOOLS': 'OFF',
+            'IPR_DEPLOY_MODE': 'system' if mode == 'flatpak' else mode, 'IPR_RELEASE_LABEL': version}
 
 
 def digest(path):
@@ -125,17 +138,50 @@ def check_package(manifest, plan, runner, mode):
         raise ValueError('Package lacks the matching two-gate approval')
 
 
-def inventory(plan, plan_path, directory, build, runner, mode):
-    validate_plan(plan)
-    if (runner, mode) not in policy.PACKAGE_MATRIX:
-        raise ValueError('Unsupported release matrix entry')
+def checked_production_build(plan, build, mode):
+    expected = production_options(mode, plan['version'])
     state = cache(build)
-    expected = {'BUILD_TESTING': 'OFF', 'IPR_BUILD_TOOLS': 'OFF',
-                'IPR_DEPLOY_MODE': mode, 'IPR_RELEASE_LABEL': plan['version']}
     if any(state.get(key) != value for key, value in expected.items()):
         raise ValueError('Release build is not the attested production configuration')
     if policy.git('rev-parse', 'HEAD') != plan['build_sha'] or policy.git('status', '--porcelain', '--untracked-files=no'):
         raise ValueError('Release artifacts must be built from clean pinned dev sources')
+    return expected
+
+
+def file_records(payloads):
+    files = []
+    for path in payloads:
+        sidecar = path.with_name(path.name + '.sha256')
+        expected_checksum = digest(path) + '  ' + path.name
+        if sidecar.read_text(encoding='ascii').strip() != expected_checksum:
+            raise ValueError('Package checksum mismatch: ' + path.name)
+        for item in (path, sidecar):
+            files.append({'name': item.name, 'bytes': item.stat().st_size, 'sha256': digest(item)})
+    return files
+
+
+def inventory_flatpak(plan, plan_path, directory, work):
+    """The bundle, its kept CMake build and the evidence of its installed start."""
+    expected = checked_production_build(plan, linux_flatpak.cmake_cache(work), 'flatpak')
+    payloads = sorted(p for p in directory.iterdir() if p.is_file() and not p.name.endswith('.sha256'))
+    if [p.name for p in payloads] != [linux_flatpak.flatpak_name(plan['version'])]:
+        raise ValueError('Unexpected or missing Flatpak payload')
+    smoke = json.loads((Path(work) / linux_flatpak.SMOKE).read_text(encoding='utf-8'))
+    if (smoke.get('startup') != 'passed' or smoke.get('bundle') != payloads[0].name or
+            smoke.get('bundle_sha256') != digest(payloads[0])):
+        raise ValueError('Flatpak lacks the evidence of its installed start')
+    return dict(schema=1, runner=FLATPAK[0], mode=FLATPAK[1], tag=plan['tag'],
+                plan_sha256=digest(plan_path), approval={key: plan[key] for key in APPROVAL_KEYS},
+                production_options=expected, smoke=smoke, files=file_records(payloads))
+
+
+def inventory(plan, plan_path, directory, build, runner, mode):
+    validate_plan(plan)
+    if (runner, mode) == FLATPAK:
+        return inventory_flatpak(plan, plan_path, directory, build)
+    if (runner, mode) not in policy.PACKAGE_MATRIX:
+        raise ValueError('Unsupported release matrix entry')
+    expected = checked_production_build(plan, build, mode)
     payloads = sorted(p for p in directory.iterdir() if p.is_file() and not p.name.endswith('.sha256'))
     archives = [p for p in payloads if p.name.endswith(('.zip', '.tar.gz'))]
     installers = [p for p in payloads if p.name.endswith(('-setup.exe', '.AppImage'))]
@@ -145,14 +191,7 @@ def inventory(plan, plan_path, directory, build, runner, mode):
         raise ValueError('Unexpected or missing release payload')
     package = archive_manifest(archives[0])
     check_package(package, plan, runner, mode)
-    files = []
-    for path in payloads:
-        sidecar = path.with_name(path.name + '.sha256')
-        expected_checksum = digest(path) + '  ' + path.name
-        if sidecar.read_text(encoding='ascii').strip() != expected_checksum:
-            raise ValueError('Package checksum mismatch: ' + path.name)
-        for item in (path, sidecar):
-            files.append({'name': item.name, 'bytes': item.stat().st_size, 'sha256': digest(item)})
+    files = file_records(payloads)
     return dict(schema=1, runner=runner, mode=mode, tag=plan['tag'],
                 plan_sha256=digest(plan_path), approval={key: plan[key] for key in APPROVAL_KEYS},
                 production_options=expected, smoke=package['smoke'],
@@ -167,14 +206,13 @@ def collect(plan, plan_path, directory):
     for path in inventories:
         record = json.loads(path.read_text(encoding='utf-8'))
         entry = (record['runner'], record['mode'])
-        if entry not in policy.PACKAGE_MATRIX or entry in entries:
+        if entry not in release_entries() or entry in entries:
             raise ValueError('Unexpected or duplicate release matrix inventory')
         entries.add(entry)
         if (record.get('schema') != 1 or record.get('tag') != plan['tag'] or
             record.get('plan_sha256') != digest(plan_path) or
             record.get('approval') != {key: plan[key] for key in APPROVAL_KEYS} or
-            record.get('production_options') != {'BUILD_TESTING': 'OFF', 'IPR_BUILD_TOOLS': 'OFF',
-                'IPR_DEPLOY_MODE': entry[1], 'IPR_RELEASE_LABEL': plan['version']} or
+            record.get('production_options') != production_options(entry[1], plan['version']) or
             record.get('smoke', {}).get('startup') != 'passed' or not record.get('files')):
             raise ValueError('Downloaded inventory lacks matching production provenance')
         for item in record['files']:
@@ -187,7 +225,7 @@ def collect(plan, plan_path, directory):
             if file.is_symlink() or file.stat().st_size != item['bytes'] or digest(file) != item['sha256']:
                 raise ValueError('Downloaded artifact differs from the verified payload: ' + name)
         records.append(record)
-    if entries != set(policy.PACKAGE_MATRIX):
+    if entries != release_entries():
         raise ValueError('Incomplete release matrix')
     allowed = paths | {p.name.casefold() for p in inventories}
     if any(p.is_dir() or p.name.casefold() not in allowed for p in directory.iterdir()):
@@ -246,7 +284,7 @@ def main(argv=None):
     parser.add_argument('--directory', type=Path, default=Path('dist'))
     parser.add_argument('--build', type=Path, default=Path('build-ci'))
     parser.add_argument('--runner', choices=sorted(HOSTS))
-    parser.add_argument('--mode', choices=('system', 'standalone'))
+    parser.add_argument('--mode', choices=('system', 'standalone', 'flatpak'))
     args = parser.parse_args(argv)
     if args.action == 'plan':
         if not args.tag or not args.output:

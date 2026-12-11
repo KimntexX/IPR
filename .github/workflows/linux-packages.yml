@@ -1,8 +1,8 @@
 name: Linux packages
 # The Linux packages as users get them (#88): the production build makes and starts the AppImage
 # on Ubuntu 24.04, a copy is started in clean containers of the Red Hat, Debian and Arch families,
-# and the Flatpak is built on the KDE runtime, installed and started. On every push to dev and to
-# the Linux group branch; the release still publishes the AppImage only.
+# and the Flatpak is built on the KDE runtime, installed and started by the same script as the
+# release (scripts/linux_flatpak.py). On every push to dev and to the Linux group branch.
 on:
   push:
     branches: [dev, patch_linux_packages]
@@ -88,24 +88,27 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
-      - name: Build the Flatpak and its single-file bundle
+      - name: Prepare the builder container
+        shell: bash
+        run: bash scripts/flatpak_container.sh
+      - name: Build the Flatpak bundle, install it and start IPR as a user would
         shell: bash
         run: |
-          flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
-          flatpak-builder --user --install-deps-from=flathub --disable-rofiles-fuse --force-clean \
-            --repo=repo build packaging/flatpak/fr.drive_photo.IPR.yml
-          flatpak build-bundle repo IPR-check.flatpak fr.drive_photo.IPR
-      - name: Install the Flatpak and start IPR as a user would
+          # A release label, as the release workflow passes one, so that its path is the one checked.
+          python3 scripts/linux_flatpak.py --version 0.9.0-beta+check --output-dir check --work-dir "$RUNNER_TEMP/flatpak"
+      - name: Check the CMake cache of the build, the release's evidence
         shell: bash
         run: |
-          # The container has no machine id, which the session bus of flatpak run needs.
-          [ -s /etc/machine-id ] || tr -d - < /proc/sys/kernel/random/uuid > /etc/machine-id
-          flatpak --user install -y --noninteractive IPR-check.flatpak
-          flatpak --user run --env=QT_QPA_PLATFORM=offscreen --env=QT_QUICK_BACKEND=software \
-            fr.drive_photo.IPR --smoke-test 2>&1 | tee smoke.log
-          ! grep -Eiq 'failed to load|is not installed|Type .* unavailable|ReferenceError|Error:' smoke.log
+          python3 - "$RUNNER_TEMP/flatpak" <<'PY'
+          import sys
+          sys.path.insert(0, 'scripts')
+          from ci import cache
+          from linux_flatpak import cmake_cache
+          state = cache(cmake_cache(sys.argv[1]))
+          assert (state['BUILD_TESTING'], state['IPR_DEPLOY_MODE'], state['IPR_RELEASE_LABEL']) == ('OFF', 'system', '0.9.0-beta+check'), state
+          PY
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: flatpak-check
-          path: IPR-check.flatpak
+          path: check/*.flatpak
           retention-days: 7

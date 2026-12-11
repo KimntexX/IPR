@@ -215,8 +215,18 @@ et sur `patch_linux_packages`, construit l'AppImage depuis l'étape autonome
 vérifiée et la démarre dans des conteneurs vierges Fedora, Debian, Ubuntu et
 Arch, puis construit le Flatpak sur le runtime KDE, l'installe et le démarre.
 Ce sont des démarrages sans écran : l'essai sur un vrai bureau de chaque
-famille et la publication du Flatpak avec la release restent suivis dans
-[#88](https://github.com/KimntexX/IPR/issues/88).
+famille reste suivi dans [#88](https://github.com/KimntexX/IPR/issues/88).
+
+Depuis le 11 décembre 2026, la release publie aussi le Flatpak. Le job
+`flatpak` de `release.yml` construit le commit de `dev` attesté dans le
+conteneur de construction de Flathub, avec le même script
+(`scripts/linux_flatpak.py`) que le contrôle ci-dessus, lequel passe une
+étiquette de version pour suivre le même chemin. L'inventaire
+(`release_github.py --mode flatpak`) exige le cache CMake conservé du module
+IPR, avec les options de production et l'étiquette de la release, et la
+preuve du démarrage du fichier installé, liée à son empreinte. La
+publication attend ce job. Le fichier `.flatpak` désigne Flathub comme dépôt
+de son runtime : l'installer télécharge aussi le runtime KDE.
 
 ### Cibles Linux à qualifier
 

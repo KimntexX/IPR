@@ -217,29 +217,64 @@ class ReleaseTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     release.inventory(PLAN, plan_path, directory, Path(temporary), 'ubuntu-24.04', 'standalone')
 
+    def test_flatpak_inventory_requires_its_production_build_and_installed_start(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            directory, work = Path(temporary) / 'dist', Path(temporary) / 'work'
+            directory.mkdir()
+            work.mkdir()
+            plan_path = Path(temporary) / 'plan.json'
+            plan_path.write_text(json.dumps(PLAN), encoding='utf8')
+            bundle = directory / ('IPR-' + PLAN['version'] + '-linux-x86_64.flatpak')
+            bundle.write_bytes(b'flatpak')
+            bundle.with_name(bundle.name + '.sha256').write_text(release.digest(bundle) + '  ' + bundle.name + '\n', encoding='ascii')
+            smoke = work / 'smoke.json'
+            smoke.write_text(json.dumps({'startup': 'passed', 'bundle': bundle.name,
+                                         'bundle_sha256': release.digest(bundle)}), encoding='utf8')
+            state = dict(BUILD_TESTING='OFF', IPR_BUILD_TOOLS='OFF', IPR_DEPLOY_MODE='system', IPR_RELEASE_LABEL=PLAN['version'])
+            def inventory():
+                return release.inventory(PLAN, plan_path, directory, work, 'ubuntu-24.04', 'flatpak')
+            with patch.object(release, 'validate_plan'), patch.object(release.linux_flatpak, 'cmake_cache', return_value=work), patch.object(policy, 'git', side_effect=lambda *args: DEV if args[0] == 'rev-parse' else ''), patch.object(release, 'cache', return_value=state):
+                record = inventory()
+                self.assertEqual((record['runner'], record['mode']), release.FLATPAK)
+                self.assertEqual(record['production_options'], state)
+                self.assertEqual([item['name'] for item in record['files']], [bundle.name, bundle.name + '.sha256'])
+                with patch.object(release, 'cache', return_value=dict(state, IPR_RELEASE_LABEL='')), self.assertRaises(ValueError):
+                    inventory()
+                smoke.write_text(json.dumps({'startup': 'passed', 'bundle': bundle.name, 'bundle_sha256': '0' * 64}), encoding='utf8')
+                with self.assertRaises(ValueError):
+                    inventory()
+                smoke.write_text(json.dumps({'startup': 'passed', 'bundle': bundle.name,
+                                             'bundle_sha256': release.digest(bundle)}), encoding='utf8')
+                (directory / 'other.flatpak').write_bytes(b'other')
+                with self.assertRaises(ValueError):
+                    inventory()
+
     def create_downloads(self, directory):
         plan_path = directory.parent / 'plan.json'
         plan_path.write_text(json.dumps(PLAN), encoding='utf8')
-        for runner, mode in policy.PACKAGE_MATRIX:
+        for runner, mode in sorted(release.release_entries()):
             payload = directory / f'{runner}-{mode}.zip'
             payload.write_bytes(b'payload')
             record = dict(schema=1, runner=runner, mode=mode, tag=PLAN['tag'],
                           plan_sha256=release.digest(plan_path), approval=APPROVAL,
                           production_options=dict(BUILD_TESTING='OFF', IPR_BUILD_TOOLS='OFF',
-                              IPR_DEPLOY_MODE=mode, IPR_RELEASE_LABEL=PLAN['version']),
+                              IPR_DEPLOY_MODE='system' if mode == 'flatpak' else mode,
+                              IPR_RELEASE_LABEL=PLAN['version']),
                           smoke={'startup': 'passed'}, files=[dict(name=payload.name,
                               bytes=payload.stat().st_size, sha256=release.digest(payload))])
             (directory / f'release-inventory-{runner}-{mode}.json').write_text(json.dumps(record), encoding='utf8')
         return plan_path
 
     def test_collection_rejects_missing_changed_or_extra_payloads(self):
-        for corruption in ('none', 'missing', 'changed', 'extra', 'path'):
+        for corruption in ('none', 'missing', 'missing flatpak', 'changed', 'extra', 'path'):
             with self.subTest(corruption=corruption), tempfile.TemporaryDirectory() as temporary:
                 directory = Path(temporary) / 'downloads'
                 directory.mkdir()
                 plan_path = self.create_downloads(directory)
                 if corruption == 'missing':
                     next(directory.glob('release-inventory-*.json')).unlink()
+                elif corruption == 'missing flatpak':
+                    (directory / 'release-inventory-ubuntu-24.04-flatpak.json').unlink()
                 elif corruption == 'changed':
                     next(directory.glob('*.zip')).write_bytes(b'changed')
                 elif corruption == 'extra':
@@ -250,7 +285,7 @@ class ReleaseTests(unittest.TestCase):
                     record['files'][0]['name'] = '../outside'
                     record_path.write_text(json.dumps(record), encoding='utf8')
                 if corruption == 'none':
-                    self.assertEqual(len(release.collect(PLAN, plan_path, directory)), len(policy.PACKAGE_MATRIX))
+                    self.assertEqual(len(release.collect(PLAN, plan_path, directory)), len(policy.PACKAGE_MATRIX) + 1)
                 else:
                     with self.assertRaises(ValueError):
                         release.collect(PLAN, plan_path, directory)
@@ -301,6 +336,11 @@ class ReleaseTests(unittest.TestCase):
         self.assertEqual(checkout['with']['ref'], '${{ needs.approval.outputs.build_sha }}')
         self.assertEqual(main['jobs']['production']['strategy']['matrix'], '${{ fromJSON(needs.promotion.outputs.matrix) }}')
         self.assertEqual(workflow['jobs']['archives']['strategy']['matrix'], '${{ fromJSON(needs.approval.outputs.matrix) }}')
+        # The Flatpak is built from the same pinned source and published only beside the archives.
+        flatpak = workflow['jobs']['flatpak']
+        self.assertEqual(flatpak['steps'][0]['with']['ref'], '${{ needs.approval.outputs.build_sha }}')
+        self.assertIn('--mode flatpak', ' '.join(step.get('run', '') for step in flatpak['steps']))
+        self.assertEqual(set(workflow['jobs']['publish']['needs']), {'approval', 'archives', 'flatpak'})
 
     def test_workflow_yaml_has_no_duplicate_mapping_keys(self):
         import yaml

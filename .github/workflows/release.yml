@@ -110,9 +110,53 @@ jobs:
             build-ci/CMakeFiles/CMakeConfigureLog.yaml
             ci-logs/
           retention-days: 14
+  flatpak:
+    # The Flatpak of the same pinned source (#88), installed and started before it is inventoried.
+    needs: approval
+    permissions:
+      contents: read
+      actions: read
+    runs-on: ubuntu-24.04
+    container:
+      # Flathub's builder image with the KDE 6.10 runtime and SDK, pinned by digest.
+      image: ghcr.io/flathub-infra/flatpak-github-actions:kde-6.10@sha256:f8bd34d995b16c9b3d328a0ba4796a74cd3c283d90d5df5195ce60ce8dcabe83
+      options: --privileged
+    timeout-minutes: 150
+    env:
+      GH_TOKEN: ${{ github.token }}
+      IPR_VERSION: ${{ needs.approval.outputs.version }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ needs.approval.outputs.build_sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: release-plan-${{ github.run_id }}
+          path: .release-inputs/
+      - name: Prepare the builder container
+        shell: bash
+        run: bash scripts/flatpak_container.sh
+      - name: Build, install and start the Flatpak of the pinned dev source
+        shell: bash
+        run: python3 scripts/linux_flatpak.py --version "$IPR_VERSION" --output-dir dist --work-dir "$RUNNER_TEMP/flatpak"
+      - name: Bind the bundle to both CI gates and its checksum
+        shell: bash
+        run: |
+          python3 scripts/release_github.py --action inventory --plan .release-inputs/release-plan.json --directory dist --build "$RUNNER_TEMP/flatpak" --runner ubuntu-24.04 --mode flatpak --output dist/release-inventory-ubuntu-24.04-flatpak.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: release-bundle-ubuntu-24.04-flatpak
+          path: |
+            dist/*.flatpak
+            dist/*.sha256
+            dist/release-inventory-*.json
+          if-no-files-found: error
+          retention-days: 30
   publish:
     if: inputs.publish && github.ref == 'refs/heads/main'
-    needs: [approval, archives]
+    needs: [approval, archives, flatpak]
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     # The owner must configure required reviewers and main-only deployments

@@ -1,6 +1,6 @@
 # Flatpak of IPR: the Linux installer for the Red Hat, Debian and Arch families alike.
-# Qt comes from the KDE runtime; LibRaw is built here. Built in CI by
-# .github/workflows/linux-package.yml from the checked-out sources.
+# Qt comes from the KDE runtime; LibRaw is built here. Built from the checked-out sources by
+# scripts/linux_flatpak.py, which adds the release label and the absolute source path.
 app-id: fr.drive_photo.IPR
 runtime: org.kde.Platform
 runtime-version: '6.10'
@@ -34,6 +34,8 @@ modules:
         sha256: 789f3c33466210a1a0907f747a97c715d21bbf4af712f257fcbbd90111b227e4
   - name: ipr
     buildsystem: cmake-ninja
+    # A separate build directory, kept by --keep-build-dirs: its CMake cache is release evidence.
+    builddir: true
     config-opts:
       - -DCMAKE_BUILD_TYPE=Release
       - -DBUILD_TESTING=OFF
