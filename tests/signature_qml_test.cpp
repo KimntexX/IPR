@@ -47,17 +47,29 @@ QVariant plain(QVariant value)
     return value;
 }
 
-void click(QQuickWindow *window, QObject *target)
+// A press and a release in the middle of a shown item. False when there is nothing to click: an
+// item missing, hidden or not laid out yet.
+bool click(QQuickWindow *window, QObject *target)
 {
     auto *item = qobject_cast<QQuickItem *>(target);
-    if (!window || !item)
-        return;
+    if (!window || !item || !item->isVisible() || item->width() <= 0 || item->height() <= 0) {
+        std::cerr << "nothing to click: " << (target ? target->objectName().toStdString() : "null") << '\n';
+        return false;
+    }
     const QPointF at = item->mapToScene(QPointF(item->width() / 2, item->height() / 2));
     const QPointF global = window->mapToGlobal(at.toPoint());
+    // As a hand would: the release later than the press, the events in between delivered (Qt 6.8
+    // loses a release sent at the press's own time).
+    static quint64 clock = 1000;
     QMouseEvent press(QEvent::MouseButtonPress, at, global, Qt::LeftButton, Qt::LeftButton, Qt::NoModifier);
-    QMouseEvent release(QEvent::MouseButtonRelease, at, global, Qt::LeftButton, Qt::NoButton, Qt::NoModifier);
+    press.setTimestamp(clock += 100);
     QCoreApplication::sendEvent(window, &press);
+    QCoreApplication::processEvents();
+    QMouseEvent release(QEvent::MouseButtonRelease, at, global, Qt::LeftButton, Qt::NoButton, Qt::NoModifier);
+    release.setTimestamp(clock += 100);
     QCoreApplication::sendEvent(window, &release);
+    QCoreApplication::processEvents();
+    return true;
 }
 
 void type(QQuickWindow *window, const QString &text)
@@ -126,17 +138,27 @@ int main(int argc, char **argv)
     QObject *apply = window->property("apply").value<QObject *>();
     QObject *editor = window->property("fake").value<QObject *>();
     if (!check(manager && apply && editor, "both windows")) return 1;
+    auto *quickWindow = qobject_cast<QQuickWindow *>(window.get());
+    if (!check(quickWindow && quickWindow->contentItem(), "a Quick window")) return 1;
     QObject missing;
+    // Searched in what is shown, the popups' overlay included: a list's rows are not always children
+    // of their view as objects (Qt 6.8), only as items.
     const auto find = [&](const char *name) {
-        QObject *item = shownItem(qobject_cast<QQuickWindow *>(window.get())->contentItem(), QString::fromUtf8(name));
-        if (!item) {   // a popup's items live in the overlay
+        QQuickItem *top = quickWindow->contentItem()->parentItem() ? quickWindow->contentItem()->parentItem()
+                                                                   : quickWindow->contentItem();
+        QObject *item = shownItem(top, QString::fromUtf8(name));
+        if (!item) {
             for (QObject *popup : {manager, apply})
                 if (QObject *found = popup->findChild<QObject *>(QString::fromUtf8(name))) return found;
         }
         return item ? item : &missing;
     };
-    const auto settle = [] { for (int round = 0; round < 5; ++round) QCoreApplication::processEvents(); };
-    auto *quickWindow = qobject_cast<QQuickWindow *>(window.get());
+    // Events, then a frame drawn: it lays out what changed, as the screen would before a click.
+    const auto settle = [quickWindow] {
+        for (int round = 0; round < 5; ++round) QCoreApplication::processEvents();
+        quickWindow->grabWindow();
+        QCoreApplication::processEvents();
+    };
 
     QMetaObject::invokeMethod(manager, "open");
     settle();
@@ -167,7 +189,7 @@ int main(int argc, char **argv)
     const QString second = manager->property("currentId").toString();
     if (!check(second != id && std::abs(find("signatureSizeSlider")->property("value").toDouble() - 3.0) < 1e-6,
                "a new signature shows its own size")) return 1;
-    click(quickWindow, find("signatureEntry0"));
+    if (!check(click(quickWindow, find("signatureEntry0")), "the first signature of the list can be clicked")) return 1;
     settle();
     if (!check(manager->property("currentId").toString() == id
                    && std::abs(find("signatureSizeSlider")->property("value").toDouble() - 6.5) < 1e-6,
@@ -175,7 +197,7 @@ int main(int argc, char **argv)
     if (!check(std::abs(library.signature(second).value(QStringLiteral("size")).toDouble() - 3.0) < 1e-6,
                "showing a signature changes no other")) return 1;
     QObject *name = find("signatureNameField");
-    click(quickWindow, name);
+    if (!check(click(quickWindow, name), "the name field can be clicked")) return 1;
     settle();
     {   // to the end of the name, as a user would
         QKeyEvent end(QEvent::KeyPress, Qt::Key_End, Qt::NoModifier);
@@ -198,7 +220,8 @@ int main(int argc, char **argv)
                "the code typed becomes the signature's colour")) return 1;
     QMetaObject::invokeMethod(find("otherColorButton"), "clicked");
     settle();
-    click(quickWindow, picker->findChild<QObject *>(QStringLiteral("colorSquare")));
+    if (!check(click(quickWindow, picker->findChild<QObject *>(QStringLiteral("colorSquare"))),
+               "the colour square can be clicked")) return 1;
     settle();
     const QColor picked = picker->property("chosen").value<QColor>();
     if (!check(std::abs(picked.hsvSaturationF() - 0.5) < 0.02 && std::abs(picked.valueF() - 0.5) < 0.02,
