@@ -17,6 +17,8 @@
 #include <QJsonObject>
 #include <QTemporaryDir>
 
+#include <algorithm>
+#include <cmath>
 #include <iostream>
 
 namespace {
@@ -130,8 +132,14 @@ bool drawingTests()
     QImage large = black(800, 600);
     draw(large, whiteText());
     const QRect largeInk = inkBox(large);
-    if (!check(std::abs(largeInk.width() - 2 * ink.width()) <= 6 && std::abs(largeInk.height() - 2 * ink.height()) <= 6,
-               "the signature keeps its proportions at another size")) return false;
+    // Within 5 %: glyphs are hinted differently at 24 and 48 px, more so on macOS.
+    const auto twice = [](int large, int small) { return std::abs(large - 2 * small) <= std::max(6.0, 0.05 * large); };
+    if (!check(twice(largeInk.width(), ink.width()) && twice(largeInk.height(), ink.height()),
+               "the signature keeps its proportions at another size")) {
+        std::cerr << "ink " << ink.width() << 'x' << ink.height() << ", twice as large "
+                  << largeInk.width() << 'x' << largeInk.height() << '\n';
+        return false;
+    }
 
     QImage topLeft = black(400, 300);
     draw(topLeft, whiteText(Anchor::TopLeft));
