@@ -1119,6 +1119,33 @@ IPR is free software: you can redistribute it and modify it under the terms of t
     </message>
 </context>
 <context>
+    <name>ColorPickerDialog</name>
+    <message>
+        <source>Annuler</source>
+        <translation>Cancel</translation>
+    </message>
+    <message>
+        <source>Choisir</source>
+        <translation>Choose</translation>
+    </message>
+    <message>
+        <source>Code de la couleur</source>
+        <translation>Colour code</translation>
+    </message>
+    <message>
+        <source>Le code hexadécimal de la couleur, par exemple #ffffff pour le blanc.</source>
+        <translation>The colour's hexadecimal code, for example #ffffff for white.</translation>
+    </message>
+    <message>
+        <source>Couleur actuelle</source>
+        <translation>Current colour</translation>
+    </message>
+    <message>
+        <source>Nouvelle couleur</source>
+        <translation>New colour</translation>
+    </message>
+</context>
+<context>
     <name>ColorPipeline</name>
     <message>
         <source>L&apos;image source est vide.</source>
@@ -5804,7 +5831,7 @@ Profile exposure compensation: %1 EV, effective baseline %2 EV.
     </message>
     <message>
         <source>Enregistre la signature choisie avec les réglages des photos.</source>
-        <translation>Saves the chosen signature with the photos' settings.</translation>
+        <translation>Saves the chosen signature with the photos&apos; settings.</translation>
     </message>
     <message numerus="yes">
         <source>Signature à ajouter à %n photo(s) :</source>

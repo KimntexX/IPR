@@ -1,7 +1,6 @@
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Controls.Basic as Basic
-import QtQuick.Dialogs
 import QtQuick.Layouts
 
 // Édition > Signatures… : the user's named signatures, the one chosen in the list shown in a form to
@@ -110,10 +109,11 @@ Basic.Dialog {
     onSignaturesChanged: selectFirstIfNeeded()
     onCurrentIdChanged: showCurrent()
 
-    ColorDialog {
+    ColorPickerDialog {
         id: colorDialog
         title: qsTr("Couleur de la signature")
-        onAccepted: root.change("color", selectedColor.toString())
+        preferences: root.preferences
+        onAccepted: root.change("color", colorDialog.hexOf(colorDialog.selectedColor))
     }
 
     contentItem: ColumnLayout {
@@ -392,6 +392,7 @@ Basic.Dialog {
                                         }
                                     }
                                     PreferenceButton {
+                                        objectName: "otherColorButton"
                                         text: qsTr("Autre…")
                                         onClicked: {
                                             colorDialog.selectedColor = root.current ? root.current.color : "white"

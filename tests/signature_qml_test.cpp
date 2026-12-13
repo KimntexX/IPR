@@ -183,6 +183,30 @@ int main(int argc, char **argv)
     }
     type(quickWindow, QStringLiteral(" Club"));
     settle();
+    // « Autre… » : a code typed, then a click in the square, then « Choisir ».
+    QMetaObject::invokeMethod(find("otherColorButton"), "clicked");
+    settle();
+    QObject *picker = manager->findChild<QObject *>(QStringLiteral("colorPickerDialog"));
+    if (!check(picker && picker->property("visible").toBool(), "« Autre… » opens the colour window")) return 1;
+    QObject *hex = picker->findChild<QObject *>(QStringLiteral("colorHexField"));
+    hex->setProperty("text", QStringLiteral("#3366cc"));
+    QMetaObject::invokeMethod(hex, "textEdited");
+    QMetaObject::invokeMethod(picker->findChild<QObject *>(QStringLiteral("acceptColorButton")), "clicked");
+    settle();
+    if (!check(!picker->property("visible").toBool()
+                   && library.signature(id).value(QStringLiteral("color")).toString() == QStringLiteral("#3366cc"),
+               "the code typed becomes the signature's colour")) return 1;
+    QMetaObject::invokeMethod(find("otherColorButton"), "clicked");
+    settle();
+    click(quickWindow, picker->findChild<QObject *>(QStringLiteral("colorSquare")));
+    settle();
+    const QColor picked = picker->property("chosen").value<QColor>();
+    if (!check(std::abs(picked.hsvSaturationF() - 0.5) < 0.02 && std::abs(picked.valueF() - 0.5) < 0.02,
+               "a click in the square picks its saturation and brightness")) return 1;
+    QMetaObject::invokeMethod(picker, "reject");
+    settle();
+    if (!check(library.signature(id).value(QStringLiteral("color")).toString() == QStringLiteral("#3366cc"),
+               "« Annuler » keeps the colour")) return 1;
     if (!check(library.signature(id).value(QStringLiteral("name")).toString() == QStringLiteral("Signature Club")
                    && library.signature(second).value(QStringLiteral("name")).toString() != QStringLiteral("Signature Club"),
                "the name typed renames the signature chosen")) return 1;

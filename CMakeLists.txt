@@ -343,6 +343,7 @@ set(IPR_QML_FILES
     src/qml/PreferenceSpinBox.qml
     src/qml/PreferenceComboBox.qml
     src/qml/PreferenceTextField.qml
+    src/qml/ColorPickerDialog.qml
     src/qml/PreferenceScrollView.qml
     src/qml/InterfacePreferencesPane.qml
     src/qml/AppearancePreferencesPane.qml
