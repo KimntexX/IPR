@@ -156,6 +156,9 @@ ImageEditor::ImageEditor(ImageProvider *provider,
     connect(&m_renderWatcher, &QFutureWatcher<RenderChain::Preview>::finished, this, &ImageEditor::previewRendered);
 
     connect(&m_batchApplyWatcher, &QFutureWatcher<BatchResult>::finished, this, &ImageEditor::batchApplied);
+    // The open photo's signature follows its recipe: opened, undone, redone or reset.
+    connect(this, &ImageEditor::historyChanged, this, &ImageEditor::signatureChanged);
+    connect(this, &ImageEditor::hasImageChanged, this, &ImageEditor::signatureChanged);
     connect(&m_batchExportWatcher, &QFutureWatcher<BatchResult>::progressValueChanged, this, &ImageEditor::batchExportProgressed);
     connect(&m_batchExportWatcher, &QFutureWatcher<BatchResult>::finished, this, &ImageEditor::batchExported);
 
@@ -283,7 +286,13 @@ void ImageEditor::batchApplied()
     BatchResult result;
     try { result = Tasks::takeResult(m_batchApplyWatcher.future()); }
     catch (...) { result.failed.append(tr("traitement interrompu")); }
-    finishBatch(result, tr("Réglages appliqués à %n image(s).", nullptr, result.written));
+    const int written = result.written;
+    finishBatch(result, m_batchApplication == BatchApplication::SignatureAdded
+                            ? tr("Signature ajoutée à %n image(s).", nullptr, written)
+                        : m_batchApplication == BatchApplication::SignatureRemoved
+                            ? tr("Signature retirée de %n image(s).", nullptr, written)
+                            : tr("Réglages appliqués à %n image(s).", nullptr, written));
+    m_batchApplication = BatchApplication::Adjustments;
     m_batchApplying = false;
     emit batchApplyChanged();
 }
@@ -950,6 +959,96 @@ void ImageEditor::applyAdjustmentsToSelection()
     emit batchApplyChanged();
 }
 
+QVariantMap ImageEditor::signature() const
+{
+    const PhotoSignature::Mark mark = hasImage() ? m_edit.settings().signature : PhotoSignature::Mark{};
+    const std::optional<PhotoSignature::Style> shown =
+        hasImage() ? PhotoSignature::effective(mark, m_automaticSignature) : std::nullopt;
+    QVariantMap values = shown ? PhotoSignature::toVariant(*shown) : QVariantMap{};
+    values.insert(QStringLiteral("visible"), shown.has_value());
+    values.insert(QStringLiteral("state"),
+                  mark.state == PhotoSignature::State::Applied   ? QStringLiteral("applied")
+                  : mark.state == PhotoSignature::State::Removed ? QStringLiteral("removed")
+                                                                  : QStringLiteral("automatic"));
+    return values;
+}
+
+void ImageEditor::setAutomaticSignature(const ExportService::AutomaticSignature &signature)
+{
+    m_automaticSignature = signature;
+    emit signatureChanged();
+}
+
+void ImageEditor::applySignature(const QStringList &files, const QVariantMap &style)
+{
+    PhotoSignature::Mark mark;
+    mark.state = PhotoSignature::State::Applied;
+    mark.style = PhotoSignature::fromVariant(style);
+    if (!PhotoSignature::drawable(mark.style)) {
+        reportError(tr("Écrivez le texte de la signature avant de l’ajouter."));
+        return;
+    }
+    markSignature(files, mark);
+}
+
+void ImageEditor::removeSignature(const QStringList &files)
+{
+    PhotoSignature::Mark mark;
+    mark.state = PhotoSignature::State::Removed;
+    markSignature(files, mark);
+}
+
+// The open photo takes the mark as a step of its history; the other files in the background.
+void ImageEditor::markSignature(const QStringList &files, const PhotoSignature::Mark &mark)
+{
+    if (batchApplying() || batchExporting()) {
+        reportError(tr("Attendez la fin du traitement de la sélection en cours."));
+        return;
+    }
+    const QString current = hasImage() ? currentFileKey() : QString();
+    QStringList targets;
+    bool includesCurrent = false;
+    for (const QString &file : files) {
+        const QUrl url = file.contains(QStringLiteral("://")) ? QUrl(file) : QUrl::fromLocalFile(file);
+        const QString key = selectionKey(url);
+        if (key.isEmpty() || targets.contains(key)) continue;
+        if (key == current) includesCurrent = true;
+        else targets.append(key);
+    }
+    if (includesCurrent && !historyEditable()) {
+        reportError(tr("Attendez la fin du développement de la photo ouverte."));
+        return;
+    }
+    if (targets.isEmpty() && !includesCurrent)
+        return;
+    const bool added = mark.state == PhotoSignature::State::Applied;
+    if (includesCurrent && !(m_edit.settings().signature == mark)) {
+        m_edit.settings().signature = mark;
+        scheduleSidecarSave();
+        emit signatureChanged();
+    }
+    if (targets.isEmpty()) {
+        setStatusMessage(added ? tr("Signature ajoutée à la photo.") : tr("Signature retirée de la photo."));
+        return;
+    }
+    targets.sort();
+    QHash<QString, UserImageMetadata> annotations;
+    for (const QString &fileName : std::as_const(targets))
+        annotations.insert(fileName, m_userImageMetadata.value(fileName));
+    m_batchApplication = added ? BatchApplication::SignatureAdded : BatchApplication::SignatureRemoved;
+    setStatusMessage(added ? tr("Ajout de la signature à %n image(s)…", nullptr, int(targets.size()) + int(includesCurrent))
+                           : tr("Retrait de la signature de %n image(s)…", nullptr, int(targets.size()) + int(includesCurrent)));
+    m_batchApplyWatcher.setFuture(m_tasks.submit<BatchResult>(
+        QStringLiteral("batchSignature"), Tasks::Priority::Foreground,
+        [targets, mark, annotations, includesCurrent](Tasks::Context &) {
+            BatchResult result = ExportService::markFiles(targets, mark, annotations);
+            result.written += int(includesCurrent);
+            return result;
+        }).future);
+    m_batchApplying = true;
+    emit batchApplyChanged();
+}
+
 void ImageEditor::finishBatch(const BatchResult &result, const QString &done)
 {
     const ExportService::Summary message = ExportService::summary(result, done);
@@ -1002,10 +1101,10 @@ bool ImageEditor::startBatchExport(const QStringList &files, const QUrl &folder,
         QStringLiteral("batchExport"), Tasks::Priority::Foreground,
         [files, folderPath, format = ImageExporter::normalizedFormat(format), quality,
          resources = m_taskResources, cancel = m_batchExportCancel, decode = batchDecoder(),
-         directory = std::move(directory)](Tasks::Context &context) {
+         automatic = m_automaticSignature, directory = std::move(directory)](Tasks::Context &context) {
             Q_UNUSED(directory); // A temporary export owns its directory until the encoder finishes.
             return ExportService::exportFiles(context, files, folderPath, format, quality, &resources->cache, cancel,
-                                              decode);
+                                              decode, automatic);
         }).future);
     m_batchExporting = true;
     emit batchExportChanged();
@@ -1777,8 +1876,10 @@ void ImageEditor::resetAdjustments()
     cancelLocalMaskRefinement();
     cancelObjectSelection();
     const bool automaticWhiteBalance = m_edit.settings().automaticWhiteBalance;
+    const PhotoSignature::Mark signature = m_edit.settings().signature;   // not an adjustment
     m_edit.settings() = neutralAdjustments();
     m_edit.settings().automaticWhiteBalance = automaticWhiteBalance;
+    m_edit.settings().signature = signature;
     m_edit.settings().denoiseBeforeProfile = m_denoiseBeforeProfile;
     emit toneCurvesReset();
     emit adjustmentsReset(m_edit.settings().temperature, m_edit.settings().tint);
@@ -1853,13 +1954,13 @@ bool ImageEditor::startPhotoExport(const QUrl &target, const QString &format, in
     m_exportWatcher.setFuture(m_tasks.submit<ExportResult>(
         QStringLiteral("export"), Tasks::Priority::Foreground,
         [source, settings, fileName, format, quality, resources = m_taskResources, rebuild, sourceFile,
-         decodeMaster, directory = std::move(directory)](Tasks::Context &) {
+         decodeMaster, automatic = m_automaticSignature, directory = std::move(directory)](Tasks::Context &) {
             Q_UNUSED(directory);
             const quint64 peak = rebuild ? SystemMemory::estimateDecodePeak(sourceFile)
                                          : SystemMemory::estimateProcessingPeak(
                                                quint64(source->linearRgba.width()) * quint64(source->linearRgba.height()));
             return ExportService::exportImage(*source, settings, fileName, format, quality, &resources->cache, peak,
-                                              decodeMaster, sourceFile);
+                                              decodeMaster, sourceFile, automatic);
         }).future);
     return true;
 }

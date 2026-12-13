@@ -23,6 +23,7 @@ Item {
     property alias sendSelectionAction: sendSelection
     property alias openFromDriveAction: openFromDrive
     property alias manageDrivesAction: manageDrives
+    property alias manageSignaturesAction: manageSignatures
     property alias duplicateAction: duplicate
     property alias resetAction: reset
     property alias undoAction: undo
@@ -54,6 +55,7 @@ Item {
     signal sendPhotoRequested()
     signal sendSelectionRequested()
     signal manageDrivesRequested()
+    signal manageSignaturesRequested()
     signal openImageRequested()
     signal openFolderRequested()
     signal preferencesRequested()
@@ -143,6 +145,15 @@ Item {
         text: qsTr("Gérer les drives…")
         enabled: root.exportAvailable && !root.blocked
         onTriggered: root.manageDrivesRequested()
+    }
+    Action {
+        id: manageSignatures
+        objectName: "manageSignaturesAction"
+        readonly property string helpText: qsTr("Crée et règle vos signatures, et choisit celle écrite sur chaque export.")
+        shortcut: root.keys.manageSignatures || ""
+        text: qsTr("Signatures…")
+        enabled: !root.blocked
+        onTriggered: root.manageSignaturesRequested()
     }
     Action {
         id: duplicate

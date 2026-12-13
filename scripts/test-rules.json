@@ -28,6 +28,9 @@
     "detailProcessingTests": "detailProcessingTests",
     "imageExportTests": "imageExportTests",
     "editorBatchTests": "editorBatchTests",
+    "photoSignatureTests": "photoSignatureTests",
+    "signatureEditorTests": "signatureEditorTests",
+    "signatureQmlTests": "signatureQmlTests",
     "folderRefreshTests": "folderRefreshTests",
     "sidecarTests": "sidecarTests",
     "editHistoryTests": "editHistoryTests",
@@ -232,6 +235,7 @@
     {"patterns": ["tests/test_build_windows.py"], "tests": [], "python": ["selection"]},
     {"patterns": ["tests/test_windows_installer.py"], "tests": [], "python": ["windows_installer"]},
     {"patterns": ["tests/test_linux_appimage.py"], "tests": [], "python": ["linux_appimage"]},
-    {"patterns": ["src/editor/NeuralDevelopment.*", "tests/editor_neural_test.cpp"], "tests": ["sidecarTests", "uiPreferencesTests", "uiPreferencesQmlTests", "editorRawDevelopmentTests", "editorHistoryTests"]}
+    {"patterns": ["src/editor/NeuralDevelopment.*", "tests/editor_neural_test.cpp"], "tests": ["sidecarTests", "uiPreferencesTests", "uiPreferencesQmlTests", "editorRawDevelopmentTests", "editorHistoryTests"]},
+    {"patterns": ["src/core/PhotoSignature.*", "src/app/SignatureLibrary.*", "tests/photo_signature_test.cpp", "tests/signature_editor_test.cpp", "tests/signature_qml_test.cpp", "src/qml/SignatureDialog.qml", "src/qml/SignatureApplyDialog.qml", "src/qml/SignatureOverlay.qml"], "tests": ["photoSignatureTests", "signatureEditorTests", "signatureQmlTests", "exportServiceTests", "imageExportTests", "uiPreferencesQmlTests", "imageViewportQmlTests"]}
   ]
 }

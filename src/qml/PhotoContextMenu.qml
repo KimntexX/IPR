@@ -14,6 +14,13 @@ AppMenu {
     readonly property bool currentPhoto: editor.hasImage && targetKey === currentImageKey
     readonly property bool hasTarget: targetUrl.toString().length > 0
     signal sendTargetRequested(url target)
+    // The photos a signature command acts on: the selection, otherwise the photo of this menu.
+    signal signatureRequested(var files)
+    readonly property int selectionCount: editor.selectedImageCount
+    readonly property var signatureTargets: selectionCount > 0 ? editor.selectedImageUrls
+                                            : (targetKey.length > 0 ? [targetKey] : [])
+    readonly property bool signatureAvailable: signatureTargets.length > 0 && !actions.blocked
+                                               && !editor.batchExporting && !editor.batchApplying
     function openFor(item, x, y) { popup(item, x, y) }
     ActionMenuItem {
         text: root.targetName
@@ -83,6 +90,24 @@ AppMenu {
         implicitHeight: visible ? 32 : 0
         height: implicitHeight
     }
+    Basic.MenuSeparator { }
+    ActionMenuItem {
+        objectName: "contextAddSignature"
+        text: root.selectionCount > 0 ? qsTr("Ajouter la signature à la sélection (%1)…").arg(root.selectionCount)
+                                      : qsTr("Ajouter la signature à l’image…")
+        helpText: qsTr("Enregistre une de vos signatures avec les réglages de ces photos ; elle est écrite à l’export.")
+        enabled: root.signatureAvailable
+        onTriggered: root.signatureRequested(root.signatureTargets)
+    }
+    ActionMenuItem {
+        objectName: "contextRemoveSignature"
+        text: root.selectionCount > 0 ? qsTr("Retirer la signature de la sélection (%1)").arg(root.selectionCount)
+                                      : qsTr("Retirer la signature de l’image")
+        helpText: qsTr("Exporte ces photos sans signature, même quand chaque export est signé automatiquement.")
+        enabled: root.signatureAvailable
+        onTriggered: root.editor.removeSignature(root.signatureTargets)
+    }
+    Basic.MenuSeparator { }
     ActionMenuItem {
         objectName: "contextDuplicateImage"
         command: root.actions.duplicateAction

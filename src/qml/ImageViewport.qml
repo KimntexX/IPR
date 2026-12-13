@@ -38,6 +38,8 @@ Item {
     property bool picking: false
     signal pointPicked(real x, real y)
     signal pickingCancelled()
+    // The signature the photo's exports carry (ImageEditor::signature), shown over the preview.
+    property var signature: ({})
     // The crop frame, over the whole canvas, while the Geometry tab is open.
     property bool cropEditing: false
     property var geometry: ({})
@@ -515,6 +517,18 @@ Item {
         acceptedButtons: Qt.RightButton
         enabled: root.hasImage
         onClicked: (mouse) => root.contextMenuRequested(mouse.x, mouse.y)
+    }
+
+    // Over the framed photo only: while the crop is edited, the canvas is not what is exported.
+    SignatureOverlay {
+        anchors.fill: parent
+        visible: drawable && Boolean(root.signature.visible) && root.imageReady && !root.cropEditing
+                 && !root.showingComparison && !root.showingOriginal
+        imageX: root.imageLeft
+        imageY: root.imageTop
+        imageWidth: root.previewWidth * root.zoomScale
+        imageHeight: root.previewHeight * root.zoomScale
+        style: root.signature
     }
 
     // Eyedropper beside the pointer while picking, whatever the system cursor shows.

@@ -120,6 +120,9 @@ class ImageEditor final : public QObject, private PanelHost, private DetailView:
     Q_PROPERTY(int selectedImageCount READ selectedImageCount NOTIFY selectionChanged)
     Q_PROPERTY(QStringList selectedImageUrls READ selectedImageUrls NOTIFY selectionChanged)
     Q_PROPERTY(bool batchApplying READ batchApplying NOTIFY batchApplyChanged)
+    // The signature the open photo's exports carry, for the preview: visible, state
+    // (automatic, applied or removed) and the style of PhotoSignature::toVariant.
+    Q_PROPERTY(QVariantMap signature READ signature NOTIFY signatureChanged)
     Q_PROPERTY(bool batchExporting READ batchExporting NOTIFY batchExportChanged)
     Q_PROPERTY(int batchExportDone READ batchExportDone NOTIFY batchExportChanged)
     Q_PROPERTY(int batchExportTotal READ batchExportTotal NOTIFY batchExportChanged)
@@ -229,6 +232,9 @@ public:
     QVariantMap memoryCacheStatus() const;
     int selectedImageCount() const;
     QStringList selectedImageUrls() const;
+    QVariantMap signature() const;
+    // The signature of every export whose photo has none of its own; none to leave them unsigned.
+    void setAutomaticSignature(const ExportService::AutomaticSignature &signature);
     bool batchApplying() const { return m_batchApplying; }
     bool batchExporting() const { return m_batchExporting; }
     int batchExportDone() const { return m_batchExportDone; }
@@ -278,6 +284,11 @@ public:
     // background. Each target keeps its RAW development, automatic white balance and
     // annotations; an as-shot white balance stays as shot (the target's own).
     Q_INVOKABLE void applyAdjustmentsToSelection();
+    // Writes a signature (a style of PhotoSignature::toVariant) into the recipe of each file,
+    // given as URLs or local paths; removeSignature leaves them unsigned, even when every export
+    // is. The open photo changes at once, as one step of its history; the others in the background.
+    Q_INVOKABLE void applySignature(const QStringList &files, const QVariantMap &style);
+    Q_INVOKABLE void removeSignature(const QStringList &files);
     // Exports the selected images, each with its own sidecar recipe, one after the
     // other at full resolution, into a folder under unique names (name-IPR.ext).
     Q_INVOKABLE void exportSelection(const QUrl &folder, const QString &format, int quality);
@@ -427,6 +438,7 @@ signals:
     void decodedImageCacheChanged();
     void selectionChanged();
     void batchApplyChanged();
+    void signatureChanged();
     void batchExportChanged();
     void copiedAdjustmentsChanged();
     void historyChanged();
@@ -631,11 +643,17 @@ private:
     ExportService::Decoder batchDecoder() const;
     void finishBatch(const BatchResult &result, const QString &done);
     bool asShotWhiteBalance() const;
+    void markSignature(const QStringList &files, const PhotoSignature::Mark &mark);
     QFutureWatcher<BatchResult> m_batchApplyWatcher;
     QFutureWatcher<BatchResult> m_batchExportWatcher;
     ImageCacheController::CancelToken m_batchExportCancel;
     // Set at the start, cleared once the result is handled (not when the task ends).
     bool m_batchApplying = false;
+    // What the running application writes, for its closing message.
+    enum class BatchApplication { Adjustments, SignatureAdded, SignatureRemoved };
+    BatchApplication m_batchApplication = BatchApplication::Adjustments;
+    // The signature of every export whose photo has none of its own (the user's choice).
+    ExportService::AutomaticSignature m_automaticSignature;
     bool m_batchExporting = false;
     int m_batchExportDone = 0;
     int m_batchExportTotal = 0;

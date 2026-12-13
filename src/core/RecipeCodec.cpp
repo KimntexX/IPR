@@ -505,6 +505,8 @@ QCborMap encodeSettings(const Settings &settings)
         map.insert(QStringLiteral("localMasks"), encodeMasks(settings.localMasks));
     if (!settings.retouches.empty())
         map.insert(QStringLiteral("retouches"), encodeRetouches(settings.retouches));
+    if (const std::optional<QCborMap> signature = PhotoSignature::encode(settings.signature))
+        map.insert(QStringLiteral("signature"), *signature);
     return map;
 }
 
@@ -514,6 +516,7 @@ bool decodeSettings(const QCborMap &map, Settings &settings)
     const QCborValue localMasks = map.value(QStringLiteral("localMasks"));
     settings.retouches.clear();
     const QCborValue retouches = map.value(QStringLiteral("retouches"));
+    settings.signature = PhotoSignature::decode(map.value(QStringLiteral("signature")).toMap());
     load(map, settings, SettingFloats);
     load(map, settings, SettingInts);
     load(map, settings, SettingBools);

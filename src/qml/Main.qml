@@ -56,12 +56,14 @@ ApplicationWindow {
         settings: settingsView
         blocked: folderDialog.visible || imageFileDialog.visible || preferencesDialog.visible || aiActivity.visible
                  || driveExportDialog.visible || exportAccountsDialog.visible
+                 || signatureDialog.visible || signatureApplyDialog.visible
                  || noiseQualificationDialog.visible
                  || resetDialog.visible || settingsView.exportDialogVisible || aboutDialog.visible || licencesDialog.visible
         exportAvailable: Boolean(root.destinations)
         onSendPhotoRequested: root.openDriveExport(false)
         onSendSelectionRequested: root.openDriveExport(true)
         onManageDrivesRequested: exportAccountsDialog.open()
+        onManageSignaturesRequested: signatureDialog.open()
         hasPreviousImage: filmstripNavigation.previousName.length > 0
         hasNextImage: filmstripNavigation.nextName.length > 0
         onPreviousImageRequested: filmstripNavigation.navigate(-1)
@@ -84,6 +86,7 @@ ApplicationWindow {
         editor: imageEditor
         currentImageKey: canvas.imageKey
         onSendTargetRequested: (target) => root.openDriveExport(false, target)
+        onSignatureRequested: (files) => signatureApplyDialog.openFor(files)
         palette: root.palette
     }
 
@@ -129,6 +132,8 @@ ApplicationWindow {
             ActionMenuItem { action: fileActions.applySelectionAction }
             Basic.MenuSeparator { }
             ActionMenuItem { action: fileActions.resetAction }
+            Basic.MenuSeparator { }
+            ActionMenuItem { action: fileActions.manageSignaturesAction }
             Basic.MenuSeparator { }
             // Every drive connected or to connect: import, export, then the accounts.
             AppMenu {
@@ -279,6 +284,7 @@ ApplicationWindow {
                 onMaskObjectClicked: (x, y, positive) =>
                     (retouchView.visible ? retouchView : masksView).applyObjectClick(x, y, positive)
                 geometry: imageEditor.geometryControls.values
+                signature: imageEditor.signature
                 showGeometryGrid: geometryView.showGrid
                 onCropEdited: (x, y, width, height) => imageEditor.geometryControls.setCrop(x, y, width, height)
                 onPointPicked: (x, y) => {
@@ -653,6 +659,23 @@ ApplicationWindow {
         parent: Overlay.overlay
         editor: imageEditor
         restingGap: applicationFooter.height + 8
+    }
+
+    SignatureDialog {
+        id: signatureDialog
+        library: signatureLibrary
+        anchors.centerIn: Overlay.overlay
+        width: Math.min(root.width - 40, 760)
+        palette: root.palette
+    }
+
+    SignatureApplyDialog {
+        id: signatureApplyDialog
+        library: signatureLibrary
+        editor: imageEditor
+        anchors.centerIn: Overlay.overlay
+        palette: root.palette
+        onManageRequested: signatureDialog.open()
     }
 
     ExportAccountsDialog {

@@ -311,6 +311,14 @@ IPR is free software: you can redistribute it and modify it under the terms of t
         <translation>Manage Drives…</translation>
     </message>
     <message>
+        <source>Crée et règle vos signatures, et choisit celle écrite sur chaque export.</source>
+        <translation>Creates and sets up your signatures, and chooses the one written on every export.</translation>
+    </message>
+    <message>
+        <source>Signatures…</source>
+        <translation>Signatures…</translation>
+    </message>
+    <message>
         <source>Crée une copie du fichier source et de ses réglages.</source>
         <translation>Copies the source file and its edit settings.</translation>
     </message>
@@ -2311,6 +2319,20 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
         <source>Le rendu a été interrompu. Relancez le traitement si nécessaire.</source>
         <translation>Rendering was interrupted. Run it again if needed.</translation>
     </message>
+    <message numerus="yes">
+        <source>Signature ajoutée à %n image(s).</source>
+        <translation>
+            <numerusform>Signature added to %n image.</numerusform>
+            <numerusform>Signature added to %n images.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Signature retirée de %n image(s).</source>
+        <translation>
+            <numerusform>Signature removed from %n image.</numerusform>
+            <numerusform>Signature removed from %n images.</numerusform>
+        </translation>
+    </message>
     <message>
         <source>IPR n’a pas pu ouvrir cette photo. Le journal indique le motif.</source>
         <translation>IPR could not open this photo. The log gives the reason.</translation>
@@ -2322,6 +2344,40 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
     <message>
         <source>Le fichier a été déplacé ou supprimé. Choisissez-le de nouveau.</source>
         <translation>The file was moved or deleted. Choose it again.</translation>
+    </message>
+    <message>
+        <source>Écrivez le texte de la signature avant de l’ajouter.</source>
+        <translation>Write the signature&apos;s text before adding it.</translation>
+    </message>
+    <message>
+        <source>Attendez la fin du traitement de la sélection en cours.</source>
+        <translation>Wait for the current selection to finish processing.</translation>
+    </message>
+    <message>
+        <source>Attendez la fin du développement de la photo ouverte.</source>
+        <translation>Wait for the open photo to finish developing.</translation>
+    </message>
+    <message>
+        <source>Signature ajoutée à la photo.</source>
+        <translation>Signature added to the photo.</translation>
+    </message>
+    <message>
+        <source>Signature retirée de la photo.</source>
+        <translation>Signature removed from the photo.</translation>
+    </message>
+    <message numerus="yes">
+        <source>Ajout de la signature à %n image(s)…</source>
+        <translation>
+            <numerusform>Adding the signature to %n image…</numerusform>
+            <numerusform>Adding the signature to %n images…</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Retrait de la signature de %n image(s)…</source>
+        <translation>
+            <numerusform>Removing the signature from %n image…</numerusform>
+            <numerusform>Removing the signature from %n images…</numerusform>
+        </translation>
     </message>
     <message>
         <source>Attendez la fin de l’export en cours.</source>
@@ -4359,6 +4415,30 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
         <translation>Prepares this photo for upload to the selected folders.</translation>
     </message>
     <message>
+        <source>Ajouter la signature à la sélection (%1)…</source>
+        <translation>Add Signature to Selection (%1)…</translation>
+    </message>
+    <message>
+        <source>Ajouter la signature à l’image…</source>
+        <translation>Add Signature to Image…</translation>
+    </message>
+    <message>
+        <source>Enregistre une de vos signatures avec les réglages de ces photos ; elle est écrite à l’export.</source>
+        <translation>Saves one of your signatures with these photos&apos; settings; it is written when they are exported.</translation>
+    </message>
+    <message>
+        <source>Retirer la signature de la sélection (%1)</source>
+        <translation>Remove Signature from Selection (%1)</translation>
+    </message>
+    <message>
+        <source>Retirer la signature de l’image</source>
+        <translation>Remove Signature from Image</translation>
+    </message>
+    <message>
+        <source>Exporte ces photos sans signature, même quand chaque export est signé automatiquement.</source>
+        <translation>Exports these photos without a signature, even when every export is signed automatically.</translation>
+    </message>
+    <message>
         <source>Dupliquer : raccordement moteur requis</source>
         <translation>Duplicate: engine support required</translation>
     </message>
@@ -5706,6 +5786,242 @@ Profile exposure compensation: %1 EV, effective baseline %2 EV.
     <message>
         <source>Le raccourci par défaut est déjà attribué à une autre commande.</source>
         <translation>The default shortcut is already assigned to another command.</translation>
+    </message>
+</context>
+<context>
+    <name>SignatureApplyDialog</name>
+    <message>
+        <source>Ajouter la signature</source>
+        <translation>Add Signature</translation>
+    </message>
+    <message numerus="yes">
+        <source>Signature à ajouter à %n photo(s) :</source>
+        <translation>
+            <numerusform>Signature to add to %n photo:</numerusform>
+            <numerusform>Signature to add to %n photos:</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Créez d’abord une signature dans Édition &gt; Signatures…</source>
+        <translation>First create a signature in Edit &gt; Signatures…</translation>
+    </message>
+    <message>
+        <source>La signature est enregistrée avec les réglages de chaque photo et écrite à l’export, en JPEG, PNG ou TIFF.</source>
+        <translation>The signature is saved with each photo&apos;s settings and written when it is exported as JPEG, PNG or TIFF.</translation>
+    </message>
+    <message>
+        <source>Gérer les signatures…</source>
+        <translation>Manage Signatures…</translation>
+    </message>
+    <message>
+        <source>Ajouter</source>
+        <translation>Add</translation>
+    </message>
+</context>
+<context>
+    <name>SignatureDialog</name>
+    <message>
+        <source>Signatures</source>
+        <translation>Signatures</translation>
+    </message>
+    <message>
+        <source>Couleur de la signature</source>
+        <translation>Signature Colour</translation>
+    </message>
+    <message>
+        <source>Vos signatures</source>
+        <translation>Your signatures</translation>
+    </message>
+    <message>
+        <source>Aucune signature pour l’instant.</source>
+        <translation>No signature yet.</translation>
+    </message>
+    <message>
+        <source>(sans nom)</source>
+        <translation>(no name)</translation>
+    </message>
+    <message>
+        <source>Nouvelle</source>
+        <translation>New</translation>
+    </message>
+    <message>
+        <source>Crée une signature, que vous pouvez ensuite nommer et régler.</source>
+        <translation>Creates a signature, which you can then name and set up.</translation>
+    </message>
+    <message>
+        <source>Dupliquer</source>
+        <translation>Duplicate</translation>
+    </message>
+    <message>
+        <source>Crée une copie de la signature choisie, pour en faire une variante.</source>
+        <translation>Creates a copy of the chosen signature, to make a variant of it.</translation>
+    </message>
+    <message>
+        <source>Supprimer</source>
+        <translation>Delete</translation>
+    </message>
+    <message>
+        <source>Supprime la signature de la liste. Les photos qui la portent déjà la gardent.</source>
+        <translation>Deletes the signature from the list. Photos that already carry it keep it.</translation>
+    </message>
+    <message>
+        <source>Nom</source>
+        <translation>Name</translation>
+    </message>
+    <message>
+        <source>Par exemple : Perso, Club, Client</source>
+        <translation>For example: Personal, Club, Client</translation>
+    </message>
+    <message>
+        <source>Le nom qui distingue cette signature dans les listes. Il n’est pas écrit sur la photo.</source>
+        <translation>The name that tells this signature apart in the lists. It is not written on the photo.</translation>
+    </message>
+    <message>
+        <source>Texte</source>
+        <translation>Text</translation>
+    </message>
+    <message>
+        <source>Par exemple : © 2026 Prénom Nom</source>
+        <translation>For example: © 2026 First Last</translation>
+    </message>
+    <message>
+        <source>Le texte écrit sur la photo exportée, sur une seule ligne.</source>
+        <translation>The text written on the exported photo, on a single line.</translation>
+    </message>
+    <message>
+        <source>Police</source>
+        <translation>Font</translation>
+    </message>
+    <message>
+        <source>Police de l’interface</source>
+        <translation>Interface font</translation>
+    </message>
+    <message>
+        <source>Taille</source>
+        <translation>Size</translation>
+    </message>
+    <message>
+        <source>La hauteur du texte, en pourcentage du petit côté de la photo : elle reste la même à toute taille d’export.</source>
+        <translation>The height of the text, as a percentage of the photo&apos;s shorter side: it stays the same at every export size.</translation>
+    </message>
+    <message>
+        <source>%1 %</source>
+        <translation>%1 %</translation>
+    </message>
+    <message>
+        <source>Couleur</source>
+        <translation>Colour</translation>
+    </message>
+    <message>
+        <source>Autre…</source>
+        <translation>Other…</translation>
+    </message>
+    <message>
+        <source>Choisit n’importe quelle couleur pour le texte.</source>
+        <translation>Chooses any colour for the text.</translation>
+    </message>
+    <message>
+        <source>Opacité</source>
+        <translation>Opacity</translation>
+    </message>
+    <message>
+        <source>Style</source>
+        <translation>Style</translation>
+    </message>
+    <message>
+        <source>Gras</source>
+        <translation>Bold</translation>
+    </message>
+    <message>
+        <source>Italique</source>
+        <translation>Italic</translation>
+    </message>
+    <message>
+        <source>Ombre</source>
+        <translation>Shadow</translation>
+    </message>
+    <message>
+        <source>Ajoute une ombre douce sous le texte, pour le lire sur un fond clair.</source>
+        <translation>Adds a soft shadow under the text, to read it on a light background.</translation>
+    </message>
+    <message>
+        <source>Position</source>
+        <translation>Position</translation>
+    </message>
+    <message>
+        <source>En haut à gauche</source>
+        <translation>Top left</translation>
+    </message>
+    <message>
+        <source>En haut au centre</source>
+        <translation>Top centre</translation>
+    </message>
+    <message>
+        <source>En haut à droite</source>
+        <translation>Top right</translation>
+    </message>
+    <message>
+        <source>Au milieu à gauche</source>
+        <translation>Middle left</translation>
+    </message>
+    <message>
+        <source>Au centre</source>
+        <translation>Centre</translation>
+    </message>
+    <message>
+        <source>Au milieu à droite</source>
+        <translation>Middle right</translation>
+    </message>
+    <message>
+        <source>En bas à gauche</source>
+        <translation>Bottom left</translation>
+    </message>
+    <message>
+        <source>En bas au centre</source>
+        <translation>Bottom centre</translation>
+    </message>
+    <message>
+        <source>En bas à droite</source>
+        <translation>Bottom right</translation>
+    </message>
+    <message>
+        <source>Marge</source>
+        <translation>Margin</translation>
+    </message>
+    <message>
+        <source>La distance aux bords, en pourcentage du petit côté de la photo.</source>
+        <translation>The distance to the edges, as a percentage of the photo&apos;s shorter side.</translation>
+    </message>
+    <message>
+        <source>Aperçu</source>
+        <translation>Preview</translation>
+    </message>
+    <message>
+        <source>Signer automatiquement chaque export avec</source>
+        <translation>Sign every export automatically with</translation>
+    </message>
+    <message>
+        <source>Écrit cette signature sur chaque export JPEG, PNG ou TIFF, et sur chaque envoi vers un drive. Le DNG n’est jamais signé.</source>
+        <translation>Writes this signature on every JPEG, PNG or TIFF export and on every send to a drive. A DNG is never signed.</translation>
+    </message>
+    <message>
+        <source>Une photo à laquelle vous avez ajouté ou retiré une signature, par le clic droit, garde ce choix.</source>
+        <translation>A photo you added a signature to, or removed one from, by right-clicking keeps that choice.</translation>
+    </message>
+</context>
+<context>
+    <name>SignatureLibrary</name>
+    <message>
+        <source>Les signatures n’ont pas pu être enregistrées : %1</source>
+        <translation>The signatures could not be saved: %1</translation>
+    </message>
+    <message>
+        <source>Signature</source>
+        <translation>Signature</translation>
+    </message>
+    <message>
+        <source>%1 (copie)</source>
+        <translation>%1 (copy)</translation>
     </message>
 </context>
 <context>
