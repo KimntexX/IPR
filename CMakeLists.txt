@@ -63,6 +63,8 @@ set(IPR_INCLUDE_DIRECTORIES
 set(IPR_ENGINE_SOURCES
     src/app/UiPreferences.h
     src/app/UiPreferences.cpp
+    src/app/SignatureLibrary.h
+    src/app/SignatureLibrary.cpp
     src/remote/CredentialStore.cpp
     src/remote/ExportDestinations.cpp
     src/remote/IprDestination.cpp
@@ -104,6 +106,8 @@ set(IPR_ENGINE_SOURCES
     src/core/LocalValues.h
     src/core/LocalValues.cpp
     src/core/RecipeCodec.h
+    src/core/PhotoSignature.h
+    src/core/PhotoSignature.cpp
     src/core/RecipeCodec.cpp
     src/core/EditHistory.h
     src/core/EditHistory.cpp
@@ -338,6 +342,8 @@ set(IPR_QML_FILES
     src/qml/PreferenceCheckBox.qml
     src/qml/PreferenceSpinBox.qml
     src/qml/PreferenceComboBox.qml
+    src/qml/PreferenceTextField.qml
+    src/qml/ColorPickerDialog.qml
     src/qml/PreferenceScrollView.qml
     src/qml/InterfacePreferencesPane.qml
     src/qml/AppearancePreferencesPane.qml
@@ -369,6 +375,9 @@ set(IPR_QML_FILES
     src/qml/ThumbnailRibbon.qml
     src/qml/DriveExportDialog.qml
     src/qml/ExportAccountsDialog.qml
+    src/qml/SignatureApplyDialog.qml
+    src/qml/SignatureDialog.qml
+    src/qml/SignatureOverlay.qml
 )
 
 # The module keeps its public QML type names and qrc URLs stable while the
@@ -865,6 +874,16 @@ if(BUILD_TESTING)
     ipr_add_test(editSessionTests tests/edit_session_test.cpp)
     set_tests_properties(editSessionTests PROPERTIES LABELS "unit;history" TIMEOUT 60)
     ipr_add_test(exportServiceTests tests/export_service_test.cpp)
+    ipr_add_test(photoSignatureTests tests/photo_signature_test.cpp)
+    set_tests_properties(photoSignatureTests PROPERTIES LABELS "unit;export;signature" TIMEOUT 60
+        ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+    ipr_add_test(signatureEditorTests tests/signature_editor_test.cpp)
+    set_tests_properties(signatureEditorTests PROPERTIES LABELS "unit;export;signature;editor" TIMEOUT 120
+        ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+    ipr_add_test(signatureQmlTests tests/signature_qml_test.cpp)
+    target_compile_definitions(signatureQmlTests PRIVATE IPR_QML_DIRECTORY="${IPR_SOURCE_ROOT}/qml")
+    set_tests_properties(signatureQmlTests PROPERTIES LABELS "unit;signature;qml" TIMEOUT 60
+        ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_QUICK_BACKEND=software;QT_QUICK_CONTROLS_STYLE=Basic")
     ipr_add_test(imageLoadingTests tests/image_loading_test.cpp)
     ipr_add_test(prefetcherTests tests/prefetcher_test.cpp)
     ipr_add_test(renderJobsTests tests/render_jobs_test.cpp)

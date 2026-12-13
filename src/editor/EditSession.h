@@ -13,7 +13,7 @@
 #include <optional>
 
 // What a copied recipe leaves to each photo it reaches: the framing, the zones drawn on the
-// photo (masks, retouches) and its white balance mode. Shared by pasting and by applying a
+// photo (masks, retouches), its white balance mode and its signature. Shared by pasting and by applying a
 // recipe to a selection.
 namespace RecipeTransfer {
 EditRecipe::Settings ontoPhoto(EditRecipe::Settings copied, const EditRecipe::Settings &photo);

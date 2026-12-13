@@ -17,6 +17,7 @@
 #include "NoiseQualificationService.h"
 #include "GradingWheelProvider.h"
 #include "SegmentationModel.h"
+#include "SignatureLibrary.h"
 #include "ThumbnailProvider.h"
 #include "UiPreferences.h"
 
@@ -44,6 +45,9 @@ int main(int argc, char *argv[])
     LensSourceService lensSources;
     // Declared before the engine, so that it outlives the interface that reads it.
     ApplicationInfoObject applicationInfo(QCoreApplication::applicationDirPath());
+    // The user's signatures (Édition > Signatures…), declared before the engine as well.
+    SignatureLibrary signatures(smokeTest ? smokePreferences.filePath(QStringLiteral("signatures.json"))
+        : QStandardPaths::writableLocation(QStandardPaths::AppConfigLocation) + QStringLiteral("/signatures.json"));
     QQmlApplicationEngine engine;
     auto *imageProvider = new ImageProvider;
     auto *thumbnailProvider = new ThumbnailProvider;
@@ -75,7 +79,12 @@ int main(int argc, char *argv[])
     const auto accountSettings = smokeTest ? smokePreferences.filePath(QStringLiteral("remote.ini"))
         : QStandardPaths::writableLocation(QStandardPaths::AppConfigLocation) + QStringLiteral("/remote.ini");
     ExportDestinations exportDestinations(imageEditor, accountSettings);
+    // The one chosen for every export reaches the editor at once.
+    const auto applyAutomaticSignature = [&] { imageEditor.setAutomaticSignature(signatures.automaticStyle()); };
+    QObject::connect(&signatures, &SignatureLibrary::automaticStyleChanged, &imageEditor, applyAutomaticSignature);
+    applyAutomaticSignature();
     engine.rootContext()->setContextProperty("exportDestinations", &exportDestinations);
+    engine.rootContext()->setContextProperty("signatureLibrary", &signatures);
     engine.rootContext()->setContextProperty("imageEditor", &imageEditor);
     engine.rootContext()->setContextProperty("segmentationService", &segmentationService);
     engine.rootContext()->setContextProperty("uiPreferences", &uiPreferences);

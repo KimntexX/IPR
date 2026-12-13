@@ -75,6 +75,20 @@
         </translation>
     </message>
     <message numerus="yes">
+        <source>Signature ajoutée à %n image(s).</source>
+        <translation>
+            <numerusform>Signature ajoutée à %n image.</numerusform>
+            <numerusform>Signature ajoutée à %n images.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Signature retirée de %n image(s).</source>
+        <translation>
+            <numerusform>Signature retirée de %n image.</numerusform>
+            <numerusform>Signature retirée de %n images.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
         <source>Réglages appliqués à %n image(s).</source>
         <translation>
             <numerusform>Réglages appliqués à %n image.</numerusform>
@@ -107,6 +121,20 @@
         <translation>
             <numerusform>Application des réglages à %n image…</numerusform>
             <numerusform>Application des réglages à %n images…</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Ajout de la signature à %n image(s)…</source>
+        <translation>
+            <numerusform>Ajout de la signature à %n image…</numerusform>
+            <numerusform>Ajout de la signature à %n images…</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Retrait de la signature de %n image(s)…</source>
+        <translation>
+            <numerusform>Retrait de la signature de %n image…</numerusform>
+            <numerusform>Retrait de la signature de %n images…</numerusform>
         </translation>
     </message>
 </context>
@@ -175,6 +203,16 @@
         <translation>
             <numerusform>%n étoile</numerusform>
             <numerusform>%n étoiles</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>SignatureApplyDialog</name>
+    <message numerus="yes">
+        <source>Signature à ajouter à %n photo(s) :</source>
+        <translation>
+            <numerusform>Signature à ajouter à %n photo :</numerusform>
+            <numerusform>Signature à ajouter à %n photos :</numerusform>
         </translation>
     </message>
 </context>
