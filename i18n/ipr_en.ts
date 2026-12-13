@@ -5794,6 +5794,18 @@ Profile exposure compensation: %1 EV, effective baseline %2 EV.
         <source>Ajouter la signature</source>
         <translation>Add Signature</translation>
     </message>
+    <message>
+        <source>Ouvre la liste de vos signatures pour en créer, en modifier ou en supprimer.</source>
+        <translation>Opens the list of your signatures to create, change or delete them.</translation>
+    </message>
+    <message>
+        <source>Annuler</source>
+        <translation>Cancel</translation>
+    </message>
+    <message>
+        <source>Enregistre la signature choisie avec les réglages des photos.</source>
+        <translation>Saves the chosen signature with the photos' settings.</translation>
+    </message>
     <message numerus="yes">
         <source>Signature à ajouter à %n photo(s) :</source>
         <translation>
@@ -5802,8 +5814,20 @@ Profile exposure compensation: %1 EV, effective baseline %2 EV.
         </translation>
     </message>
     <message>
-        <source>Créez d’abord une signature dans Édition &gt; Signatures…</source>
-        <translation>First create a signature in Edit &gt; Signatures…</translation>
+        <source>Créez d’abord une signature avec « Gérer les signatures… ».</source>
+        <translation>First create a signature with “Manage Signatures…”.</translation>
+    </message>
+    <message>
+        <source>Signature</source>
+        <translation>Signature</translation>
+    </message>
+    <message>
+        <source>Modifier…</source>
+        <translation>Edit…</translation>
+    </message>
+    <message>
+        <source>Ouvre cette signature dans Édition &gt; Signatures… pour changer son texte, sa taille ou sa place.</source>
+        <translation>Opens this signature in Edit &gt; Signatures… to change its text, size or place.</translation>
     </message>
     <message>
         <source>La signature est enregistrée avec les réglages de chaque photo et écrite à l’export, en JPEG, PNG ou TIFF.</source>
@@ -5825,6 +5849,14 @@ Profile exposure compensation: %1 EV, effective baseline %2 EV.
         <translation>Signatures</translation>
     </message>
     <message>
+        <source>Fermer</source>
+        <translation>Close</translation>
+    </message>
+    <message>
+        <source>Ferme la fenêtre. Les signatures sont enregistrées au fil des changements.</source>
+        <translation>Closes the window. Signatures are saved as you change them.</translation>
+    </message>
+    <message>
         <source>Couleur de la signature</source>
         <translation>Signature Colour</translation>
     </message>
@@ -5839,6 +5871,18 @@ Profile exposure compensation: %1 EV, effective baseline %2 EV.
     <message>
         <source>(sans nom)</source>
         <translation>(no name)</translation>
+    </message>
+    <message>
+        <source>Choisit cette signature pour la modifier à droite.</source>
+        <translation>Chooses this signature to edit it on the right.</translation>
+    </message>
+    <message>
+        <source>Cliquez sur une signature pour la modifier.</source>
+        <translation>Click a signature to edit it.</translation>
+    </message>
+    <message>
+        <source>Créez une signature pour la régler.</source>
+        <translation>Create a signature to set it up.</translation>
     </message>
     <message>
         <source>Nouvelle</source>
@@ -5863,6 +5907,14 @@ Profile exposure compensation: %1 EV, effective baseline %2 EV.
     <message>
         <source>Supprime la signature de la liste. Les photos qui la portent déjà la gardent.</source>
         <translation>Deletes the signature from the list. Photos that already carry it keep it.</translation>
+    </message>
+    <message>
+        <source>Modifier « %1 »</source>
+        <translation>Edit “%1”</translation>
+    </message>
+    <message>
+        <source>Aucune signature choisie</source>
+        <translation>No signature chosen</translation>
     </message>
     <message>
         <source>Nom</source>
@@ -5893,20 +5945,32 @@ Profile exposure compensation: %1 EV, effective baseline %2 EV.
         <translation>Font</translation>
     </message>
     <message>
+        <source>La police du texte écrit sur la photo.</source>
+        <translation>The font of the text written on the photo.</translation>
+    </message>
+    <message>
+        <source>Taille (%)</source>
+        <translation>Size (%)</translation>
+    </message>
+    <message>
+        <source>Opacité (%)</source>
+        <translation>Opacity (%)</translation>
+    </message>
+    <message>
+        <source>Rend le texte plus ou moins transparent.</source>
+        <translation>Makes the text more or less transparent.</translation>
+    </message>
+    <message>
+        <source>Marge (%)</source>
+        <translation>Margin (%)</translation>
+    </message>
+    <message>
         <source>Police de l’interface</source>
         <translation>Interface font</translation>
     </message>
     <message>
-        <source>Taille</source>
-        <translation>Size</translation>
-    </message>
-    <message>
         <source>La hauteur du texte, en pourcentage du petit côté de la photo : elle reste la même à toute taille d’export.</source>
         <translation>The height of the text, as a percentage of the photo&apos;s shorter side: it stays the same at every export size.</translation>
-    </message>
-    <message>
-        <source>%1 %</source>
-        <translation>%1 %</translation>
     </message>
     <message>
         <source>Couleur</source>
@@ -5919,10 +5983,6 @@ Profile exposure compensation: %1 EV, effective baseline %2 EV.
     <message>
         <source>Choisit n’importe quelle couleur pour le texte.</source>
         <translation>Chooses any colour for the text.</translation>
-    </message>
-    <message>
-        <source>Opacité</source>
-        <translation>Opacity</translation>
     </message>
     <message>
         <source>Style</source>
@@ -5985,16 +6045,8 @@ Profile exposure compensation: %1 EV, effective baseline %2 EV.
         <translation>Bottom right</translation>
     </message>
     <message>
-        <source>Marge</source>
-        <translation>Margin</translation>
-    </message>
-    <message>
         <source>La distance aux bords, en pourcentage du petit côté de la photo.</source>
         <translation>The distance to the edges, as a percentage of the photo&apos;s shorter side.</translation>
-    </message>
-    <message>
-        <source>Aperçu</source>
-        <translation>Preview</translation>
     </message>
     <message>
         <source>Signer automatiquement chaque export avec</source>
@@ -6003,6 +6055,10 @@ Profile exposure compensation: %1 EV, effective baseline %2 EV.
     <message>
         <source>Écrit cette signature sur chaque export JPEG, PNG ou TIFF, et sur chaque envoi vers un drive. Le DNG n’est jamais signé.</source>
         <translation>Writes this signature on every JPEG, PNG or TIFF export and on every send to a drive. A DNG is never signed.</translation>
+    </message>
+    <message>
+        <source>Signature des exports</source>
+        <translation>Signature of exports</translation>
     </message>
     <message>
         <source>Une photo à laquelle vous avez ajouté ou retiré une signature, par le clic droit, garde ce choix.</source>

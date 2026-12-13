@@ -22,6 +22,9 @@ ColumnLayout {
     // press on its label shows the photo without them until the release, without changing the
     // recipe. None: no long press.
     property var adjustmentKeys: []
+    // A drag or a typed value is one history step of the photo's editor. Off for a slider that
+    // sets something else (a signature's style), which must never open a step in the recipe.
+    property bool historyGestures: true
     property string holdHint: qsTr("Appui long pour voir la photo sans ce réglage.")
     readonly property bool suspended: suspension.active
     readonly property bool modified: Math.abs(value - resetValue) > Math.max(0.000001, increment / 10)
@@ -39,8 +42,8 @@ ColumnLayout {
         return null
     }
 
-    // A drag or a typed value is one history step.
     function frameGesture(active) {
+        if (!historyGestures) return
         const editor = findEditor()
         if (!editor) return
         if (active) editor.beginAdjustmentGesture()

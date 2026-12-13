@@ -207,19 +207,12 @@ Basic.Dialog {
                     textRole: "name"
                     model: root.styles()
                 }
-                TextField {
+                PreferenceTextField {
                     id: variantName
                     objectName: "variantName"
                     Layout.fillWidth: true
                     maximumLength: 40
                     placeholderText: qsTr("Nom du profil")
-                    color: root.preferences.theme.text
-                    placeholderTextColor: root.preferences.theme.secondaryText
-                    background: Rectangle {
-                        color: root.palette.base
-                        radius: 4
-                        border.color: variantName.activeFocus ? root.palette.text : root.palette.mid
-                    }
                 }
             }
             VariantSlider {

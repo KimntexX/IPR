@@ -4,6 +4,8 @@
 #include <QFontDatabase>
 #include <QGuiApplication>
 #include <QJSValue>
+#include <QKeyEvent>
+#include <QMouseEvent>
 #include <QQmlComponent>
 #include <QQmlContext>
 #include <QQmlEngine>
@@ -16,7 +18,8 @@
 #include <memory>
 
 // Édition > Signatures… and « Ajouter la signature… » on a real signature library and an editor
-// made of QML: a signature made, named, written and chosen for every export, then added to photos.
+// made of QML: a signature made, chosen in the list, named with the keyboard, written and chosen for
+// every export, then added to photos, and opened again from « Modifier… ».
 namespace {
 
 bool check(bool condition, const char *message)
@@ -44,6 +47,29 @@ QVariant plain(QVariant value)
     return value;
 }
 
+void click(QQuickWindow *window, QObject *target)
+{
+    auto *item = qobject_cast<QQuickItem *>(target);
+    if (!window || !item)
+        return;
+    const QPointF at = item->mapToScene(QPointF(item->width() / 2, item->height() / 2));
+    const QPointF global = window->mapToGlobal(at.toPoint());
+    QMouseEvent press(QEvent::MouseButtonPress, at, global, Qt::LeftButton, Qt::LeftButton, Qt::NoModifier);
+    QMouseEvent release(QEvent::MouseButtonRelease, at, global, Qt::LeftButton, Qt::NoButton, Qt::NoModifier);
+    QCoreApplication::sendEvent(window, &press);
+    QCoreApplication::sendEvent(window, &release);
+}
+
+void type(QQuickWindow *window, const QString &text)
+{
+    for (const QChar character : text) {
+        QKeyEvent press(QEvent::KeyPress, Qt::Key_unknown, Qt::NoModifier, QString(character));
+        QKeyEvent release(QEvent::KeyRelease, Qt::Key_unknown, Qt::NoModifier, QString(character));
+        QCoreApplication::sendEvent(window, &press);
+        QCoreApplication::sendEvent(window, &release);
+    }
+}
+
 QStringList qmlErrors;
 void collect(QtMsgType type, const QMessageLogContext &, const QString &message)
 {
@@ -67,8 +93,11 @@ ApplicationWindow {
     }
     property alias manager: manager
     property alias apply: apply
-    SignatureDialog { id: manager; library: signatureLibrary; width: 760 }
-    SignatureApplyDialog { id: apply; library: signatureLibrary; editor: window.fake }
+    SignatureDialog { id: manager; library: signatureLibrary; preferences: uiPreferences }
+    SignatureApplyDialog {
+        id: apply; library: signatureLibrary; editor: window.fake; preferences: uiPreferences
+        onManageRequested: (id) => manager.openOn(id)
+    }
 }
 )";
 
@@ -107,6 +136,7 @@ int main(int argc, char **argv)
         return item ? item : &missing;
     };
     const auto settle = [] { for (int round = 0; round < 5; ++round) QCoreApplication::processEvents(); };
+    auto *quickWindow = qobject_cast<QQuickWindow *>(window.get());
 
     QMetaObject::invokeMethod(manager, "open");
     settle();
@@ -123,14 +153,39 @@ int main(int argc, char **argv)
     QObject *text = find("signatureTextField");
     text->setProperty("text", QStringLiteral("© Test "));
     QMetaObject::invokeMethod(text, "textEdited");
-    QObject *size = find("signatureSizeSlider");
-    size->setProperty("value", 6.5);
-    QMetaObject::invokeMethod(size, "moved");
+    find("signatureSizeSlider")->setProperty("value", 6.5);
     settle();
     const QVariantMap stored = library.signature(id);
     if (!check(stored.value(QStringLiteral("text")).toString() == QStringLiteral("© Test ")
                    && std::abs(stored.value(QStringLiteral("size")).toDouble() - 6.5) < 1e-6,
                "the text and the size reach the library as typed")) return 1;
+
+    // A second one, then the first chosen again in the list: the form and its sliders follow it, and
+    // the name typed with the keyboard is the first one's.
+    QMetaObject::invokeMethod(find("newSignatureButton"), "clicked");
+    settle();
+    const QString second = manager->property("currentId").toString();
+    if (!check(second != id && std::abs(find("signatureSizeSlider")->property("value").toDouble() - 3.0) < 1e-6,
+               "a new signature shows its own size")) return 1;
+    click(quickWindow, find("signatureEntry0"));
+    settle();
+    if (!check(manager->property("currentId").toString() == id
+                   && std::abs(find("signatureSizeSlider")->property("value").toDouble() - 6.5) < 1e-6,
+               "a click in the list opens that signature in the form")) return 1;
+    if (!check(std::abs(library.signature(second).value(QStringLiteral("size")).toDouble() - 3.0) < 1e-6,
+               "showing a signature changes no other")) return 1;
+    QObject *name = find("signatureNameField");
+    click(quickWindow, name);
+    settle();
+    {   // to the end of the name, as a user would
+        QKeyEvent end(QEvent::KeyPress, Qt::Key_End, Qt::NoModifier);
+        QCoreApplication::sendEvent(quickWindow, &end);
+    }
+    type(quickWindow, QStringLiteral(" Club"));
+    settle();
+    if (!check(library.signature(id).value(QStringLiteral("name")).toString() == QStringLiteral("Signature Club")
+                   && library.signature(second).value(QStringLiteral("name")).toString() != QStringLiteral("Signature Club"),
+               "the name typed renames the signature chosen")) return 1;
     if (!check(find("signaturePreview")->property("visible").toBool(), "the preview shows the signature")) return 1;
 
     QObject *automatic = find("automaticSignatureBox");
@@ -148,6 +203,17 @@ int main(int argc, char **argv)
     settle();
     if (!check(apply->property("visible").toBool() && find("signatureChoice")->property("currentIndex").toInt() == 0,
                "the default signature is offered")) return 1;
+    // « Modifier… » opens the manager on the signature chosen, then the photos are still to sign.
+    find("signatureChoice")->setProperty("currentIndex", 1);
+    QMetaObject::invokeMethod(find("editChosenSignatureButton"), "clicked");
+    settle();
+    if (!check(!apply->property("visible").toBool() && manager->property("visible").toBool()
+                   && manager->property("currentId").toString() == second,
+               "« Modifier… » opens the chosen signature in the manager")) return 1;
+    QMetaObject::invokeMethod(manager, "close");
+    QMetaObject::invokeMethod(apply, "openFor", Q_ARG(QVariant, QVariant(QStringList{
+        QStringLiteral("file:///a.png"), QStringLiteral("C:/photos/b.png")})));
+    settle();
     QMetaObject::invokeMethod(find("applySignatureButton"), "clicked");
     settle();
     const QVariantList files = plain(editor->property("files")).toList();
@@ -159,9 +225,11 @@ int main(int argc, char **argv)
 
     QMetaObject::invokeMethod(manager, "open");
     settle();
-    QMetaObject::invokeMethod(find("removeSignatureButton"), "clicked");
-    settle();
-    if (!check(library.signatures().isEmpty() && !library.automaticStyle(), "« Supprimer » removes it")) return 1;
+    for (int round = 0; round < 2; ++round) {
+        QMetaObject::invokeMethod(find("removeSignatureButton"), "clicked");
+        settle();
+    }
+    if (!check(library.signatures().isEmpty() && !library.automaticStyle(), "« Supprimer » removes them")) return 1;
     if (!check(qmlErrors.isEmpty(), "no QML error")) return 1;
     std::cout << "signature QML tests passed\n";
     return 0;

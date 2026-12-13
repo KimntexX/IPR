@@ -664,18 +664,15 @@ ApplicationWindow {
     SignatureDialog {
         id: signatureDialog
         library: signatureLibrary
-        anchors.centerIn: Overlay.overlay
-        width: Math.min(root.width - 40, 760)
-        palette: root.palette
+        preferences: uiPreferences
     }
 
     SignatureApplyDialog {
         id: signatureApplyDialog
         library: signatureLibrary
         editor: imageEditor
-        anchors.centerIn: Overlay.overlay
-        palette: root.palette
-        onManageRequested: signatureDialog.open()
+        preferences: uiPreferences
+        onManageRequested: (id) => signatureDialog.openOn(id)
     }
 
     ExportAccountsDialog {

@@ -123,7 +123,7 @@ Basic.Dialog {
                 onActivated: address.text = currentValue
                 HelpTip { text: qsTr("Renseigne l’adresse d’un service installé sur cet ordinateur.") }
             }
-            Basic.TextField {
+            PreferenceTextField {
                 id: address
                 objectName: "driveAddress"
                 Layout.fillWidth: true
@@ -131,7 +131,7 @@ Basic.Dialog {
                 Accessible.name: placeholderText
                 inputMethodHints: Qt.ImhUrlCharactersOnly
             }
-            Basic.TextField {
+            PreferenceTextField {
                 id: token
                 Layout.fillWidth: true
                 placeholderText: qsTr("Jeton avec le droit d’envoi")
