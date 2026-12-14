@@ -6,8 +6,10 @@ Sur GitHub, les archives récupérables proviennent seulement de `dev`/`main`,
 du commit exact validé par la CI. Les branches de groupe et PR publient des
 journaux de test, pas des exécutables. Les tags n'ont pas de livraison séparée.
 Sur Windows, leurs DLL doivent être accessibles dans PATH ; sur macOS, utiliser
-les dépendances Homebrew de même architecture ; sur Linux, préférer le paquet
-natif de sa distribution. Un binaire Linux n'est pas universel entre distributions.
+les dépendances Homebrew de même architecture. Un binaire Linux n'est pas
+universel entre distributions : sous Linux, les utilisateurs reçoivent le
+Flatpak (`flatpak/`, construit par `scripts/linux_flatpak.py` sur le runtime
+KDE de Flathub) et l'AppImage tirée du standalone Ubuntu 24.04 (#88).
 
 Les profils DCP/LCP et les calibrations privées ne sont jamais distribués par la
 CI. Les dossiers de profils sont intentionnellement vides. Ajouter uniquement

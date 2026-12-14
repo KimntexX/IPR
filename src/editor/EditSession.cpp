@@ -13,6 +13,7 @@ EditRecipe::Settings ontoPhoto(EditRecipe::Settings copied, const EditRecipe::Se
     copied.localMasks = photo.localMasks;       // and so do zones drawn on it
     copied.retouches = photo.retouches;
     copied.automaticWhiteBalance = photo.automaticWhiteBalance;
+    copied.signature = photo.signature;         // signed through its own command only
     return copied;
 }
 

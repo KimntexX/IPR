@@ -4,6 +4,7 @@
 #include "ColorMixer.h"
 #include "Geometry.h"
 #include "LocalAdjustments.h"
+#include "PhotoSignature.h"
 #include "Retouch.h"
 #include "PointColor.h"
 #include "ToneCurve.h"
@@ -59,6 +60,8 @@ struct Settings
     Geometry::Settings geometry;
     LocalAdjustments::Masks localMasks;
     Retouch::Operations retouches;
+    // Written on JPEG, PNG and TIFF exports, never on the rendered pixels (sidecar v18).
+    PhotoSignature::Mark signature;
 };
 
 struct RawDevelopment

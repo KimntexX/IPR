@@ -1,0 +1,111 @@
+\chapter{Installing IPR}
+\label{chap:installation}
+IPR is downloaded from the \emph{Download} page of
+\href{https://ipr.drive-photo.fr/}{ipr.drive-photo.fr}. It offers the latest
+published version, one file per system, with its SHA-256 checksum.
+Earlier versions remain on the GitHub releases page.
+
+\section{Checking the downloaded file}
+Before opening the file, compute its checksum and compare it with the one on
+the download page: they must be identical. The page gives the command for
+each system, followed by the file name: on Windows, in PowerShell,
+\chemin{Get-FileHash} with the option \chemin{-Algorithm SHA256}; on Linux,
+\chemin{sha256sum}; on macOS, \chemin{shasum -a 256}.
+
+\attention{A different checksum means an incomplete or altered file:
+delete it and download it again.}
+
+\section{Windows}
+Windows 10 or 11, 64-bit. Two files are offered; both include the AI
+features (denoising and object detection), turned off by default (see the
+chapter on AI).
+
+\paragraph{Installer, recommended.}
+\begin{enumerate}
+\item Run \chemin{IPR-...-windows-x64-setup.exe}. No administrator rights
+are asked for: IPR is installed for the current account, in the user's
+programs folder (\chemin{AppData}).
+\item The installer is not signed yet: Windows may show
+“Windows protected your PC”. After checking the checksum, choose
+\emph{More info}, then \emph{Run anyway}.
+\item Follow the wizard. A desktop icon is offered, unticked by default.
+IPR can be started at the end, then from the Start menu.
+\end{enumerate}
+
+To move to a new version, run its installer: it replaces the program in the
+same place and closes IPR if it is open. To uninstall, open \emph{Settings},
+\emph{Apps}, \emph{Installed apps}, then choose
+\emph{IPR - Image Processing Room} and \emph{Uninstall}.
+Neither an update nor an uninstallation touches the photos, the \chemin{.ipr}
+sidecars, the preferences or personal profiles.
+
+\paragraph{Portable archive.}
+Extract \chemin{IPR-...-windows-x64-standalone.zip} into a folder you can
+write to, then run \chemin{appIPR.exe} in its \chemin{bin} subfolder.
+Nothing is installed: deleting the folder removes IPR.
+
+\section{Linux}
+Three files are offered, for 64-bit x86 processors. The AI features are not
+available on Linux yet. Each package is started automatically on Fedora,
+Debian, Ubuntu and Arch, but not yet on a real desktop: please report the
+result, success included.
+
+\paragraph{Flatpak, recommended.}
+It works on every distribution that has Flatpak: Fedora, Red Hat, Debian,
+Ubuntu, Manjaro, and so on. Install Flatpak with the distribution's package
+manager if it is missing, then, in a terminal:
+\begin{enumerate}
+\item add Flathub, which provides the KDE runtime IPR needs, with the
+command\\ \chemin{flatpak remote-add --user --if-not-exists flathub}\\
+followed by the address\\ \chemin{https://dl.flathub.org/repo/flathub.flatpakrepo};
+\item install the file for your account:\\
+\chemin{flatpak install --user IPR-...-linux-x86_64.flatpak};
+the first installation also downloads the KDE runtime;
+\item start IPR from the applications menu, or with the command\\
+\chemin{flatpak run fr.drive_photo.IPR}.
+\end{enumerate}
+
+The Flatpak is kept apart from the rest of the system. It reaches the home
+folder and removable drives (\chemin{/media}, \chemin{/run/media},
+\chemin{/mnt}): photos stored elsewhere are not visible. Drive tokens are
+kept by the desktop's keyring (GNOME Keyring or KWallet).
+
+To move to a new version, install its file over the old one:\\
+\chemin{flatpak install --user --reinstall IPR-...-linux-x86_64.flatpak}.\\
+To uninstall: \chemin{flatpak uninstall --user fr.drive_photo.IPR}.
+The preferences stay in \chemin{~/.var/app/fr.drive_photo.IPR}, unless the
+option \chemin{--delete-data} is given. Photos and their \chemin{.ipr}
+sidecars are never touched.
+
+\paragraph{AppImage.}
+One file, no installation, for a recent distribution (glibc 2.39 or later:
+Ubuntu 24.04, Debian 13, Fedora 40, Arch). Make it executable, then run it:\\
+\chemin{chmod +x IPR-...-linux-x86_64.AppImage}\\
+\chemin{./IPR-...-linux-x86_64.AppImage}\\
+If it does not start for lack of
+FUSE, add \chemin{--appimage-extract-and-run} to the command. Replacing the
+file with the one of a new version updates IPR; deleting it removes IPR.
+On an older distribution, such as Red Hat 9 or Debian 12, use the Flatpak.
+
+\paragraph{Ubuntu 24.04 archive.}
+Extract the archive\\
+\chemin{IPR-...-ubuntu-24.04-x64-standalone.tar.gz},\\
+then run
+\chemin{appIPR} in the \chemin{bin} subfolder. It is checked on
+Ubuntu 24.04 only.
+
+\section{macOS (experimental)}
+Two archives are offered: Apple Silicon (M1 and later) and Intel, for
+macOS 15 or later. They are built and started automatically, but have never
+been tried on a real Mac. They do not include the AI features.
+\begin{enumerate}
+\item Extract the archive, then drag \chemin{appIPR.app} into the
+\emph{Applications} folder.
+\item IPR is not signed by Apple: at the first start, macOS refuses to open
+it. Choose \emph{OK}.
+\item Open \emph{System Settings}, then \emph{Privacy \& Security}, click
+\emph{Open Anyway} next to \chemin{appIPR}, and confirm.
+\end{enumerate}
+
+\attention{On macOS as on Linux, please report the result of a first start,
+successful or not, from the \emph{Report} page of the website.}

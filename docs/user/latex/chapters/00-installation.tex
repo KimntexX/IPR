@@ -1,0 +1,113 @@
+\chapter{Installer IPR}
+\label{chap:installation}
+IPR se télécharge depuis la page \emph{Télécharger} du site
+\href{https://ipr.drive-photo.fr/}{ipr.drive-photo.fr}. Elle propose la dernière
+version publiée, un fichier par système, avec son empreinte SHA-256.
+Les versions précédentes restent sur la page des releases GitHub.
+
+\section{Vérifier le fichier téléchargé}
+Avant d’ouvrir le fichier, calculer son empreinte et la comparer à celle de
+la page de téléchargement : elles doivent être identiques. La page donne la
+commande de chaque système, suivie du nom du fichier : sous Windows, dans
+PowerShell, \chemin{Get-FileHash} avec l’option \chemin{-Algorithm SHA256} ;
+sous Linux, \chemin{sha256sum} ; sous macOS, \chemin{shasum -a 256}.
+
+\attention{Une empreinte différente signale un fichier incomplet ou modifié :
+le supprimer et le télécharger de nouveau.}
+
+\section{Windows}
+Windows 10 ou 11, 64 bits. Deux fichiers sont proposés ; tous deux
+comprennent les fonctions d’IA (débruitage et détection d’objets),
+désactivées par défaut (voir le chapitre consacré à l’IA).
+
+\paragraph{Installateur, recommandé.}
+\begin{enumerate}
+\item Lancer \chemin{IPR-...-windows-x64-setup.exe}. Aucun droit
+d’administrateur n’est demandé : IPR s’installe pour le compte courant,
+dans le dossier des programmes de l’utilisateur (\chemin{AppData}).
+\item L’installateur n’est pas encore signé : Windows peut afficher
+« Windows a protégé votre ordinateur ». Après avoir vérifié l’empreinte,
+choisir \emph{Informations complémentaires}, puis \emph{Exécuter quand même}.
+\item Suivre l’assistant. Une icône sur le bureau est proposée, décochée
+par défaut. IPR peut être lancé à la fin, puis depuis le menu Démarrer.
+\end{enumerate}
+
+Pour passer à une nouvelle version, lancer son installateur : il remplace
+le programme au même endroit et ferme IPR s’il est ouvert. Pour désinstaller,
+ouvrir \emph{Paramètres}, \emph{Applications}, \emph{Applications installées},
+puis choisir \emph{IPR - Image Processing Room} et \emph{Désinstaller}.
+Ni la mise à jour ni la désinstallation ne touchent aux photos, aux
+compagnons \chemin{.ipr}, aux préférences ni aux profils personnels.
+
+\paragraph{Archive portable.}
+Décompresser \chemin{IPR-...-windows-x64-standalone.zip} dans un dossier
+où l’on peut écrire, puis lancer \chemin{appIPR.exe} dans son sous-dossier
+\chemin{bin}. Rien n’est installé : supprimer le dossier suffit à retirer IPR.
+
+\section{Linux}
+Trois fichiers sont proposés, pour les processeurs x86 64 bits. Les fonctions
+d’IA ne sont pas encore disponibles sous Linux. Le démarrage de chaque
+paquet est vérifié automatiquement sur Fedora, Debian, Ubuntu et Arch, mais
+pas encore sur un vrai bureau : signaler le résultat, réussite comprise.
+
+\paragraph{Flatpak, recommandé.}
+Il fonctionne sur toutes les distributions qui ont Flatpak : Fedora,
+Red Hat, Debian, Ubuntu, Manjaro, etc. Installer Flatpak avec le
+gestionnaire de paquets de la distribution s’il manque, puis, dans un terminal :
+\begin{enumerate}
+\item ajouter Flathub, qui fournit le moteur KDE dont IPR a besoin, avec
+la commande\\ \chemin{flatpak remote-add --user --if-not-exists flathub}\\
+suivie de l’adresse\\ \chemin{https://dl.flathub.org/repo/flathub.flatpakrepo} ;
+\item installer le fichier pour son compte :\\
+\chemin{flatpak install --user IPR-...-linux-x86_64.flatpak} ;
+la première installation télécharge aussi le moteur KDE ;
+\item lancer IPR depuis le menu des applications, ou avec la commande\\
+\chemin{flatpak run fr.drive_photo.IPR}.
+\end{enumerate}
+
+Le Flatpak est mis à l’écart du reste du système. Il accède au dossier
+personnel et aux disques amovibles (\chemin{/media}, \chemin{/run/media},
+\chemin{/mnt}) : des photos rangées ailleurs ne sont pas visibles. Les jetons
+des drives sont gardés par le trousseau du bureau (GNOME Keyring ou KWallet).
+
+Pour passer à une nouvelle version, installer son fichier par-dessus
+l’ancienne :\\ \chemin{flatpak install --user --reinstall IPR-...-linux-x86_64.flatpak}.\\
+Pour désinstaller : \chemin{flatpak uninstall --user fr.drive_photo.IPR}.
+Les préférences restent dans \chemin{~/.var/app/fr.drive_photo.IPR}, sauf
+avec l’option \chemin{--delete-data}. Les photos et leurs compagnons
+\chemin{.ipr} ne sont jamais touchés.
+
+\paragraph{AppImage.}
+Un seul fichier, sans installation, pour une distribution récente
+(glibc 2.39 ou plus : Ubuntu 24.04, Debian 13, Fedora 40, Arch). Le rendre
+exécutable, puis le lancer :\\
+\chemin{chmod +x IPR-...-linux-x86_64.AppImage}\\
+\chemin{./IPR-...-linux-x86_64.AppImage}\\
+S’il ne démarre pas
+faute de FUSE, ajouter \chemin{--appimage-extract-and-run} à la commande.
+Remplacer le fichier par celui d’une nouvelle version met IPR à jour ;
+le supprimer retire IPR. Sur une distribution plus ancienne, comme Red Hat 9
+ou Debian 12, utiliser le Flatpak.
+
+\paragraph{Archive Ubuntu 24.04.}
+Décompresser l’archive\\
+\chemin{IPR-...-ubuntu-24.04-x64-standalone.tar.gz},\\
+puis lancer \chemin{appIPR} dans le sous-dossier \chemin{bin}. Elle n’est
+vérifiée que sur Ubuntu 24.04.
+
+\section{macOS (expérimental)}
+Deux archives sont proposées : Apple Silicon (M1 et suivants) et Intel,
+pour macOS 15 ou plus récent. Elles sont construites et démarrées
+automatiquement, mais n’ont jamais été essayées sur un vrai Mac. Les
+fonctions d’IA n’y sont pas.
+\begin{enumerate}
+\item Décompresser l’archive, puis glisser \chemin{appIPR.app} dans le
+dossier \emph{Applications}.
+\item IPR n’est pas signé par Apple : au premier lancement, macOS refuse
+de l’ouvrir. Choisir \emph{OK}.
+\item Ouvrir \emph{Réglages Système}, puis \emph{Confidentialité et sécurité},
+cliquer sur \emph{Ouvrir quand même} en face d’\chemin{appIPR}, puis confirmer.
+\end{enumerate}
+
+\attention{Sur macOS comme sous Linux, merci de signaler le résultat d’un
+premier lancement, réussi ou non, depuis la page \emph{Signaler} du site.}

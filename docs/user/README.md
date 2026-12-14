@@ -18,7 +18,9 @@ une nouvelle validation photographique.
 **Compléments jusqu'au 10 décembre 2026 :** la case du signal RAW signé a
 disparu, IPR choisit seul le développement (chapitre Bruit) ; maintenir le clic
 sur le nom d'un réglage montre la photo sans lui (aide-mémoire clavier) ;
-**Édition → Drives** envoie des photos vers un drive (chapitre Export). Voir le [bilan IHM](../architecture/suivi-raccordements-ihm.md)
+**Édition → Drives** envoie des photos vers un drive (chapitre Export).
+Le 11 décembre 2026, un chapitre **Installer IPR** ouvre le livre : Windows,
+Linux (Flatpak, AppImage, archive) et macOS expérimental. Voir le [bilan IHM](../architecture/suivi-raccordements-ihm.md)
 et la [feuille de route bêta](../architecture/roadmap-beta.md).
 
 - [Source principale LaTeX](latex/ipr-livre-utilisateur.tex).

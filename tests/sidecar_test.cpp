@@ -402,8 +402,8 @@ int main(int argc, char **argv)
         if (!check(in && in->format == Sidecar::Format::Current && in->settings.retouches.size() == 1 &&
                        in->settings.retouches[0] == byObject && !in->settings.retouches[0].objectPixels,
                    "its object and margin are read back, its pixels are not in the sidecar")) return 1;
-        if (!check(documentOf(source).value(QStringLiteral("ipr")).toMap().value(QStringLiteral("format")).toInteger() == 17,
-                   "it is written at format 17")) return 1;
+        if (!check(documentOf(source).value(QStringLiteral("ipr")).toMap().value(QStringLiteral("format")).toInteger() == Sidecar::FormatVersion,
+                   "it is written at the current format")) return 1;
         // A format 16 file has retouches without objects: they read as before.
         withRetouch->settings.retouches = {};
         Retouch::Operation stroked;

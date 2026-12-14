@@ -18,7 +18,9 @@ photographic validation.
 **Additions up to 10 December 2026:** the signed-RAW checkbox is gone, IPR
 chooses the development by itself (Noise chapter); holding the click on an
 adjustment's name shows the photo without it (keyboard reference);
-**Edit → Drives** sends photos to a drive (Export chapter). See the [UI status](../architecture/suivi-raccordements-ihm.md)
+**Edit → Drives** sends photos to a drive (Export chapter).
+On 11 December 2026, an **Installing IPR** chapter opens the book: Windows,
+Linux (Flatpak, AppImage, archive) and experimental macOS. See the [UI status](../architecture/suivi-raccordements-ihm.md)
 and [beta roadmap](../architecture/roadmap-beta.md).
 
 - [French LaTeX root](latex/ipr-livre-utilisateur.tex).

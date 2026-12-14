@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>fr.drive_photo.IPR</id>
+  <name>IPR</name>
+  <summary>Develop and retouch RAW photos</summary>
+  <summary xml:lang="fr">Développer et retoucher des photos RAW</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>AGPL-3.0-or-later</project_license>
+  <developer id="fr.drive_photo">
+    <name>IPR contributors</name>
+  </developer>
+  <description>
+    <p>IPR develops RAW photos (CR2, CR3, DNG) and JPEG or TIFF images: light, colour, curves,
+      noise reduction, sharpening, lens corrections, masks and retouching. Adjustments are saved
+      in an .ipr file beside each photo, never in the photo itself.</p>
+    <p xml:lang="fr">IPR développe les photos RAW (CR2, CR3, DNG) et les images JPEG ou TIFF :
+      lumière, couleur, courbes, réduction du bruit, netteté, corrections d'objectif, masques et
+      retouche. Les réglages sont enregistrés dans un fichier .ipr à côté de chaque photo, jamais
+      dans la photo elle-même.</p>
+  </description>
+  <launchable type="desktop-id">fr.drive_photo.IPR.desktop</launchable>
+  <url type="homepage">https://ipr.drive-photo.fr/</url>
+  <url type="bugtracker">https://github.com/KimntexX/IPR/issues</url>
+  <url type="vcs-browser">https://github.com/KimntexX/IPR</url>
+  <categories>
+    <category>Graphics</category>
+    <category>Photography</category>
+  </categories>
+  <content_rating type="oars-1.1"/>
+</component>

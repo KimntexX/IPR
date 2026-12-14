@@ -18,8 +18,10 @@ liens ci-dessous y mènent.
   mesures restent sur `dev`.
 - Distributions autorisées : Windows x64 standalone (ZIP et installateur),
   avec ONNX Runtime 1.23.0 (DirectML) et les modèles de débruitage et de
-  détection ; Windows x64 système et Linux Ubuntu standalone, **sans les
-  fonctions d'IA**. Archives macOS autonomes arm64 et Intel,
+  détection ; Windows x64 système, Linux en Flatpak (runtime KDE de Flathub),
+  en AppImage (glibc 2.39 ou plus) et en archive Ubuntu standalone, **sans les
+  fonctions d'IA** ; leur démarrage est vérifié en CI, pas encore sur un vrai
+  bureau ([#88](https://github.com/KimntexX/IPR/issues/88)). Archives macOS autonomes arm64 et Intel,
   construites et démarrées en CI depuis le 10 décembre 2026, mais **ni
   essayées sur un Mac ni signées par Apple** : proposées comme expérimentales,
   sans les fonctions d'IA ([#20](https://github.com/KimntexX/IPR/issues/20)).

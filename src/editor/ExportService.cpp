@@ -30,14 +30,15 @@ bool hasEmptyZones(const ipr::Image &rgba)
 } // namespace
 
 Result writeImage(const ColorPipeline::WorkingImage &source, const Settings &settings, const QString &target,
-                  const QString &format, int quality)
+                  const QString &format, int quality, const AutomaticSignature &automatic)
 {
     if (!ImageExporter::supports(format))
         return {false, QCoreApplication::translate("ExportService", "Format d'export non pris en charge : %1").arg(format)};
     const ColorPipeline::WorkingImage rendered = RenderChain::cropped(RenderChain::workingImage(source, settings), settings.geometry);
     if (rendered.isNull())
         return {false, QCoreApplication::translate("ExportService", "Échec du rendu avant export.")};
-    Result result = ImageExporter::write(rendered, target, format, quality);
+    const std::optional<PhotoSignature::Style> signature = PhotoSignature::effective(settings.signature, automatic);
+    Result result = ImageExporter::write(rendered, target, format, quality, signature ? &*signature : nullptr);
     if (result.success && format != QStringLiteral("PNG") && format != QStringLiteral("TIFF") &&
         hasEmptyZones(rendered.linearRgba))
         result.message += QCoreApplication::translate("ExportService", " Ce format n'a pas de transparence : les zones vides sont noires.");
@@ -56,7 +57,7 @@ QImage renderSrgb16(const ColorPipeline::WorkingImage &source, const Settings &s
 
 Result exportImage(const ColorPipeline::WorkingImage &source, const Settings &settings, const QString &target,
                    const QString &format, int quality, ImageCacheController *controller, quint64 peak,
-                   const Decoder &rebuild, const QString &rebuildFile)
+                   const Decoder &rebuild, const QString &rebuildFile, const AutomaticSignature &automatic)
 {
     if (!controller)
         return {false, QCoreApplication::translate("ExportService", "Échec du rendu avant export.")};
@@ -64,7 +65,7 @@ Result exportImage(const ColorPipeline::WorkingImage &source, const Settings &se
     if (!admission.reservation) return {false, admission.error};
     const auto release = qScopeGuard([&] { controller->release(admission.reservation); });
     if (!rebuild)
-        return writeImage(source, settings, target, format, quality);
+        return writeImage(source, settings, target, format, quality, automatic);
     Decoded master = rebuild(rebuildFile, std::make_shared<std::atomic_bool>(false));
     if (master.image.isNull())
         return {false, QCoreApplication::translate("ExportService", "Échec de la reconstruction pleine résolution : %1").arg(master.error)};
@@ -72,12 +73,13 @@ Result exportImage(const ColorPipeline::WorkingImage &source, const Settings &se
         return {false, master.neuralReason};
     // Same tone weights as the preview the user validated.
     master.image.toneStatistics = source.toneStatistics;
-    return writeImage(master.image, settings, target, format, quality);
+    return writeImage(master.image, settings, target, format, quality, automatic);
 }
 
 BatchResult exportFiles(Tasks::Context &context, const QStringList &files, const QString &folder,
                         const QString &format, int quality, ImageCacheController *controller,
-                        const ImageCacheController::CancelToken &cancel, const Decoder &decode)
+                        const ImageCacheController::CancelToken &cancel, const Decoder &decode,
+                        const AutomaticSignature &automatic)
 {
     BatchResult result;
     const int total = int(files.size());
@@ -115,7 +117,7 @@ BatchResult exportFiles(Tasks::Context &context, const QStringList &files, const
             QDir(folder).filePath(base + QStringLiteral("-IPR.") + suffix));
         const Result written = loaded.image.isNull()
             ? Result{false, loaded.error}
-            : writeImage(loaded.image, settings, target, format, quality);
+            : writeImage(loaded.image, settings, target, format, quality, automatic);
         if (written.success) {
             ++result.written;
             result.writtenPaths.append(written.path);
@@ -151,6 +153,37 @@ BatchResult applyToFiles(const QStringList &files, const Settings &settings, boo
             copied.tint = 0;
         }
         target.settings = std::move(copied);
+        target.history.record(RecipeCodec::encodeRecipe(target.settings, target.raw));
+        if (Sidecar::write(fileName, target))
+            ++result.written;
+        else
+            result.failed.append(QFileInfo(fileName).fileName());
+    }
+    return result;
+}
+
+BatchResult markFiles(const QStringList &files, const PhotoSignature::Mark &mark,
+                      const QHash<QString, UserImageMetadata> &annotations)
+{
+    BatchResult result;
+    for (const QString &fileName : files) {
+        Sidecar::Document target;
+        if (std::optional<Sidecar::Document> saved = Sidecar::read(fileName)) {
+            target = std::move(*saved);   // a newer IPR's file is then refused by Sidecar::write
+            if (target.history.isEmpty())
+                target.history.reset(RecipeCodec::encodeRecipe(target.settings, target.raw));
+        } else {
+            target.metadata = annotations.value(fileName);
+            target.raw.normalizationEnabled = true;
+            target.settings.temperature = static_cast<int>(std::lround(
+                ImageImport::referenceWhiteBalanceKelvin(fileName).value_or(5200.0)));
+            target.history.reset(RecipeCodec::encodeRecipe(target.settings, target.raw));
+        }
+        if (target.settings.signature == mark) {
+            ++result.written;   // already so: nothing to record
+            continue;
+        }
+        target.settings.signature = mark;
         target.history.record(RecipeCodec::encodeRecipe(target.settings, target.raw));
         if (Sidecar::write(fileName, target))
             ++result.written;

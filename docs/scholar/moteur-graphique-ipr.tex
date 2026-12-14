@@ -5,7 +5,9 @@
 
 \section{Nature du moteur et frontière d'import}
 Le moteur est un traitement d'image sur CPU, pas un moteur 3D. C++/Qt
-orchestre des tampons OpenCV ; QML affiche les aperçus. LibRaw reste le
+orchestre des tampons OpenCV ; QML affiche les aperçus. Depuis
+\texttt{v0.7.128-beta} (novembre 2026), ces tampons sont ceux de la couche
+image d'IPR, \texttt{ipr::Image} ; OpenCV n'est plus une dépendance. LibRaw reste le
 backend RAW courant, mais les adaptateurs enregistrés rejoignent la même
 frontière que les lecteurs raster Qt : \texttt{ImageImport::Result}.
 Un nouveau format exige un véritable lecteur, pas seulement une extension.

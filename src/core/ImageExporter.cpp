@@ -287,7 +287,7 @@ Result publishEncoded(const QString &target, const QString &format,
 }
 
 Result write(const ColorPipeline::WorkingImage &rendered, const QString &target,
-             const QString &format, int quality)
+             const QString &format, int quality, const PhotoSignature::Style *signature)
 {
     const QString normalized = normalizedFormat(format);
     const QString normalizedTarget = normalizedPath(target, normalized);
@@ -328,7 +328,7 @@ Result write(const ColorPipeline::WorkingImage &rendered, const QString &target,
     if (jpeg)
         writer.setQuality(qBound(0, quality, 100));
     QString colorError;
-    const QImage output = ColorPipeline::toSrgb(
+    QImage output = ColorPipeline::toSrgb(
         rendered,
         jpeg ? ColorPipeline::OutputFormat::Jpeg8Bit
              : ColorPipeline::OutputFormat::HighBitDepth,
@@ -337,6 +337,8 @@ Result write(const ColorPipeline::WorkingImage &rendered, const QString &target,
         destination.cancelWriting();
         return {false, tr("Échec de la conversion couleur : %1").arg(colorError)};
     }
+    if (signature)
+        PhotoSignature::draw(output, *signature);
     if (!writer.write(output)) {
         destination.cancelWriting();
         return {false, tr("Échec de l'export : %1").arg(writer.errorString())};

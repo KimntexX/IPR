@@ -8,9 +8,7 @@
 #elif defined(Q_OS_MACOS)
 #include <Security/Security.h>
 #elif defined(Q_OS_LINUX)
-#include <QProcess>
-#include <QStringList>
-#include <QStandardPaths>
+#include "LinuxSecret.h"
 #endif
 
 namespace {
@@ -137,43 +135,19 @@ bool remove(const QString &key)
     return status == errSecSuccess || status == errSecItemNotFound;
 }
 #elif defined(Q_OS_LINUX)
-std::pair<bool, QByteArray> secretTool(QStringList args, const QString &key, const QByteArray &secret = {})
-{
-    const auto path = QStandardPaths::findExecutable(QStringLiteral("secret-tool"));
-    if (path.isEmpty())
-        return {};
-    args << QStringLiteral("application") << QStringLiteral("IPR")
-         << QStringLiteral("account") << key;
-    QProcess process;
-    process.setStandardErrorFile(QProcess::nullDevice());
-    process.start(path, args);
-    if (!process.waitForStarted(2000))
-        return {};
-    if (!secret.isEmpty())
-        process.write(secret);
-    process.closeWriteChannel();
-    if (!process.waitForFinished(4000)) {
-        process.kill();
-        process.waitForFinished(1000);
-        return {};
-    }
-    return {process.exitStatus() == QProcess::NormalExit && process.exitCode() == 0,
-            process.readAllStandardOutput().trimmed()};
-}
-
 QByteArray read(const QString &key)
 {
-    return secretTool({QStringLiteral("lookup")}, key).second;
+    return QByteArray::fromStdString(LinuxSecret::lookup(key.toStdString()));
 }
 
 bool write(const QString &key, const QByteArray &token)
 {
-    return secretTool({QStringLiteral("store"), QStringLiteral("--label=IPR Remote")}, key, token).first;
+    return LinuxSecret::store(key.toStdString(), token.toStdString());
 }
 
 bool remove(const QString &key)
 {
-    return secretTool({QStringLiteral("clear")}, key).first;
+    return LinuxSecret::clear(key.toStdString());
 }
 #else
 QByteArray read(const QString &) { return {}; }

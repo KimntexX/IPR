@@ -1,0 +1,87 @@
+{
+  "campaign_id": "p1-lanczos-speed-v001-20261210T164544Z",
+  "analyzer_version": 1,
+  "protocol": "P1 and issue #31: speed of the Lanczos kernel at identical data and conditions",
+  "protocol_version": 1,
+  "schema_version": 1,
+  "data_version": 1,
+  "measured_at_utc": "2026-12-10T16:45:44Z",
+  "baseline_commit": "80e1c4f",
+  "candidate": "patch_lanczos_speed: positions of a perspective block and of a remap row computed in a loop of their own, rounded without a library call",
+  "machine": {
+    "cpu": "12th Gen Intel(R) Core(TM) i7-12700K",
+    "memory": "15.8 GB, 3.8 GB free while measuring: the loaded workstation",
+    "os": "Windows 11"
+  },
+  "compilers": {
+    "msvc": "19.44.35228 x64, /O2 /Ob2 /DNDEBUG /EHsc /MD, C++17: the compiler of the Windows package",
+    "clang": "clang-cl 19.1.5 x64, /O2 /DNDEBUG /EHsc /MD, C++17: the kind of compiler of the macOS build, run here on the same machine"
+  },
+  "reference": {
+    "library": "OpenCV 4.14.0, prebuilt opencv_world4140 (vc16), outside the repository",
+    "calls": "cv::warpPerspective(INTER_LANCZOS4 | WARP_INVERSE_MAP, BORDER_REPLICATE) and cv::remap(INTER_LANCZOS4, BORDER_REPLICATE), cv::setNumThreads(threads)"
+  },
+  "bench": {
+    "description": "One program per side, outside the repository, sha256 of its source given. Uniform noise image from std::mt19937(31); homography of 0.4 degree, scale 1.0015, shift (3.37, -2.81), perspective terms 1.2e-7 and -0.8e-7, the kind the stack alignment uses; remap by a smooth field (2.3 px and 1.9 px sine waves). LastPixel outside. Median of 5 runs at 8 threads, of 2 runs at 1 thread. FNV-1a 64 of the output bits.",
+    "source_sha256": "dfdfdb539c8d61e0629a074559e3474df6fc1e2361937b333406735684a2b0dc",
+    "size": [6960, 4640],
+    "noise_note": "Workstation busy with other programs; runs alternated between versions. Differences under about 5 % are within the noise."
+  },
+  "bit_identity": {
+    "result": "identical",
+    "hashes": {
+      "3_channels": {"perspective": "cfe33b1f608fb4ca", "remap": "7d700c59ee2ddc69"},
+      "4_channels": {"perspective": "db32b04f38744f20", "remap": "390460b73c89eaef"}
+    },
+    "note": "Same hashes for OpenCV 4.14, the baseline and the candidate, with MSVC and with clang, at 1 and 8 threads; also at 3000 x 2000."
+  },
+  "results_ms": {
+    "msvc": {
+      "baseline": {
+        "3_channels": {"threads_8": {"perspective": 316.2, "remap": 224.2}, "threads_1": {"perspective": 1780.9, "remap": 1491.8}},
+        "4_channels": {"threads_8": {"perspective": 444.5, "remap": 344.2}, "threads_1": {"perspective": 2191.3, "remap": 1894.3}}
+      },
+      "candidate": {
+        "3_channels": {"threads_8": {"perspective": 260.0, "remap": 212.7}, "threads_1": {"perspective": 1524.0, "remap": 1317.9}},
+        "4_channels": {"threads_8": {"perspective": 344.5, "remap": 260.0}, "threads_1": {"perspective": 1822.4, "remap": 1691.8}}
+      }
+    },
+    "clang": {
+      "baseline": {
+        "3_channels": {"threads_8": {"perspective": 248.1, "remap": 155.2}, "threads_1": {"perspective": 1400.7, "remap": 1168.4}},
+        "4_channels": {"threads_8": {"perspective": 238.9, "remap": 144.9}, "threads_1": {"perspective": 1151.5, "remap": 825.1}}
+      },
+      "candidate": {
+        "3_channels": {"threads_8": {"perspective": 211.5, "remap": 155.2}, "threads_1": {"perspective": 1170.6, "remap": 1041.4}},
+        "4_channels": {"threads_8": {"perspective": 215.0, "remap": 129.7}, "threads_1": {"perspective": 842.0, "remap": 704.1}}
+      }
+    },
+    "opencv_4_14": {
+      "runs": [
+        {
+          "3_channels": {"threads_8": {"perspective": 185.5, "remap": 164.6}, "threads_1": {"perspective": 1204.0, "remap": 1077.0}},
+          "4_channels": {"threads_8": {"perspective": 317.0, "remap": 264.2}, "threads_1": {"perspective": 1680.6, "remap": 1391.7}}
+        },
+        {
+          "3_channels": {"threads_8": {"perspective": 164.0, "remap": 157.1}, "threads_1": {"perspective": 1318.4, "remap": 1039.5}},
+          "4_channels": {"threads_8": {"perspective": 266.3, "remap": 246.6}, "threads_1": {"perspective": 1490.7, "remap": 1337.1}}
+        }
+      ]
+    }
+  },
+  "tried_and_dropped": [
+    {"change": "Reader templated on taps and channels, chosen once per call instead of per pixel", "effect": "within the noise with MSVC and clang", "kept": false},
+    {"change": "Output in tiles of 32 rows x 128 columns, as OpenCV", "effect": "within the noise: the gap is not the cache", "kept": false},
+    {"change": "Sum one channel at a time, each row in one expression, as OpenCV writes it", "effect": "within the noise with MSVC; slower with clang, which no longer vectorizes over the channels", "kept": false},
+    {"change": "MSVC /arch:AVX2 (diagnosis only)", "effect": "within the noise: the instruction set is not the gap", "kept": false}
+  ],
+  "findings": [
+    "The gap is no longer three times: with MSVC, after the change, Lanczos is 1.4 to 1.6 times slower than OpenCV in perspective and 1.3 times in remap on 3 channels; on 4 channels 1.1 to 1.3 times in perspective and at parity in remap.",
+    "The rest of the gap is the compiler. MSVC keeps the 8 x 8 sum scalar; clang vectorizes it over the channels from the same standard C++ and, after the change, is at parity with OpenCV in remap on 3 channels and faster on 4 channels (130 against 247 to 264 ms).",
+    "The change gains 5 to 24 % with MSVC and up to 27 % with clang at 1 thread, with the same bits: rounding without a library call lets the compiler vectorize the loop of positions."
+  ],
+  "limits": [
+    "Kernel alone, on synthetic noise; the stacking and panorama jobs were not timed end to end here.",
+    "Explicit SIMD (intrinsics) and building the Windows package with clang-cl were not tried: both are choices beyond standard C++ and the current toolchain."
+  ]
+}
