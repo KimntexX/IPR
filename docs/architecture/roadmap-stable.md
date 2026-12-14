@@ -46,6 +46,9 @@ boîtiers, puis triés entre bloquant et confort (section 4).
   récente), [#88](https://github.com/KimntexX/IPR/issues/88). macOS Apple Silicon et Intel : archive proposée comme
   expérimentale sur le site tant qu'aucun essai sur un Mac ni signature
   Apple ne l'a validée, [#20](https://github.com/KimntexX/IPR/issues/20).
+  macOS Intel n'est pas une cible de la stable (décision du 14 décembre 2026,
+  Homebrew ne le prend plus en charge) : maintenu en CI tant qu'il fonctionne,
+  ouvert aux contributions de ceux qui en ont besoin.
 - **Valider tous les panneaux livrés sur le 60D et le R6 Mark III**, avec
   accord de l'utilisateur avant le premier tag stable. Ce sont les seuls
   boîtiers du périmètre de la v1.

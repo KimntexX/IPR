@@ -51,7 +51,10 @@ runs:
         path: ~/apt-archives
         key: ${{ steps.apt-cache.outputs.cache-primary-key }}
     # Ubuntu 24.04 ships Qt 6.4.2, below the Qt 6.8 minimum: Linux always uses the SDK.
-    - if: runner.os == 'Windows' || runner.os == 'Linux' || (runner.os == 'macOS' && inputs.mode == 'standalone')
+    # Homebrew no longer builds bottles for macOS Intel (Tier 3 since September 2026):
+    # its qt formula would compile 87 formulae (QtWebEngine, LLVM, Rust...) and break
+    # the job, so Intel takes the SDK in both modes.
+    - if: runner.os == 'Windows' || runner.os == 'Linux' || (runner.os == 'macOS' && (inputs.mode == 'standalone' || runner.arch == 'X64'))
       uses: jurplel/install-qt-action@a9c63c7c123f3069cff414e7e482d95dfa9d8125 # v4.4.1
       with:
         version: '6.8.3'
@@ -72,13 +75,24 @@ runs:
         & ./build-tools/vcpkg/bootstrap-vcpkg.bat -disableMetrics
         if ($LASTEXITCODE) { exit $LASTEXITCODE }
         "IPR_VCPKG_ROOT=$env:GITHUB_WORKSPACE/build-tools/vcpkg" >> $env:GITHUB_ENV
+    # On Intel, every upgrade is compiled from source (CMake alone took 21 minutes):
+    # keep the image's CMake, Ninja, LibTIFF and LibRaw dependencies, and build only
+    # LibRaw and its OpenMP runtime against them.
     - if: runner.os == 'macOS'
       shell: bash
       env:
         IPR_DEPLOY_MODE: ${{ inputs.mode }}
+        IPR_RUNNER_ARCH: ${{ runner.arch }}
       run: |
-        brew install cmake ninja libraw libtiff
-        if [[ "$IPR_DEPLOY_MODE" == system ]]; then
+        if [[ "$IPR_RUNNER_ARCH" == X64 ]]; then
+          for formula in cmake ninja libtiff pkgconf jpeg-turbo little-cms2; do
+            brew list --versions "$formula" >/dev/null || brew install "$formula"
+          done
+          brew install --ignore-dependencies libomp libraw
+        else
+          brew install cmake ninja libraw libtiff
+        fi
+        if [[ "$IPR_DEPLOY_MODE" == system && "$IPR_RUNNER_ARCH" != X64 ]]; then
           brew install qt
           echo "QT_ROOT_DIR=$(brew --prefix qt)" >> "$GITHUB_ENV"
         fi

@@ -83,6 +83,11 @@ Il n'y a plus de paquet natif `.deb`, `.rpm` ou Arch (décision du 10 décembre 
 section « Paquets Linux »).
 macOS : runners `macos-15` arm64 et `macos-15-intel` x64 ; Homebrew pour les
 dépendances tierces et Qt système, SDK Qt officiel 6.8.3 pour le standalone.
+Homebrew ne fournit plus de paquets précompilés pour macOS Intel (niveau de
+support 3 depuis septembre 2026) : sur Intel, la CI prend le SDK Qt dans les
+deux modes, garde CMake et les dépendances de l'image et ne compile que LibRaw
+et son runtime OpenMP. Sa formule `qt` demandait 87 compilations (QtWebEngine,
+LLVM, Rust…) et faisait échouer le job.
 `github_build.py` fixe `Qt6_DIR` sur le SDK choisi et les chemins LibRaw/TIFF
 sur leurs préfixes de formule Homebrew (`opt/libraw`, `opt/libtiff`). Le
 `CMAKE_PREFIX_PATH` n'ajoute pas le préfixe global Homebrew : ses en-têtes Qt
@@ -262,8 +267,11 @@ annoncé ; ne pas déduire la compatibilité d'un paquet de sa seule extension
 
 Qt **6.8** indique macOS **12 Monterey minimum**, avec Intel x86_64 et Apple
 Silicon arm64 ; sa construction demande Xcode 15 / SDK macOS 14 ou supérieur.
-Apple Silicon est la priorité proposée pour IPR. Le build Intel existant
-n'est ni supprimé ni déclaré validé par cette étude.
+Apple Silicon est la priorité proposée pour IPR. Décision de l'utilisateur
+du 14 décembre 2026 : macOS Intel n'est pas une cible de la stable. Son build
+reste en CI tant qu'il fonctionne sans effort disproportionné ; un utilisateur
+qui en a besoin peut le maintenir et proposer ses corrections par une demande
+de fusion.
 
 Pour une application `.app` autonome, Qt et toutes les dépendances doivent
 être construits pour le minimum macOS annoncé, avec un deployment target

@@ -156,6 +156,10 @@ class ScopeTests(unittest.TestCase):
         setup = load('.github/actions/setup/action.yml')
         sdk = next(step for step in setup['runs']['steps'] if 'install-qt-action@' in step.get('uses', ''))
         self.assertIn("runner.os == 'Linux'", sdk['if'])
+        # Homebrew no longer builds bottles for macOS Intel: its Qt must never be installed there.
+        self.assertIn("runner.arch == 'X64'", sdk['if'])
+        brew = next(step for step in setup['runs']['steps'] if 'brew install qt' in step.get('run', ''))
+        self.assertIn('"$IPR_RUNNER_ARCH" != X64', brew['run'])
         self.assertGreaterEqual(tuple(map(int, sdk['with']['version'].split('.'))), (6, 8))
         self.assertFalse(any('qt6-base-dev' in step.get('run', '') for step in setup['runs']['steps']))
         for workflow in ('ci', 'delivery'):

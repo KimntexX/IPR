@@ -33,7 +33,7 @@ requires the source and dependencies pinned by its evidence.
 | --- | --- |
 | Windows x64 | MSVC 2022, Qt 6.8.3 in CI, vcpkg from the repository's pinned setup. Standalone builds can also produce the Inno Setup installer. |
 | Ubuntu 24.04 x64 | CI uses the Qt 6.8.3 SDK. The standalone archive bundles application dependencies and retains system ABI dependencies. |
-| macOS arm64 and Intel | Native tests and system builds use each architecture's tools. Consult the delivery policy for publication coverage. |
+| macOS arm64 and Intel | Native tests and system builds use each architecture's tools. Consult the delivery policy for publication coverage. Homebrew no longer ships prebuilt packages for Intel, so Intel CI uses the Qt SDK in both modes and builds only LibRaw from source. Intel is not a stable-release target (decision of 14 December 2026); contributors who need it are welcome to maintain it through pull requests. |
 | Debian, Fedora and Arch | The distribution workflow builds against each selected system environment. Its container smoke test and a clean desktop test cover different behavior. |
 
 A **standalone** package includes the Qt runtime, QML modules and application
