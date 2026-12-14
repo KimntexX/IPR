@@ -53,7 +53,7 @@ Les configurations de CI production et celles publiées sont définies dans
 `published`. Une configuration publiée doit appartenir à la CI production.
 Les workflows main, release, archives automatiques et contrôle de packaging
 consomment cette politique, sans matrice parallèle codée en dur. Les tests
-natifs complets de dev restent sur les quatre plateformes.
+natifs complets de dev couvrent trois plateformes (voir ci-dessous pour macOS Intel).
 
 **macOS, 10 décembre 2026** ([#20](https://github.com/KimntexX/IPR/issues/20)) :
 les paquets autonomes arm64 et Intel se construisent et démarrent de nouveau en
@@ -62,7 +62,16 @@ universels, bibliothèques `@rpath` de Homebrew). Ils rejoignent `published`,
 qui compte cinq configurations : Windows système, Windows standalone (ZIP et
 installateur), Ubuntu standalone, macOS arm64 et Intel standalone.
 `production_ci` garde en plus les deux builds macOS système (sept
-configurations). Sans essai sur un Mac ni signature Apple, le site présente
+configurations).
+
+**macOS Intel retiré, 14 décembre 2026** (décision de l'utilisateur) :
+Homebrew ne fournit plus de paquets précompilés pour macOS Intel (niveau de
+support 3 depuis septembre 2026). Sa formule `qt` demandait 87 compilations
+(QtWebEngine, LLVM, Rust…) et le job dépassait 90 minutes ; sans Qt Homebrew,
+LibRaw et `libomp` ne se compilaient plus. Le runner `macos-15-intel` quitte
+la CI et les releases : `published` compte quatre configurations,
+`production_ci` cinq. macOS Intel n'est pas une cible de la stable ; qui en a
+besoin peut le maintenir et proposer ses corrections par une demande de fusion. Sans essai sur un Mac ni signature Apple, le site présente
 l'archive macOS comme **expérimentale**, et aucun document ne l'annonce comme
 validée.
 
@@ -81,7 +90,7 @@ Ubuntu 24.04 ne fournit que Qt 6.4.2 : la CI Linux y compile donc avec le SDK
 Qt 6.8.3 dans les deux modes, et aucune archive système Ubuntu 24.04 n'est produite.
 Il n'y a plus de paquet natif `.deb`, `.rpm` ou Arch (décision du 10 décembre 2026,
 section « Paquets Linux »).
-macOS : runners `macos-15` arm64 et `macos-15-intel` x64 ; Homebrew pour les
+macOS : runner `macos-15` arm64 (Intel retiré le 14 décembre 2026) ; Homebrew pour les
 dépendances tierces et Qt système, SDK Qt officiel 6.8.3 pour le standalone.
 `github_build.py` fixe `Qt6_DIR` sur le SDK choisi et les chemins LibRaw/TIFF
 sur leurs préfixes de formule Homebrew (`opt/libraw`, `opt/libtiff`). Le
@@ -262,8 +271,10 @@ annoncé ; ne pas déduire la compatibilité d'un paquet de sa seule extension
 
 Qt **6.8** indique macOS **12 Monterey minimum**, avec Intel x86_64 et Apple
 Silicon arm64 ; sa construction demande Xcode 15 / SDK macOS 14 ou supérieur.
-Apple Silicon est la priorité proposée pour IPR. Le build Intel existant
-n'est ni supprimé ni déclaré validé par cette étude.
+Apple Silicon est la seule cible macOS d'IPR. Décision de l'utilisateur
+du 14 décembre 2026 : macOS Intel n'est pas une cible de la stable et quitte
+la CI et les releases ; un utilisateur qui en a besoin peut le maintenir et
+proposer ses corrections par une demande de fusion.
 
 Pour une application `.app` autonome, Qt et toutes les dépendances doivent
 être construits pour le minimum macOS annoncé, avec un deployment target
@@ -332,8 +343,8 @@ photographique privés ne sont pas remplacés par ces tests synthétiques.
 | Push `patch_*`, documentation seule | Lecture UTF-8, JSON valides, liens locaux signalés ; aucune compilation native |
 | Push `patch_*`, tests/analyse Python seulement | Suites Python concernées, sans installer Qt/LibRaw |
 | Push `patch_*`, code photographique cartographié | Compilation des cibles et tests sélectionnés, Windows, Ubuntu et macOS ARM |
-| Modification transversale, inconnue ou ≥20 fichiers de code | Tous les tests, quatre plateformes, Intel compris |
-| Push `dev`/`main`, PR vers `dev`/`main`, lancement manuel | Tous les tests, quatre plateformes |
+| Modification transversale, inconnue ou ≥20 fichiers de code | Tous les tests, trois plateformes |
+| Push `dev`/`main`, PR vers `dev`/`main`, lancement manuel | Tous les tests, trois plateformes |
 | Tag de version | Jalon Git immuable ; ne déclenche pas de livraison indépendante des branches dev/main |
 | Push sur une branche hors `main`, `dev`, `patch_*` | Aucun déclenchement automatique ; une PR vers `dev`/`main` reste contrôlée |
 

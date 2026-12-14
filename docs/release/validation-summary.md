@@ -21,10 +21,11 @@ liens ci-dessous y mènent.
   détection ; Windows x64 système, Linux en Flatpak (runtime KDE de Flathub),
   en AppImage (glibc 2.39 ou plus) et en archive Ubuntu standalone, **sans les
   fonctions d'IA** ; leur démarrage est vérifié en CI, pas encore sur un vrai
-  bureau ([#88](https://github.com/KimntexX/IPR/issues/88)). Archives macOS autonomes arm64 et Intel,
-  construites et démarrées en CI depuis le 10 décembre 2026, mais **ni
+  bureau ([#88](https://github.com/KimntexX/IPR/issues/88)). Archive macOS autonome arm64 (Apple Silicon),
+  construite et démarrée en CI depuis le 10 décembre 2026, mais **ni
   essayées sur un Mac ni signées par Apple** : proposées comme expérimentales,
-  sans les fonctions d'IA ([#20](https://github.com/KimntexX/IPR/issues/20)).
+  sans les fonctions d'IA ([#20](https://github.com/KimntexX/IPR/issues/20)). macOS
+  Intel n'est plus construit depuis le 14 décembre 2026.
 - Les modèles sont récupérés au moment de l'empaquetage depuis la préversion,
   et leurs empreintes SHA-256 sont contrôlées contre les manifestes
   `packaging/neural-model.json` et `packaging/segmentation-model.json`.
@@ -43,7 +44,7 @@ test manuel complet sur des machines utilisateur sans outils de développement.
   certains écarts sont des choix techniques assumés.
 - **Validation visuelle de l'utilisateur** pour chaque réglage et chaque
   panneau, avant sa livraison.
-- **Tests automatiques** sur Windows, Ubuntu et macOS (arm64 et Intel) à chaque
+- **Tests automatiques** sur Windows, Ubuntu et macOS arm64 à chaque
   intégration ; les fonctions d'IA sont aussi vérifiées contre PyTorch sur des
   cas de référence.
 - Une fonction validée seulement en partie a une issue qui dit ce qui reste.

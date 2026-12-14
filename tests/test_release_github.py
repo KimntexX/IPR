@@ -368,7 +368,7 @@ class ReleaseTests(unittest.TestCase):
 
     def test_unpublished_configuration_cannot_be_inventoried(self):
         # macOS system builds are checked in CI but not published; its standalone bundles are (#20).
-        for runner in ('macos-15', 'macos-15-intel'):
+        for runner in ('macos-15',):
             with self.subTest(runner=runner), patch.object(release, 'validate_plan'), patch.object(release, 'cache') as cache, self.assertRaises(ValueError):
                 release.inventory(PLAN, Path('unused'), Path('unused'), Path('unused'), runner, 'system')
             cache.assert_not_called()

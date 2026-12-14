@@ -5,7 +5,7 @@
 
 | Workflow | Role |
 | --- | --- |
-| [ci.yml](../../.github/workflows/ci.yml) | Selects tests for changes on feature branches and validates `dev`. Native jobs cover Windows x64, Ubuntu x64, macOS arm64 and macOS Intel. |
+| [ci.yml](../../.github/workflows/ci.yml) | Selects tests for changes on feature branches and validates `dev`. Native jobs cover Windows x64, Ubuntu x64 and macOS arm64. |
 | [main.yml](../../.github/workflows/main.yml) | Verifies the production snapshot against the tested `dev` commit, then builds and smoke-tests the declared production configurations. |
 | [delivery.yml](../../.github/workflows/delivery.yml) | Prepares downloadable production packages for eligible `dev` and `main` runs. |
 | [release.yml](../../.github/workflows/release.yml) | Builds the declared release matrix and optionally publishes the verified artifacts after approval. |
@@ -33,7 +33,7 @@ requires the source and dependencies pinned by its evidence.
 | --- | --- |
 | Windows x64 | MSVC 2022, Qt 6.8.3 in CI, vcpkg from the repository's pinned setup. Standalone builds can also produce the Inno Setup installer. |
 | Ubuntu 24.04 x64 | CI uses the Qt 6.8.3 SDK. The standalone archive bundles application dependencies and retains system ABI dependencies. |
-| macOS arm64 and Intel | Native tests and system builds use each architecture's tools. Consult the delivery policy for publication coverage. |
+| macOS arm64 | Native tests and system builds use Homebrew; the standalone bundle uses the Qt SDK. macOS Intel left CI and releases on 14 December 2026: Homebrew no longer ships prebuilt packages for it. Contributors who need it are welcome to maintain it through pull requests. |
 | Debian, Fedora and Arch | The distribution workflow builds against each selected system environment. Its container smoke test and a clean desktop test cover different behavior. |
 
 A **standalone** package includes the Qt runtime, QML modules and application

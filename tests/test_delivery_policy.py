@@ -31,13 +31,12 @@ def jobs():
 class DeliveryPolicyTests(unittest.TestCase):
     def test_selected_policy_is_strict_reversible_and_keeps_macos_system(self):
         expected = {('windows-2022','system'), ('windows-2022','standalone'),
-                    ('ubuntu-24.04','standalone'), ('macos-15','system'), ('macos-15-intel','system'),
-                    ('macos-15','standalone'), ('macos-15-intel','standalone')}
+                    ('ubuntu-24.04','standalone'), ('macos-15','system'), ('macos-15','standalone')}
         self.assertEqual(set(policy.PRODUCTION_MATRIX), expected)
         # macOS system builds are checked, not published; its standalone bundles are (#20).
         self.assertEqual(set(policy.PACKAGE_MATRIX),
                          {entry for entry in expected if entry[1] == 'standalone' or entry[0] == 'windows-2022'})
-        self.assertEqual(policy.PLATFORMS, {'windows-2022','ubuntu-24.04','macos-15','macos-15-intel'})
+        self.assertEqual(policy.PLATFORMS, {'windows-2022','ubuntu-24.04','macos-15'})
         selected=json.loads((ROOT/'packaging/delivery-targets.json').read_text())
         with tempfile.TemporaryDirectory() as temporary:
             file=Path(temporary)/'targets.json'
@@ -67,7 +66,7 @@ class DeliveryPolicyTests(unittest.TestCase):
         names=[f'production ({host}, {mode})' for host,mode in policy.PRODUCTION_MATRIX]
         required=[dict(name=name,conclusion='success') for name in names+['Promotion verification','Main production validation']]
         policy.validate_ci(run,required,'main',SHA,REPO)
-        for host in ('macos-15','macos-15-intel'):
+        for host in ('macos-15',):
             incomplete=[job for job in required if job['name'] != f'production ({host}, system)']
             with self.subTest(host=host), self.assertRaises(ValueError):
                 policy.validate_ci(run,incomplete,'main',SHA,REPO)

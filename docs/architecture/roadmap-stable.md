@@ -31,7 +31,7 @@ boîtiers, puis triés entre bloquant et confort (section 4).
 | --- | --- | --- |
 | Téléchargement public et mises à jour | Releases GitHub, archives et empreintes produites par la chaîne de publication | Site FR/EN sur le Raspberry Pi à `ipr.drive-photo.fr`, liens et empreintes vérifiés, contrôle de mise à jour désactivable et formulaire de contribution volontaire. [#35](https://github.com/KimntexX/IPR/issues/35) · [#36](https://github.com/KimntexX/IPR/issues/36) |
 | Installation Windows | Installateur Inno Setup par utilisateur dans la CI, avec procédure de vérification du cycle de vie. ZIP autonome disponible. Installation et premier lancement réussis sur une machine virtuelle Windows vierge le 10 décembre 2026. | Signature Authenticode d'un éditeur vérifié, mise à niveau depuis une version précédente, désinstallation, compte standard et chemin avec accents, vérification des modèles livrés. Étudier en parallèle un paquet Microsoft Store si l'installation sans avertissement SmartScreen dès le premier téléchargement est requise. [#33](https://github.com/KimntexX/IPR/issues/33) |
-| Compatibilité Linux et macOS | Linux (décision du 10 décembre 2026, dans `dev`) : Flatpak et AppImage, les paquets natifs .deb, .rpm et Arch sont retirés. L'AppImage démarre dans les conteneurs Fedora 43, Debian 13, Ubuntu 24.04 et Arch ; le Flatpak se construit sur le runtime KDE 6.10, s'installe et démarre en CI. macOS (dans `dev`) : paquets autonomes arm64 et Intel construits et démarrés en CI, publiés avec chaque release ; le site les présente comme expérimentaux. | Linux : essai sur un vrai bureau de chaque famille, puis Flathub (le Flatpak est publié avec chaque release depuis le 11 décembre 2026, chapitre d'installation du livre utilisateur écrit). macOS : essai sur un Mac, signature et notarisation Apple pour sortir de l'expérimental. [Paquets](../../packaging/README.md) · [#88](https://github.com/KimntexX/IPR/issues/88) · [#20](https://github.com/KimntexX/IPR/issues/20) |
+| Compatibilité Linux et macOS | Linux (décision du 10 décembre 2026, dans `dev`) : Flatpak et AppImage, les paquets natifs .deb, .rpm et Arch sont retirés. L'AppImage démarre dans les conteneurs Fedora 43, Debian 13, Ubuntu 24.04 et Arch ; le Flatpak se construit sur le runtime KDE 6.10, s'installe et démarre en CI. macOS (dans `dev`) : paquet autonome arm64 construit et démarré en CI, publié avec chaque release (Intel retiré le 14 décembre 2026) ; le site les présente comme expérimentaux. | Linux : essai sur un vrai bureau de chaque famille, puis Flathub (le Flatpak est publié avec chaque release depuis le 11 décembre 2026, chapitre d'installation du livre utilisateur écrit). macOS : essai sur un Mac, signature et notarisation Apple pour sortir de l'expérimental. [Paquets](../../packaging/README.md) · [#88](https://github.com/KimntexX/IPR/issues/88) · [#20](https://github.com/KimntexX/IPR/issues/20) |
 | Bruit des boîtiers | Catalogue livré pour le R6 Mark III, estimateur à partir d'une photo compatible et indication « estimée » pour le parcours neuronal. Le script `build_noise_laws.py` convertit un banc de mesures déjà calculé. | Assistant local de prise de vues et qualification, loi réutilisable par boîtier et mode RAW, seuils de refus, deuxième boîtier CR2 qualifié, consommateur déclaré pour chaque débruiteur. [#32](https://github.com/KimntexX/IPR/issues/32) · [#34](https://github.com/KimntexX/IPR/issues/34) · [#35](https://github.com/KimntexX/IPR/issues/35) |
 | Profils couleur et optiques | Calibration RAW et moteur DCP/LCP. Profils couleur Adobe lus localement dans la bêta. | Profils IPR mesurés sur mire pour les boîtiers retenus, parcours utilisateur de création, validation sur scènes réservées et décision de distribution des corrections optiques. [#26](https://github.com/KimntexX/IPR/issues/26) · [#38](https://github.com/KimntexX/IPR/issues/38) · [#39](https://github.com/KimntexX/IPR/issues/39) |
 | Documentation, interface et support | Manuels, documentation technique et matrice de validation. | Interface FR/EN, sélecteur de langue, messages d'erreur et mémos d'aide traduits, manuels synchronisés avec le build livré et procédure de diagnostic partageable à la demande. [#17](https://github.com/KimntexX/IPR/issues/17) · [#37](https://github.com/KimntexX/IPR/issues/37) |
@@ -43,9 +43,12 @@ boîtiers, puis triés entre bloquant et confort (section 4).
   l'utilisateur du 10 décembre 2026). Windows x64 en priorité, avec
   installateur et ZIP portable. Linux : Flatpak pour les familles Red Hat,
   Debian/Ubuntu et Arch/Manjaro, AppImage en complément (glibc 2.39 ou plus
-  récente), [#88](https://github.com/KimntexX/IPR/issues/88). macOS Apple Silicon et Intel : archive proposée comme
+  récente), [#88](https://github.com/KimntexX/IPR/issues/88). macOS Apple Silicon : archive proposée comme
   expérimentale sur le site tant qu'aucun essai sur un Mac ni signature
   Apple ne l'a validée, [#20](https://github.com/KimntexX/IPR/issues/20).
+  macOS Intel n'est pas une cible de la stable et a quitté la CI et les
+  releases (décision du 14 décembre 2026, Homebrew ne le prend plus en
+  charge) : ouvert aux contributions de ceux qui en ont besoin.
 - **Valider tous les panneaux livrés sur le 60D et le R6 Mark III**, avec
   accord de l'utilisateur avant le premier tag stable. Ce sont les seuls
   boîtiers du périmètre de la v1.
@@ -123,8 +126,8 @@ les met à jour pour ne garder que le confort (section 4).
   v1 (#80 à #87, section 4). [Drives et sources](drives-et-sources.md)
 - **Installateurs par famille de systèmes :** Windows, installation et premier lancement réussis
   sur une machine virtuelle vierge (#33). Linux, Flatpak et AppImage dans `dev` le 10 décembre 2026,
-  jetons des drives dans le trousseau via libsecret (#88). macOS, paquets autonomes arm64 et Intel
-  construits et démarrés en CI, publiés comme expérimentaux (#20).
+  jetons des drives dans le trousseau via libsecret (#88). macOS, paquet autonome arm64
+  construit et démarré en CI, publié comme expérimental (#20) ; Intel retiré le 14 décembre 2026.
 
 Ces lots ne remplacent pas les autres jalons (section 8) : la distribution,
 la couleur et la recette photographique avancent en parallèle quand ils ne
