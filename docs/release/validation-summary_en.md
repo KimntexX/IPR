@@ -20,7 +20,7 @@ there.
 - Authorised distributions: Windows x64 standalone (ZIP and installer), with
   ONNX Runtime 1.23.0 (DirectML) and the denoising and detection models;
   Windows x64 system and Linux Ubuntu standalone, **without the AI features**.
-  The macOS arm64/Intel system configurations are still built in CI, but
+  The macOS arm64 system configuration is still built in CI (Intel left CI on 14 December 2026), but
   **no macOS package is published**; follow-up in
   [#20](https://github.com/KimntexX/IPR/issues/20).
 - The models are fetched at packaging time from the pre-release, and their
@@ -41,7 +41,7 @@ complete manual test on user machines without development tools.
   some differences are deliberate technical choices.
 - **Visual validation by the user** for each adjustment and each panel,
   before it is delivered.
-- **Automatic tests** on Windows, Ubuntu and macOS (arm64 and Intel) at each
+- **Automatic tests** on Windows, Ubuntu and macOS arm64 at each
   integration; the AI features are also checked against PyTorch on reference
   cases.
 - A feature validated only in part has an issue that says what remains.

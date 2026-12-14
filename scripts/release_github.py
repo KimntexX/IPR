@@ -18,7 +18,7 @@ import linux_flatpak
 
 ROOT = Path(__file__).resolve().parents[1]
 HOSTS = {'windows-2022': 'windows-x64', 'ubuntu-24.04': 'ubuntu-24.04-x64',
-         'macos-15': 'darwin-arm64', 'macos-15-intel': 'darwin-x64'}
+         'macos-15': 'darwin-arm64'}
 APPROVAL_KEYS = ('branch', 'sha', 'main_sha', 'build_sha', 'dev_ci_run_id',
                  'ci_run_id', 'closure_sha256', 'allowlist_sha256')
 # The Flatpak is built beside the archives, in Flathub's KDE builder container on this runner (#88).

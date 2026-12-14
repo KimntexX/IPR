@@ -32,7 +32,6 @@ class ScopeTests(unittest.TestCase):
         plan = self.scope(['src/core/ToneRecovery.h'], branch='patch_documentation')
         self.assertTrue(plan['native'])
         self.assertEqual(plan['tests'], ['imageExportTests', 'localValuesTests', 'toneRecoveryTests'])
-        self.assertNotIn('macos-15-intel', plan['matrix']['os'])
 
     def test_preferences_components_use_their_focused_qml_tests(self):
         for path in ('src/qml/PreferencesDialog.qml', 'src/qml/PreferenceButton.qml',
@@ -54,7 +53,7 @@ class ScopeTests(unittest.TestCase):
             plan = self.scope(['README.md'], event, branch)
             self.assertTrue(plan['full'])
             self.assertTrue(plan['native'])
-            self.assertIn('macos-15-intel', plan['matrix']['os'])
+            self.assertEqual(plan['matrix']['os'], ['windows-2022', 'ubuntu-24.04', 'macos-15'])
 
     def test_conservative_fallbacks(self):
         for paths in (['src/new.cpp'], ['CMakeLists.txt'], ['.github/workflows/ci.yml'],
@@ -156,10 +155,6 @@ class ScopeTests(unittest.TestCase):
         setup = load('.github/actions/setup/action.yml')
         sdk = next(step for step in setup['runs']['steps'] if 'install-qt-action@' in step.get('uses', ''))
         self.assertIn("runner.os == 'Linux'", sdk['if'])
-        # Homebrew no longer builds bottles for macOS Intel: its Qt must never be installed there.
-        self.assertIn("runner.arch == 'X64'", sdk['if'])
-        brew = next(step for step in setup['runs']['steps'] if 'brew install qt' in step.get('run', ''))
-        self.assertIn('"$IPR_RUNNER_ARCH" != X64', brew['run'])
         self.assertGreaterEqual(tuple(map(int, sdk['with']['version'].split('.'))), (6, 8))
         self.assertFalse(any('qt6-base-dev' in step.get('run', '') for step in setup['runs']['steps']))
         for workflow in ('ci', 'delivery'):

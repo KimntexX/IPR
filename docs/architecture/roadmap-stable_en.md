@@ -42,9 +42,9 @@ lists the remaining work for these cameras by release priority.
 - **Windows x64 takes priority**, with an installer and a portable ZIP.
   Keep Linux in the first stable release if the package passes acceptance
   testing on the stated target. Decide for Apple Silicon macOS according to
-  the test evidence. Intel macOS is not a stable-release target (decision of
-  14 December 2026, Homebrew no longer supports it): it stays in CI while it
-  works and is open to contributions from those who need it.
+  the test evidence. Intel macOS is not a stable-release target and left CI and
+  releases (decision of 14 December 2026, Homebrew no longer supports it); it
+  is open to contributions from those who need it.
 - **Validate every released panel on the 60D and the R6 Mark III**. Obtain
   the project owner’s approval before the first stable tag. These are the
   two cameras in scope for v1.
