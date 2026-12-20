@@ -39,6 +39,11 @@
   cette validation ne vaut pas pour tous les boîtiers du marché. `Y` représente
   la version mineure et `X` la version de patch. Ne pas déclarer une version
   stable avant satisfaction de ce critère et validation de l'utilisateur.
+- Après la v1 (Canon), chaque **marque de boîtiers** ajoutée et validée monte la
+  version majeure (`v2`, `v3`, etc.), sur décision de l'utilisateur du
+  20 décembre 2026. Les boîtiers d'une marque déjà couverte et les autres
+  améliorations montent la mineure. L'ordre des marques figure dans la
+  [feuille de route](docs/architecture/roadmap-stable.md).
 
 ## Génération des images de tests — règle du 11 octobre 2026
 
