@@ -2,8 +2,8 @@
 
 # Résumé de validation de la release
 
-État de `dev` au 10 décembre 2026 (`v0.9.200-beta`), préparé pour la prochaine
-promotion vers `main` ; la dernière release publiée est `v0.9.154-beta`. Ce résumé
+État au 20 décembre 2026 (dernier tag : `v0.9.211-beta`), préparé pour la
+promotion de la v1 vers `main` ; la dernière release publiée est `v0.9.154-beta`. Ce résumé
 reprend la [matrice de validation](../validation/matrice-validation.md) ; les
 mesures, analyses et preuves complètes restent sur la branche `dev`, au commit
 dont cette version est issue (voir `release-manifest.json` à la racine) ; les
@@ -13,7 +13,7 @@ liens ci-dessous y mènent.
 
 - Source : le commit de `dev` inscrit dans `release-manifest.json`, avec sa CI
   complète verte. Chaque version validée est aussi étiquetée sur `dev`
-  ([v0.9.200-beta](https://github.com/KimntexX/IPR/releases/tag/v0.9.200-beta)).
+  ([v0.9.211-beta](https://github.com/KimntexX/IPR/releases/tag/v0.9.211-beta)).
 - Promotion filtrée : manifeste et empreintes vérifiés ; tests, analyseurs et
   mesures restent sur `dev`.
 - Distributions autorisées : Windows x64 standalone (ZIP et installateur),
@@ -23,7 +23,7 @@ liens ci-dessous y mènent.
   fonctions d'IA** ; leur démarrage est vérifié en CI, pas encore sur un vrai
   bureau ([#88](https://github.com/KimntexX/IPR/issues/88)). Archive macOS autonome arm64 (Apple Silicon),
   construite et démarrée en CI depuis le 10 décembre 2026, mais **ni
-  essayées sur un Mac ni signées par Apple** : proposées comme expérimentales,
+  essayée sur un Mac ni signée par Apple** : proposée comme expérimentale,
   sans les fonctions d'IA ([#20](https://github.com/KimntexX/IPR/issues/20)). macOS
   Intel n'est plus construit depuis le 14 décembre 2026.
 - Les modèles sont récupérés au moment de l'empaquetage depuis la préversion,
@@ -78,7 +78,7 @@ reste partielle, suivie par son issue.
 | Panneau | Ce qui est validé | Suivi |
 |---|---|---|
 | Géométrie | Rotation, perspective, recadrage, redressement d'après les lignes | [#22](https://github.com/KimntexX/IPR/issues/22), [#30](https://github.com/KimntexX/IPR/issues/30) |
-| Masques | Dégradés, pinceau, plage, contours, détourage guidé « Affiner », objet au clic | [#24](https://github.com/KimntexX/IPR/issues/24), [#41](https://github.com/KimntexX/IPR/issues/41), [#43](https://github.com/KimntexX/IPR/issues/43) |
+| Masques | Dégradés, pinceau, plage, contours, détourage guidé « Affiner », objet au clic ; corrections au clic dans « Affiner » vérifiées par les tests, pas encore par l'utilisateur | [#24](https://github.com/KimntexX/IPR/issues/24), [#41](https://github.com/KimntexX/IPR/issues/41), [#43](https://github.com/KimntexX/IPR/issues/43) |
 | Retouche | Effacer, Corriger, Tampon, au pinceau ou à partir d'un objet ; suivi de la géométrie | [#28](https://github.com/KimntexX/IPR/issues/28), [#43](https://github.com/KimntexX/IPR/issues/43) |
 | Débruitage IA | Réseau sur la mosaïque RAW, facultatif, désactivé par défaut | [#32](https://github.com/KimntexX/IPR/issues/32) |
 | Assembler | Empilement antibruit, panorama horizontal ou vertical, fusion HDR | [#23](https://github.com/KimntexX/IPR/issues/23), [#25](https://github.com/KimntexX/IPR/issues/25), [#27](https://github.com/KimntexX/IPR/issues/27), [#42](https://github.com/KimntexX/IPR/issues/42) |
@@ -100,7 +100,9 @@ et retouches rangés dans le dossier `.ipr-data` de la photo, historique des
 retouches, zoom en pleine résolution et comparaison Avant/Après, export JPEG,
 PNG, TIFF et DNG. Le DNG (y compris flottant) est lu par Lightroom ;
 Photoshop et DxO ne sont pas vérifiés ([#9](https://github.com/KimntexX/IPR/issues/9)).
-Maintenir le clic sur le nom d'un réglage montre la photo sans lui. Le menu
+Maintenir le clic sur le nom d'un réglage montre la photo sans lui. Une
+signature en texte ou en image s'ajoute à une photo, à une sélection ou à
+chaque export. Le menu
 **Édition → Drives** envoie la photo ou la sélection en JPEG vers un serveur
 drive-photo ([#81](https://github.com/KimntexX/IPR/issues/81)).
 
@@ -111,6 +113,10 @@ drive-photo ([#81](https://github.com/KimntexX/IPR/issues/81)).
   ([#37](https://github.com/KimntexX/IPR/issues/37)).
 - Les paquets Windows ne sont pas encore signés : Windows peut avertir au
   premier lancement ([#33](https://github.com/KimntexX/IPR/issues/33)).
+- La détection d'objets utilise SAM 2.1. Sur 14 photos de contrôle, les clics
+  dans « Affiner » corrigent 42 % de l'erreur du geste, contre 23 % sans clic ;
+  sur un second lot, ils dégradent légèrement le contour. Contrôler
+  la proposition avant de l'appliquer ([#41](https://github.com/KimntexX/IPR/issues/41)).
 - Le choix d'un objet travaille sur une vue de 2 048 pixels au plus : contrôler
   le masque à 100 % avant de valider une retouche.
 - Le premier rendu d'un DNG HDR peut écrêter des hautes lumières : baisser
