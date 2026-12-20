@@ -1,4 +1,4 @@
-<!-- translation-source: docs/release/validation-summary.md; sha256: 7f47eb5351b2edee82fbf738f8a6eafb52c85bca70db252d2ea4742846de9f3e -->
+<!-- translation-source: docs/release/validation-summary.md; sha256: c286bd1dee96c99fa6bef1fd18c689f7fb15d3b4606e8fc8bb23dffb830df4bf -->
 *[Français](validation-summary.md) | [English](validation-summary_en.md)*
 
 # Release validation summary
@@ -114,10 +114,10 @@ drive-photo server ([#81](https://github.com/KimntexX/IPR/issues/81)).
   ([#37](https://github.com/KimntexX/IPR/issues/37)).
 - The Windows packages are not signed yet: Windows may warn on the first
   start ([#33](https://github.com/KimntexX/IPR/issues/33)).
-- Object detection uses SAM 2.1. On 14 control photos, clicks in "Refine"
-  correct 42% of the error left by the gesture, against 23% without clicks; on
-  a second set they make the outline slightly worse. Check the proposal
-  before applying it ([#41](https://github.com/KimntexX/IPR/issues/41)).
+- Object detection uses SAM 2.1. On 14 references, clicks in "Refine"
+  correct 42% of the error left by the gesture, against 23% without clicks. On a
+  wider set of 37 references, where many gestures are already close, the error
+  grows by 6%. Check the proposal before applying it ([#41](https://github.com/KimntexX/IPR/issues/41)).
 - The object choice works on a view of at most 2,048 pixels: check the mask
   at 100 % before validating a retouch.
 - The first rendering of an HDR DNG can clip highlights: lower the exposure

@@ -741,7 +741,13 @@ décodeur de masques. Contrat :
   correction appliquée, au format courant.
 - Sans le modèle, l'affinage classique ne reçoit pas de clic.
 
-**Limites.** Sur le second lot relu, dont les omissions sont petites, SAM
-avec clics est à −6,1 % : il déborde. L'aperçu avant application reste donc
+**Variantes écartées.** Codex a rejoué quatre façons de combiner les clics et les
+points automatiques, avec une règle fixée d'avance : au moins 3 points de gain sur
+les 14 références. La meilleure en gagne 2,38 (44,67 %) ; la règle actuelle reste
+(branche `patch_detection`, commit `34c6d1c`).
+
+**Limites.** Sur les 37 références réunies (les 14 manuelles et 23 relues, dont
+les omissions sont petites), SAM avec clics est à −6,1 % : quand le geste est
+déjà presque juste, il déborde. L'aperçu avant application reste donc
 nécessaire, et la cible de 85 % n'est pas atteinte
 ([#41](https://github.com/KimntexX/IPR/issues/41)).

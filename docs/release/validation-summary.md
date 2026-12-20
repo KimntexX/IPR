@@ -113,10 +113,10 @@ drive-photo ([#81](https://github.com/KimntexX/IPR/issues/81)).
   ([#37](https://github.com/KimntexX/IPR/issues/37)).
 - Les paquets Windows ne sont pas encore signés : Windows peut avertir au
   premier lancement ([#33](https://github.com/KimntexX/IPR/issues/33)).
-- La détection d'objets utilise SAM 2.1. Sur 14 photos de contrôle, les clics
-  dans « Affiner » corrigent 42 % de l'erreur du geste, contre 23 % sans clic ;
-  sur un second lot, ils dégradent légèrement le contour. Contrôler
-  la proposition avant de l'appliquer ([#41](https://github.com/KimntexX/IPR/issues/41)).
+- La détection d'objets utilise SAM 2.1. Sur 14 références, les clics
+  dans « Affiner » corrigent 42 % de l'erreur du geste, contre 23 % sans clic.
+  Sur un ensemble élargi à 37 références, où beaucoup de gestes sont déjà presque
+  justes, l'erreur augmente de 6 %. Contrôler la proposition avant de l'appliquer ([#41](https://github.com/KimntexX/IPR/issues/41)).
 - Le choix d'un objet travaille sur une vue de 2 048 pixels au plus : contrôler
   le masque à 100 % avant de valider une retouche.
 - Le premier rendu d'un DNG HDR peut écrêter des hautes lumières : baisser
