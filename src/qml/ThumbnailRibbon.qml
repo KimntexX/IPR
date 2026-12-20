@@ -92,7 +92,8 @@ Rectangle {
                     return
                 }
 
-                const viewportLeft = Math.max(0, contentX)
+                // Rows that the filter removes or brings back before the view move the list's origin.
+                const viewportLeft = Math.max(0, contentX - originX)
                 const itemExtent = ribbon.thumbnailDelegateWidth + spacing
                 const firstVisible = Math.max(0, Math.floor(viewportLeft / itemExtent))
                 const lastVisible = Math.min(count - 1, Math.ceil(
@@ -113,6 +114,7 @@ Rectangle {
             }
 
             onContentXChanged: thumbnailWindowTimer.restart()
+            onOriginXChanged: thumbnailWindowTimer.restart()
             onWidthChanged: thumbnailWindowTimer.restart()
             onCountChanged: thumbnailWindowTimer.restart()
             Component.onCompleted: thumbnailWindowTimer.restart()
@@ -180,6 +182,7 @@ Rectangle {
 
                         Image {
                             id: thumbnailImage
+                            objectName: "thumbnailImage"
 
                             anchors.fill: parent
                             anchors.margins: 1

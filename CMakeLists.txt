@@ -969,6 +969,12 @@ if(BUILD_TESTING)
     set_tests_properties(historyQmlTests PROPERTIES
         LABELS "unit;history;qml" TIMEOUT 60
         ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_QUICK_BACKEND=software;QT_QUICK_CONTROLS_STYLE=Basic")
+    ipr_add_test(thumbnailRibbonQmlTests tests/thumbnail_ribbon_qml_test.cpp)
+    target_compile_definitions(thumbnailRibbonQmlTests PRIVATE
+        IPR_QML_DIRECTORY="${IPR_SOURCE_ROOT}/qml")
+    set_tests_properties(thumbnailRibbonQmlTests PROPERTIES
+        LABELS "unit;thumbnail;qml" TIMEOUT 120
+        ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_QUICK_BACKEND=software;QT_QUICK_CONTROLS_STYLE=Basic")
     ipr_add_test(helpTipQmlTests tests/help_tip_qml_test.cpp)
     target_compile_definitions(helpTipQmlTests PRIVATE
         IPR_QML_DIRECTORY="${IPR_SOURCE_ROOT}/qml")

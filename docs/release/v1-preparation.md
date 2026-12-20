@@ -29,9 +29,9 @@ ou déplacé après la v1 par une décision de l'utilisateur.
 ## 2. Numéro de version
 
 Forme `v1.0.X`. `X` continue le compteur cumulé des patchs, sans revenir à zéro :
-le dernier tag est `v0.9.211-beta`. Au 20 décembre, quatre patchs le suivent :
-retrait de macOS Intel, clics dans « Affiner », barre du panneau Informations et
-noms de l'historique, soit `v1.0.215`. Recompter au moment de poser le tag.
+le dernier tag est `v0.9.211-beta`. Au 20 décembre, cinq patchs le suivent :
+retrait de macOS Intel, clics dans « Affiner », barre du panneau Informations,
+noms de l'historique et vignettes du ruban filtré, soit `v1.0.216`. Recompter au moment de poser le tag.
 
 ## 3. Ordre de sortie
 
