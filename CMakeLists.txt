@@ -514,6 +514,10 @@ if(IPR_BUILD_TOOLS)
     target_link_libraries(iprSidecarDump PRIVATE iprEngine)
     add_executable(iprSidecarAudit src/tools/sidecar_audit.cpp)
     target_link_libraries(iprSidecarAudit PRIVATE iprEngine)
+    # Screenshots of the interface for the website; it reads the QML module of appIPR.
+    qt_add_executable(iprUiCaptures src/tools/ui_captures.cpp)
+    target_link_libraries(iprUiCaptures PRIVATE iprEngine)
+    add_dependencies(iprUiCaptures appIPR)
 endif()
 
 set_target_properties(appIPR PROPERTIES
