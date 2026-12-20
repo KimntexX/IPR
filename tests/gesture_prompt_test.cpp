@@ -153,6 +153,36 @@ void contract()
     check(gestureMask(answers, best, guide).values[150 * 400 + 200] == 255, "best alternative kept");
     best.answer = GestureAnswer::FirstAlternative;
     check(gestureMask(answers, best, guide).values[150 * 400 + 200] == 0, "first alternative kept");
+
+    // The user's clicks, after the anchors and in the view's coordinates.
+    auto clicked = local;
+    const std::size_t before = clicked.request.clicks.size();
+    const std::size_t lost = addClicks(clicked, {{0.5f, 0.5f, true}, {0.0f, 0.0f, false}}, 400, 300);
+    check(lost == 1 && clicked.request.clicks.size() == before + 1, "a click outside the area is counted, not sent");
+    // Pixel (200, 150) of the 200 x 200 area starting at (100, 60): 50 % and 45 % of the view.
+    const auto& sent = clicked.request.clicks.back();
+    check(sent.positive && std::abs(sent.x - 0.5f) < 1e-6f && std::abs(sent.y - 0.45f) < 1e-6f,
+          "a click lands where the view shows it");
+    auto letterboxed = prompt;
+    addClicks(letterboxed, {{0.25f, 0.0f, false}}, 400, 300);
+    check(!letterboxed.request.clicks.back().positive && std::abs(letterboxed.request.clicks.back().x - 0.25f) < 1e-6f
+              && std::abs(letterboxed.request.clicks.back().y - 0.125f) < 1e-6f, "the letterbox shifts the click");
+    check(throwsInvalid([&] { addClicks(clicked, {}, 200, 100); }), "a prompt of another photo is refused");
+
+    // The area widens for what a click keeps beyond it, not for an exclusion nor a click off the photo.
+    const auto small = rectangle(4000, 3000, {1000, 1000, 1100, 1100});
+    const auto alone = gestureArea(small);
+    const auto same = [&](const std::optional<PixelBox>& box) {
+        return box && box->left == alone->left && box->top == alone->top && box->right == alone->right
+            && box->bottom == alone->bottom;
+    };
+    check(same(gestureArea(small, {{0.26f, 0.35f, true}, {0.9f, 0.9f, false}, {1.5f, 0.5f, true}})),
+          "clicks that do not widen the area");
+    const auto wider = gestureArea(small, {{0.5f, 0.5f, true}});
+    check(wider && wider->left == alone->left && wider->top == alone->top && wider->right == 2129
+              && wider->bottom == 1629, "a kept part beyond the area is shown with a margin");
+    check(!gestureArea(BinaryMask{4, 3, std::vector<std::uint8_t>(12, 0)}, {{0.5f, 0.5f, true}}),
+          "a click alone makes no gesture");
 }
 
 template <typename T>

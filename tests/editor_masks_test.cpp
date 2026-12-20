@@ -803,6 +803,10 @@ void refinement(const QDir &folder)
     check(settled() && editor.maskRefinementPreview() == mask, "native correction appears as a preview");
     check(provider.image() != originalPreview && editor.maskControls()->items() == originalMasks &&
           editor.historySteps().size() == originalHistory, "preview is visible and stays outside the recipe");
+    const auto proposed = provider.image();
+    editor.addMaskRefinementClick(0.9, 0.5, true);
+    check(settled() && editor.maskRefinementClicks().isEmpty() && provider.image() == proposed,
+          "clicks guide the detection model only, not the edge refinement");
     editor.saveCurrentAdjustments();
     auto saved = Sidecar::read(path);
     check(saved && saved->settings.localMasks.size() == 1 && saved->settings.localMasks[0].shapes.size() == 1,

@@ -1134,7 +1134,7 @@ IPR is free software: you can redistribute it and modify it under the terms of t
     </message>
     <message>
         <source>Le code hexadécimal de la couleur, par exemple #ffffff pour le blanc.</source>
-        <translation>The colour's hexadecimal code, for example #ffffff for white.</translation>
+        <translation>The colour&apos;s hexadecimal code, for example #ffffff for white.</translation>
     </message>
     <message>
         <source>Couleur actuelle</source>
@@ -2114,6 +2114,14 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
     <message>
         <source>Masques</source>
         <translation>Masks</translation>
+    </message>
+    <message>
+        <source>Retouche</source>
+        <translation>Retouch</translation>
+    </message>
+    <message>
+        <source>Signature</source>
+        <translation>Signature</translation>
     </message>
     <message>
         <source>Ouverture</source>
@@ -3153,6 +3161,41 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
     </message>
 </context>
 <context>
+    <name>MaskRefinement</name>
+    <message>
+        <source>Aucune correction proposée par le modèle de détection.</source>
+        <translation>The detection model proposed no correction.</translation>
+    </message>
+    <message>
+        <source>La correction calculée dépasse la taille prise en charge.</source>
+        <translation>The computed correction is larger than the supported size.</translation>
+    </message>
+    <message>
+        <source>Le modèle de détection n’a pas répondu à ce clic.</source>
+        <translation>The detection model did not answer this click.</translation>
+    </message>
+    <message>
+        <source>Impossible de préparer la zone à affiner.</source>
+        <translation>The area to refine could not be prepared.</translation>
+    </message>
+    <message>
+        <source>Tracez une zone qui couvre une partie de l’image.</source>
+        <translation>Trace an area that covers part of the image.</translation>
+    </message>
+    <message>
+        <source>Impossible de préparer les couleurs de l’image pour l’affinage.</source>
+        <translation>The image colours could not be prepared for the refinement.</translation>
+    </message>
+    <message>
+        <source>Impossible de calculer l’affinage.</source>
+        <translation>Could not refine the mask.</translation>
+    </message>
+    <message>
+        <source>Aucune correction de contour proposée.</source>
+        <translation>No edge correction proposed.</translation>
+    </message>
+</context>
+<context>
     <name>MaskRefiner</name>
     <message>
         <source>Impossible de calculer l’affinage.</source>
@@ -3528,6 +3571,10 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
     <message>
         <source>Ferme l’aperçu d’affinage et conserve le tracé précédent.</source>
         <translation>Closes the refinement preview and keeps the previous outline.</translation>
+    </message>
+    <message>
+        <source>Cliquez sur une partie oubliée pour l’ajouter. Clic droit ou Alt+clic sur un débordement : le retirer.</source>
+        <translation>Click a missed part to add it. Right-click or Alt+click an overflow to remove it.</translation>
     </message>
     <message>
         <source>Affinage du masque en cours…</source>
@@ -4190,6 +4237,30 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
     <message>
         <source>Le modèle de détection n&apos;est pas disponible.</source>
         <translation>The object detection model is not available.</translation>
+    </message>
+    <message>
+        <source>Impossible de préparer l&apos;image pour la détection.</source>
+        <translation>The image could not be prepared for detection.</translation>
+    </message>
+    <message>
+        <source>Le modèle de détection n&apos;a pas pu analyser l&apos;image : %1</source>
+        <translation>The detection model could not analyse the image: %1</translation>
+    </message>
+    <message>
+        <source>Cliquez sur l&apos;objet à choisir.</source>
+        <translation>Click the object to select.</translation>
+    </message>
+    <message>
+        <source>Clic hors de l&apos;image.</source>
+        <translation>Click outside the image.</translation>
+    </message>
+    <message>
+        <source>Le modèle de détection n&apos;a pas répondu : %1</source>
+        <translation>The detection model did not answer: %1</translation>
+    </message>
+    <message>
+        <source>Aucune proposition ne respecte tous vos clics : déplacez ou retirez un clic, ou peignez la zone.</source>
+        <translation>No proposal respects all your clicks: move or remove a click, or paint the area.</translation>
     </message>
 </context>
 <context>

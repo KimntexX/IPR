@@ -337,6 +337,36 @@ int main(int argc, char **argv)
     check(editor.objectSelectionTarget().isEmpty() && !editor.objectSelectionHasProposal(), "an edit of the mask ends the choice");
     check(settled(), "the preview settles at the end");
 
+    // A traced zone refined by the model, then guided by clicks (B5): nothing changes before Appliquer.
+    const auto refined = [&] { return waitFor([&] { return !editor.busy() && !editor.maskRefinementBusy(); }); };
+    const int traced = editor.maskControls()->add(QStringLiteral("polygon"));
+    editor.maskControls()->setContour(traced, 0, {0.36, 0.34, 0.64, 0.34, 0.64, 0.66, 0.36, 0.66});
+    check(refined() && editor.canRefineLocalMask(traced), "a traced zone can be refined");
+    editor.refineLocalMask(traced);
+    check(refined() && editor.maskRefinementPreview() == traced && editor.maskRefinementByModel(),
+          "the detection model proposes its outline");
+    const auto undone = editor.maskControls()->items();
+    editor.addMaskRefinementClick(0.5, 0.5, true);
+    editor.addMaskRefinementClick(0.38, 0.37, false);   // placed while the first is answered
+    check(editor.maskRefinementClicks().size() == 2 && !editor.applyLocalMaskRefinement(),
+          "clicks wait for their answer, which is applied only once shown");
+    check(refined() && editor.maskRefinementPreview() == traced && editor.maskRefinementClicks().size() == 2,
+          "both clicks are answered");
+    editor.undoMaskRefinementClick();
+    check(refined() && editor.maskRefinementClicks().size() == 1 && editor.maskControls()->items() == undone,
+          "a click is taken back, and the recipe has not changed");
+    check(editor.applyLocalMaskRefinement() && refined() && editor.maskRefinementPreview() < 0 &&
+          editor.maskRefinementClicks().isEmpty(), "the guided proposal is applied");
+    check(editor.maskControls()->items().value(traced).toMap().value(QStringLiteral("shapes")).toList().size() == 2,
+          "as one correction of the traced zone");
+    editor.maskControls()->duplicate(traced);
+    check(refined(), "the mask can be duplicated");
+    editor.refineLocalMask(traced);
+    editor.addMaskRefinementClick(0.5, 0.5, true);
+    editor.cancelLocalMaskRefinement();
+    check(refined() && editor.maskRefinementPreview() < 0 && editor.maskRefinementClicks().isEmpty(),
+          "a cancelled refinement keeps no click");
+
     std::cout << (passed ? "editor object selection: ok\n" : "editor object selection: FAILED\n");
     return passed ? 0 : 1;
 }

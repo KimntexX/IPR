@@ -546,6 +546,10 @@ int main(int argc, char **argv)
     if (!check(refine && refine->isEnabled(), "a closed contour enables Affiner")) return 1;
     click(refine);
     if (!check(waitFor(done) && editor.maskRefinementPreview() == refineMask, "Affiner opens a proposal")) return 1;
+    auto *clickHint = named(panel, QStringLiteral("maskRefineClickHint"));
+    auto *undoClick = named(panel, QStringLiteral("maskRefineUndoClick"));
+    if (!check(clickHint && !clickHint->isVisible() && undoClick && !undoClick->isVisible(),
+               "clicks are offered with the detection model only")) return 1;
     auto *discard = named(panel, QStringLiteral("maskRefineCancel"));
     auto *apply = named(panel, QStringLiteral("maskRefineApply"));
     if (!check(discard && discard->isVisible() && apply && apply->isVisible(), "proposal offers Apply and Cancel")) return 1;
