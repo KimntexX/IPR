@@ -2,6 +2,7 @@
 #include "controlled_memory.h"
 #include "imageprovider.h"
 #include "GradingWheelProvider.h"
+#include "RecipeCodec.h"
 
 #include <QColor>
 #include <QDir>
@@ -163,6 +164,20 @@ int main(int argc, char **argv)
             section->setProperty("expanded", section->objectName() == "lightSection");
     settleLayout();
     auto *history = info->findChild<QQuickItem *>(QStringLiteral("historySection"));
+    // Every field a step can change has a name for the user, never its key.
+    EditRecipe::Settings everyField;
+    everyField.localMasks.emplace_back();
+    everyField.retouches.emplace_back();
+    QStringList fields{QStringLiteral("signature"), QStringLiteral("rawDevelopment")};
+    const QCborMap recipe = RecipeCodec::encodeSettings(everyField);
+    for (auto it = recipe.constBegin(); it != recipe.constEnd(); ++it)
+        fields.append(it.key().toString());
+    for (const QString &field : std::as_const(fields)) {
+        QVariant label;
+        if (!check(history && QMetaObject::invokeMethod(history, "fieldLabel", Q_RETURN_ARG(QVariant, label),
+                                                        Q_ARG(QVariant, field)) && label.toString() != field,
+                   qPrintable(field + QStringLiteral(" has a name in the history")))) return 1;
+    }
     if (!check(history != nullptr && !root->findChild<QQuickItem *>(QStringLiteral("historySection")),
                "the history section is in the information panel, not in the settings")) return 1;
     settleLayout();

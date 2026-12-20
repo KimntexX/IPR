@@ -33,7 +33,8 @@ ColumnLayout {
             "sharpeningRadius": qsTr("Rayon de netteté"), "sharpeningMasking": qsTr("Masquage de netteté"),
             "pointColor": qsTr("Couleur du point"), "automaticWhiteBalance": qsTr("Balance automatique"),
             "toneCurves": qsTr("Courbe de tonalité"), "rawDevelopment": qsTr("Développement RAW"),
-            "geometry": qsTr("Géométrie"), "localMasks": qsTr("Masques")
+            "geometry": qsTr("Géométrie"), "localMasks": qsTr("Masques"),
+            "retouches": qsTr("Retouche"), "signature": qsTr("Signature")
         }
         return labels[field] || field
     }
