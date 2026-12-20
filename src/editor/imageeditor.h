@@ -144,6 +144,8 @@ class ImageEditor final : public QObject, private PanelHost, private DetailView:
     Q_PROPERTY(QString maskRefinementMessage READ maskRefinementMessage NOTIFY maskRefinementChanged)
     // The refinement shown comes from the detection model (B5) rather than the edge refinement.
     Q_PROPERTY(bool maskRefinementByModel READ maskRefinementByModel NOTIFY maskRefinementChanged)
+    // The clicks that guide it, as [x, y, positive] on the mask's canvas.
+    Q_PROPERTY(QVariantList maskRefinementClicks READ maskRefinementClicks NOTIFY maskRefinementChanged)
     // Choosing an object by clicks (B6): "mask" or "retouch" while a selection is open, else "".
     Q_PROPERTY(QString objectSelectionTarget READ objectSelectionTarget NOTIFY objectSelectionChanged)
     // The model is analysing the canvas, or answering the last clicks.
@@ -400,12 +402,15 @@ public:
     QString objectSelectionMessage() const { return m_objectPicker->message(); }
     Q_INVOKABLE bool canRefineLocalMask(int mask) const { return m_maskRefiner->canRefine(mask); }
     Q_INVOKABLE void refineLocalMask(int mask) { m_maskRefiner->refine(mask); }
+    Q_INVOKABLE void addMaskRefinementClick(double x, double y, bool positive) { m_maskRefiner->addClick(x, y, positive); }
+    Q_INVOKABLE void undoMaskRefinementClick() { m_maskRefiner->undoClick(); }
     Q_INVOKABLE bool applyLocalMaskRefinement() { return m_maskRefiner->apply(); }
     Q_INVOKABLE void cancelLocalMaskRefinement() { m_maskRefiner->cancel(); }
     bool maskRefinementBusy() const { return m_maskRefiner->busy(); }
     int maskRefinementPreview() const { return m_maskRefiner->preview(); }
     QString maskRefinementMessage() const { return m_maskRefiner->message(); }
     bool maskRefinementByModel() const { return m_maskRefiner->byModel(); }
+    QVariantList maskRefinementClicks() const;
     QString aiActivity() const { return m_aiActivity; }
     // Optional detection model for the refinement; it must outlive the editor.
     void setSegmentationService(SegmentationService *service)

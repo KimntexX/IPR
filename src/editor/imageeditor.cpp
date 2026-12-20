@@ -2382,6 +2382,14 @@ void ImageEditor::schedulePrefetch()
     m_prefetch->plan(m_imageFilter.localFiles(0, m_imageFilter.count() - 1), m_currentFile.toLocalFile());
 }
 
+QVariantList ImageEditor::maskRefinementClicks() const
+{
+    QVariantList clicks;
+    for (const auto &click : m_maskRefiner->clicks())
+        clicks.append(QVariant(QVariantList{double(click.point.x), double(click.point.y), click.positive}));
+    return clicks;
+}
+
 void ImageEditor::refreshAiActivity()
 {
     QString activity;

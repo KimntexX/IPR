@@ -39,10 +39,17 @@ Item {
                  canvasToFrame: target ? target.canvasToFrame : undefined,
                  frameAspect: target ? target.frameAspect : undefined }
     }
-    // What the viewport shows: the clicks while an object is chosen, otherwise the shape in hand.
-    readonly property var overlayShape: objectPicking ? objectShape : currentShape
     readonly property bool refinementBusy: editor.maskRefinementBusy === true
-    readonly property bool refinementPreview: currentMask && editor.maskRefinementPreview === selectedMask
+    readonly property bool refinementPreview: currentMask !== null && editor.maskRefinementPreview === selectedMask
+    // Guiding the model's refinement by clicks, on the mask's canvas.
+    readonly property bool refinementClicking: refinementPreview && editor.maskRefinementByModel === true
+    readonly property var refinementClicks: editor.maskRefinementClicks || []
+    readonly property var refinementShape: refinementClicking
+        ? ({ kind: "objectClick", clicks: refinementClicks, frameToCanvas: currentMask.frameToCanvas,
+             canvasToFrame: currentMask.canvasToFrame, frameAspect: currentMask.frameAspect }) : null
+    // What the viewport shows: the clicks while an object is chosen or a refinement guided,
+    // otherwise the shape in hand.
+    readonly property var overlayShape: objectPicking ? objectShape : refinementShape ? refinementShape : currentShape
     // The next stroke's brush: a tool, not part of the recipe.
     property real brushSize: 0.05
     property real brushFeather: 0.5
@@ -165,8 +172,11 @@ Item {
     }
 
     function applyObjectClick(x, y, positive) {
-        if (!objectPicking)
+        if (!objectPicking) {
+            if (refinementClicking)
+                editor.addMaskRefinementClick(x, y, positive)
             return
+        }
         objectClicks = objectClicks.concat([[x, y, positive]])
         editor.addObjectSelectionClick(x, y, positive)
     }
@@ -567,8 +577,15 @@ Item {
                         Layout.fillWidth: true
                         visible: root.refinementPreview
                         text: qsTr("Appliquer")
-                        enabled: !root.editor.busy
+                        enabled: !root.editor.busy && !root.refinementBusy
                         onClicked: root.editor.applyLocalMaskRefinement()
+                    }
+                    PreferenceButton {
+                        HelpTip { text: qsTr("Retire le dernier clic de guidage et recalcule la proposition.") }
+                        objectName: "maskRefineUndoClick"
+                        visible: root.refinementClicking && root.refinementClicks.length > 0
+                        text: qsTr("Annuler le clic")
+                        onClicked: root.editor.undoMaskRefinementClick()
                     }
                     PreferenceButton {
                         HelpTip { text: qsTr("Ferme l’aperçu d’affinage et conserve le tracé précédent.") }
@@ -577,6 +594,14 @@ Item {
                         text: qsTr("Annuler")
                         onClicked: root.editor.cancelLocalMaskRefinement()
                     }
+                }
+                SectionNote {
+                    objectName: "maskRefineClickHint"
+                    Layout.fillWidth: true
+                    visible: root.refinementClicking
+                    text: root.editor.maskRefinementMessage
+                          || qsTr("Cliquez sur une partie oubliée pour l’ajouter. Clic droit ou Alt+clic sur un débordement : le retirer.")
+                    color: root.secondaryTextColor
                 }
                 SectionNote {
                     Layout.fillWidth: true

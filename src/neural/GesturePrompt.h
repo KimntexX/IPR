@@ -46,6 +46,8 @@ std::optional<PixelBox> maskBounds(const BinaryMask& mask);
 // Area given to the model around a gesture: its bounds widened by
 // max(128, 18 % of their longer side), kept within the image.
 std::optional<PixelBox> gestureArea(const BinaryMask& guide);
+// The same area, widened to show the clicks that keep something beyond it (normalized on the photo).
+std::optional<PixelBox> gestureArea(const BinaryMask& guide, const std::vector<Click>& clicks);
 
 // Which of the four answers is kept.
 enum class GestureAnswer {
@@ -78,6 +80,11 @@ struct GesturePrompt {
 // outside the photo, the gesture is empty in it, or no usable anchor remains.
 GesturePrompt gesturePrompt(const Rgb8Image& image, const BinaryMask& guide, const PixelBox& area,
                             GesturePromptKind kind);
+
+// Adds the user's clicks, normalized on the photo, after the anchors of the prompt, as the
+// bench did (tests/sam_realistic_probe.cpp on patch_detection, 42 % of net correction against
+// 23 % without them). Returns how many lie outside the prompt's area, which cannot show them.
+std::size_t addClicks(GesturePrompt& prompt, const std::vector<Click>& clicks, std::size_t width, std::size_t height);
 
 // The kept answer as a mask of the whole photo, 255 inside: logits upsampled to
 // the view (torch bilinear), placement cropped and resampled to the area

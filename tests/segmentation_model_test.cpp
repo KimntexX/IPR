@@ -2,6 +2,7 @@
 // check, thread budget, the service behind the preference, and the choice of an
 // object by clicks (B6).
 #include "SegmentationModel.h"
+#include "Geometry.h"
 #include "MaskAssets.h"
 #include "MaskRefinement.h"
 #include "ObjectSelection.h"
@@ -170,7 +171,8 @@ int main(int argc, char **argv)
     // A model that does not load leaves the edge refinement.
     auto broken = std::make_shared<ipr::neural::ObjectSegmenter>(ipr::neural::SegmenterOptions{"missing.onnx", "missing.onnx"});
     const auto fallback = MaskRefinement::propose(source, gesture, {}, [&] { return broken; });
-    check(!fallback.model, "an unloadable model falls back to the edge refinement");
+    check(!fallback.model && !fallback.session, "an unloadable model falls back to the edge refinement");
+    check(MaskRefinement::answer(nullptr, {{{0.5f, 0.5f}, true}}).correction.runs.isEmpty(), "no analysis, no answer");
 
     // With the shipped model (sidecar argument: its folder), SAM recovers the rectangle.
     if (argc > 1) {
@@ -185,6 +187,36 @@ int main(int argc, char **argv)
         // The wiring, not the quality: measured on the development gestures (study_gesture_prompt_choice.py).
         check(proposal.model && MaskRaster::valid(proposal.correction) && iou > 0.5,
               "the detection model answers the gesture through the editor's refinement");
+
+        // Clicks guide the same analysis, and answer as a new one given them at once.
+        check(proposal.session && MaskRefinement::covers(*proposal.session, {{{0.5f, 0.5f}, true}}),
+              "the analysis is kept for the clicks");
+        const MaskRefinement::Clicks clicks{{{0.5f, 0.5f}, true}, {{0.27f, 0.25f}, false}};
+        const auto answered = MaskRefinement::answer(proposal.session, clicks);
+        const auto direct = MaskRefinement::propose(source, gesture, {}, [&] { return model; }, clicks);
+        const double guided = overlap(answered.correction);
+        std::cout << "with clicks: IoU " << guided << '\n';
+        // The wiring again: their gain is measured on real gestures (detection-objets.md).
+        check(answered.model && answered.session == proposal.session && guided > iou &&
+              !(answered.correction == proposal.correction), "clicks reach the model and bring the gesture closer to the object");
+        check(direct.model && direct.correction == answered.correction, "the same answer as a new analysis");
+        const auto back = MaskRefinement::answer(proposal.session, {});
+        check(back.correction == proposal.correction, "without clicks, the first proposal again");
+
+        // On a turned mask, the clicks follow its canvas.
+        auto turned = gesture;
+        turned.frame.quarterTurns = 1;
+        const ipr::Size photoSize(320, 240);
+        const auto toCanvas = Geometry::homography(turned.frame, photoSize);
+        const auto place = [&](double x, double y) {
+            return ipr::Point2f(float(toCanvas(0, 0) * x + toCanvas(0, 1) * y + toCanvas(0, 2)),
+                                float(toCanvas(1, 0) * x + toCanvas(1, 1) * y + toCanvas(1, 2)));
+        };
+        for (auto &point : turned.shapes[0].polygon)
+            point = place(point.x, point.y);
+        const auto onTurned = MaskRefinement::propose(source, turned, {}, [&] { return model; },
+                                                      {{place(0.5, 0.5), true}, {place(0.27, 0.25), false}});
+        check(onTurned.model && onTurned.correction == answered.correction, "clicks of a turned mask fall on the same photo points");
     }
 
     // Choosing an object by clicks (B6): the view the model analyses is the selection's canvas.

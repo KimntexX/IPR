@@ -144,7 +144,11 @@ dans IPR (`patch_detection_engine`) : « Affiner » passe par le modèle quand l
 préférence l'autorise, format de recette 16. Sur les 32 gestes de
 développement, le modèle corrige 13 % des erreurs du geste en médiane.
 L'évaluation du seuil de 85 % de correction sur gestes réels est reportée à
-la stable. [Résultats et périmètre](analyses/analyse-detection.md),
+la stable. Le 20 décembre 2026, l'utilisateur retient SAM 2.1 pour la v1 et
+« Affiner » reçoit ses clics : sur les 14 références manuelles, la correction
+nette passe de 22,97 % à 42,29 % au banc de Codex. Le parcours dans l'interface
+attend le contrôle de l'utilisateur. [Décision et contrat](../architecture/detection-objets.md),
+[résultats et périmètre](analyses/analyse-detection.md),
 [issue 41](https://github.com/KimntexX/IPR/issues/41).
 
 ### Protocoles courants
