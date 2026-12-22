@@ -29,9 +29,10 @@ ou déplacé après la v1 par une décision de l'utilisateur.
 ## 2. Numéro de version
 
 Forme `v1.0.X`. `X` continue le compteur cumulé des patchs, sans revenir à zéro :
-le dernier tag est `v0.9.211-beta`. Au 20 décembre, cinq patchs le suivent :
+le dernier tag est `v0.9.211-beta`. Au 22 décembre, six patchs le suivent :
 retrait de macOS Intel, clics dans « Affiner », barre du panneau Informations,
-noms de l'historique et vignettes du ruban filtré, soit `v1.0.216`. Recompter au moment de poser le tag.
+noms de l'historique, vignettes du ruban filtré et image d'une autre photo après
+une navigation rapide, soit `v1.0.217`. Recompter au moment de poser le tag.
 
 ## 3. Ordre de sortie
 
@@ -91,7 +92,15 @@ gardés en local, non publiés) :
 Cette répétition ne remplace pas la CI de production ni les essais de
 l'utilisateur. La mise à niveau depuis la bêta n'a pas été essayée.
 
-## 5. Limites annoncées
+## 5. Point ouvert avant le tag
+
+`uiPreferencesQmlTests` (et sa variante au style Windows) a planté deux fois au
+démarrage, en une à deux secondes, sur environ six passages complets de `ctest -j 8`
+les 20 et 22 décembre. Jamais reproduit seul, à deux, ni sous le débogueur ; Windows
+n'en garde pas de trace. La CI complète du commit à étiqueter doit être verte ; si le
+plantage y revient, en chercher la cause avant la sortie.
+
+## 6. Limites annoncées
 
 - Paquets Windows non signés : Windows peut avertir au premier lancement.
 - macOS Apple Silicon expérimental, jamais essayé sur un Mac.

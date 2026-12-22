@@ -613,6 +613,9 @@ private:
     // Preview only; cleared with the image it belongs to.
     RenderStageCache &m_renderStageCache;
     QString m_currentCacheKey;
+    // The key of the image on screen. It differs from m_currentCacheKey while another photo opens,
+    // and stays the screen's own when that opening is abandoned.
+    QString m_displayedCacheKey;
     EditSession m_edit;   // the open photo's recipe, history and companion state
     int m_pointColorOverlay = -1;
     QString m_imageSource;

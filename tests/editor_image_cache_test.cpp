@@ -12,6 +12,7 @@
 #include <QTemporaryDir>
 #include <QThread>
 #include <QTimer>
+#include <array>
 #include <atomic>
 #include <functional>
 #include <iostream>
@@ -195,6 +196,56 @@ int main(int argc, char **argv)
     if (!waitFor([&] { return editor.embeddedPreview(); })) return 16;
     if (!waitFor([&] { return !editor.busy(); }) || editor.embeddedPreview() ||
         provider.image() != beforeFailure || !editor.imageInfo().contains("Z.bigmock")) return 16;
+    {
+        // Leaving a photo while it opens: the image on screen goes to the cache under its own name,
+        // never under the name of the photo left (each photo here has its own colour).
+        QTemporaryDir colourDir;
+        const QString shown = colourDir.filePath("shown.colourmock"), left = colourDir.filePath("left.colourmock"),
+            next = colourDir.filePath("next.colourmock");
+        if (!write(shown) || !write(left) || !write(next)) return 17;
+        RawDecoder::FormatOptions colours;
+        colours.decoderId = "cache-test-colour"; colours.decoderVersion = "1";
+        colours.dimensions = [](const QString &) { return QSize(64, 48); };
+        const auto colourOf = [=](const QString &file) -> std::array<double, 4> {
+            return file == shown ? std::array<double, 4>{1, 0, 0, 1}
+                 : file == left ? std::array<double, 4>{0, 1, 0, 1} : std::array<double, 4>{0, 0, 1, 1};
+        };
+        if (!RawDecoder::registerFormatHandler({"colourmock"},
+            [=](const QString &file, const RawDecoder::Options &options, ImageMetadata *, QString *failure) {
+                for (int i = 0; i < 60; ++i) {
+                    if (options.cancellationRequested && options.cancellationRequested()) {
+                        if (failure) *failure = "Canceled fixture";
+                        return ColorPipeline::WorkingImage{};
+                    }
+                    QThread::msleep(5);
+                }
+                ColorPipeline::WorkingImage image;
+                const auto c = colourOf(file);
+                image.linearRgba = imagetest::filledWith({64, 48}, {c[0], c[1], c[2], c[3]});
+                return image;
+            }, &error, colours)) return 17;
+        editor.setDecodedImageCacheBudgetBytes(std::numeric_limits<quint64>::max());
+        // The rendering softens the colours: the strongest channel names the photo.
+        const auto dominant = [&] {
+            const QColor pixel = provider.image().pixelColor(32, 24);
+            const int r = pixel.red(), g = pixel.green(), b = pixel.blue();
+            return r > g + 60 && r > b + 60 ? 'r' : g > r + 60 && g > b + 60 ? 'g' : b > r + 60 && b > g + 60 ? 'b' : '?';
+        };
+        editor.openImage(QUrl::fromLocalFile(shown));
+        if (!waitFor(ready) || dominant() != 'r') return 17;
+        editor.loadImage(QUrl::fromLocalFile(left)); // starts opening...
+        editor.loadImage(QUrl::fromLocalFile(next)); // ...and is left before it shows
+        if (!waitFor([&] { return ready() && editor.imageInfo().contains("next.colourmock"); }) || dominant() != 'b')
+            return 18;
+        editor.loadImage(QUrl::fromLocalFile(left));
+        if (!waitFor([&] { return ready() && editor.imageInfo().contains("left.colourmock"); }) || dominant() != 'g') {
+            std::cerr << "FAILED: the photo left while opening shows the image of another photo\n";
+            return 19;
+        }
+        editor.loadImage(QUrl::fromLocalFile(shown));
+        if (!waitFor([&] { return ready() && editor.imageInfo().contains("shown.colourmock"); }) || dominant() != 'r')
+            return 20;
+    }
     std::cout << "Editor: preload promotion, cache reuse, recipe isolation, latest request, pressure wait, cancellation, proxy-only retention and embedded preview passed\n";
     return 0;
 }

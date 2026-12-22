@@ -2072,14 +2072,14 @@ void ImageEditor::beginLoad(const QString &fileName, const QString &extension,
         m_before->drop();
     } else if (!m_neuralApplied && !m_original.isNull()) {
         // The development the network may replace is the comparison's "before".
-        m_before->keep(ColorPipeline::sharedCopy(previewSource()), m_currentCacheKey);
+        m_before->keep(ColorPipeline::sharedCopy(previewSource()), m_displayedCacheKey);
     }
     if (freshOpen) {
         m_neuralReason.clear();
         // Retain the displayed image until its replacement is ready. Cache
         // eviction can release only the cache reference, never these pixels.
-        if (!m_currentCacheKey.isEmpty() && !m_original.isNull())
-            m_decodedImageCache.insert(m_currentCacheKey, retainedCurrentEntry());
+        if (!m_displayedCacheKey.isEmpty() && !m_original.isNull())
+            m_decodedImageCache.insert(m_displayedCacheKey, retainedCurrentEntry());
         m_raw = {};
         // The development follows the format (P6): signed for a Canon CR2 or CR3 RAW.
         m_denoiseBeforeProfile = RawSelection::signedDevelopment(fileName);
@@ -2090,8 +2090,8 @@ void ImageEditor::beginLoad(const QString &fileName, const QString &extension,
             automaticWhiteBalance = saved->settings.automaticWhiteBalance;
             RawSelection::warnOtherMode(m_raw, raw.developmentMode, m_denoiseBeforeProfile);
         }
-    } else if (!m_currentCacheKey.isEmpty()) {
-        m_decodedImageCache.insert(m_currentCacheKey, retainedCurrentEntry());
+    } else if (!m_displayedCacheKey.isEmpty() && !m_original.isNull()) {
+        m_decodedImageCache.insert(m_displayedCacheKey, retainedCurrentEntry());
         emit decodedImageCacheChanged();
     }
 
@@ -2142,7 +2142,7 @@ void ImageEditor::applyLoadedImage(LoadResult loaded)
             m_provider->setUrl(m_currentFile);
             m_raw = RawSelection::fromRecipe(m_appliedRawDevelopment);
             m_edit.settings().automaticWhiteBalance = m_appliedAutomaticWhiteBalance;
-            m_currentCacheKey = developmentKey(m_currentFile.toLocalFile(), m_appliedAutomaticWhiteBalance);
+            m_currentCacheKey = m_displayedCacheKey;
             m_raw.warning = tr("Le rendu précédent est toujours affiché. IPR n’a pas pu appliquer le réglage RAW (%1). ").arg(loaded.error);
             restoreBeforeEmbeddedPreview();
             emit rawDevelopmentChanged();
@@ -2217,6 +2217,7 @@ void ImageEditor::applyLoadedImage(LoadResult loaded)
     m_edit.settings().neuralDenoiseApplied = m_neuralApplied;
     // Freeze only after restoring the incoming image's settings (not old WB).
     m_currentCacheKey = developmentKey(m_currentFile.toLocalFile(), m_edit.settings().automaticWhiteBalance);
+    m_displayedCacheKey = m_currentCacheKey;
     if (m_neuralApplied)
         m_before->want(plainCacheKey());
     else
