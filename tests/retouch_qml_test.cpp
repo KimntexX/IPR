@@ -152,6 +152,22 @@ int main(int argc, char **argv)
     if (!check(hint->property("text").toString().contains(QStringLiteral("inventée")), "and says that the zone is invented")) return 1;
     if (!check(!source->isVisible(), "erasing has no source to move")) return 1;
 
+    // The brush's size reads in pixels of the photo, down to one pixel; the recipe keeps a share.
+    {
+        const QVariantMap geometry = editor.geometryControls()->values();
+        const double side = std::max(geometry.value(QStringLiteral("canvasWidth")).toDouble(),
+                                     geometry.value(QStringLiteral("canvasHeight")).toDouble());
+        auto *size = named(panel, QStringLiteral("retouchBrushSize"));
+        if (!check(size && side > 0 && size->property("minimumValue").toDouble() == 1
+                   && std::abs(size->property("maximumValue").toDouble() - std::round(0.4 * side)) < 1e-9
+                   && std::abs(size->property("value").toDouble() - 0.03 * 2 * side) < 1e-6,
+                   "the brush's size reads in pixels of the photo")) return 1;
+        QMetaObject::invokeMethod(size, "valueEdited", Q_ARG(double, 1.0));
+        if (!check(std::abs(panel->property("brushSize").toDouble() - 0.5 / side) < 1e-12,
+                   "a one-pixel brush is half a pixel of radius")) return 1;
+        panel->setProperty("brushSize", 0.03);
+    }
+
     // The viewport's stroke reaches the engine.
     const QVariant centre(QVariantList{0.5, 0.5});
     QMetaObject::invokeMethod(panel, "applyStroke", Q_ARG(QVariant, centre));

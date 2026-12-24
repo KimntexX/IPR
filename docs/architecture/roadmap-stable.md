@@ -2,7 +2,7 @@
 
 *[Français](roadmap-stable.md) | [English](roadmap-stable_en.md)*
 
-**État au 10 décembre 2026.** La bêta est close. Le plan part de la bêta
+**État au 20 décembre 2026.** La bêta est close. Le plan part de la bêta
 finale `v0.9.154-beta` : préversion sur `dev` (`1a78c8e`), puis release
 `release-v0.9.154-beta` sur `main` (`b6ec60c`), promue du commit de `dev`
 `2ad7986` dont la CI complète est verte. Les paquets Windows standalone (ZIP
@@ -10,7 +10,7 @@ et installateur) embarquent ONNX Runtime et les modèles de débruitage et de
 détection. Les lots B6 (choix d'un objet au clic) et B9 (fusion HDR) sont
 livrés et validés en partie ([#43](https://github.com/KimntexX/IPR/issues/43),
 [#42](https://github.com/KimntexX/IPR/issues/42)). Depuis, les priorités P2 à
-P8 sont dans `dev`, dont le dernier tag est `v0.9.200-beta` ; `main` n'a pas
+P8 sont dans `dev`, dont le dernier tag est `v0.9.211-beta` ; `main` n'a pas
 été promue de nouveau. P1 attend des photos (section 3).
 
 La première stable avance **par petits lots**, dans l'ordre des priorités de
@@ -20,6 +20,11 @@ possède et avec lesquels le logiciel fonctionne aujourd'hui : **EOS 60D
 boîtiers, puis triés entre bloquant et confort (section 4).
 [Release main](https://github.com/KimntexX/IPR/releases/tag/release-v0.9.154-beta) ·
 [Préversion v0.9.154-beta](https://github.com/KimntexX/IPR/releases/tag/v0.9.154-beta)
+
+![Feuille de route : bloquants de la v1, améliorations et nouvelles fonctions des versions v1.Y par domaine, puis une version majeure par marque](diagrams/roadmap-stable.svg)
+
+*Graphique généré par `scripts/roadmap_graphic.py` à partir des sections 4, 9
+et 11, et des issues ouvertes. L'ordre des marques est une proposition.*
 
 [Feuille de route bêta](roadmap-beta.md) ·
 [Matrice de validation](../validation/matrice-validation.md) ·
@@ -129,6 +134,17 @@ les met à jour pour ne garder que le confort (section 4).
   jetons des drives dans le trousseau via libsecret (#88). macOS, paquet autonome arm64
   construit et démarré en CI, publié comme expérimental (#20) ; Intel retiré le 14 décembre 2026.
 
+**Au 20 décembre 2026.**
+
+- **Livré dans `dev` :** gestionnaire de signatures (`v0.9.211-beta`). macOS Intel a quitté la CI
+  et les releases. Flathub est écarté pour l'instant : le Flatpak se télécharge depuis la release.
+- **Détourage (#41) :** l'utilisateur retient **SAM 2.1** pour la v1. « Affiner » reçoit désormais ses
+  clics (`patch_detection_engine`) : la correction nette passe de 22,97 % à 42,29 % sur les
+  14 références manuelles. Le réseau propre à IPR devient une amélioration de la stable (section 9).
+- **Préparation de la v1 (`patch_release`) :** paquets de production, notes de version et liste de
+  contrôle. Le tag, la promotion vers `main` et la publication attendent les bloquants de la
+  section 4 et l'accord de l'utilisateur. [Préparation de la v1](../release/v1-preparation.md)
+
 Ces lots ne remplacent pas les autres jalons (section 8) : la distribution,
 la couleur et la recette photographique avancent en parallèle quand ils ne
 dépendent pas d'un lot prioritaire.
@@ -175,11 +191,11 @@ boîtier. Une case marquée **à décider** attend le choix de l'utilisateur.
 | [#38](https://github.com/KimntexX/IPR/issues/38) Noir des DCP | — | Scènes très sombres (IMG_7217) | Autres boîtiers sans la balise |
 | [#39](https://github.com/KimntexX/IPR/issues/39) Profils IPR | Aucun : les styles IPR Neutral, Standard et Vivid du 60D et du R6 Mark III sont dans l'application, acceptés par l'utilisateur le 4 décembre | Profils IPR du 60D et du R6 Mark III, module de création | Autres boîtiers |
 | [#40](https://github.com/KimntexX/IPR/issues/40) Exposition HDR | — | Exposition à l'ouverture d'un DNG fusionné | — |
-| [#41](https://github.com/KimntexX/IPR/issues/41) Détourage | — | Qualité des contours (omissions, débordements, détails fins), modèle de gestes | Cible de 85 % sur références humaines, vue des ombres relevées ; sélections ciel et sujet (D5) confiées à Codex, en parallèle des priorités |
+| [#41](https://github.com/KimntexX/IPR/issues/41) Détourage | — (SAM 2.1 avec les clics, décision du 20 décembre) | Réseau propre à IPR à la place de SAM 2.1 (section 9), qualité des contours (omissions, débordements, détails fins) | Cible de 85 % sur références humaines, vue des ombres relevées ; sélections ciel et sujet (D5) confiées à Codex, en parallèle des priorités |
 | [#42](https://github.com/KimntexX/IPR/issues/42) Fusion HDR | — (la v1 sort avec la fusion actuelle, décision du 3 décembre) | Séries à fort contraste, à main levée et avec sujet mobile, puis audit ; tolérance des fantômes | DNG dans Photoshop et DxO, lecture des DNG HDR de Lightroom (JPEG XL), panorama HDR |
 | [#43](https://github.com/KimntexX/IPR/issues/43) Objet au clic | — | Grandes reconstructions, correcteur sur contours fins, détails fins des grandes photos (seconde analyse locale) | — |
 | [#77](https://github.com/KimntexX/IPR/issues/77) Cadenceur (P3) | — (arrêté pour la v1 le 5 décembre) | — | Sortir les 36 réglages, ce qui change le contrat QML |
-| [#88](https://github.com/KimntexX/IPR/issues/88) Paquets Linux | Essai sur un vrai bureau des trois familles (ouvrir, retoucher, exporter un CR2 et un CR3) ; soumission Flathub, à faire par l'utilisateur (manifeste et PR écrits à la main, règle de Flathub sur l'IA) | Vérification du domaine après acceptation | IA sous Linux (#32) |
+| [#88](https://github.com/KimntexX/IPR/issues/88) Paquets Linux | Essai sur un vrai bureau des trois familles (ouvrir, retoucher, exporter un CR2 et un CR3) | Flathub, écarté pour l'instant (manifeste et PR à écrire à la main par l'utilisateur, règle de Flathub sur l'IA) | IA sous Linux (#32) |
 | [#78](https://github.com/KimntexX/IPR/issues/78) Multiplicateurs | — (aucun chez l'utilisateur) | Détecter le couple, prendre son profil ou aucun, le mesurer avec l'assistant | — |
 | [#79](https://github.com/KimntexX/IPR/issues/79) Notes XMP | — | — | Lire notes et libellés des XMP (le filtre du ruban lit ceux d'IPR) |
 | [#80](https://github.com/KimntexX/IPR/issues/80) Dossiers synchronisés et réseau | — | Préparé : vignette d'attente et pas de préchargement pour un fichier resté en ligne | Indicateur « en ligne » dans le ruban, ouverture lente ou échouée, compagnons `.ipr` synchronisés, partages SMB et chemins UNC, essais sur OneDrive réel |
@@ -213,7 +229,8 @@ un Windows vierge, contrôle de l'anglais).
   | `patch_cloud_sources` (`1a85bbb`, locale) | Prototype de navigation dans les photos d'un serveur IPR v1 (drive-photo) pour les ouvrir et les retoucher | Fondé sur une première consigne erronée : drive-photo partage des photos finies et n'est pas un stockage de photos à retoucher. IPR y envoie seulement (`patch_export_destinations`, #81) ; drive-photo n'est pas une source du panneau Sources (#85) : **archivée** le 7 décembre 2026, décision de l'utilisateur. |
   | `patch_embedded_lens_profile` (`03e940f`, locale) | Évaluation de la distorsion enregistrée par le boîtier et de Lensfun, preuves JSON | À intégrer avec #45, ses preuves restant la mémoire de l'étude. |
   | `patch_lens_assistant` (locale) | Assistant de mesure d'objectif | Attend les prises du Sigma 70-200 et l'essai de l'utilisateur (#26). |
-  | `patch_detection` (`12c8def`) | Sélections ciel et sujet (D5), corpus de détourage | Travail de Codex en cours (#41). |
+  | `patch_detection` (`3189e20`, locale) | Corpus de détourage, entraînements du réseau propre, bancs contre SAM 2.1, sélections ciel et sujet (D5) | Branche de recherche (#41). À conserver : elle porte les essais à reprendre après la v1 (section 9). |
+  | `patch_detection_engine` (locale) | Clics de l'utilisateur transmis à SAM 2.1 dans « Affiner » (#41) | À fusionner dans `dev` après le contrôle de l'utilisateur. |
   | `patch_storage_sources` | Accueil des dossiers synchronisés et des autres drives (#80, #81) | **Fusionnée** dans `dev` (`80e1c4f`) le 10 décembre 2026. |
   | `patch_linux_packages` | Flatpak, AppImage, retrait des paquets natifs, libsecret (#88) | **Fusionnée** dans `dev` (`eb531f2`) le 10 décembre 2026. |
   | `patch_macos_package` | Paquets macOS autonomes arm64 et Intel (#20) | **Fusionnée** dans `dev` (`560fd42`) le 10 décembre 2026. |
@@ -427,6 +444,20 @@ et `X` les correctifs.
 
 ## 9. Évolutions proposées après la première stable
 
+- **Notre propre modèle de détourage, à la place de SAM 2.1** (décision du
+  20 décembre 2026, [#41](https://github.com/KimntexX/IPR/issues/41)). C'est une
+  amélioration de la stable, livrée dans une `v1.Y`. Elle garde le contrat de
+  « Affiner » et les recettes : seul le modèle change.
+  - **Condition d'intégration :** au moins égaler SAM 2.1 avec les clics
+    (42,29 % de correction nette) sur les références manuelles et sur un
+    second lot indépendant, sans élargir les omissions d'un geste déjà juste,
+    en 4 s au plus sur processeur. Planches acceptées par l'utilisateur.
+  - **Point de départ :** essai 4 du réseau, 18,55 % ; avec retrait ancré aux
+    clics, 20,41 %.
+  - **Pistes conservées :** têtes séparées pour l'ajout et le retrait, avec une
+    perte par pixel et une pénalité quand un contour exact est modifié ;
+    carte de distance aux clics négatifs ; apprentissage sur les pixels de
+    bord incertains, à la résolution native ; corpus relu plus large.
 - Poursuivre les décodeurs Canon propres par priorité CR3/R6 Mark III puis
   CR2/60D, puis R5 et 6D Mark II. Qualifier les modes complets et compressés
   pris en charge et la parité à `unpack()`. Garder LibRaw disponible pour
@@ -468,6 +499,8 @@ La planification de ces évolutions reste subordonnée au périmètre confirmé
 au jalon S0 et à la validation des fonctions livrées.
 
 ## 10. Partage du travail — 29 novembre 2026
+
+*Historique : l'état à jour est dans les sections 3 et 4.*
 
 Partage entre Claude et Codex pour les priorités de la section 3 et les
 bloquants de la section 4. D5 reste de côté pour le moment ; les profils IPR
@@ -519,3 +552,36 @@ contrôle de l'utilisateur.
 | Installateur (#33) | Machine virtuelle VMware vierge : installation et lancement faits le 10 décembre ; mise à niveau, désinstallation, compte standard et chemin avec accents | — | Procédure et essai |
 | Paquets Linux (#88) | Un vrai bureau par famille (Fedora, Ubuntu ou Debian, Manjaro), machine ou VM | — | Paquets, essais en CI |
 | macOS (#20) | Essai sur un Mac emprunté, quand il y en a un | — | Paquets, page de téléchargement |
+
+## 11. Une version majeure par marque — 20 décembre 2026
+
+Décision de l'utilisateur : le numéro de version majeure monte à chaque marque
+d'appareils ajoutée. La v1 est celle de Canon. Les autres boîtiers Canon (2000D,
+6D Mark II, R5) restent dans les versions `v1.Y`, comme les améliorations et les
+nouvelles fonctions.
+
+Les RAW d'autres marques s'ouvrent déjà grâce à LibRaw, sans validation. Une
+marque compte quand ses boîtiers passent les mêmes preuves que ceux de Canon :
+
+| Étape | Preuve attendue |
+| --- | --- |
+| Décodage | RAW complets et compressés, parité avec la référence, niveaux et dématriçage |
+| Bruit | Loi mesurée par boîtier et par ISO avec l'assistant, carte de bruit vérifiée |
+| Couleur | Styles ou profils IPR, rendu sans profil Adobe |
+| Optique | Profils d'objectif et corrections du boîtier |
+| Validation | Tous les panneaux sur au moins un boîtier, contrôlés par un photographe |
+
+**Ordre proposé, à confirmer par l'utilisateur.** Il n'a pas été fixé, et il
+dépend surtout des boîtiers et des RAW disponibles.
+
+| Version | Marque | Pourquoi à ce rang | Travail particulier |
+| --- | --- | --- | --- |
+| v1 | Canon | Boîtiers de l'utilisateur | — |
+| v2 | Sony | Matrice Bayer, chaîne actuelle réutilisable | ARW compressés avec et sans perte |
+| v3 | Nikon | Matrice Bayer | NEF en compression HE, à étudier |
+| v4 | Fujifilm | Plus de travail : matrice X-Trans | Dématriçage, bruit et débruitage IA propres à cette matrice |
+| v5 et suivantes | Panasonic, OM System, Pentax… | Selon les contributions | À cadrer marque par marque |
+
+La validation actuelle ne porte que sur des boîtiers Canon. L'envoi d'une
+qualification depuis IPR (#35) et des RAW prêtés par des contributeurs sont le
+préalable de la v2.

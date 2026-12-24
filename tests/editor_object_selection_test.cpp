@@ -303,8 +303,15 @@ int main(int argc, char **argv)
           "a heal from an object starts");
     editor.addObjectSelectionClick(0.5, 0.5, true);
     check(waitFor([&] { return editor.objectSelectionHasProposal() && !editor.objectSelectionBusy(); }), "a proposal");
-    editor.undoObjectSelectionClick();
-    check(!editor.objectSelectionHasProposal() && editor.objectSelectionClicks() == 0, "the click is taken back");
+    editor.addObjectSelectionClick(0.55, 0.5, true);
+    check(waitFor([&] { return editor.objectSelectionClicks() == 2 && !editor.objectSelectionBusy(); }), "a second click");
+    editor.removeObjectSelectionClick(0);
+    check(waitFor([&] { return !editor.objectSelectionBusy(); }) && editor.objectSelectionClicks() == 1 &&
+          editor.objectSelectionHasProposal(), "the first click is taken back, the other still answered");
+    editor.removeObjectSelectionClick(4);
+    check(editor.objectSelectionClicks() == 1, "a click that does not exist changes nothing");
+    editor.removeObjectSelectionClick(0);
+    check(!editor.objectSelectionHasProposal() && editor.objectSelectionClicks() == 0, "the last click is taken back");
     editor.cancelObjectSelection();
     check(editor.objectSelectionTarget().isEmpty() && editor.retouchControls()->items().size() == 1 && settled(),
           "a cancelled choice changes nothing");
@@ -336,6 +343,41 @@ int main(int argc, char **argv)
     editor.maskControls()->setOpacity(0, 0.5);
     check(editor.objectSelectionTarget().isEmpty() && !editor.objectSelectionHasProposal(), "an edit of the mask ends the choice");
     check(settled(), "the preview settles at the end");
+
+    // A traced zone refined by the model, then guided by clicks (B5): nothing changes before Appliquer.
+    const auto refined = [&] { return waitFor([&] { return !editor.busy() && !editor.maskRefinementBusy(); }); };
+    const int traced = editor.maskControls()->add(QStringLiteral("polygon"));
+    editor.maskControls()->setContour(traced, 0, {0.36, 0.34, 0.64, 0.34, 0.64, 0.66, 0.36, 0.66});
+    check(refined() && editor.canRefineLocalMask(traced), "a traced zone can be refined");
+    editor.refineLocalMask(traced);
+    check(refined() && editor.maskRefinementPreview() == traced && editor.maskRefinementByModel(),
+          "the detection model proposes its outline");
+    const auto undone = editor.maskControls()->items();
+    editor.addMaskRefinementClick(0.5, 0.5, true);
+    editor.addMaskRefinementClick(0.38, 0.37, false);   // placed while the first is answered
+    check(editor.maskRefinementClicks().size() == 2 && !editor.applyLocalMaskRefinement(),
+          "clicks wait for their answer, which is applied only once shown");
+    check(refined() && editor.maskRefinementPreview() == traced && editor.maskRefinementClicks().size() == 2,
+          "both clicks are answered");
+    editor.removeMaskRefinementClick(2);
+    editor.removeMaskRefinementClick(-1);
+    check(editor.maskRefinementClicks().size() == 2, "a click outside the list is ignored");
+    editor.removeMaskRefinementClick(0);
+    const QVariantList kept = editor.maskRefinementClicks();
+    check(refined() && kept.size() == 1 && kept[0].toList().value(2).toBool() == false &&
+          editor.maskControls()->items() == undone,
+          "any click can be taken back, the others stay, and the recipe has not changed");
+    check(editor.applyLocalMaskRefinement() && refined() && editor.maskRefinementPreview() < 0 &&
+          editor.maskRefinementClicks().isEmpty(), "the guided proposal is applied");
+    check(editor.maskControls()->items().value(traced).toMap().value(QStringLiteral("shapes")).toList().size() == 2,
+          "as one correction of the traced zone");
+    editor.maskControls()->duplicate(traced);
+    check(refined(), "the mask can be duplicated");
+    editor.refineLocalMask(traced);
+    editor.addMaskRefinementClick(0.5, 0.5, true);
+    editor.cancelLocalMaskRefinement();
+    check(refined() && editor.maskRefinementPreview() < 0 && editor.maskRefinementClicks().isEmpty(),
+          "a cancelled refinement keeps no click");
 
     std::cout << (passed ? "editor object selection: ok\n" : "editor object selection: FAILED\n");
     return passed ? 0 : 1;

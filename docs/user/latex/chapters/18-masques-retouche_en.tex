@@ -19,9 +19,16 @@ Use \emph{Ctrl+Z} to undo or \emph{Ctrl+Shift+Z} to redo
 (\emph{Cmd} on macOS).
 
 \section{Creating a mask}
+Below the list, each mask has its menu, one after the other under its name. Click a name
+to unfold that mask's settings and work on it; the other menus stay folded. Click the same
+name again to fold its settings. A new mask opens its menu and folds the one you were
+working on.
+
 \begin{itemize}
 \item \emph{Brush}: paint on the image. \emph{Size}, \emph{Feather} and \emph{Flow} set the next
-stroke; each stroke is one history step.
+stroke; each stroke is one history step. The size is the diameter in pixels of the photo,
+down to 1~pixel: type the value in the field to set it to the pixel. Below a few pixels, a
+cross marks the brush.
 \item \emph{Linear gradient}: the effect is whole before the first handle and none after the second.
 \item \emph{Radial gradient}: move the centre and both edges on the image.
 To turn the ellipse, drag the ring near the centre or enter a value in
@@ -78,14 +85,24 @@ To use the installed detection model, enable
 in the \emph{Avancé · RAW} (Advanced RAW) preferences tab.
 IPR runs detection on request. The preview indicates when it uses the model.
 
+You can then correct the proposal with clicks before applying it: left-click
+a missed part to add it, right-click or \emph{Alt+click} an overflow to remove
+it. One or two well-placed clicks are often enough. The clicks are numbered
+on the photo and listed in the panel: hover a row to find its point, and its
+cross ($\times$) removes that click alone; \emph{Annuler le clic} (Undo click)
+removes the last one. To move around the magnified image without placing a
+point, hold the middle button and drag. Without the model, the refinement only
+follows the edges of the image and clicks have no effect.
+
 \section{Selecting an object by clicking}
 Enable detection in \emph{Preferences} under \emph{Avancé · RAW}
 (Advanced RAW), then choose \emph{Objet (IA)} (AI object) in Masks.
 Left-click what you want to keep. Right-click or \emph{Alt+click} marks
 an area to exclude. Check the proposal at 100~\% near other objects.
 
-\emph{Annuler le clic} (Undo click) removes the last point and \emph{Annuler}
-(Cancel) exits selection. Click \emph{Valider} (Confirm) to create the mask.
+The clicks are numbered on the photo and listed in the panel: the cross
+($\times$) of a row removes that click alone, \emph{Annuler le clic} (Undo click)
+removes the last one and \emph{Annuler} (Cancel) exits selection. Click \emph{Valider} (Confirm) to create the mask.
 To extend an existing mask, choose the combination in \emph{Zone} (Area),
 then \emph{Objet (IA)}. After confirmation, use \emph{Ctrl+Z} and
 \emph{Ctrl+Shift+Z} to undo or redo (\emph{Cmd} on macOS).

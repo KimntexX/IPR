@@ -710,3 +710,44 @@ consigne le choix du poids, la parité mesurée et l'état du lot indépendant.
 La participation utilisateur commence lorsque le lot de confirmation
 est prêt. La détection automatique D5 vient après validation du geste
 dans IPR. Le texte reste prévu après la version stable.
+
+## Décision pour la v1 et clics dans « Affiner » — 20 décembre 2026
+
+L'utilisateur retient **SAM 2.1 Tiny** pour la v1. Le réseau propre à IPR
+rejoint les améliorations de la version stable
+([feuille de route](roadmap-stable.md), section 9).
+
+Mesures de Codex sur les 14 références manuelles, en correction nette
+pondérée du geste (branche `patch_detection`, un geste réaliste par photo) :
+
+| Méthode | Correction nette |
+| --- | --- |
+| SAM 2.1 sans clic, tel que livré dans la bêta | 22,97 % |
+| SAM 2.1 avec les clics de l'utilisateur | **42,29 %** |
+| Réseau propre, essai 4 | 18,55 % |
+| Réseau propre, retrait ancré (seuil 1,0) | 20,41 % |
+
+Les clics doublent presque la correction : IPR les transmet donc au modèle.
+« Affiner » analyse la photo une fois, puis chaque clic ne demande que le
+décodeur de masques. Contrat :
+
+- `MaskRefinement::propose` rend la proposition et la session (modèle,
+  analyse, invite du geste) ; `answer` la reprend avec les clics ; `covers` dit
+  si l'analyse montre encore les clics.
+- Un clic positif hors de la zone analysée l'élargit, avec une nouvelle
+  analyse. Un clic négatif hors de la zone est sans effet.
+- Les clics sont placés dans le repère du masque et ramenés à la photo. Ils
+  guident la proposition et ne sont pas enregistrés : la recette garde la
+  correction appliquée, au format courant.
+- Sans le modèle, l'affinage classique ne reçoit pas de clic.
+
+**Variantes écartées.** Codex a rejoué quatre façons de combiner les clics et les
+points automatiques, avec une règle fixée d'avance : au moins 3 points de gain sur
+les 14 références. La meilleure en gagne 2,38 (44,67 %) ; la règle actuelle reste
+(branche `patch_detection`, commit `34c6d1c`).
+
+**Limites.** Sur les 37 références réunies (les 14 manuelles et 23 relues, dont
+les omissions sont petites), SAM avec clics est à −6,1 % : quand le geste est
+déjà presque juste, il déborde. L'aperçu avant application reste donc
+nécessaire, et la cible de 85 % n'est pas atteinte
+([#41](https://github.com/KimntexX/IPR/issues/41)).

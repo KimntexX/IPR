@@ -44,28 +44,12 @@ Rectangle {
             Layout.fillHeight: true
             clip: true
             ScrollBar.horizontal.policy: ScrollBar.AlwaysOff
-            ScrollBar.vertical: ScrollBar {
-                id: infoScrollBar
-
-                policy: ScrollBar.AsNeeded
-                orientation: Qt.Vertical
-                width: 6
-                padding: 0
-                hoverEnabled: true
-
-                contentItem: Rectangle {
-                    implicitWidth: 6
-                    radius: width / 2
-                    color: "#8c9caf"
-                    opacity: infoScrollBar.pressed || infoScrollBar.hovered
-                             ? 0.58 : 0.24
-
-                    Behavior on opacity {
-                        NumberAnimation { duration: 140 }
-                    }
-                }
-
-                background: Item { }
+            ScrollBar.vertical: PanelScrollBar {
+                objectName: "imageInfoScrollBar"
+                parent: infoScrollView
+                x: infoScrollView.width - width
+                y: 0
+                height: infoScrollView.height
             }
 
             ColumnLayout {

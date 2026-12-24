@@ -34,23 +34,45 @@ Item {
     property string objectCombine: "add"
     readonly property var objectShape: {
         const target = objectMask >= 0 && objectMask < masks.length ? masks[objectMask] : null
-        return { kind: "objectClick", clicks: objectClicks,
+        return { kind: "objectClick", clicks: objectClicks, numbered: true, highlighted: highlightedClick,
                  frameToCanvas: target ? target.frameToCanvas : undefined,
                  canvasToFrame: target ? target.canvasToFrame : undefined,
                  frameAspect: target ? target.frameAspect : undefined }
     }
-    // What the viewport shows: the clicks while an object is chosen, otherwise the shape in hand.
-    readonly property var overlayShape: objectPicking ? objectShape : currentShape
     readonly property bool refinementBusy: editor.maskRefinementBusy === true
-    readonly property bool refinementPreview: currentMask && editor.maskRefinementPreview === selectedMask
+    readonly property bool refinementPreview: currentMask !== null && editor.maskRefinementPreview === selectedMask
+    // Guiding the model's refinement by clicks, on the mask's canvas.
+    readonly property bool refinementClicking: refinementPreview && editor.maskRefinementByModel === true
+    readonly property var refinementClicks: editor.maskRefinementClicks || []
+    // The click whose row is under the pointer in the list: its marker stands out in the photo.
+    property int highlightedClick: -1
+    readonly property var refinementShape: refinementClicking
+        ? ({ kind: "objectClick", clicks: refinementClicks, numbered: true, highlighted: highlightedClick,
+             frameToCanvas: currentMask.frameToCanvas,
+             canvasToFrame: currentMask.canvasToFrame, frameAspect: currentMask.frameAspect }) : null
+    // What the viewport shows: the clicks while an object is chosen or a refinement guided,
+    // otherwise the shape in hand.
+    readonly property var overlayShape: objectPicking ? objectShape : refinementShape ? refinementShape : currentShape
     // The next stroke's brush: a tool, not part of the recipe.
     property real brushSize: 0.05
+    // The photo's long side in pixels: the brush's size is shown in pixels of the photo, while the
+    // recipe keeps a share of that side (a radius).
+    readonly property real photoLongSide: {
+        const geometry = editor.geometryControls ? editor.geometryControls.values : null
+        const side = geometry ? Math.max(geometry.canvasWidth || 0, geometry.canvasHeight || 0) : 0
+        return side > 0 ? side : 1000
+    }
     property real brushFeather: 0.5
     property real brushFlow: 1
     property alias showZone: zoneCheck.checked
     property bool syncing: false
     property int draggedMask: -1
     property int dropMask: -1
+    // The menu of the mask in hand, folded under its name: a state of the panel, not of the
+    // recipe. Taking another mask in hand opens its menu; the others stay folded.
+    property bool detailsFolded: false
+    // The menus listed before the settings: up to the mask in hand's own.
+    readonly property int menusBefore: selectedMask >= 0 ? Math.min(selectedMask + 1, masks.length) : 0
 
     function moveMask(from, to) {
         const selected = selectedMask
@@ -165,15 +187,21 @@ Item {
     }
 
     function applyObjectClick(x, y, positive) {
-        if (!objectPicking)
+        if (!objectPicking) {
+            if (refinementClicking)
+                editor.addMaskRefinementClick(x, y, positive)
             return
+        }
         objectClicks = objectClicks.concat([[x, y, positive]])
         editor.addObjectSelectionClick(x, y, positive)
     }
 
-    function undoObjectClick() {
-        objectClicks = objectClicks.slice(0, -1)
-        editor.undoObjectSelectionClick()
+    // Takes back one click; the others keep their order and numbers.
+    function removeObjectClick(index) {
+        if (index < 0 || index >= objectClicks.length)
+            return
+        objectClicks = objectClicks.filter((click, i) => i !== index)
+        editor.removeObjectSelectionClick(index)
     }
 
     function validateObject() {
@@ -281,6 +309,7 @@ Item {
     }
     onMasksChanged: Qt.callLater(followEngine)
     onSelectedMaskChanged: {
+        detailsFolded = false
         if ((refinementBusy || editor.maskRefinementPreview >= 0) && editor.cancelLocalMaskRefinement)
             editor.cancelLocalMaskRefinement()
         if (objectPicking && objectMask >= 0 && selectedMask !== objectMask)
@@ -303,6 +332,45 @@ Item {
         target: root.controls
         property: "overlay"
         value: root.visible && (zoneCheck.checked || root.rangeSliderHeld) ? root.selectedMask : -1
+    }
+
+    // A mask's menu under the list, by its name: opening one takes that mask in hand, and the
+    // menu of the mask in hand folds and unfolds.
+    component MaskMenuHeader: Basic.Button {
+        id: header
+        property int maskIndex: -1
+        readonly property bool open: maskIndex === root.selectedMask && !root.detailsFolded
+        readonly property string maskName: root.masks[maskIndex] ? root.masks[maskIndex].name : ""
+        objectName: "maskMenu_" + maskIndex
+        Layout.fillWidth: true
+        flat: true
+        padding: 4
+        hoverEnabled: true
+        font.bold: maskIndex === root.selectedMask
+        HelpTip { text: qsTr("Déplie les réglages de ce masque ; un nouveau clic les replie.") }
+        Accessible.name: (open ? qsTr("Replier les réglages de %1") : qsTr("Déplier les réglages de %1")).arg(maskName)
+        contentItem: Label {
+            text: (header.open ? "▾  " : "▸  ") + header.maskName
+            font: header.font
+            color: root.textColor
+            elide: Text.ElideRight
+            horizontalAlignment: Text.AlignLeft
+            verticalAlignment: Text.AlignVCenter
+        }
+        background: Rectangle {
+            radius: 3
+            color: header.hovered ? Qt.rgba(1, 1, 1, 0.06) : "transparent"
+            border.width: 1
+            border.color: Qt.rgba(1, 1, 1, 0.12)
+        }
+        onClicked: {
+            if (maskIndex === root.selectedMask) {
+                root.detailsFolded = !root.detailsFolded
+            } else {
+                root.selectedMask = maskIndex
+                root.selectedShape = 0
+            }
+        }
     }
 
     Label {
@@ -406,7 +474,7 @@ Item {
                         visible: root.objectPicking
                         text: qsTr("Annuler le clic")
                         enabled: root.objectClicks.length > 0
-                        onClicked: root.undoObjectClick()
+                        onClicked: root.removeObjectClick(root.objectClicks.length - 1)
                     }
                     PreferenceButton {
                         HelpTip { text: qsTr("Quitte la sélection d’objet et abandonne la proposition en cours.") }
@@ -415,6 +483,16 @@ Item {
                         text: root.objectPicking ? qsTr("Annuler") : qsTr("Fermer")
                         onClicked: root.cancelObject()
                     }
+                }
+                // The clicks placed, numbered as in the photo: any one can be taken back.
+                GuideClickList {
+                    objectName: "maskObjectClickList"
+                    Layout.fillWidth: true
+                    visible: root.objectPicking && root.objectClicks.length > 0
+                    clicks: root.objectPicking ? root.objectClicks : []
+                    textColor: root.textColor
+                    onHighlightedChanged: root.highlightedClick = highlighted
+                    onRemoveRequested: (index) => root.removeObjectClick(index)
                 }
             }
 
@@ -517,12 +595,22 @@ Item {
                 }
             }
 
+            // Every mask's menu, one after the other under the list: the one of the mask in hand
+            // unfolds in its place, the others stay folded under their name.
+            Repeater {
+                model: root.menusBefore
+                MaskMenuHeader {
+                    required property int index
+                    maskIndex: index
+                }
+            }
+
             // The mask in hand.
             ColumnLayout {
                 objectName: "maskDetails"
                 Layout.fillWidth: true
                 spacing: 8
-                visible: root.currentMask !== null
+                visible: root.currentMask !== null && !root.detailsFolded
 
                 Basic.TextField {
                     HelpTip { text: qsTr("Renomme le masque pour le retrouver dans la liste.") }
@@ -567,8 +655,15 @@ Item {
                         Layout.fillWidth: true
                         visible: root.refinementPreview
                         text: qsTr("Appliquer")
-                        enabled: !root.editor.busy
+                        enabled: !root.editor.busy && !root.refinementBusy
                         onClicked: root.editor.applyLocalMaskRefinement()
+                    }
+                    PreferenceButton {
+                        HelpTip { text: qsTr("Retire le dernier clic de guidage et recalcule la proposition.") }
+                        objectName: "maskRefineUndoClick"
+                        visible: root.refinementClicking && root.refinementClicks.length > 0
+                        text: qsTr("Annuler le clic")
+                        onClicked: root.editor.removeMaskRefinementClick(root.refinementClicks.length - 1)
                     }
                     PreferenceButton {
                         HelpTip { text: qsTr("Ferme l’aperçu d’affinage et conserve le tracé précédent.") }
@@ -577,6 +672,24 @@ Item {
                         text: qsTr("Annuler")
                         onClicked: root.editor.cancelLocalMaskRefinement()
                     }
+                }
+                SectionNote {
+                    objectName: "maskRefineClickHint"
+                    Layout.fillWidth: true
+                    visible: root.refinementClicking
+                    text: root.editor.maskRefinementMessage
+                          || qsTr("Cliquez sur une partie oubliée pour l’ajouter. Clic droit ou Alt+clic sur un débordement : le retirer.")
+                    color: root.secondaryTextColor
+                }
+                // The clicks placed, numbered as in the photo: any one can be taken back.
+                GuideClickList {
+                    objectName: "maskRefineClickList"
+                    Layout.fillWidth: true
+                    visible: root.refinementClicking && root.refinementClicks.length > 0
+                    clicks: root.refinementClicking ? root.refinementClicks : []
+                    textColor: root.textColor
+                    onHighlightedChanged: root.highlightedClick = highlighted
+                    onRemoveRequested: (index) => root.editor.removeMaskRefinementClick(index)
                 }
                 SectionNote {
                     Layout.fillWidth: true
@@ -691,20 +804,20 @@ Item {
                         : root.tool === "object" ? qsTr("Zone choisie par le modèle de détection. Ajoutez, soustrayez ou intersectez une autre forme pour la corriger.") : ""
                 }
                 AdjustmentControl {
-                    helpText: qsTr("Ajuste le diamètre du pinceau de masque.")
+                    helpText: qsTr("Ajuste le diamètre du pinceau de masque, en pixels de la photo : jusqu’à 1 pixel pour les détails fins.")
                     objectName: "maskBrushSize"
                     visible: root.tool === "brush"
                     textColor: root.textColor
                     secondaryTextColor: root.secondaryTextColor
-                    label: qsTr("Taille (%)")
-                    valueText: Number(value).toLocaleString(Qt.locale(), "f", 1)
-                    minimumValue: 0.2
-                    maximumValue: 30
-                    resetValue: 5
-                    increment: 0.1
-                    value: root.brushSize * 100
+                    label: qsTr("Taille (px)")
+                    valueText: Math.round(value)
+                    minimumValue: 1
+                    maximumValue: Math.max(2, Math.round(0.6 * root.photoLongSide))
+                    resetValue: Math.max(1, Math.round(0.1 * root.photoLongSide))
+                    increment: 1
+                    value: root.brushSize * 2 * root.photoLongSide
                     adjustmentEnabled: true
-                    onValueEdited: root.brushSize = value / 100
+                    onValueEdited: root.brushSize = value / (2 * root.photoLongSide)
                 }
                 AdjustmentControl {
                     helpText: qsTr("Adoucit les bords des prochains coups de pinceau.")
@@ -901,6 +1014,14 @@ Item {
                             }
                         }
                     }
+                }
+            }
+
+            Repeater {
+                model: Math.max(0, root.masks.length - root.menusBefore)
+                MaskMenuHeader {
+                    required property int index
+                    maskIndex: root.menusBefore + index
                 }
             }
         }

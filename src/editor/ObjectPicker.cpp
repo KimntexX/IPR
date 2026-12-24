@@ -2,6 +2,7 @@
 
 #include "Geometry.h"
 #include "MaskAssets.h"
+#include "MaskControls.h"
 #include "Pixels.h"
 #include "RenderChain.h"
 #include "SegmentationModel.h"
@@ -139,11 +140,11 @@ void ObjectPicker::addClick(double x, double y, bool positive)
     emit changed();
 }
 
-void ObjectPicker::undoClick()
+void ObjectPicker::removeClick(int index)
 {
-    if (m_target == Target::None || m_clicks.empty())
+    if (m_target == Target::None || index < 0 || index >= int(m_clicks.size()))
         return;
-    m_clicks.pop_back();
+    m_clicks.erase(m_clicks.begin() + index);
     if (m_clicks.empty()) {
         const bool wasVisible = bool(m_proposal);
         m_proposal.reset();
@@ -239,7 +240,7 @@ int ObjectPicker::apply(const QString &combine)
         if (mask < 0) {
             LocalAdjustments::Mask created;
             created.frame = frame;
-            created.name = tr("Masque %1").arg(next.size() + 1);
+            created.name = MaskControls::freshName(next);
             shape.combine = LocalAdjustments::Combine::Add;
             created.shapes.push_back(std::move(shape));
             next.push_back(std::move(created));

@@ -1134,7 +1134,7 @@ IPR is free software: you can redistribute it and modify it under the terms of t
     </message>
     <message>
         <source>Le code hexadécimal de la couleur, par exemple #ffffff pour le blanc.</source>
-        <translation>The colour's hexadecimal code, for example #ffffff for white.</translation>
+        <translation>The colour&apos;s hexadecimal code, for example #ffffff for white.</translation>
     </message>
     <message>
         <source>Couleur actuelle</source>
@@ -1870,6 +1870,25 @@ IPR is free software: you can redistribute it and modify it under the terms of t
     </message>
 </context>
 <context>
+    <name>GuideClickList</name>
+    <message>
+        <source>Clic %1 : ajout</source>
+        <translation>Click %1: add</translation>
+    </message>
+    <message>
+        <source>Clic %1 : retrait</source>
+        <translation>Click %1: remove</translation>
+    </message>
+    <message>
+        <source>Retirer le clic %1</source>
+        <translation>Remove click %1</translation>
+    </message>
+    <message>
+        <source>Retire ce clic et recalcule la proposition.</source>
+        <translation>Removes this click and recomputes the proposal.</translation>
+    </message>
+</context>
+<context>
     <name>HdrJob</name>
     <message>
         <source>Annulé.</source>
@@ -2114,6 +2133,14 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
     <message>
         <source>Masques</source>
         <translation>Masks</translation>
+    </message>
+    <message>
+        <source>Retouche</source>
+        <translation>Retouch</translation>
+    </message>
+    <message>
+        <source>Signature</source>
+        <translation>Signature</translation>
     </message>
     <message>
         <source>Ouverture</source>
@@ -3136,6 +3163,14 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
         <source>Masque %1</source>
         <translation>Mask %1</translation>
     </message>
+    <message>
+        <source>%1 (copie)</source>
+        <translation>%1 (copy)</translation>
+    </message>
+    <message>
+        <source>%1 (copie %2)</source>
+        <translation>%1 (copy %2)</translation>
+    </message>
 </context>
 <context>
     <name>MaskOverlay</name>
@@ -3150,6 +3185,41 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
     <message>
         <source>Faites glisser cette poignée pour incliner l’ellipse.</source>
         <translation>Drag this handle to rotate the ellipse.</translation>
+    </message>
+</context>
+<context>
+    <name>MaskRefinement</name>
+    <message>
+        <source>Aucune correction proposée par le modèle de détection.</source>
+        <translation>The detection model proposed no correction.</translation>
+    </message>
+    <message>
+        <source>La correction calculée dépasse la taille prise en charge.</source>
+        <translation>The computed correction is larger than the supported size.</translation>
+    </message>
+    <message>
+        <source>Le modèle de détection n’a pas répondu à ce clic.</source>
+        <translation>The detection model did not answer this click.</translation>
+    </message>
+    <message>
+        <source>Impossible de préparer la zone à affiner.</source>
+        <translation>The area to refine could not be prepared.</translation>
+    </message>
+    <message>
+        <source>Tracez une zone qui couvre une partie de l’image.</source>
+        <translation>Trace an area that covers part of the image.</translation>
+    </message>
+    <message>
+        <source>Impossible de préparer les couleurs de l’image pour l’affinage.</source>
+        <translation>The image colours could not be prepared for the refinement.</translation>
+    </message>
+    <message>
+        <source>Impossible de calculer l’affinage.</source>
+        <translation>Could not refine the mask.</translation>
+    </message>
+    <message>
+        <source>Aucune correction de contour proposée.</source>
+        <translation>No edge correction proposed.</translation>
     </message>
 </context>
 <context>
@@ -3406,6 +3476,10 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
         <translation>Sharpens or softens edges in the masked area.</translation>
     </message>
     <message>
+        <source>Déplie les réglages de ce masque ; un nouveau clic les replie.</source>
+        <translation>Unfolds this mask&apos;s settings; click again to fold them.</translation>
+    </message>
+    <message>
         <source>Masques</source>
         <translation>Masks</translation>
     </message>
@@ -3494,6 +3568,14 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
         <translation>Delete</translation>
     </message>
     <message>
+        <source>Déplier les réglages de %1</source>
+        <translation>Unfold the settings of %1</translation>
+    </message>
+    <message>
+        <source>Replier les réglages de %1</source>
+        <translation>Fold the settings of %1</translation>
+    </message>
+    <message>
         <source>Renomme le masque pour le retrouver dans la liste.</source>
         <translation>Renames the mask so you can find it in the list.</translation>
     </message>
@@ -3528,6 +3610,10 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
     <message>
         <source>Ferme l’aperçu d’affinage et conserve le tracé précédent.</source>
         <translation>Closes the refinement preview and keeps the previous outline.</translation>
+    </message>
+    <message>
+        <source>Cliquez sur une partie oubliée pour l’ajouter. Clic droit ou Alt+clic sur un débordement : le retirer.</source>
+        <translation>Click a missed part to add it. Right-click or Alt+click an overflow to remove it.</translation>
     </message>
     <message>
         <source>Affinage du masque en cours…</source>
@@ -3618,12 +3704,12 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
         <translation>The model selected this area. Add, subtract, or intersect another shape to correct it.</translation>
     </message>
     <message>
-        <source>Ajuste le diamètre du pinceau de masque.</source>
-        <translation>Adjusts the diameter of the mask brush.</translation>
+        <source>Ajuste le diamètre du pinceau de masque, en pixels de la photo : jusqu’à 1 pixel pour les détails fins.</source>
+        <translation>Adjusts the mask brush diameter, in pixels of the photo: down to 1 pixel for fine details.</translation>
     </message>
     <message>
-        <source>Taille (%)</source>
-        <translation>Size (%)</translation>
+        <source>Taille (px)</source>
+        <translation>Size (px)</translation>
     </message>
     <message>
         <source>Adoucit les bords des prochains coups de pinceau.</source>
@@ -4177,10 +4263,6 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
         <translation>The mask changed during selection. Select the object again.</translation>
     </message>
     <message>
-        <source>Masque %1</source>
-        <translation>Mask %1</translation>
-    </message>
-    <message>
         <source>Cet objet dépasse la capacité de la recette.</source>
         <translation>This object exceeds the edit recipe’s capacity.</translation>
     </message>
@@ -4190,6 +4272,30 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
     <message>
         <source>Le modèle de détection n&apos;est pas disponible.</source>
         <translation>The object detection model is not available.</translation>
+    </message>
+    <message>
+        <source>Impossible de préparer l&apos;image pour la détection.</source>
+        <translation>The image could not be prepared for detection.</translation>
+    </message>
+    <message>
+        <source>Le modèle de détection n&apos;a pas pu analyser l&apos;image : %1</source>
+        <translation>The detection model could not analyse the image: %1</translation>
+    </message>
+    <message>
+        <source>Cliquez sur l&apos;objet à choisir.</source>
+        <translation>Click the object to select.</translation>
+    </message>
+    <message>
+        <source>Clic hors de l&apos;image.</source>
+        <translation>Click outside the image.</translation>
+    </message>
+    <message>
+        <source>Le modèle de détection n&apos;a pas répondu : %1</source>
+        <translation>The detection model did not answer: %1</translation>
+    </message>
+    <message>
+        <source>Aucune proposition ne respecte tous vos clics : déplacez ou retirez un clic, ou peignez la zone.</source>
+        <translation>No proposal respects all your clicks: move or remove a click, or paint the area.</translation>
     </message>
 </context>
 <context>
@@ -5140,6 +5246,14 @@ Profile exposure compensation: %1 EV, effective baseline %2 EV.
         <translation>Object Margin (%)</translation>
     </message>
     <message>
+        <source>Ajuste le diamètre du pinceau de retouche, en pixels de la photo : jusqu’à 1 pixel pour les détails fins.</source>
+        <translation>Adjusts the retouch brush diameter, in pixels of the photo: down to 1 pixel for fine details.</translation>
+    </message>
+    <message>
+        <source>Taille (px)</source>
+        <translation>Size (px)</translation>
+    </message>
+    <message>
         <source>1. Peignez sur la photo la zone à remplacer.</source>
         <translation>1. Paint the area you want to replace.</translation>
     </message>
@@ -5174,14 +5288,6 @@ Profile exposure compensation: %1 EV, effective baseline %2 EV.
     <message>
         <source>Choisir la source</source>
         <translation>Choose Source</translation>
-    </message>
-    <message>
-        <source>Ajuste le diamètre du pinceau de retouche.</source>
-        <translation>Adjusts the diameter of the retouch brush.</translation>
-    </message>
-    <message>
-        <source>Taille (%)</source>
-        <translation>Size (%)</translation>
     </message>
     <message>
         <source>Adoucit le bord du prochain coup de pinceau pour fondre la retouche.</source>

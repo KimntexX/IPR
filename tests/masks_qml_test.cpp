@@ -407,6 +407,21 @@ int main(int argc, char **argv)
     click(newBrush);
     settle();
     const int brushMask = panel->property("selectedMask").toInt();
+    // The brush's size reads in pixels of the photo, down to one pixel; the recipe keeps a share.
+    {
+        const QVariantMap geometry = editor.geometryControls()->values();
+        const double side = std::max(geometry.value(QStringLiteral("canvasWidth")).toDouble(),
+                                     geometry.value(QStringLiteral("canvasHeight")).toDouble());
+        auto *size = named(panel, QStringLiteral("maskBrushSize"));
+        if (!check(size && side > 0 && size->property("minimumValue").toDouble() == 1
+                   && std::abs(size->property("maximumValue").toDouble() - std::round(0.6 * side)) < 1e-9
+                   && std::abs(size->property("value").toDouble() - 0.05 * 2 * side) < 1e-6,
+                   "the brush's size reads in pixels of the photo")) return 1;
+        QMetaObject::invokeMethod(size, "valueEdited", Q_ARG(double, 1.0));
+        if (!check(std::abs(panel->property("brushSize").toDouble() - 0.5 / side) < 1e-12,
+                   "a one-pixel brush is half a pixel of radius")) return 1;
+        panel->setProperty("brushSize", 0.05);
+    }
     panel->setProperty("brushSize", 0.1);
     QMetaObject::invokeMethod(panel, "applyStroke", Q_ARG(QVariant, QVariant(QVariantList{0.2, 0.2, 0.4, 0.4})));
     settle();
@@ -546,6 +561,12 @@ int main(int argc, char **argv)
     if (!check(refine && refine->isEnabled(), "a closed contour enables Affiner")) return 1;
     click(refine);
     if (!check(waitFor(done) && editor.maskRefinementPreview() == refineMask, "Affiner opens a proposal")) return 1;
+    auto *clickHint = named(panel, QStringLiteral("maskRefineClickHint"));
+    auto *undoClick = named(panel, QStringLiteral("maskRefineUndoClick"));
+    auto *clickList = named(panel, QStringLiteral("maskRefineClickList"));
+    if (!check(clickHint && !clickHint->isVisible() && undoClick && !undoClick->isVisible() &&
+               clickList && !clickList->isVisible(),
+               "clicks are offered with the detection model only")) return 1;
     auto *discard = named(panel, QStringLiteral("maskRefineCancel"));
     auto *apply = named(panel, QStringLiteral("maskRefineApply"));
     if (!check(discard && discard->isVisible() && apply && apply->isVisible(), "proposal offers Apply and Cancel")) return 1;
@@ -557,6 +578,92 @@ int main(int argc, char **argv)
     if (!check(waitFor(done) && editor.maskRefinementPreview() < 0 &&
                maskAt(editor, refineMask).value(QStringLiteral("shapes")).toList().size() == 2,
                "Apply commits the refined shape")) return 1;
+
+    // The list of Refine's clicks: numbered as on the photo, any one taken back by its button.
+    {
+        QQmlComponent listComponent(&engine, QUrl::fromLocalFile(QStringLiteral(IPR_QML_DIRECTORY "/GuideClickList.qml")));
+        QScopedPointer<QObject> listObject(listComponent.createWithInitialProperties({{QStringLiteral("clicks"),
+            QVariantList{QVariantList{0.2, 0.3, true}, QVariantList{0.5, 0.5, false}, QVariantList{0.7, 0.4, true}}}}));
+        auto *list = qobject_cast<QQuickItem *>(listObject.data());
+        if (!list) std::cerr << listComponent.errorString().toStdString();
+        if (!check(list != nullptr, "the click list loads")) return 1;
+        list->setParentItem(window.contentItem());
+        list->setX(360);
+        list->setY(450);
+        list->setWidth(300);
+        QQmlComponent removals(&engine);
+        removals.setData("import QtQuick\nQtObject { id: self; property var watched; property var removed: []\n"
+                         "property Connections c: Connections { target: self.watched;"
+                         " function onRemoveRequested(index) { self.removed = self.removed.concat([index]) } } }", QUrl());
+        QScopedPointer<QObject> removed(removals.createWithInitialProperties({{QStringLiteral("watched"), QVariant::fromValue(list)}}));
+        settle();
+        auto *second = named(list, QStringLiteral("refineClickLabel_1"));
+        if (!check(removed && named(list, QStringLiteral("refineClickLabel_0")) && second &&
+                   named(list, QStringLiteral("refineClickLabel_0"))->property("text").toString() == QStringLiteral("Clic 1 : ajout") &&
+                   second->property("text").toString() == QStringLiteral("Clic 2 : retrait") &&
+                   list->property("count").toInt() == 3,
+                   "each click has its numbered row, adding or removing")) return 1;
+        click(named(list, QStringLiteral("refineClickRemove_1")));
+        if (!check(removed->property("removed").toList() == QVariantList{1}, "a row's button takes back its own click")) return 1;
+        const QPointF over = second->mapToScene(QPointF(second->width() / 2, second->height() / 2));
+        mouse(window, QEvent::MouseMove, over, timestamp);
+        settle();
+        if (!check(list->property("highlighted").toInt() == 1, "the row under the pointer names its click")) return 1;
+        list->setProperty("clicks", QVariantList{QVariant(QVariantList{0.2, 0.3, true})});
+        settle();
+        if (!check(list->property("highlighted").toInt() == -1 && list->property("count").toInt() == 1,
+                   "a new list of clicks forgets the highlight")) return 1;
+    }
+
+    // Every mask's menu follows the list, one after the other; the mask in hand's unfolds in its
+    // place, and a new mask opens its own while the one in hand folds.
+    {
+        auto *details = named(panel, QStringLiteral("maskDetails"));
+        const auto menu = [&](int index) { return named(panel, QStringLiteral("maskMenu_") + QString::number(index)); };
+        const auto top = [&](QQuickItem *item) { return item->mapToItem(panel, QPointF()).y(); };
+        const int held = panel->property("selectedMask").toInt();
+        const int count = editor.maskControls()->items().size();
+        bool everyMenu = true;
+        for (int i = 0; i < count; ++i)
+            everyMenu = everyMenu && menu(i) && menu(i)->isVisible() && menu(i)->property("open").toBool() == (i == held);
+        if (!check(details && everyMenu && details->isVisible() && top(details) > top(menu(held)),
+                   "every mask has its menu, the one in hand open above its settings")) return 1;
+        click(menu(held));
+        settle();
+        if (!check(!details->isVisible() && !menu(held)->property("open").toBool(), "its name folds it")) return 1;
+        click(menu(held));
+        settle();
+        if (!check(details->isVisible(), "and opens it again")) return 1;
+        click(named(panel, QStringLiteral("maskNew_radial")));
+        settle();
+        const int made = panel->property("selectedMask").toInt();
+        if (!check(editor.maskControls()->items().size() == count + 1 && made == count && menu(made) &&
+                   menu(made)->property("open").toBool() && !menu(held)->property("open").toBool() && details->isVisible(),
+                   "a new mask opens its menu and the one in hand folds")) return 1;
+        click(menu(held));
+        settle();
+        if (!check(panel->property("selectedMask").toInt() == held && details->isVisible() &&
+                   top(menu(held)) < top(details) && top(details) < top(menu(made)),
+                   "opening a menu takes its mask in hand, the next menus follow its settings")) return 1;
+        click(named(panel, QStringLiteral("maskRemove_") + QString::number(made)));
+        settle();
+        if (!check(editor.maskControls()->items().size() == count && !menu(made), "a removed mask takes its menu away")) return 1;
+    }
+
+    // The clicks of an object choice are numbered on the photo, and any one can be taken back.
+    panel->setProperty("objectClicks", QVariantList{QVariant(QVariantList{0.1, 0.1, true}),
+                                                    QVariant(QVariantList{0.2, 0.2, false}),
+                                                    QVariant(QVariantList{0.3, 0.3, true})});
+    QMetaObject::invokeMethod(panel, "removeObjectClick", Q_ARG(QVariant, QVariant(1)));
+    {
+        const QVariantList left = panel->property("objectClicks").toList();
+        const QVariantMap shape = panel->property("objectShape").toMap();
+        if (!check(left.size() == 2 && left.at(0).toList().at(0).toDouble() == 0.1 && left.at(1).toList().at(0).toDouble() == 0.3
+                   && shape.value(QStringLiteral("numbered")).toBool(), "the click chosen is taken back, the others stay")) return 1;
+        QMetaObject::invokeMethod(panel, "removeObjectClick", Q_ARG(QVariant, QVariant(5)));
+        if (!check(panel->property("objectClicks").toList().size() == 2, "a click that does not exist changes nothing")) return 1;
+        panel->setProperty("objectClicks", QVariantList{});
+    }
 
     // Choosing an object (B6) without the detection model: refused, and the panel says why.
     auto *objectMask = named(panel, QStringLiteral("maskNew_object"));

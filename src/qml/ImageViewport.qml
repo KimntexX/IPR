@@ -511,6 +511,35 @@ Item {
         }
     }
 
+    // The middle button moves the enlarged photo whatever the tool in hand: masks, clicks of
+    // Refine, crop. The other buttons stay with the tool.
+    DragHandler {
+        id: middlePan
+        objectName: "viewportMiddlePan"
+        target: null
+        acceptedButtons: Qt.MiddleButton
+        dragThreshold: 0
+        enabled: root.canPan
+        cursorShape: Qt.ClosedHandCursor
+        property real startOffsetX: 0
+        property real startOffsetY: 0
+        onActiveChanged: {
+            if (!active)
+                return
+            startOffsetX = root.offsetX
+            startOffsetY = root.offsetY
+            root.detailFocusX = -1
+            root.detailFocusY = -1
+        }
+        onTranslationChanged: {
+            if (!active)
+                return
+            root.offsetX = startOffsetX + translation.x
+            root.offsetY = startOffsetY + translation.y
+            root.clampPan()
+        }
+    }
+
     MouseArea {
         objectName: "viewportContextArea"
         anchors.fill: parent

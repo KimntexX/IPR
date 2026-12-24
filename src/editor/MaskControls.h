@@ -24,6 +24,8 @@ public:
 
     // The recipe's masks, placed on the canvas of the open photo.
     QVariantList items() const;
+    // A new mask's name, "Masque N", N after the count and not already in use.
+    static QString freshName(const LocalAdjustments::Masks &masks);
     int overlay() const { return m_overlay; }
     void setOverlay(int mask);
 

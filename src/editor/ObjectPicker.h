@@ -38,7 +38,8 @@ public:
     // A retouch of `kind` ("remove", "heal" or "clone") whose zone is the object.
     bool beginForRetouch(const QString &kind);
     void addClick(double x, double y, bool positive);
-    void undoClick();
+    // Takes back one click, by its place among the clicks; the others keep their order.
+    void removeClick(int index);
     // The index of the mask or retouch made, or -1 with a message.
     int apply(const QString &combine);
     void cancel();

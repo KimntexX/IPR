@@ -1,10 +1,10 @@
-<!-- translation-source: docs/release/validation-summary.md; sha256: cb57fd1bd293b89d2ce3575946b0b66c44513b1d3a6b28674ae20a8cc999ac38 -->
+<!-- translation-source: docs/release/validation-summary.md; sha256: c286bd1dee96c99fa6bef1fd18c689f7fb15d3b4606e8fc8bb23dffb830df4bf -->
 *[Français](validation-summary.md) | [English](validation-summary_en.md)*
 
 # Release validation summary
 
-State of `dev` on 10 December 2026 (`v0.9.200-beta`), prepared for the next
-promotion to `main`; the last published release is `v0.9.154-beta`. This summary
+State on 20 December 2026 (latest tag: `v0.9.211-beta`), prepared for the
+promotion of v1 to `main`; the last published release is `v0.9.154-beta`. This summary
 follows the [validation matrix](../validation/matrice-validation.md); full
 measurements, analyses and evidence stay on `dev`, at the source commit of
 this version (see `release-manifest.json` at the root); the links below lead
@@ -14,15 +14,20 @@ there.
 
 - Source: the `dev` commit recorded in `release-manifest.json`, with its full
   CI green. Each validated version is also tagged on `dev`
-  ([v0.9.200-beta](https://github.com/KimntexX/IPR/releases/tag/v0.9.200-beta)).
+  ([v0.9.211-beta](https://github.com/KimntexX/IPR/releases/tag/v0.9.211-beta)).
 - Filtered promotion: manifest and checksums verified; tests, analysers and
   measurements stay on `dev`.
 - Authorised distributions: Windows x64 standalone (ZIP and installer), with
   ONNX Runtime 1.23.0 (DirectML) and the denoising and detection models;
-  Windows x64 system and Linux Ubuntu standalone, **without the AI features**.
-  The macOS arm64 system configuration is still built in CI (Intel left CI on 14 December 2026), but
-  **no macOS package is published**; follow-up in
-  [#20](https://github.com/KimntexX/IPR/issues/20).
+  Windows x64 system, Linux as a Flatpak (KDE runtime from Flathub), an
+  AppImage (glibc 2.39 or later) and an Ubuntu standalone archive, **without
+  the AI features**; their start is checked in CI, not yet on a real desktop
+  ([#88](https://github.com/KimntexX/IPR/issues/88)). The standalone macOS arm64
+  archive (Apple Silicon) has been built and started in CI since 10 December
+  2026, but **neither tried on a Mac nor signed by Apple**: it is offered as
+  experimental, without the AI features
+  ([#20](https://github.com/KimntexX/IPR/issues/20)). macOS Intel has not been
+  built since 14 December 2026.
 - The models are fetched at packaging time from the pre-release, and their
   SHA-256 checksums are checked against `packaging/neural-model.json` and
   `packaging/segmentation-model.json`.
@@ -75,7 +80,7 @@ remains partial, tracked by its issue.
 | Panel | What is validated | Tracking |
 |---|---|---|
 | Geometry | Rotation, perspective, crop, straightening from lines | [#22](https://github.com/KimntexX/IPR/issues/22), [#30](https://github.com/KimntexX/IPR/issues/30) |
-| Masks | Gradients, brush, range, contours, guided cutout "Affiner", object by clicks | [#24](https://github.com/KimntexX/IPR/issues/24), [#41](https://github.com/KimntexX/IPR/issues/41), [#43](https://github.com/KimntexX/IPR/issues/43) |
+| Masks | Gradients, brush, range, contours, guided cutout "Refine", object by clicks; click corrections in "Refine" checked by the tests, not yet by the user | [#24](https://github.com/KimntexX/IPR/issues/24), [#41](https://github.com/KimntexX/IPR/issues/41), [#43](https://github.com/KimntexX/IPR/issues/43) |
 | Retouch | Remove, heal, clone, by brush or from an object; follows the geometry | [#28](https://github.com/KimntexX/IPR/issues/28), [#43](https://github.com/KimntexX/IPR/issues/43) |
 | AI denoising | Network on the RAW mosaic, optional, off by default | [#32](https://github.com/KimntexX/IPR/issues/32) |
 | Assemble | Noise-reduction stacking, horizontal or vertical panorama, HDR merge | [#23](https://github.com/KimntexX/IPR/issues/23), [#25](https://github.com/KimntexX/IPR/issues/25), [#27](https://github.com/KimntexX/IPR/issues/27), [#42](https://github.com/KimntexX/IPR/issues/42) |
@@ -97,7 +102,8 @@ photo's `.ipr-data` folder, editing history, full-resolution zoom and
 before/after comparison, JPEG, PNG, TIFF and DNG export. The DNG (floating
 point included) is read by Lightroom; Photoshop and DxO are not checked
 ([#9](https://github.com/KimntexX/IPR/issues/9)).
-Holding the click on an adjustment's name shows the photo without it. The
+Holding the click on an adjustment's name shows the photo without it. A text
+or image signature can be added to a photo, a selection or every export. The
 **Edit → Drives** menu sends the photo or the selection as JPEG to a
 drive-photo server ([#81](https://github.com/KimntexX/IPR/issues/81)).
 
@@ -108,6 +114,10 @@ drive-photo server ([#81](https://github.com/KimntexX/IPR/issues/81)).
   ([#37](https://github.com/KimntexX/IPR/issues/37)).
 - The Windows packages are not signed yet: Windows may warn on the first
   start ([#33](https://github.com/KimntexX/IPR/issues/33)).
+- Object detection uses SAM 2.1. On 14 references, clicks in "Refine"
+  correct 42% of the error left by the gesture, against 23% without clicks. On a
+  wider set of 37 references, where many gestures are already close, the error
+  grows by 6%. Check the proposal before applying it ([#41](https://github.com/KimntexX/IPR/issues/41)).
 - The object choice works on a view of at most 2,048 pixels: check the mask
   at 100 % before validating a retouch.
 - The first rendering of an HDR DNG can clip highlights: lower the exposure

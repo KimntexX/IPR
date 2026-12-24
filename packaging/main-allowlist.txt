@@ -120,6 +120,7 @@ scripts/generate-test-images.ps1
 scripts/git_network.py
 scripts/make_lr_*.py
 scripts/prepare_lr_xmp_batch.py
+scripts/roadmap_graphic.py
 scripts/summarize_*.py
 scripts/test-rules.json
 # Personal IDE settings

@@ -551,6 +551,26 @@ void reordering(const QDir &folder)
     const auto saved = Sidecar::read(photo);
     check(saved && LocalAdjustments::describeOnCanvas(saved->settings.localMasks, saved->settings.geometry, {120,80}) == editor.maskControls()->items(), "sidecar retains order");
     check(editor.maskControls()->move(0, 2) && settled() && editor.maskControls()->items() == original, "move back to the end");
+    {
+        // Names stay apart: a removal frees no number still shown, and a copy says it is one.
+        const auto names = [&] {
+            QStringList list;
+            for (const QVariant &item : editor.maskControls()->items())
+                list << item.toMap().value(QStringLiteral("name")).toString();
+            return list;
+        };
+        editor.maskControls()->remove(1);
+        check(settled() && names() == QStringList{QStringLiteral("Masque 1"), QStringLiteral("Masque 3")}, "a mask removed");
+        const int made = editor.maskControls()->add(QStringLiteral("radial"));
+        check(made == 2 && settled() && names().at(2) == QStringLiteral("Masque 4"), "a new mask takes a number not in use");
+        check(editor.maskControls()->duplicate(2) == 3 && settled() && editor.maskControls()->duplicate(2) == 3 && settled() &&
+              names() == QStringList{QStringLiteral("Masque 1"), QStringLiteral("Masque 3"), QStringLiteral("Masque 4"),
+                                     QStringLiteral("Masque 4 (copie 2)"), QStringLiteral("Masque 4 (copie)")},
+              "each copy has a name of its own");
+        for (int i = 0; i < 4; ++i)
+            editor.undo();
+        check(settled() && editor.maskControls()->items() == original, "undo brings the three masks back");
+    }
     editor.geometryControls()->setValue(QStringLiteral("rotation"), 19);
     check(settled(), "anchored geometry change renders");
     editor.saveCurrentAdjustments();
@@ -803,6 +823,10 @@ void refinement(const QDir &folder)
     check(settled() && editor.maskRefinementPreview() == mask, "native correction appears as a preview");
     check(provider.image() != originalPreview && editor.maskControls()->items() == originalMasks &&
           editor.historySteps().size() == originalHistory, "preview is visible and stays outside the recipe");
+    const auto proposed = provider.image();
+    editor.addMaskRefinementClick(0.9, 0.5, true);
+    check(settled() && editor.maskRefinementClicks().isEmpty() && provider.image() == proposed,
+          "clicks guide the detection model only, not the edge refinement");
     editor.saveCurrentAdjustments();
     auto saved = Sidecar::read(path);
     check(saved && saved->settings.localMasks.size() == 1 && saved->settings.localMasks[0].shapes.size() == 1,

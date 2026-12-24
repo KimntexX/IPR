@@ -360,6 +360,7 @@ set(IPR_QML_FILES
     src/qml/RetouchPanel.qml
     src/qml/MasksPanel.qml
     src/qml/MaskOverlay.qml
+    src/qml/GuideClickList.qml
     src/qml/CropOverlay.qml
     src/qml/PanelTabBar.qml
     src/qml/PanelScrollBar.qml
@@ -514,6 +515,10 @@ if(IPR_BUILD_TOOLS)
     target_link_libraries(iprSidecarDump PRIVATE iprEngine)
     add_executable(iprSidecarAudit src/tools/sidecar_audit.cpp)
     target_link_libraries(iprSidecarAudit PRIVATE iprEngine)
+    # Screenshots of the interface for the website; it reads the QML module of appIPR.
+    qt_add_executable(iprUiCaptures src/tools/ui_captures.cpp)
+    target_link_libraries(iprUiCaptures PRIVATE iprEngine)
+    add_dependencies(iprUiCaptures appIPR)
 endif()
 
 set_target_properties(appIPR PROPERTIES
@@ -964,6 +969,12 @@ if(BUILD_TESTING)
         IPR_QML_DIRECTORY="${IPR_SOURCE_ROOT}/qml")
     set_tests_properties(historyQmlTests PROPERTIES
         LABELS "unit;history;qml" TIMEOUT 60
+        ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_QUICK_BACKEND=software;QT_QUICK_CONTROLS_STYLE=Basic")
+    ipr_add_test(thumbnailRibbonQmlTests tests/thumbnail_ribbon_qml_test.cpp)
+    target_compile_definitions(thumbnailRibbonQmlTests PRIVATE
+        IPR_QML_DIRECTORY="${IPR_SOURCE_ROOT}/qml")
+    set_tests_properties(thumbnailRibbonQmlTests PROPERTIES
+        LABELS "unit;thumbnail;qml" TIMEOUT 120
         ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_QUICK_BACKEND=software;QT_QUICK_CONTROLS_STYLE=Basic")
     ipr_add_test(helpTipQmlTests tests/help_tip_qml_test.cpp)
     target_compile_definitions(helpTipQmlTests PRIVATE
