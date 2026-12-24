@@ -20,7 +20,8 @@ autres boîtiers s'ouvrent grâce à LibRaw, sans validation dédiée.
   Les clics sont numérotés et listés dans le panneau, chacun retirable, comme
   pour **Objet (IA)**.
 - **Pinceau au pixel près** : la taille se règle en pixels de la photo, jusqu'à 1 px.
-- **Réglages des masques repliables** sous leur nom ; un nouveau masque replie le précédent.
+- **Menus des masques à la suite** sous la liste, repliables ; un nouveau masque replie le
+  précédent.
 - **Clic molette maintenu** pour déplacer l'image agrandie, même pendant un
   tracé de masque.
 - **Styles de couleur IPR** Neutral, Standard et Vivid pour le 60D et le

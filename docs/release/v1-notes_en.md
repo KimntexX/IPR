@@ -19,7 +19,7 @@ cameras open through LibRaw, without dedicated validation.
   numbered and listed in the panel, each one removable, as for **Objet (IA)**
   (AI object).
 - **Pixel-precise brush**: its size is set in pixels of the photo, down to 1 px.
-- **Foldable mask settings** under the mask's name; a new mask folds the previous one.
+- **Mask menus in sequence** below the list, each foldable; a new mask folds the previous one.
 - **Hold the middle button** to pan a magnified image, even while drawing a mask.
 - **IPR colour styles** Neutral, Standard and Vivid for the 60D and the R6
   Mark III: no Adobe software needed for a good rendering.
