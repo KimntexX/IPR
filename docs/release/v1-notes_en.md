@@ -16,7 +16,9 @@ cameras open through LibRaw, without dedicated validation.
   choice.
 - **Click-guided cutout.** Trace an area, choose **Refine**, then add a missed
   part with a click or remove an overflow with a right click. The clicks are
-  numbered and listed in the panel, each one removable.
+  numbered and listed in the panel, each one removable, as for **Objet (IA)**
+  (AI object).
+- **Pixel-precise brush**: its size is set in pixels of the photo, down to 1 px.
 - **Hold the middle button** to pan a magnified image, even while drawing a mask.
 - **IPR colour styles** Neutral, Standard and Vivid for the 60D and the R6
   Mark III: no Adobe software needed for a good rendering.

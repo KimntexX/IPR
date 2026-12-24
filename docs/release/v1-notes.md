@@ -17,7 +17,9 @@ autres boîtiers s'ouvrent grâce à LibRaw, sans validation dédiée.
   votre choix.
 - **Détourage guidé au clic.** Tracez une zone, cliquez sur **Affiner**, puis
   ajoutez une partie oubliée d'un clic ou retirez un débordement d'un clic droit.
-  Les clics sont numérotés et listés dans le panneau, chacun retirable.
+  Les clics sont numérotés et listés dans le panneau, chacun retirable, comme
+  pour **Objet (IA)**.
+- **Pinceau au pixel près** : la taille se règle en pixels de la photo, jusqu'à 1 px.
 - **Clic molette maintenu** pour déplacer l'image agrandie, même pendant un
   tracé de masque.
 - **Styles de couleur IPR** Neutral, Standard et Vivid pour le 60D et le

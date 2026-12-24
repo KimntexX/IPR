@@ -29,11 +29,12 @@ ou déplacé après la v1 par une décision de l'utilisateur.
 ## 2. Numéro de version
 
 Forme `v1.0.X`. `X` continue le compteur cumulé des patchs, sans revenir à zéro :
-le dernier tag est `v0.9.211-beta`. Au 24 décembre, sept patchs le suivent :
+le dernier tag est `v0.9.211-beta`. Au 24 décembre, huit patchs le suivent :
 retrait de macOS Intel, clics dans « Affiner », barre du panneau Informations,
 noms de l'historique, vignettes du ruban filtré, image d'une autre photo après
-une navigation rapide, puis déplacement au clic molette et liste des clics
-d'« Affiner », soit `v1.0.218`. Recompter au moment de poser le tag.
+une navigation rapide, déplacement au clic molette et liste des clics
+d'« Affiner », puis liste des clics d'objet et pinceau en pixels, soit
+`v1.0.219`. Recompter au moment de poser le tag.
 
 ## 3. Ordre de sortie
 
