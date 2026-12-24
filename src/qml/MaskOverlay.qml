@@ -186,17 +186,33 @@ Item {
             const c = getContext("2d"); c.reset()
             if (!visible || !root.shape || !root.shape.clicks) return
             c.lineWidth = 2
-            for (const click of root.shape.clicks) {
+            c.font = "bold 12px sans-serif"
+            c.textBaseline = "middle"
+            root.shape.clicks.forEach((click, index) => {
                 const p = root.screenPoint(Qt.point(click[0], click[1]))
-                if (!Number.isFinite(p.x) || !Number.isFinite(p.y)) continue
+                if (!Number.isFinite(p.x) || !Number.isFinite(p.y)) return
+                const highlighted = index === root.shape.highlighted
+                const radius = highlighted ? 10 : 7
                 c.fillStyle = click[2] ? "#2e9b4f" : "#c8423b"
+                c.strokeStyle = highlighted ? "#ffd84a" : "#ffffff"
+                c.lineWidth = highlighted ? 3 : 2
+                c.beginPath(); c.arc(p.x, p.y, radius, 0, 2 * Math.PI); c.fill(); c.stroke()
                 c.strokeStyle = "#ffffff"
-                c.beginPath(); c.arc(p.x, p.y, 7, 0, 2 * Math.PI); c.fill(); c.stroke()
+                c.lineWidth = 2
                 c.beginPath()
                 c.moveTo(p.x - 4, p.y); c.lineTo(p.x + 4, p.y)
                 if (click[2]) { c.moveTo(p.x, p.y - 4); c.lineTo(p.x, p.y + 4) }
                 c.stroke()
-            }
+                // The click's number, as in the list of the Masks panel.
+                if (root.shape.numbered) {
+                    const label = String(index + 1)
+                    c.lineWidth = 3
+                    c.strokeStyle = "#000000"
+                    c.strokeText(label, p.x + radius + 3, p.y)
+                    c.fillStyle = "#ffffff"
+                    c.fillText(label, p.x + radius + 3, p.y)
+                }
+            })
         }
     }
 

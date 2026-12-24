@@ -5062,6 +5062,25 @@ Profile exposure compensation: %1 EV, effective baseline %2 EV.
     </message>
 </context>
 <context>
+    <name>RefineClickList</name>
+    <message>
+        <source>Clic %1 : ajout</source>
+        <translation>Click %1: add</translation>
+    </message>
+    <message>
+        <source>Clic %1 : retrait</source>
+        <translation>Click %1: remove</translation>
+    </message>
+    <message>
+        <source>Retirer le clic %1</source>
+        <translation>Remove click %1</translation>
+    </message>
+    <message>
+        <source>Retire ce clic et recalcule la proposition.</source>
+        <translation>Removes this click and recomputes the proposal.</translation>
+    </message>
+</context>
+<context>
     <name>RenderJobs</name>
     <message>
         <source>mesure de l&apos;image entière impossible</source>

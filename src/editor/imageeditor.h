@@ -403,7 +403,7 @@ public:
     Q_INVOKABLE bool canRefineLocalMask(int mask) const { return m_maskRefiner->canRefine(mask); }
     Q_INVOKABLE void refineLocalMask(int mask) { m_maskRefiner->refine(mask); }
     Q_INVOKABLE void addMaskRefinementClick(double x, double y, bool positive) { m_maskRefiner->addClick(x, y, positive); }
-    Q_INVOKABLE void undoMaskRefinementClick() { m_maskRefiner->undoClick(); }
+    Q_INVOKABLE void removeMaskRefinementClick(int index) { m_maskRefiner->removeClick(index); }
     Q_INVOKABLE bool applyLocalMaskRefinement() { return m_maskRefiner->apply(); }
     Q_INVOKABLE void cancelLocalMaskRefinement() { m_maskRefiner->cancel(); }
     bool maskRefinementBusy() const { return m_maskRefiner->busy(); }
