@@ -30,6 +30,7 @@ cameras open through LibRaw, without dedicated validation.
 ## Fixed
 
 - Adjustments were no longer found after a daylight-saving change.
+- Switching photos quickly could show the image of another photo.
 - The photo's name was partly hidden in the Information panel.
 - Some cutout messages stayed in French in the English interface.
 

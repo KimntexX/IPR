@@ -33,6 +33,7 @@ autres boîtiers s'ouvrent grâce à LibRaw, sans validation dédiée.
 ## Corrigé
 
 - Les réglages n'étaient plus retrouvés après un changement d'heure.
+- En changeant vite de photo, IPR pouvait afficher l'image d'une autre photo.
 - Le nom de la photo était en partie masqué dans le panneau Informations.
 - Certains messages de détourage restaient en français dans l'interface anglaise.
 
