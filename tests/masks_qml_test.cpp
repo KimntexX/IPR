@@ -615,6 +615,48 @@ int main(int argc, char **argv)
                    "a new list of clicks forgets the highlight")) return 1;
     }
 
+    // Each mask's menu folds under its name; a new mask opens its menu and folds the one in hand.
+    {
+        auto *header = named(panel, QStringLiteral("maskDetailsHeader"));
+        auto *details = named(panel, QStringLiteral("maskDetails"));
+        const int held = panel->property("selectedMask").toInt();
+        if (!check(header && details && header->isVisible() && details->isVisible(), "the menu of the mask in hand is open")) return 1;
+        click(header);
+        settle();
+        if (!check(!details->isVisible() && header->isVisible() && panel->property("detailsFolded").toBool(),
+                   "its name folds it")) return 1;
+        click(header);
+        settle();
+        if (!check(details->isVisible(), "and opens it again")) return 1;
+        const int count = editor.maskControls()->items().size();
+        click(named(panel, QStringLiteral("maskNew_radial")));
+        settle();
+        const int made = panel->property("selectedMask").toInt();
+        if (!check(editor.maskControls()->items().size() == count + 1 && made == count && details->isVisible(),
+                   "a new mask comes with its menu open")) return 1;
+        click(named(panel, QStringLiteral("maskSelect_") + QString::number(held)));
+        settle();
+        if (!check(!details->isVisible() && header->isVisible(), "the mask in hand before it has its menu folded")) return 1;
+        click(named(panel, QStringLiteral("maskDuplicate_") + QString::number(held)));
+        settle();
+        const int copy = panel->property("selectedMask").toInt();
+        if (!check(copy == held + 1 && details->isVisible(), "a copy opens its menu")) return 1;
+        click(named(panel, QStringLiteral("maskSelect_") + QString::number(made + 1)));
+        settle();
+        if (!check(details->isVisible(), "the folds follow the masks when a copy shifts them")) return 1;
+        click(named(panel, QStringLiteral("maskRemove_") + QString::number(copy)));
+        settle();
+        click(named(panel, QStringLiteral("maskRemove_") + QString::number(made)));
+        settle();
+        click(named(panel, QStringLiteral("maskSelect_") + QString::number(held)));
+        settle();
+        if (!check(editor.maskControls()->items().size() == count && !details->isVisible(),
+                   "a removal keeps the folds of the others")) return 1;
+        click(header);
+        settle();
+        if (!check(details->isVisible(), "the menu opens again for what follows")) return 1;
+    }
+
     // The clicks of an object choice are numbered on the photo, and any one can be taken back.
     panel->setProperty("objectClicks", QVariantList{QVariant(QVariantList{0.1, 0.1, true}),
                                                     QVariant(QVariantList{0.2, 0.2, false}),

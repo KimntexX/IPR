@@ -3556,6 +3556,18 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
         <translation>Delete</translation>
     </message>
     <message>
+        <source>Replie ou déplie les réglages du masque sélectionné.</source>
+        <translation>Folds or unfolds the selected mask's settings.</translation>
+    </message>
+    <message>
+        <source>Déplier les réglages de %1</source>
+        <translation>Unfold the settings of %1</translation>
+    </message>
+    <message>
+        <source>Replier les réglages de %1</source>
+        <translation>Fold the settings of %1</translation>
+    </message>
+    <message>
         <source>Renomme le masque pour le retrouver dans la liste.</source>
         <translation>Renames the mask so you can find it in the list.</translation>
     </message>

@@ -68,12 +68,55 @@ Item {
     property bool syncing: false
     property int draggedMask: -1
     property int dropMask: -1
+    // Whether each mask's menu is folded, in the list's order: a state of the panel, not of the
+    // recipe. A new mask opens its menu and folds the one that was in hand.
+    property var foldedMasks: []
+    readonly property bool detailsFolded: selectedMask >= 0 && foldedMasks[selectedMask] === true
+    readonly property string photoKey: editor.imageDetails
+        ? (editor.imageDetails.storage || "") + "/" + (editor.imageDetails.name || "") : ""
+    onPhotoKeyChanged: foldedMasks = []
+
+    function setFolded(index, folded) {
+        if (index < 0)
+            return
+        const next = foldedMasks.slice()
+        while (next.length <= index)
+            next.push(false)
+        next[index] = folded
+        foldedMasks = next
+    }
+
+    // A mask made at `index` while `previous` was in hand.
+    function noteNewMask(index, previous) {
+        const next = foldedMasks.slice()
+        while (next.length < index)
+            next.push(false)
+        next.splice(index, 0, false)
+        if (previous >= 0) {
+            const shifted = previous >= index ? previous + 1 : previous
+            while (next.length <= shifted)
+                next.push(false)
+            next[shifted] = true
+        }
+        foldedMasks = next
+    }
+
+    function removeMask(index) {
+        root.controls.remove(index)
+        if (index < foldedMasks.length)
+            foldedMasks = foldedMasks.filter((folded, i) => i !== index)
+    }
 
     function moveMask(from, to) {
         const selected = selectedMask
         const shape = selectedShape
         if (!root.controls.move(from, to))
             return
+        const folds = foldedMasks.slice()
+        while (folds.length <= Math.max(from, to))
+            folds.push(false)
+        folds.splice(to, 0, folds.splice(from, 1)[0])
+        foldedMasks = folds
         if (selected === from)
             selectedMask = to
         else if (from < selected && selected <= to)
@@ -200,10 +243,14 @@ Item {
     }
 
     function validateObject() {
+        const madeMask = objectMask < 0
+        const previous = selectedMask
         const index = editor.applyObjectSelection(objectCombine)
         objectClicks = []
         if (index < 0)
             return
+        if (madeMask)
+            noteNewMask(index, previous)
         selectedMask = index
         Qt.callLater(function () {
             if (root.currentMask)
@@ -222,17 +269,22 @@ Item {
             chooseObject(-1, "add")
             return
         }
+        const previous = selectedMask
         const index = root.controls.add(kind)
         if (index >= 0) {
+            noteNewMask(index, previous)
             selectedMask = index
             selectedShape = 0
         }
     }
 
     function duplicateMask(index) {
+        const previous = selectedMask
         const copy = root.controls.duplicate(index)
-        if (copy >= 0)
+        if (copy >= 0) {
+            noteNewMask(copy, previous)
             selectedMask = copy
+        }
     }
 
     function addShape(kind, combine) {
@@ -298,6 +350,8 @@ Item {
     function followEngine() {
         if (selectedMask >= masks.length)
             selectedMask = masks.length - 1
+        if (foldedMasks.length > masks.length)
+            foldedMasks = foldedMasks.slice(0, masks.length)
         if (currentMask && selectedShape >= currentMask.shapes.length)
             selectedShape = Math.max(0, currentMask.shapes.length - 1)
         reload()
@@ -545,9 +599,39 @@ Item {
                         HelpTip { text: parent.ToolTip.text }
                         ToolTip.text: qsTr("Supprimer")
                         hoverEnabled: true
-                        onClicked: root.controls.remove(maskRow.index)
+                        onClicked: root.removeMask(maskRow.index)
                     }
                 }
+            }
+
+            // The menu of the mask in hand folds under its name.
+            Basic.Button {
+                id: detailsHeader
+                objectName: "maskDetailsHeader"
+                readonly property string maskName: root.currentMask ? root.currentMask.name : ""
+                Layout.fillWidth: true
+                visible: root.currentMask !== null
+                flat: true
+                padding: 4
+                hoverEnabled: true
+                HelpTip { text: qsTr("Replie ou déplie les réglages du masque sélectionné.") }
+                Accessible.name: (root.detailsFolded ? qsTr("Déplier les réglages de %1")
+                                                     : qsTr("Replier les réglages de %1")).arg(maskName)
+                contentItem: Label {
+                    text: (root.detailsFolded ? "▸  " : "▾  ") + detailsHeader.maskName
+                    font.bold: true
+                    color: root.textColor
+                    elide: Text.ElideRight
+                    horizontalAlignment: Text.AlignLeft
+                    verticalAlignment: Text.AlignVCenter
+                }
+                background: Rectangle {
+                    radius: 3
+                    color: detailsHeader.hovered ? Qt.rgba(1, 1, 1, 0.06) : "transparent"
+                    border.width: 1
+                    border.color: Qt.rgba(1, 1, 1, 0.12)
+                }
+                onClicked: root.setFolded(root.selectedMask, !root.detailsFolded)
             }
 
             // The mask in hand.
@@ -555,7 +639,7 @@ Item {
                 objectName: "maskDetails"
                 Layout.fillWidth: true
                 spacing: 8
-                visible: root.currentMask !== null
+                visible: root.currentMask !== null && !root.detailsFolded
 
                 Basic.TextField {
                     HelpTip { text: qsTr("Renomme le masque pour le retrouver dans la liste.") }
