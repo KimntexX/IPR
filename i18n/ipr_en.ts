@@ -3468,6 +3468,10 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
         <translation>Sharpens or softens edges in the masked area.</translation>
     </message>
     <message>
+        <source>Déplie les réglages de ce masque ; un nouveau clic les replie.</source>
+        <translation>Unfolds this mask's settings; click again to fold them.</translation>
+    </message>
+    <message>
         <source>Masques</source>
         <translation>Masks</translation>
     </message>
@@ -3554,10 +3558,6 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
     <message>
         <source>Supprimer</source>
         <translation>Delete</translation>
-    </message>
-    <message>
-        <source>Replie ou déplie les réglages du masque sélectionné.</source>
-        <translation>Folds or unfolds the selected mask's settings.</translation>
     </message>
     <message>
         <source>Déplier les réglages de %1</source>
