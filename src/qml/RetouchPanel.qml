@@ -21,6 +21,13 @@ Item {
     readonly property bool hasSource: current !== null && current.kind !== "remove"
     // The next stroke's brush: a tool, not part of the recipe.
     property real brushSize: 0.03
+    // The photo's long side in pixels: the brush's size is shown in pixels of the photo, while the
+    // recipe keeps a share of that side (a radius).
+    readonly property real photoLongSide: {
+        const geometry = editor.geometryControls ? editor.geometryControls.values : null
+        const side = geometry ? Math.max(geometry.canvasWidth || 0, geometry.canvasHeight || 0) : 0
+        return side > 0 ? side : 1000
+    }
     property real brushFeather: 0.3
     property alias showZone: zoneCheck.checked
     property bool placingSource: false
@@ -36,7 +43,10 @@ Item {
     readonly property string canvasInstruction: current && current.kind === "clone" && !objectPicking
         ? sourceInstruction : ""
     property var objectClicks: []      // the markers: [x, y, positive] on the current canvas
-    readonly property var overlayShape: objectPicking ? ({ kind: "objectClick", clicks: objectClicks }) : currentShape
+    // The click whose row is under the pointer in the list: its marker stands out in the photo.
+    property int highlightedClick: -1
+    readonly property var overlayShape: objectPicking
+        ? ({ kind: "objectClick", clicks: objectClicks, numbered: true, highlighted: highlightedClick }) : currentShape
     property bool syncing: false
 
     readonly property var kinds: [
@@ -103,9 +113,12 @@ Item {
         editor.addObjectSelectionClick(x, y, positive)
     }
 
-    function undoObjectClick() {
-        objectClicks = objectClicks.slice(0, -1)
-        editor.undoObjectSelectionClick()
+    // Takes back one click; the others keep their order and numbers.
+    function removeObjectClick(index) {
+        if (index < 0 || index >= objectClicks.length)
+            return
+        objectClicks = objectClicks.filter((click, i) => i !== index)
+        editor.removeObjectSelectionClick(index)
     }
 
     function validateObject() {
@@ -294,7 +307,7 @@ Item {
                         visible: root.objectPicking
                         text: qsTr("Annuler le clic")
                         enabled: root.objectClicks.length > 0
-                        onClicked: root.undoObjectClick()
+                        onClicked: root.removeObjectClick(root.objectClicks.length - 1)
                     }
                     PreferenceButton {
                         HelpTip { text: qsTr("Abandonne la proposition d’objet en cours.") }
@@ -303,6 +316,16 @@ Item {
                         text: root.objectPicking ? qsTr("Annuler") : qsTr("Fermer")
                         onClicked: root.cancelObject()
                     }
+                }
+                // The clicks placed, numbered as in the photo: any one can be taken back.
+                GuideClickList {
+                    objectName: "retouchObjectClickList"
+                    Layout.fillWidth: true
+                    visible: root.objectPicking && root.objectClicks.length > 0
+                    clicks: root.objectPicking ? root.objectClicks : []
+                    textColor: root.textColor
+                    onHighlightedChanged: root.highlightedClick = highlighted
+                    onRemoveRequested: (index) => root.removeObjectClick(index)
                 }
             }
 
@@ -415,19 +438,19 @@ Item {
                     }
                 }
                 AdjustmentControl {
-                    helpText: qsTr("Ajuste le diamètre du pinceau de retouche.")
+                    helpText: qsTr("Ajuste le diamètre du pinceau de retouche, en pixels de la photo : jusqu’à 1 pixel pour les détails fins.")
                     objectName: "retouchBrushSize"
                     textColor: root.textColor
                     secondaryTextColor: root.secondaryTextColor
-                    label: qsTr("Taille (%)")
-                    valueText: Number(value).toLocaleString(Qt.locale(), "f", 1)
-                    minimumValue: 0.1
-                    maximumValue: 20
-                    resetValue: 3
-                    increment: 0.1
-                    value: root.brushSize * 100
+                    label: qsTr("Taille (px)")
+                    valueText: Math.round(value)
+                    minimumValue: 1
+                    maximumValue: Math.max(2, Math.round(0.4 * root.photoLongSide))
+                    resetValue: Math.max(1, Math.round(0.06 * root.photoLongSide))
+                    increment: 1
+                    value: root.brushSize * 2 * root.photoLongSide
                     adjustmentEnabled: true
-                    onValueEdited: root.brushSize = value / 100
+                    onValueEdited: root.brushSize = value / (2 * root.photoLongSide)
                 }
                 AdjustmentControl {
                     helpText: qsTr("Adoucit le bord du prochain coup de pinceau pour fondre la retouche.")

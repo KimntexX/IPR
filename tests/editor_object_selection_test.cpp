@@ -303,8 +303,15 @@ int main(int argc, char **argv)
           "a heal from an object starts");
     editor.addObjectSelectionClick(0.5, 0.5, true);
     check(waitFor([&] { return editor.objectSelectionHasProposal() && !editor.objectSelectionBusy(); }), "a proposal");
-    editor.undoObjectSelectionClick();
-    check(!editor.objectSelectionHasProposal() && editor.objectSelectionClicks() == 0, "the click is taken back");
+    editor.addObjectSelectionClick(0.55, 0.5, true);
+    check(waitFor([&] { return editor.objectSelectionClicks() == 2 && !editor.objectSelectionBusy(); }), "a second click");
+    editor.removeObjectSelectionClick(0);
+    check(waitFor([&] { return !editor.objectSelectionBusy(); }) && editor.objectSelectionClicks() == 1 &&
+          editor.objectSelectionHasProposal(), "the first click is taken back, the other still answered");
+    editor.removeObjectSelectionClick(4);
+    check(editor.objectSelectionClicks() == 1, "a click that does not exist changes nothing");
+    editor.removeObjectSelectionClick(0);
+    check(!editor.objectSelectionHasProposal() && editor.objectSelectionClicks() == 0, "the last click is taken back");
     editor.cancelObjectSelection();
     check(editor.objectSelectionTarget().isEmpty() && editor.retouchControls()->items().size() == 1 && settled(),
           "a cancelled choice changes nothing");

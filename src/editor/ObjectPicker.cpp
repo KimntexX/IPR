@@ -139,11 +139,11 @@ void ObjectPicker::addClick(double x, double y, bool positive)
     emit changed();
 }
 
-void ObjectPicker::undoClick()
+void ObjectPicker::removeClick(int index)
 {
-    if (m_target == Target::None || m_clicks.empty())
+    if (m_target == Target::None || index < 0 || index >= int(m_clicks.size()))
         return;
-    m_clicks.pop_back();
+    m_clicks.erase(m_clicks.begin() + index);
     if (m_clicks.empty()) {
         const bool wasVisible = bool(m_proposal);
         m_proposal.reset();

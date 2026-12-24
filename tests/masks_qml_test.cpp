@@ -407,6 +407,21 @@ int main(int argc, char **argv)
     click(newBrush);
     settle();
     const int brushMask = panel->property("selectedMask").toInt();
+    // The brush's size reads in pixels of the photo, down to one pixel; the recipe keeps a share.
+    {
+        const QVariantMap geometry = editor.geometryControls()->values();
+        const double side = std::max(geometry.value(QStringLiteral("canvasWidth")).toDouble(),
+                                     geometry.value(QStringLiteral("canvasHeight")).toDouble());
+        auto *size = named(panel, QStringLiteral("maskBrushSize"));
+        if (!check(size && side > 0 && size->property("minimumValue").toDouble() == 1
+                   && std::abs(size->property("maximumValue").toDouble() - std::round(0.6 * side)) < 1e-9
+                   && std::abs(size->property("value").toDouble() - 0.05 * 2 * side) < 1e-6,
+                   "the brush's size reads in pixels of the photo")) return 1;
+        QMetaObject::invokeMethod(size, "valueEdited", Q_ARG(double, 1.0));
+        if (!check(std::abs(panel->property("brushSize").toDouble() - 0.5 / side) < 1e-12,
+                   "a one-pixel brush is half a pixel of radius")) return 1;
+        panel->setProperty("brushSize", 0.05);
+    }
     panel->setProperty("brushSize", 0.1);
     QMetaObject::invokeMethod(panel, "applyStroke", Q_ARG(QVariant, QVariant(QVariantList{0.2, 0.2, 0.4, 0.4})));
     settle();
@@ -566,7 +581,7 @@ int main(int argc, char **argv)
 
     // The list of Refine's clicks: numbered as on the photo, any one taken back by its button.
     {
-        QQmlComponent listComponent(&engine, QUrl::fromLocalFile(QStringLiteral(IPR_QML_DIRECTORY "/RefineClickList.qml")));
+        QQmlComponent listComponent(&engine, QUrl::fromLocalFile(QStringLiteral(IPR_QML_DIRECTORY "/GuideClickList.qml")));
         QScopedPointer<QObject> listObject(listComponent.createWithInitialProperties({{QStringLiteral("clicks"),
             QVariantList{QVariantList{0.2, 0.3, true}, QVariantList{0.5, 0.5, false}, QVariantList{0.7, 0.4, true}}}}));
         auto *list = qobject_cast<QQuickItem *>(listObject.data());
@@ -598,6 +613,21 @@ int main(int argc, char **argv)
         settle();
         if (!check(list->property("highlighted").toInt() == -1 && list->property("count").toInt() == 1,
                    "a new list of clicks forgets the highlight")) return 1;
+    }
+
+    // The clicks of an object choice are numbered on the photo, and any one can be taken back.
+    panel->setProperty("objectClicks", QVariantList{QVariant(QVariantList{0.1, 0.1, true}),
+                                                    QVariant(QVariantList{0.2, 0.2, false}),
+                                                    QVariant(QVariantList{0.3, 0.3, true})});
+    QMetaObject::invokeMethod(panel, "removeObjectClick", Q_ARG(QVariant, QVariant(1)));
+    {
+        const QVariantList left = panel->property("objectClicks").toList();
+        const QVariantMap shape = panel->property("objectShape").toMap();
+        if (!check(left.size() == 2 && left.at(0).toList().at(0).toDouble() == 0.1 && left.at(1).toList().at(0).toDouble() == 0.3
+                   && shape.value(QStringLiteral("numbered")).toBool(), "the click chosen is taken back, the others stay")) return 1;
+        QMetaObject::invokeMethod(panel, "removeObjectClick", Q_ARG(QVariant, QVariant(5)));
+        if (!check(panel->property("objectClicks").toList().size() == 2, "a click that does not exist changes nothing")) return 1;
+        panel->setProperty("objectClicks", QVariantList{});
     }
 
     // Choosing an object (B6) without the detection model: refused, and the panel says why.

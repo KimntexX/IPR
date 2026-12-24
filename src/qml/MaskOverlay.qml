@@ -307,7 +307,7 @@ Item {
             const radius = root.brushSize * Math.max(root.canvasWidth, root.canvasHeight)
             if (points.length > 0) {
                 c.strokeStyle = "rgba(255, 255, 255, 0.45)"
-                c.lineWidth = root.kind === "polygon" ? 2 : 2 * radius
+                c.lineWidth = root.kind === "polygon" ? 2 : Math.max(1, 2 * radius)
                 c.lineCap = "round"
                 c.lineJoin = "round"
                 c.beginPath()
@@ -344,6 +344,15 @@ Item {
                 if (i===0) c.moveTo(p.x,p.y); else c.lineTo(p.x,p.y)
             }
             c.stroke()
+            // A brush of a few pixels: a cross shows where it lands.
+            if (radius < 4) {
+                const p = root.screenPoint(center)
+                c.beginPath()
+                c.moveTo(p.x - 7, p.y); c.lineTo(p.x - 2, p.y); c.moveTo(p.x + 2, p.y); c.lineTo(p.x + 7, p.y)
+                c.moveTo(p.x, p.y - 7); c.lineTo(p.x, p.y - 2); c.moveTo(p.x, p.y + 2); c.lineTo(p.x, p.y + 7)
+                c.lineWidth = 3; c.strokeStyle = "#000000"; c.stroke()
+                c.lineWidth = 1; c.strokeStyle = "#ffffff"; c.stroke()
+            }
         }
     }
 
