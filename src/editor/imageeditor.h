@@ -386,7 +386,7 @@ public:
     // x, y: normalized coordinates of the selection's canvas (the mask's, or the current one
     // for a retouch); positive keeps the region, negative excludes it.
     Q_INVOKABLE void addObjectSelectionClick(double x, double y, bool positive) { m_objectPicker->addClick(x, y, positive); }
-    Q_INVOKABLE void undoObjectSelectionClick() { m_objectPicker->undoClick(); }
+    Q_INVOKABLE void removeObjectSelectionClick(int index) { m_objectPicker->removeClick(index); }
     // combine: "add", "subtract" or "intersect" for a shape added to a mask; ignored for a new
     // mask or a retouch. The index of the mask or of the new retouch, -1 when refused.
     Q_INVOKABLE int applyObjectSelection(const QString &combine = QStringLiteral("add"))

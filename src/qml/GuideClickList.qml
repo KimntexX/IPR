@@ -2,12 +2,12 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 
-// The clicks that guide Refine, numbered as on the photo. Each one can be taken back; the row
-// under the pointer names the click whose marker stands out on the photo.
+// The clicks that guide the model (Refine, an object chosen by clicks), numbered as on the photo.
+// Each one can be taken back; the row under the pointer names the click whose marker stands out.
 ColumnLayout {
     id: list
 
-    property var clicks: []         // [x, y, positive] on the mask's canvas
+    property var clicks: []         // [x, y, positive] on the canvas
     property color textColor: "#edf2f8"
     // The click whose row is under the pointer, -1 for none.
     property int highlighted: -1

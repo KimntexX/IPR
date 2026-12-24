@@ -360,7 +360,7 @@ set(IPR_QML_FILES
     src/qml/RetouchPanel.qml
     src/qml/MasksPanel.qml
     src/qml/MaskOverlay.qml
-    src/qml/RefineClickList.qml
+    src/qml/GuideClickList.qml
     src/qml/CropOverlay.qml
     src/qml/PanelTabBar.qml
     src/qml/PanelScrollBar.qml

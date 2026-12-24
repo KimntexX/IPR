@@ -457,7 +457,7 @@ bool bound(Operations &operations)
             if (!std::isfinite(stroke.size) || !std::isfinite(stroke.feather) || !std::isfinite(stroke.flow) ||
                 int(stroke.points.size()) > mostPointsPerStroke)
                 return false;
-            stroke.size = std::clamp(stroke.size, 0.0005f, 1.0f);
+            stroke.size = std::clamp(stroke.size, 0.0f, 1.0f);   // drawn at half a pixel at least
             stroke.feather = std::clamp(stroke.feather, 0.0f, 1.0f);
             stroke.flow = 1.0f;
             for (ipr::Point2f &point : stroke.points) {

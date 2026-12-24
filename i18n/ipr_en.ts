@@ -1870,6 +1870,25 @@ IPR is free software: you can redistribute it and modify it under the terms of t
     </message>
 </context>
 <context>
+    <name>GuideClickList</name>
+    <message>
+        <source>Clic %1 : ajout</source>
+        <translation>Click %1: add</translation>
+    </message>
+    <message>
+        <source>Clic %1 : retrait</source>
+        <translation>Click %1: remove</translation>
+    </message>
+    <message>
+        <source>Retirer le clic %1</source>
+        <translation>Remove click %1</translation>
+    </message>
+    <message>
+        <source>Retire ce clic et recalcule la proposition.</source>
+        <translation>Removes this click and recomputes the proposal.</translation>
+    </message>
+</context>
+<context>
     <name>HdrJob</name>
     <message>
         <source>Annulé.</source>
@@ -3665,12 +3684,12 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
         <translation>The model selected this area. Add, subtract, or intersect another shape to correct it.</translation>
     </message>
     <message>
-        <source>Ajuste le diamètre du pinceau de masque.</source>
-        <translation>Adjusts the diameter of the mask brush.</translation>
+        <source>Ajuste le diamètre du pinceau de masque, en pixels de la photo : jusqu’à 1 pixel pour les détails fins.</source>
+        <translation>Adjusts the mask brush diameter, in pixels of the photo: down to 1 pixel for fine details.</translation>
     </message>
     <message>
-        <source>Taille (%)</source>
-        <translation>Size (%)</translation>
+        <source>Taille (px)</source>
+        <translation>Size (px)</translation>
     </message>
     <message>
         <source>Adoucit les bords des prochains coups de pinceau.</source>
@@ -5062,25 +5081,6 @@ Profile exposure compensation: %1 EV, effective baseline %2 EV.
     </message>
 </context>
 <context>
-    <name>RefineClickList</name>
-    <message>
-        <source>Clic %1 : ajout</source>
-        <translation>Click %1: add</translation>
-    </message>
-    <message>
-        <source>Clic %1 : retrait</source>
-        <translation>Click %1: remove</translation>
-    </message>
-    <message>
-        <source>Retirer le clic %1</source>
-        <translation>Remove click %1</translation>
-    </message>
-    <message>
-        <source>Retire ce clic et recalcule la proposition.</source>
-        <translation>Removes this click and recomputes the proposal.</translation>
-    </message>
-</context>
-<context>
     <name>RenderJobs</name>
     <message>
         <source>mesure de l&apos;image entière impossible</source>
@@ -5230,6 +5230,14 @@ Profile exposure compensation: %1 EV, effective baseline %2 EV.
         <translation>Object Margin (%)</translation>
     </message>
     <message>
+        <source>Ajuste le diamètre du pinceau de retouche, en pixels de la photo : jusqu’à 1 pixel pour les détails fins.</source>
+        <translation>Adjusts the retouch brush diameter, in pixels of the photo: down to 1 pixel for fine details.</translation>
+    </message>
+    <message>
+        <source>Taille (px)</source>
+        <translation>Size (px)</translation>
+    </message>
+    <message>
         <source>1. Peignez sur la photo la zone à remplacer.</source>
         <translation>1. Paint the area you want to replace.</translation>
     </message>
@@ -5264,14 +5272,6 @@ Profile exposure compensation: %1 EV, effective baseline %2 EV.
     <message>
         <source>Choisir la source</source>
         <translation>Choose Source</translation>
-    </message>
-    <message>
-        <source>Ajuste le diamètre du pinceau de retouche.</source>
-        <translation>Adjusts the diameter of the retouch brush.</translation>
-    </message>
-    <message>
-        <source>Taille (%)</source>
-        <translation>Size (%)</translation>
     </message>
     <message>
         <source>Adoucit le bord du prochain coup de pinceau pour fondre la retouche.</source>
