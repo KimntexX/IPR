@@ -2,6 +2,7 @@
 
 #include "Geometry.h"
 #include "MaskAssets.h"
+#include "MaskControls.h"
 #include "Pixels.h"
 #include "RenderChain.h"
 #include "SegmentationModel.h"
@@ -239,7 +240,7 @@ int ObjectPicker::apply(const QString &combine)
         if (mask < 0) {
             LocalAdjustments::Mask created;
             created.frame = frame;
-            created.name = tr("Masque %1").arg(next.size() + 1);
+            created.name = MaskControls::freshName(next);
             shape.combine = LocalAdjustments::Combine::Add;
             created.shapes.push_back(std::move(shape));
             next.push_back(std::move(created));
