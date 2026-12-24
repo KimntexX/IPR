@@ -7,6 +7,14 @@
 - Cette règle ne demande pas de traduire la documentation ni de réécrire
   l’historique Git publié. Les noms des branches restent en anglais.
 
+## Chemins des exécutables — règle du 24 décembre 2026
+
+- Quand un agent indique à l’utilisateur un exécutable à lancer (`appIPR.exe`,
+  installateur, outil, script), donner son chemin complet et absolu, depuis la
+  lettre du lecteur, par exemple
+  `C:\Users\…\IPR\.worktrees\patch_release\build\packages\IPR-…\bin\appIPR.exe`.
+  Pas de chemin relatif au dépôt ou au worktree, ni de nom de fichier seul.
+
 ## Prototypage, versionnage et absence de legacy — règles du 11 octobre et du 2 novembre 2026
 
 - Le projet est en **bêta** depuis le 2 novembre 2026, sur décision de
