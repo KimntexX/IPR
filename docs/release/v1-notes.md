@@ -41,6 +41,7 @@ autres boîtiers s'ouvrent grâce à LibRaw, sans validation dédiée.
 
 - Les réglages n'étaient plus retrouvés après un changement d'heure.
 - En changeant vite de photo, IPR pouvait afficher l'image d'une autre photo.
+- Deux masques pouvaient porter le même nom après une suppression ou une copie.
 - Le nom de la photo était en partie masqué dans le panneau Informations.
 - Certains messages de détourage restaient en français dans l'interface anglaise.
 
