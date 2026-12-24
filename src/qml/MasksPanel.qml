@@ -44,8 +44,11 @@ Item {
     // Guiding the model's refinement by clicks, on the mask's canvas.
     readonly property bool refinementClicking: refinementPreview && editor.maskRefinementByModel === true
     readonly property var refinementClicks: editor.maskRefinementClicks || []
+    // The click whose row is under the pointer in the list: its marker stands out in the photo.
+    property int highlightedClick: -1
     readonly property var refinementShape: refinementClicking
-        ? ({ kind: "objectClick", clicks: refinementClicks, frameToCanvas: currentMask.frameToCanvas,
+        ? ({ kind: "objectClick", clicks: refinementClicks, numbered: true, highlighted: highlightedClick,
+             frameToCanvas: currentMask.frameToCanvas,
              canvasToFrame: currentMask.canvasToFrame, frameAspect: currentMask.frameAspect }) : null
     // What the viewport shows: the clicks while an object is chosen or a refinement guided,
     // otherwise the shape in hand.
@@ -585,7 +588,7 @@ Item {
                         objectName: "maskRefineUndoClick"
                         visible: root.refinementClicking && root.refinementClicks.length > 0
                         text: qsTr("Annuler le clic")
-                        onClicked: root.editor.undoMaskRefinementClick()
+                        onClicked: root.editor.removeMaskRefinementClick(root.refinementClicks.length - 1)
                     }
                     PreferenceButton {
                         HelpTip { text: qsTr("Ferme l’aperçu d’affinage et conserve le tracé précédent.") }
@@ -602,6 +605,16 @@ Item {
                     text: root.editor.maskRefinementMessage
                           || qsTr("Cliquez sur une partie oubliée pour l’ajouter. Clic droit ou Alt+clic sur un débordement : le retirer.")
                     color: root.secondaryTextColor
+                }
+                // The clicks placed, numbered as in the photo: any one can be taken back.
+                RefineClickList {
+                    objectName: "maskRefineClickList"
+                    Layout.fillWidth: true
+                    visible: root.refinementClicking && root.refinementClicks.length > 0
+                    clicks: root.refinementClicking ? root.refinementClicks : []
+                    textColor: root.textColor
+                    onHighlightedChanged: root.highlightedClick = highlighted
+                    onRemoveRequested: (index) => root.editor.removeMaskRefinementClick(index)
                 }
                 SectionNote {
                     Layout.fillWidth: true

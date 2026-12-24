@@ -49,11 +49,11 @@ void MaskRefiner::addClick(double x, double y, bool positive)
         emit changed();
 }
 
-void MaskRefiner::undoClick()
+void MaskRefiner::removeClick(int index)
 {
-    if (preview() < 0 || m_clicks.empty())
+    if (preview() < 0 || index < 0 || index >= int(m_clicks.size()))
         return;
-    m_clicks.pop_back();
+    m_clicks.erase(m_clicks.begin() + index);
     if (!m_active)
         compute();
     else

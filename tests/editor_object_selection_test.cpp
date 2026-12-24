@@ -352,9 +352,14 @@ int main(int argc, char **argv)
           "clicks wait for their answer, which is applied only once shown");
     check(refined() && editor.maskRefinementPreview() == traced && editor.maskRefinementClicks().size() == 2,
           "both clicks are answered");
-    editor.undoMaskRefinementClick();
-    check(refined() && editor.maskRefinementClicks().size() == 1 && editor.maskControls()->items() == undone,
-          "a click is taken back, and the recipe has not changed");
+    editor.removeMaskRefinementClick(2);
+    editor.removeMaskRefinementClick(-1);
+    check(editor.maskRefinementClicks().size() == 2, "a click outside the list is ignored");
+    editor.removeMaskRefinementClick(0);
+    const QVariantList kept = editor.maskRefinementClicks();
+    check(refined() && kept.size() == 1 && kept[0].toList().value(2).toBool() == false &&
+          editor.maskControls()->items() == undone,
+          "any click can be taken back, the others stay, and the recipe has not changed");
     check(editor.applyLocalMaskRefinement() && refined() && editor.maskRefinementPreview() < 0 &&
           editor.maskRefinementClicks().isEmpty(), "the guided proposal is applied");
     check(editor.maskControls()->items().value(traced).toMap().value(QStringLiteral("shapes")).toList().size() == 2,

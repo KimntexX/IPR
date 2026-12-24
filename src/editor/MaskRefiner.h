@@ -34,7 +34,8 @@ public:
     void refine(int mask);
     // A click on the mask's canvas, answered by the model; without its correction, nothing.
     void addClick(double x, double y, bool positive);
-    void undoClick();
+    // Takes back one click, by its place among the clicks; the others keep their order.
+    void removeClick(int index);
     bool apply();
     void cancel();
 

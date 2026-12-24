@@ -548,7 +548,9 @@ int main(int argc, char **argv)
     if (!check(waitFor(done) && editor.maskRefinementPreview() == refineMask, "Affiner opens a proposal")) return 1;
     auto *clickHint = named(panel, QStringLiteral("maskRefineClickHint"));
     auto *undoClick = named(panel, QStringLiteral("maskRefineUndoClick"));
-    if (!check(clickHint && !clickHint->isVisible() && undoClick && !undoClick->isVisible(),
+    auto *clickList = named(panel, QStringLiteral("maskRefineClickList"));
+    if (!check(clickHint && !clickHint->isVisible() && undoClick && !undoClick->isVisible() &&
+               clickList && !clickList->isVisible(),
                "clicks are offered with the detection model only")) return 1;
     auto *discard = named(panel, QStringLiteral("maskRefineCancel"));
     auto *apply = named(panel, QStringLiteral("maskRefineApply"));
@@ -561,6 +563,42 @@ int main(int argc, char **argv)
     if (!check(waitFor(done) && editor.maskRefinementPreview() < 0 &&
                maskAt(editor, refineMask).value(QStringLiteral("shapes")).toList().size() == 2,
                "Apply commits the refined shape")) return 1;
+
+    // The list of Refine's clicks: numbered as on the photo, any one taken back by its button.
+    {
+        QQmlComponent listComponent(&engine, QUrl::fromLocalFile(QStringLiteral(IPR_QML_DIRECTORY "/RefineClickList.qml")));
+        QScopedPointer<QObject> listObject(listComponent.createWithInitialProperties({{QStringLiteral("clicks"),
+            QVariantList{QVariantList{0.2, 0.3, true}, QVariantList{0.5, 0.5, false}, QVariantList{0.7, 0.4, true}}}}));
+        auto *list = qobject_cast<QQuickItem *>(listObject.data());
+        if (!list) std::cerr << listComponent.errorString().toStdString();
+        if (!check(list != nullptr, "the click list loads")) return 1;
+        list->setParentItem(window.contentItem());
+        list->setX(360);
+        list->setY(450);
+        list->setWidth(300);
+        QQmlComponent removals(&engine);
+        removals.setData("import QtQuick\nQtObject { id: self; property var watched; property var removed: []\n"
+                         "property Connections c: Connections { target: self.watched;"
+                         " function onRemoveRequested(index) { self.removed = self.removed.concat([index]) } } }", QUrl());
+        QScopedPointer<QObject> removed(removals.createWithInitialProperties({{QStringLiteral("watched"), QVariant::fromValue(list)}}));
+        settle();
+        auto *second = named(list, QStringLiteral("refineClickLabel_1"));
+        if (!check(removed && named(list, QStringLiteral("refineClickLabel_0")) && second &&
+                   named(list, QStringLiteral("refineClickLabel_0"))->property("text").toString() == QStringLiteral("Clic 1 : ajout") &&
+                   second->property("text").toString() == QStringLiteral("Clic 2 : retrait") &&
+                   list->property("count").toInt() == 3,
+                   "each click has its numbered row, adding or removing")) return 1;
+        click(named(list, QStringLiteral("refineClickRemove_1")));
+        if (!check(removed->property("removed").toList() == QVariantList{1}, "a row's button takes back its own click")) return 1;
+        const QPointF over = second->mapToScene(QPointF(second->width() / 2, second->height() / 2));
+        mouse(window, QEvent::MouseMove, over, timestamp);
+        settle();
+        if (!check(list->property("highlighted").toInt() == 1, "the row under the pointer names its click")) return 1;
+        list->setProperty("clicks", QVariantList{QVariant(QVariantList{0.2, 0.3, true})});
+        settle();
+        if (!check(list->property("highlighted").toInt() == -1 && list->property("count").toInt() == 1,
+                   "a new list of clicks forgets the highlight")) return 1;
+    }
 
     // Choosing an object (B6) without the detection model: refused, and the panel says why.
     auto *objectMask = named(panel, QStringLiteral("maskNew_object"));

@@ -30,6 +30,7 @@ public:
 public slots:
     void picked(double px, double py) { x = px; y = py; ++count; }
     void cancelled() { ++cancellations; }
+    void objectClicked(double, double, bool) { ++objectClicks; }
     void viewed(double vx, double vy, double vw, double vh, double fx, double fy)
     {
         view = {vx, vy, vw, vh, fx, fy};
@@ -37,6 +38,7 @@ public slots:
     }
 public:
     int cancellations = 0;
+    int objectClicks = 0;
     std::array<double, 6> view{};
     int views = 0;
 };
@@ -55,15 +57,24 @@ void settle()
 }
 bool waitForImage(QObject *viewport)
 {
-    for (int i = 0; i < 50; ++i) {
+    for (int i = 0; i < 250; ++i) {
         settle();
         if (viewport->property("imageReady").toBool()) return true;
     }
     return false;
 }
+bool waitForLoaded(QObject *viewport)
+{
+    const QObject *image = viewport->findChild<QObject *>(QStringLiteral("viewportImage"));
+    for (int i = 0; image && i < 250; ++i) {
+        settle();
+        if (image->property("status").toInt() == 1 && viewport->property("imageReady").toBool()) return true;
+    }
+    return false;
+}
 bool waitForComparison(QObject *viewport)
 {
-    for (int i = 0; i < 50; ++i) {
+    for (int i = 0; i < 250; ++i) {
         settle();
         if (viewport->property("comparisonReady").toBool()) return true;
     }
@@ -173,6 +184,28 @@ int main(int argc, char **argv)
     mouse(window, QEvent::MouseButtonRelease, QPointF(490, 310), Qt::LeftButton, Qt::NoButton);
     if (!check(near(number(viewport, "offsetX"), 90) && near(number(viewport, "offsetY"), 60)
             && near(number(viewport, "zoomScale"), 1), "drag should pan without toggling zoom on release")) return 1;
+    // The middle button pans too, even while a mask tool holds the left and right buttons.
+    const auto middleDrag = [&](QPointF from, QPointF by) {
+        mouse(window, QEvent::MouseButtonPress, from, Qt::MiddleButton, Qt::MiddleButton);
+        mouse(window, QEvent::MouseMove, from + by / 2, Qt::NoButton, Qt::MiddleButton);
+        mouse(window, QEvent::MouseMove, from + by, Qt::NoButton, Qt::MiddleButton);
+        mouse(window, QEvent::MouseButtonRelease, from + by, Qt::MiddleButton, Qt::NoButton);
+    };
+    middleDrag(QPointF(400, 250), QPointF(30, 20));
+    if (!check(near(number(viewport, "offsetX"), 120) && near(number(viewport, "offsetY"), 80)
+            && near(number(viewport, "zoomScale"), 1), "a middle-button drag pans the photo")) return 1;
+    QObject::connect(viewport, SIGNAL(maskObjectClicked(double,double,bool)), &receiver, SLOT(objectClicked(double,double,bool)));
+    viewport->setProperty("maskShape", QVariantMap{{QStringLiteral("kind"), QStringLiteral("objectClick")},
+                                                   {QStringLiteral("clicks"), QVariantList{}}});
+    settle();
+    middleDrag(QPointF(400, 250), QPointF(-50, -30));
+    if (!check(near(number(viewport, "offsetX"), 70) && near(number(viewport, "offsetY"), 50) && receiver.objectClicks == 0,
+               "while clicks guide a mask, the middle button pans and places no click")) return 1;
+    click(window, QPointF(400, 250));
+    if (!check(receiver.objectClicks == 1 && near(number(viewport, "offsetX"), 70),
+               "the left click still places a click")) return 1;
+    viewport->setProperty("maskShape", QVariant::fromValue(nullptr));
+    settle();
     const QPointF anchor(300, 200);
     const QPointF imagePoint((anchor.x()-canvas->x())/number(viewport, "zoomScale"),
                              (anchor.y()-canvas->y())/number(viewport, "zoomScale"));
@@ -193,7 +226,8 @@ int main(int argc, char **argv)
     const double preservedX = number(viewport, "offsetX");
     const double preservedY = number(viewport, "offsetY");
     viewport->setProperty("source", QUrl::fromLocalFile(updated));
-    if (!check(waitForImage(viewport) && near(number(viewport, "zoomScale"), 1.25)
+    // Wait for the refreshed preview itself: the former one keeps the view ready while it loads.
+    if (!check(waitForLoaded(viewport) && near(number(viewport, "zoomScale"), 1.25)
             && near(number(viewport, "offsetX"), preservedX) && near(number(viewport, "offsetY"), preservedY),
                "an adjustment preview refresh should preserve zoom and pan")) return 1;
     viewport->setProperty("imageKey", "photo-B");
@@ -233,7 +267,7 @@ int main(int argc, char **argv)
         if (!check(detail && !detail->isVisible() && !viewport->property("showingDetail").toBool(),
                    "a detail of another size is not shown")) return 1;
         viewport->setProperty("detailSource", QUrl::fromLocalFile(finePath));
-        for (int i = 0; i < 50 && !detail->isVisible(); ++i) settle();
+        for (int i = 0; i < 250 && !detail->isVisible(); ++i) settle();
         if (!check(detail->isVisible() && near(detail->width(), canvas->width()) && near(detail->x(), canvas->x()),
                    "the detail takes the preview's place and size")) return 1;
         key(window, Qt::Key_0, Qt::ControlModifier, "0");
@@ -349,10 +383,17 @@ int main(int argc, char **argv)
     settle();
     if (!check(near(number(viewport, "zoomScale"), .78125), "Ctrl wheel should also zoom above the divider")) return 1;
     key(window, Qt::Key_0, Qt::ControlModifier, "0");
-    settle();
-    const QImage split = window.grabWindow();
-    if (!check(!split.isNull() && split.pixelColor(200, 250) == QColor("#58718a")
-            && split.pixelColor(700, 250) == QColor("#bd7642"), "split should paint origin left and current right")) return 1;
+    // The fitted previews load asynchronously: wait until both halves are painted.
+    const auto splitPainted = [&](const QImage &frame) {
+        return !frame.isNull() && frame.pixelColor(200, 250) == QColor("#58718a")
+            && frame.pixelColor(700, 250) == QColor("#bd7642");
+    };
+    QImage split = window.grabWindow();
+    for (int i = 0; i < 250 && !splitPainted(split); ++i) {
+        settle();
+        split = window.grabWindow();
+    }
+    if (!check(splitPainted(split), "split should paint origin left and current right")) return 1;
     viewport->forceActiveFocus();
     const double savedScale = number(viewport, "zoomScale");
     const double savedOffset = number(viewport, "offsetX");
