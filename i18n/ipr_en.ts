@@ -3163,6 +3163,14 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
         <source>Masque %1</source>
         <translation>Mask %1</translation>
     </message>
+    <message>
+        <source>%1 (copie)</source>
+        <translation>%1 (copy)</translation>
+    </message>
+    <message>
+        <source>%1 (copie %2)</source>
+        <translation>%1 (copy %2)</translation>
+    </message>
 </context>
 <context>
     <name>MaskOverlay</name>
@@ -3469,7 +3477,7 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
     </message>
     <message>
         <source>Déplie les réglages de ce masque ; un nouveau clic les replie.</source>
-        <translation>Unfolds this mask's settings; click again to fold them.</translation>
+        <translation>Unfolds this mask&apos;s settings; click again to fold them.</translation>
     </message>
     <message>
         <source>Masques</source>
@@ -4253,10 +4261,6 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
     <message>
         <source>Le masque a changé pendant la sélection : choisissez l&apos;objet de nouveau.</source>
         <translation>The mask changed during selection. Select the object again.</translation>
-    </message>
-    <message>
-        <source>Masque %1</source>
-        <translation>Mask %1</translation>
     </message>
     <message>
         <source>Cet objet dépasse la capacité de la recette.</source>

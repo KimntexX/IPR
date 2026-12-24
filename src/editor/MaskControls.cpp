@@ -33,6 +33,24 @@ void MaskControls::setOverlay(int mask)
     m_host.overlayChanged();
 }
 
+namespace {
+
+bool taken(const LocalAdjustments::Masks &masks, const QString &name)
+{
+    return std::any_of(masks.begin(), masks.end(), [&](const LocalAdjustments::Mask &mask) { return mask.name == name; });
+}
+
+} // namespace
+
+// After the count, skipping the names in use: a removal frees no number still shown.
+QString MaskControls::freshName(const LocalAdjustments::Masks &masks)
+{
+    int number = int(masks.size()) + 1;
+    while (taken(masks, tr("Masque %1").arg(number)))
+        ++number;
+    return tr("Masque %1").arg(number);
+}
+
 int MaskControls::add(const QString &kind)
 {
     LocalAdjustments::Shape shape;
@@ -44,7 +62,7 @@ int MaskControls::add(const QString &kind)
     LocalAdjustments::Masks next = m_host.recipe().localMasks;
     LocalAdjustments::Mask mask;
     mask.frame = m_host.recipe().geometry;
-    mask.name = tr("Masque %1").arg(next.size() + 1);
+    mask.name = freshName(next);
     mask.shapes.push_back(shape);
     next.push_back(std::move(mask));
     const int index = int(next.size()) - 1;
@@ -80,7 +98,11 @@ int MaskControls::duplicate(int mask)
     if (!valid(mask))
         return -1;
     LocalAdjustments::Masks next = m_host.recipe().localMasks;
-    next.insert(next.begin() + mask + 1, next[size_t(mask)]);
+    LocalAdjustments::Mask copy = next[size_t(mask)];
+    copy.name = tr("%1 (copie)").arg(next[size_t(mask)].name);
+    for (int number = 2; taken(next, copy.name); ++number)
+        copy.name = tr("%1 (copie %2)").arg(next[size_t(mask)].name).arg(number);
+    next.insert(next.begin() + mask + 1, std::move(copy));
     return m_host.commitLocalMasks(std::move(next)) ? mask + 1 : -1;
 }
 
