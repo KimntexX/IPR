@@ -17,6 +17,9 @@ autres boîtiers s'ouvrent grâce à LibRaw, sans validation dédiée.
   votre choix.
 - **Détourage guidé au clic.** Tracez une zone, cliquez sur **Affiner**, puis
   ajoutez une partie oubliée d'un clic ou retirez un débordement d'un clic droit.
+  Les clics sont numérotés et listés dans le panneau, chacun retirable.
+- **Clic molette maintenu** pour déplacer l'image agrandie, même pendant un
+  tracé de masque.
 - **Styles de couleur IPR** Neutral, Standard et Vivid pour le 60D et le
   R6 Mark III : plus besoin d'un logiciel Adobe pour un bon rendu.
 - **Signatures** en texte ou en image, sur une photo, une sélection ou chaque

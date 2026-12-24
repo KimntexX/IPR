@@ -15,7 +15,9 @@ cameras open through LibRaw, without dedicated validation.
 - **Interface in English and French**, following the computer's language or your
   choice.
 - **Click-guided cutout.** Trace an area, choose **Refine**, then add a missed
-  part with a click or remove an overflow with a right click.
+  part with a click or remove an overflow with a right click. The clicks are
+  numbered and listed in the panel, each one removable.
+- **Hold the middle button** to pan a magnified image, even while drawing a mask.
 - **IPR colour styles** Neutral, Standard and Vivid for the 60D and the R6
   Mark III: no Adobe software needed for a good rendering.
 - **Signatures** as text or an image, on a photo, a selection or every export.
