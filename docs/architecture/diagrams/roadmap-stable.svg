@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1372" viewBox="0 0 1600 1372" role="img" aria-labelledby="title desc" font-family="Segoe UI,Arial,sans-serif">
 <title id="title">Feuille de route d&#x27;IPR</title>
-<desc id="desc">État au 20 décembre 2026. Une version majeure par marque d&#x27;appareils ; les versions v1.Y améliorent et stabilisent.</desc>
+<desc id="desc">État au 27 décembre 2026. Une version majeure par marque d&#x27;appareils ; les versions v1.Y améliorent et stabilisent.</desc>
 <rect width="1600" height="1372" fill="#ffffff"/>
 <text x="32" y="50" font-size="30" fill="#191919" font-weight="bold">Feuille de route d&#x27;IPR</text>
-<text x="32" y="80" font-size="17" fill="#5c5c5c" font-weight="normal">État au 20 décembre 2026. Une version majeure par marque d&#x27;appareils ; les versions v1.Y améliorent et stabilisent.</text>
+<text x="32" y="80" font-size="17" fill="#5c5c5c" font-weight="normal">État au 27 décembre 2026. Une version majeure par marque d&#x27;appareils ; les versions v1.Y améliorent et stabilisent.</text>
 <rect x="236" y="106" width="434.667" height="4" rx="2" fill="#c2410c" stroke="none"/>
 <text x="236" y="134" font-size="18" fill="#191919" font-weight="bold">Avant la v1</text>
 <text x="236" y="155" font-size="14" fill="#5c5c5c" font-weight="normal">Bloquants : essais et prises de l&#x27;utilisateur</text>
@@ -113,6 +113,9 @@
 <rect x="20" y="892" width="1560" height="120" rx="8" fill="#f5f7f9" stroke="none"/>
 <text x="32" y="920" font-size="16" fill="#191919" font-weight="bold">Photothèque</text>
 <text x="254" y="920" font-size="15" fill="#5c5c5c" font-weight="normal">Aucun bloquant</text>
+<circle cx="689.667" cy="915" r="4" fill="#1f6bc4"/>
+<text x="702.667" y="920" font-size="15" fill="#191919" xml:space="preserve">Priorité 1 : dérush rapide, navigation et notes</text>
+<text x="702.667" y="940" font-size="15" fill="#191919" xml:space="preserve">pendant le développement<tspan fill="#5c5c5c" font-size="13">  #91</tspan></text>
 <circle cx="1138.33" cy="915" r="4" fill="#5b6675"/>
 <text x="1151.33" y="920" font-size="15" fill="#191919" xml:space="preserve">Bibliothèque, import vérifié, collections</text>
 <text x="1151.33" y="940" font-size="15" fill="#191919" xml:space="preserve"><tspan fill="#5c5c5c" font-size="13">#58 #59 #61</tspan></text>

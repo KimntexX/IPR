@@ -15,6 +15,11 @@ and B9 (HDR merging) have shipped with partial validation ([#43](https://github.
 are now in `dev`, whose latest tag is `v0.9.211-beta`. No new promotion to
 `main` has taken place. P1 is waiting for photographs (section 3).
 
+**v1 frozen on December 27, 2026** at tag `v1.0.221` (`a81603c`), pending the
+user's last checks before its publication. **Priority 1 once v1.0.x is
+deployed: fast culling** ([#91](https://github.com/KimntexX/IPR/issues/91),
+section 9).
+
 The first stable release proceeds **in small batches**, in the order set
 out in Section 3. It covers the Canon camera bodies the user currently
 uses with IPR, the **EOS 60D (CR2) and EOS R6 Mark III (CR3)**. Section 4
@@ -426,6 +431,21 @@ and `X` tracks fixes.
 
 ## 9. Proposed work after the first stable release
 
+- **Priority 1: fast culling** (December 27, 2026 decision,
+  [#91](https://github.com/KimntexX/IPR/issues/91)). The first work to start
+  once v1.0.x is deployed. Today the culling pace follows the RAW
+  development: arrow and rating keys are inactive during the ~4.5 s of a
+  first development, prefetch covers a single photo on each side, and focus
+  cannot be checked on the camera preview.
+  - Keep control during a development: each move shows the embedded preview
+    and cancels the development under way, which resumes only after a short
+    pause on the photo.
+  - Decode the previews of the next photos ahead, in the direction of
+    travel, and prefetch their developments.
+  - Check focus at 100 % zoom on the full-size embedded JPEG, smooth the
+    transition from the preview to the IPR rendering, measure the 60D preview.
+  - Measurements before and after on both cameras; tests of navigation
+    during a development and of resource release.
 - **IPR's own cutout model to replace SAM 2.1** (December 20, 2026 decision,
   [#41](https://github.com/KimntexX/IPR/issues/41)). This is an improvement
   for the stable series, shipped in a `v1.Y`. It keeps the Refine contract

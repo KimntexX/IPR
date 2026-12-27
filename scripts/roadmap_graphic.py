@@ -8,7 +8,7 @@ from html import escape
 from pathlib import Path
 
 OUTPUT = Path(__file__).resolve().parents[1] / "docs" / "architecture" / "diagrams"
-DATE = {"fr": "20 décembre 2026", "en": "20 December 2026"}
+DATE = {"fr": "27 décembre 2026", "en": "27 December 2026"}
 
 TEXT = {
     "fr": {
@@ -84,7 +84,8 @@ ROWS = [
       ("Impression, diaporama, galeries, prise de vue reliée", "Printing, slideshow, galleries, tethering", "#71–#74")]),
     (("Photothèque", "Photo library"),
      [],
-     [],
+     [("Priorité 1 : dérush rapide, navigation et notes pendant le développement",
+       "Priority 1: fast culling, navigate and rate during a development", "#91")],
      [("Bibliothèque, import vérifié, collections", "Library, verified import, collections", "#58 #59 #61"),
       ("Mots-clés, carte, personnes", "Keywords, map, people", "#60 #62 #63"),
       ("Comparaison, copies virtuelles, mobile", "Comparison, virtual copies, mobile", "#64 #65 #75")]),

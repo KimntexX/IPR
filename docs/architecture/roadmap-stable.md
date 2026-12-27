@@ -13,6 +13,11 @@ livrés et validés en partie ([#43](https://github.com/KimntexX/IPR/issues/43),
 P8 sont dans `dev`, dont le dernier tag est `v0.9.211-beta` ; `main` n'a pas
 été promue de nouveau. P1 attend des photos (section 3).
 
+**v1 figée le 27 décembre 2026** au tag `v1.0.221` (`a81603c`), en attente
+des dernières vérifications de l'utilisateur avant sa publication. **Priorité 1
+après le déploiement de la v1.0.x : le dérush rapide**
+([#91](https://github.com/KimntexX/IPR/issues/91), section 9).
+
 La première stable avance **par petits lots**, dans l'ordre des priorités de
 la section 3. Elle ne porte que sur les boîtiers Canon que l'utilisateur
 possède et avec lesquels le logiciel fonctionne aujourd'hui : **EOS 60D
@@ -444,6 +449,21 @@ et `X` les correctifs.
 
 ## 9. Évolutions proposées après la première stable
 
+- **Priorité 1 : dérush rapide** (décision du 27 décembre 2026,
+  [#91](https://github.com/KimntexX/IPR/issues/91)). Premier chantier dès que
+  la v1.0.x est déployée. Le rythme du tri suit aujourd'hui le développement
+  RAW : flèches et notes inactives pendant les ~4,5 s d'un premier
+  développement, préchargement d'une seule photo de chaque côté, netteté
+  invérifiable sur l'aperçu du boîtier.
+  - Garder la main pendant un développement : chaque déplacement affiche
+    l'aperçu intégré et annule le développement en cours, qui ne reprend
+    qu'après une courte pause sur la photo.
+  - Décoder d'avance les aperçus des photos suivantes, dans le sens du
+    défilement, et y précharger les développements.
+  - Vérifier la netteté au zoom 100 % sur le JPEG pleine taille intégré,
+    adoucir le passage de l'aperçu au rendu IPR, mesurer l'aperçu du 60D.
+  - Mesures avant et après sur les deux boîtiers, tests de la navigation
+    pendant un développement et de la libération des ressources.
 - **Notre propre modèle de détourage, à la place de SAM 2.1** (décision du
   20 décembre 2026, [#41](https://github.com/KimntexX/IPR/issues/41)). C'est une
   amélioration de la stable, livrée dans une `v1.Y`. Elle garde le contrat de
