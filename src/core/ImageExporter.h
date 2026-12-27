@@ -2,6 +2,7 @@
 #define IPR_CORE_IMAGEEXPORTER_H
 
 #include "ColorPipeline.h"
+#include "PhotoSignature.h"
 
 #include <QString>
 #include <QUrl>
@@ -31,8 +32,9 @@ QString normalizedPath(const QString &target, const QString &normalizedFormat);
 // The target, or the first free numbered variant of it; empty if none.
 QString availablePath(const QString &target);
 
+// A signature is drawn on the sRGB pixels of a JPEG, PNG or TIFF; a DNG stays unsigned.
 Result write(const ColorPipeline::WorkingImage &rendered, const QString &target,
-             const QString &format, int quality);
+             const QString &format, int quality, const PhotoSignature::Style *signature = nullptr);
 
 // The same care for an encoder of another kind: encode writes the staged file it is given.
 Result publishEncoded(const QString &target, const QString &format,

@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1292" viewBox="0 0 1600 1292" role="img" aria-labelledby="title desc" font-family="Segoe UI,Arial,sans-serif">
+<title id="title">IPR roadmap</title>
+<desc id="desc">Status on 20 December 2026. One major version per camera brand; v1.Y versions improve and stabilise.</desc>
+<rect width="1600" height="1292" fill="#ffffff"/>
+<text x="32" y="50" font-size="30" fill="#191919" font-weight="bold">IPR roadmap</text>
+<text x="32" y="80" font-size="17" fill="#5c5c5c" font-weight="normal">Status on 20 December 2026. One major version per camera brand; v1.Y versions improve and stabilise.</text>
+<rect x="236" y="106" width="434.667" height="4" rx="2" fill="#c2410c" stroke="none"/>
+<text x="236" y="134" font-size="18" fill="#191919" font-weight="bold">Before v1</text>
+<text x="236" y="155" font-size="14" fill="#5c5c5c" font-weight="normal">Blockers: the user&#x27;s checks and shots</text>
+<rect x="684.667" y="106" width="434.667" height="4" rx="2" fill="#1f6bc4" stroke="none"/>
+<text x="684.667" y="134" font-size="18" fill="#191919" font-weight="bold">v1.Y · improve and stabilise</text>
+<text x="684.667" y="155" font-size="14" fill="#5c5c5c" font-weight="normal">What already exists, to be perfected</text>
+<rect x="1133.33" y="106" width="434.667" height="4" rx="2" fill="#5b6675" stroke="none"/>
+<text x="1133.33" y="134" font-size="18" fill="#191919" font-weight="bold">v1.Y · new features</text>
+<text x="1133.33" y="155" font-size="14" fill="#5c5c5c" font-weight="normal">Next, once the rest is stable</text>
+<rect x="20" y="172" width="1560" height="147" rx="8" fill="#f5f7f9" stroke="none"/>
+<text x="32" y="200" font-size="16" fill="#191919" font-weight="bold">Colour, tone and</text>
+<text x="32" y="220" font-size="16" fill="#191919" font-weight="bold">detail</text>
+<circle cx="241" cy="195" r="4" fill="#c2410c"/>
+<text x="254" y="200" font-size="15" fill="#191919" xml:space="preserve">Independent noise session<tspan fill="#5c5c5c" font-size="13">  #34</tspan></text>
+<circle cx="241" cy="222" r="4" fill="#c2410c"/>
+<text x="254" y="227" font-size="15" fill="#191919" xml:space="preserve">End of the render revalidation<tspan fill="#5c5c5c" font-size="13">  #29 #31</tspan></text>
+<circle cx="689.667" cy="195" r="4" fill="#1f6bc4"/>
+<text x="702.667" y="200" font-size="15" fill="#191919" xml:space="preserve">Temperature, exposure and contrast extremes</text>
+<text x="702.667" y="220" font-size="15" fill="#191919" xml:space="preserve"><tspan fill="#5c5c5c" font-size="13">#10 #11 #12</tspan></text>
+<circle cx="689.667" cy="242" r="4" fill="#1f6bc4"/>
+<text x="702.667" y="247" font-size="15" fill="#191919" xml:space="preserve">Sharpening: Detail control<tspan fill="#5c5c5c" font-size="13">  #13</tspan></text>
+<circle cx="689.667" cy="269" r="4" fill="#1f6bc4"/>
+<text x="702.667" y="274" font-size="15" fill="#191919" xml:space="preserve">Noise reduction: retrained model<tspan fill="#5c5c5c" font-size="13">  #14 #32</tspan></text>
+<circle cx="689.667" cy="296" r="4" fill="#1f6bc4"/>
+<text x="702.667" y="301" font-size="15" fill="#191919" xml:space="preserve">Profiles measured on a chart, DCP black<tspan fill="#5c5c5c" font-size="13">  #39 #38</tspan></text>
+<circle cx="1138.33" cy="195" r="4" fill="#5b6675"/>
+<text x="1151.33" y="200" font-size="15" fill="#191919" xml:space="preserve">Auto tone, presets, creative looks<tspan fill="#5c5c5c" font-size="13">  #46 #50 #51</tspan></text>
+<circle cx="1138.33" cy="222" r="4" fill="#5b6675"/>
+<text x="1151.33" y="227" font-size="15" fill="#191919" xml:space="preserve">Vectorscope<tspan fill="#5c5c5c" font-size="13">  #47</tspan></text>
+<circle cx="1138.33" cy="249" r="4" fill="#5b6675"/>
+<text x="1151.33" y="254" font-size="15" fill="#191919" xml:space="preserve">JPEG and TIFF denoising, super-resolution<tspan fill="#5c5c5c" font-size="13">  #54 #55</tspan></text>
+<text x="32" y="347" font-size="16" fill="#191919" font-weight="bold">Masks and cutout</text>
+<text x="254" y="347" font-size="15" fill="#5c5c5c" font-weight="normal">No blocker</text>
+<circle cx="689.667" cy="342" r="4" fill="#1f6bc4"/>
+<text x="702.667" y="347" font-size="15" fill="#191919" xml:space="preserve">Our own cutout model, in place of SAM 2.1<tspan fill="#5c5c5c" font-size="13">  #41</tspan></text>
+<circle cx="689.667" cy="369" r="4" fill="#1f6bc4"/>
+<text x="702.667" y="374" font-size="15" fill="#191919" xml:space="preserve">Edges and fine details of the clicked object<tspan fill="#5c5c5c" font-size="13">  #43</tspan></text>
+<circle cx="689.667" cy="396" r="4" fill="#1f6bc4"/>
+<text x="702.667" y="401" font-size="15" fill="#191919" xml:space="preserve">Panel, speed with 16 masks<tspan fill="#5c5c5c" font-size="13">  #24</tspan></text>
+<circle cx="1138.33" cy="342" r="4" fill="#5b6675"/>
+<text x="1151.33" y="347" font-size="15" fill="#191919" xml:space="preserve">Automatic sky, subject and people<tspan fill="#5c5c5c" font-size="13">  #41 #52</tspan></text>
+<circle cx="1138.33" cy="369" r="4" fill="#5b6675"/>
+<text x="1151.33" y="374" font-size="15" fill="#191919" xml:space="preserve">Depth masks, lens blur<tspan fill="#5c5c5c" font-size="13">  #53</tspan></text>
+<rect x="20" y="419" width="1560" height="73" rx="8" fill="#f5f7f9" stroke="none"/>
+<text x="32" y="447" font-size="16" fill="#191919" font-weight="bold">Retouching</text>
+<circle cx="241" cy="442" r="4" fill="#c2410c"/>
+<text x="254" y="447" font-size="15" fill="#191919" xml:space="preserve">Review of a line, a fine edge and a large area<tspan fill="#5c5c5c" font-size="13">  #28</tspan></text>
+<circle cx="689.667" cy="442" r="4" fill="#1f6bc4"/>
+<text x="702.667" y="447" font-size="15" fill="#191919" xml:space="preserve">Large reconstructions<tspan fill="#5c5c5c" font-size="13">  #28 #43</tspan></text>
+<circle cx="1138.33" cy="442" r="4" fill="#5b6675"/>
+<text x="1151.33" y="447" font-size="15" fill="#191919" xml:space="preserve">Repeated dust spots, distractions<tspan fill="#5c5c5c" font-size="13">  #56</tspan></text>
+<circle cx="1138.33" cy="469" r="4" fill="#5b6675"/>
+<text x="1151.33" y="474" font-size="15" fill="#191919" xml:space="preserve">Generative reconstruction<tspan fill="#5c5c5c" font-size="13">  #57</tspan></text>
+<text x="32" y="520" font-size="16" fill="#191919" font-weight="bold">Geometry and lenses</text>
+<circle cx="241" cy="515" r="4" fill="#c2410c"/>
+<text x="254" y="520" font-size="15" fill="#191919" xml:space="preserve">Sigma 70-200: a photo sharp into the corners<tspan fill="#5c5c5c" font-size="13">  #26</tspan></text>
+<circle cx="689.667" cy="515" r="4" fill="#1f6bc4"/>
+<text x="702.667" y="520" font-size="15" fill="#191919" xml:space="preserve">Straightening façades and interiors<tspan fill="#5c5c5c" font-size="13">  #30 #22</tspan></text>
+<circle cx="689.667" cy="542" r="4" fill="#1f6bc4"/>
+<text x="702.667" y="547" font-size="15" fill="#191919" xml:space="preserve">Profile embedded in the raw, teleconverters</text>
+<text x="702.667" y="567" font-size="15" fill="#191919" xml:space="preserve"><tspan fill="#5c5c5c" font-size="13">#45 #78</tspan></text>
+<circle cx="689.667" cy="589" r="4" fill="#1f6bc4"/>
+<text x="702.667" y="594" font-size="15" fill="#191919" xml:space="preserve">Speed of the warps<tspan fill="#5c5c5c" font-size="13">  #31</tspan></text>
+<circle cx="1138.33" cy="515" r="4" fill="#5b6675"/>
+<text x="1151.33" y="520" font-size="15" fill="#191919" xml:space="preserve">Manual lens correction, defringing<tspan fill="#5c5c5c" font-size="13">  #48</tspan></text>
+<circle cx="1138.33" cy="542" r="4" fill="#5b6675"/>
+<text x="1151.33" y="547" font-size="15" fill="#191919" xml:space="preserve">Hand-drawn perspective guides<tspan fill="#5c5c5c" font-size="13">  #49</tspan></text>
+<rect x="20" y="612" width="1560" height="120" rx="8" fill="#f5f7f9" stroke="none"/>
+<text x="32" y="640" font-size="16" fill="#191919" font-weight="bold">Merging</text>
+<circle cx="241" cy="635" r="4" fill="#c2410c"/>
+<text x="254" y="640" font-size="15" fill="#191919" xml:space="preserve">60D burst<tspan fill="#5c5c5c" font-size="13">  #23</tspan></text>
+<circle cx="241" cy="662" r="4" fill="#c2410c"/>
+<text x="254" y="667" font-size="15" fill="#191919" xml:space="preserve">Vertical panorama, R6 Mark III series<tspan fill="#5c5c5c" font-size="13">  #25</tspan></text>
+<circle cx="689.667" cy="635" r="4" fill="#1f6bc4"/>
+<text x="702.667" y="640" font-size="15" fill="#191919" xml:space="preserve">HDR: high contrast, handheld, moving subject</text>
+<text x="702.667" y="660" font-size="15" fill="#191919" xml:space="preserve"><tspan fill="#5c5c5c" font-size="13">#42 #40</tspan></text>
+<circle cx="689.667" cy="682" r="4" fill="#1f6bc4"/>
+<text x="702.667" y="687" font-size="15" fill="#191919" xml:space="preserve">Stacking: turbulence, moving subject<tspan fill="#5c5c5c" font-size="13">  #23</tspan></text>
+<circle cx="689.667" cy="709" r="4" fill="#1f6bc4"/>
+<text x="702.667" y="714" font-size="15" fill="#191919" xml:space="preserve">Panorama: ground, foliage, parallax<tspan fill="#5c5c5c" font-size="13">  #25</tspan></text>
+<circle cx="1138.33" cy="635" r="4" fill="#5b6675"/>
+<text x="1151.33" y="640" font-size="15" fill="#191919" xml:space="preserve">Stacking that gains definition<tspan fill="#5c5c5c" font-size="13">  #76</tspan></text>
+<circle cx="1138.33" cy="662" r="4" fill="#5b6675"/>
+<text x="1151.33" y="667" font-size="15" fill="#191919" xml:space="preserve">Panorama edges filled by a network<tspan fill="#5c5c5c" font-size="13">  #27</tspan></text>
+<text x="32" y="760" font-size="16" fill="#191919" font-weight="bold">Files, export and</text>
+<text x="32" y="780" font-size="16" fill="#191919" font-weight="bold">sharing</text>
+<text x="254" y="760" font-size="15" fill="#5c5c5c" font-weight="normal">No blocker</text>
+<circle cx="689.667" cy="755" r="4" fill="#1f6bc4"/>
+<text x="702.667" y="760" font-size="15" fill="#191919" xml:space="preserve">DNG checked in Photoshop and DxO<tspan fill="#5c5c5c" font-size="13">  #9</tspan></text>
+<circle cx="689.667" cy="782" r="4" fill="#1f6bc4"/>
+<text x="702.667" y="787" font-size="15" fill="#191919" xml:space="preserve">Synced and network folders<tspan fill="#5c5c5c" font-size="13">  #80</tspan></text>
+<circle cx="689.667" cy="809" r="4" fill="#1f6bc4"/>
+<text x="702.667" y="814" font-size="15" fill="#191919" xml:space="preserve">XMP ratings and labels<tspan fill="#5c5c5c" font-size="13">  #79</tspan></text>
+<circle cx="1138.33" cy="755" r="4" fill="#5b6675"/>
+<text x="1151.33" y="760" font-size="15" fill="#191919" xml:space="preserve">WebDAV, OneDrive, Dropbox, Google Drive, Lightroom</text>
+<text x="1151.33" y="780" font-size="15" fill="#191919" xml:space="preserve"><tspan fill="#5c5c5c" font-size="13">#81–#87</tspan></text>
+<circle cx="1138.33" cy="802" r="4" fill="#5b6675"/>
+<text x="1151.33" y="807" font-size="15" fill="#191919" xml:space="preserve">Export presets, ICC, HDR, more formats<tspan fill="#5c5c5c" font-size="13">  #66–#70</tspan></text>
+<circle cx="1138.33" cy="829" r="4" fill="#5b6675"/>
+<text x="1151.33" y="834" font-size="15" fill="#191919" xml:space="preserve">Printing, slideshow, galleries, tethering<tspan fill="#5c5c5c" font-size="13">  #71–#74</tspan></text>
+<rect x="20" y="852" width="1560" height="100" rx="8" fill="#f5f7f9" stroke="none"/>
+<text x="32" y="880" font-size="16" fill="#191919" font-weight="bold">Photo library</text>
+<text x="254" y="880" font-size="15" fill="#5c5c5c" font-weight="normal">No blocker</text>
+<circle cx="1138.33" cy="875" r="4" fill="#5b6675"/>
+<text x="1151.33" y="880" font-size="15" fill="#191919" xml:space="preserve">Library, verified import, collections<tspan fill="#5c5c5c" font-size="13">  #58 #59 #61</tspan></text>
+<circle cx="1138.33" cy="902" r="4" fill="#5b6675"/>
+<text x="1151.33" y="907" font-size="15" fill="#191919" xml:space="preserve">Keywords, map, people<tspan fill="#5c5c5c" font-size="13">  #60 #62 #63</tspan></text>
+<circle cx="1138.33" cy="929" r="4" fill="#5b6675"/>
+<text x="1151.33" y="934" font-size="15" fill="#191919" xml:space="preserve">Comparison, virtual copies, mobile<tspan fill="#5c5c5c" font-size="13">  #64 #65 #75</tspan></text>
+<text x="32" y="980" font-size="16" fill="#191919" font-weight="bold">Application and setup</text>
+<circle cx="241" cy="975" r="4" fill="#c2410c"/>
+<text x="254" y="980" font-size="15" fill="#191919" xml:space="preserve">Windows: upgrade, uninstall, standard account<tspan fill="#5c5c5c" font-size="13">  #33</tspan></text>
+<circle cx="241" cy="1002" r="4" fill="#c2410c"/>
+<text x="254" y="1007" font-size="15" fill="#191919" xml:space="preserve">Linux: test on three real desktops<tspan fill="#5c5c5c" font-size="13">  #88</tspan></text>
+<circle cx="241" cy="1029" r="4" fill="#c2410c"/>
+<text x="254" y="1034" font-size="15" fill="#191919" xml:space="preserve">Review of the English texts<tspan fill="#5c5c5c" font-size="13">  #37</tspan></text>
+<circle cx="689.667" cy="975" r="4" fill="#1f6bc4"/>
+<text x="702.667" y="980" font-size="15" fill="#191919" xml:space="preserve">Windows and Apple signing, test on a Mac<tspan fill="#5c5c5c" font-size="13">  #33 #20</tspan></text>
+<circle cx="689.667" cy="1002" r="4" fill="#1f6bc4"/>
+<text x="702.667" y="1007" font-size="15" fill="#191919" xml:space="preserve">Updates and sending a qualification<tspan fill="#5c5c5c" font-size="13">  #36 #35</tspan></text>
+<circle cx="689.667" cy="1029" r="4" fill="#1f6bc4"/>
+<text x="702.667" y="1034" font-size="15" fill="#191919" xml:space="preserve">AI on Linux and macOS, without a GPU<tspan fill="#5c5c5c" font-size="13">  #32</tspan></text>
+<circle cx="689.667" cy="1056" r="4" fill="#1f6bc4"/>
+<text x="702.667" y="1061" font-size="15" fill="#191919" xml:space="preserve">Sequencer: move the 36 adjustments out<tspan fill="#5c5c5c" font-size="13">  #77 #21</tspan></text>
+<text x="32" y="1113" font-size="20" fill="#191919" font-weight="bold">Major versions: one brand at a time</text>
+<rect x="32" y="1131" width="296" height="104" rx="10" fill="#e8f1fc" stroke="#1f6bc4" stroke-width="1.5"/>
+<text x="48" y="1164" font-size="19" fill="#191919" font-weight="bold">v1 · Canon</text>
+<text x="48" y="1188" font-size="14" fill="#5c5c5c" font-weight="normal">EOS 60D and R6 Mark III; 2000D, 6D</text>
+<text x="48" y="1206" font-size="14" fill="#5c5c5c" font-weight="normal">Mark II and R5 in v1.Y</text>
+<rect x="342" y="1131" width="296" height="104" rx="10" fill="#ffffff" stroke="#9aa4b0" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="358" y="1164" font-size="19" fill="#191919" font-weight="bold">v2 · Sony</text>
+<text x="358" y="1188" font-size="14" fill="#5c5c5c" font-weight="normal">ARW, Bayer sensor</text>
+<rect x="652" y="1131" width="296" height="104" rx="10" fill="#ffffff" stroke="#9aa4b0" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="668" y="1164" font-size="19" fill="#191919" font-weight="bold">v3 · Nikon</text>
+<text x="668" y="1188" font-size="14" fill="#5c5c5c" font-weight="normal">NEF, including HE compression</text>
+<rect x="962" y="1131" width="296" height="104" rx="10" fill="#ffffff" stroke="#9aa4b0" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="978" y="1164" font-size="19" fill="#191919" font-weight="bold">v4 · Fujifilm</text>
+<text x="978" y="1188" font-size="14" fill="#5c5c5c" font-weight="normal">RAF, X-Trans demosaicing to write</text>
+<rect x="1272" y="1131" width="296" height="104" rx="10" fill="#ffffff" stroke="#9aa4b0" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="1288" y="1164" font-size="19" fill="#191919" font-weight="bold">v5 + · Others</text>
+<text x="1288" y="1188" font-size="14" fill="#5c5c5c" font-weight="normal">Panasonic, OM System, Pentax… one</text>
+<text x="1288" y="1206" font-size="14" fill="#5c5c5c" font-weight="normal">version each</text>
+<text x="32" y="1263" font-size="14" fill="#5c5c5c" font-weight="normal">Proposed order, to be confirmed: it depends on the cameras and raw files available. Each brand needs: decoding, noise law, colour profiles, lens corrections and photographic validation.</text>
+</svg>

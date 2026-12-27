@@ -7,6 +7,7 @@ ColumnLayout {
     id: control
 
     property string label: ""
+    property string helpText: ""
     property string valueText: ""
     property real minimumValue: 0
     property real maximumValue: 100
@@ -17,23 +18,57 @@ ColumnLayout {
     property alias value: controlSlider.value
     readonly property alias pressed: controlSlider.pressed
     property bool adjustmentEnabled: false
+    // The recipe adjustments this control drives (keys of the editor's suspendAdjustments): a long
+    // press on its label shows the photo without them until the release, without changing the
+    // recipe. None: no long press.
+    property var adjustmentKeys: []
+    // A drag or a typed value is one history step of the photo's editor. Off for a slider that
+    // sets something else (a signature's style), which must never open a step in the recipe.
+    property bool historyGestures: true
+    property string holdHint: qsTr("Appui long pour voir la photo sans ce réglage.")
+    readonly property bool suspended: suspension.active
     readonly property bool modified: Math.abs(value - resetValue) > Math.max(0.000001, increment / 10)
 
     function resetToDefault() {
         if (adjustmentEnabled) value = resetValue
     }
 
-    // A drag or a typed value is one history step: the first ancestor that holds
-    // the editor frames it, without each of the panels' many controls wiring it.
-    function frameGesture(active) {
+    // The first ancestor that holds the editor, without each of the panels' many controls wiring it.
+    function findEditor() {
         for (let item = control.parent; item; item = item.parent) {
-            if (item.editor) {
-                if (active) item.editor.beginAdjustmentGesture()
-                else item.editor.endAdjustmentGesture()
-                return
-            }
+            if (item.editor)
+                return item.editor
         }
+        return null
     }
+
+    function frameGesture(active) {
+        if (!historyGestures) return
+        const editor = findEditor()
+        if (!editor) return
+        if (active) editor.beginAdjustmentGesture()
+        else editor.endAdjustmentGesture()
+    }
+
+    // Asks the editor to show the photo without this control's adjustments, or with them again.
+    // The release gives back the keys held, even if the control's keys changed meanwhile.
+    function suspend(active) {
+        if (active === suspension.active || (active && (!adjustmentEnabled || adjustmentKeys.length === 0)))
+            return
+        const editor = findEditor()
+        if (!editor) return
+        if (active) suspension.keys = adjustmentKeys.slice()
+        suspension.active = active
+        editor.suspendAdjustments(suspension.keys, active)
+    }
+
+    QtObject {
+        id: suspension
+        property bool active: false
+        property var keys: []
+    }
+    onAdjustmentEnabledChanged: if (!adjustmentEnabled) suspend(false)
+    Component.onDestruction: suspend(false)
 
     AppMenu {
         id: parameterMenu
@@ -41,12 +76,14 @@ ColumnLayout {
         objectName: "adjustmentContextMenu"
         parent: controlSlider
         ActionMenuItem {
+            helpText: qsTr("Remet ce réglage à sa valeur de référence.")
             objectName: "contextResetParameter"
             text: qsTr("Réinitialiser %1").arg(control.label)
             enabled: control.adjustmentEnabled
             onTriggered: control.resetToDefault()
         }
         ActionMenuItem {
+            helpText: qsTr("Place le curseur dans le champ numérique pour saisir une valeur.")
             text: qsTr("Saisir une valeur…")
             enabled: control.adjustmentEnabled
             onTriggered: { valueEditor.forceActiveFocus(); valueEditor.selectAll() }
@@ -72,25 +109,36 @@ ColumnLayout {
 
         Label {
             id: parameterLabel
+            objectName: "adjustmentLabel"
             Layout.fillWidth: true
             Layout.minimumWidth: 0
             text: control.label
             elide: Text.ElideRight
             color: control.secondaryTextColor
             font.bold: control.modified
-            TapHandler { onTapped: if (tapCount === 2) control.resetToDefault() }
+            font.strikeout: control.suspended
+            TapHandler {
+                objectName: "adjustmentLabelPress"
+                longPressThreshold: 0.5
+                onTapped: if (tapCount === 2) control.resetToDefault()
+                onLongPressed: control.suspend(true)
+                onPressedChanged: if (!pressed) control.suspend(false)
+                onCanceled: control.suspend(false)
+            }
             TapHandler {
                 acceptedButtons: Qt.RightButton
                 onTapped: (point) => parameterMenu.popup(parameterLabel, point.position.x, point.position.y)
             }
             HoverHandler { id: labelHover }
-            ToolTip.visible: labelHover.hovered
-            ToolTip.text: qsTr("Double-clic pour réinitialiser à %1").arg(control.resetValue)
+            HelpTip { text: parent.ToolTip.text }
+            ToolTip.text: qsTr("Double-clic pour réinitialiser à %1").arg(control.resetValue) +
+                (control.adjustmentKeys.length > 0 ? ". " + control.holdHint : "")
         }
 
         Basic.TextField {
             id: valueEditor
             objectName: "adjustmentValueEditor"
+            HelpTip { text: qsTr("Saisissez la valeur souhaitée, puis validez avec Entrée.") }
 
             Layout.preferredWidth: 50
             Layout.minimumWidth: 50
@@ -193,7 +241,7 @@ ColumnLayout {
             padding: 0
             hoverEnabled: true
             enabled: control.adjustmentEnabled
-            ToolTip.visible: hovered
+            HelpTip { text: parent.ToolTip.text }
             ToolTip.text: qsTr("Réinitialiser")
             onClicked: control.resetToDefault()
 
@@ -207,6 +255,7 @@ ColumnLayout {
     Basic.Slider {
         id: controlSlider
         objectName: "adjustmentSlider"
+        HelpTip { text: control.helpText }
         focusPolicy: Qt.StrongFocus
         Accessible.name: control.label
         Accessible.description: qsTr("Flèches : ajuster. Double-clic : réinitialiser.")
@@ -236,6 +285,7 @@ ColumnLayout {
         to: control.maximumValue
         stepSize: control.increment
         enabled: control.adjustmentEnabled
+        opacity: control.suspended ? 0.4 : 1
         onValueChanged: control.valueEdited(value)
         onMirroredChanged: colorTrack.requestPaint()
 

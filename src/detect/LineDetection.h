@@ -30,6 +30,9 @@ struct Options
     int workingSide = 1600;             // the image is reduced by a whole factor to at most this
     float minimumLengthShare = 0.04f;   // of the reduced image's long side
     float noiseFactor = 3.0f;           // a strong gradient, in medians of the gradients
+    // A second reading of what the first left, for a faint line in a busy image: a sea horizon over
+    // grass. 0: none.
+    float faintFactor = 1.5f;
     float minimumGradient = 0.004f;     // however flat the image
     float directionTolerance = 22.5f;   // degrees, between a pixel and its region
     float maximumWander = 0.8f;         // pixels of the reduced image, RMS of its middle from a straight line

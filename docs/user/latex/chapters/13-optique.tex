@@ -4,11 +4,52 @@ Le groupe \emph{Corrections optiques} se trouve en fin de liste, avant Export.
 Ses cases commandent la correction de l’objectif et la réduction de l’aberration
 chromatique. Les capacités dépendent du RAW, des métadonnées et du profil
 objectif disponible. Lire le diagnostic indiquant les corrections réellement
-appliquées et l’éventuelle absence de profil LCP.
+appliquées et l’éventuelle absence de profil d’objectif.
+
+\section{Choisir d’où viennent les profils}
+\label{sect:source-objectifs}
+Dans \emph{Préférences}, onglet \emph{Objectifs}, choisir la source des profils :
+\begin{itemize}
+\item \emph{Automatique} prend le profil d’Adobe s’il existe, sinon celui de Lensfun ;
+\item \emph{Profils d’Adobe} utilise seulement les profils installés par Lightroom,
+Camera Raw ou Adobe DNG Converter, qui est gratuit ;
+\item \emph{Lensfun} utilise seulement cette base libre, mesurée par des photographes.
+\end{itemize}
+
+Si une source manque, un bouton l’installe. Pour DNG Converter, l’installation
+se fait dans une autre fenêtre : y lire les conditions d’Adobe et y répondre. Sans
+l’outil d’installation de Windows, le bouton ouvre la page d’Adobe. Pour Lensfun,
+IPR télécharge la base, vérifie chaque fichier et l’installe pour le compte
+de l’utilisateur. IPR ne télécharge rien avant l’appui sur un bouton.
+
+Ce choix vaut pour les photos ouvertes pour la première fois. Une photo déjà ouverte
+garde son profil, même absent. Pour chercher de nouveau, ouvrir la photo et utiliser
+\emph{Rechercher le profil de l’objectif} dans \emph{Corrections optiques}.
+
+Adobe et Lensfun mesurent les objectifs chacun de leur côté : le cadrage et
+la luminosité des coins peuvent différer légèrement. Lensfun ne connaît pas
+tous les objectifs, surtout les plus récents.
 
 Le profil DCP du boîtier et le profil LCP de l’objectif ont des rôles différents.
 Ne pas interpréter une case activée comme la preuve que toute correction
 géométrique, de vignettage ou chromatique a effectivement pu être calculée.
+
+\section{Agrandissement et version du profil}
+Une correction de distorsion peut ramener les bords vers le centre.
+IPR agrandit alors l’image pour remplir le cadre, sauf si le profil d’Adobe
+désactive cet agrandissement. Vérifier le cadre et les bords après activation.
+
+Lorsqu’une version plus récente du même profil est disponible, par
+exemple une version \emph{v2}, IPR la sélectionne automatiquement.
+Si une photo enregistrée utilisait l’ancienne version, le panneau
+\emph{Développement RAW / Profil} annonce le remplacement et le changement
+possible de cadrage. La règle s’applique aussi aux exports par lot et aux
+étapes d’historique restaurées. Vérifier le cadrage, les masques et les
+retouches locales avant d’exporter.
+
+Si le fichier du profil enregistré a disparu ou a changé, suivre
+le message du panneau RAW et utiliser \emph{Rechercher le profil de l’objectif}
+pour appliquer de nouveau les corrections.
 
 \section{Comparer correctement}
 Observer les lignes droites proches des bords, la luminosité des coins et

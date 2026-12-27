@@ -7,15 +7,6 @@
 #include <cmath>
 
 namespace ObjectSelection {
-namespace {
-
-QString text(const char *message)
-{
-    return QCoreApplication::translate("ObjectSelection", message);
-}
-
-} // namespace
-
 ipr::neural::RgbImage canvasView(const ColorPipeline::WorkingImage &source, const Geometry::Settings &frame,
                                  int longSide, const std::function<bool()> &cancelled)
 {
@@ -69,17 +60,17 @@ Analysis analyse(const ColorPipeline::WorkingImage &source, const Geometry::Sett
 {
     const auto stopped = [&] { return cancelled && cancelled(); };
     if (!segmenter)
-        return {nullptr, nullptr, text("Le modèle de détection n'est pas disponible.")};
+        return {nullptr, nullptr, QCoreApplication::translate("ObjectSelection", "Le modèle de détection n'est pas disponible.")};
     const auto view = canvasView(source, frame, ViewLongSide, cancelled);
     if (stopped())
         return {};
     if (view.values.empty())
-        return {nullptr, nullptr, text("Impossible de préparer l'image pour la détection.")};
+        return {nullptr, nullptr, QCoreApplication::translate("ObjectSelection", "Impossible de préparer l'image pour la détection.")};
     const auto result = segmenter->analyse(view, stopped);
     if (result.status == ipr::neural::SegmentationStatus::Cancelled || stopped())
         return {};
     if (!result)
-        return {nullptr, nullptr, text("Le modèle de détection n'a pas pu analyser l'image : %1")
+        return {nullptr, nullptr, QCoreApplication::translate("ObjectSelection", "Le modèle de détection n'a pas pu analyser l'image : %1")
                                       .arg(QString::fromStdString(result.error))};
     return {segmenter, result.embedding, {}};
 }
@@ -130,17 +121,17 @@ std::shared_ptr<const ipr::Image> select(ipr::neural::ObjectSegmenter &segmenter
         return std::shared_ptr<const ipr::Image>();
     };
     if (clicks.empty() || embedding.width == 0 || embedding.height == 0)
-        return fail(text("Cliquez sur l'objet à choisir."));
+        return fail(QCoreApplication::translate("ObjectSelection", "Cliquez sur l'objet à choisir."));
     ipr::neural::SegmentationRequest request;
     for (const auto &click : clicks) {
         if (!std::isfinite(click.point.x) || !std::isfinite(click.point.y))
-            return fail(text("Clic hors de l'image."));
+            return fail(QCoreApplication::translate("ObjectSelection", "Clic hors de l'image."));
         request.clicks.push_back({std::clamp(click.point.x, 0.0f, 1.0f), std::clamp(click.point.y, 0.0f, 1.0f),
                                   click.positive});
     }
     const auto answer = segmenter.segment(embedding, request);
     if (!answer || answer.chosen >= answer.candidates.size())
-        return fail(text("Le modèle de détection n'a pas répondu : %1").arg(QString::fromStdString(answer.error)));
+        return fail(QCoreApplication::translate("ObjectSelection", "Le modèle de détection n'a pas répondu : %1").arg(QString::fromStdString(answer.error)));
     // The answers' masks, each made once and only when it is looked at.
     std::vector<std::vector<std::uint8_t>> masks(answer.candidates.size());
     const auto maskOf = [&](std::size_t i) -> const std::vector<std::uint8_t> & {
@@ -155,7 +146,7 @@ std::shared_ptr<const ipr::Image> select(ipr::neural::ObjectSegmenter &segmenter
         return agrees(maskOf(i), embedding.width, embedding.height, clicks);
     });
     if (!kept)
-        return fail(text("Aucune proposition ne respecte tous vos clics : déplacez ou retirez un clic, ou peignez la zone."));
+        return fail(QCoreApplication::translate("ObjectSelection", "Aucune proposition ne respecte tous vos clics : déplacez ou retirez un clic, ou peignez la zone."));
     const auto &values = maskOf(*kept);
     auto mask = ipr::Image::create(ipr::Size(int(embedding.width), int(embedding.height)), ipr::Depth::U8, 1);
     for (std::size_t y = 0; y < embedding.height; ++y)

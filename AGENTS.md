@@ -7,6 +7,14 @@
 - Cette règle ne demande pas de traduire la documentation ni de réécrire
   l’historique Git publié. Les noms des branches restent en anglais.
 
+## Chemins des exécutables — règle du 24 décembre 2026
+
+- Quand un agent indique à l’utilisateur un exécutable à lancer (`appIPR.exe`,
+  installateur, outil, script), donner son chemin complet et absolu, depuis la
+  lettre du lecteur, par exemple
+  `C:\Users\…\IPR\.worktrees\patch_release\build\packages\IPR-…\bin\appIPR.exe`.
+  Pas de chemin relatif au dépôt ou au worktree, ni de nom de fichier seul.
+
 ## Prototypage, versionnage et absence de legacy — règles du 11 octobre et du 2 novembre 2026
 
 - Le projet est en **bêta** depuis le 2 novembre 2026, sur décision de
@@ -39,6 +47,11 @@
   cette validation ne vaut pas pour tous les boîtiers du marché. `Y` représente
   la version mineure et `X` la version de patch. Ne pas déclarer une version
   stable avant satisfaction de ce critère et validation de l'utilisateur.
+- Après la v1 (Canon), chaque **marque de boîtiers** ajoutée et validée monte la
+  version majeure (`v2`, `v3`, etc.), sur décision de l'utilisateur du
+  20 décembre 2026. Les boîtiers d'une marque déjà couverte et les autres
+  améliorations montent la mineure. L'ordre des marques figure dans la
+  [feuille de route](docs/architecture/roadmap-stable.md).
 
 ## Génération des images de tests — règle du 11 octobre 2026
 

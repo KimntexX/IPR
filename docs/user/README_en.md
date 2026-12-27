@@ -1,4 +1,4 @@
-<!-- translation-source: docs/user/README.md; sha256: 2f65af92d3f1329de1571261239a1dbf728813104bac71bcd20de2258ac7a2f9 -->
+<!-- translation-source: docs/user/README.md; sha256: 37be47752ee4468e8cef6176aa31b44486a7c385a0d35b79620f1c29acf02071 -->
 *[Français](README.md) | [English](README_en.md)*
 
 # IPR user guide
@@ -11,14 +11,22 @@ of the [technical documentation](../technical/latex/README_en.md).
 **Source-checked state on 31 October 2026:** copy/paste, manual saving and
 `Ctrl+click` are connected in `dev`, as are batch application and export.
 Physical duplication with `Ctrl+D` remains unavailable in this reference;
-`Ctrl+S` works, as do `Ctrl+Z`, `Ctrl+Shift+Z` and `Ctrl+Y` for the history. Noise has a master control and advanced controls, with an
-experimental signed-RAW checkbox. This review is not a new photographic
-validation. See the [UI status](../architecture/suivi-raccordements-ihm.md)
+`Ctrl+S` works, as do `Ctrl+Z`, `Ctrl+Shift+Z` and `Ctrl+Y` for the history.
+Noise has a master control and advanced controls. This review is not a new
+photographic validation.
+
+**Additions up to 10 December 2026:** the signed-RAW checkbox is gone, IPR
+chooses the development by itself (Noise chapter); holding the click on an
+adjustment's name shows the photo without it (keyboard reference);
+**Edit → Drives** sends photos to a drive (Export chapter).
+On 11 December 2026, an **Installing IPR** chapter opens the book: Windows,
+Linux (Flatpak, AppImage, archive) and experimental macOS. See the [UI status](../architecture/suivi-raccordements-ihm.md)
 and [beta roadmap](../architecture/roadmap-beta.md).
 
 - [French LaTeX root](latex/ipr-livre-utilisateur.tex).
 - [English LaTeX root](latex/ipr-livre-utilisateur_en.tex).
 - [Chapters by family](latex/chapters/).
+- [Sending photos to drive-photo](envoi-drive-photo_en.md).
 - Build from the worktree root:
   `powershell -ExecutionPolicy Bypass -File docs/user/latex/compile.ps1`.
   This builds both languages; use `-Language fr` or `en` for one.
@@ -57,7 +65,7 @@ Extended-hover tooltips are reserved for beta.
 
 An exposed function is not a function validated on every camera. Limits and
 connections remain tracked in [UI follow-up](../architecture/suivi-raccordements-ihm.md)
-and the [validation matrix](https://github.com/KimntexX/IPR/blob/2ad7986d97f36341e0c610c692e4674c3bf23eab/docs/validation/matrice-validation.md).
+and the [validation matrix](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/matrice-validation.md).
 Update the relevant chapter and keyboard appendix with every user-facing
 change. Do not invent shortcuts from other applications.
 

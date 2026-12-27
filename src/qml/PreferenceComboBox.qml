@@ -8,6 +8,7 @@ Basic.ComboBox {
     rightPadding: 26
     contentItem: Text {
         text: control.displayText
+        textFormat: Text.PlainText
         font: control.font
         color: control.palette.text
         opacity: control.enabled ? 1 : 0.45
@@ -35,6 +36,7 @@ Basic.ComboBox {
         highlighted: control.highlightedIndex === index
         contentItem: Text {
             text: entry.text
+            textFormat: Text.PlainText
             font: control.font
             color: control.palette.text
             verticalAlignment: Text.AlignVCenter

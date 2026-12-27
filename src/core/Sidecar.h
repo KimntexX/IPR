@@ -21,7 +21,8 @@ namespace Sidecar {
 // raster correction masks) and 15 added model masks: every field is read by name, so 16
 // reads all of them and writes their union. 17 lets a retouch take its zone from an object
 // mask (B6): a reader of 16 would drop that zone, so it must not rewrite such a file.
-inline constexpr int FormatVersion = 17;
+// 18 adds the photo's signature, which a reader of 17 would drop in the same way.
+inline constexpr int FormatVersion = 18;
 
 // Where a sidecar stands against this IPR.
 enum class Format { Current, Older, Newer };
@@ -36,8 +37,12 @@ struct Document
 };
 
 QString path(const QString &fileName);
-// No document when the sidecar is absent, damaged or tied to another state of the photo.
+// No document when the sidecar is absent, damaged or tied to another state of the photo: another
+// size, or another date for a file that is not a camera's raw. A shift of the clock is no other state.
 std::optional<Document> read(const QString &fileName);
+// Only the user metadata (stars, colour label, flag) of the same sidecar, without its settings and
+// history: cheap enough to read for every photo of a folder.
+std::optional<EditRecipe::UserImageMetadata> readMetadata(const QString &fileName);
 // False when writing fails or when the existing sidecar has a newer format.
 bool write(const QString &fileName, const Document &document);
 }

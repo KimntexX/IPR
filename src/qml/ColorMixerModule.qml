@@ -88,7 +88,7 @@ ColumnLayout {
                     hoverEnabled: true
                     focusPolicy: Qt.StrongFocus
                     Accessible.name: root.bandNames[index]
-                    ToolTip.visible: hovered
+                    HelpTip { text: parent.ToolTip.text }
                     ToolTip.text: root.bandNames[index]
                     onClicked: root.selectBand(index)
 
@@ -129,7 +129,7 @@ ColumnLayout {
             hoverEnabled: true
             enabled: root.editor.hasImage
             Accessible.name: qsTr("Réinitialiser la bande")
-            ToolTip.visible: hovered
+            HelpTip { text: parent.ToolTip.text }
             ToolTip.text: qsTr("Réinitialiser la bande %1").arg(root.bandNames[root.band])
             onClicked: {
                 root.editor.setColorMixer(root.band, 0, 0, 0)
@@ -144,6 +144,7 @@ ColumnLayout {
     }
 
     AdjustmentControl {
+        helpText: qsTr("Déplace la teinte des pixels de la famille de couleurs sélectionnée.")
         id: hueControl
         trackColors: root.track(0)
         Layout.fillWidth: true
@@ -156,6 +157,7 @@ ColumnLayout {
     }
 
     AdjustmentControl {
+        helpText: qsTr("Ajuste l’intensité de la famille de couleurs sélectionnée.")
         id: saturationControl
         trackColors: root.track(1)
         Layout.fillWidth: true
@@ -168,6 +170,7 @@ ColumnLayout {
     }
 
     AdjustmentControl {
+        helpText: qsTr("Éclaircit ou assombrit la famille de couleurs sélectionnée.")
         id: luminanceControl
         trackColors: root.track(2)
         Layout.fillWidth: true

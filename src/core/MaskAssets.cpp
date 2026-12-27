@@ -40,7 +40,7 @@ QString folder(const QString &photo)
 QString store(const QString &photo, const ipr::Image &mask, QString *error)
 {
     if (photo.isEmpty() || mask.empty() || mask.depth() != ipr::Depth::U8 || mask.channels() != 1) {
-        fail(error, QStringLiteral("A photo and a mask of one 8-bit channel are required"));
+        fail(error, QStringLiteral("A photo and a mask of one 8-bit channel are required")); // i18n: ignore
         return {};
     }
     QImage grey(mask.width(), mask.height(), QImage::Format_Grayscale8);

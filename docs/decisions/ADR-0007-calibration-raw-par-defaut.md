@@ -56,4 +56,4 @@ Ce constat ne remplace pas les décisions et conditions historiques ci-dessus.
 
 - [Architecture du moteur RAW/profils](../camera-profile-engine.md).
 - [ADR-0002 — Pipeline linéaire et calibration](ADR-0002-pipeline-lineaire-et-calibration.md).
-- [Rapport évolutif, §39](https://github.com/KimntexX/IPR/blob/2ad7986d97f36341e0c610c692e4674c3bf23eab/docs/validation/analyses/analyse-base-colorimetrique.md#39-réexports-investigation-de-lactivation-et-étude-hl--15-octobre-2026).
+- [Rapport évolutif, §39](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/analyses/analyse-base-colorimetrique.md#39-réexports-investigation-de-lactivation-et-étude-hl--15-octobre-2026).

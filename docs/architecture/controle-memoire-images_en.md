@@ -4,7 +4,7 @@
 # Memory control and navigation
 
 Decision: [ADR-0015](../decisions/ADR-0015-controle-memoire-et-prechargement.md).
-Measurements/limits: [single report](https://github.com/KimntexX/IPR/blob/2ad7986d97f36341e0c610c692e4674c3bf23eab/docs/validation/analyses/analyse-performance-ouverture.md).
+Measurements/limits: [single report](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/analyses/analyse-performance-ouverture.md).
 
 ```mermaid
 flowchart LR

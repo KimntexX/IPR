@@ -1,8 +1,21 @@
 # Public payloads never copy local profiles or audited calibration files.
 if(IPR_DEPLOY_MODE STREQUAL "standalone")
     if(WIN32)
+        # Leave out what IPR never loads: the PDF image plugin (with Qt PDF) and the QML
+        # debugger plugins (with Qt Quick 3D's profiler); licenses/README.md lists the rest.
         qt_generate_deploy_qml_app_script(TARGET appIPR OUTPUT_SCRIPT ipr_deploy
-            DEPLOY_TOOL_OPTIONS --include-plugins qoffscreen)
+            DEPLOY_TOOL_OPTIONS --include-plugins qoffscreen --exclude-plugins qpdf
+                                --skip-plugin-types qmltooling --no-compiler-runtime)
+        # Windows does not ship the Visual C++ runtime that IPR, Qt and ONNX Runtime import:
+        # its DLLs go beside appIPR.exe (app-local), from the compiler's own redistributable
+        # folder, so that the archive starts without an installer. scripts/ci.py checks it.
+        if(MSVC)
+            set(CMAKE_INSTALL_SYSTEM_RUNTIME_DESTINATION "${CMAKE_INSTALL_BINDIR}")
+            include(InstallRequiredSystemLibraries)
+            if(NOT CMAKE_INSTALL_SYSTEM_RUNTIME_LIBS)
+                message(FATAL_ERROR "The Visual C++ redistributable DLLs were not found for the standalone package")
+            endif()
+        endif()
     elseif(NOT APPLE)
         # The generator ships with the development archives only.
         set(ipr_deploy_tools "")
@@ -34,24 +47,3 @@ if(IPR_DEPLOY_MODE STREQUAL "standalone")
     # macOS is deployed once by scripts/ci.py, with the generator (when built)
     # and the QML sources included, then its bundle is checked and signed.
 endif()
-
-set(CPACK_PACKAGE_NAME "ipr")
-set(CPACK_PACKAGE_VENDOR "IPR contributors")
-set(CPACK_PACKAGE_DESCRIPTION_SUMMARY "IPR photographic RAW editor")
-set(CPACK_PACKAGE_VERSION "${PROJECT_VERSION}")
-set(CPACK_PACKAGE_CONTACT "https://github.com/KimntexX/IPR/issues")
-set(CPACK_DEBIAN_PACKAGE_MAINTAINER "IPR contributors")
-set(CPACK_DEBIAN_PACKAGE_SHLIBDEPS ON)
-set(CPACK_DEBIAN_PACKAGE_DEPENDS "qml6-module-qtcore, qml6-module-qtquick, qml6-module-qtquick-controls, qml6-module-qtquick-layouts, qml6-module-qtquick-dialogs, qml6-module-qtqml-workerscript, qml6-module-qtquick-window, qml6-module-qtquick-templates, qt6-image-formats-plugins")
-set(CPACK_RPM_PACKAGE_AUTOREQ ON)
-set(CPACK_RPM_PACKAGE_REQUIRES "qt6-qtdeclarative, qt6-qtimageformats")
-string(REPLACE "-" "~" CPACK_DEBIAN_PACKAGE_VERSION "${IPR_RELEASE_LABEL}")
-if(IPR_RELEASE_LABEL MATCHES "alpha")
-    set(CPACK_RPM_PACKAGE_RELEASE "0.alpha")
-elseif(IPR_RELEASE_LABEL MATCHES "beta")
-    set(CPACK_RPM_PACKAGE_RELEASE "0.beta")
-else()
-    set(CPACK_RPM_PACKAGE_RELEASE "1")
-endif()
-set(CPACK_PACKAGING_INSTALL_PREFIX "/usr")
-include(CPack)

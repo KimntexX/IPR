@@ -2,8 +2,8 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 
-// The Geometry tab: every value goes through the engine (ImageEditor::setGeometryValue
-// and its neighbours), which bounds it and answers through editor.geometry.
+// The Geometry tab: every value goes through the engine (GeometryControls::setValue
+// and its neighbours), which bounds it and answers through its values.
 Item {
     id: root
     objectName: "geometryPanel"
@@ -19,7 +19,8 @@ Item {
         || offsetXControl.pressed || offsetYControl.pressed
     readonly property bool showGrid: gridCheck.checked || transforming
     property bool syncing: false
-    readonly property var values: editor.geometry
+    readonly property var controls: editor.geometryControls
+    readonly property var values: controls.values
     readonly property var ratios: [
         { label: qsTr("Libre"), value: 0 },
         { label: qsTr("Original"), value: -1 },
@@ -64,19 +65,19 @@ Item {
 
     function sendCrop() {
         if (!syncing)
-            editor.setGeometryCrop(cropXControl.value / 100, cropYControl.value / 100,
-                                   cropWidthControl.value / 100, cropHeightControl.value / 100)
+            controls.setCrop(cropXControl.value / 100, cropYControl.value / 100,
+                             cropWidthControl.value / 100, cropHeightControl.value / 100)
     }
 
     function sendValue(name, value) {
         if (!syncing)
-            editor.setGeometryValue(name, value)
+            controls.setValue(name, value)
     }
 
     Component.onCompleted: reload()
     Connections {
-        target: root.editor
-        function onGeometryChanged() { root.reload() }
+        target: root.controls
+        function onChanged() { root.reload() }
     }
 
     // A titled group, always open: the panel shows whole, without folding.
@@ -136,29 +137,32 @@ Item {
                 title: qsTr("Orientation")
 
                 PreferenceButton {
+                    HelpTip { text: qsTr("Tourne la photo d’un quart de tour dans le sens horaire.") }
                     objectName: "geometryTurnButton"
                     text: qsTr("Pivoter de 90° à droite")
                     Layout.fillWidth: true
                     enabled: root.editor.hasImage
-                    onClicked: root.editor.turnGeometry()
+                    onClicked: root.controls.turn()
                 }
                 RowLayout {
                     Layout.fillWidth: true
                     PreferenceButton {
+                        HelpTip { text: qsTr("Intervertit la gauche et la droite de la photo.") }
                         objectName: "geometryMirrorHorizontalButton"
                         text: qsTr("Miroir horizontal")
                         Layout.fillWidth: true
                         Layout.preferredWidth: 1
                         enabled: root.editor.hasImage
-                        onClicked: root.editor.mirrorGeometry(true)
+                        onClicked: root.controls.mirror(true)
                     }
                     PreferenceButton {
+                        HelpTip { text: qsTr("Intervertit le haut et le bas de la photo.") }
                         objectName: "geometryMirrorVerticalButton"
                         text: qsTr("Miroir vertical")
                         Layout.fillWidth: true
                         Layout.preferredWidth: 1
                         enabled: root.editor.hasImage
-                        onClicked: root.editor.mirrorGeometry(false)
+                        onClicked: root.controls.mirror(false)
                     }
                 }
             }
@@ -173,34 +177,31 @@ Item {
                         objectName: "geometryStraightenLevelButton"
                         text: qsTr("Niveau")
                         ToolTip.text: qsTr("Une rotation, d'après l'horizon ou les lignes de la photo.")
-                        ToolTip.visible: hovered
-                        ToolTip.delay: 500
+                        HelpTip { text: parent.ToolTip.text }
                         Layout.fillWidth: true
                         Layout.preferredWidth: 1
                         enabled: root.editor.hasImage
-                        onClicked: root.editor.proposeStraightening("level")
+                        onClicked: root.controls.proposeStraightening("level")
                     }
                     PreferenceButton {
                         objectName: "geometryStraightenVerticalButton"
                         text: qsTr("Verticales")
                         ToolTip.text: qsTr("Et les verticales rendues parallèles, si la photo en a assez.")
-                        ToolTip.visible: hovered
-                        ToolTip.delay: 500
+                        HelpTip { text: parent.ToolTip.text }
                         Layout.fillWidth: true
                         Layout.preferredWidth: 1
                         enabled: root.editor.hasImage
-                        onClicked: root.editor.proposeStraightening("vertical")
+                        onClicked: root.controls.proposeStraightening("vertical")
                     }
                     PreferenceButton {
                         objectName: "geometryStraightenFullButton"
                         text: qsTr("Complet")
                         ToolTip.text: qsTr("Et les horizontales aussi.")
-                        ToolTip.visible: hovered
-                        ToolTip.delay: 500
+                        HelpTip { text: parent.ToolTip.text }
                         Layout.fillWidth: true
                         Layout.preferredWidth: 1
                         enabled: root.editor.hasImage
-                        onClicked: root.editor.proposeStraightening("full")
+                        onClicked: root.controls.proposeStraightening("full")
                     }
                 }
             }
@@ -216,44 +217,48 @@ Item {
                         color: root.secondaryTextColor
                     }
                     PreferenceComboBox {
+                        HelpTip { text: qsTr("Fixe le rapport largeur sur hauteur du cadre de recadrage.") }
                         id: ratioSelector
                         objectName: "geometryRatioSelector"
                         Layout.fillWidth: true
                         enabled: root.editor.hasImage
                         model: root.ratios
                         textRole: "label"
-                        onActivated: (index) => root.editor.setGeometryCropRatio(
+                        onActivated: (index) => root.controls.setCropRatio(
                             root.ratios[index].value < 0 ? root.originalRatio() : root.ratios[index].value)
                     }
                 }
                 AdjustmentControl {
+                    helpText: qsTr("Déplace le bord gauche du cadre par rapport à la largeur de la photo.")
                     id: cropXControl
                     textColor: root.textColor
                     secondaryTextColor: root.secondaryTextColor
                     label: qsTr("Gauche (%)")
-                    valueText: value.toFixed(1)
+                    valueText: Number(value).toLocaleString(Qt.locale(), "f", 1)
                     maximumValue: 100
                     increment: 0.1
                     adjustmentEnabled: root.editor.hasImage
                     onValueEdited: root.sendCrop()
                 }
                 AdjustmentControl {
+                    helpText: qsTr("Déplace le bord supérieur du cadre par rapport à la hauteur de la photo.")
                     id: cropYControl
                     textColor: root.textColor
                     secondaryTextColor: root.secondaryTextColor
                     label: qsTr("Haut (%)")
-                    valueText: value.toFixed(1)
+                    valueText: Number(value).toLocaleString(Qt.locale(), "f", 1)
                     maximumValue: 100
                     increment: 0.1
                     adjustmentEnabled: root.editor.hasImage
                     onValueEdited: root.sendCrop()
                 }
                 AdjustmentControl {
+                    helpText: qsTr("Ajuste la largeur du cadre de recadrage.")
                     id: cropWidthControl
                     textColor: root.textColor
                     secondaryTextColor: root.secondaryTextColor
                     label: qsTr("Largeur (%)")
-                    valueText: value.toFixed(1)
+                    valueText: Number(value).toLocaleString(Qt.locale(), "f", 1)
                     minimumValue: 0.1
                     maximumValue: 100
                     resetValue: 100
@@ -262,11 +267,12 @@ Item {
                     onValueEdited: root.sendCrop()
                 }
                 AdjustmentControl {
+                    helpText: qsTr("Ajuste la hauteur du cadre de recadrage.")
                     id: cropHeightControl
                     textColor: root.textColor
                     secondaryTextColor: root.secondaryTextColor
                     label: qsTr("Hauteur (%)")
-                    valueText: value.toFixed(1)
+                    valueText: Number(value).toLocaleString(Qt.locale(), "f", 1)
                     minimumValue: 0.1
                     maximumValue: 100
                     resetValue: 100
@@ -281,13 +287,14 @@ Item {
                         .arg(Math.round(root.values.canvasHeight * root.values.cropHeight))
                 }
                 PreferenceCheckBox {
+                    HelpTip { text: qsTr("Limite le recadrage à la surface couverte par la photo.") }
                     id: constrainCheck
                     objectName: "geometryConstrainCheck"
                     text: qsTr("Contraindre à l'image")
                     textColor: root.textColor
                     Layout.fillWidth: true
                     enabled: root.editor.hasImage
-                    onToggled: root.editor.setGeometryConstrain(checked)
+                    onToggled: root.controls.setConstrain(checked)
                 }
                 SectionNote {
                     objectName: "geometryEmptyZonesNote"
@@ -295,11 +302,12 @@ Item {
                     text: qsTr("L'image ne couvre pas tout le cadre : ces zones restent vides, transparentes en PNG et TIFF, noires en JPEG et DNG. Recadrez ou contraignez pour les retirer.")
                 }
                 PreferenceButton {
+                    HelpTip { text: qsTr("Rétablit les réglages de recadrage.") }
                     objectName: "geometryResetCropButton"
                     text: qsTr("Réinitialiser le recadrage")
                     Layout.fillWidth: true
                     enabled: root.editor.hasImage && root.values.hasCrop === true
-                    onClicked: root.editor.resetGeometryCrop()
+                    onClicked: root.controls.resetCrop()
                 }
             }
 
@@ -308,11 +316,12 @@ Item {
                 title: qsTr("Transformation")
 
                 AdjustmentControl {
+                    helpText: qsTr("Redresse une ligne inclinée, comme un horizon.")
                     id: rotationControl
                     textColor: root.textColor
                     secondaryTextColor: root.secondaryTextColor
                     label: qsTr("Rotation")
-                    valueText: value.toFixed(1) + "°"
+                    valueText: Number(value).toLocaleString(Qt.locale(), "f", 1) + "°"
                     minimumValue: -45
                     maximumValue: 45
                     increment: 0.1
@@ -320,6 +329,7 @@ Item {
                     onValueEdited: root.sendValue("rotation", value)
                 }
                 AdjustmentControl {
+                    helpText: qsTr("Ajuste la perspective verticale, par exemple pour redresser un bâtiment.")
                     id: verticalControl
                     textColor: root.textColor
                     secondaryTextColor: root.secondaryTextColor
@@ -331,6 +341,7 @@ Item {
                     onValueEdited: root.sendValue("vertical", value)
                 }
                 AdjustmentControl {
+                    helpText: qsTr("Ajuste la perspective horizontale pour redresser un sujet pris de côté.")
                     id: horizontalControl
                     textColor: root.textColor
                     secondaryTextColor: root.secondaryTextColor
@@ -342,6 +353,7 @@ Item {
                     onValueEdited: root.sendValue("horizontal", value)
                 }
                 AdjustmentControl {
+                    helpText: qsTr("Élargit ou resserre la photo pour ajuster les proportions.")
                     id: aspectControl
                     textColor: root.textColor
                     secondaryTextColor: root.secondaryTextColor
@@ -353,6 +365,7 @@ Item {
                     onValueEdited: root.sendValue("aspect", value)
                 }
                 AdjustmentControl {
+                    helpText: qsTr("Agrandit ou réduit la photo dans le cadre.")
                     id: scaleControl
                     textColor: root.textColor
                     secondaryTextColor: root.secondaryTextColor
@@ -365,6 +378,7 @@ Item {
                     onValueEdited: root.sendValue("scale", value)
                 }
                 AdjustmentControl {
+                    helpText: qsTr("Déplace la photo horizontalement dans le cadre.")
                     id: offsetXControl
                     textColor: root.textColor
                     secondaryTextColor: root.secondaryTextColor
@@ -376,6 +390,7 @@ Item {
                     onValueEdited: root.sendValue("offsetX", value)
                 }
                 AdjustmentControl {
+                    helpText: qsTr("Déplace la photo verticalement dans le cadre.")
                     id: offsetYControl
                     textColor: root.textColor
                     secondaryTextColor: root.secondaryTextColor
@@ -387,6 +402,7 @@ Item {
                     onValueEdited: root.sendValue("offsetY", value)
                 }
                 PreferenceCheckBox {
+                    HelpTip { text: qsTr("Garde les repères de la grille visibles pour aligner les lignes de la photo.") }
                     id: gridCheck
                     objectName: "geometryGridCheck"
                     text: qsTr("Toujours afficher la grille")
@@ -396,11 +412,12 @@ Item {
             }
 
             PreferenceButton {
+                HelpTip { text: qsTr("Rétablit l’orientation, la perspective et le recadrage de départ.") }
                 objectName: "geometryResetButton"
                 text: qsTr("Réinitialiser la géométrie")
                 Layout.fillWidth: true
                 enabled: root.editor.hasImage && root.values.identity === false
-                onClicked: root.editor.resetGeometry()
+                onClicked: root.controls.reset()
             }
         }
     }

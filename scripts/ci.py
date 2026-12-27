@@ -8,6 +8,7 @@ import platform
 import plistlib
 import re
 import shutil
+import struct
 import subprocess
 import sys
 import tarfile
@@ -73,6 +74,17 @@ def digest(path):
     return h.hexdigest()
 
 
+def write_checksum(path, exclusive=False):
+    """Writes PATH.sha256 as sha256sum writes it, with a LF on every platform, and returns its path.
+
+    exclusive: never replace an existing file."""
+    path = Path(path)
+    checksum = path.with_name(path.name + '.sha256')
+    with checksum.open('x' if exclusive else 'w', encoding='ascii', newline='\n') as stream:
+        stream.write(digest(path) + '  ' + path.name + '\n')
+    return checksum
+
+
 def release_version(label):
     match = VERSION.fullmatch(label)
     if not match:
@@ -109,6 +121,13 @@ def runtime_environment(qt_root=None, runtime_dirs=()):
     return env
 
 
+def check_smoke_output(output):
+    """Refuses a start whose output reports a QML or runtime error, else prints it."""
+    if re.search(r'failed to load|is not installed|Type .* unavailable|ReferenceError|Error:', output, re.I):
+        raise RuntimeError('QML/runtime smoke errors: ' + output)
+    print(output, flush=True)
+
+
 def smoke(stage, mode, env):
     if platform.system() == 'Darwin':
         binary = stage / 'appIPR.app/Contents/MacOS/appIPR'
@@ -134,21 +153,122 @@ def smoke(stage, mode, env):
     except subprocess.CalledProcessError as error:
         raise RuntimeError(f'Package startup failed (exit {error.returncode}): '
                            + (error.stdout or '') + (error.stderr or '')) from error
-    output = completed.stdout + completed.stderr
-    if re.search(r'failed to load|is not installed|Type .* unavailable|ReferenceError|Error:', output, re.I):
-        raise RuntimeError('QML/runtime smoke errors: ' + output)
-    print(output, flush=True)
+    check_smoke_output(completed.stdout + completed.stderr)
     return {'startup': 'passed', 'platform': 'offscreen', 'cwd': 'outside repository',
             'developer_search_paths_removed': mode == 'standalone',
             'scope': 'QML startup only, not hardware/GPU/RAW/clean-machine certification'}
 
 
+def own_profile(path):
+    """One of IPR's own base styles, as the repository holds it (scripts/build_ipr_profiles.py)."""
+    source = ROOT / 'profiles/dcp' / path.name
+    return ' IPR ' in path.name and source.is_file() and source.read_bytes() == path.read_bytes()
+
+
 def assert_public(stage):
-    private = [str(p) for p in stage.rglob('*') if p.suffix.lower() in ('.dcp', '.lcp', '.cr2', '.cr3')]
+    private = [str(p) for p in stage.rglob('*') if p.suffix.lower() in ('.dcp', '.lcp', '.cr2', '.cr3') and not own_profile(p)]
     audited = ROOT / 'config/raw-normalization.json'
     private += [str(p) for p in stage.rglob('raw-normalization.json')
                 if not audited.is_file() or p.read_bytes() != audited.read_bytes()]
     if private: raise ValueError('Private profiles/calibration in public package: ' + ', '.join(private))
+
+
+def pe_imports(path):
+    """The DLL names a Windows binary imports, delay-loaded ones included, in lower case;
+    empty for a file that is not a PE image."""
+    data = Path(path).read_bytes()
+    if len(data) < 0x40 or data[:2] != b'MZ': return []
+    header = struct.unpack_from('<I', data, 0x3c)[0]
+    if data[header:header + 4] != b'PE\0\0': return []
+    sections, optional_size = struct.unpack_from('<H', data, header + 6)[0], struct.unpack_from('<H', data, header + 20)[0]
+    optional = header + 24
+    directories = optional + (112 if struct.unpack_from('<H', data, optional)[0] == 0x20b else 96)
+    table = optional + optional_size
+    spans = [struct.unpack_from('<IIII', data, table + 40 * i + 8) for i in range(sections)]
+
+    def offset(rva):
+        for size, address, _, raw in spans:
+            if address <= rva < address + max(size, 1): return rva - address + raw
+        raise ValueError(f'{Path(path).name}: import table outside its sections')
+
+    names = []
+    for index, name_field, step in ((1, 12, 20), (13, 4, 32)):   # imports, delay-load imports
+        rva = struct.unpack_from('<I', data, directories + 8 * index)[0]
+        if not rva: continue
+        entry = offset(rva)
+        while name_rva := struct.unpack_from('<I', data, entry + name_field)[0]:
+            start = offset(name_rva)
+            names.append(data[start:data.index(b'\0', start)].decode('ascii').lower())
+            entry += step
+    return names
+
+
+# The Visual C++ runtime: not part of Windows, so a standalone package carries what it imports.
+VC_RUNTIME = re.compile(r'^(msvcp140[a-z0-9_]*|vcruntime140[a-z0-9_]*|concrt140|vccorlib140|vcomp140)\.dll$')
+DEBUG_RUNTIME = re.compile(r'^(msvcp140d[a-z0-9_]*|vcruntime140[a-z0-9_]*d|vcruntime140d[a-z0-9_]*|ucrtbased|concrt140d|vcomp140d)\.dll$')
+
+
+def assert_windows_runtime(stage):
+    """Every Visual C++ runtime DLL a shipped binary imports sits in bin/, beside appIPR.exe,
+    where the loader looks first; a debug runtime, which may not be redistributed, is refused."""
+    bin_dir = stage / 'bin'
+    shipped = {p.name.lower() for p in bin_dir.glob('*.dll')}
+    missing, debug = set(), set()
+    for binary in sorted(p for p in stage.rglob('*') if p.suffix.lower() in ('.exe', '.dll')):
+        for name in pe_imports(binary):
+            if DEBUG_RUNTIME.match(name): debug.add(f'{binary.name} -> {name}')
+            elif VC_RUNTIME.match(name) and name not in shipped: missing.add(f'{binary.name} -> {name}')
+    if debug: raise ValueError('Debug Visual C++ runtime imported: ' + ', '.join(sorted(debug)))
+    if missing: raise ValueError('Visual C++ runtime missing from bin/: ' + ', '.join(sorted(missing)))
+
+
+def shipped_name(name):
+    """A file name without its folder, case or shared-library version: Qt6Core.dll and
+    libQt6Core.so.6.8.3 compare as the package and the SBOM write them."""
+    base = Path(name).name.lower()
+    return base[:base.index('.so') + 3] if '.so.' in base else base
+
+
+# Documents with no file of their own, holding the attributions of another repository's files.
+QT_COMPANION_SBOM = {'qtpdf': ('qtwebengine-chromium-pdf',)}
+
+
+def qt_notices(stage, sbom, destination):
+    """Copy the SPDX documents of the Qt repositories whose files the package ships, with a
+    readable list of their components, licences and copyrights. Returns the copied documents."""
+    if not sbom.is_dir(): return []
+    # Libraries and plugins only: qmldir and other shared names would match unrelated modules.
+    shipped = {shipped_name(p.name) for p in stage.rglob('*') if p.is_file()}
+    shipped = {name for name in shipped if name.endswith(('.dll', '.so', '.dylib'))}
+    documents = {}
+    for path in sorted(sbom.glob('*.spdx.json')):
+        document = json.loads(path.read_text(encoding='utf8'))
+        documents[path.name.rsplit('-', 1)[0]] = (path, document)
+    chosen = [name for name, (_, document) in documents.items()
+              if any(shipped_name(f.get('fileName', '')) in shipped for f in document.get('files', []))]
+    for name in list(chosen):
+        chosen += [c for c in QT_COMPANION_SBOM.get(name, ()) if c in documents and c not in chosen]
+    if not chosen: return []
+    destination.mkdir(parents=True, exist_ok=True)
+    lines = ['Qt components shipped with IPR, from the SPDX documents (SBOM) of the Qt build.',
+             'Qt itself is used under the LGPL-3.0 option (LGPL-3.0.txt and GPL-3.0.txt beside this folder).',
+             'Licence texts named by their SPDX identifier: https://spdx.org/licenses/', '']
+    for name in chosen:
+        path, document = documents[name]
+        shutil.copy2(path, destination / path.name)
+        lines += ['== ' + document.get('name', name), '']
+        for item in document.get('packages', []):
+            licence = item.get('licenseConcluded') or item.get('licenseDeclared') or 'NOASSERTION'
+            if 'Qt-GPL-exception' in licence: continue  # moc, rcc and the other build tools
+            lines += [item.get('name', '?') + ' ' + item.get('versionInfo', ''), '  Licence: ' + licence]
+            copyright_text = (item.get('copyrightText') or '').strip()
+            if copyright_text and copyright_text != 'NOASSERTION':
+                lines += ['  ' + line for line in copyright_text.splitlines()]
+            lines.append('')
+        for extracted in document.get('hasExtractedLicensingInfos', []):
+            lines += ['-- ' + extracted.get('licenseId', ''), extracted.get('extractedText', ''), '']
+    (destination / 'THIRD-PARTY-NOTICES.txt').write_text('\n'.join(lines), encoding='utf8', newline='\n')
+    return chosen
 
 
 def platform_name():
@@ -161,10 +281,21 @@ def platform_name():
     return name + '-' + arch
 
 
+def otool_names(flag, binary):
+    """Install names `otool -D` (the binary's id) or `otool -L` (its dependencies) prints,
+    once each. A universal binary gets a header line per architecture, `path (architecture
+    arm64):`, which names the file itself, not a library: headers end with a colon."""
+    names = []
+    for line in subprocess.check_output(['otool', flag, str(binary)], text=True).splitlines():
+        name = line.strip().split(' (', 1)[0]
+        if line.rstrip().endswith(':') or not name or name in names:
+            continue
+        names.append(name)
+    return names
+
+
 def rewrite_homebrew(binary):
-    lines = subprocess.check_output(['otool', '-L', str(binary)], text=True).splitlines()[1:]
-    for line in lines:
-        old = line.strip().split(' (', 1)[0]
+    for old in otool_names('-L', binary):
         new = re.sub(r'/Cellar/([^/]+)/[^/]+/', r'/opt/\1/', old)
         if new != old:
             if not Path(new).exists(): raise ValueError('Missing Homebrew opt dependency: ' + new)
@@ -187,8 +318,7 @@ def macos_dependencies(binaries):
     """Install names the binaries link to (otool -L)."""
     names = set()
     for binary in binaries:
-        lines = subprocess.check_output(['otool', '-L', str(binary)], text=True).splitlines()[1:]
-        names.update(line.strip().split(' (', 1)[0] for line in lines)
+        names.update(otool_names('-L', binary))
     return names
 
 
@@ -206,13 +336,15 @@ def deploy_macos(stage, env):
     # The generator is in development archives only (production: IPR_BUILD_TOOLS=OFF).
     if (bundle / 'Contents/MacOS/iprGenerateTests').is_file():
         extra.append('-executable=appIPR.app/Contents/MacOS/iprGenerateTests')
-    # Libraries reached through @rpath (libwebp's libsharpyuv...) are resolved
-    # in Homebrew's lib folder too, after Qt's, so that they are copied.
+    # Libraries reached through @rpath (libwebp's libsharpyuv...) are looked up in
+    # Qt's lib folder, then in Homebrew's.
     brew = shutil.which('brew')
-    homebrew = ['-libpath=' + subprocess.check_output([brew, '--prefix'], text=True).strip() + '/lib'] if brew else []
+    library_dirs = [qt_root / 'lib']
+    if brew:
+        library_dirs.append(Path(subprocess.check_output([brew, '--prefix'], text=True).strip()) / 'lib')
     completed = run([qt_root / 'bin/macdeployqt', 'appIPR.app', *extra,
                      '-qmldir=' + str(ROOT / 'src/qml'),
-                     '-libpath=' + str(qt_root / 'lib'), *homebrew, '-always-overwrite'],
+                     *('-libpath=' + str(path) for path in library_dirs), '-always-overwrite'],
                     cwd=stage, env=env, capture_output=True, text=True)
     output = completed.stdout + completed.stderr
     print(output, flush=True)
@@ -227,6 +359,7 @@ def deploy_macos(stage, env):
         raise RuntimeError('macdeployqt reported unresolved dependencies: ' + '; '.join(unexplained))
     if drivers.is_dir():
         shutil.rmtree(drivers)
+    bundle_rpath_libraries(bundle, library_dirs)
     relocate_bundled_references(bundle)
     with (bundle / 'Contents/Info.plist').open('rb') as stream:
         executable = plistlib.load(stream)['CFBundleExecutable']
@@ -265,6 +398,35 @@ def bundled_path(path, frameworks):
     return parts[-1] if parts and (frameworks / parts[-1]).is_file() else None
 
 
+def rpath_library(name):
+    """Library a `@rpath/...` install name asks for, relative to Contents/Frameworks."""
+    return name[len('@rpath/'):] if name.startswith('@rpath/') else None
+
+
+def bundle_rpath_libraries(bundle, library_dirs):
+    """Copies into Contents/Frameworks the plain libraries a bundled binary asks for through
+    @rpath and macdeployqt did not deploy (Homebrew's libwebp asks for @rpath/libsharpyuv),
+    then theirs, until the bundle is closed. Frameworks are left to macdeployqt; a library
+    found in none of `library_dirs` is left for assert_macos_portable to refuse."""
+    frameworks = bundle / 'Contents/Frameworks'
+    copied = True
+    while copied:
+        copied = False
+        for binary in list(macho_files(bundle)):
+            for dependency in otool_names('-L', binary):
+                wanted = rpath_library(dependency)
+                if not wanted or '/' in wanted or (frameworks / wanted).exists():
+                    continue
+                source = next((Path(folder) / wanted for folder in library_dirs
+                               if (Path(folder) / wanted).is_file()), None)
+                if source is None:
+                    continue
+                frameworks.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(source.resolve(), frameworks / wanted)
+                (frameworks / wanted).chmod(0o644)
+                copied = True
+
+
 def relocate_bundled_references(bundle):
     """Absolute install names and references to a library or framework the bundle
     carries point to that copy. macdeployqt leaves some behind (a Homebrew library's own
@@ -272,47 +434,35 @@ def relocate_bundled_references(bundle):
     carry are left for assert_macos_portable to refuse."""
     frameworks = bundle / 'Contents/Frameworks'
     for binary in macho_files(bundle):
-        ids = [line.strip() for line in
-               subprocess.check_output(['otool', '-D', str(binary)], text=True).splitlines()[1:]]
+        ids = otool_names('-D', binary)
         own = ids[0] if ids else ''
         target = bundled_path(own, frameworks) if external(own) else None
         if target:
             run(['install_name_tool', '-id', '@executable_path/../Frameworks/' + target, binary])
-        lines = subprocess.check_output(['otool', '-L', str(binary)], text=True).splitlines()[1:]
-        for line in lines:
-            dependency = line.strip().split(' (', 1)[0]
+        for dependency in otool_names('-L', binary):
             target = bundled_path(dependency, frameworks) if dependency != own and external(dependency) else None
             if target:
                 run(['install_name_tool', '-change', dependency, '@executable_path/../Frameworks/' + target, binary])
 
 
 def assert_macos_portable(bundle):
+    """Every library a bundled binary links to is the system's or the bundle's own: no
+    absolute path outside the system, no @rpath name missing from Contents/Frameworks."""
+    frameworks = bundle / 'Contents/Frameworks'
     for binary in macho_files(bundle):
-        lines = subprocess.check_output(['otool', '-L', str(binary)], text=True).splitlines()[1:]
-        for line in lines:
-            dependency = line.strip().split(' (', 1)[0]
+        ids = otool_names('-D', binary)
+        own = ids[0] if ids else ''
+        for dependency in otool_names('-L', binary):
             if external(dependency):
                 raise ValueError(f'Standalone still uses an external library: {binary.name}: {dependency}')
+            wanted = rpath_library(dependency)
+            if wanted and dependency != own and not (frameworks / wanted).exists():
+                raise ValueError(f'Standalone lacks a library it loads: {binary.name}: {dependency}')
 
 
-def arch_recipe(output, label):
-    recipe = output / 'arch-recipe'
-    recipe.mkdir(exist_ok=False)
-    source = recipe / 'ipr-source.tar'
-    run(['git', 'archive', '--format=tar', '--prefix=IPR/', '-o', source, 'HEAD'], cwd=ROOT)
-    template = (ROOT / 'packaging/arch/PKGBUILD.in').read_text(encoding='utf8')
-    template = template.replace('@VERSION@', label.replace('-', '_').replace('+', '_'))
-    template = template.replace('@LABEL@', label).replace('@SHA256@', digest(source))
-    template = template.replace('@NUMERIC@', release_version(label)[1])
-    (recipe / 'PKGBUILD').write_text(template, encoding='utf8')
-    return recipe
-
-
-def package(build, output, label, mode, env, runtime_dirs, native_format=None, verify_only=False, approval=None, installer=False):
+def package(build, output, label, mode, env, runtime_dirs, verify_only=False, approval=None, installer=False):
     if installer and (os.name != 'nt' or mode != 'standalone'):
         raise ValueError('Windows installer requires Windows standalone mode')
-    if native_format and (mode != 'system' or platform.system() != 'Linux'):
-        raise ValueError('Native packages require Linux system mode')
     name = 'IPR-' + label + '-' + platform_name() + '-' + mode
     stage = output / '.staging' / name
     archive = output / (name + ('.zip' if os.name == 'nt' else '.tar.gz'))
@@ -336,19 +486,22 @@ def package(build, output, label, mode, env, runtime_dirs, native_format=None, v
             for binary in (stage / 'appIPR.app/Contents/MacOS').iterdir():
                 if binary.is_file(): rewrite_homebrew(binary)
     assert_public(stage)
+    if os.name == 'nt' and mode == 'standalone':
+        assert_windows_runtime(stage)
     licenses = stage / ('appIPR.app/Contents/Resources/licenses' if platform.system() == 'Darwin' else 'share/IPR/licenses')
     for directory in runtime_dirs:
         vcpkg_share = Path(directory).parent / 'share'
         if vcpkg_share.is_dir():
             for notice in vcpkg_share.glob('*/copyright'):
+                # vcpkg-cmake and the like are build helpers, never shipped.
+                if notice.parent.name.startswith('vcpkg-'): continue
                 destination = licenses / ('vcpkg-' + notice.parent.name + '.txt')
                 shutil.copy2(notice, destination)
     if mode == 'standalone':
         qt_root = env.get('QT_ROOT_DIR')
-        if qt_root:
-            for folder in ('Licenses', 'LICENSES'):
-                qt_notices = Path(qt_root) / folder
-                if qt_notices.is_dir(): shutil.copytree(qt_notices, licenses / 'Qt', dirs_exist_ok=True)
+        documents = qt_notices(stage, Path(qt_root) / 'sbom', licenses / 'Qt') if qt_root else []
+        if not documents and platform.system() != 'Darwin':
+            raise ValueError('A standalone package ships Qt: QT_ROOT_DIR must hold the SBOM of its modules')
         if platform.system() == 'Linux':
             for folder in Path('/usr/share/doc').glob('*'):
                 if folder.name.startswith(('libraw', 'libtiff', 'libjpeg', 'libpng', 'libwebp', 'zlib')):
@@ -374,11 +527,15 @@ def package(build, output, label, mode, env, runtime_dirs, native_format=None, v
                     if k in ('Qt6_DIR', 'LIBRAW_LIBRARY', 'TIFF_LIBRARY_RELEASE', 'CMAKE_CXX_COMPILER')},
                 'files': files}
     (stage / 'package-manifest.json').write_text(json.dumps(manifest, indent=2), encoding='utf8')
-    installer_path = None
+    installer_path = appimage_path = None
     if installer:
         from windows_installer import build_installer
         installer_path = build_installer(stage, output, label, verify_only=verify_only,
                                         exercise_install=os.environ.get('GITHUB_ACTIONS') == 'true')
+    if platform.system() == 'Linux' and mode == 'standalone':
+        from linux_appimage import build_appimage
+        appimage_path = build_appimage(stage, output, label, env, ROOT / 'build-tools/appimage',
+                                       verify_only=verify_only)
     if verify_only:
         print('Packaging verification passed; no downloadable archive created.', flush=True)
         return
@@ -387,19 +544,10 @@ def package(build, output, label, mode, env, runtime_dirs, native_format=None, v
     else:
         with tarfile.open(archive, 'w:gz') as stream: stream.add(stage, arcname=name)
     packages = [archive] + ([installer_path] if installer_path else [])
-    if native_format in ('deb', 'rpm'):
-        if mode != 'system' or platform.system() != 'Linux': raise ValueError('Native packages require Linux system mode')
-        before = set(output.iterdir())
-        run(['cpack', '--config', build / 'CPackConfig.cmake', '-G', native_format.upper(), '-B', output], cwd=ROOT, env=env)
-        packages += sorted(p for p in set(output.iterdir()) - before if p.suffix in ('.deb', '.rpm'))
-        if len(packages) == 1: raise RuntimeError('CPack produced no native package')
-    elif native_format == 'arch':
-        recipe = arch_recipe(output, label)
-        if os.environ.get('GITHUB_OUTPUT'):
-            with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf8') as stream:
-                stream.write('arch_recipe=' + str(recipe) + '\n')
+    if appimage_path:
+        packages.append(appimage_path)
     for path in packages:
-        path.with_name(path.name + '.sha256').write_text(digest(path) + '  ' + path.name + '\n', encoding='ascii')
+        write_checksum(path)
     print('Package:', archive, flush=True)
 
 
@@ -422,7 +570,6 @@ def main(argv=None):
     parser.add_argument('--neural-model', type=Path,
                         help='Optional ONNX model; requires --neural-sdk-dir and matching manifest SHA-256')
     parser.add_argument('--cmake-arg', action='append', default=[])
-    parser.add_argument('--native', choices=('deb', 'rpm', 'arch'))
     parser.add_argument('--windows-installer', action='store_true',
                         help='Compile an Inno Setup installer as well as the Windows standalone ZIP')
     parser.add_argument('--jobs', type=int, default=2)
@@ -442,8 +589,8 @@ def main(argv=None):
         args.runtime_dir += [ort / 'runtimes/win-x64/native', dml / 'bin/x64-win']
     if args.windows_installer and (os.name != 'nt' or args.mode != 'standalone' or args.action not in ('all', 'package')):
         parser.error('--windows-installer requires Windows standalone all/package')
-    if args.verify_package_only and (args.native or args.action not in ('all', 'package')):
-        parser.error('Packaging verification requires all/package without native distro archives')
+    if args.verify_package_only and args.action not in ('all', 'package'):
+        parser.error('Packaging verification requires all/package')
     if args.profile == 'production' and (args.action in ('test', 'python') or args.test_plan):
         parser.error('The production profile builds and packages without tests')
     if args.test_plan and args.action in ('all', 'package'):
@@ -497,7 +644,7 @@ def main(argv=None):
             from delivery_policy import verify_publication_environment
             approval = verify_publication_environment()
         package(build, args.output_dir.resolve(), label, args.mode, env, args.runtime_dir,
-                args.native, args.verify_package_only, approval, args.windows_installer)
+                args.verify_package_only, approval, args.windows_installer)
     return 0
 
 

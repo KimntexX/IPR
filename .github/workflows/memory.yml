@@ -1,0 +1,32 @@
+# Every test under AddressSanitizer and UndefinedBehaviorSanitizer, apart from the CI: it takes longer and
+# says something else. To be green before a release, which does not look at it by itself.
+name: Memory checks
+on:
+  push:
+    branches: [dev, patch_memory_checks]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: memory-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  sanitizers:
+    name: AddressSanitizer and UndefinedBehaviorSanitizer
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - run: python scripts/ci_memory.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: memory-logs
+          path: |
+            build-memory/memory.xml
+            build-memory/Testing/Temporary/
+          if-no-files-found: ignore
+          retention-days: 14

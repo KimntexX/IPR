@@ -39,7 +39,7 @@ Il ne réalise pas le déploiement/packaging des DLL pour une distribution auton
 
 ## Politique des tests
 
-Les règles versionnées sont dans [scripts/test-rules.json](https://github.com/KimntexX/IPR/blob/2ad7986d97f36341e0c610c692e4674c3bf23eab/scripts/test-rules.json).
+Les règles versionnées sont dans [scripts/test-rules.json](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/scripts/test-rules.json).
 Les tests synthétiques CTest sont enregistrés sous Windows comme sous
 Linux/WSL. Le nombre évolue : consulter `ctest --test-dir BUILD -C Release -N`
 pour l'inventaire du build étudié, pas un compteur documentaire historique.

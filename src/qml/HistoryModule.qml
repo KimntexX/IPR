@@ -33,7 +33,8 @@ ColumnLayout {
             "sharpeningRadius": qsTr("Rayon de netteté"), "sharpeningMasking": qsTr("Masquage de netteté"),
             "pointColor": qsTr("Couleur du point"), "automaticWhiteBalance": qsTr("Balance automatique"),
             "toneCurves": qsTr("Courbe de tonalité"), "rawDevelopment": qsTr("Développement RAW"),
-            "geometry": qsTr("Géométrie"), "localMasks": qsTr("Masques")
+            "geometry": qsTr("Géométrie"), "localMasks": qsTr("Masques"),
+            "retouches": qsTr("Retouche"), "signature": qsTr("Signature")
         }
         return labels[field] || field
     }
@@ -62,6 +63,7 @@ ColumnLayout {
         spacing: 6
 
         PreferenceButton {
+            HelpTip { text: qsTr("Revient à l’état qui précède la dernière action.") }
             objectName: "historyUndo"
             Layout.fillWidth: true
             Layout.minimumWidth: 0
@@ -70,6 +72,7 @@ ColumnLayout {
             onClicked: root.editor.undo()
         }
         PreferenceButton {
+            HelpTip { text: qsTr("Rétablit la dernière action annulée.") }
             objectName: "historyRedo"
             Layout.fillWidth: true
             Layout.minimumWidth: 0
@@ -141,6 +144,7 @@ ColumnLayout {
         property int step: -1
 
         ActionMenuItem {
+            helpText: qsTr("Retire cette étape et réapplique les étapes suivantes.")
             objectName: "historyStepRemove"
             text: qsTr("Supprimer cette étape")
             enabled: stepMenu.step > 0
@@ -160,6 +164,7 @@ ColumnLayout {
         spacing: 6
 
         Basic.TextField {
+            HelpTip { text: qsTr("Donne un nom à l’état des réglages que vous souhaitez retrouver.") }
             id: snapshotName
             objectName: "snapshotName"
             Layout.fillWidth: true
@@ -183,6 +188,7 @@ ColumnLayout {
             }
         }
         PreferenceButton {
+            HelpTip { text: qsTr("Enregistre l’état courant des réglages sous le nom saisi.") }
             id: createSnapshot
             objectName: "snapshotCreate"
             text: qsTr("Créer")
@@ -219,9 +225,9 @@ ColumnLayout {
                 Layout.minimumWidth: 0
                 text: parent.modelData.name
                 Accessible.name: qsTr("Restaurer l'instantané %1").arg(parent.modelData.name)
-                ToolTip.visible: hovered
+                HelpTip { text: parent.ToolTip.text }
                 ToolTip.text: qsTr("Restaurer (créé le %1)").arg(
-                    Qt.formatDateTime(parent.modelData.created, "dd/MM/yyyy HH:mm"))
+                    parent.modelData.created.toLocaleString(Qt.locale(), Locale.ShortFormat))
                 onClicked: root.editor.restoreSnapshot(parent.index)
             }
             PreferenceButton {
@@ -230,7 +236,7 @@ ColumnLayout {
                 text: "−"
                 padding: 0
                 Accessible.name: qsTr("Supprimer l'instantané %1").arg(parent.modelData.name)
-                ToolTip.visible: hovered
+                HelpTip { text: parent.ToolTip.text }
                 ToolTip.text: Accessible.name
                 onClicked: root.editor.removeSnapshot(parent.index)
             }

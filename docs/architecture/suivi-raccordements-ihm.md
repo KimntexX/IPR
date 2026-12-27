@@ -1,5 +1,28 @@
 # IHM — suivi des raccordements au moteur
 
+## Prise en main — 6 décembre 2026
+
+Lot IHM pour la v1 sur `patch_ui`, à partir de `dev` `552bdca` (`v0.9.185-beta`).
+
+1. Rendre l'ouverture d'une photo et celle d'un dossier accessibles dès l'accueil
+   avec les commandes du menu Fichier.
+2. Afficher l'exposition dès le premier développement. Ouvrir Lumière et replier
+   RAW / Profil par défaut. Conserver les états de sections déjà enregistrés.
+   Afficher le nom de l'onglet actif sous son icône.
+3. Rapprocher Avant/après et Exporter. Réutiliser la commande d'export et son
+   récapitulatif. Ajouter une aide non modale sur la première photo, refermable
+   et accessible depuis Aide → Prise en main. Expliquer le compagnon `.ipr`
+   au moment de présenter l'export.
+4. Afficher l'étape du tampon au bord de l'image pendant le geste, avec les
+   états déjà exposés par le panneau Retouche.
+5. Vérifier les profils de préférences vierges et existants, les fenêtres
+   étroites et les libellés français et anglais. Pour l'essai visuel, demander
+   à trois personnes qui découvrent IPR d'ouvrir une photo, de l'éclaircir,
+   de comparer le résultat et de retrouver le fichier exporté.
+   Laisser chaque personne avancer seule, puis noter où elle hésite, quelles
+   commandes elle trouve et si elle distingue le fichier `.ipr` de la photo
+   exportée.
+
 ## État actuel — 22 octobre 2026
 
 La première livraison IHM est déjà intégrée dans `dev` par la
@@ -47,10 +70,11 @@ recompilé localement. Les traductions restent sur le chantier documentaire déd
 
 #### IHM-CONN-017 — onglet Retouche (B3)
 
-Le moteur expose sur `editor` : `retouches` (genre, visibilité, opacité, nombre de coups, source,
-centre), `addRetouch(genre)`, `removeRetouch`, `setRetouchVisible`, `setRetouchOpacity`,
-`setRetouchSource(retouche, décalageX, décalageY)`, `addRetouchStroke(retouche, points, taille,
-contour)`, `retouchOverlay`. `MaskOverlay` reçoit un genre `point` pour la poignée de la source.
+Le moteur expose `editor.retouchControls` (`RetouchControls`, palier E5 du cadenceur, 30 novembre
+2026) : `items` (genre, visibilité, opacité, nombre de coups, source, centre), `add(genre)`,
+`remove`, `setVisible`, `setOpacity`, `setSource(retouche, décalageX, décalageY)`,
+`addStroke(retouche, points, taille, contour)`, `setObjectMargin`, `overlay`. La sélection d'un
+objet par clics reste sur `editor` (`beginObjectRetouch`, `addObjectSelectionClick`…). `MaskOverlay` reçoit un genre `point` pour la poignée de la source.
 Une retouche sans effet est signalée par `statusMessage`.
 
 #### IHM-CONN-016 — mode Panorama de l'onglet Assembler (B8)
@@ -61,13 +85,14 @@ annulation, export et réouverture sont ceux de l'empilement. Le panneau ne calc
 
 #### IHM-CONN-015 — panneau Masques (B2)
 
-Le moteur expose sur `editor` : `localMasks` (masques, formes, valeurs), `addLocalMask(type)`,
-`removeLocalMask`, `duplicateLocalMask`, `setLocalMaskName`, `setLocalMaskVisible`,
-`setLocalMaskOpacity`, `setLocalMaskValue(masque, réglage, valeur)`,
-`addLocalMaskShape(masque, type, combinaison)`, `removeLocalMaskShape`,
-`setLocalMaskShape(masque, forme, champs)`, `addLocalMaskStroke(masque, forme, points, taille, contour, flux)`.
+Le moteur expose `editor.maskControls` (`MaskControls`, palier E5 du cadenceur, 30 novembre 2026) :
+`items` (masques, formes, valeurs), `add(type)`, `remove`, `duplicate`, `move(de, vers)`, `setName`,
+`setVisible`, `setOpacity`, `setValue(masque, réglage, valeur)`, `addShape(masque, type, combinaison)`,
+`removeShape`, `setShape(masque, forme, champs)`, `addStroke(masque, forme, points, taille, contour, flux)`,
+`setContour(masque, forme, points)`. L'affinage (`refineLocalMask`…) et la sélection d'objet restent
+sur `editor`.
 Coordonnées : canevas normalisé ; `MaskOverlay` passe de l'écran, recadré ou non, au canevas.
-`localMaskOverlay` montre la zone d'un masque dans l'aperçu, sans l'enregistrer ni l'exporter.
+`maskControls.overlay` montre la zone d'un masque dans l'aperçu, sans l'enregistrer ni l'exporter.
 
 #### IHM-CONN-014 — panneau Assembler (B7)
 
@@ -79,11 +104,11 @@ par `editor.loadImage`.
 
 #### IHM-CONN-013 — panneau Géométrie (B1)
 
-Le moteur expose sur `editor` : `geometry` (valeurs, taille du cadre, `hasCrop`,
-`identity`, `emptyZones`), `cropEditing`, `setGeometryValue(nom, valeur)`,
-`turnGeometry()`, `mirrorGeometry(horizontal)`, `setGeometryCrop(x, y, l, h)`,
-`setGeometryCropRatio(ratio)`, `setGeometryConstrain(actif)`, `resetGeometryCrop()`,
-`resetGeometry()`. L'onglet Géométrie met `cropEditing` à vrai : l'aperçu montre le
+Le moteur expose `editor.geometryControls` (`GeometryControls`, palier E5 du cadenceur,
+30 novembre 2026) : `values` (valeurs, taille du cadre, `hasCrop`, `identity`, `emptyZones`),
+`setValue(nom, valeur)`, `turn()`, `mirror(horizontal)`, `setCrop(x, y, l, h)`,
+`setCropRatio(ratio)`, `setConstrain(actif)`, `resetCrop()`, `reset()`,
+`proposeStraightening(mode)`. `cropEditing` reste sur `editor` : il cadre la vue, pas la recette. L'onglet Géométrie met `cropEditing` à vrai : l'aperçu montre le
 cadre entier ; un glissement du rectangle reste local et n'est envoyé qu'au relâchement.
 
 #### IHM-CONN-012 — historique des retouches (ADR-0021)
@@ -124,7 +149,7 @@ pression.
 | IHM-CONN-008 | En attente moteur | Duplication physique source et réglages ; `Ctrl+D` désactivé |
 | IHM-CONN-009 | Raccordé, tests portables réussis | Qualification réelle des alias `/var` et `/private/var` sur macOS |
 | IHM-CONN-010 | Raccordé, tests réussis (23 octobre 2026) | Revue visuelle des pistes du mélangeur : `ImageEditor::colorMixerTrackColor(bande, composante, valeur)` renvoie la couleur atteinte par le modèle Lightroom (`ColorMixer::trackColour`), échantillonnée à −100, −50, 0, +50, +100 |
-| IHM-CONN-011 | Raccordé (28 octobre 2026, `patch_point_color`) | Couleur du point (`PointColorModule`). Moteur `PointColor` calé sur des exports Lightroom dans le TSV du ProPhoto linéaire ([analyse](https://github.com/KimntexX/IPR/blob/2ad7986d97f36341e0c610c692e4674c3bf23eab/docs/validation/analyses/analyse-couleur-point.md)) ; points portés par la recette, le `.ipr` (version 9), la clé de l'étape perceptuelle du cache d'aperçu et le serveur de rendu. Commandes `ImageEditor` : `pointColors`, `addPointColorAt(x, y)` (couleur vue par l'étape, lue sur la sortie des tons gardée par le cache, `RenderStageCache::peek`), `setPointColorValue`, `removePointColor`. Pipette : mode `picking` de `ImageViewport` (clic placé en [0, 1] de l'image, Échap annule), relié par `Main` à `Setting.pointColorPicking`. Visualisation des plages : `pointColorOverlay` (point sélectionné), aperçu seulement, couleur selon le poids du point (`PerceptualColour::pointWeights`), gris ailleurs (`ColorAdjustments::showWeights`) ; jamais enregistrée ni exportée |
+| IHM-CONN-011 | Raccordé (28 octobre 2026, `patch_point_color`) | Couleur du point (`PointColorModule`). Moteur `PointColor` calé sur des exports Lightroom dans le TSV du ProPhoto linéaire ([analyse](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/analyses/analyse-couleur-point.md)) ; points portés par la recette, le `.ipr` (version 9), la clé de l'étape perceptuelle du cache d'aperçu et le serveur de rendu. Commandes `ImageEditor` : `pointColors`, `addPointColorAt(x, y)` (couleur vue par l'étape, lue sur la sortie des tons gardée par le cache, `RenderStageCache::peek`), `setPointColorValue`, `removePointColor`. Pipette : mode `picking` de `ImageViewport` (clic placé en [0, 1] de l'image, Échap annule), relié par `Main` à `Setting.pointColorPicking`. Visualisation des plages : `pointColorOverlay` (point sélectionné), aperçu seulement, couleur selon le poids du point (`PerceptualColour::pointWeights`), gris ailleurs (`ColorAdjustments::showWeights`) ; jamais enregistrée ni exportée |
 
 Les mémos au survol prolongé restent **reportés à la bêta**. Le livre utilisateur
 français est créé et décrit déjà les commandes disponibles ; il n'est plus
@@ -305,6 +330,37 @@ Pour chaque demande, renseigner :
   du manuel ne vaut pas autorisation de les développer dès maintenant.
 
 ## Journal
+
+### Réglage maintenu hors de l’image — 9 décembre 2026
+
+Un appui long (0,5 s) sur le nom d’un curseur de Réglages montre la photo sans
+ce réglage tant que le bouton reste enfoncé : le nom est barré et le curseur
+estompé. Le relâchement, un glissement hors du nom ou la désactivation du
+contrôle rétablissent l’affichage. La valeur neutre est celle de la
+réinitialisation (balance de référence pour la température, rayon 1).
+Le curseur « Réduction du bruit » retire ensemble le bruit de luminance et
+le bruit de couleur. Le double-clic reste la réinitialisation.
+
+Dans le panneau Masques (10 décembre), le geste vaut pour les réglages du
+masque sélectionné : son nom maintenu retire cette valeur du masque seulement.
+Maintenir « Opacité » retire le masque entier, comme sa case de visibilité,
+sans la cocher. Les champs de forme et de pinceau ne sont pas concernés.
+
+Raccordement moteur : `ImageEditor::suspendAdjustments(clés, actif)`. Une clé
+est un réglage simple d’`AdjustmentTable`, `mask/<n>` pour un masque entier ou
+`mask/<n>/<réglage>` pour une valeur d’un masque (`AdjustmentTable::holdOff`).
+L’aperçu et la vue au 100 % rendent sans ce qui est maintenu, sans toucher la
+recette, l’historique, le fichier `.ipr` ni l’export. L’ouverture d’une photo
+efface la liste. Les contrôles déclarent leurs clés dans `adjustmentKeys` ;
+sans clé, pas d’appui long ; le relâchement rend les clés prises à l’appui.
+Les courbes, mélangeurs, étalonnage, l’intensité neuronale et la qualité JPEG
+ne sont pas concernés.
+Tests : `adjustment_table_test` (clés reconnues ou refusées), `editor_history_test`
+(aperçu sans le réglage, identique au réglage neutre, aucune étape
+d’historique, effacement à l’ouverture) et `settings_qml_test` (appui court,
+appui long réel, relâchement, contrôle sans clé), `editor_masks_test` (valeur
+ou masque entier retirés puis rendus, rien d’enregistré) et `masks_qml_test`
+(clés du masque sélectionné).
 
 ### Documentation et vérification des commandes de fichier
 

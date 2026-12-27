@@ -6,6 +6,8 @@ Rectangle {
     id: ribbon
 
     required property var editor
+    // The filter of the strip (ImageFilterModel); its rows are the ones shown.
+    readonly property var filter: editor ? editor.imageFilter : null
     property int thumbnailPrefetchCount: 4
     property int thumbnailDelegateWidth: 126
     readonly property int thumbnailDelegateHeight: Math.max(0, thumbnailList.height - 8)
@@ -23,6 +25,8 @@ Rectangle {
     radius: 8
     border.color: "#3d4654"
 
+    ColorLabelPalette { id: labelPalette }
+
     ColumnLayout {
         anchors.fill: parent
         anchors.margins: 8
@@ -37,10 +41,18 @@ Rectangle {
                 font.bold: true
                 font.pixelSize: 13
             }
+            FilmstripFilterBar {
+                objectName: "filmstripFilterBar"
+                Layout.leftMargin: 12
+                filter: ribbon.filter
+            }
             Label {
+                objectName: "filmstripCount"
                 Layout.fillWidth: true
                 horizontalAlignment: Text.AlignRight
-                text: qsTr("%n image(s)", "", thumbnailList.count)
+                text: (ribbon.filter && ribbon.filter.active
+                       ? qsTr("%1 sur %n image(s)", "", ribbon.filter.totalCount).arg(thumbnailList.count)
+                       : qsTr("%n image(s)", "", thumbnailList.count))
                       + (ribbon.editor.selectedImageCount > 0
                          ? qsTr(" · %1 sélectionnée(s)").arg(ribbon.editor.selectedImageCount) : "")
                 color: palette.windowText
@@ -51,7 +63,7 @@ Rectangle {
                 implicitWidth: 26
                 visible: ribbon.editor.selectedImageCount > 0
                 text: "×"
-                ToolTip.visible: hovered
+                HelpTip { text: parent.ToolTip.text }
                 ToolTip.text: qsTr("Désélectionner toutes les images")
                 onClicked: ribbon.editor.clearImageSelection()
             }
@@ -80,7 +92,8 @@ Rectangle {
                     return
                 }
 
-                const viewportLeft = Math.max(0, contentX)
+                // Rows that the filter removes or brings back before the view move the list's origin.
+                const viewportLeft = Math.max(0, contentX - originX)
                 const itemExtent = ribbon.thumbnailDelegateWidth + spacing
                 const firstVisible = Math.max(0, Math.floor(viewportLeft / itemExtent))
                 const lastVisible = Math.min(count - 1, Math.ceil(
@@ -101,6 +114,7 @@ Rectangle {
             }
 
             onContentXChanged: thumbnailWindowTimer.restart()
+            onOriginXChanged: thumbnailWindowTimer.restart()
             onWidthChanged: thumbnailWindowTimer.restart()
             onCountChanged: thumbnailWindowTimer.restart()
             Component.onCompleted: thumbnailWindowTimer.restart()
@@ -168,6 +182,7 @@ Rectangle {
 
                         Image {
                             id: thumbnailImage
+                            objectName: "thumbnailImage"
 
                             anchors.fill: parent
                             anchors.margins: 1
@@ -191,6 +206,7 @@ Rectangle {
                         }
 
                         BackendCheckBox {
+                            HelpTip { text: qsTr("Ajoute ou retire cette photo de la sélection utilisée pour les actions de lot.") }
                             id: selectionCheck
                             anchors.top: parent.top
                             anchors.right: parent.right
@@ -220,7 +236,7 @@ Rectangle {
                                 text: qsTr("Ouverte")
                                     + (ribbon.editor.imageRating > 0 ? " ★" + ribbon.editor.imageRating : "")
                                     + (ribbon.editor.imageFlagged ? " ⚑" : "")
-                                    + (ribbon.editor.imageColorLabel ? " · " + ribbon.editor.imageColorLabel : "")
+                                    + (ribbon.editor.imageColorLabel ? " · " + labelPalette.nameOf(ribbon.editor.imageColorLabel) : "")
                                 color: imageDelegate.palette.text
                                 font.pixelSize: 9
                                 elide: Text.ElideRight
@@ -273,9 +289,12 @@ Rectangle {
             }
 
             Label {
+                objectName: "filmstripEmptyText"
                 anchors.centerIn: parent
                 visible: thumbnailList.count === 0
-                text: qsTr("Sélectionnez un dossier pour afficher ses images.")
+                text: ribbon.filter && ribbon.filter.active && ribbon.filter.totalCount > 0
+                      ? qsTr("Aucune photo du dossier ne correspond au filtre.")
+                      : qsTr("Sélectionnez un dossier pour afficher ses images.")
                 color: palette.windowText
                 font.pixelSize: 12
             }

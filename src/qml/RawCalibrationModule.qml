@@ -14,6 +14,7 @@ ColumnLayout {
     spacing: 8
 
     BackendCheckBox {
+        HelpTip { text: qsTr("Applique la calibration disponible pour ce boîtier à l’ouverture du RAW.") }
         objectName: "rawNormalizationToggle"
         text: qsTr("Calibration RAW — rendu du boîtier")
         Layout.fillWidth: true
@@ -24,6 +25,7 @@ ColumnLayout {
         textColor: root.textColor
     }
     PreferenceButton {
+        HelpTip { text: qsTr("Charge un manifeste personnalisé de calibration RAW.") }
         objectName: "rawNormalizationManifestButton"
         text: qsTr("Choisir le manifeste…")
         Layout.fillWidth: true

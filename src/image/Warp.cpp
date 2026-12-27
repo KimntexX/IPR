@@ -90,12 +90,28 @@ void split(int position, int &whole, int &fraction)
     fraction = position - whole * fractions;
 }
 
-int roundedToInt(double value)
+// To the nearest integer, ties to even, as std::lrint in the default rounding mode, without its library
+// call, so that a loop of them can be vectorized: added to 1.5 x 2^52, a double of magnitude below
+// 2^51 keeps no fraction.
+inline double nearestEven(double value)
 {
-    if (!(value == value))
-        return INT_MIN;
-    value = std::max(double(INT_MIN), std::min(double(INT_MAX), value));
-    return int(std::lrint(value));
+    constexpr double shift = 6755399441055744.0;
+    return (value + shift) - shift;
+}
+
+// A perspective position: NaN gives INT_MIN; beyond the range of int, its nearest bound.
+inline int roundedToInt(double value)
+{
+    const double bounded = std::max(double(INT_MIN), std::min(double(INT_MAX), value));
+    return value == value ? int(nearestEven(bounded)) : INT_MIN;
+}
+
+// A map value in 1/32 of a pixel, bounded as OpenCV bounds it; NaN gives INT_MIN.
+inline int mapPosition(float value)
+{
+    const float scaled = value * float(fractions);
+    const float bounded = std::max(-2.1e9f, std::min(2.1e9f, scaled));
+    return scaled == scaled ? int(nearestEven(double(bounded))) : INT_MIN;
 }
 
 // All the taps inside, added as OpenCV adds them there: the four of linear in one run, the others
@@ -254,20 +270,29 @@ void remapInto(const Image &image, Image &out, const Image &mapX, const Image &m
     const int channels = out.channels();
     const Window whole{image, 0, 0, image.width(), image.height()};
     Image &target = out;
+    const int width = out.width();
     parallelRows(out.height(), [&](int first, int last) {
+        // The positions of a row, computed in a loop of their own: one the compiler can vectorize.
+        std::vector<int> positionsX, positionsY;
+        if (resampling == Resampling::Lanczos4) {
+            positionsX.resize(static_cast<size_t>(width));
+            positionsY.resize(static_cast<size_t>(width));
+        }
         for (int y = first; y < last; ++y) {
             const float *xs = mapX.row<float>(y), *ys = mapY.row<float>(y);
             float *row = target.mutableRow<float>(y);
-            for (int x = 0; x < target.width(); ++x) {
-                if (resampling != Resampling::Lanczos4) {
+            if (resampling != Resampling::Lanczos4) {
+                for (int x = 0; x < width; ++x)
                     readExact(whole, resampling, xs[x], ys[x], outside, row + x * channels);
-                    continue;
-                }
-                const float px = xs[x] * float(fractions), py = ys[x] * float(fractions);
-                const int positionX = px == px ? int(std::lrint(std::max(-2.1e9f, std::min(2.1e9f, px)))) : INT_MIN;
-                const int positionY = py == py ? int(std::lrint(std::max(-2.1e9f, std::min(2.1e9f, py)))) : INT_MIN;
-                readAt(whole, table, positionX, positionY, outside, row + x * channels);
+                continue;
             }
+            int *px = positionsX.data(), *py = positionsY.data();
+            for (int x = 0; x < width; ++x) {
+                px[x] = mapPosition(xs[x]);
+                py[x] = mapPosition(ys[x]);
+            }
+            for (int x = 0; x < width; ++x)
+                readAt(whole, table, px[x], py[x], outside, row + x * channels);
         }
     }, threads);
 }
@@ -298,6 +323,8 @@ void warpPerspectiveRegionInto(const Image &window, Point2i windowOrigin, Size i
     const int firstX = outOrigin.x, endX = outOrigin.x + out.width();
     Image &target = out;
     parallelRows(out.height(), [&](int first, int last) {
+        // The positions of a block, computed in a loop of their own: one the compiler can vectorize.
+        std::vector<int> positionsX(static_cast<size_t>(blockWidth)), positionsY(static_cast<size_t>(blockWidth));
         for (int row = first; row < last; ++row) {
             const int y = outOrigin.y + row;
             float *pixels = target.mutableRow<float>(row);
@@ -306,6 +333,15 @@ void warpPerspectiveRegionInto(const Image &window, Point2i windowOrigin, Size i
                 const double y0 = m[3] * start + m[4] * y + m[5];
                 const double w0 = m[6] * start + m[7] * y + m[8];
                 const int end = std::min(endX, start + blockWidth);
+                if (resampling == Resampling::Lanczos4) {
+                    int *xs = positionsX.data(), *ys = positionsY.data();
+                    for (int offset = 0; offset < end - start; ++offset) {
+                        double w = w0 + m[6] * offset;
+                        w = w != 0.0 ? fractions / w : 0.0;
+                        xs[offset] = roundedToInt((x0 + m[0] * offset) * w);
+                        ys[offset] = roundedToInt((y0 + m[3] * offset) * w);
+                    }
+                }
                 for (int x = std::max(start, firstX); x < end; ++x) {
                     const int offset = x - start;
                     if (resampling != Resampling::Lanczos4) {
@@ -317,11 +353,8 @@ void warpPerspectiveRegionInto(const Image &window, Point2i windowOrigin, Size i
                         readExact(image, resampling, px, py, outside, pixels + (x - firstX) * channels);
                         continue;
                     }
-                    double w = w0 + m[6] * offset;
-                    w = w != 0.0 ? fractions / w : 0.0;
-                    const int positionX = roundedToInt((x0 + m[0] * offset) * w);
-                    const int positionY = roundedToInt((y0 + m[3] * offset) * w);
-                    readAt(image, table, positionX, positionY, outside, pixels + (x - firstX) * channels);
+                    readAt(image, table, positionsX[size_t(offset)], positionsY[size_t(offset)], outside,
+                           pixels + (x - firstX) * channels);
                 }
             }
         }

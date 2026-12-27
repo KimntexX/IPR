@@ -57,6 +57,8 @@ modèle versionné constitue la référence commentée.
 | `layout` | `showImageInfo`, `showHistogram`, `showFilmstrip` | Visibilité, également modifiable dans Affichage. |
 | `sections` | `rawDevelopment`, `light`, `curves`, `color`, `mixer`, `grading`, `effects`, `denoise`, `sharpening`, `optics`, `export` | Onze groupes indépendants ; initialement Développement RAW / Profil et Lumière sont ouverts. |
 | `selection` | `toneCurveChannel=0`, `mixerBand=0`, `gradingZone=0` | Dernier canal de courbe, bande du mélangeur et zone du grading consultés. |
+| `profiles` | `hidden=` | Profils couleur retirés de la liste, par nom, séparés par `\|`, pour tous les boîtiers. |
+| `lens` | `source=auto`, `adobe` ou `lensfun` | Source des profils d’objectif des photos ouvertes pour la première fois. |
 | `export` | `format=JPEG`, `quality=92` | Dernier format choisi et qualité JPEG ; pas le répertoire de destination. |
 
 Les tailles se règlent avec les séparateurs souris/clavier et dans les
@@ -148,7 +150,7 @@ conservation des dimensions normales. `uiPreferencesQmlTests` vérifie les
 sections, sélections, format/qualité, absence de modification des réglages photo,
 et le raccordement de la fenêtre principale à un INI temporaire.
 
-La [matrice](https://github.com/KimntexX/IPR/blob/2ad7986d97f36341e0c610c692e4674c3bf23eab/docs/validation/matrice-validation.md) distingue ces tests automatisés
+La [matrice](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/matrice-validation.md) distingue ces tests automatisés
 de la recette réelle Windows/DPI/multi-écrans. Les tests ne lisent et n’écrivent
 jamais les préférences personnelles de l’utilisateur.
 

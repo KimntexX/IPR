@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=IPR
+GenericName=RAW photo editor
+GenericName[fr]=Éditeur de photos RAW
+Comment=Develop and retouch RAW photos
+Comment[fr]=Développer et retoucher des photos RAW
+Exec=appIPR
+Icon=fr.drive_photo.IPR
+Terminal=false
+Categories=Graphics;Photography;RasterGraphics;
+Keywords=raw;photo;develop;denoise;
+Keywords[fr]=raw;photo;développement;débruitage;

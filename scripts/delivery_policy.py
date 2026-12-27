@@ -9,7 +9,8 @@ from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
 BRANCHES = {'dev', 'main'}
-PLATFORMS = {'windows-2022', 'ubuntu-24.04', 'macos-15', 'macos-15-intel'}
+# macOS Intel left CI and releases on 14 December 2026: Homebrew no longer builds for it.
+PLATFORMS = {'windows-2022', 'ubuntu-24.04', 'macos-15'}
 ROOT = Path(__file__).resolve().parents[1]
 SUPPORTED_MATRIX = tuple((host, mode) for host in sorted(PLATFORMS)
                        for mode in ('system', 'standalone')

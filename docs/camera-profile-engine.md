@@ -44,7 +44,7 @@ Le registre de décodeurs existant est un point d'extension, pas encore
 une abstraction complète du développement RAW. Aucun remplacement
 immédiat n'est décidé et aucune instabilité générale de LibRaw n'est
 démontrée par les mesures actuelles. Voir l'[orientation et les critères
-de validation, §24.7](https://github.com/KimntexX/IPR/blob/2ad7986d97f36341e0c610c692e4674c3bf23eab/docs/validation/analyses/analyse-base-colorimetrique.md).
+de validation, §24.7](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/analyses/analyse-base-colorimetrique.md).
 
 ```text
 Ouverture CR2/CR3/DNG
@@ -71,9 +71,9 @@ ColorPipeline : RGB(A) flottant Rec.2020 linéaire D65
 
 Pour certains CR3 Canon, LibRaw expose un niveau noir nul ou de petits niveaux incohérents alors que les pixels masqués conservent un piédestal. Lorsque les gardes existantes autorisent le repli, `RawDecoder` estime une médiane séparée pour les quatre canaux CFA avant dématriçage. Depuis le correctif du 7 octobre 2026, une zone `LeftOpticalBlack` Canon valide est préférée ; à défaut, `UpperOpticalBlack` est utilisée. Leurs bornes inclusives sont contrôlées contre les dimensions RAW et converties en rectangles de mesure. La gauche est privilégiée car le corpus ISO 3200 montre un léger décalage sur la zone supérieure. Le pas mémoire `raw_pitch` est respecté. Si aucune zone déclarée n'est valide, le repli historique sur les marges est conservé, avec ses limites connues ; les marges du recadrage photographique ne sont pas toutes masquées.
 
-Les métadonnées de noir qui concordent avec la mesure ne sont pas remplacées, quel que soit le format. Les gardes de géométrie, CFA, nombre d'échantillons et niveaux compris entre 2 % et 25 % du maximum restent actives. Sur les six RAW audités, les nouvelles médianes sont 512 pour cinq scènes et 2048 pour 9421 (contre 2052–2053 avec les marges mélangées). Aucun noir fixe par modèle n'est ajouté. La sélection incorrecte de disposition ColorData version 66 dans LibRaw 0.22.2 n'est pas corrigée dans la bibliothèque externe par ce changement : le moteur contourne le noir invalide par mesure, sans réinterpréter les niveaux blancs ni les gains WB. Voir le [rapport évolutif, §14–15](https://github.com/KimntexX/IPR/blob/2ad7986d97f36341e0c610c692e4674c3bf23eab/docs/validation/analyses/analyse-base-colorimetrique.md).
+Les métadonnées de noir qui concordent avec la mesure ne sont pas remplacées, quel que soit le format. Les gardes de géométrie, CFA, nombre d'échantillons et niveaux compris entre 2 % et 25 % du maximum restent actives. Sur les six RAW audités, les nouvelles médianes sont 512 pour cinq scènes et 2048 pour 9421 (contre 2052–2053 avec les marges mélangées). Aucun noir fixe par modèle n'est ajouté. La sélection incorrecte de disposition ColorData version 66 dans LibRaw (0.22.2, et 0.22.3 qui lit les mêmes valeurs) n'est pas corrigée dans la bibliothèque externe par ce changement : le moteur contourne le noir invalide par mesure, sans réinterpréter les niveaux blancs ni les gains WB. Voir le [rapport évolutif, §14–15](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/analyses/analyse-base-colorimetrique.md).
 
-L'estimateur est implémenté séparément dans `RawBlackLevelEstimator` afin de tester ses gardes et le calcul médian sans ouvrir un RAW réel. Les tests couvrent notamment la décision (noir concordant gardé, absent ou déviant remplacé, motif spatial gardé), les autres marques sans zone déclarée, CFA/géométrie invalide, marges avec trop peu d'échantillons et valeurs estimées hors plage. Le corpus local de validation et son manifeste de métadonnées sont décrits dans [`tests/corpus/raw-black-level/`](https://github.com/KimntexX/IPR/tree/2ad7986d97f36341e0c610c692e4674c3bf23eab/tests/corpus/raw-black-level). Il ne contient pas de copie des photographies.
+L'estimateur est implémenté séparément dans `RawBlackLevelEstimator` afin de tester ses gardes et le calcul médian sans ouvrir un RAW réel. Les tests couvrent notamment la décision (noir concordant gardé, absent ou déviant remplacé, motif spatial gardé), les autres marques sans zone déclarée, CFA/géométrie invalide, marges avec trop peu d'échantillons et valeurs estimées hors plage. Le corpus local de validation et son manifeste de métadonnées sont décrits dans [`tests/corpus/raw-black-level/`](https://github.com/KimntexX/IPR/tree/a81603c884d90e019b009aaf07005818489122f6/tests/corpus/raw-black-level). Il ne contient pas de copie des photographies.
 
 Sur la paire `6V1A1236.CR3` / `6V1A1236.dng`, les valeurs mosaïque décodées par LibRaw sont identiques pixel à pixel. Le DNG porte un motif de noir de 2048 codes, tandis que LibRaw ne signale aucun noir dans le CR3 ; les médianes des marges du CR3 sont de 2053 à 2054. Après application du repli, les moyennes RGB linéaires sans profil passent de `0.1367` à `0.0153` pour le CR3, contre `0.0182` pour le DNG. Les profils DCP/LCP sont les mêmes et restent appliqués. Le DNG indique également `BaselineExposure = +0.28 EV`, ce qui rend son niveau moyen plus élevé d'environ 21 % ; aucune compensation arbitraire de cette valeur n'est appliquée au CR3.
 
@@ -92,6 +92,8 @@ aussi de rechercher les emplacements suivants :
 
 - `%ProgramData%/Adobe/CameraRaw/CameraProfiles` pour les DCP ;
 - `%ProgramData%/Adobe/CameraRaw/LensProfiles` pour les LCP.
+
+Sous macOS, la racine est `/Library/Application Support/Adobe/CameraRaw`.
 
 Si la variable d'environnement `ProgramData` est absente sous Windows, le chemin `C:/ProgramData` est utilisé. Sous WSL, `/mnt/c/ProgramData/Adobe/CameraRaw` est détecté automatiquement s'il existe. La variable d'environnement `IPR_ADOBE_CAMERARAW_DIR` peut désigner une autre racine `CameraRaw` sur toute plateforme. Les recherches sont récursives pour les profils placés dans des sous-dossiers. Les fichiers Adobe restent dans leur emplacement d'installation et ne sont pas copiés ou modifiés par IPR. Pour utiliser des répertoires explicites dans un appel donné, `findProfiles(...)` et les options de `RawDecoder` les acceptent.
 
@@ -128,11 +130,68 @@ comparées sans casse ni ponctuation. Les profils Adobe installés dans
 `C:\ProgramData\Adobe\CameraRaw` ne doivent pas être ajoutés au dépôt sans une
 autorisation de redistribution vérifiée ; consulter la note juridique associée.
 
-La sélection par défaut est mise en cache par combinaison boîtier/objectif et par racines de recherche. Le premier niveau est en mémoire pour la session ; le second est un petit fichier INI dans le répertoire de cache Qt (`IPR-profile-selection-v1.ini`) pour éviter de rescanner les milliers de profils Adobe au lancement suivant. Chaque chemin DCP/LCP mémorisé est validé par sa présence, sa taille et sa date de modification. En cas de fichier absent, modifié, non inscriptible ou illisible, le moteur refait une recherche complète : le cache ne peut donc pas rendre un profil périmé obligatoire. Après l'installation ou le retrait de profils pendant que l'application est ouverte, redémarrer IPR pour rafraîchir la sélection.
+La sélection par défaut est mise en cache par combinaison boîtier/objectif et par racines de recherche. Le premier niveau est en mémoire pour la session ; le second est un petit fichier INI dans le répertoire de cache Qt (`IPR-profile-selection-v3.ini`) pour éviter de rescanner les milliers de profils Adobe au lancement suivant. Chaque chemin DCP/LCP mémorisé est validé par sa présence, sa taille et sa date de modification. En cas de fichier absent, modifié, non inscriptible ou illisible, le moteur refait une recherche complète : le cache ne peut donc pas rendre un profil périmé obligatoire. L'apparition d'une racine, une installation lancée depuis les Préférences et **Rechercher le profil de l'objectif** (`forgetSelections()`) font oublier les recherches précédentes. Après un ajout à la main dans une racine qui existait déjà, utiliser ce bouton.
 
 Les restrictions du profil doivent correspondre aux métadonnées disponibles. Un LCP qui ne restreint pas le boîtier est admissible si le nom du fabricant/modèle d'objectif correspond ; lorsqu'une restriction caméra est présente, elle doit aussi correspondre. Un nom de profil ne remplace pas une restriction explicite, sauf pour le chemin de repli du DCP.
 
-Lorsque plusieurs LCP correspondent au boîtier, IPR évalue tous les candidats et retient celui dont l'identifiant d'objectif (`Lens` ou `LensPrettyName`) correspond le plus précisément aux métadonnées RAW. Une égalité exacte est prioritaire ; sinon, l'identifiant doit partager à la fois des termes significatifs et des caractéristiques numériques avec l'objectif source. Un identifiant réduit à une seule plage focale, telle que `24-105mm`, n'est donc pas suffisant pour sélectionner un profil : il ne peut plus faire choisir le profil Sigma 24-105 mm f/4 pour un Canon RF 24-105 mm f/2,8. Les coefficients géométriques de haut ordre des LCP Adobe officiels sont acceptés jusqu'à une borne finie adaptée à ces profils, puis restent contrôlés avant l'application.
+Lorsque plusieurs LCP correspondent au boîtier, IPR évalue tous les candidats et retient celui dont l'identifiant d'objectif (`Lens` ou `LensPrettyName`) correspond le plus précisément aux métadonnées RAW. Une égalité exacte est prioritaire ; sinon, l'identifiant doit partager à la fois des termes significatifs et des caractéristiques numériques avec l'objectif source. Un identifiant réduit à une seule plage focale, telle que `24-105mm`, n'est donc pas suffisant pour sélectionner un profil : il ne peut plus faire choisir le profil Sigma 24-105 mm f/4 pour un Canon RF 24-105 mm f/2,8. Deux noms qui donnent une focale ou une ouverture différente désignent deux objectifs : l'un ne remplace jamais l'autre. Les coefficients sont écrits en puissances de la focale divisée par le rayon ; ceux d'un téléobjectif sont donc très grands (10¹² au sixième ordre à 800 mm). Le moteur demande seulement qu'ils soient des nombres finis. Jusqu'au 4 décembre 2026, une borne fixe refusait 533 des 3 633 profils installés par Adobe, et un objectif voisin prenait leur place : un EF-S 55-250 mm recevait le profil d'un 18-55 mm.
+
+### Profils de l'utilisateur
+
+`CameraProfileLibrary` décrit les profils comme l'utilisateur les connaît : leur nom
+(`ProfileName`, sans le boîtier) et leur origine (les siens, IPR, Adobe, autres). Deux
+profils de même nom sont distingués par leur fichier. Les siens sont dans
+`AppDataLocation/profiles/dcp`, une racine que le moteur parcourt déjà.
+
+- **Import** : le fichier est copié tel quel sous un nom qui commence par le boîtier, si
+  `UniqueCameraModel` est celui de la photo.
+- **Variante** : à partir d'un style d'IPR ou d'une autre variante, jamais d'un profil
+  d'Adobe. Le contraste transforme la courbe de tonalité, qui garde le noir, le gris moyen
+  (0,18) et le blanc. La saturation multiplie les quatre facteurs de la table de saturation ;
+  une hausse épargne les couleurs déjà pures. Les matrices du boîtier ne changent pas.
+- Un fichier écrit ne change plus, car les recettes gardent son empreinte. La suppression
+  passe par la corbeille et ne touche que ce dossier.
+
+`UniqueCameraModel` prime désormais sur le début du nom de fichier : les profils d'un
+« Canon EOS 60Da » ne sont plus proposés pour un « Canon EOS 60D ».
+
+### Source des profils d'objectif
+
+`LensSource` porte le choix fait dans **Préférences > Objectifs** (`lens/source`) :
+`auto` garde le LCP trouvé dans les racines ci-dessus et demande sinon un profil à
+Lensfun ; `adobe` s'arrête au LCP ; `lensfun` ignore le LCP. Ce choix vaut lorsque la
+recette n'a pas encore de profil. Il entre alors dans la clé des images décodées, avec la
+version de la base installée.
+
+**Lensfun.** IPR ne contient pas la base. `config/lensfun-database.json` épingle un commit
+du dépôt Lensfun, avec la taille et l'empreinte SHA-256 de chaque fichier
+(`scripts/pin_lensfun.py`). Sur demande, `LensSourceService` télécharge ces fichiers en
+HTTPS, refuse tout fichier différent et les installe en une fois dans
+`AppDataLocation/lensfun/<commit>`, avec la mention de la licence CC BY-SA 3.0.
+`LensfunProfiles` cherche ensuite le boîtier et l'objectif, puis écrit leur extrait dans
+`lensfun/profiles/*.lensfun`. La recette nomme ce fichier et son empreinte comme ceux d'un
+LCP : une mise à jour de la base ne change pas une photo déjà développée.
+
+`LensfunCalibration` lit l'extrait et calcule la distorsion (`poly3`, `poly5`, `ptlens`),
+les franges (`linear`, `poly3`) et le vignettage (`pa`) pour la focale, l'ouverture et la
+distance de la prise. Les trois couleurs sont lues une seule fois dans la photo. L'image est
+agrandie juste assez pour remplir le cadre. Un objectif mesuré sur deux capteurs réunit ses
+fiches : chaque correction vient du capteur le plus proche de celui du boîtier. Les fisheyes
+n'ont pas de correction.
+
+Le calcul est contrôlé de deux façons : `tests/check_lensfun_library.py` compare la
+référence Python à la bibliothèque officielle, au commit épinglé, sur toute la base
+([preuve](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/lensfun-library-check-v001-20261204.json) : au plus 0,0021 pixel
+d'écart sur 6 234 prises de 6 960 × 4 640 pixels ; 0,16 pixel pour les franges des
+objectifs mesurés deux fois à la même focale), et `lensfunCalibrationTests` compare le C++ à cette référence.
+
+**DNG Converter.** Sous Windows, le bouton lance `winget install --id Adobe.DNGConverter`
+dans sa propre console : l'utilisateur y lit et y accepte les conditions d'Adobe. Sans
+winget et sur les autres systèmes, il ouvre la page d'Adobe. IPR juge le résultat à la
+présence des profils, pas au code de retour.
+
+Les corrections optiques inscrites dans certains RAW ne sont pas encore lues
+([#45](https://github.com/KimntexX/IPR/issues/45)).
 
 ## DCP : couleur
 
@@ -181,7 +240,7 @@ ajoutant la valeur DNG, mais conserve un résidu et des risques de clipping.
 Aucune constante n'a été intégrée : normalisation, WB, CameraCalibration
 et Stage3Gain doivent être réconciliés pour éviter de compter deux fois
 un gain. Adobe DNG Converter reste un témoin local, pas une dépendance
-d'ouverture. Voir le [rapport évolutif, §22](https://github.com/KimntexX/IPR/blob/2ad7986d97f36341e0c610c692e4674c3bf23eab/docs/validation/analyses/analyse-base-colorimetrique.md#22-ordre-dcp-exposition-de-base-adobe-et-gamut--reprise-du-8-octobre-2026).
+d'ouverture. Voir le [rapport évolutif, §22](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/analyses/analyse-base-colorimetrique.md#22-ordre-dcp-exposition-de-base-adobe-et-gamut--reprise-du-8-octobre-2026).
 
 **Complément de diagnostic, §23 :** les blancs des six DNG concordent avec
 le candidat Canon `specular` des décodages A/B indépendants. Ce blanc,
@@ -193,7 +252,7 @@ diagonale de ce lot ne justifie pas un gain bleu supplémentaire.
 Ces mesures précèdent l'intégration contrôlée décrite ci-dessous ; elles
 ne définissent pas une règle universelle de lecture Canon. Stage3Gain
 n'a pas été mesuré par exécution du SDK.
-Voir le [rapport évolutif, §23](https://github.com/KimntexX/IPR/blob/2ad7986d97f36341e0c610c692e4674c3bf23eab/docs/validation/analyses/analyse-base-colorimetrique.md).
+Voir le [rapport évolutif, §23](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/analyses/analyse-base-colorimetrique.md).
 
 - La sélection de température de balance des blancs fournie par LibRaw est une estimation à partir de `cam_mul` et de l'inverse de `cam_xyz` (approximation de McCamy), pas la température EXIF native ni une valeur garantie.
 - L'interpolation des ForwardMatrix est un modèle simplifié. La prise en charge de `CameraCalibration`, `AnalogBalance`, `AsShotNeutral`, `ReductionMatrix`, des matrices de profil multiples et de tous les états du pipeline DNG n'est pas complète.
@@ -233,7 +292,7 @@ garantie de teinte Lab constante ni une prise en charge HDR exhaustive.
 
 Les anciennes restrictions par fichiers, schémas et versions LibRaw,
 ainsi que les mesures de cinq puis dix-neuf RAW, sont conservées dans le
-[rapport RAW/profils](https://github.com/KimntexX/IPR/blob/2ad7986d97f36341e0c610c692e4674c3bf23eab/docs/validation/analyses/analyse-base-colorimetrique.md),
+[rapport RAW/profils](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/analyses/analyse-base-colorimetrique.md),
 notamment les campagnes des §24 et suivants. Elles ne définissent plus le
 contrat courant et ne sont pas recalculées par cette mise à jour documentaire.
 
@@ -335,7 +394,7 @@ Pour instrumenter un RAW sans modifier le comportement normal, définir `IPR_LOG
 ## Installation des profils et vérifications visuelles
 
 Pour évaluer la base colorimétrique avant les réglages, suivre le
-[protocole v1](https://github.com/KimntexX/IPR/blob/2ad7986d97f36341e0c610c692e4674c3bf23eab/docs/validation/protocols/protocole-base-colorimetrique-v1.md) :
+[protocole v1](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/protocols/protocole-base-colorimetrique-v1.md) :
 diagnostic sur six scènes existantes, profils et WB explicités, puis charte
 physique pour une mesure de fidélité. Les nuanciers de prises d'escalade
 permettent une identification, pas une référence Lab garantie de la prise

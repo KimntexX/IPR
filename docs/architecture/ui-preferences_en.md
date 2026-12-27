@@ -32,6 +32,8 @@ To return to initial values, with the application closed, rename the user file t
 | `layout` | `showImageInfo`, `showHistogram`, `showFilmstrip` | Visibility, also modifiable in View. |
 | `sections` | `rawDevelopment`, `light`, `curves`, `color`, `mixer`, `grading`, `effects`, `denoise`, `sharpening`, `export` | Ten independent groups; initially RAW Development / Profile and Light are open. |
 | `selection` | `toneCurveChannel=0`, `mixerBand=0`, `gradingZone=0` | Last curve channel, mixer band, and grading zone accessed. |
+| `profiles` | `hidden=` | Camera profiles taken off the list, by name, separated by `\|`, for every camera. |
+| `lens` | `source=auto`, `adobe` or `lensfun` | Source of the lens profiles for photos opened for the first time. |
 | `export` | `format=JPEG`, `quality=92` | Last chosen format and JPEG quality; not the destination directory. |
 
 Sizes are not yet adjustable by separator dragging: they are customized in INI. Colors concern connected surfaces and main texts, not a complete light/dark theme system: some nested modules, borders, and controls keep their current palette.
@@ -78,7 +80,7 @@ The application never restores a minimized state. Maximizing or going full-scree
 
 `uiPreferencesTests` covers initial values, bounds, colors, INI roundtrip, unknown keys, unchanged future version file, off-screen geometry, and preservation of normal dimensions. `uiPreferencesQmlTests` verifies sections, selections, format/quality, absence of photo settings modification, and connection of the main window to a temporary INI.
 
-The [matrix](https://github.com/KimntexX/IPR/blob/2ad7986d97f36341e0c610c692e4674c3bf23eab/docs/validation/matrice-validation.md) distinguishes these automated tests from actual Windows/DPI/multi-screen recipe. Tests never read or write user personal preferences.
+The [matrix](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/matrice-validation.md) distinguishes these automated tests from actual Windows/DPI/multi-screen recipe. Tests never read or write user personal preferences.
 
 ## Sources
 

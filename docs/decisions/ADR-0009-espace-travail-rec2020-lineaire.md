@@ -16,7 +16,7 @@ Les neutres et opérations invariantes restent équivalents numériquement.
 Rec.2020 est choisi pour le master photographique, non parce qu'il supprimerait
 à lui seul l'écrêtage ou reproduirait Lightroom.
 
-Preuve : [campagne immuable v001](https://github.com/KimntexX/IPR/blob/2ad7986d97f36341e0c610c692e4674c3bf23eab/docs/validation/raw/comparatif-espaces-travail-v001-20261015T100527950069Z.json).
+Preuve : [campagne immuable v001](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/comparatif-espaces-travail-v001-20261015T100527950069Z.json).
 
 ## Décision
 

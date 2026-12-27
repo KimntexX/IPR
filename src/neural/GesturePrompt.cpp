@@ -183,6 +183,13 @@ bool inside(const Anchor& anchor, const PixelBox& box)
         && anchor.y >= static_cast<float>(box.top) && anchor.y < static_cast<float>(box.bottom);
 }
 
+// Whether the box holds a point in pixels; a point that is not a number is nowhere.
+bool shows(const PixelBox& box, double x, double y)
+{
+    return x >= static_cast<double>(box.left) && x < static_cast<double>(box.right)
+        && y >= static_cast<double>(box.top) && y < static_cast<double>(box.bottom);
+}
+
 } // namespace
 
 std::optional<PixelBox> maskBounds(const BinaryMask& mask)
@@ -213,6 +220,24 @@ std::optional<PixelBox> gestureArea(const BinaryMask& guide)
     const auto margin = static_cast<std::size_t>(std::max(128.0, std::nearbyint(0.18 * longer)));
     return PixelBox{bounds->left > margin ? bounds->left - margin : 0, bounds->top > margin ? bounds->top - margin : 0,
                     std::min(guide.width, bounds->right + margin), std::min(guide.height, bounds->bottom + margin)};
+}
+
+std::optional<PixelBox> gestureArea(const BinaryMask& guide, const std::vector<Click>& clicks)
+{
+    auto area = gestureArea(guide);
+    if (!area) return std::nullopt;
+    constexpr double margin = 128.0;
+    for (const auto& click : clicks) {
+        const double x = static_cast<double>(click.x) * static_cast<double>(guide.width);
+        const double y = static_cast<double>(click.y) * static_cast<double>(guide.height);
+        const bool onPhoto = shows({0, 0, guide.width, guide.height}, x, y);
+        if (!click.positive || !onPhoto || shows(*area, x, y)) continue;
+        area->left = std::min(area->left, static_cast<std::size_t>(std::max(0.0, x - margin)));
+        area->top = std::min(area->top, static_cast<std::size_t>(std::max(0.0, y - margin)));
+        area->right = std::max(area->right, std::min(guide.width, static_cast<std::size_t>(x + margin) + 1));
+        area->bottom = std::max(area->bottom, std::min(guide.height, static_cast<std::size_t>(y + margin) + 1));
+    }
+    return area;
 }
 
 std::vector<std::uint8_t> resizeBox8(const std::vector<std::uint8_t>& values, std::size_t width,
@@ -411,6 +436,31 @@ GesturePrompt gesturePrompt(const Rgb8Image& image, const BinaryMask& guide, con
     for (const auto& a : chosen)
         prompt.request.clicks.push_back({a.x / static_cast<float>(kView), a.y / static_cast<float>(kView), a.positive});
     return prompt;
+}
+
+std::size_t addClicks(GesturePrompt& prompt, const std::vector<Click>& clicks, std::size_t width, std::size_t height)
+{
+    if (!prompt.area.width() || !prompt.area.height() || prompt.area.right > width || prompt.area.bottom > height)
+        throw std::invalid_argument("The prompt does not match the photo");
+    const auto along = [](double at, std::size_t from, std::size_t length, std::size_t placed, std::size_t placedLength) {
+        return static_cast<float>((static_cast<double>(placed)
+            + (at - static_cast<double>(from)) * static_cast<double>(placedLength) / static_cast<double>(length))
+            / static_cast<double>(kView));
+    };
+    std::size_t outside = 0;
+    for (const auto& click : clicks) {
+        const double x = static_cast<double>(click.x) * static_cast<double>(width);
+        const double y = static_cast<double>(click.y) * static_cast<double>(height);
+        if (!shows(prompt.area, x, y)) {
+            ++outside;
+            continue;
+        }
+        prompt.request.clicks.push_back(
+            {along(x, prompt.area.left, prompt.area.width(), prompt.placement.left, prompt.placement.width()),
+             along(y, prompt.area.top, prompt.area.height(), prompt.placement.top, prompt.placement.height()),
+             click.positive});
+    }
+    return outside;
 }
 
 BinaryMask gestureMask(const SegmentationResult& result, const GesturePrompt& prompt, const BinaryMask& guide)

@@ -17,6 +17,7 @@ Item {
         spacing: 12
         Item { Layout.fillWidth: true }
         PreferenceButton {
+            HelpTip { text: qsTr("Ferme la confirmation et conserve l’état actuel.") }
             objectName: "cancelConfirmationButton"
             text: qsTr("Annuler")
             Layout.minimumWidth: 100
@@ -24,6 +25,7 @@ Item {
             onClicked: root.cancelled()
         }
         PreferenceButton {
+            HelpTip { text: qsTr("Exécute l’action décrite dans la confirmation.") }
             objectName: root.confirmObjectName
             text: root.confirmText
             enabled: root.confirmEnabled

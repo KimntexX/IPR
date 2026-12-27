@@ -265,60 +265,70 @@ std::vector<Segment> detect(const Image &image, const Options &options)
     const Gradients gradients = gradientsOf(plane);
     if (gradients.largest <= 0.0f)
         return {};
-    const float threshold = std::max(options.minimumGradient, options.noiseFactor * gradients.median);
-
     const double minimumLength = double(options.minimumLengthShare) * std::max(plane.width, plane.height);
     const double cosTolerance = std::cos(double(options.directionTolerance) * pi / 180.0);
     // Twice the angle: within the tolerance of a direction means within twice of its double.
     const double cosDoubled = std::cos(2.0 * double(options.directionTolerance) * pi / 180.0);
 
-    std::vector<std::uint8_t> used(plane.values.size(), 0);
+    std::vector<std::uint8_t> used(plane.values.size(), 0), inLine(plane.values.size(), 0);
     std::vector<Part> parts;
     std::vector<std::uint32_t> region;
     const std::uint32_t width = std::uint32_t(plane.width);
-    for (const std::uint32_t seed : seedsOf(gradients, threshold)) {
-        if (used[seed])
-            continue;
-        region.assign(1, seed);
-        used[seed] = 1;
-        double sumCos = gradients.doubledCos[seed], sumSin = gradients.doubledSin[seed];
-        for (size_t next = 0; next < region.size(); ++next) {
-            const std::uint32_t at = region[next];
-            const int x = int(at % width), y = int(at / width);
-            const double norm = std::hypot(sumCos, sumSin);
-            for (int j = -1; j <= 1; ++j)
-                for (int i = -1; i <= 1; ++i) {
-                    const int nx = x + i, ny = y + j;
-                    if ((i == 0 && j == 0) || nx < 0 || ny < 0 || nx >= plane.width || ny >= plane.height)
-                        continue;
-                    const std::uint32_t neighbour = std::uint32_t(ny) * width + std::uint32_t(nx);
-                    if (used[neighbour] || gradients.magnitude[neighbour] <= threshold)
-                        continue;
-                    const double agreement = norm > 0.0 ? (double(gradients.doubledCos[neighbour]) * sumCos +
-                                                           double(gradients.doubledSin[neighbour]) * sumSin) / norm
-                                                        : 1.0;
-                    if (agreement < cosDoubled)
-                        continue;
-                    used[neighbour] = 1;
-                    region.push_back(neighbour);
-                    sumCos += gradients.doubledCos[neighbour];
-                    sumSin += gradients.doubledSin[neighbour];
-                }
+    const auto read = [&](float threshold) {
+        for (const std::uint32_t seed : seedsOf(gradients, threshold)) {
+            if (used[seed])
+                continue;
+            region.assign(1, seed);
+            used[seed] = 1;
+            double sumCos = gradients.doubledCos[seed], sumSin = gradients.doubledSin[seed];
+            for (size_t next = 0; next < region.size(); ++next) {
+                const std::uint32_t at = region[next];
+                const int x = int(at % width), y = int(at / width);
+                const double norm = std::hypot(sumCos, sumSin);
+                for (int j = -1; j <= 1; ++j)
+                    for (int i = -1; i <= 1; ++i) {
+                        const int nx = x + i, ny = y + j;
+                        if ((i == 0 && j == 0) || nx < 0 || ny < 0 || nx >= plane.width || ny >= plane.height)
+                            continue;
+                        const std::uint32_t neighbour = std::uint32_t(ny) * width + std::uint32_t(nx);
+                        if (used[neighbour] || gradients.magnitude[neighbour] <= threshold)
+                            continue;
+                        const double agreement = norm > 0.0 ? (double(gradients.doubledCos[neighbour]) * sumCos +
+                                                               double(gradients.doubledSin[neighbour]) * sumSin) / norm
+                                                            : 1.0;
+                        if (agreement < cosDoubled)
+                            continue;
+                        used[neighbour] = 1;
+                        region.push_back(neighbour);
+                        sumCos += gradients.doubledCos[neighbour];
+                        sumSin += gradients.doubledSin[neighbour];
+                    }
+            }
+            if (double(region.size()) < minimumLength)
+                continue;
+            const Fitted line = fitted(region, gradients, plane.width);
+            if (line.to - line.from < minimumLength || line.wander > double(options.maximumWander) ||
+                line.width > double(options.maximumWidth))
+                continue;
+            // A band of parallel edges grows across its direction: its shape must follow its pixels.
+            const double edgeAngle = 0.5 * std::atan2(sumSin, sumCos);
+            const double follows = std::abs(line.directionX * std::cos(edgeAngle) + line.directionY * std::sin(edgeAngle));
+            if (follows < cosTolerance)
+                continue;
+            for (const std::uint32_t index : region)
+                inLine[index] = 1;
+            parts.push_back({line.centreX + line.from * line.directionX, line.centreY + line.from * line.directionY,
+                             line.centreX + line.to * line.directionX, line.centreY + line.to * line.directionY,
+                             line.contrast});
         }
-        if (double(region.size()) < minimumLength)
-            continue;
-        const Fitted line = fitted(region, gradients, plane.width);
-        if (line.to - line.from < minimumLength || line.wander > double(options.maximumWander) ||
-            line.width > double(options.maximumWidth))
-            continue;
-        // A band of parallel edges grows across its direction: its shape must follow its pixels.
-        const double edgeAngle = 0.5 * std::atan2(sumSin, sumCos);
-        const double follows = std::abs(line.directionX * std::cos(edgeAngle) + line.directionY * std::sin(edgeAngle));
-        if (follows < cosTolerance)
-            continue;
-        parts.push_back({line.centreX + line.from * line.directionX, line.centreY + line.from * line.directionY,
-                         line.centreX + line.to * line.directionX, line.centreY + line.to * line.directionY,
-                         line.contrast});
+    };
+    // Strong edges first; then, on the pixels they left, the fainter ones.
+    const float strong = std::max(options.minimumGradient, options.noiseFactor * gradients.median);
+    const float faint = std::max(options.minimumGradient, options.faintFactor * gradients.median);
+    read(strong);
+    if (options.faintFactor > 0.0f && faint < strong) {
+        used = inLine;   // what the first reading refused is free again
+        read(faint);
     }
 
     const auto longerFirst = [](const Part &a, const Part &b) {

@@ -18,11 +18,16 @@ cmake/
 config/ipr-ui.ini
 config/raw-normalization.json
 config/noise-laws.json
+config/lensfun-database.json
+# Interface translations, built into the application (P5)
+i18n/
 packaging/
 licenses/
 # Public profile index and empty folders only, never DCP or LCP files
 profiles/index.json
-profiles/dcp/.gitkeep
+profiles/dcp/
+scripts/build_ipr_profiles.py
+scripts/pin_lensfun.py
 profiles/lcp/.gitkeep
 # Production code (the analysis tools of src/tools stay on dev)
 src/README.md
@@ -36,10 +41,13 @@ src/image/
 src/panorama/
 src/profiles/
 src/providers/
+src/remote/
+services/
 src/qml/
 src/raw/
 src/neural/
 src/stack/
+src/storage/
 src/tasks/
 # Build, packaging, delivery and promotion scripts
 scripts/build-windows.ps1
@@ -56,6 +64,9 @@ scripts/release_github.py
 scripts/smoke-windows-standalone.ps1
 scripts/smoke_package.py
 scripts/windows_installer.py
+scripts/linux_appimage.py
+scripts/linux_flatpak.py
+scripts/flatpak_container.sh
 .github/
 # Documentation, without the analytic tracking
 README.md
@@ -94,8 +105,11 @@ scripts/audit_camera_levels.py
 scripts/audit_translations.py
 scripts/build_highlights_references.py
 scripts/build_noise_laws.py
+scripts/background_job.py
+scripts/validate_noise_contribution.py
 scripts/build_mixer_model.py
 scripts/build_vibrance_model.py
+scripts/ci_memory.py
 scripts/ci_scope.py
 scripts/cleanup-analysed-lighting.ps1
 scripts/compare_lumieres_visual.py
@@ -106,6 +120,7 @@ scripts/generate-test-images.ps1
 scripts/git_network.py
 scripts/make_lr_*.py
 scripts/prepare_lr_xmp_batch.py
+scripts/roadmap_graphic.py
 scripts/summarize_*.py
 scripts/test-rules.json
 # Personal IDE settings
