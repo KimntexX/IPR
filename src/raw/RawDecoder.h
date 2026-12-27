@@ -11,6 +11,7 @@
 #include <QDateTime>
 #include <QString>
 #include <QStringList>
+#include <array>
 #include <functional>
 #include <memory>
 #include <optional>
@@ -85,6 +86,8 @@ struct FormatOptions
     std::function<std::optional<double>(const QString &)> asShotWhiteBalanceKelvin;
     // For a file without an embedded preview: a quick development of its sensor data.
     ThumbnailFunction developedThumbnail;
+    // IPR develops the mosaics of this format signed, keeping the signal below black (P6).
+    bool signedDevelopment = false;
 };
 
 bool registerFormatHandler(const QStringList &extensions,
@@ -107,6 +110,26 @@ QImage decodeEmbeddedThumbnail(const QString &fileName,
 QImage developThumbnail(const QString &fileName,
                         const QSize &maximumSize,
                         QString *error = nullptr);
+
+// True for a file whose format IPR develops signed: the Canon CR2 and CR3 RAW (P6).
+bool developsSigned(const QString &fileName);
+
+// A RAW read for the camera qualification: the visible mosaic as IPR's development reads it (the
+// optical black reading applied, nothing developed) and the capture settings a session pairs on.
+struct SensorReading
+{
+    RawInput::Input input;
+    QString format;                                  // file suffix, upper case
+    std::optional<std::array<qint64, 2>> shutter;    // seconds, as an EXIF rational
+    std::optional<std::array<qint64, 2>> aperture;   // f-number, as an EXIF rational
+    std::optional<qint64> sequence;                  // capture time, seconds since the epoch
+    int bits = 0;                                    // of the white level
+};
+// Empty with a reason for a file LibRaw cannot unpack or without a Bayer mosaic.
+std::optional<SensorReading> readSensor(const QString &fileName, QString *error = nullptr);
+// A positive setting as the EXIF rational a camera writes: 1/n below a second when n is whole,
+// tenths otherwise, reduced. Empty for a value that is not positive and finite.
+std::optional<std::array<qint64, 2>> exifRational(double value);
 
 }
 

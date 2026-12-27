@@ -72,6 +72,6 @@ qu'un intermédiaire : le JSON de mesures est la seule mémoire canonique.
 - Code : `src/tools/TestRecipes.*`, `src/tools/render_server.cpp`,
   `src/tools/generate_test_images.cpp`, `tests/analysis/render.py`
 - Tests : `testImageGeneratorTests`, `tests/test_analyse_groupes.py`
-- Guides : [analyseurs](https://github.com/KimntexX/IPR/blob/2ad7986d97f36341e0c610c692e4674c3bf23eab/docs/validation/tools/analyseurs-groupes.md),
-  [générateur](https://github.com/KimntexX/IPR/blob/2ad7986d97f36341e0c610c692e4674c3bf23eab/docs/validation/tools/generateur-images-tests.md)
+- Guides : [analyseurs](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/tools/analyseurs-groupes.md),
+  [générateur](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/tools/generateur-images-tests.md)
 - Règle : section « Génération des images de tests » d'`AGENTS.md`

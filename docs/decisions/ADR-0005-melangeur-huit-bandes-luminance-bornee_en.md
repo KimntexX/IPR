@@ -11,14 +11,14 @@
 
 **Reading on 31 October 2026:** this retains the initial 4 October model and
 migrations. The current mixer has evolved toward response tables described in
-the [single report](https://github.com/KimntexX/IPR/blob/2ad7986d97f36341e0c610c692e4674c3bf23eab/docs/validation/analyses/analyse-color-mixer.md). The master
+the [single report](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/analyses/analyse-color-mixer.md). The master
 and luminance coefficients now follow ADR-0009. Old comparator switches at the
-end are not current CLI instructions; use the [analyzer guide](https://github.com/KimntexX/IPR/blob/2ad7986d97f36341e0c610c692e4674c3bf23eab/docs/validation/tools/analyseurs-groupes.md).
+end are not current CLI instructions; use the [analyzer guide](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/tools/analyseurs-groupes.md).
 
 The HSL campaign showed grays assigned to H=0, positive luminance gains above
 ×20 in some dark regions and saturation/Y coupling. The final circle labeled
 “purple” actually controlled300° magenta. See the
-[extended corpus](https://github.com/KimntexX/IPR/blob/2ad7986d97f36341e0c610c692e4674c3bf23eab/docs/validation/analyses/analyse-color-mixer-corpus-etendu-2026-10-04.md).
+[extended corpus](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/analyses/analyse-color-mixer-corpus-etendu-2026-10-04.md).
 
 ## Decision
 

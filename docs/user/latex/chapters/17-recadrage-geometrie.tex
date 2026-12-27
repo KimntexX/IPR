@@ -10,15 +10,18 @@ forme de rectangle ; revenir à l’onglet \emph{Réglages} affiche l’image re
 ne dégradent aucun pixel. Le recadrage et les transformations suivent l’image.
 
 \section{Redresser d’après les lignes}
-IPR lit les lignes droites de la photo et propose une correction, que les curseurs
-de \emph{Transformations} montrent ensuite et qui s’annule comme les autres étapes.
-\emph{Niveau} propose une rotation ; \emph{Verticales} rend aussi les verticales
-parallèles, si la photo en a assez ; \emph{Complet} fait de même avec les horizontales.
-La proposition vaut surtout pour un horizon ou un bâtiment. Sans lignes assez longues
-ou qui s’accordent, IPR n’en fait aucune : le bouton se borde de rouge et grossit
-légèrement, et un message \emph{Erreur} donne la raison pendant deux secondes avant de
-s’estomper. Tout bouton dont la commande échoue réagit de la même façon, et la raison
-reste écrite dans la zone des messages, en bas de la fenêtre.
+IPR lit les lignes de la photo et propose une correction, visible dans
+les curseurs de \emph{Transformation}. \emph{Niveau} propose une rotation.
+\emph{Verticales} redresse aussi la perspective verticale si les lignes
+suffisent. \emph{Complet} traite également les lignes horizontales.
+Chaque correction s’annule depuis l’historique.
+
+Si les premiers contours sont insuffisants, une seconde lecture recherche
+les horizons moins contrastés. De petites verticales, comme les bords de
+piliers, peuvent confirmer la direction d’une ligne longue. Si les repères
+restent insuffisants ou se contredisent, IPR conserve la géométrie et
+affiche le motif du refus. Utiliser alors le curseur \emph{Rotation}
+ou les commandes de perspective pour faire l’ajustement à la main.
 
 \attention{IPR ne connaît pas la scène : deux fils électriques en travers d’un paysage
 lui ressemblent à un horizon. Regarder le résultat avant de le garder.}
@@ -29,7 +32,7 @@ qu’au relâchement, et le geste compte pour une étape. La liste \emph{Format}
 des proportions, y compris celles d’origine ; les champs \emph{Gauche}, \emph{Haut},
 \emph{Largeur} et \emph{Hauteur} donnent une saisie numérique en pour cent du cadre.
 
-\section{Transformations}
+\section{Transformation}
 \begin{itemize}
 \item \emph{Rotation} : de -45° à 45°, pour redresser un horizon. Une grille
 d’alignement apparaît dans le cadre tant qu’un curseur de transformation est tenu ;

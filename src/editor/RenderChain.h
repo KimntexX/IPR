@@ -80,6 +80,10 @@ ColorPipeline::WorkingImage originalRegion(const ColorPipeline::WorkingImage &so
 ColorPipeline::WorkingImage workingRegion(const ColorPipeline::WorkingImage &source, const Settings &settings,
                                           const ipr::Recti &region, const WholeMeasures &measures);
 
+// Where the canvas holds the photo, for its retouches: F32 of one channel, 1 on the photo, of a
+// source with transparent pixels; empty for an opaque one.
+ipr::Image photoPresence(const ColorPipeline::WorkingImage &source, const Geometry::Settings &geometry, double pixelScale);
+
 // The colour entering the point colour: the tones' output (F32 of three channels, whole canvas), from the
 // cache when it kept it. Empty on failure.
 ipr::Image tonesOutput(const ColorPipeline::WorkingImage &source, const Settings &settings, double pixelScale,

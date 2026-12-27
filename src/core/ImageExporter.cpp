@@ -1,4 +1,5 @@
 #include "ImageExporter.h"
+#include "UserMessage.h"
 
 #include "WorkingColorSpace.h"
 #include "Types.h"
@@ -55,7 +56,7 @@ bool writeLinearDng(const ColorPipeline::WorkingImage &image,
     TIFF *tiff = openTiffForWrite(fileName);
     if (!tiff) {
         if (error)
-            *error = QStringLiteral("Impossible de créer le fichier DNG.");
+            *error = QCoreApplication::translate("ImageExporter", "Impossible de créer le fichier DNG.");
         return false;
     }
 
@@ -112,7 +113,7 @@ bool writeLinearDng(const ColorPipeline::WorkingImage &image,
         TIFFClose(tiff);
         QFile::remove(fileName);
         if (error)
-            *error = QStringLiteral("Impossible d'écrire les métadonnées DNG.");
+            *error = UserMessage::logged(QCoreApplication::translate("ImageExporter", "IPR n’a pas pu enregistrer le fichier. Vérifiez le format et la destination. Les détails sont dans le journal."), "Impossible d'écrire les métadonnées DNG.");
         return false;
     }
 
@@ -131,7 +132,7 @@ bool writeLinearDng(const ColorPipeline::WorkingImage &image,
             TIFFClose(tiff);
             QFile::remove(fileName);
             if (error)
-                *error = QStringLiteral("Impossible d'écrire les pixels DNG.");
+                *error = QCoreApplication::translate("ImageExporter", "Impossible d'écrire les pixels DNG.");
             return false;
         }
     }
@@ -142,7 +143,7 @@ bool writeLinearDng(const ColorPipeline::WorkingImage &image,
     if (!flushed) {
         QFile::remove(fileName);
         if (error)
-            *error = QStringLiteral("Impossible de terminer l'écriture du DNG.");
+            *error = UserMessage::logged(QCoreApplication::translate("ImageExporter", "IPR n’a pas pu enregistrer le fichier. Vérifiez le format et la destination. Les détails sont dans le journal."), "Impossible de terminer l'écriture du DNG.");
         return false;
     }
     return true;
@@ -286,7 +287,7 @@ Result publishEncoded(const QString &target, const QString &format,
 }
 
 Result write(const ColorPipeline::WorkingImage &rendered, const QString &target,
-             const QString &format, int quality)
+             const QString &format, int quality, const PhotoSignature::Style *signature)
 {
     const QString normalized = normalizedFormat(format);
     const QString normalizedTarget = normalizedPath(target, normalized);
@@ -327,7 +328,7 @@ Result write(const ColorPipeline::WorkingImage &rendered, const QString &target,
     if (jpeg)
         writer.setQuality(qBound(0, quality, 100));
     QString colorError;
-    const QImage output = ColorPipeline::toSrgb(
+    QImage output = ColorPipeline::toSrgb(
         rendered,
         jpeg ? ColorPipeline::OutputFormat::Jpeg8Bit
              : ColorPipeline::OutputFormat::HighBitDepth,
@@ -336,6 +337,8 @@ Result write(const ColorPipeline::WorkingImage &rendered, const QString &target,
         destination.cancelWriting();
         return {false, tr("Échec de la conversion couleur : %1").arg(colorError)};
     }
+    if (signature)
+        PhotoSignature::draw(output, *signature);
     if (!writer.write(output)) {
         destination.cancelWriting();
         return {false, tr("Échec de l'export : %1").arg(writer.errorString())};

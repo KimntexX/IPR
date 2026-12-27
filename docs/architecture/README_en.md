@@ -14,7 +14,7 @@ This area contains reference documents that describe components, data contracts,
 - [Extensible formats and characterization storage](../decisions/ADR-0012-formats-extensibles-et-caracterisations_en.md): future adapters, DCP/JSON/SQLite, first package and remaining transition.
 - [RAW opening roadmap](roadmap-ouverture-raw.md): highlights, camera contexts, caches and planned R5/6D Mark II corpus.
 - [RAW decoder roadmap](roadmap-decodeurs-raw.md): LibRaw separation, Canon qualification and automated camera integration.
-- [OpenCV-independent image layer](roadmap-couche-image-sans-opencv.md): measured use, stages and removal of unused `imgcodecs`.
+- [OpenCV-independent image layer](roadmap-couche-image-sans-opencv.md) covers the migration, reference tests and photographic revalidation.
 - [Light roadmap](roadmap-lumieres.md): six controls, integrated plan B, Rec.2020 campaigns and 21 October highlight reservation.
 - [Lightroom feature inventory](roadmap-fonctions-lightroom.md): coverage, implementation status and planning.
 - [Editing foundation of the beta, B0](socle-edition-b0.md), in French: inventory, decisions, task runner, CBOR recipe, history, local value maps and B0.4 report.
@@ -35,7 +35,7 @@ This area contains reference documents that describe components, data contracts,
 - [Source Tree](../../src/README.md): C++/QML domains and internal `iprEngine` library.
 - [UI Preferences](ui-preferences.md): user INI, geometry, sections, colors, and extensible schema.
 - [Standalone Windows Build](build-windows-standalone.md): portable configuration, dependencies, and restrictions on third-party profiles.
-- [Measurements and Curves](https://github.com/KimntexX/IPR/blob/2ad7986d97f36341e0c610c692e4674c3bf23eab/docs/validation/metrics/README.md): CSV provenance and comparison limits.
+- [Measurements and Curves](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/metrics/README.md): CSV provenance and comparison limits.
 
 [Common format import](import-images_en.md): RAW/raster adapters, Rec.2020
 contract, metadata, capabilities and cache/profile validation.

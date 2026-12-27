@@ -14,7 +14,7 @@ without photo/ISO lists; configuration updates are tracked automatically
 and calibration is requested by default. Source baseline, DCP offset and
 external compensation remain distinct.
 
-[RAW/profile report §48](https://github.com/KimntexX/IPR/blob/2ad7986d97f36341e0c610c692e4674c3bf23eab/docs/validation/analyses/analyse-base-colorimetrique.md#48-résidu-r7--recalage-et-coefficient-candidat--15-octobre-2026)
+[RAW/profile report §48](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/analyses/analyse-base-colorimetrique.md#48-résidu-r7--recalage-et-coefficient-candidat--15-octobre-2026)
 identifies −0.02 EV pre-DCP R7 Camera Neutral compensation. Source DNG +0.35 EV
 remains documented; compensation is not a new measurement of that metadata.
 The user accepts the rendition and requests integration without changing R6,
@@ -82,7 +82,7 @@ not declared solved; low/mid-ISO R7 and other cameras need validation before exp
 Check selection/isolation, DCP/WB composition and cache/restoration, then replay
 16 unchanged R6 and 3 R7 matching the accepted native candidate.
 
-Executed evidence: [19-RAW production replay](https://github.com/KimntexX/IPR/blob/2ad7986d97f36341e0c610c692e4674c3bf23eab/docs/validation/raw/integration-profile-rendering-v001-20261015T220248871933Z.json).
+Executed evidence: [19-RAW production replay](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/integration-profile-rendering-v001-20261015T220248871933Z.json).
 All 16 R6 controls and 3 R7 candidates match exactly on the step-8 grid.
 All 22 Windows CTests pass; this is not full-resolution pixel certification
 or validation of every ISO.

@@ -1,5 +1,6 @@
 #include "RawNormalization.h"
 #include "CameraCharacterization.h"
+#include "CameraProfileEngine.h"
 
 #include <QCryptographicHash>
 #include <QFile>
@@ -62,6 +63,8 @@ std::optional<Calibration> resolve(const QString &manifestPath,
         {QFileInfo(c.fileName).suffix(), c.cameraMake, c.cameraModel, c.black,
          c.globalBlack, c.nativeWhiteLevel, c.specularWhiteLevel, c.decoderId, c.decoderVersion}, reason);
     if (!selected) return std::nullopt;
+    // IPR's styles need the sensor's true white and nothing else: their brightness is in their curve.
+    const bool ownStyle = CameraProfileEngine::isIprProfile(c.profilePath);
     const QString profileHash = hashFile(c.profilePath);
     if (profileHash.isEmpty())
         return reject("Cannot verify profile hash.");
@@ -70,7 +73,7 @@ std::optional<Calibration> resolve(const QString &manifestPath,
         const auto entry = *selected;
         if (!digest(entry.value("profile_sha256").toString()))
             return reject("Invalid normalization hash.");
-        if (entry.value("profile_sha256").toString() != profileHash)
+        if (!ownStyle && entry.value("profile_sha256").toString() != profileHash)
             return reject("Profile outside characterized rendering conditions.");
         const double white = entry.value("white_level").toDouble(-1);
         const double ev = entry.value("baseline_exposure_ev").toDouble(100);
@@ -82,9 +85,9 @@ std::optional<Calibration> resolve(const QString &manifestPath,
             if (white <= double(c.globalBlack) + c.black[channel] + 256)
                 return reject("Measured black does not match normalization contract.");
         }
-        result = Calibration{unsigned(white), ev, entry.value("provenance").toString()};
+        result = Calibration{unsigned(white), ownStyle ? 0.0 : ev, entry.value("provenance").toString()};
     }
-    if (!result || !root.contains("profile_rendering"))
+    if (!result || ownStyle || !root.contains("profile_rendering"))
         return result;
     const auto rendering = root.value("profile_rendering");
     if (!rendering.isArray() || rendering.toArray().size() > 256)

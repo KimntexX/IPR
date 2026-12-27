@@ -39,4 +39,4 @@ the branch below as-shot reference temperature.
 
 - [Adjustment specification](../specifications/reglages-photographiques.md)
 - [Courses and constant guide](../scholar/README_en.md)
-- [Validation matrix](https://github.com/KimntexX/IPR/blob/2ad7986d97f36341e0c610c692e4674c3bf23eab/docs/validation/matrice-validation.md)
+- [Validation matrix](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/matrice-validation.md)

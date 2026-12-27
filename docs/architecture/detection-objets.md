@@ -29,16 +29,15 @@ corrige, et le résultat est un masque ordinaire, éditable et enregistré dans 
 | Palier | Contenu | Critère de passage |
 | --- | --- | --- |
 | D0 | Corpus, annotations, plans gelés, licences lues à la source | Manifeste figé, droits écrits. **Licences de code lues, poids en partie** |
-| D1 | Lignes par méthode classique, sans réseau | Moteur et panneau intégrés ; [résultats et limites](https://github.com/KimntexX/IPR/blob/2ad7986d97f36341e0c610c692e4674c3bf23eab/docs/validation/analyses/analyse-detection.md) |
+| D1 | Lignes par méthode classique, sans réseau | Moteur et panneau intégrés ; [résultats et limites](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/analyses/analyse-detection.md) |
 | D2 | Banc Python de détourage guidé, après les essais historiques au clic | Guides et références figés, amélioration mesurée en pixels natifs, revue par famille |
 | D3 | Moteur C++ pour le détourage guidé | Parité auteur/ONNX si réseau retenu, coordonnées exactes après géométrie, annulation, mémoire bornée. **Moteur ONNX fait** (`ObjectSegmenter`, 18 novembre) ; invite tirée du geste en parité exacte avec le banc (`GesturePrompt`, 27 novembre) |
 | D4 | Tracé, pinceau et masque affiné dans l'interface et la recette | Enregistrement, réouverture du masque sans recalcul et retouche manuelle. **Recette** : formes `polygon`, `rasterCorrection` et `object` (actif `.ipr-data`), format 16 ; **service de modèle** et préférence (27 novembre) ; raccordement du modèle dans l'éditeur en cours |
 | D5 | Détection automatique et préfiltres | D4 stabilisé et protocole propre à la détection |
 
-D1 est utile même si le reste échoue, et précède tout réseau, comme le demande la feuille de route :
-ne pas imposer un réseau si la méthode simple suffit. Il ne doit pas s'appuyer sur OpenCV, dont la
-[sortie est planifiée](roadmap-couche-image-sans-opencv.md) : gradients, regroupement de segments et
-points de fuite s'écrivent avec les noyaux déjà nécessaires.
+D1 précède le détourage neuronal. Les gradients, le regroupement de segments
+et les points de fuite utilisent les noyaux de la
+[couche image d'IPR](roadmap-couche-image-sans-opencv.md).
 
 ## 3. Modèles étudiés pour les premiers essais au clic
 
@@ -50,7 +49,7 @@ points de fuite s'écrivent avec les noyaux déjà nécessaires.
 
 Tailles relevées dans un [tableau comparatif d'Ultralytics](https://docs.ultralytics.com/models/mobile-sam), de
 seconde main. Un [paquet ONNX communautaire](https://huggingface.co/Heliosoph/sam-onnx) annonce un fonctionnement
-quasi temps réel sur CPU : **à mesurer chez nous**. Licences [lues à la source](https://github.com/KimntexX/IPR/blob/2ad7986d97f36341e0c610c692e4674c3bf23eab/docs/validation/analyses/analyse-detection.md#d0--licences-lues-à-la-source)
+quasi temps réel sur CPU : **à mesurer chez nous**. Licences [lues à la source](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/analyses/analyse-detection.md#d0--licences-lues-à-la-source)
 le 5 novembre 2026, sans téléchargement de poids.
 
 Pour la détection reportée : les modèles YOLO d'Ultralytics sont annoncés sous AGPL-3.0, celle d'IPR, ce qui
@@ -99,8 +98,8 @@ source, un plafond, et une perte sans conséquence : il se recalcule.
 
 ## 6. Validation
 
-Le [protocole B5](https://github.com/KimntexX/IPR/blob/2ad7986d97f36341e0c610c692e4674c3bf23eab/docs/validation/protocols/protocole-detection.md) conserve les
-conditions des premiers essais. Le [rapport](https://github.com/KimntexX/IPR/blob/2ad7986d97f36341e0c610c692e4674c3bf23eab/docs/validation/analyses/analyse-detection.md)
+Le [protocole B5](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/protocols/protocole-detection.md) conserve les
+conditions des premiers essais. Le [rapport](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/analyses/analyse-detection.md)
 trace les campagnes dans l'ordre chronologique et les JSON font foi pour les
 mesures. Les essais au clic restent disponibles comme références historiques.
 Le nouveau banc compare les méthodes d'affinage à partir d'un guide dessiné.
@@ -108,7 +107,7 @@ Le nouveau banc compare les méthodes d'affinage à partir d'un guide dessiné.
 Gardée séparée de la qualité de reconstruction de B3, comme le demande la feuille de route.
 
 - **Corpus :** les photos de l'utilisateur, séparées par séance et par boîtier, jamais des recadrages d'une
-  même rafale. Prévoir environ cent objets avec l'[annotateur manuel de banc](https://github.com/KimntexX/IPR/blob/2ad7986d97f36341e0c610c692e4674c3bf23eab/docs/validation/tools/annotateur-segmentation.md) pour le comparatif D2, répartis en classes de
+  même rafale. Prévoir environ cent objets avec l'[annotateur manuel de banc](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/tools/annotateur-segmentation.md) pour le comparatif D2, répartis en classes de
   difficulté : objet net sur fond simple, feuillage et cheveux, objet fin, occlusion, faible lumière, bruit.
 - Mesurer le recouvrement et la qualité de bord en pixels natifs, par famille
   et type de guide. Pour les lignes, conserver l'erreur d'angle. Mesurer la
@@ -143,7 +142,7 @@ distinguées des références manuelles et des prédictions brutes. L'architectu
 et les poids initiaux du futur modèle restent à choisir ; préparer ce corpus
 ne signifie pas qu'un apprentissage depuis zéro sera suffisant à cette échelle.
 
-Le [guide détaillé du corpus](https://github.com/KimntexX/IPR/blob/2ad7986d97f36341e0c610c692e4674c3bf23eab/docs/validation/tools/constituer-corpus-segmentation.md)
+Le [guide détaillé du corpus](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/tools/constituer-corpus-segmentation.md)
 définit les prises, intentions, catégories, masques, zones incertaines,
 relectures et inventaires par photo. Le prototype utilise les coordonnées de
 la source orientée et conserve des révisions immuables. Les brouillons et
@@ -248,9 +247,9 @@ ne décide ni du futur modèle propre ni d’une dépendance de production B5.
    inventaires distincts. Un fond non annoté n’est pas un exemple négatif de
    personne, d’animal ou de ciel ; l’arrière-plan dépend du sujet désigné.
 
-Le [prévol actuel](https://github.com/KimntexX/IPR/blob/2ad7986d97f36341e0c610c692e4674c3bf23eab/docs/validation/raw/b5-learning-readiness-v001-20261118T132000Z.json)
+Le [prévol actuel](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/b5-learning-readiness-v001-20261118T132000Z.json)
 refuse l’apprentissage : 32 objets sur une seule prise train, validation vide.
-Le [diagnostic](https://github.com/KimntexX/IPR/blob/2ad7986d97f36341e0c610c692e4674c3bf23eab/docs/validation/raw/b5-reviewed-diagnostic-v001-20261118T132448Z.json)
+Le [diagnostic](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/b5-reviewed-diagnostic-v001-20261118T132448Z.json)
 met notamment en évidence le choix incorrect d’un fragment de personne malgré
 une meilleure proposition disponible. La priorité est la diversité des références,
 pas un entraînement prolongé sur ces 32 masques. Aucun poids supplémentaire
@@ -277,7 +276,7 @@ Six tests synthétiques couvrent cache réutilisable, effet des guides, gradient
 entrées invalides, pixels incertains et reprise exacte modèle/optimiseur après
 un pas technique. Aucun de ces tests n’apprend depuis les photos de l’utilisateur.
 
-La [preuve technique](https://github.com/KimntexX/IPR/blob/2ad7986d97f36341e0c610c692e4674c3bf23eab/docs/validation/raw/b5-conv-model-preparation-v002-20261118T221616Z.json)
+La [preuve technique](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/b5-conv-model-preparation-v002-20261118T221616Z.json)
 porte sur une entrée synthétique 512×512 en F32/CPU, avec quatre threads.
 Elle vérifie l’égalité du chemin direct et du chemin à encodage conservé.
 Les durées sont celles d’un seul passage, pas un budget d’inférence qualifié.
@@ -285,7 +284,7 @@ Le raffinement local en haute définition n’est pas encore implémenté ; cett
 architecture seule ne prouve donc pas un gain sur les petites prises. La forme
 du modèle, ses pertes et sa capacité seront jugées sur le pilote indépendant.
 
-Le [lot d’annotation](https://github.com/KimntexX/IPR/blob/2ad7986d97f36341e0c610c692e4674c3bf23eab/docs/validation/raw/b5-conv-annotation-plan-v002-20261118T221501Z.json)
+Le [lot d’annotation](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/b5-conv-annotation-plan-v002-20261118T221501Z.json)
 prépare 27 références supplémentaires sur 12 photos, sans téléchargement de poids.
 Le calendrier d’apprentissage, le chargeur final et l’export ONNX ne sont pas
 annoncés terminés : ils suivent la réception et l’audit de ces références.
@@ -294,7 +293,7 @@ SAM reste le témoin figé. Aucun raccordement de production n’est effectué.
 
 ## Réception du lot et état opérationnel — 19 novembre 2026
 
-Le [lot figé](https://github.com/KimntexX/IPR/blob/2ad7986d97f36341e0c610c692e4674c3bf23eab/docs/validation/raw/b5-conv-pilot-input-v001-20261119T125017Z.json) contient 47 masques train
+Le [lot figé](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/b5-conv-pilot-input-v001-20261119T125017Z.json) contient 47 masques train
 sur huit prises et 12 validation sur cinq prises/quatre groupes. Le garde-fou
 minimal passe ; la qualification reste exploratoire. Les contours humains sont
 conservés, y compris les intentions de regroupement explicitement enregistrées.
@@ -307,7 +306,7 @@ Il équilibre le tirage par prise. Les entrées passent à 512 pixels ; un raffi
 local à meilleure résolution reste nécessaire à étudier pour les petits détails.
 `tests/study_conv_segmentation.py` vérifie maintenant la boucle réelle,
 avec budgets mémoire/temps et sauvegarde de l’état. Un
-[contrôle de 32 pas](https://github.com/KimntexX/IPR/blob/2ad7986d97f36341e0c610c692e4674c3bf23eab/docs/validation/raw/b5-conv-smoke-result-v001-20261119T125220Z.json) s’achève sans erreur
+[contrôle de 32 pas](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/b5-conv-smoke-result-v001-20261119T125220Z.json) s’achève sans erreur
 technique, mais ses sorties restent mauvaises. Il ne valide pas la qualité du
 réseau ni une comparaison avec SAM. Le pilote comparatif plus long et l’export
 ONNX restent à préparer ; aucune intégration de ce modèle dans IPR.
@@ -340,18 +339,18 @@ sans changer les paquets du CPU. Les versions minimales d’étude sont épingl�
 Aucun nouveau poids de réseau n’est téléchargé. Aucun outil CUDA système ni
 pilote NVIDIA n’est remplacé. Le programme commun accepte explicitement CPU ou CUDA.
 
-Le [contrôle GPU](https://github.com/KimntexX/IPR/blob/2ad7986d97f36341e0c610c692e4674c3bf23eab/docs/validation/raw/b5-conv-cuda-qualification-v001-20261119T131134Z.json) teste la RTX 3060 12 Gio,
+Le [contrôle GPU](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/b5-conv-cuda-qualification-v001-20261119T131134Z.json) teste la RTX 3060 12 Gio,
 FP32 avec TF32 désactivé. Sortie maximale CPU/GPU : écart 7,45×10⁻⁸, critère
 accepté. Les gradients sont finis mais le critère élémentaire initial échoue :
 un biais du dernier décodeur présente environ 4,4×10⁻⁵ d’écart, norme relative
 L2 0,00103. Le seuil n’est pas relâché a posteriori. Le
-[diagnostic indépendant](https://github.com/KimntexX/IPR/blob/2ad7986d97f36341e0c610c692e4674c3bf23eab/docs/validation/raw/b5-conv-cuda-gradient-diagnostic-v001-20261119T131339Z.json) en F64 sur
+[diagnostic indépendant](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/b5-conv-cuda-gradient-diagnostic-v001-20261119T131339Z.json) en F64 sur
 64×96 donne 1,11×10⁻¹⁶ en sortie et 5,55×10⁻¹⁷ sur les gradients. Cela est compatible
 avec des différences numériques FP32 ; l’identité des trajectoires CPU et CUDA
 n’est pas qualifiée. Le programme doit conserver cette limite dans les futurs
 comparatifs, sans annoncer une égalité bit à bit entre matériels.
 
-Un [essai CUDA complet d’un pas](https://github.com/KimntexX/IPR/blob/2ad7986d97f36341e0c610c692e4674c3bf23eab/docs/validation/raw/b5-conv-cuda-runner-result-v001-20261119T131431Z.json) passe avec
+Un [essai CUDA complet d’un pas](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/b5-conv-cuda-runner-result-v001-20261119T131431Z.json) passe avec
 les données réelles, le même code, gradients déterministes acceptés par PyTorch,
 et sauvegarde finale. Le support est fonctionnel pour de futurs essais contrôlés ;
 il ne valide ni la qualité du modèle ni une concordance stricte des mises à jour
@@ -361,13 +360,13 @@ de passage avant de disposer d’une mesure adaptée.
 
 ## Verdict du premier pilote convolutif — 19 novembre 2026
 
-Le [pilote 2×1 024 pas](https://github.com/KimntexX/IPR/blob/2ad7986d97f36341e0c610c692e4674c3bf23eab/docs/validation/raw/b5-conv-cpu-pilot-summary-v001-20261119T130701Z.json) est terminé :
+Le [pilote 2×1 024 pas](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/b5-conv-cpu-pilot-summary-v001-20261119T130701Z.json) est terminé :
 aucun checkpoint n’est retenu pour IPR. IoU moyenne par photo sur la validation :
 0,364 et 0,092 pour les deux graines, 0,344 pour le témoin combiné, 0,915 pour SAM.
 Ce sont cinq photos/quatre groupes, métriques sur grille 512, pas des résultats
 généralistes ni une qualification des contours natifs.
 
-Le [diagnostic](https://github.com/KimntexX/IPR/blob/2ad7986d97f36341e0c610c692e4674c3bf23eab/docs/validation/raw/b5-conv-cpu-pilot-diagnostic-v001-20261119T134647Z.json) identifie une
+Le [diagnostic](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/b5-conv-cpu-pilot-diagnostic-v001-20261119T134647Z.json) identifie une
 limite structurelle du prototype : les cartes de clics sont conditionnées localement,
 sans information de cible transmise globalement. Le déplacement d’un clic ne
 modifie qu’une région locale dans la vérification sur une photo train. La qualité
@@ -428,20 +427,20 @@ exactement quatre fois par graine, sans transformer cette photo en 32 prises.
 
 Le chargeur prépare des RGB/masques uint8 et développe un seul exemple en
 flottants au moment du calcul. Les cartes de guides ne sont plus toutes retenues
-en RAM. Le contrôle ponctuel de [concordance](https://github.com/KimntexX/IPR/blob/2ad7986d97f36341e0c610c692e4674c3bf23eab/docs/validation/raw/b5-global-prompt-input-concordance-v001-20261119T174033Z.json)
+en RAM. Le contrôle ponctuel de [concordance](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/b5-global-prompt-input-concordance-v001-20261119T174033Z.json)
 vérifie bit à bit RGB, masque et guides sur les 59 références par rapport à la
 préparation Git historique ; aucun ancien moteur n’est maintenu ou sélectionnable.
 Stockage RGB/masques préparés : environ 59 Mio, hors petit cache RGB source.
 
-Le [contrôle synthétique figé](https://github.com/KimntexX/IPR/blob/2ad7986d97f36341e0c610c692e4674c3bf23eab/docs/validation/raw/b5-global-prompt-gate-plan-v002-20261119T173119Z.json) et son
-[résultat](https://github.com/KimntexX/IPR/blob/2ad7986d97f36341e0c610c692e4674c3bf23eab/docs/validation/raw/b5-global-prompt-gate-result-v002-20261119T173119Z.json) passent sur les deux graines,
+Le [contrôle synthétique figé](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/b5-global-prompt-gate-plan-v002-20261119T173119Z.json) et son
+[résultat](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/b5-global-prompt-gate-result-v002-20261119T173119Z.json) passent sur les deux graines,
 1 024 pas chacune, GPU FP32, sans images naturelles : IoU moyennes 0,992 / 0,981,
 rappel des parties éloignées 0,996 / 0,991, tous les clics respectés. Les 80 exemples
 représentent 48 scènes, dont 32 paires de cibles sur une même image. Ce contrôle
 qualifie une capacité de guidage et ne qualifie ni les objets photographiques,
 ni une reconnaissance de classe, ni les contours natifs.
 
-Le [pilote photographique v002](https://github.com/KimntexX/IPR/blob/2ad7986d97f36341e0c610c692e4674c3bf23eab/docs/validation/raw/b5-global-prompt-photo-summary-v001-20261119T175041Z.json) reste
+Le [pilote photographique v002](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/b5-global-prompt-photo-summary-v001-20261119T175041Z.json) reste
 insuffisant : moyennes par photo de validation **0,116 / 0,158**, contre 0,344
 pour le combiné et 0,915 pour SAM. Aucun checkpoint n’est retenu pour IPR.
 Les changements sont un ensemble (contexte, conditionnement, coordonnées, perte,
@@ -454,11 +453,11 @@ un petit lot train avant une nouvelle recherche de variantes sur la validation.
 
 La campagne nocturne confirme un fort écart train/validation. La suite préparée
 compare d'abord SAM 2.1 tiny intact à une adaptation des têtes, puis envisage la
-distillation vers le CNN courant. Le [plan figé](https://github.com/KimntexX/IPR/blob/2ad7986d97f36341e0c610c692e4674c3bf23eab/docs/validation/raw/b5-transfer-preparation-plan-v001-20261120T092313Z.json)
+distillation vers le CNN courant. Le [plan figé](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/b5-transfer-preparation-plan-v001-20261120T092313Z.json)
 ne remplace ni le modèle de production ni les annotations. Aucune traduction ni
 modification du worktree moteur de Claude n'est réalisée ici.
 
-La [faisabilité GPU](https://github.com/KimntexX/IPR/blob/2ad7986d97f36341e0c610c692e4674c3bf23eab/docs/validation/raw/b5-sam-transfer-feasibility-v001-20261120T091646Z.json) charge les poids
+La [faisabilité GPU](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/b5-sam-transfer-feasibility-v001-20261120T091646Z.json) charge les poids
 locaux : 38 962 498 paramètres au total, dont 4 221 329 dégélés dans
 `sam_prompt_encoder` et `sam_mask_decoder`. Encodeur image et mémoire vidéo gelés.
 Une seule passe synthétique avant/arrière, **zéro mise à jour d'optimiseur** :
@@ -504,7 +503,7 @@ un temps d'apprentissage ou une qualité atteignable.
 
 ### Contrat photographique T1 vérifié — 20 novembre 2026
 
-Le [contrôle sur deux cibles train](https://github.com/KimntexX/IPR/blob/2ad7986d97f36341e0c610c692e4674c3bf23eab/docs/validation/raw/b5-sam-photo-fit-summary-v001-20261120T094127Z.json) passe :
+Le [contrôle sur deux cibles train](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/b5-sam-photo-fit-summary-v001-20261120T094127Z.json) passe :
 parité exacte avant mise à jour avec le prédicteur officiel (logits/scores en
 mode unique et multiple, repères natifs), 128 mises à jour des têtes par ordre,
 paramètres gelés inchangés et checkpoints de têtes relus exactement. La réparation
@@ -516,7 +515,7 @@ le protocole de T2 et la nouvelle validation humaine sont encore nécessaires.
 ### Priorité de l'événement réservé — 20 novembre 2026
 
 Une confirmation utilisateur regroupe le voyage du 60D (5–15 octobre 2025),
-qui contenait aussi deux cas test. La [politique événementielle](https://github.com/KimntexX/IPR/blob/2ad7986d97f36341e0c610c692e4674c3bf23eab/docs/validation/raw/b5-transfer-event-safe-worklist-v002-20261120T095244Z.json)
+qui contenait aussi deux cas test. La [politique événementielle](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/b5-transfer-event-safe-worklist-v002-20261120T095244Z.json)
 quarantaine donc les 17 autres cas pour le transfert, sans réécrire l'historique.
 Les filtres de préparation excluent les événements réservés avant lecture des
 pixels ; un simple groupe boîtier/date n'est pas suffisant. Le catalogue manuel
@@ -540,7 +539,7 @@ La chaîne est `study_sam_transfer.py` (train seul),
 `sam_transfer_data.py` porte les guides train et le cache borné des seules
 caractéristiques brutes de l'encodeur figé. États et protocoles sont épinglés
 avant lancement ; aucune sélection automatique en production. Le détail et les
-limites restent dans le [rapport unique](https://github.com/KimntexX/IPR/blob/2ad7986d97f36341e0c610c692e4674c3bf23eab/docs/validation/analyses/analyse-detection.md).
+limites restent dans le [rapport unique](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/analyses/analyse-detection.md).
 
 ## Plan d'action du détourage guidé — 21 novembre 2026
 
@@ -668,7 +667,7 @@ sur 16 avec un gain apparié médian de 0,081 point d'IoU. La revue montre
 un gain visible sur certains contours nets et des erreurs près des
 occlusions au pinceau. Le geste seul reste la référence utilisateur.
 Les mesures et exemples sont consignés dans le
-[rapport de détection](https://github.com/KimntexX/IPR/blob/2ad7986d97f36341e0c610c692e4674c3bf23eab/docs/validation/analyses/analyse-detection.md).
+[rapport de détection](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/analyses/analyse-detection.md).
 
 Les créneaux sont indicatifs, en heure de Paris. Chaque étape dépend
 du résultat de la précédente. Une attente de gestes ou une régression
@@ -690,7 +689,7 @@ Codex prépare le candidat SAM 2.1 Tiny adapté à 8 192 pas et ses mesures de
 parité ONNX. Claude unifie le parcours du masque calculé avec le clic, la
 peinture et le contour et assure la migration des sidecars format 14. La
 qualification de la qualité sur gestes réels et les améliorations de contour
-reprennent pour la stable. Le [rapport B5](https://github.com/KimntexX/IPR/blob/2ad7986d97f36341e0c610c692e4674c3bf23eab/docs/validation/analyses/analyse-detection.md)
+reprennent pour la stable. Le [rapport B5](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/analyses/analyse-detection.md)
 consigne le choix du poids, la parité mesurée et l'état du lot indépendant.
 
 - Reprendre le seuil de 0,25 point d'IoU du banc. Sur 16 gestes,
@@ -711,3 +710,44 @@ consigne le choix du poids, la parité mesurée et l'état du lot indépendant.
 La participation utilisateur commence lorsque le lot de confirmation
 est prêt. La détection automatique D5 vient après validation du geste
 dans IPR. Le texte reste prévu après la version stable.
+
+## Décision pour la v1 et clics dans « Affiner » — 20 décembre 2026
+
+L'utilisateur retient **SAM 2.1 Tiny** pour la v1. Le réseau propre à IPR
+rejoint les améliorations de la version stable
+([feuille de route](roadmap-stable.md), section 9).
+
+Mesures de Codex sur les 14 références manuelles, en correction nette
+pondérée du geste (branche `patch_detection`, un geste réaliste par photo) :
+
+| Méthode | Correction nette |
+| --- | --- |
+| SAM 2.1 sans clic, tel que livré dans la bêta | 22,97 % |
+| SAM 2.1 avec les clics de l'utilisateur | **42,29 %** |
+| Réseau propre, essai 4 | 18,55 % |
+| Réseau propre, retrait ancré (seuil 1,0) | 20,41 % |
+
+Les clics doublent presque la correction : IPR les transmet donc au modèle.
+« Affiner » analyse la photo une fois, puis chaque clic ne demande que le
+décodeur de masques. Contrat :
+
+- `MaskRefinement::propose` rend la proposition et la session (modèle,
+  analyse, invite du geste) ; `answer` la reprend avec les clics ; `covers` dit
+  si l'analyse montre encore les clics.
+- Un clic positif hors de la zone analysée l'élargit, avec une nouvelle
+  analyse. Un clic négatif hors de la zone est sans effet.
+- Les clics sont placés dans le repère du masque et ramenés à la photo. Ils
+  guident la proposition et ne sont pas enregistrés : la recette garde la
+  correction appliquée, au format courant.
+- Sans le modèle, l'affinage classique ne reçoit pas de clic.
+
+**Variantes écartées.** Codex a rejoué quatre façons de combiner les clics et les
+points automatiques, avec une règle fixée d'avance : au moins 3 points de gain sur
+les 14 références. La meilleure en gagne 2,38 (44,67 %) ; la règle actuelle reste
+(branche `patch_detection`, commit `34c6d1c`).
+
+**Limites.** Sur les 37 références réunies (les 14 manuelles et 23 relues, dont
+les omissions sont petites), SAM avec clics est à −6,1 % : quand le geste est
+déjà presque juste, il déborde. L'aperçu avant application reste donc
+nécessaire, et la cible de 85 % n'est pas atteinte
+([#41](https://github.com/KimntexX/IPR/issues/41)).

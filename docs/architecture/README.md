@@ -13,7 +13,7 @@ Cette zone contient les documents de référence qui décrivent les composants, 
 - [Formats extensibles et stockage des caractérisations](../decisions/ADR-0012-formats-extensibles-et-caracterisations.md) : point d'entrée des futurs adaptateurs, DCP/JSON/SQLite, premier lot et transition restante.
 - [Roadmap ouverture RAW](roadmap-ouverture-raw.md) : HL, contextes multi-boîtiers, caches et corpus R5/6D Mark II prévu.
 - [Roadmap décodeurs RAW](roadmap-decodeurs-raw.md) : indépendance de LibRaw, formats CR3/CR2/DNG/Sony/Nikon, corpus minimal par boîtier, tests automatisés et agents IA (ADR-0018).
-- [Roadmap couche image sans OpenCV](roadmap-couche-image-sans-opencv.md) : usage mesuré, paliers, tolérances et retrait immédiat d'`imgcodecs`.
+- [Couche image sans OpenCV](roadmap-couche-image-sans-opencv.md) : migration, oracles de référence et revalidation photographique.
 - [Roadmap Lumières](roadmap-lumieres.md) : état des six réglages, plan B intégré, campagnes Rec.2020 et réserve HL du 21 octobre.
 - [Socle d'édition bêta (B0)](socle-edition-b0.md) : inventaire, décisions, mise en place de l'exécuteur de tâches, de la recette CBOR, de l'historique et des cartes de valeurs locales, bilan B0.4.
 - [Fonctions de Lightroom](roadmap-fonctions-lightroom.md) : chaque fonction du panneau Modifier, son état dans IPR, sa planification et l'ordre proposé.
@@ -36,8 +36,10 @@ Cette zone contient les documents de référence qui décrivent les composants, 
 - [Empilement et panorama](empilement-et-panorama.md) : plan multi-images, ancre utilisateur, alignement ciel/sol, recadrage automatique et dossier tampon disque ; non implémenté.
 - [Arborescence des sources](../../src/README.md) : domaines C++/QML et bibliothèque interne `iprEngine`.
 - [Préférences de l’interface](ui-preferences.md) : INI utilisateur, géométrie, sections, couleurs et schéma extensible.
+- [Envoi avec le protocole IPR v1](protocole-ipr-v1.md) : requêtes, jeton, coffre du système et envoi d’un JPEG vers drive-photo.
+- [Drives, dossiers synchronisés et partages réseau](drives-et-sources.md) : fichiers restés en ligne, protocoles et authentifications déclarés, ajout d’un service.
 - [Build Windows autonome](build-windows-standalone.md) : configuration portable, dépendances et restrictions sur les profils tiers.
-- [Mesures et courbes](https://github.com/KimntexX/IPR/blob/2ad7986d97f36341e0c610c692e4674c3bf23eab/docs/validation/metrics/README.md) : provenance des CSV et limites de comparaison.
+- [Mesures et courbes](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/metrics/README.md) : provenance des CSV et limites de comparaison.
 
 [Import commun des formats](import-images.md) : adaptateurs RAW/raster,
 contrat Rec.2020, métadonnées, capacités et validation du cache/des profils.

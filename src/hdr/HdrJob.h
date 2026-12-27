@@ -96,7 +96,7 @@ Result run(const Request &request);
 // counts of white), otherwise the order of a full-frame sensor's, scaled by the ISO. Only the
 // weights depend on it: a wrong law costs some noise, never a bias.
 HdrMerge::NoiseModel noiseModel(const NoiseLaw::Catalog *catalog, const QString &make, const QString &model, int iso,
-                                double whiteCounts);
+                                double whiteCounts, const QString &mode = QStringLiteral("raw"));
 
 } // namespace HdrJob
 

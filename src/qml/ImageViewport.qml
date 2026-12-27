@@ -30,6 +30,7 @@ Item {
     // Stable photo identity: preview URLs change on every adjustment.
     property string imageKey: ""
     property bool hasImage: false
+    property Action exportAction: null
     property color textColor: "#edf2f8"
     property color panelColor: "#2a3039"
     signal contextMenuRequested(real x, real y)
@@ -37,6 +38,8 @@ Item {
     property bool picking: false
     signal pointPicked(real x, real y)
     signal pickingCancelled()
+    // The signature the photo's exports carry (ImageEditor::signature), shown over the preview.
+    property var signature: ({})
     // The crop frame, over the whole canvas, while the Geometry tab is open.
     property bool cropEditing: false
     property var geometry: ({})
@@ -63,7 +66,9 @@ Item {
     readonly property real zoomScale: fitMode ? fitScale : manualScale
     readonly property real imageLeft: (width - previewWidth * zoomScale) / 2 + offsetX
     readonly property real imageTop: (height - previewHeight * zoomScale) / 2 + offsetY
-    readonly property bool imageReady: hasImage && canvas.status === Image.Ready
+    // Ready too while a newer preview of the same photo loads: the former stays on screen.
+    readonly property bool imageReady: hasImage
+        && (canvas.status === Image.Ready || (canvas.status === Image.Loading && canvas.readyKey === imageKey))
         && previewWidth > 0 && previewHeight > 0 && width > 0 && height > 0
     readonly property bool canPan: imageReady && (canvas.width > width || canvas.height > height)
     readonly property bool comparisonReady: imageReady && originalCanvas.status === Image.Ready
@@ -307,7 +312,9 @@ Item {
             mipmap: true
             visible: root.hasImage && !fitCanvas.shown
             fillMode: Image.PreserveAspectFit
+            property var readyKey: null   // the photo it last showed
             onStatusChanged: if (status === Image.Ready) {
+                readyKey = root.imageKey
                 root.previewWidth = sourceSize.width
                 root.previewHeight = sourceSize.height
                 root.clampPan()
@@ -358,8 +365,16 @@ Item {
         Image {
             id: fitCanvas
             objectName: "fitViewportImage"
-            readonly property bool shown: root.exactFit && status === Image.Ready
-                && sourceSize.width === root.fitPixels.width && sourceSize.height === root.fitPixels.height
+            // It keeps its place while the next preview loads: giving way to the quicker reduction
+            // each time made the picture shimmer during a drag.
+            property size readyPixels: Qt.size(0, 0)
+            property var readyKey: null
+            readonly property bool shown: root.exactFit && readyPixels === root.fitPixels
+                && (status === Image.Ready || (status === Image.Loading && readyKey === root.imageKey))
+            onStatusChanged: if (status === Image.Ready) {
+                readyPixels = sourceSize
+                readyKey = root.imageKey
+            }
             x: Math.round(canvas.x * root.devicePixelRatio) / root.devicePixelRatio
             y: Math.round(canvas.y * root.devicePixelRatio) / root.devicePixelRatio
             width: root.fitPixels.width / root.devicePixelRatio
@@ -496,12 +511,53 @@ Item {
         }
     }
 
+    // The middle button moves the enlarged photo whatever the tool in hand: masks, clicks of
+    // Refine, crop. The other buttons stay with the tool.
+    DragHandler {
+        id: middlePan
+        objectName: "viewportMiddlePan"
+        target: null
+        acceptedButtons: Qt.MiddleButton
+        dragThreshold: 0
+        enabled: root.canPan
+        cursorShape: Qt.ClosedHandCursor
+        property real startOffsetX: 0
+        property real startOffsetY: 0
+        onActiveChanged: {
+            if (!active)
+                return
+            startOffsetX = root.offsetX
+            startOffsetY = root.offsetY
+            root.detailFocusX = -1
+            root.detailFocusY = -1
+        }
+        onTranslationChanged: {
+            if (!active)
+                return
+            root.offsetX = startOffsetX + translation.x
+            root.offsetY = startOffsetY + translation.y
+            root.clampPan()
+        }
+    }
+
     MouseArea {
         objectName: "viewportContextArea"
         anchors.fill: parent
         acceptedButtons: Qt.RightButton
         enabled: root.hasImage
         onClicked: (mouse) => root.contextMenuRequested(mouse.x, mouse.y)
+    }
+
+    // Over the framed photo only: while the crop is edited, the canvas is not what is exported.
+    SignatureOverlay {
+        anchors.fill: parent
+        visible: drawable && Boolean(root.signature.visible) && root.imageReady && !root.cropEditing
+                 && !root.showingComparison && !root.showingOriginal
+        imageX: root.imageLeft
+        imageY: root.imageTop
+        imageWidth: root.previewWidth * root.zoomScale
+        imageHeight: root.previewHeight * root.zoomScale
+        style: root.signature
     }
 
     // Eyedropper beside the pointer while picking, whatever the system cursor shows.
@@ -677,7 +733,7 @@ Item {
             id: controls
             anchors.centerIn: parent
             width: Math.max(0, parent.width - 12)
-            columns: root.width < 360 ? 3 : (root.width < 520 ? 4 : 7)
+            columns: root.width < 300 ? 3 : (root.width < 520 ? 4 : 8)
             columnSpacing: 3
             rowSpacing: 3
 
@@ -694,7 +750,7 @@ Item {
                 text: qsTr("Origine")
                 implicitHeight: 26
                 enabled: root.comparisonReady
-                ToolTip.visible: hovered
+                HelpTip { text: parent.ToolTip.text }
                 ToolTip.text: qsTr("Maintenir pour voir l’original — Espace dans la vue image")
                 Accessible.name: ToolTip.text
                 onPressed: root.originalHeld = true
@@ -724,7 +780,7 @@ Item {
                     hoverEnabled: true
                     checkable: index === 4
                     checked: index === 4 && root.comparisonEnabled
-                    ToolTip.visible: hovered
+                    HelpTip { text: parent.ToolTip.text }
                     ToolTip.text: modelData.tip
                     Accessible.name: modelData.tip
                     onClicked: {
@@ -751,32 +807,45 @@ Item {
                     }
                 }
             }
+            PreferenceButton {
+                objectName: "viewportExportButton"
+                visible: root.exportAction !== null
+                action: root.exportAction
+                implicitHeight: 26
+                HelpTip {
+                    text: root.exportAction && typeof root.exportAction.helpText === "string"
+                          ? root.exportAction.helpText : ""
+                }
+            }
         }
     }
 
+    // The view's shortcuts, from the preferences (Preferences > Shortcuts).
+    readonly property var keys: typeof uiPreferences !== "undefined" && uiPreferences ? uiPreferences.shortcuts : ({})
     Shortcut {
-        sequences: ["Ctrl++", "Ctrl+=", "Ctrl+Shift++"]
-        enabled: root.imageReady && root.visible
+        // Ctrl++ also answers to the keys that carry + on the keyboards' main rows.
+        sequences: root.keys.zoomIn === "Ctrl++" ? ["Ctrl++", "Ctrl+=", "Ctrl+Shift++"] : [root.keys.zoomIn || ""]
+        enabled: root.imageReady && root.visible && (root.keys.zoomIn || "").length > 0
         onActivated: root.zoomIn()
     }
     Shortcut {
-        sequence: "Ctrl+-"
-        enabled: root.imageReady && root.visible
+        sequence: root.keys.zoomOut || ""
+        enabled: root.imageReady && root.visible && sequence.length > 0
         onActivated: root.zoomOut()
     }
     Shortcut {
-        sequence: "Ctrl+0"
-        enabled: root.imageReady && root.visible
+        sequence: root.keys.fitImage || ""
+        enabled: root.imageReady && root.visible && sequence.length > 0
         onActivated: root.fitImage()
     }
     Shortcut {
-        sequence: "Ctrl+1"
-        enabled: root.imageReady && root.visible
+        sequence: root.keys.actualSize || ""
+        enabled: root.imageReady && root.visible && sequence.length > 0
         onActivated: root.actualSize()
     }
     Shortcut {
-        sequence: "Ctrl+Shift+Y"
-        enabled: root.comparisonReady && root.visible
+        sequence: root.keys.compare || ""
+        enabled: root.comparisonReady && root.visible && sequence.length > 0
         onActivated: root.toggleComparison()
     }
 }

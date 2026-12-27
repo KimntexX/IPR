@@ -24,13 +24,13 @@ or white-balance mode has the required context.
 
 The camera filter uses signal-conditioned covariances and three intensity scales.
 The colour path before the profile, used only by the benches, was removed on
-2 November 2026 by the user's decision: the signed rendering stays byte-identical, 116 renders out of 116 on 29 RAW files ([evidence](https://github.com/KimntexX/IPR/blob/2ad7986d97f36341e0c610c692e4674c3bf23eab/docs/validation/raw/camera-denoise-colour-removal-parity-v001-20261102T162555Z.json)). Corrections preserve signed signal; their DCP-rendered
+2 November 2026 by the user's decision: the signed rendering stays byte-identical, 116 renders out of 116 on 29 RAW files ([evidence](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/camera-denoise-colour-removal-parity-v001-20261102T162555Z.json)). Corrections preserve signed signal; their DCP-rendered
 result does not guarantee chromatic neutrality. Worker budget:
 min(8,host−1), minimum 1, caller included, further limited by tile count;
 not a global load controller across jobs.
 
 External-covariance research variants were not integrated. See the
-[RAW report, current state and §54](https://github.com/KimntexX/IPR/blob/2ad7986d97f36341e0c610c692e4674c3bf23eab/docs/validation/analyses/analyse-developpement-raw.md)
+[RAW report, current state and §54](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/analyses/analyse-developpement-raw.md)
 and [beta plan](roadmap-beta_en.md). Stabilization retains the engine and known
 limits; it does not certify universal rendering or launch training.
 
@@ -40,7 +40,7 @@ limits; it does not certify universal rendering or launch training.
 The photographic campaigns below date from 4–5 October; they are not new
 qualification of the current master.
 
-The [October 4 photographic campaign](https://github.com/KimntexX/IPR/blob/2ad7986d97f36341e0c610c692e4674c3bf23eab/docs/validation/analyses/analyse-bruit-2026-10-04.md) measures 80 retained variants and ten neutrals. It confirms the settings' activity but notes plateaus at low noise and significant residual color noise at high ISO. The CPU probe identifies a non-zero activation threshold, edge protection driven by noise, and a possible dark bias during RGB reconstruction. The October 4 measurements remain a reference for the old version. [Corrections now applied](https://github.com/KimntexX/IPR/blob/2ad7986d97f36341e0c610c692e4674c3bf23eab/docs/validation/analyses/correctif-bruit-2026-10-05.md) are synthetically tested. The [v2 revalidation](https://github.com/KimntexX/IPR/blob/2ad7986d97f36341e0c610c692e4674c3bf23eab/docs/validation/analyses/analyse-bruit-v2-2026-10-05.md) covers twelve scenes, 24 neutrals, and 145 variants: the 24 standard IPR series are progressive, and dark bias decreases. Color noise at high ISO remains moderately reduced; overall quality, component coupling, and preview/export remain to be validated. No additional recalibration or sharpening changes have been applied during this analysis. The [protocol](https://github.com/KimntexX/IPR/blob/2ad7986d97f36341e0c610c692e4674c3bf23eab/docs/validation/protocols/protocole-validation-bruit-2026-10-04.md) distinguishes neutral measurements, diagnostic series, and separate AI comparison.
+The [October 4 photographic campaign](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/analyses/analyse-bruit-2026-10-04.md) measures 80 retained variants and ten neutrals. It confirms the settings' activity but notes plateaus at low noise and significant residual color noise at high ISO. The CPU probe identifies a non-zero activation threshold, edge protection driven by noise, and a possible dark bias during RGB reconstruction. The October 4 measurements remain a reference for the old version. [Corrections now applied](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/analyses/correctif-bruit-2026-10-05.md) are synthetically tested. The [v2 revalidation](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/analyses/analyse-bruit-v2-2026-10-05.md) covers twelve scenes, 24 neutrals, and 145 variants: the 24 standard IPR series are progressive, and dark bias decreases. Color noise at high ISO remains moderately reduced; overall quality, component coupling, and preview/export remain to be validated. No additional recalibration or sharpening changes have been applied during this analysis. The [protocol](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/protocols/protocole-validation-bruit-2026-10-04.md) distinguishes neutral measurements, diagnostic series, and separate AI comparison.
 
 ## Decision
 

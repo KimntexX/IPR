@@ -13,7 +13,7 @@ class FrameSpool
 public:
     explicit FrameSpool(const QString &path) : m_file(path) {}
 
-    // False on a full disk. written grows by what reached the file.
+    // False on a full disk. written grows by the whole image once it has reached the file.
     bool write(const ipr::Image &image, quint64 &written);
     // rows rows from row, of an image of this size, depth and channels.
     bool read(const ipr::Size &size, ipr::Depth depth, int channels, int row, int rows, ipr::Image &band);

@@ -1,5 +1,7 @@
 #include "StackAlignment.h"
 
+#include <QCoreApplication>
+
 #include "Filters.h"
 #include "Resize.h"
 #include "Arrange.h"
@@ -469,7 +471,7 @@ Result estimate(const Pyramid &reference, const Pyramid &frame, const Options &o
 {
     Result result;
     if (reference.empty() || reference.size() != frame.size() || reference[0].size() != frame[0].size()) {
-        result.error = QStringLiteral("Dimensions différentes de l'image de référence.");
+        result.error = QCoreApplication::translate("StackAlignment", "Dimensions différentes de l'image de référence.");
         return result;
     }
     const ipr::Size size = reference[0].size();
@@ -485,7 +487,7 @@ Result estimate(const Pyramid &reference, const Pyramid &frame, const Options &o
     std::vector<Match> inliers;
     for (int level = coarsest; level >= 0; --level) {
         if (cancelled && cancelled()) {
-            result.error = QStringLiteral("Annulé.");
+            result.error = QCoreApplication::translate("StackAlignment", "Annulé.");
             return result;
         }
         const int radius = level <= 1 ? options.fineRadius : options.coarseRadius;
@@ -537,11 +539,11 @@ Result estimate(const Pyramid &reference, const Pyramid &frame, const Options &o
 
     result.inliers = int(inliers.size());
     if (result.inliers < options.minimumInliers) {
-        result.error = QStringLiteral("Pas assez de détails communs pour recaler cette image.");
+        result.error = QCoreApplication::translate("StackAlignment", "Pas assez de détails communs pour recaler cette image.");
         return result;
     }
     if (!plausible(guess, size)) {
-        result.error = QStringLiteral("Le recalage trouvé n'est pas plausible pour une même scène.");
+        result.error = QCoreApplication::translate("StackAlignment", "Le recalage trouvé n'est pas plausible pour une même scène.");
         return result;
     }
     double squares = 0.0;

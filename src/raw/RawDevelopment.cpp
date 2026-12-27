@@ -1,5 +1,7 @@
 #include "RawDevelopment.h"
 
+#include <QCoreApplication>
+
 #include "Arrange.h"
 #include "Parallel.h"
 #include "Pixels.h"
@@ -22,7 +24,7 @@ Result develop(const RawInput::Input &input, const Options &options)
 {
     Result result;
     if (!RawInput::valid(input)) {
-        result.error = QStringLiteral("Entrée RAW non prise en charge par le développement IPR.");
+        result.error = QCoreApplication::translate("RawDevelopment", "Entrée RAW non prise en charge par le développement IPR.");
         return result;
     }
     const int width = input.mosaic.width(), height = input.mosaic.height();
@@ -55,11 +57,11 @@ Result develop(const RawInput::Input &input, const Options &options)
     if (options.cfaStage) {
         QString error;
         if (!options.cfaStage(mosaic, pattern, &error)) {
-            result.error = error.isEmpty() ? QStringLiteral("Débruitage de la mosaïque impossible.") : error;
+            result.error = error.isEmpty() ? QCoreApplication::translate("RawDevelopment", "Débruitage de la mosaïque impossible.") : error;
             return result;
         }
         if (options.cancelled && options.cancelled()) {
-            result.error = QStringLiteral("Développement annulé.");
+            result.error = QCoreApplication::translate("RawDevelopment", "Développement annulé.");
             return result;
         }
     }
@@ -108,7 +110,7 @@ Result develop(const RawInput::Input &input, const Options &options)
     if (!Demosaic::interpolate(mosaic, bayer, options.median, range, result.cameraRgb,
                                options.observer ? &beforeMedian : nullptr, options.cancelled)) {
         result.cameraRgb = {};
-        result.error = QStringLiteral("Dématriçage annulé ou impossible.");
+        result.error = QCoreApplication::translate("RawDevelopment", "Dématriçage annulé ou impossible.");
         return result;
     }
     mosaic = {};

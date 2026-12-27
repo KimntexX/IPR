@@ -124,12 +124,12 @@ rastérisées en cartes de valeurs additionnées. Enregistrés dans la recette, 
 masque ; conservés par la photo cible au collage et au lot. Les réglages du signal caméra
 reçoivent leurs cartes ramenées aux pixels de la source. Les dernières cartes sont gardées tant
 que les masques et le cadre ne changent pas, en mémoire. Aucun panneau à ce stade. Détail :
-[analyse](https://github.com/KimntexX/IPR/blob/2ad7986d97f36341e0c610c692e4674c3bf23eab/docs/validation/analyses/analyse-masques.md).
+[analyse](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/analyses/analyse-masques.md).
 
 ### Géométrie mise en œuvre (B1, 2 novembre 2026)
 
 Choix techniques pris sans l'utilisateur, à sa demande, et à relire avec lui ; le
-détail et les mesures sont dans l'[analyse de la géométrie](https://github.com/KimntexX/IPR/blob/2ad7986d97f36341e0c610c692e4674c3bf23eab/docs/validation/analyses/analyse-geometrie.md).
+détail et les mesures sont dans l'[analyse de la géométrie](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/analyses/analyse-geometrie.md).
 
 - **Place :** la passe unique suit le développement du signal caméra et précède tous
   les tons, plutôt que d'attendre les traitements de voisinage. Les étages suivants,

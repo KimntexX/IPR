@@ -1,7 +1,9 @@
 #include "ThumbnailProvider.h"
 
 #include "RawDecoder.h"
+#include "StorageLocation.h"
 
+#include <QCoreApplication>
 #include <QFileInfo>
 #include <QImageReader>
 #include <QMutexLocker>
@@ -46,7 +48,7 @@ public:
         } catch (...) {
             // No exception may escape a Qt worker. Keep completion as the
             // final action, including when decoding or allocation fails.
-            m_error = QStringLiteral("Impossible de charger la vignette.");
+            m_error = QCoreApplication::translate("ThumbnailProvider", "Impossible de charger la vignette.");
         }
         emit finished();
     }
@@ -146,6 +148,9 @@ QImage ThumbnailProvider::produce(const QString &fileName, const QSize &size)
 
 QImage ThumbnailProvider::loadThumbnail(const QString &fileName, const QSize &size)
 {
+    // A file kept online by a drive's client is not downloaded to draw its thumbnail.
+    if (StorageLocation::keptOnline(fileName))
+        return {};
     const QString extension = QFileInfo(fileName).suffix().toLower();
     QImage thumbnail;
     if (RawDecoder::supportedExtensions().contains(extension)) {

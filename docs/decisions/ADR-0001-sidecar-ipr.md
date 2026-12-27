@@ -33,5 +33,5 @@ latérale. Voir le [contrat optique](../camera-profile-engine.md#persistance-et-
 
 ## Validation et liens
 
-- Recette restante : [matrice de validation](https://github.com/KimntexX/IPR/blob/2ad7986d97f36341e0c610c692e4674c3bf23eab/docs/validation/matrice-validation.md).
-- Conception : [guide du moteur](../scholar/moteur-graphique-ipr.tex) et [rapport de session historique](https://github.com/KimntexX/IPR/blob/2ad7986d97f36341e0c610c692e4674c3bf23eab/docs/reports/sessions/rapport-session-2026-10-02.md).
+- Recette restante : [matrice de validation](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/matrice-validation.md).
+- Conception : [guide du moteur](../scholar/moteur-graphique-ipr.tex) et [rapport de session historique](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/reports/sessions/rapport-session-2026-10-02.md).

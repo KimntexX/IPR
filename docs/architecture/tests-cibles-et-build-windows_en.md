@@ -23,7 +23,7 @@ The script adjusts Qt plugins/PATH of its child processes only for tests. It doe
 
 ## Test Policy
 
-Versioned rules are in [scripts/test-rules.json](https://github.com/KimntexX/IPR/blob/2ad7986d97f36341e0c610c692e4674c3bf23eab/scripts/test-rules.json). The fourteen synthetic CTest tests are now recorded on Windows as well as Linux/WSL. Private photographic probes remain separate.
+Versioned rules are in [scripts/test-rules.json](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/scripts/test-rules.json). The fourteen synthetic CTest tests are now recorded on Windows as well as Linux/WSL. Private photographic probes remain separate.
 
 The selector compares SHA-256 of code/configuration files to the last successful validation, stored in `build-windows-msvc/.ipr-tested-snapshot.json`. It includes files not tracked by Git and detects additions, deletions, and renames. Photos, archives, documents, and generated outputs are not code and do not trigger CTest. This choice avoids rerunning the entire suite for each build of an already dirty worktree, without requiring a prior commit.
 

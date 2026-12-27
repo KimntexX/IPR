@@ -1,4 +1,6 @@
 #include "RecipeCodec.h"
+
+#include "ColorLabel.h"
 #include "Types.h"
 
 #include <QCborArray>
@@ -503,6 +505,8 @@ QCborMap encodeSettings(const Settings &settings)
         map.insert(QStringLiteral("localMasks"), encodeMasks(settings.localMasks));
     if (!settings.retouches.empty())
         map.insert(QStringLiteral("retouches"), encodeRetouches(settings.retouches));
+    if (const std::optional<QCborMap> signature = PhotoSignature::encode(settings.signature))
+        map.insert(QStringLiteral("signature"), *signature);
     return map;
 }
 
@@ -512,6 +516,7 @@ bool decodeSettings(const QCborMap &map, Settings &settings)
     const QCborValue localMasks = map.value(QStringLiteral("localMasks"));
     settings.retouches.clear();
     const QCborValue retouches = map.value(QStringLiteral("retouches"));
+    settings.signature = PhotoSignature::decode(map.value(QStringLiteral("signature")).toMap());
     load(map, settings, SettingFloats);
     load(map, settings, SettingInts);
     load(map, settings, SettingBools);
@@ -581,6 +586,7 @@ void decodeMetadata(const QCborMap &map, UserImageMetadata &metadata)
     load(map, metadata, MetadataStrings);
     load(map, metadata, MetadataBools);
     metadata.rating = std::clamp(metadata.rating, 0, 5);
+    metadata.colorLabel = ColorLabel::normalized(metadata.colorLabel);
 }
 
 QCborMap encodeRaw(const RawDevelopment &raw)

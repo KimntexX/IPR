@@ -53,9 +53,11 @@ public:
     // camera or ISO the catalogue lacks can, its law estimated from the photo when it is
     // decoded (decision of 13 November 2026); with the estimate off, false with a user-facing
     // reason. A RAW without optical black to read its read noise from is refused at decoding.
-    bool available(const QString &make, const QString &model, double iso, QString *reason) const;
+    bool available(const QString &make, const QString &model, double iso, QString *reason,
+                   const QString &mode = QStringLiteral("raw")) const;
     // Whether this photo's noise law would be estimated from the photo, not a qualified one.
-    bool estimated(const QString &make, const QString &model, double iso) const;
+    bool estimated(const QString &make, const QString &model, double iso,
+                   const QString &mode = QStringLiteral("raw")) const;
     void setEstimateUnqualified(bool estimate) { m_estimateUnqualified = estimate; }
     // DirectML, CPU or Unavailable, after the first denoising.
     QString engine() const;

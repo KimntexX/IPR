@@ -13,7 +13,7 @@ empilement, panoramas horizontaux/verticaux et fusion HDR.
 ce chantier ne concerne pas l'identification des formats de fichiers.
 
 Ce document porte la feuille de route de ces lots. L'[inventaire des fonctions](roadmap-fonctions-lightroom.md)
-reste l'inventaire de couverture, la [matrice](https://github.com/KimntexX/IPR/blob/2ad7986d97f36341e0c610c692e4674c3bf23eab/docs/validation/matrice-validation.md)
+reste l'inventaire de couverture, la [matrice](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/matrice-validation.md)
 porte les validations et les rapports/JSON portent les preuves. Un lot planifié
 n'est pas une fonctionnalité disponible ni une validation acquise.
 
@@ -28,7 +28,7 @@ Avant le premier jalon bêta :
 - clôturer la qualification des réglages déjà implémentés selon la règle du
   projet ; ne pas assimiler l'arrêt des recherches sur le bruit à cette clôture ;
 - stabiliser le débruitage actuel sans intégrer les variantes de banc rejetées,
-  conformément à la [décision du 31 octobre, §54](https://github.com/KimntexX/IPR/blob/2ad7986d97f36341e0c610c692e4674c3bf23eab/docs/validation/analyses/analyse-developpement-raw.md#54-stabilisation-et-orientation-neuronale-pour-la-bêta--31-octobre-2026) ;
+  conformément à la [décision du 31 octobre, §54](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/analyses/analyse-developpement-raw.md#54-stabilisation-et-orientation-neuronale-pour-la-bêta--31-octobre-2026) ;
 - figer l'état de référence, les limites connues et les recettes de non-régression ;
 - qualifier la sauvegarde/restauration et le comportement aperçu/export.
 
@@ -294,7 +294,7 @@ ferme ni sélection de modèle n'est engagé par ce cadrage.
 La préparation peut commencer en alpha ; elle ne constitue pas le passage en
 bêta. Référence de travail : `dev` à `b19b4c3`. Aucun changement de moteur n'est
 livré par cette section. Le nettoyage local est tracé dans le
-[compte rendu dédié](https://github.com/KimntexX/IPR/blob/2ad7986d97f36341e0c610c692e4674c3bf23eab/docs/reports/storage/workspace-cleanup-2026-10-31/README.md).
+[compte rendu dédié](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/reports/storage/workspace-cleanup-2026-10-31/README.md).
 
 ### Existant vérifié et écarts à qualifier
 
@@ -380,7 +380,7 @@ pas de l'entraînement neuronal. Branches proposées, à vérifier au lancement 
 
 ## 13. État et prochaines étapes — 29 novembre 2026
 
-La référence est `v0.9.153-beta` sur `dev` (`5befd7b`). Sa CI ciblée a réussi sur les quatre plateformes. La [matrice](https://github.com/KimntexX/IPR/blob/2ad7986d97f36341e0c610c692e4674c3bf23eab/docs/validation/matrice-validation.md) donne le détail des validations. [CI GitHub](https://github.com/KimntexX/IPR/actions/runs/46259785777)
+La référence est `v0.9.153-beta` sur `dev` (`5befd7b`). Sa CI ciblée a réussi sur les quatre plateformes. La [matrice](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/matrice-validation.md) donne le détail des validations. [CI GitHub](https://github.com/KimntexX/IPR/actions/runs/46259785777)
 
 | Lot | État | Livré dans | Reste et suivi |
 | --- | --- | --- | --- |

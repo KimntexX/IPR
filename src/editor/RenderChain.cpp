@@ -11,6 +11,7 @@
 #include "Histogram.h"
 #include "LocalContrast.h"
 #include "Filters.h"
+#include "Parallel.h"
 #include "Pixels.h"
 #include "Resize.h"
 #include "ToneCurve.h"
@@ -21,6 +22,7 @@
 #include <QIODevice>
 
 #include <algorithm>
+#include <atomic>
 #include <memory>
 #include <cmath>
 #include <vector>
@@ -385,6 +387,28 @@ PerceptualColour::Parameters perceptualParameters(const Settings &settings)
             settings.gradingLuminance, settings.gradingBlending, settings.gradingBalance};
 }
 
+ipr::Image photoPresence(const ColorPipeline::WorkingImage &source, const Geometry::Settings &geometry, double pixelScale)
+{
+    const ipr::Image &rgba = source.linearRgba;
+    if (rgba.empty())
+        return {};
+    std::atomic_bool opaque{true};
+    ipr::parallelRows(rgba.height(), [&](int first, int last) {
+        for (int y = first; y < last && opaque; ++y) {
+            const float *row = rgba.row<float>(y);
+            for (int x = 0; x < rgba.width(); ++x)
+                if (!(row[4 * x + 3] > 0.0f)) {
+                    opaque = false;
+                    break;
+                }
+        }
+    });
+    if (opaque)
+        return {};
+    return Geometry::warpCoverage(ipr::mapped(ipr::channel(rgba, 3), [](float alpha) { return alpha > 0.0f ? 1.0f : 0.0f; }),
+                                  geometry, geometryQuality(pixelScale));
+}
+
 ipr::Image tonesOutput(const ColorPipeline::WorkingImage &source, const Settings &settings, double pixelScale,
                     RenderStageCache *cache)
 {
@@ -424,7 +448,9 @@ ColorPipeline::WorkingImage workingImage(const ColorPipeline::WorkingImage &sour
         adjusted = ipr::withoutAlpha(source.linearRgba);
         if (!renderTones(source, settings, referenceTemperature, pixelScale, adjusted, local, cache)) return {};
         // On the canvas, once the tones are set; what follows treats the zone as the rest.
-        const int notDone = Retouch::applyOnCanvas(adjusted, settings.retouches, settings.geometry, source.linearRgba.size());
+        const int notDone = !Retouch::active(settings.retouches) ? 0 : Retouch::applyOnCanvas(
+            adjusted, settings.retouches, settings.geometry, source.linearRgba.size(),
+            photoPresence(source, settings.geometry, pixelScale));
         if (retouchesNotDone)
             *retouchesNotDone = notDone;
         reached(0, adjusted);

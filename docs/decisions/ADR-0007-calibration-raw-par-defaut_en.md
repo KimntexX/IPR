@@ -51,4 +51,4 @@ connections. This observation does not replace historical conditions above.
 
 - [RAW/profile engine](../camera-profile-engine.md)
 - [ADR-0002](ADR-0002-pipeline-lineaire-et-calibration_en.md)
-- [Evolving report, §39](https://github.com/KimntexX/IPR/blob/2ad7986d97f36341e0c610c692e4674c3bf23eab/docs/validation/analyses/analyse-base-colorimetrique.md#39-réexports-investigation-de-lactivation-et-étude-hl--15-octobre-2026)
+- [Evolving report, §39](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/analyses/analyse-base-colorimetrique.md#39-réexports-investigation-de-lactivation-et-étude-hl--15-octobre-2026)

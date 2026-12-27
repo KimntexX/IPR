@@ -23,9 +23,9 @@ RGB existants restent des comparateurs, pas une cible imposée.
 
 Cette référence précise le [lot B4 du plan bêta](roadmap-beta.md). Les faits
 locaux et limites sont conservés dans le
-[JSON de préparation v001](https://github.com/KimntexX/IPR/blob/2ad7986d97f36341e0c610c692e4674c3bf23eab/docs/validation/raw/preparation-b4-v001-20261031T132231Z.json),
+[JSON de préparation v001](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/preparation-b4-v001-20261031T132231Z.json),
 pas dans un nouveau rapport de campagne concurrent. Le
-[rapport RAW évolutif](https://github.com/KimntexX/IPR/blob/2ad7986d97f36341e0c610c692e4674c3bf23eab/docs/validation/analyses/analyse-developpement-raw.md)
+[rapport RAW évolutif](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/analyses/analyse-developpement-raw.md)
 reste le suivi des résultats existants. Au cadrage initial : documentation sur
 `patch_documentation`, branche locale de prototype `patch_neural_restoration` depuis `dev`
 `b19b4c3`, sans worktree, implémentation ni publication à cette étape.
@@ -243,7 +243,7 @@ L'utilisateur retient une **architecture éprouvée avec nos propres poids** et
 un contrat de couleur maîtrisé. La cible prioritaire devient le RGB caméra
 signé pré-LCP/DCP ; les poids RGB existants restent des comparateurs facultatifs,
 pas un passage obligé avant notre apprentissage. Le détail factuel de cet audit
-est conservé dans le [JSON de besoins v001](https://github.com/KimntexX/IPR/blob/2ad7986d97f36341e0c610c692e4674c3bf23eab/docs/validation/raw/besoins-corpus-b4-v001-20261031T134511Z.json).
+est conservé dans le [JSON de besoins v001](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/besoins-corpus-b4-v001-20261031T134511Z.json).
 
 ### Ce qui manque réellement
 
@@ -361,7 +361,7 @@ largeur 8, **29 995 paramètres**, et un banc CPU. Entrées RGB caméra/sigma pa
 canal en NCHW float32 ; corps aléatoire et tête nulle au départ. C'est un témoin
 de contrat, pas une architecture ou des poids sélectionnés pour la production.
 
-[Preuve JSON](https://github.com/KimntexX/IPR/blob/2ad7986d97f36341e0c610c692e4674c3bf23eab/docs/validation/raw/neural-contracts-v001-20261031T190924Z.json) :
+[Preuve JSON](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/neural-contracts-v001-20261031T190924Z.json) :
 **14 tests réussis**, zéro échec/erreur/skip, environ 1,36 s pour la suite interne,
 deux threads intra-op et un inter-op. Contrôles des tailles paires/impaires,
 plage étendue à l'identité, force 0 sans appel réseau, source inchangée,
@@ -385,7 +385,7 @@ du banc : démonstration pédagogique, pas nouvelle campagne de validation.
 L'utilisateur autorise l'audit pendant la préparation de nouvelles scènes.
 Outil dédié sur `patch_neural_restoration`, commit `1aec51c`, sept tests de
 lecteur synthétique réussis. Mesure conservée dans le
-[JSON lunaire v001](https://github.com/KimntexX/IPR/blob/2ad7986d97f36341e0c610c692e4674c3bf23eab/docs/validation/raw/moon-audit-v001-20261031T194552Z.json).
+[JSON lunaire v001](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/moon-audit-v001-20261031T194552Z.json).
 Lecture bornée des CMT1/CMT2, pas interprétation complète des MakerNotes/CTMD.
 Traitement séquentiel, un thread OpenCV ; aucune modification de production.
 
@@ -466,8 +466,8 @@ et `041af0b`, sans raccordement au moteur. Le contrat de banc impose :
 
 Les **14 tests de données** passent. Un premier passage avait13 tests ; le
 contrôle supplémentaire concerne le partage d'une cible propre. Les preuves
-restent distinctes : [premier passage](https://github.com/KimntexX/IPR/blob/2ad7986d97f36341e0c610c692e4674c3bf23eab/docs/validation/raw/neural-data-pilot-v001-20261031T204455Z.json)
-et [rejeu avec garde-fou](https://github.com/KimntexX/IPR/blob/2ad7986d97f36341e0c610c692e4674c3bf23eab/docs/validation/raw/neural-data-pilot-v001-20261031T204714Z.json).
+restent distinctes : [premier passage](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/neural-data-pilot-v001-20261031T204455Z.json)
+et [rejeu avec garde-fou](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/neural-data-pilot-v001-20261031T204714Z.json).
 Même architecture, graines,64 étapes Adam et taux0,001 ; aucun réglage choisi
 selon la validation ou le test, aucune sélection de checkpoint. Les mesures
 par scène et pertes du rejeu sont identiques au premier passage.
