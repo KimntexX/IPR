@@ -402,7 +402,13 @@ target mild blur and look for visible gains in edges and fine textures at
    resource requirements are affordable. Keep conventional sharpening
    available.
 
-[Conventional sharpening](https://github.com/KimntexX/IPR/issues/13)
+**Low priority** (December 27, 2026 decision). The detailed analysis, the
+data to prepare and the steps, starting with a classic deconvolution
+measured without training, are tracked in
+[#92](https://github.com/KimntexX/IPR/issues/92).
+
+[Conventional sharpening](https://github.com/KimntexX/IPR/issues/13) ·
+[Sharpening U-Net](https://github.com/KimntexX/IPR/issues/92)
 
 ### Schedule
 

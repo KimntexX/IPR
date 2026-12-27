@@ -418,7 +418,13 @@ visible à 100 % sur les contours et les textures fines.
    le modèle comme option seulement si le gain visuel est confirmé et que
    les ressources le permettent. La netteté classique reste disponible.
 
-[Suivi de la netteté classique](https://github.com/KimntexX/IPR/issues/13)
+**Priorité faible** (décision du 27 décembre 2026). L'analyse détaillée, les
+données à préparer et les étapes, en commençant par une déconvolution
+classique mesurée sans entraînement, sont suivies dans
+[#92](https://github.com/KimntexX/IPR/issues/92).
+
+[Suivi de la netteté classique](https://github.com/KimntexX/IPR/issues/13) ·
+[U-Net de netteté](https://github.com/KimntexX/IPR/issues/92)
 
 ### Calendrier
 

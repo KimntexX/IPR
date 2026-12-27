@@ -35,6 +35,8 @@
 <text x="1151.33" y="227" font-size="15" fill="#191919" xml:space="preserve">Vectorscope<tspan fill="#5c5c5c" font-size="13">  #47</tspan></text>
 <circle cx="1138.33" cy="249" r="4" fill="#5b6675"/>
 <text x="1151.33" y="254" font-size="15" fill="#191919" xml:space="preserve">JPEG and TIFF denoising, super-resolution<tspan fill="#5c5c5c" font-size="13">  #54 #55</tspan></text>
+<circle cx="1138.33" cy="276" r="4" fill="#5b6675"/>
+<text x="1151.33" y="281" font-size="15" fill="#191919" xml:space="preserve">Sharpening U-Net, low priority<tspan fill="#5c5c5c" font-size="13">  #92</tspan></text>
 <text x="32" y="347" font-size="16" fill="#191919" font-weight="bold">Masks and cutout</text>
 <text x="254" y="347" font-size="15" fill="#5c5c5c" font-weight="normal">No blocker</text>
 <circle cx="689.667" cy="342" r="4" fill="#1f6bc4"/>
