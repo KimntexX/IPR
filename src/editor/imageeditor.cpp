@@ -93,6 +93,12 @@ ImageEditor::ImageEditor(ImageProvider *provider,
             return decoded;
         },
         std::shared_ptr<ImageCacheController>(m_taskResources, &m_taskResources->cache));
+    m_carousel = std::make_unique<CarouselSession>(
+        [this] {
+            saveCurrentSidecar(); // the carousel renders the latest edits of the open photo
+            return batchDecoder();
+        },
+        std::shared_ptr<ImageCacheController>(m_taskResources, &m_taskResources->cache));
     connect(&m_embeddedWatcher, &QFutureWatcher<QImage>::finished, this, &ImageEditor::embeddedPreviewReady);
     m_before = std::make_unique<BeforeDevelopment>(
         [this](const QString &key, const ImageCacheController::CancelToken &cancel) {

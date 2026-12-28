@@ -35,6 +35,7 @@
 #include "RawSelection.h"
 #include "NeuralCfa.h"
 #include "StackSession.h"
+#include "CarouselSession.h"
 #include "TaskRunner.h"
 
 #include <QColor>
@@ -72,6 +73,7 @@ class ImageEditor final : public QObject, private PanelHost, private DetailView:
     // The photo's camera or ISO has no qualified noise law: the network's is estimated from the photo.
     Q_PROPERTY(bool neuralNoiseLawEstimated READ neuralNoiseLawEstimated NOTIFY rawDevelopmentChanged)
     Q_PROPERTY(QObject *stacking READ stacking CONSTANT)
+    Q_PROPERTY(QObject *carousel READ carousel CONSTANT)
     Q_PROPERTY(GeometryControls *geometryControls READ geometryControls CONSTANT)
     Q_PROPERTY(RetouchControls *retouchControls READ retouchControls CONSTANT)
     Q_PROPERTY(MaskControls *maskControls READ maskControls CONSTANT)
@@ -197,6 +199,7 @@ public:
     QAbstractItemModel *imageModel();
     ImageFilterModel *imageFilter() { return &m_imageFilter; }
     QObject *stacking() { return m_stacking.get(); }
+    QObject *carousel() { return m_carousel.get(); }
     QUrl folder() const;
     QString imageSource() const;
     QString originalImageSource() const;
@@ -601,6 +604,7 @@ private:
     };
     std::shared_ptr<TaskResources> m_taskResources;
     std::unique_ptr<StackSession> m_stacking;
+    std::unique_ptr<CarouselSession> m_carousel;
     std::unique_ptr<GeometryControls> m_geometryControls;
     std::unique_ptr<RetouchControls> m_retouchControls;
     std::unique_ptr<MaskControls> m_maskControls;

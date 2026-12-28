@@ -27,6 +27,7 @@ et la [feuille de route bêta](../architecture/roadmap-beta.md).
 - [Source anglaise](latex/ipr-livre-utilisateur_en.tex).
 - [Chapitres par famille](latex/chapters/).
 - [Envoyer des photos vers drive-photo](envoi-drive-photo.md).
+- [Composer un carrousel Instagram ou TikTok](carrousel.md).
 - Compilation : `powershell -ExecutionPolicy Bypass -File docs/user/latex/compile.ps1`
   depuis la racine du worktree (les deux langues ; `-Language fr` ou `en`
   pour une seule). Sur Linux/macOS, lancer trois passes de

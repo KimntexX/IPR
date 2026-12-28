@@ -19,6 +19,7 @@ ColumnLayout {
         { title: qsTr("Fichier"), commands: [
             { id: "openImage", label: qsTr("Ouvrir une image…") },
             { id: "openFolder", label: qsTr("Ouvrir un dossier…") },
+            { id: "newCarousel", label: qsTr("Nouveau carrousel…") },
             { id: "save", label: qsTr("Enregistrer les réglages") },
             { id: "export", label: qsTr("Exporter…") },
             { id: "exportSelection", label: qsTr("Exporter la sélection…") },

@@ -46,6 +46,7 @@ set(IPR_SOURCE_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/src")
 set(IPR_INCLUDE_DIRECTORIES
     "${IPR_SOURCE_ROOT}/app"
     "${IPR_SOURCE_ROOT}/cache"
+    "${IPR_SOURCE_ROOT}/carousel"
     "${IPR_SOURCE_ROOT}/core"
     "${IPR_SOURCE_ROOT}/editor"
     "${IPR_SOURCE_ROOT}/profiles"
@@ -151,6 +152,14 @@ set(IPR_ENGINE_SOURCES
     src/stack/FrameSpool.cpp
     src/core/Retouch.h
     src/core/Retouch.cpp
+    src/carousel/CarouselProject.h
+    src/carousel/CarouselProject.cpp
+    src/carousel/CarouselLayout.h
+    src/carousel/CarouselLayout.cpp
+    src/carousel/CarouselRender.h
+    src/carousel/CarouselRender.cpp
+    src/carousel/CarouselSession.h
+    src/carousel/CarouselSession.cpp
     src/panorama/PanoramaFeatures.h
     src/panorama/PanoramaFeatures.cpp
     src/panorama/PanoramaGeometry.h
@@ -318,6 +327,7 @@ set(IPR_QML_FILES
     src/qml/AiActivityPopup.qml
     src/qml/HelpTip.qml
     src/qml/PhotoContextMenu.qml
+    src/qml/CarouselWindow.qml
     src/qml/ActionMenuItem.qml
     src/qml/ImageViewport.qml
     src/qml/HistogramModule.qml
@@ -857,6 +867,10 @@ if(BUILD_TESTING)
     set_tests_properties(editorPreviewParityTests PROPERTIES LABELS "unit;pipeline;editor" TIMEOUT 300)
     ipr_add_test(editorRetouchTests tests/editor_retouch_test.cpp)
     set_tests_properties(editorRetouchTests PROPERTIES LABELS "unit;retouch" TIMEOUT 180)
+    ipr_add_test(carouselTests tests/carousel_test.cpp)
+    set_tests_properties(carouselTests PROPERTIES LABELS "unit;carousel" TIMEOUT 30)
+    ipr_add_test(carouselSessionTests tests/carousel_session_test.cpp)
+    set_tests_properties(carouselSessionTests PROPERTIES LABELS "unit;carousel" TIMEOUT 120)
     ipr_add_test(panoramaTests tests/panorama_test.cpp)
     set_tests_properties(panoramaTests PROPERTIES LABELS "unit;panorama" TIMEOUT 180)
     ipr_add_test(stackSessionTests tests/stack_session_test.cpp)
