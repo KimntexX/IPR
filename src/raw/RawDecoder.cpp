@@ -987,6 +987,14 @@ QImage decodeEmbeddedThumbnailWithLibRaw(const QString &fileName,
         buffer.open(QIODevice::ReadOnly);
         QImageReader reader(&buffer);
         reader.setAutoTransform(true);
+        // A CR2 holds only its full-size JPEG: libjpeg decodes it at reduced scale for a smaller
+        // request instead of decoding every pixel and scaling them down (#91).
+        const QSize stored = reader.size();
+        if (maximumSize.isValid() && stored.isValid() &&
+            (stored.width() > maximumSize.width() || stored.height() > maximumSize.height())) {
+            const bool turned = reader.transformation().testFlag(QImageIOHandler::TransformationRotate90);
+            reader.setScaledSize(stored.scaled(turned ? maximumSize.transposed() : maximumSize, Qt::KeepAspectRatio));
+        }
         thumbnail = reader.read();
     } else if (processed->type == LIBRAW_IMAGE_BITMAP && processed->bits == 8) {
         QImage::Format format = QImage::Format_Invalid;
