@@ -32,7 +32,8 @@ ColumnLayout {
             { id: "applyToSelection", label: qsTr("Appliquer les réglages à la sélection") },
             { id: "resetEdits", label: qsTr("Réinitialiser les retouches…") },
             { id: "sendPhoto", label: qsTr("Envoyer vers un drive…") },
-            { id: "sendSelection", label: qsTr("Envoyer la sélection vers un drive…") } ] },
+            { id: "sendSelection", label: qsTr("Envoyer la sélection vers un drive…") },
+            { id: "newCarousel", label: qsTr("Nouveau carrousel…") } ] },
         { title: qsTr("Photo"), commands: [
             { id: "previousImage", label: qsTr("Photo précédente") },
             { id: "nextImage", label: qsTr("Photo suivante") },

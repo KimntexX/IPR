@@ -24,6 +24,8 @@ Item {
     property alias openFromDriveAction: openFromDrive
     property alias manageDrivesAction: manageDrives
     property alias manageSignaturesAction: manageSignatures
+    property alias newCarouselAction: newCarousel
+    property alias openCarouselAction: openCarousel
     property alias duplicateAction: duplicate
     property alias resetAction: reset
     property alias undoAction: undo
@@ -56,6 +58,8 @@ Item {
     signal sendSelectionRequested()
     signal manageDrivesRequested()
     signal manageSignaturesRequested()
+    signal newCarouselRequested()
+    signal openCarouselRequested()
     signal openImageRequested()
     signal openFolderRequested()
     signal preferencesRequested()
@@ -145,6 +149,24 @@ Item {
         text: qsTr("Gérer les drives…")
         enabled: root.exportAvailable && !root.blocked
         onTriggered: root.manageDrivesRequested()
+    }
+    Action {
+        id: newCarousel
+        objectName: "newCarouselAction"
+        readonly property string helpText: qsTr("Ouvre la fenêtre des carrousels Instagram et TikTok, avec les photos sélectionnées s’il y en a.")
+        shortcut: root.keys.newCarousel || ""
+        text: qsTr("Nouveau carrousel…")
+        enabled: !root.blocked
+        onTriggered: root.newCarouselRequested()
+    }
+    Action {
+        id: openCarousel
+        objectName: "openCarouselAction"
+        readonly property string helpText: qsTr("Ouvre un carrousel enregistré pour le reprendre ou l’exporter de nouveau.")
+        shortcut: root.keys.openCarousel || ""
+        text: qsTr("Ouvrir un carrousel…")
+        enabled: !root.blocked
+        onTriggered: root.openCarouselRequested()
     }
     Action {
         id: manageSignatures

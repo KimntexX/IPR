@@ -311,6 +311,22 @@ IPR is free software: you can redistribute it and modify it under the terms of t
         <translation>Manage Drives…</translation>
     </message>
     <message>
+        <source>Ouvre la fenêtre des carrousels Instagram et TikTok, avec les photos sélectionnées s’il y en a.</source>
+        <translation>Opens the Instagram and TikTok carousel window, with the selected photos if there are any.</translation>
+    </message>
+    <message>
+        <source>Nouveau carrousel…</source>
+        <translation>New Carousel…</translation>
+    </message>
+    <message>
+        <source>Ouvre un carrousel enregistré pour le reprendre ou l’exporter de nouveau.</source>
+        <translation>Opens a saved carousel to carry on with it or export it again.</translation>
+    </message>
+    <message>
+        <source>Ouvrir un carrousel…</source>
+        <translation>Open Carousel…</translation>
+    </message>
+    <message>
         <source>Crée et règle vos signatures, et choisit celle écrite sur chaque export.</source>
         <translation>Creates and sets up your signatures, and chooses the one written on every export.</translation>
     </message>
@@ -901,6 +917,413 @@ IPR is free software: you can redistribute it and modify it under the terms of t
     <message>
         <source>DCP %1 → Rec.2020 linéaire</source>
         <translation>DCP %1 → linear Rec.2020</translation>
+    </message>
+</context>
+<context>
+    <name>CarouselProject</name>
+    <message>
+        <source>Aucun fichier de carrousel n&apos;est indiqué.</source>
+        <translation>No carousel file was given.</translation>
+    </message>
+    <message>
+        <source>Le carrousel n&apos;a pas pu être enregistré dans %1.</source>
+        <translation>The carousel could not be saved to %1.</translation>
+    </message>
+    <message>
+        <source>Le carrousel %1 n&apos;a pas pu être ouvert.</source>
+        <translation>The carousel %1 could not be opened.</translation>
+    </message>
+    <message>
+        <source>Le fichier %1 n&apos;est pas un carrousel d&apos;IPR.</source>
+        <translation>The file %1 is not an IPR carousel.</translation>
+    </message>
+    <message>
+        <source>Ce carrousel vient d&apos;une version plus récente d&apos;IPR.</source>
+        <translation>This carousel comes from a newer version of IPR.</translation>
+    </message>
+    <message>
+        <source>Le format de ce carrousel est inconnu.</source>
+        <translation>The format of this carousel is unknown.</translation>
+    </message>
+</context>
+<context>
+    <name>CarouselRender</name>
+    <message>
+        <source>Le rendu des photos n&apos;est pas disponible.</source>
+        <translation>Photo rendering is not available.</translation>
+    </message>
+    <message>
+        <source>Photo introuvable : %1</source>
+        <translation>Photo not found: %1</translation>
+    </message>
+    <message>
+        <source>Le développement de %1 a échoué.</source>
+        <translation>Developing %1 failed.</translation>
+    </message>
+    <message>
+        <source>Le rendu de %1 a échoué.</source>
+        <translation>Rendering %1 failed.</translation>
+    </message>
+</context>
+<context>
+    <name>CarouselSession</name>
+    <message>
+        <source>Plein écran 9:16 (TikTok)</source>
+        <translation>Full Screen 9:16 (TikTok)</translation>
+    </message>
+    <message>
+        <source>Portrait 4:5 (Instagram)</source>
+        <translation>Portrait 4:5 (Instagram)</translation>
+    </message>
+    <message>
+        <source>Portrait 3:4 (application Instagram)</source>
+        <translation>Portrait 3:4 (Instagram app)</translation>
+    </message>
+    <message>
+        <source>Carré 1:1</source>
+        <translation>Square 1:1</translation>
+    </message>
+    <message>
+        <source>Paysage 1,91:1 (Instagram)</source>
+        <translation>Landscape 1.91:1 (Instagram)</translation>
+    </message>
+    <message>
+        <source>Nouveau carrousel</source>
+        <translation>New carousel</translation>
+    </message>
+    <message numerus="yes">
+        <source>Un carrousel compte au plus %n page(s) : des photos n&apos;ont pas été ajoutées.</source>
+        <translation>
+            <numerusform>A carousel has at most %n page: some photos were not added.</numerusform>
+            <numerusform>A carousel has at most %n pages: some photos were not added.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Carrousel enregistré.</source>
+        <translation>Carousel saved.</translation>
+    </message>
+    <message numerus="yes">
+        <source>Un carrousel compte au plus %n page(s).</source>
+        <translation>
+            <numerusform>A carousel has at most %n page.</numerusform>
+            <numerusform>A carousel has at most %n pages.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Choisissez un dossier d&apos;export.</source>
+        <translation>Choose an export folder.</translation>
+    </message>
+    <message>
+        <source>Impossible de créer le dossier d’export temporaire.</source>
+        <translation>The temporary export folder could not be created.</translation>
+    </message>
+    <message>
+        <source>Ajoutez des photos au carrousel avant de l&apos;exporter.</source>
+        <translation>Add photos to the carousel before exporting it.</translation>
+    </message>
+    <message>
+        <source>Export des pages…</source>
+        <translation>Exporting the pages…</translation>
+    </message>
+    <message>
+        <source>Mémoire insuffisante pour composer le carrousel.</source>
+        <translation>Not enough memory to compose the carousel.</translation>
+    </message>
+    <message>
+        <source>Export annulé.</source>
+        <translation>Export canceled.</translation>
+    </message>
+    <message numerus="yes">
+        <source>Export impossible : %n photo(s) introuvable(s) ou non rendue(s) (%1).</source>
+        <translation>
+            <numerusform>Export impossible: %n photo not found or not rendered (%1).</numerusform>
+            <numerusform>Export impossible: %n photos not found or not rendered (%1).</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n page(s) exportée(s) dans %1.</source>
+        <translation>
+            <numerusform>%n page exported to %1.</numerusform>
+            <numerusform>%n pages exported to %1.</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>CarouselWindow</name>
+    <message>
+        <source>Carrousel — %1</source>
+        <translation>Carousel — %1</translation>
+    </message>
+    <message>
+        <source>Carrousel</source>
+        <translation>Carousel</translation>
+    </message>
+    <message>
+        <source>Choisit le format des pages ; Instagram recadre toutes les pages au format de la première.</source>
+        <translation>Chooses the page format; Instagram crops every page to the format of the first one.</translation>
+    </message>
+    <message>
+        <source>Ajouter la sélection</source>
+        <translation>Add Selection</translation>
+    </message>
+    <message>
+        <source>Ajoute les photos sélectionnées dans le ruban, une par page, après les pages existantes.</source>
+        <translation>Adds the photos selected in the filmstrip, one per page, after the existing pages.</translation>
+    </message>
+    <message>
+        <source>Ajouter des photos…</source>
+        <translation>Add Photos…</translation>
+    </message>
+    <message>
+        <source>Choisit des photos sur le disque et les ajoute, une par page.</source>
+        <translation>Picks photos on disk and adds them, one per page.</translation>
+    </message>
+    <message>
+        <source>Ajouter une page</source>
+        <translation>Add Page</translation>
+    </message>
+    <message>
+        <source>Ajoute une page vide à la fin du carrousel.</source>
+        <translation>Adds an empty page at the end of the carousel.</translation>
+    </message>
+    <message>
+        <source>Fond…</source>
+        <translation>Background…</translation>
+    </message>
+    <message>
+        <source>Règle la couleur ou l’image de fond, son flou et son assombrissement.</source>
+        <translation>Sets the background color or image, its blur and its darkening.</translation>
+    </message>
+    <message>
+        <source>Repères</source>
+        <translation>Guides</translation>
+    </message>
+    <message>
+        <source>Montre le recadrage de la grille du profil Instagram sur la première page et, en plein écran, la zone couverte par les boutons de TikTok.</source>
+        <translation>Shows the Instagram profile grid crop on the first page and, in full screen, the area covered by the TikTok buttons.</translation>
+    </message>
+    <message>
+        <source>Zoom</source>
+        <translation>Zoom</translation>
+    </message>
+    <message>
+        <source>Annuler</source>
+        <translation>Undo</translation>
+    </message>
+    <message>
+        <source>Rétablir</source>
+        <translation>Redo</translation>
+    </message>
+    <message>
+        <source>Ouvrir…</source>
+        <translation>Open…</translation>
+    </message>
+    <message>
+        <source>Ouvre un carrousel enregistré (.iprcarousel).</source>
+        <translation>Opens a saved carousel (.iprcarousel).</translation>
+    </message>
+    <message>
+        <source>Enregistrer</source>
+        <translation>Save</translation>
+    </message>
+    <message>
+        <source>Enregistre le carrousel : pages, cadres et liens vers les photos, sans les copier.</source>
+        <translation>Saves the carousel: pages, frames and links to the photos, without copying them.</translation>
+    </message>
+    <message>
+        <source>Exporter…</source>
+        <translation>Export…</translation>
+    </message>
+    <message>
+        <source>Écrit une image JPEG par page, numérotée dans l’ordre, au format de la plateforme.</source>
+        <translation>Writes one JPEG image per page, numbered in order, at the platform’s format.</translation>
+    </message>
+    <message>
+        <source>Envoyer vers drive-photo…</source>
+        <translation>Send to drive-photo…</translation>
+    </message>
+    <message>
+        <source>Exporte les pages puis les envoie dans un dossier de drive-photo.</source>
+        <translation>Exports the pages, then sends them to a drive-photo folder.</translation>
+    </message>
+    <message>
+        <source>Instagram n’accepte que %1 pages : les suivantes ne seront pas publiées.</source>
+        <translation>Instagram accepts only %1 pages: the following ones will not be published.</translation>
+    </message>
+    <message>
+        <source>Page %1</source>
+        <translation>Page %1</translation>
+    </message>
+    <message>
+        <source>Avance la page d’un rang, avec ses photos.</source>
+        <translation>Moves the page one place forward, with its photos.</translation>
+    </message>
+    <message>
+        <source>Recule la page d’un rang, avec ses photos.</source>
+        <translation>Moves the page one place back, with its photos.</translation>
+    </message>
+    <message>
+        <source>Insère une page vide après celle-ci.</source>
+        <translation>Inserts an empty page after this one.</translation>
+    </message>
+    <message>
+        <source>Supprime la page et les photos qui y commencent. Annuler la rétablit.</source>
+        <translation>Deletes the page and the photos that start on it. Undo brings it back.</translation>
+    </message>
+    <message>
+        <source>Photo introuvable : %1</source>
+        <translation>Photo not found: %1</translation>
+    </message>
+    <message>
+        <source>Rendu avec la recette…</source>
+        <translation>Rendering with the recipe…</translation>
+    </message>
+    <message>
+        <source>Grille du profil (3:4)</source>
+        <translation>Profile grid (3:4)</translation>
+    </message>
+    <message>
+        <source>Annuler l’export</source>
+        <translation>Cancel Export</translation>
+    </message>
+    <message numerus="yes">
+        <source>%1 × %2 px par page · %n page(s)</source>
+        <translation>
+            <numerusform>%1 × %2 px per page · %n page</numerusform>
+            <numerusform>%1 × %2 px per page · %n pages</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Faire pivoter d’un quart de tour</source>
+        <translation>Rotate a Quarter Turn</translation>
+    </message>
+    <message>
+        <source>Remplir la page</source>
+        <translation>Fill the Page</translation>
+    </message>
+    <message>
+        <source>Ajuster à la page</source>
+        <translation>Fit to the Page</translation>
+    </message>
+    <message>
+        <source>Mettre au premier plan</source>
+        <translation>Bring to Front</translation>
+    </message>
+    <message>
+        <source>Mettre à l’arrière-plan</source>
+        <translation>Send to Back</translation>
+    </message>
+    <message>
+        <source>Utiliser comme fond</source>
+        <translation>Use as Background</translation>
+    </message>
+    <message>
+        <source>Retirer du carrousel</source>
+        <translation>Remove from Carousel</translation>
+    </message>
+    <message>
+        <source>Couleur</source>
+        <translation>Color</translation>
+    </message>
+    <message>
+        <source>Image : %1</source>
+        <translation>Image: %1</translation>
+    </message>
+    <message>
+        <source>Pas d’image de fond</source>
+        <translation>No background image</translation>
+    </message>
+    <message>
+        <source>Choisir…</source>
+        <translation>Choose…</translation>
+    </message>
+    <message>
+        <source>Retirer</source>
+        <translation>Remove</translation>
+    </message>
+    <message>
+        <source>Flou</source>
+        <translation>Blur</translation>
+    </message>
+    <message>
+        <source>Assombrir</source>
+        <translation>Darken</translation>
+    </message>
+    <message>
+        <source>Couleur du fond</source>
+        <translation>Background Color</translation>
+    </message>
+    <message>
+        <source>Ajouter des photos au carrousel</source>
+        <translation>Add Photos to the Carousel</translation>
+    </message>
+    <message>
+        <source>Photos (*.cr2 *.cr3 *.dng *.nef *.arw *.raf *.orf *.rw2 *.jpg *.jpeg *.tif *.tiff *.png)</source>
+        <translation>Photos (*.cr2 *.cr3 *.dng *.nef *.arw *.raf *.orf *.rw2 *.jpg *.jpeg *.tif *.tiff *.png)</translation>
+    </message>
+    <message>
+        <source>Tous les fichiers (*)</source>
+        <translation>All files (*)</translation>
+    </message>
+    <message>
+        <source>Image de fond du carrousel</source>
+        <translation>Carousel Background Image</translation>
+    </message>
+    <message>
+        <source>Ouvrir un carrousel</source>
+        <translation>Open Carousel</translation>
+    </message>
+    <message>
+        <source>Carrousels IPR (*.iprcarousel)</source>
+        <translation>IPR carousels (*.iprcarousel)</translation>
+    </message>
+    <message>
+        <source>Enregistrer le carrousel</source>
+        <translation>Save Carousel</translation>
+    </message>
+    <message>
+        <source>Dossier des pages</source>
+        <translation>Pages Folder</translation>
+    </message>
+    <message>
+        <source>Exporter les pages</source>
+        <translation>Export the Pages</translation>
+    </message>
+    <message>
+        <source>Nom</source>
+        <translation>Name</translation>
+    </message>
+    <message>
+        <source>Dossier</source>
+        <translation>Folder</translation>
+    </message>
+    <message>
+        <source>Choisissez un dossier</source>
+        <translation>Choose a folder</translation>
+    </message>
+    <message>
+        <source>Qualité JPEG</source>
+        <translation>JPEG quality</translation>
+    </message>
+    <message>
+        <source>Fichiers %1_01.jpg à %1_%2.jpg, en sRGB, %3 × %4 px. Un fichier existant n’est jamais remplacé.</source>
+        <translation>Files %1_01.jpg to %1_%2.jpg, in sRGB, %3 × %4 px. An existing file is never replaced.</translation>
+    </message>
+    <message>
+        <source>Exporter</source>
+        <translation>Export</translation>
+    </message>
+    <message>
+        <source>Enregistrer le carrousel ?</source>
+        <translation>Save the carousel?</translation>
+    </message>
+    <message>
+        <source>Le carrousel « %1 » a des changements qui ne sont pas enregistrés.</source>
+        <translation>The carousel “%1” has changes that are not saved.</translation>
+    </message>
+    <message>
+        <source>Ne pas enregistrer</source>
+        <translation>Don’t Save</translation>
     </message>
 </context>
 <context>
@@ -4572,6 +4995,18 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
         <translation>Exports these photos without a signature, even when every export is signed automatically.</translation>
     </message>
     <message>
+        <source>Créer un carrousel avec la sélection (%1)…</source>
+        <translation>Create a Carousel with the Selection (%1)…</translation>
+    </message>
+    <message>
+        <source>Créer un carrousel…</source>
+        <translation>Create a Carousel…</translation>
+    </message>
+    <message>
+        <source>Compose un carrousel Instagram ou TikTok avec ces photos, une par page, dans une fenêtre à part.</source>
+        <translation>Composes an Instagram or TikTok carousel with these photos, one per page, in a separate window.</translation>
+    </message>
+    <message>
         <source>Dupliquer : raccordement moteur requis</source>
         <translation>Duplicate: engine support required</translation>
     </message>
@@ -5792,6 +6227,10 @@ Profile exposure compensation: %1 EV, effective baseline %2 EV.
     <message>
         <source>Envoyer la sélection vers un drive…</source>
         <translation>Send Selection to a Drive…</translation>
+    </message>
+    <message>
+        <source>Nouveau carrousel…</source>
+        <translation>New Carousel…</translation>
     </message>
     <message>
         <source>Photo</source>

@@ -27,6 +27,7 @@ and [beta roadmap](../architecture/roadmap-beta.md).
 - [English LaTeX root](latex/ipr-livre-utilisateur_en.tex).
 - [Chapters by family](latex/chapters/).
 - [Sending photos to drive-photo](envoi-drive-photo_en.md).
+- [Composing an Instagram or TikTok carousel](carrousel_en.md).
 - Build from the worktree root:
   `powershell -ExecutionPolicy Bypass -File docs/user/latex/compile.ps1`.
   This builds both languages; use `-Language fr` or `en` for one.

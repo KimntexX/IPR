@@ -33,6 +33,7 @@ profiles/lcp/.gitkeep
 src/README.md
 src/app/
 src/cache/
+src/carousel/
 src/core/
 src/detect/
 src/editor/
