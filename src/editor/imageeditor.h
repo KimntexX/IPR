@@ -21,6 +21,7 @@
 #include "PanelHost.h"
 #include "PhotoInfo.h"
 #include "Prefetcher.h"
+#include "PreviewAhead.h"
 #include "RetouchControls.h"
 #include "ToneCurve.h"
 #include "DecodedImageCache.h"
@@ -53,6 +54,7 @@ class QTemporaryDir;
 #include <QStringList>
 
 #include <atomic>
+#include <functional>
 #include <optional>
 
 class ImageProvider;
@@ -205,14 +207,14 @@ public:
     QString originalImageSource() const;
     bool detailWanted() const { return m_detail->wanted(); }
     void setDetailWanted(bool wanted) { m_detail->setWanted(wanted); }
-    QString detailImageSource() const { return m_detail->imageSource(); }
+    QString detailImageSource() const;
     bool detailRendering() const { return m_detail->rendering(); }
     double detailRatio() const;
-    QVariantList detailTiles() const { return m_detail->tiles(); }
-    QVariantList originalDetailTiles() const { return m_detail->originalTiles(); }
+    QVariantList detailTiles() const { return cameraDetailShown() ? QVariantList() : m_detail->tiles(); }
+    QVariantList originalDetailTiles() const { return cameraDetailShown() ? QVariantList() : m_detail->originalTiles(); }
     bool detailOriginalWanted() const { return m_detail->originalWanted(); }
     void setDetailOriginalWanted(bool wanted) { m_detail->setOriginalWanted(wanted); }
-    QSize detailSize() const { return m_detail->size(); }
+    QSize detailSize() const { return cameraDetailShown() ? m_cameraDetailSize : m_detail->size(); }
     // The visible part of the displayed image, in pixels of detailSize, and the point the tiles
     // spread from (the pointer after a zoom, else the view's centre).
     Q_INVOKABLE void setDetailView(double x, double y, double width, double height, double focusX, double focusY)
@@ -526,6 +528,24 @@ private:
     void setRawDevelopment(const RawDevelopment &raw);
     void startRender();
     void startEmbeddedPreview(const QString &fileName);
+    void showEmbeddedPreview(const QImage &preview);
+    void startCameraDetail();
+    void cameraDetailReady();
+    void dropCameraDetail();
+    // The zoom shows the camera's full-size preview: the photo waits for its development.
+    bool cameraDetailShown() const;
+    // Decodes ahead the previews of the photos after `target` in the direction from the open one.
+    void planPreviewsAhead(const QUrl &target);
+    // Culling (#91): a photo reached while another opens is shown at once by its preview, takes
+    // the stars and labels, and is developed once the user pauses on it.
+    void showPendingPhoto(const QUrl &fileUrl);
+    void startPendingDevelopment();
+    // The open photo is the developed one, not a preview waiting for its development.
+    bool photoDeveloped() const;
+    // Stars, colour label or flag changed on the open photo, through `change`.
+    void annotate(const std::function<void(UserImageMetadata &)> &change);
+    // Writes the annotations of photos not developed into their sidecars.
+    void flushPendingAnnotations();
     // The current development's cache key without the network.
     QString plainCacheKey() const;
     // Develops (or finds in the cache) the "before" of a photo the network was applied to.
@@ -556,7 +576,11 @@ private:
     QUrl m_folder;
     QUrl m_currentFile;
     QUrl m_displayedFile;
-    QUrl m_queuedFile;
+    QUrl m_queuedFile;   // reached while a RAW setting of the open photo develops
+    QUrl m_pendingFile;  // reached while another photo opened: shown, its development not started
+    QTimer m_developDelay;   // the pause on a reached photo before its development
+    QTimer m_annotationDebounce;
+    QSet<QString> m_unsavedAnnotations;   // keys of photos annotated before their development
     ColorPipeline::WorkingImage m_original;
     ColorPipeline::WorkingImage m_editProxy;
     ColorPipeline::WorkingImage m_geometryProxy;
@@ -629,9 +653,24 @@ private:
     bool m_cropEditing = false;
     QString m_statusMessage = tr("Choisissez un dossier contenant des images.");
     QString m_memoryWaitMessage;
-    // Camera-rendered embedded JPEG shown while the IPR development runs.
-    QFutureWatcher<QImage> m_embeddedWatcher;
-    quint64 m_embeddedRevision = 0, m_embeddedSerial = 0;
+    // Camera-rendered embedded JPEG shown while the IPR development runs, with its photo.
+    struct EmbeddedPreview
+    {
+        QString file;
+        QImage image;
+    };
+    QFutureWatcher<EmbeddedPreview> m_embeddedWatcher;
+    std::unique_ptr<PreviewAhead> m_previewAhead;   // the previews of the photos ahead (#91)
+    // The camera's full-size preview of a photo the user rests on, for checking focus at 100 %
+    // before its development (#91); decoded after a short rest, released with the preview.
+    QFutureWatcher<EmbeddedPreview> m_cameraDetailWatcher;
+    QTimer m_cameraDetailDelay;
+    QString m_cameraDetailFile;   // the photo whose full-size preview the provider holds
+    QSize m_cameraDetailSize;
+    quint64 m_cameraDetailSerial = 0;
+    int m_travel = 1;   // the direction of the last move in the filmstrip
+    quint64 m_embeddedSerial = 0;
+    QString m_embeddedFile;   // the photo whose preview is requested or shown
     // The comparison's "before" while the network is applied: the edit proxy of the same
     // development without the network, keyed by that development's cache key.
     quint64 m_sourceGeneration = 0;        // a new decoded source: a detail of the former is stale

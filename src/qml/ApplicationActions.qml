@@ -53,7 +53,8 @@ Item {
         const item = Window.activeFocusItem
         return !!item && (item.cursorPosition !== undefined || item.stepSize !== undefined)
     }
-    readonly property bool photoKeysReady: editor.hasImage && !editor.busy && !blocked && !editingFocus
+    // Culling (#91): moving and rating stay possible while a photo develops.
+    readonly property bool photoKeysReady: editor.hasImage && !blocked && !editingFocus
     signal sendPhotoRequested()
     signal sendSelectionRequested()
     signal manageDrivesRequested()

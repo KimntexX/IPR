@@ -248,6 +248,8 @@ set(IPR_ENGINE_SOURCES
     src/editor/PhotoInfo.cpp
     src/editor/Prefetcher.h
     src/editor/Prefetcher.cpp
+    src/editor/PreviewAhead.h
+    src/editor/PreviewAhead.cpp
     src/editor/RetouchControls.h
     src/editor/RetouchControls.cpp
     src/editor/ExportService.cpp
@@ -665,6 +667,9 @@ if(BUILD_TESTING AND IPR_ENABLE_LIBRAW AND LIBRAW_INCLUDE_DIR AND LIBRAW_LIBRARY
     add_executable(editLatencyProbe EXCLUDE_FROM_ALL tests/edit_latency_probe.cpp)
     target_link_libraries(editLatencyProbe PRIVATE iprEngine)
     qt_add_resources(editLatencyProbe ipr_latency_probe_qml PREFIX "/IPR" FILES ${IPR_QML_FILES})
+    # Culling (#91): previews, fast navigation and peak memory (manual, not in CTest).
+    add_executable(cullingLatencyProbe EXCLUDE_FROM_ALL tests/culling_latency_probe.cpp)
+    target_link_libraries(cullingLatencyProbe PRIVATE iprEngine $<$<PLATFORM_ID:Windows>:psapi>)
     # Adaptive preview, step 1: cost of the zoom's full-resolution render (manual, not in CTest).
     add_executable(detailRenderProbe EXCLUDE_FROM_ALL tests/detail_render_probe.cpp)
     target_link_libraries(detailRenderProbe PRIVATE iprEngine)
@@ -1097,6 +1102,10 @@ if(BUILD_TESTING)
     ipr_add_test(imageCacheControllerTests tests/image_cache_controller_test.cpp)
     ipr_add_test(editorImageCacheTests tests/editor_image_cache_test.cpp)
     set_tests_properties(editorImageCacheTests PROPERTIES LABELS "unit;cache;memory;editor;prefetch" TIMEOUT 30)
+    ipr_add_test(editorCullingTests tests/editor_culling_test.cpp)
+    ipr_add_test(previewAheadTests tests/preview_ahead_test.cpp)
+    set_tests_properties(previewAheadTests PROPERTIES LABELS "unit;editor;culling" TIMEOUT 20)
+    set_tests_properties(editorCullingTests PROPERTIES LABELS "unit;editor;culling" TIMEOUT 60)
     # Paced by the controller's 500 ms sampling; macOS runners coalesce timers.
     set_tests_properties(imageCacheControllerTests PROPERTIES LABELS "unit;cache;memory;thread" TIMEOUT 60)
     ipr_add_test(thumbnailProviderTests tests/thumbnail_provider_test.cpp)

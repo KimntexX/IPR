@@ -42,6 +42,18 @@ void ImageProvider::setDetailImage(const QImage &image)
     m_detailImage = image;
 }
 
+void ImageProvider::setCameraDetailImage(const QImage &image)
+{
+    QWriteLocker locker(&m_lock);
+    m_cameraDetailImage = image;
+}
+
+QImage ImageProvider::cameraDetailImage() const
+{
+    QReadLocker locker(&m_lock);
+    return m_cameraDetailImage;
+}
+
 QImage ImageProvider::detailImage() const
 {
     QReadLocker locker(&m_lock);
@@ -101,6 +113,7 @@ QImage ImageProvider::requestImage(const QString &id, QSize *size,
     const QString kind = id.section(QLatin1Char('?'), 0, 0);
     QImage result = kind == QStringLiteral("original") ? originalImage()
                   : kind == QStringLiteral("detail") ? detailImage()
+                  : kind == QStringLiteral("camera") ? cameraDetailImage()
                   : kind.startsWith(QStringLiteral("tile-")) || kind.startsWith(QStringLiteral("otile-"))
                         ? detailTile(kind) : image();
     if (result.isNull()) {

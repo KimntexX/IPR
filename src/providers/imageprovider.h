@@ -19,6 +19,9 @@ public:
     // The full-resolution view of the current image (null when none).
     void setDetailImage(const QImage &image);
     QImage detailImage() const;
+    // The camera's full-size preview, shown by the zoom before the development (null when none).
+    void setCameraDetailImage(const QImage &image);
+    QImage cameraDetailImage() const;
     // The zoom's full-resolution tiles, by name ("tile-<column>-<row>"); a null image removes one.
     void setDetailTile(const QString &name, const QImage &image);
     QImage detailTile(const QString &name) const;
@@ -36,6 +39,7 @@ private:
     QImage m_image;
     QImage m_originalImage;
     QImage m_detailImage;
+    QImage m_cameraDetailImage;
     QHash<QString, QImage> m_detailTiles;
     QUrl m_url;
 };

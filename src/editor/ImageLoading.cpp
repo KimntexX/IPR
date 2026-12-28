@@ -8,6 +8,8 @@
 #include "ToneRecovery.h"
 
 #include <QCoreApplication>
+#include <QFileInfo>
+#include <QImageReader>
 #include <QScopeGuard>
 
 namespace ImageLoading {
@@ -203,6 +205,21 @@ Result withoutNetwork(const QString &fileName, bool automaticWhiteBalance, const
     // Only the proxy is kept: the full master is released here.
     before.editProxy = loaded.editProxy.isNull() ? std::move(loaded.image) : std::move(loaded.editProxy);
     return before;
+}
+
+QImage quickPreview(const QString &fileName, const QSize &bound)
+{
+    if (RawDecoder::supportedExtensions().contains(QFileInfo(fileName).suffix().toLower()))
+        return RawDecoder::decodeEmbeddedThumbnail(fileName, bound);
+    QImageReader reader(fileName);
+    reader.setAutoTransform(true);
+    const QSize size = reader.size();
+    if (bound.isValid() && size.isValid() && (size.width() > bound.width() || size.height() > bound.height())) {
+        // The stored orientation: a quarter turn swaps the bound it must fit.
+        const bool turned = reader.transformation().testFlag(QImageIOHandler::TransformationRotate90);
+        reader.setScaledSize(size.scaled(turned ? bound.transposed() : bound, Qt::KeepAspectRatio));
+    }
+    return reader.read();
 }
 
 } // namespace ImageLoading

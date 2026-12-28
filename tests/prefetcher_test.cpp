@@ -100,6 +100,18 @@ int main(int argc, char **argv)
                    "a cancelled development is not kept")) return 1;
     }
     {
+        // Moving backwards: the photo before first, then the one after.
+        ImageCacheController cache(nullptr, controlledMemory);
+        FakeTasks tasks;
+        Prefetcher prefetcher(cache, tasks.submit(), [] { return true; });
+        prefetcher.plan(files, QStringLiteral("b"), -1);
+        if (!check(waitFor([&] { return tasks.calls.size() == 1; }) && tasks.calls[0].file == QStringLiteral("a"),
+                   "the previous photo first when moving backwards")) return 1;
+        prefetcher.cancel();
+        tasks.finish(QStringLiteral("key-a"));
+        waitFor([&] { return prefetcher.future().isFinished(); });
+    }
+    {
         // An opening of the photo being prefetched takes it over; another one cancels it.
         ImageCacheController cache(nullptr, controlledMemory);
         FakeTasks tasks;

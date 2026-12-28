@@ -2829,6 +2829,10 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
         <translation>Camera preview shown. IPR is developing the RAW…</translation>
     </message>
     <message>
+        <source>Aperçu affiché. IPR développe la photo dès que vous vous y arrêtez.</source>
+        <translation>Preview shown. IPR develops the photo once you stop on it.</translation>
+    </message>
+    <message>
         <source>Mémoire libérée. IPR reprend le traitement.</source>
         <translation>Memory freed. IPR resumes processing.</translation>
     </message>
@@ -2861,6 +2865,14 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
     <message>
         <source>Le fichier a été déplacé ou supprimé. Choisissez-le de nouveau.</source>
         <translation>The file was moved or deleted. Choose it again.</translation>
+    </message>
+    <message>
+        <source>Échec de l’enregistrement de la note de « %1 » : vérifiez les permissions du dossier.</source>
+        <translation>Could not save the rating of “%1”: check the folder permissions.</translation>
+    </message>
+    <message>
+        <source>Aperçu de %1…</source>
+        <translation>Preview of %1…</translation>
     </message>
     <message>
         <source>Écrivez le texte de la signature avant de l’ajouter.</source>
