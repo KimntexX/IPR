@@ -149,9 +149,10 @@ int main(int argc, char **argv)
     // B opens at once; moving on to C while it develops shows C at once and cancels B.
     editor.loadImage(QUrl::fromLocalFile(b));
     if (!waitFor([&] { return developed(b) == 1; })) return failed(4, "B starts developing");
+    settle(150);   // time for the previews ahead of B to be decoded
     editor.loadImage(QUrl::fromLocalFile(c));
     if (!shows("C") || !editor.busy()) return failed(4, "C is the open photo at once");
-    if (!waitFor([&] { return previewOf(c); }, 1000)) return failed(4, "C's preview shows at once");
+    if (!previewOf(c)) return failed(4, "C's preview, decoded ahead, shows without waiting");
     if (!waitFor([&] { return cancelled.load() >= 1; }, 2000)) return failed(4, "B's development is cancelled");
 
     // Stars given to C before its development: on screen at once, kept when C is passed by.

@@ -99,7 +99,12 @@ ImageEditor::ImageEditor(ImageProvider *provider,
             return batchDecoder();
         },
         std::shared_ptr<ImageCacheController>(m_taskResources, &m_taskResources->cache));
-    connect(&m_embeddedWatcher, &QFutureWatcher<QImage>::finished, this, &ImageEditor::embeddedPreviewReady);
+    connect(&m_embeddedWatcher, &QFutureWatcher<EmbeddedPreview>::finished, this, &ImageEditor::embeddedPreviewReady);
+    m_previewAhead = std::make_unique<PreviewAhead>([this](const QString &file) {
+        return m_tasks.submit<QImage>(QStringLiteral("previewAhead"), Tasks::Priority::Background, [file](Tasks::Context &) {
+            return ImageLoading::quickPreview(file, QSize(2048, 2048));
+        }).future;
+    });
     m_before = std::make_unique<BeforeDevelopment>(
         [this](const QString &key, const ImageCacheController::CancelToken &cancel) {
             RawDecoder::Options options = developmentOptions();
@@ -186,10 +191,16 @@ ImageEditor::ImageEditor(ImageProvider *provider,
 // Shows the camera's embedded preview while the development runs.
 void ImageEditor::embeddedPreviewReady()
 {
-    QImage preview;
+    EmbeddedPreview preview;
     try { preview = Tasks::takeResult(m_embeddedWatcher.future()); } catch (...) { /* optional interim view */ }
     // Only while that very photo waits for its development: a fast cache hit wins.
-    if (preview.isNull() || m_embeddedFile != m_currentFile.toLocalFile() || photoDeveloped())
+    if (preview.file == m_currentFile.toLocalFile())
+        showEmbeddedPreview(preview.image);
+}
+
+void ImageEditor::showEmbeddedPreview(const QImage &preview)
+{
+    if (preview.isNull() || photoDeveloped())
         return;
     if (!m_embeddedPreview) {
         m_restorePreview = m_provider->image();
@@ -247,6 +258,7 @@ void ImageEditor::memoryChanged()
     }
     if (stats.pressure) {
         m_prefetch->suspend();
+        m_previewAhead->clear();
     } else if (m_prefetch->suspended() && !busy()) {
         m_prefetch->resume(); schedulePrefetch();
     }
@@ -830,6 +842,7 @@ void ImageEditor::openFolder(const QUrl &folder)
     if (m_thumbnailProvider)
         m_thumbnailProvider->setActiveFiles({});
     m_folder = folder;
+    m_previewAhead->clear();
     m_imageModel.setFolder(folder);
     emit folderChanged();
     setStatusMessage(tr("%n image(s) trouvée(s) dans %1.", nullptr, m_imageModel.count())
@@ -1396,6 +1409,7 @@ void ImageEditor::loadImage(const QUrl &fileUrl)
         return;
     }
 
+    planPreviewsAhead(fileUrl);
     // Moving on while a photo opens: the new one shows at once and is developed after a pause.
     if (!m_pendingFile.isEmpty() || (m_loadWatcher.isRunning() && m_pendingLoadIsFreshOpen)) {
         if (m_loadWatcher.isRunning() && m_loadCancel) m_loadCancel->store(true);
@@ -2441,12 +2455,27 @@ void ImageEditor::startEmbeddedPreview(const QString &fileName)
     // Already on screen or on its way: a photo reached again while it opens.
     if (fileName == m_embeddedFile && (m_embeddedPreview || m_embeddedWatcher.isRunning()))
         return;
-    // About 13 ms on the CR3 corpus versus about 4 s for the development.
     m_embeddedFile = fileName;
-    m_embeddedWatcher.setFuture(m_tasks.submit<QImage>(
+    // Decoded ahead while the user moved this way: shown without waiting.
+    if (const QImage ahead = m_previewAhead->preview(fileName); !ahead.isNull()) {
+        showEmbeddedPreview(ahead);
+        return;
+    }
+    // About 13 ms on the CR3 corpus versus about 4 s for the development.
+    m_embeddedWatcher.setFuture(m_tasks.submit<EmbeddedPreview>(
         QStringLiteral("embeddedPreview"), Tasks::Priority::Interactive, [fileName](Tasks::Context &) {
-            return ImageLoading::quickPreview(fileName, QSize(2048, 2048));
+            return EmbeddedPreview{fileName, ImageLoading::quickPreview(fileName, QSize(2048, 2048))};
         }).future);
+}
+
+void ImageEditor::planPreviewsAhead(const QUrl &target)
+{
+    const QStringList files = m_imageFilter.localFiles(0, m_imageFilter.count() - 1);
+    const QString to = target.toLocalFile();
+    const qsizetype from = files.indexOf(m_currentFile.toLocalFile()), at = files.indexOf(to);
+    if (at < 0) return;
+    if (from >= 0 && from != at) m_travel = from > at ? -1 : 1;
+    m_previewAhead->plan(files, to, m_travel);
 }
 
 void ImageEditor::restoreBeforeEmbeddedPreview()
@@ -2471,7 +2500,7 @@ void ImageEditor::schedulePrefetch()
 {
     if (m_neuralAllowed) { m_prefetch->cancel(); return; }
     if (busy() || !hasImage() || !m_currentFile.isLocalFile()) return;
-    m_prefetch->plan(m_imageFilter.localFiles(0, m_imageFilter.count() - 1), m_currentFile.toLocalFile());
+    m_prefetch->plan(m_imageFilter.localFiles(0, m_imageFilter.count() - 1), m_currentFile.toLocalFile(), m_travel);
 }
 
 QVariantList ImageEditor::maskRefinementClicks() const

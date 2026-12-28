@@ -21,6 +21,7 @@
 #include "PanelHost.h"
 #include "PhotoInfo.h"
 #include "Prefetcher.h"
+#include "PreviewAhead.h"
 #include "RetouchControls.h"
 #include "ToneCurve.h"
 #include "DecodedImageCache.h"
@@ -527,6 +528,9 @@ private:
     void setRawDevelopment(const RawDevelopment &raw);
     void startRender();
     void startEmbeddedPreview(const QString &fileName);
+    void showEmbeddedPreview(const QImage &preview);
+    // Decodes ahead the previews of the photos after `target` in the direction from the open one.
+    void planPreviewsAhead(const QUrl &target);
     // Culling (#91): a photo reached while another opens is shown at once by its preview, takes
     // the stars and labels, and is developed once the user pauses on it.
     void showPendingPhoto(const QUrl &fileUrl);
@@ -644,8 +648,15 @@ private:
     bool m_cropEditing = false;
     QString m_statusMessage = tr("Choisissez un dossier contenant des images.");
     QString m_memoryWaitMessage;
-    // Camera-rendered embedded JPEG shown while the IPR development runs.
-    QFutureWatcher<QImage> m_embeddedWatcher;
+    // Camera-rendered embedded JPEG shown while the IPR development runs, with its photo.
+    struct EmbeddedPreview
+    {
+        QString file;
+        QImage image;
+    };
+    QFutureWatcher<EmbeddedPreview> m_embeddedWatcher;
+    std::unique_ptr<PreviewAhead> m_previewAhead;   // the previews of the photos ahead (#91)
+    int m_travel = 1;   // the direction of the last move in the filmstrip
     quint64 m_embeddedSerial = 0;
     QString m_embeddedFile;   // the photo whose preview is requested or shown
     // The comparison's "before" while the network is applied: the edit proxy of the same
