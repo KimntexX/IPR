@@ -101,8 +101,15 @@ class AppImageTest(unittest.TestCase):
             (stage / 'bin').mkdir(parents=True)
             (stage / 'bin/appIPR').write_bytes(b'binary')
             (stage / 'lib').mkdir()
+            (stage / 'bin/config').mkdir()
+            (stage / 'bin/config/ipr-ui.ini').write_text('[meta]\n', encoding='utf8')
+            (stage / 'bin/config/noise-laws.json').write_text('{}', encoding='utf8')
             appdir = appimage.make_appdir(stage, Path(directory) / 'IPR.AppDir')
             self.assertTrue((appdir / 'bin/appIPR').is_file())
+            # Read only once mounted: the preferences go to the user's folder (#96).
+            self.assertFalse((appdir / appimage.PORTABLE_PREFERENCES).exists())
+            self.assertTrue((appdir / 'bin/config/noise-laws.json').is_file())
+            self.assertTrue((stage / 'bin/config/ipr-ui.ini').is_file())
             apprun = appdir / 'AppRun'
             self.assertTrue(os.access(apprun, os.X_OK))
             self.assertIn('exec "$HERE/bin/appIPR" "$@"', apprun.read_text(encoding='utf8'))
