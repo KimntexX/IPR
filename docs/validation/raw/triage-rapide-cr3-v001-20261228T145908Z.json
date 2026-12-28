@@ -1,0 +1,104 @@
+{
+    "date": "2026-12-28T14:58:47.452Z",
+    "files": 8,
+    "navigation": {
+        "first_open_ms": 3547,
+        "key_to_preview": {
+            "count": 7,
+            "max_ms": 16.9701,
+            "median_ms": 7.781
+        },
+        "last_move_to_ipr_render_ms": 3468,
+        "move_interval_ms": 150,
+        "previews_missed_within_150_ms": 0,
+        "ratings_given_in_passing": 3,
+        "ratings_saved": 3
+    },
+    "peak_working_set_mib": 3190.44921875,
+    "previews": [
+        {
+            "file": "002-6V1A0007.CR3",
+            "former_cr2_path_ms": 202.8492,
+            "full_ms": 191.2566,
+            "full_size": "4640x6960",
+            "interim_ms": 13.8106,
+            "interim_size": "1365x2048"
+        },
+        {
+            "file": "003-6V1A0032.CR3",
+            "former_cr2_path_ms": 226.655,
+            "full_ms": 210.7375,
+            "full_size": "4640x6960",
+            "interim_ms": 15.6834,
+            "interim_size": "1365x2048"
+        },
+        {
+            "file": "004-6V1A0037.CR3",
+            "former_cr2_path_ms": 182.6351,
+            "full_ms": 168.0239,
+            "full_size": "6960x4640",
+            "interim_ms": 14.2986,
+            "interim_size": "2048x1365"
+        },
+        {
+            "file": "005-6V1A0043.CR3",
+            "former_cr2_path_ms": 126.9316,
+            "full_ms": 120.0534,
+            "full_size": "6960x4640",
+            "interim_ms": 14.1645,
+            "interim_size": "2048x1365"
+        },
+        {
+            "file": "006-6V1A0064.CR3",
+            "former_cr2_path_ms": 126.1791,
+            "full_ms": 119.3238,
+            "full_size": "6960x4640",
+            "interim_ms": 9.9752,
+            "interim_size": "2048x1365"
+        },
+        {
+            "file": "007-6V1A0327.CR3",
+            "former_cr2_path_ms": 203.3181,
+            "full_ms": 193.8937,
+            "full_size": "4640x6960",
+            "interim_ms": 17.1675,
+            "interim_size": "1365x2048"
+        },
+        {
+            "file": "008-6V1A0524.CR3",
+            "former_cr2_path_ms": 198.4274,
+            "full_ms": 184.415,
+            "full_size": "4640x6960",
+            "interim_ms": 14.3581,
+            "interim_size": "1365x2048"
+        },
+        {
+            "file": "009-6V1A0544.CR3",
+            "former_cr2_path_ms": 205.1175,
+            "full_ms": 196.7979,
+            "full_size": "4640x6960",
+            "interim_ms": 15.2544,
+            "interim_size": "1365x2048"
+        }
+    ],
+    "previews_by_extension": {
+        "CR3": {
+            "former_full_then_scaled": {
+                "count": 8,
+                "max_ms": 226.655,
+                "median_ms": 200.63830000000002
+            },
+            "full_size": {
+                "count": 8,
+                "max_ms": 210.7375,
+                "median_ms": 187.8358
+            },
+            "interim": {
+                "count": 8,
+                "max_ms": 17.1675,
+                "median_ms": 14.32835
+            }
+        }
+    },
+    "schema": "ipr.culling-latency.v1"
+}
