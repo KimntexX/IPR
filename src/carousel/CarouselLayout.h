@@ -66,6 +66,12 @@ QRectF snapped(const QRectF &rect, const Project &project, int skipFrame, double
 void insertPage(Project &project, int at);
 void removePage(Project &project, int page);
 void movePage(Project &project, int from, int to);
+// For each page, whether a frame shows something on it (overlapping it, not only touching).
+std::vector<bool> occupiedPages(const Project &project);
+// Removes the pages that were occupied before an edit and that the edit left empty, so that
+// moving the last photo off a page closes the gap; pages left empty on purpose stay. Gives the
+// number of pages removed; the last page always stays.
+int removeEmptiedPages(Project &project, const std::vector<bool> &before);
 
 // Instagram's profile grid shows the first post cropped to 3:4 around its centre: the kept
 // part of the page, in page pixels.

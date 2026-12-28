@@ -221,6 +221,35 @@ void movePage(Project &project, int from, int to)
     }
 }
 
+std::vector<bool> occupiedPages(const Project &project)
+{
+    constexpr double overlap = 1e-3; // a frame touching a page edge does not occupy it
+    std::vector<bool> occupied(size_t(std::max(project.pages, 0)), false);
+    for (const Frame &frame : project.frames) {
+        const QRectF &rect = frame.rect;
+        if (rect.bottom() <= overlap || rect.top() >= 1.0 - overlap)
+            continue;
+        for (int page = 0; page < project.pages; ++page) {
+            if (std::min(rect.right(), page + 1.0) - std::max(rect.left(), double(page)) > overlap)
+                occupied[size_t(page)] = true;
+        }
+    }
+    return occupied;
+}
+
+int removeEmptiedPages(Project &project, const std::vector<bool> &before)
+{
+    const std::vector<bool> now = occupiedPages(project);
+    int removed = 0;
+    for (int page = project.pages - 1; page >= 0 && project.pages > 1; --page) {
+        if (size_t(page) < before.size() && before[size_t(page)] && !now[size_t(page)]) {
+            removePage(project, page);
+            ++removed;
+        }
+    }
+    return removed;
+}
+
 QRect gridCrop(Format format)
 {
     const QSize page = pageSize(format);

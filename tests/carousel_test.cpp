@@ -149,6 +149,33 @@ void pagesMoveWithTheirFrames()
     check(single.pages == 1 && single.frames.empty(), "the last page stays, emptied");
 }
 
+void emptiedPagesClose()
+{
+    CarouselProject::Project project;
+    project.pages = 4;
+    project.frames.push_back({QStringLiteral("a"), QRectF(0.1, 0.1, 0.8, 0.8)});
+    project.frames.push_back({QStringLiteral("panorama"), QRectF(1.0, 0.0, 2.0, 1.0)});
+    // Page 4 stays empty on purpose; a frame touching a page edge does not occupy that page.
+    project.frames.push_back({QStringLiteral("edge"), QRectF(0.5, 0.2, 0.5, 0.5)});
+    const std::vector<bool> before = occupiedPages(project);
+    check(before == std::vector<bool>({true, true, true, false}), "pages 1 to 3 are occupied, page 4 is empty");
+
+    // The last photo of page 1 moves to page 3: page 1 closes, page 4 (empty before) stays.
+    project.frames[0].rect = QRectF(2.2, 0.1, 0.5, 0.5);
+    project.frames[2].rect = QRectF(2.1, 0.6, 0.3, 0.3);
+    check(removeEmptiedPages(project, before) == 1 && project.pages == 3, "the emptied page is removed");
+    check(near(project.frames[1].rect.x(), 0.0) && near(project.frames[0].rect.x(), 1.2),
+          "the pages after it move back with their photos");
+    const std::vector<bool> after = occupiedPages(project);
+    check(after == std::vector<bool>({true, true, false}), "the page left empty on purpose stays");
+
+    CarouselProject::Project single;
+    single.frames.push_back({QStringLiteral("a"), QRectF(0.1, 0.1, 0.5, 0.5)});
+    const std::vector<bool> one = occupiedPages(single);
+    single.frames[0].rect = QRectF(0.1, 1.5, 0.5, 0.5);
+    check(removeEmptiedPages(single, one) == 0 && single.pages == 1, "the last page always stays");
+}
+
 void guidesFitTheirPage()
 {
     check(gridCrop(Format::Portrait) == QRect(33, 0, 1013, 1350), "the 4:5 grid crop is 1013 x 1350 centred");
@@ -314,6 +341,7 @@ int main(int argc, char **argv)
     snappingMeetsPageGuides();
     pagesMoveWithTheirFrames();
     guidesFitTheirPage();
+    emptiedPagesClose();
     theFileRoundTrips();
     badFilesAreRefused();
     theStripShowsEachPhotoInItsFrame();

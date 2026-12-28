@@ -24,7 +24,15 @@ Window {
     readonly property var frames: session ? session.frames : []
     // Screen pixels per page pixel: the page height fits the canvas, times the zoom.
     property real zoom: 1
-    readonly property real viewScale: Math.max(0.05, (canvas.height - 96) / pageHeight) * zoom
+    readonly property real viewScale: Math.max(0.05, (canvas.height - stripTop - canvasMargin) / pageHeight) * zoom
+    // The pages are shown apart, as the platforms show them, inside a margin of the canvas.
+    // Only the view has these gaps: the strip itself is continuous and the export cuts it
+    // exactly at the page boundaries.
+    readonly property int pageGap: 6
+    readonly property int canvasMargin: 28
+    readonly property int stripTop: canvasMargin + 44
+    readonly property real shownPageWidth: pageWidth * viewScale
+    readonly property color canvasColour: Qt.darker(theme.panel, 1.35)
     property int selected: -1
     property bool showGuides: true
     readonly property bool instagramFormat: session && session.format !== "fullscreen"
@@ -54,6 +62,7 @@ Window {
             session.newCarousel(urls || [])
             root.selected = -1
             root.present()
+            root.watchLoading()
         })
     }
     function openCarousel() {
@@ -84,10 +93,33 @@ Window {
         }
     }
     function addFromRibbon() {
-        if (editor && editor.selectedImageCount > 0)
+        if (editor && editor.selectedImageCount > 0) {
             session.addPhotos(editor.selectedImageUrls)
+            watchLoading()
+        }
     }
-    function pageX(page) { return page * pageWidth * viewScale }
+    // Screen x of a page's left edge, and of a left or right edge in page units, gaps included.
+    function pageX(page) { return page * (shownPageWidth + pageGap) }
+    function leftX(units) { return units * shownPageWidth + Math.floor(units + 1e-9) * pageGap }
+    function rightX(units) { return units * shownPageWidth + (Math.ceil(units - 1e-9) - 1) * pageGap }
+    // Page units under a screen x of the strip: a gap counts as the end of the page before it.
+    function unitsAt(x) {
+        const page = Math.floor(x / (shownPageWidth + pageGap))
+        const inside = (x - page * (shownPageWidth + pageGap)) / shownPageWidth
+        return page + Math.max(0, Math.min(1, inside))
+    }
+    // Counts how many frames use each photo, for the ribbon's marks.
+    readonly property var usedPhotos: {
+        const used = {}
+        for (let i = 0; i < frames.length; ++i)
+            used[frames[i].photo] = (used[frames[i].photo] || 0) + 1
+        return used
+    }
+    // Shows the loading popup while the photos just added are rendered.
+    function watchLoading() {
+        if (session && session.loading)
+            loadingPopup.open()
+    }
     function frameAt(index) { return index >= 0 && index < frames.length ? frames[index] : null }
 
     onClosing: (close) => {
@@ -238,14 +270,19 @@ Window {
             Layout.fillWidth: true
             Layout.fillHeight: true
             clip: true
-            contentWidth: strip.width + 80
-            contentHeight: strip.height + 96
+            contentWidth: strip.width + 2 * root.canvasMargin
+            contentHeight: strip.y + strip.height + root.canvasMargin
             boundsBehavior: Flickable.StopAtBounds
             interactive: !editing
             property bool editing: false
             ScrollBar.horizontal: Basic.ScrollBar { policy: ScrollBar.AsNeeded }
             ScrollBar.vertical: Basic.ScrollBar { policy: ScrollBar.AsNeeded }
 
+            Rectangle {
+                width: Math.max(canvas.width, canvas.contentWidth)
+                height: Math.max(canvas.height, canvas.contentHeight)
+                color: root.canvasColour
+            }
             MouseArea {
                 width: Math.max(canvas.width, canvas.contentWidth)
                 height: Math.max(canvas.height, canvas.contentHeight)
@@ -261,14 +298,15 @@ Window {
             }
 
             Row {
-                x: 40
-                y: 12
+                x: strip.x
+                y: root.canvasMargin
+                spacing: root.pageGap
                 Repeater {
                     model: root.pageCount
                     delegate: Item {
                         id: header
                         required property int index
-                        width: root.pageWidth * root.viewScale
+                        width: root.shownPageWidth
                         height: 40
                         RowLayout {
                             anchors.fill: parent
@@ -319,32 +357,45 @@ Window {
             Item {
                 id: strip
                 objectName: "carouselStrip"
-                x: 40
-                y: 56
-                width: root.pageCount * root.pageWidth * root.viewScale
+                x: Math.max(root.canvasMargin, (canvas.width - width) / 2)
+                y: root.stripTop
+                width: root.pageCount * root.shownPageWidth + (root.pageCount - 1) * root.pageGap
                 height: root.pageHeight * root.viewScale
                 clip: true
 
-                Rectangle {
-                    anchors.fill: parent
-                    color: session ? session.backgroundColour : "white"
-                }
-                // The background photo, blurred the way the export does it: drawn small, then enlarged.
-                Image {
-                    anchors.fill: parent
-                    visible: session && session.backgroundPreview.toString().length > 0
-                    source: session ? session.backgroundPreview : ""
-                    fillMode: Image.PreserveAspectCrop
-                    asynchronous: true
-                    smooth: true
-                    sourceSize.width: session && session.backgroundBlur > 0
-                                      ? Math.max(8, strip.width / Math.max(1, session.backgroundBlur * 0.08 * root.pageHeight * root.viewScale / 2))
-                                      : 0
-                }
-                Rectangle {
-                    anchors.fill: parent
-                    color: "black"
-                    opacity: session ? session.backgroundDim : 0
+                // Each page shows its part of the background, which covers the whole strip.
+                Repeater {
+                    model: root.pageCount
+                    delegate: Item {
+                        required property int index
+                        x: root.pageX(index)
+                        width: root.shownPageWidth
+                        height: strip.height
+                        clip: true
+                        Rectangle {
+                            anchors.fill: parent
+                            color: session ? session.backgroundColour : "white"
+                        }
+                        // The background photo, blurred the way the export does it: drawn small, then enlarged.
+                        Image {
+                            x: -parent.index * root.shownPageWidth
+                            width: root.pageCount * root.shownPageWidth
+                            height: strip.height
+                            visible: session && session.backgroundPreview.toString().length > 0
+                            source: session ? session.backgroundPreview : ""
+                            fillMode: Image.PreserveAspectCrop
+                            asynchronous: true
+                            smooth: true
+                            sourceSize.width: session && session.backgroundBlur > 0
+                                              ? Math.max(8, width / Math.max(1, session.backgroundBlur * 0.08 * root.pageHeight * root.viewScale / 2))
+                                              : 0
+                        }
+                        Rectangle {
+                            anchors.fill: parent
+                            color: "black"
+                            opacity: session ? session.backgroundDim : 0
+                        }
+                    }
                 }
 
                 Repeater {
@@ -359,9 +410,9 @@ Window {
                         property real panX: 0
                         property real panY: 0
                         readonly property var shown: live ? live : modelData
-                        x: shown.x * root.pageWidth * root.viewScale
+                        x: root.leftX(shown.x)
                         y: shown.y * root.pageHeight * root.viewScale
-                        width: shown.width * root.pageWidth * root.viewScale
+                        width: Math.max(1, root.rightX(shown.x + shown.width) - x)
                         height: shown.height * root.pageHeight * root.viewScale
                         z: isSelected ? 2 : 1
                         clip: true
@@ -379,6 +430,7 @@ Window {
                             x: (placed ? -frameItem.modelData.sourceX * width : 0) + frameItem.panX
                             y: (placed ? -frameItem.modelData.sourceY * height : 0) + frameItem.panY
                             sourceSize.width: 1600
+                            sourceSize.height: 1600
                         }
                         Rectangle {
                             anchors.fill: parent
@@ -442,7 +494,7 @@ Window {
                                     frameItem.panY = dy
                                     return
                                 }
-                                const moved = Qt.rect(startRect.x + dx / (root.pageWidth * root.viewScale),
+                                const moved = Qt.rect(startRect.x + root.unitsAt(point.x) - root.unitsAt(start.x),
                                                       startRect.y + dy / (root.pageHeight * root.viewScale),
                                                       startRect.width, startRect.height)
                                 frameItem.live = (mouse.modifiers & Qt.AltModifier) ? moved
@@ -519,7 +571,7 @@ Window {
                                         if (!pressed || !startRect)
                                             return
                                         const point = mapToItem(strip, mouse.x, mouse.y)
-                                        const dx = (point.x - start.x) / (root.pageWidth * root.viewScale)
+                                        const dx = root.unitsAt(point.x) - root.unitsAt(start.x)
                                         let dy = (point.y - start.y) / (root.pageHeight * root.viewScale)
                                         let left = startRect.x, top = startRect.y
                                         let w = startRect.width + (handle.onRight ? dx : -dx)
@@ -550,15 +602,15 @@ Window {
                     }
                 }
 
-                // Page boundaries, above the photos: the export cuts exactly there.
+                // The gaps between pages, above the photos: the export cuts exactly there.
                 Repeater {
                     model: Math.max(0, root.pageCount - 1)
                     delegate: Rectangle {
                         required property int index
-                        x: root.pageX(index + 1) - 1
-                        width: 2
+                        x: root.pageX(index + 1) - root.pageGap
+                        width: root.pageGap
                         height: strip.height
-                        color: "#e0ff4081"
+                        color: root.canvasColour
                         z: 5
                     }
                 }
@@ -608,6 +660,119 @@ Window {
             }
         }
 
+        // The photos of the main window's folder: a double-click adds one at the end, a drag
+        // places it on the page where it is dropped.
+        Rectangle {
+            id: photoRibbon
+            objectName: "carouselRibbon"
+            Layout.fillWidth: true
+            Layout.preferredHeight: 128
+            color: Qt.darker(root.theme.panel, 1.06)
+            ListView {
+                id: ribbonList
+                anchors.fill: parent
+                anchors.margins: 8
+                orientation: ListView.Horizontal
+                spacing: 6
+                clip: true
+                model: root.editor ? root.editor.imageModel : null
+                ScrollBar.horizontal: Basic.ScrollBar { policy: ScrollBar.AsNeeded }
+                delegate: Rectangle {
+                    id: ribbonPhoto
+                    required property string fileName
+                    required property url fileUrl
+                    required property int index
+                    readonly property int uses: root.usedPhotos[fileUrl.toString()] || 0
+                    objectName: "carouselRibbonPhoto" + index
+                    width: 104
+                    height: ribbonList.height - 10
+                    radius: 3
+                    color: "#20262f"
+                    border.width: ribbonArea.containsMouse ? 2 : 1
+                    border.color: ribbonArea.containsMouse ? "#3d8bfd" : "#465364"
+                    clip: true
+                    Image {
+                        anchors.fill: parent
+                        anchors.margins: 2
+                        anchors.bottomMargin: 18
+                        source: root.editor ? root.editor.thumbnailSource(ribbonPhoto.fileUrl) : ""
+                        sourceSize.width: 200
+                        sourceSize.height: 160
+                        fillMode: Image.PreserveAspectFit
+                        asynchronous: true
+                        opacity: ribbonPhoto.uses > 0 ? 0.55 : 1
+                    }
+                    Label {
+                        anchors.left: parent.left
+                        anchors.right: parent.right
+                        anchors.bottom: parent.bottom
+                        anchors.margins: 3
+                        text: ribbonPhoto.fileName
+                        elide: Text.ElideMiddle
+                        font.pointSize: 8
+                        horizontalAlignment: Text.AlignHCenter
+                    }
+                    Label {
+                        anchors.top: parent.top
+                        anchors.right: parent.right
+                        anchors.margins: 4
+                        visible: ribbonPhoto.uses > 0
+                        text: ribbonPhoto.uses > 1 ? "✓ " + ribbonPhoto.uses : "✓"
+                        color: "white"
+                        font.bold: true
+                        padding: 2
+                        background: Rectangle { color: "#3d8bfd"; radius: 3 }
+                    }
+                    MouseArea {
+                        id: ribbonArea
+                        anchors.fill: parent
+                        hoverEnabled: true
+                        cursorShape: dragging ? Qt.ClosedHandCursor : Qt.OpenHandCursor
+                        property point pressedAt
+                        property bool dragging: false
+                        ToolTip.visible: containsMouse && !dragging
+                        ToolTip.delay: 600
+                        ToolTip.text: qsTr("%1 — double-clic pour l’ajouter à la fin, ou glissez-la sur une page.").arg(ribbonPhoto.fileName)
+                        onPressed: (mouse) => { pressedAt = Qt.point(mouse.x, mouse.y); dragging = false }
+                        onPositionChanged: (mouse) => {
+                            if (!pressed)
+                                return
+                            if (!dragging && Math.hypot(mouse.x - pressedAt.x, mouse.y - pressedAt.y) > 6) {
+                                dragging = true
+                                dragProxy.source = root.editor.thumbnailSource(ribbonPhoto.fileUrl)
+                            }
+                            if (dragging) {
+                                const point = mapToItem(root.contentItem, mouse.x, mouse.y)
+                                dragProxy.x = point.x - dragProxy.width / 2
+                                dragProxy.y = point.y - dragProxy.height / 2
+                                dragProxy.visible = true
+                            }
+                        }
+                        onReleased: (mouse) => {
+                            if (!dragging)
+                                return
+                            dragging = false
+                            dragProxy.visible = false
+                            const point = mapToItem(strip, mouse.x, mouse.y)
+                            const overCanvas = mapToItem(canvas, mouse.x, mouse.y)
+                            if (overCanvas.x < 0 || overCanvas.y < 0 || overCanvas.x > canvas.width || overCanvas.y > canvas.height)
+                                return
+                            const page = point.x > strip.width ? root.pageCount : Math.floor(root.unitsAt(Math.max(0, point.x)))
+                            session.addPhotoAt(ribbonPhoto.fileUrl.toString(), Math.min(page, root.pageCount))
+                        }
+                        onCanceled: { dragging = false; dragProxy.visible = false }
+                        onDoubleClicked: session.addPhotos([ribbonPhoto.fileUrl.toString()])
+                    }
+                }
+            }
+            Label {
+                anchors.centerIn: parent
+                visible: ribbonList.count === 0
+                opacity: 0.7
+                text: qsTr("Ouvrez un dossier dans la fenêtre principale : ses photos s’affichent ici.")
+            }
+        }
+
         // Messages, export progress and the page size.
         Rectangle {
             Layout.fillWidth: true
@@ -639,6 +804,55 @@ Window {
                     text: qsTr("%1 × %2 px par page · %n page(s)", "", root.pageCount).arg(root.pageWidth).arg(root.pageHeight)
                     opacity: 0.8
                 }
+            }
+        }
+    }
+
+    // The thumbnail under the pointer while a photo is dragged from the ribbon.
+    Image {
+        id: dragProxy
+        parent: root.contentItem
+        visible: false
+        width: 96
+        height: 72
+        z: 100
+        opacity: 0.8
+        fillMode: Image.PreserveAspectFit
+        sourceSize.width: 200
+        sourceSize.height: 160
+        asynchronous: true
+    }
+
+    // While the photos just added are rendered with their recipes.
+    Basic.Popup {
+        id: loadingPopup
+        objectName: "carouselLoading"
+        anchors.centerIn: Overlay.overlay
+        modal: true
+        closePolicy: Popup.NoAutoClose
+        padding: 20
+        background: Rectangle { color: root.theme.panel; border.color: root.palette.mid; radius: 8 }
+        contentItem: ColumnLayout {
+            spacing: 12
+            Basic.BusyIndicator {
+                Layout.alignment: Qt.AlignHCenter
+                running: loadingPopup.visible
+            }
+            Label {
+                Layout.alignment: Qt.AlignHCenter
+                text: qsTr("Chargement des photos…")
+                font.bold: true
+            }
+            Label {
+                objectName: "carouselLoadingCount"
+                Layout.alignment: Qt.AlignHCenter
+                text: qsTr("%1 / %2 photos rendues avec leurs réglages")
+                      .arg(session ? session.loadedPhotos : 0).arg(session ? session.photosToLoad : 0)
+            }
+            PreferenceButton {
+                Layout.alignment: Qt.AlignHCenter
+                text: qsTr("Continuer sans attendre")
+                onClicked: loadingPopup.close()
             }
         }
     }
@@ -766,7 +980,10 @@ Window {
         fileMode: FileDialog.OpenFiles
         nameFilters: [qsTr("Photos (*.cr2 *.cr3 *.dng *.nef *.arw *.raf *.orf *.rw2 *.jpg *.jpeg *.tif *.tiff *.png)"),
                       qsTr("Tous les fichiers (*)")]
-        onAccepted: session.addPhotos(selectedFiles.map(function(url) { return url.toString() }))
+        onAccepted: {
+            session.addPhotos(selectedFiles.map(function(url) { return url.toString() }))
+            root.watchLoading()
+        }
     }
     FileDialog {
         id: backgroundDialog
@@ -943,5 +1160,9 @@ Window {
     Connections {
         target: root.session
         function onReadyToSend(paths) { root.sendRequested(paths) }
+        function onLoadingChanged() {
+            if (!root.session.loading)
+                loadingPopup.close()
+        }
     }
 }

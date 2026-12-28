@@ -1183,6 +1183,14 @@ IPR is free software: you can redistribute it and modify it under the terms of t
         <translation>Profile grid (3:4)</translation>
     </message>
     <message>
+        <source>%1 — double-clic pour l’ajouter à la fin, ou glissez-la sur une page.</source>
+        <translation>%1 — double-click to add it at the end, or drag it onto a page.</translation>
+    </message>
+    <message>
+        <source>Ouvrez un dossier dans la fenêtre principale : ses photos s’affichent ici.</source>
+        <translation>Open a folder in the main window: its photos appear here.</translation>
+    </message>
+    <message>
         <source>Annuler l’export</source>
         <translation>Cancel Export</translation>
     </message>
@@ -1192,6 +1200,18 @@ IPR is free software: you can redistribute it and modify it under the terms of t
             <numerusform>%1 × %2 px per page · %n page</numerusform>
             <numerusform>%1 × %2 px per page · %n pages</numerusform>
         </translation>
+    </message>
+    <message>
+        <source>Chargement des photos…</source>
+        <translation>Loading the photos…</translation>
+    </message>
+    <message>
+        <source>%1 / %2 photos rendues avec leurs réglages</source>
+        <translation>%1 / %2 photos rendered with their edits</translation>
+    </message>
+    <message>
+        <source>Continuer sans attendre</source>
+        <translation>Continue Without Waiting</translation>
     </message>
     <message>
         <source>Faire pivoter d’un quart de tour</source>

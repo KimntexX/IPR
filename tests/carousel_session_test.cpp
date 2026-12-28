@@ -102,7 +102,9 @@ int main(int argc, char **argv)
     session.newCarousel({QUrl::fromLocalFile(portrait).toString(), QUrl::fromLocalFile(panorama).toString()});
     check(session.format() == QLatin1String("portrait"), "a new carousel is 4:5");
     check(session.pages() == 5 && session.frames().size() == 2, "one page for the portrait, four for the panorama");
+    check(session.loading() && session.photosToLoad() == 2, "the loading counts the photos to render");
     check(waitFor([&] { return previewsReady(session); }), "the previews are rendered in the background");
+    check(waitFor([&] { return !session.loading(); }) && session.photosToLoad() == 0, "the loading ends with the queue");
     const QString preview = QUrl(frame(session, 0).value(QStringLiteral("preview")).toString()).toLocalFile();
     check(QFileInfo::exists(preview), "a preview is a file");
     check(std::floor(frame(session, 1).value(QStringLiteral("x")).toDouble()) == 1.0, "the panorama starts on page 2");
@@ -115,6 +117,22 @@ int main(int argc, char **argv)
     check(frame(session, 0).value(QStringLiteral("width")).toDouble() == width, "undo restores the frame");
     session.redo();
     check(frame(session, 0).value(QStringLiteral("width")).toDouble() == 0.5, "redo applies it again");
+
+    // A photo dropped on page 1 is fitted inside it; moving it away closes no page that was
+    // occupied by another photo, but moving the portrait off page 1 does.
+    session.addPhotoAt(QUrl::fromLocalFile(portrait).toString(), 0);
+    check(session.frames().size() == 3 && frame(session, 2).value(QStringLiteral("x")).toDouble() < 1.0,
+          "a dropped photo lands on its page");
+    session.addPhotoAt(QUrl::fromLocalFile(portrait).toString(), 99);
+    check(session.frames().size() == 4 && session.pages() == 6, "past the last page, it gets a new page");
+    session.undo();
+    session.undo();
+    check(session.frames().size() == 2 && session.pages() == 5, "both drops are undone");
+    session.setFrameRect(0, QRectF(4.2, 0.2, 0.5, 0.5));
+    check(session.pages() == 4, "moving the last photo off a page removes the page");
+    check(std::floor(frame(session, 0).value(QStringLiteral("x")).toDouble()) == 3.0, "the moved photo follows the pages");
+    session.undo();
+    check(session.pages() == 5, "undo brings the page back");
     session.setFormat(QStringLiteral("square"));
     check(session.pageWidth() == 1080 && session.pageHeight() == 1080, "the square format is 1080 x 1080");
 

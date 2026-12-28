@@ -405,6 +405,25 @@ void CarouselSession::addPhotos(const QStringList &urls)
     change([this, &paths](Project &project) { appendPhotos(project, paths); });
 }
 
+void CarouselSession::addPhotoAt(const QString &url, int page)
+{
+    const QString path = localPath(QUrl(url));
+    if (path.isEmpty())
+        return;
+    if (page < 0 || page >= m_project.pages) {
+        addPhotos({url});
+        return;
+    }
+    const QSizeF known = photoSize(path, 0);
+    const double ratio = known.isEmpty() ? estimatedRatio(path) : known.width() / known.height();
+    Frame frame;
+    frame.photo = path;
+    frame.rect = CarouselLayout::fittedInPages(m_project.format, page, 1, draftMargin, ratio);
+    change([&frame](Project &project) { project.frames.push_back(frame); });
+    m_drafts.insert(path, {frame.rect, page, 1});
+    requestPreview(path);
+}
+
 void CarouselSession::insertPage(int at)
 {
     if (m_project.pages >= CarouselProject::maxPages) {
@@ -439,7 +458,11 @@ void CarouselSession::setFrameRect(int frame, const QRectF &rect)
     if (!validFrame(frame) || !(rect.width() >= smallest) || !(rect.height() >= smallest)
         || sameRect(rect, m_project.frames[size_t(frame)].rect))
         return;
-    change([frame, rect](Project &project) { project.frames[size_t(frame)].rect = rect; });
+    change([frame, rect](Project &project) {
+        const std::vector<bool> before = CarouselLayout::occupiedPages(project);
+        project.frames[size_t(frame)].rect = rect;
+        CarouselLayout::removeEmptiedPages(project, before);
+    });
 }
 
 void CarouselSession::panFrame(int frame, double dx, double dy)
@@ -585,6 +608,8 @@ void CarouselSession::requestPreview(const QString &photo)
     if (found != m_previews.cend() && (!found->file.isEmpty() || found->failed) && found->recipe == recipeTime(photo))
         return;
     m_previewQueue.append(photo);
+    ++m_loadTotal;
+    emit loadingChanged();
     startNextPreview();
 }
 
@@ -645,6 +670,12 @@ void CarouselSession::previewFinished()
         else if (!result.error.isEmpty())
             setMessage(result.error, true);
         emit framesChanged();
+    }
+    if (m_loadTotal > 0) {
+        ++m_loadDone;
+        if (m_previewQueue.isEmpty())
+            m_loadTotal = m_loadDone = 0;
+        emit loadingChanged();
     }
     startNextPreview();
 }

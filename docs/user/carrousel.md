@@ -15,7 +15,13 @@ liens vers elles, sans les copier.
   aussi dans **Édition → Nouveau carrousel…**. Le carrousel s'ouvre dans une
   fenêtre à part : la fenêtre principale reste utilisable.
 - IPR place une photo par page. Un panorama nettement plus large que la page
-  s'étend sur plusieurs pages, à peu près selon son format.
+  s'étend sur plusieurs pages, à peu près selon son format. Une fenêtre
+  indique le chargement : combien de photos sont déjà rendues avec leurs
+  réglages. **Continuer sans attendre** la ferme ; le rendu se poursuit.
+- Le **ruban** en bas de la fenêtre montre les photos du dossier ouvert dans
+  la fenêtre principale ; une coche marque celles déjà dans le carrousel.
+  Un double-clic ajoute une photo à la fin ; glissée sur une page, elle s'y
+  place. Lâchée après la dernière page, elle en crée une nouvelle.
 - **Édition → Ouvrir un carrousel…** reprend un fichier `.iprcarousel`
   enregistré. Si les photos ont été déplacées avec le fichier du carrousel,
   IPR les retrouve à côté de lui.
@@ -39,7 +45,11 @@ première page et, en plein écran, la zone couverte par les boutons de TikTok.
 
 - **Glisser** un cadre le déplace ; il s'aimante aux bords et aux centres des
   pages, à la marge et aux autres cadres. Maintenez `Alt` pour le placer
-  librement.
+  librement. Une page que ce déplacement laisse vide est supprimée, et les
+  pages suivantes se rapprochent ; une page ajoutée vide exprès reste.
+- Les pages sont affichées séparées par un mince intervalle, comme sur les
+  plateformes. Cet intervalle n'existe qu'à l'écran : l'export découpe la
+  bande exactement à la limite des pages.
 - Les **poignées** des coins redimensionnent le cadre ; `Maj` garde ses
   proportions.
 - La **molette** sur un cadre zoome dans la photo ; `Ctrl`+glisser déplace la

@@ -53,6 +53,10 @@ class CarouselSession final : public QObject
     Q_PROPERTY(double exportProgress READ exportProgress NOTIFY exportChanged)
     Q_PROPERTY(QString message READ message NOTIFY messageChanged)
     Q_PROPERTY(bool messageIsError READ messageIsError NOTIFY messageChanged)
+    // The photos being rendered since the queue was last empty: shown while they load.
+    Q_PROPERTY(bool loading READ loading NOTIFY loadingChanged)
+    Q_PROPERTY(int loadedPhotos READ loadedPhotos NOTIFY loadingChanged)
+    Q_PROPERTY(int photosToLoad READ photosToLoad NOTIFY loadingChanged)
 
 public:
     // The margin of the first draft and the snapping reach, in page heights.
@@ -92,6 +96,9 @@ public:
     double exportProgress() const { return m_exportProgress; }
     QString message() const { return m_message; }
     bool messageIsError() const { return m_messageIsError; }
+    bool loading() const { return m_loadTotal > 0; }
+    int loadedPhotos() const { return m_loadDone; }
+    int photosToLoad() const { return m_loadTotal; }
     const CarouselProject::Project &project() const { return m_project; }
 
     // A new carousel from photos (file URLs, in the ribbon order), one per page; empty for a
@@ -102,6 +109,8 @@ public:
     Q_INVOKABLE bool saveAs(const QUrl &file);
     Q_INVOKABLE void setFormat(const QString &key);
     Q_INVOKABLE void addPhotos(const QStringList &urls);
+    // A photo dropped on a page, fitted inside it; past the last page, appended as a new draft.
+    Q_INVOKABLE void addPhotoAt(const QString &url, int page);
     Q_INVOKABLE void insertPage(int at);
     Q_INVOKABLE void removePage(int page);
     Q_INVOKABLE void movePage(int from, int to);
@@ -139,6 +148,7 @@ signals:
     void fileChanged();
     void exportChanged();
     void messageChanged();
+    void loadingChanged();
     void readyToSend(const QStringList &paths);
 
 private:
@@ -205,6 +215,8 @@ private:
     double m_exportProgress = 0;
     QString m_message;
     bool m_messageIsError = false;
+    int m_loadTotal = 0;
+    int m_loadDone = 0;
 };
 
 #endif // IPR_CAROUSEL_CAROUSELSESSION_H

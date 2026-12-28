@@ -15,7 +15,13 @@ copying them.
   **Edit → New Carousel…**. The carousel opens in a separate window: the main
   window stays usable.
 - IPR places one photo per page. A panorama much wider than the page spans
-  several pages, roughly according to its shape.
+  several pages, roughly according to its shape. A window shows the loading:
+  how many photos are already rendered with their edits. **Continue Without
+  Waiting** closes it; rendering goes on.
+- The **ribbon** at the bottom of the window shows the photos of the folder
+  open in the main window; a check mark flags those already in the carousel.
+  A double-click adds a photo at the end; dragged onto a page, it is placed
+  there. Dropped after the last page, it creates a new one.
 - **Edit → Open Carousel…** reopens a saved `.iprcarousel` file. If the photos
   were moved together with the carousel file, IPR finds them next to it.
 
@@ -37,7 +43,12 @@ in full screen, the area covered by the TikTok buttons.
 ## Laying out
 
 - **Dragging** a frame moves it; it snaps to page edges and centres, to the
-  margin and to the other frames. Hold `Alt` to place it freely.
+  margin and to the other frames. Hold `Alt` to place it freely. A page this
+  move leaves empty is deleted and the following pages close up; a page added
+  empty on purpose stays.
+- Pages are shown with a thin gap between them, as the platforms show them.
+  The gap exists only on screen: the export cuts the strip exactly at the page
+  boundaries.
 - The corner **handles** resize the frame; `Shift` keeps its proportions.
 - The **wheel** over a frame zooms into the photo; `Ctrl`+drag moves the photo
   inside its frame. A **double-click** makes the frame fill the page, or fits
