@@ -74,6 +74,10 @@ Result withoutNetwork(const QString &fileName, bool automaticWhiteBalance, const
                       const QString &cacheKey, const ImageCacheController::CancelToken &cancel,
                       ImageCacheController &controller);
 
+// What to show of a photo before its development, within `bound`: a RAW's embedded preview, or
+// another image decoded at reduced scale and upright. Null when the file gives none.
+QImage quickPreview(const QString &fileName, const QSize &bound);
+
 } // namespace ImageLoading
 
 #endif // IPR_EDITOR_IMAGELOADING_H

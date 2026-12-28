@@ -53,6 +53,7 @@ class QTemporaryDir;
 #include <QStringList>
 
 #include <atomic>
+#include <functional>
 #include <optional>
 
 class ImageProvider;
@@ -526,6 +527,16 @@ private:
     void setRawDevelopment(const RawDevelopment &raw);
     void startRender();
     void startEmbeddedPreview(const QString &fileName);
+    // Culling (#91): a photo reached while another opens is shown at once by its preview, takes
+    // the stars and labels, and is developed once the user pauses on it.
+    void showPendingPhoto(const QUrl &fileUrl);
+    void startPendingDevelopment();
+    // The open photo is the developed one, not a preview waiting for its development.
+    bool photoDeveloped() const;
+    // Stars, colour label or flag changed on the open photo, through `change`.
+    void annotate(const std::function<void(UserImageMetadata &)> &change);
+    // Writes the annotations of photos not developed into their sidecars.
+    void flushPendingAnnotations();
     // The current development's cache key without the network.
     QString plainCacheKey() const;
     // Develops (or finds in the cache) the "before" of a photo the network was applied to.
@@ -556,7 +567,11 @@ private:
     QUrl m_folder;
     QUrl m_currentFile;
     QUrl m_displayedFile;
-    QUrl m_queuedFile;
+    QUrl m_queuedFile;   // reached while a RAW setting of the open photo develops
+    QUrl m_pendingFile;  // reached while another photo opened: shown, its development not started
+    QTimer m_developDelay;   // the pause on a reached photo before its development
+    QTimer m_annotationDebounce;
+    QSet<QString> m_unsavedAnnotations;   // keys of photos annotated before their development
     ColorPipeline::WorkingImage m_original;
     ColorPipeline::WorkingImage m_editProxy;
     ColorPipeline::WorkingImage m_geometryProxy;
@@ -631,7 +646,8 @@ private:
     QString m_memoryWaitMessage;
     // Camera-rendered embedded JPEG shown while the IPR development runs.
     QFutureWatcher<QImage> m_embeddedWatcher;
-    quint64 m_embeddedRevision = 0, m_embeddedSerial = 0;
+    quint64 m_embeddedSerial = 0;
+    QString m_embeddedFile;   // the photo whose preview is requested or shown
     // The comparison's "before" while the network is applied: the edit proxy of the same
     // development without the network, keyed by that development's cache key.
     quint64 m_sourceGeneration = 0;        // a new decoded source: a detail of the former is stale

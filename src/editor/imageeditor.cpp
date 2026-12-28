@@ -145,6 +145,13 @@ ImageEditor::ImageEditor(ImageProvider *provider,
     }
     m_sidecarDebounce.setSingleShot(true);
     m_sidecarDebounce.setInterval(450);
+    // A key held down passes photos by; the one the user stops on is developed.
+    m_developDelay.setSingleShot(true);
+    m_developDelay.setInterval(500);
+    connect(&m_developDelay, &QTimer::timeout, this, &ImageEditor::startPendingDevelopment);
+    m_annotationDebounce.setSingleShot(true);
+    m_annotationDebounce.setInterval(450);
+    connect(&m_annotationDebounce, &QTimer::timeout, this, &ImageEditor::flushPendingAnnotations);
     connect(&m_sidecarDebounce, &QTimer::timeout,
             this, &ImageEditor::saveCurrentSidecar);
     m_detail = std::make_unique<DetailView>(static_cast<DetailView::Host &>(*this), *m_provider, m_tasks,
@@ -181,8 +188,8 @@ void ImageEditor::embeddedPreviewReady()
 {
     QImage preview;
     try { preview = Tasks::takeResult(m_embeddedWatcher.future()); } catch (...) { /* optional interim view */ }
-    // Only while that very development still runs: a fast cache hit wins.
-    if (preview.isNull() || m_embeddedRevision != m_requestedLoadRevision || !m_loadWatcher.isRunning())
+    // Only while that very photo waits for its development: a fast cache hit wins.
+    if (preview.isNull() || m_embeddedFile != m_currentFile.toLocalFile() || photoDeveloped())
         return;
     if (!m_embeddedPreview) {
         m_restorePreview = m_provider->image();
@@ -196,7 +203,8 @@ void ImageEditor::embeddedPreviewReady()
     m_imageSource = QStringLiteral("image://editor/preview?embedded=%1").arg(m_embeddedSerial);
     m_originalImageSource = QStringLiteral("image://editor/original?embedded=%1").arg(m_embeddedSerial);
     m_histogram.clear();
-    setStatusMessage(tr("Aperçu du boîtier affiché. IPR développe le RAW…"));
+    setStatusMessage(m_pendingFile.isEmpty() ? tr("Aperçu du boîtier affiché. IPR développe le RAW…")
+                                             : tr("Aperçu affiché. IPR développe la photo dès que vous vous y arrêtez."));
     emit histogramChanged();
     emit previewChanged();
 }
@@ -357,6 +365,11 @@ void ImageEditor::loadFinished()
         loadImage(queued);
         return;
     }
+    if (!m_pendingFile.isEmpty()) {   // left for another photo: its development waits for a pause
+        refreshBusyState();
+        startPendingDevelopment();
+        return;
+    }
     // Consume the result so a completed future cannot retain a second
     // full-resolution pre-DCP buffer after navigation through the LRU.
     if (m_activeLoadRevision != m_requestedLoadRevision) {
@@ -370,6 +383,8 @@ void ImageEditor::loadFinished()
 
 ImageEditor::~ImageEditor()
 {
+    m_developDelay.stop();
+    flushPendingAnnotations();
     m_prefetch->cancel();
     if (m_loadCancel) m_loadCancel->store(true);
     m_before->drop();
@@ -477,17 +492,17 @@ QVariantMap ImageEditor::imageDetails() const
 int ImageEditor::imageRating() const
 {
     const auto metadata = m_userImageMetadata.constFind(currentFileKey());
-    return metadata != m_userImageMetadata.cend() && metadata->ratingSet
-               ? metadata->rating
-               : m_sourceMetadata.rating;
+    return metadata != m_userImageMetadata.cend() && metadata->ratingSet ? metadata->rating
+           : photoDeveloped()                                            ? m_sourceMetadata.rating
+                                                                         : 0;
 }
 
 QString ImageEditor::imageColorLabel() const
 {
     const auto metadata = m_userImageMetadata.constFind(currentFileKey());
-    return metadata != m_userImageMetadata.cend() && metadata->colorLabelSet
-               ? metadata->colorLabel
-               : m_sourceMetadata.colorLabel;
+    return metadata != m_userImageMetadata.cend() && metadata->colorLabelSet ? metadata->colorLabel
+           : photoDeveloped()                                                ? m_sourceMetadata.colorLabel
+                                                                             : QString();
 }
 
 bool ImageEditor::imageFlagged() const
@@ -868,34 +883,82 @@ void ImageEditor::setThumbnailWindow(int firstVisible, int lastVisible,
 
 void ImageEditor::setImageRating(int rating)
 {
-    if (m_currentFile.isEmpty())
-        return;
-    UserImageMetadata &metadata = m_userImageMetadata[currentFileKey()];
-    metadata.rating = qBound(0, rating, 5);
-    metadata.ratingSet = true;
-    emit imageInfoChanged();
-    scheduleSidecarSave();
+    annotate([rating](UserImageMetadata &metadata) {
+        metadata.rating = qBound(0, rating, 5);
+        metadata.ratingSet = true;
+    });
 }
 
 void ImageEditor::setImageColorLabel(const QString &colorLabel)
 {
-    if (m_currentFile.isEmpty())
-        return;
-    UserImageMetadata &metadata = m_userImageMetadata[currentFileKey()];
-    metadata.colorLabel = colorLabel;
-    metadata.colorLabelSet = true;
-    emit imageInfoChanged();
-    scheduleSidecarSave();
+    annotate([&colorLabel](UserImageMetadata &metadata) {
+        metadata.colorLabel = colorLabel;
+        metadata.colorLabelSet = true;
+    });
 }
 
 void ImageEditor::setImageFlagged(bool flagged)
 {
+    annotate([flagged](UserImageMetadata &metadata) { metadata.flagged = flagged; });
+}
+
+// A developed photo saves its annotations with its settings; a photo shown by its preview only
+// keeps them until it is left, developed or the application closes, or after a short pause.
+void ImageEditor::annotate(const std::function<void(UserImageMetadata &)> &change)
+{
     if (m_currentFile.isEmpty())
         return;
-    UserImageMetadata &metadata = m_userImageMetadata[currentFileKey()];
-    metadata.flagged = flagged;
+    const QString key = currentFileKey();
+    change(m_userImageMetadata[key]);
     emit imageInfoChanged();
-    scheduleSidecarSave();
+    if (photoDeveloped()) {
+        scheduleSidecarSave();
+        return;
+    }
+    m_unsavedAnnotations.insert(key);
+    m_annotationDebounce.start();
+}
+
+void ImageEditor::flushPendingAnnotations()
+{
+    m_annotationDebounce.stop();
+    for (const QString &key : std::exchange(m_unsavedAnnotations, {})) {
+        if (!ExportService::annotateFile(key, m_userImageMetadata.value(key)))
+            reportNewError(tr("Échec de l’enregistrement de la note de « %1 » : vérifiez les permissions du dossier.")
+                               .arg(QFileInfo(key).fileName()));
+    }
+}
+
+bool ImageEditor::photoDeveloped() const
+{
+    return !m_original.isNull() && m_currentFile == m_displayedFile && m_pendingFile.isEmpty() &&
+           !(m_pendingLoadIsFreshOpen && m_loadWatcher.isRunning());
+}
+
+void ImageEditor::showPendingPhoto(const QUrl &fileUrl)
+{
+    flushPendingAnnotations();   // those of the photo left
+    m_pendingFile = fileUrl;
+    m_currentFile = fileUrl;
+    m_provider->setUrl(fileUrl);
+    const QString key = currentFileKey();
+    if (const std::optional<UserImageMetadata> saved = Sidecar::readMetadata(key))
+        m_userImageMetadata.insert(key, *saved);
+    else
+        m_userImageMetadata.remove(key);
+    refreshBusyState();
+    setStatusMessage(tr("Aperçu de %1…").arg(QFileInfo(key).fileName()));
+    startEmbeddedPreview(fileUrl.toLocalFile());
+    emit imageInfoChanged();
+}
+
+// Once the user has paused on the photo and the development left has stopped.
+void ImageEditor::startPendingDevelopment()
+{
+    if (m_pendingFile.isEmpty() || m_developDelay.isActive() || m_loadWatcher.isRunning())
+        return;
+    const QString fileName = std::exchange(m_pendingFile, QUrl()).toLocalFile();
+    beginLoad(fileName, QFileInfo(fileName).suffix().toLower(), false, true);
 }
 
 void ImageEditor::setImageSelected(const QUrl &fileUrl, bool selected)
@@ -1333,6 +1396,14 @@ void ImageEditor::loadImage(const QUrl &fileUrl)
         return;
     }
 
+    // Moving on while a photo opens: the new one shows at once and is developed after a pause.
+    if (!m_pendingFile.isEmpty() || (m_loadWatcher.isRunning() && m_pendingLoadIsFreshOpen)) {
+        if (m_loadWatcher.isRunning() && m_loadCancel) m_loadCancel->store(true);
+        m_prefetch->cancel();
+        showPendingPhoto(fileUrl);
+        m_developDelay.start();
+        return;
+    }
     if (m_loadWatcher.isRunning()) {
         m_queuedFile = fileUrl; // Coalesce navigation; never replace a running watcher's future.
         if (m_loadCancel) m_loadCancel->store(true);
@@ -1584,8 +1655,9 @@ bool ImageEditor::historyEditable() const
 // restoration, the recipe it leaves becomes a step.
 void ImageEditor::recordHistory()
 {
-    // A development under way: the step comes with its result, which may refuse it.
-    if (m_original.isNull() || m_loadWatcher.isRunning())
+    // A development under way: the step comes with its result, which may refuse it. A photo
+    // shown by its preview has no settings of its own yet.
+    if (!photoDeveloped() || m_loadWatcher.isRunning())
         return;
     if (m_edit.record(rawDevelopmentRecipe()))
         emit historyChanged();
@@ -2059,8 +2131,10 @@ QString ImageEditor::currentFileKey() const
 void ImageEditor::beginLoad(const QString &fileName, const QString &extension,
                             bool automaticWhiteBalance, bool freshOpen)
 {
+    std::optional<UserImageMetadata> savedMetadata;   // a fresh opening's, empty without sidecar
     cancelLocalMaskRefinement();
     cancelObjectSelection();
+    if (freshOpen) flushPendingAnnotations();
     // A fresh opening of the photo being prefetched takes its development over.
     Prefetcher::Handover prefetched{m_prefetch->future(), nullptr};
     if (freshOpen) prefetched = m_prefetch->handOver(fileName);
@@ -2089,7 +2163,9 @@ void ImageEditor::beginLoad(const QString &fileName, const QString &extension,
         m_raw = {};
         // The development follows the format (P6): signed for a Canon CR2 or CR3 RAW.
         m_denoiseBeforeProfile = RawSelection::signedDevelopment(fileName);
+        savedMetadata.emplace();
         if (const std::optional<Sidecar::Document> saved = Sidecar::read(fileName)) {
+            savedMetadata = saved->metadata;
             const RawDevelopment &raw = saved->raw;
             m_raw = RawSelection::fromSaved(raw);
             adoptInstalledNeuralModel();
@@ -2105,6 +2181,8 @@ void ImageEditor::beginLoad(const QString &fileName, const QString &extension,
     RawSelection::followCalibration(m_raw);
     m_currentFile = QUrl::fromLocalFile(fileName);
     m_provider->setUrl(m_currentFile);
+    // The stars of the photo opening, shown and changed before its development ends.
+    if (savedMetadata) m_userImageMetadata.insert(currentFileKey(), *savedMetadata);
     m_pendingLoadIsFreshOpen = freshOpen;
     m_currentCacheKey = developmentKey(fileName, automaticWhiteBalance);
 
@@ -2140,6 +2218,7 @@ void ImageEditor::beginLoad(const QString &fileName, const QString &extension,
 
 void ImageEditor::applyLoadedImage(LoadResult loaded)
 {
+    m_embeddedFile.clear();   // a late preview no longer replaces what follows
     if (loaded.image.isNull()) {
         m_neuralModelUpdated = false;
         const auto failedName = QFileInfo(m_currentFile.toLocalFile()).fileName();
@@ -2204,10 +2283,12 @@ void ImageEditor::applyLoadedImage(LoadResult loaded)
         emit histogramChanged();
         leaveLightPreview();
         m_suspendedAdjustments.clear();
+        // Stars given while it opened win over the sidecar's; scheduleRender() saves them with its settings.
+        const bool annotatedMeanwhile = m_unsavedAnnotations.remove(currentFileKey());
         if (std::optional<UserImageMetadata> metadata = m_edit.open(Sidecar::read(m_currentFile.toLocalFile()),
                 static_cast<int>(std::lround(m_original.referenceWhiteBalanceKelvin.value_or(5200.0))))) {
             attachMaskAssets();
-            m_userImageMetadata.insert(currentFileKey(), std::move(*metadata));
+            if (!annotatedMeanwhile) m_userImageMetadata.insert(currentFileKey(), std::move(*metadata));
         }
         m_edit.settings().denoiseBeforeProfile = m_denoiseBeforeProfile;
         // The opening state, or a recipe saved outside the history (batch application).
@@ -2255,7 +2336,8 @@ void ImageEditor::scheduleRender()
 
 void ImageEditor::requestPreview()
 {
-    if (m_original.isNull())
+    // While another photo opens or waits, the image left must not cover its preview.
+    if (m_original.isNull() || !photoDeveloped())
         return;
     m_prefetch->cancel();
     ++m_requestedRevision;
@@ -2356,11 +2438,14 @@ void ImageEditor::startRender()
 
 void ImageEditor::startEmbeddedPreview(const QString &fileName)
 {
+    // Already on screen or on its way: a photo reached again while it opens.
+    if (fileName == m_embeddedFile && (m_embeddedPreview || m_embeddedWatcher.isRunning()))
+        return;
     // About 13 ms on the CR3 corpus versus about 4 s for the development.
-    m_embeddedRevision = m_requestedLoadRevision;
+    m_embeddedFile = fileName;
     m_embeddedWatcher.setFuture(m_tasks.submit<QImage>(
         QStringLiteral("embeddedPreview"), Tasks::Priority::Interactive, [fileName](Tasks::Context &) {
-            return RawDecoder::decodeEmbeddedThumbnail(fileName, QSize(2048, 2048));
+            return ImageLoading::quickPreview(fileName, QSize(2048, 2048));
         }).future);
 }
 
@@ -2425,7 +2510,7 @@ void ImageEditor::setBusy(bool busy)
 void ImageEditor::refreshBusyState()
 {
     setBusy(m_renderDebounce.isActive() || m_loadWatcher.isRunning() || m_renderWatcher.isRunning() ||
-            m_exportWatcher.isRunning());
+            m_exportWatcher.isRunning() || !m_pendingFile.isEmpty());
 }
 
 void ImageEditor::setStatusMessage(const QString &message)
