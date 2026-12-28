@@ -1,7 +1,9 @@
+#include "DisplayColor.h"
 #include "RenderJobs.h"
 
 #include "controlled_memory.h"
 
+#include <QColorSpace>
 #include <QCoreApplication>
 #include <QImage>
 #include <QVariantMap>
@@ -108,20 +110,25 @@ int main(int argc, char **argv)
         if (!check(preview.error.isEmpty() && preview.preview.size() == QSize(320, 200) && !preview.originalPreview.isNull() &&
                        fast.preview.size() == QSize(160, 100),
                    "the preview renders, at the display size during a geometry gesture")) return 1;
-        const auto detail = RenderJobs::detail(*source, settings, controller);
+        const auto detail = RenderJobs::detail(*source, settings, controller, nullptr);
         if (!check(detail.error.isEmpty() && detail.preview.size() == QSize(320, 200), "the detail renders whole")) return 1;
 
         const ipr::Recti region(64, 32, 128, 96);
-        const auto first = RenderJobs::tile(*source, settings, region, std::nullopt);
-        const auto next = RenderJobs::tile(*source, settings, region, first.measures);
+        const auto first = RenderJobs::tile(*source, settings, region, std::nullopt, nullptr);
+        const auto next = RenderJobs::tile(*source, settings, region, first.measures, nullptr);
         if (!check(first.error.isEmpty() && first.image.size() == QSize(128, 96) && first.measures && !next.measures &&
                        next.image == first.image,
                    "a first tile measures the whole image, the next ones reuse it")) return 1;
+        // The zoom's tiles are rendered for the monitor (#94).
+        const auto p3 = DisplayColor::Profile::fromIcc(QColorSpace(QColorSpace::DisplayP3).iccProfile());
+        const auto forP3 = RenderJobs::tile(*source, settings, region, first.measures, p3.get());
+        if (!check(p3 && forP3.image.colorSpace() == p3->colorSpace() && first.image.colorSpace() == QColorSpace(QColorSpace::SRgb),
+                   "a tile is rendered for the monitor's profile")) return 1;
         Geometry::Settings straight;
-        const auto original = RenderJobs::originalTile(*source, straight, region, std::nullopt);
+        const auto original = RenderJobs::originalTile(*source, straight, region, std::nullopt, nullptr);
         Geometry::Settings turned;
         turned.rotation = 3.0f;
-        const auto rotated = RenderJobs::originalTile(*source, turned, region, std::nullopt);
+        const auto rotated = RenderJobs::originalTile(*source, turned, region, std::nullopt, nullptr);
         if (!check(original.error.isEmpty() && original.image.size() == QSize(128, 96) && !original.originalFloor &&
                        rotated.originalFloor && !rotated.image.isNull(),
                    "an original tile measures the warp floor only when the framing resamples")) return 1;

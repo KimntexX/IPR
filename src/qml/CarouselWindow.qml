@@ -723,7 +723,7 @@ Window {
                             anchors.fill: parent
                             anchors.margins: 2
                             anchors.bottomMargin: 18
-                            source: root.editor ? root.editor.thumbnailSource(ribbonPhoto.fileUrl) : ""
+                            source: root.editor ? root.editor.thumbnailSource(ribbonPhoto.fileUrl, root.editor.displayRevision) : ""
                             sourceSize.width: 200
                             sourceSize.height: 160
                             fillMode: Image.PreserveAspectFit

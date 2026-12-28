@@ -1,6 +1,7 @@
 #include "imageeditor.h"
 #include "BeforeDevelopment.h"
 #include "DetailView.h"
+#include "DisplayColor.h"
 #include "PhotoInfo.h"
 #include "MaskRefiner.h"
 #include "ObjectPicker.h"
@@ -873,12 +874,34 @@ void ImageEditor::openImage(const QUrl &fileUrl)
     loadImage(fileUrl);
 }
 
-QString ImageEditor::thumbnailSource(const QUrl &fileUrl) const
+QString ImageEditor::thumbnailSource(const QUrl &fileUrl, int displayRevision) const
 {
     if (!fileUrl.isLocalFile())
         return {};
+    // The revision makes QML ask again for a thumbnail converted for another monitor.
     return QStringLiteral("image://thumbnail/") +
-           QString::fromLatin1(QUrl::toPercentEncoding(fileUrl.toLocalFile()));
+           QString::fromLatin1(QUrl::toPercentEncoding(fileUrl.toLocalFile())) +
+           (displayRevision > 0 ? QStringLiteral("?display=%1").arg(displayRevision) : QString());
+}
+
+void ImageEditor::setDisplayProfile(std::shared_ptr<const DisplayColor::Profile> profile)
+{
+    const QByteArray before = m_display ? m_display->identity() : QByteArray();
+    const QByteArray after = profile ? profile->identity() : QByteArray();
+    m_display = std::move(profile);
+    if (m_provider) m_provider->setDisplayProfile(m_display);
+    if (m_thumbnailProvider) m_thumbnailProvider->setDisplayProfile(m_display);
+    if (before == after)
+        return;
+    ++m_displayRevision;
+    emit displayRevisionChanged();
+    if (m_original.isNull())
+        return;
+    // The preview and the original are rendered again for this monitor; the zoom follows, its
+    // images being keyed by the profile.
+    m_originalImageSource.clear();
+    scheduleRender();
+    m_detail->refresh();
 }
 
 void ImageEditor::setThumbnailWindow(int firstVisible, int lastVisible,
@@ -2452,7 +2475,7 @@ void ImageEditor::startRender()
         sourceCopy, originalCopy, settings, includeOriginal, pixelScale, overlay,
         refinement >= 0 ? refinement : composed.maskOverlay >= 0 ? composed.maskOverlay : m_maskControls->overlay(),
         composed.retouchOverlay >= 0 ? composed.retouchOverlay : m_retouchControls->overlay(),
-        wholeCanvas, fastGeometry, displaySize};
+        wholeCanvas, fastGeometry, displaySize, m_display};
     m_renderWatcher.setFuture(m_tasks.submit<RenderChain::Preview>(
         QStringLiteral("render"), Tasks::Priority::Interactive,
         [request = std::move(request), resources = m_taskResources](Tasks::Context &) {

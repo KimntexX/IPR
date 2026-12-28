@@ -6,6 +6,11 @@
 #include <QQuickImageProvider>
 #include <QReadWriteLock>
 #include <QUrl>
+
+#include <memory>
+
+namespace DisplayColor { class Profile; }
+
 class ImageProvider final : public QQuickImageProvider
 {
 public:
@@ -28,6 +33,9 @@ public:
     // The tiles whose name starts with prefix ("tile-": the current image, "otile-": the original).
     void clearDetailTiles(const QString &prefix);
     int detailTileCount() const;
+    // The monitor the images are served for: an image of another colour space (a camera preview)
+    // is converted when asked; the rendered ones already are in it. Null: as they are.
+    void setDisplayProfile(std::shared_ptr<const DisplayColor::Profile> profile);
     Q_INVOKABLE void setUrl(const QUrl &url);
     QUrl url() const;
 
@@ -41,6 +49,7 @@ private:
     QImage m_detailImage;
     QImage m_cameraDetailImage;
     QHash<QString, QImage> m_detailTiles;
+    std::shared_ptr<const DisplayColor::Profile> m_display;
     QUrl m_url;
 };
 

@@ -1,5 +1,6 @@
 #include "ThumbnailProvider.h"
 
+#include "DisplayColor.h"
 #include "RawDecoder.h"
 #include "StorageLocation.h"
 
@@ -18,6 +19,11 @@
 namespace {
 
 constexpr QSize DefaultThumbnailSize(96, 64);
+
+QByteArray displayIdentity(const std::shared_ptr<const DisplayColor::Profile> &display)
+{
+    return display ? display->identity() : QByteArray();
+}
 
 QImage placeholder(const QSize &requestedSize)
 {
@@ -93,6 +99,14 @@ ThumbnailProvider::~ThumbnailProvider()
     m_pool.waitForDone();
 }
 
+void ThumbnailProvider::setDisplayProfile(std::shared_ptr<const DisplayColor::Profile> profile)
+{
+    QMutexLocker locker(&m_mutex);
+    if (displayIdentity(profile) != displayIdentity(m_display))
+        m_cache.clear();
+    m_display = std::move(profile);
+}
+
 void ThumbnailProvider::setActiveFiles(const QStringList &fileNames)
 {
     QSet<QString> activeFiles;
@@ -112,14 +126,15 @@ void ThumbnailProvider::setActiveFiles(const QStringList &fileNames)
 QQuickImageResponse *ThumbnailProvider::requestImageResponse(const QString &id,
                                                              const QSize &requestedSize)
 {
+    // The path is percent-encoded: a '?' starts the display revision.
     const QString fileName = QFileInfo(
-        QUrl::fromPercentEncoding(id.toUtf8())).absoluteFilePath();
+        QUrl::fromPercentEncoding(id.section(QLatin1Char('?'), 0, 0).toUtf8())).absoluteFilePath();
     const QSize targetSize = requestedSize.isValid() ? requestedSize : DefaultThumbnailSize;
     auto *response = new Response(this, fileName, targetSize);
     {
         QMutexLocker locker(&m_mutex);
         const auto cached = m_cache.constFind(cacheKey(fileName, targetSize));
-        if (cached != m_cache.cend()) {
+        if (cached != m_cache.cend() && cached->display == displayIdentity(m_display)) {
             const QImage image = cached->image;
             locker.unlock();
             // Queued: the engine connects to finished() after this returns.
@@ -134,15 +149,23 @@ QQuickImageResponse *ThumbnailProvider::requestImageResponse(const QString &id,
 
 QImage ThumbnailProvider::produce(const QString &fileName, const QSize &size)
 {
+    std::shared_ptr<const DisplayColor::Profile> display;
+    {
+        QMutexLocker locker(&m_mutex);
+        display = m_display;
+    }
     QImage image = m_loader(fileName, size);
     if (image.isNull())
         image = placeholder(size);
+    else
+        image = DisplayColor::forDisplay(image, display.get());
 
     QMutexLocker locker(&m_mutex);
     // A queued request can complete after the ListView moved on. Do not
-    // repopulate the cache for an item that has already left its window.
-    if (m_activeFiles.contains(fileName))
-        m_cache.insert(cacheKey(fileName, size), {fileName, image});
+    // repopulate the cache for an item that has already left its window,
+    // nor with a thumbnail converted for a former monitor.
+    if (m_activeFiles.contains(fileName) && display == m_display)
+        m_cache.insert(cacheKey(fileName, size), {fileName, image, displayIdentity(display)});
     return image;
 }
 

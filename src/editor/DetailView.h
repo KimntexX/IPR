@@ -52,6 +52,8 @@ public:
         virtual bool originalComparable() const = 0;
         // The preview renders: the detail waits for it.
         virtual bool previewRendering() const = 0;
+        // The monitor the detail is rendered for; null: sRGB.
+        virtual std::shared_ptr<const DisplayColor::Profile> display() const = 0;
         virtual void reportStatus(const QString &message) = 0;
     };
 
@@ -81,6 +83,7 @@ signals:
     void tilesChanged();
 
 private:
+    QByteArray displayIdentity() const;
     QByteArray key() const;
     bool showable() const;
     bool tiled() const;
