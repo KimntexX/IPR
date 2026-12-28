@@ -11,9 +11,9 @@ copying them.
 ## Creating and opening
 
 - Select photos in the filmstrip (`Ctrl+click`), right-click, then choose
-  **Create a Carousel with the Selection…**. The command is also under
-  **Edit → New Carousel…**. The carousel opens in a separate window: the main
-  window stays usable.
+  **Create a Carousel with the Selection…**. **File → New Carousel…** opens an
+  empty carousel, as does the **New** button of its window. The carousel opens
+  in a separate window: the main window stays usable.
 - IPR places one photo per page. A panorama much wider than the page spans
   several pages, roughly according to its shape. A window shows the loading:
   how many photos are already rendered with their edits. **Continue Without
@@ -21,8 +21,10 @@ copying them.
 - The **ribbon** at the bottom of the window shows the photos of the folder
   open in the main window; a check mark flags those already in the carousel.
   A double-click adds a photo at the end; dragged onto a page, it is placed
-  there. Dropped after the last page, it creates a new one.
-- **Edit → Open Carousel…** reopens a saved `.iprcarousel` file. If the photos
+  there. Dropped after the last page, it creates a new one. The ✕ shown on
+  hover removes a photo from the ribbon without touching the file; **Show
+  Again** puts them all back.
+- **File → Open Carousel…** reopens a saved `.iprcarousel` file. If the photos
   were moved together with the carousel file, IPR finds them next to it.
 
 ## Page format
@@ -58,8 +60,10 @@ in full screen, the area covered by the TikTok buttons.
   from the carousel (also `Delete`).
 - Above each page, ◀ ▶ move it with its photos, + inserts an empty page after
   it and ✕ deletes it with the photos that start on it.
-- **Background…** sets the background colour, or a background image covering
-  the whole strip, with its blur and darkening.
+- **Background…** sets the background colour, or a background image, with its
+  blur and darkening. The image covers as many pages as its shape calls for
+  (one for a portrait, two or three for a landscape), then repeats: over 7
+  pages, a 3-page image appears two and a third times.
 - `Ctrl+wheel` zooms the view; `Ctrl+Z` and `Ctrl+Shift+Z` undo and redo.
 
 A photo edited in the main window is rendered again in the carousel when you
@@ -68,8 +72,9 @@ come back to it.
 ## Saving, exporting, sending
 
 - **Save** (`Ctrl+S`) writes the `.iprcarousel` file: format, pages, frames,
-  background and links to the photos. Closing the window with unsaved changes
-  asks what to do.
+  background and links to the photos. Closing the window ends the carousel:
+  with unsaved changes, IPR asks what to do, and the next carousel starts
+  blank.
 - **Export…** writes one sRGB JPEG per page, at the format's size, numbered
   `name_01.jpg`, `name_02.jpg`… in the chosen folder. An existing file is never
   replaced: IPR adds `-2`, `-3`… to the name. If a photo cannot be found, the

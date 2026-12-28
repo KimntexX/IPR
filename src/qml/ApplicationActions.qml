@@ -153,7 +153,7 @@ Item {
     Action {
         id: newCarousel
         objectName: "newCarouselAction"
-        readonly property string helpText: qsTr("Ouvre la fenêtre des carrousels Instagram et TikTok, avec les photos sélectionnées s’il y en a.")
+        readonly property string helpText: qsTr("Ouvre un carrousel Instagram ou TikTok vide, dans une fenêtre à part ; ajoutez-y les photos depuis son ruban.")
         shortcut: root.keys.newCarousel || ""
         text: qsTr("Nouveau carrousel…")
         enabled: !root.blocked

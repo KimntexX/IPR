@@ -4,7 +4,7 @@ import QtQuick.Controls.Basic as Basic
 import QtQuick.Dialogs
 import QtQuick.Layouts
 
-// Édition > Nouveau carrousel… and the photo menu's « Créer un carrousel… » (issue #95): a window
+// Fichier > Nouveau carrousel… and the photo menu's « Créer un carrousel… » (issue #95): a window
 // of its own where the pages of an Instagram or TikTok carousel lie side by side on one strip.
 // Photos are frames that may span pages; the export cuts the strip at the page boundaries. The
 // session holds the carousel; this window only shows it and sends the user's gestures.
@@ -122,11 +122,20 @@ Window {
     }
     function frameAt(index) { return index >= 0 && index < frames.length ? frames[index] : null }
 
+    // Closing ends the carousel: saved, or dropped after the question; the next one starts blank.
+    function reset() {
+        loadingPopup.close()
+        root.selected = -1
+        if (session)
+            session.newCarousel([])
+    }
     onClosing: (close) => {
         if (session && session.modified && session.frames.length > 0) {
             close.accepted = false
-            root.pendingAction = function() { root.hide() }
+            root.pendingAction = function() { root.reset(); root.hide() }
             unsavedDialog.open()
+        } else {
+            root.reset()
         }
     }
     onActiveChanged: if (active && session) session.refreshPhotos()
@@ -221,6 +230,12 @@ Window {
                     text: qsTr("Rétablir")
                     enabled: session && session.canRedo
                     onClicked: session.redo()
+                }
+                PreferenceButton {
+                    objectName: "carouselNew"
+                    text: qsTr("Nouveau")
+                    onClicked: root.create([])
+                    HelpTip { text: qsTr("Commence un carrousel vide ; le carrousel en cours est d’abord enregistré si vous le souhaitez.") }
                 }
                 PreferenceButton {
                     text: qsTr("Ouvrir…")
@@ -376,19 +391,23 @@ Window {
                             anchors.fill: parent
                             color: session ? session.backgroundColour : "white"
                         }
-                        // The background photo, blurred the way the export does it: drawn small, then enlarged.
+                        // The background photo repeats along the strip, one copy over its span of
+                        // pages; each page shows its part. Blurred the way the export does it: drawn
+                        // small, then enlarged.
                         Image {
-                            x: -parent.index * root.shownPageWidth
-                            width: root.pageCount * root.shownPageWidth
+                            readonly property int span: session ? session.backgroundSpan : 1
+                            readonly property real reduction: session && session.backgroundBlur > 0
+                                ? Math.max(1, session.backgroundBlur * 0.08 * root.pageHeight * root.viewScale / 2) : 1
+                            x: -(parent.index % span) * root.shownPageWidth
+                            width: span * root.shownPageWidth
                             height: strip.height
                             visible: session && session.backgroundPreview.toString().length > 0
                             source: session ? session.backgroundPreview : ""
                             fillMode: Image.PreserveAspectCrop
                             asynchronous: true
                             smooth: true
-                            sourceSize.width: session && session.backgroundBlur > 0
-                                              ? Math.max(8, width / Math.max(1, session.backgroundBlur * 0.08 * root.pageHeight * root.viewScale / 2))
-                                              : 0
+                            sourceSize.width: Math.max(8, Math.round(width / reduction))
+                            sourceSize.height: Math.max(8, Math.round(height / reduction))
                         }
                         Rectangle {
                             anchors.fill: parent
@@ -672,98 +691,135 @@ Window {
                 id: ribbonList
                 anchors.fill: parent
                 anchors.margins: 8
+                anchors.rightMargin: showAllButton.visible ? showAllButton.width + 16 : 8
                 orientation: ListView.Horizontal
-                spacing: 6
                 clip: true
                 model: root.editor ? root.editor.imageModel : null
                 ScrollBar.horizontal: Basic.ScrollBar { policy: ScrollBar.AsNeeded }
-                delegate: Rectangle {
-                    id: ribbonPhoto
+                // A photo taken out of the choices keeps its row, without width.
+                delegate: Item {
+                    id: ribbonSlot
                     required property string fileName
                     required property url fileUrl
                     required property int index
-                    readonly property int uses: root.usedPhotos[fileUrl.toString()] || 0
-                    objectName: "carouselRibbonPhoto" + index
-                    width: 104
-                    height: ribbonList.height - 10
-                    radius: 3
-                    color: "#20262f"
-                    border.width: ribbonArea.containsMouse ? 2 : 1
-                    border.color: ribbonArea.containsMouse ? "#3d8bfd" : "#465364"
-                    clip: true
-                    Image {
-                        anchors.fill: parent
-                        anchors.margins: 2
-                        anchors.bottomMargin: 18
-                        source: root.editor ? root.editor.thumbnailSource(ribbonPhoto.fileUrl) : ""
-                        sourceSize.width: 200
-                        sourceSize.height: 160
-                        fillMode: Image.PreserveAspectFit
-                        asynchronous: true
-                        opacity: ribbonPhoto.uses > 0 ? 0.55 : 1
-                    }
-                    Label {
-                        anchors.left: parent.left
-                        anchors.right: parent.right
-                        anchors.bottom: parent.bottom
-                        anchors.margins: 3
-                        text: ribbonPhoto.fileName
-                        elide: Text.ElideMiddle
-                        font.pointSize: 8
-                        horizontalAlignment: Text.AlignHCenter
-                    }
-                    Label {
-                        anchors.top: parent.top
-                        anchors.right: parent.right
-                        anchors.margins: 4
-                        visible: ribbonPhoto.uses > 0
-                        text: ribbonPhoto.uses > 1 ? "✓ " + ribbonPhoto.uses : "✓"
-                        color: "white"
-                        font.bold: true
-                        padding: 2
-                        background: Rectangle { color: "#3d8bfd"; radius: 3 }
-                    }
-                    MouseArea {
-                        id: ribbonArea
-                        anchors.fill: parent
-                        hoverEnabled: true
-                        cursorShape: dragging ? Qt.ClosedHandCursor : Qt.OpenHandCursor
-                        property point pressedAt
-                        property bool dragging: false
-                        ToolTip.visible: containsMouse && !dragging
-                        ToolTip.delay: 600
-                        ToolTip.text: qsTr("%1 — double-clic pour l’ajouter à la fin, ou glissez-la sur une page.").arg(ribbonPhoto.fileName)
-                        onPressed: (mouse) => { pressedAt = Qt.point(mouse.x, mouse.y); dragging = false }
-                        onPositionChanged: (mouse) => {
-                            if (!pressed)
-                                return
-                            if (!dragging && Math.hypot(mouse.x - pressedAt.x, mouse.y - pressedAt.y) > 6) {
-                                dragging = true
-                                dragProxy.source = root.editor.thumbnailSource(ribbonPhoto.fileUrl)
-                            }
-                            if (dragging) {
-                                const point = mapToItem(root.contentItem, mouse.x, mouse.y)
-                                dragProxy.x = point.x - dragProxy.width / 2
-                                dragProxy.y = point.y - dragProxy.height / 2
-                                dragProxy.visible = true
-                            }
+                    readonly property bool hidden: session && session.hiddenPhotos.indexOf(fileUrl.toString()) >= 0
+                    width: hidden ? 0 : 110
+                    height: ribbonList.height
+                    visible: !hidden
+                    Rectangle {
+                        id: ribbonPhoto
+                        readonly property string fileName: ribbonSlot.fileName
+                        readonly property url fileUrl: ribbonSlot.fileUrl
+                        readonly property int uses: root.usedPhotos[fileUrl.toString()] || 0
+                        objectName: "carouselRibbonPhoto" + ribbonSlot.index
+                        width: 104
+                        height: ribbonList.height - 10
+                        radius: 3
+                        color: "#20262f"
+                        border.width: ribbonArea.containsMouse ? 2 : 1
+                        border.color: ribbonArea.containsMouse ? "#3d8bfd" : "#465364"
+                        clip: true
+                        Image {
+                            anchors.fill: parent
+                            anchors.margins: 2
+                            anchors.bottomMargin: 18
+                            source: root.editor ? root.editor.thumbnailSource(ribbonPhoto.fileUrl) : ""
+                            sourceSize.width: 200
+                            sourceSize.height: 160
+                            fillMode: Image.PreserveAspectFit
+                            asynchronous: true
+                            opacity: ribbonPhoto.uses > 0 ? 0.55 : 1
                         }
-                        onReleased: (mouse) => {
-                            if (!dragging)
-                                return
-                            dragging = false
-                            dragProxy.visible = false
-                            const point = mapToItem(strip, mouse.x, mouse.y)
-                            const overCanvas = mapToItem(canvas, mouse.x, mouse.y)
-                            if (overCanvas.x < 0 || overCanvas.y < 0 || overCanvas.x > canvas.width || overCanvas.y > canvas.height)
-                                return
-                            const page = point.x > strip.width ? root.pageCount : Math.floor(root.unitsAt(Math.max(0, point.x)))
-                            session.addPhotoAt(ribbonPhoto.fileUrl.toString(), Math.min(page, root.pageCount))
+                        Label {
+                            anchors.left: parent.left
+                            anchors.right: parent.right
+                            anchors.bottom: parent.bottom
+                            anchors.margins: 3
+                            text: ribbonPhoto.fileName
+                            elide: Text.ElideMiddle
+                            font.pointSize: 8
+                            horizontalAlignment: Text.AlignHCenter
                         }
-                        onCanceled: { dragging = false; dragProxy.visible = false }
-                        onDoubleClicked: session.addPhotos([ribbonPhoto.fileUrl.toString()])
+                        Label {
+                            anchors.top: parent.top
+                            anchors.right: parent.right
+                            anchors.margins: 4
+                            visible: ribbonPhoto.uses > 0
+                            text: ribbonPhoto.uses > 1 ? "✓ " + ribbonPhoto.uses : "✓"
+                            color: "white"
+                            font.bold: true
+                            padding: 2
+                            background: Rectangle { color: "#3d8bfd"; radius: 3 }
+                        }
+                        MouseArea {
+                            id: ribbonArea
+                            anchors.fill: parent
+                            hoverEnabled: true
+                            cursorShape: dragging ? Qt.ClosedHandCursor : Qt.OpenHandCursor
+                            property point pressedAt
+                            property bool dragging: false
+                            ToolTip.visible: containsMouse && !dragging
+                            ToolTip.delay: 600
+                            ToolTip.text: qsTr("%1 — double-clic pour l’ajouter à la fin, ou glissez-la sur une page.").arg(ribbonPhoto.fileName)
+                            onPressed: (mouse) => { pressedAt = Qt.point(mouse.x, mouse.y); dragging = false }
+                            onPositionChanged: (mouse) => {
+                                if (!pressed)
+                                    return
+                                if (!dragging && Math.hypot(mouse.x - pressedAt.x, mouse.y - pressedAt.y) > 6) {
+                                    dragging = true
+                                    dragProxy.source = root.editor.thumbnailSource(ribbonPhoto.fileUrl)
+                                }
+                                if (dragging) {
+                                    const point = mapToItem(root.contentItem, mouse.x, mouse.y)
+                                    dragProxy.x = point.x - dragProxy.width / 2
+                                    dragProxy.y = point.y - dragProxy.height / 2
+                                    dragProxy.visible = true
+                                }
+                            }
+                            onReleased: (mouse) => {
+                                if (!dragging)
+                                    return
+                                dragging = false
+                                dragProxy.visible = false
+                                const point = mapToItem(strip, mouse.x, mouse.y)
+                                const overCanvas = mapToItem(canvas, mouse.x, mouse.y)
+                                if (overCanvas.x < 0 || overCanvas.y < 0 || overCanvas.x > canvas.width || overCanvas.y > canvas.height)
+                                    return
+                                const page = point.x > strip.width ? root.pageCount : Math.floor(root.unitsAt(Math.max(0, point.x)))
+                                session.addPhotoAt(ribbonPhoto.fileUrl.toString(), Math.min(page, root.pageCount))
+                            }
+                            onCanceled: { dragging = false; dragProxy.visible = false }
+                            onDoubleClicked: session.addPhotos([ribbonPhoto.fileUrl.toString()])
+                        }
+                        // Takes the photo out of the ribbon's choices; the file is not touched.
+                        Basic.ToolButton {
+                            objectName: "carouselRibbonHide" + ribbonSlot.index
+                            anchors.top: parent.top
+                            anchors.left: parent.left
+                            anchors.margins: 2
+                            width: 22
+                            height: 22
+                            visible: ribbonArea.containsMouse || hovered
+                            text: "✕"
+                            font.pointSize: 8
+                            background: Rectangle { color: parent.hovered ? "#b03030" : "#a0000000"; radius: 3 }
+                            palette.buttonText: "white"
+                            onClicked: session.hidePhoto(ribbonPhoto.fileUrl.toString())
+                            ToolTip.visible: hovered
+                            ToolTip.text: qsTr("Retirer cette photo du ruban du carrousel. Le fichier n’est pas supprimé.")
+                        }
                     }
                 }
+            }
+            PreferenceButton {
+                id: showAllButton
+                anchors.right: parent.right
+                anchors.verticalCenter: parent.verticalCenter
+                anchors.rightMargin: 8
+                visible: session && session.hiddenPhotos.length > 0
+                text: qsTr("Réafficher (%1)").arg(session ? session.hiddenPhotos.length : 0)
+                onClicked: session.showAllPhotos()
+                HelpTip { text: qsTr("Remet dans le ruban les photos que vous en avez retirées.") }
             }
             Label {
                 anchors.centerIn: parent

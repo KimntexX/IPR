@@ -133,6 +133,19 @@ int main(int argc, char **argv)
     check(std::floor(frame(session, 0).value(QStringLiteral("x")).toDouble()) == 3.0, "the moved photo follows the pages");
     session.undo();
     check(session.pages() == 5, "undo brings the page back");
+    // The ribbon's choices: a photo taken out comes back with the others.
+    session.hidePhoto(QUrl::fromLocalFile(panorama).toString());
+    session.hidePhoto(QUrl::fromLocalFile(panorama).toString());
+    check(session.hiddenPhotos().size() == 1, "a photo is taken out of the ribbon once");
+    session.showAllPhotos();
+    check(session.hiddenPhotos().isEmpty(), "all photos come back");
+    session.hidePhoto(QUrl::fromLocalFile(portrait).toString());
+
+    // A landscape background spans several pages.
+    session.setBackgroundImage(QUrl::fromLocalFile(panorama));
+    check(waitFor([&] { return !session.loading(); }) && session.backgroundSpan() == 4,
+          "a 3.2:1 background spans four 4:5 pages");
+    session.setBackgroundImage(QUrl());
     session.setFormat(QStringLiteral("square"));
     check(session.pageWidth() == 1080 && session.pageHeight() == 1080, "the square format is 1080 x 1080");
 
@@ -141,8 +154,12 @@ int main(int argc, char **argv)
     check(session.saveAs(file) && !session.modified(), "the carousel is saved");
     check(QFileInfo::exists(folder.filePath(QStringLiteral("trip.iprcarousel"))), "with its suffix");
     CarouselSession reopened(decoders(calls), memory);
+    reopened.hidePhoto(QUrl::fromLocalFile(portrait).toString());
     check(reopened.open(QUrl::fromLocalFile(folder.filePath(QStringLiteral("trip.iprcarousel")))), "it opens again");
     check(reopened.format() == QLatin1String("square") && reopened.frames().size() == 2, "as it was saved");
+    check(reopened.hiddenPhotos().isEmpty(), "another carousel brings the ribbon's photos back");
+    reopened.newCarousel({});
+    check(reopened.frames().isEmpty() && reopened.pages() == 1 && !reopened.modified(), "a new carousel starts blank");
 
     // The export: one JPEG per page at the format's size.
     const QDir out(folder.filePath(QStringLiteral("out")));

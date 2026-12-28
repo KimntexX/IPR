@@ -11,9 +11,10 @@ liens vers elles, sans les copier.
 ## Créer et ouvrir
 
 - Sélectionnez des photos dans le ruban (`Ctrl+clic`), faites un clic droit,
-  puis choisissez **Créer un carrousel avec la sélection…**. La commande est
-  aussi dans **Édition → Nouveau carrousel…**. Le carrousel s'ouvre dans une
-  fenêtre à part : la fenêtre principale reste utilisable.
+  puis choisissez **Créer un carrousel avec la sélection…**.
+  **Fichier → Nouveau carrousel…** ouvre un carrousel vide, comme le bouton
+  **Nouveau** de sa fenêtre. Le carrousel s'ouvre dans une fenêtre à part :
+  la fenêtre principale reste utilisable.
 - IPR place une photo par page. Un panorama nettement plus large que la page
   s'étend sur plusieurs pages, à peu près selon son format. Une fenêtre
   indique le chargement : combien de photos sont déjà rendues avec leurs
@@ -21,8 +22,10 @@ liens vers elles, sans les copier.
 - Le **ruban** en bas de la fenêtre montre les photos du dossier ouvert dans
   la fenêtre principale ; une coche marque celles déjà dans le carrousel.
   Un double-clic ajoute une photo à la fin ; glissée sur une page, elle s'y
-  place. Lâchée après la dernière page, elle en crée une nouvelle.
-- **Édition → Ouvrir un carrousel…** reprend un fichier `.iprcarousel`
+  place. Lâchée après la dernière page, elle en crée une nouvelle. Le ✕ qui
+  apparaît au survol retire une photo du ruban, sans toucher au fichier ;
+  **Réafficher** les remet toutes.
+- **Fichier → Ouvrir un carrousel…** reprend un fichier `.iprcarousel`
   enregistré. Si les photos ont été déplacées avec le fichier du carrousel,
   IPR les retrouve à côté de lui.
 
@@ -60,8 +63,10 @@ première page et, en plein écran, la zone couverte par les boutons de TikTok.
   photo comme fond, retirer du carrousel (aussi `Suppr`).
 - Au-dessus de chaque page, ◀ ▶ la déplacent avec ses photos, + insère une page
   vide après elle et ✕ la supprime avec les photos qui y commencent.
-- **Fond…** règle la couleur du fond, ou une image de fond qui couvre toute la
-  bande, avec son flou et son assombrissement.
+- **Fond…** règle la couleur du fond, ou une image de fond, avec son flou et
+  son assombrissement. L'image couvre autant de pages que son format le
+  demande (une pour un portrait, deux ou trois pour un paysage), puis se
+  répète : sur 7 pages, une image de 3 pages apparaît deux fois et un tiers.
 - `Ctrl+molette` zoome la vue ; `Ctrl+Z` et `Ctrl+Maj+Z` annulent et rétablissent.
 
 Une photo retouchée dans la fenêtre principale est rendue de nouveau dans le
@@ -70,8 +75,9 @@ carrousel quand vous y revenez.
 ## Enregistrer, exporter, envoyer
 
 - **Enregistrer** (`Ctrl+S`) écrit le fichier `.iprcarousel` : format, pages,
-  cadres, fond et liens vers les photos. Fermer la fenêtre avec des
-  changements non enregistrés demande quoi faire.
+  cadres, fond et liens vers les photos. Fermer la fenêtre termine le
+  carrousel : s'il a des changements non enregistrés, IPR demande quoi faire,
+  et le carrousel suivant part de zéro.
 - **Exporter…** écrit un JPEG sRGB par page, à la taille du format, numérotés
   `nom_01.jpg`, `nom_02.jpg`… dans le dossier choisi. Un fichier existant n'est
   jamais remplacé : IPR ajoute `-2`, `-3`… au nom. Si une photo est

@@ -227,6 +227,33 @@ QUrl CarouselSession::backgroundPreview() const
     return preview.isEmpty() ? QUrl(thumbnailUrl(m_project.background.image)) : QUrl::fromLocalFile(preview);
 }
 
+int CarouselSession::backgroundSpan() const
+{
+    const QString &image = m_project.background.image;
+    if (image.isEmpty())
+        return 1;
+    QSizeF size = photoSize(image, 0);
+    if (size.isEmpty() && m_backgroundRatio > 0)
+        size = QSizeF(m_backgroundRatio, 1.0);
+    return CarouselLayout::backgroundSpan(m_project.format, size);
+}
+
+void CarouselSession::hidePhoto(const QString &url)
+{
+    if (url.isEmpty() || m_hiddenPhotos.contains(url))
+        return;
+    m_hiddenPhotos.append(url);
+    emit hiddenPhotosChanged();
+}
+
+void CarouselSession::showAllPhotos()
+{
+    if (m_hiddenPhotos.isEmpty())
+        return;
+    m_hiddenPhotos.clear();
+    emit hiddenPhotosChanged();
+}
+
 QRectF CarouselSession::gridCrop() const
 {
     return QRectF(CarouselLayout::gridCrop(m_project.format));
@@ -286,6 +313,15 @@ void CarouselSession::replaceProject(Project project, const QString &file)
     m_drafts.clear();
     m_file = file;
     m_modified = false;
+    // The photos of the previous carousel are not rendered any more, and its ribbon choices go.
+    m_previewQueue.clear();
+    m_loadTotal = m_loadDone = 0;
+    emit loadingChanged();
+    if (!m_hiddenPhotos.isEmpty()) {
+        m_hiddenPhotos.clear();
+        emit hiddenPhotosChanged();
+    }
+    m_backgroundRatio = m_project.background.image.isEmpty() ? 0.0 : estimatedRatio(m_project.background.image);
     for (const Frame &frame : m_project.frames)
         requestPreview(frame.photo);
     if (!m_project.background.image.isEmpty())
@@ -553,6 +589,7 @@ void CarouselSession::setBackgroundImage(const QUrl &photo)
     const QString path = localPath(photo);
     if (path == m_project.background.image)
         return;
+    m_backgroundRatio = path.isEmpty() ? 0.0 : estimatedRatio(path);
     change([path](Project &project) { project.background.image = path; });
     if (!path.isEmpty())
         requestPreview(path);

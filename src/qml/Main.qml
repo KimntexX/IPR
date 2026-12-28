@@ -77,7 +77,7 @@ ApplicationWindow {
         onSendSelectionRequested: root.openDriveExport(true)
         onManageDrivesRequested: exportAccountsDialog.open()
         onManageSignaturesRequested: signatureDialog.open()
-        onNewCarouselRequested: carouselWindow.create(imageEditor.selectedImageUrls)
+        onNewCarouselRequested: carouselWindow.create([])
         onOpenCarouselRequested: carouselWindow.openCarousel()
         hasPreviousImage: filmstripNavigation.previousName.length > 0
         hasNextImage: filmstripNavigation.nextName.length > 0
@@ -128,6 +128,9 @@ ApplicationWindow {
             ActionMenuItem { action: fileActions.openImageAction }
             ActionMenuItem { action: fileActions.openFolderAction }
             Basic.MenuSeparator { }
+            ActionMenuItem { action: fileActions.newCarouselAction }
+            ActionMenuItem { action: fileActions.openCarouselAction }
+            Basic.MenuSeparator { }
             ActionMenuItem { action: fileActions.saveAction }
             ActionMenuItem { action: fileActions.exportAction }
             ActionMenuItem { action: fileActions.exportSelectionAction }
@@ -150,9 +153,6 @@ ApplicationWindow {
             ActionMenuItem { action: fileActions.resetAction }
             Basic.MenuSeparator { }
             ActionMenuItem { action: fileActions.manageSignaturesAction }
-            Basic.MenuSeparator { }
-            ActionMenuItem { action: fileActions.newCarouselAction }
-            ActionMenuItem { action: fileActions.openCarouselAction }
             Basic.MenuSeparator { }
             // Every drive connected or to connect: import, export, then the accounts.
             AppMenu {

@@ -311,8 +311,8 @@ IPR is free software: you can redistribute it and modify it under the terms of t
         <translation>Manage Drives…</translation>
     </message>
     <message>
-        <source>Ouvre la fenêtre des carrousels Instagram et TikTok, avec les photos sélectionnées s’il y en a.</source>
-        <translation>Opens the Instagram and TikTok carousel window, with the selected photos if there are any.</translation>
+        <source>Ouvre un carrousel Instagram ou TikTok vide, dans une fenêtre à part ; ajoutez-y les photos depuis son ruban.</source>
+        <translation>Opens an empty Instagram or TikTok carousel in a separate window; add photos to it from its ribbon.</translation>
     </message>
     <message>
         <source>Nouveau carrousel…</source>
@@ -1115,6 +1115,14 @@ IPR is free software: you can redistribute it and modify it under the terms of t
         <translation>Redo</translation>
     </message>
     <message>
+        <source>Nouveau</source>
+        <translation>New</translation>
+    </message>
+    <message>
+        <source>Commence un carrousel vide ; le carrousel en cours est d’abord enregistré si vous le souhaitez.</source>
+        <translation>Starts an empty carousel; the current one is saved first if you wish.</translation>
+    </message>
+    <message>
         <source>Ouvrir…</source>
         <translation>Open…</translation>
     </message>
@@ -1185,6 +1193,18 @@ IPR is free software: you can redistribute it and modify it under the terms of t
     <message>
         <source>%1 — double-clic pour l’ajouter à la fin, ou glissez-la sur une page.</source>
         <translation>%1 — double-click to add it at the end, or drag it onto a page.</translation>
+    </message>
+    <message>
+        <source>Retirer cette photo du ruban du carrousel. Le fichier n’est pas supprimé.</source>
+        <translation>Removes this photo from the carousel’s ribbon. The file is not deleted.</translation>
+    </message>
+    <message>
+        <source>Réafficher (%1)</source>
+        <translation>Show Again (%1)</translation>
+    </message>
+    <message>
+        <source>Remet dans le ruban les photos que vous en avez retirées.</source>
+        <translation>Puts back in the ribbon the photos you removed from it.</translation>
     </message>
     <message>
         <source>Ouvrez un dossier dans la fenêtre principale : ses photos s’affichent ici.</source>

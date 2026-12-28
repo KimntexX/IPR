@@ -309,6 +309,30 @@ void theStripShowsEachPhotoInItsFrame()
     check(CarouselRender::composeStrip(project, source, [] { return true; }).isNull(), "a cancelled strip is null");
 }
 
+void theBackgroundRepeatsByItsSpan()
+{
+    check(backgroundSpan(Format::Portrait, QSizeF(1600, 2000)) == 1, "a portrait background covers one page");
+    check(backgroundSpan(Format::Portrait, QSizeF(3000, 2000)) == 2, "a 3:2 background spans two 4:5 pages");
+    check(backgroundSpan(Format::Square, QSizeF(600, 200)) == 3, "a 3:1 background spans three square pages");
+    check(backgroundSpan(Format::Square, QSizeF()) == 1, "an unknown background covers one page");
+
+    // Seven square pages under a 3:1 background: two copies and a third of one.
+    CarouselProject::Project project;
+    project.format = Format::Square;
+    project.pages = 7;
+    project.background.image = QStringLiteral("background");
+    const auto source = [](const QString &file) {
+        return file == QLatin1String("background") ? halves(QSize(600, 200), Qt::red, Qt::blue) : QImage();
+    };
+    const QImage strip = CarouselRender::composeStrip(project, source);
+    if (!check(strip.size() == QSize(7560, 1080), "the strip is seven square pages wide"))
+        return;
+    check(closeTo(strip.pixel(100, 540), Qt::red) && closeTo(strip.pixel(2000, 540), Qt::blue),
+          "the first copy spans three pages, not the whole strip");
+    check(closeTo(strip.pixel(3240 + 100, 540), Qt::red) && closeTo(strip.pixel(6480 + 100, 540), Qt::red),
+          "the background starts again every three pages");
+}
+
 void pagesAreWrittenAsSrgbJpegs()
 {
     QTemporaryDir folder;
@@ -346,6 +370,7 @@ int main(int argc, char **argv)
     badFilesAreRefused();
     theStripShowsEachPhotoInItsFrame();
     pagesAreWrittenAsSrgbJpegs();
+    theBackgroundRepeatsByItsSpan();
     if (failures)
         std::cerr << failures << " check(s) failed\n";
     else

@@ -39,6 +39,10 @@ class CarouselSession final : public QObject
     Q_PROPERTY(QUrl backgroundPreview READ backgroundPreview NOTIFY framesChanged)
     Q_PROPERTY(double backgroundBlur READ backgroundBlur NOTIFY projectChanged)
     Q_PROPERTY(double backgroundDim READ backgroundDim NOTIFY projectChanged)
+    // The pages one copy of the background photo covers; it repeats along the strip.
+    Q_PROPERTY(int backgroundSpan READ backgroundSpan NOTIFY framesChanged)
+    // Photos the user took out of the window's ribbon (file URLs), until the next carousel.
+    Q_PROPERTY(QStringList hiddenPhotos READ hiddenPhotos NOTIFY hiddenPhotosChanged)
     // Guides in page pixels: Instagram's 3:4 grid crop, the zone free of TikTok's buttons.
     Q_PROPERTY(QRectF gridCrop READ gridCrop NOTIFY projectChanged)
     Q_PROPERTY(QRectF safeArea READ safeArea NOTIFY projectChanged)
@@ -83,6 +87,8 @@ public:
     QUrl backgroundPreview() const;
     double backgroundBlur() const { return m_project.background.blur; }
     double backgroundDim() const { return m_project.background.dim; }
+    int backgroundSpan() const;
+    QStringList hiddenPhotos() const { return m_hiddenPhotos; }
     QRectF gridCrop() const;
     QRectF safeArea() const;
     int instagramMaxPages() const { return CarouselProject::instagramMaxPages; }
@@ -111,6 +117,9 @@ public:
     Q_INVOKABLE void addPhotos(const QStringList &urls);
     // A photo dropped on a page, fitted inside it; past the last page, appended as a new draft.
     Q_INVOKABLE void addPhotoAt(const QString &url, int page);
+    // Takes a photo out of the ribbon's choices, or brings them all back; the files stay.
+    Q_INVOKABLE void hidePhoto(const QString &url);
+    Q_INVOKABLE void showAllPhotos();
     Q_INVOKABLE void insertPage(int at);
     Q_INVOKABLE void removePage(int page);
     Q_INVOKABLE void movePage(int from, int to);
@@ -149,6 +158,7 @@ signals:
     void exportChanged();
     void messageChanged();
     void loadingChanged();
+    void hiddenPhotosChanged();
     void readyToSend(const QStringList &paths);
 
 private:
@@ -216,6 +226,8 @@ private:
     QString m_message;
     bool m_messageIsError = false;
     int m_loadTotal = 0;
+    QStringList m_hiddenPhotos;
+    double m_backgroundRatio = 0; // estimated before its preview
     int m_loadDone = 0;
 };
 

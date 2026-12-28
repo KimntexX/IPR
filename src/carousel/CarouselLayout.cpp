@@ -105,6 +105,14 @@ int draftSpan(Format format, double ratio)
     return std::max(2, int(std::lround(ratio / aspect)));
 }
 
+int backgroundSpan(Format format, const QSizeF &photoSize)
+{
+    if (photoSize.isEmpty())
+        return 1;
+    const double pages = photoSize.width() / photoSize.height() / pageAspect(format);
+    return std::clamp(int(std::lround(pages)), 1, CarouselProject::maxPages);
+}
+
 QRectF fittedInPages(Format format, int firstPage, int span, double margin, double ratio)
 {
     const QSize page = pageSize(format);

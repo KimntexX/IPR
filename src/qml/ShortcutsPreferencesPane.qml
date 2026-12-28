@@ -19,6 +19,7 @@ ColumnLayout {
         { title: qsTr("Fichier"), commands: [
             { id: "openImage", label: qsTr("Ouvrir une image…") },
             { id: "openFolder", label: qsTr("Ouvrir un dossier…") },
+            { id: "newCarousel", label: qsTr("Nouveau carrousel…") },
             { id: "save", label: qsTr("Enregistrer les réglages") },
             { id: "export", label: qsTr("Exporter…") },
             { id: "exportSelection", label: qsTr("Exporter la sélection…") },
@@ -32,8 +33,7 @@ ColumnLayout {
             { id: "applyToSelection", label: qsTr("Appliquer les réglages à la sélection") },
             { id: "resetEdits", label: qsTr("Réinitialiser les retouches…") },
             { id: "sendPhoto", label: qsTr("Envoyer vers un drive…") },
-            { id: "sendSelection", label: qsTr("Envoyer la sélection vers un drive…") },
-            { id: "newCarousel", label: qsTr("Nouveau carrousel…") } ] },
+            { id: "sendSelection", label: qsTr("Envoyer la sélection vers un drive…") } ] },
         { title: qsTr("Photo"), commands: [
             { id: "previousImage", label: qsTr("Photo précédente") },
             { id: "nextImage", label: qsTr("Photo suivante") },

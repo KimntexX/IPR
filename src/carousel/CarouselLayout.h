@@ -53,6 +53,9 @@ int appendDraft(Project &project, const std::vector<DraftPhoto> &photos, double 
 // The pages a photo of this ratio (width / height) spans in a draft: 1, or more for a photo
 // much wider than a page.
 int draftSpan(Format format, double ratio);
+// The pages one copy of the background photo covers: its width at the page height, rounded,
+// at least one page. A landscape photo spans several pages and repeats along the strip.
+int backgroundSpan(Format format, const QSizeF &photoSize);
 // The largest rectangle of this ratio, centred in span pages from firstPage, inside the
 // margin (a share of the page height), in page units.
 QRectF fittedInPages(Format format, int firstPage, int span, double margin, double ratio);

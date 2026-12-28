@@ -34,24 +34,24 @@ bool stopped(const std::function<bool()> &cancelled)
     return cancelled && cancelled();
 }
 
-// The background photo covering the strip, blurred by drawing it small then enlarged, and
-// dimmed toward black.
-void drawBackground(QPainter &painter, const QImage &photo, const QSize &strip, int pageHeight, double blur, double dim)
+// The background photo repeated along the strip, each copy covering its span of pages (a
+// landscape photo several pages, a portrait one page), blurred by drawing it small then
+// enlarged, and dimmed toward black.
+void drawBackground(QPainter &painter, const QImage &photo, CarouselProject::Format format, const QSize &strip,
+                    double blur, double dim)
 {
-    const QRectF source = CarouselLayout::sourceRect(QSizeF(strip), QSizeF(photo.size()), QPointF(0.5, 0.5), 1.0);
+    const QSize page = CarouselLayout::pageSize(format);
+    const QSize tile(CarouselLayout::backgroundSpan(format, QSizeF(photo.size())) * page.width(), page.height());
+    const QRectF source = CarouselLayout::sourceRect(QSizeF(tile), QSizeF(photo.size()), QPointF(0.5, 0.5), 1.0);
     if (source.isEmpty())
         return;
-    const double radius = std::clamp(blur, 0.0, 1.0) * 0.08 * pageHeight;
-    if (radius < 1.0) {
-        painter.drawImage(QRectF(QPointF(0, 0), QSizeF(strip)), photo, source);
-    } else {
-        const double factor = std::max(1.0, radius / 2.0);
-        const QSize small(std::max(1, int(std::lround(strip.width() / factor))),
-                          std::max(1, int(std::lround(strip.height() / factor))));
-        const QImage reduced = photo.copy(source.toAlignedRect())
-                                   .scaled(small, Qt::IgnoreAspectRatio, Qt::SmoothTransformation);
-        painter.drawImage(QRectF(QPointF(0, 0), QSizeF(strip)), reduced);
-    }
+    const double radius = std::clamp(blur, 0.0, 1.0) * 0.08 * page.height();
+    const double factor = radius < 1.0 ? 1.0 : std::max(1.0, radius / 2.0);
+    const QSize drawn(std::max(1, int(std::lround(tile.width() / factor))),
+                      std::max(1, int(std::lround(tile.height() / factor))));
+    const QImage copy = photo.copy(source.toAlignedRect()).scaled(drawn, Qt::IgnoreAspectRatio, Qt::SmoothTransformation);
+    for (int x = 0; x < strip.width(); x += tile.width())
+        painter.drawImage(QRectF(QPointF(x, 0), QSizeF(tile)), copy);
     if (dim > 0)
         painter.fillRect(QRect(QPoint(0, 0), strip), QColor(0, 0, 0, int(std::lround(std::clamp(dim, 0.0, 1.0) * 255))));
 }
@@ -117,7 +117,6 @@ QImage composeStrip(const CarouselProject::Project &project, const PhotoSource &
                     const std::function<bool()> &cancelled, QStringList *missing)
 {
     const QSize size = CarouselLayout::stripSize(project.format, project.pages);
-    const int pageHeight = size.height();
     QImage strip(size, QImage::Format_RGB32);
     if (strip.isNull())
         return {};
@@ -134,7 +133,7 @@ QImage composeStrip(const CarouselProject::Project &project, const PhotoSource &
         if (background.isNull())
             note(project.background.image);
         else
-            drawBackground(painter, background, size, pageHeight, project.background.blur, project.background.dim);
+            drawBackground(painter, background, project.format, size, project.background.blur, project.background.dim);
     }
     for (const CarouselProject::Frame &frame : project.frames) {
         if (stopped(cancelled))
