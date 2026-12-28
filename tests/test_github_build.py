@@ -31,10 +31,18 @@ class GithubBuildTests(unittest.TestCase):
         self.assertIn('build-ci/vcpkg_installed/x64-windows/bin',args)
         self.assertTrue(any(arg.endswith('manual-link/raw.lib') or arg.endswith('manual-link\\raw.lib') for arg in args))
 
-    def test_linux_requires_no_adapter_arguments(self):
-        with patch.object(build.platform,'system',return_value='Linux'), patch.object(build.subprocess,'check_output') as call:
+    def test_linux_without_built_libraw_requires_no_adapter_arguments(self):
+        with patch.object(build.platform,'system',return_value='Linux'), patch.object(build.subprocess,'check_output') as call, patch.dict(os.environ,IPR_LIBRAW_ROOT=''):
             self.assertEqual(build.native_arguments(),[])
         call.assert_not_called()
+
+    def test_linux_uses_the_libraw_built_for_the_packages(self):
+        root = Path('/home/runner/libraw')
+        with patch.object(build.platform,'system',return_value='Linux'), patch.dict(os.environ,IPR_LIBRAW_ROOT=str(root)):
+            args = build.native_arguments()
+        config = dict(arg.removeprefix('--cmake-arg=-D').split('=',1) for arg in args)
+        self.assertEqual(config, {'LIBRAW_INCLUDE_DIR': str(root / 'include'),
+                                  'LIBRAW_LIBRARY': str(root / 'lib/libraw.so')})
 
     def test_user_arguments_are_preserved_as_distinct_tokens(self):
         args=['--action','all','--profile','production','--mode','standalone']

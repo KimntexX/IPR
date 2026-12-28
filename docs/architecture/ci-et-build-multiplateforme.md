@@ -156,7 +156,11 @@ Une photo déjà retouchée avec l'étalonnage d'IPR prend celui de l'IPR en cou
 ([lecture](../validation/raw/libraw-0223-parity-v001-20261204T225500Z.json)). 64 photos développées avec l'étalonnage :
 aucun écart ([étalonnage](../validation/raw/libraw-0223-calibrated-parity-v001-20261204T230500Z.json)). 22 fichiers,
 18 DNG et 4 CR2, sont refusés par les deux. Cette version corrige la lecture de CR3 abîmés et la faille CVE-2026-111272 (Nikon).
-Linux et macOS prennent la LibRaw de leur système, sans cette garantie.
+macOS prend la LibRaw de Homebrew, sans cette garantie. Depuis le 28 décembre 2026 (#96), Linux construit la même
+0.22.3 : Ubuntu 24.04 fournit la 0.21.2, qui lit mal le noir de certains CR3 du R6 Mark III. La CI la compile une fois
+avec `scripts/build_libraw.py` (archive épinglée par SHA-256, options de vcpkg : lcms et zlib, sans OpenMP ni codec
+JPEG), garde le résultat en cache et la passe au build ; le Flatpak construit la même archive. Le CMake refuse un
+paquet autonome non Apple avec une autre version.
 
 ## Traductions — 3 décembre 2026
 
@@ -225,6 +229,12 @@ vérifiée et la démarre dans des conteneurs vierges Fedora, Debian, Ubuntu et
 Arch, puis construit le Flatpak sur le runtime KDE, l'installe et le démarre.
 Ce sont des démarrages sans écran : l'essai sur un vrai bureau de chaque
 famille reste suivi dans [#88](https://github.com/KimntexX/IPR/issues/88).
+
+L'image d'une AppImage est montée en lecture seule : elle n'emporte pas
+`bin/config/ipr-ui.ini`, et IPR garde alors ses préférences dans le dossier de
+configuration de l'utilisateur, comme après l'installateur Windows. Un fichier
+portable présent mais non modifiable (dossier ou fichier en lecture seule) est
+écarté de la même façon (#96).
 
 Depuis le 11 décembre 2026, la release publie aussi le Flatpak. Le job
 `flatpak` de `release.yml` construit le commit de `dev` attesté dans le
