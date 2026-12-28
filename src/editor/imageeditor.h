@@ -207,14 +207,14 @@ public:
     QString originalImageSource() const;
     bool detailWanted() const { return m_detail->wanted(); }
     void setDetailWanted(bool wanted) { m_detail->setWanted(wanted); }
-    QString detailImageSource() const { return m_detail->imageSource(); }
+    QString detailImageSource() const;
     bool detailRendering() const { return m_detail->rendering(); }
     double detailRatio() const;
-    QVariantList detailTiles() const { return m_detail->tiles(); }
-    QVariantList originalDetailTiles() const { return m_detail->originalTiles(); }
+    QVariantList detailTiles() const { return cameraDetailShown() ? QVariantList() : m_detail->tiles(); }
+    QVariantList originalDetailTiles() const { return cameraDetailShown() ? QVariantList() : m_detail->originalTiles(); }
     bool detailOriginalWanted() const { return m_detail->originalWanted(); }
     void setDetailOriginalWanted(bool wanted) { m_detail->setOriginalWanted(wanted); }
-    QSize detailSize() const { return m_detail->size(); }
+    QSize detailSize() const { return cameraDetailShown() ? m_cameraDetailSize : m_detail->size(); }
     // The visible part of the displayed image, in pixels of detailSize, and the point the tiles
     // spread from (the pointer after a zoom, else the view's centre).
     Q_INVOKABLE void setDetailView(double x, double y, double width, double height, double focusX, double focusY)
@@ -529,6 +529,11 @@ private:
     void startRender();
     void startEmbeddedPreview(const QString &fileName);
     void showEmbeddedPreview(const QImage &preview);
+    void startCameraDetail();
+    void cameraDetailReady();
+    void dropCameraDetail();
+    // The zoom shows the camera's full-size preview: the photo waits for its development.
+    bool cameraDetailShown() const;
     // Decodes ahead the previews of the photos after `target` in the direction from the open one.
     void planPreviewsAhead(const QUrl &target);
     // Culling (#91): a photo reached while another opens is shown at once by its preview, takes
@@ -656,6 +661,13 @@ private:
     };
     QFutureWatcher<EmbeddedPreview> m_embeddedWatcher;
     std::unique_ptr<PreviewAhead> m_previewAhead;   // the previews of the photos ahead (#91)
+    // The camera's full-size preview of a photo the user rests on, for checking focus at 100 %
+    // before its development (#91); decoded after a short rest, released with the preview.
+    QFutureWatcher<EmbeddedPreview> m_cameraDetailWatcher;
+    QTimer m_cameraDetailDelay;
+    QString m_cameraDetailFile;   // the photo whose full-size preview the provider holds
+    QSize m_cameraDetailSize;
+    quint64 m_cameraDetailSerial = 0;
     int m_travel = 1;   // the direction of the last move in the filmstrip
     quint64 m_embeddedSerial = 0;
     QString m_embeddedFile;   // the photo whose preview is requested or shown

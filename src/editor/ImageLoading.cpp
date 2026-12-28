@@ -214,7 +214,7 @@ QImage quickPreview(const QString &fileName, const QSize &bound)
     QImageReader reader(fileName);
     reader.setAutoTransform(true);
     const QSize size = reader.size();
-    if (size.isValid() && (size.width() > bound.width() || size.height() > bound.height())) {
+    if (bound.isValid() && size.isValid() && (size.width() > bound.width() || size.height() > bound.height())) {
         // The stored orientation: a quarter turn swaps the bound it must fit.
         const bool turned = reader.transformation().testFlag(QImageIOHandler::TransformationRotate90);
         reader.setScaledSize(size.scaled(turned ? bound.transposed() : bound, Qt::KeepAspectRatio));

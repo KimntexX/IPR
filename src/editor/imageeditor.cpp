@@ -100,6 +100,10 @@ ImageEditor::ImageEditor(ImageProvider *provider,
         },
         std::shared_ptr<ImageCacheController>(m_taskResources, &m_taskResources->cache));
     connect(&m_embeddedWatcher, &QFutureWatcher<EmbeddedPreview>::finished, this, &ImageEditor::embeddedPreviewReady);
+    connect(&m_cameraDetailWatcher, &QFutureWatcher<EmbeddedPreview>::finished, this, &ImageEditor::cameraDetailReady);
+    m_cameraDetailDelay.setSingleShot(true);
+    m_cameraDetailDelay.setInterval(300);   // a photo only passed by is not decoded at full size
+    connect(&m_cameraDetailDelay, &QTimer::timeout, this, &ImageEditor::startCameraDetail);
     m_previewAhead = std::make_unique<PreviewAhead>([this](const QString &file) {
         return m_tasks.submit<QImage>(QStringLiteral("previewAhead"), Tasks::Priority::Background, [file](Tasks::Context &) {
             return ImageLoading::quickPreview(file, QSize(2048, 2048));
@@ -259,6 +263,7 @@ void ImageEditor::memoryChanged()
     if (stats.pressure) {
         m_prefetch->suspend();
         m_previewAhead->clear();
+        dropCameraDetail();
     } else if (m_prefetch->suspended() && !busy()) {
         m_prefetch->resume(); schedulePrefetch();
     }
@@ -2059,6 +2064,10 @@ bool ImageEditor::startPhotoExport(const QUrl &target, const QString &format, in
 
 double ImageEditor::detailRatio() const
 {
+    if (cameraDetailShown()) {
+        const int previewWidth = m_provider->image().width();
+        return previewWidth > 0 ? std::max(1.0, double(m_cameraDetailSize.width()) / previewWidth) : 1.0;
+    }
     // A restored proxy has no full resolution in memory; a small image is its own preview.
     if (m_masterIsProxy || m_original.isNull() || m_editProxy.isNull() || m_editProxy.linearRgba.width() <= 0)
         return 1.0;
@@ -2233,6 +2242,7 @@ void ImageEditor::beginLoad(const QString &fileName, const QString &extension,
 void ImageEditor::applyLoadedImage(LoadResult loaded)
 {
     m_embeddedFile.clear();   // a late preview no longer replaces what follows
+    dropCameraDetail();
     if (loaded.image.isNull()) {
         m_neuralModelUpdated = false;
         const auto failedName = QFileInfo(m_currentFile.toLocalFile()).fileName();
@@ -2452,6 +2462,8 @@ void ImageEditor::startRender()
 
 void ImageEditor::startEmbeddedPreview(const QString &fileName)
 {
+    if (fileName != m_cameraDetailFile) dropCameraDetail();
+    m_cameraDetailDelay.start();
     // Already on screen or on its way: a photo reached again while it opens.
     if (fileName == m_embeddedFile && (m_embeddedPreview || m_embeddedWatcher.isRunning()))
         return;
@@ -2466,6 +2478,55 @@ void ImageEditor::startEmbeddedPreview(const QString &fileName)
         QStringLiteral("embeddedPreview"), Tasks::Priority::Interactive, [fileName](Tasks::Context &) {
             return EmbeddedPreview{fileName, ImageLoading::quickPreview(fileName, QSize(2048, 2048))};
         }).future);
+}
+
+QString ImageEditor::detailImageSource() const
+{
+    return cameraDetailShown() ? QStringLiteral("image://editor/camera?serial=%1").arg(m_cameraDetailSerial)
+                               : m_detail->imageSource();
+}
+
+bool ImageEditor::cameraDetailShown() const
+{
+    return m_embeddedPreview && !m_cameraDetailFile.isEmpty() && m_cameraDetailFile == m_currentFile.toLocalFile();
+}
+
+void ImageEditor::startCameraDetail()
+{
+    const QString file = m_currentFile.toLocalFile();
+    if (photoDeveloped() || file.isEmpty() || file == m_cameraDetailFile)
+        return;
+    // About 200 ms for the 6000 x 4000 JPEG of a CR3, without the development's memory.
+    m_cameraDetailWatcher.setFuture(m_tasks.submit<EmbeddedPreview>(
+        QStringLiteral("cameraDetail"), Tasks::Priority::Background, [file](Tasks::Context &) {
+            return EmbeddedPreview{file, ImageLoading::quickPreview(file, QSize())};
+        }).future);
+}
+
+void ImageEditor::cameraDetailReady()
+{
+    EmbeddedPreview full;
+    try { full = Tasks::takeResult(m_cameraDetailWatcher.future()); } catch (...) { /* the zoom keeps the preview */ }
+    if (full.image.isNull() || full.file != m_currentFile.toLocalFile() || photoDeveloped())
+        return;
+    m_cameraDetailSize = full.image.size();
+    m_provider->setCameraDetailImage(full.image);
+    m_cameraDetailFile = full.file;
+    ++m_cameraDetailSerial;
+    emit detailChanged();
+    emit previewChanged();
+}
+
+void ImageEditor::dropCameraDetail()
+{
+    m_cameraDetailDelay.stop();
+    if (m_cameraDetailFile.isEmpty())
+        return;
+    m_cameraDetailFile.clear();
+    m_cameraDetailSize = {};
+    m_provider->setCameraDetailImage({});
+    emit detailChanged();
+    emit previewChanged();
 }
 
 void ImageEditor::planPreviewsAhead(const QUrl &target)

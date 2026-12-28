@@ -87,9 +87,10 @@ int main(int argc, char **argv)
     format.decoderId = "culling-test";
     format.decoderVersion = "1";
     format.dimensions = [](const QString &) { return QSize(64, 48); };
-    format.thumbnail = [colourOf](const QString &file, const QSize &, QString *) {
+    // The camera's preview, and its full-size JPEG four times larger.
+    format.thumbnail = [colourOf](const QString &file, const QSize &bound, QString *) {
         const auto colour = colourOf(file);
-        QImage preview(64, 48, QImage::Format_RGB32);
+        QImage preview(bound.isValid() ? QSize(64, 48) : QSize(256, 192), QImage::Format_RGB32);
         preview.fill(QColor::fromRgbF(colour[0] * .5f, colour[1] * .5f, colour[2] * .5f));
         return preview;
     };
@@ -186,14 +187,21 @@ int main(int argc, char **argv)
     editor.setAdjustment(QStringLiteral("brightness"), .5f);
     settle(100);
     if (!previewOf(b)) return failed(8, "the photo left does not cover the preview");
+    // Resting on B: the zoom gets the camera's full-size preview before the development ends.
+    if (!waitFor([&] { return editor.detailImageSource().contains("camera") && editor.detailRatio() == 4.0 &&
+                              editor.detailSize() == QSize(256, 192) && editor.detailTiles().isEmpty(); }, 2000))
+        return failed(8, "the camera's full-size preview serves the zoom");
+    if (provider.cameraDetailImage().size() != QSize(256, 192)) return failed(8, "the provider holds it");
     if (!waitFor(ready) || !shows("B") || editor.adjustmentValue("brightness") != 0)
         return failed(8, "B opens with its own settings");
+    if (editor.detailImageSource().contains("camera") || !provider.cameraDetailImage().isNull())
+        return failed(8, "the development replaces the camera's full-size preview, which is released");
 
     // Back to the photo left, which keeps its stars: C opens with the four given in passing.
     editor.loadImage(QUrl::fromLocalFile(c));
     if (!waitFor(ready) || !developedShows("C") || editor.imageRating() != 4) return failed(9, "C opens with its stars");
 
-    std::cout << "Editor culling: move and rate during a development, preview at once, development after a pause, "
-                 "stars kept for photos passed by\n";
+    std::cout << "Editor culling: move and rate during a development, preview at once, previews ahead, camera's "
+                 "full size for the zoom, development after a pause, stars kept for photos passed by\n";
     return 0;
 }
