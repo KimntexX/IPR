@@ -291,6 +291,7 @@ ApplicationWindow {
                 imageKey: (imageEditor.imageDetails.storage || "") + "/"
                           + (imageEditor.imageDetails.name || "")
                 hasImage: imageEditor.hasImage
+                cameraSource: imageEditor.hasImage && imageEditor.embeddedPreview ? imageEditor.imageSource : ""
                 textColor: uiPreferences.theme.text
                 panelColor: uiPreferences.theme.panel
                 visible: imageEditor.hasImage
