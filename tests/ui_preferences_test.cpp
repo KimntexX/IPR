@@ -1,11 +1,13 @@
 #include "UiPreferences.h"
 
 #include <QColor>
+#include <QDir>
 #include <QFile>
 #include <QGuiApplication>
 #include <QSettings>
 #include <QTemporaryDir>
 #include <QWindow>
+#include <QScopeGuard>
 #include <iostream>
 
 namespace {
@@ -20,6 +22,27 @@ int main(int argc, char **argv)
 {
     QGuiApplication app(argc, argv);
     QTemporaryDir directory;
+    // The portable file only where it can be saved (#96): a read-only one, as in a mounted
+    // AppImage, leaves the preferences in the user's folder.
+    {
+        const QString program = directory.filePath(QStringLiteral("program"));
+        const QString user = directory.filePath(QStringLiteral("user"));
+        const QString portable = program + QStringLiteral("/config/ipr-ui.ini");
+        if (!check(QDir().mkpath(program + QStringLiteral("/config")), "a program folder")) return 1;
+        if (!check(UiPreferences::preferencesPath(program, user) == QDir(user).filePath(QStringLiteral("ipr-ui.ini")),
+                   "without a portable file, the user's folder")) return 1;
+        QFile file(portable);
+        if (!check(file.open(QIODevice::WriteOnly) && file.write("[meta]\nschemaVersion=3\n") > 0, "a portable file")) return 1;
+        file.close();
+        if (!check(UiPreferences::preferencesPath(program, user) == portable, "a writable portable file is used")) return 1;
+        const QFileDevice::Permissions writable = file.permissions();
+        const auto restore = qScopeGuard([&] { QFile::setPermissions(portable, writable); });
+        if (!check(QFile::setPermissions(portable, QFileDevice::ReadOwner | QFileDevice::ReadUser |
+                                                       QFileDevice::ReadGroup | QFileDevice::ReadOther),
+                   "the portable file made read only")) return 1;
+        if (!check(UiPreferences::preferencesPath(program, user) == QDir(user).filePath(QStringLiteral("ipr-ui.ini")),
+                   "a read-only portable file leaves the preferences in the user's folder")) return 1;
+    }
     const QString path = directory.filePath(QStringLiteral("nested/ipr-ui.ini"));
     {
         UiPreferences preferences(path);

@@ -475,6 +475,28 @@ if(IPR_ENABLE_LIBRAW)
     )
 
     if(LIBRAW_INCLUDE_DIR AND LIBRAW_LIBRARY)
+        # The version the decoding was validated with (Windows, vcpkg). A package shipping
+        # another one decodes differently: Ubuntu's 0.21.2 reads wrong CR3 black levels (#96).
+        set(IPR_LIBRAW_VALIDATED_VERSION "0.22.3")
+        file(GLOB IPR_LIBRAW_VERSION_HEADER "${LIBRAW_INCLUDE_DIR}/libraw/libraw_version.h" "${LIBRAW_INCLUDE_DIR}/libraw_version.h")
+        set(IPR_LIBRAW_VERSION "unknown")
+        if(IPR_LIBRAW_VERSION_HEADER)
+            list(GET IPR_LIBRAW_VERSION_HEADER 0 IPR_LIBRAW_VERSION_HEADER)
+            file(STRINGS "${IPR_LIBRAW_VERSION_HEADER}" IPR_LIBRAW_VERSION_LINES
+                 REGEX "^#define LIBRAW_(MAJOR|MINOR|PATCH)_VERSION[ \t]+[0-9]+")
+            foreach(part MAJOR MINOR PATCH)
+                string(REGEX REPLACE ".*#define LIBRAW_${part}_VERSION[ \t]+([0-9]+).*" "\\1" IPR_LIBRAW_${part}
+                       "${IPR_LIBRAW_VERSION_LINES}")
+            endforeach()
+            set(IPR_LIBRAW_VERSION "${IPR_LIBRAW_MAJOR}.${IPR_LIBRAW_MINOR}.${IPR_LIBRAW_PATCH}")
+        endif()
+        if(NOT IPR_LIBRAW_VERSION STREQUAL IPR_LIBRAW_VALIDATED_VERSION)
+            if(IPR_DEPLOY_MODE STREQUAL "standalone" AND NOT APPLE)
+                message(FATAL_ERROR "LibRaw ${IPR_LIBRAW_VERSION} found, but a standalone package ships the validated "
+                                    "${IPR_LIBRAW_VALIDATED_VERSION}: on Linux, build it with scripts/build_libraw.py")
+            endif()
+            message(WARNING "LibRaw ${IPR_LIBRAW_VERSION} found; the decoding is validated with ${IPR_LIBRAW_VALIDATED_VERSION}")
+        endif()
         target_include_directories(iprEngine PUBLIC ${LIBRAW_INCLUDE_DIR})
         target_link_libraries(iprEngine PUBLIC ${LIBRAW_LIBRARY})
         target_compile_definitions(iprEngine PUBLIC IPR_WITH_LIBRAW=1)

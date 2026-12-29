@@ -69,11 +69,19 @@ def fetch_tool(name, cache, download=urllib.request.urlretrieve, wait=time.sleep
     return path
 
 
+PORTABLE_PREFERENCES = 'bin/config/ipr-ui.ini'
+
+
 def make_appdir(stage, appdir):
     """AppDir from a standalone stage (bin/appIPR, lib, plugins, qml, share)."""
     if not (Path(stage) / 'bin/appIPR').is_file():
         raise ValueError('The standalone stage has no bin/appIPR')
     shutil.copytree(stage, appdir, symlinks=True)
+    # The image is mounted read only: a portable preferences file beside the program would never
+    # be saved (#96). Without it, IPR keeps them in the user's configuration folder.
+    portable = Path(appdir) / PORTABLE_PREFERENCES
+    if portable.exists():
+        portable.unlink()
     apprun = Path(appdir) / 'AppRun'
     apprun.write_text(APPRUN, encoding='utf8', newline='\n')
     apprun.chmod(0o755)

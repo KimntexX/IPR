@@ -326,7 +326,7 @@ Item {
                     maximumValue: 45
                     increment: 0.1
                     adjustmentEnabled: root.editor.hasImage
-                    onValueEdited: root.sendValue("rotation", value)
+                    onValueEdited: (value) => root.sendValue("rotation", value)
                 }
                 AdjustmentControl {
                     helpText: qsTr("Ajuste la perspective verticale, par exemple pour redresser un bâtiment.")
@@ -338,7 +338,7 @@ Item {
                     minimumValue: -100
                     maximumValue: 100
                     adjustmentEnabled: root.editor.hasImage
-                    onValueEdited: root.sendValue("vertical", value)
+                    onValueEdited: (value) => root.sendValue("vertical", value)
                 }
                 AdjustmentControl {
                     helpText: qsTr("Ajuste la perspective horizontale pour redresser un sujet pris de côté.")
@@ -350,7 +350,7 @@ Item {
                     minimumValue: -100
                     maximumValue: 100
                     adjustmentEnabled: root.editor.hasImage
-                    onValueEdited: root.sendValue("horizontal", value)
+                    onValueEdited: (value) => root.sendValue("horizontal", value)
                 }
                 AdjustmentControl {
                     helpText: qsTr("Élargit ou resserre la photo pour ajuster les proportions.")
@@ -362,7 +362,7 @@ Item {
                     minimumValue: -100
                     maximumValue: 100
                     adjustmentEnabled: root.editor.hasImage
-                    onValueEdited: root.sendValue("aspect", value)
+                    onValueEdited: (value) => root.sendValue("aspect", value)
                 }
                 AdjustmentControl {
                     helpText: qsTr("Agrandit ou réduit la photo dans le cadre.")
@@ -375,7 +375,7 @@ Item {
                     maximumValue: 150
                     resetValue: 100
                     adjustmentEnabled: root.editor.hasImage
-                    onValueEdited: root.sendValue("scale", value)
+                    onValueEdited: (value) => root.sendValue("scale", value)
                 }
                 AdjustmentControl {
                     helpText: qsTr("Déplace la photo horizontalement dans le cadre.")
@@ -387,7 +387,7 @@ Item {
                     minimumValue: -100
                     maximumValue: 100
                     adjustmentEnabled: root.editor.hasImage
-                    onValueEdited: root.sendValue("offsetX", value)
+                    onValueEdited: (value) => root.sendValue("offsetX", value)
                 }
                 AdjustmentControl {
                     helpText: qsTr("Déplace la photo verticalement dans le cadre.")
@@ -399,7 +399,7 @@ Item {
                     minimumValue: -100
                     maximumValue: 100
                     adjustmentEnabled: root.editor.hasImage
-                    onValueEdited: root.sendValue("offsetY", value)
+                    onValueEdited: (value) => root.sendValue("offsetY", value)
                 }
                 PreferenceCheckBox {
                     HelpTip { text: qsTr("Garde les repères de la grille visibles pour aligner les lignes de la photo.") }

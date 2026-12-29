@@ -394,7 +394,7 @@ ColumnLayout {
         maximumValue: 100
         resetValue: 50
         adjustmentEnabled: root.editor.hasImage
-        onValueEdited: root.editor.setColorGradingBlending(Math.round(value))
+        onValueEdited: (value) => root.editor.setColorGradingBlending(Math.round(value))
     }
 
     AdjustmentControl {
@@ -406,7 +406,7 @@ ColumnLayout {
         minimumValue: -100
         maximumValue: 100
         adjustmentEnabled: root.editor.hasImage
-        onValueEdited: root.editor.setColorGradingBalance(Math.round(value))
+        onValueEdited: (value) => root.editor.setColorGradingBalance(Math.round(value))
     }
 
     Component.onCompleted: reload()
