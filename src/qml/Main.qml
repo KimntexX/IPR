@@ -41,6 +41,19 @@ ApplicationWindow {
         destinations.prepare(selection, Number(uiPreferences.value("export/quality")), target || "")
         driveExportDialog.open()
     }
+    // The pages of a carousel, already exported, to send to drive-photo.
+    function openDriveExportFiles(paths) {
+        if (!destinations || destinations.busy || destinations.configuring)
+            return
+        root.raise()
+        root.requestActivate()
+        if (destinations.accounts.length === 0) {
+            exportAccountsDialog.open()
+            return
+        }
+        destinations.prepareFiles(paths)
+        driveExportDialog.open()
+    }
 
     readonly property bool folderOpen: imageEditor.folder.toString().length > 0
     property bool automaticGettingStarted: Boolean(uiPreferences.value("layout/showGettingStarted"))
@@ -64,6 +77,8 @@ ApplicationWindow {
         onSendSelectionRequested: root.openDriveExport(true)
         onManageDrivesRequested: exportAccountsDialog.open()
         onManageSignaturesRequested: signatureDialog.open()
+        onNewCarouselRequested: carouselWindow.create([])
+        onOpenCarouselRequested: carouselWindow.openCarousel()
         hasPreviousImage: filmstripNavigation.previousName.length > 0
         hasNextImage: filmstripNavigation.nextName.length > 0
         onPreviousImageRequested: filmstripNavigation.navigate(-1)
@@ -87,6 +102,7 @@ ApplicationWindow {
         currentImageKey: canvas.imageKey
         onSendTargetRequested: (target) => root.openDriveExport(false, target)
         onSignatureRequested: (files) => signatureApplyDialog.openFor(files)
+        onCarouselRequested: (files) => carouselWindow.create(files)
         palette: root.palette
     }
 
@@ -111,6 +127,9 @@ ApplicationWindow {
 
             ActionMenuItem { action: fileActions.openImageAction }
             ActionMenuItem { action: fileActions.openFolderAction }
+            Basic.MenuSeparator { }
+            ActionMenuItem { action: fileActions.newCarouselAction }
+            ActionMenuItem { action: fileActions.openCarouselAction }
             Basic.MenuSeparator { }
             ActionMenuItem { action: fileActions.saveAction }
             ActionMenuItem { action: fileActions.exportAction }
@@ -272,6 +291,7 @@ ApplicationWindow {
                 imageKey: (imageEditor.imageDetails.storage || "") + "/"
                           + (imageEditor.imageDetails.name || "")
                 hasImage: imageEditor.hasImage
+                cameraSource: imageEditor.hasImage && imageEditor.embeddedPreview ? imageEditor.imageSource : ""
                 textColor: uiPreferences.theme.text
                 panelColor: uiPreferences.theme.panel
                 visible: imageEditor.hasImage
@@ -684,6 +704,14 @@ ApplicationWindow {
         palette: root.palette
     }
 
+    CarouselWindow {
+        id: carouselWindow
+        session: imageEditor.carousel
+        preferences: uiPreferences
+        editor: imageEditor
+        onSendRequested: (paths) => root.openDriveExportFiles(paths)
+    }
+
     DriveExportDialog {
         id: driveExportDialog
         objectName: "driveExportDialog"
@@ -702,6 +730,7 @@ ApplicationWindow {
         preferences: uiPreferences
         segmentation: typeof segmentationService !== "undefined" ? segmentationService : null
         lensService: typeof lensSources !== "undefined" ? lensSources : null
+        displayManager: typeof displayColor !== "undefined" ? displayColor : null
     }
 
     AboutDialog {

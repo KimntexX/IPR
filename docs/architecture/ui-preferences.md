@@ -150,7 +150,7 @@ conservation des dimensions normales. `uiPreferencesQmlTests` vérifie les
 sections, sélections, format/qualité, absence de modification des réglages photo,
 et le raccordement de la fenêtre principale à un INI temporaire.
 
-La [matrice](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/matrice-validation.md) distingue ces tests automatisés
+La [matrice](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/matrice-validation.md) distingue ces tests automatisés
 de la recette réelle Windows/DPI/multi-écrans. Les tests ne lisent et n’écrivent
 jamais les préférences personnelles de l’utilisateur.
 

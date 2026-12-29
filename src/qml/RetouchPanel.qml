@@ -28,6 +28,27 @@ Item {
         const side = geometry ? Math.max(geometry.canvasWidth || 0, geometry.canvasHeight || 0) : 0
         return side > 0 ? side : 1000
     }
+    // The size control shows the brush in pixels of the photo, without a binding (#96): its slider
+    // clamps a value outside its range (that of the previous photo, until the range follows) and
+    // signals each change of its value; written back, that clamp or rounding changed the brush and
+    // looped. Only a value other than the brush's own, within the range, is an edit; none while
+    // the panel is created, when the slider clamps its initial value.
+    property bool brushSizeShown: false
+    function showBrushSize() {
+        brushSizeControl.value = brushSize * 2 * photoLongSide
+        brushSizeShown = true
+    }
+    function editBrushSize(pixels) {
+        if (!brushSizeShown)
+            return
+        const shown = Math.min(brushSizeControl.maximumValue,
+                               Math.max(brushSizeControl.minimumValue, brushSize * 2 * photoLongSide))
+        if (Math.abs(pixels - shown) > 1e-6)
+            brushSize = pixels / (2 * photoLongSide)
+    }
+    onBrushSizeChanged: showBrushSize()
+    onPhotoLongSideChanged: showBrushSize()
+    Component.onCompleted: showBrushSize()
     property real brushFeather: 0.3
     property alias showZone: zoneCheck.checked
     property bool placingSource: false
@@ -401,7 +422,7 @@ Item {
                     increment: 0.1
                     value: root.current && root.current.objectMargin !== undefined ? root.current.objectMargin * 100 : 0.3
                     adjustmentEnabled: root.current !== null
-                    onValueEdited: if (!root.syncing) root.controls.setObjectMargin(root.selected, value / 100)
+                    onValueEdited: (value) => { if (!root.syncing) root.controls.setObjectMargin(root.selected, value / 100) }
                 }
                 SectionNote {
                     objectName: "retouchStep"
@@ -438,6 +459,7 @@ Item {
                     }
                 }
                 AdjustmentControl {
+                    id: brushSizeControl
                     helpText: qsTr("Ajuste le diamètre du pinceau de retouche, en pixels de la photo : jusqu’à 1 pixel pour les détails fins.")
                     objectName: "retouchBrushSize"
                     textColor: root.textColor
@@ -448,9 +470,10 @@ Item {
                     maximumValue: Math.max(2, Math.round(0.4 * root.photoLongSide))
                     resetValue: Math.max(1, Math.round(0.06 * root.photoLongSide))
                     increment: 1
-                    value: root.brushSize * 2 * root.photoLongSide
                     adjustmentEnabled: true
-                    onValueEdited: root.brushSize = value / (2 * root.photoLongSide)
+                    // Shown again once the slider has taken the range of a new photo.
+                    onMaximumValueChanged: Qt.callLater(root.showBrushSize)
+                    onValueEdited: (value) => root.editBrushSize(value)
                 }
                 AdjustmentControl {
                     helpText: qsTr("Adoucit le bord du prochain coup de pinceau pour fondre la retouche.")
@@ -463,7 +486,7 @@ Item {
                     resetValue: 30
                     value: root.brushFeather * 100
                     adjustmentEnabled: true
-                    onValueEdited: root.brushFeather = value / 100
+                    onValueEdited: (value) => root.brushFeather = value / 100
                 }
                 AdjustmentControl {
                     helpText: qsTr("Dose la retouche et la part de la photo d’origine visible dans la zone.")
@@ -476,7 +499,7 @@ Item {
                     maximumValue: 100
                     resetValue: 100
                     adjustmentEnabled: root.current !== null
-                    onValueEdited: if (!root.syncing) root.controls.setOpacity(root.selected, value / 100)
+                    onValueEdited: (value) => { if (!root.syncing) root.controls.setOpacity(root.selected, value / 100) }
                 }
                 PreferenceButton {
                     HelpTip { text: qsTr("Quitte l’outil actif et conserve la retouche.") }

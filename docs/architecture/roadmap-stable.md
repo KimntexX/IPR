@@ -13,6 +13,11 @@ livrés et validés en partie ([#43](https://github.com/KimntexX/IPR/issues/43),
 P8 sont dans `dev`, dont le dernier tag est `v0.9.211-beta` ; `main` n'a pas
 été promue de nouveau. P1 attend des photos (section 3).
 
+**v1 figée le 27 décembre 2026** au tag `v1.0.221` (`a81603c`), en attente
+des dernières vérifications de l'utilisateur avant sa publication. **Priorité 1
+après le déploiement de la v1.0.x : le dérush rapide**
+([#91](https://github.com/KimntexX/IPR/issues/91), section 9).
+
 La première stable avance **par petits lots**, dans l'ordre des priorités de
 la section 3. Elle ne porte que sur les boîtiers Canon que l'utilisateur
 possède et avec lesquels le logiciel fonctionne aujourd'hui : **EOS 60D
@@ -27,7 +32,7 @@ boîtiers, puis triés entre bloquant et confort (section 4).
 et 11, et des issues ouvertes. L'ordre des marques est une proposition.*
 
 [Feuille de route bêta](roadmap-beta.md) ·
-[Matrice de validation](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/matrice-validation.md) ·
+[Matrice de validation](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/matrice-validation.md) ·
 [Dépôt et versions publiées](https://github.com/KimntexX/IPR/releases)
 
 ## 1. État des lieux hors lots bêta
@@ -114,7 +119,7 @@ les met à jour pour ne garder que le confort (section 4).
   ajoutées aux paquets, matrice de validation et résumé de validation de la release à jour.
 - **P1 :** les blancs, les noirs et la courbe de `6V1A0032` diffèrent de la référence de 40 niveaux
   sur 65 535 au plus, et de 0 au 95e centile : l'écart est invisible. L'utilisateur les juge conformes
-  le 7 décembre ([réponses v002](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/p1-o6-revue-utilisateur-v002-20261207T122639Z.json)). Les deux piles du 60D seront jugées avec la
+  le 7 décembre ([réponses v002](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/raw/p1-o6-revue-utilisateur-v002-20261207T122639Z.json)). Les deux piles du 60D seront jugées avec la
   nouvelle rafale.
 
 **Au 10 décembre 2026.**
@@ -298,7 +303,7 @@ un Windows vierge, contrôle de l'anglais).
   GPS restent sur le poste. Le générateur local fonctionne hors ligne.
   Le catalogue IPR évolue après revue par un mainteneur.
 
-[Protocole bruit](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/protocols/protocole-bruit.md) ·
+[Protocole bruit](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/protocols/protocole-bruit.md) ·
 [Qualification](https://github.com/KimntexX/IPR/issues/34) ·
 [Contribution au catalogue](https://github.com/KimntexX/IPR/issues/35)
 
@@ -413,7 +418,13 @@ visible à 100 % sur les contours et les textures fines.
    le modèle comme option seulement si le gain visuel est confirmé et que
    les ressources le permettent. La netteté classique reste disponible.
 
-[Suivi de la netteté classique](https://github.com/KimntexX/IPR/issues/13)
+**Priorité faible** (décision du 27 décembre 2026). L'analyse détaillée, les
+données à préparer et les étapes, en commençant par une déconvolution
+classique mesurée sans entraînement, sont suivies dans
+[#92](https://github.com/KimntexX/IPR/issues/92).
+
+[Suivi de la netteté classique](https://github.com/KimntexX/IPR/issues/13) ·
+[U-Net de netteté](https://github.com/KimntexX/IPR/issues/92)
 
 ### Calendrier
 
@@ -444,6 +455,21 @@ et `X` les correctifs.
 
 ## 9. Évolutions proposées après la première stable
 
+- **Priorité 1 : dérush rapide** (décision du 27 décembre 2026,
+  [#91](https://github.com/KimntexX/IPR/issues/91)). Premier chantier dès que
+  la v1.0.x est déployée. Le rythme du tri suit aujourd'hui le développement
+  RAW : flèches et notes inactives pendant les ~4,5 s d'un premier
+  développement, préchargement d'une seule photo de chaque côté, netteté
+  invérifiable sur l'aperçu du boîtier.
+  - Garder la main pendant un développement : chaque déplacement affiche
+    l'aperçu intégré et annule le développement en cours, qui ne reprend
+    qu'après une courte pause sur la photo.
+  - Décoder d'avance les aperçus des photos suivantes, dans le sens du
+    défilement, et y précharger les développements.
+  - Vérifier la netteté au zoom 100 % sur le JPEG pleine taille intégré,
+    adoucir le passage de l'aperçu au rendu IPR, mesurer l'aperçu du 60D.
+  - Mesures avant et après sur les deux boîtiers, tests de la navigation
+    pendant un développement et de la libération des ressources.
 - **Notre propre modèle de détourage, à la place de SAM 2.1** (décision du
   20 décembre 2026, [#41](https://github.com/KimntexX/IPR/issues/41)). C'est une
   amélioration de la stable, livrée dans une `v1.Y`. Elle garde le contrat de

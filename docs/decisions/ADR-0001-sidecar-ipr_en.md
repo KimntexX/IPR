@@ -43,6 +43,6 @@ resolution and lens/lateral-chromatic-aberration switches. See the
 
 ## Validation and links
 
-- Remaining recipe: [validation matrix](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/matrice-validation.md).
+- Remaining recipe: [validation matrix](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/matrice-validation.md).
 - Design: [engine guide](../scholar/moteur-graphique-ipr.tex) and
-  [historical session report](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/reports/sessions/rapport-session-2026-10-02.md).
+  [historical session report](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/reports/sessions/rapport-session-2026-10-02.md).

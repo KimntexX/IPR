@@ -8,6 +8,8 @@
 #include "ToneRecovery.h"
 
 #include <QCoreApplication>
+#include <QFileInfo>
+#include <QImageReader>
 #include <QScopeGuard>
 
 namespace ImageLoading {
@@ -45,16 +47,11 @@ Result sharedCopy(const Result &loaded)
     return copy;
 }
 
-Result fromDisk(const QString &fileName, bool automaticWhiteBalance, const RawDecoder::Options &rawOptions)
+Result fromDisk(const QString &fileName, const RawDecoder::Options &rawOptions)
 {
     auto options = rawOptions;
-    options.automaticWhiteBalance = automaticWhiteBalance;
     NeuralDevelopment::bindCancellation(options);
     Result result;
-    if (options.cfaStageFactory && automaticWhiteBalance) {
-        result.error = QCoreApplication::translate("ImageLoading", "Choisissez la balance des blancs du boîtier pour utiliser le débruitage IA.");
-        return result;
-    }
     static_cast<ImageImport::Result &>(result) = ImageImport::load(fileName, options);
     if (const auto *factory = options.cfaStageFactory.target<NeuralDevelopment::Factory>()) {
         result.neuralApplied = factory->report && factory->report->called && factory->report->applied;
@@ -132,7 +129,7 @@ Result load(Request request, ImageCacheController &controller)
             attachToneStatistics(loaded.image, loaded.editProxy);
         }
     } else {
-        loaded = fromDisk(request.fileName, request.automaticWhiteBalance, request.options);
+        loaded = fromDisk(request.fileName, request.options);
     }
     loaded.memoryPressure = admission.underPressure;
     return loaded;
@@ -142,9 +139,8 @@ Result prefetch(const QString &file, const ImageCacheController::CancelToken &ca
                 ImageCacheController &controller, const std::shared_ptr<Result> &transfer)
 {
     Result result;
-    bool automaticWB = false;
     QString key;
-    auto options = RawSelection::optionsForFile(file, &automaticWB, &key);
+    auto options = RawSelection::optionsForFile(file, &key);
     if (cancel->load() || key.isEmpty()) return result;
     const auto peak = SystemMemory::estimateDecodePeak(file);
     // Do not spend CPU on an image unlikely to fit the retention cap.
@@ -168,14 +164,14 @@ Result prefetch(const QString &file, const ImageCacheController::CancelToken &ca
     if (cancel->load()) return result;
     options.cancellationRequested = [cancel] { return cancel->load(); };
     options.retainedDcpSource = std::make_shared<RawDecoder::DcpSource>();
-    result = fromDisk(file, automaticWB, options);
+    result = fromDisk(file, options);
     if (cancel->load()) return Result{};
     result.cacheKey = key;
     *transfer = sharedCopy(result);
     return result;
 }
 
-Result withoutNetwork(const QString &fileName, bool automaticWhiteBalance, const RawDecoder::Options &options,
+Result withoutNetwork(const QString &fileName, const RawDecoder::Options &options,
                       const QString &cacheKey, const ImageCacheController::CancelToken &cancel,
                       ImageCacheController &controller)
 {
@@ -198,11 +194,26 @@ Result withoutNetwork(const QString &fileName, bool automaticWhiteBalance, const
         before.error = admission.error;
         return before;
     }
-    Result loaded = fromDisk(fileName, automaticWhiteBalance, options);
+    Result loaded = fromDisk(fileName, options);
     before.error = loaded.error;
     // Only the proxy is kept: the full master is released here.
     before.editProxy = loaded.editProxy.isNull() ? std::move(loaded.image) : std::move(loaded.editProxy);
     return before;
+}
+
+QImage quickPreview(const QString &fileName, const QSize &bound)
+{
+    if (RawDecoder::supportedExtensions().contains(QFileInfo(fileName).suffix().toLower()))
+        return RawDecoder::decodeEmbeddedThumbnail(fileName, bound);
+    QImageReader reader(fileName);
+    reader.setAutoTransform(true);
+    const QSize size = reader.size();
+    if (bound.isValid() && size.isValid() && (size.width() > bound.width() || size.height() > bound.height())) {
+        // The stored orientation: a quarter turn swaps the bound it must fit.
+        const bool turned = reader.transformation().testFlag(QImageIOHandler::TransformationRotate90);
+        reader.setScaledSize(size.scaled(turned ? bound.transposed() : bound, Qt::KeepAspectRatio));
+    }
+    return reader.read();
 }
 
 } // namespace ImageLoading

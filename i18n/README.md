@@ -29,7 +29,7 @@ et les nombres déjà écrits gardent leur langue jusqu'à leur prochaine mise �
   l'utilisateur lit une phrase traduite, le détail part dans le journal.
 - Les nombres suivent la langue : `Number(x).toLocaleString(Qt.locale(), "f", n)` en QML.
 
-[test_translatable_texts.py](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/tests/test_translatable_texts.py) refuse un texte français hors
+[test_translatable_texts.py](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/tests/test_translatable_texts.py) refuse un texte français hors
 de ces appels et un pluriel français incomplet. Il vérifie aussi que chaque texte
 anglais est traduit, avec ses variables et ses deux formes s'il s'agit d'un pluriel.
 

@@ -94,7 +94,7 @@ Les mesures sont possibles parce que le signal attendu est physique :
 
 ## 7. Ce qu'il me faut de l'utilisateur
 
-Les prises sont détaillées depuis le 5 décembre 2026 dans le [protocole de la fusion HDR](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/protocols/protocole-hdr.md).
+Les prises sont détaillées depuis le 5 décembre 2026 dans le [protocole de la fusion HDR](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/protocols/protocole-hdr.md).
 
 Une recherche sur les EXIF des CR2 de `Pictures\RAW` ne trouve aucun bracketing : au moins trois vues en moins de
 trois secondes, même ouverture et même ISO, deux stops d'écart. Les CR3 et les autres dossiers n'ont pas été lus.
@@ -220,7 +220,7 @@ différentes selon la rangée ; à rangée égale, l'écart dépend encore de la
 non-linéarité d'IPR ; aucune fusion ne peut la corriger sans modèle du scintillement. Pour les séries de
 validation : lumière du jour seule, ou poses de 1/50 s et plus longues.
 
-**Audit des sept séries** ([`tests/hdr_audit.cpp`](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/tests/hdr_audit.cpp), outil manuel `iprHdrAudit`).
+**Audit des sept séries** ([`tests/hdr_audit.cpp`](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/tests/hdr_audit.cpp), outil manuel `iprHdrAudit`).
 Chaque série est décodée comme dans l'application puis fusionnée par `HdrJob`, la vue du pas médian en
 référence, une fois avec le rejet des fantômes et une fois en gardant toutes les vues. Les 14 preuves sont
 `docs/validation/raw/b9-hdr-audit-v001-60d-*-20261117T*.json`. Elles ont été mesurées avec l'outil avant son

@@ -84,7 +84,7 @@ Les commits propres à la branche distante `dev` doivent aussi être conservés.
 
 Règle précisée le 2 novembre 2026 : le projet est en bêta, sur décision de
 l'utilisateur, avec des limites connues suivies par la
-[matrice de validation](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/matrice-validation.md) et les issues
+[matrice de validation](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/matrice-validation.md) et les issues
 ([bilan du passage](socle-edition-b0.md#b05--passage-en-bêta-2-novembre-2026)).
 Les fusions validées dans `dev` sont identifiées par `v0.Y.X-beta`.
 

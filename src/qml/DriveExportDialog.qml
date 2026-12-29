@@ -29,7 +29,7 @@ Basic.Dialog {
 
     function thumbnailFor(photo) {
         if (!editor) return ""
-        if (photo.url && photo.url.toString().length > 0) return editor.thumbnailSource(photo.url)
+        if (photo.url && photo.url.toString().length > 0) return editor.thumbnailSource(photo.url, editor.displayRevision)
         return photos.length === 1 && editor.hasImage ? editor.imageSource : ""
     }
     function selectAllFolders(selected) {

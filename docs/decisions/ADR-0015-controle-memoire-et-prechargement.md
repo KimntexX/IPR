@@ -6,7 +6,7 @@ Date : 17 octobre 2026. Statut : accepté par l’utilisateur, intégration loca
 
 ## Contexte
 
-La [mesure d’ouverture](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/analyses/analyse-performance-ouverture.md)
+La [mesure d’ouverture](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/analyses/analyse-performance-ouverture.md)
 identifie des entrées de 937–944 Mio, incompatibles avec l’ancien budget fixe
 de l’éditeur à 256 Mio. Le témoin à 3 Gio accélère les retours, mais imposer
 ce budget sans connaître la pression mémoire serait dangereux.

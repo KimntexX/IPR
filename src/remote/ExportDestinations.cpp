@@ -472,12 +472,10 @@ QVariantList ExportDestinations::photos() const
     return rows;
 }
 
-void ExportDestinations::prepare(bool selection, int quality, const QUrl &target)
+void ExportDestinations::reset(int quality)
 {
-    if (m_busy || m_configuring)
-        return;
-    m_exportFromFiles = selection || !target.isEmpty();
     m_quality = std::clamp(quality, 1, 100);
+    m_prerendered = false;
     m_files.clear();
     m_photoNames.clear();
     m_failures.clear();
@@ -492,6 +490,14 @@ void ExportDestinations::prepare(bool selection, int quality, const QUrl &target
     m_sent = 0;
     m_progress = -1;
     m_finished = false;
+}
+
+void ExportDestinations::prepare(bool selection, int quality, const QUrl &target)
+{
+    if (m_busy || m_configuring)
+        return;
+    reset(quality);
+    m_exportFromFiles = selection || !target.isEmpty();
     if (selection) {
         for (const auto &url : m_editor.selectedImageUrls()) {
             const auto path = QUrl(url).toLocalFile();
@@ -506,6 +512,25 @@ void ExportDestinations::prepare(bool selection, int quality, const QUrl &target
         if (!name.isEmpty())
             m_files.append(name);
     }
+    choosePhotos();
+}
+
+void ExportDestinations::prepareFiles(const QStringList &jpegs)
+{
+    if (m_busy || m_configuring)
+        return;
+    reset(100);
+    m_prerendered = true;
+    m_exportFromFiles = true; // the list shows the pages themselves
+    for (const auto &path : jpegs) {
+        if (QFileInfo(path).isFile())
+            m_files.append(path);
+    }
+    choosePhotos();
+}
+
+void ExportDestinations::choosePhotos()
+{
     for (const auto &path : std::as_const(m_files))
         m_photoNames.append(QFileInfo(path).fileName());
     emit photosChanged();
@@ -588,6 +613,13 @@ void ExportDestinations::exportNext()
     }
     const auto file = m_files.at(m_photoIndex);
     m_photo = m_photoNames.at(m_photoIndex);
+    if (m_prerendered) {
+        // Already rendered JPEG files (the pages of a carousel): sent as they are.
+        m_directory.reset();
+        m_exportPath = file;
+        sendToNextFolder();
+        return;
+    }
     m_rendering = true;
     m_progress = -1;
     emit changed();

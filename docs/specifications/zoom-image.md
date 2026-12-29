@@ -49,8 +49,8 @@ de netteté ou de courbe provenant de l'IHM ou d'un sidecar n'y est appliqué.
 depuis un sidecar.
 
 L'origine reste fixe pendant les changements de réglages. Un nouveau
-décodage, notamment le changement de balance des blancs automatique qui
-recharge actuellement les RAW, remplace la référence par cette nouvelle
+décodage, notamment un changement de développement RAW qui
+recharge le fichier, remplace la référence par cette nouvelle
 source décodée. Cette comparaison ne permet donc pas d'isoler ce changement
 de décodage. Le mode et la séparation sont conservés pendant les rendus
 usuels, et réinitialisés au changement de photo ou à la libération de la
@@ -185,7 +185,7 @@ rafraîchissement du rendu afin de ne pas effacer le cadrage transitoirement.
 
 ## Validation
 
-La cible [imageViewportQmlTests](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/tests/image_viewport_qml_test.cpp)
+La cible [imageViewportQmlTests](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/tests/image_viewport_qml_test.cpp)
 exerce des événements réels de clic, glisser, molette et clavier sur une
 image synthétique. Elle vérifie également les boutons, bornes de zoom et
 de déplacement, les marges vides, le redimensionnement, la conservation sur

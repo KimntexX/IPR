@@ -153,10 +153,14 @@ Une photo déjà retouchée avec l'étalonnage d'IPR prend celui de l'IPR en cou
 (`RawSelection::useCurrentCalibration`) ; un étalonnage choisi par l'utilisateur reste le sien.
 
 **0.22.2 → 0.22.3.** 3 148 fichiers distincts lus (60D, R6 Mark III, R7) et 263 développés : aucune valeur ne diffère
-([lecture](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/libraw-0223-parity-v001-20261204T225500Z.json)). 64 photos développées avec l'étalonnage :
-aucun écart ([étalonnage](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/libraw-0223-calibrated-parity-v001-20261204T230500Z.json)). 22 fichiers,
+([lecture](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/raw/libraw-0223-parity-v001-20261204T225500Z.json)). 64 photos développées avec l'étalonnage :
+aucun écart ([étalonnage](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/raw/libraw-0223-calibrated-parity-v001-20261204T230500Z.json)). 22 fichiers,
 18 DNG et 4 CR2, sont refusés par les deux. Cette version corrige la lecture de CR3 abîmés et la faille CVE-2026-111272 (Nikon).
-Linux et macOS prennent la LibRaw de leur système, sans cette garantie.
+macOS prend la LibRaw de Homebrew, sans cette garantie. Depuis le 28 décembre 2026 (#96), Linux construit la même
+0.22.3 : Ubuntu 24.04 fournit la 0.21.2, qui lit mal le noir de certains CR3 du R6 Mark III. La CI la compile une fois
+avec `scripts/build_libraw.py` (archive épinglée par SHA-256, options de vcpkg : lcms et zlib, sans OpenMP ni codec
+JPEG), garde le résultat en cache et la passe au build ; le Flatpak construit la même archive. Le CMake refuse un
+paquet autonome non Apple avec une autre version.
 
 ## Traductions — 3 décembre 2026
 
@@ -225,6 +229,12 @@ vérifiée et la démarre dans des conteneurs vierges Fedora, Debian, Ubuntu et
 Arch, puis construit le Flatpak sur le runtime KDE, l'installe et le démarre.
 Ce sont des démarrages sans écran : l'essai sur un vrai bureau de chaque
 famille reste suivi dans [#88](https://github.com/KimntexX/IPR/issues/88).
+
+L'image d'une AppImage est montée en lecture seule : elle n'emporte pas
+`bin/config/ipr-ui.ini`, et IPR garde alors ses préférences dans le dossier de
+configuration de l'utilisateur, comme après l'installateur Windows. Un fichier
+portable présent mais non modifiable (dossier ou fichier en lecture seule) est
+écarté de la même façon (#96).
 
 Depuis le 11 décembre 2026, la release publie aussi le Flatpak. Le job
 `flatpak` de `release.yml` construit le commit de `dev` attesté dans le
@@ -381,7 +391,7 @@ effectuent bien la validation complète avant intégration, même pour des docs.
 Validation locale du premier patch de sélection : compilation Windows réussie, **18 CTest et
 163 tests Python réussis**, plus vérification réelle d'une compilation/exécution
 ciblée limitée à `toneRecoveryTests`. Le code testé est `b434628` ; la
-[mémoire JSON](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/validation-ci-scope-v001-20261011T193330Z.json)
+[mémoire JSON](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/raw/validation-ci-scope-v001-20261011T193330Z.json)
 consigne les versions et limites. Ce premier patch a ensuite été publié et sa
 [CI GitHub a réussi](https://github.com/KimntexX/IPR/actions/runs/38219071933).
 La correction de packaging décrite ci-dessous nécessite une nouvelle validation.
@@ -456,7 +466,7 @@ Validation locale du correctif : **18 CTest et 173 tests Python réussis**,
 Windows système et standalone déployés puis démarrés hors dépôt, sans créer
 d'archive téléchargeable. Les dix tests de régression livraison contrôlent
 notamment branches/SHA/CI, chemins DLL absolus et refus des dépendances macOS
-externes. La [mémoire JSON](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/livraison/audit-packaging-v001-20261012T084907Z.json)
+externes. La [mémoire JSON](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/raw/livraison/audit-packaging-v001-20261012T084907Z.json)
 consigne les limites. Source `9502dc8`, pas de changement du rendu photographique.
 Les jobs GitHub seront lancés par le push ; à la demande de l'utilisateur,
 leurs résultats ne sont pas attendus avant le compte rendu de cette action.
@@ -499,7 +509,7 @@ consigné dans l'inventaire des licences. Il ne constitue pas un audit juridique
 
 ## Validation locale du 11 octobre 2026
 
-Mémoire : [validation-ci-cd-20261011.json](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/validation-ci-cd-20261011.json).
+Mémoire : [validation-ci-cd-20261011.json](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/raw/validation-ci-cd-20261011.json).
 Windows MSVC/Qt 6.11.2 : 18 CTest réussis, 113 tests Python réussis ; archives
 standalone et système produites, smoke tests réussis. Linux Ubuntu 24.04 sous
 WSL/Qt 6.4.2 : mêmes 18 CTest et 113 tests Python réussis ; archive système et

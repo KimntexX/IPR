@@ -38,9 +38,11 @@ Basic.Dialog {
     palette.buttonText: preferences.theme.text
     palette.base: Qt.darker(preferences.theme.panel, 1.10)
     palette.button: Qt.darker(preferences.theme.panel, 1.10)
-    palette.mid: Qt.tint(preferences.theme.panel, Qt.rgba(
+    // One colour for both roles: the highlight read from the palette it is part of looped (#96).
+    readonly property color midColor: Qt.tint(preferences.theme.panel, Qt.rgba(
         preferences.theme.text.r, preferences.theme.text.g, preferences.theme.text.b, 0.25))
-    palette.highlight: palette.mid
+    palette.mid: midColor
+    palette.highlight: midColor
     palette.highlightedText: preferences.theme.text
     font.pointSize: 12
     background: Rectangle {

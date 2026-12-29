@@ -77,23 +77,6 @@ ColumnLayout {
             preferences: root.preferences
         }
     }
-    BackendCheckBox {
-        HelpTip { text: qsTr("Estime la balance des blancs à partir de la photo au lieu des réglages de prise de vue.") }
-        objectName: "rawAutomaticWhiteBalanceToggle"
-        text: qsTr("Balance des blancs automatique")
-        Layout.fillWidth: true
-        Layout.minimumWidth: 0
-        backendChecked: root.editor.automaticWhiteBalance
-        enabled: root.editor.rawImage && !root.editor.busy
-        onChangeRequested: (checked) => root.editor.setAutomaticWhiteBalance(checked)
-        textColor: root.textColor
-        contentItem: Text {
-            text: parent.text
-            color: root.textColor
-            wrapMode: Text.WordWrap
-            leftPadding: parent.indicator.width + parent.spacing
-        }
-    }
     Label {
         objectName: "rawDevelopmentStatusLabel"
         // Transient progress belongs to the image overlay. Replacing this

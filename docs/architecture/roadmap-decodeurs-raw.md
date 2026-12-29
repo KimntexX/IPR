@@ -31,7 +31,7 @@ Dans le code courant, les Bayer Canon éligibles passent par `RawDevelopment`
 et RCD/médiane en flottants ; les autres chemins gardent le repli LibRaw.
 La ligne AHD/sortie16bits du tableau est historique, pas la sortie actuelle
 du décodeur. Les paliers futurs doivent repartir du
-[bilan RAW](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/analyses/analyse-developpement-raw.md), sans redéfaire
+[bilan RAW](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/analyses/analyse-developpement-raw.md), sans redéfaire
 la séparation déjà intégrée.
 
 | Étape | Réalisée par | Remplacement |

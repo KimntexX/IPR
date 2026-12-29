@@ -156,7 +156,7 @@ et du décodeur, contrat d'entrées et de sorties) et installé sous
 vérifiées au premier usage, hors du fil de l'interface. Le modèle de la bêta
 est `sam21-tiny-ipr-2718-step8192` (SAM 2.1 tiny, têtes adaptées par Codex,
 graine 2718, 8 192 pas ;
-[preuve](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/b5-beta-adapted-sam-onnx-v001-20261128T094133Z.json)).
+[preuve](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/raw/b5-beta-adapted-sam-onnx-v001-20261128T094133Z.json)).
 À la construction, `-DIPR_SEGMENTATION_MODEL_DIR=<dossier>` (fichiers
 `encoder.onnx` et `decoder.onnx`) vérifie les empreintes du manifeste et copie le
 modèle sous son identifiant, à côté de l'exécutable et dans l'installation. Un

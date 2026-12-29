@@ -16,6 +16,8 @@ AppMenu {
     signal sendTargetRequested(url target)
     // The photos a signature command acts on: the selection, otherwise the photo of this menu.
     signal signatureRequested(var files)
+    // The photos of a new carousel: the selection, otherwise the photo of this menu.
+    signal carouselRequested(var files)
     readonly property int selectionCount: editor.selectedImageCount
     readonly property var signatureTargets: selectionCount > 0 ? editor.selectedImageUrls
                                             : (targetKey.length > 0 ? [targetKey] : [])
@@ -106,6 +108,15 @@ AppMenu {
         helpText: qsTr("Exporte ces photos sans signature, même quand chaque export est signé automatiquement.")
         enabled: root.signatureAvailable
         onTriggered: root.editor.removeSignature(root.signatureTargets)
+    }
+    Basic.MenuSeparator { }
+    ActionMenuItem {
+        objectName: "contextCreateCarousel"
+        text: root.selectionCount > 0 ? qsTr("Créer un carrousel avec la sélection (%1)…").arg(root.selectionCount)
+                                      : qsTr("Créer un carrousel…")
+        helpText: qsTr("Compose un carrousel Instagram ou TikTok avec ces photos, une par page, dans une fenêtre à part.")
+        enabled: root.signatureTargets.length > 0 && !root.actions.blocked
+        onTriggered: root.carouselRequested(root.signatureTargets)
     }
     Basic.MenuSeparator { }
     ActionMenuItem {

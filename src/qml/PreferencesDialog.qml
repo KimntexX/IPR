@@ -10,6 +10,7 @@ Basic.Dialog {
     // Object detection service (B5); null when the host provides none.
     property var segmentation: null
     property var lensService: null
+    property var displayManager: null
     title: qsTr("Préférences")
     anchors.centerIn: Overlay.overlay
     width: Math.min(parent ? parent.width - 40 : 680, 680)
@@ -130,6 +131,10 @@ Basic.Dialog {
                 helpText: qsTr("Configure les options de développement RAW et autorise les outils IA.")
             }
             PreferenceTab {
+                text: qsTr("Écran")
+                helpText: qsTr("Montre le profil couleur de chaque écran et celui que suit l’aperçu.")
+            }
+            PreferenceTab {
                 text: qsTr("Objectifs")
                 helpText: qsTr("Choisit d’où viennent les corrections des objectifs et installe les bases qui manquent.")
             }
@@ -184,6 +189,15 @@ Basic.Dialog {
                     preferences: root.preferences
                     editor: root.editor
                     segmentation: root.segmentation
+                }
+            }
+            PreferenceScrollView {
+                id: displayScroll
+                objectName: "displayPreferencesPage"
+                DisplayPreferencesPane {
+                    width: displayScroll.availableWidth
+                    preferences: root.preferences
+                    display: root.displayManager
                 }
             }
             PreferenceScrollView {

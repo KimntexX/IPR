@@ -149,7 +149,7 @@ pression.
 | IHM-CONN-008 | En attente moteur | Duplication physique source et réglages ; `Ctrl+D` désactivé |
 | IHM-CONN-009 | Raccordé, tests portables réussis | Qualification réelle des alias `/var` et `/private/var` sur macOS |
 | IHM-CONN-010 | Raccordé, tests réussis (23 octobre 2026) | Revue visuelle des pistes du mélangeur : `ImageEditor::colorMixerTrackColor(bande, composante, valeur)` renvoie la couleur atteinte par le modèle Lightroom (`ColorMixer::trackColour`), échantillonnée à −100, −50, 0, +50, +100 |
-| IHM-CONN-011 | Raccordé (28 octobre 2026, `patch_point_color`) | Couleur du point (`PointColorModule`). Moteur `PointColor` calé sur des exports Lightroom dans le TSV du ProPhoto linéaire ([analyse](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/analyses/analyse-couleur-point.md)) ; points portés par la recette, le `.ipr` (version 9), la clé de l'étape perceptuelle du cache d'aperçu et le serveur de rendu. Commandes `ImageEditor` : `pointColors`, `addPointColorAt(x, y)` (couleur vue par l'étape, lue sur la sortie des tons gardée par le cache, `RenderStageCache::peek`), `setPointColorValue`, `removePointColor`. Pipette : mode `picking` de `ImageViewport` (clic placé en [0, 1] de l'image, Échap annule), relié par `Main` à `Setting.pointColorPicking`. Visualisation des plages : `pointColorOverlay` (point sélectionné), aperçu seulement, couleur selon le poids du point (`PerceptualColour::pointWeights`), gris ailleurs (`ColorAdjustments::showWeights`) ; jamais enregistrée ni exportée |
+| IHM-CONN-011 | Raccordé (28 octobre 2026, `patch_point_color`) | Couleur du point (`PointColorModule`). Moteur `PointColor` calé sur des exports Lightroom dans le TSV du ProPhoto linéaire ([analyse](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/analyses/analyse-couleur-point.md)) ; points portés par la recette, le `.ipr` (version 9), la clé de l'étape perceptuelle du cache d'aperçu et le serveur de rendu. Commandes `ImageEditor` : `pointColors`, `addPointColorAt(x, y)` (couleur vue par l'étape, lue sur la sortie des tons gardée par le cache, `RenderStageCache::peek`), `setPointColorValue`, `removePointColor`. Pipette : mode `picking` de `ImageViewport` (clic placé en [0, 1] de l'image, Échap annule), relié par `Main` à `Setting.pointColorPicking`. Visualisation des plages : `pointColorOverlay` (point sélectionné), aperçu seulement, couleur selon le poids du point (`PerceptualColour::pointWeights`), gris ailleurs (`ColorAdjustments::showWeights`) ; jamais enregistrée ni exportée |
 
 Les mémos au survol prolongé restent **reportés à la bêta**. Le livre utilisateur
 français est créé et décrit déjà les commandes disponibles ; il n'est plus
@@ -801,6 +801,9 @@ cinq plages et état des indicateurs d’extrémité ; aucune modification moteu
 La balance des blancs automatique est proposée une seule fois, dans
 Développement RAW / Profil. Le doublon et son rappel de synchronisation sont
 retirés du groupe Couleur ; température et nuance manuelles restent présentes.
+Mise à jour du 29 décembre 2026 : cette case (balance de LibRaw au décodage) est
+retirée ; le bouton Auto du groupe Couleur estime la balance une fois et l'écrit
+dans les curseurs de température et de nuance.
 
 Les boutons d’ouverture, d’export, de réinitialisation (globale, paramètres,
 courbes), de navigation, de zoom/comparaison et de sélection du ruban utilisent

@@ -73,6 +73,10 @@ BatchResult exportFiles(Tasks::Context &context, const QStringList &files, const
 BatchResult applyToFiles(const QStringList &files, const Settings &settings, bool asShot,
                          const QHash<QString, UserImageMetadata> &annotations);
 
+// Writes the stars, colour label and flag into the file's sidecar, its settings untouched. A photo
+// without sidecar gets one at its as-shot temperature, as it would open. False when writing fails.
+bool annotateFile(const QString &fileName, const UserImageMetadata &metadata);
+
 // Writes the signature mark into each file's sidecar, its other settings untouched. A photo
 // without sidecar gets one at its as-shot temperature, as it would open.
 BatchResult markFiles(const QStringList &files, const PhotoSignature::Mark &mark,

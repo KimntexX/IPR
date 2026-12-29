@@ -27,6 +27,7 @@ and [beta roadmap](../architecture/roadmap-beta.md).
 - [English LaTeX root](latex/ipr-livre-utilisateur_en.tex).
 - [Chapters by family](latex/chapters/).
 - [Sending photos to drive-photo](envoi-drive-photo_en.md).
+- [Composing an Instagram or TikTok carousel](carrousel_en.md).
 - Build from the worktree root:
   `powershell -ExecutionPolicy Bypass -File docs/user/latex/compile.ps1`.
   This builds both languages; use `-Language fr` or `en` for one.
@@ -65,7 +66,7 @@ Extended-hover tooltips are reserved for beta.
 
 An exposed function is not a function validated on every camera. Limits and
 connections remain tracked in [UI follow-up](../architecture/suivi-raccordements-ihm.md)
-and the [validation matrix](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/matrice-validation.md).
+and the [validation matrix](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/matrice-validation.md).
 Update the relevant chapter and keyboard appendix with every user-facing
 change. Do not invent shortcuts from other applications.
 

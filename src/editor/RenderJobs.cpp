@@ -66,18 +66,18 @@ RenderChain::Preview preview(const PreviewRequest &request, ImageCacheController
     const auto release = qScopeGuard([&] { controller.release(admission.reservation); });
     auto result = RenderChain::preview(*request.source, request.settings, request.includeOriginal, request.pixelScale,
                                        &stages, request.pointColorOverlay, request.maskOverlay, request.wholeCanvas,
-                                       request.retouchOverlay, request.original.get());
+                                       request.retouchOverlay, request.original.get(), request.display.get());
     return request.fastGeometry ? RenderChain::displaySized(std::move(result), request.displaySize) : result;
 }
 
 RenderChain::Preview detail(const ColorPipeline::WorkingImage &source, const Settings &settings,
-                            ImageCacheController &controller)
+                            ImageCacheController &controller, const DisplayColor::Profile *display)
 {
     const auto admission = controller.acquire({}, processingPeak(source), false).takeResult();
     if (!admission.reservation) { RenderChain::Preview result; result.error = admission.error; return result; }
     const auto release = qScopeGuard([&] { controller.release(admission.reservation); });
     // The export's render: full resolution, no stage cache, no overlay.
-    return RenderChain::preview(source, settings, false, 1.0);
+    return RenderChain::preview(source, settings, false, 1.0, nullptr, -1, -1, false, -1, nullptr, display);
 }
 
 ipr::Recti detailCrop(const Geometry::Settings &geometry, ipr::Size sourceSize)
@@ -87,7 +87,7 @@ ipr::Recti detailCrop(const Geometry::Settings &geometry, ipr::Size sourceSize)
 }
 
 Tile tile(const ColorPipeline::WorkingImage &source, const Settings &settings, const ipr::Recti &region,
-          const std::optional<RenderChain::WholeMeasures> &measures)
+          const std::optional<RenderChain::WholeMeasures> &measures, const DisplayColor::Profile *display)
 {
     Tile result;
     RenderChain::WholeMeasures used;
@@ -102,14 +102,15 @@ Tile tile(const ColorPipeline::WorkingImage &source, const Settings &settings, c
     const ColorPipeline::WorkingImage part = RenderChain::workingRegion(source, settings, region, used);
     QString error;
     if (!part.isNull())
-        result.image = ColorPipeline::toSrgb(part, ColorPipeline::OutputFormat::Preview8Bit, &error);
+        result.image = ColorPipeline::toDisplay(part, display, &error);
     if (result.image.isNull())
         result.error = error.isEmpty() ? QCoreApplication::translate("RenderJobs", "rendu de la tuile impossible") : error;
     return result;
 }
 
 Tile originalTile(const ColorPipeline::WorkingImage &source, const Geometry::Settings &geometry,
-                  const ipr::Recti &region, const std::optional<std::vector<float>> &floor)
+                  const ipr::Recti &region, const std::optional<std::vector<float>> &floor,
+                  const DisplayColor::Profile *display)
 {
     Tile result;
     std::vector<float> used;
@@ -122,7 +123,7 @@ Tile originalTile(const ColorPipeline::WorkingImage &source, const Geometry::Set
     const ColorPipeline::WorkingImage part = RenderChain::originalRegion(source, geometry, region, used);
     QString error;
     if (!part.isNull())
-        result.image = ColorPipeline::toSrgb(part, ColorPipeline::OutputFormat::Preview8Bit, &error);
+        result.image = ColorPipeline::toDisplay(part, display, &error);
     if (result.image.isNull())
         result.error = error.isEmpty() ? QCoreApplication::translate("RenderJobs", "rendu de la tuile impossible") : error;
     return result;

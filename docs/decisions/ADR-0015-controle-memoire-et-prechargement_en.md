@@ -7,7 +7,7 @@ Date: 17 October 2026. Status: user-approved, locally integrated.
 
 ## Context
 
-[Opening measurements](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/analyses/analyse-performance-ouverture.md)
+[Opening measurements](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/analyses/analyse-performance-ouverture.md)
 find 937–944 MiB entries, incompatible with the old fixed 256 MiB editor
 budget. A 3 GiB control speeds returns, but forcing that budget without
 memory-pressure knowledge would be unsafe.

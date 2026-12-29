@@ -15,6 +15,11 @@ and B9 (HDR merging) have shipped with partial validation ([#43](https://github.
 are now in `dev`, whose latest tag is `v0.9.211-beta`. No new promotion to
 `main` has taken place. P1 is waiting for photographs (section 3).
 
+**v1 frozen on December 27, 2026** at tag `v1.0.221` (`a81603c`), pending the
+user's last checks before its publication. **Priority 1 once v1.0.x is
+deployed: fast culling** ([#91](https://github.com/KimntexX/IPR/issues/91),
+section 9).
+
 The first stable release proceeds **in small batches**, in the order set
 out in Section 3. It covers the Canon camera bodies the user currently
 uses with IPR, the **EOS 60D (CR2) and EOS R6 Mark III (CR3)**. Section 4
@@ -28,7 +33,7 @@ lists the remaining work for these camera bodies by release priority.
 and the open issues. The brand order is a proposal.*
 
 [Beta roadmap](roadmap-beta.md) ·
-[Validation matrix](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/matrice-validation.md) ·
+[Validation matrix](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/matrice-validation.md) ·
 [Releases](https://github.com/KimntexX/IPR/releases)
 
 ## 1. Work beyond the beta batches
@@ -107,7 +112,7 @@ issues or update them to reflect remaining improvements (Section 4).
 - **Shipped in `dev`:** v1 usability improvements (`v0.9.185-beta`), filmstrip filter (`v0.9.187-beta`),
   radial mask rotation handle (`v0.9.188-beta`).
 - **Release preparation (`patch_release`):** audit of shipped licenses, Qt notices added to packages, validation matrix and release validation summary updated.
-- **P1:** whites, blacks and the curve for `6V1A0032` differ from the reference by at most 40 levels out of 65,535 and by zero at the 95th percentile. The difference is invisible. The user accepted them on December 7 ([responses v002](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/p1-o6-revue-utilisateur-v002-20261207T122639Z.json)). The two 60D stacks will be assessed using the new burst.
+- **P1:** whites, blacks and the curve for `6V1A0032` differ from the reference by at most 40 levels out of 65,535 and by zero at the 95th percentile. The difference is invisible. The user accepted them on December 7 ([responses v002](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/raw/p1-o6-revue-utilisateur-v002-20261207T122639Z.json)). The two 60D stacks will be assessed using the new burst.
 
 **December 10, 2026.**
 
@@ -291,7 +296,7 @@ test and English review).
   The local tool works offline. A maintainer reviews submissions before
   adding them to the IPR catalog.
 
-[Noise protocol](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/protocols/protocole-bruit.md) ·
+[Noise protocol](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/protocols/protocole-bruit.md) ·
 [Qualification](https://github.com/KimntexX/IPR/issues/34) ·
 [Catalog contribution](https://github.com/KimntexX/IPR/issues/35)
 
@@ -397,7 +402,13 @@ target mild blur and look for visible gains in edges and fine textures at
    resource requirements are affordable. Keep conventional sharpening
    available.
 
-[Conventional sharpening](https://github.com/KimntexX/IPR/issues/13)
+**Low priority** (December 27, 2026 decision). The detailed analysis, the
+data to prepare and the steps, starting with a classic deconvolution
+measured without training, are tracked in
+[#92](https://github.com/KimntexX/IPR/issues/92).
+
+[Conventional sharpening](https://github.com/KimntexX/IPR/issues/13) ·
+[Sharpening U-Net](https://github.com/KimntexX/IPR/issues/92)
 
 ### Schedule
 
@@ -426,6 +437,21 @@ and `X` tracks fixes.
 
 ## 9. Proposed work after the first stable release
 
+- **Priority 1: fast culling** (December 27, 2026 decision,
+  [#91](https://github.com/KimntexX/IPR/issues/91)). The first work to start
+  once v1.0.x is deployed. Today the culling pace follows the RAW
+  development: arrow and rating keys are inactive during the ~4.5 s of a
+  first development, prefetch covers a single photo on each side, and focus
+  cannot be checked on the camera preview.
+  - Keep control during a development: each move shows the embedded preview
+    and cancels the development under way, which resumes only after a short
+    pause on the photo.
+  - Decode the previews of the next photos ahead, in the direction of
+    travel, and prefetch their developments.
+  - Check focus at 100 % zoom on the full-size embedded JPEG, smooth the
+    transition from the preview to the IPR rendering, measure the 60D preview.
+  - Measurements before and after on both cameras; tests of navigation
+    during a development and of resource release.
 - **IPR's own cutout model to replace SAM 2.1** (December 20, 2026 decision,
   [#41](https://github.com/KimntexX/IPR/issues/41)). This is an improvement
   for the stable series, shipped in a `v1.Y`. It keeps the Refine contract

@@ -33,6 +33,7 @@ profiles/lcp/.gitkeep
 src/README.md
 src/app/
 src/cache/
+src/carousel/
 src/core/
 src/detect/
 src/editor/
@@ -66,6 +67,7 @@ scripts/smoke_package.py
 scripts/windows_installer.py
 scripts/linux_appimage.py
 scripts/linux_flatpak.py
+scripts/build_libraw.py
 scripts/flatpak_container.sh
 .github/
 # Documentation, without the analytic tracking

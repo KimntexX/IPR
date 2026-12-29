@@ -35,7 +35,7 @@ This area contains reference documents that describe components, data contracts,
 - [Source Tree](../../src/README.md): C++/QML domains and internal `iprEngine` library.
 - [UI Preferences](ui-preferences.md): user INI, geometry, sections, colors, and extensible schema.
 - [Standalone Windows Build](build-windows-standalone.md): portable configuration, dependencies, and restrictions on third-party profiles.
-- [Measurements and Curves](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/metrics/README.md): CSV provenance and comparison limits.
+- [Measurements and Curves](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/metrics/README.md): CSV provenance and comparison limits.
 
 [Common format import](import-images_en.md): RAW/raster adapters, Rec.2020
 contract, metadata, capabilities and cache/profile validation.

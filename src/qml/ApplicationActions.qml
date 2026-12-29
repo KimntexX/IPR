@@ -24,6 +24,8 @@ Item {
     property alias openFromDriveAction: openFromDrive
     property alias manageDrivesAction: manageDrives
     property alias manageSignaturesAction: manageSignatures
+    property alias newCarouselAction: newCarousel
+    property alias openCarouselAction: openCarousel
     property alias duplicateAction: duplicate
     property alias resetAction: reset
     property alias undoAction: undo
@@ -51,11 +53,14 @@ Item {
         const item = Window.activeFocusItem
         return !!item && (item.cursorPosition !== undefined || item.stepSize !== undefined)
     }
-    readonly property bool photoKeysReady: editor.hasImage && !editor.busy && !blocked && !editingFocus
+    // Culling (#91): moving and rating stay possible while a photo develops.
+    readonly property bool photoKeysReady: editor.hasImage && !blocked && !editingFocus
     signal sendPhotoRequested()
     signal sendSelectionRequested()
     signal manageDrivesRequested()
     signal manageSignaturesRequested()
+    signal newCarouselRequested()
+    signal openCarouselRequested()
     signal openImageRequested()
     signal openFolderRequested()
     signal preferencesRequested()
@@ -145,6 +150,24 @@ Item {
         text: qsTr("Gérer les drives…")
         enabled: root.exportAvailable && !root.blocked
         onTriggered: root.manageDrivesRequested()
+    }
+    Action {
+        id: newCarousel
+        objectName: "newCarouselAction"
+        readonly property string helpText: qsTr("Ouvre un carrousel Instagram ou TikTok vide, dans une fenêtre à part ; ajoutez-y les photos depuis son ruban.")
+        shortcut: root.keys.newCarousel || ""
+        text: qsTr("Nouveau carrousel…")
+        enabled: !root.blocked
+        onTriggered: root.newCarouselRequested()
+    }
+    Action {
+        id: openCarousel
+        objectName: "openCarouselAction"
+        readonly property string helpText: qsTr("Ouvre un carrousel enregistré pour le reprendre ou l’exporter de nouveau.")
+        shortcut: root.keys.openCarousel || ""
+        text: qsTr("Ouvrir un carrousel…")
+        enabled: !root.blocked
+        onTriggered: root.openCarouselRequested()
     }
     Action {
         id: manageSignatures

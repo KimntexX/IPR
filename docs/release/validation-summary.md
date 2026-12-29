@@ -4,7 +4,7 @@
 
 État au 20 décembre 2026 (dernier tag : `v0.9.211-beta`), préparé pour la
 promotion de la v1 vers `main` ; la dernière release publiée est `v0.9.154-beta`. Ce résumé
-reprend la [matrice de validation](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/matrice-validation.md) ; les
+reprend la [matrice de validation](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/matrice-validation.md) ; les
 mesures, analyses et preuves complètes restent sur la branche `dev`, au commit
 dont cette version est issue (voir `release-manifest.json` à la racine) ; les
 liens ci-dessous y mènent.

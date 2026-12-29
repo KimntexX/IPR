@@ -15,7 +15,7 @@ identification.
 
 This document owns the roadmap for these work packages. The
 [function inventory](roadmap-fonctions-lightroom.md) remains the coverage
-inventory, the [matrix](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/matrice-validation.md) records validations,
+inventory, the [matrix](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/matrice-validation.md) records validations,
 and reports/JSON hold evidence. Planned does not mean available or validated.
 
 ## 1. Goal and entry conditions
@@ -29,7 +29,7 @@ Before the first beta milestone:
 - finish qualifying already implemented adjustments under the project rule;
   stopping noise research is not equivalent to that qualification;
 - stabilize current noise reduction without integrating rejected bench variants,
-  following the [31 October decision, §54](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/analyses/analyse-developpement-raw.md#54-stabilisation-et-orientation-neuronale-pour-la-bêta--31-octobre-2026);
+  following the [31 October decision, §54](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/analyses/analyse-developpement-raw.md#54-stabilisation-et-orientation-neuronale-pour-la-bêta--31-octobre-2026);
 - freeze the reference state, known limits and regression recipes;
 - qualify saving/restoration and preview/export behavior.
 
@@ -285,7 +285,7 @@ the user. This plan commits to no firm schedule or model selection.
 
 Preparation may start during alpha; it is not entry into beta. Working reference:
 `dev` at `b19b4c3`. This section delivers no engine change. Local cleanup is
-recorded in the [dedicated report](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/reports/storage/workspace-cleanup-2026-10-31/README_en.md).
+recorded in the [dedicated report](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/reports/storage/workspace-cleanup-2026-10-31/README_en.md).
 
 ### Verified existing components and gaps to qualify
 
@@ -367,7 +367,7 @@ This plan implements none of these features.
 
 ## 13. Status and next steps — 29 November 2026
 
-The baseline is `v0.9.153-beta` on `dev` (`5befd7b`). Its scoped CI passed on all four platforms. See the [validation matrix](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/matrice-validation.md) for coverage. [GitHub CI](https://github.com/KimntexX/IPR/actions/runs/46259785777)
+The baseline is `v0.9.153-beta` on `dev` (`5befd7b`). Its scoped CI passed on all four platforms. See the [validation matrix](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/matrice-validation.md) for coverage. [GitHub CI](https://github.com/KimntexX/IPR/actions/runs/46259785777)
 
 | Package | Status | Delivered in | Remaining and tracking |
 | --- | --- | --- | --- |
