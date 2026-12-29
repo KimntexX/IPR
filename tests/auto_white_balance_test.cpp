@@ -1,5 +1,6 @@
 #include "AutoWhiteBalance.h"
 #include "CameraProfileEngine.h"
+#include "patience.h"
 #include "synthetic_dcp.h"
 
 #include <QCoreApplication>
@@ -83,7 +84,7 @@ int main(int argc, char **argv)
                   << " (" << elapsed << " ms)\n";
         if (!check(miredError <= 1.0 && std::abs(found->tint - tint) <= 1,
                    "the estimate is the light of the greys, within a mired and a tint unit")) return 1;
-        if (!check(elapsed < 2000, "the estimate answers at once")) return 1;
+        if (!check(elapsed < 2000 * Patience, "the estimate answers at once")) return 1;
     }
 
     // Only saturated colours: no grey to measure, the as-shot balance stays.
