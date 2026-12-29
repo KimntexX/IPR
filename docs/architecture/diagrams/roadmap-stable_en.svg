@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1292" viewBox="0 0 1600 1292" role="img" aria-labelledby="title desc" font-family="Segoe UI,Arial,sans-serif">
 <title id="title">IPR roadmap</title>
-<desc id="desc">Status on 20 December 2026. One major version per camera brand; v1.Y versions improve and stabilise.</desc>
+<desc id="desc">Status on 27 December 2026. One major version per camera brand; v1.Y versions improve and stabilise.</desc>
 <rect width="1600" height="1292" fill="#ffffff"/>
 <text x="32" y="50" font-size="30" fill="#191919" font-weight="bold">IPR roadmap</text>
-<text x="32" y="80" font-size="17" fill="#5c5c5c" font-weight="normal">Status on 20 December 2026. One major version per camera brand; v1.Y versions improve and stabilise.</text>
+<text x="32" y="80" font-size="17" fill="#5c5c5c" font-weight="normal">Status on 27 December 2026. One major version per camera brand; v1.Y versions improve and stabilise.</text>
 <rect x="236" y="106" width="434.667" height="4" rx="2" fill="#c2410c" stroke="none"/>
 <text x="236" y="134" font-size="18" fill="#191919" font-weight="bold">Before v1</text>
 <text x="236" y="155" font-size="14" fill="#5c5c5c" font-weight="normal">Blockers: the user&#x27;s checks and shots</text>
@@ -35,6 +35,8 @@
 <text x="1151.33" y="227" font-size="15" fill="#191919" xml:space="preserve">Vectorscope<tspan fill="#5c5c5c" font-size="13">  #47</tspan></text>
 <circle cx="1138.33" cy="249" r="4" fill="#5b6675"/>
 <text x="1151.33" y="254" font-size="15" fill="#191919" xml:space="preserve">JPEG and TIFF denoising, super-resolution<tspan fill="#5c5c5c" font-size="13">  #54 #55</tspan></text>
+<circle cx="1138.33" cy="276" r="4" fill="#5b6675"/>
+<text x="1151.33" y="281" font-size="15" fill="#191919" xml:space="preserve">Sharpening U-Net, low priority<tspan fill="#5c5c5c" font-size="13">  #92</tspan></text>
 <text x="32" y="347" font-size="16" fill="#191919" font-weight="bold">Masks and cutout</text>
 <text x="254" y="347" font-size="15" fill="#5c5c5c" font-weight="normal">No blocker</text>
 <circle cx="689.667" cy="342" r="4" fill="#1f6bc4"/>
@@ -107,6 +109,9 @@
 <rect x="20" y="852" width="1560" height="100" rx="8" fill="#f5f7f9" stroke="none"/>
 <text x="32" y="880" font-size="16" fill="#191919" font-weight="bold">Photo library</text>
 <text x="254" y="880" font-size="15" fill="#5c5c5c" font-weight="normal">No blocker</text>
+<circle cx="689.667" cy="875" r="4" fill="#1f6bc4"/>
+<text x="702.667" y="880" font-size="15" fill="#191919" xml:space="preserve">Priority 1: fast culling, navigate and rate during</text>
+<text x="702.667" y="900" font-size="15" fill="#191919" xml:space="preserve">a development<tspan fill="#5c5c5c" font-size="13">  #91</tspan></text>
 <circle cx="1138.33" cy="875" r="4" fill="#5b6675"/>
 <text x="1151.33" y="880" font-size="15" fill="#191919" xml:space="preserve">Library, verified import, collections<tspan fill="#5c5c5c" font-size="13">  #58 #59 #61</tspan></text>
 <circle cx="1138.33" cy="902" r="4" fill="#5b6675"/>

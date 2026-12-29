@@ -1,5 +1,7 @@
 #include "imageprovider.h"
 
+#include "DisplayColor.h"
+
 #include <QReadLocker>
 #include <QWriteLocker>
 #include <QDebug>
@@ -42,6 +44,18 @@ void ImageProvider::setDetailImage(const QImage &image)
     m_detailImage = image;
 }
 
+void ImageProvider::setCameraDetailImage(const QImage &image)
+{
+    QWriteLocker locker(&m_lock);
+    m_cameraDetailImage = image;
+}
+
+QImage ImageProvider::cameraDetailImage() const
+{
+    QReadLocker locker(&m_lock);
+    return m_cameraDetailImage;
+}
+
 QImage ImageProvider::detailImage() const
 {
     QReadLocker locker(&m_lock);
@@ -76,6 +90,12 @@ int ImageProvider::detailTileCount() const
     return int(m_detailTiles.size());
 }
 
+void ImageProvider::setDisplayProfile(std::shared_ptr<const DisplayColor::Profile> profile)
+{
+    QWriteLocker locker(&m_lock);
+    m_display = std::move(profile);
+}
+
 void ImageProvider::setUrl(const QUrl &url)
 {
     QWriteLocker locker(&m_lock);
@@ -101,11 +121,19 @@ QImage ImageProvider::requestImage(const QString &id, QSize *size,
     const QString kind = id.section(QLatin1Char('?'), 0, 0);
     QImage result = kind == QStringLiteral("original") ? originalImage()
                   : kind == QStringLiteral("detail") ? detailImage()
+                  : kind == QStringLiteral("camera") ? cameraDetailImage()
                   : kind.startsWith(QStringLiteral("tile-")) || kind.startsWith(QStringLiteral("otile-"))
                         ? detailTile(kind) : image();
     if (result.isNull()) {
         result = QImage(1, 1, QImage::Format_RGBA8888);
         result.fill(Qt::transparent);
+    } else {
+        std::shared_ptr<const DisplayColor::Profile> display;
+        {
+            QReadLocker locker(&m_lock);
+            display = m_display;
+        }
+        result = DisplayColor::forDisplay(result, display.get());
     }
 
     if (requestedSize.isValid()){

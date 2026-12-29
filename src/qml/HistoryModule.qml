@@ -31,7 +31,7 @@ ColumnLayout {
             "grain": qsTr("Grain"), "denoiseLuminance": qsTr("Bruit de luminance"),
             "denoiseChrominance": qsTr("Bruit de couleur"), "sharpeningAmount": qsTr("Gain de netteté"),
             "sharpeningRadius": qsTr("Rayon de netteté"), "sharpeningMasking": qsTr("Masquage de netteté"),
-            "pointColor": qsTr("Couleur du point"), "automaticWhiteBalance": qsTr("Balance automatique"),
+            "pointColor": qsTr("Couleur du point"),
             "toneCurves": qsTr("Courbe de tonalité"), "rawDevelopment": qsTr("Développement RAW"),
             "geometry": qsTr("Géométrie"), "localMasks": qsTr("Masques"),
             "retouches": qsTr("Retouche"), "signature": qsTr("Signature")

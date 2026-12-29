@@ -27,6 +27,7 @@ et la [feuille de route bêta](../architecture/roadmap-beta.md).
 - [Source anglaise](latex/ipr-livre-utilisateur_en.tex).
 - [Chapitres par famille](latex/chapters/).
 - [Envoyer des photos vers drive-photo](envoi-drive-photo.md).
+- [Composer un carrousel Instagram ou TikTok](carrousel.md).
 - Compilation : `powershell -ExecutionPolicy Bypass -File docs/user/latex/compile.ps1`
   depuis la racine du worktree (les deux langues ; `-Language fr` ou `en`
   pour une seule). Sur Linux/macOS, lancer trois passes de
@@ -64,7 +65,7 @@ sans procédures fictives. Les mémos de survol prolongé sont réservés à la 
 Une fonction exposée n’est pas une fonction validée sur tous les appareils.
 Les limites et raccordements restent suivis dans le
 [suivi IHM](../architecture/suivi-raccordements-ihm.md) et la
-[matrice de validation](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/matrice-validation.md).
+[matrice de validation](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/matrice-validation.md).
 Mettre à jour le chapitre concerné et l’annexe clavier avec chaque évolution
 utilisateur. Ne pas inventer de raccourcis issus d’autres logiciels.
 

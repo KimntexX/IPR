@@ -54,7 +54,7 @@ See [detailed architecture](../architecture/gestion-couleurs-affichage.md) and
 [RAW roadmap](../architecture/roadmap-ouverture-raw.md).
 
 **15 October study supplement, no decision change:** the
-[documentary comparison, §43](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/analyses/analyse-base-colorimetrique.md#43-étude-préalable-prophoto-et-espaces-de-calcul-comparables--15-octobre-2026)
+[documentary comparison, §43](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/analyses/analyse-base-colorimetrique.md#43-étude-préalable-prophoto-et-espaces-de-calcul-comparables--15-octobre-2026)
 identifies linear Rec.2020 and ACEScg as alternatives to evaluate. ProPhoto is
 not adopted by default and conditional automatic migration is not triggered.
 Working/display/export separation remains accepted.

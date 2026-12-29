@@ -24,7 +24,7 @@ marques** : le retrait total évoqué dans la décision initiale n'est plus la c
 actuelle. L'utilisateur a sollicité Canon Developer et attend un retour ; aucune
 information constructeur reçue ni nouveau codec qualifié n'est affirmé ici.
 La séparation OpenCV demeure un chantier distinct, non lancé par ce constat.
-Voir le [rapport de séparation RAW](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/analyses/analyse-developpement-raw.md).
+Voir le [rapport de séparation RAW](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/analyses/analyse-developpement-raw.md).
 Les estimations et restrictions de lancement ci-dessous sont historiques.
 
 Le rapport du 1er octobre recommandait de conserver LibRaw et OpenCV : leur

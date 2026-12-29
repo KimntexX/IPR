@@ -46,7 +46,7 @@ GitHub.
   difficiles et la compatibilité du DNG avec les autres logiciels restent
   à qualifier. La netteté classique est retenue pour cette bêta.
 
-[Matrice de validation](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/matrice-validation.md) ·
+[Matrice de validation](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/matrice-validation.md) ·
 [Détourage](https://github.com/KimntexX/IPR/issues/41) ·
 [Retouche](https://github.com/KimntexX/IPR/issues/28) ·
 [Sélection au clic](https://github.com/KimntexX/IPR/issues/43) ·

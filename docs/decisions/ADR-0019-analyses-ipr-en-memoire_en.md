@@ -64,6 +64,6 @@ measurement JSON is the sole canonical memory.
 - Code: `src/tools/TestRecipes.*`, `src/tools/render_server.cpp`,
   `src/tools/generate_test_images.cpp`, `tests/analysis/render.py`
 - Tests: `testImageGeneratorTests`, `tests/test_analyse_groupes.py`
-- [Analyzer guide](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/tools/analyseurs-groupes.md),
-  [generator guide](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/tools/generateur-images-tests.md)
+- [Analyzer guide](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/tools/analyseurs-groupes.md),
+  [generator guide](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/tools/generateur-images-tests.md)
 - Rule: test-image-generation section in `AGENTS.md`.

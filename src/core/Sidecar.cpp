@@ -162,7 +162,10 @@ std::optional<Document> readBinary(const QByteArray &bytes, const Identity &phot
     for (size_t index = 0; index < 3; ++index) {   // the zones; the global wheel follows in v8
         readInt(stream, loaded.gradingHue[index]); readInt(stream, loaded.gradingSaturation[index]);
     }
-    stream >> loaded.automaticWhiteBalance;
+    // The former decode-time automatic white balance (removed on 29 December 2026): such a photo
+    // opens again with the camera's white balance, which the Auto button can now adjust.
+    bool formerAutomaticWhiteBalance = false;
+    stream >> formerAutomaticWhiteBalance;
     for (QVector<ToneCurve::Point> &curve : loaded.toneCurves) {
         qint32 count = 0;
         stream >> count;

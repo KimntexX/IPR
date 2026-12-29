@@ -79,7 +79,7 @@ Intégré à `dev` depuis la branche `patch_render_chain`, après la retouche B3
   invalides, chaque étage actif, cache sans effet sur les pixels, surimpressions, recadrage. Aucun outil de couverture n'est installé :
   **la couverture n'a pas été mesurée**.
 - **E1 : parité sur deux niveaux.** Sur le corpus réel, le serveur de rendu donne des pixels et une déclaration identiques avant et
-  après sur [934 états sur 934](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/render-chain-parity-v001-20261105.json), un sur onze des 10 266 états, 29 scènes.
+  après sur [934 états sur 934](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/raw/render-chain-parity-v001-20261105.json), un sur onze des 10 266 états, 29 scènes.
   Sur image de synthèse, les hachages sont identiques sur 26 états à deux échelles, en couvrant ce que le serveur n'exerce pas :
   aperçu, cache, surimpressions, masques, retouche. Cette seconde vérification a été faite avec une sonde temporaire, non conservée.
 - **E2 :** 21 fonctions quasi identiques cèdent la place à `setAdjustment` et `AdjustmentTable`, qui porte noms et bornes. **Restent hors de la
@@ -187,13 +187,13 @@ P3 de la stable reprend sur `patch_editor_sequencer`, depuis `dev` `1dcc35b`. Le
 
   L'éditeur garde ses propriétés QML, qui renvoient vers lui. `imageeditor.cpp` passe de 3 207 à 2 860 lignes, et
   l'en-tête perd 28 membres. Le banc de Codex donne des pixels identiques au bit près, sur 144 rendus et 24 états de
-  l'éditeur ([preuve](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/p3-detail-view-parity-v001-20261205T105612Z.json)) ; `editorDetailTests` couvre
+  l'éditeur ([preuve](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/raw/p3-detail-view-parity-v001-20261205T105612Z.json)) ; `editorDetailTests` couvre
   les tuiles, l'original et la libération.
 - **E8e, `ObjectPicker` et `MaskRefiner` :** la sélection d'objet par clics et l'affinage d'un masque quittent l'éditeur.
   Ce sont des `QObject` portant leurs tâches. Ils partagent `ImageToolHost`, qui leur donne la recette, l'aperçu, l'image en
   pleine résolution, la photo ouverte et les validations, et qui rend l'aperçu quand une proposition change. Quand la
   sélection d'objet démarre, elle arrête l'affinage, comme avant. Les commandes QML gardent leur nom. `imageeditor.cpp`
-  passe à 2 501 lignes, et l'en-tête perd encore 23 membres. Même banc, au bit près ([preuve](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/p3-object-tools-parity-v001-20261205T111851Z.json)) ;
+  passe à 2 501 lignes, et l'en-tête perd encore 23 membres. Même banc, au bit près ([preuve](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/raw/p3-object-tools-parity-v001-20261205T111851Z.json)) ;
   `editorObjectSelectionTests` et `editorMasksTests` couvrent les deux outils.
 - **E8f :** `ImageListModel`, le modèle du dossier ouvert, prend ses propres fichiers. L'ouverture d'une photo reste
   dans l'éditeur : elle lit et écrit une vingtaine de ses états, et une interface pour les lui rendre n'aurait pas de
@@ -258,7 +258,7 @@ commandes à `ImageEditor`. Les paliers suivants peuvent s'intercaler entre les 
 
 ## 8. Référence P3 avant le déplacement des traitements
 
-La [preuve `p3-sequencer-baseline-v001-20261130T124723Z`](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/p3-sequencer-baseline-v001-20261130T124723Z.json) fixe le
+La [preuve `p3-sequencer-baseline-v001-20261130T124723Z`](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/raw/p3-sequencer-baseline-v001-20261130T124723Z.json) fixe le
 rendu du moteur `708137c` sur deux scènes du Canon EOS 60D
 (`IMG_7217`, `_MG_7597`) et deux du Canon EOS R6 Mark III
 (`6V1A0032`, `6V1A9539`). Elle contient 36 états de rendu et six
@@ -294,7 +294,7 @@ dédiées.
 
 ### 8.1. Palier E3 — export et sélection
 
-La [référence E3](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/p3-sequencer-e3-v001-20261130T130126Z.json) fixe
+La [référence E3](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/raw/p3-sequencer-e3-v001-20261130T130126Z.json) fixe
 le comportement avant l'extraction d'`ExportService`. Le Canon EOS R6 Mark III
 sert de photo source et le Canon EOS 60D de destinataire. Les deux RAW sont
 copiés dans le répertoire temporaire de la sonde pour préserver les originaux
@@ -323,12 +323,12 @@ python tests/audit_editor_sequencer.py --e3 \
 ```
 
 Pour les recettes, les octets de `config/raw-normalization.json` font partie
-des entrées du test. Le [premier rejeu](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/p3-sequencer-e3-parity-v001-20261130T130528Z.json)
+des entrées du test. Le [premier rejeu](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/raw/p3-sequencer-e3-parity-v001-20261130T130528Z.json)
 sur `7157926` retrouve les six exports à l'identique. Les deux recettes
 diffèrent uniquement par l'empreinte du manifeste RAW dans la recette et
 l'historique. Le build de référence hérite d'un checkout Windows en CRLF,
 alors que l'instantané Git du candidat fournit les mêmes données en LF.
-Le [second rejeu](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/p3-sequencer-e3-parity-v002-20261130T131012Z.json)
+Le [second rejeu](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/raw/p3-sequencer-e3-parity-v002-20261130T131012Z.json)
 aligne les octets du manifeste embarqué avant de comparer intégralement les
 recettes et les historiques. Résultat sous WSL avec GCC 13 : huit observations identiques.
 
@@ -341,8 +341,8 @@ profils et les mêmes octets du manifeste RAW que la référence.
 
 | Palier | Révision du moteur | Rendus et observations de l'éditeur | Exports et application à la sélection |
 | --- | --- | --- | --- |
-| E4, choix du développement RAW | `258885f` | [Preuve E4](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/p3-sequencer-e4-parity-v001-20261201T121308Z.json) | [Exports E4](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/p3-sequencer-e4-export-v001-20261201T121308Z.json) |
-| E5, contrôleurs des panneaux | `7a0cf75` | [Preuve E5](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/p3-sequencer-e5-parity-v001-20261201T121308Z.json) | [Exports E5](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/p3-sequencer-e5-export-v001-20261201T121308Z.json) |
+| E4, choix du développement RAW | `258885f` | [Preuve E4](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/raw/p3-sequencer-e4-parity-v001-20261201T121308Z.json) | [Exports E4](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/raw/p3-sequencer-e4-export-v001-20261201T121308Z.json) |
+| E5, contrôleurs des panneaux | `7a0cf75` | [Preuve E5](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/raw/p3-sequencer-e5-parity-v001-20261201T121308Z.json) | [Exports E5](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/raw/p3-sequencer-e5-export-v001-20261201T121308Z.json) |
 
 `editorRawDevelopmentTests` vérifie la réouverture d'une recette RAW avec
 un manifeste mis à jour, les avertissements sur les profils et le cache.
@@ -383,8 +383,8 @@ des images de test.
 Le rejeu retrouve à l'identique les 144 rendus, les 24 observations de
 l'éditeur et les huit contrôles d'export et d'application à la sélection.
 
-- [Rendus et observations de l'éditeur](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/p3-sequencer-e6-parity-v001-20261201T175322Z.json)
-- [Exports et application à la sélection](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/p3-sequencer-e6-export-v001-20261201T175322Z.json)
+- [Rendus et observations de l'éditeur](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/raw/p3-sequencer-e6-parity-v001-20261201T175322Z.json)
+- [Exports et application à la sélection](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/raw/p3-sequencer-e6-export-v001-20261201T175322Z.json)
 
 ### 8.4. Rejeu du palier E7 — 1er décembre 2026
 
@@ -395,8 +395,8 @@ exécutions utilisent les mêmes profils et les mêmes octets du manifeste RAW.
 Les 144 rendus, les 24 observations de l'éditeur et les huit contrôles
 d'export et d'application à la sélection concordent à l'identique.
 
-- [Rendus et observations de l'éditeur](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/p3-sequencer-e7-parity-v001-20261201T181700Z.json)
-- [Exports et application à la sélection](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/p3-sequencer-e7-export-v001-20261201T181700Z.json)
+- [Rendus et observations de l'éditeur](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/raw/p3-sequencer-e7-parity-v001-20261201T181700Z.json)
+- [Exports et application à la sélection](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/raw/p3-sequencer-e7-export-v001-20261201T181700Z.json)
 
 Les huit tests ciblés passent sous GCC, dont `imageViewportQmlTests` et
 `stackTests` lors de la passe séquentielle. `editorImageCacheTests` vérifie
@@ -412,7 +412,7 @@ Sous Windows, `editorNeuralTests` passe avec DirectML et le modèle bêta
 sans réseau, la vue « Après » change quand la force est modifiée et la
 désactivation restaure exactement le rendu initial. Le test vérifie aussi
 la réouverture avec une recette IA.
-[Preuve des parcours ciblés](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/p3-sequencer-e7-paths-v001-20261201T182130Z.json).
+[Preuve des parcours ciblés](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/raw/p3-sequencer-e7-paths-v001-20261201T182130Z.json).
 
 La cible facultative `openingLatencyProbe` échoue à la compilation sous GCC.
 Les lignes 378–388 de `tests/opening_latency_probe.cpp` accèdent toujours à
@@ -453,6 +453,6 @@ dont `openingLatencyProbe` et les onze sondes, passe avec ce correctif.
 `demosaicProbe` termine une mesure AHD sur une copie de `IMG_7217.CR2`
 dans un dossier accentué.
 
-- [Rendus et observations de l'éditeur](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/p3-sequencer-e8-parity-v001-20261201T193117Z.json)
-- [Exports et application à la sélection](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/p3-sequencer-e8-export-v001-20261201T193117Z.json)
-- [Tests ciblés, compilation et modèle de sélection](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/p3-sequencer-e8-paths-v001-20261201T193749Z.json)
+- [Rendus et observations de l'éditeur](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/raw/p3-sequencer-e8-parity-v001-20261201T193117Z.json)
+- [Exports et application à la sélection](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/raw/p3-sequencer-e8-export-v001-20261201T193117Z.json)
+- [Tests ciblés, compilation et modèle de sélection](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/raw/p3-sequencer-e8-paths-v001-20261201T193749Z.json)

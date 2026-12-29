@@ -98,7 +98,7 @@ la marge atteint environ 770 px de chaque côté.
 
 Sonde `detailRenderProbe` (`tests/detail_render_probe.cpp`), meilleur de 2 rendus,
 20 threads, sans cache d'étapes ni réseau
-([preuve](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/adaptive-preview-full-resolution-cost-v001-20261112T114126Z.json)).
+([preuve](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/raw/adaptive-preview-full-resolution-cost-v001-20261112T114126Z.json)).
 
 | Réglages | R6 III 32 Mpx (4639×6959), plein / aperçu | 60D 18 Mpx, plein / aperçu |
 | --- | --- | --- |
@@ -143,7 +143,7 @@ pixel (80 tests CTest identiques).
 | Tout | 11,2 s | 7,2 s |
 
 Le 60D passe de 6,2 à 4,0 s pour « tout »
-([preuve](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/adaptive-preview-full-resolution-cost-v002-20261112T121921Z.json)).
+([preuve](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/raw/adaptive-preview-full-resolution-cost-v002-20261112T121921Z.json)).
 Ce gain vaut aussi pour l'aperçu et l'export. Restent les plus coûteux :
 exposition de scène (≈ 0,9 s), vibrance (≈ 0,9 s) et débruitage (≈ 2,5 s).
 
@@ -171,7 +171,7 @@ Tests : `geometryTests` (9 géométries × 2 qualités × 6 zones, RVB et
 couverture) et `renderChainTests` (13 recettes × 5 zones, refus des recettes
 non couvertes, des zones hors canevas et des mesures absentes), égalité octet
 par octet. Sur RAW réels, sonde `detailRenderProbe --regions`
-([preuve](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/adaptive-preview-region-render-v001-20261112T203440Z.json)) :
+([preuve](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/raw/adaptive-preview-region-render-v001-20261112T203440Z.json)) :
 toutes les zones identiques à l'octet près.
 
 | Recette (R6 III 32 Mpx) | Image entière | Mesures globales | Écran 2560×1440 | Tuile 512 |
@@ -225,7 +225,7 @@ le gain, le rayon ou le masque de netteté ne la refait pas.
 
 Égalité stricte : `renderChainTests` (netteté, flou, grain, combinaison avec
 rotation ; mesure par bandes sur une image de 1100 × 960) et sonde sur RAW
-réels ([preuve](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/adaptive-preview-region-render-v002-20261113T161558Z.json)),
+réels ([preuve](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/raw/adaptive-preview-region-render-v002-20261113T161558Z.json)),
 toutes zones identiques à l'octet près.
 
 | Recette (R6 III 32 Mpx) | Image entière | Mesures globales | Tuile 512 |
@@ -259,7 +259,7 @@ flou, agrandissement bilinéaire). Ces bandes ne dépendent pas des curseurs.
 irréguliers et agrandissement, parties aux bords), `renderChainTests` (texture,
 clarté négative et positive, combinaisons avec netteté, grain, flou et rotation,
 image de 1100 × 960, mesure prise à une clarté servant à une autre) et sonde
-sur RAW réels ([preuve](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/adaptive-preview-region-render-v003-20261113T164357Z.json)).
+sur RAW réels ([preuve](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/raw/adaptive-preview-region-render-v003-20261113T164357Z.json)).
 
 | Recette (R6 III 32 Mpx) | Image entière | Mesures globales | Tuile 512 |
 | --- | --- | --- | --- |
@@ -289,7 +289,7 @@ avant la texture et la clarté. Aucun test ne combinait courbe et clarté :
 ce qui suit, courbe avant les bandes de la netteté).
 
 Preuve sur RAW réels
-([v004](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/adaptive-preview-region-render-v004-20261114T122310Z.json)) :
+([v004](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/raw/adaptive-preview-region-render-v004-20261114T122310Z.json)) :
 104 zones identiques à l'octet près.
 
 | Recette (R6 III 32 Mpx) | Image entière | Mesures globales | Tuile 512 |
@@ -317,7 +317,7 @@ débruitage de la luminance sur le signal caméra (expérimental) garde le rendu
 de l'image entière : il mesure son propre modèle sur toute la source.
 
 Preuve sur RAW réels
-([v005](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/adaptive-preview-region-render-v005-20261114T123508Z.json)) :
+([v005](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/raw/adaptive-preview-region-render-v005-20261114T123508Z.json)) :
 120 zones identiques à l'octet près.
 
 | Recette (R6 III 32 Mpx) | Image entière | Mesures globales | Tuile 512 |

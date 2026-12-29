@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1372" viewBox="0 0 1600 1372" role="img" aria-labelledby="title desc" font-family="Segoe UI,Arial,sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1392" viewBox="0 0 1600 1392" role="img" aria-labelledby="title desc" font-family="Segoe UI,Arial,sans-serif">
 <title id="title">Feuille de route d&#x27;IPR</title>
-<desc id="desc">État au 20 décembre 2026. Une version majeure par marque d&#x27;appareils ; les versions v1.Y améliorent et stabilisent.</desc>
-<rect width="1600" height="1372" fill="#ffffff"/>
+<desc id="desc">État au 27 décembre 2026. Une version majeure par marque d&#x27;appareils ; les versions v1.Y améliorent et stabilisent.</desc>
+<rect width="1600" height="1392" fill="#ffffff"/>
 <text x="32" y="50" font-size="30" fill="#191919" font-weight="bold">Feuille de route d&#x27;IPR</text>
-<text x="32" y="80" font-size="17" fill="#5c5c5c" font-weight="normal">État au 20 décembre 2026. Une version majeure par marque d&#x27;appareils ; les versions v1.Y améliorent et stabilisent.</text>
+<text x="32" y="80" font-size="17" fill="#5c5c5c" font-weight="normal">État au 27 décembre 2026. Une version majeure par marque d&#x27;appareils ; les versions v1.Y améliorent et stabilisent.</text>
 <rect x="236" y="106" width="434.667" height="4" rx="2" fill="#c2410c" stroke="none"/>
 <text x="236" y="134" font-size="18" fill="#191919" font-weight="bold">Avant la v1</text>
 <text x="236" y="155" font-size="14" fill="#5c5c5c" font-weight="normal">Bloquants : essais et prises de l&#x27;utilisateur</text>
@@ -13,7 +13,7 @@
 <rect x="1133.33" y="106" width="434.667" height="4" rx="2" fill="#5b6675" stroke="none"/>
 <text x="1133.33" y="134" font-size="18" fill="#191919" font-weight="bold">v1.Y · nouvelles fonctions</text>
 <text x="1133.33" y="155" font-size="14" fill="#5c5c5c" font-weight="normal">Ensuite, une fois le reste stable</text>
-<rect x="20" y="172" width="1560" height="147" rx="8" fill="#f5f7f9" stroke="none"/>
+<rect x="20" y="172" width="1560" height="167" rx="8" fill="#f5f7f9" stroke="none"/>
 <text x="32" y="200" font-size="16" fill="#191919" font-weight="bold">Couleur, tons et</text>
 <text x="32" y="220" font-size="16" fill="#191919" font-weight="bold">détail</text>
 <circle cx="241" cy="195" r="4" fill="#c2410c"/>
@@ -37,124 +37,129 @@
 <circle cx="1138.33" cy="269" r="4" fill="#5b6675"/>
 <text x="1151.33" y="274" font-size="15" fill="#191919" xml:space="preserve">Débruitage des JPEG et TIFF, super-résolution</text>
 <text x="1151.33" y="294" font-size="15" fill="#191919" xml:space="preserve"><tspan fill="#5c5c5c" font-size="13">#54 #55</tspan></text>
-<text x="32" y="347" font-size="16" fill="#191919" font-weight="bold">Masques et détourage</text>
-<text x="254" y="347" font-size="15" fill="#5c5c5c" font-weight="normal">Aucun bloquant</text>
-<circle cx="689.667" cy="342" r="4" fill="#1f6bc4"/>
-<text x="702.667" y="347" font-size="15" fill="#191919" xml:space="preserve">Notre propre modèle de détourage, à la place de SAM</text>
-<text x="702.667" y="367" font-size="15" fill="#191919" xml:space="preserve">2.1<tspan fill="#5c5c5c" font-size="13">  #41</tspan></text>
-<circle cx="689.667" cy="389" r="4" fill="#1f6bc4"/>
-<text x="702.667" y="394" font-size="15" fill="#191919" xml:space="preserve">Contours et détails fins de l&#x27;objet au clic<tspan fill="#5c5c5c" font-size="13">  #43</tspan></text>
-<circle cx="689.667" cy="416" r="4" fill="#1f6bc4"/>
-<text x="702.667" y="421" font-size="15" fill="#191919" xml:space="preserve">Panneau, vitesse avec 16 masques<tspan fill="#5c5c5c" font-size="13">  #24</tspan></text>
-<circle cx="1138.33" cy="342" r="4" fill="#5b6675"/>
-<text x="1151.33" y="347" font-size="15" fill="#191919" xml:space="preserve">Ciel, sujet et personnes automatiques<tspan fill="#5c5c5c" font-size="13">  #41 #52</tspan></text>
-<circle cx="1138.33" cy="369" r="4" fill="#5b6675"/>
-<text x="1151.33" y="374" font-size="15" fill="#191919" xml:space="preserve">Masques de profondeur, flou d&#x27;objectif<tspan fill="#5c5c5c" font-size="13">  #53</tspan></text>
-<rect x="20" y="439" width="1560" height="73" rx="8" fill="#f5f7f9" stroke="none"/>
-<text x="32" y="467" font-size="16" fill="#191919" font-weight="bold">Retouche</text>
-<circle cx="241" cy="462" r="4" fill="#c2410c"/>
-<text x="254" y="467" font-size="15" fill="#191919" xml:space="preserve">Revue d&#x27;une ligne, d&#x27;un contour fin et d&#x27;une grande</text>
-<text x="254" y="487" font-size="15" fill="#191919" xml:space="preserve">zone<tspan fill="#5c5c5c" font-size="13">  #28</tspan></text>
-<circle cx="689.667" cy="462" r="4" fill="#1f6bc4"/>
-<text x="702.667" y="467" font-size="15" fill="#191919" xml:space="preserve">Grandes reconstructions<tspan fill="#5c5c5c" font-size="13">  #28 #43</tspan></text>
-<circle cx="1138.33" cy="462" r="4" fill="#5b6675"/>
-<text x="1151.33" y="467" font-size="15" fill="#191919" xml:space="preserve">Poussières répétées, éléments gênants<tspan fill="#5c5c5c" font-size="13">  #56</tspan></text>
-<circle cx="1138.33" cy="489" r="4" fill="#5b6675"/>
-<text x="1151.33" y="494" font-size="15" fill="#191919" xml:space="preserve">Reconstruction générative<tspan fill="#5c5c5c" font-size="13">  #57</tspan></text>
-<text x="32" y="540" font-size="16" fill="#191919" font-weight="bold">Géométrie et objectifs</text>
-<circle cx="241" cy="535" r="4" fill="#c2410c"/>
-<text x="254" y="540" font-size="15" fill="#191919" xml:space="preserve">Sigma 70-200 : photo nette jusque dans les coins</text>
-<text x="254" y="560" font-size="15" fill="#191919" xml:space="preserve"><tspan fill="#5c5c5c" font-size="13">#26</tspan></text>
-<circle cx="689.667" cy="535" r="4" fill="#1f6bc4"/>
-<text x="702.667" y="540" font-size="15" fill="#191919" xml:space="preserve">Redressement des façades et intérieurs<tspan fill="#5c5c5c" font-size="13">  #30 #22</tspan></text>
-<circle cx="689.667" cy="562" r="4" fill="#1f6bc4"/>
-<text x="702.667" y="567" font-size="15" fill="#191919" xml:space="preserve">Profil intégré au RAW, multiplicateurs<tspan fill="#5c5c5c" font-size="13">  #45 #78</tspan></text>
-<circle cx="689.667" cy="589" r="4" fill="#1f6bc4"/>
-<text x="702.667" y="594" font-size="15" fill="#191919" xml:space="preserve">Vitesse des déformations<tspan fill="#5c5c5c" font-size="13">  #31</tspan></text>
-<circle cx="1138.33" cy="535" r="4" fill="#5b6675"/>
-<text x="1151.33" y="540" font-size="15" fill="#191919" xml:space="preserve">Correction d&#x27;objectif manuelle, franges<tspan fill="#5c5c5c" font-size="13">  #48</tspan></text>
-<circle cx="1138.33" cy="562" r="4" fill="#5b6675"/>
-<text x="1151.33" y="567" font-size="15" fill="#191919" xml:space="preserve">Guides de perspective à la main<tspan fill="#5c5c5c" font-size="13">  #49</tspan></text>
-<rect x="20" y="612" width="1560" height="120" rx="8" fill="#f5f7f9" stroke="none"/>
-<text x="32" y="640" font-size="16" fill="#191919" font-weight="bold">Assembler</text>
-<circle cx="241" cy="635" r="4" fill="#c2410c"/>
-<text x="254" y="640" font-size="15" fill="#191919" xml:space="preserve">Rafale du 60D<tspan fill="#5c5c5c" font-size="13">  #23</tspan></text>
-<circle cx="241" cy="662" r="4" fill="#c2410c"/>
-<text x="254" y="667" font-size="15" fill="#191919" xml:space="preserve">Panorama vertical, série du R6 Mark III<tspan fill="#5c5c5c" font-size="13">  #25</tspan></text>
-<circle cx="689.667" cy="635" r="4" fill="#1f6bc4"/>
-<text x="702.667" y="640" font-size="15" fill="#191919" xml:space="preserve">HDR : fort contraste, main levée, sujet mobile</text>
-<text x="702.667" y="660" font-size="15" fill="#191919" xml:space="preserve"><tspan fill="#5c5c5c" font-size="13">#42 #40</tspan></text>
-<circle cx="689.667" cy="682" r="4" fill="#1f6bc4"/>
-<text x="702.667" y="687" font-size="15" fill="#191919" xml:space="preserve">Empilement : turbulence, sujet mobile<tspan fill="#5c5c5c" font-size="13">  #23</tspan></text>
-<circle cx="689.667" cy="709" r="4" fill="#1f6bc4"/>
-<text x="702.667" y="714" font-size="15" fill="#191919" xml:space="preserve">Panorama : sol, végétation, parallaxe<tspan fill="#5c5c5c" font-size="13">  #25</tspan></text>
-<circle cx="1138.33" cy="635" r="4" fill="#5b6675"/>
-<text x="1151.33" y="640" font-size="15" fill="#191919" xml:space="preserve">Empilement qui gagne en définition<tspan fill="#5c5c5c" font-size="13">  #76</tspan></text>
-<circle cx="1138.33" cy="662" r="4" fill="#5b6675"/>
-<text x="1151.33" y="667" font-size="15" fill="#191919" xml:space="preserve">Bords de panorama inventés par un réseau<tspan fill="#5c5c5c" font-size="13">  #27</tspan></text>
-<text x="32" y="760" font-size="16" fill="#191919" font-weight="bold">Fichiers, export et</text>
-<text x="32" y="780" font-size="16" fill="#191919" font-weight="bold">partage</text>
-<text x="254" y="760" font-size="15" fill="#5c5c5c" font-weight="normal">Aucun bloquant</text>
-<circle cx="689.667" cy="755" r="4" fill="#1f6bc4"/>
-<text x="702.667" y="760" font-size="15" fill="#191919" xml:space="preserve">DNG vérifié dans Photoshop et DxO<tspan fill="#5c5c5c" font-size="13">  #9</tspan></text>
-<circle cx="689.667" cy="782" r="4" fill="#1f6bc4"/>
-<text x="702.667" y="787" font-size="15" fill="#191919" xml:space="preserve">Dossiers synchronisés et réseau<tspan fill="#5c5c5c" font-size="13">  #80</tspan></text>
-<circle cx="689.667" cy="809" r="4" fill="#1f6bc4"/>
-<text x="702.667" y="814" font-size="15" fill="#191919" xml:space="preserve">Notes et libellés XMP<tspan fill="#5c5c5c" font-size="13">  #79</tspan></text>
-<circle cx="1138.33" cy="755" r="4" fill="#5b6675"/>
-<text x="1151.33" y="760" font-size="15" fill="#191919" xml:space="preserve">WebDAV, OneDrive, Dropbox, Google Drive, Lightroom</text>
-<text x="1151.33" y="780" font-size="15" fill="#191919" xml:space="preserve"><tspan fill="#5c5c5c" font-size="13">#81–#87</tspan></text>
-<circle cx="1138.33" cy="802" r="4" fill="#5b6675"/>
-<text x="1151.33" y="807" font-size="15" fill="#191919" xml:space="preserve">Préréglages d&#x27;export, ICC, HDR, autres formats</text>
-<text x="1151.33" y="827" font-size="15" fill="#191919" xml:space="preserve"><tspan fill="#5c5c5c" font-size="13">#66–#70</tspan></text>
-<circle cx="1138.33" cy="849" r="4" fill="#5b6675"/>
-<text x="1151.33" y="854" font-size="15" fill="#191919" xml:space="preserve">Impression, diaporama, galeries, prise de vue</text>
-<text x="1151.33" y="874" font-size="15" fill="#191919" xml:space="preserve">reliée<tspan fill="#5c5c5c" font-size="13">  #71–#74</tspan></text>
-<rect x="20" y="892" width="1560" height="120" rx="8" fill="#f5f7f9" stroke="none"/>
-<text x="32" y="920" font-size="16" fill="#191919" font-weight="bold">Photothèque</text>
-<text x="254" y="920" font-size="15" fill="#5c5c5c" font-weight="normal">Aucun bloquant</text>
-<circle cx="1138.33" cy="915" r="4" fill="#5b6675"/>
-<text x="1151.33" y="920" font-size="15" fill="#191919" xml:space="preserve">Bibliothèque, import vérifié, collections</text>
-<text x="1151.33" y="940" font-size="15" fill="#191919" xml:space="preserve"><tspan fill="#5c5c5c" font-size="13">#58 #59 #61</tspan></text>
-<circle cx="1138.33" cy="962" r="4" fill="#5b6675"/>
-<text x="1151.33" y="967" font-size="15" fill="#191919" xml:space="preserve">Mots-clés, carte, personnes<tspan fill="#5c5c5c" font-size="13">  #60 #62 #63</tspan></text>
-<circle cx="1138.33" cy="989" r="4" fill="#5b6675"/>
-<text x="1151.33" y="994" font-size="15" fill="#191919" xml:space="preserve">Comparaison, copies virtuelles, mobile<tspan fill="#5c5c5c" font-size="13">  #64 #65 #75</tspan></text>
-<text x="32" y="1040" font-size="16" fill="#191919" font-weight="bold">Application et</text>
-<text x="32" y="1060" font-size="16" fill="#191919" font-weight="bold">installation</text>
-<circle cx="241" cy="1035" r="4" fill="#c2410c"/>
-<text x="254" y="1040" font-size="15" fill="#191919" xml:space="preserve">Windows : mise à niveau, désinstallation, compte</text>
-<text x="254" y="1060" font-size="15" fill="#191919" xml:space="preserve">standard<tspan fill="#5c5c5c" font-size="13">  #33</tspan></text>
-<circle cx="241" cy="1082" r="4" fill="#c2410c"/>
-<text x="254" y="1087" font-size="15" fill="#191919" xml:space="preserve">Linux : essai sur trois vrais bureaux<tspan fill="#5c5c5c" font-size="13">  #88</tspan></text>
-<circle cx="241" cy="1109" r="4" fill="#c2410c"/>
-<text x="254" y="1114" font-size="15" fill="#191919" xml:space="preserve">Contrôle de l&#x27;anglais<tspan fill="#5c5c5c" font-size="13">  #37</tspan></text>
-<circle cx="689.667" cy="1035" r="4" fill="#1f6bc4"/>
-<text x="702.667" y="1040" font-size="15" fill="#191919" xml:space="preserve">Signature Windows et Apple, essai sur un Mac</text>
-<text x="702.667" y="1060" font-size="15" fill="#191919" xml:space="preserve"><tspan fill="#5c5c5c" font-size="13">#33 #20</tspan></text>
-<circle cx="689.667" cy="1082" r="4" fill="#1f6bc4"/>
-<text x="702.667" y="1087" font-size="15" fill="#191919" xml:space="preserve">Mises à jour et envoi d&#x27;une qualification<tspan fill="#5c5c5c" font-size="13">  #36 #35</tspan></text>
-<circle cx="689.667" cy="1109" r="4" fill="#1f6bc4"/>
-<text x="702.667" y="1114" font-size="15" fill="#191919" xml:space="preserve">IA sous Linux et macOS, sans GPU<tspan fill="#5c5c5c" font-size="13">  #32</tspan></text>
-<circle cx="689.667" cy="1136" r="4" fill="#1f6bc4"/>
-<text x="702.667" y="1141" font-size="15" fill="#191919" xml:space="preserve">Cadenceur : sortir les 36 réglages<tspan fill="#5c5c5c" font-size="13">  #77 #21</tspan></text>
-<text x="32" y="1193" font-size="20" fill="#191919" font-weight="bold">Versions majeures : une marque à la fois</text>
-<rect x="32" y="1211" width="296" height="104" rx="10" fill="#e8f1fc" stroke="#1f6bc4" stroke-width="1.5"/>
-<text x="48" y="1244" font-size="19" fill="#191919" font-weight="bold">v1 · Canon</text>
-<text x="48" y="1268" font-size="14" fill="#5c5c5c" font-weight="normal">EOS 60D et R6 Mark III ; 2000D, 6D</text>
-<text x="48" y="1286" font-size="14" fill="#5c5c5c" font-weight="normal">Mark II et R5 en v1.Y</text>
-<rect x="342" y="1211" width="296" height="104" rx="10" fill="#ffffff" stroke="#9aa4b0" stroke-width="1.5" stroke-dasharray="6 4"/>
-<text x="358" y="1244" font-size="19" fill="#191919" font-weight="bold">v2 · Sony</text>
-<text x="358" y="1268" font-size="14" fill="#5c5c5c" font-weight="normal">ARW, matrice Bayer</text>
-<rect x="652" y="1211" width="296" height="104" rx="10" fill="#ffffff" stroke="#9aa4b0" stroke-width="1.5" stroke-dasharray="6 4"/>
-<text x="668" y="1244" font-size="19" fill="#191919" font-weight="bold">v3 · Nikon</text>
-<text x="668" y="1268" font-size="14" fill="#5c5c5c" font-weight="normal">NEF, dont la compression HE</text>
-<rect x="962" y="1211" width="296" height="104" rx="10" fill="#ffffff" stroke="#9aa4b0" stroke-width="1.5" stroke-dasharray="6 4"/>
-<text x="978" y="1244" font-size="19" fill="#191919" font-weight="bold">v4 · Fujifilm</text>
-<text x="978" y="1268" font-size="14" fill="#5c5c5c" font-weight="normal">RAF, dématriçage X-Trans à écrire</text>
-<rect x="1272" y="1211" width="296" height="104" rx="10" fill="#ffffff" stroke="#9aa4b0" stroke-width="1.5" stroke-dasharray="6 4"/>
-<text x="1288" y="1244" font-size="19" fill="#191919" font-weight="bold">v5 + · Autres</text>
-<text x="1288" y="1268" font-size="14" fill="#5c5c5c" font-weight="normal">Panasonic, OM System, Pentax… une</text>
-<text x="1288" y="1286" font-size="14" fill="#5c5c5c" font-weight="normal">version chacun</text>
-<text x="32" y="1343" font-size="14" fill="#5c5c5c" font-weight="normal">Ordre proposé, à confirmer : il dépend des boîtiers et des RAW disponibles. Chaque marque demande : décodage, loi de bruit, profils de couleur, optique et validation photographique.</text>
+<circle cx="1138.33" cy="316" r="4" fill="#5b6675"/>
+<text x="1151.33" y="321" font-size="15" fill="#191919" xml:space="preserve">U-Net de netteté, priorité faible<tspan fill="#5c5c5c" font-size="13">  #92</tspan></text>
+<text x="32" y="367" font-size="16" fill="#191919" font-weight="bold">Masques et détourage</text>
+<text x="254" y="367" font-size="15" fill="#5c5c5c" font-weight="normal">Aucun bloquant</text>
+<circle cx="689.667" cy="362" r="4" fill="#1f6bc4"/>
+<text x="702.667" y="367" font-size="15" fill="#191919" xml:space="preserve">Notre propre modèle de détourage, à la place de SAM</text>
+<text x="702.667" y="387" font-size="15" fill="#191919" xml:space="preserve">2.1<tspan fill="#5c5c5c" font-size="13">  #41</tspan></text>
+<circle cx="689.667" cy="409" r="4" fill="#1f6bc4"/>
+<text x="702.667" y="414" font-size="15" fill="#191919" xml:space="preserve">Contours et détails fins de l&#x27;objet au clic<tspan fill="#5c5c5c" font-size="13">  #43</tspan></text>
+<circle cx="689.667" cy="436" r="4" fill="#1f6bc4"/>
+<text x="702.667" y="441" font-size="15" fill="#191919" xml:space="preserve">Panneau, vitesse avec 16 masques<tspan fill="#5c5c5c" font-size="13">  #24</tspan></text>
+<circle cx="1138.33" cy="362" r="4" fill="#5b6675"/>
+<text x="1151.33" y="367" font-size="15" fill="#191919" xml:space="preserve">Ciel, sujet et personnes automatiques<tspan fill="#5c5c5c" font-size="13">  #41 #52</tspan></text>
+<circle cx="1138.33" cy="389" r="4" fill="#5b6675"/>
+<text x="1151.33" y="394" font-size="15" fill="#191919" xml:space="preserve">Masques de profondeur, flou d&#x27;objectif<tspan fill="#5c5c5c" font-size="13">  #53</tspan></text>
+<rect x="20" y="459" width="1560" height="73" rx="8" fill="#f5f7f9" stroke="none"/>
+<text x="32" y="487" font-size="16" fill="#191919" font-weight="bold">Retouche</text>
+<circle cx="241" cy="482" r="4" fill="#c2410c"/>
+<text x="254" y="487" font-size="15" fill="#191919" xml:space="preserve">Revue d&#x27;une ligne, d&#x27;un contour fin et d&#x27;une grande</text>
+<text x="254" y="507" font-size="15" fill="#191919" xml:space="preserve">zone<tspan fill="#5c5c5c" font-size="13">  #28</tspan></text>
+<circle cx="689.667" cy="482" r="4" fill="#1f6bc4"/>
+<text x="702.667" y="487" font-size="15" fill="#191919" xml:space="preserve">Grandes reconstructions<tspan fill="#5c5c5c" font-size="13">  #28 #43</tspan></text>
+<circle cx="1138.33" cy="482" r="4" fill="#5b6675"/>
+<text x="1151.33" y="487" font-size="15" fill="#191919" xml:space="preserve">Poussières répétées, éléments gênants<tspan fill="#5c5c5c" font-size="13">  #56</tspan></text>
+<circle cx="1138.33" cy="509" r="4" fill="#5b6675"/>
+<text x="1151.33" y="514" font-size="15" fill="#191919" xml:space="preserve">Reconstruction générative<tspan fill="#5c5c5c" font-size="13">  #57</tspan></text>
+<text x="32" y="560" font-size="16" fill="#191919" font-weight="bold">Géométrie et objectifs</text>
+<circle cx="241" cy="555" r="4" fill="#c2410c"/>
+<text x="254" y="560" font-size="15" fill="#191919" xml:space="preserve">Sigma 70-200 : photo nette jusque dans les coins</text>
+<text x="254" y="580" font-size="15" fill="#191919" xml:space="preserve"><tspan fill="#5c5c5c" font-size="13">#26</tspan></text>
+<circle cx="689.667" cy="555" r="4" fill="#1f6bc4"/>
+<text x="702.667" y="560" font-size="15" fill="#191919" xml:space="preserve">Redressement des façades et intérieurs<tspan fill="#5c5c5c" font-size="13">  #30 #22</tspan></text>
+<circle cx="689.667" cy="582" r="4" fill="#1f6bc4"/>
+<text x="702.667" y="587" font-size="15" fill="#191919" xml:space="preserve">Profil intégré au RAW, multiplicateurs<tspan fill="#5c5c5c" font-size="13">  #45 #78</tspan></text>
+<circle cx="689.667" cy="609" r="4" fill="#1f6bc4"/>
+<text x="702.667" y="614" font-size="15" fill="#191919" xml:space="preserve">Vitesse des déformations<tspan fill="#5c5c5c" font-size="13">  #31</tspan></text>
+<circle cx="1138.33" cy="555" r="4" fill="#5b6675"/>
+<text x="1151.33" y="560" font-size="15" fill="#191919" xml:space="preserve">Correction d&#x27;objectif manuelle, franges<tspan fill="#5c5c5c" font-size="13">  #48</tspan></text>
+<circle cx="1138.33" cy="582" r="4" fill="#5b6675"/>
+<text x="1151.33" y="587" font-size="15" fill="#191919" xml:space="preserve">Guides de perspective à la main<tspan fill="#5c5c5c" font-size="13">  #49</tspan></text>
+<rect x="20" y="632" width="1560" height="120" rx="8" fill="#f5f7f9" stroke="none"/>
+<text x="32" y="660" font-size="16" fill="#191919" font-weight="bold">Assembler</text>
+<circle cx="241" cy="655" r="4" fill="#c2410c"/>
+<text x="254" y="660" font-size="15" fill="#191919" xml:space="preserve">Rafale du 60D<tspan fill="#5c5c5c" font-size="13">  #23</tspan></text>
+<circle cx="241" cy="682" r="4" fill="#c2410c"/>
+<text x="254" y="687" font-size="15" fill="#191919" xml:space="preserve">Panorama vertical, série du R6 Mark III<tspan fill="#5c5c5c" font-size="13">  #25</tspan></text>
+<circle cx="689.667" cy="655" r="4" fill="#1f6bc4"/>
+<text x="702.667" y="660" font-size="15" fill="#191919" xml:space="preserve">HDR : fort contraste, main levée, sujet mobile</text>
+<text x="702.667" y="680" font-size="15" fill="#191919" xml:space="preserve"><tspan fill="#5c5c5c" font-size="13">#42 #40</tspan></text>
+<circle cx="689.667" cy="702" r="4" fill="#1f6bc4"/>
+<text x="702.667" y="707" font-size="15" fill="#191919" xml:space="preserve">Empilement : turbulence, sujet mobile<tspan fill="#5c5c5c" font-size="13">  #23</tspan></text>
+<circle cx="689.667" cy="729" r="4" fill="#1f6bc4"/>
+<text x="702.667" y="734" font-size="15" fill="#191919" xml:space="preserve">Panorama : sol, végétation, parallaxe<tspan fill="#5c5c5c" font-size="13">  #25</tspan></text>
+<circle cx="1138.33" cy="655" r="4" fill="#5b6675"/>
+<text x="1151.33" y="660" font-size="15" fill="#191919" xml:space="preserve">Empilement qui gagne en définition<tspan fill="#5c5c5c" font-size="13">  #76</tspan></text>
+<circle cx="1138.33" cy="682" r="4" fill="#5b6675"/>
+<text x="1151.33" y="687" font-size="15" fill="#191919" xml:space="preserve">Bords de panorama inventés par un réseau<tspan fill="#5c5c5c" font-size="13">  #27</tspan></text>
+<text x="32" y="780" font-size="16" fill="#191919" font-weight="bold">Fichiers, export et</text>
+<text x="32" y="800" font-size="16" fill="#191919" font-weight="bold">partage</text>
+<text x="254" y="780" font-size="15" fill="#5c5c5c" font-weight="normal">Aucun bloquant</text>
+<circle cx="689.667" cy="775" r="4" fill="#1f6bc4"/>
+<text x="702.667" y="780" font-size="15" fill="#191919" xml:space="preserve">DNG vérifié dans Photoshop et DxO<tspan fill="#5c5c5c" font-size="13">  #9</tspan></text>
+<circle cx="689.667" cy="802" r="4" fill="#1f6bc4"/>
+<text x="702.667" y="807" font-size="15" fill="#191919" xml:space="preserve">Dossiers synchronisés et réseau<tspan fill="#5c5c5c" font-size="13">  #80</tspan></text>
+<circle cx="689.667" cy="829" r="4" fill="#1f6bc4"/>
+<text x="702.667" y="834" font-size="15" fill="#191919" xml:space="preserve">Notes et libellés XMP<tspan fill="#5c5c5c" font-size="13">  #79</tspan></text>
+<circle cx="1138.33" cy="775" r="4" fill="#5b6675"/>
+<text x="1151.33" y="780" font-size="15" fill="#191919" xml:space="preserve">WebDAV, OneDrive, Dropbox, Google Drive, Lightroom</text>
+<text x="1151.33" y="800" font-size="15" fill="#191919" xml:space="preserve"><tspan fill="#5c5c5c" font-size="13">#81–#87</tspan></text>
+<circle cx="1138.33" cy="822" r="4" fill="#5b6675"/>
+<text x="1151.33" y="827" font-size="15" fill="#191919" xml:space="preserve">Préréglages d&#x27;export, ICC, HDR, autres formats</text>
+<text x="1151.33" y="847" font-size="15" fill="#191919" xml:space="preserve"><tspan fill="#5c5c5c" font-size="13">#66–#70</tspan></text>
+<circle cx="1138.33" cy="869" r="4" fill="#5b6675"/>
+<text x="1151.33" y="874" font-size="15" fill="#191919" xml:space="preserve">Impression, diaporama, galeries, prise de vue</text>
+<text x="1151.33" y="894" font-size="15" fill="#191919" xml:space="preserve">reliée<tspan fill="#5c5c5c" font-size="13">  #71–#74</tspan></text>
+<rect x="20" y="912" width="1560" height="120" rx="8" fill="#f5f7f9" stroke="none"/>
+<text x="32" y="940" font-size="16" fill="#191919" font-weight="bold">Photothèque</text>
+<text x="254" y="940" font-size="15" fill="#5c5c5c" font-weight="normal">Aucun bloquant</text>
+<circle cx="689.667" cy="935" r="4" fill="#1f6bc4"/>
+<text x="702.667" y="940" font-size="15" fill="#191919" xml:space="preserve">Priorité 1 : dérush rapide, navigation et notes</text>
+<text x="702.667" y="960" font-size="15" fill="#191919" xml:space="preserve">pendant le développement<tspan fill="#5c5c5c" font-size="13">  #91</tspan></text>
+<circle cx="1138.33" cy="935" r="4" fill="#5b6675"/>
+<text x="1151.33" y="940" font-size="15" fill="#191919" xml:space="preserve">Bibliothèque, import vérifié, collections</text>
+<text x="1151.33" y="960" font-size="15" fill="#191919" xml:space="preserve"><tspan fill="#5c5c5c" font-size="13">#58 #59 #61</tspan></text>
+<circle cx="1138.33" cy="982" r="4" fill="#5b6675"/>
+<text x="1151.33" y="987" font-size="15" fill="#191919" xml:space="preserve">Mots-clés, carte, personnes<tspan fill="#5c5c5c" font-size="13">  #60 #62 #63</tspan></text>
+<circle cx="1138.33" cy="1009" r="4" fill="#5b6675"/>
+<text x="1151.33" y="1014" font-size="15" fill="#191919" xml:space="preserve">Comparaison, copies virtuelles, mobile<tspan fill="#5c5c5c" font-size="13">  #64 #65 #75</tspan></text>
+<text x="32" y="1060" font-size="16" fill="#191919" font-weight="bold">Application et</text>
+<text x="32" y="1080" font-size="16" fill="#191919" font-weight="bold">installation</text>
+<circle cx="241" cy="1055" r="4" fill="#c2410c"/>
+<text x="254" y="1060" font-size="15" fill="#191919" xml:space="preserve">Windows : mise à niveau, désinstallation, compte</text>
+<text x="254" y="1080" font-size="15" fill="#191919" xml:space="preserve">standard<tspan fill="#5c5c5c" font-size="13">  #33</tspan></text>
+<circle cx="241" cy="1102" r="4" fill="#c2410c"/>
+<text x="254" y="1107" font-size="15" fill="#191919" xml:space="preserve">Linux : essai sur trois vrais bureaux<tspan fill="#5c5c5c" font-size="13">  #88</tspan></text>
+<circle cx="241" cy="1129" r="4" fill="#c2410c"/>
+<text x="254" y="1134" font-size="15" fill="#191919" xml:space="preserve">Contrôle de l&#x27;anglais<tspan fill="#5c5c5c" font-size="13">  #37</tspan></text>
+<circle cx="689.667" cy="1055" r="4" fill="#1f6bc4"/>
+<text x="702.667" y="1060" font-size="15" fill="#191919" xml:space="preserve">Signature Windows et Apple, essai sur un Mac</text>
+<text x="702.667" y="1080" font-size="15" fill="#191919" xml:space="preserve"><tspan fill="#5c5c5c" font-size="13">#33 #20</tspan></text>
+<circle cx="689.667" cy="1102" r="4" fill="#1f6bc4"/>
+<text x="702.667" y="1107" font-size="15" fill="#191919" xml:space="preserve">Mises à jour et envoi d&#x27;une qualification<tspan fill="#5c5c5c" font-size="13">  #36 #35</tspan></text>
+<circle cx="689.667" cy="1129" r="4" fill="#1f6bc4"/>
+<text x="702.667" y="1134" font-size="15" fill="#191919" xml:space="preserve">IA sous Linux et macOS, sans GPU<tspan fill="#5c5c5c" font-size="13">  #32</tspan></text>
+<circle cx="689.667" cy="1156" r="4" fill="#1f6bc4"/>
+<text x="702.667" y="1161" font-size="15" fill="#191919" xml:space="preserve">Cadenceur : sortir les 36 réglages<tspan fill="#5c5c5c" font-size="13">  #77 #21</tspan></text>
+<text x="32" y="1213" font-size="20" fill="#191919" font-weight="bold">Versions majeures : une marque à la fois</text>
+<rect x="32" y="1231" width="296" height="104" rx="10" fill="#e8f1fc" stroke="#1f6bc4" stroke-width="1.5"/>
+<text x="48" y="1264" font-size="19" fill="#191919" font-weight="bold">v1 · Canon</text>
+<text x="48" y="1288" font-size="14" fill="#5c5c5c" font-weight="normal">EOS 60D et R6 Mark III ; 2000D, 6D</text>
+<text x="48" y="1306" font-size="14" fill="#5c5c5c" font-weight="normal">Mark II et R5 en v1.Y</text>
+<rect x="342" y="1231" width="296" height="104" rx="10" fill="#ffffff" stroke="#9aa4b0" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="358" y="1264" font-size="19" fill="#191919" font-weight="bold">v2 · Sony</text>
+<text x="358" y="1288" font-size="14" fill="#5c5c5c" font-weight="normal">ARW, matrice Bayer</text>
+<rect x="652" y="1231" width="296" height="104" rx="10" fill="#ffffff" stroke="#9aa4b0" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="668" y="1264" font-size="19" fill="#191919" font-weight="bold">v3 · Nikon</text>
+<text x="668" y="1288" font-size="14" fill="#5c5c5c" font-weight="normal">NEF, dont la compression HE</text>
+<rect x="962" y="1231" width="296" height="104" rx="10" fill="#ffffff" stroke="#9aa4b0" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="978" y="1264" font-size="19" fill="#191919" font-weight="bold">v4 · Fujifilm</text>
+<text x="978" y="1288" font-size="14" fill="#5c5c5c" font-weight="normal">RAF, dématriçage X-Trans à écrire</text>
+<rect x="1272" y="1231" width="296" height="104" rx="10" fill="#ffffff" stroke="#9aa4b0" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="1288" y="1264" font-size="19" fill="#191919" font-weight="bold">v5 + · Autres</text>
+<text x="1288" y="1288" font-size="14" fill="#5c5c5c" font-weight="normal">Panasonic, OM System, Pentax… une</text>
+<text x="1288" y="1306" font-size="14" fill="#5c5c5c" font-weight="normal">version chacun</text>
+<text x="32" y="1363" font-size="14" fill="#5c5c5c" font-weight="normal">Ordre proposé, à confirmer : il dépend des boîtiers et des RAW disponibles. Chaque marque demande : décodage, loi de bruit, profils de couleur, optique et validation photographique.</text>
 </svg>

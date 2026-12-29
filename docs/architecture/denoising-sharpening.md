@@ -7,7 +7,7 @@ intégré dans `dev` mais expérimental ; études incrémentales suspendues sur
 décision utilisateur. Réseaux bruit/netteté prévus pour la bêta, non implémentés.
 Netteté non déclarée validée par cette revue documentaire.
 
-Le prototype affine adaptatif de `patch_noise` (23 octobre 2026) et les études de voisinages qui l'ont suivi sont historiques : ils n'ont pas été intégrés au moteur. Leurs preuves et le rapport d'octobre sont conservés sur `patch_noise` ([rapport Bruit](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/analyses/analyse-bruit.md)). Le débruitage neuronal de la bêta-1 est décrit dans [restauration neuronale](restauration-neuronale.md).
+Le prototype affine adaptatif de `patch_noise` (23 octobre 2026) et les études de voisinages qui l'ont suivi sont historiques : ils n'ont pas été intégrés au moteur. Leurs preuves et le rapport d'octobre sont conservés sur `patch_noise` ([rapport Bruit](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/analyses/analyse-bruit.md)). Le débruitage neuronal de la bêta-1 est décrit dans [restauration neuronale](restauration-neuronale.md).
 
 ## Chemins courants et portée
 
@@ -27,13 +27,13 @@ Le filtre caméra utilise des covariances conditionnelles par niveau de signal,
 trois échelles d'intensité. Le chemin couleur avant profil, qui ne servait plus
 qu'aux bancs, est retiré le 2 novembre 2026 sur décision de l'utilisateur : rendu
 du mode signé identique à l'octet, 116 rendus sur 116 sur 29 RAW
-([preuve](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/camera-denoise-colour-removal-parity-v001-20261102T162555Z.json)). Les
+([preuve](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/raw/camera-denoise-colour-removal-parity-v001-20261102T162555Z.json)). Les
 corrections préservent le signal signé ; leur résultat rendu après DCP n'est pas
 une garantie de neutralité chromatique. Budget de workers : min(8,host−1), minimum1, caller inclus, réduit
 par nombre de tuiles ; pas un contrôleur global de charge entre traitements.
 
 Les variantes de recherche à covariance externe n'ont pas été intégrées.
-Voir le [rapport RAW, état courant et §54](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/analyses/analyse-developpement-raw.md)
+Voir le [rapport RAW, état courant et §54](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/analyses/analyse-developpement-raw.md)
 et le [plan bêta](roadmap-beta.md). Stabiliser signifie conserver le moteur et
 ses limites connues, pas certifier un rendu universel ni lancer un entraînement.
 
@@ -43,20 +43,20 @@ ses limites connues, pas certifier un rendu universel ni lancer un entraînement
 Les campagnes photographiques ci-dessous datent des 4–5 octobre ; elles ne
 constituent pas une nouvelle qualification du master courant.
 
-La [campagne photographique du 4 octobre](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/analyses/analyse-bruit-2026-10-04.md)
+La [campagne photographique du 4 octobre](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/analyses/analyse-bruit-2026-10-04.md)
 mesure 80 variantes retenues et dix neutres. Elle confirme l'activité des réglages mais relève
 des plateaux à faible bruit et un bruit couleur résiduel important à haut ISO.
 La sonde CPU identifie un seuil d'activation non nul, une protection de structure
 pilotée par le bruit et un biais sombre possible à la reconstruction RGB.
 Les mesures du 4 octobre restent une référence de l'ancienne version.
-Les [corrections désormais appliquées](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/analyses/correctif-bruit-2026-10-05.md)
-sont testées synthétiquement. La [revalidation v2](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/analyses/analyse-bruit-v2-2026-10-05.md)
+Les [corrections désormais appliquées](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/analyses/correctif-bruit-2026-10-05.md)
+sont testées synthétiquement. La [revalidation v2](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/analyses/analyse-bruit-v2-2026-10-05.md)
 couvre douze scènes, 24 neutres et 145 variantes : les 24 séries IPR standards
 sont progressives, et le biais sombre diminue. Le bruit couleur à haut ISO
 reste modérément réduit ; la qualité globale, le couplage des composantes et
 l'aperçu/export restent à valider. Aucun recalibrage supplémentaire ni
 changement de netteté n'a été appliqué pendant cette analyse.
-Le [protocole](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/protocols/protocole-validation-bruit-2026-10-04.md)
+Le [protocole](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/protocols/protocole-validation-bruit-2026-10-04.md)
 distingue mesures au neutre, séries diagnostiques et comparaison IA séparée.
 
 ## Décision

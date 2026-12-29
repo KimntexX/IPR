@@ -3,8 +3,8 @@
 État : **plan de préparation**, approuvé comme base par l'utilisateur le
 29 octobre 2026. Chantier distinct du prototype de débruitage d'une image.
 M1, le tampon disque, l'onglet Assembler et le fichier résultat existent
-([analyse](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/analyses/analyse-empilement.md)). M3 et M4, le panorama sur une rangée ou
-plusieurs, existent aussi, validés par l'utilisateur à l'usage ([analyse](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/analyses/analyse-panorama.md)) ; ils
+([analyse](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/analyses/analyse-empilement.md)). M3 et M4, le panorama sur une rangée ou
+plusieurs, existent aussi, validés par l'utilisateur à l'usage ([analyse](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/analyses/analyse-panorama.md)) ; ils
 s'alignent sur le bas de la vue. L'ancre de M2, le HDR et la recette multi-source ne sont pas
 implémentés.
 
@@ -258,7 +258,7 @@ tiers. Vérifier licences et attribution avant toute réutilisation concrète.
    grossissement communs. Évaluer le renforcement final comme un état
    supplémentaire pour distinguer l'amélioration de définition d'un halo.
 
-Le [banc](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/tests/stack_detail_audit.py) prend un manifeste JSON et un
+Le [banc](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/tests/stack_detail_audit.py) prend un manifeste JSON et un
 chemin de preuve. Le manifeste fournit `source_revision`, `acquisition`,
 `best_single`, `current_stack` et éventuellement `candidate`. Chaque
 état indique `linear_npy`, `scale` et, si disponible, `weight_npy`.
@@ -270,7 +270,7 @@ les zones et chaque mesure.
 
 Le calcul sur bord incliné suit le principe ESF → LSF → MTF. [Présentation technique de la méthode](https://library.imaging.org/admin/apis/public/api/ist/website/downloadArticle/ei/34/9/IQSP-357#page=1).
 
-Pour la pile actuelle, le [banc sur rafales réelles](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/tests/stack_detail_from_audit.py)
+Pour la pile actuelle, le [banc sur rafales réelles](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/tests/stack_detail_from_audit.py)
 lit le JSON et le DNG générés par `iprStackAudit`, ainsi que les RAW
 d'origine. Fournir un petit JSON avec deux extrémités d'un segment
 `edge` et un rectangle `flat`, en coordonnées du DNG de la pile.
@@ -295,5 +295,5 @@ phase de capteur supplémentaire.
 
 Commencer avec une série par configuration sur chaque boîtier. Si les
 déplacements couvrent mal la grille ×2, prévoir un second lot indépendant
-avec plus de diversité. Le [rapport d'empilement](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/analyses/analyse-empilement.md)
+avec plus de diversité. Le [rapport d'empilement](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/analyses/analyse-empilement.md)
 garde les résultats par série et les échecs de couverture.

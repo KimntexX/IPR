@@ -54,8 +54,8 @@ std::optional<Calibration> resolve(const QString &manifestPath,
     };
     if (manifestPath.isEmpty())
         return std::nullopt;
-    if (!c.cameraWhiteBalance || !c.nativeBaselineUnknown || c.profilePath.isEmpty())
-        return reject("Unsupported RAW/WB/baseline/profile context; normalization skipped.");
+    if (!c.nativeBaselineUnknown || c.profilePath.isEmpty())
+        return reject("Unsupported RAW/baseline/profile context; normalization skipped.");
     const auto catalog = CameraCharacterization::loadCatalog(manifestPath, reason);
     if (!catalog) return std::nullopt;
     const auto root = *catalog;

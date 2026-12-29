@@ -38,7 +38,7 @@ runs:
         apt_options=(-o Dir::Cache::Archives="$HOME/apt-archives" -o Acquire::http::Timeout=30 -o Acquire::Retries=5)
         sudo apt-get update -o Acquire::http::Timeout=30 -o Acquire::Retries=5
         sudo apt-get install -y --no-install-recommends "${apt_options[@]}" \
-          ninja-build libraw-dev libtiff-dev libsecret-1-dev libgl1-mesa-dev libxkbcommon-dev libxcb-cursor0 \
+          ninja-build liblcms2-dev zlib1g-dev libtiff-dev libsecret-1-dev libgl1-mesa-dev libxkbcommon-dev libxcb-cursor0 \
           libxcb-xinerama0 libxcb-icccm4 libxcb-keysyms1 libxcb-image0 libxcb-render-util0 libegl1
         # Packages no longer in the archive (an older image's cache) are dropped; apt
         # leaves its lock and partial downloads owned by root: the cache keeps packages only.
@@ -50,6 +50,19 @@ runs:
       with:
         path: ~/apt-archives
         key: ${{ steps.apt-cache.outputs.cache-primary-key }}
+    # Ubuntu 24.04 ships LibRaw 0.21.2: the LibRaw validated on Windows is built from its pinned
+    # archive, kept between runs (#96).
+    - if: runner.os == 'Linux'
+      id: libraw-cache
+      uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+      with:
+        path: ~/libraw
+        key: libraw-${{ steps.apt-image.outputs.os }}-${{ hashFiles('scripts/build_libraw.py') }}
+    - if: runner.os == 'Linux'
+      shell: bash
+      run: |
+        python scripts/build_libraw.py --prefix "$HOME/libraw"
+        echo "IPR_LIBRAW_ROOT=$HOME/libraw" >> "$GITHUB_ENV"
     # Ubuntu 24.04 ships Qt 6.4.2, below the Qt 6.8 minimum: Linux always uses the SDK.
     - if: runner.os == 'Windows' || runner.os == 'Linux' || (runner.os == 'macOS' && inputs.mode == 'standalone')
       uses: jurplel/install-qt-action@a9c63c7c123f3069cff414e7e482d95dfa9d8125 # v4.4.1

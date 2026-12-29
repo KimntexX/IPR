@@ -27,6 +27,11 @@ def native_arguments():
                 '--cmake-arg=-DLIBRAW_LIBRARY=' + raw + '/lib/libraw.dylib',
                 '--cmake-arg=-DTIFF_INCLUDE_DIR=' + tiff + '/include',
                 '--cmake-arg=-DCMAKE_PREFIX_PATH=' + ';'.join((qt, raw, tiff))]
+    if platform.system() == 'Linux' and os.environ.get('IPR_LIBRAW_ROOT'):
+        # The LibRaw built by scripts/build_libraw.py, not the distribution's (#96).
+        raw = Path(os.environ['IPR_LIBRAW_ROOT'])
+        return ['--cmake-arg=-DLIBRAW_INCLUDE_DIR=' + str(raw / 'include'),
+                '--cmake-arg=-DLIBRAW_LIBRARY=' + str(raw / 'lib/libraw.so')]
     return []
 
 

@@ -5,7 +5,7 @@
 
 **Version du protocole / date de révision :**
 **Rapport unique du groupe :**
-**Socle commun :** [conditions et mémoire](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/protocols/protocole-commun.md)
+**Socle commun :** [conditions et mémoire](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/protocols/protocole-commun.md)
 
 Maintenir un fichier sans date dans son nom par groupe, avec sections par
 commande. Les campagnes sont des JSON versionnés et horodatés, pas des copies

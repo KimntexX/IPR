@@ -29,7 +29,6 @@ struct DcpSource
     ImageMetadata metadata;
     std::optional<double> whiteBalanceKelvin;
     QString defaultProfile;
-    bool automaticWhiteBalance = false;
     bool lensCorrectionEnabled = true;
     bool chromaticAberrationEnabled = true;
     bool preLensSignal = false;       // decoded with Options::retainPreLensSignal
@@ -38,7 +37,6 @@ struct DcpSource
 
 struct Options
 {
-    bool automaticWhiteBalance = true;
     QStringList profileDirectories;
     // Model/profile/sensor-mode policy; never selected from camera name alone.
     QString normalizationManifest;

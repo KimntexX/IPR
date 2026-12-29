@@ -31,9 +31,10 @@ public:
     // `idle` tells when the editor has nothing more urgent to do.
     Prefetcher(ImageCacheController &cache, Submit submit, std::function<bool()> idle, QObject *parent = nullptr);
 
-    // Plans the photos after and before `current` in `files`, after a short rest, except a photo
-    // kept online by a synced folder.
-    void plan(const QStringList &files, const QString &current);
+    // Plans the photos around `current` in `files`, after a short rest, except a photo kept online
+    // by a synced folder: first the one in the direction of travel (after it when `direction` is
+    // positive), then the other.
+    void plan(const QStringList &files, const QString &current, int direction = 1);
     // Drops the plan and stops the development under way; its result will not be kept.
     void cancel();
     // Memory pressure: cancels and waits for resume(), which says whether it was suspended.

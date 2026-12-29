@@ -27,12 +27,17 @@ const QMap<QString, QPair<int, int>> integerRanges{
 
 QString UiPreferences::defaultFilePath()
 {
-    const QString portable = QDir(QCoreApplication::applicationDirPath())
-        .filePath(QStringLiteral("config/ipr-ui.ini"));
-    if (QFileInfo(portable).isFile())
-        return portable;
-    return QDir(QStandardPaths::writableLocation(QStandardPaths::AppConfigLocation))
-        .filePath(QStringLiteral("ipr-ui.ini"));
+    return preferencesPath(QCoreApplication::applicationDirPath(),
+                           QStandardPaths::writableLocation(QStandardPaths::AppConfigLocation));
+}
+
+QString UiPreferences::preferencesPath(const QString &applicationDir, const QString &configDir)
+{
+    const QFileInfo portable(QDir(applicationDir).filePath(QStringLiteral("config/ipr-ui.ini")));
+    // QSettings writes beside the file, then replaces it: both must be writable.
+    if (portable.isFile() && portable.isWritable() && QFileInfo(portable.absolutePath()).isWritable())
+        return portable.filePath();
+    return QDir(configDir).filePath(QStringLiteral("ipr-ui.ini"));
 }
 
 UiPreferences::UiPreferences(const QString &filePath, QObject *parent)
@@ -212,7 +217,8 @@ QVariant UiPreferences::normalized(const QString &key, const QVariant &input, bo
     }
     if (key.startsWith(QStringLiteral("sections/")) ||
         key.startsWith(QStringLiteral("layout/show")) || key == QStringLiteral("window/positionSaved") ||
-        key == QStringLiteral("neural/enabled") || key == QStringLiteral("segmentation/enabled")) {
+        key == QStringLiteral("neural/enabled") || key == QStringLiteral("segmentation/enabled") ||
+        key == QStringLiteral("display/colorManagement")) {
         const QString text = input.toString().trimmed().toLower();
         *ok = text == QStringLiteral("true") || text == QStringLiteral("false") ||
               text == QStringLiteral("1") || text == QStringLiteral("0");

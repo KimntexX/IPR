@@ -30,6 +30,9 @@ Item {
     // Stable photo identity: preview URLs change on every adjustment.
     property string imageKey: ""
     property bool hasImage: false
+    // The camera's preview while the photo develops, empty otherwise: once IPR's rendering
+    // replaces it, it fades out over the rendering instead of jumping to it (#91).
+    property string cameraSource: ""
     property Action exportAction: null
     property color textColor: "#edf2f8"
     property color panelColor: "#2a3039"
@@ -251,6 +254,18 @@ Item {
     onImageKeyChanged: {
         resetView()
         if (picking) pickingCancelled()
+        cameraFade.stop()
+        cameraFrame.opacity = 0
+    }
+    onCameraSourceChanged: {
+        if (cameraSource !== "") {
+            cameraFade.stop()
+            cameraFrame.opacity = 0
+            cameraFrame.source = cameraSource
+        } else if (cameraFrame.status === Image.Ready && String(cameraFrame.source) !== "") {
+            cameraFrame.opacity = 1
+            cameraFade.restart()
+        }
     }
     onHasImageChanged: if (!hasImage) resetView()
     onWidthChanged: clampPan()
@@ -386,6 +401,32 @@ Item {
             cache: false
             smooth: false
             visible: shown
+        }
+        // The camera's last preview, kept loaded while it shows, over the rendering that replaces it.
+        Image {
+            id: cameraFrame
+            objectName: "cameraPreviewFade"
+            x: canvas.x
+            y: canvas.y
+            width: canvas.width
+            height: canvas.height
+            asynchronous: true
+            cache: false
+            smooth: true
+            mipmap: true
+            fillMode: Image.PreserveAspectFit
+            opacity: 0
+            visible: opacity > 0 && root.hasImage
+        }
+        NumberAnimation {
+            id: cameraFade
+            target: cameraFrame
+            property: "opacity"
+            from: 1
+            to: 0
+            duration: 300
+            easing.type: Easing.InOutQuad
+            onFinished: if (root.cameraSource === "") cameraFrame.source = ""
         }
     }
 

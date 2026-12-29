@@ -18,7 +18,7 @@ le pipeline actuel ; consulter la matrice et les campagnes de chaque groupe.
 | Groupe | Commandes | Statut de référence |
 | --- | --- | --- |
 | Tonalité | EV, contraste, ombres, noirs, hautes lumières, blancs | Campagnes historiques et corrections intégrées ; qualification du pipeline courant à lire dans la matrice et le rapport Lumières. |
-| Balance des blancs | température, nuance, balance automatique | Historique disponible ; référence par image et repli 5200 K. Qualifier profil et pipeline de la campagne courante. |
+| Balance des blancs | température, nuance, bouton Auto (estimation ponctuelle écrite dans les curseurs) | Historique disponible ; référence par image et repli 5200 K. Qualifier profil et pipeline de la campagne courante. |
 | Couleur globale | vibrance, saturation | Présent dans dev ; les essais en cours sur patch_color ne sont pas une validation du dev courant. |
 | Détail et atmosphère | texture, clarté, voile, grain, flou, réduction de bruit, netteté | Validations historiques de texture, clarté et voile ; requalification du master courant et recette dédiée du bruit, de la netteté, du grain et du flou. |
 | Couleur sélective | mélangeur 8 bandes (rouge, orange, jaune, vert, cyan, bleu, violet, magenta), color grading 3 zones | Mélangeur : extrêmes et progressivité mesurés ; calibration/recette visuelle ouvertes. Grading : recette photographique à faire. |
@@ -50,7 +50,7 @@ couleurs, Color grading, Effets, Réduction du bruit, Netteté, Corrections opti
   sont réservés à la barre verticale. Les libellés longs se replient ou
   s'abrègent pour rester lisibles à la largeur minimale de l'IHM.
 
-Les protocoles et preuves sont référencés depuis [la matrice de validation](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/matrice-validation.md). Les fondements et exemples sont disponibles dans [Scholar](../scholar/README.md).
+Les protocoles et preuves sont référencés depuis [la matrice de validation](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/matrice-validation.md). Les fondements et exemples sont disponibles dans [Scholar](../scholar/README.md).
 
 ## Développement RAW et base colorimétrique
 
@@ -77,7 +77,7 @@ Sans données LCP correspondantes, le statut indique la non-application.
 Les anciens sidecars v1–v5 migrent avec les deux corrections activées pour
 préserver la politique antérieure. Voir [ADR-0006](../decisions/ADR-0006-restauration-raw-et-retouche-profil.md).
 Voir le [contrat des profils](../camera-profile-engine.md) et le
-[rapport unique](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/analyses/analyse-base-colorimetrique.md).
+[rapport unique](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/analyses/analyse-base-colorimetrique.md).
 
 ### Réduction de bruit : correctif et revalidation
 
@@ -90,7 +90,7 @@ Le rendu non nul change mais les valeurs de réglage du sidecar
 ne sont pas modifiées par ce correctif. Une image ouverte avec son ancien sidecar utilise le
 nouveau moteur : ses anciens TIFF ne constituent pas une validation actuelle.
 Voir [modèle](../architecture/denoising-sharpening.md) et
-[protocole v2](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/protocols/protocole-bruit-v2.md).
+[protocole v2](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/protocols/protocole-bruit-v2.md).
 
 ## Préférences d’interface, distinctes du développement
 
@@ -131,7 +131,7 @@ Teinte et saturation conservent Y en linéaire ; la luminance applique un gain
 sont provisoires, à calibrer sur plusieurs scènes. Les couleurs à canal négatif
 restent intactes dans ce module. Le gamut mapping de sortie peut modifier Y.
 
-Les défauts relevés dans [le corpus étendu](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/analyses/analyse-color-mixer-corpus-etendu-2026-10-04.md)
+Les défauts relevés dans [le corpus étendu](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/analyses/analyse-color-mixer-corpus-etendu-2026-10-04.md)
 ont motivé ces corrections ; ce corpus historique ne valide pas le nouveau
 moteur. Voir [ADR-0005](../decisions/ADR-0005-melangeur-huit-bandes-luminance-bornee.md)
 et le protocole pour les nouveaux exports. Le rendu RAW neutre reste inchangé.

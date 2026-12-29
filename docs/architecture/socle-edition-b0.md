@@ -224,9 +224,9 @@ Critères : [§ 3 et § 11 de la feuille de route](roadmap-beta.md#3-b0--socle-c
 
 | Critère | État | Preuve |
 | --- | --- | --- |
-| Rendu identique sans nouvelle opération | Validé par mesure : 870 rendus sur 870 identiques à l'octet à `dev` `2facc24` (29 RAW CR2 et CR3, 30 états dont le développement signé) | [JSON de parité](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/b0-foundation-parity-v001-20261102T131536Z.json) |
+| Rendu identique sans nouvelle opération | Validé par mesure : 870 rendus sur 870 identiques à l'octet à `dev` `2facc24` (29 RAW CR2 et CR3, 30 états dont le développement signé) | [JSON de parité](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/raw/b0-foundation-parity-v001-20261102T131536Z.json) |
 | Annuler, rétablir, retirer une étape, instantanés | Validé par tests ; panneau accepté visuellement par l'utilisateur le 2 novembre | `editorHistoryTests`, `editHistoryTests`, `historyQmlTests` |
-| Sauvegarde et relecture, conversion des anciens `.ipr` | Validé par tests et sur 50 `.ipr` réels (champs de la recette relus, rendu de la recette convertie non comparé) . Complété le 3 décembre 2026 (section suivante) : 149 `.ipr` réels, dont les 19 sans photo, et des fichiers des versions 7 et 8 écrits par le code de leur époque | `sidecarTests`, [JSON de conversion](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/b0-sidecar-conversion-v001-20261102T131357Z.json) |
+| Sauvegarde et relecture, conversion des anciens `.ipr` | Validé par tests et sur 50 `.ipr` réels (champs de la recette relus, rendu de la recette convertie non comparé) . Complété le 3 décembre 2026 (section suivante) : 149 `.ipr` réels, dont les 19 sans photo, et des fichiers des versions 7 et 8 écrits par le code de leur époque | `sidecarTests`, [JSON de conversion](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/raw/b0-sidecar-conversion-v001-20261102T131357Z.json) |
 | Recette invalide | Validé par tests : document tronqué, valeur non finie, valeurs bornées, historique abîmé écarté sans perdre la recette, fichier plus récent en lecture seule | `sidecarTests` |
 | Fermeture pendant une tâche | Validé par tests : ouverture, rendu, export et tâche bloquée ; 1 s au plus sur un développement de CR3 réel | `editorLifecycleTests`, `taskRunnerTests` |
 | Panne disque | Validé par tests : `.ipr` verrouillé signalé et laissé intact, retouche et historique gardés, enregistrement suivant réussi. Disque réellement plein non essayé | `editorHistoryTests`, `editorBatchTests` |
@@ -291,7 +291,7 @@ format plus récent reste protégée, décalage compris.
 
 Le rendu d'une recette convertie n'est pas comparé à celui de l'ancienne version d'IPR.
 
-Preuve : [corpus de test](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/b0-sidecar-conversion-v002-20261203T191042Z.json). Le détail des 37 photos personnelles n'est pas publié ;
+Preuve : [corpus de test](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/raw/b0-sidecar-conversion-v002-20261203T191042Z.json). Le détail des 37 photos personnelles n'est pas publié ;
 le même outil, `iprSidecarAudit`, donne « 37 converties » sur leur dossier.
 
 ## B0.5 — Passage en bêta (2 novembre 2026)
@@ -310,7 +310,7 @@ Restent ouverts, comme limites connues de la bêta :
 - mélangeur de couleurs : #1 à #5, à retrier ;
 - export DNG hors Lightroom (#9), paquets macOS (#20), infobulles de l'histogramme (#17) ;
 - recettes visuelles du zoom, de la comparaison et des préférences, notées à
-  compléter dans la [matrice](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/matrice-validation.md) ;
+  compléter dans la [matrice](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/matrice-validation.md) ;
 - socle : [issue #21](https://github.com/KimntexX/IPR/issues/21).
 
 La première release bêta sur `main` reste à décider à part.

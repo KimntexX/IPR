@@ -311,6 +311,22 @@ IPR is free software: you can redistribute it and modify it under the terms of t
         <translation>Manage Drives…</translation>
     </message>
     <message>
+        <source>Ouvre un carrousel Instagram ou TikTok vide, dans une fenêtre à part ; ajoutez-y les photos depuis son ruban.</source>
+        <translation>Opens an empty Instagram or TikTok carousel in a separate window; add photos to it from its ribbon.</translation>
+    </message>
+    <message>
+        <source>Nouveau carrousel…</source>
+        <translation>New Carousel…</translation>
+    </message>
+    <message>
+        <source>Ouvre un carrousel enregistré pour le reprendre ou l’exporter de nouveau.</source>
+        <translation>Opens a saved carousel to carry on with it or export it again.</translation>
+    </message>
+    <message>
+        <source>Ouvrir un carrousel…</source>
+        <translation>Open Carousel…</translation>
+    </message>
+    <message>
         <source>Crée et règle vos signatures, et choisit celle écrite sur chaque export.</source>
         <translation>Creates and sets up your signatures, and chooses the one written on every export.</translation>
     </message>
@@ -669,6 +685,17 @@ IPR is free software: you can redistribute it and modify it under the terms of t
     </message>
 </context>
 <context>
+    <name>AutoWhiteBalance</name>
+    <message>
+        <source>Aucune zone neutre trouvée : balance de prise de vue conservée.</source>
+        <translation>No neutral area found: the as-shot white balance is kept.</translation>
+    </message>
+    <message>
+        <source>Le profil couleur ne donne pas de balance des blancs.</source>
+        <translation>The color profile gives no white balance.</translation>
+    </message>
+</context>
+<context>
     <name>CameraDng</name>
     <message>
         <source>Le signal à écrire est vide ou d&apos;un type inattendu.</source>
@@ -901,6 +928,453 @@ IPR is free software: you can redistribute it and modify it under the terms of t
     <message>
         <source>DCP %1 → Rec.2020 linéaire</source>
         <translation>DCP %1 → linear Rec.2020</translation>
+    </message>
+</context>
+<context>
+    <name>CarouselProject</name>
+    <message>
+        <source>Aucun fichier de carrousel n&apos;est indiqué.</source>
+        <translation>No carousel file was given.</translation>
+    </message>
+    <message>
+        <source>Le carrousel n&apos;a pas pu être enregistré dans %1.</source>
+        <translation>The carousel could not be saved to %1.</translation>
+    </message>
+    <message>
+        <source>Le carrousel %1 n&apos;a pas pu être ouvert.</source>
+        <translation>The carousel %1 could not be opened.</translation>
+    </message>
+    <message>
+        <source>Le fichier %1 n&apos;est pas un carrousel d&apos;IPR.</source>
+        <translation>The file %1 is not an IPR carousel.</translation>
+    </message>
+    <message>
+        <source>Ce carrousel vient d&apos;une version plus récente d&apos;IPR.</source>
+        <translation>This carousel comes from a newer version of IPR.</translation>
+    </message>
+    <message>
+        <source>Le format de ce carrousel est inconnu.</source>
+        <translation>The format of this carousel is unknown.</translation>
+    </message>
+</context>
+<context>
+    <name>CarouselRender</name>
+    <message>
+        <source>Le rendu des photos n&apos;est pas disponible.</source>
+        <translation>Photo rendering is not available.</translation>
+    </message>
+    <message>
+        <source>Photo introuvable : %1</source>
+        <translation>Photo not found: %1</translation>
+    </message>
+    <message>
+        <source>Le développement de %1 a échoué.</source>
+        <translation>Developing %1 failed.</translation>
+    </message>
+    <message>
+        <source>Le rendu de %1 a échoué.</source>
+        <translation>Rendering %1 failed.</translation>
+    </message>
+</context>
+<context>
+    <name>CarouselSession</name>
+    <message>
+        <source>Plein écran 9:16 (TikTok)</source>
+        <translation>Full Screen 9:16 (TikTok)</translation>
+    </message>
+    <message>
+        <source>Portrait 4:5 (Instagram)</source>
+        <translation>Portrait 4:5 (Instagram)</translation>
+    </message>
+    <message>
+        <source>Portrait 3:4 (application Instagram)</source>
+        <translation>Portrait 3:4 (Instagram app)</translation>
+    </message>
+    <message>
+        <source>Carré 1:1</source>
+        <translation>Square 1:1</translation>
+    </message>
+    <message>
+        <source>Paysage 1,91:1 (Instagram)</source>
+        <translation>Landscape 1.91:1 (Instagram)</translation>
+    </message>
+    <message>
+        <source>Nouveau carrousel</source>
+        <translation>New carousel</translation>
+    </message>
+    <message numerus="yes">
+        <source>Un carrousel compte au plus %n page(s) : des photos n&apos;ont pas été ajoutées.</source>
+        <translation>
+            <numerusform>A carousel has at most %n page: some photos were not added.</numerusform>
+            <numerusform>A carousel has at most %n pages: some photos were not added.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Carrousel enregistré.</source>
+        <translation>Carousel saved.</translation>
+    </message>
+    <message numerus="yes">
+        <source>Un carrousel compte au plus %n page(s).</source>
+        <translation>
+            <numerusform>A carousel has at most %n page.</numerusform>
+            <numerusform>A carousel has at most %n pages.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Choisissez un dossier d&apos;export.</source>
+        <translation>Choose an export folder.</translation>
+    </message>
+    <message>
+        <source>Impossible de créer le dossier d’export temporaire.</source>
+        <translation>The temporary export folder could not be created.</translation>
+    </message>
+    <message>
+        <source>Ajoutez des photos au carrousel avant de l&apos;exporter.</source>
+        <translation>Add photos to the carousel before exporting it.</translation>
+    </message>
+    <message>
+        <source>Export des pages…</source>
+        <translation>Exporting the pages…</translation>
+    </message>
+    <message>
+        <source>Mémoire insuffisante pour composer le carrousel.</source>
+        <translation>Not enough memory to compose the carousel.</translation>
+    </message>
+    <message>
+        <source>Export annulé.</source>
+        <translation>Export canceled.</translation>
+    </message>
+    <message numerus="yes">
+        <source>Export impossible : %n photo(s) introuvable(s) ou non rendue(s) (%1).</source>
+        <translation>
+            <numerusform>Export impossible: %n photo not found or not rendered (%1).</numerusform>
+            <numerusform>Export impossible: %n photos not found or not rendered (%1).</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n page(s) exportée(s) dans %1.</source>
+        <translation>
+            <numerusform>%n page exported to %1.</numerusform>
+            <numerusform>%n pages exported to %1.</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>CarouselWindow</name>
+    <message>
+        <source>Carrousel — %1</source>
+        <translation>Carousel — %1</translation>
+    </message>
+    <message>
+        <source>Carrousel</source>
+        <translation>Carousel</translation>
+    </message>
+    <message>
+        <source>Choisit le format des pages ; Instagram recadre toutes les pages au format de la première.</source>
+        <translation>Chooses the page format; Instagram crops every page to the format of the first one.</translation>
+    </message>
+    <message>
+        <source>Ajouter la sélection</source>
+        <translation>Add Selection</translation>
+    </message>
+    <message>
+        <source>Ajoute les photos sélectionnées dans le ruban, une par page, après les pages existantes.</source>
+        <translation>Adds the photos selected in the filmstrip, one per page, after the existing pages.</translation>
+    </message>
+    <message>
+        <source>Ajouter des photos…</source>
+        <translation>Add Photos…</translation>
+    </message>
+    <message>
+        <source>Choisit des photos sur le disque et les ajoute, une par page.</source>
+        <translation>Picks photos on disk and adds them, one per page.</translation>
+    </message>
+    <message>
+        <source>Ajouter une page</source>
+        <translation>Add Page</translation>
+    </message>
+    <message>
+        <source>Ajoute une page vide à la fin du carrousel.</source>
+        <translation>Adds an empty page at the end of the carousel.</translation>
+    </message>
+    <message>
+        <source>Fond…</source>
+        <translation>Background…</translation>
+    </message>
+    <message>
+        <source>Règle la couleur ou l’image de fond, son flou et son assombrissement.</source>
+        <translation>Sets the background color or image, its blur and its darkening.</translation>
+    </message>
+    <message>
+        <source>Repères</source>
+        <translation>Guides</translation>
+    </message>
+    <message>
+        <source>Montre le recadrage de la grille du profil Instagram sur la première page et, en plein écran, la zone couverte par les boutons de TikTok.</source>
+        <translation>Shows the Instagram profile grid crop on the first page and, in full screen, the area covered by the TikTok buttons.</translation>
+    </message>
+    <message>
+        <source>Zoom</source>
+        <translation>Zoom</translation>
+    </message>
+    <message>
+        <source>Annuler</source>
+        <translation>Undo</translation>
+    </message>
+    <message>
+        <source>Rétablir</source>
+        <translation>Redo</translation>
+    </message>
+    <message>
+        <source>Nouveau</source>
+        <translation>New</translation>
+    </message>
+    <message>
+        <source>Commence un carrousel vide ; le carrousel en cours est d’abord enregistré si vous le souhaitez.</source>
+        <translation>Starts an empty carousel; the current one is saved first if you wish.</translation>
+    </message>
+    <message>
+        <source>Ouvrir…</source>
+        <translation>Open…</translation>
+    </message>
+    <message>
+        <source>Ouvre un carrousel enregistré (.iprcarousel).</source>
+        <translation>Opens a saved carousel (.iprcarousel).</translation>
+    </message>
+    <message>
+        <source>Enregistrer</source>
+        <translation>Save</translation>
+    </message>
+    <message>
+        <source>Enregistre le carrousel : pages, cadres et liens vers les photos, sans les copier.</source>
+        <translation>Saves the carousel: pages, frames and links to the photos, without copying them.</translation>
+    </message>
+    <message>
+        <source>Exporter…</source>
+        <translation>Export…</translation>
+    </message>
+    <message>
+        <source>Écrit une image JPEG par page, numérotée dans l’ordre, au format de la plateforme.</source>
+        <translation>Writes one JPEG image per page, numbered in order, at the platform’s format.</translation>
+    </message>
+    <message>
+        <source>Envoyer vers drive-photo…</source>
+        <translation>Send to drive-photo…</translation>
+    </message>
+    <message>
+        <source>Exporte les pages puis les envoie dans un dossier de drive-photo.</source>
+        <translation>Exports the pages, then sends them to a drive-photo folder.</translation>
+    </message>
+    <message>
+        <source>Instagram n’accepte que %1 pages : les suivantes ne seront pas publiées.</source>
+        <translation>Instagram accepts only %1 pages: the following ones will not be published.</translation>
+    </message>
+    <message>
+        <source>Page %1</source>
+        <translation>Page %1</translation>
+    </message>
+    <message>
+        <source>Avance la page d’un rang, avec ses photos.</source>
+        <translation>Moves the page one place forward, with its photos.</translation>
+    </message>
+    <message>
+        <source>Recule la page d’un rang, avec ses photos.</source>
+        <translation>Moves the page one place back, with its photos.</translation>
+    </message>
+    <message>
+        <source>Insère une page vide après celle-ci.</source>
+        <translation>Inserts an empty page after this one.</translation>
+    </message>
+    <message>
+        <source>Supprime la page et les photos qui y commencent. Annuler la rétablit.</source>
+        <translation>Deletes the page and the photos that start on it. Undo brings it back.</translation>
+    </message>
+    <message>
+        <source>Photo introuvable : %1</source>
+        <translation>Photo not found: %1</translation>
+    </message>
+    <message>
+        <source>Rendu avec la recette…</source>
+        <translation>Rendering with the recipe…</translation>
+    </message>
+    <message>
+        <source>Grille du profil (3:4)</source>
+        <translation>Profile grid (3:4)</translation>
+    </message>
+    <message>
+        <source>%1 — double-clic pour l’ajouter à la fin, ou glissez-la sur une page.</source>
+        <translation>%1 — double-click to add it at the end, or drag it onto a page.</translation>
+    </message>
+    <message>
+        <source>Retirer cette photo du ruban du carrousel. Le fichier n’est pas supprimé.</source>
+        <translation>Removes this photo from the carousel’s ribbon. The file is not deleted.</translation>
+    </message>
+    <message>
+        <source>Réafficher (%1)</source>
+        <translation>Show Again (%1)</translation>
+    </message>
+    <message>
+        <source>Remet dans le ruban les photos que vous en avez retirées.</source>
+        <translation>Puts back in the ribbon the photos you removed from it.</translation>
+    </message>
+    <message>
+        <source>Ouvrez un dossier dans la fenêtre principale : ses photos s’affichent ici.</source>
+        <translation>Open a folder in the main window: its photos appear here.</translation>
+    </message>
+    <message>
+        <source>Annuler l’export</source>
+        <translation>Cancel Export</translation>
+    </message>
+    <message numerus="yes">
+        <source>%1 × %2 px par page · %n page(s)</source>
+        <translation>
+            <numerusform>%1 × %2 px per page · %n page</numerusform>
+            <numerusform>%1 × %2 px per page · %n pages</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Chargement des photos…</source>
+        <translation>Loading the photos…</translation>
+    </message>
+    <message>
+        <source>%1 / %2 photos rendues avec leurs réglages</source>
+        <translation>%1 / %2 photos rendered with their edits</translation>
+    </message>
+    <message>
+        <source>Continuer sans attendre</source>
+        <translation>Continue Without Waiting</translation>
+    </message>
+    <message>
+        <source>Faire pivoter d’un quart de tour</source>
+        <translation>Rotate a Quarter Turn</translation>
+    </message>
+    <message>
+        <source>Remplir la page</source>
+        <translation>Fill the Page</translation>
+    </message>
+    <message>
+        <source>Ajuster à la page</source>
+        <translation>Fit to the Page</translation>
+    </message>
+    <message>
+        <source>Mettre au premier plan</source>
+        <translation>Bring to Front</translation>
+    </message>
+    <message>
+        <source>Mettre à l’arrière-plan</source>
+        <translation>Send to Back</translation>
+    </message>
+    <message>
+        <source>Utiliser comme fond</source>
+        <translation>Use as Background</translation>
+    </message>
+    <message>
+        <source>Retirer du carrousel</source>
+        <translation>Remove from Carousel</translation>
+    </message>
+    <message>
+        <source>Couleur</source>
+        <translation>Color</translation>
+    </message>
+    <message>
+        <source>Image : %1</source>
+        <translation>Image: %1</translation>
+    </message>
+    <message>
+        <source>Pas d’image de fond</source>
+        <translation>No background image</translation>
+    </message>
+    <message>
+        <source>Choisir…</source>
+        <translation>Choose…</translation>
+    </message>
+    <message>
+        <source>Retirer</source>
+        <translation>Remove</translation>
+    </message>
+    <message>
+        <source>Flou</source>
+        <translation>Blur</translation>
+    </message>
+    <message>
+        <source>Assombrir</source>
+        <translation>Darken</translation>
+    </message>
+    <message>
+        <source>Couleur du fond</source>
+        <translation>Background Color</translation>
+    </message>
+    <message>
+        <source>Ajouter des photos au carrousel</source>
+        <translation>Add Photos to the Carousel</translation>
+    </message>
+    <message>
+        <source>Photos (*.cr2 *.cr3 *.dng *.nef *.arw *.raf *.orf *.rw2 *.jpg *.jpeg *.tif *.tiff *.png)</source>
+        <translation>Photos (*.cr2 *.cr3 *.dng *.nef *.arw *.raf *.orf *.rw2 *.jpg *.jpeg *.tif *.tiff *.png)</translation>
+    </message>
+    <message>
+        <source>Tous les fichiers (*)</source>
+        <translation>All files (*)</translation>
+    </message>
+    <message>
+        <source>Image de fond du carrousel</source>
+        <translation>Carousel Background Image</translation>
+    </message>
+    <message>
+        <source>Ouvrir un carrousel</source>
+        <translation>Open Carousel</translation>
+    </message>
+    <message>
+        <source>Carrousels IPR (*.iprcarousel)</source>
+        <translation>IPR carousels (*.iprcarousel)</translation>
+    </message>
+    <message>
+        <source>Enregistrer le carrousel</source>
+        <translation>Save Carousel</translation>
+    </message>
+    <message>
+        <source>Dossier des pages</source>
+        <translation>Pages Folder</translation>
+    </message>
+    <message>
+        <source>Exporter les pages</source>
+        <translation>Export the Pages</translation>
+    </message>
+    <message>
+        <source>Nom</source>
+        <translation>Name</translation>
+    </message>
+    <message>
+        <source>Dossier</source>
+        <translation>Folder</translation>
+    </message>
+    <message>
+        <source>Choisissez un dossier</source>
+        <translation>Choose a folder</translation>
+    </message>
+    <message>
+        <source>Qualité JPEG</source>
+        <translation>JPEG quality</translation>
+    </message>
+    <message>
+        <source>Fichiers %1_01.jpg à %1_%2.jpg, en sRGB, %3 × %4 px. Un fichier existant n’est jamais remplacé.</source>
+        <translation>Files %1_01.jpg to %1_%2.jpg, in sRGB, %3 × %4 px. An existing file is never replaced.</translation>
+    </message>
+    <message>
+        <source>Exporter</source>
+        <translation>Export</translation>
+    </message>
+    <message>
+        <source>Enregistrer le carrousel ?</source>
+        <translation>Save the carousel?</translation>
+    </message>
+    <message>
+        <source>Le carrousel « %1 » a des changements qui ne sont pas enregistrés.</source>
+        <translation>The carousel “%1” has changes that are not saved.</translation>
+    </message>
+    <message>
+        <source>Ne pas enregistrer</source>
+        <translation>Don’t Save</translation>
     </message>
 </context>
 <context>
@@ -1164,6 +1638,10 @@ IPR is free software: you can redistribute it and modify it under the terms of t
         <translation>RAW — linear sRGB</translation>
     </message>
     <message>
+        <source>Impossible de convertir l’image vers le profil de l’écran.</source>
+        <translation>The image could not be converted to the monitor’s profile.</translation>
+    </message>
+    <message>
         <source>IPR n’a pas pu préparer le rendu couleur de cette image. Les détails sont dans le journal.</source>
         <translation>IPR could not prepare the color rendering of this image. The details are in the log.</translation>
     </message>
@@ -1223,6 +1701,155 @@ IPR is free software: you can redistribute it and modify it under the terms of t
     <message>
         <source>Vue pleine résolution indisponible : %1</source>
         <translation>Full-resolution view unavailable: %1</translation>
+    </message>
+</context>
+<context>
+    <name>DisplayColor</name>
+    <message>
+        <source>Le profil ICC de l’écran est illisible.</source>
+        <translation>The monitor’s ICC profile cannot be read.</translation>
+    </message>
+    <message>
+        <source>Ce profil ICC ne peut pas servir à l’affichage (profil d’entrée seulement).</source>
+        <translation>This ICC profile cannot be used for display (input profile only).</translation>
+    </message>
+    <message>
+        <source>Profil sans nom</source>
+        <translation>Unnamed profile</translation>
+    </message>
+</context>
+<context>
+    <name>DisplayColorManager</name>
+    <message>
+        <source>Gestion des couleurs de l’écran désactivée : l’aperçu est en sRGB.</source>
+        <translation>Display color management is off: the preview is in sRGB.</translation>
+    </message>
+    <message>
+        <source>Le profil choisi est introuvable ou illisible : %1. L’aperçu est en sRGB.</source>
+        <translation>The chosen profile cannot be found or read: %1. The preview is in sRGB.</translation>
+    </message>
+    <message>
+        <source>Le système convertit déjà les couleurs pour cet écran (HDR ou gestion automatique des couleurs) : IPR lui envoie du sRGB.</source>
+        <translation>The system already converts colors for this monitor (HDR or automatic color management): IPR sends it sRGB.</translation>
+    </message>
+    <message>
+        <source>Aucun profil ICC n’est associé à cet écran : l’aperçu est en sRGB.</source>
+        <translation>No ICC profile is assigned to this monitor: the preview is in sRGB.</translation>
+    </message>
+    <message>
+        <source>Profil de l’écran détecté.</source>
+        <translation>Monitor profile detected.</translation>
+    </message>
+    <message>
+        <source>Profil choisi dans les préférences.</source>
+        <translation>Profile chosen in the preferences.</translation>
+    </message>
+    <message>
+        <source>%1 L’aperçu est en sRGB.</source>
+        <translation>%1 The preview is in sRGB.</translation>
+    </message>
+    <message>
+        <source>Géré par le système</source>
+        <translation>Managed by the system</translation>
+    </message>
+    <message>
+        <source>Aucun profil</source>
+        <translation>No profile</translation>
+    </message>
+    <message>
+        <source>Profil illisible</source>
+        <translation>Unreadable profile</translation>
+    </message>
+    <message>
+        <source>Profil sans nom</source>
+        <translation>Unnamed profile</translation>
+    </message>
+    <message>
+        <source>Fichier introuvable ou illisible.</source>
+        <translation>File not found or unreadable.</translation>
+    </message>
+    <message>
+        <source>Les préférences ne peuvent pas être enregistrées.</source>
+        <translation>The preferences cannot be saved.</translation>
+    </message>
+    <message>
+        <source>Profil : %1</source>
+        <translation>Profile: %1</translation>
+    </message>
+</context>
+<context>
+    <name>DisplayPreferencesPane</name>
+    <message>
+        <source>Gestion des couleurs de l’écran</source>
+        <translation>Display color management</translation>
+    </message>
+    <message>
+        <source>Décochez pour comparer avec un aperçu en sRGB simple, sans le profil de l’écran.</source>
+        <translation>Clear to compare with a plain sRGB preview, without the monitor’s profile.</translation>
+    </message>
+    <message>
+        <source>Convertir l’aperçu pour le profil de l’écran</source>
+        <translation>Convert the preview for the monitor’s profile</translation>
+    </message>
+    <message>
+        <source>Profil utilisé : %1</source>
+        <translation>Profile in use: %1</translation>
+    </message>
+    <message>
+        <source>La gestion des couleurs de l’écran est indisponible dans cette fenêtre.</source>
+        <translation>Display color management is unavailable in this window.</translation>
+    </message>
+    <message>
+        <source>Écrans</source>
+        <translation>Monitors</translation>
+    </message>
+    <message>
+        <source>%1 (fenêtre d’IPR) : %2</source>
+        <translation>%1 (IPR window): %2</translation>
+    </message>
+    <message>
+        <source>%1 : %2</source>
+        <translation>%1: %2</translation>
+    </message>
+    <message>
+        <source>Profil ICC</source>
+        <translation>ICC profile</translation>
+    </message>
+    <message>
+        <source>Celui que le système associe à chaque écran.</source>
+        <translation>The one the system assigns to each monitor.</translation>
+    </message>
+    <message>
+        <source>Fichier choisi, pour tous les écrans : %1</source>
+        <translation>Chosen file, for every monitor: %1</translation>
+    </message>
+    <message>
+        <source>Utilise un fichier ICC à la place du profil du système, par exemple celui de votre sonde de calibration.</source>
+        <translation>Uses an ICC file instead of the system’s profile, for example the one made by your calibration device.</translation>
+    </message>
+    <message>
+        <source>Choisir un fichier ICC…</source>
+        <translation>Choose an ICC file…</translation>
+    </message>
+    <message>
+        <source>Revient au profil que le système associe à chaque écran.</source>
+        <translation>Goes back to the profile the system assigns to each monitor.</translation>
+    </message>
+    <message>
+        <source>Profil du système</source>
+        <translation>System profile</translation>
+    </message>
+    <message>
+        <source>Seul l’affichage suit l’écran : les exports, l’histogramme et les valeurs RVB restent en sRGB. Un profil décrit l’écran mais ne le calibre pas ; une sonde de calibration le mesure.</source>
+        <translation>Only the display follows the monitor: exports, the histogram and the RGB readouts stay in sRGB. A profile describes the monitor but does not calibrate it; a calibration device measures it.</translation>
+    </message>
+    <message>
+        <source>Choisir le profil ICC de l’écran</source>
+        <translation>Choose the monitor’s ICC profile</translation>
+    </message>
+    <message>
+        <source>Profils ICC (*.icc *.icm)</source>
+        <translation>ICC profiles (*.icc *.icm)</translation>
     </message>
 </context>
 <context>
@@ -2115,10 +2742,6 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
         <translation>Point Color</translation>
     </message>
     <message>
-        <source>Balance automatique</source>
-        <translation>Auto White Balance</translation>
-    </message>
-    <message>
         <source>Courbe de tonalité</source>
         <translation>Tone Curve</translation>
     </message>
@@ -2366,6 +2989,10 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
         <translation>Camera preview shown. IPR is developing the RAW…</translation>
     </message>
     <message>
+        <source>Aperçu affiché. IPR développe la photo dès que vous vous y arrêtez.</source>
+        <translation>Preview shown. IPR develops the photo once you stop on it.</translation>
+    </message>
+    <message>
         <source>Mémoire libérée. IPR reprend le traitement.</source>
         <translation>Memory freed. IPR resumes processing.</translation>
     </message>
@@ -2398,6 +3025,14 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
     <message>
         <source>Le fichier a été déplacé ou supprimé. Choisissez-le de nouveau.</source>
         <translation>The file was moved or deleted. Choose it again.</translation>
+    </message>
+    <message>
+        <source>Échec de l’enregistrement de la note de « %1 » : vérifiez les permissions du dossier.</source>
+        <translation>Could not save the rating of “%1”: check the folder permissions.</translation>
+    </message>
+    <message>
+        <source>Aperçu de %1…</source>
+        <translation>Preview of %1…</translation>
     </message>
     <message>
         <source>Écrivez le texte de la signature avant de l’ajouter.</source>
@@ -2444,6 +3079,10 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
     <message>
         <source>profil enregistré modifié</source>
         <translation>saved profile has changed</translation>
+    </message>
+    <message>
+        <source>Ouvrez une photo RAW pour estimer sa balance des blancs.</source>
+        <translation>Open a RAW photo to estimate its white balance.</translation>
     </message>
     <message>
         <source>Débruitage IA réservé aux images RAW.</source>
@@ -2712,10 +3351,6 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
 </context>
 <context>
     <name>ImageLoading</name>
-    <message>
-        <source>Choisissez la balance des blancs du boîtier pour utiliser le débruitage IA.</source>
-        <translation>Choose the camera white balance to use AI denoising.</translation>
-    </message>
     <message>
         <source>Le débruitage IA n’a pas été appliqué à cette photo. Le journal indique la cause.</source>
         <translation>AI denoising was not applied to this photo. The log gives the cause.</translation>
@@ -3819,6 +4454,10 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
         <translation>The denoising model is unreadable or incompatible. Check its installation.</translation>
     </message>
     <message>
+        <source>Cette version d’IPR ne contient pas le modèle de débruitage IA (fichier attendu : %1).</source>
+        <translation>This version of IPR does not include the AI denoise model (expected file: %1).</translation>
+    </message>
+    <message>
         <source>Modèle de débruitage IA illisible : %1</source>
         <translation>Could not read the AI denoise model: %1</translation>
     </message>
@@ -4572,6 +5211,18 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
         <translation>Exports these photos without a signature, even when every export is signed automatically.</translation>
     </message>
     <message>
+        <source>Créer un carrousel avec la sélection (%1)…</source>
+        <translation>Create a Carousel with the Selection (%1)…</translation>
+    </message>
+    <message>
+        <source>Créer un carrousel…</source>
+        <translation>Create a Carousel…</translation>
+    </message>
+    <message>
+        <source>Compose un carrousel Instagram ou TikTok avec ces photos, une par page, dans une fenêtre à part.</source>
+        <translation>Composes an Instagram or TikTok carousel with these photos, one per page, in a separate window.</translation>
+    </message>
+    <message>
         <source>Dupliquer : raccordement moteur requis</source>
         <translation>Duplicate: engine support required</translation>
     </message>
@@ -4723,6 +5374,14 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
     <message>
         <source>Configure les options de développement RAW et autorise les outils IA.</source>
         <translation>Configures RAW development options and enables AI tools.</translation>
+    </message>
+    <message>
+        <source>Écran</source>
+        <translation>Display</translation>
+    </message>
+    <message>
+        <source>Montre le profil couleur de chaque écran et celui que suit l’aperçu.</source>
+        <translation>Shows the color profile of each monitor and the one the preview follows.</translation>
     </message>
     <message>
         <source>Objectifs</source>
@@ -4939,14 +5598,6 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
         <translation>Chooses the profile that shapes the color and tone of the RAW image.</translation>
     </message>
     <message>
-        <source>Estime la balance des blancs à partir de la photo au lieu des réglages de prise de vue.</source>
-        <translation>Estimates white balance from the photo instead of using the capture settings.</translation>
-    </message>
-    <message>
-        <source>Balance des blancs automatique</source>
-        <translation>Auto White Balance</translation>
-    </message>
-    <message>
         <source>Profils DCP/LCP et réglages enregistrés par image dans le fichier .ipr. Camera Neutral et calibration actifs par défaut pour les boîtiers et modes compatibles. Configuration de calibration mise à jour automatiquement. Nouveaux ISO et hautes lumières à vérifier visuellement ; un boîtier ou mode inconnu ne reçoit pas une règle d&apos;un autre appareil.</source>
         <translation>DCP and LCP profiles and settings are saved per image in its .ipr sidecar. Camera Neutral and calibration are enabled by default for supported cameras and modes. The calibration configuration updates automatically. Check new ISO settings and highlights visually. Unknown cameras or modes only use rules that match them.</translation>
     </message>
@@ -5050,10 +5701,6 @@ Profile exposure compensation: %1 EV, effective baseline %2 EV.
     <message>
         <source>Choisissez un fichier de calibration compatible pour cette photo.</source>
         <translation>Choose a calibration file that matches this photo.</translation>
-    </message>
-    <message>
-        <source>Choisissez la balance des blancs du boîtier pour appliquer la calibration RAW.</source>
-        <translation>Choose the camera white balance to apply the RAW calibration.</translation>
     </message>
     <message>
         <source>Ouvrez un RAW compatible pour régler les corrections optiques.</source>
@@ -5448,6 +6095,18 @@ Profile exposure compensation: %1 EV, effective baseline %2 EV.
         <translation>Color</translation>
     </message>
     <message>
+        <source>Balance des blancs</source>
+        <translation>White balance</translation>
+    </message>
+    <message>
+        <source>Estime la température et la nuance à partir des zones neutres de la photo. Les curseurs restent réglables ensuite.</source>
+        <translation>Estimates the temperature and tint from the neutral areas of the photo. The sliders stay adjustable afterward.</translation>
+    </message>
+    <message>
+        <source>Auto</source>
+        <translation>Auto</translation>
+    </message>
+    <message>
         <source>Vers la gauche, le rendu devient plus froid. Vers la droite, plus chaud.</source>
         <translation>Move left for cooler colors or right for warmer colors.</translation>
     </message>
@@ -5792,6 +6451,10 @@ Profile exposure compensation: %1 EV, effective baseline %2 EV.
     <message>
         <source>Envoyer la sélection vers un drive…</source>
         <translation>Send Selection to a Drive…</translation>
+    </message>
+    <message>
+        <source>Nouveau carrousel…</source>
+        <translation>New Carousel…</translation>
     </message>
     <message>
         <source>Photo</source>

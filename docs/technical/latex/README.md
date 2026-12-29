@@ -33,7 +33,7 @@ Relecture du 22 octobre 2026 sur `dev` (`a15f703`) : master Rec.2020,
 sidecar v6, contrôleur mémoire, ordre des traitements et diagrammes actualisés.
 Les chapitres réservés restent vides. Les campagnes historiques décrites dans
 le chapitre Qualité ne sont pas de nouveaux résultats de cette relecture.
-Voir [le bilan documentaire](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/reports/documentation-audit-2026-10-22.md).
+Voir [le bilan documentaire](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/reports/documentation-audit-2026-10-22.md).
 
 
 Actualisation du 8 octobre 2026 : version documentaire 0.3, recette RAW v5,
@@ -43,7 +43,7 @@ forme 12 pt / interligne 1,5. Le PDF historique était nommé
 pas un document téléchargeable du dépôt.
 Le nom habituel est régénéré avec `./build.ps1` après fermeture de son aperçu. Les données et
 graphiques reproductibles sont référencés depuis
-[metrics](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/metrics/README.md), sans les confondre avec des
+[metrics](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/metrics/README.md), sans les confondre avec des
 benchmarks du build actuel.
 
 Les chapitres « Recadrage et effets géométriques », « Masques et retouche locale » et « Intégration de l'intelligence artificielle » sont délibérément vides : ils ne doivent être complétés qu'après validation de leur conception. Les rapports d'expérimentation datés sont organisés dans `docs/validation` et `docs/reports` ; la migration est consignée dans `docs/reports/migration-registry.md`.

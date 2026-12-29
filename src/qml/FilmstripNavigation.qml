@@ -38,7 +38,7 @@ RowLayout {
     }
     function navigate(direction) {
         const target = currentIndex + direction
-        if (editor.busy || currentIndex < 0 || target < 0 || target >= imageCount)
+        if (currentIndex < 0 || target < 0 || target >= imageCount)
             return
         editor.loadImage(folderItems.items.get(target).model.fileUrl)
     }
@@ -71,7 +71,7 @@ RowLayout {
             rightPadding: 0
             topPadding: 0
             bottomPadding: 0
-            enabled: !root.editor.busy && root.currentIndex >= 0 && targetName.length > 0
+            enabled: root.currentIndex >= 0 && targetName.length > 0
             hoverEnabled: true
             Accessible.name: modelData < 0 ? qsTr("Image précédente") : qsTr("Image suivante")
             Accessible.description: targetName

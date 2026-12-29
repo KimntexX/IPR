@@ -124,7 +124,7 @@ encore migré, si bien que le coût réel à l'usage reste à mesurer.
 
 ### Premier noyau d'O3 : le flou gaussien, le plus sensible
 
-[Preuve](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/image-kernel-gaussian-v001-20261105.json), révision `b026746`, tolérance fixée dans l'outil avant toute
+[Preuve](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/raw/image-kernel-gaussian-v001-20261105.json), révision `b026746`, tolérance fixée dans l'outil avant toute
 mesure : 1e-5, sous un pas de 16 bits. Médiane de trois essais à 8 threads, 3 canaux, sur un i7-12700K occupé par ailleurs ;
 image de synthèse, sans module réel derrière.
 
@@ -152,8 +152,8 @@ image de synthèse, sans module réel derrière.
 ### Premier module migré : le contraste local
 
 Texture et clarté, soit le plan de luminance flouté avec le bord répété. La couche image gagne ce second bord et l'écriture dans un
-tampon existant ; [le noyau reste dans la tolérance](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/image-kernel-gaussian-v002-20261105.json), à 3,6e-7 au plus.
-[Preuve de l'export](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/local-contrast-export-v001-20261105.json) : texture 50, clarté 30, TIFF 16 bits en pleine
+tampon existant ; [le noyau reste dans la tolérance](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/raw/image-kernel-gaussian-v002-20261105.json), à 3,6e-7 au plus.
+[Preuve de l'export](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/raw/local-contrast-export-v001-20261105.json) : texture 50, clarté 30, TIFF 16 bits en pleine
 résolution, médiane de trois exports par le vrai éditeur.
 
 | Photo | Export avec OpenCV | Export avec la couche image | Plus grand écart, sur 65 535 | Valeurs qui diffèrent |
@@ -172,7 +172,7 @@ résolution, médiane de trois exports par le vrai éditeur.
 
 ### Deuxième module : le curseur « Flou gaussien »
 
-Le cas défavorable, car ce flou large porte sur toute l'image en pleine résolution. [Preuve](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/gaussian-blur-slider-v001-20261105.json) :
+Le cas défavorable, car ce flou large porte sur toute l'image en pleine résolution. [Preuve](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/raw/gaussian-blur-slider-v001-20261105.json) :
 curseur au maximum, soit un sigma de 10 pixels, TIFF 16 bits, médiane de trois.
 
 | Photo | Export avec OpenCV | Avec la couche image | Aperçu avec OpenCV | Avec la couche image | Plus grand écart, sur 65 535 | Valeurs qui diffèrent |
@@ -189,8 +189,8 @@ curseur au maximum, soit un sigma de 10 pixels, TIFF 16 bits, médiane de trois.
 
 La couche image gagne le troisième bord, le dernier pixel répété. **Une erreur de ma part est corrigée au passage :** pour des sigmas
 fractionnaires, le rayon pouvait différer d'un pixel de celui d'OpenCV, sans effet visible ; il suit maintenant sa règle exacte, et
-[le noyau reste dans la tolérance](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/image-kernel-gaussian-v003-20261105.json).
-[Preuve](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/image-layer-render-modules-v001-20261105.json) : voile 40, grain 30, accentuation 60, bruit 40 et 40, médiane de trois.
+[le noyau reste dans la tolérance](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/raw/image-kernel-gaussian-v003-20261105.json).
+[Preuve](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/raw/image-layer-render-modules-v001-20261105.json) : voile 40, grain 30, accentuation 60, bruit 40 et 40, médiane de trois.
 
 | Photo | Export avec OpenCV | Avec la couche image | Aperçu avec OpenCV | Avec la couche image | Plus grand écart, sur 65 535 | Valeurs qui diffèrent |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -203,7 +203,7 @@ La retouche n'est tenue que par ses propres tests, pas par cet export.
 ### Derniers flous : dématriçage, géométrie, empilement, panorama
 
 La couche image gagne un sigma par axe, pour l'anticrénelage de la géométrie.
-[Preuve](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/image-layer-remaining-modules-v001-20261105.json).
+[Preuve](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/raw/image-layer-remaining-modules-v001-20261105.json).
 
 | Mesure | Avec OpenCV | Avec la couche image |
 | --- | --- | --- |
@@ -226,9 +226,9 @@ La couche image gagne un sigma par axe, pour l'anticrénelage de la géométrie.
 ### Redimensionnement
 
 Bilinéaire et par zone, comme OpenCV les calcule en flottants, agrandissement par zone et échelles données compris.
-[Noyau](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/image-kernel-resize-v001-20261105.json) : 6e-8 au plus du code d'OpenCV. **Intel IPP**, qu'OpenCV appelait
+[Noyau](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/raw/image-kernel-resize-v001-20261105.json) : 6e-8 au plus du code d'OpenCV. **Intel IPP**, qu'OpenCV appelait
 pour certains agrandissements bilinéaires, s'écarte lui-même de ce code jusqu'à 6e-5, soit 4 niveaux sur 65 535 ; l'outil mesure les
-deux. [Modules](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/image-layer-resize-v001-20261105.json) :
+deux. [Modules](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/raw/image-layer-resize-v001-20261105.json) :
 
 - **Exports avec voile, texture et clarté : identiques au bit près**, et aussi rapides.
 - **Empilement et panorama : identiques au bit près**, recalage, bruit, cadre et images compris.
@@ -243,7 +243,7 @@ travaille désormais sur des copies neuves.
 
 ### Déformations, rotations, symétries, bordures et pyramide
 
-[Noyaux](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/image-kernel-warp-arrange-v001-20261105.json), [modules](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/image-layer-warp-arrange-v001-20261105.json).
+[Noyaux](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/raw/image-kernel-warp-arrange-v001-20261105.json), [modules](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/raw/image-layer-warp-arrange-v001-20261105.json).
 
 - **Lanczos** lit ses poids au 1/32 de pixel, comme OpenCV : **identique au bit près**, en remap comme en perspective. C'est lui
   qui sert l'export de la géométrie, l'empilement et le panorama ; ces exports sortent identiques au bit près.
@@ -266,7 +266,7 @@ travaille désormais sur des copies neuves.
 
 ### Petits filtres : Sobel, Laplacien, médian, moyenne en boîte, minimum et maximum
 
-[Noyaux](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/image-kernel-neighbourhood-v001-20261105.json), [modules](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/image-layer-neighbourhood-v001-20261105.json).
+[Noyaux](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/raw/image-kernel-neighbourhood-v001-20261105.json), [modules](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/raw/image-layer-neighbourhood-v001-20261105.json).
 
 - **Sobel à 5e-7 ; tous les autres identiques au bit près.** Le médian passe par des réseaux de sélection (19 comparaisons pour
   9 valeurs, 99 pour 25), vérifiés contre un tri complet, égalités comprises ; minimum et maximum lisent aussi les octets.
@@ -285,7 +285,7 @@ travaille désormais sur des copies neuves.
 
 Canaux séparés et réunis, produits, quotients, mélanges, bornes, racines, transformations, masques en octets, et les réductions :
 comptage, extrêmes avec leur place, moyenne et écart-type (`93e5ace`).
-[Noyaux](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/image-kernel-pixels-v001-20261106.json), [modules](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/image-layer-pixels-v001-20261106.json).
+[Noyaux](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/raw/image-kernel-pixels-v001-20261106.json), [modules](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/raw/image-layer-pixels-v001-20261106.json).
 
 - **Contre OpenCV : à un arrondi de flottant près, les réductions identiques.**
 - **Sur les modules** : exports avec réglages à 5 niveaux sur 65 535 au plus, sur 0,07 % des valeurs ; exports neutres à 24 niveaux
@@ -298,7 +298,7 @@ comptage, extrêmes avec leur place, moyenne et écart-type (`93e5ace`).
 
 Mise en correspondance de blocs, corrélation de phase et sa fenêtre de Hann, vecteurs propres symétriques, Cholesky, valeurs
 singulières, déterminant et rotation la plus proche (`6bfeaa2`) : empilement, panorama, profil de l'appareil, grain.
-[Noyaux](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/image-kernel-analysis-v001-20261106.json), [modules](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/image-layer-analysis-v001-20261106.json).
+[Noyaux](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/raw/image-kernel-analysis-v001-20261106.json), [modules](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/raw/image-layer-analysis-v001-20261106.json).
 
 - **Fenêtre de Hann identique au bit près ; algèbre linéaire à 1e-14 ; scores de correspondance à 2e-5, aux mêmes pics.** La
   décomposition en valeurs singulières, par Jacobi, va beaucoup plus vite que celle d'OpenCV, qui calcule une matrice U complète.
@@ -326,7 +326,7 @@ singulières, déterminant et rotation la plus proche (`6bfeaa2`) : empilement, 
 - **Les petits types** (`Vec`, `Matx`, `Point`, `Rect`, `Size`, environ 1 250 usages) deviennent ceux de la couche image. Leur
   arithmétique est celle d'OpenCV, expression pour expression : mêmes conversions, même ordre des sommes, division par produit avec
   l'inverse, arrondi au plus proche avec égalité au pair, intersection de rectangles par sa formule, inverse par cofacteurs.
-  [Oracle](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/image-kernel-types-v002-20261106.json), [modules](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/image-layer-types-v001-20261106.json) : chaque opération sur 20 000 valeurs aléatoires et limites,
+  [Oracle](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/raw/image-kernel-types-v002-20261106.json), [modules](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/raw/image-layer-types-v001-20261106.json) : chaque opération sur 20 000 valeurs aléatoires et limites,
   **bits identiques**. Seule différence voulue : au-delà de la plage des entiers, OpenCV rend `INT_MIN` quel que soit le signe, la
   couche image la borne la plus proche.
 - **Une surprise lue dans le code d'OpenCV** : pour une matrice 3 × 3, `inv(DECOMP_CHOLESKY)` ignore la méthode et inverse par
@@ -341,7 +341,7 @@ sans le dire (masters, contextes du signal caméra, cartes locales, caches, rés
 ou `sharedCopy` de la structure, pixels gelés pour tous leurs détenteurs ; qui veut écrire clone. Le partage par pointeur avec copie
 locale reste une piste d'optimisation, jugée lourde à maintenir ; elle n'est pas engagée.
 
-Lots, chacun mesuré sur photos ([preuve](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/image-layer-mat-v001-20261106.json)) :
+Lots, chacun mesuré sur photos ([preuve](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/raw/image-layer-mat-v001-20261106.json)) :
 
 | Lot | Commit | Résultat |
 | --- | --- | --- |
@@ -362,7 +362,7 @@ Lots, chacun mesuré sur photos ([preuve](https://github.com/KimntexX/IPR/blob/a
   développement RAW mesuraient donc l'ancien code. Le premier contrôle avec une sonde reconstruite trouve les exports identiques au
   bit près à ceux du lot de l'arithmétique : ces lots sont bien neutres sur les exports. Les mesures vérifient désormais que chaque
   programme mesuré est plus récent que le moteur.
-- **La sortie complète, le 7 novembre 2026** ([preuve](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/image-layer-mat-v002-20261107.json)) :
+- **La sortie complète, le 7 novembre 2026** ([preuve](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/raw/image-layer-mat-v002-20261107.json)) :
 
   | Lot | Commit | Résultat |
   | --- | --- | --- |
@@ -420,11 +420,11 @@ refaite après O2, sur la vitesse réellement mesurée, plutôt qu'annoncée mai
 
 ### Protocole O6
 
-La [campagne de rendu](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/p1-opencv-exit-v001-20261129T171336Z.json)
+La [campagne de rendu](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/raw/p1-opencv-exit-v001-20261129T171336Z.json)
 compare le dernier tag avec OpenCV (`v0.7.122-beta`, `67b0ac4`) à `dev`
-(`1213ade`). Le [contrôle de transition](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/p1-opencv-boundary-v001-20261129T171916Z.json)
+(`1213ade`). Le [contrôle de transition](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/raw/p1-opencv-boundary-v001-20261129T171916Z.json)
 compare le même tag au premier tag sans OpenCV (`v0.7.128-beta`, `7ba4fc2`).
-Le [complément tons et netteté](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/p1-opencv-tones-detail-v001-20261129T173628Z.json)
+Le [complément tons et netteté](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/raw/p1-opencv-tones-detail-v001-20261129T173628Z.json)
 utilise les mêmes deux tags sur les quatre scènes.
 Les trois binaires tournent sous Ubuntu WSL, avec GCC 13.3, Qt 6.8.3 et
 LibRaw 0.21.2. Le binaire historique lie OpenCV 4.6.0, une version différente
@@ -466,7 +466,7 @@ profil pour lesquels l'application effective est déclarée.
 
 ### Assemblages et déformations
 
-La [preuve d'assemblage](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/p1-assembly-v001-20261129T173247Z.json)
+La [preuve d'assemblage](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/raw/p1-assembly-v001-20261129T173247Z.json)
 couvre l'alignement grossier sans raffinement local ni turbulence.
 Le 60D conserve les quatre vues et le même recadrage 5 190 × 3 449.
 Le R6 III conserve les six vues. Le recadrage passe de 4 603 × 6 914 à
@@ -485,10 +485,10 @@ impulsionnel à ces valeurs, vérifie le lobe négatif et distingue une
 coordonnée fractionnaire exacte d'une coordonnée arrondie sur la grille
 d'OpenCV 4. Le calcul de perspective utilise ses coordonnées en double et
 les cartes de remappage utilisent des coordonnées en simple précision.
-Le [test de noyau historique](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/image-kernel-warp-arrange-v001-20261105.json)
+Le [test de noyau historique](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/raw/image-kernel-warp-arrange-v001-20261105.json)
 documente aussi les comparaisons à OpenCV 5.0.
 
-La [campagne de géométrie v002](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/p1-geometry-v002-20261129T173429Z.json)
+La [campagne de géométrie v002](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/raw/p1-geometry-v002-20261129T173429Z.json)
 passe par `ImageEditor` sous Windows. Elle compare l'aperçu et l'export
 PNG à la taille d'aperçu après rotation 11°, correction verticale 12
 et recadrage. Le P95 atteint **4 DN8** sur les deux boîtiers, avec
@@ -511,7 +511,7 @@ des poids du masque avant de conclure à un déplacement géométrique.
    Rejouer l'activation du noir DCP isolément avant d'attribuer l'écart à
    une modification précise. Les évolutions du noir automatique et la
    validation précédente du 60D sont documentées dans le
-   [rapport colorimétrique](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/analyses/analyse-base-colorimetrique.md).
+   [rapport colorimétrique](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/analyses/analyse-base-colorimetrique.md).
 2. **Objectif en plein format.** Sur `6V1A0032`, le P95 atteint 17 051 DN16
    sur `dev`, soit environ 66 niveaux sur 255. Le différentiel est beaucoup
    plus faible au changement de couche. Ce cas est prioritaire pour vérifier
@@ -546,7 +546,7 @@ et les preuves d'oracle sont conservées.
 
 ### Attribution des écarts — 29 novembre 2026, au soir
 
-La [preuve d'attribution](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/p1-attribution-v001-20261129T204159Z.json) rejoue les écarts 1, 2 et 4 avec un
+La [preuve d'attribution](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/raw/p1-attribution-v001-20261129T204159Z.json) rejoue les écarts 1, 2 et 4 avec un
 seul binaire Windows (MSVC 2022, Qt 6.11.2, LibRaw 0.22.2) construit depuis
 `06755a2`, une étape désactivée par une variable d'environnement d'essai.
 Ces interrupteurs ne sont pas commités : leur différentiel est recopié dans
@@ -591,7 +591,7 @@ tâches à la fermeture.
 
 ### Correction d'objectif contre Lightroom — 30 novembre 2026
 
-La [preuve #26](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/p1-lens-0032-v001-20261130T101958Z.json)
+La [preuve #26](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/raw/p1-lens-0032-v001-20261130T101958Z.json)
 compare les deux TIFF Lightroom 9.6 de `6V1A0032` et deux rendus IPR par état.
 Les TIFF sont sRGB 16 bits, 4 640 × 6 960, Camera Neutral et balance telle
 que prise. Les réglages audités coïncident, avec correction de profil
@@ -652,7 +652,7 @@ installé reste à vérifier sur ces cas. [Issue #26](https://github.com/Kimntex
 
 Le binaire Windows reconstruit depuis `ff7a8d3` (`patch_sensor_width`)
 a été comparé aux mêmes TIFF, avec les mêmes empreintes RAW et LCP et
-la même recette. La [preuve v002](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/p1-sensor-width-confirm-v002-20261130T113644Z.json)
+la même recette. La [preuve v002](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/raw/p1-sensor-width-confirm-v002-20261130T113644Z.json)
 confirme deux égalités bit à bit sur les pixels RGB 16 bits : le neutre
 avec le neutre historique et le rendu corrigé avec l'essai à 36 mm.
 Le binaire utilise le calcul de largeur EXIF du correctif sans
@@ -689,7 +689,7 @@ correctif, la sonde retrouve la tâche encore active et le mutex détruit
 verrouillé. Ces messages disparaissent sur la version corrigée, qui ne
 crée aucun sidecar lors de l'annulation. Le test de cycle de vie passe
 sous WSL. Cette mesure couvre une exécution par cas et le cache de fichiers
-du système n'a pas été vidé. [Preuve WSL](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/p1-profile-shutdown-wsl-v001-20261130T114444Z.json)
+du système n'a pas été vidé. [Preuve WSL](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/raw/p1-profile-shutdown-wsl-v001-20261130T114444Z.json)
 
 ### Rejeu O6 et #31 — 5 décembre 2026
 
@@ -701,8 +701,8 @@ GCC 13.3 et Qt 6.8.3, avec LibRaw 0.22.2 pour la référence et 0.22.3 pour
 le candidat. La référence charge OpenCV 4.6.0. Les versions LibRaw suivent
 les manifestes de calibration respectifs. Leur évolution a deux contrôles
 indépendants pour la
-[lecture RAW](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/libraw-0223-parity-v001-20261204T225500Z.json)
-et le [rendu calibré](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/libraw-0223-calibrated-parity-v001-20261204T230500Z.json).
+[lecture RAW](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/raw/libraw-0223-parity-v001-20261204T225500Z.json)
+et le [rendu calibré](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/raw/libraw-0223-calibrated-parity-v001-20261204T230500Z.json).
 
 Les contrôles des tons, du détail, de l'optique et de la géométrie
 prennent les quatre RAW du banc de novembre à la racine de `base`.
@@ -732,7 +732,7 @@ Les trois attributions du 29 novembre restent acquises. Le noir DCP
 du 60D. Le choix LCP `f2948c7` et la largeur du capteur `ff7a8d3` corrigée
 par `df93865` expliquent le cas optique déjà comparé à Lightroom. La
 mesure directe des cartes de poids des masques trouve 0,06 px entre
-aperçu et export. [Preuve d'attribution](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/p1-attribution-v001-20261129T204159Z.json).
+aperçu et export. [Preuve d'attribution](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/raw/p1-attribution-v001-20261129T204159Z.json).
 
 #### Référence de déformation pour #31
 
@@ -756,7 +756,7 @@ l'oracle analytique. Le premier essai à 10⁻⁶ échouait de 2,3 % en
 perspective bicubique. Les poids intermédiaires et la sortie sont en F32.
 `imageWarpTests`, `editorGeometryTests` et l'audit synthétique des repères,
 bords et hautes fréquences passent sous GCC.
-[Audit synthétique](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/p1-geometry-analytic-v001-20261205T105203Z.json)
+[Audit synthétique](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/raw/p1-geometry-analytic-v001-20261205T105203Z.json)
 
 #### Tons, détail et optique
 
@@ -779,9 +779,9 @@ netteté sur le R6 III ont un P95 nul, avec des maxima de 40 DN16 au plus.
 La netteté a changé intentionnellement. `f6a31b0` recalibre l'accentuation
 et `c7a72f0` modifie le rayon et le masquage. Le banc de migration
 comparait la netteté à moteur constant, au niveau du bruit numérique.
-[Tons](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/p1-o6-tons-v001-20261205T105519Z.json) ·
-[Détail](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/p1-o6-detail-v001-20261205T105519Z.json) ·
-[Banc à la frontière](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/p1-opencv-tones-detail-v001-20261129T173628Z.json)
+[Tons](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/raw/p1-o6-tons-v001-20261205T105519Z.json) ·
+[Détail](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/raw/p1-o6-detail-v001-20261205T105519Z.json) ·
+[Banc à la frontière](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/raw/p1-opencv-tones-detail-v001-20261129T173628Z.json)
 
 Sur `IMG_7217`, un témoin désactive seulement le noir DCP par le tag
 `DefaultBlackRender` sur une copie de travail. Les coefficients
@@ -795,7 +795,7 @@ grands écarts de ces réglages sur cette scène. La netteté garde
 un P95 de 323 DN16 et un maximum de 65 535. 3,72 % des pixels
 dépassent 2 niveaux sur 255. Ce dernier état mérite une revue des
 zones de fort contraste, même lorsque le noir DCP est neutralisé.
-[Témoin de rendu sans noir automatique](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/p1-o6-tone-attribution-v001-20261205T112754Z.json)
+[Témoin de rendu sans noir automatique](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/raw/p1-o6-tone-attribution-v001-20261205T112754Z.json)
 
 Le parcours de bruit choisi pour cette comparaison applique les mêmes
 options du serveur sur le signal après les tons. Le choix automatique
@@ -822,9 +822,9 @@ différences de pixels à ces étapes se combinent sans addition des
 percentiles. Le remappage bilinéaire de la couche image (`b47f9ca`)
 donnait un P95 de 44 à 82 DN16 dans le banc de transition, dont les
 paramètres optiques étaient stables.
-[Optique](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/p1-o6-optique-v001-20261205T105519Z.json) ·
-[Contrôle de sélection LCP](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/p1-o6-lcp-selection-v001-20261205T111207Z.json) ·
-[Analyse AutoScale](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/analyses/analyse-optique.md#3-décembre-2026--agrandissement-des-profils-adobe-autoscale)
+[Optique](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/raw/p1-o6-optique-v001-20261205T105519Z.json) ·
+[Contrôle de sélection LCP](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/raw/p1-o6-lcp-selection-v001-20261205T111207Z.json) ·
+[Analyse AutoScale](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/analyses/analyse-optique.md#3-décembre-2026--agrandissement-des-profils-adobe-autoscale)
 
 Sur le 60D, la correction optique combine le changement de rendu du
 noir et l'évolution de la sélection des entrées LCP. Aucun des profils
@@ -856,7 +856,7 @@ des zones d'effet au seuil 4 DN8 y donne un recouvrement de 46,5 %.
 Ce seuil dépend de la texture et de la réduction, et les centres
 de ces zones ne mesurent pas la géométrie des cartes de poids. Le
 contrôle de 0,06 px du 29 novembre garde cette fonction.
-[Géométrie](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/p1-o6-geometrie-v001-20261205T105519Z.json)
+[Géométrie](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/raw/p1-o6-geometrie-v001-20261205T105519Z.json)
 
 Un deuxième contrôle mesure les positions sur les aperçus et les
 exports réduits, par corrélation de phase de tuiles opaques de 96 px.
@@ -866,7 +866,7 @@ masque vaut −0,006 px en X et +0,005 px en Y. Sur les quatre vues, le
 P95 des déplacements reste sous 0,237 px. Le résultat de 19–20 DN8
 sur `6V1A0032` est donc une différence d'apparence à regarder à fort
 zoom. Le contrôle par tuiles ne montre pas de décalage d'ensemble.
-[Repères photographiques](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/p1-geometry-positions-v001-20261205T111621Z.json)
+[Repères photographiques](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/raw/p1-geometry-positions-v001-20261205T111621Z.json)
 
 #### Panorama horizontal du 60D
 
@@ -890,7 +890,7 @@ Les deux audits emploient le même catalogue local limité aux DCP Camera
 Neutral et aux trois fichiers LCP utilisés pendant cette campagne,
 empreintes dans la preuve. La série verticale plein format du R6
 Mark III reste à comparer.
-[Panorama](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/p1-o6-panorama-v001-20261205T111256Z.json)
+[Panorama](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/raw/p1-o6-panorama-v001-20261205T111256Z.json)
 
 #### Empilement et recalage grossier
 
@@ -932,8 +932,8 @@ local. Les pixels de la pile sont ensuite rééchantillonnés en Lanczos.
 L'empreinte et la position du pic historique ne sont pas dans la
 preuve. Le rejeu documente les effectifs au-dessus de 134 et 531 DN16
 et localise les pics par bande pour chaque pile complète.
-[Empilement](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/p1-o6-empilement-v001-20261205T111747Z.json) ·
-[Détail historique du 5 novembre](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/image-layer-warp-arrange-v001-20261105.json)
+[Empilement](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/raw/p1-o6-empilement-v001-20261205T111747Z.json) ·
+[Détail historique du 5 novembre](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/raw/image-layer-warp-arrange-v001-20261105.json)
 
 Le témoin isolé prend le tampon caméra de `6V1A9819` et
 l'homographie de sa pile à huit vues. Il applique la même
@@ -944,7 +944,7 @@ racine de luminance caméra. Ce sont les valeurs qui alimentent
 la recherche du champ local. Les 134 niveaux du test de novembre
 étaient mesurés après fusion et rendu RGB 16 bits. Le témoin
 isole l'arrondi sans reproduire ce maximum historique à l'identique.
-[Contrôle de l'arrondi](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/p1-stack-rounding-v001-20261205T112754Z.json)
+[Contrôle de l'arrondi](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/raw/p1-stack-rounding-v001-20261205T112754Z.json)
 
 #### État des cases de suivi
 
@@ -965,11 +965,11 @@ isole l'arrondi sans reproduire ce maximum historique à l'identique.
   - les deux piles du 60D, mesurées sur `IMG_9429` à `IMG_9432`, qui restent sans verdict visuel. La rafale du
     60D attendue dans #23 est un point distinct.
 
-  Aucune correction de rendu n'est demandée à l'issue de cette revue. [Réponses de l'utilisateur](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/p1-o6-revue-utilisateur-v001-20261205T132953Z.json)
+  Aucune correction de rendu n'est demandée à l'issue de cette revue. [Réponses de l'utilisateur](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/raw/p1-o6-revue-utilisateur-v001-20261205T132953Z.json)
 
   Le 7 décembre 2026, l'utilisateur juge conformes les trois cas de tons de `6V1A0032` : leur écart
   est nul au 95e centile et de 40 niveaux sur 65 535 au plus. Seules les deux piles du 60D restent
-  sans verdict. [Réponses v002](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/p1-o6-revue-utilisateur-v002-20261207T122639Z.json)
+  sans verdict. [Réponses v002](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/raw/p1-o6-revue-utilisateur-v002-20261207T122639Z.json)
 
 [Issue #31](https://github.com/KimntexX/IPR/issues/31)
 
@@ -1017,4 +1017,4 @@ comme après le changement, avec MSVC comme avec clang.
   chaîne d'outils actuelle ; ce serait une décision à part. Le reste de
   l'écart relève du confort (section 4 de la feuille de route de la stable).
 
-[Mesure](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/p1-lanczos-speed-v001-20261210T164544Z.json)
+[Mesure](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/raw/p1-lanczos-speed-v001-20261210T164544Z.json)

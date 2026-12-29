@@ -39,7 +39,7 @@ Cette zone contient les documents de référence qui décrivent les composants, 
 - [Envoi avec le protocole IPR v1](protocole-ipr-v1.md) : requêtes, jeton, coffre du système et envoi d’un JPEG vers drive-photo.
 - [Drives, dossiers synchronisés et partages réseau](drives-et-sources.md) : fichiers restés en ligne, protocoles et authentifications déclarés, ajout d’un service.
 - [Build Windows autonome](build-windows-standalone.md) : configuration portable, dépendances et restrictions sur les profils tiers.
-- [Mesures et courbes](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/metrics/README.md) : provenance des CSV et limites de comparaison.
+- [Mesures et courbes](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/metrics/README.md) : provenance des CSV et limites de comparaison.
 
 [Import commun des formats](import-images.md) : adaptateurs RAW/raster,
 contrat Rec.2020, métadonnées, capacités et validation du cache/des profils.

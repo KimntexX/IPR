@@ -19,6 +19,47 @@
     </message>
 </context>
 <context>
+    <name>CarouselSession</name>
+    <message numerus="yes">
+        <source>Un carrousel compte au plus %n page(s) : des photos n&apos;ont pas été ajoutées.</source>
+        <translation>
+            <numerusform>Un carrousel compte au plus %n page : des photos n&apos;ont pas été ajoutées.</numerusform>
+            <numerusform>Un carrousel compte au plus %n pages : des photos n&apos;ont pas été ajoutées.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Un carrousel compte au plus %n page(s).</source>
+        <translation>
+            <numerusform>Un carrousel compte au plus %n page.</numerusform>
+            <numerusform>Un carrousel compte au plus %n pages.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Export impossible : %n photo(s) introuvable(s) ou non rendue(s) (%1).</source>
+        <translation>
+            <numerusform>Export impossible : %n photo introuvable ou non rendue (%1).</numerusform>
+            <numerusform>Export impossible : %n photos introuvables ou non rendues (%1).</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n page(s) exportée(s) dans %1.</source>
+        <translation>
+            <numerusform>%n page exportée dans %1.</numerusform>
+            <numerusform>%n pages exportées dans %1.</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>CarouselWindow</name>
+    <message numerus="yes">
+        <source>%1 × %2 px par page · %n page(s)</source>
+        <translation>
+            <numerusform>%1 × %2 px par page · %n page</numerusform>
+            <numerusform>%1 × %2 px par page · %n pages</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
     <name>DriveExportDialog</name>
     <message numerus="yes">
         <source>%n photo(s)</source>

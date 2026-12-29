@@ -73,6 +73,8 @@ public:
     Q_INVOKABLE void connectAccount(const QString &address, const QString &token);
     Q_INVOKABLE void removeAccount(const QString &key);
     Q_INVOKABLE void prepare(bool selection, int quality, const QUrl &target = {});
+    // Prepares the sending of JPEG files already rendered, such as the pages of a carousel.
+    Q_INVOKABLE void prepareFiles(const QStringList &jpegs);
     Q_INVOKABLE void selectAccount(const QString &key);
     Q_INVOKABLE void setFolderSelected(const QString &folder, bool selected);
     Q_INVOKABLE void sendSelected();
@@ -90,6 +92,8 @@ private:
     ExportDestinations(ImageEditor &editor, const QString &settingsFile, CredentialStore::Vault vault,
                        QString scratch, int loopbackTimeout);
     void dispatch(std::function<void(Worker &)> operation);
+    void reset(int quality);
+    void choosePhotos();
     void exportNext();
     void exported(const QString &path, const QString &error);
     void sendToNextFolder();
@@ -132,6 +136,7 @@ private:
     qint64 m_sent = 0;
     double m_progress = -1;
     bool m_exportFromFiles = false;
+    bool m_prerendered = false;
     bool m_configuring = false;
     bool m_loading = false;
     bool m_busy = false;

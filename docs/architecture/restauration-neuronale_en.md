@@ -23,9 +23,9 @@ not a mandatory target.
 
 This reference expands [beta package B4](roadmap-beta_en.md). Local observations
 and limitations are preserved in the
-[v001 preparation JSON](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/preparation-b4-v001-20261031T132231Z.json),
+[v001 preparation JSON](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/raw/preparation-b4-v001-20261031T132231Z.json),
 not a competing campaign report. The
-[evolving RAW report (French)](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/analyses/analyse-developpement-raw.md)
+[evolving RAW report (French)](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/analyses/analyse-developpement-raw.md)
 continues tracking existing results. At initial scoping, documentation was on
 `patch_documentation`; local prototype branch `patch_neural_restoration` came from `dev`
 `b19b4c3`, without a worktree, implementation or publication at this stage.
@@ -230,7 +230,7 @@ model**.
 The user selects a **proven architecture with our own weights** and controlled
 color contract. Signed pre-LCP/DCP camera RGB becomes the priority; existing RGB
 weights remain optional comparators, not a prerequisite to our training. Factual
-details are preserved in the [v001 requirements JSON](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/besoins-corpus-b4-v001-20261031T134511Z.json).
+details are preserved in the [v001 requirements JSON](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/raw/besoins-corpus-b4-v001-20261031T134511Z.json).
 
 ### What is actually missing
 
@@ -344,7 +344,7 @@ Local commit `b6ad93d` provides a two-level width-8 residual U-Net with
 NCHW float32; random body, initially zero head. This is a contract witness,
 not a production architecture or weight selection.
 
-[JSON evidence](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/neural-contracts-v001-20261031T190924Z.json):
+[JSON evidence](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/raw/neural-contracts-v001-20261031T190924Z.json):
 **14 tests passed**, no failures/errors/skips, about 1.36 s for the internal suite,
 two intra-op threads and one inter-op thread. Checks cover odd/even dimensions,
 identity extended range, zero bypass, immutable source, invalid inputs/outputs,
@@ -368,7 +368,7 @@ bench: teaching demonstration, not another validation campaign.
 The user authorizes this audit while preparing new scenes. Dedicated tool on
 `patch_neural_restoration`, commit `1aec51c`, seven synthetic reader tests passed.
 Measurements are preserved in the
-[v001 lunar JSON](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/moon-audit-v001-20261031T194552Z.json).
+[v001 lunar JSON](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/raw/moon-audit-v001-20261031T194552Z.json).
 Bounded CMT1/CMT2 reading, not full MakerNotes/CTMD interpretation. Sequential
 processing, one OpenCV thread; no production change.
 
@@ -446,8 +446,8 @@ connection. The bench contract requires:
   assigned scene identities.
 
 **14 data tests pass.** The first run had13; the additional check covers shared
-clean targets. Evidence remains separate: [first run](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/neural-data-pilot-v001-20261031T204455Z.json)
-and [guarded replay](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/raw/neural-data-pilot-v001-20261031T204714Z.json).
+clean targets. Evidence remains separate: [first run](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/raw/neural-data-pilot-v001-20261031T204455Z.json)
+and [guarded replay](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/raw/neural-data-pilot-v001-20261031T204714Z.json).
 Same architecture, seeds,64 Adam steps and learning rate0.001; no settings chosen
 from validation/test and no checkpoint selection. Per-scene metrics and losses
 are identical across both runs.

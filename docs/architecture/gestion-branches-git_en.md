@@ -37,7 +37,7 @@ In case of divergence or conflict, examine and resolve differences; do not force
 
 ### Prototyping Versions
 
-Rule clarified on November 2, 2026: the project is in beta, by the user's decision, with known limits tracked by the [validation matrix](https://github.com/KimntexX/IPR/blob/a81603c884d90e019b009aaf07005818489122f6/docs/validation/matrice-validation.md) and the issues ([report of the transition](socle-edition-b0.md#b05--passage-en-bêta-2-novembre-2026), in French). Validated merges into `dev` are identified as `v0.Y.X-beta`.
+Rule clarified on November 2, 2026: the project is in beta, by the user's decision, with known limits tracked by the [validation matrix](https://github.com/KimntexX/IPR/blob/870b0b71a6c05438d5b2d329d7c6021a0fcc553a/docs/validation/matrice-validation.md) and the issues ([report of the transition](socle-edition-b0.md#b05--passage-en-bêta-2-novembre-2026), in French). Validated merges into `dev` are identified as `v0.Y.X-beta`.
 
 The minor version `Y` starts at 2 and evolves with each integration of another feature panel: `v0.3.X-beta`, `v0.4.X-beta`, etc. An internal technical lot does not raise it.
 
