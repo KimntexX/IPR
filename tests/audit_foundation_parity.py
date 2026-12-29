@@ -13,7 +13,7 @@ STATES = (
     ("texture", 50), ("clarity", -50), ("dehaze", 50), ("dehaze", -25), ("grain", 50), ("blur", 5),
     ("mixer-orange-saturation", 50), ("grading-shadows-saturation", 50), ("curve-luminance", 50),
     ("denoise-luminance", 50), ("denoise-chrominance", 50), ("sharpening-amount", 100),
-    ("lens-correction", 0), ("chromatic-aberration", 0), ("auto-wb", 1),
+    ("lens-correction", 0), ("chromatic-aberration", 0),
 )
 # Signed development: the camera denoise and the colour denoise after the tones.
 SIGNED = ((0, 0), (50, 0), (100, 0), (100, 100))

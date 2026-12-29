@@ -29,7 +29,6 @@ int main(int argc, char **argv)
     bool all = true;
     for (const QString &path : arguments.mid(1)) {
         RawDecoder::Options options;
-        options.automaticWhiteBalance = false;   // IPR develops the RAW (and runs the network) with the camera's
         options.preferCameraNeutral = true;
         options.listDcpProfiles = true;
         options.useNormalizationEnvironment = false;

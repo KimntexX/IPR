@@ -66,7 +66,6 @@ QJsonObject sensor(const QString &path)
 QJsonObject development(const QString &path, const QString &calibration)
 {
     RawDecoder::Options options;
-    options.automaticWhiteBalance = false;
     options.useNormalizationEnvironment = false;
     options.normalizationManifest = calibration;
     options.preferCameraNeutral = true;

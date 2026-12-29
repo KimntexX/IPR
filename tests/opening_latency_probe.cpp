@@ -177,7 +177,6 @@ public:
     static QJsonObject stages(const QString &path, const QString &dcp, const QString &manifest)
     {
         RawDecoder::Options options;
-        options.automaticWhiteBalance = false;
         options.dcpProfileOverride = dcp;
         options.normalizationManifest = manifest;
         options.useNormalizationEnvironment = false;

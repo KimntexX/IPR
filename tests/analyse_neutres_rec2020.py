@@ -22,7 +22,7 @@ EXE = Path('build-windows-msvc/Release/rawNormalizationCorpusProbe.exe')
 ZERO = ('brightness', 'contrast', 'blur', 'grayscale', 'shadows', 'blacks',
         'highlights', 'whites', 'tint', 'vibrance', 'saturation', 'texture',
         'clarity', 'dehaze', 'grain', 'denoiseLuminance', 'denoiseChrominance',
-        'sharpeningAmount', 'automaticWhiteBalance')
+        'sharpeningAmount')
 LR_ZERO = ('Exposure2012', 'Contrast2012', 'Highlights2012', 'Shadows2012',
            'Whites2012', 'Blacks2012', 'Clarity2012', 'Texture', 'Dehaze',
            'Vibrance', 'Saturation', 'Sharpness', 'LuminanceSmoothing',

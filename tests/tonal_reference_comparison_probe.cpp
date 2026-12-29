@@ -18,7 +18,6 @@ namespace {
 
 struct ReferenceSettings
 {
-    static constexpr bool AutomaticWhiteBalance = false;
     static constexpr float ExposureEv = -0.49f;
     static constexpr int Contrast = 41;
     static constexpr int Highlights = -100;
@@ -96,7 +95,8 @@ bool render(const QString &rawPath, bool automaticWhiteBalance,
         return false;
     }
 
-    editor.setAutomaticWhiteBalance(automaticWhiteBalance);
+    if (automaticWhiteBalance)
+        editor.applyAutoWhiteBalance();   // the Auto button: one estimate from the photo
     awaitImageInfo(editor);
     if (qEnvironmentVariableIntValue("IPR_PROBE_DEFAULT_SETTINGS") == 0) {
         editor.setAdjustment(QStringLiteral("brightness"), ReferenceSettings::ExposureEv);

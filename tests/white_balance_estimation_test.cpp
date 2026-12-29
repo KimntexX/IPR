@@ -40,7 +40,6 @@ int main(int argc, char **argv)
     ImageMetadata metadata;
     QString error;
     RawDecoder::Options options;
-    options.automaticWhiteBalance = false; // use the camera's as-shot values
     const ColorPipeline::WorkingImage image =
         RawDecoder::decode(rawPath, options, &metadata, &error);
     if (!check(!image.isNull(), "the corpus RAW file should decode successfully"))

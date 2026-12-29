@@ -17,13 +17,12 @@ bool check(bool condition, const char *message)
     return false;
 }
 
-EditRecipe::Settings framed(float rotation, bool automatic)
+EditRecipe::Settings framed(float rotation)
 {
     EditRecipe::Settings settings;
     settings.geometry.rotation = rotation;
     settings.localMasks.resize(1);
     settings.retouches.resize(2);
-    settings.automaticWhiteBalance = automatic;
     return settings;
 }
 
@@ -35,15 +34,15 @@ int main(int argc, char **argv)
     const EditRecipe::RawDevelopment raw;
 
     {
-        // A copied recipe leaves each photo its framing, zones and white balance mode.
-        EditRecipe::Settings copied = framed(-3.0f, false);
+        // A copied recipe leaves each photo its framing and zones.
+        EditRecipe::Settings copied = framed(-3.0f);
         copied.brightness = 0.6f;
         copied.temperature = 3100;
-        const EditRecipe::Settings photo = framed(8.0f, true);
+        const EditRecipe::Settings photo = framed(8.0f);
         const auto result = RecipeTransfer::ontoPhoto(copied, photo);
         if (!check(result.brightness == 0.6f && result.temperature == 3100 && result.geometry.rotation == 8.0f &&
-                       result.localMasks.size() == 1 && result.retouches.size() == 2 && result.automaticWhiteBalance,
-                   "the transfer keeps the photo's own framing, zones and white balance mode")) return 1;
+                       result.localMasks.size() == 1 && result.retouches.size() == 2,
+                   "the transfer keeps the photo's own framing and zones")) return 1;
     }
     {
         // A photo without companion opens at its as-shot temperature, with an opening step.
@@ -117,9 +116,9 @@ int main(int argc, char **argv)
         // Pasting: the copied edits, the photo's framing and zones, an as-shot balance its own.
         EditSession session;
         session.open(std::nullopt, 5600);
-        session.settings() = framed(5.0f, false);
+        session.settings() = framed(5.0f);
         if (!check(!session.hasCopy(), "nothing copied at first")) return 1;
-        EditRecipe::Settings copied = framed(-2.0f, true);
+        EditRecipe::Settings copied = framed(-2.0f);
         copied.brightness = 0.4f;
         copied.temperature = 3000;
         copied.tint = 12;
@@ -128,7 +127,7 @@ int main(int argc, char **argv)
         session.copy({copied, 0, {}, false});
         const auto fixed = session.pasted(5600, false, false);
         if (!check(session.hasCopy() && session.copied().neuralStrength == 0 && asShot.brightness == 0.4f &&
-                       asShot.geometry.rotation == 5.0f && !asShot.automaticWhiteBalance &&
+                       asShot.geometry.rotation == 5.0f &&
                        asShot.temperature == 5600 && asShot.tint == 0 && asShot.neuralDenoiseApplied &&
                        asShot.denoiseBeforeProfile && fixed.temperature == 3000 && fixed.tint == 12 &&
                        !fixed.neuralDenoiseApplied,

@@ -51,19 +51,12 @@ int main(int argc, char **argv)
     ImageCacheController controller(nullptr, controlledMemory);
 
     // Decoding: the image with its edit proxy and their shared tone statistics.
-    const auto decoded = ImageLoading::fromDisk(photo, false);
+    const auto decoded = ImageLoading::fromDisk(photo, {});
     if (!check(!decoded.image.isNull() && !decoded.editProxy.isNull() && decoded.error.isEmpty(),
                "a file decodes with its edit proxy")) return 1;
     {
-        RawDecoder::Options neural;
-        neural.cfaStageFactory = [](const RawInput::Input &) { return RawDevelopment::CfaStage{}; };
-        const auto refused = ImageLoading::fromDisk(photo, true, neural);
-        if (!check(refused.image.isNull() && !refused.error.isEmpty(),
-                   "a neural stage needs the camera white balance")) return 1;
-    }
-    {
         // A shared copy shares the pixels read only and keeps every field.
-        auto source = ImageLoading::fromDisk(photo, false);
+        auto source = ImageLoading::fromDisk(photo, {});
         source.cacheKey = QStringLiteral("key");
         source.fullSize = QSize(64, 40);
         const auto copy = ImageLoading::sharedCopy(source);
@@ -80,14 +73,13 @@ int main(int argc, char **argv)
         if (!check(cancelled.image.isNull() && transfer->image.isNull(), "a cancelled prefetch develops nothing"))
             return 1;
         const auto prefetched = ImageLoading::prefetch(other, token(), controller, transfer);
-        bool automatic = false;
-        RawSelection::optionsForFile(other, &automatic, &key);
+        RawSelection::optionsForFile(other, &key);
         if (!check(!prefetched.image.isNull() && prefetched.cacheKey == key && !key.isEmpty() &&
                        transfer->cacheKey == key && transfer->image.linearRgba.block() == prefetched.image.linearRgba.block(),
                    "a prefetch develops the neighbour and hands it over")) return 1;
 
         // An opening that catches up with the prefetch takes its result.
-        ImageLoading::Request request{other, false, {}, nullptr, key, token(),
+        ImageLoading::Request request{other, {}, nullptr, key, token(),
                                       QtFuture::makeReadyValueFuture(ImageLoading::sharedCopy(prefetched)), transfer};
         const auto taken = ImageLoading::load(request, controller);
         if (!check(taken.image.linearRgba.block() == transfer->image.linearRgba.block(),
@@ -104,15 +96,15 @@ int main(int argc, char **argv)
                                                     QSize(64, 40), false);
         const auto *retainedBlock = retained.image.linearRgba.block();
         controller.insert(QStringLiteral("cached"), std::move(retained));
-        const ImageLoading::Request cachedRequest{photo, false, {}, nullptr, QStringLiteral("cached"), token(), {}, nullptr};
+        const ImageLoading::Request cachedRequest{photo, {}, nullptr, QStringLiteral("cached"), token(), {}, nullptr};
         const auto cached = ImageLoading::load(cachedRequest, controller);
         if (!check(!cached.image.isNull() && cached.image.linearRgba.block() == retainedBlock,
                    "an unchanged cached development is reused")) return 1;
-        const ImageLoading::Request fresh{photo, false, {}, nullptr, QStringLiteral("absent"), token(), {}, nullptr};
+        const ImageLoading::Request fresh{photo, {}, nullptr, QStringLiteral("absent"), token(), {}, nullptr};
         const auto developed = ImageLoading::load(fresh, controller);
         if (!check(!developed.image.isNull() && developed.error.isEmpty() && !developed.memoryPressure,
                    "an absent development is decoded")) return 1;
-        const ImageLoading::Request cancelled{photo, false, {}, nullptr, QStringLiteral("absent"), token(true), {}, nullptr};
+        const ImageLoading::Request cancelled{photo, {}, nullptr, QStringLiteral("absent"), token(true), {}, nullptr};
         const auto stopped = ImageLoading::load(cancelled, controller);
         if (!check(stopped.image.isNull() && !stopped.error.isEmpty(), "a cancelled opening says why")) return 1;
     }
@@ -122,17 +114,17 @@ int main(int argc, char **argv)
                                                  QSize(64, 40), false);
         const auto *proxyBlock = entry.editProxy.linearRgba.block();
         controller.insert(QStringLiteral("before"), std::move(entry));
-        const auto fromCache = ImageLoading::withoutNetwork(photo, false, {}, QStringLiteral("before"), token(), controller);
+        const auto fromCache = ImageLoading::withoutNetwork(photo, {}, QStringLiteral("before"), token(), controller);
         // Insertions are queued: only a second look, behind the first in that queue, says that it was kept.
-        const auto again = ImageLoading::withoutNetwork(photo, false, {}, QStringLiteral("before"), token(), controller);
+        const auto again = ImageLoading::withoutNetwork(photo, {}, QStringLiteral("before"), token(), controller);
         if (!check(fromCache.editProxy.linearRgba.block() == proxyBlock && fromCache.image.isNull() &&
                        again.editProxy.linearRgba.block() == proxyBlock,
                    "the cached development is looked at and kept")) return 1;
-        const auto fromFile = ImageLoading::withoutNetwork(photo, false, {}, QStringLiteral("not cached"), token(), controller);
+        const auto fromFile = ImageLoading::withoutNetwork(photo, {}, QStringLiteral("not cached"), token(), controller);
         if (!check(!fromFile.editProxy.isNull() && fromFile.image.isNull() && fromFile.error.isEmpty() &&
                        fromFile.cacheKey == QStringLiteral("not cached"),
                    "an absent development is decoded, its proxy kept")) return 1;
-        const auto stopped = ImageLoading::withoutNetwork(photo, false, {}, QStringLiteral("not cached"), token(true),
+        const auto stopped = ImageLoading::withoutNetwork(photo, {}, QStringLiteral("not cached"), token(true),
                                                           controller);
         if (!check(stopped.editProxy.isNull(), "a cancelled comparison develops nothing")) return 1;
     }

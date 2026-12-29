@@ -21,7 +21,7 @@ bool check(bool condition, const char *message)
 int main(int argc, char **argv)
 {
     QCoreApplication app(argc, argv);
-    bool receivedAutomaticWhiteBalance = false;
+    bool receivedOptions = false;
     bool receivedMetadata = false;
     bool receivedThumbnailSize = false;
     RawDecoder::FormatOptions futureFormat;
@@ -41,11 +41,10 @@ int main(int argc, char **argv)
     QString error;
     if (!check(RawDecoder::registerFormatHandler(
                    {QStringLiteral("testraw")},
-                   [&receivedAutomaticWhiteBalance](
+                   [&receivedOptions](
                        const QString &, const RawDecoder::Options &options,
                        ImageMetadata *metadata, QString *) {
-                       receivedAutomaticWhiteBalance =
-                           options.automaticWhiteBalance;
+                       receivedOptions = options.preferCameraNeutral;
                        if (metadata) {
                            metadata->cameraModel = QStringLiteral("Test Camera");
                            metadata->lensModel = QStringLiteral("Test Lens");
@@ -67,13 +66,14 @@ int main(int argc, char **argv)
         return 1;
 
     ImageMetadata metadata;
+    RawDecoder::Options preferNeutral;
+    preferNeutral.preferCameraNeutral = true;
     const ColorPipeline::WorkingImage image = RawDecoder::decode(
-        QStringLiteral("sample.testraw"), RawDecoder::Options{true}, &metadata,
-        &error);
+        QStringLiteral("sample.testraw"), preferNeutral, &metadata, &error);
     receivedMetadata = metadata.format == QStringLiteral("testraw") &&
                        metadata.cameraModel == QStringLiteral("Test Camera") &&
                        metadata.lensModel == QStringLiteral("Test Lens");
-    if (!check(!image.isNull() && receivedAutomaticWhiteBalance &&
+    if (!check(!image.isNull() && receivedOptions &&
                    receivedMetadata,
                "decoder should receive options, populate metadata and return its image"))
         return 1;

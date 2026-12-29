@@ -34,7 +34,7 @@ Result sharedCopy(const Result &loaded);
 
 // Decodes the file: the image, its edit proxy, and the tone statistics both share so that preview
 // and export weigh tones alike. A neural stage reports whether it ran, and why not.
-Result fromDisk(const QString &fileName, bool automaticWhiteBalance, const RawDecoder::Options &options = {});
+Result fromDisk(const QString &fileName, const RawDecoder::Options &options = {});
 
 // Whether the profiles a cached development used still have the bytes it recorded.
 bool cacheAssetsUnchanged(const DecodedImageCache::Entry &entry);
@@ -49,7 +49,6 @@ DecodedImageCache::Entry retainedEntry(const ColorPipeline::WorkingImage &image,
 struct Request
 {
     QString fileName;
-    bool automaticWhiteBalance = false;
     RawDecoder::Options options;                           // with its cancellation
     std::shared_ptr<RawDecoder::DcpSource> profileSource;  // set: only the profile changes, on this signal
     QString cacheKey;
@@ -70,7 +69,7 @@ Result prefetch(const QString &fileName, const ImageCacheController::CancelToken
 // The same photo developed without the neural stage, for the before/after comparison: the
 // cache's development when it holds one (looked at, then kept), else a decoding under a memory
 // reservation. Only the edit proxy is kept; `error` says why there is none.
-Result withoutNetwork(const QString &fileName, bool automaticWhiteBalance, const RawDecoder::Options &options,
+Result withoutNetwork(const QString &fileName, const RawDecoder::Options &options,
                       const QString &cacheKey, const ImageCacheController::CancelToken &cancel,
                       ImageCacheController &controller);
 

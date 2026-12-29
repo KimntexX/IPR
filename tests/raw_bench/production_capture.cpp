@@ -82,7 +82,7 @@ int main(int argc,char **argv){
         const auto sourceHash=hash(source),manifestHash=hash(p.value("manifest"));
         const auto profile=p.value("profile");const auto profileHash=profile.isEmpty()?QString():hash(profile);
         require(!p.isSet("capture-camera")||!profile.isEmpty(),"Camera inlet capture requires explicit DCP; no fabricated no-profile inlet");
-        RawDecoder::Options options;options.automaticWhiteBalance=false;options.profileDirectories=QStringList{p.value("profile-root")};
+        RawDecoder::Options options;options.profileDirectories=QStringList{p.value("profile-root")};
         options.dcpProfileOverride=profile;options.preferCameraNeutral=false;options.automaticLcpSelection=false;
         options.lensCorrectionEnabled=false;options.chromaticAberrationEnabled=false;options.useNormalizationEnvironment=false;options.normalizationManifest=p.value("manifest");
         bool signedCapability=false;

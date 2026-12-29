@@ -1,7 +1,7 @@
 """One group per current photographic protocol; no invented controls."""
 
 GROUPS = {
-    "raw": ("neutral", "auto-wb"),
+    "raw": ("neutral",),
     "lumiere": ("exposure", "contrast", "shadows", "blacks", "highlights", "whites"),
     "courbes": tuple("curve-" + c for c in ("luminance", "red", "green", "blue")),
     "couleur": ("temperature", "tint", "vibrance", "saturation", "grayscale"),
@@ -39,7 +39,7 @@ def bounds_for(feature):
         return -150, 150
     if feature == "exposure":
         return -5, 5
-    if feature in ("auto-wb", "grayscale", "lens-correction", "chromatic-aberration"):
+    if feature in ("grayscale", "lens-correction", "chromatic-aberration"):
         return 0, 1
     if feature == "blur":
         return 0, 20

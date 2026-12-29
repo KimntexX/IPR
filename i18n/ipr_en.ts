@@ -685,6 +685,17 @@ IPR is free software: you can redistribute it and modify it under the terms of t
     </message>
 </context>
 <context>
+    <name>AutoWhiteBalance</name>
+    <message>
+        <source>Aucune zone neutre trouvée : balance de prise de vue conservée.</source>
+        <translation>No neutral area found: the as-shot white balance is kept.</translation>
+    </message>
+    <message>
+        <source>Le profil couleur ne donne pas de balance des blancs.</source>
+        <translation>The color profile gives no white balance.</translation>
+    </message>
+</context>
+<context>
     <name>CameraDng</name>
     <message>
         <source>Le signal à écrire est vide ou d&apos;un type inattendu.</source>
@@ -2731,10 +2742,6 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
         <translation>Point Color</translation>
     </message>
     <message>
-        <source>Balance automatique</source>
-        <translation>Auto White Balance</translation>
-    </message>
-    <message>
         <source>Courbe de tonalité</source>
         <translation>Tone Curve</translation>
     </message>
@@ -3074,6 +3081,10 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
         <translation>saved profile has changed</translation>
     </message>
     <message>
+        <source>Ouvrez une photo RAW pour estimer sa balance des blancs.</source>
+        <translation>Open a RAW photo to estimate its white balance.</translation>
+    </message>
+    <message>
         <source>Débruitage IA réservé aux images RAW.</source>
         <translation>AI denoise is available only for RAW images.</translation>
     </message>
@@ -3340,10 +3351,6 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
 </context>
 <context>
     <name>ImageLoading</name>
-    <message>
-        <source>Choisissez la balance des blancs du boîtier pour utiliser le débruitage IA.</source>
-        <translation>Choose the camera white balance to use AI denoising.</translation>
-    </message>
     <message>
         <source>Le débruitage IA n’a pas été appliqué à cette photo. Le journal indique la cause.</source>
         <translation>AI denoising was not applied to this photo. The log gives the cause.</translation>
@@ -4445,6 +4452,10 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
     <message>
         <source>Le modèle de débruitage est illisible ou incompatible. Vérifiez son installation.</source>
         <translation>The denoising model is unreadable or incompatible. Check its installation.</translation>
+    </message>
+    <message>
+        <source>Cette version d’IPR ne contient pas le modèle de débruitage IA (fichier attendu : %1).</source>
+        <translation>This version of IPR does not include the AI denoise model (expected file: %1).</translation>
     </message>
     <message>
         <source>Modèle de débruitage IA illisible : %1</source>
@@ -5587,14 +5598,6 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
         <translation>Chooses the profile that shapes the color and tone of the RAW image.</translation>
     </message>
     <message>
-        <source>Estime la balance des blancs à partir de la photo au lieu des réglages de prise de vue.</source>
-        <translation>Estimates white balance from the photo instead of using the capture settings.</translation>
-    </message>
-    <message>
-        <source>Balance des blancs automatique</source>
-        <translation>Auto White Balance</translation>
-    </message>
-    <message>
         <source>Profils DCP/LCP et réglages enregistrés par image dans le fichier .ipr. Camera Neutral et calibration actifs par défaut pour les boîtiers et modes compatibles. Configuration de calibration mise à jour automatiquement. Nouveaux ISO et hautes lumières à vérifier visuellement ; un boîtier ou mode inconnu ne reçoit pas une règle d&apos;un autre appareil.</source>
         <translation>DCP and LCP profiles and settings are saved per image in its .ipr sidecar. Camera Neutral and calibration are enabled by default for supported cameras and modes. The calibration configuration updates automatically. Check new ISO settings and highlights visually. Unknown cameras or modes only use rules that match them.</translation>
     </message>
@@ -5698,10 +5701,6 @@ Profile exposure compensation: %1 EV, effective baseline %2 EV.
     <message>
         <source>Choisissez un fichier de calibration compatible pour cette photo.</source>
         <translation>Choose a calibration file that matches this photo.</translation>
-    </message>
-    <message>
-        <source>Choisissez la balance des blancs du boîtier pour appliquer la calibration RAW.</source>
-        <translation>Choose the camera white balance to apply the RAW calibration.</translation>
     </message>
     <message>
         <source>Ouvrez un RAW compatible pour régler les corrections optiques.</source>
@@ -6094,6 +6093,18 @@ Profile exposure compensation: %1 EV, effective baseline %2 EV.
     <message>
         <source>Couleur</source>
         <translation>Color</translation>
+    </message>
+    <message>
+        <source>Balance des blancs</source>
+        <translation>White balance</translation>
+    </message>
+    <message>
+        <source>Estime la température et la nuance à partir des zones neutres de la photo. Les curseurs restent réglables ensuite.</source>
+        <translation>Estimates the temperature and tint from the neutral areas of the photo. The sliders stay adjustable afterward.</translation>
+    </message>
+    <message>
+        <source>Auto</source>
+        <translation>Auto</translation>
     </message>
     <message>
         <source>Vers la gauche, le rendu devient plus froid. Vers la droite, plus chaud.</source>

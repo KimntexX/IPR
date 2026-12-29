@@ -29,7 +29,7 @@ int main(int argc,char **argv)
     c.cameraMake="Canon";c.cameraModel="EOS R6 Mark III";
     c.decoderId="libraw";c.decoderVersion="0.22.3-Release";
     c.iso=100;c.black.fill(512);c.nativeWhiteLevel=15871;
-    c.cameraWhiteBalance=c.nativeBaselineUnknown=true;
+    c.nativeBaselineUnknown=true;
     const auto rule=[&](QString model,int low,int high,int white,double ev){return QJsonObject{
         {"camera_make","Canon"},{"camera_model",model},{"profile_sha256",hash("dcp")},
         {"format_extension","cr3"},
@@ -76,8 +76,6 @@ int main(int argc,char **argv)
     if(!check(!RawNormalization::resolve(path,changed),"unknown sensor mode not guessed"))return 1;
     changed=c;changed.cameraModel="Unknown";
     if(!check(!RawNormalization::resolve(path,changed),"unknown camera not assigned R6/R7 calibration"))return 1;
-    changed=c;changed.cameraWhiteBalance=false;
-    if(!check(!RawNormalization::resolve(path,changed),"auto-WB remains outside policy"))return 1;
     changed=c;changed.nativeBaselineUnknown=false;
     if(!check(!RawNormalization::resolve(path,changed),"no duplicate native exposure"))return 1;
     changed=c;changed.fileName="image.CR2";

@@ -172,7 +172,6 @@ class ImageEditor final : public QObject, private PanelHost, private DetailView:
     Q_PROPERTY(bool rawNormalizationEnabled READ rawNormalizationEnabled WRITE setRawNormalizationEnabled NOTIFY rawDevelopmentChanged)
     Q_PROPERTY(QString rawNormalizationManifest READ rawNormalizationManifest NOTIFY rawDevelopmentChanged)
     Q_PROPERTY(QString rawDevelopmentStatus READ rawDevelopmentStatus NOTIFY rawDevelopmentChanged)
-    Q_PROPERTY(bool automaticWhiteBalance READ automaticWhiteBalance NOTIFY rawDevelopmentChanged)
     Q_PROPERTY(bool lensCorrectionEnabled READ lensCorrectionEnabled WRITE setLensCorrectionEnabled NOTIFY rawDevelopmentChanged)
     Q_PROPERTY(bool chromaticAberrationEnabled READ chromaticAberrationEnabled WRITE setChromaticAberrationEnabled NOTIFY rawDevelopmentChanged)
     Q_PROPERTY(QString opticalDevelopmentStatus READ opticalDevelopmentStatus NOTIFY rawDevelopmentChanged)
@@ -261,7 +260,6 @@ public:
     Q_INVOKABLE void searchLensProfile();
     QString selectedCameraProfile() const { return m_raw.cameraProfile; }
     bool rawNormalizationEnabled() const { return m_raw.normalizationEnabled; }
-    bool automaticWhiteBalance() const { return m_edit.settings().automaticWhiteBalance; }
     QString rawNormalizationManifest() const;
     QString rawDevelopmentStatus() const;
     Q_INVOKABLE void setCameraProfile(const QString &path);
@@ -346,6 +344,9 @@ public:
     void setPointColorOverlay(int index);
     // A plain adjustment of the recipe, by its name in AdjustmentTable; bounded there.
     Q_INVOKABLE void setAdjustment(const QString &name, double value);
+    // The Auto button: estimates the white balance from the RAW's camera signal and writes it
+    // into the temperature and tint, as one history step. Empty on success, else why not.
+    Q_INVOKABLE QString applyAutoWhiteBalance();
     Q_INVOKABLE double adjustmentValue(const QString &name) const;
     // While asked, the preview and the full-resolution view show the photo without these
     // adjustments (keys of AdjustmentTable::holdOff, masks included): never the recipe, its history,
@@ -377,7 +378,6 @@ public:
     Q_INVOKABLE void setColorGradingLuminance(int zone, int luminance);
     Q_INVOKABLE void setColorGradingBlending(int blending);
     Q_INVOKABLE void setColorGradingBalance(int balance);
-    Q_INVOKABLE void setAutomaticWhiteBalance(bool enabled);
     Q_INVOKABLE void setToneCurve(int channel, const QVariantList &points);
     Q_INVOKABLE void resetToneCurve(int channel);
     Q_INVOKABLE void resetToneCurves();
@@ -508,13 +508,12 @@ private:
     void overlayChanged() override;
     void reportStatus(const QString &message) override { setStatusMessage(message); }
     // The cache identity of the open photo's development, with its neural stage when allowed.
-    QString developmentKey(const QString &fileName, bool automaticWhiteBalance) const;
+    QString developmentKey(const QString &fileName) const;
     void reloadRawDevelopment();
     QStringList usableCameraProfiles() const;
     void takeNewCameraProfile(const QString &path);
     RawDevelopment rawDevelopmentRecipe() const;
-    void beginLoad(const QString &fileName, const QString &extension,
-                   bool automaticWhiteBalance, bool freshOpen);
+    void beginLoad(const QString &fileName, const QString &extension, bool freshOpen);
     void applyLoadedImage(LoadResult loaded);
     // What the editor does when its tasks and models report.
     void embeddedPreviewReady();
@@ -624,7 +623,6 @@ private:
     void requestPreview();
     void leaveLightPreview();
     RawDevelopment m_appliedRawDevelopment;
-    bool m_appliedAutomaticWhiteBalance = false;
     std::shared_ptr<RawDecoder::DcpSource> m_dcpSource;
     QHash<QString, UserImageMetadata> m_userImageMetadata;
     QSet<QString> m_selectedImageKeys;

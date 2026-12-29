@@ -52,12 +52,10 @@ ApplicationWindow {
         property string selectedCameraProfile: "neutral.dcp"
         property bool rawImage: true
         property bool busy: false
-        property bool automaticWhiteBalance: false
         property string rawDevelopmentStatus: ""
         property bool rawProfileFastPathAvailable: false
         property string asked: ""
         property string refusal: ""
-        function setAutomaticWhiteBalance(on) {}
         function setCameraProfile(path) { asked = "use " + path; selectedCameraProfile = path }
         function removeCameraProfile(path) { asked = "remove " + path; return true }
         function createCameraProfile(style, name, contrast, saturation) {

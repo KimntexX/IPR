@@ -267,6 +267,8 @@ set(IPR_ENGINE_SOURCES
     src/editor/RenderChain.cpp
     src/editor/DetailTiles.h
     src/editor/DetailTiles.cpp
+    src/profiles/AutoWhiteBalance.h
+    src/profiles/AutoWhiteBalance.cpp
     src/profiles/CameraProfileEngine.h
     src/profiles/CameraProfileEngine.cpp
     src/profiles/CameraProfileLibrary.h
@@ -1112,6 +1114,8 @@ if(BUILD_TESTING)
     set_tests_properties(exifFocalPlaneTests PROPERTIES LABELS "unit;raw;profiles" TIMEOUT 20)
     set_tests_properties(canonMakernotesTests PROPERTIES LABELS "unit;raw;profiles" TIMEOUT 20)
     ipr_add_test(cameraProfileEngineTests tests/camera_profile_engine_test.cpp)
+    ipr_add_test(autoWhiteBalanceTests tests/auto_white_balance_test.cpp)
+    set_tests_properties(autoWhiteBalanceTests PROPERTIES LABELS "unit;profiles;color" TIMEOUT 30)
     ipr_add_test(preparedProfileCacheTests tests/prepared_profile_cache_test.cpp)
     ipr_add_test(imageCacheControllerTests tests/image_cache_controller_test.cpp)
     ipr_add_test(editorImageCacheTests tests/editor_image_cache_test.cpp)
