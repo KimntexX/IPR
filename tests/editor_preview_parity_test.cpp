@@ -127,10 +127,9 @@ QImage reference(const QString &photo)
     const auto document = Sidecar::read(photo);
     if (!document)
         return {};
-    bool automaticWhiteBalance = false;
     QString key;
-    const auto options = RawSelection::optionsForFile(photo, &automaticWhiteBalance, &key);
-    const auto loaded = ImageLoading::fromDisk(photo, automaticWhiteBalance, options);
+    const auto options = RawSelection::optionsForFile(photo, &key);
+    const auto loaded = ImageLoading::fromDisk(photo, options);
     const auto &source = loaded.editProxy.isNull() ? loaded.image : loaded.editProxy;
     if (source.isNull())
         return {};

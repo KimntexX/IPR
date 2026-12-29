@@ -152,14 +152,12 @@ int main(int argc, char **argv)
                "normal settings must expose profiles and optics but no advanced calibration controls")) return 1;
     auto *optics = root->findChild<QObject *>("opticsSection");
     auto *rawSection = root->findChild<QObject *>("rawDevelopmentSection");
-    int automaticWhiteBalanceControls = 0;
-    for (QObject *child : root->findChildren<QObject *>())
-        if (child->property("checked").isValid() &&
-            child->property("text").toString() == QStringLiteral("Balance des blancs automatique"))
-            ++automaticWhiteBalanceControls;
-    if (!check(automaticWhiteBalanceControls == 1 &&
-               rawSection->findChild<QObject *>("rawAutomaticWhiteBalanceToggle"),
-               "automatic white balance must exist once, exclusively under RAW development")) return 1;
+    // The automatic white balance is a one-shot button beside the temperature, not a decoding mode.
+    auto *autoWhiteBalance = root->findChild<QObject *>("autoWhiteBalanceButton");
+    if (!check(autoWhiteBalance && !rawSection->findChild<QObject *>("autoWhiteBalanceButton") &&
+               !root->findChild<QObject *>("rawAutomaticWhiteBalanceToggle") &&
+               !autoWhiteBalance->property("enabled").toBool(),
+               "the automatic white balance is one Auto button, disabled without a RAW")) return 1;
     auto *opticsItem = qobject_cast<QQuickItem *>(optics);
     auto *exportItem = root->findChild<QQuickItem *>("exportSection");
     const auto sections = opticsItem->parentItem()->childItems();
@@ -173,8 +171,7 @@ int main(int argc, char **argv)
     // state afterwards (here the engine refuses: no RAW is open).
     const std::pair<const char *, const char *> toggles[] = {
         {"lensCorrectionToggle", "lensCorrectionEnabled"},
-        {"chromaticAberrationToggle", "chromaticAberrationEnabled"},
-        {"rawAutomaticWhiteBalanceToggle", "automaticWhiteBalance"}};
+        {"chromaticAberrationToggle", "chromaticAberrationEnabled"}};
     for (const auto &[name, state] : toggles) {
         QObject *toggle = root->findChild<QObject *>(QString::fromLatin1(name));
         if (!check(toggle, "RAW development checkbox exists")) return 1;
@@ -459,7 +456,6 @@ int main(int argc, char **argv)
     const QString targetProfile = editor.selectedCameraProfile();
     const bool targetCalibration = editor.rawNormalizationEnabled();
     const bool targetOptics = editor.lensCorrectionEnabled();
-    const bool targetWhiteBalance = editor.automaticWhiteBalance();
     editor.pasteAdjustments();
     for (int attempt = 0; attempt < 100 && editor.busy(); ++attempt) settleLayout();
     if (!check(editor.pointColors().size() == 1 &&
@@ -475,8 +471,7 @@ int main(int argc, char **argv)
                editor.imageRating() == 2 && editor.imageColorLabel() == "blue" && editor.imageFlagged() &&
                editor.selectedCameraProfile() == targetProfile &&
                editor.rawNormalizationEnabled() == targetCalibration &&
-               editor.lensCorrectionEnabled() == targetOptics &&
-               editor.automaticWhiteBalance() == targetWhiteBalance,
+               editor.lensCorrectionEnabled() == targetOptics,
                "paste must restore the snapshot and UI while preserving target metadata and development")) return 1;
     editor.saveCurrentAdjustments();
     const auto saved = Sidecar::read(second);

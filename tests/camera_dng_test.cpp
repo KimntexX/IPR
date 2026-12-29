@@ -273,7 +273,6 @@ void openingWithIprStyles(const QDir &folder)
     check(CameraDng::write(written, path, &error), "a grey ramp is written");
     RawDecoder::Options options;
     options.profileDirectories = {root};
-    options.automaticWhiteBalance = false;
     options.useNormalizationEnvironment = false;
     options.preferCameraNeutral = true;
     ImageMetadata metadata;
@@ -339,7 +338,6 @@ void decoding(const QDir &folder)
     // The decoder gives what the signal renders to directly, not LibRaw's view of it.
     RawDecoder::Options options;
     options.profileDirectories = {profiles};
-    options.automaticWhiteBalance = false;
     options.useNormalizationEnvironment = false;
     ImageMetadata metadata;
     const ColorPipeline::WorkingImage opened = RawDecoder::decode(path, options, &metadata, &error);

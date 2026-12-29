@@ -83,7 +83,6 @@ QString gitOutput(const QStringList &arguments)
 RawDecoder::Options decodeOptions()
 {
     RawDecoder::Options options;
-    options.automaticWhiteBalance = false;
     // The tool runs from the source tree, where the profiles lie too.
     options.normalizationManifest = QFileInfo(QStringLiteral("config/raw-normalization.json")).absoluteFilePath();
     options.useNormalizationEnvironment = false;

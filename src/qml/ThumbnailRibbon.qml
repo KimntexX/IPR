@@ -188,7 +188,7 @@ Rectangle {
                             anchors.margins: 1
                             source: index >= thumbnailList.thumbnailFirst &&
                                     index <= thumbnailList.thumbnailLast
-                                    ? ribbon.editor.thumbnailSource(fileUrl) : ""
+                                    ? ribbon.editor.thumbnailSource(fileUrl, ribbon.editor.displayRevision) : ""
                             sourceSize.width: 116
                             sourceSize.height: Math.max(1, thumbnailBox.height - 2)
                             fillMode: Image.PreserveAspectFit

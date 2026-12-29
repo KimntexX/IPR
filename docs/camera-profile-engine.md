@@ -587,8 +587,10 @@ Le probe retourne une erreur si les profils attendus ne sont pas sélectionnés,
 valide restaure les choix de l'image. La sonde ne constitue pas un test de
 cette restauration.
 
-Le paramètre optionnel `--camera-wb` remplace la balance des blancs automatique par celle enregistrée par le boîtier. Il peut être ajouté après le chemin d'aperçu, ou seul, pour comparer les deux modes :
+La sonde décode toujours avec la balance des blancs enregistrée par le boîtier : la
+balance automatique au décodage a été retirée le 29 décembre 2026, remplacée par le
+bouton Auto de l'éditeur (`AutoWhiteBalance`), qui écrit une estimation dans les curseurs.
 
 ```sh
-./build/rawProfileIntegrationProbe image.cr3 --default aperçu.png --camera-wb
+./build/rawProfileIntegrationProbe image.cr3 --default aperçu.png
 ```

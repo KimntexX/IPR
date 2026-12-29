@@ -1,7 +1,8 @@
 # Gestion des couleurs : travail, écran et export
 
 **Directive du 15 octobre 2026 :** [ADR-0008](../decisions/ADR-0008-separation-travail-affichage-export.md).
-Relecture du 22 octobre 2026 : master Rec.2020 intégré dans `dev` ; affichage ICC écran encore cible. Ce document ne remplace pas les résultats
+Relecture du 22 octobre 2026 : master Rec.2020 intégré dans `dev`. Affichage ICC par écran
+implémenté le 28 décembre 2026 (§ « Affichage par écran »), validation sur l'écran de l'utilisateur ouverte ([#94](https://github.com/KimntexX/IPR/issues/94)). Ce document ne remplace pas les résultats
 du [rapport évolutif RAW/profils](../validation/analyses/analyse-base-colorimetrique.md).
 
 ## État réel et séparation cible
@@ -116,6 +117,41 @@ pas une seconde cible de production. Le master actuel est Rec.2020 linéaire.
 Rec.2020 ne signifie ni affichage HDR ni récupération des valeurs perdues dans
 les tables DCP. L'affichage ICC écran reste une étape séparée ; la première
 migration conserve les destinations sRGB pour isoler les effets.
+
+## Affichage par écran — 28 décembre 2026 (#94)
+
+État du code (`patch_display_icc`) :
+
+- **Profil du moniteur.** `MonitorProfiles` lit le profil que le système associe
+  à l'écran de la fenêtre : Windows (profil du périphérique d'affichage, `GetICMProfileW`),
+  macOS (ColorSync, `CGDisplayCopyColorSpace`), Linux (colord par D-Bus, propriété
+  `XRANDR_name` de la sortie). Sous Windows, quand le HDR ou la gestion automatique des
+  couleurs est active, le système convertit déjà le sRGB pour l'écran : IPR lui envoie du
+  sRGB. Sans profil, avec un profil illisible ou un profil d'entrée seulement : sRGB, et la
+  raison est affichée dans Préférences > Écran.
+- **Suivi.** `DisplayColorManager` relit le profil quand la fenêtre change d'écran
+  (`QWindow::screenChanged`), quand un écran apparaît ou disparaît et quand l'application
+  revient au premier plan (changement de profil dans les réglages du système). Un fichier
+  ICC choisi dans les préférences remplace celui du système, pour tous les écrans ; une case
+  revient au sRGB simple pour comparer.
+- **Conversion.** `DisplayColor::Profile` prépare une fois, avec `QColorSpace` de Qt (sans
+  dépendance ajoutée) : la matrice Rec.2020 linéaire → RVB linéaire de l'écran (Bradford,
+  colorimétrie relative, blanc sur blanc), les poids de luminance de l'écran et une table de
+  transfert de 4096 nœuds par canal. `ColorPipeline::toDisplay` applique la matrice, la même
+  réduction de gamut à luminance constante que la sortie sRGB mais visée sur le gamut de
+  l'écran, puis la table. Un écran sRGB, ou à moins d'un quart de pas 8 bits du sRGB, reçoit
+  la sortie sRGB au bit près. Un profil à tables (LUT) est rendu en sRGB 16 bits puis converti
+  par Qt : son gamut reste limité au sRGB.
+- **Ce qui suit l'écran.** L'aperçu, l'origine de la comparaison, le zoom pleine résolution
+  et ses tuiles, les vignettes du ruban et les aperçus du boîtier (convertis par Qt depuis
+  leur espace, sRGB supposé sans profil). **Ce qui n'en dépend pas** : le master, les
+  recettes, les exports, l'histogramme (toujours calculé en sRGB) et les analyses
+  (sélection d'objets, affinage de masque).
+- **Coût.** Mesuré par `displayColorTests` sur un proxy de 2048 × 1365.
+
+Reste à valider ([#94](https://github.com/KimntexX/IPR/issues/94)) : mesure de patchs sur
+l'écran de l'utilisateur, plusieurs écrans, macOS et Linux sur un vrai bureau, un profil à
+tables réel.
 
 ## Références
 

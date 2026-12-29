@@ -19,6 +19,8 @@ Item {
     property var toneCurveModuleInstance: null
     property var histogramModuleInstance: null
     property real referenceTemperatureKelvin: 6500
+    // Why the last Auto white balance changed nothing; cleared by the next reload of the sliders.
+    property string autoWhiteBalanceMessage: ""
     // Session-local destination, independent of the source photo directory.
     // Do not use a newly prepared currentFile to forget the accepted folder.
     property url lastExportTarget: ""
@@ -139,6 +141,7 @@ Item {
         }
 
         function onAdjustmentsReset(temperatureKelvin, tint) {
+            root.autoWhiteBalanceMessage = ""
             grayscaleCheck.checked = editor.adjustmentValue("grayscale") > 0
             brightnessSlider.value = editor.adjustmentValue("brightness")
             contrastSlider.value = editor.adjustmentValue("contrast")
@@ -446,6 +449,33 @@ Item {
                 preferences: root.preferences
                 textColor: root.textColor
                 title: qsTr("Couleur")
+
+                RowLayout {
+                    Layout.fillWidth: true
+                    Label {
+                        Layout.fillWidth: true
+                        text: qsTr("Balance des blancs")
+                        color: root.secondaryTextColor
+                        elide: Text.ElideRight
+                    }
+                    PreferenceButton {
+                        HelpTip { text: qsTr("Estime la température et la nuance à partir des zones neutres de la photo. Les curseurs restent réglables ensuite.") }
+                        objectName: "autoWhiteBalanceButton"
+                        text: qsTr("Auto")
+                        enabled: editor.rawImage && !editor.busy && !editor.embeddedPreview
+                        onClicked: root.autoWhiteBalanceMessage = editor.applyAutoWhiteBalance()
+                    }
+                }
+
+                Label {
+                    objectName: "autoWhiteBalanceMessage"
+                    Layout.fillWidth: true
+                    visible: text.length > 0
+                    text: root.autoWhiteBalanceMessage
+                    color: root.secondaryTextColor
+                    wrapMode: Text.WordWrap
+                    font.pixelSize: 11
+                }
 
                 AdjustmentControl {
                     helpText: qsTr("Vers la gauche, le rendu devient plus froid. Vers la droite, plus chaud.")

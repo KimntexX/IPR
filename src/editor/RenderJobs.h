@@ -60,6 +60,7 @@ struct PreviewRequest
     bool wholeCanvas = false;
     bool fastGeometry = false;       // a lighter proxy during a geometry gesture, shown at displaySize
     ipr::Size displaySize;
+    std::shared_ptr<const DisplayColor::Profile> display;   // the monitor the images are for; null: sRGB
 };
 // The preview under a memory reservation, through the stage cache.
 RenderChain::Preview preview(const PreviewRequest &request, ImageCacheController &controller, RenderStageCache &stages);
@@ -68,7 +69,7 @@ RenderChain::Preview preview(const PreviewRequest &request, ImageCacheController
 
 // The export's render of the whole photo: full resolution, no stage cache, no overlay.
 RenderChain::Preview detail(const ColorPipeline::WorkingImage &source, const Settings &settings,
-                            ImageCacheController &controller);
+                            ImageCacheController &controller, const DisplayColor::Profile *display);
 
 // The part of the canvas the detail shows: the crop, or the whole canvas.
 ipr::Recti detailCrop(const Geometry::Settings &geometry, ipr::Size sourceSize);
@@ -83,10 +84,11 @@ struct Tile
 };
 // A tile of the edited photo; `measures` are the whole image's, measured here when absent.
 Tile tile(const ColorPipeline::WorkingImage &source, const Settings &settings, const ipr::Recti &region,
-          const std::optional<RenderChain::WholeMeasures> &measures);
+          const std::optional<RenderChain::WholeMeasures> &measures, const DisplayColor::Profile *display);
 // A tile of the original, framed as the photo; `floor` is the warp floor, measured here when absent.
 Tile originalTile(const ColorPipeline::WorkingImage &source, const Geometry::Settings &geometry,
-                  const ipr::Recti &region, const std::optional<std::vector<float>> &floor);
+                  const ipr::Recti &region, const std::optional<std::vector<float>> &floor,
+                  const DisplayColor::Profile *display);
 
 // For QML: each tile's place in the view and its image address, `prefix-column-row` + `query`.
 QVariantList tileList(const std::vector<DetailTiles::Tile> &tiles, ipr::Size view, const QString &prefix,

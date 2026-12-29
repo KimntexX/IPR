@@ -95,6 +95,10 @@ DcpWorkingContext sharedCopy(const DcpWorkingContext &context);
 
 bool whiteBalanceGains(const DcpWorkingContext &source, int temperature, int tint,
                        ipr::Vec3d &gains, QString *error = nullptr);
+// The same gains for many settings, the profile read once (the Auto white balance searches
+// them). Empty, with error, when the profile cannot be read.
+using WhiteBalanceGains = std::function<bool(int temperature, int tint, ipr::Vec3d &gains)>;
+WhiteBalanceGains whiteBalanceGainsFor(const DcpWorkingContext &source, QString *error = nullptr);
 // Scene-referred source edits: white balance gains and exposure scale the
 // linear camera signal, then the DCP (tables and tone curve) is applied.
 // Exposure therefore precedes the profile tone curve, as in camera RAW editors.

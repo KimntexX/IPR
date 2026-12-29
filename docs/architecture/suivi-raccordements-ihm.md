@@ -801,6 +801,9 @@ cinq plages et état des indicateurs d’extrémité ; aucune modification moteu
 La balance des blancs automatique est proposée une seule fois, dans
 Développement RAW / Profil. Le doublon et son rappel de synchronisation sont
 retirés du groupe Couleur ; température et nuance manuelles restent présentes.
+Mise à jour du 29 décembre 2026 : cette case (balance de LibRaw au décodage) est
+retirée ; le bouton Auto du groupe Couleur estime la balance une fois et l'écrit
+dans les curseurs de température et de nuance.
 
 Les boutons d’ouverture, d’export, de réinitialisation (globale, paramètres,
 courbes), de navigation, de zoom/comparaison et de sélection du ruban utilisent

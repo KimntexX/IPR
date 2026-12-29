@@ -730,6 +730,7 @@ ApplicationWindow {
         preferences: uiPreferences
         segmentation: typeof segmentationService !== "undefined" ? segmentationService : null
         lensService: typeof lensSources !== "undefined" ? lensSources : null
+        displayManager: typeof displayColor !== "undefined" ? displayColor : null
     }
 
     AboutDialog {

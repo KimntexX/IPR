@@ -64,6 +64,10 @@ set(IPR_INCLUDE_DIRECTORIES
 set(IPR_ENGINE_SOURCES
     src/app/UiPreferences.h
     src/app/UiPreferences.cpp
+    src/app/MonitorProfiles.h
+    src/app/MonitorProfiles.cpp
+    src/app/DisplayColorManager.h
+    src/app/DisplayColorManager.cpp
     src/app/SignatureLibrary.h
     src/app/SignatureLibrary.cpp
     src/remote/CredentialStore.cpp
@@ -117,6 +121,8 @@ set(IPR_ENGINE_SOURCES
     src/core/WorkingColorSpace.h
     src/core/ImageMath.h
     src/core/ColorPipeline.cpp
+    src/core/DisplayColor.h
+    src/core/DisplayColor.cpp
     src/core/ColorMixer.h
     src/core/ColorMixer.cpp
     src/core/ColorMixerModel.h
@@ -261,6 +267,8 @@ set(IPR_ENGINE_SOURCES
     src/editor/RenderChain.cpp
     src/editor/DetailTiles.h
     src/editor/DetailTiles.cpp
+    src/profiles/AutoWhiteBalance.h
+    src/profiles/AutoWhiteBalance.cpp
     src/profiles/CameraProfileEngine.h
     src/profiles/CameraProfileEngine.cpp
     src/profiles/CameraProfileLibrary.h
@@ -363,6 +371,7 @@ set(IPR_QML_FILES
     src/qml/ImageCanvasBackground.qml
     src/qml/AdvancedRawPreferencesPane.qml
     src/qml/OpticsPreferencesPane.qml
+    src/qml/DisplayPreferencesPane.qml
     src/qml/CameraProfilesDialog.qml
     src/qml/InterfacePaletteSelector.qml
     src/qml/AppMenu.qml
@@ -437,12 +446,19 @@ target_link_libraries(iprEngine
 )
 
 if(WIN32)
-    target_link_libraries(iprEngine PRIVATE Advapi32)
+    # Gdi32 and User32: the monitors' ICC profiles and their colour mode (#94).
+    target_link_libraries(iprEngine PRIVATE Advapi32 Gdi32 User32)
 elseif(APPLE)
     find_library(IPR_SECURITY_FRAMEWORK Security REQUIRED)
     find_library(IPR_COREFOUNDATION_FRAMEWORK CoreFoundation REQUIRED)
-    target_link_libraries(iprEngine PRIVATE ${IPR_SECURITY_FRAMEWORK} ${IPR_COREFOUNDATION_FRAMEWORK})
+    find_library(IPR_APPLICATIONSERVICES_FRAMEWORK ApplicationServices REQUIRED)
+    target_link_libraries(iprEngine PRIVATE ${IPR_SECURITY_FRAMEWORK} ${IPR_COREFOUNDATION_FRAMEWORK}
+                                            ${IPR_APPLICATIONSERVICES_FRAMEWORK})
 elseif(UNIX)
+    # colord, over D-Bus, gives each monitor's ICC profile (#94).
+    find_package(Qt6 REQUIRED COMPONENTS DBus)
+    target_link_libraries(iprEngine PRIVATE Qt6::DBus)
+    target_compile_definitions(iprEngine PRIVATE IPR_WITH_COLORD=1)
     # The Secret Service (or its Flatpak portal) keeps the drives' tokens.
     find_package(PkgConfig REQUIRED)
     pkg_check_modules(IPR_LIBSECRET REQUIRED IMPORTED_TARGET libsecret-1)
@@ -1098,11 +1114,16 @@ if(BUILD_TESTING)
     set_tests_properties(exifFocalPlaneTests PROPERTIES LABELS "unit;raw;profiles" TIMEOUT 20)
     set_tests_properties(canonMakernotesTests PROPERTIES LABELS "unit;raw;profiles" TIMEOUT 20)
     ipr_add_test(cameraProfileEngineTests tests/camera_profile_engine_test.cpp)
+    ipr_add_test(autoWhiteBalanceTests tests/auto_white_balance_test.cpp)
+    set_tests_properties(autoWhiteBalanceTests PROPERTIES LABELS "unit;profiles;color" TIMEOUT 30)
     ipr_add_test(preparedProfileCacheTests tests/prepared_profile_cache_test.cpp)
     ipr_add_test(imageCacheControllerTests tests/image_cache_controller_test.cpp)
     ipr_add_test(editorImageCacheTests tests/editor_image_cache_test.cpp)
     set_tests_properties(editorImageCacheTests PROPERTIES LABELS "unit;cache;memory;editor;prefetch" TIMEOUT 30)
     ipr_add_test(editorCullingTests tests/editor_culling_test.cpp)
+    ipr_add_test(displayColorTests tests/display_color_test.cpp)
+    set_tests_properties(displayColorTests PROPERTIES LABELS "unit;color;display;editor" TIMEOUT 60
+        ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
     ipr_add_test(previewAheadTests tests/preview_ahead_test.cpp)
     set_tests_properties(previewAheadTests PROPERTIES LABELS "unit;editor;culling" TIMEOUT 20)
     set_tests_properties(editorCullingTests PROPERTIES LABELS "unit;editor;culling" TIMEOUT 60)

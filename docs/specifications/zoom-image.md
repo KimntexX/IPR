@@ -49,8 +49,8 @@ de netteté ou de courbe provenant de l'IHM ou d'un sidecar n'y est appliqué.
 depuis un sidecar.
 
 L'origine reste fixe pendant les changements de réglages. Un nouveau
-décodage, notamment le changement de balance des blancs automatique qui
-recharge actuellement les RAW, remplace la référence par cette nouvelle
+décodage, notamment un changement de développement RAW qui
+recharge le fichier, remplace la référence par cette nouvelle
 source décodée. Cette comparaison ne permet donc pas d'isoler ce changement
 de décodage. Le mode et la séparation sont conservés pendant les rendus
 usuels, et réinitialisés au changement de photo ou à la libération de la

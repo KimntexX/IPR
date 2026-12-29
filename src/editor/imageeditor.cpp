@@ -1,6 +1,7 @@
 #include "imageeditor.h"
 #include "BeforeDevelopment.h"
 #include "DetailView.h"
+#include "DisplayColor.h"
 #include "PhotoInfo.h"
 #include "MaskRefiner.h"
 #include "ObjectPicker.h"
@@ -15,6 +16,7 @@
 #include "SegmentationModel.h"
 #include "ToneCurve.h"
 #include "RawDecoder.h"
+#include "AutoWhiteBalance.h"
 #include "CameraProfileEngine.h"
 #include "CameraProfileLibrary.h"
 #include "LensSource.h"
@@ -78,7 +80,6 @@ ImageEditor::ImageEditor(ImageProvider *provider,
     m_stacking = std::make_unique<StackSession>(
         [manifest = RawSelection::defaultManifest()](const QString &file, const std::function<bool()> &cancelled) {
             RawDecoder::Options options;
-            options.automaticWhiteBalance = false;
             options.normalizationManifest = manifest;
             options.useNormalizationEnvironment = false;
             options.preferCameraNeutral = true;
@@ -116,9 +117,9 @@ ImageEditor::ImageEditor(ImageProvider *provider,
             options.cancellationRequested = [cancel] { return cancel->load(); };
             return m_tasks.submit<LoadResult>(
                 QStringLiteral("beforeDevelopment"), Tasks::Priority::Interactive,
-                [fileName = m_currentFile.toLocalFile(), automaticWhiteBalance = m_edit.settings().automaticWhiteBalance,
+                [fileName = m_currentFile.toLocalFile(),
                  options, key, cancel, resources = m_taskResources](Tasks::Context &) {
-                    return ImageLoading::withoutNetwork(fileName, automaticWhiteBalance, options, key, cancel, resources->cache);
+                    return ImageLoading::withoutNetwork(fileName, options, key, cancel, resources->cache);
                 }).future;
         });
     connect(m_before.get(), &BeforeDevelopment::ready, this, [this] {
@@ -390,7 +391,7 @@ void ImageEditor::loadFinished()
     // Consume the result so a completed future cannot retain a second
     // full-resolution pre-DCP buffer after navigation through the LRU.
     if (m_activeLoadRevision != m_requestedLoadRevision) {
-        // A newer loadImage()/setAutomaticWhiteBalance() call superseded
+        // A newer loadImage() or RAW development call superseded
         // this one while it was decoding; discard the stale result.
         refreshBusyState();
         return;
@@ -425,7 +426,6 @@ ImageEditor::~ImageEditor()
         m_raw.lensProfileResolved = m_appliedRawDevelopment.lensProfileResolved;
         m_raw.lensCorrectionEnabled = m_appliedRawDevelopment.lensCorrectionEnabled;
         m_raw.chromaticAberrationEnabled = m_appliedRawDevelopment.chromaticAberrationEnabled;
-        m_edit.settings().automaticWhiteBalance = m_appliedAutomaticWhiteBalance;
     }
     saveCurrentSidecar();
 }
@@ -630,7 +630,6 @@ bool ImageEditor::rawImage() const
 bool ImageEditor::rawProfileFastPathAvailable() const
 {
     return rawImage() && m_importCapabilities.profileWithoutRedecode && !m_raw.normalizationEnabled && m_dcpSource && !m_dcpSource->cameraRgb.empty()
-        && m_dcpSource->automaticWhiteBalance == m_edit.settings().automaticWhiteBalance
         && m_dcpSource->lensCorrectionEnabled == m_raw.lensCorrectionEnabled
         && m_dcpSource->chromaticAberrationEnabled == m_raw.chromaticAberrationEnabled
         && m_dcpSource->metadata.lcpPath == m_raw.lensProfile
@@ -686,7 +685,7 @@ QString ImageEditor::opticalDevelopmentStatus() const
 
 QString ImageEditor::rawDevelopmentStatus() const
 {
-    return RawSelection::developmentStatus(m_raw, m_sourceMetadata, hasImage(), m_edit.settings().automaticWhiteBalance);
+    return RawSelection::developmentStatus(m_raw, m_sourceMetadata, hasImage());
 }
 
 void ImageEditor::reloadRawDevelopment()
@@ -696,7 +695,7 @@ void ImageEditor::reloadRawDevelopment()
         return;
     const auto path = m_currentFile.toLocalFile();
     if (RawDecoder::supportedExtensions().contains(QFileInfo(path).suffix().toLower()))
-        beginLoad(path, QFileInfo(path).suffix().toLower(), m_edit.settings().automaticWhiteBalance, false);
+        beginLoad(path, QFileInfo(path).suffix().toLower(), false);
 }
 
 void ImageEditor::setCameraProfile(const QString &path)
@@ -873,12 +872,34 @@ void ImageEditor::openImage(const QUrl &fileUrl)
     loadImage(fileUrl);
 }
 
-QString ImageEditor::thumbnailSource(const QUrl &fileUrl) const
+QString ImageEditor::thumbnailSource(const QUrl &fileUrl, int displayRevision) const
 {
     if (!fileUrl.isLocalFile())
         return {};
+    // The revision makes QML ask again for a thumbnail converted for another monitor.
     return QStringLiteral("image://thumbnail/") +
-           QString::fromLatin1(QUrl::toPercentEncoding(fileUrl.toLocalFile()));
+           QString::fromLatin1(QUrl::toPercentEncoding(fileUrl.toLocalFile())) +
+           (displayRevision > 0 ? QStringLiteral("?display=%1").arg(displayRevision) : QString());
+}
+
+void ImageEditor::setDisplayProfile(std::shared_ptr<const DisplayColor::Profile> profile)
+{
+    const QByteArray before = m_display ? m_display->identity() : QByteArray();
+    const QByteArray after = profile ? profile->identity() : QByteArray();
+    m_display = std::move(profile);
+    if (m_provider) m_provider->setDisplayProfile(m_display);
+    if (m_thumbnailProvider) m_thumbnailProvider->setDisplayProfile(m_display);
+    if (before == after)
+        return;
+    ++m_displayRevision;
+    emit displayRevisionChanged();
+    if (m_original.isNull())
+        return;
+    // The preview and the original are rendered again for this monitor; the zoom follows, its
+    // images being keyed by the profile.
+    m_originalImageSource.clear();
+    scheduleRender();
+    m_detail->refresh();
 }
 
 void ImageEditor::setThumbnailWindow(int firstVisible, int lastVisible,
@@ -976,7 +997,7 @@ void ImageEditor::startPendingDevelopment()
     if (m_pendingFile.isEmpty() || m_developDelay.isActive() || m_loadWatcher.isRunning())
         return;
     const QString fileName = std::exchange(m_pendingFile, QUrl()).toLocalFile();
-    beginLoad(fileName, QFileInfo(fileName).suffix().toLower(), false, true);
+    beginLoad(fileName, QFileInfo(fileName).suffix().toLower(), true);
 }
 
 void ImageEditor::setImageSelected(const QUrl &fileUrl, bool selected)
@@ -1208,9 +1229,8 @@ ExportService::Decoder ImageEditor::batchDecoder() const
     return [neural = m_neuralAllowed ? neuralService() : nullptr, neuralError = m_neuralError,
             neuralAllowed = m_neuralAllowed](const QString &fileName, const ImageCacheController::CancelToken &cancel) {
         ExportService::Decoded decoded;
-        bool automaticWhiteBalance = false;
         QString key;
-        RawDecoder::Options options = RawSelection::optionsForFile(fileName, &automaticWhiteBalance, &key);
+        RawDecoder::Options options = RawSelection::optionsForFile(fileName, &key);
         if (key.isEmpty()) {
             // A pinned profile changed since it was saved: never export with a substitute.
             decoded.error = tr("profil enregistré modifié");
@@ -1224,7 +1244,7 @@ ExportService::Decoder ImageEditor::batchDecoder() const
                     neural, document->raw.neuralStrength/100.0f, neuralError, {}};
             }
         }
-        LoadResult loaded = ImageLoading::fromDisk(fileName, automaticWhiteBalance, options);
+        LoadResult loaded = ImageLoading::fromDisk(fileName, options);
         decoded.image = std::move(loaded.image);
         decoded.error = loaded.error;
         decoded.neuralApplied = loaded.neuralApplied;
@@ -1350,6 +1370,27 @@ void ImageEditor::setAdjustment(const QString &name, double value)
         scheduleRender();
 }
 
+QString ImageEditor::applyAutoWhiteBalance()
+{
+    if (!rawImage() || busy())
+        return tr("Ouvrez une photo RAW pour estimer sa balance des blancs.");
+    // The edit proxy holds the same camera signal, smaller: enough to find the greys.
+    const auto &context = m_editProxy.dcpContext ? m_editProxy.dcpContext : m_original.dcpContext;
+    if (!context)
+        return tr("Ouvrez une photo RAW pour estimer sa balance des blancs.");
+    QString error;
+    const auto estimated = AutoWhiteBalance::estimate(*context, &error);
+    if (!estimated)
+        return error;
+    beginAdjustmentGesture();
+    setAdjustment(QStringLiteral("temperature"), estimated->temperature);
+    setAdjustment(QStringLiteral("tint"), estimated->tint);
+    endAdjustmentGesture();
+    emit adjustmentsReset(static_cast<int>(std::lround(
+        m_original.referenceWhiteBalanceKelvin.value_or(5200.0))), m_edit.settings().tint);
+    return {};
+}
+
 double ImageEditor::adjustmentValue(const QString &name) const
 {
     double value = 0.0;
@@ -1363,8 +1404,6 @@ double ImageEditor::adjustmentValue(const QString &name) const
                    ? m_edit.settings().denoiseLuminance : -1.0;
     }
     if (name == QStringLiteral("denoiseBeforeProfile")) return m_edit.settings().denoiseBeforeProfile ? 1.0 : 0.0;
-    if (name == QStringLiteral("automaticWhiteBalance"))
-        return m_edit.settings().automaticWhiteBalance ? 1.0 : 0.0;
     return 0.0;
 }
 
@@ -1432,7 +1471,7 @@ void ImageEditor::loadImage(const QUrl &fileUrl)
 
     const QString fileName = fileUrl.toLocalFile();
     const QString extension = QFileInfo(fileName).suffix().toLower();
-    beginLoad(fileName, extension, false, true);
+    beginLoad(fileName, extension, true);
 }
 
 void ImageEditor::setDecodedImageCacheBudgetBytes(qulonglong budgetBytes)
@@ -1600,30 +1639,6 @@ void ImageEditor::setColorGradingBalance(int balance)
     m_edit.settings().gradingBalance = balance;
     scheduleRender();
 }
-void ImageEditor::setAutomaticWhiteBalance(bool enabled)
-{
-    if (busy() || m_edit.settings().automaticWhiteBalance == enabled)
-        return;
-    m_edit.settings().automaticWhiteBalance = enabled;
-    emit rawDevelopmentChanged();
-    emit adjustmentsReset(m_edit.settings().temperature, m_edit.settings().tint);
-    emit pointColorsChanged();
-    emit m_geometryControls->changed();
-    emit m_maskControls->changed();
-    emit m_retouchControls->changed();
-    scheduleSidecarSave();
-
-    if (m_original.isNull() || !m_currentFile.isLocalFile())
-        return;
-
-    const QString fileName = m_currentFile.toLocalFile();
-    const QString extension = QFileInfo(fileName).suffix().toLower();
-    if (!RawDecoder::supportedExtensions().contains(extension))
-        return;
-
-    beginLoad(fileName, extension, enabled, false);
-}
-
 void ImageEditor::copyAdjustments()
 {
     if (!hasImage() || busy() || embeddedPreview()) return;
@@ -1787,9 +1802,8 @@ void ImageEditor::restoreRecipe(const std::optional<QCborMap> &recipe)
     RawSelection::useCurrentCalibration(development);
     cancelLocalMaskRefinement();
     cancelObjectSelection();
-    // The automatic white balance and the development choices are applied by the decoder.
-    const bool redevelop = restored.automaticWhiteBalance != m_edit.settings().automaticWhiteBalance ||
-                           RecipeCodec::encodeRaw(development) != before;
+    // The development choices are applied by the decoder.
+    const bool redevelop = RecipeCodec::encodeRaw(development) != before;
     if (RecipeCodec::encodeRaw(development) != before)
         setRawDevelopment(development);
     restored.denoiseBeforeProfile = m_denoiseBeforeProfile;
@@ -1809,7 +1823,7 @@ void ImageEditor::restoreRecipe(const std::optional<QCborMap> &recipe)
     const QString fileName = m_currentFile.toLocalFile();
     const QString extension = QFileInfo(fileName).suffix().toLower();
     if (redevelop && m_currentFile.isLocalFile() && RawDecoder::supportedExtensions().contains(extension))
-        beginLoad(fileName, extension, m_edit.settings().automaticWhiteBalance, false);
+        beginLoad(fileName, extension, false);
     else
         scheduleRender();
 }
@@ -1972,10 +1986,8 @@ void ImageEditor::resetAdjustments()
         return;
     cancelLocalMaskRefinement();
     cancelObjectSelection();
-    const bool automaticWhiteBalance = m_edit.settings().automaticWhiteBalance;
     const PhotoSignature::Mark signature = m_edit.settings().signature;   // not an adjustment
     m_edit.settings() = neutralAdjustments();
-    m_edit.settings().automaticWhiteBalance = automaticWhiteBalance;
     m_edit.settings().signature = signature;
     m_edit.settings().denoiseBeforeProfile = m_denoiseBeforeProfile;
     emit toneCurvesReset();
@@ -2042,9 +2054,8 @@ bool ImageEditor::startPhotoExport(const QUrl &target, const QString &format, in
     ExportService::Decoder decodeMaster;
     m_exportNeural = rebuild && bool(options.cfaStageFactory);
     if (rebuild)
-        decodeMaster = [options, automaticWhiteBalance = settings.automaticWhiteBalance](
-                           const QString &file, const ImageCacheController::CancelToken &) {
-            LoadResult loaded = ImageLoading::fromDisk(file, automaticWhiteBalance, options);
+        decodeMaster = [options](const QString &file, const ImageCacheController::CancelToken &) {
+            LoadResult loaded = ImageLoading::fromDisk(file, options);
             return ExportService::Decoded{std::move(loaded.image), loaded.error, loaded.neuralApplied,
                                           loaded.neuralReason};
         };
@@ -2136,9 +2147,9 @@ ImageEditor::RawDevelopment ImageEditor::rawDevelopmentRecipe() const
                                 m_neuralApplied);
 }
 
-QString ImageEditor::developmentKey(const QString &fileName, bool automaticWhiteBalance) const
+QString ImageEditor::developmentKey(const QString &fileName) const
 {
-    return RawSelection::cacheKey(fileName, automaticWhiteBalance, m_raw.cameraProfile,
+    return RawSelection::cacheKey(fileName, m_raw.cameraProfile,
         m_raw.normalizationEnabled ? rawNormalizationManifest() : QString(),
         m_raw.lensProfile, m_raw.lensProfileResolved, m_raw.lensCorrectionEnabled, m_raw.chromaticAberrationEnabled,
         m_denoiseBeforeProfile, m_neuralAllowed ? m_raw.neuralStrength : 0, m_raw.neuralModelId);
@@ -2151,8 +2162,7 @@ QString ImageEditor::currentFileKey() const
     return canonicalPath.isEmpty() ? fileInfo.absoluteFilePath() : canonicalPath;
 }
 
-void ImageEditor::beginLoad(const QString &fileName, const QString &extension,
-                            bool automaticWhiteBalance, bool freshOpen)
+void ImageEditor::beginLoad(const QString &fileName, const QString &extension, bool freshOpen)
 {
     std::optional<UserImageMetadata> savedMetadata;   // a fresh opening's, empty without sidecar
     cancelLocalMaskRefinement();
@@ -2192,7 +2202,6 @@ void ImageEditor::beginLoad(const QString &fileName, const QString &extension,
             const RawDevelopment &raw = saved->raw;
             m_raw = RawSelection::fromSaved(raw);
             adoptInstalledNeuralModel();
-            automaticWhiteBalance = saved->settings.automaticWhiteBalance;
             RawSelection::warnOtherMode(m_raw, raw.developmentMode, m_denoiseBeforeProfile);
         }
     } else if (!m_displayedCacheKey.isEmpty() && !m_original.isNull()) {
@@ -2207,7 +2216,7 @@ void ImageEditor::beginLoad(const QString &fileName, const QString &extension,
     // The stars of the photo opening, shown and changed before its development ends.
     if (savedMetadata) m_userImageMetadata.insert(currentFileKey(), *savedMetadata);
     m_pendingLoadIsFreshOpen = freshOpen;
-    m_currentCacheKey = developmentKey(fileName, automaticWhiteBalance);
+    m_currentCacheKey = developmentKey(fileName);
 
     setBusy(true);
     setStatusMessage(m_neuralAllowed && m_raw.neuralStrength > 0 ? tr("Débruitage IA en cours…")
@@ -2221,7 +2230,7 @@ void ImageEditor::beginLoad(const QString &fileName, const QString &extension,
     setBusy(true);
     RawDecoder::Options options = developmentOptions();
     const bool fast = !m_neuralApplied && !m_neuralReload && !freshOpen && m_dcpSource &&
-        RawSelection::reusesCameraSignal(*m_dcpSource, options, m_raw, automaticWhiteBalance, m_denoiseBeforeProfile);
+        RawSelection::reusesCameraSignal(*m_dcpSource, options, m_raw, m_denoiseBeforeProfile);
     m_neuralReload = false;
     const auto source = fast ? m_dcpSource : nullptr;
     m_loadCancel = std::make_shared<std::atomic_bool>(false);
@@ -2230,7 +2239,7 @@ void ImageEditor::beginLoad(const QString &fileName, const QString &extension,
     options.retainedDcpSource = std::make_shared<RawDecoder::DcpSource>();
     const auto key = m_currentCacheKey;
     m_loadNeural = bool(options.cfaStageFactory);
-    ImageLoading::Request request{fileName, automaticWhiteBalance, options, source, key, cancel,
+    ImageLoading::Request request{fileName, options, source, key, cancel,
                                   prefetched.future, prefetched.transfer};
     m_loadWatcher.setFuture(m_tasks.submit<LoadResult>(
         QStringLiteral("load"), Tasks::Priority::Interactive,
@@ -2250,7 +2259,6 @@ void ImageEditor::applyLoadedImage(LoadResult loaded)
             m_currentFile = m_displayedFile;
             m_provider->setUrl(m_currentFile);
             m_raw = RawSelection::fromRecipe(m_appliedRawDevelopment);
-            m_edit.settings().automaticWhiteBalance = m_appliedAutomaticWhiteBalance;
             m_currentCacheKey = m_displayedCacheKey;
             m_raw.warning = tr("Le rendu précédent est toujours affiché. IPR n’a pas pu appliquer le réglage RAW (%1). ").arg(loaded.error);
             restoreBeforeEmbeddedPreview();
@@ -2327,7 +2335,7 @@ void ImageEditor::applyLoadedImage(LoadResult loaded)
     if (m_pendingLoadIsFreshOpen) emit hasImageChanged();
     m_edit.settings().neuralDenoiseApplied = m_neuralApplied;
     // Freeze only after restoring the incoming image's settings (not old WB).
-    m_currentCacheKey = developmentKey(m_currentFile.toLocalFile(), m_edit.settings().automaticWhiteBalance);
+    m_currentCacheKey = developmentKey(m_currentFile.toLocalFile());
     m_displayedCacheKey = m_currentCacheKey;
     if (m_neuralApplied)
         m_before->want(plainCacheKey());
@@ -2335,7 +2343,6 @@ void ImageEditor::applyLoadedImage(LoadResult loaded)
         m_before->drop();
     emit rawDevelopmentChanged();
     m_appliedRawDevelopment = rawDevelopmentRecipe();
-    m_appliedAutomaticWhiteBalance = m_edit.settings().automaticWhiteBalance;
     const QString readyName = QFileInfo(m_currentFile.toLocalFile()).fileName();
     setStatusMessage(loaded.memoryPressure
         ? tr("Image prête : %1 — ouverte sous pression mémoire : RAM occupée par d'autres applications, "
@@ -2452,7 +2459,7 @@ void ImageEditor::startRender()
         sourceCopy, originalCopy, settings, includeOriginal, pixelScale, overlay,
         refinement >= 0 ? refinement : composed.maskOverlay >= 0 ? composed.maskOverlay : m_maskControls->overlay(),
         composed.retouchOverlay >= 0 ? composed.retouchOverlay : m_retouchControls->overlay(),
-        wholeCanvas, fastGeometry, displaySize};
+        wholeCanvas, fastGeometry, displaySize, m_display};
     m_renderWatcher.setFuture(m_tasks.submit<RenderChain::Preview>(
         QStringLiteral("render"), Tasks::Priority::Interactive,
         [request = std::move(request), resources = m_taskResources](Tasks::Context &) {
@@ -2552,7 +2559,7 @@ void ImageEditor::restoreBeforeEmbeddedPreview()
 
 QString ImageEditor::plainCacheKey() const
 {
-    return RawSelection::cacheKey(m_currentFile.toLocalFile(), m_edit.settings().automaticWhiteBalance, m_raw.cameraProfile,
+    return RawSelection::cacheKey(m_currentFile.toLocalFile(), m_raw.cameraProfile,
         m_raw.normalizationEnabled ? rawNormalizationManifest() : QString(), m_raw.lensProfile, m_raw.lensProfileResolved,
         m_raw.lensCorrectionEnabled, m_raw.chromaticAberrationEnabled, m_denoiseBeforeProfile);
 }

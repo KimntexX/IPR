@@ -1,5 +1,7 @@
 #include "imageprovider.h"
 
+#include "DisplayColor.h"
+
 #include <QReadLocker>
 #include <QWriteLocker>
 #include <QDebug>
@@ -88,6 +90,12 @@ int ImageProvider::detailTileCount() const
     return int(m_detailTiles.size());
 }
 
+void ImageProvider::setDisplayProfile(std::shared_ptr<const DisplayColor::Profile> profile)
+{
+    QWriteLocker locker(&m_lock);
+    m_display = std::move(profile);
+}
+
 void ImageProvider::setUrl(const QUrl &url)
 {
     QWriteLocker locker(&m_lock);
@@ -119,6 +127,13 @@ QImage ImageProvider::requestImage(const QString &id, QSize *size,
     if (result.isNull()) {
         result = QImage(1, 1, QImage::Format_RGBA8888);
         result.fill(Qt::transparent);
+    } else {
+        std::shared_ptr<const DisplayColor::Profile> display;
+        {
+            QReadLocker locker(&m_lock);
+            display = m_display;
+        }
+        result = DisplayColor::forDisplay(result, display.get());
     }
 
     if (requestedSize.isValid()){

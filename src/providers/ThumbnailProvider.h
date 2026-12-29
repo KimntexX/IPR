@@ -11,6 +11,9 @@
 
 #include <functional>
 #include <atomic>
+#include <memory>
+
+namespace DisplayColor { class Profile; }
 
 // The thumbnail cache is intentionally a viewport cache, rather than a
 // global LRU: setActiveFiles() evicts each image that leaves the visible
@@ -28,6 +31,9 @@ public:
     ~ThumbnailProvider() override;
 
     void setActiveFiles(const QStringList &fileNames);
+    // The monitor the thumbnails are converted for (null: as decoded). The thumbnails kept for
+    // another one are dropped; the address's query (?display=N) makes QML ask again.
+    void setDisplayProfile(std::shared_ptr<const DisplayColor::Profile> profile);
     QQuickImageResponse *requestImageResponse(const QString &id,
                                               const QSize &requestedSize) override;
     int maxThreadCount() const { return m_pool.maxThreadCount(); }
@@ -38,6 +44,7 @@ private:
     {
         QString fileName;
         QImage image;
+        QByteArray display;   // the identity of the profile it was converted for
     };
 
     QImage produce(const QString &fileName, const QSize &size);
@@ -48,6 +55,7 @@ private:
     mutable QMutex m_mutex;
     QSet<QString> m_activeFiles;
     QHash<QString, CachedThumbnail> m_cache;
+    std::shared_ptr<const DisplayColor::Profile> m_display;
     std::atomic_bool m_stopping{false};
     QThreadPool m_pool;
 };

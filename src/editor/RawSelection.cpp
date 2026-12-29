@@ -154,10 +154,9 @@ void keepResolvedProfiles(Choice &choice, const ImageMetadata &metadata, bool ra
 }
 
 bool reusesCameraSignal(const RawDecoder::DcpSource &source, const RawDecoder::Options &options, const Choice &choice,
-                        bool automaticWhiteBalance, bool signedDevelopment)
+                        bool signedDevelopment)
 {
     return !options.cfaStageFactory && !choice.normalizationEnabled && !source.cameraRgb.empty() &&
-        source.automaticWhiteBalance == automaticWhiteBalance &&
         source.lensCorrectionEnabled == choice.lensCorrectionEnabled &&
         source.chromaticAberrationEnabled == choice.chromaticAberrationEnabled &&
         source.preLensSignal == signedDevelopment && source.signedDevelopment == signedDevelopment &&
@@ -226,7 +225,7 @@ RawDecoder::Options options(const Choice &choice, bool signedDevelopment)
     return options;
 }
 
-RawDecoder::Options optionsForFile(const QString &path, bool *automaticWhiteBalance, QString *key)
+RawDecoder::Options optionsForFile(const QString &path, QString *key)
 {
     const std::optional<Sidecar::Document> document = Sidecar::read(path);
     const bool saved = document.has_value();
@@ -234,8 +233,6 @@ RawDecoder::Options optionsForFile(const QString &path, bool *automaticWhiteBala
     takeLaterLensProfile(raw);
     useCurrentCalibration(raw);
     RawDecoder::Options options;
-    options.automaticWhiteBalance = saved && document->settings.automaticWhiteBalance;
-    *automaticWhiteBalance = options.automaticWhiteBalance;
     options.preferCameraNeutral = true;
     options.listDcpProfiles = true;
     options.useNormalizationEnvironment = false;
@@ -257,14 +254,14 @@ RawDecoder::Options optionsForFile(const QString &path, bool *automaticWhiteBala
         key->clear();
         return options;
     }
-    *key = cacheKey(path, options.automaticWhiteBalance, options.dcpProfileOverride,
+    *key = cacheKey(path, options.dcpProfileOverride,
         options.normalizationManifest, options.lcpProfileOverride, raw.lensProfileResolved,
         options.lensCorrectionEnabled, options.chromaticAberrationEnabled,
         options.retainPreLensSignal && options.signedDevelopment);
     return options;
 }
 
-QString cacheKey(const QString &fileName, bool automaticWhiteBalance, const QString &profile, const QString &manifest,
+QString cacheKey(const QString &fileName, const QString &profile, const QString &manifest,
                  const QString &lensProfile, bool lensResolved, bool lensCorrection, bool chromaticAberration,
                  bool cameraSignalExperiment, int neuralStrength, const QString &neuralModelId)
 {
@@ -275,11 +272,10 @@ QString cacheKey(const QString &fileName, bool automaticWhiteBalance, const QStr
     const QString canonicalPath = fileInfo.canonicalFilePath();
     const QString path = canonicalPath.isEmpty() ? fileInfo.absoluteFilePath() : canonicalPath;
     const QFileInfo profileInfo(profile);
-    return QStringLiteral("%1\x1f%2\x1f%3\x1f%4\x1f%5\x1f%6\x1f%7\x1f%8")
+    return QStringLiteral("%1\x1f%2\x1f%3\x1f%4\x1f%5\x1f%6\x1f%7")
         .arg(path)
         .arg(fileInfo.size())
         .arg(fileInfo.lastModified().toMSecsSinceEpoch())
-        .arg(automaticWhiteBalance ? 1 : 0)
         .arg(RawNormalization::cacheToken(manifest))
         .arg(profile + digest(profile)).arg(profileInfo.size()).arg(profileInfo.lastModified().toMSecsSinceEpoch())
         + QStringLiteral("|engine=") + ColorPipeline::engineIdentity()
@@ -318,8 +314,7 @@ QString profileName(const Choice &choice, const ImageMetadata &metadata)
     return chosen ? CameraProfileLibrary::described({choice.cameraProfile}).front().name : metadata.dcpProfile;
 }
 
-QString developmentStatus(const Choice &choice, const ImageMetadata &metadata, bool hasImage,
-                          bool automaticWhiteBalance)
+QString developmentStatus(const Choice &choice, const ImageMetadata &metadata, bool hasImage)
 {
     if (!hasImage)
         return QCoreApplication::translate("RawSelection", "Ouvrez un RAW pour choisir son profil.");
@@ -344,8 +339,6 @@ QString developmentStatus(const Choice &choice, const ImageMetadata &metadata, b
                 .arg(metadata.profileRenderingProvenance);
         return status;
     }
-    if (automaticWhiteBalance)
-        return prefix + QCoreApplication::translate("RawSelection", "Choisissez la balance des blancs du boîtier pour appliquer la calibration RAW.");
     return prefix + QCoreApplication::translate("RawSelection", "Normalisation non appliquée. %1").arg(metadata.normalizationReason);
 }
 

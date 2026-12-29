@@ -685,6 +685,17 @@ IPR is free software: you can redistribute it and modify it under the terms of t
     </message>
 </context>
 <context>
+    <name>AutoWhiteBalance</name>
+    <message>
+        <source>Aucune zone neutre trouvée : balance de prise de vue conservée.</source>
+        <translation>No neutral area found: the as-shot white balance is kept.</translation>
+    </message>
+    <message>
+        <source>Le profil couleur ne donne pas de balance des blancs.</source>
+        <translation>The color profile gives no white balance.</translation>
+    </message>
+</context>
+<context>
     <name>CameraDng</name>
     <message>
         <source>Le signal à écrire est vide ou d&apos;un type inattendu.</source>
@@ -1627,6 +1638,10 @@ IPR is free software: you can redistribute it and modify it under the terms of t
         <translation>RAW — linear sRGB</translation>
     </message>
     <message>
+        <source>Impossible de convertir l’image vers le profil de l’écran.</source>
+        <translation>The image could not be converted to the monitor’s profile.</translation>
+    </message>
+    <message>
         <source>IPR n’a pas pu préparer le rendu couleur de cette image. Les détails sont dans le journal.</source>
         <translation>IPR could not prepare the color rendering of this image. The details are in the log.</translation>
     </message>
@@ -1686,6 +1701,155 @@ IPR is free software: you can redistribute it and modify it under the terms of t
     <message>
         <source>Vue pleine résolution indisponible : %1</source>
         <translation>Full-resolution view unavailable: %1</translation>
+    </message>
+</context>
+<context>
+    <name>DisplayColor</name>
+    <message>
+        <source>Le profil ICC de l’écran est illisible.</source>
+        <translation>The monitor’s ICC profile cannot be read.</translation>
+    </message>
+    <message>
+        <source>Ce profil ICC ne peut pas servir à l’affichage (profil d’entrée seulement).</source>
+        <translation>This ICC profile cannot be used for display (input profile only).</translation>
+    </message>
+    <message>
+        <source>Profil sans nom</source>
+        <translation>Unnamed profile</translation>
+    </message>
+</context>
+<context>
+    <name>DisplayColorManager</name>
+    <message>
+        <source>Gestion des couleurs de l’écran désactivée : l’aperçu est en sRGB.</source>
+        <translation>Display color management is off: the preview is in sRGB.</translation>
+    </message>
+    <message>
+        <source>Le profil choisi est introuvable ou illisible : %1. L’aperçu est en sRGB.</source>
+        <translation>The chosen profile cannot be found or read: %1. The preview is in sRGB.</translation>
+    </message>
+    <message>
+        <source>Le système convertit déjà les couleurs pour cet écran (HDR ou gestion automatique des couleurs) : IPR lui envoie du sRGB.</source>
+        <translation>The system already converts colors for this monitor (HDR or automatic color management): IPR sends it sRGB.</translation>
+    </message>
+    <message>
+        <source>Aucun profil ICC n’est associé à cet écran : l’aperçu est en sRGB.</source>
+        <translation>No ICC profile is assigned to this monitor: the preview is in sRGB.</translation>
+    </message>
+    <message>
+        <source>Profil de l’écran détecté.</source>
+        <translation>Monitor profile detected.</translation>
+    </message>
+    <message>
+        <source>Profil choisi dans les préférences.</source>
+        <translation>Profile chosen in the preferences.</translation>
+    </message>
+    <message>
+        <source>%1 L’aperçu est en sRGB.</source>
+        <translation>%1 The preview is in sRGB.</translation>
+    </message>
+    <message>
+        <source>Géré par le système</source>
+        <translation>Managed by the system</translation>
+    </message>
+    <message>
+        <source>Aucun profil</source>
+        <translation>No profile</translation>
+    </message>
+    <message>
+        <source>Profil illisible</source>
+        <translation>Unreadable profile</translation>
+    </message>
+    <message>
+        <source>Profil sans nom</source>
+        <translation>Unnamed profile</translation>
+    </message>
+    <message>
+        <source>Fichier introuvable ou illisible.</source>
+        <translation>File not found or unreadable.</translation>
+    </message>
+    <message>
+        <source>Les préférences ne peuvent pas être enregistrées.</source>
+        <translation>The preferences cannot be saved.</translation>
+    </message>
+    <message>
+        <source>Profil : %1</source>
+        <translation>Profile: %1</translation>
+    </message>
+</context>
+<context>
+    <name>DisplayPreferencesPane</name>
+    <message>
+        <source>Gestion des couleurs de l’écran</source>
+        <translation>Display color management</translation>
+    </message>
+    <message>
+        <source>Décochez pour comparer avec un aperçu en sRGB simple, sans le profil de l’écran.</source>
+        <translation>Clear to compare with a plain sRGB preview, without the monitor’s profile.</translation>
+    </message>
+    <message>
+        <source>Convertir l’aperçu pour le profil de l’écran</source>
+        <translation>Convert the preview for the monitor’s profile</translation>
+    </message>
+    <message>
+        <source>Profil utilisé : %1</source>
+        <translation>Profile in use: %1</translation>
+    </message>
+    <message>
+        <source>La gestion des couleurs de l’écran est indisponible dans cette fenêtre.</source>
+        <translation>Display color management is unavailable in this window.</translation>
+    </message>
+    <message>
+        <source>Écrans</source>
+        <translation>Monitors</translation>
+    </message>
+    <message>
+        <source>%1 (fenêtre d’IPR) : %2</source>
+        <translation>%1 (IPR window): %2</translation>
+    </message>
+    <message>
+        <source>%1 : %2</source>
+        <translation>%1: %2</translation>
+    </message>
+    <message>
+        <source>Profil ICC</source>
+        <translation>ICC profile</translation>
+    </message>
+    <message>
+        <source>Celui que le système associe à chaque écran.</source>
+        <translation>The one the system assigns to each monitor.</translation>
+    </message>
+    <message>
+        <source>Fichier choisi, pour tous les écrans : %1</source>
+        <translation>Chosen file, for every monitor: %1</translation>
+    </message>
+    <message>
+        <source>Utilise un fichier ICC à la place du profil du système, par exemple celui de votre sonde de calibration.</source>
+        <translation>Uses an ICC file instead of the system’s profile, for example the one made by your calibration device.</translation>
+    </message>
+    <message>
+        <source>Choisir un fichier ICC…</source>
+        <translation>Choose an ICC file…</translation>
+    </message>
+    <message>
+        <source>Revient au profil que le système associe à chaque écran.</source>
+        <translation>Goes back to the profile the system assigns to each monitor.</translation>
+    </message>
+    <message>
+        <source>Profil du système</source>
+        <translation>System profile</translation>
+    </message>
+    <message>
+        <source>Seul l’affichage suit l’écran : les exports, l’histogramme et les valeurs RVB restent en sRGB. Un profil décrit l’écran mais ne le calibre pas ; une sonde de calibration le mesure.</source>
+        <translation>Only the display follows the monitor: exports, the histogram and the RGB readouts stay in sRGB. A profile describes the monitor but does not calibrate it; a calibration device measures it.</translation>
+    </message>
+    <message>
+        <source>Choisir le profil ICC de l’écran</source>
+        <translation>Choose the monitor’s ICC profile</translation>
+    </message>
+    <message>
+        <source>Profils ICC (*.icc *.icm)</source>
+        <translation>ICC profiles (*.icc *.icm)</translation>
     </message>
 </context>
 <context>
@@ -2578,10 +2742,6 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
         <translation>Point Color</translation>
     </message>
     <message>
-        <source>Balance automatique</source>
-        <translation>Auto White Balance</translation>
-    </message>
-    <message>
         <source>Courbe de tonalité</source>
         <translation>Tone Curve</translation>
     </message>
@@ -2921,6 +3081,10 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
         <translation>saved profile has changed</translation>
     </message>
     <message>
+        <source>Ouvrez une photo RAW pour estimer sa balance des blancs.</source>
+        <translation>Open a RAW photo to estimate its white balance.</translation>
+    </message>
+    <message>
         <source>Débruitage IA réservé aux images RAW.</source>
         <translation>AI denoise is available only for RAW images.</translation>
     </message>
@@ -3187,10 +3351,6 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
 </context>
 <context>
     <name>ImageLoading</name>
-    <message>
-        <source>Choisissez la balance des blancs du boîtier pour utiliser le débruitage IA.</source>
-        <translation>Choose the camera white balance to use AI denoising.</translation>
-    </message>
     <message>
         <source>Le débruitage IA n’a pas été appliqué à cette photo. Le journal indique la cause.</source>
         <translation>AI denoising was not applied to this photo. The log gives the cause.</translation>
@@ -4294,6 +4454,10 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
         <translation>The denoising model is unreadable or incompatible. Check its installation.</translation>
     </message>
     <message>
+        <source>Cette version d’IPR ne contient pas le modèle de débruitage IA (fichier attendu : %1).</source>
+        <translation>This version of IPR does not include the AI denoise model (expected file: %1).</translation>
+    </message>
+    <message>
         <source>Modèle de débruitage IA illisible : %1</source>
         <translation>Could not read the AI denoise model: %1</translation>
     </message>
@@ -5212,6 +5376,14 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
         <translation>Configures RAW development options and enables AI tools.</translation>
     </message>
     <message>
+        <source>Écran</source>
+        <translation>Display</translation>
+    </message>
+    <message>
+        <source>Montre le profil couleur de chaque écran et celui que suit l’aperçu.</source>
+        <translation>Shows the color profile of each monitor and the one the preview follows.</translation>
+    </message>
+    <message>
         <source>Objectifs</source>
         <translation>Lenses</translation>
     </message>
@@ -5426,14 +5598,6 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
         <translation>Chooses the profile that shapes the color and tone of the RAW image.</translation>
     </message>
     <message>
-        <source>Estime la balance des blancs à partir de la photo au lieu des réglages de prise de vue.</source>
-        <translation>Estimates white balance from the photo instead of using the capture settings.</translation>
-    </message>
-    <message>
-        <source>Balance des blancs automatique</source>
-        <translation>Auto White Balance</translation>
-    </message>
-    <message>
         <source>Profils DCP/LCP et réglages enregistrés par image dans le fichier .ipr. Camera Neutral et calibration actifs par défaut pour les boîtiers et modes compatibles. Configuration de calibration mise à jour automatiquement. Nouveaux ISO et hautes lumières à vérifier visuellement ; un boîtier ou mode inconnu ne reçoit pas une règle d&apos;un autre appareil.</source>
         <translation>DCP and LCP profiles and settings are saved per image in its .ipr sidecar. Camera Neutral and calibration are enabled by default for supported cameras and modes. The calibration configuration updates automatically. Check new ISO settings and highlights visually. Unknown cameras or modes only use rules that match them.</translation>
     </message>
@@ -5537,10 +5701,6 @@ Profile exposure compensation: %1 EV, effective baseline %2 EV.
     <message>
         <source>Choisissez un fichier de calibration compatible pour cette photo.</source>
         <translation>Choose a calibration file that matches this photo.</translation>
-    </message>
-    <message>
-        <source>Choisissez la balance des blancs du boîtier pour appliquer la calibration RAW.</source>
-        <translation>Choose the camera white balance to apply the RAW calibration.</translation>
     </message>
     <message>
         <source>Ouvrez un RAW compatible pour régler les corrections optiques.</source>
@@ -5933,6 +6093,18 @@ Profile exposure compensation: %1 EV, effective baseline %2 EV.
     <message>
         <source>Couleur</source>
         <translation>Color</translation>
+    </message>
+    <message>
+        <source>Balance des blancs</source>
+        <translation>White balance</translation>
+    </message>
+    <message>
+        <source>Estime la température et la nuance à partir des zones neutres de la photo. Les curseurs restent réglables ensuite.</source>
+        <translation>Estimates the temperature and tint from the neutral areas of the photo. The sliders stay adjustable afterward.</translation>
+    </message>
+    <message>
+        <source>Auto</source>
+        <translation>Auto</translation>
     </message>
     <message>
         <source>Vers la gauche, le rendu devient plus froid. Vers la droite, plus chaud.</source>

@@ -81,6 +81,8 @@ class ImageEditor final : public QObject, private PanelHost, private DetailView:
     Q_PROPERTY(MaskControls *maskControls READ maskControls CONSTANT)
     Q_PROPERTY(QUrl folder READ folder NOTIFY folderChanged)
     Q_PROPERTY(QString imageSource READ imageSource NOTIFY previewChanged)
+    // Rises when the monitor profile changes: the thumbnails' addresses carry it.
+    Q_PROPERTY(int displayRevision READ displayRevision NOTIFY displayRevisionChanged)
     Q_PROPERTY(bool embeddedPreview READ embeddedPreview NOTIFY previewChanged)
     Q_PROPERTY(QString originalImageSource READ originalImageSource NOTIFY previewChanged)
     // Zoomed beyond the preview: the whole image at full resolution, as exported,
@@ -170,7 +172,6 @@ class ImageEditor final : public QObject, private PanelHost, private DetailView:
     Q_PROPERTY(bool rawNormalizationEnabled READ rawNormalizationEnabled WRITE setRawNormalizationEnabled NOTIFY rawDevelopmentChanged)
     Q_PROPERTY(QString rawNormalizationManifest READ rawNormalizationManifest NOTIFY rawDevelopmentChanged)
     Q_PROPERTY(QString rawDevelopmentStatus READ rawDevelopmentStatus NOTIFY rawDevelopmentChanged)
-    Q_PROPERTY(bool automaticWhiteBalance READ automaticWhiteBalance NOTIFY rawDevelopmentChanged)
     Q_PROPERTY(bool lensCorrectionEnabled READ lensCorrectionEnabled WRITE setLensCorrectionEnabled NOTIFY rawDevelopmentChanged)
     Q_PROPERTY(bool chromaticAberrationEnabled READ chromaticAberrationEnabled WRITE setChromaticAberrationEnabled NOTIFY rawDevelopmentChanged)
     Q_PROPERTY(QString opticalDevelopmentStatus READ opticalDevelopmentStatus NOTIFY rawDevelopmentChanged)
@@ -259,7 +260,6 @@ public:
     Q_INVOKABLE void searchLensProfile();
     QString selectedCameraProfile() const { return m_raw.cameraProfile; }
     bool rawNormalizationEnabled() const { return m_raw.normalizationEnabled; }
-    bool automaticWhiteBalance() const { return m_edit.settings().automaticWhiteBalance; }
     QString rawNormalizationManifest() const;
     QString rawDevelopmentStatus() const;
     Q_INVOKABLE void setCameraProfile(const QString &path);
@@ -276,7 +276,8 @@ public:
     Q_INVOKABLE QVariantList toneCurve(int channel) const;
     // A curve's value at x for points {x, y}, as the engine evaluates it (UI drawing).
     Q_INVOKABLE double toneCurveValue(const QVariantList &points, double x) const;
-    Q_INVOKABLE QString thumbnailSource(const QUrl &fileUrl) const;
+    // displayRevision: QML passes the editor's, so that the address changes with the monitor.
+    Q_INVOKABLE QString thumbnailSource(const QUrl &fileUrl, int displayRevision = 0) const;
 
     Q_INVOKABLE void openFolder(const QUrl &folder);
     Q_INVOKABLE void openImage(const QUrl &fileUrl);
@@ -343,6 +344,9 @@ public:
     void setPointColorOverlay(int index);
     // A plain adjustment of the recipe, by its name in AdjustmentTable; bounded there.
     Q_INVOKABLE void setAdjustment(const QString &name, double value);
+    // The Auto button: estimates the white balance from the RAW's camera signal and writes it
+    // into the temperature and tint, as one history step. Empty on success, else why not.
+    Q_INVOKABLE QString applyAutoWhiteBalance();
     Q_INVOKABLE double adjustmentValue(const QString &name) const;
     // While asked, the preview and the full-resolution view show the photo without these
     // adjustments (keys of AdjustmentTable::holdOff, masks included): never the recipe, its history,
@@ -355,6 +359,11 @@ public:
     // Single noise reduction control: one amount in [0, 100] sets both strengths.
     Q_INVOKABLE void setDenoiseAmount(int value);
     Q_INVOKABLE void setNeuralDenoisePreferences(bool enabled, const QString &modelPath = {});
+    // The monitor the screen images are converted for (#94); null: sRGB. The master, the
+    // recipes and the exports do not change; the preview, the zoom and the thumbnails are
+    // shown again for it.
+    void setDisplayProfile(std::shared_ptr<const DisplayColor::Profile> profile);
+    int displayRevision() const { return m_displayRevision; }
     Q_INVOKABLE void setNeuralDenoiseEnabled(bool enabled);
     Q_INVOKABLE void setNeuralDenoiseStrength(int strength);
     bool neuralDenoiseAllowed() const { return m_neuralAllowed; }
@@ -369,7 +378,6 @@ public:
     Q_INVOKABLE void setColorGradingLuminance(int zone, int luminance);
     Q_INVOKABLE void setColorGradingBlending(int blending);
     Q_INVOKABLE void setColorGradingBalance(int balance);
-    Q_INVOKABLE void setAutomaticWhiteBalance(bool enabled);
     Q_INVOKABLE void setToneCurve(int channel, const QVariantList &points);
     Q_INVOKABLE void resetToneCurve(int channel);
     Q_INVOKABLE void resetToneCurves();
@@ -431,6 +439,7 @@ public:
                                             const std::shared_ptr<QTemporaryDir> &directory);
 
 signals:
+    void displayRevisionChanged();
     void destinationExported(const QString &path, const QString &error);
     void rawDevelopmentChanged();
     void folderChanged();
@@ -499,13 +508,12 @@ private:
     void overlayChanged() override;
     void reportStatus(const QString &message) override { setStatusMessage(message); }
     // The cache identity of the open photo's development, with its neural stage when allowed.
-    QString developmentKey(const QString &fileName, bool automaticWhiteBalance) const;
+    QString developmentKey(const QString &fileName) const;
     void reloadRawDevelopment();
     QStringList usableCameraProfiles() const;
     void takeNewCameraProfile(const QString &path);
     RawDevelopment rawDevelopmentRecipe() const;
-    void beginLoad(const QString &fileName, const QString &extension,
-                   bool automaticWhiteBalance, bool freshOpen);
+    void beginLoad(const QString &fileName, const QString &extension, bool freshOpen);
     void applyLoadedImage(LoadResult loaded);
     // What the editor does when its tasks and models report.
     void embeddedPreviewReady();
@@ -557,6 +565,7 @@ private:
     bool detailVisible() const override;
     bool originalComparable() const override { return !m_neuralApplied; }
     bool previewRendering() const override { return m_renderWatcher.isRunning(); }
+    std::shared_ptr<const DisplayColor::Profile> display() const override { return m_display; }
     void restoreBeforeEmbeddedPreview();
     void schedulePrefetch();
     void setBusy(bool busy);
@@ -614,7 +623,6 @@ private:
     void requestPreview();
     void leaveLightPreview();
     RawDevelopment m_appliedRawDevelopment;
-    bool m_appliedAutomaticWhiteBalance = false;
     std::shared_ptr<RawDecoder::DcpSource> m_dcpSource;
     QHash<QString, UserImageMetadata> m_userImageMetadata;
     QSet<QString> m_selectedImageKeys;
@@ -668,6 +676,8 @@ private:
     QString m_cameraDetailFile;   // the photo whose full-size preview the provider holds
     QSize m_cameraDetailSize;
     quint64 m_cameraDetailSerial = 0;
+    std::shared_ptr<const DisplayColor::Profile> m_display;
+    int m_displayRevision = 0;
     int m_travel = 1;   // the direction of the last move in the filmstrip
     quint64 m_embeddedSerial = 0;
     QString m_embeddedFile;   // the photo whose preview is requested or shown

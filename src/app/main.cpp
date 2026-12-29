@@ -5,8 +5,10 @@
 #include <QTemporaryDir>
 #include <QStandardPaths>
 #include <QTimer>
+#include <QWindow>
 
 #include "ApplicationInfo.h"
+#include "DisplayColorManager.h"
 #include "ExportDestinations.h"
 #include "IprVersion.h"
 #include "imageeditor.h"
@@ -58,6 +60,13 @@ int main(int argc, char *argv[])
     // Declared before the editor: it outlives the editor's refinement tasks.
     SegmentationService segmentationService;
     ImageEditor imageEditor(imageProvider, thumbnailProvider);
+    // The monitor's profile (#94): the preview, the zoom and the thumbnails follow it.
+    DisplayColorManager displayColor(uiPreferences);
+    QObject::connect(&displayColor, &DisplayColorManager::profileChanged, &imageEditor,
+                     [&imageEditor](std::shared_ptr<const DisplayColor::Profile> profile) {
+                         imageEditor.setDisplayProfile(std::move(profile));
+                     });
+    imageEditor.setDisplayProfile(displayColor.profile());
     const auto applyNeuralPreferences = [&] {
         imageEditor.setNeuralDenoisePreferences(
             uiPreferences.value(QStringLiteral("neural/enabled")).toBool(),
@@ -91,6 +100,7 @@ int main(int argc, char *argv[])
     engine.rootContext()->setContextProperty("appInfo", &applicationInfo);
     engine.rootContext()->setContextProperty("noiseQualification", &noiseQualification);
     engine.rootContext()->setContextProperty("lensSources", &lensSources);
+    engine.rootContext()->setContextProperty("displayColor", &displayColor);
 
     // The interface language: the preference, or the system's (P5). A change applies at once.
     LanguageSwitcher language;
@@ -110,6 +120,8 @@ int main(int argc, char *argv[])
         []() { QCoreApplication::exit(-1); },
         Qt::QueuedConnection);
     engine.load(url);
+    if (!engine.rootObjects().isEmpty())
+        displayColor.attach(qobject_cast<QWindow *>(engine.rootObjects().constFirst()));
     if (smokeTest) {
         if (engine.rootObjects().isEmpty()) return 3;
         // Both translations are built into the application.

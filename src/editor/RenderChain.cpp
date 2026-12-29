@@ -8,6 +8,7 @@
 #include "DetailProcessing.h"
 #include "Exposure.h"
 #include "Grain.h"
+#include "DisplayColor.h"
 #include "Histogram.h"
 #include "LocalContrast.h"
 #include "Filters.h"
@@ -791,7 +792,8 @@ ColorPipeline::WorkingImage workingRegion(const ColorPipeline::WorkingImage &sou
 
 Preview preview(const ColorPipeline::WorkingImage &source, const Settings &settings, bool includeOriginal,
                 double pixelScale, RenderStageCache *cache, int overlayPoint, int overlayMask, bool wholeCanvas,
-                int overlayRetouch, const ColorPipeline::WorkingImage *originalSource)
+                int overlayRetouch, const ColorPipeline::WorkingImage *originalSource,
+                const DisplayColor::Profile *display)
 {
     Preview result;
     if (includeOriginal) {
@@ -804,8 +806,7 @@ Preview preview(const ColorPipeline::WorkingImage &source, const Settings &setti
         framed.linearRgba = Geometry::warpRgba(std::move(framed.linearRgba), settings.geometry, geometryQuality(pixelScale));
         if (!wholeCanvas)
             framed = cropped(std::move(framed), settings.geometry);
-        result.originalPreview = ColorPipeline::toSrgb(
-            framed, ColorPipeline::OutputFormat::Preview8Bit, &error);
+        result.originalPreview = ColorPipeline::toDisplay(framed, display, &error);
         result.originalGeometry = settings.geometry;
         result.originalWholeCanvas = wholeCanvas;
         if (result.originalPreview.isNull())
@@ -844,13 +845,17 @@ Preview preview(const ColorPipeline::WorkingImage &source, const Settings &setti
     QString error;
     if (!wholeCanvas)
         rendered = cropped(std::move(rendered), settings.geometry);
-    result.preview = ColorPipeline::toSrgb(rendered, ColorPipeline::OutputFormat::Preview8Bit, &error);
+    result.preview = ColorPipeline::toDisplay(rendered, display, &error);
     if (result.preview.isNull()) {
         qWarning() << "Échec du rendu de l'aperçu :" << error;
         return result;
     }
 
-    result.histogram = Histogram::compute(result.preview);
+    // The histogram reads sRGB, whatever monitor the preview is for.
+    result.histogram = Histogram::compute(
+        display && !display->isSrgb()
+            ? ColorPipeline::toSrgb(rendered, ColorPipeline::OutputFormat::Preview8Bit, &error)
+            : result.preview);
     return result;
 }
 

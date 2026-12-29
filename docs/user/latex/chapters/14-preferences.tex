@@ -2,8 +2,8 @@
 \section{Ouvrir les préférences}
 Dans le menu \emph{Préférences}, choisir \emph{Préférences…}
 ou utiliser \touche{Ctrl + virgule} avec le raccourci par défaut.
-Les onglets sont \emph{Interface}, \emph{Apparence}, \emph{Avancé · RAW}
-et \emph{Raccourcis}.
+Les onglets sont \emph{Interface}, \emph{Apparence}, \emph{Avancé · RAW},
+\emph{Écran}, \emph{Objectifs} et \emph{Raccourcis}.
 Les préférences d’interface sont distinctes des retouches de chaque photo.
 
 \section{Interface}
@@ -33,6 +33,23 @@ Pour désactiver les infobulles d’aide, décocher \emph{Afficher l’aide des
 commandes après 2 secondes de survol} dans l’onglet \emph{Interface}.
 Pour la qualification du bruit, utiliser la commande séparée du menu
 \emph{Préférences} (section~\ref{sect:qualifier-bruit}).
+
+\section{Écran}
+L’onglet \emph{Écran} montre le profil couleur (ICC) de chaque écran et celui que
+suit l’aperçu. IPR convertit l’aperçu, le zoom, la comparaison et les vignettes
+pour l’écran qui affiche sa fenêtre, et recommence quand la fenêtre passe sur un
+autre écran. Sur un écran à gamut large (Display P3, Adobe RGB), les couleurs
+saturées que l’écran peut montrer ne sont plus réduites au sRGB.
+
+La case \emph{Convertir l’aperçu pour le profil de l’écran} permet de comparer
+avec un aperçu en sRGB simple. \emph{Choisir un fichier ICC…} utilise un profil
+fourni par une sonde de calibration à la place de celui du système ;
+\emph{Profil du système} revient à ce dernier.
+
+\attention{Seul l’affichage suit l’écran : les exports, l’histogramme et les
+valeurs RVB restent en sRGB. Sous Windows, quand le HDR ou la gestion automatique
+des couleurs est active, Windows convertit lui-même et IPR lui envoie du sRGB.
+Un profil décrit l’écran mais ne le calibre pas.}
 
 \section{Objectifs}
 L’onglet \emph{Objectifs} choisit la source des corrections optiques et installe

@@ -12,11 +12,10 @@ FIELDS = {"exposure": "Exposure2012", "contrast": "Contrast2012", "shadows": "Sh
 IPR_FIELDS = {**{f: f for f in FIELDS}, "denoise-luminance": "denoiseLuminance",
               "denoise-chrominance": "denoiseChrominance", "sharpening-amount": "sharpeningAmount",
               "sharpening-radius": "sharpeningRadius", "sharpening-masking": "sharpeningMasking",
-              "auto-wb": "automaticWhiteBalance", "grayscale": "grayscale", "blur": "blur"}
+              "grayscale": "grayscale", "blur": "blur"}
 ZERO_IPR = ("exposure", "contrast", "shadows", "blacks", "highlights", "whites", "tint",
             "vibrance", "saturation", "texture", "clarity", "dehaze", "grain", "blur",
-            "denoiseLuminance", "denoiseChrominance", "sharpeningAmount", "grayscale",
-            "automaticWhiteBalance")
+            "denoiseLuminance", "denoiseChrominance", "sharpeningAmount", "grayscale")
 
 
 def neutral_ipr(settings, support=False):

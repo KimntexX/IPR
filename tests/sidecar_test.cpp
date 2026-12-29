@@ -109,7 +109,7 @@ bool convertsHistoricalFile(const QDir &folder, int version)
         return s.brightness == 0.35f && s.contrast == 18 && s.shadows == 42 && s.blacks == -7 && s.highlights == -63 && s.whites == 11 &&
                s.temperature == 5450 && s.tint == 6 && s.vibrance == 14 && s.saturation == -3 && s.texture == 21 && s.clarity == 9 &&
                s.dehaze == 5 && s.grain == 2 && s.denoiseLuminance == 25 && s.denoiseChrominance == 31 && s.sharpeningAmount == 48 &&
-               s.sharpeningRadius == 1.25f && s.sharpeningMasking == 17 && mixer && grading && !s.automaticWhiteBalance &&
+               s.sharpeningRadius == 1.25f && s.sharpeningMasking == 17 && mixer && grading &&
                s.toneCurves[ToneCurve::Luminance].size() == 3 && s.toneCurves[ToneCurve::Luminance][1].y == 0.55f &&
                s.pointColor.count == 0 && s.localMasks.empty() && s.retouches.empty() &&
                d.metadata.rating == 4 && d.metadata.colorLabel == QStringLiteral("blue") && d.metadata.flagged &&
@@ -181,6 +181,16 @@ int main(int argc, char **argv)
         EditRecipe::Settings restored;
         if (!check(RecipeCodec::decodeSettings(RecipeCodec::encodeSettings(cones), restored) &&
                    restored.localMasks == cones.localMasks, "cone widths and kind round trip")) return 1;
+        {
+            // A recipe saved with the former decode-time automatic white balance still opens,
+            // its other settings intact: the photo reopens with the camera's white balance.
+            QCborMap former = RecipeCodec::encodeSettings(cones);
+            former.insert(QStringLiteral("automaticWhiteBalance"), true);
+            EditRecipe::Settings migrated;
+            if (!check(RecipeCodec::decodeSettings(former, migrated) && migrated.localMasks == cones.localMasks &&
+                       !RecipeCodec::encodeSettings(migrated).contains(QStringLiteral("automaticWhiteBalance")),
+                       "the former automatic white balance is read and no longer written")) return 1;
+        }
         {
             EditRecipe::Settings objects;
             LocalAdjustments::Mask objectMask;
@@ -263,7 +273,6 @@ int main(int argc, char **argv)
     out.settings.mixerSaturation[7] = -40;
     out.settings.gradingLuminance[3] = 15;
     out.settings.gradingBlending = 70;
-    out.settings.automaticWhiteBalance = true;
     out.settings.pointColor.count = 1;
     out.settings.pointColor.points[0].source = {3.908962, 0.586369, 0.432142};
     out.settings.pointColor.points[0].luminanceShift = 12;
@@ -284,7 +293,7 @@ int main(int argc, char **argv)
         const auto &s = in->settings;
         if (!check(s.brightness == 1.25f && s.contrast == -12 && s.grayscale && s.temperature == 4800 &&
                    s.sharpeningRadius == 1.7f && s.mixerSaturation[7] == -40 && s.gradingLuminance[3] == 15 &&
-                   s.gradingBlending == 70 && s.automaticWhiteBalance && s.pointColor.count == 1 &&
+                   s.gradingBlending == 70 && s.pointColor.count == 1 &&
                    s.pointColor.points[0].source == PointColor::Hsv(3.908962, 0.586369, 0.432142) &&
                    s.pointColor.points[0].luminanceShift == 12 && s.pointColor.points[0].range == 50 &&
                    s.toneCurves[ToneCurve::Blue].size() == 3 && s.toneCurves[ToneCurve::Blue][1].y == 0.6f &&
@@ -455,7 +464,7 @@ int main(int argc, char **argv)
         if (!check(s.brightness == 0.75f && s.contrast == 20 && s.shadows == -15 && s.temperature == 6100 &&
                    s.denoiseLuminance == 12 && s.sharpeningRadius == 1.5f && s.mixerLuminance[7] == 14 &&
                    s.gradingHue[2] == 202 && s.gradingHue[3] == 90 && s.gradingLuminance[3] == 4 &&
-                   s.gradingBlending == 80 && s.gradingBalance == -30 && s.automaticWhiteBalance &&
+                   s.gradingBlending == 80 && s.gradingBalance == -30 &&
                    s.toneCurves[ToneCurve::Luminance].size() == 2 && s.pointColor.count == 1 &&
                    s.pointColor.points[0].hueShift == -20 && s.pointColor.points[0].range == 60,
                    "version 9 settings are converted")) return 1;

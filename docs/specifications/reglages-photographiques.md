@@ -18,7 +18,7 @@ le pipeline actuel ; consulter la matrice et les campagnes de chaque groupe.
 | Groupe | Commandes | Statut de référence |
 | --- | --- | --- |
 | Tonalité | EV, contraste, ombres, noirs, hautes lumières, blancs | Campagnes historiques et corrections intégrées ; qualification du pipeline courant à lire dans la matrice et le rapport Lumières. |
-| Balance des blancs | température, nuance, balance automatique | Historique disponible ; référence par image et repli 5200 K. Qualifier profil et pipeline de la campagne courante. |
+| Balance des blancs | température, nuance, bouton Auto (estimation ponctuelle écrite dans les curseurs) | Historique disponible ; référence par image et repli 5200 K. Qualifier profil et pipeline de la campagne courante. |
 | Couleur globale | vibrance, saturation | Présent dans dev ; les essais en cours sur patch_color ne sont pas une validation du dev courant. |
 | Détail et atmosphère | texture, clarté, voile, grain, flou, réduction de bruit, netteté | Validations historiques de texture, clarté et voile ; requalification du master courant et recette dédiée du bruit, de la netteté, du grain et du flou. |
 | Couleur sélective | mélangeur 8 bandes (rouge, orange, jaune, vert, cyan, bleu, violet, magenta), color grading 3 zones | Mélangeur : extrêmes et progressivité mesurés ; calibration/recette visuelle ouvertes. Grading : recette photographique à faire. |

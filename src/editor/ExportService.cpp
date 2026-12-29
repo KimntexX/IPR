@@ -144,10 +144,7 @@ BatchResult applyToFiles(const QStringList &files, const Settings &settings, boo
         }
         // Retouches can be copied across cameras; RAW profiles cannot.
         Settings copied = RecipeTransfer::ontoPhoto(settings, target.settings);
-        if (target.settings.automaticWhiteBalance) {
-            copied.temperature = target.settings.temperature;
-            copied.tint = target.settings.tint;
-        } else if (asShot) {
+        if (asShot) {
             copied.temperature = static_cast<int>(std::lround(
                 ImageImport::referenceWhiteBalanceKelvin(fileName).value_or(5200.0)));
             copied.tint = 0;

@@ -421,7 +421,7 @@ dans `DecodedImageCache`, puis libère immédiatement ses références actives
 `m_original` et `m_editProxy` avant un nouveau décodage. Le cache est un LRU
 borné à **256 Mio** par défaut ; son budget est configurable via la propriété
 `decodedImageCacheBudgetBytes`. Sa clé inclut le chemin canonique, la taille,
-la date de modification et le mode de balance des blancs automatique, ce qui
+la date de modification et les choix de développement RAW, ce qui
 évite de réutiliser une version modifiée du fichier ou des pixels développés
 avec un autre mode RAW. Une consultation remet l'entrée en tête du LRU et le
 dépassement du budget libère les entrées les moins récemment utilisées.

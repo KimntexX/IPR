@@ -1,4 +1,6 @@
 #include "ApplicationInfo.h"
+#include "DisplayColor.h"
+#include "DisplayColorManager.h"
 #include "ExportDestinations.h"
 #include "LensSourceService.h"
 #include "UiPreferences.h"
@@ -6,6 +8,7 @@
 #include "controlled_memory.h"
 #include "imageprovider.h"
 
+#include <QColorSpace>
 #include <QFile>
 #include <QCryptographicHash>
 #include <QGuiApplication>
@@ -390,6 +393,15 @@ int main(int argc, char **argv)
                                  QString::fromLatin1(QCryptographicHash::hash(database, QCryptographicHash::Sha256).toHex())});
         LensSourceService lensSources({release, {}, {}});
         engine.rootContext()->setContextProperty("lensSources", &lensSources);
+        // Every monitor reports a Display P3 profile.
+        const QByteArray p3 = QColorSpace(QColorSpace::DisplayP3).iccProfile();
+        DisplayColorManager displayColor(preferences, [p3](QScreen *) {
+            MonitorProfiles::SystemProfile profile;
+            profile.icc = p3;
+            profile.origin = QStringLiteral("p3.icc");
+            return profile;
+        });
+        engine.rootContext()->setContextProperty("displayColor", &displayColor);
         engine.rootContext()->setContextProperty("imageEditor", &editor);
         engine.rootContext()->setContextProperty("exportDestinations", &destinations);
         engine.rootContext()->setContextProperty("uiPreferences", &preferences);
@@ -578,9 +590,9 @@ int main(int argc, char **argv)
                    "panel visibility and preferences dialog should react at runtime")) return 1;
         QObject *tabs = dialog->findChild<QObject *>("preferencesTabs");
         const QStringList pages{"interfacePreferencesPage", "appearancePreferencesPage", "advancedRawPreferencesPage",
-                                "opticsPreferencesPage", "shortcutsPreferencesPage"};
-        if (!check(tabs && tabs->property("count").toInt() == 5,
-                   "preferences must provide five independent navigation tabs")) return 1;
+                                "displayPreferencesPage", "opticsPreferencesPage", "shortcutsPreferencesPage"};
+        if (!check(tabs && tabs->property("count").toInt() == 6,
+                   "preferences must provide six independent navigation tabs")) return 1;
         for (int index = 0; index < pages.size(); ++index) {
             tabs->setProperty("currentIndex", index);
             QCoreApplication::processEvents();
@@ -601,9 +613,52 @@ int main(int argc, char **argv)
                     quick->grabWindow().save(QStringLiteral("%1-%2.png").arg(grab).arg(index));
             }
         }
-        // The lens sources: one is chosen, then Lensfun is installed from its button.
+        // The monitor's profile (#94): shown, then plain sRGB to compare, then back.
         {
             tabs->setProperty("currentIndex", 3);
+            QCoreApplication::processEvents();
+            const auto text = [&](const char *name) {
+                QObject *item = dialog->findChild<QObject *>(QString::fromLatin1(name));
+                return item ? item->property("text").toString() : QString();
+            };
+            QObject *managed = dialog->findChild<QObject *>("displayColorManagementCheckBox");
+            if (!check(managed && managed->property("checked").toBool() && text("activeDisplayProfile").contains("P3") &&
+                       displayColor.profile() && !displayColor.profile()->isSrgb() &&
+                       displayColor.screens().size() == QGuiApplication::screens().size(),
+                       "the monitor's profile is followed and shown")) return 1;
+            managed->setProperty("checked", false);
+            QMetaObject::invokeMethod(managed, "toggled");
+            if (!check(preferences.value("display/colorManagement").toBool() == false && displayColor.profile()->isSrgb() &&
+                       text("activeDisplayProfile").contains("sRGB"),
+                       "unchecked, the preview compares with plain sRGB")) return 1;
+            managed->setProperty("checked", true);
+            QMetaObject::invokeMethod(managed, "toggled");
+            if (!check(!displayColor.profile()->isSrgb(), "checked again, the monitor's profile is back")) return 1;
+            // An ICC file that cannot serve is refused, the system's profile kept.
+            QTemporaryDir icc;
+            QFile broken(icc.filePath(QStringLiteral("broken.icc")));
+            if (!check(broken.open(QIODevice::WriteOnly) && broken.write("not a profile") > 0, "a broken file")) return 1;
+            broken.close();
+            const QString refused = displayColor.chooseFile(QUrl::fromLocalFile(broken.fileName()));
+            if (!check(!refused.isEmpty() && preferences.value("display/profile").toString().isEmpty(),
+                       "a broken ICC file is refused")) return 1;
+            QFile adobe(icc.filePath(QStringLiteral("adobe.icc")));
+            if (!check(adobe.open(QIODevice::WriteOnly) && adobe.write(QColorSpace(QColorSpace::AdobeRgb).iccProfile()) > 0,
+                       "an Adobe RGB file")) return 1;
+            adobe.close();
+            displayColor.chooseFile(QUrl::fromLocalFile(adobe.fileName()));
+            QCoreApplication::processEvents();
+            if (!check(preferences.value("display/profile").toString() == adobe.fileName() &&
+                       displayColor.status().contains(QStringLiteral("préférences")) && !displayColor.profile()->isSrgb() &&
+                       dialog->findChild<QObject *>("systemDisplayProfileButton")->property("visible").toBool(),
+                       "a chosen ICC file replaces the system's")) return 1;
+            QMetaObject::invokeMethod(dialog->findChild<QObject *>("systemDisplayProfileButton"), "clicked");
+            if (!check(preferences.value("display/profile").toString().isEmpty() && text("activeDisplayProfile").contains("P3"),
+                       "back to the system's profile")) return 1;
+        }
+        // The lens sources: one is chosen, then Lensfun is installed from its button.
+        {
+            tabs->setProperty("currentIndex", 4);
             QCoreApplication::processEvents();
             const auto shown = [&](const char *name) {
                 QObject *item = dialog->findChild<QObject *>(QString::fromLatin1(name));
@@ -626,7 +681,7 @@ int main(int argc, char **argv)
         }
         // A shortcut is typed into its field, then works: Ctrl+H hides the histogram.
         {
-            tabs->setProperty("currentIndex", 4);
+            tabs->setProperty("currentIndex", 5);
             QCoreApplication::processEvents();
             const std::function<QQuickItem *(QQuickItem *, const QString &)> item =
                 [&](QQuickItem *from, const QString &name) -> QQuickItem * {
