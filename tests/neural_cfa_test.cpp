@@ -61,8 +61,9 @@ void modelCheck()
         return;
     check(!NeuralCfa::Service::create(path, *manifest, *catalog, &reason) && reason.contains(QStringLiteral("ne correspond pas")),
           "a model whose digest differs from the manifest is refused");
-    check(!NeuralCfa::Service::create(folder.filePath(QStringLiteral("missing.onnx")), *manifest, *catalog, &reason),
-          "a missing model is refused");
+    check(!NeuralCfa::Service::create(folder.filePath(QStringLiteral("missing.onnx")), *manifest, *catalog, &reason)
+              && reason.contains(QStringLiteral("ne contient pas")) && !reason.contains(QStringLiteral("illisible")),
+          "a missing model is refused as absent from this version, not unreadable");
 }
 
 RawInput::Input r6Input(double iso)
