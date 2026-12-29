@@ -22,6 +22,12 @@ class MemoryChecks(unittest.TestCase):
         self.assertEqual(build[-1], '3')
         self.assertIn('--no-tests=error', test)
         self.assertFalse({'-L', '-R', '-E', '-LE'} & set(test))
+        self.assertFalse([a for a in configure if 'LIBRAW' in a])
+
+    def test_the_validated_libraw_is_used_when_built(self):
+        configure, _, _ = ci_memory.commands(Path('b'), None, 2, '/libraw')
+        self.assertIn('-DLIBRAW_INCLUDE_DIR=' + str(Path('/libraw/include')), configure)
+        self.assertIn('-DLIBRAW_LIBRARY=' + str(Path('/libraw/lib/libraw.so')), configure)
 
     def test_never_in_a_package(self):
         for name in ('scripts/ci.py', 'scripts/github_build.py', 'scripts/windows_installer.py'):
