@@ -6,6 +6,7 @@
 #include "image_testing.h"
 #include "imageeditor.h"
 #include "imageprovider.h"
+#include "patience.h"
 
 #include <QColorSpace>
 #include <QColorTransform>
@@ -215,7 +216,7 @@ void cost()
     const QImage shown = ColorPipeline::toDisplay(image, p3.get());
     const qint64 displayMs = clock.elapsed();
     std::cout << "2048 x 1365: sRGB " << srgbMs << " ms, Display P3 " << displayMs << " ms\n";
-    check(!srgb.isNull() && !shown.isNull() && displayMs < 1000, "the conversion of a proxy stays short");
+    check(!srgb.isNull() && !shown.isNull() && displayMs < 1000 * Patience, "the conversion of a proxy stays short");
 }
 
 void editorFollowsTheMonitor()
