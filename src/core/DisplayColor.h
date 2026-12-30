@@ -1,6 +1,7 @@
 #ifndef IPR_CORE_DISPLAYCOLOR_H
 #define IPR_CORE_DISPLAYCOLOR_H
 
+#include "GamutMapping.h"
 #include "Types.h"
 
 #include <QByteArray>
@@ -40,8 +41,8 @@ public:
     bool matrixBased() const { return m_matrixBased; }
     // Linear Rec.2020 (D65) to the monitor's linear RGB, relative colorimetric (white to white).
     const ipr::Matrix33f &fromWorking() const { return m_fromWorking; }
-    // The luminance of the monitor's linear RGB (its XYZ Y row), for the gamut mapping.
-    const ipr::Vec3f &luminanceWeights() const { return m_luminance; }
+    // The monitor's gamut, for the mapping of the colours into it (#93); null unless matrixBased().
+    const GamutMapping::Gamut *gamut() const { return m_gamut.get(); }
     // Linear to encoded, per channel: EncodeNodes values at linear = (i / (EncodeNodes - 1))².
     const std::array<std::vector<float>, 3> &encodeTables() const { return m_encode; }
     // Changes with the profile: what a rendered screen image depends on.
@@ -54,7 +55,7 @@ private:
     bool m_srgb = false;
     bool m_matrixBased = false;
     ipr::Matrix33f m_fromWorking;
-    ipr::Vec3f m_luminance;
+    std::shared_ptr<const GamutMapping::Gamut> m_gamut;
     std::array<std::vector<float>, 3> m_encode;
     QByteArray m_identity;
 };

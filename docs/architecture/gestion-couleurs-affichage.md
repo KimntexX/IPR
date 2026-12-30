@@ -136,10 +136,10 @@ migration conserve les destinations sRGB pour isoler les effets.
   revient au sRGB simple pour comparer.
 - **Conversion.** `DisplayColor::Profile` prépare une fois, avec `QColorSpace` de Qt (sans
   dépendance ajoutée) : la matrice Rec.2020 linéaire → RVB linéaire de l'écran (Bradford,
-  colorimétrie relative, blanc sur blanc), les poids de luminance de l'écran et une table de
-  transfert de 4096 nœuds par canal. `ColorPipeline::toDisplay` applique la matrice, la même
-  réduction de gamut à luminance constante que la sortie sRGB mais visée sur le gamut de
-  l'écran, puis la table. Un écran sRGB, ou à moins d'un quart de pas 8 bits du sRGB, reçoit
+  colorimétrie relative, blanc sur blanc), le gamut de l'écran pour la mise au gamut en Oklab
+  (`GamutMapping::Gamut`, #93) et une table de transfert de 4096 nœuds par canal.
+  `ColorPipeline::toDisplay` applique la matrice, la même mise au gamut que la sortie sRGB
+  mais visée sur le gamut de l'écran, puis la table. Un écran sRGB, ou à moins d'un quart de pas 8 bits du sRGB, reçoit
   la sortie sRGB au bit près. Un profil à tables (LUT) est rendu en sRGB 16 bits puis converti
   par Qt : son gamut reste limité au sRGB.
 - **Ce qui suit l'écran.** L'aperçu, l'origine de la comparaison, le zoom pleine résolution
