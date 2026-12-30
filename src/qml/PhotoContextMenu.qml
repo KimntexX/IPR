@@ -11,6 +11,8 @@ AppMenu {
     property url targetUrl
     property string targetKey: ""
     property string currentImageKey: ""
+    // Where the menu opened: a thumbnail of the strip, or the open image.
+    property bool onThumbnail: false
     readonly property bool currentPhoto: editor.hasImage && targetKey === currentImageKey
     readonly property bool hasTarget: targetUrl.toString().length > 0
     signal sendTargetRequested(url target)
@@ -19,9 +21,14 @@ AppMenu {
     // The photos of a new carousel: the selection, otherwise the photo of this menu.
     signal carouselRequested(var files)
     readonly property int selectionCount: editor.selectedImageCount
-    readonly property var signatureTargets: selectionCount > 0 ? editor.selectedImageUrls
-                                            : (targetKey.length > 0 ? [targetKey] : [])
-    readonly property bool signatureAvailable: signatureTargets.length > 0 && !actions.blocked
+    // A right click on a thumbnail of the selection acts on the whole selection; on another
+    // thumbnail or on the open image, on that photo alone.
+    readonly property bool onSelection: onThumbnail && hasTarget && selectionCount > 1
+                                        && editor.isImageSelected(targetUrl)
+    // The photos the signature and carousel commands act on.
+    readonly property var targetFiles: onSelection ? editor.selectedImageUrls
+                                       : (targetKey.length > 0 ? [targetKey] : [])
+    readonly property bool signatureAvailable: targetFiles.length > 0 && !actions.blocked
                                                && !editor.batchExporting && !editor.batchApplying
     function openFor(item, x, y) { popup(item, x, y) }
     ActionMenuItem {
@@ -62,15 +69,30 @@ AppMenu {
         command: root.actions.saveAction
         enabled: root.currentPhoto && root.actions.saveAction.enabled
     }
+    // One export entry, for the photos of this menu: the open photo with its current settings,
+    // another photo or the selection with their saved ones.
     ActionMenuItem {
         objectName: "contextExportImage"
         command: root.actions.exportAction
-        enabled: root.currentPhoto && root.actions.exportAction.enabled
+        visible: !root.onSelection && (root.currentPhoto || !root.hasTarget)
+        implicitHeight: visible ? 32 : 0
+        height: implicitHeight
+        enabled: visible && root.currentPhoto && root.actions.exportAction.enabled
+    }
+    ActionMenuItem {
+        objectName: "contextExportTarget"
+        text: qsTr("Exporter cette image…")
+        helpText: qsTr("Crée un fichier exporté de cette photo, avec ses réglages enregistrés.")
+        visible: !root.onSelection && !root.currentPhoto && root.hasTarget
+        implicitHeight: visible ? 32 : 0
+        height: implicitHeight
+        enabled: visible && !root.actions.blocked && !root.editor.batchExporting && !root.editor.batchApplying
+        onTriggered: root.actions.settings.openBatchExportDialog([root.targetUrl.toString()])
     }
     ActionMenuItem {
         objectName: "contextExportSelection"
         action: root.actions.exportSelectionAction
-        visible: root.editor.selectedImageCount > 0
+        visible: root.onSelection
         implicitHeight: visible ? 32 : 0
         height: implicitHeight
     }
@@ -78,7 +100,7 @@ AppMenu {
         objectName: "contextSendPhoto"
         text: root.actions.sendPhotoAction.text
         helpText: qsTr("Prépare la photo de ce menu pour l’envoyer dans les dossiers choisis.")
-        visible: root.actions.exportAvailable && (root.currentPhoto || root.hasTarget)
+        visible: root.actions.exportAvailable && !root.onSelection && (root.currentPhoto || root.hasTarget)
         implicitHeight: visible ? 32 : 0
         height: implicitHeight
         enabled: visible && !root.actions.blocked && !root.editor.busy
@@ -88,35 +110,35 @@ AppMenu {
     ActionMenuItem {
         objectName: "contextSendSelection"
         action: root.actions.sendSelectionAction
-        visible: root.actions.exportAvailable && root.editor.selectedImageCount > 0
+        visible: root.actions.exportAvailable && root.onSelection
         implicitHeight: visible ? 32 : 0
         height: implicitHeight
     }
     Basic.MenuSeparator { }
     ActionMenuItem {
         objectName: "contextAddSignature"
-        text: root.selectionCount > 0 ? qsTr("Ajouter la signature à la sélection (%1)…").arg(root.selectionCount)
+        text: root.onSelection ? qsTr("Ajouter la signature à la sélection (%1)…").arg(root.selectionCount)
                                       : qsTr("Ajouter la signature à l’image…")
         helpText: qsTr("Enregistre une de vos signatures avec les réglages de ces photos ; elle est écrite à l’export.")
         enabled: root.signatureAvailable
-        onTriggered: root.signatureRequested(root.signatureTargets)
+        onTriggered: root.signatureRequested(root.targetFiles)
     }
     ActionMenuItem {
         objectName: "contextRemoveSignature"
-        text: root.selectionCount > 0 ? qsTr("Retirer la signature de la sélection (%1)").arg(root.selectionCount)
+        text: root.onSelection ? qsTr("Retirer la signature de la sélection (%1)").arg(root.selectionCount)
                                       : qsTr("Retirer la signature de l’image")
         helpText: qsTr("Exporte ces photos sans signature, même quand chaque export est signé automatiquement.")
         enabled: root.signatureAvailable
-        onTriggered: root.editor.removeSignature(root.signatureTargets)
+        onTriggered: root.editor.removeSignature(root.targetFiles)
     }
     Basic.MenuSeparator { }
     ActionMenuItem {
         objectName: "contextCreateCarousel"
-        text: root.selectionCount > 0 ? qsTr("Créer un carrousel avec la sélection (%1)…").arg(root.selectionCount)
+        text: root.onSelection ? qsTr("Créer un carrousel avec la sélection (%1)…").arg(root.selectionCount)
                                       : qsTr("Créer un carrousel…")
         helpText: qsTr("Compose un carrousel Instagram ou TikTok avec ces photos, une par page, dans une fenêtre à part.")
-        enabled: root.signatureTargets.length > 0 && !root.actions.blocked
-        onTriggered: root.carouselRequested(root.signatureTargets)
+        enabled: root.targetFiles.length > 0 && !root.actions.blocked
+        onTriggered: root.carouselRequested(root.targetFiles)
     }
     Basic.MenuSeparator { }
     ActionMenuItem {

@@ -301,7 +301,7 @@ int sequencerExportServiceAudit(const QString &source, const QString &target)
                "reserve an existing destination filename"))
         return 2;
     const auto existing = auditFile(occupied, QStringLiteral("TIFF"));
-    editor.exportSelection(QUrl::fromLocalFile(output.absolutePath()), QStringLiteral("TIFF"), 92);
+    editor.exportImages(editor.selectedImageUrls(), QUrl::fromLocalFile(output.absolutePath()), QStringLiteral("TIFF"), 92);
     if (!check(editor.batchExporting() && waitFor([&] { return !editor.batchExporting(); }, 240000),
                "wait for the two-file export") ||
         !check(editor.batchExportDone() == 2 && editor.batchExportTotal() == 2, "batch progress reaches two") ||

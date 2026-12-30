@@ -79,8 +79,10 @@ Item {
         exportDialog.open()
     }
 
-    // Format and quality are those of the Export section.
-    function openBatchExportDialog() {
+    // Format and quality are those of the Export section. files: the photos to export (file URLs),
+    // the selection when none are given.
+    function openBatchExportDialog(files) {
+        batchExportDialog.files = files && files.length > 0 ? files : editor.selectedImageUrls
         batchExportDialog.open()
     }
 
@@ -1015,7 +1017,7 @@ Item {
                     Layout.fillWidth: true
                     Layout.preferredHeight: 28
                     enabled: !editor.batchApplying
-                    onClicked: batchExportDialog.open()
+                    onClicked: root.openBatchExportDialog()
 
                     contentItem: Text {
                         text: batchExportButton.text
@@ -1093,8 +1095,9 @@ Item {
     FolderDialog {
         id: batchExportDialog
         objectName: "batchExportDialog"
-        title: qsTr("Exporter la sélection dans…")
-        onAccepted: editor.exportSelection(selectedFolder, formatBox.currentText, Math.round(qualitySlider.value))
+        property var files: []
+        title: files.length > 1 ? qsTr("Exporter la sélection dans…") : qsTr("Exporter l’image dans…")
+        onAccepted: editor.exportImages(files, selectedFolder, formatBox.currentText, Math.round(qualitySlider.value))
     }
 
     ExportReviewDialog {

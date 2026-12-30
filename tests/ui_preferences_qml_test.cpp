@@ -1240,15 +1240,45 @@ int main(int argc, char **argv)
         // Then another image opens: the guarded items of the next menu must not follow their actions.
         rightClick(firstThumbnail);
         QObject *exportSelection = photoMenu->findChild<QObject *>("contextExportSelection");
-        if (!check(photoMenu->property("visible").toBool() && exportSelection &&
-                   exportSelection->property("visible").toBool() && exportSelection->property("enabled").toBool() &&
-                   exportSelection->property("text").toString().contains("(1)"),
-                   "right-clicking a thumbnail must offer the export of the batch selection")) return 1;
+        QObject *exportTarget = photoMenu->findChild<QObject *>("contextExportTarget");
+        if (!check(photoMenu->property("visible").toBool() && exportSelection && exportTarget &&
+                   !photoMenu->property("onSelection").toBool() && !exportSelection->property("visible").toBool() &&
+                   exportTarget->property("visible").toBool() && exportTarget->property("enabled").toBool(),
+                   "right-clicking a thumbnail outside the selection exports that photo alone")) return 1;
         QObject *applySelection = photoMenu->findChild<QObject *>("contextApplySelection");
         if (!check(applySelection && applySelection->property("visible").toBool() &&
                    applySelection->property("enabled").toBool() &&
                    applySelection->property("text").toString().contains("(1)"),
                    "right-clicking a thumbnail must offer to apply the open image's settings to the selection")) return 1;
+        QMetaObject::invokeMethod(photoMenu, "close");
+        QCoreApplication::processEvents();
+        // A thumbnail of the selection: the menu's commands act on the whole selection.
+        controlClick(firstThumbnail);
+        rightClick(otherThumbnail);
+        QObject *addSignature = photoMenu->findChild<QObject *>("contextAddSignature");
+        QObject *createCarousel = photoMenu->findChild<QObject *>("contextCreateCarousel");
+        QObject *sendSelection = photoMenu->findChild<QObject *>("contextSendSelection");
+        QObject *sendPhoto = photoMenu->findChild<QObject *>("contextSendPhoto");
+        if (!check(editor.selectedImageCount() == 2 && photoMenu->property("visible").toBool() &&
+                   photoMenu->property("onSelection").toBool() &&
+                   exportSelection->property("visible").toBool() && exportSelection->property("text").toString().contains("(2)") &&
+                   !exportTarget->property("visible").toBool() &&
+                   !photoMenu->findChild<QObject *>("contextExportImage")->property("visible").toBool() &&
+                   sendSelection && sendSelection->property("visible").toBool() && sendPhoto && !sendPhoto->property("visible").toBool() &&
+                   addSignature && addSignature->property("text").toString().contains("(2)") &&
+                   createCarousel && createCarousel->property("text").toString().contains("(2)"),
+                   "right-clicking a thumbnail of the selection acts on the whole selection")) return 1;
+        QMetaObject::invokeMethod(photoMenu, "close");
+        QCoreApplication::processEvents();
+        // The open image: its commands act on it alone, even with a selection.
+        rightClick(viewport);
+        if (!check(photoMenu->property("visible").toBool() && !photoMenu->property("onSelection").toBool() &&
+                   photoMenu->findChild<QObject *>("contextExportImage")->property("visible").toBool() &&
+                   !exportSelection->property("visible").toBool() && !sendSelection->property("visible").toBool() &&
+                   sendPhoto->property("visible").toBool() &&
+                   !addSignature->property("text").toString().contains("(2)") &&
+                   !createCarousel->property("text").toString().contains("(2)"),
+                   "right-clicking the open image acts on it alone, even with a selection")) return 1;
         QMetaObject::invokeMethod(photoMenu, "close");
         QCoreApplication::processEvents();
         editor.loadImage(firstUrl);
@@ -1260,6 +1290,7 @@ int main(int argc, char **argv)
                    !photoMenu->findChild<QObject *>("contextResetAdjustments")->property("enabled").toBool() &&
                    !photoMenu->findChild<QObject *>("contextExportImage")->property("enabled").toBool() &&
                    !photoMenu->findChild<QObject *>("contextExportSelection")->property("visible").toBool() &&
+                   photoMenu->findChild<QObject *>("contextExportTarget")->property("visible").toBool() &&
                    !photoMenu->findChild<QObject *>("contextApplySelection")->property("visible").toBool() &&
                    editor.imageDetails().value("name").toString() == "01.png",
                    "another thumbnail's context must not silently open it or mutate the current photo")) return 1;

@@ -1164,9 +1164,14 @@ void ImageEditor::finishBatch(const BatchResult &result, const QString &done)
     else setStatusMessage(message.message);
 }
 
-void ImageEditor::exportSelection(const QUrl &folder, const QString &format, int quality)
+void ImageEditor::exportImages(const QStringList &fileUrls, const QUrl &folder, const QString &format, int quality)
 {
-    QStringList files(m_selectedImageKeys.cbegin(), m_selectedImageKeys.cend());
+    QStringList files;
+    for (const QString &url : fileUrls) {
+        const QString key = selectionKey(QUrl(url));
+        if (!key.isEmpty() && !files.contains(key))
+            files.append(key);
+    }
     files.sort();
     startBatchExport(files, folder, format, quality);
 }

@@ -5183,6 +5183,14 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
         <translation>Open This Image</translation>
     </message>
     <message>
+        <source>Exporter cette image…</source>
+        <translation>Export This Image…</translation>
+    </message>
+    <message>
+        <source>Crée un fichier exporté de cette photo, avec ses réglages enregistrés.</source>
+        <translation>Exports one file of this photo, with its saved settings.</translation>
+    </message>
+    <message>
         <source>Prépare la photo de ce menu pour l’envoyer dans les dossiers choisis.</source>
         <translation>Prepares this photo for upload to the selected folders.</translation>
     </message>
@@ -6349,6 +6357,10 @@ Profile exposure compensation: %1 EV, effective baseline %2 EV.
     <message>
         <source>Exporter la sélection dans…</source>
         <translation>Export Selected to…</translation>
+    </message>
+    <message>
+        <source>Exporter l’image dans…</source>
+        <translation>Export Image to…</translation>
     </message>
     <message>
         <source>L’image a changé. Fermez ce récapitulatif et recommencez l’export.</source>
