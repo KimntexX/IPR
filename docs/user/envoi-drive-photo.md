@@ -13,8 +13,10 @@
    **Envoyer vers un drive…**. Cette commande est aussi dans
    **Édition → Drives** (`Ctrl+Alt+E` par défaut, `⌘+Option+E` sur macOS).
    Pour envoyer plusieurs photos, sélectionnez-les dans le ruban avec
-   `Ctrl+clic`, puis choisissez **Édition → Drives → Envoyer la sélection vers
-   un drive…**.
+   `Ctrl+clic`, puis faites un clic droit sur l’une d’elles et choisissez
+   **Envoyer la sélection vers un drive…** (aussi dans **Édition → Drives**).
+   Un clic droit sur la photo ouverte ou sur une vignette hors de la sélection
+   n’envoie que cette photo.
 4. Choisissez un drive connecté dans le menu **Drive**, en haut à droite.
    À gauche, cliquez n’importe où sur la carte d’un dossier pour l’ajouter à
    l’envoi ou l’en retirer : un dossier retenu est coché et s’affiche en

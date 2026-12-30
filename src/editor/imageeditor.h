@@ -299,7 +299,9 @@ public:
     Q_INVOKABLE void removeSignature(const QStringList &files);
     // Exports the selected images, each with its own sidecar recipe, one after the
     // other at full resolution, into a folder under unique names (name-IPR.ext).
-    Q_INVOKABLE void exportSelection(const QUrl &folder, const QString &format, int quality);
+    // Exports the photos of fileUrls (file URLs, in any order; the selection's are selectedImageUrls)
+    // with their saved recipes into folder.
+    Q_INVOKABLE void exportImages(const QStringList &fileUrls, const QUrl &folder, const QString &format, int quality);
     Q_INVOKABLE void cancelBatchExport();
     bool hasCopiedAdjustments() const { return m_edit.hasCopy(); }
     Q_INVOKABLE void copyAdjustments();

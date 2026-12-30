@@ -317,6 +317,7 @@ ApplicationWindow {
                     photoMenu.targetName = imageEditor.imageDetails.name || ""
                     photoMenu.targetUrl = ""
                     photoMenu.targetKey = canvas.imageKey
+                    photoMenu.onThumbnail = false
                     photoMenu.openFor(canvas, x, y)
                 }
             }
@@ -591,6 +592,7 @@ ApplicationWindow {
             photoMenu.targetUrl = fileUrl
             photoMenu.targetKey = index === filmstripNavigation.currentIndex
                                   ? canvas.imageKey : fileUrl.toString()
+            photoMenu.onThumbnail = true
             photoMenu.openFor(item, x, y)
         }
     }

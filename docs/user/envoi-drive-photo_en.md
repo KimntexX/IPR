@@ -11,8 +11,9 @@
 3. Right-click a photo or its thumbnail and choose **Send to a Drive…**.
    The same command is available in **Edit → Drives** (`Ctrl+Alt+E` by
    default, `Command+Option+E` on macOS). To send several photos,
-   `Ctrl+click` them in the filmstrip, then choose
-   **Edit → Drives → Send Selection to a Drive…**.
+   `Ctrl+click` them in the filmstrip, right-click one of them and choose
+   **Send Selection to a Drive…** (also in **Edit → Drives**). Right-clicking
+   the open photo or a thumbnail outside the selection sends that photo alone.
 4. Choose a connected drive from the **Drive** list, at the top right.
    On the left, click anywhere on a folder card to add it to the upload or
    remove it: a chosen folder is ticked and shown in inverted colours.
