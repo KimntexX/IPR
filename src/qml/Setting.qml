@@ -1,5 +1,6 @@
 import QtQuick
 import QtQuick.Controls
+import QtQuick.Controls.Basic as Basic
 import QtQuick.Dialogs
 import QtQuick.Layouts
 
@@ -230,7 +231,7 @@ Item {
         rightPadding: 8
         contentWidth: availableWidth
         ScrollBar.horizontal.policy: ScrollBar.AlwaysOff
-        ScrollBar.vertical: ScrollBar {
+        ScrollBar.vertical: Basic.ScrollBar {
             id: settingsScrollBar
 
             policy: ScrollBar.AsNeeded

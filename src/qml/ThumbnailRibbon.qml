@@ -1,5 +1,6 @@
 import QtQuick
 import QtQuick.Controls
+import QtQuick.Controls.Basic as Basic
 import QtQuick.Layouts
 
 Rectangle {
@@ -264,7 +265,7 @@ Rectangle {
                 }
             }
 
-            ScrollBar.horizontal: ScrollBar {
+            ScrollBar.horizontal: Basic.ScrollBar {
                 id: thumbnailScrollBar
 
                 policy: ScrollBar.AsNeeded

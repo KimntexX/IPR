@@ -728,7 +728,8 @@ ColorPipeline::WorkingImage decodeWithLibRaw(const QString &fileName,
             context.nativeBaselineUnknown = false;
         QString normalizationReason;
         const auto calibration = RawNormalization::resolve(manifest, context, &normalizationReason);
-        if (metadata)
+        // The reason only matters, and is only logged, when no rule applies.
+        if (metadata && !calibration)
             metadata->normalizationReason = normalizationReason.isEmpty()
                 ? UserMessage::logged(QCoreApplication::translate("RawDecoder", "Le développement de ce RAW est indisponible avec les réglages choisis. Les détails sont dans le journal (Aide > Ouvrir le dossier du journal)."), "Aucune règle compatible avec ce boîtier, profil et mode capteur.")
                 : normalizationReason;
