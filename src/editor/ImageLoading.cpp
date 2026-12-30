@@ -57,7 +57,7 @@ Result fromDisk(const QString &fileName, const RawDecoder::Options &rawOptions)
         result.neuralApplied = factory->report && factory->report->called && factory->report->applied;
         result.neuralReason = factory->report ? factory->report->reason : QString();
         if (!result.neuralApplied && result.neuralReason.isEmpty())
-            result.neuralReason = QCoreApplication::translate("ImageLoading", "Le débruitage IA n’a pas été appliqué à cette photo. Le journal indique la cause.");
+            result.neuralReason = QCoreApplication::translate("ImageLoading", "Le débruitage IA n’a pas été appliqué à cette photo. Le journal indique la cause (Aide > Ouvrir le dossier du journal).");
     }
     if (!result.image.isNull()) {
         result.editProxy = RenderChain::editProxy(result.image);

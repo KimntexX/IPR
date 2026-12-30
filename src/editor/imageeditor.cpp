@@ -29,6 +29,7 @@
 #include <QCryptographicHash>
 #include <QCoreApplication>
 #include <QDateTime>
+#include <QDebug>
 #include <QLocale>
 #include <QFileInfo>
 #include <QTemporaryDir>
@@ -377,7 +378,14 @@ void ImageEditor::loadFinished()
 {
     LoadResult loaded;
     try { loaded = Tasks::takeResult(m_loadWatcher.future()); }
-    catch (...) { loaded.error = tr("IPR n’a pas pu ouvrir cette photo. Le journal indique le motif."); }
+    catch (const std::exception &error) {
+        qWarning().noquote() << "IPR opening |" << QString::fromLocal8Bit(error.what());
+        loaded.error = tr("IPR n’a pas pu ouvrir cette photo. Le journal indique le motif (Aide > Ouvrir le dossier du journal).");
+    }
+    catch (...) {
+        qWarning().noquote() << "IPR opening | unknown exception";
+        loaded.error = tr("IPR n’a pas pu ouvrir cette photo. Le journal indique le motif (Aide > Ouvrir le dossier du journal).");
+    }
     if (!m_queuedFile.isEmpty()) {
         const QUrl queued = std::exchange(m_queuedFile, QUrl());
         loadImage(queued);
@@ -2620,6 +2628,8 @@ void ImageEditor::setStatusMessage(const QString &message)
 
 void ImageEditor::reportError(const QString &message)
 {
+    // What the user read, at the time they read it, beside the technical detail logged before it.
+    qWarning().noquote() << "IPR | shown:" << message;
     setStatusMessage(message);
     emit errorReported(message);
 }

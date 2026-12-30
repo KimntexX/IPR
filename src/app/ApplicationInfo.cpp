@@ -75,12 +75,14 @@ QUrl reportPage(const QString &language)
 
 }
 
-ApplicationInfoObject::ApplicationInfoObject(const QString &applicationDirectory, QObject *parent)
+ApplicationInfoObject::ApplicationInfoObject(const QString &applicationDirectory, const QString &logFolder,
+                                             QObject *parent)
     : QObject(parent)
     , m_version(QCoreApplication::applicationVersion())
     , m_qtVersion(QString::fromLatin1(qVersion()))
     , m_licencesFolder(ApplicationInfo::licencesFolder(applicationDirectory))
     , m_licenceFiles(ApplicationInfo::licenceFiles(m_licencesFolder))
+    , m_logFolder(logFolder.isEmpty() ? QUrl() : QUrl::fromLocalFile(logFolder))
 {
 }
 

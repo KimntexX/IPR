@@ -8,6 +8,7 @@
 #include <QWindow>
 
 #include "ApplicationInfo.h"
+#include "ApplicationLog.h"
 #include "DisplayColorManager.h"
 #include "ExportDestinations.h"
 #include "IprVersion.h"
@@ -32,6 +33,11 @@ int main(int argc, char *argv[])
     const bool smokeTest = app.arguments().contains(QStringLiteral("--smoke-test"));
     QTemporaryDir smokePreferences;
     if (smokeTest && !smokePreferences.isValid()) return 2;
+    // The log file (#97), first so that it receives the messages of everything after it, and is
+    // closed last. A folder that cannot be written leaves it off without stopping IPR.
+    LogFile log(smokeTest ? smokePreferences.filePath(QStringLiteral("logs")) : ApplicationLog::defaultFolder());
+    log.install();
+    const bool logging = log.open(QStringLiteral(IPR_VERSION_LABEL ", commit " IPR_SOURCE_COMMIT));
     UiPreferences uiPreferences(smokeTest ? smokePreferences.filePath("ipr-ui.ini") : QString{});
     QObject::connect(&app, &QCoreApplication::aboutToQuit,
                      &uiPreferences, &UiPreferences::sync);
@@ -46,7 +52,7 @@ int main(int argc, char *argv[])
     applyLensPreferences();
     LensSourceService lensSources;
     // Declared before the engine, so that it outlives the interface that reads it.
-    ApplicationInfoObject applicationInfo(QCoreApplication::applicationDirPath());
+    ApplicationInfoObject applicationInfo(QCoreApplication::applicationDirPath(), logging ? log.folder() : QString{});
     // The user's signatures (Édition > Signatures…), declared before the engine as well.
     SignatureLibrary signatures(smokeTest ? smokePreferences.filePath(QStringLiteral("signatures.json"))
         : QStandardPaths::writableLocation(QStandardPaths::AppConfigLocation) + QStringLiteral("/signatures.json"));
@@ -127,6 +133,8 @@ int main(int argc, char *argv[])
         // Both translations are built into the application.
         for (const char *name : {":/i18n/ipr_en.qm", ":/i18n/ipr_fr.qm"})
             if (!QFile::exists(QString::fromLatin1(name))) return 4;
+        // The log is written.
+        if (!logging || !QFile::exists(ApplicationLog::currentFile(log.folder()))) return 5;
         QTimer::singleShot(1000, &app, [] { QCoreApplication::exit(0); });
     }
 

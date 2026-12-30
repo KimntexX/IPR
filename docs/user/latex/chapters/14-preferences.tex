@@ -101,3 +101,16 @@ d’IPR…}. Cette fenêtre donne la version, à citer dans un signalement, la
 licence d’IPR (GNU AGPL, version 3 ou ultérieure) et la liste des composants
 livrés avec leurs licences. \emph{Lire les licences…} affiche les textes
 installés avec le programme ; une copie de développement n’en a pas.
+
+\emph{Ouvrir le dossier du journal} montre le fichier \texttt{ipr.log}, où
+IPR note la version utilisée, le déroulement des tâches longues (ouverture,
+export, empilement, panorama, HDR) et le détail des erreurs. Les messages qui
+renvoient au journal désignent ce menu. Le dossier est
+\texttt{\%LOCALAPPDATA\%\textbackslash IPR\textbackslash IPR\textbackslash logs} sous Windows,
+\texttt{\textasciitilde/.local/share/IPR/IPR/logs} sous Linux (dans le dossier de
+données de l’application pour le Flatpak) et
+\texttt{\textasciitilde/Library/Application Support/IPR/IPR/logs} sous macOS.
+Le journal reste sur l’ordinateur : rien n’est envoyé, et il ne contient ni
+photo, ni mot de passe, ni jeton. Cinq fichiers de 2 Mo au plus sont gardés,
+les plus anciens supprimés. Joindre \texttt{ipr.log} à un signalement aide à
+trouver la cause d’un échec.

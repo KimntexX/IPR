@@ -31,7 +31,7 @@ QString userMessage(ipr::neural::DenoiseStatus status)
     case ipr::neural::DenoiseStatus::Unavailable:
         return QCoreApplication::translate("NeuralCfa", "Débruitage IA indisponible : le modèle n'a pas pu être chargé.");
     default:
-        return QCoreApplication::translate("NeuralCfa", "Le débruitage IA a échoué. Le détail est dans le journal.");
+        return QCoreApplication::translate("NeuralCfa", "Le débruitage IA a échoué. Le détail est dans le journal (Aide > Ouvrir le dossier du journal).");
     }
 }
 

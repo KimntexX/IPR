@@ -427,9 +427,11 @@ void StackSession::finished()
         outcome = Tasks::takeResult(m_watcher.future());
     } catch (const std::exception &exception) {
         qWarning().noquote() << "IPR assembly |" << QString::fromLocal8Bit(exception.what());
-        outcome.error = tr("L'assemblage a échoué. Le détail est dans le journal.");
+        outcome.error = tr("L'assemblage a échoué. Le détail est dans le journal (Aide > Ouvrir le dossier du journal).");
     }
     if (!outcome.result) {
+        if (!outcome.cancelled && !outcome.error.isEmpty())
+            qWarning().noquote() << "IPR assembly | failed:" << outcome.error;
         setStatus(outcome.error.isEmpty() || outcome.cancelled ? tr("Assemblage annulé.")
                                                                : tr("Échec de l'assemblage : %1").arg(outcome.error));
         return;
@@ -567,7 +569,7 @@ void StackSession::exportFinished()
         written = Tasks::takeResult(m_exportWatcher.future());
     } catch (const std::exception &exception) {
         qWarning().noquote() << "IPR assembly export |" << QString::fromLocal8Bit(exception.what());
-        written.message = tr("L'export de l'assemblage a échoué. Le détail est dans le journal.");
+        written.message = tr("L'export de l'assemblage a échoué. Le détail est dans le journal (Aide > Ouvrir le dossier du journal).");
     }
     if (written.success)
         m_exportedFile = QUrl::fromLocalFile(written.path);

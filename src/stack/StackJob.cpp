@@ -6,6 +6,7 @@
 #include "Pixels.h"
 
 #include <QCoreApplication>
+#include <QDebug>
 #include <QDir>
 #include <QStorageInfo>
 #include <QTemporaryDir>
@@ -218,6 +219,7 @@ Result run(const Request &request)
             report.exclusion = !frame.error.isEmpty() ? frame.error
                 : frame.cameraRgb.empty() ? QCoreApplication::translate("StackJob", "Image illisible.")
                                           : QCoreApplication::translate("StackJob", "Dimensions différentes de l'image de référence.");
+            qWarning().noquote() << "IPR stack | view" << index + 1 << "left out:" << report.exclusion;
             advance();
             continue;
         }
@@ -227,6 +229,7 @@ Result run(const Request &request)
             return result;
         if (!report.alignment.valid) {
             report.exclusion = report.alignment.error;
+            qWarning().noquote() << "IPR stack | view" << index + 1 << "not aligned:" << report.exclusion;
             advance();
             continue;
         }

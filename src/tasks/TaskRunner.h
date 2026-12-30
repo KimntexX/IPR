@@ -1,6 +1,7 @@
 #ifndef IPR_TASKS_TASKRUNNER_H
 #define IPR_TASKS_TASKRUNNER_H
 
+#include <QElapsedTimer>
 #include <QFuture>
 #include <QHash>
 #include <QMutex>
@@ -21,6 +22,12 @@
 // "load", "export"...) holds one current task: submitting another supersedes
 // it. Memory is reserved by the caller through ImageCacheController.
 namespace Tasks {
+
+// The log of the tasks (#97): the long ones (opening, export, stack, panorama, HDR, batches) at
+// start and end, with how they ended; any task at its end when it failed or ran long; the reason
+// of a failure.
+void logStarted(const QString &channel);
+void logEnded(const QString &channel, const char *outcome, qint64 elapsedMs, const QString &reason = {});
 
 // Higher runs first among queued tasks.
 enum class Priority { Background = 0, Foreground = 1, Interactive = 2 };
@@ -112,20 +119,31 @@ Ticket<T> TaskRunner::submit(const QString &channel, Priority priority, std::fun
 {
     auto stop = std::make_shared<std::atomic_bool>(false);
     const quint64 revision = open(channel, stop);
-    QFuture<T> future = QtConcurrent::task([work = std::move(work), stop](QPromise<T> &promise) {
+    QFuture<T> future = QtConcurrent::task([work = std::move(work), stop, channel](QPromise<T> &promise) {
             Context context([&promise, stop] { return promise.isCanceled() || stop->load(); },
                             [&promise](int done, int total) {
                                 promise.setProgressRange(0, total);
                                 promise.setProgressValue(done);
                             });
+            if (context.cancelled())
+                return;
+            QElapsedTimer clock;
+            clock.start();
+            logStarted(channel);
             try {
-                if (context.cancelled())
-                    return;
                 T result = work(context);
                 // A cancelled or superseded run publishes nothing, even if it finished.
-                if (!context.cancelled())
+                if (!context.cancelled()) {
                     promise.addResult(std::move(result));
+                    logEnded(channel, "done", clock.elapsed());
+                } else {
+                    logEnded(channel, "cancelled", clock.elapsed());
+                }
+            } catch (const std::exception &error) {
+                logEnded(channel, "failed", clock.elapsed(), QString::fromLocal8Bit(error.what()));
+                promise.setException(std::current_exception());
             } catch (...) {
+                logEnded(channel, "failed", clock.elapsed(), QStringLiteral("unknown exception"));
                 promise.setException(std::current_exception());
             }
         })
