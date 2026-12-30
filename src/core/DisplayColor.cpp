@@ -115,9 +115,8 @@ std::shared_ptr<const Profile> Profile::fromColorSpace(const QColorSpace &space,
             profile->m_fromWorking(r, c) = float(fromWorking(r, c));
             matrixDeviation = std::max(matrixDeviation, std::abs(fromWorking(r, c) - WorkingColor::toSrgb()(r, c)));
         }
-    // The monitor's Y row: the working space's, through the monitor's primaries.
-    const ipr::Matrix33d toXyz = WorkingColor::toXyz() * toWorking;
-    profile->m_luminance = ipr::Vec3f(float(toXyz(1, 0)), float(toXyz(1, 1)), float(toXyz(1, 2)));
+    // The monitor's gamut in Oklab: its linear RGB to the working space, then to Oklab's LMS.
+    profile->m_gamut = std::make_shared<const GamutMapping::Gamut>(WorkingColor::toLms() * toWorking);
     // Within a quarter of an 8-bit step and of a matrix rounding: the monitor is sRGB, and its
     // images are IPR's sRGB output unchanged.
     if (srgbDeviation < 1.0f / 1024.0f && matrixDeviation < 2e-3) {

@@ -520,7 +520,7 @@ Item {
                     textColor: root.textColor
                     secondaryTextColor: root.secondaryTextColor
                     id: vibranceSlider
-                    trackColors: ["#78828b", "#719e9e", "#b4b93c", "#dc6845"]
+                    trackColors: ["#78828b", "#719e9e", "#4f86c9", "#b4b93c", "#dc6845"]
                     label: qsTr("Vibrance")
                     adjustmentKeys: ["vibrance"]
                     valueText: Math.round(value)
@@ -538,7 +538,7 @@ Item {
                     textColor: root.textColor
                     secondaryTextColor: root.secondaryTextColor
                     id: saturationSlider
-                    trackColors: ["#78828b", "#78a5a4", "#5cae6c", "#d2c247", "#db6559"]
+                    trackColors: ["#78828b", "#78a5a4", "#4a7fd0", "#5cae6c", "#d2c247", "#db6559"]
                     label: qsTr("Saturation")
                     adjustmentKeys: ["saturation"]
                     valueText: Math.round(value)

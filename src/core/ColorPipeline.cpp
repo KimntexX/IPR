@@ -1,5 +1,6 @@
 #include "ColorPipeline.h"
 #include "DisplayColor.h"
+#include "GamutMapping.h"
 #include "UserMessage.h"
 
 #include <QCoreApplication>
@@ -64,43 +65,6 @@ bool convertSourceToWorking(QImage &image, QString *error)
     converted.setColorSpace(working);
     image = std::move(converted);
     return true;
-}
-
-// Into the unit cube of a linear RGB at constant luminance (weights: its Y row): the chroma shrinks
-// towards the grey of the same luminance, the hue kept.
-ipr::Vec3f mapRgbIntoGamut(const ipr::Vec3f &source, const ipr::Vec3f &weights)
-{
-    ipr::Vec3f rgb{
-        std::max(0.0f, source[0]),
-        std::max(0.0f, source[1]),
-        std::max(0.0f, source[2]),
-    };
-    float luminance = weights[0] * rgb[0] + weights[1] * rgb[1] +
-                      weights[2] * rgb[2];
-    if (luminance > 1.0f) {
-        rgb *= 1.0f / luminance;
-        luminance = 1.0f;
-    }
-
-    const ipr::Vec3f neutral{luminance, luminance, luminance};
-    const ipr::Vec3f chroma = rgb - neutral;
-    float chromaScale = 1.0f;
-    for (int channel = 0; channel < 3; ++channel) {
-        if (chroma[channel] > 0.0f) {
-            chromaScale = std::min(
-                chromaScale, (1.0f - luminance) / chroma[channel]);
-        } else if (chroma[channel] < 0.0f) {
-            chromaScale = std::min(
-                chromaScale, luminance / -chroma[channel]);
-        }
-    }
-    return neutral + chroma * std::clamp(chromaScale, 0.0f, 1.0f);
-}
-
-const ipr::Vec3f &srgbLuminanceWeights()
-{
-    static const ipr::Vec3f weights{0.2126f, 0.7152f, 0.0722f};
-    return weights;
 }
 
 // A display transfer table (DisplayColor::Profile::encodeTables) at a linear value.
@@ -246,13 +210,13 @@ WorkingImage mapToSrgbGamut(const WorkingImage &source, QString *error)
     }
     result.colorSpace = QColorSpace(QColorSpace::SRgbLinear);
     result.dcpContext.reset(); // This is an output derivative, not a reeditable source.
-    // Each pixel on its own: the same result on any number of threads.
+    // In Oklab, the hue kept (#93). Each pixel on its own: the same result on any number of threads.
+    const GamutMapping::Gamut &gamut = GamutMapping::Gamut::srgb();
     ipr::parallelRows(result.linearRgba.height(), [&](int first, int last) {
         for (int y = first; y < last; ++y) {
             ipr::Vec4f *row = result.linearRgba.mutableRow<ipr::Vec4f>(y);
             for (int x = 0; x < result.linearRgba.width(); ++x) {
-                const ipr::Vec3f rgb = mapRgbIntoGamut(
-                    {row[x][0], row[x][1], row[x][2]}, srgbLuminanceWeights());
+                const ipr::Vec3f rgb = gamut.map({row[x][0], row[x][1], row[x][2]});
                 row[x][0] = rgb[0];
                 row[x][1] = rgb[1];
                 row[x][2] = rgb[2];
@@ -517,7 +481,12 @@ QImage toDisplay(const WorkingImage &source, const DisplayColor::Profile *displa
         return {};
     }
     const ipr::Matrix33f matrix = display->fromWorking();
-    const ipr::Vec3f weights = display->luminanceWeights();
+    const GamutMapping::Gamut *gamut = display->gamut();
+    if (!gamut) {
+        if (error)
+            *error = QCoreApplication::translate("ColorPipeline", "Impossible de convertir l’image vers le profil de l’écran.");
+        return {};
+    }
     const auto &tables = display->encodeTables();
     // Each pixel on its own: the same result on any number of threads. The shared access to the
     // image is taken first, as scanLine would detach it.
@@ -528,7 +497,7 @@ QImage toDisplay(const WorkingImage &source, const DisplayColor::Profile *displa
             const ipr::Vec4f *row = source.linearRgba.row<ipr::Vec4f>(y);
             uchar *destination = bits + y * stride;
             for (int x = 0; x < source.linearRgba.width(); ++x) {
-                const ipr::Vec3f rgb = mapRgbIntoGamut(matrix * ipr::Vec3f{row[x][0], row[x][1], row[x][2]}, weights);
+                const ipr::Vec3f rgb = gamut->map(matrix * ipr::Vec3f{row[x][0], row[x][1], row[x][2]});
                 for (int channel = 0; channel < 3; ++channel)
                     destination[4 * x + channel] = static_cast<uchar>(std::lround(
                         std::clamp(encodeWithTable(tables[size_t(channel)], rgb[channel]), 0.0f, 1.0f) * 255.0f));

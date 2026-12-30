@@ -121,6 +121,8 @@ set(IPR_ENGINE_SOURCES
     src/core/WorkingColorSpace.h
     src/core/ImageMath.h
     src/core/ColorPipeline.cpp
+    src/core/GamutMapping.h
+    src/core/GamutMapping.cpp
     src/core/DisplayColor.h
     src/core/DisplayColor.cpp
     src/core/ColorMixer.h
@@ -1138,6 +1140,8 @@ if(BUILD_TESTING)
     ipr_add_test(cameraProfileEngineTests tests/camera_profile_engine_test.cpp)
     ipr_add_test(autoWhiteBalanceTests tests/auto_white_balance_test.cpp)
     set_tests_properties(autoWhiteBalanceTests PROPERTIES LABELS "unit;profiles;color" TIMEOUT 30)
+    ipr_add_test(gamutMappingTests tests/gamut_mapping_test.cpp)
+    set_tests_properties(gamutMappingTests PROPERTIES LABELS "unit;color" TIMEOUT 60)
     ipr_add_test(preparedProfileCacheTests tests/prepared_profile_cache_test.cpp)
     ipr_add_test(imageCacheControllerTests tests/image_cache_controller_test.cpp)
     ipr_add_test(editorImageCacheTests tests/editor_image_cache_test.cpp)
