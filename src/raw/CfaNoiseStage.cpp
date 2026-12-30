@@ -158,7 +158,7 @@ RawDevelopment::CfaStage makeStage(const RawInput::Input &input, const Settings 
             qWarning().noquote() << "IPR neural CFA | left undenoised:" << why;
             if (report)
                 report(false, QCoreApplication::translate("CfaNoiseStage",
-                    "Le débruitage IA a échoué sur cette photo, développée sans lui. Le détail est dans le journal."));
+                    "Le débruitage IA a échoué sur cette photo, développée sans lui. Le détail est dans le journal (Aide > Ouvrir le dossier du journal)."));
             return true;
         };
         const auto planes = pack(mosaic, pattern, divisor);

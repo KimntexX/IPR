@@ -79,6 +79,8 @@ set(IPR_ENGINE_SOURCES
     src/storage/StorageLocation.cpp
     src/app/ApplicationInfo.h
     src/app/ApplicationInfo.cpp
+    src/app/ApplicationLog.h
+    src/app/ApplicationLog.cpp
     src/app/Language.h
     src/app/Language.cpp
     src/cache/DecodedImageCache.h
@@ -1142,6 +1144,8 @@ if(BUILD_TESTING)
     set_tests_properties(autoWhiteBalanceTests PROPERTIES LABELS "unit;profiles;color" TIMEOUT 30)
     ipr_add_test(gamutMappingTests tests/gamut_mapping_test.cpp)
     set_tests_properties(gamutMappingTests PROPERTIES LABELS "unit;color" TIMEOUT 60)
+    ipr_add_test(applicationLogTests tests/application_log_test.cpp)
+    set_tests_properties(applicationLogTests PROPERTIES LABELS "unit;app" TIMEOUT 60)
     ipr_add_test(preparedProfileCacheTests tests/prepared_profile_cache_test.cpp)
     ipr_add_test(imageCacheControllerTests tests/image_cache_controller_test.cpp)
     ipr_add_test(editorImageCacheTests tests/editor_image_cache_test.cpp)

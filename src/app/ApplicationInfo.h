@@ -40,14 +40,18 @@ class ApplicationInfoObject : public QObject
     Q_PROPERTY(QString qtVersion READ qtVersion CONSTANT)
     Q_PROPERTY(QUrl sourceUrl READ sourceUrl CONSTANT)
     Q_PROPERTY(QStringList licenceFiles READ licenceFiles CONSTANT)
+    // The folder of the log file (#97); empty when the log is off.
+    Q_PROPERTY(QUrl logFolder READ logFolder CONSTANT)
 
 public:
-    explicit ApplicationInfoObject(const QString &applicationDirectory, QObject *parent = nullptr);
+    explicit ApplicationInfoObject(const QString &applicationDirectory, const QString &logFolder = {},
+                                   QObject *parent = nullptr);
 
     QString version() const { return m_version; }
     QString qtVersion() const { return m_qtVersion; }
     QUrl sourceUrl() const { return QUrl(QString::fromLatin1(ApplicationInfo::SourceUrl)); }
     QStringList licenceFiles() const { return m_licenceFiles; }
+    QUrl logFolder() const { return m_logFolder; }
     // The text of a licence file, empty when it cannot be shown.
     Q_INVOKABLE QString licenceText(const QString &relativePath) const;
     Q_INVOKABLE QUrl reportPage(const QString &language) const { return ApplicationInfo::reportPage(language); }
@@ -57,6 +61,7 @@ private:
     QString m_qtVersion;
     QString m_licencesFolder;
     QStringList m_licenceFiles;
+    QUrl m_logFolder;
 };
 
 #endif // IPR_APP_APPLICATIONINFO_H

@@ -16,6 +16,23 @@
 
 namespace {
 
+// The messages of the tasks' log (#97), captured from any thread.
+QMutex s_logMutex;
+QStringList s_log;
+void captureLog(QtMsgType, const QMessageLogContext &context, const QString &message)
+{
+    QMutexLocker lock(&s_logMutex);
+    s_log.append(QString::fromUtf8(context.category ? context.category : "") + QLatin1Char(' ') + message);
+}
+bool logged(const QString &text)
+{
+    QMutexLocker lock(&s_logMutex);
+    for (const QString &line : s_log)
+        if (line.contains(text))
+            return true;
+    return false;
+}
+
 bool check(bool condition, const char *message)
 {
     if (!condition)
@@ -101,7 +118,9 @@ int main(int argc, char **argv)
     }
 
     {
-        // An exception becomes the future's exception, not a crash of the worker.
+        // An exception becomes the future's exception, not a crash of the worker, and its
+        // reason reaches the log; a short task that succeeds leaves no line.
+        const QtMessageHandler before = qInstallMessageHandler(captureLog);
         Tasks::TaskRunner runner(1);
         auto ticket = runner.submit<int>(QStringLiteral("decode"), Tasks::Priority::Foreground,
                                          [](Tasks::Context &) -> int { throw std::runtime_error("decoder failed"); });
@@ -114,6 +133,22 @@ int main(int argc, char **argv)
             thrown = true;
         }
         passed &= check(thrown, "the task's exception reaches the caller");
+        auto quick = runner.submit<int>(QStringLiteral("decode"), Tasks::Priority::Foreground,
+                                        [](Tasks::Context &) { return 1; });
+        auto load = runner.submit<int>(QStringLiteral("load"), Tasks::Priority::Foreground,
+                                       [](Tasks::Context &) { return 2; });
+        passed &= check(waitFor([&] { return quick.future.isFinished() && load.future.isFinished(); }),
+                        "the logged tasks end");
+        qInstallMessageHandler(before);
+        passed &= check(logged(QStringLiteral("ipr.tasks task decode failed after")) && logged(QStringLiteral("ms: decoder failed")),
+                        "a failed task is logged with its reason");
+        passed &= check(logged(QStringLiteral("task load started")) && logged(QStringLiteral("task load done after")),
+                        "a long channel is logged at start and end");
+        QMutexLocker lock(&s_logMutex);
+        int decodeLines = 0;
+        for (const QString &line : s_log)
+            decodeLines += line.contains(QStringLiteral("task decode")) ? 1 : 0;
+        passed &= check(decodeLines == 1, "a short task that succeeds is not logged");
     }
 
     {

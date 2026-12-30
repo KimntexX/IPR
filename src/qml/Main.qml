@@ -221,6 +221,7 @@ ApplicationWindow {
             }
             Basic.MenuSeparator { }
             ActionMenuItem { action: fileActions.reportProblemAction }
+            ActionMenuItem { action: fileActions.openLogFolderAction }
             Basic.MenuSeparator { }
             ActionMenuItem { action: fileActions.aboutAction }
         }

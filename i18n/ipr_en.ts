@@ -469,6 +469,14 @@ IPR is free software: you can redistribute it and modify it under the terms of t
         <translation>Report a Problem…</translation>
     </message>
     <message>
+        <source>Ouvre le dossier où IPR note le détail des erreurs. Rien n’est envoyé : joignez ce fichier à un signalement si vous le souhaitez.</source>
+        <translation>Opens the folder where IPR notes the details of errors. Nothing is sent: attach this file to a report if you wish.</translation>
+    </message>
+    <message>
+        <source>Ouvrir le dossier du journal</source>
+        <translation>Open the Log Folder</translation>
+    </message>
+    <message>
         <source>Informations de l&apos;image</source>
         <translation>Image Info</translation>
     </message>
@@ -702,8 +710,8 @@ IPR is free software: you can redistribute it and modify it under the terms of t
         <translation>The image signal to write is empty or has an unexpected type.</translation>
     </message>
     <message>
-        <source>IPR ne peut pas lire ou écrire ce DNG. Les détails sont dans le journal.</source>
-        <translation>IPR cannot read or write this DNG. The details are in the log.</translation>
+        <source>IPR ne peut pas lire ou écrire ce DNG. Les détails sont dans le journal (Aide &gt; Ouvrir le dossier du journal).</source>
+        <translation>IPR cannot read or write this DNG. The details are in the log (Help &gt; Open the Log Folder).</translation>
     </message>
     <message>
         <source>La matrice couleur du boîtier est inconnue.</source>
@@ -714,8 +722,8 @@ IPR is free software: you can redistribute it and modify it under the terms of t
         <translation>Could not create the DNG file.</translation>
     </message>
     <message>
-        <source>IPR n’a pas pu enregistrer le fichier. Vérifiez le format et la destination. Les détails sont dans le journal.</source>
-        <translation>IPR could not save the file. Check the format and the destination. The details are in the log.</translation>
+        <source>IPR n’a pas pu enregistrer le fichier. Vérifiez le format et la destination. Les détails sont dans le journal (Aide &gt; Ouvrir le dossier du journal).</source>
+        <translation>IPR could not save the file. Check the format and the destination. The details are in the log (Help &gt; Open the Log Folder).</translation>
     </message>
     <message>
         <source>Impossible d&apos;écrire les pixels DNG.</source>
@@ -1380,8 +1388,8 @@ IPR is free software: you can redistribute it and modify it under the terms of t
 <context>
     <name>CfaNoiseStage</name>
     <message>
-        <source>Le débruitage IA a échoué sur cette photo, développée sans lui. Le détail est dans le journal.</source>
-        <translation>AI denoise failed on this photo. It was developed without AI denoise. See the log for details.</translation>
+        <source>Le débruitage IA a échoué sur cette photo, développée sans lui. Le détail est dans le journal (Aide &gt; Ouvrir le dossier du journal).</source>
+        <translation>AI denoise failed on this photo. It was developed without AI denoise. See the log for details (Help &gt; Open the Log Folder).</translation>
     </message>
 </context>
 <context>
@@ -1642,12 +1650,12 @@ IPR is free software: you can redistribute it and modify it under the terms of t
         <translation>The image could not be converted to the monitor’s profile.</translation>
     </message>
     <message>
-        <source>IPR n’a pas pu préparer le rendu couleur de cette image. Les détails sont dans le journal.</source>
-        <translation>IPR could not prepare the color rendering of this image. The details are in the log.</translation>
+        <source>IPR n’a pas pu préparer le rendu couleur de cette image. Les détails sont dans le journal (Aide &gt; Ouvrir le dossier du journal).</source>
+        <translation>IPR could not prepare the color rendering of this image. The details are in the log (Help &gt; Open the Log Folder).</translation>
     </message>
     <message>
-        <source>IPR n’a pas pu préparer les couleurs de cette image. Les détails sont dans le journal.</source>
-        <translation>IPR could not prepare the colors of this image. The details are in the log.</translation>
+        <source>IPR n’a pas pu préparer les couleurs de cette image. Les détails sont dans le journal (Aide &gt; Ouvrir le dossier du journal).</source>
+        <translation>IPR could not prepare the colors of this image. The details are in the log (Help &gt; Open the Log Folder).</translation>
     </message>
     <message>
         <source>La balance température/nuance attend une image RGB flottante.</source>
@@ -3015,8 +3023,8 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
         </translation>
     </message>
     <message>
-        <source>IPR n’a pas pu ouvrir cette photo. Le journal indique le motif.</source>
-        <translation>IPR could not open this photo. The log gives the reason.</translation>
+        <source>IPR n’a pas pu ouvrir cette photo. Le journal indique le motif (Aide &gt; Ouvrir le dossier du journal).</source>
+        <translation>IPR could not open this photo. The log gives the reason (Help &gt; Open the Log Folder).</translation>
     </message>
     <message>
         <source>Choisissez un fichier de calibration valide de 1 Mio maximum.</source>
@@ -3204,8 +3212,8 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
         <translation>Could not write the DNG pixel data.</translation>
     </message>
     <message>
-        <source>IPR n’a pas pu enregistrer le fichier. Vérifiez le format et la destination. Les détails sont dans le journal.</source>
-        <translation>IPR could not save the file. Check the format and the destination. The details are in the log.</translation>
+        <source>IPR n’a pas pu enregistrer le fichier. Vérifiez le format et la destination. Les détails sont dans le journal (Aide &gt; Ouvrir le dossier du journal).</source>
+        <translation>IPR could not save the file. Check the format and the destination. The details are in the log (Help &gt; Open the Log Folder).</translation>
     </message>
     <message>
         <source>Échec de l&apos;export : aucun nom de fichier disponible.</source>
@@ -3352,8 +3360,8 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
 <context>
     <name>ImageLoading</name>
     <message>
-        <source>Le débruitage IA n’a pas été appliqué à cette photo. Le journal indique la cause.</source>
-        <translation>AI denoising was not applied to this photo. The log gives the cause.</translation>
+        <source>Le débruitage IA n’a pas été appliqué à cette photo. Le journal indique la cause (Aide &gt; Ouvrir le dossier du journal).</source>
+        <translation>AI denoising was not applied to this photo. The log gives the cause (Help &gt; Open the Log Folder).</translation>
     </message>
     <message>
         <source>Ouverture annulée.</source>
@@ -4446,8 +4454,8 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
         <translation>AI denoise is unavailable. The model could not be loaded.</translation>
     </message>
     <message>
-        <source>Le débruitage IA a échoué. Le détail est dans le journal.</source>
-        <translation>AI denoise failed. See the log for details.</translation>
+        <source>Le débruitage IA a échoué. Le détail est dans le journal (Aide &gt; Ouvrir le dossier du journal).</source>
+        <translation>AI denoise failed. See the log for details (Help &gt; Open the Log Folder).</translation>
     </message>
     <message>
         <source>Le modèle de débruitage est illisible ou incompatible. Vérifiez son installation.</source>
@@ -5492,8 +5500,8 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
         <translation>Not enough memory to decode this RAW file.</translation>
     </message>
     <message>
-        <source>Décodage du RAW impossible. Le détail est dans le journal.</source>
-        <translation>Could not decode the RAW file. See the log for details.</translation>
+        <source>Décodage du RAW impossible. Le détail est dans le journal (Aide &gt; Ouvrir le dossier du journal).</source>
+        <translation>Could not decode the RAW file. See the log for details (Help &gt; Open the Log Folder).</translation>
     </message>
     <message>
         <source>Aucun profil de couleur pour %1 : ce fichier a besoin de celui de son boîtier.</source>
@@ -5520,8 +5528,8 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
         <translation>IPR could not develop this RAW. The decoding details are in the log.</translation>
     </message>
     <message>
-        <source>Le développement du RAW a échoué. Le détail est dans le journal.</source>
-        <translation>RAW development failed. See the log for details.</translation>
+        <source>Le développement du RAW a échoué. Le détail est dans le journal (Aide &gt; Ouvrir le dossier du journal).</source>
+        <translation>RAW development failed. See the log for details (Help &gt; Open the Log Folder).</translation>
     </message>
     <message>
         <source>Matrice couleur LibRaw → Rec.2020 linéaire</source>
@@ -5540,12 +5548,12 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
         <translation> The saved lens profile is missing or is not this lens’s: the lens corrections are not applied. Use Search for the lens profile, in Lens Corrections. </translation>
     </message>
     <message>
-        <source>Le développement de ce RAW est indisponible avec les réglages choisis. Les détails sont dans le journal.</source>
-        <translation>This RAW cannot be developed with the chosen settings. The details are in the log.</translation>
+        <source>Le développement de ce RAW est indisponible avec les réglages choisis. Les détails sont dans le journal (Aide &gt; Ouvrir le dossier du journal).</source>
+        <translation>This RAW cannot be developed with the chosen settings. The details are in the log (Help &gt; Open the Log Folder).</translation>
     </message>
     <message>
-        <source>Le RAW n’a pas pu être converti en image exploitable. Les détails sont dans le journal.</source>
-        <translation>The RAW could not be converted into a usable image. The details are in the log.</translation>
+        <source>Le RAW n’a pas pu être converti en image exploitable. Les détails sont dans le journal (Aide &gt; Ouvrir le dossier du journal).</source>
+        <translation>The RAW could not be converted into a usable image. The details are in the log (Help &gt; Open the Log Folder).</translation>
     </message>
     <message>
         <source>LibRaw a fourni une vignette non prise en charge.</source>
@@ -7033,8 +7041,8 @@ Profile exposure compensation: %1 EV, effective baseline %2 EV.
         <translation>Missing color profile for this camera. Stacking requires its camera data.</translation>
     </message>
     <message>
-        <source>L&apos;assemblage a échoué. Le détail est dans le journal.</source>
-        <translation>Assembly failed. See the log for details.</translation>
+        <source>L&apos;assemblage a échoué. Le détail est dans le journal (Aide &gt; Ouvrir le dossier du journal).</source>
+        <translation>Assembly failed. See the log for details (Help &gt; Open the Log Folder).</translation>
     </message>
     <message>
         <source>Assemblage annulé.</source>
@@ -7095,8 +7103,8 @@ Profile exposure compensation: %1 EV, effective baseline %2 EV.
         <translation>Rendering failed: %1</translation>
     </message>
     <message>
-        <source>L&apos;export de l&apos;assemblage a échoué. Le détail est dans le journal.</source>
-        <translation>Could not export the assembled image. See the log for details.</translation>
+        <source>L&apos;export de l&apos;assemblage a échoué. Le détail est dans le journal (Aide &gt; Ouvrir le dossier du journal).</source>
+        <translation>Could not export the assembled image. See the log for details (Help &gt; Open the Log Folder).</translation>
     </message>
     <message>
         <source>Export annulé.</source>

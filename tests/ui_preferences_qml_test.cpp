@@ -438,7 +438,10 @@ int main(int argc, char **argv)
                    ApplicationInfo::reportPage(QStringLiteral("en_US")) == QUrl("https://ipr.drive-photo.fr/en/report/"),
                    "a report goes to the site's form, in the language of the interface")) return 1;
         QCoreApplication::setApplicationVersion(QStringLiteral("1.0.0-test"));
-        ApplicationInfoObject applicationInfo(installed.filePath(QStringLiteral("bin")));
+        ApplicationInfoObject applicationInfo(installed.filePath(QStringLiteral("bin")), installed.filePath(QStringLiteral("logs")));
+        if (!check(applicationInfo.logFolder() == QUrl::fromLocalFile(installed.filePath(QStringLiteral("logs"))) &&
+                   ApplicationInfoObject(installed.filePath(QStringLiteral("bin"))).logFolder().isEmpty(),
+                   "the log folder is offered only when the log is on")) return 1;
         engine.rootContext()->setContextProperty("appInfo", &applicationInfo);
         QQmlComponent mainComponent(&engine, QUrl(QStringLiteral("qrc:/IPR/Main.qml")));
         QScopedPointer<QObject> root(mainComponent.create());
@@ -1097,6 +1100,13 @@ int main(int argc, char **argv)
             QCoreApplication::processEvents();
             if (!check(root->findChild<QObject *>("nextImageAction")->property("enabled").toBool(),
                        "the photo keys come back with the focus on the image")) return 1;
+        }
+        {
+            // Help > Open the log folder (#97): offered, aimed at the folder of the log.
+            QObject *openLog = root->findChild<QObject *>("openLogFolderAction");
+            if (!check(openLog && openLog->property("enabled").toBool() &&
+                       openLog->property("folder").toString() == applicationInfo.logFolder().toString(),
+                       "the Help menu opens the log folder")) return 1;
         }
         // About IPR: the version and the licence, the sources and the licence texts.
         QMetaObject::invokeMethod(root->findChild<QObject *>("aboutAction"), "trigger");
