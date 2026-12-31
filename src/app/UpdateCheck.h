@@ -71,7 +71,7 @@ public:
     bool enabled() const;
     void setEnabled(bool enabled);
     bool asked() const;
-    bool checking() const { return m_reply != nullptr; }
+    bool checking() const { return !m_reply.isNull(); }   // isNull: QNetworkReply stays incomplete here
     bool available() const { return m_available; }
     QString currentVersion() const { return m_currentVersion; }
     QString latestVersion() const { return m_offer.version; }
