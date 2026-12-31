@@ -1104,13 +1104,10 @@ Item {
     ExportReviewDialog {
         id: exportReview
         objectName: "exportReviewDialog"
-        palette.window: root.preferences ? root.preferences.theme.panel : "#2a3039"
-        palette.text: root.textColor
+        // Without preferences (the panel alone, in its test), the default theme's colours.
+        preferences: root.preferences ? root.preferences
+                                      : ({ theme: { panel: Qt.color("#2a3039"), text: root.textColor } })
         palette.windowText: root.secondaryTextColor
-        palette.buttonText: root.textColor
-        palette.button: Qt.darker(root.preferences ? root.preferences.theme.panel : "#2a3039", 1.1)
-        palette.mid: Qt.tint(root.preferences ? root.preferences.theme.panel : "#2a3039",
-                             Qt.rgba(root.textColor.r, root.textColor.g, root.textColor.b, .25))
         exportEnabled: editor.hasImage && !editor.busy && !editor.embeddedPreview
                        && root.currentImageKey === root.reviewedImageKey
         unavailableReason: root.currentImageKey !== root.reviewedImageKey

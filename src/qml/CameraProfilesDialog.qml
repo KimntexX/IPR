@@ -7,10 +7,9 @@ import QtQuick.Layouts
 // Every camera profile the open photo can use ("Autre…" of the profile list): one is applied, taken
 // off the list or put back, imported, or made from a style of IPR. Without a shade and moved by its
 // title, so that the photo stays visible while profiles are tried.
-Basic.Dialog {
+StandardDialog {
     id: root
     required property var editor
-    required property var preferences
     property string message: ""
     readonly property var groups: [
         { origin: "own", title: qsTr("Vos profils") },
@@ -21,35 +20,15 @@ Basic.Dialog {
     title: qsTr("Profils couleur")
     width: Math.min(parent ? parent.width - 40 : 560, 560)
     height: Math.min(parent ? parent.height - 40 : 680, 680)
-    padding: 14
-    modal: true
     dim: false
-    standardButtons: Dialog.NoButton
+    // Placed by x and y below, not centred as the other dialogs.
+    anchors.centerIn: undefined
     // On the left until the user moves it, then where it was left; always whole within the window.
     property point wanted: Qt.point(20, -1)
     x: parent ? Math.max(0, Math.min(wanted.x, parent.width - width)) : 0
     y: parent ? Math.max(0, Math.min(wanted.y < 0 ? (parent.height - height) / 2 : wanted.y, parent.height - height)) : 0
     onOpened: message = ""
     onClosed: variantForm.visible = false
-
-    palette.window: preferences.theme.panel
-    palette.windowText: preferences.theme.text
-    palette.text: preferences.theme.text
-    palette.buttonText: preferences.theme.text
-    palette.base: Qt.darker(preferences.theme.panel, 1.10)
-    palette.button: Qt.darker(preferences.theme.panel, 1.10)
-    // One colour for both roles: the highlight read from the palette it is part of looped (#96).
-    readonly property color midColor: Qt.tint(preferences.theme.panel, Qt.rgba(
-        preferences.theme.text.r, preferences.theme.text.g, preferences.theme.text.b, 0.25))
-    palette.mid: midColor
-    palette.highlight: midColor
-    palette.highlightedText: preferences.theme.text
-    font.pointSize: 12
-    background: Rectangle {
-        color: root.preferences.theme.panel
-        border.color: root.palette.mid
-        radius: 6
-    }
 
     function profilesOf(origin) {
         return editor.cameraProfiles.filter(profile => profile.origin === origin)
@@ -74,11 +53,10 @@ Basic.Dialog {
                 root.wanted = Qt.point(at.x - grabbed.x, Math.max(0, at.y - grabbed.y))
             }
         }
-        leftPadding: 14
-        topPadding: 14
-        bottomPadding: 8
+        padding: root.margin
+        bottomPadding: 0
         font.bold: true
-        font.pointSize: 14
+        font.pointSize: root.titleSize
         color: root.preferences.theme.text
         background: Item { }
     }
@@ -255,18 +233,14 @@ Basic.Dialog {
         }
     }
 
-    footer: Flow {
-        leftPadding: 14
-        rightPadding: 14
-        bottomPadding: 14
-        spacing: 8
+    leadingButtons: [
         PreferenceButton {
             HelpTip { text: qsTr("Ajoute un fichier .dcp fait pour le boîtier de cette photo.") }
             objectName: "importProfileButton"
             text: qsTr("Importer un profil…")
             enabled: root.editor.rawImage && !root.editor.busy
             onClicked: importDialog.open()
-        }
+        },
         PreferenceButton {
             HelpTip { text: qsTr("Crée un profil à vous en changeant le contraste et la saturation d’un style d’IPR.") }
             objectName: "newVariantButton"
@@ -274,13 +248,15 @@ Basic.Dialog {
             enabled: root.editor.rawImage && root.styles().length > 0
             onClicked: variantForm.visible = !variantForm.visible
         }
+    ]
+    buttons: [
         PreferenceButton {
             HelpTip { text: qsTr("Ferme la fenêtre.") }
             objectName: "closeCameraProfilesButton"
             text: qsTr("Fermer")
             onClicked: root.close()
         }
-    }
+    ]
 
     FileDialog {
         id: importDialog

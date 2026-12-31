@@ -171,7 +171,11 @@ ApplicationWindow {
         height: Math.min(window.height - 48, 780)
         destinations: destination
         editor: editor
-        palette: window.palette
+        // The preferences' theme as UiPreferences gives it: colours, not strings.
+        preferences: QtObject {
+            readonly property var theme: ({ background: Qt.color(window.theme.background),
+                                            panel: Qt.color(window.theme.panel), text: Qt.color(window.theme.text) })
+        }
         Component.onCompleted: open()
     }
 }
