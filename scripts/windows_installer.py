@@ -329,9 +329,12 @@ def find_lrelease(qt_root=None):
     return find_tool((name,), qt_root and str(Path(qt_root) / 'bin'), 'IPR_LRELEASE') / name
 
 
-def write_tree(work, stage, label, manifest, lensfun, release, qt_root=None):
+def write_tree(work, stage, label, manifest, lensfun, release, qt_root=None, repository_url=None):
     """config/ and packages/ as binarycreator and repogen read them."""
     description = describe()
+    if repository_url:
+        # A trial build reads its own repository instead of the published one.
+        description = dict(description, repository=repository_url)
     work.mkdir(parents=True)
     write_licence_notice(lensfun, release)
     payload = {item['path'] for item in manifest['files']}
@@ -609,7 +612,7 @@ def exercise_installer(binary, repository, work, components):
 
 
 def build_installer(stage, output, label, ifw=None, verify_only=False, exercise_install=False,
-                    qt_root=None, lensfun=None, repository=None):
+                    qt_root=None, lensfun=None, repository=None, repository_url=None):
     """The offline installer; with repository, also the update repository the maintenance tool reads."""
     if os.environ.get('GITHUB_ACTIONS') == 'true' and not verify_only:
         from delivery_policy import verify_publication_environment
@@ -629,7 +632,8 @@ def build_installer(stage, output, label, ifw=None, verify_only=False, exercise_
     with tempfile.TemporaryDirectory(prefix='ipr-installer-') as temporary:
         work = Path(temporary)
         files = fetch_lensfun(Path(lensfun) if lensfun else work / 'lensfun', release)
-        config, packages, components = write_tree(work / 'tree', stage, label, manifest, files, release, qt_root)
+        config, packages, components = write_tree(work / 'tree', stage, label, manifest, files, release, qt_root,
+                                                repository_url)
         built = work / artifact.name
         subprocess.run([str(tools / 'binarycreator.exe'), '--offline-only', '-c', str(config / 'config.xml'),
                         '-p', str(packages), str(built)], check=True, timeout=1800)
@@ -666,12 +670,15 @@ def main():
     parser.add_argument('--qt-root', type=Path, default=os.environ.get('QT_ROOT_DIR'))
     parser.add_argument('--lensfun', type=Path, help='Folder of the pinned Lensfun files (default: downloaded)')
     parser.add_argument('--repository', type=Path, help='Also write the update repository there')
+    parser.add_argument('--repository-url', help='Repository the maintenance tool reads, for a trial build '
+                        '(default: the one in components.json)')
     parser.add_argument('--verify-only', action='store_true')
     args = parser.parse_args()
     if os.name != 'nt':
         parser.error('Installer compilation requires Windows')
     print(build_installer(args.stage, args.output_dir, args.version, args.ifw, args.verify_only,
-                          qt_root=args.qt_root, lensfun=args.lensfun, repository=args.repository))
+                          qt_root=args.qt_root, lensfun=args.lensfun, repository=args.repository,
+                          repository_url=args.repository_url))
 
 
 if __name__ == '__main__':

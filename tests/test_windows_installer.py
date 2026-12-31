@@ -311,12 +311,13 @@ class WindowsInstallerTests(unittest.TestCase):
             fixture(stage)
             (stage / 'share/IPR/licenses').mkdir(parents=True)
             release = lenses(lensfun)
-            commands = []
+            commands, configs = [], []
             def tools_fake(command, **kwargs):
                 commands.append(Path(command[0]).name)
                 if Path(command[0]).name == 'lrelease.exe':
                     Path(command[-1]).write_bytes(b'qm')
                 elif Path(command[0]).name == 'binarycreator.exe':
+                    configs.append(Path(command[command.index('-c') + 1]).read_text(encoding='utf8'))
                     Path(command[-1]).write_bytes(b'not an executable')
                 else:
                     Path(command[-1]).mkdir()
@@ -332,8 +333,10 @@ class WindowsInstallerTests(unittest.TestCase):
                   patch.object(installer, 'lensfun_release', return_value=release),
                   patch.object(installer.subprocess, 'run', side_effect=tools_fake)):
                 self.assertIsNone(installer.build_installer(stage, output, '0.1.20-alpha', verify_only=True,
-                                                            lensfun=lensfun))
+                                                            lensfun=lensfun, repository_url='file:///C:/trial'))
             self.assertEqual(commands, ['lrelease.exe', 'binarycreator.exe', 'repogen.exe'])
+            # A trial build reads its own repository, not the published one.
+            self.assertIn('<Url>file:///C:/trial</Url>', configs[0])
             self.assertEqual(list(output.iterdir()), [])
 
 
