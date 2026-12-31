@@ -28,6 +28,8 @@ LABEL = re.compile(r'(0\.1\.\d+-alpha|0\.(?:[2-9]|[1-9]\d+)\.\d+-beta|1\.\d+\.\d
 EXCLUDED = {'bin/config/ipr-ui.ini', 'package-manifest.json'}
 DESCRIPTION = ROOT / 'packaging/windows/components.json'
 SCRIPTS = ROOT / 'packaging/windows/ifw'
+# The wizard's look, beside config.xml: icon, images and style sheet.
+ART = ('ipr.ico', 'window.png', 'banner.png', 'pagelist.png', 'style.qss')
 LENSFUN = ROOT / 'config/lensfun-database.json'
 TOOLS = ('binarycreator.exe', 'repogen.exe')
 PRODUCT = 'IPR - Image Processing Room'
@@ -302,6 +304,12 @@ def config_xml(label, description):
         '    <ControlScript>controlscript.qs</ControlScript>',
         '    <RunProgram>@TargetDir@/bin/appIPR.exe</RunProgram>',
         '    <WizardStyle>Modern</WizardStyle>', '    <AllowNonAsciiCharacters>true</AllowNonAsciiCharacters>',
+        # IPR's look (scripts/installer_art.py draws the images from its icon).
+        '    <InstallerApplicationIcon>ipr</InstallerApplicationIcon>',
+        '    <InstallerWindowIcon>window.png</InstallerWindowIcon>',
+        '    <Banner>banner.png</Banner>', '    <PageListPixmap>pagelist.png</PageListPixmap>',
+        '    <TitleColor>#f1c27d</TitleColor>', '    <StyleSheet>style.qss</StyleSheet>',
+        '    <WizardDefaultHeight>580</WizardDefaultHeight>',
         '    <RemoteRepositories>', '        <Repository>',
         f'            <Url>{escape(description["repository"])}</Url>',
         '            <Enabled>1</Enabled>', '            <DisplayName>IPR</DisplayName>',
@@ -354,7 +362,8 @@ def write_tree(work, stage, label, manifest, lensfun, release, qt_root=None, rep
     subprocess.run([str(find_lrelease(qt_root)), '-silent', str(SCRIPTS / 'ifw_fr.ts'), '-qm', str(translation)],
                    check=True, timeout=120)
     (config / 'config.xml').write_text(config_xml(label, description), encoding='utf8')
-    shutil.copy2(SCRIPTS / 'controlscript.qs', config / 'controlscript.qs')
+    for name in ('controlscript.qs',) + ART:
+        shutil.copy2(SCRIPTS / name, config / name)
     released = date.today().isoformat()
     packages = work / 'packages'
     for component in components:

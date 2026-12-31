@@ -65,6 +65,7 @@ scripts/release_github.py
 scripts/smoke-windows-standalone.ps1
 scripts/smoke_package.py
 scripts/windows_installer.py
+scripts/installer_art.py
 scripts/linux_appimage.py
 scripts/linux_flatpak.py
 scripts/build_libraw.py

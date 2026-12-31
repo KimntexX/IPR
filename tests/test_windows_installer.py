@@ -290,6 +290,13 @@ class WindowsInstallerTests(unittest.TestCase):
         self.assertIn('<ControlScript>controlscript.qs</ControlScript>', text)
         # A language list would force it on everyone and stop the packages' fr.qm from loading.
         self.assertNotIn('<Translations>', text)
+        # IPR's look: every image and the style sheet the configuration names exist.
+        for element, name in (('InstallerApplicationIcon', 'ipr.ico'), ('InstallerWindowIcon', 'window.png'),
+                              ('Banner', 'banner.png'), ('PageListPixmap', 'pagelist.png'),
+                              ('StyleSheet', 'style.qss')):
+            self.assertIn(f'<{element}>{Path(name).stem if element == "InstallerApplicationIcon" else name}</{element}>', text)
+            self.assertIn(name, installer.ART)
+            self.assertTrue((ROOT / 'packaging/windows/ifw' / name).is_file(), name)
         for script in ('controlscript.qs', 'installscript.qs', 'desktopscript.qs', 'ifw_fr.ts'):
             self.assertTrue((ROOT / 'packaging/windows/ifw' / script).is_file(), script)
 
