@@ -39,8 +39,14 @@ const Release &release();
 QString root();
 void setRootForTests(const QString &folder);
 // The folder of the installed release; empty when it is not there. An older one that a former
-// IPR installed serves until the new one is downloaded.
+// IPR installed serves until the new one is downloaded. Without one, the files the Windows
+// installer put beside IPR serve: only the brands chosen there (#89).
 QString installed();
+// The files the installer put beside the program, in lensfun/<commit> next to it; empty without
+// one of them. They are this IPR's release, whole or in part.
+QString shipped(const QString &applicationDirectory);
+// Whether the installed release is the installer's, which may hold only some brands.
+bool installedWithIpr();
 // The commit of the installed release, empty without one.
 QString installedCommit();
 

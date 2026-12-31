@@ -26,6 +26,8 @@ class LensSourceService final : public QObject
     Q_PROPERTY(bool lensfunInstalled READ lensfunInstalled NOTIFY stateChanged)
     // The installed database is older than the one this IPR offers.
     Q_PROPERTY(bool lensfunOutdated READ lensfunOutdated NOTIFY stateChanged)
+    // The database the Windows installer put beside IPR: only the brands chosen there (#89).
+    Q_PROPERTY(bool lensfunWithIpr READ lensfunWithIpr NOTIFY stateChanged)
     Q_PROPERTY(QString lensfunDate READ lensfunDate CONSTANT)
     Q_PROPERTY(double lensfunMegabytes READ lensfunMegabytes CONSTANT)
     Q_PROPERTY(QString lensfunNotice READ lensfunNotice CONSTANT)
@@ -53,6 +55,7 @@ public:
     bool adobeInstalled() const { return m_adobe; }
     bool lensfunInstalled() const { return !m_lensfun.isEmpty(); }
     bool lensfunOutdated() const { return lensfunInstalled() && m_lensfun != m_setup.lensfun.commit; }
+    bool lensfunWithIpr() const { return m_lensfunWithIpr; }
     QString lensfunDate() const { return m_setup.lensfun.date; }
     double lensfunMegabytes() const { return double(m_setup.lensfun.bytes) / 1e6; }
     QString lensfunNotice() const;
@@ -89,6 +92,7 @@ private:
     std::unique_ptr<QProcess> m_installer;
     bool m_adobe = false;
     QString m_lensfun;                 // the installed commit
+    bool m_lensfunWithIpr = false;
     QString m_task, m_message;
     double m_progress = 0;
 };

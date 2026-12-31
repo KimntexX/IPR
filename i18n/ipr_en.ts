@@ -32,10 +32,6 @@
         <translation>Lensfun lens database</translation>
     </message>
     <message>
-        <source>CC BY-SA 3.0, téléchargée à la demande</source>
-        <translation>CC BY-SA 3.0, downloaded on request</translation>
-    </message>
-    <message>
         <source>À propos d’IPR</source>
         <translation>About IPR</translation>
     </message>
@@ -78,6 +74,18 @@ IPR is free software: you can redistribute it and modify it under the terms of t
     <message>
         <source>Code source</source>
         <translation>Source Code</translation>
+    </message>
+    <message>
+        <source>CC BY-SA 3.0, choisie à l’installation ou téléchargée à la demande</source>
+        <translation>CC BY-SA 3.0, chosen at installation or downloaded on demand</translation>
+    </message>
+    <message>
+        <source>Qt Installer Framework (outil des composants et mises à jour, Windows)</source>
+        <translation>Qt Installer Framework (components and updates tool, Windows)</translation>
+    </message>
+    <message>
+        <source>GPL-3.0 avec l’exception de The Qt Company</source>
+        <translation>GPL-3.0 with The Qt Company exception</translation>
     </message>
     <message>
         <source>Ouvre le dépôt des sources d’IPR dans le navigateur.</source>
@@ -3424,6 +3432,17 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
     </message>
 </context>
 <context>
+    <name>InstalledComponents</name>
+    <message>
+        <source>Il est livré avec l’installateur Windows d’IPR.</source>
+        <translation>It comes with the IPR Windows installer.</translation>
+    </message>
+    <message>
+        <source>Ajoutez-le avec Aide &gt; Composants et mises à jour.</source>
+        <translation>Add it with Help &gt; Components and updates.</translation>
+    </message>
+</context>
+<context>
     <name>InterfacePaletteSelector</name>
     <message>
         <source>Bordeaux</source>
@@ -3523,6 +3542,22 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
     <message>
         <source>Ajuste la taille du texte dans le panneau Informations.</source>
         <translation>Adjusts the text size in the Info panel.</translation>
+    </message>
+    <message>
+        <source>Mises à jour</source>
+        <translation>Updates</translation>
+    </message>
+    <message>
+        <source>Au démarrage, une fois par jour, IPR lit sur son site le numéro de la dernière version et vous prévient s’il en existe une plus récente.</source>
+        <translation>At startup, once a day, IPR reads the number of the latest version on its site and tells you if a newer one exists.</translation>
+    </message>
+    <message>
+        <source>Rechercher les mises à jour au démarrage</source>
+        <translation>Check for updates at startup</translation>
+    </message>
+    <message>
+        <source>Seul un fichier public du site d’IPR est lu : rien sur vous, vos photos ou votre ordinateur n’est envoyé.</source>
+        <translation>Only a public file on the IPR site is read: nothing about you, your photos or your computer is sent.</translation>
     </message>
 </context>
 <context>
@@ -3726,6 +3761,14 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
     <message>
         <source>Prise en main</source>
         <translation>Getting Started</translation>
+    </message>
+    <message>
+        <source>Rechercher les mises à jour…</source>
+        <translation>Check for Updates…</translation>
+    </message>
+    <message>
+        <source>Composants et mises à jour…</source>
+        <translation>Components and Updates…</translation>
     </message>
     <message>
         <source>Largeur du panneau Informations</source>
@@ -4483,6 +4526,13 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
     </message>
 </context>
 <context>
+    <name>NeuralDevelopment</name>
+    <message>
+        <source>Le modèle de débruitage n’est pas installé.</source>
+        <translation>The denoising model is not installed.</translation>
+    </message>
+</context>
+<context>
     <name>NoiseLaw</name>
     <message>
         <source>IPR n’a pas pu établir une loi de bruit pour cette photo. Utilisez les réglages classiques.</source>
@@ -5047,6 +5097,10 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
         <translation>Installed. A later version is available (%1).</translation>
     </message>
     <message>
+        <source>Installée avec IPR, pour les marques choisies à l’installation (version du %1).</source>
+        <translation>Installed with IPR, for the brands chosen at installation (version of %1).</translation>
+    </message>
+    <message>
         <source>Installée (version du %1).</source>
         <translation>Installed (version of %1).</translation>
     </message>
@@ -5061,6 +5115,10 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
     <message>
         <source>Mettre à jour Lensfun</source>
         <translation>Update Lensfun</translation>
+    </message>
+    <message>
+        <source>Télécharger toute la base Lensfun</source>
+        <translation>Download the whole Lensfun database</translation>
     </message>
     <message>
         <source>Télécharger et installer Lensfun</source>
@@ -7235,6 +7293,104 @@ Profile exposure compensation: %1 EV, effective baseline %2 EV.
     <message>
         <source>Réinitialiser les 4 courbes</source>
         <translation>Reset All Four Curves</translation>
+    </message>
+</context>
+<context>
+    <name>UpdateDialog</name>
+    <message>
+        <source>Rechercher les mises à jour ?</source>
+        <translation>Check for updates?</translation>
+    </message>
+    <message>
+        <source>Une nouvelle version d’IPR est disponible</source>
+        <translation>A new version of IPR is available</translation>
+    </message>
+    <message>
+        <source>Installer les profils d’Adobe ?</source>
+        <translation>Install the Adobe profiles?</translation>
+    </message>
+    <message>
+        <source>Mises à jour</source>
+        <translation>Updates</translation>
+    </message>
+    <message>
+        <source>Au démarrage, une fois par jour, IPR peut lire sur son site le numéro de la dernière version et vous prévenir s’il en existe une plus récente. Seul ce fichier public est lu : rien sur vous, vos photos ou votre ordinateur n’est envoyé. Vous pourrez changer d’avis dans Préférences &gt; Interface.</source>
+        <translation>At startup, once a day, IPR can read the number of the latest version on its site and tell you if a newer one exists. Only this public file is read: nothing about you, your photos or your computer is sent. You can change your mind in Preferences &gt; Interface.</translation>
+    </message>
+    <message>
+        <source>IPR %1 est disponible ; vous utilisez la version %2.</source>
+        <translation>IPR %1 is available; you are using version %2.</translation>
+    </message>
+    <message>
+        <source>La mise à jour s’ouvre dans l’outil des composants et mises à jour ; IPR se ferme pour lui laisser remplacer ses fichiers.</source>
+        <translation>The update opens in the components and updates tool; IPR closes to let it replace its files.</translation>
+    </message>
+    <message>
+        <source>La page de téléchargement s’ouvre dans le navigateur.</source>
+        <translation>The download page opens in the browser.</translation>
+    </message>
+    <message>
+        <source>Vous avez choisi les profils d’Adobe à l’installation. Ils viennent avec Adobe DNG Converter, qu’Adobe seul peut distribuer : son installateur s’ouvre dans sa propre fenêtre, où vous lisez et acceptez les conditions d’Adobe.</source>
+        <translation>You chose the Adobe profiles at installation. They come with Adobe DNG Converter, which only Adobe may distribute: its installer opens in its own window, where you read and accept Adobe’s terms.</translation>
+    </message>
+    <message>
+        <source>IPR recherche la dernière version…</source>
+        <translation>IPR is looking for the latest version…</translation>
+    </message>
+    <message>
+        <source>Nouveautés</source>
+        <translation>What’s New</translation>
+    </message>
+    <message>
+        <source>Ouvre la liste des changements de cette version dans le navigateur.</source>
+        <translation>Opens the list of changes in this version in the browser.</translation>
+    </message>
+    <message>
+        <source>Non</source>
+        <translation>No</translation>
+    </message>
+    <message>
+        <source>Fermer</source>
+        <translation>Close</translation>
+    </message>
+    <message>
+        <source>Plus tard</source>
+        <translation>Later</translation>
+    </message>
+    <message>
+        <source>Oui</source>
+        <translation>Yes</translation>
+    </message>
+    <message>
+        <source>Installer</source>
+        <translation>Install</translation>
+    </message>
+    <message>
+        <source>Mettre à jour</source>
+        <translation>Update</translation>
+    </message>
+    <message>
+        <source>Télécharger</source>
+        <translation>Download</translation>
+    </message>
+</context>
+<context>
+    <name>UpdateService</name>
+    <message>
+        <source>IPR %1 est disponible ; vous utilisez la version %2.</source>
+        <translation>IPR %1 is available; you are using version %2.</translation>
+    </message>
+    <message>
+        <source>IPR est à jour (version %1).</source>
+        <translation>IPR is up to date (version %1).</translation>
+    </message>
+    <message>
+        <source>IPR n’a pas pu vérifier les mises à jour. Vérifiez la connexion à Internet, puis réessayez.</source>
+        <translation>IPR could not check for updates. Check the Internet connection, then try again.</translation>
+    </message>
+    <message>
+        <source>IPR n’a pas pu ouvrir l’outil des composants et mises à jour. Lancez-le depuis le menu Démarrer : « IPR - composants et mises à jour ».</source>
+        <translation>IPR could not open the components and updates tool. Start it from the Start menu: “IPR components and updates”.</translation>
     </message>
 </context>
 </TS>
