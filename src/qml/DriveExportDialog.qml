@@ -5,7 +5,7 @@ import QtQuick.Layouts
 
 // Sending finished photos to a connected drive: folders on the left, chosen with one click
 // anywhere on their card; the photos on the right, shown for checking only.
-Basic.Dialog {
+StandardDialog {
     id: root
     required property var destinations
     // The editor, for the thumbnails; without it the photos show their file type.
@@ -19,13 +19,13 @@ Basic.Dialog {
     // Colours follow the interface palette the user chose. The selection is inverted (light on a
     // dark palette, dark on a light one) so that it stands out from any panel colour; unselected
     // cards keep a border of at least 3:1 against the panel (checked by the QML test).
-    readonly property color ink: palette.windowText
-    readonly property bool lightPalette: palette.window.hslLightness > 0.55
-    readonly property color cardBackground: Qt.tint(palette.window, Qt.rgba(ink.r, ink.g, ink.b, 0.06))
-    readonly property color cardBorder: Qt.tint(palette.window, Qt.rgba(ink.r, ink.g, ink.b, 0.55))
+    readonly property color ink: preferences.theme.text
+    readonly property bool lightPalette: preferences.theme.panel.hslLightness > 0.55
+    readonly property color cardBackground: Qt.tint(preferences.theme.panel, Qt.rgba(ink.r, ink.g, ink.b, 0.06))
+    readonly property color cardBorder: Qt.tint(preferences.theme.panel, Qt.rgba(ink.r, ink.g, ink.b, 0.55))
     readonly property color selectedBackground: lightPalette ? "#24508f" : "#b7d1ff"
     readonly property color selectedText: lightPalette ? "#ffffff" : "#0d2142"
-    readonly property color quietText: Qt.tint(palette.window, Qt.rgba(ink.r, ink.g, ink.b, 0.78))
+    readonly property color quietText: Qt.tint(preferences.theme.panel, Qt.rgba(ink.r, ink.g, ink.b, 0.78))
 
     function thumbnailFor(photo) {
         if (!editor) return ""
@@ -39,25 +39,21 @@ Basic.Dialog {
     }
 
     title: qsTr("Envoyer des photos")
-    modal: true
-    padding: 24
-    topPadding: 12
     closePolicy: inProgress ? Popup.NoAutoClose : Popup.CloseOnEscape
-    background: Rectangle { color: root.palette.window; border.color: root.cardBorder; radius: 10 }
 
     header: RowLayout {
         spacing: 16
         Label {
             Layout.fillWidth: true
-            Layout.leftMargin: 24
-            Layout.topMargin: 20
+            Layout.leftMargin: root.margin
+            Layout.topMargin: root.margin
             text: root.title
-            font.pixelSize: 24
+            font.pointSize: root.titleSize
             font.bold: true
             color: root.ink
         }
         Label {
-            Layout.topMargin: 20
+            Layout.topMargin: root.margin
             visible: root.picking
             text: qsTr("Drive")
             font.bold: true
@@ -67,8 +63,8 @@ Basic.Dialog {
             id: drivePicker
             objectName: "drivePicker"
             visible: root.picking
-            Layout.topMargin: 20
-            Layout.rightMargin: 24
+            Layout.topMargin: root.margin
+            Layout.rightMargin: root.margin
             Layout.preferredWidth: 360
             Layout.preferredHeight: 40
             model: root.destinations ? root.destinations.accounts : []
@@ -312,7 +308,7 @@ Basic.Dialog {
                                 width: parent.width
                                 height: 112
                                 radius: 4
-                                color: Qt.darker(root.palette.window, root.lightPalette ? 1.08 : 1.35)
+                                color: Qt.darker(root.preferences.theme.panel, root.lightPalette ? 1.08 : 1.35)
                                 Image {
                                     id: thumbnail
                                     anchors.fill: parent
@@ -420,49 +416,53 @@ Basic.Dialog {
             Layout.fillHeight: true
             visible: !root.picking && !(root.finished && root.destinations.failures.length > 0)
         }
-        RowLayout {
-            Layout.fillWidth: true
-            spacing: 12
-            Label {
-                objectName: "driveSendSummary"
-                Layout.fillWidth: true
-                visible: root.picking
-                text: root.selectedCount > 0
-                      ? qsTr("%n photo(s)", "", root.photos.length) + "  →  " + qsTr("%n dossier(s)", "", root.selectedCount)
-                      : qsTr("Choisissez au moins un dossier.")
-                textFormat: Text.PlainText
-                color: root.ink
-                font.pixelSize: 15
-                elide: Text.ElideRight
-            }
-            Item { Layout.fillWidth: true; visible: !root.picking }
-            PreferenceButton {
-                Layout.minimumWidth: 110
-                Layout.preferredHeight: 42
-                palette.buttonText: root.ink
-                text: root.inProgress ? qsTr("Arrêter l’envoi") : qsTr("Fermer")
-                enabled: !root.inProgress || !root.destinations.cancelling
-                onClicked: {
-                    if (root.inProgress) root.destinations.cancel()
-                    else root.close()
-                }
-                HelpTip { text: qsTr("Arrête les envois restants ou ferme le bilan.") }
-            }
-            PreferenceButton {
-                objectName: "driveSendButton"
-                Layout.minimumWidth: 140
-                Layout.preferredHeight: 42
-                palette.button: root.selectedBackground
-                palette.buttonText: root.selectedText
-                palette.mid: root.selectedBackground
-                font.bold: true
-                text: qsTr("Envoyer")
-                visible: root.picking
-                enabled: Boolean(root.destinations && !root.destinations.loading
-                                 && root.selectedCount > 0 && root.destinations.total > 0)
-                onClicked: root.destinations.sendSelected()
-                HelpTip { text: qsTr("Envoie les JPEG dans tous les dossiers cochés.") }
-            }
-        }
     }
+
+    // The summary of the sending on the left, the buttons on the right.
+    leadingButtons: [
+        Label {
+            objectName: "driveSendSummary"
+            visible: root.picking
+            text: root.selectedCount > 0
+                  ? qsTr("%n photo(s)", "", root.photos.length) + "  →  " + qsTr("%n dossier(s)", "", root.selectedCount)
+                  : qsTr("Choisissez au moins un dossier.")
+            textFormat: Text.PlainText
+            color: root.ink
+            font.pixelSize: 15
+            // As high as the buttons, its text centred on them; elided when the window is narrow.
+            width: Math.min(implicitWidth, parent ? parent.width : implicitWidth)
+            height: 42
+            verticalAlignment: Text.AlignVCenter
+            elide: Text.ElideRight
+        }
+    ]
+    buttons: [
+        PreferenceButton {
+            Layout.minimumWidth: 110
+            Layout.preferredHeight: 42
+            palette.buttonText: root.ink
+            text: root.inProgress ? qsTr("Arrêter l’envoi") : qsTr("Fermer")
+            enabled: !root.inProgress || !root.destinations.cancelling
+            onClicked: {
+                if (root.inProgress) root.destinations.cancel()
+                else root.close()
+            }
+            HelpTip { text: qsTr("Arrête les envois restants ou ferme le bilan.") }
+        },
+        PreferenceButton {
+            objectName: "driveSendButton"
+            Layout.minimumWidth: 140
+            Layout.preferredHeight: 42
+            palette.button: root.selectedBackground
+            palette.buttonText: root.selectedText
+            palette.mid: root.selectedBackground
+            font.bold: true
+            text: qsTr("Envoyer")
+            visible: root.picking
+            enabled: Boolean(root.destinations && !root.destinations.loading
+                             && root.selectedCount > 0 && root.destinations.total > 0)
+            onClicked: root.destinations.sendSelected()
+            HelpTip { text: qsTr("Envoie les JPEG dans tous les dossiers cochés.") }
+        }
+    ]
 }

@@ -524,7 +524,7 @@ int main(int argc, char **argv)
                "native destination acceptance must show accurate review without writing a file")) return 1;
     settleLayout();
     auto *confirmButton = review->findChild<QQuickItem *>("confirmExportButton");
-    auto *cancelButton = review->findChild<QQuickItem *>("cancelConfirmationButton");
+    auto *cancelButton = review->findChild<QQuickItem *>("cancelExportButton");
     if (!check(confirmButton && cancelButton &&
                std::abs(confirmButton->y() - cancelButton->y()) < 0.5 &&
                confirmButton->height() == cancelButton->height() &&

@@ -1,16 +1,19 @@
 import QtQuick
 import QtQuick.Controls
-import QtQuick.Controls.Basic as Basic
 import QtQuick.Layouts
 
-Basic.Dialog {
+StandardDialog {
     id: root
     required property var destinations
     title: qsTr("Drives")
-    modal: true
-    padding: 14
-    standardButtons: Dialog.Close
-    background: Rectangle { color: root.palette.window; border.color: root.palette.mid; radius: 6 }
+    buttons: [
+        PreferenceButton {
+            objectName: "closeDrivesButton"
+            Layout.preferredWidth: 90
+            text: qsTr("Fermer")
+            onClicked: root.close()
+        }
+    ]
 
     readonly property int driveCount: destinations ? destinations.accounts.length : 0
     // The form to connect a drive: asked for, or the only thing to do while none is connected.

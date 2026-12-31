@@ -740,9 +740,8 @@ ApplicationWindow {
         id: exportAccountsDialog
         objectName: "exportAccountsDialog"
         destinations: root.destinations
-        anchors.centerIn: Overlay.overlay
+        preferences: uiPreferences
         width: Math.min(root.width - 40, 650)
-        palette: root.palette
     }
 
     CarouselWindow {
@@ -759,10 +758,9 @@ ApplicationWindow {
         objectName: "driveExportDialog"
         destinations: root.destinations
         editor: imageEditor
-        anchors.centerIn: Overlay.overlay
+        preferences: uiPreferences
         width: Math.min(root.width - 64, 1240)
         height: Math.min(root.height - 48, 780)
-        palette: root.palette
     }
 
     PreferencesDialog {
@@ -825,44 +823,37 @@ ApplicationWindow {
         onAccepted: imageEditor.openImage(selectedFile)
     }
 
-    Basic.Dialog {
+    StandardDialog {
         id: resetDialog
         objectName: "resetAdjustmentsDialog"
         property string imageKey: ""
-        anchors.centerIn: Overlay.overlay
-        width: Math.min(root.width - 40, 470)
-        modal: true
-        palette: root.palette
+        readonly property bool resettable: imageEditor.hasImage && !imageEditor.busy && imageKey === canvas.imageKey
+        preferences: uiPreferences
         title: qsTr("Réinitialiser les retouches ?")
-        padding: 14
-        background: Rectangle { color: root.palette.window; border.color: root.palette.mid; radius: 6 }
-        header: Label {
-            text: resetDialog.title
-            padding: 14
-            font.bold: true
-            font.pixelSize: 16
-            color: root.palette.text
-            wrapMode: Text.WordWrap
-            lineHeight: 1.5
-        }
-        standardButtons: Dialog.NoButton
+        text: qsTr("Les retouches de l’image ouverte seront remises à leur référence. Le fichier source, la notation et les choix de profil/calibration sont conservés. Annuler, ou l’historique, les rétablit.")
         function confirm() {
-            if (!imageEditor.hasImage || imageEditor.busy || imageKey !== canvas.imageKey) return
+            if (!resettable) return
             imageEditor.resetAdjustments()
             close()
         }
-        contentItem: Label {
-            text: qsTr("Les retouches de l’image ouverte seront remises à leur référence. Le fichier source, la notation et les choix de profil/calibration sont conservés. Annuler, ou l’historique, les rétablit.")
-            color: uiPreferences.theme.text
-            wrapMode: Text.WordWrap
-            lineHeight: 1.5
-        }
-        footer: ConfirmationFooter {
-            confirmObjectName: "confirmResetAdjustmentsButton"
-            confirmText: qsTr("Réinitialiser")
-            confirmEnabled: imageEditor.hasImage && !imageEditor.busy && resetDialog.imageKey === canvas.imageKey
-            onCancelled: resetDialog.close()
-            onConfirmed: resetDialog.confirm()
-        }
+        buttons: [
+            PreferenceButton {
+                HelpTip { text: qsTr("Ferme la confirmation et garde les retouches.") }
+                objectName: "cancelResetAdjustmentsButton"
+                Layout.minimumWidth: 100
+                Layout.preferredHeight: 36
+                text: qsTr("Annuler")
+                onClicked: resetDialog.close()
+            },
+            PreferenceButton {
+                HelpTip { text: qsTr("Remet les retouches de l’image ouverte à leur référence.") }
+                objectName: "confirmResetAdjustmentsButton"
+                Layout.minimumWidth: 100
+                Layout.preferredHeight: 36
+                text: qsTr("Réinitialiser")
+                enabled: resetDialog.resettable
+                onClicked: resetDialog.confirm()
+            }
+        ]
     }
 }
