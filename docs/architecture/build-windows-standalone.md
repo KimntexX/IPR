@@ -125,9 +125,16 @@ python scripts/windows_installer.py --stage 'dist/.staging/IPR-<libelle>-windows
 Le libellé doit correspondre au manifeste. Ce script ne transforme pas
 un dossier de build ou un paquet system en standalone. `--lensfun` réutilise des
 fichiers déjà téléchargés (ils sont contrôlés de la même façon) ; `--repository`
-écrit aussi le dépôt de composants (`repogen`), à publier à l'adresse de
-`components.json` pour que l'outil de maintenance trouve les mises à jour.
-La publication de ce dépôt n'est pas encore raccordée à la release.
+copie aussi le dépôt de composants (`repogen`) dans un dossier, et
+`--repository-url` fait lire à un installateur d'essai ce dépôt plutôt que celui
+de `components.json`.
+
+Chaque construction livrée écrit à côté du setup
+`IPR-<version>-windows-x64-repository.zip`, avec son SHA-256 ; la release le
+publie avec les autres paquets. Le site ipr.drive-photo.fr le télécharge quand
+la version stable change, le contrôle par l'empreinte de GitHub et le sert sous
+`/repository/windows-x64/`, l'adresse de `components.json` lue par l'outil de
+maintenance. Un téléchargement manqué laisse le dépôt précédent en service.
 
 ## CI et limites de validation
 

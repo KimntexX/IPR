@@ -176,12 +176,21 @@ class ReleaseTests(unittest.TestCase):
                 stream.writestr('IPR/package-manifest.json', json.dumps(package))
             installer = directory / 'IPR-setup.exe'
             installer.write_bytes(b'installer')
-            for file in (archive, installer):
+            repository = directory / 'IPR-repository.zip'
+            with zipfile.ZipFile(repository, 'w') as stream:
+                stream.writestr('Updates.xml', '<Updates/>')
+            for file in (archive, installer, repository):
                 file.with_name(file.name + '.sha256').write_text(release.digest(file) + '  ' + file.name + '\n', encoding='ascii')
             state = dict(BUILD_TESTING='OFF', IPR_BUILD_TOOLS='OFF', IPR_DEPLOY_MODE='standalone', IPR_RELEASE_LABEL=PLAN['version'])
             with patch.object(release, 'validate_plan'), patch.object(policy, 'git', side_effect=lambda *args: DEV if args[0] == 'rev-parse' else ''), patch.object(release, 'cache', return_value=state):
                 record = release.inventory(PLAN, plan_path, directory, Path(temporary), 'windows-2022', 'standalone')
-                self.assertEqual(len(record['files']), 4)
+                self.assertEqual(len(record['files']), 6)
+                # The installer comes with its component repository, never alone.
+                moved = Path(temporary) / repository.name
+                repository.rename(moved)
+                with self.assertRaises(ValueError):
+                    release.inventory(PLAN, plan_path, directory, Path(temporary), 'windows-2022', 'standalone')
+                moved.rename(repository)
                 with patch.object(release, 'cache', return_value=dict(state, BUILD_TESTING='ON')), self.assertRaises(ValueError):
                     release.inventory(PLAN, plan_path, directory, Path(temporary), 'windows-2022', 'standalone')
                 installer.write_bytes(b'changed')

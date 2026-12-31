@@ -6,9 +6,12 @@ from pathlib import Path
 import tempfile
 import sys
 import unittest
+import zipfile
 from unittest.mock import MagicMock, patch
 
 ROOT = Path(__file__).resolve().parents[1]
+# The builder imports its neighbours (ci, delivery_policy) as the scripts folder's own modules.
+sys.path.insert(0, str(ROOT / 'scripts'))
 spec = importlib.util.spec_from_file_location('windows_installer', ROOT / 'scripts/windows_installer.py')
 installer = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(installer)
@@ -340,6 +343,21 @@ class WindowsInstallerTests(unittest.TestCase):
             # A trial build reads its own repository, not the published one.
             self.assertIn('<Url>file:///C:/trial</Url>', configs[0])
             self.assertEqual(list(output.iterdir()), [])
+            # A delivered build also writes the repository archive the site serves, beside the installer.
+            with (patch.object(installer, 'find_ifw', return_value=Path('ifw')),
+                  patch.object(installer, 'find_lrelease', return_value=Path('lrelease.exe')),
+                  patch.object(installer, 'lensfun_release', return_value=release),
+                  patch.object(installer.subprocess, 'run', side_effect=tools_fake),
+                  patch.dict(os.environ, {'GITHUB_ACTIONS': ''})):
+                built = installer.build_installer(stage, output, '0.1.20-alpha', lensfun=lensfun)
+                with self.assertRaises(FileExistsError):
+                    installer.build_installer(stage, output, '0.1.20-alpha', lensfun=lensfun)
+            archive = output / 'IPR-0.1.20-alpha-windows-x64-repository.zip'
+            self.assertEqual(built, output / 'IPR-0.1.20-alpha-windows-x64-setup.exe')
+            with zipfile.ZipFile(archive) as stream:
+                self.assertEqual(stream.namelist(), ['Updates.xml'])
+            for path in (built, archive):
+                self.assertTrue(path.with_name(path.name + '.sha256').is_file(), path.name)
 
 
 DENOISE = json.loads((ROOT / 'packaging/neural-model.json').read_text(encoding='utf8'))['model_id']

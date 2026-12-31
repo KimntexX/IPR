@@ -20,6 +20,7 @@ import tempfile
 import time
 import urllib.request
 import uuid
+import zipfile
 from xml.sax.saxutils import escape, quoteattr
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -623,7 +624,10 @@ def build_installer(stage, output, label, ifw=None, verify_only=False, exercise_
     tools = find_ifw(ifw)
     name = 'IPR-' + label + '-windows-x64-setup'
     artifact = output / (name + '.exe')
-    if artifact.exists() or artifact.with_suffix('.exe.sha256').exists():
+    # The component repository, published with the release for the site to serve (#89).
+    archive = output / ('IPR-' + label + '-windows-x64-repository.zip')
+    if any(path.exists() for path in (artifact, artifact.with_name(artifact.name + '.sha256'),
+                                      archive, archive.with_name(archive.name + '.sha256'))):
         raise FileExistsError('Installer output already exists')
     if repository and Path(repository).exists():
         raise FileExistsError('Repository output already exists')
@@ -657,6 +661,11 @@ def build_installer(stage, output, label, ifw=None, verify_only=False, exercise_
                 shutil.copyfileobj(source, destination)
             from ci import write_checksum
             write_checksum(artifact)
+            with zipfile.ZipFile(archive, 'x', zipfile.ZIP_DEFLATED) as stream:
+                for path in sorted(built_repository.rglob('*')):
+                    if path.is_file():
+                        stream.write(path, path.relative_to(built_repository).as_posix())
+            write_checksum(archive)
             if repository:
                 shutil.copytree(built_repository, repository)
     return None if verify_only else artifact

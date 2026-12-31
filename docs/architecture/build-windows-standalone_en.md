@@ -1,4 +1,4 @@
-<!-- translation-source: docs/architecture/build-windows-standalone.md; sha256: d9aa0f830e20f2920e1f4ec026fd3588597dc6bb939137c606e70e97002f878d -->
+<!-- translation-source: docs/architecture/build-windows-standalone.md; sha256: 66f96ed91721537508b83f41b798436079e16b4b3facb2e0c930f2f48e90007d -->
 *[Français](build-windows-standalone.md) | [English](build-windows-standalone_en.md)*
 
 # IPR — Windows x64 distributions
@@ -124,10 +124,16 @@ python scripts/windows_installer.py --stage 'dist/.staging/IPR-<label>-windows-x
 
 The label must match the manifest. This script does not turn a build directory
 or a system package into a standalone package. `--lensfun` reuses files already
-downloaded (they are checked the same way); `--repository` also writes the
-component repository (`repogen`), to publish at the address in `components.json`
-so that the maintenance tool finds updates. Publishing this repository is not
-yet wired into the release.
+downloaded (they are checked the same way); `--repository` also copies the
+component repository (`repogen`) to a folder, and `--repository-url` makes a
+trial installer read that repository instead of the one in `components.json`.
+
+Every delivered build writes `IPR-<version>-windows-x64-repository.zip` beside
+the setup, with its SHA-256; the release publishes it with the other packages.
+The ipr.drive-photo.fr site downloads it when the stable version changes, checks
+it against GitHub's digest and serves it under `/repository/windows-x64/`, the
+address in `components.json` that the maintenance tool reads. A missed download
+leaves the previous repository in service.
 
 ## CI and validation limits
 
