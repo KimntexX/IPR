@@ -1108,6 +1108,25 @@ int main(int argc, char **argv)
                        openLog->property("folder").toString() == applicationInfo.logFolder().toString(),
                        "the Help menu opens the log folder")) return 1;
         }
+        // StandardDialog keeps the buttons inside its margin, away from the frame's edges.
+        {
+            QObject *update = root->findChild<QObject *>(QStringLiteral("updateDialog"));
+            auto *later = root->findChild<QQuickItem *>(QStringLiteral("updateLaterButton"));
+            if (!check(update && later, "the update dialog and its button")) return 1;
+            QMetaObject::invokeMethod(update, "show", Q_ARG(QVariant, QStringLiteral("result")));
+            if (!check(until([&] { return update->property("opened").toBool(); }, 2000), "the update dialog opens"))
+                return 1;
+            auto *frame = update->property("background").value<QQuickItem *>();
+            const int margin = update->property("margin").toInt();
+            const QRectF button = frame ? later->mapRectToItem(frame, QRectF(0, 0, later->width(), later->height()))
+                                        : QRectF();
+            if (!check(frame && margin >= 16 && later->isVisible() &&
+                           button.bottom() <= frame->height() - margin + 0.5 &&
+                           button.right() <= frame->width() - margin + 0.5,
+                       "a dialog's buttons keep the margin from the bottom and right edges")) return 1;
+            QMetaObject::invokeMethod(update, "close");
+            if (!check(until([&] { return !update->property("visible").toBool(); }, 2000), "it closes")) return 1;
+        }
         // About IPR: the version and the licence, the sources and the licence texts.
         QMetaObject::invokeMethod(root->findChild<QObject *>("aboutAction"), "trigger");
         QCoreApplication::processEvents();

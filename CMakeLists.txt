@@ -342,6 +342,7 @@ set(IPR_QML_FILES
     src/qml/ApplicationActions.qml
     src/qml/AboutDialog.qml
     src/qml/UpdateDialog.qml
+    src/qml/StandardDialog.qml
     src/qml/LicencesDialog.qml
     src/qml/AiActivityPopup.qml
     src/qml/HelpTip.qml
