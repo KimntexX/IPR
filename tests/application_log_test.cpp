@@ -153,7 +153,9 @@ void testInstalledHandler()
         log.install();
         check(log.open(QStringLiteral("handler")), "the log opens once installed");
         qWarning("routed %d", 1);
-        qCInfo(QLoggingCategory("ipr.test")) << "with category";
+        // A named category: qCInfo keeps a pointer to it for the whole statement.
+        const QLoggingCategory category("ipr.test");
+        qCInfo(category) << "with category";
         // Many threads at once: every line arrives whole.
         std::vector<std::unique_ptr<QThread>> threads;
         for (int t = 0; t < 8; ++t) {
