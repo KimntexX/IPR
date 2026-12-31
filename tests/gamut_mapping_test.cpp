@@ -1,5 +1,6 @@
 #include "GamutMapping.h"
 #include "WorkingColorSpace.h"
+#include "patience.h"
 
 #include <QElapsedTimer>
 
@@ -219,7 +220,8 @@ void testSpeed()
         sum += gamut.map(c)[0];
     const double perMegapixel = double(clock.nsecsElapsed()) / 1e6 / (double(colours.size()) / 1e6);
     std::cout << "gamut mapping: " << perMegapixel << " ms per megapixel on one thread (" << sum << ")\n";
-    check(perMegapixel < 2000.0, "the mapping stays affordable");
+    // The sanitizers slow everything several times: their bound says the mapping ends, not how fast.
+    check(perMegapixel < 2000.0 * Patience, "the mapping stays affordable");
 }
 
 } // namespace
