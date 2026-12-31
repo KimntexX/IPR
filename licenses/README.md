@@ -33,6 +33,8 @@ now leaves them out (`cmake/Deployment.cmake`).
 | Model `ipr-neural-denoise-final-beta1-step150000` | Neural denoising | IPR's own model, trained on Canon RAW photographs of the project's author; distributed under IPR's licence | `IPR-AGPL-3.0.txt` |
 | Model `sam21-tiny-ipr-2718-step8192` | Click selection (B6) | SAM 2.1 tiny weights by Meta under Apache-2.0, fine-tuned by IPR on the author's photographs | `Apache-2.0.txt` |
 | IPR camera styles (`profiles/dcp/* IPR *.dcp`: Neutral, Standard, Vivid of the EOS 60D and R6 Mark III) | Camera rendering without third-party profiles | IPR's own data, built by `scripts/build_ipr_profiles.py` without Adobe data; IPR's licence | `IPR-AGPL-3.0.txt` |
+| Lensfun lens database, pinned in `config/lensfun-database.json` (Windows installer, the brands the user chooses) | Lens corrections | CC BY-SA 3.0 | shown on the installer's licence page; credited in the preferences |
+| Qt Installer Framework 4.7 (Windows installer only): `maintenancetool.exe` | Adds, removes and updates the components (#89) | GPL-3.0 with The Qt Company GPL Exception 1.0 | `Qt-Installer-Framework.txt` with `GPL-3.0.txt` |
 
 Not shipped, and so without a notice in the package:
 
@@ -42,9 +44,10 @@ Not shipped, and so without a notice in the package:
 
 - **Adobe profiles** (DCP, LCP): read where Adobe software installed them on
   the user's machine, never copied into a package (`assert_public` in
-  `scripts/ci.py` refuses them).
-- **Lensfun lens database**: downloaded at the user's request, CC BY-SA 3.0,
-  credited in the preferences.
+  `scripts/ci.py` refuses them). The Windows installer's "Adobe" choice only
+  makes IPR offer Adobe DNG Converter, installed by Adobe's own installer.
+- **Lensfun lens database** in the ZIP and the Linux packages: downloaded at the
+  user's request, CC BY-SA 3.0, credited in the preferences.
 - **OpenCV**: an engine dependency until `v0.7.122-beta`; only some separate
   Python research tools still use it.
 - **Adobe DNG SDK**: never integrated. Its agreement is kept here

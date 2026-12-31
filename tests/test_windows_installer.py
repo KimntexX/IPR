@@ -1,3 +1,4 @@
+import hashlib
 import importlib.util
 import json
 import os
@@ -138,7 +139,7 @@ class WindowsInstallerTests(unittest.TestCase):
     def test_install_smoke_never_runs_on_developer_pc(self):
         with patch.dict(installer.os.environ, {'GITHUB_ACTIONS': 'false'}):
             with self.assertRaises(RuntimeError):
-                installer.exercise_installer(Path('never-execute.exe'), Path('.'))
+                installer.exercise_installer(Path('never-execute.exe'), Path('repository'), Path('.'), [])
 
     def test_installed_preferences_not_in_inventory(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -147,7 +148,7 @@ class WindowsInstallerTests(unittest.TestCase):
             manifest = installer.installed_manifest(stage, '0.1.20-alpha')
             self.assertNotIn('bin/config/ipr-ui.ini', [p['path'] for p in manifest['files']])
             self.assertTrue((stage / 'bin/config/ipr-ui.ini').exists())
-            self.assertEqual(manifest['distribution'], 'windows-installer-per-user')
+            self.assertEqual(manifest['distribution'], 'windows-ifw-installer-per-user')
 
     def test_tampered_payload_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -193,26 +194,190 @@ class WindowsInstallerTests(unittest.TestCase):
         self.assertIn('--verify-package-only "${installer[@]}"', packaging)
         self.assertNotIn('dist/*-setup.exe', packaging)
 
-    def test_recipe_preserves_personal_files(self):
-        recipe = (ROOT / 'packaging/windows/ipr.iss').read_text(encoding='utf8')
-        self.assertIn('PrivilegesRequired=lowest', recipe)
-        self.assertIn('DefaultDirName={localappdata}\\Programs\\IPR', recipe)
-        self.assertIn('bin\\config\\ipr-ui.ini,package-manifest.json', recipe)
-        self.assertNotIn('[UninstallDelete]', recipe)
-        self.assertNotIn('[InstallDelete]', recipe)
+    def test_runner_gets_the_installer_framework(self):
+        action = (ROOT / '.github/actions/setup/action.yml').read_text(encoding='utf8')
+        self.assertIn('tools_ifw', action)
+        self.assertIn('IPR_IFW=', action)
+        self.assertNotIn('innosetup', action.lower())
+
+    def test_every_shipped_file_belongs_to_one_component(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            stage, lensfun = Path(tmp) / 'stage', Path(tmp) / 'lensfun'
+            files = payload(stage)
+            release = lenses(lensfun)
+            description = recorded(stage, files, release, lensfun)
+            components = installer.split_payload(stage, files, '1.2.3', lensfun, release, description)
+            owners = {}
+            for component in components:
+                for name in component.files:
+                    self.assertNotIn(name, owners, name)
+                    owners[name] = component.id
+            self.assertTrue(set(files) <= set(owners))
+            by_id = {c.id: c for c in components}
+            self.assertEqual(owners['bin/models/' + DENOISE + '.onnx'], 'ipr.ai.denoise')
+            self.assertEqual(owners['bin/models/' + SEGMENTATION + '-decoder.onnx'], 'ipr.ai.segmentation')
+            self.assertEqual(owners['bin/profiles/dcp/Canon EOS 60D IPR Neutral.dcp'], 'ipr.profiles.canon.ipr.eos60d')
+            self.assertEqual(owners['share/IPR/profiles/dcp/Canon EOS 60D IPR Neutral.dcp'],
+                             'ipr.profiles.canon.ipr.eos60d')
+            self.assertEqual(owners['bin/appIPR.exe'], 'ipr.app')
+            commit = release['commit']
+            self.assertEqual(owners[f'bin/lensfun/{commit}/slr-canon.xml'], 'ipr.profiles.canon.lensfun.slr')
+            self.assertEqual(owners[f'bin/lensfun/{commit}/generic.xml'], 'ipr.profiles.other.generic')
+            self.assertTrue(by_id['ipr.app'].forced and by_id['ipr.app'].version == '1.2.3')
+            self.assertTrue(by_id['ipr.ai.denoise'].default and by_id['ipr.profiles.canon.ipr.eos60d'].default)
+            self.assertFalse(by_id['ipr.profiles.canon.lensfun.slr'].default)
+            self.assertFalse(by_id['ipr.profiles.adobe'].default or by_id['ipr.profiles.adobe'].files)
+            self.assertFalse(by_id['ipr.ai'].leaf or by_id['ipr.profiles.canon'].leaf)
+            self.assertEqual(by_id['ipr.profiles.canon.lensfun.slr'].version, '2026.12.3')
+
+    def test_changed_model_needs_a_new_version(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            stage, lensfun = Path(tmp) / 'stage', Path(tmp) / 'lensfun'
+            files = payload(stage)
+            release = lenses(lensfun)
+            description = recorded(stage, files, release, lensfun)
+            (stage / 'bin/models' / (DENOISE + '.onnx')).write_bytes(b'retrained')
+            with self.assertRaisesRegex(ValueError, 'ipr.ai.denoise changed'):
+                installer.split_payload(stage, files, '1.2.3', lensfun, release, description)
+
+    def test_half_a_model_is_refused(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            stage, lensfun = Path(tmp) / 'stage', Path(tmp) / 'lensfun'
+            files = payload(stage)
+            files.remove('bin/models/' + SEGMENTATION + '-decoder.onnx')
+            release = lenses(lensfun)
+            with self.assertRaisesRegex(ValueError, 'only partly'):
+                installer.split_payload(stage, files, '1.2.3', lensfun, release, installer.describe())
+
+    def test_every_pinned_lensfun_file_has_a_place(self):
+        description = installer.describe()
+        places = {}
+        for item in installer.lensfun_release()['files']:
+            brand, leaf, names = installer.lensfun_place(item['name'], description)
+            self.assertNotIn((brand, leaf), places, item['name'])
+            places[brand, leaf] = item['name']
+            self.assertTrue(names['en'] and names['fr'])
+        self.assertEqual(places['om-system', 'mil'], 'om-system.xml')
+        self.assertEqual(installer.brand_names('konica-minolta', description)['en'], 'Konica Minolta')
+        with self.assertRaises(ValueError):
+            installer.lensfun_place('unknown.xml', description)
+
+    def test_package_description_is_localized_and_defaults_only_leaves(self):
+        group = installer.Component('ipr.ai', {'en': 'AI', 'fr': 'IA'}, {'en': 'Models & co', 'fr': 'Modèles'},
+                                    leaf=False)
+        text = installer.package_xml(group, '2026-12-31')
+        self.assertIn('<DisplayName xml:lang="fr">IA</DisplayName>', text)
+        self.assertIn('Models &amp; co', text)
+        self.assertNotIn('<Default>', text)
+        forced = installer.Component('ipr.app', {'en': 'IPR', 'fr': 'IPR'}, {'en': 'x', 'fr': 'x'}, version='1.2.3',
+                                     default=True, forced=True, script='installscript.qs',
+                                     licences=(('GNU AGPL 3.0', Path('IPR-AGPL-3.0.txt')),))
+        text = installer.package_xml(forced, '2026-12-31')
+        for part in ('<Default>true</Default>', '<ForcedInstallation>true</ForcedInstallation>',
+                     '<Script>installscript.qs</Script>', '<Translation>fr.qm</Translation>',
+                     '<License name="GNU AGPL 3.0" file="IPR-AGPL-3.0.txt"/>', '<Version>1.2.3</Version>'):
+            self.assertIn(part, text)
+
+    def test_config_installs_per_user_and_points_at_the_repository(self):
+        text = installer.config_xml('1.2.3', installer.describe())
+        self.assertIn('<TargetDir>@HomeDir@/AppData/Local/Programs/IPR</TargetDir>', text)
+        self.assertIn('<Version>1.2.3</Version>', text)
+        self.assertIn('<Url>https://', text)
+        self.assertIn('<MaintenanceToolName>maintenancetool</MaintenanceToolName>', text)
+        self.assertIn('<ControlScript>controlscript.qs</ControlScript>', text)
+        for script in ('controlscript.qs', 'installscript.qs', 'desktopscript.qs', 'ifw_fr.ts'):
+            self.assertTrue((ROOT / 'packaging/windows/ifw' / script).is_file(), script)
+
+    def test_wrong_lensfun_download_is_not_kept(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            release = dict(url='https://example.invalid/%1', files=[dict(name='slr-canon.xml', bytes=4,
+                           sha256=hashlib.sha256(b'good').hexdigest())])
+            response = MagicMock()
+            response.__enter__.return_value.read.return_value = b'evil'
+            with patch.object(installer.urllib.request, 'urlopen', return_value=response):
+                with self.assertRaisesRegex(ValueError, 'pinned'):
+                    installer.fetch_lensfun(folder, release)
+            self.assertEqual(list(folder.iterdir()), [])
+            response.__enter__.return_value.read.return_value = b'good'
+            with patch.object(installer.urllib.request, 'urlopen', return_value=response):
+                installer.fetch_lensfun(folder, release)
+            self.assertEqual((folder / 'slr-canon.xml').read_bytes(), b'good')
 
     def test_compiler_validation_leaves_no_artifact(self):
         with tempfile.TemporaryDirectory() as tmp:
-            stage, output = Path(tmp) / 'stage', Path(tmp) / 'out'
+            stage, output, lensfun = Path(tmp) / 'stage', Path(tmp) / 'out', Path(tmp) / 'lensfun'
             stage.mkdir()
             fixture(stage)
-            def compile_fake(command, **kwargs):
-                target = Path(next(s[2:] for s in command if s.startswith('/O')))
-                (target / 'IPR-0.1.20-alpha-windows-x64-setup.exe').write_bytes(b'not an executable')
-            with (patch.object(installer, 'find_compiler', return_value=Path('ISCC.exe')),
-                  patch.object(installer.subprocess, 'run', side_effect=compile_fake)):
-                self.assertIsNone(installer.build_installer(stage, output, '0.1.20-alpha', verify_only=True))
+            (stage / 'share/IPR/licenses').mkdir(parents=True)
+            release = lenses(lensfun)
+            commands = []
+            def tools_fake(command, **kwargs):
+                commands.append(Path(command[0]).name)
+                if Path(command[0]).name == 'lrelease.exe':
+                    Path(command[-1]).write_bytes(b'qm')
+                elif Path(command[0]).name == 'binarycreator.exe':
+                    Path(command[-1]).write_bytes(b'not an executable')
+                else:
+                    Path(command[-1]).mkdir()
+                    (Path(command[-1]) / 'Updates.xml').write_text('<Updates/>')
+            licence = stage / 'share/IPR/licenses/IPR-AGPL-3.0.txt'
+            licence.write_text('AGPL')
+            manifest = json.loads((stage / 'package-manifest.json').read_text())
+            manifest['files'].append(dict(path='share/IPR/licenses/IPR-AGPL-3.0.txt', bytes=4,
+                                          sha256=installer.digest(licence)))
+            (stage / 'package-manifest.json').write_text(json.dumps(manifest))
+            with (patch.object(installer, 'find_ifw', return_value=Path('ifw')),
+                  patch.object(installer, 'find_lrelease', return_value=Path('lrelease.exe')),
+                  patch.object(installer, 'lensfun_release', return_value=release),
+                  patch.object(installer.subprocess, 'run', side_effect=tools_fake)):
+                self.assertIsNone(installer.build_installer(stage, output, '0.1.20-alpha', verify_only=True,
+                                                            lensfun=lensfun))
+            self.assertEqual(commands, ['lrelease.exe', 'binarycreator.exe', 'repogen.exe'])
             self.assertEqual(list(output.iterdir()), [])
+
+
+DENOISE = json.loads((ROOT / 'packaging/neural-model.json').read_text(encoding='utf8'))['model_id']
+SEGMENTATION = json.loads((ROOT / 'packaging/segmentation-model.json').read_text(encoding='utf8'))['model_id']
+
+
+def payload(stage):
+    """A staged IPR with its models and one camera's profiles, as relative paths."""
+    names = {'bin/appIPR.exe': b'exe', 'bin/models/' + DENOISE + '.onnx': b'denoise',
+             'bin/models/' + SEGMENTATION + '-encoder.onnx': b'encoder',
+             'bin/models/' + SEGMENTATION + '-decoder.onnx': b'decoder'}
+    for name, data in names.items():
+        (stage / name).parent.mkdir(parents=True, exist_ok=True)
+        (stage / name).write_bytes(data)
+    for folder in ('bin/profiles/dcp', 'share/IPR/profiles/dcp'):
+        (stage / folder).mkdir(parents=True, exist_ok=True)
+        for style in ('Neutral', 'Standard'):
+            (stage / folder / f'Canon EOS 60D IPR {style}.dcp').write_bytes(style.encode())
+    return {p.relative_to(stage).as_posix() for p in stage.rglob('*') if p.is_file()}
+
+
+def lenses(folder):
+    """A two-file Lensfun release, already fetched."""
+    folder.mkdir(parents=True, exist_ok=True)
+    files = []
+    for name in ('slr-canon.xml', 'generic.xml'):
+        (folder / name).write_bytes(name.encode())
+        files.append(dict(name=name, bytes=len(name), sha256=installer.digest(folder / name)))
+    return dict(commit='0' * 40, date='2026-12-03', url='https://example.invalid/%1', licence='CC BY-SA 3.0',
+                licence_url='https://creativecommons.org/licenses/by-sa/3.0/', credit='Lensfun', files=files)
+
+
+def recorded(stage, files, release, lensfun):
+    """The description with the payload's versioned components recorded."""
+    description = installer.describe()
+    description['versions'] = {}
+    while True:
+        try:
+            installer.split_payload(stage, files, '1.2.3', lensfun, release, description)
+            return description
+        except ValueError as error:
+            identifier, found = str(error).split(' ')[0], str(error).rsplit(' ', 1)[1]
+            description['versions'][identifier] = dict(version='1.0.0', content=found)
 
 
 if __name__ == '__main__':

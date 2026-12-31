@@ -1,0 +1,15 @@
+Qt Installer Framework 4.7
+
+IPR's Windows installer and its maintenance tool (maintenancetool.exe, "IPR - components and
+updates") are built with the Qt Installer Framework by The Qt Company Ltd.
+
+Licence: GNU General Public License version 3 (GPL-3.0.txt, beside this file), with The Qt Company
+GPL Exception 1.0 (file LICENSE.GPL3-EXCEPT of its sources), which lets a work that contains the
+installer's output be distributed under the terms of its choice.
+
+The maintenance tool is the framework's own program, unmodified; IPR keeps its own licence
+(IPR-AGPL-3.0.txt). The corresponding source code of the Qt Installer Framework is available from
+The Qt Company:
+
+    https://download.qt.io/official_releases/qt-installer-framework/
+    https://code.qt.io/cgit/installer-framework/installer-framework.git/

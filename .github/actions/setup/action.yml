@@ -95,15 +95,23 @@ runs:
           brew install qt
           echo "QT_ROOT_DIR=$(brew --prefix qt)" >> "$GITHUB_ENV"
         fi
-    - name: Install Windows installer compiler
+    # The Qt Installer Framework builds the Windows installer and its update repository (#89).
+    - name: Install the Qt Installer Framework
       if: runner.os == 'Windows' && inputs.mode == 'standalone'
+      uses: jurplel/install-qt-action@a9c63c7c123f3069cff414e7e482d95dfa9d8125 # v4.4.1
+      with:
+        dir: ${{ runner.temp }}/ifw
+        tools-only: true
+        tools: tools_ifw
+        setup-python: false
+        set-env: false
+        cache: true
+    - if: runner.os == 'Windows' && inputs.mode == 'standalone'
       shell: pwsh
       run: |
-        choco upgrade innosetup --version=6.7.3 --allow-downgrade --yes --no-progress
-        if ($LASTEXITCODE) { exit $LASTEXITCODE }
-        $compiler = "${env:ProgramFiles(x86)}/Inno Setup 6/ISCC.exe"
-        if (-not (Test-Path -LiteralPath $compiler)) { throw "Inno Setup compiler missing" }
-        "IPR_ISCC=$compiler" >> $env:GITHUB_ENV
+        $tool = Get-ChildItem -Path "$env:RUNNER_TEMP/ifw" -Recurse -Filter binarycreator.exe | Select-Object -First 1
+        if (-not $tool) { throw "Qt Installer Framework missing" }
+        "IPR_IFW=$($tool.DirectoryName)" >> $env:GITHUB_ENV
     - name: Dependency versions
       shell: bash
       run: |
