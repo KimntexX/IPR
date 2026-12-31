@@ -47,7 +47,7 @@ QFileInfoList sources(const QString &base)
 
 QList<Feature> features()
 {
-    QList<Feature> result{{"auto-wb", {0, 1}}, {"exposure", {-1, -0.5, 0, 0.5, 1}},
+    QList<Feature> result{{"exposure", {-1, -0.5, 0, 0.5, 1}},
         {"temperature", {2000, 3500, 5200, 6500, 9000, 50000}},
         {"tint", {-150, -100, -50, -25, 0, 25, 50, 100, 150}},
         {"blur", {0, 5, 20}}, {"grayscale", {0, 1}},
@@ -74,7 +74,6 @@ QList<Feature> features()
 
 QString featureGroup(const QString &name)
 {
-    if (name == "auto-wb") return "raw";
     if (name == "lens-correction" || name == "chromatic-aberration") return "optique";
     if (QStringList{"exposure", "contrast", "shadows", "blacks", "highlights", "whites"}.contains(name)) return "lumiere";
     if (name.startsWith("curve-")) return "courbes";
@@ -109,7 +108,7 @@ QString fileName(const QString &stem, const QString &feature, double value)
 
 bool rawOnly(const QString &name)
 {
-    return name == "auto-wb" || featureGroup(name) == "optique";
+    return featureGroup(name) == "optique";
 }
 
 bool eligible(const QString &feature, const QString &sourcePath)
@@ -120,7 +119,6 @@ bool eligible(const QString &feature, const QString &sourcePath)
 Decode decodeFor(const QString &feature, double value)
 {
     Decode decode;
-    decode.automaticWhiteBalance = feature == "auto-wb" && value == 1;
     decode.lensCorrection = feature == "lens-correction" && value == 1;
     decode.chromaticAberration = feature == "chromatic-aberration" && value == 1;
     return decode;
@@ -147,7 +145,7 @@ LoadResult load(const QString &path, const Decode &decode)
     options.signedDevelopment = decode.signedCameraSignal;
     options.retainPreLensSignal = decode.signedCameraSignal;
     options.dcpProfileOverride = decode.dcpProfile;
-    LoadResult result = ImageLoading::fromDisk(path, decode.automaticWhiteBalance, options);
+    LoadResult result = ImageLoading::fromDisk(path, options);
     require(!result.image.isNull(), "Decode failed for " + path + ": " + result.error);
     result.editProxy = {};
     return result;
@@ -188,8 +186,7 @@ Settings adjusted(Settings settings, const QString &name, double value)
     } else if (name == "sharpening-masking") {
         settings.sharpeningAmount = 50;
         settings.sharpeningMasking = integer;
-    } else if (name == "auto-wb") settings.automaticWhiteBalance = integer != 0;
-    else if (name.startsWith("mixer-")) {
+    } else if (name.startsWith("mixer-")) {
         const QStringList parts = name.split('-');
         const int band = bands.indexOf(parts.at(1));
         if (parts.at(2) == "hue") settings.mixerHue.at(band) = integer;
@@ -226,7 +223,7 @@ QJsonObject declaredSettings(const Settings &s)
         {"texture", s.texture}, {"clarity", s.clarity}, {"dehaze", s.dehaze}, {"grain", s.grain},
         {"denoiseLuminance", s.denoiseLuminance}, {"denoiseChrominance", s.denoiseChrominance},
         {"sharpeningAmount", s.sharpeningAmount}, {"sharpeningRadius", s.sharpeningRadius},
-        {"sharpeningMasking", s.sharpeningMasking}, {"automaticWhiteBalance", s.automaticWhiteBalance}};
+        {"sharpeningMasking", s.sharpeningMasking}};
     QJsonArray hue, sat, lum, grading, curves;
     for (int i = 0; i < ColorMixer::BandCount; ++i) {
         hue.append(s.mixerHue.at(i)); sat.append(s.mixerSaturation.at(i)); lum.append(s.mixerLuminance.at(i));

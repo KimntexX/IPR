@@ -36,7 +36,7 @@ def inspect(path):
     settings['sharpeningRadius']=r.number('d');settings['sharpeningMasking']=r.number('i')
     settings['mixer']=[[r.number('i') for _ in range(3)] for _ in range(8)]
     settings['grading']=[[r.number('i') for _ in range(2)] for _ in range(3)]
-    settings['automaticWhiteBalance']=r.boolean();curves=[]
+    r.boolean();curves=[]  # the former automatic white balance, no longer a setting
     for _ in range(4):
         count=r.number('i')
         if not 0<=count<=64:raise ValueError('Invalid curve count')

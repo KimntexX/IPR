@@ -2222,6 +2222,17 @@ bool whiteBalanceGains(const DcpWorkingContext &source, int temperature, int tin
                                   temperature, tint, gains, error);
 }
 
+WhiteBalanceGains whiteBalanceGainsFor(const DcpWorkingContext &source, QString *error)
+{
+    auto profile = preparedDcp(source.profilePath, error);
+    if (!profile)
+        return {};
+    return [profile = std::move(profile), kelvin = source.sourceKelvin, neutral = source.cameraNeutral](
+               int temperature, int tint, ipr::Vec3d &gains) {
+        return profile->whiteBalanceGains(kelvin, neutral, temperature, tint, gains, nullptr);
+    };
+}
+
 bool renderFromCameraSignal(const DcpWorkingContext &source, int temperature, int tint,
                             double exposureEv, ipr::Image &linearRgb, QString *error,
                             const LocalValues::Maps &local)

@@ -2,6 +2,7 @@
 #include "controlled_memory.h"
 #include "imageeditor.h"
 #include "imageprovider.h"
+#include "qml_warnings.h"
 
 #include <QCoreApplication>
 #include <QDir>
@@ -88,6 +89,7 @@ void mouseClick(QQuickWindow &window, const QPointF &point, Qt::MouseButton butt
 int main(int argc, char **argv)
 {
     QGuiApplication app(argc, argv);
+    const MessageCounter bindingLoops(QStringLiteral("Binding loop detected"));
     QTemporaryDir folder;
     if (!check(folder.isValid(), "a temporary folder")) return 1;
     QImage image(400, 300, QImage::Format_RGB32);
@@ -356,6 +358,28 @@ int main(int argc, char **argv)
     if (!check(std::abs(clickAt(0).value(0).toDouble() - 0.25) < 1e-3 && std::abs(clickAt(0).value(1).toDouble() - 0.5) < 1e-3 &&
                clickAt(0).value(2).toBool(), "a left click keeps, on the normalized canvas")) return 1;
     if (!check(!clickAt(1).value(2).toBool() && !clickAt(2).value(2).toBool(), "a right or Alt click excludes")) return 1;
+
+    // A much larger photo keeps the brush's share: the slider, still on the previous photo's
+    // range, must not clamp it, and shows it once it has the new range (#96).
+    {
+        auto *size = named(panel, QStringLiteral("retouchBrushSize"));
+        const double brush = panel->property("brushSize").toDouble();
+        const double previousMaximum = size ? size->property("maximumValue").toDouble() : 0;
+        if (!check(size && brush * 2 * 2800 > previousMaximum, "the brush is beyond the previous photo's range")) return 1;
+        QImage larger(2800, 16, QImage::Format_RGB32);
+        larger.fill(qRgb(100, 120, 80));
+        const QString largerPhoto = QDir(folder.path()).filePath(QStringLiteral("larger.png"));
+        if (!check(larger.save(largerPhoto), "a larger photo is written")) return 1;
+        editor.loadImage(QUrl::fromLocalFile(largerPhoto));
+        if (!check(waitFor([&] { return !editor.busy() && panel->property("photoLongSide").toDouble() == 2800; }),
+                   "the larger photo loads")) return 1;
+        settle();
+        if (!check(panel->property("brushSize").toDouble() == brush, "a new photo keeps the brush")) return 1;
+        if (!check(std::abs(size->property("maximumValue").toDouble() - std::round(0.4 * 2800)) < 1e-9
+                   && std::abs(size->property("value").toDouble() - brush * 2 * 2800) < 1e-6,
+                   "and shows it in the new photo's pixels")) return 1;
+    }
+    if (!check(bindingLoops.count() == 0, "the panel has no binding loop")) return 1;
 
     std::cout << "retouch panel: ok\n";
     return 0;

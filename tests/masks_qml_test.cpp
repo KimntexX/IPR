@@ -1,6 +1,7 @@
 #include "imageeditor.h"
 #include "controlled_memory.h"
 #include "imageprovider.h"
+#include "qml_warnings.h"
 
 #include <QDir>
 #include <QEventLoop>
@@ -97,6 +98,7 @@ QPointF centreOf(QQuickItem *item)
 int main(int argc, char **argv)
 {
     QGuiApplication app(argc, argv);
+    const MessageCounter bindingLoops(QStringLiteral("Binding loop detected"));
     QTemporaryDir directory;
     if (!check(directory.isValid(), "a temporary folder")) return 1;
     QImage image(240, 160, QImage::Format_RGBA8888);
@@ -680,6 +682,28 @@ int main(int argc, char **argv)
     click(named(panel, QStringLiteral("maskObjectCancel")));
     QCoreApplication::processEvents();
     if (!check(!objectBox->isVisible(), "the reason can be dismissed")) return 1;
+
+    // A much larger photo keeps the brush's share: the slider, still on the previous photo's
+    // range, must not clamp it, and shows it once it has the new range (#96).
+    {
+        auto *size = named(panel, QStringLiteral("maskBrushSize"));
+        const double brush = panel->property("brushSize").toDouble();
+        const double previousMaximum = size ? size->property("maximumValue").toDouble() : 0;
+        if (!check(size && brush * 2 * 2000 > previousMaximum, "the brush is beyond the previous photo's range")) return 1;
+        QImage larger(2000, 16, QImage::Format_RGB32);
+        larger.fill(qRgb(100, 120, 80));
+        const QString largerPhoto = QDir(directory.path()).filePath(QStringLiteral("larger.png"));
+        if (!check(larger.save(largerPhoto), "a larger photo is written")) return 1;
+        editor.loadImage(QUrl::fromLocalFile(largerPhoto));
+        if (!check(waitFor([&] { return !editor.busy() && panel->property("photoLongSide").toDouble() == 2000; }),
+                   "the larger photo loads")) return 1;
+        settle();
+        if (!check(panel->property("brushSize").toDouble() == brush, "a new photo keeps the brush")) return 1;
+        if (!check(std::abs(size->property("maximumValue").toDouble() - std::round(0.6 * 2000)) < 1e-9
+                   && std::abs(size->property("value").toDouble() - brush * 2 * 2000) < 1e-6,
+                   "and shows it in the new photo's pixels")) return 1;
+    }
+    if (!check(bindingLoops.count() == 0, "the panel has no binding loop")) return 1;
 
     std::cout << "masks panel: ok\n";
     return 0;

@@ -75,7 +75,6 @@ RawDecoder::Options decodeOptions(bool lensCorrection)
 {
     RawDecoder::Options options;
     options.lensCorrectionEnabled = lensCorrection;
-    options.automaticWhiteBalance = false;
     // The tool runs from the source tree, where the profiles lie too.
     options.normalizationManifest = QFileInfo(QStringLiteral("config/raw-normalization.json")).absoluteFilePath();
     options.useNormalizationEnvironment = false;

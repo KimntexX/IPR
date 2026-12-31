@@ -152,10 +152,9 @@ int main(int argc, char **argv)
         const QString photo = folder.filePath(QStringLiteral("saved.png"));
         Sidecar::Document document;
         document.raw = raw;
-        bool automatic = false;
         QString key;
         if (!check(QImage(8, 8, QImage::Format_RGB32).save(photo, "PNG") && Sidecar::write(photo, document), "photo saved")) return 1;
-        const auto options = RawSelection::optionsForFile(photo, &automatic, &key);
+        const auto options = RawSelection::optionsForFile(photo, &key);
         if (!check(options.lcpProfileOverride == tenth && !key.isEmpty(), "background work takes the latest version too")) return 1;
     }
     {
@@ -170,10 +169,9 @@ int main(int argc, char **argv)
         const QString photo = QDir(directory.path()).filePath(QStringLiteral("calibrated.png"));
         Sidecar::Document document;
         document.raw = raw;
-        bool automatic = false;
         QString key;
         if (!check(QImage(8, 8, QImage::Format_RGB32).save(photo, "PNG") && Sidecar::write(photo, document), "photo saved")) return 1;
-        if (!check(RawSelection::optionsForFile(photo, &automatic, &key).normalizationManifest == current,
+        if (!check(RawSelection::optionsForFile(photo, &key).normalizationManifest == current,
                    "background work takes the current calibration too")) return 1;
     }
     {
@@ -205,20 +203,18 @@ int main(int argc, char **argv)
         // Background work: the sidecar's options, and no cache identity for a changed resource.
         const QString photo = QDir(directory.path()).filePath(QStringLiteral("photo.png"));
         if (!check(QImage(8, 8, QImage::Format_RGB32).save(photo, "PNG"), "photo written")) return 1;
-        bool automatic = true;
         QString key;
-        auto options = RawSelection::optionsForFile(photo, &automatic, &key);
-        if (!check(!automatic && !key.isEmpty() && options.normalizationManifest == RawSelection::defaultManifest() &&
+        auto options = RawSelection::optionsForFile(photo, &key);
+        if (!check(!key.isEmpty() && options.normalizationManifest == RawSelection::defaultManifest() &&
                        options.automaticLcpSelection,
                    "a photo without sidecar takes the defaults")) return 1;
         Sidecar::Document document;
         document.raw = saved;
         document.raw.normalizationEnabled = false;
-        document.settings.automaticWhiteBalance = true;
         if (!check(Sidecar::write(photo, document), "sidecar written")) return 1;
-        options = RawSelection::optionsForFile(photo, &automatic, &key);
+        options = RawSelection::optionsForFile(photo, &key);
         // The development mode follows the camera, not the saved recipe: a PNG is never signed.
-        if (!check(automatic && !key.isEmpty() && options.dcpProfileOverride == profile &&
+        if (!check(!key.isEmpty() && options.dcpProfileOverride == profile &&
                        options.normalizationManifest.isEmpty() && !options.signedDevelopment &&
                        !RawSelection::signedDevelopment(photo),
                    "a saved choice is read back")) return 1;
@@ -231,15 +227,14 @@ int main(int argc, char **argv)
                    "the CR2 and CR3 are developed signed")) return 1;
         document.raw.profileSha256 = lensSha;
         if (!check(Sidecar::write(photo, document), "sidecar rewritten")) return 1;
-        RawSelection::optionsForFile(photo, &automatic, &key);
+        RawSelection::optionsForFile(photo, &key);
         if (!check(key.isEmpty(), "a changed pinned resource has no cache identity")) return 1;
 
-        const QString base = RawSelection::cacheKey(photo, false, profile);
-        if (!check(RawSelection::cacheKey(missing, false).isEmpty() && base == RawSelection::cacheKey(photo, false, profile) &&
-                       base != RawSelection::cacheKey(photo, true, profile) &&
-                       base != RawSelection::cacheKey(photo, false, other) &&
-                       base != RawSelection::cacheKey(photo, false, profile, {}, {}, false, false) &&
-                       base != RawSelection::cacheKey(photo, false, profile, {}, {}, false, true, true, false, 40),
+        const QString base = RawSelection::cacheKey(photo, profile);
+        if (!check(RawSelection::cacheKey(missing).isEmpty() && base == RawSelection::cacheKey(photo, profile) &&
+                       base != RawSelection::cacheKey(photo, other) &&
+                       base != RawSelection::cacheKey(photo, profile, {}, {}, false, false) &&
+                       base != RawSelection::cacheKey(photo, profile, {}, {}, false, true, true, false, 40),
                    "the cache identity changes with each development choice")) return 1;
     }
     {
@@ -316,11 +311,10 @@ int main(int argc, char **argv)
         RawDecoder::Options options;
         options.automaticLcpSelection = false;
         options.lcpProfileOverride = lens;
-        const auto reuses = [&] { return RawSelection::reusesCameraSignal(source, options, choice, false, true); };
+        const auto reuses = [&] { return RawSelection::reusesCameraSignal(source, options, choice, true); };
         if (!check(reuses(), "a change after the camera signal reuses it")) return 1;
-        if (!check(!RawSelection::reusesCameraSignal(source, options, choice, true, true) &&
-                       !RawSelection::reusesCameraSignal(source, options, choice, false, false),
-                   "another white balance or development decodes again")) return 1;
+        if (!check(!RawSelection::reusesCameraSignal(source, options, choice, false),
+                   "another development decodes again")) return 1;
         choice.lensCorrectionEnabled = false;
         if (!check(!reuses(), "another lens correction decodes again")) return 1;
         choice.lensCorrectionEnabled = true;
@@ -356,10 +350,10 @@ int main(int argc, char **argv)
         metadata.dcpProfile = QStringLiteral("Canon EOS 60D");
         choice.warning = QStringLiteral("changé. ");
         choice.normalizationEnabled = false;
-        const QString status = RawSelection::developmentStatus(choice, metadata, true, false);
+        const QString status = RawSelection::developmentStatus(choice, metadata, true);
         if (!check(status.startsWith(QStringLiteral("Attention : changé.")) && status.contains(QStringLiteral("Canon EOS 60D")) &&
                        status.endsWith(QStringLiteral("Normalisation désactivée.")) &&
-                       RawSelection::developmentStatus(choice, metadata, false, false).startsWith(QStringLiteral("Ouvrez")),
+                       RawSelection::developmentStatus(choice, metadata, false).startsWith(QStringLiteral("Ouvrez")),
                    "the status names the profile, the warning and the normalization")) return 1;
         choice.lensCorrectionEnabled = false;
         if (!check(RawSelection::opticalStatus(choice, metadata, true).contains(QStringLiteral("Correction objectif désactivée")) &&

@@ -10,8 +10,8 @@ liens vers elles, sans les copier.
 
 ## Créer et ouvrir
 
-- Sélectionnez des photos dans le ruban (`Ctrl+clic`), faites un clic droit,
-  puis choisissez **Créer un carrousel avec la sélection…**.
+- Sélectionnez des photos dans le ruban (`Ctrl+clic`), faites un clic droit
+  sur l’une d’elles, puis choisissez **Créer un carrousel avec la sélection…**.
   **Fichier → Nouveau carrousel…** ouvre un carrousel vide, comme le bouton
   **Nouveau** de sa fenêtre. Le carrousel s'ouvre dans une fenêtre à part :
   la fenêtre principale reste utilisable.

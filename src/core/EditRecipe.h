@@ -55,7 +55,6 @@ struct Settings
     int gradingBlending = 50;   // Lightroom's defaults (sidecar v7)
     int gradingBalance = 0;
     PointColor::Parameters pointColor;   // picked colours, in picking order (sidecar v9)
-    bool automaticWhiteBalance = false;
     ToneCurve::Curves toneCurves;
     Geometry::Settings geometry;
     LocalAdjustments::Masks localMasks;

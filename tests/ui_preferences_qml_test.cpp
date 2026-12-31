@@ -1,4 +1,6 @@
 #include "ApplicationInfo.h"
+#include "DisplayColor.h"
+#include "DisplayColorManager.h"
 #include "ExportDestinations.h"
 #include "LensSourceService.h"
 #include "UiPreferences.h"
@@ -6,6 +8,7 @@
 #include "controlled_memory.h"
 #include "imageprovider.h"
 
+#include <QColorSpace>
 #include <QFile>
 #include <QCryptographicHash>
 #include <QGuiApplication>
@@ -390,6 +393,15 @@ int main(int argc, char **argv)
                                  QString::fromLatin1(QCryptographicHash::hash(database, QCryptographicHash::Sha256).toHex())});
         LensSourceService lensSources({release, {}, {}});
         engine.rootContext()->setContextProperty("lensSources", &lensSources);
+        // Every monitor reports a Display P3 profile.
+        const QByteArray p3 = QColorSpace(QColorSpace::DisplayP3).iccProfile();
+        DisplayColorManager displayColor(preferences, [p3](QScreen *) {
+            MonitorProfiles::SystemProfile profile;
+            profile.icc = p3;
+            profile.origin = QStringLiteral("p3.icc");
+            return profile;
+        });
+        engine.rootContext()->setContextProperty("displayColor", &displayColor);
         engine.rootContext()->setContextProperty("imageEditor", &editor);
         engine.rootContext()->setContextProperty("exportDestinations", &destinations);
         engine.rootContext()->setContextProperty("uiPreferences", &preferences);
@@ -426,7 +438,10 @@ int main(int argc, char **argv)
                    ApplicationInfo::reportPage(QStringLiteral("en_US")) == QUrl("https://ipr.drive-photo.fr/en/report/"),
                    "a report goes to the site's form, in the language of the interface")) return 1;
         QCoreApplication::setApplicationVersion(QStringLiteral("1.0.0-test"));
-        ApplicationInfoObject applicationInfo(installed.filePath(QStringLiteral("bin")));
+        ApplicationInfoObject applicationInfo(installed.filePath(QStringLiteral("bin")), installed.filePath(QStringLiteral("logs")));
+        if (!check(applicationInfo.logFolder() == QUrl::fromLocalFile(installed.filePath(QStringLiteral("logs"))) &&
+                   ApplicationInfoObject(installed.filePath(QStringLiteral("bin"))).logFolder().isEmpty(),
+                   "the log folder is offered only when the log is on")) return 1;
         engine.rootContext()->setContextProperty("appInfo", &applicationInfo);
         QQmlComponent mainComponent(&engine, QUrl(QStringLiteral("qrc:/IPR/Main.qml")));
         QScopedPointer<QObject> root(mainComponent.create());
@@ -578,9 +593,9 @@ int main(int argc, char **argv)
                    "panel visibility and preferences dialog should react at runtime")) return 1;
         QObject *tabs = dialog->findChild<QObject *>("preferencesTabs");
         const QStringList pages{"interfacePreferencesPage", "appearancePreferencesPage", "advancedRawPreferencesPage",
-                                "opticsPreferencesPage", "shortcutsPreferencesPage"};
-        if (!check(tabs && tabs->property("count").toInt() == 5,
-                   "preferences must provide five independent navigation tabs")) return 1;
+                                "displayPreferencesPage", "opticsPreferencesPage", "shortcutsPreferencesPage"};
+        if (!check(tabs && tabs->property("count").toInt() == 6,
+                   "preferences must provide six independent navigation tabs")) return 1;
         for (int index = 0; index < pages.size(); ++index) {
             tabs->setProperty("currentIndex", index);
             QCoreApplication::processEvents();
@@ -601,9 +616,52 @@ int main(int argc, char **argv)
                     quick->grabWindow().save(QStringLiteral("%1-%2.png").arg(grab).arg(index));
             }
         }
-        // The lens sources: one is chosen, then Lensfun is installed from its button.
+        // The monitor's profile (#94): shown, then plain sRGB to compare, then back.
         {
             tabs->setProperty("currentIndex", 3);
+            QCoreApplication::processEvents();
+            const auto text = [&](const char *name) {
+                QObject *item = dialog->findChild<QObject *>(QString::fromLatin1(name));
+                return item ? item->property("text").toString() : QString();
+            };
+            QObject *managed = dialog->findChild<QObject *>("displayColorManagementCheckBox");
+            if (!check(managed && managed->property("checked").toBool() && text("activeDisplayProfile").contains("P3") &&
+                       displayColor.profile() && !displayColor.profile()->isSrgb() &&
+                       displayColor.screens().size() == QGuiApplication::screens().size(),
+                       "the monitor's profile is followed and shown")) return 1;
+            managed->setProperty("checked", false);
+            QMetaObject::invokeMethod(managed, "toggled");
+            if (!check(preferences.value("display/colorManagement").toBool() == false && displayColor.profile()->isSrgb() &&
+                       text("activeDisplayProfile").contains("sRGB"),
+                       "unchecked, the preview compares with plain sRGB")) return 1;
+            managed->setProperty("checked", true);
+            QMetaObject::invokeMethod(managed, "toggled");
+            if (!check(!displayColor.profile()->isSrgb(), "checked again, the monitor's profile is back")) return 1;
+            // An ICC file that cannot serve is refused, the system's profile kept.
+            QTemporaryDir icc;
+            QFile broken(icc.filePath(QStringLiteral("broken.icc")));
+            if (!check(broken.open(QIODevice::WriteOnly) && broken.write("not a profile") > 0, "a broken file")) return 1;
+            broken.close();
+            const QString refused = displayColor.chooseFile(QUrl::fromLocalFile(broken.fileName()));
+            if (!check(!refused.isEmpty() && preferences.value("display/profile").toString().isEmpty(),
+                       "a broken ICC file is refused")) return 1;
+            QFile adobe(icc.filePath(QStringLiteral("adobe.icc")));
+            if (!check(adobe.open(QIODevice::WriteOnly) && adobe.write(QColorSpace(QColorSpace::AdobeRgb).iccProfile()) > 0,
+                       "an Adobe RGB file")) return 1;
+            adobe.close();
+            displayColor.chooseFile(QUrl::fromLocalFile(adobe.fileName()));
+            QCoreApplication::processEvents();
+            if (!check(preferences.value("display/profile").toString() == adobe.fileName() &&
+                       displayColor.status().contains(QStringLiteral("préférences")) && !displayColor.profile()->isSrgb() &&
+                       dialog->findChild<QObject *>("systemDisplayProfileButton")->property("visible").toBool(),
+                       "a chosen ICC file replaces the system's")) return 1;
+            QMetaObject::invokeMethod(dialog->findChild<QObject *>("systemDisplayProfileButton"), "clicked");
+            if (!check(preferences.value("display/profile").toString().isEmpty() && text("activeDisplayProfile").contains("P3"),
+                       "back to the system's profile")) return 1;
+        }
+        // The lens sources: one is chosen, then Lensfun is installed from its button.
+        {
+            tabs->setProperty("currentIndex", 4);
             QCoreApplication::processEvents();
             const auto shown = [&](const char *name) {
                 QObject *item = dialog->findChild<QObject *>(QString::fromLatin1(name));
@@ -626,7 +684,7 @@ int main(int argc, char **argv)
         }
         // A shortcut is typed into its field, then works: Ctrl+H hides the histogram.
         {
-            tabs->setProperty("currentIndex", 4);
+            tabs->setProperty("currentIndex", 5);
             QCoreApplication::processEvents();
             const std::function<QQuickItem *(QQuickItem *, const QString &)> item =
                 [&](QQuickItem *from, const QString &name) -> QQuickItem * {
@@ -1043,6 +1101,13 @@ int main(int argc, char **argv)
             if (!check(root->findChild<QObject *>("nextImageAction")->property("enabled").toBool(),
                        "the photo keys come back with the focus on the image")) return 1;
         }
+        {
+            // Help > Open the log folder (#97): offered, aimed at the folder of the log.
+            QObject *openLog = root->findChild<QObject *>("openLogFolderAction");
+            if (!check(openLog && openLog->property("enabled").toBool() &&
+                       openLog->property("folder").toString() == applicationInfo.logFolder().toString(),
+                       "the Help menu opens the log folder")) return 1;
+        }
         // About IPR: the version and the licence, the sources and the licence texts.
         QMetaObject::invokeMethod(root->findChild<QObject *>("aboutAction"), "trigger");
         QCoreApplication::processEvents();
@@ -1185,15 +1250,45 @@ int main(int argc, char **argv)
         // Then another image opens: the guarded items of the next menu must not follow their actions.
         rightClick(firstThumbnail);
         QObject *exportSelection = photoMenu->findChild<QObject *>("contextExportSelection");
-        if (!check(photoMenu->property("visible").toBool() && exportSelection &&
-                   exportSelection->property("visible").toBool() && exportSelection->property("enabled").toBool() &&
-                   exportSelection->property("text").toString().contains("(1)"),
-                   "right-clicking a thumbnail must offer the export of the batch selection")) return 1;
+        QObject *exportTarget = photoMenu->findChild<QObject *>("contextExportTarget");
+        if (!check(photoMenu->property("visible").toBool() && exportSelection && exportTarget &&
+                   !photoMenu->property("onSelection").toBool() && !exportSelection->property("visible").toBool() &&
+                   exportTarget->property("visible").toBool() && exportTarget->property("enabled").toBool(),
+                   "right-clicking a thumbnail outside the selection exports that photo alone")) return 1;
         QObject *applySelection = photoMenu->findChild<QObject *>("contextApplySelection");
         if (!check(applySelection && applySelection->property("visible").toBool() &&
                    applySelection->property("enabled").toBool() &&
                    applySelection->property("text").toString().contains("(1)"),
                    "right-clicking a thumbnail must offer to apply the open image's settings to the selection")) return 1;
+        QMetaObject::invokeMethod(photoMenu, "close");
+        QCoreApplication::processEvents();
+        // A thumbnail of the selection: the menu's commands act on the whole selection.
+        controlClick(firstThumbnail);
+        rightClick(otherThumbnail);
+        QObject *addSignature = photoMenu->findChild<QObject *>("contextAddSignature");
+        QObject *createCarousel = photoMenu->findChild<QObject *>("contextCreateCarousel");
+        QObject *sendSelection = photoMenu->findChild<QObject *>("contextSendSelection");
+        QObject *sendPhoto = photoMenu->findChild<QObject *>("contextSendPhoto");
+        if (!check(editor.selectedImageCount() == 2 && photoMenu->property("visible").toBool() &&
+                   photoMenu->property("onSelection").toBool() &&
+                   exportSelection->property("visible").toBool() && exportSelection->property("text").toString().contains("(2)") &&
+                   !exportTarget->property("visible").toBool() &&
+                   !photoMenu->findChild<QObject *>("contextExportImage")->property("visible").toBool() &&
+                   sendSelection && sendSelection->property("visible").toBool() && sendPhoto && !sendPhoto->property("visible").toBool() &&
+                   addSignature && addSignature->property("text").toString().contains("(2)") &&
+                   createCarousel && createCarousel->property("text").toString().contains("(2)"),
+                   "right-clicking a thumbnail of the selection acts on the whole selection")) return 1;
+        QMetaObject::invokeMethod(photoMenu, "close");
+        QCoreApplication::processEvents();
+        // The open image: its commands act on it alone, even with a selection.
+        rightClick(viewport);
+        if (!check(photoMenu->property("visible").toBool() && !photoMenu->property("onSelection").toBool() &&
+                   photoMenu->findChild<QObject *>("contextExportImage")->property("visible").toBool() &&
+                   !exportSelection->property("visible").toBool() && !sendSelection->property("visible").toBool() &&
+                   sendPhoto->property("visible").toBool() &&
+                   !addSignature->property("text").toString().contains("(2)") &&
+                   !createCarousel->property("text").toString().contains("(2)"),
+                   "right-clicking the open image acts on it alone, even with a selection")) return 1;
         QMetaObject::invokeMethod(photoMenu, "close");
         QCoreApplication::processEvents();
         editor.loadImage(firstUrl);
@@ -1205,6 +1300,7 @@ int main(int argc, char **argv)
                    !photoMenu->findChild<QObject *>("contextResetAdjustments")->property("enabled").toBool() &&
                    !photoMenu->findChild<QObject *>("contextExportImage")->property("enabled").toBool() &&
                    !photoMenu->findChild<QObject *>("contextExportSelection")->property("visible").toBool() &&
+                   photoMenu->findChild<QObject *>("contextExportTarget")->property("visible").toBool() &&
                    !photoMenu->findChild<QObject *>("contextApplySelection")->property("visible").toBool() &&
                    editor.imageDetails().value("name").toString() == "01.png",
                    "another thumbnail's context must not silently open it or mutate the current photo")) return 1;

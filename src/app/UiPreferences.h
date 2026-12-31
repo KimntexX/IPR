@@ -31,6 +31,10 @@ public:
     ~UiPreferences() override;
 
     static QString defaultFilePath();
+    // The portable file `applicationDir`/config/ipr-ui.ini when it can be saved there, else
+    // ipr-ui.ini in `configDir`: a read-only program folder (an AppImage, Program Files) keeps the
+    // preferences in the user's folder (#96).
+    static QString preferencesPath(const QString &applicationDir, const QString &configDir);
     QString filePath() const;
     bool writable() const { return m_writable; }
     QVariantMap theme() const;

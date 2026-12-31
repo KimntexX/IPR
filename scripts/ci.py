@@ -504,7 +504,7 @@ def package(build, output, label, mode, env, runtime_dirs, verify_only=False, ap
             raise ValueError('A standalone package ships Qt: QT_ROOT_DIR must hold the SBOM of its modules')
         if platform.system() == 'Linux':
             for folder in Path('/usr/share/doc').glob('*'):
-                if folder.name.startswith(('libraw', 'libtiff', 'libjpeg', 'libpng', 'libwebp', 'zlib')):
+                if folder.name.startswith(('liblcms2', 'libtiff', 'libjpeg', 'libpng', 'libwebp', 'zlib')):
                     if (folder / 'copyright').exists():
                         shutil.copy2(folder / 'copyright', licenses / (folder.name + '.txt'))
     if platform.system() == 'Darwin':

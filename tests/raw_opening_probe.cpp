@@ -105,7 +105,7 @@ int main(int argc,char **argv) {
             out<<"Decoding "<<file.fileName()<<Qt::endl;QElapsedTimer timer;timer.start();
             QJsonObject record{{"scene",file.completeBaseName()},{"source",file.absoluteFilePath()},{"sha256",hash(file.absoluteFilePath())}};
             try {
-                RawDecoder::Options options;options.automaticWhiteBalance=false;options.preferCameraNeutral=true;
+                RawDecoder::Options options;options.preferCameraNeutral=true;
                 options.useNormalizationEnvironment=false;options.lensCorrectionEnabled=false;options.chromaticAberrationEnabled=false;
                 ImageMetadata meta;QString error;
                 auto full=RawDecoder::decode(file.absoluteFilePath(),options,&meta,&error);

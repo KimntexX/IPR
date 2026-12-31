@@ -1,0 +1,104 @@
+{
+    "date": "2026-12-28T14:59:02.143Z",
+    "files": 8,
+    "navigation": {
+        "first_open_ms": 3290,
+        "key_to_preview": {
+            "count": 7,
+            "max_ms": 6.7859,
+            "median_ms": 4.3123
+        },
+        "last_move_to_ipr_render_ms": 2255,
+        "move_interval_ms": 150,
+        "previews_missed_within_150_ms": 0,
+        "ratings_given_in_passing": 3,
+        "ratings_saved": 3
+    },
+    "peak_working_set_mib": 1855.5703125,
+    "previews": [
+        {
+            "file": "002-IMG_3135.CR2",
+            "former_cr2_path_ms": 108.2811,
+            "full_ms": 99.6258,
+            "full_size": "5184x3456",
+            "interim_ms": 58.5305,
+            "interim_size": "2048x1365"
+        },
+        {
+            "file": "003-IMG_4002.CR2",
+            "former_cr2_path_ms": 92.3302,
+            "full_ms": 86.2586,
+            "full_size": "5184x3456",
+            "interim_ms": 48.7106,
+            "interim_size": "2048x1365"
+        },
+        {
+            "file": "004-IMG_4173.CR2",
+            "former_cr2_path_ms": 92.3981,
+            "full_ms": 86.8701,
+            "full_size": "5184x3456",
+            "interim_ms": 47.8303,
+            "interim_size": "2048x1365"
+        },
+        {
+            "file": "005-IMG_4345.CR2",
+            "former_cr2_path_ms": 79.5827,
+            "full_ms": 75.5471,
+            "full_size": "5184x3456",
+            "interim_ms": 38.4271,
+            "interim_size": "2048x1365"
+        },
+        {
+            "file": "006-IMG_4428.CR2",
+            "former_cr2_path_ms": 70.8473,
+            "full_ms": 66.5406,
+            "full_size": "5184x3456",
+            "interim_ms": 32.336,
+            "interim_size": "2048x1365"
+        },
+        {
+            "file": "007-IMG_4429.CR2",
+            "former_cr2_path_ms": 67.4735,
+            "full_ms": 61.7474,
+            "full_size": "5184x3456",
+            "interim_ms": 28.1146,
+            "interim_size": "2048x1365"
+        },
+        {
+            "file": "008-IMG_4430.CR2",
+            "former_cr2_path_ms": 68.9696,
+            "full_ms": 62.07,
+            "full_size": "5184x3456",
+            "interim_ms": 29.5683,
+            "interim_size": "2048x1365"
+        },
+        {
+            "file": "009-IMG_6248.CR2",
+            "former_cr2_path_ms": 120.6259,
+            "full_ms": 111.7578,
+            "full_size": "3456x5184",
+            "interim_ms": 51.4508,
+            "interim_size": "1365x2048"
+        }
+    ],
+    "previews_by_extension": {
+        "CR2": {
+            "former_full_then_scaled": {
+                "count": 8,
+                "max_ms": 120.6259,
+                "median_ms": 85.95645
+            },
+            "full_size": {
+                "count": 8,
+                "max_ms": 111.7578,
+                "median_ms": 80.90285
+            },
+            "interim": {
+                "count": 8,
+                "max_ms": 58.5305,
+                "median_ms": 43.1287
+            }
+        }
+    },
+    "schema": "ipr.culling-latency.v1"
+}

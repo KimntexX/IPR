@@ -6,7 +6,9 @@
 #include <QCoreApplication>
 #include <QCryptographicHash>
 #include <QDebug>
+#include <QDir>
 #include <QFile>
+#include <QFileInfo>
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
@@ -29,7 +31,7 @@ QString userMessage(ipr::neural::DenoiseStatus status)
     case ipr::neural::DenoiseStatus::Unavailable:
         return QCoreApplication::translate("NeuralCfa", "Débruitage IA indisponible : le modèle n'a pas pu être chargé.");
     default:
-        return QCoreApplication::translate("NeuralCfa", "Le débruitage IA a échoué. Le détail est dans le journal.");
+        return QCoreApplication::translate("NeuralCfa", "Le débruitage IA a échoué. Le détail est dans le journal (Aide > Ouvrir le dossier du journal).");
     }
 }
 
@@ -108,9 +110,16 @@ std::optional<ModelManifest> parseManifest(const QByteArray &json, QString *reas
 std::unique_ptr<Service> Service::create(const QString &modelPath, const ModelManifest &manifest,
                                          NoiseLaw::Catalog catalog, QString *reason)
 {
+    // A build without the AI ships no model: say so, rather than call an absent file unreadable.
+    if (!QFileInfo(modelPath).isFile()) {
+        fail(reason, QCoreApplication::translate("NeuralCfa",
+            "Cette version d’IPR ne contient pas le modèle de débruitage IA (fichier attendu : %1).")
+                         .arg(QDir::toNativeSeparators(modelPath)));
+        return nullptr;
+    }
     const QString digest = fileSha256(modelPath);
     if (digest.isEmpty()) {
-        fail(reason, QCoreApplication::translate("NeuralCfa", "Modèle de débruitage IA illisible : %1").arg(modelPath));
+        fail(reason, QCoreApplication::translate("NeuralCfa", "Modèle de débruitage IA illisible : %1").arg(QDir::toNativeSeparators(modelPath)));
         return nullptr;
     }
     if (digest != manifest.sha256) {

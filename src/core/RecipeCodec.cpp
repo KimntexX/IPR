@@ -38,7 +38,7 @@ const Field<Settings, float> SettingFloats[] = {
     {"brightness", &Settings::brightness}, {"sharpeningRadius", &Settings::sharpeningRadius},
 };
 const Field<Settings, bool> SettingBools[] = {
-    {"grayscale", &Settings::grayscale}, {"automaticWhiteBalance", &Settings::automaticWhiteBalance},
+    {"grayscale", &Settings::grayscale},
 };
 const Field<Settings, std::array<int, ColorMixer::BandCount>> SettingBands[] = {
     {"mixerHue", &Settings::mixerHue}, {"mixerSaturation", &Settings::mixerSaturation},

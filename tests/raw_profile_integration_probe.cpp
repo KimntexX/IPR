@@ -30,16 +30,13 @@ int main(int argc, char **argv)
     const bool useDefaultDirectories =
         argc >= 3 && QString::fromLocal8Bit(argv[2]) == QStringLiteral("--default");
     const int optionalArgumentStart = useDefaultDirectories ? 3 : 4;
-    bool automaticWhiteBalance = true;
     QString outputPath;
-    bool validArguments = useDefaultDirectories ? argc >= 3 && argc <= 5
-                                                : argc >= 4 && argc <= 6;
+    bool validArguments = useDefaultDirectories ? argc >= 3 && argc <= 4
+                                                : argc >= 4 && argc <= 5;
     for (int argument = optionalArgumentStart;
          validArguments && argument < argc; ++argument) {
         const QString value = QString::fromLocal8Bit(argv[argument]);
-        if (value == QStringLiteral("--camera-wb")) {
-            automaticWhiteBalance = false;
-        } else if (outputPath.isEmpty() && !value.startsWith(QLatin1Char('-'))) {
+        if (outputPath.isEmpty() && !value.startsWith(QLatin1Char('-'))) {
             outputPath = value;
         } else {
             validArguments = false;
@@ -47,10 +44,10 @@ int main(int argc, char **argv)
     }
     if (!validArguments) {
         out << "Usage: rawProfileIntegrationProbe <image.raw> --default "
-               "[output.png] [--camera-wb]\n"
+               "[output.png]\n"
                "   or: rawProfileIntegrationProbe <image.raw> "
                "<Adobe CameraProfiles dir> <Adobe LensProfiles dir> "
-               "[output.png] [--camera-wb]\n";
+               "[output.png]\n";
         return 2;
     }
 
@@ -65,7 +62,6 @@ int main(int argc, char **argv)
     ImageMetadata metadata;
     QString error;
     RawDecoder::Options options;
-    options.automaticWhiteBalance = automaticWhiteBalance;
     if (!useDefaultDirectories)
         options.profileDirectories = profileDirectories;
     const ColorPipeline::WorkingImage image =
@@ -89,10 +85,7 @@ int main(int argc, char **argv)
                           ? QStringLiteral("<none>")
                           : metadata.dcpProfile)
         << Qt::endl
-        << "white_balance="
-        << (automaticWhiteBalance ? QStringLiteral("automatic")
-                                  : QStringLiteral("camera-as-shot"))
-        << Qt::endl
+        << "white_balance=camera-as-shot" << Qt::endl
         << "source_white_balance_kelvin="
         << (image.referenceWhiteBalanceKelvin
                 ? QString::number(*image.referenceWhiteBalanceKelvin, 'f', 1)
@@ -122,11 +115,10 @@ int main(int argc, char **argv)
     const QStringList emptyProfileDirectories{
         emptyProfiles.filePath(QStringLiteral("dcp")),
         emptyProfiles.filePath(QStringLiteral("lcp"))};
+    RawDecoder::Options baselineOptions;
+    baselineOptions.profileDirectories = emptyProfileDirectories;
     const ColorPipeline::WorkingImage baseline =
-        RawDecoder::decode(rawPath,
-                           RawDecoder::Options{automaticWhiteBalance,
-                                               emptyProfileDirectories},
-                           &baselineMetadata, &error);
+        RawDecoder::decode(rawPath, baselineOptions, &baselineMetadata, &error);
     if (baseline.isNull()) {
         out << "ERROR: unprofiled baseline decode failed: " << error << Qt::endl;
         return 6;

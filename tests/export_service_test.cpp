@@ -148,10 +148,9 @@ int main(int argc, char **argv)
                    "an empty source gives no pixels and an error")) return 1;
     }
     {
-        // Applying settings keeps each photo's framing, masks and automatic white balance.
+        // Applying settings keeps each photo's framing; as shot resets the white balance.
         Sidecar::Document own;
         own.settings.geometry.rotation = 7.0f;
-        own.settings.automaticWhiteBalance = true;
         own.settings.temperature = 6100;
         if (!check(Sidecar::write(b, own), "target sidecar written")) return 1;
         ExportService::Settings copied;
@@ -164,8 +163,8 @@ int main(int argc, char **argv)
         const auto first = Sidecar::read(b), second = Sidecar::read(c);
         if (!check(result.written == 2 && result.failed.isEmpty() && first && second, "both sidecars written")) return 1;
         if (!check(first->settings.brightness == 0.75f && first->settings.geometry.rotation == 7.0 &&
-                       first->settings.automaticWhiteBalance && first->settings.temperature == 6100,
-                   "the framing and the automatic white balance stay the photo's")) return 1;
+                       first->settings.temperature == 5200 && first->settings.tint == 0,
+                   "the framing stays the photo's and the white balance returns to as shot")) return 1;
         if (!check(second->settings.brightness == 0.75f && second->settings.geometry.rotation == 0.0 &&
                        second->settings.temperature == 5200 && second->metadata.rating == 3,
                    "an as-shot temperature and the annotations go to a photo without sidecar")) return 1;

@@ -71,7 +71,7 @@ void keepResolvedProfiles(Choice &choice, const ImageMetadata &metadata, bool ra
 // Whether a new development can start from `source`, the camera signal of the former one: only the
 // camera profile or what follows it changed. A neural stage or a calibration always decodes again.
 bool reusesCameraSignal(const RawDecoder::DcpSource &source, const RawDecoder::Options &options, const Choice &choice,
-                        bool automaticWhiteBalance, bool signedDevelopment);
+                        bool signedDevelopment);
 
 // The choice a recipe records, as it is (history, refused change).
 Choice fromRecipe(const RawDevelopment &raw);
@@ -88,9 +88,9 @@ RawDecoder::Options options(const Choice &choice, bool signedDevelopment);
 // The options and the cache identity of a photo from its sidecar, for work done in the
 // background (prefetch, batch export). `key` is empty when a pinned resource changed, which
 // such work must never replace.
-RawDecoder::Options optionsForFile(const QString &path, bool *automaticWhiteBalance, QString *key);
+RawDecoder::Options optionsForFile(const QString &path, QString *key);
 // The identity of a development in the decoded image cache.
-QString cacheKey(const QString &fileName, bool automaticWhiteBalance,
+QString cacheKey(const QString &fileName,
                  const QString &profile = {}, const QString &manifest = {},
                  const QString &lensProfile = {}, bool lensResolved = false,
                  bool lensCorrection = true, bool chromaticAberration = true,
@@ -102,8 +102,7 @@ QVariantList cameraProfiles(const Choice &choice, const QStringList &available);
 // The camera profile of the photo by the name the list gives it; empty without one.
 QString profileName(const Choice &choice, const ImageMetadata &metadata);
 // The RAW panel's status: the profile used, the normalization, the warnings.
-QString developmentStatus(const Choice &choice, const ImageMetadata &metadata, bool hasImage,
-                          bool automaticWhiteBalance);
+QString developmentStatus(const Choice &choice, const ImageMetadata &metadata, bool hasImage);
 // The optical corrections applied, for a RAW image.
 QString opticalStatus(const Choice &choice, const ImageMetadata &metadata, bool rawImage);
 

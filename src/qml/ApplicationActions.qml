@@ -43,6 +43,7 @@ Item {
     property alias nextImageAction: nextImage
     property alias aboutAction: about
     property alias reportProblemAction: reportProblem
+    property alias openLogFolderAction: openLogFolder
     // The rating actions, from no star to five.
     readonly property var ratingActions: [rating0, rating1, rating2, rating3, rating4, rating5]
     // Whether the folder has a photo before and after the open one (from the navigation).
@@ -53,7 +54,8 @@ Item {
         const item = Window.activeFocusItem
         return !!item && (item.cursorPosition !== undefined || item.stepSize !== undefined)
     }
-    readonly property bool photoKeysReady: editor.hasImage && !editor.busy && !blocked && !editingFocus
+    // Culling (#91): moving and rating stay possible while a photo develops.
+    readonly property bool photoKeysReady: editor.hasImage && !blocked && !editingFocus
     signal sendPhotoRequested()
     signal sendSelectionRequested()
     signal manageDrivesRequested()
@@ -332,6 +334,16 @@ Item {
         enabled: !root.blocked
         // The site's form, in the language of the interface; the site turns a report into an issue.
         onTriggered: if (typeof appInfo !== "undefined" && appInfo) Qt.openUrlExternally(appInfo.reportPage(Qt.locale().name))
+    }
+    Action {
+        id: openLogFolder
+        // The folder of the log (#97); empty when the log is off or the host provides none.
+        readonly property string folder: typeof appInfo !== "undefined" && appInfo ? appInfo.logFolder.toString() : ""
+        readonly property string helpText: qsTr("Ouvre le dossier où IPR note le détail des erreurs. Rien n’est envoyé : joignez ce fichier à un signalement si vous le souhaitez.")
+        objectName: "openLogFolderAction"
+        text: qsTr("Ouvrir le dossier du journal")
+        enabled: folder !== "" && !root.blocked
+        onTriggered: Qt.openUrlExternally(folder)
     }
     // The panels of the Display menu.
     component PanelAction: Action {

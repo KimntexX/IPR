@@ -1,5 +1,6 @@
 import QtQuick
 import QtQuick.Controls
+import QtQuick.Controls.Basic as Basic
 import QtQuick.Dialogs
 import QtQuick.Layouts
 
@@ -19,6 +20,8 @@ Item {
     property var toneCurveModuleInstance: null
     property var histogramModuleInstance: null
     property real referenceTemperatureKelvin: 6500
+    // Why the last Auto white balance changed nothing; cleared by the next reload of the sliders.
+    property string autoWhiteBalanceMessage: ""
     // Session-local destination, independent of the source photo directory.
     // Do not use a newly prepared currentFile to forget the accepted folder.
     property url lastExportTarget: ""
@@ -77,8 +80,10 @@ Item {
         exportDialog.open()
     }
 
-    // Format and quality are those of the Export section.
-    function openBatchExportDialog() {
+    // Format and quality are those of the Export section. files: the photos to export (file URLs),
+    // the selection when none are given.
+    function openBatchExportDialog(files) {
+        batchExportDialog.files = files && files.length > 0 ? files : editor.selectedImageUrls
         batchExportDialog.open()
     }
 
@@ -139,6 +144,7 @@ Item {
         }
 
         function onAdjustmentsReset(temperatureKelvin, tint) {
+            root.autoWhiteBalanceMessage = ""
             grayscaleCheck.checked = editor.adjustmentValue("grayscale") > 0
             brightnessSlider.value = editor.adjustmentValue("brightness")
             contrastSlider.value = editor.adjustmentValue("contrast")
@@ -227,7 +233,7 @@ Item {
         rightPadding: 8
         contentWidth: availableWidth
         ScrollBar.horizontal.policy: ScrollBar.AlwaysOff
-        ScrollBar.vertical: ScrollBar {
+        ScrollBar.vertical: Basic.ScrollBar {
             id: settingsScrollBar
 
             policy: ScrollBar.AsNeeded
@@ -447,6 +453,33 @@ Item {
                 textColor: root.textColor
                 title: qsTr("Couleur")
 
+                RowLayout {
+                    Layout.fillWidth: true
+                    Label {
+                        Layout.fillWidth: true
+                        text: qsTr("Balance des blancs")
+                        color: root.secondaryTextColor
+                        elide: Text.ElideRight
+                    }
+                    PreferenceButton {
+                        HelpTip { text: qsTr("Estime la température et la nuance à partir des zones neutres de la photo. Les curseurs restent réglables ensuite.") }
+                        objectName: "autoWhiteBalanceButton"
+                        text: qsTr("Auto")
+                        enabled: editor.rawImage && !editor.busy && !editor.embeddedPreview
+                        onClicked: root.autoWhiteBalanceMessage = editor.applyAutoWhiteBalance()
+                    }
+                }
+
+                Label {
+                    objectName: "autoWhiteBalanceMessage"
+                    Layout.fillWidth: true
+                    visible: text.length > 0
+                    text: root.autoWhiteBalanceMessage
+                    color: root.secondaryTextColor
+                    wrapMode: Text.WordWrap
+                    font.pixelSize: 11
+                }
+
                 AdjustmentControl {
                     helpText: qsTr("Vers la gauche, le rendu devient plus froid. Vers la droite, plus chaud.")
                     textColor: root.textColor
@@ -490,7 +523,7 @@ Item {
                     textColor: root.textColor
                     secondaryTextColor: root.secondaryTextColor
                     id: vibranceSlider
-                    trackColors: ["#78828b", "#719e9e", "#b4b93c", "#dc6845"]
+                    trackColors: ["#78828b", "#719e9e", "#4f86c9", "#b4b93c", "#dc6845"]
                     label: qsTr("Vibrance")
                     adjustmentKeys: ["vibrance"]
                     valueText: Math.round(value)
@@ -508,7 +541,7 @@ Item {
                     textColor: root.textColor
                     secondaryTextColor: root.secondaryTextColor
                     id: saturationSlider
-                    trackColors: ["#78828b", "#78a5a4", "#5cae6c", "#d2c247", "#db6559"]
+                    trackColors: ["#78828b", "#78a5a4", "#4a7fd0", "#5cae6c", "#d2c247", "#db6559"]
                     label: qsTr("Saturation")
                     adjustmentKeys: ["saturation"]
                     valueText: Math.round(value)
@@ -985,7 +1018,7 @@ Item {
                     Layout.fillWidth: true
                     Layout.preferredHeight: 28
                     enabled: !editor.batchApplying
-                    onClicked: batchExportDialog.open()
+                    onClicked: root.openBatchExportDialog()
 
                     contentItem: Text {
                         text: batchExportButton.text
@@ -1063,8 +1096,9 @@ Item {
     FolderDialog {
         id: batchExportDialog
         objectName: "batchExportDialog"
-        title: qsTr("Exporter la sélection dans…")
-        onAccepted: editor.exportSelection(selectedFolder, formatBox.currentText, Math.round(qualitySlider.value))
+        property var files: []
+        title: files.length > 1 ? qsTr("Exporter la sélection dans…") : qsTr("Exporter l’image dans…")
+        onAccepted: editor.exportImages(files, selectedFolder, formatBox.currentText, Math.round(qualitySlider.value))
     }
 
     ExportReviewDialog {

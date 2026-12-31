@@ -221,6 +221,7 @@ ApplicationWindow {
             }
             Basic.MenuSeparator { }
             ActionMenuItem { action: fileActions.reportProblemAction }
+            ActionMenuItem { action: fileActions.openLogFolderAction }
             Basic.MenuSeparator { }
             ActionMenuItem { action: fileActions.aboutAction }
         }
@@ -291,6 +292,7 @@ ApplicationWindow {
                 imageKey: (imageEditor.imageDetails.storage || "") + "/"
                           + (imageEditor.imageDetails.name || "")
                 hasImage: imageEditor.hasImage
+                cameraSource: imageEditor.hasImage && imageEditor.embeddedPreview ? imageEditor.imageSource : ""
                 textColor: uiPreferences.theme.text
                 panelColor: uiPreferences.theme.panel
                 visible: imageEditor.hasImage
@@ -315,6 +317,7 @@ ApplicationWindow {
                     photoMenu.targetName = imageEditor.imageDetails.name || ""
                     photoMenu.targetUrl = ""
                     photoMenu.targetKey = canvas.imageKey
+                    photoMenu.onThumbnail = false
                     photoMenu.openFor(canvas, x, y)
                 }
             }
@@ -589,6 +592,7 @@ ApplicationWindow {
             photoMenu.targetUrl = fileUrl
             photoMenu.targetKey = index === filmstripNavigation.currentIndex
                                   ? canvas.imageKey : fileUrl.toString()
+            photoMenu.onThumbnail = true
             photoMenu.openFor(item, x, y)
         }
     }
@@ -729,6 +733,7 @@ ApplicationWindow {
         preferences: uiPreferences
         segmentation: typeof segmentationService !== "undefined" ? segmentationService : null
         lensService: typeof lensSources !== "undefined" ? lensSources : null
+        displayManager: typeof displayColor !== "undefined" ? displayColor : null
     }
 
     AboutDialog {

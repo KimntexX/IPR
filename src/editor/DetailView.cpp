@@ -1,5 +1,6 @@
 #include "DetailView.h"
 
+#include "DisplayColor.h"
 #include "RecipeCodec.h"
 #include "imageprovider.h"
 
@@ -22,9 +23,16 @@ DetailView::DetailView(Host &host, ImageProvider &provider, Tasks::TaskRunner &t
     connect(&m_tileWatcher, &QFutureWatcher<RenderJobs::Tile>::finished, this, &DetailView::tileRendered);
 }
 
+QByteArray DetailView::displayIdentity() const
+{
+    const auto display = m_host.display();
+    return display ? display->identity() : QByteArray();
+}
+
 QByteArray DetailView::key() const
 {
-    return m_host.sourceIdentity() + '|' + QCborValue(RecipeCodec::encodeRecipe(m_host.shownRecipe(), {})).toCbor();
+    return m_host.sourceIdentity() + '|' + displayIdentity() + '|' +
+        QCborValue(RecipeCodec::encodeRecipe(m_host.shownRecipe(), {})).toCbor();
 }
 
 bool DetailView::showable() const
@@ -49,7 +57,8 @@ QByteArray DetailView::originalKey() const
 {
     EditRecipe::Settings framing;
     framing.geometry = m_host.shownRecipe().geometry;
-    return QCryptographicHash::hash(m_host.sourceIdentity() + '|' + QCborValue(RecipeCodec::encodeRecipe(framing, {})).toCbor(),
+    return QCryptographicHash::hash(m_host.sourceIdentity() + '|' + displayIdentity() + '|' +
+                                        QCborValue(RecipeCodec::encodeRecipe(framing, {})).toCbor(),
                                     QCryptographicHash::Sha256);
 }
 
@@ -189,8 +198,8 @@ void DetailView::startRender()
     m_renderKey = current;
     m_watcher.setFuture(m_tasks.submit<RenderChain::Preview>(
         QStringLiteral("detail"), Tasks::Priority::Foreground,
-        [source, settings = m_host.shownRecipe(), cache = m_cache](Tasks::Context &) {
-            return RenderJobs::detail(*source, settings, *cache);
+        [source, settings = m_host.shownRecipe(), cache = m_cache, display = m_host.display()](Tasks::Context &) {
+            return RenderJobs::detail(*source, settings, *cache, display.get());
         }).future);
     emit changed();
 }
@@ -303,8 +312,8 @@ void DetailView::scheduleTile()
     const auto source = std::make_shared<const ColorPipeline::WorkingImage>(ColorPipeline::sharedCopy(whole));
     m_tileWatcher.setFuture(m_tasks.submit<RenderJobs::Tile>(
         QStringLiteral("detail-tile"), Tasks::Priority::Foreground,
-        [source, settings = m_host.shownRecipe(), region, measures](Tasks::Context &) {
-            return RenderJobs::tile(*source, settings, region, measures);
+        [source, settings = m_host.shownRecipe(), region, measures, display = m_host.display()](Tasks::Context &) {
+            return RenderJobs::tile(*source, settings, region, measures, display.get());
         }).future);
     emit changed();
 }
@@ -323,8 +332,8 @@ void DetailView::startOriginalTile(const DetailTiles::Tile &tile, const QByteArr
     const auto source = std::make_shared<const ColorPipeline::WorkingImage>(ColorPipeline::sharedCopy(whole));
     m_tileWatcher.setFuture(m_tasks.submit<RenderJobs::Tile>(
         QStringLiteral("detail-original-tile"), Tasks::Priority::Foreground,
-        [source, geometry = m_host.shownRecipe().geometry, region, floor](Tasks::Context &) {
-            return RenderJobs::originalTile(*source, geometry, region, floor);
+        [source, geometry = m_host.shownRecipe().geometry, region, floor, display = m_host.display()](Tasks::Context &) {
+            return RenderJobs::originalTile(*source, geometry, region, floor, display.get());
         }).future);
     emit changed();
 }

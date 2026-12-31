@@ -97,7 +97,6 @@ QString gitOutput(const QStringList &arguments)
 RawDecoder::Options decodeOptions()
 {
     RawDecoder::Options options;
-    options.automaticWhiteBalance = false;
     options.normalizationManifest = QFileInfo(QStringLiteral("config/raw-normalization.json")).absoluteFilePath();
     options.useNormalizationEnvironment = false;
     options.preferCameraNeutral = true;

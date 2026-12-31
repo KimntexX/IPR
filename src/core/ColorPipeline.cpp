@@ -1,4 +1,6 @@
 #include "ColorPipeline.h"
+#include "DisplayColor.h"
+#include "GamutMapping.h"
 #include "UserMessage.h"
 
 #include <QCoreApplication>
@@ -28,7 +30,7 @@ bool convertSourceToWorking(QImage &image, QString *error)
     QImage highPrecision = image.convertToFormat(QImage::Format_RGBA32FPx4);
     if (highPrecision.isNull()) {
         if (error)
-            *error = UserMessage::logged(QCoreApplication::translate("ColorPipeline", "IPR n’a pas pu préparer le rendu couleur de cette image. Les détails sont dans le journal."), "Impossible de convertir l'image en RGBA flottant.");
+            *error = UserMessage::logged(QCoreApplication::translate("ColorPipeline", "IPR n’a pas pu préparer le rendu couleur de cette image. Les détails sont dans le journal (Aide > Ouvrir le dossier du journal)."), "Impossible de convertir l'image en RGBA flottant.");
         return false;
     }
 
@@ -56,7 +58,7 @@ bool convertSourceToWorking(QImage &image, QString *error)
     QImage converted = highPrecision.convertedToColorSpace(working);
     if (converted.isNull()) {
         if (error)
-            *error = UserMessage::logged(QCoreApplication::translate("ColorPipeline", "IPR n’a pas pu préparer le rendu couleur de cette image. Les détails sont dans le journal."), "Impossible de convertir l'image vers Rec.2020 linéaire.");
+            *error = UserMessage::logged(QCoreApplication::translate("ColorPipeline", "IPR n’a pas pu préparer le rendu couleur de cette image. Les détails sont dans le journal (Aide > Ouvrir le dossier du journal)."), "Impossible de convertir l'image vers Rec.2020 linéaire.");
         return false;
     }
 
@@ -65,33 +67,39 @@ bool convertSourceToWorking(QImage &image, QString *error)
     return true;
 }
 
-ipr::Vec3f mapRgbToSrgbGamut(const ipr::Vec3f &source)
+// A display transfer table (DisplayColor::Profile::encodeTables) at a linear value.
+float encodeWithTable(const std::vector<float> &table, float linear)
 {
-    ipr::Vec3f rgb{
-        std::max(0.0f, source[0]),
-        std::max(0.0f, source[1]),
-        std::max(0.0f, source[2]),
-    };
-    float luminance = 0.2126f * rgb[0] + 0.7152f * rgb[1] +
-                      0.0722f * rgb[2];
-    if (luminance > 1.0f) {
-        rgb *= 1.0f / luminance;
-        luminance = 1.0f;
-    }
+    const float position = std::sqrt(std::clamp(linear, 0.0f, 1.0f)) * float(table.size() - 1);
+    const int index = std::min(int(position), int(table.size()) - 2);
+    const float t = position - float(index);
+    return table[size_t(index)] + (table[size_t(index) + 1] - table[size_t(index)]) * t;
+}
 
-    const ipr::Vec3f neutral{luminance, luminance, luminance};
-    const ipr::Vec3f chroma = rgb - neutral;
-    float chromaScale = 1.0f;
-    for (int channel = 0; channel < 3; ++channel) {
-        if (chroma[channel] > 0.0f) {
-            chromaScale = std::min(
-                chromaScale, (1.0f - luminance) / chroma[channel]);
-        } else if (chroma[channel] < 0.0f) {
-            chromaScale = std::min(
-                chromaScale, luminance / -chroma[channel]);
-        }
+// The working image a screen or file output accepts: RGBA F32, linear Rec.2020, finite.
+bool checkOutputSource(const WorkingImage &source, QString *error)
+{
+    if (source.isNull()) {
+        if (error)
+            *error = QCoreApplication::translate("ColorPipeline", "L'image de travail est vide.");
+        return false;
     }
-    return neutral + chroma * std::clamp(chromaScale, 0.0f, 1.0f);
+    if (!(source.linearRgba.depth() == ipr::Depth::F32 && source.linearRgba.channels() == 4)) {
+        if (error)
+            *error = UserMessage::logged(QCoreApplication::translate("ColorPipeline", "IPR n’a pas pu préparer le rendu couleur de cette image. Les détails sont dans le journal (Aide > Ouvrir le dossier du journal)."), "L'image de travail doit être en RGBA flottant 32 bits.");
+        return false;
+    }
+    if (source.colorSpace != workingColorSpace()) {
+        if (error)
+            *error = UserMessage::logged(QCoreApplication::translate("ColorPipeline", "IPR n’a pas pu préparer le rendu couleur de cette image. Les détails sont dans le journal (Aide > Ouvrir le dossier du journal)."), "L'image de travail n'est pas en Rec.2020 linéaire.");
+        return false;
+    }
+    if (!ipr::allFinite(source.linearRgba)) {
+        if (error)
+            *error = UserMessage::logged(QCoreApplication::translate("ColorPipeline", "IPR n’a pas pu préparer le rendu couleur de cette image. Les détails sont dans le journal (Aide > Ouvrir le dossier du journal)."), "L'image de travail contient des valeurs non finies.");
+        return false;
+    }
+    return true;
 }
 
 QImage toEncodedSrgbRgba64(const ipr::Image &linearRgba)
@@ -146,7 +154,7 @@ WorkingImage fromSourceImage(const QImage &source, QString *error)
                                                           ipr::Depth::F32, 4, linear.bytesPerLine());
     result.linearRgba = rgbaFloat.clone();
     if (!ipr::allFinite(result.linearRgba)) {
-        if (error) *error = UserMessage::logged(QCoreApplication::translate("ColorPipeline", "IPR n’a pas pu préparer le rendu couleur de cette image. Les détails sont dans le journal."), "L'image source contient des valeurs non finies.");
+        if (error) *error = UserMessage::logged(QCoreApplication::translate("ColorPipeline", "IPR n’a pas pu préparer le rendu couleur de cette image. Les détails sont dans le journal (Aide > Ouvrir le dossier du journal)."), "L'image source contient des valeurs non finies.");
         return {};
     }
     result.colorSpace = workingColorSpace();
@@ -172,7 +180,7 @@ WorkingImage fromLinearSrgb(const ipr::Image &rgb, QString *error)
     // Extended range (negative, above 1) is kept; NaN and infinities are refused.
     if (rgb.empty() || !(rgb.depth() == ipr::Depth::F32 && rgb.channels() == 3) || !ipr::allFinite(rgb)) {
         if (error)
-            *error = UserMessage::logged(QCoreApplication::translate("ColorPipeline", "IPR n’a pas pu préparer le rendu couleur de cette image. Les détails sont dans le journal."), "Les données RAW RGB linéaires sont invalides.");
+            *error = UserMessage::logged(QCoreApplication::translate("ColorPipeline", "IPR n’a pas pu préparer le rendu couleur de cette image. Les détails sont dans le journal (Aide > Ouvrir le dossier du journal)."), "Les données RAW RGB linéaires sont invalides.");
         return result;
     }
 
@@ -189,7 +197,7 @@ WorkingImage mapToSrgbGamut(const WorkingImage &source, QString *error)
         !(source.linearRgba.depth() == ipr::Depth::F32 && source.linearRgba.channels() == 4) ||
         !ipr::allFinite(source.linearRgba)) {
         if (error)
-            *error = UserMessage::logged(QCoreApplication::translate("ColorPipeline", "IPR n’a pas pu préparer le rendu couleur de cette image. Les détails sont dans le journal."), "La compression de gamut attend une image RGBA linéaire finie.");
+            *error = UserMessage::logged(QCoreApplication::translate("ColorPipeline", "IPR n’a pas pu préparer le rendu couleur de cette image. Les détails sont dans le journal (Aide > Ouvrir le dossier du journal)."), "La compression de gamut attend une image RGBA linéaire finie.");
         return {};
     }
 
@@ -197,18 +205,18 @@ WorkingImage mapToSrgbGamut(const WorkingImage &source, QString *error)
     result.linearRgba = source.linearRgba.clone();
     WorkingColor::transform(result.linearRgba, WorkingColor::toSrgb());
     if (!ipr::allFinite(result.linearRgba)) {
-        if (error) *error = UserMessage::logged(QCoreApplication::translate("ColorPipeline", "IPR n’a pas pu préparer les couleurs de cette image. Les détails sont dans le journal."), "La conversion de sortie a produit des valeurs non finies.");
+        if (error) *error = UserMessage::logged(QCoreApplication::translate("ColorPipeline", "IPR n’a pas pu préparer les couleurs de cette image. Les détails sont dans le journal (Aide > Ouvrir le dossier du journal)."), "La conversion de sortie a produit des valeurs non finies.");
         return {};
     }
     result.colorSpace = QColorSpace(QColorSpace::SRgbLinear);
     result.dcpContext.reset(); // This is an output derivative, not a reeditable source.
-    // Each pixel on its own: the same result on any number of threads.
+    // In Oklab, the hue kept (#93). Each pixel on its own: the same result on any number of threads.
+    const GamutMapping::Gamut &gamut = GamutMapping::Gamut::srgb();
     ipr::parallelRows(result.linearRgba.height(), [&](int first, int last) {
         for (int y = first; y < last; ++y) {
             ipr::Vec4f *row = result.linearRgba.mutableRow<ipr::Vec4f>(y);
             for (int x = 0; x < result.linearRgba.width(); ++x) {
-                const ipr::Vec3f rgb = mapRgbToSrgbGamut(
-                    {row[x][0], row[x][1], row[x][2]});
+                const ipr::Vec3f rgb = gamut.map({row[x][0], row[x][1], row[x][2]});
                 row[x][0] = rgb[0];
                 row[x][1] = rgb[1];
                 row[x][2] = rgb[2];
@@ -413,27 +421,8 @@ bool applyTemperatureTint(ipr::Image &linearRgb, int temperature,
 
 QImage toSrgb(const WorkingImage &source, OutputFormat outputFormat, QString *error)
 {
-    if (source.isNull()) {
-        if (error)
-            *error = QCoreApplication::translate("ColorPipeline", "L'image de travail est vide.");
+    if (!checkOutputSource(source, error))
         return {};
-    }
-
-    if (!(source.linearRgba.depth() == ipr::Depth::F32 && source.linearRgba.channels() == 4)) {
-        if (error)
-            *error = UserMessage::logged(QCoreApplication::translate("ColorPipeline", "IPR n’a pas pu préparer le rendu couleur de cette image. Les détails sont dans le journal."), "L'image de travail doit être en RGBA flottant 32 bits.");
-        return {};
-    }
-    if (source.colorSpace != workingColorSpace()) {
-        if (error)
-            *error = UserMessage::logged(QCoreApplication::translate("ColorPipeline", "IPR n’a pas pu préparer le rendu couleur de cette image. Les détails sont dans le journal."), "L'image de travail n'est pas en Rec.2020 linéaire.");
-        return {};
-    }
-    if (!ipr::allFinite(source.linearRgba)) {
-        if (error)
-            *error = UserMessage::logged(QCoreApplication::translate("ColorPipeline", "IPR n’a pas pu préparer le rendu couleur de cette image. Les détails sont dans le journal."), "L'image de travail contient des valeurs non finies.");
-        return {};
-    }
 
     const WorkingImage gamutMapped = mapToSrgbGamut(source, error);
     if (gamutMapped.isNull())
@@ -466,6 +455,58 @@ QImage toSrgb(const WorkingImage &source, OutputFormat outputFormat, QString *er
 
     encoded.setColorSpace(QColorSpace(QColorSpace::SRgb));
     return encoded;
+}
+
+QImage toDisplay(const WorkingImage &source, const DisplayColor::Profile *display, QString *error)
+{
+    if (!display || display->isSrgb())
+        return toSrgb(source, OutputFormat::Preview8Bit, error);
+    if (!display->matrixBased()) {
+        // A table profile: IPR's sRGB rendering, then Qt through the profile's tables.
+        const QImage srgb = toSrgb(source, OutputFormat::HighBitDepth, error);
+        if (srgb.isNull())
+            return {};
+        QImage converted = srgb.convertedToColorSpace(display->colorSpace(), QImage::Format_RGBA8888);
+        if (converted.isNull() && error)
+            *error = QCoreApplication::translate("ColorPipeline", "Impossible de convertir l’image vers le profil de l’écran.");
+        return converted;
+    }
+    if (!checkOutputSource(source, error))
+        return {};
+
+    QImage image(source.linearRgba.width(), source.linearRgba.height(), QImage::Format_RGBA8888);
+    if (image.isNull()) {
+        if (error)
+            *error = QCoreApplication::translate("ColorPipeline", "Impossible de quantifier l'image de travail.");
+        return {};
+    }
+    const ipr::Matrix33f matrix = display->fromWorking();
+    const GamutMapping::Gamut *gamut = display->gamut();
+    if (!gamut) {
+        if (error)
+            *error = QCoreApplication::translate("ColorPipeline", "Impossible de convertir l’image vers le profil de l’écran.");
+        return {};
+    }
+    const auto &tables = display->encodeTables();
+    // Each pixel on its own: the same result on any number of threads. The shared access to the
+    // image is taken first, as scanLine would detach it.
+    uchar *const bits = image.bits();
+    const qsizetype stride = image.bytesPerLine();
+    ipr::parallelRows(source.linearRgba.height(), [&](int first, int last) {
+        for (int y = first; y < last; ++y) {
+            const ipr::Vec4f *row = source.linearRgba.row<ipr::Vec4f>(y);
+            uchar *destination = bits + y * stride;
+            for (int x = 0; x < source.linearRgba.width(); ++x) {
+                const ipr::Vec3f rgb = gamut->map(matrix * ipr::Vec3f{row[x][0], row[x][1], row[x][2]});
+                for (int channel = 0; channel < 3; ++channel)
+                    destination[4 * x + channel] = static_cast<uchar>(std::lround(
+                        std::clamp(encodeWithTable(tables[size_t(channel)], rgb[channel]), 0.0f, 1.0f) * 255.0f));
+                destination[4 * x + 3] = static_cast<uchar>(std::lround(std::clamp(row[x][3], 0.0f, 1.0f) * 255.0f));
+            }
+        }
+    });
+    image.setColorSpace(display->colorSpace());
+    return image;
 }
 
 }

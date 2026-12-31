@@ -97,7 +97,6 @@ int main(int argc,char **argv) {
             const QString path=root.filePath("tests/image/base/"+scene+".CR3");
             const QString before=hash(path);
             RawDecoder::Options options;
-            options.automaticWhiteBalance=false;
             options.preferCameraNeutral=true;
             options.useNormalizationEnvironment=false;
             options.lensCorrectionEnabled=false;
@@ -130,7 +129,7 @@ int main(int argc,char **argv) {
                     const ipr::Image pixels=output(rgba(rgb));
                     records.append(QJsonObject{{"scene",scene},{"feature",feature},{"value",value},
                         {"engine","IPR"},{"settings",QJsonObject{{"temperature",temp},{"tint",tint},
-                        {"normalization",false},{"auto_wb",false},{"lens_correction",false},{"chromatic_aberration",false}}},
+                        {"normalization",false},{"lens_correction",false},{"chromatic_aberration",false}}},
                         {"source_kelvin",context.sourceKelvin},{"source_camera_neutral",QJsonArray{context.cameraNeutral[0],context.cameraNeutral[1],context.cameraNeutral[2]}},
                         {"camera_gains",QJsonArray{gains[0],gains[1],gains[2]}},
                         {"raw_file",path},{"raw_sha256",before},{"dcp_file",context.profilePath},{"dcp_sha256",hash(context.profilePath)},

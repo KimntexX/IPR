@@ -62,6 +62,26 @@ Item {
         const side = geometry ? Math.max(geometry.canvasWidth || 0, geometry.canvasHeight || 0) : 0
         return side > 0 ? side : 1000
     }
+    // The size control shows the brush in pixels of the photo, without a binding (#96): its slider
+    // clamps a value outside its range (that of the previous photo, until the range follows) and
+    // signals each change of its value; written back, that clamp or rounding changed the brush and
+    // looped. Only a value other than the brush's own, within the range, is an edit; none while
+    // the panel is created, when the slider clamps its initial value.
+    property bool brushSizeShown: false
+    function showBrushSize() {
+        brushSizeControl.value = brushSize * 2 * photoLongSide
+        brushSizeShown = true
+    }
+    function editBrushSize(pixels) {
+        if (!brushSizeShown)
+            return
+        const shown = Math.min(brushSizeControl.maximumValue,
+                               Math.max(brushSizeControl.minimumValue, brushSize * 2 * photoLongSide))
+        if (Math.abs(pixels - shown) > 1e-6)
+            brushSize = pixels / (2 * photoLongSide)
+    }
+    onBrushSizeChanged: showBrushSize()
+    onPhotoLongSideChanged: showBrushSize()
     property real brushFeather: 0.5
     property real brushFlow: 1
     property alias showZone: zoneCheck.checked
@@ -323,7 +343,10 @@ Item {
             cancelObject()
     }
     onSelectedShapeChanged: Qt.callLater(reload)
-    Component.onCompleted: reload()
+    Component.onCompleted: {
+        showBrushSize()
+        reload()
+    }
 
     // The zone shows only while this tab is open, on demand or while a range slider is held:
     // what those sliders select is hard to judge from the edit alone.
@@ -714,7 +737,7 @@ Item {
                     maximumValue: 100
                     resetValue: 100
                     adjustmentEnabled: root.currentMask !== null
-                    onValueEdited: if (!root.syncing) root.controls.setOpacity(root.selectedMask, value / 100)
+                    onValueEdited: (value) => { if (!root.syncing) root.controls.setOpacity(root.selectedMask, value / 100) }
                 }
 
                 Label {
@@ -804,6 +827,7 @@ Item {
                         : root.tool === "object" ? qsTr("Zone choisie par le modèle de détection. Ajoutez, soustrayez ou intersectez une autre forme pour la corriger.") : ""
                 }
                 AdjustmentControl {
+                    id: brushSizeControl
                     helpText: qsTr("Ajuste le diamètre du pinceau de masque, en pixels de la photo : jusqu’à 1 pixel pour les détails fins.")
                     objectName: "maskBrushSize"
                     visible: root.tool === "brush"
@@ -815,9 +839,10 @@ Item {
                     maximumValue: Math.max(2, Math.round(0.6 * root.photoLongSide))
                     resetValue: Math.max(1, Math.round(0.1 * root.photoLongSide))
                     increment: 1
-                    value: root.brushSize * 2 * root.photoLongSide
                     adjustmentEnabled: true
-                    onValueEdited: root.brushSize = value / (2 * root.photoLongSide)
+                    // Shown again once the slider has taken the range of a new photo.
+                    onMaximumValueChanged: Qt.callLater(root.showBrushSize)
+                    onValueEdited: (value) => root.editBrushSize(value)
                 }
                 AdjustmentControl {
                     helpText: qsTr("Adoucit les bords des prochains coups de pinceau.")
@@ -831,7 +856,7 @@ Item {
                     resetValue: 50
                     value: root.brushFeather * 100
                     adjustmentEnabled: true
-                    onValueEdited: root.brushFeather = value / 100
+                    onValueEdited: (value) => root.brushFeather = value / 100
                 }
                 AdjustmentControl {
                     helpText: qsTr("Dose la quantité de masque déposée par le pinceau.")
@@ -846,7 +871,7 @@ Item {
                     resetValue: 100
                     value: root.brushFlow * 100
                     adjustmentEnabled: true
-                    onValueEdited: root.brushFlow = value / 100
+                    onValueEdited: (value) => root.brushFlow = value / 100
                 }
                 AdjustmentControl {
                     helpText: qsTr("Ajuste la largeur du cône près de son origine.")
@@ -859,7 +884,7 @@ Item {
                     minimumValue: 0; maximumValue: 800; resetValue: 12
                     valueText: Number(value).toLocaleString(Qt.locale(), "f", 1)
                     adjustmentEnabled: root.currentShape !== null
-                    onValueEdited: root.sendShapeField("startWidth", value / 100)
+                    onValueEdited: (value) => root.sendShapeField("startWidth", value / 100)
                 }
                 AdjustmentControl {
                     helpText: qsTr("Ajuste la largeur du cône près de son extrémité.")
@@ -872,7 +897,7 @@ Item {
                     minimumValue: 0; maximumValue: 800; resetValue: 40
                     valueText: Number(value).toLocaleString(Qt.locale(), "f", 1)
                     adjustmentEnabled: root.currentShape !== null
-                    onValueEdited: root.sendShapeField("endWidth", value / 100)
+                    onValueEdited: (value) => root.sendShapeField("endWidth", value / 100)
                 }
                 AdjustmentControl {
                     helpText: qsTr("Étale la lumière du spot de la pointe vers la base.")
@@ -885,7 +910,7 @@ Item {
                     minimumValue: 0; maximumValue: 100; resetValue: 70
                     valueText: Math.round(value)
                     adjustmentEnabled: root.currentShape !== null
-                    onValueEdited: root.sendShapeField("diffusion", value / 100)
+                    onValueEdited: (value) => root.sendShapeField("diffusion", value / 100)
                 }
                 AdjustmentControl {
                     helpText: qsTr("Adoucit la transition entre la zone de la forme et son extérieur.")
@@ -899,7 +924,7 @@ Item {
                     maximumValue: 100
                     resetValue: 50
                     adjustmentEnabled: true
-                    onValueEdited: root.sendShapeField("feather", value / 100)
+                    onValueEdited: (value) => root.sendShapeField("feather", value / 100)
                 }
                 AdjustmentControl {
                     helpText: qsTr("Fait tourner la forme sélectionnée.")
@@ -913,7 +938,7 @@ Item {
                     minimumValue: -180
                     maximumValue: 180
                     adjustmentEnabled: true
-                    onValueEdited: root.sendShapeField("angle", value)
+                    onValueEdited: (value) => root.sendShapeField("angle", value)
                 }
                 AdjustmentControl {
                     helpText: qsTr("Fixe la limite sombre de la plage de luminance sélectionnée.")
@@ -926,7 +951,7 @@ Item {
                     valueText: Math.round(value)
                     maximumValue: 100
                     adjustmentEnabled: true
-                    onValueEdited: root.sendShapeField("rangeLow", value / 100)
+                    onValueEdited: (value) => root.sendShapeField("rangeLow", value / 100)
                 }
                 AdjustmentControl {
                     helpText: qsTr("Fixe la limite claire de la plage de luminance sélectionnée.")
@@ -940,7 +965,7 @@ Item {
                     maximumValue: 100
                     resetValue: 100
                     adjustmentEnabled: true
-                    onValueEdited: root.sendShapeField("rangeHigh", value / 100)
+                    onValueEdited: (value) => root.sendShapeField("rangeHigh", value / 100)
                 }
                 AdjustmentControl {
                     helpText: qsTr("Adoucit la transition aux limites de la plage de luminance.")
@@ -954,7 +979,7 @@ Item {
                     maximumValue: 100
                     resetValue: 10
                     adjustmentEnabled: true
-                    onValueEdited: root.sendShapeField("rangeFeather", value / 100)
+                    onValueEdited: (value) => root.sendShapeField("rangeFeather", value / 100)
                 }
                 PreferenceCheckBox {
                     HelpTip { text: qsTr("Échange l’intérieur et l’extérieur de la forme.") }
@@ -1010,7 +1035,7 @@ Item {
                                 // The same colours as the Settings tab's sliders.
                                 trackColors: modelData.track || []
                                 adjustmentEnabled: root.currentMask !== null
-                                onValueEdited: if (!root.syncing) root.controls.setValue(root.selectedMask, modelData.key, value)
+                                onValueEdited: (value) => { if (!root.syncing) root.controls.setValue(root.selectedMask, modelData.key, value) }
                             }
                         }
                     }

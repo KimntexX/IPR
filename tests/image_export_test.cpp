@@ -709,8 +709,7 @@ bool verifyDngOutput(ImageEditor &editor, const QString &directory)
     firstDng.close();
     const auto imported = ImageImport::load(
         expectedPath,
-        RawDecoder::Options{
-            true, {directory + QStringLiteral("/empty-profile-directory")}});
+        RawDecoder::Options{{directory + QStringLiteral("/empty-profile-directory")}});
     if (imported.image.isNull())
         std::cerr << "DNG decode error: " << imported.error.toStdString() << '\n';
     return check(!imported.image.isNull() && imported.capabilities.cameraDevelopment &&

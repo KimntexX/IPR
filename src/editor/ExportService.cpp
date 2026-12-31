@@ -144,10 +144,7 @@ BatchResult applyToFiles(const QStringList &files, const Settings &settings, boo
         }
         // Retouches can be copied across cameras; RAW profiles cannot.
         Settings copied = RecipeTransfer::ontoPhoto(settings, target.settings);
-        if (target.settings.automaticWhiteBalance) {
-            copied.temperature = target.settings.temperature;
-            copied.tint = target.settings.tint;
-        } else if (asShot) {
+        if (asShot) {
             copied.temperature = static_cast<int>(std::lround(
                 ImageImport::referenceWhiteBalanceKelvin(fileName).value_or(5200.0)));
             copied.tint = 0;
@@ -162,23 +159,39 @@ BatchResult applyToFiles(const QStringList &files, const Settings &settings, boo
     return result;
 }
 
+namespace {
+// The file's sidecar, or the one it would get when opened: as-shot temperature, its history begun.
+Sidecar::Document savedOrOpening(const QString &fileName, const UserImageMetadata &metadata)
+{
+    Sidecar::Document target;
+    if (std::optional<Sidecar::Document> saved = Sidecar::read(fileName)) {
+        target = std::move(*saved);   // a newer IPR's file is then refused by Sidecar::write
+        if (target.history.isEmpty())
+            target.history.reset(RecipeCodec::encodeRecipe(target.settings, target.raw));
+    } else {
+        target.metadata = metadata;
+        target.raw.normalizationEnabled = true;
+        target.settings.temperature = static_cast<int>(std::lround(
+            ImageImport::referenceWhiteBalanceKelvin(fileName).value_or(5200.0)));
+        target.history.reset(RecipeCodec::encodeRecipe(target.settings, target.raw));
+    }
+    return target;
+}
+}
+
+bool annotateFile(const QString &fileName, const UserImageMetadata &metadata)
+{
+    Sidecar::Document target = savedOrOpening(fileName, metadata);
+    target.metadata = metadata;
+    return Sidecar::write(fileName, target);
+}
+
 BatchResult markFiles(const QStringList &files, const PhotoSignature::Mark &mark,
                       const QHash<QString, UserImageMetadata> &annotations)
 {
     BatchResult result;
     for (const QString &fileName : files) {
-        Sidecar::Document target;
-        if (std::optional<Sidecar::Document> saved = Sidecar::read(fileName)) {
-            target = std::move(*saved);   // a newer IPR's file is then refused by Sidecar::write
-            if (target.history.isEmpty())
-                target.history.reset(RecipeCodec::encodeRecipe(target.settings, target.raw));
-        } else {
-            target.metadata = annotations.value(fileName);
-            target.raw.normalizationEnabled = true;
-            target.settings.temperature = static_cast<int>(std::lround(
-                ImageImport::referenceWhiteBalanceKelvin(fileName).value_or(5200.0)));
-            target.history.reset(RecipeCodec::encodeRecipe(target.settings, target.raw));
-        }
+        Sidecar::Document target = savedOrOpening(fileName, annotations.value(fileName));
         if (target.settings.signature == mark) {
             ++result.written;   // already so: nothing to record
             continue;

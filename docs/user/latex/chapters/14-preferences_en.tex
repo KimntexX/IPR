@@ -1,9 +1,10 @@
-% translation-source: docs/user/latex/chapters/14-preferences.tex; sha256: 1853a74a5c0c9cb7141599b4aba1569161ab4a21345164eadb9cdc4a0f846c9b
+% translation-source: docs/user/latex/chapters/14-preferences.tex; sha256: 8ba25a6766ff85b3a2a0fe7ca5c34ffc8b240a9114d9ff181e1370a992aaef5c
 \chapter{Preferences and layout}
 \section{Open preferences}
 In the \emph{Preferences} menu, choose \emph{Preferences…}
 or press the default shortcut, \touche{Ctrl + comma}. The tabs are
-\emph{Interface}, \emph{Appearance}, \emph{Advanced RAW}, and \emph{Shortcuts}.
+\emph{Interface}, \emph{Appearance}, \emph{Advanced RAW}, \emph{Display},
+\emph{Lenses}, and \emph{Shortcuts}.
 Interface preferences are distinct from each photo's edits.
 
 \section{Interface}
@@ -30,6 +31,22 @@ as you move the pointer over them.
 To turn off help tips, clear \emph{Show Help Tips After 2 Seconds} in
 the \emph{Interface} tab. Camera noise qualification has a separate
 entry in the \emph{Preferences} menu (section~\ref{sect:qualifier-bruit}).
+
+\section{Display}
+The \emph{Display} tab shows the color (ICC) profile of each monitor and the one
+the preview follows. IPR converts the preview, the zoom, the comparison and the
+thumbnails for the monitor that shows its window, and again when the window moves
+to another monitor. On a wide-gamut monitor (Display P3, Adobe RGB), the saturated
+colors the monitor can show are no longer reduced to sRGB.
+
+The \emph{Convert the preview for the monitor's profile} box compares with a plain
+sRGB preview. \emph{Choose an ICC file…} uses a profile made by a calibration
+device instead of the system's; \emph{System profile} goes back to the latter.
+
+\attention{Only the display follows the monitor: exports, the histogram and the
+RGB readouts stay in sRGB. On Windows, when HDR or automatic color management is
+on, Windows converts by itself and IPR sends it sRGB. A profile describes the
+monitor but does not calibrate it.}
 
 \section{Lenses}
 The \emph{Lenses} tab chooses the source of the lens corrections and installs the
@@ -78,3 +95,15 @@ gives the version, to quote in a report, the IPR licence (GNU AGPL, version 3
 or later) and the list of delivered components with their licences.
 \emph{Read the Licences…} shows the texts installed with the program; a
 development copy has none.
+
+\emph{Open the Log Folder} shows the file \texttt{ipr.log}, where IPR notes the
+version in use, the course of the long tasks (opening, export, stacking,
+panorama, HDR) and the details of errors. The messages that refer to the log
+point to this menu. The folder is
+\texttt{\%LOCALAPPDATA\%\textbackslash IPR\textbackslash IPR\textbackslash logs} on Windows,
+\texttt{\textasciitilde/.local/share/IPR/IPR/logs} on Linux (in the application's
+data folder for the Flatpak) and
+\texttt{\textasciitilde/Library/Application Support/IPR/IPR/logs} on macOS. The log
+stays on the computer: nothing is sent, and it holds no photo, password or
+token. At most five files of 2 MB are kept, the oldest removed. Attaching
+\texttt{ipr.log} to a report helps find the cause of a failure.

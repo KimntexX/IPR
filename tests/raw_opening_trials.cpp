@@ -10,7 +10,7 @@ int main(int argc,char **argv) {
         for(const auto item:spec["scenes"].toArray()) {
             const auto scene=item.toObject();const QString path=scene["RAW"].toString(),sourceHash=digest(path);
             out<<"Trial "<<path<<Qt::endl;
-            RawDecoder::Options options;options.automaticWhiteBalance=false;options.preferCameraNeutral=true;options.useNormalizationEnvironment=false;options.lensCorrectionEnabled=false;options.chromaticAberrationEnabled=false;
+            RawDecoder::Options options;options.preferCameraNeutral=true;options.useNormalizationEnvironment=false;options.lensCorrectionEnabled=false;options.chromaticAberrationEnabled=false;
             ImageMetadata metadata;QString error;auto full=RawDecoder::decode(path,options,&metadata,&error);
             if(full.isNull()||!full.dcpContext)throw std::runtime_error(error.toStdString());
             auto current=sample3(full.linearRgba);

@@ -214,14 +214,14 @@ int main(int argc, char **argv)
                 return result;
             }, &error), "Cannot register mock decoder");
         TestRecipes::Decode decode;
-        decode.automaticWhiteBalance = decode.chromaticAberration = true;
+        decode.chromaticAberration = true;
         TestRecipes::load("sample.generatormockraw", decode);
-        check(received.automaticWhiteBalance && !received.lensCorrectionEnabled
+        check(!received.lensCorrectionEnabled
               && received.chromaticAberrationEnabled && received.preferCameraNeutral
               && !received.useNormalizationEnvironment, "RAW decode options incorrect");
         // Base decode: the IHM's default RAW calibration, optics off like the LR references.
         TestRecipes::load("sample.generatormockraw");
-        check(!received.automaticWhiteBalance && !received.lensCorrectionEnabled
+        check(!received.lensCorrectionEnabled
               && !received.chromaticAberrationEnabled
               && received.normalizationManifest == RawSelection::defaultManifest()
               && !received.normalizationManifest.isEmpty(), "Base decode differs from the IHM recipe");

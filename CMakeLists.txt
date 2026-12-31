@@ -64,6 +64,10 @@ set(IPR_INCLUDE_DIRECTORIES
 set(IPR_ENGINE_SOURCES
     src/app/UiPreferences.h
     src/app/UiPreferences.cpp
+    src/app/MonitorProfiles.h
+    src/app/MonitorProfiles.cpp
+    src/app/DisplayColorManager.h
+    src/app/DisplayColorManager.cpp
     src/app/SignatureLibrary.h
     src/app/SignatureLibrary.cpp
     src/remote/CredentialStore.cpp
@@ -75,6 +79,8 @@ set(IPR_ENGINE_SOURCES
     src/storage/StorageLocation.cpp
     src/app/ApplicationInfo.h
     src/app/ApplicationInfo.cpp
+    src/app/ApplicationLog.h
+    src/app/ApplicationLog.cpp
     src/app/Language.h
     src/app/Language.cpp
     src/cache/DecodedImageCache.h
@@ -117,6 +123,10 @@ set(IPR_ENGINE_SOURCES
     src/core/WorkingColorSpace.h
     src/core/ImageMath.h
     src/core/ColorPipeline.cpp
+    src/core/GamutMapping.h
+    src/core/GamutMapping.cpp
+    src/core/DisplayColor.h
+    src/core/DisplayColor.cpp
     src/core/ColorMixer.h
     src/core/ColorMixer.cpp
     src/core/ColorMixerModel.h
@@ -248,6 +258,8 @@ set(IPR_ENGINE_SOURCES
     src/editor/PhotoInfo.cpp
     src/editor/Prefetcher.h
     src/editor/Prefetcher.cpp
+    src/editor/PreviewAhead.h
+    src/editor/PreviewAhead.cpp
     src/editor/RetouchControls.h
     src/editor/RetouchControls.cpp
     src/editor/ExportService.cpp
@@ -259,6 +271,8 @@ set(IPR_ENGINE_SOURCES
     src/editor/RenderChain.cpp
     src/editor/DetailTiles.h
     src/editor/DetailTiles.cpp
+    src/profiles/AutoWhiteBalance.h
+    src/profiles/AutoWhiteBalance.cpp
     src/profiles/CameraProfileEngine.h
     src/profiles/CameraProfileEngine.cpp
     src/profiles/CameraProfileLibrary.h
@@ -361,6 +375,7 @@ set(IPR_QML_FILES
     src/qml/ImageCanvasBackground.qml
     src/qml/AdvancedRawPreferencesPane.qml
     src/qml/OpticsPreferencesPane.qml
+    src/qml/DisplayPreferencesPane.qml
     src/qml/CameraProfilesDialog.qml
     src/qml/InterfacePaletteSelector.qml
     src/qml/AppMenu.qml
@@ -435,12 +450,19 @@ target_link_libraries(iprEngine
 )
 
 if(WIN32)
-    target_link_libraries(iprEngine PRIVATE Advapi32)
+    # Gdi32 and User32: the monitors' ICC profiles and their colour mode (#94).
+    target_link_libraries(iprEngine PRIVATE Advapi32 Gdi32 User32)
 elseif(APPLE)
     find_library(IPR_SECURITY_FRAMEWORK Security REQUIRED)
     find_library(IPR_COREFOUNDATION_FRAMEWORK CoreFoundation REQUIRED)
-    target_link_libraries(iprEngine PRIVATE ${IPR_SECURITY_FRAMEWORK} ${IPR_COREFOUNDATION_FRAMEWORK})
+    find_library(IPR_APPLICATIONSERVICES_FRAMEWORK ApplicationServices REQUIRED)
+    target_link_libraries(iprEngine PRIVATE ${IPR_SECURITY_FRAMEWORK} ${IPR_COREFOUNDATION_FRAMEWORK}
+                                            ${IPR_APPLICATIONSERVICES_FRAMEWORK})
 elseif(UNIX)
+    # colord, over D-Bus, gives each monitor's ICC profile (#94).
+    find_package(Qt6 REQUIRED COMPONENTS DBus)
+    target_link_libraries(iprEngine PRIVATE Qt6::DBus)
+    target_compile_definitions(iprEngine PRIVATE IPR_WITH_COLORD=1)
     # The Secret Service (or its Flatpak portal) keeps the drives' tokens.
     find_package(PkgConfig REQUIRED)
     pkg_check_modules(IPR_LIBSECRET REQUIRED IMPORTED_TARGET libsecret-1)
@@ -457,6 +479,28 @@ if(IPR_ENABLE_LIBRAW)
     )
 
     if(LIBRAW_INCLUDE_DIR AND LIBRAW_LIBRARY)
+        # The version the decoding was validated with (Windows, vcpkg). A package shipping
+        # another one decodes differently: Ubuntu's 0.21.2 reads wrong CR3 black levels (#96).
+        set(IPR_LIBRAW_VALIDATED_VERSION "0.22.3")
+        file(GLOB IPR_LIBRAW_VERSION_HEADER "${LIBRAW_INCLUDE_DIR}/libraw/libraw_version.h" "${LIBRAW_INCLUDE_DIR}/libraw_version.h")
+        set(IPR_LIBRAW_VERSION "unknown")
+        if(IPR_LIBRAW_VERSION_HEADER)
+            list(GET IPR_LIBRAW_VERSION_HEADER 0 IPR_LIBRAW_VERSION_HEADER)
+            file(STRINGS "${IPR_LIBRAW_VERSION_HEADER}" IPR_LIBRAW_VERSION_LINES
+                 REGEX "^#define LIBRAW_(MAJOR|MINOR|PATCH)_VERSION[ \t]+[0-9]+")
+            foreach(part MAJOR MINOR PATCH)
+                string(REGEX REPLACE ".*#define LIBRAW_${part}_VERSION[ \t]+([0-9]+).*" "\\1" IPR_LIBRAW_${part}
+                       "${IPR_LIBRAW_VERSION_LINES}")
+            endforeach()
+            set(IPR_LIBRAW_VERSION "${IPR_LIBRAW_MAJOR}.${IPR_LIBRAW_MINOR}.${IPR_LIBRAW_PATCH}")
+        endif()
+        if(NOT IPR_LIBRAW_VERSION STREQUAL IPR_LIBRAW_VALIDATED_VERSION)
+            if(IPR_DEPLOY_MODE STREQUAL "standalone" AND NOT APPLE)
+                message(FATAL_ERROR "LibRaw ${IPR_LIBRAW_VERSION} found, but a standalone package ships the validated "
+                                    "${IPR_LIBRAW_VALIDATED_VERSION}: on Linux, build it with scripts/build_libraw.py")
+            endif()
+            message(WARNING "LibRaw ${IPR_LIBRAW_VERSION} found; the decoding is validated with ${IPR_LIBRAW_VALIDATED_VERSION}")
+        endif()
         target_include_directories(iprEngine PUBLIC ${LIBRAW_INCLUDE_DIR})
         target_link_libraries(iprEngine PUBLIC ${LIBRAW_LIBRARY})
         target_compile_definitions(iprEngine PUBLIC IPR_WITH_LIBRAW=1)
@@ -665,6 +709,9 @@ if(BUILD_TESTING AND IPR_ENABLE_LIBRAW AND LIBRAW_INCLUDE_DIR AND LIBRAW_LIBRARY
     add_executable(editLatencyProbe EXCLUDE_FROM_ALL tests/edit_latency_probe.cpp)
     target_link_libraries(editLatencyProbe PRIVATE iprEngine)
     qt_add_resources(editLatencyProbe ipr_latency_probe_qml PREFIX "/IPR" FILES ${IPR_QML_FILES})
+    # Culling (#91): previews, fast navigation and peak memory (manual, not in CTest).
+    add_executable(cullingLatencyProbe EXCLUDE_FROM_ALL tests/culling_latency_probe.cpp)
+    target_link_libraries(cullingLatencyProbe PRIVATE iprEngine $<$<PLATFORM_ID:Windows>:psapi>)
     # Adaptive preview, step 1: cost of the zoom's full-resolution render (manual, not in CTest).
     add_executable(detailRenderProbe EXCLUDE_FROM_ALL tests/detail_render_probe.cpp)
     target_link_libraries(detailRenderProbe PRIVATE iprEngine)
@@ -1093,10 +1140,23 @@ if(BUILD_TESTING)
     set_tests_properties(exifFocalPlaneTests PROPERTIES LABELS "unit;raw;profiles" TIMEOUT 20)
     set_tests_properties(canonMakernotesTests PROPERTIES LABELS "unit;raw;profiles" TIMEOUT 20)
     ipr_add_test(cameraProfileEngineTests tests/camera_profile_engine_test.cpp)
+    ipr_add_test(autoWhiteBalanceTests tests/auto_white_balance_test.cpp)
+    set_tests_properties(autoWhiteBalanceTests PROPERTIES LABELS "unit;profiles;color" TIMEOUT 30)
+    ipr_add_test(gamutMappingTests tests/gamut_mapping_test.cpp)
+    set_tests_properties(gamutMappingTests PROPERTIES LABELS "unit;color" TIMEOUT 60)
+    ipr_add_test(applicationLogTests tests/application_log_test.cpp)
+    set_tests_properties(applicationLogTests PROPERTIES LABELS "unit;app" TIMEOUT 60)
     ipr_add_test(preparedProfileCacheTests tests/prepared_profile_cache_test.cpp)
     ipr_add_test(imageCacheControllerTests tests/image_cache_controller_test.cpp)
     ipr_add_test(editorImageCacheTests tests/editor_image_cache_test.cpp)
     set_tests_properties(editorImageCacheTests PROPERTIES LABELS "unit;cache;memory;editor;prefetch" TIMEOUT 30)
+    ipr_add_test(editorCullingTests tests/editor_culling_test.cpp)
+    ipr_add_test(displayColorTests tests/display_color_test.cpp)
+    set_tests_properties(displayColorTests PROPERTIES LABELS "unit;color;display;editor" TIMEOUT 60
+        ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+    ipr_add_test(previewAheadTests tests/preview_ahead_test.cpp)
+    set_tests_properties(previewAheadTests PROPERTIES LABELS "unit;editor;culling" TIMEOUT 20)
+    set_tests_properties(editorCullingTests PROPERTIES LABELS "unit;editor;culling" TIMEOUT 60)
     # Paced by the controller's 500 ms sampling; macOS runners coalesce timers.
     set_tests_properties(imageCacheControllerTests PROPERTIES LABELS "unit;cache;memory;thread" TIMEOUT 60)
     ipr_add_test(thumbnailProviderTests tests/thumbnail_provider_test.cpp)

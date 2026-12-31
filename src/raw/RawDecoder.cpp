@@ -218,7 +218,7 @@ QString librawMessage(int code)
     case LIBRAW_NO_THUMBNAIL:
         return QCoreApplication::translate("RawDecoder", "Aucune vignette embarquée n'est disponible.");
     default:
-        return QCoreApplication::translate("RawDecoder", "Décodage du RAW impossible. Le détail est dans le journal.");
+        return QCoreApplication::translate("RawDecoder", "Décodage du RAW impossible. Le détail est dans le journal (Aide > Ouvrir le dossier du journal).");
     }
 }
 
@@ -319,7 +319,7 @@ bool readBlackLevel(LibRaw &raw, const QString &fileName, std::array<double, 4> 
 bool developedByIpr(const LibRaw &raw, const Options &options)
 {
     const auto &d = raw.imgdata;
-    return !options.automaticWhiteBalance && d.rawdata.raw_image && d.idata.filters >= 1000 &&
+    return d.rawdata.raw_image && d.idata.filters >= 1000 &&
            d.sizes.pixel_aspect == 1.0 &&
            QString::fromLocal8Bit(d.idata.make).trimmed().compare(QStringLiteral("Canon"), Qt::CaseInsensitive) == 0;
 }
@@ -522,7 +522,6 @@ ColorPipeline::WorkingImage decodeCameraDng(const QString &fileName, const Optio
         options.retainedDcpSource->workingContext = image.dcpContext;
         options.retainedDcpSource->whiteBalanceKelvin = content.whiteBalanceKelvin;
         options.retainedDcpSource->defaultProfile = defaultProfile;
-        options.retainedDcpSource->automaticWhiteBalance = false;
         if (metadata)
             options.retainedDcpSource->metadata = *metadata;
     }
@@ -675,8 +674,8 @@ ColorPipeline::WorkingImage decodeWithLibRaw(const QString &fileName,
             metadata->lcpSha256 = QString::fromLatin1(QCryptographicHash::hash(lcpFile.readAll(), QCryptographicHash::Sha256).toHex());
     }
 
-    raw.imgdata.params.use_camera_wb = options.automaticWhiteBalance ? 0 : 1;
-    raw.imgdata.params.use_auto_wb = options.automaticWhiteBalance ? 1 : 0;
+    raw.imgdata.params.use_camera_wb = 1;
+    raw.imgdata.params.use_auto_wb = 0;
     raw.imgdata.params.use_camera_matrix = profiles.dcpPath.isEmpty() ? 1 : 0;
     raw.imgdata.params.no_auto_bright = 1;
     raw.imgdata.params.output_bps = 16;
@@ -714,7 +713,6 @@ ColorPipeline::WorkingImage decodeWithLibRaw(const QString &fileName,
         context.decoderId = QStringLiteral("libraw");
         context.decoderVersion = QString::fromLatin1(LibRaw::version());
         context.iso = int(std::lround(raw.imgdata.other.iso_speed));
-        context.cameraWhiteBalance = !options.automaticWhiteBalance;
         context.nativeBaselineUnknown =
             raw.imgdata.color.dng_levels.baseline_exposure == -999;
         for (int channel = 0; channel < 4; ++channel)
@@ -730,9 +728,10 @@ ColorPipeline::WorkingImage decodeWithLibRaw(const QString &fileName,
             context.nativeBaselineUnknown = false;
         QString normalizationReason;
         const auto calibration = RawNormalization::resolve(manifest, context, &normalizationReason);
-        if (metadata)
+        // The reason only matters, and is only logged, when no rule applies.
+        if (metadata && !calibration)
             metadata->normalizationReason = normalizationReason.isEmpty()
-                ? UserMessage::logged(QCoreApplication::translate("RawDecoder", "Le développement de ce RAW est indisponible avec les réglages choisis. Les détails sont dans le journal."), "Aucune règle compatible avec ce boîtier, profil et mode capteur.")
+                ? UserMessage::logged(QCoreApplication::translate("RawDecoder", "Le développement de ce RAW est indisponible avec les réglages choisis. Les détails sont dans le journal (Aide > Ouvrir le dossier du journal)."), "Aucune règle compatible avec ce boîtier, profil et mode capteur.")
                 : normalizationReason;
         if (calibration) {
             raw.imgdata.color.maximum = raw.imgdata.rawdata.color.maximum = calibration->whiteLevel;
@@ -778,7 +777,7 @@ ColorPipeline::WorkingImage decodeWithLibRaw(const QString &fileName,
                 } catch (const std::exception &exception) {
                     decoded = {};
                     qWarning().noquote() << "IPR development |" << QString::fromLocal8Bit(exception.what());
-                    developed.error = QCoreApplication::translate("RawDecoder", "Le développement du RAW a échoué. Le détail est dans le journal.");
+                    developed.error = QCoreApplication::translate("RawDecoder", "Le développement du RAW a échoué. Le détail est dans le journal (Aide > Ouvrir le dossier du journal).");
                 }
                 if (decoded.empty()) {
                     if (error)
@@ -814,7 +813,7 @@ ColorPipeline::WorkingImage decodeWithLibRaw(const QString &fileName,
             processed->colors != 3) {
             if (error) {
                 *error = result == LIBRAW_SUCCESS
-                             ? QCoreApplication::translate("RawDecoder", "Le RAW n’a pas pu être converti en image exploitable. Les détails sont dans le journal.")
+                             ? QCoreApplication::translate("RawDecoder", "Le RAW n’a pas pu être converti en image exploitable. Les détails sont dans le journal (Aide > Ouvrir le dossier du journal).")
                              : librawMessage((result));
             }
             return {};
@@ -889,7 +888,6 @@ ColorPipeline::WorkingImage decodeWithLibRaw(const QString &fileName,
             options.retainedDcpSource->workingContext = image.dcpContext;
             options.retainedDcpSource->whiteBalanceKelvin = sourceWhiteBalanceKelvin;
             options.retainedDcpSource->defaultProfile = defaultProfile;
-            options.retainedDcpSource->automaticWhiteBalance = options.automaticWhiteBalance;
             options.retainedDcpSource->lensCorrectionEnabled = options.lensCorrectionEnabled;
             options.retainedDcpSource->chromaticAberrationEnabled = options.chromaticAberrationEnabled;
             options.retainedDcpSource->preLensSignal = options.retainPreLensSignal;
@@ -987,6 +985,14 @@ QImage decodeEmbeddedThumbnailWithLibRaw(const QString &fileName,
         buffer.open(QIODevice::ReadOnly);
         QImageReader reader(&buffer);
         reader.setAutoTransform(true);
+        // A CR2 holds only its full-size JPEG: libjpeg decodes it at reduced scale for a smaller
+        // request instead of decoding every pixel and scaling them down (#91).
+        const QSize stored = reader.size();
+        if (maximumSize.isValid() && stored.isValid() &&
+            (stored.width() > maximumSize.width() || stored.height() > maximumSize.height())) {
+            const bool turned = reader.transformation().testFlag(QImageIOHandler::TransformationRotate90);
+            reader.setScaledSize(stored.scaled(turned ? maximumSize.transposed() : maximumSize, Qt::KeepAspectRatio));
+        }
         thumbnail = reader.read();
     } else if (processed->type == LIBRAW_IMAGE_BITMAP && processed->bits == 8) {
         QImage::Format format = QImage::Format_Invalid;
@@ -1092,7 +1098,7 @@ ColorPipeline::WorkingImage applyProfile(const DcpSource &source, const QString 
     // Calibrated camera buffers are bound to the selected profile/white level.
     // Profile changes must resolve calibration/render parameters again by decoding.
     if (source.metadata.rawNormalizationApplied) {
-        if (error) *error = UserMessage::logged(QCoreApplication::translate("RawDecoder", "Le développement de ce RAW est indisponible avec les réglages choisis. Les détails sont dans le journal."), "Un changement de profil calibré nécessite un nouveau décodage.");
+        if (error) *error = UserMessage::logged(QCoreApplication::translate("RawDecoder", "Le développement de ce RAW est indisponible avec les réglages choisis. Les détails sont dans le journal (Aide > Ouvrir le dossier du journal)."), "Un changement de profil calibré nécessite un nouveau décodage.");
         return {};
     }
     const QString path = profile.isEmpty() ? source.defaultProfile : profile;

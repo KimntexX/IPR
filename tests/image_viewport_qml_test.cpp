@@ -481,6 +481,26 @@ int main(int argc, char **argv)
                        "every toolbar action must remain visible when its grid wraps")) return 1;
         }
     }
+    // The camera's preview fades out over IPR's rendering instead of jumping to it (#91).
+    {
+        auto *cameraFrame = viewport->findChild<QQuickItem *>("cameraPreviewFade");
+        viewport->setProperty("cameraSource", QUrl::fromLocalFile(first).toString());
+        for (int i = 0; i < 100 && cameraFrame && cameraFrame->property("status").toInt() != 1; ++i) settle();
+        if (!check(cameraFrame && !cameraFrame->isVisible(), "the camera's preview is held, hidden, while it shows")) return 1;
+        viewport->setProperty("source", QUrl::fromLocalFile(updated));
+        viewport->setProperty("cameraSource", QString());
+        if (!check(cameraFrame->isVisible() && cameraFrame->opacity() > .5,
+                   "when the rendering replaces it, the camera's preview covers it")) return 1;
+        for (int i = 0; i < 40 && cameraFrame->isVisible(); ++i) settle();
+        if (!check(!cameraFrame->isVisible() && cameraFrame->property("source").toUrl().isEmpty(),
+                   "then fades out and is released")) return 1;
+        viewport->setProperty("cameraSource", QUrl::fromLocalFile(first).toString());
+        for (int i = 0; i < 100 && cameraFrame->property("status").toInt() != 1; ++i) settle();
+        viewport->setProperty("cameraSource", QString());
+        viewport->setProperty("imageKey", "photo-B");
+        if (!check(!cameraFrame->isVisible(), "another photo stops the fade")) return 1;
+        viewport->setProperty("imageKey", "photo-A");
+    }
     viewport->setProperty("hasImage", false);
     if (!check(!viewport->property("imageReady").toBool() && !plus->property("enabled").toBool()
             && viewport->property("fitMode").toBool(), "without an image, interactions should be disabled")) return 1;

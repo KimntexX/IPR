@@ -17,7 +17,7 @@ Prefetcher::Prefetcher(ImageCacheController &cache, Submit submit, std::function
     connect(&m_watcher, &QFutureWatcher<Result>::finished, this, &Prefetcher::finished);
 }
 
-void Prefetcher::plan(const QStringList &files, const QString &current)
+void Prefetcher::plan(const QStringList &files, const QString &current, int direction)
 {
     const int index = int(files.indexOf(current));
     if (index < 0) return;
@@ -26,8 +26,9 @@ void Prefetcher::plan(const QStringList &files, const QString &current)
     const auto plan = [this](const QString &file) {
         if (!StorageLocation::keptOnline(file)) m_queue.append(file);
     };
-    if (index + 1 < files.size()) plan(files[index + 1]);
-    if (index > 0) plan(files[index - 1]);
+    const int ahead = direction < 0 ? -1 : 1;
+    for (const int step : {ahead, -ahead})
+        if (index + step >= 0 && index + step < files.size()) plan(files[index + step]);
     if (!m_queue.isEmpty()) m_timer.start();
 }
 

@@ -277,12 +277,26 @@ Les réglages utilisent Rec.2020 linéaire, sans bornage global du master ; les
 bornages propres à certains opérateurs restent explicites. Avant
 l'aperçu et les exports JPEG/PNG/TIFF/DNG, `ColorPipeline::mapToSrgbGamut()`
 convertit les valeurs vers sRGB linéaire, puis ramène les couleurs hors gamut
-dans le cube de sortie. Le mapping actuel borne d'abord les composantes
-négatives, recalcule Y, réduit les Y supérieurs à un, puis la chroma vers le gris
-de même Y jusqu'à ce que les
-trois canaux soient représentables. Contrairement à un `clamp` indépendant de
-R, G et B, cette compression préserve la direction de teinte autant que le
-gamut le permet et évite les franges colorées dans les blancs très lumineux.
+dans le cube de sortie (`GamutMapping`, #93, 30 décembre 2026). Le calcul se
+fait en Oklab, le long d'une droite de teinte constante qui va de la couleur
+vers un gris situé entre sa clarté et celle de la couleur la plus saturée de
+sa teinte dans le gamut (le « cusp », L0 adaptatif d'Ottosson, α = 3) ; la
+couleur prend le point de la frontière sur cette droite, trouvé par
+dichotomie. Un bleu poussé au-delà du gamut devient plus profond au lieu de
+pâlir, ce que faisait l'ancienne réduction de chroma à luminance Y constante
+(le primaire bleu ne porte que 7,2 % de la luminance du blanc). Les couleurs du
+gamut, primaires comprises, restent inchangées : une photo ouverte puis
+exportée sans réglage garde ses couleurs. Une zone de compression douce avant
+la frontière existe en paramètre (`knee`), désactivée car elle modifiait les
+couleurs saturées déjà représentables. Hors gamut, la teinte peut tourner
+de 3° au plus quand cela garde davantage de chroma, chaque degré coûtant
+0,01 de chroma Oklab (`hueFreedom`, `huePenalty`). À côté du primaire bleu, la
+chroma de la frontière chute en quelques degrés vers le cyan : la vibrance,
+qui tourne légèrement les bleus vers le cyan en les poussant, rendait sinon un
+bleu vif plus terne qu'à 0 (chroma 0,213 contre 0,270 sur la mire à
+Vibrance +100, 0,304 avec cette liberté). La recherche n'a lieu que là où les
+cusps voisins promettent ce gain ; ailleurs la teinte est gardée exactement.
+Le même calcul vise le gamut de l'écran pour l'affichage (#94).
 
 ### Flou gaussien
 
@@ -421,7 +435,7 @@ dans `DecodedImageCache`, puis libère immédiatement ses références actives
 `m_original` et `m_editProxy` avant un nouveau décodage. Le cache est un LRU
 borné à **256 Mio** par défaut ; son budget est configurable via la propriété
 `decodedImageCacheBudgetBytes`. Sa clé inclut le chemin canonique, la taille,
-la date de modification et le mode de balance des blancs automatique, ce qui
+la date de modification et les choix de développement RAW, ce qui
 évite de réutiliser une version modifiée du fichier ou des pixels développés
 avec un autre mode RAW. Une consultation remet l'entrée en tête du LRU et le
 dépassement du budget libère les entrées les moins récemment utilisées.

@@ -22,11 +22,27 @@ else()
     endif()
 endif()
 
+# The commit of the sources, for the log (#97): unknown outside a Git checkout.
+set(commit "unknown")
+if(GIT)
+    execute_process(
+        COMMAND "${GIT}" rev-parse --short=12 HEAD
+        WORKING_DIRECTORY "${SOURCE_DIR}"
+        OUTPUT_VARIABLE head
+        RESULT_VARIABLE failed
+        OUTPUT_STRIP_TRAILING_WHITESPACE
+        ERROR_QUIET)
+    if(NOT failed AND NOT head STREQUAL "")
+        set(commit "${head}")
+    endif()
+endif()
+
 set(content "#ifndef IPR_GENERATED_IPRVERSION_H
 #define IPR_GENERATED_IPRVERSION_H
 
 // Written by cmake/IprVersion.cmake at each build.
 #define IPR_VERSION_LABEL \"${version}\"
+#define IPR_SOURCE_COMMIT \"${commit}\"
 
 #endif // IPR_GENERATED_IPRVERSION_H
 ")

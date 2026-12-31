@@ -10,7 +10,7 @@ copying them.
 
 ## Creating and opening
 
-- Select photos in the filmstrip (`Ctrl+click`), right-click, then choose
+- Select photos in the filmstrip (`Ctrl+click`), right-click one of them, then choose
   **Create a Carousel with the Selection…**. **File → New Carousel…** opens an
   empty carousel, as does the **New** button of its window. The carousel opens
   in a separate window: the main window stays usable.
