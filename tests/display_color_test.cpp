@@ -69,6 +69,28 @@ ColorPipeline::WorkingImage randomImage(ipr::Size size)
     return working(rgba);
 }
 
+// What a photograph shows: soft tones over the frame, and a tenth of it in saturated colours, drawn
+// as randomImage draws them. Most of a photograph sits inside the monitor's gamut; randomImage does not.
+ColorPipeline::WorkingImage photographLike(ipr::Size size)
+{
+    std::mt19937 random(94);
+    std::uniform_real_distribution<float> saturated(-0.2f, 1.6f);
+    std::uniform_real_distribution<float> tint(-0.04f, 0.04f);
+    ipr::Image rgba = ipr::Image::create(size, ipr::Depth::F32, 4);
+    for (int y = 0; y < size.height; ++y) {
+        auto *row = rgba.mutableRow<ipr::Vec4f>(y);
+        for (int x = 0; x < size.width; ++x) {
+            if (x < size.width / 4 && y < size.height * 2 / 5) {
+                row[x] = {saturated(random), saturated(random), saturated(random), 1.0f};
+                continue;
+            }
+            const float tone = 0.05f + 0.8f * float(x + y) / float(size.width + size.height);
+            row[x] = {tone + tint(random), tone + tint(random), tone + tint(random), 1.0f};
+        }
+    }
+    return working(rgba);
+}
+
 ColorPipeline::WorkingImage single(const ipr::Vec3f &rgb)
 {
     return working(imagetest::filledWith({4, 4}, {rgb[0], rgb[1], rgb[2], 1.0}));
@@ -208,15 +230,22 @@ void cost()
 {
     QString error;
     const auto p3 = DisplayColor::Profile::fromIcc(QColorSpace(QColorSpace::DisplayP3).iccProfile(), &error);
-    const ColorPipeline::WorkingImage image = randomImage({2048, 1365});
+    const ColorPipeline::WorkingImage photograph = photographLike({2048, 1365});
+    const ColorPipeline::WorkingImage everywhere = randomImage({2048, 1365});
     QElapsedTimer clock;
     clock.start();
-    const QImage srgb = ColorPipeline::toSrgb(image, ColorPipeline::OutputFormat::Preview8Bit);
+    const QImage srgb = ColorPipeline::toSrgb(photograph, ColorPipeline::OutputFormat::Preview8Bit);
     const qint64 srgbMs = clock.restart();
-    const QImage shown = ColorPipeline::toDisplay(image, p3.get());
-    const qint64 displayMs = clock.elapsed();
-    std::cout << "2048 x 1365: sRGB " << srgbMs << " ms, Display P3 " << displayMs << " ms\n";
+    const QImage shown = ColorPipeline::toDisplay(photograph, p3.get());
+    const qint64 displayMs = clock.restart();
+    // Nearly every random pixel lies outside the gamut: the worst case of the Oklab mapping (#93),
+    // followed under a looser bound so that a slower mapping still shows.
+    const QImage worst = ColorPipeline::toDisplay(everywhere, p3.get());
+    const qint64 worstMs = clock.elapsed();
+    std::cout << "2048 x 1365: sRGB " << srgbMs << " ms, Display P3 " << displayMs << " ms, out of gamut "
+              << worstMs << " ms\n";
     check(!srgb.isNull() && !shown.isNull() && displayMs < 1000 * Patience, "the conversion of a proxy stays short");
+    check(!worst.isNull() && worstMs < 3000 * Patience, "a proxy out of gamut everywhere stays bounded");
 }
 
 void editorFollowsTheMonitor()

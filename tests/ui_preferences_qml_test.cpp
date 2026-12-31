@@ -1422,7 +1422,14 @@ int main(int argc, char **argv)
         if (!check(captureReview(window, "export-review"), "optional export review capture should save")) return 1;
         QMetaObject::invokeMethod(root->findChild<QObject *>("exportReviewDialog"), "close");
         if (!check(!QFileInfo::exists(photos.filePath("review-only.tiff")), "review capture must not export a photo")) return 1;
+        // Left open, the carousel would keep IPR running once the main window is closed.
+        auto *carousel = qobject_cast<QWindow *>(root->findChild<QObject *>(QStringLiteral("carouselWindow")));
+        if (!check(carousel != nullptr, "the main window owns the carousel window")) return 1;
+        QMetaObject::invokeMethod(carousel, "present");
+        if (!check(until([&] { return carousel->isVisible(); }, 2000), "the carousel opens")) return 1;
         window->close();
+        if (!check(until([&] { return !carousel->isVisible() && !window->isVisible(); }, 2000),
+                   "closing the main window closes the carousel too")) return 1;
     }
     return checkDriveReview(engine) ? 0 : 1;
 }

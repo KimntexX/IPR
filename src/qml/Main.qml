@@ -69,7 +69,20 @@ ApplicationWindow {
         interval: 1500
         onTriggered: updateDialog.startUp()
     }
-    onClosing: uiPreferences.saveWindow(root)
+    onClosing: (close) => {
+        // The carousel goes with the main window, after its question about unsaved changes;
+        // left open, it would keep IPR running without its main window.
+        if (carouselWindow.visible) {
+            close.accepted = false
+            carouselWindow.whenSaved(function() {
+                carouselWindow.reset()
+                carouselWindow.hide()
+                Qt.callLater(root.close)
+            })
+            return
+        }
+        uiPreferences.saveWindow(root)
+    }
 
     ApplicationActions {
         id: fileActions
@@ -734,6 +747,7 @@ ApplicationWindow {
 
     CarouselWindow {
         id: carouselWindow
+        objectName: "carouselWindow"
         session: imageEditor.carousel
         preferences: uiPreferences
         editor: imageEditor
