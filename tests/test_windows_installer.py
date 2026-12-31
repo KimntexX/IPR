@@ -360,7 +360,8 @@ class WindowsInstallerTests(unittest.TestCase):
                 with self.assertRaises(FileExistsError):
                     installer.build_installer(stage, output, '0.1.20-alpha', lensfun=lensfun)
             archive = output / 'IPR-0.1.20-alpha-windows-x64-repository.zip'
-            self.assertEqual(built, output / 'IPR-0.1.20-alpha-windows-x64-setup.exe')
+            # Resolved on both sides: the runners' TEMP is a short 8.3 path, the builder's output a long one.
+            self.assertEqual(built.resolve(), (output / 'IPR-0.1.20-alpha-windows-x64-setup.exe').resolve())
             with zipfile.ZipFile(archive) as stream:
                 self.assertEqual(stream.namelist(), ['Updates.xml'])
             for path in (built, archive):
