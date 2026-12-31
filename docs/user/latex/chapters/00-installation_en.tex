@@ -16,9 +16,10 @@ each system, followed by the file name: on Windows, in PowerShell,
 delete it and download it again.}
 
 \section{Windows}
-Windows 10 or 11, 64-bit. Two files are offered; both include the AI
-features (denoising and object detection), turned off by default (see the
-chapter on AI).
+Windows 10 or 11, 64-bit. Two files are offered. The portable archive
+always includes the AI features (denoising and object detection); the
+installer offers them as components. Either way, they stay off until they
+are turned on in the preferences (see the chapter on AI).
 
 \paragraph{Installer, recommended.}
 \begin{enumerate}
@@ -28,16 +29,39 @@ programs folder (\chemin{AppData}).
 \item The installer is not signed yet: Windows may show
 “Windows protected your PC”. After checking the checksum, choose
 \emph{More info}, then \emph{Run anyway}.
-\item Follow the wizard. A desktop icon is offered, unticked by default.
-IPR can be started at the end, then from the Start menu.
+\item Follow the wizard. The components page shows a tree:
+ticking a group ticks everything in it, and each item can be ticked on its
+own (see below). IPR can be started at the end, then from the Start menu.
 \end{enumerate}
 
-To move to a new version, run its installer: it replaces the program in the
-same place and closes IPR if it is open. To uninstall, open \emph{Settings},
-\emph{Apps}, \emph{Installed apps}, then choose
-\emph{IPR - Image Processing Room} and \emph{Uninstall}.
-Neither an update nor an uninstallation touches the photos, the \chemin{.ipr}
-sidecars, the preferences or personal profiles.
+\begin{description}
+\item[IPR] the program, required.
+\item[Desktop shortcut] unticked by default.
+\item[AI features] \emph{Denoising} and \emph{Object detection}, ticked by
+default. Without them the installation is lighter; the matching commands then
+say how to add them.
+\item[Profiles and corrections] one group per brand, with IPR's profiles for
+its cameras (ticked by default) and the lens corrections of the Lensfun
+database, per family: compacts, mirrorless, SLR, rangefinders. \emph{Other}
+gathers the Lensfun files without a brand. \emph{Adobe profiles} holds no file:
+only Adobe may distribute them. When ticked, IPR offers on first launch to
+install Adobe DNG Converter, in Adobe's window.
+\end{description}
+
+The Start menu also holds \emph{IPR components and updates}, also reached
+through \emph{Help}, \emph{Components and Updates…} in IPR. This tool adds or
+removes components and installs updates; IPR must be closed while it works.
+IPR can also look for a new version itself (section~\ref{sect:mises-a-jour}).
+
+To uninstall, open \emph{Settings}, \emph{Apps}, \emph{Installed apps}, then
+choose \emph{IPR - Image Processing Room} and \emph{Uninstall}, or remove
+everything from the components tool. Neither an update nor an
+uninstallation touches the photos, the \chemin{.ipr} sidecars, the preferences
+or personal profiles.
+
+\attention{A version of IPR installed before 1.5 used another installer:
+uninstall it first, as above. The new installer detects it and stops while it
+is present. Preferences, personal profiles and photos are kept.}
 
 \paragraph{Portable archive.}
 Extract \chemin{IPR-...-windows-x64-standalone.zip} into a folder you can

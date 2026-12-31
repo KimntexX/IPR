@@ -77,8 +77,8 @@ python scripts/ci.py --action all --profile production --mode standalone \
 
 Sur un poste avec vcpkg, ajouter `--runtime-dir <vcpkg>/installed/x64-windows/bin`,
 `--cmake-arg=-DCMAKE_TOOLCHAIN_FILE=<vcpkg>/scripts/buildsystems/vcpkg.cmake` et
-`--cmake-arg=-DVCPKG_MANIFEST_MODE=OFF`. Si Inno Setup est installé pour le seul
-utilisateur, donner son chemin dans `IPR_ISCC`. Les dossiers de build et de sortie
+`--cmake-arg=-DVCPKG_MANIFEST_MODE=OFF`. Pour l'installateur, donner le dossier
+de Qt Installer Framework (`binarycreator`, `repogen`) dans `IPR_IFW`. Les dossiers de build et de sortie
 doivent être neufs.
 
 **Répétition du 20 décembre 2026, réussie** (étiquette d'essai `v1.0.215`, paquets

@@ -1,4 +1,4 @@
-<!-- translation-source: docs/architecture/build-windows-standalone.md; sha256: 22ec4fcfbf6350356df2349f584d67b187dd8079e9b5e3edd8f17781ec5b1fb5 -->
+<!-- translation-source: docs/architecture/build-windows-standalone.md; sha256: d9aa0f830e20f2920e1f4ec026fd3588597dc6bb939137c606e70e97002f878d -->
 *[Français](build-windows-standalone.md) | [English](build-windows-standalone_en.md)*
 
 # IPR — Windows x64 distributions
@@ -14,14 +14,52 @@ Both distributions use the same verified standalone payload:
 
 - ZIP: extract the whole archive and run `bin/appIPR.exe`. Preferences remain
   in `bin/config/ipr-ui.ini`; the folder must be writable.
-- Inno Setup: `IPR-<version>-windows-x64-setup.exe`, per-user installation under
-  `%LOCALAPPDATA%/Programs/IPR`, without elevation by default. Start menu
-  shortcut, optional desktop shortcut, upgrades with a constant AppId and
-  Windows uninstallation.
+- Qt Installer Framework (IFW, December 31, 2026, [#89](https://github.com/KimntexX/IPR/issues/89)):
+  `IPR-<version>-windows-x64-setup.exe`, a per-user offline installer under
+  `%LOCALAPPDATA%/Programs/IPR`, without elevation. Start menu shortcuts (IPR and
+  "IPR components and updates"), optional desktop shortcut, Windows
+  uninstallation. The maintenance tool `maintenancetool.exe`, installed with
+  IPR, adds or removes components and applies updates from the component
+  repository.
+
+Components form a tree; ticking a group ticks all its items:
+
+| Group | Items | Default |
+| --- | --- | --- |
+| IPR | program, notices (required) | yes |
+| Desktop shortcut | — | no |
+| AI features | denoising, object detection | yes |
+| Profiles and corrections | per brand: IPR camera profiles (DCP), Lensfun lens corrections per family (compact, mirrorless, SLR, rangefinder); "Other" for Lensfun files without a brand; "Adobe profiles" | IPR profiles yes, Lensfun and Adobe no |
+
+The Lensfun files installed are those of the pinned database
+(`config/lensfun-database.json`), downloaded and checked (size and SHA-256)
+at build time; a different file is refused. They go to `bin/lensfun/<commit>/`,
+with the CC BY-SA 3.0 notice. Adobe profiles cannot be redistributed: the
+component holds no file and asks IPR to offer, on first launch, to install
+Adobe DNG Converter.
+
+A versioned component (AI model, IPR profile) has its own version in
+`packaging/windows/components.json`, with the digest of its content. If the
+content changes without a new version, the build fails: otherwise the
+maintenance tool would not offer the update.
+
+An earlier Inno Setup installation (up to 1.4.x) must be uninstalled first: the
+installer detects it and stops. Preferences, personal profiles and photos are
+not touched by that uninstallation.
 
 Target: Windows 10/11 x64. Windows ARM and 32-bit Windows are not certified.
 Qt/QML and third-party DLLs come from the existing packaging process.
 The `system` mode is separate and is not wrapped in this installer.
+
+## Update check
+
+IPR reads `https://ipr.drive-photo.fr/updates/latest.json` (stable channel) at
+most once every 24 hours, and only if the user agreed: the question is asked once
+on first launch, then the checkbox is in Preferences > Interface
+([#36](https://github.com/KimntexX/IPR/issues/36)). The request sends no
+identifier or cookie, only the "IPR" agent. Help > Check for updates runs the
+check on demand. If a newer version exists, IPR offers the maintenance tool when
+IFW installed it, otherwise the download page.
 
 ## Preferences and profiles
 
@@ -34,6 +72,9 @@ Public calibration stays in `bin/config/raw-normalization.json`: a
 distributed resource, separate from user preferences.
 Personal profiles are discovered in `QStandardPaths::AppDataLocation/profiles`:
 `index.json`, `dcp/`, `lcp/`. The uninstaller does not manage them.
+Installed components are read from `components.xml`, written by IFW at the root
+of the installation: a missing AI model or lens correction points to Help >
+Components and updates.
 Restart after adding profiles. Bundled profiles are under `bin/profiles/`,
 with an empty public index.
 
@@ -59,14 +100,17 @@ Prepare a Release standalone build with the same version label as the package.
 From the repository root, adapt the paths and version in this example:
 
 ```powershell
-$env:IPR_ISCC = 'C:/Program Files (x86)/Inno Setup 6/ISCC.exe'
+$env:IPR_IFW = 'C:/Qt/Tools/QtInstallerFramework/4.7/bin'
 ./scripts/package-windows.ps1 -BuildDirectory build-ci -OutputDirectory dist `
   -Mode standalone -Version 0.1.20-alpha -QtRoot 'C:/Qt/6.8.3/msvc2022_64' `
   -RuntimeDirectory 'build-ci/vcpkg_installed/x64-windows/bin' -Installer
 ```
 
-The version is illustrative, not a delivered milestone. Inno Setup 6.3+ is
-required; CI installs 6.7.3. Without `-Installer`, only the ZIP is requested.
+The version is illustrative, not a delivered milestone. Qt Installer Framework
+4.7 provides `binarycreator` and `repogen`; CI installs it with the Qt tools.
+Qt's `lrelease` compiles the wizard's French translation. Without `-Installer`,
+only the ZIP is requested. The pinned Lensfun database is downloaded on each
+build.
 The script does not rebuild C++, refuses existing outputs and does not install
 IPR on the developer's computer. Outputs remain under `dist/`, outside Git.
 
@@ -74,11 +118,16 @@ To compile only the setup from an already measured staging folder:
 
 ```powershell
 python scripts/windows_installer.py --stage 'dist/.staging/IPR-<label>-windows-x64-standalone' `
-  --version '<label>' --output-dir dist --iscc 'PATH/ISCC.exe'
+  --version '<label>' --output-dir dist --qt-root 'C:/Qt/6.8.3/msvc2022_64' `
+  --lensfun 'LENSFUN_FOLDER' --repository 'REPOSITORY_FOLDER'
 ```
 
 The label must match the manifest. This script does not turn a build directory
-or a system package into a standalone package.
+or a system package into a standalone package. `--lensfun` reuses files already
+downloaded (they are checked the same way); `--repository` also writes the
+component repository (`repogen`), to publish at the address in `components.json`
+so that the maintenance tool finds updates. Publishing this repository is not
+yet wired into the release.
 
 ## CI and validation limits
 
@@ -94,10 +143,12 @@ This release's policy permits Windows system/standalone and Ubuntu standalone.
 No macOS package is published; both macOS system architectures remain compiled
 in CI ([#20](https://github.com/KimntexX/IPR/issues/20)).
 
-The disposable hosted Windows GitHub runner tests silent installation,
-reinstallation of the same package, QML startup outside the development
-environment and uninstallation. An unowned file must survive. An existing
-IPR installation blocks this test; it is not run automatically locally.
+The disposable hosted Windows GitHub runner tests silent installation of the
+default components (and the absence of the others), QML startup outside the
+development environment, removing one component and adding another through the
+maintenance tool from the repository produced, then full uninstallation. An
+unowned file must survive. An existing IPR installation blocks this test; it is
+never run on the developer's computer.
 
 Manual checks still needed on a user machine without an SDK: standard account,
 paths with spaces/accents, personal preferences/profiles, upgrades between
@@ -107,7 +158,7 @@ remain, without justifying disabling security.
 
 ## References
 
-- [Inno: non-administrative mode](https://jrsoftware.org/ishelp/topic_setup_privilegesrequired.htm).
-- [Inno: AppId identity](https://jrsoftware.org/ishelp/topic_setup_appid.htm).
-- [Inno: official releases](https://jrsoftware.org/isdl.php).
+- [Qt Installer Framework: manual](https://doc.qt.io/qtinstallerframework/).
+- [Qt Installer Framework: command line](https://doc.qt.io/qtinstallerframework/ifw-cli.html).
+- [Qt Installer Framework: licence](https://doc.qt.io/qtinstallerframework/ifw-license.html).
 - [Qt: application locations](https://doc.qt.io/qt-6/qstandardpaths.html).

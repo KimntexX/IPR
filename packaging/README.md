@@ -20,8 +20,8 @@ les notices de licences et un test de démarrage hors du dépôt. Ce test n'est 
 une validation photographique ni un test sur une machine vierge.
 Les applications ne sont pas signées par un certificat de distribution ; macOS
 reçoit seulement une signature ad hoc. Pas de notarisation. Windows standalone
-peut aussi produire un installateur Inno Setup (`--windows-installer`) : installation
-par utilisateur, préférences dans le dossier Qt utilisateur et profils personnels
+peut aussi produire un installateur Qt Installer Framework (`--windows-installer`) :
+installation par utilisateur, composants au choix (IA, profils, Lensfun), préférences dans le dossier Qt utilisateur et profils personnels
 conservés. Le ZIP reste portable. Voir docs/architecture/build-windows-standalone.md.
 
 Le standalone Linux conserve les bibliothèques de base du système (glibc,
