@@ -1,15 +1,13 @@
 import QtQuick
 import QtQuick.Controls
-import QtQuick.Controls.Basic as Basic
 import QtQuick.Layouts
 
 // A colour chosen in IPR's own window, drawn as the Preferences: a saturation and brightness square
 // for the hue chosen below it, the hexadecimal code, and the colour before and after. accepted() is
 // emitted with selectedColor set; Annuler leaves it as it was.
-Basic.Dialog {
+StandardDialog {
     id: root
     objectName: "colorPickerDialog"
-    required property var preferences
     property color selectedColor: "white"
     // The colour being chosen, as hue, saturation and value from 0 to 1. The hue is kept apart: a
     // grey has none, and moving through one must not lose it.
@@ -18,46 +16,15 @@ Basic.Dialog {
     property real brightness: 1
     readonly property color chosen: Qt.hsva(hue, saturation, brightness, 1)
 
-    anchors.centerIn: Overlay.overlay
     width: 360
-    padding: 20
-    modal: true
-    standardButtons: Dialog.NoButton
 
-    palette.window: preferences.theme.panel
-    palette.windowText: preferences.theme.text
-    palette.text: preferences.theme.text
-    palette.buttonText: preferences.theme.text
-    palette.base: Qt.darker(preferences.theme.panel, 1.10)
-    palette.button: Qt.darker(preferences.theme.panel, 1.10)
-    palette.mid: Qt.tint(preferences.theme.panel, Qt.rgba(
-        preferences.theme.text.r, preferences.theme.text.g, preferences.theme.text.b, 0.25))
-    palette.highlight: Qt.tint(preferences.theme.panel, Qt.rgba(
-        preferences.theme.text.r, preferences.theme.text.g, preferences.theme.text.b, 0.25))
-    palette.highlightedText: preferences.theme.text
-    font.pointSize: 12
-    background: Rectangle { color: root.palette.window; border.color: root.palette.mid; radius: 6 }
-    header: Label {
-        text: root.title
-        padding: 20
-        bottomPadding: 0
-        font.bold: true
-        font.pointSize: 14
-        color: root.palette.text
-        background: Item { }
-    }
-    footer: RowLayout {
-        spacing: 8
-        Item { Layout.fillWidth: true }
+    buttons: [
         PreferenceButton {
-            Layout.bottomMargin: 16
             text: qsTr("Annuler")
             onClicked: root.reject()
-        }
+        },
         PreferenceButton {
             objectName: "acceptColorButton"
-            Layout.rightMargin: 20
-            Layout.bottomMargin: 16
             Layout.preferredWidth: 90
             text: qsTr("Choisir")
             onClicked: {
@@ -65,7 +32,7 @@ Basic.Dialog {
                 root.accept()
             }
         }
-    }
+    ]
 
     // Shows a colour: its hue only when it has one.
     function show(color) {
@@ -108,7 +75,7 @@ Basic.Dialog {
             Rectangle {
                 anchors.fill: parent
                 radius: 4
-                border.color: root.palette.mid
+                border.color: root.midColor
                 gradient: Gradient {
                     GradientStop { position: 0; color: "transparent" }
                     GradientStop { position: 1; color: "black" }
@@ -147,7 +114,7 @@ Basic.Dialog {
                 anchors.topMargin: 3
                 anchors.bottomMargin: 3
                 radius: height / 2
-                border.color: root.palette.mid
+                border.color: root.midColor
                 gradient: Gradient {
                     orientation: Gradient.Horizontal
                     GradientStop { position: 0 / 6; color: "#ff0000" }
@@ -165,7 +132,7 @@ Basic.Dialog {
                 width: 12
                 height: 12
                 radius: 6
-                color: root.palette.text
+                color: root.preferences.theme.text
                 border.color: "#566474"
             }
             MouseArea {
@@ -206,7 +173,7 @@ Basic.Dialog {
                 implicitHeight: 30
                 radius: 4
                 color: root.selectedColor
-                border.color: root.palette.mid
+                border.color: root.midColor
                 Accessible.name: qsTr("Couleur actuelle")
             }
             Rectangle {
@@ -215,7 +182,7 @@ Basic.Dialog {
                 implicitHeight: 30
                 radius: 4
                 color: root.chosen
-                border.color: root.palette.mid
+                border.color: root.midColor
                 Accessible.name: qsTr("Nouvelle couleur")
             }
         }

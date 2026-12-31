@@ -1686,21 +1686,6 @@ IPR is free software: you can redistribute it and modify it under the terms of t
     </message>
 </context>
 <context>
-    <name>ConfirmationFooter</name>
-    <message>
-        <source>Ferme la confirmation et conserve l’état actuel.</source>
-        <translation>Closes the confirmation and keeps the current settings.</translation>
-    </message>
-    <message>
-        <source>Annuler</source>
-        <translation>Cancel</translation>
-    </message>
-    <message>
-        <source>Exécute l’action décrite dans la confirmation.</source>
-        <translation>Performs the action described in the confirmation.</translation>
-    </message>
-</context>
-<context>
     <name>DetailView</name>
     <message>
         <source>ressources insuffisantes ou traitement interrompu</source>
@@ -1980,6 +1965,10 @@ IPR is free software: you can redistribute it and modify it under the terms of t
         <translation>Drives</translation>
     </message>
     <message>
+        <source>Fermer</source>
+        <translation>Close</translation>
+    </message>
+    <message>
         <source>Drives connectés</source>
         <translation>Connected Drives</translation>
     </message>
@@ -2174,6 +2163,18 @@ IPR is free software: you can redistribute it and modify it under the terms of t
     <message>
         <source>Ce DNG contient le rendu développé, pas la mosaïque RAW d’origine.</source>
         <translation>This DNG contains the developed image rather than the original RAW mosaic.</translation>
+    </message>
+    <message>
+        <source>Ferme la vérification sans exporter.</source>
+        <translation>Closes the review without exporting.</translation>
+    </message>
+    <message>
+        <source>Annuler</source>
+        <translation>Cancel</translation>
+    </message>
+    <message>
+        <source>Exporte l’image avec ces réglages.</source>
+        <translation>Exports the image with these settings.</translation>
     </message>
     <message>
         <source>Exporter</source>
@@ -3794,6 +3795,18 @@ Indicative zones of the sRGB preview. Each slider has its own range.</translatio
     <message>
         <source>Réinitialiser les retouches ?</source>
         <translation>Reset Edits?</translation>
+    </message>
+    <message>
+        <source>Ferme la confirmation et garde les retouches.</source>
+        <translation>Closes the confirmation and keeps the edits.</translation>
+    </message>
+    <message>
+        <source>Annuler</source>
+        <translation>Cancel</translation>
+    </message>
+    <message>
+        <source>Remet les retouches de l’image ouverte à leur référence.</source>
+        <translation>Resets the open image’s edits to their reference.</translation>
     </message>
     <message>
         <source>Réinitialiser</source>

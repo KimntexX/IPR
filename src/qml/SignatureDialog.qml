@@ -6,60 +6,23 @@ import QtQuick.Layouts
 // Édition > Signatures… : the user's named signatures, the one chosen in the list shown in a form to
 // change it, and the one written on every export when asked. Each change is kept by the library at
 // once. Drawn as the Preferences: the window's palette, its title, its page and its buttons.
-Basic.Dialog {
+StandardDialog {
     id: root
     objectName: "signatureDialog"
     required property var library
-    required property var preferences
     title: qsTr("Signatures")
-    anchors.centerIn: Overlay.overlay
     width: Math.min(parent ? parent.width - 40 : 940, 940)
     height: Math.min(parent ? parent.height - 40 : 760, 760)
-    padding: 14
-    modal: true
-    standardButtons: Dialog.NoButton
 
-    palette.window: preferences.theme.panel
-    palette.windowText: preferences.theme.text
-    palette.text: preferences.theme.text
-    palette.buttonText: preferences.theme.text
-    palette.base: Qt.darker(preferences.theme.panel, 1.10)
-    palette.button: Qt.darker(preferences.theme.panel, 1.10)
-    palette.mid: Qt.tint(preferences.theme.panel, Qt.rgba(
-        preferences.theme.text.r, preferences.theme.text.g, preferences.theme.text.b, 0.25))
-    palette.highlight: Qt.tint(preferences.theme.panel, Qt.rgba(
-        preferences.theme.text.r, preferences.theme.text.g, preferences.theme.text.b, 0.25))
-    palette.highlightedText: preferences.theme.text
-    font.pointSize: 12
-    background: Rectangle {
-        color: root.preferences.theme.panel
-        border.color: root.palette.mid
-        radius: 6
-    }
-    header: Label {
-        text: root.title
-        leftPadding: 20
-        rightPadding: 14
-        topPadding: 14
-        bottomPadding: 8
-        font.bold: true
-        font.pointSize: 14
-        color: root.preferences.theme.text
-        background: Item { }
-    }
-    footer: RowLayout {
-        spacing: 12
-        Item { Layout.fillWidth: true }
+    buttons: [
         PreferenceButton {
             objectName: "closeSignaturesButton"
-            Layout.rightMargin: 14
-            Layout.bottomMargin: 12
             Layout.preferredWidth: 90
             text: qsTr("Fermer")
             onClicked: root.close()
             HelpTip { text: qsTr("Ferme la fenêtre. Les signatures sont enregistrées au fil des changements.") }
         }
-    }
+    ]
 
     // The page of the form, lighter than the window, as the Preferences' pages.
     readonly property color pageColor: Qt.lighter(preferences.theme.panel, 1.12)
@@ -169,8 +132,8 @@ Basic.Dialog {
                         }
                         background: Rectangle {
                             radius: 4
-                            color: entry.chosen ? root.pageColor : entry.hovered ? root.palette.mid : "transparent"
-                            border.color: entry.chosen ? root.palette.mid : "transparent"
+                            color: entry.chosen ? root.pageColor : entry.hovered ? root.midColor : "transparent"
+                            border.color: entry.chosen ? root.midColor : "transparent"
                         }
                         HelpTip { text: qsTr("Choisit cette signature pour la modifier à droite.") }
                     }
@@ -219,7 +182,7 @@ Basic.Dialog {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
                 color: root.pageColor
-                border.color: root.palette.mid
+                border.color: root.midColor
                 radius: 6
 
                 PreferenceScrollView {
@@ -381,7 +344,7 @@ Basic.Dialog {
                                             radius: 4
                                             color: modelData
                                             border.width: chosen ? 2 : 1
-                                            border.color: chosen ? root.preferences.theme.text : root.palette.mid
+                                            border.color: chosen ? root.preferences.theme.text : root.midColor
                                             Accessible.role: Accessible.Button
                                             Accessible.name: modelData
                                             MouseArea {
@@ -405,7 +368,7 @@ Basic.Dialog {
                                         implicitHeight: 26
                                         radius: 4
                                         color: root.current ? root.current.color : "white"
-                                        border.color: root.palette.mid
+                                        border.color: root.midColor
                                     }
                                 }
 
@@ -460,8 +423,8 @@ Basic.Dialog {
                                             }
                                             background: Rectangle {
                                                 radius: 4
-                                                color: place.chosen || place.down || place.hovered ? root.palette.mid : root.palette.button
-                                                border.color: place.chosen || place.activeFocus ? root.palette.text : root.palette.mid
+                                                color: place.chosen || place.down || place.hovered ? root.midColor : root.fieldColor
+                                                border.color: place.chosen || place.activeFocus ? root.preferences.theme.text : root.midColor
                                                 border.width: place.chosen || place.activeFocus ? 2 : 1
                                             }
                                         }

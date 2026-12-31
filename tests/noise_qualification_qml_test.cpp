@@ -3,11 +3,13 @@
 
 #include <QEventLoop>
 #include <QGuiApplication>
+#include <QList>
 #include <QQmlComponent>
 #include <QQmlContext>
 #include <QQmlEngine>
 #include <QQuickItem>
 #include <QQuickWindow>
+#include <QRectF>
 #include <QTemporaryDir>
 #include <QTimer>
 
@@ -117,15 +119,28 @@ int main(int argc, char **argv)
                    return note && note->isVisible() && note->property("text").toString().contains(QLatin1Char('2'));
                }, 2000), "the two unevenly lit levels are noted, and kept"))
         return 1;
-    // Every button stays inside the window, at its width and in a narrow one.
+    // Every button stays inside the window, the dialog's margin away from its edges, at its width
+    // and in a narrow one, and no two buttons overlap.
     const auto buttonsInside = [&] {
-        const auto *row = qobject_cast<QQuickItem *>(find("qualificationButtons"));
-        if (!row || row->width() <= 0.0 || row->width() > dialog->property("width").toDouble()) return false;
-        for (const QQuickItem *button : row->childItems())
-            if (button->isVisible() && (button->x() + button->width() > row->width() + 0.5 ||
-                                        button->y() + button->height() > row->height() + 0.5))
+        const auto *frame = dialog->property("background").value<QQuickItem *>();
+        const double margin = dialog->property("margin").toDouble();
+        if (!frame || frame->width() <= 0.0 || margin <= 0.0) return false;
+        QList<QRectF> placed;
+        for (const char *name : {"chooseSessionFolderButton", "measureSessionButton", "saveNoiseProfileButton",
+                                 "exportNoiseReportButton", "exportNoiseContributionButton", "newSessionButton",
+                                 "cancelQualificationButton", "closeQualificationButton"}) {
+            const auto *button = qobject_cast<QQuickItem *>(find(name));
+            if (!button) return false;
+            if (!button->isVisible()) continue;
+            const QRectF box = button->mapRectToItem(frame, QRectF(0, 0, button->width(), button->height()));
+            if (box.left() < margin - 0.5 || box.right() > frame->width() - margin + 0.5 ||
+                box.bottom() > frame->height() - margin + 0.5)
                 return false;
-        return true;
+            for (const QRectF &other : placed)
+                if (other.intersects(box)) return false;
+            placed.append(box);
+        }
+        return !placed.isEmpty();
     };
     if (!check(waitFor(buttonsInside, 2000), "the buttons fit the window")) return 1;
     window->setProperty("width", 620);

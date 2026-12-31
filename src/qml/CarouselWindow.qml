@@ -886,7 +886,6 @@ Window {
         anchors.centerIn: Overlay.overlay
         modal: true
         closePolicy: Popup.NoAutoClose
-        padding: 20
         background: Rectangle { color: root.theme.panel; border.color: root.palette.mid; radius: 8 }
         contentItem: ColumnLayout {
             spacing: 12
@@ -966,7 +965,6 @@ Window {
         parent: backgroundButton
         y: backgroundButton.height + 4
         width: 340
-        padding: 12
         background: Rectangle { color: root.theme.panel; border.color: root.palette.mid; radius: 6 }
         contentItem: ColumnLayout {
             spacing: 8
@@ -1078,22 +1076,12 @@ Window {
         onAccepted: folderField.text = selectedFolder.toString()
     }
 
-    Basic.Dialog {
+    StandardDialog {
         id: exportDialog
         objectName: "carouselExportDialog"
         title: qsTr("Exporter les pages")
-        anchors.centerIn: Overlay.overlay
-        width: 560
-        modal: true
-        padding: 16
-        background: Rectangle { color: root.theme.panel; border.color: root.palette.mid; radius: 6 }
-        header: Label {
-            text: exportDialog.title
-            font.bold: true
-            font.pointSize: 13
-            padding: 14
-            color: root.theme.text
-        }
+        preferences: root.preferences
+        width: Math.min(parent ? parent.width - 2 * margin : 560, 560)
         onOpened: {
             nameField.text = session.suggestedName()
             qualityBox.value = Number(root.preferences.value("export/quality")) || 92
@@ -1139,70 +1127,46 @@ Window {
                       .arg(String(root.pageCount).padStart(2, "0")).arg(root.pageWidth).arg(root.pageHeight)
             }
         }
-        footer: RowLayout {
-            spacing: 10
-            Item { Layout.fillWidth: true }
+        buttons: [
             PreferenceButton {
                 text: qsTr("Annuler")
-                Layout.bottomMargin: 12
                 onClicked: exportDialog.close()
-            }
+            },
             PreferenceButton {
                 objectName: "carouselExportStart"
                 text: qsTr("Exporter")
-                Layout.rightMargin: 14
-                Layout.bottomMargin: 12
                 enabled: folderField.text.length > 0
                 onClicked: {
                     session.exportPages(folderField.text, nameField.text, qualityBox.value)
                     exportDialog.close()
                 }
             }
-        }
+        ]
     }
 
-    Basic.Dialog {
+    StandardDialog {
         id: unsavedDialog
         objectName: "carouselUnsavedDialog"
         title: qsTr("Enregistrer le carrousel ?")
-        anchors.centerIn: Overlay.overlay
-        width: 480
-        modal: true
-        padding: 16
-        background: Rectangle { color: root.theme.panel; border.color: root.palette.mid; radius: 6 }
-        header: Label {
-            text: unsavedDialog.title
-            font.bold: true
-            font.pointSize: 13
-            padding: 14
-            color: root.theme.text
-        }
-        contentItem: Label {
-            wrapMode: Text.Wrap
-            text: qsTr("Le carrousel « %1 » a des changements qui ne sont pas enregistrés.").arg(session ? session.title : "")
-        }
-        footer: RowLayout {
-            spacing: 10
-            Item { Layout.fillWidth: true }
+        preferences: root.preferences
+        width: Math.min(parent ? parent.width - 2 * margin : 480, 480)
+        text: qsTr("Le carrousel « %1 » a des changements qui ne sont pas enregistrés.").arg(session ? session.title : "")
+        buttons: [
             PreferenceButton {
                 text: qsTr("Annuler")
-                Layout.bottomMargin: 12
                 onClicked: { root.pendingAction = null; unsavedDialog.close() }
-            }
+            },
             PreferenceButton {
                 text: qsTr("Ne pas enregistrer")
-                Layout.bottomMargin: 12
                 onClicked: {
                     const action = root.pendingAction
                     root.pendingAction = null
                     unsavedDialog.close()
                     if (action) action()
                 }
-            }
+            },
             PreferenceButton {
                 text: qsTr("Enregistrer")
-                Layout.rightMargin: 14
-                Layout.bottomMargin: 12
                 onClicked: {
                     const action = root.pendingAction
                     root.pendingAction = null
@@ -1210,7 +1174,7 @@ Window {
                     root.save(action)
                 }
             }
-        }
+        ]
     }
 
     Connections {
