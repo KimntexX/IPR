@@ -218,7 +218,8 @@ QVariant UiPreferences::normalized(const QString &key, const QVariant &input, bo
     if (key.startsWith(QStringLiteral("sections/")) ||
         key.startsWith(QStringLiteral("layout/show")) || key == QStringLiteral("window/positionSaved") ||
         key == QStringLiteral("neural/enabled") || key == QStringLiteral("segmentation/enabled") ||
-        key == QStringLiteral("display/colorManagement")) {
+        key == QStringLiteral("display/colorManagement") || key == QStringLiteral("updates/enabled") ||
+        key == QStringLiteral("updates/asked") || key == QStringLiteral("installer/adobeOffered")) {
         const QString text = input.toString().trimmed().toLower();
         *ok = text == QStringLiteral("true") || text == QStringLiteral("false") ||
               text == QStringLiteral("1") || text == QStringLiteral("0");

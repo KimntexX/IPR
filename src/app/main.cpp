@@ -23,6 +23,7 @@
 #include "SignatureLibrary.h"
 #include "ThumbnailProvider.h"
 #include "UiPreferences.h"
+#include "UpdateCheck.h"
 
 int main(int argc, char *argv[])
 {
@@ -51,6 +52,12 @@ int main(int argc, char *argv[])
     QObject::connect(&uiPreferences, &UiPreferences::preferencesChanged, &app, applyLensPreferences);
     applyLensPreferences();
     LensSourceService lensSources;
+    // The update check (#36) and the Windows installer's maintenance tool (#89). The smoke test
+    // neither asks nor reads the network.
+    if (smokeTest)
+        uiPreferences.setValue(QStringLiteral("updates/asked"), true);
+    UpdateService updateService(uiPreferences, QCoreApplication::applicationDirPath(),
+                                QStringLiteral(IPR_VERSION_LABEL));
     // Declared before the engine, so that it outlives the interface that reads it.
     ApplicationInfoObject applicationInfo(QCoreApplication::applicationDirPath(), logging ? log.folder() : QString{});
     // The user's signatures (Édition > Signatures…), declared before the engine as well.
@@ -106,6 +113,7 @@ int main(int argc, char *argv[])
     engine.rootContext()->setContextProperty("appInfo", &applicationInfo);
     engine.rootContext()->setContextProperty("noiseQualification", &noiseQualification);
     engine.rootContext()->setContextProperty("lensSources", &lensSources);
+    engine.rootContext()->setContextProperty("updateService", &updateService);
     engine.rootContext()->setContextProperty("displayColor", &displayColor);
 
     // The interface language: the preference, or the system's (P5). A change applies at once.

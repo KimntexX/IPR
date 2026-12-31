@@ -31,7 +31,7 @@ requires the source and dependencies pinned by its evidence.
 
 | Target | Build notes |
 | --- | --- |
-| Windows x64 | MSVC 2022, Qt 6.8.3 in CI, vcpkg from the repository's pinned setup. Standalone builds can also produce the Inno Setup installer. |
+| Windows x64 | MSVC 2022, Qt 6.8.3 in CI, vcpkg from the repository's pinned setup. Standalone builds can also produce the Qt Installer Framework installer, with components. |
 | Ubuntu 24.04 x64 | CI uses the Qt 6.8.3 SDK. The standalone archive bundles application dependencies and retains system ABI dependencies. |
 | macOS arm64 | Native tests and system builds use Homebrew; the standalone bundle uses the Qt SDK. macOS Intel left CI and releases on 14 December 2026: Homebrew no longer ships prebuilt packages for it. Contributors who need it are welcome to maintain it through pull requests. |
 | Debian, Fedora and Arch | The distribution workflow builds against each selected system environment. Its container smoke test and a clean desktop test cover different behavior. |

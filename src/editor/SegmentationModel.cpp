@@ -1,5 +1,7 @@
 #include "SegmentationModel.h"
 
+#include "InstalledComponents.h"
+
 #include <QCoreApplication>
 #include <QCryptographicHash>
 #include <QDir>
@@ -110,7 +112,7 @@ std::optional<Location> locate(const Manifest &manifest, const QString &developm
                       models.filePath(manifest.modelId + QStringLiteral("-decoder.onnx")), false};
     if (QFileInfo::exists(location.encoder) && QFileInfo::exists(location.decoder)) return location;
     fail(reason, QCoreApplication::translate("SegmentationModel", "Le modèle de détection %1 n’est pas installé.")
-                     .arg(manifest.modelId));
+                     .arg(manifest.modelId) + QLatin1Char(' ') + InstalledComponents::addHint(appDir));
     return std::nullopt;
 }
 

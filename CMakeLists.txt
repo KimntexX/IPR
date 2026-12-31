@@ -81,6 +81,10 @@ set(IPR_ENGINE_SOURCES
     src/app/ApplicationInfo.cpp
     src/app/ApplicationLog.h
     src/app/ApplicationLog.cpp
+    src/app/InstalledComponents.h
+    src/app/InstalledComponents.cpp
+    src/app/UpdateCheck.h
+    src/app/UpdateCheck.cpp
     src/app/Language.h
     src/app/Language.cpp
     src/cache/DecodedImageCache.h
@@ -337,6 +341,8 @@ set(IPR_QML_FILES
     src/qml/Main.qml
     src/qml/ApplicationActions.qml
     src/qml/AboutDialog.qml
+    src/qml/UpdateDialog.qml
+    src/qml/StandardDialog.qml
     src/qml/LicencesDialog.qml
     src/qml/AiActivityPopup.qml
     src/qml/HelpTip.qml
@@ -356,7 +362,6 @@ set(IPR_QML_FILES
         src/qml/ProcessingStatus.qml
         src/qml/PanelResizeHandle.qml
         src/qml/ExportReviewDialog.qml
-        src/qml/StandardDialog.qml
     src/qml/RawCalibrationModule.qml
     src/qml/PreferencesDialog.qml
     src/qml/ShortcutsPreferencesPane.qml
@@ -1146,6 +1151,8 @@ if(BUILD_TESTING)
     set_tests_properties(gamutMappingTests PROPERTIES LABELS "unit;color" TIMEOUT 60)
     ipr_add_test(applicationLogTests tests/application_log_test.cpp)
     set_tests_properties(applicationLogTests PROPERTIES LABELS "unit;app" TIMEOUT 60)
+    ipr_add_test(updateCheckTests tests/update_check_test.cpp)
+    set_tests_properties(updateCheckTests PROPERTIES LABELS "unit;app" TIMEOUT 60)
     ipr_add_test(preparedProfileCacheTests tests/prepared_profile_cache_test.cpp)
     ipr_add_test(imageCacheControllerTests tests/image_cache_controller_test.cpp)
     ipr_add_test(editorImageCacheTests tests/editor_image_cache_test.cpp)

@@ -107,7 +107,7 @@ QString installed()
 {
     const QString place = root();
     if (place.isEmpty())
-        return {};
+        return shipped(QCoreApplication::applicationDirPath());
     const QDir databases(place);
     const auto complete = [&](const QString &commit) {
         return QFile::exists(QDir(databases.filePath(commit)).filePath(CompleteMark));
@@ -117,7 +117,21 @@ QString installed()
     for (const QFileInfo &other : databases.entryInfoList(QDir::Dirs | QDir::NoDotAndDotDot, QDir::Time))
         if (hexadecimal(other.fileName(), 40) && complete(other.fileName()))
             return other.absoluteFilePath();
-    return {};
+    return shipped(QCoreApplication::applicationDirPath());
+}
+
+QString shipped(const QString &applicationDirectory)
+{
+    if (applicationDirectory.isEmpty() || !release().valid())
+        return {};
+    const QDir folder(QDir(applicationDirectory).filePath(QStringLiteral("lensfun/") + release().commit));
+    return folder.entryList({QStringLiteral("*.xml")}, QDir::Files).isEmpty() ? QString() : folder.absolutePath();
+}
+
+bool installedWithIpr()
+{
+    const QString folder = installed();
+    return !folder.isEmpty() && folder == shipped(QCoreApplication::applicationDirPath());
 }
 
 QString profileFolder()

@@ -105,4 +105,33 @@ ColumnLayout {
         enabled: root.preferences.writable
         onValueModified: root.preferences.setValue("layout/imageInfoFontSize", value)
     }
+    Label {
+        Layout.fillWidth: true
+        wrapMode: Text.WordWrap
+        text: qsTr("Mises à jour")
+        font.bold: true
+        color: root.preferences.theme.text
+    }
+    PreferenceCheckBox {
+        Layout.leftMargin: 24
+        Layout.fillWidth: true
+        objectName: "preference_updates"
+        HelpTip { text: qsTr("Au démarrage, une fois par jour, IPR lit sur son site le numéro de la dernière version et vous prévient s’il en existe une plus récente.") }
+        text: qsTr("Rechercher les mises à jour au démarrage")
+        // layout changes with every preference: the box follows the file.
+        checked: { root.preferences.layout; return root.preferences.value("updates/enabled") === true }
+        enabled: root.preferences.writable
+        onClicked: {
+            root.preferences.setValue("updates/enabled", checked)
+            root.preferences.setValue("updates/asked", true)
+        }
+    }
+    Label {
+        Layout.fillWidth: true
+        Layout.leftMargin: 24
+        wrapMode: Text.WordWrap
+        text: qsTr("Seul un fichier public du site d’IPR est lu : rien sur vous, vos photos ou votre ordinateur n’est envoyé.")
+        color: root.preferences.theme.secondaryText
+        font.pixelSize: 11
+    }
 }

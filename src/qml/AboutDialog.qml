@@ -25,7 +25,8 @@ StandardDialog {
         { name: "ONNX Runtime", licence: "MIT" },
         { name: "DirectML", licence: qsTr("licence Microsoft DirectML (Windows)") },
         { name: qsTr("Modèle de détection, dérivé de SAM 2.1 (Meta)"), licence: "Apache-2.0" },
-        { name: qsTr("Base Lensfun des objectifs"), licence: qsTr("CC BY-SA 3.0, téléchargée à la demande") }
+        { name: qsTr("Base Lensfun des objectifs"), licence: qsTr("CC BY-SA 3.0, choisie à l’installation ou téléchargée à la demande") },
+        { name: qsTr("Qt Installer Framework (outil des composants et mises à jour, Windows)"), licence: qsTr("GPL-3.0 avec l’exception de The Qt Company") }
     ]
     title: qsTr("À propos d’IPR")
     width: Math.min(parent ? parent.width - 40 : 560, 560)

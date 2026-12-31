@@ -37,6 +37,7 @@ LensSourceService::LensSourceService(Setup setup, QObject *parent) : QObject(par
 {
     m_adobe = CameraProfileEngine::adobeLensProfilesInstalled();
     m_lensfun = LensfunDatabase::installedCommit();
+    m_lensfunWithIpr = LensfunDatabase::installedWithIpr();
 }
 
 LensSourceService::~LensSourceService()
@@ -62,10 +63,12 @@ void LensSourceService::refresh()
 {
     const bool adobe = CameraProfileEngine::adobeLensProfilesInstalled();
     const QString lensfun = LensfunDatabase::installedCommit();
-    if (adobe == m_adobe && lensfun == m_lensfun)
+    const bool withIpr = LensfunDatabase::installedWithIpr();
+    if (adobe == m_adobe && lensfun == m_lensfun && withIpr == m_lensfunWithIpr)
         return;
     m_adobe = adobe;
     m_lensfun = lensfun;
+    m_lensfunWithIpr = withIpr;
     LensSource::sourcesChanged();
     emit stateChanged();
 }

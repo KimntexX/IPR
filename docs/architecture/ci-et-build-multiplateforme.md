@@ -547,28 +547,32 @@ ni l'ergonomie sur une machine utilisateur ; ces validations restent distinctes.
 ## Ajout du 21 octobre 2026 — installateur Windows
 
 `--windows-installer` complète le packaging Windows standalone. Le constructeur
-`scripts/windows_installer.py` compile `packaging/windows/ipr.iss` depuis le
-staging déjà vérifié, sans redéployer Qt ou les DLL. Le ZIP reste disponible ;
+`scripts/windows_installer.py` construit l'installateur depuis le
+staging déjà vérifié, sans redéployer Qt ou les DLL. Depuis le 31 décembre 2026
+([#89](https://github.com/KimntexX/IPR/issues/89)), c'est un installateur Qt
+Installer Framework à composants (IA, profils IPR, Lensfun par marque, Adobe),
+décrits par `packaging/windows/components.json` ; Inno Setup est retiré. Le ZIP reste disponible ;
 les autres OS et le mode system sont inchangés.
 
 La vérification de `patch_ci_cd` compile et teste le setup temporairement,
 sans publier de binaire. Les livraisons `dev`/`main` ajoutent le setup et son
-SHA-256 aux archives du commit validé. Inno Setup 6.7.3 est installé pour
-Windows standalone seulement. Le test d’installation est réservé aux runners
+SHA-256 aux archives du commit validé. Qt Installer Framework est installé
+par `install-qt-action` (outils seuls, `IPR_IFW`) pour Windows standalone seulement. Le test d’installation est réservé aux runners
 GitHub hébergés jetables ; il refuse une installation IPR préexistante.
-Il couvre installation, réinstallation, démarrage et désinstallation, pas
-la mise à niveau depuis chaque version historique ni une validation photographique.
+Il couvre l'installation des composants par défaut, le démarrage, le retrait
+et l'ajout d'un composant par l'outil de maintenance, puis la désinstallation,
+pas la mise à niveau depuis chaque version historique ni une validation photographique.
 
-Le désinstalleur peut relancer une copie temporaire puis quitter avant elle.
+L'outil de maintenance peut relancer une copie temporaire puis quitter avant elle.
 Le test attend donc tout l'arbre de processus dans un
 [Job Object Windows](https://learn.microsoft.com/en-us/windows/win32/procthread/job-objects),
-et vérifie que `uninstall.log` peut être ouvert exclusivement avant le
-nettoyage. Une barrière de démarrage empêche le lanceur de créer ses enfants
+puis vérifie que le dossier d'installation est vide et l'entrée de
+désinstallation retirée. Une barrière de démarrage empêche le lanceur de créer ses enfants
 avant son rattachement au job. L'attente normale est limitée à 120 secondes ;
 en cas d'échec ou d'interruption, le job arrête ses descendants avec une
 attente de terminaison/libération bornée à 15 secondes. Les erreurs restent
 fatales : pas d'ignorance des fichiers verrouillés ni de suppression différée
-annoncée comme un succès. Le test Inno complet reste à confirmer sur le
+annoncée comme un succès. Le test IFW complet reste à confirmer sur le
 runner ; les tests locaux utilisent des processus Python jetables, sans
 installation ni modification du registre utilisateur.
 

@@ -16,9 +16,11 @@ sous Linux, \chemin{sha256sum} ; sous macOS, \chemin{shasum -a 256}.
 le supprimer et le télécharger de nouveau.}
 
 \section{Windows}
-Windows 10 ou 11, 64 bits. Deux fichiers sont proposés ; tous deux
-comprennent les fonctions d’IA (débruitage et détection d’objets),
-désactivées par défaut (voir le chapitre consacré à l’IA).
+Windows 10 ou 11, 64 bits. Deux fichiers sont proposés. L’archive
+portable comprend toujours les fonctions d’IA (débruitage et détection
+d’objets) ; l’installateur les propose comme composants. Dans les deux cas,
+elles restent désactivées tant qu’elles ne sont pas activées dans les
+préférences (voir le chapitre consacré à l’IA).
 
 \paragraph{Installateur, recommandé.}
 \begin{enumerate}
@@ -28,16 +30,44 @@ dans le dossier des programmes de l’utilisateur (\chemin{AppData}).
 \item L’installateur n’est pas encore signé : Windows peut afficher
 « Windows a protégé votre ordinateur ». Après avoir vérifié l’empreinte,
 choisir \emph{Informations complémentaires}, puis \emph{Exécuter quand même}.
-\item Suivre l’assistant. Une icône sur le bureau est proposée, décochée
-par défaut. IPR peut être lancé à la fin, puis depuis le menu Démarrer.
+\item Suivre l’assistant. La page des composants présente
+un arbre : cocher un groupe coche tout ce qu’il contient, et chaque élément
+peut être coché seul (voir ci-dessous). IPR peut être lancé à la fin, puis
+depuis le menu Démarrer.
 \end{enumerate}
 
-Pour passer à une nouvelle version, lancer son installateur : il remplace
-le programme au même endroit et ferme IPR s’il est ouvert. Pour désinstaller,
-ouvrir \emph{Paramètres}, \emph{Applications}, \emph{Applications installées},
-puis choisir \emph{IPR - Image Processing Room} et \emph{Désinstaller}.
-Ni la mise à jour ni la désinstallation ne touchent aux photos, aux
-compagnons \chemin{.ipr}, aux préférences ni aux profils personnels.
+\begin{description}
+\item[IPR] le programme, obligatoire.
+\item[Raccourci sur le bureau] décoché par défaut.
+\item[Fonctions d’IA] \emph{Débruitage} et \emph{Détection d’objets},
+cochés par défaut. Sans eux, l’installation est plus légère ; les commandes
+correspondantes indiquent alors comment les ajouter.
+\item[Profils et corrections] un groupe par marque, avec les profils
+d’IPR de ses boîtiers (cochés par défaut) et les corrections d’objectifs de
+la base Lensfun, par famille : compacts, hybrides, reflex, télémétriques.
+\emph{Autres} regroupe les fichiers Lensfun sans marque. \emph{Profils Adobe}
+ne contient aucun fichier : Adobe seul peut les distribuer. Coché, il fait
+proposer par IPR, au premier lancement, l’installation d’Adobe DNG Converter,
+dans la fenêtre d’Adobe.
+\end{description}
+
+Le menu Démarrer contient aussi \emph{IPR - composants et mises à jour},
+également accessible par \emph{Aide}, \emph{Composants et mises à jour…}
+dans IPR. Cet outil ajoute ou retire des composants et installe les mises à
+jour ; IPR doit être fermé pendant son travail. IPR peut aussi rechercher
+lui-même une nouvelle version (section~\ref{sect:mises-a-jour}).
+
+Pour désinstaller, ouvrir \emph{Paramètres}, \emph{Applications},
+\emph{Applications installées}, puis choisir \emph{IPR - Image Processing Room}
+et \emph{Désinstaller}, ou tout supprimer depuis
+l’outil des composants. Ni la mise à jour ni la désinstallation ne touchent
+aux photos, aux compagnons \chemin{.ipr}, aux préférences ni aux profils
+personnels.
+
+\attention{Une version d’IPR installée avant la 1.5 utilisait un autre
+installateur : la désinstaller d’abord, comme ci-dessus. Le nouvel
+installateur la détecte et s’arrête tant qu’elle est présente. Préférences,
+profils personnels et photos sont conservés.}
 
 \paragraph{Archive portable.}
 Décompresser \chemin{IPR-...-windows-x64-standalone.zip} dans un dossier

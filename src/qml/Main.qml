@@ -59,7 +59,16 @@ ApplicationWindow {
     property bool automaticGettingStarted: Boolean(uiPreferences.value("layout/showGettingStarted"))
     property bool gettingStartedRequested: false
 
-    Component.onCompleted: uiPreferences.restoreWindow(root)
+    Component.onCompleted: {
+        uiPreferences.restoreWindow(root)
+        updateStart.start()
+    }
+    // The update question and check (#36) once the window shows.
+    Timer {
+        id: updateStart
+        interval: 1500
+        onTriggered: updateDialog.startUp()
+    }
     onClosing: (close) => {
         // The carousel goes with the main window, after its question about unsaved changes;
         // left open, it would keep IPR running without its main window.
@@ -85,6 +94,7 @@ ApplicationWindow {
                  || signatureDialog.visible || signatureApplyDialog.visible
                  || noiseQualificationDialog.visible
                  || resetDialog.visible || settingsView.exportDialogVisible || aboutDialog.visible || licencesDialog.visible
+                 || updateDialog.visible
         exportAvailable: Boolean(root.destinations)
         onSendPhotoRequested: root.openDriveExport(false)
         onSendSelectionRequested: root.openDriveExport(true)
@@ -235,6 +245,21 @@ ApplicationWindow {
             Basic.MenuSeparator { }
             ActionMenuItem { action: fileActions.reportProblemAction }
             ActionMenuItem { action: fileActions.openLogFolderAction }
+            Basic.MenuSeparator { }
+            ActionMenuItem {
+                objectName: "checkUpdatesMenuItem"
+                text: qsTr("Rechercher les mises à jour…")
+                enabled: updateDialog.service !== null && !updateDialog.visible
+                onTriggered: updateDialog.checkNow()
+            }
+            ActionMenuItem {
+                objectName: "manageComponentsMenuItem"
+                // The maintenance tool of the Windows installer (#89): absent from the ZIP and Linux.
+                visible: updateDialog.service !== null && updateDialog.service.managed
+                height: visible ? implicitHeight : 0
+                text: qsTr("Composants et mises à jour…")
+                onTriggered: updateDialog.service.manageComponents()
+            }
             Basic.MenuSeparator { }
             ActionMenuItem { action: fileActions.aboutAction }
         }
@@ -754,6 +779,14 @@ ApplicationWindow {
         preferences: uiPreferences
         info: typeof appInfo !== "undefined" ? appInfo : null
         onLicencesRequested: licencesDialog.open()
+    }
+
+    UpdateDialog {
+        id: updateDialog
+        preferences: uiPreferences
+        service: typeof updateService !== "undefined" ? updateService : null
+        lensService: typeof lensSources !== "undefined" ? lensSources : null
+        onQuitRequested: root.close()
     }
 
     LicencesDialog {

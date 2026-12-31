@@ -89,6 +89,24 @@ bool theShippedListIsSound()
     return check(!LensfunDatabase::parse("{").valid() && !LensfunDatabase::parse({}).valid(), "a damaged list") && good;
 }
 
+// The brands chosen in the Windows installer (#89), beside the program in lensfun/<commit>.
+bool theInstallersFilesServe()
+{
+    QTemporaryDir program;
+    if (!check(program.isValid(), "program folder")) return false;
+    const QString commit = LensfunDatabase::release().commit;
+    bool good = check(LensfunDatabase::shipped(program.path()).isEmpty() && LensfunDatabase::shipped({}).isEmpty(),
+                      "no files beside the program");
+    const QDir folder(program.filePath(QStringLiteral("lensfun/") + commit));
+    QDir().mkpath(folder.path());
+    good = check(LensfunDatabase::shipped(program.path()).isEmpty(), "an empty folder is none") && good;
+    QDir().mkpath(program.filePath(QStringLiteral("lensfun/") + QString(40, QLatin1Char('d'))));
+    write(program.filePath(QStringLiteral("lensfun/") + QString(40, QLatin1Char('d')) + QStringLiteral("/slr-canon.xml")), "<lensdatabase/>");
+    good = check(LensfunDatabase::shipped(program.path()).isEmpty(), "another release's files are not this IPR's") && good;
+    write(folder.filePath(QStringLiteral("slr-canon.xml")), "<lensdatabase/>");
+    return check(LensfunDatabase::shipped(program.path()) == folder.absolutePath(), "the chosen brands serve") && good;
+}
+
 bool lensfunIsInstalled(const QByteArray &xml)
 {
     QTemporaryDir served, place;
@@ -310,6 +328,7 @@ int main(int argc, char **argv)
     if (!check(file.open(QIODevice::ReadOnly), "fixture path")) return 1;
     const QByteArray xml = QJsonDocument::fromJson(file.readAll()).object().value("xml").toString().toUtf8();
     bool good = theShippedListIsSound();
+    good = theInstallersFilesServe() && good;
     good = lensfunIsInstalled(xml) && good;
     good = adobeIsInstalled() && good;
     good = theSourceIsChosen(xml) && good;

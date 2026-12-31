@@ -531,7 +531,8 @@ def package(build, output, label, mode, env, runtime_dirs, verify_only=False, ap
     if installer:
         from windows_installer import build_installer
         installer_path = build_installer(stage, output, label, verify_only=verify_only,
-                                        exercise_install=os.environ.get('GITHUB_ACTIONS') == 'true')
+                                        exercise_install=os.environ.get('GITHUB_ACTIONS') == 'true',
+                                        qt_root=env.get('QT_ROOT_DIR'))
     if platform.system() == 'Linux' and mode == 'standalone':
         from linux_appimage import build_appimage
         appimage_path = build_appimage(stage, output, label, env, ROOT / 'build-tools/appimage',
@@ -571,7 +572,7 @@ def main(argv=None):
                         help='Optional ONNX model; requires --neural-sdk-dir and matching manifest SHA-256')
     parser.add_argument('--cmake-arg', action='append', default=[])
     parser.add_argument('--windows-installer', action='store_true',
-                        help='Compile an Inno Setup installer as well as the Windows standalone ZIP')
+                        help='Build the Qt Installer Framework installer as well as the Windows standalone ZIP')
     parser.add_argument('--jobs', type=int, default=2)
     args = parser.parse_args(argv)
     if bool(args.neural_sdk_dir) != bool(args.neural_model):

@@ -183,11 +183,15 @@ def inventory(plan, plan_path, directory, build, runner, mode):
         raise ValueError('Unsupported release matrix entry')
     expected = checked_production_build(plan, build, mode)
     payloads = sorted(p for p in directory.iterdir() if p.is_file() and not p.name.endswith('.sha256'))
-    archives = [p for p in payloads if p.name.endswith(('.zip', '.tar.gz'))]
+    # The Windows installer's component repository, which the site serves to its maintenance tool (#89).
+    repositories = [p for p in payloads if p.name.endswith('-repository.zip')]
+    archives = [p for p in payloads if p.name.endswith(('.zip', '.tar.gz')) and p not in repositories]
     installers = [p for p in payloads if p.name.endswith(('-setup.exe', '.AppImage'))]
     # The Windows installer, or the Linux AppImage, beside the standalone archive.
     expected_installers = 1 if (runner, mode) in (('windows-2022', 'standalone'), ('ubuntu-24.04', 'standalone')) else 0
-    if len(archives) != 1 or len(installers) != expected_installers or len(payloads) != len(archives) + len(installers):
+    expected_repositories = 1 if (runner, mode) == ('windows-2022', 'standalone') else 0
+    if (len(archives) != 1 or len(installers) != expected_installers or len(repositories) != expected_repositories
+            or len(payloads) != len(archives) + len(installers) + len(repositories)):
         raise ValueError('Unexpected or missing release payload')
     package = archive_manifest(archives[0])
     check_package(package, plan, runner, mode)

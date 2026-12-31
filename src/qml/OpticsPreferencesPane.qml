@@ -87,6 +87,7 @@ ColumnLayout {
         objectName: "lensfunStatus"
         text: !root.service ? qsTr("L’installation des profils est indisponible dans cette fenêtre.")
             : root.service.lensfunOutdated ? qsTr("Installée. Une version plus récente est disponible (%1).").arg(root.service.lensfunDate)
+            : root.service.lensfunWithIpr ? qsTr("Installée avec IPR, pour les marques choisies à l’installation (version du %1).").arg(root.service.lensfunDate)
             : root.service.lensfunInstalled ? qsTr("Installée (version du %1).").arg(root.service.lensfunDate)
             : qsTr("Non installée. Base libre mesurée par des photographes : %1 Mo à télécharger depuis GitHub.")
                   .arg(root.service.lensfunMegabytes.toLocaleString(Qt.locale(), "f", 1))
@@ -96,10 +97,13 @@ ColumnLayout {
         objectName: "installLensfunButton"
         Layout.leftMargin: 24
         Layout.fillWidth: true
-        visible: root.service !== null && (!root.service.lensfunInstalled || root.service.lensfunOutdated)
+        visible: root.service !== null && (!root.service.lensfunInstalled || root.service.lensfunOutdated
+                                           || root.service.lensfunWithIpr)
                  && root.service.task !== "lensfun"
         enabled: !root.working
-        text: root.service && root.service.lensfunOutdated ? qsTr("Mettre à jour Lensfun") : qsTr("Télécharger et installer Lensfun")
+        text: !root.service ? "" : root.service.lensfunOutdated ? qsTr("Mettre à jour Lensfun")
+            : root.service.lensfunWithIpr ? qsTr("Télécharger toute la base Lensfun")
+            : qsTr("Télécharger et installer Lensfun")
         onClicked: root.service.installLensfun()
     }
     RowLayout {
