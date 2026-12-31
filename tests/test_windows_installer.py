@@ -285,6 +285,8 @@ class WindowsInstallerTests(unittest.TestCase):
         self.assertIn('<Url>https://', text)
         self.assertIn('<MaintenanceToolName>maintenancetool</MaintenanceToolName>', text)
         self.assertIn('<ControlScript>controlscript.qs</ControlScript>', text)
+        # A language list would force it on everyone and stop the packages' fr.qm from loading.
+        self.assertNotIn('<Translations>', text)
         for script in ('controlscript.qs', 'installscript.qs', 'desktopscript.qs', 'ifw_fr.ts'):
             self.assertTrue((ROOT / 'packaging/windows/ifw' / script).is_file(), script)
 

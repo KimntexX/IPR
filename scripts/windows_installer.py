@@ -301,7 +301,6 @@ def config_xml(label, description):
         '    <ControlScript>controlscript.qs</ControlScript>',
         '    <RunProgram>@TargetDir@/bin/appIPR.exe</RunProgram>',
         '    <WizardStyle>Modern</WizardStyle>', '    <AllowNonAsciiCharacters>true</AllowNonAsciiCharacters>',
-        '    <Translations><Translation>fr.qm</Translation></Translations>',
         '    <RemoteRepositories>', '        <Repository>',
         f'            <Url>{escape(description["repository"])}</Url>',
         '            <Enabled>1</Enabled>', '            <DisplayName>IPR</DisplayName>',
@@ -348,7 +347,9 @@ def write_tree(work, stage, label, manifest, lensfun, release, qt_root=None, rep
     application.files['share/IPR/licenses/Qt-Installer-Framework.txt'] = SCRIPTS / 'Qt-Installer-Framework.txt'
     config = work / 'config'
     config.mkdir()
-    translation = config / 'fr.qm'
+    # No language list in config.xml: IFW then follows Windows' language for its own pages, and loads
+    # a package's fr.qm when that language is French. A list would force one language on everyone.
+    translation = work / 'fr.qm'
     subprocess.run([str(find_lrelease(qt_root)), '-silent', str(SCRIPTS / 'ifw_fr.ts'), '-qm', str(translation)],
                    check=True, timeout=120)
     (config / 'config.xml').write_text(config_xml(label, description), encoding='utf8')
