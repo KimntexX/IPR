@@ -362,7 +362,6 @@ set(IPR_QML_FILES
         src/qml/ProcessingStatus.qml
         src/qml/PanelResizeHandle.qml
         src/qml/ExportReviewDialog.qml
-        src/qml/StandardDialog.qml
     src/qml/RawCalibrationModule.qml
     src/qml/PreferencesDialog.qml
     src/qml/ShortcutsPreferencesPane.qml
