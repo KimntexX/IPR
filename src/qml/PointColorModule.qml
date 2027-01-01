@@ -202,6 +202,7 @@ ColumnLayout {
     AdjustmentControl {
         helpText: qsTr("Déplace la teinte des couleurs retenues par l’échantillon.")
         id: hueControl
+        adjustmentKeys: root.hasPoint ? ["pointColor/" + root.selected + "/hue"] : []
         label: qsTr("Changement de teinte")
         valueText: Math.round(value)
         minimumValue: -100
@@ -213,6 +214,7 @@ ColumnLayout {
     AdjustmentControl {
         helpText: qsTr("Renforce ou atténue les couleurs retenues par l’échantillon.")
         id: saturationControl
+        adjustmentKeys: root.hasPoint ? ["pointColor/" + root.selected + "/saturation"] : []
         label: qsTr("Changement de saturation")
         valueText: Math.round(value)
         minimumValue: -100
@@ -224,6 +226,7 @@ ColumnLayout {
     AdjustmentControl {
         helpText: qsTr("Éclaircit ou assombrit les couleurs retenues par l’échantillon.")
         id: luminanceControl
+        adjustmentKeys: root.hasPoint ? ["pointColor/" + root.selected + "/luminance"] : []
         label: qsTr("Changement de luminance")
         valueText: Math.round(value)
         minimumValue: -100
@@ -235,6 +238,7 @@ ColumnLayout {
     AdjustmentControl {
         helpText: qsTr("Rapproche ou écarte les teintes et luminosités autour de la couleur prélevée.")
         id: varianceControl
+        adjustmentKeys: root.hasPoint ? ["pointColor/" + root.selected + "/variance"] : []
         label: qsTr("Variance")
         valueText: Math.round(value)
         minimumValue: -100
@@ -245,6 +249,7 @@ ColumnLayout {
     AdjustmentControl {
         helpText: qsTr("Élargit ou resserre la plage de couleurs autour de l’échantillon.")
         id: rangeControl
+        adjustmentKeys: root.hasPoint ? ["pointColor/" + root.selected + "/range"] : []
         label: qsTr("Gamme")
         valueText: Math.round(value)
         minimumValue: 0

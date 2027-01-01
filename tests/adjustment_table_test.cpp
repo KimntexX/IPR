@@ -160,6 +160,61 @@ void holdOffTakesOutWhatItNames()
     }
 }
 
+// The colour panels: one value of a mixer band, of a grading wheel or of a picked colour, and
+// nothing else, not even the same value of the next band, wheel or colour.
+void holdOffReachesTheColourPanels()
+{
+    Settings edited;
+    edited.mixerHue = {10, 20, 30, 40, 50, 60, 70, 80};
+    edited.mixerSaturation[2] = -40;
+    edited.mixerLuminance[2] = 15;
+    edited.gradingHue = {200, 210, 220, 230};
+    edited.gradingSaturation = {30, 31, 32, 33};
+    edited.gradingLuminance[1] = -20;
+    edited.gradingBlending = 80;
+    edited.gradingBalance = -25;
+    edited.pointColor.count = 2;
+    edited.pointColor.points[0].source = {1.0, 0.5, 0.25};
+    edited.pointColor.points[0].hueShift = 30;
+    edited.pointColor.points[0].range = 80;
+    edited.pointColor.points[1].hueShift = -60;
+    const Settings neutral;
+
+    Settings shown = edited;
+    check(AdjustmentTable::holdOff(shown, neutral, QStringLiteral("mixer/2/saturation")), "a mixer value is held off");
+    check(shown.mixerSaturation[2] == 0 && shown.mixerLuminance[2] == 15 && shown.mixerHue[2] == 30 &&
+          shown.mixerHue == edited.mixerHue, "only that band's saturation is taken out");
+    check(AdjustmentTable::holdOff(shown, neutral, QStringLiteral("mixer/7/hue")) && shown.mixerHue[7] == 0 &&
+          shown.mixerHue[6] == 70, "the last band is reached");
+
+    shown = edited;
+    check(AdjustmentTable::holdOff(shown, neutral, QStringLiteral("grading/1/luminance")) && shown.gradingLuminance[1] == 0 &&
+          shown.gradingHue[1] == 210 && shown.gradingSaturation[1] == 31, "a wheel's luminance is held off alone");
+    check(AdjustmentTable::holdOff(shown, neutral, QStringLiteral("grading/3/saturation")) && shown.gradingSaturation[3] == 0 &&
+          shown.gradingSaturation[2] == 32, "the global wheel is reached");
+    check(AdjustmentTable::holdOff(shown, neutral, QStringLiteral("grading/blending")) && shown.gradingBlending == 50 &&
+          shown.gradingBalance == -25, "the blending returns to its default, 50, not to zero");
+    check(AdjustmentTable::holdOff(shown, neutral, QStringLiteral("grading/balance")) && shown.gradingBalance == 0,
+          "the balance is held off");
+
+    shown = edited;
+    check(AdjustmentTable::holdOff(shown, neutral, QStringLiteral("pointColor/0/range")) && shown.pointColor.points[0].range == 50 &&
+          shown.pointColor.points[0].hueShift == 30 && shown.pointColor.points[0].source == edited.pointColor.points[0].source,
+          "a picked colour's range returns to a new point's, the colour itself kept");
+    check(AdjustmentTable::holdOff(shown, neutral, QStringLiteral("pointColor/1/hue")) && shown.pointColor.points[1].hueShift == 0 &&
+          shown.pointColor.points[0].hueShift == 30, "the second colour is held off alone");
+
+    for (const char *nothing : {"mixer/8/hue", "mixer/-1/hue", "mixer/0", "mixer/0/variance", "mixer/0/hue/more",
+                                "grading/4/hue", "grading/0", "grading/mix", "grading/blending/0",
+                                "pointColor/2/hue", "pointColor/0/tone", "pointColor/0", "pointColor/x/hue"}) {
+        shown = edited;
+        check(!AdjustmentTable::holdOff(shown, neutral, QString::fromLatin1(nothing)), std::string(nothing) + " names nothing");
+        check(shown.mixerHue == edited.mixerHue && shown.gradingHue == edited.gradingHue &&
+              shown.gradingBlending == 80 && shown.pointColor.points[1].hueShift == -60,
+              std::string(nothing) + " changes nothing");
+    }
+}
+
 } // namespace
 
 int main()
@@ -170,6 +225,7 @@ int main()
         whatItAnswers();
         decimalsAndSwitches();
         holdOffTakesOutWhatItNames();
+        holdOffReachesTheColourPanels();
     } catch (const std::exception &error) {
         std::cerr << "FAILED: " << error.what() << '\n';
         return 1;

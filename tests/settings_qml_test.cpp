@@ -807,6 +807,36 @@ int main(int argc, char **argv)
     pressLabel(QEvent::MouseButtonRelease, 900);
     if (!check(!heldWithoutKeys, "a control without adjustment keys has no long press")) return 1;
 
+    // The colour panels name what their sliders change: the band, wheel or colour selected.
+    const auto keysOf = [&](const QString &help) {
+        for (QObject *child : root->findChildren<QObject *>())
+            if (child->property("helpText").toString() == help)
+                return child->property("adjustmentKeys").toStringList();
+        return QStringList{QStringLiteral("not found")};
+    };
+    const QString mixerHue = QStringLiteral("Déplace la teinte des pixels de la famille de couleurs sélectionnée.");
+    QObject *mixerModule = nullptr;
+    for (QObject *child : root->findChildren<QObject *>())
+        if (child->property("bandNames").isValid()) mixerModule = child;
+    if (!check(mixerModule, "the mixer exists")) return 1;
+    const int shownBand = mixerModule->property("band").toInt();
+    if (!check(keysOf(mixerHue) == QStringList{QStringLiteral("mixer/%1/hue").arg(shownBand)},
+               "the mixer's hue names the shown band's hue")) return 1;
+    const int otherBand = shownBand == 5 ? 4 : 5;
+    QMetaObject::invokeMethod(mixerModule, "selectBand", Q_ARG(QVariant, otherBand));
+    settleLayout();
+    if (!check(keysOf(mixerHue) == QStringList{QStringLiteral("mixer/%1/hue").arg(otherBand)} &&
+               keysOf(QStringLiteral("Éclaircit ou assombrit la famille de couleurs sélectionnée.")) ==
+                   QStringList{QStringLiteral("mixer/%1/luminance").arg(otherBand)},
+               "the mixer's keys follow the band selected")) return 1;
+    QMetaObject::invokeMethod(mixerModule, "selectBand", Q_ARG(QVariant, shownBand));
+    QObject *grading = nullptr;
+    for (QObject *child : root->findChildren<QObject *>())
+        if (child->property("zoneShortNames").isValid()) grading = child;
+    if (!check(grading && keysOf(QStringLiteral("Dose la couleur ajoutée à la zone tonale active.")) ==
+                   QStringList{QStringLiteral("grading/%1/saturation").arg(grading->property("zone").toInt())},
+               "the grading's intensity names the active wheel's saturation")) return 1;
+
     QQmlComponent statusComponent(&engine,
         QUrl::fromLocalFile(QStringLiteral(IPR_QML_DIRECTORY "/ProcessingStatus.qml")));
     QScopedPointer<QObject> status(statusComponent.create());

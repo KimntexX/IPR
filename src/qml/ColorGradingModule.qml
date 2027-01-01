@@ -336,6 +336,7 @@ ColumnLayout {
     AdjustmentControl {
         helpText: qsTr("Choisit la couleur à ajouter à la zone tonale active.")
         id: hueControl
+        adjustmentKeys: ["grading/" + root.zone + "/hue"]
         trackColors: root.hueTrack
         Layout.fillWidth: true
         label: qsTr("Teinte")
@@ -354,6 +355,7 @@ ColumnLayout {
     AdjustmentControl {
         helpText: qsTr("Dose la couleur ajoutée à la zone tonale active.")
         id: intensityControl
+        adjustmentKeys: ["grading/" + root.zone + "/saturation"]
         trackColors: [root.editor.colorGradingDisplayColor(root.zone, root.hue, 0),
                       root.editor.colorGradingDisplayColor(root.zone, root.hue, 100)]
         Layout.fillWidth: true
@@ -370,6 +372,7 @@ ColumnLayout {
     AdjustmentControl {
         helpText: qsTr("Éclaircit ou assombrit la zone tonale active.")
         id: luminanceControl
+        adjustmentKeys: ["grading/" + root.zone + "/luminance"]
         trackColors: ["#15181d", "#8b8e94", "#f2f4f7"]
         Layout.fillWidth: true
         label: qsTr("Luminance")
@@ -387,6 +390,7 @@ ColumnLayout {
     AdjustmentControl {
         helpText: qsTr("Ajuste le chevauchement entre les zones tonales et adoucit leurs transitions.")
         id: blendingControl
+        adjustmentKeys: ["grading/blending"]
         Layout.fillWidth: true
         label: qsTr("Fusion")
         valueText: Math.round(value)
@@ -400,6 +404,7 @@ ColumnLayout {
     AdjustmentControl {
         helpText: qsTr("Déplace l’équilibre de la coloration entre les ombres et les hautes lumières.")
         id: balanceControl
+        adjustmentKeys: ["grading/balance"]
         Layout.fillWidth: true
         label: qsTr("Balance")
         valueText: Math.round(value)

@@ -353,8 +353,15 @@ L’aperçu et la vue au 100 % rendent sans ce qui est maintenu, sans toucher la
 recette, l’historique, le fichier `.ipr` ni l’export. L’ouverture d’une photo
 efface la liste. Les contrôles déclarent leurs clés dans `adjustmentKeys` ;
 sans clé, pas d’appui long ; le relâchement rend les clés prises à l’appui.
-Les courbes, mélangeurs, étalonnage, l’intensité neuronale et la qualité JPEG
-ne sont pas concernés.
+Les courbes, l’intensité neuronale et la qualité JPEG ne sont pas concernés.
+
+Le 1er janvier 2027, à la demande de l’utilisateur, le geste gagne les panneaux
+de couleur : `mixer/<bande>/<hue|saturation|luminance>` pour la bande du
+mélangeur sélectionnée, `grading/<roue>/<hue|saturation|luminance>`,
+`grading/blending` et `grading/balance` pour l’étalonnage, et
+`pointColor/<n>/<hue|saturation|luminance|variance|range>` pour la couleur
+pointée sélectionnée, dont la couleur source est gardée. Seule la valeur
+maintenue prend sa valeur neutre (zéro, 50 pour la fusion et la gamme).
 Tests : `adjustment_table_test` (clés reconnues ou refusées), `editor_history_test`
 (aperçu sans le réglage, identique au réglage neutre, aucune étape
 d’historique, effacement à l’ouverture) et `settings_qml_test` (appui court,

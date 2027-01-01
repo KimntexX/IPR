@@ -146,6 +146,7 @@ ColumnLayout {
     AdjustmentControl {
         helpText: qsTr("Déplace la teinte des pixels de la famille de couleurs sélectionnée.")
         id: hueControl
+        adjustmentKeys: ["mixer/" + root.band + "/hue"]
         trackColors: root.track(0)
         Layout.fillWidth: true
         label: qsTr("Teinte")
@@ -159,6 +160,7 @@ ColumnLayout {
     AdjustmentControl {
         helpText: qsTr("Ajuste l’intensité de la famille de couleurs sélectionnée.")
         id: saturationControl
+        adjustmentKeys: ["mixer/" + root.band + "/saturation"]
         trackColors: root.track(1)
         Layout.fillWidth: true
         label: qsTr("Saturation %1").arg(root.bandNames[root.band])
@@ -172,6 +174,7 @@ ColumnLayout {
     AdjustmentControl {
         helpText: qsTr("Éclaircit ou assombrit la famille de couleurs sélectionnée.")
         id: luminanceControl
+        adjustmentKeys: ["mixer/" + root.band + "/luminance"]
         trackColors: root.track(2)
         Layout.fillWidth: true
         label: qsTr("Luminance %1").arg(root.bandNames[root.band])
