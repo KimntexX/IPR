@@ -1,0 +1,261 @@
+{
+  "schema_version": 1,
+  "created_utc": "20261126T191539Z",
+  "source_array_sha256": "2af26ce3dda76cda8fcfd0543bc75f45be1ad3db4cbf6b48ea9a66cd603bb9f7",
+  "source_prediction_sha256": "6a3204933ed17d19630b866091a01947a09837a0f6820934961616490e5e980b",
+  "candidate": "weak_large_then_tiny_guarded",
+  "provisional_reference": true,
+  "independent_predictions": 0,
+  "connectivity": 8,
+  "roi_xyxy": [
+    2495,
+    1925,
+    2985,
+    2353
+  ],
+  "records": {
+    "guide": {
+      "false_positive_components": [
+        {
+          "count": 8193,
+          "bbox_local_xyxy": [
+            0,
+            288,
+            130,
+            428
+          ],
+          "bbox_source_xyxy": [
+            2495,
+            2213,
+            2625,
+            2353
+          ],
+          "touches_focus_boundary": true,
+          "rgb_median": [
+            2.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "count": 1008,
+          "bbox_local_xyxy": [
+            296,
+            0,
+            360,
+            49
+          ],
+          "bbox_source_xyxy": [
+            2791,
+            1925,
+            2855,
+            1974
+          ],
+          "touches_focus_boundary": true,
+          "rgb_median": [
+            6.0,
+            4.0,
+            3.0
+          ]
+        },
+        {
+          "count": 641,
+          "bbox_local_xyxy": [
+            395,
+            87,
+            454,
+            171
+          ],
+          "bbox_source_xyxy": [
+            2890,
+            2012,
+            2949,
+            2096
+          ],
+          "touches_focus_boundary": false,
+          "rgb_median": [
+            93.0,
+            62.0,
+            30.0
+          ]
+        },
+        {
+          "count": 94,
+          "bbox_local_xyxy": [
+            385,
+            417,
+            402,
+            428
+          ],
+          "bbox_source_xyxy": [
+            2880,
+            2342,
+            2897,
+            2353
+          ],
+          "touches_focus_boundary": true,
+          "rgb_median": [
+            71.0,
+            55.0,
+            37.0
+          ]
+        },
+        {
+          "count": 1,
+          "bbox_local_xyxy": [
+            485,
+            206,
+            486,
+            207
+          ],
+          "bbox_source_xyxy": [
+            2980,
+            2131,
+            2981,
+            2132
+          ],
+          "touches_focus_boundary": false,
+          "rgb_median": [
+            70.0,
+            60.0,
+            50.0
+          ]
+        }
+      ],
+      "false_negative_components": [
+        {
+          "count": 9229,
+          "bbox_local_xyxy": [
+            204,
+            172,
+            373,
+            389
+          ],
+          "bbox_source_xyxy": [
+            2699,
+            2097,
+            2868,
+            2314
+          ],
+          "touches_focus_boundary": false,
+          "rgb_median": [
+            28.0,
+            12.0,
+            5.0
+          ]
+        }
+      ]
+    },
+    "result": {
+      "false_positive_components": [
+        {
+          "count": 5443,
+          "bbox_local_xyxy": [
+            0,
+            286,
+            132,
+            428
+          ],
+          "bbox_source_xyxy": [
+            2495,
+            2211,
+            2627,
+            2353
+          ],
+          "touches_focus_boundary": true,
+          "rgb_median": [
+            2.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "count": 2852,
+          "bbox_local_xyxy": [
+            296,
+            0,
+            455,
+            172
+          ],
+          "bbox_source_xyxy": [
+            2791,
+            1925,
+            2950,
+            2097
+          ],
+          "touches_focus_boundary": true,
+          "rgb_median": [
+            89.0,
+            58.0,
+            25.0
+          ]
+        }
+      ],
+      "false_negative_components": [
+        {
+          "count": 154,
+          "bbox_local_xyxy": [
+            398,
+            411,
+            434,
+            428
+          ],
+          "bbox_source_xyxy": [
+            2893,
+            2336,
+            2929,
+            2353
+          ],
+          "touches_focus_boundary": true,
+          "rgb_median": [
+            35.5,
+            27.5,
+            19.5
+          ]
+        },
+        {
+          "count": 48,
+          "bbox_local_xyxy": [
+            204,
+            218,
+            218,
+            233
+          ],
+          "bbox_source_xyxy": [
+            2699,
+            2143,
+            2713,
+            2158
+          ],
+          "touches_focus_boundary": false,
+          "rgb_median": [
+            9.0,
+            6.0,
+            2.0
+          ]
+        },
+        {
+          "count": 1,
+          "bbox_local_xyxy": [
+            396,
+            410,
+            397,
+            411
+          ],
+          "bbox_source_xyxy": [
+            2891,
+            2335,
+            2892,
+            2336
+          ],
+          "touches_focus_boundary": false,
+          "rgb_median": [
+            32.0,
+            8.0,
+            5.0
+          ]
+        }
+      ]
+    }
+  }
+}

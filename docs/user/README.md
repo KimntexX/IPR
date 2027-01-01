@@ -12,14 +12,22 @@ sauvegarde manuelle et `Ctrl+clic` sont raccordés dans `dev`, ainsi que
 l'application et l'export par lot. La duplication physique `Ctrl+D` reste
 indisponible dans cette référence ; `Ctrl+S` est fonctionnel, de même que
 `Ctrl+Z`, `Ctrl+Maj+Z` et `Ctrl+Y` pour l'historique. Le panneau Bruit
-expose une commande globale et ses contrôles avancés, avec une case expérimentale
-pour le signal RAW signé. Cette relecture n'est pas une nouvelle validation
-photographique. Voir le [bilan IHM](../architecture/suivi-raccordements-ihm.md)
+expose une commande globale et ses contrôles avancés. Cette relecture n'est pas
+une nouvelle validation photographique.
+
+**Compléments jusqu'au 10 décembre 2026 :** la case du signal RAW signé a
+disparu, IPR choisit seul le développement (chapitre Bruit) ; maintenir le clic
+sur le nom d'un réglage montre la photo sans lui (aide-mémoire clavier) ;
+**Édition → Drives** envoie des photos vers un drive (chapitre Export).
+Le 11 décembre 2026, un chapitre **Installer IPR** ouvre le livre : Windows,
+Linux (Flatpak, AppImage, archive) et macOS expérimental. Voir le [bilan IHM](../architecture/suivi-raccordements-ihm.md)
 et la [feuille de route bêta](../architecture/roadmap-beta.md).
 
 - [Source principale LaTeX](latex/ipr-livre-utilisateur.tex).
 - [Source anglaise](latex/ipr-livre-utilisateur_en.tex).
 - [Chapitres par famille](latex/chapters/).
+- [Envoyer des photos vers drive-photo](envoi-drive-photo.md).
+- [Composer un carrousel Instagram ou TikTok](carrousel.md).
 - Compilation : `powershell -ExecutionPolicy Bypass -File docs/user/latex/compile.ps1`
   depuis la racine du worktree (les deux langues ; `-Language fr` ou `en`
   pour une seule). Sur Linux/macOS, lancer trois passes de

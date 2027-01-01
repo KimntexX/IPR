@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "contract": "canon-cr3-ctmd-type14",
+  "encoding": "A zero-initialized payload; each words_at_byte_offset entry writes unsigned little-endian uint16 values at that byte offset",
+  "tolerance": 1e-12,
+  "cases": [
+    {
+      "name": "rf_zoom_17_points",
+      "payload_size": 328,
+      "words_at_byte_offset": {
+        "0": [17],
+        "6": [8191, 8100, 8000, 7900, 7800, 7700, 7600, 7500, 7400, 7300, 7200, 7100, 7000, 6900, 6800, 6700, 6600],
+        "54": [757, 1514, 1893, 2271, 2650, 3028, 3407, 3596, 3786, 3975, 4088, 4164, 4259, 4353, 4448, 4543],
+        "98": [16384, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16],
+        "144": [16384, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216],
+        "236": [16384, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314, 315, 65535]
+      },
+      "focal_mm": 24,
+      "expected_samples": [
+        {"index": 0, "position": 0, "illumination": 8191, "q14": [16384, 16384, 16384], "knot": [0.0, 1.0]},
+        {"index": 1, "position": 757, "illumination": 8100, "q14": [1, 201, 301], "knot": [0.16757315553312392, 0.9888902453912831]},
+        {"index": 16, "position": 4543, "illumination": 6600, "q14": [16, 216, 65535], "knot": [1.0056602980012972, 0.8057624221706751]}
+      ]
+    },
+    {
+      "name": "15_points_ignore_unused_words",
+      "payload_size": 328,
+      "words_at_byte_offset": {
+        "0": [15],
+        "6": [8191, 4096, 4095, 4094, 4093, 4092, 4091, 4090, 4089, 4088, 4087, 4086, 4085, 4084, 0, 65535],
+        "54": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 0],
+        "98": [16384],
+        "144": [16384, 65535],
+        "236": [16384]
+      },
+      "focal_mm": 105,
+      "expected_samples": [
+        {"index": 0, "position": 0, "illumination": 8191, "q14": [16384, 16384, 16384], "knot": [0.0, 1.0]},
+        {"index": 14, "position": 14, "illumination": 0, "q14": [0, 0, 0], "knot": [0.000708367368171726, 0.0]}
+      ]
+    },
+    {
+      "name": "short_record",
+      "payload_size": 327,
+      "words_at_byte_offset": {"0": [17]},
+      "expected_error": "Unsupported CTMD lens payload size"
+    },
+    {
+      "name": "unsupported_count",
+      "payload_size": 328,
+      "words_at_byte_offset": {"0": [18]},
+      "expected_error": "Unsupported CTMD lens point count"
+    },
+    {
+      "name": "duplicate_positions",
+      "payload_size": 328,
+      "words_at_byte_offset": {"0": [16], "54": [1, 1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]},
+      "expected_error": "CTMD lens positions must increase strictly"
+    }
+  ]
+}

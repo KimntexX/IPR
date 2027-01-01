@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-11-19T21:24:32.017679+00:00",
+  "kind": "Prospective metadata correction, original immutable plans preserved",
+  "error": "Top-level augmentation text was copied as none from the sampling parent even in geometry arms",
+  "effective_contract": "The frozen executable reads augmentation_mode only. Geometry arms execute flip_translate, low_lr arms execute none.",
+  "evidence": "Source hashes pin the exact branch and results store augmentation_mode plus per-step applied transformations.",
+  "plans": [
+    {
+      "path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\docs\\validation\\raw\\b5-conv-geometry-plan-v001-1729-low_lr-20261119T212325Z.json",
+      "sha256": "8c81467548556c827cd691b6685ed759a34fb044f31c1e7636985d97af1978b7",
+      "effective_augmentation_mode": "none"
+    },
+    {
+      "path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\docs\\validation\\raw\\b5-conv-geometry-plan-v001-1729-low_lr_geometry-20261119T212325Z.json",
+      "sha256": "bc8f02781d3c2821259f2e40669f9fbe0a4d11a1eb711644a319b87260951073",
+      "effective_augmentation_mode": "flip_translate"
+    },
+    {
+      "path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\docs\\validation\\raw\\b5-conv-geometry-plan-v001-2718-low_lr-20261119T212325Z.json",
+      "sha256": "ed2a0682cb471220173fa3bd6c8af7340ba4c86a1e4465b7d78483f6e110ece2",
+      "effective_augmentation_mode": "none"
+    },
+    {
+      "path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\docs\\validation\\raw\\b5-conv-geometry-plan-v001-2718-low_lr_geometry-20261119T212325Z.json",
+      "sha256": "911ac3207078b5ca487f532e3ad39daeeab3f41104f086fd90e800a9c5d75526",
+      "effective_augmentation_mode": "flip_translate"
+    }
+  ],
+  "training_changed": false,
+  "original_plans_overwritten": false
+}

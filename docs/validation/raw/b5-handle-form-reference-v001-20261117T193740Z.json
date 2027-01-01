@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-11-17T19:37:40.286224+00:00",
+  "scene": "6V1A9440",
+  "objects": [
+    "Prise 05",
+    "Prise 06",
+    "Prise 08"
+  ],
+  "user_information": {
+    "material": "wood",
+    "shape": "handles",
+    "exact_product_identified": false,
+    "comparable_form_url": "https://www.prises-escalade-osmose.com/prises-xl/484-14363-5-prises-escalade-big-poignee-xl.html"
+  },
+  "reference_read": {
+    "title": "5 Prises Escalade - Big’Poignée XL",
+    "url": "https://www.prises-escalade-osmose.com/prises-xl/484-14363-5-prises-escalade-big-poignee-xl.html",
+    "role": "Shape analogy only, not the identity or material of the photographed holds",
+    "page_declared_material": "PE - GreenMix",
+    "product_images_viewed": [
+      {
+        "url": "https://www.prises-escalade-osmose.com/2860-large_default/5-prises-escalade-big-poignee-xl.jpg",
+        "sha256": "7dcab3a2b78f5ca78e318d3ae4f5395a07a1385c9969bab7da320fd34fdc12e6"
+      },
+      {
+        "url": "https://www.prises-escalade-osmose.com/2861-large_default/5-prises-escalade-big-poignee-xl.jpg",
+        "sha256": "f7b45f61d90e980e318a5809160f5f04c97298dfd34c1ca498e2c2624883ed18"
+      },
+      {
+        "url": "https://www.prises-escalade-osmose.com/3208-large_default/5-prises-escalade-big-poignee-xl.jpg",
+        "sha256": "e96aaa57fa6f00a98d7a25672d21a023a1d33967972d17ed5149697bc0d42111"
+      }
+    ]
+  },
+  "annotation_guidance": [
+    "Include visible wooden material even when its face is dark.",
+    "Exclude the visible wall through the handle and the cast shadow on the wall.",
+    "Do not infer a closed hole or an open notch from the analogous product alone: use the photo projection.",
+    "Do not remove a dark fastening screw as though it were visible background.",
+    "The exact physical edge remains uncertain in blurred low-contrast portions."
+  ],
+  "mask_pixels_changed": false,
+  "human_verified": false,
+  "training_started": false,
+  "reference_images_used_for_training": false,
+  "mat_changed": false,
+  "status": "Context added for review; no new contour accepted and no accuracy claim"
+}

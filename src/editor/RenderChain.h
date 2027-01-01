@@ -80,6 +80,10 @@ ColorPipeline::WorkingImage originalRegion(const ColorPipeline::WorkingImage &so
 ColorPipeline::WorkingImage workingRegion(const ColorPipeline::WorkingImage &source, const Settings &settings,
                                           const ipr::Recti &region, const WholeMeasures &measures);
 
+// Where the canvas holds the photo, for its retouches: F32 of one channel, 1 on the photo, of a
+// source with transparent pixels; empty for an opaque one.
+ipr::Image photoPresence(const ColorPipeline::WorkingImage &source, const Geometry::Settings &geometry, double pixelScale);
+
 // The colour entering the point colour: the tones' output (F32 of three channels, whole canvas), from the
 // cache when it kept it. Empty on failure.
 ipr::Image tonesOutput(const ColorPipeline::WorkingImage &source, const Settings &settings, double pixelScale,
@@ -99,14 +103,16 @@ struct Preview
 // Keep the displayed pixel grid stable during a lower-resolution geometry gesture.
 Preview displaySized(Preview result, const ipr::Size &size);
 
-// The render for the screen, in 8-bit sRGB. overlayPoint, overlayMask, overlayRetouch: an
+// The render for the screen, in 8-bit, for `display` (sRGB without one); the histogram stays in
+// sRGB whatever the monitor. overlayPoint, overlayMask, overlayRetouch: an
 // element whose coverage the preview shows (colour where it acts, grey elsewhere), -1 for none.
 // wholeCanvas: without the crop, for the crop tool. originalSource: what the original
 // shows when it is not the source itself (the development without the neural denoiser).
 Preview preview(const ColorPipeline::WorkingImage &source, const Settings &settings, bool includeOriginal,
                 double pixelScale = 1.0, RenderStageCache *cache = nullptr, int overlayPoint = -1, int overlayMask = -1,
                 bool wholeCanvas = false, int overlayRetouch = -1,
-                const ColorPipeline::WorkingImage *originalSource = nullptr);
+                const ColorPipeline::WorkingImage *originalSource = nullptr,
+                const DisplayColor::Profile *display = nullptr);
 
 } // namespace RenderChain
 

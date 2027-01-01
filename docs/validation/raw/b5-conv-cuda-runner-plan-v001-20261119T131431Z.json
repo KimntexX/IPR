@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-11-19T13:14:31.629957+00:00",
+  "purpose": "One-step real-data GPU runner qualification only; CPU 2x1024 campaign continues unchanged",
+  "manifest": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\docs\\validation\\raw\\b5-conv-pilot-input-v001-20261119T125017Z.json",
+  "manifest_sha256": "6ee993b24615df5c22c9874bfa6d02247354232b638e39a8d8346653bc81c328",
+  "seed": 1729,
+  "steps": 1,
+  "side": 512,
+  "threads": 1,
+  "device": "cuda",
+  "precision": "float32 TF32 off",
+  "learning_rate": 0.001,
+  "evaluation_steps": [],
+  "max_wall_seconds": 600,
+  "max_rss_bytes": 3221225472,
+  "asset_directory": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\cuda-runner-20261119T131431Z",
+  "cancel_flag": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\cancel-gpu.flag",
+  "numerical_limit": "Forward FP32 matches; elementwise backward CPU/GPU allclose fails on one bias, original tolerance retained; independent F64 mathematical control passes. No bitwise FP32 training parity claim."
+}

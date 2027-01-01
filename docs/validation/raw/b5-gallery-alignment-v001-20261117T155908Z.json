@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-11-17T15:59:08.892489+00:00",
+  "trigger": "User screenshot 6V1A9425 Prise 03 shows shifted masks",
+  "before": {
+    "viewport": [
+      1920,
+      1440
+    ],
+    "photo_css_size": [
+      683,
+      1024
+    ],
+    "overlay_css_size": [
+      683,
+      1224
+    ],
+    "cause": "Grid stretches figure to sidebar height; absolute overlay uses stretched height, photo keeps intrinsic ratio"
+  },
+  "fix": "figure align-self:start; overlay now follows actual photo box",
+  "checks": [
+    {
+      "viewport": [
+        1920,
+        1440
+      ],
+      "photos_checked": 24,
+      "maximum_alignment_error_css_px": 0.1
+    },
+    {
+      "viewport": [
+        1366,
+        768
+      ],
+      "photos_checked": 24,
+      "maximum_alignment_error_css_px": 0.1
+    },
+    {
+      "viewport": [
+        900,
+        1200
+      ],
+      "photos_checked": 24,
+      "maximum_alignment_error_css_px": 0.1
+    }
+  ],
+  "javascript_errors": [],
+  "mask_files_modified": false,
+  "raw_or_source_files_modified": false,
+  "gallery_regenerated_photos": 24,
+  "scope": "Display geometry only; not contour accuracy",
+  "remaining_model_issue": "6V1A9425 Prise 03 selects two separate holds; pending instance refinement, not qualified",
+  "implementation_sha256": {
+    "tests\\segmentation_preannotation_gallery.py": "967e961096bd88ffe8f49473cdcc36103ed427949f00c4a0faed33c08a8beef3",
+    "tests\\preannotation_gallery_browser_probe.py": "6566811e89a42c5a0320289f9eeaf8a507a73b4261809f1753e7e0a3a3e36b10"
+  }
+}

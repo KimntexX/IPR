@@ -1,0 +1,1655 @@
+{
+  "schema_version": 1,
+  "contract": "paired-cfa-v1/pair-measurement-v2",
+  "float_tolerance": 1e-10,
+  "synthesis": {
+    "coordinates": "Zero-based CFA-cell x and y before cropping. Site order is (row, column): (0,0), (0,1), (1,0), (1,1).",
+    "sample": "raw = defaults.levels.black_FRAME[site] + c + sx*x + sy*y + ax*Px + ay*Py + axy*Px*Py",
+    "coefficients": ["c", "sx", "sy", "ax", "ay", "axy"],
+    "wave_period": [1, -1, -1, 1],
+    "rectangles": "Half-open xywh in CFA cells for that site. set_dn is absolute U16; add_dn adds a constant; add_px_dn adds its product with Px.",
+    "overrides": "Each frame uses defaults coefficients unless specified. The per-site coefficient vector overrides all six. Odd storage tails get the maximum of the encoding. input.levels overrides metadata only, after synthesis.",
+    "expected": "Closed-form moments. With balanced orthogonal waves of amplitude two, variance is (4 + 4) * 4096 / (2 * 4093)."
+  },
+  "defaults": {
+    "shape_hw": [640, 1280],
+    "a": [600, 0, 0, 2, 0, 0],
+    "b": [600, 0, 0, 0, 2, 0],
+    "levels": {
+      "black_a": [100, 200, 300, 400],
+      "white_a": [1100, 1200, 1300, 1400],
+      "black_b": [110, 210, 310, 410],
+      "white_b": [1110, 1210, 1310, 1410]
+    }
+  },
+  "cases": [
+    {
+      "name": "flat_accepts_exactly_32_tiles",
+      "input": {
+        "kind": "flat"
+      },
+      "expected": {
+        "reason": null,
+        "roi_cells_xywh": [64, 32, 512, 256],
+        "sites": [
+          {
+            "reason": null,
+            "warnings": [],
+            "signal_dn": 600,
+            "variance_dn2": 4.002931834839971,
+            "candidate_tiles": 32,
+            "retained_tiles": 32,
+            "tile_rejections": {
+              "saturation": 0,
+              "exposure_drift": 0,
+              "nonpositive_signal": 0,
+              "zero_variance": 0,
+              "texture": 0
+            },
+            "detail": null
+          },
+          {
+            "reason": null,
+            "warnings": [],
+            "signal_dn": 600,
+            "variance_dn2": 4.002931834839971,
+            "candidate_tiles": 32,
+            "retained_tiles": 32,
+            "tile_rejections": {
+              "saturation": 0,
+              "exposure_drift": 0,
+              "nonpositive_signal": 0,
+              "zero_variance": 0,
+              "texture": 0
+            },
+            "detail": null
+          },
+          {
+            "reason": null,
+            "warnings": [],
+            "signal_dn": 600,
+            "variance_dn2": 4.002931834839971,
+            "candidate_tiles": 32,
+            "retained_tiles": 32,
+            "tile_rejections": {
+              "saturation": 0,
+              "exposure_drift": 0,
+              "nonpositive_signal": 0,
+              "zero_variance": 0,
+              "texture": 0
+            },
+            "detail": null
+          },
+          {
+            "reason": null,
+            "warnings": [],
+            "signal_dn": 600,
+            "variance_dn2": 4.002931834839971,
+            "candidate_tiles": 32,
+            "retained_tiles": 32,
+            "tile_rejections": {
+              "saturation": 0,
+              "exposure_drift": 0,
+              "nonpositive_signal": 0,
+              "zero_variance": 0,
+              "texture": 0
+            },
+            "detail": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "per_site_black_and_row_major_order",
+      "input": {
+        "kind": "flat",
+        "a": {
+          "sites": {
+            "1": [500, 0, 0, 1, 0, 0],
+            "2": [700, 0, 0, 3, 0, 0],
+            "3": [400, 0, 0, 4, 0, 0]
+          }
+        },
+        "b": {
+          "sites": {
+            "1": [500, 0, 0, 0, 1, 0],
+            "2": [700, 0, 0, 0, 3, 0],
+            "3": [400, 0, 0, 0, 4, 0]
+          }
+        }
+      },
+      "expected": {
+        "reason": null,
+        "roi_cells_xywh": [64, 32, 512, 256],
+        "sites": [
+          {
+            "reason": null,
+            "warnings": [],
+            "signal_dn": 600,
+            "variance_dn2": 4.002931834839971,
+            "candidate_tiles": 32,
+            "retained_tiles": 32,
+            "tile_rejections": {
+              "saturation": 0,
+              "exposure_drift": 0,
+              "nonpositive_signal": 0,
+              "zero_variance": 0,
+              "texture": 0
+            },
+            "detail": null
+          },
+          {
+            "reason": null,
+            "warnings": [],
+            "signal_dn": 500,
+            "variance_dn2": 1.0007329587099927,
+            "candidate_tiles": 32,
+            "retained_tiles": 32,
+            "tile_rejections": {
+              "saturation": 0,
+              "exposure_drift": 0,
+              "nonpositive_signal": 0,
+              "zero_variance": 0,
+              "texture": 0
+            },
+            "detail": null
+          },
+          {
+            "reason": null,
+            "warnings": [],
+            "signal_dn": 700,
+            "variance_dn2": 9.006596628389934,
+            "candidate_tiles": 32,
+            "retained_tiles": 32,
+            "tile_rejections": {
+              "saturation": 0,
+              "exposure_drift": 0,
+              "nonpositive_signal": 0,
+              "zero_variance": 0,
+              "texture": 0
+            },
+            "detail": null
+          },
+          {
+            "reason": null,
+            "warnings": [],
+            "signal_dn": 400,
+            "variance_dn2": 16.011727339359883,
+            "candidate_tiles": 32,
+            "retained_tiles": 32,
+            "tile_rejections": {
+              "saturation": 0,
+              "exposure_drift": 0,
+              "nonpositive_signal": 0,
+              "zero_variance": 0,
+              "texture": 0
+            },
+            "detail": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "dark_odd_tail_signed_signal_and_sample_variance",
+      "input": {
+        "kind": "dark",
+        "shapes_hw": [
+          [25, 29],
+          [25, 29]
+        ],
+        "a": {
+          "sites": {
+            "0": [-4, 0, 0, 2, 0, 2],
+            "1": [-2, 0, 0, 2, 0, 2],
+            "2": [0, 0, 0, 2, 0, 2],
+            "3": [2, 0, 0, 2, 0, 2]
+          }
+        },
+        "b": {
+          "sites": {
+            "0": [-4, 0, 0, 0, 2, 2],
+            "1": [-2, 0, 0, 0, 2, 2],
+            "2": [0, 0, 0, 0, 2, 2],
+            "3": [2, 0, 0, 0, 2, 2]
+          }
+        }
+      },
+      "expected": {
+        "reason": null,
+        "roi_cells_xywh": [1, 1, 12, 10],
+        "sites": [
+          {
+            "reason": null,
+            "warnings": [],
+            "signal_dn": -4.2,
+            "variance_dn2": 3.952941176470588
+          },
+          {
+            "reason": null,
+            "warnings": [],
+            "signal_dn": -2.2,
+            "variance_dn2": 3.952941176470588
+          },
+          {
+            "reason": null,
+            "warnings": [],
+            "signal_dn": -0.2,
+            "variance_dn2": 3.952941176470588
+          },
+          {
+            "reason": null,
+            "warnings": [],
+            "signal_dn": 1.8,
+            "variance_dn2": 3.952941176470588
+          }
+        ]
+      }
+    },
+    {
+      "name": "dark_no_temporal_difference_at_one_site",
+      "input": {
+        "kind": "dark",
+        "shapes_hw": [
+          [25, 29],
+          [25, 29]
+        ],
+        "a": {
+          "sites": {
+            "0": [-4, 0, 0, 2, 0, 2],
+            "1": [-2, 0, 0, 2, 0, 2],
+            "2": [0, 0, 0, 2, 0, 2],
+            "3": [2, 0, 0, 2, 0, 2]
+          }
+        },
+        "b": {
+          "sites": {
+            "0": [-4, 0, 0, 0, 2, 2],
+            "1": [-2, 0, 0, 0, 2, 2],
+            "2": [0, 0, 0, 2, 0, 2],
+            "3": [2, 0, 0, 0, 2, 2]
+          }
+        }
+      },
+      "expected": {
+        "reason": "dark_inconsistent",
+        "roi_cells_xywh": [1, 1, 12, 10],
+        "sites": [
+          {
+            "reason": null,
+            "warnings": [],
+            "signal_dn": -4.2,
+            "variance_dn2": 3.952941176470588
+          },
+          {
+            "reason": null,
+            "warnings": [],
+            "signal_dn": -2.2,
+            "variance_dn2": 3.952941176470588
+          },
+          {
+            "reason": "dark_inconsistent",
+            "warnings": [],
+            "signal_dn": null,
+            "variance_dn2": null
+          },
+          {
+            "reason": null,
+            "warnings": [],
+            "signal_dn": 1.8,
+            "variance_dn2": 3.952941176470588
+          }
+        ]
+      }
+    },
+    {
+      "name": "detrend_both_mean_and_difference",
+      "input": {
+        "kind": "flat",
+        "a": {
+          "coefficients": [58000, 1, 1, 2, 0, 0]
+        },
+        "b": {
+          "coefficients": [58000, 0, 1, 0, 2, 0]
+        },
+        "levels": {
+          "white_a": [65535, 65535, 65535, 65535],
+          "white_b": [65535, 65535, 65535, 65535]
+        }
+      },
+      "expected": {
+        "reason": null,
+        "roi_cells_xywh": [64, 32, 512, 256],
+        "sites": [
+          {
+            "reason": null,
+            "warnings": [],
+            "signal_dn": 58319.25,
+            "variance_dn2": 4.002931834839971,
+            "candidate_tiles": 32,
+            "retained_tiles": 32,
+            "tile_rejections": {
+              "saturation": 0,
+              "exposure_drift": 0,
+              "nonpositive_signal": 0,
+              "zero_variance": 0,
+              "texture": 0
+            },
+            "detail": null
+          },
+          {
+            "reason": null,
+            "warnings": [],
+            "signal_dn": 58319.25,
+            "variance_dn2": 4.002931834839971,
+            "candidate_tiles": 32,
+            "retained_tiles": 32,
+            "tile_rejections": {
+              "saturation": 0,
+              "exposure_drift": 0,
+              "nonpositive_signal": 0,
+              "zero_variance": 0,
+              "texture": 0
+            },
+            "detail": null
+          },
+          {
+            "reason": null,
+            "warnings": [],
+            "signal_dn": 58319.25,
+            "variance_dn2": 4.002931834839971,
+            "candidate_tiles": 32,
+            "retained_tiles": 32,
+            "tile_rejections": {
+              "saturation": 0,
+              "exposure_drift": 0,
+              "nonpositive_signal": 0,
+              "zero_variance": 0,
+              "texture": 0
+            },
+            "detail": null
+          },
+          {
+            "reason": null,
+            "warnings": [],
+            "signal_dn": 58319.25,
+            "variance_dn2": 4.002931834839971,
+            "candidate_tiles": 32,
+            "retained_tiles": 32,
+            "tile_rejections": {
+              "saturation": 0,
+              "exposure_drift": 0,
+              "nonpositive_signal": 0,
+              "zero_variance": 0,
+              "texture": 0
+            },
+            "detail": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "drift_exactly_one_percent",
+      "input": {
+        "kind": "flat",
+        "a": {
+          "coefficients": [597, 0, 0, 2, 0, 0]
+        },
+        "b": {
+          "coefficients": [603, 0, 0, 0, 2, 0]
+        }
+      },
+      "expected": {
+        "reason": null,
+        "roi_cells_xywh": [64, 32, 512, 256],
+        "sites": [
+          {
+            "reason": null,
+            "warnings": [],
+            "signal_dn": 600,
+            "variance_dn2": 4.002931834839971,
+            "candidate_tiles": 32,
+            "retained_tiles": 32,
+            "tile_rejections": {
+              "saturation": 0,
+              "exposure_drift": 0,
+              "nonpositive_signal": 0,
+              "zero_variance": 0,
+              "texture": 0
+            },
+            "detail": null
+          },
+          {
+            "reason": null,
+            "warnings": [],
+            "signal_dn": 600,
+            "variance_dn2": 4.002931834839971,
+            "candidate_tiles": 32,
+            "retained_tiles": 32,
+            "tile_rejections": {
+              "saturation": 0,
+              "exposure_drift": 0,
+              "nonpositive_signal": 0,
+              "zero_variance": 0,
+              "texture": 0
+            },
+            "detail": null
+          },
+          {
+            "reason": null,
+            "warnings": [],
+            "signal_dn": 600,
+            "variance_dn2": 4.002931834839971,
+            "candidate_tiles": 32,
+            "retained_tiles": 32,
+            "tile_rejections": {
+              "saturation": 0,
+              "exposure_drift": 0,
+              "nonpositive_signal": 0,
+              "zero_variance": 0,
+              "texture": 0
+            },
+            "detail": null
+          },
+          {
+            "reason": null,
+            "warnings": [],
+            "signal_dn": 600,
+            "variance_dn2": 4.002931834839971,
+            "candidate_tiles": 32,
+            "retained_tiles": 32,
+            "tile_rejections": {
+              "saturation": 0,
+              "exposure_drift": 0,
+              "nonpositive_signal": 0,
+              "zero_variance": 0,
+              "texture": 0
+            },
+            "detail": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "drift_above_one_percent",
+      "input": {
+        "kind": "flat",
+        "a": {
+          "sites": {
+            "2": [595, 0, 0, 2, 0, 0]
+          }
+        },
+        "b": {
+          "sites": {
+            "2": [605, 0, 0, 0, 2, 0]
+          }
+        }
+      },
+      "expected": {
+        "reason": "exposure_drift",
+        "roi_cells_xywh": [64, 32, 512, 256],
+        "sites": [
+          {
+            "reason": null,
+            "warnings": [],
+            "signal_dn": 600,
+            "variance_dn2": 4.002931834839971,
+            "candidate_tiles": 32,
+            "retained_tiles": 32,
+            "tile_rejections": {
+              "saturation": 0,
+              "exposure_drift": 0,
+              "nonpositive_signal": 0,
+              "zero_variance": 0,
+              "texture": 0
+            },
+            "detail": null
+          },
+          {
+            "reason": null,
+            "warnings": [],
+            "signal_dn": 600,
+            "variance_dn2": 4.002931834839971,
+            "candidate_tiles": 32,
+            "retained_tiles": 32,
+            "tile_rejections": {
+              "saturation": 0,
+              "exposure_drift": 0,
+              "nonpositive_signal": 0,
+              "zero_variance": 0,
+              "texture": 0
+            },
+            "detail": null
+          },
+          {
+            "reason": "exposure_drift",
+            "warnings": [],
+            "signal_dn": null,
+            "variance_dn2": null,
+            "candidate_tiles": 32,
+            "retained_tiles": 0,
+            "tile_rejections": {
+              "saturation": 0,
+              "exposure_drift": 0,
+              "nonpositive_signal": 0,
+              "zero_variance": 0,
+              "texture": 0
+            },
+            "detail": "mean_drift"
+          },
+          {
+            "reason": null,
+            "warnings": [],
+            "signal_dn": 600,
+            "variance_dn2": 4.002931834839971,
+            "candidate_tiles": 32,
+            "retained_tiles": 32,
+            "tile_rejections": {
+              "saturation": 0,
+              "exposure_drift": 0,
+              "nonpositive_signal": 0,
+              "zero_variance": 0,
+              "texture": 0
+            },
+            "detail": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "local_drift_can_cancel_in_the_pair_mean",
+      "input": {
+        "kind": "flat",
+        "a": {
+          "rectangles": [
+            {
+              "site": 0,
+              "xywh": [64, 32, 64, 64],
+              "add_dn": 12
+            },
+            {
+              "site": 0,
+              "xywh": [128, 32, 64, 64],
+              "add_dn": -12
+            }
+          ]
+        }
+      },
+      "expected": {
+        "reason": "texture_or_saturation",
+        "roi_cells_xywh": [64, 32, 512, 256],
+        "sites": [
+          {
+            "reason": "texture_or_saturation",
+            "warnings": [],
+            "signal_dn": null,
+            "variance_dn2": null,
+            "candidate_tiles": 32,
+            "retained_tiles": 30,
+            "tile_rejections": {
+              "saturation": 0,
+              "exposure_drift": 2,
+              "nonpositive_signal": 0,
+              "zero_variance": 0,
+              "texture": 0
+            },
+            "detail": "insufficient_tiles"
+          },
+          {
+            "reason": null,
+            "warnings": [],
+            "signal_dn": 600,
+            "variance_dn2": 4.002931834839971,
+            "candidate_tiles": 32,
+            "retained_tiles": 32,
+            "tile_rejections": {
+              "saturation": 0,
+              "exposure_drift": 0,
+              "nonpositive_signal": 0,
+              "zero_variance": 0,
+              "texture": 0
+            },
+            "detail": null
+          },
+          {
+            "reason": null,
+            "warnings": [],
+            "signal_dn": 600,
+            "variance_dn2": 4.002931834839971,
+            "candidate_tiles": 32,
+            "retained_tiles": 32,
+            "tile_rejections": {
+              "saturation": 0,
+              "exposure_drift": 0,
+              "nonpositive_signal": 0,
+              "zero_variance": 0,
+              "texture": 0
+            },
+            "detail": null
+          },
+          {
+            "reason": null,
+            "warnings": [],
+            "signal_dn": 600,
+            "variance_dn2": 4.002931834839971,
+            "candidate_tiles": 32,
+            "retained_tiles": 32,
+            "tile_rejections": {
+              "saturation": 0,
+              "exposure_drift": 0,
+              "nonpositive_signal": 0,
+              "zero_variance": 0,
+              "texture": 0
+            },
+            "detail": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "uniformity_exactly_five_percent",
+      "input": {
+        "kind": "flat",
+        "a": {
+          "rectangles": [
+            {
+              "site": 0,
+              "xywh": [0, 0, 320, 320],
+              "add_dn": -15
+            },
+            {
+              "site": 0,
+              "xywh": [320, 0, 320, 320],
+              "add_dn": 15
+            }
+          ]
+        },
+        "b": {
+          "rectangles": [
+            {
+              "site": 0,
+              "xywh": [0, 0, 320, 320],
+              "add_dn": -15
+            },
+            {
+              "site": 0,
+              "xywh": [320, 0, 320, 320],
+              "add_dn": 15
+            }
+          ]
+        }
+      },
+      "expected": {
+        "reason": null,
+        "roi_cells_xywh": [64, 32, 512, 256],
+        "sites": [
+          {
+            "reason": null,
+            "warnings": [],
+            "signal_dn": 600,
+            "variance_dn2": 4.002931834839971,
+            "candidate_tiles": 32,
+            "retained_tiles": 32,
+            "tile_rejections": {
+              "saturation": 0,
+              "exposure_drift": 0,
+              "nonpositive_signal": 0,
+              "zero_variance": 0,
+              "texture": 0
+            },
+            "detail": null
+          },
+          {
+            "reason": null,
+            "warnings": [],
+            "signal_dn": 600,
+            "variance_dn2": 4.002931834839971,
+            "candidate_tiles": 32,
+            "retained_tiles": 32,
+            "tile_rejections": {
+              "saturation": 0,
+              "exposure_drift": 0,
+              "nonpositive_signal": 0,
+              "zero_variance": 0,
+              "texture": 0
+            },
+            "detail": null
+          },
+          {
+            "reason": null,
+            "warnings": [],
+            "signal_dn": 600,
+            "variance_dn2": 4.002931834839971,
+            "candidate_tiles": 32,
+            "retained_tiles": 32,
+            "tile_rejections": {
+              "saturation": 0,
+              "exposure_drift": 0,
+              "nonpositive_signal": 0,
+              "zero_variance": 0,
+              "texture": 0
+            },
+            "detail": null
+          },
+          {
+            "reason": null,
+            "warnings": [],
+            "signal_dn": 600,
+            "variance_dn2": 4.002931834839971,
+            "candidate_tiles": 32,
+            "retained_tiles": 32,
+            "tile_rejections": {
+              "saturation": 0,
+              "exposure_drift": 0,
+              "nonpositive_signal": 0,
+              "zero_variance": 0,
+              "texture": 0
+            },
+            "detail": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "quadrant_warning_accepts_flat",
+      "input": {
+        "kind": "flat",
+        "a": {
+          "rectangles": [
+            {
+              "site": 0,
+              "xywh": [0, 0, 320, 320],
+              "add_dn": -16
+            },
+            {
+              "site": 0,
+              "xywh": [320, 0, 320, 320],
+              "add_dn": 16
+            }
+          ]
+        },
+        "b": {
+          "rectangles": [
+            {
+              "site": 0,
+              "xywh": [0, 0, 320, 320],
+              "add_dn": -16
+            },
+            {
+              "site": 0,
+              "xywh": [320, 0, 320, 320],
+              "add_dn": 16
+            }
+          ]
+        }
+      },
+      "expected": {
+        "reason": null,
+        "roi_cells_xywh": [64, 32, 512, 256],
+        "sites": [
+          {
+            "reason": null,
+            "warnings": ["quadrant_nonuniformity"],
+            "signal_dn": 600,
+            "variance_dn2": 4.002931834839971,
+            "candidate_tiles": 32,
+            "retained_tiles": 32,
+            "tile_rejections": {
+              "saturation": 0,
+              "exposure_drift": 0,
+              "nonpositive_signal": 0,
+              "zero_variance": 0,
+              "texture": 0
+            },
+            "detail": null
+          },
+          {
+            "reason": null,
+            "warnings": [],
+            "signal_dn": 600,
+            "variance_dn2": 4.002931834839971,
+            "candidate_tiles": 32,
+            "retained_tiles": 32,
+            "tile_rejections": {
+              "saturation": 0,
+              "exposure_drift": 0,
+              "nonpositive_signal": 0,
+              "zero_variance": 0,
+              "texture": 0
+            },
+            "detail": null
+          },
+          {
+            "reason": null,
+            "warnings": [],
+            "signal_dn": 600,
+            "variance_dn2": 4.002931834839971,
+            "candidate_tiles": 32,
+            "retained_tiles": 32,
+            "tile_rejections": {
+              "saturation": 0,
+              "exposure_drift": 0,
+              "nonpositive_signal": 0,
+              "zero_variance": 0,
+              "texture": 0
+            },
+            "detail": null
+          },
+          {
+            "reason": null,
+            "warnings": [],
+            "signal_dn": 600,
+            "variance_dn2": 4.002931834839971,
+            "candidate_tiles": 32,
+            "retained_tiles": 32,
+            "tile_rejections": {
+              "saturation": 0,
+              "exposure_drift": 0,
+              "nonpositive_signal": 0,
+              "zero_variance": 0,
+              "texture": 0
+            },
+            "detail": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "quadrant_warning_still_rejects_texture",
+      "input": {
+        "kind": "flat",
+        "a": {
+          "sites": {"0": [600, 0, 0, 4, 0, 0]},
+          "rectangles": [
+            {
+              "site": 0,
+              "xywh": [0, 0, 320, 320],
+              "add_dn": -16
+            },
+            {
+              "site": 0,
+              "xywh": [320, 0, 320, 320],
+              "add_dn": 16
+            }
+          ]
+        },
+        "b": {
+          "sites": {"0": [600, 0, 0, 2, 0, 0]},
+          "rectangles": [
+            {
+              "site": 0,
+              "xywh": [0, 0, 320, 320],
+              "add_dn": -16
+            },
+            {
+              "site": 0,
+              "xywh": [320, 0, 320, 320],
+              "add_dn": 16
+            }
+          ]
+        }
+      },
+      "expected": {
+        "reason": "texture_or_saturation",
+        "roi_cells_xywh": [64, 32, 512, 256],
+        "sites": [
+          {
+            "reason": "texture_or_saturation",
+            "warnings": ["quadrant_nonuniformity"],
+            "signal_dn": null,
+            "variance_dn2": null,
+            "candidate_tiles": 32,
+            "retained_tiles": 0,
+            "tile_rejections": {
+              "saturation": 0,
+              "exposure_drift": 0,
+              "nonpositive_signal": 0,
+              "zero_variance": 0,
+              "texture": 32
+            },
+            "detail": "insufficient_tiles"
+          },
+          {
+            "reason": null,
+            "warnings": [],
+            "signal_dn": 600,
+            "variance_dn2": 4.002931834839971,
+            "candidate_tiles": 32,
+            "retained_tiles": 32,
+            "tile_rejections": {
+              "saturation": 0,
+              "exposure_drift": 0,
+              "nonpositive_signal": 0,
+              "zero_variance": 0,
+              "texture": 0
+            },
+            "detail": null
+          },
+          {
+            "reason": null,
+            "warnings": [],
+            "signal_dn": 600,
+            "variance_dn2": 4.002931834839971,
+            "candidate_tiles": 32,
+            "retained_tiles": 32,
+            "tile_rejections": {
+              "saturation": 0,
+              "exposure_drift": 0,
+              "nonpositive_signal": 0,
+              "zero_variance": 0,
+              "texture": 0
+            },
+            "detail": null
+          },
+          {
+            "reason": null,
+            "warnings": [],
+            "signal_dn": 600,
+            "variance_dn2": 4.002931834839971,
+            "candidate_tiles": 32,
+            "retained_tiles": 32,
+            "tile_rejections": {
+              "saturation": 0,
+              "exposure_drift": 0,
+              "nonpositive_signal": 0,
+              "zero_variance": 0,
+              "texture": 0
+            },
+            "detail": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "quadrant_warning_still_rejects_exposure_drift",
+      "input": {
+        "kind": "flat",
+        "a": {
+          "rectangles": [
+            {
+              "site": 0,
+              "xywh": [0, 0, 320, 320],
+              "add_dn": -16
+            },
+            {
+              "site": 0,
+              "xywh": [320, 0, 320, 320],
+              "add_dn": 16
+            }
+          ]
+        },
+        "b": {
+          "sites": {"0": [607, 0, 0, 0, 2, 0]},
+          "rectangles": [
+            {
+              "site": 0,
+              "xywh": [0, 0, 320, 320],
+              "add_dn": -16
+            },
+            {
+              "site": 0,
+              "xywh": [320, 0, 320, 320],
+              "add_dn": 16
+            }
+          ]
+        }
+      },
+      "expected": {
+        "reason": "exposure_drift",
+        "roi_cells_xywh": [64, 32, 512, 256],
+        "sites": [
+          {
+            "reason": "exposure_drift",
+            "warnings": ["quadrant_nonuniformity"],
+            "signal_dn": null,
+            "variance_dn2": null,
+            "candidate_tiles": 32,
+            "retained_tiles": 0,
+            "tile_rejections": {
+              "saturation": 0,
+              "exposure_drift": 0,
+              "nonpositive_signal": 0,
+              "zero_variance": 0,
+              "texture": 0
+            },
+            "detail": "mean_drift"
+          },
+          {
+            "reason": null,
+            "warnings": [],
+            "signal_dn": 600,
+            "variance_dn2": 4.002931834839971,
+            "candidate_tiles": 32,
+            "retained_tiles": 32,
+            "tile_rejections": {
+              "saturation": 0,
+              "exposure_drift": 0,
+              "nonpositive_signal": 0,
+              "zero_variance": 0,
+              "texture": 0
+            },
+            "detail": null
+          },
+          {
+            "reason": null,
+            "warnings": [],
+            "signal_dn": 600,
+            "variance_dn2": 4.002931834839971,
+            "candidate_tiles": 32,
+            "retained_tiles": 32,
+            "tile_rejections": {
+              "saturation": 0,
+              "exposure_drift": 0,
+              "nonpositive_signal": 0,
+              "zero_variance": 0,
+              "texture": 0
+            },
+            "detail": null
+          },
+          {
+            "reason": null,
+            "warnings": [],
+            "signal_dn": 600,
+            "variance_dn2": 4.002931834839971,
+            "candidate_tiles": 32,
+            "retained_tiles": 32,
+            "tile_rejections": {
+              "saturation": 0,
+              "exposure_drift": 0,
+              "nonpositive_signal": 0,
+              "zero_variance": 0,
+              "texture": 0
+            },
+            "detail": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "texture_ratio_exactly_two_is_rejected",
+      "input": {
+        "kind": "flat",
+        "a": {
+          "sites": {
+            "3": [600, 0, 0, 2, 1, 0]
+          }
+        },
+        "b": {
+          "sites": {
+            "3": [600, 0, 0, 0, 1, 0]
+          }
+        }
+      },
+      "expected": {
+        "reason": "texture_or_saturation",
+        "roi_cells_xywh": [64, 32, 512, 256],
+        "sites": [
+          {
+            "reason": null,
+            "warnings": [],
+            "signal_dn": 600,
+            "variance_dn2": 4.002931834839971,
+            "candidate_tiles": 32,
+            "retained_tiles": 32,
+            "tile_rejections": {
+              "saturation": 0,
+              "exposure_drift": 0,
+              "nonpositive_signal": 0,
+              "zero_variance": 0,
+              "texture": 0
+            },
+            "detail": null
+          },
+          {
+            "reason": null,
+            "warnings": [],
+            "signal_dn": 600,
+            "variance_dn2": 4.002931834839971,
+            "candidate_tiles": 32,
+            "retained_tiles": 32,
+            "tile_rejections": {
+              "saturation": 0,
+              "exposure_drift": 0,
+              "nonpositive_signal": 0,
+              "zero_variance": 0,
+              "texture": 0
+            },
+            "detail": null
+          },
+          {
+            "reason": null,
+            "warnings": [],
+            "signal_dn": 600,
+            "variance_dn2": 4.002931834839971,
+            "candidate_tiles": 32,
+            "retained_tiles": 32,
+            "tile_rejections": {
+              "saturation": 0,
+              "exposure_drift": 0,
+              "nonpositive_signal": 0,
+              "zero_variance": 0,
+              "texture": 0
+            },
+            "detail": null
+          },
+          {
+            "reason": "texture_or_saturation",
+            "warnings": [],
+            "signal_dn": null,
+            "variance_dn2": null,
+            "candidate_tiles": 32,
+            "retained_tiles": 0,
+            "tile_rejections": {
+              "saturation": 0,
+              "exposure_drift": 0,
+              "nonpositive_signal": 0,
+              "zero_variance": 0,
+              "texture": 32
+            },
+            "detail": "insufficient_tiles"
+          }
+        ]
+      }
+    },
+    {
+      "name": "flat_zero_temporal_energy",
+      "input": {
+        "kind": "flat",
+        "b": {
+          "sites": {
+            "3": [600, 0, 0, 2, 0, 0]
+          }
+        }
+      },
+      "expected": {
+        "reason": "texture_or_saturation",
+        "roi_cells_xywh": [64, 32, 512, 256],
+        "sites": [
+          {
+            "reason": null,
+            "warnings": [],
+            "signal_dn": 600,
+            "variance_dn2": 4.002931834839971,
+            "candidate_tiles": 32,
+            "retained_tiles": 32,
+            "tile_rejections": {
+              "saturation": 0,
+              "exposure_drift": 0,
+              "nonpositive_signal": 0,
+              "zero_variance": 0,
+              "texture": 0
+            },
+            "detail": null
+          },
+          {
+            "reason": null,
+            "warnings": [],
+            "signal_dn": 600,
+            "variance_dn2": 4.002931834839971,
+            "candidate_tiles": 32,
+            "retained_tiles": 32,
+            "tile_rejections": {
+              "saturation": 0,
+              "exposure_drift": 0,
+              "nonpositive_signal": 0,
+              "zero_variance": 0,
+              "texture": 0
+            },
+            "detail": null
+          },
+          {
+            "reason": null,
+            "warnings": [],
+            "signal_dn": 600,
+            "variance_dn2": 4.002931834839971,
+            "candidate_tiles": 32,
+            "retained_tiles": 32,
+            "tile_rejections": {
+              "saturation": 0,
+              "exposure_drift": 0,
+              "nonpositive_signal": 0,
+              "zero_variance": 0,
+              "texture": 0
+            },
+            "detail": null
+          },
+          {
+            "reason": "texture_or_saturation",
+            "warnings": [],
+            "signal_dn": null,
+            "variance_dn2": null,
+            "candidate_tiles": 32,
+            "retained_tiles": 0,
+            "tile_rejections": {
+              "saturation": 0,
+              "exposure_drift": 0,
+              "nonpositive_signal": 0,
+              "zero_variance": 32,
+              "texture": 0
+            },
+            "detail": "insufficient_tiles"
+          }
+        ]
+      }
+    },
+    {
+      "name": "saturation_at_95_percent_in_second_frame",
+      "input": {
+        "kind": "flat",
+        "b": {
+          "rectangles": [
+            {
+              "site": 1,
+              "xywh": [64, 32, 1, 1],
+              "set_dn": 1160
+            }
+          ]
+        }
+      },
+      "expected": {
+        "reason": "texture_or_saturation",
+        "roi_cells_xywh": [64, 32, 512, 256],
+        "sites": [
+          {
+            "reason": null,
+            "warnings": [],
+            "signal_dn": 600,
+            "variance_dn2": 4.002931834839971,
+            "candidate_tiles": 32,
+            "retained_tiles": 32,
+            "tile_rejections": {
+              "saturation": 0,
+              "exposure_drift": 0,
+              "nonpositive_signal": 0,
+              "zero_variance": 0,
+              "texture": 0
+            },
+            "detail": null
+          },
+          {
+            "reason": "texture_or_saturation",
+            "warnings": [],
+            "signal_dn": null,
+            "variance_dn2": null,
+            "candidate_tiles": 32,
+            "retained_tiles": 31,
+            "tile_rejections": {
+              "saturation": 1,
+              "exposure_drift": 0,
+              "nonpositive_signal": 0,
+              "zero_variance": 0,
+              "texture": 0
+            },
+            "detail": "insufficient_tiles"
+          },
+          {
+            "reason": null,
+            "warnings": [],
+            "signal_dn": 600,
+            "variance_dn2": 4.002931834839971,
+            "candidate_tiles": 32,
+            "retained_tiles": 32,
+            "tile_rejections": {
+              "saturation": 0,
+              "exposure_drift": 0,
+              "nonpositive_signal": 0,
+              "zero_variance": 0,
+              "texture": 0
+            },
+            "detail": null
+          },
+          {
+            "reason": null,
+            "warnings": [],
+            "signal_dn": 600,
+            "variance_dn2": 4.002931834839971,
+            "candidate_tiles": 32,
+            "retained_tiles": 32,
+            "tile_rejections": {
+              "saturation": 0,
+              "exposure_drift": 0,
+              "nonpositive_signal": 0,
+              "zero_variance": 0,
+              "texture": 0
+            },
+            "detail": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "four_saturated_tiles_leave_32",
+      "input": {
+        "kind": "flat",
+        "shapes_hw": [
+          [640, 1440],
+          [640, 1440]
+        ],
+        "b": {
+          "rectangles": [
+            {
+              "site": 1,
+              "xywh": [72, 32, 193, 1],
+              "set_dn": 1160
+            }
+          ]
+        }
+      },
+      "expected": {
+        "reason": null,
+        "roi_cells_xywh": [72, 32, 576, 256],
+        "sites": [
+          {
+            "reason": null,
+            "warnings": [],
+            "signal_dn": 600,
+            "variance_dn2": 4.002931834839971,
+            "candidate_tiles": 36,
+            "retained_tiles": 36,
+            "tile_rejections": {
+              "saturation": 0,
+              "exposure_drift": 0,
+              "nonpositive_signal": 0,
+              "zero_variance": 0,
+              "texture": 0
+            },
+            "detail": null
+          },
+          {
+            "reason": null,
+            "warnings": [],
+            "signal_dn": 600,
+            "variance_dn2": 4.002931834839971,
+            "candidate_tiles": 36,
+            "retained_tiles": 32,
+            "tile_rejections": {
+              "saturation": 4,
+              "exposure_drift": 0,
+              "nonpositive_signal": 0,
+              "zero_variance": 0,
+              "texture": 0
+            },
+            "detail": null
+          },
+          {
+            "reason": null,
+            "warnings": [],
+            "signal_dn": 600,
+            "variance_dn2": 4.002931834839971,
+            "candidate_tiles": 36,
+            "retained_tiles": 36,
+            "tile_rejections": {
+              "saturation": 0,
+              "exposure_drift": 0,
+              "nonpositive_signal": 0,
+              "zero_variance": 0,
+              "texture": 0
+            },
+            "detail": null
+          },
+          {
+            "reason": null,
+            "warnings": [],
+            "signal_dn": 600,
+            "variance_dn2": 4.002931834839971,
+            "candidate_tiles": 36,
+            "retained_tiles": 36,
+            "tile_rejections": {
+              "saturation": 0,
+              "exposure_drift": 0,
+              "nonpositive_signal": 0,
+              "zero_variance": 0,
+              "texture": 0
+            },
+            "detail": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "median_not_mean_for_variable_tile_variance",
+      "input": {
+        "kind": "flat",
+        "a": {
+          "rectangles": [
+            {
+              "site": 0,
+              "xywh": [64, 32, 64, 64],
+              "add_px_dn": 12
+            }
+          ]
+        }
+      },
+      "expected": {
+        "reason": null,
+        "roi_cells_xywh": [64, 32, 512, 256],
+        "sites": [
+          {
+            "reason": null,
+            "warnings": [],
+            "signal_dn": 600,
+            "variance_dn2": 4.002931834839971,
+            "candidate_tiles": 32,
+            "retained_tiles": 32,
+            "tile_rejections": {
+              "saturation": 0,
+              "exposure_drift": 0,
+              "nonpositive_signal": 0,
+              "zero_variance": 0,
+              "texture": 0
+            },
+            "detail": null
+          },
+          {
+            "reason": null,
+            "warnings": [],
+            "signal_dn": 600,
+            "variance_dn2": 4.002931834839971,
+            "candidate_tiles": 32,
+            "retained_tiles": 32,
+            "tile_rejections": {
+              "saturation": 0,
+              "exposure_drift": 0,
+              "nonpositive_signal": 0,
+              "zero_variance": 0,
+              "texture": 0
+            },
+            "detail": null
+          },
+          {
+            "reason": null,
+            "warnings": [],
+            "signal_dn": 600,
+            "variance_dn2": 4.002931834839971,
+            "candidate_tiles": 32,
+            "retained_tiles": 32,
+            "tile_rejections": {
+              "saturation": 0,
+              "exposure_drift": 0,
+              "nonpositive_signal": 0,
+              "zero_variance": 0,
+              "texture": 0
+            },
+            "detail": null
+          },
+          {
+            "reason": null,
+            "warnings": [],
+            "signal_dn": 600,
+            "variance_dn2": 4.002931834839971,
+            "candidate_tiles": 32,
+            "retained_tiles": 32,
+            "tile_rejections": {
+              "saturation": 0,
+              "exposure_drift": 0,
+              "nonpositive_signal": 0,
+              "zero_variance": 0,
+              "texture": 0
+            },
+            "detail": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "nonpositive_signal_in_one_site",
+      "input": {
+        "kind": "flat",
+        "a": {
+          "sites": {
+            "0": [-3, 0, 0, 2, 0, 0]
+          }
+        },
+        "b": {
+          "sites": {
+            "0": [-3, 0, 0, 0, 2, 0]
+          }
+        }
+      },
+      "expected": {
+        "reason": "texture_or_saturation",
+        "roi_cells_xywh": [64, 32, 512, 256],
+        "sites": [
+          {
+            "reason": "texture_or_saturation",
+            "warnings": [],
+            "signal_dn": null,
+            "variance_dn2": null,
+            "candidate_tiles": 32,
+            "retained_tiles": 0,
+            "tile_rejections": {
+              "saturation": 0,
+              "exposure_drift": 0,
+              "nonpositive_signal": 0,
+              "zero_variance": 0,
+              "texture": 0
+            },
+            "detail": "nonpositive_signal"
+          },
+          {
+            "reason": null,
+            "warnings": [],
+            "signal_dn": 600,
+            "variance_dn2": 4.002931834839971,
+            "candidate_tiles": 32,
+            "retained_tiles": 32,
+            "tile_rejections": {
+              "saturation": 0,
+              "exposure_drift": 0,
+              "nonpositive_signal": 0,
+              "zero_variance": 0,
+              "texture": 0
+            },
+            "detail": null
+          },
+          {
+            "reason": null,
+            "warnings": [],
+            "signal_dn": 600,
+            "variance_dn2": 4.002931834839971,
+            "candidate_tiles": 32,
+            "retained_tiles": 32,
+            "tile_rejections": {
+              "saturation": 0,
+              "exposure_drift": 0,
+              "nonpositive_signal": 0,
+              "zero_variance": 0,
+              "texture": 0
+            },
+            "detail": null
+          },
+          {
+            "reason": null,
+            "warnings": [],
+            "signal_dn": 600,
+            "variance_dn2": 4.002931834839971,
+            "candidate_tiles": 32,
+            "retained_tiles": 32,
+            "tile_rejections": {
+              "saturation": 0,
+              "exposure_drift": 0,
+              "nonpositive_signal": 0,
+              "zero_variance": 0,
+              "texture": 0
+            },
+            "detail": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "different_mosaic_sizes",
+      "input": {
+        "kind": "flat",
+        "shapes_hw": [
+          [640, 1280],
+          [640, 1281]
+        ]
+      },
+      "expected": {
+        "reason": "mosaic_unsupported",
+        "roi_cells_xywh": null,
+        "sites": []
+      }
+    },
+    {
+      "name": "signed_mosaic_encoding_is_rejected",
+      "input": {
+        "kind": "flat",
+        "a": {
+          "dtype": "int16"
+        }
+      },
+      "expected": {
+        "reason": "mosaic_unsupported",
+        "roi_cells_xywh": null,
+        "sites": []
+      }
+    },
+    {
+      "name": "insufficient_complete_cells",
+      "input": {
+        "kind": "dark",
+        "shapes_hw": [
+          [2, 8],
+          [2, 8]
+        ]
+      },
+      "expected": {
+        "reason": "mosaic_unsupported",
+        "roi_cells_xywh": null,
+        "sites": []
+      }
+    },
+    {
+      "name": "invalid_white_equal_to_black",
+      "input": {
+        "kind": "flat",
+        "levels": {
+          "white_b": [110, 1210, 1310, 1410]
+        }
+      },
+      "expected": {
+        "reason": "metadata_missing",
+        "roi_cells_xywh": null,
+        "sites": []
+      }
+    },
+    {
+      "name": "malformed_level_table",
+      "input": {
+        "kind": "flat",
+        "levels": {
+          "black_a": [
+            [100],
+            [200, 300, 400]
+          ]
+        }
+      },
+      "expected": {
+        "reason": "metadata_missing",
+        "roi_cells_xywh": null,
+        "sites": []
+      }
+    }
+  ]
+}

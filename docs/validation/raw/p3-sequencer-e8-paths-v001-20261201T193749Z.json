@@ -1,0 +1,86 @@
+{
+    "campaign_id":  "p3-sequencer-e8-paths-v001-20261201T193749Z",
+    "schema_version":  1,
+    "data_version":  1,
+    "measured_at_utc":  "2026-12-01T19:37:49Z",
+    "revision":  "82af22e",
+    "linux":  {
+                  "compiler":  "GCC 13.3.0",
+                  "Qt":  "6.8.3",
+                  "LibRaw":  "0.21.2",
+                  "tests":  {
+                                "editorObjectSelectionTests":  {
+                                                                   "passed":  true,
+                                                                   "elapsed_seconds":  0.15
+                                                               },
+                                "renderJobsTests":  {
+                                                        "passed":  true,
+                                                        "elapsed_seconds":  0.04
+                                                    },
+                                "editorGeometryTests":  {
+                                                            "passed":  true,
+                                                            "elapsed_seconds":  3.34
+                                                        },
+                                "editorMasksTests":  {
+                                                         "passed":  true,
+                                                         "elapsed_seconds":  5.46
+                                                     },
+                                "editorDetailTests":  {
+                                                          "passed":  true,
+                                                          "elapsed_seconds":  4.68
+                                                      },
+                                "detailTilesTests":  {
+                                                         "passed":  true,
+                                                         "elapsed_seconds":  0
+                                                     },
+                                "masksQmlTests":  {
+                                                      "passed":  true,
+                                                      "elapsed_seconds":  3.8
+                                                  },
+                                "imageViewportQmlTests":  {
+                                                              "passed":  true,
+                                                              "elapsed_seconds":  4.61
+                                                          }
+                            },
+                  "default_targets_built":  true,
+                  "optional_targets":  [
+                                           "tonalBaseProbe",
+                                           "rawNormalizationCorpusProbe",
+                                           "demosaicProbe",
+                                           "openingLatencyProbe",
+                                           "detailRenderProbe",
+                                           "wbCameraProbe",
+                                           "rawOpeningProbe",
+                                           "rawOpeningTrials",
+                                           "iprExportModuleProbe",
+                                           "neuralEstimatedDecodeProbe",
+                                           "noiseLawEstimateProbe"
+                                       ],
+                  "portability_fix":  {
+                                          "revision":  "b12b7b1",
+                                          "target":  "demosaicProbe",
+                                          "source":  "tests/demosaic_probe.cpp:431",
+                                          "present_before_E8":  true,
+                                          "initial_error":  "LibRaw::open_file(const char*) cannot accept const wchar_t* on Linux",
+                                          "accented_filename_check":  {
+                                                                          "source":  "IMG_7217.CR2",
+                                                                          "parent":  "séquence",
+                                                                          "variant":  "AHD",
+                                                                          "passed":  true
+                                                                      }
+                                      }
+              },
+    "windows":  {
+                    "compiler":  "MSVC 2022",
+                    "Qt":  "6.11.2",
+                    "test":  "editorObjectSelectionTests",
+                    "executable_sha256":  "9383c93bedada51859cca59b487d2bed16e8295e980404099108fc6136ba56de",
+                    "model_id":  "sam21-tiny-ipr-2718-step8192",
+                    "encoder_sha256":  "26fb3eb4065549cc0021e5294bb32c87145ee8ab80ee8975db695159d1278973",
+                    "decoder_sha256":  "d5bb02911ec748871774e02f9e2f364766a757c37cb47ee1312e304817a500b9",
+                    "input":  "synthetic object-selection fixture",
+                    "exit_code":  0,
+                    "runtime_warning":  "ONNX Runtime MergeShapeInfo fell back to lenient merge",
+                    "observation":  "editor object selection: ok"
+                }
+}

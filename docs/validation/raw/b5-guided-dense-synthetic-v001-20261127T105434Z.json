@@ -1,0 +1,1550 @@
+{
+  "schema_version": 1,
+  "created_utc": "20261127T105434Z",
+  "source_plan_sha256": "fd002df428eb63c767c12c81c4d53f2c8cb38fb2606ef1e827f57793a314e26f",
+  "source_audit_sha256": "c7e6035a2527e27729afe8403efdf6c7690e3d31c40d3fc512123d338e8a0f9b",
+  "generator_sha256": "1b161e4ca64a2578c1fcad28f098bb2474522bb6798351ba32a718e0fa098d15",
+  "manifest": "build-patch_detection\\guided-dense-synthetic-20261127T105434Z\\manifest.json",
+  "manifest_sha256": "8df68cdb816660cc816ae7b9823ea4dd0ea9d8d5030bf2572de0597269f6bc28",
+  "training_records": 76,
+  "records": [
+    {
+      "case": "551ed5c15235417d98387abe28616dac-paint",
+      "guide": "paint",
+      "capture_id": "08c0b7f7029896810c795473",
+      "reference_sha256": "cb95d3f738a308bf1bcc99cdde1398b1d6b5fa75576ac63ca189e33444bce3c9",
+      "profile_capture_id": "cfba20f9ce89f131270fbb4d",
+      "target": {
+        "missing": 0.014304503326539245,
+        "added": 0.12045840864515633
+      },
+      "mask_sha256": "c0547fc92dbeaa478d8967a9ff368ff0aae9362736faf17d10d667ea332b7af8",
+      "subject_pixels": 407559,
+      "guide_pixels": 450823,
+      "unknown_pixels": 0,
+      "missing": 5830,
+      "added": 49094,
+      "far_missing": 0,
+      "far_added": 4420,
+      "initial_iou": 0.8797248676785218
+    },
+    {
+      "case": "551ed5c15235417d98387abe28616dac-trace",
+      "guide": "trace",
+      "capture_id": "08c0b7f7029896810c795473",
+      "reference_sha256": "cb95d3f738a308bf1bcc99cdde1398b1d6b5fa75576ac63ca189e33444bce3c9",
+      "profile_capture_id": "cfba20f9ce89f131270fbb4d",
+      "target": {
+        "missing": 0.02435565127100719,
+        "added": 0.07221628273660731
+      },
+      "mask_sha256": "f1287855de65af3e6d3636ce1916a2f07ed53772c9774045fc0415b64379afb4",
+      "subject_pixels": 407559,
+      "guide_pixels": 427065,
+      "unknown_pixels": 0,
+      "missing": 9926,
+      "added": 29432,
+      "far_missing": 0,
+      "far_added": 676,
+      "initial_iou": 0.9099340718687571
+    },
+    {
+      "case": "57cec77b30f4438daecc6868a2cf1dc8-paint",
+      "guide": "paint",
+      "capture_id": "08c0b7f7029896810c795473",
+      "reference_sha256": "7f72eab07c90bdba76b2256106f8cd82b10647d72f6e0dc8bfdccd28343fb2a5",
+      "profile_capture_id": "966c9a9d6c3e27193aeb2c50",
+      "target": {
+        "missing": 0.021964588324665458,
+        "added": 0.04198679366563431
+      },
+      "mask_sha256": "e515945bde6bbef6f723700e1d0408c66fb4c2303cdd88c712ff3b3ce2386d5d",
+      "subject_pixels": 11723082,
+      "guide_pixels": 11957804,
+      "unknown_pixels": 0,
+      "missing": 257493,
+      "added": 492215,
+      "far_missing": 113879,
+      "far_added": 315714,
+      "initial_iou": 0.9386254791840101
+    },
+    {
+      "case": "57cec77b30f4438daecc6868a2cf1dc8-trace",
+      "guide": "trace",
+      "capture_id": "08c0b7f7029896810c795473",
+      "reference_sha256": "7f72eab07c90bdba76b2256106f8cd82b10647d72f6e0dc8bfdccd28343fb2a5",
+      "profile_capture_id": "966c9a9d6c3e27193aeb2c50",
+      "target": {
+        "missing": 0.020513060246596156,
+        "added": 0.022432069187167652
+      },
+      "mask_sha256": "e13bb7a2f877663580c5a4081c8a9fbdf3f181ff47c9a1972be7da38e615408a",
+      "subject_pixels": 11723082,
+      "guide_pixels": 11745579,
+      "unknown_pixels": 0,
+      "missing": 240476,
+      "added": 262973,
+      "far_missing": 44785,
+      "far_added": 95000,
+      "initial_iou": 0.957997105803369
+    },
+    {
+      "case": "c8aa947bad5147fbbee68ba332e1a5a3-paint",
+      "guide": "paint",
+      "capture_id": "131d57cf984a7b1a53cc2ae4",
+      "reference_sha256": "76a43e923f7dea5e0a98eb1399c2b69d419aeea5813f60af6dd13c17400415af",
+      "profile_capture_id": "905fcc4df7cc11140171",
+      "target": {
+        "missing": 0.0006504280147062876,
+        "added": 0.33326167600967926
+      },
+      "mask_sha256": "f6982ef97636e0de0baacbd80be771f955eca7665044ad048309c718c099c131",
+      "subject_pixels": 42661,
+      "guide_pixels": 56850,
+      "unknown_pixels": 0,
+      "missing": 28,
+      "added": 14217,
+      "far_missing": 0,
+      "far_added": 0,
+      "initial_iou": 0.7495516719997187
+    },
+    {
+      "case": "c8aa947bad5147fbbee68ba332e1a5a3-trace",
+      "guide": "trace",
+      "capture_id": "131d57cf984a7b1a53cc2ae4",
+      "reference_sha256": "76a43e923f7dea5e0a98eb1399c2b69d419aeea5813f60af6dd13c17400415af",
+      "profile_capture_id": "905fcc4df7cc11140171",
+      "target": {
+        "missing": 0.00814688648928723,
+        "added": 0.35211857633434207
+      },
+      "mask_sha256": "13952aff0c673745d47344c15af85e97ff3ed2b7d08b9815c53087a16071883d",
+      "subject_pixels": 42661,
+      "guide_pixels": 57335,
+      "unknown_pixels": 0,
+      "missing": 348,
+      "added": 15022,
+      "far_missing": 0,
+      "far_added": 0,
+      "initial_iou": 0.733543678380112
+    },
+    {
+      "case": "f9ab0bb7588d488ebe07d7d119ca4461-paint",
+      "guide": "paint",
+      "capture_id": "131d57cf984a7b1a53cc2ae4",
+      "reference_sha256": "68173cf6000a3a765968f1c26594aba5471433aae57476647562acba14c6cc41",
+      "profile_capture_id": "74aa4790fa016a2e8db26178",
+      "target": {
+        "missing": 0.008223988526952525,
+        "added": 0.0047979664207608115
+      },
+      "mask_sha256": "900d032e8671a569e40e7ec70b3f5f951cb7cde749a438a85243e552c0964952",
+      "subject_pixels": 3570705,
+      "guide_pixels": 3558472,
+      "unknown_pixels": 0,
+      "missing": 29365,
+      "added": 17132,
+      "far_missing": 3012,
+      "far_added": 1020,
+      "initial_iou": 0.9870403811544393
+    },
+    {
+      "case": "f9ab0bb7588d488ebe07d7d119ca4461-trace",
+      "guide": "trace",
+      "capture_id": "131d57cf984a7b1a53cc2ae4",
+      "reference_sha256": "68173cf6000a3a765968f1c26594aba5471433aae57476647562acba14c6cc41",
+      "profile_capture_id": "74aa4790fa016a2e8db26178",
+      "target": {
+        "missing": 0.021197192235731816,
+        "added": 0.0015803846511138699
+      },
+      "mask_sha256": "ef0f502303efbf97867b644bf2d6464c8abb3e8e707a39d0b6b68c0c37d8f0c2",
+      "subject_pixels": 3570705,
+      "guide_pixels": 3500659,
+      "unknown_pixels": 0,
+      "missing": 75689,
+      "added": 5643,
+      "far_missing": 4351,
+      "far_added": 0,
+      "initial_iou": 0.9772583652373874
+    },
+    {
+      "case": "4b4c7fefabb57527e544fefc4917162f-paint",
+      "guide": "paint",
+      "capture_id": "4465894b1200321bb9faf3c3",
+      "reference_sha256": "0156648839df323648021f6e4b9019b499434e6190fe9e291dd668bcfdbc8573",
+      "profile_capture_id": "71be7f01d1556355dfb921df",
+      "target": {
+        "missing": 0.023331797900556103,
+        "added": 0.00010096502967095941
+      },
+      "mask_sha256": "1c25b4fe7bd6098e692814ecb82d300ab46342f2e6d5e769b8f5bce3fb0db87b",
+      "subject_pixels": 1037473,
+      "guide_pixels": 1013372,
+      "unknown_pixels": 27833,
+      "missing": 24206,
+      "added": 105,
+      "far_missing": 2377,
+      "far_added": 0,
+      "initial_iou": 0.9765694723673787
+    },
+    {
+      "case": "4b4c7fefabb57527e544fefc4917162f-trace",
+      "guide": "trace",
+      "capture_id": "4465894b1200321bb9faf3c3",
+      "reference_sha256": "0156648839df323648021f6e4b9019b499434e6190fe9e291dd668bcfdbc8573",
+      "profile_capture_id": "71be7f01d1556355dfb921df",
+      "target": {
+        "missing": 0.012481570646026407,
+        "added": 0.0020799535782764678
+      },
+      "mask_sha256": "2c688207d15620cf1ea8278f33a4f121663a9207f0633a7f3af188321a651ed0",
+      "subject_pixels": 1037473,
+      "guide_pixels": 1026682,
+      "unknown_pixels": 27833,
+      "missing": 12949,
+      "added": 2158,
+      "far_missing": 0,
+      "far_added": 0,
+      "initial_iou": 0.985468882709346
+    },
+    {
+      "case": "7449b1782b8a55e201a2831cf5d5be3f-paint",
+      "guide": "paint",
+      "capture_id": "4465894b1200321bb9faf3c3",
+      "reference_sha256": "64f6938867f84abd1ec06a456f140daf72b0237bd4f9cb7a792b8d42d8b034db",
+      "profile_capture_id": "d30c95c6e658e2a0e082eeca",
+      "target": {
+        "missing": 0.20159692502773816,
+        "added": 0.010613145242246526
+      },
+      "mask_sha256": "a577516a8089d9352e9d1775ae59a4abd5af20d64cd45232b2ef6bc33a442d7c",
+      "subject_pixels": 381300,
+      "guide_pixels": 308478,
+      "unknown_pixels": 20390,
+      "missing": 76869,
+      "added": 4047,
+      "far_missing": 13030,
+      "far_added": 0,
+      "initial_iou": 0.7900178280874122
+    },
+    {
+      "case": "7449b1782b8a55e201a2831cf5d5be3f-trace",
+      "guide": "trace",
+      "capture_id": "4465894b1200321bb9faf3c3",
+      "reference_sha256": "64f6938867f84abd1ec06a456f140daf72b0237bd4f9cb7a792b8d42d8b034db",
+      "profile_capture_id": "d30c95c6e658e2a0e082eeca",
+      "target": {
+        "missing": 0.17690336556242406,
+        "added": 0.018716648174565434
+      },
+      "mask_sha256": "fb72db556bc040581de620aa4d9bf387e4b3cd62e12962a5b87dad6b5e9d9c51",
+      "subject_pixels": 381300,
+      "guide_pixels": 320984,
+      "unknown_pixels": 20390,
+      "missing": 67453,
+      "added": 7137,
+      "far_missing": 4766,
+      "far_added": 0,
+      "initial_iou": 0.8079740086552002
+    },
+    {
+      "case": "932ac6c3aa3ab969eff6735794cb9420-paint",
+      "guide": "paint",
+      "capture_id": "5af33380d3c39068d0e5c0b0",
+      "reference_sha256": "8fd144c1ef17a5c6bdeaa08e71f674dd195c68000615c2d1c6c7acb2abbc3943",
+      "profile_capture_id": "5af33380d3c39068d0e5c0b0",
+      "target": {
+        "missing": 0.12752256080991095,
+        "added": 0.021026273507478408
+      },
+      "mask_sha256": "30324a4a4e072e93bc0f85667544b382c7d91f730c30b3914174a1b014d2ff5e",
+      "subject_pixels": 5008353,
+      "guide_pixels": 4474982,
+      "unknown_pixels": 425693,
+      "missing": 638678,
+      "added": 105307,
+      "far_missing": 301292,
+      "far_added": 67970,
+      "initial_iou": 0.8545102724858517
+    },
+    {
+      "case": "932ac6c3aa3ab969eff6735794cb9420-trace",
+      "guide": "trace",
+      "capture_id": "5af33380d3c39068d0e5c0b0",
+      "reference_sha256": "8fd144c1ef17a5c6bdeaa08e71f674dd195c68000615c2d1c6c7acb2abbc3943",
+      "profile_capture_id": "5af33380d3c39068d0e5c0b0",
+      "target": {
+        "missing": 0.05650420407666951,
+        "added": 0.0095941719762964
+      },
+      "mask_sha256": "a0ab299d42383cbc283dfabbb453ffe1103a4835a5eaaf55aeace6aa9c304169",
+      "subject_pixels": 5008353,
+      "guide_pixels": 4773411,
+      "unknown_pixels": 425693,
+      "missing": 282993,
+      "added": 48051,
+      "far_missing": 44309,
+      "far_added": 11990,
+      "initial_iou": 0.9345297567203886
+    },
+    {
+      "case": "48bd45b4140343e4870641b4d50fff6d-paint",
+      "guide": "paint",
+      "capture_id": "6331f3c15a23edf2992f9aa1",
+      "reference_sha256": "d57820da0ebe6c54feb0f784dc529be432ba12bbb18aa83fd11479ce0979aa4e",
+      "profile_capture_id": "cfba20f9ce89f131270fbb4d",
+      "target": {
+        "missing": 0.014304503326539245,
+        "added": 0.12045840864515633
+      },
+      "mask_sha256": "5af128d7a3e150a587cc3bc4bdf061cba25cf95de131c9133a92f19614318056",
+      "subject_pixels": 9494620,
+      "guide_pixels": 10502511,
+      "unknown_pixels": 0,
+      "missing": 135816,
+      "added": 1143707,
+      "far_missing": 11959,
+      "far_added": 994179,
+      "initial_iou": 0.879725167312492
+    },
+    {
+      "case": "48bd45b4140343e4870641b4d50fff6d-trace",
+      "guide": "trace",
+      "capture_id": "6331f3c15a23edf2992f9aa1",
+      "reference_sha256": "d57820da0ebe6c54feb0f784dc529be432ba12bbb18aa83fd11479ce0979aa4e",
+      "profile_capture_id": "cfba20f9ce89f131270fbb4d",
+      "target": {
+        "missing": 0.02435565127100719,
+        "added": 0.07221628273660731
+      },
+      "mask_sha256": "fff7387c7d8f0d195ad6395f9ed41fbe424d6340f30cca0abe187ecbc78fafa0",
+      "subject_pixels": 9494620,
+      "guide_pixels": 9949038,
+      "unknown_pixels": 0,
+      "missing": 231248,
+      "added": 685666,
+      "far_missing": 16657,
+      "far_added": 536138,
+      "initial_iou": 0.9099323928620473
+    },
+    {
+      "case": "6e8e0310696a6d181dc295486cd55bd6-paint",
+      "guide": "paint",
+      "capture_id": "66c2b0826dc102e0b1b0822a",
+      "reference_sha256": "9caad105ebcb4e1bb678da6eb828d8cce4e7a67c691bca1df2c82e3f83494b9d",
+      "profile_capture_id": "966c9a9d6c3e27193aeb2c50",
+      "target": {
+        "missing": 0.021964588324665458,
+        "added": 0.04198679366563431
+      },
+      "mask_sha256": "a374f1613089fdc77ec65e554e0f4cb7f6a68e48b5f5afa7c68de7f99d5bcc1e",
+      "subject_pixels": 6891334,
+      "guide_pixels": 7029314,
+      "unknown_pixels": 121730,
+      "missing": 151365,
+      "added": 289345,
+      "far_missing": 55816,
+      "far_added": 202917,
+      "initial_iou": 0.9386255812298531
+    },
+    {
+      "case": "6e8e0310696a6d181dc295486cd55bd6-trace",
+      "guide": "trace",
+      "capture_id": "66c2b0826dc102e0b1b0822a",
+      "reference_sha256": "9caad105ebcb4e1bb678da6eb828d8cce4e7a67c691bca1df2c82e3f83494b9d",
+      "profile_capture_id": "966c9a9d6c3e27193aeb2c50",
+      "target": {
+        "missing": 0.020513060246596156,
+        "added": 0.022432069187167652
+      },
+      "mask_sha256": "e81cb47831b825722dd3a0873cef34d590b12234c0242a1a1c58194450dd4888",
+      "subject_pixels": 6891334,
+      "guide_pixels": 6904559,
+      "unknown_pixels": 121730,
+      "missing": 141362,
+      "added": 154587,
+      "far_missing": 28609,
+      "far_added": 65731,
+      "initial_iou": 0.9579971163457552
+    },
+    {
+      "case": "e32ca389d20c1180c69a02ca76331e21-paint",
+      "guide": "paint",
+      "capture_id": "66c2b0826dc102e0b1b0822a",
+      "reference_sha256": "410ff1b894e52f604f6a08a5b7e96c1b51e536f5255d9ad563375cf2979f3bcd",
+      "profile_capture_id": "905fcc4df7cc11140171",
+      "target": {
+        "missing": 0.0006504280147062876,
+        "added": 0.33326167600967926
+      },
+      "mask_sha256": "ea8c0a4143ef48d6a0cd2625f980caa8eb4666bbd36b5b1c2bee020c75731bf8",
+      "subject_pixels": 2298622,
+      "guide_pixels": 3063170,
+      "unknown_pixels": 25201,
+      "missing": 1495,
+      "added": 766043,
+      "far_missing": 0,
+      "far_added": 654586,
+      "initial_iou": 0.7495523980598205
+    },
+    {
+      "case": "e32ca389d20c1180c69a02ca76331e21-trace",
+      "guide": "trace",
+      "capture_id": "66c2b0826dc102e0b1b0822a",
+      "reference_sha256": "410ff1b894e52f604f6a08a5b7e96c1b51e536f5255d9ad563375cf2979f3bcd",
+      "profile_capture_id": "905fcc4df7cc11140171",
+      "target": {
+        "missing": 0.00814688648928723,
+        "added": 0.35211857633434207
+      },
+      "mask_sha256": "7f16bfbae695aa1153eb6dabc732f8944dfdd609ed17d5c43e777a6f2d66cda9",
+      "subject_pixels": 2298622,
+      "guide_pixels": 3089283,
+      "unknown_pixels": 25201,
+      "missing": 18727,
+      "added": 809388,
+      "far_missing": 0,
+      "far_added": 695142,
+      "initial_iou": 0.7335545895926976
+    },
+    {
+      "case": "0f9f3e8afe58bb1033eb82f7e3bc233a-paint",
+      "guide": "paint",
+      "capture_id": "71be7f01d1556355dfb921df",
+      "reference_sha256": "3077ee7f687caf19e498872aabcf87acc12084074a977ca505e7c01b58bb0c65",
+      "profile_capture_id": "74aa4790fa016a2e8db26178",
+      "target": {
+        "missing": 0.008223988526952525,
+        "added": 0.0047979664207608115
+      },
+      "mask_sha256": "bd9937e562791d558ba6a4cca562a2aa65d8a910685b61e75d9af3bfc639f14c",
+      "subject_pixels": 5407813,
+      "guide_pixels": 5389286,
+      "unknown_pixels": 29820,
+      "missing": 44474,
+      "added": 25947,
+      "far_missing": 14387,
+      "far_added": 11852,
+      "initial_iou": 0.987040097464739
+    },
+    {
+      "case": "0f9f3e8afe58bb1033eb82f7e3bc233a-trace",
+      "guide": "trace",
+      "capture_id": "71be7f01d1556355dfb921df",
+      "reference_sha256": "3077ee7f687caf19e498872aabcf87acc12084074a977ca505e7c01b58bb0c65",
+      "profile_capture_id": "74aa4790fa016a2e8db26178",
+      "target": {
+        "missing": 0.021197192235731816,
+        "added": 0.0015803846511138699
+      },
+      "mask_sha256": "bfc0d4a7e5d85fbabe21ccc12bc65116a88ff5adf757aa89745e7d6fe690418d",
+      "subject_pixels": 5407813,
+      "guide_pixels": 5301729,
+      "unknown_pixels": 29820,
+      "missing": 114630,
+      "added": 8546,
+      "far_missing": 30279,
+      "far_added": 0,
+      "initial_iou": 0.9772585236687598
+    },
+    {
+      "case": "1c287c6ea2a34d59b502f88afaf48fed-paint",
+      "guide": "paint",
+      "capture_id": "71be7f01d1556355dfb921df",
+      "reference_sha256": "9d03ce4ae4543dfaa32ee0e584a86e8ee25d91332acfb8377e38bcc56a4a8c46",
+      "profile_capture_id": "71be7f01d1556355dfb921df",
+      "target": {
+        "missing": 0.023331797900556103,
+        "added": 0.00010096502967095941
+      },
+      "mask_sha256": "a1244eb6bbb981f7b6ba354ba7049bb494d7ba29e37530fa15e06cab12262ed2",
+      "subject_pixels": 12478271,
+      "guide_pixels": 12188391,
+      "unknown_pixels": 29820,
+      "missing": 291140,
+      "added": 1260,
+      "far_missing": 161729,
+      "far_added": 0,
+      "initial_iou": 0.976569632304291
+    },
+    {
+      "case": "1c287c6ea2a34d59b502f88afaf48fed-trace",
+      "guide": "trace",
+      "capture_id": "71be7f01d1556355dfb921df",
+      "reference_sha256": "9d03ce4ae4543dfaa32ee0e584a86e8ee25d91332acfb8377e38bcc56a4a8c46",
+      "profile_capture_id": "71be7f01d1556355dfb921df",
+      "target": {
+        "missing": 0.012481570646026407,
+        "added": 0.0020799535782764678
+      },
+      "mask_sha256": "c1d19e43496b8b3b54c28de57bc4eec9d1b1cb744b9312669de0f985d5dec05c",
+      "subject_pixels": 12478271,
+      "guide_pixels": 12348477,
+      "unknown_pixels": 29820,
+      "missing": 155748,
+      "added": 25954,
+      "far_missing": 42511,
+      "far_added": 409,
+      "initial_iou": 0.985468751561972
+    },
+    {
+      "case": "2204123c7e840a300c7f092f1c746739-paint",
+      "guide": "paint",
+      "capture_id": "74aa4790fa016a2e8db26178",
+      "reference_sha256": "9c4a8c89292d389403a558d88758962e687457f8419199e5ae42900f0cbb6333",
+      "profile_capture_id": "d30c95c6e658e2a0e082eeca",
+      "target": {
+        "missing": 0.20159692502773816,
+        "added": 0.010613145242246526
+      },
+      "mask_sha256": "92657061e3b1eed2ded01a9a638eb2029903f8e99ca051dcf2feefeef3f544e7",
+      "subject_pixels": 2605062,
+      "guide_pixels": 2107538,
+      "unknown_pixels": 2030,
+      "missing": 525172,
+      "added": 27648,
+      "far_missing": 323592,
+      "far_added": 2650,
+      "initial_iou": 0.7900186499842368
+    },
+    {
+      "case": "2204123c7e840a300c7f092f1c746739-trace",
+      "guide": "trace",
+      "capture_id": "74aa4790fa016a2e8db26178",
+      "reference_sha256": "9c4a8c89292d389403a558d88758962e687457f8419199e5ae42900f0cbb6333",
+      "profile_capture_id": "d30c95c6e658e2a0e082eeca",
+      "target": {
+        "missing": 0.17690336556242406,
+        "added": 0.018716648174565434
+      },
+      "mask_sha256": "64263956de02c23584fba99c88a304ef0cc71e6975d1b3e51c4e520014a14c00",
+      "subject_pixels": 2605062,
+      "guide_pixels": 2192976,
+      "unknown_pixels": 2030,
+      "missing": 460844,
+      "added": 48758,
+      "far_missing": 251435,
+      "far_added": 613,
+      "initial_iou": 0.807974165542501
+    },
+    {
+      "case": "8da59b10f300ca94bd4d131a3c9d1c01-paint",
+      "guide": "paint",
+      "capture_id": "74aa4790fa016a2e8db26178",
+      "reference_sha256": "deb364b72c5dccaa85d3ec707b4964fc3d341d4e9f3f746df0984d096d520541",
+      "profile_capture_id": "5af33380d3c39068d0e5c0b0",
+      "target": {
+        "missing": 0.12752256080991095,
+        "added": 0.021026273507478408
+      },
+      "mask_sha256": "ddec01dc17959a67a687fb87fba5ba9e2a9611a5ba034ebc67d7e5dbf21aa1ff",
+      "subject_pixels": 2336128,
+      "guide_pixels": 2087339,
+      "unknown_pixels": 110558,
+      "missing": 297909,
+      "added": 49120,
+      "far_missing": 143117,
+      "far_added": 8925,
+      "initial_iou": 0.854510306685091
+    },
+    {
+      "case": "8da59b10f300ca94bd4d131a3c9d1c01-trace",
+      "guide": "trace",
+      "capture_id": "74aa4790fa016a2e8db26178",
+      "reference_sha256": "deb364b72c5dccaa85d3ec707b4964fc3d341d4e9f3f746df0984d096d520541",
+      "profile_capture_id": "5af33380d3c39068d0e5c0b0",
+      "target": {
+        "missing": 0.05650420407666951,
+        "added": 0.0095941719762964
+      },
+      "mask_sha256": "ad6911c89ec9d4d65cc260e4da4fa819ea9096a864a2502328523814a534d578",
+      "subject_pixels": 2336128,
+      "guide_pixels": 2226540,
+      "unknown_pixels": 110558,
+      "missing": 132001,
+      "added": 22413,
+      "far_missing": 12015,
+      "far_added": 3298,
+      "initial_iou": 0.9345298640133879
+    },
+    {
+      "case": "d76c9ee606d0b5dae2eb8ce801f6456c-paint",
+      "guide": "paint",
+      "capture_id": "7851fe85d5bf5cd6b2d8601b",
+      "reference_sha256": "0a74f6cc63c376866de100a3b29e5050c7b124deeca6d3c4186a520f5c0343b5",
+      "profile_capture_id": "cfba20f9ce89f131270fbb4d",
+      "target": {
+        "missing": 0.014304503326539245,
+        "added": 0.12045840864515633
+      },
+      "mask_sha256": "2f4bb8dbba645e49b435005b9f1fbff806d380b928ab4e3c64ae2753bda3a725",
+      "subject_pixels": 4222212,
+      "guide_pixels": 4670416,
+      "unknown_pixels": 491406,
+      "missing": 60397,
+      "added": 508601,
+      "far_missing": 5642,
+      "far_added": 328778,
+      "initial_iou": 0.8797251127871679
+    },
+    {
+      "case": "d76c9ee606d0b5dae2eb8ce801f6456c-trace",
+      "guide": "trace",
+      "capture_id": "7851fe85d5bf5cd6b2d8601b",
+      "reference_sha256": "0a74f6cc63c376866de100a3b29e5050c7b124deeca6d3c4186a520f5c0343b5",
+      "profile_capture_id": "cfba20f9ce89f131270fbb4d",
+      "target": {
+        "missing": 0.02435565127100719,
+        "added": 0.07221628273660731
+      },
+      "mask_sha256": "ca390485c8bc1153a29dab6b3395ec6854207797ea0067286d3406f5b20e71c2",
+      "subject_pixels": 4222212,
+      "guide_pixels": 4424289,
+      "unknown_pixels": 491406,
+      "missing": 102835,
+      "added": 304912,
+      "far_missing": 1994,
+      "far_added": 131510,
+      "initial_iou": 0.9099324427605694
+    },
+    {
+      "case": "02c0b87a2c784f3e81f5eb121a6ac5c6-paint",
+      "guide": "paint",
+      "capture_id": "867a077a1cc1e63730568d1f",
+      "reference_sha256": "8aa9d3b00e55cc35fe3a4a9e91bf8b70d7efe14736e10fd95f6fcf493b8efee7",
+      "profile_capture_id": "966c9a9d6c3e27193aeb2c50",
+      "target": {
+        "missing": 0.021964588324665458,
+        "added": 0.04198679366563431
+      },
+      "mask_sha256": "8727d4e30bc597d38e28d13dc606b55bbf5e5304d15925be8fa726dd1616bac3",
+      "subject_pixels": 4420080,
+      "guide_pixels": 4508580,
+      "unknown_pixels": 0,
+      "missing": 97085,
+      "added": 185585,
+      "far_missing": 29901,
+      "far_added": 97696,
+      "initial_iou": 0.9386255839276195
+    },
+    {
+      "case": "02c0b87a2c784f3e81f5eb121a6ac5c6-trace",
+      "guide": "trace",
+      "capture_id": "867a077a1cc1e63730568d1f",
+      "reference_sha256": "8aa9d3b00e55cc35fe3a4a9e91bf8b70d7efe14736e10fd95f6fcf493b8efee7",
+      "profile_capture_id": "966c9a9d6c3e27193aeb2c50",
+      "target": {
+        "missing": 0.020513060246596156,
+        "added": 0.022432069187167652
+      },
+      "mask_sha256": "ac06fa8b19ec2bec229437d1bd83895a888a233daf7c7154e36582cdf61cf2dd",
+      "subject_pixels": 4420080,
+      "guide_pixels": 4428563,
+      "unknown_pixels": 0,
+      "missing": 90669,
+      "added": 99152,
+      "far_missing": 19925,
+      "far_added": 20286,
+      "initial_iou": 0.9579970667582457
+    },
+    {
+      "case": "a5e86309355f460abd72a2cdab2c9f8e-paint",
+      "guide": "paint",
+      "capture_id": "867a077a1cc1e63730568d1f",
+      "reference_sha256": "f0f3a9c64359bb64997cc60aecf173f9ad4c698ad53e83e2245b0127553e622c",
+      "profile_capture_id": "905fcc4df7cc11140171",
+      "target": {
+        "missing": 0.0006504280147062876,
+        "added": 0.33326167600967926
+      },
+      "mask_sha256": "ec7d10b16148936e68bf233ac3a01f62540d521652cf063c6d1aa2bf78bbca03",
+      "subject_pixels": 7165873,
+      "guide_pixels": 9549323,
+      "unknown_pixels": 0,
+      "missing": 4661,
+      "added": 2388111,
+      "far_missing": 0,
+      "far_added": 1936794,
+      "initial_iou": 0.7495524380195738
+    },
+    {
+      "case": "a5e86309355f460abd72a2cdab2c9f8e-trace",
+      "guide": "trace",
+      "capture_id": "867a077a1cc1e63730568d1f",
+      "reference_sha256": "f0f3a9c64359bb64997cc60aecf173f9ad4c698ad53e83e2245b0127553e622c",
+      "profile_capture_id": "905fcc4df7cc11140171",
+      "target": {
+        "missing": 0.00814688648928723,
+        "added": 0.35211857633434207
+      },
+      "mask_sha256": "d4a3f09815ac70bcade4c57ae118aba9b518079b0352f41e2569942c1f126f10",
+      "subject_pixels": 7165873,
+      "guide_pixels": 9630730,
+      "unknown_pixels": 0,
+      "missing": 58380,
+      "added": 2523237,
+      "far_missing": 0,
+      "far_added": 2071920,
+      "initial_iou": 0.7335547847015876
+    },
+    {
+      "case": "03d2174ddb3e67d5b89bc5cbe7490fa4-paint",
+      "guide": "paint",
+      "capture_id": "905fcc4df7cc11140171",
+      "reference_sha256": "8e75f4125e86dd4397e8df038ea04208938768327937f83be4b5a2ad2d1fe0a3",
+      "profile_capture_id": "74aa4790fa016a2e8db26178",
+      "target": {
+        "missing": 0.008223988526952525,
+        "added": 0.0047979664207608115
+      },
+      "mask_sha256": "59e3601e324e2865f7086df437000f190b507828b41d591509341b3243d9e018",
+      "subject_pixels": 181419,
+      "guide_pixels": 180797,
+      "unknown_pixels": 6648,
+      "missing": 1492,
+      "added": 870,
+      "far_missing": 0,
+      "far_added": 0,
+      "initial_iou": 0.9870425533082084
+    },
+    {
+      "case": "03d2174ddb3e67d5b89bc5cbe7490fa4-trace",
+      "guide": "trace",
+      "capture_id": "905fcc4df7cc11140171",
+      "reference_sha256": "8e75f4125e86dd4397e8df038ea04208938768327937f83be4b5a2ad2d1fe0a3",
+      "profile_capture_id": "74aa4790fa016a2e8db26178",
+      "target": {
+        "missing": 0.021197192235731816,
+        "added": 0.0015803846511138699
+      },
+      "mask_sha256": "cb958ec7031716359f6535c991981f2bb7859ca2f6752a79e0e88a772dabcb39",
+      "subject_pixels": 181419,
+      "guide_pixels": 177860,
+      "unknown_pixels": 6648,
+      "missing": 3846,
+      "added": 287,
+      "far_missing": 0,
+      "far_added": 0,
+      "initial_iou": 0.9772544660055255
+    },
+    {
+      "case": "6ac06f805efa8a1198212deeb2886f19-paint",
+      "guide": "paint",
+      "capture_id": "905fcc4df7cc11140171",
+      "reference_sha256": "1c15bc0998442f1d87434079a7fa100b4822c4910a98d602d5afb82382283f79",
+      "profile_capture_id": "71be7f01d1556355dfb921df",
+      "target": {
+        "missing": 0.023331797900556103,
+        "added": 0.00010096502967095941
+      },
+      "mask_sha256": "306f83a5880dac24ccee6020f718fc4ef14e32a68e3c2bc974c772fd1cb5f16b",
+      "subject_pixels": 1157065,
+      "guide_pixels": 1130186,
+      "unknown_pixels": 6040,
+      "missing": 26996,
+      "added": 117,
+      "far_missing": 415,
+      "far_added": 0,
+      "initial_iou": 0.9765698049226483
+    },
+    {
+      "case": "6ac06f805efa8a1198212deeb2886f19-trace",
+      "guide": "trace",
+      "capture_id": "905fcc4df7cc11140171",
+      "reference_sha256": "1c15bc0998442f1d87434079a7fa100b4822c4910a98d602d5afb82382283f79",
+      "profile_capture_id": "71be7f01d1556355dfb921df",
+      "target": {
+        "missing": 0.012481570646026407,
+        "added": 0.0020799535782764678
+      },
+      "mask_sha256": "7d7f66c268bd89f49b8584da250e49dde36e417144859c736e32b16f45637424",
+      "subject_pixels": 1157065,
+      "guide_pixels": 1145030,
+      "unknown_pixels": 6040,
+      "missing": 14442,
+      "added": 2407,
+      "far_missing": 237,
+      "far_added": 0,
+      "initial_iou": 0.9854683856100018
+    },
+    {
+      "case": "4bfb52cb2051055a507a4654e2c9ab17-paint",
+      "guide": "paint",
+      "capture_id": "907ae09c50eab15b57f81fc4",
+      "reference_sha256": "79877d333d33d603e0b24b4ebd6741a1d6d88ca787103eb934e40a98063f0595",
+      "profile_capture_id": "d30c95c6e658e2a0e082eeca",
+      "target": {
+        "missing": 0.20159692502773816,
+        "added": 0.010613145242246526
+      },
+      "mask_sha256": "09c8efbad442e1f6476b1d917809bed7a3bbbe7c5e73588078189fe12972ef91",
+      "subject_pixels": 1383425,
+      "guide_pixels": 1119213,
+      "unknown_pixels": 34225,
+      "missing": 278894,
+      "added": 14682,
+      "far_missing": 98980,
+      "far_added": 4730,
+      "initial_iou": 0.7900189327426299
+    },
+    {
+      "case": "4bfb52cb2051055a507a4654e2c9ab17-trace",
+      "guide": "trace",
+      "capture_id": "907ae09c50eab15b57f81fc4",
+      "reference_sha256": "79877d333d33d603e0b24b4ebd6741a1d6d88ca787103eb934e40a98063f0595",
+      "profile_capture_id": "d30c95c6e658e2a0e082eeca",
+      "target": {
+        "missing": 0.17690336556242406,
+        "added": 0.018716648174565434
+      },
+      "mask_sha256": "ed08a301ec36332cff70c78677b1e887fb819837328151c0d7fe2732dbb1fb34",
+      "subject_pixels": 1383425,
+      "guide_pixels": 1164585,
+      "unknown_pixels": 34225,
+      "missing": 244733,
+      "added": 25893,
+      "far_missing": 58400,
+      "far_added": 1141,
+      "initial_iou": 0.8079737859021172
+    },
+    {
+      "case": "b1f7327c3013ed32d69d25e9002abb7b-paint",
+      "guide": "paint",
+      "capture_id": "907ae09c50eab15b57f81fc4",
+      "reference_sha256": "f18c8c84c84fedce8044fb530185829e17052ea57e6b61f979bada553ca547ec",
+      "profile_capture_id": "5af33380d3c39068d0e5c0b0",
+      "target": {
+        "missing": 0.12752256080991095,
+        "added": 0.021026273507478408
+      },
+      "mask_sha256": "5a8576148ff425e5001f195bc13143f2bf1608e05191a38e7724d013473a5359",
+      "subject_pixels": 2375375,
+      "guide_pixels": 2122406,
+      "unknown_pixels": 74148,
+      "missing": 302914,
+      "added": 49945,
+      "far_missing": 107321,
+      "far_added": 10604,
+      "initial_iou": 0.8545103326571339
+    },
+    {
+      "case": "b1f7327c3013ed32d69d25e9002abb7b-trace",
+      "guide": "trace",
+      "capture_id": "907ae09c50eab15b57f81fc4",
+      "reference_sha256": "f18c8c84c84fedce8044fb530185829e17052ea57e6b61f979bada553ca547ec",
+      "profile_capture_id": "5af33380d3c39068d0e5c0b0",
+      "target": {
+        "missing": 0.05650420407666951,
+        "added": 0.0095941719762964
+      },
+      "mask_sha256": "79413f7023dd678f040d8e28892b580b51bf7f6b23bcf7b36c1b5eb6d2c48a57",
+      "subject_pixels": 2375375,
+      "guide_pixels": 2263946,
+      "unknown_pixels": 74148,
+      "missing": 134219,
+      "added": 22790,
+      "far_missing": 5425,
+      "far_added": 5060,
+      "initial_iou": 0.934529525699858
+    },
+    {
+      "case": "f76343b023d7d58bc7dd947528d15244-paint",
+      "guide": "paint",
+      "capture_id": "907ae09c50eab15b57f81fc4",
+      "reference_sha256": "a877555e05aaf3d0b7c6c4c68ec3cfa2f8fb842fe96316866d7df0b1e42e03b6",
+      "profile_capture_id": "cfba20f9ce89f131270fbb4d",
+      "target": {
+        "missing": 0.014304503326539245,
+        "added": 0.12045840864515633
+      },
+      "mask_sha256": "fc6e1f0de26af9adc48673b5ab5594275d47ff5ab7559aea7e28e9f186858f33",
+      "subject_pixels": 809565,
+      "guide_pixels": 895504,
+      "unknown_pixels": 18907,
+      "missing": 11580,
+      "added": 97519,
+      "far_missing": 79,
+      "far_added": 13993,
+      "initial_iou": 0.8797255821952542
+    },
+    {
+      "case": "f76343b023d7d58bc7dd947528d15244-trace",
+      "guide": "trace",
+      "capture_id": "907ae09c50eab15b57f81fc4",
+      "reference_sha256": "a877555e05aaf3d0b7c6c4c68ec3cfa2f8fb842fe96316866d7df0b1e42e03b6",
+      "profile_capture_id": "cfba20f9ce89f131270fbb4d",
+      "target": {
+        "missing": 0.02435565127100719,
+        "added": 0.07221628273660731
+      },
+      "mask_sha256": "a0a58752d36e890843c2846f70c8a3aacb3e688754ff27720bab7432c42e246c",
+      "subject_pixels": 809565,
+      "guide_pixels": 848312,
+      "unknown_pixels": 18907,
+      "missing": 19717,
+      "added": 58464,
+      "far_missing": 0,
+      "far_added": 6400,
+      "initial_iou": 0.9099327326621576
+    },
+    {
+      "case": "028bffd6c10b48af98a61693dd07decf-paint",
+      "guide": "paint",
+      "capture_id": "91c73b287612e2a7bc5a9cd5",
+      "reference_sha256": "9cef90105ff12911fa146d35e4b8388c864b42aabe03de299be2915f5d541050",
+      "profile_capture_id": "966c9a9d6c3e27193aeb2c50",
+      "target": {
+        "missing": 0.021964588324665458,
+        "added": 0.04198679366563431
+      },
+      "mask_sha256": "895bc82e708a7c2a7ac35222adbeca1918d4c28c6a76bd39a759c43e649b4b6c",
+      "subject_pixels": 2395737,
+      "guide_pixels": 2443705,
+      "unknown_pixels": 0,
+      "missing": 52621,
+      "added": 100589,
+      "far_missing": 8889,
+      "far_added": 27769,
+      "initial_iou": 0.9386258044822672
+    },
+    {
+      "case": "028bffd6c10b48af98a61693dd07decf-trace",
+      "guide": "trace",
+      "capture_id": "91c73b287612e2a7bc5a9cd5",
+      "reference_sha256": "9cef90105ff12911fa146d35e4b8388c864b42aabe03de299be2915f5d541050",
+      "profile_capture_id": "966c9a9d6c3e27193aeb2c50",
+      "target": {
+        "missing": 0.020513060246596156,
+        "added": 0.022432069187167652
+      },
+      "mask_sha256": "0d64556c8f33ccd380ed6851b057f750e430309656ee0854968dc53ce20a0a31",
+      "subject_pixels": 2395737,
+      "guide_pixels": 2400334,
+      "unknown_pixels": 0,
+      "missing": 49144,
+      "added": 53741,
+      "far_missing": 409,
+      "far_added": 14445,
+      "initial_iou": 0.9579971732752856
+    },
+    {
+      "case": "33536226166543998debc049940b32a2-paint",
+      "guide": "paint",
+      "capture_id": "91c73b287612e2a7bc5a9cd5",
+      "reference_sha256": "29402172a583f183ba5b7bf1ddaea4ab44aec1e44556871f4ac6ddf520dccb53",
+      "profile_capture_id": "905fcc4df7cc11140171",
+      "target": {
+        "missing": 0.0006504280147062876,
+        "added": 0.33326167600967926
+      },
+      "mask_sha256": "a90318aba8f24eccb4fda4207972b4f913be6b8b6c95e604dd20ec2ecc578cbc",
+      "subject_pixels": 1659334,
+      "guide_pixels": 2211247,
+      "unknown_pixels": 0,
+      "missing": 1079,
+      "added": 552992,
+      "far_missing": 0,
+      "far_added": 395273,
+      "initial_iou": 0.7495527331867003
+    },
+    {
+      "case": "33536226166543998debc049940b32a2-trace",
+      "guide": "trace",
+      "capture_id": "91c73b287612e2a7bc5a9cd5",
+      "reference_sha256": "29402172a583f183ba5b7bf1ddaea4ab44aec1e44556871f4ac6ddf520dccb53",
+      "profile_capture_id": "905fcc4df7cc11140171",
+      "target": {
+        "missing": 0.00814688648928723,
+        "added": 0.35211857633434207
+      },
+      "mask_sha256": "5f8df967d683b57181595124a2ecef2814aa0a50358717293901cec816b2e458",
+      "subject_pixels": 1659334,
+      "guide_pixels": 2230098,
+      "unknown_pixels": 0,
+      "missing": 13518,
+      "added": 584282,
+      "far_missing": 0,
+      "far_added": 426476,
+      "initial_iou": 0.7335551181663885
+    },
+    {
+      "case": "f66dad9727324e788bca2737b689d8cc-paint",
+      "guide": "paint",
+      "capture_id": "91c73b287612e2a7bc5a9cd5",
+      "reference_sha256": "cc2d0eb1bcb217f85a3a684bb2947440fe1dc1ea8e8b7aca5039ab55578a358e",
+      "profile_capture_id": "74aa4790fa016a2e8db26178",
+      "target": {
+        "missing": 0.008223988526952525,
+        "added": 0.0047979664207608115
+      },
+      "mask_sha256": "ad7dae5b430aba3653dae4d4c3e99350050592188569cc9bd08fbe44667a737a",
+      "subject_pixels": 2447421,
+      "guide_pixels": 2439036,
+      "unknown_pixels": 0,
+      "missing": 20128,
+      "added": 11743,
+      "far_missing": 2771,
+      "far_added": 264,
+      "initial_iou": 0.9870399046179922
+    },
+    {
+      "case": "f66dad9727324e788bca2737b689d8cc-trace",
+      "guide": "trace",
+      "capture_id": "91c73b287612e2a7bc5a9cd5",
+      "reference_sha256": "cc2d0eb1bcb217f85a3a684bb2947440fe1dc1ea8e8b7aca5039ab55578a358e",
+      "profile_capture_id": "74aa4790fa016a2e8db26178",
+      "target": {
+        "missing": 0.021197192235731816,
+        "added": 0.0015803846511138699
+      },
+      "mask_sha256": "170dbb4beb7f91786098ad67d47618717b32af11ea2224c918b28b3f1baee5a6",
+      "subject_pixels": 2447421,
+      "guide_pixels": 2399411,
+      "unknown_pixels": 0,
+      "missing": 51878,
+      "added": 3868,
+      "far_missing": 887,
+      "far_added": 0,
+      "initial_iou": 0.9772584954283237
+    },
+    {
+      "case": "79bac88b758f6b1edc1c881fcfcfbebf-paint",
+      "guide": "paint",
+      "capture_id": "938cfb7c7a331fe6784fdd32",
+      "reference_sha256": "fff013d76882599ae45c5f3cddb8d152d28ccbfdcd331562a7537217ac7b8c33",
+      "profile_capture_id": "71be7f01d1556355dfb921df",
+      "target": {
+        "missing": 0.023331797900556103,
+        "added": 0.00010096502967095941
+      },
+      "mask_sha256": "06bc3a841345ca5f416808ca2737d5d42c8e62420b4bc341e15d7635f49fafa4",
+      "subject_pixels": 23346242,
+      "guide_pixels": 22803889,
+      "unknown_pixels": 3871587,
+      "missing": 544710,
+      "added": 2357,
+      "far_missing": 355414,
+      "far_added": 0,
+      "initial_iou": 0.9765696006000189
+    },
+    {
+      "case": "79bac88b758f6b1edc1c881fcfcfbebf-trace",
+      "guide": "trace",
+      "capture_id": "938cfb7c7a331fe6784fdd32",
+      "reference_sha256": "fff013d76882599ae45c5f3cddb8d152d28ccbfdcd331562a7537217ac7b8c33",
+      "profile_capture_id": "71be7f01d1556355dfb921df",
+      "target": {
+        "missing": 0.012481570646026407,
+        "added": 0.0020799535782764678
+      },
+      "mask_sha256": "cc837e3f0d290fe4058309368bf8d9532a9c8fb3f4dcaa96aa8d3a03bdcc3b79",
+      "subject_pixels": 23346242,
+      "guide_pixels": 23103403,
+      "unknown_pixels": 3871587,
+      "missing": 291398,
+      "added": 48559,
+      "far_missing": 56367,
+      "far_added": 19435,
+      "initial_iou": 0.9854686945189233
+    },
+    {
+      "case": "042c2a97ea19d0b477968e79b232e027-paint",
+      "guide": "paint",
+      "capture_id": "966c9a9d6c3e27193aeb2c50",
+      "reference_sha256": "0b7a38db398328c15a37459e47d6f64dfc96121d4f120b2703152623b1b30528",
+      "profile_capture_id": "d30c95c6e658e2a0e082eeca",
+      "target": {
+        "missing": 0.20159692502773816,
+        "added": 0.010613145242246526
+      },
+      "mask_sha256": "256efaac52a1d20b4bd588f54c55423420f6733a964b0e81838c3ab9ead6b53d",
+      "subject_pixels": 980798,
+      "guide_pixels": 793481,
+      "unknown_pixels": 17933,
+      "missing": 197726,
+      "added": 10409,
+      "far_missing": 37742,
+      "far_added": 554,
+      "initial_iou": 0.7900186338474203
+    },
+    {
+      "case": "042c2a97ea19d0b477968e79b232e027-trace",
+      "guide": "trace",
+      "capture_id": "966c9a9d6c3e27193aeb2c50",
+      "reference_sha256": "0b7a38db398328c15a37459e47d6f64dfc96121d4f120b2703152623b1b30528",
+      "profile_capture_id": "d30c95c6e658e2a0e082eeca",
+      "target": {
+        "missing": 0.17690336556242406,
+        "added": 0.018716648174565434
+      },
+      "mask_sha256": "ed9e9bf3667fb30cc212069b1dac3c3a189cd1e90786c50d356d80015a8b7325",
+      "subject_pixels": 980798,
+      "guide_pixels": 825649,
+      "unknown_pixels": 17933,
+      "missing": 173506,
+      "added": 18357,
+      "far_missing": 21105,
+      "far_added": 0,
+      "initial_iou": 0.8079747386541628
+    },
+    {
+      "case": "3ee27c642d92265f4199babba229bfd5-paint",
+      "guide": "paint",
+      "capture_id": "966c9a9d6c3e27193aeb2c50",
+      "reference_sha256": "7c426a714bac8073de2aef0b770054fc1e04add09d8c58d101d086e8348e0a82",
+      "profile_capture_id": "5af33380d3c39068d0e5c0b0",
+      "target": {
+        "missing": 0.12752256080991095,
+        "added": 0.021026273507478408
+      },
+      "mask_sha256": "f54d4315735384996badefc546a0f3ebd1a2ab0f8d13d3839447f0e3879b0c6e",
+      "subject_pixels": 1066123,
+      "guide_pixels": 952585,
+      "unknown_pixels": 19558,
+      "missing": 135955,
+      "added": 22417,
+      "far_missing": 17993,
+      "far_added": 17,
+      "initial_iou": 0.8545097102541018
+    },
+    {
+      "case": "3ee27c642d92265f4199babba229bfd5-trace",
+      "guide": "trace",
+      "capture_id": "966c9a9d6c3e27193aeb2c50",
+      "reference_sha256": "7c426a714bac8073de2aef0b770054fc1e04add09d8c58d101d086e8348e0a82",
+      "profile_capture_id": "5af33380d3c39068d0e5c0b0",
+      "target": {
+        "missing": 0.05650420407666951,
+        "added": 0.0095941719762964
+      },
+      "mask_sha256": "241ea1b8f5e76773072c0bd4d6324d74e9b549183d57ee7fc586b0f638fc33f2",
+      "subject_pixels": 1066123,
+      "guide_pixels": 1016112,
+      "unknown_pixels": 19558,
+      "missing": 60240,
+      "added": 10229,
+      "far_missing": 788,
+      "far_added": 66,
+      "initial_iou": 0.9345297820787252
+    },
+    {
+      "case": "52b255be405276c9c7f8fe31b1e1f417-paint",
+      "guide": "paint",
+      "capture_id": "966c9a9d6c3e27193aeb2c50",
+      "reference_sha256": "adcf3c5cf8f6fc24241b92c4e15e1f36d9646c7b4b6bc399d8b173ee7782cd4e",
+      "profile_capture_id": "cfba20f9ce89f131270fbb4d",
+      "target": {
+        "missing": 0.014304503326539245,
+        "added": 0.12045840864515633
+      },
+      "mask_sha256": "67df0393531f521ebadeb7d335e6bf43aba51413be0eb127357ded567a9464c4",
+      "subject_pixels": 427825,
+      "guide_pixels": 473240,
+      "unknown_pixels": 9408,
+      "missing": 6120,
+      "added": 51535,
+      "far_missing": 4,
+      "far_added": 5318,
+      "initial_iou": 0.8797250500667557
+    },
+    {
+      "case": "52b255be405276c9c7f8fe31b1e1f417-trace",
+      "guide": "trace",
+      "capture_id": "966c9a9d6c3e27193aeb2c50",
+      "reference_sha256": "adcf3c5cf8f6fc24241b92c4e15e1f36d9646c7b4b6bc399d8b173ee7782cd4e",
+      "profile_capture_id": "cfba20f9ce89f131270fbb4d",
+      "target": {
+        "missing": 0.02435565127100719,
+        "added": 0.07221628273660731
+      },
+      "mask_sha256": "71243de6a6ceee3ffbc9ac0bb998310f0a5a6398bde17f7edbf452b82b304cb1",
+      "subject_pixels": 427825,
+      "guide_pixels": 448301,
+      "unknown_pixels": 9408,
+      "missing": 10420,
+      "added": 30896,
+      "far_missing": 138,
+      "far_added": 677,
+      "initial_iou": 0.9099321809989078
+    },
+    {
+      "case": "7ea609722d75a014793cd3483ae3eb9d-paint",
+      "guide": "paint",
+      "capture_id": "cfba20f9ce89f131270fbb4d",
+      "reference_sha256": "6845d66f0687a8248efd4ad8c717b27eeb285a78b92e1b62b2c45a477eb572dd",
+      "profile_capture_id": "966c9a9d6c3e27193aeb2c50",
+      "target": {
+        "missing": 0.021964588324665458,
+        "added": 0.04198679366563431
+      },
+      "mask_sha256": "870fbe876db4cc5d2fb0e093e1640636296662b4849349b770c52619f58eff28",
+      "subject_pixels": 650075,
+      "guide_pixels": 663091,
+      "unknown_pixels": 26284,
+      "missing": 14279,
+      "added": 27295,
+      "far_missing": 306,
+      "far_added": 3503,
+      "initial_iou": 0.938624385490943
+    },
+    {
+      "case": "7ea609722d75a014793cd3483ae3eb9d-trace",
+      "guide": "trace",
+      "capture_id": "cfba20f9ce89f131270fbb4d",
+      "reference_sha256": "6845d66f0687a8248efd4ad8c717b27eeb285a78b92e1b62b2c45a477eb572dd",
+      "profile_capture_id": "966c9a9d6c3e27193aeb2c50",
+      "target": {
+        "missing": 0.020513060246596156,
+        "added": 0.022432069187167652
+      },
+      "mask_sha256": "bdc35e36080bc905915678e2cdd27906b2afdaf3e19c05b52e753e3d207a29ee",
+      "subject_pixels": 650075,
+      "guide_pixels": 651323,
+      "unknown_pixels": 26284,
+      "missing": 13335,
+      "added": 14583,
+      "far_missing": 274,
+      "far_added": 1762,
+      "initial_iou": 0.9579964432836136
+    },
+    {
+      "case": "cf4232fdeb756cfc57a052538320695f-paint",
+      "guide": "paint",
+      "capture_id": "cfba20f9ce89f131270fbb4d",
+      "reference_sha256": "58a257a99cb3146e28178e3722252b2860828091aa8b80ebc4d75a4920ca5df0",
+      "profile_capture_id": "905fcc4df7cc11140171",
+      "target": {
+        "missing": 0.0006504280147062876,
+        "added": 0.33326167600967926
+      },
+      "mask_sha256": "eb613e81d22d4fd252a56b62715b0ec6da68abe99325cc794ac1666d8af336cc",
+      "subject_pixels": 238322,
+      "guide_pixels": 317591,
+      "unknown_pixels": 2406,
+      "missing": 155,
+      "added": 79424,
+      "far_missing": 0,
+      "far_added": 27979,
+      "initial_iou": 0.7495515285794314
+    },
+    {
+      "case": "cf4232fdeb756cfc57a052538320695f-trace",
+      "guide": "trace",
+      "capture_id": "cfba20f9ce89f131270fbb4d",
+      "reference_sha256": "58a257a99cb3146e28178e3722252b2860828091aa8b80ebc4d75a4920ca5df0",
+      "profile_capture_id": "905fcc4df7cc11140171",
+      "target": {
+        "missing": 0.00814688648928723,
+        "added": 0.35211857633434207
+      },
+      "mask_sha256": "a4130766f6ae16d24743e8c957e5b0b22e9f910d4597394f6bfc09845261e64b",
+      "subject_pixels": 238322,
+      "guide_pixels": 320298,
+      "unknown_pixels": 2406,
+      "missing": 1942,
+      "added": 83918,
+      "far_missing": 0,
+      "far_added": 24868,
+      "initial_iou": 0.7335526315789473
+    },
+    {
+      "case": "fa801df1f55cf4958d5c4e7a8898d0ef-paint",
+      "guide": "paint",
+      "capture_id": "cfba20f9ce89f131270fbb4d",
+      "reference_sha256": "7b985073b827235e1bcc64acf709422726591c2fe0022be4c574d03b43a36163",
+      "profile_capture_id": "74aa4790fa016a2e8db26178",
+      "target": {
+        "missing": 0.008223988526952525,
+        "added": 0.0047979664207608115
+      },
+      "mask_sha256": "879410efa6c8c13e4d5ae0a88e75dd516d1b8a07ed4dc72fc4f43f03d86ab624",
+      "subject_pixels": 826513,
+      "guide_pixels": 823682,
+      "unknown_pixels": 16745,
+      "missing": 6797,
+      "added": 3966,
+      "far_missing": 0,
+      "far_added": 0,
+      "initial_iou": 0.987040009440335
+    },
+    {
+      "case": "fa801df1f55cf4958d5c4e7a8898d0ef-trace",
+      "guide": "trace",
+      "capture_id": "cfba20f9ce89f131270fbb4d",
+      "reference_sha256": "7b985073b827235e1bcc64acf709422726591c2fe0022be4c574d03b43a36163",
+      "profile_capture_id": "74aa4790fa016a2e8db26178",
+      "target": {
+        "missing": 0.021197192235731816,
+        "added": 0.0015803846511138699
+      },
+      "mask_sha256": "566b1d33f6722f6d618af6497b1e87f8af393899359bc2e51a92206cdca61526",
+      "subject_pixels": 826513,
+      "guide_pixels": 810299,
+      "unknown_pixels": 16745,
+      "missing": 17520,
+      "added": 1306,
+      "far_missing": 0,
+      "far_added": 0,
+      "initial_iou": 0.977258313713505
+    },
+    {
+      "case": "b85b4755f71ea25a5569e53ab557c9d1-paint",
+      "guide": "paint",
+      "capture_id": "d30c95c6e658e2a0e082eeca",
+      "reference_sha256": "9df51fd551ffc645f4106995af33eb55925c41cff9d62d28659776e38f804e85",
+      "profile_capture_id": "71be7f01d1556355dfb921df",
+      "target": {
+        "missing": 0.023331797900556103,
+        "added": 0.00010096502967095941
+      },
+      "mask_sha256": "74cdb70c765a1cb2d50d9fa6228c607aac54e99d681305b60790e147f5137d42",
+      "subject_pixels": 151416,
+      "guide_pixels": 147898,
+      "unknown_pixels": 55533,
+      "missing": 3533,
+      "added": 15,
+      "far_missing": 76,
+      "far_added": 0,
+      "initial_iou": 0.9765701870819052
+    },
+    {
+      "case": "b85b4755f71ea25a5569e53ab557c9d1-trace",
+      "guide": "trace",
+      "capture_id": "d30c95c6e658e2a0e082eeca",
+      "reference_sha256": "9df51fd551ffc645f4106995af33eb55925c41cff9d62d28659776e38f804e85",
+      "profile_capture_id": "71be7f01d1556355dfb921df",
+      "target": {
+        "missing": 0.012481570646026407,
+        "added": 0.0020799535782764678
+      },
+      "mask_sha256": "dbdae9341aae0df4305fdc9fb0dde8a74038609c348c3b56ef133e1cdbeeca0b",
+      "subject_pixels": 151416,
+      "guide_pixels": 149841,
+      "unknown_pixels": 55533,
+      "missing": 1890,
+      "added": 315,
+      "far_missing": 67,
+      "far_added": 0,
+      "initial_iou": 0.9854677027107183
+    },
+    {
+      "case": "6f403a48f02b4b2caf16b31f2d7bf655-paint",
+      "guide": "paint",
+      "capture_id": "ea0b7e70f0b9cb4d6fa701a9",
+      "reference_sha256": "d9d583b21aafd2fa8c4322eaa744f2bd728e73c66165eb0383f61661d6f7f2ef",
+      "profile_capture_id": "d30c95c6e658e2a0e082eeca",
+      "target": {
+        "missing": 0.20159692502773816,
+        "added": 0.010613145242246526
+      },
+      "mask_sha256": "c34e124cdd9fc5431cd690746162a80e3d9ff4125acdcf2cfbc1a7527b8fa636",
+      "subject_pixels": 671541,
+      "guide_pixels": 543287,
+      "unknown_pixels": 0,
+      "missing": 135381,
+      "added": 7127,
+      "far_missing": 26996,
+      "far_added": 30,
+      "initial_iou": 0.7900180942670054
+    },
+    {
+      "case": "6f403a48f02b4b2caf16b31f2d7bf655-trace",
+      "guide": "trace",
+      "capture_id": "ea0b7e70f0b9cb4d6fa701a9",
+      "reference_sha256": "d9d583b21aafd2fa8c4322eaa744f2bd728e73c66165eb0383f61661d6f7f2ef",
+      "profile_capture_id": "d30c95c6e658e2a0e082eeca",
+      "target": {
+        "missing": 0.17690336556242406,
+        "added": 0.018716648174565434
+      },
+      "mask_sha256": "612886be66486e6df2d0fba916efec58eac4608facbf45602253c122e191e41b",
+      "subject_pixels": 671541,
+      "guide_pixels": 565312,
+      "unknown_pixels": 0,
+      "missing": 118798,
+      "added": 12569,
+      "far_missing": 14078,
+      "far_added": 0,
+      "initial_iou": 0.8079738638523044
+    },
+    {
+      "case": "7285e52b2e88463b9bbb294e74251773-paint",
+      "guide": "paint",
+      "capture_id": "fb58f00b034aff63a1965570",
+      "reference_sha256": "3c411ff9153a843654ebb118fd918e64d96c95542cd8e7ed87c6c9d60ef75594",
+      "profile_capture_id": "5af33380d3c39068d0e5c0b0",
+      "target": {
+        "missing": 0.12752256080991095,
+        "added": 0.021026273507478408
+      },
+      "mask_sha256": "cbeecdc97ab400c82253fbd0fcd27482b1d204d022caabfbd3a81ee66f2d011c",
+      "subject_pixels": 1296146,
+      "guide_pixels": 1158111,
+      "unknown_pixels": 0,
+      "missing": 165288,
+      "added": 27253,
+      "far_missing": 13436,
+      "far_added": 0,
+      "initial_iou": 0.8545102421869746
+    },
+    {
+      "case": "7285e52b2e88463b9bbb294e74251773-trace",
+      "guide": "trace",
+      "capture_id": "fb58f00b034aff63a1965570",
+      "reference_sha256": "3c411ff9153a843654ebb118fd918e64d96c95542cd8e7ed87c6c9d60ef75594",
+      "profile_capture_id": "5af33380d3c39068d0e5c0b0",
+      "target": {
+        "missing": 0.05650420407666951,
+        "added": 0.0095941719762964
+      },
+      "mask_sha256": "91dac2432912d1ee46bff081c3a94f73bcfaacc119ed4c579d448dea0537e9a7",
+      "subject_pixels": 1296146,
+      "guide_pixels": 1235343,
+      "unknown_pixels": 0,
+      "missing": 73238,
+      "added": 12435,
+      "far_missing": 6475,
+      "far_added": 0,
+      "initial_iou": 0.93452984568781
+    },
+    {
+      "case": "d0bf9702c3f647b682604f9d2f78774f-paint",
+      "guide": "paint",
+      "capture_id": "fb58f00b034aff63a1965570",
+      "reference_sha256": "c49996cb9e8a2f89cbdbab12f8cd3823e30cf7aa6d684d6bd2eba86d91bc6d2c",
+      "profile_capture_id": "cfba20f9ce89f131270fbb4d",
+      "target": {
+        "missing": 0.014304503326539245,
+        "added": 0.12045840864515633
+      },
+      "mask_sha256": "574899ea4b923c11a5f75ab3c603ba764940809f30a054bd2e58074353acf81f",
+      "subject_pixels": 6312,
+      "guide_pixels": 6982,
+      "unknown_pixels": 0,
+      "missing": 90,
+      "added": 760,
+      "far_missing": 0,
+      "far_added": 0,
+      "initial_iou": 0.8798076923076923
+    },
+    {
+      "case": "d0bf9702c3f647b682604f9d2f78774f-trace",
+      "guide": "trace",
+      "capture_id": "fb58f00b034aff63a1965570",
+      "reference_sha256": "c49996cb9e8a2f89cbdbab12f8cd3823e30cf7aa6d684d6bd2eba86d91bc6d2c",
+      "profile_capture_id": "cfba20f9ce89f131270fbb4d",
+      "target": {
+        "missing": 0.02435565127100719,
+        "added": 0.07221628273660731
+      },
+      "mask_sha256": "c3debc3bc9051ee7c4cf6e6190c97cb860d0d674175b16e172253cff178127fd",
+      "subject_pixels": 6312,
+      "guide_pixels": 6614,
+      "unknown_pixels": 0,
+      "missing": 154,
+      "added": 456,
+      "far_missing": 0,
+      "far_added": 0,
+      "initial_iou": 0.9098699763593381
+    },
+    {
+      "case": "f2a19e9a9d734593bf8c16689a1ef7f6-paint",
+      "guide": "paint",
+      "capture_id": "fb58f00b034aff63a1965570",
+      "reference_sha256": "bd813e7346dc72ad2f07dcc8652d75db9aba09ac379a6a90ebac5e6da77a843e",
+      "profile_capture_id": "966c9a9d6c3e27193aeb2c50",
+      "target": {
+        "missing": 0.021964588324665458,
+        "added": 0.04198679366563431
+      },
+      "mask_sha256": "c7ef6dd86a95f86b3247352596df15d9ef203c6f67b42837a09cb79ffe6191ff",
+      "subject_pixels": 1334443,
+      "guide_pixels": 1361162,
+      "unknown_pixels": 0,
+      "missing": 29310,
+      "added": 56029,
+      "far_missing": 49,
+      "far_added": 8385,
+      "initial_iou": 0.9386258766807243
+    },
+    {
+      "case": "f2a19e9a9d734593bf8c16689a1ef7f6-trace",
+      "guide": "trace",
+      "capture_id": "fb58f00b034aff63a1965570",
+      "reference_sha256": "bd813e7346dc72ad2f07dcc8652d75db9aba09ac379a6a90ebac5e6da77a843e",
+      "profile_capture_id": "966c9a9d6c3e27193aeb2c50",
+      "target": {
+        "missing": 0.020513060246596156,
+        "added": 0.022432069187167652
+      },
+      "mask_sha256": "6d72c0d9e5b695a19c6e3024440ab0a747fa1d0667854e739f2a51033afdc807",
+      "subject_pixels": 1334443,
+      "guide_pixels": 1337003,
+      "unknown_pixels": 0,
+      "missing": 27374,
+      "added": 29934,
+      "far_missing": 54,
+      "far_added": 29,
+      "initial_iou": 0.9579969465917412
+    },
+    {
+      "case": "f87236aa92ff4c7aa64ad2ec41d82ade-paint",
+      "guide": "paint",
+      "capture_id": "fb58f00b034aff63a1965570",
+      "reference_sha256": "308628b25d10d0426a34d239b87d60b680b088611441d054802aa12c7eb062b4",
+      "profile_capture_id": "905fcc4df7cc11140171",
+      "target": {
+        "missing": 0.0006504280147062876,
+        "added": 0.33326167600967926
+      },
+      "mask_sha256": "9984dc66d6947022cf9a20a765a8be02f575e84815170a1f9ab92b2107b92fff",
+      "subject_pixels": 238006,
+      "guide_pixels": 317169,
+      "unknown_pixels": 0,
+      "missing": 155,
+      "added": 79318,
+      "far_missing": 0,
+      "far_added": 24948,
+      "initial_iou": 0.7495525078468694
+    },
+    {
+      "case": "f87236aa92ff4c7aa64ad2ec41d82ade-trace",
+      "guide": "trace",
+      "capture_id": "fb58f00b034aff63a1965570",
+      "reference_sha256": "308628b25d10d0426a34d239b87d60b680b088611441d054802aa12c7eb062b4",
+      "profile_capture_id": "905fcc4df7cc11140171",
+      "target": {
+        "missing": 0.00814688648928723,
+        "added": 0.35211857633434207
+      },
+      "mask_sha256": "ba23f1e6e89e06b63fba29b018449f51349da4aeb8af42c4e80cc864ce31eb1a",
+      "subject_pixels": 238006,
+      "guide_pixels": 319873,
+      "unknown_pixels": 0,
+      "missing": 1939,
+      "added": 83806,
+      "far_missing": 0,
+      "far_added": 25368,
+      "initial_iou": 0.7335556163225734
+    }
+  ],
+  "summary": {
+    "paint": {
+      "added": 0.021026464015227793,
+      "missing": 0.02196448278288368,
+      "far_added": 0.0036197373840868214,
+      "far_missing": 0.0012979109022231718,
+      "iou": 0.8797251400498299
+    },
+    "trace": {
+      "added": 0.01871709921508419,
+      "missing": 0.021197161628733828,
+      "far_added": 0.0008286163251812709,
+      "far_missing": 0.0004573769332214572,
+      "iou": 0.9345297693995569
+    }
+  },
+  "reserved_test_opened": false,
+  "seconds": 48.39735139999539
+}

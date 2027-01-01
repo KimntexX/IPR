@@ -107,6 +107,26 @@ void writeSheet(const QString &path, const ipr::Image &rgb, const std::vector<Li
     sheet.save(path);
 }
 
+// The lines near an axis, longest first: what the proposal can vote on.
+QJsonArray nearAxes(const std::vector<LineDetection::Segment> &lines, const ipr::Size &size)
+{
+    QJsonArray out;
+    const double side = std::max(size.width, size.height);
+    for (const LineDetection::Segment &s : lines) {
+        double angle = std::atan2(double(s.y1 - s.y0), double(s.x1 - s.x0)) * 180.0 / 3.14159265358979323846;
+        while (angle > 90.0) angle -= 180.0;
+        while (angle <= -90.0) angle += 180.0;
+        const bool horizontal = std::abs(angle) < 45.0;
+        const double tilt = horizontal ? angle : (angle > 0.0 ? angle - 90.0 : angle + 90.0);
+        if (std::abs(tilt) > 20.0)
+            continue;
+        out.append(QJsonObject{{"axis", horizontal ? "h" : "v"}, {"tilt", tilt}, {"length_share", double(s.length) / side},
+                               {"contrast", double(s.contrast)},
+                               {"from", QJsonArray{double(s.x0), double(s.y0)}}, {"to", QJsonArray{double(s.x1), double(s.y1)}}});
+    }
+    return out;
+}
+
 double median(std::vector<double> values)
 {
     if (values.empty())
@@ -127,6 +147,11 @@ int main(int argc, char **argv)
     parser.addOption({"json", "The proof; refused if it exists", "file"});
     parser.addOption({"sheets", "Folder of the side-by-side images", "folder"});
     parser.addOption({"revision", "The commit this build comes from", "sha"});
+    parser.addOption({"noise-factor", "Study: strong gradient, in medians of the gradients", "factor"});
+    parser.addOption({"minimum-gradient", "Study: smallest strong gradient", "gradient"});
+    parser.addOption({"faint-factor", "Study: gradient of the second reading, in medians; 0 for none", "factor"});
+    parser.addOption({"support-share", "Study: shortest line that confirms a direction, of the long side", "share"});
+    parser.addOption({"degrees-per-evidence", "Study: degrees that ask for the length once more", "degrees"});
     parser.process(application);
     const QString jsonPath = parser.value("json");
     if (parser.value("base").isEmpty() || parser.value("revision").isEmpty() || jsonPath.isEmpty() || QFile::exists(jsonPath)) {
@@ -142,6 +167,15 @@ int main(int argc, char **argv)
         std::cerr << "Cannot create the sheets folder\n";
         return 2;
     }
+
+    LineDetection::Options detection;
+    if (parser.isSet("noise-factor")) detection.noiseFactor = parser.value("noise-factor").toFloat();
+    if (parser.isSet("minimum-gradient")) detection.minimumGradient = parser.value("minimum-gradient").toFloat();
+
+    if (parser.isSet("faint-factor")) detection.faintFactor = parser.value("faint-factor").toFloat();
+    Straightening::Options vote;
+    if (parser.isSet("support-share")) vote.minimumSupportShare = parser.value("support-share").toFloat();
+    if (parser.isSet("degrees-per-evidence")) vote.degreesPerEvidence = parser.value("degrees-per-evidence").toFloat();
 
     QJsonArray entries;
     std::vector<double> errors, detectMs;
@@ -162,16 +196,17 @@ int main(int argc, char **argv)
 
         QElapsedTimer clock;
         clock.start();
-        const std::vector<LineDetection::Segment> lines = Straightening::linesOf(rgb);
+        const std::vector<LineDetection::Segment> lines = Straightening::linesOf(rgb, detection);
         const double elapsed = double(clock.nsecsElapsed()) / 1e6;
         detectMs.push_back(elapsed);
         entry["lines"] = int(lines.size());
+        entry["near_axes"] = nearAxes(lines, size);
         entry["detect_ms"] = elapsed;
 
         clock.restart();
-        const auto level = Straightening::propose(lines, size, {}, Straightening::Mode::Level);
-        const auto vertical = Straightening::propose(lines, size, {}, Straightening::Mode::Vertical);
-        const auto full = Straightening::propose(lines, size, {}, Straightening::Mode::Full);
+        const auto level = Straightening::propose(lines, size, {}, Straightening::Mode::Level, vote);
+        const auto vertical = Straightening::propose(lines, size, {}, Straightening::Mode::Vertical, vote);
+        const auto full = Straightening::propose(lines, size, {}, Straightening::Mode::Full, vote);
         entry["propose_ms"] = double(clock.nsecsElapsed()) / 1e6 / 3.0;
         entry["level"] = toJson(level);
         entry["vertical"] = toJson(vertical);
@@ -181,13 +216,13 @@ int main(int argc, char **argv)
 
         // A known rotation of the photo itself, read on the same central area.
         const ipr::Image straightCentre = central(rgb);
-        const auto reference = Straightening::propose(Straightening::linesOf(straightCentre), straightCentre.size(), {}, Straightening::Mode::Level);
+        const auto reference = Straightening::propose(Straightening::linesOf(straightCentre, detection), straightCentre.size(), {}, Straightening::Mode::Level, vote);
         QJsonArray known;
         for (const float angle : {-5.0f, -2.0f, -0.5f, 0.5f, 2.0f, 5.0f}) {
             Geometry::Settings turned;
             turned.rotation = angle;
             const ipr::Image turnedCentre = central(Geometry::warpRgb(rgb.share(), turned, Geometry::Quality::Export));
-            const auto read = Straightening::propose(Straightening::linesOf(turnedCentre), turnedCentre.size(), {}, Straightening::Mode::Level);
+            const auto read = Straightening::propose(Straightening::linesOf(turnedCentre, detection), turnedCentre.size(), {}, Straightening::Mode::Level, vote);
             QJsonObject item{{"angle", double(angle)}, {"refusal", refusalName(read.refusal)}};
             if (read.valid() && reference.valid()) {
                 // The photo leans by the angle more than the reference did, and the proposal answers the opposite.
@@ -213,6 +248,9 @@ int main(int argc, char **argv)
     const QJsonObject proof{{"created_utc", QDateTime::currentDateTimeUtc().toString(Qt::ISODateWithMs)},
                             {"revision", parser.value("revision")}, {"corpus", QDir(parser.value("base")).dirName()},
                             {"proxy_side", proxySide}, {"central_share", centralShare},
+                            {"noise_factor", double(detection.noiseFactor)}, {"minimum_gradient", double(detection.minimumGradient)},
+                            {"faint_factor", double(detection.faintFactor)}, {"support_share", double(vote.minimumSupportShare)},
+                            {"degrees_per_evidence", double(vote.degreesPerEvidence)},
                             {"photos", proposals}, {"unreadable", skipped}, {"level_refused", refused},
                             {"known_rotation_measures", int(errors.size())},
                             {"known_rotation_error_median_degrees", median(errors)},

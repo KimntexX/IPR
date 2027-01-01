@@ -1,0 +1,18 @@
+{
+    "schema_version":  1,
+    "joint_result":  "docs/validation/raw/b5-guided-joint-coverage-result-v001-20261126T101736Z.json",
+    "confirmation":  "docs/validation/raw/b5-guided-cutout-confirmation-plan-v001-20261124T124510Z.json",
+    "max_seconds":  420,
+    "minimum_region":  [
+                           1,
+                           16,
+                           64
+                       ],
+    "created_utc":  "20261126T102717Z",
+    "selection":  "Reference-dependent upper bound on constant-vote connected regions; no model prediction or test scene opened.",
+    "hashes":  {
+                   "tests/study_guided_region_ceiling.py":  "6b6c4ebf77a44bd6b075b6fee83eec517ed971c0b0a94acc30186f49e6286033",
+                   "docs/validation/raw/b5-guided-cutout-confirmation-plan-v001-20261124T124510Z.json":  "205648eb9d798760c40f5e883f0bcae76814283d566c3e53d30407948819aacf",
+                   "docs/validation/raw/b5-guided-joint-coverage-result-v001-20261126T101736Z.json":  "dbd013ad17b42e58c893b1063e5809e2576bb0c93c45c8d781aad539865afbf4"
+               }
+}

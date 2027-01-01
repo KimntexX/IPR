@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-11-20T16:02:20.199788+00:00",
+  "campaign": "b5-branch-user-refinement-v001-20261120T160044Z.json",
+  "tests": [
+    {
+      "pattern": "test_segmentation*.py",
+      "returncode": 0,
+      "output": "..........................................................\n----------------------------------------------------------------------\nRan 58 tests in 1.086s\n\nOK\n"
+    },
+    {
+      "pattern": "test_reviewed_segmentation.py",
+      "returncode": 0,
+      "output": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.006s\n\nOK\n"
+    },
+    {
+      "pattern": "test_vision_geometry.py",
+      "returncode": 0,
+      "output": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.126s\n\nOK\n"
+    },
+    {
+      "pattern": "test_refine_visual_annotations.py",
+      "returncode": 0,
+      "output": ".........\n----------------------------------------------------------------------\nRan 9 tests in 0.257s\n\nOK\n"
+    },
+    {
+      "pattern": "test_scene_annotation_masks.py",
+      "returncode": 0,
+      "output": "...........\n----------------------------------------------------------------------\nRan 11 tests in 0.091s\n\nOK\n"
+    },
+    {
+      "pattern": "test_branch_edits.py",
+      "returncode": 0,
+      "output": "......\n----------------------------------------------------------------------\nRan 6 tests in 0.313s\n\nOK\n"
+    }
+  ],
+  "browser": {
+    "created_utc": "2026-11-20T16:01:22.310724+00:00",
+    "native_seeds_checked": 4,
+    "ui_objects_checked": [
+      "2f4802a1aadafed346e0ba7dda6a7826",
+      "21ff38d1dfe83504558aaea87b0881e4",
+      "a871939740eabf5d63167890f9e8aca9",
+      "9c88e9b6b85901a548b60c818daaf46a"
+    ],
+    "browser_errors": [],
+    "annotation_writes": 0,
+    "unit_tests": 92,
+    "csp_bypass": "Test browser only; production policy unchanged."
+  },
+  "source_sha256": {
+    "tests/scene_annotation_masks.py": "b99edd3af52f89e8a2a58c04267db7068794d20a45477539e7531c2f199b55f5",
+    "tests/refine_branch_corrections.py": "968c5859b8fd9b57d709c4b17aecf9f642ac5bff260e4d760233f3cd321c03b0",
+    "tests/test_branch_edits.py": "0160ce62e28a90ff9c5f0d2c1b73154e67c3879d9f541e4ff12878af868d2e32"
+  },
+  "scope": "Technical integrity only. No independent full-mask accuracy or human validation."
+}

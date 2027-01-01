@@ -180,6 +180,144 @@
         "sha256": "7bd94a2e752b4289f4c598faf4b61e615110105788614403c9aee7ec7e469369",
         "status": "descriptive fits of lit pairs and darks, R6 III, 5 November 2026"
       }
+    },
+    {
+      "make": "Canon",
+      "model": "EOS 60D",
+      "positions": "raster order of the 2x2 CFA cell: (0,0), (0,1), (1,0), (1,1)",
+      "isos": [
+        {
+          "iso": 100,
+          "positions": [
+            {
+              "shot_slope_dn": 0.4341625748745399,
+              "read_variance_dn2": 48.45309273718324
+            },
+            {
+              "shot_slope_dn": 0.4314121600850535,
+              "read_variance_dn2": 49.81820446891659
+            },
+            {
+              "shot_slope_dn": 0.42899606325634243,
+              "read_variance_dn2": 48.37810130268882
+            },
+            {
+              "shot_slope_dn": 0.4335439871143842,
+              "read_variance_dn2": 50.021579485795755
+            }
+          ]
+        },
+        {
+          "iso": 400,
+          "positions": [
+            {
+              "shot_slope_dn": 1.7659644232893383,
+              "read_variance_dn2": 75.99651121182825
+            },
+            {
+              "shot_slope_dn": 1.7456306774633548,
+              "read_variance_dn2": 77.16951934870188
+            },
+            {
+              "shot_slope_dn": 1.7461657258962524,
+              "read_variance_dn2": 76.06263305981187
+            },
+            {
+              "shot_slope_dn": 1.7686254025666972,
+              "read_variance_dn2": 77.83478607255182
+            }
+          ]
+        },
+        {
+          "iso": 800,
+          "positions": [
+            {
+              "shot_slope_dn": 3.4540240119891448,
+              "read_variance_dn2": 136.76074804310082
+            },
+            {
+              "shot_slope_dn": 3.4221050976678584,
+              "read_variance_dn2": 136.02589827363374
+            },
+            {
+              "shot_slope_dn": 3.3910147358825675,
+              "read_variance_dn2": 137.7765957211942
+            },
+            {
+              "shot_slope_dn": 3.447492503264252,
+              "read_variance_dn2": 137.66925459501226
+            }
+          ]
+        },
+        {
+          "iso": 1600,
+          "positions": [
+            {
+              "shot_slope_dn": 6.8506115389836495,
+              "read_variance_dn2": 341.40595422970523
+            },
+            {
+              "shot_slope_dn": 6.836923638352337,
+              "read_variance_dn2": 335.5463051092641
+            },
+            {
+              "shot_slope_dn": 6.7437288499514905,
+              "read_variance_dn2": 344.7655108933466
+            },
+            {
+              "shot_slope_dn": 6.863530724193992,
+              "read_variance_dn2": 340.9684020365403
+            }
+          ]
+        },
+        {
+          "iso": 3200,
+          "positions": [
+            {
+              "shot_slope_dn": 13.191333278952438,
+              "read_variance_dn2": 1035.2329242913274
+            },
+            {
+              "shot_slope_dn": 13.3459736657741,
+              "read_variance_dn2": 1021.248752921287
+            },
+            {
+              "shot_slope_dn": 13.003051773688993,
+              "read_variance_dn2": 1048.6697293994189
+            },
+            {
+              "shot_slope_dn": 13.323244754954784,
+              "read_variance_dn2": 1042.8348539243461
+            }
+          ]
+        },
+        {
+          "iso": 6400,
+          "positions": [
+            {
+              "shot_slope_dn": 26.75961641487911,
+              "read_variance_dn2": 3588.2227575455017
+            },
+            {
+              "shot_slope_dn": 27.072007139720156,
+              "read_variance_dn2": 3534.496296820167
+            },
+            {
+              "shot_slope_dn": 26.584702266436313,
+              "read_variance_dn2": 3452.2939448378875
+            },
+            {
+              "shot_slope_dn": 27.19975229995462,
+              "read_variance_dn2": 3435.7671488196847
+            }
+          ]
+        }
+      ],
+      "provenance": {
+        "proof": "docs/validation/raw/camera-noise-qualification-eos60d-v001-20261113T134737Z.json",
+        "sha256": "7db9661174609ab454dedcd9dda5e9fba472f07fc01474b31ba5d4eceee4c504",
+        "status": "hand-held qualification of lens-cap darks and flat pairs, EOS 60D, 13 November 2026"
+      }
     }
   ]
 }

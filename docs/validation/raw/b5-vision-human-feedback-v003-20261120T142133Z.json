@@ -1,0 +1,259 @@
+{
+  "schema_version": 1,
+  "created_utc": "20261120T142133Z",
+  "source": "User messages and screenshots in this conversation.",
+  "baseline_evidence": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\docs\\validation\\raw\\b5-vision-person-refinement-v001-20261120T135543Z.json",
+  "baseline_sha256": "7ba5610c6045455ad09ce265363c505bbacd477e7162a409b62b0c42a431c847",
+  "screenshot_files_available": false,
+  "note": "Screenshots are visible in the conversation; no local file hashes invented.",
+  "items": [
+    {
+      "object_index": 1,
+      "case_id": "88c44cf540ddb5f0bc95",
+      "object_id": "ae8063a8a9ad9b810f4e93fe2132ea5b",
+      "reviewed_proposal_revision": 2,
+      "reviewed_proposal_truth_sha256": "42400410ffa7384ea256d5bb91ee3204b91c2afc4cd2584aaadaf1d9a234463d",
+      "current_revision_at_recording": 2,
+      "current_status_at_recording": "preannotated_ai",
+      "current_truth_sha256": "42400410ffa7384ea256d5bb91ee3204b91c2afc4cd2584aaadaf1d9a234463d",
+      "name": "Personne 1 gauche debout · 7Y6A7618",
+      "overall": "Dans l’ensemble très bien, validation partielle seulement.",
+      "requests": [
+        "Compléter le dos côté gauche.",
+        "Compléter la fesse gauche."
+      ],
+      "checks": [
+        "Contour extérieur du col, de l’omoplate et du flanc gauche sans inclure le fond ni la caisse.",
+        "Continuité du tissu au bassin et à la fesse ; ne pas élargir uniformément toute la silhouette."
+      ],
+      "action_status": "pending_consolidated_correction",
+      "full_mask_human_verified": false
+    },
+    {
+      "object_index": 2,
+      "case_id": "88c44cf540ddb5f0bc95",
+      "object_id": "564fd81923abfea37b3fe340453e65bd",
+      "reviewed_proposal_revision": 2,
+      "reviewed_proposal_truth_sha256": "ba1e9618f5007857c8cf60cb0bc4e26546cd29325369d0ccbf700ac12f929389",
+      "current_revision_at_recording": 2,
+      "current_status_at_recording": "preannotated_ai",
+      "current_truth_sha256": "ba1e9618f5007857c8cf60cb0bc4e26546cd29325369d0ccbf700ac12f929389",
+      "name": "Personne 4 bleu · 7Y6A7618",
+      "requests": [
+        "Inclure l’oreille droite.",
+        "Compléter les bouts des doigts et l’auriculaire de la main droite.",
+        "Inclure le creux de la main gauche.",
+        "Affiner le contour du jean noir."
+      ],
+      "checks": [
+        "Distinguer peau sombre de la paume et vrai fond entre les doigts.",
+        "Exclure la prise rouge et les sacs ; suivre leur limite avec les doigts et le jean.",
+        "Reprendre le côté extérieur gauche du jean et la zone sous le sac bleu, pas seulement lisser le contour."
+      ],
+      "action_status": "pending_consolidated_correction",
+      "full_mask_human_verified": false
+    },
+    {
+      "object_index": 3,
+      "case_id": "88c44cf540ddb5f0bc95",
+      "object_id": "1d8297bc712738943461021a95a31244",
+      "reviewed_proposal_revision": 2,
+      "reviewed_proposal_truth_sha256": "a538afb2ec438493d1a1a7e5f3640c8839ea944a72fceb29eaa403a75996fa2a",
+      "current_revision_at_recording": 2,
+      "current_status_at_recording": "preannotated_ai",
+      "current_truth_sha256": "a538afb2ec438493d1a1a7e5f3640c8839ea944a72fceb29eaa403a75996fa2a",
+      "name": "Personne 2 blanc arrière · 7Y6A7618",
+      "requests": [
+        "Compléter autour des côtes.",
+        "Aller jusqu’au bout du poignet visible.",
+        "Retirer le fond inclus entre le bassin et l’avant-bras."
+      ],
+      "checks": [
+        "Le côté du tee-shirt, la peau et le vrai espace vide sont des régions différentes.",
+        "Vérifier la fenêtre de fond près du bassin et de l’avant-bras ; conserver l’occlusion de la prise rouge.",
+        "Ne pas reconstruire une main cachée et ne pas remplir globalement les ombres sous le bras."
+      ],
+      "action_status": "pending_consolidated_correction",
+      "full_mask_human_verified": false
+    },
+    {
+      "object_index": 4,
+      "case_id": "88c44cf540ddb5f0bc95",
+      "object_id": "438773d39efc26f14715019deb1bce6f",
+      "reviewed_proposal_revision": 2,
+      "reviewed_proposal_truth_sha256": "eda0ffe79bea221c47ae5bda76f93930bac67d72febf98e1e93deeadf9851a3a",
+      "current_revision_at_recording": 2,
+      "current_status_at_recording": "preannotated_ai",
+      "current_truth_sha256": "eda0ffe79bea221c47ae5bda76f93930bac67d72febf98e1e93deeadf9851a3a",
+      "name": "Personne 3 dos premier plan · 7Y6A7618",
+      "requests": [
+        "Ajouter le détail des cheveux.",
+        "Compléter l’oreille droite.",
+        "Compléter la zone oubliée en haut du dos.",
+        "Inclure la partie pectorale / poitrine latérale oubliée."
+      ],
+      "checks": [
+        "L’espace indiqué entre les vêtements portés appartient à la même personne.",
+        "Conserver la fermeture de la jonction bras/dos déjà demandée.",
+        "Suivre l’oreille, les cheveux et le bord latéral du vêtement, sans inclure le poignet du voisin."
+      ],
+      "action_status": "pending_consolidated_correction",
+      "full_mask_human_verified": false
+    },
+    {
+      "object_index": 5,
+      "case_id": "d038fcc50842ad0e672c",
+      "object_id": "20674ebf43e0a46dd0c72e9656adc4dd",
+      "reviewed_proposal_revision": 2,
+      "reviewed_proposal_truth_sha256": "f67af330f6550d7012b498acb92bbf5f5e356e870e30eda233fe03a201433d5e",
+      "current_revision_at_recording": 2,
+      "current_status_at_recording": "preannotated_ai",
+      "current_truth_sha256": "f67af330f6550d7012b498acb92bbf5f5e356e870e30eda233fe03a201433d5e",
+      "name": "Personne avec harnais · 7Y6A7089",
+      "overall": "Le reste est dans l’ensemble très bien, validation partielle seulement.",
+      "requests": [
+        "Compléter les contours des épaules, des bras et des avant-bras.",
+        "Retoucher la cuisse gauche.",
+        "Retoucher le menton."
+      ],
+      "checks": [
+        "Réduire le trou artificiel qui retire de la peau du bras replié, en gardant le vrai fond entre bras et torse.",
+        "Reprendre la limite inférieure de l’avant-bras levé et le sommet de l’épaule.",
+        "Vérifier la peau à l’ombre ; conserver la corde libre hors silhouette et le harnais porté inclus."
+      ],
+      "action_status": "pending_consolidated_correction",
+      "full_mask_human_verified": false
+    },
+    {
+      "object_index": 8,
+      "case_id": "6fd30536118e45a6723a",
+      "object_id": "74dfdafda2afd30575ee156684d0bab4",
+      "reviewed_proposal_revision": 2,
+      "reviewed_proposal_truth_sha256": "2fa0df9df2f464dcaf4a828fd4383b862f3e50a556d8c70fd9a1863d5e7ce392",
+      "current_revision_at_recording": 2,
+      "current_status_at_recording": "preannotated_ai",
+      "current_truth_sha256": "2fa0df9df2f464dcaf4a828fd4383b862f3e50a556d8c70fd9a1863d5e7ce392",
+      "name": "Personne 1 debout · IMG_8379_DxO",
+      "requests": [
+        "Inclure les dreadlocks manquantes.",
+        "Compléter la main droite.",
+        "Compléter un peu les cuisses."
+      ],
+      "checks": [
+        "Ne pas remplacer les dreadlocks par une grande surface qui engloberait les rochers entre les mèches.",
+        "Retirer le faux trou au niveau de la main ; suivre les doigts.",
+        "Réduire l’exclusion qui mord sur la peau entre les cuisses ; garder le vrai fond."
+      ],
+      "action_status": "pending_consolidated_correction",
+      "full_mask_human_verified": false
+    },
+    {
+      "object_index": 9,
+      "case_id": "6fd30536118e45a6723a",
+      "object_id": "081e10466b8dd17217c868b9c3b4dfc2",
+      "reviewed_proposal_revision": 2,
+      "reviewed_proposal_truth_sha256": "af79e969cce02635f0a5596a6c9537d73b6d98c74be3547893f691aa6334c935",
+      "current_revision_at_recording": 2,
+      "current_status_at_recording": "preannotated_ai",
+      "current_truth_sha256": "af79e969cce02635f0a5596a6c9537d73b6d98c74be3547893f691aa6334c935",
+      "name": "Personne 3 rouge · IMG_8379_DxO",
+      "requests": [
+        "Réduire la sélection trop large sur le dos.",
+        "Fermer la silhouette au niveau des côtes.",
+        "Inclure la petite partie oubliée de la main."
+      ],
+      "checks": [
+        "Exclure le fond et les doigts de la personne debout au-dessus du dos.",
+        "Compléter le torse sans reprendre le vêtement rose attribué par l’utilisateur à la femme en noir.",
+        "Recalculer les exclusions du masque de la femme en noir si ces frontières au premier plan changent."
+      ],
+      "action_status": "pending_consolidated_correction",
+      "full_mask_human_verified": false
+    },
+    {
+      "object_index": 10,
+      "case_id": "6fd30536118e45a6723a",
+      "object_id": "be044d6a81a51fe0746226c5d9ce6680",
+      "reviewed_proposal_revision": 2,
+      "reviewed_proposal_truth_sha256": "1e03690d7d5ad2b421a1c8f2f0ed15a0e04780870de20e3570133e9b8c6289e4",
+      "current_revision_at_recording": 2,
+      "current_status_at_recording": "preannotated_ai",
+      "current_truth_sha256": "1e03690d7d5ad2b421a1c8f2f0ed15a0e04780870de20e3570133e9b8c6289e4",
+      "name": "Personne 4 fleurs · IMG_8379_DxO",
+      "requests": [
+        "Exclure la corde libre incluse dans le masque.",
+        "Inclure l’avant-bras oublié.",
+        "Compléter les doigts.",
+        "Inclure la partie de capuche oubliée."
+      ],
+      "checks": [
+        "Suivre la corde visible devant les vêtements et le pantalon : ces pixels ne sont pas la personne.",
+        "Compléter l’avant-bras et la main vers le tapis rouge, sans inclure les mains voisines.",
+        "Reprendre le petit retour de capuche au haut du dos, côté droit de la capture."
+      ],
+      "action_status": "pending_consolidated_correction",
+      "full_mask_human_verified": false
+    },
+    {
+      "object_index": 11,
+      "case_id": "6fd30536118e45a6723a",
+      "object_id": "a57a6dc3723f0ccbdd17c89f83390fa7",
+      "reviewed_proposal_revision": 2,
+      "reviewed_proposal_truth_sha256": "9892dd5dcaf5b388c7c2b772d43f3137a6846a41200869578eec70b444d94e5a",
+      "current_revision_at_recording": 2,
+      "current_status_at_recording": "preannotated_ai",
+      "current_truth_sha256": "9892dd5dcaf5b388c7c2b772d43f3137a6846a41200869578eec70b444d94e5a",
+      "name": "Personne 2 noir arrière · IMG_8379_DxO",
+      "requests": [
+        "Inclure toutes les zones entourées en rouge dans la capture utilisateur."
+      ],
+      "checks": [
+        "Compléter le vêtement au haut de l’épaule, à droite des cheveux.",
+        "Compléter le vêtement noir à gauche sous la main de la personne debout.",
+        "Compléter les zones noires visibles autour de la tête de la jeune fille et sur le côté droit du buste.",
+        "Compléter la manche, l’avant-bras et les doigts visibles, en conservant les occlusions des autres personnes.",
+        "Conserver l’attribution confirmée du vêtement rose et de la jambe rose à cette personne.",
+        "Recalculer ce masque après correction des personnes au premier plan ; ne pas élargir dans les corps voisins."
+      ],
+      "action_status": "pending_consolidated_correction",
+      "full_mask_human_verified": false
+    },
+    {
+      "object_index": 12,
+      "case_id": "f1782da4c9d62204954a",
+      "object_id": "820a8f3860b5887f2da09f8974617e9b",
+      "reviewed_proposal_revision": 2,
+      "reviewed_proposal_truth_sha256": "63fdf6868e87ef79e5b47e60908bc913d2000278dae7edea0a8a789de5cfab3e",
+      "current_revision_at_recording": 2,
+      "current_status_at_recording": "preannotated_ai",
+      "current_truth_sha256": "63fdf6868e87ef79e5b47e60908bc913d2000278dae7edea0a8a789de5cfab3e",
+      "name": "Personne vue du dessus · IMG_8429_DxO",
+      "requests": [
+        "Compléter l’épaule droite.",
+        "Compléter la partie manquante de la cuisse droite.",
+        "Compléter une partie du bras et du coude gauches.",
+        "Compléter la main droite."
+      ],
+      "checks": [
+        "Repère de capture : épaule en haut à gauche, cuisse à gauche, bras/coude à droite, main posée sur le rocher en bas.",
+        "Reprendre le bord extérieur du tee-shirt sur l’épaule et le bras.",
+        "Compléter la cuisse en conservant le fond et la végétation entre les membres.",
+        "Inclure la peau du coude et la petite surface de bras entourée, en gardant la vraie fenêtre de fond.",
+        "Aller au bout des doigts sur le rocher et exclure les interstices réels."
+      ],
+      "action_status": "pending_consolidated_correction",
+      "full_mask_human_verified": false
+    }
+  ],
+  "annotation_files_modified": 0,
+  "training_started": false,
+  "display_policy": "Keep revision 2 stable during the ongoing user review. Prepare a consolidated correction batch; no automatic validation.",
+  "requirements": [
+    "Preserve every revision and any new user correction.",
+    "Recheck current revision/status/hash immediately before importing a future proposal.",
+    "Human feedback on a few regions is not a full reviewed mask or independent ground truth.",
+    "Resolve foreground ownership and true background holes before fine contour tracing."
+  ],
+  "supersedes": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\docs\\validation\\raw\\b5-vision-human-feedback-v002-20261120T142022Z.json",
+  "supersedes_sha256": "dda97e5e085066a2b0332492bcc093fcf3aa5e6a47ea4893a705d1ac207f8b40"
+}

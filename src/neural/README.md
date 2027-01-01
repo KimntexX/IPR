@@ -126,3 +126,41 @@ pour les autres constructions.
 
 Sources : [paquets C++ officiels](https://onnxruntime.ai/docs/get-started/with-cpp),
 [contraintes DirectML](https://onnxruntime.ai/docs/execution-providers/DirectML-ExecutionProvider.html).
+
+## Segmentation d'objets (B5)
+
+`ObjectSegmenter` analyse une photo une fois (encodeur), puis répond à chaque
+invite (décodeur) : clics, masque d'entrée, ou les deux. Les quatre propositions
+gardent les logits **bruts** : SAM les agrandit avant de les borner, et seule la
+copie renvoyée comme masque précédent est bornée à ±32 (comme
+`SAM2ImagePredictor`).
+
+`GesturePrompt` transforme un geste (zone peinte ou tracée) en invite :
+recadrage autour du geste (`gestureArea`), vue 1024 × 1024 avec bords étendus,
+masque grossier en logits, points d'ancrage par éloignement maximal à
+l'intérieur et autour, variante « masque affaibli ». `gestureMask` ramène la
+réponse à la photo. La construction est celle du banc de détourage guidé de
+Codex (`patch_detection`) : `tests/detection/make_gesture_prompt_reference.py`
+importe ce banc en lecture seule, écrit les cas et les empreintes de ses
+sources, et `gesturePromptReference` vérifie l'identité de la vue, du masque
+d'entrée, des points et du masque final.
+
+Dans l'application, `SegmentationService` (`src/editor/SegmentationModel`)
+porte le segmenteur et le cache des analyses (64 Mio, quatre photos). La
+préférence « Autoriser la détection d'objets (IA) » (`segmentation/enabled`)
+est désactivée par défaut et n'analyse rien d'elle-même ; le volet indique le
+moteur (DirectML ou CPU) après la première analyse. Le modèle livré est décrit
+par `packaging/segmentation-model.json` (identifiant et SHA-256 de l'encodeur
+et du décodeur, contrat d'entrées et de sorties) et installé sous
+`<appdir>/models/<id>-encoder.onnx` et `-decoder.onnx` ; ses empreintes sont
+vérifiées au premier usage, hors du fil de l'interface. Le modèle de la bêta
+est `sam21-tiny-ipr-2718-step8192` (SAM 2.1 tiny, têtes adaptées par Codex,
+graine 2718, 8 192 pas ;
+[preuve](../../docs/validation/raw/b5-beta-adapted-sam-onnx-v001-20261128T094133Z.json)).
+À la construction, `-DIPR_SEGMENTATION_MODEL_DIR=<dossier>` (fichiers
+`encoder.onnx` et `decoder.onnx`) vérifie les empreintes du manifeste et copie le
+modèle sous son identifiant, à côté de l'exécutable et dans l'installation. Un
+dossier de développement (clé INI `segmentation/modelDir` ou variable
+`IPR_SEGMENTATION_MODEL_DIR` à l'exécution) remplace le modèle livré, annoncé
+comme non vérifié. Inférence sur au plus
+8 fils, un fil laissé à l'interface.

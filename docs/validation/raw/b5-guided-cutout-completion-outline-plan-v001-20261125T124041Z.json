@@ -1,0 +1,90 @@
+{
+    "schema_version":  1,
+    "created_utc":  "20261125T124041Z",
+    "confirmation":  "docs/validation/raw/b5-guided-cutout-confirmation-plan-v001-20261124T124510Z.json",
+    "models":  {
+                   "pilot":  "build-patch_detection/guided-completion-20261124T204145Z/completion.pt",
+                   "real":  "build-patch_detection/guided-completion-real-20261124T204525Z/completion.pt"
+               },
+    "diagnostic":  {
+                       "crop":  [
+                                    1980,
+                                    1540,
+                                    4200,
+                                    3070
+                                ],
+                       "view":  [
+                                    2380,
+                                    1820,
+                                    3986,
+                                    2800
+                                ],
+                       "rgb":  "build-patch_detection/native-refine-cmake/9539-diagnostic-rgb8.bin",
+                       "guide":  "build-patch_detection/native-refine-cmake/9539-diagnostic-guide.bin",
+                       "ipr":  "build-patch_detection/native-refine-cmake/9539-diagnostic-ipr.bin"
+                   },
+    "draft":  "build-patch_detection/native-refine-cmake/9539-arm-reference-draft.png",
+    "arm_focus_xyxy":  [
+                           115,
+                           105,
+                           605,
+                           533
+                       ],
+    "probe":  "build-patch_detection/native-refine-cmake/Release/guideRefinementProbe.exe",
+    "test_radii":  [
+                       44,
+                       70,
+                       92
+                   ],
+    "validation_seed":  5791,
+    "threshold":  0.8,
+    "max_seconds":  600,
+    "criteria":  {
+                     "max_false_addition_ratio":  0.7,
+                     "min_far_retention":  0.75
+                 },
+    "assets":  "build-patch_detection/guided-completion-outline-20261125T124041Z",
+    "hashes":  {
+                   "docs/validation/raw/b5-guided-cutout-completion-plan-v002-20261124T204145Z.json":  "f1decb6c6161b5922ce73c1b3d4f487d3674455b49f99fb722e348fa60e062ea",
+                   "docs/validation/raw/b5-guided-cutout-completion-result-v002-20261124T204145Z.json":  "0ade2e8f36dfbdf95bf48c6049f76efffdc9cc26421a7ee0178c3af9b66af1dd",
+                   "docs/validation/raw/b5-guided-cutout-completion-real-result-v001-20261124T204525Z.json":  "04d947f52bd9b10f5bc15910bd6f47ddfb5de85d5e55cab9b8a22d125d20b495",
+                   "docs/validation/raw/b5-guided-cutout-confirmation-plan-v001-20261124T124510Z.json":  "205648eb9d798760c40f5e883f0bcae76814283d566c3e53d30407948819aacf",
+                   "build-patch_detection/native-refine-cmake/Release/guideRefinementProbe.exe":  "ca38a828540f05146930b472191c4911550d582308005df3caf40810f57542cd",
+                   "build-patch_detection/native-refine-cmake/9539-diagnostic-rgb8.bin":  "c7e1548fde537595566e83c3ddb3e5e6f3c8e329fee57ba88ff795c9ae7edbb7",
+                   "build-patch_detection/native-refine-cmake/9539-diagnostic-guide.bin":  "edd77b7bf95f42d682cdb09bead8b9f07fe04535408776524a30ee3aee989d9d",
+                   "build-patch_detection/native-refine-cmake/9539-arm-reference-draft.png":  "575bbed66705fb099ae66c1117fe52e8d66da7c64c70210858bf9ab8adbd6e74",
+                   "build-patch_detection/guided-completion-20261124T204145Z/completion.pt":  "7b19654d0b565ac699599fb579d3626764fee1051c9d5d6801f2e46e13f57f57",
+                   "build-patch_detection/guided-completion-real-20261124T204525Z/completion.pt":  "9dc0ddab6add5cafae72caa8131dff7314f1fd9583c08107e3b90e64d4cbdd8f",
+                   "tests/guided_completion_segment_gate.py":  "fb5f1a562e4fc1fe78c212ad79433661c124bf66dc63db4ce713533a2c74aae3",
+                   "tests/study_guided_completion_segment_gate.py":  "61b5141f1cccd2ca55131133fb653c01d300236631cc9db2f09c9231230f71c8",
+                   "tests/study_guided_cutout_completion.py":  "b93894c8aeb5d0fd9a07ed02a3e120bc25c8921559a8b4b4fc986188c8c18aad",
+                   "tests/guided_cutout_completion.py":  "f0af251dfd872a733303f656d9cdaca0ee34d3f571618e5051b39cef8bcbec08",
+                   "tests/guided_contour_displacement.py":  "45a6ae0714cf8149c16f5b5df54a08c449b74205412690f9382fb2b5a7057bc5",
+                   "tests/guided_cutout_cnn.py":  "c09575667e41533b99ee4ff9295f164161db3c8294a1a7c44f0a7a6a4b871a92",
+                   "tests/evaluate_guided_cutout_confirmation.py":  "bc30adea1d625fafbd8f42ccc218c16fa188a07e6ea262298d4379668321cef2",
+                   "tests/study_guided_cutout_cnn.py":  "0d2aa5ea785c0329a359d708655c9c929f1642a5d6e847a29b3a0763906ab99a",
+                   "docs/validation/raw/b5-guided-cutout-completion-segment-gate-plan-v001-20261124T205723Z.json":  "c14dfb9b2b0cdd5373e4c1e8b7a3497754d831541c81067ab780221fa85334c4",
+                   "docs/validation/raw/b5-guided-cutout-completion-segment-gate-result-v001-20261124T205723Z.json":  "2c7f80dbdde91a537b07e9f5e2cb981efc1134c2d898d8c482adbcc734b629e1",
+                   "tests/guided_completion_continuity.py":  "dd92e1f268dff0a54be87c49b5b877304f4ef54d385d11d5460f4fe53d811b09",
+                   "docs/validation/raw/b5-guided-cutout-completion-continuity-plan-v001-20261125T114648Z.json":  "d3bee10ad74d3e048f7e00c2f850cfa6f49aa7cadefb1dca326bb78a4c12b8ed",
+                   "docs/validation/raw/b5-guided-cutout-completion-corridor-result-v001-20261125T115536Z.json":  "0090bbefbf3fae3353d5c8ae1195ebbc0a08bf8ad674ca2c4bf1fe1aaf349586",
+                   "tests/guided_completion_regional.py":  "23c196e3841dbe0b3e572e1f92abdcb4f070dc5765b5d62586fa2fb71cbf63bb",
+                   "docs/validation/raw/b5-guided-cutout-completion-regional-plan-v001-20261125T121030Z.json":  "f96d2c6a4fa78f1346634fb2d637033c78067cac79f277e1a33e1507032417e1",
+                   "docs/validation/raw/b5-guided-cutout-completion-regional-result-v001-20261125T121030Z.json":  "cceb5adfe93c6757cfe58416a84c880c62107832cc95b96fdb11316d0d00ba49",
+                   "docs/validation/raw/b5-guided-cutout-completion-rescue-plan-v001-20261125T123131Z.json":  "7e920806d6ef95f45e5f183f6cad6f739f0f1d29790cb4acbb01c14ed7e8b692",
+                   "docs/validation/raw/b5-guided-cutout-completion-rescue-result-v001-20261125T123131Z.json":  "624cb411cda20e471670839528836872226ca9a7739541deb677f5f1a23ebf1d",
+                   "tests/guided_completion_outline.py":  "f86a3fbdc2d38709d072c6d82952e3a53d35e3e26b7e0e6b2ec75c3c7dcc26d3"
+               },
+    "policy":  "Frozen predictions, cases and thresholds. Connect missing spans around an accepted outline with a surface consistently present on one side. At least one endpoint must touch a confident addition. Recenter only the new contour at native resolution. Compare with the same background veto. No training or evaluation-scene tuning.",
+    "continuity_gap":  96,
+    "regional":  true,
+    "rescue":  false,
+    "rescue_criteria":  {
+                            "min_addition_precision":  0.65,
+                            "min_added_true":  128,
+                            "max_controlled_extra_false":  3500
+                        },
+    "outline":  {
+                    "max_gap":  160
+                }
+}

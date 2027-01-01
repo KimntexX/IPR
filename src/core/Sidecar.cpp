@@ -1,5 +1,6 @@
 #include "Sidecar.h"
 
+#include "ColorLabel.h"
 #include "RecipeCodec.h"
 
 #include <QCborMap>
@@ -9,8 +10,11 @@
 #include <QFile>
 #include <QFileInfo>
 #include <QSaveFile>
+#include <QStringList>
+#include <QtEndian>
 
 #include <algorithm>
+#include <cstdlib>
 
 namespace Sidecar {
 namespace {
@@ -25,15 +29,48 @@ constexpr qint64 MaxBytes = 16 * 1024 * 1024;
 struct Identity
 {
     qint64 size = -1;
-    qint64 modified = -1;
+    qint64 modified = -1;       // milliseconds since the epoch
+    bool knownBySize = false;   // a compressed raw file: its size changes with the picture
 };
 
 Identity identityOf(const QFileInfo &source)
 {
-    return {source.size(), source.lastModified().toMSecsSinceEpoch()};
+    // Canon always compresses them. Other makers also write raw files of a fixed size, the same for
+    // two pictures: those go by their date.
+    static const QStringList compressedRaw{QStringLiteral("cr2"), QStringLiteral("cr3")};
+    return {source.size(), source.lastModified().toMSecsSinceEpoch(), compressedRaw.contains(source.suffix().toLower())};
 }
 
-std::optional<Document> readCbor(const QByteArray &bytes, const Identity &photo)
+// Whether a sidecar saved for `size` and `modified` is this photo's. A compressed raw file keeps its
+// edits when its date changes, by a copy for instance: no program changes its pixels, and another
+// picture has another size. Another file may have been exported again under its name: its date must
+// hold, but for the clock. Memory cards and many USB disks round it to two seconds and record the local
+// time: at a change of season, or in another time zone, the same date reads some quarters of an hour away.
+bool belongsTo(const Identity &photo, qint64 size, qint64 modified)
+{
+    if (size != photo.size)
+        return false;
+    if (photo.knownBySize)
+        return true;
+    constexpr qint64 quarter = 15 * 60 * 1000, resolution = 2000, furthest = 26 * 4 * quarter;
+    const qint64 gap = std::abs(modified - photo.modified);
+    const qint64 rest = gap % quarter;
+    return gap <= furthest + resolution && std::min(rest, quarter - rest) <= resolution;
+}
+
+// What qCompress wrote first, and qUncompress allocates on its word: a damaged one could ask for 4 GB. A
+// file made on purpose to swell while it is unpacked is not stopped here.
+// A hundred steps of the largest recipe hold in a few megabytes.
+constexpr quint32 LargestHistory = 128 * 1024 * 1024;
+
+quint32 unpackedSize(const QByteArray &packed)
+{
+    return packed.size() < 4 ? 0 : qFromBigEndian<quint32>(packed.constData());
+}
+
+// The sections of a CBOR sidecar of this photo, and its format; nothing for another photo's or a
+// damaged one. The history stays packed.
+std::optional<QCborMap> cborSections(const QByteArray &bytes, const Identity &photo, qint64 &format)
 {
     QCborParserError error;
     QCborValue value = QCborValue::fromCbor(bytes, &error);
@@ -41,13 +78,23 @@ std::optional<Document> readCbor(const QByteArray &bytes, const Identity &photo)
         return std::nullopt;
     if (value.isTag() && value.tag() == QCborTag(QCborKnownTags::Signature))
         value = value.taggedValue();
-    const QCborMap map = value.toMap();
+    QCborMap map = value.toMap();
     const QCborMap header = map.value(QStringLiteral("ipr")).toMap();
     const QCborMap identity = header.value(QStringLiteral("photo")).toMap();
-    const qint64 format = header.value(QStringLiteral("format")).toInteger(-1);
-    if (format < 1 || identity.value(QStringLiteral("size")).toInteger(-2) != photo.size ||
-        identity.value(QStringLiteral("modified")).toInteger(-2) != photo.modified)
+    format = header.value(QStringLiteral("format")).toInteger(-1);
+    if (format < 1 || !belongsTo(photo, identity.value(QStringLiteral("size")).toInteger(-2),
+                                 identity.value(QStringLiteral("modified")).toInteger(-2)))
         return std::nullopt;
+    return map;
+}
+
+std::optional<Document> readCbor(const QByteArray &bytes, const Identity &photo)
+{
+    qint64 format = -1;
+    const std::optional<QCborMap> sections = cborSections(bytes, photo, format);
+    if (!sections)
+        return std::nullopt;
+    const QCborMap &map = *sections;
     Document document;
     document.format = format > FormatVersion ? Format::Newer
         : format < FormatVersion ? Format::Older : Format::Current;
@@ -57,8 +104,8 @@ std::optional<Document> readCbor(const QByteArray &bytes, const Identity &photo)
     RecipeCodec::decodeRaw(map.value(QStringLiteral("raw")).toMap(), document.raw);
     // The history is secondary: a damaged one is dropped, the recipe still opens.
     const QCborValue history = map.value(QStringLiteral("history"));
-    if (history.isByteArray()) {
-        const QCborValue steps = QCborValue::fromCbor(qUncompress(history.toByteArray()));
+    if (const QByteArray packed = history.toByteArray(); !packed.isEmpty() && unpackedSize(packed) <= LargestHistory) {
+        const QCborValue steps = QCborValue::fromCbor(qUncompress(packed));
         if (auto restored = EditHistory::fromCbor(steps.toMap()))
             document.history = std::move(*restored);
     }
@@ -83,8 +130,7 @@ std::optional<Document> readBinary(const QByteArray &bytes, const Identity &phot
     qint64 sourceSize = -1;
     qint64 sourceModified = -1;
     stream >> magic >> version >> sourceSize >> sourceModified;
-    if (magic != BinaryMagic || version < 1 || version > 9 || sourceSize != photo.size ||
-        sourceModified != photo.modified)
+    if (magic != BinaryMagic || version < 1 || version > 9 || !belongsTo(photo, sourceSize, sourceModified))
         return std::nullopt;
 
     Document document;
@@ -116,7 +162,10 @@ std::optional<Document> readBinary(const QByteArray &bytes, const Identity &phot
     for (size_t index = 0; index < 3; ++index) {   // the zones; the global wheel follows in v8
         readInt(stream, loaded.gradingHue[index]); readInt(stream, loaded.gradingSaturation[index]);
     }
-    stream >> loaded.automaticWhiteBalance;
+    // The former decode-time automatic white balance (removed on 29 December 2026): such a photo
+    // opens again with the camera's white balance, which the Auto button can now adjust.
+    bool formerAutomaticWhiteBalance = false;
+    stream >> formerAutomaticWhiteBalance;
     for (QVector<ToneCurve::Point> &curve : loaded.toneCurves) {
         qint32 count = 0;
         stream >> count;
@@ -165,6 +214,7 @@ std::optional<Document> readBinary(const QByteArray &bytes, const Identity &phot
     if (stream.status() != QDataStream::Ok || !RecipeCodec::bound(loaded))
         return std::nullopt;
     metadata.rating = std::clamp(metadata.rating, 0, 5);
+    metadata.colorLabel = ColorLabel::normalized(metadata.colorLabel);
     return document;
 }
 
@@ -176,12 +226,17 @@ std::optional<QByteArray> readSidecarBytes(const QString &sidecar)
     return file.readAll();
 }
 
-std::optional<Document> parse(const QByteArray &bytes, const Identity &photo)
+bool isBinary(const QByteArray &bytes)
 {
     QDataStream magic(bytes);
     quint32 first = 0;
     magic >> first;
-    return first == BinaryMagic ? readBinary(bytes, photo) : readCbor(bytes, photo);
+    return first == BinaryMagic;
+}
+
+std::optional<Document> parse(const QByteArray &bytes, const Identity &photo)
+{
+    return isBinary(bytes) ? readBinary(bytes, photo) : readCbor(bytes, photo);
 }
 }
 
@@ -199,6 +254,28 @@ std::optional<Document> read(const QString &fileName)
     if (!bytes)
         return std::nullopt;
     return parse(*bytes, identityOf(sourceInfo));
+}
+
+std::optional<UserImageMetadata> readMetadata(const QString &fileName)
+{
+    const QFileInfo sourceInfo(fileName);
+    if (!sourceInfo.exists())
+        return std::nullopt;
+    const std::optional<QByteArray> bytes = readSidecarBytes(path(fileName));
+    if (!bytes)
+        return std::nullopt;
+    const Identity photo = identityOf(sourceInfo);
+    if (isBinary(*bytes)) {
+        std::optional<Document> document = readBinary(*bytes, photo);
+        return document ? std::optional(document->metadata) : std::nullopt;
+    }
+    qint64 format = -1;
+    const std::optional<QCborMap> sections = cborSections(*bytes, photo, format);
+    if (!sections)
+        return std::nullopt;
+    UserImageMetadata metadata;
+    RecipeCodec::decodeMetadata(sections->value(QStringLiteral("metadata")).toMap(), metadata);
+    return metadata;
 }
 
 bool write(const QString &fileName, const Document &document)
@@ -226,10 +303,12 @@ bool write(const QString &fileName, const Document &document)
     if (!document.history.isEmpty())
         map.insert(QStringLiteral("history"),
                    qCompress(QCborValue(document.history.toCbor()).toCbor()));
+    const QByteArray bytes = QCborValue(QCborKnownTags::Signature, map).toCbor();
+    if (bytes.size() > MaxBytes)
+        return false;
     QSaveFile file(path(fileName));
     if (!file.open(QIODevice::WriteOnly))
         return false;
-    const QByteArray bytes = QCborValue(QCborKnownTags::Signature, map).toCbor();
     return file.write(bytes) == bytes.size() && file.commit();
 }
 }

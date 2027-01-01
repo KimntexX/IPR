@@ -59,6 +59,35 @@ class AssetTests(unittest.TestCase):
             self.assertFalse((root/'outside.txt').exists())
             self.assertFalse((root/'payload').exists())
 
+    def test_segmentation_graphs_are_fetched_under_the_names_cmake_reads(self):
+        data = {'model_id': 'sam', 'encoder_url': 'https://example.test/e', 'encoder_sha256': 'a'*64,
+                'decoder_url': 'https://example.test/d', 'decoder_sha256': 'b'*64}
+        with tempfile.TemporaryDirectory() as folder, patch.object(assets, 'fetch') as fetch:
+            assets.fetch_segmentation(data, folder)
+        self.assertEqual([(call.args[0]['url'], call.args[0]['sha256'], call.args[1].name) for call in fetch.call_args_list],
+                         [('https://example.test/e', 'a'*64, 'encoder.onnx'), ('https://example.test/d', 'b'*64, 'decoder.onnx')])
+
+    def test_a_segmentation_manifest_without_urls_is_refused(self):
+        with tempfile.TemporaryDirectory() as folder, self.assertRaises(ValueError):
+            assets.fetch_segmentation({'encoder_url': None, 'encoder_sha256': 'a'*64}, folder)
+
+    def test_shipped_manifests_pin_https_assets(self):
+        for kind in ('model', 'segmentation'):
+            data = assets.load(kind)
+            items = [data] if kind == 'model' else [
+                {'url': data[part + '_url'], 'sha256': data[part + '_sha256']} for part in ('encoder', 'decoder')]
+            for item in items:
+                with self.subTest(kind=kind, url=item['url']):
+                    assets.validate_source(item)
+
+    def test_prepare_fetches_runtime_and_both_models(self):
+        with tempfile.TemporaryDirectory() as folder, patch.object(assets, 'fetch_runtime') as runtime,              patch.object(assets, 'fetch') as model, patch.object(assets, 'fetch_segmentation') as segmentation:
+            paths = assets.prepare(folder)
+        runtime.assert_called_once()
+        self.assertEqual(model.call_args.args[1], paths['model'])
+        self.assertEqual(segmentation.call_args.args[1], paths['segmentation'])
+        self.assertEqual(paths['sdk'], Path(folder) / 'sdk')
+
 
 if __name__ == '__main__':
     unittest.main()

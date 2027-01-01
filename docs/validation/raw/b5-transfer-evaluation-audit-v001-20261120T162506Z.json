@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-11-20T16:25:06.637123+00:00",
+  "result_sha256": "26516e8e69500339bcf0f145adf5e93450162ecfce503b056b76b619fe7c2605",
+  "checkpoint_train_replay": [
+    {
+      "seed": 1729,
+      "object_id": "33536226166543998debc049940b32a2",
+      "intersection": 16120,
+      "union": 16273,
+      "expected_iou": 0.990597922939839,
+      "exactly_reproduced": true
+    },
+    {
+      "seed": 1729,
+      "object_id": "028bffd6c10b48af98a61693dd07decf",
+      "intersection": 23232,
+      "union": 23533,
+      "expected_iou": 0.9872094505587898,
+      "exactly_reproduced": true
+    },
+    {
+      "seed": 2718,
+      "object_id": "33536226166543998debc049940b32a2",
+      "intersection": 16057,
+      "union": 16334,
+      "expected_iou": 0.9830415085098567,
+      "exactly_reproduced": true
+    },
+    {
+      "seed": 2718,
+      "object_id": "028bffd6c10b48af98a61693dd07decf",
+      "intersection": 23038,
+      "union": 23520,
+      "expected_iou": 0.9795068027210885,
+      "exactly_reproduced": true
+    }
+  ],
+  "projected_prompt_collisions": [
+    {
+      "object_id": "2f4802a1aadafed346e0ba7dda6a7826",
+      "labels": [
+        1
+      ],
+      "proxy_prompt_labels": [
+        128
+      ]
+    }
+  ],
+  "group_aggregation": {
+    "cnn_1729": {
+      "per_group_photo_macro_iou": {
+        "Canon EOS 60D|2025-01-26": 0.19598338882570857,
+        "Canon EOS 60D|2025-12-25": 0.16871348806060402,
+        "Canon EOS 60D|2026-01-20": 0.1374024155228626,
+        "Canon EOS 60D|2026-04-26": 0.18249664251168085,
+        "Canon EOS R6 Mark III|2026-08-12": 0.045098600834845286,
+        "Canon EOS R7|2025-09-13": 0.054599208363744836
+      },
+      "group_macro_iou": 0.1307156240199077
+    },
+    "cnn_2718": {
+      "per_group_photo_macro_iou": {
+        "Canon EOS 60D|2025-01-26": 0.2942994842545832,
+        "Canon EOS 60D|2025-12-25": 0.13534099783187956,
+        "Canon EOS 60D|2026-01-20": 0.11983218971037962,
+        "Canon EOS 60D|2026-04-26": 0.15876465372456694,
+        "Canon EOS R6 Mark III|2026-08-12": 0.086159471630023,
+        "Canon EOS R7|2025-09-13": 0.07349340725700673
+      },
+      "group_macro_iou": 0.1446483674014065
+    },
+    "color": {
+      "per_group_photo_macro_iou": {
+        "Canon EOS 60D|2025-01-26": 0.20741538188043557,
+        "Canon EOS 60D|2025-12-25": 0.3189098988477924,
+        "Canon EOS 60D|2026-01-20": 0.512244304304123,
+        "Canon EOS 60D|2026-04-26": 0.20437696559948462,
+        "Canon EOS R6 Mark III|2026-08-12": 0.5182853416778388,
+        "Canon EOS R7|2025-09-13": 0.23814793938664192
+      },
+      "group_macro_iou": 0.33322997194938603
+    },
+    "combined": {
+      "per_group_photo_macro_iou": {
+        "Canon EOS 60D|2025-01-26": 0.2674653424639467,
+        "Canon EOS 60D|2025-12-25": 0.27436920707888296,
+        "Canon EOS 60D|2026-01-20": 0.5122557045414755,
+        "Canon EOS 60D|2026-04-26": 0.16839719663685063,
+        "Canon EOS R6 Mark III|2026-08-12": 0.518940559125564,
+        "Canon EOS R7|2025-09-13": 0.11937168916014236
+      },
+      "group_macro_iou": 0.31013328316781036
+    },
+    "luminance": {
+      "per_group_photo_macro_iou": {
+        "Canon EOS 60D|2025-01-26": 0.26735543696671543,
+        "Canon EOS 60D|2025-12-25": 0.28301193052365553,
+        "Canon EOS 60D|2026-01-20": 0.5000065683861473,
+        "Canon EOS 60D|2026-04-26": 0.22050392598541363,
+        "Canon EOS R6 Mark III|2026-08-12": 0.5188925296069692,
+        "Canon EOS R7|2025-09-13": 0.11951243539334735
+      },
+      "group_macro_iou": 0.31821380447704145
+    },
+    "sam21_tiny": {
+      "per_group_photo_macro_iou": {
+        "Canon EOS 60D|2025-01-26": 0.7134204821761123,
+        "Canon EOS 60D|2025-12-25": 0.4243171004770182,
+        "Canon EOS 60D|2026-01-20": 0.5762744130333323,
+        "Canon EOS 60D|2026-04-26": 0.6387196199773073,
+        "Canon EOS R6 Mark III|2026-08-12": 0.8606936484362946,
+        "Canon EOS R7|2025-09-13": 0.3517342614858634
+      },
+      "group_macro_iou": 0.5941932542643213
+    }
+  },
+  "reference_files_verified": true,
+  "training_started": false,
+  "reserved_test_opened": false,
+  "tests": {
+    "new_evaluation_contracts": 3,
+    "existing_click_bench_contracts": 13,
+    "passed": true
+  },
+  "verdict": "Both frozen CNN seeds fail transfer on the reviewed validation scenes; loading sanity replays exactly. No production qualification."
+}

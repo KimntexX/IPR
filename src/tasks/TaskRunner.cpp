@@ -1,11 +1,48 @@
 #include "TaskRunner.h"
 
 #include <QDebug>
+#include <QLoggingCategory>
 #include <QMutexLocker>
 
 #include <algorithm>
 
 namespace Tasks {
+
+namespace {
+
+Q_LOGGING_CATEGORY(taskLog, "ipr.tasks", QtInfoMsg)
+
+// A task that runs at least this long is logged even on a short channel.
+constexpr qint64 LongTaskMs = 2000;
+
+// The channels of the long tasks, logged at start and end whatever their length.
+bool isLongChannel(const QString &channel)
+{
+    static const QStringList channels{
+        QStringLiteral("load"), QStringLiteral("export"), QStringLiteral("stack"), QStringLiteral("stackExport"),
+        QStringLiteral("batchApply"), QStringLiteral("batchExport"), QStringLiteral("batchSignature"),
+        QStringLiteral("carouselExport"), QStringLiteral("cameraDetail"), QStringLiteral("object-analysis")};
+    return channels.contains(channel);
+}
+
+} // namespace
+
+void logStarted(const QString &channel)
+{
+    if (isLongChannel(channel))
+        qCInfo(taskLog).noquote() << "task" << channel << "started";
+}
+
+void logEnded(const QString &channel, const char *outcome, qint64 elapsedMs, const QString &reason)
+{
+    const bool failed = !reason.isEmpty();
+    if (!failed && !isLongChannel(channel) && elapsedMs < LongTaskMs)
+        return;
+    if (failed)
+        qCWarning(taskLog).noquote() << "task" << channel << outcome << "after" << elapsedMs << "ms:" << reason;
+    else
+        qCInfo(taskLog).noquote() << "task" << channel << outcome << "after" << elapsedMs << "ms";
+}
 
 TaskRunner::TaskRunner(int maxThreads, int shutdownMs, QObject *parent)
     : QObject(parent), m_pool(std::make_unique<QThreadPool>()), m_shutdownMs(shutdownMs)

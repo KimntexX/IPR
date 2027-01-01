@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "data_version": "v001",
+  "created_utc": "2026-11-16T11:07:43.868201+00:00",
+  "reference_manifest": "build-patch_detection/received-human-manifest-v001.json",
+  "reference_manifest_sha256": "30173fdfb83d314b8ab02acff0d259169f0656556372df02c81682bf3593a615",
+  "visual_extra_clicks": {
+    "028bffd6c10b48af98a61693dd07decf": [
+      {
+        "point": [
+          0.79,
+          0.4
+        ],
+        "label": 1,
+        "visual_meaning": "face of the intended person"
+      },
+      {
+        "point": [
+          0.81,
+          0.91
+        ],
+        "label": 1,
+        "visual_meaning": "jeans of the intended person"
+      },
+      {
+        "point": [
+          0.63,
+          0.65
+        ],
+        "label": 0,
+        "visual_meaning": "neighbouring person, excluded from target"
+      }
+    ]
+  },
+  "prompt_policy": "Extra clicks placed on the source photograph before new predictions. Existing manual annotation used only to reject contradictory click labels.",
+  "policies": [
+    "highest-predicted-score among multimask candidates",
+    "single-mask output"
+  ],
+  "diagnostics": [
+    "Per-candidate IoU and boundary metrics; truth-aware best candidate only as explicit upper bound"
+  ],
+  "controls": "Keep six other development objects at their original one-click prompts",
+  "resource_budget": {
+    "device": "CPU",
+    "threads": 8,
+    "max_side": 1024,
+    "minimum_available_gib": 3
+  },
+  "decision_limits": "No weights or thresholds tuned, no new universal interaction policy accepted from seven objects"
+}

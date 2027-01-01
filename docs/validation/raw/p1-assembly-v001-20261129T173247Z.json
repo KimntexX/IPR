@@ -1,0 +1,1394 @@
+{
+  "campaign_id": "p1-assembly-v001-20261129T173247Z",
+  "schema_version": 1,
+  "data_version": 1,
+  "measured_at_utc": "2026-11-29T17:32:47.582235+00:00",
+  "candidate_commit": "1213ade",
+  "reference_commit": "67b0ac4",
+  "analyzer_version": 1,
+  "protocol_version": 1,
+  "analyzer": "iprStackAudit and iprPanoramaAudit",
+  "protocol": "P1 paired assembly",
+  "configuration": {
+    "stack_flags": [
+      "--quick",
+      "--no-local",
+      "--no-turbulence"
+    ],
+    "panorama": "automatic projection, horizontal 60D sequence",
+    "environment": "WSL GCC 13.3 Qt 6.8.3 LibRaw 0.21.2 OpenCV 4.6.0 reference"
+  },
+  "exclusions": [
+    {
+      "camera": "EOS R6 Mark III",
+      "case": "full-frame vertical panorama",
+      "reason": "No qualified vertical panorama scene identified for this run"
+    }
+  ],
+  "results": {
+    "stack60": {
+      "reference": {
+        "area_kept": 0.9933729299354574,
+        "band_rows": 2150,
+        "campaign_id": "b7-stack-audit-v001-20261129T172711Z",
+        "candidate_dirty": false,
+        "candidate_revision": "",
+        "common_area": [
+          7,
+          5,
+          5190,
+          3449
+        ],
+        "data_version": 1,
+        "detail": {},
+        "dng_round_trip": {
+          "bytes": 107404546,
+          "decoder": "ipr-camera-dng",
+          "error": "",
+          "render_mean_difference": 1.3128107683003168e-05,
+          "render_worst_difference": 0.000138014554977417,
+          "reopened": true,
+          "seconds_read": 3.316,
+          "seconds_write": 2.741,
+          "written": true
+        },
+        "frame_size": [
+          5202,
+          3464
+        ],
+        "frames": [
+          {
+            "blocks": 183,
+            "exclusion": "",
+            "gains_rgb": [
+              1.009185552597046,
+              1.0084322690963745,
+              1.0082603693008423
+            ],
+            "inliers": 123,
+            "local_blocks": 0,
+            "local_largest_px": 0,
+            "model": "homography",
+            "reference": false,
+            "reference_to_frame": [
+              1.000338048941675,
+              -0.00012682978219424,
+              -2.1608002571671774,
+              0.00020605299719226328,
+              1.0001696966628661,
+              5.134406545598589,
+              2.408087800954318e-08,
+              5.953073100610218e-08,
+              1
+            ],
+            "residual_px": 0.5649116059196194,
+            "source": "IMG_9429.CR2",
+            "support": 0.9223441108545035,
+            "used": true
+          },
+          {
+            "blocks": 179,
+            "exclusion": "",
+            "gains_rgb": [
+              0.9987531304359436,
+              0.9988901019096375,
+              0.9988099336624146
+            ],
+            "inliers": 116,
+            "local_blocks": 0,
+            "local_largest_px": 0,
+            "model": "homography",
+            "reference": false,
+            "reference_to_frame": [
+              1.0002914167956947,
+              0.00010422863543228205,
+              -1.6154381071935058,
+              7.891331087555872e-05,
+              1.000099345448842,
+              1.8867525999447843,
+              5.036990961190196e-08,
+              4.5351543241762345e-09,
+              1
+            ],
+            "residual_px": 0.5594622683969884,
+            "source": "IMG_9430.CR2",
+            "support": 0.7378752886836027,
+            "used": true
+          },
+          {
+            "blocks": 0,
+            "exclusion": "",
+            "gains_rgb": [
+              1,
+              1,
+              1
+            ],
+            "inliers": 0,
+            "local_blocks": 0,
+            "local_largest_px": 0,
+            "model": "homography",
+            "reference": true,
+            "reference_to_frame": [
+              1,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "residual_px": 0,
+            "source": "IMG_9431.CR2",
+            "support": 0,
+            "used": true
+          },
+          {
+            "blocks": 184,
+            "exclusion": "",
+            "gains_rgb": [
+              1.0149222612380981,
+              1.0138694047927856,
+              1.0136312246322632
+            ],
+            "inliers": 141,
+            "local_blocks": 0,
+            "local_largest_px": 0,
+            "model": "homography",
+            "reference": false,
+            "reference_to_frame": [
+              0.9998511919916169,
+              -0.00015949447007510445,
+              0.5881665728305713,
+              -6.57082469271306e-05,
+              0.999915430270023,
+              -0.6565454291372318,
+              -1.3024640733879565e-08,
+              -4.59567460579621e-08,
+              1
+            ],
+            "residual_px": 0.5188565103505581,
+            "source": "IMG_9432.CR2",
+            "support": 0.8608545034642032,
+            "used": true
+          }
+        ],
+        "group": "b7-stacking",
+        "growth": [],
+        "ideal_ratio_whole": 0.5,
+        "limitations": "One hand-held indoor scene; no moving subject planted; a noise ratio below the ideal partly comes from the resampling, read with the transfer",
+        "local_refinement": false,
+        "measured_at_utc": "2026-11-29T17:27:11Z",
+        "method": "Signed camera RGB after lens corrections; noise as the high-pass deviation on the 10 % flattest tiles of the merged image, against the reference; detail transfer T=<A conj B>/<A conj R> between two independent half-stacks A, B and the reference R on the 10 % most textured tiles",
+        "noise_whole": {
+          "ratio_rgb": [
+            0.5078690909178442,
+            0.5057269198934777,
+            0.5056082294634938
+          ],
+          "reference_sigma_rgb": [
+            0.021521908091385034,
+            0.018967450920819057,
+            0.01974925028178883
+          ],
+          "tiles": 104
+        },
+        "peak_memory_gb_after_stack": -1,
+        "rejected_share": 0,
+        "schema_version": 1,
+        "scratch_gb": 0.864946944,
+        "seconds_decode_each": [
+          4.501,
+          2.353,
+          2.354,
+          2.471
+        ],
+        "seconds_stack_from_decoded": 20.592,
+        "series": "stack60",
+        "sources_intact": true,
+        "sources_sha256": [
+          "baa2535847c3e306b8c266a6a272f0c1c3b9348adbc6529f25872a938be944c3",
+          "3fed3628287b9cef9a52e903fbfdaaecc7da3d2b2c79fdcc67fe5295283abbd6",
+          "e3c1e7b0f9f908051c25dc5c858fbcf87ddccfda4d84b1e2fc31929f1ccb1f74",
+          "cda0206217dc37a136511eca8dacc1739fb12c3c905c1a2093b1cfef64694ed3"
+        ],
+        "turbulence": {
+          "applied": false,
+          "keep_share": 0.5,
+          "kept": 0,
+          "largest_px": 0,
+          "measured_blocks": 0,
+          "reason": "",
+          "sharpness": [],
+          "subject": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "views": 0
+        },
+        "units": {
+          "frequency": "cycles per pixel",
+          "noise": "ratio of standard deviations, stack over reference, white 1"
+        },
+        "used_frames": 4,
+        "commit": "67b0ac4"
+      },
+      "candidate": {
+        "area_kept": 0.9933729299354574,
+        "band_rows": 2150,
+        "campaign_id": "b7-stack-audit-v001-20261129T173035Z",
+        "candidate_dirty": false,
+        "candidate_revision": "",
+        "common_area": [
+          7,
+          5,
+          5190,
+          3449
+        ],
+        "data_version": 1,
+        "detail": {},
+        "dng_round_trip": {
+          "bytes": 62267538,
+          "decoder": "ipr-camera-dng",
+          "error": "",
+          "render_mean_difference": 5.590945573809138e-05,
+          "render_worst_difference": 0.0005050897598266602,
+          "reopened": true,
+          "seconds_read": 1.323,
+          "seconds_write": 3.532,
+          "written": true
+        },
+        "frame_size": [
+          5202,
+          3464
+        ],
+        "frames": [
+          {
+            "blocks": 184,
+            "exclusion": "",
+            "gains_rgb": [
+              1.0092023611068726,
+              1.008543848991394,
+              1.0083167552947998
+            ],
+            "inliers": 124,
+            "local_blocks": 0,
+            "local_largest_px": 0,
+            "model": "homography",
+            "reference": false,
+            "reference_to_frame": [
+              1.0002161065715978,
+              -0.00017252403059016375,
+              -1.9718551776655895,
+              0.00018649147881056035,
+              1.0000968236065595,
+              5.197755607419998,
+              5.134033128632839e-09,
+              4.9200297331731324e-08,
+              1
+            ],
+            "residual_px": 0.5694286704704371,
+            "source": "IMG_9429.CR2",
+            "support": 0.9223441108545035,
+            "used": true
+          },
+          {
+            "blocks": 179,
+            "exclusion": "",
+            "gains_rgb": [
+              0.9987908005714417,
+              0.9989234805107117,
+              0.9988089799880981
+            ],
+            "inliers": 116,
+            "local_blocks": 0,
+            "local_largest_px": 0,
+            "model": "homography",
+            "reference": false,
+            "reference_to_frame": [
+              1.0003104561025284,
+              8.170152642053041e-05,
+              -1.6235368806193393,
+              9.929768897708382e-05,
+              1.000115995785258,
+              1.8145957949927307,
+              5.482783736677451e-08,
+              -1.1590454415792973e-09,
+              1
+            ],
+            "residual_px": 0.5650799852126458,
+            "source": "IMG_9430.CR2",
+            "support": 0.7378752886836027,
+            "used": true
+          },
+          {
+            "blocks": 0,
+            "exclusion": "",
+            "gains_rgb": [
+              1,
+              1,
+              1
+            ],
+            "inliers": 0,
+            "local_blocks": 0,
+            "local_largest_px": 0,
+            "model": "homography",
+            "reference": true,
+            "reference_to_frame": [
+              1,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "residual_px": 0,
+            "source": "IMG_9431.CR2",
+            "support": 0,
+            "used": true
+          },
+          {
+            "blocks": 183,
+            "exclusion": "",
+            "gains_rgb": [
+              1.014779806137085,
+              1.013869285583496,
+              1.013603687286377
+            ],
+            "inliers": 141,
+            "local_blocks": 0,
+            "local_largest_px": 0,
+            "model": "homography",
+            "reference": false,
+            "reference_to_frame": [
+              0.9999293790917227,
+              -0.0001376957774695205,
+              0.43887916972777885,
+              -4.108157467572462e-05,
+              0.9999599656705329,
+              -0.7417053192856555,
+              -2.7622547914640887e-09,
+              -4.2013748162712204e-08,
+              1
+            ],
+            "residual_px": 0.5279523824125038,
+            "source": "IMG_9432.CR2",
+            "support": 0.8608545034642032,
+            "used": true
+          }
+        ],
+        "group": "b7-stacking",
+        "growth": [],
+        "ideal_ratio_whole": 0.5,
+        "limitations": "One hand-held indoor scene; no moving subject planted; a noise ratio below the ideal partly comes from the resampling, read with the transfer",
+        "local_refinement": false,
+        "measured_at_utc": "2026-11-29T17:30:35Z",
+        "method": "Signed camera RGB after lens corrections; noise as the high-pass deviation on the 10 % flattest tiles of the merged image, against the reference; detail transfer T=<A conj B>/<A conj R> between two independent half-stacks A, B and the reference R on the 10 % most textured tiles",
+        "noise_whole": {
+          "ratio_rgb": [
+            0.5084347244237383,
+            0.5063937132311642,
+            0.5062633766769556
+          ],
+          "reference_sigma_rgb": [
+            0.01984781008230583,
+            0.017379678185901134,
+            0.01820313292220828
+          ],
+          "tiles": 104
+        },
+        "peak_memory_gb_after_stack": -1,
+        "rejected_share": 0,
+        "schema_version": 1,
+        "scratch_gb": 0.864946944,
+        "seconds_decode_each": [
+          3.218,
+          1.999,
+          2.084,
+          2.047
+        ],
+        "seconds_stack_from_decoded": 12.102,
+        "series": "stack60",
+        "sources_intact": true,
+        "sources_sha256": [
+          "baa2535847c3e306b8c266a6a272f0c1c3b9348adbc6529f25872a938be944c3",
+          "3fed3628287b9cef9a52e903fbfdaaecc7da3d2b2c79fdcc67fe5295283abbd6",
+          "e3c1e7b0f9f908051c25dc5c858fbcf87ddccfda4d84b1e2fc31929f1ccb1f74",
+          "cda0206217dc37a136511eca8dacc1739fb12c3c905c1a2093b1cfef64694ed3"
+        ],
+        "turbulence": {
+          "applied": false,
+          "keep_share": 0.5,
+          "kept": 0,
+          "largest_px": 0,
+          "measured_blocks": 0,
+          "reason": "",
+          "sharpness": [],
+          "subject": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "views": 0
+        },
+        "units": {
+          "frequency": "cycles per pixel",
+          "noise": "ratio of standard deviations, stack over reference, white 1"
+        },
+        "used_frames": 4,
+        "commit": "1213ade"
+      }
+    },
+    "stackr6": {
+      "reference": {
+        "area_kept": 0.9858234420241292,
+        "band_rows": 1607,
+        "campaign_id": "b7-stack-audit-v001-20261129T172948Z",
+        "candidate_dirty": false,
+        "candidate_revision": "",
+        "common_area": [
+          13,
+          14,
+          4603,
+          6914
+        ],
+        "data_version": 1,
+        "detail": {},
+        "dng_round_trip": {
+          "bytes": 190955262,
+          "decoder": "ipr-camera-dng",
+          "error": "",
+          "render_mean_difference": 1.3295627154306885e-05,
+          "render_worst_difference": 6.996095180511475e-05,
+          "reopened": true,
+          "seconds_read": 2.039,
+          "seconds_write": 1.043,
+          "written": true
+        },
+        "frame_size": [
+          4639,
+          6959
+        ],
+        "frames": [
+          {
+            "blocks": 99,
+            "exclusion": "",
+            "gains_rgb": [
+              0.9934603571891785,
+              0.9938026070594788,
+              0.9944812655448914
+            ],
+            "inliers": 87,
+            "local_blocks": 0,
+            "local_largest_px": 0,
+            "model": "homography",
+            "reference": false,
+            "reference_to_frame": [
+              0.9959344838822305,
+              -0.006177462731918153,
+              33.87623184685538,
+              0.006108145527642634,
+              0.9959134858830108,
+              7.1252243209217125,
+              -5.6132483650947865e-08,
+              7.243509770405447e-08,
+              1
+            ],
+            "residual_px": 0.5596643343539978,
+            "source": "6V1A9819.CR3",
+            "support": 0.737174881448484,
+            "used": true
+          },
+          {
+            "blocks": 102,
+            "exclusion": "",
+            "gains_rgb": [
+              0.9970163702964783,
+              0.9978567957878113,
+              0.9987436532974243
+            ],
+            "inliers": 84,
+            "local_blocks": 0,
+            "local_largest_px": 0,
+            "model": "homography",
+            "reference": false,
+            "reference_to_frame": [
+              0.9972986290021698,
+              -0.004365434176513083,
+              28.35375213886172,
+              0.003914563476878336,
+              0.9983108516323358,
+              0.6633877839887532,
+              -1.438545107841112e-07,
+              1.240141373972554e-07,
+              1
+            ],
+            "residual_px": 0.47258126972948383,
+            "source": "6V1A9820.CR3",
+            "support": 0.61431240120707,
+            "used": true
+          },
+          {
+            "blocks": 101,
+            "exclusion": "",
+            "gains_rgb": [
+              0.9997405409812927,
+              1.0001140832901,
+              1.0010634660720825
+            ],
+            "inliers": 91,
+            "local_blocks": 0,
+            "local_largest_px": 0,
+            "model": "homography",
+            "reference": false,
+            "reference_to_frame": [
+              1.0003020711328798,
+              -0.001483377395317196,
+              7.624246264381201,
+              0.0024976807529159765,
+              1.0007592898212205,
+              -9.532089946919083,
+              5.3270660509275157e-08,
+              1.5729609792651358e-07,
+              1
+            ],
+            "residual_px": 0.48961436398374814,
+            "source": "6V1A9821.CR3",
+            "support": 0.9009915217703693,
+            "used": true
+          },
+          {
+            "blocks": 0,
+            "exclusion": "",
+            "gains_rgb": [
+              1,
+              1,
+              1
+            ],
+            "inliers": 0,
+            "local_blocks": 0,
+            "local_largest_px": 0,
+            "model": "homography",
+            "reference": true,
+            "reference_to_frame": [
+              1,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "residual_px": 0,
+            "source": "6V1A9822.CR3",
+            "support": 0,
+            "used": true
+          },
+          {
+            "blocks": 96,
+            "exclusion": "",
+            "gains_rgb": [
+              1.0006622076034546,
+              1.0006908178329468,
+              1.0001980066299438
+            ],
+            "inliers": 85,
+            "local_blocks": 0,
+            "local_largest_px": 0,
+            "model": "homography",
+            "reference": false,
+            "reference_to_frame": [
+              0.9986557169237918,
+              -0.0005063285018593968,
+              -2.1248486681070875,
+              -0.0006415948840478721,
+              0.9967367454846953,
+              20.9076485144165,
+              2.5660426805214937e-08,
+              -4.09108093175756e-07,
+              1
+            ],
+            "residual_px": 0.47037408897261535,
+            "source": "6V1A9823.CR3",
+            "support": 0.9009915217703693,
+            "used": true
+          },
+          {
+            "blocks": 94,
+            "exclusion": "",
+            "gains_rgb": [
+              1.0005738735198975,
+              1.0007305145263672,
+              1.0002224445343018
+            ],
+            "inliers": 85,
+            "local_blocks": 0,
+            "local_largest_px": 0,
+            "model": "homography",
+            "reference": false,
+            "reference_to_frame": [
+              0.998451558819437,
+              0.00019757965824776085,
+              -7.544835940050382,
+              -0.0013739361561576416,
+              0.9961432016196758,
+              29.483674366305674,
+              9.455821165660932e-08,
+              -4.869019127362824e-07,
+              1
+            ],
+            "residual_px": 0.5305426121702204,
+            "source": "6V1A9824.CR3",
+            "support": 0.7781290415289553,
+            "used": true
+          }
+        ],
+        "group": "b7-stacking",
+        "growth": [],
+        "ideal_ratio_whole": 0.4082482904638631,
+        "limitations": "One hand-held indoor scene; no moving subject planted; a noise ratio below the ideal partly comes from the resampling, read with the transfer",
+        "local_refinement": false,
+        "measured_at_utc": "2026-11-29T17:29:48Z",
+        "method": "Signed camera RGB after lens corrections; noise as the high-pass deviation on the 10 % flattest tiles of the merged image, against the reference; detail transfer T=<A conj B>/<A conj R> between two independent half-stacks A, B and the reference R on the 10 % most textured tiles",
+        "noise_whole": {
+          "ratio_rgb": [
+            0.4176081156488954,
+            0.4162312793489836,
+            0.41305736006989957
+          ],
+          "reference_sigma_rgb": [
+            0.005680880841247997,
+            0.0045937493223537984,
+            0.0046463721633444605
+          ],
+          "tiles": 189
+        },
+        "peak_memory_gb_after_stack": -1,
+        "rejected_share": 0.02363007247081336,
+        "schema_version": 1,
+        "scratch_gb": 2.324361672,
+        "seconds_decode_each": [
+          5.965,
+          4.14,
+          3.669,
+          3.355,
+          3.579,
+          3.123
+        ],
+        "seconds_stack_from_decoded": 52.802,
+        "series": "stackr6",
+        "sources_intact": true,
+        "sources_sha256": [
+          "19aacd334fdb432572cb2c3425686098c7375c2ec540ecc45a39ae54eb2f8165",
+          "5ae412958614f0782133ab8bde605496e411ab7dcfb5d8fd62ea927681a965d3",
+          "1ce0b3885a317a6fdaaa8b40d4d399545f187080592c2ad78f81821865668bd2",
+          "299d0a9013836d3e2ea53c8d23856c02b4573011a7eb0a19992897e03b63f680",
+          "72a8c5475af764b5f2fe125234367e3a1c13f7e6efa2d3fd03b38d30f2809894",
+          "28899c86ad3850f4fa699a6001fcb7b68af4d6a3d4adbab7cfb2acac2c1120c4"
+        ],
+        "turbulence": {
+          "applied": false,
+          "keep_share": 0.5,
+          "kept": 0,
+          "largest_px": 0,
+          "measured_blocks": 0,
+          "reason": "",
+          "sharpness": [],
+          "subject": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "views": 0
+        },
+        "units": {
+          "frequency": "cycles per pixel",
+          "noise": "ratio of standard deviations, stack over reference, white 1"
+        },
+        "used_frames": 6,
+        "commit": "67b0ac4"
+      },
+      "candidate": {
+        "area_kept": 0.9853951024881639,
+        "band_rows": 1607,
+        "campaign_id": "b7-stack-audit-v001-20261129T173228Z",
+        "candidate_dirty": false,
+        "candidate_revision": "",
+        "common_area": [
+          14,
+          14,
+          4601,
+          6914
+        ],
+        "data_version": 1,
+        "detail": {},
+        "dng_round_trip": {
+          "bytes": 123166064,
+          "decoder": "ipr-camera-dng",
+          "error": "",
+          "render_mean_difference": 2.1462293906933403e-05,
+          "render_worst_difference": 0.0002949535846710205,
+          "reopened": true,
+          "seconds_read": 2.532,
+          "seconds_write": 7.415,
+          "written": true
+        },
+        "frame_size": [
+          4639,
+          6959
+        ],
+        "frames": [
+          {
+            "blocks": 94,
+            "exclusion": "",
+            "gains_rgb": [
+              0.993272602558136,
+              0.9935711622238159,
+              0.9944445490837097
+            ],
+            "inliers": 79,
+            "local_blocks": 0,
+            "local_largest_px": 0,
+            "model": "homography",
+            "reference": false,
+            "reference_to_frame": [
+              0.9964834505937564,
+              -0.006179479643629988,
+              33.70005903878569,
+              0.006548593159865357,
+              0.9965842139646021,
+              4.6387071679969525,
+              2.48306393325574e-08,
+              1.0996311097000034e-07,
+              1
+            ],
+            "residual_px": 0.5478907992596495,
+            "source": "6V1A9819.CR3",
+            "support": 0.9009915217703693,
+            "used": true
+          },
+          {
+            "blocks": 96,
+            "exclusion": "",
+            "gains_rgb": [
+              0.9969320297241211,
+              0.9977163672447205,
+              0.9987600445747375
+            ],
+            "inliers": 80,
+            "local_blocks": 0,
+            "local_largest_px": 0,
+            "model": "homography",
+            "reference": false,
+            "reference_to_frame": [
+              0.9986735558853258,
+              -0.0038791183596125008,
+              24.909261796529513,
+              0.004464025773188652,
+              1.0001086987633576,
+              -4.757631497688716,
+              -4.916645610954958e-08,
+              2.69502219957871e-07,
+              0.9999999999999999
+            ],
+            "residual_px": 0.5176250693668999,
+            "source": "6V1A9820.CR3",
+            "support": 0.9009915217703693,
+            "used": true
+          },
+          {
+            "blocks": 95,
+            "exclusion": "",
+            "gains_rgb": [
+              0.9999145269393921,
+              1.0000429153442383,
+              1.0009431838989258
+            ],
+            "inliers": 91,
+            "local_blocks": 0,
+            "local_largest_px": 0,
+            "model": "homography",
+            "reference": false,
+            "reference_to_frame": [
+              1.0001892541093345,
+              -0.0015634057617438738,
+              8.012276851749553,
+              0.002563887038970052,
+              1.0005528669035184,
+              -9.343269529660846,
+              6.087593665097755e-08,
+              1.2992937495922956e-07,
+              1
+            ],
+            "residual_px": 0.5114336547525146,
+            "source": "6V1A9821.CR3",
+            "support": 0.9009915217703693,
+            "used": true
+          },
+          {
+            "blocks": 0,
+            "exclusion": "",
+            "gains_rgb": [
+              1,
+              1,
+              1
+            ],
+            "inliers": 0,
+            "local_blocks": 0,
+            "local_largest_px": 0,
+            "model": "homography",
+            "reference": true,
+            "reference_to_frame": [
+              1,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "residual_px": 0,
+            "source": "6V1A9822.CR3",
+            "support": 0,
+            "used": true
+          },
+          {
+            "blocks": 93,
+            "exclusion": "",
+            "gains_rgb": [
+              1.0004407167434692,
+              1.0005489587783813,
+              1.0003228187561035
+            ],
+            "inliers": 80,
+            "local_blocks": 0,
+            "local_largest_px": 0,
+            "model": "homography",
+            "reference": false,
+            "reference_to_frame": [
+              0.9994593247321045,
+              -0.00024338970361495956,
+              -3.8361365750353897,
+              -0.0002449124093797053,
+              0.9980301596106881,
+              16.536483995463186,
+              9.181314182814062e-08,
+              -3.186551726168438e-07,
+              0.9999999999999999
+            ],
+            "residual_px": 0.4736632215387363,
+            "source": "6V1A9823.CR3",
+            "support": 0.7781290415289553,
+            "used": true
+          },
+          {
+            "blocks": 94,
+            "exclusion": "",
+            "gains_rgb": [
+              1.0006871223449707,
+              1.0008774995803833,
+              1.0004298686981201
+            ],
+            "inliers": 84,
+            "local_blocks": 0,
+            "local_largest_px": 0,
+            "model": "homography",
+            "reference": false,
+            "reference_to_frame": [
+              0.9980950894931927,
+              -0.00026189364312152806,
+              -5.765064914171629,
+              -0.0002695878789441621,
+              0.9943301691173855,
+              32.509259957537495,
+              2.554250158423672e-07,
+              -6.922030311817861e-07,
+              1
+            ],
+            "residual_px": 0.5306490423435534,
+            "source": "6V1A9824.CR3",
+            "support": 0.9009915217703693,
+            "used": true
+          }
+        ],
+        "group": "b7-stacking",
+        "growth": [],
+        "ideal_ratio_whole": 0.4082482904638631,
+        "limitations": "One hand-held indoor scene; no moving subject planted; a noise ratio below the ideal partly comes from the resampling, read with the transfer",
+        "local_refinement": false,
+        "measured_at_utc": "2026-11-29T17:32:28Z",
+        "method": "Signed camera RGB after lens corrections; noise as the high-pass deviation on the 10 % flattest tiles of the merged image, against the reference; detail transfer T=<A conj B>/<A conj R> between two independent half-stacks A, B and the reference R on the 10 % most textured tiles",
+        "noise_whole": {
+          "ratio_rgb": [
+            0.415256442688729,
+            0.41443396963941204,
+            0.4124723621427748
+          ],
+          "reference_sigma_rgb": [
+            0.00571784545333936,
+            0.0046613207430009134,
+            0.004732531113926378
+          ],
+          "tiles": 189
+        },
+        "peak_memory_gb_after_stack": -1,
+        "rejected_share": 0.023625310463428622,
+        "schema_version": 1,
+        "scratch_gb": 2.324361672,
+        "seconds_decode_each": [
+          3.295,
+          2.197,
+          2.345,
+          2.301,
+          2.386,
+          2.324
+        ],
+        "seconds_stack_from_decoded": 38.996,
+        "series": "stackr6",
+        "sources_intact": true,
+        "sources_sha256": [
+          "19aacd334fdb432572cb2c3425686098c7375c2ec540ecc45a39ae54eb2f8165",
+          "5ae412958614f0782133ab8bde605496e411ab7dcfb5d8fd62ea927681a965d3",
+          "1ce0b3885a317a6fdaaa8b40d4d399545f187080592c2ad78f81821865668bd2",
+          "299d0a9013836d3e2ea53c8d23856c02b4573011a7eb0a19992897e03b63f680",
+          "72a8c5475af764b5f2fe125234367e3a1c13f7e6efa2d3fd03b38d30f2809894",
+          "28899c86ad3850f4fa699a6001fcb7b68af4d6a3d4adbab7cfb2acac2c1120c4"
+        ],
+        "turbulence": {
+          "applied": false,
+          "keep_share": 0.5,
+          "kept": 0,
+          "largest_px": 0,
+          "measured_blocks": 0,
+          "reason": "",
+          "sharpness": [],
+          "subject": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "views": 0
+        },
+        "units": {
+          "frequency": "cycles per pixel",
+          "noise": "ratio of standard deviations, stack over reference, white 1"
+        },
+        "used_frames": 6,
+        "commit": "1213ade"
+      }
+    },
+    "pano60": {
+      "reference": {
+        "band_rows": 2541,
+        "canvas_height": 4225,
+        "canvas_width": 18456,
+        "commit": "67b0ac4",
+        "covered_share": 0.844216684723727,
+        "created_utc": "2026-11-29T17:28:12Z",
+        "decode_seconds": 13.928,
+        "distortion": 0,
+        "edges": "crop",
+        "error": "",
+        "filled_share": 0,
+        "focal_mm": 70,
+        "focal_pixels": 16714.319993805693,
+        "frame_height": 3464,
+        "frame_width": 5202,
+        "frames": [
+          {
+            "exclusion": "",
+            "features": 4321,
+            "gain_b": 0.996974365502327,
+            "gain_g": 1.0035492307502305,
+            "gain_r": 1.0285594451176394,
+            "height": 4028,
+            "name": "_MG_7596.CR2",
+            "used": true,
+            "width": 5541,
+            "x": 12915,
+            "y": 197
+          },
+          {
+            "exclusion": "",
+            "features": 4511,
+            "gain_b": 0.9991453843692975,
+            "gain_g": 1.0031700376882386,
+            "gain_r": 1.0210859771334968,
+            "height": 3924,
+            "name": "_MG_7597.CR2",
+            "used": true,
+            "width": 5479,
+            "x": 11206,
+            "y": 77
+          },
+          {
+            "exclusion": "",
+            "features": 4548,
+            "gain_b": 0.9982247146358203,
+            "gain_g": 0.997629326353686,
+            "gain_r": 1.0015412750055965,
+            "height": 3764,
+            "name": "_MG_7598.CR2",
+            "used": true,
+            "width": 5383,
+            "x": 8857,
+            "y": 142
+          },
+          {
+            "exclusion": "",
+            "features": 4496,
+            "gain_b": 1.0010419384238556,
+            "gain_g": 1.0002382032316537,
+            "gain_r": 1.0023320508964835,
+            "height": 3724,
+            "name": "_MG_7599.CR2",
+            "used": true,
+            "width": 5357,
+            "x": 7757,
+            "y": 0
+          },
+          {
+            "exclusion": "",
+            "features": 4456,
+            "gain_b": 1.0033251657963544,
+            "gain_g": 1.0014846551272674,
+            "gain_r": 0.9889837832276308,
+            "height": 3566,
+            "name": "_MG_7600.CR2",
+            "used": true,
+            "width": 5253,
+            "x": 4079,
+            "y": 135
+          },
+          {
+            "exclusion": "",
+            "features": 4005,
+            "gain_b": 1.0013018661098985,
+            "gain_g": 0.9939620902375482,
+            "gain_r": 0.9590442624019747,
+            "height": 3924,
+            "name": "_MG_7601.CR2",
+            "used": true,
+            "width": 5480,
+            "x": 0,
+            "y": 247
+          }
+        ],
+        "free_lens": false,
+        "job_seconds": 8.52,
+        "kept_height": 3042,
+        "kept_width": 17719,
+        "kept_x": 338,
+        "kept_y": 598,
+        "label": "reference-pano60",
+        "layout": "horizontal",
+        "lens_geometry_applied": true,
+        "lens_profile": "Canon (SIGMA 70-200mm F2.8 DG OS HSM S018) - RAW",
+        "no_lens_profile": false,
+        "pairs": [
+          {
+            "a": "_MG_7596.CR2",
+            "b": "_MG_7597.CR2",
+            "points": 1819,
+            "residual_pixels": 2.466156271780191
+          },
+          {
+            "a": "_MG_7596.CR2",
+            "b": "_MG_7598.CR2",
+            "points": 695,
+            "residual_pixels": 1.5503920873073673
+          },
+          {
+            "a": "_MG_7597.CR2",
+            "b": "_MG_7598.CR2",
+            "points": 2278,
+            "residual_pixels": 1.6744316047848466
+          },
+          {
+            "a": "_MG_7597.CR2",
+            "b": "_MG_7599.CR2",
+            "points": 1246,
+            "residual_pixels": 1.1979477492136243
+          },
+          {
+            "a": "_MG_7598.CR2",
+            "b": "_MG_7599.CR2",
+            "points": 2503,
+            "residual_pixels": 1.2357161712944678
+          },
+          {
+            "a": "_MG_7598.CR2",
+            "b": "_MG_7600.CR2",
+            "points": 40,
+            "residual_pixels": 3.770543057382013
+          },
+          {
+            "a": "_MG_7599.CR2",
+            "b": "_MG_7600.CR2",
+            "points": 552,
+            "residual_pixels": 3.539078359298146
+          },
+          {
+            "a": "_MG_7600.CR2",
+            "b": "_MG_7601.CR2",
+            "points": 558,
+            "residual_pixels": 1.3166028024515588
+          }
+        ],
+        "peak_memory_gb": -1,
+        "projection": "cylindrical",
+        "render_seconds": 3.304,
+        "requested_projection": "automatic",
+        "residual_pixels": 1.8503623667756197,
+        "rows": 1,
+        "schema": "ipr-panorama-audit-v001",
+        "scratch_gb": 2.912872462,
+        "seam_cell_pixels": 13,
+        "sensor_width_mm": 22.3,
+        "sources": [
+          {
+            "name": "_MG_7596.CR2",
+            "sha256": "f923f63a95ade7df72312142d6ba72599f93f01a9e671396f9a4b9355c10ed9a"
+          },
+          {
+            "name": "_MG_7597.CR2",
+            "sha256": "9a566271402efa3c393c5fff4e893d7c69f219d96d6f5a15546b8460e9b89a35"
+          },
+          {
+            "name": "_MG_7598.CR2",
+            "sha256": "b0f99d125e86a67b5b0d90983ffc7834951a14e45ccb5eb07fb6e3d46db6f6fd"
+          },
+          {
+            "name": "_MG_7599.CR2",
+            "sha256": "fc43ef7336d2e9cedc5a8ac8a05e992589fbecb0f67ac89552c2f0b783cf8212"
+          },
+          {
+            "name": "_MG_7600.CR2",
+            "sha256": "e803554745de81520df561b7af0ab8555495bbae134fe72ac32a6fae77b2b271"
+          },
+          {
+            "name": "_MG_7601.CR2",
+            "sha256": "474372a59679323ec235c06d38221a06a57b0340a277dc450cc9ebadecab50fb"
+          }
+        ],
+        "span_across_degrees": 12.991257012090147,
+        "span_along_degrees": 61.86166892489874,
+        "success": true,
+        "used_frames": 6,
+        "worst_pair_pixels": 3.770543057382013
+      },
+      "candidate": {
+        "band_rows": 2541,
+        "canvas_height": 4226,
+        "canvas_width": 18458,
+        "commit": "1213ade",
+        "covered_share": 0.8419057288516374,
+        "created_utc": "2026-11-29T17:28:38Z",
+        "decode_seconds": 9.897,
+        "distortion": 0,
+        "edges": "crop",
+        "error": "",
+        "filled_share": 0,
+        "focal_mm": 70,
+        "focal_pixels": 16703.98899509021,
+        "frame_height": 3464,
+        "frame_width": 5202,
+        "frames": [
+          {
+            "exclusion": "",
+            "features": 4345,
+            "gain_b": 1.0067587836398726,
+            "gain_g": 1.0115299568655565,
+            "gain_r": 1.0269341113391623,
+            "height": 4030,
+            "name": "_MG_7596.CR2",
+            "used": true,
+            "width": 5542,
+            "x": 12916,
+            "y": 196
+          },
+          {
+            "exclusion": "",
+            "features": 4534,
+            "gain_b": 1.005026430486737,
+            "gain_g": 1.0075363144099796,
+            "gain_r": 1.0173531041015969,
+            "height": 3926,
+            "name": "_MG_7597.CR2",
+            "used": true,
+            "width": 5480,
+            "x": 11207,
+            "y": 77
+          },
+          {
+            "exclusion": "",
+            "features": 4584,
+            "gain_b": 0.9967275743214071,
+            "gain_g": 0.9954834928942371,
+            "gain_r": 1.0007855310498848,
+            "height": 3765,
+            "name": "_MG_7598.CR2",
+            "used": true,
+            "width": 5383,
+            "x": 8859,
+            "y": 143
+          },
+          {
+            "exclusion": "",
+            "features": 4526,
+            "gain_b": 1.0006436453236904,
+            "gain_g": 0.9996996169828403,
+            "gain_r": 1.0002585283144045,
+            "height": 3725,
+            "name": "_MG_7599.CR2",
+            "used": true,
+            "width": 5358,
+            "x": 7758,
+            "y": 0
+          },
+          {
+            "exclusion": "",
+            "features": 4430,
+            "gain_b": 1.0013907204227968,
+            "gain_g": 1.0004442300527427,
+            "gain_r": 0.9902368557368307,
+            "height": 3567,
+            "name": "_MG_7600.CR2",
+            "used": true,
+            "width": 5253,
+            "x": 4080,
+            "y": 135
+          },
+          {
+            "exclusion": "",
+            "features": 3936,
+            "gain_b": 0.989549701415925,
+            "gain_g": 0.9855168864148369,
+            "gain_r": 0.9655912873674802,
+            "height": 3924,
+            "name": "_MG_7601.CR2",
+            "used": true,
+            "width": 5480,
+            "x": 0,
+            "y": 247
+          }
+        ],
+        "free_lens": false,
+        "job_seconds": 10.745,
+        "kept_height": 3042,
+        "kept_width": 17732,
+        "kept_x": 338,
+        "kept_y": 598,
+        "label": "candidate-pano60",
+        "layout": "horizontal",
+        "lens_geometry_applied": true,
+        "lens_profile": "Canon (SIGMA 70-200mm F2.8 DG OS HSM S018) - RAW",
+        "no_lens_profile": false,
+        "pairs": [
+          {
+            "a": "_MG_7596.CR2",
+            "b": "_MG_7597.CR2",
+            "points": 1855,
+            "residual_pixels": 2.438673320204612
+          },
+          {
+            "a": "_MG_7596.CR2",
+            "b": "_MG_7598.CR2",
+            "points": 682,
+            "residual_pixels": 1.5327934935510967
+          },
+          {
+            "a": "_MG_7597.CR2",
+            "b": "_MG_7598.CR2",
+            "points": 2294,
+            "residual_pixels": 1.6221249321025804
+          },
+          {
+            "a": "_MG_7597.CR2",
+            "b": "_MG_7599.CR2",
+            "points": 1221,
+            "residual_pixels": 1.2045502086545874
+          },
+          {
+            "a": "_MG_7598.CR2",
+            "b": "_MG_7599.CR2",
+            "points": 2563,
+            "residual_pixels": 1.2160929682919506
+          },
+          {
+            "a": "_MG_7598.CR2",
+            "b": "_MG_7600.CR2",
+            "points": 35,
+            "residual_pixels": 3.877724258411806
+          },
+          {
+            "a": "_MG_7599.CR2",
+            "b": "_MG_7600.CR2",
+            "points": 537,
+            "residual_pixels": 3.583485228177277
+          },
+          {
+            "a": "_MG_7600.CR2",
+            "b": "_MG_7601.CR2",
+            "points": 518,
+            "residual_pixels": 1.3463557291082549
+          }
+        ],
+        "peak_memory_gb": -1,
+        "projection": "cylindrical",
+        "render_seconds": 3.15,
+        "requested_projection": "automatic",
+        "residual_pixels": 1.8325992746170996,
+        "rows": 1,
+        "schema": "ipr-panorama-audit-v001",
+        "scratch_gb": 2.913518744,
+        "seam_cell_pixels": 13,
+        "sensor_width_mm": 22.3,
+        "sources": [
+          {
+            "name": "_MG_7596.CR2",
+            "sha256": "f923f63a95ade7df72312142d6ba72599f93f01a9e671396f9a4b9355c10ed9a"
+          },
+          {
+            "name": "_MG_7597.CR2",
+            "sha256": "9a566271402efa3c393c5fff4e893d7c69f219d96d6f5a15546b8460e9b89a35"
+          },
+          {
+            "name": "_MG_7598.CR2",
+            "sha256": "b0f99d125e86a67b5b0d90983ffc7834951a14e45ccb5eb07fb6e3d46db6f6fd"
+          },
+          {
+            "name": "_MG_7599.CR2",
+            "sha256": "fc43ef7336d2e9cedc5a8ac8a05e992589fbecb0f67ac89552c2f0b783cf8212"
+          },
+          {
+            "name": "_MG_7600.CR2",
+            "sha256": "e803554745de81520df561b7af0ab8555495bbae134fe72ac32a6fae77b2b271"
+          },
+          {
+            "name": "_MG_7601.CR2",
+            "sha256": "474372a59679323ec235c06d38221a06a57b0340a277dc450cc9ebadecab50fb"
+          }
+        ],
+        "span_across_degrees": 12.997870440238586,
+        "span_along_degrees": 61.903478419896004,
+        "success": true,
+        "used_frames": 6,
+        "worst_pair_pixels": 3.877724258411806
+      }
+    }
+  }
+}

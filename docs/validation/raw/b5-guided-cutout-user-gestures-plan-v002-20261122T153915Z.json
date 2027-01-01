@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-11-22T15:39:15.326808+00:00",
+  "worklist": "docs\\validation\\raw\\b5-guided-cutout-user-gestures-targets-v001-20261122T153915Z.json",
+  "worklist_sha256": "5639d65dacf1de208f998e676ec3d71ad0c59885a0d0bdd256aebceaed33de14",
+  "catalog_sha256": "007ad7c060e3c96df7852214814bcb82ea39dd8f70ab6f2920b4e5e30178adee",
+  "expected_gestures": 16,
+  "checkpoints": {
+    "CNN ? 47 masques": {
+      "path": "build-patch_detection\\guided-cnn-overview-20261121T131909Z\\run\\step-8192.pt",
+      "sha256": "cf362945711994afe9ba1dd487a6cc94c651ab8a572feb0f3f6d926e487bbceb",
+      "step": 8192,
+      "previous_result_sha256": "28e70fda104597f349449b5a43ca9748d50798c9bf1b6428dd450d4110703241"
+    },
+    "CNN ? 70 masques": {
+      "path": "build-patch_detection\\guided-cnn-expanded-20261122T111132Z\\run\\step-8192.pt",
+      "sha256": "b87d32fad2fe4aad231eb2d0b3b29676033556517e16bb7717418d7c9260743a",
+      "step": 8192,
+      "previous_result_sha256": "e7395ecb0eaa5cc10a10837280e2ff13e73779ead927976c1dab435b16cad598"
+    }
+  },
+  "gating_metrics": [
+    "IoU",
+    "boundary F at 2 and 5 original pixels",
+    "counts below raw guide"
+  ],
+  "collection_order": [
+    "IMG_3951.JPG",
+    "IMG_3986.JPG",
+    "7Y6A7618.jpg",
+    "IMG_8379_DxO.jpg",
+    "IMG_8022.jpg",
+    "IMG_8109.jpg",
+    "IMG_8116.jpg",
+    "IMG_8429_DxO.jpg"
+  ],
+  "training_planned": false,
+  "reserved_test_opened": false,
+  "previous_plan_sha256": "194f236bf7291c36359bf27fec8fc9a2abbb619daa56d1e4af366bfbb4631a44",
+  "collector_sha256": "57314b0897df70d7231c2b86d712601c6ccdc6b5a1afe015da872f1b2405019f"
+}

@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-11-25T13:06:19.253583+00:00",
+  "plan_sha256": "1dcf85ed6b66527c5984217e9ec347a27ceb864c80b739304f2e941633c8f9ef",
+  "region": "Provisional underside-of-arm crop, 6V1A9539",
+  "draft_reviewed": false,
+  "neutral": "Held RGB8 diagnostic render; prior RAW pilot matched within 1 code, same neutral mask counts.",
+  "missing_draft_pixels": 4670,
+  "missing_outside_native_search_band": 1273,
+  "missing_inside_band_before_background_check": 3397,
+  "missing_inside_band_not_vetoed": 3161
+}

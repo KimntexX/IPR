@@ -1,0 +1,448 @@
+{
+  "schema_version": 1,
+  "data_version": "v002",
+  "campaign": "b5-manual-annotation-tool",
+  "created_utc": "2026-11-15T22:07:31.851789+00:00",
+  "base_commit": "e8f6d726f2f67764e0816b64d46560488884163e",
+  "dirty": true,
+  "source_sha256": {
+    "tests/segmentation_annotation.py": "aea2e5d69e48a2f75ef5dc64a2e838548d65006c35da8740e07c651faa7372b3",
+    "tests/segmentation_annotation_catalog.py": "a0fa7f4fb2e90274905af1c8589afa2b833045b10448e816508465d2762f9ddd",
+    "tests/start_segmentation_annotation.ps1": "be2786cf221d300a111562b4a776f44d6c408e636a6ab23ac5699801abd9309a",
+    "tests/annotation_browser_probe.py": "d1c8c7aabad57a3a63eb6eb684f7bf70fa89ae4e0a8ed908ef4f1da3ad17634d",
+    "tests/test_segmentation_annotation.py": "a7c5b8afbce59520c8d2a83d626122298ecb97194cab9b6e52a2fc652b426e09",
+    "tests/click_segmentation.py": "cc729144d4b1991c10e8b2d712b902a874cfed91c934557f653badf9ffe5ad23",
+    "tests/test_click_segmentation.py": "6dedaf5a983e01da90cecf439a76cc9ad8e58152cc8835a48c403ddf55e4294a",
+    "tests/annotation_ui/index.html": "650cbf19a4d05720f7d997dd001b9bc9ad5fc6ef8eb6148f4857cccd40fd1d37",
+    "tests/annotation_ui/app.js": "96d16bf64dcf6a2251f37b3b04b0ab8d4cfbcd8d8d5bccc47fcc08a7bd3a4351",
+    "tests/annotation_ui/style.css": "0e7b1eb091255cd75fa03a5d891f2751de9f09d060a8c863d532f244eff9e5e7"
+  },
+  "catalog_sha256": "f8e71cd845f88bf0c7d343df056ff72ec80b8df3d664573ef5aac83facead911",
+  "catalog_policy": "Capture day/camera groups; first and last distinct EXIF capture timestamp; no pixel quality selection",
+  "split_policy": "SHA-256 ipr-b5-d2-split-v001 modulo 5; explored pilot groups forced to development; proposed, manual grouping review required",
+  "groups": [
+    {
+      "session": "Canon EOS 60D|2025-01-11",
+      "split": "development",
+      "capture_count_after_timestamp_dedup": 219,
+      "selected_photos": 2,
+      "previously_explored": false
+    },
+    {
+      "session": "Canon EOS 60D|2025-02-03",
+      "split": "development",
+      "capture_count_after_timestamp_dedup": 56,
+      "selected_photos": 2,
+      "previously_explored": false
+    },
+    {
+      "session": "Canon EOS 60D|2025-03-02",
+      "split": "development",
+      "capture_count_after_timestamp_dedup": 150,
+      "selected_photos": 2,
+      "previously_explored": false
+    },
+    {
+      "session": "Canon EOS 60D|2025-03-13",
+      "split": "reserve",
+      "capture_count_after_timestamp_dedup": 25,
+      "selected_photos": 2,
+      "previously_explored": false
+    },
+    {
+      "session": "Canon EOS 60D|2025-03-15",
+      "split": "development",
+      "capture_count_after_timestamp_dedup": 163,
+      "selected_photos": 2,
+      "previously_explored": false
+    },
+    {
+      "session": "Canon EOS 60D|2025-03-18",
+      "split": "development",
+      "capture_count_after_timestamp_dedup": 66,
+      "selected_photos": 2,
+      "previously_explored": false
+    },
+    {
+      "session": "Canon EOS 60D|2025-04-06",
+      "split": "development",
+      "capture_count_after_timestamp_dedup": 55,
+      "selected_photos": 2,
+      "previously_explored": false
+    },
+    {
+      "session": "Canon EOS 60D|2025-05-29",
+      "split": "development",
+      "capture_count_after_timestamp_dedup": 2,
+      "selected_photos": 2,
+      "previously_explored": true
+    },
+    {
+      "session": "Canon EOS 60D|2025-05-31",
+      "split": "development",
+      "capture_count_after_timestamp_dedup": 11,
+      "selected_photos": 2,
+      "previously_explored": true
+    },
+    {
+      "session": "Canon EOS 60D|2025-06-02",
+      "split": "development",
+      "capture_count_after_timestamp_dedup": 6,
+      "selected_photos": 2,
+      "previously_explored": false
+    },
+    {
+      "session": "Canon EOS 60D|2025-06-03",
+      "split": "reserve",
+      "capture_count_after_timestamp_dedup": 50,
+      "selected_photos": 2,
+      "previously_explored": false
+    },
+    {
+      "session": "Canon EOS 60D|2025-06-04",
+      "split": "development",
+      "capture_count_after_timestamp_dedup": 33,
+      "selected_photos": 2,
+      "previously_explored": false
+    },
+    {
+      "session": "Canon EOS 60D|2025-06-08",
+      "split": "reserve",
+      "capture_count_after_timestamp_dedup": 41,
+      "selected_photos": 2,
+      "previously_explored": false
+    },
+    {
+      "session": "Canon EOS 60D|2025-06-09",
+      "split": "development",
+      "capture_count_after_timestamp_dedup": 14,
+      "selected_photos": 2,
+      "previously_explored": false
+    },
+    {
+      "session": "Canon EOS 60D|2025-06-21",
+      "split": "reserve",
+      "capture_count_after_timestamp_dedup": 3,
+      "selected_photos": 2,
+      "previously_explored": false
+    },
+    {
+      "session": "Canon EOS 60D|2025-07-11",
+      "split": "reserve",
+      "capture_count_after_timestamp_dedup": 16,
+      "selected_photos": 2,
+      "previously_explored": false
+    },
+    {
+      "session": "Canon EOS 60D|2025-07-12",
+      "split": "development",
+      "capture_count_after_timestamp_dedup": 8,
+      "selected_photos": 2,
+      "previously_explored": false
+    },
+    {
+      "session": "Canon EOS 60D|2025-10-05",
+      "split": "development",
+      "capture_count_after_timestamp_dedup": 2,
+      "selected_photos": 2,
+      "previously_explored": false
+    },
+    {
+      "session": "Canon EOS 60D|2025-10-06",
+      "split": "development",
+      "capture_count_after_timestamp_dedup": 11,
+      "selected_photos": 2,
+      "previously_explored": false
+    },
+    {
+      "session": "Canon EOS 60D|2025-10-08",
+      "split": "development",
+      "capture_count_after_timestamp_dedup": 22,
+      "selected_photos": 2,
+      "previously_explored": false
+    },
+    {
+      "session": "Canon EOS 60D|2025-10-09",
+      "split": "development",
+      "capture_count_after_timestamp_dedup": 25,
+      "selected_photos": 2,
+      "previously_explored": false
+    },
+    {
+      "session": "Canon EOS 60D|2025-10-10",
+      "split": "development",
+      "capture_count_after_timestamp_dedup": 1,
+      "selected_photos": 1,
+      "previously_explored": false
+    },
+    {
+      "session": "Canon EOS 60D|2025-10-11",
+      "split": "reserve",
+      "capture_count_after_timestamp_dedup": 2,
+      "selected_photos": 2,
+      "previously_explored": false
+    },
+    {
+      "session": "Canon EOS 60D|2025-10-12",
+      "split": "development",
+      "capture_count_after_timestamp_dedup": 18,
+      "selected_photos": 2,
+      "previously_explored": false
+    },
+    {
+      "session": "Canon EOS 60D|2025-10-13",
+      "split": "development",
+      "capture_count_after_timestamp_dedup": 20,
+      "selected_photos": 2,
+      "previously_explored": false
+    },
+    {
+      "session": "Canon EOS 60D|2025-10-14",
+      "split": "development",
+      "capture_count_after_timestamp_dedup": 12,
+      "selected_photos": 2,
+      "previously_explored": false
+    },
+    {
+      "session": "Canon EOS 60D|2025-10-15",
+      "split": "development",
+      "capture_count_after_timestamp_dedup": 25,
+      "selected_photos": 2,
+      "previously_explored": false
+    },
+    {
+      "session": "Canon EOS 60D|2025-11-30",
+      "split": "development",
+      "capture_count_after_timestamp_dedup": 7,
+      "selected_photos": 2,
+      "previously_explored": true
+    },
+    {
+      "session": "Canon EOS 60D|2026-05-02",
+      "split": "reserve",
+      "capture_count_after_timestamp_dedup": 6,
+      "selected_photos": 2,
+      "previously_explored": false
+    },
+    {
+      "session": "Canon EOS 60D|2026-05-03",
+      "split": "development",
+      "capture_count_after_timestamp_dedup": 12,
+      "selected_photos": 2,
+      "previously_explored": false
+    },
+    {
+      "session": "Canon EOS 60D|2026-05-11",
+      "split": "development",
+      "capture_count_after_timestamp_dedup": 19,
+      "selected_photos": 2,
+      "previously_explored": false
+    },
+    {
+      "session": "Canon EOS 60D|2026-05-24",
+      "split": "development",
+      "capture_count_after_timestamp_dedup": 3,
+      "selected_photos": 2,
+      "previously_explored": false
+    },
+    {
+      "session": "Canon EOS 60D|2026-05-30",
+      "split": "development",
+      "capture_count_after_timestamp_dedup": 4,
+      "selected_photos": 2,
+      "previously_explored": false
+    },
+    {
+      "session": "Canon EOS 60D|2026-06-14",
+      "split": "development",
+      "capture_count_after_timestamp_dedup": 11,
+      "selected_photos": 2,
+      "previously_explored": false
+    },
+    {
+      "session": "Canon EOS 60D|2026-07-17",
+      "split": "reserve",
+      "capture_count_after_timestamp_dedup": 2,
+      "selected_photos": 2,
+      "previously_explored": false
+    },
+    {
+      "session": "Canon EOS R6 Mark III|2026-07-11",
+      "split": "development",
+      "capture_count_after_timestamp_dedup": 4,
+      "selected_photos": 2,
+      "previously_explored": true
+    },
+    {
+      "session": "Canon EOS R6 Mark III|2026-07-14",
+      "split": "development",
+      "capture_count_after_timestamp_dedup": 2,
+      "selected_photos": 2,
+      "previously_explored": false
+    },
+    {
+      "session": "Canon EOS R6 Mark III|2026-07-15",
+      "split": "development",
+      "capture_count_after_timestamp_dedup": 3,
+      "selected_photos": 2,
+      "previously_explored": false
+    },
+    {
+      "session": "Canon EOS R6 Mark III|2026-07-16",
+      "split": "reserve",
+      "capture_count_after_timestamp_dedup": 6,
+      "selected_photos": 2,
+      "previously_explored": false
+    },
+    {
+      "session": "Canon EOS R6 Mark III|2026-07-17",
+      "split": "development",
+      "capture_count_after_timestamp_dedup": 4,
+      "selected_photos": 2,
+      "previously_explored": false
+    },
+    {
+      "session": "Canon EOS R6 Mark III|2026-07-21",
+      "split": "development",
+      "capture_count_after_timestamp_dedup": 61,
+      "selected_photos": 2,
+      "previously_explored": false
+    },
+    {
+      "session": "Canon EOS R6 Mark III|2026-08-05",
+      "split": "development",
+      "capture_count_after_timestamp_dedup": 16,
+      "selected_photos": 2,
+      "previously_explored": false
+    },
+    {
+      "session": "Canon EOS R6 Mark III|2026-08-12",
+      "split": "development",
+      "capture_count_after_timestamp_dedup": 14,
+      "selected_photos": 2,
+      "previously_explored": true
+    },
+    {
+      "session": "Canon EOS R6 Mark III|2026-08-13",
+      "split": "reserve",
+      "capture_count_after_timestamp_dedup": 4,
+      "selected_photos": 2,
+      "previously_explored": false
+    },
+    {
+      "session": "Canon EOS R6 Mark III|2026-08-16",
+      "split": "development",
+      "capture_count_after_timestamp_dedup": 7,
+      "selected_photos": 2,
+      "previously_explored": false
+    },
+    {
+      "session": "Canon EOS R6 Mark III|2026-08-23",
+      "split": "development",
+      "capture_count_after_timestamp_dedup": 118,
+      "selected_photos": 2,
+      "previously_explored": true
+    },
+    {
+      "session": "Canon EOS R6 Mark III|2026-08-25",
+      "split": "development",
+      "capture_count_after_timestamp_dedup": 56,
+      "selected_photos": 2,
+      "previously_explored": false
+    },
+    {
+      "session": "Canon EOS R7|2025-09-13",
+      "split": "development",
+      "capture_count_after_timestamp_dedup": 55,
+      "selected_photos": 2,
+      "previously_explored": false
+    }
+  ],
+  "photo_count": 95,
+  "photo_split_counts": {
+    "development": 75,
+    "reserve": 20
+  },
+  "group_split_counts": {
+    "development": 38,
+    "reserve": 10
+  },
+  "pixel_budget": 40000000,
+  "excluded_oversized_source_entries": 2,
+  "tests": {
+    "annotation_python": {
+      "passed": 12,
+      "failed": 0,
+      "resource_warnings_as_errors": true
+    },
+    "bench_python": {
+      "passed": 13,
+      "failed": 0
+    },
+    "test_selection": {
+      "passed": 19,
+      "failed": 0
+    },
+    "edge_workflow": {
+      "passed": true,
+      "checks": [
+        "polygon",
+        "positive click",
+        "manual completion",
+        "immutable save",
+        "reload",
+        "export and consumption by bench witnesses",
+        "undo",
+        "latest draft excluded",
+        "source unchanged",
+        "browser closed and server thread joined"
+      ]
+    },
+    "loopback_api": [
+      "token required",
+      "cross-origin refused",
+      "unknown paths refused",
+      "only approved images served"
+    ],
+    "reserve_separation": "Dedicated Python test checks reserve export excluded from default development export"
+  },
+  "playwright_version": "1.65.2",
+  "large_image_server": {
+    "case": "escalade-1",
+    "oriented_size": [
+      4640,
+      6960
+    ],
+    "encoding": "lossless PNG after orientation/ICC conversion",
+    "encoded_bytes": 77108778,
+    "elapsed_ms": 2090.275999973528,
+    "rss_bytes": 122327040,
+    "peak_bytes": 626094080,
+    "source_sha256": "d44cbd025d7945af393ef449cc1f4f98c95c8a6980beef7e00352dc351f0a372"
+  },
+  "large_image_browser": {
+    "case": "escalade-1",
+    "ready_ms": 2869.1078000119887,
+    "canvas_size": [
+      4640,
+      6960
+    ],
+    "page_errors": [],
+    "annotations_created": 0
+  },
+  "launcher_reuse_verified": true,
+  "interface_scope": "Manual reference annotation only; no inference, training or IPR integration",
+  "human_completed_annotations": 0,
+  "quality_qualified": false,
+  "limits": [
+    "Session grouping and proposed reserve still need human review",
+    "Manual completed flag is not independent annotation review",
+    "Simultaneous editing of one object through multiple servers not qualified",
+    "Canvas brush edge may differ by a source pixel from Pillow rasterization; gestures retained",
+    "No redo command in current annotation tool",
+    "Large-image browser memory not measured; recorded peak belongs to Python image conversion only",
+    "v001 was an intermediate uncommitted prototype snapshot; final source state is preserved in the v002 delivery commit"
+  ],
+  "supersedes": "b5-annotation-tool-v001-20261115T220502Z.json",
+  "changes_since_v001": "Separate subset exports, mask label counts and finalized annotation workflow; no model execution"
+}

@@ -4625,3 +4625,32 @@ PID local 4008, mêmes filtres et protocole ; résultats encore attendus.
   Adaptation des workers déjà présente (host-1, plafond8, puis nombre de tuiles) ;
   contrôle CPU partagé et montée au-delà de8 restent à qualifier sur pleine
   image. Aucun moteur/parallélisme de production modifié.
+
+## 3 décembre 2026 — Développement sans Lightroom installé (#39)
+
+IPR prend ses profils couleur dans les dossiers d'Adobe. Sur un PC sans Lightroom ni Camera Raw, il n'en trouve
+aucun. Ce cas est simulé en dirigeant IPR vers un dossier Adobe vide (`IPR_ADOBE_CAMERARAW_DIR`).
+
+**Les huit photos des deux boîtiers se développent sans erreur**, mais sans courbe de tons, sans profil couleur et sans
+correction d'objectif. Valeurs avec les profils Adobe, puis sans, en niveaux sur 255 :
+
+| Photo | Noirs (1er centile) | Médiane | Pixels écrêtés (%) |
+| --- | ---: | ---: | ---: |
+| `6V1A0032.CR3` | 1 / 5 | 17 / 28 | 0,4 / 0,2 |
+| `6V1A9539.CR3` | 1 / 3 | 48 / 44 | 0,0 / 0,0 |
+| `6V1A0064.CR3` | 7 / 20 | 73 / 58 | 0,0 / 0,0 |
+| `6V1A9153.CR3` | 16 / 27 | 143 / 90 | 0,6 / 0,0 |
+| `IMG_4345.CR2` | 112 / 89 | 191 / 155 | 0,6 / 10,6 |
+| `IMG_3135.CR2` | 45 / 50 | 120 / 98 | 0,0 / 0,1 |
+| `IMG_4173.CR2` | 7 / 17 | 162 / 128 | 0,0 / 4,3 |
+| `IMG_4430.CR2` | 0 / 0 | 2 / 6 | 0,0 / 0,0 |
+
+Vu par l'agent sur quatre photos : l'image est plus sombre et terne, les noirs sont gris, et les hautes lumières sont
+coupées net autour du soleil. Les couleurs restent plausibles. L'exposition n'agit plus avant la courbe du profil, ce qui
+durcit encore les hautes lumières.
+
+**À décider par l'utilisateur** : sortir la v1 avec ce rendu, ou lui donner une courbe de tons propre à IPR quand aucun
+profil n'est trouvé. Cette courbe serait un premier pas vers les profils IPR, reportés après la v1 le 3 décembre. Rien n'est
+modifié à ce stade.
+
+Preuve : [JSON](../raw/development-without-adobe-v001-20261203T195942Z.json).

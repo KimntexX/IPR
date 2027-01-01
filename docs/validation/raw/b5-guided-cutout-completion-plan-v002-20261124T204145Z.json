@@ -1,0 +1,73 @@
+{
+    "schema_version":  1,
+    "created_utc":  "20261124T204145Z",
+    "seed":  1729,
+    "validation_seed":  5791,
+    "steps":  1536,
+    "batch":  8,
+    "crops_per_object":  8,
+    "train_radii":  [
+                        40,
+                        60,
+                        80,
+                        100,
+                        48,
+                        68,
+                        88,
+                        92
+                    ],
+    "test_radii":  [
+                       44,
+                       70,
+                       92
+                   ],
+    "threshold":  0.8,
+    "max_seconds":  720,
+    "min_valid_crops":  18,
+    "held":  [
+                 "Canon EOS R6 Mark III|2026-10-13"
+             ],
+    "criteria":  {
+                     "median_far_recovery":  0.3,
+                     "addition_precision":  0.8,
+                     "max_median_false_added_on_clean":  512
+                 },
+    "training":  "build-patch_detection/guided-cnn-expanded-20261122T111132Z/expanded-guides.json",
+    "confirmation":  "docs/validation/raw/b5-guided-cutout-confirmation-plan-v001-20261124T124510Z.json",
+    "probe":  "build-patch_detection/native-refine-cmake/Release/guideRefinementProbe.exe",
+    "assets":  "build-patch_detection/guided-completion-20261124T204145Z",
+    "diagnostic":  {
+                       "crop":  [
+                                    1980,
+                                    1540,
+                                    4200,
+                                    3070
+                                ],
+                       "view":  [
+                                    2380,
+                                    1820,
+                                    3986,
+                                    2800
+                                ],
+                       "rgb":  "build-patch_detection/native-refine-cmake/9539-diagnostic-rgb8.bin",
+                       "guide":  "build-patch_detection/native-refine-cmake/9539-diagnostic-guide.bin",
+                       "ipr":  "build-patch_detection/native-refine-cmake/9539-diagnostic-ipr.bin"
+                   },
+    "hashes":  {
+                   "docs/validation/raw/b5-guided-cutout-confirmation-plan-v001-20261124T124510Z.json":  "205648eb9d798760c40f5e883f0bcae76814283d566c3e53d30407948819aacf",
+                   "build-patch_detection/guided-cnn-expanded-20261122T111132Z/expanded-guides.json":  "6fcbbe3a6dcf6bd6b6a11d975a4678048fd02c2652d7df7750e6aa0b630a4181",
+                   "build-patch_detection/native-refine-cmake/Release/guideRefinementProbe.exe":  "ca38a828540f05146930b472191c4911550d582308005df3caf40810f57542cd",
+                   "build-patch_detection/native-refine-cmake/9539-diagnostic-rgb8.bin":  "c7e1548fde537595566e83c3ddb3e5e6f3c8e329fee57ba88ff795c9ae7edbb7",
+                   "build-patch_detection/native-refine-cmake/9539-diagnostic-guide.bin":  "edd77b7bf95f42d682cdb09bead8b9f07fe04535408776524a30ee3aee989d9d",
+                   "build-patch_detection/native-refine-cmake/9539-diagnostic-ipr.bin":  "015ffcfd029cd4024bbfa76748320f7685a79ee256b1b7b36e07be75dda27273",
+                   "tests/guided_cutout_completion.py":  "f0af251dfd872a733303f656d9cdaca0ee34d3f571618e5051b39cef8bcbec08",
+                   "tests/study_guided_cutout_completion.py":  "332035219a809d5b3df0b111cbe8778ab6043a7ba4ee32d8ce506c3faabaa2fd",
+                   "tests/guided_cutout_cnn.py":  "c09575667e41533b99ee4ff9295f164161db3c8294a1a7c44f0a7a6a4b871a92",
+                   "tests/study_guided_cutout_cnn.py":  "0d2aa5ea785c0329a359d708655c9c929f1642a5d6e847a29b3a0763906ab99a",
+                   "tests/evaluate_guided_cutout_confirmation.py":  "bc30adea1d625fafbd8f42ccc218c16fa188a07e6ea262298d4379668321cef2",
+                   "tests/segmentation_annotation.py":  "118ac6c39de0f869581a4b8d03ddf53e44e13fa36b4667f22cdcdb73ae855b61",
+                   "tests/export_guided_cutout_user_guides.py":  "7f0c175eb6761229b5cf13eccc0de0437718fb76a1ac1e274296d98990cc64cf"
+               },
+    "policy":  "Add only. Native 512 pixel context reduced by four. Addition must connect to the user guide, at most 96 native pixels away. Replay the real guide for qualitative inspection only. Reused reviewed scenes are a development comparison, not a blind test.",
+    "retry_of":  "b5-guided-cutout-completion-plan-v001-20261124T204125Z.json"
+}

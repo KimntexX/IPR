@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "measured_at_utc": "2026-11-25T12:58:28.664158+00:00",
+  "plan_sha256": "19e44607008a79af82a00eaea82cb4ee6a9aabc4b043bdd92abef3c9d907a271",
+  "reference_reviewed": false,
+  "position_in_arm_crop_xyxy": [
+    190,
+    212,
+    395,
+    402
+  ],
+  "probe_distance_px": 8,
+  "method": "Compare 8-bit luma eight native pixels each side of uncertain boundary pixels in a draft underside-of-arm crop. Axis samples are correlated, diagnostic only.",
+  "views": {
+    "neutral": {
+      "median_absolute_delta_luma_codes": 42.137596130371094,
+      "p25_delta_luma_codes": 35.071800231933594,
+      "p75_delta_luma_codes": 46.90500259399414,
+      "pairs": 145,
+      "input_sha256": "7caf5eb44e82668275c9e69d5455d46c5672aac42c773155acf2acabb507606d"
+    },
+    "exposure": {
+      "median_absolute_delta_luma_codes": 65.3145980834961,
+      "p25_delta_luma_codes": 54.55419921875,
+      "p75_delta_luma_codes": 72.92699432373047,
+      "pairs": 145,
+      "input_sha256": "42bd03213e85cbf84a8ea0598c17ef4d9e82fad7c5da5517b470e51dabd25721"
+    },
+    "shadows": {
+      "median_absolute_delta_luma_codes": 63.04659652709961,
+      "p25_delta_luma_codes": 52.647796630859375,
+      "p75_delta_luma_codes": 69.35379791259766,
+      "pairs": 145,
+      "input_sha256": "f8200cf64e3dfb41b3b433320b4a6ef1f37abbc251fdefd0a355e82fdeb175db"
+    },
+    "black_level": {
+      "median_absolute_delta_luma_codes": 24.988006591796875,
+      "p25_delta_luma_codes": 19.268802642822266,
+      "p75_delta_luma_codes": 28.565204620361328,
+      "pairs": 145,
+      "input_sha256": "04a007894c2734c06239a76a649fc84bee21128cd77cd620e5d4784246f373d2"
+    }
+  }
+}

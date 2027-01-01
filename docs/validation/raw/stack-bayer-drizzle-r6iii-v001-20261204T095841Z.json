@@ -1,0 +1,618 @@
+{
+  "schema_version": 1,
+  "data_version": 1,
+  "campaign_id": "stack-bayer-drizzle-r6iii-v001-20261204T095841Z",
+  "measured_at_utc": "2026-12-04T09:59:00.310306+00:00",
+  "methodology": "The fixed edge and flat patch of the first campaign, evaluated at native sampling on both reopened DNGs and the frozen best RAW in signed development. Job time includes decode, registration and merge, and excludes DNG writing and reopening. Memory is the Windows process peak working set sampled after the job.",
+  "region_spec": {
+    "scene": "R6 Mark III, door, hand-held",
+    "edge": [
+      [
+        2567,
+        5338
+      ],
+      [
+        2799,
+        5244
+      ]
+    ],
+    "flat": [
+      2658,
+      4226,
+      112,
+      111
+    ],
+    "previous_edge": [
+      [
+        2573,
+        5394
+      ],
+      [
+        2813,
+        5296
+      ]
+    ],
+    "previous_flat": [
+      2660,
+      4235,
+      112,
+      112
+    ],
+    "registration": "The previous stack and the new RGB baseline were aligned on their quarter-scale overviews with bidirectional Lucas\u2013Kanade and local affine estimates. Bayer output was not used for relocation.",
+    "edge_inliers": 47,
+    "flat_inliers": 136,
+    "single_edge_search_px": 64,
+    "single_flat": [
+      2690,
+      4277,
+      114,
+      114
+    ]
+  },
+  "used_frames": 12,
+  "common_area": [
+    37,
+    51,
+    4558,
+    6895
+  ],
+  "source_revision": "7944c2f27f6b8fb0146731bf354dda8eee4efbed",
+  "source_hashes": [
+    "19aacd334fdb432572cb2c3425686098c7375c2ec540ecc45a39ae54eb2f8165",
+    "5ae412958614f0782133ab8bde605496e411ab7dcfb5d8fd62ea927681a965d3",
+    "1ce0b3885a317a6fdaaa8b40d4d399545f187080592c2ad78f81821865668bd2",
+    "299d0a9013836d3e2ea53c8d23856c02b4573011a7eb0a19992897e03b63f680",
+    "72a8c5475af764b5f2fe125234367e3a1c13f7e6efa2d3fd03b38d30f2809894",
+    "28899c86ad3850f4fa699a6001fcb7b68af4d6a3d4adbab7cfb2acac2c1120c4",
+    "cb5c9016211a340e38ec707ec8ee9d5bf834a644958d394eb7f41ab565dd4245",
+    "e810101cf640a035dd2a3147b9edb76e2d0ad60d8870f9af8394220fcf334bc1",
+    "4444028085b4c4a42a42c6bdcd20f0e6dc6d4a182028e23969bf4f7e766a7d3e",
+    "00ffa5dd689ed880485b83f16a69347ff37fcae9073ddd0d7cb9d257947b97a5",
+    "8e7ac253d543a458dbaff3dc7dafc675c91ce6feffa4f16e6f9bc673f9831298",
+    "f4ad3c2bfc7260358b49736bea8ed1105220d19bf40ede2324ec9d248f75df49"
+  ],
+  "render_server_sha256": "780305066d27275197c849d187e84ac9e5ea02f6ef18adecb6d4a7caccc0d5b9",
+  "best_single": {
+    "file": "6V1A9827.CR3",
+    "sha256": "4444028085b4c4a42a42c6bdcd20f0e6dc6d4a182028e23969bf4f7e766a7d3e",
+    "seconds_decode_to_first_pixel": 4.139909399993485,
+    "peak_working_set_gb": 1.770459136,
+    "edge_source_rect": [
+      2530,
+      5224,
+      365,
+      227
+    ],
+    "edge_integration_rect": [
+      66,
+      0,
+      233,
+      227
+    ],
+    "edge_line_in_rect": [
+      182.5,
+      168.6598523078153,
+      0.4065771986449898,
+      1.0
+    ],
+    "edge_fit_rms_px": 0.4364351529576114,
+    "flat_source_rect": [
+      2690,
+      4277,
+      114,
+      114
+    ],
+    "edge": {
+      "mtf50_cycles_per_native_pixel": 0.21459264835976008,
+      "overshoot": 0.001295122261618653,
+      "undershoot": 0.031711558743799176,
+      "edge_center_native_px": 0.08890792462734906,
+      "samples_per_bin_min": 60,
+      "fringe_rb_vs_g_native_px": [
+        0.37633169602215966,
+        -0.03403227703793471
+      ]
+    },
+    "flat": {
+      "mean": 0.05870296872667778,
+      "noise_std": 0.008745411685180645,
+      "phase_period_output_px": 2,
+      "phase_offsets": [
+        -7.490236051630272e-05,
+        6.55053145388251e-05,
+        -5.449888151252863e-05,
+        6.389592749010221e-05
+      ],
+      "grid_peak_to_peak": 0.00014040767505512782,
+      "rgb_noise_std": [
+        0.013276874557531262,
+        0.008773477025478772,
+        0.004548024665019017
+      ],
+      "rgb_grid_peak_to_peak": [
+        0.00012361855073882388,
+        0.0001558803410339583,
+        7.167958516679657e-05
+      ]
+    },
+    "render_declaration": {
+      "chromatic_aberration_applied": false,
+      "created_at_utc": "2026-12-04T09:58:50.307Z",
+      "dcp_profile": "Canon EOS R6 Mark III Camera Neutral",
+      "executable_sha256": "780305066d27275197c849d187e84ac9e5ea02f6ef18adecb6d4a7caccc0d5b9",
+      "feature": "working-rgb",
+      "group": "analysis",
+      "ipr_test_schema": 1,
+      "lcp_profile": "Canon (Canon RF 24-105mm F2.8 L IS USM Z) v2 - RAW",
+      "lcp_sha256": "b4d5a6d5d0dd638e780337c590ad911044cc4ae6a0ccab08839c255a5e2b87b5",
+      "lens_geometry_applied": true,
+      "lens_vignetting_applied": true,
+      "qt_version": "6.11.2",
+      "raw_normalization": true,
+      "reference": "",
+      "scene": "6V1A9827",
+      "settings": {
+        "automaticWhiteBalance": false,
+        "blacks": 0,
+        "blur": 0,
+        "clarity": 0,
+        "contrast": 0,
+        "dehaze": 0,
+        "denoiseChrominance": 0,
+        "denoiseLuminance": 0,
+        "exposure": 0,
+        "grading": [
+          {
+            "hue": 0,
+            "luminance": 0,
+            "saturation": 0
+          },
+          {
+            "hue": 0,
+            "luminance": 0,
+            "saturation": 0
+          },
+          {
+            "hue": 0,
+            "luminance": 0,
+            "saturation": 0
+          },
+          {
+            "hue": 0,
+            "luminance": 0,
+            "saturation": 0
+          }
+        ],
+        "gradingBalance": 0,
+        "gradingBlending": 50,
+        "grain": 0,
+        "grayscale": false,
+        "highlights": 0,
+        "mixerHue": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "mixerLuminance": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "mixerSaturation": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "saturation": 0,
+        "shadows": 0,
+        "sharpeningAmount": 0,
+        "sharpeningMasking": 0,
+        "sharpeningRadius": 1,
+        "temperature": 4924,
+        "texture": 0,
+        "tint": 0,
+        "toneCurves": [
+          [],
+          [],
+          [],
+          []
+        ],
+        "vibrance": 0,
+        "whites": 0
+      },
+      "source_sha256": "4444028085b4c4a42a42c6bdcd20f0e6dc6d4a182028e23969bf4f7e766a7d3e",
+      "value": 0
+    }
+  },
+  "stacks": {
+    "current": {
+      "edge_source_rect": [
+        2551,
+        5228,
+        264,
+        126
+      ],
+      "edge_integration_rect": [
+        16,
+        0,
+        232,
+        126
+      ],
+      "edge_line_in_rect": [
+        132.0,
+        60.88432709224271,
+        0.3984439019108917,
+        1.0
+      ],
+      "edge_fit_rms_px": 0.43025109611858303,
+      "flat_source_rect": [
+        2658,
+        4226,
+        112,
+        111
+      ],
+      "edge": {
+        "mtf50_cycles_per_native_pixel": 0.22604831498523936,
+        "overshoot": 0.00036163642382169847,
+        "undershoot": 0.017061671619729716,
+        "edge_center_native_px": 0.01815588966453438,
+        "samples_per_bin_min": 58,
+        "fringe_rb_vs_g_native_px": [
+          0.439802041218841,
+          -0.06922616231952777
+        ]
+      },
+      "flat": {
+        "mean": 0.05663455760008534,
+        "noise_std": 0.004191606783741946,
+        "phase_period_output_px": 2,
+        "phase_offsets": [
+          -3.367640632498228e-05,
+          3.562916805461511e-05,
+          -3.148667933133392e-05,
+          2.9498412843010013e-05
+        ],
+        "grid_peak_to_peak": 6.93055743795974e-05,
+        "rgb_noise_std": [
+          0.005722669925383475,
+          0.004090538948418813,
+          0.0018425414394701042
+        ],
+        "rgb_grid_peak_to_peak": [
+          9.330826845508095e-05,
+          6.235906972409926e-05,
+          4.239532855833477e-05
+        ]
+      },
+      "render_declaration": {
+        "chromatic_aberration_applied": false,
+        "created_at_utc": "2026-12-04T09:58:56.951Z",
+        "dcp_profile": "Canon EOS R6 Mark III Camera Neutral",
+        "executable_sha256": "780305066d27275197c849d187e84ac9e5ea02f6ef18adecb6d4a7caccc0d5b9",
+        "feature": "working-rgb",
+        "group": "analysis",
+        "ipr_test_schema": 1,
+        "lcp_profile": "",
+        "lcp_sha256": "",
+        "lens_geometry_applied": false,
+        "lens_vignetting_applied": false,
+        "qt_version": "6.11.2",
+        "raw_normalization": true,
+        "reference": "",
+        "scene": "stack",
+        "settings": {
+          "automaticWhiteBalance": false,
+          "blacks": 0,
+          "blur": 0,
+          "clarity": 0,
+          "contrast": 0,
+          "dehaze": 0,
+          "denoiseChrominance": 0,
+          "denoiseLuminance": 0,
+          "exposure": 0,
+          "grading": [
+            {
+              "hue": 0,
+              "luminance": 0,
+              "saturation": 0
+            },
+            {
+              "hue": 0,
+              "luminance": 0,
+              "saturation": 0
+            },
+            {
+              "hue": 0,
+              "luminance": 0,
+              "saturation": 0
+            },
+            {
+              "hue": 0,
+              "luminance": 0,
+              "saturation": 0
+            }
+          ],
+          "gradingBalance": 0,
+          "gradingBlending": 50,
+          "grain": 0,
+          "grayscale": false,
+          "highlights": 0,
+          "mixerHue": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "mixerLuminance": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "mixerSaturation": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "saturation": 0,
+          "shadows": 0,
+          "sharpeningAmount": 0,
+          "sharpeningMasking": 0,
+          "sharpeningRadius": 1,
+          "temperature": 4924,
+          "texture": 0,
+          "tint": 0,
+          "toneCurves": [
+            [],
+            [],
+            [],
+            []
+          ],
+          "vibrance": 0,
+          "whites": 0
+        },
+        "source_sha256": "4f879694bf61a9dac741e1cb7d3095ddc886520cfae983aac8d602b817b6de2f",
+        "value": 0
+      },
+      "seconds_decode_registration_and_merge": 103.938,
+      "peak_working_set_gb": 2.326708224,
+      "scratch_gb": 4.648723344,
+      "band_rows": 803,
+      "bayer_blend": {
+        "contributed": 0,
+        "pixels": 0,
+        "sum_of_blend": 0
+      },
+      "dng_round_trip": {
+        "bytes": 121228832,
+        "decoder": "ipr-camera-dng",
+        "error": "",
+        "render_mean_difference": 3.0909069796317446e-05,
+        "render_worst_difference": 0.0003692805767059326,
+        "reopened": true,
+        "seconds_read": 2.559,
+        "seconds_write": 8.849,
+        "written": true
+      },
+      "dng_sha256": "4f879694bf61a9dac741e1cb7d3095ddc886520cfae983aac8d602b817b6de2f",
+      "audit_worktree_dirty": true,
+      "stack_audit_sha256": "dd9066055222dca03161b17a5d05e118c6dbb97b61521e4c7b9e7681379ee2bd",
+      "rejected_share": 0.015581912795876571
+    },
+    "bayer-drizzle-1x": {
+      "edge_source_rect": [
+        2551,
+        5228,
+        264,
+        126
+      ],
+      "edge_integration_rect": [
+        16,
+        0,
+        232,
+        126
+      ],
+      "edge_line_in_rect": [
+        132.0,
+        60.97227869408867,
+        0.3983820422565928,
+        1.0
+      ],
+      "edge_fit_rms_px": 0.4523761479755959,
+      "flat_source_rect": [
+        2658,
+        4226,
+        112,
+        111
+      ],
+      "edge": {
+        "mtf50_cycles_per_native_pixel": 0.21217647951631763,
+        "overshoot": 0.0010102741359205858,
+        "undershoot": 0.021544541032270617,
+        "edge_center_native_px": 0.0289878295117853,
+        "samples_per_bin_min": 60,
+        "fringe_rb_vs_g_native_px": [
+          0.5650332896991281,
+          -0.2117612670720192
+        ]
+      },
+      "flat": {
+        "mean": 0.0568198211188394,
+        "noise_std": 0.004560212238887615,
+        "phase_period_output_px": 2,
+        "phase_offsets": [
+          -3.5933202443791295e-06,
+          -4.7217113590026794e-06,
+          1.0240738714619555e-05,
+          -1.7745247184417387e-06
+        ],
+        "grid_peak_to_peak": 1.4962450073622235e-05,
+        "rgb_noise_std": [
+          0.00857224788401991,
+          0.004581346558253812,
+          0.0024797306616716817
+        ],
+        "rgb_grid_peak_to_peak": [
+          0.00021909911705415722,
+          8.563929435424346e-05,
+          0.0001029192440919277
+        ]
+      },
+      "render_declaration": {
+        "chromatic_aberration_applied": false,
+        "created_at_utc": "2026-12-04T09:59:00.194Z",
+        "dcp_profile": "Canon EOS R6 Mark III Camera Neutral",
+        "executable_sha256": "780305066d27275197c849d187e84ac9e5ea02f6ef18adecb6d4a7caccc0d5b9",
+        "feature": "working-rgb",
+        "group": "analysis",
+        "ipr_test_schema": 1,
+        "lcp_profile": "",
+        "lcp_sha256": "",
+        "lens_geometry_applied": false,
+        "lens_vignetting_applied": false,
+        "qt_version": "6.11.2",
+        "raw_normalization": true,
+        "reference": "",
+        "scene": "stack",
+        "settings": {
+          "automaticWhiteBalance": false,
+          "blacks": 0,
+          "blur": 0,
+          "clarity": 0,
+          "contrast": 0,
+          "dehaze": 0,
+          "denoiseChrominance": 0,
+          "denoiseLuminance": 0,
+          "exposure": 0,
+          "grading": [
+            {
+              "hue": 0,
+              "luminance": 0,
+              "saturation": 0
+            },
+            {
+              "hue": 0,
+              "luminance": 0,
+              "saturation": 0
+            },
+            {
+              "hue": 0,
+              "luminance": 0,
+              "saturation": 0
+            },
+            {
+              "hue": 0,
+              "luminance": 0,
+              "saturation": 0
+            }
+          ],
+          "gradingBalance": 0,
+          "gradingBlending": 50,
+          "grain": 0,
+          "grayscale": false,
+          "highlights": 0,
+          "mixerHue": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "mixerLuminance": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "mixerSaturation": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "saturation": 0,
+          "shadows": 0,
+          "sharpeningAmount": 0,
+          "sharpeningMasking": 0,
+          "sharpeningRadius": 1,
+          "temperature": 4924,
+          "texture": 0,
+          "tint": 0,
+          "toneCurves": [
+            [],
+            [],
+            [],
+            []
+          ],
+          "vibrance": 0,
+          "whites": 0
+        },
+        "source_sha256": "c5411e66362e9d0891e88cc13ab8cbc28a44bc95596187f148402c3bad540a91",
+        "value": 0
+      },
+      "seconds_decode_registration_and_merge": 184.155,
+      "peak_working_set_gb": 2.456203264,
+      "scratch_gb": 6.325895472,
+      "band_rows": 338,
+      "bayer_blend": {
+        "contributed": 31426115,
+        "pixels": 31427410,
+        "sum_of_blend": 26800565.905245423
+      },
+      "dng_round_trip": {
+        "bytes": 133926008,
+        "decoder": "ipr-camera-dng",
+        "error": "",
+        "render_mean_difference": 3.08669598368996e-05,
+        "render_worst_difference": 0.00040394067764282227,
+        "reopened": true,
+        "seconds_read": 2.11,
+        "seconds_write": 10.499,
+        "written": true
+      },
+      "dng_sha256": "c5411e66362e9d0891e88cc13ab8cbc28a44bc95596187f148402c3bad540a91",
+      "audit_worktree_dirty": true,
+      "stack_audit_sha256": "ef168d750e8e3a35ba6cf82f3fcae1658abf27871cd4d90c5817cd796801531a",
+      "rejected_share": 0.015586164862303605
+    }
+  }
+}

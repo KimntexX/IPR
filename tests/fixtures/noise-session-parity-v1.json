@@ -1,0 +1,104 @@
+{
+  "version": 1,
+  "description": "Metadata-only vectors. Each capture is [name, sequence, overrides]. Use an ASCII basename followed by .CR3. The default SHA-256 placeholder is the sequence plus one as 64 lower-case hexadecimal digits. Overrides replace defaults, including the fingerprint when supplied.",
+  "defaults": {
+    "make": "Canon", "model": "EOS R6 Mark III", "format": "CR3", "mode": "raw",
+    "dimensions_hw": [4640, 6960], "bayer": "RGGB",
+    "black_dn": [2048, 2048, 2048, 2048], "white_dn": [14351, 14351, 14351, 14351],
+    "iso": 1600, "shutter": [1, 200], "aperture": [28, 10], "signal_dn": [0, 1, -2, 0]
+  },
+  "expected_iso_layout": "[iso, reasons, dark fit names, dark reserve names, fit levels, reserved levels]. A level is [shutter rational, pairs of names]. In expected values use filenames without the common .CR3 suffix.",
+  "cases": [
+    {
+      "name": "complete-session-split-by-time-and-distinct-exposure",
+      "captures": [
+        ["d8",8,{"shutter":[5,1000],"black_dn":[2047,2048,2048,2049]}], ["d7",7,{}],
+        ["d6",6,{}], ["d5",5,{}], ["d4",4,{}], ["d3",3,{}], ["d2",2,{}],
+        ["d1",1,{"signal_dn":[-20,20,20,-20],"make":" CANON ","model":"EOS R6 MARK III"}],
+        ["f1a",11,{"shutter":[1,800],"signal_dn":[21,20,10,9]}], ["f1b",12,{"shutter":[2,1600],"role":"flat"}],
+        ["f4a",13,{"shutter":[1,320],"role":"flat"}], ["f4b",14,{"shutter":[1,320],"role":"flat"}],
+        ["f2a",15,{"shutter":[1,640],"role":"flat"}], ["f2b",16,{"shutter":[1,640],"role":"flat"}],
+        ["f3a",17,{"shutter":[1,500],"role":"flat"}], ["f3b",18,{"shutter":[1,500],"role":"flat"}],
+        ["f7a",19,{"shutter":[1,100],"role":"flat"}], ["f7b",20,{"shutter":[1,100],"role":"flat"}],
+        ["f5a",21,{"shutter":[1,250],"role":"flat"}], ["f5b",22,{"shutter":[1,250],"role":"flat"}],
+        ["f6a",23,{"shutter":[1,160],"role":"flat"}], ["f6b",24,{"shutter":[1,160],"role":"flat"}],
+        ["f8a",25,{"shutter":[1,80],"role":"flat"}], ["f8b",26,{"shutter":[1,80],"role":"flat"}],
+        ["f4c",27,{"shutter":[1,320],"role":"flat"}], ["f4d",28,{"shutter":[1,320],"role":"flat"}]
+      ],
+      "reason": null, "excluded": {},
+      "isos": [[1600, [], [["d1","d2"],["d3","d4"],["d5","d6"]], [["d7","d8"]],
+        [[[1,800],[["f1a","f1b"]]],[[1,640],[["f2a","f2b"]]],[[1,500],[["f3a","f3b"]]],
+         [[1,250],[["f5a","f5b"]]],[[1,160],[["f6a","f6b"]]],[[1,100],[["f7a","f7b"]]],[[1,80],[["f8a","f8b"]]]],
+        [[[1,320],[["f4a","f4b"],["f4c","f4d"]]]]]]
+    },
+    {
+      "name": "duplicate-does-not-fill-an-iso",
+      "captures": [["z-copy",8,{"iso":6400,"sha256":"0000000000000000000000000000000000000000000000000000000000000002"}],
+                   ["d2",3,{}], ["d1",1,{}], ["other-iso",2,{"iso":6400}]],
+      "reason":null, "excluded":{"z-copy":"duplicate_input","other-iso":"dark_count"},
+      "isos":[[1600,["dark_count","level_count"],[["d1","d2"]],[],[],[]],
+              [6400,["dark_count","level_count"],[],[],[],[]]]
+    },
+    {
+      "name": "mixed-mode-whole-session",
+      "captures": [["raw",1,{}],["compressed",2,{"mode":"c-raw"}]],
+      "reason":"different_camera_or_mode", "excluded":{"raw":"different_camera_or_mode","compressed":"different_camera_or_mode"}, "isos":[]
+    },
+    {
+      "name": "mixed-camera-whole-session",
+      "captures": [["r6",1,{}],["60d",2,{"model":"EOS 60D","format":"CR2"}]],
+      "reason":"different_camera_or_mode", "excluded":{"r6":"different_camera_or_mode","60d":"different_camera_or_mode"}, "isos":[]
+    },
+    {
+      "name": "changed-cfa-and-visible-dimensions",
+      "captures": [["full",1,{}],["crop",2,{"dimensions_hw":[2000,3000],"bayer":"GRBG"}]],
+      "reason":"different_camera_or_mode", "excluded":{"full":"different_camera_or_mode","crop":"different_camera_or_mode"}, "isos":[]
+    },
+    {
+      "name": "shutters-and-apertures-checked-before-pixels",
+      "captures": [
+        ["d1",1,{"shutter":[1,100]}],["d2",2,{"shutter":[1,100]}],
+        ["f1",3,{"role":"flat","shutter":[1,500]}],["f2",4,{"role":"flat","shutter":[1,400]}],
+        ["f3",5,{"role":"flat","shutter":[1,320]}],["f4",6,{"role":"flat","shutter":[1,320],"aperture":[14,5]}],
+        ["f5",7,{"role":"flat","aperture":[4,1]}],["f6",8,{"role":"flat","aperture":[4,1]}],
+        ["f7",9,{"role":"flat"}]],
+      "reason":null,
+      "excluded":{"d1":"exposure_drift","d2":"exposure_drift","f1":"exposure_drift","f2":"exposure_drift",
+                  "f5":"exposure_drift","f6":"exposure_drift","f7":"level_count"},
+      "isos":[[1600,["dark_count","level_count","exposure_drift"],[],[],[[[1,320],[["f3","f4"]]]],[]]]
+    },
+    {
+      "name": "orphan-preserves-following-complete-levels",
+      "captures": [["orphan",1,{"role":"flat","shutter":[1,800]}],
+                   ["f1a",2,{"role":"flat","shutter":[1,600]}],["f1b",3,{"role":"flat","shutter":[1,600]}],
+                   ["f2a",4,{"role":"flat","shutter":[1,400]}],["f2b",5,{"role":"flat","shutter":[1,400]}],
+                   ["f3a",6,{"role":"flat","shutter":[1,200]}],["f3b",7,{"role":"flat","shutter":[1,200]}]],
+      "reason":null, "excluded":{"orphan":"exposure_drift"},
+      "isos":[[1600,["dark_count","level_count","exposure_drift"],[],[],
+              [[[1,600],[["f1a","f1b"]]],[[1,200],[["f3a","f3b"]]]],[[[1,400],[["f2a","f2b"]]]]]]
+    },
+    {
+      "name": "white-level-conflict-is-per-iso-and-black-is-per-capture",
+      "captures": [["bad-a",1,{}],["bad-b",2,{"white_dn":[14350,14351,14351,14351]}],
+                   ["good-a",3,{"iso":6400}],["good-b",4,{"iso":6400,"black_dn":[2050,2048,2048,2048]}]],
+      "reason":null, "excluded":{"bad-a":"different_camera_or_mode","bad-b":"different_camera_or_mode"},
+      "isos":[[1600,["different_camera_or_mode"],[],[],[],[]],
+              [6400,["dark_count","level_count"],[["good-a","good-b"]],[],[],[]]]
+    },
+    {
+      "name": "invalid-metadata-is-recorded",
+      "captures": [["bad-black",1,{"black_dn":[2048,-1,2048,2048]}],
+                   ["bad-rational",2,{"shutter":[1,0]}],["no-pattern",3,{"bayer":"RGBG"}],
+                   ["no-order",4,{"sequence":null}],["no-signal",5,{"signal_dn":null}]],
+      "reason":"metadata_missing",
+      "excluded":{"bad-black":"metadata_missing","bad-rational":"metadata_missing","no-pattern":"mosaic_unsupported",
+                  "no-order":"metadata_missing","no-signal":"metadata_missing"}, "isos":[]
+    },
+    {
+      "name": "chronology-tie-resolved-by-name",
+      "captures": [["b",1,{"sha256":"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"}],["a",1,{}]],
+      "reason":null, "excluded":{},
+      "isos":[[1600,["dark_count","level_count"],[["a","b"]],[],[],[]]]
+    }
+  ]
+}

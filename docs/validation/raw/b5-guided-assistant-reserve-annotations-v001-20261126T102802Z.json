@@ -1,0 +1,229 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-11-26T10:28:02.972009+00:00",
+  "annotation_manifest_sha256": "a991250cfc378cb92af2f263cc14c84159c4a914a8ce2ce50a860d0df8c5c200",
+  "origin": "assistant visual annotation requested by user",
+  "human_verified": false,
+  "model_predictions_on_reserve": 0,
+  "annotation_sessions": 6,
+  "disjointness_checked_by": [
+    "source_sha256",
+    "capture_id",
+    "leakage_group"
+  ],
+  "development_input_sha256": {
+    "confirmation": "205648eb9d798760c40f5e883f0bcae76814283d566c3e53d30407948819aacf",
+    "synthetic_train": "6fcbbe3a6dcf6bd6b6a11d975a4678048fd02c2652d7df7750e6aa0b630a4181",
+    "manual_train": "9fcd9cd724103f187328c56dc9bd0c6a48254d66548bea176b9836baa7f838dd"
+  },
+  "gesture_iou_median": {
+    "trace": 0.7915058175640215,
+    "paint": 0.7664932371339774
+  },
+  "records": [
+    {
+      "case_id": "e4116b259f3d0b80ca2a",
+      "image_name": "IMG_4677.JPG",
+      "category": "person",
+      "capture_id": "85ef133555eddc886437e07f",
+      "leakage_group": "Canon EOS 60D|2025-03-13",
+      "native_size": [
+        3456,
+        5184
+      ],
+      "source_sha256": "fdb8e79f0c73f5c78d9e83570992a35849bd5350a2143463d3fb882ebb1ef6ac",
+      "reference_counts": {
+        "0": 16529369,
+        "128": 48071,
+        "255": 1338464
+      },
+      "reference_sha256": "fc803672e16a561dbde4a4886c1d165572a37a3065ddfa1af514965e1cd96c4d",
+      "gestures": {
+        "trace": {
+          "false_added": 316973,
+          "missing": 7543,
+          "iou": 0.8039695862784267
+        },
+        "paint": {
+          "false_added": 124651,
+          "missing": 164541,
+          "iou": 0.8023449968047625
+        }
+      },
+      "gesture_sha256": {
+        "trace": "2a58f19f0169b348d5d04387ba7771e06d1b637fc4461439e47cc4dbd78ab89e",
+        "paint": "a62db227045f62294e622366877294f22207590dcac4eaea48e219a2d4c56628"
+      }
+    },
+    {
+      "case_id": "1acbff0eae15e10c8071",
+      "image_name": "IMG_6253.JPG",
+      "category": "building",
+      "capture_id": "dd3894b0dfbe194c8851f845",
+      "leakage_group": "Canon EOS 60D|2025-06-08",
+      "native_size": [
+        3456,
+        5184
+      ],
+      "source_sha256": "35a8c40413328043464fc5145bd6517e73b267c9d3ed4af5fd7f29735e82cadd",
+      "reference_counts": {
+        "0": 17685511,
+        "128": 20479,
+        "255": 209914
+      },
+      "reference_sha256": "5febe27e99b931a8f2311bbcc4ee6b5bdb74f836cb4607d7bca0239ba099fcfc",
+      "gestures": {
+        "trace": {
+          "false_added": 164947,
+          "missing": 1835,
+          "iou": 0.5550830841298507
+        },
+        "paint": {
+          "false_added": 65518,
+          "missing": 16958,
+          "iou": 0.7005576694066049
+        }
+      },
+      "gesture_sha256": {
+        "trace": "82e7cfcf6017af7e206f72551b9108417c64b87a645d7cd0b4dd838442b88a73",
+        "paint": "3f1d1a5522e79d840a7c8271346394c80da04de7f738cd20bffe742a1340933e"
+      }
+    },
+    {
+      "case_id": "03ddbbf18cfb07d0044f",
+      "image_name": "IMG_6467.jpg",
+      "category": "rock",
+      "capture_id": "24b62120c23bb8d4e9be5d9c",
+      "leakage_group": "Canon EOS 60D|2025-06-21",
+      "native_size": [
+        5184,
+        3456
+      ],
+      "source_sha256": "1883c3e43a04da20cef80279082785cbbdf5ca9e3b153220fdb83fac740f3d3f",
+      "reference_counts": {
+        "0": 17205283,
+        "128": 68330,
+        "255": 642291
+      },
+      "reference_sha256": "39bce29a96da708694989bda0472f10da33bd90f077119dd823c5a892759d134",
+      "gestures": {
+        "trace": {
+          "false_added": 179087,
+          "missing": 2403,
+          "iou": 0.7790420488496161
+        },
+        "paint": {
+          "false_added": 73594,
+          "missing": 56586,
+          "iou": 0.8181551506177668
+        }
+      },
+      "gesture_sha256": {
+        "trace": "26a9856b74e83f30853d0dd6eced766238d2b1f7f9079475c3bbbc163fe9647d",
+        "paint": "0a497b4aa42fa52a140f6225118a7a8414560eb3bcd9afa20a56a70bd10d7fe6"
+      }
+    },
+    {
+      "case_id": "11581d1ec7e6221a4759",
+      "image_name": "IMG_8498.jpg",
+      "category": "dog",
+      "capture_id": "d2049f0cce42358dd4df6242",
+      "leakage_group": "Canon EOS 60D|2026-05-02",
+      "native_size": [
+        5184,
+        3456
+      ],
+      "source_sha256": "6d115c748bfbfcb7565a76ff70d70ebf21b591e6e986a861f8077fa19afdd225",
+      "reference_counts": {
+        "0": 13177651,
+        "128": 438596,
+        "255": 4299657
+      },
+      "reference_sha256": "255be1f31facb42d9e9976d7e83772b6730e36b64389fa4b8b752d85ee48995f",
+      "gestures": {
+        "trace": {
+          "false_added": 368444,
+          "missing": 29247,
+          "iou": 0.9148066847739584
+        },
+        "paint": {
+          "false_added": 112392,
+          "missing": 1076031,
+          "iou": 0.7306414774631923
+        }
+      },
+      "gesture_sha256": {
+        "trace": "a7ba6d154cb86f701ee4d67bead4513812294f103a943c942a8694c3976e59a1",
+        "paint": "de9b6ed4b3a8bcac6b91c27fb7448123068deb9bf98a738113d917e572d5d993"
+      }
+    },
+    {
+      "case_id": "29a98aca946ea9c4b8d4",
+      "image_name": "IMG_9221.jpg",
+      "category": "other",
+      "capture_id": "4c5e282019180b65dc277a11",
+      "leakage_group": "Canon EOS 60D|2026-07-17",
+      "native_size": [
+        2626,
+        3939
+      ],
+      "source_sha256": "e8a3e38f2675552153325a32055df8a0f28a72d69d6b4ce882c7d7d8328ba9e1",
+      "reference_counts": {
+        "0": 10325714,
+        "128": 10820,
+        "255": 7280
+      },
+      "reference_sha256": "393bb2b76fa4b200708257e52c2a05c9a2fe1485b32a244525a95fea51fd4e15",
+      "gestures": {
+        "trace": {
+          "false_added": 33863,
+          "missing": 0,
+          "iou": 0.17694383005614564
+        },
+        "paint": {
+          "false_added": 16848,
+          "missing": 0,
+          "iou": 0.3017241379310345
+        }
+      },
+      "gesture_sha256": {
+        "trace": "64810260a5ea02bc4bdca13db2676b3e3c46599dd8536d24e4a6502e5df1dbe5",
+        "paint": "825445e3e542799a1df509524c94c6c4c9fa23c981a2361564ef9f6bb315b11d"
+      }
+    },
+    {
+      "case_id": "0cbcef271f2f2bb012dc",
+      "image_name": "6V1A9071.jpg",
+      "category": "sky",
+      "capture_id": "70947157a73a470565581c84",
+      "leakage_group": "Canon EOS R6 Mark III|2026-07-16",
+      "native_size": [
+        4640,
+        6960
+      ],
+      "source_sha256": "0d3913481d84b244f5b41b5861857444dd86a1a093e34ae799ea5987c34c6f73",
+      "reference_counts": {
+        "0": 5906350,
+        "128": 211912,
+        "255": 26176138
+      },
+      "reference_sha256": "48eed7de0efd670faa4f7bd8f3c79b47389f3eb2620c694c165595db96f5cf61",
+      "gestures": {
+        "trace": {
+          "false_added": 147982,
+          "missing": 33718,
+          "iou": 0.9930975850284833
+        },
+        "paint": {
+          "false_added": 289605,
+          "missing": 675055,
+          "iou": 0.9635506171128466
+        }
+      },
+      "gesture_sha256": {
+        "trace": "6abb77d100c701837533586f0be0bd5cb6147ddeff0b22b053dd56c175696b09",
+        "paint": "742659e2e2411d273304819e82ad05286a90127aae4092da89b5641bf11250ad"
+      }
+    }
+  ]
+}

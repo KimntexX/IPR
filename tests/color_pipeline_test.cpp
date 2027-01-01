@@ -309,16 +309,34 @@ int main(int argc, char **argv)
     const ColorPipeline::WorkingImage gamutMapped =
         ColorPipeline::mapToSrgbGamut(outOfGamut, &error);
     const ipr::Vec4f mapped = imagetest::at<ipr::Vec4f>(gamutMapped.linearRgba, 0, 0);
-    const float mappedLuminance =
-        0.2126f * mapped[0] + 0.7152f * mapped[1] + 0.0722f * mapped[2];
-    if (!check(!gamutMapped.isNull() &&
-                   mapped[0] <= 1.0f && mapped[1] >= 0.0f &&
-                   mapped[2] >= 0.0f &&
-                   std::abs(mappedLuminance - 0.78464f) < 0.001f,
-               "gamut mapping should preserve luminance inside sRGB"))
+    // In Oklab (#93): the hue of the colour kept, where clipping the red channel would turn it.
+    const auto hueOf = [](const ipr::Vec3d &rgb) {
+        const ipr::Vec3d lab = WorkingColor::toOklab(rgb);
+        return std::atan2(lab[2], lab[1]) * 180.0 / 3.14159265358979;
+    };
+    const double sourceHue = hueOf({1.20, 0.70, 0.40});
+    const double mappedHue = hueOf({mapped[0], mapped[1], mapped[2]});
+    const double clippedHue = hueOf({1.0, 0.70, 0.40});
+    if (!check(!gamutMapped.isNull() && mapped[0] <= 1.0f && mapped[0] >= 0.0f && mapped[1] >= 0.0f &&
+                   mapped[1] <= 1.0f && mapped[2] >= 0.0f && mapped[2] <= 1.0f,
+               "gamut mapping should bring the colour inside sRGB"))
         return 1;
-    if (!check(mapped[1] > 0.70f && mapped[2] > 0.40f,
-               "gamut mapping should desaturate toward neutral instead of clipping channels"))
+    if (!check(std::abs(mappedHue - sourceHue) < 0.5 && std::abs(clippedHue - sourceHue) > 2.0,
+               "gamut mapping should keep the hue instead of clipping channels"))
+        return 1;
+    // A colour of the gamut, its primaries included, comes out unchanged.
+    ColorPipeline::WorkingImage primaries;
+    primaries.linearRgba = ipr::Image::create({4, 1}, ipr::Depth::F32, 4);
+    const ipr::Vec4f inGamut[4] = {{1, 0, 0, 1}, {0, 1, 0, 1}, {0, 0, 1, 1}, {0.3f, 0.5f, 0.2f, 1}};
+    for (int x = 0; x < 4; ++x)
+        imagetest::at<ipr::Vec4f>(primaries.linearRgba, 0, x) = inGamut[x];
+    WorkingColor::transform(primaries.linearRgba, WorkingColor::fromSrgb());
+    const ColorPipeline::WorkingImage kept = ColorPipeline::mapToSrgbGamut(primaries, &error);
+    bool unchanged = !kept.isNull();
+    for (int x = 0; unchanged && x < 4; ++x)
+        for (int c = 0; c < 3; ++c)
+            unchanged = unchanged && std::abs(imagetest::at<ipr::Vec4f>(kept.linearRgba, 0, x)[c] - inGamut[x][c]) < 1e-4f;
+    if (!check(unchanged, "gamut mapping should leave the colours of sRGB as they are"))
         return 1;
 
     QImage translucent(1, 1, QImage::Format_RGBA8888);

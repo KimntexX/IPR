@@ -57,6 +57,8 @@ modèle versionné constitue la référence commentée.
 | `layout` | `showImageInfo`, `showHistogram`, `showFilmstrip` | Visibilité, également modifiable dans Affichage. |
 | `sections` | `rawDevelopment`, `light`, `curves`, `color`, `mixer`, `grading`, `effects`, `denoise`, `sharpening`, `optics`, `export` | Onze groupes indépendants ; initialement Développement RAW / Profil et Lumière sont ouverts. |
 | `selection` | `toneCurveChannel=0`, `mixerBand=0`, `gradingZone=0` | Dernier canal de courbe, bande du mélangeur et zone du grading consultés. |
+| `profiles` | `hidden=` | Profils couleur retirés de la liste, par nom, séparés par `\|`, pour tous les boîtiers. |
+| `lens` | `source=auto`, `adobe` ou `lensfun` | Source des profils d’objectif des photos ouvertes pour la première fois. |
 | `export` | `format=JPEG`, `quality=92` | Dernier format choisi et qualité JPEG ; pas le répertoire de destination. |
 
 Les tailles se règlent avec les séparateurs souris/clavier et dans les

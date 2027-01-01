@@ -19,7 +19,7 @@ Distinguer exposition, WB, rendu de
 profil et gamut. Relever chemins/empreintes DCP/LCP, boîtier/objectif/ISO,
 dimensions, gains WB disponibles et version du moteur.
 
-Pour génération : groupe `raw` = neutre + `auto-wb` 0/1, RAW requis. Le
+Pour génération : groupe `raw` = neutre seul, RAW requis. Le
 générateur accepte seulement `all` ou un groupe, aucune option individuelle
 historique. Pour un TIFF neutre seul, exporter depuis l'IHM après vérification
 des réglages et du profil. Le catalogue ne génère pas des sweeps de

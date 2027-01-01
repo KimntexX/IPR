@@ -169,6 +169,30 @@ int main(int argc, char **argv)
     if (!check(recovered && recovered->settings.vibrance == 60, "the next save succeeds once the disk allows it"))
         return 1;
 
+    // An adjustment held off (long press on its label) shows the photo without it and records nothing.
+    if (!check(waitFor([&] { return !editor.busy(); }), "the preview settles before a hold")) return 1;
+    const QImage edited = provider.image();
+    const qsizetype stepsBeforeHold = editor.historySteps().size();
+    editor.suspendAdjustments({QStringLiteral("nothing")}, true);
+    if (!check(!editor.busy(), "an unknown adjustment cannot be held off")) return 1;
+    editor.suspendAdjustments({QStringLiteral("vibrance")}, true);
+    if (!check(waitFor([&] { return !editor.busy(); }), "the preview settles while held")) return 1;
+    const QImage held = provider.image();
+    if (!check(!held.isNull() && held != edited, "the held adjustment leaves the preview")) return 1;
+    if (!check(value(editor, "vibrance") == 60 && editor.historySteps().size() == stepsBeforeHold,
+               "holding an adjustment off changes neither the recipe nor its history")) return 1;
+    editor.suspendAdjustments({QStringLiteral("vibrance")}, false);
+    if (!check(waitFor([&] { return !editor.busy(); }) && provider.image() == edited,
+               "the release shows the adjustment again")) return 1;
+    editor.setAdjustment(QStringLiteral("vibrance"), 0);
+    if (!check(waitFor([&] { return !editor.busy(); }) && provider.image() == held,
+               "held off is the adjustment at its neutral value")) return 1;
+    editor.undo();
+    if (!check(value(editor, "vibrance") == 60, "the neutral comparison is undone")) return 1;
+    editor.suspendAdjustments({QStringLiteral("vibrance")}, true);
+    if (!check(awaitLoad(editor, other) && awaitLoad(editor, photo), "another photo opens while held")) return 1;
+    if (!check(provider.image() == edited, "opening a photo drops what was held off")) return 1;
+
     // The photos stay as they were, and no temporary file remains beside them.
     if (!check(bytesOf(photo) == photoBytes && bytesOf(other) == otherBytes, "the photos are never written"))
         return 1;

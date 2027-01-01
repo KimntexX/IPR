@@ -150,7 +150,7 @@ int main(int argc, char **argv)
     editor.clearImageSelection();
     for (const QString &target : {warm, annotated, source})
         editor.setImageSelected(QUrl::fromLocalFile(target), true);
-    editor.exportSelection(QUrl::fromLocalFile(exports), QStringLiteral("PNG"), 92);
+    editor.exportImages(editor.selectedImageUrls(), QUrl::fromLocalFile(exports), QStringLiteral("PNG"), 92);
     if (!check(editor.batchExporting() && editor.batchExportTotal() == 3, "the batch export starts")) return 1;
     if (!check(waitFor([&] { return !editor.batchExporting(); }) && editor.batchExportDone() == 3,
                "the batch export ends with every image")) return 1;
@@ -168,8 +168,19 @@ int main(int argc, char **argv)
     const QImage plain(source);
     if (!check(span(sourceOut) > span(plain), "an export carries its image's recipe")) return 1;
 
+    // One photo of the context menu, outside the selection: only that one, its URL given twice.
+    const QString single = QDir(directory.path()).filePath(QStringLiteral("single"));
+    QDir().mkpath(single);
+    const QString sourceUrl = QUrl::fromLocalFile(source).toString();
+    editor.exportImages({sourceUrl, sourceUrl, QStringLiteral("not a file")}, QUrl::fromLocalFile(single),
+                        QStringLiteral("PNG"), 92);
+    if (!check(editor.batchExporting() && editor.batchExportTotal() == 1, "a single photo's export starts")) return 1;
+    if (!check(waitFor([&] { return !editor.batchExporting(); }) && editor.batchExportDone() == 1 &&
+               QDir(single).entryList(QDir::Files) == QStringList{QStringLiteral("source-IPR.png")},
+               "only the given photo is exported")) return 1;
+
     // Cancel: stops between images, reports what was written.
-    editor.exportSelection(QUrl::fromLocalFile(exports), QStringLiteral("PNG"), 92);
+    editor.exportImages(editor.selectedImageUrls(), QUrl::fromLocalFile(exports), QStringLiteral("PNG"), 92);
     editor.cancelBatchExport();
     if (!check(waitFor([&] { return !editor.batchExporting(); }) &&
                editor.statusMessage().contains(QStringLiteral("annulé")), "a cancelled batch export stops")) {

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IPR — Références B5</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><strong>IPR · Annotation manuelle B5</strong><span>Local · sans modèle · aucune photo envoyée</span></header>
+<main>
+<aside>
+<label>Photo<select id="caseSelect"></select></label>
+<p id="metadata"></p>
+<label>Objet existant<select id="revisionSelect"><option value="">Nouvel objet</option></select></label>
+<label>Objet voulu<input id="name" placeholder="Ex. personne entière, pas seulement le pull"></label>
+<fieldset id="corpusIntent" hidden><legend>Corpus · intention et origine</legend>
+<label>Catégorie<select id="category"></select></label>
+<label>Étendue exacte<textarea id="extent" rows="3" placeholder="Ex. toute la personne visible à gauche, cheveux et chaussures inclus ; sans le voisin"></textarea></label>
+<label>Point de départ<select id="seedSelect"><option value="">Masque manuel vide</option></select></label>
+<button id="refreshProposals">Actualiser les propositions sauvegardées</button>
+<p>Une proposition SAM ou visuelle IA est un brouillon à corriger, jamais une vérité automatique. Son origine reste tracée après correction. L'importation crée un nouvel objet : sauvegardez le tracé courant avant.</p>
+<button id="importSeed">Importer ce point de départ dans un nouvel objet</button>
+</fieldset>
+<label>Difficulté<select id="difficulty"><option value="fond-simple">Fond simple</option><option value="faible-contraste">Faible contraste</option><option value="texture">Texture</option><option value="bord-fin">Bords fins / cheveux</option><option value="occlusion">Occlusion</option><option value="nuit-bruit">Nuit / bruit</option></select></label>
+<fieldset><legend>1. Tracer la référence</legend>
+<button data-tool="polygon" id="polygon">Contour à remplir (G)</button>
+<button data-tool="foreground">Pinceau objet (F)</button>
+<button data-tool="background">Effacer / fond (B)</button>
+<button data-tool="unknown">Bord incertain (U)</button>
+<button id="closePolygon">Fermer le contour (Entrée)</button>
+<label>Rayon du pinceau (% grand côté)<input type="range" id="radius" min="0.01" max="5" step="0.01" value="0.5"><output id="radiusValue">0,5 %</output></label>
+</fieldset>
+<fieldset><legend>2. Définir les clics à comparer</legend>
+<button data-tool="positive">Clic dans l'objet (P)</button><button data-tool="negative">Clic dans le fond (N)</button>
+<p>Le positif doit être dans le masque ; le négatif dans le fond, jamais dans une zone incertaine.</p>
+<div id="guidanceList" aria-label="Clics de guidage existants"></div>
+<p>Retirer un clic ne change pas le contour. Si vous retirez le seul positif, ajoutez-en un dans l’objet avant de valider.</p></fieldset>
+<div class="row"><button id="undo">Annuler · Ctrl+Z</button><button id="pan" data-tool="pan">Déplacer (V)</button></div>
+<label class="check"><input type="checkbox" id="completed">Contour complet vérifié</label>
+<fieldset id="corpusReview" hidden><legend>Corpus · validation humaine</legend>
+<label>État<select id="corpusStatus"><option value="draft">Brouillon · exclu</option><option value="preannotated_ai">Préannoté IA · à relire</option><option value="corrected">Corrigé · à relire</option><option value="reviewed">Relu · admissible à l'export</option></select></label>
+<label>Auteur de la relecture<input id="reviewer" placeholder="Votre prénom ou identifiant"></label>
+<label class="check"><input type="checkbox" id="humanVerified">J'ai vérifié le contour au zoom, les trous, la catégorie et l'étendue.</label>
+<p>« Relu » demande une confirmation explicite. Ce n'est pas une relecture indépendante par une seconde personne.</p>
+</fieldset>
+<button id="save" class="primary">Sauvegarder</button>
+<button id="saveDraft">Fermer et sauvegarder en brouillon</button>
+<p>La sauvegarde suffit pour transmettre votre tracé à l’analyse. L’export du corpus ci-dessous contient seulement les objets relus.</p><button id="export">Exporter les objets terminés · développement</button>
+<button id="exportReserve">Exporter la réserve · fichier séparé</button>
+<fieldset id="corpusPhoto" hidden><legend>Corpus · inventaire de la photo</legend>
+<p>Cochez une catégorie seulement si TOUS ses objets sont annotés et relus, ou si vous avez vérifié qu'elle est absente. Laissez les autres décochées.</p>
+<div id="exhaustiveClasses"></div>
+<p>Sujet(s) principal(aux) : le fond sera défini relativement à leur union. Facultatif.</p><div id="subjectChoices"></div>
+<label class="check"><input id="photoConfirmed" type="checkbox">J'ai inspecté toute la photo pour les catégories cochées.</label>
+<button id="savePhotoReview">Enregistrer l'inventaire de cette photo</button>
+<button id="corpusExport">Exporter les masques relus</button><button id="refreshCoverage">Afficher la couverture du corpus</button>
+<pre id="coverage"></pre>
+</fieldset>
+<p>Les gestes se sauvegardent en brouillon au changement de photo. Chaque sauvegarde crée une révision ; aucun original n'est modifié.</p>
+</aside>
+<section class="workspace">
+<nav><button id="fit">Ajuster</button><button id="zoomOut">−</button><span id="zoomText">100 %</span><button id="zoomIn">+</button><button id="actual">100 %</button><label class="check"><input type="checkbox" id="showMask" checked>Voir le masque</label></nav>
+<p id="instruction">Choisissez une photo. Tracez un contour, fermez-le puis ajoutez un clic positif.</p>
+<div id="viewport"><div id="surface"><img id="photo" alt="Photo à annoter"><canvas id="overlay"></canvas></div></div>
+<output id="status" role="status">Chargement…</output>
+</section>
+</main>
+<script src="app.js"></script>
+</body></html>

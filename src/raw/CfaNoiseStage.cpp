@@ -122,7 +122,8 @@ RawDevelopment::CfaStage makeStage(const RawInput::Input &input, const Settings 
     if (!settings.catalog || !settings.denoiser || !usableDivisor(settings.networkDivisor))
         return refuse(QStringLiteral("neural CFA stage not configured"));
     QString why;
-    auto law = NoiseLaw::resolve(*settings.catalog, input.make, input.model, int(std::lround(input.iso)), &why);
+    auto law = NoiseLaw::resolve(*settings.catalog, input.make, input.model, int(std::lround(input.iso)), &why,
+                                 input.rawMode);
     Pattern lawPattern = settings.measuredPattern;
     if (!law && settings.estimateUnqualified) {
         // The photo's own law, per site of its own cell.
@@ -157,7 +158,7 @@ RawDevelopment::CfaStage makeStage(const RawInput::Input &input, const Settings 
             qWarning().noquote() << "IPR neural CFA | left undenoised:" << why;
             if (report)
                 report(false, QCoreApplication::translate("CfaNoiseStage",
-                    "Le débruitage IA a échoué sur cette photo, développée sans lui. Le détail est dans le journal."));
+                    "Le débruitage IA a échoué sur cette photo, développée sans lui. Le détail est dans le journal (Aide > Ouvrir le dossier du journal)."));
             return true;
         };
         const auto planes = pack(mosaic, pattern, divisor);

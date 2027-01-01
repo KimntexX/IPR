@@ -1,0 +1,62 @@
+{
+    "schema_version":  1,
+    "created_utc":  "20261125T133906Z",
+    "assets":  "build-patch_detection/guided-sam-arbitration-20261125T133906Z",
+    "weights":  "build-patch_detection/models/sam2.1_hiera_tiny.pt",
+    "hashes":  {
+                   "docs/validation/raw/b5-guided-cutout-completion-tonal-edges-plan-v001-20261125T130517Z.json":  "1dcf85ed6b66527c5984217e9ec347a27ceb864c80b739304f2e941633c8f9ef",
+                   "docs/validation/raw/b5-guided-cutout-confirmation-plan-v001-20261124T124510Z.json":  "205648eb9d798760c40f5e883f0bcae76814283d566c3e53d30407948819aacf",
+                   "build-patch_detection/native-refine-cmake/Release/guideRefinementProbe.exe":  "ca38a828540f05146930b472191c4911550d582308005df3caf40810f57542cd",
+                   "build-patch_detection/native-refine-cmake/9539-diagnostic-guide.bin":  "edd77b7bf95f42d682cdb09bead8b9f07fe04535408776524a30ee3aee989d9d",
+                   "build-patch_detection/native-refine-cmake/9539-diagnostic-rgb8.bin":  "c7e1548fde537595566e83c3ddb3e5e6f3c8e329fee57ba88ff795c9ae7edbb7",
+                   "build-patch_detection/models/sam2.1_hiera_tiny.pt":  "7402e0d864fa82708a20fbd15bc84245c2f26dff0eb43a4b5b93452deb34be69",
+                   "tests/study_guided_sam_mask.py":  "db2b15f0f57acbf3768149e0a8005cb8ee5607ba5ecc2966792152a98bc0a106",
+                   "tests/guided_cutout_completion.py":  "f0af251dfd872a733303f656d9cdaca0ee34d3f571618e5051b39cef8bcbec08",
+                   "tests/evaluate_guided_cutout_confirmation.py":  "bc30adea1d625fafbd8f42ccc218c16fa188a07e6ea262298d4379668321cef2",
+                   "tests/study_guided_cutout_cnn.py":  "0d2aa5ea785c0329a359d708655c9c929f1642a5d6e847a29b3a0763906ab99a",
+                   "docs/validation/raw/b5-guided-sam-mask-result-v001-20261125T131621Z.json":  "792f9f07ee730ea08f1ac72b4a2d99b108fcd40a7385aa266f35cc5fba2e5c49",
+                   "tests/study_guided_sam_prompts.py":  "8e29e20f8bf2941067f887b0e8bb457e96f42f0740a2511425a419e1e968a1fa",
+                   "build-patch_detection/guided-sam-adaptation-20261125T132910Z/decoder-128.pt":  "0e03d9ec52b9680e1e7c7a88f16cc5c6d52f31909ae15ea1ce76616abf12e7bc",
+                   "docs/validation/raw/b5-guided-sam-tiles-result-v001-20261125T131904Z.json":  "41fb3be75f9223c7f0f40c46334c4478383c43bc44223f2cb96c34a5d5a20754",
+                   "tests/study_guided_sam_coverage.py":  "b8504cd76b954ba2e930fbe74de32d2f9e69b0ad29d6cc0bc6de89481e3b16d0",
+                   "tests/study_guided_sam_tiles.py":  "ef30185a5748fc8aad93384fb5ce37b7336e3da02ad1bc7623335f5897077846",
+                   "build-patch_detection/guided-cnn-expanded-20261122T111132Z/expanded-guides.json":  "6fcbbe3a6dcf6bd6b6a11d975a4678048fd02c2652d7df7750e6aa0b630a4181",
+                   "docs/validation/raw/b5-guided-cutout-boundary-plan-v001-20261122T162651Z.json":  "9fcd9cd724103f187328c56dc9bd0c6a48254d66548bea176b9836baa7f838dd",
+                   "tests/study_guided_sam_arbitration.py":  "e14af9567d1f7325468f682b368a6fc250abd949cfc16ed9ba9957b51feedd44",
+                   "tests/export_guided_cutout_user_guides.py":  "7f0c175eb6761229b5cf13eccc0de0437718fb76a1ac1e274296d98990cc64cf",
+                   "docs/validation/raw/b5-guided-sam-coverage-result-v001-20261125T133511Z.json":  "c230c08ab927bf795e50f111d80c5dd800ee755327e6cf5ba36db767fe0f0b1e"
+               },
+    "confirmation":  "docs/validation/raw/b5-guided-cutout-confirmation-plan-v001-20261124T124510Z.json",
+    "probe":  "build-patch_detection/native-refine-cmake/Release/guideRefinementProbe.exe",
+    "diagnostic":  {
+                       "crop":  [
+                                    1980,
+                                    1540,
+                                    4200,
+                                    3070
+                                ],
+                       "view":  [
+                                    2380,
+                                    1820,
+                                    3986,
+                                    2800
+                                ],
+                       "rgb":  "build-patch_detection/native-refine-cmake/9539-diagnostic-rgb8.bin",
+                       "guide":  "build-patch_detection/native-refine-cmake/9539-diagnostic-guide.bin",
+                       "ipr":  "build-patch_detection/native-refine-cmake/9539-diagnostic-ipr.bin"
+                   },
+    "max_seconds":  1200,
+    "selection":  "Development test only. Freeze complementary masks and train a small pixel arbiter in the disagreement area. Correct preservation sampling to its true class frequency. Exclude the arm diagnostic and all comparison and reserve scenes from training.",
+    "baseline":  "docs/validation/raw/b5-guided-sam-mask-result-v001-20261125T131621Z.json",
+    "tiles_baseline":  "docs/validation/raw/b5-guided-sam-tiles-result-v001-20261125T131904Z.json",
+    "decoder":  "build-patch_detection/guided-sam-adaptation-20261125T132910Z/decoder-128.pt",
+    "inner_loss_limit":  0.04,
+    "seed":  1729,
+    "steps":  1536,
+    "points_per_kind":  2500,
+    "synthetic_train":  "build-patch_detection/guided-cnn-expanded-20261122T111132Z/expanded-guides.json",
+    "manual_train":  "docs/validation/raw/b5-guided-cutout-boundary-plan-v001-20261122T162651Z.json",
+    "excluded_groups":  [
+                            "Canon EOS R6 Mark III|2026-10-13"
+                        ]
+}

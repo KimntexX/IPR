@@ -1,5 +1,7 @@
 #include "AdjustmentTable.h"
 
+#include <QStringList>
+
 #include <algorithm>
 #include <cmath>
 #include <iterator>
@@ -115,6 +117,30 @@ bool read(const Settings &settings, const QString &name, double &value)
     case Kind::Decimal: value = settings.*(entry->decimal); break;
     case Kind::Switch: value = settings.*(entry->toggle) ? 1.0 : 0.0; break;
     }
+    return true;
+}
+
+bool holdOff(Settings &shown, const Settings &neutral, const QString &key)
+{
+    const QStringList parts = key.split(QLatin1Char('/'));
+    if (parts.size() == 1) {
+        double value = 0.0;
+        return read(neutral, key, value) && write(shown, key, value) != Written::Unknown;
+    }
+    bool isIndex = false;
+    const int mask = parts.value(1).toInt(&isIndex);
+    if (parts.size() > 3 || parts.front() != QLatin1String("mask") || !isIndex || mask < 0 ||
+        mask >= int(shown.localMasks.size()))
+        return false;
+    LocalAdjustments::Mask &held = shown.localMasks[size_t(mask)];
+    if (parts.size() == 2) {
+        held.visible = false;
+        return true;
+    }
+    const int parameter = LocalAdjustments::parameterNamed(parts.at(2));
+    if (parameter < 0)
+        return false;
+    held.values[size_t(parameter)] = LocalAdjustments::Values{}[size_t(parameter)];
     return true;
 }
 

@@ -1,0 +1,2 @@
+# Optional local browser probe; Edge installed separately.
+playwright==1.65.2

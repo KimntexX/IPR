@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "data_version": "v001",
+  "campaign": "retouch-guided-source-workflow",
+  "created_utc": "2026-11-15T17:15:42.082938+00:00",
+  "base_commit": "2d43ef1f4b7616b25e3c2499155d39f457d8d962",
+  "integrated_dev_commit": "99748a5ae58f725b128d7251b5d4be8e2bbe328d",
+  "candidate_dirty": true,
+  "environment": {
+    "platform": "Windows x64",
+    "compiler": "MSVC 2022 Release",
+    "qt": "6.11.2",
+    "QT_QPA_PLATFORM": "offscreen",
+    "QSG_RHI_BACKEND": "software"
+  },
+  "source_sha256": {
+    "src/qml/RetouchPanel.qml": "a90e4d5f3d58a00e3ce852888893079e77e6a162ee08f7e66dd2ebc5464cdb97",
+    "src/qml/MaskOverlay.qml": "b06d8347c9cac0474050a5b70d02c7a8bdbbe64de844524de4332cc4b297fd60",
+    "tests/retouch_qml_test.cpp": "551684d40c170ecbaf2bb1b2f1c31650ad87ca9f0ac80ee8979bd70adcf0ab5d"
+  },
+  "build": {
+    "targets": [
+      "retouchQmlTests",
+      "retouchTests",
+      "editorRetouchTests",
+      "masksQmlTests",
+      "appIPR"
+    ],
+    "exit_code": 0
+  },
+  "tests": [
+    {
+      "name": "retouchTests",
+      "seconds": 0.923184,
+      "passed": true
+    },
+    {
+      "name": "editorRetouchTests",
+      "seconds": 3.25627,
+      "passed": true
+    },
+    {
+      "name": "retouchQmlTests",
+      "seconds": 2.91427,
+      "passed": true
+    },
+    {
+      "name": "masksQmlTests",
+      "seconds": 3.50132,
+      "passed": true
+    }
+  ],
+  "smoke_launch": {
+    "arguments": [
+      "--smoke-test"
+    ],
+    "exit_code": 0,
+    "timeout_ms": 15000
+  },
+  "behaviors_checked": [
+    "Source choice disabled before painting a target",
+    "First clone stroke automatically opens source selection",
+    "A click outside the photo leaves source selection active",
+    "A click inside the photo away from the handle sets the source without painting",
+    "Source choice returns to the brush",
+    "Undo and redo restore source offsets",
+    "Geometry frame and inverse remain supplied",
+    "Explicit paint and finish commands release source selection",
+    "Finish preserves the correction",
+    "Heal shares the guided workflow",
+    "Existing mask overlay interactions pass"
+  ],
+  "limitations": [
+    "Generated PNG fixture, no new RAW comparison",
+    "Offscreen interaction tests do not constitute user visual acceptance",
+    "No new photographic algorithm or recipe format",
+    "Earlier 60-case numeric audit predates this merge and was not rerun"
+  ]
+}

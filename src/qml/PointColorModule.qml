@@ -72,6 +72,7 @@ ColumnLayout {
         spacing: 6
 
         PreferenceButton {
+            HelpTip { text: qsTr("Prélève dans la photo une couleur à retoucher et ses teintes voisines.") }
             id: pickButton
             objectName: "pointColorPicker"
             Layout.fillWidth: true
@@ -159,6 +160,7 @@ ColumnLayout {
 
                         MouseArea {
                             anchors.fill: parent
+                            HelpTip { text: qsTr("Sélectionne cet échantillon de couleur pour le modifier.") }
                             onClicked: root.selected = parent.index
                         }
                     }
@@ -185,7 +187,7 @@ ColumnLayout {
             hoverEnabled: true
             enabled: root.hasPoint
             Accessible.name: qsTr("Retirer la couleur sélectionnée")
-            ToolTip.visible: hovered
+            HelpTip { text: parent.ToolTip.text }
             ToolTip.text: Accessible.name
             onClicked: root.editor.removePointColor(root.selected)
             background: Rectangle {
@@ -198,6 +200,7 @@ ColumnLayout {
     }
 
     AdjustmentControl {
+        helpText: qsTr("Déplace la teinte des couleurs retenues par l’échantillon.")
         id: hueControl
         label: qsTr("Changement de teinte")
         valueText: Math.round(value)
@@ -208,6 +211,7 @@ ColumnLayout {
         onValueEdited: (value) => root.commit(0, value)
     }
     AdjustmentControl {
+        helpText: qsTr("Renforce ou atténue les couleurs retenues par l’échantillon.")
         id: saturationControl
         label: qsTr("Changement de saturation")
         valueText: Math.round(value)
@@ -218,6 +222,7 @@ ColumnLayout {
         onValueEdited: (value) => root.commit(1, value)
     }
     AdjustmentControl {
+        helpText: qsTr("Éclaircit ou assombrit les couleurs retenues par l’échantillon.")
         id: luminanceControl
         label: qsTr("Changement de luminance")
         valueText: Math.round(value)
@@ -228,6 +233,7 @@ ColumnLayout {
         onValueEdited: (value) => root.commit(2, value)
     }
     AdjustmentControl {
+        helpText: qsTr("Rapproche ou écarte les teintes et luminosités autour de la couleur prélevée.")
         id: varianceControl
         label: qsTr("Variance")
         valueText: Math.round(value)
@@ -237,6 +243,7 @@ ColumnLayout {
         onValueEdited: (value) => root.commit(3, value)
     }
     AdjustmentControl {
+        helpText: qsTr("Élargit ou resserre la plage de couleurs autour de l’échantillon.")
         id: rangeControl
         label: qsTr("Gamme")
         valueText: Math.round(value)
@@ -249,6 +256,7 @@ ColumnLayout {
     }
 
     PreferenceCheckBox {
+        HelpTip { text: qsTr("Met en évidence les pixels concernés par l’échantillon.") }
         id: overlayBox
         objectName: "pointColorRangeOverlay"
         Layout.fillWidth: true

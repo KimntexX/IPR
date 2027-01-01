@@ -1,0 +1,76 @@
+{
+  "campaign_id": "p1-stack-rounding-v001-20261205T112754Z",
+  "analyzer_version": 1,
+  "protocol": "P1 O6 and issue #31",
+  "protocol_version": 1,
+  "schema_version": 1,
+  "data_version": 1,
+  "measured_at_utc": "2026-12-05T11:27:54.657203+00:00",
+  "analyzer": "tests/audit_p1_stack_rounding.py",
+  "parent_stack_proof": "p1-o6-empilement-v001-20261205T111747Z.json",
+  "candidate_commit": "8b88ebe",
+  "source": "6V1A9819.CR3",
+  "camera_rgb_cache_sha256": "3d7adc757a04c4f7207cdf0d1366a2ab8e3a5fe64f0c91436a194b0402b5dc9d",
+  "transform": [
+    0.9961164921354738,
+    -0.005576113315526553,
+    37.278502255068354,
+    0.005676561438806338,
+    0.9982511101716762,
+    -9.214621275895887,
+    -2.579286832225348e-07,
+    4.811037560616823e-07,
+    1
+  ],
+  "metric": "Absolute difference in square-root camera luminance. The same homography and camera RGB are sampled at exact positions and at positions rounded to 1/32 px. No local field or merge.",
+  "results": [
+    {
+      "roi_xywh": [
+        903,
+        1483,
+        512,
+        512
+      ],
+      "n": 262144,
+      "p50": 4.970194810753614e-05,
+      "p95": 0.0001960846479547945,
+      "max": 0.0009200262931591957,
+      "maximum_xy": [
+        1307,
+        1878
+      ]
+    },
+    {
+      "roi_xywh": [
+        2063,
+        3223,
+        512,
+        512
+      ],
+      "n": 262144,
+      "p50": 7.840184030763475e-05,
+      "p95": 0.0003105453904111488,
+      "max": 0.0013671351041674162,
+      "maximum_xy": [
+        2363,
+        3513
+      ]
+    },
+    {
+      "roi_xywh": [
+        3223,
+        4963,
+        512,
+        512
+      ],
+      "n": 262144,
+      "p50": 6.389753342109228e-05,
+      "p95": 0.00025403992572218674,
+      "max": 0.0010230576184848753,
+      "maximum_xy": [
+        3408,
+        5119
+      ]
+    }
+  ]
+}

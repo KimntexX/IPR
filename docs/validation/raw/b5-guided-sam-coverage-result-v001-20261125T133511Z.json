@@ -1,0 +1,1340 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-11-25T13:37:10.138747+00:00",
+  "plan_sha256": "65d162f1ebe7635ef0995629aa72f65d9caa089901ac90f0a8866ee382d1bae9",
+  "records": [
+    {
+      "image": "IMG_8658.jpg",
+      "category": "person",
+      "object_id": "8dfed64e452462e93d03daeb30dc4288",
+      "guide": "paint",
+      "baseline": {
+        "false_added": 89286,
+        "missing": 60504
+      },
+      "truth_sha256": "907c21296f097207489f1da4e36b85526a374b0c5ec9cad754ee49afc3677ebc",
+      "gesture_sha256": "c3878a56cc93dded8cc3c81a891835e223b1099e5209a2bc47f90b86ccccc4d1",
+      "variants": {
+        "global": {
+          "false_added": 10581,
+          "missing": 70110,
+          "reduction": 0.46130582815942317
+        },
+        "far_background": {
+          "false_added": 11042,
+          "missing": 69694,
+          "reduction": 0.4610054075705988
+        },
+        "box_and_points": {
+          "false_added": 1583,
+          "missing": 874132,
+          "reduction": -4.846284798718205
+        },
+        "lifted_shadows": {
+          "false_added": 12820,
+          "missing": 70041,
+          "reduction": 0.44681887976500434
+        },
+        "majority_keep_global": {
+          "false_added": 10621,
+          "missing": 70872,
+          "reduction": 0.4559516656652647
+        },
+        "tiles_majority": {
+          "false_added": 11449,
+          "missing": 61893,
+          "reduction": 0.5103678483209827
+        },
+        "tiles_agreement": {
+          "false_added": 11202,
+          "missing": 65188,
+          "reduction": 0.49001936043794647
+        },
+        "tight": {
+          "false_added": 11345,
+          "missing": 68942,
+          "reduction": 0.4640029374457574
+        },
+        "adapted": {
+          "false_added": 10884,
+          "missing": 219653,
+          "reduction": -0.539068028573336
+        },
+        "auxiliary_majority": {
+          "false_added": 10302,
+          "missing": 76235,
+          "reduction": 0.4222778556645971
+        },
+        "native_agreement": {
+          "false_added": 10491,
+          "missing": 64099,
+          "reduction": 0.5020361839909206
+        },
+        "native_agreement_protected": {
+          "false_added": 10491,
+          "missing": 64099,
+          "reduction": 0.5020361839909206
+        },
+        "pixel_oracle": {
+          "false_added": 434,
+          "missing": 28508,
+          "reduction": 0.8067828292943454
+        }
+      }
+    },
+    {
+      "image": "IMG_8658.jpg",
+      "category": "person",
+      "object_id": "8dfed64e452462e93d03daeb30dc4288",
+      "guide": "trace",
+      "baseline": {
+        "false_added": 108136,
+        "missing": 38848
+      },
+      "truth_sha256": "907c21296f097207489f1da4e36b85526a374b0c5ec9cad754ee49afc3677ebc",
+      "gesture_sha256": "e2e1017e9f2ca87324d3038fe962fa173de3b862ede6a81ddcc8dea343aa425c",
+      "variants": {
+        "global": {
+          "false_added": 17802,
+          "missing": 37967,
+          "reduction": 0.6205777499591792
+        },
+        "far_background": {
+          "false_added": 18906,
+          "missing": 36247,
+          "reduction": 0.624768682305557
+        },
+        "box_and_points": {
+          "false_added": 2123,
+          "missing": 1007677,
+          "reduction": -5.8701355249550975
+        },
+        "lifted_shadows": {
+          "false_added": 19495,
+          "missing": 35185,
+          "reduction": 0.6279867196429544
+        },
+        "majority_keep_global": {
+          "false_added": 17813,
+          "missing": 37824,
+          "reduction": 0.6214758068905459
+        },
+        "tiles_majority": {
+          "false_added": 19468,
+          "missing": 30312,
+          "reduction": 0.6613236814891417
+        },
+        "tiles_agreement": {
+          "false_added": 18597,
+          "missing": 33002,
+          "reduction": 0.6489481848364448
+        },
+        "tight": {
+          "false_added": 18466,
+          "missing": 35905,
+          "reduction": 0.6300889892777445
+        },
+        "adapted": {
+          "false_added": 13227,
+          "missing": 185009,
+          "reduction": -0.3486910139879171
+        },
+        "auxiliary_majority": {
+          "false_added": 16300,
+          "missing": 37963,
+          "reduction": 0.6308237631306809
+        },
+        "native_agreement": {
+          "false_added": 18116,
+          "missing": 31219,
+          "reduction": 0.6643512219017036
+        },
+        "native_agreement_protected": {
+          "false_added": 18116,
+          "missing": 31219,
+          "reduction": 0.6643512219017036
+        },
+        "pixel_oracle": {
+          "false_added": 584,
+          "missing": 14232,
+          "reduction": 0.8991999129156915
+        }
+      }
+    },
+    {
+      "image": "6V1A9946.jpg",
+      "category": "building",
+      "object_id": "449e3df23e8d25b2084680a11b5ee87b",
+      "guide": "paint",
+      "baseline": {
+        "false_added": 75761,
+        "missing": 110303
+      },
+      "truth_sha256": "33624abadc3cbfbcc4276a6c20ce0075c4643d1706bf3baab7afedaac1c893eb",
+      "gesture_sha256": "dd9304c25baf6ee2030a2e6b398bb907028bcba18b54d9bb5f60c429c7514264",
+      "variants": {
+        "global": {
+          "false_added": 4124,
+          "missing": 136606,
+          "reduction": 0.24364734714936795
+        },
+        "far_background": {
+          "false_added": 4350,
+          "missing": 131924,
+          "reduction": 0.2675960959669791
+        },
+        "box_and_points": {
+          "false_added": 1481,
+          "missing": 172125,
+          "reduction": 0.06695545618711841
+        },
+        "lifted_shadows": {
+          "false_added": 4422,
+          "missing": 137346,
+          "reduction": 0.23806862154957434
+        },
+        "majority_keep_global": {
+          "false_added": 4135,
+          "missing": 136661,
+          "reduction": 0.2432926304927337
+        },
+        "tiles_majority": {
+          "false_added": 1497,
+          "missing": 125505,
+          "reduction": 0.3174284117292974
+        },
+        "tiles_agreement": {
+          "false_added": 3616,
+          "missing": 132500,
+          "reduction": 0.2684452661449824
+        },
+        "tight": {
+          "false_added": 5078,
+          "missing": 133191,
+          "reduction": 0.2568739788459885
+        },
+        "adapted": {
+          "false_added": 71006,
+          "missing": 53934,
+          "reduction": 0.3285106200017198
+        },
+        "auxiliary_majority": {
+          "false_added": 5985,
+          "missing": 119545,
+          "reduction": 0.3253396680712013
+        },
+        "native_agreement": {
+          "false_added": 4035,
+          "missing": 122457,
+          "reduction": 0.32016940407601685
+        },
+        "native_agreement_protected": {
+          "false_added": 4035,
+          "missing": 122457,
+          "reduction": 0.32016940407601685
+        },
+        "pixel_oracle": {
+          "false_added": 152,
+          "missing": 43436,
+          "reduction": 0.7657365207670479
+        }
+      }
+    },
+    {
+      "image": "6V1A9946.jpg",
+      "category": "building",
+      "object_id": "449e3df23e8d25b2084680a11b5ee87b",
+      "guide": "trace",
+      "baseline": {
+        "false_added": 67835,
+        "missing": 64775
+      },
+      "truth_sha256": "33624abadc3cbfbcc4276a6c20ce0075c4643d1706bf3baab7afedaac1c893eb",
+      "gesture_sha256": "652777c71f4c79bbdaac12f9080e6d77254e2841bc995c6620fda3377a3698ae",
+      "variants": {
+        "global": {
+          "false_added": 3920,
+          "missing": 117297,
+          "reduction": 0.08591358117789005
+        },
+        "far_background": {
+          "false_added": 4292,
+          "missing": 113585,
+          "reduction": 0.11110021868637358
+        },
+        "box_and_points": {
+          "false_added": 1486,
+          "missing": 180665,
+          "reduction": -0.373584194253827
+        },
+        "lifted_shadows": {
+          "false_added": 4121,
+          "missing": 117005,
+          "reduction": 0.08659980393635472
+        },
+        "majority_keep_global": {
+          "false_added": 3920,
+          "missing": 117260,
+          "reduction": 0.08619259482693613
+        },
+        "tiles_majority": {
+          "false_added": 1330,
+          "missing": 106734,
+          "reduction": 0.18509916295905285
+        },
+        "tiles_agreement": {
+          "false_added": 3274,
+          "missing": 112160,
+          "reduction": 0.1295226604328482
+        },
+        "tight": {
+          "false_added": 3212,
+          "missing": 113696,
+          "reduction": 0.11840735992760727
+        },
+        "adapted": {
+          "false_added": 60816,
+          "missing": 53796,
+          "reduction": 0.13572128798733127
+        },
+        "auxiliary_majority": {
+          "false_added": 4393,
+          "missing": 109815,
+          "reduction": 0.13876781539853705
+        },
+        "native_agreement": {
+          "false_added": 3345,
+          "missing": 101528,
+          "reduction": 0.2091622049619184
+        },
+        "native_agreement_protected": {
+          "false_added": 3345,
+          "missing": 101528,
+          "reduction": 0.2091622049619184
+        },
+        "pixel_oracle": {
+          "false_added": 419,
+          "missing": 36715,
+          "reduction": 0.7199758690898123
+        }
+      }
+    },
+    {
+      "image": "IMG_8773.jpg",
+      "category": "person",
+      "object_id": "9b9027c7c73b0b5dc1972408d36ef0a3",
+      "guide": "paint",
+      "baseline": {
+        "false_added": 145745,
+        "missing": 35470
+      },
+      "truth_sha256": "71363292161bacd3f79c424949f658e73fd10395f821a02b3e77d32d4f87584b",
+      "gesture_sha256": "99a1b545ea800ac1c8005089093bb905c478552f17b7f2dbb7da81efb5a6508a",
+      "variants": {
+        "global": {
+          "false_added": 17377,
+          "missing": 35756,
+          "reduction": 0.7067957950500786
+        },
+        "far_background": {
+          "false_added": 19354,
+          "missing": 34680,
+          "reduction": 0.7018238004580195
+        },
+        "box_and_points": {
+          "false_added": 1464,
+          "missing": 227235,
+          "reduction": -0.26203128880059595
+        },
+        "lifted_shadows": {
+          "false_added": 22139,
+          "missing": 33621,
+          "reduction": 0.692299202604641
+        },
+        "majority_keep_global": {
+          "false_added": 17385,
+          "missing": 35498,
+          "reduction": 0.708175371795933
+        },
+        "tiles_majority": {
+          "false_added": 8906,
+          "missing": 35341,
+          "reduction": 0.7558314709047265
+        },
+        "tiles_agreement": {
+          "false_added": 13014,
+          "missing": 34751,
+          "reduction": 0.7364180669370637
+        },
+        "tight": {
+          "false_added": 16144,
+          "missing": 36378,
+          "reduction": 0.7101674806169467
+        },
+        "adapted": {
+          "false_added": 12086,
+          "missing": 78090,
+          "reduction": 0.5023811494633447
+        },
+        "auxiliary_majority": {
+          "false_added": 16444,
+          "missing": 34524,
+          "reduction": 0.7187429296691775
+        },
+        "native_agreement": {
+          "false_added": 11849,
+          "missing": 33784,
+          "reduction": 0.7481830974257098
+        },
+        "native_agreement_protected": {
+          "false_added": 11849,
+          "missing": 33784,
+          "reduction": 0.7481830974257098
+        },
+        "pixel_oracle": {
+          "false_added": 745,
+          "missing": 19357,
+          "reduction": 0.8890709930193417
+        }
+      }
+    },
+    {
+      "image": "IMG_8773.jpg",
+      "category": "person",
+      "object_id": "9b9027c7c73b0b5dc1972408d36ef0a3",
+      "guide": "trace",
+      "baseline": {
+        "false_added": 82380,
+        "missing": 30281
+      },
+      "truth_sha256": "71363292161bacd3f79c424949f658e73fd10395f821a02b3e77d32d4f87584b",
+      "gesture_sha256": "db29889fb037f8100252f2f17cee72307d79fbb6f3e818e76d7384dd35a5173d",
+      "variants": {
+        "global": {
+          "false_added": 16535,
+          "missing": 26024,
+          "reduction": 0.6222383966057464
+        },
+        "far_background": {
+          "false_added": 17507,
+          "missing": 24642,
+          "reduction": 0.6258776328986961
+        },
+        "box_and_points": {
+          "false_added": 2254,
+          "missing": 267474,
+          "reduction": -1.3941559190846877
+        },
+        "lifted_shadows": {
+          "false_added": 20511,
+          "missing": 22776,
+          "reduction": 0.6157765331392407
+        },
+        "majority_keep_global": {
+          "false_added": 16549,
+          "missing": 25608,
+          "reduction": 0.6258066234100532
+        },
+        "tiles_majority": {
+          "false_added": 11848,
+          "missing": 22051,
+          "reduction": 0.6991061680617072
+        },
+        "tiles_agreement": {
+          "false_added": 14010,
+          "missing": 22335,
+          "reduction": 0.6773950169091345
+        },
+        "tight": {
+          "false_added": 15071,
+          "missing": 25873,
+          "reduction": 0.6365734371255359
+        },
+        "adapted": {
+          "false_added": 15749,
+          "missing": 90682,
+          "reduction": 0.05529863928067388
+        },
+        "auxiliary_majority": {
+          "false_added": 16504,
+          "missing": 24270,
+          "reduction": 0.638082388759198
+        },
+        "native_agreement": {
+          "false_added": 13434,
+          "missing": 21289,
+          "reduction": 0.6917921907314865
+        },
+        "native_agreement_protected": {
+          "false_added": 13434,
+          "missing": 21289,
+          "reduction": 0.6917921907314865
+        },
+        "pixel_oracle": {
+          "false_added": 1281,
+          "missing": 6680,
+          "reduction": 0.9293366826142143
+        }
+      }
+    },
+    {
+      "image": "IMG_6794.jpg",
+      "category": "other",
+      "object_id": "ff576210bac1ea2d9380c38e9fdc3dfa",
+      "guide": "paint",
+      "baseline": {
+        "false_added": 14556,
+        "missing": 424
+      },
+      "truth_sha256": "ac99d4deeac3f729894d4890f99f271886cf3354696a3af9a55d7300378f8e3f",
+      "gesture_sha256": "3d254c0bc664909eeb80182213160ceba8b1cf2e0e502414a892f837e6eac896",
+      "variants": {
+        "global": {
+          "false_added": 2906,
+          "missing": 176,
+          "reduction": 0.7942590120160213
+        },
+        "far_background": {
+          "false_added": 2964,
+          "missing": 182,
+          "reduction": 0.7899866488651536
+        },
+        "box_and_points": {
+          "false_added": 2463,
+          "missing": 19,
+          "reduction": 0.8343124165554072
+        },
+        "lifted_shadows": {
+          "false_added": 2570,
+          "missing": 175,
+          "reduction": 0.8167556742323098
+        },
+        "majority_keep_global": {
+          "false_added": 2893,
+          "missing": 175,
+          "reduction": 0.7951935914552737
+        },
+        "tiles_majority": {
+          "false_added": 2043,
+          "missing": 75,
+          "reduction": 0.8586114819759679
+        },
+        "tiles_agreement": {
+          "false_added": 2586,
+          "missing": 90,
+          "reduction": 0.8213618157543391
+        },
+        "tight": {
+          "false_added": 3486,
+          "missing": 266,
+          "reduction": 0.7495327102803738
+        },
+        "adapted": {
+          "false_added": 2885,
+          "missing": 6,
+          "reduction": 0.8070093457943925
+        },
+        "auxiliary_majority": {
+          "false_added": 2737,
+          "missing": 140,
+          "reduction": 0.8079439252336449
+        },
+        "native_agreement": {
+          "false_added": 2384,
+          "missing": 74,
+          "reduction": 0.8359145527369827
+        },
+        "native_agreement_protected": {
+          "false_added": 2384,
+          "missing": 74,
+          "reduction": 0.8359145527369827
+        },
+        "pixel_oracle": {
+          "false_added": 1863,
+          "missing": 0,
+          "reduction": 0.8756341789052069
+        }
+      }
+    },
+    {
+      "image": "IMG_6794.jpg",
+      "category": "other",
+      "object_id": "ff576210bac1ea2d9380c38e9fdc3dfa",
+      "guide": "trace",
+      "baseline": {
+        "false_added": 14664,
+        "missing": 2379
+      },
+      "truth_sha256": "ac99d4deeac3f729894d4890f99f271886cf3354696a3af9a55d7300378f8e3f",
+      "gesture_sha256": "466504aee5fb2a1a1aea5a0e7fc7e713fb4b7a94679b17ab5479a06df41de5b6",
+      "variants": {
+        "global": {
+          "false_added": 4116,
+          "missing": 770,
+          "reduction": 0.7133133837939329
+        },
+        "far_background": {
+          "false_added": 4126,
+          "missing": 743,
+          "reduction": 0.71431086076395
+        },
+        "box_and_points": {
+          "false_added": 3308,
+          "missing": 17,
+          "reduction": 0.8049052396878483
+        },
+        "lifted_shadows": {
+          "false_added": 3795,
+          "missing": 756,
+          "reduction": 0.7329695476148566
+        },
+        "majority_keep_global": {
+          "false_added": 4100,
+          "missing": 761,
+          "reduction": 0.7147802616910168
+        },
+        "tiles_majority": {
+          "false_added": 2476,
+          "missing": 390,
+          "reduction": 0.8318371178783078
+        },
+        "tiles_agreement": {
+          "false_added": 3602,
+          "missing": 595,
+          "reduction": 0.7537405386375639
+        },
+        "tight": {
+          "false_added": 4550,
+          "missing": 906,
+          "reduction": 0.6798685677404213
+        },
+        "adapted": {
+          "false_added": 3363,
+          "missing": 3,
+          "reduction": 0.8024995599366309
+        },
+        "auxiliary_majority": {
+          "false_added": 3693,
+          "missing": 604,
+          "reduction": 0.7478730270492284
+        },
+        "native_agreement": {
+          "false_added": 3226,
+          "missing": 371,
+          "reduction": 0.7889456081675761
+        },
+        "native_agreement_protected": {
+          "false_added": 3226,
+          "missing": 371,
+          "reduction": 0.7889456081675761
+        },
+        "pixel_oracle": {
+          "false_added": 2347,
+          "missing": 0,
+          "reduction": 0.8622895030217684
+        }
+      }
+    },
+    {
+      "image": "6V1A9238-2.jpg",
+      "category": "sky",
+      "object_id": "30455dd71f2a4e2876e8af5a91d7d6ec",
+      "guide": "paint",
+      "baseline": {
+        "false_added": 53660,
+        "missing": 57365
+      },
+      "truth_sha256": "01b1cceeaffc89c1d463e769fa37081bda2aa868523298a3c63cbff2d0db4c9c",
+      "gesture_sha256": "395a36838a63cace57b0eba35ccce0a9c7c91171fb8357d0fc6e68b20dae0bc7",
+      "variants": {
+        "global": {
+          "false_added": 26428,
+          "missing": 254422,
+          "reduction": -1.5296104480972754
+        },
+        "far_background": {
+          "false_added": 22689,
+          "missing": 249982,
+          "reduction": -1.4559423553253772
+        },
+        "box_and_points": {
+          "false_added": 126202,
+          "missing": 1698613,
+          "reduction": -15.43607295654132
+        },
+        "lifted_shadows": {
+          "false_added": 33834,
+          "missing": 353555,
+          "reduction": -2.4892051339788335
+        },
+        "majority_keep_global": {
+          "false_added": 26551,
+          "missing": 254522,
+          "reduction": -1.5316190047286646
+        },
+        "tiles_majority": {
+          "false_added": 40370,
+          "missing": 234338,
+          "reduction": -1.4742895744201756
+        },
+        "tiles_agreement": {
+          "false_added": 32873,
+          "missing": 246092,
+          "reduction": -1.5126322900247693
+        },
+        "tight": {
+          "false_added": 26739,
+          "missing": 323294,
+          "reduction": -2.152740373789687
+        },
+        "adapted": {
+          "false_added": 150084,
+          "missing": 28651,
+          "reduction": -0.6098626435487503
+        },
+        "auxiliary_majority": {
+          "false_added": 36734,
+          "missing": 242109,
+          "reduction": -1.5115334384147714
+        },
+        "native_agreement": {
+          "false_added": 42610,
+          "missing": 223038,
+          "reduction": -1.392686331907228
+        },
+        "native_agreement_protected": {
+          "false_added": 42610,
+          "missing": 223038,
+          "reduction": -1.392686331907228
+        },
+        "pixel_oracle": {
+          "false_added": 17739,
+          "missing": 15234,
+          "reduction": 0.703012834947084
+        }
+      }
+    },
+    {
+      "image": "6V1A9238-2.jpg",
+      "category": "sky",
+      "object_id": "30455dd71f2a4e2876e8af5a91d7d6ec",
+      "guide": "trace",
+      "baseline": {
+        "false_added": 107708,
+        "missing": 142363
+      },
+      "truth_sha256": "01b1cceeaffc89c1d463e769fa37081bda2aa868523298a3c63cbff2d0db4c9c",
+      "gesture_sha256": "2d47f451007245125f2272610bbcb9ada75993126bebb8042f7f35fff1664f52",
+      "variants": {
+        "global": {
+          "false_added": 28584,
+          "missing": 306114,
+          "reduction": -0.3384118910229495
+        },
+        "far_background": {
+          "false_added": 29125,
+          "missing": 298610,
+          "reduction": -0.3105677987451564
+        },
+        "box_and_points": {
+          "false_added": 125788,
+          "missing": 6072432,
+          "reduction": -23.785840821206776
+        },
+        "lifted_shadows": {
+          "false_added": 32538,
+          "missing": 395924,
+          "reduction": -0.7133614053608776
+        },
+        "majority_keep_global": {
+          "false_added": 29524,
+          "missing": 305951,
+          "reduction": -0.34151900860155715
+        },
+        "tiles_majority": {
+          "false_added": 42581,
+          "missing": 272550,
+          "reduction": -0.260166112823958
+        },
+        "tiles_agreement": {
+          "false_added": 35043,
+          "missing": 292785,
+          "reduction": -0.31093969312715186
+        },
+        "tight": {
+          "false_added": 38506,
+          "missing": 319347,
+          "reduction": -0.43100559441118724
+        },
+        "adapted": {
+          "false_added": 140928,
+          "missing": 28334,
+          "reduction": 0.3231442270395208
+        },
+        "auxiliary_majority": {
+          "false_added": 40423,
+          "missing": 296215,
+          "reduction": -0.34616968780866236
+        },
+        "native_agreement": {
+          "false_added": 42969,
+          "missing": 248364,
+          "reduction": -0.16500113967633193
+        },
+        "native_agreement_protected": {
+          "false_added": 42969,
+          "missing": 248364,
+          "reduction": -0.16500113967633193
+        },
+        "pixel_oracle": {
+          "false_added": 25848,
+          "missing": 9270,
+          "reduction": 0.8595678827213071
+        }
+      }
+    },
+    {
+      "image": "IMG_6203.JPG",
+      "category": "person",
+      "object_id": "b1c1c6c9f67f74e56a915314e464729c",
+      "guide": "paint",
+      "baseline": {
+        "false_added": 78826,
+        "missing": 9027
+      },
+      "truth_sha256": "f775d9cdf01f1ac2ce77e9436a48c51b5baa39ba6e34ea4785599ac516a254a3",
+      "gesture_sha256": "11b1a9789944bc33eb401185e3ffd99b21bfcde232cd0e7006e8605ca3b1c3a2",
+      "variants": {
+        "global": {
+          "false_added": 26864,
+          "missing": 17777,
+          "reduction": 0.49186709617201463
+        },
+        "far_background": {
+          "false_added": 26928,
+          "missing": 17678,
+          "reduction": 0.492265488941755
+        },
+        "box_and_points": {
+          "false_added": 15552,
+          "missing": 44879,
+          "reduction": 0.3121350437662914
+        },
+        "lifted_shadows": {
+          "false_added": 26700,
+          "missing": 18111,
+          "reduction": 0.48993204557613285
+        },
+        "majority_keep_global": {
+          "false_added": 26816,
+          "missing": 17782,
+          "reduction": 0.49235655014626706
+        },
+        "tiles_majority": {
+          "false_added": 20648,
+          "missing": 18121,
+          "reduction": 0.5587060202838833
+        },
+        "tiles_agreement": {
+          "false_added": 25138,
+          "missing": 18122,
+          "reduction": 0.5075865366009129
+        },
+        "tight": {
+          "false_added": 26926,
+          "missing": 18380,
+          "reduction": 0.48429763354694777
+        },
+        "adapted": {
+          "false_added": 16249,
+          "missing": 37270,
+          "reduction": 0.39081192446473084
+        },
+        "auxiliary_majority": {
+          "false_added": 24569,
+          "missing": 19315,
+          "reduction": 0.5004837626489704
+        },
+        "native_agreement": {
+          "false_added": 22165,
+          "missing": 17269,
+          "reduction": 0.5511365576588164
+        },
+        "native_agreement_protected": {
+          "false_added": 22165,
+          "missing": 17269,
+          "reduction": 0.5511365576588164
+        },
+        "pixel_oracle": {
+          "false_added": 6882,
+          "missing": 6330,
+          "reduction": 0.8496124207482955
+        }
+      }
+    },
+    {
+      "image": "IMG_6203.JPG",
+      "category": "person",
+      "object_id": "b1c1c6c9f67f74e56a915314e464729c",
+      "guide": "trace",
+      "baseline": {
+        "false_added": 45065,
+        "missing": 7984
+      },
+      "truth_sha256": "f775d9cdf01f1ac2ce77e9436a48c51b5baa39ba6e34ea4785599ac516a254a3",
+      "gesture_sha256": "8a06a073918fd5605edb40f02c85c0a7940c7ee6266a2960bdb61f9a3d52e014",
+      "variants": {
+        "global": {
+          "false_added": 21654,
+          "missing": 16857,
+          "reduction": 0.27404852117853307
+        },
+        "far_background": {
+          "false_added": 22144,
+          "missing": 16517,
+          "reduction": 0.2712209466719448
+        },
+        "box_and_points": {
+          "false_added": 14069,
+          "missing": 37797,
+          "reduction": 0.022300137608625988
+        },
+        "lifted_shadows": {
+          "false_added": 21388,
+          "missing": 17265,
+          "reduction": 0.2713717506456295
+        },
+        "majority_keep_global": {
+          "false_added": 21622,
+          "missing": 16853,
+          "reduction": 0.27472713906011426
+        },
+        "tiles_majority": {
+          "false_added": 17573,
+          "missing": 17808,
+          "reduction": 0.3330505758826745
+        },
+        "tiles_agreement": {
+          "false_added": 20246,
+          "missing": 17154,
+          "reduction": 0.29499142302399667
+        },
+        "tight": {
+          "false_added": 21542,
+          "missing": 16998,
+          "reduction": 0.27350185677392597
+        },
+        "adapted": {
+          "false_added": 16796,
+          "missing": 29193,
+          "reduction": 0.13308450677675357
+        },
+        "auxiliary_majority": {
+          "false_added": 19870,
+          "missing": 17336,
+          "reduction": 0.2986484193858508
+        },
+        "native_agreement": {
+          "false_added": 18150,
+          "missing": 16266,
+          "reduction": 0.35124130520839225
+        },
+        "native_agreement_protected": {
+          "false_added": 18150,
+          "missing": 16266,
+          "reduction": 0.35124130520839225
+        },
+        "pixel_oracle": {
+          "false_added": 7292,
+          "missing": 6647,
+          "reduction": 0.7372429263511093
+        }
+      }
+    },
+    {
+      "image": "6V1A9015-2.jpg",
+      "category": "sky",
+      "object_id": "4b71b3ee600039bb1f29d20a07592710",
+      "guide": "paint",
+      "baseline": {
+        "false_added": 12713,
+        "missing": 164085
+      },
+      "truth_sha256": "0808d2bd10b78624f0df75112e1d57948c33dd81d6161615e58bc2d3e6a7df49",
+      "gesture_sha256": "a63221951607df9931704225349e44a32a4bebc1b2d3767386c2b83b20d6debd",
+      "variants": {
+        "global": {
+          "false_added": 4656,
+          "missing": 148113,
+          "reduction": 0.1359121709521601
+        },
+        "far_background": {
+          "false_added": 4711,
+          "missing": 144123,
+          "reduction": 0.15816921005893733
+        },
+        "box_and_points": {
+          "false_added": 4313,
+          "missing": 122783,
+          "reduction": 0.2811230896277107
+        },
+        "lifted_shadows": {
+          "false_added": 4780,
+          "missing": 149680,
+          "reduction": 0.12634758311745609
+        },
+        "majority_keep_global": {
+          "false_added": 4691,
+          "missing": 146708,
+          "reduction": 0.14366112738831888
+        },
+        "tiles_majority": {
+          "false_added": 4931,
+          "missing": 136006,
+          "reduction": 0.20283600493218248
+        },
+        "tiles_agreement": {
+          "false_added": 4926,
+          "missing": 141595,
+          "reduction": 0.17125193723910903
+        },
+        "tight": {
+          "false_added": 987,
+          "missing": 252929,
+          "reduction": -0.43619271711218455
+        },
+        "adapted": {
+          "false_added": 25695,
+          "missing": 18448,
+          "reduction": 0.7503195737508342
+        },
+        "auxiliary_majority": {
+          "false_added": 4941,
+          "missing": 140029,
+          "reduction": 0.18002466091245375
+        },
+        "native_agreement": {
+          "false_added": 5097,
+          "missing": 132635,
+          "reduction": 0.22096403805472914
+        },
+        "native_agreement_protected": {
+          "false_added": 5097,
+          "missing": 132635,
+          "reduction": 0.22096403805472914
+        },
+        "pixel_oracle": {
+          "false_added": 255,
+          "missing": 12648,
+          "reduction": 0.927018405185579
+        }
+      }
+    },
+    {
+      "image": "6V1A9015-2.jpg",
+      "category": "sky",
+      "object_id": "4b71b3ee600039bb1f29d20a07592710",
+      "guide": "trace",
+      "baseline": {
+        "false_added": 70360,
+        "missing": 32026
+      },
+      "truth_sha256": "0808d2bd10b78624f0df75112e1d57948c33dd81d6161615e58bc2d3e6a7df49",
+      "gesture_sha256": "5fbdc066abe0b7246be5949041a0128bdb4cc789b3c068edd6aa0a8dcac9cee1",
+      "variants": {
+        "global": {
+          "false_added": 10114,
+          "missing": 47465,
+          "reduction": 0.4376281913542867
+        },
+        "far_background": {
+          "false_added": 10170,
+          "missing": 49240,
+          "reduction": 0.419744886996269
+        },
+        "box_and_points": {
+          "false_added": 5207,
+          "missing": 122105,
+          "reduction": -0.2434512531010099
+        },
+        "lifted_shadows": {
+          "false_added": 12095,
+          "missing": 49989,
+          "reduction": 0.3936280350829215
+        },
+        "majority_keep_global": {
+          "false_added": 10114,
+          "missing": 48774,
+          "reduction": 0.42484324028675796
+        },
+        "tiles_majority": {
+          "false_added": 12546,
+          "missing": 38371,
+          "reduction": 0.5026956810501436
+        },
+        "tiles_agreement": {
+          "false_added": 11995,
+          "missing": 40339,
+          "reduction": 0.4888558982673412
+        },
+        "tight": {
+          "false_added": 6300,
+          "missing": 131369,
+          "reduction": -0.3446076612036802
+        },
+        "adapted": {
+          "false_added": 40802,
+          "missing": 5371,
+          "reduction": 0.5490301408395679
+        },
+        "auxiliary_majority": {
+          "false_added": 14628,
+          "missing": 44769,
+          "reduction": 0.4198718574805149
+        },
+        "native_agreement": {
+          "false_added": 12944,
+          "missing": 36205,
+          "reduction": 0.519963666907585
+        },
+        "native_agreement_protected": {
+          "false_added": 12944,
+          "missing": 36205,
+          "reduction": 0.519963666907585
+        },
+        "pixel_oracle": {
+          "false_added": 1038,
+          "missing": 1043,
+          "reduction": 0.9796749555603305
+        }
+      }
+    },
+    {
+      "image": "IMG_5364.JPG",
+      "category": "person",
+      "object_id": "3b2bf19f54896d898a662eab19dfa4b3",
+      "guide": "paint",
+      "baseline": {
+        "false_added": 112967,
+        "missing": 5624
+      },
+      "truth_sha256": "a963acd9e7e9a2c3b73515e96a9d7214ba3ab65b8b75614d2db301fcf18132d7",
+      "gesture_sha256": "56298b1109b1cf8a89f8c72be3b83d5de1b09f2e9b8c8f17a016c63231f42582",
+      "variants": {
+        "global": {
+          "false_added": 56655,
+          "missing": 12343,
+          "reduction": 0.4181851911190563
+        },
+        "far_background": {
+          "false_added": 57568,
+          "missing": 11305,
+          "reduction": 0.41923923400595325
+        },
+        "box_and_points": {
+          "false_added": 31813,
+          "missing": 43341,
+          "reduction": 0.3662756870251537
+        },
+        "lifted_shadows": {
+          "false_added": 55917,
+          "missing": 12825,
+          "reduction": 0.4203438709514213
+        },
+        "majority_keep_global": {
+          "false_added": 56674,
+          "missing": 12231,
+          "reduction": 0.4189693990269076
+        },
+        "tiles_majority": {
+          "false_added": 54241,
+          "missing": 13013,
+          "reduction": 0.43289119747704297
+        },
+        "tiles_agreement": {
+          "false_added": 54913,
+          "missing": 12700,
+          "reduction": 0.4298639863058748
+        },
+        "tight": {
+          "false_added": 56387,
+          "missing": 13994,
+          "reduction": 0.40652326061842803
+        },
+        "adapted": {
+          "false_added": 57462,
+          "missing": 14012,
+          "reduction": 0.3973067096154008
+        },
+        "auxiliary_majority": {
+          "false_added": 56158,
+          "missing": 12723,
+          "reduction": 0.4191717752611918
+        },
+        "native_agreement": {
+          "false_added": 54864,
+          "missing": 12212,
+          "reduction": 0.43439215454798424
+        },
+        "native_agreement_protected": {
+          "false_added": 54864,
+          "missing": 12212,
+          "reduction": 0.43439215454798424
+        },
+        "pixel_oracle": {
+          "false_added": 27863,
+          "missing": 4219,
+          "reduction": 0.7294735688205681
+        }
+      }
+    },
+    {
+      "image": "IMG_5364.JPG",
+      "category": "person",
+      "object_id": "3b2bf19f54896d898a662eab19dfa4b3",
+      "guide": "trace",
+      "baseline": {
+        "false_added": 71435,
+        "missing": 2672
+      },
+      "truth_sha256": "a963acd9e7e9a2c3b73515e96a9d7214ba3ab65b8b75614d2db301fcf18132d7",
+      "gesture_sha256": "157fdfaa405b0b42f0676322d658146e0d8e9602194678d1877089ee7f310704",
+      "variants": {
+        "global": {
+          "false_added": 53300,
+          "missing": 13709,
+          "reduction": 0.09578042560082044
+        },
+        "far_background": {
+          "false_added": 53601,
+          "missing": 12600,
+          "reduction": 0.10668357914906824
+        },
+        "box_and_points": {
+          "false_added": 31964,
+          "missing": 40782,
+          "reduction": 0.0183653366078778
+        },
+        "lifted_shadows": {
+          "false_added": 52727,
+          "missing": 15535,
+          "reduction": 0.07887244119988665
+        },
+        "majority_keep_global": {
+          "false_added": 53276,
+          "missing": 13710,
+          "reduction": 0.09609078764489185
+        },
+        "tiles_majority": {
+          "false_added": 52200,
+          "missing": 15533,
+          "reduction": 0.08601076821352908
+        },
+        "tiles_agreement": {
+          "false_added": 52523,
+          "missing": 15159,
+          "reduction": 0.08669896231125265
+        },
+        "tight": {
+          "false_added": 53338,
+          "missing": 13458,
+          "reduction": 0.09865464800896001
+        },
+        "adapted": {
+          "false_added": 56997,
+          "missing": 14905,
+          "reduction": 0.02975427422510694
+        },
+        "auxiliary_majority": {
+          "false_added": 53005,
+          "missing": 14442,
+          "reduction": 0.0898700527615475
+        },
+        "native_agreement": {
+          "false_added": 52348,
+          "missing": 14661,
+          "reduction": 0.09578042560082044
+        },
+        "native_agreement_protected": {
+          "false_added": 52348,
+          "missing": 14661,
+          "reduction": 0.09578042560082044
+        },
+        "pixel_oracle": {
+          "false_added": 27639,
+          "missing": 1732,
+          "reduction": 0.6036676697208091
+        }
+      }
+    }
+  ],
+  "summary": {
+    "global": {
+      "median_error_reduction": 0.42790669123667147,
+      "gestures_85": 0,
+      "regressions": 2
+    },
+    "far_background": {
+      "median_error_reduction": 0.4194920605011111,
+      "gestures_85": 0,
+      "regressions": 2
+    },
+    "box_and_points": {
+      "median_error_reduction": -0.11254295824656604,
+      "gestures_85": 0,
+      "regressions": 8
+    },
+    "lifted_shadows": {
+      "median_error_reduction": 0.4069859530171714,
+      "gestures_85": 0,
+      "regressions": 2
+    },
+    "majority_keep_global": {
+      "median_error_reduction": 0.4219063196568328,
+      "gestures_85": 0,
+      "regressions": 2
+    },
+    "tiles_majority": {
+      "median_error_reduction": 0.4677934392635933,
+      "gestures_85": 1,
+      "regressions": 2
+    },
+    "tiles_agreement": {
+      "median_error_reduction": 0.45935994228660804,
+      "gestures_85": 0,
+      "regressions": 2
+    },
+    "tight": {
+      "median_error_reduction": 0.34001255869617697,
+      "gestures_85": 0,
+      "regressions": 4
+    },
+    "adapted": {
+      "median_error_reduction": 0.32582742352062033,
+      "gestures_85": 0,
+      "regressions": 3
+    },
+    "auxiliary_majority": {
+      "median_error_reduction": 0.4195218163708534,
+      "gestures_85": 0,
+      "regressions": 2
+    },
+    "native_agreement": {
+      "median_error_reduction": 0.4682141692694525,
+      "gestures_85": 0,
+      "regressions": 2
+    },
+    "native_agreement_protected": {
+      "median_error_reduction": 0.4682141692694525,
+      "gestures_85": 0,
+      "regressions": 2
+    },
+    "pixel_oracle": {
+      "median_error_reduction": 0.8545901517348014,
+      "gestures_85": 8,
+      "regressions": 0
+    }
+  },
+  "blind_set_opened": false,
+  "seconds": 115.23705709999194
+}

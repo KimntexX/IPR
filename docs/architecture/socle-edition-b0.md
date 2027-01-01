@@ -226,7 +226,7 @@ Critères : [§ 3 et § 11 de la feuille de route](roadmap-beta.md#3-b0--socle-c
 | --- | --- | --- |
 | Rendu identique sans nouvelle opération | Validé par mesure : 870 rendus sur 870 identiques à l'octet à `dev` `2facc24` (29 RAW CR2 et CR3, 30 états dont le développement signé) | [JSON de parité](../validation/raw/b0-foundation-parity-v001-20261102T131536Z.json) |
 | Annuler, rétablir, retirer une étape, instantanés | Validé par tests ; panneau accepté visuellement par l'utilisateur le 2 novembre | `editorHistoryTests`, `editHistoryTests`, `historyQmlTests` |
-| Sauvegarde et relecture, conversion des anciens `.ipr` | Validé par tests et sur 50 `.ipr` réels (champs de la recette relus, rendu de la recette convertie non comparé) ; versions 1 à 3, 7 et 8 par fichiers de synthèse seulement ; 19 `.ipr` sans photo non exercés | `sidecarTests`, [JSON de conversion](../validation/raw/b0-sidecar-conversion-v001-20261102T131357Z.json) |
+| Sauvegarde et relecture, conversion des anciens `.ipr` | Validé par tests et sur 50 `.ipr` réels (champs de la recette relus, rendu de la recette convertie non comparé) . Complété le 3 décembre 2026 (section suivante) : 149 `.ipr` réels, dont les 19 sans photo, et des fichiers des versions 7 et 8 écrits par le code de leur époque | `sidecarTests`, [JSON de conversion](../validation/raw/b0-sidecar-conversion-v001-20261102T131357Z.json) |
 | Recette invalide | Validé par tests : document tronqué, valeur non finie, valeurs bornées, historique abîmé écarté sans perdre la recette, fichier plus récent en lecture seule | `sidecarTests` |
 | Fermeture pendant une tâche | Validé par tests : ouverture, rendu, export et tâche bloquée ; 1 s au plus sur un développement de CR3 réel | `editorLifecycleTests`, `taskRunnerTests` |
 | Panne disque | Validé par tests : `.ipr` verrouillé signalé et laissé intact, retouche et historique gardés, enregistrement suivant réussi. Disque réellement plein non essayé | `editorHistoryTests`, `editorBatchTests` |
@@ -253,6 +253,46 @@ place ; les contrats propres aux panneaux restent à écrire avec eux. Limite co
 de l'interface : un curseur déplacé aux flèches du clavier crée une étape par appui.
 
 La construction finale a été acceptée par l'utilisateur le 2 novembre 2026.
+
+## Anciennes recettes et changement d'heure (3 décembre 2026)
+
+### Défaut corrigé : des réglages perdus au changement d'heure
+
+IPR rattachait un `.ipr` à sa photo par sa taille et sa date, à la milliseconde. Sept recettes réelles
+étaient ignorées alors que leur photo n'avait pas changé : sa date avait glissé d'exactement une heure au
+passage à l'heure d'hiver. Les cartes mémoire et beaucoup de disques USB enregistrent l'heure locale, et la
+même date se lit alors décalée. La photo s'ouvrait sans ses réglages, et l'enregistrement suivant les
+effaçait.
+
+La règle est maintenant la suivante (`Sidecar::read`) :
+
+| Photo | Ce qui doit correspondre |
+| --- | --- |
+| CR2 et CR3 | La taille. Ces fichiers sont compressés : deux photos n'ont pas la même. Une copie peut changer leur date. |
+| Autre fichier (TIFF, JPEG, DNG, autre RAW) | La taille, et la date à un décalage d'horloge près : un multiple d'un quart d'heure, 26 heures au plus, à 2 secondes près. |
+
+Les autres RAW restent liés à leur date, car certains constructeurs écrivent des fichiers non compressés, tous
+de la même taille. Cette limite vient de la relecture de Codex. Une empreinte du contenu dans le compagnon serait
+plus sûre encore ; elle demanderait un nouveau format et n'est pas faite.
+
+Une image exportée de nouveau sous le même nom ne reprend donc pas les anciens réglages. Une recette d'un
+format plus récent reste protégée, décalage compris.
+
+### Recettes relues
+
+- **149 `.ipr` réels**, tous convertis et relus à l'identique, fichiers d'origine intacts : 112 du corpus de
+  test et 37 de photos personnelles. Ils couvrent les versions 4, 5, 6, 8 et 9, et les formats 10 à 17
+  présents. Les 19 recettes sans photo sont essayées sur un fichier de la taille et de la date
+  qu'elles enregistrent.
+- **Versions 7 et 8** : deux fichiers écrits par le code de leur époque (`5004e4c` et `8081a25`) servent de
+  témoins à `sidecarTests`.
+- **Versions 1 à 3** : aucun fichier réel n'existe. Le premier commit du projet (5 octobre 2026) écrivait déjà
+  la version 4. Leur lecture reste en place, sans nouvel essai.
+
+Le rendu d'une recette convertie n'est pas comparé à celui de l'ancienne version d'IPR.
+
+Preuve : [corpus de test](../validation/raw/b0-sidecar-conversion-v002-20261203T191042Z.json). Le détail des 37 photos personnelles n'est pas publié ;
+le même outil, `iprSidecarAudit`, donne « 37 converties » sur leur dossier.
 
 ## B0.5 — Passage en bêta (2 novembre 2026)
 

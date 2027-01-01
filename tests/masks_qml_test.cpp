@@ -1,6 +1,7 @@
 #include "imageeditor.h"
 #include "controlled_memory.h"
 #include "imageprovider.h"
+#include "qml_warnings.h"
 
 #include <QDir>
 #include <QEventLoop>
@@ -79,7 +80,7 @@ void mouse(QQuickWindow &window, QEvent::Type type, const QPointF &point, unsign
 
 QVariantMap maskAt(ImageEditor &editor, int index)
 {
-    return editor.localMasks().at(index).toMap();
+    return editor.maskControls()->items().at(index).toMap();
 }
 
 QVariantMap shapeAt(ImageEditor &editor, int mask, int shape)
@@ -97,6 +98,7 @@ QPointF centreOf(QQuickItem *item)
 int main(int argc, char **argv)
 {
     QGuiApplication app(argc, argv);
+    const MessageCounter bindingLoops(QStringLiteral("Binding loop detected"));
     QTemporaryDir directory;
     if (!check(directory.isValid(), "a temporary folder")) return 1;
     QImage image(240, 160, QImage::Format_RGBA8888);
@@ -153,7 +155,7 @@ int main(int argc, char **argv)
     // A new mask is taken in hand, and its details show.
     click(newRadial);
     settle();
-    if (!check(editor.localMasks().size() == 1 && panel->property("selectedMask").toInt() == 0, "a new mask is in hand")) return 1;
+    if (!check(editor.maskControls()->items().size() == 1 && panel->property("selectedMask").toInt() == 0, "a new mask is in hand")) return 1;
     if (!check(details->isVisible(), "its details show")) return 1;
     if (!check(panel->property("tool").toString() == QStringLiteral("radial"), "with its tool")) return 1;
     if (!check(named(panel, QStringLiteral("maskFeather"))->isVisible() && !named(panel, QStringLiteral("maskBrushSize"))->isVisible(), "and the fields of its kind")) return 1;
@@ -171,21 +173,26 @@ int main(int argc, char **argv)
     exposure->setProperty("value", 1.5);
     if (!check(maskAt(editor, 0).value(QStringLiteral("values")).toMap().value(QStringLiteral("exposure")).toDouble() == 1.5, "a value reaches the engine")) return 1;
     if (!check(waitFor([&] { return !editor.busy(); }), "the preview settles")) return 1;
-    editor.setLocalMaskValue(0, QStringLiteral("exposure"), 0.5);
+    editor.maskControls()->setValue(0, QStringLiteral("exposure"), 0.5);
     settle();
     if (!check(exposure->property("value").toDouble() == 0.5, "the panel shows the engine's value")) return 1;
     const qsizetype steps = editor.historySteps().size();
-    editor.setLocalMaskValue(0, QStringLiteral("exposure"), 0.5);
+    editor.maskControls()->setValue(0, QStringLiteral("exposure"), 0.5);
     if (!check(editor.historySteps().size() == steps, "showing a value sends nothing back")) return 1;
 
     // Two masks: the sliders follow the one in hand.
     click(newLinear);
     settle();
     if (!check(panel->property("selectedMask").toInt() == 1 && exposure->property("value").toDouble() == 0, "a second mask has its own values")) return 1;
-    if (!check(editor.localMasks().at(0).toMap().value(QStringLiteral("values")).toMap().value(QStringLiteral("exposure")).toDouble() == 0.5, "and the first keeps its own")) return 1;
+    if (!check(editor.maskControls()->items().at(0).toMap().value(QStringLiteral("values")).toMap().value(QStringLiteral("exposure")).toDouble() == 0.5, "and the first keeps its own")) return 1;
     click(named(panel, QStringLiteral("maskSelect_0")));
     settle();
     if (!check(panel->property("selectedMask").toInt() == 0 && exposure->property("value").toDouble() == 0.5, "selecting a mask shows its values")) return 1;
+    // A long press on a slider's name holds off what the mask in hand carries.
+    const auto heldKeys = [&](QQuickItem *control) { return control->property("adjustmentKeys").toStringList(); };
+    if (!check(heldKeys(exposure) == QStringList{QStringLiteral("mask/0/exposure")} &&
+               heldKeys(named(panel, QStringLiteral("maskOpacity"))) == QStringList{QStringLiteral("mask/0")},
+               "the sliders hold off the value, or the whole mask, of the mask in hand")) return 1;
 
     // Opacity, visibility, name.
     named(panel, QStringLiteral("maskOpacity"))->setProperty("value", 40);
@@ -195,7 +202,7 @@ int main(int argc, char **argv)
     if (!check(!maskAt(editor, 0).value(QStringLiteral("visible")).toBool(), "the box hides a mask")) return 1;
     click(named(panel, QStringLiteral("maskVisible_0")));
     settle();
-    editor.setLocalMaskName(0, QStringLiteral("Ciel"));
+    editor.maskControls()->setName(0, QStringLiteral("Ciel"));
     settle();
     if (!check(named(panel, QStringLiteral("maskSelect_0"))->property("text").toString() == QStringLiteral("Ciel"), "a name shows in the list")) return 1;
 
@@ -203,16 +210,16 @@ int main(int argc, char **argv)
     auto *zone = named(panel, QStringLiteral("maskShowZone"));
     click(zone);
     settle();
-    if (!check(editor.localMaskOverlay() == 0, "the box shows the zone")) return 1;
+    if (!check(editor.maskControls()->overlay() == 0, "the box shows the zone")) return 1;
     panel->setVisible(false);
     settle();
-    if (!check(editor.localMaskOverlay() == -1, "leaving the tab hides it")) return 1;
+    if (!check(editor.maskControls()->overlay() == -1, "leaving the tab hides it")) return 1;
     panel->setVisible(true);
     settle();
-    if (!check(editor.localMaskOverlay() == 0, "coming back shows it")) return 1;
+    if (!check(editor.maskControls()->overlay() == 0, "coming back shows it")) return 1;
     click(zone);
     settle();
-    if (!check(editor.localMaskOverlay() == -1, "the box hides it again")) return 1;
+    if (!check(editor.maskControls()->overlay() == -1, "the box hides it again")) return 1;
     if (!check(waitFor([&] { return !editor.busy(); }), "the preview settles after the zone")) return 1;
 
     // A combination: the zone gets a second shape, subtracted.
@@ -244,37 +251,37 @@ int main(int argc, char **argv)
     };
     for (const QString &control : {QStringLiteral("maskRangeLow"), QStringLiteral("maskRangeHigh"), QStringLiteral("maskRangeFeather")}) {
         hold(control, true);
-        if (!check(editor.localMaskOverlay() == 2, "a held range slider shows the zone")) return 1;
+        if (!check(editor.maskControls()->overlay() == 2, "a held range slider shows the zone")) return 1;
         hold(control, false);
-        if (!check(editor.localMaskOverlay() == -1, "letting go hides it")) return 1;
+        if (!check(editor.maskControls()->overlay() == -1, "letting go hides it")) return 1;
     }
     hold(QStringLiteral("maskOpacity"), true);
-    if (!check(editor.localMaskOverlay() == -1, "another slider does not show it")) return 1;
+    if (!check(editor.maskControls()->overlay() == -1, "another slider does not show it")) return 1;
     hold(QStringLiteral("maskOpacity"), false);
     click(zone);
     settle();
     hold(QStringLiteral("maskRangeLow"), true);
     hold(QStringLiteral("maskRangeLow"), false);
-    if (!check(editor.localMaskOverlay() == 2, "letting go keeps the zone when the box asks for it")) return 1;
+    if (!check(editor.maskControls()->overlay() == 2, "letting go keeps the zone when the box asks for it")) return 1;
     click(zone);
     settle();
-    if (!check(editor.localMaskOverlay() == -1, "the box still hides it")) return 1;
+    if (!check(editor.maskControls()->overlay() == -1, "the box still hides it")) return 1;
     if (!check(waitFor([&] { return !editor.busy(); }), "the preview settles after holding")) return 1;
 
     // Undo can take away the mask in hand.
     if (!check(waitFor([&] { return !editor.busy(); }), "the preview settles before undoing")) return 1;
     click(named(panel, QStringLiteral("maskDuplicate_2")));
     settle();
-    if (!check(editor.localMasks().size() == 4 && panel->property("selectedMask").toInt() == 3, "a duplicate comes in hand")) return 1;
+    if (!check(editor.maskControls()->items().size() == 4 && panel->property("selectedMask").toInt() == 3, "a duplicate comes in hand")) return 1;
     // A step enters the history once its render is done.
     if (!check(waitFor([&] { return !editor.busy(); }), "the preview settles after the duplicate")) return 1;
     editor.undo();
     if (!check(waitFor([&] { return !editor.busy(); }), "the preview settles after the undo")) return 1;
     settle();
-    if (!check(editor.localMasks().size() == 3 && panel->property("selectedMask").toInt() == 2, "an undo falls back on a mask that exists")) return 1;
+    if (!check(editor.maskControls()->items().size() == 3 && panel->property("selectedMask").toInt() == 2, "an undo falls back on a mask that exists")) return 1;
     click(named(panel, QStringLiteral("maskRemove_2")));
     settle();
-    if (!check(editor.localMasks().size() == 2 && panel->property("selectedMask").toInt() == 1, "so does a removal")) return 1;
+    if (!check(editor.maskControls()->items().size() == 2 && panel->property("selectedMask").toInt() == 1, "so does a removal")) return 1;
     if (!check(waitFor([&] { return !editor.busy(); }), "the preview settles after the removal")) return 1;
 
     // The overlay's gradient: handles follow the hand, and one edit goes out at the release.
@@ -338,6 +345,48 @@ int main(int argc, char **argv)
     const QVariantMap sentEdge = listening->property("lastValues").toMap();
     if (!check(std::abs(sentEdge.value(QStringLiteral("radiusX")).toDouble() - 0.35) < 0.01 && !sentEdge.contains(QStringLiteral("radiusY")), "its radius, and no other")) return 1;
 
+    // The rotation handle changes only the angle, in the mask's creation frame.
+    const QVariantMap radial = shapeAt(editor, 0, 0);
+    QVariantMap skewedRadial = radial;
+    skewedRadial.insert("frameAspect", 1.5);
+    skewedRadial.insert("frameToCanvas", QVariantList{1, .15, -.075, 0, 1, 0, 0, 0, 1});
+    skewedRadial.insert("canvasToFrame", QVariantList{1, -.15, .075, 0, 1, 0, 0, 0, 1});
+    overlay->setProperty("cropX", .25);
+    overlay->setProperty("cropY", .25);
+    overlay->setProperty("cropWidth", .5);
+    overlay->setProperty("cropHeight", .5);
+    overlay->setProperty("shape", skewedRadial);
+    settle();
+    auto *angleHandle = named(overlay, QStringLiteral("maskHandle_angle"));
+    if (!check(angleHandle && angleHandle->isVisible(), "the radial rotation handle is visible")) return 1;
+    const int beforeRotation = listening->property("edits").toInt();
+    const QPointF angleStart = centreOf(angleHandle);
+    const QPointF angleEnd(360 + 226.5, 140);
+    mouse(window, QEvent::MouseButtonPress, angleStart, timestamp);
+    mouse(window, QEvent::MouseMove, angleEnd, timestamp);
+    if (!check(std::abs(overlay->property("radialAngle").toDouble() - 45) < .1 &&
+               listening->property("edits").toInt() == beforeRotation &&
+               centreOf(angleHandle).y() < angleStart.y() - 10,
+               "the handle and oval rotate on the diagonal before committing an edit")) return 1;
+    mouse(window, QEvent::MouseButtonRelease, angleEnd, timestamp);
+    const QVariantMap sentAngle = listening->property("lastValues").toMap();
+    if (!check(listening->property("edits").toInt() == beforeRotation + 1 &&
+               sentAngle.size() == 1 && std::abs(sentAngle.value("angle").toDouble() - 45) < .1,
+               "release sends just the angle in the creation frame despite skew and cropping")) return 1;
+    editor.maskControls()->setShape(0, 0, sentAngle);
+    if (!check(waitFor([&] { return !editor.busy(); }) &&
+               std::abs(shapeAt(editor, 0, 0).value("angle").toDouble() - 45) < .1 &&
+               shapeAt(editor, 0, 0).value("radiusX") == radial.value("radiusX") &&
+               shapeAt(editor, 0, 0).value("radiusY") == radial.value("radiusY"),
+               "the recipe stores the orientation with both radii intact")) return 1;
+    editor.undo();
+    if (!check(waitFor([&] { return !editor.busy(); }) && shapeAt(editor, 0, 0).value("angle") == radial.value("angle"),
+               "undo restores the previous orientation")) return 1;
+    overlay->setProperty("cropX", 0.0);
+    overlay->setProperty("cropY", 0.0);
+    overlay->setProperty("cropWidth", 1.0);
+    overlay->setProperty("cropHeight", 1.0);
+
     // A brush: a stroke goes out once, at the release, on the canvas.
     QVariantMap brushShape;
     brushShape.insert(QStringLiteral("kind"), QStringLiteral("brush"));
@@ -360,6 +409,21 @@ int main(int argc, char **argv)
     click(newBrush);
     settle();
     const int brushMask = panel->property("selectedMask").toInt();
+    // The brush's size reads in pixels of the photo, down to one pixel; the recipe keeps a share.
+    {
+        const QVariantMap geometry = editor.geometryControls()->values();
+        const double side = std::max(geometry.value(QStringLiteral("canvasWidth")).toDouble(),
+                                     geometry.value(QStringLiteral("canvasHeight")).toDouble());
+        auto *size = named(panel, QStringLiteral("maskBrushSize"));
+        if (!check(size && side > 0 && size->property("minimumValue").toDouble() == 1
+                   && std::abs(size->property("maximumValue").toDouble() - std::round(0.6 * side)) < 1e-9
+                   && std::abs(size->property("value").toDouble() - 0.05 * 2 * side) < 1e-6,
+                   "the brush's size reads in pixels of the photo")) return 1;
+        QMetaObject::invokeMethod(size, "valueEdited", Q_ARG(double, 1.0));
+        if (!check(std::abs(panel->property("brushSize").toDouble() - 0.5 / side) < 1e-12,
+                   "a one-pixel brush is half a pixel of radius")) return 1;
+        panel->setProperty("brushSize", 0.05);
+    }
     panel->setProperty("brushSize", 0.1);
     QMetaObject::invokeMethod(panel, "applyStroke", Q_ARG(QVariant, QVariant(QVariantList{0.2, 0.2, 0.4, 0.4})));
     settle();
@@ -412,7 +476,7 @@ int main(int argc, char **argv)
     if (!check(waitFor([&] { return !editor.busy(); }), "cone preview settles")) return 1;
 
     // Reordering commits on release, preserves the selected mask and supports both directions.
-    const QVariantList beforeOrder = editor.localMasks();
+    const QVariantList beforeOrder = editor.maskControls()->items();
     const int last = int(beforeOrder.size()) - 1;
     const qsizetype historyBefore = editor.historySteps().size();
     auto *drag = named(panel, "maskDrag_" + QString::number(last));
@@ -421,10 +485,10 @@ int main(int argc, char **argv)
     const QPointF dragFrom = centreOf(drag), dragTo = centreOf(firstDrag);
     mouse(window, QEvent::MouseButtonPress, dragFrom, timestamp);
     mouse(window, QEvent::MouseMove, dragTo, timestamp);
-    if (!check(editor.localMasks() == beforeOrder, "drag does not edit before release")) return 1;
+    if (!check(editor.maskControls()->items() == beforeOrder, "drag does not edit before release")) return 1;
     mouse(window, QEvent::MouseButtonRelease, dragTo, timestamp);
     settle();
-    if (!check(waitFor([&] { return !editor.busy(); }) && editor.localMasks()[0] == beforeOrder[last] &&
+    if (!check(waitFor([&] { return !editor.busy(); }) && editor.maskControls()->items()[0] == beforeOrder[last] &&
                panel->property("selectedMask").toInt() == 0 && editor.historySteps().size() == historyBefore + 1,
                "drop moves the selected mask in one step")) return 1;
     // Right-clicking the name opens the actual context menu, respecting list boundaries.
@@ -441,17 +505,17 @@ int main(int argc, char **argv)
     QMetaObject::invokeMethod(backward, "triggered");
     QMetaObject::invokeMethod(menu, "close");
     settle();
-    if (!check(waitFor([&] { return !editor.busy(); }) && editor.localMasks()[1] == beforeOrder[last] &&
+    if (!check(waitFor([&] { return !editor.busy(); }) && editor.maskControls()->items()[1] == beforeOrder[last] &&
                panel->property("selectedMask").toInt() == 1, "context action moves behind and follows selection")) return 1;
     editor.undo();
-    if (!check(waitFor([&] { return !editor.busy(); }) && editor.localMasks()[0] == beforeOrder[last],
+    if (!check(waitFor([&] { return !editor.busy(); }) && editor.maskControls()->items()[0] == beforeOrder[last],
                "context movement can be undone")) return 1;
 
     // The handles and inverse edit coordinates share the mask's creation frame.
     overlay->setProperty("cropX", 0.0); overlay->setProperty("cropY", 0.0);
     overlay->setProperty("cropWidth", 1.0); overlay->setProperty("cropHeight", 1.0);
     panel->setProperty("selectedMask", 0);
-    editor.setGeometryValue(QStringLiteral("rotation"), 20);
+    editor.geometryControls()->setValue(QStringLiteral("rotation"), 20);
     settle();
     overlay->setProperty("shape", panel->property("currentShape"));
     settle();
@@ -479,6 +543,167 @@ int main(int argc, char **argv)
                std::abs(editedStart[1].toDouble()-expectedEdit.y()) < .01,
                "drag edits return through the inverse frame map")) return 1;
     if (!check(waitFor([&] { return !editor.busy(); }), "geometry preview settles")) return 1;
+
+    QImage edgeImage(128, 84, QImage::Format_RGB888);
+    for (int y = 0; y < edgeImage.height(); ++y)
+        for (int x = 0; x < edgeImage.width(); ++x)
+            edgeImage.setPixelColor(x, y, x < 64 ? QColor(20, 30, 40) : QColor(130, 155, 190));
+    const QString edgePath = QDir(directory.path()).filePath(QStringLiteral("edge.png"));
+    if (!check(edgeImage.save(edgePath), "refinement fixture is saved")) return 1;
+    editor.loadImage(QUrl::fromLocalFile(edgePath));
+    const auto done = [&] { return !editor.busy() && !editor.maskRefinementBusy(); };
+    if (!check(waitFor(done), "refinement photo renders")) return 1;
+    auto *polygon = named(panel, QStringLiteral("maskNew_polygon"));
+    if (!check(polygon, "closed-contour creation is available")) return 1;
+    click(polygon);
+    const int refineMask = panel->property("selectedMask").toInt();
+    editor.maskControls()->setContour(refineMask, 0, {62.0 / 128, 0.0, 1.0, 0.0, 1.0, 1.0, 62.0 / 128, 1.0});
+    if (!check(waitFor(done), "a closed contour renders")) return 1;
+    auto *refine = named(panel, QStringLiteral("maskRefine"));
+    if (!check(refine && refine->isEnabled(), "a closed contour enables Affiner")) return 1;
+    click(refine);
+    if (!check(waitFor(done) && editor.maskRefinementPreview() == refineMask, "Affiner opens a proposal")) return 1;
+    auto *clickHint = named(panel, QStringLiteral("maskRefineClickHint"));
+    auto *undoClick = named(panel, QStringLiteral("maskRefineUndoClick"));
+    auto *clickList = named(panel, QStringLiteral("maskRefineClickList"));
+    if (!check(clickHint && !clickHint->isVisible() && undoClick && !undoClick->isVisible() &&
+               clickList && !clickList->isVisible(),
+               "clicks are offered with the detection model only")) return 1;
+    auto *discard = named(panel, QStringLiteral("maskRefineCancel"));
+    auto *apply = named(panel, QStringLiteral("maskRefineApply"));
+    if (!check(discard && discard->isVisible() && apply && apply->isVisible(), "proposal offers Apply and Cancel")) return 1;
+    click(discard);
+    if (!check(waitFor(done) && editor.maskRefinementPreview() < 0, "Cancel discards the proposal")) return 1;
+    click(refine);
+    if (!check(waitFor(done) && apply->isEnabled(), "proposal is ready for Apply")) return 1;
+    click(apply);
+    if (!check(waitFor(done) && editor.maskRefinementPreview() < 0 &&
+               maskAt(editor, refineMask).value(QStringLiteral("shapes")).toList().size() == 2,
+               "Apply commits the refined shape")) return 1;
+
+    // The list of Refine's clicks: numbered as on the photo, any one taken back by its button.
+    {
+        QQmlComponent listComponent(&engine, QUrl::fromLocalFile(QStringLiteral(IPR_QML_DIRECTORY "/GuideClickList.qml")));
+        QScopedPointer<QObject> listObject(listComponent.createWithInitialProperties({{QStringLiteral("clicks"),
+            QVariantList{QVariantList{0.2, 0.3, true}, QVariantList{0.5, 0.5, false}, QVariantList{0.7, 0.4, true}}}}));
+        auto *list = qobject_cast<QQuickItem *>(listObject.data());
+        if (!list) std::cerr << listComponent.errorString().toStdString();
+        if (!check(list != nullptr, "the click list loads")) return 1;
+        list->setParentItem(window.contentItem());
+        list->setX(360);
+        list->setY(450);
+        list->setWidth(300);
+        QQmlComponent removals(&engine);
+        removals.setData("import QtQuick\nQtObject { id: self; property var watched; property var removed: []\n"
+                         "property Connections c: Connections { target: self.watched;"
+                         " function onRemoveRequested(index) { self.removed = self.removed.concat([index]) } } }", QUrl());
+        QScopedPointer<QObject> removed(removals.createWithInitialProperties({{QStringLiteral("watched"), QVariant::fromValue(list)}}));
+        settle();
+        auto *second = named(list, QStringLiteral("refineClickLabel_1"));
+        if (!check(removed && named(list, QStringLiteral("refineClickLabel_0")) && second &&
+                   named(list, QStringLiteral("refineClickLabel_0"))->property("text").toString() == QStringLiteral("Clic 1 : ajout") &&
+                   second->property("text").toString() == QStringLiteral("Clic 2 : retrait") &&
+                   list->property("count").toInt() == 3,
+                   "each click has its numbered row, adding or removing")) return 1;
+        click(named(list, QStringLiteral("refineClickRemove_1")));
+        if (!check(removed->property("removed").toList() == QVariantList{1}, "a row's button takes back its own click")) return 1;
+        const QPointF over = second->mapToScene(QPointF(second->width() / 2, second->height() / 2));
+        mouse(window, QEvent::MouseMove, over, timestamp);
+        settle();
+        if (!check(list->property("highlighted").toInt() == 1, "the row under the pointer names its click")) return 1;
+        list->setProperty("clicks", QVariantList{QVariant(QVariantList{0.2, 0.3, true})});
+        settle();
+        if (!check(list->property("highlighted").toInt() == -1 && list->property("count").toInt() == 1,
+                   "a new list of clicks forgets the highlight")) return 1;
+    }
+
+    // Every mask's menu follows the list, one after the other; the mask in hand's unfolds in its
+    // place, and a new mask opens its own while the one in hand folds.
+    {
+        auto *details = named(panel, QStringLiteral("maskDetails"));
+        const auto menu = [&](int index) { return named(panel, QStringLiteral("maskMenu_") + QString::number(index)); };
+        const auto top = [&](QQuickItem *item) { return item->mapToItem(panel, QPointF()).y(); };
+        const int held = panel->property("selectedMask").toInt();
+        const int count = editor.maskControls()->items().size();
+        bool everyMenu = true;
+        for (int i = 0; i < count; ++i)
+            everyMenu = everyMenu && menu(i) && menu(i)->isVisible() && menu(i)->property("open").toBool() == (i == held);
+        if (!check(details && everyMenu && details->isVisible() && top(details) > top(menu(held)),
+                   "every mask has its menu, the one in hand open above its settings")) return 1;
+        click(menu(held));
+        settle();
+        if (!check(!details->isVisible() && !menu(held)->property("open").toBool(), "its name folds it")) return 1;
+        click(menu(held));
+        settle();
+        if (!check(details->isVisible(), "and opens it again")) return 1;
+        click(named(panel, QStringLiteral("maskNew_radial")));
+        settle();
+        const int made = panel->property("selectedMask").toInt();
+        if (!check(editor.maskControls()->items().size() == count + 1 && made == count && menu(made) &&
+                   menu(made)->property("open").toBool() && !menu(held)->property("open").toBool() && details->isVisible(),
+                   "a new mask opens its menu and the one in hand folds")) return 1;
+        click(menu(held));
+        settle();
+        if (!check(panel->property("selectedMask").toInt() == held && details->isVisible() &&
+                   top(menu(held)) < top(details) && top(details) < top(menu(made)),
+                   "opening a menu takes its mask in hand, the next menus follow its settings")) return 1;
+        click(named(panel, QStringLiteral("maskRemove_") + QString::number(made)));
+        settle();
+        if (!check(editor.maskControls()->items().size() == count && !menu(made), "a removed mask takes its menu away")) return 1;
+    }
+
+    // The clicks of an object choice are numbered on the photo, and any one can be taken back.
+    panel->setProperty("objectClicks", QVariantList{QVariant(QVariantList{0.1, 0.1, true}),
+                                                    QVariant(QVariantList{0.2, 0.2, false}),
+                                                    QVariant(QVariantList{0.3, 0.3, true})});
+    QMetaObject::invokeMethod(panel, "removeObjectClick", Q_ARG(QVariant, QVariant(1)));
+    {
+        const QVariantList left = panel->property("objectClicks").toList();
+        const QVariantMap shape = panel->property("objectShape").toMap();
+        if (!check(left.size() == 2 && left.at(0).toList().at(0).toDouble() == 0.1 && left.at(1).toList().at(0).toDouble() == 0.3
+                   && shape.value(QStringLiteral("numbered")).toBool(), "the click chosen is taken back, the others stay")) return 1;
+        QMetaObject::invokeMethod(panel, "removeObjectClick", Q_ARG(QVariant, QVariant(5)));
+        if (!check(panel->property("objectClicks").toList().size() == 2, "a click that does not exist changes nothing")) return 1;
+        panel->setProperty("objectClicks", QVariantList{});
+    }
+
+    // Choosing an object (B6) without the detection model: refused, and the panel says why.
+    auto *objectMask = named(panel, QStringLiteral("maskNew_object"));
+    auto *objectBox = named(panel, QStringLiteral("maskObjectSelection"));
+    auto *objectHint = named(panel, QStringLiteral("maskObjectHint"));
+    if (!check(objectMask && objectBox && objectHint, "the panel offers a mask from an object")) return 1;
+    const int masksBefore = editor.maskControls()->items().size();
+    click(objectMask);
+    QCoreApplication::processEvents();
+    if (!check(!panel->property("objectPicking").toBool() && objectBox->isVisible() &&
+               objectHint->property("text").toString().contains(QStringLiteral("préférences")) &&
+               editor.maskControls()->items().size() == masksBefore,
+               "without the model, a mask from an object is refused with the reason")) return 1;
+    click(named(panel, QStringLiteral("maskObjectCancel")));
+    QCoreApplication::processEvents();
+    if (!check(!objectBox->isVisible(), "the reason can be dismissed")) return 1;
+
+    // A much larger photo keeps the brush's share: the slider, still on the previous photo's
+    // range, must not clamp it, and shows it once it has the new range (#96).
+    {
+        auto *size = named(panel, QStringLiteral("maskBrushSize"));
+        const double brush = panel->property("brushSize").toDouble();
+        const double previousMaximum = size ? size->property("maximumValue").toDouble() : 0;
+        if (!check(size && brush * 2 * 2000 > previousMaximum, "the brush is beyond the previous photo's range")) return 1;
+        QImage larger(2000, 16, QImage::Format_RGB32);
+        larger.fill(qRgb(100, 120, 80));
+        const QString largerPhoto = QDir(directory.path()).filePath(QStringLiteral("larger.png"));
+        if (!check(larger.save(largerPhoto), "a larger photo is written")) return 1;
+        editor.loadImage(QUrl::fromLocalFile(largerPhoto));
+        if (!check(waitFor([&] { return !editor.busy() && panel->property("photoLongSide").toDouble() == 2000; }),
+                   "the larger photo loads")) return 1;
+        settle();
+        if (!check(panel->property("brushSize").toDouble() == brush, "a new photo keeps the brush")) return 1;
+        if (!check(std::abs(size->property("maximumValue").toDouble() - std::round(0.6 * 2000)) < 1e-9
+                   && std::abs(size->property("value").toDouble() - brush * 2 * 2000) < 1e-6,
+                   "and shows it in the new photo's pixels")) return 1;
+    }
+    if (!check(bindingLoops.count() == 0, "the panel has no binding loop")) return 1;
 
     std::cout << "masks panel: ok\n";
     return 0;

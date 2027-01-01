@@ -1,0 +1,1415 @@
+{
+  "schema_version": 1,
+  "data_version": "v001",
+  "campaign": "b5-visual-click-refinement",
+  "created_utc": "2026-11-16T11:08:49.321094+00:00",
+  "plan_sha256": "3e3f3a2d021542d21007e7a77aa192e733f8847bdd35eeafeca5d9c3b2fadeaf",
+  "manifest_sha256": "30173fdfb83d314b8ab02acff0d259169f0656556372df02c81682bf3593a615",
+  "probe_sha256": "b78fe8a36d6e5c5aa82bb97c3da905a16b808c552c9f60ded08c7472cd111372",
+  "model_sha256": "7402e0d864fa82708a20fbd15bc84245c2f26dff0eb43a4b5b93452deb34be69",
+  "model": {
+    "torch": "2.9.1+cpu",
+    "torchvision": "0.24.1+cpu",
+    "sam2": "1.0",
+    "config": "configs/sam2.1/sam2.1_hiera_t.yaml",
+    "config_sha256": "9eb1c5e9db577925464492ccbbf6810731bcbbde31325fb8d297d78c3eb5d9dc",
+    "predictor_source_sha256": "edd7281ec91bea1c5c9ee498b09c823b534fe31e36fc3dfbe7696e6d7a216bef",
+    "postprocessing": false,
+    "hole_and_sprinkle_area": 0
+  },
+  "device": "cpu",
+  "threads": 8,
+  "precision": "float32",
+  "encoder_cache": "One image encoding reused for all its prompt prefixes and policies",
+  "previous_mask_input": false,
+  "peak_process_bytes": 1540530176,
+  "limits": [
+    "Exploratory development cases, no reserved data or weight tuning",
+    "Extra prompts placed visually by agent before this run, then checked against manual truth",
+    "Oracle candidate ranking reads truth and is only an upper bound, never a retained algorithm",
+    "Seven objects from six sessions on EOS 60D, manual borders not independently reviewed",
+    "Single/multimask policies compared on these data; no validation of a new universal policy"
+  ],
+  "records": [
+    {
+      "object_id": "028bffd6c10b48af98a61693dd07decf",
+      "image_name": "IMG_3875.JPG",
+      "target": "Humain",
+      "camera": "Canon EOS 60D",
+      "session": "Canon EOS 60D|2025-01-11",
+      "source_sha256": "a7bb8642b804399ad7a4252a25bf114f3a21a8b20635a996a358b4417d75c0d7",
+      "truth_sha256": "bd4d1f3edcc12a083266c05538dc38e4cf582662f4fea928ff07f051b5f48b37",
+      "policy": "predicted-score-multimask",
+      "step": 0,
+      "click_count": 1,
+      "points": [
+        [
+          0.7729296527159395,
+          0.6059661620658949
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "prepare_once_ms": 1062.6789000234567,
+      "predict_samples_ms": [
+        36.69979999540374,
+        33.06690003955737,
+        32.43429999565706
+      ],
+      "predict_median_ms": 33.06690003955737,
+      "oriented_source_size": [
+        5184,
+        3456
+      ],
+      "analysis_size": [
+        1024,
+        683
+      ],
+      "color": "Untagged rendered image assumed sRGB; not a RAW pipeline qualification",
+      "input_icc_sha256": null,
+      "selected_index": 2,
+      "scores": [
+        0.33091533184051514,
+        0.46677908301353455,
+        0.9437604546546936
+      ],
+      "selected_metrics": {
+        "iou": 0.3334903539387191,
+        "boundary_f": 0.1218463454010193,
+        "valid_pixels": 699392,
+        "boundary_radius_px": 2
+      },
+      "candidate_metrics": [
+        {
+          "iou": 0.9606409027999574,
+          "boundary_f": 0.5910107532814554,
+          "valid_pixels": 699392,
+          "boundary_radius_px": 2
+        },
+        {
+          "iou": 0.12247522100187516,
+          "boundary_f": 0.044830484729616135,
+          "valid_pixels": 699392,
+          "boundary_radius_px": 2
+        },
+        {
+          "iou": 0.3334903539387191,
+          "boundary_f": 0.1218463454010193,
+          "valid_pixels": 699392,
+          "boundary_radius_px": 2
+        }
+      ],
+      "oracle_best_iou_index": 0,
+      "oracle_best_iou": 0.9606409027999574,
+      "oracle_scope": "Reference-aware diagnostic upper bound among these candidates; not a usable selection policy"
+    },
+    {
+      "object_id": "028bffd6c10b48af98a61693dd07decf",
+      "image_name": "IMG_3875.JPG",
+      "target": "Humain",
+      "camera": "Canon EOS 60D",
+      "session": "Canon EOS 60D|2025-01-11",
+      "source_sha256": "a7bb8642b804399ad7a4252a25bf114f3a21a8b20635a996a358b4417d75c0d7",
+      "truth_sha256": "bd4d1f3edcc12a083266c05538dc38e4cf582662f4fea928ff07f051b5f48b37",
+      "policy": "single-mask",
+      "step": 0,
+      "click_count": 1,
+      "points": [
+        [
+          0.7729296527159395,
+          0.6059661620658949
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "prepare_once_ms": 1062.6789000234567,
+      "predict_samples_ms": [
+        32.117500028107315,
+        29.700900020543486,
+        32.26219996577129
+      ],
+      "predict_median_ms": 32.117500028107315,
+      "oriented_source_size": [
+        5184,
+        3456
+      ],
+      "analysis_size": [
+        1024,
+        683
+      ],
+      "color": "Untagged rendered image assumed sRGB; not a RAW pipeline qualification",
+      "input_icc_sha256": null,
+      "selected_index": 0,
+      "scores": [
+        0.9165083169937134
+      ],
+      "selected_metrics": {
+        "iou": 0.3436369087132487,
+        "boundary_f": 0.11651554320844748,
+        "valid_pixels": 699392,
+        "boundary_radius_px": 2
+      },
+      "candidate_metrics": [
+        {
+          "iou": 0.3436369087132487,
+          "boundary_f": 0.11651554320844748,
+          "valid_pixels": 699392,
+          "boundary_radius_px": 2
+        }
+      ],
+      "oracle_best_iou_index": 0,
+      "oracle_best_iou": 0.3436369087132487,
+      "oracle_scope": "Reference-aware diagnostic upper bound among these candidates; not a usable selection policy"
+    },
+    {
+      "object_id": "028bffd6c10b48af98a61693dd07decf",
+      "image_name": "IMG_3875.JPG",
+      "target": "Humain",
+      "camera": "Canon EOS 60D",
+      "session": "Canon EOS 60D|2025-01-11",
+      "source_sha256": "a7bb8642b804399ad7a4252a25bf114f3a21a8b20635a996a358b4417d75c0d7",
+      "truth_sha256": "bd4d1f3edcc12a083266c05538dc38e4cf582662f4fea928ff07f051b5f48b37",
+      "policy": "predicted-score-multimask",
+      "step": 1,
+      "click_count": 2,
+      "points": [
+        [
+          0.7729296527159395,
+          0.6059661620658949
+        ],
+        [
+          0.79,
+          0.4
+        ]
+      ],
+      "labels": [
+        1,
+        1
+      ],
+      "prepare_once_ms": 1062.6789000234567,
+      "predict_samples_ms": [
+        37.40329999709502,
+        34.285000001545995,
+        33.81579997949302
+      ],
+      "predict_median_ms": 34.285000001545995,
+      "oriented_source_size": [
+        5184,
+        3456
+      ],
+      "analysis_size": [
+        1024,
+        683
+      ],
+      "color": "Untagged rendered image assumed sRGB; not a RAW pipeline qualification",
+      "input_icc_sha256": null,
+      "selected_index": 0,
+      "scores": [
+        0.8940532207489014,
+        0.5704711079597473,
+        0.7644423842430115
+      ],
+      "selected_metrics": {
+        "iou": 0.9600585906403575,
+        "boundary_f": 0.5786951713969775,
+        "valid_pixels": 699392,
+        "boundary_radius_px": 2
+      },
+      "candidate_metrics": [
+        {
+          "iou": 0.9600585906403575,
+          "boundary_f": 0.5786951713969775,
+          "valid_pixels": 699392,
+          "boundary_radius_px": 2
+        },
+        {
+          "iou": 0.4339093080804294,
+          "boundary_f": 0.07515792081251806,
+          "valid_pixels": 699392,
+          "boundary_radius_px": 2
+        },
+        {
+          "iou": 0.5493878075691193,
+          "boundary_f": 0.10415596845146018,
+          "valid_pixels": 699392,
+          "boundary_radius_px": 2
+        }
+      ],
+      "oracle_best_iou_index": 0,
+      "oracle_best_iou": 0.9600585906403575,
+      "oracle_scope": "Reference-aware diagnostic upper bound among these candidates; not a usable selection policy"
+    },
+    {
+      "object_id": "028bffd6c10b48af98a61693dd07decf",
+      "image_name": "IMG_3875.JPG",
+      "target": "Humain",
+      "camera": "Canon EOS 60D",
+      "session": "Canon EOS 60D|2025-01-11",
+      "source_sha256": "a7bb8642b804399ad7a4252a25bf114f3a21a8b20635a996a358b4417d75c0d7",
+      "truth_sha256": "bd4d1f3edcc12a083266c05538dc38e4cf582662f4fea928ff07f051b5f48b37",
+      "policy": "single-mask",
+      "step": 1,
+      "click_count": 2,
+      "points": [
+        [
+          0.7729296527159395,
+          0.6059661620658949
+        ],
+        [
+          0.79,
+          0.4
+        ]
+      ],
+      "labels": [
+        1,
+        1
+      ],
+      "prepare_once_ms": 1062.6789000234567,
+      "predict_samples_ms": [
+        30.137700028717518,
+        29.945400019641966,
+        33.63489999901503
+      ],
+      "predict_median_ms": 30.137700028717518,
+      "oriented_source_size": [
+        5184,
+        3456
+      ],
+      "analysis_size": [
+        1024,
+        683
+      ],
+      "color": "Untagged rendered image assumed sRGB; not a RAW pipeline qualification",
+      "input_icc_sha256": null,
+      "selected_index": 0,
+      "scores": [
+        0.9452556371688843
+      ],
+      "selected_metrics": {
+        "iou": 0.9556848892388228,
+        "boundary_f": 0.5619512427576949,
+        "valid_pixels": 699392,
+        "boundary_radius_px": 2
+      },
+      "candidate_metrics": [
+        {
+          "iou": 0.9556848892388228,
+          "boundary_f": 0.5619512427576949,
+          "valid_pixels": 699392,
+          "boundary_radius_px": 2
+        }
+      ],
+      "oracle_best_iou_index": 0,
+      "oracle_best_iou": 0.9556848892388228,
+      "oracle_scope": "Reference-aware diagnostic upper bound among these candidates; not a usable selection policy"
+    },
+    {
+      "object_id": "028bffd6c10b48af98a61693dd07decf",
+      "image_name": "IMG_3875.JPG",
+      "target": "Humain",
+      "camera": "Canon EOS 60D",
+      "session": "Canon EOS 60D|2025-01-11",
+      "source_sha256": "a7bb8642b804399ad7a4252a25bf114f3a21a8b20635a996a358b4417d75c0d7",
+      "truth_sha256": "bd4d1f3edcc12a083266c05538dc38e4cf582662f4fea928ff07f051b5f48b37",
+      "policy": "predicted-score-multimask",
+      "step": 2,
+      "click_count": 3,
+      "points": [
+        [
+          0.7729296527159395,
+          0.6059661620658949
+        ],
+        [
+          0.79,
+          0.4
+        ],
+        [
+          0.81,
+          0.91
+        ]
+      ],
+      "labels": [
+        1,
+        1,
+        1
+      ],
+      "prepare_once_ms": 1062.6789000234567,
+      "predict_samples_ms": [
+        29.847499972674996,
+        29.693799966480583,
+        29.174699971918017
+      ],
+      "predict_median_ms": 29.693799966480583,
+      "oriented_source_size": [
+        5184,
+        3456
+      ],
+      "analysis_size": [
+        1024,
+        683
+      ],
+      "color": "Untagged rendered image assumed sRGB; not a RAW pipeline qualification",
+      "input_icc_sha256": null,
+      "selected_index": 0,
+      "scores": [
+        0.9582846164703369,
+        0.7701082825660706,
+        0.8758463263511658
+      ],
+      "selected_metrics": {
+        "iou": 0.958606748232505,
+        "boundary_f": 0.5644586599492882,
+        "valid_pixels": 699392,
+        "boundary_radius_px": 2
+      },
+      "candidate_metrics": [
+        {
+          "iou": 0.958606748232505,
+          "boundary_f": 0.5644586599492882,
+          "valid_pixels": 699392,
+          "boundary_radius_px": 2
+        },
+        {
+          "iou": 0.6188299523631109,
+          "boundary_f": 0.15665446729236457,
+          "valid_pixels": 699392,
+          "boundary_radius_px": 2
+        },
+        {
+          "iou": 0.7678252021635517,
+          "boundary_f": 0.21518584231836588,
+          "valid_pixels": 699392,
+          "boundary_radius_px": 2
+        }
+      ],
+      "oracle_best_iou_index": 0,
+      "oracle_best_iou": 0.958606748232505,
+      "oracle_scope": "Reference-aware diagnostic upper bound among these candidates; not a usable selection policy"
+    },
+    {
+      "object_id": "028bffd6c10b48af98a61693dd07decf",
+      "image_name": "IMG_3875.JPG",
+      "target": "Humain",
+      "camera": "Canon EOS 60D",
+      "session": "Canon EOS 60D|2025-01-11",
+      "source_sha256": "a7bb8642b804399ad7a4252a25bf114f3a21a8b20635a996a358b4417d75c0d7",
+      "truth_sha256": "bd4d1f3edcc12a083266c05538dc38e4cf582662f4fea928ff07f051b5f48b37",
+      "policy": "single-mask",
+      "step": 2,
+      "click_count": 3,
+      "points": [
+        [
+          0.7729296527159395,
+          0.6059661620658949
+        ],
+        [
+          0.79,
+          0.4
+        ],
+        [
+          0.81,
+          0.91
+        ]
+      ],
+      "labels": [
+        1,
+        1,
+        1
+      ],
+      "prepare_once_ms": 1062.6789000234567,
+      "predict_samples_ms": [
+        32.20830002101138,
+        28.160400048363954,
+        25.894699967466295
+      ],
+      "predict_median_ms": 28.160400048363954,
+      "oriented_source_size": [
+        5184,
+        3456
+      ],
+      "analysis_size": [
+        1024,
+        683
+      ],
+      "color": "Untagged rendered image assumed sRGB; not a RAW pipeline qualification",
+      "input_icc_sha256": null,
+      "selected_index": 0,
+      "scores": [
+        0.9828821420669556
+      ],
+      "selected_metrics": {
+        "iou": 0.9601314116150912,
+        "boundary_f": 0.5885946183780119,
+        "valid_pixels": 699392,
+        "boundary_radius_px": 2
+      },
+      "candidate_metrics": [
+        {
+          "iou": 0.9601314116150912,
+          "boundary_f": 0.5885946183780119,
+          "valid_pixels": 699392,
+          "boundary_radius_px": 2
+        }
+      ],
+      "oracle_best_iou_index": 0,
+      "oracle_best_iou": 0.9601314116150912,
+      "oracle_scope": "Reference-aware diagnostic upper bound among these candidates; not a usable selection policy"
+    },
+    {
+      "object_id": "028bffd6c10b48af98a61693dd07decf",
+      "image_name": "IMG_3875.JPG",
+      "target": "Humain",
+      "camera": "Canon EOS 60D",
+      "session": "Canon EOS 60D|2025-01-11",
+      "source_sha256": "a7bb8642b804399ad7a4252a25bf114f3a21a8b20635a996a358b4417d75c0d7",
+      "truth_sha256": "bd4d1f3edcc12a083266c05538dc38e4cf582662f4fea928ff07f051b5f48b37",
+      "policy": "predicted-score-multimask",
+      "step": 3,
+      "click_count": 4,
+      "points": [
+        [
+          0.7729296527159395,
+          0.6059661620658949
+        ],
+        [
+          0.79,
+          0.4
+        ],
+        [
+          0.81,
+          0.91
+        ],
+        [
+          0.63,
+          0.65
+        ]
+      ],
+      "labels": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "prepare_once_ms": 1062.6789000234567,
+      "predict_samples_ms": [
+        30.512999976053834,
+        28.31670001614839,
+        27.020699984859675
+      ],
+      "predict_median_ms": 28.31670001614839,
+      "oriented_source_size": [
+        5184,
+        3456
+      ],
+      "analysis_size": [
+        1024,
+        683
+      ],
+      "color": "Untagged rendered image assumed sRGB; not a RAW pipeline qualification",
+      "input_icc_sha256": null,
+      "selected_index": 0,
+      "scores": [
+        0.9479288458824158,
+        0.7132505774497986,
+        0.8649952411651611
+      ],
+      "selected_metrics": {
+        "iou": 0.9614039191502483,
+        "boundary_f": 0.5788192621581635,
+        "valid_pixels": 699392,
+        "boundary_radius_px": 2
+      },
+      "candidate_metrics": [
+        {
+          "iou": 0.9614039191502483,
+          "boundary_f": 0.5788192621581635,
+          "valid_pixels": 699392,
+          "boundary_radius_px": 2
+        },
+        {
+          "iou": 0.6196457637282619,
+          "boundary_f": 0.15856097881473477,
+          "valid_pixels": 699392,
+          "boundary_radius_px": 2
+        },
+        {
+          "iou": 0.7854113564803907,
+          "boundary_f": 0.18920034429989982,
+          "valid_pixels": 699392,
+          "boundary_radius_px": 2
+        }
+      ],
+      "oracle_best_iou_index": 0,
+      "oracle_best_iou": 0.9614039191502483,
+      "oracle_scope": "Reference-aware diagnostic upper bound among these candidates; not a usable selection policy"
+    },
+    {
+      "object_id": "028bffd6c10b48af98a61693dd07decf",
+      "image_name": "IMG_3875.JPG",
+      "target": "Humain",
+      "camera": "Canon EOS 60D",
+      "session": "Canon EOS 60D|2025-01-11",
+      "source_sha256": "a7bb8642b804399ad7a4252a25bf114f3a21a8b20635a996a358b4417d75c0d7",
+      "truth_sha256": "bd4d1f3edcc12a083266c05538dc38e4cf582662f4fea928ff07f051b5f48b37",
+      "policy": "single-mask",
+      "step": 3,
+      "click_count": 4,
+      "points": [
+        [
+          0.7729296527159395,
+          0.6059661620658949
+        ],
+        [
+          0.79,
+          0.4
+        ],
+        [
+          0.81,
+          0.91
+        ],
+        [
+          0.63,
+          0.65
+        ]
+      ],
+      "labels": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "prepare_once_ms": 1062.6789000234567,
+      "predict_samples_ms": [
+        28.10160000808537,
+        28.909999993629754,
+        30.399899987969548
+      ],
+      "predict_median_ms": 28.909999993629754,
+      "oriented_source_size": [
+        5184,
+        3456
+      ],
+      "analysis_size": [
+        1024,
+        683
+      ],
+      "color": "Untagged rendered image assumed sRGB; not a RAW pipeline qualification",
+      "input_icc_sha256": null,
+      "selected_index": 0,
+      "scores": [
+        0.9769964814186096
+      ],
+      "selected_metrics": {
+        "iou": 0.9622719822907133,
+        "boundary_f": 0.6158493693207552,
+        "valid_pixels": 699392,
+        "boundary_radius_px": 2
+      },
+      "candidate_metrics": [
+        {
+          "iou": 0.9622719822907133,
+          "boundary_f": 0.6158493693207552,
+          "valid_pixels": 699392,
+          "boundary_radius_px": 2
+        }
+      ],
+      "oracle_best_iou_index": 0,
+      "oracle_best_iou": 0.9622719822907133,
+      "oracle_scope": "Reference-aware diagnostic upper bound among these candidates; not a usable selection policy"
+    },
+    {
+      "object_id": "0140e82ae0bd487793795e9e34573f05",
+      "image_name": "IMG_4330.JPG",
+      "target": "prise d'escalade",
+      "camera": "Canon EOS 60D",
+      "session": "Canon EOS 60D|2025-02-03",
+      "source_sha256": "42e9167db31461508a803b300372797faf8776be507c9fa128a3804cac5d6b81",
+      "truth_sha256": "8f5cdd6484199acc1c060a4489aa74c5192715e007e9d36ef064974717fa4453",
+      "policy": "predicted-score-multimask",
+      "step": 0,
+      "click_count": 1,
+      "points": [
+        [
+          0.877757901013715,
+          0.3205247428461904
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "prepare_once_ms": 904.2476000031456,
+      "predict_samples_ms": [
+        28.022700047586113,
+        29.42640002584085,
+        31.738600053358823
+      ],
+      "predict_median_ms": 29.42640002584085,
+      "oriented_source_size": [
+        3456,
+        5184
+      ],
+      "analysis_size": [
+        683,
+        1024
+      ],
+      "color": "Untagged rendered image assumed sRGB; not a RAW pipeline qualification",
+      "input_icc_sha256": null,
+      "selected_index": 1,
+      "scores": [
+        0.4238598346710205,
+        0.9812960028648376,
+        0.5885756611824036
+      ],
+      "selected_metrics": {
+        "iou": 0.9496042480713356,
+        "boundary_f": 0.9433671689540454,
+        "valid_pixels": 699392,
+        "boundary_radius_px": 2
+      },
+      "candidate_metrics": [
+        {
+          "iou": 0.5410589637364508,
+          "boundary_f": 0.5717768114900397,
+          "valid_pixels": 699392,
+          "boundary_radius_px": 2
+        },
+        {
+          "iou": 0.9496042480713356,
+          "boundary_f": 0.9433671689540454,
+          "valid_pixels": 699392,
+          "boundary_radius_px": 2
+        },
+        {
+          "iou": 0.545,
+          "boundary_f": 0.5698887139140094,
+          "valid_pixels": 699392,
+          "boundary_radius_px": 2
+        }
+      ],
+      "oracle_best_iou_index": 1,
+      "oracle_best_iou": 0.9496042480713356,
+      "oracle_scope": "Reference-aware diagnostic upper bound among these candidates; not a usable selection policy"
+    },
+    {
+      "object_id": "0140e82ae0bd487793795e9e34573f05",
+      "image_name": "IMG_4330.JPG",
+      "target": "prise d'escalade",
+      "camera": "Canon EOS 60D",
+      "session": "Canon EOS 60D|2025-02-03",
+      "source_sha256": "42e9167db31461508a803b300372797faf8776be507c9fa128a3804cac5d6b81",
+      "truth_sha256": "8f5cdd6484199acc1c060a4489aa74c5192715e007e9d36ef064974717fa4453",
+      "policy": "single-mask",
+      "step": 0,
+      "click_count": 1,
+      "points": [
+        [
+          0.877757901013715,
+          0.3205247428461904
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "prepare_once_ms": 904.2476000031456,
+      "predict_samples_ms": [
+        33.67520001484081,
+        28.53700000559911,
+        31.404700013808906
+      ],
+      "predict_median_ms": 31.404700013808906,
+      "oriented_source_size": [
+        3456,
+        5184
+      ],
+      "analysis_size": [
+        683,
+        1024
+      ],
+      "color": "Untagged rendered image assumed sRGB; not a RAW pipeline qualification",
+      "input_icc_sha256": null,
+      "selected_index": 0,
+      "scores": [
+        0.9538699388504028
+      ],
+      "selected_metrics": {
+        "iou": 0.9434965877157768,
+        "boundary_f": 0.9236568130911169,
+        "valid_pixels": 699392,
+        "boundary_radius_px": 2
+      },
+      "candidate_metrics": [
+        {
+          "iou": 0.9434965877157768,
+          "boundary_f": 0.9236568130911169,
+          "valid_pixels": 699392,
+          "boundary_radius_px": 2
+        }
+      ],
+      "oracle_best_iou_index": 0,
+      "oracle_best_iou": 0.9434965877157768,
+      "oracle_scope": "Reference-aware diagnostic upper bound among these candidates; not a usable selection policy"
+    },
+    {
+      "object_id": "263f1209191345e6bf53fe3e3c2bb839",
+      "image_name": "IMG_5804.JPG",
+      "target": "arrière plan",
+      "camera": "Canon EOS 60D",
+      "session": "Canon EOS 60D|2025-04-06",
+      "source_sha256": "9ab917d02e49762abd3084395b047e39ead528ac3103394c13f37aabde6969cd",
+      "truth_sha256": "c276132c0c00446f82f2cb7b2ce121f49eeafb8dcdefc4e7d7345a4166a2f653",
+      "policy": "predicted-score-multimask",
+      "step": 0,
+      "click_count": 1,
+      "points": [
+        [
+          0.3680617393885426,
+          0.13223508459483527
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "prepare_once_ms": 913.4489000425674,
+      "predict_samples_ms": [
+        36.77490004338324,
+        34.78570003062487,
+        33.71399996103719
+      ],
+      "predict_median_ms": 34.78570003062487,
+      "oriented_source_size": [
+        5184,
+        3456
+      ],
+      "analysis_size": [
+        1024,
+        683
+      ],
+      "color": "Untagged rendered image assumed sRGB; not a RAW pipeline qualification",
+      "input_icc_sha256": null,
+      "selected_index": 2,
+      "scores": [
+        0.974187970161438,
+        0.7505131959915161,
+        0.9742934107780457
+      ],
+      "selected_metrics": {
+        "iou": 0.9686735992498074,
+        "boundary_f": 0.5487393942738388,
+        "valid_pixels": 699392,
+        "boundary_radius_px": 2
+      },
+      "candidate_metrics": [
+        {
+          "iou": 0.9714450775098065,
+          "boundary_f": 0.6225166296921436,
+          "valid_pixels": 699392,
+          "boundary_radius_px": 2
+        },
+        {
+          "iou": 0.7224479537552884,
+          "boundary_f": 0.3354603020784292,
+          "valid_pixels": 699392,
+          "boundary_radius_px": 2
+        },
+        {
+          "iou": 0.9686735992498074,
+          "boundary_f": 0.5487393942738388,
+          "valid_pixels": 699392,
+          "boundary_radius_px": 2
+        }
+      ],
+      "oracle_best_iou_index": 0,
+      "oracle_best_iou": 0.9714450775098065,
+      "oracle_scope": "Reference-aware diagnostic upper bound among these candidates; not a usable selection policy"
+    },
+    {
+      "object_id": "263f1209191345e6bf53fe3e3c2bb839",
+      "image_name": "IMG_5804.JPG",
+      "target": "arrière plan",
+      "camera": "Canon EOS 60D",
+      "session": "Canon EOS 60D|2025-04-06",
+      "source_sha256": "9ab917d02e49762abd3084395b047e39ead528ac3103394c13f37aabde6969cd",
+      "truth_sha256": "c276132c0c00446f82f2cb7b2ce121f49eeafb8dcdefc4e7d7345a4166a2f653",
+      "policy": "single-mask",
+      "step": 0,
+      "click_count": 1,
+      "points": [
+        [
+          0.3680617393885426,
+          0.13223508459483527
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "prepare_once_ms": 913.4489000425674,
+      "predict_samples_ms": [
+        30.0956999999471,
+        28.924699989147484,
+        27.879000001121312
+      ],
+      "predict_median_ms": 28.924699989147484,
+      "oriented_source_size": [
+        5184,
+        3456
+      ],
+      "analysis_size": [
+        1024,
+        683
+      ],
+      "color": "Untagged rendered image assumed sRGB; not a RAW pipeline qualification",
+      "input_icc_sha256": null,
+      "selected_index": 0,
+      "scores": [
+        0.980455219745636
+      ],
+      "selected_metrics": {
+        "iou": 0.9672753608627215,
+        "boundary_f": 0.5840001351889531,
+        "valid_pixels": 699392,
+        "boundary_radius_px": 2
+      },
+      "candidate_metrics": [
+        {
+          "iou": 0.9672753608627215,
+          "boundary_f": 0.5840001351889531,
+          "valid_pixels": 699392,
+          "boundary_radius_px": 2
+        }
+      ],
+      "oracle_best_iou_index": 0,
+      "oracle_best_iou": 0.9672753608627215,
+      "oracle_scope": "Reference-aware diagnostic upper bound among these candidates; not a usable selection policy"
+    },
+    {
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "image_name": "IMG_5870.JPG",
+      "target": "Ciel",
+      "camera": "Canon EOS 60D",
+      "session": "Canon EOS 60D|2025-05-29",
+      "source_sha256": "18e92b6b4a1def7cbb6f0d833dad0dda10cb944ea45c64d9c7fa2726b8c9ecfb",
+      "truth_sha256": "b85d630777d47bf8ebb9dd7de2cafb5f0cb454df646fae256a209bd515f40359",
+      "policy": "predicted-score-multimask",
+      "step": 0,
+      "click_count": 1,
+      "points": [
+        [
+          0.6007717423567824,
+          0.22128227960819233
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "prepare_once_ms": 927.564200013876,
+      "predict_samples_ms": [
+        36.12920001614839,
+        31.897100037895143,
+        30.04819998750463
+      ],
+      "predict_median_ms": 31.897100037895143,
+      "oriented_source_size": [
+        5184,
+        3456
+      ],
+      "analysis_size": [
+        1024,
+        683
+      ],
+      "color": "Untagged rendered image assumed sRGB; not a RAW pipeline qualification",
+      "input_icc_sha256": null,
+      "selected_index": 2,
+      "scores": [
+        0.9862546920776367,
+        0.6079089045524597,
+        0.9885265827178955
+      ],
+      "selected_metrics": {
+        "iou": 0.973619957537155,
+        "boundary_f": 0.4047544730324145,
+        "valid_pixels": 699392,
+        "boundary_radius_px": 2
+      },
+      "candidate_metrics": [
+        {
+          "iou": 0.9664305366686695,
+          "boundary_f": 0.34577502717632747,
+          "valid_pixels": 699392,
+          "boundary_radius_px": 2
+        },
+        {
+          "iou": 0.31030781305205013,
+          "boundary_f": 0.021898748960382724,
+          "valid_pixels": 699392,
+          "boundary_radius_px": 2
+        },
+        {
+          "iou": 0.973619957537155,
+          "boundary_f": 0.4047544730324145,
+          "valid_pixels": 699392,
+          "boundary_radius_px": 2
+        }
+      ],
+      "oracle_best_iou_index": 2,
+      "oracle_best_iou": 0.973619957537155,
+      "oracle_scope": "Reference-aware diagnostic upper bound among these candidates; not a usable selection policy"
+    },
+    {
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "image_name": "IMG_5870.JPG",
+      "target": "Ciel",
+      "camera": "Canon EOS 60D",
+      "session": "Canon EOS 60D|2025-05-29",
+      "source_sha256": "18e92b6b4a1def7cbb6f0d833dad0dda10cb944ea45c64d9c7fa2726b8c9ecfb",
+      "truth_sha256": "b85d630777d47bf8ebb9dd7de2cafb5f0cb454df646fae256a209bd515f40359",
+      "policy": "single-mask",
+      "step": 0,
+      "click_count": 1,
+      "points": [
+        [
+          0.6007717423567824,
+          0.22128227960819233
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "prepare_once_ms": 927.564200013876,
+      "predict_samples_ms": [
+        30.683299992233515,
+        31.42009995644912,
+        40.89489998295903
+      ],
+      "predict_median_ms": 31.42009995644912,
+      "oriented_source_size": [
+        5184,
+        3456
+      ],
+      "analysis_size": [
+        1024,
+        683
+      ],
+      "color": "Untagged rendered image assumed sRGB; not a RAW pipeline qualification",
+      "input_icc_sha256": null,
+      "selected_index": 0,
+      "scores": [
+        0.9905679821968079
+      ],
+      "selected_metrics": {
+        "iou": 0.9729557612295151,
+        "boundary_f": 0.3872069619465856,
+        "valid_pixels": 699392,
+        "boundary_radius_px": 2
+      },
+      "candidate_metrics": [
+        {
+          "iou": 0.9729557612295151,
+          "boundary_f": 0.3872069619465856,
+          "valid_pixels": 699392,
+          "boundary_radius_px": 2
+        }
+      ],
+      "oracle_best_iou_index": 0,
+      "oracle_best_iou": 0.9729557612295151,
+      "oracle_scope": "Reference-aware diagnostic upper bound among these candidates; not a usable selection policy"
+    },
+    {
+      "object_id": "aa7e8fc9e51d42c785f43a766ecdbf49",
+      "image_name": "IMG_5932.JPG",
+      "target": "eau",
+      "camera": "Canon EOS 60D",
+      "session": "Canon EOS 60D|2025-05-31",
+      "source_sha256": "ab71a0ffa2d537997b811e74102660c1cbb7898e01d83e2df3859f065ef693d1",
+      "truth_sha256": "853265499c8d2216bdfd7f806d50a246f4d127eabb595c11ed67120894dcad0e",
+      "policy": "predicted-score-multimask",
+      "step": 0,
+      "click_count": 1,
+      "points": [
+        [
+          0.7212923153984222,
+          0.7849510240427426
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "prepare_once_ms": 910.6936999596655,
+      "predict_samples_ms": [
+        39.37519999453798,
+        33.36970001691952,
+        34.7691000206396
+      ],
+      "predict_median_ms": 34.7691000206396,
+      "oriented_source_size": [
+        3456,
+        5184
+      ],
+      "analysis_size": [
+        683,
+        1024
+      ],
+      "color": "Untagged rendered image assumed sRGB; not a RAW pipeline qualification",
+      "input_icc_sha256": null,
+      "selected_index": 2,
+      "scores": [
+        0.9899731874465942,
+        0.1943642497062683,
+        0.9961125254631042
+      ],
+      "selected_metrics": {
+        "iou": 0.983608251257486,
+        "boundary_f": 0.7765411821052306,
+        "valid_pixels": 699392,
+        "boundary_radius_px": 2
+      },
+      "candidate_metrics": [
+        {
+          "iou": 0.9881948632372015,
+          "boundary_f": 0.8856228004239857,
+          "valid_pixels": 699392,
+          "boundary_radius_px": 2
+        },
+        {
+          "iou": 0.29060842897942146,
+          "boundary_f": 0.0013342228152101402,
+          "valid_pixels": 699392,
+          "boundary_radius_px": 2
+        },
+        {
+          "iou": 0.983608251257486,
+          "boundary_f": 0.7765411821052306,
+          "valid_pixels": 699392,
+          "boundary_radius_px": 2
+        }
+      ],
+      "oracle_best_iou_index": 0,
+      "oracle_best_iou": 0.9881948632372015,
+      "oracle_scope": "Reference-aware diagnostic upper bound among these candidates; not a usable selection policy"
+    },
+    {
+      "object_id": "aa7e8fc9e51d42c785f43a766ecdbf49",
+      "image_name": "IMG_5932.JPG",
+      "target": "eau",
+      "camera": "Canon EOS 60D",
+      "session": "Canon EOS 60D|2025-05-31",
+      "source_sha256": "ab71a0ffa2d537997b811e74102660c1cbb7898e01d83e2df3859f065ef693d1",
+      "truth_sha256": "853265499c8d2216bdfd7f806d50a246f4d127eabb595c11ed67120894dcad0e",
+      "policy": "single-mask",
+      "step": 0,
+      "click_count": 1,
+      "points": [
+        [
+          0.7212923153984222,
+          0.7849510240427426
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "prepare_once_ms": 910.6936999596655,
+      "predict_samples_ms": [
+        31.67229995597154,
+        31.725300010293722,
+        31.78210003534332
+      ],
+      "predict_median_ms": 31.725300010293722,
+      "oriented_source_size": [
+        3456,
+        5184
+      ],
+      "analysis_size": [
+        683,
+        1024
+      ],
+      "color": "Untagged rendered image assumed sRGB; not a RAW pipeline qualification",
+      "input_icc_sha256": null,
+      "selected_index": 0,
+      "scores": [
+        0.9940914511680603
+      ],
+      "selected_metrics": {
+        "iou": 0.9818144996300904,
+        "boundary_f": 0.7109383815915554,
+        "valid_pixels": 699392,
+        "boundary_radius_px": 2
+      },
+      "candidate_metrics": [
+        {
+          "iou": 0.9818144996300904,
+          "boundary_f": 0.7109383815915554,
+          "valid_pixels": 699392,
+          "boundary_radius_px": 2
+        }
+      ],
+      "oracle_best_iou_index": 0,
+      "oracle_best_iou": 0.9818144996300904,
+      "oracle_scope": "Reference-aware diagnostic upper bound among these candidates; not a usable selection policy"
+    },
+    {
+      "object_id": "3eec0b2b82a848838e563365e466e1d3",
+      "image_name": "IMG_5882.JPG",
+      "target": "arbrz",
+      "camera": "Canon EOS 60D",
+      "session": "Canon EOS 60D|2025-05-31",
+      "source_sha256": "c882acc2eefb8b99fa2c8bde85c47b0d1200e2fc4bb69033ad5430fb8a92e78e",
+      "truth_sha256": "d731e5956fa3e7c06bbbb8ea0f48f309d7fb5c7adfad154f6418fc6ff72b8d38",
+      "policy": "predicted-score-multimask",
+      "step": 0,
+      "click_count": 1,
+      "points": [
+        [
+          0.7640355637183287,
+          0.7956366874443455
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "prepare_once_ms": 871.3983000488952,
+      "predict_samples_ms": [
+        42.657800018787384,
+        39.10950000863522,
+        40.440899960231036
+      ],
+      "predict_median_ms": 40.440899960231036,
+      "oriented_source_size": [
+        3456,
+        5184
+      ],
+      "analysis_size": [
+        683,
+        1024
+      ],
+      "color": "Untagged rendered image assumed sRGB; not a RAW pipeline qualification",
+      "input_icc_sha256": null,
+      "selected_index": 1,
+      "scores": [
+        0.6460403203964233,
+        0.7446178793907166,
+        0.6467360854148865
+      ],
+      "selected_metrics": {
+        "iou": 0.8105020988052954,
+        "boundary_f": 0.30044847589062457,
+        "valid_pixels": 699392,
+        "boundary_radius_px": 2
+      },
+      "candidate_metrics": [
+        {
+          "iou": 0.43989137980317694,
+          "boundary_f": 0.20732268828267555,
+          "valid_pixels": 699392,
+          "boundary_radius_px": 2
+        },
+        {
+          "iou": 0.8105020988052954,
+          "boundary_f": 0.30044847589062457,
+          "valid_pixels": 699392,
+          "boundary_radius_px": 2
+        },
+        {
+          "iou": 0.4902092398851958,
+          "boundary_f": 0.14619299228128274,
+          "valid_pixels": 699392,
+          "boundary_radius_px": 2
+        }
+      ],
+      "oracle_best_iou_index": 1,
+      "oracle_best_iou": 0.8105020988052954,
+      "oracle_scope": "Reference-aware diagnostic upper bound among these candidates; not a usable selection policy"
+    },
+    {
+      "object_id": "3eec0b2b82a848838e563365e466e1d3",
+      "image_name": "IMG_5882.JPG",
+      "target": "arbrz",
+      "camera": "Canon EOS 60D",
+      "session": "Canon EOS 60D|2025-05-31",
+      "source_sha256": "c882acc2eefb8b99fa2c8bde85c47b0d1200e2fc4bb69033ad5430fb8a92e78e",
+      "truth_sha256": "d731e5956fa3e7c06bbbb8ea0f48f309d7fb5c7adfad154f6418fc6ff72b8d38",
+      "policy": "single-mask",
+      "step": 0,
+      "click_count": 1,
+      "points": [
+        [
+          0.7640355637183287,
+          0.7956366874443455
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "prepare_once_ms": 871.3983000488952,
+      "predict_samples_ms": [
+        32.539799984078854,
+        31.990499992389232,
+        30.89309995993972
+      ],
+      "predict_median_ms": 31.990499992389232,
+      "oriented_source_size": [
+        3456,
+        5184
+      ],
+      "analysis_size": [
+        683,
+        1024
+      ],
+      "color": "Untagged rendered image assumed sRGB; not a RAW pipeline qualification",
+      "input_icc_sha256": null,
+      "selected_index": 0,
+      "scores": [
+        0.8145221471786499
+      ],
+      "selected_metrics": {
+        "iou": 0.4983727182680062,
+        "boundary_f": 0.15056091676718936,
+        "valid_pixels": 699392,
+        "boundary_radius_px": 2
+      },
+      "candidate_metrics": [
+        {
+          "iou": 0.4983727182680062,
+          "boundary_f": 0.15056091676718936,
+          "valid_pixels": 699392,
+          "boundary_radius_px": 2
+        }
+      ],
+      "oracle_best_iou_index": 0,
+      "oracle_best_iou": 0.4983727182680062,
+      "oracle_scope": "Reference-aware diagnostic upper bound among these candidates; not a usable selection policy"
+    },
+    {
+      "object_id": "3b091467087a416db8577feb6ac7d3fd",
+      "image_name": "IMG_6258-Enhanced-NR.jpg",
+      "target": "prise d'escalade",
+      "camera": "Canon EOS 60D",
+      "session": "Canon EOS 60D|2025-06-09",
+      "source_sha256": "e022eb3b0cfb5dbc0418d07efc52cbc7f56b55b4300c8cea4ca6fe338a0d497e",
+      "truth_sha256": "f687f9208ff8acf9db36700457bbb5384a943e463cf1c24cb49478fff0f65e12",
+      "policy": "predicted-score-multimask",
+      "step": 0,
+      "click_count": 1,
+      "points": [
+        [
+          0.13766078882357952,
+          0.335971718405043
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "prepare_once_ms": 904.6118999831378,
+      "predict_samples_ms": [
+        36.34669998427853,
+        34.20110000297427,
+        34.454000007826835
+      ],
+      "predict_median_ms": 34.454000007826835,
+      "oriented_source_size": [
+        3456,
+        5184
+      ],
+      "analysis_size": [
+        683,
+        1024
+      ],
+      "color": "ICC converted to sRGB by Pillow/LittleCMS",
+      "input_icc_sha256": "2b3aa1645779a9e634744faf9b01e9102b0c9b88fd6deced7934df86b949af7e",
+      "selected_index": 2,
+      "scores": [
+        0.05041201785206795,
+        0.9669402837753296,
+        0.9813297390937805
+      ],
+      "selected_metrics": {
+        "iou": 0.9618220115850448,
+        "boundary_f": 0.9825554400937452,
+        "valid_pixels": 699392,
+        "boundary_radius_px": 2
+      },
+      "candidate_metrics": [
+        {
+          "iou": 0.0764433766963989,
+          "boundary_f": 0.04694243043447389,
+          "valid_pixels": 699392,
+          "boundary_radius_px": 2
+        },
+        {
+          "iou": 0.958294839646298,
+          "boundary_f": 0.9678084545766984,
+          "valid_pixels": 699392,
+          "boundary_radius_px": 2
+        },
+        {
+          "iou": 0.9618220115850448,
+          "boundary_f": 0.9825554400937452,
+          "valid_pixels": 699392,
+          "boundary_radius_px": 2
+        }
+      ],
+      "oracle_best_iou_index": 2,
+      "oracle_best_iou": 0.9618220115850448,
+      "oracle_scope": "Reference-aware diagnostic upper bound among these candidates; not a usable selection policy"
+    },
+    {
+      "object_id": "3b091467087a416db8577feb6ac7d3fd",
+      "image_name": "IMG_6258-Enhanced-NR.jpg",
+      "target": "prise d'escalade",
+      "camera": "Canon EOS 60D",
+      "session": "Canon EOS 60D|2025-06-09",
+      "source_sha256": "e022eb3b0cfb5dbc0418d07efc52cbc7f56b55b4300c8cea4ca6fe338a0d497e",
+      "truth_sha256": "f687f9208ff8acf9db36700457bbb5384a943e463cf1c24cb49478fff0f65e12",
+      "policy": "single-mask",
+      "step": 0,
+      "click_count": 1,
+      "points": [
+        [
+          0.13766078882357952,
+          0.335971718405043
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "prepare_once_ms": 904.6118999831378,
+      "predict_samples_ms": [
+        26.934699970297515,
+        30.749800032936037,
+        27.162800019141287
+      ],
+      "predict_median_ms": 27.162800019141287,
+      "oriented_source_size": [
+        3456,
+        5184
+      ],
+      "analysis_size": [
+        683,
+        1024
+      ],
+      "color": "ICC converted to sRGB by Pillow/LittleCMS",
+      "input_icc_sha256": "2b3aa1645779a9e634744faf9b01e9102b0c9b88fd6deced7934df86b949af7e",
+      "selected_index": 0,
+      "scores": [
+        0.9767819046974182
+      ],
+      "selected_metrics": {
+        "iou": 0.9600739127565499,
+        "boundary_f": 0.9726568997504959,
+        "valid_pixels": 699392,
+        "boundary_radius_px": 2
+      },
+      "candidate_metrics": [
+        {
+          "iou": 0.9600739127565499,
+          "boundary_f": 0.9726568997504959,
+          "valid_pixels": 699392,
+          "boundary_radius_px": 2
+        }
+      ],
+      "oracle_best_iou_index": 0,
+      "oracle_best_iou": 0.9600739127565499,
+      "oracle_scope": "Reference-aware diagnostic upper bound among these candidates; not a usable selection policy"
+    }
+  ]
+}

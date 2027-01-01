@@ -1,0 +1,939 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-11-26T11:15:36.615428+00:00",
+  "plan_sha256": "f729a7d3e6f0f1b6a4bc68899172970978297b95443106d3e421272a70532db1",
+  "candidate": "adapted_guarded",
+  "summary": {
+    "official_tiled": {
+      "median_reduction": 0.05474704980585374,
+      "pooled_reduction": -0.09992946238212386,
+      "thin_median": 0.05721168322794339,
+      "regressions": 7,
+      "gestures_at_85": 0
+    },
+    "adapted_guarded": {
+      "median_reduction": 0.07001543212406562,
+      "pooled_reduction": -0.053563683530953865,
+      "thin_median": 0.08894158386028304,
+      "regressions": 4,
+      "gestures_at_85": 0
+    }
+  },
+  "records": [
+    {
+      "image": "IMG_8379_DxO.jpg",
+      "object_id": "be044d6a81a51fe0746226c5d9ce6680",
+      "category": "person",
+      "guide": "paint",
+      "leakage_group": "Canon EOS 60D|2026-04-26",
+      "baseline": {
+        "false_added": 1152,
+        "missing": 1819
+      },
+      "variants": {
+        "official_tiled": {
+          "false_added": 282,
+          "missing": 1939,
+          "reduction": 0.2524402558061259,
+          "detail": {
+            "thin_retained": 2,
+            "thin_total": 81,
+            "far_recovered": 0,
+            "far_total": 0,
+            "reference_border": 874,
+            "predicted_border": 951,
+            "within_2px": {
+              "precision_matches": 746,
+              "recall_matches": 760
+            },
+            "within_5px": {
+              "precision_matches": 863,
+              "recall_matches": 874
+            }
+          }
+        },
+        "adapted_guarded": {
+          "false_added": 556,
+          "missing": 1608,
+          "reduction": 0.27162571524739143,
+          "detail": {
+            "thin_retained": 3,
+            "thin_total": 81,
+            "far_recovered": 0,
+            "far_total": 0,
+            "reference_border": 874,
+            "predicted_border": 920,
+            "within_2px": {
+              "precision_matches": 759,
+              "recall_matches": 780
+            },
+            "within_5px": {
+              "precision_matches": 844,
+              "recall_matches": 874
+            }
+          }
+        }
+      },
+      "truth_sha256": "e34a7f709f970031054078b9ecd62f46748497cf119deec577efddc63820606e",
+      "gesture_sha256": "6628e89462f8c62e5052f8ffb9ae186f5f0c37c617840129a3ff476209956abb"
+    },
+    {
+      "image": "IMG_8379_DxO.jpg",
+      "object_id": "be044d6a81a51fe0746226c5d9ce6680",
+      "category": "person",
+      "guide": "trace",
+      "leakage_group": "Canon EOS 60D|2026-04-26",
+      "baseline": {
+        "false_added": 1006,
+        "missing": 1973
+      },
+      "variants": {
+        "official_tiled": {
+          "false_added": 621,
+          "missing": 2024,
+          "reduction": 0.11211816045652903,
+          "detail": {
+            "thin_retained": 4,
+            "thin_total": 81,
+            "far_recovered": 0,
+            "far_total": 0,
+            "reference_border": 874,
+            "predicted_border": 857,
+            "within_2px": {
+              "precision_matches": 638,
+              "recall_matches": 647
+            },
+            "within_5px": {
+              "precision_matches": 734,
+              "recall_matches": 750
+            }
+          }
+        },
+        "adapted_guarded": {
+          "false_added": 756,
+          "missing": 1855,
+          "reduction": 0.12353138637126553,
+          "detail": {
+            "thin_retained": 7,
+            "thin_total": 81,
+            "far_recovered": 0,
+            "far_total": 0,
+            "reference_border": 874,
+            "predicted_border": 876,
+            "within_2px": {
+              "precision_matches": 655,
+              "recall_matches": 669
+            },
+            "within_5px": {
+              "precision_matches": 740,
+              "recall_matches": 744
+            }
+          }
+        }
+      },
+      "truth_sha256": "e34a7f709f970031054078b9ecd62f46748497cf119deec577efddc63820606e",
+      "gesture_sha256": "8c04ebc56ac5128d2ce87a3b502c68c172801bf46c6858b78976a0cf83d8ca02"
+    },
+    {
+      "image": "IMG_3986.JPG",
+      "object_id": "bbbdc2503eea303217e2123d17edceff",
+      "category": "building",
+      "guide": "paint",
+      "leakage_group": "Canon EOS 60D|2025-01-26",
+      "baseline": {
+        "false_added": 164954,
+        "missing": 31867
+      },
+      "variants": {
+        "official_tiled": {
+          "false_added": 89058,
+          "missing": 55827,
+          "reduction": 0.2638742817077446,
+          "detail": {
+            "thin_retained": 0,
+            "thin_total": 0,
+            "far_recovered": 45,
+            "far_total": 7310,
+            "reference_border": 0,
+            "predicted_border": 6220,
+            "within_2px": {
+              "precision_matches": 0,
+              "recall_matches": 0
+            },
+            "within_5px": {
+              "precision_matches": 0,
+              "recall_matches": 0
+            }
+          }
+        },
+        "adapted_guarded": {
+          "false_added": 99370,
+          "missing": 40930,
+          "reduction": 0.2871695601587229,
+          "detail": {
+            "thin_retained": 0,
+            "thin_total": 0,
+            "far_recovered": 129,
+            "far_total": 7310,
+            "reference_border": 0,
+            "predicted_border": 4781,
+            "within_2px": {
+              "precision_matches": 0,
+              "recall_matches": 0
+            },
+            "within_5px": {
+              "precision_matches": 0,
+              "recall_matches": 0
+            }
+          }
+        }
+      },
+      "truth_sha256": "63f310c5877fe77f7d39c864d9645b71692fb26d1910e9c7432709dce6d38d48",
+      "gesture_sha256": "0bd4bc7d40c03c828f2e3e4357d3d6d74a899c4f0a2d39789d06f9d828466d81"
+    },
+    {
+      "image": "IMG_3986.JPG",
+      "object_id": "bbbdc2503eea303217e2123d17edceff",
+      "category": "building",
+      "guide": "trace",
+      "leakage_group": "Canon EOS 60D|2025-01-26",
+      "baseline": {
+        "false_added": 122862,
+        "missing": 37553
+      },
+      "variants": {
+        "official_tiled": {
+          "false_added": 75958,
+          "missing": 61209,
+          "reduction": 0.14492410310756476,
+          "detail": {
+            "thin_retained": 0,
+            "thin_total": 0,
+            "far_recovered": 0,
+            "far_total": 4133,
+            "reference_border": 0,
+            "predicted_border": 6619,
+            "within_2px": {
+              "precision_matches": 0,
+              "recall_matches": 0
+            },
+            "within_5px": {
+              "precision_matches": 0,
+              "recall_matches": 0
+            }
+          }
+        },
+        "adapted_guarded": {
+          "false_added": 77516,
+          "missing": 41509,
+          "reduction": 0.25801826512483245,
+          "detail": {
+            "thin_retained": 0,
+            "thin_total": 0,
+            "far_recovered": 0,
+            "far_total": 4133,
+            "reference_border": 0,
+            "predicted_border": 5126,
+            "within_2px": {
+              "precision_matches": 0,
+              "recall_matches": 0
+            },
+            "within_5px": {
+              "precision_matches": 0,
+              "recall_matches": 0
+            }
+          }
+        }
+      },
+      "truth_sha256": "63f310c5877fe77f7d39c864d9645b71692fb26d1910e9c7432709dce6d38d48",
+      "gesture_sha256": "8154441356db4eeae9c679e583ae34aa37c5f6187a9d8008494078380b9dcf71"
+    },
+    {
+      "image": "IMG_8116.jpg",
+      "object_id": "21ff38d1dfe83504558aaea87b0881e4",
+      "category": "sky",
+      "guide": "paint",
+      "leakage_group": "Canon EOS 60D|2026-01-20",
+      "baseline": {
+        "false_added": 51416,
+        "missing": 4152454
+      },
+      "variants": {
+        "official_tiled": {
+          "false_added": 1749,
+          "missing": 4616666,
+          "reduction": -0.09861032810243894,
+          "detail": {
+            "thin_retained": 0,
+            "thin_total": 262,
+            "far_recovered": 13894,
+            "far_total": 3826985,
+            "reference_border": 2179,
+            "predicted_border": 23929,
+            "within_2px": {
+              "precision_matches": 20,
+              "recall_matches": 22
+            },
+            "within_5px": {
+              "precision_matches": 85,
+              "recall_matches": 66
+            }
+          }
+        },
+        "adapted_guarded": {
+          "false_added": 4745,
+          "missing": 4501361,
+          "reduction": -0.07189470654420807,
+          "detail": {
+            "thin_retained": 0,
+            "thin_total": 262,
+            "far_recovered": 21063,
+            "far_total": 3826985,
+            "reference_border": 2179,
+            "predicted_border": 20424,
+            "within_2px": {
+              "precision_matches": 33,
+              "recall_matches": 34
+            },
+            "within_5px": {
+              "precision_matches": 83,
+              "recall_matches": 74
+            }
+          }
+        }
+      },
+      "truth_sha256": "703b61fd830d60d82c1f13c4268ec83b412f7f76d854151b1bdddcecaf4c300e",
+      "gesture_sha256": "46d4e90fe7eb7e2c5aec88184e9c715f2bb176cee03ab05041a03d9ab2ca9b58"
+    },
+    {
+      "image": "IMG_8116.jpg",
+      "object_id": "21ff38d1dfe83504558aaea87b0881e4",
+      "category": "sky",
+      "guide": "trace",
+      "leakage_group": "Canon EOS 60D|2026-01-20",
+      "baseline": {
+        "false_added": 21184,
+        "missing": 3822749
+      },
+      "variants": {
+        "official_tiled": {
+          "false_added": 5315,
+          "missing": 4510666,
+          "reduction": -0.1748334323204905,
+          "detail": {
+            "thin_retained": 0,
+            "thin_total": 262,
+            "far_recovered": 0,
+            "far_total": 3326571,
+            "reference_border": 2179,
+            "predicted_border": 24753,
+            "within_2px": {
+              "precision_matches": 53,
+              "recall_matches": 46
+            },
+            "within_5px": {
+              "precision_matches": 112,
+              "recall_matches": 96
+            }
+          }
+        },
+        "adapted_guarded": {
+          "false_added": 7266,
+          "missing": 4363287,
+          "reduction": -0.1370003067171046,
+          "detail": {
+            "thin_retained": 0,
+            "thin_total": 262,
+            "far_recovered": 0,
+            "far_total": 3326571,
+            "reference_border": 2179,
+            "predicted_border": 22614,
+            "within_2px": {
+              "precision_matches": 61,
+              "recall_matches": 57
+            },
+            "within_5px": {
+              "precision_matches": 168,
+              "recall_matches": 159
+            }
+          }
+        }
+      },
+      "truth_sha256": "703b61fd830d60d82c1f13c4268ec83b412f7f76d854151b1bdddcecaf4c300e",
+      "gesture_sha256": "3f09210215ca2216a367669cd1c00de78ffa66a05cde79c3609526aaa2feaf9c"
+    },
+    {
+      "image": "7Y6A7618.jpg",
+      "object_id": "564fd81923abfea37b3fe340453e65bd",
+      "category": "person",
+      "guide": "paint",
+      "leakage_group": "Canon EOS R7|2025-09-13",
+      "baseline": {
+        "false_added": 112852,
+        "missing": 54458
+      },
+      "variants": {
+        "official_tiled": {
+          "false_added": 11934,
+          "missing": 70390,
+          "reduction": 0.5079552925706772,
+          "detail": {
+            "thin_retained": 13,
+            "thin_total": 164,
+            "far_recovered": 958,
+            "far_total": 4655,
+            "reference_border": 7749,
+            "predicted_border": 10713,
+            "within_2px": {
+              "precision_matches": 2258,
+              "recall_matches": 2266
+            },
+            "within_5px": {
+              "precision_matches": 4791,
+              "recall_matches": 4771
+            }
+          }
+        },
+        "adapted_guarded": {
+          "false_added": 16025,
+          "missing": 58107,
+          "reduction": 0.5569182953798338,
+          "detail": {
+            "thin_retained": 12,
+            "thin_total": 164,
+            "far_recovered": 1158,
+            "far_total": 4655,
+            "reference_border": 7749,
+            "predicted_border": 11320,
+            "within_2px": {
+              "precision_matches": 2797,
+              "recall_matches": 2786
+            },
+            "within_5px": {
+              "precision_matches": 5528,
+              "recall_matches": 5253
+            }
+          }
+        }
+      },
+      "truth_sha256": "48232c3a47f61c6b8283d6b0043d78a38ddd8e19b2f70a60386d50a602a4af09",
+      "gesture_sha256": "84031e157bd93cb9b8508d03d119ec956c4f4e7dd657cc7b6d9e2c265772e646"
+    },
+    {
+      "image": "7Y6A7618.jpg",
+      "object_id": "564fd81923abfea37b3fe340453e65bd",
+      "category": "person",
+      "guide": "trace",
+      "leakage_group": "Canon EOS R7|2025-09-13",
+      "baseline": {
+        "false_added": 57543,
+        "missing": 42146
+      },
+      "variants": {
+        "official_tiled": {
+          "false_added": 12641,
+          "missing": 70024,
+          "reduction": 0.17077109811513808,
+          "detail": {
+            "thin_retained": 11,
+            "thin_total": 164,
+            "far_recovered": 0,
+            "far_total": 5385,
+            "reference_border": 7749,
+            "predicted_border": 10650,
+            "within_2px": {
+              "precision_matches": 2279,
+              "recall_matches": 2267
+            },
+            "within_5px": {
+              "precision_matches": 4810,
+              "recall_matches": 4786
+            }
+          }
+        },
+        "adapted_guarded": {
+          "false_added": 15141,
+          "missing": 62098,
+          "reduction": 0.22520037316052924,
+          "detail": {
+            "thin_retained": 15,
+            "thin_total": 164,
+            "far_recovered": 0,
+            "far_total": 5385,
+            "reference_border": 7749,
+            "predicted_border": 11111,
+            "within_2px": {
+              "precision_matches": 2565,
+              "recall_matches": 2501
+            },
+            "within_5px": {
+              "precision_matches": 5318,
+              "recall_matches": 5140
+            }
+          }
+        }
+      },
+      "truth_sha256": "48232c3a47f61c6b8283d6b0043d78a38ddd8e19b2f70a60386d50a602a4af09",
+      "gesture_sha256": "b4582a50cdbb1b3257d0da79664aec94e00e8fb334ae03a4b942f8810e724a50"
+    },
+    {
+      "image": "IMG_3951.JPG",
+      "object_id": "9c78eae2142d3195be0b4ba5b02b059a",
+      "category": "building",
+      "guide": "paint",
+      "leakage_group": "Canon EOS 60D|2025-01-26",
+      "baseline": {
+        "false_added": 31971,
+        "missing": 23689
+      },
+      "variants": {
+        "official_tiled": {
+          "false_added": 18663,
+          "missing": 27618,
+          "reduction": 0.16850521020481496,
+          "detail": {
+            "thin_retained": 8,
+            "thin_total": 123,
+            "far_recovered": 0,
+            "far_total": 8471,
+            "reference_border": 1533,
+            "predicted_border": 2959,
+            "within_2px": {
+              "precision_matches": 575,
+              "recall_matches": 562
+            },
+            "within_5px": {
+              "precision_matches": 965,
+              "recall_matches": 999
+            }
+          }
+        },
+        "adapted_guarded": {
+          "false_added": 22043,
+          "missing": 24306,
+          "reduction": 0.16728350700682718,
+          "detail": {
+            "thin_retained": 49,
+            "thin_total": 123,
+            "far_recovered": 0,
+            "far_total": 8471,
+            "reference_border": 1533,
+            "predicted_border": 2952,
+            "within_2px": {
+              "precision_matches": 631,
+              "recall_matches": 615
+            },
+            "within_5px": {
+              "precision_matches": 1193,
+              "recall_matches": 1153
+            }
+          }
+        }
+      },
+      "truth_sha256": "6f1015fdafc21a1aec25d61c6ec777d2c3f47e0ea202e4d831219923a2bd60dc",
+      "gesture_sha256": "726325f0eb668e7c79a386dd2995a6039daf433527503aa6a0e3e93c807859c5"
+    },
+    {
+      "image": "IMG_3951.JPG",
+      "object_id": "9c78eae2142d3195be0b4ba5b02b059a",
+      "category": "building",
+      "guide": "trace",
+      "leakage_group": "Canon EOS 60D|2025-01-26",
+      "baseline": {
+        "false_added": 19824,
+        "missing": 29936
+      },
+      "variants": {
+        "official_tiled": {
+          "false_added": 16725,
+          "missing": 31493,
+          "reduction": 0.030988745980707395,
+          "detail": {
+            "thin_retained": 6,
+            "thin_total": 123,
+            "far_recovered": 0,
+            "far_total": 8375,
+            "reference_border": 1533,
+            "predicted_border": 3026,
+            "within_2px": {
+              "precision_matches": 311,
+              "recall_matches": 327
+            },
+            "within_5px": {
+              "precision_matches": 612,
+              "recall_matches": 600
+            }
+          }
+        },
+        "adapted_guarded": {
+          "false_added": 17582,
+          "missing": 27478,
+          "reduction": 0.09445337620578778,
+          "detail": {
+            "thin_retained": 6,
+            "thin_total": 123,
+            "far_recovered": 0,
+            "far_total": 8375,
+            "reference_border": 1533,
+            "predicted_border": 2979,
+            "within_2px": {
+              "precision_matches": 358,
+              "recall_matches": 371
+            },
+            "within_5px": {
+              "precision_matches": 689,
+              "recall_matches": 666
+            }
+          }
+        }
+      },
+      "truth_sha256": "6f1015fdafc21a1aec25d61c6ec777d2c3f47e0ea202e4d831219923a2bd60dc",
+      "gesture_sha256": "57caf40c1d81643d77185cf83383ed608178a7f0a747551fd570936dbb4e5815"
+    },
+    {
+      "image": "IMG_8022.jpg",
+      "object_id": "92e6940b2bf0391bae67cc2c1aa75e01",
+      "category": "person",
+      "guide": "paint",
+      "leakage_group": "Canon EOS 60D|2025-12-25",
+      "baseline": {
+        "false_added": 70890,
+        "missing": 330412
+      },
+      "variants": {
+        "official_tiled": {
+          "false_added": 5027,
+          "missing": 505585,
+          "reduction": -0.2723883758366517,
+          "detail": {
+            "thin_retained": 19,
+            "thin_total": 516,
+            "far_recovered": 576,
+            "far_total": 185940,
+            "reference_border": 10259,
+            "predicted_border": 15258,
+            "within_2px": {
+              "precision_matches": 328,
+              "recall_matches": 327
+            },
+            "within_5px": {
+              "precision_matches": 716,
+              "recall_matches": 725
+            }
+          }
+        },
+        "adapted_guarded": {
+          "false_added": 8496,
+          "missing": 377173,
+          "reduction": 0.03895569919910691,
+          "detail": {
+            "thin_retained": 19,
+            "thin_total": 516,
+            "far_recovered": 1601,
+            "far_total": 185940,
+            "reference_border": 10259,
+            "predicted_border": 11077,
+            "within_2px": {
+              "precision_matches": 370,
+              "recall_matches": 375
+            },
+            "within_5px": {
+              "precision_matches": 792,
+              "recall_matches": 797
+            }
+          }
+        }
+      },
+      "truth_sha256": "c6284843d2f11f0aafa9e2707487d1d7df0fea31ae2c3cb66932c826c7c8eedc",
+      "gesture_sha256": "4d3447d701c208367d3ddc1dc50a763582c0bda802012b87bd6640ab26eb56de"
+    },
+    {
+      "image": "IMG_8022.jpg",
+      "object_id": "92e6940b2bf0391bae67cc2c1aa75e01",
+      "category": "person",
+      "guide": "trace",
+      "leakage_group": "Canon EOS 60D|2025-12-25",
+      "baseline": {
+        "false_added": 120603,
+        "missing": 276532
+      },
+      "variants": {
+        "official_tiled": {
+          "false_added": 6732,
+          "missing": 496466,
+          "reduction": -0.26707039168041097,
+          "detail": {
+            "thin_retained": 19,
+            "thin_total": 516,
+            "far_recovered": 11217,
+            "far_total": 106701,
+            "reference_border": 10259,
+            "predicted_border": 17580,
+            "within_2px": {
+              "precision_matches": 371,
+              "recall_matches": 374
+            },
+            "within_5px": {
+              "precision_matches": 807,
+              "recall_matches": 806
+            }
+          }
+        },
+        "adapted_guarded": {
+          "false_added": 22286,
+          "missing": 365320,
+          "reduction": 0.02399435960063958,
+          "detail": {
+            "thin_retained": 93,
+            "thin_total": 516,
+            "far_recovered": 14094,
+            "far_total": 106701,
+            "reference_border": 10259,
+            "predicted_border": 15481,
+            "within_2px": {
+              "precision_matches": 620,
+              "recall_matches": 613
+            },
+            "within_5px": {
+              "precision_matches": 1273,
+              "recall_matches": 1256
+            }
+          }
+        }
+      },
+      "truth_sha256": "c6284843d2f11f0aafa9e2707487d1d7df0fea31ae2c3cb66932c826c7c8eedc",
+      "gesture_sha256": "70bfd68caf1f483a340cbc4ff93661b156c0b883b5e50825dbf3e3e3eb82e838"
+    },
+    {
+      "image": "IMG_8109.jpg",
+      "object_id": "a871939740eabf5d63167890f9e8aca9",
+      "category": "tree",
+      "guide": "paint",
+      "leakage_group": "Canon EOS 60D|2026-01-20",
+      "baseline": {
+        "false_added": 493770,
+        "missing": 32020
+      },
+      "variants": {
+        "official_tiled": {
+          "false_added": 521029,
+          "missing": 18815,
+          "reduction": -0.026729302573270698,
+          "detail": {
+            "thin_retained": 4,
+            "thin_total": 4,
+            "far_recovered": 2175,
+            "far_total": 2603,
+            "reference_border": 96,
+            "predicted_border": 2593,
+            "within_2px": {
+              "precision_matches": 0,
+              "recall_matches": 0
+            },
+            "within_5px": {
+              "precision_matches": 0,
+              "recall_matches": 0
+            }
+          }
+        },
+        "adapted_guarded": {
+          "false_added": 543059,
+          "missing": 16597,
+          "reduction": -0.06440974533559025,
+          "detail": {
+            "thin_retained": 4,
+            "thin_total": 4,
+            "far_recovered": 2175,
+            "far_total": 2603,
+            "reference_border": 96,
+            "predicted_border": 2803,
+            "within_2px": {
+              "precision_matches": 0,
+              "recall_matches": 0
+            },
+            "within_5px": {
+              "precision_matches": 0,
+              "recall_matches": 0
+            }
+          }
+        }
+      },
+      "truth_sha256": "5ba5234bb211fb3213d49ec58968726ed1cae59df86b6cec98e61a9f54f81f27",
+      "gesture_sha256": "9f1a2970575726d0433257b86e8e477174e5ae79d55bb60d64ba8a7d40bb026b"
+    },
+    {
+      "image": "IMG_8109.jpg",
+      "object_id": "a871939740eabf5d63167890f9e8aca9",
+      "category": "tree",
+      "guide": "trace",
+      "leakage_group": "Canon EOS 60D|2026-01-20",
+      "baseline": {
+        "false_added": 612833,
+        "missing": 4972
+      },
+      "variants": {
+        "official_tiled": {
+          "false_added": 553801,
+          "missing": 15503,
+          "reduction": 0.07850535363100007,
+          "detail": {
+            "thin_retained": 4,
+            "thin_total": 4,
+            "far_recovered": 0,
+            "far_total": 19,
+            "reference_border": 96,
+            "predicted_border": 3103,
+            "within_2px": {
+              "precision_matches": 0,
+              "recall_matches": 0
+            },
+            "within_5px": {
+              "precision_matches": 0,
+              "recall_matches": 0
+            }
+          }
+        },
+        "adapted_guarded": {
+          "false_added": 574797,
+          "missing": 14850,
+          "reduction": 0.045577488042343454,
+          "detail": {
+            "thin_retained": 4,
+            "thin_total": 4,
+            "far_recovered": 0,
+            "far_total": 19,
+            "reference_border": 96,
+            "predicted_border": 3870,
+            "within_2px": {
+              "precision_matches": 0,
+              "recall_matches": 0
+            },
+            "within_5px": {
+              "precision_matches": 0,
+              "recall_matches": 0
+            }
+          }
+        }
+      },
+      "truth_sha256": "5ba5234bb211fb3213d49ec58968726ed1cae59df86b6cec98e61a9f54f81f27",
+      "gesture_sha256": "9cad059d338fe2e1dd65ab0af78fb69a786a6855bcf967b5a10cb8942643a892"
+    },
+    {
+      "image": "IMG_8429_DxO.jpg",
+      "object_id": "820a8f3860b5887f2da09f8974617e9b",
+      "category": "person",
+      "guide": "paint",
+      "leakage_group": "Canon EOS 60D|2026-04-26",
+      "baseline": {
+        "false_added": 13224,
+        "missing": 37237
+      },
+      "variants": {
+        "official_tiled": {
+          "false_added": 5360,
+          "missing": 45347,
+          "reduction": -0.004875052020372169,
+          "detail": {
+            "thin_retained": 45,
+            "thin_total": 278,
+            "far_recovered": 0,
+            "far_total": 4973,
+            "reference_border": 2519,
+            "predicted_border": 4793,
+            "within_2px": {
+              "precision_matches": 1230,
+              "recall_matches": 1237
+            },
+            "within_5px": {
+              "precision_matches": 1923,
+              "recall_matches": 2013
+            }
+          }
+        },
+        "adapted_guarded": {
+          "false_added": 6101,
+          "missing": 42283,
+          "reduction": 0.041160500188264205,
+          "detail": {
+            "thin_retained": 49,
+            "thin_total": 278,
+            "far_recovered": 0,
+            "far_total": 4973,
+            "reference_border": 2519,
+            "predicted_border": 4717,
+            "within_2px": {
+              "precision_matches": 1303,
+              "recall_matches": 1310
+            },
+            "within_5px": {
+              "precision_matches": 2004,
+              "recall_matches": 2081
+            }
+          }
+        }
+      },
+      "truth_sha256": "2dc64b1e8c662730b943020007741451bb16da23ef3141804bd6211335e2f62b",
+      "gesture_sha256": "ced80c6ca0625b8a2a7bd9ca6c2215cff886e35780a65df7a5590ac13abead1f"
+    },
+    {
+      "image": "IMG_8429_DxO.jpg",
+      "object_id": "820a8f3860b5887f2da09f8974617e9b",
+      "category": "person",
+      "guide": "trace",
+      "leakage_group": "Canon EOS 60D|2026-04-26",
+      "baseline": {
+        "false_added": 7879,
+        "missing": 38814
+      },
+      "variants": {
+        "official_tiled": {
+          "false_added": 3607,
+          "missing": 46016,
+          "reduction": -0.06275030518493135,
+          "detail": {
+            "thin_retained": 42,
+            "thin_total": 278,
+            "far_recovered": 0,
+            "far_total": 4443,
+            "reference_border": 2519,
+            "predicted_border": 4704,
+            "within_2px": {
+              "precision_matches": 1238,
+              "recall_matches": 1243
+            },
+            "within_5px": {
+              "precision_matches": 1917,
+              "recall_matches": 2004
+            }
+          }
+        },
+        "adapted_guarded": {
+          "false_added": 4211,
+          "missing": 43580,
+          "reduction": -0.02351530207954083,
+          "detail": {
+            "thin_retained": 43,
+            "thin_total": 278,
+            "far_recovered": 0,
+            "far_total": 4443,
+            "reference_border": 2519,
+            "predicted_border": 4636,
+            "within_2px": {
+              "precision_matches": 1268,
+              "recall_matches": 1266
+            },
+            "within_5px": {
+              "precision_matches": 1935,
+              "recall_matches": 2014
+            }
+          }
+        }
+      },
+      "truth_sha256": "2dc64b1e8c662730b943020007741451bb16da23ef3141804bd6211335e2f62b",
+      "gesture_sha256": "eb1922f77f46a8e020f1efae26f003d215d758072666434501a5484693ee4a92"
+    }
+  ],
+  "historical_development_only": true,
+  "blind_set_opened": false,
+  "seconds": 428.937756099971
+}

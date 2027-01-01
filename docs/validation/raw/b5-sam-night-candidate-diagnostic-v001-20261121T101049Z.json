@@ -1,0 +1,366 @@
+{
+  "created_utc": "20261121T101049Z",
+  "result_sha256": "d40b5885251aae7a5c4bcb7475c48a8ce7e34fa6a4a61fafe4c8a9b12f1dda65",
+  "records": [
+    {
+      "object_id": "8bbf0db67d58bc7e09444473961e12e8",
+      "category": "sea",
+      "primary_pixel_differences": 0,
+      "primary_iou": 0.8913853496518135,
+      "candidate_iou": [
+        0.9264012498953771,
+        0.2134942923809923,
+        0.8913853496518135
+      ],
+      "primary_index": 2,
+      "diagnostic_oracle_iou": 0.9264012498953771
+    },
+    {
+      "object_id": "84267769afccb25f9cc6862098bd4e47",
+      "category": "sky",
+      "primary_pixel_differences": 0,
+      "primary_iou": 0.9790112732972034,
+      "candidate_iou": [
+        0.6090761997443984,
+        0.8927538423729134,
+        0.9790112732972034
+      ],
+      "primary_index": 2,
+      "diagnostic_oracle_iou": 0.9790112732972034
+    },
+    {
+      "object_id": "e99ff1bb4c4214c0b5b72a3055f4cd11",
+      "category": "rock",
+      "primary_pixel_differences": 0,
+      "primary_iou": 0.9830203755493407,
+      "candidate_iou": [
+        0.9445405827844144,
+        0.7648387465690759,
+        0.9830203755493407
+      ],
+      "primary_index": 2,
+      "diagnostic_oracle_iou": 0.9830203755493407
+    },
+    {
+      "object_id": "a57a6dc3723f0ccbdd17c89f83390fa7",
+      "category": "person",
+      "primary_pixel_differences": 0,
+      "primary_iou": 0.19274809160305342,
+      "candidate_iou": [
+        0.7307692307692307,
+        0.0391276459268762,
+        0.19274809160305342
+      ],
+      "primary_index": 2,
+      "diagnostic_oracle_iou": 0.7307692307692307
+    },
+    {
+      "object_id": "74dfdafda2afd30575ee156684d0bab4",
+      "category": "person",
+      "primary_pixel_differences": 0,
+      "primary_iou": 0.24244444444444443,
+      "candidate_iou": [
+        0.9199475065616798,
+        0.24244444444444443,
+        0.4768651760017711
+      ],
+      "primary_index": 1,
+      "diagnostic_oracle_iou": 0.9199475065616798
+    },
+    {
+      "object_id": "be044d6a81a51fe0746226c5d9ce6680",
+      "category": "person",
+      "primary_pixel_differences": 0,
+      "primary_iou": 0.8048281505728314,
+      "candidate_iou": [
+        0.8048281505728314,
+        0.48917748917748916,
+        0.5243639499784389
+      ],
+      "primary_index": 0,
+      "diagnostic_oracle_iou": 0.8048281505728314
+    },
+    {
+      "object_id": "081e10466b8dd17217c868b9c3b4dfc2",
+      "category": "person",
+      "primary_pixel_differences": 0,
+      "primary_iou": 0.7245670995670995,
+      "candidate_iou": [
+        0.7245670995670995,
+        0.2253066494512589,
+        0.579375
+      ],
+      "primary_index": 0,
+      "diagnostic_oracle_iou": 0.7245670995670995
+    },
+    {
+      "object_id": "bbbdc2503eea303217e2123d17edceff",
+      "category": "building",
+      "primary_pixel_differences": 0,
+      "primary_iou": 0.8015980958857531,
+      "candidate_iou": [
+        0.2269639824827956,
+        0.6982912068351727,
+        0.8015980958857531
+      ],
+      "primary_index": 2,
+      "diagnostic_oracle_iou": 0.8015980958857531
+    },
+    {
+      "object_id": "1639940598f5107bba49a467602aaa92",
+      "category": "sea",
+      "primary_pixel_differences": 0,
+      "primary_iou": 0.9899844606013861,
+      "candidate_iou": [
+        0.9346150976776902,
+        0.822248969534559,
+        0.9899844606013861
+      ],
+      "primary_index": 2,
+      "diagnostic_oracle_iou": 0.9899844606013861
+    },
+    {
+      "object_id": "4d1ade7b5cf2e5845df633593d405e98",
+      "category": "person",
+      "primary_pixel_differences": 0,
+      "primary_iou": 0.23760874479519883,
+      "candidate_iou": [
+        0.9746095174204087,
+        0.004470112956035382,
+        0.23760874479519883
+      ],
+      "primary_index": 2,
+      "diagnostic_oracle_iou": 0.9746095174204087
+    },
+    {
+      "object_id": "21ff38d1dfe83504558aaea87b0881e4",
+      "category": "sky",
+      "primary_pixel_differences": 0,
+      "primary_iou": 0.5607772116152004,
+      "candidate_iou": [
+        0.5607772116152004,
+        0.0001433750486451058,
+        0.5454136092433964
+      ],
+      "primary_index": 0,
+      "diagnostic_oracle_iou": 0.5607772116152004
+    },
+    {
+      "object_id": "2f4802a1aadafed346e0ba7dda6a7826",
+      "category": "tree",
+      "primary_pixel_differences": 0,
+      "primary_iou": 0.4571899658461901,
+      "candidate_iou": [
+        0.4571899658461901,
+        0.1873874774954991,
+        0.2809353816533633
+      ],
+      "primary_index": 0,
+      "diagnostic_oracle_iou": 0.4571899658461901
+    },
+    {
+      "object_id": "564fd81923abfea37b3fe340453e65bd",
+      "category": "person",
+      "primary_pixel_differences": 0,
+      "primary_iou": 0.40079489593138795,
+      "candidate_iou": [
+        0.942937033968517,
+        0.40079489593138795,
+        0.4090338770388959
+      ],
+      "primary_index": 1,
+      "diagnostic_oracle_iou": 0.942937033968517
+    },
+    {
+      "object_id": "ae8063a8a9ad9b810f4e93fe2132ea5b",
+      "category": "person",
+      "primary_pixel_differences": 0,
+      "primary_iou": 0.2715128922025474,
+      "candidate_iou": [
+        0.9777548918640576,
+        0.06799336650082918,
+        0.2715128922025474
+      ],
+      "primary_index": 2,
+      "diagnostic_oracle_iou": 0.9777548918640576
+    },
+    {
+      "object_id": "1d8297bc712738943461021a95a31244",
+      "category": "person",
+      "primary_pixel_differences": 0,
+      "primary_iou": 0.5226609609025481,
+      "candidate_iou": [
+        0.8461980463512737,
+        0.5118954758190327,
+        0.5226609609025481
+      ],
+      "primary_index": 2,
+      "diagnostic_oracle_iou": 0.8461980463512737
+    },
+    {
+      "object_id": "438773d39efc26f14715019deb1bce6f",
+      "category": "person",
+      "primary_pixel_differences": 0,
+      "primary_iou": 0.9099463547621142,
+      "candidate_iou": [
+        0.9099463547621142,
+        0.5036654900896008,
+        0.5319527153141943
+      ],
+      "primary_index": 0,
+      "diagnostic_oracle_iou": 0.9099463547621142
+    },
+    {
+      "object_id": "259fd7e51aaa8fed0e487820d7c98a59",
+      "category": "sea",
+      "primary_pixel_differences": 0,
+      "primary_iou": 0.9710712124268711,
+      "candidate_iou": [
+        0.9558967201674808,
+        0.6582934932339357,
+        0.9710712124268711
+      ],
+      "primary_index": 2,
+      "diagnostic_oracle_iou": 0.9710712124268711
+    },
+    {
+      "object_id": "9c78eae2142d3195be0b4ba5b02b059a",
+      "category": "building",
+      "primary_pixel_differences": 0,
+      "primary_iou": 0.09102815979043877,
+      "candidate_iou": [
+        0.7033462033462033,
+        0.09102815979043877,
+        0.22792207792207791
+      ],
+      "primary_index": 1,
+      "diagnostic_oracle_iou": 0.7033462033462033
+    },
+    {
+      "object_id": "92e6940b2bf0391bae67cc2c1aa75e01",
+      "category": "person",
+      "primary_pixel_differences": 0,
+      "primary_iou": 0.6110254561588375,
+      "candidate_iou": [
+        0.9590160299758331,
+        0.06427890054795128,
+        0.6110254561588375
+      ],
+      "primary_index": 2,
+      "diagnostic_oracle_iou": 0.9590160299758331
+    },
+    {
+      "object_id": "20674ebf43e0a46dd0c72e9656adc4dd",
+      "category": "person",
+      "primary_pixel_differences": 0,
+      "primary_iou": 0.17723974702207737,
+      "candidate_iou": [
+        0.8785313458163797,
+        0.17723974702207737,
+        0.1854050279329609
+      ],
+      "primary_index": 1,
+      "diagnostic_oracle_iou": 0.8785313458163797
+    },
+    {
+      "object_id": "a871939740eabf5d63167890f9e8aca9",
+      "category": "tree",
+      "primary_pixel_differences": 0,
+      "primary_iou": 0.502069679199724,
+      "candidate_iou": [
+        0.22278210413803634,
+        0.5319421563243639,
+        0.502069679199724
+      ],
+      "primary_index": 2,
+      "diagnostic_oracle_iou": 0.5319421563243639
+    },
+    {
+      "object_id": "9c88e9b6b85901a548b60c818daaf46a",
+      "category": "sky",
+      "primary_pixel_differences": 0,
+      "primary_iou": 0.7850607954722144,
+      "candidate_iou": [
+        0.9527816649563081,
+        0.26090120347047296,
+        0.7850607954722144
+      ],
+      "primary_index": 2,
+      "diagnostic_oracle_iou": 0.9527816649563081
+    },
+    {
+      "object_id": "56f7650d9a5519fcf0fa45f628591939",
+      "category": "sky",
+      "primary_pixel_differences": 0,
+      "primary_iou": 0.7861889853980808,
+      "candidate_iou": [
+        0.7481883199924217,
+        0.6291300834059114,
+        0.7861889853980808
+      ],
+      "primary_index": 2,
+      "diagnostic_oracle_iou": 0.7861889853980808
+    },
+    {
+      "object_id": "b03947c24c65ca37c40c0a4bba12438f",
+      "category": "rock",
+      "primary_pixel_differences": 0,
+      "primary_iou": 0.9875459371171907,
+      "candidate_iou": [
+        0.9774057438410235,
+        0.800215071327453,
+        0.9875459371171907
+      ],
+      "primary_index": 2,
+      "diagnostic_oracle_iou": 0.9875459371171907
+    },
+    {
+      "object_id": "820a8f3860b5887f2da09f8974617e9b",
+      "category": "person",
+      "primary_pixel_differences": 0,
+      "primary_iou": 0.3882892780973308,
+      "candidate_iou": [
+        0.9216205255181541,
+        0.3882892780973308,
+        0.4026841300273583
+      ],
+      "primary_index": 1,
+      "diagnostic_oracle_iou": 0.9216205255181541
+    }
+  ],
+  "by_category": {
+    "building": {
+      "primary_iou_mean": 0.44631312783809596,
+      "diagnostic_oracle_iou_mean": 0.7524721496159783
+    },
+    "person": {
+      "primary_iou_mean": 0.45697217633828924,
+      "diagnostic_oracle_iou_mean": 0.8825604777622983
+    },
+    "rock": {
+      "primary_iou_mean": 0.9852831563332658,
+      "diagnostic_oracle_iou_mean": 0.9852831563332658
+    },
+    "sea": {
+      "primary_iou_mean": 0.9508136742266902,
+      "diagnostic_oracle_iou_mean": 0.9624856409745447
+    },
+    "sky": {
+      "primary_iou_mean": 0.7777595664456747,
+      "diagnostic_oracle_iou_mean": 0.8196897838166981
+    },
+    "tree": {
+      "primary_iou_mean": 0.47962982252295705,
+      "diagnostic_oracle_iou_mean": 0.494566061085277
+    }
+  },
+  "official_public_api_exactly_reproduced": true,
+  "precision": "FP32 TF32 off",
+  "primary_predictions_changed": false,
+  "training_started": false,
+  "test_pixels_opened": false,
+  "limits": [
+    "Truth-based best candidate is diagnostic ONLY, never primary inference or model selection.",
+    "This does not disentangle all mask changes from score changes after joint head training."
+  ]
+}

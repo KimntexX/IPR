@@ -1,0 +1,2055 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-11-17T19:29:16.540810+00:00",
+  "scope": "Only climbing holds 05, 06 and 08 in 6V1A9440; native geometric outline corrections",
+  "user_feedback": {
+    "mat": "Frontière avec le mur quasi parfaite",
+    "holds_05_06_08": "Prise incomplètement zonée ou débordements"
+  },
+  "source": {
+    "path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\requested-sources\\6V1A9440.png",
+    "sha256": "6ed543fca11b9d31a2481ae24d47138a82e5a44e6bb65ff25304469f401af91f",
+    "oriented_size": [
+      4639,
+      6959
+    ]
+  },
+  "attribution": "Codex traces explicit polygons for material outer perimeter and exclusions for through-openings; no SAM rerun or claim of improved model weights.",
+  "training_started": false,
+  "human_verified": false,
+  "production_code_changed": false,
+  "scene_object_count": 33,
+  "batch_ai_object_count": 281,
+  "mat_unchanged": {
+    "mask_sha256": "83f9f7670f4340ee9cb58f33ddd0573cc5833840b330cbdd241339b96da03d8e",
+    "revision": 4,
+    "matches_previous_canonical_proof": true,
+    "previous_proof": "b5-user-hold-corrections-v001-20261117T192029Z.json"
+  },
+  "objects": [
+    {
+      "name": "Prise 05",
+      "object_id": "f7d6fc2ed31449cfaf39a0875492c06c",
+      "before": {
+        "schema_version": 1,
+        "created_utc": "2026-11-17T19:09:56.335265+00:00",
+        "case_id": "requested-6V1A9440-6ed543fca1",
+        "object_id": "f7d6fc2ed31449cfaf39a0875492c06c",
+        "revision": 4,
+        "name": "Prise 05",
+        "difficulty": "occlusion",
+        "session": "Canon EOS R6 Mark III|2026-10-13",
+        "camera": "Canon EOS R6 Mark III",
+        "split": "train",
+        "source_sha256": "6ed543fca11b9d31a2481ae24d47138a82e5a44e6bb65ff25304469f401af91f",
+        "oriented_size": [
+          4639,
+          6959
+        ],
+        "entries": [],
+        "points": [],
+        "labels": [],
+        "completed": false,
+        "mask_pixels": {
+          "background": 32241701,
+          "uncertain": 0,
+          "foreground": 41100
+        },
+        "origin": "model proposal with manual review status recorded separately",
+        "independent_review": false,
+        "tool_sha256": "118ac6c39de0f869581a4b8d03ddf53e44e13fa36b4667f22cdcdb73ae855b61",
+        "ui_sha256": {
+          "index.html": "a641a866d8bcb539254536c4f8a432f3b300391d4de024ff481fcfbe182b3320",
+          "app.js": "254c684468fd67eedb48f1477597a22e17db1142d5b23718b8cc9e7f3f60a300",
+          "style.css": "e3bb624ef27e81a1898046c85eae555f36593fa1254b29fee4deda4d2b29230e"
+        },
+        "corpus_schema_version": 1,
+        "category": "climbing_hold",
+        "extent": "Une prise physique visible isolée, hors mur, marquages peints et personne ; contours fins encore à contrôler.",
+        "status": "preannotated_ai",
+        "human_verified": false,
+        "category_parent": null,
+        "reviewer": null,
+        "bbox_xyxy_exclusive": [
+          1040,
+          1434,
+          1281,
+          1760
+        ],
+        "leakage_group": "Canon EOS R6 Mark III|2026-10-13",
+        "seed": {
+          "review_id": "12c38248b4634ca084c422c6731e960d",
+          "review_sha256": "eb8962e675e20b92a76eabc5a6ad3eb0ef9ee6f6770c9dd0324111c318f16a4d",
+          "prediction_sha256": "e3b7e02d3c7ac647518e08e741a0fa8a58c0d70c444d4263feea1be8d011d50e",
+          "model_sha256": null,
+          "seed_analysis_size": [
+            4639,
+            6959
+          ],
+          "upsampled_not_full_resolution_truth": true,
+          "ai_preparation": {
+            "actor": "Codex",
+            "human_verified": false,
+            "semantic_detector_used": false,
+            "method": "mask_edit",
+            "name": "Prise 05",
+            "proposed_category": "climbing_hold",
+            "extent": "Une prise physique visible isolée, hors mur, marquages peints et personne ; contours fins encore à contrôler.",
+            "guidance": {
+              "name": "Prise 05",
+              "category": "climbing_hold",
+              "method": "mask_edit",
+              "revise_object_id": "f7d6fc2ed31449cfaf39a0875492c06c",
+              "parent_mask_sha256": "9caa7f1f5b7c488cf74bbd252444187b90cf666629e2c9c6251a853e00422b2c",
+              "edits": [
+                {
+                  "kind": "polygon",
+                  "label": 0,
+                  "points": [
+                    [
+                      0.24509592584608753,
+                      0.22417013938784308
+                    ],
+                    [
+                      0.24682043543867213,
+                      0.22373904296594338
+                    ],
+                    [
+                      0.2489760724294029,
+                      0.22431383819514297
+                    ],
+                    [
+                      0.2489760724294029,
+                      0.22632562149734156
+                    ],
+                    [
+                      0.24768269023496442,
+                      0.22805000718494037
+                    ],
+                    [
+                      0.2453114895451606,
+                      0.23034918810173877
+                    ],
+                    [
+                      0.2444492347488683,
+                      0.22977439287253915
+                    ],
+                    [
+                      0.24401810735072213,
+                      0.22776260957034056
+                    ],
+                    [
+                      0.24401810735072213,
+                      0.2258945250754419
+                    ]
+                  ]
+                }
+              ],
+              "extent": "Une prise physique visible isolée, hors mur, marquages peints et personne ; contours fins encore à contrôler.",
+              "max_fraction": 0.95
+            },
+            "subtracted_object_names": [],
+            "notes": [
+              "Corrections demandées par l’utilisateur : ouvertures, étiquettes, séparation de prises et limite du tapis. Contours proposés par Codex, sans approbation humaine automatique."
+            ],
+            "source_plan_sha256": "5855cc4693a4ba09371bf37f1a433ae5a4c92a05b8ec00a46281e9f5334e8580",
+            "mask_composition_grid": [
+              4639,
+              6959
+            ],
+            "boundary_resolution_warning": "AI-authored pixel edits on an identified parent; no new model inference or human approval",
+            "parent_mask_sha256": "9caa7f1f5b7c488cf74bbd252444187b90cf666629e2c9c6251a853e00422b2c",
+            "native_crop_xyxy": [
+              974,
+              1336,
+              1363,
+              1760
+            ]
+          }
+        },
+        "segmentation_eligible": false,
+        "semantic_label_known": true,
+        "corpus_tool_sha256": "8a1cc194aea738381e79da90bc0ddb10b34ffa320a18aeecc91a868451b4170b",
+        "truth": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\3a2b9a59fca9445fa48c7f915da86d22\\mask.png",
+        "truth_sha256": "e3b7e02d3c7ac647518e08e741a0fa8a58c0d70c444d4263feea1be8d011d50e"
+      },
+      "after": {
+        "schema_version": 1,
+        "created_utc": "2026-11-17T19:26:31.460922+00:00",
+        "case_id": "requested-6V1A9440-6ed543fca1",
+        "object_id": "f7d6fc2ed31449cfaf39a0875492c06c",
+        "revision": 5,
+        "name": "Prise 05",
+        "difficulty": "occlusion",
+        "session": "Canon EOS R6 Mark III|2026-10-13",
+        "camera": "Canon EOS R6 Mark III",
+        "split": "train",
+        "source_sha256": "6ed543fca11b9d31a2481ae24d47138a82e5a44e6bb65ff25304469f401af91f",
+        "oriented_size": [
+          4639,
+          6959
+        ],
+        "entries": [],
+        "points": [],
+        "labels": [],
+        "completed": false,
+        "mask_pixels": {
+          "background": 32260978,
+          "uncertain": 0,
+          "foreground": 21823
+        },
+        "origin": "model proposal with manual review status recorded separately",
+        "independent_review": false,
+        "tool_sha256": "118ac6c39de0f869581a4b8d03ddf53e44e13fa36b4667f22cdcdb73ae855b61",
+        "ui_sha256": {
+          "index.html": "a641a866d8bcb539254536c4f8a432f3b300391d4de024ff481fcfbe182b3320",
+          "app.js": "254c684468fd67eedb48f1477597a22e17db1142d5b23718b8cc9e7f3f60a300",
+          "style.css": "e3bb624ef27e81a1898046c85eae555f36593fa1254b29fee4deda4d2b29230e"
+        },
+        "corpus_schema_version": 1,
+        "category": "climbing_hold",
+        "extent": "Une seule prise visible, matière claire et branches sombres comprises, hors ouverture traversante, mur et ombre portée. Tracé géométrique Codex à contrôler sur les contours flous.",
+        "status": "preannotated_ai",
+        "human_verified": false,
+        "category_parent": null,
+        "reviewer": null,
+        "bbox_xyxy_exclusive": [
+          1099,
+          1468,
+          1269,
+          1643
+        ],
+        "leakage_group": "Canon EOS R6 Mark III|2026-10-13",
+        "seed": {
+          "review_id": "a2e01494e4a4436e8174a860a6a27b72",
+          "review_sha256": "df5ee4647de341b92bd4130ce0884661d0cc7af49bec5d20172b02e81c6a9c79",
+          "prediction_sha256": "c0c7ba7cd3e8aa69dfbafee57a5240ab603742d64a9be29a62053a392bdb6023",
+          "model_sha256": null,
+          "seed_analysis_size": [
+            4639,
+            6959
+          ],
+          "upsampled_not_full_resolution_truth": true,
+          "ai_preparation": {
+            "actor": "Codex",
+            "human_verified": false,
+            "semantic_detector_used": false,
+            "method": "mask_edit",
+            "name": "Prise 05",
+            "proposed_category": "climbing_hold",
+            "extent": "Une seule prise visible, matière claire et branches sombres comprises, hors ouverture traversante, mur et ombre portée. Tracé géométrique Codex à contrôler sur les contours flous.",
+            "guidance": {
+              "name": "Prise 05",
+              "category": "climbing_hold",
+              "method": "mask_edit",
+              "revise_object_id": "f7d6fc2ed31449cfaf39a0875492c06c",
+              "parent_mask_sha256": "e3b7e02d3c7ac647518e08e741a0fa8a58c0d70c444d4263feea1be8d011d50e",
+              "extent": "Une seule prise visible, matière claire et branches sombres comprises, hors ouverture traversante, mur et ombre portée. Tracé géométrique Codex à contrôler sur les contours flous.",
+              "edits": [
+                {
+                  "kind": "polygon",
+                  "label": 0,
+                  "points": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      0.99999,
+                      0
+                    ],
+                    [
+                      0.99999,
+                      0.99999
+                    ],
+                    [
+                      0,
+                      0.99999
+                    ]
+                  ]
+                },
+                {
+                  "kind": "polygon",
+                  "label": 255,
+                  "points": [
+                    [
+                      0.23862901487389523,
+                      0.21612300617904873
+                    ],
+                    [
+                      0.24294028885535676,
+                      0.21482971691334962
+                    ],
+                    [
+                      0.24940719982754905,
+                      0.21382382526225033
+                    ],
+                    [
+                      0.2563052381978875,
+                      0.21281793361115103
+                    ],
+                    [
+                      0.2632032765682259,
+                      0.21181204196005174
+                    ],
+                    [
+                      0.26923906014227206,
+                      0.21094984911625234
+                    ],
+                    [
+                      0.27182582453114895,
+                      0.21109354792355223
+                    ],
+                    [
+                      0.2729036430265143,
+                      0.21267423480385111
+                    ],
+                    [
+                      0.2731192067255874,
+                      0.2155482109498491
+                    ],
+                    [
+                      0.2733347704246605,
+                      0.2184221870958471
+                    ],
+                    [
+                      0.2731192067255874,
+                      0.22143986204914498
+                    ],
+                    [
+                      0.2729036430265143,
+                      0.2240264405805432
+                    ],
+                    [
+                      0.2722569519292951,
+                      0.22632562149734156
+                    ],
+                    [
+                      0.2705324423367105,
+                      0.22761891076304067
+                    ],
+                    [
+                      0.26708342315154127,
+                      0.22891220002873977
+                    ],
+                    [
+                      0.26298771286915285,
+                      0.23078028452363844
+                    ],
+                    [
+                      0.2586764388876913,
+                      0.23250467021123725
+                    ],
+                    [
+                      0.2543651649062298,
+                      0.23394165828423624
+                    ],
+                    [
+                      0.25005389092476826,
+                      0.23494754993533554
+                    ],
+                    [
+                      0.2461737443414529,
+                      0.23566604397183502
+                    ],
+                    [
+                      0.24294028885535676,
+                      0.23595344158643483
+                    ],
+                    [
+                      0.23992239706833368,
+                      0.23552234516453513
+                    ],
+                    [
+                      0.23819788747574908,
+                      0.23422905589883605
+                    ],
+                    [
+                      0.2373356326794568,
+                      0.23207357378933754
+                    ],
+                    [
+                      0.2371200689803837,
+                      0.22963069406523925
+                    ],
+                    [
+                      0.2373356326794568,
+                      0.22704411553384107
+                    ],
+                    [
+                      0.23755119637852987,
+                      0.22431383819514297
+                    ],
+                    [
+                      0.23776676007760295,
+                      0.2220146572783446
+                    ],
+                    [
+                      0.2373356326794568,
+                      0.22000287397614599
+                    ],
+                    [
+                      0.23690450528131063,
+                      0.2187095847104469
+                    ],
+                    [
+                      0.2371200689803837,
+                      0.2172725966374479
+                    ]
+                  ]
+                },
+                {
+                  "kind": "polygon",
+                  "label": 0,
+                  "points": [
+                    [
+                      0.24509592584608753,
+                      0.22417013938784308
+                    ],
+                    [
+                      0.24682043543867213,
+                      0.22373904296594338
+                    ],
+                    [
+                      0.2489760724294029,
+                      0.22431383819514297
+                    ],
+                    [
+                      0.2489760724294029,
+                      0.22632562149734156
+                    ],
+                    [
+                      0.24768269023496442,
+                      0.22805000718494037
+                    ],
+                    [
+                      0.2453114895451606,
+                      0.23034918810173877
+                    ],
+                    [
+                      0.2444492347488683,
+                      0.22977439287253915
+                    ],
+                    [
+                      0.24401810735072213,
+                      0.22776260957034056
+                    ],
+                    [
+                      0.24401810735072213,
+                      0.2258945250754419
+                    ]
+                  ]
+                }
+              ]
+            },
+            "subtracted_object_names": [],
+            "notes": [
+              "Reprise demandée des contours 05/06/08 ; tapis jugé quasi parfait par l’utilisateur, strictement inchangé.",
+              "Pas de nouvelle inférence SAM : tracé Codex explicite à partir de la source native ; ne vaut pas validation humaine."
+            ],
+            "source_plan_sha256": "5be4b04eefbb1670954fa1ccb8565dca285b8cdebb047db48c6c07bced0401a0",
+            "mask_composition_grid": [
+              4639,
+              6959
+            ],
+            "boundary_resolution_warning": "AI-authored pixel edits on an identified parent; no new model inference or human approval",
+            "parent_mask_sha256": "e3b7e02d3c7ac647518e08e741a0fa8a58c0d70c444d4263feea1be8d011d50e",
+            "native_crop_xyxy": [
+              974,
+              1336,
+              1363,
+              1760
+            ]
+          }
+        },
+        "segmentation_eligible": false,
+        "semantic_label_known": true,
+        "corpus_tool_sha256": "8a1cc194aea738381e79da90bc0ddb10b34ffa320a18aeecc91a868451b4170b",
+        "truth": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\027daa8a68cc4ef2842a77f61c0c4ac5\\mask.png",
+        "truth_sha256": "c0c7ba7cd3e8aa69dfbafee57a5240ab603742d64a9be29a62053a392bdb6023"
+      }
+    },
+    {
+      "name": "Prise 06",
+      "object_id": "36dff14ae70444eca39d8b4a1eea3c9e",
+      "before": {
+        "schema_version": 1,
+        "created_utc": "2026-11-17T19:09:59.621262+00:00",
+        "case_id": "requested-6V1A9440-6ed543fca1",
+        "object_id": "36dff14ae70444eca39d8b4a1eea3c9e",
+        "revision": 4,
+        "name": "Prise 06",
+        "difficulty": "occlusion",
+        "session": "Canon EOS R6 Mark III|2026-10-13",
+        "camera": "Canon EOS R6 Mark III",
+        "split": "train",
+        "source_sha256": "6ed543fca11b9d31a2481ae24d47138a82e5a44e6bb65ff25304469f401af91f",
+        "oriented_size": [
+          4639,
+          6959
+        ],
+        "entries": [],
+        "points": [],
+        "labels": [],
+        "completed": false,
+        "mask_pixels": {
+          "background": 32263770,
+          "uncertain": 0,
+          "foreground": 19031
+        },
+        "origin": "model proposal with manual review status recorded separately",
+        "independent_review": false,
+        "tool_sha256": "118ac6c39de0f869581a4b8d03ddf53e44e13fa36b4667f22cdcdb73ae855b61",
+        "ui_sha256": {
+          "index.html": "a641a866d8bcb539254536c4f8a432f3b300391d4de024ff481fcfbe182b3320",
+          "app.js": "254c684468fd67eedb48f1477597a22e17db1142d5b23718b8cc9e7f3f60a300",
+          "style.css": "e3bb624ef27e81a1898046c85eae555f36593fa1254b29fee4deda4d2b29230e"
+        },
+        "corpus_schema_version": 1,
+        "category": "climbing_hold",
+        "extent": "Une prise physique visible isolée, hors mur, marquages peints et personne ; contours fins encore à contrôler.",
+        "status": "preannotated_ai",
+        "human_verified": false,
+        "category_parent": null,
+        "reviewer": null,
+        "bbox_xyxy_exclusive": [
+          1160,
+          684,
+          1316,
+          872
+        ],
+        "leakage_group": "Canon EOS R6 Mark III|2026-10-13",
+        "seed": {
+          "review_id": "cee92bbf3f12471abaf388e6748cacde",
+          "review_sha256": "9c9224f1ff61fb6a03690831d746961344519754435c4dc06716e89894691836",
+          "prediction_sha256": "cc060241d8130a2676054b9aba1e9d18e085cbd0eedf2561516bd818a9b6055b",
+          "model_sha256": null,
+          "seed_analysis_size": [
+            4639,
+            6959
+          ],
+          "upsampled_not_full_resolution_truth": true,
+          "ai_preparation": {
+            "actor": "Codex",
+            "human_verified": false,
+            "semantic_detector_used": false,
+            "method": "mask_edit",
+            "name": "Prise 06",
+            "proposed_category": "climbing_hold",
+            "extent": "Une prise physique visible isolée, hors mur, marquages peints et personne ; contours fins encore à contrôler.",
+            "guidance": {
+              "name": "Prise 06",
+              "category": "climbing_hold",
+              "method": "mask_edit",
+              "revise_object_id": "36dff14ae70444eca39d8b4a1eea3c9e",
+              "parent_mask_sha256": "394e44975e4ed3fdb3f82d4b48704152ce2c9ef15714c9daefc281303d140ad3",
+              "edits": [
+                {
+                  "kind": "polygon",
+                  "label": 0,
+                  "points": [
+                    [
+                      0.2619098943737875,
+                      0.10763040666762466
+                    ],
+                    [
+                      0.26449665876266437,
+                      0.10748670786032476
+                    ],
+                    [
+                      0.2672989868506144,
+                      0.10906739474062366
+                    ],
+                    [
+                      0.26773011424876053,
+                      0.11093547923552234
+                    ],
+                    [
+                      0.2653589135589567,
+                      0.11323466015232074
+                    ],
+                    [
+                      0.26277214917007974,
+                      0.11553384106911913
+                    ],
+                    [
+                      0.2614787669756413,
+                      0.11495904583991953
+                    ],
+                    [
+                      0.260616512179349,
+                      0.11251616611582124
+                    ],
+                    [
+                      0.2604009484802759,
+                      0.11007328639172295
+                    ]
+                  ]
+                }
+              ],
+              "extent": "Une prise physique visible isolée, hors mur, marquages peints et personne ; contours fins encore à contrôler.",
+              "max_fraction": 0.95
+            },
+            "subtracted_object_names": [],
+            "notes": [
+              "Corrections demandées par l’utilisateur : ouvertures, étiquettes, séparation de prises et limite du tapis. Contours proposés par Codex, sans approbation humaine automatique."
+            ],
+            "source_plan_sha256": "5855cc4693a4ba09371bf37f1a433ae5a4c92a05b8ec00a46281e9f5334e8580",
+            "mask_composition_grid": [
+              4639,
+              6959
+            ],
+            "boundary_resolution_warning": "AI-authored pixel edits on an identified parent; no new model inference or human approval",
+            "parent_mask_sha256": "394e44975e4ed3fdb3f82d4b48704152ce2c9ef15714c9daefc281303d140ad3",
+            "native_crop_xyxy": [
+              1076,
+              584,
+              1400,
+              974
+            ]
+          }
+        },
+        "segmentation_eligible": false,
+        "semantic_label_known": true,
+        "corpus_tool_sha256": "8a1cc194aea738381e79da90bc0ddb10b34ffa320a18aeecc91a868451b4170b",
+        "truth": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\4e99dfd8ce9e42d08c5efbbd7e7a8dc7\\mask.png",
+        "truth_sha256": "cc060241d8130a2676054b9aba1e9d18e085cbd0eedf2561516bd818a9b6055b"
+      },
+      "after": {
+        "schema_version": 1,
+        "created_utc": "2026-11-17T19:26:34.645612+00:00",
+        "case_id": "requested-6V1A9440-6ed543fca1",
+        "object_id": "36dff14ae70444eca39d8b4a1eea3c9e",
+        "revision": 5,
+        "name": "Prise 06",
+        "difficulty": "occlusion",
+        "session": "Canon EOS R6 Mark III|2026-10-13",
+        "camera": "Canon EOS R6 Mark III",
+        "split": "train",
+        "source_sha256": "6ed543fca11b9d31a2481ae24d47138a82e5a44e6bb65ff25304469f401af91f",
+        "oriented_size": [
+          4639,
+          6959
+        ],
+        "entries": [],
+        "points": [],
+        "labels": [],
+        "completed": false,
+        "mask_pixels": {
+          "background": 32262018,
+          "uncertain": 0,
+          "foreground": 20783
+        },
+        "origin": "model proposal with manual review status recorded separately",
+        "independent_review": false,
+        "tool_sha256": "118ac6c39de0f869581a4b8d03ddf53e44e13fa36b4667f22cdcdb73ae855b61",
+        "ui_sha256": {
+          "index.html": "a641a866d8bcb539254536c4f8a432f3b300391d4de024ff481fcfbe182b3320",
+          "app.js": "254c684468fd67eedb48f1477597a22e17db1142d5b23718b8cc9e7f3f60a300",
+          "style.css": "e3bb624ef27e81a1898046c85eae555f36593fa1254b29fee4deda4d2b29230e"
+        },
+        "corpus_schema_version": 1,
+        "category": "climbing_hold",
+        "extent": "Une seule prise visible, matière claire et branches sombres comprises, hors ouverture traversante, mur et ombre portée. Tracé géométrique Codex à contrôler sur les contours flous.",
+        "status": "preannotated_ai",
+        "human_verified": false,
+        "category_parent": null,
+        "reviewer": null,
+        "bbox_xyxy_exclusive": [
+          1162,
+          681,
+          1325,
+          873
+        ],
+        "leakage_group": "Canon EOS R6 Mark III|2026-10-13",
+        "seed": {
+          "review_id": "25d9f824c6804d0e81ba849dc1360b4d",
+          "review_sha256": "6f5a0979c58ae2e95456f70ee3fe286c3e2f2b3f23504f7972501cfe7cbd1ac7",
+          "prediction_sha256": "6331409b08c70037c9571331d3a46de6358d549b0d4ebea388cebac0390a1e00",
+          "model_sha256": null,
+          "seed_analysis_size": [
+            4639,
+            6959
+          ],
+          "upsampled_not_full_resolution_truth": true,
+          "ai_preparation": {
+            "actor": "Codex",
+            "human_verified": false,
+            "semantic_detector_used": false,
+            "method": "mask_edit",
+            "name": "Prise 06",
+            "proposed_category": "climbing_hold",
+            "extent": "Une seule prise visible, matière claire et branches sombres comprises, hors ouverture traversante, mur et ombre portée. Tracé géométrique Codex à contrôler sur les contours flous.",
+            "guidance": {
+              "name": "Prise 06",
+              "category": "climbing_hold",
+              "method": "mask_edit",
+              "revise_object_id": "36dff14ae70444eca39d8b4a1eea3c9e",
+              "parent_mask_sha256": "cc060241d8130a2676054b9aba1e9d18e085cbd0eedf2561516bd818a9b6055b",
+              "extent": "Une seule prise visible, matière claire et branches sombres comprises, hors ouverture traversante, mur et ombre portée. Tracé géométrique Codex à contrôler sur les contours flous.",
+              "edits": [
+                {
+                  "kind": "polygon",
+                  "label": 0,
+                  "points": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      0.99999,
+                      0
+                    ],
+                    [
+                      0.99999,
+                      0.99999
+                    ],
+                    [
+                      0,
+                      0.99999
+                    ]
+                  ]
+                },
+                {
+                  "kind": "polygon",
+                  "label": 255,
+                  "points": [
+                    [
+                      0.2530717827117913,
+                      0.10360684006322747
+                    ],
+                    [
+                      0.25565854710066827,
+                      0.10216985199022847
+                    ],
+                    [
+                      0.2593231299849105,
+                      0.10116396033912918
+                    ],
+                    [
+                      0.263418840267299,
+                      0.10030176749532979
+                    ],
+                    [
+                      0.2679456779478336,
+                      0.0992958758442305
+                    ],
+                    [
+                      0.27268807932744127,
+                      0.098577381807731
+                    ],
+                    [
+                      0.2778616081051951,
+                      0.0978588877712315
+                    ],
+                    [
+                      0.2813106272903643,
+                      0.09800258657853139
+                    ],
+                    [
+                      0.2830351368829489,
+                      0.0990084782296307
+                    ],
+                    [
+                      0.2838973916792412,
+                      0.10116396033912918
+                    ],
+                    [
+                      0.28475964647553353,
+                      0.10403793648512717
+                    ],
+                    [
+                      0.28540633757275274,
+                      0.10648081620922546
+                    ],
+                    [
+                      0.2851907738736797,
+                      0.10921109354792355
+                    ],
+                    [
+                      0.2843285190773874,
+                      0.11122287685012214
+                    ],
+                    [
+                      0.28195731838758353,
+                      0.11294726253772094
+                    ],
+                    [
+                      0.2785082992024143,
+                      0.11524644345451933
+                    ],
+                    [
+                      0.2741970252209528,
+                      0.11783302198591751
+                    ],
+                    [
+                      0.2696701875404182,
+                      0.1202759017100158
+                    ],
+                    [
+                      0.26492778616081053,
+                      0.1225750826268142
+                    ],
+                    [
+                      0.26018538478120284,
+                      0.12429946831441299
+                    ],
+                    [
+                      0.25673636559603363,
+                      0.1253053599655123
+                    ],
+                    [
+                      0.25414960120715674,
+                      0.1253053599655123
+                    ],
+                    [
+                      0.25220952791549905,
+                      0.12444316712171288
+                    ],
+                    [
+                      0.25134727311920674,
+                      0.1225750826268142
+                    ],
+                    [
+                      0.2509161457210606,
+                      0.1204196005173157
+                    ],
+                    [
+                      0.2507005820219875,
+                      0.11768932317861762
+                    ],
+                    [
+                      0.2507005820219875,
+                      0.11481534703261963
+                    ],
+                    [
+                      0.2509161457210606,
+                      0.11179767207932174
+                    ],
+                    [
+                      0.25113170942013363,
+                      0.10863629831872396
+                    ],
+                    [
+                      0.2515628368182798,
+                      0.10590602098002587
+                    ]
+                  ]
+                },
+                {
+                  "kind": "polygon",
+                  "label": 0,
+                  "points": [
+                    [
+                      0.2619098943737875,
+                      0.10763040666762466
+                    ],
+                    [
+                      0.26449665876266437,
+                      0.10748670786032476
+                    ],
+                    [
+                      0.2672989868506144,
+                      0.10906739474062366
+                    ],
+                    [
+                      0.26773011424876053,
+                      0.11093547923552234
+                    ],
+                    [
+                      0.2653589135589567,
+                      0.11323466015232074
+                    ],
+                    [
+                      0.26277214917007974,
+                      0.11553384106911913
+                    ],
+                    [
+                      0.2614787669756413,
+                      0.11495904583991953
+                    ],
+                    [
+                      0.260616512179349,
+                      0.11251616611582124
+                    ],
+                    [
+                      0.2604009484802759,
+                      0.11007328639172295
+                    ]
+                  ]
+                }
+              ]
+            },
+            "subtracted_object_names": [],
+            "notes": [
+              "Reprise demandée des contours 05/06/08 ; tapis jugé quasi parfait par l’utilisateur, strictement inchangé.",
+              "Pas de nouvelle inférence SAM : tracé Codex explicite à partir de la source native ; ne vaut pas validation humaine."
+            ],
+            "source_plan_sha256": "5be4b04eefbb1670954fa1ccb8565dca285b8cdebb047db48c6c07bced0401a0",
+            "mask_composition_grid": [
+              4639,
+              6959
+            ],
+            "boundary_resolution_warning": "AI-authored pixel edits on an identified parent; no new model inference or human approval",
+            "parent_mask_sha256": "cc060241d8130a2676054b9aba1e9d18e085cbd0eedf2561516bd818a9b6055b",
+            "native_crop_xyxy": [
+              1076,
+              584,
+              1400,
+              974
+            ]
+          }
+        },
+        "segmentation_eligible": false,
+        "semantic_label_known": true,
+        "corpus_tool_sha256": "8a1cc194aea738381e79da90bc0ddb10b34ffa320a18aeecc91a868451b4170b",
+        "truth": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\213a9e9966d2451db7981e3d283735da\\mask.png",
+        "truth_sha256": "6331409b08c70037c9571331d3a46de6358d549b0d4ebea388cebac0390a1e00"
+      }
+    },
+    {
+      "name": "Prise 08",
+      "object_id": "bc8d496d8df44a7781275643caf84584",
+      "before": {
+        "schema_version": 1,
+        "created_utc": "2026-11-17T19:11:50.903219+00:00",
+        "case_id": "requested-6V1A9440-6ed543fca1",
+        "object_id": "bc8d496d8df44a7781275643caf84584",
+        "revision": 5,
+        "name": "Prise 08",
+        "difficulty": "occlusion",
+        "session": "Canon EOS R6 Mark III|2026-10-13",
+        "camera": "Canon EOS R6 Mark III",
+        "split": "train",
+        "source_sha256": "6ed543fca11b9d31a2481ae24d47138a82e5a44e6bb65ff25304469f401af91f",
+        "oriented_size": [
+          4639,
+          6959
+        ],
+        "entries": [],
+        "points": [],
+        "labels": [],
+        "completed": false,
+        "mask_pixels": {
+          "background": 32263632,
+          "uncertain": 0,
+          "foreground": 19169
+        },
+        "origin": "model proposal with manual review status recorded separately",
+        "independent_review": false,
+        "tool_sha256": "118ac6c39de0f869581a4b8d03ddf53e44e13fa36b4667f22cdcdb73ae855b61",
+        "ui_sha256": {
+          "index.html": "a641a866d8bcb539254536c4f8a432f3b300391d4de024ff481fcfbe182b3320",
+          "app.js": "254c684468fd67eedb48f1477597a22e17db1142d5b23718b8cc9e7f3f60a300",
+          "style.css": "e3bb624ef27e81a1898046c85eae555f36593fa1254b29fee4deda4d2b29230e"
+        },
+        "corpus_schema_version": 1,
+        "category": "climbing_hold",
+        "extent": "Une prise physique visible isolée, hors mur, marquages peints et personne ; contours fins encore à contrôler.",
+        "status": "preannotated_ai",
+        "human_verified": false,
+        "category_parent": null,
+        "reviewer": null,
+        "bbox_xyxy_exclusive": [
+          1003,
+          2336,
+          1167,
+          2495
+        ],
+        "leakage_group": "Canon EOS R6 Mark III|2026-10-13",
+        "seed": {
+          "review_id": "de2bbdeb918d418c97cf14d6e70e291b",
+          "review_sha256": "7e84a7e76da5aad22b971741c04e7082401c76e42739b64935036a920d833e8f",
+          "prediction_sha256": "248bce641162e0460a67dfe40dd46c7b2cd7993f3e6232ac79c1c9edb4400cfb",
+          "model_sha256": null,
+          "seed_analysis_size": [
+            4639,
+            6959
+          ],
+          "upsampled_not_full_resolution_truth": true,
+          "ai_preparation": {
+            "actor": "Codex",
+            "human_verified": false,
+            "semantic_detector_used": false,
+            "method": "mask_edit",
+            "name": "Prise 08",
+            "proposed_category": "climbing_hold",
+            "extent": "Une prise physique visible isolée, hors mur, marquages peints et personne ; contours fins encore à contrôler.",
+            "guidance": {
+              "name": "Prise 08",
+              "category": "climbing_hold",
+              "method": "mask_edit",
+              "revise_object_id": "bc8d496d8df44a7781275643caf84584",
+              "parent_mask_sha256": "b3e0ed333acb805c5bb62c434f8ef0abd5317c7159922d453cb59b5db8ff1ed4",
+              "extent": "Une prise physique visible isolée, hors mur, marquages peints et personne ; contours fins encore à contrôler.",
+              "edits": [],
+              "retain_component": {
+                "frame": [
+                  881,
+                  2185,
+                  1247,
+                  2651
+                ],
+                "seed": [
+                  1080,
+                  2360
+                ]
+              }
+            },
+            "subtracted_object_names": [],
+            "notes": [
+              "Complément de relecture : lèvre matérielle de la grande prise rouge et îlots extérieurs des prises 08/11. Les évidements demandés restent exclus."
+            ],
+            "source_plan_sha256": "2a31c176d0e6687dc854fdd3c29ec6ffd43309efe2df03630256d4cfac9cae63",
+            "mask_composition_grid": [
+              4639,
+              6959
+            ],
+            "boundary_resolution_warning": "AI-authored pixel edits on an identified parent; no new model inference or human approval",
+            "parent_mask_sha256": "b3e0ed333acb805c5bb62c434f8ef0abd5317c7159922d453cb59b5db8ff1ed4",
+            "native_crop_xyxy": [
+              881,
+              2185,
+              1247,
+              2651
+            ]
+          }
+        },
+        "segmentation_eligible": false,
+        "semantic_label_known": true,
+        "corpus_tool_sha256": "8a1cc194aea738381e79da90bc0ddb10b34ffa320a18aeecc91a868451b4170b",
+        "truth": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\4fac761ebfb3486693507e0c8278cf04\\mask.png",
+        "truth_sha256": "248bce641162e0460a67dfe40dd46c7b2cd7993f3e6232ac79c1c9edb4400cfb"
+      },
+      "after": {
+        "schema_version": 1,
+        "created_utc": "2026-11-17T19:26:37.793316+00:00",
+        "case_id": "requested-6V1A9440-6ed543fca1",
+        "object_id": "bc8d496d8df44a7781275643caf84584",
+        "revision": 6,
+        "name": "Prise 08",
+        "difficulty": "occlusion",
+        "session": "Canon EOS R6 Mark III|2026-10-13",
+        "camera": "Canon EOS R6 Mark III",
+        "split": "train",
+        "source_sha256": "6ed543fca11b9d31a2481ae24d47138a82e5a44e6bb65ff25304469f401af91f",
+        "oriented_size": [
+          4639,
+          6959
+        ],
+        "entries": [],
+        "points": [],
+        "labels": [],
+        "completed": false,
+        "mask_pixels": {
+          "background": 32260338,
+          "uncertain": 0,
+          "foreground": 22463
+        },
+        "origin": "model proposal with manual review status recorded separately",
+        "independent_review": false,
+        "tool_sha256": "118ac6c39de0f869581a4b8d03ddf53e44e13fa36b4667f22cdcdb73ae855b61",
+        "ui_sha256": {
+          "index.html": "a641a866d8bcb539254536c4f8a432f3b300391d4de024ff481fcfbe182b3320",
+          "app.js": "254c684468fd67eedb48f1477597a22e17db1142d5b23718b8cc9e7f3f60a300",
+          "style.css": "e3bb624ef27e81a1898046c85eae555f36593fa1254b29fee4deda4d2b29230e"
+        },
+        "corpus_schema_version": 1,
+        "category": "climbing_hold",
+        "extent": "Une seule prise visible, matière claire et branches sombres comprises, hors ouverture traversante, mur et ombre portée. Tracé géométrique Codex à contrôler sur les contours flous.",
+        "status": "preannotated_ai",
+        "human_verified": false,
+        "category_parent": null,
+        "reviewer": null,
+        "bbox_xyxy_exclusive": [
+          1001,
+          2327,
+          1178,
+          2500
+        ],
+        "leakage_group": "Canon EOS R6 Mark III|2026-10-13",
+        "seed": {
+          "review_id": "5a1e09d0b38f41739eec2d5a1b242c1f",
+          "review_sha256": "80236dda6cd8beff419070ddee971691c67b792fb3e966ca3c66ca003be017a7",
+          "prediction_sha256": "cf5abab2404ead3a02335e2f8b680f4b0ddc5b1aa538dda28b1426211dc8f69f",
+          "model_sha256": null,
+          "seed_analysis_size": [
+            4639,
+            6959
+          ],
+          "upsampled_not_full_resolution_truth": true,
+          "ai_preparation": {
+            "actor": "Codex",
+            "human_verified": false,
+            "semantic_detector_used": false,
+            "method": "mask_edit",
+            "name": "Prise 08",
+            "proposed_category": "climbing_hold",
+            "extent": "Une seule prise visible, matière claire et branches sombres comprises, hors ouverture traversante, mur et ombre portée. Tracé géométrique Codex à contrôler sur les contours flous.",
+            "guidance": {
+              "name": "Prise 08",
+              "category": "climbing_hold",
+              "method": "mask_edit",
+              "revise_object_id": "bc8d496d8df44a7781275643caf84584",
+              "parent_mask_sha256": "248bce641162e0460a67dfe40dd46c7b2cd7993f3e6232ac79c1c9edb4400cfb",
+              "extent": "Une seule prise visible, matière claire et branches sombres comprises, hors ouverture traversante, mur et ombre portée. Tracé géométrique Codex à contrôler sur les contours flous.",
+              "edits": [
+                {
+                  "kind": "polygon",
+                  "label": 0,
+                  "points": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      0.99999,
+                      0
+                    ],
+                    [
+                      0.99999,
+                      0.99999
+                    ],
+                    [
+                      0,
+                      0.99999
+                    ]
+                  ]
+                },
+                {
+                  "kind": "polygon",
+                  "label": 255,
+                  "points": [
+                    [
+                      0.21664151756844147,
+                      0.33783589596206354
+                    ],
+                    [
+                      0.22138391894804915,
+                      0.3366863055036643
+                    ],
+                    [
+                      0.2272041388230222,
+                      0.3359678114671648
+                    ],
+                    [
+                      0.23280879499892218,
+                      0.33539301623796525
+                    ],
+                    [
+                      0.23819788747574908,
+                      0.3348182210087656
+                    ],
+                    [
+                      0.24380254365164905,
+                      0.3343871245868659
+                    ],
+                    [
+                      0.24768269023496442,
+                      0.33453082339416584
+                    ],
+                    [
+                      0.2489760724294029,
+                      0.33582411265986495
+                    ],
+                    [
+                      0.24940719982754905,
+                      0.3384106911912631
+                    ],
+                    [
+                      0.2496227635266221,
+                      0.3412846673372611
+                    ],
+                    [
+                      0.25026945462384137,
+                      0.3438712458686593
+                    ],
+                    [
+                      0.25134727311920674,
+                      0.34602672797815776
+                    ],
+                    [
+                      0.25285621901271826,
+                      0.34775111366575656
+                    ],
+                    [
+                      0.2537184738090106,
+                      0.34933180054605545
+                    ],
+                    [
+                      0.2530717827117913,
+                      0.35105618623365425
+                    ],
+                    [
+                      0.25134727311920674,
+                      0.35234947549935336
+                    ],
+                    [
+                      0.24768269023496442,
+                      0.35349906595775255
+                    ],
+                    [
+                      0.24315585255442984,
+                      0.35479235522345165
+                    ],
+                    [
+                      0.23841345117482216,
+                      0.35608564448915075
+                    ],
+                    [
+                      0.23345548609614142,
+                      0.35737893375484986
+                    ],
+                    [
+                      0.22871308471653373,
+                      0.35852852421324904
+                    ],
+                    [
+                      0.2244018107350722,
+                      0.3591033194424486
+                    ],
+                    [
+                      0.220952791549903,
+                      0.3588159218278488
+                    ],
+                    [
+                      0.21879715455917223,
+                      0.35781003017674956
+                    ],
+                    [
+                      0.21793489976287994,
+                      0.3562293432964506
+                    ],
+                    [
+                      0.21771933606380686,
+                      0.35407386118695217
+                    ],
+                    [
+                      0.21750377236473378,
+                      0.35148728265555396
+                    ],
+                    [
+                      0.21750377236473378,
+                      0.3491881017387556
+                    ],
+                    [
+                      0.21750377236473378,
+                      0.34645782440005746
+                    ],
+                    [
+                      0.21685708126751455,
+                      0.3438712458686593
+                    ],
+                    [
+                      0.21621039017029534,
+                      0.3412846673372611
+                    ],
+                    [
+                      0.21577926277214918,
+                      0.3394165828423624
+                    ]
+                  ]
+                },
+                {
+                  "kind": "polygon",
+                  "label": 0,
+                  "points": [
+                    [
+                      0.2254796292304376,
+                      0.34530823394165827
+                    ],
+                    [
+                      0.22871308471653373,
+                      0.3463141255927576
+                    ],
+                    [
+                      0.22698857512394913,
+                      0.34976289696795515
+                    ],
+                    [
+                      0.22418624703599913,
+                      0.35177468027015374
+                    ],
+                    [
+                      0.223755119637853,
+                      0.350050294582555
+                    ],
+                    [
+                      0.22353955593877992,
+                      0.3470326196292571
+                    ]
+                  ]
+                }
+              ]
+            },
+            "subtracted_object_names": [],
+            "notes": [
+              "Reprise demandée des contours 05/06/08 ; tapis jugé quasi parfait par l’utilisateur, strictement inchangé.",
+              "Pas de nouvelle inférence SAM : tracé Codex explicite à partir de la source native ; ne vaut pas validation humaine."
+            ],
+            "source_plan_sha256": "5be4b04eefbb1670954fa1ccb8565dca285b8cdebb047db48c6c07bced0401a0",
+            "mask_composition_grid": [
+              4639,
+              6959
+            ],
+            "boundary_resolution_warning": "AI-authored pixel edits on an identified parent; no new model inference or human approval",
+            "parent_mask_sha256": "248bce641162e0460a67dfe40dd46c7b2cd7993f3e6232ac79c1c9edb4400cfb",
+            "native_crop_xyxy": [
+              881,
+              2185,
+              1247,
+              2651
+            ]
+          }
+        },
+        "segmentation_eligible": false,
+        "semantic_label_known": true,
+        "corpus_tool_sha256": "8a1cc194aea738381e79da90bc0ddb10b34ffa320a18aeecc91a868451b4170b",
+        "truth": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\db76f42c43674df588f468c82d3e65e2\\mask.png",
+        "truth_sha256": "cf5abab2404ead3a02335e2f8b680f4b0ddc5b1aa538dda28b1426211dc8f69f"
+      }
+    }
+  ],
+  "plan": {
+    "file": "build-patch_detection\\white-holds-v001\\contours-v001.json",
+    "sha256": "5be4b04eefbb1670954fa1ccb8565dca285b8cdebb047db48c6c07bced0401a0",
+    "data": {
+      "cases": [
+        {
+          "scene": "6V1A9440",
+          "notes": [
+            "Reprise demandée des contours 05/06/08 ; tapis jugé quasi parfait par l’utilisateur, strictement inchangé.",
+            "Pas de nouvelle inférence SAM : tracé Codex explicite à partir de la source native ; ne vaut pas validation humaine."
+          ],
+          "objects": [
+            {
+              "name": "Prise 05",
+              "category": "climbing_hold",
+              "method": "mask_edit",
+              "revise_object_id": "f7d6fc2ed31449cfaf39a0875492c06c",
+              "parent_mask_sha256": "e3b7e02d3c7ac647518e08e741a0fa8a58c0d70c444d4263feea1be8d011d50e",
+              "extent": "Une seule prise visible, matière claire et branches sombres comprises, hors ouverture traversante, mur et ombre portée. Tracé géométrique Codex à contrôler sur les contours flous.",
+              "edits": [
+                {
+                  "kind": "polygon",
+                  "label": 0,
+                  "points": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      0.99999,
+                      0
+                    ],
+                    [
+                      0.99999,
+                      0.99999
+                    ],
+                    [
+                      0,
+                      0.99999
+                    ]
+                  ]
+                },
+                {
+                  "kind": "polygon",
+                  "label": 255,
+                  "points": [
+                    [
+                      0.23862901487389523,
+                      0.21612300617904873
+                    ],
+                    [
+                      0.24294028885535676,
+                      0.21482971691334962
+                    ],
+                    [
+                      0.24940719982754905,
+                      0.21382382526225033
+                    ],
+                    [
+                      0.2563052381978875,
+                      0.21281793361115103
+                    ],
+                    [
+                      0.2632032765682259,
+                      0.21181204196005174
+                    ],
+                    [
+                      0.26923906014227206,
+                      0.21094984911625234
+                    ],
+                    [
+                      0.27182582453114895,
+                      0.21109354792355223
+                    ],
+                    [
+                      0.2729036430265143,
+                      0.21267423480385111
+                    ],
+                    [
+                      0.2731192067255874,
+                      0.2155482109498491
+                    ],
+                    [
+                      0.2733347704246605,
+                      0.2184221870958471
+                    ],
+                    [
+                      0.2731192067255874,
+                      0.22143986204914498
+                    ],
+                    [
+                      0.2729036430265143,
+                      0.2240264405805432
+                    ],
+                    [
+                      0.2722569519292951,
+                      0.22632562149734156
+                    ],
+                    [
+                      0.2705324423367105,
+                      0.22761891076304067
+                    ],
+                    [
+                      0.26708342315154127,
+                      0.22891220002873977
+                    ],
+                    [
+                      0.26298771286915285,
+                      0.23078028452363844
+                    ],
+                    [
+                      0.2586764388876913,
+                      0.23250467021123725
+                    ],
+                    [
+                      0.2543651649062298,
+                      0.23394165828423624
+                    ],
+                    [
+                      0.25005389092476826,
+                      0.23494754993533554
+                    ],
+                    [
+                      0.2461737443414529,
+                      0.23566604397183502
+                    ],
+                    [
+                      0.24294028885535676,
+                      0.23595344158643483
+                    ],
+                    [
+                      0.23992239706833368,
+                      0.23552234516453513
+                    ],
+                    [
+                      0.23819788747574908,
+                      0.23422905589883605
+                    ],
+                    [
+                      0.2373356326794568,
+                      0.23207357378933754
+                    ],
+                    [
+                      0.2371200689803837,
+                      0.22963069406523925
+                    ],
+                    [
+                      0.2373356326794568,
+                      0.22704411553384107
+                    ],
+                    [
+                      0.23755119637852987,
+                      0.22431383819514297
+                    ],
+                    [
+                      0.23776676007760295,
+                      0.2220146572783446
+                    ],
+                    [
+                      0.2373356326794568,
+                      0.22000287397614599
+                    ],
+                    [
+                      0.23690450528131063,
+                      0.2187095847104469
+                    ],
+                    [
+                      0.2371200689803837,
+                      0.2172725966374479
+                    ]
+                  ]
+                },
+                {
+                  "kind": "polygon",
+                  "label": 0,
+                  "points": [
+                    [
+                      0.24509592584608753,
+                      0.22417013938784308
+                    ],
+                    [
+                      0.24682043543867213,
+                      0.22373904296594338
+                    ],
+                    [
+                      0.2489760724294029,
+                      0.22431383819514297
+                    ],
+                    [
+                      0.2489760724294029,
+                      0.22632562149734156
+                    ],
+                    [
+                      0.24768269023496442,
+                      0.22805000718494037
+                    ],
+                    [
+                      0.2453114895451606,
+                      0.23034918810173877
+                    ],
+                    [
+                      0.2444492347488683,
+                      0.22977439287253915
+                    ],
+                    [
+                      0.24401810735072213,
+                      0.22776260957034056
+                    ],
+                    [
+                      0.24401810735072213,
+                      0.2258945250754419
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Prise 06",
+              "category": "climbing_hold",
+              "method": "mask_edit",
+              "revise_object_id": "36dff14ae70444eca39d8b4a1eea3c9e",
+              "parent_mask_sha256": "cc060241d8130a2676054b9aba1e9d18e085cbd0eedf2561516bd818a9b6055b",
+              "extent": "Une seule prise visible, matière claire et branches sombres comprises, hors ouverture traversante, mur et ombre portée. Tracé géométrique Codex à contrôler sur les contours flous.",
+              "edits": [
+                {
+                  "kind": "polygon",
+                  "label": 0,
+                  "points": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      0.99999,
+                      0
+                    ],
+                    [
+                      0.99999,
+                      0.99999
+                    ],
+                    [
+                      0,
+                      0.99999
+                    ]
+                  ]
+                },
+                {
+                  "kind": "polygon",
+                  "label": 255,
+                  "points": [
+                    [
+                      0.2530717827117913,
+                      0.10360684006322747
+                    ],
+                    [
+                      0.25565854710066827,
+                      0.10216985199022847
+                    ],
+                    [
+                      0.2593231299849105,
+                      0.10116396033912918
+                    ],
+                    [
+                      0.263418840267299,
+                      0.10030176749532979
+                    ],
+                    [
+                      0.2679456779478336,
+                      0.0992958758442305
+                    ],
+                    [
+                      0.27268807932744127,
+                      0.098577381807731
+                    ],
+                    [
+                      0.2778616081051951,
+                      0.0978588877712315
+                    ],
+                    [
+                      0.2813106272903643,
+                      0.09800258657853139
+                    ],
+                    [
+                      0.2830351368829489,
+                      0.0990084782296307
+                    ],
+                    [
+                      0.2838973916792412,
+                      0.10116396033912918
+                    ],
+                    [
+                      0.28475964647553353,
+                      0.10403793648512717
+                    ],
+                    [
+                      0.28540633757275274,
+                      0.10648081620922546
+                    ],
+                    [
+                      0.2851907738736797,
+                      0.10921109354792355
+                    ],
+                    [
+                      0.2843285190773874,
+                      0.11122287685012214
+                    ],
+                    [
+                      0.28195731838758353,
+                      0.11294726253772094
+                    ],
+                    [
+                      0.2785082992024143,
+                      0.11524644345451933
+                    ],
+                    [
+                      0.2741970252209528,
+                      0.11783302198591751
+                    ],
+                    [
+                      0.2696701875404182,
+                      0.1202759017100158
+                    ],
+                    [
+                      0.26492778616081053,
+                      0.1225750826268142
+                    ],
+                    [
+                      0.26018538478120284,
+                      0.12429946831441299
+                    ],
+                    [
+                      0.25673636559603363,
+                      0.1253053599655123
+                    ],
+                    [
+                      0.25414960120715674,
+                      0.1253053599655123
+                    ],
+                    [
+                      0.25220952791549905,
+                      0.12444316712171288
+                    ],
+                    [
+                      0.25134727311920674,
+                      0.1225750826268142
+                    ],
+                    [
+                      0.2509161457210606,
+                      0.1204196005173157
+                    ],
+                    [
+                      0.2507005820219875,
+                      0.11768932317861762
+                    ],
+                    [
+                      0.2507005820219875,
+                      0.11481534703261963
+                    ],
+                    [
+                      0.2509161457210606,
+                      0.11179767207932174
+                    ],
+                    [
+                      0.25113170942013363,
+                      0.10863629831872396
+                    ],
+                    [
+                      0.2515628368182798,
+                      0.10590602098002587
+                    ]
+                  ]
+                },
+                {
+                  "kind": "polygon",
+                  "label": 0,
+                  "points": [
+                    [
+                      0.2619098943737875,
+                      0.10763040666762466
+                    ],
+                    [
+                      0.26449665876266437,
+                      0.10748670786032476
+                    ],
+                    [
+                      0.2672989868506144,
+                      0.10906739474062366
+                    ],
+                    [
+                      0.26773011424876053,
+                      0.11093547923552234
+                    ],
+                    [
+                      0.2653589135589567,
+                      0.11323466015232074
+                    ],
+                    [
+                      0.26277214917007974,
+                      0.11553384106911913
+                    ],
+                    [
+                      0.2614787669756413,
+                      0.11495904583991953
+                    ],
+                    [
+                      0.260616512179349,
+                      0.11251616611582124
+                    ],
+                    [
+                      0.2604009484802759,
+                      0.11007328639172295
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Prise 08",
+              "category": "climbing_hold",
+              "method": "mask_edit",
+              "revise_object_id": "bc8d496d8df44a7781275643caf84584",
+              "parent_mask_sha256": "248bce641162e0460a67dfe40dd46c7b2cd7993f3e6232ac79c1c9edb4400cfb",
+              "extent": "Une seule prise visible, matière claire et branches sombres comprises, hors ouverture traversante, mur et ombre portée. Tracé géométrique Codex à contrôler sur les contours flous.",
+              "edits": [
+                {
+                  "kind": "polygon",
+                  "label": 0,
+                  "points": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      0.99999,
+                      0
+                    ],
+                    [
+                      0.99999,
+                      0.99999
+                    ],
+                    [
+                      0,
+                      0.99999
+                    ]
+                  ]
+                },
+                {
+                  "kind": "polygon",
+                  "label": 255,
+                  "points": [
+                    [
+                      0.21664151756844147,
+                      0.33783589596206354
+                    ],
+                    [
+                      0.22138391894804915,
+                      0.3366863055036643
+                    ],
+                    [
+                      0.2272041388230222,
+                      0.3359678114671648
+                    ],
+                    [
+                      0.23280879499892218,
+                      0.33539301623796525
+                    ],
+                    [
+                      0.23819788747574908,
+                      0.3348182210087656
+                    ],
+                    [
+                      0.24380254365164905,
+                      0.3343871245868659
+                    ],
+                    [
+                      0.24768269023496442,
+                      0.33453082339416584
+                    ],
+                    [
+                      0.2489760724294029,
+                      0.33582411265986495
+                    ],
+                    [
+                      0.24940719982754905,
+                      0.3384106911912631
+                    ],
+                    [
+                      0.2496227635266221,
+                      0.3412846673372611
+                    ],
+                    [
+                      0.25026945462384137,
+                      0.3438712458686593
+                    ],
+                    [
+                      0.25134727311920674,
+                      0.34602672797815776
+                    ],
+                    [
+                      0.25285621901271826,
+                      0.34775111366575656
+                    ],
+                    [
+                      0.2537184738090106,
+                      0.34933180054605545
+                    ],
+                    [
+                      0.2530717827117913,
+                      0.35105618623365425
+                    ],
+                    [
+                      0.25134727311920674,
+                      0.35234947549935336
+                    ],
+                    [
+                      0.24768269023496442,
+                      0.35349906595775255
+                    ],
+                    [
+                      0.24315585255442984,
+                      0.35479235522345165
+                    ],
+                    [
+                      0.23841345117482216,
+                      0.35608564448915075
+                    ],
+                    [
+                      0.23345548609614142,
+                      0.35737893375484986
+                    ],
+                    [
+                      0.22871308471653373,
+                      0.35852852421324904
+                    ],
+                    [
+                      0.2244018107350722,
+                      0.3591033194424486
+                    ],
+                    [
+                      0.220952791549903,
+                      0.3588159218278488
+                    ],
+                    [
+                      0.21879715455917223,
+                      0.35781003017674956
+                    ],
+                    [
+                      0.21793489976287994,
+                      0.3562293432964506
+                    ],
+                    [
+                      0.21771933606380686,
+                      0.35407386118695217
+                    ],
+                    [
+                      0.21750377236473378,
+                      0.35148728265555396
+                    ],
+                    [
+                      0.21750377236473378,
+                      0.3491881017387556
+                    ],
+                    [
+                      0.21750377236473378,
+                      0.34645782440005746
+                    ],
+                    [
+                      0.21685708126751455,
+                      0.3438712458686593
+                    ],
+                    [
+                      0.21621039017029534,
+                      0.3412846673372611
+                    ],
+                    [
+                      0.21577926277214918,
+                      0.3394165828423624
+                    ]
+                  ]
+                },
+                {
+                  "kind": "polygon",
+                  "label": 0,
+                  "points": [
+                    [
+                      0.2254796292304376,
+                      0.34530823394165827
+                    ],
+                    [
+                      0.22871308471653373,
+                      0.3463141255927576
+                    ],
+                    [
+                      0.22698857512394913,
+                      0.34976289696795515
+                    ],
+                    [
+                      0.22418624703599913,
+                      0.35177468027015374
+                    ],
+                    [
+                      0.223755119637853,
+                      0.350050294582555
+                    ],
+                    [
+                      0.22353955593877992,
+                      0.3470326196292571
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "ledger": {
+    "file": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\ai-batch-v001-20261117T192638Z.json",
+    "sha256": "1756ce30ba373992842761d58d65e4630bb6d0bf88fbb79bda869a1abf47b3a0",
+    "data": {
+      "schema_version": 1,
+      "plan_sha256": "5be4b04eefbb1670954fa1ccb8565dca285b8cdebb047db48c6c07bced0401a0",
+      "catalog_sha256": "cb6e4c6788d67907f98f3fd895dea8d68a3e3d164b4adf858d98b07acd15f1b2",
+      "all_human_verified": false,
+      "training_started": false,
+      "results": [
+        {
+          "scene": "6V1A9440",
+          "case_id": "requested-6V1A9440-6ed543fca1",
+          "source_sha256": "6ed543fca11b9d31a2481ae24d47138a82e5a44e6bb65ff25304469f401af91f",
+          "objects": [
+            {
+              "object_id": "f7d6fc2ed31449cfaf39a0875492c06c",
+              "name": "Prise 05",
+              "category": "climbing_hold",
+              "truth_sha256": "c0c7ba7cd3e8aa69dfbafee57a5240ab603742d64a9be29a62053a392bdb6023",
+              "mask_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\027daa8a68cc4ef2842a77f61c0c4ac5\\mask.png",
+              "seed_id": "a2e01494e4a4436e8174a860a6a27b72",
+              "status": "preannotated_ai",
+              "human_verified": false,
+              "bbox": [
+                1099,
+                1468,
+                1269,
+                1643
+              ]
+            },
+            {
+              "object_id": "36dff14ae70444eca39d8b4a1eea3c9e",
+              "name": "Prise 06",
+              "category": "climbing_hold",
+              "truth_sha256": "6331409b08c70037c9571331d3a46de6358d549b0d4ebea388cebac0390a1e00",
+              "mask_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\213a9e9966d2451db7981e3d283735da\\mask.png",
+              "seed_id": "25d9f824c6804d0e81ba849dc1360b4d",
+              "status": "preannotated_ai",
+              "human_verified": false,
+              "bbox": [
+                1162,
+                681,
+                1325,
+                873
+              ]
+            },
+            {
+              "object_id": "bc8d496d8df44a7781275643caf84584",
+              "name": "Prise 08",
+              "category": "climbing_hold",
+              "truth_sha256": "cf5abab2404ead3a02335e2f8b680f4b0ddc5b1aa538dda28b1426211dc8f69f",
+              "mask_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\db76f42c43674df588f468c82d3e65e2\\mask.png",
+              "seed_id": "5a1e09d0b38f41739eec2d5a1b242c1f",
+              "status": "preannotated_ai",
+              "human_verified": false,
+              "bbox": [
+                1001,
+                2327,
+                1178,
+                2500
+              ]
+            }
+          ],
+          "failures": [],
+          "coverage": "partial AI proposal; no exhaustive category certified",
+          "notes": [
+            "Reprise demandée des contours 05/06/08 ; tapis jugé quasi parfait par l’utilisateur, strictement inchangé.",
+            "Pas de nouvelle inférence SAM : tracé Codex explicite à partir de la source native ; ne vaut pas validation humaine."
+          ]
+        }
+      ]
+    }
+  },
+  "checks": {
+    "pixel_changes": [
+      {
+        "name": "Prise 08",
+        "old_mask_preserved": true,
+        "added_native_pixels": 3488,
+        "removed_native_pixels": 194,
+        "source_grid_unchanged": true,
+        "human_verified": false
+      },
+      {
+        "name": "Prise 05",
+        "old_mask_preserved": true,
+        "added_native_pixels": 492,
+        "removed_native_pixels": 19769,
+        "source_grid_unchanged": true,
+        "human_verified": false
+      },
+      {
+        "name": "Prise 06",
+        "old_mask_preserved": true,
+        "added_native_pixels": 2425,
+        "removed_native_pixels": 673,
+        "source_grid_unchanged": true,
+        "human_verified": false
+      }
+    ],
+    "opening_and_wall_probes_passed": true,
+    "browser": {
+      "cards": 3,
+      "direct_object_links": 3,
+      "before_after_toggles": 3,
+      "viewports_per_object": 3,
+      "alignment_tolerance_css_px": 0.1,
+      "javascript_errors": []
+    },
+    "accuracy_claim": "No new IoU or human ground truth; pixel deltas are editing diagnostics, not accuracy scores."
+  },
+  "visual_review": {
+    "reviewer": "Codex",
+    "human_verified": false,
+    "result": "Large spill regions removed, dark material branches restored and openings retained. Native source/old/current triptychs inspected. The native source has blurred, low-contrast edges; subpixel boundary accuracy is not established."
+  },
+  "review_page": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\white-holds-v001\\index.html",
+  "limits": [
+    "No independent human reference mask; no IoU computed.",
+    "Polygon smoothness does not prove the physical edge is exact.",
+    "User must inspect the material/painted-wall/cast-shadow transition, especially dark undersides.",
+    "All three remain preannotated_ai, excluded from training truth.",
+    "No other scene reprocessed, no source or prior mask deleted."
+  ]
+}

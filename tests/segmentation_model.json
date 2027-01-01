@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "model_id": "ipr-prompted-conv-v002",
+  "implementation": "prompted_conv_segmenter.PromptedConvSegmenter",
+  "width": 24,
+  "channels": [24, 48, 96, 192],
+  "parameters": 2178273,
+  "initialization": "from scratch; campaign supplies the seed",
+  "image_input": "oriented sRGB encoded float32 RGB in [0,1]",
+  "guide_input": "positive/negative Gaussian maps with explicit unit peaks",
+  "guide_radius_pixels": 4,
+  "image_cache": "four image features independent of clicks, never reused across optimizer updates",
+  "context": "five residual depthwise/pointwise convolution blocks at stride8, dilation 1/2/4/8/16",
+  "global_condition": "multiscale positive/negative appearance descriptors, image mean, click coordinates and presence; bounded channel gains/biases in decoder",
+  "spatial_coordinates": "normalized x/y in encoder and decoder",
+  "output": "one binary mask logits, no calibrated confidence or semantic class",
+  "loss": {"binary_cross_entropy": 0.4, "soft_dice": 0.4, "explicit_click_bce": 0.2, "ignore_label": 128},
+  "sampling": "one capture per cycle, objects within that capture without replacement",
+  "reviewed_manifest_required": true,
+  "training_schedule": "Immutable per-campaign plans; synthetic architecture gate before photographic pilot",
+  "limits": [
+    "Global conditioning and context are design changes, not a photographic quality qualification",
+    "One mask, no semantic recognition or native-resolution refinement yet",
+    "No production integration or ONNX qualification",
+    "CPU/CUDA strict FP32 gradient parity remains unqualified"
+  ]
+}

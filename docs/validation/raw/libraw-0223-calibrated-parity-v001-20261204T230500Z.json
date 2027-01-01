@@ -1,0 +1,24 @@
+{
+ "schema": 1,
+ "decoders": [
+  "0.22.2-Release",
+  "0.22.3-Release"
+ ],
+ "photos": 128,
+ "developed": 64,
+ "by_camera": {
+  "developed: Canon EOS 60D .cr2 raw": 33,
+  "developed: Canon EOS R6 Mark III .cr3 raw": 26,
+  "developed: Canon EOS R7 .cr3 raw": 5,
+  "sensor: Canon EOS 60D .cr2 raw": 67,
+  "sensor: Canon EOS R6 Mark III .cr3 raw": 51,
+  "sensor: Canon EOS R7 .cr3 raw": 10
+ },
+ "calibration_applied": {
+  "Canon EOS 60D .cr2 raw": 33,
+  "Canon EOS R6 Mark III .cr3 raw": 26,
+  "Canon EOS R7 .cr3 raw": 5
+ },
+ "refused_by_both_or_one": {},
+ "values_that_differ": {}
+}

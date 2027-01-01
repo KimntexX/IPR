@@ -1,0 +1,519 @@
+{
+  "schema_version": 1,
+  "algorithm": "paired-cfa-v1",
+  "input_units": "signal and black/white in DN; variances in DN²; tiles are accepted counts",
+  "float_tolerance": 1e-10,
+  "cases": [
+    {
+      "name": "positive affine law and finite reference dark",
+      "input": {
+        "white": 12048,
+        "black": 2048,
+        "dark_fit": [
+          94,
+          100,
+          106
+        ],
+        "dark_reserved": [
+          103
+        ],
+        "flat_fit": [
+          [
+            150,
+            175,
+            73
+          ],
+          [
+            600,
+            400,
+            73
+          ],
+          [
+            1600,
+            900,
+            73
+          ],
+          [
+            3000,
+            1600,
+            73
+          ],
+          [
+            4900,
+            2550,
+            73
+          ],
+          [
+            7800,
+            4000,
+            73
+          ]
+        ],
+        "flat_reserved": [
+          [
+            2300,
+            1250,
+            58
+          ]
+        ]
+      },
+      "expected": {
+        "shot_slope_dn": 0.5,
+        "read_variance_dn2": 100,
+        "normalized_at_divisor_10000": [
+          0.00005,
+          0.000001
+        ]
+      }
+    },
+    {
+      "name": "independent dark missing",
+      "input": {
+        "white": 12048,
+        "black": 2048,
+        "dark_fit": [
+          94,
+          100,
+          106
+        ],
+        "dark_reserved": [],
+        "flat_fit": [
+          [
+            150,
+            175,
+            73
+          ],
+          [
+            600,
+            400,
+            73
+          ],
+          [
+            1600,
+            900,
+            73
+          ],
+          [
+            3000,
+            1600,
+            73
+          ],
+          [
+            4900,
+            2550,
+            73
+          ],
+          [
+            7800,
+            4000,
+            73
+          ]
+        ],
+        "flat_reserved": [
+          [
+            2300,
+            1250,
+            58
+          ]
+        ]
+      },
+      "expected": {
+        "reason": "dark_count"
+      }
+    },
+    {
+      "name": "too few distinct flat levels",
+      "input": {
+        "white": 12048,
+        "black": 2048,
+        "dark_fit": [
+          94,
+          100,
+          106
+        ],
+        "dark_reserved": [
+          103
+        ],
+        "flat_fit": [
+          [
+            600,
+            400,
+            73
+          ],
+          [
+            1600,
+            900,
+            73
+          ],
+          [
+            3000,
+            1600,
+            73
+          ],
+          [
+            4900,
+            2550,
+            73
+          ],
+          [
+            7800,
+            4000,
+            73
+          ]
+        ],
+        "flat_reserved": [
+          [
+            2300,
+            1250,
+            58
+          ]
+        ]
+      },
+      "expected": {
+        "reason": "level_count"
+      }
+    },
+    {
+      "name": "not enough usable tiles",
+      "input": {
+        "white": 12048,
+        "black": 2048,
+        "dark_fit": [
+          94,
+          100,
+          106
+        ],
+        "dark_reserved": [
+          103
+        ],
+        "flat_fit": [
+          [
+            150,
+            175,
+            73
+          ],
+          [
+            600,
+            400,
+            73
+          ],
+          [
+            1600,
+            900,
+            73
+          ],
+          [
+            3000,
+            1600,
+            73
+          ],
+          [
+            4900,
+            2550,
+            73
+          ],
+          [
+            7800,
+            4000,
+            73
+          ]
+        ],
+        "flat_reserved": [
+          [
+            2300,
+            1250,
+            31
+          ]
+        ]
+      },
+      "expected": {
+        "reason": "texture_or_saturation"
+      }
+    },
+    {
+      "name": "holdout outside observed signal support",
+      "input": {
+        "white": 12048,
+        "black": 2048,
+        "dark_fit": [
+          94,
+          100,
+          106
+        ],
+        "dark_reserved": [
+          103
+        ],
+        "flat_fit": [
+          [
+            150,
+            175,
+            73
+          ],
+          [
+            600,
+            400,
+            73
+          ],
+          [
+            1600,
+            900,
+            73
+          ],
+          [
+            3000,
+            1600,
+            73
+          ],
+          [
+            4900,
+            2550,
+            73
+          ],
+          [
+            7800,
+            4000,
+            73
+          ]
+        ],
+        "flat_reserved": [
+          [
+            8000,
+            4100,
+            58
+          ]
+        ]
+      },
+      "expected": {
+        "reason": "insufficient_signal_span"
+      }
+    },
+    {
+      "name": "fit requires a positive photon slope",
+      "input": {
+        "white": 12048,
+        "black": 2048,
+        "dark_fit": [
+          94,
+          100,
+          106
+        ],
+        "dark_reserved": [
+          103
+        ],
+        "flat_fit": [
+          [
+            150,
+            100,
+            73
+          ],
+          [
+            600,
+            100,
+            73
+          ],
+          [
+            1600,
+            100,
+            73
+          ],
+          [
+            3000,
+            100,
+            73
+          ],
+          [
+            4900,
+            100,
+            73
+          ],
+          [
+            7800,
+            100,
+            73
+          ]
+        ],
+        "flat_reserved": [
+          [
+            2300,
+            1250,
+            58
+          ]
+        ]
+      },
+      "expected": {
+        "reason": "invalid_fit"
+      }
+    },
+    {
+      "name": "reserved flat diverges",
+      "input": {
+        "white": 12048,
+        "black": 2048,
+        "dark_fit": [
+          94,
+          100,
+          106
+        ],
+        "dark_reserved": [
+          103
+        ],
+        "flat_fit": [
+          [
+            150,
+            175,
+            73
+          ],
+          [
+            600,
+            400,
+            73
+          ],
+          [
+            1600,
+            900,
+            73
+          ],
+          [
+            3000,
+            1600,
+            73
+          ],
+          [
+            4900,
+            2550,
+            73
+          ],
+          [
+            7800,
+            4000,
+            73
+          ]
+        ],
+        "flat_reserved": [
+          [
+            2300,
+            900,
+            58
+          ]
+        ]
+      },
+      "expected": {
+        "reason": "reserved_error"
+      }
+    },
+    {
+      "name": "unstable dark repeats",
+      "input": {
+        "white": 12048,
+        "black": 2048,
+        "dark_fit": [
+          60,
+          100,
+          160
+        ],
+        "dark_reserved": [
+          103
+        ],
+        "flat_fit": [
+          [
+            150,
+            175,
+            73
+          ],
+          [
+            600,
+            400,
+            73
+          ],
+          [
+            1600,
+            900,
+            73
+          ],
+          [
+            3000,
+            1600,
+            73
+          ],
+          [
+            4900,
+            2550,
+            73
+          ],
+          [
+            7800,
+            4000,
+            73
+          ]
+        ],
+        "flat_reserved": [
+          [
+            2300,
+            1250,
+            58
+          ]
+        ]
+      },
+      "expected": {
+        "reason": "dark_inconsistent"
+      }
+    },
+    {
+      "name": "model misses the reserved dark",
+      "input": {
+        "white": 12048,
+        "black": 2048,
+        "dark_fit": [
+          94,
+          100,
+          106
+        ],
+        "dark_reserved": [
+          160
+        ],
+        "flat_fit": [
+          [
+            150,
+            175,
+            73
+          ],
+          [
+            600,
+            400,
+            73
+          ],
+          [
+            1600,
+            900,
+            73
+          ],
+          [
+            3000,
+            1600,
+            73
+          ],
+          [
+            4900,
+            2550,
+            73
+          ],
+          [
+            7800,
+            4000,
+            73
+          ]
+        ],
+        "flat_reserved": [
+          [
+            2300,
+            1250,
+            58
+          ]
+        ]
+      },
+      "expected": {
+        "reason": "reserved_error"
+      }
+    }
+  ]
+}

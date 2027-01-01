@@ -27,12 +27,32 @@ def native_arguments():
                 '--cmake-arg=-DLIBRAW_LIBRARY=' + raw + '/lib/libraw.dylib',
                 '--cmake-arg=-DTIFF_INCLUDE_DIR=' + tiff + '/include',
                 '--cmake-arg=-DCMAKE_PREFIX_PATH=' + ';'.join((qt, raw, tiff))]
+    if platform.system() == 'Linux' and os.environ.get('IPR_LIBRAW_ROOT'):
+        # The LibRaw built by scripts/build_libraw.py, not the distribution's (#96).
+        raw = Path(os.environ['IPR_LIBRAW_ROOT'])
+        return ['--cmake-arg=-DLIBRAW_INCLUDE_DIR=' + str(raw / 'include'),
+                '--cmake-arg=-DLIBRAW_LIBRARY=' + str(raw / 'lib/libraw.so')]
     return []
 
 
+def neural_arguments(folder=Path('build-ci/neural')):
+    """The AI runtime and models of a Windows package, fetched and checked against their
+    manifests (scripts/neural_assets.py)."""
+    if platform.system() != 'Windows':
+        raise ValueError('--with-neural packages the DirectML runtime: Windows only')
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import neural_assets
+    paths = neural_assets.prepare(folder)
+    return ['--neural-sdk-dir', str(paths['sdk'].resolve()), '--neural-model', str(paths['model'].resolve()),
+            '--cmake-arg=-DIPR_SEGMENTATION_MODEL_DIR=' + str(paths['segmentation'].resolve())]
+
+
 def main(arguments=None):
-    args = [sys.executable, 'scripts/ci.py'] + (sys.argv[1:] if arguments is None else arguments)
-    return subprocess.call(args + native_arguments())
+    forwarded = list(sys.argv[1:] if arguments is None else arguments)
+    neural = '--with-neural' in forwarded
+    forwarded = [argument for argument in forwarded if argument != '--with-neural']
+    args = [sys.executable, 'scripts/ci.py'] + forwarded
+    return subprocess.call(args + native_arguments() + (neural_arguments() if neural else []))
 
 
 if __name__ == '__main__':

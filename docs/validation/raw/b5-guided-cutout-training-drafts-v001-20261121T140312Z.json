@@ -1,0 +1,2675 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-11-21T14:03:12.011789+00:00",
+  "worklist": "b5-guided-cutout-extension-worklist-v001-20261121T133846Z.json",
+  "worklist_sha256": "efc5fdbb45397c67a062769b4ae309d6f78a7e6a2eca66d9b29d52ade8addd0d",
+  "training_catalog_sha256": "a0b988491e13053c2c937d0f160900267fc823d8263f57413bb505eaa9c70bdd",
+  "validation_gesture_catalog_sha256": "007ad7c060e3c96df7852214814bcb82ea39dd8f70ab6f2920b4e5e30178adee",
+  "annotator_sha256": "31442e6536bf6a1accd2946894ad61793c5d4f8f621a7b4d32b8833006ae0b74",
+  "local_artifacts": {
+    "gallery": "build-patch_detection/guided-extension-20261121T133846Z/drafts-assisted-v003/index.html",
+    "annotations": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations-guided-extension-20261121T133846Z",
+    "preparation_script_sha256": "52fdd0180d900cff3b27b83219c240af2bfa433e3150461c654c916a421321fe",
+    "intentions_sha256": "bcbf63b69b3e4812c00c01862fddbaa19b38fee7385e3fa0976a7a9837398e1f"
+  },
+  "counts": {
+    "photos": 12,
+    "masks": 23,
+    "reviewed_masks": 0,
+    "exportable_masks": 0,
+    "by_preparation": {
+      "locally_prompted_sam2": 15,
+      "visually traced surface": 5,
+      "native chromatic separation of visible canopy and sky": 1,
+      "native channel threshold": 2
+    }
+  },
+  "scope": {
+    "split": "train",
+    "new_training_started": false,
+    "reserved_test_opened": false,
+    "validation_gestures_modified": false
+  },
+  "checks": {
+    "native_dimensions": true,
+    "ternary_labels_preserved": true,
+    "coverage_api_checked": true,
+    "unreviewed_export_rejected": true,
+    "targeted_tests_passed": 20
+  },
+  "records": [
+    {
+      "case_id": "a1762fe2d5fb27a5ceee",
+      "object_id": "b1f7327c3013ed32d69d25e9002abb7b",
+      "name": "Grimpeuse assise",
+      "category": "person",
+      "source_sha256": "c22d74b151e0d74afcf05b43f1098fb963192e2c60283ad18f9fa07ef46f6b9b",
+      "mask_sha256": "a334a7ee7279a86714106980feb2fb8caa0086b5d12270ceb5f28169279d4aca",
+      "foreground_pixels": 2272524,
+      "unknown_pixels": 142308,
+      "anchor": [
+        0.35108024691358025,
+        0.5934606481481481
+      ],
+      "preparation": {
+        "kind": "locally_prompted_sam2",
+        "source_box_preview": [
+          226,
+          230,
+          700,
+          599
+        ],
+        "native_crop": [
+          974,
+          997,
+          4361,
+          3456
+        ],
+        "positive_preview": [
+          [
+            316,
+            356
+          ],
+          [
+            417,
+            442
+          ],
+          [
+            622,
+            507
+          ],
+          [
+            548,
+            310
+          ]
+        ],
+        "negative_preview": [
+          [
+            318,
+            199
+          ],
+          [
+            540,
+            205
+          ],
+          [
+            312,
+            485
+          ],
+          [
+            770,
+            381
+          ]
+        ],
+        "selected_index": 2,
+        "scores": [
+          0.9482999444007874,
+          0.877525269985199,
+          0.9501420855522156
+        ],
+        "signs_matched": 7,
+        "signs_total": 7,
+        "uncertainty": "low-logit-confidence band",
+        "overlapping_foreground_marked_unknown": 0
+      },
+      "source_name": "IMG_4767.JPG",
+      "priority": 1,
+      "status": "preannotated_ai",
+      "revision": 1,
+      "human_verified": false,
+      "training_eligible": false,
+      "oriented_size": [
+        5184,
+        3456
+      ],
+      "imported_mask_sha256": "a334a7ee7279a86714106980feb2fb8caa0086b5d12270ceb5f28169279d4aca",
+      "model_sha256": "7402e0d864fa82708a20fbd15bc84245c2f26dff0eb43a4b5b93452deb34be69"
+    },
+    {
+      "case_id": "a1762fe2d5fb27a5ceee",
+      "object_id": "4bfb52cb2051055a507a4654e2c9ab17",
+      "name": "Personne debout à gauche",
+      "category": "person",
+      "source_sha256": "c22d74b151e0d74afcf05b43f1098fb963192e2c60283ad18f9fa07ef46f6b9b",
+      "mask_sha256": "0dd1f827bb87fa19c019373c07cfb7d4bf359ed6cecefafa67fbcadb253915a6",
+      "foreground_pixels": 1375891,
+      "unknown_pixels": 37905,
+      "anchor": [
+        0.17785493827160495,
+        0.14322916666666666
+      ],
+      "preparation": {
+        "kind": "locally_prompted_sam2",
+        "source_box_preview": [
+          86,
+          57,
+          238,
+          535
+        ],
+        "native_crop": [
+          165,
+          0,
+          1702,
+          3413
+        ],
+        "positive_preview": [
+          [
+            160,
+            86
+          ],
+          [
+            152,
+            205
+          ],
+          [
+            142,
+            393
+          ],
+          [
+            177,
+            318
+          ]
+        ],
+        "negative_preview": [
+          [
+            74,
+            184
+          ],
+          [
+            244,
+            351
+          ],
+          [
+            275,
+            146
+          ]
+        ],
+        "selected_index": 0,
+        "scores": [
+          0.9498313069343567,
+          0.7492229342460632,
+          0.9153733849525452
+        ],
+        "signs_matched": 7,
+        "signs_total": 7,
+        "uncertainty": "low-logit-confidence band",
+        "overlapping_foreground_marked_unknown": 0
+      },
+      "source_name": "IMG_4767.JPG",
+      "priority": 1,
+      "status": "preannotated_ai",
+      "revision": 1,
+      "human_verified": false,
+      "training_eligible": false,
+      "oriented_size": [
+        5184,
+        3456
+      ],
+      "imported_mask_sha256": "0dd1f827bb87fa19c019373c07cfb7d4bf359ed6cecefafa67fbcadb253915a6",
+      "model_sha256": "7402e0d864fa82708a20fbd15bc84245c2f26dff0eb43a4b5b93452deb34be69"
+    },
+    {
+      "case_id": "a1762fe2d5fb27a5ceee",
+      "object_id": "f76343b023d7d58bc7dd947528d15244",
+      "name": "Grosse prise rouge à droite",
+      "category": "climbing_hold",
+      "source_sha256": "c22d74b151e0d74afcf05b43f1098fb963192e2c60283ad18f9fa07ef46f6b9b",
+      "mask_sha256": "a877555e05aaf3d0b7c6c4c68ec3cfa2f8fb842fe96316866d7df0b1e42e03b6",
+      "foreground_pixels": 809565,
+      "unknown_pixels": 18907,
+      "anchor": [
+        0.8611111111111112,
+        0.24508101851851852
+      ],
+      "preparation": {
+        "kind": "locally_prompted_sam2",
+        "source_box_preview": [
+          657,
+          32,
+          899,
+          288
+        ],
+        "native_crop": [
+          3607,
+          7,
+          5184,
+          1837
+        ],
+        "positive_preview": [
+          [
+            775,
+            147
+          ],
+          [
+            734,
+            221
+          ],
+          [
+            852,
+            108
+          ]
+        ],
+        "negative_preview": [
+          [
+            848,
+            215
+          ],
+          [
+            768,
+            315
+          ],
+          [
+            632,
+            178
+          ]
+        ],
+        "selected_index": 2,
+        "scores": [
+          0.8758153915405273,
+          0.974835216999054,
+          0.9823985695838928
+        ],
+        "signs_matched": 6,
+        "signs_total": 6,
+        "uncertainty": "low-logit-confidence band",
+        "overlapping_foreground_marked_unknown": 0
+      },
+      "source_name": "IMG_4767.JPG",
+      "priority": 1,
+      "status": "preannotated_ai",
+      "revision": 1,
+      "human_verified": false,
+      "training_eligible": false,
+      "oriented_size": [
+        5184,
+        3456
+      ],
+      "imported_mask_sha256": "a877555e05aaf3d0b7c6c4c68ec3cfa2f8fb842fe96316866d7df0b1e42e03b6",
+      "model_sha256": "7402e0d864fa82708a20fbd15bc84245c2f26dff0eb43a4b5b93452deb34be69"
+    },
+    {
+      "case_id": "52a1740b9c5a10df95b4",
+      "object_id": "042c2a97ea19d0b477968e79b232e027",
+      "name": "Personne de gauche",
+      "category": "person",
+      "source_sha256": "9ab917d02e49762abd3084395b047e39ead528ac3103394c13f37aabde6969cd",
+      "mask_sha256": "3407b139de0c5bb7938c7a48678b8736cb16c85fa719aa4e5fc4fb59b309c092",
+      "foreground_pixels": 946281,
+      "unknown_pixels": 41939,
+      "anchor": [
+        0.36226851851851855,
+        0.33998842592592593
+      ],
+      "preparation": {
+        "kind": "locally_prompted_sam2",
+        "source_box_preview": [
+          195,
+          177,
+          374,
+          536
+        ],
+        "native_crop": [
+          875,
+          772,
+          2403,
+          3336
+        ],
+        "positive_preview": [
+          [
+            326,
+            204
+          ],
+          [
+            312,
+            298
+          ],
+          [
+            296,
+            431
+          ],
+          [
+            236,
+            292
+          ]
+        ],
+        "negative_preview": [
+          [
+            395,
+            280
+          ],
+          [
+            388,
+            432
+          ],
+          [
+            225,
+            396
+          ],
+          [
+            371,
+            412
+          ]
+        ],
+        "selected_index": 0,
+        "scores": [
+          0.906061589717865,
+          0.7391713857650757,
+          0.8747448325157166
+        ],
+        "signs_matched": 7,
+        "signs_total": 8,
+        "uncertainty": "low-logit-confidence band",
+        "overlapping_foreground_marked_unknown": 898
+      },
+      "source_name": "IMG_5804.JPG",
+      "priority": 1,
+      "status": "preannotated_ai",
+      "revision": 1,
+      "human_verified": false,
+      "training_eligible": false,
+      "oriented_size": [
+        5184,
+        3456
+      ],
+      "imported_mask_sha256": "3407b139de0c5bb7938c7a48678b8736cb16c85fa719aa4e5fc4fb59b309c092",
+      "model_sha256": "7402e0d864fa82708a20fbd15bc84245c2f26dff0eb43a4b5b93452deb34be69"
+    },
+    {
+      "case_id": "52a1740b9c5a10df95b4",
+      "object_id": "52b255be405276c9c7f8fe31b1e1f417",
+      "name": "Personne du milieu",
+      "category": "person",
+      "source_sha256": "9ab917d02e49762abd3084395b047e39ead528ac3103394c13f37aabde6969cd",
+      "mask_sha256": "668561ef75e3a12a71f4cd44cea32ff427253a9f7674776185ec54286dd10d39",
+      "foreground_pixels": 419499,
+      "unknown_pixels": 15210,
+      "anchor": [
+        0.44560185185185186,
+        0.4201388888888889
+      ],
+      "preparation": {
+        "kind": "locally_prompted_sam2",
+        "source_box_preview": [
+          344,
+          229,
+          449,
+          499
+        ],
+        "native_crop": [
+          1794,
+          1132,
+          2774,
+          3062
+        ],
+        "positive_preview": [
+          [
+            401,
+            252
+          ],
+          [
+            413,
+            327
+          ],
+          [
+            388,
+            421
+          ]
+        ],
+        "negative_preview": [
+          [
+            340,
+            325
+          ],
+          [
+            318,
+            397
+          ],
+          [
+            448,
+            374
+          ],
+          [
+            482,
+            322
+          ]
+        ],
+        "selected_index": 0,
+        "scores": [
+          0.9521422982215881,
+          0.8014704585075378,
+          0.9279302358627319
+        ],
+        "signs_matched": 6,
+        "signs_total": 6,
+        "uncertainty": "low-logit-confidence band",
+        "overlapping_foreground_marked_unknown": 898
+      },
+      "source_name": "IMG_5804.JPG",
+      "priority": 1,
+      "status": "preannotated_ai",
+      "revision": 1,
+      "human_verified": false,
+      "training_eligible": false,
+      "oriented_size": [
+        5184,
+        3456
+      ],
+      "imported_mask_sha256": "668561ef75e3a12a71f4cd44cea32ff427253a9f7674776185ec54286dd10d39",
+      "model_sha256": "7402e0d864fa82708a20fbd15bc84245c2f26dff0eb43a4b5b93452deb34be69"
+    },
+    {
+      "case_id": "52a1740b9c5a10df95b4",
+      "object_id": "3ee27c642d92265f4199babba229bfd5",
+      "name": "Personne de droite",
+      "category": "person",
+      "source_sha256": "9ab917d02e49762abd3084395b047e39ead528ac3103394c13f37aabde6969cd",
+      "mask_sha256": "65bbebab461a0439e016e15f345b4aaa67a41ddd12e3c88fe77e853216785e40",
+      "foreground_pixels": 1057723,
+      "unknown_pixels": 26782,
+      "anchor": [
+        0.6178626543209876,
+        0.29658564814814814
+      ],
+      "preparation": {
+        "kind": "locally_prompted_sam2",
+        "source_box_preview": [
+          486,
+          155,
+          636,
+          553
+        ],
+        "native_crop": [
+          2524,
+          618,
+          3939,
+          3456
+        ],
+        "positive_preview": [
+          [
+            556,
+            178
+          ],
+          [
+            557,
+            305
+          ],
+          [
+            554,
+            451
+          ],
+          [
+            542,
+            526
+          ]
+        ],
+        "negative_preview": [
+          [
+            480,
+            334
+          ],
+          [
+            644,
+            362
+          ],
+          [
+            605,
+            535
+          ]
+        ],
+        "selected_index": 0,
+        "scores": [
+          0.9341244101524353,
+          0.6496134400367737,
+          0.8967118263244629
+        ],
+        "signs_matched": 6,
+        "signs_total": 7,
+        "uncertainty": "low-logit-confidence band",
+        "overlapping_foreground_marked_unknown": 0
+      },
+      "source_name": "IMG_5804.JPG",
+      "priority": 1,
+      "status": "preannotated_ai",
+      "revision": 1,
+      "human_verified": false,
+      "training_eligible": false,
+      "oriented_size": [
+        5184,
+        3456
+      ],
+      "imported_mask_sha256": "65bbebab461a0439e016e15f345b4aaa67a41ddd12e3c88fe77e853216785e40",
+      "model_sha256": "7402e0d864fa82708a20fbd15bc84245c2f26dff0eb43a4b5b93452deb34be69"
+    },
+    {
+      "case_id": "299db73a5c930cb3203a",
+      "object_id": "fa801df1f55cf4958d5c4e7a8898d0ef",
+      "name": "Personne de gauche",
+      "category": "person",
+      "source_sha256": "e022eb3b0cfb5dbc0418d07efc52cbc7f56b55b4300c8cea4ca6fe338a0d497e",
+      "mask_sha256": "6339ab2365ec3feaf15e34fe2e6103cc564ea579376deadcfa466156e670a16e",
+      "foreground_pixels": 751323,
+      "unknown_pixels": 77425,
+      "anchor": [
+        0.44994212962962965,
+        0.36882716049382713
+      ],
+      "preparation": {
+        "kind": "locally_prompted_sam2",
+        "source_box_preview": [
+          204,
+          309,
+          344,
+          722
+        ],
+        "native_crop": [
+          890,
+          1495,
+          2267,
+          4445
+        ],
+        "positive_preview": [
+          [
+            270,
+            332
+          ],
+          [
+            262,
+            420
+          ],
+          [
+            276,
+            590
+          ],
+          [
+            326,
+            695
+          ]
+        ],
+        "negative_preview": [
+          [
+            231,
+            336
+          ],
+          [
+            367,
+            419
+          ],
+          [
+            352,
+            550
+          ],
+          [
+            213,
+            576
+          ]
+        ],
+        "selected_index": 2,
+        "scores": [
+          0.8434590101242065,
+          0.7480239868164062,
+          0.8929552435874939
+        ],
+        "signs_matched": 7,
+        "signs_total": 8,
+        "uncertainty": "low-logit-confidence band",
+        "interior_corrections_preview": [
+          [
+            [
+              232,
+              486
+            ],
+            [
+              252,
+              482
+            ],
+            [
+              278,
+              484
+            ],
+            [
+              302,
+              486
+            ],
+            [
+              305,
+              504
+            ],
+            [
+              300,
+              526
+            ],
+            [
+              306,
+              541
+            ],
+            [
+              245,
+              542
+            ],
+            [
+              238,
+              531
+            ],
+            [
+              235,
+              515
+            ]
+          ],
+          [
+            [
+              238,
+              474
+            ],
+            [
+              264,
+              475
+            ],
+            [
+              289,
+              475
+            ],
+            [
+              288,
+              483
+            ],
+            [
+              259,
+              487
+            ],
+            [
+              239,
+              484
+            ]
+          ],
+          [
+            [
+              266,
+              516
+            ],
+            [
+              277,
+              511
+            ],
+            [
+              292,
+              512
+            ],
+            [
+              302,
+              523
+            ],
+            [
+              297,
+              540
+            ],
+            [
+              278,
+              544
+            ],
+            [
+              267,
+              533
+            ]
+          ]
+        ],
+        "overlapping_foreground_marked_unknown": 0
+      },
+      "source_name": "IMG_6258-Enhanced-NR.jpg",
+      "priority": 1,
+      "status": "preannotated_ai",
+      "revision": 1,
+      "human_verified": false,
+      "training_eligible": false,
+      "oriented_size": [
+        3456,
+        5184
+      ],
+      "imported_mask_sha256": "6339ab2365ec3feaf15e34fe2e6103cc564ea579376deadcfa466156e670a16e",
+      "model_sha256": "7402e0d864fa82708a20fbd15bc84245c2f26dff0eb43a4b5b93452deb34be69"
+    },
+    {
+      "case_id": "299db73a5c930cb3203a",
+      "object_id": "7ea609722d75a014793cd3483ae3eb9d",
+      "name": "Personne de droite",
+      "category": "person",
+      "source_sha256": "e022eb3b0cfb5dbc0418d07efc52cbc7f56b55b4300c8cea4ca6fe338a0d497e",
+      "mask_sha256": "7ca6df2cfb846a7f0db2c935c5fdb61263b88d78c91ae8bb82597cdefc5d5dff",
+      "foreground_pixels": 588280,
+      "unknown_pixels": 72331,
+      "anchor": [
+        0.6649305555555556,
+        0.3543595679012346
+      ],
+      "preparation": {
+        "kind": "locally_prompted_sam2",
+        "source_box_preview": [
+          323,
+          288,
+          438,
+          711
+        ],
+        "native_crop": [
+          1568,
+          1367,
+          2816,
+          4388
+        ],
+        "positive_preview": [
+          [
+            399,
+            319
+          ],
+          [
+            410,
+            397
+          ],
+          [
+            393,
+            527
+          ],
+          [
+            408,
+            648
+          ],
+          [
+            341,
+            501
+          ]
+        ],
+        "negative_preview": [
+          [
+            297,
+            415
+          ],
+          [
+            307,
+            529
+          ],
+          [
+            442,
+            546
+          ],
+          [
+            426,
+            685
+          ]
+        ],
+        "selected_index": 2,
+        "scores": [
+          0.856453001499176,
+          0.7741355299949646,
+          0.8957235813140869
+        ],
+        "signs_matched": 9,
+        "signs_total": 9,
+        "uncertainty": "low-logit-confidence band",
+        "interior_corrections_preview": [
+          [
+            [
+              375,
+              476
+            ],
+            [
+              390,
+              473
+            ],
+            [
+              409,
+              473
+            ],
+            [
+              426,
+              482
+            ],
+            [
+              430,
+              501
+            ],
+            [
+              424,
+              522
+            ],
+            [
+              413,
+              548
+            ],
+            [
+              396,
+              551
+            ],
+            [
+              375,
+              553
+            ],
+            [
+              369,
+              530
+            ],
+            [
+              365,
+              505
+            ]
+          ],
+          [
+            [
+              375,
+              453
+            ],
+            [
+              397,
+              448
+            ],
+            [
+              428,
+              456
+            ],
+            [
+              426,
+              467
+            ],
+            [
+              393,
+              478
+            ],
+            [
+              373,
+              475
+            ]
+          ]
+        ],
+        "overlapping_foreground_marked_unknown": 0
+      },
+      "source_name": "IMG_6258-Enhanced-NR.jpg",
+      "priority": 1,
+      "status": "preannotated_ai",
+      "revision": 1,
+      "human_verified": false,
+      "training_eligible": false,
+      "oriented_size": [
+        3456,
+        5184
+      ],
+      "imported_mask_sha256": "7ca6df2cfb846a7f0db2c935c5fdb61263b88d78c91ae8bb82597cdefc5d5dff",
+      "model_sha256": "7402e0d864fa82708a20fbd15bc84245c2f26dff0eb43a4b5b93452deb34be69"
+    },
+    {
+      "case_id": "299db73a5c930cb3203a",
+      "object_id": "cf4232fdeb756cfc57a052538320695f",
+      "name": "Prise rose en coupelle",
+      "category": "climbing_hold",
+      "source_sha256": "e022eb3b0cfb5dbc0418d07efc52cbc7f56b55b4300c8cea4ca6fe338a0d497e",
+      "mask_sha256": "2e52b46542271cfb2b971d52d15a4493e3da61fe6cedfb2e4167605c7ee40705",
+      "foreground_pixels": 235626,
+      "unknown_pixels": 3707,
+      "anchor": [
+        0.42679398148148145,
+        0.23109567901234568
+      ],
+      "preparation": {
+        "kind": "locally_prompted_sam2",
+        "source_box_preview": [
+          198,
+          157,
+          306,
+          270
+        ],
+        "native_crop": [
+          1062,
+          826,
+          1842,
+          1634
+        ],
+        "positive_preview": [
+          [
+            256,
+            208
+          ],
+          [
+            217,
+            240
+          ],
+          [
+            273,
+            252
+          ]
+        ],
+        "negative_preview": [
+          [
+            278,
+            278
+          ],
+          [
+            323,
+            211
+          ],
+          [
+            183,
+            219
+          ]
+        ],
+        "selected_index": 2,
+        "scores": [
+          0.96515953540802,
+          0.943428099155426,
+          0.9745307564735413
+        ],
+        "signs_matched": 4,
+        "signs_total": 4,
+        "uncertainty": "low-logit-confidence band",
+        "overlapping_foreground_marked_unknown": 0
+      },
+      "source_name": "IMG_6258-Enhanced-NR.jpg",
+      "priority": 1,
+      "status": "preannotated_ai",
+      "revision": 1,
+      "human_verified": false,
+      "training_eligible": false,
+      "oriented_size": [
+        3456,
+        5184
+      ],
+      "imported_mask_sha256": "2e52b46542271cfb2b971d52d15a4493e3da61fe6cedfb2e4167605c7ee40705",
+      "model_sha256": "7402e0d864fa82708a20fbd15bc84245c2f26dff0eb43a4b5b93452deb34be69"
+    },
+    {
+      "case_id": "9b3ced4d5262ef66be10",
+      "object_id": "8da59b10f300ca94bd4d131a3c9d1c01",
+      "name": "Arbre élancé à droite",
+      "category": "tree",
+      "source_sha256": "131839fc2b28e7f805a65c48494d708134984d17d427d7400012a7f1d1886817",
+      "mask_sha256": "deb364b72c5dccaa85d3ec707b4964fc3d341d4e9f3f746df0984d096d520541",
+      "foreground_pixels": 2336128,
+      "unknown_pixels": 110558,
+      "anchor": [
+        0.7711206896551724,
+        0.1084051724137931
+      ],
+      "preparation": {
+        "kind": "locally_prompted_sam2",
+        "source_box_preview": [
+          580,
+          16,
+          805,
+          435
+        ],
+        "native_crop": [
+          4096,
+          0,
+          6615,
+          3754
+        ],
+        "positive_preview": [
+          [
+            694,
+            65
+          ],
+          [
+            695,
+            198
+          ],
+          [
+            722,
+            303
+          ],
+          [
+            739,
+            377
+          ]
+        ],
+        "negative_preview": [
+          [
+            491,
+            201
+          ],
+          [
+            816,
+            102
+          ],
+          [
+            618,
+            102
+          ],
+          [
+            690,
+            401
+          ],
+          [
+            768,
+            398
+          ]
+        ],
+        "selected_index": 2,
+        "scores": [
+          0.9316974878311157,
+          0.907407820224762,
+          0.9484237432479858
+        ],
+        "signs_matched": 8,
+        "signs_total": 8,
+        "uncertainty": "low-logit-confidence band",
+        "overlapping_foreground_marked_unknown": 0
+      },
+      "source_name": "6V1A8931-2.jpg",
+      "priority": 1,
+      "status": "preannotated_ai",
+      "revision": 1,
+      "human_verified": false,
+      "training_eligible": false,
+      "oriented_size": [
+        6960,
+        4640
+      ],
+      "imported_mask_sha256": "deb364b72c5dccaa85d3ec707b4964fc3d341d4e9f3f746df0984d096d520541",
+      "model_sha256": "7402e0d864fa82708a20fbd15bc84245c2f26dff0eb43a4b5b93452deb34be69"
+    },
+    {
+      "case_id": "9b3ced4d5262ef66be10",
+      "object_id": "2204123c7e840a300c7f092f1c746739",
+      "name": "Pan de toit au premier plan",
+      "category": "building",
+      "source_sha256": "131839fc2b28e7f805a65c48494d708134984d17d427d7400012a7f1d1886817",
+      "mask_sha256": "9363a8d76f5cfa956e23a0d6f6b6f94a9fd44f3d9d2cb5958569c61639f54fff",
+      "foreground_pixels": 2770087,
+      "unknown_pixels": 47199,
+      "anchor": [
+        0.7288793103448276,
+        0.8689655172413793
+      ],
+      "preparation": {
+        "kind": "visually traced surface",
+        "vertices": [
+          [
+            580,
+            599
+          ],
+          [
+            606,
+            568
+          ],
+          [
+            632,
+            541
+          ],
+          [
+            661,
+            514
+          ],
+          [
+            695,
+            485
+          ],
+          [
+            727,
+            457
+          ],
+          [
+            760,
+            429
+          ],
+          [
+            789,
+            408
+          ],
+          [
+            822,
+            384
+          ],
+          [
+            849,
+            367
+          ],
+          [
+            873,
+            351
+          ],
+          [
+            899,
+            341
+          ],
+          [
+            899,
+            599
+          ]
+        ],
+        "holes": [],
+        "overlapping_foreground_marked_unknown": 0
+      },
+      "source_name": "6V1A8931-2.jpg",
+      "priority": 1,
+      "status": "preannotated_ai",
+      "revision": 1,
+      "human_verified": false,
+      "training_eligible": false,
+      "oriented_size": [
+        6960,
+        4640
+      ],
+      "imported_mask_sha256": "9363a8d76f5cfa956e23a0d6f6b6f94a9fd44f3d9d2cb5958569c61639f54fff",
+      "model_sha256": null
+    },
+    {
+      "case_id": "f39578514778d27eeb79",
+      "object_id": "79bac88b758f6b1edc1c881fcfcfbebf",
+      "name": "Canopée visible autour du ciel",
+      "category": "tree",
+      "source_sha256": "4d4dd485068d5bb69a7f05bd294cea7533623815fd5932da9856e79f0484ca3c",
+      "mask_sha256": "fff013d76882599ae45c5f3cddb8d152d28ccbfdcd331562a7537217ac7b8c33",
+      "foreground_pixels": 23346242,
+      "unknown_pixels": 3871587,
+      "anchor": [
+        0.12004310344827586,
+        0.5600574712643678
+      ],
+      "preparation": {
+        "kind": "native chromatic separation of visible canopy and sky",
+        "sky_differences": [
+          6,
+          14,
+          64
+        ],
+        "tree_conditions": [
+          2,
+          19,
+          29,
+          40
+        ],
+        "overlapping_foreground_marked_unknown": 0
+      },
+      "source_name": "6V1A0277.jpg",
+      "priority": 1,
+      "status": "preannotated_ai",
+      "revision": 1,
+      "human_verified": false,
+      "training_eligible": false,
+      "oriented_size": [
+        4640,
+        6960
+      ],
+      "imported_mask_sha256": "fff013d76882599ae45c5f3cddb8d152d28ccbfdcd331562a7537217ac7b8c33",
+      "model_sha256": null
+    },
+    {
+      "case_id": "905fcc4df7cc11140171",
+      "object_id": "03d2174ddb3e67d5b89bc5cbe7490fa4",
+      "name": "Grimpeur sous le surplomb",
+      "category": "person",
+      "source_sha256": "df851391d66a2cf8a2543e2ff1a62cffdd7175207b8b66f748631b4f7f63626e",
+      "mask_sha256": "a83bd62cc65e04e22d5477fe7b57fa28a09e53a9b47d97bf6cb80b0457a21343",
+      "foreground_pixels": 209217,
+      "unknown_pixels": 34951,
+      "anchor": [
+        0.4521484375,
+        0.29523809523809524
+      ],
+      "preparation": {
+        "kind": "locally_prompted_sam2",
+        "source_box_preview": [
+          264,
+          153,
+          651,
+          478
+        ],
+        "native_crop": [
+          495,
+          242,
+          1588,
+          1194
+        ],
+        "positive_preview": [
+          [
+            407,
+            177
+          ],
+          [
+            455,
+            259
+          ],
+          [
+            378,
+            286
+          ],
+          [
+            442,
+            393
+          ],
+          [
+            336,
+            219
+          ],
+          [
+            579,
+            301
+          ]
+        ],
+        "negative_preview": [
+          [
+            411,
+            126
+          ],
+          [
+            336,
+            395
+          ],
+          [
+            625,
+            441
+          ],
+          [
+            458,
+            511
+          ]
+        ],
+        "selected_index": 2,
+        "scores": [
+          0.7168950438499451,
+          0.7855574488639832,
+          0.8025911450386047
+        ],
+        "signs_matched": 10,
+        "signs_total": 10,
+        "uncertainty": "low-logit-confidence band",
+        "interior_corrections_preview": [
+          [
+            [
+              276,
+              267
+            ],
+            [
+              290,
+              255
+            ],
+            [
+              313,
+              251
+            ],
+            [
+              327,
+              257
+            ],
+            [
+              327,
+              279
+            ],
+            [
+              333,
+              305
+            ],
+            [
+              319,
+              316
+            ],
+            [
+              301,
+              305
+            ],
+            [
+              285,
+              291
+            ]
+          ],
+          [
+            [
+              510,
+              297
+            ],
+            [
+              529,
+              281
+            ],
+            [
+              556,
+              282
+            ],
+            [
+              581,
+              284
+            ],
+            [
+              617,
+              282
+            ],
+            [
+              630,
+              281
+            ],
+            [
+              618,
+              300
+            ],
+            [
+              606,
+              323
+            ],
+            [
+              594,
+              334
+            ],
+            [
+              565,
+              350
+            ],
+            [
+              541,
+              364
+            ],
+            [
+              521,
+              362
+            ],
+            [
+              510,
+              340
+            ]
+          ]
+        ],
+        "overlapping_foreground_marked_unknown": 0
+      },
+      "source_name": "_MG_7862_DxO.jpg",
+      "priority": 1,
+      "status": "preannotated_ai",
+      "revision": 1,
+      "human_verified": false,
+      "training_eligible": false,
+      "oriented_size": [
+        2048,
+        1365
+      ],
+      "imported_mask_sha256": "a83bd62cc65e04e22d5477fe7b57fa28a09e53a9b47d97bf6cb80b0457a21343",
+      "model_sha256": "7402e0d864fa82708a20fbd15bc84245c2f26dff0eb43a4b5b93452deb34be69"
+    },
+    {
+      "case_id": "905fcc4df7cc11140171",
+      "object_id": "6ac06f805efa8a1198212deeb2886f19",
+      "name": "Dalle du surplomb",
+      "category": "rock",
+      "source_sha256": "df851391d66a2cf8a2543e2ff1a62cffdd7175207b8b66f748631b4f7f63626e",
+      "mask_sha256": "e45bdcdedc59b316cc9f1c702604e2e8e2ac1b2f304e873eaa346476d16568ed",
+      "foreground_pixels": 987390,
+      "unknown_pixels": 11524,
+      "anchor": [
+        0.54345703125,
+        0.4014652014652015
+      ],
+      "preparation": {
+        "kind": "visually traced surface",
+        "vertices": [
+          [
+            0,
+            0
+          ],
+          [
+            899,
+            0
+          ],
+          [
+            899,
+            250
+          ],
+          [
+            876,
+            259
+          ],
+          [
+            848,
+            267
+          ],
+          [
+            819,
+            270
+          ],
+          [
+            799,
+            278
+          ],
+          [
+            758,
+            278
+          ],
+          [
+            723,
+            281
+          ],
+          [
+            703,
+            276
+          ],
+          [
+            677,
+            278
+          ],
+          [
+            649,
+            276
+          ],
+          [
+            615,
+            274
+          ],
+          [
+            592,
+            271
+          ],
+          [
+            569,
+            264
+          ],
+          [
+            546,
+            260
+          ],
+          [
+            515,
+            258
+          ],
+          [
+            489,
+            242
+          ],
+          [
+            469,
+            229
+          ],
+          [
+            443,
+            225
+          ],
+          [
+            417,
+            217
+          ],
+          [
+            390,
+            207
+          ],
+          [
+            361,
+            197
+          ],
+          [
+            339,
+            190
+          ],
+          [
+            313,
+            190
+          ],
+          [
+            289,
+            187
+          ],
+          [
+            258,
+            182
+          ],
+          [
+            235,
+            177
+          ],
+          [
+            206,
+            163
+          ],
+          [
+            182,
+            156
+          ],
+          [
+            156,
+            142
+          ],
+          [
+            126,
+            140
+          ],
+          [
+            102,
+            130
+          ],
+          [
+            78,
+            123
+          ],
+          [
+            52,
+            110
+          ],
+          [
+            27,
+            103
+          ],
+          [
+            0,
+            96
+          ]
+        ],
+        "holes": [],
+        "overlapping_foreground_marked_unknown": 0
+      },
+      "source_name": "_MG_7862_DxO.jpg",
+      "priority": 1,
+      "status": "preannotated_ai",
+      "revision": 1,
+      "human_verified": false,
+      "training_eligible": false,
+      "oriented_size": [
+        2048,
+        1365
+      ],
+      "imported_mask_sha256": "e45bdcdedc59b316cc9f1c702604e2e8e2ac1b2f304e873eaa346476d16568ed",
+      "model_sha256": null
+    },
+    {
+      "case_id": "35ca7287d460c71baf65",
+      "object_id": "6e8e0310696a6d181dc295486cd55bd6",
+      "name": "Mer et écume",
+      "category": "sea",
+      "source_sha256": "9486e83c78acdd2919baad409f9a19db9e2b03d60597b604fdd10df97e211844",
+      "mask_sha256": "9733004de9a69d64c6aaa922a2d025379e871317c72b0a9565e6b208642fa491",
+      "foreground_pixels": 6690772,
+      "unknown_pixels": 178317,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "preparation": {
+        "kind": "visually traced surface",
+        "vertices": [
+          [
+            0,
+            113
+          ],
+          [
+            16,
+            111
+          ],
+          [
+            39,
+            102
+          ],
+          [
+            63,
+            95
+          ],
+          [
+            87,
+            102
+          ],
+          [
+            116,
+            109
+          ],
+          [
+            139,
+            123
+          ],
+          [
+            164,
+            129
+          ],
+          [
+            181,
+            128
+          ],
+          [
+            200,
+            134
+          ],
+          [
+            232,
+            143
+          ],
+          [
+            247,
+            145
+          ],
+          [
+            269,
+            148
+          ],
+          [
+            294,
+            153
+          ],
+          [
+            319,
+            151
+          ],
+          [
+            345,
+            154
+          ],
+          [
+            367,
+            150
+          ],
+          [
+            393,
+            159
+          ],
+          [
+            424,
+            157
+          ],
+          [
+            448,
+            165
+          ],
+          [
+            473,
+            159
+          ],
+          [
+            498,
+            163
+          ],
+          [
+            522,
+            174
+          ],
+          [
+            549,
+            182
+          ],
+          [
+            575,
+            196
+          ],
+          [
+            609,
+            199
+          ],
+          [
+            640,
+            196
+          ],
+          [
+            676,
+            193
+          ],
+          [
+            701,
+            199
+          ],
+          [
+            725,
+            197
+          ],
+          [
+            749,
+            199
+          ],
+          [
+            774,
+            205
+          ],
+          [
+            803,
+            202
+          ],
+          [
+            793,
+            223
+          ],
+          [
+            776,
+            242
+          ],
+          [
+            769,
+            262
+          ],
+          [
+            750,
+            269
+          ],
+          [
+            728,
+            265
+          ],
+          [
+            710,
+            268
+          ],
+          [
+            693,
+            291
+          ],
+          [
+            679,
+            324
+          ],
+          [
+            659,
+            352
+          ],
+          [
+            650,
+            377
+          ],
+          [
+            648,
+            404
+          ],
+          [
+            648,
+            452
+          ],
+          [
+            617,
+            455
+          ],
+          [
+            581,
+            452
+          ],
+          [
+            540,
+            451
+          ],
+          [
+            506,
+            448
+          ],
+          [
+            471,
+            450
+          ],
+          [
+            437,
+            447
+          ],
+          [
+            406,
+            448
+          ],
+          [
+            375,
+            448
+          ],
+          [
+            343,
+            446
+          ],
+          [
+            315,
+            438
+          ],
+          [
+            291,
+            437
+          ],
+          [
+            252,
+            440
+          ],
+          [
+            218,
+            443
+          ],
+          [
+            181,
+            440
+          ],
+          [
+            154,
+            442
+          ],
+          [
+            127,
+            444
+          ],
+          [
+            103,
+            437
+          ],
+          [
+            69,
+            435
+          ],
+          [
+            44,
+            430
+          ],
+          [
+            0,
+            431
+          ]
+        ],
+        "holes": [],
+        "overlapping_foreground_marked_unknown": 7239
+      },
+      "source_name": "IMG_5466.JPG",
+      "priority": 2,
+      "status": "preannotated_ai",
+      "revision": 1,
+      "human_verified": false,
+      "training_eligible": false,
+      "oriented_size": [
+        5184,
+        3456
+      ],
+      "imported_mask_sha256": "9733004de9a69d64c6aaa922a2d025379e871317c72b0a9565e6b208642fa491",
+      "model_sha256": null
+    },
+    {
+      "case_id": "35ca7287d460c71baf65",
+      "object_id": "e32ca389d20c1180c69a02ca76331e21",
+      "name": "Paroi rocheuse à droite",
+      "category": "rock",
+      "source_sha256": "9486e83c78acdd2919baad409f9a19db9e2b03d60597b604fdd10df97e211844",
+      "mask_sha256": "88f4a223983ce75b8932ce221013014292a419baa783ea6d7fb2b8e334b9ad60",
+      "foreground_pixels": 2335095,
+      "unknown_pixels": 62051,
+      "anchor": [
+        0.7334104938271605,
+        0.5876736111111112
+      ],
+      "preparation": {
+        "kind": "visually traced surface",
+        "vertices": [
+          [
+            866,
+            0
+          ],
+          [
+            899,
+            0
+          ],
+          [
+            899,
+            506
+          ],
+          [
+            877,
+            503
+          ],
+          [
+            842,
+            499
+          ],
+          [
+            807,
+            495
+          ],
+          [
+            783,
+            481
+          ],
+          [
+            756,
+            474
+          ],
+          [
+            737,
+            459
+          ],
+          [
+            699,
+            454
+          ],
+          [
+            651,
+            453
+          ],
+          [
+            648,
+            411
+          ],
+          [
+            652,
+            378
+          ],
+          [
+            659,
+            350
+          ],
+          [
+            674,
+            326
+          ],
+          [
+            686,
+            300
+          ],
+          [
+            700,
+            274
+          ],
+          [
+            713,
+            264
+          ],
+          [
+            733,
+            267
+          ],
+          [
+            751,
+            270
+          ],
+          [
+            767,
+            254
+          ],
+          [
+            778,
+            231
+          ],
+          [
+            796,
+            210
+          ],
+          [
+            808,
+            178
+          ],
+          [
+            819,
+            149
+          ],
+          [
+            828,
+            108
+          ],
+          [
+            842,
+            67
+          ],
+          [
+            853,
+            32
+          ]
+        ],
+        "holes": [],
+        "overlapping_foreground_marked_unknown": 7239
+      },
+      "source_name": "IMG_5466.JPG",
+      "priority": 2,
+      "status": "preannotated_ai",
+      "revision": 1,
+      "human_verified": false,
+      "training_eligible": false,
+      "oriented_size": [
+        5184,
+        3456
+      ],
+      "imported_mask_sha256": "88f4a223983ce75b8932ce221013014292a419baa783ea6d7fb2b8e334b9ad60",
+      "model_sha256": null
+    },
+    {
+      "case_id": "aa306e6e01ac7eb25d84",
+      "object_id": "0f9f3e8afe58bb1033eb82f7e3bc233a",
+      "name": "Ciel au-dessus des crêtes",
+      "category": "sky",
+      "source_sha256": "d4eb99132bee827dabafef4072ec92a72efbe05e9dbdac81b1fae99feb33f5e6",
+      "mask_sha256": "3077ee7f687caf19e498872aabcf87acc12084074a977ca505e7c01b58bb0c65",
+      "foreground_pixels": 5407813,
+      "unknown_pixels": 29820,
+      "anchor": [
+        0.5,
+        0.03993055555555555
+      ],
+      "preparation": {
+        "kind": "native channel threshold",
+        "red_background": 89,
+        "red_foreground": 121,
+        "overlapping_foreground_marked_unknown": 0
+      },
+      "source_name": "IMG_5949.JPG",
+      "priority": 2,
+      "status": "preannotated_ai",
+      "revision": 1,
+      "human_verified": false,
+      "training_eligible": false,
+      "oriented_size": [
+        5184,
+        3456
+      ],
+      "imported_mask_sha256": "3077ee7f687caf19e498872aabcf87acc12084074a977ca505e7c01b58bb0c65",
+      "model_sha256": null
+    },
+    {
+      "case_id": "aa306e6e01ac7eb25d84",
+      "object_id": "1c287c6ea2a34d59b502f88afaf48fed",
+      "name": "Crête et versant",
+      "category": "rock",
+      "source_sha256": "d4eb99132bee827dabafef4072ec92a72efbe05e9dbdac81b1fae99feb33f5e6",
+      "mask_sha256": "9d03ce4ae4543dfaa32ee0e584a86e8ee25d91332acfb8377e38bcc56a4a8c46",
+      "foreground_pixels": 12478271,
+      "unknown_pixels": 29820,
+      "anchor": [
+        0.5,
+        0.8000578703703703
+      ],
+      "preparation": {
+        "kind": "native channel threshold",
+        "red_background": 89,
+        "red_foreground": 121,
+        "complement": true,
+        "overlapping_foreground_marked_unknown": 0
+      },
+      "source_name": "IMG_5949.JPG",
+      "priority": 2,
+      "status": "preannotated_ai",
+      "revision": 1,
+      "human_verified": false,
+      "training_eligible": false,
+      "oriented_size": [
+        5184,
+        3456
+      ],
+      "imported_mask_sha256": "9d03ce4ae4543dfaa32ee0e584a86e8ee25d91332acfb8377e38bcc56a4a8c46",
+      "model_sha256": null
+    },
+    {
+      "case_id": "0700fed1195fffb2e46b",
+      "object_id": "d76c9ee606d0b5dae2eb8ce801f6456c",
+      "name": "Branche feuillue au premier plan à droite",
+      "category": "vegetation",
+      "source_sha256": "7c59638e7cf59da4178c78660d3f006bbe38d19d6bdd9e3190531e749c778d0e",
+      "mask_sha256": "d79c19b0d5b5c979dfef6e310a7b4535d564bf093d9f1d24cf65373437af8b80",
+      "foreground_pixels": 3033670,
+      "unknown_pixels": 1410052,
+      "anchor": [
+        0.9654706790123457,
+        0.5399305555555556
+      ],
+      "preparation": {
+        "kind": "locally_prompted_sam2",
+        "source_box_preview": [
+          555,
+          0,
+          899,
+          599
+        ],
+        "native_crop": [
+          2783,
+          0,
+          5184,
+          3456
+        ],
+        "positive_preview": [
+          [
+            869,
+            324
+          ],
+          [
+            881,
+            468
+          ],
+          [
+            778,
+            535
+          ],
+          [
+            685,
+            392
+          ],
+          [
+            862,
+            592
+          ]
+        ],
+        "negative_preview": [
+          [
+            537,
+            349
+          ],
+          [
+            515,
+            519
+          ],
+          [
+            689,
+            250
+          ],
+          [
+            785,
+            450
+          ]
+        ],
+        "selected_index": 0,
+        "scores": [
+          0.655258059501648,
+          0.20065702497959137,
+          0.6495465636253357
+        ],
+        "signs_matched": 8,
+        "signs_total": 9,
+        "uncertainty": "low-logit-confidence band",
+        "overlapping_foreground_marked_unknown": 0
+      },
+      "source_name": "IMG_8509.jpg",
+      "priority": 2,
+      "status": "preannotated_ai",
+      "revision": 1,
+      "human_verified": false,
+      "training_eligible": false,
+      "oriented_size": [
+        5184,
+        3456
+      ],
+      "imported_mask_sha256": "d79c19b0d5b5c979dfef6e310a7b4535d564bf093d9f1d24cf65373437af8b80",
+      "model_sha256": "7402e0d864fa82708a20fbd15bc84245c2f26dff0eb43a4b5b93452deb34be69"
+    },
+    {
+      "case_id": "b5d70d2513db5a7aa734",
+      "object_id": "4b4c7fefabb57527e544fefc4917162f",
+      "name": "Personne debout",
+      "category": "person",
+      "source_sha256": "cd7018d5691d1266f4984fb70731ec9cf70151bd84bf07573204deb19ac64b94",
+      "mask_sha256": "aad705b1d591aae52811c89efca9a39635ff4f128cf3ad33f8a6d266775ec741",
+      "foreground_pixels": 1028082,
+      "unknown_pixels": 41584,
+      "anchor": [
+        0.6033950617283951,
+        0.23842592592592593
+      ],
+      "preparation": {
+        "kind": "locally_prompted_sam2",
+        "source_box_preview": [
+          448,
+          92,
+          642,
+          500
+        ],
+        "native_crop": [
+          2298,
+          248,
+          3981,
+          3163
+        ],
+        "positive_preview": [
+          [
+            543,
+            143
+          ],
+          [
+            525,
+            225
+          ],
+          [
+            529,
+            370
+          ],
+          [
+            511,
+            449
+          ],
+          [
+            623,
+            260
+          ]
+        ],
+        "negative_preview": [
+          [
+            640,
+            393
+          ],
+          [
+            633,
+            480
+          ],
+          [
+            698,
+            276
+          ],
+          [
+            462,
+            370
+          ]
+        ],
+        "selected_index": 0,
+        "scores": [
+          0.8991174101829529,
+          0.6099998354911804,
+          0.8681631088256836
+        ],
+        "signs_matched": 7,
+        "signs_total": 8,
+        "uncertainty": "low-logit-confidence band",
+        "overlapping_foreground_marked_unknown": 0
+      },
+      "source_name": "IMG_8569.jpg",
+      "priority": 2,
+      "status": "preannotated_ai",
+      "revision": 1,
+      "human_verified": false,
+      "training_eligible": false,
+      "oriented_size": [
+        5184,
+        3456
+      ],
+      "imported_mask_sha256": "aad705b1d591aae52811c89efca9a39635ff4f128cf3ad33f8a6d266775ec741",
+      "model_sha256": "7402e0d864fa82708a20fbd15bc84245c2f26dff0eb43a4b5b93452deb34be69"
+    },
+    {
+      "case_id": "b5d70d2513db5a7aa734",
+      "object_id": "7449b1782b8a55e201a2831cf5d5be3f",
+      "name": "Chien au premier plan",
+      "category": "dog",
+      "source_sha256": "cd7018d5691d1266f4984fb70731ec9cf70151bd84bf07573204deb19ac64b94",
+      "mask_sha256": "0ffe31bd70fc8fa91065986f3c38bac317b807f0dc1ba6d4f5a03eeaee2ebb38",
+      "foreground_pixels": 373528,
+      "unknown_pixels": 27476,
+      "anchor": [
+        0.7145061728395061,
+        0.7983217592592593
+      ],
+      "preparation": {
+        "kind": "locally_prompted_sam2",
+        "source_box_preview": [
+          550,
+          338,
+          696,
+          598
+        ],
+        "native_crop": [
+          2988,
+          1767,
+          4190,
+          3456
+        ],
+        "positive_preview": [
+          [
+            643,
+            479
+          ],
+          [
+            606,
+            450
+          ],
+          [
+            618,
+            545
+          ],
+          [
+            571,
+            393
+          ]
+        ],
+        "negative_preview": [
+          [
+            537,
+            413
+          ],
+          [
+            480,
+            472
+          ],
+          [
+            692,
+            398
+          ],
+          [
+            664,
+            572
+          ]
+        ],
+        "selected_index": 2,
+        "scores": [
+          0.8814097046852112,
+          0.7799974083900452,
+          0.9041948318481445
+        ],
+        "signs_matched": 6,
+        "signs_total": 7,
+        "uncertainty": "low-logit-confidence band",
+        "overlapping_foreground_marked_unknown": 0
+      },
+      "source_name": "IMG_8569.jpg",
+      "priority": 2,
+      "status": "preannotated_ai",
+      "revision": 1,
+      "human_verified": false,
+      "training_eligible": false,
+      "oriented_size": [
+        5184,
+        3456
+      ],
+      "imported_mask_sha256": "0ffe31bd70fc8fa91065986f3c38bac317b807f0dc1ba6d4f5a03eeaee2ebb38",
+      "model_sha256": "7402e0d864fa82708a20fbd15bc84245c2f26dff0eb43a4b5b93452deb34be69"
+    },
+    {
+      "case_id": "b3349f0a6b219c5f5956",
+      "object_id": "b85b4755f71ea25a5569e53ab557c9d1",
+      "name": "Petit détail arrondi au centre",
+      "category": "other",
+      "source_sha256": "3d4bafaa2bdb66d7b14ab938d0b53ba9855dddd64211197930c41b5cb8857958",
+      "mask_sha256": "9df51fd551ffc645f4106995af33eb55925c41cff9d62d28659776e38f804e85",
+      "foreground_pixels": 151416,
+      "unknown_pixels": 55533,
+      "anchor": [
+        0.5017361111111112,
+        0.5399305555555556
+      ],
+      "preparation": {
+        "kind": "locally_prompted_sam2",
+        "source_box_preview": [
+          238,
+          445,
+          359,
+          532
+        ],
+        "native_crop": [
+          1287,
+          2479,
+          2153,
+          3149
+        ],
+        "positive_preview": [
+          [
+            301,
+            486
+          ],
+          [
+            299,
+            503
+          ],
+          [
+            284,
+            478
+          ]
+        ],
+        "negative_preview": [
+          [
+            260,
+            532
+          ],
+          [
+            335,
+            534
+          ],
+          [
+            287,
+            417
+          ]
+        ],
+        "selected_index": 0,
+        "scores": [
+          0.8551671504974365,
+          0.7089874148368835,
+          0.8062705397605896
+        ],
+        "signs_matched": 5,
+        "signs_total": 5,
+        "uncertainty": "low-logit-confidence band",
+        "overlapping_foreground_marked_unknown": 0
+      },
+      "source_name": "IMG_8677.jpg",
+      "priority": 2,
+      "status": "preannotated_ai",
+      "revision": 1,
+      "human_verified": false,
+      "training_eligible": false,
+      "oriented_size": [
+        3456,
+        5184
+      ],
+      "imported_mask_sha256": "9df51fd551ffc645f4106995af33eb55925c41cff9d62d28659776e38f804e85",
+      "model_sha256": "7402e0d864fa82708a20fbd15bc84245c2f26dff0eb43a4b5b93452deb34be69"
+    },
+    {
+      "case_id": "b52f5a70346dd8ccf465",
+      "object_id": "932ac6c3aa3ab969eff6735794cb9420",
+      "name": "Eau visible entre les berges",
+      "category": "water",
+      "source_sha256": "5fdb23d68d61c0bba5c324a6094028d406880eae3db4b211448de7dd85ed67b9",
+      "mask_sha256": "a90ca1d7d635f19bd24c4a7349cc214b8e67984c48fb1671cfe18a3681eae1bb",
+      "foreground_pixels": 4554747,
+      "unknown_pixels": 151212,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "preparation": {
+        "kind": "visually traced surface",
+        "vertices": [
+          [
+            0,
+            444
+          ],
+          [
+            39,
+            442
+          ],
+          [
+            70,
+            448
+          ],
+          [
+            95,
+            427
+          ],
+          [
+            101,
+            417
+          ],
+          [
+            148,
+            414
+          ],
+          [
+            192,
+            419
+          ],
+          [
+            234,
+            419
+          ],
+          [
+            276,
+            420
+          ],
+          [
+            330,
+            418
+          ],
+          [
+            366,
+            422
+          ],
+          [
+            404,
+            428
+          ],
+          [
+            455,
+            426
+          ],
+          [
+            505,
+            427
+          ],
+          [
+            550,
+            428
+          ],
+          [
+            599,
+            431
+          ],
+          [
+            599,
+            604
+          ],
+          [
+            559,
+            607
+          ],
+          [
+            521,
+            615
+          ],
+          [
+            495,
+            612
+          ],
+          [
+            465,
+            604
+          ],
+          [
+            449,
+            621
+          ],
+          [
+            430,
+            639
+          ],
+          [
+            397,
+            646
+          ],
+          [
+            371,
+            653
+          ],
+          [
+            334,
+            636
+          ],
+          [
+            310,
+            607
+          ],
+          [
+            286,
+            600
+          ],
+          [
+            271,
+            619
+          ],
+          [
+            257,
+            673
+          ],
+          [
+            231,
+            686
+          ],
+          [
+            194,
+            703
+          ],
+          [
+            170,
+            704
+          ],
+          [
+            147,
+            688
+          ],
+          [
+            120,
+            684
+          ],
+          [
+            100,
+            699
+          ],
+          [
+            74,
+            728
+          ],
+          [
+            52,
+            744
+          ],
+          [
+            26,
+            751
+          ],
+          [
+            0,
+            757
+          ]
+        ],
+        "holes": [
+          [
+            [
+              230,
+              463
+            ],
+            [
+              234,
+              454
+            ],
+            [
+              244,
+              448
+            ],
+            [
+              253,
+              450
+            ],
+            [
+              266,
+              458
+            ],
+            [
+              282,
+              458
+            ],
+            [
+              287,
+              463
+            ]
+          ],
+          [
+            [
+              409,
+              465
+            ],
+            [
+              412,
+              456
+            ],
+            [
+              419,
+              446
+            ],
+            [
+              430,
+              451
+            ],
+            [
+              441,
+              455
+            ],
+            [
+              447,
+              440
+            ],
+            [
+              453,
+              436
+            ],
+            [
+              456,
+              443
+            ],
+            [
+              452,
+              465
+            ]
+          ]
+        ],
+        "overlapping_foreground_marked_unknown": 0
+      },
+      "source_name": "IMG_8709.jpg",
+      "priority": 2,
+      "status": "preannotated_ai",
+      "revision": 1,
+      "human_verified": false,
+      "training_eligible": false,
+      "oriented_size": [
+        3456,
+        5184
+      ],
+      "imported_mask_sha256": "a90ca1d7d635f19bd24c4a7349cc214b8e67984c48fb1671cfe18a3681eae1bb",
+      "model_sha256": null
+    }
+  ]
+}

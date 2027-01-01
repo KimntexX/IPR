@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-11-17T17:48:43.996358+00:00",
+  "origin": "User visual feedback following full mask audit",
+  "user_feedback": {
+    "small_climbing_holds": "Really defective",
+    "outdoor_regions_people_animals": "Rather good detection on the examined examples"
+  },
+  "screenshot": {
+    "scene": "6V1A9425",
+    "object_name": "Prise 11",
+    "baseline_audit_id": 74,
+    "displayed_mask": "Initial mask retained and explicitly flagged needs_refinement; outside the 11 targeted revisions"
+  },
+  "validation_scope": "Qualitative category-level feedback; no claim that all objects or boundaries were reviewed",
+  "per_object_human_verified_state_changed": false,
+  "training_started": false,
+  "decision": "Keep defective small-hold masks outside references; prioritize local crops/tighter prompts and user-reviewed contours. Do not infer global SAM accuracy or generalize favorable feedback to unchecked objects."
+}

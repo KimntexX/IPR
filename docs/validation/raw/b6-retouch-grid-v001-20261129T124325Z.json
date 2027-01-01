@@ -1,0 +1,273 @@
+{
+  "schema_version": 1,
+  "data_version": 1,
+  "campaign_id": "b6-retouch-grid-v001-20261129T124325Z",
+  "measured_at_utc": "2026-11-29T12:42:31Z",
+  "production_commit": "5befd7b28d3e52930107e42d9972f1012fc9ca75",
+  "production_tag": "v0.9.153-beta",
+  "analyzer": "tests/editor_object_selection_test.cpp",
+  "analyzer_version": 1,
+  "protocol": "B6 synthetic retouch grid through ImageEditor offscreen",
+  "protocol_version": 1,
+  "model_id": "sam21-tiny-ipr-2718-step8192",
+  "model_sha256": {
+    "encoder": "26fb3eb4065549cc0021e5294bb32c87145ee8ab80ee8975db695159d1278973",
+    "decoder": "d5bb02911ec748871774e02f9e2f364766a757c37cb47ee1312e304817a500b9"
+  },
+  "source_evidence": "b6-beta-click-v002-20261128T122944Z.json",
+  "retouch_margin_fraction": 0.003,
+  "rotation_test_degrees": 15,
+  "platform": "Windows x64 / MSVC Release",
+  "calibration": "Qt offscreen; synthetic PNG; manual control is one fixed brush stamp",
+  "ctest": {
+    "status": "passed",
+    "test_count": 9,
+    "parity_fixture_cases_per_provider": 4,
+    "providers": [
+      "CPU",
+      "DirectML"
+    ]
+  },
+  "results": [
+    {
+      "assisted": {
+        "changedInsideTruth": 81,
+        "changedOutsideTruth": 17
+      },
+      "cancelUnchanged": true,
+      "case": "dust",
+      "export": {
+        "changedInsideTruth": 81,
+        "changedOutsideTruth": 17
+      },
+      "exportVsPreview": {
+        "changedInsideTruth": 0,
+        "changedOutsideTruth": 0
+      },
+      "kind": "heal",
+      "manual": {
+        "changedInsideTruth": 81,
+        "changedOutsideTruth": 150
+      },
+      "maskIou": 0.8352941176470589,
+      "missingAssetReported": true,
+      "missingAssetUnchanged": true,
+      "previewRecipeUntouched": true,
+      "reopenIdentical": true,
+      "rotatedAssetUnchanged": true,
+      "rotationUndoIdentical": true,
+      "status": "rendered",
+      "brushNormalized": 0.021,
+      "clicks": [
+        [
+          0.47890625,
+          0.4856770833333333,
+          1
+        ]
+      ],
+      "assistedHasEffect": true,
+      "sourceSha256": "1040e9d0056056efde95d3dd31cb67b83063ab04a62b552198e2f4185cb9b6df",
+      "truthSha256": "1fcaedee911cd9dc4135acc7b6a556b6eab7e6af5de5afa9f1fb6bdd7288352a"
+    },
+    {
+      "assisted": {
+        "changedInsideTruth": 3009,
+        "changedOutsideTruth": 373
+      },
+      "cancelUnchanged": true,
+      "case": "crossing_line",
+      "export": {
+        "changedInsideTruth": 3009,
+        "changedOutsideTruth": 373
+      },
+      "exportVsPreview": {
+        "changedInsideTruth": 0,
+        "changedOutsideTruth": 0
+      },
+      "kind": "remove",
+      "manual": {
+        "changedInsideTruth": 3009,
+        "changedOutsideTruth": 6176
+      },
+      "maskIou": 0.970880211780278,
+      "missingAssetReported": true,
+      "missingAssetUnchanged": true,
+      "previewRecipeUntouched": true,
+      "reopenIdentical": true,
+      "rotatedAssetUnchanged": true,
+      "rotationUndoIdentical": true,
+      "status": "rendered",
+      "brushNormalized": 0.09,
+      "clicks": [
+        [
+          0.46171875,
+          0.57421875,
+          1
+        ],
+        [
+          0.48515625,
+          0.57421875,
+          1
+        ],
+        [
+          0.36953125,
+          0.53515625,
+          0
+        ]
+      ],
+      "assistedHasEffect": true,
+      "sourceSha256": "0e79737709c76d99f7866609e57cceae300e7e266197e1a2f089b4fdeaf17352",
+      "truthSha256": "e4c4f05b8200e1d39452b871ae1596a3b5c61549683de4c677a461d796226126"
+    },
+    {
+      "assisted": {
+        "changedInsideTruth": 0,
+        "changedOutsideTruth": 0
+      },
+      "cancelUnchanged": true,
+      "case": "fine_edge",
+      "export": {
+        "changedInsideTruth": 0,
+        "changedOutsideTruth": 0
+      },
+      "exportVsPreview": {
+        "changedInsideTruth": 0,
+        "changedOutsideTruth": 0
+      },
+      "kind": "heal",
+      "manual": {
+        "changedInsideTruth": 170,
+        "changedOutsideTruth": 1240
+      },
+      "maskIou": 0.8547241944292736,
+      "missingAssetReported": true,
+      "missingAssetUnchanged": true,
+      "previewRecipeUntouched": true,
+      "reopenIdentical": true,
+      "rotatedAssetUnchanged": true,
+      "rotationUndoIdentical": true,
+      "status": "rendered",
+      "brushNormalized": 0.035,
+      "clicks": [
+        [
+          0.47734375,
+          0.5611979166666666,
+          1
+        ],
+        [
+          0.21953125,
+          0.41015625,
+          1
+        ],
+        [
+          0.55546875,
+          0.6315104166666666,
+          0
+        ]
+      ],
+      "assistedHasEffect": false,
+      "sourceSha256": "7839b27ce7e8a2b3fb129c17f5693791235279ff5949f8856248820b8fa2ff5d",
+      "truthSha256": "3c16031ee73c082df8536ca82e781fc613965ce49236683edd1d4cf1aa48c4a9"
+    },
+    {
+      "assisted": {
+        "changedInsideTruth": 9050,
+        "changedOutsideTruth": 533
+      },
+      "cancelUnchanged": true,
+      "case": "image_edge",
+      "export": {
+        "changedInsideTruth": 9050,
+        "changedOutsideTruth": 533
+      },
+      "exportVsPreview": {
+        "changedInsideTruth": 0,
+        "changedOutsideTruth": 0
+      },
+      "kind": "remove",
+      "manual": {
+        "changedInsideTruth": 9050,
+        "changedOutsideTruth": 6996
+      },
+      "maskIou": 0.9935014869479017,
+      "missingAssetReported": true,
+      "missingAssetUnchanged": true,
+      "previewRecipeUntouched": true,
+      "reopenIdentical": true,
+      "rotatedAssetUnchanged": true,
+      "rotationUndoIdentical": true,
+      "status": "rendered",
+      "brushNormalized": 0.15,
+      "clicks": [
+        [
+          0.96796875,
+          0.5846354166666666,
+          1
+        ],
+        [
+          0.87734375,
+          0.5846354166666666,
+          1
+        ],
+        [
+          0.84296875,
+          0.5846354166666666,
+          0
+        ]
+      ],
+      "assistedHasEffect": true,
+      "sourceSha256": "00786ee1881a6c5d9e1277ad6bd7a5663aade311b998b3131e499a76fbfd77c9",
+      "truthSha256": "ddd941dfd303a0539d4a03a6b95f7ff11d338d69ce44f76184e774c795fec59d"
+    },
+    {
+      "assisted": {
+        "changedInsideTruth": 101559,
+        "changedOutsideTruth": 2618
+      },
+      "cancelUnchanged": true,
+      "case": "large_region",
+      "export": {
+        "changedInsideTruth": 101559,
+        "changedOutsideTruth": 2618
+      },
+      "exportVsPreview": {
+        "changedInsideTruth": 0,
+        "changedOutsideTruth": 0
+      },
+      "kind": "remove",
+      "manual": {
+        "changedInsideTruth": 0,
+        "changedOutsideTruth": 0
+      },
+      "maskIou": 0.9952066635234952,
+      "missingAssetReported": true,
+      "missingAssetUnchanged": true,
+      "previewRecipeUntouched": true,
+      "reopenIdentical": true,
+      "rotatedAssetUnchanged": true,
+      "rotationUndoIdentical": true,
+      "status": "rendered",
+      "brushNormalized": 0.55,
+      "clicks": [
+        [
+          0.49609375,
+          0.51953125,
+          1
+        ],
+        [
+          0.26640625,
+          0.5221354166666666,
+          1
+        ],
+        [
+          0.17578125,
+          0.7825520833333334,
+          0
+        ]
+      ],
+      "assistedHasEffect": true,
+      "sourceSha256": "36ff967125b53ba307cbbb5f437797d3d16af72e8c6661e136b5ecdbb07fba6d",
+      "truthSha256": "071a3bbf3a39195a31c02e12d9be556f088a66358766148d57e8e38e80ea0ba9"
+    }
+  ]
+}

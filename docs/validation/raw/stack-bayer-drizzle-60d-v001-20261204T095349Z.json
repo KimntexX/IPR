@@ -1,0 +1,586 @@
+{
+  "schema_version": 1,
+  "data_version": 1,
+  "campaign_id": "stack-bayer-drizzle-60d-v001-20261204T095349Z",
+  "measured_at_utc": "2026-12-04T09:54:01.642100+00:00",
+  "methodology": "The fixed edge and flat patch of the first campaign, evaluated at native sampling on both reopened DNGs and the frozen best RAW in signed development. Job time includes decode, registration and merge, and excludes DNG writing and reopening. Memory is the Windows process peak working set sampled after the job.",
+  "region_spec": {
+    "scene": "EOS 60D, orange cloth against wall",
+    "edge": [
+      [
+        1870,
+        555
+      ],
+      [
+        1830,
+        625
+      ]
+    ],
+    "flat": [
+      1100,
+      530,
+      112,
+      112
+    ],
+    "stack_probe_bin_sha256": "0b776c946906f9682416f587fa2f2b54a4e58a15a068767a0d10b02ba621fcad"
+  },
+  "used_frames": 5,
+  "common_area": [
+    13,
+    10,
+    5180,
+    3438
+  ],
+  "source_revision": "7944c2f27f6b8fb0146731bf354dda8eee4efbed",
+  "source_hashes": [
+    "baa2535847c3e306b8c266a6a272f0c1c3b9348adbc6529f25872a938be944c3",
+    "3fed3628287b9cef9a52e903fbfdaaecc7da3d2b2c79fdcc67fe5295283abbd6",
+    "e3c1e7b0f9f908051c25dc5c858fbcf87ddccfda4d84b1e2fc31929f1ccb1f74",
+    "cda0206217dc37a136511eca8dacc1739fb12c3c905c1a2093b1cfef64694ed3",
+    "5c795f639ecebd355af28d8482b5225a7cb96b15db801b7afaf52738f93df5fd"
+  ],
+  "render_server_sha256": "780305066d27275197c849d187e84ac9e5ea02f6ef18adecb6d4a7caccc0d5b9",
+  "best_single": {
+    "file": "IMG_9433.CR2",
+    "sha256": "5c795f639ecebd355af28d8482b5225a7cb96b15db801b7afaf52738f93df5fd",
+    "seconds_decode_to_first_pixel": 3.4663600999920163,
+    "peak_working_set_gb": 1.001693184,
+    "edge_source_rect": [
+      1827,
+      547,
+      73,
+      103
+    ],
+    "edge_integration_rect": [
+      0,
+      16,
+      73,
+      71
+    ],
+    "edge_line_in_rect": [
+      38.001051616973996,
+      51.5,
+      1.0,
+      0.5871196920762277
+    ],
+    "edge_fit_rms_px": 0.4957314553816663,
+    "flat_source_rect": [
+      1113,
+      538,
+      113,
+      113
+    ],
+    "edge": {
+      "mtf50_cycles_per_native_pixel": 0.11125152467970237,
+      "overshoot": 0.02752501362391202,
+      "undershoot": 0.03542737811122774,
+      "edge_center_native_px": -0.3920851912888927,
+      "samples_per_bin_min": 19,
+      "fringe_rb_vs_g_native_px": [
+        -0.7740990840622333,
+        -0.22398149909598958
+      ]
+    },
+    "flat": {
+      "mean": 0.8802242691536285,
+      "noise_std": 0.0077863886994878695,
+      "phase_period_output_px": 2,
+      "phase_offsets": [
+        0.0002898427758703414,
+        -0.0004203091666428767,
+        0.0003888650712653284,
+        -0.0002682811308542704
+      ],
+      "grid_peak_to_peak": 0.000809174237908205,
+      "rgb_noise_std": [
+        0.007067138871078038,
+        0.008232446344287906,
+        0.011407797993215691
+      ],
+      "rgb_grid_peak_to_peak": [
+        0.0007029577790943868,
+        0.000827979137724202,
+        0.0010647111966795028
+      ]
+    },
+    "render_declaration": {
+      "chromatic_aberration_applied": false,
+      "created_at_utc": "2026-12-04T09:53:56.243Z",
+      "dcp_profile": "Canon EOS 60D Camera Neutral",
+      "executable_sha256": "780305066d27275197c849d187e84ac9e5ea02f6ef18adecb6d4a7caccc0d5b9",
+      "feature": "working-rgb",
+      "group": "analysis",
+      "ipr_test_schema": 1,
+      "lcp_profile": "Canon (SIGMA 70-200mm F2.8 DG OS HSM S018) - RAW",
+      "lcp_sha256": "d856486fc4691a9fc2fe010c2eb570dccb0594bd3427f3484f88029d4337c7e7",
+      "lens_geometry_applied": true,
+      "lens_vignetting_applied": true,
+      "qt_version": "6.11.2",
+      "raw_normalization": true,
+      "reference": "",
+      "scene": "IMG_9433",
+      "settings": {
+        "automaticWhiteBalance": false,
+        "blacks": 0,
+        "blur": 0,
+        "clarity": 0,
+        "contrast": 0,
+        "dehaze": 0,
+        "denoiseChrominance": 0,
+        "denoiseLuminance": 0,
+        "exposure": 0,
+        "grading": [
+          {
+            "hue": 0,
+            "luminance": 0,
+            "saturation": 0
+          },
+          {
+            "hue": 0,
+            "luminance": 0,
+            "saturation": 0
+          },
+          {
+            "hue": 0,
+            "luminance": 0,
+            "saturation": 0
+          },
+          {
+            "hue": 0,
+            "luminance": 0,
+            "saturation": 0
+          }
+        ],
+        "gradingBalance": 0,
+        "gradingBlending": 50,
+        "grain": 0,
+        "grayscale": false,
+        "highlights": 0,
+        "mixerHue": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "mixerLuminance": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "mixerSaturation": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "saturation": 0,
+        "shadows": 0,
+        "sharpeningAmount": 0,
+        "sharpeningMasking": 0,
+        "sharpeningRadius": 1,
+        "temperature": 4643,
+        "texture": 0,
+        "tint": 0,
+        "toneCurves": [
+          [],
+          [],
+          [],
+          []
+        ],
+        "vibrance": 0,
+        "whites": 0
+      },
+      "source_sha256": "5c795f639ecebd355af28d8482b5225a7cb96b15db801b7afaf52738f93df5fd",
+      "value": 0
+    }
+  },
+  "stacks": {
+    "current": {
+      "edge_source_rect": [
+        1814,
+        539,
+        72,
+        102
+      ],
+      "edge_integration_rect": [
+        0,
+        16,
+        72,
+        70
+      ],
+      "edge_line_in_rect": [
+        37.94219785568072,
+        51.0,
+        1.0,
+        0.5780214431927176
+      ],
+      "edge_fit_rms_px": 0.5518869665658124,
+      "flat_source_rect": [
+        1100,
+        530,
+        112,
+        112
+      ],
+      "edge": {
+        "mtf50_cycles_per_native_pixel": 0.10978232483924963,
+        "overshoot": 0.026101086285049035,
+        "undershoot": 0.029796673315846005,
+        "edge_center_native_px": -0.22437103963855212,
+        "samples_per_bin_min": 19,
+        "fringe_rb_vs_g_native_px": [
+          -0.9116096885465108,
+          -0.20183171635639394
+        ]
+      },
+      "flat": {
+        "mean": 0.8797970612823631,
+        "noise_std": 0.004759734690483179,
+        "phase_period_output_px": 2,
+        "phase_offsets": [
+          0.00029617089140972355,
+          -0.0003640778836161705,
+          0.00039103291278719905,
+          -0.000323125920580158
+        ],
+        "grid_peak_to_peak": 0.0007551107964033695,
+        "rgb_noise_std": [
+          0.004244991429049235,
+          0.0049715139560036654,
+          0.006916055001678473
+        ],
+        "rgb_grid_peak_to_peak": [
+          0.000648244688723124,
+          0.0007735532251848714,
+          0.0010176699831443013
+        ]
+      },
+      "render_declaration": {
+        "chromatic_aberration_applied": false,
+        "created_at_utc": "2026-12-04T09:53:59.917Z",
+        "dcp_profile": "Canon EOS 60D Camera Neutral",
+        "executable_sha256": "780305066d27275197c849d187e84ac9e5ea02f6ef18adecb6d4a7caccc0d5b9",
+        "feature": "working-rgb",
+        "group": "analysis",
+        "ipr_test_schema": 1,
+        "lcp_profile": "",
+        "lcp_sha256": "",
+        "lens_geometry_applied": false,
+        "lens_vignetting_applied": false,
+        "qt_version": "6.11.2",
+        "raw_normalization": false,
+        "reference": "",
+        "scene": "stack",
+        "settings": {
+          "automaticWhiteBalance": false,
+          "blacks": 0,
+          "blur": 0,
+          "clarity": 0,
+          "contrast": 0,
+          "dehaze": 0,
+          "denoiseChrominance": 0,
+          "denoiseLuminance": 0,
+          "exposure": 0,
+          "grading": [
+            {
+              "hue": 0,
+              "luminance": 0,
+              "saturation": 0
+            },
+            {
+              "hue": 0,
+              "luminance": 0,
+              "saturation": 0
+            },
+            {
+              "hue": 0,
+              "luminance": 0,
+              "saturation": 0
+            },
+            {
+              "hue": 0,
+              "luminance": 0,
+              "saturation": 0
+            }
+          ],
+          "gradingBalance": 0,
+          "gradingBlending": 50,
+          "grain": 0,
+          "grayscale": false,
+          "highlights": 0,
+          "mixerHue": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "mixerLuminance": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "mixerSaturation": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "saturation": 0,
+          "shadows": 0,
+          "sharpeningAmount": 0,
+          "sharpeningMasking": 0,
+          "sharpeningRadius": 1,
+          "temperature": 4643,
+          "texture": 0,
+          "tint": 0,
+          "toneCurves": [
+            [],
+            [],
+            [],
+            []
+          ],
+          "vibrance": 0,
+          "whites": 0
+        },
+        "source_sha256": "f4a8093d94f9e091d6c21f4632e8c29e90d9285437245ce7adea83ed91af2ae6",
+        "value": 0
+      },
+      "seconds_decode_registration_and_merge": 52.599,
+      "peak_working_set_gb": 1.327910912,
+      "scratch_gb": 1.08118368,
+      "band_rows": 1720,
+      "bayer_blend": {
+        "contributed": 0,
+        "pixels": 0,
+        "sum_of_blend": 0
+      },
+      "dng_round_trip": {
+        "bytes": 64499604,
+        "decoder": "ipr-camera-dng",
+        "error": "",
+        "render_mean_difference": 5.784245432457566e-05,
+        "render_worst_difference": 0.0005031228065490723,
+        "reopened": true,
+        "seconds_read": 1.893,
+        "seconds_write": 6.731,
+        "written": true
+      },
+      "dng_sha256": "f4a8093d94f9e091d6c21f4632e8c29e90d9285437245ce7adea83ed91af2ae6",
+      "audit_worktree_dirty": true,
+      "stack_audit_sha256": "2446f01bfa4fd5e98f91e31a5aef4ae15a241dffa13e20efb0a5e5ca11a53fd5",
+      "rejected_share": 0.06903365939982208
+    },
+    "bayer-drizzle-1x": {
+      "edge_source_rect": [
+        1814,
+        539,
+        72,
+        102
+      ],
+      "edge_integration_rect": [
+        0,
+        16,
+        72,
+        70
+      ],
+      "edge_line_in_rect": [
+        37.91704680220464,
+        51.0,
+        1.0,
+        0.5849489093697549
+      ],
+      "edge_fit_rms_px": 0.5807292902046102,
+      "flat_source_rect": [
+        1100,
+        530,
+        112,
+        112
+      ],
+      "edge": {
+        "mtf50_cycles_per_native_pixel": 0.10944838441799594,
+        "overshoot": 0.02155237143688149,
+        "undershoot": 0.02689132557896776,
+        "edge_center_native_px": -0.20969737041356723,
+        "samples_per_bin_min": 19,
+        "fringe_rb_vs_g_native_px": [
+          -0.8941451019552902,
+          -0.18857828953102046
+        ]
+      },
+      "flat": {
+        "mean": 0.8797981201752335,
+        "noise_std": 0.004754763325336085,
+        "phase_period_output_px": 2,
+        "phase_offsets": [
+          0.00029748040070318974,
+          -0.0003649931063614951,
+          0.00039110862208715624,
+          -0.00032359591642852024
+        ],
+        "grid_peak_to_peak": 0.0007561017284486514,
+        "rgb_noise_std": [
+          0.0042350956492628895,
+          0.004974577709101822,
+          0.0068906584601409636
+        ],
+        "rgb_grid_peak_to_peak": [
+          0.0006439923999977558,
+          0.0007786082207868598,
+          0.0009954224498439086
+        ]
+      },
+      "render_declaration": {
+        "chromatic_aberration_applied": false,
+        "created_at_utc": "2026-12-04T09:54:01.581Z",
+        "dcp_profile": "Canon EOS 60D Camera Neutral",
+        "executable_sha256": "780305066d27275197c849d187e84ac9e5ea02f6ef18adecb6d4a7caccc0d5b9",
+        "feature": "working-rgb",
+        "group": "analysis",
+        "ipr_test_schema": 1,
+        "lcp_profile": "",
+        "lcp_sha256": "",
+        "lens_geometry_applied": false,
+        "lens_vignetting_applied": false,
+        "qt_version": "6.11.2",
+        "raw_normalization": false,
+        "reference": "",
+        "scene": "stack",
+        "settings": {
+          "automaticWhiteBalance": false,
+          "blacks": 0,
+          "blur": 0,
+          "clarity": 0,
+          "contrast": 0,
+          "dehaze": 0,
+          "denoiseChrominance": 0,
+          "denoiseLuminance": 0,
+          "exposure": 0,
+          "grading": [
+            {
+              "hue": 0,
+              "luminance": 0,
+              "saturation": 0
+            },
+            {
+              "hue": 0,
+              "luminance": 0,
+              "saturation": 0
+            },
+            {
+              "hue": 0,
+              "luminance": 0,
+              "saturation": 0
+            },
+            {
+              "hue": 0,
+              "luminance": 0,
+              "saturation": 0
+            }
+          ],
+          "gradingBalance": 0,
+          "gradingBlending": 50,
+          "grain": 0,
+          "grayscale": false,
+          "highlights": 0,
+          "mixerHue": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "mixerLuminance": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "mixerSaturation": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "saturation": 0,
+          "shadows": 0,
+          "sharpeningAmount": 0,
+          "sharpeningMasking": 0,
+          "sharpeningRadius": 1,
+          "temperature": 4643,
+          "texture": 0,
+          "tint": 0,
+          "toneCurves": [
+            [],
+            [],
+            [],
+            []
+          ],
+          "vibrance": 0,
+          "whites": 0
+        },
+        "source_sha256": "efd1adeaf7d4870cd0eb36663c0917ca1f5428caa537eb3301bf4d72fbd4d94b",
+        "value": 0
+      },
+      "seconds_decode_registration_and_merge": 61.425,
+      "peak_working_set_gb": 1.380061184,
+      "scratch_gb": 1.47138102,
+      "band_rows": 631,
+      "bayer_blend": {
+        "contributed": 15948991,
+        "pixels": 17808840,
+        "sum_of_blend": 1652529.2364669999
+      },
+      "dng_round_trip": {
+        "bytes": 65074248,
+        "decoder": "ipr-camera-dng",
+        "error": "",
+        "render_mean_difference": 5.783971796691154e-05,
+        "render_worst_difference": 0.0005120635032653809,
+        "reopened": true,
+        "seconds_read": 1.106,
+        "seconds_write": 4.788,
+        "written": true
+      },
+      "dng_sha256": "efd1adeaf7d4870cd0eb36663c0917ca1f5428caa537eb3301bf4d72fbd4d94b",
+      "audit_worktree_dirty": true,
+      "stack_audit_sha256": "010a9fe4c9ee42db5efb5cb2e97ff227b95d75f3ef6c49603766fc37711ef4a0",
+      "rejected_share": 0.06904160590661002
+    }
+  }
+}

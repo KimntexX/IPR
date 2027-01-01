@@ -1,0 +1,643 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-11-24T12:45:10.174092+00:00",
+  "reference_catalog": "build-patch_detection\\guided-confirmation-20261124T124319Z\\catalog-references.json",
+  "reference_annotations": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\confirmation-reference-20261124T124319Z",
+  "gesture_catalog": "build-patch_detection\\guided-confirmation-20261124T124319Z\\catalog-gestes.json",
+  "gesture_annotations": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\confirmation-gestures-20261124T124319Z",
+  "gallery": "build-patch_detection\\guided-confirmation-20261124T124319Z\\index.html",
+  "inputs": {
+    "docs\\validation\\raw\\b5-transfer-event-safe-worklist-v002-20261120T095244Z.json": "dd42cba0ba1986458d9c659453d2ec32795a97f25b48d157f95e1bc657a9df9d",
+    "docs\\validation\\raw\\b5-guided-cutout-cnn-expanded-plan-v001-20261122T111132Z.json": "a884ecdaa6fcb7dec767421df36bacfd5d6609cf9991315ea883c1aa8b29a540",
+    "docs\\validation\\raw\\b5-guided-cutout-user-gestures-result-v001-20261122T153915Z.json": "ca278701e982b8a0dfc613490fb35c0dba68d977ad017ca6d82eb3cc7e2ca5fb"
+  },
+  "session_count": 8,
+  "planned_gestures": 16,
+  "reviewed_references": 0,
+  "reserved_test_opened": false,
+  "records": [
+    {
+      "case_id": "eef97b027906f121c7e0",
+      "image_name": "IMG_5364.JPG",
+      "source_sha256": "76ada5e87987f5e4fee35d67a4948910711a912d7e3e6fdba6c85532760810fb",
+      "target": "Personne tenant la corde",
+      "category": "person",
+      "leakage_group": "Canon EOS 60D|2025-03-18",
+      "capture_id": "7f208bd7cdb5bb33655427e8",
+      "object_id": "3b2bf19f54896d898a662eab19dfa4b3",
+      "revision": 1,
+      "status": "preannotated_ai",
+      "mask_sha256": "b09a5d5910e09aee9c42accbffa9b590c9ad1a9dec2816864c71c8eec80189f1",
+      "foreground_pixels": 1797231,
+      "model_guidance": {
+        "kind": "locally_prompted_sam2",
+        "source_box_preview": [
+          142,
+          191,
+          279,
+          584
+        ],
+        "native_crop": [
+          794,
+          1203,
+          2730,
+          5184
+        ],
+        "positive_preview": [
+          [
+            210,
+            217
+          ],
+          [
+            212,
+            279
+          ],
+          [
+            222,
+            359
+          ],
+          [
+            228,
+            440
+          ],
+          [
+            234,
+            551
+          ],
+          [
+            149,
+            347
+          ],
+          [
+            242,
+            297
+          ]
+        ],
+        "negative_preview": [
+          [
+            152,
+            300
+          ],
+          [
+            174,
+            435
+          ],
+          [
+            265,
+            340
+          ],
+          [
+            280,
+            479
+          ],
+          [
+            170,
+            387
+          ]
+        ],
+        "selected_index": 0,
+        "scores": [
+          0.8128588795661926,
+          0.7131205201148987,
+          0.8708022832870483
+        ],
+        "signs_matched": 11,
+        "signs_total": 12,
+        "uncertainty": "low-logit-confidence band"
+      }
+    },
+    {
+      "case_id": "a82dbe73c7243e9d4cd5",
+      "image_name": "IMG_6203.JPG",
+      "source_sha256": "43d398468b91be004cddbfca77d115df4ed69ff015d9d186c73c4980f23723c9",
+      "target": "Grimpeuse dans la voie",
+      "category": "person",
+      "leakage_group": "Canon EOS 60D|2025-06-04",
+      "capture_id": "0fe63e1fbd24d6c305963559",
+      "object_id": "b1c1c6c9f67f74e56a915314e464729c",
+      "revision": 1,
+      "status": "preannotated_ai",
+      "mask_sha256": "39c937377f2b7354bd2bfabd9b300ed795d175e92ba0bac2a433adf976c5d5cd",
+      "foreground_pixels": 604795,
+      "model_guidance": {
+        "kind": "locally_prompted_sam2",
+        "source_box_preview": [
+          115,
+          184,
+          283,
+          479
+        ],
+        "native_crop": [
+          666,
+          1242,
+          2665,
+          4302
+        ],
+        "positive_preview": [
+          [
+            200,
+            205
+          ],
+          [
+            213,
+            232
+          ],
+          [
+            243,
+            255
+          ],
+          [
+            236,
+            314
+          ],
+          [
+            217,
+            366
+          ],
+          [
+            182,
+            400
+          ],
+          [
+            132,
+            468
+          ]
+        ],
+        "negative_preview": [
+          [
+            173,
+            303
+          ],
+          [
+            151,
+            385
+          ],
+          [
+            193,
+            466
+          ],
+          [
+            270,
+            217
+          ],
+          [
+            279,
+            439
+          ],
+          [
+            260,
+            508
+          ]
+        ],
+        "selected_index": 2,
+        "scores": [
+          0.7235454320907593,
+          0.6455713510513306,
+          0.8266197443008423
+        ],
+        "signs_matched": 13,
+        "signs_total": 13,
+        "uncertainty": "low-logit-confidence band"
+      }
+    },
+    {
+      "case_id": "20ac13893d8d73e68e21",
+      "image_name": "IMG_8658.jpg",
+      "source_sha256": "5337d49640a070e572d434bc4e5ae86fad06104d0567002a700f9ef217614442",
+      "target": "Grimpeur en rouge",
+      "category": "person",
+      "leakage_group": "Canon EOS 60D|2026-05-11",
+      "capture_id": "b527439f263088b8334a190d",
+      "object_id": "8dfed64e452462e93d03daeb30dc4288",
+      "revision": 1,
+      "status": "preannotated_ai",
+      "mask_sha256": "9ec251f36573fba3774d7063aac105e46a9f2c64083dd689e5d1f50b24a0d605",
+      "foreground_pixels": 2386950,
+      "model_guidance": {
+        "kind": "locally_prompted_sam2",
+        "source_box_preview": [
+          56,
+          144,
+          406,
+          488
+        ],
+        "native_crop": [
+          118,
+          853,
+          3456,
+          4432
+        ],
+        "positive_preview": [
+          [
+            98,
+            181
+          ],
+          [
+            76,
+            266
+          ],
+          [
+            160,
+            420
+          ],
+          [
+            210,
+            345
+          ],
+          [
+            232,
+            218
+          ],
+          [
+            264,
+            300
+          ],
+          [
+            376,
+            294
+          ]
+        ],
+        "negative_preview": [
+          [
+            150,
+            180
+          ],
+          [
+            194,
+            245
+          ],
+          [
+            74,
+            472
+          ],
+          [
+            203,
+            515
+          ],
+          [
+            311,
+            168
+          ],
+          [
+            403,
+            191
+          ]
+        ],
+        "selected_index": 2,
+        "scores": [
+          0.6731953024864197,
+          0.8904483914375305,
+          0.8944100141525269
+        ],
+        "signs_matched": 13,
+        "signs_total": 13,
+        "uncertainty": "low-logit-confidence band"
+      }
+    },
+    {
+      "case_id": "61475af21a9f794ddbb2",
+      "image_name": "IMG_8773.jpg",
+      "source_sha256": "840e1bd492405e8b16a1d60d142366c17771412abde03efd0343b91101393afd",
+      "target": "Grimpeur sous le bloc",
+      "category": "person",
+      "leakage_group": "Canon EOS 60D|2026-06-14",
+      "capture_id": "9f29cf6a4dabc0d05c5c4419",
+      "object_id": "9b9027c7c73b0b5dc1972408d36ef0a3",
+      "revision": 1,
+      "status": "preannotated_ai",
+      "mask_sha256": "bb562f5ed613f3f7d98fd7aeb3483a61b23688402e2f0ca2b253e793998587a5",
+      "foreground_pixels": 1187290,
+      "model_guidance": {
+        "kind": "locally_prompted_sam2",
+        "source_box_preview": [
+          108,
+          252,
+          412,
+          436
+        ],
+        "native_crop": [
+          599,
+          1802,
+          3456,
+          3952
+        ],
+        "positive_preview": [
+          [
+            121,
+            359
+          ],
+          [
+            163,
+            274
+          ],
+          [
+            210,
+            319
+          ],
+          [
+            199,
+            366
+          ],
+          [
+            275,
+            391
+          ],
+          [
+            358,
+            339
+          ],
+          [
+            402,
+            391
+          ]
+        ],
+        "negative_preview": [
+          [
+            143,
+            244
+          ],
+          [
+            261,
+            231
+          ],
+          [
+            178,
+            442
+          ],
+          [
+            290,
+            452
+          ],
+          [
+            288,
+            310
+          ]
+        ],
+        "selected_index": 2,
+        "scores": [
+          0.7326803207397461,
+          0.9022989869117737,
+          0.9255573749542236
+        ],
+        "signs_matched": 11,
+        "signs_total": 12,
+        "uncertainty": "low-logit-confidence band"
+      }
+    },
+    {
+      "case_id": "d86d97064a253636d6fc",
+      "image_name": "6V1A9015-2.jpg",
+      "source_sha256": "8483e7e3e68b9813cba2a8df76fd75eef7d0945095d9102bd313b0a3c6115271",
+      "target": "Ciel au coucher du soleil",
+      "category": "sky",
+      "leakage_group": "Canon EOS R6 Mark III|2026-07-15",
+      "capture_id": "52f58e567a2f589795086fb4",
+      "object_id": "4b71b3ee600039bb1f29d20a07592710",
+      "revision": 1,
+      "status": "preannotated_ai",
+      "mask_sha256": "e0b9558e2a29079cb3335422c4e4f68d388edccdc98ecf270ddaedd6c9340ab2",
+      "foreground_pixels": 15658627,
+      "model_guidance": {
+        "kind": "locally_prompted_sam2",
+        "source_box_preview": [
+          0,
+          0,
+          412,
+          337
+        ],
+        "native_crop": [
+          0,
+          0,
+          4640,
+          4339
+        ],
+        "positive_preview": [
+          [
+            144,
+            72
+          ],
+          [
+            337,
+            157
+          ],
+          [
+            165,
+            206
+          ],
+          [
+            193,
+            294
+          ],
+          [
+            372,
+            313
+          ]
+        ],
+        "negative_preview": [
+          [
+            28,
+            255
+          ],
+          [
+            81,
+            330
+          ],
+          [
+            267,
+            339
+          ],
+          [
+            380,
+            353
+          ]
+        ],
+        "selected_index": 0,
+        "scores": [
+          0.9692859649658203,
+          0.791905403137207,
+          0.9545366168022156
+        ],
+        "signs_matched": 9,
+        "signs_total": 9,
+        "uncertainty": "low-logit-confidence band"
+      }
+    },
+    {
+      "case_id": "8fbb75cc9e16775d748d",
+      "image_name": "6V1A9238-2.jpg",
+      "source_sha256": "7932c49eebf0dda10349fc8c39005462344e4ff30238555bfab3f512ba42d426",
+      "target": "Ciel au-dessus des arbres",
+      "category": "sky",
+      "leakage_group": "Canon EOS R6 Mark III|2026-07-17",
+      "capture_id": "9607a7762c2a2f15eff48f8d",
+      "object_id": "30455dd71f2a4e2876e8af5a91d7d6ec",
+      "revision": 2,
+      "status": "preannotated_ai",
+      "mask_sha256": "c3762236a52bc05edf1c32cdc6ca12601f6196a206993a7ec036211fd9bb22c6",
+      "foreground_pixels": 20574574,
+      "model_guidance": {
+        "kind": "locally_prompted_sam2",
+        "source_box_preview": [
+          0,
+          0,
+          619,
+          279
+        ],
+        "native_crop": [
+          0,
+          0,
+          6960,
+          3970
+        ],
+        "positive_preview": [
+          [
+            48,
+            132
+          ],
+          [
+            250,
+            110
+          ],
+          [
+            470,
+            215
+          ],
+          [
+            601,
+            260
+          ],
+          [
+            172,
+            228
+          ]
+        ],
+        "negative_preview": [
+          [
+            34,
+            263
+          ],
+          [
+            68,
+            278
+          ],
+          [
+            220,
+            267
+          ],
+          [
+            360,
+            295
+          ],
+          [
+            602,
+            295
+          ]
+        ],
+        "selected_index": 2,
+        "scores": [
+          0.9765104055404663,
+          0.8475931286811829,
+          0.9813669323921204
+        ],
+        "signs_matched": 10,
+        "signs_total": 10,
+        "uncertainty": "low-logit-confidence band"
+      },
+      "guidance_refinement": "Clouds above preview row 241 are included in the sky."
+    },
+    {
+      "case_id": "7038f0eac490df31a1e4",
+      "image_name": "IMG_6794.jpg",
+      "source_sha256": "848ec9db034c6bb997e7cb40d1bb35aa89e060d0792194eba797fc8af9dd0c38",
+      "target": "Voile du kitesurf",
+      "category": "other",
+      "leakage_group": "Canon EOS 60D|2025-09-11",
+      "capture_id": "98317c9a3a4ab65af880fb7c",
+      "object_id": "ff576210bac1ea2d9380c38e9fdc3dfa",
+      "revision": 1,
+      "status": "preannotated_ai",
+      "mask_sha256": "ac99d4deeac3f729894d4890f99f271886cf3354696a3af9a55d7300378f8e3f",
+      "foreground_pixels": 114290,
+      "model_guidance": {
+        "kind": "locally_prompted_sam2",
+        "source_box_preview": [
+          302,
+          13,
+          360,
+          97
+        ],
+        "native_crop": [
+          2443,
+          25,
+          3097,
+          896
+        ],
+        "positive_preview": [
+          [
+            320,
+            26
+          ],
+          [
+            333,
+            37
+          ],
+          [
+            342,
+            56
+          ],
+          [
+            340,
+            80
+          ]
+        ],
+        "negative_preview": [
+          [
+            308,
+            45
+          ],
+          [
+            303,
+            76
+          ],
+          [
+            356,
+            50
+          ],
+          [
+            333,
+            99
+          ]
+        ],
+        "selected_index": 2,
+        "scores": [
+          0.9420465230941772,
+          0.768004834651947,
+          0.9520478844642639
+        ],
+        "signs_matched": 8,
+        "signs_total": 8,
+        "uncertainty": "low-logit-confidence band"
+      }
+    },
+    {
+      "case_id": "48dab3108acfcaaa5667",
+      "image_name": "6V1A9946.jpg",
+      "source_sha256": "fb26486bf1424b5d11af908d46e5390e437b21c930600430aeee90f4da7f7973",
+      "target": "Muret de gauche au premier plan",
+      "category": "building",
+      "leakage_group": "Canon EOS R6 Mark III|2026-07-25",
+      "capture_id": "3319f895b50ea10b88595486",
+      "object_id": "449e3df23e8d25b2084680a11b5ee87b",
+      "revision": 1,
+      "status": "preannotated_ai",
+      "mask_sha256": "1c65fd0cc19485f523d9787af7f7dd83290cf31de5a01a38cf073aaf2a40f6d8",
+      "foreground_pixels": 2115701,
+      "model_guidance": {
+        "kind": "visually traced fixed structure"
+      }
+    }
+  ],
+  "previous_preparation_sha256": "9a9de88678ffb135813dc40185deedab0964eeaf3c27b3647b796a5c9b0f818c",
+  "reference_catalog_sha256": "f7d68c719c518d6f920ffb04ee3f5be9b2bcfd6fb31ea0f5e13a6fc36afa9047",
+  "gesture_catalog_sha256": "565ca5ae1a83969e76e7b652ae3ba7f38a48638c29b1512a857783da37ba37b3"
+}

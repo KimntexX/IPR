@@ -1,0 +1,137 @@
+\chapter{Installing IPR}
+\label{chap:installation}
+IPR is downloaded from the \emph{Download} page of
+\href{https://ipr.drive-photo.fr/}{ipr.drive-photo.fr}. It offers the latest
+published version, one file per system, with its SHA-256 checksum.
+Earlier versions remain on the GitHub releases page.
+
+\section{Checking the downloaded file}
+Before opening the file, compute its checksum and compare it with the one on
+the download page: they must be identical. The page gives the command for
+each system, followed by the file name: on Windows, in PowerShell,
+\chemin{Get-FileHash} with the option \chemin{-Algorithm SHA256}; on Linux,
+\chemin{sha256sum}; on macOS, \chemin{shasum -a 256}.
+
+\attention{A different checksum means an incomplete or altered file:
+delete it and download it again.}
+
+\section{Windows}
+Windows 10 or 11, 64-bit. Two files are offered. The portable archive
+always includes the AI features (denoising and object detection); the
+installer offers them as components. Either way, they stay off until they
+are turned on in the preferences (see the chapter on AI).
+
+\paragraph{Installer, recommended.}
+\begin{enumerate}
+\item Run \chemin{IPR-...-windows-x64-setup.exe}. No administrator rights
+are asked for: IPR is installed for the current account, in the user's
+programs folder (\chemin{AppData}).
+\item The installer is not signed yet: Windows may show
+“Windows protected your PC”. After checking the checksum, choose
+\emph{More info}, then \emph{Run anyway}.
+\item Follow the wizard. The components page shows a tree:
+ticking a group ticks everything in it, and each item can be ticked on its
+own (see below). IPR can be started at the end, then from the Start menu.
+\end{enumerate}
+
+\begin{description}
+\item[IPR] the program, required.
+\item[Desktop shortcut] unticked by default.
+\item[AI features] \emph{Denoising} and \emph{Object detection}, ticked by
+default. Without them the installation is lighter; the matching commands then
+say how to add them.
+\item[Profiles and corrections] one group per brand, with IPR's profiles for
+its cameras (ticked by default) and the lens corrections of the Lensfun
+database, per family: compacts, mirrorless, SLR, rangefinders. \emph{Other}
+gathers the Lensfun files without a brand. \emph{Adobe profiles} holds no file:
+only Adobe may distribute them. When ticked, IPR offers on first launch to
+install Adobe DNG Converter, in Adobe's window.
+\end{description}
+
+The Start menu also holds \emph{IPR components and updates}, also reached
+through \emph{Help}, \emph{Components and Updates…} in IPR. This tool adds or
+removes components and installs updates; IPR must be closed while it works.
+IPR can also look for a new version itself (section~\ref{sect:mises-a-jour}).
+
+To uninstall, open \emph{Settings}, \emph{Apps}, \emph{Installed apps}, then
+choose \emph{IPR - Image Processing Room} and \emph{Uninstall}, or remove
+everything from the components tool. Neither an update nor an
+uninstallation touches the photos, the \chemin{.ipr} sidecars, the preferences
+or personal profiles.
+
+\attention{A version of IPR installed before 1.5 used another installer:
+uninstall it first, as above. The new installer detects it and stops while it
+is present. Preferences, personal profiles and photos are kept.}
+
+\paragraph{Portable archive.}
+Extract \chemin{IPR-...-windows-x64-standalone.zip} into a folder you can
+write to, then run \chemin{appIPR.exe} in its \chemin{bin} subfolder.
+Nothing is installed: deleting the folder removes IPR.
+
+\section{Linux}
+Three files are offered, for 64-bit x86 processors. The AI features are not
+available on Linux yet. Each package is started automatically on Fedora,
+Debian, Ubuntu and Arch, but not yet on a real desktop: please report the
+result, success included.
+
+\paragraph{Flatpak, recommended.}
+It works on every distribution that has Flatpak: Fedora, Red Hat, Debian,
+Ubuntu, Manjaro, and so on. Install Flatpak with the distribution's package
+manager if it is missing, then, in a terminal:
+\begin{enumerate}
+\item add Flathub, which provides the KDE runtime IPR needs, with the
+command\\ \chemin{flatpak remote-add --user --if-not-exists flathub}\\
+followed by the address\\ \chemin{https://dl.flathub.org/repo/flathub.flatpakrepo};
+\item install the file for your account:\\
+\chemin{flatpak install --user IPR-...-linux-x86_64.flatpak};
+the first installation also downloads the KDE runtime;
+\item start IPR from the applications menu, or with the command\\
+\chemin{flatpak run fr.drive_photo.IPR}.
+\end{enumerate}
+
+The Flatpak is kept apart from the rest of the system. It reaches the home
+folder and removable drives (\chemin{/media}, \chemin{/run/media},
+\chemin{/mnt}): photos stored elsewhere are not visible. Drive tokens are
+kept by the desktop's keyring (GNOME Keyring or KWallet).
+
+To move to a new version, install its file over the old one:\\
+\chemin{flatpak install --user --reinstall IPR-...-linux-x86_64.flatpak}.\\
+To uninstall: \chemin{flatpak uninstall --user fr.drive_photo.IPR}.
+The preferences stay in \chemin{~/.var/app/fr.drive_photo.IPR}, unless the
+option \chemin{--delete-data} is given. Photos and their \chemin{.ipr}
+sidecars are never touched.
+
+\paragraph{AppImage.}
+One file, no installation, for a recent distribution (glibc 2.39 or later:
+Ubuntu 24.04, Debian 13, Fedora 40, Arch). Make it executable, then run it:\\
+\chemin{chmod +x IPR-...-linux-x86_64.AppImage}\\
+\chemin{./IPR-...-linux-x86_64.AppImage}\\
+If it does not start for lack of
+FUSE, add \chemin{--appimage-extract-and-run} to the command. Replacing the
+file with the one of a new version updates IPR; deleting it removes IPR.
+On an older distribution, such as Red Hat 9 or Debian 12, use the Flatpak.
+
+\paragraph{Ubuntu 24.04 archive.}
+Extract the archive\\
+\chemin{IPR-...-ubuntu-24.04-x64-standalone.tar.gz},\\
+then run
+\chemin{appIPR} in the \chemin{bin} subfolder. It is checked on
+Ubuntu 24.04 only.
+
+\section{macOS (experimental)}
+One archive is offered for Apple Silicon Macs (M1 and later), on macOS 15
+or later. It is built and started automatically, but has never been tried on
+a real Mac. It does not include the AI features. Intel Macs are no longer
+supported: the tool that supplied the required components dropped them.
+Contributions that bring them back are welcome.
+\begin{enumerate}
+\item Extract the archive, then drag \chemin{appIPR.app} into the
+\emph{Applications} folder.
+\item IPR is not signed by Apple: at the first start, macOS refuses to open
+it. Choose \emph{OK}.
+\item Open \emph{System Settings}, then \emph{Privacy \& Security}, click
+\emph{Open Anyway} next to \chemin{appIPR}, and confirm.
+\end{enumerate}
+
+\attention{On macOS as on Linux, please report the result of a first start,
+successful or not, from the \emph{Report} page of the website.}

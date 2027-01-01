@@ -14,7 +14,7 @@ This area contains reference documents that describe components, data contracts,
 - [Extensible formats and characterization storage](../decisions/ADR-0012-formats-extensibles-et-caracterisations_en.md): future adapters, DCP/JSON/SQLite, first package and remaining transition.
 - [RAW opening roadmap](roadmap-ouverture-raw.md): highlights, camera contexts, caches and planned R5/6D Mark II corpus.
 - [RAW decoder roadmap](roadmap-decodeurs-raw.md): LibRaw separation, Canon qualification and automated camera integration.
-- [OpenCV-independent image layer](roadmap-couche-image-sans-opencv.md): measured use, stages and removal of unused `imgcodecs`.
+- [OpenCV-independent image layer](roadmap-couche-image-sans-opencv.md) covers the migration, reference tests and photographic revalidation.
 - [Light roadmap](roadmap-lumieres.md): six controls, integrated plan B, Rec.2020 campaigns and 21 October highlight reservation.
 - [Lightroom feature inventory](roadmap-fonctions-lightroom.md): coverage, implementation status and planning.
 - [Editing foundation of the beta, B0](socle-edition-b0.md), in French: inventory, decisions, task runner, CBOR recipe, history, local value maps and B0.4 report.

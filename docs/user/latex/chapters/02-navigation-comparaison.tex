@@ -13,7 +13,15 @@ un peu plus tard et peut différer légèrement de l’image ouverte.
 
 Le bouton centré au-dessus du ruban le replie. Lorsqu’il est masqué, ce bouton
 revient en bas de la vue et permet de le rouvrir. Son état est mémorisé.
-Les flèches du clavier ne sont pas des raccourcis globaux de changement de photo.
+Les flèches \touche{gauche} et \touche{droite} ouvrent la photo précédente ou suivante du dossier, aussi
+depuis le menu \emph{Photo}. Elles restent à un curseur, un champ ou une case
+numérique qui a le focus : cliquer dans la photo pour les retrouver.
+Pour un tri rapide, les flèches et les notes restent actives pendant un développement : la photo
+atteinte s’affiche aussitôt par son aperçu, reçoit ses étoiles, et IPR ne la développe
+qu’une fois que vous vous y arrêtez une demi-seconde. Une photo seulement traversée
+garde ses étoiles dans son fichier \texttt{.ipr} sans être développée. Pendant le
+développement, le zoom à 100 \% montre le JPEG pleine taille du boîtier pour
+vérifier la netteté.
 
 \section{Examiner les détails}
 Cliquer dans la photo pour passer du mode ajusté à un agrandissement, puis
@@ -52,6 +60,10 @@ le profil de développement peut modifier cette référence.}
 \section{Menu contextuel de la photo}
 Un clic droit dans la vue ouvre les actions de la photo : export et
 réinitialisation des retouches, ainsi que les commandes de fichier.
+Sur une vignette qui fait partie d’une sélection de plusieurs photos, l’export,
+l’envoi vers un drive, la signature et le carrousel agissent sur toute la
+sélection. Sur la photo ouverte ou sur une autre vignette, ils n’agissent que sur
+cette photo.
 Le clic droit ne déclenche pas le zoom. Avec le focus dans la vue,
 \touche{Maj + F10} ou la touche Menu ouvre aussi ce contexte.
 La réinitialisation demande confirmation ; elle s’annule ensuite comme une autre

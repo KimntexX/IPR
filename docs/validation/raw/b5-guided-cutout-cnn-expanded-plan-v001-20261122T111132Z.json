@@ -1,0 +1,246 @@
+{
+  "guides": "build-patch_detection\\guided-cnn-expanded-20261122T111132Z\\expanded-guides.json",
+  "manual": "docs\\validation\\raw\\b5-guided-cutout-manual-v001-20261121T112612Z.json",
+  "classical": "build-patch_detection\\guided-cnn-expanded-20261122T111132Z\\expanded-broad-paint.json",
+  "schema_version": 1,
+  "created_utc": "20261122T111132Z",
+  "seed": 1729,
+  "steps": 8192,
+  "batch": 4,
+  "learning_rate": 0.0008,
+  "max_seconds": 1800,
+  "protocol": "Native RGB, quantized guide distance, trace and broad paint; validation manual guides included. Fitting samples are train only. Fixed final checkpoint.",
+  "hashes": {
+    "docs\\validation\\raw\\b5-guided-cutout-manual-v001-20261121T112612Z.json": "40ef83ac3d2b1fb36f7238f685711e690557896d4e5e74a7bd3e4f3541c92446",
+    "tests/guided_cutout_cnn.py": "26ff4a42aaa9de180f3736f327feb8f68623530e2ffa9dbb17259a83cbc0ac60",
+    "tests/study_guided_cutout_cnn.py": "7772b17428ed9bb13ef1a3e1385a0d4ed3e62aa2eae5b9264f4ccb1c4b7d5a46",
+    "tests/study_guided_cutout_classical.py": "99913d9b4fa6fcf180647c3e47725a8e66d948d7f471c3ede8373514852671c2",
+    "tests/prepare_guided_cutout.py": "b28e28c7be23f1d07f057121b2be0a597506a0acbf1994c0334a08eadff33976",
+    "tests/click_segmentation.py": "cc729144d4b1991c10e8b2d712b902a874cfed91c934557f653badf9ffe5ad23",
+    "tests/segmentation_annotation.py": "118ac6c39de0f869581a4b8d03ddf53e44e13fa36b4667f22cdcdb73ae855b61",
+    "build-patch_detection\\guided-cnn-expanded-20261122T111132Z\\expanded-guides.json": "6fcbbe3a6dcf6bd6b6a11d975a4678048fd02c2652d7df7750e6aa0b630a4181",
+    "build-patch_detection\\guided-cnn-expanded-20261122T111132Z\\expanded-broad-paint.json": "74c938db9be7f817209ec190274e82580e604dc71a5c24cf8f533fde653c5903",
+    "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations-guided-extension-20261121T133846Z\\corpus-reviewed-v001-20261122T111132961281Z.json": "3daa37a973b87458d8a414c9374f92f3598b611e229a5b91ba02af8b022e0515"
+  },
+  "assets": "build-patch_detection\\guided-cnn-expanded-20261122T111132Z\\run",
+  "result": "docs\\validation\\raw\\b5-guided-cutout-cnn-expanded-result-v001-20261122T111132Z.json",
+  "comparison_plan": "b5-guided-cutout-cnn-overview-plan-v001-20261121T131909Z.json",
+  "comparison_plan_sha256": "fb086916fcdc631a2dcad6ca60e5b8fc97bc0240044967bc6983ac3c18d56dd9",
+  "comparison_result_sha256": "28e70fda104597f349449b5a43ca9748d50798c9bf1b6428dd450d4110703241",
+  "purpose": "Effect of extending the training set at fixed compute, with identical validation guides.",
+  "preservation_weights": [
+    2,
+    4
+  ],
+  "overview_context": true,
+  "extension_export": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations-guided-extension-20261121T133846Z\\corpus-reviewed-v001-20261122T111132961281Z.json",
+  "validation_guides": 58,
+  "extension_objects": [
+    {
+      "object_id": "b1f7327c3013ed32d69d25e9002abb7b",
+      "revision": 2,
+      "category": "person",
+      "name": "Grimpeuse assise",
+      "source": "IMG_4767.JPG",
+      "truth_sha256": "f18c8c84c84fedce8044fb530185829e17052ea57e6b61f979bada553ca547ec"
+    },
+    {
+      "object_id": "4bfb52cb2051055a507a4654e2c9ab17",
+      "revision": 2,
+      "category": "person",
+      "name": "Personne debout à gauche",
+      "source": "IMG_4767.JPG",
+      "truth_sha256": "79877d333d33d603e0b24b4ebd6741a1d6d88ca787103eb934e40a98063f0595"
+    },
+    {
+      "object_id": "f76343b023d7d58bc7dd947528d15244",
+      "revision": 2,
+      "category": "climbing_hold",
+      "name": "Grosse prise rouge à droite",
+      "source": "IMG_4767.JPG",
+      "truth_sha256": "a877555e05aaf3d0b7c6c4c68ec3cfa2f8fb842fe96316866d7df0b1e42e03b6"
+    },
+    {
+      "object_id": "3ee27c642d92265f4199babba229bfd5",
+      "revision": 2,
+      "category": "person",
+      "name": "Personne de droite",
+      "source": "IMG_5804.JPG",
+      "truth_sha256": "7c426a714bac8073de2aef0b770054fc1e04add09d8c58d101d086e8348e0a82"
+    },
+    {
+      "object_id": "52b255be405276c9c7f8fe31b1e1f417",
+      "revision": 2,
+      "category": "person",
+      "name": "Personne du milieu",
+      "source": "IMG_5804.JPG",
+      "truth_sha256": "adcf3c5cf8f6fc24241b92c4e15e1f36d9646c7b4b6bc399d8b173ee7782cd4e"
+    },
+    {
+      "object_id": "042c2a97ea19d0b477968e79b232e027",
+      "revision": 2,
+      "category": "person",
+      "name": "Personne de gauche",
+      "source": "IMG_5804.JPG",
+      "truth_sha256": "0b7a38db398328c15a37459e47d6f64dfc96121d4f120b2703152623b1b30528"
+    },
+    {
+      "object_id": "7ea609722d75a014793cd3483ae3eb9d",
+      "revision": 2,
+      "category": "person",
+      "name": "Personne de droite",
+      "source": "IMG_6258-Enhanced-NR.jpg",
+      "truth_sha256": "6845d66f0687a8248efd4ad8c717b27eeb285a78b92e1b62b2c45a477eb572dd"
+    },
+    {
+      "object_id": "fa801df1f55cf4958d5c4e7a8898d0ef",
+      "revision": 2,
+      "category": "person",
+      "name": "Personne de gauche",
+      "source": "IMG_6258-Enhanced-NR.jpg",
+      "truth_sha256": "7b985073b827235e1bcc64acf709422726591c2fe0022be4c574d03b43a36163"
+    },
+    {
+      "object_id": "cf4232fdeb756cfc57a052538320695f",
+      "revision": 2,
+      "category": "climbing_hold",
+      "name": "Prise rose en coupelle",
+      "source": "IMG_6258-Enhanced-NR.jpg",
+      "truth_sha256": "58a257a99cb3146e28178e3722252b2860828091aa8b80ebc4d75a4920ca5df0"
+    },
+    {
+      "object_id": "2204123c7e840a300c7f092f1c746739",
+      "revision": 2,
+      "category": "building",
+      "name": "Pan de toit au premier plan",
+      "source": "6V1A8931-2.jpg",
+      "truth_sha256": "9c4a8c89292d389403a558d88758962e687457f8419199e5ae42900f0cbb6333"
+    },
+    {
+      "object_id": "8da59b10f300ca94bd4d131a3c9d1c01",
+      "revision": 2,
+      "category": "tree",
+      "name": "Arbre élancé à droite",
+      "source": "6V1A8931-2.jpg",
+      "truth_sha256": "deb364b72c5dccaa85d3ec707b4964fc3d341d4e9f3f746df0984d096d520541"
+    },
+    {
+      "object_id": "79bac88b758f6b1edc1c881fcfcfbebf",
+      "revision": 2,
+      "category": "tree",
+      "name": "Canopée visible autour du ciel",
+      "source": "6V1A0277.jpg",
+      "truth_sha256": "fff013d76882599ae45c5f3cddb8d152d28ccbfdcd331562a7537217ac7b8c33"
+    },
+    {
+      "object_id": "03d2174ddb3e67d5b89bc5cbe7490fa4",
+      "revision": 2,
+      "category": "person",
+      "name": "Grimpeur sous le surplomb",
+      "source": "_MG_7862_DxO.jpg",
+      "truth_sha256": "8e75f4125e86dd4397e8df038ea04208938768327937f83be4b5a2ad2d1fe0a3"
+    },
+    {
+      "object_id": "6ac06f805efa8a1198212deeb2886f19",
+      "revision": 2,
+      "category": "rock",
+      "name": "Dalle du surplomb",
+      "source": "_MG_7862_DxO.jpg",
+      "truth_sha256": "1c15bc0998442f1d87434079a7fa100b4822c4910a98d602d5afb82382283f79"
+    },
+    {
+      "object_id": "e32ca389d20c1180c69a02ca76331e21",
+      "revision": 2,
+      "category": "rock",
+      "name": "Paroi rocheuse à droite",
+      "source": "IMG_5466.JPG",
+      "truth_sha256": "410ff1b894e52f604f6a08a5b7e96c1b51e536f5255d9ad563375cf2979f3bcd"
+    },
+    {
+      "object_id": "6e8e0310696a6d181dc295486cd55bd6",
+      "revision": 2,
+      "category": "sea",
+      "name": "Mer et écume",
+      "source": "IMG_5466.JPG",
+      "truth_sha256": "9caad105ebcb4e1bb678da6eb828d8cce4e7a67c691bca1df2c82e3f83494b9d"
+    },
+    {
+      "object_id": "1c287c6ea2a34d59b502f88afaf48fed",
+      "revision": 2,
+      "category": "rock",
+      "name": "Crête et versant",
+      "source": "IMG_5949.JPG",
+      "truth_sha256": "9d03ce4ae4543dfaa32ee0e584a86e8ee25d91332acfb8377e38bcc56a4a8c46"
+    },
+    {
+      "object_id": "0f9f3e8afe58bb1033eb82f7e3bc233a",
+      "revision": 2,
+      "category": "sky",
+      "name": "Ciel au-dessus des crêtes",
+      "source": "IMG_5949.JPG",
+      "truth_sha256": "3077ee7f687caf19e498872aabcf87acc12084074a977ca505e7c01b58bb0c65"
+    },
+    {
+      "object_id": "d76c9ee606d0b5dae2eb8ce801f6456c",
+      "revision": 2,
+      "category": "vegetation",
+      "name": "Branche feuillue au premier plan à droite",
+      "source": "IMG_8509.jpg",
+      "truth_sha256": "0a74f6cc63c376866de100a3b29e5050c7b124deeca6d3c4186a520f5c0343b5"
+    },
+    {
+      "object_id": "7449b1782b8a55e201a2831cf5d5be3f",
+      "revision": 2,
+      "category": "dog",
+      "name": "Chien au premier plan",
+      "source": "IMG_8569.jpg",
+      "truth_sha256": "64f6938867f84abd1ec06a456f140daf72b0237bd4f9cb7a792b8d42d8b034db"
+    },
+    {
+      "object_id": "4b4c7fefabb57527e544fefc4917162f",
+      "revision": 2,
+      "category": "person",
+      "name": "Personne debout",
+      "source": "IMG_8569.jpg",
+      "truth_sha256": "0156648839df323648021f6e4b9019b499434e6190fe9e291dd668bcfdbc8573"
+    },
+    {
+      "object_id": "b85b4755f71ea25a5569e53ab557c9d1",
+      "revision": 2,
+      "category": "other",
+      "name": "Grenouille verte",
+      "source": "IMG_8677.jpg",
+      "truth_sha256": "9df51fd551ffc645f4106995af33eb55925c41cff9d62d28659776e38f804e85"
+    },
+    {
+      "object_id": "932ac6c3aa3ab969eff6735794cb9420",
+      "revision": 3,
+      "category": "water",
+      "name": "Eau visible entre les berges",
+      "source": "IMG_8709.jpg",
+      "truth_sha256": "8fd144c1ef17a5c6bdeaa08e71f674dd195c68000615c2d1c6c7acb2abbc3943"
+    }
+  ],
+  "train_objects_before": 47,
+  "train_objects_after": 70,
+  "train_captures_before": 8,
+  "train_captures_after": 20,
+  "partition_checks": [
+    "capture_id",
+    "leakage_group",
+    "source_sha256",
+    "camera-number aliases and known source folders"
+  ],
+  "shared_folder_visual_audit": {
+    "train": [
+      "6V1A8931-2.jpg",
+      "IMG_8509.jpg"
+    ],
+    "validation": [
+      "6V1A0136-2.jpg"
+    ],
+    "result": "Distinct scenes: rooftop and garden, undergrowth, moonlit coast."
+  },
+  "reserved_test_opened": false,
+  "training_started": false
+}

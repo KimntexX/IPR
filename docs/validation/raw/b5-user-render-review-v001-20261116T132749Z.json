@@ -1,0 +1,1272 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-11-16T13:27:53.537376+00:00",
+  "campaign": "b5-interactive-user-reviews",
+  "split": "development",
+  "git_commit": "680a59948fb6e2759f715f30b95fae2e9f665365",
+  "analyser_sha256": "2236342aab410aedd977a720722cec8c1daf975e7da2bf3f4550b4ed6e6fd085",
+  "manifest_sha256": "30173fdfb83d314b8ab02acff0d259169f0656556372df02c81682bf3593a615",
+  "scope": "Existing saved masks only. No inference, training, threshold selection or reserved data.",
+  "limits": [
+    "No independent validation; user-selected trials are correlated.",
+    "Catalog target label persists across clicks; user may choose a different object.",
+    "Metrics against old manual truth are diagnostic; no global quality average.",
+    "Only selected candidate mask is saved; no oracle or alternative-mask comparison.",
+    "Measurements at <=1024 analysis pixels, not original definition."
+  ],
+  "counts": {
+    "reviews": 17,
+    "photos": 6,
+    "compatible_prompts": 4,
+    "reference_revealed": 5,
+    "chosen_other_than_suggested": 3
+  },
+  "predict_call_median_ms": 35.436099977232516,
+  "trials": [
+    {
+      "review_id": "3e07eddf4aed444b919ebae66fa75609",
+      "created_utc": "2026-11-16T13:19:23.739678+00:00",
+      "object_id": "3eec0b2b82a848838e563365e466e1d3",
+      "image_name": "IMG_5882.JPG",
+      "target_label_from_catalog_not_confirmation_of_intent": "arbrz",
+      "record_sha256": "ff457c80d643722866dc9a5d5d77630c6b1b3d780b7e41a9b4b145edc6173256",
+      "prediction_sha256": "73ee57f64f3bcb3493c51d85de3dc21790f96fea2d805c18a577b44c925c0625",
+      "source_sha256": "c882acc2eefb8b99fa2c8bde85c47b0d1200e2fc4bb69033ad5430fb8a92e78e",
+      "truth_sha256": "d731e5956fa3e7c06bbbb8ea0f48f309d7fb5c7adfad154f6418fc6ff72b8d38",
+      "model_sha256": "7402e0d864fa82708a20fbd15bc84245c2f26dff0eb43a4b5b93452deb34be69",
+      "points": [
+        [
+          0.3758400644491085,
+          0.6990950226244343
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "click_truth_labels": [
+        0
+      ],
+      "prompts_compatible_with_old_truth": false,
+      "selected_index": 2,
+      "selected_score": 0.8753460049629211,
+      "suggested_index": 2,
+      "selected_suggested": true,
+      "scores": [
+        0.06751283258199692,
+        0.7785813212394714,
+        0.8753460049629211
+      ],
+      "reference_revealed": false,
+      "analysis_size": [
+        683,
+        1024
+      ],
+      "source_size": [
+        3456,
+        5184
+      ],
+      "predict_ms": 36.01440001511946,
+      "preparation": {
+        "model_load_ms": 0.000500003807246685,
+        "encode_ms": 842.2846999601461,
+        "cache_reused": false
+      },
+      "metrics_against_old_truth_diagnostic_only": {
+        "iou": 0.0,
+        "boundary_f": 0,
+        "valid_pixels": 699392,
+        "boundary_radius_px": 2,
+        "true_positive_pixels": 0,
+        "false_positive_pixels": 2475,
+        "false_negative_pixels": 22640,
+        "precision": 0.0,
+        "recall": 0.0,
+        "predicted_fraction": 0.003538787975841874,
+        "truth_fraction": 0.03237097364568082
+      },
+      "intent_warning": "Intent is not recorded separately; even compatible prompts can target a subset."
+    },
+    {
+      "review_id": "3b62b66ac2684321aa9ab1b7a82d1bf7",
+      "created_utc": "2026-11-16T13:19:36.899582+00:00",
+      "object_id": "3eec0b2b82a848838e563365e466e1d3",
+      "image_name": "IMG_5882.JPG",
+      "target_label_from_catalog_not_confirmation_of_intent": "arbrz",
+      "record_sha256": "b6ed37187466d00b4df1e75ef9bd5664aef380ec248d68ec4372b7123fc94b75",
+      "prediction_sha256": "1e77d952d750329688ff93db5220ef36e2c00213ae0f2e90b2ef16d3022b8f7e",
+      "source_sha256": "c882acc2eefb8b99fa2c8bde85c47b0d1200e2fc4bb69033ad5430fb8a92e78e",
+      "truth_sha256": "d731e5956fa3e7c06bbbb8ea0f48f309d7fb5c7adfad154f6418fc6ff72b8d38",
+      "model_sha256": "7402e0d864fa82708a20fbd15bc84245c2f26dff0eb43a4b5b93452deb34be69",
+      "points": [
+        [
+          0.5467998049566453,
+          0.7950226244343891
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "click_truth_labels": [
+        0
+      ],
+      "prompts_compatible_with_old_truth": false,
+      "selected_index": 2,
+      "selected_score": 0.9366142749786377,
+      "suggested_index": 2,
+      "selected_suggested": true,
+      "scores": [
+        0.5323793292045593,
+        0.5964053273200989,
+        0.9366142749786377
+      ],
+      "reference_revealed": false,
+      "analysis_size": [
+        683,
+        1024
+      ],
+      "source_size": [
+        3456,
+        5184
+      ],
+      "predict_ms": 33.815399976447225,
+      "preparation": {
+        "model_load_ms": 0.000500003807246685,
+        "encode_ms": 842.2846999601461,
+        "cache_reused": false
+      },
+      "metrics_against_old_truth_diagnostic_only": {
+        "iou": 0.0,
+        "boundary_f": 0,
+        "valid_pixels": 699392,
+        "boundary_radius_px": 2,
+        "true_positive_pixels": 0,
+        "false_positive_pixels": 1774,
+        "false_negative_pixels": 22640,
+        "precision": 0.0,
+        "recall": 0.0,
+        "predicted_fraction": 0.0025364888360175693,
+        "truth_fraction": 0.03237097364568082
+      },
+      "intent_warning": "Intent is not recorded separately; even compatible prompts can target a subset."
+    },
+    {
+      "review_id": "15107bba73244c80bc065b7eedb9f6fe",
+      "created_utc": "2026-11-16T13:19:49.354037+00:00",
+      "object_id": "3eec0b2b82a848838e563365e466e1d3",
+      "image_name": "IMG_5882.JPG",
+      "target_label_from_catalog_not_confirmation_of_intent": "arbrz",
+      "record_sha256": "76eaa1e7d57b04d240852d9af15a95716219759945b5df94dcc2274c3d783f96",
+      "prediction_sha256": "08482b8226d6f7c6adab66eb9ea5ee537fe48d3fdeb174c823b18459c458afa6",
+      "source_sha256": "c882acc2eefb8b99fa2c8bde85c47b0d1200e2fc4bb69033ad5430fb8a92e78e",
+      "truth_sha256": "d731e5956fa3e7c06bbbb8ea0f48f309d7fb5c7adfad154f6418fc6ff72b8d38",
+      "model_sha256": "7402e0d864fa82708a20fbd15bc84245c2f26dff0eb43a4b5b93452deb34be69",
+      "points": [
+        [
+          0.440271708562281,
+          0.4942753461125019
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "click_truth_labels": [
+        0
+      ],
+      "prompts_compatible_with_old_truth": false,
+      "selected_index": 1,
+      "selected_score": 0.8907689452171326,
+      "suggested_index": 1,
+      "selected_suggested": true,
+      "scores": [
+        0.023775340989232063,
+        0.8907689452171326,
+        0.4195405840873718
+      ],
+      "reference_revealed": false,
+      "analysis_size": [
+        683,
+        1024
+      ],
+      "source_size": [
+        3456,
+        5184
+      ],
+      "predict_ms": 33.38910004822537,
+      "preparation": {
+        "model_load_ms": 0.000500003807246685,
+        "encode_ms": 842.2846999601461,
+        "cache_reused": false
+      },
+      "metrics_against_old_truth_diagnostic_only": {
+        "iou": 0.0,
+        "boundary_f": 0,
+        "valid_pixels": 699392,
+        "boundary_radius_px": 2,
+        "true_positive_pixels": 0,
+        "false_positive_pixels": 2527,
+        "false_negative_pixels": 22640,
+        "precision": 0.0,
+        "recall": 0.0,
+        "predicted_fraction": 0.003613138268667643,
+        "truth_fraction": 0.03237097364568082
+      },
+      "intent_warning": "Intent is not recorded separately; even compatible prompts can target a subset."
+    },
+    {
+      "review_id": "e078db933efd4913b60f35088a482741",
+      "created_utc": "2026-11-16T13:20:16.572899+00:00",
+      "object_id": "3eec0b2b82a848838e563365e466e1d3",
+      "image_name": "IMG_5882.JPG",
+      "target_label_from_catalog_not_confirmation_of_intent": "arbrz",
+      "record_sha256": "578b8b641767853f1707ff7b7d0402a86750e2adffffbd6113adb9e3eb017c93",
+      "prediction_sha256": "4e008c01711046f675c347ef2e00e243bf29e97995b4de400142c7bb3d6268ff",
+      "source_sha256": "c882acc2eefb8b99fa2c8bde85c47b0d1200e2fc4bb69033ad5430fb8a92e78e",
+      "truth_sha256": "d731e5956fa3e7c06bbbb8ea0f48f309d7fb5c7adfad154f6418fc6ff72b8d38",
+      "model_sha256": "7402e0d864fa82708a20fbd15bc84245c2f26dff0eb43a4b5b93452deb34be69",
+      "points": [
+        [
+          0.24436464327434776,
+          0.3432916579492248
+        ],
+        [
+          0.440271708562281,
+          0.5039715462697766
+        ],
+        [
+          0.4243499329381733,
+          0.4481029644111939
+        ],
+        [
+          0.47973002206550425,
+          0.4827322506871749
+        ],
+        [
+          0.6071042270583654,
+          0.6618810916882498
+        ],
+        [
+          0.6797905940379873,
+          0.7140558830107279
+        ]
+      ],
+      "labels": [
+        1,
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "click_truth_labels": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "prompts_compatible_with_old_truth": false,
+      "selected_index": 2,
+      "selected_score": 0.6516799330711365,
+      "suggested_index": 2,
+      "selected_suggested": true,
+      "scores": [
+        0.5903294086456299,
+        0.6238992214202881,
+        0.6516799330711365
+      ],
+      "reference_revealed": false,
+      "analysis_size": [
+        683,
+        1024
+      ],
+      "source_size": [
+        3456,
+        5184
+      ],
+      "predict_ms": 30.88689997093752,
+      "preparation": {
+        "model_load_ms": 0.000500003807246685,
+        "encode_ms": 842.2846999601461,
+        "cache_reused": false
+      },
+      "metrics_against_old_truth_diagnostic_only": {
+        "iou": 0.0,
+        "boundary_f": 0,
+        "valid_pixels": 699392,
+        "boundary_radius_px": 2,
+        "true_positive_pixels": 0,
+        "false_positive_pixels": 74621,
+        "false_negative_pixels": 22640,
+        "precision": 0.0,
+        "recall": 0.0,
+        "predicted_fraction": 0.10669410001830161,
+        "truth_fraction": 0.03237097364568082
+      },
+      "intent_warning": "Intent is not recorded separately; even compatible prompts can target a subset."
+    },
+    {
+      "review_id": "2ad130db045045b09baf59b6ec6200e6",
+      "created_utc": "2026-11-16T13:15:43.278692+00:00",
+      "object_id": "028bffd6c10b48af98a61693dd07decf",
+      "image_name": "IMG_3875.JPG",
+      "target_label_from_catalog_not_confirmation_of_intent": "Humain",
+      "record_sha256": "01c22df265549467722161ed2db970a834ed4a55bf77f60582037cb29cdc8e00",
+      "prediction_sha256": "52311fd17e05bbb34d8fe88eb5afa3a0a103592e2a6d67c3f96343e0450e3962",
+      "source_sha256": "a7bb8642b804399ad7a4252a25bf114f3a21a8b20635a996a358b4417d75c0d7",
+      "truth_sha256": "bd4d1f3edcc12a083266c05538dc38e4cf582662f4fea928ff07f051b5f48b37",
+      "model_sha256": "7402e0d864fa82708a20fbd15bc84245c2f26dff0eb43a4b5b93452deb34be69",
+      "points": [
+        [
+          0.6150828083147848,
+          0.6692307692307692
+        ],
+        [
+          0.6126683517561399,
+          0.4592760180995475
+        ]
+      ],
+      "labels": [
+        1,
+        1
+      ],
+      "click_truth_labels": [
+        0,
+        0
+      ],
+      "prompts_compatible_with_old_truth": false,
+      "selected_index": 0,
+      "selected_score": 0.9156429767608643,
+      "suggested_index": 0,
+      "selected_suggested": true,
+      "scores": [
+        0.9156429767608643,
+        0.5863317251205444,
+        0.7658604979515076
+      ],
+      "reference_revealed": true,
+      "analysis_size": [
+        1024,
+        683
+      ],
+      "source_size": [
+        5184,
+        3456
+      ],
+      "predict_ms": 35.436099977232516,
+      "preparation": {
+        "model_load_ms": 0.000400003045797348,
+        "encode_ms": 861.6305000032298,
+        "cache_reused": false
+      },
+      "metrics_against_old_truth_diagnostic_only": {
+        "iou": 1.9383726715298284e-05,
+        "boundary_f": 0.007664793050587634,
+        "valid_pixels": 699392,
+        "boundary_radius_px": 2,
+        "true_positive_pixels": 3,
+        "false_positive_pixels": 61514,
+        "false_negative_pixels": 93252,
+        "precision": 4.876700749386348e-05,
+        "recall": 3.216985684413704e-05,
+        "predicted_fraction": 0.0879578262262079,
+        "truth_fraction": 0.1333372414897511
+      },
+      "intent_warning": "Intent is not recorded separately; even compatible prompts can target a subset."
+    },
+    {
+      "review_id": "8b2b4ab09c054318b4c2521ae6e733bc",
+      "created_utc": "2026-11-16T13:16:18.901637+00:00",
+      "object_id": "028bffd6c10b48af98a61693dd07decf",
+      "image_name": "IMG_3875.JPG",
+      "target_label_from_catalog_not_confirmation_of_intent": "Humain",
+      "record_sha256": "4c5c7d70a33418bd1372900e126b76a7c5c0af7c255c751b90d6fe83b23dac2a",
+      "prediction_sha256": "f307a1bafd59925ce2c016f094b3dbc40b38639236e6c76c9f6331e041039975",
+      "source_sha256": "a7bb8642b804399ad7a4252a25bf114f3a21a8b20635a996a358b4417d75c0d7",
+      "truth_sha256": "bd4d1f3edcc12a083266c05538dc38e4cf582662f4fea928ff07f051b5f48b37",
+      "model_sha256": "7402e0d864fa82708a20fbd15bc84245c2f26dff0eb43a4b5b93452deb34be69",
+      "points": [
+        [
+          0.42494435432149996,
+          0.5506787330316743
+        ],
+        [
+          0.44124193609235296,
+          0.46199095022624437
+        ],
+        [
+          0.4533142188855774,
+          0.5850678733031675
+        ],
+        [
+          0.4110612291092919,
+          0.6638009049773755
+        ],
+        [
+          0.39898894631606746,
+          0.5733031674208144
+        ]
+      ],
+      "labels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "click_truth_labels": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "prompts_compatible_with_old_truth": false,
+      "selected_index": 0,
+      "selected_score": 0.5718480944633484,
+      "suggested_index": 0,
+      "selected_suggested": true,
+      "scores": [
+        0.5718480944633484,
+        0.49036332964897156,
+        0.5620629787445068
+      ],
+      "reference_revealed": true,
+      "analysis_size": [
+        1024,
+        683
+      ],
+      "source_size": [
+        5184,
+        3456
+      ],
+      "predict_ms": 36.92749998299405,
+      "preparation": {
+        "model_load_ms": 0.000400003045797348,
+        "encode_ms": 861.6305000032298,
+        "cache_reused": false
+      },
+      "metrics_against_old_truth_diagnostic_only": {
+        "iou": 0.0,
+        "boundary_f": 0,
+        "valid_pixels": 699392,
+        "boundary_radius_px": 2,
+        "true_positive_pixels": 0,
+        "false_positive_pixels": 92671,
+        "false_negative_pixels": 93255,
+        "precision": 0.0,
+        "recall": 0.0,
+        "predicted_fraction": 0.13250223050878476,
+        "truth_fraction": 0.1333372414897511
+      },
+      "intent_warning": "Intent is not recorded separately; even compatible prompts can target a subset."
+    },
+    {
+      "review_id": "898f093dd9274c55a4f2370bdcb9ba1d",
+      "created_utc": "2026-11-16T13:20:37.109407+00:00",
+      "object_id": "3b091467087a416db8577feb6ac7d3fd",
+      "image_name": "IMG_6258-Enhanced-NR.jpg",
+      "target_label_from_catalog_not_confirmation_of_intent": "prise d'escalade",
+      "record_sha256": "efa706a23aef02b4ecc5c3416585d15f06d032d78eb185f7f12cea40affa074d",
+      "prediction_sha256": "e23fbefcaea358d8cb45c1e1efa880a01f03de611588e54ea677357c614b3e0b",
+      "source_sha256": "e022eb3b0cfb5dbc0418d07efc52cbc7f56b55b4300c8cea4ca6fe338a0d497e",
+      "truth_sha256": "f687f9208ff8acf9db36700457bbb5384a943e463cf1c24cb49478fff0f65e12",
+      "model_sha256": "7402e0d864fa82708a20fbd15bc84245c2f26dff0eb43a4b5b93452deb34be69",
+      "points": [
+        [
+          0.4694608747270453,
+          0.2429864253393665
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "click_truth_labels": [
+        0
+      ],
+      "prompts_compatible_with_old_truth": false,
+      "selected_index": 2,
+      "selected_score": 0.9435250759124756,
+      "suggested_index": 2,
+      "selected_suggested": true,
+      "scores": [
+        0.6067633628845215,
+        0.14593012630939484,
+        0.9435250759124756
+      ],
+      "reference_revealed": false,
+      "analysis_size": [
+        683,
+        1024
+      ],
+      "source_size": [
+        3456,
+        5184
+      ],
+      "predict_ms": 42.80329996254295,
+      "preparation": {
+        "model_load_ms": 0.000600004568696022,
+        "encode_ms": 814.3470999784768,
+        "cache_reused": false
+      },
+      "metrics_against_old_truth_diagnostic_only": {
+        "iou": 0.0,
+        "boundary_f": 0,
+        "valid_pixels": 699392,
+        "boundary_radius_px": 2,
+        "true_positive_pixels": 0,
+        "false_positive_pixels": 9373,
+        "false_negative_pixels": 15120,
+        "precision": 0.0,
+        "recall": 0.0,
+        "predicted_fraction": 0.013401640281844802,
+        "truth_fraction": 0.021618777452415812
+      },
+      "intent_warning": "Intent is not recorded separately; even compatible prompts can target a subset."
+    },
+    {
+      "review_id": "ee8c62e28f0a4b8b90ce0fd83ab72445",
+      "created_utc": "2026-11-16T13:20:44.157753+00:00",
+      "object_id": "3b091467087a416db8577feb6ac7d3fd",
+      "image_name": "IMG_6258-Enhanced-NR.jpg",
+      "target_label_from_catalog_not_confirmation_of_intent": "prise d'escalade",
+      "record_sha256": "5ff3ec01f5b94e417557924db807d5e5febacda36df41d3f947483cf5cba31ba",
+      "prediction_sha256": "a175a8dd91c7248c67ab7d1ec6aa0dbb23e4414e19e50eee7f0769bae621457f",
+      "source_sha256": "e022eb3b0cfb5dbc0418d07efc52cbc7f56b55b4300c8cea4ca6fe338a0d497e",
+      "truth_sha256": "f687f9208ff8acf9db36700457bbb5384a943e463cf1c24cb49478fff0f65e12",
+      "model_sha256": "7402e0d864fa82708a20fbd15bc84245c2f26dff0eb43a4b5b93452deb34be69",
+      "points": [
+        [
+          0.29282222126076235,
+          0.10273354928541024
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "click_truth_labels": [
+        0
+      ],
+      "prompts_compatible_with_old_truth": false,
+      "selected_index": 2,
+      "selected_score": 0.973370373249054,
+      "suggested_index": 2,
+      "selected_suggested": true,
+      "scores": [
+        0.3156985342502594,
+        0.33634504675865173,
+        0.973370373249054
+      ],
+      "reference_revealed": false,
+      "analysis_size": [
+        683,
+        1024
+      ],
+      "source_size": [
+        3456,
+        5184
+      ],
+      "predict_ms": 36.25930001726374,
+      "preparation": {
+        "model_load_ms": 0.000600004568696022,
+        "encode_ms": 814.3470999784768,
+        "cache_reused": false
+      },
+      "metrics_against_old_truth_diagnostic_only": {
+        "iou": 0.0,
+        "boundary_f": 0,
+        "valid_pixels": 699392,
+        "boundary_radius_px": 2,
+        "true_positive_pixels": 0,
+        "false_positive_pixels": 1688,
+        "false_negative_pixels": 15120,
+        "precision": 0.0,
+        "recall": 0.0,
+        "predicted_fraction": 0.0024135248901903366,
+        "truth_fraction": 0.021618777452415812
+      },
+      "intent_warning": "Intent is not recorded separately; even compatible prompts can target a subset."
+    },
+    {
+      "review_id": "3ec7ddd7a87b4fe7ab593c07464511ba",
+      "created_utc": "2026-11-16T13:20:47.797891+00:00",
+      "object_id": "3b091467087a416db8577feb6ac7d3fd",
+      "image_name": "IMG_6258-Enhanced-NR.jpg",
+      "target_label_from_catalog_not_confirmation_of_intent": "prise d'escalade",
+      "record_sha256": "5b61878c7588433e7a1af669730895a3368207b0015d95871cde43f75f3b94ea",
+      "prediction_sha256": "fec2da9a5ec84ec5449fd91a1d4d4c16da856a1eded32d1e670c38d7ba312eee",
+      "source_sha256": "e022eb3b0cfb5dbc0418d07efc52cbc7f56b55b4300c8cea4ca6fe338a0d497e",
+      "truth_sha256": "f687f9208ff8acf9db36700457bbb5384a943e463cf1c24cb49478fff0f65e12",
+      "model_sha256": "7402e0d864fa82708a20fbd15bc84245c2f26dff0eb43a4b5b93452deb34be69",
+      "points": [
+        [
+          0.10591442045602042,
+          0.3183585718305185
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "click_truth_labels": [
+        255
+      ],
+      "prompts_compatible_with_old_truth": true,
+      "selected_index": 2,
+      "selected_score": 0.9786948561668396,
+      "suggested_index": 2,
+      "selected_suggested": true,
+      "scores": [
+        0.04243094474077225,
+        0.9679206013679504,
+        0.9786948561668396
+      ],
+      "reference_revealed": false,
+      "analysis_size": [
+        683,
+        1024
+      ],
+      "source_size": [
+        3456,
+        5184
+      ],
+      "predict_ms": 48.10019995784387,
+      "preparation": {
+        "model_load_ms": 0.000600004568696022,
+        "encode_ms": 814.3470999784768,
+        "cache_reused": false
+      },
+      "metrics_against_old_truth_diagnostic_only": {
+        "iou": 0.9631433460576544,
+        "boundary_f": 0.985086416038215,
+        "valid_pixels": 699392,
+        "boundary_radius_px": 2,
+        "true_positive_pixels": 14634,
+        "false_positive_pixels": 74,
+        "false_negative_pixels": 486,
+        "precision": 0.9949687245036715,
+        "recall": 0.9678571428571429,
+        "predicted_fraction": 0.021029694363103955,
+        "truth_fraction": 0.021618777452415812
+      },
+      "intent_warning": "Intent is not recorded separately; even compatible prompts can target a subset."
+    },
+    {
+      "review_id": "3082bb5f842c40ddb08142c3d1c06eee",
+      "created_utc": "2026-11-16T13:20:52.661669+00:00",
+      "object_id": "3b091467087a416db8577feb6ac7d3fd",
+      "image_name": "IMG_6258-Enhanced-NR.jpg",
+      "target_label_from_catalog_not_confirmation_of_intent": "prise d'escalade",
+      "record_sha256": "e495a7f85426c5c2e9d06cce17968c9e2d3b092a106d9162fd8fcf641e0fe639",
+      "prediction_sha256": "e075ed6f68ef6e0ca6684830e13358e79de37a5baa756a3681ed6bba8b3a9312",
+      "source_sha256": "e022eb3b0cfb5dbc0418d07efc52cbc7f56b55b4300c8cea4ca6fe338a0d497e",
+      "truth_sha256": "f687f9208ff8acf9db36700457bbb5384a943e463cf1c24cb49478fff0f65e12",
+      "model_sha256": "7402e0d864fa82708a20fbd15bc84245c2f26dff0eb43a4b5b93452deb34be69",
+      "points": [
+        [
+          0.6964046207761866,
+          0.25279378981466116
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "click_truth_labels": [
+        0
+      ],
+      "prompts_compatible_with_old_truth": false,
+      "selected_index": 2,
+      "selected_score": 0.9596010446548462,
+      "suggested_index": 2,
+      "selected_suggested": true,
+      "scores": [
+        0.017591480165719986,
+        0.41820579767227173,
+        0.9596010446548462
+      ],
+      "reference_revealed": false,
+      "analysis_size": [
+        683,
+        1024
+      ],
+      "source_size": [
+        3456,
+        5184
+      ],
+      "predict_ms": 40.830799960531294,
+      "preparation": {
+        "model_load_ms": 0.000600004568696022,
+        "encode_ms": 814.3470999784768,
+        "cache_reused": false
+      },
+      "metrics_against_old_truth_diagnostic_only": {
+        "iou": 0.0,
+        "boundary_f": 0,
+        "valid_pixels": 699392,
+        "boundary_radius_px": 2,
+        "true_positive_pixels": 0,
+        "false_positive_pixels": 1002,
+        "false_negative_pixels": 15120,
+        "precision": 0.0,
+        "recall": 0.0,
+        "predicted_fraction": 0.0014326729502196194,
+        "truth_fraction": 0.021618777452415812
+      },
+      "intent_warning": "Intent is not recorded separately; even compatible prompts can target a subset."
+    },
+    {
+      "review_id": "8f699f7d92df4cb4b352e14e2ac7c579",
+      "created_utc": "2026-11-16T13:20:56.830340+00:00",
+      "object_id": "3b091467087a416db8577feb6ac7d3fd",
+      "image_name": "IMG_6258-Enhanced-NR.jpg",
+      "target_label_from_catalog_not_confirmation_of_intent": "prise d'escalade",
+      "record_sha256": "fd8b0a590e04dc92545fde5e1e3563db45a84d627f8d59995f138e391f1e947e",
+      "prediction_sha256": "440b5f5652993150422f2b5847d33df26aeecf906189a52ea344c20810f5bbce",
+      "source_sha256": "e022eb3b0cfb5dbc0418d07efc52cbc7f56b55b4300c8cea4ca6fe338a0d497e",
+      "truth_sha256": "f687f9208ff8acf9db36700457bbb5384a943e463cf1c24cb49478fff0f65e12",
+      "model_sha256": "7402e0d864fa82708a20fbd15bc84245c2f26dff0eb43a4b5b93452deb34be69",
+      "points": [
+        [
+          0.6880976074070869,
+          0.1863055601647777
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "click_truth_labels": [
+        0
+      ],
+      "prompts_compatible_with_old_truth": false,
+      "selected_index": 2,
+      "selected_score": 0.9705251455307007,
+      "suggested_index": 2,
+      "selected_suggested": true,
+      "scores": [
+        0.35668617486953735,
+        0.9386369585990906,
+        0.9705251455307007
+      ],
+      "reference_revealed": false,
+      "analysis_size": [
+        683,
+        1024
+      ],
+      "source_size": [
+        3456,
+        5184
+      ],
+      "predict_ms": 31.622499984223396,
+      "preparation": {
+        "model_load_ms": 0.000600004568696022,
+        "encode_ms": 814.3470999784768,
+        "cache_reused": false
+      },
+      "metrics_against_old_truth_diagnostic_only": {
+        "iou": 0.0,
+        "boundary_f": 0,
+        "valid_pixels": 699392,
+        "boundary_radius_px": 2,
+        "true_positive_pixels": 0,
+        "false_positive_pixels": 686,
+        "false_negative_pixels": 15120,
+        "precision": 0.0,
+        "recall": 0.0,
+        "predicted_fraction": 0.0009808519399707174,
+        "truth_fraction": 0.021618777452415812
+      },
+      "intent_warning": "Intent is not recorded separately; even compatible prompts can target a subset."
+    },
+    {
+      "review_id": "727369cd51374c7b909ea19d0841cc72",
+      "created_utc": "2026-11-16T13:21:03.995343+00:00",
+      "object_id": "3b091467087a416db8577feb6ac7d3fd",
+      "image_name": "IMG_6258-Enhanced-NR.jpg",
+      "target_label_from_catalog_not_confirmation_of_intent": "prise d'escalade",
+      "record_sha256": "d442725885e359013e4dfb4710bf742759d895e6c753e4d536edfd5913814b56",
+      "prediction_sha256": "af01ba48fb231f38761aaf80ade614da95be033e7779a7256ee34122bbd3033a",
+      "source_sha256": "e022eb3b0cfb5dbc0418d07efc52cbc7f56b55b4300c8cea4ca6fe338a0d497e",
+      "truth_sha256": "f687f9208ff8acf9db36700457bbb5384a943e463cf1c24cb49478fff0f65e12",
+      "model_sha256": "7402e0d864fa82708a20fbd15bc84245c2f26dff0eb43a4b5b93452deb34be69",
+      "points": [
+        [
+          0.5074200666291697,
+          0.14890593098671823
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "click_truth_labels": [
+        0
+      ],
+      "prompts_compatible_with_old_truth": false,
+      "selected_index": 2,
+      "selected_score": 0.9192447066307068,
+      "suggested_index": 2,
+      "selected_suggested": true,
+      "scores": [
+        0.6393505334854126,
+        0.45814841985702515,
+        0.9192447066307068
+      ],
+      "reference_revealed": false,
+      "analysis_size": [
+        683,
+        1024
+      ],
+      "source_size": [
+        3456,
+        5184
+      ],
+      "predict_ms": 35.28020001249388,
+      "preparation": {
+        "model_load_ms": 0.000600004568696022,
+        "encode_ms": 814.3470999784768,
+        "cache_reused": false
+      },
+      "metrics_against_old_truth_diagnostic_only": {
+        "iou": 0.0,
+        "boundary_f": 0,
+        "valid_pixels": 699392,
+        "boundary_radius_px": 2,
+        "true_positive_pixels": 0,
+        "false_positive_pixels": 1761,
+        "false_negative_pixels": 15120,
+        "precision": 0.0,
+        "recall": 0.0,
+        "predicted_fraction": 0.0025179012628111274,
+        "truth_fraction": 0.021618777452415812
+      },
+      "intent_warning": "Intent is not recorded separately; even compatible prompts can target a subset."
+    },
+    {
+      "review_id": "51e54764bd9345e39eb80af2c6637fe5",
+      "created_utc": "2026-11-16T13:15:25.172549+00:00",
+      "object_id": "0140e82ae0bd487793795e9e34573f05",
+      "image_name": "IMG_4330.JPG",
+      "target_label_from_catalog_not_confirmation_of_intent": "prise d'escalade",
+      "record_sha256": "3e2b41222ffca9e678335840193f6ace4e3ca68d1725ab780f921f8ce8c2b2e0",
+      "prediction_sha256": "12c5eb64e500298a0ec5b55dacc445179e6446b52ce4f9d920ab6ff3d2098e28",
+      "source_sha256": "42e9167db31461508a803b300372797faf8776be507c9fa128a3804cac5d6b81",
+      "truth_sha256": "8f5cdd6484199acc1c060a4489aa74c5192715e007e9d36ef064974717fa4453",
+      "model_sha256": "7402e0d864fa82708a20fbd15bc84245c2f26dff0eb43a4b5b93452deb34be69",
+      "points": [
+        [
+          0.8873624626343574,
+          0.3235294117647059
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "click_truth_labels": [
+        255
+      ],
+      "prompts_compatible_with_old_truth": true,
+      "selected_index": 1,
+      "selected_score": 0.9816083312034607,
+      "suggested_index": 1,
+      "selected_suggested": true,
+      "scores": [
+        0.4062783718109131,
+        0.9816083312034607,
+        0.5890271067619324
+      ],
+      "reference_revealed": true,
+      "analysis_size": [
+        683,
+        1024
+      ],
+      "source_size": [
+        3456,
+        5184
+      ],
+      "predict_ms": 37.156399979721755,
+      "preparation": {
+        "model_load_ms": 0.00100000761449337,
+        "encode_ms": 866.3893999764696,
+        "cache_reused": false
+      },
+      "metrics_against_old_truth_diagnostic_only": {
+        "iou": 0.9490981963927856,
+        "boundary_f": 0.9406158794448747,
+        "valid_pixels": 699392,
+        "boundary_radius_px": 2,
+        "true_positive_pixels": 9472,
+        "false_positive_pixels": 66,
+        "false_negative_pixels": 442,
+        "precision": 0.993080310337597,
+        "recall": 0.9554165826104498,
+        "predicted_fraction": 0.01363755948023426,
+        "truth_fraction": 0.01417516928989751
+      },
+      "intent_warning": "Intent is not recorded separately; even compatible prompts can target a subset."
+    },
+    {
+      "review_id": "72ac7959dc754837be44829293784dcf",
+      "created_utc": "2026-11-16T13:16:44.643898+00:00",
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "image_name": "IMG_5870.JPG",
+      "target_label_from_catalog_not_confirmation_of_intent": "Ciel",
+      "record_sha256": "4ee1b5af26443c5165e41368859b44dfd668973f34bc0fa65e23b94cb6034e95",
+      "prediction_sha256": "a6ce60b892a3d38eaa4140f53a26991c326310a936bf1844af8cdeb3d6d82da8",
+      "source_sha256": "18e92b6b4a1def7cbb6f0d833dad0dda10cb944ea45c64d9c7fa2726b8c9ecfb",
+      "truth_sha256": "b85d630777d47bf8ebb9dd7de2cafb5f0cb454df646fae256a209bd515f40359",
+      "model_sha256": "7402e0d864fa82708a20fbd15bc84245c2f26dff0eb43a4b5b93452deb34be69",
+      "points": [
+        [
+          0.46357565925981814,
+          0.32895927601809954
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "click_truth_labels": [
+        255
+      ],
+      "prompts_compatible_with_old_truth": true,
+      "selected_index": 2,
+      "selected_score": 0.9879447221755981,
+      "suggested_index": 0,
+      "selected_suggested": false,
+      "scores": [
+        0.991689145565033,
+        0.092605821788311,
+        0.9879447221755981
+      ],
+      "reference_revealed": false,
+      "analysis_size": [
+        1024,
+        683
+      ],
+      "source_size": [
+        5184,
+        3456
+      ],
+      "predict_ms": 32.86059998208657,
+      "preparation": {
+        "model_load_ms": 0.000500003807246685,
+        "encode_ms": 893.5089000151493,
+        "cache_reused": false
+      },
+      "metrics_against_old_truth_diagnostic_only": {
+        "iou": 0.9784479882564889,
+        "boundary_f": 0.4221261537651841,
+        "valid_pixels": 699392,
+        "boundary_radius_px": 2,
+        "true_positive_pixels": 366600,
+        "false_positive_pixels": 3955,
+        "false_negative_pixels": 4120,
+        "precision": 0.9893268205799409,
+        "recall": 0.9888864911523522,
+        "predicted_fraction": 0.5298244761163983,
+        "truth_fraction": 0.5300603953147877
+      },
+      "intent_warning": "Intent is not recorded separately; even compatible prompts can target a subset."
+    },
+    {
+      "review_id": "b6ab3fec5bed4219aaba51bd50234925",
+      "created_utc": "2026-11-16T13:17:19.724107+00:00",
+      "object_id": "aa7e8fc9e51d42c785f43a766ecdbf49",
+      "image_name": "IMG_5932.JPG",
+      "target_label_from_catalog_not_confirmation_of_intent": "eau",
+      "record_sha256": "e0f2bda7b92f12b9c03fd61070a09506012f15caa4c26721e9f88b3e19837404",
+      "prediction_sha256": "14e0dd17a3392b9c6182ff69811ed0ec104e132135c2e650de15301c6718707e",
+      "source_sha256": "ab71a0ffa2d537997b811e74102660c1cbb7898e01d83e2df3859f065ef693d1",
+      "truth_sha256": "853265499c8d2216bdfd7f806d50a246f4d127eabb595c11ed67120894dcad0e",
+      "model_sha256": "7402e0d864fa82708a20fbd15bc84245c2f26dff0eb43a4b5b93452deb34be69",
+      "points": [
+        [
+          0.6797684920180627,
+          0.8131221719457014
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "click_truth_labels": [
+        255
+      ],
+      "prompts_compatible_with_old_truth": true,
+      "selected_index": 0,
+      "selected_score": 0.9909518957138062,
+      "suggested_index": 2,
+      "selected_suggested": false,
+      "scores": [
+        0.9909518957138062,
+        0.12895417213439941,
+        0.9957122802734375
+      ],
+      "reference_revealed": false,
+      "analysis_size": [
+        683,
+        1024
+      ],
+      "source_size": [
+        3456,
+        5184
+      ],
+      "predict_ms": 29.27050000289455,
+      "preparation": {
+        "model_load_ms": 0.000100000761449337,
+        "encode_ms": 821.3325000251643,
+        "cache_reused": false
+      },
+      "metrics_against_old_truth_diagnostic_only": {
+        "iou": 0.9878509730375046,
+        "boundary_f": 0.8775802411737583,
+        "valid_pixels": 699392,
+        "boundary_radius_px": 2,
+        "true_positive_pixels": 239136,
+        "false_positive_pixels": 126,
+        "false_negative_pixels": 2815,
+        "precision": 0.9994733806454849,
+        "recall": 0.9883654128315238,
+        "predicted_fraction": 0.34209999542459735,
+        "truth_fraction": 0.34594476345168373
+      },
+      "intent_warning": "Intent is not recorded separately; even compatible prompts can target a subset."
+    },
+    {
+      "review_id": "f3b4d481eb7041358e2d1f214c2ced1b",
+      "created_utc": "2026-11-16T13:18:26.372247+00:00",
+      "object_id": "aa7e8fc9e51d42c785f43a766ecdbf49",
+      "image_name": "IMG_5932.JPG",
+      "target_label_from_catalog_not_confirmation_of_intent": "eau",
+      "record_sha256": "a07234add6371725fe412aed19621ba538489e876eb27c127969684e1cbf16eb",
+      "prediction_sha256": "2449aac39c4770fee5f658eb528866fe9118d950d05698fc496ae342e43d5a41",
+      "source_sha256": "ab71a0ffa2d537997b811e74102660c1cbb7898e01d83e2df3859f065ef693d1",
+      "truth_sha256": "853265499c8d2216bdfd7f806d50a246f4d127eabb595c11ed67120894dcad0e",
+      "model_sha256": "7402e0d864fa82708a20fbd15bc84245c2f26dff0eb43a4b5b93452deb34be69",
+      "points": [
+        [
+          0.3622718310754945,
+          0.39592760180995473
+        ],
+        [
+          0.27966945009302124,
+          0.4573374407514555
+        ],
+        [
+          0.40981265954224894,
+          0.44302400242405005
+        ],
+        [
+          0.27887787503959577,
+          0.4275901162041689
+        ],
+        [
+          0.28135019662682625,
+          0.4196748344541496
+        ],
+        [
+          0.27986680367448796,
+          0.42495168895416247
+        ],
+        [
+          0.3441471649424799,
+          0.34546906804771843
+        ],
+        [
+          0.41386663370237886,
+          0.47376259307928165
+        ],
+        [
+          0.4400732425270217,
+          0.4826672850480534
+        ],
+        [
+          0.4534237790980662,
+          0.4856355157043106
+        ],
+        [
+          0.24822108735793807,
+          0.45397438870423334
+        ],
+        [
+          0.24822108735793807,
+          0.4506763546417253
+        ],
+        [
+          0.34167484335524945,
+          0.3586612042977506
+        ],
+        [
+          0.3614534160530931,
+          0.36031022132900464
+        ]
+      ],
+      "labels": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "click_truth_labels": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "prompts_compatible_with_old_truth": false,
+      "selected_index": 2,
+      "selected_score": 0.8045684695243835,
+      "suggested_index": 2,
+      "selected_suggested": true,
+      "scores": [
+        0.7066228985786438,
+        0.6140466332435608,
+        0.8045684695243835
+      ],
+      "reference_revealed": true,
+      "analysis_size": [
+        683,
+        1024
+      ],
+      "source_size": [
+        3456,
+        5184
+      ],
+      "predict_ms": 37.21400001086295,
+      "preparation": {
+        "model_load_ms": 0.000100000761449337,
+        "encode_ms": 821.3325000251643,
+        "cache_reused": false
+      },
+      "metrics_against_old_truth_diagnostic_only": {
+        "iou": 0.0,
+        "boundary_f": 0,
+        "valid_pixels": 699392,
+        "boundary_radius_px": 2,
+        "true_positive_pixels": 0,
+        "false_positive_pixels": 15076,
+        "false_negative_pixels": 241951,
+        "precision": 0.0,
+        "recall": 0.0,
+        "predicted_fraction": 0.021555865666178623,
+        "truth_fraction": 0.34594476345168373
+      },
+      "intent_warning": "Intent is not recorded separately; even compatible prompts can target a subset."
+    },
+    {
+      "review_id": "c954c3198cc0465da8152602491b365e",
+      "created_utc": "2026-11-16T13:19:00.233976+00:00",
+      "object_id": "aa7e8fc9e51d42c785f43a766ecdbf49",
+      "image_name": "IMG_5932.JPG",
+      "target_label_from_catalog_not_confirmation_of_intent": "eau",
+      "record_sha256": "e922ae8fb2808f490aae720f2a79aa34655dad85324e094448294563cb654fd7",
+      "prediction_sha256": "8f66b4060a6d295f1cbd6c8d068d0a4b703a57762e8b109ee091c41b6324cb86",
+      "source_sha256": "ab71a0ffa2d537997b811e74102660c1cbb7898e01d83e2df3859f065ef693d1",
+      "truth_sha256": "853265499c8d2216bdfd7f806d50a246f4d127eabb595c11ed67120894dcad0e",
+      "model_sha256": "7402e0d864fa82708a20fbd15bc84245c2f26dff0eb43a4b5b93452deb34be69",
+      "points": [
+        [
+          0.29964537637233163,
+          0.5542346242044781
+        ],
+        [
+          0.4099109191628101,
+          0.48860374636056786
+        ],
+        [
+          0.14240572342447444,
+          0.5723738115482724
+        ],
+        [
+          0.3510696653867252,
+          0.6076627760171085
+        ],
+        [
+          0.27343876754768875,
+          0.4856355157043106
+        ],
+        [
+          0.14290018774192054,
+          0.518945659735642
+        ],
+        [
+          0.12509947231386123,
+          0.49981706217309524
+        ]
+      ],
+      "labels": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "click_truth_labels": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "prompts_compatible_with_old_truth": false,
+      "selected_index": 2,
+      "selected_score": 0.7297888398170471,
+      "suggested_index": 0,
+      "selected_suggested": false,
+      "scores": [
+        0.9131433963775635,
+        0.3058297634124756,
+        0.7297888398170471
+      ],
+      "reference_revealed": true,
+      "analysis_size": [
+        683,
+        1024
+      ],
+      "source_size": [
+        3456,
+        5184
+      ],
+      "predict_ms": 34.31150002870709,
+      "preparation": {
+        "model_load_ms": 0.000100000761449337,
+        "encode_ms": 821.3325000251643,
+        "cache_reused": false
+      },
+      "metrics_against_old_truth_diagnostic_only": {
+        "iou": 0.0,
+        "boundary_f": 0,
+        "valid_pixels": 699392,
+        "boundary_radius_px": 2,
+        "true_positive_pixels": 0,
+        "false_positive_pixels": 41516,
+        "false_negative_pixels": 241951,
+        "precision": 0.0,
+        "recall": 0.0,
+        "predicted_fraction": 0.059360129941434844,
+        "truth_fraction": 0.34594476345168373
+      },
+      "intent_warning": "Intent is not recorded separately; even compatible prompts can target a subset."
+    }
+  ]
+}

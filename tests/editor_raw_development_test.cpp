@@ -4,9 +4,11 @@
 #include "controlled_memory.h"
 #include "Sidecar.h"
 #include <QCoreApplication>
+#include <QDir>
 #include <QEventLoop>
 #include <QFile>
 #include <QFileInfo>
+#include <QStandardPaths>
 #include <QTemporaryDir>
 #include <QTimer>
 #include <QCryptographicHash>
@@ -15,6 +17,8 @@
 #include <QDataStream>
 #include <QElapsedTimer>
 #include <atomic>
+#include "synthetic_dcp.h"
+
 #include <iostream>
 
 namespace {
@@ -61,6 +65,9 @@ QByteArray matrixDcp(int numerator)
 int main(int argc,char **argv)
 {
     QCoreApplication app(argc,argv);
+    QCoreApplication::setOrganizationName(QStringLiteral("IPR-tests"));
+    QCoreApplication::setApplicationName(QStringLiteral("editor-raw-development-%1").arg(QCoreApplication::applicationPid()));
+    QStandardPaths::setTestModeEnabled(true);   // the remembered profile searches of the user stay
     {
         ImageProvider defaultsProvider;
         ImageEditor defaults(&defaultsProvider);
@@ -133,7 +140,7 @@ int main(int argc,char **argv)
     std::atomic<int> decodes{0};
     std::atomic<bool> environmentDisabled{false};
     std::atomic<bool> signedDecode{false};
-    RawDecoder::registerFormatHandler({"uimockraw"},
+    const RawDecoder::DecodeFunction mockDecode =
         [&](const QString &,const RawDecoder::Options &options,ImageMetadata *meta,QString *) {
             ++decodes;
             environmentDisabled=!options.useNormalizationEnvironment;
@@ -151,7 +158,12 @@ int main(int argc,char **argv)
             ipr::fill(image.linearRgba,std::vector<double>{.1f,.2f,.3f,1.f});
             image.colorSpace=ColorPipeline::workingColorSpace();
             return image;
-        });
+        };
+    RawDecoder::registerFormatHandler({"uimockraw"}, mockDecode);
+    // A second format that IPR develops signed, as the CR2 and CR3 (P6).
+    RawDecoder::FormatOptions signedFormat;
+    signedFormat.signedDevelopment = true;
+    RawDecoder::registerFormatHandler({"signedmockraw"}, mockDecode, nullptr, signedFormat);
     ImageProvider provider;
     ImageEditor editor(&provider, nullptr, nullptr, controlledMemory);
     if(!editor.imageFileFilters().join(' ').contains("*.uimockraw"))return 1;
@@ -206,42 +218,52 @@ int main(int argc,char **argv)
         editor.undo();
         if (!check(settle(editor) && editor.selectedCameraProfile().isEmpty(), "back to the previous development")) return 1;
 
-        // The mode really used is saved, is in the history, and a photo opens again in it.
-        editor.setDenoiseBeforeProfile(true);
-        if (!check(settle(editor) && signedDecode, "the experimental switch develops in signed mode")) return 1;
+        // The development follows the format (P6): standard for this one, signed for a format
+        // developed signed; the mode used is saved.
+        if (!check(!signedDecode && editor.adjustmentValue("denoiseBeforeProfile")==0,
+                   "a format developed standard")) return 1;
+        const QString known = dir.filePath("R6.signedmockraw");
+        if (!write(known, "known")) return 1;
+        editor.loadImage(QUrl::fromLocalFile(known));
+        if (!check(settle(editor) && signedDecode && editor.adjustmentValue("denoiseBeforeProfile")>0,
+                   "a format developed signed")) return 1;
         editor.saveCurrentAdjustments();
-        const auto savedMode = Sidecar::read(raw);
+        auto savedMode = Sidecar::read(known);
         if (!check(savedMode && savedMode->raw.developmentMode==EditRecipe::SignedDevelopment, "the mode used is saved")) return 1;
-        const QString neighbour = dir.filePath("mode.uimockraw");
-        if (!write(neighbour, "neighbour")) return 1;
-        editor.setDenoiseBeforeProfile(true);
-        editor.loadImage(QUrl::fromLocalFile(neighbour));
+        // A recipe saved in standard mode in that format is developed signed, its settings and
+        // history kept; restoring a step keeps the format's mode.
+        const QString older = dir.filePath("R6older.signedmockraw");
+        if (!write(older, "older")) return 1;
+        savedMode->raw.developmentMode = EditRecipe::StandardDevelopment;
+        if (!Sidecar::write(older, *savedMode)) return 1;
+        editor.loadImage(QUrl::fromLocalFile(raw));
         if (!settle(editor)) return 1;
-        editor.setDenoiseBeforeProfile(false);
-        if (!settle(editor)) return 1;
+        editor.loadImage(QUrl::fromLocalFile(older));
+        if (!check(settle(editor) && signedDecode && editor.adjustmentValue("denoiseBeforeProfile")>0 &&
+                   editor.rawDevelopmentStatus().contains(QStringLiteral("désormais développée en signé")) &&
+                   editor.historySteps().size()==savedMode->history.size(),
+                   "a standard recipe is developed signed in that format, settings and history kept")) return 1;
+        if (editor.canUndo()) {
+            editor.undo();
+            if (!check(settle(editor) && signedDecode && editor.adjustmentValue("denoiseBeforeProfile")>0,
+                       "restoring a step keeps the format's mode")) return 1;
+        }
         editor.loadImage(QUrl::fromLocalFile(raw));
         // Served from the cache, whose key holds the mode: no new decode to observe.
-        if (!check(settle(editor) && editor.adjustmentValue("denoiseBeforeProfile")>0 &&
-                   editor.rawDevelopmentStatus().contains(QStringLiteral("mode signé")),
-                   "a photo opens again in its mode, and IPR says so")) return 1;
-        editor.undo();
         if (!check(settle(editor) && editor.adjustmentValue("denoiseBeforeProfile")==0,
-                   "undo restores the previous mode")) return 1;
+                   "the other format is standard again")) return 1;
         decodes = 5;
     }
-    // Full restart must restore RAW choices before the first decode, including
-    // the automatic WB option (not just its checkbox after decoding).
+    // Full restart must restore RAW choices before the first decode.
     editor.setCameraProfile(profile);
-    if (!settle(editor)) return 1;
-    editor.setAutomaticWhiteBalance(true);
     if (!settle(editor)) return 1;
     editor.setColorMixer(6, 23, -17, 31);
     if (!settle(editor)) return 1;
     const QString other = dir.filePath("B.uimockraw");
     if (!write(other, "other")) return 1;
     editor.loadImage(QUrl::fromLocalFile(other));
-    if (!check(settle(editor) && editor.selectedCameraProfile().isEmpty() && editor.rawNormalizationEnabled() &&
-               !editor.automaticWhiteBalance(), "new image must not inherit another photo's RAW choices")) return 1;
+    if (!check(settle(editor) && editor.selectedCameraProfile().isEmpty() && editor.rawNormalizationEnabled(),
+               "new image must not inherit another photo's RAW choices")) return 1;
     // Resource contents change between sessions, while the sidecar still pins
     // the previous manifest digest. Follow live config, not a disabled fallback.
     if (!write(manifest,"{\"updated_configuration\":true}")) return 1;
@@ -250,15 +272,15 @@ int main(int argc,char **argv)
         ImageEditor restored(&restoredProvider, nullptr, nullptr, controlledMemory);
         restored.loadImage(QUrl::fromLocalFile(raw));
         if (!check(settle(restored) && restored.selectedCameraProfile() == profile &&
-                   restored.rawNormalizationEnabled() && restored.automaticWhiteBalance() &&
+                   restored.rawNormalizationEnabled() &&
                    restored.rawNormalizationManifest() == manifest && restored.colorMixerValue(6,0) == 23,
-                   "restart restores profile, manifest, activation, WB and mixer")) return 1;
+                   "restart restores profile, manifest, activation and mixer")) return 1;
         if (!check(restored.rawDevelopmentStatus().contains("Normalisation appliquée") &&
                    restored.rawDevelopmentStatus().contains("mise à jour automatiquement"),
                    "changed manifest is refreshed automatically without losing calibration or edits")) return 1;
         restored.resetAdjustments();
         if (!check(settle(restored) && restored.selectedCameraProfile() == profile &&
-                   restored.rawNormalizationEnabled() && restored.automaticWhiteBalance() &&
+                   restored.rawNormalizationEnabled() &&
                    restored.colorMixerValue(6,0) == 0,
                    "retouch reset preserves RAW development")) return 1;
     }
@@ -302,7 +324,6 @@ int main(int argc,char **argv)
             source->metadata.cameraModel = "Test camera";
             source->metadata.availableDcpProfiles = {neutral,alternate};
             source->defaultProfile = neutral;
-            source->automaticWhiteBalance = options.automaticWhiteBalance;
             source->whiteBalanceKelvin = 5200.;
             return RawDecoder::applyProfile(*source,options.dcpProfileOverride,meta,error);
         });
@@ -349,12 +370,69 @@ int main(int argc,char **argv)
         if (!write(neutral,"broken DCP")) return 1;
         fast.setCameraProfile(neutral);
         if (!check(settle(fast) && fast.selectedCameraProfile() == alternate &&
-                   fastProvider.image() == edited && fast.rawDevelopmentStatus().contains("refusée"),
+                   fastProvider.image() == edited && fast.rawDevelopmentStatus().contains("pas pu appliquer le réglage RAW"),
                    "failed profile edit rolls back recipe and pixels")) return 1;
         fast.loadImage(QUrl::fromLocalFile(fastOther));
         fast.loadImage(QUrl::fromLocalFile(fastRaw));
         if (!check(settle(fast) && fast.selectedCameraProfile() == alternate && fastProvider.image() == edited,
                    "rapid navigation coalesces to latest image and restores its recipe")) return 1;
+    }
+    {
+        // The Auto button: one estimate from the camera signal, written into the sliders as
+        // one history step; without greys, the as-shot balance stays and the reason is told.
+        const QString castRaw = dir.filePath("cast.automockraw");
+        const QString colourRaw = dir.filePath("colours.automockraw");
+        const QString balanced = dir.filePath("Mock Test camera Balanced.dcp");
+        if (!write(castRaw, "cast") || !write(colourRaw, "colours") ||
+            !write(balanced, SyntheticDcp::make(true, false, false, false, 0, 0, 0, 0, 1, .8f, true))) return 1;
+        RawDecoder::registerFormatHandler({"automockraw"},
+            [&](const QString &file, const RawDecoder::Options &options, ImageMetadata *meta, QString *error) {
+                auto source = options.retainedDcpSource ? options.retainedDcpSource : std::make_shared<RawDecoder::DcpSource>();
+                source->cameraRgb = ipr::Image::create({64, 64}, ipr::Depth::F32, 3);
+                const bool greys = file.endsWith(QStringLiteral("cast.automockraw"));
+                for (int y = 0; y < 64; ++y) {
+                    auto *row = source->cameraRgb.mutableRow<ipr::Vec3f>(y);
+                    for (int x = 0; x < 64; ++x)
+                        row[x] = greys && y < 40 ? ipr::Vec3f(.14f, .2f, .26f) * (.5f + x / 64.f)
+                                                 : (x < 32 ? ipr::Vec3f(.4f, .02f, .01f) : ipr::Vec3f(.01f, .03f, .45f));
+                }
+                source->metadata.cameraMake = "Canon";   // the camera of the synthetic profile
+                source->metadata.cameraModel = "EOS R6 Mark III";
+                source->metadata.availableDcpProfiles = {balanced};
+                source->defaultProfile = balanced;
+                source->whiteBalanceKelvin = 5200.;
+                // The white balance context of a RAW: the as-shot balanced signal and its neutral.
+                auto context = std::make_shared<CameraProfileEngine::DcpWorkingContext>();
+                context->cameraRgb = source->cameraRgb.share();
+                context->cameraNeutral = ipr::Vec3d(1, 1, 1);
+                context->sourceKelvin = 5200.;
+                source->workingContext = std::move(context);
+                return RawDecoder::applyProfile(*source, options.dcpProfileOverride, meta, error);
+            });
+        ImageProvider autoProvider;
+        ImageEditor automatic(&autoProvider, nullptr, nullptr, controlledMemory);
+        if (!check(!automatic.applyAutoWhiteBalance().isEmpty(), "no photo, no estimate")) return 1;
+        automatic.loadImage(QUrl::fromLocalFile(castRaw));
+        if (!check(settle(automatic) && automatic.rawImage(), "the cast RAW opens")) return 1;
+        const double asShot = automatic.adjustmentValue("temperature");
+        int resets = 0;
+        QObject::connect(&automatic, &ImageEditor::adjustmentsReset, &automatic, [&] { ++resets; });
+        const QString refused = automatic.applyAutoWhiteBalance();
+        if (!check(refused.isEmpty() && settle(automatic), "a scene with greys is estimated")) return 1;
+        const double estimated = automatic.adjustmentValue("temperature");
+        std::cout << "Auto white balance on the cast: " << asShot << " K -> " << estimated << " K, tint "
+                  << automatic.adjustmentValue("tint") << '\n';
+        if (!check(estimated != asShot && resets == 1 && automatic.canUndo(),
+                   "Auto writes the sliders, tells the panel and is one history step")) return 1;
+        automatic.undo();
+        if (!check(settle(automatic) && automatic.adjustmentValue("temperature") == asShot,
+                   "undo brings the as-shot balance back")) return 1;
+        automatic.loadImage(QUrl::fromLocalFile(colourRaw));
+        if (!check(settle(automatic), "the colour RAW opens")) return 1;
+        const double colourShot = automatic.adjustmentValue("temperature");
+        if (!check(!automatic.applyAutoWhiteBalance().isEmpty() &&
+                   automatic.adjustmentValue("temperature") == colourShot,
+                   "without greys the as-shot balance stays and the reason is told")) return 1;
     }
     const QString opticRaw = dir.filePath("optical.opticmockraw");
     const QString lens = dir.filePath("test-lens.lcp");
@@ -417,8 +495,8 @@ int main(int argc,char **argv)
         ImageProvider p;
         ImageEditor optics(&p, nullptr, nullptr, controlledMemory);
         optics.loadImage(QUrl::fromLocalFile(opticRaw));
-        if (!check(settle(optics) && optics.rawDevelopmentStatus().contains("LCP enregistré est absent ou modifié") &&
-                   optics.opticalDevelopmentStatus().contains("Aucun profil LCP"),
+        if (!check(settle(optics) && optics.rawDevelopmentStatus().contains("objectif enregistré manque ou a changé") &&
+                   optics.opticalDevelopmentStatus().contains("Aucun profil d’objectif"),
                    "modified LCP warns and never silently substitutes bytes")) return 1;
     }
     if (!QFile::rename(lens, lens + ".backup")) return 1;
@@ -426,9 +504,69 @@ int main(int argc,char **argv)
         ImageProvider p;
         ImageEditor optics(&p, nullptr, nullptr, controlledMemory);
         optics.loadImage(QUrl::fromLocalFile(opticRaw));
-        if (!check(settle(optics) && optics.rawDevelopmentStatus().contains("LCP enregistré est absent ou modifié"),
+        if (!check(settle(optics) && optics.rawDevelopmentStatus().contains("objectif enregistré manque ou a changé"),
                    "missing LCP keeps saved fingerprint and warning")) return 1;
     }
+    // The user asks for a new search: the profile there now replaces the recipe's, the rest stays.
+    if (!QFile::rename(lens + ".backup", lens)) return 1;
+    {
+        ImageProvider p;
+        ImageEditor optics(&p, nullptr, nullptr, controlledMemory);
+        optics.loadImage(QUrl::fromLocalFile(opticRaw));
+        if (!settle(optics)) return 1;
+        optics.searchLensProfile();
+        if (!check(settle(optics) && optics.opticalDevelopmentStatus().contains("test-lens") &&
+                   !optics.rawDevelopmentStatus().contains("manque ou a changé") && optics.adjustmentValue("brightness") == .5 &&
+                   !optics.lensCorrectionEnabled(), "a new search takes the profile found now and keeps the edits")) return 1;
+    }
+    {
+        ImageProvider p;
+        ImageEditor optics(&p, nullptr, nullptr, controlledMemory);
+        optics.loadImage(QUrl::fromLocalFile(opticRaw));
+        if (!check(settle(optics) && optics.opticalDevelopmentStatus().contains("test-lens") &&
+                   !optics.rawDevelopmentStatus().contains("manque ou a changé"), "the profile found is kept in the recipe")) return 1;
+    }
+    // The user's own camera profiles: made and imported for the photo's camera, applied, kept.
+    const QString ownRaw = dir.filePath("own.ownmockraw");
+    const QString style = QStringLiteral(IPR_OWN_PROFILE_DIRECTORY "/Canon EOS 60D IPR Neutral.dcp");
+    if (!write(ownRaw, "own")) return 1;
+    RawDecoder::registerFormatHandler({"ownmockraw"},
+        [&](const QString &, const RawDecoder::Options &options, ImageMetadata *meta, QString *) {
+            meta->cameraMake = QStringLiteral("Canon");
+            meta->cameraModel = QStringLiteral("EOS 60D");
+            meta->availableDcpProfiles = {style};
+            meta->dcpProfile = QFileInfo(options.dcpProfileOverride.isEmpty() ? style : options.dcpProfileOverride).completeBaseName();
+            ColorPipeline::WorkingImage result;
+            result.linearRgba = ipr::Image::create({8,8},ipr::Depth::F32,4);
+            ipr::fill(result.linearRgba, std::vector<double>{.1, .2, .1, 1.});
+            result.colorSpace = ColorPipeline::workingColorSpace();
+            return result;
+        });
+    QString made;
+    {
+        ImageProvider p;
+        ImageEditor editor(&p, nullptr, nullptr, controlledMemory);
+        if (!check(!editor.createCameraProfile(style, "Doux", 10, 10).isEmpty() && !editor.importCameraProfile(QUrl::fromLocalFile(style)).isEmpty(),
+                   "no profile without a photo")) return 1;
+        editor.loadImage(QUrl::fromLocalFile(ownRaw));
+        if (!check(settle(editor) && editor.selectedCameraProfile() == style && editor.rawDevelopmentStatus().contains("Profil utilisé : IPR Neutral"),
+                   "the profile is named without its camera")) return 1;
+        if (!check(!editor.createCameraProfile(style, "", 10, 10).isEmpty() && editor.selectedCameraProfile() == style, "a refusal changes nothing")) return 1;
+        if (!check(editor.createCameraProfile(style, "Doux", -20, 10).isEmpty() && settle(editor) && editor.selectedCameraProfile() != style &&
+                   editor.cameraProfiles().size() == 3 && editor.rawDevelopmentStatus().contains("Profil utilisé : Doux"),
+                   "a new profile is listed and applied")) return 1;
+        made = editor.selectedCameraProfile();
+        if (!check(!editor.removeCameraProfile(made) && QFileInfo::exists(made), "the photo's profile is not removed")) return 1;
+    }
+    {
+        ImageProvider p;
+        ImageEditor editor(&p, nullptr, nullptr, controlledMemory);
+        editor.loadImage(QUrl::fromLocalFile(ownRaw));
+        if (!check(settle(editor) && editor.selectedCameraProfile() == made, "the photo keeps the user's profile")) return 1;
+        editor.setCameraProfile(style);
+        if (!check(settle(editor) && editor.selectedCameraProfile() == style, "another one is taken")) return 1;
+    }
+    QDir(QFileInfo(made).absolutePath()).removeRecursively();
     std::cout << "RAW recipe v6, optics, restart, fingerprints, profile-only processing and rollback passed\n";
     return 0;
 }

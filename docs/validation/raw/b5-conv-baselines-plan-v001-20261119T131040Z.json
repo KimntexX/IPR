@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-11-19T13:10:40.518768+00:00",
+  "manifest": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\docs\\validation\\raw\\b5-conv-pilot-input-v001-20261119T125017Z.json",
+  "manifest_sha256": "6ee993b24615df5c22c9874bfa6d02247354232b638e39a8d8346653bc81c328",
+  "checkpoint": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\models\\sam2.1_hiera_tiny.pt",
+  "checkpoint_sha256": "7402e0d864fa82708a20fbd15bc84245c2f26dff0eb43a4b5b93452deb34be69",
+  "side": 512,
+  "threads": 1,
+  "selection": "All 12 frozen validation objects, identical points and RGB letterbox512; highest SAM internal score",
+  "asset_directory": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\baselines-20261119T131040Z"
+}

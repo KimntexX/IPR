@@ -9,12 +9,20 @@ import QtQuick.Controls.Basic as Basic
 Basic.Menu {
     id: root
     popupType: Popup.Item
+    // The entry of a submenu declared inside this menu.
+    delegate: ActionMenuItem { }
 
-    Binding {
-        target: root
-        property: "palette"
-        value: root.parent ? root.parent.palette : null
-        when: root.parent !== null
+    function followParentPalette() {
+        const source = root.parent ? root.parent.palette : null
+        if (source && source !== root.palette)
+            root.palette = source
+    }
+    onParentChanged: followParentPalette()
+    Component.onCompleted: followParentPalette()
+    Connections {
+        target: root.parent
+        ignoreUnknownSignals: true
+        function onPaletteChanged() { root.followParentPalette() }
     }
 
     background: Rectangle {

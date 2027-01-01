@@ -1,7 +1,10 @@
 #include "NeuralDevelopment.h"
+#include "InstalledComponents.h"
+#include "NoiseProfiles.h"
 #include <QCoreApplication>
 #include <QDir>
 #include <QFile>
+#include <QFileInfo>
 #include <QDebug>
 
 static void initializeNeuralResources()
@@ -43,12 +46,21 @@ std::shared_ptr<NeuralCfa::Service> create(const QString &overridePath, QString 
     const auto manifest = NeuralCfa::parseManifest(resource.readAll(), reason);
     if (!manifest) return {};
     if (modelId) *modelId = manifest->modelId;
-    const auto catalog = NoiseLaw::loadCatalog(QStringLiteral(":/config/noise-laws.json"), reason);
+    const auto catalog = NoiseProfiles::catalog(reason);
     if (!catalog) return {};
     QString path = overridePath;
     if (path.isEmpty()) path = qEnvironmentVariable("IPR_NEURAL_MODEL");
-    if (path.isEmpty()) path = QDir(QCoreApplication::applicationDirPath())
-        .filePath(QStringLiteral("models/%1.onnx").arg(manifest->modelId));
+    if (path.isEmpty()) {
+        const QString applicationDirectory = QCoreApplication::applicationDirPath();
+        path = QDir(applicationDirectory).filePath(QStringLiteral("models/%1.onnx").arg(manifest->modelId));
+        // Optional in the Windows installer (#89): it may not have been chosen.
+        if (!QFileInfo::exists(path)) {
+            if (reason)
+                *reason = QCoreApplication::translate("NeuralDevelopment", "Le modèle de débruitage n’est pas installé.")
+                    + QLatin1Char(' ') + InstalledComponents::addHint(applicationDirectory);
+            return {};
+        }
+    }
     return NeuralCfa::Service::create(path, *manifest, *catalog, reason);
 }
 

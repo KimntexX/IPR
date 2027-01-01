@@ -1,4 +1,5 @@
 #include "ImageCacheController.h"
+#include "patience.h"
 #include <QCoreApplication>
 #include <QImage>
 #include <QTemporaryDir>
@@ -41,7 +42,7 @@ int main(int argc, char **argv)
         return !future.isFinished();
     };
     const auto waitStats = [&](const std::function<bool(const ImageCacheController::Statistics &)> &done) {
-        for (int i = 0; i < 300 && !done(controller.statistics()); ++i) QThread::msleep(10);
+        for (int i = 0; i < 300 * Patience && !done(controller.statistics()); ++i) QThread::msleep(10);
         return done(controller.statistics());
     };
     auto token = admit({});
@@ -166,19 +167,21 @@ int main(int argc, char **argv)
         std::atomic<quint64> free{24 * GiB};
         ImageCacheController own(nullptr, [&] { return SystemMemory::Snapshot{32 * GiB, free.load(), 0, true, false}; });
         const auto ownStats = [&](const std::function<bool(const ImageCacheController::Statistics &)> &done) {
-            for (int i = 0; i < 300 && !done(own.statistics()); ++i) QThread::msleep(10);
+            for (int i = 0; i < 300 * Patience && !done(own.statistics()); ++i) QThread::msleep(10);
             return done(own.statistics());
         };
         own.insert("kept", DecodedImageCache::sharedCopy(entry));
-        if (!ownStats([](const auto &s) { return s.entries == 1; })) return 7;
+        if (!check(ownStats([](const auto &s) { return s.entries == 1; }), "an inserted image is retained")) return 7;
         auto work = own.acquire({}, 12 * GiB, false).takeResult();
         free.store(5 * GiB); // 84% raw use, 47% once the reserved work is excluded
-        QThread::msleep(700);
+        QThread::msleep(700 * Patience);   // the sampler looks at the memory again
         if (!check(work.reservation && own.statistics().entries == 1 && !own.statistics().pressure,
             "the reserved peak of admitted work does not evict the cache")) return 7;
-        own.release(work.reservation);
+        // Memory first: released before it, the work would leave 84 % used for a sample to see.
         free.store(24 * GiB);
-        if (!ownStats([](const auto &s) { return !s.pressure && !s.reservedBytes && s.entries == 1; })) return 7;
+        own.release(work.reservation);
+        if (!check(ownStats([](const auto &s) { return !s.pressure && !s.reservedBytes && s.entries == 1; }),
+                   "released work and free memory leave the cache as it was")) return 7;
         // 78%, no pressure, but no margin: evicting a small entry cannot fit 4 GiB.
         free.store(7 * GiB);
         auto big = own.acquire({}, 4 * GiB, false).takeResult();

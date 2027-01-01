@@ -22,6 +22,7 @@ package.json
 build*/
 /profiles/dcp/*
 !/profiles/dcp/.gitkeep
+!/profiles/dcp/* IPR *.dcp
 /profiles/lcp/*
 !/profiles/lcp/.gitkeep
 tests/image/

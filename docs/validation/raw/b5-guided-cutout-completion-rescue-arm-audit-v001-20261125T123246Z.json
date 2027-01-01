@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-11-25T12:32:46.747191+00:00",
+  "plan_sha256": "7e920806d6ef95f45e5f183f6cad6f739f0f1d29790cb4acbb01c14ed7e8b692",
+  "reference_reviewed": false,
+  "focus_left_out_after_regional_veto": 4670,
+  "left_out_proposed_before_veto": 89,
+  "left_out_with_p_at_least_042": 1305,
+  "left_out_with_two_scales_foreground_support": 1424,
+  "left_out_with_support_and_near_sure_added": 1424,
+  "left_out_recovered_with_confidence": 553,
+  "left_out_recovered_with_appearance_only": 1360
+}

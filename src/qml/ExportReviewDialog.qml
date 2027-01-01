@@ -1,9 +1,8 @@
 import QtQuick
 import QtQuick.Controls
-import QtQuick.Controls.Basic as Basic
 import QtQuick.Layouts
 
-Basic.Dialog {
+StandardDialog {
     id: root
     property string format: "TIFF"
     property int quality: 92
@@ -19,22 +18,9 @@ Basic.Dialog {
         exportConfirmed()
         close()
     }
-    anchors.centerIn: Overlay.overlay
     title: qsTr("Vérifier l’export")
     width: Math.min(Overlay.overlay ? Overlay.overlay.width - 24 : 520, 520)
     height: Math.min(Overlay.overlay ? Overlay.overlay.height - 24 : 560, 560)
-    modal: true
-    padding: 14
-    standardButtons: Dialog.NoButton
-    header: Label {
-        text: root.title
-        padding: 14
-        font.bold: true
-        font.pixelSize: 16
-        elide: Text.ElideRight
-        color: root.palette.text
-    }
-    background: Rectangle { color: root.palette.window; border.color: root.palette.mid; radius: 6 }
     contentItem: PreferenceScrollView {
         ColumnLayout {
             width: parent.width
@@ -79,11 +65,23 @@ Basic.Dialog {
             }
         }
     }
-    footer: ConfirmationFooter {
-        confirmObjectName: "confirmExportButton"
-        confirmText: qsTr("Exporter")
-        confirmEnabled: root.exportEnabled
-        onCancelled: root.close()
-        onConfirmed: root.confirm()
-    }
+    buttons: [
+        PreferenceButton {
+            HelpTip { text: qsTr("Ferme la vérification sans exporter.") }
+            objectName: "cancelExportButton"
+            Layout.minimumWidth: 100
+            Layout.preferredHeight: 36
+            text: qsTr("Annuler")
+            onClicked: root.close()
+        },
+        PreferenceButton {
+            HelpTip { text: qsTr("Exporte l’image avec ces réglages.") }
+            objectName: "confirmExportButton"
+            Layout.minimumWidth: 100
+            Layout.preferredHeight: 36
+            text: qsTr("Exporter")
+            enabled: root.exportEnabled
+            onClicked: root.confirm()
+        }
+    ]
 }

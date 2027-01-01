@@ -32,7 +32,6 @@ class ScopeTests(unittest.TestCase):
         plan = self.scope(['src/core/ToneRecovery.h'], branch='patch_documentation')
         self.assertTrue(plan['native'])
         self.assertEqual(plan['tests'], ['imageExportTests', 'localValuesTests', 'toneRecoveryTests'])
-        self.assertNotIn('macos-15-intel', plan['matrix']['os'])
 
     def test_preferences_components_use_their_focused_qml_tests(self):
         for path in ('src/qml/PreferencesDialog.qml', 'src/qml/PreferenceButton.qml',
@@ -54,7 +53,7 @@ class ScopeTests(unittest.TestCase):
             plan = self.scope(['README.md'], event, branch)
             self.assertTrue(plan['full'])
             self.assertTrue(plan['native'])
-            self.assertIn('macos-15-intel', plan['matrix']['os'])
+            self.assertEqual(plan['matrix']['os'], ['windows-2022', 'ubuntu-24.04', 'macos-15'])
 
     def test_conservative_fallbacks(self):
         for paths in (['src/new.cpp'], ['CMakeLists.txt'], ['.github/workflows/ci.yml'],
@@ -164,11 +163,6 @@ class ScopeTests(unittest.TestCase):
             self.assertIn('fromJSON', job['strategy']['matrix'])
         from delivery_policy import PACKAGE_MATRIX
         self.assertNotIn(('ubuntu-24.04', 'system'), PACKAGE_MATRIX)
-        distro_matrix = load('.github/workflows/linux-distributions.yml')['jobs']
-        images = [entry['image'] for value in distro_matrix.values()
-                  for entry in value.get('strategy', {}).get('matrix', {}).get('include', [])]
-        self.assertIn('debian:13', images)
-        self.assertNotIn('debian:12', images)
 
 
 if __name__ == '__main__':

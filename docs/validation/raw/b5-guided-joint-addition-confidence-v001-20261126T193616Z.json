@@ -1,0 +1,1281 @@
+{
+  "schema_version": 1,
+  "created_utc": "20261126T193616Z",
+  "prior_sha256": "77fd4be2dae9e10bcb8621ecedb0198a7dee7c66038b9824aaed42b2e05c7ba0",
+  "script_sha256": "65441ff273b7b22dd626bc3ac030fa2bb5a7998668ac512c0247bd0cd4858500",
+  "fixed_logit_thresholds": [
+    0,
+    2,
+    4,
+    6,
+    8
+  ],
+  "metric": "raw SAM logits",
+  "reference_used_in_prediction": false,
+  "independent_lot_opened": false,
+  "summary": {
+    "current": {
+      "seed": {
+        "missing": 518978,
+        "false_added": 218016,
+        "pooled": 0.2819034293531427,
+        "at_85": 0,
+        "regressions": 2
+      },
+      "logit_gt_0": {
+        "missing": 395793,
+        "false_added": 247661,
+        "pooled": 0.3730449491189848,
+        "at_85": 0,
+        "regressions": 0
+      },
+      "logit_gt_2": {
+        "missing": 517035,
+        "false_added": 218016,
+        "pooled": 0.28379660845197774,
+        "at_85": 0,
+        "regressions": 2
+      },
+      "logit_gt_4": {
+        "missing": 518957,
+        "false_added": 218016,
+        "pooled": 0.281923890887407,
+        "at_85": 0,
+        "regressions": 2
+      },
+      "logit_gt_6": {
+        "missing": 518978,
+        "false_added": 218016,
+        "pooled": 0.2819034293531427,
+        "at_85": 0,
+        "regressions": 2
+      },
+      "logit_gt_8": {
+        "missing": 518978,
+        "false_added": 218016,
+        "pooled": 0.2819034293531427,
+        "at_85": 0,
+        "regressions": 2
+      },
+      "guarded_mask_prompt": {
+        "missing": 364575,
+        "false_added": 182498,
+        "pooled": 0.4669546221631544,
+        "at_85": 0,
+        "regressions": 0
+      },
+      "oracle_per_image_pooled": 0.4938196422934067
+    },
+    "historical": {
+      "seed": {
+        "missing": 4635276,
+        "false_added": 772118,
+        "pooled": 0.035115007802205,
+        "at_85": 0,
+        "regressions": 3
+      },
+      "logit_gt_0": {
+        "missing": 728748,
+        "false_added": 4169854,
+        "pooled": 0.12590287436977898,
+        "at_85": 0,
+        "regressions": 3
+      },
+      "logit_gt_2": {
+        "missing": 4635098,
+        "false_added": 772147,
+        "pooled": 0.03514159507582282,
+        "at_85": 0,
+        "regressions": 3
+      },
+      "logit_gt_4": {
+        "missing": 4635243,
+        "false_added": 772118,
+        "pooled": 0.03512089625877801,
+        "at_85": 0,
+        "regressions": 3
+      },
+      "logit_gt_6": {
+        "missing": 4635274,
+        "false_added": 772118,
+        "pooled": 0.03511536467836085,
+        "at_85": 0,
+        "regressions": 3
+      },
+      "logit_gt_8": {
+        "missing": 4635276,
+        "false_added": 772118,
+        "pooled": 0.035115007802205,
+        "at_85": 0,
+        "regressions": 3
+      },
+      "guarded_mask_prompt": {
+        "missing": 4611443,
+        "false_added": 741841,
+        "pooled": 0.0447702922012746,
+        "at_85": 0,
+        "regressions": 3
+      },
+      "oracle_per_image_pooled": 0.1429544171007916
+    }
+  },
+  "records": {
+    "current": [
+      {
+        "image": "IMG_8658.jpg",
+        "object_id": "8dfed64e452462e93d03daeb30dc4288",
+        "truth_sha256": "907c21296f097207489f1da4e36b85526a374b0c5ec9cad754ee49afc3677ebc",
+        "gesture_sha256": "c3878a56cc93dded8cc3c81a891835e223b1099e5209a2bc47f90b86ccccc4d1",
+        "initial": {
+          "false_added": 89286,
+          "missing": 60504
+        },
+        "addition_logit_bins": [
+          {
+            "upper_logit": 2,
+            "foreground": 4134,
+            "background": 8131,
+            "uncertain": 2524
+          },
+          {
+            "upper_logit": 4,
+            "foreground": 0,
+            "background": 0,
+            "uncertain": 0
+          },
+          {
+            "upper_logit": 6,
+            "foreground": 0,
+            "background": 0,
+            "uncertain": 0
+          },
+          {
+            "upper_logit": 8,
+            "foreground": 0,
+            "background": 0,
+            "uncertain": 0
+          },
+          {
+            "upper_logit": null,
+            "foreground": 0,
+            "background": 0,
+            "uncertain": 0
+          }
+        ],
+        "errors": {
+          "seed": {
+            "false_added": 25686,
+            "missing": 28485
+          },
+          "logit_gt_0": {
+            "missing": 24351,
+            "false_added": 33817
+          },
+          "logit_gt_2": {
+            "missing": 28485,
+            "false_added": 25686
+          },
+          "logit_gt_4": {
+            "missing": 28485,
+            "false_added": 25686
+          },
+          "logit_gt_6": {
+            "missing": 28485,
+            "false_added": 25686
+          },
+          "logit_gt_8": {
+            "missing": 28485,
+            "false_added": 25686
+          },
+          "guarded_mask_prompt": {
+            "false_added": 21839,
+            "missing": 26566
+          }
+        }
+      },
+      {
+        "image": "6V1A9946.jpg",
+        "object_id": "449e3df23e8d25b2084680a11b5ee87b",
+        "truth_sha256": "33624abadc3cbfbcc4276a6c20ce0075c4643d1706bf3baab7afedaac1c893eb",
+        "gesture_sha256": "dd9304c25baf6ee2030a2e6b398bb907028bcba18b54d9bb5f60c429c7514264",
+        "initial": {
+          "false_added": 75761,
+          "missing": 110303
+        },
+        "addition_logit_bins": [
+          {
+            "upper_logit": 2,
+            "foreground": 48256,
+            "background": 2218,
+            "uncertain": 0
+          },
+          {
+            "upper_logit": 4,
+            "foreground": 1581,
+            "background": 0,
+            "uncertain": 0
+          },
+          {
+            "upper_logit": 6,
+            "foreground": 0,
+            "background": 0,
+            "uncertain": 0
+          },
+          {
+            "upper_logit": 8,
+            "foreground": 0,
+            "background": 0,
+            "uncertain": 0
+          },
+          {
+            "upper_logit": null,
+            "foreground": 0,
+            "background": 0,
+            "uncertain": 0
+          }
+        ],
+        "errors": {
+          "seed": {
+            "false_added": 2662,
+            "missing": 192602
+          },
+          "logit_gt_0": {
+            "missing": 142765,
+            "false_added": 4880
+          },
+          "logit_gt_2": {
+            "missing": 191021,
+            "false_added": 2662
+          },
+          "logit_gt_4": {
+            "missing": 192602,
+            "false_added": 2662
+          },
+          "logit_gt_6": {
+            "missing": 192602,
+            "false_added": 2662
+          },
+          "logit_gt_8": {
+            "missing": 192602,
+            "false_added": 2662
+          },
+          "guarded_mask_prompt": {
+            "false_added": 1092,
+            "missing": 174125
+          }
+        }
+      },
+      {
+        "image": "IMG_8773.jpg",
+        "object_id": "9b9027c7c73b0b5dc1972408d36ef0a3",
+        "truth_sha256": "71363292161bacd3f79c424949f658e73fd10395f821a02b3e77d32d4f87584b",
+        "gesture_sha256": "99a1b545ea800ac1c8005089093bb905c478552f17b7f2dbb7da81efb5a6508a",
+        "initial": {
+          "false_added": 145745,
+          "missing": 35470
+        },
+        "addition_logit_bins": [
+          {
+            "upper_logit": 2,
+            "foreground": 5863,
+            "background": 5391,
+            "uncertain": 768
+          },
+          {
+            "upper_logit": 4,
+            "foreground": 75,
+            "background": 0,
+            "uncertain": 0
+          },
+          {
+            "upper_logit": 6,
+            "foreground": 0,
+            "background": 0,
+            "uncertain": 0
+          },
+          {
+            "upper_logit": 8,
+            "foreground": 0,
+            "background": 0,
+            "uncertain": 0
+          },
+          {
+            "upper_logit": null,
+            "foreground": 0,
+            "background": 0,
+            "uncertain": 0
+          }
+        ],
+        "errors": {
+          "seed": {
+            "false_added": 33856,
+            "missing": 28111
+          },
+          "logit_gt_0": {
+            "missing": 22173,
+            "false_added": 39247
+          },
+          "logit_gt_2": {
+            "missing": 28036,
+            "false_added": 33856
+          },
+          "logit_gt_4": {
+            "missing": 28111,
+            "false_added": 33856
+          },
+          "logit_gt_6": {
+            "missing": 28111,
+            "false_added": 33856
+          },
+          "logit_gt_8": {
+            "missing": 28111,
+            "false_added": 33856
+          },
+          "guarded_mask_prompt": {
+            "false_added": 16114,
+            "missing": 27780
+          }
+        }
+      },
+      {
+        "image": "IMG_6794.jpg",
+        "object_id": "ff576210bac1ea2d9380c38e9fdc3dfa",
+        "truth_sha256": "ac99d4deeac3f729894d4890f99f271886cf3354696a3af9a55d7300378f8e3f",
+        "gesture_sha256": "3d254c0bc664909eeb80182213160ceba8b1cf2e0e502414a892f837e6eac896",
+        "initial": {
+          "false_added": 14556,
+          "missing": 424
+        },
+        "addition_logit_bins": [
+          {
+            "upper_logit": 2,
+            "foreground": 0,
+            "background": 0,
+            "uncertain": 0
+          },
+          {
+            "upper_logit": 4,
+            "foreground": 0,
+            "background": 0,
+            "uncertain": 0
+          },
+          {
+            "upper_logit": 6,
+            "foreground": 0,
+            "background": 0,
+            "uncertain": 0
+          },
+          {
+            "upper_logit": 8,
+            "foreground": 0,
+            "background": 0,
+            "uncertain": 0
+          },
+          {
+            "upper_logit": null,
+            "foreground": 0,
+            "background": 0,
+            "uncertain": 0
+          }
+        ],
+        "errors": {
+          "seed": {
+            "false_added": 4874,
+            "missing": 49
+          },
+          "logit_gt_0": {
+            "missing": 49,
+            "false_added": 4874
+          },
+          "logit_gt_2": {
+            "missing": 49,
+            "false_added": 4874
+          },
+          "logit_gt_4": {
+            "missing": 49,
+            "false_added": 4874
+          },
+          "logit_gt_6": {
+            "missing": 49,
+            "false_added": 4874
+          },
+          "logit_gt_8": {
+            "missing": 49,
+            "false_added": 4874
+          },
+          "guarded_mask_prompt": {
+            "false_added": 2523,
+            "missing": 29
+          }
+        }
+      },
+      {
+        "image": "6V1A9238-2.jpg",
+        "object_id": "30455dd71f2a4e2876e8af5a91d7d6ec",
+        "truth_sha256": "01b1cceeaffc89c1d463e769fa37081bda2aa868523298a3c63cbff2d0db4c9c",
+        "gesture_sha256": "395a36838a63cace57b0eba35ccce0a9c7c91171fb8357d0fc6e68b20dae0bc7",
+        "initial": {
+          "false_added": 53660,
+          "missing": 57365
+        },
+        "addition_logit_bins": [
+          {
+            "upper_logit": 2,
+            "foreground": 3,
+            "background": 2235,
+            "uncertain": 0
+          },
+          {
+            "upper_logit": 4,
+            "foreground": 0,
+            "background": 0,
+            "uncertain": 0
+          },
+          {
+            "upper_logit": 6,
+            "foreground": 0,
+            "background": 0,
+            "uncertain": 0
+          },
+          {
+            "upper_logit": 8,
+            "foreground": 0,
+            "background": 0,
+            "uncertain": 0
+          },
+          {
+            "upper_logit": null,
+            "foreground": 0,
+            "background": 0,
+            "uncertain": 0
+          }
+        ],
+        "errors": {
+          "seed": {
+            "false_added": 55349,
+            "missing": 47281
+          },
+          "logit_gt_0": {
+            "missing": 47278,
+            "false_added": 57584
+          },
+          "logit_gt_2": {
+            "missing": 47281,
+            "false_added": 55349
+          },
+          "logit_gt_4": {
+            "missing": 47281,
+            "false_added": 55349
+          },
+          "logit_gt_6": {
+            "missing": 47281,
+            "false_added": 55349
+          },
+          "logit_gt_8": {
+            "missing": 47281,
+            "false_added": 55349
+          },
+          "guarded_mask_prompt": {
+            "false_added": 59244,
+            "missing": 40779
+          }
+        }
+      },
+      {
+        "image": "IMG_6203.JPG",
+        "object_id": "b1c1c6c9f67f74e56a915314e464729c",
+        "truth_sha256": "f775d9cdf01f1ac2ce77e9436a48c51b5baa39ba6e34ea4785599ac516a254a3",
+        "gesture_sha256": "11b1a9789944bc33eb401185e3ffd99b21bfcde232cd0e7006e8605ca3b1c3a2",
+        "initial": {
+          "false_added": 78826,
+          "missing": 9027
+        },
+        "addition_logit_bins": [
+          {
+            "upper_logit": 2,
+            "foreground": 3668,
+            "background": 6411,
+            "uncertain": 2085
+          },
+          {
+            "upper_logit": 4,
+            "foreground": 249,
+            "background": 0,
+            "uncertain": 13
+          },
+          {
+            "upper_logit": 6,
+            "foreground": 21,
+            "background": 0,
+            "uncertain": 0
+          },
+          {
+            "upper_logit": 8,
+            "foreground": 0,
+            "background": 0,
+            "uncertain": 0
+          },
+          {
+            "upper_logit": null,
+            "foreground": 0,
+            "background": 0,
+            "uncertain": 0
+          }
+        ],
+        "errors": {
+          "seed": {
+            "false_added": 32655,
+            "missing": 17851
+          },
+          "logit_gt_0": {
+            "missing": 13913,
+            "false_added": 39066
+          },
+          "logit_gt_2": {
+            "missing": 17581,
+            "false_added": 32655
+          },
+          "logit_gt_4": {
+            "missing": 17830,
+            "false_added": 32655
+          },
+          "logit_gt_6": {
+            "missing": 17851,
+            "false_added": 32655
+          },
+          "logit_gt_8": {
+            "missing": 17851,
+            "false_added": 32655
+          },
+          "guarded_mask_prompt": {
+            "false_added": 18278,
+            "missing": 16839
+          }
+        }
+      },
+      {
+        "image": "6V1A9015-2.jpg",
+        "object_id": "4b71b3ee600039bb1f29d20a07592710",
+        "truth_sha256": "0808d2bd10b78624f0df75112e1d57948c33dd81d6161615e58bc2d3e6a7df49",
+        "gesture_sha256": "a63221951607df9931704225349e44a32a4bebc1b2d3767386c2b83b20d6debd",
+        "initial": {
+          "false_added": 12713,
+          "missing": 164085
+        },
+        "addition_logit_bins": [
+          {
+            "upper_logit": 2,
+            "foreground": 54823,
+            "background": 4229,
+            "uncertain": 7692
+          },
+          {
+            "upper_logit": 4,
+            "foreground": 0,
+            "background": 0,
+            "uncertain": 0
+          },
+          {
+            "upper_logit": 6,
+            "foreground": 0,
+            "background": 0,
+            "uncertain": 0
+          },
+          {
+            "upper_logit": 8,
+            "foreground": 0,
+            "background": 0,
+            "uncertain": 0
+          },
+          {
+            "upper_logit": null,
+            "foreground": 0,
+            "background": 0,
+            "uncertain": 0
+          }
+        ],
+        "errors": {
+          "seed": {
+            "false_added": 7391,
+            "missing": 182511
+          },
+          "logit_gt_0": {
+            "missing": 127688,
+            "false_added": 11620
+          },
+          "logit_gt_2": {
+            "missing": 182511,
+            "false_added": 7391
+          },
+          "logit_gt_4": {
+            "missing": 182511,
+            "false_added": 7391
+          },
+          "logit_gt_6": {
+            "missing": 182511,
+            "false_added": 7391
+          },
+          "logit_gt_8": {
+            "missing": 182511,
+            "false_added": 7391
+          },
+          "guarded_mask_prompt": {
+            "false_added": 9949,
+            "missing": 59593
+          }
+        }
+      },
+      {
+        "image": "IMG_5364.JPG",
+        "object_id": "3b2bf19f54896d898a662eab19dfa4b3",
+        "truth_sha256": "a963acd9e7e9a2c3b73515e96a9d7214ba3ab65b8b75614d2db301fcf18132d7",
+        "gesture_sha256": "56298b1109b1cf8a89f8c72be3b83d5de1b09f2e9b8c8f17a016c63231f42582",
+        "initial": {
+          "false_added": 112967,
+          "missing": 5624
+        },
+        "addition_logit_bins": [
+          {
+            "upper_logit": 2,
+            "foreground": 4495,
+            "background": 1030,
+            "uncertain": 1795
+          },
+          {
+            "upper_logit": 4,
+            "foreground": 17,
+            "background": 0,
+            "uncertain": 0
+          },
+          {
+            "upper_logit": 6,
+            "foreground": 0,
+            "background": 0,
+            "uncertain": 0
+          },
+          {
+            "upper_logit": 8,
+            "foreground": 0,
+            "background": 0,
+            "uncertain": 0
+          },
+          {
+            "upper_logit": null,
+            "foreground": 0,
+            "background": 0,
+            "uncertain": 0
+          }
+        ],
+        "errors": {
+          "seed": {
+            "false_added": 55543,
+            "missing": 22088
+          },
+          "logit_gt_0": {
+            "missing": 17576,
+            "false_added": 56573
+          },
+          "logit_gt_2": {
+            "missing": 22071,
+            "false_added": 55543
+          },
+          "logit_gt_4": {
+            "missing": 22088,
+            "false_added": 55543
+          },
+          "logit_gt_6": {
+            "missing": 22088,
+            "false_added": 55543
+          },
+          "logit_gt_8": {
+            "missing": 22088,
+            "false_added": 55543
+          },
+          "guarded_mask_prompt": {
+            "false_added": 53459,
+            "missing": 18864
+          }
+        }
+      }
+    ],
+    "historical": [
+      {
+        "image": "IMG_8379_DxO.jpg",
+        "object_id": "be044d6a81a51fe0746226c5d9ce6680",
+        "truth_sha256": "e34a7f709f970031054078b9ecd62f46748497cf119deec577efddc63820606e",
+        "gesture_sha256": "6628e89462f8c62e5052f8ffb9ae186f5f0c37c617840129a3ff476209956abb",
+        "initial": {
+          "false_added": 1152,
+          "missing": 1819
+        },
+        "addition_logit_bins": [
+          {
+            "upper_logit": 2,
+            "foreground": 257,
+            "background": 81,
+            "uncertain": 36
+          },
+          {
+            "upper_logit": 4,
+            "foreground": 131,
+            "background": 9,
+            "uncertain": 17
+          },
+          {
+            "upper_logit": 6,
+            "foreground": 31,
+            "background": 0,
+            "uncertain": 0
+          },
+          {
+            "upper_logit": 8,
+            "foreground": 2,
+            "background": 0,
+            "uncertain": 0
+          },
+          {
+            "upper_logit": null,
+            "foreground": 0,
+            "background": 0,
+            "uncertain": 0
+          }
+        ],
+        "errors": {
+          "seed": {
+            "false_added": 1219,
+            "missing": 2323
+          },
+          "logit_gt_0": {
+            "missing": 1902,
+            "false_added": 1309
+          },
+          "logit_gt_2": {
+            "missing": 2159,
+            "false_added": 1228
+          },
+          "logit_gt_4": {
+            "missing": 2290,
+            "false_added": 1219
+          },
+          "logit_gt_6": {
+            "missing": 2321,
+            "false_added": 1219
+          },
+          "logit_gt_8": {
+            "missing": 2323,
+            "false_added": 1219
+          },
+          "guarded_mask_prompt": {
+            "false_added": 1237,
+            "missing": 2554
+          }
+        }
+      },
+      {
+        "image": "IMG_3986.JPG",
+        "object_id": "bbbdc2503eea303217e2123d17edceff",
+        "truth_sha256": "63f310c5877fe77f7d39c864d9645b71692fb26d1910e9c7432709dce6d38d48",
+        "gesture_sha256": "0bd4bc7d40c03c828f2e3e4357d3d6d74a899c4f0a2d39789d06f9d828466d81",
+        "initial": {
+          "false_added": 164954,
+          "missing": 31867
+        },
+        "addition_logit_bins": [
+          {
+            "upper_logit": 2,
+            "foreground": 345,
+            "background": 504,
+            "uncertain": 53
+          },
+          {
+            "upper_logit": 4,
+            "foreground": 2,
+            "background": 20,
+            "uncertain": 2
+          },
+          {
+            "upper_logit": 6,
+            "foreground": 0,
+            "background": 0,
+            "uncertain": 0
+          },
+          {
+            "upper_logit": 8,
+            "foreground": 0,
+            "background": 0,
+            "uncertain": 0
+          },
+          {
+            "upper_logit": null,
+            "foreground": 0,
+            "background": 0,
+            "uncertain": 0
+          }
+        ],
+        "errors": {
+          "seed": {
+            "false_added": 78826,
+            "missing": 48130
+          },
+          "logit_gt_0": {
+            "missing": 47783,
+            "false_added": 79350
+          },
+          "logit_gt_2": {
+            "missing": 48128,
+            "false_added": 78846
+          },
+          "logit_gt_4": {
+            "missing": 48130,
+            "false_added": 78826
+          },
+          "logit_gt_6": {
+            "missing": 48130,
+            "false_added": 78826
+          },
+          "logit_gt_8": {
+            "missing": 48130,
+            "false_added": 78826
+          },
+          "guarded_mask_prompt": {
+            "false_added": 77757,
+            "missing": 52200
+          }
+        }
+      },
+      {
+        "image": "IMG_8116.jpg",
+        "object_id": "21ff38d1dfe83504558aaea87b0881e4",
+        "truth_sha256": "703b61fd830d60d82c1f13c4268ec83b412f7f76d854151b1bdddcecaf4c300e",
+        "gesture_sha256": "46d4e90fe7eb7e2c5aec88184e9c715f2bb176cee03ab05041a03d9ab2ca9b58",
+        "initial": {
+          "false_added": 51416,
+          "missing": 4152454
+        },
+        "addition_logit_bins": [
+          {
+            "upper_logit": 2,
+            "foreground": 3890195,
+            "background": 3354128,
+            "uncertain": 4262707
+          },
+          {
+            "upper_logit": 4,
+            "foreground": 0,
+            "background": 0,
+            "uncertain": 0
+          },
+          {
+            "upper_logit": 6,
+            "foreground": 0,
+            "background": 0,
+            "uncertain": 0
+          },
+          {
+            "upper_logit": 8,
+            "foreground": 0,
+            "background": 0,
+            "uncertain": 0
+          },
+          {
+            "upper_logit": null,
+            "foreground": 0,
+            "background": 0,
+            "uncertain": 0
+          }
+        ],
+        "errors": {
+          "seed": {
+            "false_added": 53441,
+            "missing": 3980708
+          },
+          "logit_gt_0": {
+            "missing": 90513,
+            "false_added": 3407569
+          },
+          "logit_gt_2": {
+            "missing": 3980708,
+            "false_added": 53441
+          },
+          "logit_gt_4": {
+            "missing": 3980708,
+            "false_added": 53441
+          },
+          "logit_gt_6": {
+            "missing": 3980708,
+            "false_added": 53441
+          },
+          "logit_gt_8": {
+            "missing": 3980708,
+            "false_added": 53441
+          },
+          "guarded_mask_prompt": {
+            "false_added": 50867,
+            "missing": 3992388
+          }
+        }
+      },
+      {
+        "image": "7Y6A7618.jpg",
+        "object_id": "564fd81923abfea37b3fe340453e65bd",
+        "truth_sha256": "48232c3a47f61c6b8283d6b0043d78a38ddd8e19b2f70a60386d50a602a4af09",
+        "gesture_sha256": "84031e157bd93cb9b8508d03d119ec956c4f4e7dd657cc7b6d9e2c265772e646",
+        "initial": {
+          "false_added": 112852,
+          "missing": 54458
+        },
+        "addition_logit_bins": [
+          {
+            "upper_logit": 2,
+            "foreground": 301,
+            "background": 15,
+            "uncertain": 45
+          },
+          {
+            "upper_logit": 4,
+            "foreground": 0,
+            "background": 0,
+            "uncertain": 0
+          },
+          {
+            "upper_logit": 6,
+            "foreground": 0,
+            "background": 0,
+            "uncertain": 0
+          },
+          {
+            "upper_logit": 8,
+            "foreground": 0,
+            "background": 0,
+            "uncertain": 0
+          },
+          {
+            "upper_logit": null,
+            "foreground": 0,
+            "background": 0,
+            "uncertain": 0
+          }
+        ],
+        "errors": {
+          "seed": {
+            "false_added": 19871,
+            "missing": 62673
+          },
+          "logit_gt_0": {
+            "missing": 62372,
+            "false_added": 19886
+          },
+          "logit_gt_2": {
+            "missing": 62673,
+            "false_added": 19871
+          },
+          "logit_gt_4": {
+            "missing": 62673,
+            "false_added": 19871
+          },
+          "logit_gt_6": {
+            "missing": 62673,
+            "false_added": 19871
+          },
+          "logit_gt_8": {
+            "missing": 62673,
+            "false_added": 19871
+          },
+          "guarded_mask_prompt": {
+            "false_added": 8315,
+            "missing": 72359
+          }
+        }
+      },
+      {
+        "image": "IMG_3951.JPG",
+        "object_id": "9c78eae2142d3195be0b4ba5b02b059a",
+        "truth_sha256": "6f1015fdafc21a1aec25d61c6ec777d2c3f47e0ea202e4d831219923a2bd60dc",
+        "gesture_sha256": "726325f0eb668e7c79a386dd2995a6039daf433527503aa6a0e3e93c807859c5",
+        "initial": {
+          "false_added": 31971,
+          "missing": 23689
+        },
+        "addition_logit_bins": [
+          {
+            "upper_logit": 2,
+            "foreground": 2178,
+            "background": 8195,
+            "uncertain": 845
+          },
+          {
+            "upper_logit": 4,
+            "foreground": 12,
+            "background": 0,
+            "uncertain": 0
+          },
+          {
+            "upper_logit": 6,
+            "foreground": 0,
+            "background": 0,
+            "uncertain": 0
+          },
+          {
+            "upper_logit": 8,
+            "foreground": 0,
+            "background": 0,
+            "uncertain": 0
+          },
+          {
+            "upper_logit": null,
+            "foreground": 0,
+            "background": 0,
+            "uncertain": 0
+          }
+        ],
+        "errors": {
+          "seed": {
+            "false_added": 27320,
+            "missing": 17450
+          },
+          "logit_gt_0": {
+            "missing": 15260,
+            "false_added": 35515
+          },
+          "logit_gt_2": {
+            "missing": 17438,
+            "false_added": 27320
+          },
+          "logit_gt_4": {
+            "missing": 17450,
+            "false_added": 27320
+          },
+          "logit_gt_6": {
+            "missing": 17450,
+            "false_added": 27320
+          },
+          "logit_gt_8": {
+            "missing": 17450,
+            "false_added": 27320
+          },
+          "guarded_mask_prompt": {
+            "false_added": 26393,
+            "missing": 19363
+          }
+        }
+      },
+      {
+        "image": "IMG_8022.jpg",
+        "object_id": "92e6940b2bf0391bae67cc2c1aa75e01",
+        "truth_sha256": "c6284843d2f11f0aafa9e2707487d1d7df0fea31ae2c3cb66932c826c7c8eedc",
+        "gesture_sha256": "4d3447d701c208367d3ddc1dc50a763582c0bda802012b87bd6640ab26eb56de",
+        "initial": {
+          "false_added": 70890,
+          "missing": 330412
+        },
+        "addition_logit_bins": [
+          {
+            "upper_logit": 2,
+            "foreground": 11859,
+            "background": 1169,
+            "uncertain": 1111
+          },
+          {
+            "upper_logit": 4,
+            "foreground": 0,
+            "background": 0,
+            "uncertain": 0
+          },
+          {
+            "upper_logit": 6,
+            "foreground": 0,
+            "background": 0,
+            "uncertain": 0
+          },
+          {
+            "upper_logit": 8,
+            "foreground": 0,
+            "background": 0,
+            "uncertain": 0
+          },
+          {
+            "upper_logit": null,
+            "foreground": 0,
+            "background": 0,
+            "uncertain": 0
+          }
+        ],
+        "errors": {
+          "seed": {
+            "false_added": 5600,
+            "missing": 479400
+          },
+          "logit_gt_0": {
+            "missing": 467541,
+            "false_added": 6769
+          },
+          "logit_gt_2": {
+            "missing": 479400,
+            "false_added": 5600
+          },
+          "logit_gt_4": {
+            "missing": 479400,
+            "false_added": 5600
+          },
+          "logit_gt_6": {
+            "missing": 479400,
+            "false_added": 5600
+          },
+          "logit_gt_8": {
+            "missing": 479400,
+            "false_added": 5600
+          },
+          "guarded_mask_prompt": {
+            "false_added": 5049,
+            "missing": 426812
+          }
+        }
+      },
+      {
+        "image": "IMG_8109.jpg",
+        "object_id": "a871939740eabf5d63167890f9e8aca9",
+        "truth_sha256": "5ba5234bb211fb3213d49ec58968726ed1cae59df86b6cec98e61a9f54f81f27",
+        "gesture_sha256": "9f1a2970575726d0433257b86e8e477174e5ae79d55bb60d64ba8a7d40bb026b",
+        "initial": {
+          "false_added": 493770,
+          "missing": 32020
+        },
+        "addition_logit_bins": [
+          {
+            "upper_logit": 2,
+            "foreground": 291,
+            "background": 33561,
+            "uncertain": 8057
+          },
+          {
+            "upper_logit": 4,
+            "foreground": 0,
+            "background": 0,
+            "uncertain": 0
+          },
+          {
+            "upper_logit": 6,
+            "foreground": 0,
+            "background": 0,
+            "uncertain": 0
+          },
+          {
+            "upper_logit": 8,
+            "foreground": 0,
+            "background": 0,
+            "uncertain": 0
+          },
+          {
+            "upper_logit": null,
+            "foreground": 0,
+            "background": 0,
+            "uncertain": 0
+          }
+        ],
+        "errors": {
+          "seed": {
+            "false_added": 578634,
+            "missing": 2564
+          },
+          "logit_gt_0": {
+            "missing": 2273,
+            "false_added": 612195
+          },
+          "logit_gt_2": {
+            "missing": 2564,
+            "false_added": 578634
+          },
+          "logit_gt_4": {
+            "missing": 2564,
+            "false_added": 578634
+          },
+          "logit_gt_6": {
+            "missing": 2564,
+            "false_added": 578634
+          },
+          "logit_gt_8": {
+            "missing": 2564,
+            "false_added": 578634
+          },
+          "guarded_mask_prompt": {
+            "false_added": 565584,
+            "missing": 3551
+          }
+        }
+      },
+      {
+        "image": "IMG_8429_DxO.jpg",
+        "object_id": "820a8f3860b5887f2da09f8974617e9b",
+        "truth_sha256": "2dc64b1e8c662730b943020007741451bb16da23ef3141804bd6211335e2f62b",
+        "gesture_sha256": "ced80c6ca0625b8a2a7bd9ca6c2215cff886e35780a65df7a5590ac13abead1f",
+        "initial": {
+          "false_added": 13224,
+          "missing": 37237
+        },
+        "addition_logit_bins": [
+          {
+            "upper_logit": 2,
+            "foreground": 924,
+            "background": 54,
+            "uncertain": 27
+          },
+          {
+            "upper_logit": 4,
+            "foreground": 0,
+            "background": 0,
+            "uncertain": 0
+          },
+          {
+            "upper_logit": 6,
+            "foreground": 0,
+            "background": 0,
+            "uncertain": 0
+          },
+          {
+            "upper_logit": 8,
+            "foreground": 0,
+            "background": 0,
+            "uncertain": 0
+          },
+          {
+            "upper_logit": null,
+            "foreground": 0,
+            "background": 0,
+            "uncertain": 0
+          }
+        ],
+        "errors": {
+          "seed": {
+            "false_added": 7207,
+            "missing": 42028
+          },
+          "logit_gt_0": {
+            "missing": 41104,
+            "false_added": 7261
+          },
+          "logit_gt_2": {
+            "missing": 42028,
+            "false_added": 7207
+          },
+          "logit_gt_4": {
+            "missing": 42028,
+            "false_added": 7207
+          },
+          "logit_gt_6": {
+            "missing": 42028,
+            "false_added": 7207
+          },
+          "logit_gt_8": {
+            "missing": 42028,
+            "false_added": 7207
+          },
+          "guarded_mask_prompt": {
+            "false_added": 6639,
+            "missing": 42216
+          }
+        }
+      }
+    ]
+  },
+  "seconds": 36.21901270002127
+}

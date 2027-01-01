@@ -1,0 +1,1758 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-11-17T19:47:24.110587+00:00",
+  "scope": "Bounded rework of three wooden-handle contours; no new benchmark or training",
+  "source": {
+    "raw_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\colorimétrie\\protocole\\100EOSR6\\6V1A9440.CR3",
+    "raw_sha256": "60988bd6bd55e86feea65c9b0449ce5297fdfb33187b44a8573b5e2ad59a96c8",
+    "rendered_source": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\requested-sources\\6V1A9440.png",
+    "rendered_sha256": "6ed543fca11b9d31a2481ae24d47138a82e5a44e6bb65ff25304469f401af91f",
+    "source_mask_grid": [
+      4639,
+      6959
+    ]
+  },
+  "reason": "Previous outlines treated dark lower triangle as material around a closed hole; handle shape and cast shadow were confused. New draft uses an open notch under the handle.",
+  "epistemic_status": "Geometric hypothesis authored by Codex from visual inspection, requires user confirmation; not independent ground truth.",
+  "reference_review": {
+    "same_raw_embedded_jpeg": {
+      "review_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\handle-shape-v002\\9440-embedded.jpg",
+      "sha256": "2e57e8b12e6c4529ea23242c4f46c18b889589c9e7c36b3ba325461f81137af4",
+      "size": [
+        4640,
+        6960
+      ],
+      "method": "Largest readable embedded JPEG in first 4 MiB, orientation from CMT1; decoded and re-encoded by Pillow for private inspection.",
+      "role": "Interpret volume only; no coordinate, pixel or mask transfer to source grid."
+    },
+    "adjacent_capture_jpegs": [
+      {
+        "capture": "6V1A9441",
+        "review_sha256": "ca84afd54c2c9ed5277f0ca21af475d08a64804ef23e78807dddfc13d2891fb9"
+      },
+      {
+        "capture": "6V1A9443",
+        "review_sha256": "84ea008d3491d666a71cba7f905338c9cfb704900d10880e079b2de77cca8d4a"
+      },
+      {
+        "capture": "6V1A9445",
+        "review_sha256": "b6e60f30c17b86a210f49ed5b241c08d4d5571bc5269b209b9b652e2ea39f109"
+      },
+      {
+        "capture": "6V1A9448",
+        "review_sha256": "a51a50050a176441400e4117578161ec299a75ec54a217dbbc7a8d62192b097f"
+      },
+      {
+        "capture": "6V1A9452",
+        "review_sha256": "07b490d43e16989319ee7ee05750b68d07937d7c1a130f9de15b44286bb0e719"
+      },
+      {
+        "capture": "6V1A9457",
+        "review_sha256": "2f50bfe6323cf92332d6cac6d0b33106c44433773fba08990a833e54761ea850"
+      }
+    ],
+    "source_views": "Native IPR crops, lifted crops, and embedded-JPEG views were inspected. Tone differences are not a geometric ground-truth proof.",
+    "commercial_reference": "b5-handle-form-reference-v001-20261117T193740Z.json"
+  },
+  "human_verified": false,
+  "training_started": false,
+  "production_code_changed": false,
+  "model_inference_run": false,
+  "mask_counts": {
+    "scene": 33,
+    "batch": 281,
+    "revised": 3,
+    "other_scene_objects_unchanged": 30
+  },
+  "objects": [
+    {
+      "name": "Prise 05",
+      "before": {
+        "name": "Prise 05",
+        "object_id": "f7d6fc2ed31449cfaf39a0875492c06c",
+        "revision": 5,
+        "truth": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\027daa8a68cc4ef2842a77f61c0c4ac5\\mask.png",
+        "truth_sha256": "c0c7ba7cd3e8aa69dfbafee57a5240ab603742d64a9be29a62053a392bdb6023",
+        "human_verified": false,
+        "segmentation_eligible": false
+      },
+      "after": {
+        "name": "Prise 05",
+        "object_id": "f7d6fc2ed31449cfaf39a0875492c06c",
+        "revision": 6,
+        "truth": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\36ee8bccd4774303b39f04ea94d37395\\mask.png",
+        "truth_sha256": "24723615acfbc986c3de8b9728fc9b8a624792624ed9951cb056ce03e6217e3a",
+        "human_verified": false,
+        "segmentation_eligible": false
+      },
+      "ai_preparation": {
+        "actor": "Codex",
+        "human_verified": false,
+        "semantic_detector_used": false,
+        "method": "mask_edit",
+        "name": "Prise 05",
+        "proposed_category": "climbing_hold",
+        "extent": "Une poignée en bois visible, avec ses faces sombres, hors ombre portée sur le mur et hors échancrure ouverte sous la poignée. Tracé Codex à relire, sans certification au pixel.",
+        "guidance": {
+          "name": "Prise 05",
+          "category": "climbing_hold",
+          "method": "mask_edit",
+          "revise_object_id": "f7d6fc2ed31449cfaf39a0875492c06c",
+          "parent_mask_sha256": "c0c7ba7cd3e8aa69dfbafee57a5240ab603742d64a9be29a62053a392bdb6023",
+          "extent": "Une poignée en bois visible, avec ses faces sombres, hors ombre portée sur le mur et hors échancrure ouverte sous la poignée. Tracé Codex à relire, sans certification au pixel.",
+          "edits": [
+            {
+              "kind": "polygon",
+              "label": 0,
+              "points": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0.99999,
+                  0
+                ],
+                [
+                  0.99999,
+                  0.99999
+                ],
+                [
+                  0,
+                  0.99999
+                ]
+              ]
+            },
+            {
+              "kind": "polygon",
+              "label": 255,
+              "points": [
+                [
+                  0.23862901487389523,
+                  0.21612300617904873
+                ],
+                [
+                  0.24294028885535676,
+                  0.21482971691334962
+                ],
+                [
+                  0.24940719982754905,
+                  0.21382382526225033
+                ],
+                [
+                  0.2563052381978875,
+                  0.21281793361115103
+                ],
+                [
+                  0.2632032765682259,
+                  0.21181204196005174
+                ],
+                [
+                  0.26923906014227206,
+                  0.21094984911625234
+                ],
+                [
+                  0.27182582453114895,
+                  0.21109354792355223
+                ],
+                [
+                  0.2729036430265143,
+                  0.21267423480385111
+                ],
+                [
+                  0.2731192067255874,
+                  0.2155482109498491
+                ],
+                [
+                  0.2733347704246605,
+                  0.2184221870958471
+                ],
+                [
+                  0.2731192067255874,
+                  0.22143986204914498
+                ],
+                [
+                  0.2729036430265143,
+                  0.2240264405805432
+                ],
+                [
+                  0.2713946971330028,
+                  0.22632562149734156
+                ],
+                [
+                  0.2685923690450528,
+                  0.22790630837764048
+                ],
+                [
+                  0.26579004095710285,
+                  0.22848110360684007
+                ],
+                [
+                  0.2632032765682259,
+                  0.22805000718494037
+                ],
+                [
+                  0.25953869368398363,
+                  0.22632562149734156
+                ],
+                [
+                  0.25544298340159516,
+                  0.2244575370024429
+                ],
+                [
+                  0.25113170942013363,
+                  0.2230205489294439
+                ],
+                [
+                  0.24832938133218366,
+                  0.22287685012214398
+                ],
+                [
+                  0.2461737443414529,
+                  0.22373904296594338
+                ],
+                [
+                  0.24488036214701445,
+                  0.22618192269004167
+                ],
+                [
+                  0.2442336710497952,
+                  0.22905589883603966
+                ],
+                [
+                  0.24337141625350292,
+                  0.23207357378933754
+                ],
+                [
+                  0.24207803405906445,
+                  0.23422905589883605
+                ],
+                [
+                  0.23970683336926063,
+                  0.23494754993533554
+                ],
+                [
+                  0.237982323776676,
+                  0.23379795947693635
+                ],
+                [
+                  0.2371200689803837,
+                  0.23164247736743784
+                ],
+                [
+                  0.23690450528131063,
+                  0.22905589883603966
+                ],
+                [
+                  0.2371200689803837,
+                  0.22632562149734156
+                ],
+                [
+                  0.2373356326794568,
+                  0.2235953441586435
+                ],
+                [
+                  0.23776676007760295,
+                  0.2220146572783446
+                ],
+                [
+                  0.2373356326794568,
+                  0.22000287397614599
+                ],
+                [
+                  0.23690450528131063,
+                  0.2187095847104469
+                ],
+                [
+                  0.2371200689803837,
+                  0.2172725966374479
+                ]
+              ]
+            }
+          ]
+        },
+        "subtracted_object_names": [],
+        "notes": [
+          "Nouvelle hypothèse de contour après précision utilisateur : poignée en bois avec échancrure, pas un anneau entourant tout le triangle sombre.",
+          "JPEG embarqué de la même prise et vues voisines consultés pour lire le relief ; coordonnées tracées sur la source IPR, sans transfert géométrique du JPEG.",
+          "Tapis et autres objets strictement inchangés ; correction géométrique IA à confirmer humainement."
+        ],
+        "source_plan_sha256": "49486c67f73b73ef25acd51272fd94e544043bd61374f0a6897685902c0c7c58",
+        "mask_composition_grid": [
+          4639,
+          6959
+        ],
+        "boundary_resolution_warning": "AI-authored pixel edits on an identified parent; no new model inference or human approval",
+        "parent_mask_sha256": "c0c7ba7cd3e8aa69dfbafee57a5240ab603742d64a9be29a62053a392bdb6023",
+        "native_crop_xyxy": [
+          974,
+          1336,
+          1363,
+          1760
+        ]
+      }
+    },
+    {
+      "name": "Prise 06",
+      "before": {
+        "name": "Prise 06",
+        "object_id": "36dff14ae70444eca39d8b4a1eea3c9e",
+        "revision": 5,
+        "truth": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\213a9e9966d2451db7981e3d283735da\\mask.png",
+        "truth_sha256": "6331409b08c70037c9571331d3a46de6358d549b0d4ebea388cebac0390a1e00",
+        "human_verified": false,
+        "segmentation_eligible": false
+      },
+      "after": {
+        "name": "Prise 06",
+        "object_id": "36dff14ae70444eca39d8b4a1eea3c9e",
+        "revision": 6,
+        "truth": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\8f2db59993224803a1ea610ce1d098fe\\mask.png",
+        "truth_sha256": "6e20ecaa72c4804e4af4ffcbff6fb57f915f30141a71450965c50a0754aa23ac",
+        "human_verified": false,
+        "segmentation_eligible": false
+      },
+      "ai_preparation": {
+        "actor": "Codex",
+        "human_verified": false,
+        "semantic_detector_used": false,
+        "method": "mask_edit",
+        "name": "Prise 06",
+        "proposed_category": "climbing_hold",
+        "extent": "Une poignée en bois visible, avec ses faces sombres, hors ombre portée sur le mur et hors échancrure ouverte sous la poignée. Tracé Codex à relire, sans certification au pixel.",
+        "guidance": {
+          "name": "Prise 06",
+          "category": "climbing_hold",
+          "method": "mask_edit",
+          "revise_object_id": "36dff14ae70444eca39d8b4a1eea3c9e",
+          "parent_mask_sha256": "6331409b08c70037c9571331d3a46de6358d549b0d4ebea388cebac0390a1e00",
+          "extent": "Une poignée en bois visible, avec ses faces sombres, hors ombre portée sur le mur et hors échancrure ouverte sous la poignée. Tracé Codex à relire, sans certification au pixel.",
+          "edits": [
+            {
+              "kind": "polygon",
+              "label": 0,
+              "points": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0.99999,
+                  0
+                ],
+                [
+                  0.99999,
+                  0.99999
+                ],
+                [
+                  0,
+                  0.99999
+                ]
+              ]
+            },
+            {
+              "kind": "polygon",
+              "label": 255,
+              "points": [
+                [
+                  0.2530717827117913,
+                  0.10360684006322747
+                ],
+                [
+                  0.25565854710066827,
+                  0.10216985199022847
+                ],
+                [
+                  0.2593231299849105,
+                  0.10116396033912918
+                ],
+                [
+                  0.263418840267299,
+                  0.10030176749532979
+                ],
+                [
+                  0.2679456779478336,
+                  0.0992958758442305
+                ],
+                [
+                  0.27268807932744127,
+                  0.098577381807731
+                ],
+                [
+                  0.2778616081051951,
+                  0.0978588877712315
+                ],
+                [
+                  0.2813106272903643,
+                  0.09800258657853139
+                ],
+                [
+                  0.2830351368829489,
+                  0.0990084782296307
+                ],
+                [
+                  0.2838973916792412,
+                  0.10116396033912918
+                ],
+                [
+                  0.28475964647553353,
+                  0.10403793648512717
+                ],
+                [
+                  0.28540633757275274,
+                  0.10648081620922546
+                ],
+                [
+                  0.2851907738736797,
+                  0.10921109354792355
+                ],
+                [
+                  0.283250700582022,
+                  0.11122287685012214
+                ],
+                [
+                  0.2798016813968528,
+                  0.11294726253772094
+                ],
+                [
+                  0.27656822591075664,
+                  0.11352205776692054
+                ],
+                [
+                  0.2733347704246605,
+                  0.11251616611582124
+                ],
+                [
+                  0.2705324423367105,
+                  0.11079178042822245
+                ],
+                [
+                  0.26816124164690663,
+                  0.10906739474062366
+                ],
+                [
+                  0.2660056046561759,
+                  0.10763040666762466
+                ],
+                [
+                  0.26363440396637206,
+                  0.10719931024572496
+                ],
+                [
+                  0.26169433067471437,
+                  0.10763040666762466
+                ],
+                [
+                  0.260616512179349,
+                  0.10892369593332375
+                ],
+                [
+                  0.2597542573830567,
+                  0.11107917804282225
+                ],
+                [
+                  0.2586764388876913,
+                  0.11395315418882024
+                ],
+                [
+                  0.257814184091399,
+                  0.11668343152751832
+                ],
+                [
+                  0.2571674929941798,
+                  0.11912631125161662
+                ],
+                [
+                  0.2558741107997413,
+                  0.12128179336111511
+                ],
+                [
+                  0.25393403750808363,
+                  0.1221439862049145
+                ],
+                [
+                  0.25199396421642595,
+                  0.1218565885903147
+                ],
+                [
+                  0.2507005820219875,
+                  0.12056329932461561
+                ],
+                [
+                  0.25026945462384137,
+                  0.11840781721511712
+                ],
+                [
+                  0.25026945462384137,
+                  0.11553384106911913
+                ],
+                [
+                  0.2504850183229144,
+                  0.11251616611582124
+                ],
+                [
+                  0.2507005820219875,
+                  0.10949849116252335
+                ],
+                [
+                  0.25113170942013363,
+                  0.10604971978732576
+                ]
+              ]
+            }
+          ]
+        },
+        "subtracted_object_names": [],
+        "notes": [
+          "Nouvelle hypothèse de contour après précision utilisateur : poignée en bois avec échancrure, pas un anneau entourant tout le triangle sombre.",
+          "JPEG embarqué de la même prise et vues voisines consultés pour lire le relief ; coordonnées tracées sur la source IPR, sans transfert géométrique du JPEG.",
+          "Tapis et autres objets strictement inchangés ; correction géométrique IA à confirmer humainement."
+        ],
+        "source_plan_sha256": "49486c67f73b73ef25acd51272fd94e544043bd61374f0a6897685902c0c7c58",
+        "mask_composition_grid": [
+          4639,
+          6959
+        ],
+        "boundary_resolution_warning": "AI-authored pixel edits on an identified parent; no new model inference or human approval",
+        "parent_mask_sha256": "6331409b08c70037c9571331d3a46de6358d549b0d4ebea388cebac0390a1e00",
+        "native_crop_xyxy": [
+          1076,
+          584,
+          1400,
+          974
+        ]
+      }
+    },
+    {
+      "name": "Prise 08",
+      "before": {
+        "name": "Prise 08",
+        "object_id": "bc8d496d8df44a7781275643caf84584",
+        "revision": 6,
+        "truth": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\db76f42c43674df588f468c82d3e65e2\\mask.png",
+        "truth_sha256": "cf5abab2404ead3a02335e2f8b680f4b0ddc5b1aa538dda28b1426211dc8f69f",
+        "human_verified": false,
+        "segmentation_eligible": false
+      },
+      "after": {
+        "name": "Prise 08",
+        "object_id": "bc8d496d8df44a7781275643caf84584",
+        "revision": 7,
+        "truth": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\862675608022440d9e6c2e11f2cee70f\\mask.png",
+        "truth_sha256": "fc15ee26656f430b50ea05c60a2ef5f53c579624e10c0c1cbfedacbf1a1cb86f",
+        "human_verified": false,
+        "segmentation_eligible": false
+      },
+      "ai_preparation": {
+        "actor": "Codex",
+        "human_verified": false,
+        "semantic_detector_used": false,
+        "method": "mask_edit",
+        "name": "Prise 08",
+        "proposed_category": "climbing_hold",
+        "extent": "Une poignée en bois visible, avec ses faces sombres, hors ombre portée sur le mur et hors échancrure ouverte sous la poignée. Tracé Codex à relire, sans certification au pixel.",
+        "guidance": {
+          "name": "Prise 08",
+          "category": "climbing_hold",
+          "method": "mask_edit",
+          "revise_object_id": "bc8d496d8df44a7781275643caf84584",
+          "parent_mask_sha256": "cf5abab2404ead3a02335e2f8b680f4b0ddc5b1aa538dda28b1426211dc8f69f",
+          "extent": "Une poignée en bois visible, avec ses faces sombres, hors ombre portée sur le mur et hors échancrure ouverte sous la poignée. Tracé Codex à relire, sans certification au pixel.",
+          "edits": [
+            {
+              "kind": "polygon",
+              "label": 0,
+              "points": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0.99999,
+                  0
+                ],
+                [
+                  0.99999,
+                  0.99999
+                ],
+                [
+                  0,
+                  0.99999
+                ]
+              ]
+            },
+            {
+              "kind": "polygon",
+              "label": 255,
+              "points": [
+                [
+                  0.21664151756844147,
+                  0.33783589596206354
+                ],
+                [
+                  0.22138391894804915,
+                  0.3366863055036643
+                ],
+                [
+                  0.2272041388230222,
+                  0.3359678114671648
+                ],
+                [
+                  0.23280879499892218,
+                  0.33539301623796525
+                ],
+                [
+                  0.23819788747574908,
+                  0.3348182210087656
+                ],
+                [
+                  0.24380254365164905,
+                  0.3343871245868659
+                ],
+                [
+                  0.24768269023496442,
+                  0.33453082339416584
+                ],
+                [
+                  0.2489760724294029,
+                  0.33582411265986495
+                ],
+                [
+                  0.24940719982754905,
+                  0.3384106911912631
+                ],
+                [
+                  0.2496227635266221,
+                  0.3412846673372611
+                ],
+                [
+                  0.25026945462384137,
+                  0.3438712458686593
+                ],
+                [
+                  0.25134727311920674,
+                  0.34602672797815776
+                ],
+                [
+                  0.25285621901271826,
+                  0.34775111366575656
+                ],
+                [
+                  0.25199396421642595,
+                  0.34947549935335537
+                ],
+                [
+                  0.24940719982754905,
+                  0.35105618623365425
+                ],
+                [
+                  0.24682043543867213,
+                  0.3520620778847536
+                ],
+                [
+                  0.24337141625350292,
+                  0.3524931743066533
+                ],
+                [
+                  0.24056908816555292,
+                  0.35220577669205344
+                ],
+                [
+                  0.237982323776676,
+                  0.3511998850409542
+                ],
+                [
+                  0.23496443198965294,
+                  0.34990659577525507
+                ],
+                [
+                  0.23280879499892218,
+                  0.34846960770225605
+                ],
+                [
+                  0.23022203061004526,
+                  0.34688892082195716
+                ],
+                [
+                  0.2280663936193145,
+                  0.3458830291708579
+                ],
+                [
+                  0.2254796292304376,
+                  0.3455956315562581
+                ],
+                [
+                  0.2244018107350722,
+                  0.34688892082195716
+                ],
+                [
+                  0.22353955593877992,
+                  0.34890070412415575
+                ],
+                [
+                  0.22246173744341452,
+                  0.3511998850409542
+                ],
+                [
+                  0.22159948264712223,
+                  0.35364276476505246
+                ],
+                [
+                  0.22073722785082991,
+                  0.3557982468745509
+                ],
+                [
+                  0.21965940935546455,
+                  0.35781003017674956
+                ],
+                [
+                  0.21750377236473378,
+                  0.35809742779134934
+                ],
+                [
+                  0.21577926277214918,
+                  0.35737893375484986
+                ],
+                [
+                  0.21470144427678378,
+                  0.3557982468745509
+                ],
+                [
+                  0.21427031687863765,
+                  0.35349906595775255
+                ],
+                [
+                  0.21405475317956457,
+                  0.35134358384825404
+                ],
+                [
+                  0.21427031687863765,
+                  0.34846960770225605
+                ],
+                [
+                  0.2144858805777107,
+                  0.3455956315562581
+                ],
+                [
+                  0.21491700797585686,
+                  0.3427216554102601
+                ],
+                [
+                  0.21534813537400302,
+                  0.3398476792642621
+                ]
+              ]
+            }
+          ]
+        },
+        "subtracted_object_names": [],
+        "notes": [
+          "Nouvelle hypothèse de contour après précision utilisateur : poignée en bois avec échancrure, pas un anneau entourant tout le triangle sombre.",
+          "JPEG embarqué de la même prise et vues voisines consultés pour lire le relief ; coordonnées tracées sur la source IPR, sans transfert géométrique du JPEG.",
+          "Tapis et autres objets strictement inchangés ; correction géométrique IA à confirmer humainement."
+        ],
+        "source_plan_sha256": "49486c67f73b73ef25acd51272fd94e544043bd61374f0a6897685902c0c7c58",
+        "mask_composition_grid": [
+          4639,
+          6959
+        ],
+        "boundary_resolution_warning": "AI-authored pixel edits on an identified parent; no new model inference or human approval",
+        "parent_mask_sha256": "cf5abab2404ead3a02335e2f8b680f4b0ddc5b1aa538dda28b1426211dc8f69f",
+        "native_crop_xyxy": [
+          881,
+          2185,
+          1247,
+          2651
+        ]
+      }
+    }
+  ],
+  "unchanged_objects": [
+    {
+      "name": "Prise bleue gauche de la paire haute",
+      "object_id": "5f5f64afefee48c388e2f3fd79619be1",
+      "revision": 2,
+      "truth": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\00076699f8644a14aefa80000ef2b798\\mask.png",
+      "truth_sha256": "9d3286034516e1695dabbceda8f246a2563f68e1ced99b259584e8e14d6d545a",
+      "human_verified": false,
+      "segmentation_eligible": false
+    },
+    {
+      "name": "Prise 17",
+      "object_id": "ebba3deb3e48436eac973d85fc477e44",
+      "revision": 3,
+      "truth": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\03b1a42cec61443a851aa948756c00fd\\mask.png",
+      "truth_sha256": "b971c5534445a9cc1eb4df60bced51747ad4b9213b794561d81f77c5ab05f1e7",
+      "human_verified": false,
+      "segmentation_eligible": false
+    },
+    {
+      "name": "Prise noire gauche près de la main",
+      "object_id": "fdf5ff8030a8476aac353b0a64620a61",
+      "revision": 2,
+      "truth": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\eb1962c6d81c4e3fb0474cf17ebce5a1\\mask.png",
+      "truth_sha256": "30a19e69046062d2e9234814be7a6e372844eaed8cc61f9cbb89b3033af26d26",
+      "human_verified": false,
+      "segmentation_eligible": false
+    },
+    {
+      "name": "Prise 07",
+      "object_id": "03d5648cea644a69aa5aaebbd33e0ed6",
+      "revision": 4,
+      "truth": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\63a7a0b0df314605a18f17e91ce0347f\\mask.png",
+      "truth_sha256": "4dc652123fa82d4aa2b257eed878d55e02827ce9e59a852002916252ce3f62e8",
+      "human_verified": false,
+      "segmentation_eligible": false
+    },
+    {
+      "name": "Prise 13",
+      "object_id": "dcc77c5b3e174110842b75b6cdea9faf",
+      "revision": 3,
+      "truth": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\e8d8be94a52c4ea998bf83e08a167c89\\mask.png",
+      "truth_sha256": "9038106891f0ffc6243bd5864aec017fef6011f660be4dbdf46bca5a5b1184a7",
+      "human_verified": false,
+      "segmentation_eligible": false
+    },
+    {
+      "name": "Prise 18",
+      "object_id": "acd3b81b59d84521889cb7338423884a",
+      "revision": 3,
+      "truth": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\d6ff05fb64bd47a0a7e712db1b31ce85\\mask.png",
+      "truth_sha256": "b1c77bc88eecda6d8bc00ef35873b988eaf23915bf28dd9783a4bc8cf6dd41ee",
+      "human_verified": false,
+      "segmentation_eligible": false
+    },
+    {
+      "name": "Mur avec prises",
+      "object_id": "30c0c0bc640a4472b5503534402a603e",
+      "revision": 1,
+      "truth": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\179eba1f7f174d4585c4a4c3ad1d59c2\\mask.png",
+      "truth_sha256": "161765c1a9b706ee94b6adb27bb306f186ec0c6ed01730e4d64673ed4fb4bed1",
+      "human_verified": false,
+      "segmentation_eligible": false
+    },
+    {
+      "name": "Tapis de réception",
+      "object_id": "618cb049dd984c7cbcef60905f6297d2",
+      "revision": 4,
+      "truth": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\e2d918bdf3444dff98e7cfb870be1504\\mask.png",
+      "truth_sha256": "83f9f7670f4340ee9cb58f33ddd0573cc5833840b330cbdd241339b96da03d8e",
+      "human_verified": false,
+      "segmentation_eligible": false
+    },
+    {
+      "name": "Personne 1 au bas du mur",
+      "object_id": "769f4c45e5a648c7b893655bbbbc4bea",
+      "revision": 2,
+      "truth": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\1c6114b6eb4641fc8603232feb3d17f7\\mask.png",
+      "truth_sha256": "6cefe5ea0300f266af37c498b48975851cd3569bd83920464f0eb2102326a217",
+      "human_verified": false,
+      "segmentation_eligible": false
+    },
+    {
+      "name": "Prise 19",
+      "object_id": "54b879f185c84a39891823c2e77310ec",
+      "revision": 4,
+      "truth": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\1dd2114f37e74c62b67f4667aad6e7f2\\mask.png",
+      "truth_sha256": "fcea7680a740e10dbf8325551ee7411a5be459ade300dbdd95b93523c20307e6",
+      "human_verified": false,
+      "segmentation_eligible": false
+    },
+    {
+      "name": "Prise 03",
+      "object_id": "f3c3fcfa5abc4821afba4891d99d0d37",
+      "revision": 6,
+      "truth": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\9509d8389e604d649338167b885e67b0\\mask.png",
+      "truth_sha256": "54f97e0652199f6be13e4bfcb7ee3b790cdf2215a2344730ed3070c054b0f817",
+      "human_verified": false,
+      "segmentation_eligible": false
+    },
+    {
+      "name": "Prise 02",
+      "object_id": "e9d2a252ef6540688ad74a0addef57f3",
+      "revision": 3,
+      "truth": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\26c7e6d04d2e444e906df2e0bd82cf60\\mask.png",
+      "truth_sha256": "4f429b400c5138b28afedc4d0675a5442bf97b0f50e4c734f1e6c0e39c7212ba",
+      "human_verified": false,
+      "segmentation_eligible": false
+    },
+    {
+      "name": "Prise noire supérieure près du plafond",
+      "object_id": "9dfe0e90b56645309e49f4aff2944851",
+      "revision": 2,
+      "truth": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\272322fb730a4faaa36b3f51c29dc1b4\\mask.png",
+      "truth_sha256": "a20cf2dda87e172b003c635c2ffff580976c57319973f59fe4df7790a9b124bb",
+      "human_verified": false,
+      "segmentation_eligible": false
+    },
+    {
+      "name": "Prise 20",
+      "object_id": "bcb2207d245449ce9a9bec79a9ed43ba",
+      "revision": 4,
+      "truth": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\294b6f3b676b4bc2a4d9a777b46c95e2\\mask.png",
+      "truth_sha256": "5126d1d2a7d84b52a380c7628afa2df67aad041b188381e06beb0026c2a09539",
+      "human_verified": false,
+      "segmentation_eligible": false
+    },
+    {
+      "name": "Prise 01",
+      "object_id": "0ea7a5cb5ada4311a2cffc0f0d38bace",
+      "revision": 3,
+      "truth": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\f61a2341e1254aee8ac204836123b08f\\mask.png",
+      "truth_sha256": "46c3bfd0e279e9938739dbe50be01ef2a39de840d123fb8012585aaa9072ba30",
+      "human_verified": false,
+      "segmentation_eligible": false
+    },
+    {
+      "name": "Prise noire droite près de la main",
+      "object_id": "25ca582ca9634520903b08b9d9b9df5b",
+      "revision": 2,
+      "truth": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\4f90e0b02dcb41f5b05882f29186cc02\\mask.png",
+      "truth_sha256": "8ccc75596aae220b33030fd2ca284752c4b35d307309c0b816859da64e336321",
+      "human_verified": false,
+      "segmentation_eligible": false
+    },
+    {
+      "name": "Prise 10",
+      "object_id": "04c7b10ece8b4a909735a961c6d8784d",
+      "revision": 3,
+      "truth": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\fd921c1a9bf2494fa5e90677fe44fdcd\\mask.png",
+      "truth_sha256": "7373caf1a1e65064494c8bdaf32964027ccfa5759525646939cba047b3bf2802",
+      "human_verified": false,
+      "segmentation_eligible": false
+    },
+    {
+      "name": "Prise 11",
+      "object_id": "5ed07821a903454e828214d395f55ca8",
+      "revision": 5,
+      "truth": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\e171babf212e47efa87a4a8fd365580c\\mask.png",
+      "truth_sha256": "187ec5e14aacdab552ba2d116c89654de2f6380cb7776f432dc58a38253215ef",
+      "human_verified": false,
+      "segmentation_eligible": false
+    },
+    {
+      "name": "Prise 12",
+      "object_id": "f7a0e6289a4e4fef84ded5a5e5bb9419",
+      "revision": 3,
+      "truth": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\a1a6fe681e6a45a08374e6451cc4ecec\\mask.png",
+      "truth_sha256": "195cd5c9f73c76d3672066f40c31e38185d6195230cc0442bb036441ee3c4d6d",
+      "human_verified": false,
+      "segmentation_eligible": false
+    },
+    {
+      "name": "Prise 15",
+      "object_id": "12b08a81a2c54930beb4a7e3c3378ba6",
+      "revision": 3,
+      "truth": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\faeb1684f4a1467aa4b6c63c0bc49db1\\mask.png",
+      "truth_sha256": "69481dde83719f0178a8ae4e3a0bb1bf87581b87dc32f5d1dde6a6c9f9f5855c",
+      "human_verified": false,
+      "segmentation_eligible": false
+    },
+    {
+      "name": "Prise 21",
+      "object_id": "4fcc988b430444c88599a3db737a92a5",
+      "revision": 6,
+      "truth": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\bc5fd80c572945759b8942c357f0828b\\mask.png",
+      "truth_sha256": "78432f77b7363807a065e92004803983dd55008c5d776c84dec128220722eed8",
+      "human_verified": false,
+      "segmentation_eligible": false
+    },
+    {
+      "name": "Prise 04",
+      "object_id": "d8cb9b5f95d94a198ca73d0998ed00fd",
+      "revision": 3,
+      "truth": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\d796167afa5d43918ef5eaf1af6041d5\\mask.png",
+      "truth_sha256": "c32d7360420c5289dbc885937896d3827fd79c8be5109f5bddd6c5c48ca029ec",
+      "human_verified": false,
+      "segmentation_eligible": false
+    },
+    {
+      "name": "Prise 16",
+      "object_id": "be6994e53c9c43f1af389be05559ef9d",
+      "revision": 4,
+      "truth": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\c1ca823787934435b9e7903574872cd3\\mask.png",
+      "truth_sha256": "01a1a3f49026abf23fd4e3049ef5a5eee2d360f6206417ad8eb65a2e6f66ac75",
+      "human_verified": false,
+      "segmentation_eligible": false
+    },
+    {
+      "name": "Prise volume gris bas",
+      "object_id": "ffc1ff0137ea4a90b676e6758a8490b8",
+      "revision": 3,
+      "truth": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\a4cf0dc5bfcf43bf8d7d6c2f6720bd53\\mask.png",
+      "truth_sha256": "1fb23b904f7980fa715ee74bf9f2ee5bcaa6b473d9f308918362568f9ea5b7fe",
+      "human_verified": false,
+      "segmentation_eligible": false
+    },
+    {
+      "name": "Prise 14",
+      "object_id": "716def2bb2bb4fa39b47742dad89a391",
+      "revision": 4,
+      "truth": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\e92d53a35bb24b2d991f7309b08ee6ba\\mask.png",
+      "truth_sha256": "31552f4a684ce52e6c82f1e8e8daa1e6ebcf889214ab3d8002296086175886c0",
+      "human_verified": false,
+      "segmentation_eligible": false
+    },
+    {
+      "name": "Prise 09",
+      "object_id": "e7d74d802b13469fa161db2d21ca7527",
+      "revision": 3,
+      "truth": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\6df74d7cc58145b1b6da903140f79667\\mask.png",
+      "truth_sha256": "2ff550bbd2a02531b813130e5eb328ceecff93082320e74b9cd8db7ad233d5a2",
+      "human_verified": false,
+      "segmentation_eligible": false
+    },
+    {
+      "name": "Prise 03 bis — rouge juxtaposée",
+      "object_id": "7c298b9922e345049bcc48a3cc874c49",
+      "revision": 2,
+      "truth": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\7cf3205ab09341909178a77700d23b12\\mask.png",
+      "truth_sha256": "39eb4357f9c0c578ddb488e6b44ff507e543bd21b6227a7f619751f0aa9aa308",
+      "human_verified": false,
+      "segmentation_eligible": false
+    },
+    {
+      "name": "Prise volume rouge bas",
+      "object_id": "9e1dffe7f9e242199c4ad59afe8166b7",
+      "revision": 3,
+      "truth": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\ae2b6bb5ad7c4b3d87d278ba41c86539\\mask.png",
+      "truth_sha256": "57dcd0e698abe2c3ac16c3777b175a2423ed2826ac89a3bb981d727b85c599a8",
+      "human_verified": false,
+      "segmentation_eligible": false
+    },
+    {
+      "name": "Prise volume gris haut droit",
+      "object_id": "a683900f0e8b4dd0b10a7ba9b51e8980",
+      "revision": 1,
+      "truth": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\a6d236625c444b7e8f0cd98f4b239c94\\mask.png",
+      "truth_sha256": "be56dcc8d4a2a2bda2f854abbab03dcc4deaa4971d7da6fb9a10b28ca3a4ef88",
+      "human_verified": false,
+      "segmentation_eligible": false
+    },
+    {
+      "name": "Prise 14 bis — bleue inférieure",
+      "object_id": "c1e13e4f0bc8404da7c55e8f0055f17a",
+      "revision": 1,
+      "truth": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\c385961502d84f328d68143154232d83\\mask.png",
+      "truth_sha256": "20d5ca420b0ac878739c1f66022a972bae401dbd5b78f40c08ec331cf06c39a5",
+      "human_verified": false,
+      "segmentation_eligible": false
+    }
+  ],
+  "plan": {
+    "file": "build-patch_detection\\handle-shape-v002\\handle-contours-v002.json",
+    "sha256": "49486c67f73b73ef25acd51272fd94e544043bd61374f0a6897685902c0c7c58",
+    "data": {
+      "cases": [
+        {
+          "scene": "6V1A9440",
+          "notes": [
+            "Nouvelle hypothèse de contour après précision utilisateur : poignée en bois avec échancrure, pas un anneau entourant tout le triangle sombre.",
+            "JPEG embarqué de la même prise et vues voisines consultés pour lire le relief ; coordonnées tracées sur la source IPR, sans transfert géométrique du JPEG.",
+            "Tapis et autres objets strictement inchangés ; correction géométrique IA à confirmer humainement."
+          ],
+          "objects": [
+            {
+              "name": "Prise 05",
+              "category": "climbing_hold",
+              "method": "mask_edit",
+              "revise_object_id": "f7d6fc2ed31449cfaf39a0875492c06c",
+              "parent_mask_sha256": "c0c7ba7cd3e8aa69dfbafee57a5240ab603742d64a9be29a62053a392bdb6023",
+              "extent": "Une poignée en bois visible, avec ses faces sombres, hors ombre portée sur le mur et hors échancrure ouverte sous la poignée. Tracé Codex à relire, sans certification au pixel.",
+              "edits": [
+                {
+                  "kind": "polygon",
+                  "label": 0,
+                  "points": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      0.99999,
+                      0
+                    ],
+                    [
+                      0.99999,
+                      0.99999
+                    ],
+                    [
+                      0,
+                      0.99999
+                    ]
+                  ]
+                },
+                {
+                  "kind": "polygon",
+                  "label": 255,
+                  "points": [
+                    [
+                      0.23862901487389523,
+                      0.21612300617904873
+                    ],
+                    [
+                      0.24294028885535676,
+                      0.21482971691334962
+                    ],
+                    [
+                      0.24940719982754905,
+                      0.21382382526225033
+                    ],
+                    [
+                      0.2563052381978875,
+                      0.21281793361115103
+                    ],
+                    [
+                      0.2632032765682259,
+                      0.21181204196005174
+                    ],
+                    [
+                      0.26923906014227206,
+                      0.21094984911625234
+                    ],
+                    [
+                      0.27182582453114895,
+                      0.21109354792355223
+                    ],
+                    [
+                      0.2729036430265143,
+                      0.21267423480385111
+                    ],
+                    [
+                      0.2731192067255874,
+                      0.2155482109498491
+                    ],
+                    [
+                      0.2733347704246605,
+                      0.2184221870958471
+                    ],
+                    [
+                      0.2731192067255874,
+                      0.22143986204914498
+                    ],
+                    [
+                      0.2729036430265143,
+                      0.2240264405805432
+                    ],
+                    [
+                      0.2713946971330028,
+                      0.22632562149734156
+                    ],
+                    [
+                      0.2685923690450528,
+                      0.22790630837764048
+                    ],
+                    [
+                      0.26579004095710285,
+                      0.22848110360684007
+                    ],
+                    [
+                      0.2632032765682259,
+                      0.22805000718494037
+                    ],
+                    [
+                      0.25953869368398363,
+                      0.22632562149734156
+                    ],
+                    [
+                      0.25544298340159516,
+                      0.2244575370024429
+                    ],
+                    [
+                      0.25113170942013363,
+                      0.2230205489294439
+                    ],
+                    [
+                      0.24832938133218366,
+                      0.22287685012214398
+                    ],
+                    [
+                      0.2461737443414529,
+                      0.22373904296594338
+                    ],
+                    [
+                      0.24488036214701445,
+                      0.22618192269004167
+                    ],
+                    [
+                      0.2442336710497952,
+                      0.22905589883603966
+                    ],
+                    [
+                      0.24337141625350292,
+                      0.23207357378933754
+                    ],
+                    [
+                      0.24207803405906445,
+                      0.23422905589883605
+                    ],
+                    [
+                      0.23970683336926063,
+                      0.23494754993533554
+                    ],
+                    [
+                      0.237982323776676,
+                      0.23379795947693635
+                    ],
+                    [
+                      0.2371200689803837,
+                      0.23164247736743784
+                    ],
+                    [
+                      0.23690450528131063,
+                      0.22905589883603966
+                    ],
+                    [
+                      0.2371200689803837,
+                      0.22632562149734156
+                    ],
+                    [
+                      0.2373356326794568,
+                      0.2235953441586435
+                    ],
+                    [
+                      0.23776676007760295,
+                      0.2220146572783446
+                    ],
+                    [
+                      0.2373356326794568,
+                      0.22000287397614599
+                    ],
+                    [
+                      0.23690450528131063,
+                      0.2187095847104469
+                    ],
+                    [
+                      0.2371200689803837,
+                      0.2172725966374479
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Prise 06",
+              "category": "climbing_hold",
+              "method": "mask_edit",
+              "revise_object_id": "36dff14ae70444eca39d8b4a1eea3c9e",
+              "parent_mask_sha256": "6331409b08c70037c9571331d3a46de6358d549b0d4ebea388cebac0390a1e00",
+              "extent": "Une poignée en bois visible, avec ses faces sombres, hors ombre portée sur le mur et hors échancrure ouverte sous la poignée. Tracé Codex à relire, sans certification au pixel.",
+              "edits": [
+                {
+                  "kind": "polygon",
+                  "label": 0,
+                  "points": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      0.99999,
+                      0
+                    ],
+                    [
+                      0.99999,
+                      0.99999
+                    ],
+                    [
+                      0,
+                      0.99999
+                    ]
+                  ]
+                },
+                {
+                  "kind": "polygon",
+                  "label": 255,
+                  "points": [
+                    [
+                      0.2530717827117913,
+                      0.10360684006322747
+                    ],
+                    [
+                      0.25565854710066827,
+                      0.10216985199022847
+                    ],
+                    [
+                      0.2593231299849105,
+                      0.10116396033912918
+                    ],
+                    [
+                      0.263418840267299,
+                      0.10030176749532979
+                    ],
+                    [
+                      0.2679456779478336,
+                      0.0992958758442305
+                    ],
+                    [
+                      0.27268807932744127,
+                      0.098577381807731
+                    ],
+                    [
+                      0.2778616081051951,
+                      0.0978588877712315
+                    ],
+                    [
+                      0.2813106272903643,
+                      0.09800258657853139
+                    ],
+                    [
+                      0.2830351368829489,
+                      0.0990084782296307
+                    ],
+                    [
+                      0.2838973916792412,
+                      0.10116396033912918
+                    ],
+                    [
+                      0.28475964647553353,
+                      0.10403793648512717
+                    ],
+                    [
+                      0.28540633757275274,
+                      0.10648081620922546
+                    ],
+                    [
+                      0.2851907738736797,
+                      0.10921109354792355
+                    ],
+                    [
+                      0.283250700582022,
+                      0.11122287685012214
+                    ],
+                    [
+                      0.2798016813968528,
+                      0.11294726253772094
+                    ],
+                    [
+                      0.27656822591075664,
+                      0.11352205776692054
+                    ],
+                    [
+                      0.2733347704246605,
+                      0.11251616611582124
+                    ],
+                    [
+                      0.2705324423367105,
+                      0.11079178042822245
+                    ],
+                    [
+                      0.26816124164690663,
+                      0.10906739474062366
+                    ],
+                    [
+                      0.2660056046561759,
+                      0.10763040666762466
+                    ],
+                    [
+                      0.26363440396637206,
+                      0.10719931024572496
+                    ],
+                    [
+                      0.26169433067471437,
+                      0.10763040666762466
+                    ],
+                    [
+                      0.260616512179349,
+                      0.10892369593332375
+                    ],
+                    [
+                      0.2597542573830567,
+                      0.11107917804282225
+                    ],
+                    [
+                      0.2586764388876913,
+                      0.11395315418882024
+                    ],
+                    [
+                      0.257814184091399,
+                      0.11668343152751832
+                    ],
+                    [
+                      0.2571674929941798,
+                      0.11912631125161662
+                    ],
+                    [
+                      0.2558741107997413,
+                      0.12128179336111511
+                    ],
+                    [
+                      0.25393403750808363,
+                      0.1221439862049145
+                    ],
+                    [
+                      0.25199396421642595,
+                      0.1218565885903147
+                    ],
+                    [
+                      0.2507005820219875,
+                      0.12056329932461561
+                    ],
+                    [
+                      0.25026945462384137,
+                      0.11840781721511712
+                    ],
+                    [
+                      0.25026945462384137,
+                      0.11553384106911913
+                    ],
+                    [
+                      0.2504850183229144,
+                      0.11251616611582124
+                    ],
+                    [
+                      0.2507005820219875,
+                      0.10949849116252335
+                    ],
+                    [
+                      0.25113170942013363,
+                      0.10604971978732576
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Prise 08",
+              "category": "climbing_hold",
+              "method": "mask_edit",
+              "revise_object_id": "bc8d496d8df44a7781275643caf84584",
+              "parent_mask_sha256": "cf5abab2404ead3a02335e2f8b680f4b0ddc5b1aa538dda28b1426211dc8f69f",
+              "extent": "Une poignée en bois visible, avec ses faces sombres, hors ombre portée sur le mur et hors échancrure ouverte sous la poignée. Tracé Codex à relire, sans certification au pixel.",
+              "edits": [
+                {
+                  "kind": "polygon",
+                  "label": 0,
+                  "points": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      0.99999,
+                      0
+                    ],
+                    [
+                      0.99999,
+                      0.99999
+                    ],
+                    [
+                      0,
+                      0.99999
+                    ]
+                  ]
+                },
+                {
+                  "kind": "polygon",
+                  "label": 255,
+                  "points": [
+                    [
+                      0.21664151756844147,
+                      0.33783589596206354
+                    ],
+                    [
+                      0.22138391894804915,
+                      0.3366863055036643
+                    ],
+                    [
+                      0.2272041388230222,
+                      0.3359678114671648
+                    ],
+                    [
+                      0.23280879499892218,
+                      0.33539301623796525
+                    ],
+                    [
+                      0.23819788747574908,
+                      0.3348182210087656
+                    ],
+                    [
+                      0.24380254365164905,
+                      0.3343871245868659
+                    ],
+                    [
+                      0.24768269023496442,
+                      0.33453082339416584
+                    ],
+                    [
+                      0.2489760724294029,
+                      0.33582411265986495
+                    ],
+                    [
+                      0.24940719982754905,
+                      0.3384106911912631
+                    ],
+                    [
+                      0.2496227635266221,
+                      0.3412846673372611
+                    ],
+                    [
+                      0.25026945462384137,
+                      0.3438712458686593
+                    ],
+                    [
+                      0.25134727311920674,
+                      0.34602672797815776
+                    ],
+                    [
+                      0.25285621901271826,
+                      0.34775111366575656
+                    ],
+                    [
+                      0.25199396421642595,
+                      0.34947549935335537
+                    ],
+                    [
+                      0.24940719982754905,
+                      0.35105618623365425
+                    ],
+                    [
+                      0.24682043543867213,
+                      0.3520620778847536
+                    ],
+                    [
+                      0.24337141625350292,
+                      0.3524931743066533
+                    ],
+                    [
+                      0.24056908816555292,
+                      0.35220577669205344
+                    ],
+                    [
+                      0.237982323776676,
+                      0.3511998850409542
+                    ],
+                    [
+                      0.23496443198965294,
+                      0.34990659577525507
+                    ],
+                    [
+                      0.23280879499892218,
+                      0.34846960770225605
+                    ],
+                    [
+                      0.23022203061004526,
+                      0.34688892082195716
+                    ],
+                    [
+                      0.2280663936193145,
+                      0.3458830291708579
+                    ],
+                    [
+                      0.2254796292304376,
+                      0.3455956315562581
+                    ],
+                    [
+                      0.2244018107350722,
+                      0.34688892082195716
+                    ],
+                    [
+                      0.22353955593877992,
+                      0.34890070412415575
+                    ],
+                    [
+                      0.22246173744341452,
+                      0.3511998850409542
+                    ],
+                    [
+                      0.22159948264712223,
+                      0.35364276476505246
+                    ],
+                    [
+                      0.22073722785082991,
+                      0.3557982468745509
+                    ],
+                    [
+                      0.21965940935546455,
+                      0.35781003017674956
+                    ],
+                    [
+                      0.21750377236473378,
+                      0.35809742779134934
+                    ],
+                    [
+                      0.21577926277214918,
+                      0.35737893375484986
+                    ],
+                    [
+                      0.21470144427678378,
+                      0.3557982468745509
+                    ],
+                    [
+                      0.21427031687863765,
+                      0.35349906595775255
+                    ],
+                    [
+                      0.21405475317956457,
+                      0.35134358384825404
+                    ],
+                    [
+                      0.21427031687863765,
+                      0.34846960770225605
+                    ],
+                    [
+                      0.2144858805777107,
+                      0.3455956315562581
+                    ],
+                    [
+                      0.21491700797585686,
+                      0.3427216554102601
+                    ],
+                    [
+                      0.21534813537400302,
+                      0.3398476792642621
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "ledger": {
+    "file": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\ai-batch-v001-20261117T194416Z.json",
+    "sha256": "c16f79514002c10528b9eb23ecd489ccc05d76420c4b2c1e74481eefb3dd42e2",
+    "data": {
+      "schema_version": 1,
+      "plan_sha256": "49486c67f73b73ef25acd51272fd94e544043bd61374f0a6897685902c0c7c58",
+      "catalog_sha256": "cb6e4c6788d67907f98f3fd895dea8d68a3e3d164b4adf858d98b07acd15f1b2",
+      "all_human_verified": false,
+      "training_started": false,
+      "results": [
+        {
+          "scene": "6V1A9440",
+          "case_id": "requested-6V1A9440-6ed543fca1",
+          "source_sha256": "6ed543fca11b9d31a2481ae24d47138a82e5a44e6bb65ff25304469f401af91f",
+          "objects": [
+            {
+              "object_id": "f7d6fc2ed31449cfaf39a0875492c06c",
+              "name": "Prise 05",
+              "category": "climbing_hold",
+              "truth_sha256": "24723615acfbc986c3de8b9728fc9b8a624792624ed9951cb056ce03e6217e3a",
+              "mask_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\36ee8bccd4774303b39f04ea94d37395\\mask.png",
+              "seed_id": "a29a176d55474ed4ad74a7fc98f94ca2",
+              "status": "preannotated_ai",
+              "human_verified": false,
+              "bbox": [
+                1099,
+                1468,
+                1269,
+                1636
+              ]
+            },
+            {
+              "object_id": "36dff14ae70444eca39d8b4a1eea3c9e",
+              "name": "Prise 06",
+              "category": "climbing_hold",
+              "truth_sha256": "6e20ecaa72c4804e4af4ffcbff6fb57f915f30141a71450965c50a0754aa23ac",
+              "mask_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\8f2db59993224803a1ea610ce1d098fe\\mask.png",
+              "seed_id": "7aa1de0a444f4e788ef1caeb269f94b6",
+              "status": "preannotated_ai",
+              "human_verified": false,
+              "bbox": [
+                1161,
+                681,
+                1325,
+                851
+              ]
+            },
+            {
+              "object_id": "bc8d496d8df44a7781275643caf84584",
+              "name": "Prise 08",
+              "category": "climbing_hold",
+              "truth_sha256": "fc15ee26656f430b50ea05c60a2ef5f53c579624e10c0c1cbfedacbf1a1cb86f",
+              "mask_path": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\862675608022440d9e6c2e11f2cee70f\\mask.png",
+              "seed_id": "e9d3e8ee40694e26b7f3a495f3f752c5",
+              "status": "preannotated_ai",
+              "human_verified": false,
+              "bbox": [
+                993,
+                2327,
+                1174,
+                2493
+              ]
+            }
+          ],
+          "failures": [],
+          "coverage": "partial AI proposal; no exhaustive category certified",
+          "notes": [
+            "Nouvelle hypothèse de contour après précision utilisateur : poignée en bois avec échancrure, pas un anneau entourant tout le triangle sombre.",
+            "JPEG embarqué de la même prise et vues voisines consultés pour lire le relief ; coordonnées tracées sur la source IPR, sans transfert géométrique du JPEG.",
+            "Tapis et autres objets strictement inchangés ; correction géométrique IA à confirmer humainement."
+          ]
+        }
+      ]
+    }
+  },
+  "checks": [
+    {
+      "name": "Prise 05",
+      "source_grid": [
+        4639,
+        6959
+      ],
+      "background_seed_local_xy": [
+        169,
+        242
+      ],
+      "background_reaches_crop_border": true,
+      "foreground_pixels_removed_in_crop": 5523,
+      "foreground_pixels_added_in_crop": 220,
+      "prior_mask_preserved": true,
+      "human_verified": false
+    },
+    {
+      "name": "Prise 06",
+      "source_grid": [
+        4639,
+        6959
+      ],
+      "background_seed_local_xy": [
+        145,
+        185
+      ],
+      "background_reaches_crop_border": true,
+      "foreground_pixels_removed_in_crop": 6475,
+      "foreground_pixels_added_in_crop": 190,
+      "prior_mask_preserved": true,
+      "human_verified": false
+    },
+    {
+      "name": "Prise 08",
+      "source_grid": [
+        4639,
+        6959
+      ],
+      "background_seed_local_xy": [
+        170,
+        235
+      ],
+      "background_reaches_crop_border": true,
+      "foreground_pixels_removed_in_crop": 5992,
+      "foreground_pixels_added_in_crop": 1669,
+      "prior_mask_preserved": true,
+      "human_verified": false
+    }
+  ],
+  "browser_checks": {
+    "cards_loaded": 3,
+    "camera_reference_images_loaded": 3,
+    "direct_links_checked": 3,
+    "before_after_toggles": 3,
+    "viewports_per_object": 3,
+    "alignment_tolerance_css_px": 0.1,
+    "javascript_errors": [],
+    "annotation_saved_by_probe": false,
+    "scope": "Browser display/function only, not physical boundary accuracy"
+  },
+  "review_page": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\handle-shape-v002\\index.html",
+  "limits": [
+    "Open-notch topology is a new proposal, not a human-approved fact.",
+    "The lower edge of the left foot and dark underside junction remain uncertain.",
+    "No IoU or semantic accuracy score computed.",
+    "Masks remain preannotated_ai and ineligible for training truth.",
+    "If rejected, request manual correction of existing instances rather than repeating unguided guesses."
+  ]
+}

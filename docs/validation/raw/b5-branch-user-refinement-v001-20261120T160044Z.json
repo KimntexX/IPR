@@ -1,0 +1,692 @@
+{
+  "created_utc": "2026-11-20T16:01:02.469157+00:00",
+  "imported": true,
+  "records": [
+    {
+      "case_id": "8427201ca8d14c26874b",
+      "object_id": "2f4802a1aadafed346e0ba7dda6a7826",
+      "seed_id": "b352e8128225615f910a9455b92cce5b",
+      "mask": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\branch-user-refinement-20261120\\imported-v2\\b352e8128225615f910a9455b92cce5b\\prediction-analysis.png",
+      "mask_sha256": "53fa7b70fe2ce38b7b0a45c6d9761a7041252972382ca103e907cc0f6331c4f2",
+      "parent_revision": 2,
+      "parent_truth_sha256": "520e75afcc62cd297a5b898a2098f04a93b5ea81fdef7a87f82927fd9be7af62",
+      "category": "tree",
+      "refinement_region_pixels": 1156581,
+      "changed_pixels": 880830,
+      "uncertain_pixels": 4456091,
+      "outside_region_changed": 0,
+      "saved": {
+        "schema_version": 1,
+        "created_utc": "2026-11-20T16:00:55.764426+00:00",
+        "case_id": "8427201ca8d14c26874b",
+        "object_id": "2f4802a1aadafed346e0ba7dda6a7826",
+        "revision": 3,
+        "name": "Arbres silhouettes",
+        "difficulty": "bord-fin",
+        "session": "Canon EOS 60D|2026-01-20",
+        "camera": "Canon EOS 60D",
+        "split": "validation",
+        "source_sha256": "b831946014e21fdec4ce127d73efbe29f0337f928b70f5490e7251ea894572d3",
+        "oriented_size": [
+          5184,
+          3456
+        ],
+        "entries": [
+          {
+            "kind": "click",
+            "label": 1,
+            "points": [
+              [
+                0.19984567901234568,
+                0.8029513888888888
+              ]
+            ]
+          }
+        ],
+        "points": [
+          [
+            0.19984567901234568,
+            0.8029513888888888
+          ]
+        ],
+        "labels": [
+          1
+        ],
+        "completed": false,
+        "mask_pixels": {
+          "background": 10026395,
+          "uncertain": 4456091,
+          "foreground": 3433418
+        },
+        "origin": "AI preannotation; human correction and review recorded separately",
+        "independent_review": false,
+        "tool_sha256": "118ac6c39de0f869581a4b8d03ddf53e44e13fa36b4667f22cdcdb73ae855b61",
+        "ui_sha256": {
+          "index.html": "f29657e06d5df43ab7c8a1bf35feb529b3d55252f04955bd5d4baf2e6e136c98",
+          "app.js": "1d8edbe25949562bb5e424039dceda40d551ec2408c532abecc15118f2feeffd",
+          "style.css": "0d545f6a5e6adfea05800e70b64265cf866317d4ffa2342e3afc93cdc4538b34"
+        },
+        "corpus_schema_version": 1,
+        "category": "tree",
+        "extent": "Silhouettes végétales visibles seulement, avec les ramifications fines et sans les trous de ciel. Contraste local du canal rouge dans une zone dessinée ; franges défocalisées laissées incertaines. Aucun modèle appris.",
+        "status": "preannotated_ai",
+        "human_verified": false,
+        "category_parent": "vegetation",
+        "reviewer": null,
+        "bbox_xyxy_exclusive": [
+          0,
+          0,
+          5184,
+          3456
+        ],
+        "leakage_group": "Canon EOS 60D|2026-01-20",
+        "seed": {
+          "review_id": "b352e8128225615f910a9455b92cce5b",
+          "review_sha256": "7ad7f902b6fb3934c55de01ef6182dbbc1ed265238b7beadd426dbef87d1f85f",
+          "prediction_sha256": "53fa7b70fe2ce38b7b0a45c6d9761a7041252972382ca103e907cc0f6331c4f2",
+          "model_sha256": null,
+          "seed_analysis_size": [
+            5184,
+            3456
+          ],
+          "upsampled_not_full_resolution_truth": false,
+          "ai_preparation": {
+            "method": "codex_visual_native_v001",
+            "refinement": "local_branch_user_edit_refinement_v001",
+            "candidate_model_used": false,
+            "image_generation_used": false,
+            "is_human_reference": false,
+            "parent_revision": 2,
+            "parent_truth_sha256": "520e75afcc62cd297a5b898a2098f04a93b5ea81fdef7a87f82927fd9be7af62",
+            "user_snapshot_sha256": "91e77e244f86b03179cb57dff8d89731e751343d53b2f78e928b56ce4353f655",
+            "baseline_sha256": "5fb84ce576869771e050964a50b960710638692a8ed1fe5f117558367f0823d1",
+            "tool_sha256": "968c5859b8fd9b57d709c4b17aecf9f642ac5bff260e4d760233f3cd321c03b0",
+            "algorithm_sha256": "b99edd3af52f89e8a2a58c04267db7068794d20a45477539e7531c2f199b55f5",
+            "parameters": {
+              "edit_halo_px": 12,
+              "reference_radius_px": 24,
+              "reference_blur_px": 6,
+              "strong_ratio": 0.6,
+              "weak_ratio": 0.82,
+              "strong_delta": 8,
+              "weak_delta": 4
+            },
+            "policy": "Only user-edit neighbourhoods refined; latest sky edits win disagreements. Outside those regions only pair synchronization occurs.",
+            "human_validation_inherited": false
+          }
+        },
+        "segmentation_eligible": false,
+        "semantic_label_known": true,
+        "corpus_tool_sha256": "17c20b7010190f5a829d5650d6926c05788f1aad55c3814aa23ecc63334d8c73",
+        "ai_preparation": {
+          "method": "codex_visual_native_v001",
+          "refinement": "local_branch_user_edit_refinement_v001",
+          "candidate_model_used": false,
+          "image_generation_used": false,
+          "is_human_reference": false,
+          "parent_revision": 2,
+          "parent_truth_sha256": "520e75afcc62cd297a5b898a2098f04a93b5ea81fdef7a87f82927fd9be7af62",
+          "user_snapshot_sha256": "91e77e244f86b03179cb57dff8d89731e751343d53b2f78e928b56ce4353f655",
+          "baseline_sha256": "5fb84ce576869771e050964a50b960710638692a8ed1fe5f117558367f0823d1",
+          "tool_sha256": "968c5859b8fd9b57d709c4b17aecf9f642ac5bff260e4d760233f3cd321c03b0",
+          "algorithm_sha256": "b99edd3af52f89e8a2a58c04267db7068794d20a45477539e7531c2f199b55f5",
+          "parameters": {
+            "edit_halo_px": 12,
+            "reference_radius_px": 24,
+            "reference_blur_px": 6,
+            "strong_ratio": 0.6,
+            "weak_ratio": 0.82,
+            "strong_delta": 8,
+            "weak_delta": 4
+          },
+          "policy": "Only user-edit neighbourhoods refined; latest sky edits win disagreements. Outside those regions only pair synchronization occurs.",
+          "human_validation_inherited": false
+        },
+        "ai_assisted_reference": true,
+        "truth": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\073eabc19d634871b8ccc9220e1401df\\mask.png",
+        "truth_sha256": "53fa7b70fe2ce38b7b0a45c6d9761a7041252972382ca103e907cc0f6331c4f2"
+      },
+      "preparation": {
+        "method": "codex_visual_native_v001",
+        "refinement": "local_branch_user_edit_refinement_v001",
+        "candidate_model_used": false,
+        "image_generation_used": false,
+        "is_human_reference": false,
+        "parent_revision": 2,
+        "parent_truth_sha256": "520e75afcc62cd297a5b898a2098f04a93b5ea81fdef7a87f82927fd9be7af62",
+        "user_snapshot_sha256": "91e77e244f86b03179cb57dff8d89731e751343d53b2f78e928b56ce4353f655",
+        "baseline_sha256": "5fb84ce576869771e050964a50b960710638692a8ed1fe5f117558367f0823d1",
+        "tool_sha256": "968c5859b8fd9b57d709c4b17aecf9f642ac5bff260e4d760233f3cd321c03b0",
+        "algorithm_sha256": "b99edd3af52f89e8a2a58c04267db7068794d20a45477539e7531c2f199b55f5",
+        "parameters": {
+          "edit_halo_px": 12,
+          "reference_radius_px": 24,
+          "reference_blur_px": 6,
+          "strong_ratio": 0.6,
+          "weak_ratio": 0.82,
+          "strong_delta": 8,
+          "weak_delta": 4
+        },
+        "policy": "Only user-edit neighbourhoods refined; latest sky edits win disagreements. Outside those regions only pair synchronization occurs.",
+        "human_validation_inherited": false
+      }
+    },
+    {
+      "case_id": "8427201ca8d14c26874b",
+      "object_id": "21ff38d1dfe83504558aaea87b0881e4",
+      "seed_id": "2c7b42aaa01db670916ef32afc4b534a",
+      "mask": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\branch-user-refinement-20261120\\imported-v2\\2c7b42aaa01db670916ef32afc4b534a\\prediction-analysis.png",
+      "mask_sha256": "703b61fd830d60d82c1f13c4268ec83b412f7f76d854151b1bdddcecaf4c300e",
+      "parent_revision": 3,
+      "parent_truth_sha256": "b397fbfbba2a2bac85c3eab8062ac8b9832479e33cdc60f8f631a07f39a7d50e",
+      "category": "sky",
+      "refinement_region_pixels": 1156581,
+      "changed_pixels": 784014,
+      "uncertain_pixels": 4456091,
+      "outside_region_changed": 0,
+      "saved": {
+        "schema_version": 1,
+        "created_utc": "2026-11-20T16:00:57.864955+00:00",
+        "case_id": "8427201ca8d14c26874b",
+        "object_id": "21ff38d1dfe83504558aaea87b0881e4",
+        "revision": 4,
+        "name": "Ciel aurore",
+        "difficulty": "bord-fin",
+        "session": "Canon EOS 60D|2026-01-20",
+        "camera": "Canon EOS 60D",
+        "split": "validation",
+        "source_sha256": "b831946014e21fdec4ce127d73efbe29f0337f928b70f5490e7251ea894572d3",
+        "oriented_size": [
+          5184,
+          3456
+        ],
+        "entries": [
+          {
+            "kind": "click",
+            "label": 1,
+            "points": [
+              [
+                0.5,
+                0.30005787037037035
+              ]
+            ]
+          }
+        ],
+        "points": [
+          [
+            0.5,
+            0.30005787037037035
+          ]
+        ],
+        "labels": [
+          1
+        ],
+        "completed": false,
+        "mask_pixels": {
+          "background": 3433418,
+          "uncertain": 4456091,
+          "foreground": 10026395
+        },
+        "origin": "AI preannotation; human correction and review recorded separately",
+        "independent_review": false,
+        "tool_sha256": "118ac6c39de0f869581a4b8d03ddf53e44e13fa36b4667f22cdcdb73ae855b61",
+        "ui_sha256": {
+          "index.html": "f29657e06d5df43ab7c8a1bf35feb529b3d55252f04955bd5d4baf2e6e136c98",
+          "app.js": "1d8edbe25949562bb5e424039dceda40d551ec2408c532abecc15118f2feeffd",
+          "style.css": "0d545f6a5e6adfea05800e70b64265cf866317d4ffa2342e3afc93cdc4538b34"
+        },
+        "corpus_schema_version": 1,
+        "category": "sky",
+        "extent": "Ciel visible, étoiles et nuages inclus ; complément ternaire des silhouettes végétales, trous entre branches conservés, franges ambiguës incertaines.",
+        "status": "preannotated_ai",
+        "human_verified": false,
+        "category_parent": null,
+        "reviewer": null,
+        "bbox_xyxy_exclusive": [
+          0,
+          0,
+          5184,
+          3456
+        ],
+        "leakage_group": "Canon EOS 60D|2026-01-20",
+        "seed": {
+          "review_id": "2c7b42aaa01db670916ef32afc4b534a",
+          "review_sha256": "415536f26934eabeb8e77cb7e66993dafe5b06ee9eee2b4bf9c01769a900073b",
+          "prediction_sha256": "703b61fd830d60d82c1f13c4268ec83b412f7f76d854151b1bdddcecaf4c300e",
+          "model_sha256": null,
+          "seed_analysis_size": [
+            5184,
+            3456
+          ],
+          "upsampled_not_full_resolution_truth": false,
+          "ai_preparation": {
+            "method": "codex_visual_native_v001",
+            "refinement": "local_branch_user_edit_refinement_v001",
+            "candidate_model_used": false,
+            "image_generation_used": false,
+            "is_human_reference": false,
+            "parent_revision": 3,
+            "parent_truth_sha256": "b397fbfbba2a2bac85c3eab8062ac8b9832479e33cdc60f8f631a07f39a7d50e",
+            "user_snapshot_sha256": "91e77e244f86b03179cb57dff8d89731e751343d53b2f78e928b56ce4353f655",
+            "baseline_sha256": "5fb84ce576869771e050964a50b960710638692a8ed1fe5f117558367f0823d1",
+            "tool_sha256": "968c5859b8fd9b57d709c4b17aecf9f642ac5bff260e4d760233f3cd321c03b0",
+            "algorithm_sha256": "b99edd3af52f89e8a2a58c04267db7068794d20a45477539e7531c2f199b55f5",
+            "parameters": {
+              "edit_halo_px": 12,
+              "reference_radius_px": 24,
+              "reference_blur_px": 6,
+              "strong_ratio": 0.6,
+              "weak_ratio": 0.82,
+              "strong_delta": 8,
+              "weak_delta": 4
+            },
+            "policy": "Only user-edit neighbourhoods refined; latest sky edits win disagreements. Outside those regions only pair synchronization occurs.",
+            "human_validation_inherited": false
+          }
+        },
+        "segmentation_eligible": false,
+        "semantic_label_known": true,
+        "corpus_tool_sha256": "17c20b7010190f5a829d5650d6926c05788f1aad55c3814aa23ecc63334d8c73",
+        "ai_preparation": {
+          "method": "codex_visual_native_v001",
+          "refinement": "local_branch_user_edit_refinement_v001",
+          "candidate_model_used": false,
+          "image_generation_used": false,
+          "is_human_reference": false,
+          "parent_revision": 3,
+          "parent_truth_sha256": "b397fbfbba2a2bac85c3eab8062ac8b9832479e33cdc60f8f631a07f39a7d50e",
+          "user_snapshot_sha256": "91e77e244f86b03179cb57dff8d89731e751343d53b2f78e928b56ce4353f655",
+          "baseline_sha256": "5fb84ce576869771e050964a50b960710638692a8ed1fe5f117558367f0823d1",
+          "tool_sha256": "968c5859b8fd9b57d709c4b17aecf9f642ac5bff260e4d760233f3cd321c03b0",
+          "algorithm_sha256": "b99edd3af52f89e8a2a58c04267db7068794d20a45477539e7531c2f199b55f5",
+          "parameters": {
+            "edit_halo_px": 12,
+            "reference_radius_px": 24,
+            "reference_blur_px": 6,
+            "strong_ratio": 0.6,
+            "weak_ratio": 0.82,
+            "strong_delta": 8,
+            "weak_delta": 4
+          },
+          "policy": "Only user-edit neighbourhoods refined; latest sky edits win disagreements. Outside those regions only pair synchronization occurs.",
+          "human_validation_inherited": false
+        },
+        "ai_assisted_reference": true,
+        "truth": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\5a803b2d805a48e78a0489f4fe693527\\mask.png",
+        "truth_sha256": "703b61fd830d60d82c1f13c4268ec83b412f7f76d854151b1bdddcecaf4c300e"
+      },
+      "preparation": {
+        "method": "codex_visual_native_v001",
+        "refinement": "local_branch_user_edit_refinement_v001",
+        "candidate_model_used": false,
+        "image_generation_used": false,
+        "is_human_reference": false,
+        "parent_revision": 3,
+        "parent_truth_sha256": "b397fbfbba2a2bac85c3eab8062ac8b9832479e33cdc60f8f631a07f39a7d50e",
+        "user_snapshot_sha256": "91e77e244f86b03179cb57dff8d89731e751343d53b2f78e928b56ce4353f655",
+        "baseline_sha256": "5fb84ce576869771e050964a50b960710638692a8ed1fe5f117558367f0823d1",
+        "tool_sha256": "968c5859b8fd9b57d709c4b17aecf9f642ac5bff260e4d760233f3cd321c03b0",
+        "algorithm_sha256": "b99edd3af52f89e8a2a58c04267db7068794d20a45477539e7531c2f199b55f5",
+        "parameters": {
+          "edit_halo_px": 12,
+          "reference_radius_px": 24,
+          "reference_blur_px": 6,
+          "strong_ratio": 0.6,
+          "weak_ratio": 0.82,
+          "strong_delta": 8,
+          "weak_delta": 4
+        },
+        "policy": "Only user-edit neighbourhoods refined; latest sky edits win disagreements. Outside those regions only pair synchronization occurs.",
+        "human_validation_inherited": false
+      }
+    },
+    {
+      "case_id": "e4950e2b96c2c3eb8e27",
+      "object_id": "a871939740eabf5d63167890f9e8aca9",
+      "seed_id": "0a092ac01aa7fe0f731f8b27f688351c",
+      "mask": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\branch-user-refinement-20261120\\imported-v2\\0a092ac01aa7fe0f731f8b27f688351c\\prediction-analysis.png",
+      "mask_sha256": "437e21d3d04885b565d5fe027128645223594e0f47727f43f6c50aee77d13d2a",
+      "parent_revision": 3,
+      "parent_truth_sha256": "6eef53d7505cfffaf4373220c7cc120036b05f01e7f2b390842a692fab616e58",
+      "category": "tree",
+      "refinement_region_pixels": 516697,
+      "changed_pixels": 301315,
+      "uncertain_pixels": 806572,
+      "outside_region_changed": 0,
+      "saved": {
+        "schema_version": 1,
+        "created_utc": "2026-11-20T16:00:59.917023+00:00",
+        "case_id": "e4950e2b96c2c3eb8e27",
+        "object_id": "a871939740eabf5d63167890f9e8aca9",
+        "revision": 4,
+        "name": "Arbre silhouette",
+        "difficulty": "bord-fin",
+        "session": "Canon EOS 60D|2026-01-20",
+        "camera": "Canon EOS 60D",
+        "split": "validation",
+        "source_sha256": "c0a0ec9be84ada5a56966303b359dc8b5a54aadbf1206d2eb65556039b8c0056",
+        "oriented_size": [
+          5184,
+          3456
+        ],
+        "entries": [
+          {
+            "kind": "click",
+            "label": 1,
+            "points": [
+              [
+                0.03993055555555555,
+                0.8000578703703703
+              ]
+            ]
+          }
+        ],
+        "points": [
+          [
+            0.03993055555555555,
+            0.8000578703703703
+          ]
+        ],
+        "labels": [
+          1
+        ],
+        "completed": false,
+        "mask_pixels": {
+          "background": 16500350,
+          "uncertain": 806572,
+          "foreground": 608982
+        },
+        "origin": "AI preannotation; human correction and review recorded separately",
+        "independent_review": false,
+        "tool_sha256": "118ac6c39de0f869581a4b8d03ddf53e44e13fa36b4667f22cdcdb73ae855b61",
+        "ui_sha256": {
+          "index.html": "f29657e06d5df43ab7c8a1bf35feb529b3d55252f04955bd5d4baf2e6e136c98",
+          "app.js": "1d8edbe25949562bb5e424039dceda40d551ec2408c532abecc15118f2feeffd",
+          "style.css": "0d545f6a5e6adfea05800e70b64265cf866317d4ffa2342e3afc93cdc4538b34"
+        },
+        "corpus_schema_version": 1,
+        "category": "tree",
+        "extent": "Silhouettes végétales visibles seulement, avec les ramifications fines et sans les trous de ciel. Contraste local du canal rouge dans une zone dessinée ; franges défocalisées laissées incertaines. Aucun modèle appris.",
+        "status": "preannotated_ai",
+        "human_verified": false,
+        "category_parent": "vegetation",
+        "reviewer": null,
+        "bbox_xyxy_exclusive": [
+          0,
+          1404,
+          1897,
+          3456
+        ],
+        "leakage_group": "Canon EOS 60D|2026-01-20",
+        "seed": {
+          "review_id": "0a092ac01aa7fe0f731f8b27f688351c",
+          "review_sha256": "2e774e2f2fcbb3d9207c3dd8e1a47ffd7fdc3e9296a7ee0062fbfb82059ebd7e",
+          "prediction_sha256": "437e21d3d04885b565d5fe027128645223594e0f47727f43f6c50aee77d13d2a",
+          "model_sha256": null,
+          "seed_analysis_size": [
+            5184,
+            3456
+          ],
+          "upsampled_not_full_resolution_truth": false,
+          "ai_preparation": {
+            "method": "codex_visual_native_v001",
+            "refinement": "local_branch_user_edit_refinement_v001",
+            "candidate_model_used": false,
+            "image_generation_used": false,
+            "is_human_reference": false,
+            "parent_revision": 3,
+            "parent_truth_sha256": "6eef53d7505cfffaf4373220c7cc120036b05f01e7f2b390842a692fab616e58",
+            "user_snapshot_sha256": "91e77e244f86b03179cb57dff8d89731e751343d53b2f78e928b56ce4353f655",
+            "baseline_sha256": "5fb84ce576869771e050964a50b960710638692a8ed1fe5f117558367f0823d1",
+            "tool_sha256": "968c5859b8fd9b57d709c4b17aecf9f642ac5bff260e4d760233f3cd321c03b0",
+            "algorithm_sha256": "b99edd3af52f89e8a2a58c04267db7068794d20a45477539e7531c2f199b55f5",
+            "parameters": {
+              "edit_halo_px": 12,
+              "reference_radius_px": 24,
+              "reference_blur_px": 6,
+              "strong_ratio": 0.6,
+              "weak_ratio": 0.82,
+              "strong_delta": 8,
+              "weak_delta": 4
+            },
+            "policy": "Only user-edit neighbourhoods refined; latest sky edits win disagreements. Outside those regions only pair synchronization occurs.",
+            "human_validation_inherited": false
+          }
+        },
+        "segmentation_eligible": false,
+        "semantic_label_known": true,
+        "corpus_tool_sha256": "17c20b7010190f5a829d5650d6926c05788f1aad55c3814aa23ecc63334d8c73",
+        "ai_preparation": {
+          "method": "codex_visual_native_v001",
+          "refinement": "local_branch_user_edit_refinement_v001",
+          "candidate_model_used": false,
+          "image_generation_used": false,
+          "is_human_reference": false,
+          "parent_revision": 3,
+          "parent_truth_sha256": "6eef53d7505cfffaf4373220c7cc120036b05f01e7f2b390842a692fab616e58",
+          "user_snapshot_sha256": "91e77e244f86b03179cb57dff8d89731e751343d53b2f78e928b56ce4353f655",
+          "baseline_sha256": "5fb84ce576869771e050964a50b960710638692a8ed1fe5f117558367f0823d1",
+          "tool_sha256": "968c5859b8fd9b57d709c4b17aecf9f642ac5bff260e4d760233f3cd321c03b0",
+          "algorithm_sha256": "b99edd3af52f89e8a2a58c04267db7068794d20a45477539e7531c2f199b55f5",
+          "parameters": {
+            "edit_halo_px": 12,
+            "reference_radius_px": 24,
+            "reference_blur_px": 6,
+            "strong_ratio": 0.6,
+            "weak_ratio": 0.82,
+            "strong_delta": 8,
+            "weak_delta": 4
+          },
+          "policy": "Only user-edit neighbourhoods refined; latest sky edits win disagreements. Outside those regions only pair synchronization occurs.",
+          "human_validation_inherited": false
+        },
+        "ai_assisted_reference": true,
+        "truth": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\cda46d10579e429ba4d5e3717ddf684e\\mask.png",
+        "truth_sha256": "437e21d3d04885b565d5fe027128645223594e0f47727f43f6c50aee77d13d2a"
+      },
+      "preparation": {
+        "method": "codex_visual_native_v001",
+        "refinement": "local_branch_user_edit_refinement_v001",
+        "candidate_model_used": false,
+        "image_generation_used": false,
+        "is_human_reference": false,
+        "parent_revision": 3,
+        "parent_truth_sha256": "6eef53d7505cfffaf4373220c7cc120036b05f01e7f2b390842a692fab616e58",
+        "user_snapshot_sha256": "91e77e244f86b03179cb57dff8d89731e751343d53b2f78e928b56ce4353f655",
+        "baseline_sha256": "5fb84ce576869771e050964a50b960710638692a8ed1fe5f117558367f0823d1",
+        "tool_sha256": "968c5859b8fd9b57d709c4b17aecf9f642ac5bff260e4d760233f3cd321c03b0",
+        "algorithm_sha256": "b99edd3af52f89e8a2a58c04267db7068794d20a45477539e7531c2f199b55f5",
+        "parameters": {
+          "edit_halo_px": 12,
+          "reference_radius_px": 24,
+          "reference_blur_px": 6,
+          "strong_ratio": 0.6,
+          "weak_ratio": 0.82,
+          "strong_delta": 8,
+          "weak_delta": 4
+        },
+        "policy": "Only user-edit neighbourhoods refined; latest sky edits win disagreements. Outside those regions only pair synchronization occurs.",
+        "human_validation_inherited": false
+      }
+    },
+    {
+      "case_id": "e4950e2b96c2c3eb8e27",
+      "object_id": "9c88e9b6b85901a548b60c818daaf46a",
+      "seed_id": "4ed2e3eabee7dee5d2444bfbe2c09e88",
+      "mask": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\branch-user-refinement-20261120\\imported-v2\\4ed2e3eabee7dee5d2444bfbe2c09e88\\prediction-analysis.png",
+      "mask_sha256": "342910dec1a16739c2719675c607d8e0a4ed6f997b28baa0022f2bc8c42bb21d",
+      "parent_revision": 3,
+      "parent_truth_sha256": "111657c74c90e0943912080b39ffa1e145fa50f5da3a76574a834de5ba380c67",
+      "category": "sky",
+      "refinement_region_pixels": 516697,
+      "changed_pixels": 298712,
+      "uncertain_pixels": 806572,
+      "outside_region_changed": 0,
+      "saved": {
+        "schema_version": 1,
+        "created_utc": "2026-11-20T16:01:01.829877+00:00",
+        "case_id": "e4950e2b96c2c3eb8e27",
+        "object_id": "9c88e9b6b85901a548b60c818daaf46a",
+        "revision": 4,
+        "name": "Ciel aurore",
+        "difficulty": "bord-fin",
+        "session": "Canon EOS 60D|2026-01-20",
+        "camera": "Canon EOS 60D",
+        "split": "validation",
+        "source_sha256": "c0a0ec9be84ada5a56966303b359dc8b5a54aadbf1206d2eb65556039b8c0056",
+        "oriented_size": [
+          5184,
+          3456
+        ],
+        "entries": [
+          {
+            "kind": "click",
+            "label": 1,
+            "points": [
+              [
+                0.5,
+                0.30005787037037035
+              ]
+            ]
+          }
+        ],
+        "points": [
+          [
+            0.5,
+            0.30005787037037035
+          ]
+        ],
+        "labels": [
+          1
+        ],
+        "completed": false,
+        "mask_pixels": {
+          "background": 608982,
+          "uncertain": 806572,
+          "foreground": 16500350
+        },
+        "origin": "AI preannotation; human correction and review recorded separately",
+        "independent_review": false,
+        "tool_sha256": "118ac6c39de0f869581a4b8d03ddf53e44e13fa36b4667f22cdcdb73ae855b61",
+        "ui_sha256": {
+          "index.html": "f29657e06d5df43ab7c8a1bf35feb529b3d55252f04955bd5d4baf2e6e136c98",
+          "app.js": "1d8edbe25949562bb5e424039dceda40d551ec2408c532abecc15118f2feeffd",
+          "style.css": "0d545f6a5e6adfea05800e70b64265cf866317d4ffa2342e3afc93cdc4538b34"
+        },
+        "corpus_schema_version": 1,
+        "category": "sky",
+        "extent": "Ciel visible, étoiles et nuages inclus ; complément ternaire des silhouettes végétales, trous entre branches conservés, franges ambiguës incertaines.",
+        "status": "preannotated_ai",
+        "human_verified": false,
+        "category_parent": null,
+        "reviewer": null,
+        "bbox_xyxy_exclusive": [
+          0,
+          0,
+          5184,
+          3456
+        ],
+        "leakage_group": "Canon EOS 60D|2026-01-20",
+        "seed": {
+          "review_id": "4ed2e3eabee7dee5d2444bfbe2c09e88",
+          "review_sha256": "062ecdec827be1630efe5672b0cb3b7e75c5e5a838a1ee07e6288bbe9ed50752",
+          "prediction_sha256": "342910dec1a16739c2719675c607d8e0a4ed6f997b28baa0022f2bc8c42bb21d",
+          "model_sha256": null,
+          "seed_analysis_size": [
+            5184,
+            3456
+          ],
+          "upsampled_not_full_resolution_truth": false,
+          "ai_preparation": {
+            "method": "codex_visual_native_v001",
+            "refinement": "local_branch_user_edit_refinement_v001",
+            "candidate_model_used": false,
+            "image_generation_used": false,
+            "is_human_reference": false,
+            "parent_revision": 3,
+            "parent_truth_sha256": "111657c74c90e0943912080b39ffa1e145fa50f5da3a76574a834de5ba380c67",
+            "user_snapshot_sha256": "91e77e244f86b03179cb57dff8d89731e751343d53b2f78e928b56ce4353f655",
+            "baseline_sha256": "5fb84ce576869771e050964a50b960710638692a8ed1fe5f117558367f0823d1",
+            "tool_sha256": "968c5859b8fd9b57d709c4b17aecf9f642ac5bff260e4d760233f3cd321c03b0",
+            "algorithm_sha256": "b99edd3af52f89e8a2a58c04267db7068794d20a45477539e7531c2f199b55f5",
+            "parameters": {
+              "edit_halo_px": 12,
+              "reference_radius_px": 24,
+              "reference_blur_px": 6,
+              "strong_ratio": 0.6,
+              "weak_ratio": 0.82,
+              "strong_delta": 8,
+              "weak_delta": 4
+            },
+            "policy": "Only user-edit neighbourhoods refined; latest sky edits win disagreements. Outside those regions only pair synchronization occurs.",
+            "human_validation_inherited": false
+          }
+        },
+        "segmentation_eligible": false,
+        "semantic_label_known": true,
+        "corpus_tool_sha256": "17c20b7010190f5a829d5650d6926c05788f1aad55c3814aa23ecc63334d8c73",
+        "ai_preparation": {
+          "method": "codex_visual_native_v001",
+          "refinement": "local_branch_user_edit_refinement_v001",
+          "candidate_model_used": false,
+          "image_generation_used": false,
+          "is_human_reference": false,
+          "parent_revision": 3,
+          "parent_truth_sha256": "111657c74c90e0943912080b39ffa1e145fa50f5da3a76574a834de5ba380c67",
+          "user_snapshot_sha256": "91e77e244f86b03179cb57dff8d89731e751343d53b2f78e928b56ce4353f655",
+          "baseline_sha256": "5fb84ce576869771e050964a50b960710638692a8ed1fe5f117558367f0823d1",
+          "tool_sha256": "968c5859b8fd9b57d709c4b17aecf9f642ac5bff260e4d760233f3cd321c03b0",
+          "algorithm_sha256": "b99edd3af52f89e8a2a58c04267db7068794d20a45477539e7531c2f199b55f5",
+          "parameters": {
+            "edit_halo_px": 12,
+            "reference_radius_px": 24,
+            "reference_blur_px": 6,
+            "strong_ratio": 0.6,
+            "weak_ratio": 0.82,
+            "strong_delta": 8,
+            "weak_delta": 4
+          },
+          "policy": "Only user-edit neighbourhoods refined; latest sky edits win disagreements. Outside those regions only pair synchronization occurs.",
+          "human_validation_inherited": false
+        },
+        "ai_assisted_reference": true,
+        "truth": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\72a33b0c3fd74f5aba5b3d524b2a98f1\\mask.png",
+        "truth_sha256": "342910dec1a16739c2719675c607d8e0a4ed6f997b28baa0022f2bc8c42bb21d"
+      },
+      "preparation": {
+        "method": "codex_visual_native_v001",
+        "refinement": "local_branch_user_edit_refinement_v001",
+        "candidate_model_used": false,
+        "image_generation_used": false,
+        "is_human_reference": false,
+        "parent_revision": 3,
+        "parent_truth_sha256": "111657c74c90e0943912080b39ffa1e145fa50f5da3a76574a834de5ba380c67",
+        "user_snapshot_sha256": "91e77e244f86b03179cb57dff8d89731e751343d53b2f78e928b56ce4353f655",
+        "baseline_sha256": "5fb84ce576869771e050964a50b960710638692a8ed1fe5f117558367f0823d1",
+        "tool_sha256": "968c5859b8fd9b57d709c4b17aecf9f642ac5bff260e4d760233f3cd321c03b0",
+        "algorithm_sha256": "b99edd3af52f89e8a2a58c04267db7068794d20a45477539e7531c2f199b55f5",
+        "parameters": {
+          "edit_halo_px": 12,
+          "reference_radius_px": 24,
+          "reference_blur_px": 6,
+          "strong_ratio": 0.6,
+          "weak_ratio": 0.82,
+          "strong_delta": 8,
+          "weak_delta": 4
+        },
+        "policy": "Only user-edit neighbourhoods refined; latest sky edits win disagreements. Outside those regions only pair synchronization occurs.",
+        "human_validation_inherited": false
+      }
+    }
+  ],
+  "snapshot_sha256": "91e77e244f86b03179cb57dff8d89731e751343d53b2f78e928b56ce4353f655",
+  "note": "New AI proposals, user revisions preserved. No full-mask accuracy inferred from changes.",
+  "previous_files_verified_unchanged": 1986,
+  "parent_snapshot": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\docs\\validation\\raw\\b5-branch-user-parents-v001-20261120T155907Z.json",
+  "user_authorized_rework": true,
+  "paired_complement_verified": true,
+  "training_started": false,
+  "candidate_model_used": false,
+  "reserved_test_opened": false,
+  "pre_import_attempt": "First preparation refused by corpus provenance gate, before saving any revision; declaration corrected to the visual-assistance contract. Guard unchanged."
+}

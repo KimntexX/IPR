@@ -12,6 +12,7 @@
 #include "WorkingColorSpace.h"
 
 namespace CameraProfileEngine { struct DcpWorkingContext; }
+namespace DisplayColor { class Profile; }
 
 namespace ColorPipeline {
 
@@ -25,7 +26,7 @@ inline QColorSpace workingColorSpace()
 }
 inline QString engineIdentity()
 {
-    return QStringLiteral("ipr-render-rec2020-linear-d65-v1|profile-render=7");
+    return QStringLiteral("ipr-render-rec2020-linear-d65-v1|profile-render=8");
 }
 
 // Move only: a copy shares the master read only, through sharedCopy.
@@ -68,6 +69,10 @@ bool applyTemperatureTint(ipr::Image &linearRgb, int temperature,
                           QString *error = nullptr, const LocalValues::Maps &local = {});
 QImage toSrgb(const WorkingImage &source, OutputFormat outputFormat,
               QString *error = nullptr);
+// The screen image (8-bit RGBA) for a monitor, tagged with its colour space: the gamut mapped into
+// the monitor's, its transfer applied. Without profile, or for an sRGB monitor, toSrgb's preview.
+QImage toDisplay(const WorkingImage &source, const DisplayColor::Profile *display,
+                 QString *error = nullptr);
 
 }
 

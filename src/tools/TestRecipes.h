@@ -15,7 +15,7 @@
 // full-resolution path as the IHM export.
 namespace TestRecipes {
 using Settings = ImageEditor::Settings;
-using LoadResult = ImageEditor::LoadResult;
+using LoadResult = ImageLoading::Result;
 
 struct Feature {
     QString name;
@@ -25,7 +25,6 @@ struct Feature {
 // Decode options a state needs; a state that differs from the default needs
 // its own decode (a second master).
 struct Decode {
-    bool automaticWhiteBalance = false;
     bool lensCorrection = false;
     bool chromaticAberration = false;
     // The editor's experimental camera-signal denoise: signed development, signal kept
@@ -35,7 +34,7 @@ struct Decode {
     QString dcpProfile;
     bool isDefault() const
     {
-        return !automaticWhiteBalance && !lensCorrection && !chromaticAberration && !signedCameraSignal &&
+        return !lensCorrection && !chromaticAberration && !signedCameraSignal &&
                dcpProfile.isEmpty();
     }
 };

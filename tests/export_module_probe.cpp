@@ -103,13 +103,13 @@ void apply(ImageEditor &editor, const Adjustments &adjustments, bool on)
             editor.setAdjustment(name, on ? value : 0.0);
         else if (on && name == geometry + QStringLiteral("turn"))
             for (int turn = 0; turn < int(value); ++turn)
-                editor.turnGeometry();
+                editor.geometryControls()->turn();
         else if (on && name == geometry + QStringLiteral("mirror"))
-            editor.mirrorGeometry(value > 0);
+            editor.geometryControls()->mirror(value > 0);
         else if (on)
-            editor.setGeometryValue(name.mid(geometry.size()), value);
+            editor.geometryControls()->setValue(name.mid(geometry.size()), value);
         else if (!geometryReset) {
-            editor.resetGeometry();
+            editor.geometryControls()->reset();
             geometryReset = true;
         }
     }

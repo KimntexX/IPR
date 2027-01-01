@@ -2,6 +2,7 @@
 #include "controlled_memory.h"
 #include "imageprovider.h"
 #include "GradingWheelProvider.h"
+#include "RecipeCodec.h"
 
 #include <QColor>
 #include <QDir>
@@ -163,6 +164,20 @@ int main(int argc, char **argv)
             section->setProperty("expanded", section->objectName() == "lightSection");
     settleLayout();
     auto *history = info->findChild<QQuickItem *>(QStringLiteral("historySection"));
+    // Every field a step can change has a name for the user, never its key.
+    EditRecipe::Settings everyField;
+    everyField.localMasks.emplace_back();
+    everyField.retouches.emplace_back();
+    QStringList fields{QStringLiteral("signature"), QStringLiteral("rawDevelopment")};
+    const QCborMap recipe = RecipeCodec::encodeSettings(everyField);
+    for (auto it = recipe.constBegin(); it != recipe.constEnd(); ++it)
+        fields.append(it.key().toString());
+    for (const QString &field : std::as_const(fields)) {
+        QVariant label;
+        if (!check(history && QMetaObject::invokeMethod(history, "fieldLabel", Q_RETURN_ARG(QVariant, label),
+                                                        Q_ARG(QVariant, field)) && label.toString() != field,
+                   qPrintable(field + QStringLiteral(" has a name in the history")))) return 1;
+    }
     if (!check(history != nullptr && !root->findChild<QQuickItem *>(QStringLiteral("historySection")),
                "the history section is in the information panel, not in the settings")) return 1;
     settleLayout();
@@ -219,7 +234,19 @@ int main(int argc, char **argv)
     };
     if (!check(label(0) == QStringLiteral("Ouverture") && label(1) == QStringLiteral("Contraste"),
                "steps carry the names the panels use")) return 1;
+    // Resetting the edits is one step, which undo takes back.
+    const qsizetype beforeReset = editor.historySteps().size();
     editor.resetAdjustments();
+    settleLayout();
+    if (!check(editor.adjustmentValue(QStringLiteral("contrast")) == 0 &&
+               editor.historySteps().size() == beforeReset + 1,
+               "resetting the edits is one history step")) return 1;
+    editor.undo();
+    settleLayout();
+    if (!check(editor.adjustmentValue(QStringLiteral("contrast")) == dragged &&
+               contrast->property("value").toDouble() == dragged, "undo takes the reset back")) return 1;
+    editor.redo();
+    settleLayout();
     editor.setAdjustment(QStringLiteral("saturation"), 20);
     editor.undo();
     editor.undo();

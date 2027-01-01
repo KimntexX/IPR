@@ -1,0 +1,5782 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-11-26T13:45:45.981125+00:00",
+  "plan_sha256": "cde3febbfe19cd20df368d1bbdaeb173ba1c31cc35db13d97ecdcbdfa899a124",
+  "records": {
+    "historical": [
+      {
+        "image": "IMG_8379_DxO.jpg",
+        "object_id": "be044d6a81a51fe0746226c5d9ce6680",
+        "guide": "paint",
+        "truth_sha256": "e34a7f709f970031054078b9ecd62f46748497cf119deec577efddc63820606e",
+        "gesture_sha256": "6628e89462f8c62e5052f8ffb9ae186f5f0c37c617840129a3ff476209956abb",
+        "before": {
+          "missing": 1819,
+          "false_added": 1152
+        },
+        "candidates": {
+          "weak-native:weak_single": {
+            "missing": 2323,
+            "false_added": 1219,
+            "reduction": -0.19219118142039718
+          },
+          "weak-native:native_tiles": {
+            "missing": 2554,
+            "false_added": 1237,
+            "reduction": -0.276001346348031
+          },
+          "weak-native:native_agreement": {
+            "missing": 2471,
+            "false_added": 1199,
+            "reduction": -0.23527431841130933
+          },
+          "weak-native:native_add_only": {
+            "missing": 2071,
+            "false_added": 1417,
+            "reduction": -0.17401548300235611
+          },
+          "weak-native:native_guarded": {
+            "missing": 2554,
+            "false_added": 1237,
+            "reduction": -0.276001346348031
+          },
+          "weak-native:native_plus_narrow": {
+            "missing": 2059,
+            "false_added": 1616,
+            "reduction": -0.23695725345001684
+          },
+          "weak-native:native_plus_narrow_guarded": {
+            "missing": 2059,
+            "false_added": 1616,
+            "reduction": -0.23695725345001684
+          },
+          "multi:official": {
+            "missing": 1968,
+            "false_added": 1079,
+            "reduction": -0.02558061258835409
+          },
+          "multi:selected": {
+            "missing": 1790,
+            "false_added": 1238,
+            "reduction": -0.019185459441265568
+          },
+          "multi:median_vote": {
+            "missing": 1827,
+            "false_added": 1420,
+            "reduction": -0.09289801413665433
+          },
+          "multi:official_0": {
+            "missing": 1968,
+            "false_added": 1079,
+            "reduction": -0.02558061258835409
+          },
+          "multi:multimask_0": {
+            "missing": 2240,
+            "false_added": 1172,
+            "reduction": -0.14843487041400202
+          },
+          "multi:multimask_1": {
+            "missing": 1328,
+            "false_added": 1796,
+            "reduction": -0.05149781218444968
+          },
+          "multi:multimask_2": {
+            "missing": 1790,
+            "false_added": 1238,
+            "reduction": -0.019185459441265568
+          },
+          "multi:weak_mask_0": {
+            "missing": 2075,
+            "false_added": 2438,
+            "reduction": -0.5190171659373948
+          },
+          "multi:weak_mask_1": {
+            "missing": 276,
+            "false_added": 26847,
+            "reduction": -8.129249410972736
+          },
+          "multi:weak_mask_2": {
+            "missing": 2343,
+            "false_added": 1247,
+            "reduction": -0.20834735779198923
+          },
+          "multi:foreground_only_0": {
+            "missing": 3547,
+            "false_added": 1844,
+            "reduction": -0.8145405587344329
+          },
+          "multi:foreground_only_1": {
+            "missing": 25,
+            "false_added": 343870,
+            "reduction": -114.75058902726354
+          },
+          "multi:foreground_only_2": {
+            "missing": 2143,
+            "false_added": 1251,
+            "reduction": -0.142376304274655
+          },
+          "photometry:all_additions": {
+            "missing": 1819,
+            "false_added": 1152,
+            "reduction": 0.0
+          },
+          "learned:learned_guarded": {
+            "missing": 3489,
+            "false_added": 1380,
+            "reduction": -0.6388421406933692
+          },
+          "edits:both_conservative": {
+            "missing": 428,
+            "false_added": 5912,
+            "reduction": -1.1339616290811174
+          },
+          "adapter:official_tiled": {
+            "missing": 1939,
+            "false_added": 282,
+            "reduction": 0.2524402558061259
+          },
+          "adapter:adapted_guarded": {
+            "missing": 1608,
+            "false_added": 556,
+            "reduction": 0.27162571524739143
+          }
+        },
+        "bounds": {
+          "multi:pixel_ceiling": {
+            "missing": 5,
+            "false_added": 356,
+            "reduction": 0.878492090205318
+          },
+          "photometry:whole_component_ceiling": {
+            "missing": 1819,
+            "false_added": 1152,
+            "reduction": 0.0
+          },
+          "photometry:pixel_ceiling": {
+            "missing": 1819,
+            "false_added": 1152,
+            "reduction": 0.0
+          }
+        },
+        "selected_by_truth": {
+          "model": "adapter:adapted_guarded",
+          "missing": 1608,
+          "false_added": 556,
+          "reduction": 0.27162571524739143,
+          "extra_correction_to_85": 1719
+        },
+        "unavoidable_missing_with_any_single_mask": 25,
+        "unavoidable_background_with_any_single_mask": 282
+      },
+      {
+        "image": "IMG_8379_DxO.jpg",
+        "object_id": "be044d6a81a51fe0746226c5d9ce6680",
+        "guide": "trace",
+        "truth_sha256": "e34a7f709f970031054078b9ecd62f46748497cf119deec577efddc63820606e",
+        "gesture_sha256": "8c04ebc56ac5128d2ce87a3b502c68c172801bf46c6858b78976a0cf83d8ca02",
+        "before": {
+          "missing": 1973,
+          "false_added": 1006
+        },
+        "candidates": {
+          "weak-native:weak_single": {
+            "missing": 2516,
+            "false_added": 1179,
+            "reduction": -0.24034911043974488
+          },
+          "weak-native:native_tiles": {
+            "missing": 2619,
+            "false_added": 1226,
+            "reduction": -0.29070157771064115
+          },
+          "weak-native:native_agreement": {
+            "missing": 2602,
+            "false_added": 1166,
+            "reduction": -0.2648539778449144
+          },
+          "weak-native:native_add_only": {
+            "missing": 2213,
+            "false_added": 1383,
+            "reduction": -0.20711648204095334
+          },
+          "weak-native:native_guarded": {
+            "missing": 2619,
+            "false_added": 1226,
+            "reduction": -0.29070157771064115
+          },
+          "weak-native:native_plus_narrow": {
+            "missing": 1979,
+            "false_added": 1669,
+            "reduction": -0.22457200402819738
+          },
+          "weak-native:native_plus_narrow_guarded": {
+            "missing": 1979,
+            "false_added": 1669,
+            "reduction": -0.22457200402819738
+          },
+          "multi:official": {
+            "missing": 2084,
+            "false_added": 1033,
+            "reduction": -0.04632426988922457
+          },
+          "multi:selected": {
+            "missing": 1960,
+            "false_added": 1136,
+            "reduction": -0.03927492447129909
+          },
+          "multi:median_vote": {
+            "missing": 1998,
+            "false_added": 1352,
+            "reduction": -0.12453843571668345
+          },
+          "multi:official_0": {
+            "missing": 2084,
+            "false_added": 1033,
+            "reduction": -0.04632426988922457
+          },
+          "multi:multimask_0": {
+            "missing": 2485,
+            "false_added": 1120,
+            "reduction": -0.21013763007720712
+          },
+          "multi:multimask_1": {
+            "missing": 1471,
+            "false_added": 1693,
+            "reduction": -0.062101376300772074
+          },
+          "multi:multimask_2": {
+            "missing": 1960,
+            "false_added": 1136,
+            "reduction": -0.03927492447129909
+          },
+          "multi:weak_mask_0": {
+            "missing": 2278,
+            "false_added": 2409,
+            "reduction": -0.5733467606579389
+          },
+          "multi:weak_mask_1": {
+            "missing": 289,
+            "false_added": 27738,
+            "reduction": -8.408190668009398
+          },
+          "multi:weak_mask_2": {
+            "missing": 2474,
+            "false_added": 1177,
+            "reduction": -0.2255790533736153
+          },
+          "multi:foreground_only_0": {
+            "missing": 3674,
+            "false_added": 1782,
+            "reduction": -0.8314870762000671
+          },
+          "multi:foreground_only_1": {
+            "missing": 24,
+            "false_added": 355206,
+            "reduction": -118.24471299093656
+          },
+          "multi:foreground_only_2": {
+            "missing": 2306,
+            "false_added": 1239,
+            "reduction": -0.1899966431688486
+          },
+          "photometry:all_additions": {
+            "missing": 1973,
+            "false_added": 1006,
+            "reduction": 0.0
+          },
+          "learned:learned_guarded": {
+            "missing": 3622,
+            "false_added": 1362,
+            "reduction": -0.6730446458543136
+          },
+          "edits:both_conservative": {
+            "missing": 493,
+            "false_added": 5860,
+            "reduction": -1.1325948304800268
+          },
+          "adapter:official_tiled": {
+            "missing": 2024,
+            "false_added": 621,
+            "reduction": 0.11211816045652903
+          },
+          "adapter:adapted_guarded": {
+            "missing": 1855,
+            "false_added": 756,
+            "reduction": 0.12353138637126553
+          }
+        },
+        "bounds": {
+          "multi:pixel_ceiling": {
+            "missing": 15,
+            "false_added": 518,
+            "reduction": 0.8210808996307486
+          },
+          "photometry:whole_component_ceiling": {
+            "missing": 1973,
+            "false_added": 1006,
+            "reduction": 0.0
+          },
+          "photometry:pixel_ceiling": {
+            "missing": 1973,
+            "false_added": 1006,
+            "reduction": 0.0
+          }
+        },
+        "selected_by_truth": {
+          "model": "adapter:adapted_guarded",
+          "missing": 1855,
+          "false_added": 756,
+          "reduction": 0.12353138637126553,
+          "extra_correction_to_85": 2165
+        },
+        "unavoidable_missing_with_any_single_mask": 24,
+        "unavoidable_background_with_any_single_mask": 621
+      },
+      {
+        "image": "IMG_3986.JPG",
+        "object_id": "bbbdc2503eea303217e2123d17edceff",
+        "guide": "paint",
+        "truth_sha256": "63f310c5877fe77f7d39c864d9645b71692fb26d1910e9c7432709dce6d38d48",
+        "gesture_sha256": "0bd4bc7d40c03c828f2e3e4357d3d6d74a899c4f0a2d39789d06f9d828466d81",
+        "before": {
+          "missing": 31867,
+          "false_added": 164954
+        },
+        "candidates": {
+          "weak-native:weak_single": {
+            "missing": 48130,
+            "false_added": 78826,
+            "reduction": 0.3549672037028569
+          },
+          "weak-native:native_tiles": {
+            "missing": 52200,
+            "false_added": 77757,
+            "reduction": 0.3397198469675492
+          },
+          "weak-native:native_agreement": {
+            "missing": 50997,
+            "false_added": 78256,
+            "reduction": 0.34329670106340276
+          },
+          "weak-native:native_add_only": {
+            "missing": 46961,
+            "false_added": 82393,
+            "reduction": 0.3427835444388556
+          },
+          "weak-native:native_guarded": {
+            "missing": 52200,
+            "false_added": 77757,
+            "reduction": 0.3397198469675492
+          },
+          "weak-native:native_plus_narrow": {
+            "missing": 47236,
+            "false_added": 87767,
+            "reduction": 0.31408233877482583
+          },
+          "weak-native:native_plus_narrow_guarded": {
+            "missing": 47236,
+            "false_added": 87767,
+            "reduction": 0.31408233877482583
+          },
+          "multi:official": {
+            "missing": 48904,
+            "false_added": 105655,
+            "reduction": 0.214723022441711
+          },
+          "multi:selected": {
+            "missing": 45360,
+            "false_added": 116872,
+            "reduction": 0.17573836125210215
+          },
+          "multi:median_vote": {
+            "missing": 48525,
+            "false_added": 105624,
+            "reduction": 0.21680613349185301
+          },
+          "multi:official_0": {
+            "missing": 48904,
+            "false_added": 105655,
+            "reduction": 0.214723022441711
+          },
+          "multi:multimask_0": {
+            "missing": 56781,
+            "false_added": 90742,
+            "reduction": 0.2504712403656114
+          },
+          "multi:multimask_1": {
+            "missing": 39965,
+            "false_added": 138662,
+            "reduction": 0.09243932303971629
+          },
+          "multi:multimask_2": {
+            "missing": 45360,
+            "false_added": 116872,
+            "reduction": 0.17573836125210215
+          },
+          "multi:weak_mask_0": {
+            "missing": 72085,
+            "false_added": 29715,
+            "reduction": 0.4827787685257163
+          },
+          "multi:weak_mask_1": {
+            "missing": 38330,
+            "false_added": 446725,
+            "reduction": -1.4644473912844667
+          },
+          "multi:weak_mask_2": {
+            "missing": 45870,
+            "false_added": 96738,
+            "reduction": 0.27544316917402106
+          },
+          "multi:foreground_only_0": {
+            "missing": 73491,
+            "false_added": 23957,
+            "reduction": 0.5048902302091748
+          },
+          "multi:foreground_only_1": {
+            "missing": 26728,
+            "false_added": 2445527,
+            "reduction": -11.560930998216653
+          },
+          "multi:foreground_only_2": {
+            "missing": 47269,
+            "false_added": 85124,
+            "reduction": 0.32734311887451034
+          },
+          "photometry:all_additions": {
+            "missing": 31867,
+            "false_added": 164954,
+            "reduction": 0.0
+          },
+          "learned:learned_guarded": {
+            "missing": 69606,
+            "false_added": 42702,
+            "reduction": 0.4293901565381743
+          },
+          "edits:both_conservative": {
+            "missing": 21783,
+            "false_added": 189200,
+            "reduction": -0.07195370412710025
+          },
+          "adapter:official_tiled": {
+            "missing": 55827,
+            "false_added": 89058,
+            "reduction": 0.2638742817077446
+          },
+          "adapter:adapted_guarded": {
+            "missing": 40930,
+            "false_added": 99370,
+            "reduction": 0.2871695601587229
+          }
+        },
+        "bounds": {
+          "multi:pixel_ceiling": {
+            "missing": 15162,
+            "false_added": 14873,
+            "reduction": 0.8473994136804508
+          },
+          "photometry:whole_component_ceiling": {
+            "missing": 31867,
+            "false_added": 164954,
+            "reduction": 0.0
+          },
+          "photometry:pixel_ceiling": {
+            "missing": 31867,
+            "false_added": 164954,
+            "reduction": 0.0
+          }
+        },
+        "selected_by_truth": {
+          "model": "multi:foreground_only_0",
+          "missing": 73491,
+          "false_added": 23957,
+          "reduction": 0.5048902302091748,
+          "extra_correction_to_85": 67925
+        },
+        "unavoidable_missing_with_any_single_mask": 21783,
+        "unavoidable_background_with_any_single_mask": 23957
+      },
+      {
+        "image": "IMG_3986.JPG",
+        "object_id": "bbbdc2503eea303217e2123d17edceff",
+        "guide": "trace",
+        "truth_sha256": "63f310c5877fe77f7d39c864d9645b71692fb26d1910e9c7432709dce6d38d48",
+        "gesture_sha256": "8154441356db4eeae9c679e583ae34aa37c5f6187a9d8008494078380b9dcf71",
+        "before": {
+          "missing": 37553,
+          "false_added": 122862
+        },
+        "candidates": {
+          "weak-native:weak_single": {
+            "missing": 64766,
+            "false_added": 34661,
+            "reduction": 0.3801888850793255
+          },
+          "weak-native:native_tiles": {
+            "missing": 74523,
+            "false_added": 33011,
+            "reduction": 0.32965121715550294
+          },
+          "weak-native:native_agreement": {
+            "missing": 73242,
+            "false_added": 33068,
+            "reduction": 0.337281426300533
+          },
+          "weak-native:native_add_only": {
+            "missing": 63990,
+            "false_added": 35445,
+            "reduction": 0.38013901443131876
+          },
+          "weak-native:native_guarded": {
+            "missing": 74523,
+            "false_added": 33011,
+            "reduction": 0.32965121715550294
+          },
+          "weak-native:native_plus_narrow": {
+            "missing": 69191,
+            "false_added": 41078,
+            "reduction": 0.3126016893682012
+          },
+          "weak-native:native_plus_narrow_guarded": {
+            "missing": 69191,
+            "false_added": 41078,
+            "reduction": 0.3126016893682012
+          },
+          "multi:official": {
+            "missing": 55982,
+            "false_added": 84592,
+            "reduction": 0.12368544088769753
+          },
+          "multi:selected": {
+            "missing": 53983,
+            "false_added": 98646,
+            "reduction": 0.04853660817255244
+          },
+          "multi:median_vote": {
+            "missing": 56227,
+            "false_added": 84775,
+            "reduction": 0.12101736121933734
+          },
+          "multi:official_0": {
+            "missing": 55982,
+            "false_added": 84592,
+            "reduction": 0.12368544088769753
+          },
+          "multi:multimask_0": {
+            "missing": 66449,
+            "false_added": 57754,
+            "reduction": 0.22573948820247483
+          },
+          "multi:multimask_1": {
+            "missing": 33982,
+            "false_added": 125862,
+            "reduction": 0.003559517501480535
+          },
+          "multi:multimask_2": {
+            "missing": 53983,
+            "false_added": 98646,
+            "reduction": 0.04853660817255244
+          },
+          "multi:weak_mask_0": {
+            "missing": 78860,
+            "false_added": 25604,
+            "reduction": 0.34878907832808653
+          },
+          "multi:weak_mask_1": {
+            "missing": 41236,
+            "false_added": 395482,
+            "reduction": -1.7224262070255276
+          },
+          "multi:weak_mask_2": {
+            "missing": 57251,
+            "false_added": 56467,
+            "reduction": 0.29110120624629865
+          },
+          "multi:foreground_only_0": {
+            "missing": 78038,
+            "false_added": 21450,
+            "reduction": 0.37980862138827415
+          },
+          "multi:foreground_only_1": {
+            "missing": 31612,
+            "false_added": 2240318,
+            "reduction": -13.162827665741982
+          },
+          "multi:foreground_only_2": {
+            "missing": 59125,
+            "false_added": 40985,
+            "reduction": 0.3759311785057507
+          },
+          "photometry:all_additions": {
+            "missing": 37553,
+            "false_added": 122862,
+            "reduction": 0.0
+          },
+          "learned:learned_guarded": {
+            "missing": 78343,
+            "false_added": 25631,
+            "reduction": 0.3518436555184989
+          },
+          "edits:both_conservative": {
+            "missing": 21023,
+            "false_added": 164640,
+            "reduction": -0.15739176510924788
+          },
+          "adapter:official_tiled": {
+            "missing": 61209,
+            "false_added": 75958,
+            "reduction": 0.14492410310756476
+          },
+          "adapter:adapted_guarded": {
+            "missing": 41509,
+            "false_added": 77516,
+            "reduction": 0.25801826512483245
+          }
+        },
+        "bounds": {
+          "multi:pixel_ceiling": {
+            "missing": 18596,
+            "false_added": 13175,
+            "reduction": 0.8019449552722626
+          },
+          "photometry:whole_component_ceiling": {
+            "missing": 37553,
+            "false_added": 122862,
+            "reduction": 0.0
+          },
+          "photometry:pixel_ceiling": {
+            "missing": 37553,
+            "false_added": 122862,
+            "reduction": 0.0
+          }
+        },
+        "selected_by_truth": {
+          "model": "weak-native:weak_single",
+          "missing": 64766,
+          "false_added": 34661,
+          "reduction": 0.3801888850793255,
+          "extra_correction_to_85": 75365
+        },
+        "unavoidable_missing_with_any_single_mask": 21023,
+        "unavoidable_background_with_any_single_mask": 21450
+      },
+      {
+        "image": "IMG_8116.jpg",
+        "object_id": "21ff38d1dfe83504558aaea87b0881e4",
+        "guide": "paint",
+        "truth_sha256": "703b61fd830d60d82c1f13c4268ec83b412f7f76d854151b1bdddcecaf4c300e",
+        "gesture_sha256": "46d4e90fe7eb7e2c5aec88184e9c715f2bb176cee03ab05041a03d9ab2ca9b58",
+        "before": {
+          "missing": 4152454,
+          "false_added": 51416
+        },
+        "candidates": {
+          "weak-native:weak_single": {
+            "missing": 3980708,
+            "false_added": 53441,
+            "reduction": 0.040372561473118816
+          },
+          "weak-native:native_tiles": {
+            "missing": 3992388,
+            "false_added": 50867,
+            "reduction": 0.038206462140836894
+          },
+          "weak-native:native_agreement": {
+            "missing": 3983628,
+            "false_added": 52276,
+            "reduction": 0.03995508900132497
+          },
+          "weak-native:native_add_only": {
+            "missing": 3956845,
+            "false_added": 55382,
+            "reduction": 0.04558728029173119
+          },
+          "weak-native:native_guarded": {
+            "missing": 3992388,
+            "false_added": 50867,
+            "reduction": 0.038206462140836894
+          },
+          "weak-native:native_plus_narrow": {
+            "missing": 3981691,
+            "false_added": 51699,
+            "reduction": 0.040553109396817694
+          },
+          "weak-native:native_plus_narrow_guarded": {
+            "missing": 3981773,
+            "false_added": 51690,
+            "reduction": 0.04053574444499949
+          },
+          "multi:official": {
+            "missing": 4581488,
+            "false_added": 2159,
+            "reduction": -0.090339853515927
+          },
+          "multi:selected": {
+            "missing": 4508273,
+            "false_added": 2364,
+            "reduction": -0.07297252293719834
+          },
+          "multi:median_vote": {
+            "missing": 4489896,
+            "false_added": 5613,
+            "reduction": -0.0693739340179406
+          },
+          "multi:official_0": {
+            "missing": 4581488,
+            "false_added": 2159,
+            "reduction": -0.090339853515927
+          },
+          "multi:multimask_0": {
+            "missing": 4763931,
+            "false_added": 297,
+            "reduction": -0.13329574891706927
+          },
+          "multi:multimask_1": {
+            "missing": 4413124,
+            "false_added": 12610,
+            "reduction": -0.052776132468416004
+          },
+          "multi:multimask_2": {
+            "missing": 4508273,
+            "false_added": 2364,
+            "reduction": -0.07297252293719834
+          },
+          "multi:weak_mask_0": {
+            "missing": 4569052,
+            "false_added": 1979,
+            "reduction": -0.08733880924005738
+          },
+          "multi:weak_mask_1": {
+            "missing": 2939933,
+            "false_added": 720026,
+            "reduction": 0.12938340148482233
+          },
+          "multi:weak_mask_2": {
+            "missing": 4270706,
+            "false_added": 17044,
+            "reduction": -0.019953043267275154
+          },
+          "multi:foreground_only_0": {
+            "missing": 4167629,
+            "false_added": 118314,
+            "reduction": -0.019523201240761488
+          },
+          "multi:foreground_only_1": {
+            "missing": 605071,
+            "false_added": 3250256,
+            "reduction": 0.08291003289825803
+          },
+          "multi:foreground_only_2": {
+            "missing": 3184363,
+            "false_added": 875546,
+            "reduction": 0.03424487436576298
+          },
+          "photometry:all_additions": {
+            "missing": 1543027,
+            "false_added": 149053,
+            "reduction": 0.5974946894171324
+          },
+          "learned:learned_guarded": {
+            "missing": 3485681,
+            "false_added": 629719,
+            "reduction": 0.021044894347351368
+          },
+          "edits:both_conservative": {
+            "missing": 3276226,
+            "false_added": 283181,
+            "reduction": 0.15330231429611288
+          },
+          "adapter:official_tiled": {
+            "missing": 4616666,
+            "false_added": 1749,
+            "reduction": -0.09861032810243894
+          },
+          "adapter:adapted_guarded": {
+            "missing": 4501361,
+            "false_added": 4745,
+            "reduction": -0.07189470654420807
+          }
+        },
+        "bounds": {
+          "multi:pixel_ceiling": {
+            "missing": 144806,
+            "false_added": 138,
+            "reduction": 0.965521293474822
+          },
+          "photometry:whole_component_ceiling": {
+            "missing": 1543472,
+            "false_added": 139031,
+            "reduction": 0.5997728283700495
+          },
+          "photometry:pixel_ceiling": {
+            "missing": 1543027,
+            "false_added": 51416,
+            "reduction": 0.6207201935359562
+          }
+        },
+        "selected_by_truth": {
+          "model": "photometry:all_additions",
+          "missing": 1543027,
+          "false_added": 149053,
+          "reduction": 0.5974946894171324,
+          "extra_correction_to_85": 1061500
+        },
+        "unavoidable_missing_with_any_single_mask": 605071,
+        "unavoidable_background_with_any_single_mask": 297
+      },
+      {
+        "image": "IMG_8116.jpg",
+        "object_id": "21ff38d1dfe83504558aaea87b0881e4",
+        "guide": "trace",
+        "truth_sha256": "703b61fd830d60d82c1f13c4268ec83b412f7f76d854151b1bdddcecaf4c300e",
+        "gesture_sha256": "3f09210215ca2216a367669cd1c00de78ffa66a05cde79c3609526aaa2feaf9c",
+        "before": {
+          "missing": 3822749,
+          "false_added": 21184
+        },
+        "candidates": {
+          "weak-native:weak_single": {
+            "missing": 4399955,
+            "false_added": 8340,
+            "reduction": -0.14681889616702476
+          },
+          "weak-native:native_tiles": {
+            "missing": 4396669,
+            "false_added": 8174,
+            "reduction": -0.14592085762160786
+          },
+          "weak-native:native_agreement": {
+            "missing": 4398054,
+            "false_added": 8287,
+            "reduction": -0.14631056264508252
+          },
+          "weak-native:native_add_only": {
+            "missing": 4380742,
+            "false_added": 8837,
+            "reduction": -0.14194992472553503
+          },
+          "weak-native:native_guarded": {
+            "missing": 4396669,
+            "false_added": 8174,
+            "reduction": -0.14592085762160786
+          },
+          "weak-native:native_plus_narrow": {
+            "missing": 4389497,
+            "false_added": 8472,
+            "reduction": -0.1441325850372522
+          },
+          "weak-native:native_plus_narrow_guarded": {
+            "missing": 4389497,
+            "false_added": 8472,
+            "reduction": -0.1441325850372522
+          },
+          "multi:official": {
+            "missing": 4465266,
+            "false_added": 6805,
+            "reduction": -0.16341023633866666
+          },
+          "multi:selected": {
+            "missing": 4386575,
+            "false_added": 8300,
+            "reduction": -0.143327680269141
+          },
+          "multi:median_vote": {
+            "missing": 4461346,
+            "false_added": 7027,
+            "reduction": -0.16244820084012912
+          },
+          "multi:official_0": {
+            "missing": 4465266,
+            "false_added": 6805,
+            "reduction": -0.16341023633866666
+          },
+          "multi:multimask_0": {
+            "missing": 4653931,
+            "false_added": 2697,
+            "reduction": -0.21142277974147833
+          },
+          "multi:multimask_1": {
+            "missing": 4341661,
+            "false_added": 10490,
+            "reduction": -0.1322130224434193
+          },
+          "multi:multimask_2": {
+            "missing": 4386575,
+            "false_added": 8300,
+            "reduction": -0.143327680269141
+          },
+          "multi:weak_mask_0": {
+            "missing": 4630943,
+            "false_added": 2929,
+            "reduction": -0.20550280142760033
+          },
+          "multi:weak_mask_1": {
+            "missing": 4193633,
+            "false_added": 14663,
+            "reduction": -0.09478911312970335
+          },
+          "multi:weak_mask_2": {
+            "missing": 4431369,
+            "false_added": 6571,
+            "reduction": -0.15453104931849748
+          },
+          "multi:foreground_only_0": {
+            "missing": 4562953,
+            "false_added": 4033,
+            "reduction": -0.18810239408439222
+          },
+          "multi:foreground_only_1": {
+            "missing": 1513559,
+            "false_added": 2592622,
+            "reduction": -0.06822387382922647
+          },
+          "multi:foreground_only_2": {
+            "missing": 4275618,
+            "false_added": 7863,
+            "reduction": -0.11434850711497833
+          },
+          "photometry:all_additions": {
+            "missing": 1668062,
+            "false_added": 141021,
+            "reduction": 0.5293666669008018
+          },
+          "learned:learned_guarded": {
+            "missing": 4534148,
+            "false_added": 6905,
+            "reduction": -0.1813559185344802
+          },
+          "edits:both_conservative": {
+            "missing": 3624893,
+            "false_added": 68328,
+            "reduction": 0.03920775934440064
+          },
+          "adapter:official_tiled": {
+            "missing": 4510666,
+            "false_added": 5315,
+            "reduction": -0.1748334323204905
+          },
+          "adapter:adapted_guarded": {
+            "missing": 4363287,
+            "false_added": 7266,
+            "reduction": -0.1370003067171046
+          }
+        },
+        "bounds": {
+          "multi:pixel_ceiling": {
+            "missing": 1132245,
+            "false_added": 1757,
+            "reduction": 0.7049891348262314
+          },
+          "photometry:whole_component_ceiling": {
+            "missing": 1668887,
+            "false_added": 129705,
+            "reduction": 0.5320959028162041
+          },
+          "photometry:pixel_ceiling": {
+            "missing": 1668062,
+            "false_added": 21184,
+            "reduction": 0.5605422883281265
+          }
+        },
+        "selected_by_truth": {
+          "model": "photometry:all_additions",
+          "missing": 1668062,
+          "false_added": 141021,
+          "reduction": 0.5293666669008018,
+          "extra_correction_to_85": 1232494
+        },
+        "unavoidable_missing_with_any_single_mask": 1513559,
+        "unavoidable_background_with_any_single_mask": 2697
+      },
+      {
+        "image": "7Y6A7618.jpg",
+        "object_id": "564fd81923abfea37b3fe340453e65bd",
+        "guide": "paint",
+        "truth_sha256": "48232c3a47f61c6b8283d6b0043d78a38ddd8e19b2f70a60386d50a602a4af09",
+        "gesture_sha256": "84031e157bd93cb9b8508d03d119ec956c4f4e7dd657cc7b6d9e2c265772e646",
+        "before": {
+          "missing": 54458,
+          "false_added": 112852
+        },
+        "candidates": {
+          "weak-native:weak_single": {
+            "missing": 62673,
+            "false_added": 19871,
+            "reduction": 0.5066403681788297
+          },
+          "weak-native:native_tiles": {
+            "missing": 72359,
+            "false_added": 8315,
+            "reduction": 0.5178172255095332
+          },
+          "weak-native:native_agreement": {
+            "missing": 66727,
+            "false_added": 11727,
+            "reduction": 0.5310860080090849
+          },
+          "weak-native:native_add_only": {
+            "missing": 56555,
+            "false_added": 20393,
+            "reduction": 0.5400872631641862
+          },
+          "weak-native:native_guarded": {
+            "missing": 72359,
+            "false_added": 8315,
+            "reduction": 0.5178172255095332
+          },
+          "weak-native:native_plus_narrow": {
+            "missing": 55425,
+            "false_added": 14030,
+            "reduction": 0.5848723925647002
+          },
+          "weak-native:native_plus_narrow_guarded": {
+            "missing": 55425,
+            "false_added": 14030,
+            "reduction": 0.5848723925647002
+          },
+          "multi:official": {
+            "missing": 68429,
+            "false_added": 20390,
+            "reduction": 0.4691351383659076
+          },
+          "multi:selected": {
+            "missing": 68429,
+            "false_added": 20390,
+            "reduction": 0.4691351383659076
+          },
+          "multi:median_vote": {
+            "missing": 63119,
+            "false_added": 18858,
+            "reduction": 0.5100292869523638
+          },
+          "multi:official_0": {
+            "missing": 68429,
+            "false_added": 20390,
+            "reduction": 0.4691351383659076
+          },
+          "multi:multimask_0": {
+            "missing": 68216,
+            "false_added": 20397,
+            "reduction": 0.47036638575100115
+          },
+          "multi:multimask_1": {
+            "missing": 64023,
+            "false_added": 21575,
+            "reduction": 0.4883868268483653
+          },
+          "multi:multimask_2": {
+            "missing": 61926,
+            "false_added": 20929,
+            "reduction": 0.5047815432430817
+          },
+          "multi:weak_mask_0": {
+            "missing": 79197,
+            "false_added": 13747,
+            "reduction": 0.44448030601876753
+          },
+          "multi:weak_mask_1": {
+            "missing": 54280,
+            "false_added": 449148,
+            "reduction": -2.0089534397226707
+          },
+          "multi:weak_mask_2": {
+            "missing": 70829,
+            "false_added": 18801,
+            "reduction": 0.4642878489032335
+          },
+          "multi:foreground_only_0": {
+            "missing": 73131,
+            "false_added": 16035,
+            "reduction": 0.4670611439842209
+          },
+          "multi:foreground_only_1": {
+            "missing": 43420,
+            "false_added": 527389,
+            "reduction": -2.411684896300281
+          },
+          "multi:foreground_only_2": {
+            "missing": 61990,
+            "false_added": 25391,
+            "reduction": 0.477729962345347
+          },
+          "photometry:all_additions": {
+            "missing": 54458,
+            "false_added": 112852,
+            "reduction": 0.0
+          },
+          "learned:learned_guarded": {
+            "missing": 101172,
+            "false_added": 8329,
+            "reduction": 0.34552029167413784
+          },
+          "edits:both_conservative": {
+            "missing": 19195,
+            "false_added": 85532,
+            "reduction": 0.3740541509772279
+          },
+          "adapter:official_tiled": {
+            "missing": 70390,
+            "false_added": 11934,
+            "reduction": 0.5079552925706772
+          },
+          "adapter:adapted_guarded": {
+            "missing": 58107,
+            "false_added": 16025,
+            "reduction": 0.5569182953798338
+          }
+        },
+        "bounds": {
+          "multi:pixel_ceiling": {
+            "missing": 23032,
+            "false_added": 8313,
+            "reduction": 0.812653158807005
+          },
+          "photometry:whole_component_ceiling": {
+            "missing": 54458,
+            "false_added": 112852,
+            "reduction": 0.0
+          },
+          "photometry:pixel_ceiling": {
+            "missing": 54458,
+            "false_added": 112852,
+            "reduction": 0.0
+          }
+        },
+        "selected_by_truth": {
+          "model": "weak-native:native_plus_narrow",
+          "missing": 55425,
+          "false_added": 14030,
+          "reduction": 0.5848723925647002,
+          "extra_correction_to_85": 44359
+        },
+        "unavoidable_missing_with_any_single_mask": 19195,
+        "unavoidable_background_with_any_single_mask": 8315
+      },
+      {
+        "image": "7Y6A7618.jpg",
+        "object_id": "564fd81923abfea37b3fe340453e65bd",
+        "guide": "trace",
+        "truth_sha256": "48232c3a47f61c6b8283d6b0043d78a38ddd8e19b2f70a60386d50a602a4af09",
+        "gesture_sha256": "b4582a50cdbb1b3257d0da79664aec94e00e8fb334ae03a4b942f8810e724a50",
+        "before": {
+          "missing": 42146,
+          "false_added": 57543
+        },
+        "candidates": {
+          "weak-native:weak_single": {
+            "missing": 68673,
+            "false_added": 15136,
+            "reduction": 0.1592954087211227
+          },
+          "weak-native:native_tiles": {
+            "missing": 75541,
+            "false_added": 7984,
+            "reduction": 0.16214426867558104
+          },
+          "weak-native:native_agreement": {
+            "missing": 71477,
+            "false_added": 10162,
+            "reduction": 0.18106310626047006
+          },
+          "weak-native:native_add_only": {
+            "missing": 61604,
+            "false_added": 15868,
+            "reduction": 0.22286310425423067
+          },
+          "weak-native:native_guarded": {
+            "missing": 75541,
+            "false_added": 7984,
+            "reduction": 0.16214426867558104
+          },
+          "weak-native:native_plus_narrow": {
+            "missing": 56043,
+            "false_added": 14313,
+            "reduction": 0.29424510226805367
+          },
+          "weak-native:native_plus_narrow_guarded": {
+            "missing": 56043,
+            "false_added": 14313,
+            "reduction": 0.29424510226805367
+          },
+          "multi:official": {
+            "missing": 67758,
+            "false_added": 15316,
+            "reduction": 0.16666833853283713
+          },
+          "multi:selected": {
+            "missing": 67758,
+            "false_added": 15316,
+            "reduction": 0.16666833853283713
+          },
+          "multi:median_vote": {
+            "missing": 63673,
+            "false_added": 14705,
+            "reduction": 0.21377483975162756
+          },
+          "multi:official_0": {
+            "missing": 67758,
+            "false_added": 15316,
+            "reduction": 0.16666833853283713
+          },
+          "multi:multimask_0": {
+            "missing": 67333,
+            "false_added": 18525,
+            "reduction": 0.13874148602152694
+          },
+          "multi:multimask_1": {
+            "missing": 66638,
+            "false_added": 15610,
+            "reduction": 0.17495410727362096
+          },
+          "multi:multimask_2": {
+            "missing": 61798,
+            "false_added": 18955,
+            "reduction": 0.18995074682261834
+          },
+          "multi:weak_mask_0": {
+            "missing": 79972,
+            "false_added": 11827,
+            "reduction": 0.07914614450942431
+          },
+          "multi:weak_mask_1": {
+            "missing": 61106,
+            "false_added": 500280,
+            "reduction": -4.631373571808324
+          },
+          "multi:weak_mask_2": {
+            "missing": 76675,
+            "false_added": 14273,
+            "reduction": 0.08768269317577666
+          },
+          "multi:foreground_only_0": {
+            "missing": 73304,
+            "false_added": 14076,
+            "reduction": 0.12347400415291557
+          },
+          "multi:foreground_only_1": {
+            "missing": 45222,
+            "false_added": 466079,
+            "reduction": -4.1289610689243545
+          },
+          "multi:foreground_only_2": {
+            "missing": 63791,
+            "false_added": 21545,
+            "reduction": 0.1439777708673976
+          },
+          "photometry:all_additions": {
+            "missing": 42146,
+            "false_added": 57543,
+            "reduction": 0.0
+          },
+          "learned:learned_guarded": {
+            "missing": 103213,
+            "false_added": 6612,
+            "reduction": -0.10167621302249998
+          },
+          "edits:both_conservative": {
+            "missing": 18805,
+            "false_added": 80956,
+            "reduction": -0.0007222461856373321
+          },
+          "adapter:official_tiled": {
+            "missing": 70024,
+            "false_added": 12641,
+            "reduction": 0.17077109811513808
+          },
+          "adapter:adapted_guarded": {
+            "missing": 62098,
+            "false_added": 15141,
+            "reduction": 0.22520037316052924
+          }
+        },
+        "bounds": {
+          "multi:pixel_ceiling": {
+            "missing": 23609,
+            "false_added": 6678,
+            "reduction": 0.6961851357722517
+          },
+          "photometry:whole_component_ceiling": {
+            "missing": 42146,
+            "false_added": 57543,
+            "reduction": 0.0
+          },
+          "photometry:pixel_ceiling": {
+            "missing": 42146,
+            "false_added": 57543,
+            "reduction": 0.0
+          }
+        },
+        "selected_by_truth": {
+          "model": "weak-native:native_plus_narrow",
+          "missing": 56043,
+          "false_added": 14313,
+          "reduction": 0.29424510226805367,
+          "extra_correction_to_85": 55403
+        },
+        "unavoidable_missing_with_any_single_mask": 18805,
+        "unavoidable_background_with_any_single_mask": 6612
+      },
+      {
+        "image": "IMG_3951.JPG",
+        "object_id": "9c78eae2142d3195be0b4ba5b02b059a",
+        "guide": "paint",
+        "truth_sha256": "6f1015fdafc21a1aec25d61c6ec777d2c3f47e0ea202e4d831219923a2bd60dc",
+        "gesture_sha256": "726325f0eb668e7c79a386dd2995a6039daf433527503aa6a0e3e93c807859c5",
+        "before": {
+          "missing": 23689,
+          "false_added": 31971
+        },
+        "candidates": {
+          "weak-native:weak_single": {
+            "missing": 17450,
+            "false_added": 27320,
+            "reduction": 0.1956521739130435
+          },
+          "weak-native:native_tiles": {
+            "missing": 19363,
+            "false_added": 26393,
+            "reduction": 0.1779374775422206
+          },
+          "weak-native:native_agreement": {
+            "missing": 18304,
+            "false_added": 26775,
+            "reduction": 0.190100610851599
+          },
+          "weak-native:native_add_only": {
+            "missing": 17327,
+            "false_added": 27800,
+            "reduction": 0.18923823212360763
+          },
+          "weak-native:native_guarded": {
+            "missing": 19363,
+            "false_added": 26393,
+            "reduction": 0.1779374775422206
+          },
+          "weak-native:native_plus_narrow": {
+            "missing": 18228,
+            "false_added": 30078,
+            "reduction": 0.13212360761767877
+          },
+          "weak-native:native_plus_narrow_guarded": {
+            "missing": 18228,
+            "false_added": 30078,
+            "reduction": 0.13212360761767877
+          },
+          "multi:official": {
+            "missing": 20593,
+            "false_added": 24837,
+            "reduction": 0.18379446640316205
+          },
+          "multi:selected": {
+            "missing": 20553,
+            "false_added": 27568,
+            "reduction": 0.13544735896514554
+          },
+          "multi:median_vote": {
+            "missing": 20077,
+            "false_added": 27018,
+            "reduction": 0.1538807042759612
+          },
+          "multi:official_0": {
+            "missing": 20593,
+            "false_added": 24837,
+            "reduction": 0.18379446640316205
+          },
+          "multi:multimask_0": {
+            "missing": 24425,
+            "false_added": 23340,
+            "reduction": 0.14184333453108156
+          },
+          "multi:multimask_1": {
+            "missing": 17040,
+            "false_added": 45568,
+            "reduction": -0.1248293208767517
+          },
+          "multi:multimask_2": {
+            "missing": 20553,
+            "false_added": 27568,
+            "reduction": 0.13544735896514554
+          },
+          "multi:weak_mask_0": {
+            "missing": 27050,
+            "false_added": 20525,
+            "reduction": 0.14525691699604742
+          },
+          "multi:weak_mask_1": {
+            "missing": 13155,
+            "false_added": 300006,
+            "reduction": -4.626320517427237
+          },
+          "multi:weak_mask_2": {
+            "missing": 17610,
+            "false_added": 35757,
+            "reduction": 0.04119655048508804
+          },
+          "multi:foreground_only_0": {
+            "missing": 27617,
+            "false_added": 19844,
+            "reduction": 0.14730506647502695
+          },
+          "multi:foreground_only_1": {
+            "missing": 5577,
+            "false_added": 1004755,
+            "reduction": -17.15185052102048
+          },
+          "multi:foreground_only_2": {
+            "missing": 15803,
+            "false_added": 39527,
+            "reduction": 0.005928853754940711
+          },
+          "photometry:all_additions": {
+            "missing": 23689,
+            "false_added": 31971,
+            "reduction": 0.0
+          },
+          "learned:learned_guarded": {
+            "missing": 28806,
+            "false_added": 33265,
+            "reduction": -0.11518145885734818
+          },
+          "edits:both_conservative": {
+            "missing": 6941,
+            "false_added": 58503,
+            "reduction": -0.17578153072224217
+          },
+          "adapter:official_tiled": {
+            "missing": 27618,
+            "false_added": 18663,
+            "reduction": 0.16850521020481496
+          },
+          "adapter:adapted_guarded": {
+            "missing": 24306,
+            "false_added": 22043,
+            "reduction": 0.16728350700682718
+          }
+        },
+        "bounds": {
+          "multi:pixel_ceiling": {
+            "missing": 3506,
+            "false_added": 16394,
+            "reduction": 0.6424721523535752
+          },
+          "photometry:whole_component_ceiling": {
+            "missing": 23689,
+            "false_added": 31971,
+            "reduction": 0.0
+          },
+          "photometry:pixel_ceiling": {
+            "missing": 23689,
+            "false_added": 31971,
+            "reduction": 0.0
+          }
+        },
+        "selected_by_truth": {
+          "model": "weak-native:weak_single",
+          "missing": 17450,
+          "false_added": 27320,
+          "reduction": 0.1956521739130435,
+          "extra_correction_to_85": 36421
+        },
+        "unavoidable_missing_with_any_single_mask": 5577,
+        "unavoidable_background_with_any_single_mask": 18663
+      },
+      {
+        "image": "IMG_3951.JPG",
+        "object_id": "9c78eae2142d3195be0b4ba5b02b059a",
+        "guide": "trace",
+        "truth_sha256": "6f1015fdafc21a1aec25d61c6ec777d2c3f47e0ea202e4d831219923a2bd60dc",
+        "gesture_sha256": "57caf40c1d81643d77185cf83383ed608178a7f0a747551fd570936dbb4e5815",
+        "before": {
+          "missing": 29936,
+          "false_added": 19824
+        },
+        "candidates": {
+          "weak-native:weak_single": {
+            "missing": 18357,
+            "false_added": 23367,
+            "reduction": 0.1614951768488746
+          },
+          "weak-native:native_tiles": {
+            "missing": 20118,
+            "false_added": 22778,
+            "reduction": 0.13794212218649518
+          },
+          "weak-native:native_agreement": {
+            "missing": 19165,
+            "false_added": 23179,
+            "reduction": 0.1490353697749196
+          },
+          "weak-native:native_add_only": {
+            "missing": 18151,
+            "false_added": 23739,
+            "reduction": 0.15815916398713825
+          },
+          "weak-native:native_guarded": {
+            "missing": 20118,
+            "false_added": 22778,
+            "reduction": 0.13794212218649518
+          },
+          "weak-native:native_plus_narrow": {
+            "missing": 19129,
+            "false_added": 26583,
+            "reduction": 0.08135048231511254
+          },
+          "weak-native:native_plus_narrow_guarded": {
+            "missing": 19129,
+            "false_added": 26583,
+            "reduction": 0.08135048231511254
+          },
+          "multi:official": {
+            "missing": 21486,
+            "false_added": 24195,
+            "reduction": 0.08197347266881029
+          },
+          "multi:selected": {
+            "missing": 20942,
+            "false_added": 27074,
+            "reduction": 0.03504823151125402
+          },
+          "multi:median_vote": {
+            "missing": 20812,
+            "false_added": 26340,
+            "reduction": 0.052411575562700964
+          },
+          "multi:official_0": {
+            "missing": 21486,
+            "false_added": 24195,
+            "reduction": 0.08197347266881029
+          },
+          "multi:multimask_0": {
+            "missing": 24336,
+            "false_added": 22649,
+            "reduction": 0.055767684887459805
+          },
+          "multi:multimask_1": {
+            "missing": 17120,
+            "false_added": 45135,
+            "reduction": -0.25110530546623794
+          },
+          "multi:multimask_2": {
+            "missing": 20942,
+            "false_added": 27074,
+            "reduction": 0.03504823151125402
+          },
+          "multi:weak_mask_0": {
+            "missing": 29052,
+            "false_added": 16955,
+            "reduction": 0.07542202572347267
+          },
+          "multi:weak_mask_1": {
+            "missing": 14430,
+            "false_added": 300942,
+            "reduction": -5.337861736334405
+          },
+          "multi:weak_mask_2": {
+            "missing": 18525,
+            "false_added": 30841,
+            "reduction": 0.007918006430868168
+          },
+          "multi:foreground_only_0": {
+            "missing": 28603,
+            "false_added": 14338,
+            "reduction": 0.1370377813504823
+          },
+          "multi:foreground_only_1": {
+            "missing": 5425,
+            "false_added": 1063394,
+            "reduction": -20.47948151125402
+          },
+          "multi:foreground_only_2": {
+            "missing": 16127,
+            "false_added": 38042,
+            "reduction": -0.08860530546623795
+          },
+          "photometry:all_additions": {
+            "missing": 29936,
+            "false_added": 19824,
+            "reduction": 0.0
+          },
+          "learned:learned_guarded": {
+            "missing": 29082,
+            "false_added": 30134,
+            "reduction": -0.190032154340836
+          },
+          "edits:both_conservative": {
+            "missing": 9103,
+            "false_added": 54875,
+            "reduction": -0.2857315112540193
+          },
+          "adapter:official_tiled": {
+            "missing": 31493,
+            "false_added": 16725,
+            "reduction": 0.030988745980707395
+          },
+          "adapter:adapted_guarded": {
+            "missing": 27478,
+            "false_added": 17582,
+            "reduction": 0.09445337620578778
+          }
+        },
+        "bounds": {
+          "multi:pixel_ceiling": {
+            "missing": 5205,
+            "false_added": 11443,
+            "reduction": 0.6654340836012862
+          },
+          "photometry:whole_component_ceiling": {
+            "missing": 29936,
+            "false_added": 19824,
+            "reduction": 0.0
+          },
+          "photometry:pixel_ceiling": {
+            "missing": 29936,
+            "false_added": 19824,
+            "reduction": 0.0
+          }
+        },
+        "selected_by_truth": {
+          "model": "weak-native:weak_single",
+          "missing": 18357,
+          "false_added": 23367,
+          "reduction": 0.1614951768488746,
+          "extra_correction_to_85": 34260
+        },
+        "unavoidable_missing_with_any_single_mask": 5425,
+        "unavoidable_background_with_any_single_mask": 14338
+      },
+      {
+        "image": "IMG_8022.jpg",
+        "object_id": "92e6940b2bf0391bae67cc2c1aa75e01",
+        "guide": "paint",
+        "truth_sha256": "c6284843d2f11f0aafa9e2707487d1d7df0fea31ae2c3cb66932c826c7c8eedc",
+        "gesture_sha256": "4d3447d701c208367d3ddc1dc50a763582c0bda802012b87bd6640ab26eb56de",
+        "before": {
+          "missing": 330412,
+          "false_added": 70890
+        },
+        "candidates": {
+          "weak-native:weak_single": {
+            "missing": 479400,
+            "false_added": 5600,
+            "reduction": -0.20856611728822683
+          },
+          "weak-native:native_tiles": {
+            "missing": 500973,
+            "false_added": 4302,
+            "reduction": -0.25908916476867794
+          },
+          "weak-native:native_agreement": {
+            "missing": 491356,
+            "false_added": 4200,
+            "reduction": -0.23487049653378253
+          },
+          "weak-native:native_add_only": {
+            "missing": 470646,
+            "false_added": 6356,
+            "reduction": -0.1886359898530284
+          },
+          "weak-native:native_guarded": {
+            "missing": 426812,
+            "false_added": 5049,
+            "reduction": -0.07614963294476479
+          },
+          "weak-native:native_plus_narrow": {
+            "missing": 403232,
+            "false_added": 8532,
+            "reduction": -0.026070141688802947
+          },
+          "weak-native:native_plus_narrow_guarded": {
+            "missing": 403232,
+            "false_added": 8532,
+            "reduction": -0.026070141688802947
+          },
+          "multi:official": {
+            "missing": 495883,
+            "false_added": 5783,
+            "reduction": -0.25009593772271255
+          },
+          "multi:selected": {
+            "missing": 408254,
+            "false_added": 7985,
+            "reduction": -0.03722134452357576
+          },
+          "multi:median_vote": {
+            "missing": 470640,
+            "false_added": 6453,
+            "reduction": -0.1888627517430763
+          },
+          "multi:official_0": {
+            "missing": 495883,
+            "false_added": 5783,
+            "reduction": -0.25009593772271255
+          },
+          "multi:multimask_0": {
+            "missing": 517563,
+            "false_added": 5448,
+            "reduction": -0.3032853063279027
+          },
+          "multi:multimask_1": {
+            "missing": 408254,
+            "false_added": 7985,
+            "reduction": -0.03722134452357576
+          },
+          "multi:multimask_2": {
+            "missing": 460353,
+            "false_added": 7253,
+            "reduction": -0.16522220173335792
+          },
+          "multi:weak_mask_0": {
+            "missing": 555276,
+            "false_added": 4754,
+            "reduction": -0.39553254157716633
+          },
+          "multi:weak_mask_1": {
+            "missing": 428934,
+            "false_added": 6301,
+            "reduction": -0.08455726609884825
+          },
+          "multi:weak_mask_2": {
+            "missing": 453019,
+            "false_added": 6651,
+            "reduction": -0.14544657141006026
+          },
+          "multi:foreground_only_0": {
+            "missing": 505920,
+            "false_added": 5735,
+            "reduction": -0.2749874159610468
+          },
+          "multi:foreground_only_1": {
+            "missing": 275427,
+            "false_added": 4009098,
+            "reduction": -9.676560296235753
+          },
+          "multi:foreground_only_2": {
+            "missing": 448531,
+            "false_added": 7316,
+            "reduction": -0.13592008013914708
+          },
+          "photometry:all_additions": {
+            "missing": 330412,
+            "false_added": 70890,
+            "reduction": 0.0
+          },
+          "learned:learned_guarded": {
+            "missing": 500564,
+            "false_added": 3981,
+            "reduction": -0.25727008587049155
+          },
+          "edits:both_conservative": {
+            "missing": 248819,
+            "false_added": 42921,
+            "reduction": 0.27301633183986124
+          },
+          "adapter:official_tiled": {
+            "missing": 505585,
+            "false_added": 5027,
+            "reduction": -0.2723883758366517
+          },
+          "adapter:adapted_guarded": {
+            "missing": 377173,
+            "false_added": 8496,
+            "reduction": 0.03895569919910691
+          }
+        },
+        "bounds": {
+          "multi:pixel_ceiling": {
+            "missing": 196772,
+            "false_added": 4004,
+            "reduction": 0.49968851388729685
+          },
+          "photometry:whole_component_ceiling": {
+            "missing": 330412,
+            "false_added": 70890,
+            "reduction": 0.0
+          },
+          "photometry:pixel_ceiling": {
+            "missing": 330412,
+            "false_added": 70890,
+            "reduction": 0.0
+          }
+        },
+        "selected_by_truth": {
+          "model": "edits:both_conservative",
+          "missing": 248819,
+          "false_added": 42921,
+          "reduction": 0.27301633183986124,
+          "extra_correction_to_85": 231545
+        },
+        "unavoidable_missing_with_any_single_mask": 248819,
+        "unavoidable_background_with_any_single_mask": 3981
+      },
+      {
+        "image": "IMG_8022.jpg",
+        "object_id": "92e6940b2bf0391bae67cc2c1aa75e01",
+        "guide": "trace",
+        "truth_sha256": "c6284843d2f11f0aafa9e2707487d1d7df0fea31ae2c3cb66932c826c7c8eedc",
+        "gesture_sha256": "70bfd68caf1f483a340cbc4ff93661b156c0b883b5e50825dbf3e3e3eb82e838",
+        "before": {
+          "missing": 276532,
+          "false_added": 120603
+        },
+        "candidates": {
+          "weak-native:weak_single": {
+            "missing": 462143,
+            "false_added": 7575,
+            "reduction": -0.18276656552557694
+          },
+          "weak-native:native_tiles": {
+            "missing": 487685,
+            "false_added": 5118,
+            "reduction": -0.2408954133984665
+          },
+          "weak-native:native_agreement": {
+            "missing": 476453,
+            "false_added": 5083,
+            "reduction": -0.2125247082226447
+          },
+          "weak-native:native_add_only": {
+            "missing": 453325,
+            "false_added": 8338,
+            "reduction": -0.16248379014692738
+          },
+          "weak-native:native_guarded": {
+            "missing": 425189,
+            "false_added": 17433,
+            "reduction": -0.1145378775479371
+          },
+          "weak-native:native_plus_narrow": {
+            "missing": 399766,
+            "false_added": 20869,
+            "reduction": -0.05917383257582434
+          },
+          "weak-native:native_plus_narrow_guarded": {
+            "missing": 399766,
+            "false_added": 20869,
+            "reduction": -0.05917383257582434
+          },
+          "multi:official": {
+            "missing": 465296,
+            "false_added": 8576,
+            "reduction": -0.1932264846966397
+          },
+          "multi:selected": {
+            "missing": 465296,
+            "false_added": 8576,
+            "reduction": -0.1932264846966397
+          },
+          "multi:median_vote": {
+            "missing": 445015,
+            "false_added": 8947,
+            "reduction": -0.1430923993100583
+          },
+          "multi:official_0": {
+            "missing": 465296,
+            "false_added": 8576,
+            "reduction": -0.1932264846966397
+          },
+          "multi:multimask_0": {
+            "missing": 494795,
+            "false_added": 7461,
+            "reduction": -0.2646984023065205
+          },
+          "multi:multimask_1": {
+            "missing": 367161,
+            "false_added": 13979,
+            "reduction": 0.04027597668299193
+          },
+          "multi:multimask_2": {
+            "missing": 423105,
+            "false_added": 9800,
+            "reduction": -0.09007012728669092
+          },
+          "multi:weak_mask_0": {
+            "missing": 497839,
+            "false_added": 7767,
+            "reduction": -0.2731338209928614
+          },
+          "multi:weak_mask_1": {
+            "missing": 381532,
+            "false_added": 9079,
+            "reduction": 0.01642766313722034
+          },
+          "multi:weak_mask_2": {
+            "missing": 433472,
+            "false_added": 8541,
+            "reduction": -0.11300439397182319
+          },
+          "multi:foreground_only_0": {
+            "missing": 471062,
+            "false_added": 9875,
+            "reduction": -0.21101640500081836
+          },
+          "multi:foreground_only_1": {
+            "missing": 252684,
+            "false_added": 4438684,
+            "reduction": -10.813030833343825
+          },
+          "multi:foreground_only_2": {
+            "missing": 429425,
+            "false_added": 9557,
+            "reduction": -0.10537222858725623
+          },
+          "photometry:all_additions": {
+            "missing": 276532,
+            "false_added": 120603,
+            "reduction": 0.0
+          },
+          "learned:learned_guarded": {
+            "missing": 472878,
+            "false_added": 6570,
+            "reduction": -0.20726705024739697
+          },
+          "edits:both_conservative": {
+            "missing": 227474,
+            "false_added": 43405,
+            "reduction": 0.317917081093331
+          },
+          "adapter:official_tiled": {
+            "missing": 496466,
+            "false_added": 6732,
+            "reduction": -0.26707039168041097
+          },
+          "adapter:adapted_guarded": {
+            "missing": 365320,
+            "false_added": 22286,
+            "reduction": 0.02399435960063958
+          }
+        },
+        "bounds": {
+          "multi:pixel_ceiling": {
+            "missing": 135738,
+            "false_added": 6269,
+            "reduction": 0.6424213428682941
+          },
+          "photometry:whole_component_ceiling": {
+            "missing": 276532,
+            "false_added": 120603,
+            "reduction": 0.0
+          },
+          "photometry:pixel_ceiling": {
+            "missing": 276532,
+            "false_added": 120603,
+            "reduction": 0.0
+          }
+        },
+        "selected_by_truth": {
+          "model": "edits:both_conservative",
+          "missing": 227474,
+          "false_added": 43405,
+          "reduction": 0.317917081093331,
+          "extra_correction_to_85": 211309
+        },
+        "unavoidable_missing_with_any_single_mask": 227474,
+        "unavoidable_background_with_any_single_mask": 5083
+      },
+      {
+        "image": "IMG_8109.jpg",
+        "object_id": "a871939740eabf5d63167890f9e8aca9",
+        "guide": "paint",
+        "truth_sha256": "5ba5234bb211fb3213d49ec58968726ed1cae59df86b6cec98e61a9f54f81f27",
+        "gesture_sha256": "9f1a2970575726d0433257b86e8e477174e5ae79d55bb60d64ba8a7d40bb026b",
+        "before": {
+          "missing": 32020,
+          "false_added": 493770
+        },
+        "candidates": {
+          "weak-native:weak_single": {
+            "missing": 2564,
+            "false_added": 578634,
+            "reduction": -0.10538047509461952
+          },
+          "weak-native:native_tiles": {
+            "missing": 3551,
+            "false_added": 565584,
+            "reduction": -0.08243785541756214
+          },
+          "weak-native:native_agreement": {
+            "missing": 2881,
+            "false_added": 571634,
+            "reduction": -0.09267007740732992
+          },
+          "weak-native:native_add_only": {
+            "missing": 2462,
+            "false_added": 580396,
+            "reduction": -0.10853762909146238
+          },
+          "weak-native:native_guarded": {
+            "missing": 3551,
+            "false_added": 565584,
+            "reduction": -0.08243785541756214
+          },
+          "weak-native:native_plus_narrow": {
+            "missing": 3426,
+            "false_added": 566618,
+            "reduction": -0.08416668251583331
+          },
+          "weak-native:native_plus_narrow_guarded": {
+            "missing": 3426,
+            "false_added": 566618,
+            "reduction": -0.08416668251583331
+          },
+          "multi:official": {
+            "missing": 5268,
+            "false_added": 562681,
+            "reduction": -0.0801822020198178
+          },
+          "multi:selected": {
+            "missing": 3135,
+            "false_added": 568617,
+            "reduction": -0.08741512771258488
+          },
+          "multi:median_vote": {
+            "missing": 3519,
+            "false_added": 571408,
+            "reduction": -0.09345366020654634
+          },
+          "multi:official_0": {
+            "missing": 5268,
+            "false_added": 562681,
+            "reduction": -0.0801822020198178
+          },
+          "multi:multimask_0": {
+            "missing": 5027,
+            "false_added": 547346,
+            "reduction": -0.05055820764944179
+          },
+          "multi:multimask_1": {
+            "missing": 4085,
+            "false_added": 588792,
+            "reduction": -0.12759276517240722
+          },
+          "multi:multimask_2": {
+            "missing": 3135,
+            "false_added": 568617,
+            "reduction": -0.08741512771258488
+          },
+          "multi:weak_mask_0": {
+            "missing": 3710,
+            "false_added": 556280,
+            "reduction": -0.06504497993495502
+          },
+          "multi:weak_mask_1": {
+            "missing": 605,
+            "false_added": 653389,
+            "reduction": -0.24383118735616882
+          },
+          "multi:weak_mask_2": {
+            "missing": 1663,
+            "false_added": 589031,
+            "reduction": -0.12344091747655908
+          },
+          "multi:foreground_only_0": {
+            "missing": 4070,
+            "false_added": 554541,
+            "reduction": -0.06242225983757774
+          },
+          "multi:foreground_only_1": {
+            "missing": 616,
+            "false_added": 15110321,
+            "reduction": -27.73949105156051
+          },
+          "multi:foreground_only_2": {
+            "missing": 1897,
+            "false_added": 596523,
+            "reduction": -0.138134996861865
+          },
+          "photometry:all_additions": {
+            "missing": 32020,
+            "false_added": 493770,
+            "reduction": 0.0
+          },
+          "learned:learned_guarded": {
+            "missing": 3323,
+            "false_added": 583131,
+            "reduction": -0.11537686148462314
+          },
+          "edits:both_conservative": {
+            "missing": 1132,
+            "false_added": 668223,
+            "reduction": -0.27304627322695374
+          },
+          "adapter:official_tiled": {
+            "missing": 18815,
+            "false_added": 521029,
+            "reduction": -0.026729302573270698
+          },
+          "adapter:adapted_guarded": {
+            "missing": 16597,
+            "false_added": 543059,
+            "reduction": -0.06440974533559025
+          }
+        },
+        "bounds": {
+          "multi:pixel_ceiling": {
+            "missing": 0,
+            "false_added": 429498,
+            "reduction": 0.18313775461686224
+          },
+          "photometry:whole_component_ceiling": {
+            "missing": 32020,
+            "false_added": 493770,
+            "reduction": 0.0
+          },
+          "photometry:pixel_ceiling": {
+            "missing": 32020,
+            "false_added": 493770,
+            "reduction": 0.0
+          }
+        },
+        "selected_by_truth": {
+          "model": "guide",
+          "missing": 32020,
+          "false_added": 493770,
+          "reduction": 0.0,
+          "extra_correction_to_85": 446922
+        },
+        "unavoidable_missing_with_any_single_mask": 605,
+        "unavoidable_background_with_any_single_mask": 493770
+      },
+      {
+        "image": "IMG_8109.jpg",
+        "object_id": "a871939740eabf5d63167890f9e8aca9",
+        "guide": "trace",
+        "truth_sha256": "5ba5234bb211fb3213d49ec58968726ed1cae59df86b6cec98e61a9f54f81f27",
+        "gesture_sha256": "9cad059d338fe2e1dd65ab0af78fb69a786a6855bcf967b5a10cb8942643a892",
+        "before": {
+          "missing": 4972,
+          "false_added": 612833
+        },
+        "candidates": {
+          "weak-native:weak_single": {
+            "missing": 2267,
+            "false_added": 596987,
+            "reduction": 0.03002727397803514
+          },
+          "weak-native:native_tiles": {
+            "missing": 3043,
+            "false_added": 582591,
+            "reduction": 0.052073065125727375
+          },
+          "weak-native:native_agreement": {
+            "missing": 2544,
+            "false_added": 589081,
+            "reduction": 0.042375830561423106
+          },
+          "weak-native:native_add_only": {
+            "missing": 2163,
+            "false_added": 598751,
+            "reduction": 0.027340342017303194
+          },
+          "weak-native:native_guarded": {
+            "missing": 3043,
+            "false_added": 582591,
+            "reduction": 0.052073065125727375
+          },
+          "weak-native:native_plus_narrow": {
+            "missing": 2841,
+            "false_added": 585917,
+            "reduction": 0.04701645341167521
+          },
+          "weak-native:native_plus_narrow_guarded": {
+            "missing": 2841,
+            "false_added": 585917,
+            "reduction": 0.04701645341167521
+          },
+          "multi:official": {
+            "missing": 4073,
+            "false_added": 586244,
+            "reduction": 0.04449300345578298
+          },
+          "multi:selected": {
+            "missing": 2562,
+            "false_added": 593745,
+            "reduction": 0.03479738752518999
+          },
+          "multi:median_vote": {
+            "missing": 2828,
+            "false_added": 595806,
+            "reduction": 0.03103082687903141
+          },
+          "multi:official_0": {
+            "missing": 4073,
+            "false_added": 586244,
+            "reduction": 0.04449300345578298
+          },
+          "multi:multimask_0": {
+            "missing": 4040,
+            "false_added": 571430,
+            "reduction": 0.06852485816722105
+          },
+          "multi:multimask_1": {
+            "missing": 3180,
+            "false_added": 623523,
+            "reduction": -0.014402602763007746
+          },
+          "multi:multimask_2": {
+            "missing": 2562,
+            "false_added": 593745,
+            "reduction": 0.03479738752518999
+          },
+          "multi:weak_mask_0": {
+            "missing": 2844,
+            "false_added": 580425,
+            "reduction": 0.05590113385291475
+          },
+          "multi:weak_mask_1": {
+            "missing": 375,
+            "false_added": 666618,
+            "reduction": -0.0796173549906524
+          },
+          "multi:weak_mask_2": {
+            "missing": 1439,
+            "false_added": 603204,
+            "reduction": 0.02130445690792402
+          },
+          "multi:foreground_only_0": {
+            "missing": 3074,
+            "false_added": 580653,
+            "reduction": 0.05515979961314654
+          },
+          "multi:foreground_only_1": {
+            "missing": 1464,
+            "false_added": 15639087,
+            "reduction": -24.316323111661447
+          },
+          "multi:foreground_only_2": {
+            "missing": 1625,
+            "false_added": 609804,
+            "reduction": 0.010320408543148729
+          },
+          "photometry:all_additions": {
+            "missing": 4972,
+            "false_added": 612833,
+            "reduction": 0.0
+          },
+          "learned:learned_guarded": {
+            "missing": 3057,
+            "false_added": 590217,
+            "reduction": 0.03970670357151528
+          },
+          "edits:both_conservative": {
+            "missing": 1162,
+            "false_added": 689664,
+            "reduction": -0.11819425223169124
+          },
+          "adapter:official_tiled": {
+            "missing": 15503,
+            "false_added": 553801,
+            "reduction": 0.07850535363100007
+          },
+          "adapter:adapted_guarded": {
+            "missing": 14850,
+            "false_added": 574797,
+            "reduction": 0.045577488042343454
+          }
+        },
+        "bounds": {
+          "multi:pixel_ceiling": {
+            "missing": 0,
+            "false_added": 532729,
+            "reduction": 0.13770688162122352
+          },
+          "photometry:whole_component_ceiling": {
+            "missing": 4972,
+            "false_added": 612833,
+            "reduction": 0.0
+          },
+          "photometry:pixel_ceiling": {
+            "missing": 4972,
+            "false_added": 612833,
+            "reduction": 0.0
+          }
+        },
+        "selected_by_truth": {
+          "model": "adapter:official_tiled",
+          "missing": 15503,
+          "false_added": 553801,
+          "reduction": 0.07850535363100007,
+          "extra_correction_to_85": 476634
+        },
+        "unavoidable_missing_with_any_single_mask": 375,
+        "unavoidable_background_with_any_single_mask": 553801
+      },
+      {
+        "image": "IMG_8429_DxO.jpg",
+        "object_id": "820a8f3860b5887f2da09f8974617e9b",
+        "guide": "paint",
+        "truth_sha256": "2dc64b1e8c662730b943020007741451bb16da23ef3141804bd6211335e2f62b",
+        "gesture_sha256": "ced80c6ca0625b8a2a7bd9ca6c2215cff886e35780a65df7a5590ac13abead1f",
+        "before": {
+          "missing": 37237,
+          "false_added": 13224
+        },
+        "candidates": {
+          "weak-native:weak_single": {
+            "missing": 42028,
+            "false_added": 7207,
+            "reduction": 0.024295990963318206
+          },
+          "weak-native:native_tiles": {
+            "missing": 42216,
+            "false_added": 6639,
+            "reduction": 0.03182655912486871
+          },
+          "weak-native:native_agreement": {
+            "missing": 42419,
+            "false_added": 6677,
+            "reduction": 0.02705059352767484
+          },
+          "weak-native:native_add_only": {
+            "missing": 39604,
+            "false_added": 7672,
+            "reduction": 0.06311805156457462
+          },
+          "weak-native:native_guarded": {
+            "missing": 42216,
+            "false_added": 6639,
+            "reduction": 0.03182655912486871
+          },
+          "weak-native:native_plus_narrow": {
+            "missing": 35526,
+            "false_added": 10619,
+            "reduction": 0.0855314004875052
+          },
+          "weak-native:native_plus_narrow_guarded": {
+            "missing": 35526,
+            "false_added": 10619,
+            "reduction": 0.0855314004875052
+          },
+          "multi:official": {
+            "missing": 46260,
+            "false_added": 4910,
+            "reduction": -0.014050454806682388
+          },
+          "multi:selected": {
+            "missing": 46260,
+            "false_added": 4910,
+            "reduction": -0.014050454806682388
+          },
+          "multi:median_vote": {
+            "missing": 45286,
+            "false_added": 5401,
+            "reduction": -0.004478706327658984
+          },
+          "multi:official_0": {
+            "missing": 46260,
+            "false_added": 4910,
+            "reduction": -0.014050454806682388
+          },
+          "multi:multimask_0": {
+            "missing": 46743,
+            "false_added": 4843,
+            "reduction": -0.022294445215116625
+          },
+          "multi:multimask_1": {
+            "missing": 42798,
+            "false_added": 6553,
+            "reduction": 0.021997185945581737
+          },
+          "multi:multimask_2": {
+            "missing": 43959,
+            "false_added": 5762,
+            "reduction": 0.014664790630387824
+          },
+          "multi:weak_mask_0": {
+            "missing": 49438,
+            "false_added": 3875,
+            "reduction": -0.0565188957809001
+          },
+          "multi:weak_mask_1": {
+            "missing": 22424,
+            "false_added": 12656,
+            "reduction": 0.3048096549810745
+          },
+          "multi:weak_mask_2": {
+            "missing": 43103,
+            "false_added": 5949,
+            "reduction": 0.027922554051643844
+          },
+          "multi:foreground_only_0": {
+            "missing": 52849,
+            "false_added": 3138,
+            "reduction": -0.10951031489665286
+          },
+          "multi:foreground_only_1": {
+            "missing": 18897,
+            "false_added": 14633,
+            "reduction": 0.3355264461663463
+          },
+          "multi:foreground_only_2": {
+            "missing": 43238,
+            "false_added": 5845,
+            "reduction": 0.027308218227938406
+          },
+          "photometry:all_additions": {
+            "missing": 37237,
+            "false_added": 13224,
+            "reduction": 0.0
+          },
+          "learned:learned_guarded": {
+            "missing": 43446,
+            "false_added": 4662,
+            "reduction": 0.04663007074770615
+          },
+          "edits:both_conservative": {
+            "missing": 18766,
+            "false_added": 15553,
+            "reduction": 0.3198906085888112
+          },
+          "adapter:official_tiled": {
+            "missing": 45347,
+            "false_added": 5360,
+            "reduction": -0.004875052020372169
+          },
+          "adapter:adapted_guarded": {
+            "missing": 42283,
+            "false_added": 6101,
+            "reduction": 0.041160500188264205
+          }
+        },
+        "bounds": {
+          "multi:pixel_ceiling": {
+            "missing": 11915,
+            "false_added": 2466,
+            "reduction": 0.7150076296545848
+          },
+          "photometry:whole_component_ceiling": {
+            "missing": 37237,
+            "false_added": 13224,
+            "reduction": 0.0
+          },
+          "photometry:pixel_ceiling": {
+            "missing": 37237,
+            "false_added": 13224,
+            "reduction": 0.0
+          }
+        },
+        "selected_by_truth": {
+          "model": "multi:foreground_only_1",
+          "missing": 18897,
+          "false_added": 14633,
+          "reduction": 0.3355264461663463,
+          "extra_correction_to_85": 25961
+        },
+        "unavoidable_missing_with_any_single_mask": 18766,
+        "unavoidable_background_with_any_single_mask": 3138
+      },
+      {
+        "image": "IMG_8429_DxO.jpg",
+        "object_id": "820a8f3860b5887f2da09f8974617e9b",
+        "guide": "trace",
+        "truth_sha256": "2dc64b1e8c662730b943020007741451bb16da23ef3141804bd6211335e2f62b",
+        "gesture_sha256": "eb1922f77f46a8e020f1efae26f003d215d758072666434501a5484693ee4a92",
+        "before": {
+          "missing": 38814,
+          "false_added": 7879
+        },
+        "candidates": {
+          "weak-native:weak_single": {
+            "missing": 42224,
+            "false_added": 6663,
+            "reduction": -0.04698777118625918
+          },
+          "weak-native:native_tiles": {
+            "missing": 42129,
+            "false_added": 5968,
+            "reduction": -0.030068746921380077
+          },
+          "weak-native:native_agreement": {
+            "missing": 42316,
+            "false_added": 6023,
+            "reduction": -0.0352515366329
+          },
+          "weak-native:native_add_only": {
+            "missing": 39768,
+            "false_added": 7090,
+            "reduction": -0.003533720257854496
+          },
+          "weak-native:native_guarded": {
+            "missing": 42129,
+            "false_added": 5968,
+            "reduction": -0.030068746921380077
+          },
+          "weak-native:native_plus_narrow": {
+            "missing": 35275,
+            "false_added": 9920,
+            "reduction": 0.03208189664403658
+          },
+          "weak-native:native_plus_narrow_guarded": {
+            "missing": 35275,
+            "false_added": 9920,
+            "reduction": 0.03208189664403658
+          },
+          "multi:official": {
+            "missing": 46782,
+            "false_added": 3237,
+            "reduction": -0.07123123380378216
+          },
+          "multi:selected": {
+            "missing": 46782,
+            "false_added": 3237,
+            "reduction": -0.07123123380378216
+          },
+          "multi:median_vote": {
+            "missing": 45649,
+            "false_added": 3631,
+            "reduction": -0.05540445034587625
+          },
+          "multi:official_0": {
+            "missing": 46782,
+            "false_added": 3237,
+            "reduction": -0.07123123380378216
+          },
+          "multi:multimask_0": {
+            "missing": 47025,
+            "false_added": 3271,
+            "reduction": -0.07716360053969545
+          },
+          "multi:multimask_1": {
+            "missing": 43721,
+            "false_added": 4388,
+            "reduction": -0.03032574475831495
+          },
+          "multi:multimask_2": {
+            "missing": 44452,
+            "false_added": 3762,
+            "reduction": -0.03257447583149509
+          },
+          "multi:weak_mask_0": {
+            "missing": 49690,
+            "false_added": 3108,
+            "reduction": -0.13074764954061638
+          },
+          "multi:weak_mask_1": {
+            "missing": 23401,
+            "false_added": 12699,
+            "reduction": 0.22686484055425868
+          },
+          "multi:weak_mask_2": {
+            "missing": 43491,
+            "false_added": 4714,
+            "reduction": -0.03238172745379393
+          },
+          "multi:foreground_only_0": {
+            "missing": 53156,
+            "false_added": 2875,
+            "reduction": -0.19998715010815327
+          },
+          "multi:foreground_only_1": {
+            "missing": 19242,
+            "false_added": 14723,
+            "reduction": 0.27258903904225473
+          },
+          "multi:foreground_only_2": {
+            "missing": 43503,
+            "false_added": 4799,
+            "reduction": -0.03445912663568415
+          },
+          "photometry:all_additions": {
+            "missing": 38814,
+            "false_added": 7879,
+            "reduction": 0.0
+          },
+          "learned:learned_guarded": {
+            "missing": 47299,
+            "false_added": 3509,
+            "reduction": -0.08812884158225001
+          },
+          "edits:both_conservative": {
+            "missing": 20166,
+            "false_added": 15293,
+            "reduction": 0.2405928083438631
+          },
+          "adapter:official_tiled": {
+            "missing": 46016,
+            "false_added": 3607,
+            "reduction": -0.06275030518493135
+          },
+          "adapter:adapted_guarded": {
+            "missing": 43580,
+            "false_added": 4211,
+            "reduction": -0.02351530207954083
+          }
+        },
+        "bounds": {
+          "multi:pixel_ceiling": {
+            "missing": 14745,
+            "false_added": 2669,
+            "reduction": 0.6270533056346775
+          },
+          "photometry:whole_component_ceiling": {
+            "missing": 38814,
+            "false_added": 7879,
+            "reduction": 0.0
+          },
+          "photometry:pixel_ceiling": {
+            "missing": 38814,
+            "false_added": 7879,
+            "reduction": 0.0
+          }
+        },
+        "selected_by_truth": {
+          "model": "multi:foreground_only_1",
+          "missing": 19242,
+          "false_added": 14723,
+          "reduction": 0.27258903904225473,
+          "extra_correction_to_85": 26962
+        },
+        "unavoidable_missing_with_any_single_mask": 19242,
+        "unavoidable_background_with_any_single_mask": 2875
+      }
+    ],
+    "current": [
+      {
+        "image": "IMG_8658.jpg",
+        "object_id": "8dfed64e452462e93d03daeb30dc4288",
+        "guide": "paint",
+        "truth_sha256": "907c21296f097207489f1da4e36b85526a374b0c5ec9cad754ee49afc3677ebc",
+        "gesture_sha256": "c3878a56cc93dded8cc3c81a891835e223b1099e5209a2bc47f90b86ccccc4d1",
+        "before": {
+          "missing": 60504,
+          "false_added": 89286
+        },
+        "candidates": {
+          "weak-native:weak_single": {
+            "missing": 28485,
+            "false_added": 25686,
+            "reduction": 0.6383536951732426
+          },
+          "weak-native:native_tiles": {
+            "missing": 26566,
+            "false_added": 21839,
+            "reduction": 0.6768475866212698
+          },
+          "weak-native:native_agreement": {
+            "missing": 26814,
+            "false_added": 22252,
+            "reduction": 0.6724347419720943
+          },
+          "weak-native:native_add_only": {
+            "missing": 23719,
+            "false_added": 29376,
+            "reduction": 0.645537085252687
+          },
+          "weak-native:native_guarded": {
+            "missing": 26566,
+            "false_added": 21839,
+            "reduction": 0.6768475866212698
+          },
+          "weak-native:native_plus_narrow": {
+            "missing": 17587,
+            "false_added": 50013,
+            "reduction": 0.5487015154549703
+          },
+          "weak-native:native_plus_narrow_guarded": {
+            "missing": 17587,
+            "false_added": 50013,
+            "reduction": 0.5487015154549703
+          },
+          "multi:official": {
+            "missing": 27651,
+            "false_added": 21992,
+            "reduction": 0.6685826824220575
+          },
+          "multi:selected": {
+            "missing": 27651,
+            "false_added": 21992,
+            "reduction": 0.6685826824220575
+          },
+          "multi:median_vote": {
+            "missing": 27547,
+            "false_added": 23296,
+            "reduction": 0.6605714667200747
+          },
+          "multi:official_0": {
+            "missing": 27651,
+            "false_added": 21992,
+            "reduction": 0.6685826824220575
+          },
+          "multi:multimask_0": {
+            "missing": 80386,
+            "false_added": 11302,
+            "reduction": 0.38788971226383606
+          },
+          "multi:multimask_1": {
+            "missing": 30723,
+            "false_added": 27326,
+            "reduction": 0.6124641164296682
+          },
+          "multi:multimask_2": {
+            "missing": 18790,
+            "false_added": 30095,
+            "reduction": 0.6736431003404767
+          },
+          "multi:weak_mask_0": {
+            "missing": 749730,
+            "false_added": 6876,
+            "reduction": -4.05111155617865
+          },
+          "multi:weak_mask_1": {
+            "missing": 27602,
+            "false_added": 1782000,
+            "reduction": -11.080926630616196
+          },
+          "multi:weak_mask_2": {
+            "missing": 29203,
+            "false_added": 29007,
+            "reduction": 0.6113892783229855
+          },
+          "multi:foreground_only_0": {
+            "missing": 910061,
+            "false_added": 10819,
+            "reduction": -5.1478069297015825
+          },
+          "multi:foreground_only_1": {
+            "missing": 11756,
+            "false_added": 1907235,
+            "reduction": -11.81120902596969
+          },
+          "multi:foreground_only_2": {
+            "missing": 28672,
+            "false_added": 32554,
+            "reduction": 0.5912544228586688
+          },
+          "photometry:all_additions": {
+            "missing": 60504,
+            "false_added": 89286,
+            "reduction": 0.0
+          },
+          "learned:learned_guarded": {
+            "missing": 564015,
+            "false_added": 8680,
+            "reduction": -2.8233193137058548
+          },
+          "edits:both_conservative": {
+            "missing": 7159,
+            "false_added": 125788,
+            "reduction": 0.11244408839041324
+          },
+          "adapter:official_tiled": {
+            "missing": 31309,
+            "false_added": 20606,
+            "reduction": 0.6534147806929702
+          },
+          "adapter:official_dual": {
+            "missing": 29470,
+            "false_added": 22347,
+            "reduction": 0.6540690299752987
+          },
+          "adapter:adapted_tiled": {
+            "missing": 31422,
+            "false_added": 21000,
+            "reduction": 0.6500300420588825
+          },
+          "adapter:adapted_dual": {
+            "missing": 28480,
+            "false_added": 22732,
+            "reduction": 0.658108017891715
+          },
+          "adapter:adapted_guarded": {
+            "missing": 28480,
+            "false_added": 22732,
+            "reduction": 0.658108017891715
+          },
+          "cascade:global": {
+            "missing": 14205,
+            "false_added": 77013,
+            "reduction": 0.3910274384137793
+          },
+          "cascade:global_local": {
+            "missing": 14974,
+            "false_added": 71375,
+            "reduction": 0.4235329461245744
+          }
+        },
+        "bounds": {
+          "multi:pixel_ceiling": {
+            "missing": 4897,
+            "false_added": 4643,
+            "reduction": 0.936310835169237
+          },
+          "photometry:whole_component_ceiling": {
+            "missing": 60504,
+            "false_added": 89286,
+            "reduction": 0.0
+          },
+          "photometry:pixel_ceiling": {
+            "missing": 60504,
+            "false_added": 89286,
+            "reduction": 0.0
+          },
+          "joint:joint_ceiling": {
+            "missing": 5767,
+            "false_added": 434,
+            "reduction": 0.958602042860004
+          }
+        },
+        "selected_by_truth": {
+          "model": "weak-native:native_guarded",
+          "missing": 26566,
+          "false_added": 21839,
+          "reduction": 0.6768475866212698,
+          "extra_correction_to_85": 25937
+        },
+        "unavoidable_missing_with_any_single_mask": 7159,
+        "unavoidable_background_with_any_single_mask": 6876
+      },
+      {
+        "image": "IMG_8658.jpg",
+        "object_id": "8dfed64e452462e93d03daeb30dc4288",
+        "guide": "trace",
+        "truth_sha256": "907c21296f097207489f1da4e36b85526a374b0c5ec9cad754ee49afc3677ebc",
+        "gesture_sha256": "e2e1017e9f2ca87324d3038fe962fa173de3b862ede6a81ddcc8dea343aa425c",
+        "before": {
+          "missing": 38848,
+          "false_added": 108136
+        },
+        "candidates": {
+          "weak-native:weak_single": {
+            "missing": 26231,
+            "false_added": 28223,
+            "reduction": 0.6295243019648397
+          },
+          "weak-native:native_tiles": {
+            "missing": 24688,
+            "false_added": 25898,
+            "reduction": 0.655840091438524
+          },
+          "weak-native:native_agreement": {
+            "missing": 24756,
+            "false_added": 25970,
+            "reduction": 0.6548876068143471
+          },
+          "weak-native:native_add_only": {
+            "missing": 22016,
+            "false_added": 32636,
+            "reduction": 0.6281772165677897
+          },
+          "weak-native:native_guarded": {
+            "missing": 24688,
+            "false_added": 25898,
+            "reduction": 0.655840091438524
+          },
+          "weak-native:native_plus_narrow": {
+            "missing": 16710,
+            "false_added": 54384,
+            "reduction": 0.516314700919828
+          },
+          "weak-native:native_plus_narrow_guarded": {
+            "missing": 16710,
+            "false_added": 54384,
+            "reduction": 0.516314700919828
+          },
+          "multi:official": {
+            "missing": 23013,
+            "false_added": 27753,
+            "reduction": 0.6546154683502966
+          },
+          "multi:selected": {
+            "missing": 23013,
+            "false_added": 27753,
+            "reduction": 0.6546154683502966
+          },
+          "multi:median_vote": {
+            "missing": 23396,
+            "false_added": 28796,
+            "reduction": 0.644913732106896
+          },
+          "multi:official_0": {
+            "missing": 23013,
+            "false_added": 27753,
+            "reduction": 0.6546154683502966
+          },
+          "multi:multimask_0": {
+            "missing": 34333,
+            "false_added": 17647,
+            "reduction": 0.6463560659663636
+          },
+          "multi:multimask_1": {
+            "missing": 23380,
+            "false_added": 32222,
+            "reduction": 0.6217139280465901
+          },
+          "multi:multimask_2": {
+            "missing": 17005,
+            "false_added": 36601,
+            "reduction": 0.6352936374027105
+          },
+          "multi:weak_mask_0": {
+            "missing": 960427,
+            "false_added": 6431,
+            "reduction": -5.577981276873674
+          },
+          "multi:weak_mask_1": {
+            "missing": 33035,
+            "false_added": 1806449,
+            "reduction": -11.514858760137157
+          },
+          "multi:weak_mask_2": {
+            "missing": 27171,
+            "false_added": 32397,
+            "reduction": 0.5947313993359822
+          },
+          "multi:foreground_only_0": {
+            "missing": 1160273,
+            "false_added": 10469,
+            "reduction": -6.9650982419855225
+          },
+          "multi:foreground_only_1": {
+            "missing": 10497,
+            "false_added": 1903366,
+            "reduction": -12.020893430577479
+          },
+          "multi:foreground_only_2": {
+            "missing": 26824,
+            "false_added": 35860,
+            "reduction": 0.5735318129864475
+          },
+          "photometry:all_additions": {
+            "missing": 38848,
+            "false_added": 108136,
+            "reduction": 0.0
+          },
+          "learned:learned_guarded": {
+            "missing": 840936,
+            "false_added": 7555,
+            "reduction": -4.7726759375170085
+          },
+          "edits:both_conservative": {
+            "missing": 7183,
+            "false_added": 140094,
+            "reduction": -0.001993414249169978
+          },
+          "adapter:official_tiled": {
+            "missing": 20121,
+            "false_added": 23615,
+            "reduction": 0.7024438034071736
+          },
+          "adapter:official_dual": {
+            "missing": 18374,
+            "false_added": 27065,
+            "reduction": 0.6908575083002232
+          },
+          "adapter:adapted_tiled": {
+            "missing": 22047,
+            "false_added": 22328,
+            "reduction": 0.6980963914439667
+          },
+          "adapter:adapted_dual": {
+            "missing": 19045,
+            "false_added": 26444,
+            "reduction": 0.69051733522016
+          },
+          "adapter:adapted_guarded": {
+            "missing": 19045,
+            "false_added": 26444,
+            "reduction": 0.69051733522016
+          },
+          "cascade:global": {
+            "missing": 17204,
+            "false_added": 75278,
+            "reduction": 0.3708022641920209
+          },
+          "cascade:global_local": {
+            "missing": 17396,
+            "false_added": 66160,
+            "reduction": 0.43152996244489195
+          }
+        },
+        "bounds": {
+          "multi:pixel_ceiling": {
+            "missing": 5595,
+            "false_added": 2639,
+            "reduction": 0.9439802971752027
+          },
+          "photometry:whole_component_ceiling": {
+            "missing": 38848,
+            "false_added": 108136,
+            "reduction": 0.0
+          },
+          "photometry:pixel_ceiling": {
+            "missing": 38848,
+            "false_added": 108136,
+            "reduction": 0.0
+          },
+          "joint:joint_ceiling": {
+            "missing": 6658,
+            "false_added": 538,
+            "reduction": 0.9510422903173135
+          }
+        },
+        "selected_by_truth": {
+          "model": "adapter:official_tiled",
+          "missing": 20121,
+          "false_added": 23615,
+          "reduction": 0.7024438034071736,
+          "extra_correction_to_85": 21689
+        },
+        "unavoidable_missing_with_any_single_mask": 7183,
+        "unavoidable_background_with_any_single_mask": 6431
+      },
+      {
+        "image": "6V1A9946.jpg",
+        "object_id": "449e3df23e8d25b2084680a11b5ee87b",
+        "guide": "paint",
+        "truth_sha256": "33624abadc3cbfbcc4276a6c20ce0075c4643d1706bf3baab7afedaac1c893eb",
+        "gesture_sha256": "dd9304c25baf6ee2030a2e6b398bb907028bcba18b54d9bb5f60c429c7514264",
+        "before": {
+          "missing": 110303,
+          "false_added": 75761
+        },
+        "candidates": {
+          "weak-native:weak_single": {
+            "missing": 192602,
+            "false_added": 2662,
+            "reduction": -0.04944535213689913
+          },
+          "weak-native:native_tiles": {
+            "missing": 174125,
+            "false_added": 1092,
+            "reduction": 0.05829714506836357
+          },
+          "weak-native:native_agreement": {
+            "missing": 183728,
+            "false_added": 1734,
+            "reduction": 0.0032354458680883998
+          },
+          "weak-native:native_add_only": {
+            "missing": 170807,
+            "false_added": 2980,
+            "reduction": 0.0659826726287729
+          },
+          "weak-native:native_guarded": {
+            "missing": 174125,
+            "false_added": 1092,
+            "reduction": 0.05829714506836357
+          },
+          "weak-native:native_plus_narrow": {
+            "missing": 148905,
+            "false_added": 10433,
+            "reduction": 0.14363874795769196
+          },
+          "weak-native:native_plus_narrow_guarded": {
+            "missing": 148905,
+            "false_added": 10433,
+            "reduction": 0.14363874795769196
+          },
+          "multi:official": {
+            "missing": 180347,
+            "false_added": 1804,
+            "reduction": 0.021030398142574597
+          },
+          "multi:selected": {
+            "missing": 144016,
+            "false_added": 3056,
+            "reduction": 0.20956230114369248
+          },
+          "multi:median_vote": {
+            "missing": 170631,
+            "false_added": 1911,
+            "reduction": 0.07267391865164674
+          },
+          "multi:official_0": {
+            "missing": 180347,
+            "false_added": 1804,
+            "reduction": 0.021030398142574597
+          },
+          "multi:multimask_0": {
+            "missing": 194954,
+            "false_added": 690,
+            "reduction": -0.051487660159944965
+          },
+          "multi:multimask_1": {
+            "missing": 160562,
+            "false_added": 2490,
+            "reduction": 0.1236778742798177
+          },
+          "multi:multimask_2": {
+            "missing": 144016,
+            "false_added": 3056,
+            "reduction": 0.20956230114369248
+          },
+          "multi:weak_mask_0": {
+            "missing": 224180,
+            "false_added": 647,
+            "reduction": -0.2083315418350675
+          },
+          "multi:weak_mask_1": {
+            "missing": 126164,
+            "false_added": 308252,
+            "reduction": -1.3347665319459971
+          },
+          "multi:weak_mask_2": {
+            "missing": 181116,
+            "false_added": 2539,
+            "reduction": 0.012947157967151087
+          },
+          "multi:foreground_only_0": {
+            "missing": 202820,
+            "false_added": 1030,
+            "reduction": -0.09559076446814
+          },
+          "multi:foreground_only_1": {
+            "missing": 100722,
+            "false_added": 238382,
+            "reduction": -0.822512683807722
+          },
+          "multi:foreground_only_2": {
+            "missing": 161912,
+            "false_added": 4055,
+            "reduction": 0.10801122194513715
+          },
+          "photometry:all_additions": {
+            "missing": 110303,
+            "false_added": 75761,
+            "reduction": 0.0
+          },
+          "learned:learned_guarded": {
+            "missing": 235080,
+            "false_added": 1036,
+            "reduction": -0.26900421360392124
+          },
+          "edits:both_conservative": {
+            "missing": 57814,
+            "false_added": 78404,
+            "reduction": 0.2678970676756385
+          },
+          "adapter:official_tiled": {
+            "missing": 112373,
+            "false_added": 1512,
+            "reduction": 0.38792565998796114
+          },
+          "adapter:official_dual": {
+            "missing": 103914,
+            "false_added": 3222,
+            "reduction": 0.42419812537621465
+          },
+          "adapter:adapted_tiled": {
+            "missing": 113839,
+            "false_added": 1512,
+            "reduction": 0.3800466506148422
+          },
+          "adapter:adapted_dual": {
+            "missing": 104949,
+            "false_added": 3257,
+            "reduction": 0.41844741594290136
+          },
+          "adapter:adapted_guarded": {
+            "missing": 104949,
+            "false_added": 3257,
+            "reduction": 0.41844741594290136
+          },
+          "cascade:global": {
+            "missing": 43052,
+            "false_added": 84908,
+            "reduction": 0.31227964571330297
+          },
+          "cascade:global_local": {
+            "missing": 43678,
+            "false_added": 70710,
+            "reduction": 0.38522228910482414
+          }
+        },
+        "bounds": {
+          "multi:pixel_ceiling": {
+            "missing": 59504,
+            "false_added": 401,
+            "reduction": 0.6780408891564192
+          },
+          "photometry:whole_component_ceiling": {
+            "missing": 110303,
+            "false_added": 75761,
+            "reduction": 0.0
+          },
+          "photometry:pixel_ceiling": {
+            "missing": 110303,
+            "false_added": 75761,
+            "reduction": 0.0
+          },
+          "joint:joint_ceiling": {
+            "missing": 31387,
+            "false_added": 152,
+            "reduction": 0.8304938085819933
+          }
+        },
+        "selected_by_truth": {
+          "model": "adapter:official_dual",
+          "missing": 103914,
+          "false_added": 3222,
+          "reduction": 0.42419812537621465,
+          "extra_correction_to_85": 79227
+        },
+        "unavoidable_missing_with_any_single_mask": 43052,
+        "unavoidable_background_with_any_single_mask": 647
+      },
+      {
+        "image": "6V1A9946.jpg",
+        "object_id": "449e3df23e8d25b2084680a11b5ee87b",
+        "guide": "trace",
+        "truth_sha256": "33624abadc3cbfbcc4276a6c20ce0075c4643d1706bf3baab7afedaac1c893eb",
+        "gesture_sha256": "652777c71f4c79bbdaac12f9080e6d77254e2841bc995c6620fda3377a3698ae",
+        "before": {
+          "missing": 64775,
+          "false_added": 67835
+        },
+        "candidates": {
+          "weak-native:weak_single": {
+            "missing": 188891,
+            "false_added": 3333,
+            "reduction": -0.4495437749792625
+          },
+          "weak-native:native_tiles": {
+            "missing": 171032,
+            "false_added": 1142,
+            "reduction": -0.29834854083402457
+          },
+          "weak-native:native_agreement": {
+            "missing": 179963,
+            "false_added": 2113,
+            "reduction": -0.3730186260463012
+          },
+          "weak-native:native_add_only": {
+            "missing": 167413,
+            "false_added": 3584,
+            "reduction": -0.28947289043058594
+          },
+          "weak-native:native_guarded": {
+            "missing": 171032,
+            "false_added": 1142,
+            "reduction": -0.29834854083402457
+          },
+          "weak-native:native_plus_narrow": {
+            "missing": 146661,
+            "false_added": 10809,
+            "reduction": -0.18746700852122766
+          },
+          "weak-native:native_plus_narrow_guarded": {
+            "missing": 146661,
+            "false_added": 10809,
+            "reduction": -0.18746700852122766
+          },
+          "multi:official": {
+            "missing": 176350,
+            "false_added": 1666,
+            "reduction": -0.3424025337455697
+          },
+          "multi:selected": {
+            "missing": 140689,
+            "false_added": 3608,
+            "reduction": -0.08813060855139129
+          },
+          "multi:median_vote": {
+            "missing": 167908,
+            "false_added": 1919,
+            "reduction": -0.28065002639318304
+          },
+          "multi:official_0": {
+            "missing": 176350,
+            "false_added": 1666,
+            "reduction": -0.3424025337455697
+          },
+          "multi:multimask_0": {
+            "missing": 191312,
+            "false_added": 629,
+            "reduction": -0.4474096976095317
+          },
+          "multi:multimask_1": {
+            "missing": 157030,
+            "false_added": 3037,
+            "reduction": -0.20705075032048864
+          },
+          "multi:multimask_2": {
+            "missing": 140689,
+            "false_added": 3608,
+            "reduction": -0.08813060855139129
+          },
+          "multi:weak_mask_0": {
+            "missing": 219067,
+            "false_added": 863,
+            "reduction": -0.6584722117487369
+          },
+          "multi:weak_mask_1": {
+            "missing": 124300,
+            "false_added": 327796,
+            "reduction": -2.4092149913279544
+          },
+          "multi:weak_mask_2": {
+            "missing": 177705,
+            "false_added": 3017,
+            "reduction": -0.3628082346731016
+          },
+          "multi:foreground_only_0": {
+            "missing": 199783,
+            "false_added": 1318,
+            "reduction": -0.5164844280220194
+          },
+          "multi:foreground_only_1": {
+            "missing": 98061,
+            "false_added": 220154,
+            "reduction": -1.3996304954377499
+          },
+          "multi:foreground_only_2": {
+            "missing": 160735,
+            "false_added": 4439,
+            "reduction": -0.24556217479828069
+          },
+          "photometry:all_additions": {
+            "missing": 64775,
+            "false_added": 67835,
+            "reduction": 0.0
+          },
+          "learned:learned_guarded": {
+            "missing": 235501,
+            "false_added": 945,
+            "reduction": -0.7830178719553578
+          },
+          "edits:both_conservative": {
+            "missing": 55420,
+            "false_added": 78000,
+            "reduction": -0.006108136641278938
+          },
+          "adapter:official_tiled": {
+            "missing": 99945,
+            "false_added": 1481,
+            "reduction": 0.23515571977980546
+          },
+          "adapter:official_dual": {
+            "missing": 91079,
+            "false_added": 2277,
+            "reduction": 0.2960108589095845
+          },
+          "adapter:adapted_tiled": {
+            "missing": 102887,
+            "false_added": 1581,
+            "reduction": 0.21221627328255788
+          },
+          "adapter:adapted_dual": {
+            "missing": 92499,
+            "false_added": 2316,
+            "reduction": 0.28500867204584873
+          },
+          "adapter:adapted_guarded": {
+            "missing": 92499,
+            "false_added": 2316,
+            "reduction": 0.28500867204584873
+          },
+          "cascade:global": {
+            "missing": 37272,
+            "false_added": 91910,
+            "reduction": 0.02585023753864716
+          },
+          "cascade:global_local": {
+            "missing": 35234,
+            "false_added": 71799,
+            "reduction": 0.19287384058517457
+          }
+        },
+        "bounds": {
+          "multi:pixel_ceiling": {
+            "missing": 41839,
+            "false_added": 383,
+            "reduction": 0.6816077218912601
+          },
+          "photometry:whole_component_ceiling": {
+            "missing": 64775,
+            "false_added": 67835,
+            "reduction": 0.0
+          },
+          "photometry:pixel_ceiling": {
+            "missing": 64775,
+            "false_added": 67835,
+            "reduction": 0.0
+          },
+          "joint:joint_ceiling": {
+            "missing": 26165,
+            "false_added": 419,
+            "reduction": 0.799532463615112
+          }
+        },
+        "selected_by_truth": {
+          "model": "adapter:official_dual",
+          "missing": 91079,
+          "false_added": 2277,
+          "reduction": 0.2960108589095845,
+          "extra_correction_to_85": 73465
+        },
+        "unavoidable_missing_with_any_single_mask": 35234,
+        "unavoidable_background_with_any_single_mask": 629
+      },
+      {
+        "image": "IMG_8773.jpg",
+        "object_id": "9b9027c7c73b0b5dc1972408d36ef0a3",
+        "guide": "paint",
+        "truth_sha256": "71363292161bacd3f79c424949f658e73fd10395f821a02b3e77d32d4f87584b",
+        "gesture_sha256": "99a1b545ea800ac1c8005089093bb905c478552f17b7f2dbb7da81efb5a6508a",
+        "before": {
+          "missing": 35470,
+          "false_added": 145745
+        },
+        "candidates": {
+          "weak-native:weak_single": {
+            "missing": 28111,
+            "false_added": 33856,
+            "reduction": 0.6580470711585685
+          },
+          "weak-native:native_tiles": {
+            "missing": 27780,
+            "false_added": 16114,
+            "reduction": 0.7577794332698728
+          },
+          "weak-native:native_agreement": {
+            "missing": 27666,
+            "false_added": 22566,
+            "reduction": 0.7228044036089728
+          },
+          "weak-native:native_add_only": {
+            "missing": 24945,
+            "false_added": 34388,
+            "reduction": 0.6725822917528902
+          },
+          "weak-native:native_guarded": {
+            "missing": 27780,
+            "false_added": 16114,
+            "reduction": 0.7577794332698728
+          },
+          "weak-native:native_plus_narrow": {
+            "missing": 23148,
+            "false_added": 36872,
+            "reduction": 0.6687912148552824
+          },
+          "weak-native:native_plus_narrow_guarded": {
+            "missing": 23148,
+            "false_added": 36872,
+            "reduction": 0.6687912148552824
+          },
+          "multi:official": {
+            "missing": 22136,
+            "false_added": 33578,
+            "reduction": 0.6925530447258781
+          },
+          "multi:selected": {
+            "missing": 22136,
+            "false_added": 33578,
+            "reduction": 0.6925530447258781
+          },
+          "multi:median_vote": {
+            "missing": 25185,
+            "false_added": 34157,
+            "reduction": 0.6725326269900395
+          },
+          "multi:official_0": {
+            "missing": 22136,
+            "false_added": 33578,
+            "reduction": 0.6925530447258781
+          },
+          "multi:multimask_0": {
+            "missing": 36391,
+            "false_added": 21962,
+            "reduction": 0.6779902325966394
+          },
+          "multi:multimask_1": {
+            "missing": 25013,
+            "false_added": 44540,
+            "reduction": 0.6161851943823635
+          },
+          "multi:multimask_2": {
+            "missing": 17787,
+            "false_added": 35950,
+            "reduction": 0.7034627376320944
+          },
+          "multi:weak_mask_0": {
+            "missing": 303737,
+            "false_added": 15375,
+            "reduction": -0.7609579780923212
+          },
+          "multi:weak_mask_1": {
+            "missing": 18852,
+            "false_added": 77592,
+            "reduction": 0.46779240129128385
+          },
+          "multi:weak_mask_2": {
+            "missing": 31877,
+            "false_added": 31952,
+            "reduction": 0.6477719835554452
+          },
+          "multi:foreground_only_0": {
+            "missing": 227029,
+            "false_added": 22321,
+            "reduction": -0.37598984631515053
+          },
+          "multi:foreground_only_1": {
+            "missing": 40103,
+            "false_added": 9826117,
+            "reduction": -53.444830725933286
+          },
+          "multi:foreground_only_2": {
+            "missing": 32145,
+            "false_added": 39064,
+            "reduction": 0.6070468780178241
+          },
+          "photometry:all_additions": {
+            "missing": 35470,
+            "false_added": 145745,
+            "reduction": 0.0
+          },
+          "learned:learned_guarded": {
+            "missing": 215768,
+            "false_added": 16006,
+            "reduction": -0.27900008277460475
+          },
+          "edits:both_conservative": {
+            "missing": 8690,
+            "false_added": 199178,
+            "reduction": -0.1470794360290263
+          },
+          "adapter:official_tiled": {
+            "missing": 17616,
+            "false_added": 16514,
+            "reduction": 0.8116601826559612
+          },
+          "adapter:official_dual": {
+            "missing": 16812,
+            "false_added": 19566,
+            "reduction": 0.7992550285572386
+          },
+          "adapter:adapted_tiled": {
+            "missing": 13540,
+            "false_added": 18526,
+            "reduction": 0.8230499682697349
+          },
+          "adapter:adapted_dual": {
+            "missing": 12821,
+            "false_added": 21526,
+            "reduction": 0.8104627100405596
+          },
+          "adapter:adapted_guarded": {
+            "missing": 12821,
+            "false_added": 21526,
+            "reduction": 0.8104627100405596
+          },
+          "cascade:global": {
+            "missing": 34307,
+            "false_added": 30698,
+            "reduction": 0.6412824545429462
+          },
+          "cascade:global_local": {
+            "missing": 38607,
+            "false_added": 29752,
+            "reduction": 0.622774052920564
+          }
+        },
+        "bounds": {
+          "multi:pixel_ceiling": {
+            "missing": 5933,
+            "false_added": 13486,
+            "reduction": 0.8928399966890158
+          },
+          "photometry:whole_component_ceiling": {
+            "missing": 35470,
+            "false_added": 145745,
+            "reduction": 0.0
+          },
+          "photometry:pixel_ceiling": {
+            "missing": 35470,
+            "false_added": 145745,
+            "reduction": 0.0
+          },
+          "joint:joint_ceiling": {
+            "missing": 17552,
+            "false_added": 745,
+            "reduction": 0.8990315371244102
+          }
+        },
+        "selected_by_truth": {
+          "model": "adapter:adapted_tiled",
+          "missing": 13540,
+          "false_added": 18526,
+          "reduction": 0.8230499682697349,
+          "extra_correction_to_85": 4884
+        },
+        "unavoidable_missing_with_any_single_mask": 8690,
+        "unavoidable_background_with_any_single_mask": 15375
+      },
+      {
+        "image": "IMG_8773.jpg",
+        "object_id": "9b9027c7c73b0b5dc1972408d36ef0a3",
+        "guide": "trace",
+        "truth_sha256": "71363292161bacd3f79c424949f658e73fd10395f821a02b3e77d32d4f87584b",
+        "gesture_sha256": "db29889fb037f8100252f2f17cee72307d79fbb6f3e818e76d7384dd35a5173d",
+        "before": {
+          "missing": 30281,
+          "false_added": 82380
+        },
+        "candidates": {
+          "weak-native:weak_single": {
+            "missing": 21902,
+            "false_added": 32932,
+            "reduction": 0.5132832124692662
+          },
+          "weak-native:native_tiles": {
+            "missing": 20404,
+            "false_added": 17136,
+            "reduction": 0.6667879745430983
+          },
+          "weak-native:native_agreement": {
+            "missing": 20807,
+            "false_added": 23042,
+            "reduction": 0.6107881165620757
+          },
+          "weak-native:native_add_only": {
+            "missing": 18386,
+            "false_added": 33569,
+            "reduction": 0.538837752194637
+          },
+          "weak-native:native_guarded": {
+            "missing": 20404,
+            "false_added": 17136,
+            "reduction": 0.6667879745430983
+          },
+          "weak-native:native_plus_narrow": {
+            "missing": 15593,
+            "false_added": 39230,
+            "reduction": 0.5133808505161502
+          },
+          "weak-native:native_plus_narrow_guarded": {
+            "missing": 15593,
+            "false_added": 39230,
+            "reduction": 0.5133808505161502
+          },
+          "multi:official": {
+            "missing": 17500,
+            "false_added": 30657,
+            "reduction": 0.5725495069278632
+          },
+          "multi:selected": {
+            "missing": 14319,
+            "false_added": 34232,
+            "reduction": 0.5690522896121994
+          },
+          "multi:median_vote": {
+            "missing": 20188,
+            "false_added": 32099,
+            "reduction": 0.5358908584159559
+          },
+          "multi:official_0": {
+            "missing": 17500,
+            "false_added": 30657,
+            "reduction": 0.5725495069278632
+          },
+          "multi:multimask_0": {
+            "missing": 25892,
+            "false_added": 20967,
+            "reduction": 0.584070796460177
+          },
+          "multi:multimask_1": {
+            "missing": 21035,
+            "false_added": 38807,
+            "reduction": 0.46883127257879836
+          },
+          "multi:multimask_2": {
+            "missing": 14319,
+            "false_added": 34232,
+            "reduction": 0.5690522896121994
+          },
+          "multi:weak_mask_0": {
+            "missing": 224703,
+            "false_added": 17484,
+            "reduction": -1.1496968782453556
+          },
+          "multi:weak_mask_1": {
+            "missing": 17084,
+            "false_added": 76356,
+            "reduction": 0.17060917265069545
+          },
+          "multi:weak_mask_2": {
+            "missing": 26011,
+            "false_added": 32504,
+            "reduction": 0.48060997150744267
+          },
+          "multi:foreground_only_0": {
+            "missing": 168132,
+            "false_added": 21654,
+            "reduction": -0.6845758514481498
+          },
+          "multi:foreground_only_1": {
+            "missing": 30436,
+            "false_added": 9870233,
+            "reduction": -86.88018036410115
+          },
+          "multi:foreground_only_2": {
+            "missing": 26263,
+            "false_added": 38328,
+            "reduction": 0.42667826488314503
+          },
+          "photometry:all_additions": {
+            "missing": 30281,
+            "false_added": 82380,
+            "reduction": 0.0
+          },
+          "learned:learned_guarded": {
+            "missing": 160534,
+            "false_added": 17368,
+            "reduction": -0.5790912560690923
+          },
+          "edits:both_conservative": {
+            "missing": 6339,
+            "false_added": 192355,
+            "reduction": -0.7636449170520411
+          },
+          "adapter:official_tiled": {
+            "missing": 12302,
+            "false_added": 18595,
+            "reduction": 0.725752478674963
+          },
+          "adapter:official_dual": {
+            "missing": 11521,
+            "false_added": 19699,
+            "reduction": 0.722885470571005
+          },
+          "adapter:adapted_tiled": {
+            "missing": 11913,
+            "false_added": 18831,
+            "reduction": 0.7271105351452588
+          },
+          "adapter:adapted_dual": {
+            "missing": 11164,
+            "false_added": 19903,
+            "reduction": 0.7242435270413009
+          },
+          "adapter:adapted_guarded": {
+            "missing": 11164,
+            "false_added": 19903,
+            "reduction": 0.7242435270413009
+          },
+          "cascade:global": {
+            "missing": 15582,
+            "false_added": 40602,
+            "reduction": 0.5013003612607735
+          },
+          "cascade:global_local": {
+            "missing": 17249,
+            "false_added": 39779,
+            "reduction": 0.49380886020894543
+          }
+        },
+        "bounds": {
+          "multi:pixel_ceiling": {
+            "missing": 3986,
+            "false_added": 15028,
+            "reduction": 0.8312281978679401
+          },
+          "photometry:whole_component_ceiling": {
+            "missing": 30281,
+            "false_added": 82380,
+            "reduction": 0.0
+          },
+          "photometry:pixel_ceiling": {
+            "missing": 30281,
+            "false_added": 82380,
+            "reduction": 0.0
+          },
+          "joint:joint_ceiling": {
+            "missing": 5326,
+            "false_added": 1281,
+            "reduction": 0.9413550385670285
+          }
+        },
+        "selected_by_truth": {
+          "model": "adapter:adapted_tiled",
+          "missing": 11913,
+          "false_added": 18831,
+          "reduction": 0.7271105351452588,
+          "extra_correction_to_85": 13845
+        },
+        "unavoidable_missing_with_any_single_mask": 6339,
+        "unavoidable_background_with_any_single_mask": 17136
+      },
+      {
+        "image": "IMG_6794.jpg",
+        "object_id": "ff576210bac1ea2d9380c38e9fdc3dfa",
+        "guide": "paint",
+        "truth_sha256": "ac99d4deeac3f729894d4890f99f271886cf3354696a3af9a55d7300378f8e3f",
+        "gesture_sha256": "3d254c0bc664909eeb80182213160ceba8b1cf2e0e502414a892f837e6eac896",
+        "before": {
+          "missing": 424,
+          "false_added": 14556
+        },
+        "candidates": {
+          "weak-native:weak_single": {
+            "missing": 49,
+            "false_added": 4874,
+            "reduction": 0.6713618157543391
+          },
+          "weak-native:native_tiles": {
+            "missing": 29,
+            "false_added": 2523,
+            "reduction": 0.8296395193591455
+          },
+          "weak-native:native_agreement": {
+            "missing": 23,
+            "false_added": 3855,
+            "reduction": 0.7411214953271028
+          },
+          "weak-native:native_add_only": {
+            "missing": 15,
+            "false_added": 4965,
+            "reduction": 0.6675567423230975
+          },
+          "weak-native:native_guarded": {
+            "missing": 29,
+            "false_added": 2523,
+            "reduction": 0.8296395193591455
+          },
+          "weak-native:native_plus_narrow": {
+            "missing": 0,
+            "false_added": 4030,
+            "reduction": 0.7309746328437917
+          },
+          "weak-native:native_plus_narrow_guarded": {
+            "missing": 0,
+            "false_added": 4030,
+            "reduction": 0.7309746328437917
+          },
+          "multi:official": {
+            "missing": 196,
+            "false_added": 3556,
+            "reduction": 0.7495327102803738
+          },
+          "multi:selected": {
+            "missing": 127,
+            "false_added": 3631,
+            "reduction": 0.74913217623498
+          },
+          "multi:median_vote": {
+            "missing": 46,
+            "false_added": 4122,
+            "reduction": 0.721762349799733
+          },
+          "multi:official_0": {
+            "missing": 196,
+            "false_added": 3556,
+            "reduction": 0.7495327102803738
+          },
+          "multi:multimask_0": {
+            "missing": 78,
+            "false_added": 3735,
+            "reduction": 0.7454606141522029
+          },
+          "multi:multimask_1": {
+            "missing": 0,
+            "false_added": 11586,
+            "reduction": 0.22656875834445928
+          },
+          "multi:multimask_2": {
+            "missing": 127,
+            "false_added": 3631,
+            "reduction": 0.74913217623498
+          },
+          "multi:weak_mask_0": {
+            "missing": 191,
+            "false_added": 3601,
+            "reduction": 0.7468624833110814
+          },
+          "multi:weak_mask_1": {
+            "missing": 551,
+            "false_added": 567488,
+            "reduction": -36.919826435246996
+          },
+          "multi:weak_mask_2": {
+            "missing": 45,
+            "false_added": 4471,
+            "reduction": 0.6985313751668892
+          },
+          "multi:foreground_only_0": {
+            "missing": 512,
+            "false_added": 2860,
+            "reduction": 0.7748998664886515
+          },
+          "multi:foreground_only_1": {
+            "missing": 306,
+            "false_added": 9650277,
+            "reduction": -643.2311748998665
+          },
+          "multi:foreground_only_2": {
+            "missing": 23,
+            "false_added": 4542,
+            "reduction": 0.695260347129506
+          },
+          "photometry:all_additions": {
+            "missing": 424,
+            "false_added": 14556,
+            "reduction": 0.0
+          },
+          "learned:learned_guarded": {
+            "missing": 4513,
+            "false_added": 1288,
+            "reduction": 0.6127503337783712
+          },
+          "edits:both_conservative": {
+            "missing": 105,
+            "false_added": 26238,
+            "reduction": -0.7585447263017356
+          },
+          "adapter:official_tiled": {
+            "missing": 15,
+            "false_added": 2481,
+            "reduction": 0.8333778371161549
+          },
+          "adapter:official_dual": {
+            "missing": 6,
+            "false_added": 3063,
+            "reduction": 0.7951268357810414
+          },
+          "adapter:adapted_tiled": {
+            "missing": 14,
+            "false_added": 2468,
+            "reduction": 0.8343124165554072
+          },
+          "adapter:adapted_dual": {
+            "missing": 5,
+            "false_added": 3065,
+            "reduction": 0.7950600801068091
+          },
+          "adapter:adapted_guarded": {
+            "missing": 5,
+            "false_added": 3065,
+            "reduction": 0.7950600801068091
+          },
+          "cascade:global": {
+            "missing": 0,
+            "false_added": 3964,
+            "reduction": 0.7353805073431242
+          },
+          "cascade:global_local": {
+            "missing": 0,
+            "false_added": 4018,
+            "reduction": 0.7317757009345794
+          }
+        },
+        "bounds": {
+          "multi:pixel_ceiling": {
+            "missing": 0,
+            "false_added": 2533,
+            "reduction": 0.8309078771695594
+          },
+          "photometry:whole_component_ceiling": {
+            "missing": 424,
+            "false_added": 14556,
+            "reduction": 0.0
+          },
+          "photometry:pixel_ceiling": {
+            "missing": 424,
+            "false_added": 14556,
+            "reduction": 0.0
+          },
+          "joint:joint_ceiling": {
+            "missing": 0,
+            "false_added": 1861,
+            "reduction": 0.8757676902536715
+          }
+        },
+        "selected_by_truth": {
+          "model": "adapter:adapted_tiled",
+          "missing": 14,
+          "false_added": 2468,
+          "reduction": 0.8343124165554072,
+          "extra_correction_to_85": 235
+        },
+        "unavoidable_missing_with_any_single_mask": 0,
+        "unavoidable_background_with_any_single_mask": 1288
+      },
+      {
+        "image": "IMG_6794.jpg",
+        "object_id": "ff576210bac1ea2d9380c38e9fdc3dfa",
+        "guide": "trace",
+        "truth_sha256": "ac99d4deeac3f729894d4890f99f271886cf3354696a3af9a55d7300378f8e3f",
+        "gesture_sha256": "466504aee5fb2a1a1aea5a0e7fc7e713fb4b7a94679b17ab5479a06df41de5b6",
+        "before": {
+          "missing": 2379,
+          "false_added": 14664
+        },
+        "candidates": {
+          "weak-native:weak_single": {
+            "missing": 96,
+            "false_added": 4952,
+            "reduction": 0.7038080150208297
+          },
+          "weak-native:native_tiles": {
+            "missing": 45,
+            "false_added": 2590,
+            "reduction": 0.8453910696473625
+          },
+          "weak-native:native_agreement": {
+            "missing": 55,
+            "false_added": 3805,
+            "reduction": 0.7735140526902541
+          },
+          "weak-native:native_add_only": {
+            "missing": 29,
+            "false_added": 5035,
+            "reduction": 0.702869213166696
+          },
+          "weak-native:native_guarded": {
+            "missing": 45,
+            "false_added": 2590,
+            "reduction": 0.8453910696473625
+          },
+          "weak-native:native_plus_narrow": {
+            "missing": 0,
+            "false_added": 4067,
+            "reduction": 0.7613683037023998
+          },
+          "weak-native:native_plus_narrow_guarded": {
+            "missing": 0,
+            "false_added": 4067,
+            "reduction": 0.7613683037023998
+          },
+          "multi:official": {
+            "missing": 258,
+            "false_added": 3524,
+            "reduction": 0.7780907117291557
+          },
+          "multi:selected": {
+            "missing": 170,
+            "false_added": 3639,
+            "reduction": 0.7765064836003052
+          },
+          "multi:median_vote": {
+            "missing": 106,
+            "false_added": 4027,
+            "reduction": 0.7574957460540984
+          },
+          "multi:official_0": {
+            "missing": 258,
+            "false_added": 3524,
+            "reduction": 0.7780907117291557
+          },
+          "multi:multimask_0": {
+            "missing": 142,
+            "false_added": 3717,
+            "reduction": 0.7735727278061374
+          },
+          "multi:multimask_1": {
+            "missing": 44,
+            "false_added": 12153,
+            "reduction": 0.28433961157073284
+          },
+          "multi:multimask_2": {
+            "missing": 170,
+            "false_added": 3639,
+            "reduction": 0.7765064836003052
+          },
+          "multi:weak_mask_0": {
+            "missing": 296,
+            "false_added": 3615,
+            "reduction": 0.770521621780203
+          },
+          "multi:weak_mask_1": {
+            "missing": 353,
+            "false_added": 360601,
+            "reduction": -20.179017778560112
+          },
+          "multi:weak_mask_2": {
+            "missing": 83,
+            "false_added": 4573,
+            "reduction": 0.7268086604471043
+          },
+          "multi:foreground_only_0": {
+            "missing": 645,
+            "false_added": 2801,
+            "reduction": 0.7978055506659626
+          },
+          "multi:foreground_only_1": {
+            "missing": 121,
+            "false_added": 9642015,
+            "reduction": -564.7534471630581
+          },
+          "multi:foreground_only_2": {
+            "missing": 38,
+            "false_added": 4498,
+            "reduction": 0.7338496743531069
+          },
+          "photometry:all_additions": {
+            "missing": 2379,
+            "false_added": 14664,
+            "reduction": 0.0
+          },
+          "learned:learned_guarded": {
+            "missing": 4489,
+            "false_added": 1421,
+            "reduction": 0.6532300651293786
+          },
+          "edits:both_conservative": {
+            "missing": 0,
+            "false_added": 26056,
+            "reduction": -0.5288388194566684
+          },
+          "adapter:official_tiled": {
+            "missing": 46,
+            "false_added": 2720,
+            "reduction": 0.8377046294666431
+          },
+          "adapter:official_dual": {
+            "missing": 32,
+            "false_added": 3801,
+            "reduction": 0.7750982808191046
+          },
+          "adapter:adapted_tiled": {
+            "missing": 34,
+            "false_added": 2713,
+            "reduction": 0.8388194566684269
+          },
+          "adapter:adapted_dual": {
+            "missing": 20,
+            "false_added": 3808,
+            "reduction": 0.7753916563985214
+          },
+          "adapter:adapted_guarded": {
+            "missing": 20,
+            "false_added": 3808,
+            "reduction": 0.7753916563985214
+          },
+          "cascade:global": {
+            "missing": 0,
+            "false_added": 4103,
+            "reduction": 0.7592559995305991
+          },
+          "cascade:global_local": {
+            "missing": 0,
+            "false_added": 4063,
+            "reduction": 0.7616030041659332
+          }
+        },
+        "bounds": {
+          "multi:pixel_ceiling": {
+            "missing": 0,
+            "false_added": 2533,
+            "reduction": 0.8513759314674646
+          },
+          "photometry:whole_component_ceiling": {
+            "missing": 2379,
+            "false_added": 14664,
+            "reduction": 0.0
+          },
+          "photometry:pixel_ceiling": {
+            "missing": 2379,
+            "false_added": 14664,
+            "reduction": 0.0
+          },
+          "joint:joint_ceiling": {
+            "missing": 0,
+            "false_added": 2343,
+            "reduction": 0.8625242034853019
+          }
+        },
+        "selected_by_truth": {
+          "model": "weak-native:native_guarded",
+          "missing": 45,
+          "false_added": 2590,
+          "reduction": 0.8453910696473625,
+          "extra_correction_to_85": 79
+        },
+        "unavoidable_missing_with_any_single_mask": 0,
+        "unavoidable_background_with_any_single_mask": 1421
+      },
+      {
+        "image": "6V1A9238-2.jpg",
+        "object_id": "30455dd71f2a4e2876e8af5a91d7d6ec",
+        "guide": "paint",
+        "truth_sha256": "01b1cceeaffc89c1d463e769fa37081bda2aa868523298a3c63cbff2d0db4c9c",
+        "gesture_sha256": "395a36838a63cace57b0eba35ccce0a9c7c91171fb8357d0fc6e68b20dae0bc7",
+        "before": {
+          "missing": 57365,
+          "false_added": 53660
+        },
+        "candidates": {
+          "weak-native:weak_single": {
+            "missing": 47281,
+            "false_added": 55349,
+            "reduction": 0.07561360054041882
+          },
+          "weak-native:native_tiles": {
+            "missing": 41235,
+            "false_added": 59244,
+            "reduction": 0.0949876154019365
+          },
+          "weak-native:native_agreement": {
+            "missing": 43808,
+            "false_added": 57638,
+            "reduction": 0.08627786534564287
+          },
+          "weak-native:native_add_only": {
+            "missing": 39801,
+            "false_added": 64811,
+            "reduction": 0.05776176536816032
+          },
+          "weak-native:native_guarded": {
+            "missing": 40779,
+            "false_added": 59244,
+            "reduction": 0.09909479846881333
+          },
+          "weak-native:native_plus_narrow": {
+            "missing": 39517,
+            "false_added": 63125,
+            "reduction": 0.07550551677550102
+          },
+          "weak-native:native_plus_narrow_guarded": {
+            "missing": 39517,
+            "false_added": 62985,
+            "reduction": 0.07676649403287548
+          },
+          "multi:official": {
+            "missing": 158745,
+            "false_added": 26784,
+            "reduction": -0.6710560684530511
+          },
+          "multi:selected": {
+            "missing": 35037,
+            "false_added": 93954,
+            "reduction": -0.16181941004278316
+          },
+          "multi:median_vote": {
+            "missing": 107379,
+            "false_added": 67227,
+            "reduction": -0.5726728214366134
+          },
+          "multi:official_0": {
+            "missing": 158745,
+            "false_added": 26784,
+            "reduction": -0.6710560684530511
+          },
+          "multi:multimask_0": {
+            "missing": 406511,
+            "false_added": 13596,
+            "reduction": -2.7838955190272463
+          },
+          "multi:multimask_1": {
+            "missing": 65114,
+            "false_added": 70143,
+            "reduction": -0.21825714929070028
+          },
+          "multi:multimask_2": {
+            "missing": 108988,
+            "false_added": 81014,
+            "reduction": -0.7113442918261653
+          },
+          "multi:weak_mask_0": {
+            "missing": 622700,
+            "false_added": 2679,
+            "reduction": -4.632776401711326
+          },
+          "multi:weak_mask_1": {
+            "missing": 23984,
+            "false_added": 122598,
+            "reduction": -0.3202612024318847
+          },
+          "multi:weak_mask_2": {
+            "missing": 35037,
+            "false_added": 93954,
+            "reduction": -0.16181941004278316
+          },
+          "multi:foreground_only_0": {
+            "missing": 334295,
+            "false_added": 34981,
+            "reduction": -2.326061697815807
+          },
+          "multi:foreground_only_1": {
+            "missing": 6563,
+            "false_added": 1640865,
+            "reduction": -13.838351722585003
+          },
+          "multi:foreground_only_2": {
+            "missing": 31973,
+            "false_added": 81315,
+            "reduction": -0.020382796667417248
+          },
+          "photometry:all_additions": {
+            "missing": 57365,
+            "false_added": 53660,
+            "reduction": 0.0
+          },
+          "learned:learned_guarded": {
+            "missing": 114278,
+            "false_added": 81110,
+            "reduction": -0.759855888313443
+          },
+          "edits:both_conservative": {
+            "missing": 4876,
+            "false_added": 264189,
+            "reduction": -1.4234631839675749
+          },
+          "adapter:official_tiled": {
+            "missing": 156929,
+            "false_added": 57186,
+            "reduction": -0.9285296104480972
+          },
+          "adapter:official_dual": {
+            "missing": 134036,
+            "false_added": 57482,
+            "reduction": -0.7249988741274488
+          },
+          "adapter:adapted_tiled": {
+            "missing": 169743,
+            "false_added": 57815,
+            "reduction": -1.0496104480972754
+          },
+          "adapter:adapted_dual": {
+            "missing": 139200,
+            "false_added": 58184,
+            "reduction": -0.7778338212114388
+          },
+          "adapter:adapted_guarded": {
+            "missing": 62259,
+            "false_added": 58184,
+            "reduction": -0.08482774149966224
+          },
+          "cascade:global": {
+            "missing": 15162838,
+            "false_added": 368597,
+            "reduction": -138.89133078135555
+          },
+          "cascade:global_local": {
+            "missing": 16051884,
+            "false_added": 343482,
+            "reduction": -146.67274037378968
+          }
+        },
+        "bounds": {
+          "multi:pixel_ceiling": {
+            "missing": 5191,
+            "false_added": 1742,
+            "reduction": 0.9375546048187345
+          },
+          "photometry:whole_component_ceiling": {
+            "missing": 57365,
+            "false_added": 53660,
+            "reduction": 0.0
+          },
+          "photometry:pixel_ceiling": {
+            "missing": 57365,
+            "false_added": 53660,
+            "reduction": 0.0
+          },
+          "joint:joint_ceiling": {
+            "missing": 17,
+            "false_added": 17575,
+            "reduction": 0.8415492006304887
+          }
+        },
+        "selected_by_truth": {
+          "model": "weak-native:native_guarded",
+          "missing": 40779,
+          "false_added": 59244,
+          "reduction": 0.09909479846881333,
+          "extra_correction_to_85": 83370
+        },
+        "unavoidable_missing_with_any_single_mask": 4876,
+        "unavoidable_background_with_any_single_mask": 2679
+      },
+      {
+        "image": "6V1A9238-2.jpg",
+        "object_id": "30455dd71f2a4e2876e8af5a91d7d6ec",
+        "guide": "trace",
+        "truth_sha256": "01b1cceeaffc89c1d463e769fa37081bda2aa868523298a3c63cbff2d0db4c9c",
+        "gesture_sha256": "2d47f451007245125f2272610bbcb9ada75993126bebb8042f7f35fff1664f52",
+        "before": {
+          "missing": 142363,
+          "false_added": 107708
+        },
+        "candidates": {
+          "weak-native:weak_single": {
+            "missing": 38417,
+            "false_added": 66695,
+            "reduction": 0.5796713733299743
+          },
+          "weak-native:native_tiles": {
+            "missing": 31115,
+            "false_added": 64964,
+            "reduction": 0.6157931147554094
+          },
+          "weak-native:native_agreement": {
+            "missing": 34803,
+            "false_added": 66326,
+            "reduction": 0.5955988499266208
+          },
+          "weak-native:native_add_only": {
+            "missing": 30056,
+            "false_added": 73791,
+            "reduction": 0.5847299366979778
+          },
+          "weak-native:native_guarded": {
+            "missing": 30904,
+            "false_added": 64964,
+            "reduction": 0.6166368751274638
+          },
+          "weak-native:native_plus_narrow": {
+            "missing": 29943,
+            "false_added": 67920,
+            "reduction": 0.6086591408040116
+          },
+          "weak-native:native_plus_narrow_guarded": {
+            "missing": 29943,
+            "false_added": 67920,
+            "reduction": 0.6086591408040116
+          },
+          "multi:official": {
+            "missing": 203568,
+            "false_added": 32224,
+            "reduction": 0.057099783661440154
+          },
+          "multi:selected": {
+            "missing": 203568,
+            "false_added": 32224,
+            "reduction": 0.057099783661440154
+          },
+          "multi:median_vote": {
+            "missing": 165639,
+            "false_added": 73060,
+            "reduction": 0.04547508507583846
+          },
+          "multi:official_0": {
+            "missing": 203568,
+            "false_added": 32224,
+            "reduction": 0.057099783661440154
+          },
+          "multi:multimask_0": {
+            "missing": 415469,
+            "false_added": 17379,
+            "reduction": -0.7309004242795046
+          },
+          "multi:multimask_1": {
+            "missing": 44162,
+            "false_added": 76076,
+            "reduction": 0.5191845515873492
+          },
+          "multi:multimask_2": {
+            "missing": 165421,
+            "false_added": 89646,
+            "reduction": -0.019978326155371873
+          },
+          "multi:weak_mask_0": {
+            "missing": 635871,
+            "false_added": 5277,
+            "reduction": -1.5638638626630037
+          },
+          "multi:weak_mask_1": {
+            "missing": 18717,
+            "false_added": 143301,
+            "reduction": 0.3521120001919455
+          },
+          "multi:weak_mask_2": {
+            "missing": 28515,
+            "false_added": 109434,
+            "reduction": 0.44836066557097787
+          },
+          "multi:foreground_only_0": {
+            "missing": 394748,
+            "false_added": 39422,
+            "reduction": -0.7361869229138924
+          },
+          "multi:foreground_only_1": {
+            "missing": 4969,
+            "false_added": 1752028,
+            "reduction": -6.025992618096461
+          },
+          "multi:foreground_only_2": {
+            "missing": 25379,
+            "false_added": 87317,
+            "reduction": 0.5493439863078886
+          },
+          "photometry:all_additions": {
+            "missing": 142363,
+            "false_added": 107708,
+            "reduction": 0.0
+          },
+          "learned:learned_guarded": {
+            "missing": 193263,
+            "false_added": 92110,
+            "reduction": -0.1411679083140388
+          },
+          "edits:both_conservative": {
+            "missing": 1972,
+            "false_added": 279574,
+            "reduction": -0.12586425455170733
+          },
+          "adapter:official_tiled": {
+            "missing": 240958,
+            "false_added": 62563,
+            "reduction": -0.21373929803935682
+          },
+          "adapter:official_dual": {
+            "missing": 179890,
+            "false_added": 62645,
+            "reduction": 0.030135441534604172
+          },
+          "adapter:adapted_tiled": {
+            "missing": 254662,
+            "false_added": 64107,
+            "reduction": -0.2747139812293309
+          },
+          "adapter:adapted_dual": {
+            "missing": 183932,
+            "false_added": 64159,
+            "reduction": 0.007917751358614153
+          },
+          "adapter:adapted_guarded": {
+            "missing": 183903,
+            "false_added": 64159,
+            "reduction": 0.008033718423967592
+          },
+          "cascade:global": {
+            "missing": 18514945,
+            "false_added": 84512,
+            "reduction": -73.37670501577551
+          },
+          "cascade:global_local": {
+            "missing": 18514956,
+            "false_added": 70593,
+            "reduction": -73.32108881077774
+          }
+        },
+        "bounds": {
+          "multi:pixel_ceiling": {
+            "missing": 990,
+            "false_added": 2574,
+            "reduction": 0.9857480475544945
+          },
+          "photometry:whole_component_ceiling": {
+            "missing": 142363,
+            "false_added": 107708,
+            "reduction": 0.0
+          },
+          "photometry:pixel_ceiling": {
+            "missing": 142363,
+            "false_added": 107708,
+            "reduction": 0.0
+          },
+          "joint:joint_ceiling": {
+            "missing": 7476,
+            "false_added": 582,
+            "reduction": 0.967777151289034
+          }
+        },
+        "selected_by_truth": {
+          "model": "weak-native:native_guarded",
+          "missing": 30904,
+          "false_added": 64964,
+          "reduction": 0.6166368751274638,
+          "extra_correction_to_85": 58358
+        },
+        "unavoidable_missing_with_any_single_mask": 1972,
+        "unavoidable_background_with_any_single_mask": 5277
+      },
+      {
+        "image": "IMG_6203.JPG",
+        "object_id": "b1c1c6c9f67f74e56a915314e464729c",
+        "guide": "paint",
+        "truth_sha256": "f775d9cdf01f1ac2ce77e9436a48c51b5baa39ba6e34ea4785599ac516a254a3",
+        "gesture_sha256": "11b1a9789944bc33eb401185e3ffd99b21bfcde232cd0e7006e8605ca3b1c3a2",
+        "before": {
+          "missing": 9027,
+          "false_added": 78826
+        },
+        "candidates": {
+          "weak-native:weak_single": {
+            "missing": 17851,
+            "false_added": 32655,
+            "reduction": 0.425107850614094
+          },
+          "weak-native:native_tiles": {
+            "missing": 16839,
+            "false_added": 18278,
+            "reduction": 0.6002754601436491
+          },
+          "weak-native:native_agreement": {
+            "missing": 17789,
+            "false_added": 23596,
+            "reduction": 0.5289290064084323
+          },
+          "weak-native:native_add_only": {
+            "missing": 13886,
+            "false_added": 33547,
+            "reduction": 0.46008673579729775
+          },
+          "weak-native:native_guarded": {
+            "missing": 16839,
+            "false_added": 18278,
+            "reduction": 0.6002754601436491
+          },
+          "weak-native:native_plus_narrow": {
+            "missing": 12024,
+            "false_added": 27625,
+            "reduction": 0.5486892877875542
+          },
+          "weak-native:native_plus_narrow_guarded": {
+            "missing": 12024,
+            "false_added": 27625,
+            "reduction": 0.5486892877875542
+          },
+          "multi:official": {
+            "missing": 15625,
+            "false_added": 35663,
+            "reduction": 0.4162066178730379
+          },
+          "multi:selected": {
+            "missing": 14174,
+            "false_added": 39672,
+            "reduction": 0.3870897977302995
+          },
+          "multi:median_vote": {
+            "missing": 19975,
+            "false_added": 35614,
+            "reduction": 0.3672498377972295
+          },
+          "multi:official_0": {
+            "missing": 15625,
+            "false_added": 35663,
+            "reduction": 0.4162066178730379
+          },
+          "multi:multimask_0": {
+            "missing": 18102,
+            "false_added": 35152,
+            "reduction": 0.3938283268641936
+          },
+          "multi:multimask_1": {
+            "missing": 12480,
+            "false_added": 42968,
+            "reduction": 0.36885479152675493
+          },
+          "multi:multimask_2": {
+            "missing": 14174,
+            "false_added": 39672,
+            "reduction": 0.3870897977302995
+          },
+          "multi:weak_mask_0": {
+            "missing": 194827,
+            "false_added": 18749,
+            "reduction": -1.4310609768590714
+          },
+          "multi:weak_mask_1": {
+            "missing": 47499,
+            "false_added": 33818,
+            "reduction": 0.07439700408637155
+          },
+          "multi:weak_mask_2": {
+            "missing": 24263,
+            "false_added": 32517,
+            "reduction": 0.35369310097549317
+          },
+          "multi:foreground_only_0": {
+            "missing": 160548,
+            "false_added": 24418,
+            "reduction": -1.1054033442227358
+          },
+          "multi:foreground_only_1": {
+            "missing": 88202,
+            "false_added": 12529836,
+            "reduction": -142.62671735740383
+          },
+          "multi:foreground_only_2": {
+            "missing": 19832,
+            "false_added": 39805,
+            "reduction": 0.3211728683141156
+          },
+          "photometry:all_additions": {
+            "missing": 9027,
+            "false_added": 78826,
+            "reduction": 0.0
+          },
+          "learned:learned_guarded": {
+            "missing": 135691,
+            "false_added": 16086,
+            "reduction": -0.7276245546537967
+          },
+          "edits:both_conservative": {
+            "missing": 5126,
+            "false_added": 121754,
+            "reduction": -0.44423070356163136
+          },
+          "adapter:official_tiled": {
+            "missing": 13762,
+            "false_added": 21854,
+            "reduction": 0.5945955175122078
+          },
+          "adapter:official_dual": {
+            "missing": 11589,
+            "false_added": 27305,
+            "reduction": 0.557283188963382
+          },
+          "adapter:adapted_tiled": {
+            "missing": 14978,
+            "false_added": 22274,
+            "reduction": 0.575973501189487
+          },
+          "adapter:adapted_dual": {
+            "missing": 12393,
+            "false_added": 27689,
+            "reduction": 0.5437606000933377
+          },
+          "adapter:adapted_guarded": {
+            "missing": 12393,
+            "false_added": 27689,
+            "reduction": 0.5437606000933377
+          },
+          "cascade:global": {
+            "missing": 13518,
+            "false_added": 49143,
+            "reduction": 0.2867517330085484
+          },
+          "cascade:global_local": {
+            "missing": 11350,
+            "false_added": 49957,
+            "reduction": 0.30216384187221834
+          }
+        },
+        "bounds": {
+          "multi:pixel_ceiling": {
+            "missing": 370,
+            "false_added": 11003,
+            "reduction": 0.8705451151355105
+          },
+          "photometry:whole_component_ceiling": {
+            "missing": 9027,
+            "false_added": 78826,
+            "reduction": 0.0
+          },
+          "photometry:pixel_ceiling": {
+            "missing": 9027,
+            "false_added": 78826,
+            "reduction": 0.0
+          },
+          "joint:joint_ceiling": {
+            "missing": 4903,
+            "false_added": 6745,
+            "reduction": 0.8674148862304076
+          }
+        },
+        "selected_by_truth": {
+          "model": "weak-native:native_guarded",
+          "missing": 16839,
+          "false_added": 18278,
+          "reduction": 0.6002754601436491,
+          "extra_correction_to_85": 21940
+        },
+        "unavoidable_missing_with_any_single_mask": 5126,
+        "unavoidable_background_with_any_single_mask": 16086
+      },
+      {
+        "image": "IMG_6203.JPG",
+        "object_id": "b1c1c6c9f67f74e56a915314e464729c",
+        "guide": "trace",
+        "truth_sha256": "f775d9cdf01f1ac2ce77e9436a48c51b5baa39ba6e34ea4785599ac516a254a3",
+        "gesture_sha256": "8a06a073918fd5605edb40f02c85c0a7940c7ee6266a2960bdb61f9a3d52e014",
+        "before": {
+          "missing": 7984,
+          "false_added": 45065
+        },
+        "candidates": {
+          "weak-native:weak_single": {
+            "missing": 15599,
+            "false_added": 32214,
+            "reduction": 0.09870120077664046
+          },
+          "weak-native:native_tiles": {
+            "missing": 15951,
+            "false_added": 18977,
+            "reduction": 0.34158985089257105
+          },
+          "weak-native:native_agreement": {
+            "missing": 15920,
+            "false_added": 24121,
+            "reduction": 0.2452072612113329
+          },
+          "weak-native:native_add_only": {
+            "missing": 12967,
+            "false_added": 32956,
+            "reduction": 0.1343286395596524
+          },
+          "weak-native:native_guarded": {
+            "missing": 15951,
+            "false_added": 18977,
+            "reduction": 0.34158985089257105
+          },
+          "weak-native:native_plus_narrow": {
+            "missing": 11446,
+            "false_added": 28964,
+            "reduction": 0.23825142792512582
+          },
+          "weak-native:native_plus_narrow_guarded": {
+            "missing": 11446,
+            "false_added": 28964,
+            "reduction": 0.23825142792512582
+          },
+          "multi:official": {
+            "missing": 14613,
+            "false_added": 32994,
+            "reduction": 0.10258440309902166
+          },
+          "multi:selected": {
+            "missing": 12703,
+            "false_added": 36935,
+            "reduction": 0.06429904427981677
+          },
+          "multi:median_vote": {
+            "missing": 15220,
+            "false_added": 32971,
+            "reduction": 0.09157571302003807
+          },
+          "multi:official_0": {
+            "missing": 14613,
+            "false_added": 32994,
+            "reduction": 0.10258440309902166
+          },
+          "multi:multimask_0": {
+            "missing": 18261,
+            "false_added": 31456,
+            "reduction": 0.0628098550396803
+          },
+          "multi:multimask_1": {
+            "missing": 12254,
+            "false_added": 38439,
+            "reduction": 0.044411770250146095
+          },
+          "multi:multimask_2": {
+            "missing": 12703,
+            "false_added": 36935,
+            "reduction": 0.06429904427981677
+          },
+          "multi:weak_mask_0": {
+            "missing": 256104,
+            "false_added": 15539,
+            "reduction": -4.120605477954344
+          },
+          "multi:weak_mask_1": {
+            "missing": 48420,
+            "false_added": 30923,
+            "reduction": -0.4956549605082094
+          },
+          "multi:weak_mask_2": {
+            "missing": 16728,
+            "false_added": 31381,
+            "reduction": 0.09312145375030632
+          },
+          "multi:foreground_only_0": {
+            "missing": 191459,
+            "false_added": 19851,
+            "reduction": -2.9832984599144186
+          },
+          "multi:foreground_only_1": {
+            "missing": 84552,
+            "false_added": 12504902,
+            "reduction": -236.317461215103
+          },
+          "multi:foreground_only_2": {
+            "missing": 13534,
+            "false_added": 38632,
+            "reduction": 0.01664498859544949
+          },
+          "photometry:all_additions": {
+            "missing": 7984,
+            "false_added": 45065,
+            "reduction": 0.0
+          },
+          "learned:learned_guarded": {
+            "missing": 153701,
+            "false_added": 15278,
+            "reduction": -2.1853380836585043
+          },
+          "edits:both_conservative": {
+            "missing": 5094,
+            "false_added": 114008,
+            "reduction": -1.2451318592244907
+          },
+          "adapter:official_tiled": {
+            "missing": 13170,
+            "false_added": 18559,
+            "reduction": 0.4018925898697431
+          },
+          "adapter:official_dual": {
+            "missing": 11784,
+            "false_added": 21994,
+            "reduction": 0.36326792210974757
+          },
+          "adapter:adapted_tiled": {
+            "missing": 13148,
+            "false_added": 17986,
+            "reduction": 0.4131086354125431
+          },
+          "adapter:adapted_dual": {
+            "missing": 11691,
+            "false_added": 22477,
+            "reduction": 0.35591622839261816
+          },
+          "adapter:adapted_guarded": {
+            "missing": 11691,
+            "false_added": 22477,
+            "reduction": 0.35591622839261816
+          },
+          "cascade:global": {
+            "missing": 16860,
+            "false_added": 45897,
+            "reduction": -0.18300062206639145
+          },
+          "cascade:global_local": {
+            "missing": 13391,
+            "false_added": 46751,
+            "reduction": -0.13370657316820297
+          }
+        },
+        "bounds": {
+          "multi:pixel_ceiling": {
+            "missing": 2048,
+            "false_added": 7460,
+            "reduction": 0.8207694772757262
+          },
+          "photometry:whole_component_ceiling": {
+            "missing": 7984,
+            "false_added": 45065,
+            "reduction": 0.0
+          },
+          "photometry:pixel_ceiling": {
+            "missing": 7984,
+            "false_added": 45065,
+            "reduction": 0.0
+          },
+          "joint:joint_ceiling": {
+            "missing": 6113,
+            "false_added": 7212,
+            "reduction": 0.7488171313314106
+          }
+        },
+        "selected_by_truth": {
+          "model": "adapter:adapted_tiled",
+          "missing": 13148,
+          "false_added": 17986,
+          "reduction": 0.4131086354125431,
+          "extra_correction_to_85": 23177
+        },
+        "unavoidable_missing_with_any_single_mask": 5094,
+        "unavoidable_background_with_any_single_mask": 15278
+      },
+      {
+        "image": "6V1A9015-2.jpg",
+        "object_id": "4b71b3ee600039bb1f29d20a07592710",
+        "guide": "paint",
+        "truth_sha256": "0808d2bd10b78624f0df75112e1d57948c33dd81d6161615e58bc2d3e6a7df49",
+        "gesture_sha256": "a63221951607df9931704225349e44a32a4bebc1b2d3767386c2b83b20d6debd",
+        "before": {
+          "missing": 164085,
+          "false_added": 12713
+        },
+        "candidates": {
+          "weak-native:weak_single": {
+            "missing": 182511,
+            "false_added": 7391,
+            "reduction": -0.07411848550322968
+          },
+          "weak-native:native_tiles": {
+            "missing": 156901,
+            "false_added": 7447,
+            "reduction": 0.07041934863516555
+          },
+          "weak-native:native_agreement": {
+            "missing": 164158,
+            "false_added": 7161,
+            "reduction": 0.030990169572053982
+          },
+          "weak-native:native_add_only": {
+            "missing": 149993,
+            "false_added": 9424,
+            "reduction": 0.09830993563275603
+          },
+          "weak-native:native_guarded": {
+            "missing": 59593,
+            "false_added": 9949,
+            "reduction": 0.6066584463625154
+          },
+          "weak-native:native_plus_narrow": {
+            "missing": 58093,
+            "false_added": 10602,
+            "reduction": 0.6114492245387392
+          },
+          "weak-native:native_plus_narrow_guarded": {
+            "missing": 58137,
+            "false_added": 10435,
+            "reduction": 0.612144933766219
+          },
+          "multi:official": {
+            "missing": 368847,
+            "false_added": 1015,
+            "reduction": -1.0920033032047873
+          },
+          "multi:selected": {
+            "missing": 290323,
+            "false_added": 4863,
+            "reduction": -0.6696229595357414
+          },
+          "multi:median_vote": {
+            "missing": 287489,
+            "false_added": 5158,
+            "reduction": -0.6552619373522325
+          },
+          "multi:official_0": {
+            "missing": 368847,
+            "false_added": 1015,
+            "reduction": -1.0920033032047873
+          },
+          "multi:multimask_0": {
+            "missing": 486671,
+            "false_added": 2176,
+            "reduction": -1.765002997771468
+          },
+          "multi:multimask_1": {
+            "missing": 196002,
+            "false_added": 7839,
+            "reduction": -0.15295987511170941
+          },
+          "multi:multimask_2": {
+            "missing": 290323,
+            "false_added": 4863,
+            "reduction": -0.6696229595357414
+          },
+          "multi:weak_mask_0": {
+            "missing": 332170,
+            "false_added": 4399,
+            "reduction": -0.9036923494609668
+          },
+          "multi:weak_mask_1": {
+            "missing": 91352,
+            "false_added": 19255,
+            "reduction": 0.37438771931809184
+          },
+          "multi:weak_mask_2": {
+            "missing": 163206,
+            "false_added": 14412,
+            "reduction": -0.004638061516532992
+          },
+          "multi:foreground_only_0": {
+            "missing": 331665,
+            "false_added": 4603,
+            "reduction": -0.9019898415140443
+          },
+          "multi:foreground_only_1": {
+            "missing": 91715,
+            "false_added": 25289,
+            "reduction": 0.33820518331655336
+          },
+          "multi:foreground_only_2": {
+            "missing": 140742,
+            "false_added": 17593,
+            "reduction": 0.10442991436554712
+          },
+          "photometry:all_additions": {
+            "missing": 45393,
+            "false_added": 200773,
+            "reduction": -0.3923573796083666
+          },
+          "learned:learned_guarded": {
+            "missing": 243999,
+            "false_added": 12082,
+            "reduction": -0.44843833075034784
+          },
+          "edits:both_conservative": {
+            "missing": 58005,
+            "false_added": 53126,
+            "reduction": 0.37142388488557565
+          },
+          "adapter:official_tiled": {
+            "missing": 93528,
+            "false_added": 3244,
+            "reduction": 0.4526408669781332
+          },
+          "adapter:official_dual": {
+            "missing": 80243,
+            "false_added": 5675,
+            "reduction": 0.5140329641738028
+          },
+          "adapter:adapted_tiled": {
+            "missing": 68554,
+            "false_added": 4089,
+            "reduction": 0.5891186551884071
+          },
+          "adapter:adapted_dual": {
+            "missing": 60834,
+            "false_added": 6748,
+            "reduction": 0.6177445446215455
+          },
+          "adapter:adapted_guarded": {
+            "missing": 60007,
+            "false_added": 6844,
+            "reduction": 0.6218792067783572
+          },
+          "cascade:global": {
+            "missing": 133,
+            "false_added": 236202,
+            "reduction": -0.3367515469632009
+          },
+          "cascade:global_local": {
+            "missing": 158,
+            "false_added": 222422,
+            "reduction": -0.2589508931096506
+          }
+        },
+        "bounds": {
+          "multi:pixel_ceiling": {
+            "missing": 16809,
+            "false_added": 18,
+            "reduction": 0.9048235839771943
+          },
+          "photometry:whole_component_ceiling": {
+            "missing": 105140,
+            "false_added": 53357,
+            "reduction": 0.1035136144074028
+          },
+          "photometry:pixel_ceiling": {
+            "missing": 45393,
+            "false_added": 12713,
+            "reduction": 0.6713424360004072
+          },
+          "joint:joint_ceiling": {
+            "missing": 133,
+            "false_added": 255,
+            "reduction": 0.9978054050385186
+          }
+        },
+        "selected_by_truth": {
+          "model": "adapter:adapted_guarded",
+          "missing": 60007,
+          "false_added": 6844,
+          "reduction": 0.6218792067783572,
+          "extra_correction_to_85": 40332
+        },
+        "unavoidable_missing_with_any_single_mask": 133,
+        "unavoidable_background_with_any_single_mask": 1015
+      },
+      {
+        "image": "6V1A9015-2.jpg",
+        "object_id": "4b71b3ee600039bb1f29d20a07592710",
+        "guide": "trace",
+        "truth_sha256": "0808d2bd10b78624f0df75112e1d57948c33dd81d6161615e58bc2d3e6a7df49",
+        "gesture_sha256": "5fbdc066abe0b7246be5949041a0128bdb4cc789b3c068edd6aa0a8dcac9cee1",
+        "before": {
+          "missing": 32026,
+          "false_added": 70360
+        },
+        "candidates": {
+          "weak-native:weak_single": {
+            "missing": 166906,
+            "false_added": 16635,
+            "reduction": -0.7926376653058035
+          },
+          "weak-native:native_tiles": {
+            "missing": 141221,
+            "false_added": 15494,
+            "reduction": -0.53062918758424
+          },
+          "weak-native:native_agreement": {
+            "missing": 147697,
+            "false_added": 15456,
+            "reduction": -0.5935088781669369
+          },
+          "weak-native:native_add_only": {
+            "missing": 134306,
+            "false_added": 19856,
+            "reduction": -0.505694137870412
+          },
+          "weak-native:native_guarded": {
+            "missing": 141141,
+            "false_added": 15494,
+            "reduction": -0.5298478307581115
+          },
+          "weak-native:native_plus_narrow": {
+            "missing": 134648,
+            "false_added": 18019,
+            "reduction": -0.4910925321821343
+          },
+          "weak-native:native_plus_narrow_guarded": {
+            "missing": 134648,
+            "false_added": 18019,
+            "reduction": -0.4910925321821343
+          },
+          "multi:official": {
+            "missing": 303463,
+            "false_added": 9156,
+            "reduction": -2.0533373703436015
+          },
+          "multi:selected": {
+            "missing": 303463,
+            "false_added": 9156,
+            "reduction": -2.0533373703436015
+          },
+          "multi:median_vote": {
+            "missing": 242444,
+            "false_added": 17719,
+            "reduction": -1.5410016994510969
+          },
+          "multi:official_0": {
+            "missing": 303463,
+            "false_added": 9156,
+            "reduction": -2.0533373703436015
+          },
+          "multi:multimask_0": {
+            "missing": 412676,
+            "false_added": 8200,
+            "reduction": -3.1106791944211123
+          },
+          "multi:multimask_1": {
+            "missing": 176171,
+            "false_added": 22718,
+            "reduction": -0.9425409723985702
+          },
+          "multi:multimask_2": {
+            "missing": 243151,
+            "false_added": 19637,
+            "reduction": -1.5666399703084406
+          },
+          "multi:weak_mask_0": {
+            "missing": 306807,
+            "false_added": 12281,
+            "reduction": -2.1165198366964235
+          },
+          "multi:weak_mask_1": {
+            "missing": 83461,
+            "false_added": 26282,
+            "reduction": -0.07185552712284883
+          },
+          "multi:weak_mask_2": {
+            "missing": 158122,
+            "false_added": 24986,
+            "reduction": -0.7884085714843826
+          },
+          "multi:foreground_only_0": {
+            "missing": 294355,
+            "false_added": 13942,
+            "reduction": -2.0111245678120055
+          },
+          "multi:foreground_only_1": {
+            "missing": 84095,
+            "false_added": 33347,
+            "reduction": -0.1470513546773973
+          },
+          "multi:foreground_only_2": {
+            "missing": 145188,
+            "false_added": 29150,
+            "reduction": -0.7027523294200378
+          },
+          "photometry:all_additions": {
+            "missing": 11117,
+            "false_added": 189909,
+            "reduction": -0.9634129666165296
+          },
+          "learned:learned_guarded": {
+            "missing": 251842,
+            "false_added": 16290,
+            "reduction": -1.6188346062938292
+          },
+          "edits:both_conservative": {
+            "missing": 58189,
+            "false_added": 71405,
+            "reduction": -0.2657394565663274
+          },
+          "adapter:official_tiled": {
+            "missing": 31645,
+            "false_added": 10394,
+            "reduction": 0.5894067548297619
+          },
+          "adapter:official_dual": {
+            "missing": 23318,
+            "false_added": 13674,
+            "reduction": 0.6387006035981482
+          },
+          "adapter:adapted_tiled": {
+            "missing": 27660,
+            "false_added": 10895,
+            "reduction": 0.6234348446076612
+          },
+          "adapter:adapted_dual": {
+            "missing": 20387,
+            "false_added": 13797,
+            "reduction": 0.666126228195261
+          },
+          "adapter:adapted_guarded": {
+            "missing": 20387,
+            "false_added": 13797,
+            "reduction": 0.666126228195261
+          },
+          "cascade:global": {
+            "missing": 133,
+            "false_added": 195573,
+            "reduction": -0.9114527376789795
+          },
+          "cascade:global_local": {
+            "missing": 156,
+            "false_added": 183434,
+            "reduction": -0.7931162463618073
+          }
+        },
+        "bounds": {
+          "multi:pixel_ceiling": {
+            "missing": 8847,
+            "false_added": 3955,
+            "reduction": 0.8749633738987752
+          },
+          "photometry:whole_component_ceiling": {
+            "missing": 12848,
+            "false_added": 70363,
+            "reduction": 0.18728146426269215
+          },
+          "photometry:pixel_ceiling": {
+            "missing": 11117,
+            "false_added": 70360,
+            "reduction": 0.20421737346902896
+          },
+          "joint:joint_ceiling": {
+            "missing": 133,
+            "false_added": 1038,
+            "reduction": 0.988562889457543
+          }
+        },
+        "selected_by_truth": {
+          "model": "adapter:adapted_dual",
+          "missing": 20387,
+          "false_added": 13797,
+          "reduction": 0.666126228195261,
+          "extra_correction_to_85": 18827
+        },
+        "unavoidable_missing_with_any_single_mask": 133,
+        "unavoidable_background_with_any_single_mask": 8200
+      },
+      {
+        "image": "IMG_5364.JPG",
+        "object_id": "3b2bf19f54896d898a662eab19dfa4b3",
+        "guide": "paint",
+        "truth_sha256": "a963acd9e7e9a2c3b73515e96a9d7214ba3ab65b8b75614d2db301fcf18132d7",
+        "gesture_sha256": "56298b1109b1cf8a89f8c72be3b83d5de1b09f2e9b8c8f17a016c63231f42582",
+        "before": {
+          "missing": 5624,
+          "false_added": 112967
+        },
+        "candidates": {
+          "weak-native:weak_single": {
+            "missing": 22088,
+            "false_added": 55543,
+            "reduction": 0.3453887731784031
+          },
+          "weak-native:native_tiles": {
+            "missing": 18864,
+            "false_added": 53459,
+            "reduction": 0.3901476503275965
+          },
+          "weak-native:native_agreement": {
+            "missing": 20050,
+            "false_added": 54786,
+            "reduction": 0.3689571721294196
+          },
+          "weak-native:native_add_only": {
+            "missing": 16922,
+            "false_added": 55787,
+            "reduction": 0.38689276589285865
+          },
+          "weak-native:native_guarded": {
+            "missing": 18864,
+            "false_added": 53459,
+            "reduction": 0.3901476503275965
+          },
+          "weak-native:native_plus_narrow": {
+            "missing": 13451,
+            "false_added": 57437,
+            "reduction": 0.4022480626691739
+          },
+          "weak-native:native_plus_narrow_guarded": {
+            "missing": 13451,
+            "false_added": 57437,
+            "reduction": 0.4022480626691739
+          },
+          "multi:official": {
+            "missing": 15703,
+            "false_added": 56329,
+            "reduction": 0.3926014621682927
+          },
+          "multi:selected": {
+            "missing": 15703,
+            "false_added": 56329,
+            "reduction": 0.3926014621682927
+          },
+          "multi:median_vote": {
+            "missing": 16553,
+            "false_added": 56002,
+            "reduction": 0.3881913467295157
+          },
+          "multi:official_0": {
+            "missing": 15703,
+            "false_added": 56329,
+            "reduction": 0.3926014621682927
+          },
+          "multi:multimask_0": {
+            "missing": 14961,
+            "false_added": 56021,
+            "reduction": 0.40145542241822735
+          },
+          "multi:multimask_1": {
+            "missing": 14574,
+            "false_added": 56765,
+            "reduction": 0.39844507593324957
+          },
+          "multi:multimask_2": {
+            "missing": 12780,
+            "false_added": 58426,
+            "reduction": 0.399566577564908
+          },
+          "multi:weak_mask_0": {
+            "missing": 57490,
+            "false_added": 52004,
+            "reduction": 0.07670902513681477
+          },
+          "multi:weak_mask_1": {
+            "missing": 31160,
+            "false_added": 48198,
+            "reduction": 0.33082611665303435
+          },
+          "multi:weak_mask_2": {
+            "missing": 19009,
+            "false_added": 56303,
+            "reduction": 0.3649433768161159
+          },
+          "multi:foreground_only_0": {
+            "missing": 27195,
+            "false_added": 52225,
+            "reduction": 0.3303033113811335
+          },
+          "multi:foreground_only_1": {
+            "missing": 15749,
+            "false_added": 242548,
+            "reduction": -1.1780489244546382
+          },
+          "multi:foreground_only_2": {
+            "missing": 18683,
+            "false_added": 56521,
+            "reduction": 0.36585406987039487
+          },
+          "photometry:all_additions": {
+            "missing": 5624,
+            "false_added": 112967,
+            "reduction": 0.0
+          },
+          "learned:learned_guarded": {
+            "missing": 49689,
+            "false_added": 47069,
+            "reduction": 0.1841033467969745
+          },
+          "edits:both_conservative": {
+            "missing": 5552,
+            "false_added": 111820,
+            "reduction": 0.01027902623301937
+          },
+          "adapter:official_tiled": {
+            "missing": 16443,
+            "false_added": 52061,
+            "reduction": 0.42235076860807313
+          },
+          "adapter:official_dual": {
+            "missing": 11231,
+            "false_added": 55432,
+            "reduction": 0.4378747122462919
+          },
+          "adapter:adapted_tiled": {
+            "missing": 16573,
+            "false_added": 52305,
+            "reduction": 0.41919707229047737
+          },
+          "adapter:adapted_dual": {
+            "missing": 11163,
+            "false_added": 55591,
+            "reduction": 0.4371073690246309
+          },
+          "adapter:adapted_guarded": {
+            "missing": 11163,
+            "false_added": 55591,
+            "reduction": 0.4371073690246309
+          },
+          "cascade:global": {
+            "missing": 6662,
+            "false_added": 78931,
+            "reduction": 0.2782504574546129
+          },
+          "cascade:global_local": {
+            "missing": 7297,
+            "false_added": 77377,
+            "reduction": 0.2859997807590795
+          }
+        },
+        "bounds": {
+          "multi:pixel_ceiling": {
+            "missing": 3901,
+            "false_added": 15249,
+            "reduction": 0.8385206297273824
+          },
+          "photometry:whole_component_ceiling": {
+            "missing": 5624,
+            "false_added": 112967,
+            "reduction": 0.0
+          },
+          "photometry:pixel_ceiling": {
+            "missing": 5624,
+            "false_added": 112967,
+            "reduction": 0.0
+          },
+          "joint:joint_ceiling": {
+            "missing": 2963,
+            "false_added": 27686,
+            "reduction": 0.7415571164759551
+          }
+        },
+        "selected_by_truth": {
+          "model": "adapter:official_dual",
+          "missing": 11231,
+          "false_added": 55432,
+          "reduction": 0.4378747122462919,
+          "extra_correction_to_85": 48875
+        },
+        "unavoidable_missing_with_any_single_mask": 5552,
+        "unavoidable_background_with_any_single_mask": 47069
+      },
+      {
+        "image": "IMG_5364.JPG",
+        "object_id": "3b2bf19f54896d898a662eab19dfa4b3",
+        "guide": "trace",
+        "truth_sha256": "a963acd9e7e9a2c3b73515e96a9d7214ba3ab65b8b75614d2db301fcf18132d7",
+        "gesture_sha256": "157fdfaa405b0b42f0676322d658146e0d8e9602194678d1877089ee7f310704",
+        "before": {
+          "missing": 2672,
+          "false_added": 71435
+        },
+        "candidates": {
+          "weak-native:weak_single": {
+            "missing": 22830,
+            "false_added": 54567,
+            "reduction": -0.044395266304127816
+          },
+          "weak-native:native_tiles": {
+            "missing": 19201,
+            "false_added": 52857,
+            "reduction": 0.027649209926187808
+          },
+          "weak-native:native_agreement": {
+            "missing": 20613,
+            "false_added": 53925,
+            "reduction": -0.005815914825859905
+          },
+          "weak-native:native_add_only": {
+            "missing": 17178,
+            "false_added": 54803,
+            "reduction": 0.028688248073731226
+          },
+          "weak-native:native_guarded": {
+            "missing": 19201,
+            "false_added": 52857,
+            "reduction": 0.027649209926187808
+          },
+          "weak-native:native_plus_narrow": {
+            "missing": 13299,
+            "false_added": 56930,
+            "reduction": 0.052329739430823
+          },
+          "weak-native:native_plus_narrow_guarded": {
+            "missing": 13299,
+            "false_added": 56930,
+            "reduction": 0.052329739430823
+          },
+          "multi:official": {
+            "missing": 16301,
+            "false_added": 54812,
+            "reduction": 0.040401041736947925
+          },
+          "multi:selected": {
+            "missing": 16301,
+            "false_added": 54812,
+            "reduction": 0.040401041736947925
+          },
+          "multi:median_vote": {
+            "missing": 17045,
+            "false_added": 54674,
+            "reduction": 0.03222367657576208
+          },
+          "multi:official_0": {
+            "missing": 16301,
+            "false_added": 54812,
+            "reduction": 0.040401041736947925
+          },
+          "multi:multimask_0": {
+            "missing": 15436,
+            "false_added": 55173,
+            "reduction": 0.04720201870268666
+          },
+          "multi:multimask_1": {
+            "missing": 14388,
+            "false_added": 55255,
+            "reduction": 0.06023722455368589
+          },
+          "multi:multimask_2": {
+            "missing": 12982,
+            "false_added": 57261,
+            "reduction": 0.05214082340399692
+          },
+          "multi:weak_mask_0": {
+            "missing": 62033,
+            "false_added": 51668,
+            "reduction": -0.5342815118679747
+          },
+          "multi:weak_mask_1": {
+            "missing": 31182,
+            "false_added": 49252,
+            "reduction": -0.08537655012347012
+          },
+          "multi:weak_mask_2": {
+            "missing": 19520,
+            "false_added": 55605,
+            "reduction": -0.01373689395063894
+          },
+          "multi:foreground_only_0": {
+            "missing": 32358,
+            "false_added": 51815,
+            "reduction": -0.1358306232879485
+          },
+          "multi:foreground_only_1": {
+            "missing": 14089,
+            "false_added": 211611,
+            "reduction": -2.045596232474665
+          },
+          "multi:foreground_only_2": {
+            "missing": 19336,
+            "false_added": 55831,
+            "reduction": -0.014303642031117168
+          },
+          "photometry:all_additions": {
+            "missing": 2672,
+            "false_added": 71435,
+            "reduction": 0.0
+          },
+          "learned:learned_guarded": {
+            "missing": 51769,
+            "false_added": 48506,
+            "reduction": -0.353111042141768
+          },
+          "edits:both_conservative": {
+            "missing": 5276,
+            "false_added": 110744,
+            "reduction": -0.5655741023115225
+          },
+          "adapter:official_tiled": {
+            "missing": 17625,
+            "false_added": 52026,
+            "reduction": 0.0601292725383567
+          },
+          "adapter:official_dual": {
+            "missing": 12155,
+            "false_added": 53080,
+            "reduction": 0.11971878500006747
+          },
+          "adapter:adapted_tiled": {
+            "missing": 17621,
+            "false_added": 52253,
+            "reduction": 0.05712011011105564
+          },
+          "adapter:adapted_dual": {
+            "missing": 12040,
+            "false_added": 53242,
+            "reduction": 0.1190845669100085
+          },
+          "adapter:adapted_guarded": {
+            "missing": 12040,
+            "false_added": 53242,
+            "reduction": 0.1190845669100085
+          },
+          "cascade:global": {
+            "missing": 4821,
+            "false_added": 78822,
+            "reduction": -0.12867880227238992
+          },
+          "cascade:global_local": {
+            "missing": 5837,
+            "false_added": 75517,
+            "reduction": -0.09779103188632653
+          }
+        },
+        "bounds": {
+          "multi:pixel_ceiling": {
+            "missing": 1284,
+            "false_added": 18016,
+            "reduction": 0.7395657630183383
+          },
+          "photometry:whole_component_ceiling": {
+            "missing": 2672,
+            "false_added": 71435,
+            "reduction": 0.0
+          },
+          "photometry:pixel_ceiling": {
+            "missing": 2672,
+            "false_added": 71435,
+            "reduction": 0.0
+          },
+          "joint:joint_ceiling": {
+            "missing": 1076,
+            "false_added": 27599,
+            "reduction": 0.6130594950544483
+          }
+        },
+        "selected_by_truth": {
+          "model": "adapter:official_dual",
+          "missing": 12155,
+          "false_added": 53080,
+          "reduction": 0.11971878500006747,
+          "extra_correction_to_85": 54119
+        },
+        "unavoidable_missing_with_any_single_mask": 2672,
+        "unavoidable_background_with_any_single_mask": 48506
+      }
+    ]
+  },
+  "summary": {
+    "historical": {
+      "gestures": 16,
+      "candidate_count": 25,
+      "median": 0.2836307170539575,
+      "pooled": 0.4775442929855819,
+      "at_85": 0,
+      "regressions": 0,
+      "absolute_remaining_missing": 4062039,
+      "absolute_remaining_background": 1592287,
+      "winning_masks": {
+        "adapter:adapted_guarded": 2,
+        "multi:foreground_only_0": 1,
+        "weak-native:weak_single": 3,
+        "photometry:all_additions": 2,
+        "weak-native:native_plus_narrow": 2,
+        "edits:both_conservative": 2,
+        "guide": 1,
+        "adapter:official_tiled": 1,
+        "multi:foreground_only_1": 2
+      }
+    },
+    "current": {
+      "gestures": 16,
+      "candidate_count": 30,
+      "median": 0.6192580409529105,
+      "pooled": 0.5532461687309128,
+      "at_85": 0,
+      "regressions": 0,
+      "absolute_remaining_missing": 472642,
+      "absolute_remaining_background": 382993,
+      "winning_masks": {
+        "weak-native:native_guarded": 5,
+        "adapter:official_tiled": 1,
+        "adapter:official_dual": 4,
+        "adapter:adapted_tiled": 4,
+        "adapter:adapted_guarded": 1,
+        "adapter:adapted_dual": 1
+      }
+    }
+  },
+  "truth_based_selection_only": true,
+  "reserved_test_opened": false
+}

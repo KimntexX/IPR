@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "data_version": "v001",
+  "created_utc": "2026-11-15T20:52:29.879283+00:00",
+  "campaign": "b5-sam21-tiny-checkpoint-receipt",
+  "base_commit": "919186fd9d380f3432452b45b55d3d606d89bbf9",
+  "model_id": "sam2.1_hiera_tiny",
+  "download_url": "https://dl.fbaipublicfiles.com/segment_anything_2/092824/sam2.1_hiera_tiny.pt",
+  "official_download_script": "https://github.com/facebookresearch/sam2/blob/main/checkpoints/download_ckpts.sh",
+  "license_declaration": "https://github.com/facebookresearch/sam2#license",
+  "declared_code_and_weights_license": "Apache-2.0",
+  "size_bytes": 156008466,
+  "sha256": "7402e0d864fa82708a20fbd15bc84245c2f26dff0eb43a4b5b93452deb34be69",
+  "upstream_sha256_verified": false,
+  "hash_scope": "Local receipt fingerprint; no separately published upstream SHA-256 checked",
+  "local_path": "build-patch_detection/models/sam2.1_hiera_tiny.pt",
+  "git_ignored": true,
+  "authorization": "Explicit user approval in chat on 2026-11-15",
+  "read_check": {
+    "loader": "torch.load(map_location=cpu, weights_only=True)",
+    "torch_version": "2.9.1+cpu",
+    "tensor_count": 471,
+    "stored_tensor_elements": 38962754,
+    "result": "success"
+  },
+  "inference_run": false,
+  "photos_uploaded": false,
+  "limits": [
+    "No model code installed in this bench yet",
+    "Readable checkpoint is not a quality or latency qualification",
+    "Existing neural research environment inspected read-only; no packages changed"
+  ]
+}

@@ -1,0 +1,1308 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-11-20T09:52:51.223096+00:00",
+  "user_confirmation": "60D photos October5..15 belong to one trip; R6III August5 andAugust12 are separate series",
+  "previous_inventory": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\docs\\validation\\raw\\b5-segmentation-transfer-inventory-v001-20261120T091434Z.json",
+  "previous_inventory_sha256": "208be07dd5d4d683fe9570849a4de184a0cc50943c2e428bf175a4af5f9378e3",
+  "automated_audit": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\docs\\validation\\raw\\b5-transfer-validation-audit-v001-20261120T093934Z.json",
+  "automated_audit_sha256": "6b4162002bab552d7778559bb31a4813d0ab420008bce5fbd10c5102aff8a0da",
+  "historical_catalog_unchanged": true,
+  "historical_catalog_sha256": "cb6e4c6788d67907f98f3fd895dea8d68a3e3d164b4adf858d98b07acd15f1b2",
+  "event_overlay": [
+    {
+      "id": "4ef4e43679db9aeeee73",
+      "capture_id": "91c73b287612e2a7bc5a9cd5",
+      "leakage_group": "Canon EOS 60D|2025-01-11",
+      "split": "train",
+      "role": "existing_train",
+      "camera": "Canon EOS 60D",
+      "image": "C:\\Users\\victo\\Pictures\\Escalade\\Les_petites_ministres\\IMG_3875.JPG"
+    },
+    {
+      "id": "9919dafbf5b00ae25232",
+      "capture_id": "d77d6e2f1109011db2f3e07a",
+      "leakage_group": "Canon EOS 60D|2025-01-11",
+      "split": "train",
+      "role": "existing_train",
+      "camera": "Canon EOS 60D",
+      "image": "C:\\Users\\victo\\Pictures\\Escalade\\Paul\\IMG_3187.JPG"
+    },
+    {
+      "id": "34093d165a6607b5d90a",
+      "capture_id": "83ccce200a4b0e09158df817",
+      "leakage_group": "Canon EOS 60D|2025-02-03",
+      "split": "train",
+      "role": "existing_train",
+      "camera": "Canon EOS 60D",
+      "image": "C:\\Users\\victo\\Pictures\\Escalade\\Aldwin\\IMG_4189.JPG"
+    },
+    {
+      "id": "fac2d2e78e529b1fd70f",
+      "capture_id": "fb58f00b034aff63a1965570",
+      "leakage_group": "Canon EOS 60D|2025-02-03",
+      "split": "train",
+      "role": "existing_train",
+      "camera": "Canon EOS 60D",
+      "image": "C:\\Users\\victo\\Pictures\\Escalade\\Aldwin\\IMG_4330.JPG"
+    },
+    {
+      "id": "b15d105995b9ca054085",
+      "capture_id": "08c0b7f7029896810c795473",
+      "leakage_group": "Canon EOS 60D|2025-03-02",
+      "split": "train",
+      "role": "existing_train",
+      "camera": "Canon EOS 60D",
+      "image": "C:\\Users\\victo\\Pictures\\Escalade\\Pen_Hir\\02_03_25\\IMG_4446.JPG"
+    },
+    {
+      "id": "c328364aea5099a041ca",
+      "capture_id": "1de057fc5cb279a495633420",
+      "leakage_group": "Canon EOS 60D|2025-03-02",
+      "split": "train",
+      "role": "existing_train",
+      "camera": "Canon EOS 60D",
+      "image": "C:\\Users\\victo\\Pictures\\Escalade\\Pen_Hir\\02_03_25\\IMG_4612.JPG"
+    },
+    {
+      "id": "9b1974de89f35a161254",
+      "capture_id": "0ba0503efd96a582748049f6",
+      "leakage_group": "Canon EOS 60D|2025-03-15",
+      "split": "train",
+      "role": "training_expansion_candidate",
+      "camera": "Canon EOS 60D",
+      "image": "C:\\Users\\victo\\Pictures\\Escalade\\Lou\\IMG_5221.JPG"
+    },
+    {
+      "id": "a1762fe2d5fb27a5ceee",
+      "capture_id": "907ae09c50eab15b57f81fc4",
+      "leakage_group": "Canon EOS 60D|2025-03-15",
+      "split": "train",
+      "role": "training_expansion_candidate",
+      "camera": "Canon EOS 60D",
+      "image": "C:\\Users\\victo\\Pictures\\Escalade\\Lisa\\IMG_4767.JPG"
+    },
+    {
+      "id": "2835b629c683c95e567f",
+      "capture_id": "21d21951d5de82f5ea54dbcb",
+      "leakage_group": "Canon EOS 60D|2025-03-18",
+      "split": "train",
+      "role": "training_expansion_candidate",
+      "camera": "Canon EOS 60D",
+      "image": "C:\\Users\\victo\\Pictures\\Escalade\\Aldwin\\IMG_5245.JPG"
+    },
+    {
+      "id": "eef97b027906f121c7e0",
+      "capture_id": "7f208bd7cdb5bb33655427e8",
+      "leakage_group": "Canon EOS 60D|2025-03-18",
+      "split": "train",
+      "role": "training_expansion_candidate",
+      "camera": "Canon EOS 60D",
+      "image": "C:\\Users\\victo\\Pictures\\Escalade\\Lou\\IMG_5364.JPG"
+    },
+    {
+      "id": "35ca7287d460c71baf65",
+      "capture_id": "66c2b0826dc102e0b1b0822a",
+      "leakage_group": "Canon EOS 60D|2025-04-06",
+      "split": "train",
+      "role": "training_expansion_candidate",
+      "camera": "Canon EOS 60D",
+      "image": "C:\\Users\\victo\\Pictures\\Escalade\\Brezellec\\IMG_5466.JPG"
+    },
+    {
+      "id": "52a1740b9c5a10df95b4",
+      "capture_id": "966c9a9d6c3e27193aeb2c50",
+      "leakage_group": "Canon EOS 60D|2025-04-06",
+      "split": "train",
+      "role": "training_expansion_candidate",
+      "camera": "Canon EOS 60D",
+      "image": "C:\\Users\\victo\\Pictures\\Escalade\\Brezellec\\IMG_5804.JPG"
+    },
+    {
+      "id": "61c74b3e3f5f56277ed2",
+      "capture_id": "6746361ef43bf3116096fefa",
+      "leakage_group": "Canon EOS 60D|2025-05-29",
+      "split": "train",
+      "role": "existing_train",
+      "camera": "Canon EOS 60D",
+      "image": "C:\\Users\\victo\\Pictures\\Italie\\IMG_5869.JPG"
+    },
+    {
+      "id": "7a1fa099a35305420080",
+      "capture_id": "6331f3c15a23edf2992f9aa1",
+      "leakage_group": "Canon EOS 60D|2025-05-29",
+      "split": "train",
+      "role": "existing_train",
+      "camera": "Canon EOS 60D",
+      "image": "C:\\Users\\victo\\Pictures\\Italie\\IMG_5870.JPG"
+    },
+    {
+      "id": "2bd5f164396b8a142882",
+      "capture_id": "f9ca5c6b8d987806bf28f687",
+      "leakage_group": "Canon EOS 60D|2025-05-31",
+      "split": "train",
+      "role": "existing_train",
+      "camera": "Canon EOS 60D",
+      "image": "C:\\Users\\victo\\Pictures\\Italie\\IMG_5932.JPG"
+    },
+    {
+      "id": "f9a91953dd5591f5f717",
+      "capture_id": "131d57cf984a7b1a53cc2ae4",
+      "leakage_group": "Canon EOS 60D|2025-05-31",
+      "split": "train",
+      "role": "existing_train",
+      "camera": "Canon EOS 60D",
+      "image": "C:\\Users\\victo\\Pictures\\Italie\\IMG_5882.JPG"
+    },
+    {
+      "id": "7307028c7ddc632abbc5",
+      "capture_id": "b3c233756ee5ea062100cfc0",
+      "leakage_group": "Canon EOS 60D|2025-06-02",
+      "split": "train",
+      "role": "training_expansion_candidate",
+      "camera": "Canon EOS 60D",
+      "image": "C:\\Users\\victo\\Pictures\\Escalade\\Flo&Simon\\IMG_5956.JPG"
+    },
+    {
+      "id": "aa306e6e01ac7eb25d84",
+      "capture_id": "71be7f01d1556355dfb921df",
+      "leakage_group": "Canon EOS 60D|2025-06-02",
+      "split": "train",
+      "role": "training_expansion_candidate",
+      "camera": "Canon EOS 60D",
+      "image": "C:\\Users\\victo\\Pictures\\Italie\\IMG_5949.JPG"
+    },
+    {
+      "id": "a82dbe73c7243e9d4cd5",
+      "capture_id": "0fe63e1fbd24d6c305963559",
+      "leakage_group": "Canon EOS 60D|2025-06-04",
+      "split": "train",
+      "role": "training_expansion_candidate",
+      "camera": "Canon EOS 60D",
+      "image": "C:\\Users\\victo\\Pictures\\Escalade\\Jack&Elise\\IMG_6203.JPG"
+    },
+    {
+      "id": "c7e9f80293c99018247b",
+      "capture_id": "e2d033c02e7a2ac69daed52d",
+      "leakage_group": "Canon EOS 60D|2025-06-04",
+      "split": "train",
+      "role": "training_expansion_candidate",
+      "camera": "Canon EOS 60D",
+      "image": "C:\\Users\\victo\\Pictures\\Escalade\\Jack&Elise\\IMG_6077.JPG"
+    },
+    {
+      "id": "299db73a5c930cb3203a",
+      "capture_id": "cfba20f9ce89f131270fbb4d",
+      "leakage_group": "Canon EOS 60D|2025-06-09",
+      "split": "train",
+      "role": "training_expansion_candidate",
+      "camera": "Canon EOS 60D",
+      "image": "C:\\Users\\victo\\Pictures\\Escalade\\Svanna\\photo_traité\\Innsbruck_09_06_25\\IMG_6258-Enhanced-NR.jpg"
+    },
+    {
+      "id": "a6e153e301d93b097f94",
+      "capture_id": "77184dd6e2583cd8c184a8dd",
+      "leakage_group": "Canon EOS 60D|2025-06-09",
+      "split": "train",
+      "role": "training_expansion_candidate",
+      "camera": "Canon EOS 60D",
+      "image": "C:\\Users\\victo\\Pictures\\Escalade\\Svanna\\photo_traité\\Innsbruck_09_06_25\\IMG_6308-Enhanced-NR.jpg"
+    },
+    {
+      "id": "047326bb8fa088cd3dce",
+      "capture_id": "b8da9c4c0a215a5550e4cca0",
+      "leakage_group": "Canon EOS 60D|2025-07-12",
+      "split": "validation",
+      "role": "exposed_development_validation",
+      "camera": "Canon EOS 60D",
+      "image": "C:\\Users\\victo\\Pictures\\Paysage\\Sunset\\IMG_6556.jpg"
+    },
+    {
+      "id": "3d17b68048eb9eb9a4a6",
+      "capture_id": "19b2c487e17b9609334a0ec1",
+      "leakage_group": "Canon EOS 60D|2025-07-12",
+      "split": "validation",
+      "role": "exposed_development_validation",
+      "camera": "Canon EOS 60D",
+      "image": "C:\\Users\\victo\\Pictures\\Escalade\\Erell\\Fido\\IMG_6593.jpg"
+    },
+    {
+      "id": "50d56c010323a89ff513",
+      "capture_id": "0c0bd7a8d3ccfa11780ef7b5",
+      "leakage_group": "Canon EOS 60D|2025-10-05",
+      "split": "validation",
+      "role": "quarantined_reserved_event",
+      "camera": "Canon EOS 60D",
+      "image": "C:\\Users\\victo\\Pictures\\Paysage\\Oliana\\IMG_6873.jpg",
+      "confirmed_event_id": "user-confirmed-60d-trip-october2025"
+    },
+    {
+      "id": "ce94523544b620e4507c",
+      "capture_id": "00a656beb3fd19d6dfe9c7db",
+      "leakage_group": "Canon EOS 60D|2025-10-05",
+      "split": "validation",
+      "role": "quarantined_reserved_event",
+      "camera": "Canon EOS 60D",
+      "image": "C:\\Users\\victo\\Pictures\\Paysage\\Oliana\\IMG_6874.jpg",
+      "confirmed_event_id": "user-confirmed-60d-trip-october2025"
+    },
+    {
+      "id": "0e261c92f21a373a02ea",
+      "capture_id": "14d09ffa2cd8b2840642ae2c",
+      "leakage_group": "Canon EOS 60D|2025-10-06",
+      "split": "validation",
+      "role": "quarantined_reserved_event",
+      "camera": "Canon EOS 60D",
+      "image": "C:\\Users\\victo\\Pictures\\Escalade\\Aldwin\\Oliana\\IMG_6906.jpg",
+      "confirmed_event_id": "user-confirmed-60d-trip-october2025"
+    },
+    {
+      "id": "beaf294ca55309e1d32b",
+      "capture_id": "233b56f7bcbc5a55d66316dd",
+      "leakage_group": "Canon EOS 60D|2025-10-06",
+      "split": "validation",
+      "role": "quarantined_reserved_event",
+      "camera": "Canon EOS 60D",
+      "image": "C:\\Users\\victo\\Pictures\\Escalade\\Claire\\Oliana\\IMG_6878-2.jpg",
+      "confirmed_event_id": "user-confirmed-60d-trip-october2025"
+    },
+    {
+      "id": "5a44246aaf17d2ee8db4",
+      "capture_id": "8fa5cbcfae2726f2761c8742",
+      "leakage_group": "Canon EOS 60D|2025-10-08",
+      "split": "train",
+      "role": "quarantined_reserved_event",
+      "camera": "Canon EOS 60D",
+      "image": "C:\\Users\\victo\\Pictures\\Paysage\\Oliana\\IMG_6917.jpg",
+      "confirmed_event_id": "user-confirmed-60d-trip-october2025"
+    },
+    {
+      "id": "8c9dccdaddb10e517b7e",
+      "capture_id": "9e0741fab4662e31557e28f2",
+      "leakage_group": "Canon EOS 60D|2025-10-08",
+      "split": "train",
+      "role": "quarantined_reserved_event",
+      "camera": "Canon EOS 60D",
+      "image": "C:\\Users\\victo\\Pictures\\Escalade\\Aldwin\\Oliana\\IMG_6996.jpg",
+      "confirmed_event_id": "user-confirmed-60d-trip-october2025"
+    },
+    {
+      "id": "3fc6b5340fee4685aa94",
+      "capture_id": "9c7edce34b8f4603b9b0c047",
+      "leakage_group": "Canon EOS 60D|2025-10-09",
+      "split": "train",
+      "role": "quarantined_reserved_event",
+      "camera": "Canon EOS 60D",
+      "image": "C:\\Users\\victo\\Pictures\\Escalade\\Moi\\Oliana\\IMG_7021.jpg",
+      "confirmed_event_id": "user-confirmed-60d-trip-october2025"
+    },
+    {
+      "id": "c45c029635c85779d42b",
+      "capture_id": "618f9871372d716e9b6bffa6",
+      "leakage_group": "Canon EOS 60D|2025-10-09",
+      "split": "train",
+      "role": "quarantined_reserved_event",
+      "camera": "Canon EOS 60D",
+      "image": "C:\\Users\\victo\\Pictures\\Paysage\\Oliana\\IMG_7184.jpg",
+      "confirmed_event_id": "user-confirmed-60d-trip-october2025"
+    },
+    {
+      "id": "3c2a70ccb0bf79fd6a42",
+      "capture_id": "badee1c1a0e608d57e3922b7",
+      "leakage_group": "Canon EOS 60D|2025-10-10",
+      "split": "train",
+      "role": "quarantined_reserved_event",
+      "camera": "Canon EOS 60D",
+      "image": "C:\\Users\\victo\\Pictures\\Paysage\\Oliana\\IMG_7211-2.jpg",
+      "confirmed_event_id": "user-confirmed-60d-trip-october2025"
+    },
+    {
+      "id": "c80ed9062693da472889",
+      "capture_id": "7b32f0569e5e718530143d4b",
+      "leakage_group": "Canon EOS 60D|2025-10-12",
+      "split": "validation",
+      "role": "quarantined_reserved_event",
+      "camera": "Canon EOS 60D",
+      "image": "C:\\Users\\victo\\Pictures\\Paysage\\Oliana\\IMG_7329-2.jpg",
+      "confirmed_event_id": "user-confirmed-60d-trip-october2025"
+    },
+    {
+      "id": "caf49b53164cc54706c4",
+      "capture_id": "cfb1507245eb4943134f4936",
+      "leakage_group": "Canon EOS 60D|2025-10-12",
+      "split": "validation",
+      "role": "quarantined_reserved_event",
+      "camera": "Canon EOS 60D",
+      "image": "C:\\Users\\victo\\Pictures\\Escalade\\Claire\\Oliana\\IMG_7255.jpg",
+      "confirmed_event_id": "user-confirmed-60d-trip-october2025"
+    },
+    {
+      "id": "122eaf5708036db2cea3",
+      "capture_id": "e2e01608ee9b51d7454f2122",
+      "leakage_group": "Canon EOS 60D|2025-10-13",
+      "split": "train",
+      "role": "quarantined_reserved_event",
+      "camera": "Canon EOS 60D",
+      "image": "C:\\Users\\victo\\Pictures\\Escalade\\Moi\\Oliana\\IMG_7345.jpg",
+      "confirmed_event_id": "user-confirmed-60d-trip-october2025"
+    },
+    {
+      "id": "ec28a972cc8a9f9e5320",
+      "capture_id": "690c73e623176c9fe9e4ec28",
+      "leakage_group": "Canon EOS 60D|2025-10-13",
+      "split": "train",
+      "role": "quarantined_reserved_event",
+      "camera": "Canon EOS 60D",
+      "image": "C:\\Users\\victo\\Pictures\\Escalade\\Moi\\Oliana\\IMG_7445.jpg",
+      "confirmed_event_id": "user-confirmed-60d-trip-october2025"
+    },
+    {
+      "id": "5adeff8cb662c7838cf3",
+      "capture_id": "ef32bef357111ee827c2f4c3",
+      "leakage_group": "Canon EOS 60D|2025-10-14",
+      "split": "train",
+      "role": "quarantined_reserved_event",
+      "camera": "Canon EOS 60D",
+      "image": "C:\\Users\\victo\\Pictures\\Escalade\\Claire\\Oliana\\IMG_7449.jpg",
+      "confirmed_event_id": "user-confirmed-60d-trip-october2025"
+    },
+    {
+      "id": "ba00a3bf0f20c237d07f",
+      "capture_id": "ba00a3bf0f20c237d07f",
+      "leakage_group": "Canon EOS 60D|2025-10-14",
+      "split": "train",
+      "role": "quarantined_reserved_event",
+      "camera": "Canon EOS 60D",
+      "image": "C:\\Users\\victo\\Pictures\\Escalade\\Claire\\Oliana\\_MG_7553.jpg",
+      "confirmed_event_id": "user-confirmed-60d-trip-october2025"
+    },
+    {
+      "id": "24b9f373cd81b9e3b869",
+      "capture_id": "895bf8820273ad049bbafba8",
+      "leakage_group": "Canon EOS 60D|2025-10-15",
+      "split": "validation",
+      "role": "quarantined_reserved_event",
+      "camera": "Canon EOS 60D",
+      "image": "C:\\Users\\victo\\Pictures\\Escalade\\Moi\\Oliana\\IMG_7678-2.jpg",
+      "confirmed_event_id": "user-confirmed-60d-trip-october2025"
+    },
+    {
+      "id": "dfb0af4127e8b95c18e5",
+      "capture_id": "dfb0af4127e8b95c18e5",
+      "leakage_group": "Canon EOS 60D|2025-10-15",
+      "split": "validation",
+      "role": "quarantined_reserved_event",
+      "camera": "Canon EOS 60D",
+      "image": "C:\\Users\\victo\\Pictures\\Paysage\\Oliana\\_MG_7561.jpg",
+      "confirmed_event_id": "user-confirmed-60d-trip-october2025"
+    },
+    {
+      "id": "1ad918adafc228a25815",
+      "capture_id": "1ad918adafc228a25815",
+      "leakage_group": "Canon EOS 60D|2025-11-30",
+      "split": "train",
+      "role": "training_expansion_candidate",
+      "camera": "Canon EOS 60D",
+      "image": "C:\\Users\\victo\\Pictures\\Escalade\\30_11_25\\_MG_7910_DxO.jpg"
+    },
+    {
+      "id": "905fcc4df7cc11140171",
+      "capture_id": "905fcc4df7cc11140171",
+      "leakage_group": "Canon EOS 60D|2025-11-30",
+      "split": "train",
+      "role": "training_expansion_candidate",
+      "camera": "Canon EOS 60D",
+      "image": "C:\\Users\\victo\\Pictures\\Escalade\\30_11_25\\_MG_7862_DxO.jpg"
+    },
+    {
+      "id": "0700fed1195fffb2e46b",
+      "capture_id": "7851fe85d5bf5cd6b2d8601b",
+      "leakage_group": "Canon EOS 60D|2026-05-03",
+      "split": "train",
+      "role": "training_expansion_candidate",
+      "camera": "Canon EOS 60D",
+      "image": "C:\\Users\\victo\\Pictures\\Paysage\\IMG_8509.jpg"
+    },
+    {
+      "id": "b5d70d2513db5a7aa734",
+      "capture_id": "4465894b1200321bb9faf3c3",
+      "leakage_group": "Canon EOS 60D|2026-05-03",
+      "split": "train",
+      "role": "training_expansion_candidate",
+      "camera": "Canon EOS 60D",
+      "image": "C:\\Users\\victo\\Pictures\\Escalade\\Erell\\Fido\\IMG_8569.jpg"
+    },
+    {
+      "id": "20ac13893d8d73e68e21",
+      "capture_id": "b527439f263088b8334a190d",
+      "leakage_group": "Canon EOS 60D|2026-05-11",
+      "split": "train",
+      "role": "training_expansion_candidate",
+      "camera": "Canon EOS 60D",
+      "image": "C:\\Users\\victo\\Pictures\\Escalade\\Nico\\IMG_8658.jpg"
+    },
+    {
+      "id": "31d57e22ba296dfcae41",
+      "capture_id": "bd5d59511d6aa934364de450",
+      "leakage_group": "Canon EOS 60D|2026-05-11",
+      "split": "train",
+      "role": "training_expansion_candidate",
+      "camera": "Canon EOS 60D",
+      "image": "C:\\Users\\victo\\Pictures\\Escalade\\Vincent\\IMG_8578.jpg"
+    },
+    {
+      "id": "b3349f0a6b219c5f5956",
+      "capture_id": "d30c95c6e658e2a0e082eeca",
+      "leakage_group": "Canon EOS 60D|2026-05-24",
+      "split": "train",
+      "role": "training_expansion_candidate",
+      "camera": "Canon EOS 60D",
+      "image": "C:\\Users\\victo\\Pictures\\Paysage\\Animaux\\IMG_8677.jpg"
+    },
+    {
+      "id": "f28446c88cec943bb31e",
+      "capture_id": "f099c6c38cd1d3ee9eadad51",
+      "leakage_group": "Canon EOS 60D|2026-05-24",
+      "split": "train",
+      "role": "training_expansion_candidate",
+      "camera": "Canon EOS 60D",
+      "image": "C:\\Users\\victo\\Pictures\\Paysage\\Animaux\\IMG_8672.jpg"
+    },
+    {
+      "id": "af4ffeb77529c8fbf7c1",
+      "capture_id": "a9748f3772f1c6228b80c13b",
+      "leakage_group": "Canon EOS 60D|2026-05-30",
+      "split": "train",
+      "role": "training_expansion_candidate",
+      "camera": "Canon EOS 60D",
+      "image": "C:\\Users\\victo\\Pictures\\Paysage\\Animaux\\IMG_8723.jpg"
+    },
+    {
+      "id": "b52f5a70346dd8ccf465",
+      "capture_id": "5af33380d3c39068d0e5c0b0",
+      "leakage_group": "Canon EOS 60D|2026-05-30",
+      "split": "train",
+      "role": "training_expansion_candidate",
+      "camera": "Canon EOS 60D",
+      "image": "C:\\Users\\victo\\Pictures\\Paysage\\Animaux\\IMG_8709.jpg"
+    },
+    {
+      "id": "61475af21a9f794ddbb2",
+      "capture_id": "9f29cf6a4dabc0d05c5c4419",
+      "leakage_group": "Canon EOS 60D|2026-06-14",
+      "split": "train",
+      "role": "training_expansion_candidate",
+      "camera": "Canon EOS 60D",
+      "image": "C:\\Users\\victo\\Pictures\\Escalade\\Nico\\IMG_8773.jpg"
+    },
+    {
+      "id": "70ab8be8b8da43cd5255",
+      "capture_id": "efc692665d8bd4b52b402138",
+      "leakage_group": "Canon EOS 60D|2026-06-14",
+      "split": "train",
+      "role": "training_expansion_candidate",
+      "camera": "Canon EOS 60D",
+      "image": "C:\\Users\\victo\\Pictures\\Escalade\\Nico\\IMG_8726.jpg"
+    },
+    {
+      "id": "86d94a1bccf2f48b4df0",
+      "capture_id": "4fe09f6cb74aa2ef82afeb7b",
+      "leakage_group": "Canon EOS R6 Mark III|2026-07-11",
+      "split": "train",
+      "role": "training_expansion_candidate",
+      "camera": "Canon EOS R6 Mark III",
+      "image": "C:\\Users\\victo\\Pictures\\Paysage\\6V1A8978.jpg"
+    },
+    {
+      "id": "9b3ced4d5262ef66be10",
+      "capture_id": "74aa4790fa016a2e8db26178",
+      "leakage_group": "Canon EOS R6 Mark III|2026-07-11",
+      "split": "train",
+      "role": "training_expansion_candidate",
+      "camera": "Canon EOS R6 Mark III",
+      "image": "C:\\Users\\victo\\Pictures\\Paysage\\6V1A8931-2.jpg"
+    },
+    {
+      "id": "1e96a67990abafb952f8",
+      "capture_id": "8d05c5e6c0e8062034249d52",
+      "leakage_group": "Canon EOS R6 Mark III|2026-07-14",
+      "split": "validation",
+      "role": "exposed_development_validation",
+      "camera": "Canon EOS R6 Mark III",
+      "image": "C:\\Users\\victo\\Pictures\\Paysage\\pleneuf\\6V1A8983.jpg"
+    },
+    {
+      "id": "24fe53faf7552deb76ee",
+      "capture_id": "033977d1b23a3dc2b2ccf0da",
+      "leakage_group": "Canon EOS R6 Mark III|2026-07-14",
+      "split": "validation",
+      "role": "exposed_development_validation",
+      "camera": "Canon EOS R6 Mark III",
+      "image": "C:\\Users\\victo\\Pictures\\Paysage\\pleneuf\\6V1A8988.jpg"
+    },
+    {
+      "id": "622b6e563d54f851d524",
+      "capture_id": "69c19d09fb82ae39d4f30d97",
+      "leakage_group": "Canon EOS R6 Mark III|2026-07-15",
+      "split": "train",
+      "role": "training_expansion_candidate",
+      "camera": "Canon EOS R6 Mark III",
+      "image": "C:\\Users\\victo\\Pictures\\Paysage\\pleneuf\\6V1A9018-2.jpg"
+    },
+    {
+      "id": "d86d97064a253636d6fc",
+      "capture_id": "52f58e567a2f589795086fb4",
+      "leakage_group": "Canon EOS R6 Mark III|2026-07-15",
+      "split": "train",
+      "role": "training_expansion_candidate",
+      "camera": "Canon EOS R6 Mark III",
+      "image": "C:\\Users\\victo\\Pictures\\Paysage\\pleneuf\\6V1A9015-2.jpg"
+    },
+    {
+      "id": "8fbb75cc9e16775d748d",
+      "capture_id": "9607a7762c2a2f15eff48f8d",
+      "leakage_group": "Canon EOS R6 Mark III|2026-07-17",
+      "split": "train",
+      "role": "training_expansion_candidate",
+      "camera": "Canon EOS R6 Mark III",
+      "image": "C:\\Users\\victo\\Pictures\\Paysage\\nigth\\6V1A9238-2.jpg"
+    },
+    {
+      "id": "9d5dce89b334663fea0a",
+      "capture_id": "30314d1faa3f3ea2b617db5c",
+      "leakage_group": "Canon EOS R6 Mark III|2026-07-17",
+      "split": "train",
+      "role": "training_expansion_candidate",
+      "camera": "Canon EOS R6 Mark III",
+      "image": "C:\\Users\\victo\\Pictures\\Paysage\\nigth\\6V1A9228.jpg"
+    },
+    {
+      "id": "053551f338747b2d9377",
+      "capture_id": "6f63f25f1558390a6a449e25",
+      "leakage_group": "Canon EOS R6 Mark III|2026-07-21",
+      "split": "validation",
+      "role": "exposed_development_validation",
+      "camera": "Canon EOS R6 Mark III",
+      "image": "C:\\Users\\victo\\Pictures\\Escalade\\Marianne\\6V1A9240.jpg"
+    },
+    {
+      "id": "5fa4e7524de06f67e3c9",
+      "capture_id": "c34a68530d7395aaeb4eba83",
+      "leakage_group": "Canon EOS R6 Mark III|2026-07-21",
+      "split": "validation",
+      "role": "exposed_development_validation",
+      "camera": "Canon EOS R6 Mark III",
+      "image": "C:\\Users\\victo\\Pictures\\Escalade\\Lou\\6V1A9922.jpg"
+    },
+    {
+      "id": "7e70de4a7dc32d269dba",
+      "capture_id": "ea0b7e70f0b9cb4d6fa701a9",
+      "leakage_group": "Canon EOS R6 Mark III|2026-08-05",
+      "split": "train",
+      "role": "existing_train",
+      "camera": "Canon EOS R6 Mark III",
+      "image": "C:\\Users\\victo\\Pictures\\Paysage\\fleur\\6V1A0025.jpg"
+    },
+    {
+      "id": "cfd66fcb42967c6014e2",
+      "capture_id": "c906b7ef9e018196bec28644",
+      "leakage_group": "Canon EOS R6 Mark III|2026-08-05",
+      "split": "train",
+      "role": "existing_train",
+      "camera": "Canon EOS R6 Mark III",
+      "image": "C:\\Users\\victo\\Pictures\\Paysage\\fleur\\6V1A0097.jpg"
+    },
+    {
+      "id": "493af9b88ff8844b7753",
+      "capture_id": "f147d4f98fa856fc6febcf0f",
+      "leakage_group": "Canon EOS R6 Mark III|2026-08-12",
+      "split": "validation",
+      "role": "validation_candidate_pending_review",
+      "camera": "Canon EOS R6 Mark III",
+      "image": "C:\\Users\\victo\\Pictures\\Paysage\\6V1A0136-2.jpg"
+    },
+    {
+      "id": "ed8111c66297de4478e5",
+      "capture_id": "5832bd07058deb381032206e",
+      "leakage_group": "Canon EOS R6 Mark III|2026-08-12",
+      "split": "validation",
+      "role": "validation_candidate_pending_review",
+      "camera": "Canon EOS R6 Mark III",
+      "image": "C:\\Users\\victo\\Pictures\\Paysage\\nigth\\6V1A0211-2.jpg"
+    },
+    {
+      "id": "609677f56f93486ca598",
+      "capture_id": "7c03271e10d53423b4616f61",
+      "leakage_group": "Canon EOS R6 Mark III|2026-08-16",
+      "split": "train",
+      "role": "training_expansion_candidate",
+      "camera": "Canon EOS R6 Mark III",
+      "image": "C:\\Users\\victo\\Pictures\\Paysage\\nigth\\6V1A0233-2.jpg"
+    },
+    {
+      "id": "f39578514778d27eeb79",
+      "capture_id": "938cfb7c7a331fe6784fdd32",
+      "leakage_group": "Canon EOS R6 Mark III|2026-08-16",
+      "split": "train",
+      "role": "training_expansion_candidate",
+      "camera": "Canon EOS R6 Mark III",
+      "image": "C:\\Users\\victo\\Pictures\\Paysage\\Flou\\6V1A0277.jpg"
+    },
+    {
+      "id": "2d6861e9b064877aeac9",
+      "capture_id": "4e63674a1877aefb76fc113f",
+      "leakage_group": "Canon EOS R6 Mark III|2026-08-23",
+      "split": "validation",
+      "role": "exposed_development_validation",
+      "camera": "Canon EOS R6 Mark III",
+      "image": "C:\\Users\\victo\\Pictures\\Escalade\\23-08-26\\6V1A0278.jpg"
+    },
+    {
+      "id": "91614b61829a1baa93fa",
+      "capture_id": "1c3d1761ebdb50212c962f5b",
+      "leakage_group": "Canon EOS R6 Mark III|2026-08-23",
+      "split": "validation",
+      "role": "exposed_development_validation",
+      "camera": "Canon EOS R6 Mark III",
+      "image": "C:\\Users\\victo\\Pictures\\Escalade\\23-08-26\\6V1A0641.jpg"
+    },
+    {
+      "id": "6e3848bc75040f78b0b6",
+      "capture_id": "867a077a1cc1e63730568d1f",
+      "leakage_group": "Canon EOS R6 Mark III|2026-08-25",
+      "split": "train",
+      "role": "existing_train",
+      "camera": "Canon EOS R6 Mark III",
+      "image": "C:\\Users\\victo\\Pictures\\Escalade\\Lauriane\\6V1A0770.jpg"
+    },
+    {
+      "id": "a9c8a94ba7bc18ba4195",
+      "capture_id": "7bfc33472abf3bdac754c9e1",
+      "leakage_group": "Canon EOS R6 Mark III|2026-08-25",
+      "split": "train",
+      "role": "existing_train",
+      "camera": "Canon EOS R6 Mark III",
+      "image": "C:\\Users\\victo\\Pictures\\Escalade\\Lauriane\\6V1A1230.jpg"
+    },
+    {
+      "id": "88c44cf540ddb5f0bc95",
+      "capture_id": "5bd1064c17cbf47fd12cffd9",
+      "leakage_group": "Canon EOS R7|2025-09-13",
+      "split": "validation",
+      "role": "validation_candidate_pending_review",
+      "camera": "Canon EOS R7",
+      "image": "C:\\Users\\victo\\Pictures\\Escalade\\Saula\\PT\\7Y6A7618.jpg"
+    },
+    {
+      "id": "d038fcc50842ad0e672c",
+      "capture_id": "afa273486d5ee42a230bb672",
+      "leakage_group": "Canon EOS R7|2025-09-13",
+      "split": "validation",
+      "role": "validation_candidate_pending_review",
+      "camera": "Canon EOS R7",
+      "image": "C:\\Users\\victo\\Pictures\\Escalade\\Saula\\PT\\7Y6A7089.jpg"
+    },
+    {
+      "id": "e4116b259f3d0b80ca2a",
+      "capture_id": "85ef133555eddc886437e07f",
+      "leakage_group": "Canon EOS 60D|2025-03-13",
+      "split": "test",
+      "role": "locked_test",
+      "camera": "Canon EOS 60D"
+    },
+    {
+      "id": "ee1ff7b4404dfc9a7f59",
+      "capture_id": "d033d91e3931ac2423d7fa93",
+      "leakage_group": "Canon EOS 60D|2025-03-13",
+      "split": "test",
+      "role": "locked_test",
+      "camera": "Canon EOS 60D"
+    },
+    {
+      "id": "544ce46236bdeb97be20",
+      "capture_id": "12119124051196cc1b5f7f97",
+      "leakage_group": "Canon EOS 60D|2025-06-03",
+      "split": "test",
+      "role": "locked_test",
+      "camera": "Canon EOS 60D"
+    },
+    {
+      "id": "f2e249247d39747a6b46",
+      "capture_id": "95d4171b7a8cd0647fde8bea",
+      "leakage_group": "Canon EOS 60D|2025-06-03",
+      "split": "test",
+      "role": "locked_test",
+      "camera": "Canon EOS 60D"
+    },
+    {
+      "id": "1acbff0eae15e10c8071",
+      "capture_id": "dd3894b0dfbe194c8851f845",
+      "leakage_group": "Canon EOS 60D|2025-06-08",
+      "split": "test",
+      "role": "locked_test",
+      "camera": "Canon EOS 60D"
+    },
+    {
+      "id": "c564367df9bc25f7fd4c",
+      "capture_id": "90599da4397504856f021335",
+      "leakage_group": "Canon EOS 60D|2025-06-08",
+      "split": "test",
+      "role": "locked_test",
+      "camera": "Canon EOS 60D"
+    },
+    {
+      "id": "03ddbbf18cfb07d0044f",
+      "capture_id": "24b62120c23bb8d4e9be5d9c",
+      "leakage_group": "Canon EOS 60D|2025-06-21",
+      "split": "test",
+      "role": "locked_test",
+      "camera": "Canon EOS 60D"
+    },
+    {
+      "id": "9cc8f8d62c72be9b35a5",
+      "capture_id": "ad673ae273fe985d145fcfa1",
+      "leakage_group": "Canon EOS 60D|2025-06-21",
+      "split": "test",
+      "role": "locked_test",
+      "camera": "Canon EOS 60D"
+    },
+    {
+      "id": "5a4ad3081a061cadfaab",
+      "capture_id": "5398ca4e565b6e9ab3838ec7",
+      "leakage_group": "Canon EOS 60D|2025-07-11",
+      "split": "test",
+      "role": "locked_test",
+      "camera": "Canon EOS 60D"
+    },
+    {
+      "id": "64ce88eabfe189a65e3a",
+      "capture_id": "cd0430adc9471c5c20d1b7c8",
+      "leakage_group": "Canon EOS 60D|2025-07-11",
+      "split": "test",
+      "role": "locked_test",
+      "camera": "Canon EOS 60D"
+    },
+    {
+      "id": "23b8809ac90acc81d718",
+      "capture_id": "22aaebc7d817d11ff8b289d8",
+      "leakage_group": "Canon EOS 60D|2025-10-11",
+      "split": "test",
+      "role": "locked_test",
+      "camera": "Canon EOS 60D",
+      "confirmed_event_id": "user-confirmed-60d-trip-october2025"
+    },
+    {
+      "id": "9a3158e5eb120aca6abb",
+      "capture_id": "ee0b1cc462ea7deb2d3e0fd6",
+      "leakage_group": "Canon EOS 60D|2025-10-11",
+      "split": "test",
+      "role": "locked_test",
+      "camera": "Canon EOS 60D",
+      "confirmed_event_id": "user-confirmed-60d-trip-october2025"
+    },
+    {
+      "id": "11581d1ec7e6221a4759",
+      "capture_id": "d2049f0cce42358dd4df6242",
+      "leakage_group": "Canon EOS 60D|2026-05-02",
+      "split": "test",
+      "role": "locked_test",
+      "camera": "Canon EOS 60D"
+    },
+    {
+      "id": "f10161ab28a550e15a25",
+      "capture_id": "5de704654ff6b2299e1f3ac1",
+      "leakage_group": "Canon EOS 60D|2026-05-02",
+      "split": "test",
+      "role": "locked_test",
+      "camera": "Canon EOS 60D"
+    },
+    {
+      "id": "29a98aca946ea9c4b8d4",
+      "capture_id": "4c5e282019180b65dc277a11",
+      "leakage_group": "Canon EOS 60D|2026-07-17",
+      "split": "test",
+      "role": "locked_test",
+      "camera": "Canon EOS 60D"
+    },
+    {
+      "id": "5938494b41c73ada912f",
+      "capture_id": "1e4d08f506782e6c63ceb6a7",
+      "leakage_group": "Canon EOS 60D|2026-07-17",
+      "split": "test",
+      "role": "locked_test",
+      "camera": "Canon EOS 60D"
+    },
+    {
+      "id": "0cbcef271f2f2bb012dc",
+      "capture_id": "70947157a73a470565581c84",
+      "leakage_group": "Canon EOS R6 Mark III|2026-07-16",
+      "split": "test",
+      "role": "locked_test",
+      "camera": "Canon EOS R6 Mark III"
+    },
+    {
+      "id": "97b9990cabe55f3b5841",
+      "capture_id": "5debdef64be4c93618accb0f",
+      "leakage_group": "Canon EOS R6 Mark III|2026-07-16",
+      "split": "test",
+      "role": "locked_test",
+      "camera": "Canon EOS R6 Mark III"
+    },
+    {
+      "id": "ae32d9495bb8ab46c301",
+      "capture_id": "12c4a3596671d7de286e0407",
+      "leakage_group": "Canon EOS R6 Mark III|2026-08-13",
+      "split": "test",
+      "role": "locked_test",
+      "camera": "Canon EOS R6 Mark III"
+    },
+    {
+      "id": "ae9c1139bc1b60f8c69d",
+      "capture_id": "c48ae35bcc964b1b38b2a9cb",
+      "leakage_group": "Canon EOS R6 Mark III|2026-08-13",
+      "split": "test",
+      "role": "locked_test",
+      "camera": "Canon EOS R6 Mark III"
+    },
+    {
+      "id": "requested-6V1A9425-0e16fade52",
+      "capture_id": "ecbd4489e00d56ac681126ab",
+      "leakage_group": "Canon EOS R6 Mark III|2026-10-13",
+      "split": "train",
+      "role": "existing_train",
+      "camera": "Canon EOS R6 Mark III",
+      "image": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\requested-sources\\6V1A9425.png"
+    },
+    {
+      "id": "requested-6V1A9464-2abbbae3f5",
+      "capture_id": "fe5e4f3e66abc068d1048c1e",
+      "leakage_group": "Canon EOS R6 Mark III|2026-10-13",
+      "split": "train",
+      "role": "existing_train",
+      "camera": "Canon EOS R6 Mark III",
+      "image": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\requested-sources\\6V1A9464.png"
+    },
+    {
+      "id": "requested-6V1A9498-72b91441b7",
+      "capture_id": "be6a68f693b23272404ec34a",
+      "leakage_group": "Canon EOS R6 Mark III|2026-10-13",
+      "split": "train",
+      "role": "existing_train",
+      "camera": "Canon EOS R6 Mark III",
+      "image": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\requested-sources\\6V1A9498.png"
+    },
+    {
+      "id": "requested-6V1A9549-18acaf565b",
+      "capture_id": "b860d1fda3556a4c24a6f7e6",
+      "leakage_group": "Canon EOS R6 Mark III|2026-10-13",
+      "split": "train",
+      "role": "existing_train",
+      "camera": "Canon EOS R6 Mark III",
+      "image": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\requested-sources\\6V1A9549.png"
+    },
+    {
+      "id": "requested-6V1A9584-b35d3693ad",
+      "capture_id": "4b4215a8d87d8109b6e725d1",
+      "leakage_group": "Canon EOS R6 Mark III|2026-10-13",
+      "split": "train",
+      "role": "existing_train",
+      "camera": "Canon EOS R6 Mark III",
+      "image": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\requested-sources\\6V1A9584.png"
+    },
+    {
+      "id": "requested-6V1A9616-cbd035cbf4",
+      "capture_id": "26288f13c3f7e62abaf1373c",
+      "leakage_group": "Canon EOS R6 Mark III|2026-10-13",
+      "split": "train",
+      "role": "existing_train",
+      "camera": "Canon EOS R6 Mark III",
+      "image": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\requested-sources\\6V1A9616.png"
+    },
+    {
+      "id": "requested-6V1A0278-daaf915f84",
+      "capture_id": "4e63674a1877aefb76fc113f",
+      "leakage_group": "Canon EOS R6 Mark III|2026-08-23",
+      "split": "validation",
+      "role": "exposed_development_validation",
+      "camera": "Canon EOS R6 Mark III",
+      "image": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\requested-sources\\6V1A0278.png"
+    },
+    {
+      "id": "requested-6V1A0360-ca5084ba67",
+      "capture_id": "63a9f862bf86a8407601869c",
+      "leakage_group": "Canon EOS R6 Mark III|2026-08-23",
+      "split": "validation",
+      "role": "exposed_development_validation",
+      "camera": "Canon EOS R6 Mark III",
+      "image": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\requested-sources\\6V1A0360.png"
+    },
+    {
+      "id": "requested-6V1A0435-f9acf20e9e",
+      "capture_id": "77ad9056d3c6f68b159601cf",
+      "leakage_group": "Canon EOS R6 Mark III|2026-08-23",
+      "split": "validation",
+      "role": "exposed_development_validation",
+      "camera": "Canon EOS R6 Mark III",
+      "image": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\requested-sources\\6V1A0435.png"
+    },
+    {
+      "id": "requested-6V1A0509-a49cd6ceb4",
+      "capture_id": "db4ac6a5f589bee88de6e6c2",
+      "leakage_group": "Canon EOS R6 Mark III|2026-08-23",
+      "split": "validation",
+      "role": "exposed_development_validation",
+      "camera": "Canon EOS R6 Mark III",
+      "image": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\requested-sources\\6V1A0509.png"
+    },
+    {
+      "id": "requested-6V1A0576-08ed70aeb7",
+      "capture_id": "b573c7d3b7caf2c90b5c609e",
+      "leakage_group": "Canon EOS R6 Mark III|2026-08-23",
+      "split": "validation",
+      "role": "exposed_development_validation",
+      "camera": "Canon EOS R6 Mark III",
+      "image": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\requested-sources\\6V1A0576.png"
+    },
+    {
+      "id": "requested-6V1A0643-5b0ffa146f",
+      "capture_id": "d0623f5170943b8a17951e10",
+      "leakage_group": "Canon EOS R6 Mark III|2026-08-23",
+      "split": "validation",
+      "role": "exposed_development_validation",
+      "camera": "Canon EOS R6 Mark III",
+      "image": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\requested-sources\\6V1A0643.png"
+    },
+    {
+      "id": "requested-6V1A0281-ea9d2e0d03",
+      "capture_id": "7c692bdf125267aad5637743",
+      "leakage_group": "Canon EOS R6 Mark III|2026-08-23",
+      "split": "validation",
+      "role": "exposed_development_validation",
+      "camera": "Canon EOS R6 Mark III",
+      "image": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\requested-sources\\6V1A0281.png"
+    },
+    {
+      "id": "requested-6V1A0283-6af2472b0d",
+      "capture_id": "3985ecf782aad636f3eb7a62",
+      "leakage_group": "Canon EOS R6 Mark III|2026-08-23",
+      "split": "validation",
+      "role": "exposed_development_validation",
+      "camera": "Canon EOS R6 Mark III",
+      "image": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\requested-sources\\6V1A0283.png"
+    },
+    {
+      "id": "requested-6V1A0290-5ee06eff9e",
+      "capture_id": "367f63219e2430e2b1f99615",
+      "leakage_group": "Canon EOS R6 Mark III|2026-08-23",
+      "split": "validation",
+      "role": "exposed_development_validation",
+      "camera": "Canon EOS R6 Mark III",
+      "image": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\requested-sources\\6V1A0290.png"
+    },
+    {
+      "id": "requested-6V1A0294-5d383b9162",
+      "capture_id": "d29fb764e7be22cd50accc88",
+      "leakage_group": "Canon EOS R6 Mark III|2026-08-23",
+      "split": "validation",
+      "role": "exposed_development_validation",
+      "camera": "Canon EOS R6 Mark III",
+      "image": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\requested-sources\\6V1A0294.png"
+    },
+    {
+      "id": "requested-6V1A0295-ee7b5b6b2a",
+      "capture_id": "432ae4289a338ca7ff1f7128",
+      "leakage_group": "Canon EOS R6 Mark III|2026-08-23",
+      "split": "validation",
+      "role": "exposed_development_validation",
+      "camera": "Canon EOS R6 Mark III",
+      "image": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\requested-sources\\6V1A0295.png"
+    },
+    {
+      "id": "requested-6V1A0298-2e60e807d1",
+      "capture_id": "c9e0d0bb0ba61d31fc2969ab",
+      "leakage_group": "Canon EOS R6 Mark III|2026-08-23",
+      "split": "validation",
+      "role": "exposed_development_validation",
+      "camera": "Canon EOS R6 Mark III",
+      "image": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\requested-sources\\6V1A0298.png"
+    },
+    {
+      "id": "requested-6V1A0301-789d79ffa7",
+      "capture_id": "1a16a39c61adfe07844977df",
+      "leakage_group": "Canon EOS R6 Mark III|2026-08-23",
+      "split": "validation",
+      "role": "exposed_development_validation",
+      "camera": "Canon EOS R6 Mark III",
+      "image": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\requested-sources\\6V1A0301.png"
+    },
+    {
+      "id": "requested-6V1A0457-e99b1a60fa",
+      "capture_id": "5440f1d45fc214062bec9485",
+      "leakage_group": "Canon EOS R6 Mark III|2026-08-23",
+      "split": "validation",
+      "role": "exposed_development_validation",
+      "camera": "Canon EOS R6 Mark III",
+      "image": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\requested-sources\\6V1A0457.png"
+    },
+    {
+      "id": "requested-6V1A0469-9f1653a1bb",
+      "capture_id": "37eab0020acaff76d7bd1027",
+      "leakage_group": "Canon EOS R6 Mark III|2026-08-23",
+      "split": "validation",
+      "role": "exposed_development_validation",
+      "camera": "Canon EOS R6 Mark III",
+      "image": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\requested-sources\\6V1A0469.png"
+    },
+    {
+      "id": "requested-6V1A9433-789cdd4749",
+      "capture_id": "42d8a2bfdd81bb02642353f2",
+      "leakage_group": "Canon EOS R6 Mark III|2026-10-13",
+      "split": "train",
+      "role": "existing_train",
+      "camera": "Canon EOS R6 Mark III",
+      "image": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\requested-sources\\6V1A9433.png"
+    },
+    {
+      "id": "requested-6V1A9437-2e6f9c77a1",
+      "capture_id": "ee1ff22b9001a63614080eec",
+      "leakage_group": "Canon EOS R6 Mark III|2026-10-13",
+      "split": "train",
+      "role": "existing_train",
+      "camera": "Canon EOS R6 Mark III",
+      "image": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\requested-sources\\6V1A9437.png"
+    },
+    {
+      "id": "requested-6V1A9440-6ed543fca1",
+      "capture_id": "4cacf00a6096b9cc6ccb6898",
+      "leakage_group": "Canon EOS R6 Mark III|2026-10-13",
+      "split": "train",
+      "role": "existing_train",
+      "camera": "Canon EOS R6 Mark III",
+      "image": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\requested-sources\\6V1A9440.png"
+    }
+  ],
+  "quarantined_non_test_count": 17,
+  "quarantine_by_historical_split": {
+    "validation": 8,
+    "train": 9
+  },
+  "reserved_test_cases_opened": 0,
+  "training_expansion_candidates_remaining": 32,
+  "annotation_catalog": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\catalog-transfer-validation-v002-20261120T095244Z.json",
+  "annotation_catalog_sha256": "5e45d8e289e44676e08584b92c2aca91e715e7a5f99aeeef4e6bc31cd5a1e475",
+  "annotation_catalog_snapshot": {
+    "schema_version": 1,
+    "campaign": "b5-transfer-validation-event-safe",
+    "policy": "Manual-only annotation queue. Confirmed October2025 trip excluded because it contains reserved test cases.",
+    "manual_group_review_required": true,
+    "parent_catalog_sha256": "cb6e4c6788d67907f98f3fd895dea8d68a3e3d164b4adf858d98b07acd15f1b2",
+    "groups": {
+      "Canon EOS R6 Mark III|2026-08-12": "validation",
+      "Canon EOS R7|2025-09-13": "validation",
+      "Canon EOS 60D|2025-01-26": "validation",
+      "Canon EOS 60D|2025-12-25": "validation",
+      "Canon EOS 60D|2026-01-20": "validation",
+      "Canon EOS 60D|2026-04-26": "validation"
+    },
+    "cases": [
+      {
+        "id": "493af9b88ff8844b7753",
+        "image": "C:\\Users\\victo\\Pictures\\Paysage\\6V1A0136-2.jpg",
+        "camera": "Canon EOS R6 Mark III",
+        "session": "Canon EOS R6 Mark III|2026-08-12",
+        "split": "validation",
+        "source_hint": {
+          "camera": "Canon EOS R6 Mark III",
+          "taken": "2026:08:12 20:10:35"
+        },
+        "leakage_group": "Canon EOS R6 Mark III|2026-08-12",
+        "capture_id": "f147d4f98fa856fc6febcf0f",
+        "manual_only": true
+      },
+      {
+        "id": "ed8111c66297de4478e5",
+        "image": "C:\\Users\\victo\\Pictures\\Paysage\\nigth\\6V1A0211-2.jpg",
+        "camera": "Canon EOS R6 Mark III",
+        "session": "Canon EOS R6 Mark III|2026-08-12",
+        "split": "validation",
+        "source_hint": {
+          "camera": "Canon EOS R6 Mark III",
+          "taken": "2026:08:12 23:45:22"
+        },
+        "leakage_group": "Canon EOS R6 Mark III|2026-08-12",
+        "capture_id": "5832bd07058deb381032206e",
+        "manual_only": true
+      },
+      {
+        "id": "88c44cf540ddb5f0bc95",
+        "image": "C:\\Users\\victo\\Pictures\\Escalade\\Saula\\PT\\7Y6A7618.jpg",
+        "camera": "Canon EOS R7",
+        "session": "Canon EOS R7|2025-09-13",
+        "split": "validation",
+        "source_hint": {
+          "camera": "Canon EOS R7",
+          "taken": "2025:09:13 20:35:44"
+        },
+        "leakage_group": "Canon EOS R7|2025-09-13",
+        "capture_id": "5bd1064c17cbf47fd12cffd9",
+        "manual_only": true
+      },
+      {
+        "id": "d038fcc50842ad0e672c",
+        "image": "C:\\Users\\victo\\Pictures\\Escalade\\Saula\\PT\\7Y6A7089.jpg",
+        "camera": "Canon EOS R7",
+        "session": "Canon EOS R7|2025-09-13",
+        "split": "validation",
+        "source_hint": {
+          "camera": "Canon EOS R7",
+          "taken": "2025:09:13 16:13:35"
+        },
+        "leakage_group": "Canon EOS R7|2025-09-13",
+        "capture_id": "afa273486d5ee42a230bb672",
+        "manual_only": true
+      },
+      {
+        "id": "93cbbd6d51feee6e21e2",
+        "image": "C:\\Users\\victo\\Pictures\\photo_alea\\IMG_3951.JPG",
+        "camera": "Canon EOS 60D",
+        "session": "Canon EOS 60D|2025-01-26",
+        "leakage_group": "Canon EOS 60D|2025-01-26",
+        "capture_id": "94b7b7cdf6127bbfcee29252",
+        "split": "validation",
+        "manual_only": true,
+        "source_hint": {
+          "camera": "Canon EOS 60D",
+          "taken": "2025:01:26 18:53:55"
+        },
+        "source_sha256": "5ec946d8d29f4b315ae933d4f6c87ee66c9e484ae6abae315bd7137e70e41d72",
+        "selection": "New-session metadata quartiles, manually inspected source only; no model scores"
+      },
+      {
+        "id": "743d8f0631e82cd42ef7",
+        "image": "C:\\Users\\victo\\Pictures\\photo_alea\\IMG_3986.JPG",
+        "camera": "Canon EOS 60D",
+        "session": "Canon EOS 60D|2025-01-26",
+        "leakage_group": "Canon EOS 60D|2025-01-26",
+        "capture_id": "53bac213c3b6cc7995745530",
+        "split": "validation",
+        "manual_only": true,
+        "source_hint": {
+          "camera": "Canon EOS 60D",
+          "taken": "2025:01:26 18:56:42"
+        },
+        "source_sha256": "86f66146aaae7dd7922f59a8773f85e8e03ebb5564efc7cf9ba7e7b44730ec46",
+        "selection": "New-session metadata quartiles, manually inspected source only; no model scores"
+      },
+      {
+        "id": "76b40aca7189f9df447f",
+        "image": "C:\\Users\\victo\\Pictures\\Famille\\Noel_25\\IMG_8002.jpg",
+        "camera": "Canon EOS 60D",
+        "session": "Canon EOS 60D|2025-12-25",
+        "leakage_group": "Canon EOS 60D|2025-12-25",
+        "capture_id": "d366275a743027daa6fe5d2d",
+        "split": "validation",
+        "manual_only": true,
+        "source_hint": {
+          "camera": "Canon EOS 60D",
+          "taken": "2025:12:25 14:42:47"
+        },
+        "source_sha256": "cda9e9cb2dd9ef75c1df3c4acd759b41dafcf944af5867bd2697fa1ae1571e03",
+        "selection": "New-session metadata quartiles, manually inspected source only; no model scores"
+      },
+      {
+        "id": "b8e2b8da07729e9d2112",
+        "image": "C:\\Users\\victo\\Pictures\\Famille\\Noel_25\\IMG_8022.jpg",
+        "camera": "Canon EOS 60D",
+        "session": "Canon EOS 60D|2025-12-25",
+        "leakage_group": "Canon EOS 60D|2025-12-25",
+        "capture_id": "47cf57bd56613988578fedf1",
+        "split": "validation",
+        "manual_only": true,
+        "source_hint": {
+          "camera": "Canon EOS 60D",
+          "taken": "2025:12:25 14:49:11"
+        },
+        "source_sha256": "d90a268960a17768685b129af539eb75cff3d8eb99b48781359f214c3b6342a3",
+        "selection": "New-session metadata quartiles, manually inspected source only; no model scores"
+      },
+      {
+        "id": "e4950e2b96c2c3eb8e27",
+        "image": "C:\\Users\\victo\\Pictures\\Aurore_boreale\\20_01_26\\IMG_8109.jpg",
+        "camera": "Canon EOS 60D",
+        "session": "Canon EOS 60D|2026-01-20",
+        "leakage_group": "Canon EOS 60D|2026-01-20",
+        "capture_id": "607c3659d10170c23f69c5ec",
+        "split": "validation",
+        "manual_only": true,
+        "source_hint": {
+          "camera": "Canon EOS 60D",
+          "taken": "2026:01:20 00:37:13"
+        },
+        "source_sha256": "c0a0ec9be84ada5a56966303b359dc8b5a54aadbf1206d2eb65556039b8c0056",
+        "selection": "New-session metadata quartiles, manually inspected source only; no model scores"
+      },
+      {
+        "id": "8427201ca8d14c26874b",
+        "image": "C:\\Users\\victo\\Pictures\\Aurore_boreale\\20_01_26\\IMG_8116.jpg",
+        "camera": "Canon EOS 60D",
+        "session": "Canon EOS 60D|2026-01-20",
+        "leakage_group": "Canon EOS 60D|2026-01-20",
+        "capture_id": "5521262ea45be2eb4615fac0",
+        "split": "validation",
+        "manual_only": true,
+        "source_hint": {
+          "camera": "Canon EOS 60D",
+          "taken": "2026:01:20 00:58:48"
+        },
+        "source_sha256": "b831946014e21fdec4ce127d73efbe29f0337f928b70f5490e7251ea894572d3",
+        "selection": "New-session metadata quartiles, manually inspected source only; no model scores"
+      },
+      {
+        "id": "6fd30536118e45a6723a",
+        "image": "C:\\Users\\victo\\Pictures\\photo_traite\\IMG_8379_DxO.jpg",
+        "camera": "Canon EOS 60D",
+        "session": "Canon EOS 60D|2026-04-26",
+        "leakage_group": "Canon EOS 60D|2026-04-26",
+        "capture_id": "5024c8bb4c7806f2654946d6",
+        "split": "validation",
+        "manual_only": true,
+        "source_hint": {
+          "camera": "Canon EOS 60D",
+          "taken": "2026:04:26 16:18:27"
+        },
+        "source_sha256": "0463933c546cfd12815127021f48f25aaadefa700926231d246f335730cb7de8",
+        "selection": "New-session metadata quartiles, manually inspected source only; no model scores"
+      },
+      {
+        "id": "f1782da4c9d62204954a",
+        "image": "C:\\Users\\victo\\Pictures\\photo_traite\\IMG_8429_DxO.jpg",
+        "camera": "Canon EOS 60D",
+        "session": "Canon EOS 60D|2026-04-26",
+        "leakage_group": "Canon EOS 60D|2026-04-26",
+        "capture_id": "472d315605133a9eb46d73b6",
+        "split": "validation",
+        "manual_only": true,
+        "source_hint": {
+          "camera": "Canon EOS 60D",
+          "taken": "2026:04:26 17:30:27"
+        },
+        "source_sha256": "326c9e538431f0b901d6acddc05ddad0b7252be2199bbfe3f91d15eac14ac0b5",
+        "selection": "New-session metadata quartiles, manually inspected source only; no model scores"
+      }
+    ]
+  },
+  "annotation_launcher": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\Start-B5-Validation-Transfert.cmd",
+  "worklist_contact_sheet": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\event-safe-validation-20261120T095244Z\\validation-worklist.png",
+  "worklist_sha256": "b94d41832d32e941c1ee8604164a224604443719aa2859a702822429b632d6a2",
+  "potential_similarity_pairs": [],
+  "models_applied_to_candidates": false,
+  "training_started": false,
+  "independent_validation_qualified": false,
+  "human_masks_goal_min": 24,
+  "human_masks_goal_preferred": 36,
+  "limits": [
+    "Source audit99records passed exact identities and dHash flags but is not a complete exposure/scene audit",
+    "Same-date replacements remain candidate event groups until source context is confirmed",
+    "The reserved event restriction applies to future training/validation; it does not retroactively certify earlier exposure",
+    "New queue is a filtered manual subset; existing catalogs and all old annotations remain intact"
+  ]
+}

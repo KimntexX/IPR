@@ -1,0 +1,80 @@
+{
+  "campaign_id": "p1-geometry-v001-20261129T173128Z",
+  "schema_version": 1,
+  "data_version": 1,
+  "measured_at_utc": "2026-11-29T17:31:28.500518+00:00",
+  "candidate_commit": "1213ade",
+  "reference_commit": "67b0ac4",
+  "analyzer_version": 1,
+  "protocol_version": 1,
+  "analyzer": "tests/editor_geometry_test.cpp --photo-audit with mask delta analysis",
+  "protocol": "P1/#31 perspective, mask anchored and export at full resolution",
+  "geometry": {
+    "rotation_degrees": 11,
+    "vertical": 12,
+    "crop": [
+      0.09,
+      0.08,
+      0.82,
+      0.84
+    ]
+  },
+  "mask": {
+    "kind": "radial",
+    "center": [
+      0.43,
+      0.52
+    ],
+    "radii": [
+      0.18,
+      0.15
+    ],
+    "exposure_ev": 0.7
+  },
+  "math_oracle": {
+    "sampling": "Exact pixel coordinates; bilinear and Keys cubic a=-0.75",
+    "bilinear_half_pixel": 0.25,
+    "bilinear_offset_at_1_504": 0.252,
+    "cubic_half_pixel": 0.3525390625,
+    "cubic_negative_lobe": -0.0556640625,
+    "perspective_coordinates": "double",
+    "remap_coordinates": "float"
+  },
+  "unit_tests": [
+    "imageWarpTests",
+    "editorGeometryTests",
+    "editorMasksTests"
+  ],
+  "results": [
+    {
+      "maskPersisted": true,
+      "masked": {
+        "alphaMismatchPixels": 1173,
+        "exportSize": "4266x2910",
+        "maxChannelP95Dn8": 4,
+        "opaquePixels": 1913613,
+        "previewSize": "1680x1146"
+      },
+      "plain": {
+        "alphaMismatchPixels": 1173,
+        "exportSize": "4266x2910",
+        "maxChannelP95Dn8": 4,
+        "opaquePixels": 1913613,
+        "previewSize": "1680x1146"
+      },
+      "source": "IMG_7217.CR2",
+      "environment": "Windows MSVC Qt 6.11.2",
+      "source_sha256": "6efa0f9ea9fd4d3fe2e6a1760d790c33260c5c10efc033737ce8e5e6c1e4d0ee",
+      "mask_extent": {
+        "metric": "Max absolute RGB difference between on and off at least 4 DN8, all images opaque",
+        "resize": "Pillow BOX, export to preview dimensions",
+        "pixels_union": 124519,
+        "pixels_intersection": 105217,
+        "overlap": 0.8449875119459681,
+        "pixels_preview": 117158,
+        "pixels_export": 112578,
+        "center_offset_px": 5.723327363017165
+      }
+    }
+  ]
+}

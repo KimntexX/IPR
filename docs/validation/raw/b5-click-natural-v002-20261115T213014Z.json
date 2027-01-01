@@ -1,0 +1,1058 @@
+{
+  "schema_version": 1,
+  "data_version": "v002",
+  "campaign": "b5-click-natural-corrected-prompts",
+  "created_utc": "2026-11-15T21:30:45.077021+00:00",
+  "manifest_sha256": "7f5e17adee49b3ecee2ef899815b265d4cb0e49c19aad6a259c165bc6020dca9",
+  "probe_sha256": "bb9c5c455bd97d2e3c3221a532c3a0f17a18a9422d206516839c320a4cd4b3e8",
+  "model_sha256": "7402e0d864fa82708a20fbd15bc84245c2f26dff0eb43a4b5b93452deb34be69",
+  "model": {
+    "torch": "2.9.1+cpu",
+    "torchvision": "0.24.1+cpu",
+    "sam2": "1.0",
+    "config": "configs/sam2.1/sam2.1_hiera_t.yaml",
+    "config_sha256": "9eb1c5e9db577925464492ccbbf6810731bcbbde31325fb8d297d78c3eb5d9dc",
+    "predictor_source_sha256": "edd7281ec91bea1c5c9ee498b09c823b534fe31e36fc3dfbe7696e6d7a216bef",
+    "postprocessing": false,
+    "hole_and_sprinkle_area": 0
+  },
+  "model_load_ms": 3692.6252000266686,
+  "environment": {
+    "python": "3.14.3",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "numpy": "2.5.4",
+    "threads": 8,
+    "model_device": "cpu",
+    "model_precision": "float32",
+    "available_memory_at_start_bytes": 5009743872
+  },
+  "witness": {
+    "luma_half_width": 0.08,
+    "chroma_radius": 0.12,
+    "domain": "linear sRGB",
+    "topology": "4-connected components touching positive seeds"
+  },
+  "limits": [
+    "No quality score without human/synthetic truth",
+    "Three cached model calls per case, one witness call; not an IPR latency qualification",
+    "Range witness is a bench reference, not production IPR parity",
+    "SAM default hole/sprinkle correction disabled",
+    "Manifest partitions are declarations, not yet a qualified independent corpus"
+  ],
+  "records": [
+    {
+      "case_id": "escalade-1",
+      "mode": "luminance",
+      "image_name": "6V1A0278.jpg",
+      "image_sha256": "d44cbd025d7945af393ef449cc1f4f98c95c8a6980beef7e00352dc351f0a372",
+      "oriented_source_size": [
+        4640,
+        6960
+      ],
+      "analysis_size": [
+        683,
+        1024
+      ],
+      "color": "ICC converted to sRGB by Pillow/LittleCMS",
+      "input_icc_sha256": "2b3aa1645779a9e634744faf9b01e9102b0c9b88fd6deced7934df86b949af7e",
+      "session": "Canon EOS R6 Mark III|2026-08-23",
+      "camera": "Canon EOS R6 Mark III",
+      "split": "exploratory",
+      "difficulty": "unannotated",
+      "diagnostic_target": "dog",
+      "points": [
+        [
+          0.53,
+          0.43
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "prepare_ms": null,
+      "predict_ms": 460.65289998659864,
+      "predict_samples_ms": [
+        460.65289998659864
+      ],
+      "foreground_fraction": 0.36951666590409954,
+      "process_rss_bytes": 812195840,
+      "process_peak_wset_bytes": 1180749824,
+      "metrics": null,
+      "truth_sha256": null
+    },
+    {
+      "case_id": "escalade-1",
+      "mode": "color",
+      "image_name": "6V1A0278.jpg",
+      "image_sha256": "d44cbd025d7945af393ef449cc1f4f98c95c8a6980beef7e00352dc351f0a372",
+      "oriented_source_size": [
+        4640,
+        6960
+      ],
+      "analysis_size": [
+        683,
+        1024
+      ],
+      "color": "ICC converted to sRGB by Pillow/LittleCMS",
+      "input_icc_sha256": "2b3aa1645779a9e634744faf9b01e9102b0c9b88fd6deced7934df86b949af7e",
+      "session": "Canon EOS R6 Mark III|2026-08-23",
+      "camera": "Canon EOS R6 Mark III",
+      "split": "exploratory",
+      "difficulty": "unannotated",
+      "diagnostic_target": "dog",
+      "points": [
+        [
+          0.53,
+          0.43
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "prepare_ms": null,
+      "predict_ms": 1204.2022999958135,
+      "predict_samples_ms": [
+        1204.2022999958135
+      ],
+      "foreground_fraction": 0.8956393553257687,
+      "process_rss_bytes": 816029696,
+      "process_peak_wset_bytes": 1180749824,
+      "metrics": null,
+      "truth_sha256": null
+    },
+    {
+      "case_id": "escalade-1",
+      "mode": "combined",
+      "image_name": "6V1A0278.jpg",
+      "image_sha256": "d44cbd025d7945af393ef449cc1f4f98c95c8a6980beef7e00352dc351f0a372",
+      "oriented_source_size": [
+        4640,
+        6960
+      ],
+      "analysis_size": [
+        683,
+        1024
+      ],
+      "color": "ICC converted to sRGB by Pillow/LittleCMS",
+      "input_icc_sha256": "2b3aa1645779a9e634744faf9b01e9102b0c9b88fd6deced7934df86b949af7e",
+      "session": "Canon EOS R6 Mark III|2026-08-23",
+      "camera": "Canon EOS R6 Mark III",
+      "split": "exploratory",
+      "difficulty": "unannotated",
+      "diagnostic_target": "dog",
+      "points": [
+        [
+          0.53,
+          0.43
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "prepare_ms": null,
+      "predict_ms": 471.000500023365,
+      "predict_samples_ms": [
+        471.000500023365
+      ],
+      "foreground_fraction": 0.3688246362554905,
+      "process_rss_bytes": 816033792,
+      "process_peak_wset_bytes": 1180749824,
+      "metrics": null,
+      "truth_sha256": null
+    },
+    {
+      "case_id": "escalade-1",
+      "mode": "sam21_tiny",
+      "image_name": "6V1A0278.jpg",
+      "image_sha256": "d44cbd025d7945af393ef449cc1f4f98c95c8a6980beef7e00352dc351f0a372",
+      "oriented_source_size": [
+        4640,
+        6960
+      ],
+      "analysis_size": [
+        683,
+        1024
+      ],
+      "color": "ICC converted to sRGB by Pillow/LittleCMS",
+      "input_icc_sha256": "2b3aa1645779a9e634744faf9b01e9102b0c9b88fd6deced7934df86b949af7e",
+      "session": "Canon EOS R6 Mark III|2026-08-23",
+      "camera": "Canon EOS R6 Mark III",
+      "split": "exploratory",
+      "difficulty": "unannotated",
+      "diagnostic_target": "dog",
+      "points": [
+        [
+          0.53,
+          0.43
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "prepare_ms": 1039.1942000132985,
+      "predict_ms": 38.445300015155226,
+      "predict_samples_ms": [
+        41.491499985568225,
+        38.445300015155226,
+        37.45449997950345
+      ],
+      "foreground_fraction": 0.126183885431918,
+      "candidate_scores": [
+        0.6118406653404236,
+        0.02985791675746441,
+        0.24601174890995026
+      ],
+      "chosen_index": 0,
+      "policy": "highest predicted IoU, no ground truth access",
+      "process_rss_bytes": 829685760,
+      "process_peak_wset_bytes": 1180749824,
+      "metrics": null,
+      "truth_sha256": null
+    },
+    {
+      "case_id": "escalade-2",
+      "mode": "luminance",
+      "image_name": "_MG_7862_DxO.jpg",
+      "image_sha256": "df851391d66a2cf8a2543e2ff1a62cffdd7175207b8b66f748631b4f7f63626e",
+      "oriented_source_size": [
+        2048,
+        1365
+      ],
+      "analysis_size": [
+        1024,
+        683
+      ],
+      "color": "ICC converted to sRGB by Pillow/LittleCMS",
+      "input_icc_sha256": "304f569a83c1e5eddaddac54e99ed03339333db013738bb499ab64f049887e28",
+      "session": "Canon EOS 60D|2025-11-30",
+      "camera": "Canon EOS 60D",
+      "split": "exploratory",
+      "difficulty": "unannotated",
+      "diagnostic_target": "climber",
+      "points": [
+        [
+          0.49,
+          0.5
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "prepare_ms": null,
+      "predict_ms": 763.7823999975808,
+      "predict_samples_ms": [
+        763.7823999975808
+      ],
+      "foreground_fraction": 0.6029222524707174,
+      "process_rss_bytes": 1205874688,
+      "process_peak_wset_bytes": 1240170496,
+      "metrics": null,
+      "truth_sha256": null
+    },
+    {
+      "case_id": "escalade-2",
+      "mode": "color",
+      "image_name": "_MG_7862_DxO.jpg",
+      "image_sha256": "df851391d66a2cf8a2543e2ff1a62cffdd7175207b8b66f748631b4f7f63626e",
+      "oriented_source_size": [
+        2048,
+        1365
+      ],
+      "analysis_size": [
+        1024,
+        683
+      ],
+      "color": "ICC converted to sRGB by Pillow/LittleCMS",
+      "input_icc_sha256": "304f569a83c1e5eddaddac54e99ed03339333db013738bb499ab64f049887e28",
+      "session": "Canon EOS 60D|2025-11-30",
+      "camera": "Canon EOS 60D",
+      "split": "exploratory",
+      "difficulty": "unannotated",
+      "diagnostic_target": "climber",
+      "points": [
+        [
+          0.49,
+          0.5
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "prepare_ms": null,
+      "predict_ms": 1025.2221999689937,
+      "predict_samples_ms": [
+        1025.2221999689937
+      ],
+      "foreground_fraction": 0.6681674940519766,
+      "process_rss_bytes": 1205882880,
+      "process_peak_wset_bytes": 1256271872,
+      "metrics": null,
+      "truth_sha256": null
+    },
+    {
+      "case_id": "escalade-2",
+      "mode": "combined",
+      "image_name": "_MG_7862_DxO.jpg",
+      "image_sha256": "df851391d66a2cf8a2543e2ff1a62cffdd7175207b8b66f748631b4f7f63626e",
+      "oriented_source_size": [
+        2048,
+        1365
+      ],
+      "analysis_size": [
+        1024,
+        683
+      ],
+      "color": "ICC converted to sRGB by Pillow/LittleCMS",
+      "input_icc_sha256": "304f569a83c1e5eddaddac54e99ed03339333db013738bb499ab64f049887e28",
+      "session": "Canon EOS 60D|2025-11-30",
+      "camera": "Canon EOS 60D",
+      "split": "exploratory",
+      "difficulty": "unannotated",
+      "diagnostic_target": "climber",
+      "points": [
+        [
+          0.49,
+          0.5
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "prepare_ms": null,
+      "predict_ms": 590.7908999943174,
+      "predict_samples_ms": [
+        590.7908999943174
+      ],
+      "foreground_fraction": 0.47879872803806733,
+      "process_rss_bytes": 1205882880,
+      "process_peak_wset_bytes": 1256271872,
+      "metrics": null,
+      "truth_sha256": null
+    },
+    {
+      "case_id": "escalade-2",
+      "mode": "sam21_tiny",
+      "image_name": "_MG_7862_DxO.jpg",
+      "image_sha256": "df851391d66a2cf8a2543e2ff1a62cffdd7175207b8b66f748631b4f7f63626e",
+      "oriented_source_size": [
+        2048,
+        1365
+      ],
+      "analysis_size": [
+        1024,
+        683
+      ],
+      "color": "ICC converted to sRGB by Pillow/LittleCMS",
+      "input_icc_sha256": "304f569a83c1e5eddaddac54e99ed03339333db013738bb499ab64f049887e28",
+      "session": "Canon EOS 60D|2025-11-30",
+      "camera": "Canon EOS 60D",
+      "split": "exploratory",
+      "difficulty": "unannotated",
+      "diagnostic_target": "climber",
+      "points": [
+        [
+          0.49,
+          0.5
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "prepare_ms": 963.6938999756239,
+      "predict_ms": 29.81739997630939,
+      "predict_samples_ms": [
+        38.13299996545538,
+        24.93240003241226,
+        29.81739997630939
+      ],
+      "foreground_fraction": 0.03174614522327965,
+      "candidate_scores": [
+        0.49582913517951965,
+        0.03489742428064346,
+        0.8517434000968933
+      ],
+      "chosen_index": 2,
+      "policy": "highest predicted IoU, no ground truth access",
+      "process_rss_bytes": 1212837888,
+      "process_peak_wset_bytes": 1256271872,
+      "metrics": null,
+      "truth_sha256": null
+    },
+    {
+      "case_id": "paysage-1",
+      "mode": "luminance",
+      "image_name": "6V1A0136-2.jpg",
+      "image_sha256": "e86a5fe569b56e444ee61699d129a939d4517deb82f265ffba1ae58b01c8fcef",
+      "oriented_source_size": [
+        6960,
+        4640
+      ],
+      "analysis_size": [
+        1024,
+        683
+      ],
+      "color": "ICC converted to sRGB by Pillow/LittleCMS",
+      "input_icc_sha256": "2b3aa1645779a9e634744faf9b01e9102b0c9b88fd6deced7934df86b949af7e",
+      "session": "Canon EOS R6 Mark III|2026-08-12",
+      "camera": "Canon EOS R6 Mark III",
+      "split": "exploratory",
+      "difficulty": "unannotated",
+      "diagnostic_target": "distant-lighthouse",
+      "points": [
+        [
+          0.688,
+          0.601
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "prepare_ms": null,
+      "predict_ms": 1304.0157000068575,
+      "predict_samples_ms": [
+        1304.0157000068575
+      ],
+      "foreground_fraction": 0.9692132595168375,
+      "process_rss_bytes": 1206648832,
+      "process_peak_wset_bytes": 1729605632,
+      "metrics": null,
+      "truth_sha256": null
+    },
+    {
+      "case_id": "paysage-1",
+      "mode": "color",
+      "image_name": "6V1A0136-2.jpg",
+      "image_sha256": "e86a5fe569b56e444ee61699d129a939d4517deb82f265ffba1ae58b01c8fcef",
+      "oriented_source_size": [
+        6960,
+        4640
+      ],
+      "analysis_size": [
+        1024,
+        683
+      ],
+      "color": "ICC converted to sRGB by Pillow/LittleCMS",
+      "input_icc_sha256": "2b3aa1645779a9e634744faf9b01e9102b0c9b88fd6deced7934df86b949af7e",
+      "session": "Canon EOS R6 Mark III|2026-08-12",
+      "camera": "Canon EOS R6 Mark III",
+      "split": "exploratory",
+      "difficulty": "unannotated",
+      "diagnostic_target": "distant-lighthouse",
+      "points": [
+        [
+          0.688,
+          0.601
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "prepare_ms": null,
+      "predict_ms": 1183.5765999858268,
+      "predict_samples_ms": [
+        1183.5765999858268
+      ],
+      "foreground_fraction": 1.0,
+      "process_rss_bytes": 1206648832,
+      "process_peak_wset_bytes": 1729605632,
+      "metrics": null,
+      "truth_sha256": null
+    },
+    {
+      "case_id": "paysage-1",
+      "mode": "combined",
+      "image_name": "6V1A0136-2.jpg",
+      "image_sha256": "e86a5fe569b56e444ee61699d129a939d4517deb82f265ffba1ae58b01c8fcef",
+      "oriented_source_size": [
+        6960,
+        4640
+      ],
+      "analysis_size": [
+        1024,
+        683
+      ],
+      "color": "ICC converted to sRGB by Pillow/LittleCMS",
+      "input_icc_sha256": "2b3aa1645779a9e634744faf9b01e9102b0c9b88fd6deced7934df86b949af7e",
+      "session": "Canon EOS R6 Mark III|2026-08-12",
+      "camera": "Canon EOS R6 Mark III",
+      "split": "exploratory",
+      "difficulty": "unannotated",
+      "diagnostic_target": "distant-lighthouse",
+      "points": [
+        [
+          0.688,
+          0.601
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "prepare_ms": null,
+      "predict_ms": 1190.5129999504425,
+      "predict_samples_ms": [
+        1190.5129999504425
+      ],
+      "foreground_fraction": 0.9692132595168375,
+      "process_rss_bytes": 1206648832,
+      "process_peak_wset_bytes": 1729605632,
+      "metrics": null,
+      "truth_sha256": null
+    },
+    {
+      "case_id": "paysage-1",
+      "mode": "sam21_tiny",
+      "image_name": "6V1A0136-2.jpg",
+      "image_sha256": "e86a5fe569b56e444ee61699d129a939d4517deb82f265ffba1ae58b01c8fcef",
+      "oriented_source_size": [
+        6960,
+        4640
+      ],
+      "analysis_size": [
+        1024,
+        683
+      ],
+      "color": "ICC converted to sRGB by Pillow/LittleCMS",
+      "input_icc_sha256": "2b3aa1645779a9e634744faf9b01e9102b0c9b88fd6deced7934df86b949af7e",
+      "session": "Canon EOS R6 Mark III|2026-08-12",
+      "camera": "Canon EOS R6 Mark III",
+      "split": "exploratory",
+      "difficulty": "unannotated",
+      "diagnostic_target": "distant-lighthouse",
+      "points": [
+        [
+          0.688,
+          0.601
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "prepare_ms": 904.7362999990582,
+      "predict_ms": 42.97400003997609,
+      "predict_samples_ms": [
+        75.60939999530092,
+        42.97400003997609,
+        41.703700029756874
+      ],
+      "foreground_fraction": 0.0002788135980966325,
+      "candidate_scores": [
+        0.49634313583374023,
+        0.7443029284477234,
+        0.839386522769928
+      ],
+      "chosen_index": 2,
+      "policy": "highest predicted IoU, no ground truth access",
+      "process_rss_bytes": 1212624896,
+      "process_peak_wset_bytes": 1729605632,
+      "metrics": null,
+      "truth_sha256": null
+    },
+    {
+      "case_id": "paysage-2",
+      "mode": "luminance",
+      "image_name": "6V1A8931-2.jpg",
+      "image_sha256": "131839fc2b28e7f805a65c48494d708134984d17d427d7400012a7f1d1886817",
+      "oriented_source_size": [
+        6960,
+        4640
+      ],
+      "analysis_size": [
+        1024,
+        683
+      ],
+      "color": "ICC converted to sRGB by Pillow/LittleCMS",
+      "input_icc_sha256": "2b3aa1645779a9e634744faf9b01e9102b0c9b88fd6deced7934df86b949af7e",
+      "session": "Canon EOS R6 Mark III|2026-07-11",
+      "camera": "Canon EOS R6 Mark III",
+      "split": "exploratory",
+      "difficulty": "unannotated",
+      "diagnostic_target": "tree",
+      "points": [
+        [
+          0.52,
+          0.4
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "prepare_ms": null,
+      "predict_ms": 689.9312000023201,
+      "predict_samples_ms": [
+        689.9312000023201
+      ],
+      "foreground_fraction": 0.5621611342423133,
+      "process_rss_bytes": 1207001088,
+      "process_peak_wset_bytes": 1729605632,
+      "metrics": null,
+      "truth_sha256": null
+    },
+    {
+      "case_id": "paysage-2",
+      "mode": "color",
+      "image_name": "6V1A8931-2.jpg",
+      "image_sha256": "131839fc2b28e7f805a65c48494d708134984d17d427d7400012a7f1d1886817",
+      "oriented_source_size": [
+        6960,
+        4640
+      ],
+      "analysis_size": [
+        1024,
+        683
+      ],
+      "color": "ICC converted to sRGB by Pillow/LittleCMS",
+      "input_icc_sha256": "2b3aa1645779a9e634744faf9b01e9102b0c9b88fd6deced7934df86b949af7e",
+      "session": "Canon EOS R6 Mark III|2026-07-11",
+      "camera": "Canon EOS R6 Mark III",
+      "split": "exploratory",
+      "difficulty": "unannotated",
+      "diagnostic_target": "tree",
+      "points": [
+        [
+          0.52,
+          0.4
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "prepare_ms": null,
+      "predict_ms": 1154.7189999837428,
+      "predict_samples_ms": [
+        1154.7189999837428
+      ],
+      "foreground_fraction": 0.8726865620424598,
+      "process_rss_bytes": 1207341056,
+      "process_peak_wset_bytes": 1729605632,
+      "metrics": null,
+      "truth_sha256": null
+    },
+    {
+      "case_id": "paysage-2",
+      "mode": "combined",
+      "image_name": "6V1A8931-2.jpg",
+      "image_sha256": "131839fc2b28e7f805a65c48494d708134984d17d427d7400012a7f1d1886817",
+      "oriented_source_size": [
+        6960,
+        4640
+      ],
+      "analysis_size": [
+        1024,
+        683
+      ],
+      "color": "ICC converted to sRGB by Pillow/LittleCMS",
+      "input_icc_sha256": "2b3aa1645779a9e634744faf9b01e9102b0c9b88fd6deced7934df86b949af7e",
+      "session": "Canon EOS R6 Mark III|2026-07-11",
+      "camera": "Canon EOS R6 Mark III",
+      "split": "exploratory",
+      "difficulty": "unannotated",
+      "diagnostic_target": "tree",
+      "points": [
+        [
+          0.52,
+          0.4
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "prepare_ms": null,
+      "predict_ms": 728.9083999930881,
+      "predict_samples_ms": [
+        728.9083999930881
+      ],
+      "foreground_fraction": 0.561800821284773,
+      "process_rss_bytes": 1207353344,
+      "process_peak_wset_bytes": 1729605632,
+      "metrics": null,
+      "truth_sha256": null
+    },
+    {
+      "case_id": "paysage-2",
+      "mode": "sam21_tiny",
+      "image_name": "6V1A8931-2.jpg",
+      "image_sha256": "131839fc2b28e7f805a65c48494d708134984d17d427d7400012a7f1d1886817",
+      "oriented_source_size": [
+        6960,
+        4640
+      ],
+      "analysis_size": [
+        1024,
+        683
+      ],
+      "color": "ICC converted to sRGB by Pillow/LittleCMS",
+      "input_icc_sha256": "2b3aa1645779a9e634744faf9b01e9102b0c9b88fd6deced7934df86b949af7e",
+      "session": "Canon EOS R6 Mark III|2026-07-11",
+      "camera": "Canon EOS R6 Mark III",
+      "split": "exploratory",
+      "difficulty": "unannotated",
+      "diagnostic_target": "tree",
+      "points": [
+        [
+          0.52,
+          0.4
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "prepare_ms": 887.0199999655597,
+      "predict_ms": 35.88609996950254,
+      "predict_samples_ms": [
+        47.46450000675395,
+        35.88609996950254,
+        33.465799991972744
+      ],
+      "foreground_fraction": 0.0594559274341142,
+      "candidate_scores": [
+        0.7223426699638367,
+        0.7809593677520752,
+        0.8989089727401733
+      ],
+      "chosen_index": 2,
+      "policy": "highest predicted IoU, no ground truth access",
+      "process_rss_bytes": 1213325312,
+      "process_peak_wset_bytes": 1729605632,
+      "metrics": null,
+      "truth_sha256": null
+    },
+    {
+      "case_id": "italie-1",
+      "mode": "luminance",
+      "image_name": "IMG_5869.JPG",
+      "image_sha256": "01cd5af121fd3177334f0bbe240cc9d25562f3b49de913345622cbf57a26991e",
+      "oriented_source_size": [
+        5184,
+        3456
+      ],
+      "analysis_size": [
+        1024,
+        683
+      ],
+      "color": "Untagged rendered image assumed sRGB; not a RAW pipeline qualification",
+      "input_icc_sha256": null,
+      "session": "Canon EOS 60D|2025-05-29",
+      "camera": "Canon EOS 60D",
+      "split": "exploratory",
+      "difficulty": "unannotated",
+      "diagnostic_target": "sky",
+      "points": [
+        [
+          0.5,
+          0.2
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "prepare_ms": null,
+      "predict_ms": 656.3425000058487,
+      "predict_samples_ms": [
+        656.3425000058487
+      ],
+      "foreground_fraction": 0.5119246431185944,
+      "process_rss_bytes": 1207361536,
+      "process_peak_wset_bytes": 1729605632,
+      "metrics": null,
+      "truth_sha256": null
+    },
+    {
+      "case_id": "italie-1",
+      "mode": "color",
+      "image_name": "IMG_5869.JPG",
+      "image_sha256": "01cd5af121fd3177334f0bbe240cc9d25562f3b49de913345622cbf57a26991e",
+      "oriented_source_size": [
+        5184,
+        3456
+      ],
+      "analysis_size": [
+        1024,
+        683
+      ],
+      "color": "Untagged rendered image assumed sRGB; not a RAW pipeline qualification",
+      "input_icc_sha256": null,
+      "session": "Canon EOS 60D|2025-05-29",
+      "camera": "Canon EOS 60D",
+      "split": "exploratory",
+      "difficulty": "unannotated",
+      "diagnostic_target": "sky",
+      "points": [
+        [
+          0.5,
+          0.2
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "prepare_ms": null,
+      "predict_ms": 1393.063900002744,
+      "predict_samples_ms": [
+        1393.063900002744
+      ],
+      "foreground_fraction": 0.98240185761347,
+      "process_rss_bytes": 1207373824,
+      "process_peak_wset_bytes": 1729605632,
+      "metrics": null,
+      "truth_sha256": null
+    },
+    {
+      "case_id": "italie-1",
+      "mode": "combined",
+      "image_name": "IMG_5869.JPG",
+      "image_sha256": "01cd5af121fd3177334f0bbe240cc9d25562f3b49de913345622cbf57a26991e",
+      "oriented_source_size": [
+        5184,
+        3456
+      ],
+      "analysis_size": [
+        1024,
+        683
+      ],
+      "color": "Untagged rendered image assumed sRGB; not a RAW pipeline qualification",
+      "input_icc_sha256": null,
+      "session": "Canon EOS 60D|2025-05-29",
+      "camera": "Canon EOS 60D",
+      "split": "exploratory",
+      "difficulty": "unannotated",
+      "diagnostic_target": "sky",
+      "points": [
+        [
+          0.5,
+          0.2
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "prepare_ms": null,
+      "predict_ms": 631.440399971325,
+      "predict_samples_ms": [
+        631.440399971325
+      ],
+      "foreground_fraction": 0.5058679538799414,
+      "process_rss_bytes": 1207373824,
+      "process_peak_wset_bytes": 1729605632,
+      "metrics": null,
+      "truth_sha256": null
+    },
+    {
+      "case_id": "italie-1",
+      "mode": "sam21_tiny",
+      "image_name": "IMG_5869.JPG",
+      "image_sha256": "01cd5af121fd3177334f0bbe240cc9d25562f3b49de913345622cbf57a26991e",
+      "oriented_source_size": [
+        5184,
+        3456
+      ],
+      "analysis_size": [
+        1024,
+        683
+      ],
+      "color": "Untagged rendered image assumed sRGB; not a RAW pipeline qualification",
+      "input_icc_sha256": null,
+      "session": "Canon EOS 60D|2025-05-29",
+      "camera": "Canon EOS 60D",
+      "split": "exploratory",
+      "difficulty": "unannotated",
+      "diagnostic_target": "sky",
+      "points": [
+        [
+          0.5,
+          0.2
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "prepare_ms": 955.0297999521717,
+      "predict_ms": 36.45940002752468,
+      "predict_samples_ms": [
+        48.99919999297708,
+        32.56139997392893,
+        36.45940002752468
+      ],
+      "foreground_fraction": 0.5647062019582724,
+      "candidate_scores": [
+        0.9659419655799866,
+        0.878674328327179,
+        0.9544819593429565
+      ],
+      "chosen_index": 0,
+      "policy": "highest predicted IoU, no ground truth access",
+      "process_rss_bytes": 1213345792,
+      "process_peak_wset_bytes": 1729605632,
+      "metrics": null,
+      "truth_sha256": null
+    },
+    {
+      "case_id": "italie-2",
+      "mode": "luminance",
+      "image_name": "IMG_5882.JPG",
+      "image_sha256": "c882acc2eefb8b99fa2c8bde85c47b0d1200e2fc4bb69033ad5430fb8a92e78e",
+      "oriented_source_size": [
+        3456,
+        5184
+      ],
+      "analysis_size": [
+        683,
+        1024
+      ],
+      "color": "Untagged rendered image assumed sRGB; not a RAW pipeline qualification",
+      "input_icc_sha256": null,
+      "session": "Canon EOS 60D|2025-05-31",
+      "camera": "Canon EOS 60D",
+      "split": "exploratory",
+      "difficulty": "unannotated",
+      "diagnostic_target": "waterfall",
+      "points": [
+        [
+          0.421,
+          0.466
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "prepare_ms": null,
+      "predict_ms": 365.98209996009246,
+      "predict_samples_ms": [
+        365.98209996009246
+      ],
+      "foreground_fraction": 0.2732916590409956,
+      "process_rss_bytes": 1196916736,
+      "process_peak_wset_bytes": 1729605632,
+      "metrics": null,
+      "truth_sha256": null
+    },
+    {
+      "case_id": "italie-2",
+      "mode": "color",
+      "image_name": "IMG_5882.JPG",
+      "image_sha256": "c882acc2eefb8b99fa2c8bde85c47b0d1200e2fc4bb69033ad5430fb8a92e78e",
+      "oriented_source_size": [
+        3456,
+        5184
+      ],
+      "analysis_size": [
+        683,
+        1024
+      ],
+      "color": "Untagged rendered image assumed sRGB; not a RAW pipeline qualification",
+      "input_icc_sha256": null,
+      "session": "Canon EOS 60D|2025-05-31",
+      "camera": "Canon EOS 60D",
+      "split": "exploratory",
+      "difficulty": "unannotated",
+      "diagnostic_target": "waterfall",
+      "points": [
+        [
+          0.421,
+          0.466
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "prepare_ms": null,
+      "predict_ms": 1106.8871000315994,
+      "predict_samples_ms": [
+        1106.8871000315994
+      ],
+      "foreground_fraction": 0.7604490757686676,
+      "process_rss_bytes": 1196990464,
+      "process_peak_wset_bytes": 1729605632,
+      "metrics": null,
+      "truth_sha256": null
+    },
+    {
+      "case_id": "italie-2",
+      "mode": "combined",
+      "image_name": "IMG_5882.JPG",
+      "image_sha256": "c882acc2eefb8b99fa2c8bde85c47b0d1200e2fc4bb69033ad5430fb8a92e78e",
+      "oriented_source_size": [
+        3456,
+        5184
+      ],
+      "analysis_size": [
+        683,
+        1024
+      ],
+      "color": "Untagged rendered image assumed sRGB; not a RAW pipeline qualification",
+      "input_icc_sha256": null,
+      "session": "Canon EOS 60D|2025-05-31",
+      "camera": "Canon EOS 60D",
+      "split": "exploratory",
+      "difficulty": "unannotated",
+      "diagnostic_target": "waterfall",
+      "points": [
+        [
+          0.421,
+          0.466
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "prepare_ms": null,
+      "predict_ms": 351.2857999885455,
+      "predict_samples_ms": [
+        351.2857999885455
+      ],
+      "foreground_fraction": 0.2720248444363104,
+      "process_rss_bytes": 1196990464,
+      "process_peak_wset_bytes": 1729605632,
+      "metrics": null,
+      "truth_sha256": null
+    },
+    {
+      "case_id": "italie-2",
+      "mode": "sam21_tiny",
+      "image_name": "IMG_5882.JPG",
+      "image_sha256": "c882acc2eefb8b99fa2c8bde85c47b0d1200e2fc4bb69033ad5430fb8a92e78e",
+      "oriented_source_size": [
+        3456,
+        5184
+      ],
+      "analysis_size": [
+        683,
+        1024
+      ],
+      "color": "Untagged rendered image assumed sRGB; not a RAW pipeline qualification",
+      "input_icc_sha256": null,
+      "session": "Canon EOS 60D|2025-05-31",
+      "camera": "Canon EOS 60D",
+      "split": "exploratory",
+      "difficulty": "unannotated",
+      "diagnostic_target": "waterfall",
+      "points": [
+        [
+          0.421,
+          0.466
+        ]
+      ],
+      "labels": [
+        1
+      ],
+      "prepare_ms": 945.2619000221603,
+      "predict_ms": 38.510600046720356,
+      "predict_samples_ms": [
+        38.510600046720356,
+        33.3777999621816,
+        42.20820002956316
+      ],
+      "foreground_fraction": 0.003973451226207906,
+      "candidate_scores": [
+        0.02379726991057396,
+        0.895108699798584,
+        0.09786554425954819
+      ],
+      "chosen_index": 1,
+      "policy": "highest predicted IoU, no ground truth access",
+      "process_rss_bytes": 1202962432,
+      "process_peak_wset_bytes": 1729605632,
+      "metrics": null,
+      "truth_sha256": null
+    }
+  ]
+}

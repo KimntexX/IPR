@@ -1,0 +1,657 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-11-19T13:46:47.413612+00:00",
+  "source_summary": "docs/validation/raw/b5-conv-cpu-pilot-summary-v001-20261119T130701Z.json",
+  "source_summary_sha256": "96977c0b18aa158afb7c18e4390b2d64d5dc12b91b8d086b5248ed5a120dff46",
+  "source_review": "docs/validation/raw/b5-conv-pilot-review-v001-20261119T134305Z.json",
+  "source_review_sha256": "3d25ed88405be56b09be1e8b4bb05f4b786a503f836e73927007544f7bb424c1",
+  "replay": [
+    {
+      "seed": 1729,
+      "records": 59,
+      "max_replay_iou_error": 0.0
+    },
+    {
+      "seed": 2718,
+      "records": 59,
+      "max_replay_iou_error": 0.0
+    }
+  ],
+  "training_exposure": [
+    {
+      "seed": 1729,
+      "object_id": "33536226166543998debc049940b32a2",
+      "name": "humaine 3",
+      "draws": 34
+    },
+    {
+      "seed": 1729,
+      "object_id": "028bffd6c10b48af98a61693dd07decf",
+      "name": "Humaine 1",
+      "draws": 48
+    },
+    {
+      "seed": 1729,
+      "object_id": "f66dad9727324e788bca2737b689d8cc",
+      "name": "humaine 2",
+      "draws": 46
+    },
+    {
+      "seed": 1729,
+      "object_id": "7285e52b2e88463b9bbb294e74251773",
+      "name": "grand volume gris",
+      "draws": 34
+    },
+    {
+      "seed": 1729,
+      "object_id": "f2a19e9a9d734593bf8c16689a1ef7f6",
+      "name": "humain",
+      "draws": 26
+    },
+    {
+      "seed": 1729,
+      "object_id": "d0bf9702c3f647b682604f9d2f78774f",
+      "name": "prise pied",
+      "draws": 38
+    },
+    {
+      "seed": 1729,
+      "object_id": "f87236aa92ff4c7aa64ad2ec41d82ade",
+      "name": "grande prise d'escalade",
+      "draws": 30
+    },
+    {
+      "seed": 1729,
+      "object_id": "57cec77b30f4438daecc6868a2cf1dc8",
+      "name": "Humain",
+      "draws": 64
+    },
+    {
+      "seed": 1729,
+      "object_id": "551ed5c15235417d98387abe28616dac",
+      "name": "Lunette",
+      "draws": 64
+    },
+    {
+      "seed": 1729,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "name": "Ciel",
+      "draws": 128
+    },
+    {
+      "seed": 1729,
+      "object_id": "f9ab0bb7588d488ebe07d7d119ca4461",
+      "name": "Ciel",
+      "draws": 57
+    },
+    {
+      "seed": 1729,
+      "object_id": "c8aa947bad5147fbbee68ba332e1a5a3",
+      "name": "Cascade",
+      "draws": 71
+    },
+    {
+      "seed": 1729,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "name": "grappe de fleur",
+      "draws": 128
+    },
+    {
+      "seed": 1729,
+      "object_id": "a5e86309355f460abd72a2cdab2c9f8e",
+      "name": "Humaine",
+      "draws": 62
+    },
+    {
+      "seed": 1729,
+      "object_id": "02c0b87a2c784f3e81f5eb121a6ac5c6",
+      "name": "Humain",
+      "draws": 66
+    },
+    {
+      "seed": 1729,
+      "object_id": "f7d6fc2ed31449cfaf39a0875492c06c",
+      "name": "Prise 05",
+      "draws": 4
+    },
+    {
+      "seed": 1729,
+      "object_id": "ebba3deb3e48436eac973d85fc477e44",
+      "name": "Prise 17",
+      "draws": 0
+    },
+    {
+      "seed": 1729,
+      "object_id": "e9d2a252ef6540688ad74a0addef57f3",
+      "name": "Prise 02",
+      "draws": 5
+    },
+    {
+      "seed": 1729,
+      "object_id": "bc8d496d8df44a7781275643caf84584",
+      "name": "Prise 08",
+      "draws": 3
+    },
+    {
+      "seed": 1729,
+      "object_id": "be6994e53c9c43f1af389be05559ef9d",
+      "name": "Prise 16",
+      "draws": 1
+    },
+    {
+      "seed": 1729,
+      "object_id": "fdf5ff8030a8476aac353b0a64620a61",
+      "name": "Prise noire gauche prÃ¨s de la main",
+      "draws": 2
+    },
+    {
+      "seed": 1729,
+      "object_id": "12b08a81a2c54930beb4a7e3c3378ba6",
+      "name": "Prise 15",
+      "draws": 7
+    },
+    {
+      "seed": 1729,
+      "object_id": "03d5648cea644a69aa5aaebbd33e0ed6",
+      "name": "Prise 07",
+      "draws": 4
+    },
+    {
+      "seed": 1729,
+      "object_id": "dcc77c5b3e174110842b75b6cdea9faf",
+      "name": "Prise 13",
+      "draws": 4
+    },
+    {
+      "seed": 1729,
+      "object_id": "acd3b81b59d84521889cb7338423884a",
+      "name": "Prise 18",
+      "draws": 4
+    },
+    {
+      "seed": 1729,
+      "object_id": "30c0c0bc640a4472b5503534402a603e",
+      "name": "Mur avec prises",
+      "draws": 3
+    },
+    {
+      "seed": 1729,
+      "object_id": "618cb049dd984c7cbcef60905f6297d2",
+      "name": "Tapis de rÃ©ception",
+      "draws": 5
+    },
+    {
+      "seed": 1729,
+      "object_id": "a683900f0e8b4dd0b10a7ba9b51e8980",
+      "name": "Prise volume gris haut droit",
+      "draws": 3
+    },
+    {
+      "seed": 1729,
+      "object_id": "769f4c45e5a648c7b893655bbbbc4bea",
+      "name": "Personne 1 au bas du mur",
+      "draws": 4
+    },
+    {
+      "seed": 1729,
+      "object_id": "54b879f185c84a39891823c2e77310ec",
+      "name": "Prise 19",
+      "draws": 2
+    },
+    {
+      "seed": 1729,
+      "object_id": "716def2bb2bb4fa39b47742dad89a391",
+      "name": "Prise 14",
+      "draws": 6
+    },
+    {
+      "seed": 1729,
+      "object_id": "36dff14ae70444eca39d8b4a1eea3c9e",
+      "name": "Prise 06",
+      "draws": 4
+    },
+    {
+      "seed": 1729,
+      "object_id": "f3c3fcfa5abc4821afba4891d99d0d37",
+      "name": "Prise 03",
+      "draws": 3
+    },
+    {
+      "seed": 1729,
+      "object_id": "9dfe0e90b56645309e49f4aff2944851",
+      "name": "Prise noire supÃ©rieure prÃ¨s du plafond",
+      "draws": 1
+    },
+    {
+      "seed": 1729,
+      "object_id": "bcb2207d245449ce9a9bec79a9ed43ba",
+      "name": "Prise 20",
+      "draws": 2
+    },
+    {
+      "seed": 1729,
+      "object_id": "9e1dffe7f9e242199c4ad59afe8166b7",
+      "name": "Prise volume rouge bas",
+      "draws": 4
+    },
+    {
+      "seed": 1729,
+      "object_id": "0ea7a5cb5ada4311a2cffc0f0d38bace",
+      "name": "Prise 01",
+      "draws": 1
+    },
+    {
+      "seed": 1729,
+      "object_id": "25ca582ca9634520903b08b9d9b9df5b",
+      "name": "Prise noire droite prÃ¨s de la main",
+      "draws": 9
+    },
+    {
+      "seed": 1729,
+      "object_id": "04c7b10ece8b4a909735a961c6d8784d",
+      "name": "Prise 10",
+      "draws": 4
+    },
+    {
+      "seed": 1729,
+      "object_id": "5ed07821a903454e828214d395f55ca8",
+      "name": "Prise 11",
+      "draws": 5
+    },
+    {
+      "seed": 1729,
+      "object_id": "f7a0e6289a4e4fef84ded5a5e5bb9419",
+      "name": "Prise 12",
+      "draws": 5
+    },
+    {
+      "seed": 1729,
+      "object_id": "4fcc988b430444c88599a3db737a92a5",
+      "name": "Prise 21",
+      "draws": 8
+    },
+    {
+      "seed": 1729,
+      "object_id": "d8cb9b5f95d94a198ca73d0998ed00fd",
+      "name": "Prise 04",
+      "draws": 3
+    },
+    {
+      "seed": 1729,
+      "object_id": "ffc1ff0137ea4a90b676e6758a8490b8",
+      "name": "Prise volume gris bas",
+      "draws": 6
+    },
+    {
+      "seed": 1729,
+      "object_id": "7c298b9922e345049bcc48a3cc874c49",
+      "name": "Prise 03 bis â€” rouge juxtaposÃ©e",
+      "draws": 4
+    },
+    {
+      "seed": 1729,
+      "object_id": "e7d74d802b13469fa161db2d21ca7527",
+      "name": "Prise 09",
+      "draws": 8
+    },
+    {
+      "seed": 1729,
+      "object_id": "c1e13e4f0bc8404da7c55e8f0055f17a",
+      "name": "Prise 14 bis â€” bleue infÃ©rieure",
+      "draws": 4
+    },
+    {
+      "seed": 2718,
+      "object_id": "33536226166543998debc049940b32a2",
+      "name": "humaine 3",
+      "draws": 47
+    },
+    {
+      "seed": 2718,
+      "object_id": "028bffd6c10b48af98a61693dd07decf",
+      "name": "Humaine 1",
+      "draws": 35
+    },
+    {
+      "seed": 2718,
+      "object_id": "f66dad9727324e788bca2737b689d8cc",
+      "name": "humaine 2",
+      "draws": 46
+    },
+    {
+      "seed": 2718,
+      "object_id": "7285e52b2e88463b9bbb294e74251773",
+      "name": "grand volume gris",
+      "draws": 21
+    },
+    {
+      "seed": 2718,
+      "object_id": "f2a19e9a9d734593bf8c16689a1ef7f6",
+      "name": "humain",
+      "draws": 44
+    },
+    {
+      "seed": 2718,
+      "object_id": "d0bf9702c3f647b682604f9d2f78774f",
+      "name": "prise pied",
+      "draws": 36
+    },
+    {
+      "seed": 2718,
+      "object_id": "f87236aa92ff4c7aa64ad2ec41d82ade",
+      "name": "grande prise d'escalade",
+      "draws": 27
+    },
+    {
+      "seed": 2718,
+      "object_id": "57cec77b30f4438daecc6868a2cf1dc8",
+      "name": "Humain",
+      "draws": 67
+    },
+    {
+      "seed": 2718,
+      "object_id": "551ed5c15235417d98387abe28616dac",
+      "name": "Lunette",
+      "draws": 61
+    },
+    {
+      "seed": 2718,
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "name": "Ciel",
+      "draws": 128
+    },
+    {
+      "seed": 2718,
+      "object_id": "f9ab0bb7588d488ebe07d7d119ca4461",
+      "name": "Ciel",
+      "draws": 52
+    },
+    {
+      "seed": 2718,
+      "object_id": "c8aa947bad5147fbbee68ba332e1a5a3",
+      "name": "Cascade",
+      "draws": 76
+    },
+    {
+      "seed": 2718,
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "name": "grappe de fleur",
+      "draws": 128
+    },
+    {
+      "seed": 2718,
+      "object_id": "a5e86309355f460abd72a2cdab2c9f8e",
+      "name": "Humaine",
+      "draws": 75
+    },
+    {
+      "seed": 2718,
+      "object_id": "02c0b87a2c784f3e81f5eb121a6ac5c6",
+      "name": "Humain",
+      "draws": 53
+    },
+    {
+      "seed": 2718,
+      "object_id": "f7d6fc2ed31449cfaf39a0875492c06c",
+      "name": "Prise 05",
+      "draws": 5
+    },
+    {
+      "seed": 2718,
+      "object_id": "ebba3deb3e48436eac973d85fc477e44",
+      "name": "Prise 17",
+      "draws": 3
+    },
+    {
+      "seed": 2718,
+      "object_id": "e9d2a252ef6540688ad74a0addef57f3",
+      "name": "Prise 02",
+      "draws": 0
+    },
+    {
+      "seed": 2718,
+      "object_id": "bc8d496d8df44a7781275643caf84584",
+      "name": "Prise 08",
+      "draws": 4
+    },
+    {
+      "seed": 2718,
+      "object_id": "be6994e53c9c43f1af389be05559ef9d",
+      "name": "Prise 16",
+      "draws": 4
+    },
+    {
+      "seed": 2718,
+      "object_id": "fdf5ff8030a8476aac353b0a64620a61",
+      "name": "Prise noire gauche prÃ¨s de la main",
+      "draws": 1
+    },
+    {
+      "seed": 2718,
+      "object_id": "12b08a81a2c54930beb4a7e3c3378ba6",
+      "name": "Prise 15",
+      "draws": 3
+    },
+    {
+      "seed": 2718,
+      "object_id": "03d5648cea644a69aa5aaebbd33e0ed6",
+      "name": "Prise 07",
+      "draws": 3
+    },
+    {
+      "seed": 2718,
+      "object_id": "dcc77c5b3e174110842b75b6cdea9faf",
+      "name": "Prise 13",
+      "draws": 4
+    },
+    {
+      "seed": 2718,
+      "object_id": "acd3b81b59d84521889cb7338423884a",
+      "name": "Prise 18",
+      "draws": 2
+    },
+    {
+      "seed": 2718,
+      "object_id": "30c0c0bc640a4472b5503534402a603e",
+      "name": "Mur avec prises",
+      "draws": 5
+    },
+    {
+      "seed": 2718,
+      "object_id": "618cb049dd984c7cbcef60905f6297d2",
+      "name": "Tapis de rÃ©ception",
+      "draws": 4
+    },
+    {
+      "seed": 2718,
+      "object_id": "a683900f0e8b4dd0b10a7ba9b51e8980",
+      "name": "Prise volume gris haut droit",
+      "draws": 3
+    },
+    {
+      "seed": 2718,
+      "object_id": "769f4c45e5a648c7b893655bbbbc4bea",
+      "name": "Personne 1 au bas du mur",
+      "draws": 4
+    },
+    {
+      "seed": 2718,
+      "object_id": "54b879f185c84a39891823c2e77310ec",
+      "name": "Prise 19",
+      "draws": 4
+    },
+    {
+      "seed": 2718,
+      "object_id": "716def2bb2bb4fa39b47742dad89a391",
+      "name": "Prise 14",
+      "draws": 4
+    },
+    {
+      "seed": 2718,
+      "object_id": "36dff14ae70444eca39d8b4a1eea3c9e",
+      "name": "Prise 06",
+      "draws": 3
+    },
+    {
+      "seed": 2718,
+      "object_id": "f3c3fcfa5abc4821afba4891d99d0d37",
+      "name": "Prise 03",
+      "draws": 2
+    },
+    {
+      "seed": 2718,
+      "object_id": "9dfe0e90b56645309e49f4aff2944851",
+      "name": "Prise noire supÃ©rieure prÃ¨s du plafond",
+      "draws": 9
+    },
+    {
+      "seed": 2718,
+      "object_id": "bcb2207d245449ce9a9bec79a9ed43ba",
+      "name": "Prise 20",
+      "draws": 5
+    },
+    {
+      "seed": 2718,
+      "object_id": "9e1dffe7f9e242199c4ad59afe8166b7",
+      "name": "Prise volume rouge bas",
+      "draws": 7
+    },
+    {
+      "seed": 2718,
+      "object_id": "0ea7a5cb5ada4311a2cffc0f0d38bace",
+      "name": "Prise 01",
+      "draws": 7
+    },
+    {
+      "seed": 2718,
+      "object_id": "25ca582ca9634520903b08b9d9b9df5b",
+      "name": "Prise noire droite prÃ¨s de la main",
+      "draws": 5
+    },
+    {
+      "seed": 2718,
+      "object_id": "04c7b10ece8b4a909735a961c6d8784d",
+      "name": "Prise 10",
+      "draws": 7
+    },
+    {
+      "seed": 2718,
+      "object_id": "5ed07821a903454e828214d395f55ca8",
+      "name": "Prise 11",
+      "draws": 2
+    },
+    {
+      "seed": 2718,
+      "object_id": "f7a0e6289a4e4fef84ded5a5e5bb9419",
+      "name": "Prise 12",
+      "draws": 5
+    },
+    {
+      "seed": 2718,
+      "object_id": "4fcc988b430444c88599a3db737a92a5",
+      "name": "Prise 21",
+      "draws": 4
+    },
+    {
+      "seed": 2718,
+      "object_id": "d8cb9b5f95d94a198ca73d0998ed00fd",
+      "name": "Prise 04",
+      "draws": 7
+    },
+    {
+      "seed": 2718,
+      "object_id": "ffc1ff0137ea4a90b676e6758a8490b8",
+      "name": "Prise volume gris bas",
+      "draws": 3
+    },
+    {
+      "seed": 2718,
+      "object_id": "7c298b9922e345049bcc48a3cc874c49",
+      "name": "Prise 03 bis â€” rouge juxtaposÃ©e",
+      "draws": 6
+    },
+    {
+      "seed": 2718,
+      "object_id": "e7d74d802b13469fa161db2d21ca7527",
+      "name": "Prise 09",
+      "draws": 2
+    },
+    {
+      "seed": 2718,
+      "object_id": "c1e13e4f0bc8404da7c55e8f0055f17a",
+      "name": "Prise 14 bis â€” bleue infÃ©rieure",
+      "draws": 1
+    }
+  ],
+  "guide_diagnostic": [
+    {
+      "seed": 1729,
+      "train_capture_id": "91c73b287612e2a7bc5a9cd5",
+      "prompts": [
+        [
+          0.2,
+          0.5
+        ],
+        [
+          0.8,
+          0.5
+        ]
+      ],
+      "max_logit_change": 8.258203506469727,
+      "changed_pixels": 25577,
+      "unchanged_pixels": 236567,
+      "changed_bbox_xyxy": [
+        36,
+        191,
+        472,
+        317
+      ],
+      "top_128_rows_max_change": 0.0,
+      "meaning": "Moving the click changes outputs locally in this case; not a complete proof of all possible dependencies"
+    },
+    {
+      "seed": 2718,
+      "train_capture_id": "91c73b287612e2a7bc5a9cd5",
+      "prompts": [
+        [
+          0.2,
+          0.5
+        ],
+        [
+          0.8,
+          0.5
+        ]
+      ],
+      "max_logit_change": 10.90967845916748,
+      "changed_pixels": 22188,
+      "unchanged_pixels": 239956,
+      "changed_bbox_xyxy": [
+        42,
+        195,
+        472,
+        316
+      ],
+      "top_128_rows_max_change": 0.0,
+      "meaning": "Moving the click changes outputs locally in this case; not a complete proof of all possible dependencies"
+    }
+  ],
+  "inference_code_sha256": {
+    "prompted_conv_segmenter.py": "292c397adb3c85ef7994541bfa0a42cdeae764e2a846c138ab764f4ada478df1",
+    "conv_segmentation_data.py": "42d32dd5d7f2d458bba15a8f17ae86406b3f6d900cb25ffffe3ee95ab6002532",
+    "review_conv_segmentation.py": "0d04d3026015771358c9294619d05998f72e5b4b634256f4216fb1ae9393427f"
+  },
+  "verdict": "Neither last checkpoint accepted for use; large gap to fixed SAM witness, seed sensitivity and low training fit",
+  "interpretation": [
+    "No evidence of a globally high train fit followed by low validation fit; differing contents prevent ruling out local memorization",
+    "Localized prompt influence demonstrated on a training capture; finite convolutions and local Gaussian prompt path have no global conditioning branch in v001",
+    "This does not prove that local conditioning explains all failures or that a new architecture succeeds",
+    "One object of 9440 never drawn in each seed; photo balance does not imply complete per-object exposure",
+    "No checkpoint selected from earlier milestones, threshold search, new training, or final-test use"
+  ],
+  "next_proposed_gate": [
+    "Test a global prompt-conditioning path first on synthetic large/two-object selection with separate test seeds",
+    "Keep image encoding independent from clicks, add image-conditioned prompt descriptor and spatial coordinates; preserve the convolutional candidate family",
+    "Audit a larger/global image context and nonreplacement per-photo object cycles before another long fit",
+    "Freeze next pilot on training-only design evidence before using the same small validation cohort again"
+  ]
+}

@@ -1,0 +1,1121 @@
+{
+  "schema_version": 1,
+  "created_utc": "20261121T101209Z",
+  "training_trials": [
+    {
+      "seed": 1729,
+      "result_sha256": "fecc6fdd0f6ef2fb0eb1633f8463a39a9b4bc3421dd8937de68b73b957db6bcf",
+      "completed_steps": 32768,
+      "checkpoint_hash_verified": true,
+      "milestones_verified": 5,
+      "frozen_parameters_unchanged": true,
+      "heads_changed": true,
+      "initial_parity": [
+        {
+          "multiple": false,
+          "low_logit_max_abs": 0.0,
+          "score_max_abs": 0.0
+        },
+        {
+          "multiple": true,
+          "low_logit_max_abs": 0.0,
+          "score_max_abs": 0.0
+        }
+      ],
+      "wall_seconds": 4116.537203999993,
+      "peak_host_wset_bytes": 2803834880,
+      "peak_cuda_bytes": 1359385088,
+      "mean_first32_logged_losses": 0.03417288514901884,
+      "mean_last32_logged_losses": 0.0005216754525427802,
+      "validation_pixels_opened_during_training": false,
+      "test_pixels_opened": false
+    },
+    {
+      "seed": 2718,
+      "result_sha256": "f9d3781b57b8236834232ef4a1e0f6dcc01715ece0d89e961756bfac018fe764",
+      "completed_steps": 32768,
+      "checkpoint_hash_verified": true,
+      "milestones_verified": 5,
+      "frozen_parameters_unchanged": true,
+      "heads_changed": true,
+      "initial_parity": [
+        {
+          "multiple": false,
+          "low_logit_max_abs": 0.0,
+          "score_max_abs": 0.0
+        },
+        {
+          "multiple": true,
+          "low_logit_max_abs": 0.0,
+          "score_max_abs": 0.0
+        }
+      ],
+      "wall_seconds": 4126.669195499999,
+      "peak_host_wset_bytes": 2882887680,
+      "peak_cuda_bytes": 1271304704,
+      "mean_first32_logged_losses": 0.03989107632514788,
+      "mean_last32_logged_losses": 0.0008677301475472632,
+      "validation_pixels_opened_during_training": false,
+      "test_pixels_opened": false
+    }
+  ],
+  "current_evaluation": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\docs\\validation\\raw\\b5-sam-night-evaluation-result-v002-20261121T100716Z.json",
+  "current_evaluation_sha256": "d40b5885251aae7a5c4bcb7475c48a8ce7e34fa6a4a61fafe4c8a9b12f1dda65",
+  "evaluation_source_commit": "2f2dfcb",
+  "superseded_evaluation": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\docs\\validation\\raw\\b5-sam-night-evaluation-result-v001-20261120T164418Z.json",
+  "postprocessing_correction": "Raw logits resized before threshold; v1 clamped too early. Weights unchanged, validation rerun.",
+  "summary": {
+    "sam_1729_step16384": {
+      "objects": 25,
+      "iou_object_median": 0.9149710858856286,
+      "iou_photo_macro_mean": 0.8306992599630032,
+      "boundary_f_object_median": 0.5054945054945055,
+      "clicks_respected_objects": 25,
+      "category_iou_macro": {
+        "building": 0.41597317178528603,
+        "person": 0.8673278465012038,
+        "rock": 0.9769225239592726,
+        "sea": 0.9308525389545176,
+        "sky": 0.8715276041510854,
+        "tree": 0.41701405769633637
+      }
+    },
+    "sam_1729_step32768": {
+      "objects": 25,
+      "iou_object_median": 0.9115983728544499,
+      "iou_photo_macro_mean": 0.8302441242522921,
+      "boundary_f_object_median": 0.5164194915254237,
+      "clicks_respected_objects": 24,
+      "category_iou_macro": {
+        "building": 0.42368601265102634,
+        "person": 0.851528195795685,
+        "rock": 0.9840946833176788,
+        "sea": 0.9555269456857264,
+        "sky": 0.8722765040342673,
+        "tree": 0.4217375925256972
+      }
+    },
+    "sam_1729_step8192": {
+      "objects": 25,
+      "iou_object_median": 0.9204011950490824,
+      "iou_photo_macro_mean": 0.8323234537864482,
+      "boundary_f_object_median": 0.5601961775784491,
+      "clicks_respected_objects": 25,
+      "category_iou_macro": {
+        "building": 0.4222034055583909,
+        "person": 0.8697702731056355,
+        "rock": 0.9849531356795985,
+        "sea": 0.9589432071369287,
+        "sky": 0.8544005097586262,
+        "tree": 0.4297562958091016
+      }
+    },
+    "sam_2718_step16384": {
+      "objects": 25,
+      "iou_object_median": 0.9117472852912142,
+      "iou_photo_macro_mean": 0.830702797326758,
+      "boundary_f_object_median": 0.5068119891008174,
+      "clicks_respected_objects": 25,
+      "category_iou_macro": {
+        "building": 0.42707387451526085,
+        "person": 0.8595991981032277,
+        "rock": 0.9800170280554836,
+        "sea": 0.9427736526795337,
+        "sky": 0.8689068906325197,
+        "tree": 0.42253621535582775
+      }
+    },
+    "sam_2718_step32768": {
+      "objects": 25,
+      "iou_object_median": 0.9064611486486487,
+      "iou_photo_macro_mean": 0.829782440247151,
+      "boundary_f_object_median": 0.5354001413649572,
+      "clicks_respected_objects": 25,
+      "category_iou_macro": {
+        "building": 0.4294967892900531,
+        "person": 0.8583271122086477,
+        "rock": 0.9831726395028169,
+        "sea": 0.9436068397429916,
+        "sky": 0.8707944325853811,
+        "tree": 0.41995326026472435
+      }
+    },
+    "sam_2718_step8192": {
+      "objects": 25,
+      "iou_object_median": 0.924612264824064,
+      "iou_photo_macro_mean": 0.838146830105215,
+      "boundary_f_object_median": 0.5957161981258368,
+      "clicks_respected_objects": 25,
+      "category_iou_macro": {
+        "building": 0.43343002527286534,
+        "person": 0.872239364287506,
+        "rock": 0.9841871840915444,
+        "sea": 0.9499792989155056,
+        "sky": 0.8729169310551098,
+        "tree": 0.4339277598150597
+      }
+    },
+    "sam_official": {
+      "objects": 25,
+      "iou_object_median": 0.6110254561588375,
+      "iou_photo_macro_mean": 0.5941932542643213,
+      "boundary_f_object_median": 0.24763612375040173,
+      "clicks_respected_objects": 25,
+      "category_iou_macro": {
+        "building": 0.44631312783809596,
+        "person": 0.45697217633828924,
+        "rock": 0.9852831563332658,
+        "sea": 0.9508136742266903,
+        "sky": 0.7777595664456748,
+        "tree": 0.47962982252295705
+      }
+    }
+  },
+  "comparisons_to_official": {
+    "sam_1729_step16384": {
+      "improved_objects": 15,
+      "regressed_objects": 10,
+      "equal_objects": 0,
+      "deltas": [
+        {
+          "object_id": "8bbf0db67d58bc7e09444473961e12e8",
+          "category": "sea",
+          "iou_delta": 0.06381622251420505
+        },
+        {
+          "object_id": "84267769afccb25f9cc6862098bd4e47",
+          "category": "sky",
+          "iou_delta": 0.009125469819469267
+        },
+        {
+          "object_id": "56f7650d9a5519fcf0fa45f628591939",
+          "category": "sky",
+          "iou_delta": 0.15447462872724071
+        },
+        {
+          "object_id": "564fd81923abfea37b3fe340453e65bd",
+          "category": "person",
+          "iou_delta": 0.5264998632325018
+        },
+        {
+          "object_id": "ae8063a8a9ad9b810f4e93fe2132ea5b",
+          "category": "person",
+          "iou_delta": 0.6931015483783485
+        },
+        {
+          "object_id": "1d8297bc712738943461021a95a31244",
+          "category": "person",
+          "iou_delta": 0.3229218156379122
+        },
+        {
+          "object_id": "438773d39efc26f14715019deb1bce6f",
+          "category": "person",
+          "iou_delta": -0.06981700702175608
+        },
+        {
+          "object_id": "20674ebf43e0a46dd0c72e9656adc4dd",
+          "category": "person",
+          "iou_delta": 0.7860866992589144
+        },
+        {
+          "object_id": "259fd7e51aaa8fed0e487820d7c98a59",
+          "category": "sea",
+          "iou_delta": -0.07689381355148561
+        },
+        {
+          "object_id": "9c78eae2142d3195be0b4ba5b02b059a",
+          "category": "building",
+          "iou_delta": -0.02091020435138241
+        },
+        {
+          "object_id": "bbbdc2503eea303217e2123d17edceff",
+          "category": "building",
+          "iou_delta": -0.03976970775423749
+        },
+        {
+          "object_id": "1639940598f5107bba49a467602aaa92",
+          "category": "sea",
+          "iou_delta": -0.0468058147792374
+        },
+        {
+          "object_id": "4d1ade7b5cf2e5845df633593d405e98",
+          "category": "person",
+          "iou_delta": 0.7264920315808896
+        },
+        {
+          "object_id": "92e6940b2bf0391bae67cc2c1aa75e01",
+          "category": "person",
+          "iou_delta": 0.3649773502740328
+        },
+        {
+          "object_id": "a871939740eabf5d63167890f9e8aca9",
+          "category": "tree",
+          "iou_delta": -0.022536554096978634
+        },
+        {
+          "object_id": "9c88e9b6b85901a548b60c818daaf46a",
+          "category": "sky",
+          "iou_delta": 0.17506685496198116
+        },
+        {
+          "object_id": "21ff38d1dfe83504558aaea87b0881e4",
+          "category": "sky",
+          "iou_delta": 0.036405197312952
+        },
+        {
+          "object_id": "2f4802a1aadafed346e0ba7dda6a7826",
+          "category": "tree",
+          "iou_delta": -0.10269497555626278
+        },
+        {
+          "object_id": "e99ff1bb4c4214c0b5b72a3055f4cd11",
+          "category": "rock",
+          "iou_delta": -0.006583318236362823
+        },
+        {
+          "object_id": "a57a6dc3723f0ccbdd17c89f83390fa7",
+          "category": "person",
+          "iou_delta": 0.4064130827528484
+        },
+        {
+          "object_id": "74dfdafda2afd30575ee156684d0bab4",
+          "category": "person",
+          "iou_delta": 0.6725266414411841
+        },
+        {
+          "object_id": "be044d6a81a51fe0746226c5d9ce6680",
+          "category": "person",
+          "iou_delta": -0.04318431495639308
+        },
+        {
+          "object_id": "081e10466b8dd17217c868b9c3b4dfc2",
+          "category": "person",
+          "iou_delta": 0.06475714801949894
+        },
+        {
+          "object_id": "b03947c24c65ca37c40c0a4bba12438f",
+          "category": "rock",
+          "iou_delta": -0.010137946511623475
+        },
+        {
+          "object_id": "820a8f3860b5887f2da09f8974617e9b",
+          "category": "person",
+          "iou_delta": 0.47349318335699286
+        }
+      ]
+    },
+    "sam_1729_step32768": {
+      "improved_objects": 15,
+      "regressed_objects": 10,
+      "equal_objects": 0,
+      "deltas": [
+        {
+          "object_id": "8bbf0db67d58bc7e09444473961e12e8",
+          "category": "sea",
+          "iou_delta": 0.06541196526316806
+        },
+        {
+          "object_id": "84267769afccb25f9cc6862098bd4e47",
+          "category": "sky",
+          "iou_delta": -0.004382865676418435
+        },
+        {
+          "object_id": "56f7650d9a5519fcf0fa45f628591939",
+          "category": "sky",
+          "iou_delta": 0.16735362532562448
+        },
+        {
+          "object_id": "564fd81923abfea37b3fe340453e65bd",
+          "category": "person",
+          "iou_delta": 0.5108034769230619
+        },
+        {
+          "object_id": "ae8063a8a9ad9b810f4e93fe2132ea5b",
+          "category": "person",
+          "iou_delta": 0.6925357238734408
+        },
+        {
+          "object_id": "1d8297bc712738943461021a95a31244",
+          "category": "person",
+          "iou_delta": 0.30739009671962547
+        },
+        {
+          "object_id": "438773d39efc26f14715019deb1bce6f",
+          "category": "person",
+          "iou_delta": -0.07011951493527435
+        },
+        {
+          "object_id": "20674ebf43e0a46dd0c72e9656adc4dd",
+          "category": "person",
+          "iou_delta": 0.7855930578978967
+        },
+        {
+          "object_id": "259fd7e51aaa8fed0e487820d7c98a59",
+          "category": "sea",
+          "iou_delta": -0.0343271504090048
+        },
+        {
+          "object_id": "9c78eae2142d3195be0b4ba5b02b059a",
+          "category": "building",
+          "iou_delta": -0.007804044456231687
+        },
+        {
+          "object_id": "bbbdc2503eea303217e2123d17edceff",
+          "category": "building",
+          "iou_delta": -0.0374501859179075
+        },
+        {
+          "object_id": "1639940598f5107bba49a467602aaa92",
+          "category": "sea",
+          "iou_delta": -0.01694500047705516
+        },
+        {
+          "object_id": "4d1ade7b5cf2e5845df633593d405e98",
+          "category": "person",
+          "iou_delta": 0.6970929376489257
+        },
+        {
+          "object_id": "92e6940b2bf0391bae67cc2c1aa75e01",
+          "category": "person",
+          "iou_delta": 0.3651631844350147
+        },
+        {
+          "object_id": "a871939740eabf5d63167890f9e8aca9",
+          "category": "tree",
+          "iou_delta": -0.024631303964280538
+        },
+        {
+          "object_id": "9c88e9b6b85901a548b60c818daaf46a",
+          "category": "sky",
+          "iou_delta": 0.17830787355016486
+        },
+        {
+          "object_id": "21ff38d1dfe83504558aaea87b0881e4",
+          "category": "sky",
+          "iou_delta": 0.03678911715499933
+        },
+        {
+          "object_id": "2f4802a1aadafed346e0ba7dda6a7826",
+          "category": "tree",
+          "iou_delta": -0.09115315603023916
+        },
+        {
+          "object_id": "e99ff1bb4c4214c0b5b72a3055f4cd11",
+          "category": "rock",
+          "iou_delta": -0.0024771712671464163
+        },
+        {
+          "object_id": "a57a6dc3723f0ccbdd17c89f83390fa7",
+          "category": "person",
+          "iou_delta": 0.34575973029827034
+        },
+        {
+          "object_id": "74dfdafda2afd30575ee156684d0bab4",
+          "category": "person",
+          "iou_delta": 0.6530091486835673
+        },
+        {
+          "object_id": "be044d6a81a51fe0746226c5d9ce6680",
+          "category": "person",
+          "iou_delta": -0.05649678033333394
+        },
+        {
+          "object_id": "081e10466b8dd17217c868b9c3b4dfc2",
+          "category": "person",
+          "iou_delta": 0.048773732828851
+        },
+        {
+          "object_id": "b03947c24c65ca37c40c0a4bba12438f",
+          "category": "rock",
+          "iou_delta": 0.00010022523597252864
+        },
+        {
+          "object_id": "820a8f3860b5887f2da09f8974617e9b",
+          "category": "person",
+          "iou_delta": 0.4551674394487021
+        }
+      ]
+    },
+    "sam_1729_step8192": {
+      "improved_objects": 17,
+      "regressed_objects": 8,
+      "equal_objects": 0,
+      "deltas": [
+        {
+          "object_id": "8bbf0db67d58bc7e09444473961e12e8",
+          "category": "sea",
+          "iou_delta": 0.06966243579900055
+        },
+        {
+          "object_id": "84267769afccb25f9cc6862098bd4e47",
+          "category": "sky",
+          "iou_delta": 0.010009156444875877
+        },
+        {
+          "object_id": "56f7650d9a5519fcf0fa45f628591939",
+          "category": "sky",
+          "iou_delta": 0.08848155115667289
+        },
+        {
+          "object_id": "564fd81923abfea37b3fe340453e65bd",
+          "category": "person",
+          "iou_delta": 0.529939281283802
+        },
+        {
+          "object_id": "ae8063a8a9ad9b810f4e93fe2132ea5b",
+          "category": "person",
+          "iou_delta": 0.6977477287124854
+        },
+        {
+          "object_id": "1d8297bc712738943461021a95a31244",
+          "category": "person",
+          "iou_delta": 0.32317856361453956
+        },
+        {
+          "object_id": "438773d39efc26f14715019deb1bce6f",
+          "category": "person",
+          "iou_delta": -0.09472313705784885
+        },
+        {
+          "object_id": "20674ebf43e0a46dd0c72e9656adc4dd",
+          "category": "person",
+          "iou_delta": 0.7872410229431673
+        },
+        {
+          "object_id": "259fd7e51aaa8fed0e487820d7c98a59",
+          "category": "sea",
+          "iou_delta": -0.022785712918380496
+        },
+        {
+          "object_id": "9c78eae2142d3195be0b4ba5b02b059a",
+          "category": "building",
+          "iou_delta": -0.019599588361867343
+        },
+        {
+          "object_id": "bbbdc2503eea303217e2123d17edceff",
+          "category": "building",
+          "iou_delta": -0.028619856197542703
+        },
+        {
+          "object_id": "1639940598f5107bba49a467602aaa92",
+          "category": "sea",
+          "iou_delta": -0.022488124149904754
+        },
+        {
+          "object_id": "4d1ade7b5cf2e5845df633593d405e98",
+          "category": "person",
+          "iou_delta": 0.7316542507899024
+        },
+        {
+          "object_id": "92e6940b2bf0391bae67cc2c1aa75e01",
+          "category": "person",
+          "iou_delta": 0.364336719853777
+        },
+        {
+          "object_id": "a871939740eabf5d63167890f9e8aca9",
+          "category": "tree",
+          "iou_delta": -0.019889905777082828
+        },
+        {
+          "object_id": "9c88e9b6b85901a548b60c818daaf46a",
+          "category": "sky",
+          "iou_delta": 0.17603150313911242
+        },
+        {
+          "object_id": "21ff38d1dfe83504558aaea87b0881e4",
+          "category": "sky",
+          "iou_delta": 0.03204156251114498
+        },
+        {
+          "object_id": "2f4802a1aadafed346e0ba7dda6a7826",
+          "category": "tree",
+          "iou_delta": -0.07985714765062812
+        },
+        {
+          "object_id": "e99ff1bb4c4214c0b5b72a3055f4cd11",
+          "category": "rock",
+          "iou_delta": -0.0021934143485478064
+        },
+        {
+          "object_id": "a57a6dc3723f0ccbdd17c89f83390fa7",
+          "category": "person",
+          "iou_delta": 0.3568930567223054
+        },
+        {
+          "object_id": "74dfdafda2afd30575ee156684d0bab4",
+          "category": "person",
+          "iou_delta": 0.6779567506046379
+        },
+        {
+          "object_id": "be044d6a81a51fe0746226c5d9ce6680",
+          "category": "person",
+          "iou_delta": 0.00254402540814358
+        },
+        {
+          "object_id": "081e10466b8dd17217c868b9c3b4dfc2",
+          "category": "person",
+          "iou_delta": 0.07216713466713476
+        },
+        {
+          "object_id": "b03947c24c65ca37c40c0a4bba12438f",
+          "category": "rock",
+          "iou_delta": 0.0015333730412133706
+        },
+        {
+          "object_id": "820a8f3860b5887f2da09f8974617e9b",
+          "category": "person",
+          "iou_delta": 0.5046417636661082
+        }
+      ]
+    },
+    "sam_2718_step16384": {
+      "improved_objects": 14,
+      "regressed_objects": 11,
+      "equal_objects": 0,
+      "deltas": [
+        {
+          "object_id": "8bbf0db67d58bc7e09444473961e12e8",
+          "category": "sea",
+          "iou_delta": 0.0651812074329361
+        },
+        {
+          "object_id": "84267769afccb25f9cc6862098bd4e47",
+          "category": "sky",
+          "iou_delta": 0.008778093276187615
+        },
+        {
+          "object_id": "56f7650d9a5519fcf0fa45f628591939",
+          "category": "sky",
+          "iou_delta": 0.1598260356910266
+        },
+        {
+          "object_id": "564fd81923abfea37b3fe340453e65bd",
+          "category": "person",
+          "iou_delta": 0.5109523893598262
+        },
+        {
+          "object_id": "ae8063a8a9ad9b810f4e93fe2132ea5b",
+          "category": "person",
+          "iou_delta": 0.6947563424861309
+        },
+        {
+          "object_id": "1d8297bc712738943461021a95a31244",
+          "category": "person",
+          "iou_delta": 0.31417825621835915
+        },
+        {
+          "object_id": "438773d39efc26f14715019deb1bce6f",
+          "category": "person",
+          "iou_delta": -0.1326917368700461
+        },
+        {
+          "object_id": "20674ebf43e0a46dd0c72e9656adc4dd",
+          "category": "person",
+          "iou_delta": 0.7874140433435994
+        },
+        {
+          "object_id": "259fd7e51aaa8fed0e487820d7c98a59",
+          "category": "sea",
+          "iou_delta": -0.06737986957025222
+        },
+        {
+          "object_id": "9c78eae2142d3195be0b4ba5b02b059a",
+          "category": "building",
+          "iou_delta": -0.020254896356624877
+        },
+        {
+          "object_id": "bbbdc2503eea303217e2123d17edceff",
+          "category": "building",
+          "iou_delta": -0.01822361028904529
+        },
+        {
+          "object_id": "1639940598f5107bba49a467602aaa92",
+          "category": "sea",
+          "iou_delta": -0.021921402504153198
+        },
+        {
+          "object_id": "4d1ade7b5cf2e5845df633593d405e98",
+          "category": "person",
+          "iou_delta": 0.7156336305735005
+        },
+        {
+          "object_id": "92e6940b2bf0391bae67cc2c1aa75e01",
+          "category": "person",
+          "iou_delta": 0.3632914478686394
+        },
+        {
+          "object_id": "a871939740eabf5d63167890f9e8aca9",
+          "category": "tree",
+          "iou_delta": -0.01948508418028161
+        },
+        {
+          "object_id": "9c88e9b6b85901a548b60c818daaf46a",
+          "category": "sky",
+          "iou_delta": 0.17058579456800516
+        },
+        {
+          "object_id": "21ff38d1dfe83504558aaea87b0881e4",
+          "category": "sky",
+          "iou_delta": 0.025399373212160237
+        },
+        {
+          "object_id": "2f4802a1aadafed346e0ba7dda6a7826",
+          "category": "tree",
+          "iou_delta": -0.09470213015397694
+        },
+        {
+          "object_id": "e99ff1bb4c4214c0b5b72a3055f4cd11",
+          "category": "rock",
+          "iou_delta": -0.006196753146450074
+        },
+        {
+          "object_id": "a57a6dc3723f0ccbdd17c89f83390fa7",
+          "category": "person",
+          "iou_delta": 0.49932692352096353
+        },
+        {
+          "object_id": "74dfdafda2afd30575ee156684d0bab4",
+          "category": "person",
+          "iou_delta": 0.6694199623352165
+        },
+        {
+          "object_id": "be044d6a81a51fe0746226c5d9ce6680",
+          "category": "person",
+          "iou_delta": -0.05221895072745064
+        },
+        {
+          "object_id": "081e10466b8dd17217c868b9c3b4dfc2",
+          "category": "person",
+          "iou_delta": -0.0017744917642247282
+        },
+        {
+          "object_id": "b03947c24c65ca37c40c0a4bba12438f",
+          "category": "rock",
+          "iou_delta": -0.004335503409114261
+        },
+        {
+          "object_id": "820a8f3860b5887f2da09f8974617e9b",
+          "category": "person",
+          "iou_delta": 0.46323644483474713
+        }
+      ]
+    },
+    "sam_2718_step32768": {
+      "improved_objects": 14,
+      "regressed_objects": 11,
+      "equal_objects": 0,
+      "deltas": [
+        {
+          "object_id": "8bbf0db67d58bc7e09444473961e12e8",
+          "category": "sea",
+          "iou_delta": 0.058314130190326274
+        },
+        {
+          "object_id": "84267769afccb25f9cc6862098bd4e47",
+          "category": "sky",
+          "iou_delta": -0.0076832495891092645
+        },
+        {
+          "object_id": "56f7650d9a5519fcf0fa45f628591939",
+          "category": "sky",
+          "iou_delta": 0.1680973553166747
+        },
+        {
+          "object_id": "564fd81923abfea37b3fe340453e65bd",
+          "category": "person",
+          "iou_delta": 0.5119035167670247
+        },
+        {
+          "object_id": "ae8063a8a9ad9b810f4e93fe2132ea5b",
+          "category": "person",
+          "iou_delta": 0.6970264336401493
+        },
+        {
+          "object_id": "1d8297bc712738943461021a95a31244",
+          "category": "person",
+          "iou_delta": 0.3105196073834281
+        },
+        {
+          "object_id": "438773d39efc26f14715019deb1bce6f",
+          "category": "person",
+          "iou_delta": -0.10440981205924704
+        },
+        {
+          "object_id": "20674ebf43e0a46dd0c72e9656adc4dd",
+          "category": "person",
+          "iou_delta": 0.7862586128833312
+        },
+        {
+          "object_id": "259fd7e51aaa8fed0e487820d7c98a59",
+          "category": "sea",
+          "iou_delta": -0.06724339105853494
+        },
+        {
+          "object_id": "9c78eae2142d3195be0b4ba5b02b059a",
+          "category": "building",
+          "iou_delta": -0.007148736461474153
+        },
+        {
+          "object_id": "bbbdc2503eea303217e2123d17edceff",
+          "category": "building",
+          "iou_delta": -0.02648394063461157
+        },
+        {
+          "object_id": "1639940598f5107bba49a467602aaa92",
+          "category": "sea",
+          "iou_delta": -0.012691242582886786
+        },
+        {
+          "object_id": "4d1ade7b5cf2e5845df633593d405e98",
+          "category": "person",
+          "iou_delta": 0.6978633978437971
+        },
+        {
+          "object_id": "92e6940b2bf0391bae67cc2c1aa75e01",
+          "category": "person",
+          "iou_delta": 0.36213718747500223
+        },
+        {
+          "object_id": "a871939740eabf5d63167890f9e8aca9",
+          "category": "tree",
+          "iou_delta": -0.022115781117893085
+        },
+        {
+          "object_id": "9c88e9b6b85901a548b60c818daaf46a",
+          "category": "sky",
+          "iou_delta": 0.17735661224799026
+        },
+        {
+          "object_id": "21ff38d1dfe83504558aaea87b0881e4",
+          "category": "sky",
+          "iou_delta": 0.03436874658327005
+        },
+        {
+          "object_id": "2f4802a1aadafed346e0ba7dda6a7826",
+          "category": "tree",
+          "iou_delta": -0.09723734339857232
+        },
+        {
+          "object_id": "e99ff1bb4c4214c0b5b72a3055f4cd11",
+          "category": "rock",
+          "iou_delta": -0.003232389683616388
+        },
+        {
+          "object_id": "a57a6dc3723f0ccbdd17c89f83390fa7",
+          "category": "person",
+          "iou_delta": 0.48430926500542537
+        },
+        {
+          "object_id": "74dfdafda2afd30575ee156684d0bab4",
+          "category": "person",
+          "iou_delta": 0.6640167042042042
+        },
+        {
+          "object_id": "be044d6a81a51fe0746226c5d9ce6680",
+          "category": "person",
+          "iou_delta": -0.0591384954004176
+        },
+        {
+          "object_id": "081e10466b8dd17217c868b9c3b4dfc2",
+          "category": "person",
+          "iou_delta": 0.01782420478072655
+        },
+        {
+          "object_id": "b03947c24c65ca37c40c0a4bba12438f",
+          "category": "rock",
+          "iou_delta": -0.0009886439772814892
+        },
+        {
+          "object_id": "820a8f3860b5887f2da09f8974617e9b",
+          "category": "person",
+          "iou_delta": 0.4479486079208743
+        }
+      ]
+    },
+    "sam_2718_step8192": {
+      "improved_objects": 16,
+      "regressed_objects": 9,
+      "equal_objects": 0,
+      "deltas": [
+        {
+          "object_id": "8bbf0db67d58bc7e09444473961e12e8",
+          "category": "sea",
+          "iou_delta": 0.05902049676809107
+        },
+        {
+          "object_id": "84267769afccb25f9cc6862098bd4e47",
+          "category": "sky",
+          "iou_delta": 0.010837879069283685
+        },
+        {
+          "object_id": "56f7650d9a5519fcf0fa45f628591939",
+          "category": "sky",
+          "iou_delta": 0.1483994676055026
+        },
+        {
+          "object_id": "564fd81923abfea37b3fe340453e65bd",
+          "category": "person",
+          "iou_delta": 0.5364031717014623
+        },
+        {
+          "object_id": "ae8063a8a9ad9b810f4e93fe2132ea5b",
+          "category": "person",
+          "iou_delta": 0.698409620032363
+        },
+        {
+          "object_id": "1d8297bc712738943461021a95a31244",
+          "category": "person",
+          "iou_delta": 0.319434593423222
+        },
+        {
+          "object_id": "438773d39efc26f14715019deb1bce6f",
+          "category": "person",
+          "iou_delta": -0.10149014049789506
+        },
+        {
+          "object_id": "20674ebf43e0a46dd0c72e9656adc4dd",
+          "category": "person",
+          "iou_delta": 0.7872654245362601
+        },
+        {
+          "object_id": "259fd7e51aaa8fed0e487820d7c98a59",
+          "category": "sea",
+          "iou_delta": -0.04645894760280711
+        },
+        {
+          "object_id": "9c78eae2142d3195be0b4ba5b02b059a",
+          "category": "building",
+          "iou_delta": -0.02222082034089748
+        },
+        {
+          "object_id": "bbbdc2503eea303217e2123d17edceff",
+          "category": "building",
+          "iou_delta": -0.003545384789563788
+        },
+        {
+          "object_id": "1639940598f5107bba49a467602aaa92",
+          "category": "sea",
+          "iou_delta": -0.015064675098838132
+        },
+        {
+          "object_id": "4d1ade7b5cf2e5845df633593d405e98",
+          "category": "person",
+          "iou_delta": 0.7234161428395305
+        },
+        {
+          "object_id": "92e6940b2bf0391bae67cc2c1aa75e01",
+          "category": "person",
+          "iou_delta": 0.3655345587585138
+        },
+        {
+          "object_id": "a871939740eabf5d63167890f9e8aca9",
+          "category": "tree",
+          "iou_delta": -0.01692116434823887
+        },
+        {
+          "object_id": "9c88e9b6b85901a548b60c818daaf46a",
+          "category": "sky",
+          "iou_delta": 0.18024540290564106
+        },
+        {
+          "object_id": "21ff38d1dfe83504558aaea87b0881e4",
+          "category": "sky",
+          "iou_delta": 0.04114670885731275
+        },
+        {
+          "object_id": "2f4802a1aadafed346e0ba7dda6a7826",
+          "category": "tree",
+          "iou_delta": -0.07448296106755575
+        },
+        {
+          "object_id": "e99ff1bb4c4214c0b5b72a3055f4cd11",
+          "category": "rock",
+          "iou_delta": -0.0022701706139307554
+        },
+        {
+          "object_id": "a57a6dc3723f0ccbdd17c89f83390fa7",
+          "category": "person",
+          "iou_delta": 0.4475139691473933
+        },
+        {
+          "object_id": "74dfdafda2afd30575ee156684d0bab4",
+          "category": "person",
+          "iou_delta": 0.6788942893010256
+        },
+        {
+          "object_id": "be044d6a81a51fe0746226c5d9ce6680",
+          "category": "person",
+          "iou_delta": -0.040331109152713096
+        },
+        {
+          "object_id": "081e10466b8dd17217c868b9c3b4dfc2",
+          "category": "person",
+          "iou_delta": 0.05839546147468022
+        },
+        {
+          "object_id": "b03947c24c65ca37c40c0a4bba12438f",
+          "category": "rock",
+          "iou_delta": 7.822613048791283e-05
+        },
+        {
+          "object_id": "820a8f3860b5887f2da09f8974617e9b",
+          "category": "person",
+          "iou_delta": 0.5097602738267598
+        }
+      ]
+    },
+    "sam_official": {
+      "improved_objects": 0,
+      "regressed_objects": 0,
+      "equal_objects": 25,
+      "deltas": [
+        {
+          "object_id": "8bbf0db67d58bc7e09444473961e12e8",
+          "category": "sea",
+          "iou_delta": 0.0
+        },
+        {
+          "object_id": "84267769afccb25f9cc6862098bd4e47",
+          "category": "sky",
+          "iou_delta": 0.0
+        },
+        {
+          "object_id": "56f7650d9a5519fcf0fa45f628591939",
+          "category": "sky",
+          "iou_delta": 0.0
+        },
+        {
+          "object_id": "564fd81923abfea37b3fe340453e65bd",
+          "category": "person",
+          "iou_delta": 0.0
+        },
+        {
+          "object_id": "ae8063a8a9ad9b810f4e93fe2132ea5b",
+          "category": "person",
+          "iou_delta": 0.0
+        },
+        {
+          "object_id": "1d8297bc712738943461021a95a31244",
+          "category": "person",
+          "iou_delta": 0.0
+        },
+        {
+          "object_id": "438773d39efc26f14715019deb1bce6f",
+          "category": "person",
+          "iou_delta": 0.0
+        },
+        {
+          "object_id": "20674ebf43e0a46dd0c72e9656adc4dd",
+          "category": "person",
+          "iou_delta": 0.0
+        },
+        {
+          "object_id": "259fd7e51aaa8fed0e487820d7c98a59",
+          "category": "sea",
+          "iou_delta": 0.0
+        },
+        {
+          "object_id": "9c78eae2142d3195be0b4ba5b02b059a",
+          "category": "building",
+          "iou_delta": 0.0
+        },
+        {
+          "object_id": "bbbdc2503eea303217e2123d17edceff",
+          "category": "building",
+          "iou_delta": 0.0
+        },
+        {
+          "object_id": "1639940598f5107bba49a467602aaa92",
+          "category": "sea",
+          "iou_delta": 0.0
+        },
+        {
+          "object_id": "4d1ade7b5cf2e5845df633593d405e98",
+          "category": "person",
+          "iou_delta": 0.0
+        },
+        {
+          "object_id": "92e6940b2bf0391bae67cc2c1aa75e01",
+          "category": "person",
+          "iou_delta": 0.0
+        },
+        {
+          "object_id": "a871939740eabf5d63167890f9e8aca9",
+          "category": "tree",
+          "iou_delta": 0.0
+        },
+        {
+          "object_id": "9c88e9b6b85901a548b60c818daaf46a",
+          "category": "sky",
+          "iou_delta": 0.0
+        },
+        {
+          "object_id": "21ff38d1dfe83504558aaea87b0881e4",
+          "category": "sky",
+          "iou_delta": 0.0
+        },
+        {
+          "object_id": "2f4802a1aadafed346e0ba7dda6a7826",
+          "category": "tree",
+          "iou_delta": 0.0
+        },
+        {
+          "object_id": "e99ff1bb4c4214c0b5b72a3055f4cd11",
+          "category": "rock",
+          "iou_delta": 0.0
+        },
+        {
+          "object_id": "a57a6dc3723f0ccbdd17c89f83390fa7",
+          "category": "person",
+          "iou_delta": 0.0
+        },
+        {
+          "object_id": "74dfdafda2afd30575ee156684d0bab4",
+          "category": "person",
+          "iou_delta": 0.0
+        },
+        {
+          "object_id": "be044d6a81a51fe0746226c5d9ce6680",
+          "category": "person",
+          "iou_delta": 0.0
+        },
+        {
+          "object_id": "081e10466b8dd17217c868b9c3b4dfc2",
+          "category": "person",
+          "iou_delta": 0.0
+        },
+        {
+          "object_id": "b03947c24c65ca37c40c0a4bba12438f",
+          "category": "rock",
+          "iou_delta": 0.0
+        },
+        {
+          "object_id": "820a8f3860b5887f2da09f8974617e9b",
+          "category": "person",
+          "iou_delta": 0.0
+        }
+      ]
+    }
+  },
+  "frozen_reference_objects_verified": 25,
+  "prediction_hashes_verified": 175,
+  "official_public_api_diagnostic": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\docs\\validation\\raw\\b5-sam-night-candidate-diagnostic-v001-20261121T101049Z.json",
+  "official_public_api_diagnostic_sha256": "5a1966002f57ee69bcdc45f1c2a632e956e9864adbaffdb57f40e5ce7e978ec1",
+  "sleep_event": {
+    "WakeSourceText": "Contrôleur hôte Intel(R) USB 3.20 eXtensible - 1.20 (Microsoft)",
+    "WakeTime": "2026-11-21T09:59:44.6583886Z",
+    "SleepTime": "2026-11-20T19:08:41.7205388Z"
+  },
+  "supervisor_sleep_status": "failed",
+  "sleep_interpretation": "Windows Power-Troubleshooter confirms overnight suspend until morning despite supervisor subprocess timeout.",
+  "active_campaign_processes": [],
+  "gallery": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\sam-night-20261120T164418Z\\review-summary-v002.html",
+  "gallery_sha256": "8820f3bc7848a189d97cfd3f1fb8c78bf8ff779f231738262b33b954166eab9b",
+  "tests": {
+    "sam_contract_tests_passed": 11
+  },
+  "production_changed": false,
+  "new_training_started": false,
+  "reserved_test_opened": false,
+  "qualification": "Promising development validation, not blind test or production qualification."
+}

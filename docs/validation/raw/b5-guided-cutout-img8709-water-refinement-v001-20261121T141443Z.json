@@ -1,0 +1,195 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-11-21T14:14:43.370542+00:00",
+  "source_name": "IMG_8709.jpg",
+  "source_sha256": "5fdb23d68d61c0bba5c324a6094028d406880eae3db4b211448de7dd85ed67b9",
+  "case_id": "b52f5a70346dd8ccf465",
+  "object_id": "932ac6c3aa3ab969eff6735794cb9420",
+  "seed_id": "72b21ecf37f5dd5565141d0639c7a40a",
+  "split": "train",
+  "proposal_sha256": "8fd144c1ef17a5c6bdeaa08e71f674dd195c68000615c2d1c6c7acb2abbc3943",
+  "source_size_oriented": [
+    3456,
+    5184
+  ],
+  "script_sha256": "80ee02e388ed7bd87194878a7b1e5df561bcc8adccb38a8602b93e1ac74c968c",
+  "preparation": {
+    "method": "ipr_guided_training_native_v001",
+    "refinement": true,
+    "candidate_model_used": false,
+    "is_human_reference": false,
+    "authored_guidance": {
+      "kind": "local colour and ripple detail separating water from defocused vegetation",
+      "source_view_size": [
+        600,
+        900
+      ],
+      "first_revised_row_on_view": 533,
+      "open_water_extent_on_view": [
+        [
+          0,
+          744
+        ],
+        [
+          62,
+          732
+        ],
+        [
+          102,
+          701
+        ],
+        [
+          120,
+          673
+        ],
+        [
+          180,
+          679
+        ],
+        [
+          240,
+          650
+        ],
+        [
+          262,
+          608
+        ],
+        [
+          282,
+          593
+        ],
+        [
+          308,
+          596
+        ],
+        [
+          334,
+          621
+        ],
+        [
+          369,
+          638
+        ],
+        [
+          410,
+          625
+        ],
+        [
+          435,
+          572
+        ],
+        [
+          458,
+          556
+        ],
+        [
+          470,
+          554
+        ],
+        [
+          485,
+          545
+        ],
+        [
+          496,
+          538
+        ],
+        [
+          508,
+          544
+        ],
+        [
+          519,
+          575
+        ],
+        [
+          545,
+          596
+        ],
+        [
+          575,
+          600
+        ],
+        [
+          599,
+          595
+        ]
+      ],
+      "chromatic_radius_on_view": 2.2,
+      "ripple_radii_on_view": [
+        0.7,
+        2.4
+      ],
+      "water_min_ripple_and_chromatic_differences": [
+        [
+          16,
+          null,
+          null
+        ],
+        [
+          11,
+          1,
+          -7
+        ],
+        [
+          8,
+          10,
+          5
+        ]
+      ],
+      "plant_max_ripple_and_either_chromatic_difference": [
+        [
+          7,
+          2,
+          -3
+        ],
+        [
+          9,
+          -14,
+          -13
+        ]
+      ]
+    }
+  },
+  "previous_revision": 1,
+  "imported_revision": 2,
+  "previous_original_mask_sha256": "a90ca1d7d635f19bd24c4a7349cc214b8e67984c48fb1671cfe18a3681eae1bb",
+  "imported_mask_sha256": "8fd144c1ef17a5c6bdeaa08e71f674dd195c68000615c2d1c6c7acb2abbc3943",
+  "label_counts_before": {
+    "0": 13209945,
+    "128": 151212,
+    "255": 4554747
+  },
+  "label_counts_after": {
+    "0": 12481858,
+    "128": 425693,
+    "255": 5008353
+  },
+  "water_recovered_from_background": 491872,
+  "foreground_removed_as_background": 40433,
+  "upper_water_berm_and_swan_exclusions_preserved": true,
+  "checked_labels_on_view": [
+    [
+      2,
+      792,
+      255
+    ],
+    [
+      132,
+      830,
+      255
+    ],
+    [
+      297,
+      624,
+      0
+    ],
+    [
+      492,
+      655,
+      0
+    ]
+  ],
+  "proposal_needs_human_review": true,
+  "comparison_image": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\guided-extension-20261121T133846Z\\img-8709-water-refinement-v003\\detail-comparatif.jpg"
+}

@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-11-18T13:24:48.248751+00:00",
+  "scope": "Development diagnostic on all 32 user-reviewed objects of one photo, no learning or final-test qualification",
+  "reviewed_export": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\annotations\\corpus-reviewed-v001-20261118T130341004587Z.json",
+  "reviewed_export_sha256": "481cb8ddc76b4cbce376330c65f3c6aa8449ca5dd3d63c8af41aa0f4c959e8df",
+  "checkpoint": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\models\\sam2.1_hiera_tiny.pt",
+  "checkpoint_sha256": "7402e0d864fa82708a20fbd15bc84245c2f26dff0eb43a4b5b93452deb34be69",
+  "object_ids": [
+    "03d5648cea644a69aa5aaebbd33e0ed6",
+    "04c7b10ece8b4a909735a961c6d8784d",
+    "0ea7a5cb5ada4311a2cffc0f0d38bace",
+    "12b08a81a2c54930beb4a7e3c3378ba6",
+    "25ca582ca9634520903b08b9d9b9df5b",
+    "30c0c0bc640a4472b5503534402a603e",
+    "36dff14ae70444eca39d8b4a1eea3c9e",
+    "4fcc988b430444c88599a3db737a92a5",
+    "54b879f185c84a39891823c2e77310ec",
+    "5ed07821a903454e828214d395f55ca8",
+    "618cb049dd984c7cbcef60905f6297d2",
+    "716def2bb2bb4fa39b47742dad89a391",
+    "769f4c45e5a648c7b893655bbbbc4bea",
+    "7c298b9922e345049bcc48a3cc874c49",
+    "9dfe0e90b56645309e49f4aff2944851",
+    "9e1dffe7f9e242199c4ad59afe8166b7",
+    "a683900f0e8b4dd0b10a7ba9b51e8980",
+    "acd3b81b59d84521889cb7338423884a",
+    "bc8d496d8df44a7781275643caf84584",
+    "bcb2207d245449ce9a9bec79a9ed43ba",
+    "be6994e53c9c43f1af389be05559ef9d",
+    "c1e13e4f0bc8404da7c55e8f0055f17a",
+    "d8cb9b5f95d94a198ca73d0998ed00fd",
+    "dcc77c5b3e174110842b75b6cdea9faf",
+    "e7d74d802b13469fa161db2d21ca7527",
+    "e9d2a252ef6540688ad74a0addef57f3",
+    "ebba3deb3e48436eac973d85fc477e44",
+    "f3c3fcfa5abc4821afba4891d99d0d37",
+    "f7a0e6289a4e4fef84ded5a5e5bb9419",
+    "f7d6fc2ed31449cfaf39a0875492c06c",
+    "fdf5ff8030a8476aac353b0a64620a61",
+    "ffc1ff0137ea4a90b676e6758a8490b8"
+  ],
+  "threads": 8,
+  "max_side": 1024,
+  "max_wall_seconds": 900,
+  "max_rss_bytes": 3221225472,
+  "asset_directory": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\autonomy-20261118\\predictions-20261118T132448Z",
+  "prompt_modes": [
+    "first_positive",
+    "stored_guides"
+  ],
+  "methods": [
+    "luminance",
+    "color",
+    "combined",
+    "sam21_tiny"
+  ],
+  "witness_parameters": {
+    "luma_half_width": 0.08,
+    "chroma_radius": 0.12,
+    "domain": "linear sRGB",
+    "topology": "4-connected positive seeded components"
+  },
+  "measurements": [
+    "native IoU against unresized reviewed truth",
+    "analysis-grid IoU and boundary F at radius 2",
+    "internal-score-selected SAM candidate and reference-aware oracle diagnostic only",
+    "per-prompt latency, one cached image encoding, RSS"
+  ],
+  "selection_rule": "Maximum predicted confidence without reference access",
+  "training_started": false,
+  "limits": [
+    "One capture, one session and one camera; no generalization conclusion or model qualification.",
+    "These examples were used during annotation development and began from model-assisted drafts; not independent held-out ground truth.",
+    "The diagnostic uses fixed prompts from accepted records and fixed method parameters; no post-result tuning planned.",
+    "Masks come from whole-image inference at max side 1024; display crops do not change the model input.",
+    "Oracle candidate metrics are a reference-aware upper bound, never a usable mask selection policy.",
+    "No new weights downloaded, no student model trained, no final-test pixels opened."
+  ]
+}

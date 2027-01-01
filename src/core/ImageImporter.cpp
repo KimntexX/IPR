@@ -1,7 +1,10 @@
 #include "ImageImporter.h"
 
+#include "ColorLabel.h"
+
 #include "Pixels.h"
 
+#include <QCoreApplication>
 #include <QFileInfo>
 #include <QImageReader>
 #include <QRegularExpression>
@@ -159,8 +162,8 @@ Result load(const QString &fileName, const RawDecoder::Options &rawOptions)
             result.metadata.location = readMetadataText(
                 loaded, {QStringLiteral("Location"), QStringLiteral("GPSPosition"),
                          QStringLiteral("LocationShown")});
-            result.metadata.colorLabel = readMetadataText(
-                loaded, {QStringLiteral("ColorLabel"), QStringLiteral("Label")});
+            result.metadata.colorLabel = ColorLabel::normalized(readMetadataText(
+                loaded, {QStringLiteral("ColorLabel"), QStringLiteral("Label")}));
             bool ratingOk = false;
             const int rating = readMetadataText(loaded, {QStringLiteral("Rating")})
                                    .toInt(&ratingOk);
@@ -197,7 +200,7 @@ bool complete(Result &result)
     }
     if (!valid || !result.error.isEmpty()) {
         if (result.error.isEmpty())
-            result.error = QStringLiteral("L'import n'a pas fourni un master Rec.2020 linéaire RGBA fini.");
+            result.error = QCoreApplication::translate("ImageImporter", "L'import n'a pas fourni un master Rec.2020 linéaire RGBA fini.");
         result.image = {};
         result.dcpSource.reset();
         return false;
@@ -215,7 +218,7 @@ bool complete(Result &result)
     if (!result.metadata.developmentWarning.isEmpty())
         result.warnings.append(result.metadata.developmentWarning);
     if (!result.metadata.cameraRaw && !result.metadata.hasEmbeddedColorProfile)
-        result.warnings.append(QStringLiteral("Profil ICC absent ou invalide : sRGB supposé."));
+        result.warnings.append(QCoreApplication::translate("ImageImporter", "Profil ICC absent ou invalide : sRGB supposé."));
     return true;
 }
 }

@@ -19,7 +19,6 @@ struct Context
     unsigned globalBlack = 0;
     unsigned nativeWhiteLevel = 0;
     unsigned specularWhiteLevel = 0; // Canon maker notes, 0 when unknown
-    bool cameraWhiteBalance = false;
     bool nativeBaselineUnknown = false;
     QString decoderId;
 };

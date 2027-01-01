@@ -70,9 +70,15 @@ int main(int argc, char **argv)
     if (editor.busy() || editor.neuralDenoiseActive() || provider.image() != plainAfter) return 11;
     // The test RAW's camera is qualified: its law is not estimated, and the panel says nothing of it.
     if (editor.neuralNoiseLawEstimated() || estimatedNote->property("visible").toBool()) return 36;
+    // While the network develops, the editor says so and the interface waits (2 December 2026).
+    QStringList activities;
+    QObject::connect(&editor, &ImageEditor::aiActivityChanged, &editor,
+                     [&] { activities.append(editor.aiActivity()); });
     editor.setNeuralDenoiseEnabled(true);
     if (!editor.statusMessage().contains(QStringLiteral("Débruitage IA en cours"))) return 12;
     if (!settle(editor)) return 5;
+    if (activities.isEmpty() || !activities.first().contains(QStringLiteral("Débruitage IA")) ||
+        !editor.aiActivity().isEmpty()) return 37;
     if (!editor.neuralDenoiseActive() || editor.neuralDenoiseStrength() != 50) return 13;
     const auto classical = [&](const QString &label) -> QObject* {
         for (auto *child : panel->findChildren<QObject*>())

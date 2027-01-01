@@ -1,0 +1,11 @@
+{
+  "created_utc": "20261120T162312Z",
+  "plan": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\docs\\validation\\raw\\b5-transfer-evaluation-plan-v001-20261120T162216Z.json",
+  "plan_sha256": "f68d8d81a18375839b883bccabc1a75363d6c2fdfd9589127faf4e125651d6ce",
+  "completion": "technical_abort",
+  "reason": "Progress JSON used immutable creation repeatedly; stopped after first object progress. No model/threshold choice or training.",
+  "log_sha256": "ac0c647c57e7cdeffc89e30bf8b77ff3f22d8409c73f0d9a98cca1423822d111",
+  "partial_assets": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\transfer-evaluation-20261120T162216Z\\renders",
+  "training_started": false,
+  "reserved_test_opened": false
+}

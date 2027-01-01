@@ -1,0 +1,3132 @@
+{
+  "campaign_id": "p1-o6-empilement-v001-20261205T111747Z",
+  "analyzer_version": 1,
+  "protocol": "P1 O6 and issue #31",
+  "protocol_version": 1,
+  "schema_version": 1,
+  "data_version": 1,
+  "measured_at_utc": "2026-12-05T11:17:47.544504+00:00",
+  "analyzer": "tests/audit_p1_assembly.py",
+  "environment": "Ubuntu 24.04 WSL, GCC 13.3, Qt 6.8.3, LibRaw Release, reference OpenCV 4.6.0",
+  "reference_commit": "67b0ac4dfc9c684f07858fc8a9ea1b38cad498da",
+  "candidate_commit": "8b88ebe",
+  "reference_libraw": "0.22.2",
+  "candidate_libraw": "0.22.3",
+  "profile_catalogue": {
+    "CameraProfiles/Camera/Canon EOS 60D/Canon EOS 60D Camera Neutral.dcp": "9e60085ae947ce8658e7682fe1a62797e8c4d9176f624f96a22829123875fe9d",
+    "CameraProfiles/Camera/Canon EOS R6 Mark III/Canon EOS R6 Mark III Camera Neutral.dcp": "10a5fe31a61b3489bb933839846ad260ad9556bde4b57d19ae042b1f95378701",
+    "LensProfiles/1.0/Canon (Canon RF 24-105mm F2.8 L IS USM Z) - RAW.lcp": "31113b856ac473b71b549dd85d93ce14217d5207c1136df3601e46036355243d",
+    "LensProfiles/1.0/Canon (Canon RF 24-105mm F2.8 L IS USM Z) v2 - RAW.lcp": "b4d5a6d5d0dd638e780337c590ad911044cc4ae6a0ccab08839c255a5e2b87b5",
+    "LensProfiles/1.0/Canon (SIGMA 70-200mm F2.8 DG OS HSM S018) - RAW.lcp": "d856486fc4691a9fc2fe010c2eb570dccb0594bd3427f3484f88029d4337c7e7"
+  },
+  "domain": "empilement",
+  "reference_tool_sha256": "ac34abb0882d78a74cdc156e7243ad11df45269c5e686aa92d7ee8f7b08c8dc0",
+  "candidate_tool_sha256": "236647c100f628d51a8d8f383c76c17418bfc53ef8cec7a3d36016898026bf6f",
+  "results": [
+    {
+      "series": "EOS 60D",
+      "photos": [
+        "IMG_9429.CR2",
+        "IMG_9430.CR2",
+        "IMG_9431.CR2",
+        "IMG_9432.CR2"
+      ],
+      "extra_flags": [
+        "--no-local"
+      ],
+      "audits": {
+        "reference": {
+          "area_kept": 0.9933729299354574,
+          "band_rows": 2150,
+          "campaign_id": "b7-stack-audit-v001-20261205T111820Z",
+          "candidate_dirty": false,
+          "candidate_revision": "",
+          "common_area": [
+            7,
+            5,
+            5190,
+            3449
+          ],
+          "data_version": 1,
+          "detail": {},
+          "dng_round_trip": {
+            "bytes": 107404544,
+            "decoder": "ipr-camera-dng",
+            "error": "",
+            "render_mean_difference": 1.4838206552385636e-05,
+            "render_worst_difference": 0.00015226006507873535,
+            "reopened": true,
+            "seconds_read": 1.217,
+            "seconds_write": 0.2,
+            "written": true
+          },
+          "frame_size": [
+            5202,
+            3464
+          ],
+          "frames": [
+            {
+              "blocks": 184,
+              "exclusion": "",
+              "gains_rgb": [
+                1.0091074705123901,
+                1.008481502532959,
+                1.0082166194915771
+              ],
+              "inliers": 123,
+              "local_blocks": 0,
+              "local_largest_px": 0,
+              "model": "homography",
+              "reference": false,
+              "reference_to_frame": [
+                1.0002507222418677,
+                -0.00018991797885320366,
+                -1.9991175041519016,
+                0.00019685411505091408,
+                1.0001115448487112,
+                5.165455905698764,
+                1.419351987769239e-08,
+                4.007376091951757e-08,
+                1
+              ],
+              "residual_px": 0.5548700760767225,
+              "source": "IMG_9429.CR2",
+              "support": 0.9223441108545035,
+              "used": true
+            },
+            {
+              "blocks": 179,
+              "exclusion": "",
+              "gains_rgb": [
+                0.9987658262252808,
+                0.9988969564437866,
+                0.9987671971321106
+              ],
+              "inliers": 115,
+              "local_blocks": 0,
+              "local_largest_px": 0,
+              "model": "homography",
+              "reference": false,
+              "reference_to_frame": [
+                1.0003357258217376,
+                9.749971770248857e-05,
+                -1.679721813753692,
+                9.104577294918055e-05,
+                1.000112954772533,
+                1.8531790910296715,
+                5.7648547781506134e-08,
+                1.3823691099972517e-09,
+                1
+              ],
+              "residual_px": 0.5593308661891749,
+              "source": "IMG_9430.CR2",
+              "support": 0.7378752886836027,
+              "used": true
+            },
+            {
+              "blocks": 0,
+              "exclusion": "",
+              "gains_rgb": [
+                1,
+                1,
+                1
+              ],
+              "inliers": 0,
+              "local_blocks": 0,
+              "local_largest_px": 0,
+              "model": "homography",
+              "reference": true,
+              "reference_to_frame": [
+                1,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1
+              ],
+              "residual_px": 0,
+              "source": "IMG_9431.CR2",
+              "support": 0,
+              "used": true
+            },
+            {
+              "blocks": 184,
+              "exclusion": "",
+              "gains_rgb": [
+                1.0147711038589478,
+                1.0138933658599854,
+                1.0136348009109497
+              ],
+              "inliers": 141,
+              "local_blocks": 0,
+              "local_largest_px": 0,
+              "model": "homography",
+              "reference": false,
+              "reference_to_frame": [
+                0.9998503734632379,
+                -0.0001604453614361193,
+                0.5900274754105507,
+                -6.577425378544391e-05,
+                0.9999143799692909,
+                -0.6559190387014304,
+                -1.3063158911923825e-08,
+                -4.631573655325792e-08,
+                1
+              ],
+              "residual_px": 0.5187670631308511,
+              "source": "IMG_9432.CR2",
+              "support": 0.8608545034642032,
+              "used": true
+            }
+          ],
+          "group": "b7-stacking",
+          "growth": [],
+          "ideal_ratio_whole": 0.5,
+          "limitations": "One hand-held indoor scene; no moving subject planted; a noise ratio below the ideal partly comes from the resampling, read with the transfer",
+          "local_refinement": false,
+          "measured_at_utc": "2026-12-05T11:18:20Z",
+          "method": "Signed camera RGB after lens corrections; noise as the high-pass deviation on the 10 % flattest tiles of the merged image, against the reference; detail transfer T=<A conj B>/<A conj R> between two independent half-stacks A, B and the reference R on the 10 % most textured tiles",
+          "noise_whole": {
+            "ratio_rgb": [
+              0.5078946887915937,
+              0.5054066478678059,
+              0.5057643400334543
+            ],
+            "reference_sigma_rgb": [
+              0.01699990393009188,
+              0.01498241740187724,
+              0.015599231831188866
+            ],
+            "tiles": 104
+          },
+          "peak_memory_gb_after_stack": -1,
+          "rejected_share": 0,
+          "schema_version": 1,
+          "scratch_gb": 0.864946944,
+          "seconds_decode_each": [
+            3.211,
+            3.295,
+            2.435,
+            3.217
+          ],
+          "seconds_stack_from_decoded": 1.945,
+          "series": "series",
+          "sources_intact": true,
+          "sources_sha256": [
+            "baa2535847c3e306b8c266a6a272f0c1c3b9348adbc6529f25872a938be944c3",
+            "3fed3628287b9cef9a52e903fbfdaaecc7da3d2b2c79fdcc67fe5295283abbd6",
+            "e3c1e7b0f9f908051c25dc5c858fbcf87ddccfda4d84b1e2fc31929f1ccb1f74",
+            "cda0206217dc37a136511eca8dacc1739fb12c3c905c1a2093b1cfef64694ed3"
+          ],
+          "turbulence": {
+            "applied": false,
+            "keep_share": 0.5,
+            "kept": 0,
+            "largest_px": 0,
+            "measured_blocks": 0,
+            "reason": "",
+            "sharpness": [],
+            "subject": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "views": 0
+          },
+          "units": {
+            "frequency": "cycles per pixel",
+            "noise": "ratio of standard deviations, stack over reference, white 1"
+          },
+          "used_frames": 4
+        },
+        "candidate": {
+          "area_kept": 0.9933729299354574,
+          "band_rows": 2150,
+          "campaign_id": "b7-stack-audit-v001-20261205T111908Z",
+          "candidate_dirty": false,
+          "candidate_revision": "",
+          "common_area": [
+            7,
+            5,
+            5190,
+            3449
+          ],
+          "data_version": 1,
+          "detail": {},
+          "dng_round_trip": {
+            "bytes": 62247720,
+            "decoder": "ipr-camera-dng",
+            "error": "",
+            "render_mean_difference": 5.7676061839680066e-05,
+            "render_worst_difference": 0.0004909634590148926,
+            "reopened": true,
+            "seconds_read": 1.651,
+            "seconds_write": 3.503,
+            "written": true
+          },
+          "frame_size": [
+            5202,
+            3464
+          ],
+          "frames": [
+            {
+              "blocks": 192,
+              "exclusion": "",
+              "gains_rgb": [
+                1.0091564655303955,
+                1.0085517168045044,
+                1.0082905292510986
+              ],
+              "inliers": 135,
+              "local_blocks": 0,
+              "local_largest_px": 0,
+              "model": "homography",
+              "reference": false,
+              "reference_to_frame": [
+                1.0005788495673655,
+                -8.951955470730108e-05,
+                -2.547680228071722,
+                0.0003438559216985187,
+                1.0001363403181438,
+                4.8388874265232715,
+                7.122333261610268e-08,
+                2.2571057224223252e-08,
+                1
+              ],
+              "residual_px": 0.6321206627058292,
+              "source": "IMG_9429.CR2",
+              "support": 0.9223441108545035,
+              "used": true
+            },
+            {
+              "blocks": 182,
+              "exclusion": "",
+              "gains_rgb": [
+                0.9987590909004211,
+                0.998913049697876,
+                0.998908519744873
+              ],
+              "inliers": 122,
+              "local_blocks": 0,
+              "local_largest_px": 0,
+              "model": "homography",
+              "reference": false,
+              "reference_to_frame": [
+                1.0004462637183444,
+                0.00031518052642244364,
+                -2.077426056569467,
+                8.216784116520024e-05,
+                1.0002209364017063,
+                1.8323909493312946,
+                5.6789138956040096e-08,
+                5.439488983797051e-08,
+                1
+              ],
+              "residual_px": 0.6274766869964733,
+              "source": "IMG_9430.CR2",
+              "support": 0.8608545034642032,
+              "used": true
+            },
+            {
+              "blocks": 0,
+              "exclusion": "",
+              "gains_rgb": [
+                1,
+                1,
+                1
+              ],
+              "inliers": 0,
+              "local_blocks": 0,
+              "local_largest_px": 0,
+              "model": "homography",
+              "reference": true,
+              "reference_to_frame": [
+                1,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1
+              ],
+              "residual_px": 0,
+              "source": "IMG_9431.CR2",
+              "support": 0,
+              "used": true
+            },
+            {
+              "blocks": 178,
+              "exclusion": "",
+              "gains_rgb": [
+                1.0148117542266846,
+                1.013896107673645,
+                1.013612151145935
+              ],
+              "inliers": 147,
+              "local_blocks": 0,
+              "local_largest_px": 0,
+              "model": "homography",
+              "reference": false,
+              "reference_to_frame": [
+                1.0001817300074316,
+                5.021867427404464e-05,
+                -0.0748730732271868,
+                -3.1187599885433806e-05,
+                1.000190602298832,
+                -0.8290691948509944,
+                2.0765565000472074e-08,
+                2.738047678507748e-08,
+                1
+              ],
+              "residual_px": 0.5835478490626727,
+              "source": "IMG_9432.CR2",
+              "support": 0.799364896073903,
+              "used": true
+            }
+          ],
+          "group": "b7-stacking",
+          "growth": [],
+          "ideal_ratio_whole": 0.5,
+          "limitations": "One hand-held indoor scene; no moving subject planted; a noise ratio below the ideal partly comes from the resampling, read with the transfer",
+          "local_refinement": false,
+          "measured_at_utc": "2026-12-05T11:19:08Z",
+          "method": "Signed camera RGB after lens corrections; noise as the high-pass deviation on the 10 % flattest tiles of the merged image, against the reference; detail transfer T=<A conj B>/<A conj R> between two independent half-stacks A, B and the reference R on the 10 % most textured tiles",
+          "noise_whole": {
+            "ratio_rgb": [
+              0.5100732916049155,
+              0.5089733674197684,
+              0.5092516858732424
+            ],
+            "reference_sigma_rgb": [
+              0.015707268812111104,
+              0.013751851491447156,
+              0.01445050340103441
+            ],
+            "tiles": 104
+          },
+          "peak_memory_gb_after_stack": -1,
+          "rejected_share": 0,
+          "schema_version": 1,
+          "scratch_gb": 0.864946944,
+          "seconds_decode_each": [
+            2.948,
+            2.716,
+            3.119,
+            2.715
+          ],
+          "seconds_stack_from_decoded": 16.904,
+          "series": "series",
+          "sources_intact": true,
+          "sources_sha256": [
+            "baa2535847c3e306b8c266a6a272f0c1c3b9348adbc6529f25872a938be944c3",
+            "3fed3628287b9cef9a52e903fbfdaaecc7da3d2b2c79fdcc67fe5295283abbd6",
+            "e3c1e7b0f9f908051c25dc5c858fbcf87ddccfda4d84b1e2fc31929f1ccb1f74",
+            "cda0206217dc37a136511eca8dacc1739fb12c3c905c1a2093b1cfef64694ed3"
+          ],
+          "turbulence": {
+            "applied": false,
+            "keep_share": 0.5,
+            "kept": 0,
+            "largest_px": 0,
+            "measured_blocks": 0,
+            "reason": "",
+            "sharpness": [],
+            "subject": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "views": 0
+          },
+          "units": {
+            "frequency": "cycles per pixel",
+            "noise": "ratio of standard deviations, stack over reference, white 1"
+          },
+          "used_frames": 4
+        }
+      },
+      "render": {
+        "reference_render": {
+          "dcp_profile": "Canon EOS 60D Camera Neutral",
+          "lcp_profile": "",
+          "lcp_sha256": "",
+          "raw_normalization": false,
+          "lens_geometry_applied": false,
+          "lens_vignetting_applied": false,
+          "chromatic_aberration_applied": false,
+          "shape": [
+            3449,
+            5190,
+            3
+          ],
+          "qt_version": "6.8.3",
+          "source_sha256": "384a3e87b7c1dde7a8295e6ce918e49041d714eefecd7300ca9f699ede9ebe93",
+          "pixels_sha256": "f0abfde1f3f9f862297a7a89315e97f3aaacdee6fba72afb819a02cf1a93315a",
+          "seconds": 3.0197861060000832
+        },
+        "candidate_render": {
+          "dcp_profile": "Canon EOS 60D Camera Neutral",
+          "lcp_profile": "",
+          "lcp_sha256": "",
+          "raw_normalization": false,
+          "lens_geometry_applied": false,
+          "lens_vignetting_applied": false,
+          "chromatic_aberration_applied": false,
+          "shape": [
+            3449,
+            5190,
+            3
+          ],
+          "qt_version": "6.8.3",
+          "source_sha256": "d590d19212a012e950e31b19ce2fd994e33ad4bb10fb6d7bfb0b84b94b57bd21",
+          "pixels_sha256": "e6503fb2310d43da2d14d2d91693776322fee13bbe9e7ddf82027bda88b4fc0f",
+          "seconds": 2.987445535000006
+        },
+        "same_sources": true,
+        "reference_frames": [
+          [
+            "IMG_9431.CR2"
+          ],
+          [
+            "IMG_9431.CR2"
+          ]
+        ],
+        "comparison_rect": [
+          7,
+          5,
+          5190,
+          3449
+        ],
+        "comparison": "Intersection by the reported native reference frame coordinates.",
+        "metrics": {
+          "pixels": 17900310,
+          "mean_signed_dn16": [
+            -1400.840847057956,
+            -1870.1689121026395,
+            -2025.9325069789295
+          ],
+          "mae_dn16": [
+            1444.853694321495,
+            1912.4799759892426,
+            2076.5220123003455
+          ],
+          "rmse_dn16": [
+            1987.1181862742624,
+            2268.481892632765,
+            2427.6613856096737
+          ],
+          "p50_max_channel_dn16": 2158,
+          "p95_max_channel_dn16": 4614,
+          "p99_max_channel_dn16": 6402,
+          "max_dn16": 34046,
+          "identical_fraction": 1.6200836745285416e-06,
+          "above_1_255": 0.9949832712394366,
+          "above_2_255": 0.9658136646795502
+        },
+        "tail": {
+          "pixels_at_or_above_dn16": {
+            "134": 17884972,
+            "257": 17811459,
+            "531": 17236170
+          },
+          "strongest_pixel_per_128_row_band": [
+            {
+              "x": 3550,
+              "y": 71,
+              "dn16": 34046,
+              "reference_rgb": [
+                56739,
+                51837,
+                51415
+              ],
+              "candidate_rgb": [
+                29304,
+                17791,
+                18993
+              ]
+            },
+            {
+              "x": 4592,
+              "y": 1881,
+              "dn16": 33334,
+              "reference_rgb": [
+                37167,
+                36140,
+                36728
+              ],
+              "candidate_rgb": [
+                6686,
+                2806,
+                4529
+              ]
+            },
+            {
+              "x": 5167,
+              "y": 611,
+              "dn16": 33305,
+              "reference_rgb": [
+                49623,
+                20549,
+                15200
+              ],
+              "candidate_rgb": [
+                16318,
+                7820,
+                4897
+              ]
+            },
+            {
+              "x": 4890,
+              "y": 454,
+              "dn16": 30622,
+              "reference_rgb": [
+                48302,
+                21427,
+                15743
+              ],
+              "candidate_rgb": [
+                17680,
+                9916,
+                5041
+              ]
+            },
+            {
+              "x": 4141,
+              "y": 297,
+              "dn16": 27315,
+              "reference_rgb": [
+                53144,
+                48855,
+                46883
+              ],
+              "candidate_rgb": [
+                41032,
+                28402,
+                19568
+              ]
+            },
+            {
+              "x": 5089,
+              "y": 2513,
+              "dn16": 27231,
+              "reference_rgb": [
+                39739,
+                13881,
+                8658
+              ],
+              "candidate_rgb": [
+                12508,
+                741,
+                417
+              ]
+            },
+            {
+              "x": 4288,
+              "y": 1685,
+              "dn16": 27208,
+              "reference_rgb": [
+                37460,
+                35410,
+                36037
+              ],
+              "candidate_rgb": [
+                12602,
+                9405,
+                8829
+              ]
+            },
+            {
+              "x": 228,
+              "y": 2156,
+              "dn16": 26939,
+              "reference_rgb": [
+                51855,
+                32084,
+                20270
+              ],
+              "candidate_rgb": [
+                55187,
+                51818,
+                47209
+              ]
+            }
+          ],
+          "origin_in_reference_frame_xy": [
+            7,
+            5
+          ]
+        },
+        "coarse_alignment_delta_px": [
+          {
+            "frame": "IMG_9429.CR2",
+            "sample_points": 81,
+            "p50": 0.20221958887192779,
+            "p95": 0.40680103026315323,
+            "max": 0.4455361289812098
+          },
+          {
+            "frame": "IMG_9430.CR2",
+            "sample_points": 81,
+            "p50": 0.0955270935795125,
+            "p95": 0.272725962496914,
+            "max": 0.324213284922198
+          },
+          {
+            "frame": "IMG_9431.CR2",
+            "sample_points": 81,
+            "p50": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          },
+          {
+            "frame": "IMG_9432.CR2",
+            "sample_points": 81,
+            "p50": 0.08484655989704626,
+            "p95": 0.338251863010883,
+            "max": 0.45229937996332303
+          }
+        ]
+      }
+    },
+    {
+      "series": "EOS R6 Mark III",
+      "photos": [
+        "6V1A9819.CR3",
+        "6V1A9820.CR3",
+        "6V1A9821.CR3",
+        "6V1A9822.CR3",
+        "6V1A9823.CR3",
+        "6V1A9824.CR3"
+      ],
+      "extra_flags": [
+        "--no-local"
+      ],
+      "audits": {
+        "reference": {
+          "area_kept": 0.9858234420241292,
+          "band_rows": 1607,
+          "campaign_id": "b7-stack-audit-v001-20261205T112052Z",
+          "candidate_dirty": false,
+          "candidate_revision": "",
+          "common_area": [
+            13,
+            14,
+            4603,
+            6914
+          ],
+          "data_version": 1,
+          "detail": {},
+          "dng_round_trip": {
+            "bytes": 190955264,
+            "decoder": "ipr-camera-dng",
+            "error": "",
+            "render_mean_difference": 1.8343063564407193e-05,
+            "render_worst_difference": 9.320676326751709e-05,
+            "reopened": true,
+            "seconds_read": 3.979,
+            "seconds_write": 0.592,
+            "written": true
+          },
+          "frame_size": [
+            4639,
+            6959
+          ],
+          "frames": [
+            {
+              "blocks": 99,
+              "exclusion": "",
+              "gains_rgb": [
+                0.9933586120605469,
+                0.9937641024589539,
+                0.9944779276847839
+              ],
+              "inliers": 87,
+              "local_blocks": 0,
+              "local_largest_px": 0,
+              "model": "homography",
+              "reference": false,
+              "reference_to_frame": [
+                0.9961916710435029,
+                -0.006083977269398868,
+                33.44445130768982,
+                0.006044708277469092,
+                0.9964967877639136,
+                5.710908844898308,
+                -7.040232966059934e-08,
+                1.319553244195812e-07,
+                1
+              ],
+              "residual_px": 0.5721950701663832,
+              "source": "6V1A9819.CR3",
+              "support": 0.5324040810461274,
+              "used": true
+            },
+            {
+              "blocks": 102,
+              "exclusion": "",
+              "gains_rgb": [
+                0.997003436088562,
+                0.9978083968162537,
+                0.9987472891807556
+              ],
+              "inliers": 84,
+              "local_blocks": 0,
+              "local_largest_px": 0,
+              "model": "homography",
+              "reference": false,
+              "reference_to_frame": [
+                0.9972967885573387,
+                -0.004366105327742839,
+                28.358916386766623,
+                0.003913719426412255,
+                0.9983090594187485,
+                0.6682061756543332,
+                -1.440170912575663e-07,
+                1.2386136373811334e-07,
+                1
+              ],
+              "residual_px": 0.47267002482492776,
+              "source": "6V1A9820.CR3",
+              "support": 0.61431240120707,
+              "used": true
+            },
+            {
+              "blocks": 101,
+              "exclusion": "",
+              "gains_rgb": [
+                0.999738872051239,
+                1.0001013278961182,
+                1.001105546951294
+              ],
+              "inliers": 91,
+              "local_blocks": 0,
+              "local_largest_px": 0,
+              "model": "homography",
+              "reference": false,
+              "reference_to_frame": [
+                1.0003024175159312,
+                -0.001483209462614924,
+                7.6228277782100315,
+                0.0024979703082182694,
+                1.0007591870112764,
+                -9.53127075844679,
+                5.332618566859313e-08,
+                1.5729433125300982e-07,
+                1
+              ],
+              "residual_px": 0.4895253908246276,
+              "source": "6V1A9821.CR3",
+              "support": 0.9009915217703693,
+              "used": true
+            },
+            {
+              "blocks": 0,
+              "exclusion": "",
+              "gains_rgb": [
+                1,
+                1,
+                1
+              ],
+              "inliers": 0,
+              "local_blocks": 0,
+              "local_largest_px": 0,
+              "model": "homography",
+              "reference": true,
+              "reference_to_frame": [
+                1,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1
+              ],
+              "residual_px": 0,
+              "source": "6V1A9822.CR3",
+              "support": 0,
+              "used": true
+            },
+            {
+              "blocks": 96,
+              "exclusion": "",
+              "gains_rgb": [
+                1.0006685256958008,
+                1.0006561279296875,
+                1.0002033710479736
+              ],
+              "inliers": 85,
+              "local_blocks": 0,
+              "local_largest_px": 0,
+              "model": "homography",
+              "reference": false,
+              "reference_to_frame": [
+                0.99865606490811,
+                -0.0005058669975784568,
+                -2.1273993934424587,
+                -0.0006421077363208999,
+                0.9967375615473844,
+                20.90701448923727,
+                2.5579700417674076e-08,
+                -4.0899372087807025e-07,
+                1
+              ],
+              "residual_px": 0.4703765042410505,
+              "source": "6V1A9823.CR3",
+              "support": 0.9009915217703693,
+              "used": true
+            },
+            {
+              "blocks": 94,
+              "exclusion": "",
+              "gains_rgb": [
+                1.0005544424057007,
+                1.0007262229919434,
+                1.0002084970474243
+              ],
+              "inliers": 85,
+              "local_blocks": 0,
+              "local_largest_px": 0,
+              "model": "homography",
+              "reference": false,
+              "reference_to_frame": [
+                0.998451744610079,
+                0.00019814344838312728,
+                -7.547209907293872,
+                -0.0013750544562114901,
+                0.9961446202350772,
+                29.4821629671351,
+                9.439289158756459e-08,
+                -4.867215579763357e-07,
+                1
+              ],
+              "residual_px": 0.530894433688407,
+              "source": "6V1A9824.CR3",
+              "support": 0.7781290415289553,
+              "used": true
+            }
+          ],
+          "group": "b7-stacking",
+          "growth": [],
+          "ideal_ratio_whole": 0.4082482904638631,
+          "limitations": "One hand-held indoor scene; no moving subject planted; a noise ratio below the ideal partly comes from the resampling, read with the transfer",
+          "local_refinement": false,
+          "measured_at_utc": "2026-12-05T11:20:52Z",
+          "method": "Signed camera RGB after lens corrections; noise as the high-pass deviation on the 10 % flattest tiles of the merged image, against the reference; detail transfer T=<A conj B>/<A conj R> between two independent half-stacks A, B and the reference R on the 10 % most textured tiles",
+          "noise_whole": {
+            "ratio_rgb": [
+              0.41700937681732336,
+              0.41585899824252526,
+              0.41284478113946077
+            ],
+            "reference_sigma_rgb": [
+              0.006647639016326042,
+              0.0053848462211925465,
+              0.005437603493002221
+            ],
+            "tiles": 189
+          },
+          "peak_memory_gb_after_stack": -1,
+          "rejected_share": 0.02361134894484411,
+          "schema_version": 1,
+          "scratch_gb": 2.324361672,
+          "seconds_decode_each": [
+            4.405,
+            4.659,
+            4.822,
+            3.677,
+            3.203,
+            3.188
+          ],
+          "seconds_stack_from_decoded": 40.895,
+          "series": "series",
+          "sources_intact": true,
+          "sources_sha256": [
+            "19aacd334fdb432572cb2c3425686098c7375c2ec540ecc45a39ae54eb2f8165",
+            "5ae412958614f0782133ab8bde605496e411ab7dcfb5d8fd62ea927681a965d3",
+            "1ce0b3885a317a6fdaaa8b40d4d399545f187080592c2ad78f81821865668bd2",
+            "299d0a9013836d3e2ea53c8d23856c02b4573011a7eb0a19992897e03b63f680",
+            "72a8c5475af764b5f2fe125234367e3a1c13f7e6efa2d3fd03b38d30f2809894",
+            "28899c86ad3850f4fa699a6001fcb7b68af4d6a3d4adbab7cfb2acac2c1120c4"
+          ],
+          "turbulence": {
+            "applied": false,
+            "keep_share": 0.5,
+            "kept": 0,
+            "largest_px": 0,
+            "measured_blocks": 0,
+            "reason": "",
+            "sharpness": [],
+            "subject": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "views": 0
+          },
+          "units": {
+            "frequency": "cycles per pixel",
+            "noise": "ratio of standard deviations, stack over reference, white 1"
+          },
+          "used_frames": 6
+        },
+        "candidate": {
+          "area_kept": 0.9848250156484253,
+          "band_rows": 1607,
+          "campaign_id": "b7-stack-audit-v001-20261205T112203Z",
+          "candidate_dirty": false,
+          "candidate_revision": "",
+          "common_area": [
+            13,
+            16,
+            4601,
+            6910
+          ],
+          "data_version": 1,
+          "detail": {},
+          "dng_round_trip": {
+            "bytes": 122731080,
+            "decoder": "ipr-camera-dng",
+            "error": "",
+            "render_mean_difference": 3.5115212604311426e-05,
+            "render_worst_difference": 0.0003796219825744629,
+            "reopened": true,
+            "seconds_read": 2.752,
+            "seconds_write": 7.16,
+            "written": true
+          },
+          "frame_size": [
+            4639,
+            6959
+          ],
+          "frames": [
+            {
+              "blocks": 99,
+              "exclusion": "",
+              "gains_rgb": [
+                0.9952629804611206,
+                0.995292067527771,
+                0.9962788820266724
+              ],
+              "inliers": 90,
+              "local_blocks": 0,
+              "local_largest_px": 0,
+              "model": "homography",
+              "reference": false,
+              "reference_to_frame": [
+                0.9960555038392309,
+                -0.00611081868845988,
+                34.12533448976173,
+                0.005790451754779747,
+                0.9965696239287017,
+                6.453957318662295,
+                -8.888084351003812e-08,
+                1.522516990704033e-07,
+                1
+              ],
+              "residual_px": 0.5493622059679647,
+              "source": "6V1A9819.CR3",
+              "support": 0.7781290415289553,
+              "used": true
+            },
+            {
+              "blocks": 102,
+              "exclusion": "",
+              "gains_rgb": [
+                0.9976760745048523,
+                0.9983405470848083,
+                0.9992271661758423
+              ],
+              "inliers": 85,
+              "local_blocks": 0,
+              "local_largest_px": 0,
+              "model": "homography",
+              "reference": false,
+              "reference_to_frame": [
+                0.9978494630788446,
+                -0.004184684374292496,
+                27.4842872459771,
+                0.0039651810481126076,
+                0.9991403110114101,
+                -1.2194354894868242,
+                -1.484488915462175e-07,
+                2.1258266330053726e-07,
+                1
+              ],
+              "residual_px": 0.4446438490753533,
+              "source": "6V1A9820.CR3",
+              "support": 0.5324040810461274,
+              "used": true
+            },
+            {
+              "blocks": 99,
+              "exclusion": "",
+              "gains_rgb": [
+                0.9996567368507385,
+                0.999920129776001,
+                1.0008625984191895
+              ],
+              "inliers": 91,
+              "local_blocks": 0,
+              "local_largest_px": 0,
+              "model": "homography",
+              "reference": false,
+              "reference_to_frame": [
+                1.0005202800969635,
+                -0.0011938716852875962,
+                6.877738454505238,
+                0.0017353817550004426,
+                1.0019927465207044,
+                -11.454889239112843,
+                -5.748590408813605e-08,
+                3.1083375780275595e-07,
+                1
+              ],
+              "residual_px": 0.4950919879985333,
+              "source": "6V1A9821.CR3",
+              "support": 0.6962207213680126,
+              "used": true
+            },
+            {
+              "blocks": 0,
+              "exclusion": "",
+              "gains_rgb": [
+                1,
+                1,
+                1
+              ],
+              "inliers": 0,
+              "local_blocks": 0,
+              "local_largest_px": 0,
+              "model": "homography",
+              "reference": true,
+              "reference_to_frame": [
+                1,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1
+              ],
+              "residual_px": 0,
+              "source": "6V1A9822.CR3",
+              "support": 0,
+              "used": true
+            },
+            {
+              "blocks": 102,
+              "exclusion": "",
+              "gains_rgb": [
+                1.0008012056350708,
+                1.0006967782974243,
+                1.000322699546814
+              ],
+              "inliers": 94,
+              "local_blocks": 0,
+              "local_largest_px": 0,
+              "model": "homography",
+              "reference": false,
+              "reference_to_frame": [
+                0.9993303557996015,
+                -0.0006374008104064354,
+                -2.8268851729783284,
+                -2.7061550814362404e-05,
+                0.9973101287116126,
+                17.76563478341102,
+                1.3720823574455024e-07,
+                -4.3681750256402e-07,
+                1
+              ],
+              "residual_px": 0.4491122808488797,
+              "source": "6V1A9823.CR3",
+              "support": 0.7781290415289553,
+              "used": true
+            },
+            {
+              "blocks": 93,
+              "exclusion": "",
+              "gains_rgb": [
+                1.0011132955551147,
+                1.0009660720825195,
+                1.0006614923477173
+              ],
+              "inliers": 87,
+              "local_blocks": 0,
+              "local_largest_px": 0,
+              "model": "homography",
+              "reference": false,
+              "reference_to_frame": [
+                0.9989722559415822,
+                -9.863759839054191e-05,
+                -7.318743889368281,
+                -0.00048759036469684747,
+                0.996298100596988,
+                27.089859776711904,
+                2.4969066756441473e-07,
+                -5.675315144026422e-07,
+                1
+              ],
+              "residual_px": 0.5089732127880539,
+              "source": "6V1A9824.CR3",
+              "support": 0.5324040810461274,
+              "used": true
+            }
+          ],
+          "group": "b7-stacking",
+          "growth": [],
+          "ideal_ratio_whole": 0.4082482904638631,
+          "limitations": "One hand-held indoor scene; no moving subject planted; a noise ratio below the ideal partly comes from the resampling, read with the transfer",
+          "local_refinement": false,
+          "measured_at_utc": "2026-12-05T11:22:03Z",
+          "method": "Signed camera RGB after lens corrections; noise as the high-pass deviation on the 10 % flattest tiles of the merged image, against the reference; detail transfer T=<A conj B>/<A conj R> between two independent half-stacks A, B and the reference R on the 10 % most textured tiles",
+          "noise_whole": {
+            "ratio_rgb": [
+              0.4187068670737557,
+              0.41751580445425185,
+              0.4133396565748492
+            ],
+            "reference_sigma_rgb": [
+              0.006614007580146237,
+              0.005426754263229001,
+              0.005435838766705808
+            ],
+            "tiles": 185
+          },
+          "peak_memory_gb_after_stack": -1,
+          "rejected_share": 0.023569700082504624,
+          "schema_version": 1,
+          "scratch_gb": 2.324361672,
+          "seconds_decode_each": [
+            4.574,
+            4.724,
+            4.757,
+            5.002,
+            4.556,
+            4.408
+          ],
+          "seconds_stack_from_decoded": 9.171,
+          "series": "series",
+          "sources_intact": true,
+          "sources_sha256": [
+            "19aacd334fdb432572cb2c3425686098c7375c2ec540ecc45a39ae54eb2f8165",
+            "5ae412958614f0782133ab8bde605496e411ab7dcfb5d8fd62ea927681a965d3",
+            "1ce0b3885a317a6fdaaa8b40d4d399545f187080592c2ad78f81821865668bd2",
+            "299d0a9013836d3e2ea53c8d23856c02b4573011a7eb0a19992897e03b63f680",
+            "72a8c5475af764b5f2fe125234367e3a1c13f7e6efa2d3fd03b38d30f2809894",
+            "28899c86ad3850f4fa699a6001fcb7b68af4d6a3d4adbab7cfb2acac2c1120c4"
+          ],
+          "turbulence": {
+            "applied": false,
+            "keep_share": 0.5,
+            "kept": 0,
+            "largest_px": 0,
+            "measured_blocks": 0,
+            "reason": "",
+            "sharpness": [],
+            "subject": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "views": 0
+          },
+          "units": {
+            "frequency": "cycles per pixel",
+            "noise": "ratio of standard deviations, stack over reference, white 1"
+          },
+          "used_frames": 6
+        }
+      },
+      "render": {
+        "reference_render": {
+          "dcp_profile": "Canon EOS R6 Mark III Camera Neutral",
+          "lcp_profile": "",
+          "lcp_sha256": "",
+          "raw_normalization": true,
+          "lens_geometry_applied": false,
+          "lens_vignetting_applied": false,
+          "chromatic_aberration_applied": false,
+          "shape": [
+            6914,
+            4603,
+            3
+          ],
+          "qt_version": "6.8.3",
+          "source_sha256": "e6a06d297e109bd7ccc7cae7c4c3d6b1af0b3af40ef7b18624a1a5b276069882",
+          "pixels_sha256": "4f50e2539720ceb4d93ae730c098711a5cbc2e921fe4e0d5570fa2fc1656beff",
+          "seconds": 6.242638796999927
+        },
+        "candidate_render": {
+          "dcp_profile": "Canon EOS R6 Mark III Camera Neutral",
+          "lcp_profile": "",
+          "lcp_sha256": "",
+          "raw_normalization": true,
+          "lens_geometry_applied": false,
+          "lens_vignetting_applied": false,
+          "chromatic_aberration_applied": false,
+          "shape": [
+            6910,
+            4601,
+            3
+          ],
+          "qt_version": "6.8.3",
+          "source_sha256": "315cebb6a7ab2fee3aed5081339386af97ceadd0d465687c14e315e8895fd7ea",
+          "pixels_sha256": "05b05afbc9124c1c7b26a664e961f233843a3e8a56e2ad93fb33259ac706fd35",
+          "seconds": 4.932102290999865
+        },
+        "same_sources": true,
+        "reference_frames": [
+          [
+            "6V1A9822.CR3"
+          ],
+          [
+            "6V1A9822.CR3"
+          ]
+        ],
+        "comparison_rect": [
+          13,
+          16,
+          4601,
+          6910
+        ],
+        "comparison": "Intersection by the reported native reference frame coordinates.",
+        "metrics": {
+          "pixels": 31792910,
+          "mean_signed_dn16": [
+            1882.817124069486,
+            1298.3014541921455,
+            718.0208187297105
+          ],
+          "mae_dn16": [
+            2766.369758163062,
+            2012.1860924338162,
+            1379.2845684147817
+          ],
+          "rmse_dn16": [
+            5143.630686819632,
+            3725.575001760995,
+            2369.0501673997533
+          ],
+          "p50_max_channel_dn16": 1825,
+          "p95_max_channel_dn16": 9890,
+          "p99_max_channel_dn16": 23999,
+          "max_dn16": 56544,
+          "identical_fraction": 3.5290887182079275e-05,
+          "above_1_255": 0.9467364579083827,
+          "above_2_255": 0.8599034501717522
+        },
+        "tail": {
+          "pixels_at_or_above_dn16": {
+            "134": 31346748,
+            "257": 30110767,
+            "531": 27180264
+          },
+          "strongest_pixel_per_128_row_band": [
+            {
+              "x": 1574,
+              "y": 5675,
+              "dn16": 56544,
+              "reference_rgb": [
+                2322,
+                2163,
+                1367
+              ],
+              "candidate_rgb": [
+                58866,
+                56901,
+                48648
+              ]
+            },
+            {
+              "x": 1325,
+              "y": 5589,
+              "dn16": 52174,
+              "reference_rgb": [
+                55126,
+                49951,
+                44264
+              ],
+              "candidate_rgb": [
+                2952,
+                1241,
+                565
+              ]
+            },
+            {
+              "x": 131,
+              "y": 2,
+              "dn16": 46751,
+              "reference_rgb": [
+                1414,
+                697,
+                42
+              ],
+              "candidate_rgb": [
+                48165,
+                10370,
+                4687
+              ]
+            },
+            {
+              "x": 1570,
+              "y": 5928,
+              "dn16": 46065,
+              "reference_rgb": [
+                1023,
+                1009,
+                500
+              ],
+              "candidate_rgb": [
+                47088,
+                40711,
+                29184
+              ]
+            },
+            {
+              "x": 4449,
+              "y": 6849,
+              "dn16": 44439,
+              "reference_rgb": [
+                608,
+                288,
+                135
+              ],
+              "candidate_rgb": [
+                45047,
+                29781,
+                13394
+              ]
+            },
+            {
+              "x": 4507,
+              "y": 6751,
+              "dn16": 44227,
+              "reference_rgb": [
+                585,
+                432,
+                306
+              ],
+              "candidate_rgb": [
+                44812,
+                28463,
+                14775
+              ]
+            },
+            {
+              "x": 4559,
+              "y": 6633,
+              "dn16": 44092,
+              "reference_rgb": [
+                591,
+                609,
+                201
+              ],
+              "candidate_rgb": [
+                44683,
+                29197,
+                12702
+              ]
+            },
+            {
+              "x": 33,
+              "y": 4856,
+              "dn16": 43369,
+              "reference_rgb": [
+                1609,
+                1267,
+                438
+              ],
+              "candidate_rgb": [
+                44978,
+                21870,
+                18541
+              ]
+            }
+          ],
+          "origin_in_reference_frame_xy": [
+            13,
+            16
+          ]
+        },
+        "coarse_alignment_delta_px": [
+          {
+            "frame": "6V1A9819.CR3",
+            "sample_points": 81,
+            "p50": 0.37040584830562323,
+            "p95": 0.8268980304203863,
+            "max": 0.9022933504220269
+          },
+          {
+            "frame": "6V1A9820.CR3",
+            "sample_points": 81,
+            "p50": 0.4821440893946316,
+            "p95": 1.4118705758575874,
+            "max": 1.779712902179319
+          },
+          {
+            "frame": "6V1A9821.CR3",
+            "sample_points": 81,
+            "p50": 0.5480317573529853,
+            "p95": 3.1112057449623163,
+            "max": 4.409687453758744
+          },
+          {
+            "frame": "6V1A9822.CR3",
+            "sample_points": 81,
+            "p50": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          },
+          {
+            "frame": "6V1A9823.CR3",
+            "sample_points": 81,
+            "p50": 0.8898992176563645,
+            "p95": 1.8970255515893975,
+            "max": 2.529925121888559
+          },
+          {
+            "frame": "6V1A9824.CR3",
+            "sample_points": 81,
+            "p50": 0.6904559827941272,
+            "p95": 1.7082607337375122,
+            "max": 2.090101895216005
+          }
+        ]
+      }
+    },
+    {
+      "series": "EOS 60D - correction locale",
+      "photos": [
+        "IMG_9429.CR2",
+        "IMG_9430.CR2",
+        "IMG_9431.CR2",
+        "IMG_9432.CR2"
+      ],
+      "extra_flags": [],
+      "audits": {
+        "reference": {
+          "area_kept": 0.9857164325676836,
+          "band_rows": 2150,
+          "campaign_id": "b7-stack-audit-v001-20261205T112248Z",
+          "candidate_dirty": false,
+          "candidate_revision": "",
+          "common_area": [
+            14,
+            14,
+            5174,
+            3433
+          ],
+          "data_version": 1,
+          "detail": {},
+          "dng_round_trip": {
+            "bytes": 106576728,
+            "decoder": "ipr-camera-dng",
+            "error": "",
+            "render_mean_difference": 1.4852922337280488e-05,
+            "render_worst_difference": 0.00011928379535675049,
+            "reopened": true,
+            "seconds_read": 1.14,
+            "seconds_write": 0.221,
+            "written": true
+          },
+          "frame_size": [
+            5202,
+            3464
+          ],
+          "frames": [
+            {
+              "blocks": 184,
+              "exclusion": "",
+              "gains_rgb": [
+                1.0091978311538696,
+                1.008558988571167,
+                1.0082439184188843
+              ],
+              "inliers": 123,
+              "local_blocks": 1159,
+              "local_largest_px": 6.403433408770715,
+              "model": "homography",
+              "reference": false,
+              "reference_to_frame": [
+                1.0002507222418677,
+                -0.00018991797885320366,
+                -1.9991175041519016,
+                0.00019685411505091408,
+                1.0001115448487112,
+                5.165455905698764,
+                1.419351987769239e-08,
+                4.007376091951757e-08,
+                1
+              ],
+              "residual_px": 0.5548700760767225,
+              "source": "IMG_9429.CR2",
+              "support": 0.9223441108545035,
+              "used": true
+            },
+            {
+              "blocks": 179,
+              "exclusion": "",
+              "gains_rgb": [
+                0.9988409876823425,
+                0.998970627784729,
+                0.9988558888435364
+              ],
+              "inliers": 115,
+              "local_blocks": 1136,
+              "local_largest_px": 4.72997458120711,
+              "model": "homography",
+              "reference": false,
+              "reference_to_frame": [
+                1.0003357258217376,
+                9.749971770248857e-05,
+                -1.679721813753692,
+                9.104577294918055e-05,
+                1.000112954772533,
+                1.8531790910296715,
+                5.7648547781506134e-08,
+                1.3823691099972517e-09,
+                1
+              ],
+              "residual_px": 0.5593308661891749,
+              "source": "IMG_9430.CR2",
+              "support": 0.7378752886836027,
+              "used": true
+            },
+            {
+              "blocks": 0,
+              "exclusion": "",
+              "gains_rgb": [
+                1,
+                1,
+                1
+              ],
+              "inliers": 0,
+              "local_blocks": 0,
+              "local_largest_px": 0,
+              "model": "homography",
+              "reference": true,
+              "reference_to_frame": [
+                1,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1
+              ],
+              "residual_px": 0,
+              "source": "IMG_9431.CR2",
+              "support": 0,
+              "used": true
+            },
+            {
+              "blocks": 184,
+              "exclusion": "",
+              "gains_rgb": [
+                1.0147680044174194,
+                1.013919472694397,
+                1.0136911869049072
+              ],
+              "inliers": 141,
+              "local_blocks": 1172,
+              "local_largest_px": 8.340136394511543,
+              "model": "homography",
+              "reference": false,
+              "reference_to_frame": [
+                0.9998503734632379,
+                -0.0001604453614361193,
+                0.5900274754105507,
+                -6.577425378544391e-05,
+                0.9999143799692909,
+                -0.6559190387014304,
+                -1.3063158911923825e-08,
+                -4.631573655325792e-08,
+                1
+              ],
+              "residual_px": 0.5187670631308511,
+              "source": "IMG_9432.CR2",
+              "support": 0.8608545034642032,
+              "used": true
+            }
+          ],
+          "group": "b7-stacking",
+          "growth": [],
+          "ideal_ratio_whole": 0.5,
+          "limitations": "One hand-held indoor scene; no moving subject planted; a noise ratio below the ideal partly comes from the resampling, read with the transfer",
+          "local_refinement": true,
+          "measured_at_utc": "2026-12-05T11:22:48Z",
+          "method": "Signed camera RGB after lens corrections; noise as the high-pass deviation on the 10 % flattest tiles of the merged image, against the reference; detail transfer T=<A conj B>/<A conj R> between two independent half-stacks A, B and the reference R on the 10 % most textured tiles",
+          "noise_whole": {
+            "ratio_rgb": [
+              0.5072485320485288,
+              0.505402198606517,
+              0.5056707889586711
+            ],
+            "reference_sigma_rgb": [
+              0.017040299214294473,
+              0.0149252455258182,
+              0.015668990468158797
+            ],
+            "tiles": 104
+          },
+          "peak_memory_gb_after_stack": -1,
+          "rejected_share": 0,
+          "schema_version": 1,
+          "scratch_gb": 0.864946944,
+          "seconds_decode_each": [
+            3.265,
+            2.81,
+            2.633,
+            2.902
+          ],
+          "seconds_stack_from_decoded": 2.917,
+          "series": "series",
+          "sources_intact": true,
+          "sources_sha256": [
+            "baa2535847c3e306b8c266a6a272f0c1c3b9348adbc6529f25872a938be944c3",
+            "3fed3628287b9cef9a52e903fbfdaaecc7da3d2b2c79fdcc67fe5295283abbd6",
+            "e3c1e7b0f9f908051c25dc5c858fbcf87ddccfda4d84b1e2fc31929f1ccb1f74",
+            "cda0206217dc37a136511eca8dacc1739fb12c3c905c1a2093b1cfef64694ed3"
+          ],
+          "turbulence": {
+            "applied": false,
+            "keep_share": 0.5,
+            "kept": 0,
+            "largest_px": 0,
+            "measured_blocks": 0,
+            "reason": "",
+            "sharpness": [],
+            "subject": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "views": 0
+          },
+          "units": {
+            "frequency": "cycles per pixel",
+            "noise": "ratio of standard deviations, stack over reference, white 1"
+          },
+          "used_frames": 4
+        },
+        "candidate": {
+          "area_kept": 0.9885842893965991,
+          "band_rows": 2150,
+          "campaign_id": "b7-stack-audit-v001-20261205T112323Z",
+          "candidate_dirty": false,
+          "candidate_revision": "",
+          "common_area": [
+            13,
+            9,
+            5180,
+            3439
+          ],
+          "data_version": 1,
+          "detail": {},
+          "dng_round_trip": {
+            "bytes": 61983782,
+            "decoder": "ipr-camera-dng",
+            "error": "",
+            "render_mean_difference": 5.7677847351336026e-05,
+            "render_worst_difference": 0.00047844648361206055,
+            "reopened": true,
+            "seconds_read": 1.27,
+            "seconds_write": 3.275,
+            "written": true
+          },
+          "frame_size": [
+            5202,
+            3464
+          ],
+          "frames": [
+            {
+              "blocks": 192,
+              "exclusion": "",
+              "gains_rgb": [
+                1.00925612449646,
+                1.0086265802383423,
+                1.0083600282669067
+              ],
+              "inliers": 135,
+              "local_blocks": 1156,
+              "local_largest_px": 5.67700179177974,
+              "model": "homography",
+              "reference": false,
+              "reference_to_frame": [
+                1.0005788495673655,
+                -8.951955470730108e-05,
+                -2.547680228071722,
+                0.0003438559216985187,
+                1.0001363403181438,
+                4.8388874265232715,
+                7.122333261610268e-08,
+                2.2571057224223252e-08,
+                1
+              ],
+              "residual_px": 0.6321206627058292,
+              "source": "IMG_9429.CR2",
+              "support": 0.9223441108545035,
+              "used": true
+            },
+            {
+              "blocks": 182,
+              "exclusion": "",
+              "gains_rgb": [
+                0.9987971782684326,
+                0.998960554599762,
+                0.9989073872566223
+              ],
+              "inliers": 122,
+              "local_blocks": 1135,
+              "local_largest_px": 5.036175818911,
+              "model": "homography",
+              "reference": false,
+              "reference_to_frame": [
+                1.0004462637183444,
+                0.00031518052642244364,
+                -2.077426056569467,
+                8.216784116520024e-05,
+                1.0002209364017063,
+                1.8323909493312946,
+                5.6789138956040096e-08,
+                5.439488983797051e-08,
+                1
+              ],
+              "residual_px": 0.6274766869964733,
+              "source": "IMG_9430.CR2",
+              "support": 0.8608545034642032,
+              "used": true
+            },
+            {
+              "blocks": 0,
+              "exclusion": "",
+              "gains_rgb": [
+                1,
+                1,
+                1
+              ],
+              "inliers": 0,
+              "local_blocks": 0,
+              "local_largest_px": 0,
+              "model": "homography",
+              "reference": true,
+              "reference_to_frame": [
+                1,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1
+              ],
+              "residual_px": 0,
+              "source": "IMG_9431.CR2",
+              "support": 0,
+              "used": true
+            },
+            {
+              "blocks": 178,
+              "exclusion": "",
+              "gains_rgb": [
+                1.0148028135299683,
+                1.0138872861862183,
+                1.0136690139770508
+              ],
+              "inliers": 147,
+              "local_blocks": 1163,
+              "local_largest_px": 2.571363886196787,
+              "model": "homography",
+              "reference": false,
+              "reference_to_frame": [
+                1.0001817300074316,
+                5.021867427404464e-05,
+                -0.0748730732271868,
+                -3.1187599885433806e-05,
+                1.000190602298832,
+                -0.8290691948509944,
+                2.0765565000472074e-08,
+                2.738047678507748e-08,
+                1
+              ],
+              "residual_px": 0.5835478490626727,
+              "source": "IMG_9432.CR2",
+              "support": 0.799364896073903,
+              "used": true
+            }
+          ],
+          "group": "b7-stacking",
+          "growth": [],
+          "ideal_ratio_whole": 0.5,
+          "limitations": "One hand-held indoor scene; no moving subject planted; a noise ratio below the ideal partly comes from the resampling, read with the transfer",
+          "local_refinement": true,
+          "measured_at_utc": "2026-12-05T11:23:23Z",
+          "method": "Signed camera RGB after lens corrections; noise as the high-pass deviation on the 10 % flattest tiles of the merged image, against the reference; detail transfer T=<A conj B>/<A conj R> between two independent half-stacks A, B and the reference R on the 10 % most textured tiles",
+          "noise_whole": {
+            "ratio_rgb": [
+              0.5093786962494267,
+              0.5095648847768075,
+              0.5097117867796214
+            ],
+            "reference_sigma_rgb": [
+              0.01570642597104613,
+              0.013720908119345645,
+              0.014439523095332064
+            ],
+            "tiles": 104
+          },
+          "peak_memory_gb_after_stack": -1,
+          "rejected_share": 0,
+          "schema_version": 1,
+          "scratch_gb": 0.864946944,
+          "seconds_decode_each": [
+            3.686,
+            3.348,
+            2.98,
+            3.473
+          ],
+          "seconds_stack_from_decoded": 3.803,
+          "series": "series",
+          "sources_intact": true,
+          "sources_sha256": [
+            "baa2535847c3e306b8c266a6a272f0c1c3b9348adbc6529f25872a938be944c3",
+            "3fed3628287b9cef9a52e903fbfdaaecc7da3d2b2c79fdcc67fe5295283abbd6",
+            "e3c1e7b0f9f908051c25dc5c858fbcf87ddccfda4d84b1e2fc31929f1ccb1f74",
+            "cda0206217dc37a136511eca8dacc1739fb12c3c905c1a2093b1cfef64694ed3"
+          ],
+          "turbulence": {
+            "applied": false,
+            "keep_share": 0.5,
+            "kept": 0,
+            "largest_px": 0,
+            "measured_blocks": 0,
+            "reason": "",
+            "sharpness": [],
+            "subject": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "views": 0
+          },
+          "units": {
+            "frequency": "cycles per pixel",
+            "noise": "ratio of standard deviations, stack over reference, white 1"
+          },
+          "used_frames": 4
+        }
+      },
+      "render": {
+        "reference_render": {
+          "dcp_profile": "Canon EOS 60D Camera Neutral",
+          "lcp_profile": "",
+          "lcp_sha256": "",
+          "raw_normalization": false,
+          "lens_geometry_applied": false,
+          "lens_vignetting_applied": false,
+          "chromatic_aberration_applied": false,
+          "shape": [
+            3433,
+            5174,
+            3
+          ],
+          "qt_version": "6.8.3",
+          "source_sha256": "336e5c130eb87fedf6f42cc27ef6da7f5a76ffff2bf27543545558e9aac454b8",
+          "pixels_sha256": "802a0d3857c104c695c1201ca4be778f078267bd69b310c6dbf0f0faaa9e014e",
+          "seconds": 2.32869523699992
+        },
+        "candidate_render": {
+          "dcp_profile": "Canon EOS 60D Camera Neutral",
+          "lcp_profile": "",
+          "lcp_sha256": "",
+          "raw_normalization": false,
+          "lens_geometry_applied": false,
+          "lens_vignetting_applied": false,
+          "chromatic_aberration_applied": false,
+          "shape": [
+            3439,
+            5180,
+            3
+          ],
+          "qt_version": "6.8.3",
+          "source_sha256": "ecc88cb443a1d5c0daebbaa37f1d1f5ce6ac0217cd4f16216197437c82c04d2e",
+          "pixels_sha256": "752bc363ca583dbbfe1ddc2d6ff0fb6cfddfd472a096e09c4a6bba0b2ad6ae09",
+          "seconds": 2.287519201000123
+        },
+        "same_sources": true,
+        "reference_frames": [
+          [
+            "IMG_9431.CR2"
+          ],
+          [
+            "IMG_9431.CR2"
+          ]
+        ],
+        "comparison_rect": [
+          14,
+          14,
+          5174,
+          3433
+        ],
+        "comparison": "Intersection by the reported native reference frame coordinates.",
+        "metrics": {
+          "pixels": 17762342,
+          "mean_signed_dn16": [
+            -1396.8977242415442,
+            -1867.721409091211,
+            -2023.7694332200113
+          ],
+          "mae_dn16": [
+            1441.24254127074,
+            1910.1277805032692,
+            2074.5546554615375
+          ],
+          "rmse_dn16": [
+            1983.528829988265,
+            2264.961955603175,
+            2424.591654475546
+          ],
+          "p50_max_channel_dn16": 2158,
+          "p95_max_channel_dn16": 4604,
+          "p99_max_channel_dn16": 6392,
+          "max_dn16": 34420,
+          "identical_fraction": 1.5763687018299726e-06,
+          "above_1_255": 0.9949917077376396,
+          "above_2_255": 0.9662070463455776
+        },
+        "tail": {
+          "pixels_at_or_above_dn16": {
+            "134": 17746950,
+            "257": 17674347,
+            "531": 17111049
+          },
+          "strongest_pixel_per_128_row_band": [
+            {
+              "x": 3543,
+              "y": 62,
+              "dn16": 34420,
+              "reference_rgb": [
+                57057,
+                52301,
+                51904
+              ],
+              "candidate_rgb": [
+                29469,
+                17881,
+                19177
+              ]
+            },
+            {
+              "x": 4585,
+              "y": 1872,
+              "dn16": 33380,
+              "reference_rgb": [
+                37346,
+                36219,
+                36875
+              ],
+              "candidate_rgb": [
+                6614,
+                2839,
+                4500
+              ]
+            },
+            {
+              "x": 5160,
+              "y": 602,
+              "dn16": 33324,
+              "reference_rgb": [
+                49642,
+                20560,
+                15197
+              ],
+              "candidate_rgb": [
+                16318,
+                7820,
+                4897
+              ]
+            },
+            {
+              "x": 4883,
+              "y": 445,
+              "dn16": 30646,
+              "reference_rgb": [
+                48228,
+                21266,
+                15628
+              ],
+              "candidate_rgb": [
+                17582,
+                9898,
+                5019
+              ]
+            },
+            {
+              "x": 5082,
+              "y": 2504,
+              "dn16": 27616,
+              "reference_rgb": [
+                39448,
+                13739,
+                8620
+              ],
+              "candidate_rgb": [
+                11832,
+                595,
+                338
+              ]
+            },
+            {
+              "x": 4281,
+              "y": 1676,
+              "dn16": 27500,
+              "reference_rgb": [
+                37637,
+                35484,
+                36118
+              ],
+              "candidate_rgb": [
+                12653,
+                9513,
+                8618
+              ]
+            },
+            {
+              "x": 4134,
+              "y": 288,
+              "dn16": 27238,
+              "reference_rgb": [
+                53107,
+                48768,
+                46795
+              ],
+              "candidate_rgb": [
+                40964,
+                28375,
+                19557
+              ]
+            },
+            {
+              "x": 333,
+              "y": 2350,
+              "dn16": 26571,
+              "reference_rgb": [
+                31057,
+                10354,
+                7758
+              ],
+              "candidate_rgb": [
+                4486,
+                1561,
+                1528
+              ]
+            }
+          ],
+          "origin_in_reference_frame_xy": [
+            14,
+            14
+          ]
+        },
+        "coarse_alignment_delta_px": [
+          {
+            "frame": "IMG_9429.CR2",
+            "sample_points": 81,
+            "p50": 0.20221958887192779,
+            "p95": 0.40680103026315323,
+            "max": 0.4455361289812098
+          },
+          {
+            "frame": "IMG_9430.CR2",
+            "sample_points": 81,
+            "p50": 0.0955270935795125,
+            "p95": 0.272725962496914,
+            "max": 0.324213284922198
+          },
+          {
+            "frame": "IMG_9431.CR2",
+            "sample_points": 81,
+            "p50": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          },
+          {
+            "frame": "IMG_9432.CR2",
+            "sample_points": 81,
+            "p50": 0.08484655989704626,
+            "p95": 0.338251863010883,
+            "max": 0.45229937996332303
+          }
+        ]
+      }
+    },
+    {
+      "series": "EOS R6 Mark III - huit vues",
+      "photos": [
+        "6V1A9819.CR3",
+        "6V1A9820.CR3",
+        "6V1A9821.CR3",
+        "6V1A9822.CR3",
+        "6V1A9823.CR3",
+        "6V1A9824.CR3",
+        "6V1A9825.CR3",
+        "6V1A9826.CR3"
+      ],
+      "extra_flags": [],
+      "audits": {
+        "reference": {
+          "area_kept": 0.9788372452563828,
+          "band_rows": 1205,
+          "campaign_id": "b7-stack-audit-v001-20261205T112452Z",
+          "candidate_dirty": false,
+          "candidate_revision": "",
+          "common_area": [
+            18,
+            37,
+            4577,
+            6904
+          ],
+          "data_version": 1,
+          "detail": {},
+          "dng_round_trip": {
+            "bytes": 189602052,
+            "decoder": "ipr-camera-dng",
+            "error": "",
+            "render_mean_difference": 1.8364535597341396e-05,
+            "render_worst_difference": 8.338689804077148e-05,
+            "reopened": true,
+            "seconds_read": 2.273,
+            "seconds_write": 0.338,
+            "written": true
+          },
+          "frame_size": [
+            4639,
+            6959
+          ],
+          "frames": [
+            {
+              "blocks": 102,
+              "exclusion": "",
+              "gains_rgb": [
+                0.9930194020271301,
+                0.993222713470459,
+                0.994499921798706
+              ],
+              "inliers": 88,
+              "local_blocks": 903,
+              "local_largest_px": 7.348740690749312,
+              "model": "homography",
+              "reference": false,
+              "reference_to_frame": [
+                0.9958972948323743,
+                -0.005827712841400993,
+                37.910257565449825,
+                0.005486813367766615,
+                0.9979161697243109,
+                -8.434703916820384,
+                -2.616175765502657e-07,
+                4.042196531712911e-07,
+                1
+              ],
+              "residual_px": 0.6202633278017863,
+              "source": "6V1A9819.CR3",
+              "support": 0.9009915217703693,
+              "used": true
+            },
+            {
+              "blocks": 99,
+              "exclusion": "",
+              "gains_rgb": [
+                0.9966408014297485,
+                0.9970959424972534,
+                0.9984926581382751
+              ],
+              "inliers": 86,
+              "local_blocks": 919,
+              "local_largest_px": 11.594784145829973,
+              "model": "homography",
+              "reference": false,
+              "reference_to_frame": [
+                0.9988988732043833,
+                -0.00352140243010717,
+                28.517273822364483,
+                0.004320516719252905,
+                1.002095188334848,
+                -21.10464496189344,
+                -2.0180778662918986e-07,
+                5.911528711358251e-07,
+                1
+              ],
+              "residual_px": 0.5683005092766295,
+              "source": "6V1A9820.CR3",
+              "support": 0.5324040810461274,
+              "used": true
+            },
+            {
+              "blocks": 101,
+              "exclusion": "",
+              "gains_rgb": [
+                0.9993392825126648,
+                0.9995574355125427,
+                1.0005996227264404
+              ],
+              "inliers": 88,
+              "local_blocks": 900,
+              "local_largest_px": 2.866534282121012,
+              "model": "homography",
+              "reference": false,
+              "reference_to_frame": [
+                1.0004279276739965,
+                -0.001209398021642134,
+                11.840051275332462,
+                0.002226126079521079,
+                1.0026569847064228,
+                -25.35608423564757,
+                -1.1732300882837702e-07,
+                4.778050407359137e-07,
+                0.9999999999999999
+              ],
+              "residual_px": 0.5892394699181657,
+              "source": "6V1A9821.CR3",
+              "support": 0.7781290415289553,
+              "used": true
+            },
+            {
+              "blocks": 98,
+              "exclusion": "",
+              "gains_rgb": [
+                0.9994204640388489,
+                0.9993515014648438,
+                0.9996763467788696
+              ],
+              "inliers": 90,
+              "local_blocks": 910,
+              "local_largest_px": 2.9911112625999365,
+              "model": "homography",
+              "reference": false,
+              "reference_to_frame": [
+                1.0001542498859035,
+                0.00034413680812221323,
+                4.0016300340455695,
+                -0.00021868839064436799,
+                1.0020899710069886,
+                -16.45127897235133,
+                -1.6462701936734188e-07,
+                3.359142547528042e-07,
+                1
+              ],
+              "residual_px": 0.5494986072082855,
+              "source": "6V1A9822.CR3",
+              "support": 0.9009915217703693,
+              "used": true
+            },
+            {
+              "blocks": 0,
+              "exclusion": "",
+              "gains_rgb": [
+                1,
+                1,
+                1
+              ],
+              "inliers": 0,
+              "local_blocks": 0,
+              "local_largest_px": 0,
+              "model": "homography",
+              "reference": true,
+              "reference_to_frame": [
+                1,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1
+              ],
+              "residual_px": 0,
+              "source": "6V1A9823.CR3",
+              "support": 0,
+              "used": true
+            },
+            {
+              "blocks": 94,
+              "exclusion": "",
+              "gains_rgb": [
+                0.9998999834060669,
+                0.9998191595077515,
+                0.9999762773513794
+              ],
+              "inliers": 87,
+              "local_blocks": 925,
+              "local_largest_px": 2.1036545762999985,
+              "model": "homography",
+              "reference": false,
+              "reference_to_frame": [
+                0.9998700164950579,
+                0.0005778687400155501,
+                -4.8756525361613035,
+                -0.00020973309648761256,
+                0.9992153489737997,
+                7.859558656061331,
+                1.4258767357774363e-07,
+                -1.2039074856668915e-07,
+                1
+              ],
+              "residual_px": 0.5858529619767402,
+              "source": "6V1A9824.CR3",
+              "support": 0.9009915217703693,
+              "used": true
+            },
+            {
+              "blocks": 96,
+              "exclusion": "",
+              "gains_rgb": [
+                1.0000288486480713,
+                1.0000486373901367,
+                0.9996338486671448
+              ],
+              "inliers": 91,
+              "local_blocks": 908,
+              "local_largest_px": 2.3879271458984586,
+              "model": "homography",
+              "reference": false,
+              "reference_to_frame": [
+                0.9989264059842788,
+                -0.00043529968237085047,
+                -2.671401636622695,
+                1.4478219411702532e-05,
+                0.9978281288122216,
+                12.188430925962388,
+                8.995999625362948e-08,
+                -2.8067414037261506e-07,
+                1
+              ],
+              "residual_px": 0.5069474074029131,
+              "source": "6V1A9825.CR3",
+              "support": 0.7781290415289553,
+              "used": true
+            },
+            {
+              "blocks": 90,
+              "exclusion": "",
+              "gains_rgb": [
+                1.0008561611175537,
+                1.0003376007080078,
+                0.9997676014900208
+              ],
+              "inliers": 83,
+              "local_blocks": 897,
+              "local_largest_px": 2.2705464869216785,
+              "model": "homography",
+              "reference": false,
+              "reference_to_frame": [
+                0.999712721815217,
+                -0.0011057683422912193,
+                -2.65133907590617,
+                0.0017903497999466644,
+                0.9983488360369681,
+                7.919862926557199,
+                2.899244018926563e-07,
+                -2.4051818675821606e-07,
+                1
+              ],
+              "residual_px": 0.5984997451860452,
+              "source": "6V1A9826.CR3",
+              "support": 0.9009915217703693,
+              "used": true
+            }
+          ],
+          "group": "b7-stacking",
+          "growth": [],
+          "ideal_ratio_whole": 0.35355339059327373,
+          "limitations": "One hand-held indoor scene; no moving subject planted; a noise ratio below the ideal partly comes from the resampling, read with the transfer",
+          "local_refinement": true,
+          "measured_at_utc": "2026-12-05T11:24:52Z",
+          "method": "Signed camera RGB after lens corrections; noise as the high-pass deviation on the 10 % flattest tiles of the merged image, against the reference; detail transfer T=<A conj B>/<A conj R> between two independent half-stacks A, B and the reference R on the 10 % most textured tiles",
+          "noise_whole": {
+            "ratio_rgb": [
+              0.3626850021407122,
+              0.36272065572188456,
+              0.3580230375803361
+            ],
+            "reference_sigma_rgb": [
+              0.006334643393269707,
+              0.0051747400388490435,
+              0.0052568657541793365
+            ],
+            "tiles": 185
+          },
+          "peak_memory_gb_after_stack": -1,
+          "rejected_share": 0.020324360614271075,
+          "schema_version": 1,
+          "scratch_gb": 3.099148896,
+          "seconds_decode_each": [
+            3.377,
+            3.967,
+            3.618,
+            3.633,
+            3.782,
+            3.665,
+            3.901,
+            3.854
+          ],
+          "seconds_stack_from_decoded": 22.006,
+          "series": "series",
+          "sources_intact": true,
+          "sources_sha256": [
+            "19aacd334fdb432572cb2c3425686098c7375c2ec540ecc45a39ae54eb2f8165",
+            "5ae412958614f0782133ab8bde605496e411ab7dcfb5d8fd62ea927681a965d3",
+            "1ce0b3885a317a6fdaaa8b40d4d399545f187080592c2ad78f81821865668bd2",
+            "299d0a9013836d3e2ea53c8d23856c02b4573011a7eb0a19992897e03b63f680",
+            "72a8c5475af764b5f2fe125234367e3a1c13f7e6efa2d3fd03b38d30f2809894",
+            "28899c86ad3850f4fa699a6001fcb7b68af4d6a3d4adbab7cfb2acac2c1120c4",
+            "cb5c9016211a340e38ec707ec8ee9d5bf834a644958d394eb7f41ab565dd4245",
+            "e810101cf640a035dd2a3147b9edb76e2d0ad60d8870f9af8394220fcf334bc1"
+          ],
+          "turbulence": {
+            "applied": false,
+            "keep_share": 0.5,
+            "kept": 0,
+            "largest_px": 0,
+            "measured_blocks": 0,
+            "reason": "",
+            "sharpness": [],
+            "subject": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "views": 0
+          },
+          "units": {
+            "frequency": "cycles per pixel",
+            "noise": "ratio of standard deviations, stack over reference, white 1"
+          },
+          "used_frames": 8
+        },
+        "candidate": {
+          "area_kept": 0.9791208018164224,
+          "band_rows": 1205,
+          "campaign_id": "b7-stack-audit-v001-20261205T112611Z",
+          "candidate_dirty": false,
+          "candidate_revision": "",
+          "common_area": [
+            19,
+            35,
+            4577,
+            6906
+          ],
+          "data_version": 1,
+          "detail": {},
+          "dng_round_trip": {
+            "bytes": 119664090,
+            "decoder": "ipr-camera-dng",
+            "error": "",
+            "render_mean_difference": 3.5116166450406254e-05,
+            "render_worst_difference": 0.00033783912658691406,
+            "reopened": true,
+            "seconds_read": 2.214,
+            "seconds_write": 6.409,
+            "written": true
+          },
+          "frame_size": [
+            4639,
+            6959
+          ],
+          "frames": [
+            {
+              "blocks": 98,
+              "exclusion": "",
+              "gains_rgb": [
+                0.9947488307952881,
+                0.9948135018348694,
+                0.9960935711860657
+              ],
+              "inliers": 84,
+              "local_blocks": 918,
+              "local_largest_px": 4.693200612944385,
+              "model": "homography",
+              "reference": false,
+              "reference_to_frame": [
+                0.9961164921354738,
+                -0.005576113315526553,
+                37.278502255068354,
+                0.005676561438806338,
+                0.9982511101716762,
+                -9.214621275895887,
+                -2.579286832225348e-07,
+                4.811037560616823e-07,
+                1
+              ],
+              "residual_px": 0.5403645713597711,
+              "source": "6V1A9819.CR3",
+              "support": 0.7781290415289553,
+              "used": true
+            },
+            {
+              "blocks": 106,
+              "exclusion": "",
+              "gains_rgb": [
+                0.9971125721931458,
+                0.9974737167358398,
+                0.998885452747345
+              ],
+              "inliers": 94,
+              "local_blocks": 943,
+              "local_largest_px": 9.82809143173845,
+              "model": "homography",
+              "reference": false,
+              "reference_to_frame": [
+                0.9983405331522973,
+                -0.0032399258564313024,
+                28.733324265845642,
+                0.0035503835995837527,
+                1.0019471496938142,
+                -18.92422662119814,
+                -3.5625335900485105e-07,
+                6.683089701575769e-07,
+                1
+              ],
+              "residual_px": 0.5531378477320311,
+              "source": "6V1A9820.CR3",
+              "support": 0.7781290415289553,
+              "used": true
+            },
+            {
+              "blocks": 100,
+              "exclusion": "",
+              "gains_rgb": [
+                0.9990444779396057,
+                0.999320387840271,
+                1.0003467798233032
+              ],
+              "inliers": 90,
+              "local_blocks": 933,
+              "local_largest_px": 3.595624185141266,
+              "model": "homography",
+              "reference": false,
+              "reference_to_frame": [
+                1.0006019649662656,
+                -0.0006996776031186791,
+                10.467270236263314,
+                0.0013097658441421805,
+                1.003806533810381,
+                -26.233590661259782,
+                -2.6858957803101544e-07,
+                6.829632910902238e-07,
+                1
+              ],
+              "residual_px": 0.5345907987232397,
+              "source": "6V1A9821.CR3",
+              "support": 0.8190832016094266,
+              "used": true
+            },
+            {
+              "blocks": 102,
+              "exclusion": "",
+              "gains_rgb": [
+                0.9991346597671509,
+                0.9991496205329895,
+                0.9995427131652832
+              ],
+              "inliers": 91,
+              "local_blocks": 936,
+              "local_largest_px": 2.042619701922644,
+              "model": "homography",
+              "reference": false,
+              "reference_to_frame": [
+                1.000574552982727,
+                0.0006999717996107306,
+                2.7195142042861775,
+                -0.00021883341408353752,
+                1.0028642348132044,
+                -18.104290328123877,
+                -1.8600437826960196e-07,
+                4.613793359496385e-07,
+                1
+              ],
+              "residual_px": 0.49765145921274384,
+              "source": "6V1A9822.CR3",
+              "support": 0.8190832016094266,
+              "used": true
+            },
+            {
+              "blocks": 0,
+              "exclusion": "",
+              "gains_rgb": [
+                1,
+                1,
+                1
+              ],
+              "inliers": 0,
+              "local_blocks": 0,
+              "local_largest_px": 0,
+              "model": "homography",
+              "reference": true,
+              "reference_to_frame": [
+                1,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1
+              ],
+              "residual_px": 0,
+              "source": "6V1A9823.CR3",
+              "support": 0,
+              "used": true
+            },
+            {
+              "blocks": 99,
+              "exclusion": "",
+              "gains_rgb": [
+                1.0002994537353516,
+                1.0000699758529663,
+                1.0001167058944702
+              ],
+              "inliers": 90,
+              "local_blocks": 936,
+              "local_largest_px": 3.742990809547001,
+              "model": "homography",
+              "reference": false,
+              "reference_to_frame": [
+                0.9999471025290558,
+                0.0005239808681621249,
+                -5.084204049321068,
+                -0.0001692791807255615,
+                0.9992923930467179,
+                7.139783445431241,
+                1.6178343355026532e-07,
+                -1.431696185529132e-07,
+                1
+              ],
+              "residual_px": 0.5530619908387017,
+              "source": "6V1A9824.CR3",
+              "support": 0.8190832016094266,
+              "used": true
+            },
+            {
+              "blocks": 97,
+              "exclusion": "",
+              "gains_rgb": [
+                1.0004162788391113,
+                1.0004167556762695,
+                1.0001026391983032
+              ],
+              "inliers": 86,
+              "local_blocks": 930,
+              "local_largest_px": 1.9813226741475525,
+              "model": "homography",
+              "reference": false,
+              "reference_to_frame": [
+                0.9995624635414384,
+                -0.0005015911236099191,
+                -3.4430901237808134,
+                0.0005622436682566638,
+                0.998184195487046,
+                10.647776790215701,
+                1.9270347497002025e-07,
+                -2.842606430393751e-07,
+                1
+              ],
+              "residual_px": 0.4158964700383454,
+              "source": "6V1A9825.CR3",
+              "support": 0.8190832016094266,
+              "used": true
+            },
+            {
+              "blocks": 96,
+              "exclusion": "",
+              "gains_rgb": [
+                1.001375436782837,
+                1.000957727432251,
+                1.0004374980926514
+              ],
+              "inliers": 88,
+              "local_blocks": 923,
+              "local_largest_px": 2.315066203003736,
+              "model": "homography",
+              "reference": false,
+              "reference_to_frame": [
+                1.000099449590048,
+                -0.0011014567368657028,
+                -3.3922594041971124,
+                0.001932290099228673,
+                0.9987446970568126,
+                6.943327545450386,
+                3.3664929469922334e-07,
+                -2.2373589227616516e-07,
+                1
+              ],
+              "residual_px": 0.5307756284117037,
+              "source": "6V1A9826.CR3",
+              "support": 0.7781290415289553,
+              "used": true
+            }
+          ],
+          "group": "b7-stacking",
+          "growth": [],
+          "ideal_ratio_whole": 0.35355339059327373,
+          "limitations": "One hand-held indoor scene; no moving subject planted; a noise ratio below the ideal partly comes from the resampling, read with the transfer",
+          "local_refinement": true,
+          "measured_at_utc": "2026-12-05T11:26:11Z",
+          "method": "Signed camera RGB after lens corrections; noise as the high-pass deviation on the 10 % flattest tiles of the merged image, against the reference; detail transfer T=<A conj B>/<A conj R> between two independent half-stacks A, B and the reference R on the 10 % most textured tiles",
+          "noise_whole": {
+            "ratio_rgb": [
+              0.36456088899883726,
+              0.3657499835915073,
+              0.3600016578678532
+            ],
+            "reference_sigma_rgb": [
+              0.0062779822634507505,
+              0.00508810106558461,
+              0.005148950163027325
+            ],
+            "tiles": 185
+          },
+          "peak_memory_gb_after_stack": -1,
+          "rejected_share": 0.020293869577298375,
+          "schema_version": 1,
+          "scratch_gb": 3.099148896,
+          "seconds_decode_each": [
+            4.169,
+            4.16,
+            3.482,
+            3.967,
+            3.88,
+            3.389,
+            4.005,
+            3.351
+          ],
+          "seconds_stack_from_decoded": 14.988,
+          "series": "series",
+          "sources_intact": true,
+          "sources_sha256": [
+            "19aacd334fdb432572cb2c3425686098c7375c2ec540ecc45a39ae54eb2f8165",
+            "5ae412958614f0782133ab8bde605496e411ab7dcfb5d8fd62ea927681a965d3",
+            "1ce0b3885a317a6fdaaa8b40d4d399545f187080592c2ad78f81821865668bd2",
+            "299d0a9013836d3e2ea53c8d23856c02b4573011a7eb0a19992897e03b63f680",
+            "72a8c5475af764b5f2fe125234367e3a1c13f7e6efa2d3fd03b38d30f2809894",
+            "28899c86ad3850f4fa699a6001fcb7b68af4d6a3d4adbab7cfb2acac2c1120c4",
+            "cb5c9016211a340e38ec707ec8ee9d5bf834a644958d394eb7f41ab565dd4245",
+            "e810101cf640a035dd2a3147b9edb76e2d0ad60d8870f9af8394220fcf334bc1"
+          ],
+          "turbulence": {
+            "applied": false,
+            "keep_share": 0.5,
+            "kept": 0,
+            "largest_px": 0,
+            "measured_blocks": 0,
+            "reason": "",
+            "sharpness": [],
+            "subject": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "views": 0
+          },
+          "units": {
+            "frequency": "cycles per pixel",
+            "noise": "ratio of standard deviations, stack over reference, white 1"
+          },
+          "used_frames": 8
+        }
+      },
+      "render": {
+        "reference_render": {
+          "dcp_profile": "Canon EOS R6 Mark III Camera Neutral",
+          "lcp_profile": "",
+          "lcp_sha256": "",
+          "raw_normalization": true,
+          "lens_geometry_applied": false,
+          "lens_vignetting_applied": false,
+          "chromatic_aberration_applied": false,
+          "shape": [
+            6904,
+            4577,
+            3
+          ],
+          "qt_version": "6.8.3",
+          "source_sha256": "7cec2b04a8ca5f7f3518a6580e324d4f4b0c4e10783c03426cee3c2566354d60",
+          "pixels_sha256": "f22b7cde17b0d808ae54cc485aa100353273d56533a2c14ac58210e656c8d1ae",
+          "seconds": 4.737066870000035
+        },
+        "candidate_render": {
+          "dcp_profile": "Canon EOS R6 Mark III Camera Neutral",
+          "lcp_profile": "",
+          "lcp_sha256": "",
+          "raw_normalization": true,
+          "lens_geometry_applied": false,
+          "lens_vignetting_applied": false,
+          "chromatic_aberration_applied": false,
+          "shape": [
+            6906,
+            4577,
+            3
+          ],
+          "qt_version": "6.8.3",
+          "source_sha256": "3b884abecaa280c161bcbef9093ece8d116d72209cf520d4f50d2255793239cf",
+          "pixels_sha256": "6f1bd262fe75cd4dc4987e9f494fb1e8515944125fa027325a4f1c244ae5fca4",
+          "seconds": 4.412371733000327
+        },
+        "same_sources": true,
+        "reference_frames": [
+          [
+            "6V1A9823.CR3"
+          ],
+          [
+            "6V1A9823.CR3"
+          ]
+        ],
+        "comparison_rect": [
+          19,
+          37,
+          4576,
+          6904
+        ],
+        "comparison": "Intersection by the reported native reference frame coordinates.",
+        "metrics": {
+          "pixels": 31592704,
+          "mean_signed_dn16": [
+            1857.7444945516534,
+            1280.816760920496,
+            706.3539919849849
+          ],
+          "mae_dn16": [
+            2696.3598311179694,
+            1967.7301085085974,
+            1310.0855018297896
+          ],
+          "rmse_dn16": [
+            5076.2045853469,
+            3680.6619331934016,
+            2295.9732243942326
+          ],
+          "p50_max_channel_dn16": 1687,
+          "p95_max_channel_dn16": 9736,
+          "p99_max_channel_dn16": 23834,
+          "max_dn16": 55381,
+          "identical_fraction": 2.6620070254195398e-05,
+          "above_1_255": 0.930327616148336,
+          "above_2_255": 0.8416975957486893
+        },
+        "tail": {
+          "pixels_at_or_above_dn16": {
+            "134": 30817985,
+            "257": 29403345,
+            "531": 26430324
+          },
+          "strongest_pixel_per_128_row_band": [
+            {
+              "x": 1555,
+              "y": 5670,
+              "dn16": 55381,
+              "reference_rgb": [
+                3003,
+                2060,
+                752
+              ],
+              "candidate_rgb": [
+                58384,
+                51614,
+                41010
+              ]
+            },
+            {
+              "x": 1315,
+              "y": 5582,
+              "dn16": 52518,
+              "reference_rgb": [
+                55376,
+                51022,
+                45528
+              ],
+              "candidate_rgb": [
+                2858,
+                1083,
+                518
+              ]
+            },
+            {
+              "x": 151,
+              "y": 5,
+              "dn16": 46447,
+              "reference_rgb": [
+                816,
+                733,
+                106
+              ],
+              "candidate_rgb": [
+                47263,
+                9714,
+                2666
+              ]
+            },
+            {
+              "x": 1570,
+              "y": 5923,
+              "dn16": 46200,
+              "reference_rgb": [
+                1626,
+                747,
+                373
+              ],
+              "candidate_rgb": [
+                47826,
+                36199,
+                30566
+              ]
+            },
+            {
+              "x": 22,
+              "y": 4849,
+              "dn16": 45459,
+              "reference_rgb": [
+                1466,
+                1342,
+                334
+              ],
+              "candidate_rgb": [
+                46925,
+                24644,
+                21524
+              ]
+            },
+            {
+              "x": 2331,
+              "y": 1803,
+              "dn16": 44299,
+              "reference_rgb": [
+                58514,
+                53643,
+                39499
+              ],
+              "candidate_rgb": [
+                25594,
+                9344,
+                967
+              ]
+            },
+            {
+              "x": 4443,
+              "y": 6844,
+              "dn16": 44239,
+              "reference_rgb": [
+                708,
+                278,
+                348
+              ],
+              "candidate_rgb": [
+                44947,
+                30879,
+                13454
+              ]
+            },
+            {
+              "x": 4501,
+              "y": 6743,
+              "dn16": 43727,
+              "reference_rgb": [
+                563,
+                481,
+                314
+              ],
+              "candidate_rgb": [
+                44290,
+                30563,
+                15560
+              ]
+            }
+          ],
+          "origin_in_reference_frame_xy": [
+            19,
+            37
+          ]
+        },
+        "coarse_alignment_delta_px": [
+          {
+            "frame": "6V1A9819.CR3",
+            "sample_points": 81,
+            "p50": 0.33908047327648067,
+            "p95": 1.3771201145560326,
+            "max": 1.7975949919306176
+          },
+          {
+            "frame": "6V1A9820.CR3",
+            "sample_points": 81,
+            "p50": 0.7033006221547929,
+            "p95": 1.6694137946418584,
+            "max": 2.2540907570052338
+          },
+          {
+            "frame": "6V1A9821.CR3",
+            "sample_points": 81,
+            "p50": 0.9719929299009867,
+            "p95": 2.5101786404411053,
+            "max": 3.981164046824467
+          },
+          {
+            "frame": "6V1A9822.CR3",
+            "sample_points": 81,
+            "p50": 0.6780822450894941,
+            "p95": 1.4586635261311218,
+            "max": 1.8195336953134684
+          },
+          {
+            "frame": "6V1A9823.CR3",
+            "sample_points": 81,
+            "p50": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          },
+          {
+            "frame": "6V1A9824.CR3",
+            "sample_points": 81,
+            "p50": 0.39926084752692315,
+            "p95": 0.6362898843033359,
+            "max": 0.7659704014165309
+          },
+          {
+            "frame": "6V1A9825.CR3",
+            "sample_points": 81,
+            "p50": 0.48437554979894026,
+            "p95": 0.9962941794905231,
+            "max": 1.2008804326533669
+          },
+          {
+            "frame": "6V1A9826.CR3",
+            "sample_points": 81,
+            "p50": 0.3962959106576367,
+            "p95": 0.7809928268105962,
+            "max": 0.9755055414461755
+          }
+        ]
+      }
+    }
+  ],
+  "exclusions": []
+}

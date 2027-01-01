@@ -1,0 +1,42 @@
+{
+    "schema_version":  1,
+    "created_utc":  "20261126T140003Z",
+    "hashes":  {
+                   "tests/study_guided_exterior_silhouette.py":  "41c5f745a85af30d347aa18052dbef0349f426fbda7d5085c7a50c27f6e3abb4",
+                   "docs/validation/raw/b5-guided-complete-masks-audit-result-v001-20261126T134544Z.json":  "1cac65c319ae888313d1b1f76cb7f0c32ff0db6c5dc2f0ae3399fd14a822a7a0",
+                   "docs/validation/raw/b5-guided-cutout-confirmation-plan-v001-20261124T124510Z.json":  "205648eb9d798760c40f5e883f0bcae76814283d566c3e53d30407948819aacf",
+                   "docs/validation/raw/b5-guided-cutout-user-gestures-result-v001-20261122T153915Z.json":  "ca278701e982b8a0dfc613490fb35c0dba68d977ad017ca6d82eb3cc7e2ca5fb",
+                   "build-patch_detection/native-refine-cmake/9539-diagnostic-guide.bin":  "edd77b7bf95f42d682cdb09bead8b9f07fe04535408776524a30ee3aee989d9d",
+                   "tests/study_guided_photometric_occlusion.py":  "71c6a6a723b4e76849bfae56d31e0d01ad8b655e676292675c79825c4a1033d0",
+                   "tests/study_guided_inverse_prompt.py":  "a0754f2b6d5234d6d709914ece9e30a9f04001ce8f60309735a34c55312b31d1",
+                   "tests/study_guided_sam_mask.py":  "db2b15f0f57acbf3768149e0a8005cb8ee5607ba5ecc2966792152a98bc0a106",
+                   "tests/study_guided_occlusion_brackets.py":  "0483135a5b90dfd3d0935e48471500c26b337ebe37bce34833e63dfaeb4e3644",
+                   "tests/study_guided_sam_details.py":  "078c6ab4ce9a07c050a7b2545a24504bb34da8c1cbff2db1047c8cb4353c2f52",
+                   "tests/study_guided_cutout_cnn.py":  "0d2aa5ea785c0329a359d708655c9c929f1642a5d6e847a29b3a0763906ab99a",
+                   "docs/validation/raw/b5-guided-exterior-silhouette-plan-v001-20261126T135854Z.json":  "2cab8091b1c85739d54b9d85d7bff6f36e76c94a7a2f382c40d23450dd96df56",
+                   "docs/validation/raw/b5-guided-exterior-silhouette-result-v001-20261126T135854Z.json":  "b19fc7c63d03a5b3cc2bfbfcc2843e7df302e106409fd71c0fd6e7da557aa33e"
+               },
+    "max_seconds":  600,
+    "audit_result":  "docs/validation/raw/b5-guided-complete-masks-audit-result-v001-20261126T134544Z.json",
+    "confirmation":  "docs/validation/raw/b5-guided-cutout-confirmation-plan-v001-20261124T124510Z.json",
+    "historical":  "docs/validation/raw/b5-guided-cutout-user-gestures-result-v001-20261122T153915Z.json",
+    "diagnostic":  {
+                       "crop":  [
+                                    1980,
+                                    1540,
+                                    4200,
+                                    3070
+                                ],
+                       "view":  [
+                                    2380,
+                                    1820,
+                                    3986,
+                                    2800
+                                ],
+                       "rgb":  "build-patch_detection/native-refine-cmake/9539-diagnostic-rgb8.bin",
+                       "guide":  "build-patch_detection/native-refine-cmake/9539-diagnostic-guide.bin",
+                       "ipr":  "build-patch_detection/native-refine-cmake/9539-diagnostic-ipr.bin"
+                   },
+    "selection":  "Retrospective control on the same development cohort. Keep models and thresholds fixed; require foreground/background separation of at least two times the central exterior residual spread. Independent gestures reserved.",
+    "minimum_ratio":  2
+}

@@ -38,7 +38,7 @@ RowLayout {
     }
     function navigate(direction) {
         const target = currentIndex + direction
-        if (editor.busy || currentIndex < 0 || target < 0 || target >= imageCount)
+        if (currentIndex < 0 || target < 0 || target >= imageCount)
             return
         editor.loadImage(folderItems.items.get(target).model.fileUrl)
     }
@@ -71,13 +71,14 @@ RowLayout {
             rightPadding: 0
             topPadding: 0
             bottomPadding: 0
-            enabled: !root.editor.busy && root.currentIndex >= 0 && targetName.length > 0
+            enabled: root.currentIndex >= 0 && targetName.length > 0
             hoverEnabled: true
             Accessible.name: modelData < 0 ? qsTr("Image précédente") : qsTr("Image suivante")
             Accessible.description: targetName
-            ToolTip.visible: hovered && enabled
-            ToolTip.delay: 250
-            ToolTip.text: targetName
+            HelpTip {
+                text: arrow.modelData < 0 ? qsTr("Ouvre la photo précédente (%1).").arg(arrow.targetName)
+                                         : qsTr("Ouvre la photo suivante (%1).").arg(arrow.targetName)
+            }
             onClicked: root.navigate(modelData)
             contentItem: ChevronIcon {
                 objectName: arrow.modelData < 0 ? "previousImageChevron" : "nextImageChevron"

@@ -33,6 +33,8 @@ struct CatalogCamera
 {
     QString make;
     QString model;
+    // The RAW mode the laws hold for ("raw" or "c-raw"): a law never serves another mode.
+    QString mode = QStringLiteral("raw");
     std::vector<CatalogIso> isos;  // sorted by ISO
     QString proof;
 };
@@ -61,7 +63,7 @@ std::optional<Catalog> loadCatalog(const QString &path, QString *reason);
 // a camera absent from the catalogue or an ISO outside its measured range
 // gives nullopt and a reason.
 std::optional<Law> resolve(const Catalog &catalog, const QString &make, const QString &model,
-                           int iso, QString *reason);
+                           int iso, QString *reason, const QString &mode = QStringLiteral("raw"));
 
 // The law of one photo from its own pixels, for a camera the catalogue does not hold. Per site of
 // the 2x2 cell in raster order: the read variance as measured on the optical black

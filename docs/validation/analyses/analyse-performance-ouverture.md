@@ -401,6 +401,46 @@ L’état est approuvé. Ce retour qualitatif ne remplace pas une mesure chronom
 Amélioration reportée, non bloquante : la transition visuelle entre l’aperçu
 du boîtier et le rendu IPR.
 
+## 10. Triage rapide (#91) — 28 décembre 2026
+
+Branche `patch_culling`. Les flèches et les notes restent actives pendant un
+développement :
+
+- la photo atteinte s’affiche aussitôt par son aperçu et annule le développement
+  en cours ;
+- IPR ne la développe qu’après 0,5 s de pause sur elle ;
+- les aperçus des huit photos suivantes, dans le sens du déplacement, sont
+  décodés d’avance ;
+- une photo seulement traversée garde ses notes dans son `.ipr` sans être développée ;
+- au zoom, le JPEG pleine taille du boîtier sert la vérification de la netteté
+  avant la fin du développement ;
+- l’aperçu d’un CR2, qui n’a que son JPEG pleine taille, est décodé directement
+  à taille réduite par libjpeg.
+
+Mesure par la sonde `cullingLatencyProbe` sur des copies de huit RAW de chaque
+boîtier, un déplacement toutes les 150 ms, une note sur deux photos :
+[CR3](../raw/triage-rapide-cr3-v001-20261228T145908Z.json),
+[CR2](../raw/triage-rapide-cr2-v001-20261228T145908Z.json).
+
+| Mesure, médiane (max) | R6 Mark III, CR3 | 60D, CR2 |
+| --- | --- | --- |
+| Aperçu 2048 px, ms | 14,3 (17,2) | 43,1 (58,5) |
+| Ancien chemin CR2 : JPEG entier puis réduction, ms | — | 86,0 (120,6) |
+| JPEG pleine taille pour le zoom, ms | 187,8 (210,7) — 6000×4000 | 80,9 (111,8) — 5184×3456 |
+| Touche → aperçu à l’écran, ms | 7,8 (17,0) | 4,3 (6,8) |
+| Aperçus manqués en 150 ms | 0 / 7 | 0 / 7 |
+| Notes données en passant, puis enregistrées | 3 / 3 | 3 / 3 |
+| Dernier déplacement → rendu IPR, s | 3,47 | 2,26 |
+| Pic du processus, Mio | 3 190 | 1 856 |
+
+Avant ces changements, chaque photo jamais ouverte bloquait les touches pendant
+4,4 à 5,0 s (§9). Le délai « touche → aperçu » est mesuré dans l’éditeur, jusqu’à
+la publication de l’aperçu, sans l’affichage QML. Il bénéficie des aperçus décodés
+d’avance. Le dernier délai comprend la pause de 0,5 s. Il s’agit d’une seule passe
+sur un poste déjà chargé, sans purge du cache disque, ce qui ne constitue pas une
+garantie matérielle. Tests : `editorCullingTests`, `previewAheadTests` et un cas
+du `prefetcherTests` pour la marche arrière.
+
 ## Vérifications de l’outillage
 
 La sonde compile en Release. Sept tests natifs ciblés réussissent : lifecycle,

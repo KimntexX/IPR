@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-11-25T13:31:59.898647+00:00",
+  "plan_sha256": "f60df0290dcaf2d429c31f73aa85fe99024dc0e24dc17c5461b2325fc3c3ac5d",
+  "reference_reviewed": false,
+  "missing_draft_count": 9229,
+  "missing_draft_far_count": 1837,
+  "scores": {
+    "trace": {
+      "draft_missing_recovered": 0,
+      "draft_far_recovered": 0,
+      "draft_fg_removed": 0,
+      "draft_background_added": 0,
+      "focus_added": 0,
+      "focus_removed": 0
+    },
+    "ipr": {
+      "draft_missing_recovered": 106,
+      "draft_far_recovered": 0,
+      "draft_fg_removed": 84,
+      "draft_background_added": 51,
+      "focus_added": 312,
+      "focus_removed": 303
+    },
+    "global": {
+      "draft_missing_recovered": 8130,
+      "draft_far_recovered": 1208,
+      "draft_fg_removed": 68,
+      "draft_background_added": 1161,
+      "focus_added": 19044,
+      "focus_removed": 963
+    },
+    "tiles_majority": {
+      "draft_missing_recovered": 8708,
+      "draft_far_recovered": 1533,
+      "draft_fg_removed": 156,
+      "draft_background_added": 1449,
+      "focus_added": 19604,
+      "focus_removed": 1068
+    },
+    "dense": {
+      "draft_missing_recovered": 9229,
+      "draft_far_recovered": 1837,
+      "draft_fg_removed": 98,
+      "draft_background_added": 3246,
+      "focus_added": 24411,
+      "focus_removed": 1209
+    }
+  },
+  "seconds": 10.852492999983951
+}

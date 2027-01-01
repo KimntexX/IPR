@@ -37,6 +37,13 @@ constexpr double fewestSourcesKept = 0.2;          // of the known cells, or the
 constexpr float mirrorLikeFrom = 0.05f;
 constexpr float mirrorLikeTo = 0.14f;
 
+// How far two places are from alike, from their slow variations: 0 up to mirrorLikeFrom, 1 from mirrorLikeTo.
+inline float unlikeness(const ipr::Vec3f &perceptualGap)
+{
+    const float gap = std::clamp((std::sqrt(perceptualGap.dot(perceptualGap) / 3.0f) - mirrorLikeFrom) / (mirrorLikeTo - mirrorLikeFrom), 0.0f, 1.0f);
+    return gap * gap * (3.0f - 2.0f * gap);
+}
+
 // One pixel, (y, x) or a point, to read or to write.
 template <typename T>
 inline const T &readAt(const ipr::Image &image, int y, int x)
@@ -413,7 +420,7 @@ inline ipr::Vec3f bilinearAt(const ipr::Image &image, float x, float y)
 } // namespace
 
 Report fill(ipr::Image &image, const ipr::Image &known, const Options &options, const std::function<bool()> &cancelled,
-            const std::function<void(int done, int total)> &progress)
+            const std::function<void(int done, int total)> &progress, Places *places)
 {
     Report report;
     if (image.empty() || image.depth() != ipr::Depth::F32 || image.channels() != 3 || known.size() != image.size() ||
@@ -567,6 +574,21 @@ Report fill(ipr::Image &image, const ipr::Image &known, const Options &options, 
     for (int y = 0; y < image.height(); ++y)
         outRows[size_t(y)] = image.mutableRow<ipr::Vec3f>(y);
     const ipr::Image &source = image;
+    if (places)
+        *places = {};
+    const bool placed = places && factor == 1;
+    if (placed) {
+        places->patch = ipr::Image::zeros(image.size(), ipr::Depth::S16, 2);
+        places->mirror = ipr::Image::zeros(image.size(), ipr::Depth::S16, 2);
+        places->mirrored = ipr::Image::zeros(image.size(), ipr::Depth::F32, 1);
+        for (size_t i = 0; i < working.holes.size(); ++i) {
+            const ipr::Point2i way = working.field[i] - working.holes[i];
+            writeAt<ipr::Vec2s>(places->patch, working.holes[i]) = ipr::Vec2s(short(way.x), short(way.y));
+        }
+    }
+    std::vector<std::pair<ipr::Vec2s *, float *>> mirrorRows(placed ? static_cast<size_t>(image.height()) : 0);
+    for (size_t y = 0; y < mirrorRows.size(); ++y)
+        mirrorRows[y] = {places->mirror.mutableRow<ipr::Vec2s>(int(y)), places->mirrored.mutableRow<float>(int(y))};
     ipr::parallelRows(image.height(), [&](int first, int last) {
         for (int y = first; y < last; ++y) {
             const std::uint8_t *inKnown = known.row<std::uint8_t>(y);
@@ -614,10 +636,12 @@ Report fill(ipr::Image &image, const ipr::Image &known, const Options &options, 
                         // Measured on the slow variations of both places.
                         const ipr::Vec3f here = bilinearAt(working.colour, cellX, cellY);
                         const ipr::Vec3f there = bilinearAt(working.colour, (float(mirrorX) + 0.5f) * toCell - 0.5f, (float(mirrorY) + 0.5f) * toCell - 0.5f);
-                        const ipr::Vec3f gap = here - there;
-                        const float unlike = std::clamp((std::sqrt(gap.dot(gap) / 3.0f) - mirrorLikeFrom) / (mirrorLikeTo - mirrorLikeFrom), 0.0f, 1.0f);
-                        const float mirrored = (1.0f - invented) * (1.0f - unlike * unlike * (3.0f - 2.0f * unlike));
+                        const float mirrored = (1.0f - invented) * (1.0f - unlikeness(here - there));
                         value = value * (1.0f - mirrored) + readAt<ipr::Vec3f>(source, mirrorY, mirrorX) * mirrored;
+                        if (placed) {
+                            mirrorRows[size_t(y)].first[x] = ipr::Vec2s(short(mirrorX - x), short(mirrorY - y));
+                            mirrorRows[size_t(y)].second[x] = mirrored;
+                        }
                     }
                 }
                 out[x] = value;
@@ -627,6 +651,83 @@ Report fill(ipr::Image &image, const ipr::Image &known, const Options &options, 
     advance();
     report.outcome = stopped() ? Outcome::Cancelled : Outcome::Filled;
     return report;
+}
+
+bool fillLarger(ipr::Image &image, const ipr::Image &known, const ipr::Image &reduced, const ipr::Image &reducedKnown,
+                const Places &places, const Placement &placement)
+{
+    const auto is = [](const ipr::Image &candidate, ipr::Size size, ipr::Depth depth, int channels) {
+        return !candidate.empty() && candidate.size() == size && candidate.depth() == depth && candidate.channels() == channels;
+    };
+    const ipr::Size cells = reduced.size();
+    if (image.empty() || !is(image, image.size(), ipr::Depth::F32, 3) || !is(known, image.size(), ipr::Depth::U8, 1) ||
+        !is(reduced, cells, ipr::Depth::F32, 3) || !is(reducedKnown, cells, ipr::Depth::U8, 1) ||
+        !is(places.patch, cells, ipr::Depth::S16, 2) || !is(places.mirror, cells, ipr::Depth::S16, 2) ||
+        !is(places.mirrored, cells, ipr::Depth::F32, 1) || !(placement.cellsPerPixelX > 0.0) || !(placement.cellsPerPixelY > 0.0))
+        return false;
+    const auto cellX = [&](int x) {
+        return float((double(x + placement.origin.x) + 0.5) * placement.cellsPerPixelX - 0.5 - placement.cellOrigin.x);
+    };
+    const auto cellY = [&](int y) {
+        return float((double(y + placement.origin.y) + 0.5) * placement.cellsPerPixelY - 0.5 - placement.cellOrigin.y);
+    };
+    // Written through these rows, read through the image: only the missing pixels change, and
+    // only known ones are read.
+    std::vector<ipr::Vec3f *> outRows(static_cast<size_t>(image.height()));
+    for (int y = 0; y < image.height(); ++y)
+        outRows[size_t(y)] = image.mutableRow<ipr::Vec3f>(y);
+    const ipr::Image &source = image;
+    const auto perceptual = [](const ipr::Vec3f &linear) {
+        return ipr::Vec3f(encoded(linear[0]), encoded(linear[1]), encoded(linear[2]));
+    };
+    // What the reduction cannot hold of a place, seen from this pixel: less of it where the place
+    // is unlike what the reduction shows here, as the dark side of an edge is. False where nothing real is.
+    const auto detailAt = [&](int x, int y, const ipr::Vec2s &way, const ipr::Vec3f &here, ipr::Vec3f &detail) {
+        const int sx = x + int(std::lround(way[0] / placement.cellsPerPixelX)), sy = y + int(std::lround(way[1] / placement.cellsPerPixelY));
+        if (sx < 0 || sy < 0 || sx >= source.width() || sy >= source.height() || !readAt<std::uint8_t>(known, sy, sx))
+            return false;
+        const ipr::Vec3f slow = bilinearAt(reduced, cellX(sx), cellY(sy));
+        detail = (readAt<ipr::Vec3f>(source, sy, sx) - slow) * (1.0f - unlikeness(here - perceptual(slow)));
+        return true;
+    };
+    ipr::parallelRows(image.height(), [&](int first, int last) {
+        for (int y = first; y < last; ++y) {
+            const std::uint8_t *inKnown = known.row<std::uint8_t>(y);
+            ipr::Vec3f *out = outRows[size_t(y)];
+            const float atY = cellY(y);
+            for (int x = 0; x < image.width(); ++x) {
+                if (inKnown[x])
+                    continue;
+                const float atX = cellX(x);
+                const int cx0 = std::clamp(int(std::floor(atX)), 0, cells.width - 1), cy0 = std::clamp(int(std::floor(atY)), 0, cells.height - 1);
+                const float fx = std::clamp(atX - float(cx0), 0.0f, 1.0f), fy = std::clamp(atY - float(cy0), 0.0f, 1.0f);
+                ipr::Vec3f value = bilinearAt(reduced, atX, atY);
+                const ipr::Vec3f here = perceptual(value);
+                ipr::Vec3f detail(0, 0, 0);
+                float weightSum = 0.0f;
+                for (int j = 0; j < 2; ++j) {
+                    for (int i = 0; i < 2; ++i) {
+                        const ipr::Point2i cell(std::min(cx0 + i, cells.width - 1), std::min(cy0 + j, cells.height - 1));
+                        if (readAt<std::uint8_t>(reducedKnown, cell))
+                            continue;
+                        ipr::Vec3f patch, mirror;
+                        if (!detailAt(x, y, readAt<ipr::Vec2s>(places.patch, cell), here, patch))
+                            continue;
+                        const float mirrored = readAt<float>(places.mirrored, cell);
+                        if (mirrored > 0.0f && detailAt(x, y, readAt<ipr::Vec2s>(places.mirror, cell), here, mirror))
+                            patch = patch * (1.0f - mirrored) + mirror * mirrored;
+                        const float weight = (i == 0 ? 1.0f - fx : fx) * (j == 0 ? 1.0f - fy : fy);
+                        detail += patch * weight;
+                        weightSum += weight;
+                    }
+                }
+                if (weightSum > 1e-3f)
+                    value += detail * (1.0f / weightSum);
+                out[x] = value;
+            }
+        }
+    });
+    return true;
 }
 
 } // namespace PanoramaFill

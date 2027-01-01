@@ -1,0 +1,158 @@
+{
+    "schema_version":  1,
+    "created_utc":  "20261126T134544Z",
+    "hashes":  {
+                   "tests/audit_guided_cutout_complete_masks.py":  "de65935585c2b2696c8a26521526f159b68a9a04f10aa20e5ad77fed57201a3c",
+                   "docs/validation/raw/b5-guided-cascadepsp-result-v001-20261126T095908Z.json":  "f3fd39d93d6b6d2b7d13e93d0ab8856b2e5fbb8346e47415d50a13f9675614b4",
+                   "docs/validation/raw/b5-guided-historical-result-v001-20261126T110824Z.json":  "583ffff4b9184187afc1b6239be7db7751767e9a6b405f2a38296e2c0525e5ba",
+                   "docs/validation/raw/b5-guided-joint-coverage-result-v001-20261126T101736Z.json":  "dbd013ad17b42e58c893b1063e5809e2576bb0c93c45c8d781aad539865afbf4",
+                   "docs/validation/raw/b5-guided-photometric-components-result-v001-20261126T123000Z.json":  "ceb5c74b6f4c10f3c08bd906355b1eb392e799d86385fcefeebbb528bd4909e9",
+                   "docs/validation/raw/b5-guided-sam-adapter-tiles-result-v001-20261126T110055Z.json":  "bfbe4837f4e3e939476a5131243fc5e00da78c6406ef66fd6d7b3d50d678d438",
+                   "docs/validation/raw/b5-guided-sam-edit-fusion-expanded-result-v001-20261126T125747Z.json":  "4f0e195542859c9909e6ec6a5dfe4393dcd81ed39ecea7be1939860a65b1ea34",
+                   "docs/validation/raw/b5-guided-sam-learned-fusion-result-v002-20261126T124440Z.json":  "0e10d87dba1a0e7666dff53aea9414261aaadbcdb32b436724d7ce93831318c1",
+                   "docs/validation/raw/b5-guided-sam-multi-proposal-result-v001-20261126T123218Z.json":  "5bb4eb704a392d0c5b2d7251184ab5516a18d049167909a82873f614108e4bc6",
+                   "docs/validation/raw/b5-guided-sam-thin-rescue-result-v001-20261126T132934Z.json":  "35eb752ba5e3342516fea5a1c5d6f76f597435bd2b43de2542cd8f8abb4cf196"
+               },
+    "cohorts":  {
+                    "historical":  [
+                                       {
+                                           "path":  "docs/validation/raw/b5-guided-sam-thin-rescue-result-v001-20261126T132934Z.json",
+                                           "name":  "weak-native",
+                                           "masks":  [
+                                                         "weak_single",
+                                                         "native_tiles",
+                                                         "native_agreement",
+                                                         "native_add_only",
+                                                         "native_guarded",
+                                                         "native_plus_narrow",
+                                                         "native_plus_narrow_guarded"
+                                                     ]
+                                       },
+                                       {
+                                           "path":  "docs/validation/raw/b5-guided-sam-multi-proposal-result-v001-20261126T123218Z.json",
+                                           "name":  "multi",
+                                           "individual_proposals":  true,
+                                           "bounds":  [
+                                                          "pixel_ceiling"
+                                                      ],
+                                           "masks":  [
+                                                         "official",
+                                                         "selected",
+                                                         "median_vote"
+                                                     ]
+                                       },
+                                       {
+                                           "path":  "docs/validation/raw/b5-guided-photometric-components-result-v001-20261126T123000Z.json",
+                                           "name":  "photometry",
+                                           "bounds":  [
+                                                          "whole_component_ceiling",
+                                                          "pixel_ceiling"
+                                                      ],
+                                           "masks":  [
+                                                         "all_additions"
+                                                     ]
+                                       },
+                                       {
+                                           "path":  "docs/validation/raw/b5-guided-sam-learned-fusion-result-v002-20261126T124440Z.json",
+                                           "name":  "learned",
+                                           "masks":  [
+                                                         "learned_guarded"
+                                                     ]
+                                       },
+                                       {
+                                           "path":  "docs/validation/raw/b5-guided-sam-edit-fusion-expanded-result-v001-20261126T125747Z.json",
+                                           "name":  "edits",
+                                           "masks":  [
+                                                         "both_conservative"
+                                                     ]
+                                       },
+                                       {
+                                           "path":  "docs/validation/raw/b5-guided-historical-result-v001-20261126T110824Z.json",
+                                           "name":  "adapter",
+                                           "masks":  [
+                                                         "official_tiled",
+                                                         "adapted_guarded"
+                                                     ]
+                                       }
+                                   ],
+                    "current":  [
+                                    {
+                                        "path":  "docs/validation/raw/b5-guided-sam-thin-rescue-result-v001-20261126T132934Z.json",
+                                        "name":  "weak-native",
+                                        "masks":  [
+                                                      "weak_single",
+                                                      "native_tiles",
+                                                      "native_agreement",
+                                                      "native_add_only",
+                                                      "native_guarded",
+                                                      "native_plus_narrow",
+                                                      "native_plus_narrow_guarded"
+                                                  ]
+                                    },
+                                    {
+                                        "path":  "docs/validation/raw/b5-guided-sam-multi-proposal-result-v001-20261126T123218Z.json",
+                                        "name":  "multi",
+                                        "individual_proposals":  true,
+                                        "bounds":  [
+                                                       "pixel_ceiling"
+                                                   ],
+                                        "masks":  [
+                                                      "official",
+                                                      "selected",
+                                                      "median_vote"
+                                                  ]
+                                    },
+                                    {
+                                        "path":  "docs/validation/raw/b5-guided-photometric-components-result-v001-20261126T123000Z.json",
+                                        "name":  "photometry",
+                                        "bounds":  [
+                                                       "whole_component_ceiling",
+                                                       "pixel_ceiling"
+                                                   ],
+                                        "masks":  [
+                                                      "all_additions"
+                                                  ]
+                                    },
+                                    {
+                                        "path":  "docs/validation/raw/b5-guided-sam-learned-fusion-result-v002-20261126T124440Z.json",
+                                        "name":  "learned",
+                                        "masks":  [
+                                                      "learned_guarded"
+                                                  ]
+                                    },
+                                    {
+                                        "path":  "docs/validation/raw/b5-guided-sam-edit-fusion-expanded-result-v001-20261126T125747Z.json",
+                                        "name":  "edits",
+                                        "masks":  [
+                                                      "both_conservative"
+                                                  ]
+                                    },
+                                    {
+                                        "path":  "docs/validation/raw/b5-guided-sam-adapter-tiles-result-v001-20261126T110055Z.json",
+                                        "name":  "adapter",
+                                        "masks":  [
+                                                      "official_tiled",
+                                                      "official_dual",
+                                                      "adapted_tiled",
+                                                      "adapted_dual",
+                                                      "adapted_guarded"
+                                                  ]
+                                    },
+                                    {
+                                        "path":  "docs/validation/raw/b5-guided-cascadepsp-result-v001-20261126T095908Z.json",
+                                        "name":  "cascade",
+                                        "masks":  [
+                                                      "global",
+                                                      "global_local"
+                                                  ]
+                                    },
+                                    {
+                                        "path":  "docs/validation/raw/b5-guided-joint-coverage-result-v001-20261126T101736Z.json",
+                                        "name":  "joint",
+                                        "bounds":  [
+                                                       "joint_ceiling"
+                                                   ]
+                                    }
+                                ]
+                }
+}

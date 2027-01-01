@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-11-19T17:27:36.123666+00:00",
+  "completion": "incomplete",
+  "error": "MemoryError: Host memory budget reached",
+  "plan_sha256": "7af670a0fc2b4009c6dc3d18cf8010de3aaa63c85e07d66367c735f6473f4ea9",
+  "model_id": "ipr-prompted-conv-v002",
+  "parameters": 2178273,
+  "torch": "2.9.1+cu128",
+  "numpy": "2.5.4",
+  "device": "NVIDIA GeForce RTX 3060",
+  "precision": "FP32 TF32 off",
+  "code_sha256": {
+    "study_global_prompt_gate.py": "443d72e22c759adaa9d35b6987c4ae511bf454971afdc4ca302865c293c542ca",
+    "prompted_conv_segmenter.py": "b26542a69a1e149e1389cbd410e724acce8c45d6bed45e1b73d4f685f61eedcf",
+    "synthetic_prompt_shapes.py": "8308096531255d16ca69cf450942b73cedfd8c891635063d351f150ac9a35802"
+  },
+  "results": [],
+  "gate_passed": false,
+  "wall_seconds": 2.8197951000000785,
+  "peak_host_wset_bytes": 1710333952,
+  "natural_images_opened": false,
+  "final_photographic_test_opened": false,
+  "limits": [
+    "Engineering gate only, no photographic quality or object recognition claim",
+    "Heldout includes 32 paired scenes and 16 single scenes, 80 prompted examples, not 80 independent images",
+    "Last state only; no threshold/hyperparameter selection after evaluation",
+    "V002 changes context, conditioning, coordinates and click loss together; no attribution to one alone"
+  ]
+}

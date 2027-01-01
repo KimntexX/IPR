@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "repository": "https://ipr.drive-photo.fr/repository/windows-x64",
+  "groups": {
+    "ipr.app": {
+      "name": {"en": "IPR", "fr": "IPR"},
+      "description": {"en": "The application: JPEG, TIFF and RAW editing.", "fr": "L’application : retouche des JPEG, TIFF et RAW."}
+    },
+    "ipr.desktop": {
+      "name": {"en": "Desktop shortcut", "fr": "Raccourci sur le bureau"},
+      "description": {"en": "An IPR icon on the desktop.", "fr": "Une icône d’IPR sur le bureau."}
+    },
+    "ipr.ai": {
+      "name": {"en": "Artificial intelligence", "fr": "Intelligence artificielle"},
+      "description": {"en": "Neural models run on this computer. They can be added or removed later with “IPR - components and updates”.", "fr": "Modèles neuronaux exécutés sur cet ordinateur. Ils s’ajoutent ou se retirent ensuite avec « IPR - composants et mises à jour »."}
+    },
+    "ipr.ai.denoise": {
+      "name": {"en": "Denoising", "fr": "Débruitage"},
+      "description": {"en": "Neural RAW denoising. Slow without a graphics card.", "fr": "Débruitage neuronal des RAW. Lent sans carte graphique."}
+    },
+    "ipr.ai.segmentation": {
+      "name": {"en": "Subject selection (SAM 2.1)", "fr": "Détourage (SAM 2.1)"},
+      "description": {"en": "Selects a subject from a few clicks, for masks.", "fr": "Détoure un sujet en quelques clics, pour les masques."}
+    },
+    "ipr.profiles": {
+      "name": {"en": "Camera and lens profiles", "fr": "Profils d’appareils et d’objectifs"},
+      "description": {"en": "Colour profiles (DCP) of the cameras and lens corrections (LCP), by brand and by catalogue.", "fr": "Profils couleur (DCP) des boîtiers et corrections d’objectifs (LCP), par marque et par catalogue."}
+    },
+    "ipr.profiles.adobe": {
+      "name": {"en": "Adobe (every brand, through DNG Converter)", "fr": "Adobe (toutes marques, avec DNG Converter)"},
+      "description": {"en": "Adobe’s camera and lens profiles come with Adobe DNG Converter, which only Adobe may distribute. IPR offers to install it at its first start, in Adobe’s own installer, where you accept Adobe’s terms.", "fr": "Les profils d’appareils et d’objectifs d’Adobe viennent avec Adobe DNG Converter, qu’Adobe seul peut distribuer. IPR propose de l’installer à son premier démarrage, dans l’installateur d’Adobe, où vous acceptez ses conditions."}
+    },
+    "ipr.profiles.other": {
+      "name": {"en": "Other", "fr": "Autres"},
+      "description": {"en": "Lensfun corrections that belong to no single brand.", "fr": "Corrections Lensfun sans marque unique."}
+    }
+  },
+  "brand_groups": {
+    "ipr": {
+      "name": {"en": "IPR camera profiles (DCP)", "fr": "Profils IPR des boîtiers (DCP)"},
+      "description": {"en": "IPR’s own colour profiles, made for each camera.", "fr": "Les profils couleur d’IPR, établis pour chaque boîtier."}
+    },
+    "lensfun": {
+      "name": {"en": "Lensfun lens corrections", "fr": "Corrections d’objectifs Lensfun"},
+      "description": {"en": "Distortion, vignetting and chromatic aberration from the Lensfun database. Pick your camera’s brand and those of your lenses.", "fr": "Distorsion, vignetage et aberrations chromatiques de la base Lensfun. Choisissez la marque de votre boîtier et celles de vos objectifs."}
+    }
+  },
+  "lensfun_kinds": {
+    "compact": {"en": "Compact cameras", "fr": "Compacts"},
+    "mil": {"en": "Mirrorless", "fr": "Hybrides"},
+    "slr": {"en": "SLR", "fr": "Reflex"},
+    "rf": {"en": "Rangefinder", "fr": "Télémétriques"}
+  },
+  "lensfun_other": {
+    "generic": {"id": "generic", "en": "Generic lenses", "fr": "Objectifs génériques"},
+    "6x6": {"id": "mediumformat", "en": "6x6 medium format", "fr": "Moyen format 6x6"},
+    "actioncams": {"id": "actioncams", "en": "Action cameras", "fr": "Caméras d’action"},
+    "contax": {"id": "contax", "en": "Contax", "fr": "Contax"},
+    "misc": {"id": "misc", "en": "Miscellaneous", "fr": "Divers"}
+  },
+  "brand_names": {
+    "konica-minolta": {"en": "Konica Minolta", "fr": "Konica Minolta"},
+    "om-system": {"en": "OM System", "fr": "OM System"},
+    "ussr": {"en": "USSR", "fr": "URSS"}
+  },
+  "lensfun_licence": "Lensfun database (CC BY-SA 3.0)",
+  "versions": {
+    "ipr.ai.denoise": {"version": "1.0.0", "content": "9bee84226d65db46614e9bf2498052d35316cfd281f8721ade517c154b267bea"},
+    "ipr.ai.segmentation": {"version": "1.0.0", "content": "48d9d53513583671df9e9ec8d4e697f3556accf5e329b6f15fc33ac501ea6d3c"},
+    "ipr.profiles.canon.ipr.eos60d": {"version": "1.0.0", "content": "ab503bb4f8bb65336597dd657f1f4e688a872fac88466031a4e42173e0c8fc67"},
+    "ipr.profiles.canon.ipr.eosr6markiii": {"version": "1.0.0", "content": "4b42f3eb17ffd10c9465b6f526d6800b328fbbd1dbacb8933b0519622126db08"}
+  }
+}

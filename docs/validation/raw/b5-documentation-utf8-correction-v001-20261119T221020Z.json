@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-11-19T22:10:20.220535+00:00",
+  "reason": "Regenerate damaged French additions from immutable JSON, not ambiguous question-mark substitution",
+  "canonical_results_unchanged": true,
+  "files": [
+    {
+      "path": "docs/validation/analyses/analyse-detection.md",
+      "backup": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\overnight-20261119T220655Z\\analyse-detection.md.before-utf8",
+      "before_sha256": "5e2f7ffb15b2ac9a47f777708656766d69eb778e2b0f536b2be416fd6995ca4b",
+      "after_sha256": "38079de6fd635672d4cbb625d83dd50950990153882b4c3d043a9e4a566a2769",
+      "prefix_unchanged": true
+    },
+    {
+      "path": "docs/validation/tools/constituer-corpus-segmentation.md",
+      "backup": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\overnight-20261119T220655Z\\constituer-corpus-segmentation.md.before-utf8",
+      "before_sha256": "39364bac66c169dbe396af44adcfdc83694d2fd07818cc9b2a52b64b12426093",
+      "after_sha256": "b38691c088ef8da257b1d6b1720e1140a41231498312017e590463fd99216d0d",
+      "prefix_unchanged": true
+    }
+  ]
+}

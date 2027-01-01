@@ -1,0 +1,26 @@
+{
+ "schema": 1,
+ "decoders": [
+  "0.22.2-Release",
+  "0.22.3-Release"
+ ],
+ "photos": 3148,
+ "developed": 263,
+ "by_camera": {
+  "developed: .cr2 refused": 1,
+  "developed: .dng refused": 2,
+  "developed: Canon EOS 60D .cr2 raw": 89,
+  "developed: Canon EOS R6 Mark III .cr3 raw": 170,
+  "developed: Canon EOS R7 .cr3 raw": 1,
+  "sensor: .cr2 refused": 4,
+  "sensor: .dng refused": 18,
+  "sensor: Canon EOS 60D .cr2 raw": 1082,
+  "sensor: Canon EOS R6 Mark III .cr3 raw": 2034,
+  "sensor: Canon EOS R7 .cr3 raw": 10
+ },
+ "refused_by_both_or_one": {
+  ".dng refused": 20,
+  ".cr2 refused": 5
+ },
+ "values_that_differ": {}
+}

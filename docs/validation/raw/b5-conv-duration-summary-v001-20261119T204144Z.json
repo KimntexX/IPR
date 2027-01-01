@@ -1,0 +1,405 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-11-19T20:41:44.251262+00:00",
+  "model_id": "ipr-prompted-conv-v002",
+  "runs": [
+    {
+      "seed": 1729,
+      "plan": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\docs\\validation\\raw\\b5-conv-duration-plan-v001-1729-20261119T185445Z.json",
+      "plan_sha256": "ce19d187587fdfc5d3dfa51d3cd1121af9eef26be21aff7702ad4130345de473",
+      "result": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\docs\\validation\\raw\\b5-conv-duration-result-v001-1729-20261119T185445Z.json",
+      "result_sha256": "986a72f08b703603678147ec88fa5cb5e57662c08e7817f71b0d3c6032efe402",
+      "checkpoint_sha256_verified": true,
+      "exposures_verified": true,
+      "source_sha256_verified": true,
+      "wall_seconds_active": 2852.051476,
+      "peak_host_wset_bytes": 2159759360,
+      "peak_cuda_allocated_bytes": 1377292800,
+      "train_curve": {
+        "0": {
+          "mean_photo_iou": 0.17285074213499663,
+          "mean_object_iou": 0.06877481164597242
+        },
+        "1024": {
+          "mean_photo_iou": 0.5655610237890694,
+          "mean_object_iou": 0.2909030012149527
+        },
+        "2048": {
+          "mean_photo_iou": 0.7531885004061972,
+          "mean_object_iou": 0.4555987425622291
+        },
+        "4096": {
+          "mean_photo_iou": 0.6866348367405049,
+          "mean_object_iou": 0.4339907851829801
+        },
+        "8192": {
+          "mean_photo_iou": 0.7722522772704947,
+          "mean_object_iou": 0.5630098391401012
+        }
+      },
+      "endpoints": {
+        "train": {
+          "mean_photo_iou": 0.7722522772704947,
+          "mean_object_iou": 0.5630098391401012,
+          "objects_iou_ge_half": 26,
+          "object_count": 47,
+          "all_given_clicks_respected": true,
+          "photos": [
+            {
+              "capture_id": "91c73b287612e2a7bc5a9cd5",
+              "image": "C:\\Users\\victo\\Pictures\\Escalade\\Les_petites_ministres\\IMG_3875.JPG",
+              "object_count": 3,
+              "mean_iou": 0.8659219368215979,
+              "failed_click_objects": [],
+              "exposure_counts": [
+                682,
+                683
+              ]
+            },
+            {
+              "capture_id": "fb58f00b034aff63a1965570",
+              "image": "C:\\Users\\victo\\Pictures\\Escalade\\Aldwin\\IMG_4330.JPG",
+              "object_count": 4,
+              "mean_iou": 0.6139395506495454,
+              "failed_click_objects": [],
+              "exposure_counts": [
+                512
+              ]
+            },
+            {
+              "capture_id": "08c0b7f7029896810c795473",
+              "image": "C:\\Users\\victo\\Pictures\\Escalade\\Pen_Hir\\02_03_25\\IMG_4446.JPG",
+              "object_count": 2,
+              "mean_iou": 0.8172576078040394,
+              "failed_click_objects": [],
+              "exposure_counts": [
+                1024
+              ]
+            },
+            {
+              "capture_id": "6331f3c15a23edf2992f9aa1",
+              "image": "C:\\Users\\victo\\Pictures\\Italie\\IMG_5870.JPG",
+              "object_count": 1,
+              "mean_iou": 0.9601070728240457,
+              "failed_click_objects": [],
+              "exposure_counts": [
+                2048
+              ]
+            },
+            {
+              "capture_id": "131d57cf984a7b1a53cc2ae4",
+              "image": "C:\\Users\\victo\\Pictures\\Italie\\IMG_5882.JPG",
+              "object_count": 2,
+              "mean_iou": 0.7501133419774428,
+              "failed_click_objects": [],
+              "exposure_counts": [
+                1024
+              ]
+            },
+            {
+              "capture_id": "ea0b7e70f0b9cb4d6fa701a9",
+              "image": "C:\\Users\\victo\\Pictures\\Paysage\\fleur\\6V1A0025.jpg",
+              "object_count": 1,
+              "mean_iou": 0.915940931465354,
+              "failed_click_objects": [],
+              "exposure_counts": [
+                2048
+              ]
+            },
+            {
+              "capture_id": "867a077a1cc1e63730568d1f",
+              "image": "C:\\Users\\victo\\Pictures\\Escalade\\Lauriane\\6V1A0770.jpg",
+              "object_count": 2,
+              "mean_iou": 0.7918153443077478,
+              "failed_click_objects": [],
+              "exposure_counts": [
+                1024
+              ]
+            },
+            {
+              "capture_id": "4cacf00a6096b9cc6ccb6898",
+              "image": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\requested-sources\\6V1A9440.png",
+              "object_count": 32,
+              "mean_iou": 0.462922432314185,
+              "failed_click_objects": [],
+              "exposure_counts": [
+                64
+              ]
+            }
+          ]
+        },
+        "validation": {
+          "mean_photo_iou": 0.1855480335135528,
+          "mean_object_iou": 0.1741447256372846,
+          "objects_iou_ge_half": 1,
+          "object_count": 12,
+          "all_given_clicks_respected": false,
+          "photos": [
+            {
+              "capture_id": "b8da9c4c0a215a5550e4cca0",
+              "image": "C:\\Users\\victo\\Pictures\\Paysage\\Sunset\\IMG_6556.jpg",
+              "object_count": 2,
+              "mean_iou": 0.10072740202801751,
+              "failed_click_objects": [],
+              "exposure_counts": [
+                0
+              ]
+            },
+            {
+              "capture_id": "8d05c5e6c0e8062034249d52",
+              "image": "C:\\Users\\victo\\Pictures\\Paysage\\pleneuf\\6V1A8983.jpg",
+              "object_count": 2,
+              "mean_iou": 0.34649420177110457,
+              "failed_click_objects": [],
+              "exposure_counts": [
+                0
+              ]
+            },
+            {
+              "capture_id": "6f63f25f1558390a6a449e25",
+              "image": "C:\\Users\\victo\\Pictures\\Escalade\\Marianne\\6V1A9240.jpg",
+              "object_count": 4,
+              "mean_iou": 0.11712818625594353,
+              "failed_click_objects": [
+                "39ea193ae8b64449b15daf533c9bdb2b"
+              ],
+              "exposure_counts": [
+                0
+              ]
+            },
+            {
+              "capture_id": "4e63674a1877aefb76fc113f",
+              "image": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\requested-sources\\6V1A0278.png",
+              "object_count": 2,
+              "mean_iou": 0.17155859492565476,
+              "failed_click_objects": [],
+              "exposure_counts": [
+                0
+              ]
+            },
+            {
+              "capture_id": "77ad9056d3c6f68b159601cf",
+              "image": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\requested-sources\\6V1A0435.png",
+              "object_count": 2,
+              "mean_iou": 0.19183178258704375,
+              "failed_click_objects": [],
+              "exposure_counts": [
+                0
+              ]
+            }
+          ]
+        }
+      },
+      "baseline_v002_1024_batch1": {
+        "result": "docs\\validation\\raw\\b5-global-prompt-photo-result-v001-1729-20261119T174237Z.json",
+        "sha256": "2c35cd330d78fba8cb9b2aa03dc390bfc672c2d78e5d92cadee174650bbfd17b",
+        "limitation": "Batch changes as well as duration"
+      }
+    },
+    {
+      "seed": 2718,
+      "plan": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\docs\\validation\\raw\\b5-conv-duration-plan-v001-2718-20261119T185445Z.json",
+      "plan_sha256": "bf66ca9f84a7bcbe0c96e7adc0d67c253cdb62ba2289627fc899a4462274ebd9",
+      "result": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\docs\\validation\\raw\\b5-conv-duration-result-v001-2718-20261119T185445Z.json",
+      "result_sha256": "38177c120507b2e649cb03f302e1f2d51c8ae3efe77c9dba2ff4f16938e91521",
+      "checkpoint_sha256_verified": true,
+      "exposures_verified": true,
+      "source_sha256_verified": true,
+      "wall_seconds_active": 2803.9802511,
+      "peak_host_wset_bytes": 2159566848,
+      "peak_cuda_allocated_bytes": 1377292800,
+      "train_curve": {
+        "0": {
+          "mean_photo_iou": 0.17285074213499663,
+          "mean_object_iou": 0.06877481164597242
+        },
+        "1024": {
+          "mean_photo_iou": 0.635357630082224,
+          "mean_object_iou": 0.3430122026242661
+        },
+        "2048": {
+          "mean_photo_iou": 0.6178415247819969,
+          "mean_object_iou": 0.35446473191038746
+        },
+        "4096": {
+          "mean_photo_iou": 0.8756094142728073,
+          "mean_object_iou": 0.6136627008754797
+        },
+        "8192": {
+          "mean_photo_iou": 0.8369463544231591,
+          "mean_object_iou": 0.5711535686905513
+        }
+      },
+      "endpoints": {
+        "train": {
+          "mean_photo_iou": 0.8369463544231591,
+          "mean_object_iou": 0.5711535686905513,
+          "objects_iou_ge_half": 29,
+          "object_count": 47,
+          "all_given_clicks_respected": true,
+          "photos": [
+            {
+              "capture_id": "91c73b287612e2a7bc5a9cd5",
+              "image": "C:\\Users\\victo\\Pictures\\Escalade\\Les_petites_ministres\\IMG_3875.JPG",
+              "object_count": 3,
+              "mean_iou": 0.8741893618370864,
+              "failed_click_objects": [],
+              "exposure_counts": [
+                682,
+                683
+              ]
+            },
+            {
+              "capture_id": "fb58f00b034aff63a1965570",
+              "image": "C:\\Users\\victo\\Pictures\\Escalade\\Aldwin\\IMG_4330.JPG",
+              "object_count": 4,
+              "mean_iou": 0.7925812291549978,
+              "failed_click_objects": [],
+              "exposure_counts": [
+                512
+              ]
+            },
+            {
+              "capture_id": "08c0b7f7029896810c795473",
+              "image": "C:\\Users\\victo\\Pictures\\Escalade\\Pen_Hir\\02_03_25\\IMG_4446.JPG",
+              "object_count": 2,
+              "mean_iou": 0.9066809034259254,
+              "failed_click_objects": [],
+              "exposure_counts": [
+                1024
+              ]
+            },
+            {
+              "capture_id": "6331f3c15a23edf2992f9aa1",
+              "image": "C:\\Users\\victo\\Pictures\\Italie\\IMG_5870.JPG",
+              "object_count": 1,
+              "mean_iou": 0.9860251783105611,
+              "failed_click_objects": [],
+              "exposure_counts": [
+                2048
+              ]
+            },
+            {
+              "capture_id": "131d57cf984a7b1a53cc2ae4",
+              "image": "C:\\Users\\victo\\Pictures\\Italie\\IMG_5882.JPG",
+              "object_count": 2,
+              "mean_iou": 0.9106278129094743,
+              "failed_click_objects": [],
+              "exposure_counts": [
+                1024
+              ]
+            },
+            {
+              "capture_id": "ea0b7e70f0b9cb4d6fa701a9",
+              "image": "C:\\Users\\victo\\Pictures\\Paysage\\fleur\\6V1A0025.jpg",
+              "object_count": 1,
+              "mean_iou": 0.9049492385786801,
+              "failed_click_objects": [],
+              "exposure_counts": [
+                2048
+              ]
+            },
+            {
+              "capture_id": "867a077a1cc1e63730568d1f",
+              "image": "C:\\Users\\victo\\Pictures\\Escalade\\Lauriane\\6V1A0770.jpg",
+              "object_count": 2,
+              "mean_iou": 0.8910271560209633,
+              "failed_click_objects": [],
+              "exposure_counts": [
+                1024
+              ]
+            },
+            {
+              "capture_id": "4cacf00a6096b9cc6ccb6898",
+              "image": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\requested-sources\\6V1A9440.png",
+              "object_count": 32,
+              "mean_iou": 0.42948995514758426,
+              "failed_click_objects": [],
+              "exposure_counts": [
+                64
+              ]
+            }
+          ]
+        },
+        "validation": {
+          "mean_photo_iou": 0.26273283513472445,
+          "mean_object_iou": 0.22900451640650474,
+          "objects_iou_ge_half": 1,
+          "object_count": 12,
+          "all_given_clicks_respected": false,
+          "photos": [
+            {
+              "capture_id": "b8da9c4c0a215a5550e4cca0",
+              "image": "C:\\Users\\victo\\Pictures\\Paysage\\Sunset\\IMG_6556.jpg",
+              "object_count": 2,
+              "mean_iou": 0.26920847656058355,
+              "failed_click_objects": [],
+              "exposure_counts": [
+                0
+              ]
+            },
+            {
+              "capture_id": "8d05c5e6c0e8062034249d52",
+              "image": "C:\\Users\\victo\\Pictures\\Paysage\\pleneuf\\6V1A8983.jpg",
+              "object_count": 2,
+              "mean_iou": 0.27010083086362285,
+              "failed_click_objects": [],
+              "exposure_counts": [
+                0
+              ]
+            },
+            {
+              "capture_id": "6f63f25f1558390a6a449e25",
+              "image": "C:\\Users\\victo\\Pictures\\Escalade\\Marianne\\6V1A9240.jpg",
+              "object_count": 4,
+              "mean_iou": 0.06036292276540613,
+              "failed_click_objects": [
+                "39ea193ae8b64449b15daf533c9bdb2b"
+              ],
+              "exposure_counts": [
+                0
+              ]
+            },
+            {
+              "capture_id": "4e63674a1877aefb76fc113f",
+              "image": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\requested-sources\\6V1A0278.png",
+              "object_count": 2,
+              "mean_iou": 0.36322169697124357,
+              "failed_click_objects": [],
+              "exposure_counts": [
+                0
+              ]
+            },
+            {
+              "capture_id": "77ad9056d3c6f68b159601cf",
+              "image": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\training-corpus\\b5\\requested-sources\\6V1A0435.png",
+              "object_count": 2,
+              "mean_iou": 0.3507702485127661,
+              "failed_click_objects": [],
+              "exposure_counts": [
+                0
+              ]
+            }
+          ]
+        }
+      },
+      "baseline_v002_1024_batch1": {
+        "result": "docs\\validation\\raw\\b5-global-prompt-photo-result-v001-2718-20261119T174237Z.json",
+        "sha256": "98ec3a01c6e2b342f722f1e2b4fdc7aecfb0f981e50c1de6f4089916c766dc96",
+        "limitation": "Batch changes as well as duration"
+      }
+    }
+  ],
+  "total_active_seconds": 5656.0317271,
+  "conclusions": [
+    "Improved training fit; poor development validation on both final states",
+    "Exactly planned exposures, but photo-balanced sampling gives each of the 32 climbing masks only 64 updates vs up to 2048 elsewhere",
+    "No causal attribution solely to duration: batch2 differs from earlier batch1",
+    "More steps do not improve training monotonically; seed2718 has lower train IoU at8192 than4096, neither state selected from validation",
+    "Only one of twelve validation masks reaches IoU0.5 in each seed; no production qualification"
+  ],
+  "next_proposal": "Predeclare an exposure-balanced sampling comparison on the frozen train, holding model, optimizer, batch2 and step budget fixed; avoid serial tuning to exposed validation",
+  "new_training_launched": false,
+  "production_changed": false,
+  "final_test_opened": false
+}

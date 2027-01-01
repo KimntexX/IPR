@@ -1,0 +1,3349 @@
+{
+ "schema_version": 1,
+ "created_utc": "20261128T100223Z",
+ "script_sha256": "84d10d4bdf622a7460c885b11c0b2de528068a643ea85b04e99c1b2341610791",
+ "bench_sources_sha256": {
+  "study_guided_sam_mask.py": "db2b15f0f57acbf3768149e0a8005cb8ee5607ba5ecc2966792152a98bc0a106",
+  "study_guided_sam_multi_proposal.py": "b9f0fc7dd99d9cbc167a8005019a3d13fb49bae25604f3795157811e43c123f1",
+  "evaluate_guided_cutout_confirmation.py": "bc30adea1d625fafbd8f42ccc218c16fa188a07e6ea262298d4379668321cef2"
+ },
+ "models_sha256": {
+  "beta": {
+   "encoder": "26fb3eb4065549cc0021e5294bb32c87145ee8ab80ee8975db695159d1278973",
+   "decoder": "d5bb02911ec748871774e02f9e2f364766a757c37cb47ee1312e304817a500b9"
+  },
+  "official": {
+   "encoder": "a85b6eb059469379a9ed5d04248895461a798d6c79db3778f89ac3049faa25c7",
+   "decoder": "ca6fb366fd32abf6f515177b5e3c67e07042d1664b11d619e21334cb43749a92"
+  }
+ },
+ "plans": [
+  "docs/validation/raw/b5-guided-cutout-confirmation-plan-v001-20261124T124510Z.json",
+  "docs/validation/raw/b5-guided-historical-plan-v001-20261126T110824Z.json"
+ ],
+ "rules": [
+  "single",
+  "dynamic",
+  "first",
+  "best"
+ ],
+ "runtime": "onnxruntime 1.32.0 CPU",
+ "reserved_test_opened": false,
+ "records": [
+  {
+   "cohort": "recent",
+   "image": "IMG_8658.jpg",
+   "object_id": "8dfed64e452462e93d03daeb30dc4288",
+   "guide": "paint",
+   "model": "beta",
+   "guide_errors": 149790,
+   "prompts": {
+    "mask": {
+     "token_errors": [
+      92760,
+      98668,
+      147463,
+      94880
+     ],
+     "scores": [
+      0.9931995868682861,
+      0.9858314990997314,
+      0.982893705368042,
+      0.989869236946106
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    },
+    "weak": {
+     "token_errors": [
+      168553,
+      194781,
+      416998,
+      170077
+     ],
+     "scores": [
+      0.9863538146018982,
+      0.9279512166976929,
+      0.9701781272888184,
+      0.9883971214294434
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    }
+   }
+  },
+  {
+   "cohort": "recent",
+   "image": "IMG_8658.jpg",
+   "object_id": "8dfed64e452462e93d03daeb30dc4288",
+   "guide": "paint",
+   "model": "official",
+   "guide_errors": 149790,
+   "prompts": {
+    "mask": {
+     "token_errors": [
+      80690,
+      68013,
+      106569,
+      70304
+     ],
+     "scores": [
+      0.9823818802833557,
+      0.9701159000396729,
+      0.9748297929763794,
+      0.9820061922073364
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    },
+    "weak": {
+     "token_errors": [
+      77079,
+      62816,
+      151116,
+      62264
+     ],
+     "scores": [
+      0.9638471603393555,
+      0.8915532827377319,
+      0.9511594772338867,
+      0.9672559499740601
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    }
+   }
+  },
+  {
+   "cohort": "recent",
+   "image": "IMG_8658.jpg",
+   "object_id": "8dfed64e452462e93d03daeb30dc4288",
+   "guide": "trace",
+   "model": "beta",
+   "guide_errors": 146984,
+   "prompts": {
+    "mask": {
+     "token_errors": [
+      74116,
+      89602,
+      113839,
+      80610
+     ],
+     "scores": [
+      0.9932078123092651,
+      0.9859052300453186,
+      0.9832258224487305,
+      0.9900484085083008
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    },
+    "weak": {
+     "token_errors": [
+      132329,
+      206363,
+      339813,
+      141165
+     ],
+     "scores": [
+      0.9877716302871704,
+      0.9276442527770996,
+      0.9677516222000122,
+      0.9893146753311157
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    }
+   }
+  },
+  {
+   "cohort": "recent",
+   "image": "IMG_8658.jpg",
+   "object_id": "8dfed64e452462e93d03daeb30dc4288",
+   "guide": "trace",
+   "model": "official",
+   "guide_errors": 146984,
+   "prompts": {
+    "mask": {
+     "token_errors": [
+      55769,
+      70834,
+      72203,
+      54370
+     ],
+     "scores": [
+      0.9821978211402893,
+      0.9701980352401733,
+      0.9746316075325012,
+      0.9816694259643555
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    },
+    "weak": {
+     "token_errors": [
+      57601,
+      60870,
+      130898,
+      56034
+     ],
+     "scores": [
+      0.9661526679992676,
+      0.8804113864898682,
+      0.952481746673584,
+      0.9689998626708984
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    }
+   }
+  },
+  {
+   "cohort": "recent",
+   "image": "6V1A9946.jpg",
+   "object_id": "449e3df23e8d25b2084680a11b5ee87b",
+   "guide": "paint",
+   "model": "beta",
+   "guide_errors": 186064,
+   "prompts": {
+    "mask": {
+     "token_errors": [
+      143245,
+      143087,
+      180263,
+      144545
+     ],
+     "scores": [
+      0.9914448261260986,
+      0.9856370091438293,
+      0.9815400838851929,
+      0.988716721534729
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    },
+    "weak": {
+     "token_errors": [
+      134541,
+      181331,
+      171444,
+      140609
+     ],
+     "scores": [
+      0.9865841865539551,
+      0.9193606376647949,
+      0.9717940092086792,
+      0.9867908954620361
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    }
+   }
+  },
+  {
+   "cohort": "recent",
+   "image": "6V1A9946.jpg",
+   "object_id": "449e3df23e8d25b2084680a11b5ee87b",
+   "guide": "paint",
+   "model": "official",
+   "guide_errors": 186064,
+   "prompts": {
+    "mask": {
+     "token_errors": [
+      140730,
+      176992,
+      139203,
+      125632
+     ],
+     "scores": [
+      0.9768143892288208,
+      0.9655542373657227,
+      0.969025731086731,
+      0.9763352870941162
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    },
+    "weak": {
+     "token_errors": [
+      117400,
+      183839,
+      112514,
+      105603
+     ],
+     "scores": [
+      0.9592555165290833,
+      0.9114205837249756,
+      0.9427251219749451,
+      0.9641714692115784
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    }
+   }
+  },
+  {
+   "cohort": "recent",
+   "image": "6V1A9946.jpg",
+   "object_id": "449e3df23e8d25b2084680a11b5ee87b",
+   "guide": "trace",
+   "model": "beta",
+   "guide_errors": 132610,
+   "prompts": {
+    "mask": {
+     "token_errors": [
+      132554,
+      134941,
+      174852,
+      132427
+     ],
+     "scores": [
+      0.9911101460456848,
+      0.9851584434509277,
+      0.9800851941108704,
+      0.9885448813438416
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    },
+    "weak": {
+     "token_errors": [
+      129315,
+      98261,
+      179260,
+      135580
+     ],
+     "scores": [
+      0.9855363368988037,
+      0.9498239755630493,
+      0.9683414101600647,
+      0.986512303352356
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    }
+   }
+  },
+  {
+   "cohort": "recent",
+   "image": "6V1A9946.jpg",
+   "object_id": "449e3df23e8d25b2084680a11b5ee87b",
+   "guide": "trace",
+   "model": "official",
+   "guide_errors": 132610,
+   "prompts": {
+    "mask": {
+     "token_errors": [
+      121217,
+      162335,
+      117886,
+      107545
+     ],
+     "scores": [
+      0.9763377904891968,
+      0.9640634059906006,
+      0.9677927494049072,
+      0.9756259918212891
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    },
+    "weak": {
+     "token_errors": [
+      109750,
+      171724,
+      104766,
+      100870
+     ],
+     "scores": [
+      0.9601377248764038,
+      0.9067920446395874,
+      0.943191409111023,
+      0.9643706679344177
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    }
+   }
+  },
+  {
+   "cohort": "recent",
+   "image": "IMG_8773.jpg",
+   "object_id": "9b9027c7c73b0b5dc1972408d36ef0a3",
+   "guide": "paint",
+   "model": "beta",
+   "guide_errors": 181215,
+   "prompts": {
+    "mask": {
+     "token_errors": [
+      65246,
+      71927,
+      103261,
+      67968
+     ],
+     "scores": [
+      0.993134617805481,
+      0.9846243858337402,
+      0.982379674911499,
+      0.9898110628128052
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    },
+    "weak": {
+     "token_errors": [
+      95125,
+      2151996,
+      246798,
+      118704
+     ],
+     "scores": [
+      0.9888194799423218,
+      0.8230495452880859,
+      0.974746823310852,
+      0.989549994468689
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    }
+   }
+  },
+  {
+   "cohort": "recent",
+   "image": "IMG_8773.jpg",
+   "object_id": "9b9027c7c73b0b5dc1972408d36ef0a3",
+   "guide": "paint",
+   "model": "official",
+   "guide_errors": 181215,
+   "prompts": {
+    "mask": {
+     "token_errors": [
+      53133,
+      66031,
+      71253,
+      50021
+     ],
+     "scores": [
+      0.9814375638961792,
+      0.9586273431777954,
+      0.975360095500946,
+      0.9806795120239258
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    },
+    "weak": {
+     "token_errors": [
+      48753,
+      137501,
+      196042,
+      45886
+     ],
+     "scores": [
+      0.9660134315490723,
+      0.8515738248825073,
+      0.9576926231384277,
+      0.9691906571388245
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    }
+   }
+  },
+  {
+   "cohort": "recent",
+   "image": "IMG_8773.jpg",
+   "object_id": "9b9027c7c73b0b5dc1972408d36ef0a3",
+   "guide": "trace",
+   "model": "beta",
+   "guide_errors": 112661,
+   "prompts": {
+    "mask": {
+     "token_errors": [
+      48033,
+      51127,
+      112536,
+      58533
+     ],
+     "scores": [
+      0.9927910566329956,
+      0.9847967624664307,
+      0.9822730422019958,
+      0.9892973303794861
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    },
+    "weak": {
+     "token_errors": [
+      108747,
+      2179436,
+      277964,
+      134978
+     ],
+     "scores": [
+      0.9891035556793213,
+      0.8164552450180054,
+      0.9750779867172241,
+      0.9896900653839111
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    }
+   }
+  },
+  {
+   "cohort": "recent",
+   "image": "IMG_8773.jpg",
+   "object_id": "9b9027c7c73b0b5dc1972408d36ef0a3",
+   "guide": "trace",
+   "model": "official",
+   "guide_errors": 112661,
+   "prompts": {
+    "mask": {
+     "token_errors": [
+      42559,
+      62694,
+      76954,
+      39326
+     ],
+     "scores": [
+      0.9809212684631348,
+      0.9607875347137451,
+      0.9750977754592896,
+      0.9802881479263306
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    },
+    "weak": {
+     "token_errors": [
+      40958,
+      334907,
+      195698,
+      40012
+     ],
+     "scores": [
+      0.9667376279830933,
+      0.830905556678772,
+      0.9572619199752808,
+      0.9693601131439209
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    }
+   }
+  },
+  {
+   "cohort": "recent",
+   "image": "IMG_6794.jpg",
+   "object_id": "ff576210bac1ea2d9380c38e9fdc3dfa",
+   "guide": "paint",
+   "model": "beta",
+   "guide_errors": 14980,
+   "prompts": {
+    "mask": {
+     "token_errors": [
+      4051,
+      6055,
+      4515,
+      3944
+     ],
+     "scores": [
+      0.9951106309890747,
+      0.9873067140579224,
+      0.9807724952697754,
+      0.9924113750457764
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    },
+    "weak": {
+     "token_errors": [
+      4653,
+      17669,
+      5983,
+      4361
+     ],
+     "scores": [
+      0.9907488822937012,
+      0.9340846538543701,
+      0.9483941793441772,
+      0.9897556304931641
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    }
+   }
+  },
+  {
+   "cohort": "recent",
+   "image": "IMG_6794.jpg",
+   "object_id": "ff576210bac1ea2d9380c38e9fdc3dfa",
+   "guide": "paint",
+   "model": "official",
+   "guide_errors": 14980,
+   "prompts": {
+    "mask": {
+     "token_errors": [
+      3082,
+      24387,
+      2576,
+      3373
+     ],
+     "scores": [
+      0.985519289970398,
+      0.962020754814148,
+      0.9770252704620361,
+      0.9852863550186157
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    },
+    "weak": {
+     "token_errors": [
+      2850,
+      41715,
+      2339,
+      3278
+     ],
+     "scores": [
+      0.9669132232666016,
+      0.8729562759399414,
+      0.9502170085906982,
+      0.9723548889160156
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    }
+   }
+  },
+  {
+   "cohort": "recent",
+   "image": "IMG_6794.jpg",
+   "object_id": "ff576210bac1ea2d9380c38e9fdc3dfa",
+   "guide": "trace",
+   "model": "beta",
+   "guide_errors": 17043,
+   "prompts": {
+    "mask": {
+     "token_errors": [
+      5152,
+      6570,
+      7206,
+      4737
+     ],
+     "scores": [
+      0.9944722652435303,
+      0.9859702587127686,
+      0.9780916571617126,
+      0.99180006980896
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    },
+    "weak": {
+     "token_errors": [
+      5551,
+      259198,
+      6013,
+      5714
+     ],
+     "scores": [
+      0.9851782321929932,
+      0.40094783902168274,
+      0.9724482297897339,
+      0.9857874512672424
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    }
+   }
+  },
+  {
+   "cohort": "recent",
+   "image": "IMG_6794.jpg",
+   "object_id": "ff576210bac1ea2d9380c38e9fdc3dfa",
+   "guide": "trace",
+   "model": "official",
+   "guide_errors": 17043,
+   "prompts": {
+    "mask": {
+     "token_errors": [
+      4886,
+      26055,
+      5013,
+      4705
+     ],
+     "scores": [
+      0.9847646355628967,
+      0.965641975402832,
+      0.9748265743255615,
+      0.9838442802429199
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    },
+    "weak": {
+     "token_errors": [
+      4351,
+      28620,
+      4219,
+      4379
+     ],
+     "scores": [
+      0.9571155309677124,
+      0.7603625059127808,
+      0.9368032217025757,
+      0.9616744518280029
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    }
+   }
+  },
+  {
+   "cohort": "recent",
+   "image": "6V1A9238-2.jpg",
+   "object_id": "30455dd71f2a4e2876e8af5a91d7d6ec",
+   "guide": "paint",
+   "model": "beta",
+   "guide_errors": 111025,
+   "prompts": {
+    "mask": {
+     "token_errors": [
+      294135,
+      266328,
+      564399,
+      289631
+     ],
+     "scores": [
+      0.996861457824707,
+      0.9887744188308716,
+      0.981615424156189,
+      0.9963133931159973
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    },
+    "weak": {
+     "token_errors": [
+      278951,
+      237647,
+      765277,
+      289523
+     ],
+     "scores": [
+      0.9975935816764832,
+      0.995000422000885,
+      0.9176754355430603,
+      0.9968430995941162
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    }
+   }
+  },
+  {
+   "cohort": "recent",
+   "image": "6V1A9238-2.jpg",
+   "object_id": "30455dd71f2a4e2876e8af5a91d7d6ec",
+   "guide": "paint",
+   "model": "official",
+   "guide_errors": 111025,
+   "prompts": {
+    "mask": {
+     "token_errors": [
+      280851,
+      239524,
+      393227,
+      164171
+     ],
+     "scores": [
+      0.9880356788635254,
+      0.9572091102600098,
+      0.977737307548523,
+      0.9883706569671631
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    },
+    "weak": {
+     "token_errors": [
+      250194,
+      194968,
+      236658,
+      270667
+     ],
+     "scores": [
+      0.9205049276351929,
+      0.9102789163589478,
+      0.9174325466156006,
+      0.9257224202156067
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    }
+   }
+  },
+  {
+   "cohort": "recent",
+   "image": "6V1A9238-2.jpg",
+   "object_id": "30455dd71f2a4e2876e8af5a91d7d6ec",
+   "guide": "trace",
+   "model": "beta",
+   "guide_errors": 250071,
+   "prompts": {
+    "mask": {
+     "token_errors": [
+      248681,
+      188896,
+      400863,
+      213473
+     ],
+     "scores": [
+      0.9970544576644897,
+      0.9894761443138123,
+      0.9835854768753052,
+      0.9964185953140259
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    },
+    "weak": {
+     "token_errors": [
+      242732,
+      187605,
+      484787,
+      236002
+     ],
+     "scores": [
+      0.9978843331336975,
+      0.9954255223274231,
+      0.9117527604103088,
+      0.9972382187843323
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    }
+   }
+  },
+  {
+   "cohort": "recent",
+   "image": "6V1A9238-2.jpg",
+   "object_id": "30455dd71f2a4e2876e8af5a91d7d6ec",
+   "guide": "trace",
+   "model": "official",
+   "guide_errors": 250071,
+   "prompts": {
+    "mask": {
+     "token_errors": [
+      334701,
+      281246,
+      438944,
+      213783
+     ],
+     "scores": [
+      0.9883936643600464,
+      0.9625550508499146,
+      0.978778600692749,
+      0.9887833595275879
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    },
+    "weak": {
+     "token_errors": [
+      205010,
+      167763,
+      347910,
+      206566
+     ],
+     "scores": [
+      0.9309766292572021,
+      0.917986273765564,
+      0.9256314039230347,
+      0.9328422546386719
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    }
+   }
+  },
+  {
+   "cohort": "recent",
+   "image": "IMG_6203.JPG",
+   "object_id": "b1c1c6c9f67f74e56a915314e464729c",
+   "guide": "paint",
+   "model": "beta",
+   "guide_errors": 87853,
+   "prompts": {
+    "mask": {
+     "token_errors": [
+      56214,
+      66285,
+      136898,
+      56800
+     ],
+     "scores": [
+      0.9827227592468262,
+      0.9677073955535889,
+      0.9667218327522278,
+      0.977810263633728
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    },
+    "weak": {
+     "token_errors": [
+      63485,
+      89507,
+      185157,
+      68594
+     ],
+     "scores": [
+      0.9544326066970825,
+      0.8723542094230652,
+      0.924249529838562,
+      0.9553256034851074
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    }
+   }
+  },
+  {
+   "cohort": "recent",
+   "image": "IMG_6203.JPG",
+   "object_id": "b1c1c6c9f67f74e56a915314e464729c",
+   "guide": "paint",
+   "model": "official",
+   "guide_errors": 87853,
+   "prompts": {
+    "mask": {
+     "token_errors": [
+      44641,
+      59548,
+      67916,
+      44952
+     ],
+     "scores": [
+      0.9677222371101379,
+      0.9402555227279663,
+      0.9581525325775146,
+      0.9683675765991211
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    },
+    "weak": {
+     "token_errors": [
+      50110,
+      98437,
+      83925,
+      51410
+     ],
+     "scores": [
+      0.9311126470565796,
+      0.7827173471450806,
+      0.9194656610488892,
+      0.9422857761383057
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    }
+   }
+  },
+  {
+   "cohort": "recent",
+   "image": "IMG_6203.JPG",
+   "object_id": "b1c1c6c9f67f74e56a915314e464729c",
+   "guide": "trace",
+   "model": "beta",
+   "guide_errors": 53049,
+   "prompts": {
+    "mask": {
+     "token_errors": [
+      46912,
+      55879,
+      107483,
+      48346
+     ],
+     "scores": [
+      0.982698380947113,
+      0.9679214358329773,
+      0.9663811922073364,
+      0.9774913787841797
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    },
+    "weak": {
+     "token_errors": [
+      61729,
+      81697,
+      156742,
+      60212
+     ],
+     "scores": [
+      0.9520182609558105,
+      0.883294939994812,
+      0.9107958078384399,
+      0.9512689113616943
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    }
+   }
+  },
+  {
+   "cohort": "recent",
+   "image": "IMG_6203.JPG",
+   "object_id": "b1c1c6c9f67f74e56a915314e464729c",
+   "guide": "trace",
+   "model": "official",
+   "guide_errors": 53049,
+   "prompts": {
+    "mask": {
+     "token_errors": [
+      38511,
+      51875,
+      61102,
+      39151
+     ],
+     "scores": [
+      0.9667993783950806,
+      0.9424033164978027,
+      0.957741379737854,
+      0.967671275138855
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    },
+    "weak": {
+     "token_errors": [
+      45744,
+      91402,
+      73597,
+      46672
+     ],
+     "scores": [
+      0.9254580736160278,
+      0.7806410789489746,
+      0.9135770201683044,
+      0.9384682178497314
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    }
+   }
+  },
+  {
+   "cohort": "recent",
+   "image": "6V1A9015-2.jpg",
+   "object_id": "4b71b3ee600039bb1f29d20a07592710",
+   "guide": "paint",
+   "model": "beta",
+   "guide_errors": 176798,
+   "prompts": {
+    "mask": {
+     "token_errors": [
+      107742,
+      87081,
+      234865,
+      133459
+     ],
+     "scores": [
+      0.9988256692886353,
+      0.9970769882202148,
+      0.9887478351593018,
+      0.9979580640792847
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    },
+    "weak": {
+     "token_errors": [
+      58411,
+      47604,
+      122239,
+      72487
+     ],
+     "scores": [
+      0.9981898665428162,
+      0.9956823587417603,
+      0.9783449172973633,
+      0.9971307516098022
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    }
+   }
+  },
+  {
+   "cohort": "recent",
+   "image": "6V1A9015-2.jpg",
+   "object_id": "4b71b3ee600039bb1f29d20a07592710",
+   "guide": "paint",
+   "model": "official",
+   "guide_errors": 176798,
+   "prompts": {
+    "mask": {
+     "token_errors": [
+      152769,
+      101991,
+      238842,
+      137193
+     ],
+     "scores": [
+      0.9958721399307251,
+      0.9941666722297668,
+      0.9884008169174194,
+      0.9946414232254028
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    },
+    "weak": {
+     "token_errors": [
+      72546,
+      43325,
+      160709,
+      60912
+     ],
+     "scores": [
+      0.9923239350318909,
+      0.9884438514709473,
+      0.9763531684875488,
+      0.990617573261261
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    }
+   }
+  },
+  {
+   "cohort": "recent",
+   "image": "6V1A9015-2.jpg",
+   "object_id": "4b71b3ee600039bb1f29d20a07592710",
+   "guide": "trace",
+   "model": "beta",
+   "guide_errors": 102386,
+   "prompts": {
+    "mask": {
+     "token_errors": [
+      52288,
+      45198,
+      124738,
+      58842
+     ],
+     "scores": [
+      0.9990441799163818,
+      0.9974619150161743,
+      0.9878815412521362,
+      0.9982427358627319
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    },
+    "weak": {
+     "token_errors": [
+      44306,
+      37428,
+      79670,
+      50867
+     ],
+     "scores": [
+      0.9982713460922241,
+      0.995749831199646,
+      0.9776433706283569,
+      0.9974191188812256
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    }
+   }
+  },
+  {
+   "cohort": "recent",
+   "image": "6V1A9015-2.jpg",
+   "object_id": "4b71b3ee600039bb1f29d20a07592710",
+   "guide": "trace",
+   "model": "official",
+   "guide_errors": 102386,
+   "prompts": {
+    "mask": {
+     "token_errors": [
+      57579,
+      37647,
+      94841,
+      39428
+     ],
+     "scores": [
+      0.9965444803237915,
+      0.9947980046272278,
+      0.9882118701934814,
+      0.9954156875610352
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    },
+    "weak": {
+     "token_errors": [
+      49910,
+      88678,
+      89832,
+      39007
+     ],
+     "scores": [
+      0.9925550222396851,
+      0.9888373613357544,
+      0.9770540595054626,
+      0.9911512136459351
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    }
+   }
+  },
+  {
+   "cohort": "recent",
+   "image": "IMG_5364.JPG",
+   "object_id": "3b2bf19f54896d898a662eab19dfa4b3",
+   "guide": "paint",
+   "model": "beta",
+   "guide_errors": 118591,
+   "prompts": {
+    "mask": {
+     "token_errors": [
+      84653,
+      101316,
+      89797,
+      82495
+     ],
+     "scores": [
+      0.9916244745254517,
+      0.9846825003623962,
+      0.9767417907714844,
+      0.9873389005661011
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    },
+    "weak": {
+     "token_errors": [
+      95890,
+      109824,
+      118217,
+      92630
+     ],
+     "scores": [
+      0.9751796722412109,
+      0.935647189617157,
+      0.9364306926727295,
+      0.9764623641967773
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    }
+   }
+  },
+  {
+   "cohort": "recent",
+   "image": "IMG_5364.JPG",
+   "object_id": "3b2bf19f54896d898a662eab19dfa4b3",
+   "guide": "paint",
+   "model": "official",
+   "guide_errors": 118591,
+   "prompts": {
+    "mask": {
+     "token_errors": [
+      68998,
+      74143,
+      70432,
+      69708
+     ],
+     "scores": [
+      0.9803290367126465,
+      0.9750242233276367,
+      0.9747790098190308,
+      0.9798879623413086
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    },
+    "weak": {
+     "token_errors": [
+      70846,
+      102665,
+      64142,
+      71677
+     ],
+     "scores": [
+      0.959070086479187,
+      0.9070022702217102,
+      0.9499437808990479,
+      0.9661003351211548
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    }
+   }
+  },
+  {
+   "cohort": "recent",
+   "image": "IMG_5364.JPG",
+   "object_id": "3b2bf19f54896d898a662eab19dfa4b3",
+   "guide": "trace",
+   "model": "beta",
+   "guide_errors": 74107,
+   "prompts": {
+    "mask": {
+     "token_errors": [
+      79628,
+      93404,
+      90844,
+      79967
+     ],
+     "scores": [
+      0.9915410280227661,
+      0.9850502610206604,
+      0.977087676525116,
+      0.9872186779975891
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    },
+    "weak": {
+     "token_errors": [
+      96256,
+      114579,
+      124925,
+      94705
+     ],
+     "scores": [
+      0.9753581881523132,
+      0.9448995590209961,
+      0.9314196109771729,
+      0.9751858711242676
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    }
+   }
+  },
+  {
+   "cohort": "recent",
+   "image": "IMG_5364.JPG",
+   "object_id": "3b2bf19f54896d898a662eab19dfa4b3",
+   "guide": "trace",
+   "model": "official",
+   "guide_errors": 74107,
+   "prompts": {
+    "mask": {
+     "token_errors": [
+      67009,
+      70277,
+      71766,
+      68069
+     ],
+     "scores": [
+      0.9801143407821655,
+      0.9752558469772339,
+      0.9748128652572632,
+      0.9798882603645325
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    },
+    "weak": {
+     "token_errors": [
+      69378,
+      90532,
+      53369,
+      72000
+     ],
+     "scores": [
+      0.9592353701591492,
+      0.9122878313064575,
+      0.9506848454475403,
+      0.9666095972061157
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    }
+   }
+  },
+  {
+   "cohort": "historical",
+   "image": "IMG_8379_DxO.jpg",
+   "object_id": "be044d6a81a51fe0746226c5d9ce6680",
+   "guide": "paint",
+   "model": "beta",
+   "guide_errors": 2971,
+   "prompts": {
+    "mask": {
+     "token_errors": [
+      2600,
+      2893,
+      3332,
+      2698
+     ],
+     "scores": [
+      0.9890008568763733,
+      0.9741772413253784,
+      0.9749254584312439,
+      0.9851412773132324
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    },
+    "weak": {
+     "token_errors": [
+      3177,
+      4184,
+      3639,
+      3309
+     ],
+     "scores": [
+      0.9751774668693542,
+      0.9193964004516602,
+      0.9544996023178101,
+      0.976345419883728
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    }
+   }
+  },
+  {
+   "cohort": "historical",
+   "image": "IMG_8379_DxO.jpg",
+   "object_id": "be044d6a81a51fe0746226c5d9ce6680",
+   "guide": "paint",
+   "model": "official",
+   "guide_errors": 2971,
+   "prompts": {
+    "mask": {
+     "token_errors": [
+      2563,
+      2578,
+      3067,
+      2568
+     ],
+     "scores": [
+      0.974767804145813,
+      0.9632078409194946,
+      0.9665851593017578,
+      0.9752113819122314
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    },
+    "weak": {
+     "token_errors": [
+      2417,
+      2644,
+      2828,
+      2322
+     ],
+     "scores": [
+      0.9378846883773804,
+      0.8878730535507202,
+      0.92772376537323,
+      0.9459131956100464
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    }
+   }
+  },
+  {
+   "cohort": "historical",
+   "image": "IMG_8379_DxO.jpg",
+   "object_id": "be044d6a81a51fe0746226c5d9ce6680",
+   "guide": "trace",
+   "model": "beta",
+   "guide_errors": 2979,
+   "prompts": {
+    "mask": {
+     "token_errors": [
+      3027,
+      3055,
+      3614,
+      3123
+     ],
+     "scores": [
+      0.9883550405502319,
+      0.9736947417259216,
+      0.9734358787536621,
+      0.9846081733703613
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    },
+    "weak": {
+     "token_errors": [
+      3402,
+      4666,
+      4779,
+      3673
+     ],
+     "scores": [
+      0.9743187427520752,
+      0.9129694700241089,
+      0.9530156850814819,
+      0.9763695001602173
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    }
+   }
+  },
+  {
+   "cohort": "historical",
+   "image": "IMG_8379_DxO.jpg",
+   "object_id": "be044d6a81a51fe0746226c5d9ce6680",
+   "guide": "trace",
+   "model": "official",
+   "guide_errors": 2979,
+   "prompts": {
+    "mask": {
+     "token_errors": [
+      2960,
+      2962,
+      3699,
+      2931
+     ],
+     "scores": [
+      0.9740294814109802,
+      0.9625781774520874,
+      0.9652305841445923,
+      0.9744774699211121
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    },
+    "weak": {
+     "token_errors": [
+      2566,
+      2927,
+      3300,
+      2488
+     ],
+     "scores": [
+      0.9368444681167603,
+      0.8863554000854492,
+      0.9266490340232849,
+      0.9452923536300659
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    }
+   }
+  },
+  {
+   "cohort": "historical",
+   "image": "IMG_3986.JPG",
+   "object_id": "bbbdc2503eea303217e2123d17edceff",
+   "guide": "paint",
+   "model": "beta",
+   "guide_errors": 196821,
+   "prompts": {
+    "mask": {
+     "token_errors": [
+      171641,
+      216807,
+      173818,
+      174409
+     ],
+     "scores": [
+      0.9817208051681519,
+      0.958652138710022,
+      0.9595051407814026,
+      0.9761810302734375
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    },
+    "weak": {
+     "token_errors": [
+      165643,
+      1887928,
+      136322,
+      176677
+     ],
+     "scores": [
+      0.9530017375946045,
+      0.6867120862007141,
+      0.9273661971092224,
+      0.9623428583145142
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    }
+   }
+  },
+  {
+   "cohort": "historical",
+   "image": "IMG_3986.JPG",
+   "object_id": "bbbdc2503eea303217e2123d17edceff",
+   "guide": "paint",
+   "model": "official",
+   "guide_errors": 196821,
+   "prompts": {
+    "mask": {
+     "token_errors": [
+      160463,
+      174689,
+      157720,
+      164455
+     ],
+     "scores": [
+      0.9638715386390686,
+      0.929877519607544,
+      0.9508110880851746,
+      0.9633285403251648
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    },
+    "weak": {
+     "token_errors": [
+      174977,
+      184287,
+      169177,
+      196408
+     ],
+     "scores": [
+      0.9069768190383911,
+      0.7802401185035706,
+      0.8982796669006348,
+      0.925783634185791
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    }
+   }
+  },
+  {
+   "cohort": "historical",
+   "image": "IMG_3986.JPG",
+   "object_id": "bbbdc2503eea303217e2123d17edceff",
+   "guide": "trace",
+   "model": "beta",
+   "guide_errors": 160415,
+   "prompts": {
+    "mask": {
+     "token_errors": [
+      163990,
+      221165,
+      162250,
+      168376
+     ],
+     "scores": [
+      0.9813307523727417,
+      0.9612728357315063,
+      0.9606938362121582,
+      0.975816011428833
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    },
+    "weak": {
+     "token_errors": [
+      201945,
+      806975,
+      169057,
+      219684
+     ],
+     "scores": [
+      0.9490166902542114,
+      0.7553339600563049,
+      0.9217944741249084,
+      0.9576866626739502
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    }
+   }
+  },
+  {
+   "cohort": "historical",
+   "image": "IMG_3986.JPG",
+   "object_id": "bbbdc2503eea303217e2123d17edceff",
+   "guide": "trace",
+   "model": "official",
+   "guide_errors": 160415,
+   "prompts": {
+    "mask": {
+     "token_errors": [
+      150088,
+      174829,
+      145698,
+      155327
+     ],
+     "scores": [
+      0.9646103382110596,
+      0.9326432943344116,
+      0.9512689709663391,
+      0.9641157388687134
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    },
+    "weak": {
+     "token_errors": [
+      181149,
+      198033,
+      169820,
+      215564
+     ],
+     "scores": [
+      0.9065346121788025,
+      0.8169344663619995,
+      0.9019675850868225,
+      0.9243072271347046
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    }
+   }
+  },
+  {
+   "cohort": "historical",
+   "image": "IMG_8116.jpg",
+   "object_id": "21ff38d1dfe83504558aaea87b0881e4",
+   "guide": "paint",
+   "model": "beta",
+   "guide_errors": 4203870,
+   "prompts": {
+    "mask": {
+     "token_errors": [
+      4317469,
+      4032780,
+      4475471,
+      4263458
+     ],
+     "scores": [
+      0.9891288876533508,
+      0.9787576794624329,
+      0.9714299440383911,
+      0.986445426940918
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    },
+    "weak": {
+     "token_errors": [
+      4066677,
+      3575315,
+      4214644,
+      4143034
+     ],
+     "scores": [
+      0.9782949686050415,
+      0.5388708710670471,
+      0.9642226696014404,
+      0.970067024230957
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    }
+   }
+  },
+  {
+   "cohort": "historical",
+   "image": "IMG_8116.jpg",
+   "object_id": "21ff38d1dfe83504558aaea87b0881e4",
+   "guide": "paint",
+   "model": "official",
+   "guide_errors": 4203870,
+   "prompts": {
+    "mask": {
+     "token_errors": [
+      4475839,
+      4515383,
+      4470380,
+      4319322
+     ],
+     "scores": [
+      0.9741723537445068,
+      0.9677902460098267,
+      0.9618411064147949,
+      0.9747709035873413
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    },
+    "weak": {
+     "token_errors": [
+      4280800,
+      3818034,
+      4228413,
+      4067695
+     ],
+     "scores": [
+      0.9302268028259277,
+      0.7933989763259888,
+      0.925085186958313,
+      0.933321475982666
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    }
+   }
+  },
+  {
+   "cohort": "historical",
+   "image": "IMG_8116.jpg",
+   "object_id": "21ff38d1dfe83504558aaea87b0881e4",
+   "guide": "trace",
+   "model": "beta",
+   "guide_errors": 3843933,
+   "prompts": {
+    "mask": {
+     "token_errors": [
+      4218870,
+      3831531,
+      4358443,
+      4159115
+     ],
+     "scores": [
+      0.9870543479919434,
+      0.9768692255020142,
+      0.9688490629196167,
+      0.9838151931762695
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    },
+    "weak": {
+     "token_errors": [
+      4119205,
+      3754317,
+      4345098,
+      4251945
+     ],
+     "scores": [
+      0.9775022268295288,
+      0.7654495239257812,
+      0.9604573249816895,
+      0.9776248335838318
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    }
+   }
+  },
+  {
+   "cohort": "historical",
+   "image": "IMG_8116.jpg",
+   "object_id": "21ff38d1dfe83504558aaea87b0881e4",
+   "guide": "trace",
+   "model": "official",
+   "guide_errors": 3843933,
+   "prompts": {
+    "mask": {
+     "token_errors": [
+      4376161,
+      4258680,
+      4347999,
+      4200843
+     ],
+     "scores": [
+      0.9738867878913879,
+      0.9686399698257446,
+      0.9618844985961914,
+      0.9744788408279419
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    },
+    "weak": {
+     "token_errors": [
+      4359279,
+      4136708,
+      4324516,
+      4253700
+     ],
+     "scores": [
+      0.9372727870941162,
+      0.9068349599838257,
+      0.925228476524353,
+      0.9494359493255615
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    }
+   }
+  },
+  {
+   "cohort": "historical",
+   "image": "7Y6A7618.jpg",
+   "object_id": "564fd81923abfea37b3fe340453e65bd",
+   "guide": "paint",
+   "model": "beta",
+   "guide_errors": 167310,
+   "prompts": {
+    "mask": {
+     "token_errors": [
+      74643,
+      87168,
+      90136,
+      70332
+     ],
+     "scores": [
+      0.9941468238830566,
+      0.9843597412109375,
+      0.9855201244354248,
+      0.9917285442352295
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    },
+    "weak": {
+     "token_errors": [
+      92136,
+      179469,
+      107001,
+      84136
+     ],
+     "scores": [
+      0.9841281771659851,
+      0.9318296313285828,
+      0.9685631990432739,
+      0.9864727854728699
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    }
+   }
+  },
+  {
+   "cohort": "historical",
+   "image": "7Y6A7618.jpg",
+   "object_id": "564fd81923abfea37b3fe340453e65bd",
+   "guide": "paint",
+   "model": "official",
+   "guide_errors": 167310,
+   "prompts": {
+    "mask": {
+     "token_errors": [
+      81924,
+      75448,
+      89895,
+      74406
+     ],
+     "scores": [
+      0.9829058647155762,
+      0.9743061065673828,
+      0.9795429110527039,
+      0.9834825992584229
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    },
+    "weak": {
+     "token_errors": [
+      75810,
+      141392,
+      77709,
+      71297
+     ],
+     "scores": [
+      0.9596216678619385,
+      0.919861912727356,
+      0.9505362510681152,
+      0.9686965942382812
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    }
+   }
+  },
+  {
+   "cohort": "historical",
+   "image": "7Y6A7618.jpg",
+   "object_id": "564fd81923abfea37b3fe340453e65bd",
+   "guide": "trace",
+   "model": "beta",
+   "guide_errors": 99689,
+   "prompts": {
+    "mask": {
+     "token_errors": [
+      67773,
+      76532,
+      85130,
+      67221
+     ],
+     "scores": [
+      0.9942084550857544,
+      0.9839379787445068,
+      0.9851117134094238,
+      0.9916889667510986
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    },
+    "weak": {
+     "token_errors": [
+      79023,
+      108769,
+      122682,
+      79321
+     ],
+     "scores": [
+      0.9847899079322815,
+      0.9345217347145081,
+      0.9699605703353882,
+      0.9865067005157471
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    }
+   }
+  },
+  {
+   "cohort": "historical",
+   "image": "7Y6A7618.jpg",
+   "object_id": "564fd81923abfea37b3fe340453e65bd",
+   "guide": "trace",
+   "model": "official",
+   "guide_errors": 99689,
+   "prompts": {
+    "mask": {
+     "token_errors": [
+      76041,
+      77165,
+      84874,
+      72360
+     ],
+     "scores": [
+      0.9829908609390259,
+      0.9729636311531067,
+      0.979759693145752,
+      0.9831768274307251
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    },
+    "weak": {
+     "token_errors": [
+      72491,
+      95886,
+      83367,
+      74262
+     ],
+     "scores": [
+      0.960273027420044,
+      0.9148683547973633,
+      0.9531525373458862,
+      0.9684627652168274
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    }
+   }
+  },
+  {
+   "cohort": "historical",
+   "image": "IMG_3951.JPG",
+   "object_id": "9c78eae2142d3195be0b4ba5b02b059a",
+   "guide": "paint",
+   "model": "beta",
+   "guide_errors": 55660,
+   "prompts": {
+    "mask": {
+     "token_errors": [
+      49924,
+      66107,
+      54325,
+      52059
+     ],
+     "scores": [
+      0.981065571308136,
+      0.9533118009567261,
+      0.9531408548355103,
+      0.9754754304885864
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    },
+    "weak": {
+     "token_errors": [
+      54185,
+      398416,
+      56865,
+      58722
+     ],
+     "scores": [
+      0.9176449775695801,
+      0.71798175573349,
+      0.9012842774391174,
+      0.9257748126983643
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    }
+   }
+  },
+  {
+   "cohort": "historical",
+   "image": "IMG_3951.JPG",
+   "object_id": "9c78eae2142d3195be0b4ba5b02b059a",
+   "guide": "paint",
+   "model": "official",
+   "guide_errors": 55660,
+   "prompts": {
+    "mask": {
+     "token_errors": [
+      46932,
+      48622,
+      48351,
+      46990
+     ],
+     "scores": [
+      0.9603234529495239,
+      0.9413474798202515,
+      0.9442400336265564,
+      0.9610495567321777
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    },
+    "weak": {
+     "token_errors": [
+      44488,
+      45075,
+      49695,
+      45104
+     ],
+     "scores": [
+      0.8924049735069275,
+      0.8400924205780029,
+      0.8849785327911377,
+      0.9156428575515747
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    }
+   }
+  },
+  {
+   "cohort": "historical",
+   "image": "IMG_3951.JPG",
+   "object_id": "9c78eae2142d3195be0b4ba5b02b059a",
+   "guide": "trace",
+   "model": "beta",
+   "guide_errors": 49760,
+   "prompts": {
+    "mask": {
+     "token_errors": [
+      47389,
+      60583,
+      52510,
+      47838
+     ],
+     "scores": [
+      0.9801468849182129,
+      0.9528220891952515,
+      0.9532634019851685,
+      0.9749085903167725
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    },
+    "weak": {
+     "token_errors": [
+      53480,
+      607862,
+      59220,
+      58301
+     ],
+     "scores": [
+      0.9101870656013489,
+      0.6092137098312378,
+      0.9070120453834534,
+      0.9202494621276855
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    }
+   }
+  },
+  {
+   "cohort": "historical",
+   "image": "IMG_3951.JPG",
+   "object_id": "9c78eae2142d3195be0b4ba5b02b059a",
+   "guide": "trace",
+   "model": "official",
+   "guide_errors": 49760,
+   "prompts": {
+    "mask": {
+     "token_errors": [
+      46649,
+      48043,
+      47629,
+      46137
+     ],
+     "scores": [
+      0.9587492942810059,
+      0.9379866123199463,
+      0.9412499666213989,
+      0.9598388075828552
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    },
+    "weak": {
+     "token_errors": [
+      48210,
+      60375,
+      49975,
+      48812
+     ],
+     "scores": [
+      0.8851380348205566,
+      0.7954861521720886,
+      0.8828665018081665,
+      0.9124343395233154
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    }
+   }
+  },
+  {
+   "cohort": "historical",
+   "image": "IMG_8022.jpg",
+   "object_id": "92e6940b2bf0391bae67cc2c1aa75e01",
+   "guide": "paint",
+   "model": "beta",
+   "guide_errors": 401302,
+   "prompts": {
+    "mask": {
+     "token_errors": [
+      321567,
+      265351,
+      444948,
+      321623
+     ],
+     "scores": [
+      0.9977985620498657,
+      0.9949826002120972,
+      0.9914485216140747,
+      0.9961416125297546
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    },
+    "weak": {
+     "token_errors": [
+      245951,
+      260361,
+      388428,
+      257619
+     ],
+     "scores": [
+      0.99394690990448,
+      0.9831759929656982,
+      0.9807783365249634,
+      0.9914330244064331
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    }
+   }
+  },
+  {
+   "cohort": "historical",
+   "image": "IMG_8022.jpg",
+   "object_id": "92e6940b2bf0391bae67cc2c1aa75e01",
+   "guide": "paint",
+   "model": "official",
+   "guide_errors": 401302,
+   "prompts": {
+    "mask": {
+     "token_errors": [
+      415485,
+      375401,
+      699085,
+      385422
+     ],
+     "scores": [
+      0.9919091463088989,
+      0.9890038371086121,
+      0.9854191541671753,
+      0.9905573129653931
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    },
+    "weak": {
+     "token_errors": [
+      370139,
+      316620,
+      427143,
+      342346
+     ],
+     "scores": [
+      0.9710581302642822,
+      0.9403388500213623,
+      0.958953320980072,
+      0.973861813545227
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    }
+   }
+  },
+  {
+   "cohort": "historical",
+   "image": "IMG_8022.jpg",
+   "object_id": "92e6940b2bf0391bae67cc2c1aa75e01",
+   "guide": "trace",
+   "model": "beta",
+   "guide_errors": 397135,
+   "prompts": {
+    "mask": {
+     "token_errors": [
+      317879,
+      286312,
+      457002,
+      315145
+     ],
+     "scores": [
+      0.9977399706840515,
+      0.9948508739471436,
+      0.9910614490509033,
+      0.9960211515426636
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    },
+    "weak": {
+     "token_errors": [
+      261345,
+      270348,
+      397954,
+      259848
+     ],
+     "scores": [
+      0.9941042065620422,
+      0.984880268573761,
+      0.9800682067871094,
+      0.9915592670440674
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    }
+   }
+  },
+  {
+   "cohort": "historical",
+   "image": "IMG_8022.jpg",
+   "object_id": "92e6940b2bf0391bae67cc2c1aa75e01",
+   "guide": "trace",
+   "model": "official",
+   "guide_errors": 397135,
+   "prompts": {
+    "mask": {
+     "token_errors": [
+      411001,
+      368251,
+      705062,
+      381662
+     ],
+     "scores": [
+      0.9918235540390015,
+      0.9886780381202698,
+      0.9852514266967773,
+      0.9904842376708984
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    },
+    "weak": {
+     "token_errors": [
+      366757,
+      288649,
+      427526,
+      338021
+     ],
+     "scores": [
+      0.975664496421814,
+      0.9487091302871704,
+      0.9611996412277222,
+      0.9766455888748169
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    }
+   }
+  },
+  {
+   "cohort": "historical",
+   "image": "IMG_8109.jpg",
+   "object_id": "a871939740eabf5d63167890f9e8aca9",
+   "guide": "paint",
+   "model": "beta",
+   "guide_errors": 525790,
+   "prompts": {
+    "mask": {
+     "token_errors": [
+      569491,
+      639619,
+      510782,
+      568165
+     ],
+     "scores": [
+      0.9925824403762817,
+      0.9865564107894897,
+      0.9807330965995789,
+      0.9885750412940979
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    },
+    "weak": {
+     "token_errors": [
+      649615,
+      692832,
+      593213,
+      641492
+     ],
+     "scores": [
+      0.9890222549438477,
+      0.9743980169296265,
+      0.9692853689193726,
+      0.9853862524032593
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    }
+   }
+  },
+  {
+   "cohort": "historical",
+   "image": "IMG_8109.jpg",
+   "object_id": "a871939740eabf5d63167890f9e8aca9",
+   "guide": "paint",
+   "model": "official",
+   "guide_errors": 525790,
+   "prompts": {
+    "mask": {
+     "token_errors": [
+      531645,
+      588897,
+      488912,
+      533090
+     ],
+     "scores": [
+      0.9793535470962524,
+      0.974977970123291,
+      0.9702390432357788,
+      0.9784774780273438
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    },
+    "weak": {
+     "token_errors": [
+      596884,
+      630503,
+      566152,
+      597548
+     ],
+     "scores": [
+      0.9588663578033447,
+      0.9347665309906006,
+      0.9459214806556702,
+      0.9566071033477783
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    }
+   }
+  },
+  {
+   "cohort": "historical",
+   "image": "IMG_8109.jpg",
+   "object_id": "a871939740eabf5d63167890f9e8aca9",
+   "guide": "trace",
+   "model": "beta",
+   "guide_errors": 617805,
+   "prompts": {
+    "mask": {
+     "token_errors": [
+      619196,
+      659110,
+      544341,
+      613321
+     ],
+     "scores": [
+      0.9945056438446045,
+      0.9895223379135132,
+      0.9852076768875122,
+      0.9913215637207031
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    },
+    "weak": {
+     "token_errors": [
+      659869,
+      701544,
+      599549,
+      650453
+     ],
+     "scores": [
+      0.9895175695419312,
+      0.9767283797264099,
+      0.9762153625488281,
+      0.9860208034515381
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    }
+   }
+  },
+  {
+   "cohort": "historical",
+   "image": "IMG_8109.jpg",
+   "object_id": "a871939740eabf5d63167890f9e8aca9",
+   "guide": "trace",
+   "model": "official",
+   "guide_errors": 617805,
+   "prompts": {
+    "mask": {
+     "token_errors": [
+      588930,
+      624894,
+      538848,
+      592545
+     ],
+     "scores": [
+      0.982936441898346,
+      0.9788198471069336,
+      0.9759958982467651,
+      0.9811650514602661
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    },
+    "weak": {
+     "token_errors": [
+      616771,
+      651613,
+      579959,
+      618857
+     ],
+     "scores": [
+      0.9659531116485596,
+      0.9279992580413818,
+      0.9563212990760803,
+      0.9656864404678345
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    }
+   }
+  },
+  {
+   "cohort": "historical",
+   "image": "IMG_8429_DxO.jpg",
+   "object_id": "820a8f3860b5887f2da09f8974617e9b",
+   "guide": "paint",
+   "model": "beta",
+   "guide_errors": 50461,
+   "prompts": {
+    "mask": {
+     "token_errors": [
+      47379,
+      45354,
+      50850,
+      47493
+     ],
+     "scores": [
+      0.9949506521224976,
+      0.9897144436836243,
+      0.9847262501716614,
+      0.9915437698364258
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    },
+    "weak": {
+     "token_errors": [
+      45997,
+      35673,
+      52866,
+      47679
+     ],
+     "scores": [
+      0.9880566596984863,
+      0.9707176685333252,
+      0.9647823572158813,
+      0.9839745759963989
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    }
+   }
+  },
+  {
+   "cohort": "historical",
+   "image": "IMG_8429_DxO.jpg",
+   "object_id": "820a8f3860b5887f2da09f8974617e9b",
+   "guide": "paint",
+   "model": "official",
+   "guide_errors": 50461,
+   "prompts": {
+    "mask": {
+     "token_errors": [
+      48268,
+      51546,
+      50502,
+      46784
+     ],
+     "scores": [
+      0.9877272844314575,
+      0.9823161363601685,
+      0.9826764464378357,
+      0.9873147010803223
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    },
+    "weak": {
+     "token_errors": [
+      47659,
+      44792,
+      51635,
+      46411
+     ],
+     "scores": [
+      0.9713137149810791,
+      0.9478057622909546,
+      0.9615699052810669,
+      0.975069522857666
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    }
+   }
+  },
+  {
+   "cohort": "historical",
+   "image": "IMG_8429_DxO.jpg",
+   "object_id": "820a8f3860b5887f2da09f8974617e9b",
+   "guide": "trace",
+   "model": "beta",
+   "guide_errors": 46693,
+   "prompts": {
+    "mask": {
+     "token_errors": [
+      46976,
+      43765,
+      51050,
+      47258
+     ],
+     "scores": [
+      0.994870126247406,
+      0.9895269870758057,
+      0.9843024015426636,
+      0.9913970232009888
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    },
+    "weak": {
+     "token_errors": [
+      38697,
+      33776,
+      54027,
+      45839
+     ],
+     "scores": [
+      0.987362265586853,
+      0.9707776308059692,
+      0.9600807428359985,
+      0.9831646680831909
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    }
+   }
+  },
+  {
+   "cohort": "historical",
+   "image": "IMG_8429_DxO.jpg",
+   "object_id": "820a8f3860b5887f2da09f8974617e9b",
+   "guide": "trace",
+   "model": "official",
+   "guide_errors": 46693,
+   "prompts": {
+    "mask": {
+     "token_errors": [
+      48033,
+      47267,
+      50954,
+      46774
+     ],
+     "scores": [
+      0.9875805377960205,
+      0.9819735288619995,
+      0.9824200868606567,
+      0.9872085452079773
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    },
+    "weak": {
+     "token_errors": [
+      41938,
+      36482,
+      50965,
+      42101
+     ],
+     "scores": [
+      0.9693578481674194,
+      0.9439595341682434,
+      0.959744930267334,
+      0.973408579826355
+     ],
+     "choices": {
+      "single": 0,
+      "dynamic": 0,
+      "first": 1,
+      "best": 3
+     }
+    }
+   }
+  }
+ ],
+ "summary": {
+  "beta/mask/single": {
+   "gestures": 32,
+   "pooled_reduction": 0.012764899114220556,
+   "median_reduction": 0.12640364145138475,
+   "regressions": 9,
+   "at_least_50_percent": 5
+  },
+  "beta/mask/dynamic": {
+   "gestures": 32,
+   "pooled_reduction": 0.012764899114220556,
+   "median_reduction": 0.12640364145138475,
+   "regressions": 9,
+   "at_least_50_percent": 5
+  },
+  "beta/mask/first": {
+   "gestures": 32,
+   "pooled_reduction": 0.054430424167524416,
+   "median_reduction": 0.12343779980173727,
+   "regressions": 11,
+   "at_least_50_percent": 6
+  },
+  "beta/mask/best": {
+   "gestures": 32,
+   "pooled_reduction": 0.020845794582919637,
+   "median_reduction": 0.13011019976946267,
+   "regressions": 8,
+   "at_least_50_percent": 4
+  },
+  "beta/weak/single": {
+   "gestures": 32,
+   "pooled_reduction": 0.021738411930894617,
+   "median_reduction": 0.06160287546606566,
+   "regressions": 11,
+   "at_least_50_percent": 4
+  },
+  "beta/weak/dynamic": {
+   "gestures": 32,
+   "pooled_reduction": 0.021738411930894617,
+   "median_reduction": 0.06160287546606566,
+   "regressions": 11,
+   "at_least_50_percent": 4
+  },
+  "beta/weak/first": {
+   "gestures": 32,
+   "pooled_reduction": -0.5322370286095244,
+   "median_reduction": -0.15752438817995865,
+   "regressions": 20,
+   "at_least_50_percent": 2
+  },
+  "beta/weak/best": {
+   "gestures": 32,
+   "pooled_reduction": -0.0047197240407130855,
+   "median_reduction": 0.028939511226473105,
+   "regressions": 14,
+   "at_least_50_percent": 4
+  },
+  "official/mask/single": {
+   "gestures": 32,
+   "pooled_reduction": -0.021376183571742764,
+   "median_reduction": 0.1366198350553463,
+   "regressions": 8,
+   "at_least_50_percent": 6
+  },
+  "official/mask/dynamic": {
+   "gestures": 32,
+   "pooled_reduction": -0.021376183571742764,
+   "median_reduction": 0.1366198350553463,
+   "regressions": 8,
+   "at_least_50_percent": 6
+  },
+  "official/mask/first": {
+   "gestures": 32,
+   "pooled_reduction": -0.021230161736453982,
+   "median_reduction": 0.05021972207083421,
+   "regressions": 12,
+   "at_least_50_percent": 5
+  },
+  "official/mask/best": {
+   "gestures": 32,
+   "pooled_reduction": 0.0341089735834724,
+   "median_reduction": 0.16010549624842385,
+   "regressions": 5,
+   "at_least_50_percent": 8
+  },
+  "official/weak/single": {
+   "gestures": 32,
+   "pooled_reduction": 0.014367135477881186,
+   "median_reduction": 0.17628900744575238,
+   "regressions": 5,
+   "at_least_50_percent": 8
+  },
+  "official/weak/dynamic": {
+   "gestures": 32,
+   "pooled_reduction": 0.014367135477881186,
+   "median_reduction": 0.17628900744575238,
+   "regressions": 5,
+   "at_least_50_percent": 8
+  },
+  "official/weak/first": {
+   "gestures": 32,
+   "pooled_reduction": 0.014448232550920601,
+   "median_reduction": 0.050915435653960894,
+   "regressions": 13,
+   "at_least_50_percent": 3
+  },
+  "official/weak/best": {
+   "gestures": 32,
+   "pooled_reduction": 0.04220878908566858,
+   "median_reduction": 0.1818110238079378,
+   "regressions": 5,
+   "at_least_50_percent": 9
+  }
+ },
+ "seconds": 132.41774319997057
+}

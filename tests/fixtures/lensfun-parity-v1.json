@@ -1,0 +1,727 @@
+{
+ "schema": 1,
+ "attribution": "Lensfun contributors, https://lensfun.github.io. Creative Commons Attribution-ShareAlike 3.0, https://creativecommons.org/licenses/by-sa/3.0/. Extract of the database at commit 698cc51ba21a6a5e8c1bee8179b7ce4a5c900364.",
+ "searches": [
+  {
+   "camera_make": "Canon",
+   "camera_model": "EOS R6 Mark III",
+   "lens_make": "Sigma",
+   "lens_model": "70-200mm F2.8 DG OS HSM | Sports 018",
+   "found": true,
+   "camera": "Canon EOS R6 Mark III",
+   "lens": "70-200mm F2.8 DG OS HSM | Sports 018",
+   "sets": 1,
+   "captures": [
+    {
+     "focal": 70,
+     "aperture": 2.8,
+     "distance": 3,
+     "image": [
+      6960,
+      4640
+     ],
+     "centre": [
+      3479.5,
+      2319.5
+     ],
+     "corrected": true,
+     "kinds": [
+      "distortion",
+      "tca",
+      "vignetting"
+     ],
+     "asked": [
+      0.0,
+      418.2439479538228,
+      1463.8538178383797,
+      2509.4636877229364,
+      3555.0735576074935,
+      4182.439479538228
+     ],
+     "green": [
+      0.0,
+      418.5281182285628,
+      1462.8660462367736,
+      2496.2625441332084,
+      3513.6004843614983,
+      4116.377453897286
+     ],
+     "red": [
+      0.0,
+      418.6257189857337,
+      1463.2071865987562,
+      2496.8446725585004,
+      3514.4198559944516,
+      4117.337393119535
+     ],
+     "blue": [
+      0.0,
+      418.5118374847637,
+      1462.8091407475752,
+      2496.1654395202418,
+      3513.463805302657,
+      4116.21732681433
+     ],
+     "light": [
+      1.0,
+      0.9957101982426452,
+      0.9438115524324177,
+      0.8168359790521809,
+      0.5960590227327759,
+      0.4214149342053666
+     ]
+    },
+    {
+     "focal": 111,
+     "aperture": 4,
+     "distance": 0,
+     "image": [
+      4640,
+      6960
+     ],
+     "centre": [
+      2319.5,
+      3479.5
+     ],
+     "corrected": true,
+     "kinds": [
+      "distortion",
+      "tca",
+      "vignetting"
+     ],
+     "asked": [
+      0.0,
+      418.2439479538228,
+      1463.8538178383797,
+      2509.4636877229364,
+      3555.0735576074935,
+      4182.439479538228
+     ],
+     "green": [
+      0.0,
+      417.9899532533047,
+      1463.654245039278,
+      2516.746065046333,
+      3584.0996372994964,
+      4233.663481506662
+     ],
+     "red": [
+      0.0,
+      418.0586841986991,
+      1463.8949167090375,
+      2517.1598987641582,
+      3584.688978154563,
+      4234.359631477017
+     ],
+     "blue": [
+      0.0,
+      417.93406924851826,
+      1463.4585588506536,
+      2516.4095836355946,
+      3583.620453913085,
+      4233.0974533798535
+     ],
+     "light": [
+      1.0,
+      1.0010261489575238,
+      1.0050151172624364,
+      0.9672718090011523,
+      0.7843880024657199,
+      0.5374610535693476
+     ]
+    },
+    {
+     "focal": 200,
+     "aperture": 8,
+     "distance": 25,
+     "image": [
+      1740,
+      1160
+     ],
+     "centre": [
+      869.5,
+      579.5
+     ],
+     "corrected": true,
+     "kinds": [
+      "distortion",
+      "tca",
+      "vignetting"
+     ],
+     "asked": [
+      0.0,
+      104.5609869884557,
+      365.9634544595949,
+      627.3659219307341,
+      888.7683894018734,
+      1045.609869884557
+     ],
+     "green": [
+      0.0,
+      104.54953841607312,
+      366.44774826651366,
+      631.2412605198498,
+      902.704962484195,
+      1070.8362760152238
+     ],
+     "red": [
+      0.0,
+      104.54049488100013,
+      366.4160505362886,
+      631.1866581508149,
+      902.6268785049401,
+      1070.7436486773486
+     ],
+     "blue": [
+      0.0,
+      104.54625556056685,
+      366.4362418072181,
+      631.2214395442694,
+      902.676617548373,
+      1070.8026517561568
+     ],
+     "light": [
+      1.0,
+      0.9995369394152134,
+      0.994374543933181,
+      0.9822018671301447,
+      0.9515027532969755,
+      0.9076651094379511
+     ]
+    }
+   ]
+  },
+  {
+   "camera_make": "Canon",
+   "camera_model": "Canon EOS 60D",
+   "lens_make": "",
+   "lens_model": "Sigma 70-200mm f/2.8 DG OS HSM | Sports 018",
+   "found": true,
+   "camera": "Canon EOS 60D",
+   "lens": "70-200mm F2.8 DG OS HSM | Sports 018",
+   "sets": 1,
+   "captures": [
+    {
+     "focal": 85,
+     "aperture": 5.6,
+     "distance": 0,
+     "image": [
+      5184,
+      3456
+     ],
+     "centre": [
+      2591.5,
+      1727.5
+     ],
+     "corrected": true,
+     "kinds": [
+      "distortion",
+      "tca",
+      "vignetting"
+     ],
+     "asked": [
+      0.0,
+      311.51963020008867,
+      1090.3187057003101,
+      1869.117781200532,
+      2647.9168567007537,
+      3115.1963020008866
+     ],
+     "green": [
+      0.0,
+      311.49630508117224,
+      1089.8801434245418,
+      1867.5298967279753,
+      2644.431096303132,
+      3110.323556334671
+     ],
+     "red": [
+      0.0,
+      311.56811544576937,
+      1090.1313974175741,
+      1867.9604251181759,
+      2645.040726523715,
+      3111.040590421278
+     ],
+     "blue": [
+      0.0,
+      311.4727519733554,
+      1089.797734535233,
+      1867.3886875634,
+      2644.2311434635335,
+      3110.0883760616707
+     ],
+     "light": [
+      1.0,
+      0.999327762396185,
+      0.9929737343526652,
+      0.9855442075763183,
+      0.9832164393406262,
+      0.9821730984252671
+     ]
+    }
+   ]
+  },
+  {
+   "camera_make": "Canon",
+   "camera_model": "EOS 60D",
+   "lens_make": "Canon",
+   "lens_model": "EF50mm f/1.8 STM",
+   "found": true,
+   "camera": "Canon EOS 60D",
+   "lens": "Canon EF 50mm f/1.8 STM",
+   "sets": 2,
+   "captures": [
+    {
+     "focal": 50,
+     "aperture": 2.2,
+     "distance": 2,
+     "image": [
+      5184,
+      3456
+     ],
+     "centre": [
+      2591.5,
+      1727.5
+     ],
+     "corrected": true,
+     "kinds": [
+      "distortion",
+      "tca",
+      "vignetting"
+     ],
+     "asked": [
+      0.0,
+      311.51963020008867,
+      1090.3187057003101,
+      1869.117781200532,
+      2647.9168567007537,
+      3115.1963020008866
+     ],
+     "green": [
+      0.0,
+      312.50458603786177,
+      1098.9889588344129,
+      1885.844824702239,
+      2666.3802597718927,
+      3129.8398405355483
+     ],
+     "red": [
+      0.0,
+      312.51736747543066,
+      1099.0339074828291,
+      1885.9219557555691,
+      2666.489314724517,
+      3129.967850985026
+     ],
+     "blue": [
+      0.0,
+      312.5012422387912,
+      1098.9771996525533,
+      1885.8246461626147,
+      2666.351729503113,
+      3129.8063512492545
+     ],
+     "light": [
+      1.0,
+      0.9981118844820736,
+      0.9787517443057966,
+      0.9463423841539651,
+      0.8980638770996573,
+      0.8412944581080919
+     ]
+    },
+    {
+     "focal": 50,
+     "aperture": 8,
+     "distance": 0,
+     "image": [
+      5184,
+      3456
+     ],
+     "centre": [
+      2591.5,
+      1727.5
+     ],
+     "corrected": true,
+     "kinds": [
+      "distortion",
+      "tca",
+      "vignetting"
+     ],
+     "asked": [
+      0.0,
+      311.51963020008867,
+      1090.3187057003101,
+      1869.117781200532,
+      2647.9168567007537,
+      3115.1963020008866
+     ],
+     "green": [
+      0.0,
+      312.50458603786177,
+      1098.9889588344129,
+      1885.844824702239,
+      2666.3802597718927,
+      3129.8398405355483
+     ],
+     "red": [
+      0.0,
+      312.51736747543066,
+      1099.0339074828291,
+      1885.9219557555691,
+      2666.489314724517,
+      3129.967850985026
+     ],
+     "blue": [
+      0.0,
+      312.5012422387912,
+      1098.9771996525533,
+      1885.8246461626147,
+      2666.351729503113,
+      3129.8063512492545
+     ],
+     "light": [
+      1.0,
+      0.9990280521011236,
+      0.9879646306644557,
+      0.9643718771059565,
+      0.9277134669761578,
+      0.8987520679281611
+     ]
+    }
+   ]
+  },
+  {
+   "camera_make": "Canon",
+   "camera_model": "EOS 60D",
+   "lens_make": "",
+   "lens_model": "EF-S24mm f/2.8 STM",
+   "found": true,
+   "camera": "Canon EOS 60D",
+   "lens": "Canon EF-S 24mm f/2.8 STM",
+   "sets": 1,
+   "captures": [
+    {
+     "focal": 24,
+     "aperture": 4,
+     "distance": 1.5,
+     "image": [
+      5184,
+      3456
+     ],
+     "centre": [
+      2591.5,
+      1727.5
+     ],
+     "corrected": true,
+     "kinds": [
+      "distortion",
+      "tca",
+      "vignetting"
+     ],
+     "asked": [
+      0.0,
+      311.51963020008867,
+      1090.3187057003101,
+      1869.117781200532,
+      2647.9168567007537,
+      3115.1963020008866
+     ],
+     "green": [
+      0.0,
+      311.43051584589836,
+      1086.4979277644002,
+      1849.8690806954232,
+      2593.1895039336246,
+      3026.0819478105686
+     ],
+     "red": [
+      0.0,
+      311.49171194226204,
+      1086.7114246072058,
+      1850.2325799697799,
+      2593.6990656711473,
+      3026.676572913313
+     ],
+     "blue": [
+      0.0,
+      311.4354364480487,
+      1086.5150944316588,
+      1849.8983086268981,
+      2593.2304763277866,
+      3026.1297599053437
+     ],
+     "light": [
+      1.0,
+      0.9973760134000217,
+      0.9651381303350975,
+      0.8826446377480859,
+      0.7282023445424459,
+      0.5948059571811657
+     ]
+    }
+   ]
+  },
+  {
+   "camera_make": "Canon",
+   "camera_model": "PowerShot G12",
+   "lens_make": "",
+   "lens_model": "fixed lens",
+   "found": true,
+   "camera": "Canon PowerShot G12",
+   "lens": "Canon PowerShot G12 & compatibles (Standard)",
+   "sets": 1,
+   "captures": [
+    {
+     "focal": 6.1,
+     "aperture": 2.8,
+     "distance": 0,
+     "image": [
+      3648,
+      2736
+     ],
+     "centre": [
+      1823.5,
+      1367.5
+     ],
+     "corrected": true,
+     "kinds": [
+      "distortion",
+      "tca"
+     ],
+     "asked": [
+      0.0,
+      228.0,
+      798.0,
+      1368.0,
+      1938.0,
+      2280.0
+     ],
+     "green": [
+      0.0,
+      227.80719921703704,
+      790.128975770515,
+      1332.55089972,
+      1855.4571919187904,
+      2168.3355947037035
+     ],
+     "red": [
+      0.0,
+      227.97521741851781,
+      790.6485098243296,
+      1333.212620597258,
+      1855.9462044870893,
+      2168.5254720320977
+     ],
+     "blue": [
+      0.0,
+      227.88240708660922,
+      790.3788313657844,
+      1332.934977585129,
+      1855.9167830788092,
+      2168.8063141261887
+     ],
+     "light": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "focal": 19,
+     "aperture": 4,
+     "distance": 0,
+     "image": [
+      3648,
+      2736
+     ],
+     "centre": [
+      1823.5,
+      1367.5
+     ],
+     "corrected": true,
+     "kinds": [
+      "distortion",
+      "tca"
+     ],
+     "asked": [
+      0.0,
+      228.0,
+      798.0,
+      1368.0,
+      1938.0,
+      2280.0
+     ],
+     "green": [
+      0.0,
+      227.98886201759342,
+      797.5232713477577,
+      1365.6069280402198,
+      1931.2335792883873,
+      2269.028749308256
+     ],
+     "red": [
+      0.0,
+      228.02492354121233,
+      797.6553672544875,
+      1365.854551979778,
+      1931.6297680818857,
+      2269.5353576304683
+     ],
+     "blue": [
+      0.0,
+      228.07252982818545,
+      797.774071536421,
+      1365.885511204666,
+      1931.3037857765596,
+      2268.8218106688196
+     ],
+     "light": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   ]
+  },
+  {
+   "camera_make": "Canon",
+   "camera_model": "EOS R6 Mark III",
+   "lens_make": "Carl Zeiss",
+   "lens_model": "Distagon T* 2.8/21 ZF.2",
+   "found": true,
+   "camera": "Canon EOS R6 Mark III",
+   "lens": "Carl Zeiss Distagon T* 2.8/21 ZF.2",
+   "sets": 1,
+   "captures": [
+    {
+     "focal": 21,
+     "aperture": 5.6,
+     "distance": 0,
+     "image": [
+      6960,
+      4640
+     ],
+     "centre": [
+      3479.5,
+      2319.5
+     ],
+     "corrected": true,
+     "kinds": [
+      "distortion",
+      "tca"
+     ],
+     "asked": [
+      0.0,
+      418.2439479538228,
+      1463.8538178383797,
+      2509.4636877229364,
+      3555.0735576074935,
+      4182.439479538228
+     ],
+     "green": [
+      0.0,
+      418.29591417544333,
+      1449.3324670354664,
+      2453.461941521857,
+      3478.5899398494075,
+      4148.025594856218
+     ],
+     "red": [
+      0.0,
+      418.33774376686085,
+      1449.4774002821698,
+      2453.7072877160094,
+      3478.9377988433926,
+      4148.440397415704
+     ],
+     "blue": [
+      0.0,
+      418.33774376686085,
+      1449.4774002821698,
+      2453.7072877160094,
+      3478.9377988433926,
+      4148.440397415704
+     ],
+     "light": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   ]
+  },
+  {
+   "camera_make": "Canon",
+   "camera_model": "EOS 60D",
+   "lens_make": "Sigma",
+   "lens_model": "8mm f/3.5 EX DG Circular",
+   "found": true,
+   "camera": "Canon EOS 60D",
+   "lens": "Sigma 8mm f/3.5 EX DG Circular",
+   "sets": 3,
+   "captures": [
+    {
+     "focal": 8,
+     "aperture": 5.6,
+     "distance": 0,
+     "image": [
+      5184,
+      3456
+     ],
+     "centre": [
+      2591.5,
+      1727.5
+     ],
+     "corrected": false
+    }
+   ]
+  },
+  {
+   "camera_make": "Canon",
+   "camera_model": "EOS R6 Mark III",
+   "lens_make": "",
+   "lens_model": "EF-S24mm f/2.8 STM",
+   "found": false
+  },
+  {
+   "camera_make": "Canon",
+   "camera_model": "EOS 1234D",
+   "lens_make": "",
+   "lens_model": "EF50mm f/1.8 STM",
+   "found": false
+  },
+  {
+   "camera_make": "Canon",
+   "camera_model": "EOS 60D",
+   "lens_make": "",
+   "lens_model": "EF50mm f/1.4 USM",
+   "found": false
+  },
+  {
+   "camera_make": "Canon",
+   "camera_model": "EOS 60D",
+   "lens_make": "Tamron",
+   "lens_model": "EF50mm f/1.8 STM",
+   "found": false
+  },
+  {
+   "camera_make": "Canon",
+   "camera_model": "EOS 60D",
+   "lens_make": "",
+   "lens_model": "",
+   "found": false
+  }
+ ],
+ "xml": "<lensdatabase version=\"2\">\n <camera>\n  <maker>Canon</maker>\n  <model>Canon PowerShot G12</model>\n  <model lang=\"en\">PowerShot G12</model>\n  <mount>canonG12</mount>\n  <cropfactor>4.63</cropfactor>\n </camera>\n <lens>\n  <maker>Canon</maker>\n  <model>Canon PowerShot G12 &amp; compatibles (Standard)</model>\n  <model lang=\"en\">fixed lens</model>\n  <model lang=\"de\">festes Objektiv</model>\n  <mount>canonG12</mount>\n  <cropfactor>4.63</cropfactor>\n  <aspect-ratio>4:3</aspect-ratio>\n  <calibration>\n   <distortion model=\"poly5\" focal=\"6.1\" k1=\"-0.030571633\" k2=\"0.004658548\" />\n   <distortion model=\"poly5\" focal=\"8.108\" k1=\"-0.015375784\" k2=\"0.001669650\" />\n   <distortion model=\"poly5\" focal=\"12.074\" k1=\"-0.010041248\" k2=\"-0.001118356\" />\n   <distortion model=\"poly5\" focal=\"18.098\" k1=\"-0.002054377\" k2=\"0.000011075\" />\n   <distortion model=\"poly5\" focal=\"30.5\" k1=\"-0.000323237\" k2=\"-0.000346917\" />\n   <tca model=\"poly3\" focal=\"6.1\" br=\"-0.0002616\" vr=\"1.0007448\" bb=\"-0.0000455\" vb=\"1.0003314\" />\n   <tca model=\"poly3\" focal=\"10.8\" br=\"-0.0000003\" vr=\"1.0004612\" bb=\"0.0000253\" vb=\"1.0001464\" />\n   <tca model=\"poly3\" focal=\"30.5\" br=\"0.0000326\" vr=\"0.9996400\" bb=\"-0.0003242\" vb=\"1.0008367\" />\n  </calibration>\n </lens>\n <mount>\n  <name>Canon RF</name>\n  <compat>Canon EF-S</compat>\n  <compat>Canon EF</compat>\n  <compat>M42</compat>\n  <compat>M39/1</compat>\n  <compat>DKL</compat>\n  <compat>T2</compat>\n  <compat>Generic</compat>\n </mount>\n <camera>\n  <maker>Canon</maker>\n  <model>Canon EOS R6 Mark III</model>\n  <model lang=\"en\">EOS R6 Mark III</model>\n  <mount>Canon RF</mount>\n  <cropfactor>1</cropfactor>\n </camera>\n <mount>\n  <name>Canon EF-S</name>\n  <compat>Canon EF</compat>\n  <compat>M42</compat>\n  <compat>M39/1</compat>\n  <compat>DKL</compat>\n  <compat>T2</compat>\n  <compat>Tamron Adaptall</compat>\n  <compat>Generic</compat>\n </mount>\n <mount>\n  <name>Canon EF</name>\n  <compat>M42</compat>\n  <compat>M39/1</compat>\n  <compat>DKL</compat>\n  <compat>T2</compat>\n  <compat>Tamron Adaptall</compat>\n  <compat>Generic</compat>\n </mount>\n <camera>\n  <maker>Canon</maker>\n  <model>Canon EOS 60D</model>\n  <model lang=\"en\">EOS 60D</model>\n  <mount>Canon EF-S</mount>\n  <cropfactor>1.620</cropfactor>\n </camera>\n <lens>\n  <maker>Canon</maker>\n  <model>Canon EF-S 24mm f/2.8 STM</model>\n  <mount>Canon EF-S</mount>\n  <cropfactor>1.622</cropfactor>\n  <calibration>\n   <distortion model=\"poly3\" focal=\"24\" k1=\"-0.00902\" />\n   <tca model=\"poly3\" focal=\"24\" vr=\"1.0001965\" vb=\"1.0000158\" />\n   <vignetting model=\"pa\" focal=\"24\" aperture=\"2.8\" distance=\"10\" k1=\"-1.2563\" k2=\"0.9493\" k3=\"-0.3628\" />\n   <vignetting model=\"pa\" focal=\"24\" aperture=\"2.8\" distance=\"1000\" k1=\"-1.2563\" k2=\"0.9493\" k3=\"-0.3628\" />\n   <vignetting model=\"pa\" focal=\"24\" aperture=\"3.2\" distance=\"10\" k1=\"-0.3986\" k2=\"-0.5524\" k3=\"0.3889\" />\n   <vignetting model=\"pa\" focal=\"24\" aperture=\"3.2\" distance=\"1000\" k1=\"-0.3986\" k2=\"-0.5524\" k3=\"0.3889\" />\n   <vignetting model=\"pa\" focal=\"24\" aperture=\"3.5\" distance=\"10\" k1=\"-0.2676\" k2=\"-0.5336\" k3=\"0.2938\" />\n   <vignetting model=\"pa\" focal=\"24\" aperture=\"3.5\" distance=\"1000\" k1=\"-0.2676\" k2=\"-0.5336\" k3=\"0.2938\" />\n   <vignetting model=\"pa\" focal=\"24\" aperture=\"4\" distance=\"10\" k1=\"-0.2463\" k2=\"-0.2555\" k3=\"0.0645\" />\n   <vignetting model=\"pa\" focal=\"24\" aperture=\"4\" distance=\"1000\" k1=\"-0.2463\" k2=\"-0.2555\" k3=\"0.0645\" />\n   <vignetting model=\"pa\" focal=\"24\" aperture=\"4.5\" distance=\"10\" k1=\"-0.3695\" k2=\"0.2705\" k3=\"-0.2835\" />\n   <vignetting model=\"pa\" focal=\"24\" aperture=\"4.5\" distance=\"1000\" k1=\"-0.3695\" k2=\"0.2705\" k3=\"-0.2835\" />\n   <vignetting model=\"pa\" focal=\"24\" aperture=\"5\" distance=\"10\" k1=\"-0.4313\" k2=\"0.4569\" k3=\"-0.3796\" />\n   <vignetting model=\"pa\" focal=\"24\" aperture=\"5\" distance=\"1000\" k1=\"-0.4313\" k2=\"0.4569\" k3=\"-0.3796\" />\n   <vignetting model=\"pa\" focal=\"24\" aperture=\"6.3\" distance=\"10\" k1=\"-0.4931\" k2=\"0.4974\" k3=\"-0.3066\" />\n   <vignetting model=\"pa\" focal=\"24\" aperture=\"6.3\" distance=\"1000\" k1=\"-0.4931\" k2=\"0.4974\" k3=\"-0.3066\" />\n   <vignetting model=\"pa\" focal=\"24\" aperture=\"8\" distance=\"10\" k1=\"-0.5693\" k2=\"0.7255\" k3=\"-0.4700\" />\n   <vignetting model=\"pa\" focal=\"24\" aperture=\"8\" distance=\"1000\" k1=\"-0.5693\" k2=\"0.7255\" k3=\"-0.4700\" />\n   <vignetting model=\"pa\" focal=\"24\" aperture=\"22\" distance=\"10\" k1=\"-0.5337\" k2=\"0.5936\" k3=\"-0.3481\" />\n   <vignetting model=\"pa\" focal=\"24\" aperture=\"22\" distance=\"1000\" k1=\"-0.5337\" k2=\"0.5936\" k3=\"-0.3481\" />\n  </calibration>\n </lens>\n <lens>\n  <maker>Canon</maker>\n  <model>Canon EF 50mm f/1.8 STM</model>\n  <mount>Canon EF</mount>\n  <cropfactor>1.0</cropfactor>\n  <calibration>\n   <distortion model=\"ptlens\" focal=\"50\" a=\"0.0061844\" b=\"-0.0313122\" c=\"0.0314815\" />\n   <tca model=\"poly3\" focal=\"50\" vr=\"1.0000409\" vb=\"0.9999893\" />\n   <vignetting model=\"pa\" focal=\"50\" aperture=\"1.8\" distance=\"10\" k1=\"-1.5829\" k2=\"1.2949\" k3=\"-0.5012\" />\n   <vignetting model=\"pa\" focal=\"50\" aperture=\"1.8\" distance=\"1000\" k1=\"-1.5829\" k2=\"1.2949\" k3=\"-0.5012\" />\n   <vignetting model=\"pa\" focal=\"50\" aperture=\"2.5\" distance=\"10\" k1=\"-0.0364\" k2=\"-1.3199\" k3=\"0.7328\" />\n   <vignetting model=\"pa\" focal=\"50\" aperture=\"2.5\" distance=\"1000\" k1=\"-0.0364\" k2=\"-1.3199\" k3=\"0.7328\" />\n   <vignetting model=\"pa\" focal=\"50\" aperture=\"3.5\" distance=\"10\" k1=\"-0.4165\" k2=\"0.4098\" k3=\"-0.4114\" />\n   <vignetting model=\"pa\" focal=\"50\" aperture=\"3.5\" distance=\"1000\" k1=\"-0.4165\" k2=\"0.4098\" k3=\"-0.4114\" />\n   <vignetting model=\"pa\" focal=\"50\" aperture=\"5\" distance=\"10\" k1=\"-0.3328\" k2=\"-0.0205\" k3=\"0.0859\" />\n   <vignetting model=\"pa\" focal=\"50\" aperture=\"5\" distance=\"1000\" k1=\"-0.3328\" k2=\"-0.0205\" k3=\"0.0859\" />\n   <vignetting model=\"pa\" focal=\"50\" aperture=\"22\" distance=\"10\" k1=\"-0.3209\" k2=\"-0.0747\" k3=\"0.1209\" />\n   <vignetting model=\"pa\" focal=\"50\" aperture=\"22\" distance=\"1000\" k1=\"-0.3209\" k2=\"-0.0747\" k3=\"0.1209\" />\n  </calibration>\n </lens>\n <lens>\n  <maker>Canon</maker>\n  <model>Canon EF 50mm f/1.8 STM</model>\n  <mount>Canon EF</mount>\n  <cropfactor>1.613</cropfactor>\n  <calibration>\n   <vignetting model=\"pa\" focal=\"50\" aperture=\"1.8\" distance=\"10\" k1=\"-0.7811\" k2=\"0.6696\" k3=\"-0.3022\" />\n   <vignetting model=\"pa\" focal=\"50\" aperture=\"1.8\" distance=\"1000\" k1=\"-0.7811\" k2=\"0.6696\" k3=\"-0.3022\" />\n   <vignetting model=\"pa\" focal=\"50\" aperture=\"2.5\" distance=\"10\" k1=\"-0.1216\" k2=\"0.1108\" k3=\"-0.1181\" />\n   <vignetting model=\"pa\" focal=\"50\" aperture=\"2.5\" distance=\"1000\" k1=\"-0.1216\" k2=\"0.1108\" k3=\"-0.1181\" />\n   <vignetting model=\"pa\" focal=\"50\" aperture=\"3.5\" distance=\"10\" k1=\"-0.0910\" k2=\"0.0402\" k3=\"-0.0524\" />\n   <vignetting model=\"pa\" focal=\"50\" aperture=\"3.5\" distance=\"1000\" k1=\"-0.0910\" k2=\"0.0402\" k3=\"-0.0524\" />\n   <vignetting model=\"pa\" focal=\"50\" aperture=\"5\" distance=\"10\" k1=\"-0.0979\" k2=\"0.0388\" k3=\"-0.0397\" />\n   <vignetting model=\"pa\" focal=\"50\" aperture=\"5\" distance=\"1000\" k1=\"-0.0979\" k2=\"0.0388\" k3=\"-0.0397\" />\n   <vignetting model=\"pa\" focal=\"50\" aperture=\"22\" distance=\"10\" k1=\"-0.0952\" k2=\"-0.0559\" k3=\"0.0484\" />\n   <vignetting model=\"pa\" focal=\"50\" aperture=\"22\" distance=\"1000\" k1=\"-0.0952\" k2=\"-0.0559\" k3=\"0.0484\" />\n  </calibration>\n </lens>\n <lens>\n  <maker>Sigma</maker>\n  <model>Sigma 8mm f/3.5 EX DG Circular</model>\n  <model lang=\"en\">Sigma 8mm f/3.5 EX DG circular fisheye</model>\n  <model lang=\"de\">Sigma 8mm f/3.5 EX DG zirkulares Fischauge</model>\n  <mount>Nikon F AF</mount>\n  <mount>Sigma SA</mount>\n  <mount>Canon EF</mount>\n  <type>equisolid</type>\n  <cropfactor>1.523</cropfactor>\n  <calibration>\n   <distortion model=\"ptlens\" focal=\"8\" a=\"-0.18485\" b=\"0.5218\" c=\"-0.42534\" />\n   <tca model=\"linear\" focal=\"8\" kr=\"1.0006\" kb=\"1.0004\" />\n  </calibration>\n </lens>\n <lens>\n  <maker>Sigma</maker>\n  <model>Sigma 8mm f/3.5 EX DG Circular</model>\n  <model lang=\"en\">Sigma 8mm f/3.5 EX DG circular fisheye</model>\n  <model lang=\"de\">Sigma 8mm f/3.5 EX DG zirkulares Fischauge</model>\n  <mount>Nikon F AF</mount>\n  <mount>Sigma SA</mount>\n  <mount>Canon EF</mount>\n  <type>equisolid</type>\n  <cropfactor>1.620</cropfactor>\n  <calibration>\n   <distortion model=\"poly3\" focal=\"8\" k1=\"0.00553\" />\n   <tca model=\"poly3\" focal=\"8\" br=\"-0.0000454\" vr=\"1.0003735\" bb=\"-0.0000002\" vb=\"1.0001634\" />\n  </calibration>\n </lens>\n <lens>\n  <maker>Sigma</maker>\n  <model>Sigma 8mm f/3.5 EX DG Circular</model>\n  <model lang=\"en\">Sigma 8mm f/3.5 EX DG circular fisheye</model>\n  <model lang=\"de\">Sigma 8mm f/3.5 EX DG zirkulares Fischauge</model>\n  <mount>Nikon F AF</mount>\n  <mount>Sigma SA</mount>\n  <mount>Canon EF</mount>\n  <type>equisolid</type>\n  <cropfactor>1</cropfactor>\n  <calibration>\n   <distortion model=\"ptlens\" focal=\"8\" a=\"-0.08165\" b=\"-0.09515\" c=\"0.28621\" real-focal=\"7.15\" />\n   <tca model=\"poly3\" focal=\"8\" br=\"-0.0000252\" vr=\"1.0005234\" bb=\"0.0003099\" vb=\"1.0001467\" />\n   <vignetting model=\"pa\" focal=\"8\" aperture=\"3.5\" distance=\"0.135\" k1=\"-2.06639\" k2=\"4.6395\" k3=\"-11.25983\" />\n   <vignetting model=\"pa\" focal=\"8\" aperture=\"3.5\" distance=\"0.3\" k1=\"-2.03723\" k2=\"4.24517\" k3=\"-11.51688\" />\n   <vignetting model=\"pa\" focal=\"8\" aperture=\"3.5\" distance=\"1000\" k1=\"-2.55411\" k2=\"9.10148\" k3=\"-23.34727\" />\n   <vignetting model=\"pa\" focal=\"8\" aperture=\"4\" distance=\"0.135\" k1=\"-0.62851\" k2=\"-1.7506\" k3=\"-1.93559\" />\n   <vignetting model=\"pa\" focal=\"8\" aperture=\"4\" distance=\"0.5\" k1=\"-0.82165\" k2=\"-0.52554\" k3=\"-5.83513\" />\n   <vignetting model=\"pa\" focal=\"8\" aperture=\"4\" distance=\"1000\" k1=\"-0.96382\" k2=\"1.34283\" k3=\"-10.93141\" />\n   <vignetting model=\"pa\" focal=\"8\" aperture=\"5.6\" distance=\"0.135\" k1=\"-0.6275941\" k2=\"4.042223\" k3=\"-16.52534\" />\n   <vignetting model=\"pa\" focal=\"8\" aperture=\"5.6\" distance=\"0.5\" k1=\"-0.3513\" k2=\"2.12019\" k3=\"-15.07874\" />\n   <vignetting model=\"pa\" focal=\"8\" aperture=\"5.6\" distance=\"1000\" k1=\"-0.68014\" k2=\"6.25943\" k3=\"-25.73073\" />\n   <vignetting model=\"pa\" focal=\"8\" aperture=\"8\" distance=\"0.135\" k1=\"-1.110118\" k2=\"7.2120167\" k3=\"-21.19665\" />\n   <vignetting model=\"pa\" focal=\"8\" aperture=\"8\" distance=\"0.5\" k1=\"-0.47062799\" k2=\"2.034975\" k3=\"-10.22632\" />\n   <vignetting model=\"pa\" focal=\"8\" aperture=\"8\" distance=\"1000\" k1=\"-0.74838\" k2=\"5.52904\" k3=\"-20.08166\" />\n   <vignetting model=\"pa\" focal=\"8\" aperture=\"11\" distance=\"0.135\" k1=\"-0.6633932\" k2=\"3.5276\" k3=\"-12.61028\" />\n   <vignetting model=\"pa\" focal=\"8\" aperture=\"11\" distance=\"0.5\" k1=\"-0.7216194\" k2=\"4.24935\" k3=\"-16.064766\" />\n   <vignetting model=\"pa\" focal=\"8\" aperture=\"11\" distance=\"1000\" k1=\"-0.70390\" k2=\"5.56987\" k3=\"-22.17712\" />\n   <vignetting model=\"pa\" focal=\"8\" aperture=\"16\" distance=\"0.135\" k1=\"-0.398477\" k2=\"1.7415422\" k3=\"-8.945511\" />\n   <vignetting model=\"pa\" focal=\"8\" aperture=\"16\" distance=\"0.5\" k1=\"-1.172114\" k2=\"8.385246\" k3=\"-26.267674\" />\n   <vignetting model=\"pa\" focal=\"8\" aperture=\"16\" distance=\"1000\" k1=\"-0.47509\" k2=\"3.09074\" k3=\"-14.00044\" />\n   <vignetting model=\"pa\" focal=\"8\" aperture=\"22\" distance=\"0.135\" k1=\"-0.333753\" k2=\"0.7417004\" k3=\"-6.758181\" />\n   <vignetting model=\"pa\" focal=\"8\" aperture=\"22\" distance=\"0.5\" k1=\"-0.688855\" k2=\"3.6348324\" k3=\"-14.01661\" />\n   <vignetting model=\"pa\" focal=\"8\" aperture=\"22\" distance=\"1000\" k1=\"-0.67013\" k2=\"4.20115\" k3=\"-16.00076\" />\n  </calibration>\n </lens>\n <lens>\n  <maker>Sigma</maker>\n  <model>70-200mm F2.8 DG OS HSM | Sports 018</model>\n  <model lang=\"en\">70-200mm F2.8 DG OS HSM | S</model>\n  <mount>Canon EF</mount>\n  <mount>Sigma SA</mount>\n  <mount>Nikon F</mount>\n  <mount>Sony E</mount>\n  <cropfactor>1</cropfactor>\n  <calibration>\n   <distortion model=\"ptlens\" focal=\"70\" a=\"0.00261534647452044\" b=\"-0.012987543936576003\" c=\"0.0060485120790764535\" />\n   <distortion model=\"ptlens\" focal=\"95\" a=\"4.779971353130169e-05\" b=\"0.0031042508233993633\" c=\"-0.0030144338735153243\" />\n   <distortion model=\"ptlens\" focal=\"120\" a=\"-0.0003449071727291913\" b=\"0.007504703669339413\" c=\"-0.0037007766311859167\" />\n   <distortion model=\"ptlens\" focal=\"148\" a=\"0.0029244745814244557\" b=\"-0.0008147572933365035\" c=\"0.005952382250285498\" />\n   <distortion model=\"ptlens\" focal=\"200\" a=\"0.002193599274402731\" b=\"0.004125030783967027\" c=\"-0.0014207226520568158\" />\n   <tca model=\"poly3\" focal=\"70\" vr=\"1.0002332\" vb=\"0.9999611\" />\n   <tca model=\"poly3\" focal=\"95\" vr=\"1.0002196\" vb=\"0.9999011\" />\n   <tca model=\"poly3\" focal=\"120\" vr=\"1.0001297\" vb=\"0.9998510\" />\n   <tca model=\"poly3\" focal=\"148\" vr=\"1.0000506\" vb=\"0.9998324\" />\n   <tca model=\"poly3\" focal=\"200\" vr=\"0.9999135\" vb=\"0.9999686\" />\n   <vignetting model=\"pa\" focal=\"70\" aperture=\"2.8\" distance=\"0.9\" k1=\"-0.3621\" k2=\"-0.4060\" k3=\"0.0689\" />\n   <vignetting model=\"pa\" focal=\"70\" aperture=\"2.8\" distance=\"1.29\" k1=\"-0.4421\" k2=\"-0.2075\" k3=\"0.0378\" />\n   <vignetting model=\"pa\" focal=\"70\" aperture=\"2.8\" distance=\"1.72\" k1=\"-0.4309\" k2=\"-0.2610\" k3=\"0.0885\" />\n   <vignetting model=\"pa\" focal=\"70\" aperture=\"2.8\" distance=\"2.85\" k1=\"-0.4255\" k2=\"-0.2906\" k3=\"0.1169\" />\n   <vignetting model=\"pa\" focal=\"70\" aperture=\"2.8\" distance=\"6.69\" k1=\"-0.4226\" k2=\"-0.3087\" k3=\"0.1346\" />\n   <vignetting model=\"pa\" focal=\"70\" aperture=\"2.8\" distance=\"1000\" k1=\"-0.4206\" k2=\"-0.3258\" k3=\"0.1517\" />\n   <vignetting model=\"pa\" focal=\"70\" aperture=\"4\" distance=\"0.9\" k1=\"0.0397\" k2=\"-0.0212\" k3=\"-0.4936\" />\n   <vignetting model=\"pa\" focal=\"70\" aperture=\"4\" distance=\"1.29\" k1=\"-0.0798\" k2=\"0.2748\" k3=\"-0.5465\" />\n   <vignetting model=\"pa\" focal=\"70\" aperture=\"4\" distance=\"1.72\" k1=\"-0.0552\" k2=\"0.1681\" k3=\"-0.4480\" />\n   <vignetting model=\"pa\" focal=\"70\" aperture=\"4\" distance=\"2.85\" k1=\"-0.0374\" k2=\"0.0899\" k3=\"-0.3769\" />\n   <vignetting model=\"pa\" focal=\"70\" aperture=\"4\" distance=\"6.69\" k1=\"-0.0288\" k2=\"0.0490\" k3=\"-0.3396\" />\n   <vignetting model=\"pa\" focal=\"70\" aperture=\"4\" distance=\"1000\" k1=\"-0.0283\" k2=\"0.0369\" k3=\"-0.3277\" />\n   <vignetting model=\"pa\" focal=\"70\" aperture=\"5.6\" distance=\"0.9\" k1=\"-0.1983\" k2=\"0.8048\" k3=\"-0.9765\" />\n   <vignetting model=\"pa\" focal=\"70\" aperture=\"5.6\" distance=\"1.29\" k1=\"-0.2045\" k2=\"0.6425\" k3=\"-0.6481\" />\n   <vignetting model=\"pa\" focal=\"70\" aperture=\"5.6\" distance=\"1.72\" k1=\"-0.1726\" k2=\"0.5057\" k3=\"-0.5215\" />\n   <vignetting model=\"pa\" focal=\"70\" aperture=\"5.6\" distance=\"2.85\" k1=\"-0.1484\" k2=\"0.4041\" k3=\"-0.4297\" />\n   <vignetting model=\"pa\" focal=\"70\" aperture=\"5.6\" distance=\"6.69\" k1=\"-0.1355\" k2=\"0.3479\" k3=\"-0.3783\" />\n   <vignetting model=\"pa\" focal=\"70\" aperture=\"5.6\" distance=\"1000\" k1=\"-0.1235\" k2=\"0.2876\" k3=\"-0.3231\" />\n   <vignetting model=\"pa\" focal=\"70\" aperture=\"8\" distance=\"0.9\" k1=\"-0.2675\" k2=\"0.9614\" k3=\"-0.9672\" />\n   <vignetting model=\"pa\" focal=\"70\" aperture=\"8\" distance=\"1.29\" k1=\"-0.0890\" k2=\"0.1879\" k3=\"-0.2076\" />\n   <vignetting model=\"pa\" focal=\"70\" aperture=\"8\" distance=\"1.72\" k1=\"-0.0637\" k2=\"0.0766\" k3=\"-0.1054\" />\n   <vignetting model=\"pa\" focal=\"70\" aperture=\"8\" distance=\"2.85\" k1=\"-0.0610\" k2=\"0.0561\" k3=\"-0.0860\" />\n   <vignetting model=\"pa\" focal=\"70\" aperture=\"8\" distance=\"6.69\" k1=\"-0.0439\" k2=\"-0.0177\" k3=\"-0.0196\" />\n   <vignetting model=\"pa\" focal=\"70\" aperture=\"8\" distance=\"1000\" k1=\"-0.0355\" k2=\"-0.0638\" k3=\"0.0237\" />\n   <vignetting model=\"pa\" focal=\"70\" aperture=\"22\" distance=\"0.9\" k1=\"-0.0170\" k2=\"-0.0832\" k3=\"0.0400\" />\n   <vignetting model=\"pa\" focal=\"70\" aperture=\"22\" distance=\"1.29\" k1=\"-0.0227\" k2=\"-0.0934\" k3=\"0.0557\" />\n   <vignetting model=\"pa\" focal=\"70\" aperture=\"22\" distance=\"1.72\" k1=\"-0.0281\" k2=\"-0.0870\" k3=\"0.0522\" />\n   <vignetting model=\"pa\" focal=\"70\" aperture=\"22\" distance=\"2.85\" k1=\"-0.0322\" k2=\"-0.0826\" k3=\"0.0496\" />\n   <vignetting model=\"pa\" focal=\"70\" aperture=\"22\" distance=\"6.69\" k1=\"-0.0340\" k2=\"-0.0843\" k3=\"0.0517\" />\n   <vignetting model=\"pa\" focal=\"70\" aperture=\"22\" distance=\"1000\" k1=\"-0.0360\" k2=\"-0.0866\" k3=\"0.0541\" />\n   <vignetting model=\"pa\" focal=\"92\" aperture=\"2.8\" distance=\"1.01\" k1=\"-0.3629\" k2=\"-1.2450\" k3=\"0.8385\" />\n   <vignetting model=\"pa\" focal=\"92\" aperture=\"2.8\" distance=\"1.44\" k1=\"-0.2694\" k2=\"-1.0444\" k3=\"0.6116\" />\n   <vignetting model=\"pa\" focal=\"92\" aperture=\"2.8\" distance=\"1.92\" k1=\"-0.3189\" k2=\"-0.5787\" k3=\"0.2162\" />\n   <vignetting model=\"pa\" focal=\"92\" aperture=\"2.8\" distance=\"3.17\" k1=\"-0.3524\" k2=\"-0.3814\" k3=\"0.0569\" />\n   <vignetting model=\"pa\" focal=\"92\" aperture=\"2.8\" distance=\"7.09\" k1=\"-0.3716\" k2=\"-0.3151\" k3=\"0.0167\" />\n   <vignetting model=\"pa\" focal=\"92\" aperture=\"2.8\" distance=\"1000\" k1=\"-0.3926\" k2=\"-0.2471\" k3=\"-0.0230\" />\n   <vignetting model=\"pa\" focal=\"92\" aperture=\"4\" distance=\"1.01\" k1=\"0.3988\" k2=\"-1.6308\" k3=\"0.6398\" />\n   <vignetting model=\"pa\" focal=\"92\" aperture=\"4\" distance=\"1.44\" k1=\"0.2057\" k2=\"-0.7352\" k3=\"0.0471\" />\n   <vignetting model=\"pa\" focal=\"92\" aperture=\"4\" distance=\"1.92\" k1=\"0.0191\" k2=\"0.0120\" k3=\"-0.4835\" />\n   <vignetting model=\"pa\" focal=\"92\" aperture=\"4\" distance=\"3.17\" k1=\"-0.0154\" k2=\"0.1386\" k3=\"-0.5642\" />\n   <vignetting model=\"pa\" focal=\"92\" aperture=\"4\" distance=\"7.09\" k1=\"-0.0370\" k2=\"0.2073\" k3=\"-0.6013\" />\n   <vignetting model=\"pa\" focal=\"92\" aperture=\"4\" distance=\"1000\" k1=\"-0.0590\" k2=\"0.2732\" k3=\"-0.6354\" />\n   <vignetting model=\"pa\" focal=\"92\" aperture=\"5.6\" distance=\"1.01\" k1=\"0.2187\" k2=\"-0.5840\" k3=\"-0.1903\" />\n   <vignetting model=\"pa\" focal=\"92\" aperture=\"5.6\" distance=\"1.44\" k1=\"-0.0547\" k2=\"0.3064\" k3=\"-0.6449\" />\n   <vignetting model=\"pa\" focal=\"92\" aperture=\"5.6\" distance=\"1.92\" k1=\"-0.1942\" k2=\"0.7436\" k3=\"-0.8939\" />\n   <vignetting model=\"pa\" focal=\"92\" aperture=\"5.6\" distance=\"3.17\" k1=\"-0.2025\" k2=\"0.7492\" k3=\"-0.8734\" />\n   <vignetting model=\"pa\" focal=\"92\" aperture=\"5.6\" distance=\"7.09\" k1=\"-0.2069\" k2=\"0.7439\" k3=\"-0.8498\" />\n   <vignetting model=\"pa\" focal=\"92\" aperture=\"5.6\" distance=\"1000\" k1=\"-0.2076\" k2=\"0.7256\" k3=\"-0.8174\" />\n   <vignetting model=\"pa\" focal=\"92\" aperture=\"8\" distance=\"1.01\" k1=\"-0.1276\" k2=\"0.7346\" k3=\"-1.1394\" />\n   <vignetting model=\"pa\" focal=\"92\" aperture=\"8\" distance=\"1.44\" k1=\"-0.2166\" k2=\"0.8057\" k3=\"-0.8800\" />\n   <vignetting model=\"pa\" focal=\"92\" aperture=\"8\" distance=\"1.92\" k1=\"-0.2319\" k2=\"0.7861\" k3=\"-0.7849\" />\n   <vignetting model=\"pa\" focal=\"92\" aperture=\"8\" distance=\"3.17\" k1=\"-0.2155\" k2=\"0.7047\" k3=\"-0.6988\" />\n   <vignetting model=\"pa\" focal=\"92\" aperture=\"8\" distance=\"7.09\" k1=\"-0.1967\" k2=\"0.6234\" k3=\"-0.6219\" />\n   <vignetting model=\"pa\" focal=\"92\" aperture=\"8\" distance=\"1000\" k1=\"-0.1786\" k2=\"0.5419\" k3=\"-0.5447\" />\n   <vignetting model=\"pa\" focal=\"92\" aperture=\"22\" distance=\"1.01\" k1=\"-0.5112\" k2=\"1.8613\" k3=\"-1.7331\" />\n   <vignetting model=\"pa\" focal=\"92\" aperture=\"22\" distance=\"1.44\" k1=\"-0.0196\" k2=\"-0.0708\" k3=\"0.0309\" />\n   <vignetting model=\"pa\" focal=\"92\" aperture=\"22\" distance=\"1.92\" k1=\"-0.0208\" k2=\"-0.0781\" k3=\"0.0408\" />\n   <vignetting model=\"pa\" focal=\"92\" aperture=\"22\" distance=\"3.17\" k1=\"-0.0210\" k2=\"-0.0845\" k3=\"0.0478\" />\n   <vignetting model=\"pa\" focal=\"92\" aperture=\"22\" distance=\"7.09\" k1=\"-0.0233\" k2=\"-0.0840\" k3=\"0.0488\" />\n   <vignetting model=\"pa\" focal=\"92\" aperture=\"22\" distance=\"1000\" k1=\"-0.0247\" k2=\"-0.0862\" k3=\"0.0512\" />\n   <vignetting model=\"pa\" focal=\"126\" aperture=\"2.8\" distance=\"1.13\" k1=\"-1.1152\" k2=\"0.3074\" k3=\"0.0594\" />\n   <vignetting model=\"pa\" focal=\"126\" aperture=\"2.8\" distance=\"1.55\" k1=\"-0.8075\" k2=\"-0.1873\" k3=\"0.2963\" />\n   <vignetting model=\"pa\" focal=\"126\" aperture=\"2.8\" distance=\"2.14\" k1=\"-0.6160\" k2=\"-0.4073\" k3=\"0.3462\" />\n   <vignetting model=\"pa\" focal=\"126\" aperture=\"2.8\" distance=\"3.37\" k1=\"-0.4294\" k2=\"-0.7140\" k3=\"0.4703\" />\n   <vignetting model=\"pa\" focal=\"126\" aperture=\"2.8\" distance=\"7.85\" k1=\"-0.3350\" k2=\"-0.9032\" k3=\"0.5702\" />\n   <vignetting model=\"pa\" focal=\"126\" aperture=\"2.8\" distance=\"1000\" k1=\"-0.3098\" k2=\"-0.9307\" k3=\"0.5765\" />\n   <vignetting model=\"pa\" focal=\"126\" aperture=\"4\" distance=\"1.13\" k1=\"0.2373\" k2=\"-1.6441\" k3=\"0.8753\" />\n   <vignetting model=\"pa\" focal=\"126\" aperture=\"4\" distance=\"1.55\" k1=\"0.2520\" k2=\"-1.2833\" k3=\"0.5717\" />\n   <vignetting model=\"pa\" focal=\"126\" aperture=\"4\" distance=\"2.14\" k1=\"0.1807\" k2=\"-0.8019\" k3=\"0.1828\" />\n   <vignetting model=\"pa\" focal=\"126\" aperture=\"4\" distance=\"3.37\" k1=\"0.1796\" k2=\"-0.7013\" k3=\"0.0872\" />\n   <vignetting model=\"pa\" focal=\"126\" aperture=\"4\" distance=\"7.85\" k1=\"0.1647\" k2=\"-0.6424\" k3=\"0.0490\" />\n   <vignetting model=\"pa\" focal=\"126\" aperture=\"4\" distance=\"1000\" k1=\"0.1490\" k2=\"-0.5813\" k3=\"0.0089\" />\n   <vignetting model=\"pa\" focal=\"126\" aperture=\"5.6\" distance=\"1.13\" k1=\"0.2610\" k2=\"-0.9130\" k3=\"0.1919\" />\n   <vignetting model=\"pa\" focal=\"126\" aperture=\"5.6\" distance=\"1.55\" k1=\"0.0566\" k2=\"-0.1490\" k3=\"-0.2609\" />\n   <vignetting model=\"pa\" focal=\"126\" aperture=\"5.6\" distance=\"2.14\" k1=\"-0.0759\" k2=\"0.3168\" k3=\"-0.5642\" />\n   <vignetting model=\"pa\" focal=\"126\" aperture=\"5.6\" distance=\"3.37\" k1=\"-0.0897\" k2=\"0.3501\" k3=\"-0.5729\" />\n   <vignetting model=\"pa\" focal=\"126\" aperture=\"5.6\" distance=\"7.85\" k1=\"-0.0991\" k2=\"0.3712\" k3=\"-0.5759\" />\n   <vignetting model=\"pa\" focal=\"126\" aperture=\"5.6\" distance=\"1000\" k1=\"-0.1105\" k2=\"0.3976\" k3=\"-0.5830\" />\n   <vignetting model=\"pa\" focal=\"126\" aperture=\"8\" distance=\"1.13\" k1=\"-0.0298\" k2=\"0.2574\" k3=\"-0.6313\" />\n   <vignetting model=\"pa\" focal=\"126\" aperture=\"8\" distance=\"1.55\" k1=\"-0.1425\" k2=\"0.5158\" k3=\"-0.6237\" />\n   <vignetting model=\"pa\" focal=\"126\" aperture=\"8\" distance=\"2.14\" k1=\"-0.1674\" k2=\"0.5562\" k3=\"-0.6022\" />\n   <vignetting model=\"pa\" focal=\"126\" aperture=\"8\" distance=\"3.37\" k1=\"-0.1664\" k2=\"0.5365\" k3=\"-0.5706\" />\n   <vignetting model=\"pa\" focal=\"126\" aperture=\"8\" distance=\"7.85\" k1=\"-0.1636\" k2=\"0.5129\" k3=\"-0.5401\" />\n   <vignetting model=\"pa\" focal=\"126\" aperture=\"8\" distance=\"1000\" k1=\"-0.1596\" k2=\"0.4852\" k3=\"-0.5072\" />\n   <vignetting model=\"pa\" focal=\"126\" aperture=\"22\" distance=\"1.13\" k1=\"-0.0863\" k2=\"0.2048\" k3=\"-0.2130\" />\n   <vignetting model=\"pa\" focal=\"126\" aperture=\"22\" distance=\"1.55\" k1=\"-0.0132\" k2=\"-0.0870\" k3=\"0.0526\" />\n   <vignetting model=\"pa\" focal=\"126\" aperture=\"22\" distance=\"2.14\" k1=\"-0.0149\" k2=\"-0.0875\" k3=\"0.0549\" />\n   <vignetting model=\"pa\" focal=\"126\" aperture=\"22\" distance=\"3.37\" k1=\"-0.0167\" k2=\"-0.0873\" k3=\"0.0562\" />\n   <vignetting model=\"pa\" focal=\"126\" aperture=\"22\" distance=\"7.85\" k1=\"-0.0192\" k2=\"-0.0825\" k3=\"0.0528\" />\n   <vignetting model=\"pa\" focal=\"126\" aperture=\"22\" distance=\"1000\" k1=\"-0.0215\" k2=\"-0.0808\" k3=\"0.0526\" />\n   <vignetting model=\"pa\" focal=\"146\" aperture=\"2.8\" distance=\"1.09\" k1=\"-1.5320\" k2=\"1.3743\" k3=\"-0.5718\" />\n   <vignetting model=\"pa\" focal=\"146\" aperture=\"2.8\" distance=\"1.53\" k1=\"-1.2257\" k2=\"0.8041\" k3=\"-0.2643\" />\n   <vignetting model=\"pa\" focal=\"146\" aperture=\"2.8\" distance=\"2.03\" k1=\"-0.9829\" k2=\"0.3818\" k3=\"-0.0693\" />\n   <vignetting model=\"pa\" focal=\"146\" aperture=\"2.8\" distance=\"3.31\" k1=\"-0.7381\" k2=\"-0.1379\" k3=\"0.2123\" />\n   <vignetting model=\"pa\" focal=\"146\" aperture=\"2.8\" distance=\"7.35\" k1=\"-0.6054\" k2=\"-0.4497\" k3=\"0.3972\" />\n   <vignetting model=\"pa\" focal=\"146\" aperture=\"2.8\" distance=\"1000\" k1=\"-0.5578\" k2=\"-0.5427\" k3=\"0.4461\" />\n   <vignetting model=\"pa\" focal=\"146\" aperture=\"4\" distance=\"1.09\" k1=\"0.0731\" k2=\"-1.3063\" k3=\"0.7510\" />\n   <vignetting model=\"pa\" focal=\"146\" aperture=\"4\" distance=\"1.53\" k1=\"0.1610\" k2=\"-1.1545\" k3=\"0.5743\" />\n   <vignetting model=\"pa\" focal=\"146\" aperture=\"4\" distance=\"2.03\" k1=\"0.1714\" k2=\"-0.9053\" k3=\"0.3236\" />\n   <vignetting model=\"pa\" focal=\"146\" aperture=\"4\" distance=\"3.31\" k1=\"0.1930\" k2=\"-0.8955\" k3=\"0.2964\" />\n   <vignetting model=\"pa\" focal=\"146\" aperture=\"4\" distance=\"7.35\" k1=\"0.1873\" k2=\"-0.8587\" k3=\"0.2694\" />\n   <vignetting model=\"pa\" focal=\"146\" aperture=\"4\" distance=\"1000\" k1=\"0.1800\" k2=\"-0.8189\" k3=\"0.2403\" />\n   <vignetting model=\"pa\" focal=\"146\" aperture=\"5.6\" distance=\"1.09\" k1=\"0.2242\" k2=\"-0.8533\" k3=\"0.2482\" />\n   <vignetting model=\"pa\" focal=\"146\" aperture=\"5.6\" distance=\"1.53\" k1=\"0.0494\" k2=\"-0.1751\" k3=\"-0.1698\" />\n   <vignetting model=\"pa\" focal=\"146\" aperture=\"5.6\" distance=\"2.03\" k1=\"-0.0384\" k2=\"0.1542\" k3=\"-0.4006\" />\n   <vignetting model=\"pa\" focal=\"146\" aperture=\"5.6\" distance=\"3.31\" k1=\"-0.0492\" k2=\"0.1825\" k3=\"-0.4106\" />\n   <vignetting model=\"pa\" focal=\"146\" aperture=\"5.6\" distance=\"7.35\" k1=\"-0.0577\" k2=\"0.2044\" k3=\"-0.4182\" />\n   <vignetting model=\"pa\" focal=\"146\" aperture=\"5.6\" distance=\"1000\" k1=\"-0.0660\" k2=\"0.2236\" k3=\"-0.4240\" />\n   <vignetting model=\"pa\" focal=\"146\" aperture=\"8\" distance=\"1.09\" k1=\"-0.0667\" k2=\"0.2809\" k3=\"-0.4995\" />\n   <vignetting model=\"pa\" focal=\"146\" aperture=\"8\" distance=\"1.53\" k1=\"-0.1134\" k2=\"0.3364\" k3=\"-0.3924\" />\n   <vignetting model=\"pa\" focal=\"146\" aperture=\"8\" distance=\"2.03\" k1=\"-0.1232\" k2=\"0.3524\" k3=\"-0.3854\" />\n   <vignetting model=\"pa\" focal=\"146\" aperture=\"8\" distance=\"3.31\" k1=\"-0.1192\" k2=\"0.3274\" k3=\"-0.3560\" />\n   <vignetting model=\"pa\" focal=\"146\" aperture=\"8\" distance=\"7.35\" k1=\"-0.1163\" k2=\"0.3077\" k3=\"-0.3330\" />\n   <vignetting model=\"pa\" focal=\"146\" aperture=\"8\" distance=\"1000\" k1=\"-0.1115\" k2=\"0.2825\" k3=\"-0.3071\" />\n   <vignetting model=\"pa\" focal=\"146\" aperture=\"22\" distance=\"1.09\" k1=\"-0.0084\" k2=\"-0.0952\" k3=\"0.0613\" />\n   <vignetting model=\"pa\" focal=\"146\" aperture=\"22\" distance=\"1.53\" k1=\"-0.0090\" k2=\"-0.1001\" k3=\"0.0670\" />\n   <vignetting model=\"pa\" focal=\"146\" aperture=\"22\" distance=\"2.03\" k1=\"-0.0109\" k2=\"-0.0984\" k3=\"0.0666\" />\n   <vignetting model=\"pa\" focal=\"146\" aperture=\"22\" distance=\"3.31\" k1=\"-0.0125\" k2=\"-0.0978\" k3=\"0.0668\" />\n   <vignetting model=\"pa\" focal=\"146\" aperture=\"22\" distance=\"7.35\" k1=\"-0.0137\" k2=\"-0.0971\" k3=\"0.0667\" />\n   <vignetting model=\"pa\" focal=\"146\" aperture=\"22\" distance=\"1000\" k1=\"-0.0154\" k2=\"-0.0966\" k3=\"0.0671\" />\n   <vignetting model=\"pa\" focal=\"200\" aperture=\"2.8\" distance=\"1.19\" k1=\"-1.0303\" k2=\"0.6055\" k3=\"-0.1752\" />\n   <vignetting model=\"pa\" focal=\"200\" aperture=\"2.8\" distance=\"1.67\" k1=\"-1.1577\" k2=\"0.9337\" k3=\"-0.3860\" />\n   <vignetting model=\"pa\" focal=\"200\" aperture=\"2.8\" distance=\"2.19\" k1=\"-1.2482\" k2=\"1.0887\" k3=\"-0.4674\" />\n   <vignetting model=\"pa\" focal=\"200\" aperture=\"2.8\" distance=\"3.54\" k1=\"-1.3940\" k2=\"1.3680\" k3=\"-0.6180\" />\n   <vignetting model=\"pa\" focal=\"200\" aperture=\"2.8\" distance=\"7.81\" k1=\"-1.4580\" k2=\"1.5006\" k3=\"-0.6932\" />\n   <vignetting model=\"pa\" focal=\"200\" aperture=\"2.8\" distance=\"1000\" k1=\"-1.4124\" k2=\"1.4011\" k3=\"-0.6377\" />\n   <vignetting model=\"pa\" focal=\"200\" aperture=\"4\" distance=\"1.19\" k1=\"-0.3288\" k2=\"-0.3502\" k3=\"0.2646\" />\n   <vignetting model=\"pa\" focal=\"200\" aperture=\"4\" distance=\"1.67\" k1=\"-0.0755\" k2=\"-0.7025\" k3=\"0.3988\" />\n   <vignetting model=\"pa\" focal=\"200\" aperture=\"4\" distance=\"2.19\" k1=\"0.0354\" k2=\"-0.9049\" k3=\"0.5008\" />\n   <vignetting model=\"pa\" focal=\"200\" aperture=\"4\" distance=\"3.54\" k1=\"0.0495\" k2=\"-0.8931\" k3=\"0.4797\" />\n   <vignetting model=\"pa\" focal=\"200\" aperture=\"4\" distance=\"7.81\" k1=\"0.0617\" k2=\"-0.8838\" k3=\"0.4607\" />\n   <vignetting model=\"pa\" focal=\"200\" aperture=\"4\" distance=\"1000\" k1=\"0.0785\" k2=\"-0.8900\" k3=\"0.4511\" />\n   <vignetting model=\"pa\" focal=\"200\" aperture=\"5.6\" distance=\"1.19\" k1=\"0.1157\" k2=\"-0.5536\" k3=\"0.1824\" />\n   <vignetting model=\"pa\" focal=\"200\" aperture=\"5.6\" distance=\"1.67\" k1=\"0.0231\" k2=\"-0.1627\" k3=\"-0.0860\" />\n   <vignetting model=\"pa\" focal=\"200\" aperture=\"5.6\" distance=\"2.19\" k1=\"0.0011\" k2=\"-0.0873\" k3=\"-0.1295\" />\n   <vignetting model=\"pa\" focal=\"200\" aperture=\"5.6\" distance=\"3.54\" k1=\"-0.0176\" k2=\"-0.0201\" k3=\"-0.1739\" />\n   <vignetting model=\"pa\" focal=\"200\" aperture=\"5.6\" distance=\"7.81\" k1=\"-0.0279\" k2=\"0.0173\" k3=\"-0.1994\" />\n   <vignetting model=\"pa\" focal=\"200\" aperture=\"5.6\" distance=\"1000\" k1=\"-0.0320\" k2=\"0.0306\" k3=\"-0.2075\" />\n   <vignetting model=\"pa\" focal=\"200\" aperture=\"8\" distance=\"1.19\" k1=\"-0.0685\" k2=\"0.1363\" k3=\"-0.1912\" />\n   <vignetting model=\"pa\" focal=\"200\" aperture=\"8\" distance=\"1.67\" k1=\"-0.0575\" k2=\"0.0686\" k3=\"-0.1057\" />\n   <vignetting model=\"pa\" focal=\"200\" aperture=\"8\" distance=\"2.19\" k1=\"-0.0508\" k2=\"0.0372\" k3=\"-0.0744\" />\n   <vignetting model=\"pa\" focal=\"200\" aperture=\"8\" distance=\"3.54\" k1=\"-0.0480\" k2=\"0.0229\" k3=\"-0.0604\" />\n   <vignetting model=\"pa\" focal=\"200\" aperture=\"8\" distance=\"7.81\" k1=\"-0.0467\" k2=\"0.0153\" k3=\"-0.0529\" />\n   <vignetting model=\"pa\" focal=\"200\" aperture=\"8\" distance=\"1000\" k1=\"-0.0464\" k2=\"0.0107\" k3=\"-0.0480\" />\n   <vignetting model=\"pa\" focal=\"200\" aperture=\"22\" distance=\"1.19\" k1=\"-0.0015\" k2=\"-0.1266\" k3=\"0.0811\" />\n   <vignetting model=\"pa\" focal=\"200\" aperture=\"22\" distance=\"1.67\" k1=\"-0.0040\" k2=\"-0.1239\" k3=\"0.0796\" />\n   <vignetting model=\"pa\" focal=\"200\" aperture=\"22\" distance=\"2.19\" k1=\"-0.0048\" k2=\"-0.1244\" k3=\"0.0805\" />\n   <vignetting model=\"pa\" focal=\"200\" aperture=\"22\" distance=\"3.54\" k1=\"-0.0055\" k2=\"-0.1242\" k3=\"0.0805\" />\n   <vignetting model=\"pa\" focal=\"200\" aperture=\"22\" distance=\"7.81\" k1=\"-0.0062\" k2=\"-0.1238\" k3=\"0.0802\" />\n   <vignetting model=\"pa\" focal=\"200\" aperture=\"22\" distance=\"1000\" k1=\"-0.0081\" k2=\"-0.1206\" k3=\"0.0778\" />\n  </calibration>\n </lens>\n <lens>\n  <maker>Zeiss</maker>\n  <model>Carl Zeiss Distagon T* 2.8/21 ZF.2</model>\n  <mount>Nikon F AI-S</mount>\n  <mount>Canon EF</mount>\n  <mount>Pentax KAF2</mount>\n  <cropfactor>1</cropfactor>\n  <calibration>\n   <distortion model=\"ptlens\" focal=\"21\" a=\"0.03083\" b=\"-0.0633\" c=\"0.01093\" />\n   <tca model=\"linear\" focal=\"21\" kr=\"1.0001\" kb=\"1.0001\" />\n  </calibration>\n </lens>\n</lensdatabase>"
+}

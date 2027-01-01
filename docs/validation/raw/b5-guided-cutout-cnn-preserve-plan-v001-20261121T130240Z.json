@@ -1,0 +1,34 @@
+{
+  "guides": "docs\\validation\\raw\\b5-guided-cutout-guides-v001-20261121T112442Z.json",
+  "manual": "docs\\validation\\raw\\b5-guided-cutout-manual-v001-20261121T112612Z.json",
+  "classical": "docs\\validation\\raw\\b5-guided-cutout-classical-v001-20261121T121737Z.json",
+  "schema_version": 1,
+  "created_utc": "20261121T130240Z",
+  "seed": 1729,
+  "steps": 8192,
+  "batch": 4,
+  "learning_rate": 0.0008,
+  "max_seconds": 1800,
+  "protocol": "Native RGB, quantized guide distance, trace and broad paint; validation manual guides included. Fitting samples are train only. Fixed final checkpoint.",
+  "hashes": {
+    "docs\\validation\\raw\\b5-guided-cutout-guides-v001-20261121T112442Z.json": "d1c2b96f7a5d7eeecea5e9446299207d3b3bb05d99fd17221982351f6af1debf",
+    "docs\\validation\\raw\\b5-guided-cutout-manual-v001-20261121T112612Z.json": "40ef83ac3d2b1fb36f7238f685711e690557896d4e5e74a7bd3e4f3541c92446",
+    "docs\\validation\\raw\\b5-guided-cutout-classical-v001-20261121T121737Z.json": "737a91cc92ff77471660e4912ce23e225f08c1fff2d2cb3abda6f26af56b8ed7",
+    "tests/guided_cutout_cnn.py": "f3c63e7dae8fe1feee750e84392b797f3b599802b114010280cd0c6d03096092",
+    "tests/study_guided_cutout_cnn.py": "1b411dee536c4683204eec64bd399296d29e45709bce026aaba0243b861af2a8",
+    "tests/study_guided_cutout_classical.py": "99913d9b4fa6fcf180647c3e47725a8e66d948d7f471c3ede8373514852671c2",
+    "tests/prepare_guided_cutout.py": "b28e28c7be23f1d07f057121b2be0a597506a0acbf1994c0334a08eadff33976",
+    "tests/click_segmentation.py": "cc729144d4b1991c10e8b2d712b902a874cfed91c934557f653badf9ffe5ad23",
+    "tests/segmentation_annotation.py": "118ac6c39de0f869581a4b8d03ddf53e44e13fa36b4667f22cdcdb73ae855b61"
+  },
+  "assets": "build-patch_detection\\guided-cnn-preserve-20261121T130240Z\\run",
+  "result": "docs\\validation\\raw\\b5-guided-cutout-cnn-preserve-result-v001-20261121T130240Z.json",
+  "comparison_plan": "b5-guided-cutout-cnn-long-plan-v001-20261121T123853Z.json",
+  "comparison_plan_sha256": "08938efd028696c8461cdfd3700a53aff18b0fd7dd98c5a3520a36740d9620b7",
+  "comparison_result_sha256": "4b3a55406c629d45049e2a2ac1977ebb677c4e7d4adae32351a46053e1c5e572",
+  "purpose": "Change only loss weights for correct guide foreground/background from 1/1 to 2/4. Pixels requiring correction retain weight 3. Same initialization and 8192-step schedule as the baseline.",
+  "preservation_weights": [
+    2,
+    4
+  ]
+}

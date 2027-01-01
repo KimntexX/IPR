@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-11-19T17:42:37.775931+00:00",
+  "model_id": "ipr-prompted-conv-v002",
+  "model_config_sha256": "c7d2031441e0098fd6404b06e6e631afa685431b4f789a75926fe01547e15ca0",
+  "manifest": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\docs\\validation\\raw\\b5-conv-pilot-input-v001-20261119T125017Z.json",
+  "manifest_sha256": "6ee993b24615df5c22c9874bfa6d02247354232b638e39a8d8346653bc81c328",
+  "synthetic_gate_sha256": "0860b54ee5c149c6cf438d2e7037ef64af6c8235acd033a17a4d31d49d4b79fc",
+  "input_concordance_sha256": "e7afa6ddef972fdaa948131dd614db7b3c087090ef30857f6c3bacd6e393c4f1",
+  "parameters": 2178273,
+  "seed": 1729,
+  "steps": 1024,
+  "side": 512,
+  "threads": 2,
+  "device": "cuda",
+  "precision": "FP32 TF32 off",
+  "learning_rate": 0.0003,
+  "optimizer": "Adam defaults except LR",
+  "batch_size": 1,
+  "augmentation": "none in first natural v002 control",
+  "initialization": "from scratch, no synthetic or v001 checkpoint transferred",
+  "loss": {
+    "BCE": 0.4,
+    "Dice": 0.4,
+    "click_BCE": 0.2
+  },
+  "sampler": "capture-balanced, object cycles without replacement",
+  "storage": "compact uint8 RGB/target, guides expanded on demand, bitwise input concordance verified",
+  "evaluation_steps": [
+    128,
+    256,
+    512,
+    768
+  ],
+  "max_wall_seconds": 1800,
+  "max_rss_bytes": 3221225472,
+  "cancel_flag": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\global-prompt-v002-20261119\\cancel-photo.flag",
+  "asset_directory": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\global-prompt-v002-20261119\\photo-1729-20261119T174237Z",
+  "code_sha256": {
+    "study_conv_segmentation.py": "60026ff31e623e4b94ffdb120dbf4202038e9c012a07f2ddbba61d1d3fa59036",
+    "conv_segmentation_data.py": "95b216bdf738f967f1b541b0bd1f8075a725b00e7571c23dfb3acfa7c7fbd631",
+    "prompted_conv_segmenter.py": "b26542a69a1e149e1389cbd410e724acce8c45d6bed45e1b73d4f685f61eedcf"
+  },
+  "qualification": "Development only, same exposed 5 validation photos/4groups, no final-test/production acceptance",
+  "endpoint": "Last checkpoint only, compare all objects/photo/group and training fit; no best checkpoint, seed or threshold selection",
+  "baseline_reuse": "Frozen v001 SAM/range512, identical RGB/target/guides per input concordance",
+  "limits": [
+    "Context, global conditioning, coordinates, point loss, sampler and LR change together",
+    "CUDA replaces CPU; strict cross-device FP32 trajectory parity is not claimed",
+    "Synthetic scores are not photographic scores"
+  ]
+}

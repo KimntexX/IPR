@@ -58,26 +58,57 @@ def unpack(archive, destination):
         package.extractall(destination)
 
 
+MANIFESTS = {'runtime': 'neural-runtime.json', 'model': 'neural-model.json', 'segmentation': 'segmentation-model.json'}
+
+
+def load(kind, manifest=None):
+    data = json.loads((manifest or ROOT / 'packaging' / MANIFESTS[kind]).read_text(encoding='utf-8'))
+    if data.get('schema_version') != 1:
+        raise ValueError('Unsupported neural asset manifest schema')
+    return data
+
+
+def fetch_runtime(data, output):
+    for item in data['packages']:
+        directory = item['directory']
+        if not re.fullmatch(r'[a-zA-Z0-9._-]+', directory):
+            raise ValueError('Unsafe package directory')
+        archive = Path(output) / f'{directory}.nupkg'
+        fetch(item, archive)
+        unpack(archive, Path(output) / directory)
+
+
+def fetch_segmentation(data, output):
+    """The detection model's two graphs, as IPR_SEGMENTATION_MODEL_DIR reads them."""
+    for part in ('encoder', 'decoder'):
+        fetch({'id': f'{data.get("model_id", "segmentation")}-{part}', 'url': data.get(f'{part}_url'),
+               'sha256': data.get(f'{part}_sha256')}, Path(output) / f'{part}.onnx')
+
+
+def prepare(output):
+    """Runtime, denoising model and detection model under output, each checked against its
+    manifest. Returns the paths ci.py and CMake take."""
+    output = Path(output)
+    sdk, model, segmentation = output / 'sdk', output / 'model' / 'denoise.onnx', output / 'segmentation'
+    fetch_runtime(load('runtime'), sdk)
+    fetch(load('model'), model)
+    fetch_segmentation(load('segmentation'), segmentation)
+    return {'sdk': sdk, 'model': model, 'segmentation': segmentation}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('kind', choices=['runtime', 'model'])
+    parser.add_argument('kind', choices=['runtime', 'model', 'segmentation'])
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--manifest', type=Path)
     args = parser.parse_args()
-    manifest = args.manifest or ROOT / 'packaging' / f'neural-{args.kind}.json'
-    data = json.loads(manifest.read_text(encoding='utf-8'))
-    if data.get('schema_version') != 1:
-        raise ValueError('Unsupported neural asset manifest schema')
+    data = load(args.kind, args.manifest)
     if args.kind == 'model':
         fetch(data, args.output)
+    elif args.kind == 'segmentation':
+        fetch_segmentation(data, args.output)
     else:
-        for item in data['packages']:
-            directory = item['directory']
-            if not re.fullmatch(r'[a-zA-Z0-9._-]+', directory):
-                raise ValueError('Unsafe package directory')
-            archive = args.output / f'{directory}.nupkg'
-            fetch(item, archive)
-            unpack(archive, args.output / directory)
+        fetch_runtime(data, args.output)
 
 
 if __name__ == '__main__':

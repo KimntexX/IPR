@@ -1,0 +1,532 @@
+{
+  "campaign_id": "p1-o6-tone-attribution-v001-20261205T112754Z",
+  "analyzer_version": 1,
+  "protocol": "P1 O6 and issue #31",
+  "protocol_version": 1,
+  "schema_version": 1,
+  "data_version": 1,
+  "measured_at_utc": "2026-12-05T11:27:54.686388+00:00",
+  "analyzer": "tests/audit_p1_tone_attribution.py",
+  "reference_commit": "67b0ac4dfc9c684f07858fc8a9ea1b38cad498da",
+  "candidate_commit": "8b88ebe",
+  "reference_sha256": "fe41c3629f6c7408d5b5fdddd4e593ca16b235156e5b2e251819006511373b1e",
+  "candidate_sha256": "a1780b29fcd9d82198e195458ff5a596a9d449b8e46263e217cbf90c3eda6c91",
+  "source": "IMG_7217.CR2",
+  "dcp_sha256": "9e60085ae947ce8658e7682fe1a62797e8c4d9176f624f96a22829123875fe9d",
+  "dcp_without_automatic_black_sha256": "fd527f20b3cf45384b2c20c5464b50bc8f982faeccdb0f8e373cba493b6cccb7",
+  "changed_dcp_tag": 51110,
+  "dcp_tag_value": 1,
+  "normalization_manifests": {
+    "reference": {
+      "original": "c01cd196f9d35141281e8d7852de4e19e9cbacddb4c7ed29bf8196b3676fc30c",
+      "with_controlled_identity": "98da084c403ae874b09b4c916cbe07cece2b598b79c41bf4192ab30921ca7353"
+    },
+    "candidate": {
+      "original": "e706769780f2c54dbeff591e087b02120ef997147ca282ba38bedd1d8b3f0c79",
+      "with_controlled_identity": "d64673e73242cc91517de6814be4a210f30a9214e373062711f6fe550d62fa86"
+    }
+  },
+  "results": [
+    {
+      "case": "neutre",
+      "recipe": {},
+      "reference": {
+        "dcp_profile": "Canon EOS 60D Camera Neutral",
+        "lcp_profile": "",
+        "lcp_sha256": "",
+        "raw_normalization": true,
+        "lens_geometry_applied": false,
+        "lens_vignetting_applied": false,
+        "chromatic_aberration_applied": false,
+        "shape": [
+          3464,
+          5202,
+          3
+        ],
+        "qt_version": "6.8.3",
+        "source_sha256": "6efa0f9ea9fd4d3fe2e6a1760d790c33260c5c10efc033737ce8e5e6c1e4d0ee",
+        "pixels_sha256": "8becb6b03a15d182f9bdf0e8406ac327157a3880bd29f6373053b2122f6bdd44",
+        "seconds": 8.248064429999886
+      },
+      "candidate": {
+        "dcp_profile": "Canon EOS 60D Camera Neutral",
+        "lcp_profile": "",
+        "lcp_sha256": "",
+        "raw_normalization": true,
+        "lens_geometry_applied": false,
+        "lens_vignetting_applied": false,
+        "chromatic_aberration_applied": false,
+        "shape": [
+          3464,
+          5202,
+          3
+        ],
+        "qt_version": "6.8.3",
+        "source_sha256": "6efa0f9ea9fd4d3fe2e6a1760d790c33260c5c10efc033737ce8e5e6c1e4d0ee",
+        "pixels_sha256": "25d12d4818414cd6f6ad0d790fdc13098773f2e38b29cdf954d4f240feac0ae0",
+        "seconds": 6.39057435299992
+      },
+      "metrics": {
+        "pixels": 18019728,
+        "mean_signed_dn16": [
+          1.109894666556565e-07,
+          -5.549473332782826e-07,
+          -4.661557599537573e-06
+        ],
+        "mae_dn16": [
+          4.972328106173412e-05,
+          8.768167865796865e-06,
+          3.163199799686211e-05
+        ],
+        "rmse_dn16": [
+          0.027218645997303156,
+          0.004862176096940015,
+          0.021162289525369745
+        ],
+        "p50_max_channel_dn16": 0,
+        "p95_max_channel_dn16": 0,
+        "p99_max_channel_dn16": 0,
+        "max_dn16": 27,
+        "identical_fraction": 0.999993729095134,
+        "above_1_255": 0.0,
+        "above_2_255": 0.0
+      }
+    },
+    {
+      "case": "hautes-lumieres",
+      "recipe": {
+        "feature": "highlights",
+        "value": -50
+      },
+      "reference": {
+        "dcp_profile": "Canon EOS 60D Camera Neutral",
+        "lcp_profile": "",
+        "lcp_sha256": "",
+        "raw_normalization": true,
+        "lens_geometry_applied": false,
+        "lens_vignetting_applied": false,
+        "chromatic_aberration_applied": false,
+        "shape": [
+          3464,
+          5202,
+          3
+        ],
+        "qt_version": "6.8.3",
+        "source_sha256": "6efa0f9ea9fd4d3fe2e6a1760d790c33260c5c10efc033737ce8e5e6c1e4d0ee",
+        "pixels_sha256": "6d0d4b57825282279a91d7e6349123d41f5f9b0a6cbb39e311d6bf5143fd7c10",
+        "seconds": 1.711651675000212
+      },
+      "candidate": {
+        "dcp_profile": "Canon EOS 60D Camera Neutral",
+        "lcp_profile": "",
+        "lcp_sha256": "",
+        "raw_normalization": true,
+        "lens_geometry_applied": false,
+        "lens_vignetting_applied": false,
+        "chromatic_aberration_applied": false,
+        "shape": [
+          3464,
+          5202,
+          3
+        ],
+        "qt_version": "6.8.3",
+        "source_sha256": "6efa0f9ea9fd4d3fe2e6a1760d790c33260c5c10efc033737ce8e5e6c1e4d0ee",
+        "pixels_sha256": "3096eb8cfdd1552c2a2da343fe572317b41a168b69091bdf3422f26e5d074898",
+        "seconds": 1.4721442939999179
+      },
+      "metrics": {
+        "pixels": 18019728,
+        "mean_signed_dn16": [
+          0.0,
+          -2.21978933311313e-07,
+          -4.939031266176715e-06
+        ],
+        "mae_dn16": [
+          4.106610266259291e-05,
+          7.880252132551612e-06,
+          2.5583072064128826e-05
+        ],
+        "rmse_dn16": [
+          0.023023589918764093,
+          0.00426641213802976,
+          0.017132181547336103
+        ],
+        "p50_max_channel_dn16": 0,
+        "p95_max_channel_dn16": 0,
+        "p99_max_channel_dn16": 0,
+        "max_dn16": 23,
+        "identical_fraction": 0.9999936736004006,
+        "above_1_255": 0.0,
+        "above_2_255": 0.0
+      }
+    },
+    {
+      "case": "noirs",
+      "recipe": {
+        "feature": "blacks",
+        "value": -40
+      },
+      "reference": {
+        "dcp_profile": "Canon EOS 60D Camera Neutral",
+        "lcp_profile": "",
+        "lcp_sha256": "",
+        "raw_normalization": true,
+        "lens_geometry_applied": false,
+        "lens_vignetting_applied": false,
+        "chromatic_aberration_applied": false,
+        "shape": [
+          3464,
+          5202,
+          3
+        ],
+        "qt_version": "6.8.3",
+        "source_sha256": "6efa0f9ea9fd4d3fe2e6a1760d790c33260c5c10efc033737ce8e5e6c1e4d0ee",
+        "pixels_sha256": "532ce12808a5320fa03f58d9b4b02e6b41b7bbb8f23cf86483ef5fdec2defb2e",
+        "seconds": 3.645260890999907
+      },
+      "candidate": {
+        "dcp_profile": "Canon EOS 60D Camera Neutral",
+        "lcp_profile": "",
+        "lcp_sha256": "",
+        "raw_normalization": true,
+        "lens_geometry_applied": false,
+        "lens_vignetting_applied": false,
+        "chromatic_aberration_applied": false,
+        "shape": [
+          3464,
+          5202,
+          3
+        ],
+        "qt_version": "6.8.3",
+        "source_sha256": "6efa0f9ea9fd4d3fe2e6a1760d790c33260c5c10efc033737ce8e5e6c1e4d0ee",
+        "pixels_sha256": "cb2c246366ce4aafd574a340edca74f49fbfadaba119439d2ac11bdc547fd754",
+        "seconds": 3.553925643999719
+      },
+      "metrics": {
+        "pixels": 18019728,
+        "mean_signed_dn16": [
+          3.884631332947978e-07,
+          -2.774736666391413e-07,
+          -1.0543999332287369e-06
+        ],
+        "mae_dn16": [
+          2.9689682330388117e-05,
+          4.828041799521058e-06,
+          1.1265430865549136e-05
+        ],
+        "rmse_dn16": [
+          0.015734103259335813,
+          0.002970465047618755,
+          0.009041224595810625
+        ],
+        "p50_max_channel_dn16": 0,
+        "p95_max_channel_dn16": 0,
+        "p99_max_channel_dn16": 0,
+        "max_dn16": 17,
+        "identical_fraction": 0.999993729095134,
+        "above_1_255": 0.0,
+        "above_2_255": 0.0
+      }
+    },
+    {
+      "case": "clarte",
+      "recipe": {
+        "feature": "clarity",
+        "value": 50
+      },
+      "reference": {
+        "dcp_profile": "Canon EOS 60D Camera Neutral",
+        "lcp_profile": "",
+        "lcp_sha256": "",
+        "raw_normalization": true,
+        "lens_geometry_applied": false,
+        "lens_vignetting_applied": false,
+        "chromatic_aberration_applied": false,
+        "shape": [
+          3464,
+          5202,
+          3
+        ],
+        "qt_version": "6.8.3",
+        "source_sha256": "6efa0f9ea9fd4d3fe2e6a1760d790c33260c5c10efc033737ce8e5e6c1e4d0ee",
+        "pixels_sha256": "894e53a092c2b27fad063b6fea6f2e977b0834888b0ff79888312af071d4146b",
+        "seconds": 3.9498517749998427
+      },
+      "candidate": {
+        "dcp_profile": "Canon EOS 60D Camera Neutral",
+        "lcp_profile": "",
+        "lcp_sha256": "",
+        "raw_normalization": true,
+        "lens_geometry_applied": false,
+        "lens_vignetting_applied": false,
+        "chromatic_aberration_applied": false,
+        "shape": [
+          3464,
+          5202,
+          3
+        ],
+        "qt_version": "6.8.3",
+        "source_sha256": "6efa0f9ea9fd4d3fe2e6a1760d790c33260c5c10efc033737ce8e5e6c1e4d0ee",
+        "pixels_sha256": "5c4633450178100a9f0a97689b8d36fd37ae45cf0791299c488db9e611538c35",
+        "seconds": 3.920111854999959
+      },
+      "metrics": {
+        "pixels": 18019728,
+        "mean_signed_dn16": [
+          1.8479746198166808e-05,
+          1.0710483532270854e-05,
+          7.93574686587944e-06
+        ],
+        "mae_dn16": [
+          0.0004039461638932619,
+          0.00023535316404331964,
+          0.0002346872272433857
+        ],
+        "rmse_dn16": [
+          0.03525972930615515,
+          0.01592690886649079,
+          0.026288322771364576
+        ],
+        "p50_max_channel_dn16": 0,
+        "p95_max_channel_dn16": 0,
+        "p99_max_channel_dn16": 0,
+        "max_dn16": 28,
+        "identical_fraction": 0.9992207429546106,
+        "above_1_255": 0.0,
+        "above_2_255": 0.0
+      }
+    },
+    {
+      "case": "voile-et-courbe",
+      "recipe": {
+        "feature": "dehaze",
+        "value": 50,
+        "toneCurves": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              0.25,
+              0.2
+            ],
+            [
+              0.65,
+              0.71
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          [],
+          [],
+          []
+        ]
+      },
+      "reference": {
+        "dcp_profile": "Canon EOS 60D Camera Neutral",
+        "lcp_profile": "",
+        "lcp_sha256": "",
+        "raw_normalization": true,
+        "lens_geometry_applied": false,
+        "lens_vignetting_applied": false,
+        "chromatic_aberration_applied": false,
+        "shape": [
+          3464,
+          5202,
+          3
+        ],
+        "qt_version": "6.8.3",
+        "source_sha256": "6efa0f9ea9fd4d3fe2e6a1760d790c33260c5c10efc033737ce8e5e6c1e4d0ee",
+        "pixels_sha256": "2a7d5b164f7da654ca2d94341c263de1a13ef8aa114ae5a10810e6731e625361",
+        "seconds": 5.67349854799977
+      },
+      "candidate": {
+        "dcp_profile": "Canon EOS 60D Camera Neutral",
+        "lcp_profile": "",
+        "lcp_sha256": "",
+        "raw_normalization": true,
+        "lens_geometry_applied": false,
+        "lens_vignetting_applied": false,
+        "chromatic_aberration_applied": false,
+        "shape": [
+          3464,
+          5202,
+          3
+        ],
+        "qt_version": "6.8.3",
+        "source_sha256": "6efa0f9ea9fd4d3fe2e6a1760d790c33260c5c10efc033737ce8e5e6c1e4d0ee",
+        "pixels_sha256": "1e1a5f7efcd57531dd0e107aff46fddb3c9650a700ea5dc616100cdadad330b7",
+        "seconds": 4.834070841000084
+      },
+      "metrics": {
+        "pixels": 18019728,
+        "mean_signed_dn16": [
+          2.447317739757226e-05,
+          9.045641532436006e-06,
+          -5.4939785994549975e-06
+        ],
+        "mae_dn16": [
+          0.0011937472086149135,
+          0.0007127188601292983,
+          0.0005899645100081422
+        ],
+        "rmse_dn16": [
+          0.03848360622810384,
+          0.02675700944915766,
+          0.027158433324847096
+        ],
+        "p50_max_channel_dn16": 0,
+        "p95_max_channel_dn16": 0,
+        "p99_max_channel_dn16": 0,
+        "max_dn16": 27,
+        "identical_fraction": 0.9975593416282421,
+        "above_1_255": 0.0,
+        "above_2_255": 0.0
+      }
+    },
+    {
+      "case": "netteté",
+      "recipe": {
+        "sharpening": {
+          "amount": 60,
+          "radius": 1.5,
+          "masking": 35
+        }
+      },
+      "reference": {
+        "dcp_profile": "Canon EOS 60D Camera Neutral",
+        "lcp_profile": "",
+        "lcp_sha256": "",
+        "raw_normalization": true,
+        "lens_geometry_applied": false,
+        "lens_vignetting_applied": false,
+        "chromatic_aberration_applied": false,
+        "shape": [
+          3464,
+          5202,
+          3
+        ],
+        "qt_version": "6.8.3",
+        "source_sha256": "6efa0f9ea9fd4d3fe2e6a1760d790c33260c5c10efc033737ce8e5e6c1e4d0ee",
+        "pixels_sha256": "3b55278899597eec0e31b6f56eb0155ef9b657c3c098896eef40b870d9ae78ce",
+        "seconds": 3.0679513719996976
+      },
+      "candidate": {
+        "dcp_profile": "Canon EOS 60D Camera Neutral",
+        "lcp_profile": "",
+        "lcp_sha256": "",
+        "raw_normalization": true,
+        "lens_geometry_applied": false,
+        "lens_vignetting_applied": false,
+        "chromatic_aberration_applied": false,
+        "shape": [
+          3464,
+          5202,
+          3
+        ],
+        "qt_version": "6.8.3",
+        "source_sha256": "6efa0f9ea9fd4d3fe2e6a1760d790c33260c5c10efc033737ce8e5e6c1e4d0ee",
+        "pixels_sha256": "81bed87aea676e3fe201ed29d8b37c9a712fde86551a80a485af167abe021c1a",
+        "seconds": 3.3609514700001455
+      },
+      "metrics": {
+        "pixels": 18019728,
+        "mean_signed_dn16": [
+          16.433150045328098,
+          8.912689303634329,
+          1.2234646938066989
+        ],
+        "mae_dn16": [
+          52.88367116307194,
+          38.1690519967893,
+          28.207402853139627
+        ],
+        "rmse_dn16": [
+          268.2732933028785,
+          194.17946420734063,
+          194.56918018058306
+        ],
+        "p50_max_channel_dn16": 0,
+        "p95_max_channel_dn16": 323,
+        "p99_max_channel_dn16": 1346,
+        "max_dn16": 65535,
+        "identical_fraction": 0.8571647141399693,
+        "above_1_255": 0.05596249843504852,
+        "above_2_255": 0.03723818694710597
+      }
+    },
+    {
+      "case": "bruit-couleur",
+      "recipe": {
+        "denoise": {
+          "luminance": 0,
+          "chrominance": 50
+        }
+      },
+      "reference": {
+        "dcp_profile": "Canon EOS 60D Camera Neutral",
+        "lcp_profile": "",
+        "lcp_sha256": "",
+        "raw_normalization": true,
+        "lens_geometry_applied": false,
+        "lens_vignetting_applied": false,
+        "chromatic_aberration_applied": false,
+        "shape": [
+          3464,
+          5202,
+          3
+        ],
+        "qt_version": "6.8.3",
+        "source_sha256": "6efa0f9ea9fd4d3fe2e6a1760d790c33260c5c10efc033737ce8e5e6c1e4d0ee",
+        "pixels_sha256": "16de9b29d65205924a4346f5b3c0a949d1fbbebff0da391761042cae17b060cf",
+        "seconds": 8.355076719999943
+      },
+      "candidate": {
+        "dcp_profile": "Canon EOS 60D Camera Neutral",
+        "lcp_profile": "",
+        "lcp_sha256": "",
+        "raw_normalization": true,
+        "lens_geometry_applied": false,
+        "lens_vignetting_applied": false,
+        "chromatic_aberration_applied": false,
+        "shape": [
+          3464,
+          5202,
+          3
+        ],
+        "qt_version": "6.8.3",
+        "source_sha256": "6efa0f9ea9fd4d3fe2e6a1760d790c33260c5c10efc033737ce8e5e6c1e4d0ee",
+        "pixels_sha256": "02a03cb1bb1ffefdb206b6092f8fb5057502559d23e5987ab7d497560b3468c6",
+        "seconds": 7.12443023600008
+      },
+      "metrics": {
+        "pixels": 18019728,
+        "mean_signed_dn16": [
+          -0.0001048850459895954,
+          4.600513392876962e-05,
+          0.00012147797125461606
+        ],
+        "mae_dn16": [
+          0.0008265385581846741,
+          0.0002947325287040959,
+          0.0005349137345469365
+        ],
+        "rmse_dn16": [
+          0.029844437838760566,
+          0.017870987390226977,
+          0.02357498153293444
+        ],
+        "p50_max_channel_dn16": 0,
+        "p95_max_channel_dn16": 0,
+        "p99_max_channel_dn16": 0,
+        "max_dn16": 11,
+        "identical_fraction": 0.9983800532394274,
+        "above_1_255": 0.0,
+        "above_2_255": 0.0
+      }
+    }
+  ]
+}

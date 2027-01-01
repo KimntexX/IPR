@@ -1,0 +1,71 @@
+{
+    "campaign_id":  "p3-sequencer-e7-paths-v001-20261201T182130Z",
+    "schema_version":  1,
+    "data_version":  1,
+    "measured_at_utc":  "2026-12-01T18:21:30Z",
+    "revision":  "851e2b1",
+    "linux":  {
+                  "compiler":  "GCC 13.3.0",
+                  "Qt":  "6.8.3",
+                  "LibRaw":  "0.21.2",
+                  "execution":  "Sequential WSL CTest with QT_QPA_PLATFORM=offscreen",
+                  "tests":  {
+                                "stackTests":  {
+                                                   "passed":  true,
+                                                   "elapsed_seconds":  23.18
+                                               },
+                                "imageLoadingTests":  {
+                                                          "passed":  true,
+                                                          "elapsed_seconds":  0.05
+                                                      },
+                                "prefetcherTests":  {
+                                                        "passed":  true,
+                                                        "elapsed_seconds":  3.11
+                                                    },
+                                "editorGeometryTests":  {
+                                                            "passed":  true,
+                                                            "elapsed_seconds":  3.39
+                                                        },
+                                "imageViewportQmlTests":  {
+                                                              "passed":  true,
+                                                              "elapsed_seconds":  4.69
+                                                          },
+                                "editorRawDevelopmentTests":  {
+                                                                  "passed":  true,
+                                                                  "elapsed_seconds":  11.36
+                                                              },
+                                "imageCacheControllerTests":  {
+                                                                  "passed":  true,
+                                                                  "elapsed_seconds":  5.75
+                                                              },
+                                "editorImageCacheTests":  {
+                                                              "passed":  true,
+                                                              "elapsed_seconds":  5.61
+                                                          }
+                            },
+                  "openingLatencyProbe":  {
+                                              "built":  false,
+                                              "first_source":  "tests/opening_latency_probe.cpp:378",
+                                              "removed_members":  [
+                                                                      "m_prefetchTaskActive",
+                                                                      "m_prefetchFile",
+                                                                      "m_prefetchTimer",
+                                                                      "m_prefetchQueue"
+                                                                  ]
+                                          }
+              },
+    "windows":  {
+                    "compiler":  "MSVC 2022",
+                    "Qt":  "6.11.2",
+                    "engine":  "DirectML",
+                    "test":  "editorNeuralTests",
+                    "executable_sha256":  "a8dbf5c534a1912ad90ef5ee3f4ff82216e248c969ab5b08208239b903cd0370",
+                    "source":  "6V1A9539.CR3",
+                    "source_sha256":  "8f97ae28841779db992572f31e4de7482c9bd123eaa4bee79967a6be74d631bf",
+                    "iso":  3200,
+                    "model_id":  "ipr-neural-denoise-final-beta1-step150000",
+                    "model_sha256":  "34c19dbfc2220e7342b6df884553c7852a068af23967d933f6ff349dedb146ae",
+                    "exit_code":  0,
+                    "observation":  "Activation changes the after view only, the before stays without the network; disabling restores the exact original; engine DirectML"
+                }
+}

@@ -1,0 +1,223 @@
+{
+  "schema_version": 1,
+  "created_utc": "20261122T191325Z",
+  "inputs": {
+    "docs\\validation\\raw\\b5-guided-cutout-user-gestures-result-v001-20261122T153915Z.json": "ca278701e982b8a0dfc613490fb35c0dba68d977ad017ca6d82eb3cc7e2ca5fb",
+    "docs\\validation\\raw\\b5-guided-cutout-geodesic-result-v001-20261122T190331Z.json": "28ab33e29f277d00f2370ebfe7db9955e6f5245ab5d9dfc07df3b2db6fee007b",
+    "docs\\validation\\raw\\b5-guided-cutout-geodesic-wide-result-v001-20261122T190514Z.json": "dd2559ba764110c065a0ce8813c0171958b94b59691a4cc447d60f89e5d95045"
+  },
+  "gallery": "build-patch_detection\\guided-cutout-geodesic-review-20261122T191325Z\\index.html",
+  "scope": "Illustrative native crops; no parameter tuning or additional independent validation.",
+  "records": [
+    {
+      "image": "IMG_8379_DxO.jpg",
+      "gesture": "trace",
+      "zone_choice": "gain",
+      "xywh_native": [
+        816,
+        1152,
+        192,
+        192
+      ],
+      "full_image_deltas_iou_points": [
+        -0.24171252177417335,
+        0.9734333106092063
+      ],
+      "local_counts": {
+        "Geste seul": {
+          "corrected": 0,
+          "degraded": 0
+        },
+        "8 px": {
+          "corrected": 182,
+          "degraded": 46
+        },
+        "12 px": {
+          "corrected": 771,
+          "degraded": 79
+        },
+        "Référence relue": {
+          "corrected": 1466,
+          "degraded": 0
+        }
+      },
+      "gesture_mask_sha256": "8c04ebc56ac5128d2ce87a3b502c68c172801bf46c6858b78976a0cf83d8ca02",
+      "truth_sha256": "e34a7f709f970031054078b9ecd62f46748497cf119deec577efddc63820606e"
+    },
+    {
+      "image": "IMG_8379_DxO.jpg",
+      "gesture": "paint",
+      "zone_choice": "loss",
+      "xywh_native": [
+        624,
+        1104,
+        192,
+        192
+      ],
+      "full_image_deltas_iou_points": [
+        0.01625654055947834,
+        -0.2835775767856985
+      ],
+      "local_counts": {
+        "Geste seul": {
+          "corrected": 0,
+          "degraded": 0
+        },
+        "8 px": {
+          "corrected": 133,
+          "degraded": 248
+        },
+        "12 px": {
+          "corrected": 180,
+          "degraded": 643
+        },
+        "Référence relue": {
+          "corrected": 1150,
+          "degraded": 0
+        }
+      },
+      "gesture_mask_sha256": "6628e89462f8c62e5052f8ffb9ae186f5f0c37c617840129a3ff476209956abb",
+      "truth_sha256": "e34a7f709f970031054078b9ecd62f46748497cf119deec577efddc63820606e"
+    },
+    {
+      "image": "7Y6A7618.jpg",
+      "gesture": "trace",
+      "zone_choice": "gain",
+      "xywh_native": [
+        4848,
+        3888,
+        192,
+        192
+      ],
+      "full_image_deltas_iou_points": [
+        0.15454542019517348,
+        0.3930030777490545
+      ],
+      "local_counts": {
+        "Geste seul": {
+          "corrected": 0,
+          "degraded": 0
+        },
+        "8 px": {
+          "corrected": 92,
+          "degraded": 0
+        },
+        "12 px": {
+          "corrected": 1417,
+          "degraded": 32
+        },
+        "Référence relue": {
+          "corrected": 1989,
+          "degraded": 0
+        }
+      },
+      "gesture_mask_sha256": "b4582a50cdbb1b3257d0da79664aec94e00e8fb334ae03a4b942f8810e724a50",
+      "truth_sha256": "48232c3a47f61c6b8283d6b0043d78a38ddd8e19b2f70a60386d50a602a4af09"
+    },
+    {
+      "image": "IMG_3951.JPG",
+      "gesture": "paint",
+      "zone_choice": "gain",
+      "xywh_native": [
+        2736,
+        2304,
+        192,
+        192
+      ],
+      "full_image_deltas_iou_points": [
+        0.05491348751311964,
+        0.17356061515421128
+      ],
+      "local_counts": {
+        "Geste seul": {
+          "corrected": 0,
+          "degraded": 0
+        },
+        "8 px": {
+          "corrected": 83,
+          "degraded": 0
+        },
+        "12 px": {
+          "corrected": 203,
+          "degraded": 1
+        },
+        "Référence relue": {
+          "corrected": 12947,
+          "degraded": 0
+        }
+      },
+      "gesture_mask_sha256": "726325f0eb668e7c79a386dd2995a6039daf433527503aa6a0e3e93c807859c5",
+      "truth_sha256": "6f1015fdafc21a1aec25d61c6ec777d2c3f47e0ea202e4d831219923a2bd60dc"
+    },
+    {
+      "image": "IMG_3986.JPG",
+      "gesture": "paint",
+      "zone_choice": "gain",
+      "xywh_native": [
+        2736,
+        2448,
+        192,
+        192
+      ],
+      "full_image_deltas_iou_points": [
+        0.018576962353222815,
+        0.10377785357488234
+      ],
+      "local_counts": {
+        "Geste seul": {
+          "corrected": 0,
+          "degraded": 0
+        },
+        "8 px": {
+          "corrected": 86,
+          "degraded": 7
+        },
+        "12 px": {
+          "corrected": 307,
+          "degraded": 5
+        },
+        "Référence relue": {
+          "corrected": 3313,
+          "degraded": 0
+        }
+      },
+      "gesture_mask_sha256": "0bd4bc7d40c03c828f2e3e4357d3d6d74a899c4f0a2d39789d06f9d828466d81",
+      "truth_sha256": "63f310c5877fe77f7d39c864d9645b71692fb26d1910e9c7432709dce6d38d48"
+    },
+    {
+      "image": "IMG_8109.jpg",
+      "gesture": "trace",
+      "zone_choice": "gain",
+      "xywh_native": [
+        240,
+        1392,
+        192,
+        192
+      ],
+      "full_image_deltas_iou_points": [
+        0.008596755051065719,
+        0.024975790280007404
+      ],
+      "local_counts": {
+        "Geste seul": {
+          "corrected": 0,
+          "degraded": 0
+        },
+        "8 px": {
+          "corrected": 142,
+          "degraded": 3
+        },
+        "12 px": {
+          "corrected": 394,
+          "degraded": 17
+        },
+        "Référence relue": {
+          "corrected": 5333,
+          "degraded": 0
+        }
+      },
+      "gesture_mask_sha256": "9cad059d338fe2e1dd65ab0af78fb69a786a6855bcf967b5a10cb8942643a892",
+      "truth_sha256": "5ba5234bb211fb3213d49ec58968726ed1cae59df86b6cec98e61a9f54f81f27"
+    }
+  ]
+}

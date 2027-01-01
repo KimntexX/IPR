@@ -1,0 +1,162 @@
+{
+ "schema_version": 1,
+ "data_version": "v001",
+ "campaign": "development-without-adobe-profiles",
+ "created_utc": "2026-12-03T19:59:42+00:00",
+ "candidate_commit": "71dd8dccb187031122ce1ff7a5d26a4c3a3447d5",
+ "method": "iprRenderServer at neutral settings, with the Adobe CameraRaw folder of the machine, then with IPR_ADOBE_CAMERARAW_DIR on an empty folder. Encoded sRGB levels, one pixel in sixteen.",
+ "photos": {
+  "6V1A0032.CR3": {
+   "sha256": "f32a27f60fff34a35215b18be688c2300e371ce27c5e4977cb70567a9e6e702d",
+   "adobe": {
+    "dcp_profile": "Canon EOS R6 Mark III Camera Neutral",
+    "lcp_profile": "Canon (Canon RF 24-105mm F2.8 L IS USM Z) v2 - RAW",
+    "luma_p01": 1.34,
+    "luma_median": 16.94,
+    "luma_p99": 226.98,
+    "clipped_percent": 0.4
+   },
+   "none": {
+    "dcp_profile": "",
+    "lcp_profile": "",
+    "luma_p01": 5.11,
+    "luma_median": 27.83,
+    "luma_p99": 157.34,
+    "clipped_percent": 0.243
+   }
+  },
+  "6V1A9539.CR3": {
+   "sha256": "8f97ae28841779db992572f31e4de7482c9bd123eaa4bee79967a6be74d631bf",
+   "adobe": {
+    "dcp_profile": "Canon EOS R6 Mark III Camera Neutral",
+    "lcp_profile": "Canon (Canon RF 24-105mm F2.8 L IS USM Z) v2 - RAW",
+    "luma_p01": 0.83,
+    "luma_median": 47.58,
+    "luma_p99": 88.7,
+    "clipped_percent": 0.0
+   },
+   "none": {
+    "dcp_profile": "",
+    "lcp_profile": "",
+    "luma_p01": 2.88,
+    "luma_median": 44.48,
+    "luma_p99": 64.06,
+    "clipped_percent": 0.0
+   }
+  },
+  "6V1A0064.CR3": {
+   "sha256": "af350c1ad03079873dc5ebcbe5ef4b23d14c921e6aeb151d5eced2ad9a7928ed",
+   "adobe": {
+    "dcp_profile": "Canon EOS R6 Mark III Camera Neutral",
+    "lcp_profile": "Canon (Canon RF 24-105mm F2.8 L IS USM Z) v2 - RAW",
+    "luma_p01": 6.63,
+    "luma_median": 73.17,
+    "luma_p99": 227.19,
+    "clipped_percent": 0.0
+   },
+   "none": {
+    "dcp_profile": "",
+    "lcp_profile": "",
+    "luma_p01": 20.36,
+    "luma_median": 57.57,
+    "luma_p99": 164.07,
+    "clipped_percent": 0.0
+   }
+  },
+  "6V1A9153.CR3": {
+   "sha256": "7f5e0baf7f9722401cc269a1b01deee35db9eba0d122ea88e98f638266f32b30",
+   "adobe": {
+    "dcp_profile": "Canon EOS R6 Mark III Camera Neutral",
+    "lcp_profile": "Canon (Canon RF 24-105mm F2.8 L IS USM Z) v2 - RAW",
+    "luma_p01": 16.28,
+    "luma_median": 143.03,
+    "luma_p99": 214.58,
+    "clipped_percent": 0.646
+   },
+   "none": {
+    "dcp_profile": "",
+    "lcp_profile": "",
+    "luma_p01": 26.55,
+    "luma_median": 90.34,
+    "luma_p99": 149.69,
+    "clipped_percent": 0.005
+   }
+  },
+  "IMG_4345.CR2": {
+   "sha256": "47c4d5a394e2e98335f686e14e0e26e1f1a00cb1e21e935caf7f438854a1cb5e",
+   "adobe": {
+    "dcp_profile": "Canon EOS 60D Camera Neutral",
+    "lcp_profile": "Canon (SIGMA 70-200mm F2.8 DG OS HSM S018) - RAW",
+    "luma_p01": 112.31,
+    "luma_median": 191.39,
+    "luma_p99": 251.52,
+    "clipped_percent": 0.616
+   },
+   "none": {
+    "dcp_profile": "",
+    "lcp_profile": "",
+    "luma_p01": 88.68,
+    "luma_median": 154.63,
+    "luma_p99": 255.0,
+    "clipped_percent": 10.613
+   }
+  },
+  "IMG_3135.CR2": {
+   "sha256": "7bf4440bcdafc359762d0db40e92dcbf1948886b6aa3ca250cecb96496309165",
+   "adobe": {
+    "dcp_profile": "Canon EOS 60D Camera Neutral",
+    "lcp_profile": "Canon (SIGMA 70-200mm F2.8 DG OS HSM S018) - RAW",
+    "luma_p01": 44.56,
+    "luma_median": 120.07,
+    "luma_p99": 181.9,
+    "clipped_percent": 0.0
+   },
+   "none": {
+    "dcp_profile": "",
+    "lcp_profile": "",
+    "luma_p01": 49.62,
+    "luma_median": 97.91,
+    "luma_p99": 148.33,
+    "clipped_percent": 0.054
+   }
+  },
+  "IMG_4173.CR2": {
+   "sha256": "6e5e0f451b39abab76d45a4d17131af5b69af3890bb4b70fa1cd4983aea4d390",
+   "adobe": {
+    "dcp_profile": "Canon EOS 60D Camera Neutral",
+    "lcp_profile": "Canon (SIGMA 70-200mm F2.8 DG OS HSM S018) - RAW",
+    "luma_p01": 6.56,
+    "luma_median": 161.61,
+    "luma_p99": 244.75,
+    "clipped_percent": 0.0
+   },
+   "none": {
+    "dcp_profile": "",
+    "lcp_profile": "",
+    "luma_p01": 17.13,
+    "luma_median": 128.46,
+    "luma_p99": 243.18,
+    "clipped_percent": 4.304
+   }
+  },
+  "IMG_4430.CR2": {
+   "sha256": "7140a372c50e7346c18594c01b02c998cc693c2ab274fdd8e035b027d6592230",
+   "adobe": {
+    "dcp_profile": "Canon EOS 60D Camera Neutral",
+    "lcp_profile": "Canon (SIGMA 70-200mm F2.8 DG OS HSM S018) - RAW",
+    "luma_p01": 0.02,
+    "luma_median": 2.36,
+    "luma_p99": 8.89,
+    "clipped_percent": 0.0
+   },
+   "none": {
+    "dcp_profile": "",
+    "lcp_profile": "",
+    "luma_p01": 0.35,
+    "luma_median": 6.4,
+    "luma_p99": 14.3,
+    "clipped_percent": 0.0
+   }
+  }
+ }
+}

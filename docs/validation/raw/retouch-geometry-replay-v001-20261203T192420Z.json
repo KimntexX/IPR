@@ -1,0 +1,1792 @@
+{
+    "campaign": "retouch-preview-export-geometry",
+    "candidate_commit": "8bfd6acf855801214c9b5dfc98b95562f35d96fe",
+    "candidate_dirty": true,
+    "created_utc": "2026-12-03T19:24:56.706Z",
+    "data_version": "v001",
+    "elapsed_ms": 36427,
+    "fixture": {
+        "brush_radius_long_side": 0.035,
+        "feather": 0.3,
+        "source": [
+            0.72,
+            0.63
+        ],
+        "target": [
+            0.32,
+            0.43
+        ],
+        "texture_formula": "level=.24+.12*u+.08*v+.035*sin(2*pi*117*u)*cos(2*pi*53*v); RGB=level*(.9,1,.8)"
+    },
+    "geometry_modes": [
+        "identity",
+        "rotation13",
+        "horizontal_mirror",
+        "quarter_turn",
+        "vertical20_horizontal-12"
+    ],
+    "initial_available_memory_bytes": 7284547584,
+    "invariants_passed": true,
+    "limitations": [
+        "Synthetic scenes, no real RAW/DCP or complete UI measurements",
+        "Preview/export MAE is descriptive, no post-hoc parity gate",
+        "No ground truth for semantic reconstruction",
+        "Memory is process peak including allocator retention, not per-case live allocations"
+    ],
+    "method": "Area-reduced input; preview geometry cubic, full geometry Lanczos. Total, no-retouch baseline, and correction-delta MAE in identical ROI (coverage > 0.1). Timings isolate applyOnCanvas, exclude geometry preparation, decode, display and IO. Sequential cases, single timing per case, no benchmark acceptance threshold.",
+    "peak_process_working_set_bytes": 796061696,
+    "preview_px": [
+        2048,
+        1024
+    ],
+    "probe_source_sha256": "48bc1794813725daa58cfdd768334280301b3390a5c84b6821bf338052b86b2c",
+    "records": [
+        {
+            "creation_rotation_deg": 0,
+            "full_apply_ms": 135.3695,
+            "full_not_done": 0,
+            "geometry_mode": 0,
+            "invariants_passed": true,
+            "kind": "remove",
+            "outside_pixels": 2081009,
+            "outside_preview_max_change": 0,
+            "preview_apply_ms": 86.5644,
+            "preview_not_done": 0,
+            "roi_baseline_mae_rgb": [
+                0,
+                0,
+                0
+            ],
+            "roi_response_mae_rgb": [
+                7.727449149720215e-06,
+                8.586544986873879e-06,
+                6.869080198478445e-06
+            ],
+            "roi_total_mae_rgb": [
+                7.727370004549293e-06,
+                8.586544986873879e-06,
+                6.869126019366874e-06
+            ],
+            "scene": "smooth",
+            "selected_pixels": 14309
+        },
+        {
+            "creation_rotation_deg": 0,
+            "full_apply_ms": 487.6221,
+            "full_not_done": 0,
+            "geometry_mode": 0,
+            "invariants_passed": true,
+            "kind": "heal",
+            "outside_pixels": 2081009,
+            "outside_preview_max_change": 0,
+            "preview_apply_ms": 66.3679,
+            "preview_not_done": 0,
+            "roi_baseline_mae_rgb": [
+                0,
+                0,
+                0
+            ],
+            "roi_response_mae_rgb": [
+                2.8050714789117373e-08,
+                3.6877484114650444e-08,
+                3.2477637441647e-08
+            ],
+            "roi_total_mae_rgb": [
+                2.8090287374578706e-08,
+                3.6877484114650444e-08,
+                3.242452686642257e-08
+            ],
+            "scene": "smooth",
+            "selected_pixels": 14309
+        },
+        {
+            "creation_rotation_deg": 0,
+            "full_apply_ms": 47.8036,
+            "full_not_done": 0,
+            "geometry_mode": 0,
+            "invariants_passed": true,
+            "kind": "clone",
+            "outside_pixels": 2081009,
+            "outside_preview_max_change": 0,
+            "preview_apply_ms": 10.2356,
+            "preview_not_done": 0,
+            "roi_baseline_mae_rgb": [
+                0,
+                0,
+                0
+            ],
+            "roi_response_mae_rgb": [
+                4.434487264655706e-06,
+                4.92688894555107e-06,
+                3.941841899944607e-06
+            ],
+            "roi_total_mae_rgb": [
+                4.434487264655706e-06,
+                4.92688894555107e-06,
+                3.941841899944607e-06
+            ],
+            "scene": "smooth",
+            "selected_pixels": 14309
+        },
+        {
+            "creation_rotation_deg": 17,
+            "full_apply_ms": 303.4453,
+            "full_not_done": 0,
+            "geometry_mode": 0,
+            "invariants_passed": true,
+            "kind": "remove",
+            "outside_pixels": 2080731,
+            "outside_preview_max_change": 0,
+            "preview_apply_ms": 126.5602,
+            "preview_not_done": 0,
+            "roi_baseline_mae_rgb": [
+                0,
+                0,
+                0
+            ],
+            "roi_response_mae_rgb": [
+                0.000951948065546231,
+                0.0007511548081187156,
+                0.0007695346383668724
+            ],
+            "roi_total_mae_rgb": [
+                0.0009519480863651778,
+                0.0007511548081187156,
+                0.0007695346883323448
+            ],
+            "scene": "smooth",
+            "selected_pixels": 14315
+        },
+        {
+            "creation_rotation_deg": 17,
+            "full_apply_ms": 631.8988,
+            "full_not_done": 0,
+            "geometry_mode": 0,
+            "invariants_passed": true,
+            "kind": "heal",
+            "outside_pixels": 2080731,
+            "outside_preview_max_change": 0,
+            "preview_apply_ms": 105.6873,
+            "preview_not_done": 0,
+            "roi_baseline_mae_rgb": [
+                0,
+                0,
+                0
+            ],
+            "roi_response_mae_rgb": [
+                0.0009480366382488953,
+                0.0007468065993168785,
+                0.0007660480841364512
+            ],
+            "roi_total_mae_rgb": [
+                0.0009480366320032112,
+                0.0007468065993168785,
+                0.0007660481101601348
+            ],
+            "scene": "smooth",
+            "selected_pixels": 14315
+        },
+        {
+            "creation_rotation_deg": 17,
+            "full_apply_ms": 196.5717,
+            "full_not_done": 0,
+            "geometry_mode": 0,
+            "invariants_passed": true,
+            "kind": "clone",
+            "outside_pixels": 2080731,
+            "outside_preview_max_change": 0,
+            "preview_apply_ms": 51.6182,
+            "preview_not_done": 0,
+            "roi_baseline_mae_rgb": [
+                0,
+                0,
+                0
+            ],
+            "roi_response_mae_rgb": [
+                0.0009726629603213045,
+                0.0007741722138744944,
+                0.0007879477206369068
+            ],
+            "roi_total_mae_rgb": [
+                0.0009726629415842523,
+                0.0007741722138744944,
+                0.0007879477206369068
+            ],
+            "scene": "smooth",
+            "selected_pixels": 14315
+        },
+        {
+            "creation_rotation_deg": 0,
+            "full_apply_ms": 286.3086,
+            "full_not_done": 0,
+            "geometry_mode": 1,
+            "invariants_passed": true,
+            "kind": "remove",
+            "outside_pixels": 2080719,
+            "outside_preview_max_change": 0,
+            "preview_apply_ms": 130.0815,
+            "preview_not_done": 0,
+            "roi_baseline_mae_rgb": [
+                0.001095499920980061,
+                0.000863543310343444,
+                0.0008853579133044689
+            ],
+            "roi_response_mae_rgb": [
+                0.0010266009066475304,
+                0.0008099147063537905,
+                0.0008298467431613872
+            ],
+            "roi_total_mae_rgb": [
+                0.0011678496376982337,
+                0.0009213633998892988,
+                0.0009440278191363757
+            ],
+            "scene": "smooth",
+            "selected_pixels": 14302
+        },
+        {
+            "creation_rotation_deg": 0,
+            "full_apply_ms": 623.3534,
+            "full_not_done": 0,
+            "geometry_mode": 1,
+            "invariants_passed": true,
+            "kind": "heal",
+            "outside_pixels": 2080719,
+            "outside_preview_max_change": 0,
+            "preview_apply_ms": 110.4696,
+            "preview_not_done": 0,
+            "roi_baseline_mae_rgb": [
+                0.001095499920980061,
+                0.000863543310343444,
+                0.0008853579133044689
+            ],
+            "roi_response_mae_rgb": [
+                0.0010230218606918045,
+                0.0008059406848141171,
+                0.0008266671685601694
+            ],
+            "roi_total_mae_rgb": [
+                0.0011659691053209663,
+                0.0009192738303303335,
+                0.0009423554122839719
+            ],
+            "scene": "smooth",
+            "selected_pixels": 14302
+        },
+        {
+            "creation_rotation_deg": 0,
+            "full_apply_ms": 191.9923,
+            "full_not_done": 0,
+            "geometry_mode": 1,
+            "invariants_passed": true,
+            "kind": "clone",
+            "outside_pixels": 2080719,
+            "outside_preview_max_change": 0,
+            "preview_apply_ms": 52.7341,
+            "preview_not_done": 0,
+            "roi_baseline_mae_rgb": [
+                0.001095499920980061,
+                0.000863543310343444,
+                0.0008853579133044689
+            ],
+            "roi_response_mae_rgb": [
+                0.0010281904204510889,
+                0.0008116814868797907,
+                0.0008312591975793157
+            ],
+            "roi_total_mae_rgb": [
+                0.0011703858909748964,
+                0.0009241810008839717,
+                0.0009462810680843236
+            ],
+            "scene": "smooth",
+            "selected_pixels": 14302
+        },
+        {
+            "creation_rotation_deg": 17,
+            "full_apply_ms": 281.7634,
+            "full_not_done": 0,
+            "geometry_mode": 1,
+            "invariants_passed": true,
+            "kind": "remove",
+            "outside_pixels": 2080721,
+            "outside_preview_max_change": 0,
+            "preview_apply_ms": 124.4291,
+            "preview_not_done": 0,
+            "roi_baseline_mae_rgb": [
+                0.0010955762718534246,
+                0.0008636034207697156,
+                0.0008854196033030321
+            ],
+            "roi_response_mae_rgb": [
+                0.00120909459736287,
+                0.0009537320246722146,
+                0.0009773238747322129
+            ],
+            "roi_total_mae_rgb": [
+                0.0012609101735531103,
+                0.0009947031013249235,
+                0.001019232417914294
+            ],
+            "scene": "smooth",
+            "selected_pixels": 14301
+        },
+        {
+            "creation_rotation_deg": 17,
+            "full_apply_ms": 618.4676,
+            "full_not_done": 0,
+            "geometry_mode": 1,
+            "invariants_passed": true,
+            "kind": "heal",
+            "outside_pixels": 2080721,
+            "outside_preview_max_change": 0,
+            "preview_apply_ms": 104.4725,
+            "preview_not_done": 0,
+            "roi_baseline_mae_rgb": [
+                0.0010955762718534246,
+                0.0008636034207697156,
+                0.0008854196033030321
+            ],
+            "roi_response_mae_rgb": [
+                0.0012057342214039527,
+                0.0009499930637748531,
+                0.0009743347821323349
+            ],
+            "roi_total_mae_rgb": [
+                0.0012588507551370355,
+                0.0009924121069229614,
+                0.001017400478993285
+            ],
+            "scene": "smooth",
+            "selected_pixels": 14301
+        },
+        {
+            "creation_rotation_deg": 17,
+            "full_apply_ms": 183.735,
+            "full_not_done": 0,
+            "geometry_mode": 1,
+            "invariants_passed": true,
+            "kind": "clone",
+            "outside_pixels": 2080721,
+            "outside_preview_max_change": 0,
+            "preview_apply_ms": 49.9961,
+            "preview_not_done": 0,
+            "roi_baseline_mae_rgb": [
+                0.0010955762718534246,
+                0.0008636034207697156,
+                0.0008854196033030321
+            ],
+            "roi_response_mae_rgb": [
+                0.0012286682640219992,
+                0.000975484114811559,
+                0.0009947236197268693
+            ],
+            "roi_total_mae_rgb": [
+                0.0012805337504018196,
+                0.0010165114076343769,
+                0.0010366760421971258
+            ],
+            "scene": "smooth",
+            "selected_pixels": 14301
+        },
+        {
+            "creation_rotation_deg": 0,
+            "full_apply_ms": 278.7512,
+            "full_not_done": 0,
+            "geometry_mode": 2,
+            "invariants_passed": true,
+            "kind": "remove",
+            "outside_pixels": 2081009,
+            "outside_preview_max_change": 0,
+            "preview_apply_ms": 123.952,
+            "preview_not_done": 0,
+            "roi_baseline_mae_rgb": [
+                0,
+                0,
+                0
+            ],
+            "roi_response_mae_rgb": [
+                7.727388749458194e-06,
+                8.586544986873879e-06,
+                6.869105191690316e-06
+            ],
+            "roi_total_mae_rgb": [
+                7.727355425175701e-06,
+                8.586544986873879e-06,
+                6.8691093572256275e-06
+            ],
+            "scene": "smooth",
+            "selected_pixels": 14309
+        },
+        {
+            "creation_rotation_deg": 0,
+            "full_apply_ms": 620.6606,
+            "full_not_done": 0,
+            "geometry_mode": 2,
+            "invariants_passed": true,
+            "kind": "heal",
+            "outside_pixels": 2081009,
+            "outside_preview_max_change": 0,
+            "preview_apply_ms": 131.2815,
+            "preview_not_done": 0,
+            "roi_baseline_mae_rgb": [
+                0,
+                0,
+                0
+            ],
+            "roi_response_mae_rgb": [
+                2.8569323935426417e-08,
+                3.6877484114650444e-08,
+                3.23693335235423e-08
+            ],
+            "roi_total_mae_rgb": [
+                2.8352716099217017e-08,
+                3.6877484114650444e-08,
+                3.247243052250735e-08
+            ],
+            "scene": "smooth",
+            "selected_pixels": 14309
+        },
+        {
+            "creation_rotation_deg": 0,
+            "full_apply_ms": 324.3517,
+            "full_not_done": 0,
+            "geometry_mode": 2,
+            "invariants_passed": true,
+            "kind": "clone",
+            "outside_pixels": 2081009,
+            "outside_preview_max_change": 0,
+            "preview_apply_ms": 105.455,
+            "preview_not_done": 0,
+            "roi_baseline_mae_rgb": [
+                0,
+                0,
+                0
+            ],
+            "roi_response_mae_rgb": [
+                4.435768166764059e-06,
+                4.92688894555107e-06,
+                3.941841899944607e-06
+            ],
+            "roi_total_mae_rgb": [
+                4.435255805920718e-06,
+                4.92688894555107e-06,
+                3.941841899944607e-06
+            ],
+            "scene": "smooth",
+            "selected_pixels": 14309
+        },
+        {
+            "creation_rotation_deg": 17,
+            "full_apply_ms": 360.4103,
+            "full_not_done": 0,
+            "geometry_mode": 2,
+            "invariants_passed": true,
+            "kind": "remove",
+            "outside_pixels": 2080731,
+            "outside_preview_max_change": 0,
+            "preview_apply_ms": 155.7867,
+            "preview_not_done": 0,
+            "roi_baseline_mae_rgb": [
+                0,
+                0,
+                0
+            ],
+            "roi_response_mae_rgb": [
+                0.0009519479666562335,
+                0.0007511554899392243,
+                0.000769535517967376
+            ],
+            "roi_total_mae_rgb": [
+                0.0009519479853932857,
+                0.0007511554899392243,
+                0.0007695355554414804
+            ],
+            "scene": "smooth",
+            "selected_pixels": 14315
+        },
+        {
+            "creation_rotation_deg": 17,
+            "full_apply_ms": 680.338,
+            "full_not_done": 0,
+            "geometry_mode": 2,
+            "invariants_passed": true,
+            "kind": "heal",
+            "outside_pixels": 2080731,
+            "outside_preview_max_change": 0,
+            "preview_apply_ms": 132.6174,
+            "preview_not_done": 0,
+            "roi_baseline_mae_rgb": [
+                0,
+                0,
+                0
+            ],
+            "roi_response_mae_rgb": [
+                0.0009480368735029945,
+                0.0007468068033425574,
+                0.0007660481309790816
+            ],
+            "roi_total_mae_rgb": [
+                0.0009480368943219413,
+                0.0007468068033425574,
+                0.0007660481309790816
+            ],
+            "scene": "smooth",
+            "selected_pixels": 14315
+        },
+        {
+            "creation_rotation_deg": 17,
+            "full_apply_ms": 205.5055,
+            "full_not_done": 0,
+            "geometry_mode": 2,
+            "invariants_passed": true,
+            "kind": "clone",
+            "outside_pixels": 2080731,
+            "outside_preview_max_change": 0,
+            "preview_apply_ms": 52.6516,
+            "preview_not_done": 0,
+            "roi_baseline_mae_rgb": [
+                0,
+                0,
+                0
+            ],
+            "roi_response_mae_rgb": [
+                0.0009726630404742497,
+                0.000774172447046699,
+                0.0007879480912141604
+            ],
+            "roi_total_mae_rgb": [
+                0.0009726630238190923,
+                0.000774172447046699,
+                0.0007879480912141604
+            ],
+            "scene": "smooth",
+            "selected_pixels": 14315
+        },
+        {
+            "creation_rotation_deg": 0,
+            "full_apply_ms": 477.2023,
+            "full_not_done": 0,
+            "geometry_mode": 3,
+            "invariants_passed": true,
+            "kind": "remove",
+            "outside_pixels": 2081009,
+            "outside_preview_max_change": 0,
+            "preview_apply_ms": 151.9536,
+            "preview_not_done": 0,
+            "roi_baseline_mae_rgb": [
+                4.436295106980992e-10,
+                8.878838516929563e-09,
+                6.158743958376899e-09
+            ],
+            "roi_response_mae_rgb": [
+                7.727201300369168e-06,
+                8.586428351885152e-06,
+                6.869121853831562e-06
+            ],
+            "roi_total_mae_rgb": [
+                7.727157562248395e-06,
+                8.58636378608782e-06,
+                6.86907811571079e-06
+            ],
+            "scene": "smooth",
+            "selected_pixels": 14309
+        },
+        {
+            "creation_rotation_deg": 0,
+            "full_apply_ms": 1003.5274,
+            "full_not_done": 0,
+            "geometry_mode": 3,
+            "invariants_passed": true,
+            "kind": "heal",
+            "outside_pixels": 2081009,
+            "outside_preview_max_change": 0,
+            "preview_apply_ms": 168.1271,
+            "preview_not_done": 0,
+            "roi_baseline_mae_rgb": [
+                4.436295106980992e-10,
+                8.878838516929563e-09,
+                6.158743958376899e-09
+            ],
+            "roi_response_mae_rgb": [
+                2.9239975120613215e-08,
+                3.877488544913856e-08,
+                3.351693850192095e-08
+            ],
+            "roi_total_mae_rgb": [
+                2.887132524552606e-08,
+                3.6919139467767635e-08,
+                3.371896696453933e-08
+            ],
+            "scene": "smooth",
+            "selected_pixels": 14309
+        },
+        {
+            "creation_rotation_deg": 0,
+            "full_apply_ms": 444.9317,
+            "full_not_done": 0,
+            "geometry_mode": 3,
+            "invariants_passed": true,
+            "kind": "clone",
+            "outside_pixels": 2081009,
+            "outside_preview_max_change": 0,
+            "preview_apply_ms": 65.2081,
+            "preview_not_done": 0,
+            "roi_baseline_mae_rgb": [
+                4.436295106980992e-10,
+                8.878838516929563e-09,
+                6.158743958376899e-09
+            ],
+            "roi_response_mae_rgb": [
+                4.436530459726104e-06,
+                4.936796671289994e-06,
+                3.9464135749492185e-06
+            ],
+            "roi_total_mae_rgb": [
+                4.435778580602339e-06,
+                4.9322000030735115e-06,
+                3.946469809675927e-06
+            ],
+            "scene": "smooth",
+            "selected_pixels": 14309
+        },
+        {
+            "creation_rotation_deg": 17,
+            "full_apply_ms": 347.1681,
+            "full_not_done": 0,
+            "geometry_mode": 3,
+            "invariants_passed": true,
+            "kind": "remove",
+            "outside_pixels": 2080731,
+            "outside_preview_max_change": 0,
+            "preview_apply_ms": 134.9547,
+            "preview_not_done": 0,
+            "roi_baseline_mae_rgb": [
+                4.4552546217022683e-10,
+                8.87928082315896e-09,
+                6.162408261793792e-09
+            ],
+            "roi_response_mae_rgb": [
+                0.0009519479271002346,
+                0.0007511555492732227,
+                0.0007695351859051741
+            ],
+            "roi_total_mae_rgb": [
+                0.0009519479479191814,
+                0.0007511555055534344,
+                0.0007695350755647559
+            ],
+            "scene": "smooth",
+            "selected_pixels": 14315
+        },
+        {
+            "creation_rotation_deg": 17,
+            "full_apply_ms": 736.5494,
+            "full_not_done": 0,
+            "geometry_mode": 3,
+            "invariants_passed": true,
+            "kind": "heal",
+            "outside_pixels": 2080731,
+            "outside_preview_max_change": 0,
+            "preview_apply_ms": 118.1798,
+            "preview_not_done": 0,
+            "roi_baseline_mae_rgb": [
+                4.4552546217022683e-10,
+                8.87928082315896e-09,
+                6.162408261793792e-09
+            ],
+            "roi_response_mae_rgb": [
+                0.0009480370057033068,
+                0.0007468075757254848,
+                0.0007660487253600137
+            ],
+            "roi_total_mae_rgb": [
+                0.0009480370431774112,
+                0.0007468070531699194,
+                0.000766048644166121
+            ],
+            "scene": "smooth",
+            "selected_pixels": 14315
+        },
+        {
+            "creation_rotation_deg": 17,
+            "full_apply_ms": 234.5884,
+            "full_not_done": 0,
+            "geometry_mode": 3,
+            "invariants_passed": true,
+            "kind": "clone",
+            "outside_pixels": 2080731,
+            "outside_preview_max_change": 0,
+            "preview_apply_ms": 53.0121,
+            "preview_not_done": 0,
+            "roi_baseline_mae_rgb": [
+                4.4552546217022683e-10,
+                8.87928082315896e-09,
+                6.162408261793792e-09
+            ],
+            "roi_response_mae_rgb": [
+                0.0009726628000154138,
+                0.0007741726281715363,
+                0.0007879478216087989
+            ],
+            "roi_total_mae_rgb": [
+                0.0009726628249981501,
+                0.0007741725136673288,
+                0.0007879478757380606
+            ],
+            "scene": "smooth",
+            "selected_pixels": 14315
+        },
+        {
+            "creation_rotation_deg": 0,
+            "full_apply_ms": 276.5046,
+            "full_not_done": 0,
+            "geometry_mode": 4,
+            "invariants_passed": true,
+            "kind": "remove",
+            "outside_pixels": 2079556,
+            "outside_preview_max_change": 0,
+            "preview_apply_ms": 171.7625,
+            "preview_not_done": 0,
+            "roi_baseline_mae_rgb": [
+                0.001124967387263846,
+                0.0008867282852982972,
+                0.0009091624272284476
+            ],
+            "roi_response_mae_rgb": [
+                0.0009104572726899357,
+                0.0007185233106564065,
+                0.0007360194683867298
+            ],
+            "roi_total_mae_rgb": [
+                0.0009752403137333682,
+                0.0007695436786443177,
+                0.0007883646628248572
+            ],
+            "scene": "smooth",
+            "selected_pixels": 15346
+        },
+        {
+            "creation_rotation_deg": 0,
+            "full_apply_ms": 736.5883,
+            "full_not_done": 0,
+            "geometry_mode": 4,
+            "invariants_passed": true,
+            "kind": "heal",
+            "outside_pixels": 2079556,
+            "outside_preview_max_change": 0,
+            "preview_apply_ms": 111.4809,
+            "preview_not_done": 0,
+            "roi_baseline_mae_rgb": [
+                0.001124967387263846,
+                0.0008867282852982972,
+                0.0009091624272284476
+            ],
+            "roi_response_mae_rgb": [
+                0.0009080596121554112,
+                0.0007158572709453194,
+                0.000733890556984614
+            ],
+            "roi_total_mae_rgb": [
+                0.0009731031195927549,
+                0.0007671688320536386,
+                0.0007864672767825471
+            ],
+            "scene": "smooth",
+            "selected_pixels": 15346
+        },
+        {
+            "creation_rotation_deg": 0,
+            "full_apply_ms": 211.7293,
+            "full_not_done": 0,
+            "geometry_mode": 4,
+            "invariants_passed": true,
+            "kind": "clone",
+            "outside_pixels": 2079556,
+            "outside_preview_max_change": 0,
+            "preview_apply_ms": 53.7098,
+            "preview_not_done": 0,
+            "roi_baseline_mae_rgb": [
+                0.001124967387263846,
+                0.0008867282852982972,
+                0.0009091624272284476
+            ],
+            "roi_response_mae_rgb": [
+                0.0009135086325814232,
+                0.0007219114973820687,
+                0.0007387327546637107
+            ],
+            "roi_total_mae_rgb": [
+                0.0009783371267302568,
+                0.0007729823483212682,
+                0.000791118389839581
+            ],
+            "scene": "smooth",
+            "selected_pixels": 15346
+        },
+        {
+            "creation_rotation_deg": 17,
+            "full_apply_ms": 338.162,
+            "full_not_done": 0,
+            "geometry_mode": 4,
+            "invariants_passed": true,
+            "kind": "remove",
+            "outside_pixels": 2079539,
+            "outside_preview_max_change": 0,
+            "preview_apply_ms": 143.3253,
+            "preview_not_done": 0,
+            "roi_baseline_mae_rgb": [
+                0.0011250406134668488,
+                0.0008867859782128506,
+                0.0009092215976640509
+            ],
+            "roi_response_mae_rgb": [
+                0.001237043355275692,
+                0.0009760299988234225,
+                0.0009999787095665892
+            ],
+            "roi_total_mae_rgb": [
+                0.001178855510867353,
+                0.0009302169851698989,
+                0.0009529655566818359
+            ],
+            "scene": "smooth",
+            "selected_pixels": 15345
+        },
+        {
+            "creation_rotation_deg": 17,
+            "full_apply_ms": 725.4329,
+            "full_not_done": 0,
+            "geometry_mode": 4,
+            "invariants_passed": true,
+            "kind": "heal",
+            "outside_pixels": 2079539,
+            "outside_preview_max_change": 0,
+            "preview_apply_ms": 123.8806,
+            "preview_not_done": 0,
+            "roi_baseline_mae_rgb": [
+                0.0011250406134668488,
+                0.0008867859782128506,
+                0.0009092215976640509
+            ],
+            "roi_response_mae_rgb": [
+                0.0012340560560313448,
+                0.0009727082158502285,
+                0.0009973216946329345
+            ],
+            "roi_total_mae_rgb": [
+                0.001176233816395446,
+                0.0009273025918838138,
+                0.0009506358846696746
+            ],
+            "scene": "smooth",
+            "selected_pixels": 15345
+        },
+        {
+            "creation_rotation_deg": 17,
+            "full_apply_ms": 224.3478,
+            "full_not_done": 0,
+            "geometry_mode": 4,
+            "invariants_passed": true,
+            "kind": "clone",
+            "outside_pixels": 2079539,
+            "outside_preview_max_change": 0,
+            "preview_apply_ms": 56.0043,
+            "preview_not_done": 0,
+            "roi_baseline_mae_rgb": [
+                0.0011250406134668488,
+                0.0008867859782128506,
+                0.0009092215976640509
+            ],
+            "roi_response_mae_rgb": [
+                0.0012560251569778999,
+                0.0009971284485671217,
+                0.0010168523208137132
+            ],
+            "roi_total_mae_rgb": [
+                0.0011981664320745932,
+                0.0009516793670076313,
+                0.0009701323979217092
+            ],
+            "scene": "smooth",
+            "selected_pixels": 15345
+        },
+        {
+            "creation_rotation_deg": 0,
+            "full_apply_ms": 140.0014,
+            "full_not_done": 0,
+            "geometry_mode": 0,
+            "invariants_passed": true,
+            "kind": "remove",
+            "outside_pixels": 2081009,
+            "outside_preview_max_change": 0,
+            "preview_apply_ms": 101.8929,
+            "preview_not_done": 0,
+            "roi_baseline_mae_rgb": [
+                0,
+                0,
+                0
+            ],
+            "roi_response_mae_rgb": [
+                0.0006140262311305863,
+                0.0006822513200192175,
+                0.0005458006236328086
+            ],
+            "roi_total_mae_rgb": [
+                0.000614026165523405,
+                0.0006822513137709146,
+                0.0005458006663295456
+            ],
+            "scene": "texture",
+            "selected_pixels": 14309
+        },
+        {
+            "creation_rotation_deg": 0,
+            "full_apply_ms": 473.401,
+            "full_not_done": 0,
+            "geometry_mode": 0,
+            "invariants_passed": true,
+            "kind": "heal",
+            "outside_pixels": 2081009,
+            "outside_preview_max_change": 0,
+            "preview_apply_ms": 66.753,
+            "preview_not_done": 0,
+            "roi_baseline_mae_rgb": [
+                0,
+                0,
+                0
+            ],
+            "roi_response_mae_rgb": [
+                1.3136694587762438e-05,
+                1.459628774715058e-05,
+                1.1676824420276066e-05
+            ],
+            "roi_total_mae_rgb": [
+                1.313668833945947e-05,
+                1.4596275250544646e-05,
+                1.167679734429654e-05
+            ],
+            "scene": "texture",
+            "selected_pixels": 14309
+        },
+        {
+            "creation_rotation_deg": 0,
+            "full_apply_ms": 34.4552,
+            "full_not_done": 0,
+            "geometry_mode": 0,
+            "invariants_passed": true,
+            "kind": "clone",
+            "outside_pixels": 2081009,
+            "outside_preview_max_change": 0,
+            "preview_apply_ms": 8.6468,
+            "preview_not_done": 0,
+            "roi_baseline_mae_rgb": [
+                0,
+                0,
+                0
+            ],
+            "roi_response_mae_rgb": [
+                1.1915707456564885e-05,
+                1.3239697862182975e-05,
+                1.0591864927450361e-05
+            ],
+            "roi_total_mae_rgb": [
+                1.1915707456564885e-05,
+                1.3239697862182975e-05,
+                1.0591864927450361e-05
+            ],
+            "scene": "texture",
+            "selected_pixels": 14309
+        },
+        {
+            "creation_rotation_deg": 17,
+            "full_apply_ms": 309.7144,
+            "full_not_done": 0,
+            "geometry_mode": 0,
+            "invariants_passed": true,
+            "kind": "remove",
+            "outside_pixels": 2080731,
+            "outside_preview_max_change": 0,
+            "preview_apply_ms": 143.3784,
+            "preview_not_done": 0,
+            "roi_baseline_mae_rgb": [
+                0,
+                0,
+                0
+            ],
+            "roi_response_mae_rgb": [
+                0.001553300329117437,
+                0.0014194986681150383,
+                0.0013041021370654585
+            ],
+            "roi_total_mae_rgb": [
+                0.001553300271865333,
+                0.0014194986743607224,
+                0.0013041021370654585
+            ],
+            "scene": "texture",
+            "selected_pixels": 14315
+        },
+        {
+            "creation_rotation_deg": 17,
+            "full_apply_ms": 654.5647,
+            "full_not_done": 0,
+            "geometry_mode": 0,
+            "invariants_passed": true,
+            "kind": "heal",
+            "outside_pixels": 2080731,
+            "outside_preview_max_change": 0,
+            "preview_apply_ms": 112.4153,
+            "preview_not_done": 0,
+            "roi_baseline_mae_rgb": [
+                0,
+                0,
+                0
+            ],
+            "roi_response_mae_rgb": [
+                0.0033155221737975887,
+                0.0033786676269788405,
+                0.0028707247168877057
+            ],
+            "roi_total_mae_rgb": [
+                0.0033155222227221138,
+                0.003378667597832315,
+                0.002870724751238968
+            ],
+            "scene": "texture",
+            "selected_pixels": 14315
+        },
+        {
+            "creation_rotation_deg": 17,
+            "full_apply_ms": 201.1524,
+            "full_not_done": 0,
+            "geometry_mode": 0,
+            "invariants_passed": true,
+            "kind": "clone",
+            "outside_pixels": 2080731,
+            "outside_preview_max_change": 0,
+            "preview_apply_ms": 51.9359,
+            "preview_not_done": 0,
+            "roi_baseline_mae_rgb": [
+                0,
+                0,
+                0
+            ],
+            "roi_response_mae_rgb": [
+                0.0033154733533672714,
+                0.003378611365856926,
+                0.0028706812583771447
+            ],
+            "roi_total_mae_rgb": [
+                0.00331547333046643,
+                0.003378611365856926,
+                0.0028706812583771447
+            ],
+            "scene": "texture",
+            "selected_pixels": 14315
+        },
+        {
+            "creation_rotation_deg": 0,
+            "full_apply_ms": 298.2042,
+            "full_not_done": 0,
+            "geometry_mode": 1,
+            "invariants_passed": true,
+            "kind": "remove",
+            "outside_pixels": 2080719,
+            "outside_preview_max_change": 0,
+            "preview_apply_ms": 137.5488,
+            "preview_not_done": 0,
+            "roi_baseline_mae_rgb": [
+                0.001304840825059467,
+                0.001096210239183951,
+                0.0010714523297325747
+            ],
+            "roi_response_mae_rgb": [
+                0.0015243706653508553,
+                0.001363730029682399,
+                0.0012724787255231024
+            ],
+            "roi_total_mae_rgb": [
+                0.0017044035004929318,
+                0.0015183227255767483,
+                0.001421143157701195
+            ],
+            "scene": "texture",
+            "selected_pixels": 14302
+        },
+        {
+            "creation_rotation_deg": 0,
+            "full_apply_ms": 623.943,
+            "full_not_done": 0,
+            "geometry_mode": 1,
+            "invariants_passed": true,
+            "kind": "heal",
+            "outside_pixels": 2080719,
+            "outside_preview_max_change": 0,
+            "preview_apply_ms": 111.9712,
+            "preview_not_done": 0,
+            "roi_baseline_mae_rgb": [
+                0.001304840825059467,
+                0.001096210239183951,
+                0.0010714523297325747
+            ],
+            "roi_response_mae_rgb": [
+                0.001415062014864235,
+                0.0012417015012803237,
+                0.0011751788699982
+            ],
+            "roi_total_mae_rgb": [
+                0.0016032307131476143,
+                0.0014053640991070107,
+                0.0013310922847112865
+            ],
+            "scene": "texture",
+            "selected_pixels": 14302
+        },
+        {
+            "creation_rotation_deg": 0,
+            "full_apply_ms": 192.9325,
+            "full_not_done": 0,
+            "geometry_mode": 1,
+            "invariants_passed": true,
+            "kind": "clone",
+            "outside_pixels": 2080719,
+            "outside_preview_max_change": 0,
+            "preview_apply_ms": 52.1103,
+            "preview_not_done": 0,
+            "roi_baseline_mae_rgb": [
+                0.001304840825059467,
+                0.001096210239183951,
+                0.0010714523297325747
+            ],
+            "roi_response_mae_rgb": [
+                0.0014150272322907978,
+                0.001241660136023596,
+                0.0011751467338343164
+            ],
+            "roi_total_mae_rgb": [
+                0.001603187800679002,
+                0.0014053141611503597,
+                0.0013310527135952089
+            ],
+            "scene": "texture",
+            "selected_pixels": 14302
+        },
+        {
+            "creation_rotation_deg": 17,
+            "full_apply_ms": 286.6643,
+            "full_not_done": 0,
+            "geometry_mode": 1,
+            "invariants_passed": true,
+            "kind": "remove",
+            "outside_pixels": 2080721,
+            "outside_preview_max_change": 0,
+            "preview_apply_ms": 137.6141,
+            "preview_not_done": 0,
+            "roi_baseline_mae_rgb": [
+                0.001304907684275824,
+                0.0010962598049243041,
+                0.001071505577286993
+            ],
+            "roi_response_mae_rgb": [
+                0.0019595092514804774,
+                0.0017895160152915307,
+                0.0016447894447633882
+            ],
+            "roi_total_mae_rgb": [
+                0.0020418503044218575,
+                0.0018638751644928482,
+                0.0017137008342540529
+            ],
+            "scene": "texture",
+            "selected_pixels": 14301
+        },
+        {
+            "creation_rotation_deg": 17,
+            "full_apply_ms": 632.4596,
+            "full_not_done": 0,
+            "geometry_mode": 1,
+            "invariants_passed": true,
+            "kind": "heal",
+            "outside_pixels": 2080721,
+            "outside_preview_max_change": 0,
+            "preview_apply_ms": 104.537,
+            "preview_not_done": 0,
+            "roi_baseline_mae_rgb": [
+                0.001304907684275824,
+                0.0010962598049243041,
+                0.001071505577286993
+            ],
+            "roi_response_mae_rgb": [
+                0.003551308491556605,
+                0.003563608644175518,
+                0.0030608539982122456
+            ],
+            "roi_total_mae_rgb": [
+                0.0035452020059106365,
+                0.0035406511677335954,
+                0.003051331670653044
+            ],
+            "scene": "texture",
+            "selected_pixels": 14301
+        },
+        {
+            "creation_rotation_deg": 17,
+            "full_apply_ms": 179.8608,
+            "full_not_done": 0,
+            "geometry_mode": 1,
+            "invariants_passed": true,
+            "kind": "clone",
+            "outside_pixels": 2080721,
+            "outside_preview_max_change": 0,
+            "preview_apply_ms": 50.3675,
+            "preview_not_done": 0,
+            "roi_baseline_mae_rgb": [
+                0.001304907684275824,
+                0.0010962598049243041,
+                0.001071505577286993
+            ],
+            "roi_response_mae_rgb": [
+                0.0035508470734168865,
+                0.0035630790137067625,
+                0.003060437806102248
+            ],
+            "roi_total_mae_rgb": [
+                0.0035447409535011173,
+                0.003540153369337735,
+                0.0030509330002496844
+            ],
+            "scene": "texture",
+            "selected_pixels": 14301
+        },
+        {
+            "creation_rotation_deg": 0,
+            "full_apply_ms": 286.8046,
+            "full_not_done": 0,
+            "geometry_mode": 2,
+            "invariants_passed": true,
+            "kind": "remove",
+            "outside_pixels": 2081009,
+            "outside_preview_max_change": 0,
+            "preview_apply_ms": 135.6777,
+            "preview_not_done": 0,
+            "roi_baseline_mae_rgb": [
+                0,
+                0,
+                0
+            ],
+            "roi_response_mae_rgb": [
+                0.0006140262519582628,
+                0.0006822513096053792,
+                0.0005458006465432529
+            ],
+            "roi_total_mae_rgb": [
+                0.0006140262415444245,
+                0.0006822513200192175,
+                0.000545800675702
+            ],
+            "scene": "texture",
+            "selected_pixels": 14309
+        },
+        {
+            "creation_rotation_deg": 0,
+            "full_apply_ms": 602.1116,
+            "full_not_done": 0,
+            "geometry_mode": 2,
+            "invariants_passed": true,
+            "kind": "heal",
+            "outside_pixels": 2081009,
+            "outside_preview_max_change": 0,
+            "preview_apply_ms": 106.0611,
+            "preview_not_done": 0,
+            "roi_baseline_mae_rgb": [
+                0,
+                0,
+                0
+            ],
+            "roi_response_mae_rgb": [
+                1.3136646684106353e-05,
+                1.4596308574827139e-05,
+                1.1676783806306776e-05
+            ],
+            "roi_total_mae_rgb": [
+                1.313663314611659e-05,
+                1.459628774715058e-05,
+                1.1676804633983335e-05
+            ],
+            "scene": "texture",
+            "selected_pixels": 14309
+        },
+        {
+            "creation_rotation_deg": 0,
+            "full_apply_ms": 179.3331,
+            "full_not_done": 0,
+            "geometry_mode": 2,
+            "invariants_passed": true,
+            "kind": "clone",
+            "outside_pixels": 2081009,
+            "outside_preview_max_change": 0,
+            "preview_apply_ms": 47.9361,
+            "preview_not_done": 0,
+            "roi_baseline_mae_rgb": [
+                0,
+                0,
+                0
+            ],
+            "roi_response_mae_rgb": [
+                1.191648432890052e-05,
+                1.3239697862182975e-05,
+                1.0591864927450361e-05
+            ],
+            "roi_total_mae_rgb": [
+                1.1916723847180944e-05,
+                1.3239697862182975e-05,
+                1.0591864927450361e-05
+            ],
+            "scene": "texture",
+            "selected_pixels": 14309
+        },
+        {
+            "creation_rotation_deg": 17,
+            "full_apply_ms": 286.9334,
+            "full_not_done": 0,
+            "geometry_mode": 2,
+            "invariants_passed": true,
+            "kind": "remove",
+            "outside_pixels": 2080731,
+            "outside_preview_max_change": 0,
+            "preview_apply_ms": 135.5841,
+            "preview_not_done": 0,
+            "roi_baseline_mae_rgb": [
+                0,
+                0,
+                0
+            ],
+            "roi_response_mae_rgb": [
+                0.001553299750350715,
+                0.0014194986660331435,
+                0.0013041024394606611
+            ],
+            "roi_total_mae_rgb": [
+                0.0015532997128766108,
+                0.001419498649377986,
+                0.0013041024738119234
+            ],
+            "scene": "texture",
+            "selected_pixels": 14315
+        },
+        {
+            "creation_rotation_deg": 17,
+            "full_apply_ms": 624.8818,
+            "full_not_done": 0,
+            "geometry_mode": 2,
+            "invariants_passed": true,
+            "kind": "heal",
+            "outside_pixels": 2080731,
+            "outside_preview_max_change": 0,
+            "preview_apply_ms": 105.2388,
+            "preview_not_done": 0,
+            "roi_baseline_mae_rgb": [
+                0,
+                0,
+                0
+            ],
+            "roi_response_mae_rgb": [
+                0.0033155225173102116,
+                0.003378667281384323,
+                0.0028707250786169066
+            ],
+            "roi_total_mae_rgb": [
+                0.00331552254541579,
+                0.003378667268892955,
+                0.00287072507341217
+            ],
+            "scene": "texture",
+            "selected_pixels": 14315
+        },
+        {
+            "creation_rotation_deg": 17,
+            "full_apply_ms": 186.1116,
+            "full_not_done": 0,
+            "geometry_mode": 2,
+            "invariants_passed": true,
+            "kind": "clone",
+            "outside_pixels": 2080731,
+            "outside_preview_max_change": 0,
+            "preview_apply_ms": 49.7022,
+            "preview_not_done": 0,
+            "roi_baseline_mae_rgb": [
+                0,
+                0,
+                0
+            ],
+            "roi_response_mae_rgb": [
+                0.003315473525123583,
+                0.003378611296113454,
+                0.002870681275032302
+            ],
+            "roi_total_mae_rgb": [
+                0.0033154734855675837,
+                0.003378611296113454,
+                0.002870681275032302
+            ],
+            "scene": "texture",
+            "selected_pixels": 14315
+        },
+        {
+            "creation_rotation_deg": 0,
+            "full_apply_ms": 420.6037,
+            "full_not_done": 0,
+            "geometry_mode": 3,
+            "invariants_passed": true,
+            "kind": "remove",
+            "outside_pixels": 2081009,
+            "outside_preview_max_change": 0,
+            "preview_apply_ms": 142.6312,
+            "preview_not_done": 0,
+            "roi_baseline_mae_rgb": [
+                6.022322676918093e-09,
+                5.948384425135076e-09,
+                4.080141837828997e-09
+            ],
+            "roi_response_mae_rgb": [
+                0.0006140261467784962,
+                0.0006822513741711766,
+                0.0005458005580256275
+            ],
+            "roi_total_mae_rgb": [
+                0.0006140260999162239,
+                0.0006822513304330558,
+                0.0005458006777847677
+            ],
+            "scene": "texture",
+            "selected_pixels": 14309
+        },
+        {
+            "creation_rotation_deg": 0,
+            "full_apply_ms": 753.2058,
+            "full_not_done": 0,
+            "geometry_mode": 3,
+            "invariants_passed": true,
+            "kind": "heal",
+            "outside_pixels": 2081009,
+            "outside_preview_max_change": 0,
+            "preview_apply_ms": 119.3615,
+            "preview_not_done": 0,
+            "roi_baseline_mae_rgb": [
+                6.022322676918093e-09,
+                5.948384425135076e-09,
+                4.080141837828997e-09
+            ],
+            "roi_response_mae_rgb": [
+                1.3136524842198486e-05,
+                1.4596346064644945e-05,
+                1.1676783806306776e-05
+            ],
+            "roi_total_mae_rgb": [
+                1.3136558166480979e-05,
+                1.4596258588403398e-05,
+                1.1676868158396839e-05
+            ],
+            "scene": "texture",
+            "selected_pixels": 14309
+        },
+        {
+            "creation_rotation_deg": 0,
+            "full_apply_ms": 322.5084,
+            "full_not_done": 0,
+            "geometry_mode": 3,
+            "invariants_passed": true,
+            "kind": "clone",
+            "outside_pixels": 2081009,
+            "outside_preview_max_change": 0,
+            "preview_apply_ms": 64.2063,
+            "preview_not_done": 0,
+            "roi_baseline_mae_rgb": [
+                6.022322676918093e-09,
+                5.948384425135076e-09,
+                4.080141837828997e-09
+            ],
+            "roi_response_mae_rgb": [
+                1.1921910980027863e-05,
+                1.3245673322587636e-05,
+                1.0596652168907353e-05
+            ],
+            "roi_total_mae_rgb": [
+                1.191989590232082e-05,
+                1.3243390609236815e-05,
+                1.0594931802823613e-05
+            ],
+            "scene": "texture",
+            "selected_pixels": 14309
+        },
+        {
+            "creation_rotation_deg": 17,
+            "full_apply_ms": 328.8724,
+            "full_not_done": 0,
+            "geometry_mode": 3,
+            "invariants_passed": true,
+            "kind": "remove",
+            "outside_pixels": 2080731,
+            "outside_preview_max_change": 0,
+            "preview_apply_ms": 142.7191,
+            "preview_not_done": 0,
+            "roi_baseline_mae_rgb": [
+                6.021880370688696e-09,
+                5.9500550041238706e-09,
+                4.083636420779906e-09
+            ],
+            "roi_response_mae_rgb": [
+                0.0015533004581949072,
+                0.0014194991084357637,
+                0.0013041023660738736
+            ],
+            "roi_total_mae_rgb": [
+                0.0015533003790829092,
+                0.0014194991167633423,
+                0.0013041023962613463
+            ],
+            "scene": "texture",
+            "selected_pixels": 14315
+        },
+        {
+            "creation_rotation_deg": 17,
+            "full_apply_ms": 676.964,
+            "full_not_done": 0,
+            "geometry_mode": 3,
+            "invariants_passed": true,
+            "kind": "heal",
+            "outside_pixels": 2080731,
+            "outside_preview_max_change": 0,
+            "preview_apply_ms": 107.9525,
+            "preview_not_done": 0,
+            "roi_baseline_mae_rgb": [
+                6.021880370688696e-09,
+                5.9500550041238706e-09,
+                4.083636420779906e-09
+            ],
+            "roi_response_mae_rgb": [
+                0.0033155226474286294,
+                0.0033786672511968503,
+                0.0028707246882616537
+            ],
+            "roi_total_mae_rgb": [
+                0.003315522601626946,
+                0.003378667357373479,
+                0.0028707247122034423
+            ],
+            "scene": "texture",
+            "selected_pixels": 14315
+        },
+        {
+            "creation_rotation_deg": 17,
+            "full_apply_ms": 217.4459,
+            "full_not_done": 0,
+            "geometry_mode": 3,
+            "invariants_passed": true,
+            "kind": "clone",
+            "outside_pixels": 2080731,
+            "outside_preview_max_change": 0,
+            "preview_apply_ms": 51.7056,
+            "preview_not_done": 0,
+            "roi_baseline_mae_rgb": [
+                6.021880370688696e-09,
+                5.9500550041238706e-09,
+                4.083636420779906e-09
+            ],
+            "roi_response_mae_rgb": [
+                0.0033154732961151677,
+                0.0033786111014563014,
+                0.002870680884677049
+            ],
+            "roi_total_mae_rgb": [
+                0.0033154732346992745,
+                0.003378611222206193,
+                0.002870680931519679
+            ],
+            "scene": "texture",
+            "selected_pixels": 14315
+        },
+        {
+            "creation_rotation_deg": 0,
+            "full_apply_ms": 288.2595,
+            "full_not_done": 0,
+            "geometry_mode": 4,
+            "invariants_passed": true,
+            "kind": "remove",
+            "outside_pixels": 2079556,
+            "outside_preview_max_change": 0,
+            "preview_apply_ms": 132.481,
+            "preview_not_done": 0,
+            "roi_baseline_mae_rgb": [
+                0.0013354552253570019,
+                0.0011206531631858007,
+                0.001096270411379347
+            ],
+            "roi_response_mae_rgb": [
+                0.001647193509651787,
+                0.0015414797287168767,
+                0.0013917536368802585
+            ],
+            "roi_total_mae_rgb": [
+                0.0017336761244160868,
+                0.0016179390743939954,
+                0.0014638308555598553
+            ],
+            "scene": "texture",
+            "selected_pixels": 15346
+        },
+        {
+            "creation_rotation_deg": 0,
+            "full_apply_ms": 619.5592,
+            "full_not_done": 0,
+            "geometry_mode": 4,
+            "invariants_passed": true,
+            "kind": "heal",
+            "outside_pixels": 2079556,
+            "outside_preview_max_change": 0,
+            "preview_apply_ms": 107.4014,
+            "preview_not_done": 0,
+            "roi_baseline_mae_rgb": [
+                0.0013354552253570019,
+                0.0011206531631858007,
+                0.001096270411379347
+            ],
+            "roi_response_mae_rgb": [
+                0.001320110459915277,
+                0.0011739123806359325,
+                0.0011002022943440153
+            ],
+            "roi_total_mae_rgb": [
+                0.0014339885546364717,
+                0.0012798525289110824,
+                0.0011962464334879924
+            ],
+            "scene": "texture",
+            "selected_pixels": 15346
+        },
+        {
+            "creation_rotation_deg": 0,
+            "full_apply_ms": 183.2579,
+            "full_not_done": 0,
+            "geometry_mode": 4,
+            "invariants_passed": true,
+            "kind": "clone",
+            "outside_pixels": 2079556,
+            "outside_preview_max_change": 0,
+            "preview_apply_ms": 50.488,
+            "preview_not_done": 0,
+            "roi_baseline_mae_rgb": [
+                0.0013354552253570019,
+                0.0011206531631858007,
+                0.001096270411379347
+            ],
+            "roi_response_mae_rgb": [
+                0.0013198190949256178,
+                0.0011735952993454095,
+                0.0010999456653923716
+            ],
+            "roi_total_mae_rgb": [
+                0.0014334996361380122,
+                0.0012793154627469252,
+                0.0011958117363397914
+            ],
+            "scene": "texture",
+            "selected_pixels": 15346
+        },
+        {
+            "creation_rotation_deg": 17,
+            "full_apply_ms": 311.3175,
+            "full_not_done": 0,
+            "geometry_mode": 4,
+            "invariants_passed": true,
+            "kind": "remove",
+            "outside_pixels": 2079539,
+            "outside_preview_max_change": 0,
+            "preview_apply_ms": 136.8595,
+            "preview_not_done": 0,
+            "roi_baseline_mae_rgb": [
+                0.0013355336930395221,
+                0.0011207166810344896,
+                0.0010963342435665261
+            ],
+            "roi_response_mae_rgb": [
+                0.0024666644038032265,
+                0.002350509774611104,
+                0.002094542717518034
+            ],
+            "roi_total_mae_rgb": [
+                0.002416812716147223,
+                0.002311379505936196,
+                0.002054375482425118
+            ],
+            "scene": "texture",
+            "selected_pixels": 15345
+        },
+        {
+            "creation_rotation_deg": 17,
+            "full_apply_ms": 643.8653,
+            "full_not_done": 0,
+            "geometry_mode": 4,
+            "invariants_passed": true,
+            "kind": "heal",
+            "outside_pixels": 2079539,
+            "outside_preview_max_change": 0,
+            "preview_apply_ms": 109.0472,
+            "preview_not_done": 0,
+            "roi_baseline_mae_rgb": [
+                0.0013355336930395221,
+                0.0011207166810344896,
+                0.0010963342435665261
+            ],
+            "roi_response_mae_rgb": [
+                0.0035851308492699054,
+                0.003592945702808538,
+                0.0030886346701885833
+            ],
+            "roi_total_mae_rgb": [
+                0.0034709764793199606,
+                0.0034834267029586695,
+                0.002991630826916202
+            ],
+            "scene": "texture",
+            "selected_pixels": 15345
+        },
+        {
+            "creation_rotation_deg": 17,
+            "full_apply_ms": 200.3235,
+            "full_not_done": 0,
+            "geometry_mode": 4,
+            "invariants_passed": true,
+            "kind": "clone",
+            "outside_pixels": 2079539,
+            "outside_preview_max_change": 0,
+            "preview_apply_ms": 52.6715,
+            "preview_not_done": 0,
+            "roi_baseline_mae_rgb": [
+                0.0013355336930395221,
+                0.0011207166810344896,
+                0.0010963342435665261
+            ],
+            "roi_response_mae_rgb": [
+                0.0035849126115922005,
+                0.0035926594160091765,
+                0.003088442730219988
+            ],
+            "roi_total_mae_rgb": [
+                0.0034705218477566104,
+                0.0034828390504918452,
+                0.0029912099421859446
+            ],
+            "scene": "texture",
+            "selected_pixels": 15345
+        }
+    ],
+    "schema_version": 1,
+    "source_px": [
+        4096,
+        2048
+    ],
+    "tool_sha256": "e36a25e7b62a66d5d127b46ee62b3614628a4765df737854c49bd39ec30e3aa5",
+    "units": "F32 linear RGB; absolute differences per channel, not encoded display levels"
+}

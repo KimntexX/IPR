@@ -1,0 +1,325 @@
+{
+  "schema_version": 1,
+  "data_version": 1,
+  "campaign_id": "p1-attribution-v001-20261129T204159Z",
+  "measured_at_utc": "20261129T204159Z",
+  "analyzer": "p1_attribution.py et editorGeometryTests --mask-weights (essai, non commités)",
+  "analyzer_sha256": "c9c4cd0f89fe4b193f615f3ccbf5e52dcc200953219d3c310130221de0ea9848",
+  "protocol": "Même binaire, une étape désactivée par une variable d'environnement d'essai : le noir automatique du DCP (5b8bae9 et suites) au neutre, puis le choix de l'entrée LCP (f2948c7, première entrée du profil comme avant la correction) avec la correction d'objectif. Mesures de la sonde audit_opencv_exit (P95 du maximum des écarts absolus par canal, DN16). Cartes de poids : masque radial +0,7 EV (centre 0,43 × 0,52, rayons 0,18 × 0,15) sur une image grise uniforme 4000 × 2667, différence masque actif moins inactif sur le vert, centre pondéré en fraction de l'image, aperçu contre export PNG.",
+  "base_commit": "06755a2",
+  "environment": "Windows 11, MSVC 2022 (Visual Studio 17), Qt 6.11.2, LibRaw 0.22.2, Release",
+  "experiment_switches_diff": "diff --git a/src/profiles/CameraProfileEngine.cpp b/src/profiles/CameraProfileEngine.cpp\nindex b44103c..1b9592b 100644\n--- a/src/profiles/CameraProfileEngine.cpp\n+++ b/src/profiles/CameraProfileEngine.cpp\n@@ -500,6 +500,7 @@ public:\n         // DefaultBlackRender: 0 (Auto, also when absent) or 1 (None); other values are reserved.\n         const double blackRender = numericValues(bytes, 51110).value(0, 0.0);\n         autoBlackRender = blackRender == 0.0;\n+        if (qEnvironmentVariableIsSet(\"IPR_EXP_NO_AUTO_BLACK\")) autoBlackRender = false; // ESSAI P1, jamais commité\n         baselineExposure = numericValues(bytes, 51109).value(0, 0.0);\n         if (!std::isfinite(baselineExposure) ||\n             std::abs(baselineExposure) > 16.0) {\n@@ -1657,6 +1658,7 @@ LcpData::Model selectLcpModel(const LcpData &profile,\n {\n     if (profile.models.size() == 1)\n         return profile.models.first();\n+    if (qEnvironmentVariableIsSet(\"IPR_EXP_LCP_FIRST_ENTRY\")) return profile.models.first(); // ESSAI P1, jamais commité\n     // The profile's ApertureValue is in APEX (Av = 2 log2 N: f/8 is 6), the photo's an f-number.\n     const double requestedAperture = capture.aperture > 0.0 ? 2.0 * std::log2(capture.aperture) : 0.0;\n     // A focus distance the decoder does not give (LibRaw has none for Canon) is taken as the\ndiff --git a/tests/editor_geometry_test.cpp b/tests/editor_geometry_test.cpp\nindex 6dcb747..d3fa618 100644\n--- a/tests/editor_geometry_test.cpp\n+++ b/tests/editor_geometry_test.cpp\n@@ -199,9 +199,80 @@ int photoAudit(const QString &source, const QString &destination)\n \n } // namespace\n \n+// ESSAI P1 (jamais commité) : carte de poids d'un masque radial, aperçu contre export,\n+// sur une image grise uniforme ; le centre est exprimé en fraction de la largeur et de la hauteur.\n+struct Weights { double cx = 0, cy = 0, total = 0; int width = 0, height = 0; };\n+Weights weightsOf(const QImage &masked, const QImage &plain)\n+{\n+    Weights w;\n+    w.width = masked.width();\n+    w.height = masked.height();\n+    for (int y = 0; y < masked.height(); ++y)\n+        for (int x = 0; x < masked.width(); ++x) {\n+            const QRgb a = masked.pixel(x, y), b = plain.pixel(x, y);\n+            if (qAlpha(a) != 255 || qAlpha(b) != 255)\n+                continue;\n+            const double d = std::max(0, qGreen(a) - qGreen(b));\n+            w.cx += d * (x + 0.5);\n+            w.cy += d * (y + 0.5);\n+            w.total += d;\n+        }\n+    if (w.total > 0) {\n+        w.cx /= w.total * w.width;\n+        w.cy /= w.total * w.height;\n+    }\n+    return w;\n+}\n+\n+int maskWeights(const QString &destination)\n+{\n+    QDir().mkpath(destination);\n+    QTemporaryDir scratch;\n+    QImage gray(4000, 2667, QImage::Format_RGBA8888);\n+    gray.fill(QColor(110, 110, 110, 255));\n+    const QString path = QDir(scratch.path()).filePath(QStringLiteral(\"gris.png\"));\n+    if (!gray.save(path, \"PNG\"))\n+        return 2;\n+    struct Case { const char *name; double rotation, vertical; bool crop; };\n+    for (const Case c : {Case{\"sans-geometrie\", 0, 0, false}, Case{\"rotation-perspective\", 11, 12, false},\n+                         Case{\"rotation-perspective-recadrage\", 11, 12, true}}) {\n+        ImageProvider provider;\n+        ImageEditor editor(&provider, nullptr, nullptr, controlledMemory);\n+        if (!awaitLoad(editor, path, 120000))\n+            return 2;\n+        const int mask = editor.addLocalMask(QStringLiteral(\"radial\"));\n+        settled(editor);\n+        editor.setLocalMaskShape(mask, 0, {{QStringLiteral(\"center\"), QVariantList{0.43, 0.52}},\n+                                         {QStringLiteral(\"radiusX\"), 0.18}, {QStringLiteral(\"radiusY\"), 0.15}});\n+        editor.setLocalMaskValue(mask, QStringLiteral(\"exposure\"), 0.7);\n+        editor.setGeometryValue(QStringLiteral(\"rotation\"), c.rotation);\n+        editor.setGeometryValue(QStringLiteral(\"vertical\"), c.vertical);\n+        if (c.crop)\n+            editor.setGeometryCrop(0.09, 0.08, 0.82, 0.84);\n+        settled(editor);\n+        const QImage maskedPreview = provider.image();\n+        const QString maskedPath = QDir(destination).filePath(QStringLiteral(\"%1-masque.png\").arg(c.name));\n+        exported(editor, maskedPath, QStringLiteral(\"PNG\"), 120000);\n+        editor.setLocalMaskVisible(mask, false);\n+        settled(editor);\n+        const QImage plainPreview = provider.image();\n+        const QString plainPath = QDir(destination).filePath(QStringLiteral(\"%1-sans.png\").arg(c.name));\n+        exported(editor, plainPath, QStringLiteral(\"PNG\"), 120000);\n+        const Weights p = weightsOf(maskedPreview, plainPreview);\n+        const Weights e = weightsOf(QImage(maskedPath), QImage(plainPath));\n+        std::cout << c.name << \" apercu \" << p.width << \"x\" << p.height << \" centre (\" << p.cx << \", \" << p.cy\n+                  << \") ; export \" << e.width << \"x\" << e.height << \" centre (\" << e.cx << \", \" << e.cy\n+                  << \") ; ecart en px d'apercu (\" << (e.cx - p.cx) * p.width << \", \" << (e.cy - p.cy) * p.height\n+                  << \")\\n\";\n+    }\n+    return 0;\n+}\n+\n int main(int argc, char **argv)\n {\n     QCoreApplication app(argc, argv);\n+    if (argc == 3 && QString::fromLocal8Bit(argv[1]) == QStringLiteral(\"--mask-weights\"))\n+        return maskWeights(QString::fromLocal8Bit(argv[2]));\n     if (argc == 4 && QString::fromLocal8Bit(argv[1]) == QStringLiteral(\"--photo-audit\"))\n         return photoAudit(QString::fromLocal8Bit(argv[2]), QString::fromLocal8Bit(argv[3]));\n     QTemporaryDir directory;\n",
+  "corpus": "tests/image/base (IMG_7217.CR2, _MG_7597.CR2, 6V1A0032.CR3, 6V1A9539.CR3)",
+  "results": {
+    "attribution": [
+      {
+        "case": "noir_auto",
+        "scene": "IMG_7217.CR2",
+        "p95_dn16": 1655,
+        "p99_dn16": 2057,
+        "mean_signed_dn16": [
+          -818.1,
+          -789.3,
+          -734.2
+        ],
+        "luminance_centre": [
+          0.02887,
+          0.01619
+        ],
+        "luminance_coins": [
+          0.05168,
+          0.03939
+        ],
+        "corner_ev_change": -0.3917,
+        "lcp_profile": "Canon (SIGMA 70-200mm F2.8 DG OS HSM S018) - RAW",
+        "dcp_profile": "Canon EOS 60D Camera Neutral",
+        "lens_geometry_applied": false,
+        "shape": [
+          3464,
+          5202,
+          3
+        ],
+        "codex_dev_vs_v0_7_122_p95_dn16": 1801
+      },
+      {
+        "case": "noir_auto",
+        "scene": "_MG_7597.CR2",
+        "p95_dn16": 1195,
+        "p99_dn16": 1312,
+        "mean_signed_dn16": [
+          -509.5,
+          -560.4,
+          -641.9
+        ],
+        "luminance_centre": [
+          0.54617,
+          0.53748
+        ],
+        "luminance_coins": [
+          0.64947,
+          0.6435
+        ],
+        "corner_ev_change": -0.0133,
+        "lcp_profile": "Canon (SIGMA 70-200mm F2.8 DG OS HSM S018) - RAW",
+        "dcp_profile": "Canon EOS 60D Camera Neutral",
+        "lens_geometry_applied": false,
+        "shape": [
+          3464,
+          5202,
+          3
+        ],
+        "codex_dev_vs_v0_7_122_p95_dn16": 1278
+      },
+      {
+        "case": "noir_auto",
+        "scene": "6V1A0032.CR3",
+        "p95_dn16": 0,
+        "p99_dn16": 0,
+        "mean_signed_dn16": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "luminance_centre": [
+          0.11829,
+          0.11829
+        ],
+        "luminance_coins": [
+          0.08519,
+          0.08519
+        ],
+        "corner_ev_change": 0.0,
+        "lcp_profile": "Canon (Canon RF 24-105mm F2.8 L IS USM Z) - RAW",
+        "dcp_profile": "Canon EOS R6 Mark III Camera Neutral",
+        "lens_geometry_applied": false,
+        "shape": [
+          6959,
+          4639,
+          3
+        ],
+        "codex_dev_vs_v0_7_122_p95_dn16": 0
+      },
+      {
+        "case": "noir_auto",
+        "scene": "6V1A9539.CR3",
+        "p95_dn16": 0,
+        "p99_dn16": 0,
+        "mean_signed_dn16": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "luminance_centre": [
+          0.08001,
+          0.08001
+        ],
+        "luminance_coins": [
+          0.17155,
+          0.17155
+        ],
+        "corner_ev_change": 0.0,
+        "lcp_profile": "Canon (Canon RF 24-105mm F2.8 L IS USM Z) - RAW",
+        "dcp_profile": "Canon EOS R6 Mark III Camera Neutral",
+        "lens_geometry_applied": false,
+        "shape": [
+          6959,
+          4639,
+          3
+        ],
+        "codex_dev_vs_v0_7_122_p95_dn16": 0
+      },
+      {
+        "case": "entree_lcp",
+        "scene": "IMG_7217.CR2",
+        "p95_dn16": 755,
+        "p99_dn16": 1880,
+        "mean_signed_dn16": [
+          -219.8,
+          -141.5,
+          -98.5
+        ],
+        "luminance_centre": [
+          0.01567,
+          0.01596
+        ],
+        "luminance_coins": [
+          0.04712,
+          0.03943
+        ],
+        "corner_ev_change": -0.2569,
+        "lcp_profile": "Canon (SIGMA 70-200mm F2.8 DG OS HSM S018) - RAW",
+        "dcp_profile": "Canon EOS 60D Camera Neutral",
+        "lens_geometry_applied": true,
+        "shape": [
+          3464,
+          5202,
+          3
+        ],
+        "codex_dev_vs_v0_7_122_p95_dn16": 1963
+      },
+      {
+        "case": "entree_lcp",
+        "scene": "_MG_7597.CR2",
+        "p95_dn16": 2703,
+        "p99_dn16": 3423,
+        "mean_signed_dn16": [
+          -1060.8,
+          -1049.0,
+          -1015.0
+        ],
+        "luminance_centre": [
+          0.53756,
+          0.5375
+        ],
+        "luminance_coins": [
+          0.69577,
+          0.64905
+        ],
+        "corner_ev_change": -0.1003,
+        "lcp_profile": "Canon (SIGMA 70-200mm F2.8 DG OS HSM S018) - RAW",
+        "dcp_profile": "Canon EOS 60D Camera Neutral",
+        "lens_geometry_applied": true,
+        "shape": [
+          3464,
+          5202,
+          3
+        ],
+        "codex_dev_vs_v0_7_122_p95_dn16": 3366
+      },
+      {
+        "case": "entree_lcp",
+        "scene": "6V1A0032.CR3",
+        "p95_dn16": 19073,
+        "p99_dn16": 40506,
+        "mean_signed_dn16": [
+          -97.2,
+          -101.0,
+          -104.5
+        ],
+        "luminance_centre": [
+          0.11831,
+          0.11832
+        ],
+        "luminance_coins": [
+          0.16006,
+          0.15185
+        ],
+        "corner_ev_change": -0.076,
+        "lcp_profile": "Canon (Canon RF 24-105mm F2.8 L IS USM Z) - RAW",
+        "dcp_profile": "Canon EOS R6 Mark III Camera Neutral",
+        "lens_geometry_applied": true,
+        "shape": [
+          6959,
+          4639,
+          3
+        ],
+        "codex_dev_vs_v0_7_122_p95_dn16": 17051
+      },
+      {
+        "case": "entree_lcp",
+        "scene": "6V1A9539.CR3",
+        "p95_dn16": 6498,
+        "p99_dn16": 11868,
+        "mean_signed_dn16": [
+          229.5,
+          196.1,
+          132.8
+        ],
+        "luminance_centre": [
+          0.08001,
+          0.08002
+        ],
+        "luminance_coins": [
+          0.17312,
+          0.17726
+        ],
+        "corner_ev_change": 0.034,
+        "lcp_profile": "Canon (Canon RF 24-105mm F2.8 L IS USM Z) - RAW",
+        "dcp_profile": "Canon EOS R6 Mark III Camera Neutral",
+        "lens_geometry_applied": true,
+        "shape": [
+          6959,
+          4639,
+          3
+        ],
+        "codex_dev_vs_v0_7_122_p95_dn16": 5256
+      }
+    ],
+    "mask_weights": [
+      {
+        "case": "sans-geometrie",
+        "preview": [
+          2048,
+          1366
+        ],
+        "export": [
+          4000,
+          2667
+        ],
+        "preview_centre": [
+          0.43,
+          0.520001
+        ],
+        "export_centre": [
+          0.43,
+          0.52
+        ],
+        "offset_preview_px": [
+          0.0005,
+          -0.0004
+        ]
+      },
+      {
+        "case": "rotation 11, vertical 12",
+        "preview": [
+          2048,
+          1366
+        ],
+        "export": [
+          4000,
+          2667
+        ],
+        "preview_centre": [
+          0.42894,
+          0.498743
+        ],
+        "export_centre": [
+          0.428941,
+          0.498736
+        ],
+        "offset_preview_px": [
+          0.002,
+          -0.0098
+        ]
+      },
+      {
+        "case": "rotation 11, vertical 12, recadrage 0.09 0.08 0.82 0.84",
+        "preview": [
+          1680,
+          1148
+        ],
+        "export": [
+          3280,
+          2241
+        ],
+        "preview_centre": [
+          0.414666,
+          0.523799
+        ],
+        "export_centre": [
+          0.414634,
+          0.523802
+        ],
+        "offset_preview_px": [
+          -0.0541,
+          0.0041
+        ]
+      }
+    ]
+  },
+  "conclusions": [
+    "Neutre du 60D : le noir automatique du DCP explique 92 % (IMG_7217, 1655/1801) et 93 % (_MG_7597, 1195/1278) du P95 mesuré par Codex, toujours vers le sombre ; aucun effet sur le R6 III dont le Camera Neutral porte DefaultBlackRender None. Correction voulue, calée sur Lightroom le 15/11.",
+    "Objectif sur 6V1A0032 : le choix de l'entrée LCP donne un P95 de 19073 DN16, du même ordre que les 17051 de Codex ; l'écart est surtout géométrique (P99 40506, moyenne signée −100). Avant f2948c7, IPR appliquait la première entrée du RF 24-105 F2.8 quelle que soit la focale. Reste à confronter le nouveau choix à un export Lightroom (#26).",
+    "Masques : les centres des cartes de poids coïncident à 0,06 px d'aperçu près, avec et sans géométrie ; l'écart de 6 px mesuré par Codex vient du seuil appliqué au rendu d'une photo, pas d'un déplacement du masque."
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-11-16T11:10:56.735861+00:00",
+  "parent_plan_sha256": "3e3f3a2d021542d21007e7a77aa192e733f8847bdd35eeafeca5d9c3b2fadeaf",
+  "manifest_sha256": "1d08f87d49ff93e6114ec5cf7b2700d235e146e03bfefb42dd50f348c17e76a0",
+  "scope": "Same four visual click prefixes on the person, fixed color/luminance witnesses only; no weight or parameter changes",
+  "witnesses": [
+    "luminance",
+    "color",
+    "combined"
+  ],
+  "manifest": {
+    "campaign": "b5-click-refinement-fixed-witnesses",
+    "data_version": "v001",
+    "threads": 8,
+    "max_side": 1024,
+    "cases": [
+      {
+        "id": "028bffd6c10b48af98a61693dd07decf-step0",
+        "image": "C:\\Users\\victo\\Pictures\\Escalade\\Les_petites_ministres\\IMG_3875.JPG",
+        "truth": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\annotations\\b5\\2e0b1020110e4ce38d9ab523d29eed0c\\mask.png",
+        "points": [
+          [
+            0.7729296527159395,
+            0.6059661620658949
+          ]
+        ],
+        "labels": [
+          1
+        ],
+        "session": "Canon EOS 60D|2025-01-11",
+        "camera": "Canon EOS 60D",
+        "split": "development",
+        "difficulty": "fond-simple",
+        "diagnostic_target": "Humain"
+      },
+      {
+        "id": "028bffd6c10b48af98a61693dd07decf-step1",
+        "image": "C:\\Users\\victo\\Pictures\\Escalade\\Les_petites_ministres\\IMG_3875.JPG",
+        "truth": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\annotations\\b5\\2e0b1020110e4ce38d9ab523d29eed0c\\mask.png",
+        "points": [
+          [
+            0.7729296527159395,
+            0.6059661620658949
+          ],
+          [
+            0.79,
+            0.4
+          ]
+        ],
+        "labels": [
+          1,
+          1
+        ],
+        "session": "Canon EOS 60D|2025-01-11",
+        "camera": "Canon EOS 60D",
+        "split": "development",
+        "difficulty": "fond-simple",
+        "diagnostic_target": "Humain"
+      },
+      {
+        "id": "028bffd6c10b48af98a61693dd07decf-step2",
+        "image": "C:\\Users\\victo\\Pictures\\Escalade\\Les_petites_ministres\\IMG_3875.JPG",
+        "truth": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\annotations\\b5\\2e0b1020110e4ce38d9ab523d29eed0c\\mask.png",
+        "points": [
+          [
+            0.7729296527159395,
+            0.6059661620658949
+          ],
+          [
+            0.79,
+            0.4
+          ],
+          [
+            0.81,
+            0.91
+          ]
+        ],
+        "labels": [
+          1,
+          1,
+          1
+        ],
+        "session": "Canon EOS 60D|2025-01-11",
+        "camera": "Canon EOS 60D",
+        "split": "development",
+        "difficulty": "fond-simple",
+        "diagnostic_target": "Humain"
+      },
+      {
+        "id": "028bffd6c10b48af98a61693dd07decf-step3",
+        "image": "C:\\Users\\victo\\Pictures\\Escalade\\Les_petites_ministres\\IMG_3875.JPG",
+        "truth": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\tests\\image\\annotations\\b5\\2e0b1020110e4ce38d9ab523d29eed0c\\mask.png",
+        "points": [
+          [
+            0.7729296527159395,
+            0.6059661620658949
+          ],
+          [
+            0.79,
+            0.4
+          ],
+          [
+            0.81,
+            0.91
+          ],
+          [
+            0.63,
+            0.65
+          ]
+        ],
+        "labels": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "session": "Canon EOS 60D|2025-01-11",
+        "camera": "Canon EOS 60D",
+        "split": "development",
+        "difficulty": "fond-simple",
+        "diagnostic_target": "Humain"
+      }
+    ],
+    "parent_plan_sha256": "3e3f3a2d021542d21007e7a77aa192e733f8847bdd35eeafeca5d9c3b2fadeaf"
+  }
+}

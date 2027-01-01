@@ -18,12 +18,20 @@ une seule étape, annulable par \emph{Ctrl+Z} et rétablissable par \emph{Ctrl+M
 (\emph{Cmd} sur macOS).
 
 \section{Créer un masque}
+Sous la liste, chaque masque a son menu, à la suite des autres et sous son nom. Cliquez
+sur un nom pour déplier les réglages de ce masque et le prendre en main ; les autres menus
+restent repliés. Un nouveau clic sur le même nom replie ses réglages. Un nouveau masque
+ouvre son menu et replie celui que vous aviez en main.
+
 \begin{itemize}
 \item \emph{Pinceau} : peignez sur l’image. \emph{Taille}, \emph{Contour progressif} et
 \emph{Débit} règlent le coup de pinceau suivant ; chaque coup est une étape de l’historique.
+La taille est le diamètre en pixels de la photo, jusqu’à 1~pixel : saisissez la valeur
+dans le champ pour la régler au pixel près. Sous quelques pixels, une croix marque le pinceau.
 \item \emph{Dégradé linéaire} : l’effet est entier avant la première poignée et nul après la seconde.
-\item \emph{Dégradé radial} : déplacez le centre et les deux bords sur l’image. \emph{Contour
-progressif} règle la transition, \emph{Angle} tourne l’ellipse.
+\item \emph{Dégradé radial} : déplacez le centre et les deux bords sur l’image.
+Faites glisser l’anneau près du centre pour incliner l’ellipse, ou saisissez
+sa valeur dans \emph{Angle}. \emph{Contour progressif} règle la transition.
 \item \emph{Cône triangulaire} : déplacez la pointe et l’extrémité pour orienter le faisceau,
 puis la poignée latérale pour régler son ouverture.
 \item \emph{Cône trapézoïdal} : même principe, avec une largeur réglable aux deux extrémités.
@@ -59,6 +67,47 @@ le cône, ajustez ses deux extrémités ; les poignées latérales ne changent q
 ou \emph{Intersecter}. Une plage intersectée avec un dégradé donne, par exemple, les ombres du
 seul bas de l’image.
 
+\section{Affiner un masque tracé ou peint}
+Créez un masque au \emph{Pinceau} ou avec \emph{Contour fermé}.
+Suivez approximativement l’objet à sélectionner et relâchez la souris.
+Activez \emph{Afficher la zone}, puis cliquez sur \emph{Affiner}.
+IPR présente le contour proposé. Vérifiez notamment les doigts, les cheveux,
+les bords sombres et les petits espaces entre le sujet et le fond.
+
+Cliquez sur \emph{Appliquer} pour garder l’affinage ou sur \emph{Annuler}
+pour revenir à votre geste initial. Après application, \emph{Ctrl+Z}
+annule l’affinage et \emph{Ctrl+Maj+Z} le rétablit
+(\emph{Cmd} sur macOS).
+
+Pour utiliser le modèle de détection installé, cochez
+\emph{Autoriser la détection d’objets (IA)} dans
+\emph{Préférences}, onglet \emph{Avancé · RAW}.
+IPR calcule seulement à la demande. Quand le modèle est utilisé,
+l’aperçu l’indique.
+
+Corrigez alors la proposition par des clics, avant d’appliquer : un clic
+gauche sur une partie oubliée l’ajoute, un clic droit ou \emph{Alt+clic}
+sur un débordement le retire. Un ou deux clics bien placés suffisent
+souvent. Les clics sont numérotés sur la photo et listés dans le panneau :
+survolez une ligne pour repérer son point, et la croix ($\times$) retire ce
+clic seul ; \emph{Annuler le clic} retire le dernier. Pour vous déplacer
+dans l’image agrandie sans poser de point, maintenez le clic molette et
+glissez. Sans le modèle,
+l’affinage suit seulement les bords de l’image et les clics sont sans effet.
+
+\section{Sélectionner un objet au clic}
+Autorisez la détection dans \emph{Préférences}, onglet \emph{Avancé · RAW},
+puis choisissez \emph{Objet (IA)} dans \emph{Masques}. Cliquez à gauche sur
+ce que vous voulez garder. Un clic droit ou \emph{Alt+clic} indique une
+zone à exclure. Vérifiez la zone proposée à 100~\% si elle longe un autre objet.
+
+Les clics sont numérotés sur la photo et listés dans le panneau : la croix
+($\times$) d’une ligne retire ce clic seul, \emph{Annuler le clic} retire le
+dernier et \emph{Annuler} quitte la sélection. Cliquez sur \emph{Valider} pour créer le masque. Pour compléter
+un masque existant, choisissez la combinaison dans \emph{Zone}, puis
+\emph{Objet (IA)}. Après validation, les raccourcis d’annulation habituels
+\emph{Ctrl+Z} et \emph{Ctrl+Maj+Z} s’appliquent (\emph{Cmd} sur macOS).
+
 \section{Régler un masque}
 Chaque masque propose les réglages de lumière, de couleur, d’effets et de détail, ainsi qu’une
 \emph{Opacité} qui pondère le tout. La case de la liste le désactive sans le perdre, et les deux
@@ -87,17 +136,47 @@ une texture régulière ; regardez le résultat à 100~\% ailleurs.
 C’est l’outil d’une poussière ou d’un petit défaut.
 \item \emph{Tampon} copie un autre endroit tel quel.
 \end{itemize}
-Pour \emph{Corriger} et \emph{Tampon}, une source est proposée au premier coup de pinceau ;
-\emph{Déplacer la source} montre une poignée pour en choisir une autre. Si une zone est trop grande
+Pour \emph{Corriger} et \emph{Tampon}, peignez d'abord la zone à remplacer.
+IPR propose une source et passe automatiquement à son choix : cliquez sur
+l'endroit de la photo à copier, ou déplacez la poignée \emph{Source}.
+Les repères \emph{Cible} et \emph{Source} reliés par un trait identifient les deux zones.
+La correction est appliquée au relâchement et le pinceau redevient disponible.
+\emph{Choisir la source} permet de la changer ; \emph{Peindre la cible}
+permet de reprendre le pinceau en conservant la source proposée.
+\emph{Terminer} quitte l'outil sans retirer la correction ; cliquez sur sa ligne
+pour la modifier de nouveau. Si une zone est trop grande
 pour être reconstruite, ou si sa source sort de l’image, l’image reste telle quelle et le message
 l’indique.
 
-Faites le redressement d’abord : la zone de retouche ne suit pas l’image si la géométrie
-change ensuite.
+La zone corrigée reste attachée à la photo après rotation, miroir, perspective
+ou recadrage. Pour le correcteur et le tampon, la source et sa poignée suivent
+aussi ces transformations. Le pinceau et le choix de source restent modifiables.
+\emph{Ctrl+Z} annule le changement, \emph{Ctrl+Maj+Z} le rétablit
+(\emph{Cmd} sur macOS).
+
+Les anciens compagnons sont repris dans la géométrie qu’ils ont enregistrée.
+Une retouche déjà enregistrée avec un décalage ne peut pas retrouver sa cible
+automatiquement : recréez cette retouche. Si la source choisie n’est plus
+disponible, IPR laisse la zone intacte et signale une retouche sans effet.
+
+\section{Retoucher à partir d’un objet sélectionné}
+Dans \emph{Retouche}, sous \emph{À partir d’un objet (IA)}, choisissez
+\emph{Effacer}, \emph{Corriger} ou \emph{Tampon}. Désignez l’objet par clics,
+puis vérifiez le contour avant de cliquer sur \emph{Valider}. Pour le
+correcteur et le tampon, vérifiez aussi la source proposée.
+
+\emph{Marge autour de l’objet (\%)} élargit le masque. Sa valeur initiale
+est 0,3~\% du grand côté de l’image. Commencez par une marge faible à
+proximité d’un contour fin ou d’un autre objet. Vous pouvez compléter la
+cible au pinceau. Conservez le dossier \texttt{.ipr-data} avec le compagnon
+\texttt{.ipr} quand vous déplacez une image retouchée.
 
 \section{Limites}
 \begin{itemize}
 \item Le bruit de luminance d’un masque est traité après le profil, même en développement signé.
+\item La sélection IA utilise une vue de 2\,048 pixels au plus sur son grand côté.
+De petits détails peuvent manquer et un clic de correction peut laisser la zone
+semblable. Vérifiez le masque et reprenez au pinceau si nécessaire.
 \item Modifier un masque est plus lent quand il y en a beaucoup : au-delà d’une quinzaine, le geste
 dépasse le quart de seconde. Bouger un autre curseur ne les redessine pas.
 \end{itemize}

@@ -12,7 +12,6 @@ Le paquet « système » utilise les bibliothèques installées, sans les embarq
 | `ci.yml` | Push dev/patch_*, PR vers dev, manuel hors main | Tests ciblés sur les branches de groupe ; validation complète de dev |
 | `main.yml` | Push main, PR vers main, manuel sur main | Vérification de la promotion et de la CI dev source, compilation production et smoke selon la liste versionnée, sans tests ni outils d'analyse |
 | `delivery.yml` | CI réussie sur dev/main, ou manuel limité à dev/main | Archives production depuis le SHA dev testé exact ; sur main, deux barrières CI et manifeste de promotion obligatoires |
-| `linux-distributions.yml` | Manuel sur dev/main après les mêmes barrières | Debian 13 `.deb`, Fedora 43 `.rpm`, Arch `.pkg.tar.zst`, bibliothèques système ; profil production sans relancer les tests |
 | `release.yml` | Manuel sur main uniquement | Construction depuis le dev figé, empreintes et provenance, publication facultative des mêmes octets après approbation |
 
 ### Promotion et release — raccordement du 1er novembre 2026
@@ -54,16 +53,27 @@ Les configurations de CI production et celles publiées sont définies dans
 `published`. Une configuration publiée doit appartenir à la CI production.
 Les workflows main, release, archives automatiques et contrôle de packaging
 consomment cette politique, sans matrice parallèle codée en dur. Les tests
-natifs complets de dev restent sur les quatre plateformes.
+natifs complets de dev couvrent trois plateformes (voir ci-dessous pour macOS Intel).
 
-Préparation **conditionnelle** du report macOS pour cette release, suivie
-par [l'issue #20](https://github.com/KimntexX/IPR/issues/20), confirmée par
-l'utilisateur : aucun paquet macOS publié si le run macOS n'est pas vert.
-`published` contient alors trois configurations : Windows système, Windows
-standalone (ZIP et installateur), Ubuntu standalone. `production_ci` conserve
-en plus macOS arm64/Intel système (cinq configurations) ; les tests natifs dev
-gardent les quatre OS. À intégrer uniquement après confirmation de la
-condition d'échec et du report, sans annoncer macOS comme livré.
+**macOS, 10 décembre 2026** ([#20](https://github.com/KimntexX/IPR/issues/20)) :
+les paquets autonomes arm64 et Intel se construisent et démarrent de nouveau en
+CI, après deux correctifs du déploiement (en-têtes `otool` des binaires
+universels, bibliothèques `@rpath` de Homebrew). Ils rejoignent `published`,
+qui compte cinq configurations : Windows système, Windows standalone (ZIP et
+installateur), Ubuntu standalone, macOS arm64 et Intel standalone.
+`production_ci` garde en plus les deux builds macOS système (sept
+configurations).
+
+**macOS Intel retiré, 14 décembre 2026** (décision de l'utilisateur) :
+Homebrew ne fournit plus de paquets précompilés pour macOS Intel (niveau de
+support 3 depuis septembre 2026). Sa formule `qt` demandait 87 compilations
+(QtWebEngine, LLVM, Rust…) et le job dépassait 90 minutes ; sans Qt Homebrew,
+LibRaw et `libomp` ne se compilaient plus. Le runner `macos-15-intel` quitte
+la CI et les releases : `published` compte quatre configurations,
+`production_ci` cinq. macOS Intel n'est pas une cible de la stable ; qui en a
+besoin peut le maintenir et proposer ses corrections par une demande de fusion. Sans essai sur un Mac ni signature Apple, le site présente
+l'archive macOS comme **expérimentale**, et aucun document ne l'annonce comme
+validée.
 
 Pour rétablir les paquets macOS après qualification, ajouter les entrées
 souhaitées à `published` et, si absentes, à `production_ci`, tester le nouveau dev puis refaire une
@@ -78,8 +88,9 @@ Windows x64 : MSVC 2022, Qt 6.8.3, vcpkg épinglé au commit du manifeste.
 Linux standalone : Ubuntu 24.04 x64, Qt 6.8.3 ; pas un binaire universel glibc.
 Ubuntu 24.04 ne fournit que Qt 6.4.2 : la CI Linux y compile donc avec le SDK
 Qt 6.8.3 dans les deux modes, et aucune archive système Ubuntu 24.04 n'est produite.
-Les paquets Debian 13, Fedora et Arch utilisent leurs dépôts natifs (Qt ≥ 6.8).
-macOS : runners `macos-15` arm64 et `macos-15-intel` x64 ; Homebrew pour les
+Il n'y a plus de paquet natif `.deb`, `.rpm` ou Arch (décision du 10 décembre 2026,
+section « Paquets Linux »).
+macOS : runner `macos-15` arm64 (Intel retiré le 14 décembre 2026) ; Homebrew pour les
 dépendances tierces et Qt système, SDK Qt officiel 6.8.3 pour le standalone.
 `github_build.py` fixe `Qt6_DIR` sur le SDK choisi et les chemins LibRaw/TIFF
 sur leurs préfixes de formule Homebrew (`opt/libraw`, `opt/libtiff`). Le
@@ -96,6 +107,68 @@ Qt 6.8 couvre Windows 10 1809+ et Windows 11, mais le runner Windows Server
 ne remplace pas une recette sur les deux systèmes utilisateurs.
 [Plateformes Qt](https://doc.qt.io/qt-6.8/supported-platforms.html),
 [runners GitHub](https://docs.github.com/en/actions/reference/runners/github-hosted-runners).
+
+## Contrôles mémoire — 4 décembre 2026
+
+Le workflow **Memory checks** (`.github/workflows/memory.yml`) construit IPR sous Ubuntu avec deux outils de
+surveillance et lance toute la suite sur `dev` :
+
+- **AddressSanitizer** voit les lectures et écritures hors limites, l'usage d'une mémoire déjà rendue et les fuites ;
+- **UndefinedBehaviorSanitizer** voit les débordements et les conversions sans résultat défini. Les accès aux
+  conteneurs standard sont vérifiés aussi (`_GLIBCXX_ASSERTIONS`).
+
+Une faute arrête le programme et fait échouer le test. En local, sous Linux : `python scripts/ci_memory.py
+--qt-root DOSSIER_QT`. L'option CMake est `IPR_SANITIZERS` ; `ci.py` et les paquets ne la connaissent pas. Les délais des
+tests sont multipliés : par 10 pour leurs attentes (`tests/patience.h`) et pour leur durée maximale (fin de `CMakeLists.txt`). Ce workflow n'est pas une barrière de la
+livraison : vérifier qu'il est vert avant une release.
+
+`damagedFilesTests` abîme au hasard, de façon reproductible, chaque type de fichier qu'IPR lit (DCP, LCP, Lensfun, DNG, TIFF,
+PNG, JPEG, `.ipr`, JSON), puis applique les réglages relus à une image. Un troisième argument règle le nombre de
+fichiers, un quatrième désigne un dossier de vrais fichiers, RAW compris, en lecture seule.
+
+**Résultats du 4 décembre.** Suite entière : aucune faute mémoire, aucune fuite. Plus de 100 000 fichiers abîmés :
+aucune faute mémoire. Ils ont révélé deux autres défauts, corrigés : une photo sans nom de boîtier faisait lire tous les
+profils d'Adobe (58 s, 1,8 s depuis), et un historique abîmé pouvait faire réserver 4 Go.
+
+**Autres outils étudiés.** Trivy compare une liste de composants à celle des failles publiées : il ne teste pas
+la mémoire et ne lit pas les manifestes vcpkg. Ses versions de mars 2026 ont été piégées
+([avis](https://github.com/aquasecurity/trivy/security/advisories/GHSA-69fq-xp46-6x23)). MOABI analyse des exécutables sans leur
+code source, comme service commercial ; IPR a son code, que les outils ci-dessus voient mieux. Pour les composants,
+Dependabot [suit les versions de vcpkg](https://github.blog/changelog/2025-08-12-dependabot-version-updates-now-support-vcpkg/) ;
+pour le code, CodeQL est gratuit sur un dépôt public. Aucun des deux n'est activé à ce jour.
+
+## Changer de version de LibRaw — 5 décembre 2026
+
+L'étalonnage des boîtiers ne vaut que pour la version exacte de LibRaw qui l'a mesuré : changer l'une sans l'autre rend
+les photos sans étalonnage. Pour passer à une nouvelle version :
+
+1. construire la nouvelle LibRaw à côté de l'ancienne, et `decoderParityProbe` avec chacune ;
+2. comparer avec `python tests/compare_decoders.py AVANT.exe APRES.exe DOSSIER…`, sur tout le corpus, puis avec
+   `--calibrations ANCIEN.json NOUVEAU.json` sur quelques dossiers. Toute valeur qui diffère est nommée ;
+3. si rien ne diffère, changer le commit de vcpkg dans `vcpkg.json` et `.github/actions/setup/action.yml`, et
+   `decoder_version` dans `config/raw-normalization.json`. Sinon, l'étalonnage est à revoir, pas à recopier ;
+4. mettre à jour LibRaw dans le vcpkg de chaque poste qui construit IPR.
+
+Une photo déjà retouchée avec l'étalonnage d'IPR prend celui de l'IPR en cours
+(`RawSelection::useCurrentCalibration`) ; un étalonnage choisi par l'utilisateur reste le sien.
+
+**0.22.2 → 0.22.3.** 3 148 fichiers distincts lus (60D, R6 Mark III, R7) et 263 développés : aucune valeur ne diffère
+([lecture](../validation/raw/libraw-0223-parity-v001-20261204T225500Z.json)). 64 photos développées avec l'étalonnage :
+aucun écart ([étalonnage](../validation/raw/libraw-0223-calibrated-parity-v001-20261204T230500Z.json)). 22 fichiers,
+18 DNG et 4 CR2, sont refusés par les deux. Cette version corrige la lecture de CR3 abîmés et la faille CVE-2026-111272 (Nikon).
+macOS prend la LibRaw de Homebrew, sans cette garantie. Depuis le 28 décembre 2026 (#96), Linux construit la même
+0.22.3 : Ubuntu 24.04 fournit la 0.21.2, qui lit mal le noir de certains CR3 du R6 Mark III. La CI la compile une fois
+avec `scripts/build_libraw.py` (archive épinglée par SHA-256, options de vcpkg : lcms et zlib, sans OpenMP ni codec
+JPEG), garde le résultat en cache et la passe au build ; le Flatpak construit la même archive. Le CMake refuse un
+paquet autonome non Apple avec une autre version.
+
+## Traductions — 3 décembre 2026
+
+La compilation demande le module `LinguistTools` de Qt (`lupdate`, `lrelease`) :
+les traductions de l'interface ([i18n](../../i18n/README.md)) sont intégrées
+à l'exécutable. Le SDK Qt et Homebrew le fournissent. Les paquets des
+distributions l'ajoutent : `qt6-tools-dev` et `qt6-l10n-tools` sous Debian,
+`qt6-qttools-devel` et `qt6-linguist` sous Fedora, `qt6-tools` sous Arch.
 
 ## Minimum Qt 6.8 effectif — 17 octobre 2026
 
@@ -130,10 +203,56 @@ Qt 6.4. Elle est appliquée depuis le 17 octobre (section précédente).
   remplacer. Cela ne rend pas le paquet indépendant de la glibc, des pilotes
   graphiques et des dépendances de la plateforme.
 
+### Paquets Linux — décision du 10 décembre 2026
+
+L'utilisateur veut qu'IPR tourne sur les trois grandes familles : Red Hat
+(Fedora, RHEL), Debian (Debian, Ubuntu, Mint) et Arch (Arch, Manjaro). Retenu :
+
+- **Flatpak**, l'installateur Linux, prévu sur Flathub. Un seul paquet pour
+  les trois familles, installé depuis la logithèque (GNOME Logiciels, Discover,
+  Pamac), avec entrée de menu et mises à jour. Qt vient du runtime KDE, ce
+  qui évite le Qt 6.4 d'Ubuntu 24.04. Le bac à sable doit permettre d'écrire
+  les compagnons `.ipr` à côté des photos et de garder les identifiants des
+  drives dans le coffre du système.
+- **AppImage**, un fichier unique à télécharger depuis le site, sans
+  installation, tiré de l'archive autonome.
+- Les paquets natifs `.deb`, `.rpm` et Arch, jamais publiés, sont **retirés**
+  (workflow, CPack, recette Arch) : trois formats à tenir pour chaque version
+  de distribution, pour une couverture plus étroite.
+
+L'archive autonome Ubuntu 24.04 reste produite jusqu'à ce que l'AppImage la
+remplace.
+
+Le workflow **Linux packages** (`linux-packages.yml`), à chaque push sur `dev`
+et sur `patch_linux_packages`, construit l'AppImage depuis l'étape autonome
+vérifiée et la démarre dans des conteneurs vierges Fedora, Debian, Ubuntu et
+Arch, puis construit le Flatpak sur le runtime KDE, l'installe et le démarre.
+Ce sont des démarrages sans écran : l'essai sur un vrai bureau de chaque
+famille reste suivi dans [#88](https://github.com/KimntexX/IPR/issues/88).
+
+L'image d'une AppImage est montée en lecture seule : elle n'emporte pas
+`bin/config/ipr-ui.ini`, et IPR garde alors ses préférences dans le dossier de
+configuration de l'utilisateur, comme après l'installateur Windows. Un fichier
+portable présent mais non modifiable (dossier ou fichier en lecture seule) est
+écarté de la même façon (#96).
+
+Depuis le 11 décembre 2026, la release publie aussi le Flatpak. Le job
+`flatpak` de `release.yml` construit le commit de `dev` attesté dans le
+conteneur de construction de Flathub, avec le même script
+(`scripts/linux_flatpak.py`) que le contrôle ci-dessus, lequel passe une
+étiquette de version pour suivre le même chemin. L'inventaire
+(`release_github.py --mode flatpak`) exige le cache CMake conservé du module
+IPR, avec les options de production et l'étiquette de la release, et la
+preuve du démarrage du fichier installé, liée à son empreinte. La
+publication attend ce job. Le fichier `.flatpak` désigne Flathub comme dépôt
+de son runtime : l'installer télécharge aussi le runtime KDE.
+
 ### Cibles Linux à qualifier
 
 Instantané documentaire au 15 octobre 2026, pas un engagement sur les versions
-futures des dépôts ni une validation d'exécution d'IPR :
+futures des dépôts ni une validation d'exécution d'IPR. Les paquets système
+proposés ici sont remplacés par la décision du 10 décembre 2026 (Flatpak et
+AppImage) ; le tableau reste pour les versions de Qt relevées :
 
 | Famille / cible | Qt des dépôts observé | Stratégie proposée |
 | --- | --- | --- |
@@ -162,8 +281,10 @@ annoncé ; ne pas déduire la compatibilité d'un paquet de sa seule extension
 
 Qt **6.8** indique macOS **12 Monterey minimum**, avec Intel x86_64 et Apple
 Silicon arm64 ; sa construction demande Xcode 15 / SDK macOS 14 ou supérieur.
-Apple Silicon est la priorité proposée pour IPR. Le build Intel existant
-n'est ni supprimé ni déclaré validé par cette étude.
+Apple Silicon est la seule cible macOS d'IPR. Décision de l'utilisateur
+du 14 décembre 2026 : macOS Intel n'est pas une cible de la stable et quitte
+la CI et les releases ; un utilisateur qui en a besoin peut le maintenir et
+proposer ses corrections par une demande de fusion.
 
 Pour une application `.app` autonome, Qt et toutes les dépendances doivent
 être construits pour le minimum macOS annoncé, avec un deployment target
@@ -210,11 +331,8 @@ Le wrapper `scripts/package-windows.ps1` appelle ce même moteur, sans implémen
 parallèle. `scripts/github_build.py` ajoute les chemins vcpkg/Homebrew des runners.
 Tous les modes exigent Qt >= 6.8.
 
-Linux natif : `--native deb`, `--native rpm` ou `--native arch`, en mode système,
-sur la distribution cible. Arch produit une recette à partir du commit courant ;
-le workflow la compile sans root avec `makepkg`. Ne pas utiliser cette commande
-sur des sources non commitées. Les archives existantes ne sont jamais écrasées.
-Choisir un nouveau dossier de sortie pour répéter une livraison.
+Les archives existantes ne sont jamais écrasées. Choisir un nouveau dossier
+de sortie pour répéter une livraison.
 
 Dans GitHub, consulter **Actions → CI scoped validation** après le push de la
 branche. Les workflows manuels doivent exister dans la branche par défaut pour
@@ -235,8 +353,8 @@ photographique privés ne sont pas remplacés par ces tests synthétiques.
 | Push `patch_*`, documentation seule | Lecture UTF-8, JSON valides, liens locaux signalés ; aucune compilation native |
 | Push `patch_*`, tests/analyse Python seulement | Suites Python concernées, sans installer Qt/LibRaw |
 | Push `patch_*`, code photographique cartographié | Compilation des cibles et tests sélectionnés, Windows, Ubuntu et macOS ARM |
-| Modification transversale, inconnue ou ≥20 fichiers de code | Tous les tests, quatre plateformes, Intel compris |
-| Push `dev`/`main`, PR vers `dev`/`main`, lancement manuel | Tous les tests, quatre plateformes |
+| Modification transversale, inconnue ou ≥20 fichiers de code | Tous les tests, trois plateformes |
+| Push `dev`/`main`, PR vers `dev`/`main`, lancement manuel | Tous les tests, trois plateformes |
 | Tag de version | Jalon Git immuable ; ne déclenche pas de livraison indépendante des branches dev/main |
 | Push sur une branche hors `main`, `dev`, `patch_*` | Aucun déclenchement automatique ; une PR vers `dev`/`main` reste contrôlée |
 
@@ -355,24 +473,39 @@ leurs résultats ne sont pas attendus avant le compte rendu de cette action.
 
 ## Contenu des paquets et limites
 
-Application, générateur CLI, configuration initiale, dossiers `profiles/dcp` et
-`profiles/lcp` vides, licences, mémoire `package-manifest.json` (UTC, commit,
+Application, générateur CLI (profil de développement seulement), configuration
+initiale, styles d'IPR dans `profiles/dcp`, dossier
+`profiles/lcp` vide, licences, mémoire `package-manifest.json` (UTC, commit,
 mode, dépendances, fichiers et empreintes). Aucun profil Adobe, RAW du corpus
 ou `raw-normalization.json` privé. L'index public est généré depuis un modèle
 vide indépendant de l'index local.
 
+Licences : `share/IPR/licenses` reçoit les textes du dépôt (sauf l'accord du SDK
+DNG d'Adobe, jamais intégré, et l'option CDDL de LibRaw, non retenue), les
+notices vcpkg des bibliothèques livrées et, en standalone, les notices de Qt :
+`scripts/ci.py` copie les documents SPDX (`sbom/`) des dépôts Qt dont le paquet
+livre une bibliothèque ou un module, et en tire `Qt/THIRD-PARTY-NOTICES.txt`.
+Un paquet standalone sans ces documents est refusé. L'inventaire tenu à jour
+est [licenses/README.md](../../licenses/README.md).
+
 Standalone : bibliothèques dynamiques Qt et tierces ; sous Linux restent glibc,
-chargeur et pilotes du système. Système : DLL/bibliothèques et modules QML
-doivent être installés dans les versions ABI compatibles. Les paquets natifs
-déclarent les dépendances ; les archives génériques ne les installent pas.
+chargeur et pilotes du système. Sous Windows, le runtime Visual C++ (`msvcp140*`,
+`vcruntime140*`…) est copié à côté d'`appIPR.exe` depuis le dossier redistribuable
+du compilateur (`InstallRequiredSystemLibraries`), car Windows ne le fournit pas :
+`scripts/ci.py` lit les imports de chaque `.exe` et `.dll` du paquet et refuse
+une DLL de ce runtime absente de `bin/` ou une version de débogage. Le smoke ne
+le voit pas, car le runtime est déjà dans `System32` sur les postes de build
+(défaut trouvé le 7 décembre 2026 sur une VM Windows 11 neuve : `0xc0000142`). Système : DLL/bibliothèques et modules QML
+doivent être installés dans les versions ABI compatibles ; les archives
+génériques ne les installent pas.
 Windows système nécessite le runtime Visual C++ et Qt/LibRaw/TIFF dans
 PATH. macOS système utilise Homebrew de la même architecture.
 
 Pas de signature Authenticode, certificat Apple Developer ID ou notarisation
 configurés. La signature macOS ad hoc n'est pas une signature de distribution.
-Pas de publication publique automatique : choisir la licence IPR et vérifier
-les notices, sources correspondantes et obligations LGPL avant une release.
-Les fichiers de licences génériques ne constituent pas un audit juridique.
+Pas de publication publique automatique. IPR est sous AGPL-3.0-or-later
+depuis le 1er novembre 2026 ; l'audit des notices du 7 décembre 2026 est
+consigné dans l'inventaire des licences. Il ne constitue pas un audit juridique.
 
 ## Validation locale du 11 octobre 2026
 
@@ -414,28 +547,32 @@ ni l'ergonomie sur une machine utilisateur ; ces validations restent distinctes.
 ## Ajout du 21 octobre 2026 — installateur Windows
 
 `--windows-installer` complète le packaging Windows standalone. Le constructeur
-`scripts/windows_installer.py` compile `packaging/windows/ipr.iss` depuis le
-staging déjà vérifié, sans redéployer Qt ou les DLL. Le ZIP reste disponible ;
+`scripts/windows_installer.py` construit l'installateur depuis le
+staging déjà vérifié, sans redéployer Qt ou les DLL. Depuis le 31 décembre 2026
+([#89](https://github.com/KimntexX/IPR/issues/89)), c'est un installateur Qt
+Installer Framework à composants (IA, profils IPR, Lensfun par marque, Adobe),
+décrits par `packaging/windows/components.json` ; Inno Setup est retiré. Le ZIP reste disponible ;
 les autres OS et le mode system sont inchangés.
 
 La vérification de `patch_ci_cd` compile et teste le setup temporairement,
 sans publier de binaire. Les livraisons `dev`/`main` ajoutent le setup et son
-SHA-256 aux archives du commit validé. Inno Setup 6.7.3 est installé pour
-Windows standalone seulement. Le test d’installation est réservé aux runners
+SHA-256 aux archives du commit validé. Qt Installer Framework est installé
+par `install-qt-action` (outils seuls, `IPR_IFW`) pour Windows standalone seulement. Le test d’installation est réservé aux runners
 GitHub hébergés jetables ; il refuse une installation IPR préexistante.
-Il couvre installation, réinstallation, démarrage et désinstallation, pas
-la mise à niveau depuis chaque version historique ni une validation photographique.
+Il couvre l'installation des composants par défaut, le démarrage, le retrait
+et l'ajout d'un composant par l'outil de maintenance, puis la désinstallation,
+pas la mise à niveau depuis chaque version historique ni une validation photographique.
 
-Le désinstalleur peut relancer une copie temporaire puis quitter avant elle.
+L'outil de maintenance peut relancer une copie temporaire puis quitter avant elle.
 Le test attend donc tout l'arbre de processus dans un
 [Job Object Windows](https://learn.microsoft.com/en-us/windows/win32/procthread/job-objects),
-et vérifie que `uninstall.log` peut être ouvert exclusivement avant le
-nettoyage. Une barrière de démarrage empêche le lanceur de créer ses enfants
+puis vérifie que le dossier d'installation est vide et l'entrée de
+désinstallation retirée. Une barrière de démarrage empêche le lanceur de créer ses enfants
 avant son rattachement au job. L'attente normale est limitée à 120 secondes ;
 en cas d'échec ou d'interruption, le job arrête ses descendants avec une
 attente de terminaison/libération bornée à 15 secondes. Les erreurs restent
 fatales : pas d'ignorance des fichiers verrouillés ni de suppression différée
-annoncée comme un succès. Le test Inno complet reste à confirmer sur le
+annoncée comme un succès. Le test IFW complet reste à confirmer sur le
 runner ; les tests locaux utilisent des processus Python jetables, sans
 installation ni modification du registre utilisateur.
 
@@ -449,6 +586,3 @@ La signature de distribution reste à organiser.
 - [Qt : déploiement QML CMake](https://doc.qt.io/qt-6.8/qt-generate-deploy-qml-app-script.html).
 - [Qt : dépendances à l'exécution](https://doc.qt.io/qt-6.8/qt-deploy-runtime-dependencies.html).
 - [Qt : imports QML](https://doc.qt.io/qt-6.8/qt-deploy-qml-imports.html).
-- [CMake : CPack Debian](https://cmake.org/cmake/help/latest/cpack_gen/deb.html).
-- [CMake : CPack RPM](https://cmake.org/cmake/help/latest/cpack_gen/rpm.html).
-- [Arch : création de paquets](https://wiki.archlinux.org/title/Creating_packages).

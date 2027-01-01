@@ -1,0 +1,287 @@
+{
+  "campaign_id": "p1-o6-lcp-selection-v001-20261205T111207Z",
+  "analyzer_version": 1,
+  "protocol": "P1 O6 and issue #31",
+  "protocol_version": 1,
+  "schema_version": 1,
+  "data_version": 1,
+  "measured_at_utc": "2026-12-05T11:12:07.938064+00:00",
+  "analyzer": "tests/audit_p1_lcp_selection.py",
+  "reference_commit": "67b0ac4dfc9c684f07858fc8a9ea1b38cad498da",
+  "candidate_commit": "8b88ebe",
+  "reference_sha256": "fe41c3629f6c7408d5b5fdddd4e593ca16b235156e5b2e251819006511373b1e",
+  "candidate_sha256": "a1780b29fcd9d82198e195458ff5a596a9d449b8e46263e217cbf90c3eda6c91",
+  "camera_neutral_sha256": "10a5fe31a61b3489bb933839846ad260ad9556bde4b57d19ae042b1f95378701",
+  "recipe": {
+    "feature": "lens-correction",
+    "value": 1
+  },
+  "results": [
+    {
+      "source": "6V1A0032.CR3",
+      "reference_lcp1": {
+        "dcp_profile": "Canon EOS R6 Mark III Camera Neutral",
+        "lcp_profile": "Canon (Canon RF 24-105mm F2.8 L IS USM Z) - RAW",
+        "lcp_sha256": "31113b856ac473b71b549dd85d93ce14217d5207c1136df3601e46036355243d",
+        "raw_normalization": true,
+        "lens_geometry_applied": true,
+        "lens_vignetting_applied": true,
+        "chromatic_aberration_applied": false,
+        "shape": [
+          6959,
+          4639,
+          3
+        ],
+        "qt_version": "6.8.3",
+        "source_sha256": "f32a27f60fff34a35215b18be688c2300e371ce27c5e4977cb70567a9e6e702d",
+        "pixels_sha256": "117ab55b9199de48103f0247ffacf3e0a7eb80475311d66395340249ea9d6e96",
+        "seconds": 5.200893323999935
+      },
+      "candidate_lcp1": {
+        "dcp_profile": "Canon EOS R6 Mark III Camera Neutral",
+        "lcp_profile": "Canon (Canon RF 24-105mm F2.8 L IS USM Z) - RAW",
+        "lcp_sha256": "31113b856ac473b71b549dd85d93ce14217d5207c1136df3601e46036355243d",
+        "raw_normalization": true,
+        "lens_geometry_applied": true,
+        "lens_vignetting_applied": true,
+        "chromatic_aberration_applied": false,
+        "shape": [
+          6959,
+          4639,
+          3
+        ],
+        "qt_version": "6.8.3",
+        "source_sha256": "f32a27f60fff34a35215b18be688c2300e371ce27c5e4977cb70567a9e6e702d",
+        "pixels_sha256": "a876b8a190ff34bec59daff0fa597b0976e599125480db1245893259686b0c58",
+        "seconds": 5.362843206999969
+      },
+      "candidate_lcp2": {
+        "dcp_profile": "Canon EOS R6 Mark III Camera Neutral",
+        "lcp_profile": "Canon (Canon RF 24-105mm F2.8 L IS USM Z) v2 - RAW",
+        "lcp_sha256": "b4d5a6d5d0dd638e780337c590ad911044cc4ae6a0ccab08839c255a5e2b87b5",
+        "raw_normalization": true,
+        "lens_geometry_applied": true,
+        "lens_vignetting_applied": true,
+        "chromatic_aberration_applied": false,
+        "shape": [
+          6959,
+          4639,
+          3
+        ],
+        "qt_version": "6.8.3",
+        "source_sha256": "f32a27f60fff34a35215b18be688c2300e371ce27c5e4977cb70567a9e6e702d",
+        "pixels_sha256": "a876b8a190ff34bec59daff0fa597b0976e599125480db1245893259686b0c58",
+        "seconds": 5.141799846999902
+      },
+      "same_extent": true,
+      "same_lcp": {
+        "pixels": 32282801,
+        "mean_signed_dn16": [
+          682.4115159648012,
+          677.3418909963854,
+          529.9225701326226
+        ],
+        "mae_dn16": [
+          6222.932414817413,
+          6884.044697980203,
+          7645.510474044678
+        ],
+        "rmse_dn16": [
+          12353.152363008316,
+          13600.055297330691,
+          15650.697874020227
+        ],
+        "p50_max_channel_dn16": 2418,
+        "p95_max_channel_dn16": 46176,
+        "p99_max_channel_dn16": 56264,
+        "max_dn16": 65241,
+        "identical_fraction": 0.00013607865067222637,
+        "above_1_255": 0.9230275898302629,
+        "above_2_255": 0.8294251171080229
+      },
+      "dev_lcp1_vs_lcp2": {
+        "pixels": 32282801,
+        "mean_signed_dn16": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "mae_dn16": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rmse_dn16": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p50_max_channel_dn16": 0,
+        "p95_max_channel_dn16": 0,
+        "p99_max_channel_dn16": 0,
+        "max_dn16": 0,
+        "identical_fraction": 1.0,
+        "above_1_255": 0.0,
+        "above_2_255": 0.0
+      },
+      "end_to_end": {
+        "pixels": 32282801,
+        "mean_signed_dn16": [
+          682.4115159648012,
+          677.3418909963854,
+          529.9225701326226
+        ],
+        "mae_dn16": [
+          6222.932414817413,
+          6884.044697980203,
+          7645.510474044678
+        ],
+        "rmse_dn16": [
+          12353.152363008316,
+          13600.055297330691,
+          15650.697874020227
+        ],
+        "p50_max_channel_dn16": 2418,
+        "p95_max_channel_dn16": 46176,
+        "p99_max_channel_dn16": 56264,
+        "max_dn16": 65241,
+        "identical_fraction": 0.00013607865067222637,
+        "above_1_255": 0.9230275898302629,
+        "above_2_255": 0.8294251171080229
+      }
+    },
+    {
+      "source": "6V1A9539.CR3",
+      "reference_lcp1": {
+        "dcp_profile": "Canon EOS R6 Mark III Camera Neutral",
+        "lcp_profile": "Canon (Canon RF 24-105mm F2.8 L IS USM Z) - RAW",
+        "lcp_sha256": "31113b856ac473b71b549dd85d93ce14217d5207c1136df3601e46036355243d",
+        "raw_normalization": true,
+        "lens_geometry_applied": true,
+        "lens_vignetting_applied": true,
+        "chromatic_aberration_applied": false,
+        "shape": [
+          6959,
+          4639,
+          3
+        ],
+        "qt_version": "6.8.3",
+        "source_sha256": "8f97ae28841779db992572f31e4de7482c9bd123eaa4bee79967a6be74d631bf",
+        "pixels_sha256": "de8cc5e4b26dcdafec2ca655e289f689c738e61a2f47bc28d6c38266fd6e09f1",
+        "seconds": 5.0184041960001196
+      },
+      "candidate_lcp1": {
+        "dcp_profile": "Canon EOS R6 Mark III Camera Neutral",
+        "lcp_profile": "Canon (Canon RF 24-105mm F2.8 L IS USM Z) - RAW",
+        "lcp_sha256": "31113b856ac473b71b549dd85d93ce14217d5207c1136df3601e46036355243d",
+        "raw_normalization": true,
+        "lens_geometry_applied": true,
+        "lens_vignetting_applied": true,
+        "chromatic_aberration_applied": false,
+        "shape": [
+          6959,
+          4639,
+          3
+        ],
+        "qt_version": "6.8.3",
+        "source_sha256": "8f97ae28841779db992572f31e4de7482c9bd123eaa4bee79967a6be74d631bf",
+        "pixels_sha256": "c702a0cd7cf98e59c14fc3a4fd9be644f95fd8b5e44858cfcba20f17538d3a0d",
+        "seconds": 5.006725720000077
+      },
+      "candidate_lcp2": {
+        "dcp_profile": "Canon EOS R6 Mark III Camera Neutral",
+        "lcp_profile": "Canon (Canon RF 24-105mm F2.8 L IS USM Z) v2 - RAW",
+        "lcp_sha256": "b4d5a6d5d0dd638e780337c590ad911044cc4ae6a0ccab08839c255a5e2b87b5",
+        "raw_normalization": true,
+        "lens_geometry_applied": true,
+        "lens_vignetting_applied": true,
+        "chromatic_aberration_applied": false,
+        "shape": [
+          6959,
+          4639,
+          3
+        ],
+        "qt_version": "6.8.3",
+        "source_sha256": "8f97ae28841779db992572f31e4de7482c9bd123eaa4bee79967a6be74d631bf",
+        "pixels_sha256": "a11aaa641bdec16d1b74849e81f71f10aadc7a280f52832dafd639989b6a8dec",
+        "seconds": 5.021954252000114
+      },
+      "same_extent": true,
+      "same_lcp": {
+        "pixels": 32282801,
+        "mean_signed_dn16": [
+          621.2512879845835,
+          528.9264113730404,
+          358.1903722046919
+        ],
+        "mae_dn16": [
+          2579.785435006089,
+          1962.3415924163457,
+          1864.185667594333
+        ],
+        "rmse_dn16": [
+          3965.2793069402583,
+          3104.8981735123216,
+          2693.637613285425
+        ],
+        "p50_max_channel_dn16": 2709,
+        "p95_max_channel_dn16": 8520,
+        "p99_max_channel_dn16": 15916,
+        "max_dn16": 57923,
+        "identical_fraction": 0.00047254263965509067,
+        "above_1_255": 0.9534458611568433,
+        "above_2_255": 0.9099420152545004
+      },
+      "dev_lcp1_vs_lcp2": {
+        "pixels": 32282801,
+        "mean_signed_dn16": [
+          -65.37471609108516,
+          -64.47117866259498,
+          -38.236237834505125
+        ],
+        "mae_dn16": [
+          3485.1572368209313,
+          2614.6503786644785,
+          2305.1232003381615
+        ],
+        "rmse_dn16": [
+          5484.589757353006,
+          4204.783010371236,
+          3341.453452952701
+        ],
+        "p50_max_channel_dn16": 3172,
+        "p95_max_channel_dn16": 13172,
+        "p99_max_channel_dn16": 20660,
+        "max_dn16": 58972,
+        "identical_fraction": 0.0,
+        "above_1_255": 0.987642738930863,
+        "above_2_255": 0.9539960302701119
+      },
+      "end_to_end": {
+        "pixels": 32282801,
+        "mean_signed_dn16": [
+          555.8765718934983,
+          464.45523271044544,
+          319.95413437018675
+        ],
+        "mae_dn16": [
+          3089.271438466569,
+          2299.4111991397526,
+          2086.6574232204944
+        ],
+        "rmse_dn16": [
+          4865.648682336686,
+          3690.627418093086,
+          3015.5277108568257
+        ],
+        "p50_max_channel_dn16": 3005,
+        "p95_max_channel_dn16": 11027,
+        "p99_max_channel_dn16": 19253,
+        "max_dn16": 59287,
+        "identical_fraction": 0.0,
+        "above_1_255": 0.9870062390187271,
+        "above_2_255": 0.9501732207189828
+      }
+    }
+  ]
+}

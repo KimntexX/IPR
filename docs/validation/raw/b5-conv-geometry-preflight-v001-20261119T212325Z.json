@@ -1,0 +1,1421 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-11-19T21:23:25.299082+00:00",
+  "manifest_sha256": "6ee993b24615df5c22c9874bfa6d02247354232b638e39a8d8346653bc81c328",
+  "augmentation_source_sha256": "11ceb5a060de1dfd1fc057222b016c09a0aada931b9fbd22b8d76def5b6701f2",
+  "train_checks": [
+    {
+      "object_id": "33536226166543998debc049940b32a2",
+      "cases_checked": 4,
+      "transformations": [
+        {
+          "flip": false,
+          "dx": -4,
+          "dy": 18,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": false,
+          "dx": 6,
+          "dy": -13,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": true,
+          "dx": 26,
+          "dy": -14,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": false,
+          "dx": -17,
+          "dy": 32,
+          "rejected_candidates": 0
+        }
+      ]
+    },
+    {
+      "object_id": "028bffd6c10b48af98a61693dd07decf",
+      "cases_checked": 4,
+      "transformations": [
+        {
+          "flip": false,
+          "dx": -4,
+          "dy": 18,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": false,
+          "dx": 6,
+          "dy": -13,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": true,
+          "dx": 26,
+          "dy": -14,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": false,
+          "dx": -17,
+          "dy": 32,
+          "rejected_candidates": 0
+        }
+      ]
+    },
+    {
+      "object_id": "f66dad9727324e788bca2737b689d8cc",
+      "cases_checked": 4,
+      "transformations": [
+        {
+          "flip": false,
+          "dx": -4,
+          "dy": 18,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": false,
+          "dx": 6,
+          "dy": -13,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": true,
+          "dx": 26,
+          "dy": -14,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": false,
+          "dx": -17,
+          "dy": 32,
+          "rejected_candidates": 0
+        }
+      ]
+    },
+    {
+      "object_id": "7285e52b2e88463b9bbb294e74251773",
+      "cases_checked": 4,
+      "transformations": [
+        {
+          "flip": false,
+          "dx": -4,
+          "dy": 18,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": false,
+          "dx": 6,
+          "dy": -13,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": true,
+          "dx": 26,
+          "dy": -14,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": false,
+          "dx": -17,
+          "dy": 32,
+          "rejected_candidates": 0
+        }
+      ]
+    },
+    {
+      "object_id": "f2a19e9a9d734593bf8c16689a1ef7f6",
+      "cases_checked": 4,
+      "transformations": [
+        {
+          "flip": false,
+          "dx": -4,
+          "dy": 18,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": false,
+          "dx": 6,
+          "dy": -13,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": true,
+          "dx": 26,
+          "dy": -14,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": false,
+          "dx": -17,
+          "dy": 32,
+          "rejected_candidates": 0
+        }
+      ]
+    },
+    {
+      "object_id": "d0bf9702c3f647b682604f9d2f78774f",
+      "cases_checked": 4,
+      "transformations": [
+        {
+          "flip": false,
+          "dx": -4,
+          "dy": 18,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": false,
+          "dx": 6,
+          "dy": -13,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": true,
+          "dx": 26,
+          "dy": -14,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": false,
+          "dx": -17,
+          "dy": 32,
+          "rejected_candidates": 0
+        }
+      ]
+    },
+    {
+      "object_id": "f87236aa92ff4c7aa64ad2ec41d82ade",
+      "cases_checked": 4,
+      "transformations": [
+        {
+          "flip": false,
+          "dx": -4,
+          "dy": 18,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": false,
+          "dx": 6,
+          "dy": -13,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": true,
+          "dx": 26,
+          "dy": -14,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": false,
+          "dx": -17,
+          "dy": 32,
+          "rejected_candidates": 0
+        }
+      ]
+    },
+    {
+      "object_id": "57cec77b30f4438daecc6868a2cf1dc8",
+      "cases_checked": 4,
+      "transformations": [
+        {
+          "flip": false,
+          "dx": -4,
+          "dy": 18,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": false,
+          "dx": 6,
+          "dy": -13,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": true,
+          "dx": 26,
+          "dy": -14,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": false,
+          "dx": -17,
+          "dy": 32,
+          "rejected_candidates": 0
+        }
+      ]
+    },
+    {
+      "object_id": "551ed5c15235417d98387abe28616dac",
+      "cases_checked": 4,
+      "transformations": [
+        {
+          "flip": false,
+          "dx": -4,
+          "dy": 18,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": false,
+          "dx": 6,
+          "dy": -13,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": true,
+          "dx": 26,
+          "dy": -14,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": false,
+          "dx": -17,
+          "dy": 32,
+          "rejected_candidates": 0
+        }
+      ]
+    },
+    {
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "cases_checked": 4,
+      "transformations": [
+        {
+          "flip": false,
+          "dx": -4,
+          "dy": 18,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": false,
+          "dx": 6,
+          "dy": -13,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": true,
+          "dx": 26,
+          "dy": -14,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": false,
+          "dx": -17,
+          "dy": 32,
+          "rejected_candidates": 0
+        }
+      ]
+    },
+    {
+      "object_id": "f9ab0bb7588d488ebe07d7d119ca4461",
+      "cases_checked": 4,
+      "transformations": [
+        {
+          "flip": false,
+          "dx": -4,
+          "dy": 18,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": false,
+          "dx": 6,
+          "dy": -13,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": true,
+          "dx": 26,
+          "dy": -14,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": false,
+          "dx": -17,
+          "dy": 32,
+          "rejected_candidates": 0
+        }
+      ]
+    },
+    {
+      "object_id": "c8aa947bad5147fbbee68ba332e1a5a3",
+      "cases_checked": 4,
+      "transformations": [
+        {
+          "flip": false,
+          "dx": -4,
+          "dy": 18,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": false,
+          "dx": 6,
+          "dy": -13,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": true,
+          "dx": 26,
+          "dy": -14,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": false,
+          "dx": -17,
+          "dy": 32,
+          "rejected_candidates": 0
+        }
+      ]
+    },
+    {
+      "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+      "cases_checked": 4,
+      "transformations": [
+        {
+          "flip": false,
+          "dx": -4,
+          "dy": 18,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": false,
+          "dx": 6,
+          "dy": -13,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": true,
+          "dx": 26,
+          "dy": -14,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": false,
+          "dx": -17,
+          "dy": 32,
+          "rejected_candidates": 0
+        }
+      ]
+    },
+    {
+      "object_id": "a5e86309355f460abd72a2cdab2c9f8e",
+      "cases_checked": 4,
+      "transformations": [
+        {
+          "flip": false,
+          "dx": -4,
+          "dy": 18,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": false,
+          "dx": 6,
+          "dy": -13,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": true,
+          "dx": 26,
+          "dy": -14,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": false,
+          "dx": -17,
+          "dy": 32,
+          "rejected_candidates": 0
+        }
+      ]
+    },
+    {
+      "object_id": "02c0b87a2c784f3e81f5eb121a6ac5c6",
+      "cases_checked": 4,
+      "transformations": [
+        {
+          "flip": false,
+          "dx": -4,
+          "dy": 18,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": false,
+          "dx": 6,
+          "dy": -13,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": true,
+          "dx": 26,
+          "dy": -14,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": false,
+          "dx": -17,
+          "dy": 32,
+          "rejected_candidates": 0
+        }
+      ]
+    },
+    {
+      "object_id": "f7d6fc2ed31449cfaf39a0875492c06c",
+      "cases_checked": 4,
+      "transformations": [
+        {
+          "flip": false,
+          "dx": -4,
+          "dy": 18,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": false,
+          "dx": 6,
+          "dy": -13,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": true,
+          "dx": 26,
+          "dy": -14,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": false,
+          "dx": -17,
+          "dy": 32,
+          "rejected_candidates": 0
+        }
+      ]
+    },
+    {
+      "object_id": "ebba3deb3e48436eac973d85fc477e44",
+      "cases_checked": 4,
+      "transformations": [
+        {
+          "flip": false,
+          "dx": -4,
+          "dy": 18,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": false,
+          "dx": 6,
+          "dy": -13,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": true,
+          "dx": 26,
+          "dy": -14,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": false,
+          "dx": -17,
+          "dy": 32,
+          "rejected_candidates": 0
+        }
+      ]
+    },
+    {
+      "object_id": "e9d2a252ef6540688ad74a0addef57f3",
+      "cases_checked": 4,
+      "transformations": [
+        {
+          "flip": false,
+          "dx": -4,
+          "dy": 18,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": false,
+          "dx": 6,
+          "dy": -13,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": true,
+          "dx": 26,
+          "dy": -14,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": false,
+          "dx": -17,
+          "dy": 32,
+          "rejected_candidates": 0
+        }
+      ]
+    },
+    {
+      "object_id": "bc8d496d8df44a7781275643caf84584",
+      "cases_checked": 4,
+      "transformations": [
+        {
+          "flip": false,
+          "dx": -4,
+          "dy": 18,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": false,
+          "dx": 6,
+          "dy": -13,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": true,
+          "dx": 26,
+          "dy": -14,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": false,
+          "dx": -17,
+          "dy": 32,
+          "rejected_candidates": 0
+        }
+      ]
+    },
+    {
+      "object_id": "be6994e53c9c43f1af389be05559ef9d",
+      "cases_checked": 4,
+      "transformations": [
+        {
+          "flip": false,
+          "dx": -4,
+          "dy": 18,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": false,
+          "dx": 6,
+          "dy": -13,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": true,
+          "dx": 26,
+          "dy": -14,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": false,
+          "dx": -17,
+          "dy": 32,
+          "rejected_candidates": 0
+        }
+      ]
+    },
+    {
+      "object_id": "fdf5ff8030a8476aac353b0a64620a61",
+      "cases_checked": 4,
+      "transformations": [
+        {
+          "flip": false,
+          "dx": -4,
+          "dy": 18,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": false,
+          "dx": 6,
+          "dy": -13,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": true,
+          "dx": 26,
+          "dy": -14,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": false,
+          "dx": -17,
+          "dy": 32,
+          "rejected_candidates": 0
+        }
+      ]
+    },
+    {
+      "object_id": "12b08a81a2c54930beb4a7e3c3378ba6",
+      "cases_checked": 4,
+      "transformations": [
+        {
+          "flip": false,
+          "dx": -4,
+          "dy": 18,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": false,
+          "dx": 6,
+          "dy": -13,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": true,
+          "dx": 26,
+          "dy": -14,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": false,
+          "dx": -17,
+          "dy": 32,
+          "rejected_candidates": 0
+        }
+      ]
+    },
+    {
+      "object_id": "03d5648cea644a69aa5aaebbd33e0ed6",
+      "cases_checked": 4,
+      "transformations": [
+        {
+          "flip": false,
+          "dx": -4,
+          "dy": 18,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": false,
+          "dx": 6,
+          "dy": -13,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": true,
+          "dx": 26,
+          "dy": -14,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": false,
+          "dx": -17,
+          "dy": 32,
+          "rejected_candidates": 0
+        }
+      ]
+    },
+    {
+      "object_id": "dcc77c5b3e174110842b75b6cdea9faf",
+      "cases_checked": 4,
+      "transformations": [
+        {
+          "flip": false,
+          "dx": -4,
+          "dy": 18,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": false,
+          "dx": 6,
+          "dy": -13,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": true,
+          "dx": 26,
+          "dy": -14,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": false,
+          "dx": -17,
+          "dy": 32,
+          "rejected_candidates": 0
+        }
+      ]
+    },
+    {
+      "object_id": "acd3b81b59d84521889cb7338423884a",
+      "cases_checked": 4,
+      "transformations": [
+        {
+          "flip": false,
+          "dx": -4,
+          "dy": 18,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": false,
+          "dx": 6,
+          "dy": -13,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": true,
+          "dx": 26,
+          "dy": -14,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": false,
+          "dx": -17,
+          "dy": 32,
+          "rejected_candidates": 0
+        }
+      ]
+    },
+    {
+      "object_id": "30c0c0bc640a4472b5503534402a603e",
+      "cases_checked": 4,
+      "transformations": [
+        {
+          "flip": false,
+          "dx": -4,
+          "dy": 18,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": false,
+          "dx": 6,
+          "dy": -13,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": true,
+          "dx": 26,
+          "dy": -14,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": false,
+          "dx": -17,
+          "dy": 32,
+          "rejected_candidates": 0
+        }
+      ]
+    },
+    {
+      "object_id": "618cb049dd984c7cbcef60905f6297d2",
+      "cases_checked": 4,
+      "transformations": [
+        {
+          "flip": true,
+          "dx": 10,
+          "dy": -4,
+          "rejected_candidates": 2
+        },
+        {
+          "flip": false,
+          "dx": 6,
+          "dy": -13,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": true,
+          "dx": 26,
+          "dy": -14,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": false,
+          "dx": 30,
+          "dy": 10,
+          "rejected_candidates": 1
+        }
+      ]
+    },
+    {
+      "object_id": "a683900f0e8b4dd0b10a7ba9b51e8980",
+      "cases_checked": 4,
+      "transformations": [
+        {
+          "flip": false,
+          "dx": -4,
+          "dy": 18,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": false,
+          "dx": 6,
+          "dy": -13,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": true,
+          "dx": 26,
+          "dy": -14,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": false,
+          "dx": -17,
+          "dy": 32,
+          "rejected_candidates": 0
+        }
+      ]
+    },
+    {
+      "object_id": "769f4c45e5a648c7b893655bbbbc4bea",
+      "cases_checked": 4,
+      "transformations": [
+        {
+          "flip": false,
+          "dx": -4,
+          "dy": 18,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": false,
+          "dx": 6,
+          "dy": -13,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": true,
+          "dx": 26,
+          "dy": -14,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": false,
+          "dx": -17,
+          "dy": 32,
+          "rejected_candidates": 0
+        }
+      ]
+    },
+    {
+      "object_id": "54b879f185c84a39891823c2e77310ec",
+      "cases_checked": 4,
+      "transformations": [
+        {
+          "flip": false,
+          "dx": -4,
+          "dy": 18,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": false,
+          "dx": 6,
+          "dy": -13,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": true,
+          "dx": 26,
+          "dy": -14,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": false,
+          "dx": -17,
+          "dy": 32,
+          "rejected_candidates": 0
+        }
+      ]
+    },
+    {
+      "object_id": "716def2bb2bb4fa39b47742dad89a391",
+      "cases_checked": 4,
+      "transformations": [
+        {
+          "flip": false,
+          "dx": -4,
+          "dy": 18,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": false,
+          "dx": 6,
+          "dy": -13,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": true,
+          "dx": 26,
+          "dy": -14,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": false,
+          "dx": -17,
+          "dy": 32,
+          "rejected_candidates": 0
+        }
+      ]
+    },
+    {
+      "object_id": "36dff14ae70444eca39d8b4a1eea3c9e",
+      "cases_checked": 4,
+      "transformations": [
+        {
+          "flip": false,
+          "dx": -4,
+          "dy": 18,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": false,
+          "dx": 6,
+          "dy": -13,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": true,
+          "dx": 26,
+          "dy": -14,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": false,
+          "dx": -17,
+          "dy": 32,
+          "rejected_candidates": 0
+        }
+      ]
+    },
+    {
+      "object_id": "f3c3fcfa5abc4821afba4891d99d0d37",
+      "cases_checked": 4,
+      "transformations": [
+        {
+          "flip": false,
+          "dx": -4,
+          "dy": 18,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": false,
+          "dx": 6,
+          "dy": -13,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": true,
+          "dx": 26,
+          "dy": -14,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": false,
+          "dx": -17,
+          "dy": 32,
+          "rejected_candidates": 0
+        }
+      ]
+    },
+    {
+      "object_id": "9dfe0e90b56645309e49f4aff2944851",
+      "cases_checked": 4,
+      "transformations": [
+        {
+          "flip": false,
+          "dx": -4,
+          "dy": 18,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": false,
+          "dx": 6,
+          "dy": -13,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": true,
+          "dx": 26,
+          "dy": -14,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": false,
+          "dx": -17,
+          "dy": 32,
+          "rejected_candidates": 0
+        }
+      ]
+    },
+    {
+      "object_id": "bcb2207d245449ce9a9bec79a9ed43ba",
+      "cases_checked": 4,
+      "transformations": [
+        {
+          "flip": false,
+          "dx": -4,
+          "dy": 18,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": false,
+          "dx": 6,
+          "dy": -13,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": true,
+          "dx": 26,
+          "dy": -14,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": false,
+          "dx": -17,
+          "dy": 32,
+          "rejected_candidates": 0
+        }
+      ]
+    },
+    {
+      "object_id": "9e1dffe7f9e242199c4ad59afe8166b7",
+      "cases_checked": 4,
+      "transformations": [
+        {
+          "flip": false,
+          "dx": -4,
+          "dy": 18,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": false,
+          "dx": 6,
+          "dy": -13,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": true,
+          "dx": 26,
+          "dy": -14,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": false,
+          "dx": -17,
+          "dy": 32,
+          "rejected_candidates": 0
+        }
+      ]
+    },
+    {
+      "object_id": "0ea7a5cb5ada4311a2cffc0f0d38bace",
+      "cases_checked": 4,
+      "transformations": [
+        {
+          "flip": false,
+          "dx": -4,
+          "dy": 18,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": false,
+          "dx": 6,
+          "dy": -13,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": true,
+          "dx": 26,
+          "dy": -14,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": false,
+          "dx": -17,
+          "dy": 32,
+          "rejected_candidates": 0
+        }
+      ]
+    },
+    {
+      "object_id": "25ca582ca9634520903b08b9d9b9df5b",
+      "cases_checked": 4,
+      "transformations": [
+        {
+          "flip": false,
+          "dx": -4,
+          "dy": 18,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": false,
+          "dx": 6,
+          "dy": -13,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": true,
+          "dx": 26,
+          "dy": -14,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": false,
+          "dx": -17,
+          "dy": 32,
+          "rejected_candidates": 0
+        }
+      ]
+    },
+    {
+      "object_id": "04c7b10ece8b4a909735a961c6d8784d",
+      "cases_checked": 4,
+      "transformations": [
+        {
+          "flip": false,
+          "dx": -4,
+          "dy": 18,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": false,
+          "dx": 6,
+          "dy": -13,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": true,
+          "dx": 26,
+          "dy": -14,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": false,
+          "dx": -17,
+          "dy": 32,
+          "rejected_candidates": 0
+        }
+      ]
+    },
+    {
+      "object_id": "5ed07821a903454e828214d395f55ca8",
+      "cases_checked": 4,
+      "transformations": [
+        {
+          "flip": false,
+          "dx": -4,
+          "dy": 18,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": false,
+          "dx": 6,
+          "dy": -13,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": true,
+          "dx": 26,
+          "dy": -14,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": false,
+          "dx": -17,
+          "dy": 32,
+          "rejected_candidates": 0
+        }
+      ]
+    },
+    {
+      "object_id": "f7a0e6289a4e4fef84ded5a5e5bb9419",
+      "cases_checked": 4,
+      "transformations": [
+        {
+          "flip": false,
+          "dx": -4,
+          "dy": 18,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": false,
+          "dx": 6,
+          "dy": -13,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": true,
+          "dx": 26,
+          "dy": -14,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": false,
+          "dx": -17,
+          "dy": 32,
+          "rejected_candidates": 0
+        }
+      ]
+    },
+    {
+      "object_id": "4fcc988b430444c88599a3db737a92a5",
+      "cases_checked": 4,
+      "transformations": [
+        {
+          "flip": false,
+          "dx": -4,
+          "dy": 18,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": false,
+          "dx": 6,
+          "dy": -13,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": true,
+          "dx": 26,
+          "dy": -14,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": false,
+          "dx": -17,
+          "dy": 32,
+          "rejected_candidates": 0
+        }
+      ]
+    },
+    {
+      "object_id": "d8cb9b5f95d94a198ca73d0998ed00fd",
+      "cases_checked": 4,
+      "transformations": [
+        {
+          "flip": false,
+          "dx": -4,
+          "dy": 18,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": false,
+          "dx": 6,
+          "dy": -13,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": true,
+          "dx": 26,
+          "dy": -14,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": false,
+          "dx": -17,
+          "dy": 32,
+          "rejected_candidates": 0
+        }
+      ]
+    },
+    {
+      "object_id": "ffc1ff0137ea4a90b676e6758a8490b8",
+      "cases_checked": 4,
+      "transformations": [
+        {
+          "flip": false,
+          "dx": -4,
+          "dy": 18,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": false,
+          "dx": 6,
+          "dy": -13,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": true,
+          "dx": 26,
+          "dy": -14,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": false,
+          "dx": -17,
+          "dy": 32,
+          "rejected_candidates": 0
+        }
+      ]
+    },
+    {
+      "object_id": "7c298b9922e345049bcc48a3cc874c49",
+      "cases_checked": 4,
+      "transformations": [
+        {
+          "flip": false,
+          "dx": -4,
+          "dy": 18,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": false,
+          "dx": 6,
+          "dy": -13,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": true,
+          "dx": 26,
+          "dy": -14,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": false,
+          "dx": -17,
+          "dy": 32,
+          "rejected_candidates": 0
+        }
+      ]
+    },
+    {
+      "object_id": "e7d74d802b13469fa161db2d21ca7527",
+      "cases_checked": 4,
+      "transformations": [
+        {
+          "flip": false,
+          "dx": -4,
+          "dy": 18,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": false,
+          "dx": 6,
+          "dy": -13,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": true,
+          "dx": 26,
+          "dy": -14,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": false,
+          "dx": -17,
+          "dy": 32,
+          "rejected_candidates": 0
+        }
+      ]
+    },
+    {
+      "object_id": "c1e13e4f0bc8404da7c55e8f0055f17a",
+      "cases_checked": 4,
+      "transformations": [
+        {
+          "flip": false,
+          "dx": -4,
+          "dy": 18,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": false,
+          "dx": 6,
+          "dy": -13,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": true,
+          "dx": 26,
+          "dy": -14,
+          "rejected_candidates": 0
+        },
+        {
+          "flip": false,
+          "dx": -17,
+          "dy": 32,
+          "rejected_candidates": 0
+        }
+      ]
+    }
+  ],
+  "validation_pixels_opened": false,
+  "final_test_opened": false,
+  "all_passed": true
+}

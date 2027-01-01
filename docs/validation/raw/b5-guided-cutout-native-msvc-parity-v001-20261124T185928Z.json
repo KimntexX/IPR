@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-11-24T18:59:28.350134+00:00",
+  "reference_sha256": "8e2ea7446f95b946c6f5c80f92f0a04bb021051898ea911a72dcc86038b55434",
+  "probes": {
+    "mingw_sha256": "fc9354ff01ab05c5f98c263c1564c56314c67fd738555b1f7d373c8d503c01ac",
+    "msvc_sha256": "362032dd3fe9ec7ae70290a64ba33ac48821c997c19b103060b3ad8a5f3ea0fc"
+  },
+  "records": [
+    {
+      "image": "IMG_8658.jpg",
+      "guide": "paint",
+      "gesture_mask_sha256": "c3878a56cc93dded8cc3c81a891835e223b1099e5209a2bc47f90b86ccccc4d1",
+      "output_sha256": "10c16abe9b2e78d3c64e9e3092963d6e0f15aad8fed2a6154217d18721c92b02"
+    },
+    {
+      "image": "IMG_8658.jpg",
+      "guide": "trace",
+      "gesture_mask_sha256": "e2e1017e9f2ca87324d3038fe962fa173de3b862ede6a81ddcc8dea343aa425c",
+      "output_sha256": "b2e0b994ebcec7bd5e848c6100c8009e3c8d9cb5300cf58bb568ffd8573deb47"
+    },
+    {
+      "image": "6V1A9946.jpg",
+      "guide": "paint",
+      "gesture_mask_sha256": "dd9304c25baf6ee2030a2e6b398bb907028bcba18b54d9bb5f60c429c7514264",
+      "output_sha256": "80188667ff4ca5dc9758570895aceb63544466ad01c0b883d0b0ae9c23b070af"
+    },
+    {
+      "image": "6V1A9946.jpg",
+      "guide": "trace",
+      "gesture_mask_sha256": "652777c71f4c79bbdaac12f9080e6d77254e2841bc995c6620fda3377a3698ae",
+      "output_sha256": "25823d2e00151d40fe75a12e5e7d8d4ba4c88d2b4a4c17abbc5da655c791b067"
+    },
+    {
+      "image": "IMG_8773.jpg",
+      "guide": "paint",
+      "gesture_mask_sha256": "99a1b545ea800ac1c8005089093bb905c478552f17b7f2dbb7da81efb5a6508a",
+      "output_sha256": "ea726a838e2782155624a7d97dca9733bb6fdecb697365dd83985ac969d41223"
+    },
+    {
+      "image": "IMG_8773.jpg",
+      "guide": "trace",
+      "gesture_mask_sha256": "db29889fb037f8100252f2f17cee72307d79fbb6f3e818e76d7384dd35a5173d",
+      "output_sha256": "e1ebb615a519fec317db5010a944da802253ef7abc7ef4097fbfd29a90827423"
+    },
+    {
+      "image": "IMG_6794.jpg",
+      "guide": "paint",
+      "gesture_mask_sha256": "3d254c0bc664909eeb80182213160ceba8b1cf2e0e502414a892f837e6eac896",
+      "output_sha256": "0bfc80f3fb88ca4acef00f5f847be3ebca4a8eb4ce7e4511ba97aec6eb944511"
+    },
+    {
+      "image": "IMG_6794.jpg",
+      "guide": "trace",
+      "gesture_mask_sha256": "466504aee5fb2a1a1aea5a0e7fc7e713fb4b7a94679b17ab5479a06df41de5b6",
+      "output_sha256": "ab56842d07117ae6072e72fa8bf8ede2394dba8cff9be2187c0c303ec5dc9da2"
+    },
+    {
+      "image": "6V1A9238-2.jpg",
+      "guide": "paint",
+      "gesture_mask_sha256": "395a36838a63cace57b0eba35ccce0a9c7c91171fb8357d0fc6e68b20dae0bc7",
+      "output_sha256": "100cfdbdc478c0c9fe02943d2c937ffa7d3d22a3b4aefa1e1fa323b3dd233017"
+    },
+    {
+      "image": "6V1A9238-2.jpg",
+      "guide": "trace",
+      "gesture_mask_sha256": "2d47f451007245125f2272610bbcb9ada75993126bebb8042f7f35fff1664f52",
+      "output_sha256": "c9adbd208bee4d25b856d3cc492ecdec5d538270418ed51f11b3b67c4d7767f7"
+    },
+    {
+      "image": "IMG_6203.JPG",
+      "guide": "paint",
+      "gesture_mask_sha256": "11b1a9789944bc33eb401185e3ffd99b21bfcde232cd0e7006e8605ca3b1c3a2",
+      "output_sha256": "7e13ba413892e551e5cc282aa78a71e6de59b4a85153e0fee49a4019384827eb"
+    },
+    {
+      "image": "IMG_6203.JPG",
+      "guide": "trace",
+      "gesture_mask_sha256": "8a06a073918fd5605edb40f02c85c0a7940c7ee6266a2960bdb61f9a3d52e014",
+      "output_sha256": "12773f5ace14e131db420b44989575833acb937d9e0898ee02f26df36c7ebfa8"
+    },
+    {
+      "image": "6V1A9015-2.jpg",
+      "guide": "paint",
+      "gesture_mask_sha256": "a63221951607df9931704225349e44a32a4bebc1b2d3767386c2b83b20d6debd",
+      "output_sha256": "260f46ae003078d2e3016096567ffa21e799ff440abb3d3a3adb64e8a925d30f"
+    },
+    {
+      "image": "6V1A9015-2.jpg",
+      "guide": "trace",
+      "gesture_mask_sha256": "5fbdc066abe0b7246be5949041a0128bdb4cc789b3c068edd6aa0a8dcac9cee1",
+      "output_sha256": "1ffdd302e4555db14564847258062b9edfea0ab125444cf35d2a24ac51a795d8"
+    },
+    {
+      "image": "IMG_5364.JPG",
+      "guide": "paint",
+      "gesture_mask_sha256": "56298b1109b1cf8a89f8c72be3b83d5de1b09f2e9b8c8f17a016c63231f42582",
+      "output_sha256": "a7c8a7076ae8fe90f8daa9f7df74c421a2ac9669be29da6eee61bd33ff8b534f"
+    },
+    {
+      "image": "IMG_5364.JPG",
+      "guide": "trace",
+      "gesture_mask_sha256": "157fdfaa405b0b42f0676322d658146e0d8e9602194678d1877089ee7f310704",
+      "output_sha256": "c5fe72d44591b12ec7b650e56dd441515eef22d906436c1147b3266e8c40931a"
+    }
+  ]
+}

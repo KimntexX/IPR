@@ -91,7 +91,12 @@ Texture et clarté reposent sur la composante de détail d'une décomposition pa
 \begin{equation}
   D_\sigma = Y-G_\sigma(Y), \qquad Y'=Y+aD_\sigma w(Y),
 \end{equation}
-où $G_\sigma$ est un flou gaussien. Texture utilise une échelle courte ($\sigma\approx1{,}2$), clarté une échelle plus large ($\sigma\approx8$). Les poids de protection limitent l'accentuation dans les extrêmes et les zones très peu chromatiques. La primitive de flou est cohérente avec celle documentée par OpenCV~\cite{opencvGaussian}.
+où $G_\sigma$ est un flou gaussien fourni par la couche image d'IPR.
+Texture utilise une échelle courte ($\sigma\approx1{,}2$), clarté une
+échelle plus large ($\sigma\approx8$). Les poids de protection limitent
+l'accentuation dans les extrêmes et les zones très peu chromatiques.
+La documentation OpenCV~\cite{opencvGaussian} décrit le noyau utilisé
+comme référence pendant la migration.
 
 \subsection{Correction de voile}
 

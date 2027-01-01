@@ -1,0 +1,42 @@
+{
+    "schema_version":  1,
+    "created_utc":  "20261125T132703Z",
+    "assets":  "build-patch_detection/guided-sam-prompts-20261125T132703Z",
+    "weights":  "build-patch_detection/models/sam2.1_hiera_tiny.pt",
+    "hashes":  {
+                   "docs/validation/raw/b5-guided-cutout-completion-tonal-edges-plan-v001-20261125T130517Z.json":  "1dcf85ed6b66527c5984217e9ec347a27ceb864c80b739304f2e941633c8f9ef",
+                   "docs/validation/raw/b5-guided-cutout-confirmation-plan-v001-20261124T124510Z.json":  "205648eb9d798760c40f5e883f0bcae76814283d566c3e53d30407948819aacf",
+                   "build-patch_detection/native-refine-cmake/Release/guideRefinementProbe.exe":  "ca38a828540f05146930b472191c4911550d582308005df3caf40810f57542cd",
+                   "build-patch_detection/native-refine-cmake/9539-diagnostic-guide.bin":  "edd77b7bf95f42d682cdb09bead8b9f07fe04535408776524a30ee3aee989d9d",
+                   "build-patch_detection/native-refine-cmake/9539-diagnostic-rgb8.bin":  "c7e1548fde537595566e83c3ddb3e5e6f3c8e329fee57ba88ff795c9ae7edbb7",
+                   "build-patch_detection/models/sam2.1_hiera_tiny.pt":  "7402e0d864fa82708a20fbd15bc84245c2f26dff0eb43a4b5b93452deb34be69",
+                   "tests/study_guided_sam_mask.py":  "db2b15f0f57acbf3768149e0a8005cb8ee5607ba5ecc2966792152a98bc0a106",
+                   "tests/guided_cutout_completion.py":  "f0af251dfd872a733303f656d9cdaca0ee34d3f571618e5051b39cef8bcbec08",
+                   "tests/evaluate_guided_cutout_confirmation.py":  "bc30adea1d625fafbd8f42ccc218c16fa188a07e6ea262298d4379668321cef2",
+                   "tests/study_guided_cutout_cnn.py":  "0d2aa5ea785c0329a359d708655c9c929f1642a5d6e847a29b3a0763906ab99a",
+                   "docs/validation/raw/b5-guided-sam-mask-result-v001-20261125T131621Z.json":  "792f9f07ee730ea08f1ac72b4a2d99b108fcd40a7385aa266f35cc5fba2e5c49",
+                   "tests/study_guided_sam_prompts.py":  "8e29e20f8bf2941067f887b0e8bb457e96f42f0740a2511425a419e1e968a1fa"
+               },
+    "confirmation":  "docs/validation/raw/b5-guided-cutout-confirmation-plan-v001-20261124T124510Z.json",
+    "probe":  "build-patch_detection/native-refine-cmake/Release/guideRefinementProbe.exe",
+    "diagnostic":  {
+                       "crop":  [
+                                    1980,
+                                    1540,
+                                    4200,
+                                    3070
+                                ],
+                       "view":  [
+                                    2380,
+                                    1820,
+                                    3986,
+                                    2800
+                                ],
+                       "rgb":  "build-patch_detection/native-refine-cmake/9539-diagnostic-rgb8.bin",
+                       "guide":  "build-patch_detection/native-refine-cmake/9539-diagnostic-guide.bin",
+                       "ipr":  "build-patch_detection/native-refine-cmake/9539-diagnostic-ipr.bin"
+                   },
+    "max_seconds":  300,
+    "selection":  "Development only. Frozen SAM with alternate whole-object prompts: farther negatives, box and points, and power-law shadows. Pixel oracle is a bounded diagnostic only; no independent pixels are used.",
+    "baseline":  "docs/validation/raw/b5-guided-sam-mask-result-v001-20261125T131621Z.json"
+}

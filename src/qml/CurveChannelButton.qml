@@ -14,7 +14,7 @@ AbstractButton {
     implicitWidth: 26
     implicitHeight: 26
     hoverEnabled: true
-    ToolTip.visible: hovered
+    HelpTip { text: parent.ToolTip.text }
     ToolTip.text: curveName(channel)
     onClicked: channelRequested(channel)
 

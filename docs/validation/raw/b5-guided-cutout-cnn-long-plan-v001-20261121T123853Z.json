@@ -1,0 +1,30 @@
+{
+  "guides": "docs\\validation\\raw\\b5-guided-cutout-guides-v001-20261121T112442Z.json",
+  "manual": "docs\\validation\\raw\\b5-guided-cutout-manual-v001-20261121T112612Z.json",
+  "classical": "docs\\validation\\raw\\b5-guided-cutout-classical-v001-20261121T121737Z.json",
+  "schema_version": 1,
+  "created_utc": "20261121T123853Z",
+  "seed": 1729,
+  "steps": 8192,
+  "batch": 4,
+  "learning_rate": 0.0008,
+  "max_seconds": 1800,
+  "protocol": "Native RGB, quantized guide distance, trace and broad paint; validation manual guides included. Fitting samples are train only. Fixed final checkpoint.",
+  "hashes": {
+    "docs\\validation\\raw\\b5-guided-cutout-guides-v001-20261121T112442Z.json": "d1c2b96f7a5d7eeecea5e9446299207d3b3bb05d99fd17221982351f6af1debf",
+    "docs\\validation\\raw\\b5-guided-cutout-manual-v001-20261121T112612Z.json": "40ef83ac3d2b1fb36f7238f685711e690557896d4e5e74a7bd3e4f3541c92446",
+    "docs\\validation\\raw\\b5-guided-cutout-classical-v001-20261121T121737Z.json": "737a91cc92ff77471660e4912ce23e225f08c1fff2d2cb3abda6f26af56b8ed7",
+    "tests/guided_cutout_cnn.py": "58f5c13e976ab4997a32a8398a6dbb20f7149c945dfe51022cc60fac348cb45f",
+    "tests/study_guided_cutout_cnn.py": "f1755962f115dcdd6148efcd46ff9b2476754cb55c3738557671d6c23d6eaace",
+    "tests/study_guided_cutout_classical.py": "99913d9b4fa6fcf180647c3e47725a8e66d948d7f471c3ede8373514852671c2",
+    "tests/prepare_guided_cutout.py": "b28e28c7be23f1d07f057121b2be0a597506a0acbf1994c0334a08eadff33976",
+    "tests/click_segmentation.py": "cc729144d4b1991c10e8b2d712b902a874cfed91c934557f653badf9ffe5ad23",
+    "tests/segmentation_annotation.py": "118ac6c39de0f869581a4b8d03ddf53e44e13fa36b4667f22cdcdb73ae855b61"
+  },
+  "assets": "build-patch_detection\\guided-cnn-long-20261121T123853Z\\run",
+  "result": "docs\\validation\\raw\\b5-guided-cutout-cnn-long-result-v001-20261121T123853Z.json",
+  "comparison_plan": "b5-guided-cutout-cnn-plan-v002-20261121T122954Z.json",
+  "comparison_plan_sha256": "8add820ec90c473954277f8d9794429681cee55934faacd58df6121f3a47fd4c",
+  "comparison_result_sha256": "35852b2391e17d5e6142151cf65c0b62a424b4f11fdd8bab31bbb08c4ea4ec08",
+  "purpose": "Repeat the identical initialization, data and sampling of the 512-step pilot to isolate training duration."
+}

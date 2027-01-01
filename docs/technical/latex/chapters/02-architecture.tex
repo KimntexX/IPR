@@ -127,7 +127,7 @@ Les commandes C++
 instantané interne de \texttt{EditRecipe::Settings}, conservé pendant les
 changements d'image. Ctrl Maj C copie ; Ctrl Maj V colle. Le collage remplace
 les retouches de la cible prête, sans copier son classement, son développement
-RAW ni la balance automatique. Température et nuance manuelles sont des valeurs
+RAW. Température et nuance, manuelles ou posées par le bouton Auto, sont des valeurs
 absolues : leur copie ne garantit pas une apparence identique entre boîtiers.
 
 \texttt{saveCurrentAdjustments()}, associé à Ctrl S, synchronise la sauvegarde
@@ -360,7 +360,7 @@ ces seuls contrôles ; les compteurs sont conservés dans les preuves de rejeu R
 \clubpenalty=10000
 \widowpenalty=10000
 
-État du 21 octobre 2026 : le ZIP Windows et l'installateur Inno Setup partagent
+État du 21 octobre 2026 : le ZIP Windows et l'installateur (Qt Installer Framework depuis le 31 décembre 2026) partagent
 le staging standalone de \texttt{scripts/ci.py}. La recette ne redéploie pas une
 seconde fois les dépendances. L'exécutable reste dans \texttt{bin} ; les notices,
 profils publics et ressources distribuées conservent leur arborescence.

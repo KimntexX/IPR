@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-11-19T17:31:19.695239+00:00",
+  "model_id": "ipr-prompted-conv-v002",
+  "parameters": 2178273,
+  "seeds": [
+    1729,
+    2718
+  ],
+  "steps": 1024,
+  "batch_size": 4,
+  "side": 256,
+  "device": "cuda",
+  "precision": "FP32 TF32 disabled",
+  "optimizer": "Adam",
+  "learning_rate": 0.0003,
+  "loss": {
+    "BCE": 0.4,
+    "Dice": 0.4,
+    "explicit_click_BCE": 0.2
+  },
+  "training_rng": "NumPy PCG64 default_rng(100000+model_seed), new procedural scenes per batch",
+  "held_out_seed": 900001,
+  "held_out_examples": 80,
+  "held_out_scenes": 48,
+  "family": "32 paired two-bar scenes and16single-bar scenes, half vertical/horizontal, half equal-color distractors",
+  "criteria": {
+    "mean_iou": 0.9,
+    "min_iou": 0.75,
+    "mean_far_recall": 0.9,
+    "positive_fraction": 1.0,
+    "negative_fraction": 1.0
+  },
+  "criterion_policy": "Last state of both seeds must pass all criteria, no best-checkpoint or threshold search",
+  "max_seconds": 900,
+  "host_process_limit_bytes": 3221225472,
+  "global_host_abort_percent": 92,
+  "gpu_allocated_limit_bytes": 4294967296,
+  "cancel_flag": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\global-prompt-v002-20261119\\cancel.flag",
+  "assets": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\global-prompt-v002-20261119\\gate-20261119T173119Z",
+  "source_sha256": {
+    "prompted_conv_segmenter.py": "b26542a69a1e149e1389cbd410e724acce8c45d6bed45e1b73d4f685f61eedcf",
+    "synthetic_prompt_shapes.py": "b7945f0c1f96f35f9ef34c5270be6f86e1a1e7dca720e7623970c1903d268f9c",
+    "study_global_prompt_gate.py": "630793350ad3efc9170f87b675603bba3dfeaaf36d2fdb5071e8a8edceba0bf1"
+  },
+  "model_config_sha256": "c7d2031441e0098fd6404b06e6e631afa685431b4f789a75926fe01547e15ca0",
+  "scope": "Engineering gate only; no natural photos or final photographic test. No attribution to one changed component alone.",
+  "supersedes": "docs/validation/raw/b5-global-prompt-gate-plan-v001-20261119T172731Z.json",
+  "supersedes_sha256": "7af670a0fc2b4009c6dc3d18cf8010de3aaa63c85e07d66367c735f6473f4ea9",
+  "relaunch_reason": "Prior run aborted at host-memory guard before optimizer steps; same criteria/examples, heldout is now streamed"
+}

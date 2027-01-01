@@ -34,10 +34,33 @@ struct Report
     int levels = 0;
 };
 
+// Where each filled pixel was taken from, when the search ran on the image itself and not on a
+// reduction of it: what a larger version of the same image needs to be filled alike.
+struct Places
+{
+    ipr::Image patch;     // S16 of two channels: the way to the pixel its detail comes from, (0, 0) on a known pixel
+    ipr::Image mirror;    // the same: the way to the real pixel mirrored across the limit
+    ipr::Image mirrored;  // F32 of one channel: the share of the mirrored texture, 0 without one
+};
+
 // image: F32 of three channels, linear, possibly signed, changed in place where known is 0.
 // known: bytes of one channel of the same size, non-zero where the pixel is real.
 Report fill(ipr::Image &image, const ipr::Image &known, const Options &options = {}, const std::function<bool()> &cancelled = {},
-            const std::function<void(int done, int total)> &progress = {});
+            const std::function<void(int done, int total)> &progress = {}, Places *places = nullptr);
+
+// A part of an image, and the same part of its reduction.
+struct Placement
+{
+    double cellsPerPixelX = 1.0, cellsPerPixelY = 1.0;  // the reduction
+    ipr::Point2i origin;                                // of the part, in the whole image's pixels
+    ipr::Point2i cellOrigin;                            // of its reduction, in the whole reduction's
+};
+
+// Fills the larger image as its reduction was filled: what the reduction shows, and the fine detail
+// of the same places. reduced is the filled reduction, places what its fill gave. A missing pixel
+// that the reduction knows on all sides is left to what the reduction shows there.
+bool fillLarger(ipr::Image &image, const ipr::Image &known, const ipr::Image &reduced, const ipr::Image &reducedKnown,
+                const Places &places, const Placement &placement);
 
 } // namespace PanoramaFill
 

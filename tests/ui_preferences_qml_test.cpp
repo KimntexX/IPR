@@ -1,8 +1,16 @@
+#include "ApplicationInfo.h"
+#include "DisplayColor.h"
+#include "DisplayColorManager.h"
+#include "ExportDestinations.h"
+#include "LensSourceService.h"
 #include "UiPreferences.h"
 #include "imageeditor.h"
 #include "controlled_memory.h"
 #include "imageprovider.h"
 
+#include <QColorSpace>
+#include <QFile>
+#include <QCryptographicHash>
 #include <QGuiApplication>
 #include <QFont>
 #include <QFontDatabase>
@@ -20,6 +28,7 @@
 #include <QQmlContext>
 #include <QQmlEngine>
 #include <QScopedPointer>
+#include <QSettings>
 #include <QTemporaryDir>
 #include <QUrl>
 #include <QWindow>
@@ -89,6 +98,187 @@ QObject *qualityControl(QObject *root)
         if (child->property("label").toString() == QStringLiteral("Qualité JPEG")) return child;
     return nullptr;
 }
+
+bool checkDriveReview(QQmlEngine &engine)
+{
+    const QString samples = QStringLiteral(IPR_QML_DIRECTORY "/../../docs/validation/raw/");
+    QQmlComponent fixture(&engine);
+    fixture.setData(R"QML(
+import QtQuick
+import QtQuick.Controls
+
+ApplicationWindow {
+    id: window
+    objectName: "driveReviewFixture"
+    width: 1280
+    height: 820
+    visible: true
+    // IPR's interface palettes (InterfacePaletteSelector), applied as Main.qml applies them.
+    property var theme: ({ background: "#20242b", panel: "#2a3039", text: "#edf2f8" })
+    property string samples: ""
+    color: theme.background
+    palette.window: theme.panel
+    palette.windowText: theme.text
+    palette.text: theme.text
+    palette.buttonText: theme.text
+    palette.base: Qt.darker(theme.panel, 1.10)
+    palette.button: Qt.darker(theme.panel, 1.10)
+    palette.mid: Qt.tint(theme.panel, Qt.rgba(Qt.color(theme.text).r, Qt.color(theme.text).g, Qt.color(theme.text).b, 0.25))
+
+    QtObject {
+        id: editor
+        readonly property bool hasImage: false
+        function thumbnailSource(url) { return url }
+    }
+    QtObject {
+        id: destination
+        objectName: "driveReviewDestination"
+        readonly property var accounts: [
+            { label: "drive-photo · Camille", key: "drive-photo" },
+            { label: "Studio · Camille", key: "studio" }
+        ]
+        readonly property string selectedAccount: "studio"
+        readonly property var folders: [
+            { id: "portfolio", label: "Portfolio" },
+            { id: "prints", label: "Tirages" },
+            { id: "shared", label: "À partager" },
+            { id: "archives", label: "Archives / Décembre" }
+        ]
+        property var selectedFolders: ["portfolio"]
+        readonly property var photos: [
+            { name: "6V1A0112.CR3", url: window.samples + "extraits-bruit-v2-6V1A0112-2026-10-05.png" },
+            { name: "6V1A9421.CR3", url: window.samples + "extraits-bruit-v2-6V1A9421-2026-10-05.png" },
+            { name: "IMG_8677.jpg", url: "" },
+            { name: "IMG_8709.jpg", url: "" }
+        ]
+        readonly property bool busy: false
+        readonly property bool finished: false
+        readonly property bool loading: false
+        readonly property int total: photos.length
+        readonly property string message: ""
+        readonly property var folderLinks: []
+        function setFolderSelected(key, selected) {
+            selectedFolders = selected ? selectedFolders.concat([key])
+                                       : selectedFolders.filter(folder => folder !== key)
+        }
+    }
+
+    DriveExportDialog {
+        id: review
+        objectName: "driveReview"
+        anchors.centerIn: Overlay.overlay
+        width: Math.min(window.width - 64, 1240)
+        height: Math.min(window.height - 48, 780)
+        destinations: destination
+        editor: editor
+        // The preferences' theme as UiPreferences gives it: colours, not strings.
+        preferences: QtObject {
+            readonly property var theme: ({ background: Qt.color(window.theme.background),
+                                            panel: Qt.color(window.theme.panel), text: Qt.color(window.theme.text) })
+        }
+        Component.onCompleted: open()
+    }
+}
+)QML", QUrl::fromLocalFile(QStringLiteral(IPR_QML_DIRECTORY "/test-drive-review.qml")));
+    QScopedPointer<QObject> object(fixture.create());
+    if (!object)
+        std::cerr << fixture.errorString().toStdString() << '\n';
+    auto *window = qobject_cast<QQuickWindow *>(object.data());
+    if (!check(window, "drive review fixture opens"))
+        return false;
+    window->setProperty("samples", QUrl::fromLocalFile(QDir::cleanPath(samples) + QLatin1Char('/')).toString());
+    const auto settle = [](int milliseconds) {
+        QEventLoop frame;
+        QTimer::singleShot(milliseconds, &frame, &QEventLoop::quit);
+        frame.exec();
+    };
+    settle(70);
+
+    auto *review = object->findChild<QObject *>("driveReview");
+    auto *destination = object->findChild<QObject *>("driveReviewDestination");
+    auto *pick = visualItem(window->contentItem(), "drivePicker");
+    auto *folders = visualItem(window->contentItem(), "driveFolderList");
+    auto *photos = visualItem(window->contentItem(), "drivePhotoList");
+    auto *row = visualItem(window->contentItem(), "driveFolderRow_prints");
+    auto *first = visualItem(window->contentItem(), "driveFolderRow_portfolio");
+    auto *all = visualItem(window->contentItem(), "driveSelectAll");
+    auto *none = visualItem(window->contentItem(), "driveSelectNone");
+    auto *summary = visualItem(window->contentItem(), "driveSendSummary");
+    auto *send = visualItem(window->contentItem(), "driveSendButton");
+    if (!check(review && destination && pick && folders && photos && row && first && all && none && summary && send,
+               "drive review exposes the drive, the folders, the photos and the selection shortcuts"))
+        return false;
+    if (!check(review->property("width").toInt() >= 1200 && pick->property("count").toInt() == 2
+               && pick->property("currentValue").toString() == QStringLiteral("studio")
+               && folders->mapToItem(nullptr, QPointF()).x() < photos->mapToItem(nullptr, QPointF()).x()
+               && photos->property("count").toInt() == 4 && row->height() >= 56,
+               "large review shows tall folder cards beside the four photos"))
+        return false;
+    const auto selected = [&] { return listValue(destination->property("selectedFolders")).size(); };
+    const auto click = [&](QQuickItem *item, QPointF at) {
+        const auto point = item->mapToItem(nullptr, at);
+        for (const auto type : {QEvent::MouseButtonPress, QEvent::MouseButtonRelease}) {
+            QMouseEvent event(type, point, QPointF(window->mapToGlobal(point.toPoint())), Qt::LeftButton,
+                              type == QEvent::MouseButtonPress ? Qt::LeftButton : Qt::NoButton, Qt::NoModifier);
+            QCoreApplication::sendEvent(window, &event);
+        }
+        QCoreApplication::processEvents();
+    };
+    const auto clickRowEnd = [&] { click(row, QPointF(row->width() - 12, row->height() / 2)); };
+    clickRowEnd();
+    if (!check(row->property("selected").toBool() && selected() == 2,
+               "a click at the far end of the card adds that folder")
+        || !check(summary->property("text").toString().contains(QStringLiteral("2")), "the summary counts the folders"))
+        return false;
+
+    // Contrast on every palette IPR offers: text on the cards, the selection and the card
+    // borders against the panel (WCAG 1.4.3 and 1.4.11).
+    struct Palette { const char *name; const char *background; const char *panel; const char *text; };
+    const Palette palettes[] = {
+        {"drive-review-dark", "#20242b", "#2a3039", "#edf2f8"},
+        {"drive-review-light", "#e6e1d7", "#f4f0e6", "#292823"},
+        {"drive-review-navy", "#111c2b", "#1b2d45", "#eaf1fc"},
+        {"drive-review-burgundy", "#291a20", "#42252e", "#faeef1"},
+        {"drive-review-black", "#111214", "#1c1e21", "#ececee"},
+    };
+    for (const auto &palette : palettes) {
+        window->setProperty("theme", QVariantMap{{QStringLiteral("background"), QString::fromLatin1(palette.background)},
+                                                 {QStringLiteral("panel"), QString::fromLatin1(palette.panel)},
+                                                 {QStringLiteral("text"), QString::fromLatin1(palette.text)}});
+        QCoreApplication::processEvents();
+        const QColor panel(QString::fromLatin1(palette.panel));
+        const auto color = [&](QObject *from, const char *property) { return from->property(property).value<QColor>(); };
+        const std::string name = palette.name;
+        if (!check(contrast(color(row, "rowBackground"), color(row, "rowText")) >= 4.5, (name + ": selected text").c_str())
+            || !check(contrast(color(review, "selectedBackground"), panel) >= 3.0, (name + ": selection on the panel").c_str())
+            || !check(contrast(color(review, "cardBorder"), panel) >= 3.0, (name + ": card border on the panel").c_str())
+            || !check(contrast(color(review, "cardBorder"), color(review, "cardBackground")) >= 3.0,
+                      (name + ": card border on the card").c_str()))
+            return false;
+        auto *other = visualItem(window->contentItem(), "driveFolderRow_shared");
+        if (!check(other && !other->property("selected").toBool()
+                   && contrast(color(other, "rowBackground"), color(other, "rowText")) >= 4.5,
+                   (name + ": unselected text").c_str()))
+            return false;
+        if (QString::fromLatin1(palette.name).endsWith(QStringLiteral("dark"))
+            || QString::fromLatin1(palette.name).endsWith(QStringLiteral("light"))
+            || QString::fromLatin1(palette.name).endsWith(QStringLiteral("navy"))) {
+            settle(150);
+            if (!check(captureReview(window, QString::fromLatin1(palette.name)), (name + " capture").c_str()))
+                return false;
+        }
+    }
+
+    click(none, QPointF(none->width() / 2, none->height() / 2));
+    if (!check(selected() == 0 && !send->property("enabled").toBool(), "« Aucun » clears the folders and disables sending"))
+        return false;
+    click(all, QPointF(all->width() / 2, all->height() / 2));
+    if (!check(selected() == 4 && send->property("enabled").toBool(), "« Tout sélectionner » checks the four folders"))
+        return false;
+    clickRowEnd();
+    return check(!row->property("selected").toBool() && selected() == 3,
+                 "clicking the same card again removes that folder");
+}
 }
 
 int main(int argc, char **argv)
@@ -107,6 +297,16 @@ int main(int argc, char **argv)
     const QString path = directory.filePath(QStringLiteral("ipr-ui.ini"));
     ImageProvider provider;
     ImageEditor editor(&provider, nullptr, nullptr, controlledMemory);
+    const auto accountPath = directory.filePath(QStringLiteral("remote.ini"));
+    {
+        QSettings settings(accountPath, QSettings::IniFormat);
+        // Metadata only: this account has no vault entry and cannot make a network request.
+        settings.setValue(QStringLiteral("accounts"), QByteArray(R"([{
+            "id":"test-drive","name":"Test Drive","protocol":"ipr-v1","auth":"token",
+            "base_url":"https://example.invalid/api/v1/","user_id":7,"user_name":"Test","persisted":false
+        }])"));
+    }
+    ExportDestinations destinations(editor, accountPath);
     QQmlEngine engine;
     QQmlComponent component(&engine,
         QUrl::fromLocalFile(QStringLiteral(IPR_QML_DIRECTORY "/Setting.qml")));
@@ -179,8 +379,74 @@ int main(int argc, char **argv)
         preferences.setValue("layout/showHistogram", false);
         preferences.setValue("layout/showFilmstrip", false);
         preferences.setValue("theme/background", "#112233");
+        // Neither source on this computer; Lensfun served from a folder.
+        QTemporaryDir lenses;
+        qputenv("IPR_ADOBE_CAMERARAW_DIR", lenses.filePath("adobe").toUtf8());
+        LensfunDatabase::setRootForTests(lenses.filePath("lensfun"));
+        const QByteArray database = "<lensdatabase version=\"2\"></lensdatabase>";
+        QFile served(lenses.filePath("a.xml"));
+        if (!check(served.open(QIODevice::WriteOnly) && served.write(database) == database.size() && served.flush(), "Lensfun served")) return 1;
+        LensfunDatabase::Release release;
+        release.commit = QString(40, QLatin1Char('a'));
+        release.date = QStringLiteral("2026-12-03");
+        release.url = QUrl::fromLocalFile(lenses.path()).toString() + QStringLiteral("/%1");
+        release.credit = QStringLiteral("Lensfun contributors");
+        release.licence = QStringLiteral("CC BY-SA 3.0");
+        release.bytes = database.size();
+        release.files.push_back({QStringLiteral("a.xml"), database.size(),
+                                 QString::fromLatin1(QCryptographicHash::hash(database, QCryptographicHash::Sha256).toHex())});
+        LensSourceService lensSources({release, {}, {}});
+        engine.rootContext()->setContextProperty("lensSources", &lensSources);
+        // Every monitor reports a Display P3 profile.
+        const QByteArray p3 = QColorSpace(QColorSpace::DisplayP3).iccProfile();
+        DisplayColorManager displayColor(preferences, [p3](QScreen *) {
+            MonitorProfiles::SystemProfile profile;
+            profile.icc = p3;
+            profile.origin = QStringLiteral("p3.icc");
+            return profile;
+        });
+        engine.rootContext()->setContextProperty("displayColor", &displayColor);
         engine.rootContext()->setContextProperty("imageEditor", &editor);
+        engine.rootContext()->setContextProperty("exportDestinations", &destinations);
         engine.rootContext()->setContextProperty("uiPreferences", &preferences);
+        // An installed program: its licence texts beside it, in share/IPR/licenses.
+        QTemporaryDir installed;
+        if (!check(installed.isValid() && QDir(installed.path()).mkpath(QStringLiteral("bin")) &&
+                   QDir(installed.path()).mkpath(QStringLiteral("share/IPR/licenses")), "an installed layout")) return 1;
+        if (!check(ApplicationInfo::licencesFolder(QString()).isEmpty() &&
+                   ApplicationInfo::licencesFolder(installed.path()).isEmpty() &&
+                   ApplicationInfo::licencesFolder(installed.filePath(QStringLiteral("bin"))) ==
+                       QFileInfo(installed.filePath(QStringLiteral("share/IPR/licenses"))).canonicalFilePath(),
+                   "the licence folder is found beside an installed program, and only there")) return 1;
+        const QString licences = installed.filePath(QStringLiteral("share/IPR/licenses"));
+        {
+            QDir(licences).mkpath(QStringLiteral("onnxruntime"));
+            QFile mit(licences + QStringLiteral("/MIT.txt"));
+            QFile onnx(licences + QStringLiteral("/onnxruntime/LICENSE"));
+            QFile image(licences + QStringLiteral("/logo.png"));
+            QFile outside(installed.filePath(QStringLiteral("share/IPR/secret.txt")));
+            if (!check(mit.open(QIODevice::WriteOnly) && mit.write("Permission is hereby granted, gratuitement.") > 0 &&
+                       onnx.open(QIODevice::WriteOnly) && onnx.write("MIT License") > 0 &&
+                       image.open(QIODevice::WriteOnly) && outside.open(QIODevice::WriteOnly),
+                       "licence fixtures")) return 1;
+        }
+        if (!check(ApplicationInfo::licenceFiles(licences) == QStringList({"MIT.txt", "onnxruntime/LICENSE"}) &&
+                   ApplicationInfo::licenceText(licences, QStringLiteral("MIT.txt")).value_or(QString()) ==
+                       QStringLiteral("Permission is hereby granted, gratuitement.") &&
+                   !ApplicationInfo::licenceText(licences, QStringLiteral("../secret.txt")) &&
+                   !ApplicationInfo::licenceText(licences, installed.filePath(QStringLiteral("share/IPR/secret.txt"))) &&
+                   !ApplicationInfo::licenceText(licences, QStringLiteral("missing.txt")) &&
+                   ApplicationInfo::licenceFiles(QString()).isEmpty(),
+                   "the licence texts are listed and read inside their folder only")) return 1;
+        if (!check(ApplicationInfo::reportPage(QStringLiteral("fr_FR")) == QUrl("https://ipr.drive-photo.fr/fr/signaler/") &&
+                   ApplicationInfo::reportPage(QStringLiteral("en_US")) == QUrl("https://ipr.drive-photo.fr/en/report/"),
+                   "a report goes to the site's form, in the language of the interface")) return 1;
+        QCoreApplication::setApplicationVersion(QStringLiteral("1.0.0-test"));
+        ApplicationInfoObject applicationInfo(installed.filePath(QStringLiteral("bin")), installed.filePath(QStringLiteral("logs")));
+        if (!check(applicationInfo.logFolder() == QUrl::fromLocalFile(installed.filePath(QStringLiteral("logs"))) &&
+                   ApplicationInfoObject(installed.filePath(QStringLiteral("bin"))).logFolder().isEmpty(),
+                   "the log folder is offered only when the log is on")) return 1;
+        engine.rootContext()->setContextProperty("appInfo", &applicationInfo);
         QQmlComponent mainComponent(&engine, QUrl(QStringLiteral("qrc:/IPR/Main.qml")));
         QScopedPointer<QObject> root(mainComponent.create());
         if (!root) { std::cerr << mainComponent.errorString().toStdString(); return 1; }
@@ -203,6 +469,9 @@ int main(int argc, char **argv)
                    !histogram->property("visible").toBool() &&
                    root->property("color").value<QColor>() == QColor("#112233"),
                    "Main should restore the window, theme and hidden panels")) return 1;
+        const auto *infoBar = info->findChild<QObject *>(QStringLiteral("imageInfoScrollBar"));
+        if (!check(infoBar && infoBar->property("x").toDouble() > 100,
+                   "the information panel's scroll bar leaves its text readable")) return 1;
         auto *footer = root->property("footer").value<QObject *>();
         if (!check(footer && footer->property("font").value<QFont>().pointSize() == 12,
                    "the message area is written at 12 points")) return 1;
@@ -296,6 +565,15 @@ int main(int argc, char **argv)
                    !root->findChild<QObject *>("duplicateImageAction")->property("enabled").toBool() &&
                    !root->findChild<QObject *>("exportImageAction")->property("enabled").toBool(),
                    "file actions must guard unavailable engine APIs and missing images")) return 1;
+        auto *openPhotoButton = root->findChild<QQuickItem *>("openImageButton");
+        auto *openFolderButton = root->findChild<QQuickItem *>("openFolderButton");
+        auto *guide = root->findChild<QQuickItem *>("gettingStartedGuide");
+        if (!check(openPhotoButton && openPhotoButton->isVisible() &&
+                   openPhotoButton->property("action").value<QObject *>() == root->findChild<QObject *>("openImageAction") &&
+                   openFolderButton && openFolderButton->isVisible() &&
+                   openFolderButton->property("action").value<QObject *>() == root->findChild<QObject *>("openFolderAction") &&
+                   guide && !guide->isVisible(), "welcome offers distinct photo and folder actions")) return 1;
+        if (!check(captureReview(window, "first-use-welcome"), "welcome capture should save")) return 1;
         qobject_cast<QQuickWindow *>(window)->contentItem()->forceActiveFocus();
         shortcut(Qt::Key_O, Qt::ControlModifier, "o");
         QObject *openDialog = root->findChild<QObject *>("openImageDialog");
@@ -318,9 +596,10 @@ int main(int argc, char **argv)
                    histogram->property("visible").toBool() && dialog->property("visible").toBool(),
                    "panel visibility and preferences dialog should react at runtime")) return 1;
         QObject *tabs = dialog->findChild<QObject *>("preferencesTabs");
-        const QStringList pages{"interfacePreferencesPage", "appearancePreferencesPage", "advancedRawPreferencesPage"};
-        if (!check(tabs && tabs->property("count").toInt() == 3,
-                   "preferences must provide three independent navigation tabs")) return 1;
+        const QStringList pages{"interfacePreferencesPage", "appearancePreferencesPage", "advancedRawPreferencesPage",
+                                "displayPreferencesPage", "opticsPreferencesPage", "shortcutsPreferencesPage"};
+        if (!check(tabs && tabs->property("count").toInt() == 6,
+                   "preferences must provide six independent navigation tabs")) return 1;
         for (int index = 0; index < pages.size(); ++index) {
             tabs->setProperty("currentIndex", index);
             QCoreApplication::processEvents();
@@ -330,6 +609,127 @@ int main(int argc, char **argv)
                        page->findChild<QObject *>("preferenceScrollBar")->property("width").toDouble() == 6,
                        "each preferences page must fit and use a slim scrollbar")) return 1;
         }
+        // For a visual review: each page of the window saved where IPR_PREFERENCES_GRAB says.
+        if (const QString grab = qEnvironmentVariable("IPR_PREFERENCES_GRAB"); !grab.isEmpty()) {
+            for (int index = 0; index < pages.size(); ++index) {
+                tabs->setProperty("currentIndex", index);
+                QEventLoop drawn;
+                QTimer::singleShot(300, &drawn, &QEventLoop::quit);
+                drawn.exec();
+                if (auto *quick = qobject_cast<QQuickWindow *>(window))
+                    quick->grabWindow().save(QStringLiteral("%1-%2.png").arg(grab).arg(index));
+            }
+        }
+        // The monitor's profile (#94): shown, then plain sRGB to compare, then back.
+        {
+            tabs->setProperty("currentIndex", 3);
+            QCoreApplication::processEvents();
+            const auto text = [&](const char *name) {
+                QObject *item = dialog->findChild<QObject *>(QString::fromLatin1(name));
+                return item ? item->property("text").toString() : QString();
+            };
+            QObject *managed = dialog->findChild<QObject *>("displayColorManagementCheckBox");
+            if (!check(managed && managed->property("checked").toBool() && text("activeDisplayProfile").contains("P3") &&
+                       displayColor.profile() && !displayColor.profile()->isSrgb() &&
+                       displayColor.screens().size() == QGuiApplication::screens().size(),
+                       "the monitor's profile is followed and shown")) return 1;
+            managed->setProperty("checked", false);
+            QMetaObject::invokeMethod(managed, "toggled");
+            if (!check(preferences.value("display/colorManagement").toBool() == false && displayColor.profile()->isSrgb() &&
+                       text("activeDisplayProfile").contains("sRGB"),
+                       "unchecked, the preview compares with plain sRGB")) return 1;
+            managed->setProperty("checked", true);
+            QMetaObject::invokeMethod(managed, "toggled");
+            if (!check(!displayColor.profile()->isSrgb(), "checked again, the monitor's profile is back")) return 1;
+            // An ICC file that cannot serve is refused, the system's profile kept.
+            QTemporaryDir icc;
+            QFile broken(icc.filePath(QStringLiteral("broken.icc")));
+            if (!check(broken.open(QIODevice::WriteOnly) && broken.write("not a profile") > 0, "a broken file")) return 1;
+            broken.close();
+            const QString refused = displayColor.chooseFile(QUrl::fromLocalFile(broken.fileName()));
+            if (!check(!refused.isEmpty() && preferences.value("display/profile").toString().isEmpty(),
+                       "a broken ICC file is refused")) return 1;
+            QFile adobe(icc.filePath(QStringLiteral("adobe.icc")));
+            if (!check(adobe.open(QIODevice::WriteOnly) && adobe.write(QColorSpace(QColorSpace::AdobeRgb).iccProfile()) > 0,
+                       "an Adobe RGB file")) return 1;
+            adobe.close();
+            displayColor.chooseFile(QUrl::fromLocalFile(adobe.fileName()));
+            QCoreApplication::processEvents();
+            if (!check(preferences.value("display/profile").toString() == adobe.fileName() &&
+                       displayColor.status().contains(QStringLiteral("préférences")) && !displayColor.profile()->isSrgb() &&
+                       dialog->findChild<QObject *>("systemDisplayProfileButton")->property("visible").toBool(),
+                       "a chosen ICC file replaces the system's")) return 1;
+            QMetaObject::invokeMethod(dialog->findChild<QObject *>("systemDisplayProfileButton"), "clicked");
+            if (!check(preferences.value("display/profile").toString().isEmpty() && text("activeDisplayProfile").contains("P3"),
+                       "back to the system's profile")) return 1;
+        }
+        // The lens sources: one is chosen, then Lensfun is installed from its button.
+        {
+            tabs->setProperty("currentIndex", 4);
+            QCoreApplication::processEvents();
+            const auto shown = [&](const char *name) {
+                QObject *item = dialog->findChild<QObject *>(QString::fromLatin1(name));
+                return item && item->property("visible").toBool();
+            };
+            QObject *source = dialog->findChild<QObject *>("lensSourceSelector");
+            if (!check(source && source->property("currentIndex").toInt() == 0, "the source is automatic at first")) return 1;
+            QMetaObject::invokeMethod(source, "activated", Q_ARG(int, 2));
+            if (!check(preferences.value("lens/source").toString() == QLatin1String("lensfun") &&
+                       !preferences.setValue("lens/source", "other"),
+                       "the chosen source is kept, another word is not")) return 1;
+            if (!check(shown("installLensfunButton") && shown("installAdobeButton") && !shown("cancelLensfunButton") && !shown("lensSourceMessage"),
+                       "both missing sources offer their installation")) return 1;
+            QMetaObject::invokeMethod(dialog->findChild<QObject *>("installLensfunButton"), "clicked");
+            if (!check(shown("cancelLensfunButton") && shown("lensfunProgress") && !shown("installLensfunButton") &&
+                       !dialog->findChild<QObject *>("installAdobeButton")->property("enabled").toBool(), "one installation at a time")) return 1;
+            for (int waited = 0; waited < 500 && !lensSources.task().isEmpty(); ++waited) settle(10);
+            if (!check(lensSources.lensfunInstalled() && !shown("installLensfunButton") && !shown("cancelLensfunButton") && shown("lensSourceMessage"),
+                       "the page follows the installation")) return 1;
+        }
+        // A shortcut is typed into its field, then works: Ctrl+H hides the histogram.
+        {
+            tabs->setProperty("currentIndex", 5);
+            QCoreApplication::processEvents();
+            const std::function<QQuickItem *(QQuickItem *, const QString &)> item =
+                [&](QQuickItem *from, const QString &name) -> QQuickItem * {
+                if (!from) return nullptr;
+                if (from->objectName() == name) return from;
+                for (QQuickItem *child : from->childItems())
+                    if (QQuickItem *found = item(child, name)) return found;
+                return nullptr;
+            };
+            auto *quick = qobject_cast<QQuickWindow *>(window);
+            QQuickItem *field = item(quick ? quick->contentItem() : nullptr, QStringLiteral("shortcut_showHistogram"));
+            if (!check(field && preferences.shortcuts().value("showHistogram").toString() == QStringLiteral("F8"),
+                       "the histogram command has a shortcut field, F8 by default")) return 1;
+            QMetaObject::invokeMethod(field, "clicked");
+            QCoreApplication::processEvents();
+            QKeyEvent press(QEvent::KeyPress, Qt::Key_H, Qt::ControlModifier, QStringLiteral("h"));
+            QKeyEvent release(QEvent::KeyRelease, Qt::Key_H, Qt::ControlModifier, QStringLiteral("h"));
+            QCoreApplication::sendEvent(window, &press);
+            QCoreApplication::sendEvent(window, &release);
+            QCoreApplication::processEvents();
+            if (!check(preferences.shortcuts().value("showHistogram").toString() == QStringLiteral("Ctrl+H"),
+                       "the combination typed into the field becomes the shortcut")) return 1;
+            QMetaObject::invokeMethod(dialog, "close");
+            QCoreApplication::processEvents();
+            {
+                QEventLoop closing;
+                QTimer::singleShot(250, &closing, &QEventLoop::quit);
+                closing.exec();
+            }
+            const bool shown = histogram->property("visible").toBool();
+            shortcut(Qt::Key_H, Qt::ControlModifier, "h");
+            if (!check(histogram->property("visible").toBool() != shown, "the new shortcut toggles the histogram")) return 1;
+            shortcut(Qt::Key_H, Qt::ControlModifier, "h");
+            QObject *mark = root->findChild<QObject *>(QStringLiteral("showHistogramAction"));
+            if (!check(mark && mark->property("checked").toBool() == shown && preferences.resetShortcut("showHistogram") &&
+                       preferences.shortcuts().value("showHistogram").toString() == QStringLiteral("F8"),
+                       "the Display action follows the panel; Reset gives back IPR's shortcut")) return 1;
+            window->requestActivate();
+            QMetaObject::invokeMethod(dialog, "open");
+            QCoreApplication::processEvents();
+        }
         tabs->setProperty("currentIndex", 0);
         {
             auto *neural = dialog->findChild<QObject *>("neuralDenoiseCheckBox");
@@ -337,6 +737,11 @@ int main(int argc, char **argv)
             if (!check(neural && !strength && !neural->property("checked").toBool() &&
                        neural->property("text").toString().contains(QStringLiteral("U-Net")),
                        "neural preference is permission only, with no strength")) return 1;
+            auto *segmentation = dialog->findChild<QObject *>("segmentationCheckBox");
+            auto *segmentationStatus = dialog->findChild<QObject *>("segmentationStatusLabel");
+            if (!check(segmentation && !segmentation->property("checked").toBool() && segmentationStatus &&
+                       !segmentationStatus->property("visible").toBool(),
+                       "object detection is an authorisation, off by default")) return 1;
         }
         QObject *background = dialog->findChild<QObject *>("preference_canvasBackground");
         QObject *infoSize = dialog->findChild<QObject *>("preference_imageInfoFontSize");
@@ -485,6 +890,19 @@ int main(int argc, char **argv)
         if (!check(image.save(first) && image.save(second), "navigation fixtures should save")) return 1;
         editor.openImage(QUrl::fromLocalFile(first));
         settleEditor(editor);
+        auto *dismissGuide = root->findChild<QQuickItem *>("dismissGettingStartedButton");
+        auto *reopenGuide = root->findChild<QObject *>("gettingStartedMenuItem");
+        if (!check(guide->isVisible() && dismissGuide && reopenGuide &&
+                   !openPhotoButton->isVisible() && !openFolderButton->isVisible(),
+                   "the first photo shows the guide and replaces the welcome buttons")) return 1;
+        if (!check(captureReview(window, "first-use-photo"), "first photo capture should save")) return 1;
+        if (!check(QMetaObject::invokeMethod(dismissGuide, "click") && !guide->isVisible() && preferences.sync(),
+                   "dismissing the guide saves the choice")) return 1;
+        if (!check(!UiPreferences(preferences.filePath()).value("layout/showGettingStarted").toBool(),
+                   "a new preferences instance loads the dismissal")) return 1;
+        if (!check(QMetaObject::invokeMethod(reopenGuide, "triggered") && guide->isVisible() &&
+                   QMetaObject::invokeMethod(dismissGuide, "click") && !guide->isVisible(),
+                   "the Help menu can reopen the guide after dismissal")) return 1;
         editor.setAdjustment(QStringLiteral("brightness"), 1);
         settleEditor(editor);
         shortcut(Qt::Key_R, Qt::ControlModifier | Qt::ShiftModifier, "R");
@@ -492,6 +910,8 @@ int main(int argc, char **argv)
         if (!check(resetConfirmation && resetConfirmation->property("visible").toBool() && editor.adjustmentValue("brightness") == 1,
                    "reset shortcut must ask before changing the current recipe")) return 1;
         if (!check(captureReview(window, "reset-confirmation"), "confirmation capture should save when requested")) return 1;
+        if (!check(resetConfirmation->property("contentItem").value<QObject *>()->property("text").toString()
+                       .contains(QStringLiteral("Annuler")), "the reset confirmation says that undo takes it back")) return 1;
         QMetaObject::invokeMethod(resetConfirmation, "close");
         QCoreApplication::processEvents();
         shortcut(Qt::Key_R, Qt::ControlModifier | Qt::ShiftModifier, "R");
@@ -514,10 +934,23 @@ int main(int argc, char **argv)
         if (!check(QFileInfo::exists(first + ".ipr"), "save shortcut must persist edits")) return 1;
         editor.resetAdjustments();
         settleEditor(editor);
+        auto *exportButton = visualItem(qobject_cast<QQuickWindow *>(window)->contentItem(), "viewportExportButton");
         shortcut(Qt::Key_E, Qt::ControlModifier, "e");
         auto *exportChooser = root->findChild<QObject *>("exportDialog");
-        if (!check(exportChooser->property("visible").toBool(), "Ctrl E must open the existing export flow")) return 1;
+        if (!check(exportChooser && exportChooser->property("visible").toBool(),
+                   "Ctrl E must open the existing export flow")) return 1;
         QMetaObject::invokeMethod(exportChooser, "close");
+        if (!check(exportButton && exportButton->isVisible() &&
+                   exportButton->property("action").value<QObject *>() == root->findChild<QObject *>("exportImageAction"),
+                   "the toolbar uses the same export action as Ctrl E")) return 1;
+        auto *settingsTab = visualItem(qobject_cast<QQuickWindow *>(window)->contentItem(), "panelTabSettings");
+        auto *retouchTab = visualItem(qobject_cast<QQuickWindow *>(window)->contentItem(), "panelTabRetouch");
+        auto *settingsTabName = settingsTab ? visualItem(settingsTab, "panelTabName") : nullptr;
+        auto *retouchTabName = retouchTab ? visualItem(retouchTab, "panelTabName") : nullptr;
+        if (!check(settingsTabName && settingsTabName->isVisible() && retouchTabName && !retouchTabName->isVisible() &&
+                   QMetaObject::invokeMethod(retouchTab, "click") && retouchTabName->isVisible() &&
+                   !settingsTabName->isVisible() && QMetaObject::invokeMethod(settingsTab, "click"),
+                   "the visible name follows the active tab")) return 1;
         QCoreApplication::processEvents();
         auto *firstStar = visualItem(qobject_cast<QQuickWindow *>(window)->contentItem(), "imageRatingStar0");
         auto *starGlyph = visualItem(qobject_cast<QQuickWindow *>(window)->contentItem(), "imageRatingGlyph0");
@@ -594,6 +1027,148 @@ int main(int argc, char **argv)
         settleEditor(editor);
         if (!check(editor.imageDetails().value("name").toString() == "01.png",
                    "previous arrow must return to the announced photo")) return 1;
+        // The keyboard goes through the folder and rates the open photo.
+        shortcut(Qt::Key_Right, Qt::NoModifier, QString());
+        settleEditor(editor);
+        if (!check(editor.imageDetails().value("name").toString() == "02.png", "Right opens the next photo")) return 1;
+        shortcut(Qt::Key_Right, Qt::NoModifier, QString());
+        settleEditor(editor);
+        if (!check(editor.imageDetails().value("name").toString() == "02.png", "Right stops at the last photo")) return 1;
+        shortcut(Qt::Key_Left, Qt::NoModifier, QString());
+        settleEditor(editor);
+        if (!check(editor.imageDetails().value("name").toString() == "01.png", "Left opens the previous photo")) return 1;
+        shortcut(Qt::Key_3, Qt::NoModifier, QStringLiteral("3"));
+        if (!check(editor.imageRating() == 3 &&
+                   root->findChild<QObject *>("rating3Action")->property("checked").toBool(), "3 gives three stars")) return 1;
+        shortcut(Qt::Key_0, Qt::NoModifier, QStringLiteral("0"));
+        if (!check(editor.imageRating() == 0, "0 takes the rating away")) return 1;
+        {
+            // The film strip filter: the ribbon's stars filter, the open photo stays, the arrows
+            // go through the photos shown only.
+            ImageFilterModel *filter = editor.imageFilter();
+            // Made by repeaters: found in the visual tree.
+            QQuickItem *content = qobject_cast<QQuickWindow *>(window)->contentItem();
+            QObject *threeStars = visualItem(content, "filterStar2");
+            QObject *redLabel = visualItem(content, "filterColor_red");
+            QObject *clearFilter = root->findChild<QObject *>(QStringLiteral("clearFilterButton"));
+            // The ribbon is hidden here: the bar's state stands for its cross.
+            QObject *filterBar = root->findChild<QObject *>(QStringLiteral("filmstripFilterBar"));
+            QObject *count = root->findChild<QObject *>(QStringLiteral("filmstripCount"));
+            if (!check(filter && threeStars && redLabel && clearFilter && filterBar && count && !filter->active(),
+                       "the ribbon has its filter")) return 1;
+            shortcut(Qt::Key_3, Qt::NoModifier, QStringLiteral("3"));
+            shortcut(Qt::Key_Right, Qt::NoModifier, QString());
+            settleEditor(editor);
+            if (!check(editor.imageDetails().value("name").toString() == "02.png" && editor.imageRating() == 0,
+                       "the second photo has no stars")) return 1;
+            QMetaObject::invokeMethod(threeStars, "click");
+            QCoreApplication::processEvents();
+            if (!check(filter->minimumRating() == 3 && filter->count() == 2 &&
+                       filterBar->property("active").toBool() &&
+                       count->property("text").toString().startsWith(QStringLiteral("2 sur 2")),
+                       "the open photo stays shown while it does not match")) return 1;
+            shortcut(Qt::Key_Left, Qt::NoModifier, QString());
+            settleEditor(editor);
+            if (!check(editor.imageDetails().value("name").toString() == "01.png" && filter->count() == 1 &&
+                       navigation->property("nextName").toString().isEmpty() &&
+                       !root->findChild<QObject *>("nextImageAction")->property("enabled").toBool(),
+                       "the photo left leaves the strip, and the arrows skip it")) return 1;
+            QMetaObject::invokeMethod(redLabel, "click");
+            QCoreApplication::processEvents();
+            if (!check(filter->colorLabels() == QStringList({"red"}) && filter->count() == 1,
+                       "the open photo stays when a label is asked")) return 1;
+            QMetaObject::invokeMethod(visualItem(content, "imageColorLabel_red"), "click");
+            QCoreApplication::processEvents();
+            if (!check(editor.imageColorLabel() == QStringLiteral("red"), "the info panel stores the label's key")) return 1;
+            QMetaObject::invokeMethod(clearFilter, "click");
+            QCoreApplication::processEvents();
+            if (!check(!filter->active() && filter->count() == 2 && !filterBar->property("active").toBool() &&
+                       count->property("text").toString().startsWith(QStringLiteral("2 image")),
+                       "clearing the filter shows the folder again")) return 1;
+            editor.setImageColorLabel(QString());
+            shortcut(Qt::Key_0, Qt::NoModifier, QStringLiteral("0"));
+            if (!check(editor.imageRating() == 0 && editor.imageColorLabel().isEmpty(), "the photo is as before")) return 1;
+        }
+        {
+            // A focused slider keeps the arrows and the digits it edits.
+            QQuickItem *slider = nullptr;
+            for (QQuickItem *candidate : root->findChildren<QQuickItem *>(QStringLiteral("adjustmentSlider")))
+                if (!slider && candidate->isVisible()) slider = candidate;
+            if (!check(slider != nullptr, "a slider to focus")) return 1;
+            slider->forceActiveFocus();
+            QCoreApplication::processEvents();
+            if (!check(!root->findChild<QObject *>("nextImageAction")->property("enabled").toBool() &&
+                       !root->findChild<QObject *>("rating3Action")->property("enabled").toBool(),
+                       "a focused slider keeps the arrows and the digits")) return 1;
+            qobject_cast<QQuickItem *>(root->findChild<QObject *>("imageViewport"))->forceActiveFocus();
+            QCoreApplication::processEvents();
+            if (!check(root->findChild<QObject *>("nextImageAction")->property("enabled").toBool(),
+                       "the photo keys come back with the focus on the image")) return 1;
+        }
+        {
+            // Help > Open the log folder (#97): offered, aimed at the folder of the log.
+            QObject *openLog = root->findChild<QObject *>("openLogFolderAction");
+            if (!check(openLog && openLog->property("enabled").toBool() &&
+                       openLog->property("folder").toString() == applicationInfo.logFolder().toString(),
+                       "the Help menu opens the log folder")) return 1;
+        }
+        // StandardDialog keeps the buttons inside its margin, away from the frame's edges.
+        {
+            QObject *update = root->findChild<QObject *>(QStringLiteral("updateDialog"));
+            auto *later = root->findChild<QQuickItem *>(QStringLiteral("updateLaterButton"));
+            if (!check(update && later, "the update dialog and its button")) return 1;
+            QMetaObject::invokeMethod(update, "show", Q_ARG(QVariant, QStringLiteral("result")));
+            if (!check(until([&] { return update->property("opened").toBool(); }, 2000), "the update dialog opens"))
+                return 1;
+            auto *frame = update->property("background").value<QQuickItem *>();
+            const int margin = update->property("margin").toInt();
+            const QRectF button = frame ? later->mapRectToItem(frame, QRectF(0, 0, later->width(), later->height()))
+                                        : QRectF();
+            if (!check(frame && margin >= 16 && later->isVisible() &&
+                           button.bottom() <= frame->height() - margin + 0.5 &&
+                           button.right() <= frame->width() - margin + 0.5,
+                       "a dialog's buttons keep the margin from the bottom and right edges")) return 1;
+            QMetaObject::invokeMethod(update, "close");
+            if (!check(until([&] { return !update->property("visible").toBool(); }, 2000), "it closes")) return 1;
+        }
+        // About IPR: the version and the licence, the sources and the licence texts.
+        QMetaObject::invokeMethod(root->findChild<QObject *>("aboutAction"), "trigger");
+        QCoreApplication::processEvents();
+        {
+            QObject *about = root->findChild<QObject *>("aboutDialog");
+            QObject *version = about ? about->findChild<QObject *>("aboutVersion") : nullptr;
+            QObject *licence = about ? about->findChild<QObject *>("aboutLicence") : nullptr;
+            QObject *licencesButton = about ? about->findChild<QObject *>("aboutLicencesButton") : nullptr;
+            if (!check(about && about->property("visible").toBool() && version && licence && licencesButton &&
+                       version->property("text").toString().contains(QStringLiteral("1.0.0-test")) &&
+                       licence->property("text").toString().contains(QStringLiteral("GNU Affero General Public License")) &&
+                       licence->property("text").toString().contains(QStringLiteral("KimntexX")) &&
+                       about->property("components").toList().size() >= 10 &&
+                       licencesButton->property("enabled").toBool(),
+                       "About shows the version, the licence, the components' licences and their texts")) return 1;
+            QObject *aboutBar = about->findChild<QObject *>("preferenceScrollBar");
+            if (!check(aboutBar && aboutBar->property("width").toDouble() == 6,
+                       "About scrolls with the thin bar of the interface")) return 1;
+            QMetaObject::invokeMethod(licencesButton, "clicked");
+            QCoreApplication::processEvents();
+            QObject *reader = root->findChild<QObject *>("licencesDialog");
+            QObject *shown = reader ? reader->findChild<QObject *>("licenceText") : nullptr;
+            if (!check(reader && reader->property("visible").toBool() && shown &&
+                       shown->property("text").toString() == QStringLiteral("Permission is hereby granted, gratuitement."),
+                       "the licence reader shows the first installed text")) return 1;
+            QObject *readerScroller = reader->findChild<QObject *>("licenceScroller");
+            QObject *readerBar = readerScroller ? readerScroller->findChild<QObject *>("preferenceScrollBar") : nullptr;
+            if (!check(readerBar && readerBar->property("width").toDouble() == 6,
+                       "the licence text scrolls with the thin bar of the interface")) return 1;
+            reader->setProperty("current", 1);
+            QCoreApplication::processEvents();
+            if (!check(shown->property("text").toString() == QStringLiteral("MIT License"), "choosing a file shows its text")) return 1;
+            QMetaObject::invokeMethod(reader, "close");
+            QMetaObject::invokeMethod(about, "close");
+            QCoreApplication::processEvents();
+        }
+        if (!check(!root->property("footer").value<QObject *>()->property("text").toString().contains(QStringLiteral("Mio")),
+                   "the status bar keeps the cache figures for its tooltip")) return 1;
         const QPointF collapsedTogglePosition = toggle->mapToItem(nullptr, QPointF(0, 0));
         if (!check(collapsedTogglePosition.x() == expandedTogglePosition.x() &&
                    collapsedTogglePosition.y() > expandedTogglePosition.y(),
@@ -655,7 +1230,8 @@ int main(int argc, char **argv)
         if (!check(photoMenu && photoMenu->property("visible").toBool() &&
                    photoMenu->property("currentPhoto").toBool() &&
                    photoMenu->findChild<QObject *>("contextExportImage")->property("enabled").toBool() &&
-                   photoMenu->findChild<QObject *>("contextExportImage")->property("shortcutHint").toString().endsWith("+E") &&
+                   photoMenu->findChild<QObject *>("contextExportImage")->property("shortcutHint").toString() ==
+                       preferences.shortcutLabel(preferences.shortcuts().value("export").toString()) &&
                    !photoMenu->findChild<QObject *>("contextDuplicateImage")->property("enabled").toBool() &&
                    viewport->property("zoomScale").toDouble() == previousZoom,
                    "right-clicking the image must open guarded photo actions without zooming")) return 1;
@@ -697,15 +1273,45 @@ int main(int argc, char **argv)
         // Then another image opens: the guarded items of the next menu must not follow their actions.
         rightClick(firstThumbnail);
         QObject *exportSelection = photoMenu->findChild<QObject *>("contextExportSelection");
-        if (!check(photoMenu->property("visible").toBool() && exportSelection &&
-                   exportSelection->property("visible").toBool() && exportSelection->property("enabled").toBool() &&
-                   exportSelection->property("text").toString().contains("(1)"),
-                   "right-clicking a thumbnail must offer the export of the batch selection")) return 1;
+        QObject *exportTarget = photoMenu->findChild<QObject *>("contextExportTarget");
+        if (!check(photoMenu->property("visible").toBool() && exportSelection && exportTarget &&
+                   !photoMenu->property("onSelection").toBool() && !exportSelection->property("visible").toBool() &&
+                   exportTarget->property("visible").toBool() && exportTarget->property("enabled").toBool(),
+                   "right-clicking a thumbnail outside the selection exports that photo alone")) return 1;
         QObject *applySelection = photoMenu->findChild<QObject *>("contextApplySelection");
         if (!check(applySelection && applySelection->property("visible").toBool() &&
                    applySelection->property("enabled").toBool() &&
                    applySelection->property("text").toString().contains("(1)"),
                    "right-clicking a thumbnail must offer to apply the open image's settings to the selection")) return 1;
+        QMetaObject::invokeMethod(photoMenu, "close");
+        QCoreApplication::processEvents();
+        // A thumbnail of the selection: the menu's commands act on the whole selection.
+        controlClick(firstThumbnail);
+        rightClick(otherThumbnail);
+        QObject *addSignature = photoMenu->findChild<QObject *>("contextAddSignature");
+        QObject *createCarousel = photoMenu->findChild<QObject *>("contextCreateCarousel");
+        QObject *sendSelection = photoMenu->findChild<QObject *>("contextSendSelection");
+        QObject *sendPhoto = photoMenu->findChild<QObject *>("contextSendPhoto");
+        if (!check(editor.selectedImageCount() == 2 && photoMenu->property("visible").toBool() &&
+                   photoMenu->property("onSelection").toBool() &&
+                   exportSelection->property("visible").toBool() && exportSelection->property("text").toString().contains("(2)") &&
+                   !exportTarget->property("visible").toBool() &&
+                   !photoMenu->findChild<QObject *>("contextExportImage")->property("visible").toBool() &&
+                   sendSelection && sendSelection->property("visible").toBool() && sendPhoto && !sendPhoto->property("visible").toBool() &&
+                   addSignature && addSignature->property("text").toString().contains("(2)") &&
+                   createCarousel && createCarousel->property("text").toString().contains("(2)"),
+                   "right-clicking a thumbnail of the selection acts on the whole selection")) return 1;
+        QMetaObject::invokeMethod(photoMenu, "close");
+        QCoreApplication::processEvents();
+        // The open image: its commands act on it alone, even with a selection.
+        rightClick(viewport);
+        if (!check(photoMenu->property("visible").toBool() && !photoMenu->property("onSelection").toBool() &&
+                   photoMenu->findChild<QObject *>("contextExportImage")->property("visible").toBool() &&
+                   !exportSelection->property("visible").toBool() && !sendSelection->property("visible").toBool() &&
+                   sendPhoto->property("visible").toBool() &&
+                   !addSignature->property("text").toString().contains("(2)") &&
+                   !createCarousel->property("text").toString().contains("(2)"),
+                   "right-clicking the open image acts on it alone, even with a selection")) return 1;
         QMetaObject::invokeMethod(photoMenu, "close");
         QCoreApplication::processEvents();
         editor.loadImage(firstUrl);
@@ -717,11 +1323,78 @@ int main(int argc, char **argv)
                    !photoMenu->findChild<QObject *>("contextResetAdjustments")->property("enabled").toBool() &&
                    !photoMenu->findChild<QObject *>("contextExportImage")->property("enabled").toBool() &&
                    !photoMenu->findChild<QObject *>("contextExportSelection")->property("visible").toBool() &&
+                   photoMenu->findChild<QObject *>("contextExportTarget")->property("visible").toBool() &&
                    !photoMenu->findChild<QObject *>("contextApplySelection")->property("visible").toBool() &&
                    editor.imageDetails().value("name").toString() == "01.png",
                    "another thumbnail's context must not silently open it or mutate the current photo")) return 1;
+        QObject *sendTarget = photoMenu->findChild<QObject *>("contextSendPhoto");
+        if (!check(sendTarget && sendTarget->property("visible").toBool() && sendTarget->property("enabled").toBool(),
+                   "another local thumbnail offers its own drive export")) return 1;
         QMetaObject::invokeMethod(photoMenu, "close");
+        QMetaObject::invokeMethod(sendTarget, "triggered");
         QCoreApplication::processEvents();
+        QObject *driveDialog = root->findChild<QObject *>("driveExportDialog");
+        QObject *drivePicker = driveDialog ? driveDialog->findChild<QObject *>("drivePicker") : nullptr;
+        QObject *drivePhotoList = driveDialog ? driveDialog->findChild<QObject *>("drivePhotoList") : nullptr;
+        if (!check(driveDialog && driveDialog->property("visible").toBool() && drivePicker && drivePhotoList
+                   && drivePicker->property("count").toInt() == 1 && drivePhotoList->property("count").toInt() == 1
+                   && destinations.photoNames() == QStringList{QStringLiteral("02.png")}
+                   && editor.imageDetails().value("name").toString() == "01.png",
+                   "context send opens a preview with the connected drive and the clicked filename")) return 1;
+        QMetaObject::invokeMethod(driveDialog, "close");
+        QCoreApplication::processEvents();
+
+        // The drives live in Edit > Drives: opening from a drive (not yet offered, always greyed),
+        // sending, then the accounts of every drive.
+        QObject *drivesMenu = root->findChild<QObject *>("drivesMenu");
+        QObject *actions = root->findChild<QObject *>("applicationActions");
+        const auto action = [&](const char *name) { return actions->property(name).value<QObject *>(); };
+        if (!check(drivesMenu && drivesMenu->property("count").toInt() == 6,
+                   "the Drives submenu holds its import, export and accounts entries")) return 1;
+        QObject *openFromDrive = action("openFromDriveAction");
+        if (!check(openFromDrive && !openFromDrive->property("enabled").toBool() &&
+                   openFromDrive->property("text").toString() == QStringLiteral("Ouvrir depuis un drive…"),
+                   "opening from a drive is shown, greyed")) return 1;
+        QObject *manageDrives = action("manageDrivesAction");
+        if (!check(manageDrives && manageDrives->property("enabled").toBool(), "the drives can be managed")) return 1;
+        QMetaObject::invokeMethod(manageDrives, "trigger");
+        QCoreApplication::processEvents();
+        QObject *accountsDialog = root->findChild<QObject *>("exportAccountsDialog");
+        if (!check(accountsDialog && accountsDialog->property("visible").toBool(),
+                   "managing the drives opens their accounts")) return 1;
+        QObject *addDrive = accountsDialog->findChild<QObject *>("addDriveButton");
+        QObject *addForm = accountsDialog->findChild<QObject *>("addDriveForm");
+        if (!check(addDrive && addForm && addDrive->property("visible").toBool() && !addForm->property("visible").toBool(),
+                   "with a drive connected, another one is added with a button")) return 1;
+        if (!check(captureReview(window, "drives-dialog"), "drives dialog capture should save")) return 1;
+        QMetaObject::invokeMethod(addDrive, "clicked");
+        QCoreApplication::processEvents();
+        if (!check(addForm->property("visible").toBool() && !addDrive->property("visible").toBool(),
+                   "the button opens the form to connect a drive")) return 1;
+        if (!check(accountsDialog->findChild<QObject *>("driveAddress")->property("text").toString().isEmpty(),
+                   "the form proposes no address")) return 1;
+        if (!check(captureReview(window, "drives-dialog-add"), "drive form capture should save")) return 1;
+        QMetaObject::invokeMethod(accountsDialog->findChild<QObject *>("cancelAddDrive"), "clicked");
+        QCoreApplication::processEvents();
+        if (!check(!addForm->property("visible").toBool() && addDrive->property("visible").toBool(),
+                   "cancelling closes the form")) return 1;
+        if (!check(!openFromDrive->property("enabled").toBool(), "opening from a drive stays greyed")) return 1;
+        QMetaObject::invokeMethod(accountsDialog, "close");
+        QCoreApplication::processEvents();
+        if (!qEnvironmentVariableIsEmpty("IPR_UI_CAPTURE_DIRECTORY")) {
+            QObject *editMenu = root->findChild<QObject *>("editMenu");
+            editMenu->setProperty("x", 80);
+            editMenu->setProperty("y", 30);
+            QMetaObject::invokeMethod(editMenu, "open");
+            QCoreApplication::processEvents();
+            drivesMenu->setProperty("x", 80 + editMenu->property("width").toReal() - 4);
+            drivesMenu->setProperty("y", 30 + 8 * 32);
+            QMetaObject::invokeMethod(drivesMenu, "open");
+            if (!check(captureReview(window, "drives-menu"), "drives menu capture should save")) return 1;
+            QMetaObject::invokeMethod(drivesMenu, "close");
+            QMetaObject::invokeMethod(editMenu, "close");
+            QCoreApplication::processEvents();
+        }
         viewport->forceActiveFocus();
         shortcut(Qt::Key_F10, Qt::ShiftModifier, "");
         if (!check(photoMenu->property("visible").toBool() && photoMenu->property("currentPhoto").toBool(),
@@ -753,7 +1426,14 @@ int main(int argc, char **argv)
         if (!check(captureReview(window, "export-review"), "optional export review capture should save")) return 1;
         QMetaObject::invokeMethod(root->findChild<QObject *>("exportReviewDialog"), "close");
         if (!check(!QFileInfo::exists(photos.filePath("review-only.tiff")), "review capture must not export a photo")) return 1;
+        // Left open, the carousel would keep IPR running once the main window is closed.
+        auto *carousel = qobject_cast<QWindow *>(root->findChild<QObject *>(QStringLiteral("carouselWindow")));
+        if (!check(carousel != nullptr, "the main window owns the carousel window")) return 1;
+        QMetaObject::invokeMethod(carousel, "present");
+        if (!check(until([&] { return carousel->isVisible(); }, 2000), "the carousel opens")) return 1;
         window->close();
+        if (!check(until([&] { return !carousel->isVisible() && !window->isVisible(); }, 2000),
+                   "closing the main window closes the carousel too")) return 1;
     }
-    return 0;
+    return checkDriveReview(engine) ? 0 : 1;
 }

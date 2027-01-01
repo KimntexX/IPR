@@ -1,0 +1,615 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-11-19T13:14:59.827449+00:00",
+  "completion": "complete",
+  "error": null,
+  "plan_sha256": "05e2235c3b67d8de32a072522b2c70a36acad709897dcb31e8354dc9db643e4f",
+  "manifest_sha256": "6ee993b24615df5c22c9874bfa6d02247354232b638e39a8d8346653bc81c328",
+  "torch": "2.9.1+cu128",
+  "device": "cuda",
+  "code_sha256": {
+    "study_conv_segmentation.py": "13f280a1a636916728e65a1ae3c131627effea4634e6e6e8f9c0db5fb7e85f98",
+    "conv_segmentation_data.py": "42d32dd5d7f2d458bba15a8f17ae86406b3f6d900cb25ffffe3ee95ab6002532",
+    "prompted_conv_segmenter.py": "292c397adb3c85ef7994541bfa0a42cdeae764e2a846c138ab764f4ada478df1"
+  },
+  "training_started": true,
+  "completed_steps": 1,
+  "steps": [
+    {
+      "step": 1,
+      "object_id": "33536226166543998debc049940b32a2",
+      "capture_id": "91c73b287612e2a7bc5a9cd5",
+      "loss": 0.8044817447662354,
+      "wall_seconds": 21.48657990002539
+    }
+  ],
+  "trained_unique_objects": 1,
+  "validation": {
+    "initial": [
+      {
+        "object_id": "fcc2013564f94e37a39e92b1bbabc6c8",
+        "capture_id": "b8da9c4c0a215a5550e4cca0",
+        "leakage_group": "Canon EOS 60D|2025-07-12",
+        "intersection": 36503,
+        "union": 174592,
+        "iou_512_letterbox": 0.209076017228739
+      },
+      {
+        "object_id": "217ac1f15e754dada36d635423078413",
+        "capture_id": "b8da9c4c0a215a5550e4cca0",
+        "leakage_group": "Canon EOS 60D|2025-07-12",
+        "intersection": 92898,
+        "union": 174592,
+        "iou_512_letterbox": 0.5320862353372434
+      },
+      {
+        "object_id": "84faafc4fd7c4c46a2f9b97288f7ac9f",
+        "capture_id": "8d05c5e6c0e8062034249d52",
+        "leakage_group": "Canon EOS R6 Mark III|2026-07-14",
+        "intersection": 117437,
+        "union": 174592,
+        "iou_512_letterbox": 0.6726367760263929
+      },
+      {
+        "object_id": "0d39dd0bcfe54de4a24fa8e7c9a62959",
+        "capture_id": "8d05c5e6c0e8062034249d52",
+        "leakage_group": "Canon EOS R6 Mark III|2026-07-14",
+        "intersection": 806,
+        "union": 174592,
+        "iou_512_letterbox": 0.004616477272727273
+      },
+      {
+        "object_id": "c25a3f4d1f4a48c7b71cd046419c67ec",
+        "capture_id": "6f63f25f1558390a6a449e25",
+        "leakage_group": "Canon EOS R6 Mark III|2026-07-21",
+        "intersection": 4313,
+        "union": 174592,
+        "iou_512_letterbox": 0.02470330828445748
+      },
+      {
+        "object_id": "ba150247606548c2a710ff853abd5554",
+        "capture_id": "6f63f25f1558390a6a449e25",
+        "leakage_group": "Canon EOS R6 Mark III|2026-07-21",
+        "intersection": 16679,
+        "union": 174592,
+        "iou_512_letterbox": 0.09553129582111437
+      },
+      {
+        "object_id": "ed6daeb1af2043fcae0054604635aee7",
+        "capture_id": "6f63f25f1558390a6a449e25",
+        "leakage_group": "Canon EOS R6 Mark III|2026-07-21",
+        "intersection": 1319,
+        "union": 174592,
+        "iou_512_letterbox": 0.0075547562316715545
+      },
+      {
+        "object_id": "39ea193ae8b64449b15daf533c9bdb2b",
+        "capture_id": "6f63f25f1558390a6a449e25",
+        "leakage_group": "Canon EOS R6 Mark III|2026-07-21",
+        "intersection": 3330,
+        "union": 174592,
+        "iou_512_letterbox": 0.019073038856304986
+      },
+      {
+        "object_id": "5d2b5321773749fea7b1dc11d0812f6f",
+        "capture_id": "4e63674a1877aefb76fc113f",
+        "leakage_group": "Canon EOS R6 Mark III|2026-08-23",
+        "intersection": 22805,
+        "union": 174592,
+        "iou_512_letterbox": 0.13061881414956011
+      },
+      {
+        "object_id": "2f1e3fba01a44e84a9c0bdd11021b3d7",
+        "capture_id": "4e63674a1877aefb76fc113f",
+        "leakage_group": "Canon EOS R6 Mark III|2026-08-23",
+        "intersection": 60892,
+        "union": 174592,
+        "iou_512_letterbox": 0.3487674120234604
+      },
+      {
+        "object_id": "4f94db7a12a54b8898ff13effd14c791",
+        "capture_id": "77ad9056d3c6f68b159601cf",
+        "leakage_group": "Canon EOS R6 Mark III|2026-08-23",
+        "intersection": 23158,
+        "union": 174592,
+        "iou_512_letterbox": 0.13264067082111436
+      },
+      {
+        "object_id": "5fea99a528144d0fb14f1c0bf89a4ce7",
+        "capture_id": "77ad9056d3c6f68b159601cf",
+        "leakage_group": "Canon EOS R6 Mark III|2026-08-23",
+        "intersection": 6830,
+        "union": 174592,
+        "iou_512_letterbox": 0.03911977639296188
+      }
+    ],
+    "last": [
+      {
+        "object_id": "fcc2013564f94e37a39e92b1bbabc6c8",
+        "capture_id": "b8da9c4c0a215a5550e4cca0",
+        "leakage_group": "Canon EOS 60D|2025-07-12",
+        "intersection": 36503,
+        "union": 174592,
+        "iou_512_letterbox": 0.209076017228739
+      },
+      {
+        "object_id": "217ac1f15e754dada36d635423078413",
+        "capture_id": "b8da9c4c0a215a5550e4cca0",
+        "leakage_group": "Canon EOS 60D|2025-07-12",
+        "intersection": 92898,
+        "union": 174592,
+        "iou_512_letterbox": 0.5320862353372434
+      },
+      {
+        "object_id": "84faafc4fd7c4c46a2f9b97288f7ac9f",
+        "capture_id": "8d05c5e6c0e8062034249d52",
+        "leakage_group": "Canon EOS R6 Mark III|2026-07-14",
+        "intersection": 117437,
+        "union": 174592,
+        "iou_512_letterbox": 0.6726367760263929
+      },
+      {
+        "object_id": "0d39dd0bcfe54de4a24fa8e7c9a62959",
+        "capture_id": "8d05c5e6c0e8062034249d52",
+        "leakage_group": "Canon EOS R6 Mark III|2026-07-14",
+        "intersection": 806,
+        "union": 174592,
+        "iou_512_letterbox": 0.004616477272727273
+      },
+      {
+        "object_id": "c25a3f4d1f4a48c7b71cd046419c67ec",
+        "capture_id": "6f63f25f1558390a6a449e25",
+        "leakage_group": "Canon EOS R6 Mark III|2026-07-21",
+        "intersection": 4313,
+        "union": 174592,
+        "iou_512_letterbox": 0.02470330828445748
+      },
+      {
+        "object_id": "ba150247606548c2a710ff853abd5554",
+        "capture_id": "6f63f25f1558390a6a449e25",
+        "leakage_group": "Canon EOS R6 Mark III|2026-07-21",
+        "intersection": 16679,
+        "union": 174592,
+        "iou_512_letterbox": 0.09553129582111437
+      },
+      {
+        "object_id": "ed6daeb1af2043fcae0054604635aee7",
+        "capture_id": "6f63f25f1558390a6a449e25",
+        "leakage_group": "Canon EOS R6 Mark III|2026-07-21",
+        "intersection": 1319,
+        "union": 174592,
+        "iou_512_letterbox": 0.0075547562316715545
+      },
+      {
+        "object_id": "39ea193ae8b64449b15daf533c9bdb2b",
+        "capture_id": "6f63f25f1558390a6a449e25",
+        "leakage_group": "Canon EOS R6 Mark III|2026-07-21",
+        "intersection": 3330,
+        "union": 174592,
+        "iou_512_letterbox": 0.019073038856304986
+      },
+      {
+        "object_id": "5d2b5321773749fea7b1dc11d0812f6f",
+        "capture_id": "4e63674a1877aefb76fc113f",
+        "leakage_group": "Canon EOS R6 Mark III|2026-08-23",
+        "intersection": 22805,
+        "union": 174592,
+        "iou_512_letterbox": 0.13061881414956011
+      },
+      {
+        "object_id": "2f1e3fba01a44e84a9c0bdd11021b3d7",
+        "capture_id": "4e63674a1877aefb76fc113f",
+        "leakage_group": "Canon EOS R6 Mark III|2026-08-23",
+        "intersection": 60892,
+        "union": 174592,
+        "iou_512_letterbox": 0.3487674120234604
+      },
+      {
+        "object_id": "4f94db7a12a54b8898ff13effd14c791",
+        "capture_id": "77ad9056d3c6f68b159601cf",
+        "leakage_group": "Canon EOS R6 Mark III|2026-08-23",
+        "intersection": 23158,
+        "union": 174592,
+        "iou_512_letterbox": 0.13264067082111436
+      },
+      {
+        "object_id": "5fea99a528144d0fb14f1c0bf89a4ce7",
+        "capture_id": "77ad9056d3c6f68b159601cf",
+        "leakage_group": "Canon EOS R6 Mark III|2026-08-23",
+        "intersection": 6830,
+        "union": 174592,
+        "iou_512_letterbox": 0.03911977639296188
+      }
+    ],
+    "train_last": [
+      {
+        "object_id": "33536226166543998debc049940b32a2",
+        "capture_id": "91c73b287612e2a7bc5a9cd5",
+        "leakage_group": "Canon EOS 60D|2025-01-11",
+        "intersection": 16182,
+        "union": 174592,
+        "iou_512_letterbox": 0.09268465909090909
+      },
+      {
+        "object_id": "028bffd6c10b48af98a61693dd07decf",
+        "capture_id": "91c73b287612e2a7bc5a9cd5",
+        "leakage_group": "Canon EOS 60D|2025-01-11",
+        "intersection": 23319,
+        "union": 174592,
+        "iou_512_letterbox": 0.1335628207478006
+      },
+      {
+        "object_id": "f66dad9727324e788bca2737b689d8cc",
+        "capture_id": "91c73b287612e2a7bc5a9cd5",
+        "leakage_group": "Canon EOS 60D|2025-01-11",
+        "intersection": 23855,
+        "union": 174592,
+        "iou_512_letterbox": 0.13663283541055718
+      },
+      {
+        "object_id": "7285e52b2e88463b9bbb294e74251773",
+        "capture_id": "fb58f00b034aff63a1965570",
+        "leakage_group": "Canon EOS 60D|2025-02-03",
+        "intersection": 12640,
+        "union": 174592,
+        "iou_512_letterbox": 0.07239736070381232
+      },
+      {
+        "object_id": "f2a19e9a9d734593bf8c16689a1ef7f6",
+        "capture_id": "fb58f00b034aff63a1965570",
+        "leakage_group": "Canon EOS 60D|2025-02-03",
+        "intersection": 13010,
+        "union": 174592,
+        "iou_512_letterbox": 0.07451658724340177
+      },
+      {
+        "object_id": "d0bf9702c3f647b682604f9d2f78774f",
+        "capture_id": "fb58f00b034aff63a1965570",
+        "leakage_group": "Canon EOS 60D|2025-02-03",
+        "intersection": 64,
+        "union": 174592,
+        "iou_512_letterbox": 0.00036656891495601173
+      },
+      {
+        "object_id": "f87236aa92ff4c7aa64ad2ec41d82ade",
+        "capture_id": "fb58f00b034aff63a1965570",
+        "leakage_group": "Canon EOS 60D|2025-02-03",
+        "intersection": 2313,
+        "union": 174592,
+        "iou_512_letterbox": 0.013248029692082112
+      },
+      {
+        "object_id": "57cec77b30f4438daecc6868a2cf1dc8",
+        "capture_id": "08c0b7f7029896810c795473",
+        "leakage_group": "Canon EOS 60D|2025-03-02",
+        "intersection": 114263,
+        "union": 174592,
+        "iou_512_letterbox": 0.6544572489002932
+      },
+      {
+        "object_id": "551ed5c15235417d98387abe28616dac",
+        "capture_id": "08c0b7f7029896810c795473",
+        "leakage_group": "Canon EOS 60D|2025-03-02",
+        "intersection": 3965,
+        "union": 174592,
+        "iou_512_letterbox": 0.022710089809384163
+      },
+      {
+        "object_id": "48bd45b4140343e4870641b4d50fff6d",
+        "capture_id": "6331f3c15a23edf2992f9aa1",
+        "leakage_group": "Canon EOS 60D|2025-05-29",
+        "intersection": 92549,
+        "union": 174592,
+        "iou_512_letterbox": 0.5300872892228738
+      },
+      {
+        "object_id": "f9ab0bb7588d488ebe07d7d119ca4461",
+        "capture_id": "131d57cf984a7b1a53cc2ae4",
+        "leakage_group": "Canon EOS 60D|2025-05-31",
+        "intersection": 34801,
+        "union": 174592,
+        "iou_512_letterbox": 0.19932757514662758
+      },
+      {
+        "object_id": "c8aa947bad5147fbbee68ba332e1a5a3",
+        "capture_id": "131d57cf984a7b1a53cc2ae4",
+        "leakage_group": "Canon EOS 60D|2025-05-31",
+        "intersection": 419,
+        "union": 174592,
+        "iou_512_letterbox": 0.0023998808651026393
+      },
+      {
+        "object_id": "6f403a48f02b4b2caf16b31f2d7bf655",
+        "capture_id": "ea0b7e70f0b9cb4d6fa701a9",
+        "leakage_group": "Canon EOS R6 Mark III|2026-08-05",
+        "intersection": 7811,
+        "union": 174592,
+        "iou_512_letterbox": 0.044738590542521994
+      },
+      {
+        "object_id": "a5e86309355f460abd72a2cdab2c9f8e",
+        "capture_id": "867a077a1cc1e63730568d1f",
+        "leakage_group": "Canon EOS R6 Mark III|2026-08-25",
+        "intersection": 38755,
+        "union": 174592,
+        "iou_512_letterbox": 0.22197466092375367
+      },
+      {
+        "object_id": "02c0b87a2c784f3e81f5eb121a6ac5c6",
+        "capture_id": "867a077a1cc1e63730568d1f",
+        "leakage_group": "Canon EOS R6 Mark III|2026-08-25",
+        "intersection": 23898,
+        "union": 174592,
+        "iou_512_letterbox": 0.13687912390029325
+      },
+      {
+        "object_id": "f7d6fc2ed31449cfaf39a0875492c06c",
+        "capture_id": "4cacf00a6096b9cc6ccb6898",
+        "leakage_group": "Canon EOS R6 Mark III|2026-10-13",
+        "intersection": 97,
+        "union": 174592,
+        "iou_512_letterbox": 0.0005555810117302053
+      },
+      {
+        "object_id": "ebba3deb3e48436eac973d85fc477e44",
+        "capture_id": "4cacf00a6096b9cc6ccb6898",
+        "leakage_group": "Canon EOS R6 Mark III|2026-10-13",
+        "intersection": 647,
+        "union": 174592,
+        "iou_512_letterbox": 0.0037057826246334313
+      },
+      {
+        "object_id": "e9d2a252ef6540688ad74a0addef57f3",
+        "capture_id": "4cacf00a6096b9cc6ccb6898",
+        "leakage_group": "Canon EOS R6 Mark III|2026-10-13",
+        "intersection": 346,
+        "union": 174592,
+        "iou_512_letterbox": 0.0019817631964809384
+      },
+      {
+        "object_id": "bc8d496d8df44a7781275643caf84584",
+        "capture_id": "4cacf00a6096b9cc6ccb6898",
+        "leakage_group": "Canon EOS R6 Mark III|2026-10-13",
+        "intersection": 101,
+        "union": 174592,
+        "iou_512_letterbox": 0.000578491568914956
+      },
+      {
+        "object_id": "be6994e53c9c43f1af389be05559ef9d",
+        "capture_id": "4cacf00a6096b9cc6ccb6898",
+        "leakage_group": "Canon EOS R6 Mark III|2026-10-13",
+        "intersection": 27,
+        "union": 174592,
+        "iou_512_letterbox": 0.00015464626099706745
+      },
+      {
+        "object_id": "fdf5ff8030a8476aac353b0a64620a61",
+        "capture_id": "4cacf00a6096b9cc6ccb6898",
+        "leakage_group": "Canon EOS R6 Mark III|2026-10-13",
+        "intersection": 125,
+        "union": 174592,
+        "iou_512_letterbox": 0.0007159549120234604
+      },
+      {
+        "object_id": "12b08a81a2c54930beb4a7e3c3378ba6",
+        "capture_id": "4cacf00a6096b9cc6ccb6898",
+        "leakage_group": "Canon EOS R6 Mark III|2026-10-13",
+        "intersection": 306,
+        "union": 174592,
+        "iou_512_letterbox": 0.001752657624633431
+      },
+      {
+        "object_id": "03d5648cea644a69aa5aaebbd33e0ed6",
+        "capture_id": "4cacf00a6096b9cc6ccb6898",
+        "leakage_group": "Canon EOS R6 Mark III|2026-10-13",
+        "intersection": 15,
+        "union": 174592,
+        "iou_512_letterbox": 8.591458944281525e-05
+      },
+      {
+        "object_id": "dcc77c5b3e174110842b75b6cdea9faf",
+        "capture_id": "4cacf00a6096b9cc6ccb6898",
+        "leakage_group": "Canon EOS R6 Mark III|2026-10-13",
+        "intersection": 115,
+        "union": 174592,
+        "iou_512_letterbox": 0.0006586785190615835
+      },
+      {
+        "object_id": "acd3b81b59d84521889cb7338423884a",
+        "capture_id": "4cacf00a6096b9cc6ccb6898",
+        "leakage_group": "Canon EOS R6 Mark III|2026-10-13",
+        "intersection": 23,
+        "union": 174592,
+        "iou_512_letterbox": 0.0001317357038123167
+      },
+      {
+        "object_id": "30c0c0bc640a4472b5503534402a603e",
+        "capture_id": "4cacf00a6096b9cc6ccb6898",
+        "leakage_group": "Canon EOS R6 Mark III|2026-10-13",
+        "intersection": 116081,
+        "union": 174592,
+        "iou_512_letterbox": 0.6648700971407625
+      },
+      {
+        "object_id": "618cb049dd984c7cbcef60905f6297d2",
+        "capture_id": "4cacf00a6096b9cc6ccb6898",
+        "leakage_group": "Canon EOS R6 Mark III|2026-10-13",
+        "intersection": 21873,
+        "union": 174592,
+        "iou_512_letterbox": 0.1252806543255132
+      },
+      {
+        "object_id": "a683900f0e8b4dd0b10a7ba9b51e8980",
+        "capture_id": "4cacf00a6096b9cc6ccb6898",
+        "leakage_group": "Canon EOS R6 Mark III|2026-10-13",
+        "intersection": 1110,
+        "union": 174592,
+        "iou_512_letterbox": 0.006357679618768329
+      },
+      {
+        "object_id": "769f4c45e5a648c7b893655bbbbc4bea",
+        "capture_id": "4cacf00a6096b9cc6ccb6898",
+        "leakage_group": "Canon EOS R6 Mark III|2026-10-13",
+        "intersection": 6926,
+        "union": 174592,
+        "iou_512_letterbox": 0.0396696297653959
+      },
+      {
+        "object_id": "54b879f185c84a39891823c2e77310ec",
+        "capture_id": "4cacf00a6096b9cc6ccb6898",
+        "leakage_group": "Canon EOS R6 Mark III|2026-10-13",
+        "intersection": 17,
+        "union": 174592,
+        "iou_512_letterbox": 9.736986803519061e-05
+      },
+      {
+        "object_id": "716def2bb2bb4fa39b47742dad89a391",
+        "capture_id": "4cacf00a6096b9cc6ccb6898",
+        "leakage_group": "Canon EOS R6 Mark III|2026-10-13",
+        "intersection": 82,
+        "union": 174592,
+        "iou_512_letterbox": 0.00046966642228739005
+      },
+      {
+        "object_id": "36dff14ae70444eca39d8b4a1eea3c9e",
+        "capture_id": "4cacf00a6096b9cc6ccb6898",
+        "leakage_group": "Canon EOS R6 Mark III|2026-10-13",
+        "intersection": 91,
+        "union": 174592,
+        "iou_512_letterbox": 0.0005212151759530791
+      },
+      {
+        "object_id": "f3c3fcfa5abc4821afba4891d99d0d37",
+        "capture_id": "4cacf00a6096b9cc6ccb6898",
+        "leakage_group": "Canon EOS R6 Mark III|2026-10-13",
+        "intersection": 1768,
+        "union": 174592,
+        "iou_512_letterbox": 0.010126466275659824
+      },
+      {
+        "object_id": "9dfe0e90b56645309e49f4aff2944851",
+        "capture_id": "4cacf00a6096b9cc6ccb6898",
+        "leakage_group": "Canon EOS R6 Mark III|2026-10-13",
+        "intersection": 24,
+        "union": 174592,
+        "iou_512_letterbox": 0.0001374633431085044
+      },
+      {
+        "object_id": "bcb2207d245449ce9a9bec79a9ed43ba",
+        "capture_id": "4cacf00a6096b9cc6ccb6898",
+        "leakage_group": "Canon EOS R6 Mark III|2026-10-13",
+        "intersection": 121,
+        "union": 174592,
+        "iou_512_letterbox": 0.0006930443548387097
+      },
+      {
+        "object_id": "9e1dffe7f9e242199c4ad59afe8166b7",
+        "capture_id": "4cacf00a6096b9cc6ccb6898",
+        "leakage_group": "Canon EOS R6 Mark III|2026-10-13",
+        "intersection": 1369,
+        "union": 174592,
+        "iou_512_letterbox": 0.007841138196480938
+      },
+      {
+        "object_id": "0ea7a5cb5ada4311a2cffc0f0d38bace",
+        "capture_id": "4cacf00a6096b9cc6ccb6898",
+        "leakage_group": "Canon EOS R6 Mark III|2026-10-13",
+        "intersection": 422,
+        "union": 174592,
+        "iou_512_letterbox": 0.0024170637829912024
+      },
+      {
+        "object_id": "25ca582ca9634520903b08b9d9b9df5b",
+        "capture_id": "4cacf00a6096b9cc6ccb6898",
+        "leakage_group": "Canon EOS R6 Mark III|2026-10-13",
+        "intersection": 72,
+        "union": 174592,
+        "iou_512_letterbox": 0.0004123900293255132
+      },
+      {
+        "object_id": "04c7b10ece8b4a909735a961c6d8784d",
+        "capture_id": "4cacf00a6096b9cc6ccb6898",
+        "leakage_group": "Canon EOS R6 Mark III|2026-10-13",
+        "intersection": 106,
+        "union": 174592,
+        "iou_512_letterbox": 0.0006071297653958944
+      },
+      {
+        "object_id": "5ed07821a903454e828214d395f55ca8",
+        "capture_id": "4cacf00a6096b9cc6ccb6898",
+        "leakage_group": "Canon EOS R6 Mark III|2026-10-13",
+        "intersection": 96,
+        "union": 174592,
+        "iou_512_letterbox": 0.0005498533724340176
+      },
+      {
+        "object_id": "f7a0e6289a4e4fef84ded5a5e5bb9419",
+        "capture_id": "4cacf00a6096b9cc6ccb6898",
+        "leakage_group": "Canon EOS R6 Mark III|2026-10-13",
+        "intersection": 23,
+        "union": 174592,
+        "iou_512_letterbox": 0.0001317357038123167
+      },
+      {
+        "object_id": "4fcc988b430444c88599a3db737a92a5",
+        "capture_id": "4cacf00a6096b9cc6ccb6898",
+        "leakage_group": "Canon EOS R6 Mark III|2026-10-13",
+        "intersection": 585,
+        "union": 174592,
+        "iou_512_letterbox": 0.0033506689882697948
+      },
+      {
+        "object_id": "d8cb9b5f95d94a198ca73d0998ed00fd",
+        "capture_id": "4cacf00a6096b9cc6ccb6898",
+        "leakage_group": "Canon EOS R6 Mark III|2026-10-13",
+        "intersection": 645,
+        "union": 174592,
+        "iou_512_letterbox": 0.003694327346041056
+      },
+      {
+        "object_id": "ffc1ff0137ea4a90b676e6758a8490b8",
+        "capture_id": "4cacf00a6096b9cc6ccb6898",
+        "leakage_group": "Canon EOS R6 Mark III|2026-10-13",
+        "intersection": 2675,
+        "union": 174592,
+        "iou_512_letterbox": 0.015321435117302053
+      },
+      {
+        "object_id": "7c298b9922e345049bcc48a3cc874c49",
+        "capture_id": "4cacf00a6096b9cc6ccb6898",
+        "leakage_group": "Canon EOS R6 Mark III|2026-10-13",
+        "intersection": 445,
+        "union": 174592,
+        "iou_512_letterbox": 0.002548799486803519
+      },
+      {
+        "object_id": "e7d74d802b13469fa161db2d21ca7527",
+        "capture_id": "4cacf00a6096b9cc6ccb6898",
+        "leakage_group": "Canon EOS R6 Mark III|2026-10-13",
+        "intersection": 103,
+        "union": 174592,
+        "iou_512_letterbox": 0.0005899468475073314
+      },
+      {
+        "object_id": "c1e13e4f0bc8404da7c55e8f0055f17a",
+        "capture_id": "4cacf00a6096b9cc6ccb6898",
+        "leakage_group": "Canon EOS R6 Mark III|2026-10-13",
+        "intersection": 74,
+        "union": 174592,
+        "iou_512_letterbox": 0.00042384530791788857
+      }
+    ]
+  },
+  "wall_seconds": 23.00444809999317,
+  "peak_process_wset_bytes": 1943576576,
+  "checkpoint": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\conv-cpu-pilot-20261119\\cuda-runner-20261119T131431Z\\pilot-last.pt",
+  "checkpoint_sha256": "73ea3957b67aa0f3f352a54c4122bdbe9681385bc0e586cbb9b40d5ac980d238",
+  "validation_used_for_selection": false,
+  "final_test_opened": false,
+  "limits": [
+    "Exploratory pilot on a small reviewed corpus, no broad generalization conclusion",
+    "Validation IoU is on the 512 letterbox grid, not native and not comparable to earlier SAM scores",
+    "No hyperparameter or checkpoint selection from validation",
+    "Last checkpoint fixed in advance, no production integration"
+  ]
+}

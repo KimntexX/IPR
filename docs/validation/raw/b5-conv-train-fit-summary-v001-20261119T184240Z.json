@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-11-19T18:42:40.340245+00:00",
+  "model_id": "ipr-prompted-conv-v002",
+  "runs": [
+    {
+      "seed": 1729,
+      "plan": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\docs\\validation\\raw\\b5-conv-train-fit-plan-v001-1729-20261119T182825Z.json",
+      "plan_sha256": "5abe2d5982a5288490c1dc4d84a31747570a8bef7955ccf1d6b61ad8887ec14f",
+      "result": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\docs\\validation\\raw\\b5-conv-train-fit-result-v001-1729-20261119T182825Z.json",
+      "result_sha256": "66d6c2571c5c8df08943fac1661765a367608f5e1209aa7633cd686c8260a3ce",
+      "final": {
+        "objects": [
+          {
+            "object_id": "f66dad9727324e788bca2737b689d8cc",
+            "iou": 0.985380727622071,
+            "positive_count": 1,
+            "positive_hit": 1,
+            "negative_count": 0,
+            "negative_hit": 0
+          },
+          {
+            "object_id": "028bffd6c10b48af98a61693dd07decf",
+            "iou": 0.9824814422057264,
+            "positive_count": 1,
+            "positive_hit": 1,
+            "negative_count": 0,
+            "negative_hit": 0
+          }
+        ],
+        "mean_iou": 0.9839310849138987,
+        "min_iou": 0.9824814422057264,
+        "all_given_clicks_respected": true,
+        "condition_input_max_abs": 75.72727966308594,
+        "condition_max_abs": 30.70673370361328,
+        "condition_fraction_abs_ge3": 0.7284722328186035,
+        "condition_raw_difference_between_targets": 14.21114444732666,
+        "condition_effective_difference_between_targets": 0.4999988377094269
+      },
+      "prediction_checks": [
+        {
+          "object_id": "f66dad9727324e788bca2737b689d8cc",
+          "recomputed_iou": 0.985380727622071,
+          "prediction_sha256": "9c5dd15d6f3d64ab225b838a098f21ca8af862ebb2d00705fe055de76dccaafc"
+        },
+        {
+          "object_id": "028bffd6c10b48af98a61693dd07decf",
+          "recomputed_iou": 0.9824814422057264,
+          "prediction_sha256": "0114115401d67cf1167b526594d6522912a1ab3e39af56c4de4b2deddd1e8b4a"
+        }
+      ],
+      "fit_passed": true,
+      "wall_seconds": 351.4300389,
+      "peak_host_bytes": 1656852480,
+      "peak_cuda_bytes": 1377162752
+    },
+    {
+      "seed": 2718,
+      "plan": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\docs\\validation\\raw\\b5-conv-train-fit-plan-v001-2718-20261119T182825Z.json",
+      "plan_sha256": "7890859d37b8c304476d32664b0734bc6d3cb7e93fb8b0dc043045455860f4b2",
+      "result": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\docs\\validation\\raw\\b5-conv-train-fit-result-v001-2718-20261119T182825Z.json",
+      "result_sha256": "ebd99c2a0ee73b083d3a16264c18ebb82db1910a5c89c1e73226c60430a41a7f",
+      "final": {
+        "objects": [
+          {
+            "object_id": "f66dad9727324e788bca2737b689d8cc",
+            "iou": 0.9877247003994674,
+            "positive_count": 1,
+            "positive_hit": 1,
+            "negative_count": 0,
+            "negative_hit": 0
+          },
+          {
+            "object_id": "028bffd6c10b48af98a61693dd07decf",
+            "iou": 0.9908471690080886,
+            "positive_count": 1,
+            "positive_hit": 1,
+            "negative_count": 0,
+            "negative_hit": 0
+          }
+        ],
+        "mean_iou": 0.9892859347037779,
+        "min_iou": 0.9877247003994674,
+        "all_given_clicks_respected": true,
+        "condition_input_max_abs": 25.294437408447266,
+        "condition_max_abs": 15.708921432495117,
+        "condition_fraction_abs_ge3": 0.45625001192092896,
+        "condition_raw_difference_between_targets": 8.60316276550293,
+        "condition_effective_difference_between_targets": 0.4967350363731384
+      },
+      "prediction_checks": [
+        {
+          "object_id": "f66dad9727324e788bca2737b689d8cc",
+          "recomputed_iou": 0.9877247003994674,
+          "prediction_sha256": "2e367dd42d056f2d56bee7a262ed3f7a36d03b9c117e1dff865b430b2784e9be"
+        },
+        {
+          "object_id": "028bffd6c10b48af98a61693dd07decf",
+          "recomputed_iou": 0.9908471690080886,
+          "prediction_sha256": "b376d5a1ca9866bea6948caad01400ba189f17a37bd453f324f1664d35cca06c"
+        }
+      ],
+      "fit_passed": true,
+      "wall_seconds": 348.3822643000001,
+      "peak_host_bytes": 1644965888,
+      "peak_cuda_bytes": 1377162752
+    }
+  ],
+  "all_passed": true,
+  "training_only": true,
+  "validation_pixels_opened": false,
+  "final_test_opened": false,
+  "conclusions": [
+    "Unchanged architecture and loss can fit two distinct prompted targets on identical photographic RGB in both seeds",
+    "Training fit is not independent validation, annotation quality certification, or evidence of generalization",
+    "Previous low full-training scores require an optimization/exposure diagnostic before declaring insufficient model capacity",
+    "Condition modulation saturation is observed but is not a demonstrated cause of prior photographic failure"
+  ],
+  "next_proposal": "Controlled learning-duration comparison on frozen training corpus and training metrics, without selecting on exposed validation",
+  "production_changed": false
+}

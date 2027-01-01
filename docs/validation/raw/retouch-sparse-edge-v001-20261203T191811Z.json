@@ -1,0 +1,26 @@
+{
+    "campaign": "retouch-sparse-edge",
+    "candidate_commit": "8bfd6acf855801214c9b5dfc98b95562f35d96fe",
+    "created_utc": "2026-12-03T19:18:11.511Z",
+    "data_version": "v001",
+    "full_coverage_thin": 1,
+    "main_component_red_change": 0.7199998885393143,
+    "preview_area_around_thin": 0,
+    "preview_px": [
+        2048,
+        512
+    ],
+    "reported_failures": 0,
+    "schema_version": 1,
+    "source_px": [
+        6144,
+        1536
+    ],
+    "thin_after_red": 0.8999999761581421,
+    "thin_before_red": 0.8999999761581421,
+    "thin_xy": [
+        6087,
+        705
+    ],
+    "tool_sha256": "e36a25e7b62a66d5d127b46ee62b3614628a4765df737854c49bd39ec30e3aa5"
+}

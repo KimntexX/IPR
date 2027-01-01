@@ -1,5 +1,6 @@
 import QtQuick
 import QtQuick.Controls
+import QtQuick.Controls.Basic as Basic
 import QtQuick.Dialogs
 import QtQuick.Layouts
 
@@ -19,6 +20,8 @@ Item {
     property var toneCurveModuleInstance: null
     property var histogramModuleInstance: null
     property real referenceTemperatureKelvin: 6500
+    // Why the last Auto white balance changed nothing; cleared by the next reload of the sliders.
+    property string autoWhiteBalanceMessage: ""
     // Session-local destination, independent of the source photo directory.
     // Do not use a newly prepared currentFile to forget the accepted folder.
     property url lastExportTarget: ""
@@ -77,8 +80,10 @@ Item {
         exportDialog.open()
     }
 
-    // Format and quality are those of the Export section.
-    function openBatchExportDialog() {
+    // Format and quality are those of the Export section. files: the photos to export (file URLs),
+    // the selection when none are given.
+    function openBatchExportDialog(files) {
+        batchExportDialog.files = files && files.length > 0 ? files : editor.selectedImageUrls
         batchExportDialog.open()
     }
 
@@ -139,6 +144,7 @@ Item {
         }
 
         function onAdjustmentsReset(temperatureKelvin, tint) {
+            root.autoWhiteBalanceMessage = ""
             grayscaleCheck.checked = editor.adjustmentValue("grayscale") > 0
             brightnessSlider.value = editor.adjustmentValue("brightness")
             contrastSlider.value = editor.adjustmentValue("contrast")
@@ -158,7 +164,6 @@ Item {
             denoiseLuminanceSlider.value = editor.adjustmentValue("denoiseLuminance")
             denoiseChrominanceSlider.value = editor.adjustmentValue("denoiseChrominance")
             root.reloadDenoiseAmount()
-            denoiseBeforeProfileCheck.checked = editor.adjustmentValue("denoiseBeforeProfile") > 0
             sharpeningAmountSlider.value = editor.adjustmentValue("sharpeningAmount")
             sharpeningRadiusSlider.value = editor.adjustmentValue("sharpeningRadius")
             sharpeningMaskingSlider.value = editor.adjustmentValue("sharpeningMasking")
@@ -206,6 +211,7 @@ Item {
             }
         }
         PreferenceButton {
+            HelpTip { text: qsTr("Rétablit les valeurs d’origine des réglages de la photo.") }
             objectName: "resetAllAdjustmentsButton"
             text: qsTr("Réinitialiser les réglages")
             Layout.fillWidth: true
@@ -227,7 +233,7 @@ Item {
         rightPadding: 8
         contentWidth: availableWidth
         ScrollBar.horizontal.policy: ScrollBar.AlwaysOff
-        ScrollBar.vertical: ScrollBar {
+        ScrollBar.vertical: Basic.ScrollBar {
             id: settingsScrollBar
 
             policy: ScrollBar.AsNeeded
@@ -266,10 +272,10 @@ Item {
                 preferences: root.preferences
                 textColor: root.textColor
                 title: qsTr("Développement RAW / Profil")
-                expanded: true
 
                 RawDevelopmentModule {
                     editor: root.editor
+                    preferences: root.preferences
                     textColor: root.textColor
                     secondaryTextColor: root.secondaryTextColor
                 }
@@ -284,6 +290,7 @@ Item {
                 expanded: true
 
                 PreferenceCheckBox {
+                    HelpTip { text: qsTr("Transforme la photo en noir et blanc en conservant les différences de luminosité.") }
                     id: grayscaleCheck
                     Layout.fillWidth: true
                     Layout.minimumWidth: 0
@@ -293,11 +300,13 @@ Item {
                 }
 
                 AdjustmentControl {
+                    helpText: qsTr("Éclaircit ou assombrit globalement la photo. +1 EV double l’exposition appliquée.")
                     textColor: root.textColor
                     secondaryTextColor: root.secondaryTextColor
                     id: brightnessSlider
                     label: qsTr("Exposition (EV)")
-                    valueText: Number(value).toFixed(2)
+                    adjustmentKeys: ["brightness"]
+                    valueText: Number(value).toLocaleString(Qt.locale(), "f", 2)
                     minimumValue: -5
                     maximumValue: 5
                     increment: 0.01
@@ -309,10 +318,12 @@ Item {
                 }
 
                 AdjustmentControl {
+                    helpText: qsTr("Renforce ou atténue l’écart entre les tons clairs et sombres.")
                     textColor: root.textColor
                     secondaryTextColor: root.secondaryTextColor
                     id: contrastSlider
                     label: qsTr("Contraste")
+                    adjustmentKeys: ["contrast"]
                     valueText: Math.round(value)
                     minimumValue: -100
                     maximumValue: 100
@@ -324,10 +335,12 @@ Item {
                 }
 
                 AdjustmentControl {
+                    helpText: qsTr("Ajuste les parties lumineuses de la photo, comme un ciel clair.")
                     textColor: root.textColor
                     secondaryTextColor: root.secondaryTextColor
                     id: highlightsSlider
                     label: qsTr("Hautes lumières")
+                    adjustmentKeys: ["highlights"]
                     valueText: Math.round(value)
                     minimumValue: -100
                     maximumValue: 100
@@ -339,10 +352,12 @@ Item {
                 }
 
                 AdjustmentControl {
+                    helpText: qsTr("Déplace le niveau des tons les plus clairs et agit sur le point blanc.")
                     textColor: root.textColor
                     secondaryTextColor: root.secondaryTextColor
                     id: whitesSlider
                     label: qsTr("Blancs")
+                    adjustmentKeys: ["whites"]
                     valueText: Math.round(value)
                     minimumValue: -100
                     maximumValue: 100
@@ -354,10 +369,12 @@ Item {
                 }
 
                 AdjustmentControl {
+                    helpText: qsTr("Éclaircit ou assombrit les zones d’ombre pour ajuster les détails qui s’y trouvent.")
                     textColor: root.textColor
                     secondaryTextColor: root.secondaryTextColor
                     id: shadowSlider
                     label: qsTr("Ombres")
+                    adjustmentKeys: ["shadows"]
                     valueText: Math.round(value)
                     minimumValue: -100
                     maximumValue: 100
@@ -369,10 +386,12 @@ Item {
                 }
 
                 AdjustmentControl {
+                    helpText: qsTr("Déplace le niveau des tons les plus sombres et agit sur le point noir.")
                     textColor: root.textColor
                     secondaryTextColor: root.secondaryTextColor
                     id: blacksSlider
                     label: qsTr("Noirs")
+                    adjustmentKeys: ["blacks"]
                     valueText: Math.round(value)
                     minimumValue: -100
                     maximumValue: 100
@@ -434,12 +453,41 @@ Item {
                 textColor: root.textColor
                 title: qsTr("Couleur")
 
+                RowLayout {
+                    Layout.fillWidth: true
+                    Label {
+                        Layout.fillWidth: true
+                        text: qsTr("Balance des blancs")
+                        color: root.secondaryTextColor
+                        elide: Text.ElideRight
+                    }
+                    PreferenceButton {
+                        HelpTip { text: qsTr("Estime la température et la nuance à partir des zones neutres de la photo. Les curseurs restent réglables ensuite.") }
+                        objectName: "autoWhiteBalanceButton"
+                        text: qsTr("Auto")
+                        enabled: editor.rawImage && !editor.busy && !editor.embeddedPreview
+                        onClicked: root.autoWhiteBalanceMessage = editor.applyAutoWhiteBalance()
+                    }
+                }
+
+                Label {
+                    objectName: "autoWhiteBalanceMessage"
+                    Layout.fillWidth: true
+                    visible: text.length > 0
+                    text: root.autoWhiteBalanceMessage
+                    color: root.secondaryTextColor
+                    wrapMode: Text.WordWrap
+                    font.pixelSize: 11
+                }
+
                 AdjustmentControl {
+                    helpText: qsTr("Vers la gauche, le rendu devient plus froid. Vers la droite, plus chaud.")
                     textColor: root.textColor
                     secondaryTextColor: root.secondaryTextColor
                     id: temperatureSlider
                     trackColors: ["#477dda", "#c4c6c4", "#e8ae4e"]
                     label: qsTr("Température (K)")
+                    adjustmentKeys: ["temperature"]
                     valueText: Math.round(value)
                     minimumValue: 2000
                     maximumValue: 50000
@@ -453,11 +501,13 @@ Item {
                 }
 
                 AdjustmentControl {
+                    helpText: qsTr("Corrige une dominante verte ou magenta dans la balance des blancs.")
                     textColor: root.textColor
                     secondaryTextColor: root.secondaryTextColor
                     id: tintSlider
                     trackColors: ["#63b777", "#c4c6c4", "#c46eb5"]
                     label: qsTr("Nuance vert ↔ magenta")
+                    adjustmentKeys: ["tint"]
                     valueText: Math.round(value)
                     minimumValue: -150
                     maximumValue: 150
@@ -469,11 +519,13 @@ Item {
                 }
 
                 AdjustmentControl {
+                    helpText: qsTr("Accentue surtout les couleurs peu saturées. Réduit leur intensité avec une valeur négative.")
                     textColor: root.textColor
                     secondaryTextColor: root.secondaryTextColor
                     id: vibranceSlider
-                    trackColors: ["#78828b", "#719e9e", "#b4b93c", "#dc6845"]
+                    trackColors: ["#78828b", "#719e9e", "#4f86c9", "#b4b93c", "#dc6845"]
                     label: qsTr("Vibrance")
+                    adjustmentKeys: ["vibrance"]
                     valueText: Math.round(value)
                     minimumValue: -100
                     maximumValue: 100
@@ -485,11 +537,13 @@ Item {
                 }
 
                 AdjustmentControl {
+                    helpText: qsTr("Renforce ou atténue l’intensité de toutes les couleurs.")
                     textColor: root.textColor
                     secondaryTextColor: root.secondaryTextColor
                     id: saturationSlider
-                    trackColors: ["#78828b", "#78a5a4", "#5cae6c", "#d2c247", "#db6559"]
+                    trackColors: ["#78828b", "#78a5a4", "#4a7fd0", "#5cae6c", "#d2c247", "#db6559"]
                     label: qsTr("Saturation")
+                    adjustmentKeys: ["saturation"]
                     valueText: Math.round(value)
                     minimumValue: -100
                     maximumValue: 100
@@ -558,10 +612,12 @@ Item {
                 title: qsTr("Effets")
 
                 AdjustmentControl {
+                    helpText: qsTr("Renforce ou adoucit les petits détails de surface, comme le tissu et la pierre.")
                     textColor: root.textColor
                     secondaryTextColor: root.secondaryTextColor
                     id: textureSlider
                     label: qsTr("Texture")
+                    adjustmentKeys: ["texture"]
                     valueText: Math.round(value)
                     minimumValue: -100
                     maximumValue: 100
@@ -573,10 +629,12 @@ Item {
                 }
 
                 AdjustmentControl {
+                    helpText: qsTr("Ajuste le contraste local des détails de taille moyenne.")
                     textColor: root.textColor
                     secondaryTextColor: root.secondaryTextColor
                     id: claritySlider
                     label: qsTr("Clarté")
+                    adjustmentKeys: ["clarity"]
                     valueText: Math.round(value)
                     minimumValue: -100
                     maximumValue: 100
@@ -588,10 +646,12 @@ Item {
                 }
 
                 AdjustmentControl {
+                    helpText: qsTr("Renforce la séparation des tons dans les zones voilées ou ajoute un effet de brume.")
                     textColor: root.textColor
                     secondaryTextColor: root.secondaryTextColor
                     id: dehazeSlider
                     label: qsTr("Correction du voile")
+                    adjustmentKeys: ["dehaze"]
                     valueText: Math.round(value)
                     minimumValue: -100
                     maximumValue: 100
@@ -603,10 +663,12 @@ Item {
                 }
 
                 AdjustmentControl {
+                    helpText: qsTr("Ajoute un grain visible à la photo.")
                     textColor: root.textColor
                     secondaryTextColor: root.secondaryTextColor
                     id: grainSlider
                     label: qsTr("Grain")
+                    adjustmentKeys: ["grain"]
                     valueText: Math.round(value)
                     minimumValue: 0
                     maximumValue: 100
@@ -618,10 +680,12 @@ Item {
                 }
 
                 AdjustmentControl {
+                    helpText: qsTr("Adoucit les détails et les contours par un flou uniforme.")
                     textColor: root.textColor
                     secondaryTextColor: root.secondaryTextColor
                     id: blurSlider
                     label: qsTr("Flou gaussien")
+                    adjustmentKeys: ["blur"]
                     valueText: Math.round(value)
                     maximumValue: 20
                     adjustmentEnabled: editor.hasImage
@@ -640,6 +704,7 @@ Item {
                 title: qsTr("Réduction du bruit")
 
                 PreferenceCheckBox {
+                    HelpTip { text: qsTr("Développe ce RAW avec le modèle de débruitage IA. Le calcul peut prendre du temps.") }
                     objectName: "photoNeuralDenoiseCheckBox"
                     Layout.fillWidth: true
                     text: qsTr("Débruitage IA")
@@ -653,7 +718,7 @@ Item {
                     Layout.fillWidth: true
                     visible: editor.rawImage && editor.neuralDenoiseAllowed && editor.neuralNoiseLawEstimated
                         && editor.neuralDenoiseUnavailableReason.length === 0
-                    text: qsTr("Boîtier non qualifié : le bruit est estimé sur la photo. Pour un débruitage IA le plus performant et fiable, une qualification du bruit du boîtier est recommandée.")
+                    text: qsTr("IPR estime le bruit à partir de cette photo. Vérifiez le rendu dans les ombres et les détails fins. Pour un résultat plus fiable, qualifiez le bruit du boîtier (Préférences → Qualifier le bruit d'un boîtier…).")
                     color: root.secondaryTextColor
                     wrapMode: Text.WordWrap
                 }
@@ -666,6 +731,7 @@ Item {
                     wrapMode: Text.WordWrap
                 }
                 AdjustmentControl {
+                    helpText: qsTr("Dose le résultat du débruitage IA. À 0, le modèle est contourné.")
                     id: neuralIntensitySlider
                     objectName: "photoNeuralDenoiseIntensity"
                     label: qsTr("Intensité")
@@ -686,25 +752,17 @@ Item {
                     }
                 }
 
-                PreferenceCheckBox {
-                    id: denoiseBeforeProfileCheck
-                    objectName: "denoiseBeforeProfileCheck"
-                    Layout.fillWidth: true
-                    Layout.minimumWidth: 0
-                    text: qsTr("Signal RAW signé, avant les profils (expérimental)")
-                    enabled: editor.hasImage
-                    onToggled: editor.setDenoiseBeforeProfile(checked)
-                }
-
                 // One amount drives both strengths through the engine's law;
                 // the advanced controls set them apart, shown as a custom pair.
                 AdjustmentControl {
+                    helpText: qsTr("Ajuste ensemble la réduction du bruit de luminance et celle du bruit de couleur.")
                     textColor: root.textColor
                     secondaryTextColor: root.secondaryTextColor
                     id: denoiseAmountSlider
                     property bool custom: false
                     property bool syncing: false
                     label: qsTr("Réduction du bruit")
+                    adjustmentKeys: ["denoiseLuminance", "denoiseChrominance"]
                     valueText: custom ? qsTr("Perso.") : Math.round(value)
                     minimumValue: 0
                     maximumValue: 100
@@ -727,10 +785,12 @@ Item {
                     title: qsTr("Avancé")
 
                     AdjustmentControl {
+                        helpText: qsTr("Atténue le grain de luminosité. Une valeur élevée peut adoucir les détails fins.")
                         textColor: root.textColor
                         secondaryTextColor: root.secondaryTextColor
                         id: denoiseLuminanceSlider
                         label: qsTr("Bruit de luminance")
+                        adjustmentKeys: ["denoiseLuminance"]
                         valueText: Math.round(value)
                         minimumValue: 0
                         maximumValue: 100
@@ -744,10 +804,12 @@ Item {
                     }
 
                     AdjustmentControl {
+                        helpText: qsTr("Atténue les points et les taches de couleur parasites.")
                         textColor: root.textColor
                         secondaryTextColor: root.secondaryTextColor
                         id: denoiseChrominanceSlider
                         label: qsTr("Bruit de couleur")
+                        adjustmentKeys: ["denoiseChrominance"]
                         valueText: Math.round(value)
                         minimumValue: 0
                         maximumValue: 100
@@ -770,10 +832,12 @@ Item {
                 title: qsTr("Netteté")
 
                 AdjustmentControl {
+                    helpText: qsTr("Renforce le contraste des contours pour accentuer la netteté.")
                     textColor: root.textColor
                     secondaryTextColor: root.secondaryTextColor
                     id: sharpeningAmountSlider
                     label: qsTr("Gain de netteté")
+                    adjustmentKeys: ["sharpeningAmount"]
                     valueText: Math.round(value)
                     minimumValue: 0
                     maximumValue: 200
@@ -785,12 +849,14 @@ Item {
                 }
 
                 AdjustmentControl {
+                    helpText: qsTr("Définit la largeur des contours accentués par la netteté.")
                     textColor: root.textColor
                     secondaryTextColor: root.secondaryTextColor
                     id: sharpeningRadiusSlider
                     value: 1.0
                     label: qsTr("Rayon de netteté")
-                    valueText: Number(value).toFixed(1)
+                    adjustmentKeys: ["sharpeningRadius"]
+                    valueText: Number(value).toLocaleString(Qt.locale(), "f", 1)
                     minimumValue: 0.3
                     maximumValue: 3.0
                     increment: 0.1
@@ -803,10 +869,12 @@ Item {
                 }
 
                 AdjustmentControl {
+                    helpText: qsTr("Réserve la netteté aux contours les plus marqués pour préserver les aplats.")
                     textColor: root.textColor
                     secondaryTextColor: root.secondaryTextColor
                     id: sharpeningMaskingSlider
                     label: qsTr("Masquage de netteté")
+                    adjustmentKeys: ["sharpeningMasking"]
                     valueText: Math.round(value)
                     minimumValue: 0
                     maximumValue: 100
@@ -851,6 +919,7 @@ Item {
                     }
 
                     PreferenceComboBox {
+                        HelpTip { text: qsTr("Choisit le type de fichier produit par l’export.") }
                         id: formatBox
                         objectName: "exportFormat"
 
@@ -892,6 +961,7 @@ Item {
                 }
 
                 AdjustmentControl {
+                    helpText: qsTr("Une qualité élevée préserve davantage de détails et augmente la taille du JPEG.")
                     textColor: root.textColor
                     secondaryTextColor: root.secondaryTextColor
                     id: qualitySlider
@@ -910,6 +980,7 @@ Item {
                 }
 
                 PreferenceButton {
+                    HelpTip { text: qsTr("Ouvre le choix du fichier dans lequel exporter la photo et ses retouches.") }
                     id: exportButton
                     objectName: "exportDestinationButton"
 
@@ -938,6 +1009,7 @@ Item {
 
                 // Each selected image with its own recipe, into one folder.
                 PreferenceButton {
+                    HelpTip { text: qsTr("Exporte les vignettes sélectionnées avec les réglages de chaque photo.") }
                     id: batchExportButton
                     objectName: "batchExportButton"
 
@@ -946,7 +1018,7 @@ Item {
                     Layout.fillWidth: true
                     Layout.preferredHeight: 28
                     enabled: !editor.batchApplying
-                    onClicked: batchExportDialog.open()
+                    onClicked: root.openBatchExportDialog()
 
                     contentItem: Text {
                         text: batchExportButton.text
@@ -982,6 +1054,7 @@ Item {
                         font.pixelSize: 11
                     }
                     PreferenceButton {
+                        HelpTip { text: qsTr("Arrête l’export des photos restantes.") }
                         objectName: "batchExportCancel"
                         text: qsTr("Annuler")
                         onClicked: editor.cancelBatchExport()
@@ -1023,20 +1096,18 @@ Item {
     FolderDialog {
         id: batchExportDialog
         objectName: "batchExportDialog"
-        title: qsTr("Exporter la sélection dans…")
-        onAccepted: editor.exportSelection(selectedFolder, formatBox.currentText, Math.round(qualitySlider.value))
+        property var files: []
+        title: files.length > 1 ? qsTr("Exporter la sélection dans…") : qsTr("Exporter l’image dans…")
+        onAccepted: editor.exportImages(files, selectedFolder, formatBox.currentText, Math.round(qualitySlider.value))
     }
 
     ExportReviewDialog {
         id: exportReview
         objectName: "exportReviewDialog"
-        palette.window: root.preferences ? root.preferences.theme.panel : "#2a3039"
-        palette.text: root.textColor
+        // Without preferences (the panel alone, in its test), the default theme's colours.
+        preferences: root.preferences ? root.preferences
+                                      : ({ theme: { panel: Qt.color("#2a3039"), text: root.textColor } })
         palette.windowText: root.secondaryTextColor
-        palette.buttonText: root.textColor
-        palette.button: Qt.darker(root.preferences ? root.preferences.theme.panel : "#2a3039", 1.1)
-        palette.mid: Qt.tint(root.preferences ? root.preferences.theme.panel : "#2a3039",
-                             Qt.rgba(root.textColor.r, root.textColor.g, root.textColor.b, .25))
         exportEnabled: editor.hasImage && !editor.busy && !editor.embeddedPreview
                        && root.currentImageKey === root.reviewedImageKey
         unavailableReason: root.currentImageKey !== root.reviewedImageKey

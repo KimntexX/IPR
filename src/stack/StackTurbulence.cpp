@@ -1,5 +1,7 @@
 #include "StackTurbulence.h"
 
+#include <QCoreApplication>
+
 #include "StackMerge.h"
 
 #include "Filters.h"
@@ -63,11 +65,11 @@ Report refine(ipr::Image &merged, const ipr::Recti &subject, const ipr::Point2i 
     report.views = int(views.size());
     const ipr::Recti bounds(0, 0, merged.width(), merged.height());
     if (merged.empty() || !(merged.depth() == ipr::Depth::F32 && merged.channels() == 3) || subject.empty() || (subject & bounds) != subject) {
-        report.reason = QStringLiteral("Zone du sujet invalide.");
+        report.reason = QCoreApplication::translate("StackTurbulence", "Zone du sujet invalide.");
         return report;
     }
     if (int(views.size()) < options.minimumKept) {
-        report.reason = QStringLiteral("Trop peu de vues pour choisir les plus nettes.");
+        report.reason = QCoreApplication::translate("StackTurbulence", "Trop peu de vues pour choisir les plus nettes.");
         return report;
     }
 
@@ -80,7 +82,7 @@ Report refine(ipr::Image &merged, const ipr::Recti &subject, const ipr::Point2i 
     std::vector<int> measured;
     for (size_t i = 0; i < views.size(); ++i) {
         if (cancelled && cancelled()) {
-            report.reason = QStringLiteral("Annulé.");
+            report.reason = QCoreApplication::translate("StackTurbulence", "Annulé.");
             return report;
         }
         const View &view = views[i];
@@ -126,7 +128,7 @@ Report refine(ipr::Image &merged, const ipr::Recti &subject, const ipr::Point2i 
     const int wanted = std::max(options.minimumKept, int(std::ceil(options.keepShare * usable)));
     const int kept = std::min(wanted, usable);
     if (kept < options.minimumKept) {
-        report.reason = QStringLiteral("Trop peu de vues utilisables sur le sujet.");
+        report.reason = QCoreApplication::translate("StackTurbulence", "Trop peu de vues utilisables sur le sujet.");
         return report;
     }
     std::vector<ipr::Image> best;
@@ -135,7 +137,7 @@ Report refine(ipr::Image &merged, const ipr::Recti &subject, const ipr::Point2i 
 
     ipr::Image refined;
     if (!StackMerge::merge(best, options.rejectionSigma, refined)) {
-        report.reason = QStringLiteral("Fusion impossible.");
+        report.reason = QCoreApplication::translate("StackTurbulence", "Fusion impossible.");
         return report;
     }
     const ipr::Image mask = fadeMask(size, options.feather);

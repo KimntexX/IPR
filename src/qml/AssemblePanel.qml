@@ -32,7 +32,9 @@ Item {
         { label: qsTr("Empilement"), value: "stack",
           note: qsTr("Réduit le bruit d'une série de la même scène, à la même exposition (lune, ciel nocturne, intérieur sombre).") },
         { label: qsTr("Panorama"), value: "panorama",
-          note: qsTr("Assemble des photos prises du même endroit en une seule vue large : une rangée, horizontale ou verticale, ou plusieurs. Le bas de la vue reste de niveau.") }
+          note: qsTr("Assemble des photos prises du même endroit en une seule vue large : une rangée, horizontale ou verticale, ou plusieurs. Le bas de la vue reste de niveau.") },
+        { label: qsTr("Fusion HDR"), value: "hdr",
+          note: qsTr("Fusionne une série de la même scène à des expositions différentes (bracketing) : les ombres viennent des vues claires, les hautes lumières des vues sombres. Le résultat garde les niveaux de l'exposition médiane, ses hautes lumières au-delà du blanc, à retoucher ensuite.") }
     ]
     readonly property string mode: modes[modeSelector.currentIndex].value
     readonly property var projections: [
@@ -40,6 +42,12 @@ Item {
         { label: qsTr("Cylindrique"), value: "cylindrical" },
         { label: qsTr("Sphérique"), value: "spherical" },
         { label: qsTr("Plane"), value: "rectilinear" }
+    ]
+    readonly property var ghostChoices: [
+        { label: qsTr("Supprimer les fantômes"), value: true,
+          note: qsTr("Là où quelque chose a bougé entre les vues (feuillage, passants), seule la référence compte : pas de dédoublement, mais le bruit de la référence à cet endroit.") },
+        { label: qsTr("Garder toutes les vues"), value: false,
+          note: qsTr("Pour une scène immobile prise au trépied : toutes les vues comptent partout, le moins de bruit possible.") }
     ]
     readonly property var edgeChoices: [
         { label: qsTr("Recadrer"), value: "crop",
@@ -57,6 +65,8 @@ Item {
     function assemble() {
         if (mode === "panorama")
             session.startPanorama(photos, projections[projectionSelector.currentIndex].value, edgeChoices[edgesSelector.currentIndex].value)
+        else if (mode === "hdr")
+            session.startHdr(photos, photos[referenceSelector.currentIndex] || "", ghostChoices[ghostSelector.currentIndex].value)
         else
             session.start(photos, photos[referenceSelector.currentIndex] || "")
     }
@@ -119,6 +129,7 @@ Item {
                 text: qsTr("Crée une nouvelle image à partir des photos sélectionnées dans le ruban. Calcul long, en tâche de fond ; les photos d'origine ne changent pas.")
             }
             PreferenceComboBox {
+                HelpTip { text: qsTr("Choisit entre réduction du bruit par empilement, fusion d’expositions HDR et assemblage panoramique.") }
                 id: modeSelector
                 objectName: "assembleModeSelector"
                 Layout.fillWidth: true
@@ -142,12 +153,13 @@ Item {
             }
             RowLayout {
                 Layout.fillWidth: true
-                visible: root.mode === "stack" && root.photos.length >= 2
+                visible: root.mode !== "panorama" && root.photos.length >= 2
                 Label {
                     text: qsTr("Référence")
                     color: root.secondaryTextColor
                 }
                 PreferenceComboBox {
+                    HelpTip { text: qsTr("Choisit la photo sur laquelle les autres vues seront alignées.") }
                     id: referenceSelector
                     objectName: "assembleReferenceSelector"
                     Layout.fillWidth: true
@@ -157,12 +169,35 @@ Item {
             }
             RowLayout {
                 Layout.fillWidth: true
+                visible: root.mode === "hdr"
+                Label {
+                    text: qsTr("Mouvement")
+                    color: root.secondaryTextColor
+                }
+                PreferenceComboBox {
+                    HelpTip { text: qsTr("Dose la correction des doublons causés par un sujet mobile dans le HDR.") }
+                    id: ghostSelector
+                    objectName: "assembleGhostSelector"
+                    Layout.fillWidth: true
+                    enabled: !root.busy
+                    model: root.ghostChoices
+                    textRole: "label"
+                }
+            }
+            SectionNote {
+                objectName: "assembleGhostNote"
+                visible: root.mode === "hdr"
+                text: root.ghostChoices[ghostSelector.currentIndex].note
+            }
+            RowLayout {
+                Layout.fillWidth: true
                 visible: root.mode === "panorama"
                 Label {
                     text: qsTr("Projection")
                     color: root.secondaryTextColor
                 }
                 PreferenceComboBox {
+                    HelpTip { text: qsTr("Choisit la manière de projeter les photos sur la surface du panorama.") }
                     id: projectionSelector
                     objectName: "assembleProjectionSelector"
                     Layout.fillWidth: true
@@ -179,6 +214,7 @@ Item {
                     color: root.secondaryTextColor
                 }
                 PreferenceComboBox {
+                    HelpTip { text: qsTr("Détermine si les bords irréguliers sont gardés ou recadrés.") }
                     id: edgesSelector
                     objectName: "assembleEdgesSelector"
                     Layout.fillWidth: true
@@ -193,6 +229,7 @@ Item {
                 text: root.edgeChoices[edgesSelector.currentIndex].note
             }
             PreferenceButton {
+                HelpTip { text: qsTr("Calcule un aperçu à partir des vues sélectionnées et des options choisies.") }
                 objectName: "assembleStartButton"
                 Layout.fillWidth: true
                 visible: !root.session.running
@@ -207,6 +244,7 @@ Item {
                 value: root.session.progress
             }
             PreferenceButton {
+                HelpTip { text: qsTr("Demande l’arrêt de l’assemblage en cours.") }
                 objectName: "assembleCancelButton"
                 Layout.fillWidth: true
                 visible: root.session.running
@@ -227,6 +265,7 @@ Item {
                     color: root.secondaryTextColor
                 }
                 PreferenceComboBox {
+                    HelpTip { text: qsTr("Choisit le format du fichier résultant de l’assemblage.") }
                     id: formatSelector
                     objectName: "assembleFormatSelector"
                     Layout.fillWidth: true
@@ -240,6 +279,7 @@ Item {
                 text: root.formats[formatSelector.currentIndex].note
             }
             PreferenceButton {
+                HelpTip { text: qsTr("Enregistre l’assemblage dans un fichier à l’emplacement choisi.") }
                 objectName: "assembleExportButton"
                 Layout.fillWidth: true
                 visible: root.session.hasResult
@@ -248,6 +288,7 @@ Item {
                 onClicked: root.openExportDialog()
             }
             PreferenceButton {
+                HelpTip { text: qsTr("Ouvre le fichier assemblé dans l’éditeur pour le retoucher.") }
                 objectName: "assembleOpenButton"
                 Layout.fillWidth: true
                 visible: root.session.exportedFile.toString().length > 0

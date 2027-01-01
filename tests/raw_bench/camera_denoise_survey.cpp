@@ -141,7 +141,7 @@ int main(int argc,char **argv)
     p.process(app);
     try {
         for(const auto *key:{"input","manifest","profile-root","label"})require(p.isSet(key),"Missing argument");
-        RawDecoder::Options options;options.automaticWhiteBalance=false;options.signedDevelopment=true;
+        RawDecoder::Options options;options.signedDevelopment=true;
         options.retainPreLensSignal=true;options.preferCameraNeutral=true;
         options.automaticLcpSelection=false;options.lensCorrectionEnabled=false;options.chromaticAberrationEnabled=false;
         options.useNormalizationEnvironment=false;options.normalizationManifest=p.value("manifest");

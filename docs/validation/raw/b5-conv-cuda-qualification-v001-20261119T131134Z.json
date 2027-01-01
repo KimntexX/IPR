@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-11-19T13:11:43.003233+00:00",
+  "probe_sha256": "bf4303aa490981f2ff3b53657e45682194b319e6b7ee0dc2d7f0e1f0bd1942f0",
+  "model_code_sha256": "292c397adb3c85ef7994541bfa0a42cdeae764e2a846c138ab764f4ada478df1",
+  "torch": "2.9.1+cu128",
+  "cuda_build": "12.8",
+  "cuda_available": true,
+  "precision": "float32, TF32 disabled",
+  "data": "Synthetic RGB only; no user photos or weights downloaded",
+  "tolerances": {
+    "forward_atol": 2e-05,
+    "forward_rtol": 0.001,
+    "gradient_atol": 1e-06,
+    "gradient_rtol": 0.001
+  },
+  "qualification_complete": false,
+  "errors": [],
+  "forward_max_abs_error": 7.450580596923828e-08,
+  "forward_matches": true,
+  "strict_deterministic_backward": true,
+  "gradient_max_abs_error": 4.394352436065674e-05,
+  "gradients_match": false,
+  "optimizer_step_finite": true,
+  "warm_forward_seconds": [
+    0.0230791000649333,
+    0.02312510006595403,
+    0.023501899908296764,
+    0.02403179998509586,
+    0.023072700016200542
+  ],
+  "peak_cuda_allocated_bytes": 579371520,
+  "peak_cuda_reserved_bytes": 908066816,
+  "gpu": "NVIDIA GeForce RTX 3060",
+  "shared_runner_strict_mode_ready": false
+}

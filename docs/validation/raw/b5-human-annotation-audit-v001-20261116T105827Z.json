@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "data_version": "v001",
+  "created_utc": "2026-11-16T10:58:27.571674+00:00",
+  "campaign": "b5-received-human-annotation-audit",
+  "manifest_name": "manifest-development-v001-20261116T105457429500Z.json",
+  "manifest_sha256": "30173fdfb83d314b8ab02acff0d259169f0656556372df02c81682bf3593a615",
+  "all_export_count": 7,
+  "frozen_input_sha256": "30173fdfb83d314b8ab02acff0d259169f0656556372df02c81682bf3593a615",
+  "measured_result": "b5-human-annotations-v001-20261116T105608Z.json",
+  "objects": [
+    {
+      "object_id": "028bffd6c10b48af98a61693dd07decf",
+      "target": "Humain",
+      "image_name": "IMG_3875.JPG",
+      "camera": "Canon EOS 60D",
+      "session": "Canon EOS 60D|2025-01-11",
+      "split": "development",
+      "annotation_revision": 1,
+      "annotation_latest_completed": true,
+      "source_hash_matches": true,
+      "mask_hash_matches": true,
+      "mask_pixels": {
+        "background": 15529198,
+        "uncertain": 0,
+        "foreground": 2386706
+      },
+      "clicks_match_original_mask": true,
+      "oriented_dimensions_match": true
+    },
+    {
+      "object_id": "0140e82ae0bd487793795e9e34573f05",
+      "target": "prise d'escalade",
+      "image_name": "IMG_4330.JPG",
+      "camera": "Canon EOS 60D",
+      "session": "Canon EOS 60D|2025-02-03",
+      "split": "development",
+      "annotation_revision": 1,
+      "annotation_latest_completed": true,
+      "source_hash_matches": true,
+      "mask_hash_matches": true,
+      "mask_pixels": {
+        "background": 17662015,
+        "uncertain": 0,
+        "foreground": 253889
+      },
+      "clicks_match_original_mask": true,
+      "oriented_dimensions_match": true
+    },
+    {
+      "object_id": "263f1209191345e6bf53fe3e3c2bb839",
+      "target": "arrière plan",
+      "image_name": "IMG_5804.JPG",
+      "camera": "Canon EOS 60D",
+      "session": "Canon EOS 60D|2025-04-06",
+      "split": "development",
+      "annotation_revision": 1,
+      "annotation_latest_completed": true,
+      "source_hash_matches": true,
+      "mask_hash_matches": true,
+      "mask_pixels": {
+        "background": 11799910,
+        "uncertain": 0,
+        "foreground": 6115994
+      },
+      "clicks_match_original_mask": true,
+      "oriented_dimensions_match": true
+    },
+    {
+      "object_id": "48bd45b4140343e4870641b4d50fff6d",
+      "target": "Ciel",
+      "image_name": "IMG_5870.JPG",
+      "camera": "Canon EOS 60D",
+      "session": "Canon EOS 60D|2025-05-29",
+      "split": "development",
+      "annotation_revision": 1,
+      "annotation_latest_completed": true,
+      "source_hash_matches": true,
+      "mask_hash_matches": true,
+      "mask_pixels": {
+        "background": 8419254,
+        "uncertain": 0,
+        "foreground": 9496650
+      },
+      "clicks_match_original_mask": true,
+      "oriented_dimensions_match": true
+    },
+    {
+      "object_id": "aa7e8fc9e51d42c785f43a766ecdbf49",
+      "target": "eau",
+      "image_name": "IMG_5932.JPG",
+      "camera": "Canon EOS 60D",
+      "session": "Canon EOS 60D|2025-05-31",
+      "split": "development",
+      "annotation_revision": 1,
+      "annotation_latest_completed": true,
+      "source_hash_matches": true,
+      "mask_hash_matches": true,
+      "mask_pixels": {
+        "background": 11717753,
+        "uncertain": 0,
+        "foreground": 6198151
+      },
+      "clicks_match_original_mask": true,
+      "oriented_dimensions_match": true
+    },
+    {
+      "object_id": "3eec0b2b82a848838e563365e466e1d3",
+      "target": "arbrz",
+      "image_name": "IMG_5882.JPG",
+      "camera": "Canon EOS 60D",
+      "session": "Canon EOS 60D|2025-05-31",
+      "split": "development",
+      "annotation_revision": 1,
+      "annotation_latest_completed": true,
+      "source_hash_matches": true,
+      "mask_hash_matches": true,
+      "mask_pixels": {
+        "background": 17335962,
+        "uncertain": 0,
+        "foreground": 579942
+      },
+      "clicks_match_original_mask": true,
+      "oriented_dimensions_match": true
+    },
+    {
+      "object_id": "3b091467087a416db8577feb6ac7d3fd",
+      "target": "prise d'escalade",
+      "image_name": "IMG_6258-Enhanced-NR.jpg",
+      "camera": "Canon EOS 60D",
+      "session": "Canon EOS 60D|2025-06-09",
+      "split": "development",
+      "annotation_revision": 1,
+      "annotation_latest_completed": true,
+      "source_hash_matches": true,
+      "mask_hash_matches": true,
+      "mask_pixels": {
+        "background": 17528284,
+        "uncertain": 0,
+        "foreground": 387620
+      },
+      "clicks_match_original_mask": true,
+      "oriented_dimensions_match": true
+    }
+  ],
+  "errors": [],
+  "limits": [
+    "Seven objects from six development sessions of one camera only",
+    "No independent second annotation review",
+    "No uncertain pixels declared; polygon boundaries may be coarser than real fine details",
+    "Human vs clothing ambiguity not resolved by a single positive click",
+    "No threshold or weights adjusted; no reserved images evaluated"
+  ]
+}

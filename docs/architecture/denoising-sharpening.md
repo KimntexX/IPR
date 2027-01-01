@@ -7,6 +7,8 @@ intégré dans `dev` mais expérimental ; études incrémentales suspendues sur
 décision utilisateur. Réseaux bruit/netteté prévus pour la bêta, non implémentés.
 Netteté non déclarée validée par cette revue documentaire.
 
+Le prototype affine adaptatif de `patch_noise` (23 octobre 2026) et les études de voisinages qui l'ont suivi sont historiques : ils n'ont pas été intégrés au moteur. Leurs preuves et le rapport d'octobre sont conservés sur `patch_noise` ([rapport Bruit](../validation/analyses/analyse-bruit.md)). Le débruitage neuronal de la bêta-1 est décrit dans [restauration neuronale](restauration-neuronale.md).
+
 ## Chemins courants et portée
 
 Le panneau expose une commande globale0–100 et des forces avancées luminance/

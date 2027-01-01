@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-11-20T09:18:54.156436+00:00",
+  "roots": {
+    "C:\\Users\\victo\\Pictures": {
+      "accessible": true,
+      "file_counts": {
+        ".jpg": 2380,
+        ".tif": 58,
+        ".tiff": 1,
+        ".cr2": 1693,
+        ".dng": 55,
+        ".nef": 1,
+        ".arw": 1,
+        ".cr3": 851,
+        ".png": 183,
+        ".jpeg": 29
+      }
+    },
+    "D:\\DCIM": {
+      "accessible": false,
+      "file_counts": {}
+    },
+    "E:\\DCIM": {
+      "accessible": true,
+      "file_counts": {
+        ".cr3": 64,
+        ".dng": 1,
+        ".cr2": 174
+      }
+    }
+  },
+  "private_file_list": "C:\\Users\\victo\\Documents\\Projet\\Programmation\\IPR\\.worktrees\\patch_detection\\build-patch_detection\\transfer-preparation-20261120\\private-photo-file-list.json",
+  "private_file_list_sha256": "4af728333fde4ea60277424f742942175e5ade0d011fdfac72a805890cf74f87",
+  "errors": [],
+  "pixels_opened": false,
+  "metadata_extracted_from_images": false,
+  "distinct_scenes_not_measured": true,
+  "note": "File counts include alternate renders and bursts; no training/validation/test membership inferred"
+}

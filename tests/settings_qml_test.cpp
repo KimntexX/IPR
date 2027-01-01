@@ -7,6 +7,7 @@
 #include <QEventLoop>
 #include <QDir>
 #include <QFileInfo>
+#include <QFont>
 #include <QFile>
 #include <QGuiApplication>
 #include <QImage>
@@ -121,7 +122,7 @@ int main(int argc, char **argv)
                    body->parentItem() == section,
                    "the section header must not be inside its collapsible body"))
             return 1;
-        const bool initiallyOpen = name == QStringLiteral("lightSection") || name == QStringLiteral("rawDevelopmentSection");
+        const bool initiallyOpen = name == QStringLiteral("lightSection");
         if (!check(section->property("expanded").toBool() == initiallyOpen &&
                    body->isVisible() == initiallyOpen,
                    "RAW development and Light should start expanded"))
@@ -151,14 +152,12 @@ int main(int argc, char **argv)
                "normal settings must expose profiles and optics but no advanced calibration controls")) return 1;
     auto *optics = root->findChild<QObject *>("opticsSection");
     auto *rawSection = root->findChild<QObject *>("rawDevelopmentSection");
-    int automaticWhiteBalanceControls = 0;
-    for (QObject *child : root->findChildren<QObject *>())
-        if (child->property("checked").isValid() &&
-            child->property("text").toString() == QStringLiteral("Balance des blancs automatique"))
-            ++automaticWhiteBalanceControls;
-    if (!check(automaticWhiteBalanceControls == 1 &&
-               rawSection->findChild<QObject *>("rawAutomaticWhiteBalanceToggle"),
-               "automatic white balance must exist once, exclusively under RAW development")) return 1;
+    // The automatic white balance is a one-shot button beside the temperature, not a decoding mode.
+    auto *autoWhiteBalance = root->findChild<QObject *>("autoWhiteBalanceButton");
+    if (!check(autoWhiteBalance && !rawSection->findChild<QObject *>("autoWhiteBalanceButton") &&
+               !root->findChild<QObject *>("rawAutomaticWhiteBalanceToggle") &&
+               !autoWhiteBalance->property("enabled").toBool(),
+               "the automatic white balance is one Auto button, disabled without a RAW")) return 1;
     auto *opticsItem = qobject_cast<QQuickItem *>(optics);
     auto *exportItem = root->findChild<QQuickItem *>("exportSection");
     const auto sections = opticsItem->parentItem()->childItems();
@@ -172,8 +171,7 @@ int main(int argc, char **argv)
     // state afterwards (here the engine refuses: no RAW is open).
     const std::pair<const char *, const char *> toggles[] = {
         {"lensCorrectionToggle", "lensCorrectionEnabled"},
-        {"chromaticAberrationToggle", "chromaticAberrationEnabled"},
-        {"rawAutomaticWhiteBalanceToggle", "automaticWhiteBalance"}};
+        {"chromaticAberrationToggle", "chromaticAberrationEnabled"}};
     for (const auto &[name, state] : toggles) {
         QObject *toggle = root->findChild<QObject *>(QString::fromLatin1(name));
         if (!check(toggle, "RAW development checkbox exists")) return 1;
@@ -458,7 +456,6 @@ int main(int argc, char **argv)
     const QString targetProfile = editor.selectedCameraProfile();
     const bool targetCalibration = editor.rawNormalizationEnabled();
     const bool targetOptics = editor.lensCorrectionEnabled();
-    const bool targetWhiteBalance = editor.automaticWhiteBalance();
     editor.pasteAdjustments();
     for (int attempt = 0; attempt < 100 && editor.busy(); ++attempt) settleLayout();
     if (!check(editor.pointColors().size() == 1 &&
@@ -474,8 +471,7 @@ int main(int argc, char **argv)
                editor.imageRating() == 2 && editor.imageColorLabel() == "blue" && editor.imageFlagged() &&
                editor.selectedCameraProfile() == targetProfile &&
                editor.rawNormalizationEnabled() == targetCalibration &&
-               editor.lensCorrectionEnabled() == targetOptics &&
-               editor.automaticWhiteBalance() == targetWhiteBalance,
+               editor.lensCorrectionEnabled() == targetOptics,
                "paste must restore the snapshot and UI while preserving target metadata and development")) return 1;
     editor.saveCurrentAdjustments();
     const auto saved = Sidecar::read(second);
@@ -528,17 +524,23 @@ int main(int argc, char **argv)
                "native destination acceptance must show accurate review without writing a file")) return 1;
     settleLayout();
     auto *confirmButton = review->findChild<QQuickItem *>("confirmExportButton");
-    auto *cancelButton = review->findChild<QQuickItem *>("cancelConfirmationButton");
+    auto *cancelButton = review->findChild<QQuickItem *>("cancelExportButton");
     if (!check(confirmButton && cancelButton &&
                std::abs(confirmButton->y() - cancelButton->y()) < 0.5 &&
                confirmButton->height() == cancelButton->height() &&
                confirmButton->height() >= 36,
                "confirmation buttons must share alignment and comfortable height")) return 1;
-    for (QObject *child : review->findChildren<QObject *>()) {
-        if (child->property("wrapMode").toInt() > 0 && child->property("lineHeight").isValid() &&
-            !check(child->property("lineHeight").toDouble() == 1.5,
-                   "wrapped confirmation text must use 1.5 line spacing")) return 1;
+    auto *reviewBody = review->property("contentItem").value<QObject *>();
+    if (!check(reviewBody, "the confirmation body is present")) return 1;
+    bool foundWrappedText = false;
+    for (QObject *child : reviewBody->findChildren<QObject *>()) {
+        if (child->property("wrapMode").toInt() > 0 && child->property("lineHeight").isValid()) {
+            foundWrappedText = true;
+            if (!check(child->property("lineHeight").toDouble() == 1.5,
+                       "wrapped confirmation text must use 1.5 line spacing")) return 1;
+        }
     }
+    if (!check(foundWrappedText, "the confirmation body contains wrapped text")) return 1;
     QMetaObject::invokeMethod(review, "confirm");
     if (!completed) exportLoop.exec();
     QObject::disconnect(exportConnection);
@@ -750,6 +752,60 @@ int main(int argc, char **argv)
     QMetaObject::invokeMethod(parameterMenu->findChild<QObject *>("contextResetParameter"), "triggered");
     if (!check(gesture->property("value").toDouble() == 0, "parameter context reset must use its declared reference")) return 1;
     QMetaObject::invokeMethod(parameterMenu, "close");
+
+    // A long press on the label holds the adjustment off until the release, without changing it.
+    QQuickWindow holdWindow;
+    holdWindow.resize(280, 100);
+    QQmlComponent holdComponent(&engine);
+    holdComponent.setData(
+        "import QtQuick\n"
+        "Item {\n"
+        "    property var editor\n"
+        "    AdjustmentControl { minimumValue: -100; maximumValue: 100; value: 30;\n"
+        "                        adjustmentEnabled: true; adjustmentKeys: [\"contrast\"] }\n"
+        "}\n",
+        QUrl::fromLocalFile(QStringLiteral(IPR_QML_DIRECTORY "/AdjustmentHoldTest.qml")));
+    QScopedPointer<QObject> holdRoot(holdComponent.createWithInitialProperties(
+        {{QStringLiteral("editor"), QVariant::fromValue(&editor)}}));
+    if (!holdRoot) { std::cerr << holdComponent.errorString().toStdString(); return 1; }
+    auto *holdItem = qobject_cast<QQuickItem *>(holdRoot.data());
+    holdItem->setParentItem(holdWindow.contentItem());
+    holdItem->setWidth(240); holdItem->setHeight(60);
+    auto *held = holdItem->childItems().value(0);
+    if (!check(held, "the held control exists")) return 1;
+    held->setX(10); held->setY(10); held->setWidth(240);
+    holdWindow.show();
+    settleLayout();
+    auto *heldLabel = held->findChild<QQuickItem *>("adjustmentLabel");
+    if (!check(heldLabel, "the control's label exists")) return 1;
+    const QPointF labelPoint = heldLabel->mapToItem(nullptr, QPointF(4, heldLabel->height() / 2));
+    unsigned long holdTime = 100000;
+    const auto pressLabel = [&](QEvent::Type type, unsigned long after) {
+        holdTime += after;
+        QMouseEvent event(type, labelPoint, QPointF(holdWindow.mapToGlobal(labelPoint.toPoint())), Qt::LeftButton,
+                          type == QEvent::MouseButtonRelease ? Qt::NoButton : Qt::LeftButton, Qt::NoModifier);
+        event.setTimestamp(holdTime);
+        QCoreApplication::sendEvent(&holdWindow, &event);
+        QCoreApplication::processEvents();
+    };
+    pressLabel(QEvent::MouseButtonPress, 0);
+    settleLayout();
+    pressLabel(QEvent::MouseButtonRelease, 50);
+    if (!check(!held->property("suspended").toBool() && held->property("value").toDouble() == 30,
+               "a short press on the label holds nothing off")) return 1;
+    pressLabel(QEvent::MouseButtonPress, 2000);
+    for (int attempt = 0; attempt < 40 && !held->property("suspended").toBool(); ++attempt) settleLayout();
+    if (!check(held->property("suspended").toBool() && heldLabel->property("font").value<QFont>().strikeOut(),
+               "a long press on the label holds the adjustment off, and says so")) return 1;
+    pressLabel(QEvent::MouseButtonRelease, 900);
+    if (!check(!held->property("suspended").toBool() && held->property("value").toDouble() == 30,
+               "the release brings the adjustment back unchanged")) return 1;
+    held->setProperty("adjustmentKeys", QVariantList{});
+    pressLabel(QEvent::MouseButtonPress, 2000);
+    for (int attempt = 0; attempt < 15; ++attempt) settleLayout();
+    const bool heldWithoutKeys = held->property("suspended").toBool();
+    pressLabel(QEvent::MouseButtonRelease, 900);
+    if (!check(!heldWithoutKeys, "a control without adjustment keys has no long press")) return 1;
 
     QQmlComponent statusComponent(&engine,
         QUrl::fromLocalFile(QStringLiteral(IPR_QML_DIRECTORY "/ProcessingStatus.qml")));

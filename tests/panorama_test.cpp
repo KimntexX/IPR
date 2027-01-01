@@ -1,5 +1,6 @@
 // The panorama engine on synthetic series whose geometry is known: frames rendered from one
 // viewpoint on a textured world, so that what the engine finds can be compared to the truth.
+#include "patience.h"
 #include "PanoramaBlend.h"
 #include "PanoramaFeatures.h"
 #include "PanoramaFill.h"
@@ -9,6 +10,7 @@
 #include "Pixels.h"
 #include "Resize.h"
 #include "Warp.h"
+#include "full_disk_fixture.h"
 #include "image_testing.h"
 
 #include <QCoreApplication>
@@ -662,7 +664,7 @@ void framesThatNearlyCoincideStayCheap()
     const PanoramaJob::Result result = PanoramaJob::run(request);
     check(result.success && result.usedFrames == 6, "frames that nearly coincide still join");
     std::cout << "nearly coinciding frames: " << watch.elapsed() << " ms\n";
-    check(watch.elapsed() < 30000, "and stay cheap");
+    check(watch.elapsed() < 30000 * Patience, "and stay cheap");
 }
 
 void jobFailsWithItsReason()
@@ -751,6 +753,23 @@ void jobFailsWithItsReason()
         request.minimumFreeDiskBytes = quint64(1) << 60;
         result = PanoramaJob::run(request);
         check(!result.success && result.error.contains(QStringLiteral("disque")), "too little disk stops the job");
+    }
+    // The disk fills while the frames are read, then while they are warped.
+    for (const QString &failing : {QStringLiteral("1.source"), QStringLiteral("1.warped"), QStringLiteral("1.valid")}) {
+        const std::vector<ipr::Image> frames = framesOf(render(sharedWorld(), camera(-14 * degree, 0)), render(sharedWorld(), camera(14 * degree, 0)));
+        PanoramaJob::Request request = requestFor(frames);
+        request.scratchRoot = folder.path();
+        bool sabotaged = false;
+        const auto provided = request.frame;
+        request.frame = [&, provided](int index) {
+            if (!sabotaged)
+                sabotaged = fillDiskAt(folder.path(), failing);
+            return provided(index);
+        };
+        const PanoramaJob::Result result = PanoramaJob::run(request);
+        check(sabotaged && !result.success && !result.cancelled && result.cameraRgb.empty() &&
+                  result.error.contains(QStringLiteral("espace libre")), "a disk that fills stops the panorama, with the reason");
+        check(entriesIn(folder.path()) == 0, "and leaves nothing behind");
     }
     check(entriesIn(folder.path()) == 0, "a failure leaves nothing in the scratch folder");
 }

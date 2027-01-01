@@ -1,19 +1,70 @@
-% translation-source: docs/user/latex/chapters/14-preferences.tex; sha256: 3f3bf1410806eecfe6057b8598cd3c1d21193c3dbe336d576d0170b216f54920
+% translation-source: docs/user/latex/chapters/14-preferences.tex; sha256: 22f0f58c38ac630de1f7c1d0455aea90f114a78e53e9e424139a2a80f5d41c4d
 \chapter{Preferences and layout}
 \section{Open preferences}
-Use \emph{Preferences} or \touche{Ctrl + comma}. The three tabs are
-\emph{Interface}, \emph{Appearance} and \emph{Advanced · RAW}.
+In the \emph{Preferences} menu, choose \emph{Preferences…}
+or press the default shortcut, \touche{Ctrl + comma}. The tabs are
+\emph{Interface}, \emph{Appearance}, \emph{Advanced RAW}, \emph{Display},
+\emph{Lenses}, and \emph{Shortcuts}.
 Interface preferences are distinct from each photo's edits.
 
 \section{Interface}
-Show or hide Information, Histogram and Filmstrip; choose Adjustments width
-(260--360 px) and information text size(10--20 px). The same panels can be
+Show or hide Image Info, Histogram, and Filmstrip. Choose the Settings
+panel width (260--360 px) and Info text size (10--20 px). The same panels can be
 hidden from the View menu.
 
-Handles between side panels and the image view resize Information(210--300 px)
-and Adjustments. The handle above the filmstrip sets its height(100--260 px).
+Handles between the side panels and the image view resize Info (210--300 px)
+and Settings. The handle above the filmstrip sets its height (100--260 px).
 Drag, or focus a handle and use arrow keys in 10 px increments.
 Double-click restores the usual size. Dimensions are stored in the INI file.
+
+\section{Updates}
+\label{sect:mises-a-jour}
+On first launch, IPR asks whether it may look for new versions. If accepted,
+it reads at startup, at most once a day, the number of the latest version
+published on its site. Only this public file is read: nothing about the user,
+their photos or their computer is sent. The \emph{Check for updates at startup}
+box, in the \emph{Interface} tab, lets you change your mind.
+
+\emph{Help}, \emph{Check for Updates…} runs the same check on demand. When a
+newer version exists, \emph{What’s New} opens the list of changes. Installed by
+the Windows installer, IPR offers \emph{Update}: the components and updates
+tool opens and IPR closes to let it replace its files. Otherwise,
+\emph{Download} opens the download page.
+
+\section{Language and help tips}
+In the \emph{Interface} tab, choose \emph{Language}, then select French,
+English, or the system language. IPR uses English when the system has no
+supported language. The interface updates immediately. Messages and
+numbers that are already visible change language the next time they update.
+
+Help tips are on by default. Rest the pointer on a button, slider, or
+checkbox for two seconds to see what it does. Moving the pointer closes
+the tip. Histogram values and processing information may appear as soon
+as you move the pointer over them.
+
+To turn off help tips, clear \emph{Show Help Tips After 2 Seconds} in
+the \emph{Interface} tab. Camera noise qualification has a separate
+entry in the \emph{Preferences} menu (section~\ref{sect:qualifier-bruit}).
+
+\section{Display}
+The \emph{Display} tab shows the color (ICC) profile of each monitor and the one
+the preview follows. IPR converts the preview, the zoom, the comparison and the
+thumbnails for the monitor that shows its window, and again when the window moves
+to another monitor. On a wide-gamut monitor (Display P3, Adobe RGB), the saturated
+colors the monitor can show are no longer reduced to sRGB.
+
+The \emph{Convert the preview for the monitor's profile} box compares with a plain
+sRGB preview. \emph{Choose an ICC file…} uses a profile made by a calibration
+device instead of the system's; \emph{System profile} goes back to the latter.
+
+\attention{Only the display follows the monitor: exports, the histogram and the
+RGB readouts stay in sRGB. On Windows, when HDR or automatic color management is
+on, Windows converts by itself and IPR sends it sRGB. A profile describes the
+monitor but does not calibrate it.}
+
+\section{Lenses}
+The \emph{Lenses} tab chooses the source of the lens corrections and installs the
+missing databases (section~\ref{sect:source-objectifs}).
 
 \section{Appearance}
 Available palettes are Burgundy, Off-white, Matte black, Navy blue and Current
@@ -25,12 +76,22 @@ backgrounds use gradients.
 influence of colored surroundings. The interface palette does not change
 exported pixels and is not an ICC display profile.}
 
-\section{Advanced · RAW}
+\section{Advanced RAW}
 This tab exposes calibration for the open image, its manifest and profile/
 calibration reset. This last button differs from \emph{Reset adjustments},
 which restores edit references but does not automatically erase every RAW
 development choice. General reset is also available with
 \touche{Ctrl + Shift + R} and requires confirmation for the open photo.
+
+\section{Customize keyboard shortcuts}
+\label{sect:preferences-raccourcis}
+In \emph{Shortcuts}, click a command’s shortcut and press the keys you want
+to assign. Press \touche{Esc} to cancel. If the combination is in use, IPR
+shows the command it is assigned to.
+
+Use the cross button to clear the shortcut. Use the reset arrow to restore
+its default if it is available. IPR saves changes in preferences.
+Chapter~\ref{chap:raccourcis} lists the default shortcuts.
 
 \section{Persistence and adjustment state}
 Expanded sections, dimensions, colors and some interface choices are remembered.
@@ -40,4 +101,23 @@ a backup of the file.
 A bold numeric-control name and a dot on its section indicate a difference
 from its reset value. This does not yet cover all curves, checkboxes and
 recipes; it is not a comprehensive saved/unsaved indicator.
-Extended-hover explanatory tooltips remain planned for beta.
+
+\section{Help and about}
+The \emph{Help} menu offers \emph{Report a Problem…}, which opens the form of
+the IPR website in the interface language, and \emph{About IPR…}. That window
+gives the version, to quote in a report, the IPR licence (GNU AGPL, version 3
+or later) and the list of delivered components with their licences.
+\emph{Read the Licences…} shows the texts installed with the program; a
+development copy has none.
+
+\emph{Open the Log Folder} shows the file \texttt{ipr.log}, where IPR notes the
+version in use, the course of the long tasks (opening, export, stacking,
+panorama, HDR) and the details of errors. The messages that refer to the log
+point to this menu. The folder is
+\texttt{\%LOCALAPPDATA\%\textbackslash IPR\textbackslash IPR\textbackslash logs} on Windows,
+\texttt{\textasciitilde/.local/share/IPR/IPR/logs} on Linux (in the application's
+data folder for the Flatpak) and
+\texttt{\textasciitilde/Library/Application Support/IPR/IPR/logs} on macOS. The log
+stays on the computer: nothing is sent, and it holds no photo, password or
+token. At most five files of 2 MB are kept, the oldest removed. Attaching
+\texttt{ipr.log} to a report helps find the cause of a failure.

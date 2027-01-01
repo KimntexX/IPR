@@ -1,0 +1,288 @@
+{
+  "schema_version": 1,
+  "created_utc": "20261127T113744Z",
+  "metadata_sha256": "779897f5df875a533607a52b1ef8b9a694f6c8174cea8b915ace7e53ef640e78",
+  "input_crop_hashes": [
+    {
+      "capture": "6V1A9539",
+      "raw_sha256": "8f97ae28841779db992572f31e4de7482c9bd123eaa4bee79967a6be74d631bf",
+      "linear_rgb_sha256": "3e568d883f9e6b8c8599119049ff55553e776faff936ba306af740d7f118f899",
+      "rect": [
+        2440,
+        1868,
+        600,
+        545
+      ]
+    },
+    {
+      "capture": "6V1A9540",
+      "raw_sha256": "8a1e3307be9b807d2bb5cd5d02fc49d4485a7040aa4e948d6f01051cf96cbadf",
+      "linear_rgb_sha256": "745198105b726621e6b0c144cdb8ca11122b1d977cceaf2c33d5b0c15fd7bf58",
+      "rect": [
+        2638,
+        2290,
+        663,
+        610
+      ]
+    }
+  ],
+  "source_color_space": "Rec.2020 linear D65",
+  "working_grid": "lens and chromatic-aberration corrections off",
+  "planche_sha256": "c8bf11f183feb2526a3c512d0351facbc73ab6426ff7a37886d588532ebe19c7",
+  "highpass": "log-luminance, 3x3 minus 15x15 means, normalized correlation",
+  "search_radius_px": 15,
+  "dark_points": [
+    {
+      "xy": [
+        79,
+        352
+      ],
+      "correlation": 0.21977083840489023,
+      "native_shift_xy": [
+        7,
+        -6
+      ],
+      "luma_9539_median": 0.00033761837403289974,
+      "luma_9540_median": 0.06471218913793564
+    },
+    {
+      "xy": [
+        79,
+        390
+      ],
+      "correlation": 0.2797511016222041,
+      "native_shift_xy": [
+        3,
+        13
+      ],
+      "luma_9539_median": 0.000282427528873086,
+      "luma_9540_median": 0.06838563829660416
+    },
+    {
+      "xy": [
+        79,
+        430
+      ],
+      "correlation": 0.29652714555898113,
+      "native_shift_xy": [
+        -1,
+        -10
+      ],
+      "luma_9539_median": 0.0003007372433785349,
+      "luma_9540_median": 0.06746824085712433
+    },
+    {
+      "xy": [
+        79,
+        460
+      ],
+      "correlation": 0.23653998304441048,
+      "native_shift_xy": [
+        -4,
+        3
+      ],
+      "luma_9539_median": 0.00037206007982604206,
+      "luma_9540_median": 0.06253871321678162
+    },
+    {
+      "xy": [
+        110,
+        352
+      ],
+      "correlation": 0.19352741743942226,
+      "native_shift_xy": [
+        -5,
+        -3
+      ],
+      "luma_9539_median": 0.00029626136529259384,
+      "luma_9540_median": 0.0647142231464386
+    },
+    {
+      "xy": [
+        110,
+        390
+      ],
+      "correlation": 0.24216833107018834,
+      "native_shift_xy": [
+        -15,
+        -3
+      ],
+      "luma_9539_median": 0.00033621754846535623,
+      "luma_9540_median": 0.06829828023910522
+    },
+    {
+      "xy": [
+        110,
+        430
+      ],
+      "correlation": 0.242392547114408,
+      "native_shift_xy": [
+        -4,
+        2
+      ],
+      "luma_9539_median": 0.00045214995043352246,
+      "luma_9540_median": 0.06837151944637299
+    },
+    {
+      "xy": [
+        110,
+        460
+      ],
+      "correlation": 0.26363055556079856,
+      "native_shift_xy": [
+        1,
+        15
+      ],
+      "luma_9539_median": 0.0006261476082727313,
+      "luma_9540_median": 0.06607009470462799
+    },
+    {
+      "xy": [
+        140,
+        352
+      ],
+      "correlation": 0.24828096424961654,
+      "native_shift_xy": [
+        -14,
+        -13
+      ],
+      "luma_9539_median": 0.0002912873460445553,
+      "luma_9540_median": 0.062447451055049896
+    },
+    {
+      "xy": [
+        140,
+        390
+      ],
+      "correlation": 0.21625392771107743,
+      "native_shift_xy": [
+        -3,
+        7
+      ],
+      "luma_9539_median": 0.00036791193997487426,
+      "luma_9540_median": 0.06723829358816147
+    },
+    {
+      "xy": [
+        140,
+        430
+      ],
+      "correlation": 0.26750237712054376,
+      "native_shift_xy": [
+        5,
+        -3
+      ],
+      "luma_9539_median": 0.0006825921009294689,
+      "luma_9540_median": 0.06627951562404633
+    },
+    {
+      "xy": [
+        140,
+        460
+      ],
+      "correlation": 0.22891439208900308,
+      "native_shift_xy": [
+        -4,
+        10
+      ],
+      "luma_9539_median": 0.0007328623323701322,
+      "luma_9540_median": 0.06614243239164352
+    },
+    {
+      "xy": [
+        169,
+        352
+      ],
+      "correlation": 0.2097422543494008,
+      "native_shift_xy": [
+        7,
+        -11
+      ],
+      "luma_9539_median": 0.0002937352692242712,
+      "luma_9540_median": 0.06349354982376099
+    },
+    {
+      "xy": [
+        169,
+        390
+      ],
+      "correlation": 0.27013769297643714,
+      "native_shift_xy": [
+        15,
+        0
+      ],
+      "luma_9539_median": 0.0005827405257150531,
+      "luma_9540_median": 0.06775546818971634
+    },
+    {
+      "xy": [
+        169,
+        430
+      ],
+      "correlation": 0.20316975543811147,
+      "native_shift_xy": [
+        -9,
+        6
+      ],
+      "luma_9539_median": 0.0008920538821257651,
+      "luma_9540_median": 0.06860179454088211
+    },
+    {
+      "xy": [
+        169,
+        460
+      ],
+      "correlation": 0.21564950247001374,
+      "native_shift_xy": [
+        14,
+        -2
+      ],
+      "luma_9539_median": 0.0013097794726490974,
+      "luma_9540_median": 0.06893549859523773
+    }
+  ],
+  "visible_wall_controls": [
+    {
+      "xy": [
+        337,
+        505
+      ],
+      "correlation": 0.21235993390064722,
+      "native_shift_xy": [
+        -13,
+        -7
+      ],
+      "luma_9539_median": 0.005894069094210863,
+      "luma_9540_median": 0.009452356025576591
+    },
+    {
+      "xy": [
+        298,
+        485
+      ],
+      "correlation": 0.2605270316742928,
+      "native_shift_xy": [
+        -1,
+        10
+      ],
+      "luma_9539_median": 0.0048991781659424305,
+      "luma_9540_median": 0.06462283432483673
+    },
+    {
+      "xy": [
+        235,
+        452
+      ],
+      "correlation": 0.2574927364782258,
+      "native_shift_xy": [
+        -15,
+        2
+      ],
+      "luma_9539_median": 0.0034304081927984953,
+      "luma_9540_median": 0.06673774868249893
+    }
+  ],
+  "reference_unchanged": true,
+  "candidate_evaluation": false,
+  "reserved_test_opened": false
+}

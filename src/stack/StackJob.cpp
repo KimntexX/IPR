@@ -3,10 +3,10 @@
 #include "FrameSpool.h"
 
 #include "Resize.h"
-#include "Warp.h"
 #include "Pixels.h"
-#include "Parallel.h"
 
+#include <QCoreApplication>
+#include <QDebug>
 #include <QDir>
 #include <QStorageInfo>
 #include <QTemporaryDir>
@@ -19,7 +19,6 @@ namespace StackJob {
 namespace {
 
 constexpr int proxyDivisor = 16;          // of the reference's side, to compare the levels of a frame
-constexpr int interpolationMargin = 4;    // half the support of the resampling kernel, pixels
 constexpr float darkestForGain = 0.005f;  // of white: below it, the noise decides the ratio
 constexpr float brightestForGain = 0.9f;  // of white: above it, clipping does
 constexpr double largestGainGap = 0.25;   // a frame further from the reference is another exposure
@@ -87,53 +86,6 @@ bool levelGains(const ipr::Image &referenceProxy, const ipr::Image &frameProxy, 
     return true;
 }
 
-// The source coordinates of each reference pixel: the local field, then the transform.
-void sourceMaps(const ipr::Matrix33d &referenceToFrame, const ipr::Image &displacements, ipr::Image &mapX, ipr::Image &mapY)
-{
-    mapX = ipr::Image::create(displacements.size(), ipr::Depth::F32, 1);
-    mapY = ipr::Image::create(displacements.size(), ipr::Depth::F32, 1);
-    ipr::parallelRows(displacements.height(), [&](int first, int last) {
-        for (int y = first; y < last; ++y) {
-            const ipr::Vec2f *field = displacements.row<ipr::Vec2f>(y);
-            float *outX = mapX.mutableRow<float>(y), *outY = mapY.mutableRow<float>(y);
-            for (int x = 0; x < displacements.width(); ++x) {
-                const double px = x + double(field[x][0]), py = y + double(field[x][1]);
-                const double w = referenceToFrame(2, 0) * px + referenceToFrame(2, 1) * py + referenceToFrame(2, 2);
-                outX[x] = float((referenceToFrame(0, 0) * px + referenceToFrame(0, 1) * py + referenceToFrame(0, 2)) / w);
-                outY[x] = float((referenceToFrame(1, 0) * px + referenceToFrame(1, 1) * py + referenceToFrame(1, 2)) / w);
-            }
-        }
-    });
-}
-
-// Where the frame's pixels, with the kernel's whole support, fall inside it. The preimage
-// of a rectangle under a transform is convex: one span per row. A local field moves pixels
-// by at most its longest displacement, which the margin covers.
-void narrowSpans(const ipr::Matrix33d &referenceToFrame, const ipr::Size &size, double fieldReach, std::vector<ipr::Vec2i> &spans)
-{
-    const double margin = interpolationMargin + std::ceil(fieldReach);
-    const double right = size.width - 1 - margin, bottom = size.height - 1 - margin;
-    ipr::parallelRows(size.height, [&](int from, int to) {
-        for (int y = from; y < to; ++y) {
-            int first = size.width, last = -1;
-            for (int x = 0; x < size.width; ++x) {
-                const double w = referenceToFrame(2, 0) * x + referenceToFrame(2, 1) * y + referenceToFrame(2, 2);
-                if (w <= 0.0)
-                    continue;
-                const double u = (referenceToFrame(0, 0) * x + referenceToFrame(0, 1) * y + referenceToFrame(0, 2)) / w;
-                const double v = (referenceToFrame(1, 0) * x + referenceToFrame(1, 1) * y + referenceToFrame(1, 2)) / w;
-                if (u >= margin && u <= right && v >= margin && v <= bottom) {
-                    first = std::min(first, x);
-                    last = x;
-                }
-            }
-            ipr::Vec2i &span = spans[size_t(y)];
-            span[0] = std::max(span[0], first);
-            span[1] = std::min(span[1], last + 1);
-        }
-    });
-}
-
 } // namespace
 
 ipr::Recti largestRectangle(const std::vector<ipr::Vec2i> &spans)
@@ -173,17 +125,17 @@ Result run(const Request &request)
     const auto stopped = [&] {
         if (request.cancelled && request.cancelled()) {
             result.cancelled = true;
-            result.error = QStringLiteral("Annulé.");
+            result.error = QCoreApplication::translate("StackJob", "Annulé.");
             return true;
         }
         return false;
     };
     if (request.frameCount < 2 || !request.frame) {
-        result.error = QStringLiteral("Il faut au moins deux images pour un empilement.");
+        result.error = QCoreApplication::translate("StackJob", "Il faut au moins deux images pour un empilement.");
         return result;
     }
     if (request.referenceIndex < 0 || request.referenceIndex >= request.frameCount) {
-        result.error = QStringLiteral("L'image de référence n'appartient pas à la série.");
+        result.error = QCoreApplication::translate("StackJob", "L'image de référence n'appartient pas à la série.");
         return result;
     }
     if (stopped())
@@ -199,7 +151,7 @@ Result run(const Request &request)
     Frame reference = request.frame(request.referenceIndex);
     if (reference.cameraRgb.empty() || !(reference.cameraRgb.depth() == ipr::Depth::F32 && reference.cameraRgb.channels() == 3)) {
         result.error = reference.error.isEmpty()
-            ? QStringLiteral("L'image de référence n'a pas pu être décodée.") : reference.error;
+            ? QCoreApplication::translate("StackJob", "L'image de référence n'a pas pu être décodée.") : reference.error;
         return result;
     }
     const ipr::Size size = reference.cameraRgb.size();
@@ -209,14 +161,14 @@ Result run(const Request &request)
     const QStorageInfo storage(root);
     const quint64 needed = scratchBytesNeeded(request.frameCount, size);
     if (!storage.isValid() || quint64(std::max<qint64>(0, storage.bytesAvailable())) < needed + request.minimumFreeDiskBytes) {
-        result.error = QStringLiteral("Espace disque insuffisant dans %1 : %2 Go nécessaires pour le tampon.")
+        result.error = QCoreApplication::translate("StackJob", "Espace disque insuffisant dans %1 : %2 Go nécessaires pour le tampon.")
             .arg(root).arg(double(needed + request.minimumFreeDiskBytes) / 1e9, 0, 'f', 1);
         return result;
     }
     // Declared before the spool: the files close before their folder goes.
     QTemporaryDir scratch(QDir(root).filePath(QStringLiteral("ipr-stack-XXXXXX")));
     if (!scratch.isValid()) {
-        result.error = QStringLiteral("Impossible de créer le dossier tampon dans %1.").arg(root);
+        result.error = QCoreApplication::translate("StackJob", "Impossible de créer le dossier tampon dans %1.").arg(root);
         return result;
     }
     std::vector<std::unique_ptr<FrameSpool>> spool;
@@ -246,7 +198,7 @@ Result run(const Request &request)
     referenceReport.used = request.mergeReference;
     referenceReport.alignment.valid = true;
     if (request.mergeReference && !spoolFrame(reference.cameraRgb)) {
-        result.error = QStringLiteral("Écriture impossible dans le dossier tampon (disque plein ?).");
+        result.error = QCoreApplication::translate("StackJob", "IPR ne peut pas écrire dans le dossier temporaire. Vérifiez l’espace libre.");
         return result;
     }
     if (request.correctTurbulence && request.mergeReference)
@@ -265,8 +217,9 @@ Result run(const Request &request)
         Frame frame = request.frame(index);
         if (frame.cameraRgb.empty() || !(frame.cameraRgb.depth() == ipr::Depth::F32 && frame.cameraRgb.channels() == 3) || frame.cameraRgb.size() != size) {
             report.exclusion = !frame.error.isEmpty() ? frame.error
-                : frame.cameraRgb.empty() ? QStringLiteral("Image illisible.")
-                                          : QStringLiteral("Dimensions différentes de l'image de référence.");
+                : frame.cameraRgb.empty() ? QCoreApplication::translate("StackJob", "Image illisible.")
+                                          : QCoreApplication::translate("StackJob", "Dimensions différentes de l'image de référence.");
+            qWarning().noquote() << "IPR stack | view" << index + 1 << "left out:" << report.exclusion;
             advance();
             continue;
         }
@@ -276,6 +229,7 @@ Result run(const Request &request)
             return result;
         if (!report.alignment.valid) {
             report.exclusion = report.alignment.error;
+            qWarning().noquote() << "IPR stack | view" << index + 1 << "not aligned:" << report.exclusion;
             advance();
             continue;
         }
@@ -284,47 +238,37 @@ Result run(const Request &request)
             if (subject.empty())
                 subject = subjectArea(report.alignment.inlierArea, size);
             const quint64 viewBytes = quint64(subject.area()) * quint64(3 * sizeof(float));
-            const int reach = request.turbulence.local.radius + request.turbulence.local.blockHalf + interpolationMargin;
+            const int reach = request.turbulence.local.radius + request.turbulence.local.blockHalf + StackAlignment::interpolationMargin;
             if (viewBytes * quint64(request.frameCount) <= request.memoryBudgetBytes) {
                 if (!referencePixels.empty())
                     views.push_back(subjectView(referencePixels, subject, ipr::Matrix33d::identity(), reach));
                 pendingView = subjectView(frame.cameraRgb, subject, report.alignment.referenceToFrame, reach);
                 hasPendingView = true;
             } else {
-                result.turbulence.reason = QStringLiteral("Sujet trop grand pour la seconde passe.");
+                result.turbulence.reason = QCoreApplication::translate("StackJob", "Sujet trop grand pour la seconde passe.");
             }
         }
         referencePixels = {};
-        ipr::Image registered;
-        double fieldReach = 0.0;
-        if (request.localRefinement) {
-            // Measured on a cheap resampling, so that the pixels are resampled only once.
-            const ipr::Image roughly = ipr::warpedPerspective(framePyramid[0], report.alignment.referenceToFrame, size, ipr::Resampling::Linear, ipr::Outside::LastPixel);
-            const StackAlignment::LocalField field = StackAlignment::localField(referencePyramid[0], roughly, request.local);
-            report.localBlocks = field.measured;
-            report.localLargest = field.largest;
-            fieldReach = field.largest;
-            ipr::Image mapX, mapY;
-            sourceMaps(report.alignment.referenceToFrame, field.displacements, mapX, mapY);
-            registered = ipr::remapped(frame.cameraRgb, mapX, mapY, ipr::Resampling::Lanczos4, ipr::Outside::LastPixel);
-        } else {
-            registered = ipr::warpedPerspective(frame.cameraRgb, report.alignment.referenceToFrame, size, ipr::Resampling::Lanczos4, ipr::Outside::LastPixel);
-        }
+        StackAlignment::Resampled resampled = StackAlignment::resample(
+            frame.cameraRgb, framePyramid[0], referencePyramid[0], report.alignment.referenceToFrame, request.localRefinement, request.local);
+        report.localBlocks = resampled.localBlocks;
+        report.localLargest = resampled.localLargest;
+        ipr::Image registered = std::move(resampled.pixels);
         frame.cameraRgb = {};
         if (!levelGains(referenceProxy, proxyOf(registered), report.gains)) {
-            report.exclusion = QStringLiteral("Aucune zone bien exposée à comparer à la référence.");
+            report.exclusion = QCoreApplication::translate("StackJob", "Aucune zone bien exposée à comparer à la référence.");
             advance();
             continue;
         }
         const double gap = std::max({std::abs(report.gains[0] - 1.0), std::abs(report.gains[1] - 1.0), std::abs(report.gains[2] - 1.0)});
         if (gap > largestGainGap) {
-            report.exclusion = QStringLiteral("Exposition trop différente de la référence.");
+            report.exclusion = QCoreApplication::translate("StackJob", "Exposition trop différente de la référence.");
             advance();
             continue;
         }
         registered = ipr::multiplied(registered, std::vector<double>{report.gains[0], report.gains[1], report.gains[2]});
         if (!spoolFrame(registered)) {
-            result.error = QStringLiteral("Écriture impossible dans le dossier tampon (disque plein ?).");
+            result.error = QCoreApplication::translate("StackJob", "IPR ne peut pas écrire dans le dossier temporaire. Vérifiez l’espace libre.");
             return result;
         }
         if (hasPendingView) {
@@ -332,19 +276,19 @@ Result run(const Request &request)
             views.push_back(std::move(pendingView));
             hasPendingView = false;
         }
-        narrowSpans(report.alignment.referenceToFrame, size, fieldReach, spans);
+        StackAlignment::narrowSpans(report.alignment.referenceToFrame, size, report.localLargest, spans);
         report.used = true;
         advance();
     }
 
     result.usedFrames = int(spool.size());
     if (result.usedFrames < (request.mergeReference ? 2 : 1)) {
-        result.error = QStringLiteral("Aucune autre image n'a pu être recalée sur la référence.");
+        result.error = QCoreApplication::translate("StackJob", "Aucune autre image n'a pu être recalée sur la référence.");
         return result;
     }
     result.commonArea = largestRectangle(spans);
     if (result.commonArea.empty()) {
-        result.error = QStringLiteral("Les images recalées n'ont aucune zone commune.");
+        result.error = QCoreApplication::translate("StackJob", "Les images recalées n'ont aucune zone commune.");
         return result;
     }
 
@@ -372,7 +316,7 @@ Result run(const Request &request)
         for (size_t i = 0; i < spool.size(); ++i) {
             if (!spool[i]->read(size, ipr::Depth::F32, 3, readable.y, readable.height, rows[i])) {
                 result.cameraRgb = {};
-                result.error = QStringLiteral("Lecture impossible dans le dossier tampon.");
+                result.error = QCoreApplication::translate("StackJob", "Lecture impossible dans le dossier tampon.");
                 return result;
             }
             cut[i] = rows[i].view(ipr::Recti(readable.x, 0, readable.width, readable.height));
@@ -381,7 +325,7 @@ Result run(const Request &request)
         StackMerge::Statistics statistics;
         if (!StackMerge::merge(cut, request.rejectionSigma, merged, &statistics)) {
             result.cameraRgb = {};
-            result.error = QStringLiteral("Fusion impossible.");
+            result.error = QCoreApplication::translate("StackJob", "Fusion impossible.");
             return result;
         }
         ipr::Image place = result.cameraRgb.mutableView(ipr::Recti(0, top, result.commonArea.width, height));

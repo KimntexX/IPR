@@ -21,7 +21,7 @@ def plan_scope(paths, event, branch, rules, base_available=True):
     plan.update(schema=1, event=event, branch=branch, native=native,
                 documents=any(matching(p, DOC_PATTERNS) for p in paths),
                 paths=sorted(set(paths)), base_available=base_available,
-                matrix={'os': STANDARD_OS + (['macos-15-intel'] if plan['full'] else [])})
+                matrix={'os': STANDARD_OS})
     return plan
 
 

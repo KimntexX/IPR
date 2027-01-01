@@ -4,6 +4,7 @@
 #include "ColorMixer.h"
 #include "Geometry.h"
 #include "LocalAdjustments.h"
+#include "PhotoSignature.h"
 #include "Retouch.h"
 #include "PointColor.h"
 #include "ToneCurve.h"
@@ -54,11 +55,12 @@ struct Settings
     int gradingBlending = 50;   // Lightroom's defaults (sidecar v7)
     int gradingBalance = 0;
     PointColor::Parameters pointColor;   // picked colours, in picking order (sidecar v9)
-    bool automaticWhiteBalance = false;
     ToneCurve::Curves toneCurves;
     Geometry::Settings geometry;
     LocalAdjustments::Masks localMasks;
     Retouch::Operations retouches;
+    // Written on JPEG, PNG and TIFF exports, never on the rendered pixels (sidecar v18).
+    PhotoSignature::Mark signature;
 };
 
 struct RawDevelopment

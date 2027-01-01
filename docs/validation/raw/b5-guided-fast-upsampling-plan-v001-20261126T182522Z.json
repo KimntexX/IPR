@@ -1,0 +1,52 @@
+{
+    "schema_version":  1,
+    "created_utc":  "20261126T182522Z",
+    "hashes":  {
+                   "tests/study_guided_fast_upsampling.py":  "22360957c75d572f3dc5c82be939c6802ae8adaed5e1df66abb689844a63d0b0",
+                   "docs/validation/raw/b5-guided-sam-weak-native-plan-v001-20261126T132332Z.json":  "39df16494beaefab2d9b1ad900844d73abf870e530d9a1bfb670dc2ad4e20048",
+                   "docs/validation/raw/b5-guided-sam-weak-native-result-v001-20261126T132332Z.json":  "1ce0b24470ac7b07f39a65e75bc3c776fd4c6b1b7fb5594d7218543f29666085",
+                   "docs/validation/raw/b5-guided-cutout-confirmation-plan-v001-20261124T124510Z.json":  "205648eb9d798760c40f5e883f0bcae76814283d566c3e53d30407948819aacf",
+                   "docs/validation/raw/b5-guided-cutout-user-gestures-result-v001-20261122T153915Z.json":  "ca278701e982b8a0dfc613490fb35c0dba68d977ad017ca6d82eb3cc7e2ca5fb",
+                   "build-patch_detection/native-refine-cmake/9539-diagnostic-rgb8.bin":  "c7e1548fde537595566e83c3ddb3e5e6f3c8e329fee57ba88ff795c9ae7edbb7",
+                   "build-patch_detection/native-refine-cmake/9539-diagnostic-guide.bin":  "edd77b7bf95f42d682cdb09bead8b9f07fe04535408776524a30ee3aee989d9d",
+                   "build-patch_detection/native-refine-cmake/9539-arm-reference-draft.png":  "575bbed66705fb099ae66c1117fe52e8d66da7c64c70210858bf9ab8adbd6e74",
+                   "build-patch_detection/models/sam2.1_hiera_large.pt":  "2647878d5dfa5098f2f8649825738a9345572bae2d4350a2468587ece47dd318",
+                   "tests/study_guided_cutout_classical.py":  "99913d9b4fa6fcf180647c3e47725a8e66d948d7f471c3ede8373514852671c2",
+                   "tests/study_guided_sam_multi_proposal.py":  "45883e6a0ab09e8e374990530aa726d203ed51bd7ed63f3843ccdd5759c1ed4b",
+                   "tests/study_guided_sam_mask.py":  "db2b15f0f57acbf3768149e0a8005cb8ee5607ba5ecc2966792152a98bc0a106",
+                   "tests/study_guided_sam_details.py":  "078c6ab4ce9a07c050a7b2545a24504bb34da8c1cbff2db1047c8cb4353c2f52",
+                   "tests/study_guided_occlusion_brackets.py":  "0483135a5b90dfd3d0935e48471500c26b337ebe37bce34833e63dfaeb4e3644"
+               },
+    "confirmation":  "docs/validation/raw/b5-guided-cutout-confirmation-plan-v001-20261124T124510Z.json",
+    "historical":  "docs/validation/raw/b5-guided-cutout-user-gestures-result-v001-20261122T153915Z.json",
+    "diagnostic":  {
+                       "crop":  [
+                                    1980,
+                                    1540,
+                                    4200,
+                                    3070
+                                ],
+                       "view":  [
+                                    2380,
+                                    1820,
+                                    3986,
+                                    2800
+                                ],
+                       "rgb":  "build-patch_detection/native-refine-cmake/9539-diagnostic-rgb8.bin",
+                       "guide":  "build-patch_detection/native-refine-cmake/9539-diagnostic-guide.bin",
+                       "ipr":  "build-patch_detection/native-refine-cmake/9539-diagnostic-ipr.bin"
+                   },
+    "draft":  "build-patch_detection/native-refine-cmake/9539-arm-reference-draft.png",
+    "arm_focus_xyxy":  [
+                           115,
+                           105,
+                           605,
+                           533
+                       ],
+    "max_seconds":  900,
+    "sam_weights":  "build-patch_detection/models/sam2.1_hiera_large.pt",
+    "weak_result":  "docs/validation/raw/b5-guided-sam-weak-native-result-v001-20261126T132332Z.json",
+    "radius":  4,
+    "band":  24,
+    "selection":  "Two full development groups and provisional arm. Fit local affine coefficients at 512px before expansion; compare luma and RGB, optionally preserve pixels beyond 24 native px. Freeze SAM and keep lot independent reserved."
+}

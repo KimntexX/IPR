@@ -8,9 +8,11 @@
 #include "DetailProcessing.h"
 #include "Exposure.h"
 #include "Grain.h"
+#include "DisplayColor.h"
 #include "Histogram.h"
 #include "LocalContrast.h"
 #include "Filters.h"
+#include "Parallel.h"
 #include "Pixels.h"
 #include "Resize.h"
 #include "ToneCurve.h"
@@ -21,6 +23,7 @@
 #include <QIODevice>
 
 #include <algorithm>
+#include <atomic>
 #include <memory>
 #include <cmath>
 #include <vector>
@@ -385,6 +388,28 @@ PerceptualColour::Parameters perceptualParameters(const Settings &settings)
             settings.gradingLuminance, settings.gradingBlending, settings.gradingBalance};
 }
 
+ipr::Image photoPresence(const ColorPipeline::WorkingImage &source, const Geometry::Settings &geometry, double pixelScale)
+{
+    const ipr::Image &rgba = source.linearRgba;
+    if (rgba.empty())
+        return {};
+    std::atomic_bool opaque{true};
+    ipr::parallelRows(rgba.height(), [&](int first, int last) {
+        for (int y = first; y < last && opaque; ++y) {
+            const float *row = rgba.row<float>(y);
+            for (int x = 0; x < rgba.width(); ++x)
+                if (!(row[4 * x + 3] > 0.0f)) {
+                    opaque = false;
+                    break;
+                }
+        }
+    });
+    if (opaque)
+        return {};
+    return Geometry::warpCoverage(ipr::mapped(ipr::channel(rgba, 3), [](float alpha) { return alpha > 0.0f ? 1.0f : 0.0f; }),
+                                  geometry, geometryQuality(pixelScale));
+}
+
 ipr::Image tonesOutput(const ColorPipeline::WorkingImage &source, const Settings &settings, double pixelScale,
                     RenderStageCache *cache)
 {
@@ -424,7 +449,9 @@ ColorPipeline::WorkingImage workingImage(const ColorPipeline::WorkingImage &sour
         adjusted = ipr::withoutAlpha(source.linearRgba);
         if (!renderTones(source, settings, referenceTemperature, pixelScale, adjusted, local, cache)) return {};
         // On the canvas, once the tones are set; what follows treats the zone as the rest.
-        const int notDone = Retouch::apply(adjusted, settings.retouches);
+        const int notDone = !Retouch::active(settings.retouches) ? 0 : Retouch::applyOnCanvas(
+            adjusted, settings.retouches, settings.geometry, source.linearRgba.size(),
+            photoPresence(source, settings.geometry, pixelScale));
         if (retouchesNotDone)
             *retouchesNotDone = notDone;
         reached(0, adjusted);
@@ -765,7 +792,8 @@ ColorPipeline::WorkingImage workingRegion(const ColorPipeline::WorkingImage &sou
 
 Preview preview(const ColorPipeline::WorkingImage &source, const Settings &settings, bool includeOriginal,
                 double pixelScale, RenderStageCache *cache, int overlayPoint, int overlayMask, bool wholeCanvas,
-                int overlayRetouch, const ColorPipeline::WorkingImage *originalSource)
+                int overlayRetouch, const ColorPipeline::WorkingImage *originalSource,
+                const DisplayColor::Profile *display)
 {
     Preview result;
     if (includeOriginal) {
@@ -778,8 +806,7 @@ Preview preview(const ColorPipeline::WorkingImage &source, const Settings &setti
         framed.linearRgba = Geometry::warpRgba(std::move(framed.linearRgba), settings.geometry, geometryQuality(pixelScale));
         if (!wholeCanvas)
             framed = cropped(std::move(framed), settings.geometry);
-        result.originalPreview = ColorPipeline::toSrgb(
-            framed, ColorPipeline::OutputFormat::Preview8Bit, &error);
+        result.originalPreview = ColorPipeline::toDisplay(framed, display, &error);
         result.originalGeometry = settings.geometry;
         result.originalWholeCanvas = wholeCanvas;
         if (result.originalPreview.isNull())
@@ -809,7 +836,8 @@ Preview preview(const ColorPipeline::WorkingImage &source, const Settings &setti
     }
 
     if (overlayRetouch >= 0 && overlayRetouch < int(settings.retouches.size())) {
-        const ipr::Image weights = Retouch::coverage(settings.retouches[size_t(overlayRetouch)], rendered.linearRgba.size());
+        const ipr::Image weights = Retouch::canvasCoverage(settings.retouches[size_t(overlayRetouch)], settings.geometry,
+                                                         source.linearRgba.size());
         rendered.linearRgba = rendered.linearRgba.clone();
         ColorAdjustments::showWeights(rendered.linearRgba, weights);
     }
@@ -817,13 +845,17 @@ Preview preview(const ColorPipeline::WorkingImage &source, const Settings &setti
     QString error;
     if (!wholeCanvas)
         rendered = cropped(std::move(rendered), settings.geometry);
-    result.preview = ColorPipeline::toSrgb(rendered, ColorPipeline::OutputFormat::Preview8Bit, &error);
+    result.preview = ColorPipeline::toDisplay(rendered, display, &error);
     if (result.preview.isNull()) {
         qWarning() << "Échec du rendu de l'aperçu :" << error;
         return result;
     }
 
-    result.histogram = Histogram::compute(result.preview);
+    // The histogram reads sRGB, whatever monitor the preview is for.
+    result.histogram = Histogram::compute(
+        display && !display->isSrgb()
+            ? ColorPipeline::toSrgb(rendered, ColorPipeline::OutputFormat::Preview8Bit, &error)
+            : result.preview);
     return result;
 }
 
