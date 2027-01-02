@@ -37,6 +37,10 @@ public:
     QQuickImageResponse *requestImageResponse(const QString &id,
                                               const QSize &requestedSize) override;
     int maxThreadCount() const { return m_pool.maxThreadCount(); }
+    // Responses QML has not destroyed yet, all providers together. QML deletes a
+    // response after it finishes, on its image reader thread: an engine destroyed
+    // before then leaves it undeleted, so a test waits for none before ending.
+    static int liveResponses();
 
 private:
     class Response;

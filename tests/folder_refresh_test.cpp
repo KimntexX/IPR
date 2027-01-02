@@ -105,6 +105,11 @@ int main(int argc, char **argv)
     if (!check(waitFor([&] { return names(model) == QStringList({"d.png"}); }) &&
                editor.statusMessage().contains(QStringLiteral("a.png")),
                "the status names the open image removed from the folder")) return 1;
+    // A save after the removal (a pending debounce, or a manual one) keeps saying why.
+    editor.saveCurrentAdjustments();
+    if (!check(editor.statusMessage().contains(QStringLiteral("a.png")) &&
+               !editor.statusMessage().contains(QStringLiteral("permissions")),
+               "saving the removed image names it, not the folder permissions")) return 1;
     if (!check(resets == 0, "updates never reset the whole list")) return 1;
 
     std::cout << "folder refresh: ok\n";

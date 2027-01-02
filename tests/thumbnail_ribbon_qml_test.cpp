@@ -129,5 +129,11 @@ int main(int argc, char **argv)
         if (!check(waitFor(shown), "the thumbnails show back at the start"))
             return 1;
     }
+    // Without its delegates, every request still finishes and QML deletes its
+    // response, before the engine and its image reader thread go.
+    root.reset();
+    if (!check(waitFor([] { return ThumbnailProvider::liveResponses() == 0; }),
+               "QML deletes every thumbnail response before the engine is destroyed"))
+        return 1;
     return 0;
 }
