@@ -1,6 +1,7 @@
 #include "imageeditor.h"
 #include "controlled_memory.h"
 #include "imageprovider.h"
+#include "patience.h"
 #include "Sidecar.h"
 #include <QCoreApplication>
 #include <QDir>
@@ -139,7 +140,8 @@ int main(int argc, char **argv)
     if (!check(!QFile::exists(exported) || !QImage(exported).isNull(),
                "closing during an export leaves no partial file")) return 1;
 
-    if (!check(timer.elapsed() < 8000, "closing during a task is bounded")) return 1;
+    // Under the sanitizers every task runs several times slower: the bound says closing ends.
+    if (!check(timer.elapsed() < 8000 * Patience, "closing during a task is bounded")) return 1;
     if (!check(bytesOf(photo) == original, "the photo itself is never written")) return 1;
     std::cout << "editor lifecycle: ok\n";
     return 0;
