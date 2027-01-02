@@ -194,11 +194,9 @@ AppMenu {
         enabled: root.currentPhoto && root.actions.resetAction.enabled
     }
     ActionMenuItem {
-        text: root.currentPhoto
-              ? qsTr("Dupliquer : raccordement moteur requis")
-              : qsTr("Ouvrir cette image pour agir sur ses retouches")
+        text: qsTr("Ouvrir cette image pour agir sur ses retouches")
         enabled: false
-        visible: !root.currentPhoto || !root.actions.duplicationAvailable
+        visible: !root.currentPhoto
         font.pixelSize: 10
     }
 }

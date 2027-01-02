@@ -146,7 +146,7 @@ pression.
 | IHM-CONN-005 | En attente moteur | Rôles légers des vignettes : classement et présence de retouches |
 | IHM-CONN-006 | En attente moteur | Descripteur d'export et résultat typé avec destination réellement publiée |
 | IHM-CONN-007 | Raccordé et validé sur Windows | Compléter la qualification des permissions et des plateformes cibles |
-| IHM-CONN-008 | En attente moteur | Duplication physique source et réglages ; `Ctrl+D` désactivé |
+| IHM-CONN-008 | Raccordé, tests réussis (2 janvier 2027, [#100](https://github.com/KimntexX/IPR/issues/100)) | Duplication physique source et réglages (`Ctrl+D`, clic droit) ; validation de l’utilisateur à faire |
 | IHM-CONN-009 | Raccordé, tests portables réussis | Qualification réelle des alias `/var` et `/private/var` sur macOS |
 | IHM-CONN-010 | Raccordé, tests réussis (23 octobre 2026) | Revue visuelle des pistes du mélangeur : `ImageEditor::colorMixerTrackColor(bande, composante, valeur)` renvoie la couleur atteinte par le modèle Lightroom (`ColorMixer::trackColour`), échantillonnée à −100, −50, 0, +50, +100 |
 | IHM-CONN-011 | Raccordé (28 octobre 2026, `patch_point_color`) | Couleur du point (`PointColorModule`). Moteur `PointColor` calé sur des exports Lightroom dans le TSV du ProPhoto linéaire ([analyse](../validation/analyses/analyse-couleur-point.md)) ; points portés par la recette, le `.ipr` (version 9), la clé de l'étape perceptuelle du cache d'aperçu et le serveur de rendu. Commandes `ImageEditor` : `pointColors`, `addPointColorAt(x, y)` (couleur vue par l'étape, lue sur la sortie des tons gardée par le cache, `RenderStageCache::peek`), `setPointColorValue`, `removePointColor`. Pipette : mode `picking` de `ImageViewport` (clic placé en [0, 1] de l'image, Échap annule), relié par `Main` à `Setting.pointColorPicking`. Visualisation des plages : `pointColorOverlay` (point sélectionné), aperçu seulement, couleur selon le poids du point (`PerceptualColour::pointWeights`), gris ailleurs (`ColorAdjustments::showWeights`) ; jamais enregistrée ni exportée |
@@ -187,8 +187,9 @@ copier, `Ctrl+Maj+V` pour coller. Elles attendent une image développée et prê
 hors dialogue modal ; coller exige un instantané. Afin d’éviter un doublon,
 le comparatif avant/après passe de `Ctrl+Maj+C` à `Ctrl+Maj+Y`.
 `Ctrl+S` écrit immédiatement le compagnon courant et signale succès/échec.
-La duplication physique (IHM-CONN-008) et les autres contrats non mentionnés
-restent à raccorder ; cette reprise ne les déclare pas implémentés.
+Les contrats non mentionnés restent à raccorder ; cette reprise ne les déclare
+pas implémentés. La duplication physique (IHM-CONN-008) est raccordée depuis
+le 2 janvier 2027 (#100).
 
 Le ruban accepte `Ctrl+clic` (Command+clic selon la convention Qt sur macOS) :
 ajout/retrait de la seule cible, sans chargement ni rendu. Un clic normal
@@ -441,7 +442,7 @@ récente non encore écrite, dossier en lecture seule, photo changée pendant
 une ouverture, résultat après relance. L'action est désormais active avec ce
 contrat ; les limites de qualification sont décrites dans le bilan courant.
 
-**IHM-CONN-008 — en attente moteur : duplication physique**
+**IHM-CONN-008 — raccordé le 2 janvier 2027 (#100) : duplication physique**
 
 Choix utilisateur confirmé : copie physique du fichier source et de ses
 réglages, pas copie virtuelle ni export développé. Réserver Ctrl+D et exposer
@@ -454,7 +455,16 @@ et de l’espace disque ; ne retirer que ses propres fichiers temporaires en cas
 d’échec, jamais la source. Les profils externes restent des références, pas
 des fichiers tiers recopiés implicitement. Tester RAW/raster, noms Unicode,
 concurrence sur le nom, permissions et nettoyage d’une copie partielle.
-L’action est désactivée tant que le moteur n’expose pas la commande.
+Raccordement (#100) : `ImageEditor::duplicateCurrentImage()` capture la
+recette affichée (modifications non enregistrées comprises) et confie la copie
+au module `FileDuplication`, exécuté en tâche de fond. Les octets passent par
+un fichier temporaire d’IPR (`.ipr-copy-…`, d’aucun type d’image), renommé
+sous le premier nom libre « nom (copie).ext », puis « nom (copie 2).ext » ;
+un nom pris par un fichier ou par un `.ipr` orphelin est sauté, et le
+renommage n’écrase jamais. Le compagnon est écrit ensuite ; un échec retire la
+copie. La barre d’état nomme la copie ou l’erreur ; le ruban l’ajoute par la
+surveillance du dossier, sans changer la photo ouverte ni la sélection. Tests :
+`fileDuplicationTests`.
 
 ### Livre utilisateur — paragraphes non coupés entre deux pages
 
