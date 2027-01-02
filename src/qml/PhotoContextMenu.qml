@@ -13,6 +13,9 @@ AppMenu {
     property string currentImageKey: ""
     // Where the menu opened: a thumbnail of the strip, or the open image.
     property bool onThumbnail: false
+    // The presets offered (PresetLibrary), none when the window has no library.
+    property var presets: null
+    signal presetCreateRequested()
     readonly property bool currentPhoto: editor.hasImage && targetKey === currentImageKey
     readonly property bool hasTarget: targetUrl.toString().length > 0
     signal sendTargetRequested(url target)
@@ -62,6 +65,45 @@ AppMenu {
         visible: root.editor.selectedImageCount > 0
         implicitHeight: visible ? 32 : 0
         height: implicitHeight
+    }
+    // The presets by category, applied to the photos of this menu only when one is chosen.
+    AppMenu {
+        id: presetMenu
+        objectName: "contextPresetMenu"
+        title: root.onSelection ? qsTr("Préréglages pour la sélection (%1)").arg(root.selectionCount)
+                                : qsTr("Préréglages")
+        enabled: root.presets !== null && root.targetFiles.length > 0 && !root.actions.blocked
+                 && !root.editor.batchApplying && !root.editor.batchExporting
+        Instantiator {
+            model: root.presets ? root.presets.categories : []
+            delegate: AppMenu {
+                id: categoryMenu
+                required property string modelData
+                title: modelData
+                Instantiator {
+                    model: root.presets ? root.presets.presets.filter(preset => preset.category === categoryMenu.modelData) : []
+                    delegate: ActionMenuItem {
+                        required property var modelData
+                        objectName: "contextPreset_" + modelData.id
+                        text: modelData.name
+                        helpText: qsTr("Réglages changés : %1.").arg(modelData.groupLabels.join(", "))
+                        onTriggered: root.editor.applyPreset(modelData.id, root.targetFiles)
+                    }
+                    onObjectAdded: (index, object) => categoryMenu.insertItem(index, object)
+                    onObjectRemoved: (index, object) => categoryMenu.removeItem(object)
+                }
+            }
+            onObjectAdded: (index, object) => presetMenu.insertMenu(index, object)
+            onObjectRemoved: (index, object) => presetMenu.removeMenu(object)
+        }
+        Basic.MenuSeparator { }
+        ActionMenuItem {
+            objectName: "contextCreatePreset"
+            text: qsTr("Créer un préréglage de cette photo…")
+            helpText: qsTr("Enregistre sous un nom les réglages de la photo ouverte que vous choisissez.")
+            enabled: root.currentPhoto && !root.editor.embeddedPreview
+            onTriggered: root.presetCreateRequested()
+        }
     }
     Basic.MenuSeparator { }
     ActionMenuItem {

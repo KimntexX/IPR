@@ -24,6 +24,7 @@ Item {
     property alias openFromDriveAction: openFromDrive
     property alias manageDrivesAction: manageDrives
     property alias manageSignaturesAction: manageSignatures
+    property alias managePresetsAction: managePresets
     property alias newCarouselAction: newCarousel
     property alias openCarouselAction: openCarousel
     property alias duplicateAction: duplicate
@@ -60,6 +61,7 @@ Item {
     signal sendSelectionRequested()
     signal manageDrivesRequested()
     signal manageSignaturesRequested()
+    signal managePresetsRequested()
     signal newCarouselRequested()
     signal openCarouselRequested()
     signal openImageRequested()
@@ -178,6 +180,14 @@ Item {
         text: qsTr("Signatures…")
         enabled: !root.blocked
         onTriggered: root.manageSignaturesRequested()
+    }
+    Action {
+        id: managePresets
+        objectName: "managePresetsAction"
+        readonly property string helpText: qsTr("Renomme, met à jour, importe, exporte ou supprime vos préréglages de développement.")
+        text: qsTr("Préréglages…")
+        enabled: !root.blocked
+        onTriggered: root.managePresetsRequested()
     }
     Action {
         id: duplicate

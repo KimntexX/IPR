@@ -37,6 +37,8 @@
     "signatureEditorTests": "signatureEditorTests",
     "signatureQmlTests": "signatureQmlTests",
     "folderRefreshTests": "folderRefreshTests",
+    "presetTests": "presetTests",
+    "presetsQmlTests": "presetsQmlTests",
     "sidecarTests": "sidecarTests",
     "editHistoryTests": "editHistoryTests",
     "sidecarJsonTests": "sidecarJsonTests",
@@ -255,6 +257,7 @@
     {"patterns": ["scripts/build_libraw.py", "tests/test_build_libraw.py", "packaging/flatpak/fr.drive_photo.IPR.yml"], "tests": [], "python": ["build_libraw"]},
     {"patterns": ["src/editor/NeuralDevelopment.*", "tests/editor_neural_test.cpp"], "tests": ["sidecarTests", "uiPreferencesTests", "uiPreferencesQmlTests", "editorRawDevelopmentTests", "editorHistoryTests"]},
     {"patterns": ["src/core/PhotoSignature.*", "src/app/SignatureLibrary.*", "tests/photo_signature_test.cpp", "tests/signature_editor_test.cpp", "tests/signature_qml_test.cpp", "src/qml/SignatureDialog.qml", "src/qml/SignatureApplyDialog.qml", "src/qml/SignatureOverlay.qml"], "tests": ["photoSignatureTests", "signatureEditorTests", "signatureQmlTests", "exportServiceTests", "imageExportTests", "uiPreferencesQmlTests", "imageViewportQmlTests"]},
+    {"patterns": ["src/core/Preset.*", "src/core/PresetFormats.*", "src/editor/BuiltinPresets.*", "src/editor/PresetLibrary.*", "tests/preset_test.cpp", "tests/presets_qml_test.cpp", "src/qml/PresetPicker.qml", "src/qml/PresetCreateDialog.qml", "src/qml/PresetsDialog.qml", "src/qml/PhotoContextMenu.qml", "src/qml/ApplicationActions.qml"], "tests": ["presetTests", "presetsQmlTests", "settingsQmlTests", "uiPreferencesQmlTests"]},
     {"patterns": ["src/carousel/**", "tests/carousel_test.cpp", "tests/carousel_session_test.cpp", "src/qml/CarouselWindow.qml"], "tests": ["carouselTests", "carouselSessionTests"]}
   ]
 }

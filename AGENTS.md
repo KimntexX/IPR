@@ -41,6 +41,10 @@
   `.ipr` vers la recette courante, ainsi que leurs tests de migration. Écrire
   un seul format courant ; cette protection des fichiers utilisateur n'autorise
   pas à maintenir d'anciens moteurs photographiques en parallèle.
+- Extension décidée par l’utilisateur le 2 janvier 2027 : la même protection
+  couvre les fichiers de préréglages de développement (`.iprpreset`, #50) :
+  lire et convertir leurs anciennes versions vers le format courant, avec leurs
+  tests de migration ; écrire un seul format courant.
 - Le passage en version **stable `v1.Y.X`** intervient après validation de tous
   les panneaux de fonctionnalités sur les boîtiers que l'utilisateur possède
   actuellement. Consigner les modèles couverts et les preuves de validation ;

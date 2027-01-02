@@ -21,6 +21,7 @@
 #include "GradingWheelProvider.h"
 #include "SegmentationModel.h"
 #include "SignatureLibrary.h"
+#include "PresetLibrary.h"
 #include "ThumbnailProvider.h"
 #include "UiPreferences.h"
 #include "UpdateCheck.h"
@@ -63,6 +64,8 @@ int main(int argc, char *argv[])
     // The user's signatures (Édition > Signatures…), declared before the engine as well.
     SignatureLibrary signatures(smokeTest ? smokePreferences.filePath(QStringLiteral("signatures.json"))
         : QStandardPaths::writableLocation(QStandardPaths::AppConfigLocation) + QStringLiteral("/signatures.json"));
+    // The development presets (#50): IPR's and the user's, declared before the engine as well.
+    PresetLibrary presets(smokeTest ? smokePreferences.filePath(QStringLiteral("presets")) : PresetLibrary::defaultFolder());
     QQmlApplicationEngine engine;
     auto *imageProvider = new ImageProvider;
     auto *thumbnailProvider = new ThumbnailProvider;
@@ -73,6 +76,7 @@ int main(int argc, char *argv[])
     // Declared before the editor: it outlives the editor's refinement tasks.
     SegmentationService segmentationService;
     ImageEditor imageEditor(imageProvider, thumbnailProvider);
+    imageEditor.setPresetLibrary(&presets);
     // The monitor's profile (#94): the preview, the zoom and the thumbnails follow it.
     DisplayColorManager displayColor(uiPreferences);
     QObject::connect(&displayColor, &DisplayColorManager::profileChanged, &imageEditor,
@@ -107,6 +111,7 @@ int main(int argc, char *argv[])
     applyAutomaticSignature();
     engine.rootContext()->setContextProperty("exportDestinations", &exportDestinations);
     engine.rootContext()->setContextProperty("signatureLibrary", &signatures);
+    engine.rootContext()->setContextProperty("presetLibrary", &presets);
     engine.rootContext()->setContextProperty("imageEditor", &imageEditor);
     engine.rootContext()->setContextProperty("segmentationService", &segmentationService);
     engine.rootContext()->setContextProperty("uiPreferences", &uiPreferences);

@@ -5,6 +5,7 @@
 #include "PhotoInfo.h"
 #include "MaskRefiner.h"
 #include "ObjectPicker.h"
+#include "PresetLibrary.h"
 #include "AdjustmentTable.h"
 #include "NeuralDevelopment.h"
 #include "DetailProcessing.h"
@@ -331,6 +332,8 @@ void ImageEditor::batchApplied()
                             ? tr("Signature ajoutée à %n image(s).", nullptr, written)
                         : m_batchApplication == BatchApplication::SignatureRemoved
                             ? tr("Signature retirée de %n image(s).", nullptr, written)
+                        : m_batchApplication == BatchApplication::Preset
+                            ? tr("Préréglage « %1 » appliqué à %n image(s).", nullptr, written).arg(m_batchPresetName)
                             : tr("Réglages appliqués à %n image(s).", nullptr, written));
     m_batchApplication = BatchApplication::Adjustments;
     m_batchApplying = false;
@@ -1170,6 +1173,109 @@ void ImageEditor::markSignature(const QStringList &files, const PhotoSignature::
         }).future);
     m_batchApplying = true;
     emit batchApplyChanged();
+}
+
+void ImageEditor::setPresetLibrary(PresetLibrary *library)
+{
+    m_presets = library;
+}
+
+bool ImageEditor::applyPresetToPhoto(const Preset::Document &preset)
+{
+    const std::optional<Settings> applied = Preset::applied(preset, m_edit.settings());
+    if (!applied) {
+        reportError(tr("Le préréglage « %1 » contient des valeurs illisibles.").arg(preset.name));
+        return false;
+    }
+    m_edit.settings() = *applied;
+    emit toneCurvesReset();
+    emit adjustmentsReset(static_cast<int>(std::lround(m_original.referenceWhiteBalanceKelvin.value_or(5200.0))), 0);
+    emit pointColorsChanged();
+    scheduleRender();
+    return true;
+}
+
+// The open photo takes the preset at once, as one step of its history; the other files in the background.
+void ImageEditor::applyPreset(const QString &id, const QStringList &files)
+{
+    const std::optional<Preset::Document> preset = m_presets ? m_presets->preset(id) : std::nullopt;
+    if (!preset) {
+        reportError(tr("Ce préréglage n’existe plus."));
+        return;
+    }
+    if (batchApplying() || batchExporting()) {
+        reportError(tr("Attendez la fin du traitement de la sélection en cours."));
+        return;
+    }
+    const QString current = hasImage() ? currentFileKey() : QString();
+    QStringList targets;
+    bool includesCurrent = files.isEmpty() && hasImage();
+    for (const QString &file : files) {
+        const QUrl url = file.contains(QStringLiteral("://")) ? QUrl(file) : QUrl::fromLocalFile(file);
+        const QString key = selectionKey(url);
+        if (key.isEmpty() || targets.contains(key)) continue;
+        if (key == current) includesCurrent = true;
+        else targets.append(key);
+    }
+    if (includesCurrent && (embeddedPreview() || !historyEditable())) {
+        reportError(tr("Attendez la fin du développement de la photo ouverte."));
+        return;
+    }
+    if (includesCurrent && !applyPresetToPhoto(*preset))
+        return;
+    if (targets.isEmpty()) {
+        if (includesCurrent)
+            setStatusMessage(tr("Préréglage « %1 » appliqué.").arg(preset->name));
+        return;
+    }
+    targets.sort();
+    QHash<QString, UserImageMetadata> annotations;
+    for (const QString &fileName : std::as_const(targets))
+        annotations.insert(fileName, m_userImageMetadata.value(fileName));
+    m_batchApplication = BatchApplication::Preset;
+    m_batchPresetName = preset->name;
+    setStatusMessage(tr("Application du préréglage « %1 » à %n image(s)…", nullptr,
+                        int(targets.size()) + int(includesCurrent)).arg(preset->name));
+    m_batchApplyWatcher.setFuture(m_tasks.submit<BatchResult>(
+        QStringLiteral("batchPreset"), Tasks::Priority::Foreground,
+        [targets, preset = *preset, annotations, includesCurrent](Tasks::Context &) {
+            BatchResult result = ExportService::applyPresetToFiles(targets, preset, annotations);
+            result.written += int(includesCurrent);
+            return result;
+        }).future);
+    m_batchApplying = true;
+    emit batchApplyChanged();
+}
+
+QString ImageEditor::createPreset(const QString &name, const QString &category, const QStringList &groups)
+{
+    if (!m_presets)
+        return tr("Les préréglages ne sont pas disponibles.");
+    if (!hasImage() || embeddedPreview() || !historyEditable())
+        return tr("Ouvrez une photo et attendez son développement pour créer un préréglage de ses réglages.");
+    std::vector<Preset::Group> chosen;
+    for (const QString &key : groups)
+        if (const std::optional<Preset::Group> group = Preset::groupNamed(key))
+            chosen.push_back(*group);
+    QString error;
+    if (m_presets->add(Preset::capture(m_edit.settings(), chosen, name, category), &error).isEmpty())
+        return error;
+    setStatusMessage(tr("Préréglage « %1 » créé.").arg(name.trimmed()));
+    return {};
+}
+
+QString ImageEditor::updatePreset(const QString &id)
+{
+    const std::optional<Preset::Document> preset = m_presets ? m_presets->preset(id) : std::nullopt;
+    if (!preset)
+        return tr("Ce préréglage n’existe plus.");
+    if (!hasImage() || embeddedPreview() || !historyEditable())
+        return tr("Ouvrez une photo et attendez son développement pour reprendre ses réglages.");
+    const QString error = m_presets->replaceSettings(
+        id, Preset::capture(m_edit.settings(), preset->groups, preset->name, preset->category));
+    if (error.isEmpty())
+        setStatusMessage(tr("Préréglage « %1 » mis à jour avec les réglages de la photo.").arg(preset->name));
+    return error;
 }
 
 void ImageEditor::finishBatch(const BatchResult &result, const QString &done)

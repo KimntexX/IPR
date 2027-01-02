@@ -206,6 +206,31 @@ BatchResult markFiles(const QStringList &files, const PhotoSignature::Mark &mark
     return result;
 }
 
+BatchResult applyPresetToFiles(const QStringList &files, const Preset::Document &preset,
+                               const QHash<QString, UserImageMetadata> &annotations)
+{
+    BatchResult result;
+    for (const QString &fileName : files) {
+        Sidecar::Document target = savedOrOpening(fileName, annotations.value(fileName));
+        const std::optional<Settings> applied = Preset::applied(preset, target.settings);
+        if (!applied) {
+            result.failed.append(QFileInfo(fileName).fileName());
+            continue;
+        }
+        if (RecipeCodec::encodeSettings(*applied) == RecipeCodec::encodeSettings(target.settings)) {
+            ++result.written;   // already so: nothing to record
+            continue;
+        }
+        target.settings = *applied;
+        target.history.record(RecipeCodec::encodeRecipe(target.settings, target.raw));
+        if (Sidecar::write(fileName, target))
+            ++result.written;
+        else
+            result.failed.append(QFileInfo(fileName).fileName());
+    }
+    return result;
+}
+
 Summary summary(const BatchResult &result, const QString &done)
 {
     if (result.failed.isEmpty())

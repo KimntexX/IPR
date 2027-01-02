@@ -30,6 +30,8 @@ ApplicationWindow {
         uiPreferences.theme.text.r, uiPreferences.theme.text.g, uiPreferences.theme.text.b, 0.18))
     palette.highlightedText: uiPreferences.theme.text
     readonly property var destinations: typeof exportDestinations !== "undefined" ? exportDestinations : null
+    // The development presets (#50), absent when the window is shown without the application.
+    readonly property var presets: typeof presetLibrary !== "undefined" ? presetLibrary : null
 
     function openDriveExport(selection, target) {
         if (!destinations || destinations.busy || destinations.configuring)
@@ -92,6 +94,7 @@ ApplicationWindow {
         blocked: folderDialog.visible || imageFileDialog.visible || preferencesDialog.visible || aiActivity.visible
                  || driveExportDialog.visible || exportAccountsDialog.visible
                  || signatureDialog.visible || signatureApplyDialog.visible
+                 || presetsDialog.visible || presetCreateDialog.visible
                  || noiseQualificationDialog.visible
                  || resetDialog.visible || settingsView.exportDialogVisible || aboutDialog.visible || licencesDialog.visible
                  || updateDialog.visible
@@ -100,6 +103,7 @@ ApplicationWindow {
         onSendSelectionRequested: root.openDriveExport(true)
         onManageDrivesRequested: exportAccountsDialog.open()
         onManageSignaturesRequested: signatureDialog.open()
+        onManagePresetsRequested: presetsDialog.open()
         onNewCarouselRequested: carouselWindow.create([])
         onOpenCarouselRequested: carouselWindow.openCarousel()
         hasPreviousImage: filmstripNavigation.previousName.length > 0
@@ -126,6 +130,8 @@ ApplicationWindow {
         onSendTargetRequested: (target) => root.openDriveExport(false, target)
         onSignatureRequested: (files) => signatureApplyDialog.openFor(files)
         onCarouselRequested: (files) => carouselWindow.create(files)
+        presets: root.presets
+        onPresetCreateRequested: presetCreateDialog.open()
         palette: root.palette
     }
 
@@ -176,6 +182,7 @@ ApplicationWindow {
             ActionMenuItem { action: fileActions.resetAction }
             Basic.MenuSeparator { }
             ActionMenuItem { action: fileActions.manageSignaturesAction }
+            ActionMenuItem { action: fileActions.managePresetsAction }
             Basic.MenuSeparator { }
             // Every drive connected or to connect: import, export, then the accounts.
             AppMenu {
@@ -580,6 +587,8 @@ ApplicationWindow {
                 editor: imageEditor
                 preferences: uiPreferences
                 resetAction: fileActions.resetAction
+                presets: root.presets
+                onPresetCreateRequested: presetCreateDialog.open()
             }
             GeometryPanel {
                 id: geometryView
@@ -725,6 +734,21 @@ ApplicationWindow {
     SignatureDialog {
         id: signatureDialog
         library: signatureLibrary
+        preferences: uiPreferences
+    }
+
+    PresetsDialog {
+        id: presetsDialog
+        editor: imageEditor
+        library: root.presets
+        preferences: uiPreferences
+        onCreateRequested: presetCreateDialog.open()
+    }
+
+    PresetCreateDialog {
+        id: presetCreateDialog
+        editor: imageEditor
+        library: root.presets
         preferences: uiPreferences
     }
 
