@@ -226,6 +226,14 @@ void ImageEditor::showEmbeddedPreview(const QImage &preview)
     emit previewChanged();
 }
 
+namespace {
+QString removedOutsideIpr(const QString &file)
+{
+    return ImageEditor::tr("« %1 » a été supprimée, déplacée ou renommée hors d'IPR.")
+        .arg(QFileInfo(file).fileName());
+}
+}
+
 // Forgets photos removed from the folder, and says when the open one went.
 void ImageEditor::filesRemoved(const QStringList &files)
 {
@@ -240,8 +248,7 @@ void ImageEditor::filesRemoved(const QStringList &files)
         // The pixels stay on screen; saving its settings will fail until it comes back.
         if (m_displayedFile.isLocalFile() &&
             QFileInfo(m_displayedFile.toLocalFile()).absoluteFilePath() == QFileInfo(file).absoluteFilePath())
-            setStatusMessage(tr("« %1 » a été supprimée, déplacée ou renommée hors d'IPR.")
-                                 .arg(QFileInfo(file).fileName()));
+            setStatusMessage(removedOutsideIpr(file));
     }
     if (deselected)
         emit selectionChanged();
@@ -2407,6 +2414,12 @@ bool ImageEditor::saveCurrentSidecar()
     if (m_edit.readOnly()) {
         reportNewError(tr("Réglages enregistrés par une version plus récente d'IPR : "
                             "ouverts en lecture seule, non sauvegardés."));
+        return false;
+    }
+    // A photo gone from its folder cannot keep settings: said as such, whether the
+    // folder watcher has reported it yet or not, never as a permissions error.
+    if (!QFileInfo(m_currentFile.toLocalFile()).isFile()) {
+        setStatusMessage(removedOutsideIpr(m_currentFile.toLocalFile()));
         return false;
     }
     if (!Sidecar::write(m_currentFile.toLocalFile(),

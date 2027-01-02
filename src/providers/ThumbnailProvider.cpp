@@ -19,6 +19,7 @@
 namespace {
 
 constexpr QSize DefaultThumbnailSize(96, 64);
+std::atomic_int liveResponseCount{0};
 
 QByteArray displayIdentity(const std::shared_ptr<const DisplayColor::Profile> &display)
 {
@@ -43,7 +44,9 @@ public:
         : m_provider(provider), m_fileName(std::move(fileName)), m_size(size)
     {
         setAutoDelete(false);
+        liveResponseCount.fetch_add(1);
     }
+    ~Response() override { liveResponseCount.fetch_sub(1); }
 
     void run() override
     {
@@ -97,6 +100,11 @@ ThumbnailProvider::~ThumbnailProvider()
     // until the active workers and these cancellation completions return.
     m_stopping.store(true);
     m_pool.waitForDone();
+}
+
+int ThumbnailProvider::liveResponses()
+{
+    return liveResponseCount.load();
 }
 
 void ThumbnailProvider::setDisplayProfile(std::shared_ptr<const DisplayColor::Profile> profile)
