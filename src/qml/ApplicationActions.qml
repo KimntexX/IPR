@@ -12,8 +12,6 @@ Item {
     readonly property var keys: typeof uiPreferences !== "undefined" && uiPreferences ? uiPreferences.shortcuts : ({})
     readonly property var preferences: typeof uiPreferences !== "undefined" ? uiPreferences : null
     readonly property bool photoReady: editor.hasImage && !editor.busy && !editor.embeddedPreview && !blocked
-    // File operations are supplied by the engine, never emulated in QML.
-    readonly property bool duplicationAvailable: typeof editor.duplicateCurrentImage === "function"
     property alias openImageAction: openImage
     property alias openFolderAction: openFolder
     property alias saveAction: save
@@ -195,7 +193,7 @@ Item {
         objectName: "duplicateImageAction"
         shortcut: root.keys.duplicate || ""
         text: qsTr("Dupliquer le fichier et ses réglages")
-        enabled: root.photoReady && root.duplicationAvailable
+        enabled: root.photoReady
         onTriggered: root.editor.duplicateCurrentImage()
     }
     Action {

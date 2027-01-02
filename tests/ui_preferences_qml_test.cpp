@@ -564,7 +564,7 @@ int main(int argc, char **argv)
         if (!check(applicationActions && !root->findChild<QObject *>("saveAdjustmentsAction")->property("enabled").toBool() &&
                    !root->findChild<QObject *>("duplicateImageAction")->property("enabled").toBool() &&
                    !root->findChild<QObject *>("exportImageAction")->property("enabled").toBool(),
-                   "file actions must guard unavailable engine APIs and missing images")) return 1;
+                   "file actions must wait for an image")) return 1;
         auto *openPhotoButton = root->findChild<QQuickItem *>("openImageButton");
         auto *openFolderButton = root->findChild<QQuickItem *>("openFolderButton");
         auto *guide = root->findChild<QQuickItem *>("gettingStartedGuide");
@@ -1232,7 +1232,7 @@ int main(int argc, char **argv)
                    photoMenu->findChild<QObject *>("contextExportImage")->property("enabled").toBool() &&
                    photoMenu->findChild<QObject *>("contextExportImage")->property("shortcutHint").toString() ==
                        preferences.shortcutLabel(preferences.shortcuts().value("export").toString()) &&
-                   !photoMenu->findChild<QObject *>("contextDuplicateImage")->property("enabled").toBool() &&
+                   photoMenu->findChild<QObject *>("contextDuplicateImage")->property("enabled").toBool() &&
                    viewport->property("zoomScale").toDouble() == previousZoom,
                    "right-clicking the image must open guarded photo actions without zooming")) return 1;
         if (!check(photoMenu->property("width").toDouble() >= 400,

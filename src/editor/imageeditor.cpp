@@ -181,6 +181,7 @@ ImageEditor::ImageEditor(ImageProvider *provider,
     connect(&m_renderWatcher, &QFutureWatcher<RenderChain::Preview>::finished, this, &ImageEditor::previewRendered);
 
     connect(&m_batchApplyWatcher, &QFutureWatcher<BatchResult>::finished, this, &ImageEditor::batchApplied);
+    connect(&m_duplicateWatcher, &QFutureWatcher<FileDuplication::Result>::finished, this, &ImageEditor::duplicated);
     // The open photo's signature follows its recipe: opened, undone, redone or reset.
     connect(this, &ImageEditor::historyChanged, this, &ImageEditor::signatureChanged);
     connect(this, &ImageEditor::hasImageChanged, this, &ImageEditor::signatureChanged);
@@ -1804,6 +1805,41 @@ void ImageEditor::saveCurrentAdjustments()
     m_sidecarDebounce.stop();
     if (saveCurrentSidecar())
         setStatusMessage(tr("Réglages enregistrés : %1.ipr").arg(m_currentFile.toLocalFile()));
+}
+
+void ImageEditor::duplicateCurrentImage()
+{
+    if (!hasImage() || embeddedPreview() || !historyEditable() || !m_currentFile.isLocalFile()) {
+        reportError(tr("Ouvrez une photo et attendez son développement pour la dupliquer."));
+        return;
+    }
+    if (m_edit.readOnly()) {
+        reportError(tr("Réglages enregistrés par une version plus récente d'IPR : ils ne peuvent pas être recopiés."));
+        return;
+    }
+    if (m_duplicateWatcher.isRunning()) {
+        reportError(tr("Attendez la fin de la duplication en cours."));
+        return;
+    }
+    // The recipe as shown now: a later edit does not reach the copy.
+    const Sidecar::Document recipe = m_edit.document(m_userImageMetadata.value(currentFileKey()), rawDevelopmentRecipe());
+    const QString source = m_currentFile.toLocalFile();
+    setStatusMessage(tr("Duplication de « %1 »…").arg(QFileInfo(source).fileName()));
+    m_duplicateWatcher.setFuture(m_tasks.submit<FileDuplication::Result>(
+        QStringLiteral("duplicate"), Tasks::Priority::Foreground, [source, recipe](Tasks::Context &context) {
+            return FileDuplication::duplicate(source, recipe, [&context] { return context.cancelled(); });
+        }).future);
+}
+
+void ImageEditor::duplicated()
+{
+    FileDuplication::Result result;
+    try { result = Tasks::takeResult(m_duplicateWatcher.future()); }
+    catch (...) { result.error = tr("traitement interrompu."); }
+    if (result.path.isEmpty())
+        reportError(tr("Duplication impossible : %1").arg(result.error.isEmpty() ? tr("traitement interrompu.") : result.error));
+    else
+        setStatusMessage(tr("Copie créée : %1").arg(QFileInfo(result.path).fileName()));
 }
 
 bool ImageEditor::historyEditable() const

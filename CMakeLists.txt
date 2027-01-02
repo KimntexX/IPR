@@ -237,6 +237,8 @@ set(IPR_ENGINE_SOURCES
     src/editor/NoiseQualificationService.cpp
     src/editor/AdjustmentTable.h
     src/editor/AdjustmentTable.cpp
+    src/editor/FileDuplication.h
+    src/editor/FileDuplication.cpp
     src/editor/BuiltinPresets.h
     src/editor/BuiltinPresets.cpp
     src/editor/PresetLibrary.h
@@ -1003,6 +1005,9 @@ if(BUILD_TESTING)
     set_tests_properties(detailTilesTests PROPERTIES LABELS "unit;zoom" TIMEOUT 30)
     ipr_add_test(folderRefreshTests tests/folder_refresh_test.cpp)
     set_tests_properties(folderRefreshTests PROPERTIES LABELS "unit;batch" TIMEOUT 120)
+    ipr_add_test(fileDuplicationTests tests/file_duplication_test.cpp)
+    set_tests_properties(fileDuplicationTests PROPERTIES LABELS "unit;editor" TIMEOUT 120
+        ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
     ipr_add_test(presetTests tests/preset_test.cpp)
     set_tests_properties(presetTests PROPERTIES LABELS "unit;editor;batch" TIMEOUT 120
         ENVIRONMENT "QT_QPA_PLATFORM=offscreen")

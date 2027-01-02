@@ -18,6 +18,7 @@
 #include "ImageListModel.h"
 #include "ImageFilterModel.h"
 #include "FilmstripAnnotations.h"
+#include "FileDuplication.h"
 #include "PanelHost.h"
 #include "PhotoInfo.h"
 #include "Prefetcher.h"
@@ -318,6 +319,9 @@ public:
     Q_INVOKABLE void copyAdjustments();
     Q_INVOKABLE void pasteAdjustments();
     Q_INVOKABLE void saveCurrentAdjustments();
+    // Copies the open photo's file beside it, in the background, with the recipe on screen, unsaved
+    // edits included (#100). The copy joins the film strip; the open photo and the selection stay.
+    Q_INVOKABLE void duplicateCurrentImage();
     // A gesture (a slider drag, from press to release) makes one history step,
     // whatever its intermediate values; a change outside a gesture is a step.
     Q_INVOKABLE void beginAdjustmentGesture();
@@ -534,6 +538,7 @@ private:
     void memoryChanged();
     void previewRendered();
     void batchApplied();
+    void duplicated();
     void batchExportProgressed(int done);
     void batchExported();
     void exported();
@@ -719,6 +724,7 @@ private:
     bool asShotWhiteBalance() const;
     void markSignature(const QStringList &files, const PhotoSignature::Mark &mark);
     QFutureWatcher<BatchResult> m_batchApplyWatcher;
+    QFutureWatcher<FileDuplication::Result> m_duplicateWatcher;
     QFutureWatcher<BatchResult> m_batchExportWatcher;
     ImageCacheController::CancelToken m_batchExportCancel;
     // Set at the start, cleared once the result is handled (not when the task ends).
