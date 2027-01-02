@@ -5,6 +5,7 @@
 #include "controlled_memory.h"
 #include "imageeditor.h"
 #include "imageprovider.h"
+#include "patience.h"
 
 #include <QCoreApplication>
 #include <QCryptographicHash>
@@ -262,7 +263,8 @@ bool protocol()
 bool transport()
 {
     Server server;
-    IprDestination client(IprDestination::LoopbackForTests{200});
+    // The mock answers at once, or never (Slow): the sanitizers only slow the first connection.
+    IprDestination client(IprDestination::LoopbackForTests{200 * Patience});
     bool ok = check(server.listening, "mock server starts");
     client.configure(server.base(), QByteArray("dpa_") + QByteArray(43, 'C'));
     ok &= check(readAccount(client) == QStringLiteral("invalid_token"), "invalid token");
