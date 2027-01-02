@@ -861,3 +861,15 @@ et ce suivi documentaire sont ajoutés. Aucun fichier moteur, profil,
 configuration de rendu ou image utilisateur n’est modifié ; aucune branche
 n’est fusionnée ou publiée. Aucun build IHM ni test d’écran n’est annoncé
 à ce stade : les corrections concrètes restent à définir.
+
+## Préréglages de développement (#50)
+
+Le 2 janvier 2027, sur `patch_presets`, l’éditeur gagne trois commandes :
+`applyPreset(id, fichiers)` (la photo ouverte en une étape d’historique, les
+autres fichiers en tâche de fond, comme la signature), `createPreset(nom,
+catégorie, groupes)` et `updatePreset(id)`, qui lisent la recette de la photo
+ouverte. La liste vient de `PresetLibrary` (propriété de contexte
+`presetLibrary`) : préréglages d’IPR en lecture seule, puis ceux de
+l’utilisateur. Le format et l’application partielle par groupes vivent dans
+`src/core/Preset` ; `src/core/PresetFormats` est le point d’entrée des
+convertisseurs d’autres logiciels (Lightroom, DxO), non écrits à ce jour.

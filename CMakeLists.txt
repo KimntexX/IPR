@@ -124,6 +124,10 @@ set(IPR_ENGINE_SOURCES
     src/core/EditHistory.cpp
     src/core/Sidecar.h
     src/core/Sidecar.cpp
+    src/core/Preset.h
+    src/core/Preset.cpp
+    src/core/PresetFormats.h
+    src/core/PresetFormats.cpp
     src/core/WorkingColorSpace.h
     src/core/ImageMath.h
     src/core/ColorPipeline.cpp
@@ -233,6 +237,10 @@ set(IPR_ENGINE_SOURCES
     src/editor/NoiseQualificationService.cpp
     src/editor/AdjustmentTable.h
     src/editor/AdjustmentTable.cpp
+    src/editor/BuiltinPresets.h
+    src/editor/BuiltinPresets.cpp
+    src/editor/PresetLibrary.h
+    src/editor/PresetLibrary.cpp
     src/editor/EditSession.h
     src/editor/EditSession.cpp
     src/editor/ExportService.h
@@ -343,6 +351,9 @@ set(IPR_QML_FILES
     src/qml/AboutDialog.qml
     src/qml/UpdateDialog.qml
     src/qml/StandardDialog.qml
+    src/qml/PresetPicker.qml
+    src/qml/PresetCreateDialog.qml
+    src/qml/PresetsDialog.qml
     src/qml/LicencesDialog.qml
     src/qml/AiActivityPopup.qml
     src/qml/HelpTip.qml
@@ -992,6 +1003,13 @@ if(BUILD_TESTING)
     set_tests_properties(detailTilesTests PROPERTIES LABELS "unit;zoom" TIMEOUT 30)
     ipr_add_test(folderRefreshTests tests/folder_refresh_test.cpp)
     set_tests_properties(folderRefreshTests PROPERTIES LABELS "unit;batch" TIMEOUT 120)
+    ipr_add_test(presetTests tests/preset_test.cpp)
+    set_tests_properties(presetTests PROPERTIES LABELS "unit;editor;batch" TIMEOUT 120
+        ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+    ipr_add_test(presetsQmlTests tests/presets_qml_test.cpp)
+    target_compile_definitions(presetsQmlTests PRIVATE IPR_QML_DIRECTORY="${IPR_SOURCE_ROOT}/qml")
+    set_tests_properties(presetsQmlTests PROPERTIES LABELS "unit;editor;qml" TIMEOUT 120
+        ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_QUICK_BACKEND=software;QT_QUICK_CONTROLS_STYLE=Basic")
     ipr_add_test(imageFilterTests tests/image_filter_test.cpp)
     set_tests_properties(imageFilterTests PROPERTIES LABELS "unit;ui" TIMEOUT 60)
     ipr_add_test(toneRecoveryTests tests/tone_recovery_test.cpp)

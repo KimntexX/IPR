@@ -43,7 +43,9 @@
 #include <QFutureWatcher>
 
 class QTemporaryDir;
+class PresetLibrary;
 #include <QHash>
+#include <QPointer>
 #include <QImage>
 #include <QTimer>
 #include <QUrl>
@@ -297,6 +299,15 @@ public:
     // is. The open photo changes at once, as one step of its history; the others in the background.
     Q_INVOKABLE void applySignature(const QStringList &files, const QVariantMap &style);
     Q_INVOKABLE void removeSignature(const QStringList &files);
+    // Presets (#50), from the library given by setPresetLibrary. A preset is applied only when the
+    // user chooses one: to `files` (URLs or local paths), the open photo at once as one step of its
+    // history, the others in the background; to the open photo when `files` is empty.
+    void setPresetLibrary(PresetLibrary *library);
+    Q_INVOKABLE void applyPreset(const QString &id, const QStringList &files = {});
+    // A preset of the user's from the open photo's settings, for the groups keyed in `groups`, and
+    // the settings of one taken again from it. Each returns an error, empty when done.
+    Q_INVOKABLE QString createPreset(const QString &name, const QString &category, const QStringList &groups);
+    Q_INVOKABLE QString updatePreset(const QString &id);
     // Exports the selected images, each with its own sidecar recipe, one after the
     // other at full resolution, into a folder under unique names (name-IPR.ext).
     // Exports the photos of fileUrls (file URLs, in any order; the selection's are selectedImageUrls)
@@ -713,7 +724,11 @@ private:
     // Set at the start, cleared once the result is handled (not when the task ends).
     bool m_batchApplying = false;
     // What the running application writes, for its closing message.
-    enum class BatchApplication { Adjustments, SignatureAdded, SignatureRemoved };
+    enum class BatchApplication { Adjustments, SignatureAdded, SignatureRemoved, Preset };
+    // The open photo takes the preset's groups as one step of its history.
+    bool applyPresetToPhoto(const Preset::Document &preset);
+    QPointer<PresetLibrary> m_presets;
+    QString m_batchPresetName;
     BatchApplication m_batchApplication = BatchApplication::Adjustments;
     // The signature of every export whose photo has none of its own (the user's choice).
     ExportService::AutomaticSignature m_automaticSignature;

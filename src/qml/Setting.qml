@@ -10,6 +10,9 @@ Item {
     required property var editor
     property var preferences: null
     property var resetAction: null
+    // The development presets (PresetLibrary); the window opens the dialog that creates one.
+    property var presets: null
+    signal presetCreateRequested()
     // The preview picks a point colour while true (Main connects the viewport).
     property bool pointColorPicking: false
     readonly property bool exportDialogVisible: exportDialog.visible || exportReview.visible || batchExportDialog.visible
@@ -210,13 +213,27 @@ Item {
                     root.histogramModuleInstance = null
             }
         }
-        PreferenceButton {
-            HelpTip { text: qsTr("Rétablit les valeurs d’origine des réglages de la photo.") }
-            objectName: "resetAllAdjustmentsButton"
-            text: qsTr("Réinitialiser les réglages")
+        // One line: the presets, and the reset of every setting.
+        RowLayout {
             Layout.fillWidth: true
-            enabled: root.resetAction ? root.resetAction.enabled : editor.hasImage
-            onClicked: root.resetAction ? root.resetAction.trigger() : editor.resetAdjustments()
+            spacing: 8
+            PresetPicker {
+                Layout.fillWidth: true
+                Layout.preferredWidth: 1
+                editor: root.editor
+                library: root.presets
+                visible: root.presets !== null
+                onCreateRequested: root.presetCreateRequested()
+            }
+            PreferenceButton {
+                HelpTip { text: qsTr("Rétablit les valeurs d’origine des réglages de la photo.") }
+                objectName: "resetAllAdjustmentsButton"
+                text: root.presets !== null ? qsTr("Réinitialiser") : qsTr("Réinitialiser les réglages")
+                Layout.fillWidth: true
+                Layout.preferredWidth: 1
+                enabled: root.resetAction ? root.resetAction.enabled : editor.hasImage
+                onClicked: root.resetAction ? root.resetAction.trigger() : editor.resetAdjustments()
+            }
         }
     }
 

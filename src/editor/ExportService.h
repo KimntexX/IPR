@@ -5,6 +5,7 @@
 #include "EditRecipe.h"
 #include "ImageCacheController.h"
 #include "ImageExporter.h"
+#include "Preset.h"
 #include "TaskRunner.h"
 
 #include <QHash>
@@ -81,6 +82,11 @@ bool annotateFile(const QString &fileName, const UserImageMetadata &metadata);
 // without sidecar gets one at its as-shot temperature, as it would open.
 BatchResult markFiles(const QStringList &files, const PhotoSignature::Mark &mark,
                       const QHash<QString, UserImageMetadata> &annotations);
+
+// Applies the preset's groups to each file's recipe, its other settings untouched; a photo without
+// sidecar gets one at its as-shot temperature, as it would open. A damaged preset fails every file.
+BatchResult applyPresetToFiles(const QStringList &files, const Preset::Document &preset,
+                               const QHash<QString, UserImageMetadata> &annotations);
 
 // The message closing a batch: `done`, or `done` and the first failures; error when one failed.
 struct Summary
